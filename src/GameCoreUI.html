@@ -559,7 +559,7 @@
       R.streak++; if (R.mode !== 'place') R.stones++; R.fixed = R.fixed || {}; R.fixed[JSON.stringify(it.d)] = 1;
       if (card) card.classList.add('ok');
       sfx(R.streak && R.streak % 10 === 0 ? 'combo' : 'right');
-      var hold = world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need, n: R.answers.length });   /* a world may ask for its move to be seen first: up to 1.6 s */
+      var hold = world('answer', { ok: true, his: R.typed, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need, n: R.answers.length });   /* a world may ask for its move to be seen first: up to 1.6 s */
       if (R.mode === 'play' && typeof GAMES[S.id].follow === 'function') { try { var fd = GAMES[S.id].follow(it); if (fd && rightOf(it.lv, fd) != null && JSON.stringify(fd) !== JSON.stringify(it.d) && lvOf(it.lv).items.some(function (x) { return JSON.stringify(x) === JSON.stringify(fd); })) R.follow = { lv: it.lv, d: fd, a: rightOf(it.lv, fd), op: it.op, follow: true }; } catch (e) {} }   /* optional follow(item): after a right answer, an item of the same level to come next */
       var ie = document.getElementById('tlg-in'); if (ie && !ie.textContent) { ie.textContent = it.a; ie.classList.add('fix'); }   /* a gauge, slide or coins answer: while the world plays its move he sees what he made, written ("47/100 = 0.47") */
       R.timer = setTimeout(after, reduce() ? 120 : Math.max(260, Math.min(1600, Number(hold) || 0)));
@@ -567,7 +567,7 @@
       R.streak = 0; if (card) card.classList.add('no'); sfx('wrong');
       R.recent = (R.recent || []).concat([R.answers.length]).filter(function (x) { return x > R.answers.length - 5; }); if (R.recent.length >= 2) { R.ease = 3; R.recent = []; }
       var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
-      world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need, n: R.answers.length });
+      world('answer', { ok: false, his: R.typed, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need, n: R.answers.length });
       var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it, R.typed) : '';   /* his own answer too, so the picture can name his mistake */ } catch (e) { pic = ''; }
       drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.build ? 'You built' : R.line ? 'You set' : R.slide ? 'Your load spells' : R.coins ? 'You laid out' : R.choices || R.spot || R.order || R.world ? 'You picked' : 'You typed')) + ' <s>' + esc(R.shown || R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
       var ms0 = null; try { ms0 = g.missSay ? g.missSay(it) : null; } catch (e) { ms0 = null; }

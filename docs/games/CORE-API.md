@@ -118,7 +118,7 @@ TLGAME.register({
     /* sound(id): a kit world sound or jingle (docs/games/ART-KIT.md), e.g. api.sound('game-sfx-stone-2', { rate: 1 + 0.03 * streak }); music(id): one kit loop ('' stops it).
        The core already plays the map, round and chapter-test music and the start, chapter and mastery jingles; register({ music: { map, play, boss } }) picks other kit loops. */
     item: function (item) {},      /* a new item is up (with liveGate: call api.live() once its targets are on screen) */
-    answer: function (res) {},     /* res: { ok, item, ms, streak, stones, need, n (answers so far) } - make the world react within 100 ms */
+    answer: function (res) {},     /* res: { ok, his (what he answered, as typed; G-E1G 2026-12-14), item, ms, streak, stones, need, n (answers so far) } - make the world react within 100 ms */
                                    /* on a right answer it may return a number of ms (up to 1600) for the core to wait before the next item, so the boy sees the move (the Harbour: the lock fills, the gates swing, the boat glides) */
     roundEnd: function (sum) {},   /* sum: { right, of, stars, medianMs, best, newBest, cents, qualified, mastered } */
     finale: function (o, api) { return 1600; },   /* optional: the goal was just reached (o: { stones, need, mode, lv }); play your big moment (a door swings open) and return how many ms to show it, at most 2000. The round is saved meanwhile; the end card waits for it. Not called when he closes mid-round. */

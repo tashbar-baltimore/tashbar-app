@@ -1,13 +1,12 @@
 <script>
-/* GameSkyUI.html: THE SKY BRIDGES, the boy's world (Games Sprint E1, HoS 2026-12-02; docs/GAME-PLAN.md section 4; server: src/GameSky.js).
-   The story (HoS: "the game should have some sort of plot"): the trail up the mountain crosses deep valleys and the bridges are gone. Each
-   level is one bridge (one fact family). Every right answer lays a glowing stone and he walks out over the valley in real 3D; 10 right in a
-   row and an eagle sweeps past; the last stone lights the lanterns on the far cliff. A miss never breaks the story: the next stone flickers,
-   the right answer and a picture of WHY show for 2 seconds, and that fact comes back soon. Mountain Kingdom look (docs/WORLD.md): late-morning
-   sun from the upper right, sky blue, meadow green, warm stone, sunrise gold. No people, no words in the picture, nothing that looks like
-   another religion's building. Drawn in code on one canvas (perspective projection, nothing downloaded); the flat side view runs for
-   "reduce motion" and on a slow Chromebook (it switches by itself when frames get slow). The answer pad and cards are the core's
-   (src/GameCoreUI.html); this file only draws behind them, says what a fact is, and gives its How to do it box and picture.
+/* GameSkyUI.html: THE SKY BRIDGES, the boy's world (Games Sprint E1, HoS 2026-12-02; rebuilt for games master prompt 3.1 on 2026-12-14,
+   design docs/games/designs/G-E1G-v31.md; server: src/GameSky.js).
+   THE NUMBER HE ANSWERS IS THE LENGTH OF THE BEAM HE SWINGS ACROSS THE GAP, and the gap is exactly the answer wide: the right number spans it,
+   a smaller one lands short by exactly the difference (that piece glows), a bigger one sticks out. Sky islands in a gold morning above a sea of
+   cloud; Reb Ezra's crane; the last three spans of a round cross the Great Gap and light the market. A real 3D world on the game kit
+   (src/GameKitStage.html, Look A): painted surfaces only, one sun, cut-outs face the camera; the kit's flat stage runs the same round on a
+   slow Chromebook. The answer pad and question card are the core's (src/GameCoreUI.html); this file draws behind them, says what a fact is,
+   and gives its How to do it box and picture.
    No double slash in this file (HtmlService rule). */
 (function () {
   if (!window.TLGAME || window.TLGAME.has('sky')) return;
@@ -70,318 +69,211 @@
   }
 
   /* ---------- the 3D world ---------- */
-  var C = null, X = null, V = null;
-  function W0() { return { w: 0, h: 0, dpr: 1, camZ: -6, camZt: -6, camY: 2.7, t: 0, last: 0, need: 20, stones: 0, laid: [], miss: 0, eagle: -1, burst: [], done: 0, mode: 'intro', slow: 0, frames: 0, raf: 0, flat: false, reduce: false, seed: 7, ch: '', summit: -1, cost: 0, tw: '', tws: null }; }
-  function size() { if (!C) return; var r = C.parentNode.getBoundingClientRect(); V.dpr = Math.min(window.devicePixelRatio || 1, V.flat ? 1 : 1.5); V.w = Math.max(320, r.width); V.h = Math.max(320, r.height); C.width = Math.round(V.w * V.dpr); C.height = Math.round(V.h * V.dpr); X.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); }
-  var SP = 1.3, SW = 3.2, SD = 1.05, SH = 0.42;
-  function F() { return V.h * 0.95; }
-  function wide() { return V.w >= 760 && V.w / V.h >= 1.2; }   /* Chromebook: the pad stands on the right, so the bridge runs to the left of it */
-  function CX() { return V.w * (wide() ? 0.38 : 0.5); }
-  function HZ() { return V.h * (wide() ? 0.42 : 0.33); }
-  function BACK() { return wide() ? 5.2 : 9.5; }   /* how far behind the newest stone the camera stands (a phone's pad covers the bottom) */
-  function P(x, y, z) { var dz = z - V.camZ; if (dz < 0.25) return null; var f = F() / dz; return [CX() + x * f, HZ() - (y - V.camY) * f, f]; }
-  function quad(pts, fill, stroke) { for (var i = 0; i < pts.length; i++) if (!pts[i]) return; X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); for (var j = 1; j < pts.length; j++) X.lineTo(pts[j][0], pts[j][1]); X.closePath(); if (fill) { X.fillStyle = fill; X.fill(); } if (stroke) { X.strokeStyle = stroke; X.stroke(); } }
-  function rnd(i) { var x = Math.sin(i * 127.1 + V.seed * 311.7) * 43758.5453; return x - Math.floor(x); }
-  function endZ() { return V.need * SP + 0.6; }
-
-  /* ---------- painted pictures (art/, served at /pics/) ----------
-     The Mountain Kingdom layers already in the library are used now; the pictures ordered for this game (docs/art-orders/GAMES-SKY-1.md)
-     take over by file name the day they arrive. A wide picture is kept as its side-by-side slices (name-1, name-2 ...) and drawn slice by
-     slice (no big copy in memory). A picture that is missing simply leaves the drawn world in its place. */
-  var SKY_ART = { sky: ['ycw-k-sky', 3], far: ['ycw-k-far', 3], birds: ['ycw-k-birds', 1], summit: ['ycw-k-summit', 3], trail: ['ycw-k-trail', 4],
-    open: ['sky-open', 1], gorge: ['sky-gorge', 1], lantern: ['sky-lantern-lit', 1], eagleUp: ['sky-eagle-up', 1], eagleDown: ['sky-eagle-down', 1],
-    summitBridge: ['sky-summit-bridge', 1], trailMap: ['sky-trail-map', 1], c1: ['sky-ch1', 1], c2: ['sky-ch2', 1], c3: ['sky-ch3', 1], c4: ['sky-ch4', 1], c5: ['sky-ch5', 1], c6: ['sky-ch6', 1] };
-  /* the ordered pictures that are in art/pics: add each name here (value 1) in the pull request that adds it to the art library */
-  var SKY_HAVE = {};
-  var ART = {};
-  function loadArt() {
-    Object.keys(SKY_ART).forEach(function (k) {
-      if (k in ART) return; ART[k] = null;
-      var d = SKY_ART[k], n = d[1], imgs = [], left = n, bad = false;
-      if (/^sky-/.test(d[0]) && !SKY_HAVE[d[0]]) return;   /* ordered, not in the art library yet (docs/art-orders/GAMES-SKY-1.md): never asked for */
-      for (var i = 1; i <= n; i++) { var im = new Image(); im.decoding = 'async';
-        im.onload = function () { if (--left === 0 && !bad) ART[k] = imgs; }; im.onerror = function () { bad = true; };
-        im.src = '/pics/' + (n > 1 ? d[0] + '-' + i : d[0]) + '.webp'; imgs.push(im); }
-    });
-  }
-  function artW(imgs) { return imgs.reduce(function (a, im) { return a + im.naturalWidth; }, 0); }
-  function drawArt(imgs, x, y, w, h) { var W0 = artW(imgs), cx = x; imgs.forEach(function (im) { var sw = w * im.naturalWidth / W0; X.drawImage(im, cx, y, sw + 0.6, h); cx += sw; }); }
-  function cover(imgs, anchorY, frac, extra) {   /* fill the screen; the picture's line at height frac sits at screen height anchorY */
-    var W0 = artW(imgs), H0 = imgs[0].naturalHeight, sc = Math.max(V.w * (1 + (extra || 0)) / W0, V.h / H0), w = W0 * sc, h = H0 * sc;
-    var y = anchorY == null ? (V.h - h) / 2 : Math.min(0, Math.max(V.h - h, anchorY - frac * h)), x = (V.w - w) / 2;
-    drawArt(imgs, x, y, w, h); return { x: x, y: y, w: w, h: h };
-  }
-
-  function sky() {
-    if (ART.sky) { cover(ART.sky, null, 0, 0.14); return; }
-    var g = X.createLinearGradient(0, 0, 0, V.h * 0.62); g.addColorStop(0, '#5fb1ec'); g.addColorStop(1, '#cfeaf9'); X.fillStyle = g; X.fillRect(0, 0, V.w, V.h);
-    var sx = V.w * 0.84, sy = V.h * 0.12, sg = X.createRadialGradient(sx, sy, 4, sx, sy, V.h * 0.35); sg.addColorStop(0, 'rgba(255,248,214,.95)'); sg.addColorStop(0.15, 'rgba(255,236,170,.5)'); sg.addColorStop(1, 'rgba(255,236,170,0)'); X.fillStyle = sg; X.fillRect(0, 0, V.w, V.h);
-  }
-  function mountains() {
-    if (ART.far) { var W0 = artW(ART.far), H0 = ART.far[0].naturalHeight, L0 = 0.08, R0 = 0.92, w = V.w * 1.1 / (R0 - L0), h = H0 * w / W0, px = -(V.camZ + 6) * 2.5;
-      var fx = (V.w - w) / 2 + px, lo = V.w - R0 * w, hi = -L0 * w; fx = Math.max(lo, Math.min(hi, fx));   /* the painted peaks run from about 8% to 92% of the picture: only that part ever shows (playtest #1252) */
-      drawArt(ART.far, fx, HZ() + 18 - h * 0.92, w, h); return; }
-    var layers = [['#9cb9d6', 0.2, 0.34, 0.02], ['#7fa3c4', 0.3, 0.38, 0.05], ['#6a91b3', 0.42, 0.43, 0.09]];
-    layers.forEach(function (L, li) {
-      var base = V.h * L[2], amp = V.h * L[1], shift = (V.camZ + 6) * L[3] * 30;
-      X.beginPath(); X.moveTo(0, V.h); var pk = [];
-      for (var i = -1; i <= 12; i++) { var x = (i / 11) * V.w * 1.1 - shift % (V.w / 11) - V.w * 0.05, y = base - amp * (0.35 + 0.65 * rnd(i + li * 31 + Math.floor(shift / (V.w / 11)))); pk.push([x, y]); X.lineTo(x, y); X.lineTo(x + V.w / 22, base - amp * 0.18 * rnd(i * 3 + li)); }
-      X.lineTo(V.w, V.h); X.closePath(); X.fillStyle = L[0]; X.fill();
-      if (li < 2) { X.fillStyle = 'rgba(255,255,255,.85)'; pk.forEach(function (p) { if (p[1] < base - amp * 0.7) { X.beginPath(); X.moveTo(p[0], p[1]); X.lineTo(p[0] - 14, p[1] + 16); X.lineTo(p[0] + 14, p[1] + 16); X.closePath(); X.fill(); } }); }
-    });
-  }
-  function clouds() {
-    if (ART.sky) return;
-    X.fillStyle = 'rgba(255,255,255,.75)';
-    for (var i = 0; i < 6; i++) { var x = ((rnd(i) * V.w * 1.4 + V.t * (6 + i * 2)) % (V.w * 1.4)) - V.w * 0.2, y = V.h * (0.06 + 0.18 * rnd(i + 9)), s = 30 + 40 * rnd(i + 4);
-      X.beginPath(); X.ellipse(x, y, s * 1.8, s * 0.55, 0, 0, Math.PI * 2); X.ellipse(x + s, y - s * 0.25, s * 1.1, s * 0.5, 0, 0, Math.PI * 2); X.fill(); }
-  }
-  function valley() {
-    var hz = HZ() + (V.camY) * F() / 200, g = X.createLinearGradient(0, hz, 0, V.h); g.addColorStop(0, '#a9d3e6'); g.addColorStop(1, '#5f9fb4'); X.fillStyle = g; X.fillRect(0, hz, V.w, V.h - hz);
-    var pts = [], pts2 = [];
-    for (var z = Math.max(V.camZ + 1, -10); z < V.camZ + 220; z += 4) { var cx = Math.sin(z * 0.035) * 14, p1 = P(cx - 5, -46, z), p2 = P(cx + 5, -46, z); if (p1 && p2) { pts.push(p1); pts2.unshift(p2); } }
-    if (pts.length > 2) { X.beginPath(); X.moveTo(pts[0][0], pts[0][1]); pts.concat(pts2).forEach(function (p) { X.lineTo(p[0], p[1]); }); X.closePath(); X.fillStyle = 'rgba(220,244,255,.55)'; X.fill(); }
-    var sg = X.createLinearGradient(0, hz - 40, 0, hz + 70); sg.addColorStop(0, 'rgba(232,244,250,0)'); sg.addColorStop(0.45, 'rgba(232,244,250,.85)'); sg.addColorStop(1, 'rgba(232,244,250,0)'); X.fillStyle = sg; X.fillRect(0, hz - 40, V.w, 110);   /* soft mist where the painted peaks meet the valley */
-    var mg = X.createLinearGradient(0, hz, 0, V.h); mg.addColorStop(0, 'rgba(235,248,255,.0)'); mg.addColorStop(0.5, 'rgba(235,248,255,.35)'); mg.addColorStop(1, 'rgba(235,248,255,.0)'); X.fillStyle = mg; X.fillRect(0, hz, V.w, V.h - hz);
-  }
-  function pine(x, z, s) { var b = P(x, 0, z), t = P(x, 3.2 * s, z); if (!b || !t) return; var w = 1.1 * s * b[2]; X.fillStyle = '#2f7a4a'; X.beginPath(); X.moveTo(t[0], t[1]); X.lineTo(b[0] - w, b[1]); X.lineTo(b[0] + w, b[1]); X.closePath(); X.fill(); X.fillStyle = '#3e9459'; X.beginPath(); X.moveTo(t[0], t[1]); X.lineTo(b[0] - w * 0.15, b[1]); X.lineTo(b[0] + w, b[1]); X.closePath(); X.fill(); }
-  function cliffs() {
-    var E = endZ();
-    /* the far cliff: a plateau across the gorge (rock face in the sun, layered, darker toward the valley), meadow and pines on top, two stone
-       pillars with lanterns; the deep valley shows on both sides of it */
-    var a = P(-7, 0, E), b = P(7, 0, E), c = P(4, -34, E + 4), d = P(-4, -34, E + 4);
-    if (a && b && c && d) { var fg = X.createLinearGradient(0, a[1], 0, c[1]); fg.addColorStop(0, '#b39a78'); fg.addColorStop(0.3, '#8d8070'); fg.addColorStop(1, 'rgba(150,180,200,0)'); quad([a, b, c, d], fg);
-      X.strokeStyle = 'rgba(90,75,55,.28)'; X.lineWidth = 1.2; for (var k = 1; k < 7; k++) { var y = -k * 2.6 - rnd(k) * 1.2, l = P(-6.5 + k * 0.35, y, E + k * 0.1), r = P(6.5 - k * 0.35, y, E + k * 0.1); if (l && r) { X.beginPath(); X.moveTo(l[0], l[1]); X.lineTo(r[0], r[1] + (rnd(k + 3) - 0.5) * 4); X.stroke(); } } }
-    var t1 = P(-7, 0, E), t2 = P(7, 0, E), t3 = P(12, 0, E + 50), t4 = P(-12, 0, E + 50);
-    if (t1 && t2 && t3 && t4) { var mg = X.createLinearGradient(0, t3[1], 0, t1[1]); mg.addColorStop(0, '#9cc77a'); mg.addColorStop(1, '#6faa55'); quad([t1, t2, t3, t4], mg); }
-    for (var i = 0; i < 10; i++) pine(-3.2 - rnd(i) * 7, E + 3 + rnd(i + 2) * 26, 0.7 + rnd(i + 5) * 0.5), pine(3.2 + rnd(i + 7) * 7, E + 3 + rnd(i + 3) * 26, 0.7 + rnd(i + 8) * 0.5);
-    drawPillars(E);
-  }
-  function drawPillars(E) {
-    [-2.2, 2.2].forEach(function (x) {
-      quad([P(x - 0.35, 0, E + 0.5), P(x + 0.35, 0, E + 0.5), P(x + 0.35, 2.4, E + 0.5), P(x - 0.35, 2.4, E + 0.5)], '#c9b48f');
-      var l = P(x, 2.75, E + 0.5); if (l) { var lit = V.done > 0, r = Math.max(3, 0.3 * l[2]);
-        if (lit && ART.lantern) X.drawImage(ART.lantern[0], l[0] - r * 2.2, l[1] - r * 2.6, r * 4.4, r * 4.4);
-        else { X.fillStyle = '#6d5a3c'; X.beginPath(); X.moveTo(l[0] - r * 1.15, l[1] - r * 0.9); X.lineTo(l[0], l[1] - r * 1.9); X.lineTo(l[0] + r * 1.15, l[1] - r * 0.9); X.closePath(); X.fill();
-          X.fillStyle = lit ? '#ffd65a' : '#a8946d'; X.fillRect(l[0] - r * 0.8, l[1] - r * 0.9, r * 1.6, r * 1.8); X.fillStyle = '#6d5a3c'; X.fillRect(l[0] - r * 0.95, l[1] + r * 0.9, r * 1.9, r * 0.3); }
-        if (lit) { var gg = X.createRadialGradient(l[0], l[1], 1, l[0], l[1], r * 6); gg.addColorStop(0, 'rgba(255,220,110,.8)'); gg.addColorStop(1, 'rgba(255,220,110,0)'); X.fillStyle = gg; X.fillRect(l[0] - r * 6, l[1] - r * 6, r * 12, r * 12); } }
-    });
-  }
-  function pillars() { drawPillars(endZ()); }   /* the two stone pillars and lanterns of the far landing, over a painted cliff */
-  function mapArt() {
-    var g = X.createLinearGradient(0, 0, 0, V.h); g.addColorStop(0, '#78bff0'); g.addColorStop(1, '#d9f0fb'); X.fillStyle = g; X.fillRect(0, 0, V.w, V.h);
-    if (ART.trailMap) { var im = ART.trailMap[0], h = V.h, w = im.naturalWidth * h / im.naturalHeight; X.drawImage(im, (V.w - w) / 2, 0, w, h); }
-    else cover(ART.trail, null, 0);
-  }
-  function nearCliff() {
-    if (V.camZ > -0.3) return;
-    quad([P(-60, 0, Math.max(V.camZ + 0.3, -60)), P(60, 0, Math.max(V.camZ + 0.3, -60)), P(60, 0, 0), P(-60, 0, 0)], '#86c06a');
-    quad([P(-60, 0, 0), P(60, 0, 0), P(60, -0.6, 0), P(-60, -0.6, 0)], '#8d7c66');
-    for (var i = 0; i < 8; i++) { var z = -1 - rnd(i + 40) * 8; if (z > V.camZ + 1) { pine(-4 - rnd(i + 41) * 12, z, 0.7 + rnd(i) * 0.4); pine(4 + rnd(i + 42) * 12, z, 0.7 + rnd(i + 1) * 0.4); } }
-  }
-  function ropes() {
-    var E = endZ();
-    [-1.9, 1.9].forEach(function (x) {
-      X.beginPath(); var started = false;
-      for (var k = 0; k <= 30; k++) { var z = k / 30 * E, sag = Math.sin(k / 30 * Math.PI) * 0.45, p = P(x + swayX(z), 1.1 - sag, z); if (!p) { started = false; continue; } if (!started) { X.moveTo(p[0], p[1]); started = true; } else X.lineTo(p[0], p[1]); }
-      X.strokeStyle = '#7a5a36'; X.lineWidth = 2.2; X.stroke();
-    });
-    [0, E].forEach(function (z) { [-1.9, 1.9].forEach(function (x) { quad([P(x - 0.12, 0, z), P(x + 0.12, 0, z), P(x + 0.12, 1.3, z), P(x - 0.12, 1.3, z)], '#6b4d2c'); }); });
-  }
-  function stone(i, lift, glow, ghost, warn) {
-    var z = i * SP + SP / 2, sx = swayX(z), y = lift + raiseOf(i), x0 = -SW / 2 + sx, x1 = SW / 2 + sx, z0 = z - SD / 2, z1 = z + SD / 2;
-    var top = [P(x0, y + SH, z0), P(x1, y + SH, z0), P(x1, y + SH, z1), P(x0, y + SH, z1)], front = [P(x0, y + SH, z0), P(x1, y + SH, z0), P(x1, y, z0), P(x0, y, z0)];
-    if (ghost) { X.lineWidth = 1.5; quad(front, 'rgba(90,80,70,.28)'); quad(top, warn ? 'rgba(255,190,170,.6)' : 'rgba(215,203,180,.55)', warn ? 'rgba(220,90,70,.85)' : 'rgba(255,255,255,.7)'); return; }
-    var shade = 0.92 + 0.16 * rnd(i + 3);
-    quad(front, 'rgb(' + Math.round(150 * shade) + ',' + Math.round(126 * shade) + ',' + Math.round(96 * shade) + ')');
-    quad(top, glow > 0 ? 'rgba(' + Math.round(214 + 41 * glow) + ',' + Math.round(190 + 30 * glow) + ',' + Math.round(140 - 40 * glow) + ',1)' : 'rgb(' + Math.round(208 * shade) + ',' + Math.round(186 * shade) + ',' + Math.round(150 * shade) + ')', 'rgba(90,70,40,.35)');
-    if (wetOf(i)) { quad(top, 'rgba(40,120,170,.42)'); quad(front, 'rgba(40,110,160,.45)'); }
-  }
-  function bridge() {
-    var n = V.need, from = Math.max(0, Math.floor((V.camZ) / SP) - 1);
-    for (var i = Math.min(n - 1, from + 60); i >= from; i--) {
-      var L = V.laid[i];
-      if (L) { var age = V.t - L, lift = V.reduce ? 0 : Math.max(0, 2.2 * (1 - age / 0.28)), glow = Math.max(0, 1 - age / 1.2); stone(i, lift, glow, false); }
-      else stone(i, 0, 0, true, i === V.stones && V.t - V.miss < 0.9);
-    }
-  }
-  function eagle() {
-    if (V.eagle < 0) return; var a = (V.t - V.eagle) / 1.8; if (a > 1) { V.eagle = -1; return; }
-    var x = V.w * (1.1 - 1.3 * a), y = V.h * (0.22 - 0.08 * Math.sin(a * Math.PI)), s = Math.min(V.w, V.h) * 0.05, f = Math.sin(V.t * 14) * 0.6;
-    if (ART.eagleUp && ART.eagleDown) { var im = (f > 0 ? ART.eagleUp : ART.eagleDown)[0], ew = Math.min(V.w, V.h) * 0.32; X.drawImage(im, x - ew / 2, y - ew / 3, ew, ew * 2 / 3); return; }
-    if (ART.birds) { var bw = Math.min(V.w * 0.42, 520), bh = bw / 2; X.drawImage(ART.birds[0], x - bw / 2, y - bh / 2 + Math.sin(V.t * 3) * 6, bw, bh); return; }
-    X.fillStyle = '#5b3d22'; X.beginPath(); X.moveTo(x, y); X.quadraticCurveTo(x + s, y - s * f, x + s * 2.2, y - s * 0.4 * f); X.quadraticCurveTo(x + s, y + s * 0.15, x, y + s * 0.2);
-    X.quadraticCurveTo(x - s, y + s * 0.15, x - s * 2.2, y - s * 0.4 * f); X.quadraticCurveTo(x - s, y - s * f, x, y); X.fill();
-    X.fillStyle = '#f4efe2'; X.beginPath(); X.arc(x - s * 0.15, y - s * 0.05, s * 0.18, 0, Math.PI * 2); X.fill();
-  }
-  function sparks(dt) {
-    V.burst = V.burst.filter(function (p) { p.t += dt; return p.t < p.life; });
-    V.burst.forEach(function (p) { var k = p.t / p.life; X.globalAlpha = 1 - k; X.fillStyle = p.c; X.beginPath(); X.arc(p.x + p.vx * p.t, p.y + p.vy * p.t + 160 * p.t * p.t, p.r * (1 - k * 0.5), 0, Math.PI * 2); X.fill(); });
-    X.globalAlpha = 1;
-  }
-  function burstAt(x, y, n, colors) { if (V.reduce) return; for (var i = 0; i < n; i++) { var a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 220; V.burst.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 120, r: 2 + Math.random() * 4, t: 0, life: 0.6 + Math.random() * 0.6, c: colors[i % colors.length] }); } }
-
-  /* ---------- THE SKY BRIDGES GROWS (board row G-E1G, HoS 2026-12-02: "the game builds on itself ... different levels, different stories,
-     different goals"; design docs/games/designs/G-E1G.md). Each chapter adds one new thing to DO with his answers, and the Summit Road brings
-     them back together. A twist never takes a stone away, never slows him down, and never runs a clock while he is still getting facts
-     wrong (the speed light waits until he has 8 of 10 right).
-       c2 The River Gorge: the river rises a notch every 4 answers; a run of 3 or more right in a row lifts that run's stones high and dry.
-       c3 The Pine Cliffs: fog hides the far cliff; every right fact hangs a lantern; 5 in a row blows the fog away; 2 misses close together bring it back.
-       c4 The High Falls: a gust at stone 6 and 13 sways the bridge; 5 right in a row during a gust ties the anchor ropes.
-       c5 The Eagle Peaks: a speed light runs along the rope at his own best speed; ahead of it at stone 9 and 17, the eagle lifts him.
-       c6 The Summit Road: the river, a gust at stone 10, and the speed light to stone 17. */
-  var TW = { c2: 'river', c3: 'fog', c4: 'wind', c5: 'pace', c6: 'all' };
-  function nowMs() { return window.performance && performance.now ? performance.now() : Date.now(); }
-  function setupTwist(o) {
-    V.tws = null; V.tw = o.mode === 'place' ? '' : (TW[o.ch] || '');
-    if (!V.tw) return;
-    var all = V.tw === 'all', need = V.need, T = { kind: V.tw, river: V.tw === 'river' || all, fogOn: V.tw === 'fog', wind: V.tw === 'wind' || all, pace: V.tw === 'pace' || all,
-      water: -1.2, waterT: -1.2, dry: {}, run0: 0, lifted: -9, fog: 1, fogT: 1, cleared: false, everCleared: false, misses: [], lamp: {}, gustAt: [], gust: null, anchored: [], amp: 0, ampT: 0,
-      n: 0, ok: 0, last: [], woke: false, paceOn: false, p0: 0, b0: 0, per: 3300, rides: 0, checks: [], gi: 0, gusts: 0, step: 1.45 / Math.max(1, need / 4) };
-    if (V.tw === 'wind') for (var g = 6; g <= need - 5; g += 7) T.gustAt.push(g);   /* 6 and 13 (and 20 in hard mode): always room for 5 in a row after */
-    if (all) T.gustAt = need >= 30 ? [10, 20] : [10];
-    if (V.tw === 'pace') for (var c = 9; c <= need - 3; c += 8) T.checks.push(c);   /* 9 and 17 (and 25): the ride ends before the end card */
-    if (all) T.checks = [need - 3];
-    var st0 = window.TLGAME.state(), v = st0 && st0.view, lv = o.level && v ? v.levels.filter(function (l) { return l.id === o.level.id; })[0] : null;
-    var goal = ((v && v.target) || 3000) * (st0 && st0.push ? 0.8 : 1), base = lv && lv.best ? Math.min(lv.best, goal) : goal * 0.85;
-    T.per = base + 300;   /* his best (no slower than the goal; a little faster than the goal before he has a best) per fact, plus the quarter second the core waits between facts */
-    V.tws = T;
-  }
-  function paceAt() { var T = V.tws; if (!T || !T.paceOn) return -1; return Math.min(V.need, T.b0 + (nowMs() - T.p0) / T.per); }
-  function twistAnswer(r, api) {
-    var T = V.tws; if (!T) return;
-    T.n++; if (r.ok) T.ok++; T.last.push(r.ok ? 1 : 0); if (T.last.length > 10) T.last.shift();
-    var sfx = function (n) { try { api && api.sfx && api.sfx(n); } catch (e) {} };
-    if (T.river) {
-      if (T.n % 4 === 0) T.waterT = Math.min(0.25, T.waterT + T.step);
-      if (!r.ok) T.run0 = V.stones;   /* a new run starts at the next stone */
-      else if (r.streak >= 3) { var up = 0; for (var i = Math.max(T.run0, V.stones - r.streak); i < V.stones; i++) if (T.dry[i] == null) { T.dry[i] = V.t; up++; } if (up) { T.lifted = V.t; sfx('slide'); } }
-    }
-    if (T.fogOn) {
-      if (r.ok) T.lamp[V.stones - 1] = { t: V.t, s: Math.min(1, 0.4 + r.streak * 0.12) };
-      if (!r.ok) { T.misses.push(T.n); T.misses = T.misses.filter(function (m) { return m > T.n - 5; }); }
-      if (T.cleared && T.misses.length >= 2) { T.cleared = false; T.fogT = 0.6; T.misses = []; }   /* 2 misses close together: the fog drifts back */
-      if (!T.cleared) {
-        if (r.ok && r.streak >= 5) { T.cleared = true; T.everCleared = true; T.fogT = 0; T.misses = []; sfx('star'); burstAt(V.w * 0.5, HZ(), 24, ['#ffffff', '#fff3c4', '#ffd65a']); }
-        else T.fogT = r.ok ? Math.max(0, 1 - r.streak / 5) : Math.max(T.fogT, 0.75);
-      }
-    }
-    if (T.wind) {
-      if (T.gust) {
-        T.gust.got = r.ok ? T.gust.got + 1 : 0;
-        if (T.gust.got >= 5) { T.anchored.push(V.stones - 1); T.gust = null; T.ampT = 0; sfx('snap'); var pa = P(0, SH, (V.stones - 0.5) * SP); if (pa) burstAt(pa[0], pa[1], 16, ['#ffd65a', '#f2b544', '#ffffff']); }
-      }
-      if (r.ok && T.gi < T.gustAt.length && V.stones >= T.gustAt[T.gi]) {   /* a gust still blowing then passes, and the next one is a fresh chance */ T.gi++; T.gusts++; T.gust = { got: 0, at: V.stones }; T.ampT = 1; sfx('slide'); }
-    }
-    if (T.pace) {
-      var good = T.last.length >= 5 && T.last.reduce(function (a, b) { return a + b; }, 0) / T.last.length >= 0.8; if (good) T.woke = true;   /* 8 of his last 10 */
-      if (good && !T.paceOn) { T.paceOn = true; T.p0 = nowMs(); T.b0 = V.stones; }
-      else if (!good && T.paceOn) T.paceOn = false;   /* never a clock while he is getting facts wrong */
-      if (r.ok && T.checks.indexOf(V.stones) >= 0) {
-        if (T.paceOn && V.stones >= paceAt()) { T.rides++; V.eagle = V.t; V.ride = V.t; sfx('streak'); }
-        if (T.paceOn) { T.p0 = nowMs(); T.b0 = V.stones; }
-      }
-    }
-  }
-  function twistTick(dt) {
-    var T = V.tws; if (!T) return; var k = V.reduce ? 1 : Math.min(1, dt * 3);
-    T.water += (T.waterT - T.water) * k; T.fog += (T.fogT - T.fog) * Math.min(1, dt * 2.2); T.amp += (T.ampT - T.amp) * Math.min(1, dt * 2);
-  }
-  function twistBusy() {
-    var T = V.tws; if (!T) return V.ride != null && V.t - V.ride < 1.6;
-    return T.amp > 0.01 || Math.abs(T.water - T.waterT) > 0.01 || Math.abs(T.fog - T.fogT) > 0.01 || V.t - T.lifted < 0.6 || (V.ride != null && V.t - V.ride < 1.6);
-  }
-  function dryCount() { var T = V.tws; return T ? Object.keys(T.dry).length : 0; }
-  function swayX(z) { var T = V.tws; if (!T || T.amp < 0.005 || V.reduce) return 0; return T.amp * 0.6 * Math.sin(V.t * 2.3) * Math.sin(Math.PI * Math.max(0, Math.min(1, z / endZ()))); }
-  function raiseOf(i) { var T = V.tws; if (!T || !T.river || T.dry[i] == null) return 0; var a = V.reduce ? 1 : Math.min(1, (V.t - T.dry[i]) / 0.35); return 0.7 * (1 - (1 - a) * (1 - a)); }
-  function wetOf(i) { var T = V.tws; return !!(T && T.river && V.laid[i] && T.dry[i] == null); }
-  function water() {
-    var T = V.tws; if (!T || !T.river) return; var E = endZ(), y = T.water, z0 = Math.max(V.camZ + 0.4, 0.05);
-    quad([P(-9, y, z0), P(9, y, z0), P(9, y, E - 0.1), P(-9, y, E - 0.1)], 'rgba(64,150,205,.62)');
-    X.strokeStyle = 'rgba(235,250,255,.55)'; X.lineWidth = 1.5;
-    for (var k = 0; k < 7; k++) { var z = z0 + ((k * 2.3 + V.t * 0.8) % Math.max(1, E - z0)), a = P(-7 + Math.sin(k) * 2, y, z), b = P(-4 + Math.sin(k) * 2, y, z), c = P(4 + Math.cos(k) * 2, y, z + 0.6), d = P(7 + Math.cos(k) * 2, y, z + 0.6);
-      if (a && b) { X.beginPath(); X.moveTo(a[0], a[1]); X.lineTo(b[0], b[1]); X.stroke(); } if (c && d) { X.beginPath(); X.moveTo(c[0], c[1]); X.lineTo(d[0], d[1]); X.stroke(); } }
-  }
-  var GLOW = {};
-  function glowSprite(c0, c1) {   /* one soft light drawn once and reused (a gradient per lantern per frame is slow on a Chromebook) */
-    var key = c0 + c1; if (GLOW[key]) return GLOW[key];
-    var cv = document.createElement('canvas'); cv.width = cv.height = 64; var g = cv.getContext('2d'), gr = g.createRadialGradient(32, 32, 1, 32, 32, 32);
-    gr.addColorStop(0, c0); gr.addColorStop(0.35, c1); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); GLOW[key] = cv; return cv;
-  }
-  function lanterns(glow) {
-    var T = V.tws; if (!T || !T.fogOn) return;
-    Object.keys(T.lamp).forEach(function (k) {
-      var i = Number(k), L = T.lamp[k], z = i * SP + SP / 2, x = (i % 2 ? 1.75 : -1.75) + swayX(z), base = P(x, SH, z), top0 = P(x, 1.25, z); if (!base || !top0) return;
-      var u = Math.max(2, top0[2] * 0.09);
-      if (!glow) { X.strokeStyle = '#5b4426'; X.lineWidth = Math.max(1, top0[2] * 0.04); X.beginPath(); X.moveTo(base[0], base[1]); X.lineTo(top0[0], top0[1]); X.stroke();
-        X.fillStyle = '#6d5a3c'; X.beginPath(); X.moveTo(top0[0] - u * 1.2, top0[1] - u); X.lineTo(top0[0], top0[1] - u * 2); X.lineTo(top0[0] + u * 1.2, top0[1] - u); X.closePath(); X.fill(); X.fillRect(top0[0] - u, top0[1] + u, u * 2, u * 0.35); return; }
-      var on = Math.min(1, (V.t - L.t) / 0.25), r = Math.max(3, top0[2] * (0.06 + 0.07 * L.s)) * on;
-      X.drawImage(glowSprite('rgba(255,226,130,.95)', 'rgba(255,210,100,.45)'), top0[0] - r * 3, top0[1] - r * 3, r * 6, r * 6); X.fillStyle = '#fff1b8'; X.beginPath(); X.arc(top0[0], top0[1], Math.max(2, r * 0.35), 0, Math.PI * 2); X.fill();
-    });
-  }
-  function fog() {
-    var T = V.tws; if (!T || !T.fogOn || T.fog < 0.02) return;
-    var bz = Math.max(0, V.stones) * SP, fp = P(0, SH, bz + 1.2), foot = fp ? Math.min(V.h, fp[1]) : V.h * 0.7, a = T.fog * 0.93;
-    var g = X.createLinearGradient(0, 0, 0, foot); g.addColorStop(0, 'rgba(238,243,247,' + a + ')'); g.addColorStop(Math.min(0.95, (HZ() + V.h * 0.06) / Math.max(1, foot)), 'rgba(238,243,247,' + a + ')'); g.addColorStop(1, 'rgba(238,243,247,0)');
-    X.fillStyle = g; X.fillRect(0, 0, V.w, foot);
-    X.fillStyle = 'rgba(255,255,255,' + (0.25 * T.fog) + ')';
-    for (var i = 0; i < 3; i++) { var x = ((rnd(i + 70) * V.w * 1.5 + V.t * (10 + i * 4)) % (V.w * 1.5)) - V.w * 0.25, y = HZ() + V.h * (0.02 + 0.1 * rnd(i + 80)); X.beginPath(); X.ellipse(x, y, V.w * 0.18, V.h * 0.035, 0, 0, Math.PI * 2); X.fill(); }
-  }
-  function anchors() {
-    var T = V.tws; if (!T || !T.wind) return;
-    T.anchored.forEach(function (i) { var z = i * SP + SP / 2; [-1, 1].forEach(function (s0) {
-      var a = P(s0 * SW / 2 + swayX(z), SH * 0.5, z), b = P(s0 * 7, -4, z + 0.8); if (!a || !b) return;
-      X.strokeStyle = '#e0a92c'; X.lineWidth = Math.max(2, a[2] * 0.06); X.beginPath(); X.moveTo(a[0], a[1]); X.lineTo(b[0], b[1]); X.stroke(); }); });
-    if (T.amp > 0.05 && !V.reduce) { X.strokeStyle = 'rgba(255,255,255,' + (0.55 * T.amp) + ')'; X.lineWidth = 2; X.lineCap = 'round';
-      for (var k = 0; k < 9; k++) { var y = V.h * (0.2 + 0.6 * rnd(k + 90)), x = ((V.t * 520 + rnd(k + 91) * V.w * 2) % (V.w * 1.4)) - V.w * 0.2, l = 40 + 60 * rnd(k + 92); X.beginPath(); X.moveTo(x, y); X.quadraticCurveTo(x + l * 0.6, y - 6, x + l, y); X.stroke(); }
-      X.lineCap = 'butt'; }
-  }
-  function paceLight() {
-    var p = paceAt(); if (p < 0) return; var z = p * SP, q = P(1.9 + swayX(z), 1.1 - Math.sin(Math.min(1, z / endZ()) * Math.PI) * 0.45 + 0.1, z); if (!q) return;
-    var r = Math.max(5, q[2] * 0.22); X.drawImage(glowSprite('rgba(225,245,255,.95)', 'rgba(140,205,255,.55)'), q[0] - r * 3, q[1] - r * 3, r * 6, r * 6);
-    X.fillStyle = '#ffffff'; X.strokeStyle = '#3f8fd6'; X.lineWidth = 2; X.beginPath(); X.arc(q[0], q[1], Math.max(4, r * 0.45), 0, Math.PI * 2); X.fill(); X.stroke();
-  }
-
-  /* ---------- the cast: the boy (the player) and Reb Ezra (the guide) ----------
-     HoS 2026-12-02: "assume we are going to get 3D characters eventually; for now ... create placeholders". Both are loaded ONLY by their shared
-     id (docs/games/ART-KIT.md: game-boy, game-guide) through charArt(): the day a picture is in art/pics as <id>-flat.webp, add its id to
-     CHAR_HAVE and it replaces the stand-in drawn here; the real 3D characters switch in the same one place. */
-  var CHAR_HAVE = {}, CHARS = {};
-  function charArt(id) {
-    if (!CHAR_HAVE[id]) return null;
-    if (!(id in CHARS)) { CHARS[id] = null; var im = new Image(); im.decoding = 'async'; im.onload = function () { CHARS[id] = im; }; im.src = '/pics/' + id + '-flat.webp'; }
-    return CHARS[id];
-  }
+  /* ---------- THE WORLD (master prompt 3.1; design docs/games/designs/G-E1G-v31.md) ----------
+     Sky islands in a gold morning above a sea of cloud. THE NUMBER HE ANSWERS IS THE LENGTH OF THE BEAM: the gap is exactly the answer
+     wide, so the right number spans it, a smaller one lands short by exactly the difference (that piece glows) and a bigger one sticks out.
+     He sees the gap, but nothing in it can be counted: its width is chosen at random (never from the answer), each gap has its own plank
+     size (width / answer), and there is no stub, saw, tick or preview, so earlier landings give no ruler. Built on the kit (TLStage, Look A): painted surfaces only, one sun, cut-outs face the camera. */
+  var V = null, GG = { stones: 0 };
+  var CHAR_HAVE = { 'game-boy': 1, 'game-guide': 1 };
   function charSrc(id) { return CHAR_HAVE[id] ? '/pics/' + id + '-flat.webp' : ''; }
-  function drawBoy(x, foot, h, walk) {   /* the stand-in boy, seen from behind as he walks the bridge */
-    var im = charArt('game-boy'); if (im) { var w = h * im.naturalWidth / im.naturalHeight; X.drawImage(im, x - w / 2, foot - h, w, h); return; }
-    var u = h / 10, sw0 = walk ? Math.sin(V.t * 9) : 0;
-    X.fillStyle = 'rgba(30,40,50,.22)'; X.beginPath(); X.ellipse(x, foot, u * 1.8, u * 0.45, 0, 0, Math.PI * 2); X.fill();
-    X.fillStyle = '#2b2f3a'; X.fillRect(x - u * 1.05, foot - u * 4.4 - sw0 * u * 0.3, u * 0.9, u * 4.4 + sw0 * u * 0.3); X.fillRect(x + u * 0.15, foot - u * 4.4 + sw0 * u * 0.3, u * 0.9, u * 4.4 - sw0 * u * 0.3);
-    X.fillStyle = '#15171c'; X.fillRect(x - u * 1.15, foot - u * 0.45 - sw0 * u * 0.3, u * 1.05, u * 0.45); X.fillRect(x + u * 0.1, foot - u * 0.45 + sw0 * u * 0.3, u * 1.05, u * 0.45);
-    X.fillStyle = '#f7f7f4'; X.beginPath(); X.moveTo(x - u * 1.5, foot - u * 4.2); X.lineTo(x + u * 1.5, foot - u * 4.2); X.lineTo(x + u * 1.35, foot - u * 7.4); X.lineTo(x - u * 1.35, foot - u * 7.4); X.closePath(); X.fill();
-    X.strokeStyle = 'rgba(120,130,140,.35)'; X.lineWidth = 1; X.stroke();
-    X.fillStyle = '#eef0ee'; X.fillRect(x - u * 2.05, foot - u * 7.2 + sw0 * u * 0.4, u * 0.6, u * 2.9); X.fillRect(x + u * 1.45, foot - u * 7.2 - sw0 * u * 0.4, u * 0.6, u * 2.9);
-    X.fillStyle = '#e8c39e'; X.beginPath(); X.arc(x - u * 1.75, foot - u * 4.15 + sw0 * u * 0.4, u * 0.32, 0, Math.PI * 2); X.arc(x + u * 1.75, foot - u * 4.15 - sw0 * u * 0.4, u * 0.32, 0, Math.PI * 2); X.fill();
-    X.strokeStyle = '#ffffff'; X.lineWidth = Math.max(1, u * 0.14); X.beginPath(); [-1.25, -1.05, 1.05, 1.25].forEach(function (dx) { X.moveTo(x + dx * u, foot - u * 4.3); X.lineTo(x + dx * u + (dx < 0 ? -0.1 : 0.1) * u, foot - u * 2.9); }); X.stroke();
-    X.fillStyle = '#e8c39e'; X.fillRect(x - u * 0.35, foot - u * 7.9, u * 0.7, u * 0.6);
-    X.fillStyle = '#4a3121'; X.beginPath(); X.arc(x, foot - u * 8.7, u * 1.05, 0, Math.PI * 2); X.fill();
-    X.fillStyle = '#1f3c78'; X.beginPath(); X.ellipse(x, foot - u * 9.45, u * 0.78, u * 0.38, 0, 0, Math.PI * 2); X.fill();
+  var GOLD = '#f2b640', BLUE = '#5fb4ea', WOOD = '#d8b48a';
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function easeIn(t) { t = Math.max(0, Math.min(1, t)); return t * t * t; }
+  function rnd0(seed) { var s = seed % 2147483647; if (s <= 0) s += 2147483646; return function () { s = s * 16807 % 2147483647; return (s - 1) / 2147483646; }; }
+  function img(src) { return new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = src; }); }
+  /* the parts of an answer the planks show: [[count, colour], ...]; right answers show what the fact is made of */
+  function parts(it, v, ok) {
+    var a = Number(it.d[0]), b = Number(it.d[1]), op = it.d[2] || it.op;
+    if (!ok) return [[v, WOOD]];
+    if (op === '+') return [[a, GOLD], [b, BLUE]];
+    if (op === '+?') return [[b - a, BLUE]];
+    if (op === '×') { var o = []; for (var i = 0; i < a; i++) o.push([b, i % 2 ? BLUE : GOLD]); return o; }
+    return [[v, GOLD]];
   }
-  function boy() {
-    if (V.mode === 'map' || V.mode === 'intro') return;
-    var i = V.stones - 1, z = i >= 0 ? i * SP + SP / 2 : -0.7, y = i >= 0 ? SH + raiseOf(i) : 0, sx = swayX(z), ride = V.ride != null ? (V.t - V.ride) / 1.6 : 2;
-    var riding = ride >= 0 && ride < 1; if (riding) y += Math.sin(ride * Math.PI) * 0.9;
-    var f = P(sx, y, z), hd = P(sx, y + 1.4, z); if (!f || !hd) return;
-    drawBoy(f[0], f[1], f[1] - hd[1], Math.abs(V.camZt - V.camZ) > 0.08);
-    if (riding) carrier(f[0], hd[1], f[1] - hd[1]);
+  /* ---------- 3D ---------- */
+  function build(S) {
+    var T = S.THREE, sc = S.scene; V.T = T;
+    S.camera.fov = 50; S.camera.near = 0.2; S.camera.far = 1200; S.camera.updateProjectionMatrix();
+    sc.fog = new T.Fog('#f6dfb4', 70, 380);
+    /* the cloud sea far below, and soft cloud banks drifting on it */
+    var sea = S.mesh(new T.PlaneGeometry(1600, 1600), 'snow', 60, 60, { noShadow: true, tint: '#f4e2c6' }); sea.rotation.x = -Math.PI / 2; sea.position.y = -22; sc.add(sea); V.sea = sea;
+    /* distant islands and peaks in the haze (far depth) */
+    var r = rnd0(7);
+    V.far = new T.Group(); sc.add(V.far);
+    for (var i = 0; i < 14; i++) { var R = 6 + r() * 14, isl = island(S, R * 2, R * 1.2, true); isl.position.set(-60 + i * 34 + r() * 20, -6 - r() * 10, -90 - r() * 120); isl.scale.setScalar(0.8 + r() * 0.8); V.far.add(isl); }
+    V.mid = new T.Group(); sc.add(V.mid);
+    for (i = 0; i < 8; i++) { var isl2 = island(S, 8 + r() * 6, 6, true); isl2.position.set(-20 + i * 26 + r() * 10, -3 - r() * 6, -34 - r() * 18); V.mid.add(isl2); decorate(S, isl2, r, 8, true); }
+    /* the near island he stands on, the crane, the boy and Reb Ezra */
+    V.chain = new T.Group(); sc.add(V.chain);
+    V.islands = []; V.x = 0;
+    V.near = island(S, 9, 6); V.near.position.set(-4.5, 0, 0); V.chain.add(V.near); decorate(S, V.near, r, 9); V.islands.push(V.near);
+    V.edge = 0;   /* x of the near cliff's edge */
+    crane(S);
+    V.bank = clouds(S);
+    V.boy = null; V.guide = null;
+    img('/pics/game-boy-flat.webp').then(function (im) { if (!V || !im) return; V.boy = S.cutout(im, 1.75); V.boy.position.set(V.edge - 1.6, 0, 0.9); V.chain.add(V.boy); });
+    img('/pics/game-guide-flat.webp').then(function (im) { if (!V || !im) return; V.guide = S.cutout(im, 1.85); V.guide.position.set(V.edge - 3.4, 0, -0.6); V.chain.add(V.guide); });
+    V.cloudImg = null; img('/pics/game-cloud-flat.webp').then(function (im) { if (!V || !im) return; V.cloudImg = im; puffs(S); });
+    /* the glow of the missing (or extra) piece after a miss */
+    V.glow = new T.Mesh(new T.BoxGeometry(1, 0.34, 1.5), S.mat('brass', 1, 1)); V.glow.material.emissive = new T.Color('#ff9a3a'); V.glow.material.emissiveIntensity = 1.4; V.glow.material.transparent = true; V.glow.visible = false; V.chain.add(V.glow);
+    S.follow(new T.Vector3(0, 0, 0));
+    S.onFrame(tick);
   }
-  function carrier(x, y, h) {   /* the eagle holds him by the shoulders for the ride to the next peak */
-    var s = h * 0.55, fl = Math.sin(V.t * 12) * 0.5;
-    X.fillStyle = '#5b3d22'; X.beginPath(); X.moveTo(x, y - s * 0.1); X.quadraticCurveTo(x + s, y - s * (0.8 + fl), x + s * 2.3, y - s * (0.3 + 0.4 * fl)); X.quadraticCurveTo(x + s, y + s * 0.1, x, y + s * 0.2);
-    X.quadraticCurveTo(x - s, y + s * 0.1, x - s * 2.3, y - s * (0.3 + 0.4 * fl)); X.quadraticCurveTo(x - s, y - s * (0.8 + fl), x, y - s * 0.1); X.fill();
-    X.fillStyle = '#f4efe2'; X.beginPath(); X.arc(x, y - s * 0.25, s * 0.2, 0, Math.PI * 2); X.fill(); X.fillStyle = '#e8a92e'; X.beginPath(); X.moveTo(x - s * 0.06, y - s * 0.12); X.lineTo(x + s * 0.06, y - s * 0.12); X.lineTo(x, y + s * 0.02); X.closePath(); X.fill();
+  function island(S, len, depth, far) {
+    var T = V.T, g = new T.Group();
+    var top = S.box(len, 1.1, depth, 'meadow', 3); top.position.y = -0.55; g.add(top);
+    var cliff = S.box(len - 0.3, 2.6, depth - 0.3, 'granite', 2.5); cliff.position.y = -2.4; g.add(cliff);
+    var under = S.mesh(new T.ConeGeometry(Math.max(len, depth) * 0.55, far ? len * 0.9 : 7, 9, 1), 'rock', 2, 2); under.rotation.x = Math.PI; under.scale.z = depth / Math.max(len, depth); under.position.y = -3.7 - (far ? len * 0.45 : 3.5); g.add(under);
+    if (far) { [top, cliff, under].forEach(function (m) { m.castShadow = false; }); }
+    g.userData.len = len; return g;
   }
+  function decorate(S, isl, r, len, far) {
+    var T = V.T, half = len / 2 - 0.8, picks = ['game-pine', 'game-pine-2', 'game-rock', 'game-house-2', 'game-pine', 'game-rock-2'];
+    var n = far ? 3 : 4;
+    for (var i = 0; i < n; i++) (function (id, x, z, s) {
+      S.model(id).then(function (m) { if (!m || !V) return; var b = new T.Box3().setFromObject(m), sz = b.getSize(new T.Vector3()), h = id.indexOf('house') >= 0 ? 2.6 : id.indexOf('pine') >= 0 ? 3.2 : 0.9; m.scale.setScalar(h * s / Math.max(0.01, sz.y)); m.position.set(x, 0, z); m.rotation.y = r() * 6.28; if (far) m.traverse(function (k) { k.castShadow = false; }); isl.add(m); });
+    })(picks[Math.floor(r() * picks.length)], (r() - 0.5) * 2 * (half - 1) - (far ? 0 : 1.2), -1.2 - r() * 1.6, 0.8 + r() * 0.5);
+  }
+  function crane(S) {
+    var T = V.T, g = new T.Group();
+    var post = S.box(0.34, 3.6, 0.34, 'wood', 1); post.position.set(-0.7, 1.8, -1.0); g.add(post);
+    var jib = S.box(2.2, 0.26, 0.26, 'wood', 1); jib.position.set(0.1, 3.5, -1.0); g.add(jib);
+    var brace = S.box(0.18, 1.5, 0.18, 'wood', 1); brace.position.set(-0.2, 2.9, -1.0); brace.rotation.z = -0.75; g.add(brace);
+    var rope = S.mesh(new T.CylinderGeometry(0.03, 0.03, 1, 6), 'rope', 1, 4); rope.position.set(1.0, 3.0, -1.0); g.add(rope); V.rope = rope;
+    var wheel = S.mesh(new T.TorusGeometry(0.28, 0.07, 8, 18), 'wood', 1, 1); wheel.position.set(-0.7, 0.9, -0.78); g.add(wheel); V.wheel = wheel;
+    V.chain.add(g); V.crane = g;
+  }
+  function clouds(S) { var T = V.T, g = new T.Group(); V.chain.add(g); return g; }
+  function puffs(S) {
+    if (!V || !V.cloudImg) return; var r = rnd0(31);
+    for (var i = 0; i < 7; i++) { var p = S.cutout(V.cloudImg, 2.4 + r() * 2); p.position.set(r() * 6, -1.6 - r() * 2, -1.8 + r() * 3.2); p.material.depthWrite = false; p.material.opacity = 0.97; p.material.transparent = true; p.userData.home = p.position.clone(); p.userData.ph = r() * 6; V.bank.add(p); }
+    /* drifting clouds in the sea below (motion that is not him) */
+    V.drift = []; for (i = 0; i < 10; i++) { var q = S.cutout(V.cloudImg, 6 + r() * 6); q.position.set(-30 + r() * 120, -16 - r() * 4, -10 - r() * 40); q.material.transparent = true; q.material.depthWrite = false; V.scene().add(q); V.drift.push(q); }
+  }
+  /* a new gap: its width is chosen from a range, never from the answer, and its far island waits behind the cloud bank */
+  function newGap(it) {
+    var S = V.S, T = V.T, a = Number(it.a), r = Math.random;
+    var w = 4.6 + r() * 3.2; V.gap = { w: w, u: a > 0 ? w / a : 0, a: a, it: it };
+    if (a === 0) V.gap.w = 0.05;
+    var len = 7 + r() * 3, great = V.stones >= 17;
+    if (V.farIsl) { V.chain.remove(V.farIsl); }
+    V.farIsl = great && V.stones < 19 ? pier(S) : island(S, len, 6);
+    V.farX = V.edge + V.gap.w + V.farIsl.userData.len / 2; V.farIsl.position.set(V.farX + 3, -1.2, 0); V.chain.add(V.farIsl); V.slideT = 0;
+    if (!great || V.stones >= 19) decorate(S, V.farIsl, rnd0(1 + Math.floor(r() * 9999)), len);
+    V.bank.position.set(V.edge + 0.3, -3.2, 0);   /* mist in the gorge, below the beam's line */
+  }
+  function pier(S) { var T = V.T, g = new T.Group(); var col = S.box(2.4, 22, 2.4, 'stone', 2); col.position.y = -11; g.add(col); var cap = S.box(2.8, 0.5, 2.8, 'stone', 1.4); cap.position.y = -0.25; g.add(cap); g.userData.len = 2.4; g.userData.pier = true; return g; }
+  /* the beam he answered: planks of his number, cut to this gap's plank size */
+  function beam(it, v, ok) {
+    var S = V.S, T = V.T, u = V.gap.u || 0.5, g = new T.Group(), x = 0, ps = parts(it, v, ok), n = 0;
+    var total = ps.reduce(function (s, p) { return s + p[0]; }, 0), each = total > 24 ? 0 : 1;
+    ps.forEach(function (p, pi) {
+      if (p[0] <= 0) return;
+      if (each) for (var k = 0; k < p[0]; k++) { var pl = S.box(u * 0.92, 0.22, 1.5, 'wood', 1.2); pl.material.color.set(p[1]); pl.position.set(x + u / 2, 0, 0); pl.userData.part = pi; g.add(pl); x += u; n++; }
+      else { var len = p[0] * u, sg = S.mesh(new T.BoxGeometry(len * 0.98, 0.22, 1.5), 'wood', Math.max(1, p[0] / 2), 1); sg.material.color.set(p[1]); sg.position.set(x + len / 2, 0, 0); sg.userData.part = pi; g.add(sg); x += len; }
+    });
+    [-0.72, 0.72].forEach(function (z) { var rl = S.mesh(new T.CylinderGeometry(0.035, 0.035, Math.max(0.01, x), 6), 'rope', 1, Math.max(1, x)); rl.rotation.z = Math.PI / 2; rl.position.set(x / 2, 0.55, z); g.add(rl); });
+    g.userData.len = x; g.position.set(V.edge, 0.02, 0); V.chain.add(g); return g;
+  }
+  function tick(dt, t) {
+    if (!V || !V.S) return;
+    if (V.freeze > 0) { V.freeze -= dt; return; }
+    V.t = t;
+    /* the camera dollies along the chain, framing the gap (and leaving room for the pad: right on a Chromebook, below on a phone) */
+    var cam = V.S.camera, asp = cam.aspect || 1.6, gw = V.gap ? V.gap.w : 6, cx = V.edge + gw / 2;
+    var need = gw / 2 + 5.2, fovH = 2 * Math.atan(Math.tan(cam.fov * Math.PI / 360) * asp), d = Math.max(11, need / Math.tan(fovH / 2) * (asp >= 1.2 ? 1.25 : 1.05));
+    var tx = cx + (asp >= 1.2 ? need * 0.32 : 0), ty = asp >= 1.2 ? 0.2 : -2.8;
+    V.cx += ((tx) - V.cx) * Math.min(1, dt * (V.reduce ? 20 : 3.2)); V.cd += (d - V.cd) * Math.min(1, dt * 2.5);
+    var kick = V.kick > 0 ? Math.sin(V.kick * 60) * V.kick * 0.9 : 0; V.kick = Math.max(0, V.kick - dt);
+    cam.position.set(V.cx - 1.2, 4.6 + V.cd * 0.16 + kick, V.cd); cam.lookAt(V.cx, ty, 0);
+    V.S.follow(new V.T.Vector3(V.cx, 0, 0));
+    /* the cloud bank breathes; when he answers it parts and slides away */
+    if (V.bank) V.bank.children.forEach(function (p) { var h = p.userData.home; p.position.set(h.x + Math.sin(t * 0.25 + p.userData.ph) * 0.5, h.y + Math.sin(t * 0.6 + p.userData.ph) * 0.12, h.z); });
+    if (V.farIsl && V.slideT != null) { V.slideT += dt; var k = ease(V.slideT / 0.25); V.farIsl.position.x = V.farX + (1 - k) * 3; V.farIsl.position.y = (1 - k) * -1.2; if (V.farIsl.userData.pier) V.farIsl.position.y = (1 - ease(V.slideT / 0.5)) * -14; }
+    /* the beam: lead-in, swing, impact, follow-through */
+    var B = V.b; if (B) { B.t += dt; var sw = 0.09, land = sw + 0.18;
+      if (B.t < sw) B.g.rotation.z = 1.25 + Math.sin(B.t / sw * Math.PI) * 0.05;   /* the saw's zip: it lifts a little */
+      else if (B.t < land) B.g.rotation.z = 1.25 * (1 - easeIn((B.t - sw) / (land - sw))) + B.rest * easeIn((B.t - sw) / (land - sw));
+      else { if (!B.hit) { B.hit = 1; impact(B); } var f = B.t - land; B.g.rotation.z = B.rest + Math.sin(f * 22) * Math.exp(-f * 9) * (B.ok ? 0.035 : 0.06); B.g.position.y = 0.02 - Math.sin(Math.min(1, f * 7) * Math.PI) * 0.06; }
+      if (B.hit && B.ok) B.g.children.forEach(function (c) { if (c.userData.part == null || !c.material.emissive) return; var on = B.t - land - (c.userData.part ? 0.18 : 0); var e = on > 0 ? Math.max(0, 0.9 - on * 1.6) : 0; c.material.emissive.set(c.material.color); c.material.emissiveIntensity = e; }); }
+    if (V.glow.visible) { V.glowT += dt; V.glow.material.opacity = 0.55 + 0.35 * Math.sin(V.glowT * 7); }
+    /* the boy runs across after a right answer */
+    if (V.boy && V.run) { V.run.t += dt; var q = ease(V.run.t / 0.7); V.boy.position.x = V.run.x0 + (V.run.x1 - V.run.x0) * q; V.boy.position.y = Math.abs(Math.sin(V.run.t * 14)) * 0.12 * (q < 1 ? 1 : 0); if (q >= 1) V.run = null; }
+    if (V.craneT != null && V.crane) { V.craneT += dt; var c2 = ease(V.craneT / 0.6); V.crane.position.x = V.craneX0 + (V.edge - V.craneX0) * c2; V.wheel.rotation.z -= dt * 8 * (c2 < 1 ? 1 : 0); if (V.guide) V.guide.position.x = V.crane.position.x - 3.4; if (c2 >= 1) V.craneT = null; }
+    if (V.rope) { var hang = V.b && !V.b.hit ? 0.5 : 1.2; V.rope.scale.y += (hang - V.rope.scale.y) * Math.min(1, dt * 8); V.rope.position.y = 3.5 - V.rope.scale.y / 2; }
+    if (V.drift) V.drift.forEach(function (q, i) { q.position.x += dt * (0.4 + i * 0.05); if (q.position.x > V.cx + 90) q.position.x -= 160; });
+    if (V.fin) finTick(dt);
+  }
+  function impact(B) {
+    var api = V.api; V.kick = B.big ? 0.15 : B.ok && B.streak && B.streak % 5 === 0 ? 0.1 : 0; if (B.big || (B.ok && B.streak && B.streak % 5 === 0)) V.freeze = V.reduce ? 0 : B.big ? 0.1 : 0.07;
+    if (V.reduce) V.kick = 0;
+    try { api.sound('sfx-thunk', { vol: 0.9, rate: 0.92 + Math.min(10, B.streak || 0) * 0.025 }); } catch (e) {}
+    if (B.ok) { try { api.sound('game-sfx-stone-2', { vol: 0.55, rate: 1 + Math.min(10, B.streak || 0) * 0.03 }); } catch (e) {} setTimeout(function () { try { if (V) api.sound('game-sfx-sparkle', { vol: 0.5, rate: 1 + Math.min(10, B.streak || 0) * 0.04 }); } catch (e) {} }, 180); }
+    else { try { api.sound('game-sfx-soft-miss', { vol: 0.6 }); } catch (e) {} }
+  }
+  function answered(res) {
+    var it = res.item, v = Number(String(res.his == null ? it.a : res.his).replace(/[^0-9.\-]/g, '')), ok = !!res.ok;
+    if (!isFinite(v) || v < 0) v = 0;
+    if (!V.gap) newGap(it);
+    try { V.api.sound('game-sfx-carve', { vol: 0.35, rate: 1.6 }); } catch (e) {}
+    if (V.b && V.b.g) V.chain.remove(V.b.g);
+    var g = beam(it, ok ? Number(it.a) : v, ok), len = g.userData.len, short = !ok && len < V.gap.w - 0.01;
+    var rest = short ? -Math.atan2(0.35, Math.max(0.5, len)) : 0;
+    g.rotation.z = 1.25; V.b = { g: g, t: 0, ok: ok, rest: rest, streak: res.streak, big: ok && res.stones >= res.need && res.need > 0 };
+    V.glow.visible = false;
+    if (!ok && V.gap.a !== v) {   /* the missing or extra piece glows */
+      var lo = Math.min(len, V.gap.w), hi = Math.max(len, V.gap.w); V.glow.scale.set(Math.max(0.05, hi - lo), 1, 1); V.glow.position.set(V.edge + (lo + hi) / 2, 0.04, 0); V.glowT = 0;
+      setTimeout(function () { if (V && V.b && V.b.g === g) V.glow.visible = true; }, 280);
+      /* the right beam replaces his during the miss screen, then the cloud closes over the far cliff again (a miss lays no stone) */
+      setTimeout(function () { if (!V || !V.b || V.b.g !== g) return; V.chain.remove(g); V.glow.visible = false; V.b = { g: beam(it, Number(it.a), true), t: 0.3, ok: true, rest: 0, streak: 0, hit: 1 }; }, 1150);
+      setTimeout(function () { if (!V || !V.b) return; V.chain.remove(V.b.g); V.b = null; }, 2050);
+      return 0;
+    }
+    if (!ok) { setTimeout(function () { if (V && V.b) { V.chain.remove(V.b.g); V.b = null; } }, 2050); return 0; }
+    /* a right answer: the boy runs across, the camera follows, and the far island becomes the near one */
+    V.stones = res.stones; GG.stones = res.stones;
+    var x0 = V.edge;
+    setTimeout(function () {
+      if (!V) return; V.done.push(V.b.g); V.b = null;
+      if (V.boy) V.run = { t: 0, x0: V.boy.position.x, x1: x0 + V.gap.w + 1.2 };
+      try { V.api.sound('game-sfx-step', { vol: 0.4 }); } catch (e) {}
+      V.islands.push(V.farIsl); V.edge = x0 + V.gap.w + V.farIsl.userData.len; V.farIsl = null; V.gap = null;
+      V.craneX0 = V.crane.position.x; V.craneT = 0;
+      if (V.done.length > 6) { var old = V.done.shift(); V.chain.remove(old); }
+      if (V.islands.length > 6) V.chain.remove(V.islands.shift());
+    }, 520);
+    return 1150;
+  }
+  /* the finale: the Great Gap is crossed; lanterns light along the last island and a rainbow stands in the falls */
+  function finale() {
+    if (!V || !V.S) return 0; var S = V.S, T = V.T, last = V.islands[V.islands.length - 1] || V.near, x = V.edge;
+    V.fin = { t: 0, lamps: [] };
+    for (var i = 0; i < 4; i++) (function (k) { S.model('game-lantern-2').then(function (m) { if (!m || !V || !V.fin) return; var b = new T.Box3().setFromObject(m), s = 1.6 / Math.max(0.01, b.getSize(new T.Vector3()).y); m.scale.setScalar(s); m.position.set(x - 1.2 - k * 1.8, 0, 1.4); V.chain.add(m); var L = new T.PointLight('#ffc46a', 0, 6); L.position.set(m.position.x, 1.4, 1.4); V.chain.add(L); V.fin.lamps.push({ L: L, at: 0.25 + k * 0.18 }); }); })(i);
+    var c = document.createElement('canvas'); c.width = 256; c.height = 8; var x2 = c.getContext('2d'), gr = x2.createLinearGradient(0, 0, 256, 0);
+    ['#ff6b6b', '#ffb84d', '#ffe66b', '#7ee081', '#5fb4ea', '#8f7bea'].forEach(function (col, k) { gr.addColorStop(0.15 + k * 0.14, col); }); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x2.fillStyle = gr; x2.fillRect(0, 0, 256, 8);
+    var tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.rotation = Math.PI / 2; tx.center.set(0.5, 0.5);
+    var bow = new T.Mesh(new T.TorusGeometry(9, 0.9, 6, 48, Math.PI), new T.MeshBasicMaterial({ map: tx, transparent: true, opacity: 0, depthWrite: false, fog: false })); bow.position.set(x - 9, -2, -8); V.chain.add(bow); V.fin.bow = bow;
+    try { V.api.sound('game-jingle-summit', { vol: 0.8 }); } catch (e) {}
+    V.kick = V.reduce ? 0 : 0.15;
+    return 1900;
+  }
+  function finTick(dt) { var F = V.fin; F.t += dt; F.lamps.forEach(function (l) { l.L.intensity = F.t > l.at ? Math.min(14, (F.t - l.at) * 40) : 0; }); if (F.bow) F.bow.material.opacity = Math.min(0.55, F.t * 0.6); }
+  /* ---------- flat (no 3D, or a slow Chromebook): the same round, a painted side view ---------- */
+  function flatFrame(x, w, h) {
+    if (!V) return; var S = V.S, y = h * (w / h >= 1.2 ? 0.58 : 0.4), L = w * 0.08, gw = w * (w / h >= 1.2 ? 0.34 : 0.5), R = L + w * 0.18 + gw;
+    var mead = x.createPattern(S.tex('meadow'), 'repeat'), gran = x.createPattern(S.tex('granite'), 'repeat'), wood = x.createPattern(S.tex('wood'), 'repeat');
+    x.fillStyle = gran; x.fillRect(0, y, L + w * 0.18, h * 0.22); x.fillStyle = mead; x.fillRect(0, y - 8, L + w * 0.18, 12);
+    if (V.flatGap && V.flatGap.open) { x.fillStyle = gran; x.fillRect(R, y, w - R, h * 0.22); x.fillStyle = mead; x.fillRect(R, y - 8, w - R, 12); }
+    else { x.fillStyle = 'rgba(255,248,236,.94)'; for (var i = 0; i < 6; i++) { x.beginPath(); x.arc(L + w * 0.2 + i * gw * 0.22, y - 10 + (i % 2) * 18, 46, 0, 6.3); x.fill(); } }
+    var fg = V.flatGap; if (fg && fg.open) { var unit = gw / Math.max(1, fg.a || 1), bx = L + w * 0.18, len = fg.v * unit; x.fillStyle = wood; x.fillRect(bx, y - 10, Math.min(len, w - bx), 12);
+      if (fg.ok) { var p = fg.parts, at = bx; p.forEach(function (q) { x.fillStyle = q[1]; x.globalAlpha = 0.55; x.fillRect(at, y - 10, q[0] * unit, 12); at += q[0] * unit; }); x.globalAlpha = 1; }
+      else { x.fillStyle = 'rgba(255,154,58,.75)'; x.fillRect(bx + Math.min(len, gw), y - 12, Math.abs(gw - len), 16); } }
+  }
+  function flatAnswer(res) { var it = res.item, v = Number(res.his); if (!isFinite(v)) v = 0; V.flatGap = { open: true, ok: !!res.ok, v: res.ok ? Number(it.a) : v, a: Number(it.a), parts: parts(it, Number(it.a), true) }; V.S.paint();
+    try { V.api.sound('sfx-thunk', { vol: 0.8 }); } catch (e) {} setTimeout(function () { if (V && V.S && V.S.flat) { V.flatGap = null; V.S.paint(); } }, res.ok ? 900 : 2050); return res.ok ? 900 : 0; }
+  /* difficulty inside a round (the ramp, D3): calm, then the whole level, then its hardest third for the Great Gap */
+  function hardness(d, op) { var a = Number(d[0]), b = Number(d[1]); op = d[2] || op; if (op === '+') return a + b + (a % 10 + b % 10 >= 10 ? 6 : 0) + Math.min(a, b); if (op === '+?') return b - a + (b > 10 ? 5 : 0); if (op === '-') return a + (a % 10 < b % 10 ? 6 : 0); if (op === '×') return a * b; return a; }
   function svgBoy(s) {   /* the stand-in boy for the trail map, facing him */
     var src = charSrc('game-boy'); if (src) return '<image href="' + src + '" x="' + (-s * 0.4) + '" y="' + (-s) + '" width="' + (s * 0.8) + '" height="' + s + '"/>';
     var u = s / 10;
@@ -401,15 +293,15 @@
 
   /* ---------- the story moments and the trail map (the core's mapTop hook) ---------- */
   var MOMENT = {
-    c1: ['Our first gorge is gentle. Good for learning.', 'Type the answer and watch your stone drop in!'],
-    c2: ['Here the water rises as we build.', 'Get 3 or more right in a row. That lifts the stones high and dry.'],
-    c3: ['Thick fog! We cannot see across.', 'Each right answer lights a lantern. 5 in a row blows the fog away.'],
-    c4: ['Strong wind blows off the falls.', 'When the wind comes, get 5 in a row. That ties the anchor ropes.'],
-    c5: ['Get 8 of 10 right, and a light runs along the rope at your best speed.', 'Beat the light, and the eagle lifts you up!'],
-    c6: ['The river, the wind and the eagle, all together.', 'Build it, and the Summit Lamp shines again.'],
+    c1: ['The storm broke every bridge in the Meadow Valley.', 'Your answer is the length of the beam. Make it fit the gap!'],
+    c2: ['The River Gorge: here we take away.', 'Cut each beam to the answer, and the river can be crossed.'],
+    c3: ['The Pine Cliffs: now we multiply.', 'Each beam is made of equal groups. Count them in your head!'],
+    c4: ['The High Falls: times 3, 4 and 6.', 'Bigger gaps, bigger beams. You can do it.'],
+    c5: ['The Eagle Peaks: times 7, 8 and 9.', 'The hardest facts, the widest gaps.'],
+    c6: ['The Summit Road: dividing.', 'Build it, and the Summit Lamp shines again.'],
     done: ['You built every bridge! The Summit Lamp shines again.', 'Come back to keep your bridges strong.']
   };
-  var GOAL = { c1: 'Lay all the stones.', c2: 'Keep every stone dry.', c3: 'Clear the fog: 5 in a row.', c4: 'Anchor every gust: 5 in a row.', c5: 'Ride the eagle: beat your speed light.', c6: 'Dry, anchored and ahead of the light.' };
+  var GOAL = { c1: 'Cross the Great Gap.', c2: 'Cross the Great Gap.', c3: 'Cross the Great Gap.', c4: 'Cross the Great Gap.', c5: 'Cross the Great Gap.', c6: 'Cross the Great Gap.' };
   function seenKey() { var s0 = null; try { s0 = (typeof A !== 'undefined' && A && A.st && A.st.id) || ''; } catch (e) {} return 'tlg-sky-seen-' + s0; }
   function mapTop(v) {
     var chs = v.chapters || [], cur = v.levels.filter(function (l) { return l.id === v.cur; })[0], ci = cur ? chs.map(function (c) { return c.id; }).indexOf(cur.ch) : chs.length;
@@ -443,86 +335,46 @@
     return { html: svg + lines + goal, say: say };
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function mountWorld(el, api) {
+    var me = V = { el: el, api: api, reduce: !!api.reduce, cx: 0, cd: 16, kick: 0, freeze: 0, done: [], stones: 0, islands: [], gap: null, b: null };
+    me.scene = function () { return me.S.scene; };
+    function mk(flat) {
+      return window.TLStage.make(el, { mood: 'gold', ground: 'meadow', reduce: me.reduce, flat: flat, fov: 50, onSlow: function () { if (V === me && me.S && !me.S.flat) { me.S.destroy(); me.S = null; mk(true); } } }).then(function (S) {
+        if (V !== me) { S.destroy(); return; } me.S = S;
+        if (S.flat) { S.frame = flatFrame; S.start(); return; }
+        build(S); S.start();
+      });
+    }
+    mk(!!api.flat);
+  }
+  window.TLSKY_stats = function () { return V && V.S && V.S.stats ? (function (st) { return { flat: st.flat, fps: st.fps, calls: st.calls, tris: st.tris, plain: (st.plain || []).length, gap: V.gap ? +V.gap.w.toFixed(2) : null }; })(V.S.stats()) : null; };
+  function itemUp(it) { if (!V || !V.S) return; if (V.S.flat) { V.flatGap = null; V.S.paint(); return; } newGap(it); }
   function hud(R) {
-    var T = V && V.tws, k = window.TLK; if (!T || !k || !R || R.mode === 'place') return '';
-    if (T.wind && T.gust) return k.pill('now', 'Wind! Steady ' + T.gust.got + ' of 5');
-    var p = paceAt(), ahead = p >= 0 ? (V.stones >= p ? 'Ahead of the light' : 'Catch the light') : '';
-    if (T.kind === 'all') return k.pill('prog', 'Dry: ' + dryCount() + (ahead ? ' · ' + ahead : ''));
-    if (T.kind === 'river') return k.pill('prog', 'High and dry: ' + dryCount());
-    if (T.kind === 'fog') return k.pill('prog', T.cleared ? 'Fog cleared!' : 'Fog: ' + Math.min(4, R.streak || 0) + ' of 5 in a row');
-    if (T.kind === 'wind') return k.pill('prog', 'Anchored ' + T.anchored.length + ' of ' + T.gustAt.length);
-    if (T.kind === 'pace') return k.pill('prog', 'Eagle ' + T.rides + ' of ' + T.checks.length + (ahead ? ' · ' + ahead : ''));
+    var k = window.TLK; if (!k || !R || R.mode === 'place' || !R.need) return '';
+    var left = R.need - (R.stones || 0);
+    if (left <= 3 && left > 0) return k.pill('now', 'The Great Gap: span ' + (4 - left) + ' of 3');
+    if (left <= 6 && left > 3) return k.pill('prog', 'The Great Gap is ahead');
     return '';
   }
   function endLines(sum) {
-    var T = V && V.tws, out = [];
-    if (T && sum.mode !== 'place') {
-      var stones = sum.stones || 0, d = dryCount(), gusts = T.gusts;
-      if (T.river) out.push(d >= stones && stones ? 'Every stone high and dry: a perfect crossing!' : d + ' of ' + stones + ' stones high and dry. 3 in a row lifts them.');
-      if (T.fogOn) out.push(T.cleared ? 'You cleared the fog!' : T.everCleared ? 'The fog came back. 5 in a row clears it.' : 'Get 5 in a row to clear the fog.');
-      if (T.wind && gusts) out.push(T.anchored.length >= gusts ? 'Every gust anchored. The bridge holds strong!' : T.anchored.length + ' of ' + gusts + (gusts === 1 ? ' gust' : ' gusts') + ' anchored. 5 in a row ties the ropes.');
-      if (T.pace) out.push(T.rides ? 'The eagle lifted you ' + (T.rides === 1 ? 'once!' : T.rides + ' times!') : T.woke ? 'Beat your speed light to ride the eagle.' : 'Get 8 of 10 right to wake the speed light.');
+    var out = [];
+    if (sum && sum.mode !== 'place') {
+      if (sum.stones >= sum.need && sum.need) out.push('You crossed the Great Gap! The market is lit.');
+      else if (sum.stones) out.push(sum.stones + ' bridges built. Tomorrow: the Great Gap.');
     }
-    if (sum.enough) {
+    if (sum && sum.enough) {
       var st0 = window.TLGAME.state(), v = st0 && st0.view, cur = v && v.levels.filter(function (l) { return l.id === sum.cur; })[0], ch = cur && (v.chapters || []).filter(function (c) { return c.id === cur.ch; })[0];
       out.push(cur ? 'Next time: ' + cur.name + (ch ? ' at ' + ch.name : '') + '.' : 'Next time: keep your bridges strong.');
     }
     return out;
   }
-  function flatTwists() {
-    var T = V.tws, y = V.h * (wide() ? 0.62 : 0.38), left = V.w * 0.06, right = V.w * (wide() ? 0.7 : 0.94), sw = (right - left) / V.need;
-    if (T && T.river) { var wl = y + 12 + 70 * (1 - Math.max(0, Math.min(1, (T.water + 3.2) / 3.45))); X.fillStyle = 'rgba(64,150,205,.6)'; X.fillRect(left, wl, right - left, V.h - wl);
-      Object.keys(T.dry).forEach(function (k) { X.fillStyle = '#e7b53a'; X.fillRect(left + Number(k) * sw + 2, y - 6, sw - 4, 4); }); }
-    if (T && T.fogOn && T.fog > 0.02) { var fx = left + V.stones * sw; X.fillStyle = 'rgba(238,243,247,' + (0.85 * T.fog) + ')'; X.fillRect(fx + sw * 2, 0, V.w - fx - sw * 2, V.h); }
-    if (T && T.wind) { T.anchored.forEach(function (i) { X.strokeStyle = '#e0a92c'; X.lineWidth = 3; X.beginPath(); X.moveTo(left + (i + 0.5) * sw, y + 12); X.lineTo(left + (i + 0.5) * sw, V.h); X.stroke(); });
-      if (T.gust) { X.fillStyle = 'rgba(255,255,255,.8)'; for (var g = 0; g < 4; g++) X.fillRect(left + (V.stones + 1 + g) * sw, y - 40 - g * 8, sw * 1.5, 3); } }
-    var p = paceAt(); if (p >= 0) { X.fillStyle = '#8ccdff'; X.beginPath(); X.arc(left + p * sw, y - 22, 7, 0, Math.PI * 2); X.fill(); }
-    if (V.mode === 'map' || V.mode === 'intro') return;
-    var bx = left + Math.max(0, V.stones - 0.5) * sw;
-    X.fillStyle = '#ffffff'; X.fillRect(bx - 5, y - 26, 10, 14); X.fillStyle = '#2b2f3a'; X.fillRect(bx - 5, y - 12, 10, 12); X.fillStyle = '#e8c39e'; X.beginPath(); X.arc(bx, y - 32, 6, 0, Math.PI * 2); X.fill(); X.fillStyle = '#1f3c78'; X.beginPath(); X.ellipse(bx, y - 37, 4, 2, 0, 0, Math.PI * 2); X.fill();
-  }
-
-  function flat() {
-    var g = X.createLinearGradient(0, 0, 0, V.h); g.addColorStop(0, '#6cb8ee'); g.addColorStop(1, '#d6eef9'); X.fillStyle = g; X.fillRect(0, 0, V.w, V.h);
-    if (ART.sky) { sky(); mountains(); var hz = HZ() + 20, mg = X.createLinearGradient(0, hz - 30, 0, V.h); mg.addColorStop(0, 'rgba(214,236,246,0)'); mg.addColorStop(0.25, 'rgba(214,236,246,1)'); mg.addColorStop(1, '#a9cfe0'); X.fillStyle = mg; X.fillRect(0, hz - 30, V.w, V.h - hz + 30); }   /* the paintings cost little: keep them on a slow Chromebook (playtest #1252) */
-    X.fillStyle = ART.sky ? 'rgba(0,0,0,0)' : '#8fb0cf'; X.beginPath(); X.moveTo(0, V.h * 0.62); for (var i = 0; i <= 8; i++) X.lineTo(i / 8 * V.w, V.h * (0.42 + 0.12 * rnd(i))); X.lineTo(V.w, V.h * 0.62); X.closePath(); X.fill();
-    var y = V.h * (wide() ? 0.62 : 0.38), left = V.w * 0.06, right = V.w * (wide() ? 0.7 : 0.94), n = V.need, sw = (right - left) / n;
-    X.fillStyle = '#7cb862'; X.fillRect(0, y, left, V.h - y); X.fillRect(right, y, V.w - right, V.h - y);
-    X.strokeStyle = '#7a5a36'; X.lineWidth = 2; X.beginPath(); X.moveTo(left, y - 18); X.quadraticCurveTo(V.w / 2, y + 4, right, y - 18); X.stroke();
-    for (var k = 0; k < n; k++) { X.fillStyle = V.laid[k] ? (V.t - V.laid[k] < 0.8 ? '#f2cf6b' : '#c9b088') : 'rgba(255,255,255,.3)'; X.fillRect(left + k * sw + 1, y, sw - 2, 12); }
-    if (V.done) { X.fillStyle = '#ffd65a'; X.beginPath(); X.arc(right + 14, y - 30, 8, 0, Math.PI * 2); X.fill(); }
-  }
-  function frame(ts) {
-    if (!C) return; V.raf = requestAnimationFrame(frame);
-    var t = ts / 1000, dt = V.last ? Math.min(0.1, t - V.last) : 0.016;
-    var busy = twistBusy() || V.burst.length || V.eagle >= 0 || Math.abs(V.camZt - V.camZ) > 0.01 || V.laid.some(function (l) { return V.t - l < 1.3; }) || V.t - V.miss < 1 || (V.summit >= 0 && V.t - V.summit < 1.4);
-    if (!busy && t - V.last < 1 / 12) return;   /* resting: a few frames a second is enough */
-    V.last = t; V.t += dt;
-    twistTick(dt);
-    var t0 = now();
-    V.camZ += (V.camZt - V.camZ) * (V.reduce ? 1 : Math.min(1, dt * 5));
-    if (V.flat) { flat(); flatTwists(); sparks(dt); return; }
-    if (V.mode === 'map' && (ART.trailMap || ART.trail)) { mapArt(); sparks(dt); return; }
-    if (V.mode === 'intro' && ART.open) { cover(ART.open, null, 0, 0.02 * Math.sin(V.t * 0.2)); sparks(dt); return; }
-    var CH = V.ch && ART[V.ch];
-    if (CH) cover(CH, HZ(), 0.42, 0.04);   /* the chapter's own painting: sky, peaks, gorge and far cliff in one */
-    else { sky(); clouds(); mountains(); if (ART.gorge) cover(ART.gorge, HZ(), 0.45, 0.04); else { valley(); } }
-    if (!CH && !ART.gorge) cliffs(); else pillars();
-    water(); ropes(); bridge(); lanterns(false); fog(); lanterns(true); anchors(); paceLight(); boy(); nearCliff(); eagle(); sparks(dt);
-    if (V.summit >= 0 && (ART.summitBridge || ART.summit)) { X.globalAlpha = Math.max(0, Math.min(1, (V.t - V.summit) / 1.2)); cover(ART.summitBridge || ART.summit, null, 0); X.globalAlpha = 1; }
-    /* a slow Chromebook: when drawing the world itself takes more than 22 ms a frame on average (the whole frame then runs under about 30 frames a second) after
-       2 seconds of moving frames, switch to the flat side view for the rest of this visit */
-    if (busy) { var cost = now() - t0; V.frames++; V.cost = V.frames < 2 ? cost : V.cost * 0.92 + cost * 0.08; if (V.frames > 60 && V.cost > 22) { V.flat = true; size(); } }
-  }
-  function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
-
   window.TLGAME.register({
     id: 'sky',
     name: 'The Sky Bridges',
     subj: 'Math', icon: '🌉', covers: /^MATH\.OPS\.L0[3-6]\./,
     skills: ['MATH.OPS.L03.03', 'MATH.OPS.L04.01', 'MATH.OPS.L04.04', 'MATH.OPS.L04.05', 'MATH.OPS.L04.06'],   /* the same as GameSky.js masters */
-    blurb: 'Math facts: every right answer lays a stone on the bridge',
-    story: { lines: ['A winter storm took every bridge on the mountain trail.', 'Reb Ezra the bridge builder needs a sharp helper: you!', 'Every right answer puts down a stone. Build the bridges and climb to the top.'], say: 'A winter storm took every bridge on the mountain trail. Reb Ezra the bridge builder needs a sharp helper: you! Every right answer puts down a stone. Build the bridges and climb to the top.' },
+    blurb: 'Math facts: your answer is the length of the beam you swing across the gap',
+    story: { lines: ['A winter storm took every bridge on the mountain trail.', 'Reb Ezra the bridge builder needs a sharp helper: you!', 'Your answer is the length of the beam. Make it fit the gap!'], say: 'A winter storm took every bridge on the mountain trail. Reb Ezra the bridge builder needs a sharp helper: you! Your answer is the length of the beam. Make it fit the gap!' },
     answer: function (lv, d) { return calc(lv.op, d[0], d[1]); },
     show: function (it) { if (it.op === '+?') return { pre: it.d[0] + ' + ', post: ' = ' + it.d[1], text: it.d[0] + ' + ? = ' + it.d[1], say: it.d[0] + ' plus what makes ' + it.d[1] + '?' }; return { text: it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1], say: it.d[0] + ' ' + OPW[it.op] + ' ' + it.d[1] }; },
     howTo: function (it) { var steps = (TIPS[it.lv] || TIPS.A6)(it.d[0], it.d[1]); var ans = String(calc(it.op, it.d[0], it.d[1])), keep = ans === String(it.d[0]) || ans === String(it.d[1]), hide = function (x) { return keep ? x : x.replace(new RegExp('(^|[^0-9])' + ans + '(?![0-9])', 'g'), '$1?'); };
@@ -531,32 +383,32 @@
     mapTop: mapTop,
     hud: hud,
     endLines: endLines,
+    /* the ramp (D3): calm (the easiest third of his level) for the first 6 stones, then the whole level, then its hardest third for the
+       Great Gap (the last 3 stones); any other level drawn as review gives its whole set */
+    ramp: function (lvId, stones, items) {
+      var st = window.TLGAME.state(), R = st && st.round, cur = R && R.lv, need = (R && R.need) || 20; if (!cur || lvId !== cur || !items || items.length < 6) return null;
+      var lv = st.view.levels.filter(function (l) { return l.id === lvId; })[0], op = lv ? lv.op : '+';
+      var sorted = items.slice().sort(function (p, q) { return hardness(p, op) - hardness(q, op); }), third = Math.max(2, Math.ceil(sorted.length / 3));
+      if (stones < 6) return sorted.slice(0, third);
+      if (stones >= need - 3) return sorted.slice(sorted.length - third);
+      return null;
+    },
+    /* the Great Gap stays on his own level: for its three spans no earlier level may mix in (the core calls this on every draw) */
+    reviewOk: function () { var st = window.TLGAME.state(), R = st && st.round; return !(R && R.need && (R.stones || 0) >= R.need - 3); },
     world: {
-      mount: function (el, api) {
-        V = W0(); V.reduce = !!api.reduce; V.flat = !!api.flat;
-        C = document.createElement('canvas'); C.setAttribute('aria-hidden', 'true'); el.appendChild(C); X = C.getContext('2d');
-        size(); window.addEventListener('resize', size); loadArt(); V.raf = requestAnimationFrame(frame);
+      mount: function (el, api) { mountWorld(el, api); },
+      scene: function (o) { if (!V) return; V.mode = o.kind; },
+      roundStart: function (o) { if (!V) return; V.mode = o.mode; V.stones = 0; GG.stones = 0; V.fin = null; },
+      item: function (it) { itemUp(it); },
+      answer: function (r) {
+        if (!V || !V.S) return 0;
+        if (V.S.flat) return flatAnswer(r);
+        if (r.ok && V.mode === 'place') { try { V.api.sound('game-sfx-sparkle', { vol: 0.4 }); } catch (e) {} }
+        return answered(r);
       },
-      scene: function (o) { if (!V) return; V.mode = o.kind; V.summit = -1; V.ch = (o.level && o.level.ch) || V.ch; if (o.kind === 'map' || o.kind === 'intro') { V.laid = []; V.stones = 0; V.done = 0; V.camZt = -BACK(); } },
-      roundStart: function (o) { if (!V) return; V.need = o.need || 20; V.laid = []; V.stones = 0; V.done = 0; V.seed = 3 + Math.floor(Math.random() * 50); V.camZt = -BACK(); V.camZ = -BACK(); V.mode = o.mode; V.summit = -1; V.ch = o.ch || (o.level && o.level.ch) || ''; V.ride = null; setupTwist(o); },
-      item: function () {},
-      answer: function (r, api) {
-        if (!V) return;
-        if (r.ok && V.mode !== 'place') {
-          V.laid[V.stones] = V.t; V.stones++; V.camZt = V.stones * SP - BACK();
-          var p = P(0, SH, (V.stones - 0.5) * SP); if (p) burstAt(p[0], p[1], 10, ['#ffd65a', '#fff3c4', '#f2b544']);
-          if (r.streak && r.streak % 10 === 0) V.eagle = V.t;
-        } else if (r.ok) { burstAt(V.w / 2, V.h * 0.5, 8, ['#ffd65a', '#ffffff']); }
-        else V.miss = V.t;
-        if (V.mode !== 'place') twistAnswer(r, api);
-      },
-      roundEnd: function (s) {
-        if (!V) return;
-        if (V.stones >= V.need) { V.done = 1; V.camZt = endZ() - BACK() - 2.5; }   /* stop short of the landing so the lit lanterns show ahead */
-        if (s.mastered || s.bossWon) V.summit = V.t + 1.6;   /* the summit picture rises behind the end card */
-        var n = s.mastered || s.bossWon ? 46 : s.newBest ? 30 : 18; burstAt(V.w * 0.5, V.h * 0.32, n, ['#ffd65a', '#fff3c4', '#7cc4f2', '#ffffff']);
-      },
-      destroy: function () { if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; }
+      finale: function () { return V && V.S && !V.S.flat ? finale() : 900; },
+      roundEnd: function () {},
+      destroy: function () { if (V && V.S) { try { V.S.destroy(); } catch (e) {} } V = null; }
     }
   });
 
