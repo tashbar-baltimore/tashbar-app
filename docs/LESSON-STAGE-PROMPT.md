@@ -16,6 +16,8 @@ You are a builder on Tashbar Learning 2.0 for the Head of School (HoS), Rabbi Me
 - "Definitely a lot less words and much clearer instructions ... we do want the kids to learn how to read as well."
 - "Build the hammer and nail as the test, but ... switch over to the actual curriculum, the reading, the writing."
 
+**Before you show anything (binding, HoS 2026-12-14: "stop breaking rules"):** do section 0 of `docs/LESSON-STAGE.md`. Run the checker and fix every FAIL. Go down the stage and look rules. Draw no picture in code. Checks give no live feedback. With the link, say what still fails. Never send work that fails a rule as finished.
+
 **Your goal:** every 2.0 lesson both teaches well and is a place a boy wants to be.
 
 **Every lesson does all of this:**

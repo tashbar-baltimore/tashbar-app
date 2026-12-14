@@ -7,6 +7,18 @@ The HoS's words:
 - "This is what I was talking about the whole entire time ... We need to integrate this for all lessons, for all things ... that are going to 2.0."
 - "Build the hammer and nail as the test, but ... switch over to the actual curriculum, the reading, the writing."
 
+## 0. Every 2.0 piece follows these rules, every time
+HoS 2026-12-14: "Anything that's slated for 2.0 has to have these rules with it ... stop breaking rules."
+- This covers everything anyone builds for 2.0: lessons, games, the stage, pictures. It also covers work already built: go back and bring it up to these rules.
+- **Before you show anything** (a preview page, an artifact, a look link), do all five:
+  1. Run the lesson checker and fix every FAIL. For reading lessons: `review-room/build-kit/check-lesson.js` (branch `claude/focused-cerf-9arl4f`). For other lessons: go down STANDARD.md item by item.
+  2. Go down section 2 (the stage) and "The look" below, line by line.
+  3. Draw no picture in code. Code draws only plain helpers: progress bars, arrows, highlights, word tiles.
+  4. Checks give no hints and no right/wrong while he answers. Money comes only from a first-try right answer in learning and practice.
+  5. With the link, say in one line which rules it meets and which it still fails.
+- Never call a thing done, or send a link as "the lessons", while it fails a rule. Label it plainly: "stage test; these lessons do not yet meet every rule".
+- **Reading and writing screens look like Khan Academy Kids, not a typewriter.** A big storybook scene, and he acts on it. Words come as big, friendly pieces he moves, not a plain typed page or a row of boxes.
+
 ## 1. What every lesson teaches with (the ingredients)
 The full rules, with the numbers the HoS approved: `docs/v2-gallery/STANDARD.md`.
 
