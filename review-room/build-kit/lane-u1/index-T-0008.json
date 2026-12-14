@@ -1,0 +1,169 @@
+{
+ "job": "T-0008",
+ "file": "lessons/T-0008.json",
+ "subject": "Reading",
+ "grade": "8",
+ "unit": "8.6 · Judge the Argument",
+ "kind": "Story Case",
+ "title": "The Fact-Checker: evidence that does not belong",
+ "from1": "READ.COMP.L09.15 “Evidence That Does Not Belong”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Grade 8 step of the “Prove it with the text” ladder. He is The Beacon's fact-checker for Yoni Kaplan's real feature, “The Gemach on Linden Street”. For each claim he picks what the text shows, in other words, then taps the exact sentence that proves it. Several times he must reject a fact that is true but proves nothing. Then he checks part of Eli's credit card column, and a new letter on his own.",
+ "changes": [
+  "He reads a whole real text from the school library (about 900 words), not one-line claims about ramps and libraries.",
+  "One job runs the whole lesson: fact-check a feature before it goes to print. The case card fills with “He trusts them”, “They repay” and “Does not belong”.",
+  "Every question is pick and prove: choose the answer, said in other words than the text, then tap the exact words that prove it. He can't pass by matching words.",
+  "The wrong choices are true facts from the text, so he has to test them (“take it away: is the claim any weaker?”), not just spot something false.",
+  "Some questions ask what the text suggests, not just what it says: why a loan is kinder than a gift, why a guarantor is not distrust, and why Yoni ends with “Paid in full.”",
+  "One harder item: lending the same dollar fifty times is true, but it can't explain how the fund grew. Only new money can.",
+  "The watch-me goes through the test out loud: it rejects the glass of tea, sets aside a near miss, and picks the strongest proof.",
+  "Misses teach the move (take it away and test it). Two misses show the proof lit up in the text.",
+  "The last check uses a letter he has never seen, with no hints and the picture hidden until he answers. Tomorrow's check uses another new text.",
+  "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 7 page (is one clue enough? a wet coat; rain picture shown after he answers).",
+  "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the feature, and after the credit card case).",
+  "v2: a build-the-because scene before Case checked: does the trust pay off? proof: the borrowers later paid back the guarantor themselves.",
+  "v2: wrong choices lengthened (and one right choice shortened) so the right one is the longest in 4 of 14."
+ ],
+ "kept": [
+  "The same skill and place on the path (Unit 8.6, after Argument Judge).",
+  "1.0's core test: “take it away: is the claim any weaker?”",
+  "1.0's own example: Eli's credit card column and the 1950 fact, now read in Eli's real words.",
+  "Two kinds of weak evidence: a true fact that is off topic, and one person's story."
+ ],
+ "open": [
+  "Pictures: most come from the library, but some repeat (coins twice) and none shows the gemach scene. Order g8-gemach-kitchen-table: a man in a kippah at a kitchen table with a glass of tea and a small notebook.",
+  "The check picture (boys at a seforim shelf) and tomorrow's picture (folding chairs) show younger-looking boys. They are fine for a picture shown after he answers, but a Grade 8 picture would be better.",
+  "Three library sentences are longer than the Grade 8 aim (up to 37 words, such as the Rambam sentence). They are kept because they are the book's own words.",
+  "Gemach and guarantor are explained only by the text. 1.0's word list (gemach, guarantor) is not shown.",
+  "The ladder's other steps (Grades 3–7) are built by other sessions. A reviewer should play Grade 7 and Grade 8 one after the other to see that the step up is real.",
+  "Grade 6-8 typed sentence: waits on a player change.",
+  "Many evidence-pick answers share words with their proof (check-lesson WARN right-names-proof); in this lesson the answer names the evidence by design."
+ ],
+ "before": {
+  "teach": {
+   "text": "Three multiple-choice questions about the idea (“A fact is true. Does that make it good evidence?”), then the rule “take it away: is the claim any weaker?” He never reads a text.",
+   "note": "From the 1.0 source (src/CoreDataC68H2.html). No screenshot."
+  },
+  "practice": {
+   "text": "Sort one-line claims into “belongs” or “true but off topic” (a shul ramp, a yeshiva garden), match names to problems, put steps in order. Eli's credit card piece shows up only as four one-line summaries.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "Each practice item has one fixed hint line, for example “Take each one away. Is the claim any weaker?” It doesn't change with the answer he picked.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "Three multiple-choice items, each a one-line claim and one line of evidence (a town library, seat belts, a cousin who eats breakfast). He labels the evidence. He never finds proof in a real text.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0008-after-teach.png",
+   "note": "Watch me, once: the glass of tea is true but proves nothing, “ashamed” is a near miss, and “I trust you” is the strongest proof. It fills “He trusts them” on the case card."
+  },
+  "practice": {
+   "note": "He picks the detail that is true but proves nothing about trust (the $3,000 start). Next he must tap the sentence that proves it."
+  },
+  "miss": {
+   "note": "He tapped the wrong sentence. The hint teaches the test: take each fact away and ask whether the claim is weaker."
+  },
+  "check": {
+   "img": "shots/T-0008-after-check.png",
+   "note": "Last case alone: a letter he has never seen, no hints, and the picture hidden until he answers. He picks, then proves."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the right idea but only with one-line made-up claims, so a boy could label evidence without reading. v1 asks for real Grade 8 work: reading a full feature, judging what it suggests, choosing between true facts, and proving each choice with the exact words. It is ready for review. Before 2.0 it needs better pictures, and the ladder's lower steps must be played next to it.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 8 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: true but off topic, one person's story",
+     "Yes, the same skill, in a real text",
+     "Cite the evidence that most strongly supports an analysis of what the text says and infers (RL/RI.8.1). Judge whether evidence is relevant and sufficient (RI.8.8)."
+    ],
+    [
+     "Reading",
+     "None, only one-line claims",
+     "About 1,050 words: a full Beacon feature, part of a column, a new letter",
+     "Grade 8 nonfiction and argument, read closely"
+    ],
+    [
+     "Questions he answers",
+     "15 multiple-choice or sort items",
+     "13 pick-and-prove questions, each proved with the exact words",
+     "Fewer, harder questions, each proved from the text"
+    ],
+    [
+     "What he must reject",
+     "Made-up facts that are clearly off topic",
+     "True facts from the same text, some subtle (lending the same dollar again)",
+     "Tell strong evidence from relevant-looking evidence"
+    ],
+    [
+     "Says vs. suggests",
+     "No",
+     "Yes: dignity, guarding others' money, the meaning of the ending",
+     "Analyze what the text says and what it suggests"
+    ],
+    [
+     "Proof he can do it alone",
+     "3 labels, no text",
+     "A new letter: pick and prove, no hints, scored on his first tap",
+     "A text he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 10 minutes",
+     "About 17–22 minutes",
+     "A real lesson"
+    ],
+    [
+     "Pictures",
+     "None",
+     "Library pictures (school-made and Pixabay)",
+     "Pictures that set the scene and don't give away answers"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. The choices are all true, so he can't win by spotting the false one. Two items need real reasoning: lending the same dollar fifty times doesn't add money, and a guarantor paying proves nothing about the borrower.",
+     "Stronger readers may find the case-card frame light. The questions, not the frame, carry the level."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 17 minutes by the checker (1,047 words at 125 words a minute, plus 13 questions), likely 20 or more for a careful reader. That is the right length for one Grade 8 lesson."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 who/what/where/when, then G3 prove it with a sentence, G4 tap the sentence that proves it, G5 quote it exactly, G6 cite the proof, G7 is it enough evidence?, and G8 the strongest evidence, and what does not belong."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Texts: The Gemach on Linden Street and Credit Cards: Help or Trap? (The Beacon, Tashbar originals, C68.MON.03 and C68.MON.04).",
+     "School-made pictures (AI image tool, owned by Tashbar Baltimore): source cards, kitchen at night, study desk, seforim stack, seforim shelf, folding chairs.",
+     "Pixabay Content License: doorbell (cocoparisienne), coin stacks (nattanan23), dollar bills (emkanicepic), wallet (stevepb), tool chest (KateCox), bank card (vjkombajn)."
+    ]
+   }
+  ]
+ }
+}

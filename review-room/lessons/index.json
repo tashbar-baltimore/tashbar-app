@@ -542,10 +542,10 @@
   "kind": "Story Case",
   "title": "Shabbos at the Lighthouse: prove it with the story's words",
   "from1": "READ.COMP.L06.06 “Quote to Prove It”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-13",
+  "ready": "2026-12-14",
   "summary": "Grade 5 step of “Prove it with the text” (RL.5.1). He reads the opening of a Grade 5 library chapter book, Shabbos at the Lighthouse, as a case: will the boys be home for Shabbos? For each question he picks the answer, said in other words than the story, then taps the story's exact words that prove it. Some answers the story says outright; most it only shows (an eye-roll, tight hands on the wheel, a falling barometer). Then a new case from The Map in Zeidy's Attic with hints, and a last case alone on a text he has never seen.",
   "changes": [
    "One real book instead of separate one-line items: the first two chapters of Shabbos at the Lighthouse (Grade 5 library book, with its own pictures).",
@@ -554,7 +554,11 @@
    "Both kinds of proof: answers the story says outright (when Binyamin learned about the legs) and answers he has to work out (Reb Shimon's calm face but tight hands).",
    "Traps teach the 1.0 lesson's best point, that a quote must answer and not just be on topic: Reb Shimon's raised eyebrow, and his explanation of the legs, which is about the legs but does not say when Binyamin learned.",
    "Hints teach the move (“Find his hands. How are they holding the wheel?”), and a second miss lights up the proof.",
-   "Last case alone: a new text about Avrumi's talk, 3 questions, no hints, picture shown only after he answers. Tomorrow's check uses another new text."
+   "Last case alone: a new text about Avrumi's talk, 3 questions, no hints, picture shown only after he answers. Tomorrow's check uses another new text.",
+   "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 4 page (prove it with one sentence; lost siddur picture shown after he answers).",
+   "v2: every practice question (8) has a twin, a new short text he does alone after two misses; two twins scenes (after the book pages, and after the new case).",
+   "v2: a build-the-because scene before Case solved: why Ima packed Shabbos food, with the candles line as proof.",
+   "v2: hook line shortened to 30 words; wrong choices lengthened so the right choice is not the longest most of the time; Binyamin answer said as a conclusion."
   ],
   "kept": [
    "Same skill and standard (RL.5.1): the exact words prove the answer, and the words must answer the question.",
@@ -708,10 +712,10 @@
   "kind": "Story Case",
   "title": "Enough evidence? Prove it from the text",
   "from1": "READ.COMP.L08.14 “Enough Evidence?”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-13",
+  "ready": "2026-12-14",
   "summary": "Grade 7 step of the “Prove it with the text” ladder. He reads a whole library story, The Button on Dovi's Jacket (spring 1954, the polio vaccine test), as a case file. For each question he decides what the story says outright, what he can only infer, or whether one quote is enough, then taps the words that prove it. Then he works a new case with help (a wallet on a bus) and a last case alone (a new boy's first day).",
   "changes": [
    "A real story instead of one-line examples: the whole of The Button on Dovi's Jacket (about 830 words) from the school library, with its library pictures.",
@@ -722,7 +726,11 @@
    "Misses teach the move: the hint says where to look, never the answer. Two misses light up the proof.",
    "A case card fills as he works: Said outright, Inferred, Took 2 clues.",
    "A new case with help on a new text (the wallet on the 27 bus), then a last case alone on another new text, scored on his first try, with no hints and the picture hidden until he answers.",
-   "Tomorrow's check is a third new text (Zeidy's silver pitcher)."
+   "Tomorrow's check is a third new text (Zeidy's silver pitcher).",
+   "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 6 page (show me the proof: a hidden test paper; classroom picture shown after he answers).",
+   "v2: every practice question (12) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the bus case).",
+   "v2: a build-the-because scene before Case file closed: was Dovi brave? proof: he cried and still rolled up his sleeve.",
+   "v2: hook line cut to 40 words; wrong choices lengthened or right ones shortened so the right choice is longest in 6 of 18."
   ],
   "kept": [
    "The 1.0 lesson's main question: is the evidence relevant, and is there enough of it?",
@@ -735,7 +743,9 @@
    "The same story is also used by READ.LIT.L08.09 Story and History, which comes earlier on the path. Boys may meet it a second time. Rereading for evidence is fair, but a fresh story would be better if one is written.",
    "Two pages (late summer, the jacket and the button) have no picture yet. Two pictures are on order.",
    "The library's vaccine-line picture shows boys of about 12; Dovi is 7. The kitchen picture shows Tatty in the doorway, where the story puts Shmuel. Close enough for a preview, but reviewers should say.",
-   "He proves each answer with one tap, even when two clues are needed. The hint and the choices name both clues, but the player cannot yet ask for two taps."
+   "He proves each answer with one tap, even when two clues are needed. The hint and the choices name both clues, but the player cannot yet ask for two taps.",
+   "Grade 6-8 typed sentence: waits on a player change.",
+   "Five said-outright answers still share two words with their proof (check-lesson WARN right-names-proof); left as they were."
   ],
   "before": {
    "teach": {
@@ -1065,10 +1075,10 @@
   "kind": "Story Case",
   "title": "The Locked Archive: prove what the text says, and what it shows",
   "from1": "READ.COMP.L07.01 “Show Me the Proof”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-13",
+  "ready": "2026-12-14",
   "summary": "Grade 6 step of the “Prove it with the text” ladder. He reads chapter 1 of the library mystery The Beacon and the Locked Archive as a reporter on the school paper. For each claim he picks what the text supports, then taps the exact words that prove it. Some claims are said outright and most are inferred, and he learns to tell which is which. Then he works a new case and a last case alone, both on texts he has never seen.",
   "changes": [
    "One real text instead of five made-up snippets: chapter 1 of a Grade 6 library mystery (983 words), with its own library pictures.",
@@ -1077,7 +1087,11 @@
    "Every practice question is about the story (jobs, feelings, motives, what a clue means), not about the method. He picks a claim, then taps the words that prove it in the real page.",
    "Misses teach the move: the hint says where the proof lives (\"Find what Yoni whispers\"), and after two misses the proof lights up.",
    "Independent proof: a new case (a worn siddur in the lost-and-found) and a last case alone (a silver becher that disappears for a day), both unseen. No hints, picture hidden until he answers, scored on the first try.",
-   "Tomorrow's check uses another unseen text (a sofer's four lines)."
+   "Tomorrow's check uses another unseen text (a sofer's four lines).",
+   "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 5 page (quote to prove it: where has Shaya been? glove picture shown after he answers).",
+   "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after the archive pages, and after the siddur case).",
+   "v2: a build-the-because scene before the chapter screen: who has been coming into the archive? proof: the wrapper is the same kind.",
+   "v2: hook cut to 36 words; Benny hints teach the move without quoting the proof; three right answers said as conclusions; wrong choices lengthened so the right one is not the longest most of the time."
   ],
   "kept": [
    "Same skill and standard (RL.6.1: cite text evidence for what the text says and for inferences).",
@@ -1090,7 +1104,8 @@
    "Four library sentences are long for Grade 6 (24–30 words). They are the book's own words and were kept.",
    "Long pages lose their paragraph breaks in the player (dialogue runs together). The player should show paragraphs.",
    "The archive picture is a plain plan drawn in code. A painted picture of the dusty room is on order (c68-archive-dust-path).",
-   "1.0 was read from its source only (src/U_G6_READ_COMP.html). No 1.0 screenshots."
+   "1.0 was read from its source only (src/U_G6_READ_COMP.html). No 1.0 screenshots.",
+   "Grade 6-8 typed sentence: waits on a player change."
   ],
   "before": {
    "teach": {
@@ -1231,10 +1246,10 @@
   "kind": "Story Case",
   "title": "The Fact-Checker: evidence that does not belong",
   "from1": "READ.COMP.L09.15 “Evidence That Does Not Belong”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-13",
+  "ready": "2026-12-14",
   "summary": "Grade 8 step of the “Prove it with the text” ladder. He is The Beacon's fact-checker for Yoni Kaplan's real feature, “The Gemach on Linden Street”. For each claim he picks what the text shows, in other words, then taps the exact sentence that proves it. Several times he must reject a fact that is true but proves nothing. Then he checks part of Eli's credit card column, and a new letter on his own.",
   "changes": [
    "He reads a whole real text from the school library (about 900 words), not one-line claims about ramps and libraries.",
@@ -1245,7 +1260,11 @@
    "One harder item: lending the same dollar fifty times is true, but it can't explain how the fund grew. Only new money can.",
    "The watch-me goes through the test out loud: it rejects the glass of tea, sets aside a near miss, and picks the strongest proof.",
    "Misses teach the move (take it away and test it). Two misses show the proof lit up in the text.",
-   "The last check uses a letter he has never seen, with no hints and the picture hidden until he answers. Tomorrow's check uses another new text."
+   "The last check uses a letter he has never seen, with no hints and the picture hidden until he answers. Tomorrow's check uses another new text.",
+   "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 7 page (is one clue enough? a wet coat; rain picture shown after he answers).",
+   "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the feature, and after the credit card case).",
+   "v2: a build-the-because scene before Case checked: does the trust pay off? proof: the borrowers later paid back the guarantor themselves.",
+   "v2: wrong choices lengthened (and one right choice shortened) so the right one is the longest in 4 of 14."
   ],
   "kept": [
    "The same skill and place on the path (Unit 8.6, after Argument Judge).",
@@ -1258,7 +1277,9 @@
    "The check picture (boys at a seforim shelf) and tomorrow's picture (folding chairs) show younger-looking boys. They are fine for a picture shown after he answers, but a Grade 8 picture would be better.",
    "Three library sentences are longer than the Grade 8 aim (up to 37 words, such as the Rambam sentence). They are kept because they are the book's own words.",
    "Gemach and guarantor are explained only by the text. 1.0's word list (gemach, guarantor) is not shown.",
-   "The ladder's other steps (Grades 3–7) are built by other sessions. A reviewer should play Grade 7 and Grade 8 one after the other to see that the step up is real."
+   "The ladder's other steps (Grades 3–7) are built by other sessions. A reviewer should play Grade 7 and Grade 8 one after the other to see that the step up is real.",
+   "Grade 6-8 typed sentence: waits on a player change.",
+   "Many evidence-pick answers share words with their proof (check-lesson WARN right-names-proof); in this lesson the answer names the evidence by design."
   ],
   "before": {
    "teach": {

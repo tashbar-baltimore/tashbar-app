@@ -4,8 +4,8 @@
  "NOTE": "2.0 lesson format v4, Grade 8 step of the 'Prove it with the text' ladder. He reads a real Beacon feature as the newspaper's fact-checker: for each claim he picks what the text shows (in his own words) and then taps the exact words that prove it, and he rejects facts that are true but prove nothing.",
  "meta": {
   "jobId": "T-0008",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L09.15",
    "title": "Evidence That Does Not Belong",
@@ -19,7 +19,7 @@
   "pathPosition": "Unit 8.6, skill 2 (after READ.COMP.L09.01 Argument Judge)",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-13"
+  "lastChanged": "2026-12-14"
  },
  "skill": {
   "iCan": "I can pick the evidence that proves a point best, and leave out facts that are true but prove nothing.",
@@ -94,6 +94,30 @@
    "alt": "A boy compares two open books and a printed page with a magnifying glass while a friend looks on."
   },
   {
+   "type": "page",
+   "title": "Quick review from Grade 7",
+   "pic": "raindrops-on-window-glass",
+   "text": "“Did it rain?” Ima asked. Yossi's coat was wet. A dripping umbrella stood by the door, and the window was streaked with drops.",
+   "ask": {
+    "q": "Yossi's coat is wet. Is that alone enough to prove it rained?",
+    "choices": [
+     "No, but two more clues point to rain",
+     "Yes: a wet coat on its own always means rain",
+     "No, and nothing else points to rain"
+    ],
+    "answer": "No, but two more clues point to rain",
+    "proof": [
+     "A dripping umbrella stood by the door, and the window was streaked with drops."
+    ],
+    "pickHint": "A coat can get wet in many ways. Is there a second clue?",
+    "hint": "One clue can be explained another way. Find more clues that point to rain.",
+    "showWhy": "A wet coat could come from a hose. The umbrella and the window point the same way.",
+    "kind": "review: is one quote enough (Grade 7)"
+   },
+   "alt": "Raindrops running down a window on a rainy day.",
+   "picAfter": true
+  },
+  {
    "type": "watch",
    "pic": "brass-doorbell-on-brick",
    "alt": "A round brass doorbell on an old brick wall.",
@@ -141,7 +165,21 @@
     "pickHint": "All three are true. Which one says nothing about how people acted toward the gemach?",
     "slot": "out",
     "fill": "the $3,000 start: true, but proves nothing about trust",
-    "kind": "off topic"
+    "kind": "off topic",
+    "twin": {
+     "text": "Reb Dov's lending library opened in a blue house in 2010. Neighbors leave the books on his porch when they finish. In fifteen years, not one book has gone missing.",
+     "q": "The claim: people trust and respect this library. Which detail is true but proves nothing about that?",
+     "choices": [
+      "The year and place it opened",
+      "Not one book has ever gone missing",
+      "Neighbors return books to his porch"
+     ],
+     "answer": "The year and place it opened",
+     "proof": [
+      "Reb Dov's lending library opened in a blue house in 2010."
+     ],
+     "hint": "Take each detail away. Which one leaves the claim just as strong?"
+    }
    }
   },
   {
@@ -153,7 +191,7 @@
     "q": "Every borrower must bring a guarantor. Does that mean Mr. Abergel does not trust borrowers? What does he say?",
     "choices": [
      "No. The money belongs to others, so he must guard it",
-     "Yes. He has been cheated many times",
+     "Yes. He has been cheated by borrowers many times before",
      "No. A guarantor is only for show"
     ],
     "answer": "No. The money belongs to others, so he must guard it",
@@ -163,7 +201,21 @@
     ],
     "hint": "Find his answer after “It is not because I do not trust the borrower.” Whose money is it?",
     "pickHint": "Read his own words. Does he say he was cheated?",
-    "kind": "reason"
+    "kind": "reason",
+    "twin": {
+     "text": "The shul lends out folding tables for simchos. Each family signs a card when it takes one. “It is not that I do not trust anyone,” said the gabbai. “The tables belong to the whole shul, so I must know where they are.”",
+     "q": "Families must sign a card. Does the gabbai distrust them? What does he say?",
+     "choices": [
+      "No. The tables are everyone's, so he keeps track",
+      "Yes. Tables have gone missing many times before",
+      "No. The card is only for show"
+     ],
+     "answer": "No. The tables are everyone's, so he keeps track",
+     "proof": [
+      "The tables belong to the whole shul, so I must know where they are."
+     ],
+     "hint": "Find his answer after he says it is not about trust. Whose tables are they?"
+    }
    }
   },
   {
@@ -176,7 +228,7 @@
     "choices": [
      "A father kept up with his bills until he found work",
      "Most loans are between $500 and $3,000",
-     "Most people pay back a little each month"
+     "Most people pay back a little each month, for a year or more"
     ],
     "answer": "A father kept up with his bills until he found work",
     "proof": [
@@ -184,7 +236,21 @@
     ],
     "hint": "The size of a loan is true, but does it show anyone getting back on his feet? Which person got through a hard time and went on?",
     "pickHint": "Look for a person whose life the loan changed.",
-    "kind": "strongest"
+    "kind": "strongest",
+    "twin": {
+     "text": "The tool gemach has lent over two hundred drills. Most tools come back within a week. Last spring, a man who lost his job borrowed a ladder and paint rollers, and started his own painting business.",
+     "q": "The point: a gemach helps a person stand on his own feet. Which detail proves it best?",
+     "choices": [
+      "A man used borrowed tools to start earning again",
+      "The gemach has lent over two hundred drills",
+      "Most tools come back within a week"
+     ],
+     "answer": "A man used borrowed tools to start earning again",
+     "proof": [
+      "Last spring, a man who lost his job borrowed a ladder and paint rollers, and started his own painting business."
+     ],
+     "hint": "Numbers are true, but do they show anyone back on his feet? Look for one person whose life changed."
+    }
    }
   },
   {
@@ -195,11 +261,11 @@
    "ask": {
     "q": "Does the trust pay off? Pick the strongest proof that borrowers live up to it.",
     "choices": [
-     "Even the two who failed later paid back the guarantor themselves",
+     "Even the two who failed made it right later",
      "Mr. Abergel was quiet before he answered",
-     "The guarantor paid both times"
+     "The guarantor paid both times, so the fund lost nothing"
     ],
-    "answer": "Even the two who failed later paid back the guarantor themselves",
+    "answer": "Even the two who failed made it right later",
     "proof": [
      "Both times, later, the borrower came to me and paid back the guarantor himself."
     ],
@@ -207,7 +273,21 @@
     "pickHint": "Whose honesty is the claim about: the guarantor's or the borrower's?",
     "slot": "repay",
     "fill": "even the two who failed paid back later",
-    "kind": "strongest"
+    "kind": "strongest",
+    "twin": {
+     "text": "The bakery leaves a box of rolls outside, with a jar for coins. Some mornings the jar is short. Often, the next day, a note appears with coins taped to it: “Sorry, I had no change yesterday.”",
+     "q": "Does the trust pay off? Pick the strongest proof that customers live up to it.",
+     "choices": [
+      "Those who come up short make it right later",
+      "Some mornings the jar is short",
+      "The bakery leaves the rolls outside"
+     ],
+     "answer": "Those who come up short make it right later",
+     "proof": [
+      "Often, the next day, a note appears with coins taped to it"
+     ],
+     "hint": "Whose honesty is the claim about? Find what the customers do later."
+    }
    }
   },
   {
@@ -228,7 +308,21 @@
     ],
     "hint": "Lending the same dollar fifty times helps fifty families. But does it add a single new dollar to the fund? Which reason brings in new money?",
     "pickHint": "Growth means new money coming in. Which reason brings no new money?",
-    "kind": "off topic (subtle)"
+    "kind": "off topic (subtle)",
+    "twin": {
+     "text": "The toy gemach began with ten games. Now it has two hundred. “Each game goes out to a new family every week,” said Reb Leib. “Families bring us the toys they outgrow, and neighbors buy new games for us, too.”",
+     "q": "The gemach grew from ten games to two hundred. Which reason is true but cannot explain the growth?",
+     "choices": [
+      "Lending the same games again",
+      "Families bring toys they outgrow",
+      "Neighbors buy new games for it"
+     ],
+     "answer": "Lending the same games again",
+     "proof": [
+      "Each game goes out to a new family every week"
+     ],
+     "hint": "Growth means new games coming in. Which reason brings in none?"
+    }
    }
   },
   {
@@ -247,7 +341,7 @@
     "choices": [
      "The Rambam ranks a loan that stops a fall above other giving",
      "The Torah forbids charging interest",
-     "Neighborhood gemachs lend gowns, strollers and tools"
+     "Neighborhood gemachs lend gowns, strollers, chairs and even tools"
     ],
     "answer": "The Rambam ranks a loan that stops a fall above other giving",
     "proof": [
@@ -255,7 +349,21 @@
     ],
     "hint": "The Torah's rule about interest is true, but does it say anything about which tzedakah is highest? Which source ranks the levels?",
     "pickHint": "Which source talks about the highest level?",
-    "kind": "strongest source"
+    "kind": "strongest source",
+    "twin": {
+     "text": "Our Sages teach that one who greets every person with a cheerful face is like one who gives him every gift in the world. The Mishnah tells us to receive every person cheerfully. Our school's welcome club greets every new boy at the door.",
+     "q": "The claim: a cheerful greeting is worth as much as a big gift. Which source proves that best?",
+     "choices": [
+      "One teaching sets a smile equal to every gift",
+      "The Mishnah says to greet people cheerfully",
+      "Our welcome club greets each new boy"
+     ],
+     "answer": "One teaching sets a smile equal to every gift",
+     "proof": [
+      "Our Sages teach that one who greets every person with a cheerful face is like one who gives him every gift in the world."
+     ],
+     "hint": "Two sources say to greet people well. Which one compares a greeting to a gift?"
+    }
    }
   },
   {
@@ -279,8 +387,63 @@
     "pickHint": "What has the whole feature been about?",
     "kind": "author's ending",
     "proofAll": true,
-    "partNote": "Good: that shows the trust was paid back. Now find the words about a good name."
+    "partNote": "Good: that shows the trust was paid back. Now find the words about a good name.",
+    "twin": {
+     "text": "Yaakov's article about the shul's old clock ends this way. Reb Chaim wound it every Friday for forty years. On his last Friday, he handed the key to his grandson. “Now it is your turn,” he said.",
+     "q": "Why does the writer end with the key? Pick what the ending suggests, then prove it.",
+     "choices": [
+      "A duty of care passes on to the next generation",
+      "The key is made of real gold",
+      "Reb Chaim plans to sell the clock"
+     ],
+     "answer": "A duty of care passes on to the next generation",
+     "proof": [
+      "he handed the key to his grandson",
+      "Now it is your turn"
+     ],
+     "proofAll": true,
+     "partNote": "Good: that shows the key passing on. Now find what he tells his grandson.",
+     "hint": "Think about who gets the key, and what Reb Chaim says when he gives it."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "t2c-glass-tea-cup-wood",
+   "alt": "A glass cup of tea on a wooden table.",
+   "q": "Does Mr. Abergel's trust pay off? Say it with the strongest proof.",
+   "answers": [
+    {
+     "t": "Yes: even borrowers who failed paid it back",
+     "ok": true
+    },
+    {
+     "t": "No: twice in twenty-two years, borrowers failed",
+     "why": "They failed at first, but later paid back the guarantor."
+    },
+    {
+     "t": "Yes: the guarantors pay, so he loses nothing",
+     "why": "That proves the guarantors honest, not the borrowers."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "Both times, later, the borrower came to me and paid back the guarantor himself.",
+     "ok": true,
+     "why": "The borrowers themselves kept faith."
+    },
+    {
+     "t": "Both times the guarantor paid.",
+     "why": "True, but it is about the guarantors."
+    },
+    {
+     "t": "He kept the records in a little notebook in his pocket.",
+     "why": "True, but it says nothing about who pays back."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -312,7 +475,21 @@
      "slot": "hist",
      "label": "Does not belong",
      "icon": "what",
-     "kind": "off topic"
+     "kind": "off topic",
+     "twin": {
+      "text": "Chaim writes that a bike is the best way to get to yeshiva. The first bikes were built over two hundred years ago. A bike costs nothing to run, and the ride takes him only ten minutes.",
+      "q": "Chaim's claim: a bike is the best way to get to yeshiva. Which fact proves nothing about that?",
+      "choices": [
+       "When the first bikes were built",
+       "A bike costs nothing to run",
+       "His ride takes only ten minutes"
+      ],
+      "answer": "When the first bikes were built",
+      "proof": [
+       "The first bikes were built over two hundred years ago."
+      ],
+      "hint": "Take each fact away. Which one is about the past, not his ride today?"
+     }
     },
     {
      "q": "His brother has paid in full for four years. What does that story really show?",
@@ -330,9 +507,26 @@
      "slot": "one",
      "label": "What it shows",
      "icon": "who",
-     "kind": "one story"
+     "kind": "one story",
+     "twin": {
+      "text": "Reuven says boys do not need alarm clocks. His cousin has woken up on time without one for three years. So, Reuven writes, any boy can.",
+      "q": "His cousin wakes on time without a clock. What does that story really show?",
+      "choices": [
+       "It can work for one person",
+       "Most boys can wake without a clock",
+       "Alarm clocks never work"
+      ],
+      "answer": "It can work for one person",
+      "proof": [
+       "His cousin has woken up on time without one for three years."
+      ],
+      "hint": "One cousin is one story. Does one person show what most boys will do?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -452,7 +646,10 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths."
+  ]
  },
  "from1": {
   "lessonId": "READ.COMP.L09.15",

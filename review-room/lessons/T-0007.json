@@ -4,15 +4,15 @@
  "NOTE": "Grade 6 step of the 'Prove it with the text' ladder (RL.x.1). He reads chapter 1 of the library mystery The Beacon and the Locked Archive as a reporter. Most questions are pick-and-prove: he picks the claim the text supports, then taps the exact words that prove it. Some claims are said outright, most are inferred.",
  "meta": {
   "jobId": "T-0007",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
   "unit": "6.1 Prove It",
   "pathPosition": "First Grade 6 reading lesson on the 1.0 path (order 391), just before READ.LIT.L07.30 Archive 1",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-13",
+  "lastChanged": "2026-12-14",
   "from1": {
    "lessonId": "READ.COMP.L07.01",
    "title": "Show Me the Proof",
@@ -70,7 +70,7 @@
    "pic": "read-lit-c68-key-red-string",
    "alt": "An old rabbi lays a brass key on a faded red string on a table as five boys lean in to look.",
    "title": "The Locked Archive",
-   "say": "A room locked for more than fifty years. A key on a red string. A drawer that should be full. You are on the school newspaper team. Everything you claim goes into the case file, and every claim needs proof from the text.",
+   "say": "A room locked for over fifty years. A key on a red string. A drawer that should be full. You are on the school newspaper team. Every claim in the case file needs proof from the text.",
    "button": "Open the case file"
   },
   {
@@ -93,6 +93,31 @@
    "button": "Start reading",
    "pic": "read-lit-c68-proved-guessed-board",
    "alt": "Five boys in a small newsroom talk over a whiteboard split into two halves. One holds up a marker."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 5",
+   "pic": "baseball-glove-on-grass",
+   "text": "Shaya came in with a wet glove under his arm. Mud covered his sneakers. He went straight to wash up for supper.",
+   "ask": {
+    "q": "Where has Shaya been?",
+    "choices": [
+     "Outside, playing ball",
+     "In his room, learning",
+     "At the store with Abba, shopping"
+    ],
+    "answer": "Outside, playing ball",
+    "proof": [
+     "Shaya came in with a wet glove under his arm.",
+     "Mud covered his sneakers."
+    ],
+    "pickHint": "Nobody says where he was. What does he bring in with him?",
+    "hint": "Find what he carries and what is on his shoes. Where do you get those?",
+    "showWhy": "A wet glove and muddy sneakers come from playing ball outside.",
+    "kind": "review: quote to prove it (Grade 5)"
+   },
+   "alt": "A baseball glove holding a ball, lying on the grass.",
+   "picAfter": true
   },
   {
    "type": "watch",
@@ -133,7 +158,7 @@
    "ask": {
     "q": "What job does Rabbi Rosen give the boys?",
     "choices": [
-     "Clean out the basement before the Melava Malka",
+     "Clean out the old basement in time for the Melava Malka",
      "Tell how the yeshiva got started, for a special issue",
      "Find out who has the only key"
     ],
@@ -143,7 +168,21 @@
     ],
     "pickHint": "This one is said outright. Read what Rabbi Rosen says he wants.",
     "hint": "Find the sentence where he says \"I want.\" That is your proof.",
-    "kind": "said outright"
+    "kind": "said outright",
+    "twin": {
+     "text": "Rabbi Stern stopped by the art room. “For the Chanukah party, I want a banner as long as the whole hallway,” he said. Then he left the paint on the table.",
+     "q": "What job does Rabbi Stern give the boys?",
+     "choices": [
+      "Make one huge sign for the celebration",
+      "Paint the whole hallway before Chanukah",
+      "Clean the paint off the art table"
+     ],
+     "answer": "Make one huge sign for the celebration",
+     "proof": [
+      "For the Chanukah party, I want a banner as long as the whole hallway"
+     ],
+     "hint": "This one is said outright. Find the sentence where he says what he wants."
+    }
    }
   },
   {
@@ -157,7 +196,7 @@
     "choices": [
      "Eli is thrilled; Akiva wants it done with great care",
      "Eli is afraid; Akiva is thrilled",
-     "Both just want to finish quickly"
+     "Both boys just want to finish the job as fast as they can"
     ],
     "answer": "Eli is thrilled; Akiva wants it done with great care",
     "proof": [
@@ -166,7 +205,21 @@
     ],
     "pickHint": "Compare what Eli says about the issue with what Akiva says right after.",
     "hint": "Your proof is Akiva's words or what he does with the key. Find them.",
-    "kind": "inferred: two characters"
+    "kind": "inferred: two characters",
+    "twin": {
+     "text": "“A whole day at the zoo!” Moshe cheered, and ran for the bus. Dani stayed behind and counted the lunches twice. “Twenty-two boys, twenty-two lunches,” he said.",
+     "q": "How do Moshe and Dani see the trip differently?",
+     "choices": [
+      "Moshe is thrilled; Dani wants it planned with care",
+      "Moshe is worried; Dani is thrilled",
+      "Both just want the trip to be over"
+     ],
+     "answer": "Moshe is thrilled; Dani wants it planned with care",
+     "proof": [
+      "Dani stayed behind and counted the lunches twice."
+     ],
+     "hint": "Compare what Moshe does with what Dani does. Your proof is Dani's action."
+    }
    }
   },
   {
@@ -178,17 +231,31 @@
    "ask": {
     "q": "How does Benny feel when Reb Feivel talks to him?",
     "choices": [
-     "Noticed, maybe for the first time since he came",
-     "Embarrassed that everyone knows he is new",
+     "Seen and welcomed in a new place",
+     "Embarrassed that everyone in the building knows he is new",
      "Annoyed that an old man stopped him"
     ],
-    "answer": "Noticed, maybe for the first time since he came",
+    "answer": "Seen and welcomed in a new place",
     "proof": [
      "It was the first time an old man in this building had spoken to him by name."
     ],
-    "pickHint": "The text never names his feeling. Look at what was the first time for Benny.",
-    "hint": "Find the sentence that says what was a first for Benny. That clue is your proof.",
-    "kind": "inferred: feeling"
+    "pickHint": "The text never names his feeling. What had never happened to Benny here before?",
+    "hint": "Find what had never happened to Benny before. That clue is your proof.",
+    "kind": "inferred: feeling",
+    "twin": {
+     "text": "Rebbe called on Shimi for the first time all week. “Shimi, you read that pasuk beautifully,” he said. Shimi sat up very straight for the rest of the shiur.",
+     "q": "How does Shimi feel when Rebbe praises him?",
+     "choices": [
+      "Proud that Rebbe noticed him",
+      "Embarrassed in front of the whole class",
+      "Annoyed that Rebbe called on him"
+     ],
+     "answer": "Proud that Rebbe noticed him",
+     "proof": [
+      "Shimi sat up very straight for the rest of the shiur."
+     ],
+     "hint": "The text never names his feeling. Watch how he sits afterward."
+    }
    }
   },
   {
@@ -204,7 +271,16 @@
      "thick enough to write your name in"
     ],
     "hint": "Look at how the room looks in the flashlight. What covers everything?",
-    "kind": "evidence for a claim"
+    "kind": "evidence for a claim",
+    "twin": {
+     "text": "The old shed had not been opened since Zeidy moved away. Spider webs hung across every corner. The tools on the wall were red with rust.",
+     "q": "What shows that nobody has used the tools in a long time?",
+     "answer": "The tools on the wall were red with rust",
+     "also": [
+      "Spider webs hung across every corner"
+     ],
+     "hint": "Look at the tools. What happens to metal left alone for years?"
+    }
    }
   },
   {
@@ -216,11 +292,11 @@
    "ask": {
     "q": "What has been going on in this room that nobody knew about?",
     "choices": [
-     "Someone has been coming in and walking the same way, again and again",
+     "A secret visitor keeps coming in, always the same way",
      "The custodian sweeps the whole floor every week",
      "Mice have been running across the floor"
     ],
-    "answer": "Someone has been coming in and walking the same way, again and again",
+    "answer": "A secret visitor keeps coming in, always the same way",
     "proof": [
      "as if someone had walked it many times"
     ],
@@ -229,7 +305,21 @@
     "slot": "path",
     "fill": "someone keeps walking in: door, cabinet, chair",
     "clue": true,
-    "kind": "inferred: setting clue"
+    "kind": "inferred: setting clue",
+    "twin": {
+     "text": "Fresh snow covered the yard. A line of small footprints went from the back step to the bird feeder and back again, over and over. The feeder was full of seeds.",
+     "q": "What has someone been doing out there?",
+     "choices": [
+      "Making many trips to care for the birds",
+      "Shoveling the whole yard clean",
+      "Building a snowman by the fence"
+     ],
+     "answer": "Making many trips to care for the birds",
+     "proof": [
+      "A line of small footprints went from the back step to the bird feeder and back again, over and over."
+     ],
+     "hint": "Why is there only one line of tracks? What makes a path like that?"
+    }
    }
   },
   {
@@ -241,7 +331,7 @@
    "ask": {
     "q": "Why is the empty drawer such bad news for the newspaper?",
     "choices": [
-     "It was the only drawer they were allowed to open",
+     "It was the only drawer Rabbi Rosen allowed them to open",
      "It held the very years they need for the special issue",
      "They wanted the drawer itself for the newsroom"
     ],
@@ -253,7 +343,22 @@
     "hint": "Yoni says it out loud. Find what he whispers.",
     "slot": "missing",
     "fill": "every paper from 1951 to 1955",
-    "kind": "inferred: connect two pages"
+    "kind": "inferred: connect two pages",
+    "twin": {
+     "text": "Coach said the team needed a ball for Sunday's big game. Nosson opened the closet. The bins of jump ropes and cones were full. The ball bin was empty.",
+     "q": "Why is the empty bin such bad news?",
+     "choices": [
+      "It held the one thing they need for the game",
+      "It was the only bin they were allowed to open",
+      "They wanted the bin itself for the team"
+     ],
+     "answer": "It held the one thing they need for the game",
+     "proof": [
+      "The ball bin was empty.",
+      "Coach said the team needed a ball for Sunday's big game."
+     ],
+     "hint": "Look at which bin is empty. Then think back to what Coach said."
+    }
    }
   },
   {
@@ -266,7 +371,7 @@
     "q": "What does Benny notice about the wrapper?",
     "choices": [
      "It matches the candy Reb Feivel gave him",
-     "It has a name written on it",
+     "It has a name written on it in old pencil",
      "It is brand new, from today"
     ],
     "answer": "It matches the candy Reb Feivel gave him",
@@ -275,7 +380,21 @@
     ],
     "pickHint": "What is in Benny's pocket? Why does he feel it?",
     "hint": "Find the short sentence after he compares the two.",
-    "kind": "said outright, after a clue"
+    "kind": "said outright, after a clue",
+    "twin": {
+     "text": "Under the bench, Efraim found a short yellow pencil, chewed at the end. He looked at Hillel's desk. Every pencil in Hillel's cup was chewed the same way.",
+     "q": "What does Efraim notice about the pencil?",
+     "choices": [
+      "It matches the ones on Hillel's desk",
+      "It has a name written on it in ink",
+      "It is brand new, from the store"
+     ],
+     "answer": "It matches the ones on Hillel's desk",
+     "proof": [
+      "Every pencil in Hillel's cup was chewed the same way."
+     ],
+     "hint": "What does he compare the pencil to? Find the sentence after he looks."
+    }
    }
   },
   {
@@ -287,7 +406,7 @@
    "ask": {
     "q": "Why does Benny keep his clue to himself?",
     "choices": [
-     "He wants to solve the case alone and get the credit",
+     "He wants to solve the whole case alone and get the credit",
      "He is new and does not feel sure enough to speak up yet",
      "He thinks the wrapper is only trash"
     ],
@@ -298,8 +417,61 @@
     ],
     "pickHint": "The text gives his reasons right after he closes his mouth. Read them.",
     "hint": "Find a reason the text gives about Benny being new.",
-    "kind": "inferred: motive"
+    "kind": "inferred: motive",
+    "twin": {
+     "text": "Yitzy knew the answer to Rebbe's question. He raised his hand halfway, then put it down. It was only his second day, and he did not want to be wrong in front of everyone.",
+     "q": "Why does Yitzy keep the answer to himself?",
+     "choices": [
+      "He is new and afraid of a mistake",
+      "He wants to save the answer for the test",
+      "He does not know the answer at all"
+     ],
+     "answer": "He is new and afraid of a mistake",
+     "proof": [
+      "It was only his second day",
+      "he did not want to be wrong in front of everyone"
+     ],
+     "hint": "The text gives his reasons right after his hand goes down. Read them."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "read-lit-c68-archive-plan",
+   "alt": "A drawing of the archive room from above: dust everywhere, a clean path from the door to the cabinet and the chair.",
+   "q": "Who has been coming into the locked archive? Say it with proof.",
+   "answers": [
+    {
+     "t": "Most likely old Reb Feivel Brandt",
+     "ok": true
+    },
+    {
+     "t": "Mr. Gross, who brought them down",
+     "why": "He frowned. He thought the room was locked."
+    },
+    {
+     "t": "Nobody: the custodian swept a path",
+     "why": "Gavriel asks why only a path is clean."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "It was the same kind.",
+     "ok": true,
+     "why": "The wrapper matches Reb Feivel's peppermints."
+    },
+    {
+     "t": "Everything wore a gray coat of dust, thick enough to write your name in.",
+     "why": "Dust shows nobody cleaned. It does not show who came."
+    },
+    {
+     "t": "\"Maybe the custodian swept,\" said Eli.",
+     "why": "Eli only guesses. Gavriel shows the guess does not fit."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -332,7 +504,22 @@
      "slot": "used",
      "label": "How he used it",
      "icon": "what",
-     "kind": "inferred: object clue"
+     "kind": "inferred: object clue",
+     "twin": {
+      "text": "Under a bench in shul, Ari found an old tefillin bag. Its velvet was thin and faded. The zipper pull was worn smooth from many hands.",
+      "q": "What does the bag show about its owner?",
+      "choices": [
+       "He has used it for many years",
+       "He bought it last week",
+       "He hardly ever takes it out"
+      ],
+      "answer": "He has used it for many years",
+      "proof": [
+       "Its velvet was thin and faded.",
+       "The zipper pull was worn smooth from many hands."
+      ],
+      "hint": "Look at how worn the bag is. New bags do not look like this."
+     }
     },
     {
      "q": "What was the owner most likely getting ready to do?",
@@ -350,9 +537,26 @@
      "slot": "plan",
      "label": "His plans",
      "icon": "when",
-     "kind": "inferred: background knowledge + clue"
+     "kind": "inferred: background knowledge + clue",
+     "twin": {
+      "text": "In the hall, Zalmy found Abba's suitcase open on the floor. On top lay his Shabbos suit and his tallis bag. A paper with a hotel address was tucked in the pocket.",
+      "q": "What is Abba most likely getting ready to do?",
+      "choices": [
+       "Go away for Shabbos",
+       "Give his suit to a gemach",
+       "Clean out the hall closet"
+      ],
+      "answer": "Go away for Shabbos",
+      "proof": [
+       "A paper with a hotel address was tucked in the pocket."
+      ],
+      "hint": "Look at what is packed, and at the paper in the pocket. Where is he going?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -482,6 +686,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, shorter hook, Benny hints teach the move, balanced answer lengths."
+  ]
  }
 }
