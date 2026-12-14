@@ -20,7 +20,7 @@
     most: function (pic, few) { var d = data(pic), r = few ? small(d.v) : big(d.v); return { kind: 'pick', say: few ? 'Which has the <em>fewest</em>?' : 'Which has the <em>most</em>?', show: graph(d), opts: d.s.cats, right: r, n: d.s.cats[r], short: few ? 'fewest' : 'most',
       why: (few ? 'Shortest' : 'Tallest') + ': <b>' + d.s.cats[r] + '</b> with ' + d.v[r] + '.' }; },
     more: function () { var d = data(false), i = big(d.v), j = small(d.v); if (R(0, 1)) { j = [0, 1, 2, 3].filter(function (x) { return x !== i && x !== j; })[0]; }
-      var a = d.v[i], b = d.v[j]; return { kind: 'pad', n: a - b, say: 'How many more voted ' + d.s.cats[i] + ' than ' + d.s.cats[j] + '?', show: graph(d), short: 'how many more',
+      var a = d.v[i], b = d.v[j]; return { kind: 'pad', act: 'gap', gi: i, vi: a, vj: b, n: a - b, say: 'How many more voted ' + d.s.cats[i] + ' than ' + d.s.cats[j] + '?', show: graph(d), short: 'how many more',
       why: d.s.cats[i] + ' ' + a + ', ' + d.s.cats[j] + ' ' + b + '. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' }; },
     total: function (all) { var d = data(false), i = R(0, 2), j = R(i + 1, 3), n = all ? d.v.reduce(function (x, y) { return x + y; }, 0) : d.v[i] + d.v[j];
       return { kind: 'pad', n: n, say: all ? 'How many ' + d.s.what + ' in all?' : 'How many votes for ' + d.s.cats[i] + ' and ' + d.s.cats[j] + '?', show: graph(d), short: all ? 'all together' : 'two bars together',

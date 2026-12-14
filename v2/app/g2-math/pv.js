@@ -91,6 +91,15 @@
           var s5 = []; for (var k = 1; k <= i % 12; k++) s5.push(k * 5); rl.innerHTML = i === 12 ? 'On the 12: <b>0</b> minutes past' : s5.join(', ') + ' <b>minutes</b>'; STAGE.tone([[600, .05, .08, 'triangle']]); };
         svg.appendChild(c); })(i);
       $('#actok').onclick = function () { if (v == null) { PV.info('Tap a number on the clock.'); return; } done(v, $('#actok')); }; },
+    /* gap: how many more? a dashed line at the shorter bar's top; tap each part of the taller bar above it (it.gi taller, it.gj shorter) */
+    gap: function (it, w, done) { var svg = $('svg.bars'), vb = svg.viewBox.baseVal, B = vb.height - 34, x = 34 + it.gi * 70 + 12, hj = it.vj, n = 0, rl = actBox(w, 'Tap each part above the line.');
+      svg.appendChild(mk('line', { x1: 34, x2: vb.width - 6, y1: B - hj * 24, y2: B - hj * 24, stroke: '#e0452b', 'stroke-width': 3, 'stroke-dasharray': '7 5' }));
+      for (var v = 1; v <= it.vi; v++) (function (v) { var r = mk('rect', { x: x, y: B - v * 24 + 2, width: 46, height: 20, rx: 4, fill: 'rgba(255,255,255,0)', stroke: 'rgba(0,0,0,0)', 'data-gc': v, style: 'cursor:pointer' });
+        r.onclick = function () { if (r.dataset.on) return; r.dataset.on = 1; n++; r.setAttribute('fill', 'rgba(255,255,255,.55)'); r.setAttribute('stroke', '#3a2510');
+          var t = mk('text', { x: x + 23, y: B - v * 24 + 18, 'font-size': 15, 'font-weight': 800, 'text-anchor': 'middle', fill: '#3a2510' }); t.textContent = n; svg.appendChild(t);
+          rl.innerHTML = '<b>' + n + '</b> more'; STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); };
+        svg.appendChild(r); })(v);
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap a part of the taller bar.'); return; } done(n, $('#actok')); }; },
     scale: function (it, w, done) { var svg = $('svg.bars'), vb = svg.viewBox.baseVal, B = vb.height - 34, top = Math.round((B - 8) / 24), v = null, rl = actBox(w, 'Tap the line at the top of the bar.'),
         ln = mk('line', { x1: 34, x2: vb.width - 6, stroke: '#e0452b', 'stroke-width': 3, 'stroke-dasharray': '7 5', opacity: 0 }), tx = mk('text', { x: vb.width - 8, 'font-size': 16, 'font-weight': 800, 'text-anchor': 'end', fill: '#e0452b' });
       svg.appendChild(ln); svg.appendChild(tx);
@@ -170,6 +179,9 @@
     PV.next = function (label, cb) { var n = $('#nav'); n.innerHTML = '<button class="st-go" id="next">' + (label || 'Next') + '</button>'; $('#next').onclick = cb || go; };
     var go = PV.go = function () { idx++; if (idx < total) start(); };
     var start = function () { var sc = L.screens[idx]; window.__pv = { idx: idx, id: sc.id }; sc.run(sc); };
+    /* a lesson's own counter picture (num1: a real sock) in place of the round counters */
+    PV.tok = function (src) { document.body.style.setProperty('--tok', 'url(' + (src || L.token) + ')'); };
+    if (L.token) { document.body.classList.add('tok-pic'); PV.tok(); }
     STAGE.mount({ grower: L.grower, key: L.id });
     start();
   };
@@ -389,7 +401,7 @@
       $$('[data-tk]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.tk; if (pd.indexOf(i) >= 0) return;
         if (sel < 0) { sel = i; b.classList.add('sel'); STAGE.tone([[560, .04, .06, 'sine']]); return; }
         if (sel === i) { sel = -1; b.classList.remove('sel'); return; }
-        var a = $('[data-tk="' + sel + '"]'), col = PC[np % PC.length]; [a, b].forEach(function (x) { x.classList.remove('sel'); x.classList.add('pr'); x.style.background = col; });
+        var a = $('[data-tk="' + sel + '"]'), col = PC[np % PC.length]; [a, b].forEach(function (x) { x.classList.remove('sel'); x.classList.add('pr'); if (document.body.classList.contains('tok-pic')) { x.style.borderColor = col; x.style.boxShadow = 'inset 0 0 0 3px ' + col; } else x.style.backgroundColor = col; });
         pd.push(sel, i); np++; sel = -1; STAGE.tone([[660, .05, .08, 'sine']]); $('#pc').textContent = np + (np === 1 ? ' pair' : ' pairs') + (left() === 1 ? ', 1 left' : '');
         if (left() <= 1) $('#oe').style.visibility = 'visible'; }; });
       $$('[data-oe]').forEach(function (b) { b.onclick = function () { if (left() > 1) return; var ok = b.dataset.oe === (it.n % 2 ? 'odd' : 'even'); b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.oe, b, it.why); }; });

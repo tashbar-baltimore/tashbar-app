@@ -79,6 +79,7 @@ module.exports = async function (browser) {
         if (ai.act === 'rows' || ai.act === 'addrows') { const rs = await pg.$$('.tkrow'); for (let i = 0; i < rs.length - (wrong ? 1 : 0); i++) await rs[i].click(); }
         if (ai.act === 'clock5') await pg.click(`[data-cn="${((wrong ? ai.n + 5 : ai.n) / 5) % 12 || 12}"]`);
         if (ai.act === 'scale') await pg.click(`[data-lv="${wrong ? ai.n + 1 : ai.n}"]`);
+        if (ai.act === 'gap') for (let v = ai.vj + 1; v <= ai.vi - (wrong ? 1 : 0); v++) await pg.click(`[data-gc="${v}"]`);
         await pg.click('#actok'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'count') { const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'pay') { const V = { q: 25, d: 10, n: 5, p: 1 }; let n = ai.n; const cs = []; for (const c of ['q', 'd', 'n', 'p']) while (n >= V[c]) { cs.push(c); n -= V[c]; } if (wrong) cs.push('p');

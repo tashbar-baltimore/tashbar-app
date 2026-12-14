@@ -152,3 +152,5 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 @media (max-width:700px){.st-photo{width:76px;height:56px;border-radius:10px;border-width:2px}}
 .tkrow.tapme{cursor:pointer;border-radius:30px;transition:background .15s}.tkrow.tapme:hover{background:#fff1cc}.tkrow.on{background:#d9f2dc}.tkrow.on .tk{background:#2e7a3c}
 .actbox{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px}
+.tok-pic .tk{background:var(--tok) center/88% no-repeat #fff8e6;border:3px solid #e3cf9e;border-radius:14px}.tok-pic .tk,.tok-pic .tkb,.tok-pic .partshow .tk{width:62px;height:62px}@media (max-width:700px){.tok-pic .tk,.tok-pic .tkb,.tok-pic .partshow .tk{width:31px;height:31px;border-width:2px;border-radius:8px}.tok-pic .tkrow{gap:6px}.tok-pic .tkarr{gap:6px}}
+.tok-pic .tkrow.on .tk{background-color:#d9f2dc;border-color:#2e7a3c}.tok-pic .tk.pr{border-color:#3a2510}

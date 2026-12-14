@@ -112,3 +112,8 @@ Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Cl
 - Step 3 done where it fits: `PV.act` answers by acting on the picture instead of the keypad, outside the check (`it.act`): `rows` / `addrows` (tap each row of an array: num2, len2), `clock5` (tap the number the long hand points to; the 5s count around the clock: time1), `scale` (tap the graph's line at the top of the bar: data1, num2). The test answers these (`#actok`). Still keypad: "how many more" and totals on graphs, warm-ups, count-on coins.
 - Step 4 done: in a big moment (`sec: 'build'`) a wrong move first says what it made (`PV.resultOf`: you packed 142; your coins make 30¢; your clock says 3:25; that makes 7 inches; 3 rows of 4 make 12; you shaded 2 parts), then the fix. frac1's cut already showed its result.
 - Look page republished 2026-12-14 (all 22 lessons pass the test at 1366 and 390). NEXT: the HoS's look; fix what he sends back. Open: the nickel photo is soft (replace when a sharper one is found).
+
+## 2026-12-14: "keep going" round
+- `PV.act('gap')`: "How many more X than Y?" on a bar graph (data1 `more()`, num1 mixed). A dashed line at the shorter bar; he taps each part of the taller bar above the line, then Check. Test taps vj+1..vi (one short when wrong).
+- Real-sock counters in num1: `PV.run({ token: src })` / `PV.tok(src)` draw counters as small photo tiles (`body.tok-pic`); num1 big moments use Avi's picture as the token (boys), `oops` goes back to socks. New art: `g2m-sock-cutout` (cut from g2m-three-socks). Phone sizes: 31 px tiles, 6 px gaps, so 9 in a row fit at 390.
+- Test `G2ONLY=data1,num1` passes at 1366 and 390. NEXT: SELF-AUDIT open items (lessons under 15 minutes: a second big-moment round; more acting on scenes).

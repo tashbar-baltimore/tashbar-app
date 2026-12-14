@@ -69,6 +69,7 @@
   /* the big moment: pair the boys at three tables into learning partners */
   var TB = [12, 9, 14], ti = 0;
   S.push({ id: 'big', sec: 'build', label: 'Learning partners', run: function bigRun(sc) {
+    PV.tok(PIC.avi);   /* in the beis medrash the counters are boys, not socks */
     var n = TB[ti]; window.__big = { ask: true }; STAGE.item();
     var it = { kind: 'pairs', n: n, ansText: OE(n), say: 'Table ' + (ti + 1) + ': ' + n + ' boys. Make partners!', pay: n % 2 ? 'One boy learns with the Rebbi.' : 'Everyone has a partner!',
       why: n % 2 ? Math.floor(n / 2) + ' pairs and 1 left: <b>odd</b>.' : n / 2 + ' pairs, none left: <b>even</b>.' };
@@ -76,9 +77,11 @@
       { head: '<div class="guide"><img src="' + PIC.bm + '" alt="Rows of shtenders in a beis medrash" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0;font-size:20px">Learning time in the beis medrash.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Learning partners', run: function (sc) {
+    PV.tok(PIC.avi);
     PV.ask(sc, { kind: 'pick', say: 'Now 10 boys. Odd or even?', show: '<div class="partshow">' + PV.toks(10, { rows: 2 }) + '</div>', opts: ['even', 'odd'], right: 0, n: 'even', why: '9 + 1 = 10. Everyone has a partner: <b>even</b>.', pay: '10 is even!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
+    PV.tok();
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 7 is even. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><div class="partshow">' + PV.toks(7, { rows: 2 }) + '</div></div>',
       opts: ['One is left over, so it is odd.', 'He needs more pairs.', '7 is a double.'], right: 0, n: 'one left over',
       why: '3 pairs and 1 alone. That makes 7 odd.', pay: 'One left over means odd!' }, 'learn', function () {
@@ -88,7 +91,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var TV = [6, 3, 8, 5];
     var items = [
-      { kind: 'pad', n: 5, say: 'How many more Apple than Lokshen?', show: '<div class="partshow">' + PV.bars(['Potato', 'Lokshen', 'Apple', 'Rice'], TV) + '</div>', why: 'Apple 8, Lokshen 3. 8 − 3 = <b>5</b>.' },
+      { kind: 'pad', act: 'gap', gi: 2, vi: TV[2], vj: TV[1], n: 5, say: 'How many more Apple than Lokshen?', show: '<div class="partshow">' + PV.bars(['Potato', 'Lokshen', 'Apple', 'Rice'], TV) + '</div>', why: 'Apple 8, Lokshen 3. 8 − 3 = <b>5</b>.' },
       { kind: 'pick', say: 'Count the sides. What shape is it?', show: '<div class="partshow">' + PV.poly(PV.SHP.hex) + '</div>', opts: ['triangle', 'quadrilateral', 'pentagon', 'hexagon'], right: 3, n: 'hexagon', why: '6 sides: a <b>hexagon</b>.' },
       { kind: 'count', coins: ['q', 'q', 'd', 'n'], n: 65, say: 'How much money?', why: '25, 50, 60, 65. <b>65¢</b>.' },
       I.digit()
@@ -109,5 +112,5 @@
       '<div class="home">🏠 <b>At home:</b> pair the socks. Odd or even?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-three-socks.webp','Three socks: gray, navy and blue'],['/pics/g2m-striped-socks.webp','A pair of striped wool socks']], id: 'g2-num1', skill: 'I can tell if a number is odd or even.', grower: { label: 'Sock pairs', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ token: '/pics/g2m-sock-cutout.webp', photos: [['/pics/g2m-three-socks.webp','Three socks: gray, navy and blue'],['/pics/g2m-striped-socks.webp','A pair of striped wool socks']], id: 'g2-num1', skill: 'I can tell if a number is odd or even.', grower: { label: 'Sock pairs', slots: 40 }, screens: S }); });
 })();
