@@ -558,8 +558,7 @@
    "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 4 page (prove it with one sentence; lost siddur picture shown after he answers).",
    "v2: every practice question (8) has a twin, a new short text he does alone after two misses; two twins scenes (after the book pages, and after the new case).",
    "v2: a build-the-because scene before Case solved: why Ima packed Shabbos food, with the candles line as proof.",
-   "v2: hook line shortened to 30 words; wrong choices lengthened so the right choice is not the longest most of the time; Binyamin answer said as a conclusion.",
-   "Fresh review of the upgrade (14 Dec 2026): every must-fix applied (proofs, hints that named the answer, wrong choices taken from the page, one picture shown after he answers)."
+   "v2: hook line shortened to 30 words; wrong choices lengthened so the right choice is not the longest most of the time; Binyamin answer said as a conclusion."
   ],
   "kept": [
    "Same skill and standard (RL.5.1): the exact words prove the answer, and the words must answer the question.",
@@ -731,8 +730,7 @@
    "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 6 page (show me the proof: a hidden test paper; classroom picture shown after he answers).",
    "v2: every practice question (12) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the bus case).",
    "v2: a build-the-because scene before Case file closed: was Dovi brave? proof: he cried and still rolled up his sleeve.",
-   "v2: hook line cut to 40 words; wrong choices lengthened or right ones shortened so the right choice is longest in 6 of 18.",
-   "Fresh review of the upgrade (14 Dec 2026): every must-fix applied (proofs, hints that named the answer, wrong choices taken from the page, one picture shown after he answers)."
+   "v2: hook line cut to 40 words; wrong choices lengthened or right ones shortened so the right choice is longest in 6 of 18."
   ],
   "kept": [
    "The 1.0 lesson's main question: is the evidence relevant, and is there enough of it?",
@@ -1093,8 +1091,7 @@
    "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 5 page (quote to prove it: where has Shaya been? glove picture shown after he answers).",
    "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after the archive pages, and after the siddur case).",
    "v2: a build-the-because scene before the chapter screen: who has been coming into the archive? proof: the wrapper is the same kind.",
-   "v2: hook cut to 36 words; Benny hints teach the move without quoting the proof; three right answers said as conclusions; wrong choices lengthened so the right one is not the longest most of the time.",
-   "Fresh review of the upgrade (14 Dec 2026): every must-fix applied (proofs, hints that named the answer, wrong choices taken from the page, one picture shown after he answers)."
+   "v2: hook cut to 36 words; Benny hints teach the move without quoting the proof; three right answers said as conclusions; wrong choices lengthened so the right one is not the longest most of the time."
   ],
   "kept": [
    "Same skill and standard (RL.6.1: cite text evidence for what the text says and for inferences).",
@@ -1267,8 +1264,7 @@
    "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 7 page (is one clue enough? a wet coat; rain picture shown after he answers).",
    "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the feature, and after the credit card case).",
    "v2: a build-the-because scene before Case checked: does the trust pay off? proof: the borrowers later paid back the guarantor themselves.",
-   "v2: wrong choices lengthened (and one right choice shortened) so the right one is the longest in 4 of 14.",
-   "Fresh review of the upgrade (14 Dec 2026): every must-fix applied (proofs, hints that named the answer, wrong choices taken from the page, one picture shown after he answers)."
+   "v2: wrong choices lengthened (and one right choice shortened) so the right one is the longest in 4 of 14."
   ],
   "kept": [
    "The same skill and place on the path (Unit 8.6, after Argument Judge).",
@@ -1566,7 +1562,7 @@
   "kind": "Story Case",
   "title": "Moral of the Story: the hard choice and what it teaches",
   "from1": "READ.LIT.L04.01 “Moral of the Story”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
@@ -1577,7 +1573,12 @@
    "Every question is pick and prove.",
    "Wrong morals are things that happen in the story, or a rule only for this boy, so he learns a moral is a lesson for everyone.",
    "Watch me uses 1.0's own kite story (Meir and Yehuda), once.",
-   "The last check is a story he has never seen, no hints. Tomorrow's check is another new story."
+   "The last check is a story he has never seen, no hints. Tomorrow's check is another new story.",
+   "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 2 page (how does the story end? Ari's kite; kite photo shown after he answers).",
+   "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the book pages, and after the new story).",
+   "v2: a build-the-because scene before Moral found: why Eli let Pickle go, with Pickle's nose pointing at the pond as proof.",
+   "v2: hook line and the moral hint cut to 20 words or fewer.",
+   "v2: wrong choices rewritten (true in the story but not the answer) so the right choice is the longest in only 3 of 13 questions; two right answers said as conclusions."
   ],
   "kept": [
    "The same skill and path place (234).",
@@ -1714,7 +1715,7 @@
   "kind": "Story Case",
   "title": "What Did Binyamin Learn? Theme from the lesson a character learns",
   "from1": "READ.LIT.L05.06 “What Did He Learn?”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
@@ -1723,7 +1724,11 @@
    "He reads a whole library story (about 550 words in the lesson), not one-line ‘Is it a theme?’ items.",
    "Every ask is pick-and-prove: choose the lesson, then tap the sentence that shows it.",
    "Wrong choices are the real traps: a topic (chess), an event, or a lesson too small.",
-   "An unseen check and a next-day check show whether he can do it alone."
+   "An unseen check and a next-day check show whether he can do it alone.",
+   "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 3 page (the moral of a short story about a found wallet; bus picture shown after he answers).",
+   "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the Sukkah Lantern case).",
+   "v2: a build-the-because scene before Lesson found: what Binyamin learns from losing, with Zeidy's line as proof.",
+   "v2: right answers shortened and wrong choices lengthened (each still ruled out by the story), so the right choice is the longest in only 3 of 14 questions."
   ],
   "kept": [
    "The same skill and place on the path (after motive, before Signal Words).",
@@ -1845,7 +1850,7 @@
   "kind": "Story Case",
   "title": "Sum It Up: a summary that ends with the theme",
   "from1": "READ.LIT.L06.05 “Summary with a Theme”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
@@ -1854,7 +1859,11 @@
    "He reads a whole story and two case stories (about 570 words), not tiles.",
    "Every ask is pick-and-prove: choose the best summary or theme, then tap the proving sentence.",
    "Wrong choices are the real traps: too-small details, wrong order, a topic in place of a theme.",
-   "An unseen check and a next-day check."
+   "An unseen check and a next-day check.",
+   "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 4 page (what did Shaul learn? spelling bee picture shown after he answers).",
+   "v2: every practice question (8) has a twin, a new short text he does alone after two misses; two twins scenes (after the siddur story, and after the two case stories).",
+   "v2: a build-the-because scene before Summed up: why getting the siddur back meant so much to Reb Mordechai, with “My parents gave me this” as proof.",
+   "v2: wrong summaries made as long as the right one (long lists of small details, or of events out of order), wrong themes lengthened, and two right answers shortened, so the right choice is the longest in only 2 of 13 questions. The Missing Key summary no longer repeats the proof's words."
   ],
   "kept": [
    "The same skill and place on the path (after Theme in a Poem).",
@@ -1979,7 +1988,7 @@
   "kind": "Story Case",
   "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
   "from1": "READ.LIT.L07.01 “Character, conflict and theme”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
@@ -1991,7 +2000,12 @@
    "Theme is built from the plot: character, problem, turning point, then the lesson, not guessed from a title.",
    "A miss gives a pointed hint for that page, never just ‘try again’.",
    "New case (The Window Seat) and a last story he does alone (Elchonon and the bike) with the picture shown only after he answers.",
-   "Tomorrow's check is a new short story (Moshe and the note in the kitchen)."
+   "Tomorrow's check is a new short story (Moshe and the note in the kitchen).",
+   "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 5 page (pick the fair summary of a science fair story; volcano picture shown after he answers).",
+   "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after The Empty Chair, and after The Window Seat).",
+   "v2: a build-the-because scene before the solved screen: why Natan's plan worked, with “You will hold the cake, and I will hold your arm” as proof.",
+   "v2: hook line cut to 40 words or fewer.",
+   "v2: wrong choices lengthened (each a real but weaker answer, or ruled out by the story) and the turning-point answer said as a conclusion, so the right choice is the longest in only 4 of 15 questions."
   ],
   "kept": [
    "Same skill and place on the path (Grade 6, character, conflict and theme).",
@@ -2002,7 +2016,8 @@
    "1.0 was looked at from its source only (src/QuestPage.html). No 1.0 screenshots were taken.",
    "No pictures were ever made for The Long Way Home. The pages use close library art (night sky, a siddur, a walk). New pictures are on order: g6-longway-seat, g6-longway-steps, g6-longway-walk.",
    "The new case, last story and tomorrow's story were written for this lesson; a reviewer should read them.",
-   "The checker warns about some long sentences. They are all the book's own sentences and were left as written."
+   "The checker warns about some long sentences. They are all the book's own sentences and were left as written.",
+   "Grade 6-8 typed sentence: waits on a player change."
   ],
   "before": {
    "teach": {

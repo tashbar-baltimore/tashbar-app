@@ -4,15 +4,15 @@
  "NOTE": "Strand 2 'The lesson of the story', Grade 5 step. He reads a whole short story, The Siddur on the Bus, and fills a summary card as he goes: what Yehuda wanted and what stood in the way, what he did and how it ended, and the theme. He also cuts a detail that is too small. Then he picks the best summary of a new story (not too long, not too short, no opinions) and ends it with its theme, with help, and does it once more alone.",
  "meta": {
   "jobId": "T-0012",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
   "unit": "5.2 Theme and summary",
   "pathPosition": "after READ.LIT.L06.04 Theme in a Poem, before READ.LIT.L06.06 Keep Yourself Out",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-13",
+  "lastChanged": "2026-12-14",
   "from1": {
    "lessonId": "READ.LIT.L06.05",
    "title": "Summary with a Theme",
@@ -89,6 +89,30 @@
    "button": "Open the story"
   },
   {
+   "type": "page",
+   "title": "Quick review from Grade 4",
+   "pic": "core-c45-p-spell",
+   "alt": "A school spelling bee on a stage: two boys stand at microphones while the class watches.",
+   "picAfter": true,
+   "text": "Shaul wanted to win the class spelling bee. He studied alone and would not let anyone help. On the day, he missed an easy word. Afterward, he asked his friend Gershon to quiz him every night.",
+   "ask": {
+    "q": "What did Shaul learn?",
+    "choices": [
+     "Practicing with a friend can help you do better.",
+     "Studying alone is the best way to win a spelling bee.",
+     "He missed an easy word on the big day."
+    ],
+    "answer": "Practicing with a friend can help you do better.",
+    "proof": [
+     "Afterward, he asked his friend Gershon to quiz him every night."
+    ],
+    "pickHint": "What does he do differently at the end? Say it as a lesson for everyone.",
+    "hint": "Find what Shaul does after he misses the word.",
+    "showWhy": "At first he studied alone. After the miss, he asked a friend to quiz him. That change is what he learned.",
+    "kind": "review: what did he learn? (Grade 4, T-0011)"
+   }
+  },
+  {
    "type": "tip",
    "say": "A summary is the whole story in a few sentences",
    "rows": [
@@ -150,7 +174,7 @@
    "ask": {
     "q": "Yehuda's summary must be short. Which detail can he leave out?",
     "choices": [
-     "That he found a lost siddur",
+     "That he found someone's lost siddur on the way home",
      "What the siddur's cover looked like",
      "That it was on a bus"
     ],
@@ -159,7 +183,21 @@
      "leather cover was cracked"
     ],
     "pickHint": "Would the story still make sense without it? Then it is too small.",
-    "hint": "Find the words about the cover. Nothing later in the story needs them."
+    "hint": "Find the words about the cover. Nothing later in the story needs them.",
+    "twin": {
+     "text": "Pesach found a lost puppy behind the grocery. It had a red collar and one white ear. He carried it home and called the number on its tag.",
+     "q": "Pesach's summary must be short. Which detail can he leave out?",
+     "choices": [
+      "What the puppy's ear looked like",
+      "That he found a lost puppy",
+      "That he called the number on its tag"
+     ],
+     "answer": "What the puppy's ear looked like",
+     "proof": [
+      "It had a red collar and one white ear."
+     ],
+     "hint": "Would the story still make sense without it? Find the words that nothing later needs."
+    }
    }
   },
   {
@@ -170,18 +208,32 @@
    "ask": {
     "q": "What does Yehuda want, and what stands in his way?",
     "choices": [
-     "He wants to keep the siddur, but Dovid says no",
-     "He wants to return it, but he cannot tell where the owner lives",
+     "He wants to keep the siddur for himself, but Dovid tells him no",
+     "He wants to return it, but has no way to find the owner",
      "He wants to read it, but the ink is faded"
     ],
-    "answer": "He wants to return it, but he cannot tell where the owner lives",
+    "answer": "He wants to return it, but has no way to find the owner",
     "proof": [
      "There is no address"
     ],
     "pickHint": "Why does he look for a name? And what does Dovid point out?",
     "hint": "Find what Dovid says the siddur does not have.",
     "slot": "what",
-    "fill": "Return it, but no address"
+    "fill": "Return it, but no address",
+    "twin": {
+     "text": "Shimmy found a glove in the snow by the shul. It was too small for any grown-up. “Whose is it?” he asked. Nobody in the shul knew.",
+     "q": "What does Shimmy want, and what stands in his way?",
+     "choices": [
+      "He wants to give it back, but nobody can say whose it is",
+      "He wants to keep the glove, but it is too small",
+      "He wants to go inside, but the snow is deep"
+     ],
+     "answer": "He wants to give it back, but nobody can say whose it is",
+     "proof": [
+      "Nobody in the shul knew."
+     ],
+     "hint": "Why does he ask a question? And what answer does he get?"
+    }
    }
   },
   {
@@ -193,10 +245,10 @@
     "q": "How does Yehuda meet the challenge?",
     "choices": [
      "He hands the siddur to the bus driver",
-     "He gives up, as Dovid said",
-     "He searches for a clue and follows it to a shul"
+     "He gives up, just as Dovid said he would have to",
+     "He hunts for a clue and follows it"
     ],
-    "answer": "He searches for a clue and follows it to a shul",
+    "answer": "He hunts for a clue and follows it",
     "proof": [
      "turned every page of the siddur",
      "took him to the early minyan"
@@ -204,7 +256,22 @@
     "pickHint": "What does a detective do? Read what he does with the siddur, then where he goes.",
     "hint": "Find what he does with every page, or where his Abba takes him.",
     "slot": "who",
-    "fill": "Follows a clue to the shul"
+    "fill": "Follows a clue to the shul",
+    "twin": {
+     "text": "Nobody knew whose glove it was. Shimmy looked inside it. A name tag was sewn in: “Y. Levin, Room 4.” The next day, he walked it to Room 4 at school.",
+     "q": "How does Shimmy meet the challenge?",
+     "choices": [
+      "He finds a clue and follows it",
+      "He leaves the glove in the snow",
+      "He asks the rebbe to keep it for a while"
+     ],
+     "answer": "He finds a clue and follows it",
+     "proof": [
+      "Shimmy looked inside it.",
+      "The next day, he walked it to Room 4 at school."
+     ],
+     "hint": "What does a detective do? See where he looks, and then where he goes."
+    }
    }
   },
   {
@@ -217,7 +284,7 @@
     "choices": [
      "Yehuda gives back a siddur.",
      "Buses and siddurim.",
-     "Always keep what you find.",
+     "Always keep what you find, because the owner is gone forever.",
      "A small kindness can mean a great deal to someone."
     ],
     "answer": "A small kindness can mean a great deal to someone.",
@@ -228,8 +295,61 @@
     "pickHint": "A theme is a lesson for everyone. One choice is only the topic, and one is only an event.",
     "hint": "Find how Reb Mordechai reacts, or what Yehuda writes about the size of the case.",
     "slot": "glass",
-    "fill": "A small kindness means a lot"
+    "fill": "A small kindness means a lot",
+    "twin": {
+     "text": "Ari saw old Mrs. Stein struggling with her bags. He carried them up her three steps. It took one minute. She told everyone on the street about that boy for a week.",
+     "q": "What is the theme of the whole story?",
+     "choices": [
+      "Ari carries bags.",
+      "Steps and bags.",
+      "Never help people you do not know.",
+      "A little help can mean a lot to someone."
+     ],
+     "answer": "A little help can mean a lot to someone.",
+     "proof": [
+      "She told everyone on the street about that boy for a week."
+     ],
+     "hint": "A theme is for everyone. How long did his help take? How long did she remember it?"
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "lang-gram-siddur-shelf",
+   "alt": "A wooden shelf of matching siddurim. One boy puts his siddur back while another holds his.",
+   "q": "Why did getting the siddur back mean so much to Reb Mordechai? Say it with proof.",
+   "answers": [
+    {
+     "t": "It was a gift from his parents that he thought was lost",
+     "ok": true
+    },
+    {
+     "t": "It was the newest siddur in the shul",
+     "why": "Its cover was cracked, and its pages were soft from years of use."
+    },
+    {
+     "t": "He had no way to get any other siddur",
+     "why": "He was davening from a borrowed siddur that morning."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "“My parents gave me this,” he whispered.",
+     "ok": true,
+     "why": "His parents gave it to him, and he thought it was gone forever."
+    },
+    {
+     "t": "Its leather cover was cracked, and the pages were soft from years of davening.",
+     "why": "That tells how old it is, not why it mattered to him."
+    },
+    {
+     "t": "He took out his clue notebook and turned every page of the siddur.",
+     "why": "That is what Yehuda did, not why the siddur mattered."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -249,11 +369,11 @@
      "q": "Which is the best summary of this story?",
      "choices": [
       "The bakery door would not lock.",
-      "Before Shabbos, Tzvi Hirsch panicked over a lost key, but Binyamin calmly helped him think, and the key was in his apron.",
-      "Tzvi Hirsch's apron was covered in flour, and the twins slept in a stroller.",
+      "Before Shabbos, Tzvi Hirsch panicked over a lost key, but his friend helped him think quietly, and the key was in his apron.",
+      "Tzvi Hirsch pulled open every drawer, Binyamin pointed at the sleeping twins in the stroller, and the apron was covered in flour.",
       "Tzvi Hirsch is careless and should never be given a key."
      ],
-     "answer": "Before Shabbos, Tzvi Hirsch panicked over a lost key, but Binyamin calmly helped him think, and the key was in his apron.",
+     "answer": "Before Shabbos, Tzvi Hirsch panicked over a lost key, but his friend helped him think quietly, and the key was in his apron.",
      "proof": [
       "said Binyamin calmly",
       "pulled out a shiny silver key"
@@ -262,7 +382,23 @@
      "hint": "Find how Binyamin speaks, or where the key turns up.",
      "slot": "sum",
      "label": "Summary",
-     "icon": "what"
+     "icon": "what",
+     "twin": {
+      "text": "Moshe's library book was due, and he could not find it. He searched his room twice. His little brother asked, “Did you read it in the car?” The book was under the back seat.",
+      "q": "Which is the best summary of this story?",
+      "choices": [
+       "Moshe could not find his library book, but his brother's question led him to it in the car.",
+       "Moshe's book was due.",
+       "Moshe searched his room twice, his brother asked about the car, and the seat was in the back.",
+       "Moshe always loses his things."
+      ],
+      "answer": "Moshe could not find his library book, but his brother's question led him to it in the car.",
+      "proof": [
+       "Did you read it in the car?",
+       "The book was under the back seat."
+      ],
+      "hint": "One is too short, one is only small details, and one is an opinion. Which tells the big events in order?"
+     }
     },
     {
      "q": "What theme should end the summary?",
@@ -270,7 +406,7 @@
       "Keys are easy to lose.",
       "Staying calm helps you solve a problem.",
       "Bakeries are busy before Shabbos.",
-      "Shout when something is lost."
+      "When something is lost, shout until someone finds it."
      ],
      "answer": "Staying calm helps you solve a problem.",
      "proof": [
@@ -281,7 +417,23 @@
      "hint": "Find how Binyamin talks, or the question that finds the key.",
      "slot": "theme",
      "label": "Theme",
-     "icon": "glass"
+     "icon": "glass",
+     "twin": {
+      "text": "Chezky's kite string tangled into a huge knot. His friend wanted to cut it. Chezky sat down and slowly picked at the loops, one by one. Soon the string was free.",
+      "q": "What theme should end the summary?",
+      "choices": [
+       "Patience can undo a hard problem.",
+       "Kites tangle easily.",
+       "Chezky flies a kite.",
+       "When a string knots, cut it right away."
+      ],
+      "answer": "Patience can undo a hard problem.",
+      "proof": [
+       "Chezky sat down and slowly picked at the loops, one by one.",
+       "Soon the string was free."
+      ],
+      "hint": "Which choice is a lesson for everyone? Look at how Chezky works, and how it ends."
+     }
     }
    ]
   },
@@ -297,7 +449,7 @@
      "choices": [
       "When Eli's tire went flat far from home, Zeidy's friend showed him how to patch it, and now Eli wants his own kit.",
       "Eli and Zeidy rode bikes and saw a lake.",
-      "Reb Mordechai pushed the tube under water and watched for bubbles.",
+      "Eli heard a loud pop, they walked their bikes up the hill, and Reb Mordechai pushed the tube under water to find bubbles.",
       "Flat tires are the worst thing that can happen."
      ],
      "answer": "When Eli's tire went flat far from home, Zeidy's friend showed him how to patch it, and now Eli wants his own kit.",
@@ -309,7 +461,23 @@
      "hint": "Find what Eli does with the patch, or what he asks for that night.",
      "slot": "sum",
      "label": "Summary",
-     "icon": "what"
+     "icon": "what",
+     "twin": {
+      "text": "Yitzy's model plane would not fly. It nosedived every time. Abba showed him that one wing was bent. Yitzy straightened it, and the plane glided across the yard.",
+      "q": "Which is the best summary of this story?",
+      "choices": [
+       "Yitzy's model kept crashing until his father found what was wrong, and then it flew.",
+       "Yitzy's plane nosedived.",
+       "Abba knows everything about planes.",
+       "The plane glided across the yard, Abba looked at the wings, and it nosedived every time."
+      ],
+      "answer": "Yitzy's model kept crashing until his father found what was wrong, and then it flew.",
+      "proof": [
+       "Abba showed him that one wing was bent.",
+       "Yitzy straightened it, and the plane glided across the yard."
+      ],
+      "hint": "Which choice has the problem, what he did, and the end, in the right order?"
+     }
     },
     {
      "q": "What theme should end the summary?",
@@ -317,7 +485,7 @@
       "Bikes need air in their tires.",
       "Eli fixes a tire.",
       "When something goes wrong, you can learn to fix it.",
-      "Never ride far from home."
+      "Never ride your bike far from home, or you will get stuck."
      ],
      "answer": "When something goes wrong, you can learn to fix it.",
      "proof": [
@@ -328,9 +496,28 @@
      "hint": "Find what Eli does himself, and what he wants to keep in his bag.",
      "slot": "theme",
      "label": "Theme",
-     "icon": "glass"
+     "icon": "glass",
+     "twin": {
+      "text": "The faucet in Bubby's kitchen dripped all night. Instead of calling a plumber, Naftali watched how to fix it with Zeidy. Together they changed the washer. Now Naftali fixes every drip in the house.",
+      "q": "What theme should end the summary?",
+      "choices": [
+       "Learning a new skill can turn a problem into a strength.",
+       "Faucets drip at night.",
+       "Naftali fixes a faucet.",
+       "Always call a plumber for a drip."
+      ],
+      "answer": "Learning a new skill can turn a problem into a strength.",
+      "proof": [
+       "Together they changed the washer.",
+       "Now Naftali fixes every drip in the house."
+      ],
+      "hint": "Which is a lesson for everyone? What did Naftali learn, and what can he do now?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -364,7 +551,7 @@
       "When you are stuck, asking others can solve the problem.",
       "Batteries only go in one way.",
       "Dovid flips the battery.",
-      "Never give up doing it all by yourself."
+      "Never give up, and always keep working on it all by yourself."
      ],
      "answer": "When you are stuck, asking others can solve the problem.",
      "proof": [
@@ -414,7 +601,7 @@
      "Buses are crowded in the morning.",
      "Meir sits by the aisle.",
      "Giving up something small can make a new friend.",
-     "Always get to the bus first."
+     "Always get to the bus first, so you get the best seat."
     ],
     "answer": "Giving up something small can make a new friend.",
     "proof": [
@@ -467,6 +654,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, balanced answer lengths."
+  ]
  }
 }
