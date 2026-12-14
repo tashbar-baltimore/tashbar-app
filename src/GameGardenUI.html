@@ -319,7 +319,7 @@
     var pt = new T.CanvasTexture(PAINT.pano()); pt.colorSpace = T.SRGBColorSpace; pt.wrapS = T.RepeatWrapping; pt.repeat.set(2, 1);
     var pano = new T.Mesh(new T.CylinderGeometry(560, 560, 300, 96, 1, true), new T.MeshBasicMaterial({ map: pt, transparent: true, side: T.BackSide, depthWrite: false, fog: false })); pano.position.y = 120; pano.renderOrder = -1; sc.add(pano);
     valleyInto(T, sc);
-    var path = new T.Mesh(new T.PlaneGeometry(3.2, 40), S.mat('trail', 1, 12)); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.012, 31); sc.add(path);
+    var path = new T.Mesh(new T.PlaneGeometry(3.2, 40), own(S, 'flag', 0.7, 8.5));   /* review 7: the kit's trail read as a bare brown strip; the court's flagstones run out along it */ path.rotation.x = -Math.PI / 2; path.position.set(0, 0.012, 31); sc.add(path);
     /* the Sun Court: a round paved court, raised a step, with a low wall all round (open only where the path comes in) */
     var court = new T.Mesh(new T.CylinderGeometry(9.4, 9.6, 0.24, 72), [own(S, 'sandwall', 30, 0.15), own(S, 'flag', 4, 4), own(S, 'flag', 4, 4)]); court.position.y = 0.12; sc.add(court); k.floor = court.material[1];
     var gap = 0.34, a0 = Math.PI * 0.5 + gap / 2, al = Math.PI * 2 - gap;   /* the opening faces north, where the path comes in */

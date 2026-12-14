@@ -32,3 +32,19 @@ Prompts:
 12. Painted game texture, seamless tile, seen straight on: a low garden wall of warm cream sandstone blocks in rough courses, slightly rounded worn edges, light mortar, a few tiny moss spots, soft even light. No text, no people, no symbols.
 13. Painted game texture, seamless tile: warm polished bronze with a soft brushed grain and a few gentle darker patina patches, no engraving, no marks, no text, no symbols.
 14. Painted game texture, seamless tile, seen straight on: vertical boards of sun-faded light oak with soft grain and a few small knots, a thin gap between boards, warm even light. No nails in a cross pattern, no text, no symbols.
+
+## Order 3 (2026-12-14): the meadow, the vegetable beds and the cloud (review 7)
+
+Review 7 scored the look 2: the ground is plain flat green, the beds' plants are lumpy code blobs, the cloud is a puff of spheres. Sent by email to the HoS's image account on 2026-12-14.
+
+| # | File name | Screen | Size | Status |
+|---|---|---|---|---|
+| 15 | `garden-tex-meadow-1.png` | the meadow round the court | 1024 x 1024, seamless | ordered |
+| 16 | `garden-tex-veg-bed-1.png` | the tops of the planted beds round the court | 1024 x 512, seamless left-right | ordered |
+| 17 | `garden-cloud-1.png` | the thick cloud that hides the sun | 1024 x 512, transparent cut-out | ordered |
+
+Prompts:
+
+15. Painted game texture, seamless tile, seen from straight above: lush soft spring meadow grass in warm sunny greens, gentle variation, a very few tiny white and yellow wildflowers, storybook painting style matching a sunny garden. No paths, no objects, no shadows of objects, no text, no people, no symbols.
+16. Painted game texture, seamless left to right, seen from above at a slight angle: a garden bed of dark tilled soil with three neat rows of fresh green lettuce heads and small herbs, warm sunlight, storybook painting style. No text, no people, no symbols, no tools.
+17. A single big soft grey-white rain cloud, painted, storybook style, slightly darker underneath, on a fully transparent background (cut-out), no sky, no ground, no sun, no text, no symbols.
