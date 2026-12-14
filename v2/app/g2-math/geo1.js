@@ -13,9 +13,9 @@
     name: function (n) { return { kind: 'pick', say: 'Count the sides. What shape is it?', show: '<div class="partshow">' + PV.poly(SHP[key(n)]) + '</div>', opts: NAMES, right: n - 3, n: SN[n], short: 'name a ' + n + '-sided shape',
       why: n + ' sides: a <b>' + SN[n] + '</b>.' }; },
     which: function (n) { var o = [3, 4, 5, 6].filter(function (x) { return x !== n; }); o = [n, PV.pick(o)]; o.push([3, 4, 5, 6].filter(function (x) { return o.indexOf(x) < 0; })[R(0, 1)]);
-      o.sort(function () { return Math.random() - .5; }); return { kind: 'shapes', opts: o.map(key), right: o.indexOf(n), say: 'Which is a <em>' + SN[n] + '</em>?', short: 'find the ' + SN[n], why: 'A ' + SN[n] + ' has <b>' + n + ' sides</b>. Count them.' }; },
+      o.sort(function () { return Math.random() - .5; }); return { kind: 'shapes', opts: o.map(key), right: o.indexOf(n), ansText: SN[n], say: 'Which is a <em>' + SN[n] + '</em>?', short: 'find the ' + SN[n], why: 'A ' + SN[n] + ' has <b>' + n + ' sides</b>. Count them.' }; },
     match: function (n) { return { kind: 'pad', n: n, say: 'A shape has ' + n + ' sides. How many corners?', show: '<div class="partshow">' + PV.poly(SHP[key(n)]) + '</div>', short: n + ' sides, ? corners', why: 'Sides and corners match: <b>' + n + ' corners</b>.' }; },
-    dots: function (n) { return { kind: 'dots', n: n, ans: ANS[n], say: 'Make a shape with <em>' + n + ' corners</em>.', short: 'make ' + n + ' corners', why: 'Tap exactly <b>' + n + ' dots</b>, not in a line.' }; }
+    dots: function (n) { return { kind: 'dots', n: n, ans: ANS[n], ansText: n + ' corners', say: 'Make a shape with <em>' + n + ' corners</em>.', short: 'make ' + n + ' corners', why: 'Tap exactly <b>' + n + ' dots</b>, not in a line.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: count sides', n: 4, gen: function (k) { return [function () { return I.sides(3); }, function () { return I.sides(4); }, function () { return I.name(R(3, 4)); }, function () { return I.sides(5); }][k](); } },
@@ -59,7 +59,7 @@
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: names', run: function (sc) {
     PV.show(sc, STAGE.say('Count the sides. Then say the <em>name</em>.') + '<div class="partrow">' + [3, 4, 5, 6].map(function (n) { return '<div class="card" style="text-align:center">' + PV.poly(SHP[BY[n][0]]) + '<p style="margin:2px 0;font-size:20px"><b>' + n + '</b> ' + SN[n] + '</p></div>'; }).join('') + '</div>' +
-      '<p style="font-size:22px;text-align:center">Any shape with 4 sides is a <b>quadrilateral</b>.</p>');
+      '<p style="font-size:22px;text-align:center">Any shape with 4 sides is a <b>quadrilateral</b>.</p><p style="font-size:22px;text-align:center">Squares and rectangles are quadrilaterals too.</p>');
     PV.next();
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.sides(4); it.say = 'Count with me. Tap each <em>side</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
@@ -80,7 +80,7 @@
       { head: '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy"><p style="margin:0;font-size:20px">Zaidy holds the paper. You draw.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Make the decorations', run: function (sc) {
-    var it = I.match(6); it.say = 'Your hexagon has 6 sides. How many corners?'; PV.ask(sc, it, 'learn', PV.go);
+    var it = I.match(6); it.say = 'A hexagon has 6 sides. How many corners?'; PV.ask(sc, it, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali counted 5 sides here. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><div class="partshow">' + PV.poly(SHP.sq, { tap: 'side', marked: [0, 1, 2, 3] }).replace('</svg>', '<circle cx="74" cy="12" r="8" fill="#e0452b"/><text x="74" y="16" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">5</text></svg>') + '</div></div>',
@@ -106,7 +106,7 @@
     PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
   } });
   S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
-    PV.show(sc, STAGE.say('I can <em>name shapes</em> by their sides!') +
+    PV.show(sc, STAGE.say('I can name shapes by <em>sides and corners</em>!') +
       '<div class="donepic"><img src="' + PIC.make + '" alt="Two boys make paper decorations at the table"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your sukkah decorations</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
