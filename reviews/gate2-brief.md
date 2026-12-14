@@ -80,3 +80,9 @@ Changed since round 10 (every item of its fix list):
 12. The phone question frames the gap closer.
 Known and not in this round: walk-cycle art and the flat market house (ordered 2026-12-14, art orders 10 and 11); the storm is 3D only.
 You are a NEW reviewer: judge what is there now.
+
+## Round 12 (2026-12-14)
+Round 11 FAILED (look 3, flat 3, D1 4, feel 4, excitement 3, Grade 2 4, correct 4 (flat long miss drew gold past the second number), D7 3, fun 3). New pictures: scratchpad sky/look33 (full run, both sizes, normal/calm/slow). After look33 the loose rock ledges under the islands and the turned rock seam were taken out (the three underside shapes stay); ignore those two in the pictures.
+Changed since round 11: every plank past the right length is dark red in both versions and nothing is gold past the second number (parts()); the demo's ghost beams are plain wood slabs with no plank lines (nothing to count); the storm starts closer (6), creeps at 0.4/s, a right beam pushes it back 1 (2 in a rush), and it always peeks in at the screen's left edge on both sizes, taking more of the screen as it nears; the boy shivers when it is right behind him; THE SURGE at bridge 10 (thunder, the storm lunges, the next 3 gaps sway, the banner "The storm is coming! Build fast!"); three island underside shapes; background islands are also hidden behind the bridges already built; darker blue and lighter gold planks for grey contrast; no dashed outline on the flat missing piece; the phone goal sits higher and further back.
+Known and not in this round: the flat finale market and walk cycles (art orders 10 and 11); a painted storm-cloud bank (stand-in: layered cloud sprites).
+You are a NEW reviewer: judge what is there now.
