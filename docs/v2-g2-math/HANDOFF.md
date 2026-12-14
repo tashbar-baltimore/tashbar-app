@@ -84,4 +84,5 @@ Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Cl
 - Look page refreshed (version 1797233095-935b): every lesson through num2 and len2.
 - "Redo after a miss" added to the PV.ask big moments of add2, add3, len1, money1, money2, time1 (mat-style big moments already wait for the right build). Tests pass.
 - PV.check never gives the same question twice in a row (it was a rare random repeat in len1's check).
+- Full run 2026-12-14: all 22 G2 lessons reach Done at 1366 and at 390 with misses; no fails.
 - Next (exact): a feet and yards lesson (len3) or a 3-digit word-problem lesson with a bar model (word3); then a full run of every G2 lesson; then a fresh review of len2.
