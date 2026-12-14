@@ -1,5 +1,7 @@
 # Extras HANDOFF
 
+
+> **NOTHING GOES LIVE (HoS 2026-12-14):** "Nothing's going live yet ... this stuff's all going into 2.0, but nothing's going live yet until we authorize it, until we see the full thing." Extras work never gets a pull request. It stays on its branch and in the Extras Review Room. When the HoS has seen a full course and authorizes it, it goes into 2.0 his way. (Pull request #1457, with the six Woodshop pictures and these docs, had already merged by itself before he said this. It changed nothing boys see.)
 **Updated 2026-12-14. In charge: Claude on account 03 (branch `claude/charming-shannon-e36b4o`; it holds everything from `claude/gifted-darwin-v7advy`).**
 Board (people review here): https://claude.ai/artifact/6ceRvfGZBcnc82XEN8sQgd
 Extras Review Room (play the lessons): https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw (source: `review-room/index.html`; republish with the claude-artifacts tools, slug `fd710229-4168-4863-9356-bb8f96f14058`, from account 03)

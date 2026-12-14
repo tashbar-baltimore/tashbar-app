@@ -1,5 +1,7 @@
 # Extras builder prompt (Electives, Trades & Life Skills for 2.0)
 
+> **NOTHING GOES LIVE (HoS 2026-12-14):** "Nothing's going live yet ... this stuff's all going into 2.0, but nothing's going live yet until we authorize it, until we see the full thing." Extras work never gets a pull request. It stays on its branch and in the Extras Review Room. When the HoS has seen a full course and authorizes it, it goes into 2.0 his way. (Pull request #1457, with the six Woodshop pictures and these docs, had already merged by itself before he said this. It changed nothing boys see.)
+
 **Asked for (2026-12-13), one line:** take the non-core extras in 1.0 (electives, trades, life skills), review and audit them, and totally upgrade each into a real lesson with artwork before it is approved into 2.0, in a shared place others can see, review, add to and take from.
 
 ## The board
