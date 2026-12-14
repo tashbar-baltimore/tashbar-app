@@ -39,9 +39,9 @@ Review 7 scored the look 2: the ground is plain flat green, the beds' plants are
 
 | # | File name | Screen | Size | Status |
 |---|---|---|---|---|
-| 15 | `garden-tex-meadow-1.png` | the meadow round the court | 1024 x 1024, seamless | ordered |
-| 16 | `garden-tex-veg-bed-1.png` | the tops of the planted beds round the court | 1024 x 512, seamless left-right | ordered |
-| 17 | `garden-cloud-1.png` | the thick cloud that hides the sun | 1024 x 512, transparent cut-out | ordered |
+| 15 | `garden-tex-meadow-1.png` | the meadow round the court | 1024 x 1024, seamless | DONE 2026-12-14, art/pics/garden-tex-meadow.webp (in: the meadow, 3D and flat) |
+| 16 | `garden-tex-veg-bed-1.png` | the tops of the planted beds round the court | 1024 x 512, seamless left-right | DONE 2026-12-14, art/pics/garden-tex-veg-bed.webp (in: every bed top; the code plant blobs are gone) |
+| 17 | `garden-cloud-1.png` | the thick cloud that hides the sun | 1024 x 512, transparent cut-out | DONE 2026-12-14, art/pics/garden-cloud.webp (in: the cloud, 3D and flat) |
 
 Prompts:
 
