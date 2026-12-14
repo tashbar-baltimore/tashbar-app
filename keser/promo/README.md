@@ -14,4 +14,6 @@ So `film2.js` films ONE visit (a new segment at each page change, so every tap t
 
 **Version 3 (her change, 2026-12-14):** "show more of the chumash lab". The visit now starts with the Chumash Lab (a look over its five labs, Shorashim, a group's four steps, spelling a shoresh, then back out), then the Timeline, then Gematria. The classroom-board shot at the end was taken out (House Points already shows in her world). The tall one plays the app parts 1.18x (`SPEED`) to stay under a minute; the wide one: `SPEED=1.08 node keser/promo/assemble2.js wide`.
 
-Status: version 3 sent to her 2026-12-14 (tall 59.8 s, wide 75.8 s). Waiting on: her music track and her changes. Waiting on: her music track, and what she wants changed.
+**Version 4 (her change, 2026-12-14):** "make the timeline show the hebrew version". In the Timeline she taps עִבְרִית first, so the cards show the event names in Hebrew (her 2026-12-10 decision: everything else stays English), and she places שֵׁשֶׁת יְמֵי בְּרֵאשִׁית. To stay under a minute, the tall one leaves out the sign-in and plays the app parts 1.22x: `SPEED=1.22 SKIP=signin node keser/promo/assemble2.js tall`; wide: `SPEED=1.08 node keser/promo/assemble2.js wide`.
+
+Status: version 4 sent to her 2026-12-14 (tall 59.8 s, wide 82.4 s). Waiting on: her music track and her changes. Waiting on: her music track, and what she wants changed.

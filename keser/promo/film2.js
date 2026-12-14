@@ -90,31 +90,32 @@ async function goPlace(id) { // swipe her world round to a place, the way a girl
     await startSeg('world'); cap('Her Keser world', 'Every place is a door. Tap one to go in.'); await wait(1000);
     await goPlace('kodesh'); await wait(300);
     await tap('#enter'); await wait(1300); cap('Chumash Lab', 'Learn Chumash the way a talmidah does');
-    await wait(900);
+    await wait(700);
     { const body = pg.locator('.clab-body'); await body.evaluate(e => e.scrollTo({ top: e.scrollHeight, behavior: 'smooth' })); }
-    await wait(500); cap('Five labs inside', 'Shorashim, Milim, Prefixes & Suffixes, Stop Signs, Pasuk Workshop'); await wait(1800);
+    await wait(500); cap('Five labs inside', 'Shorashim, Milim, Prefixes & Suffixes, Stop Signs, Pasuk Workshop'); await wait(1400);
     await pg.locator('.clab-body').evaluate(e => e.scrollTo({ top: 0, behavior: 'smooth' })); await wait(900);
     await tap('button:has-text("Shorashim") >> visible=true'); await wait(1100); cap('Shorashim', 'The 200 shorashim that come up most');
     await tap(pg.locator('button:visible').filter({ hasText: /^\s*Group 1(?!\d)/ }).first()); await wait(900);
-    cap('Every group, step by step', 'A lesson, practice, a game and a quiz'); await wait(1900);
+    cap('Every group, step by step', 'A lesson, practice, a game and a quiz'); await wait(1500);
     await tap(pg.locator('button:visible').filter({ hasText: /^\s*Step 2/ }).first()); await wait(900);
     cap('Build the shoresh', 'Letter by letter, from the right');
-    { const meaning = await pg.evaluate(() => { const m = document.body.innerText.match(/means “([^”]+)”/); return m && m[1]; });
+    { await pg.waitForFunction(() => /means “[^”]+”/.test(document.body.innerText), null, { timeout: 8000 }); const meaning = await pg.evaluate(() => { const m = document.body.innerText.match(/means “([^”]+)”/); return m && m[1]; });
       const data = fs.readFileSync(path.join(H.ROOT, 'keser/app/kodesh/data.js'), 'utf8');
       let rest = data.match(new RegExp('"r":"([^"]+)","m":"' + meaning.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"'))[1];
       await wait(500);
       while (rest.length) { const tiles = await pg.locator('.bank button.piece:not([disabled]) >> visible=true').all(); let hit = null, len = 0;
         for (const t of tiles) { const tx = (await t.textContent()).trim(); if (rest.startsWith(tx) && tx.length > len) { hit = t; len = tx.length; } }
-        if (!hit) throw new Error('no tile for ' + rest); await tap(hit); rest = rest.slice(len); await wait(420); }
-      await tap('button:has-text("Check") >> visible=true'); await wait(600); cap('Right!', 'Every question has a How to do it box'); await wait(1600); }
+        if (!hit) throw new Error('no tile for ' + rest); await tap(hit); rest = rest.slice(len); await wait(330); }
+      await tap('button:has-text("Check") >> visible=true'); await wait(600); cap('Right!', 'Every question has a How to do it box'); await wait(1300); }
     cap('In and out, as she likes', 'Her place in every lab is saved');
     await tap('[aria-label="Leave this lesson?"] >> visible=true'); await wait(600); await tap('[data-m="leave"] >> visible=true'); await wait(600);
     await tap('.clab-top [data-c="close"]:visible'); await wait(900);
     // 4. in and out of the Timeline
     await goPlace('timeline'); await wait(300);
-    await tap('#enter'); await wait(1400); cap('The Timeline', 'Put the events of Tanach in order');
+    await tap('#enter'); await wait(1400); 
+    await tap('button:has-text("עִבְרִית") >> visible=true'); await wait(800); cap('The Timeline in עִבְרִית', 'The events in Hebrew. Put them in order.'); await wait(500);
     await tap('button:has-text("Timeline Game") >> visible=true'); await wait(1500);
-    for (const name of ['Creation']) { const c = pg.locator('button:visible', { hasText: name }).first();
+    for (const name of ['שֵׁשֶׁת יְמֵי בְּרֵאשִׁית']) { const c = pg.locator('button:visible', { hasText: name }).first();
       await c.evaluate(e => e.scrollIntoView({ behavior: 'smooth', block: 'center' })); await wait(600); await tap(c); await wait(500); }
     await pg.evaluate(() => document.querySelectorAll('*').forEach(e => { if (e.scrollTop > 0) e.scrollTo({ top: 0, behavior: 'smooth' }); })); await wait(1000);
     cap('Back out, any time', 'Then pick something else');
