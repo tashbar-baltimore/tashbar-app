@@ -109,5 +109,5 @@
       '<div class="home">🏠 <b>At home:</b> pair the socks. Odd or even?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-num1', skill: 'I can tell if a number is odd or even.', grower: { label: 'Sock pairs', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-three-socks.webp','Three socks: gray, navy and blue'],['/pics/g2m-striped-socks.webp','A pair of striped wool socks']], id: 'g2-num1', skill: 'I can tell if a number is odd or even.', grower: { label: 'Sock pairs', slots: 40 }, screens: S }); });
 })();

@@ -142,5 +142,5 @@
       '<div class="home">🏠 <b>At home:</b> find two prices or page numbers. Which is bigger? Say it with "more than".</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-pv3', skill: 'I can compare numbers with &lt;, = and &gt;.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv3', skill: 'I can compare numbers with &lt;, = and &gt;.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

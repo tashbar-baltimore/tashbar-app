@@ -71,6 +71,34 @@
 
 
   /* ONE NUMBER BOX + KEYPAD (for a missing part, a sum): up to 4 digits */
+  /* ACT ON THE PICTURE: answer kinds that replace the keypad outside the check. Each calls done(value, button).
+     rows: tap each row of an array to count the rows; addrows: tap each row to add it (4, 8, 12 ...);
+     clock5: tap the number the long hand points to, and the 5s count around the clock; scale: tap the graph's line at the top of the bar. */
+  var NS = 'http://www.w3.org/2000/svg', mk = function (t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; };
+  var actBox = function (w, first) { w.innerHTML = '<div class="actbox"><div class="runline" id="arl">' + first + '</div><button class="trade" id="actok" style="font-size:22px;padding:12px 26px">Check</button></div>'; return $('#arl'); };
+  PV.act = {
+    rows: function (it, w, done) { var n = 0, rl = actBox(w, 'Tap each row.');
+      $$('.tkrow').forEach(function (r) { r.classList.add('tapme'); r.onclick = function () { if (r.classList.contains('on')) return; r.classList.add('on'); n++; rl.innerHTML = n + (n === 1 ? ' row' : ' rows'); STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); }; });
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap a row first.'); return; } done(n, $('#actok')); }; },
+    addrows: function (it, w, done) { var t = 0, seq = [], rl = actBox(w, 'Tap each row to add it.');
+      $$('.tkrow').forEach(function (r) { r.classList.add('tapme'); r.onclick = function () { if (r.classList.contains('on')) return; r.classList.add('on'); t += r.querySelectorAll('.tk').length; seq.push(t); rl.innerHTML = seq.join(' → '); STAGE.tone([[520 + seq.length * 50, .05, .08, 'triangle']]); }; });
+      $('#actok').onclick = function () { if (!t) { PV.info('Tap a row first.'); return; } done(t, $('#actok')); }; },
+    clock5: function (it, w, done) { var svg = $('.clockwrap svg'), v = null, rl = actBox(w, 'Tap the number the long hand points to.'), arc = mk('path', { fill: 'none', stroke: '#f2a33a', 'stroke-width': 10, 'stroke-linecap': 'round', opacity: .8 });
+      svg.insertBefore(arc, svg.firstChild.nextSibling);
+      for (var i = 1; i <= 12; i++) (function (i) { var a = i * Math.PI / 6, c = mk('circle', { cx: 110 + 72 * Math.sin(a), cy: 110 - 72 * Math.cos(a), r: 17, fill: 'rgba(44,106,173,0)', 'data-cn': i, style: 'cursor:pointer' });
+        c.onclick = function () { v = i % 12 * 5; $$('[data-cn]').forEach(function (x) { x.setAttribute('fill', 'rgba(44,106,173,0)'); }); c.setAttribute('fill', 'rgba(44,106,173,.22)');
+          var e = i * Math.PI / 6; arc.setAttribute('d', i === 12 ? '' : 'M110 14 A96 96 0 ' + (i > 6 ? 1 : 0) + ' 1 ' + (110 + 96 * Math.sin(e)) + ' ' + (110 - 96 * Math.cos(e)));
+          var s5 = []; for (var k = 1; k <= i % 12; k++) s5.push(k * 5); rl.innerHTML = i === 12 ? 'On the 12: <b>0</b> minutes past' : s5.join(', ') + ' <b>minutes</b>'; STAGE.tone([[600, .05, .08, 'triangle']]); };
+        svg.appendChild(c); })(i);
+      $('#actok').onclick = function () { if (v == null) { PV.info('Tap a number on the clock.'); return; } done(v, $('#actok')); }; },
+    scale: function (it, w, done) { var svg = $('svg.bars'), vb = svg.viewBox.baseVal, B = vb.height - 34, top = Math.round((B - 8) / 24), v = null, rl = actBox(w, 'Tap the line at the top of the bar.'),
+        ln = mk('line', { x1: 34, x2: vb.width - 6, stroke: '#e0452b', 'stroke-width': 3, 'stroke-dasharray': '7 5', opacity: 0 }), tx = mk('text', { x: vb.width - 8, 'font-size': 16, 'font-weight': 800, 'text-anchor': 'end', fill: '#e0452b' });
+      svg.appendChild(ln); svg.appendChild(tx);
+      for (var k = 0; k <= top; k++) (function (k) { var y = B - k * 24, r = mk('rect', { x: 0, y: y - 12, width: vb.width, height: 24, fill: 'rgba(0,0,0,0)', 'data-lv': k, style: 'cursor:pointer' });
+        r.onclick = function () { v = k; ln.setAttribute('y1', y); ln.setAttribute('y2', y); ln.setAttribute('opacity', 1); tx.setAttribute('y', y - 5); tx.textContent = k; rl.innerHTML = 'The line is at <b>' + k + '</b>.'; STAGE.tone([[500 + k * 30, .05, .08, 'triangle']]); };
+        svg.appendChild(r); })(k);
+      $('#actok').onclick = function () { if (v == null) { PV.info('Tap a line on the graph.'); return; } done(v, $('#actok')); }; }
+  };
   PV.pad = function (host, onCheck) {
     var d = '';
     var draw = function () {
@@ -120,6 +148,16 @@
     PV.show = function (sc, html) {
       /* the guide who speaks: his picture beside every instruction (unless the screen already shows a guide) */
       var gd = L.guide === undefined ? '/pics/core-f-cast-zaidy.webp' : L.guide;
+      /* a real-object photo from the lesson's story beside the instruction on mid-lesson screens that show no picture of their own */
+      var ph = L.photos || [];
+      if (ph.length && /^(learn|together|practice|build|mixed)$/.test(sc.sec) && html.indexOf('<img') < 0 && html.indexOf('st-cmd') >= 0) {
+        /* photos with a key word show only on a screen whose words name it (no challah beside "kugel"); the others take turns */
+        var words = (html.match(/<h1>([\s\S]*?)<\/h1>/) || ['', ''])[1] + ' ' + html.replace(/<[^>]+>/g, ' ');
+        var keyed = ph.filter(function (x) { return x[2]; }), p = null;
+        if (keyed.length) keyed.some(function (x) { return new RegExp('\\b' + x[2], 'i').test(words) && (p = x); });
+        else p = ph[(PV._ph = ((PV._ph || 0) + 1)) % ph.length];
+        if (p) html = html.replace(/(<div class="st-cmd">[\s\S]*?<\/h1>)/, '$1<img class="st-photo" src="' + p[0] + '" alt="' + p[1] + '">');
+      }
       if (gd && html.indexOf('class="guide"') < 0) html = html.replace('<div class="st-cmd">', '<div class="st-cmd"><img class="st-guide" src="' + gd + '" alt="">');
       /* a hint from PV.ask: open, or behind a Hint button (hints shrink across Together) */
       var hn = PV._hint; PV._hint = null;
@@ -136,6 +174,21 @@
     start();
   };
 
+  /* what a boy's answer made, in words, for a wrong move in a big moment ('' when the kind has nothing to show) */
+  PV.resultOf = function (it, ans) {
+    var unit = it.cm ? ' cm' : ' inches';
+    switch (it.kind) {
+      case 'build': return 'You packed ' + ans + '. The order is ' + it.n + '.';
+      case 'pay': return 'Your coins make ' + PV.csum(String(ans).split('')) + '¢. We need ' + it.n + '¢.';
+      case 'tset': case 'tread': return 'Your clock says ' + ans + '.';
+      case 'rcut': case 'rmeas': return typeof ans === 'number' ? 'That makes ' + ans + unit + '. We need ' + it.n + unit + '.' : '';
+      case 'arr': var rc = String(ans).split('x'); return rc[0] + ' rows of ' + rc[1] + ' make ' + (rc[0] * rc[1]) + '. We need ' + it.r + ' rows of ' + it.c + '.';
+      case 'stretch': var t = (ans || []).reduce(function (a, x) { return a + (+x || 0); }, 0); return t ? 'Your slip adds up to ' + t + '. The order is ' + it.n + '.' : '';
+      case 'make': return 'You made ' + ans + '.';
+      case 'shade': return 'You shaded ' + ans + (ans === 1 ? ' part.' : ' parts.');
+      default: return '';
+    }
+  };
   /* ONE ITEM, asked on screen. it: {kind, ...}; mode: 'learn' (feedback + pay), 'check' (quiet). done(right, it, answer) */
   /* a number line from lo to the target with the hops made so far (+10 arcs high and orange, +1 arcs low and blue) and a red dot at "at" */
   PV.hopline = function (lo, to, at, hops) {
@@ -245,7 +298,10 @@
     var finish = function (ok, ans, el, why) {
       if (quiet) { done(ok, it, ans); return; }
       if (ok) { STAGE.right(el); PV.fb('ok', PV.pick(['Right!', 'Yes!', 'You got it!', 'Exactly!']) + ' ' + (it.pay || '')); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
-      else { STAGE.wrong(el); PV.fb('no', why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
+      else {
+        /* in the big moment, a wrong move first shows what it made (you packed 142; your coins make 30¢), then how to fix it */
+        var res = sc.sec === 'build' && it.why ? PV.resultOf(it, ans) : '';
+        STAGE.wrong(el); PV.fb('no', (res ? '<b>' + res + '</b><br>' : '') + why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
     };
     var body = '';
     if (it.kind === 'build') {
@@ -472,6 +528,8 @@
     }
     if (it.kind === 'pad') {
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + (it.show || '') + '</div><div id="w"></div></div>');
+      /* outside the check, answer by acting on the picture (tap the rows, the clock, the graph) instead of the keypad */
+      if (it.act && !quiet && PV.act[it.act]) { PV.act[it.act](it, $('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); }); return; }
       PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); });
       return;
     }

@@ -113,5 +113,5 @@
       '<div class="home">🏠 <b>At home:</b> find a shape with 4 sides. Count its corners.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-geo1', skill: 'I can name shapes by counting sides and corners.', grower: { label: 'Sukkah chain', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-paper-chain.webp','A chain of rolled colored paper'],['/pics/g2m-paper-garland.webp','A rainbow paper garland'],['/pics/sukkah-canvas.jpg','A sukkah']], id: 'g2-geo1', skill: 'I can name shapes by counting sides and corners.', grower: { label: 'Sukkah chain', slots: 40 }, screens: S }); });
 })();

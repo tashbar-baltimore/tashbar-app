@@ -11,7 +11,7 @@
   var I = {
     read: function (t, ring) { return { kind: 'tread', h: t[0], m: t[1], n: T(t[0], t[1]), ring: ring, short: T(t[0], t[1]), why: why(t[0], t[1]) }; },
     set: function (t, say) { return { kind: 'tset', h: t[0], m: t[1], n: T(t[0], t[1]), sh: 12, sm: 0, say: say || ('Set the clock to <em>' + T(t[0], t[1]) + '</em>.'), short: 'set ' + T(t[0], t[1]), why: 'Hour hand to ' + t[0] + '. Minute hand on the ' + (t[1] / 5 || 12) + ' for ' + t[1] + ' minutes.' }; },
-    five: function () { var k = R(1, 11); return { kind: 'pad', n: k * 5, say: 'How many minutes past?', show: PV.clock(3, k * 5), short: 'hand on ' + k, why: 'The long hand is on the ' + k + '. Count by 5s, ' + k + ' times: <b>' + (k * 5) + '</b>.' }; }
+    five: function () { var k = R(1, 11); return { kind: 'pad', act: 'clock5', n: k * 5, say: 'How many minutes past?', show: PV.clock(3, k * 5), short: 'hand on ' + k, why: 'The long hand is on the ' + k + '. Count by 5s, ' + k + ' times: <b>' + (k * 5) + '</b>.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: count by 5s', n: 4, gen: function (k) { return k < 2 ? I.five() : I.read(tm(), true); } },
@@ -107,5 +107,5 @@
       '<div class="home">🏠 <b>At home:</b> read a clock at supper. Tell your family the time.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-time1', skill: 'I can tell time to 5 minutes.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/t2c-brass-clockwork-inside.webp','Brass wheels inside an old clock'],['/pics/t2c-clock-winding-key.webp','A small brass clock key']], id: 'g2-time1', skill: 'I can tell time to 5 minutes.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

@@ -106,5 +106,5 @@
       '<div class="home">🏠 <b>At home:</b> measure a spoon and a fork. Which is longer?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-len1', skill: 'I can measure length in inches with a ruler.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-gift-box-ribbon.webp','A box tied with a ribbon'],['/pics/m2-red-satin-ribbon.webp','A long red satin ribbon']], id: 'g2-len1', skill: 'I can measure length in inches with a ruler.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

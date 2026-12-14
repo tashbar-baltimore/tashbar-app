@@ -15,7 +15,7 @@
   var graph = function (d) { return '<div class="partshow">' + PV.bars(d.s.cats, d.v, { pic: d.pic }) + '</div>' + (d.pic ? '<p class="key">Each <span class="tok"></span> = 1 sticker</p>' : ''); };
   var big = function (v) { return v.indexOf(Math.max.apply(null, v)); }, small = function (v) { return v.indexOf(Math.min.apply(null, v)); };
   var I = {
-    count: function (pic) { var d = data(pic), i = R(0, 3), c = d.s.cats[i]; return { kind: 'pad', n: d.v[i], say: d.s.q(c), show: graph(d), short: c + ' on the graph',
+    count: function (pic) { var d = data(pic), i = R(0, 3), c = d.s.cats[i]; return { kind: 'pad', act: 'scale', n: d.v[i], say: d.s.q(c), show: graph(d), short: c + ' on the graph',
       why: pic ? 'Count ' + c + '\'s pictures: <b>' + d.v[i] + '</b>.' : 'Top of the bar, look across: <b>' + d.v[i] + '</b>.' }; },
     most: function (pic, few) { var d = data(pic), r = few ? small(d.v) : big(d.v); return { kind: 'pick', say: few ? 'Which has the <em>fewest</em>?' : 'Which has the <em>most</em>?', show: graph(d), opts: d.s.cats, right: r, n: d.s.cats[r], short: few ? 'fewest' : 'most',
       why: (few ? 'Shortest' : 'Tallest') + ': <b>' + d.s.cats[r] + '</b> with ' + d.v[r] + '.' }; },
@@ -126,5 +126,5 @@
       '<div class="home">🏠 <b>At home:</b> ask your family their favorite fruit. Make tally marks.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-data1', skill: 'I can read and make picture graphs and bar graphs.', grower: { label: 'Sticker chart', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-sticker-sheets.webp','Sheets of small colored stickers']], id: 'g2-data1', skill: 'I can read and make picture graphs and bar graphs.', grower: { label: 'Sticker chart', slots: 40 }, screens: S }); });
 })();

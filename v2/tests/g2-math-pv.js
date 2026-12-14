@@ -75,6 +75,11 @@ module.exports = async function (browser) {
         const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'story') { if (wrong) { await pg.click(`[data-op="${ai.op === '+' ? '-' : '+'}"]`); continue; } await pg.click(`[data-op="${ai.op}"]`);
         for (const c of String(ai.n)) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
+      if (ai.act && await pg.$('#actok')) {   /* act on the picture (rows, clock, graph) instead of the keypad */
+        if (ai.act === 'rows' || ai.act === 'addrows') { const rs = await pg.$$('.tkrow'); for (let i = 0; i < rs.length - (wrong ? 1 : 0); i++) await rs[i].click(); }
+        if (ai.act === 'clock5') await pg.click(`[data-cn="${((wrong ? ai.n + 5 : ai.n) / 5) % 12 || 12}"]`);
+        if (ai.act === 'scale') await pg.click(`[data-lv="${wrong ? ai.n + 1 : ai.n}"]`);
+        await pg.click('#actok'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'count') { const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'pay') { const V = { q: 25, d: 10, n: 5, p: 1 }; let n = ai.n; const cs = []; for (const c of ['q', 'd', 'n', 'p']) while (n >= V[c]) { cs.push(c); n -= V[c]; } if (wrong) cs.push('p');
         for (const c of cs) await pg.click(`[data-coin="${c}"]`); await pg.click('#mkc'); await pg.waitForTimeout(60); continue; }

@@ -88,7 +88,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var n = R(21, 98);
     var items = [
-      { kind: 'pad', n: 12, say: 'Add the rows. How many in all?', show: '<div class="partshow">' + PV.toks(0, { r: 3, c: 4 }) + '</div>', why: '4 + 4 + 4 = <b>12</b>.' },
+      { kind: 'pad', act: 'addrows', n: 12, say: 'Add the rows. How many in all?', show: '<div class="partshow">' + PV.toks(0, { r: 3, c: 4 }) + '</div>', why: '4 + 4 + 4 = <b>12</b>.' },
       { kind: 'pick', say: 'Is <em>' + n + '</em> odd or even?', show: '<div class="num" style="text-align:center">' + Math.floor(n / 10) + '<span style="color:#e0452b">' + (n % 10) + '</span></div>', opts: ['even', 'odd'], right: n % 2, n: n % 2 ? 'odd' : 'even', why: 'Look at the ones: ' + (n % 10) + '. <b>' + (n % 2 ? 'Odd' : 'Even') + '</b>.' },
       { kind: 'rmeas', start: 0, n: 9, say: 'Tap where the ribbon ends.', why: 'It ends at 9: <b>9 inches</b>.' },
       I.longer()
@@ -109,5 +109,5 @@
       '<div class="home">🏠 <b>At home:</b> measure your Chumash in cm.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-len2', skill: 'I can measure in centimeters and find how much longer.', grower: { label: 'Bookmark box', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-colored-paper-stack.webp','A stack of paper in every color'],['/pics/g2m-green-paper-stack.webp','Sheets of green and yellow paper']], id: 'g2-len2', skill: 'I can measure in centimeters and find how much longer.', grower: { label: 'Bookmark box', slots: 40 }, screens: S }); });
 })();

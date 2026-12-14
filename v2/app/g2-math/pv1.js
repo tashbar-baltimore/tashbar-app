@@ -188,5 +188,5 @@
     window.__pv.done = true;
   } });
   S.forEach(function (s, i) { s.i = i; });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-pv1', skill: 'I can build and read numbers to 999.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv1', skill: 'I can build and read numbers to 999.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

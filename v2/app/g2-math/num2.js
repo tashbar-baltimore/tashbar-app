@@ -8,9 +8,9 @@
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   var rc = function (lo, hi) { var r = R(lo, hi), c = R(2, 5); if (r === c) c = c === 5 ? 4 : c + 1; return [r, c]; };
   var I = {
-    rows: function () { var p = rc(2, 5); return { kind: 'pad', n: p[0], say: 'How many <em>rows</em>? Rows go across.', show: A(p[0], p[1]), short: 'rows in ' + p[0] + ' by ' + p[1], why: 'Count the rows going across: <b>' + p[0] + '</b>.' }; },
+    rows: function () { var p = rc(2, 5); return { kind: 'pad', act: 'rows', n: p[0], say: 'How many <em>rows</em>? Rows go across.', show: A(p[0], p[1]), short: 'rows in ' + p[0] + ' by ' + p[1], why: 'Count the rows going across: <b>' + p[0] + '</b>.' }; },
     each: function () { var p = rc(2, 5); return { kind: 'pad', n: p[1], say: 'How many in <em>each row</em>?', show: A(p[0], p[1]), short: 'in each row', why: 'Count one row: <b>' + p[1] + '</b>.' }; },
-    total: function (lo, hi) { var p = rc(lo || 2, hi || 4), n = p[0] * p[1]; return { kind: 'pad', n: n, say: 'Add the rows. How many in all?', show: A(p[0], p[1]), short: p[0] + ' rows of ' + p[1],
+    total: function (lo, hi) { var p = rc(lo || 2, hi || 4), n = p[0] * p[1]; return { kind: 'pad', act: 'addrows', n: n, say: 'Add the rows. How many in all?', show: A(p[0], p[1]), short: p[0] + ' rows of ' + p[1],
       why: rep(p[1], p[0]) + ' = <b>' + n + '</b>.' }; },
     match: function () { var p = rc(2, 5), r = p[0], c = p[1], right = rep(c, r), opts = [right, r + ' + ' + c, rep(c, r === 2 ? 3 : r - 1)];
       opts = opts.sort(function () { return Math.random() - .5; }); return { kind: 'pick', say: 'Which adding matches the rows?', show: A(r, c), opts: opts, right: opts.indexOf(right), n: right, short: r + ' rows of ' + c,
@@ -73,7 +73,7 @@
     var o = ORD[oi], r = o[0], c = o[1], n = r * c; window.__big = { ask: true }; STAGE.item();
     var it = { kind: 'arr', r: r, c: c, ansText: r + ' rows of ' + c, say: o[2] + ': set up <em>' + r + ' rows of ' + c + '</em>.', why: 'Go down ' + r + ' rows. Go across ' + c + '. Tap that circle.', pay: 'Set up!' };
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; }
-      PV.ask(sc, { kind: 'pad', n: n, say: 'How many shtenders? Add the rows.', show: A(r, c), why: rep(c, r) + ' = <b>' + n + '</b>.', pay: n + ' shtenders!' }, 'learn', function () {
+      PV.ask(sc, { kind: 'pad', act: 'addrows', n: n, say: 'How many shtenders? Add the rows.', show: A(r, c), why: rep(c, r) + ' = <b>' + n + '</b>.', pay: n + ' shtenders!' }, 'learn', function () {
         PV.log.product.push({ who: o[2], slip: r + ' rows of ' + c + ' = ' + n }); oi++; if (oi < 3) bigRun(sc); else PV.go(); });
     }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Shiur ' + (oi + 1) + ' of 3</p>' });
   } });
@@ -85,14 +85,14 @@
     PV.ask(sc, { kind: 'pick', say: 'Naftali got 9. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali">' + A(4, 3) + '</div><p style="text-align:center;font-size:28px;font-weight:800;margin:4px 0">3 + 3 + 3 = 9</p>',
       opts: ['He missed a row.', 'He should add 4 + 3.', 'The rows are not equal.'], right: 0, n: 'missed a row',
       why: 'There are 4 rows, not 3. Add 3 four times.', pay: 'Count every row!' }, 'learn', function () {
-      PV.ask(sc, { kind: 'pad', n: 12, say: 'Fix it. Add all 4 rows.', show: A(4, 3), why: '3 + 3 + 3 + 3 = <b>12</b>.', pay: '12!' }, 'learn', PV.go);
+      PV.ask(sc, { kind: 'pad', act: 'addrows', n: 12, say: 'Fix it. Add all 4 rows.', show: A(4, 3), why: '3 + 3 + 3 + 3 = <b>12</b>.', pay: '12!' }, 'learn', PV.go);
     });
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var n = R(21, 98);
     var items = [
       { kind: 'pick', say: 'Is <em>' + n + '</em> odd or even?', show: '<div class="num" style="text-align:center">' + Math.floor(n / 10) + '<span style="color:#e0452b">' + (n % 10) + '</span></div>', opts: ['even', 'odd'], right: n % 2, n: n % 2 ? 'odd' : 'even', why: 'Look at the ones: ' + (n % 10) + '. <b>' + (n % 2 ? 'Odd' : 'Even') + '</b>.' },
-      { kind: 'pad', n: 7, say: 'How many boys voted Zoo?', show: '<div class="partshow">' + PV.bars(['Zoo', 'Farm', 'Park', 'Boats'], [7, 4, 5, 2]) + '</div>', why: 'Top of the Zoo bar: <b>7</b>.' },
+      { kind: 'pad', act: 'scale', n: 7, say: 'How many boys voted Zoo?', show: '<div class="partshow">' + PV.bars(['Zoo', 'Farm', 'Park', 'Boats'], [7, 4, 5, 2]) + '</div>', why: 'Top of the Zoo bar: <b>7</b>.' },
       { kind: 'pick', say: 'What part is shaded?', show: '<div class="partshow">' + PV.part('circle', 2, { shaded: [0] }) + '</div>', opts: ['one half', 'one third', 'one fourth'], right: 0, n: 'one half', why: '2 equal parts, 1 shaded: <b>one half</b>.' },
       I.total(2, 4)
     ];
@@ -112,5 +112,5 @@
       '<div class="home">🏠 <b>At home:</b> find rows in an egg box. Add the rows.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-num2', skill: 'I can find the total in an array by adding equal rows.', grower: { label: 'Shtender rows', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp','Long rows of folding chairs in a hall'],['/pics/g2m-classroom-desk-rows.webp','Rows of desks and chairs in a classroom']], id: 'g2-num2', skill: 'I can find the total in an array by adding equal rows.', grower: { label: 'Shtender rows', slots: 40 }, screens: S }); });
 })();

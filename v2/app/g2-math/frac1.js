@@ -116,5 +116,5 @@
       '<div class="home">🏠 <b>At home:</b> fold a napkin into halves, then fourths.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-frac1', skill: 'I can cut a whole into halves, thirds and fourths.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/braided-challah-sesame.webp','A braided challah','challah'],['/pics/cheese-pizza-basil.webp','A round pizza','pizza'],['/pics/round-chocolate-cake.webp','A round chocolate cake','cake'],['/pics/potato-kugel-in-oven.webp','A pan of potato kugel','kugel']], id: 'g2-frac1', skill: 'I can cut a whole into halves, thirds and fourths.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

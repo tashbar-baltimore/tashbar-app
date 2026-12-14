@@ -115,5 +115,5 @@
       '<div class="home">🏠 <b>At home:</b> you read 45 pages. The book has 70. How many are left?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-add2', skill: 'I can count up to find how far apart two numbers are.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-add2', skill: 'I can count up to find how far apart two numbers are.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();
