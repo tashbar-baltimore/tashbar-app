@@ -228,7 +228,82 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .cdone{text-align:center;padding:30px 16px 8px}
 .cdone .cbig{font:700 30px/1.1 var(--caps);letter-spacing:.05em;color:#5A3A08}
 .cdone .ccheck{display:inline-grid;place-items:center;width:84px;height:84px;margin-bottom:12px;border-radius:50%;font-size:44px;color:#fff;background:radial-gradient(circle at 35% 30%,#7EDB8E,#2E9A48);box-shadow:0 0 0 8px rgba(46,154,72,.18),0 10px 24px rgba(46,154,72,.35);animation:tcin .5s}
-@media (max-width:560px){ .thead{padding:22px 18px 18px} .tbody{padding:4px 16px 0} .tcard h2{font-size:28px} .cmenu{grid-template-columns:repeat(2,1fr)} .cplate{width:80px;height:80px} }
+/* a real school canteen (HoS 2026-12-14: "as realistic to a real school ... to a real store as possible, so to teach them skills"):
+   the shop sign, a glass display case with shelf price tags, a printed receipt that works out the money, a pick-up ticket;
+   for the crew a cash register with a code pad and order slips on a rail */
+.csign{position:relative;margin:4px 0 16px;padding:14px 18px 12px;border-radius:14px;color:#FFF6DA;text-align:center;
+ background:linear-gradient(180deg,#2B2018,#16100B);box-shadow:0 0 0 5px #8A5A2B,0 0 0 7px #D9AE52,0 12px 24px rgba(40,20,0,.35),inset 0 2px 0 rgba(255,255,255,.08)}
+.csign-name{font:700 28px/1.05 var(--caps);letter-spacing:.12em;text-transform:uppercase;color:#FFE7A0;text-shadow:0 0 12px rgba(255,200,90,.65),0 0 2px #FFF6D0}
+.csign-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px;font:800 15px/1 var(--sans)}
+.csign-row small{color:#D9C9A4;font-weight:600}
+.cbulb{width:14px;height:14px;border-radius:50%;background:#6B5A48}
+.cbulb.on{background:radial-gradient(circle at 40% 35%,#C9FFD2,#2EC25A);box-shadow:0 0 10px #2EC25A}
+.csign-row b{letter-spacing:.14em}
+.ccase{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 12px;margin:0 0 6px;padding:14px 14px 18px;border-radius:12px 12px 6px 6px;
+ background:linear-gradient(115deg,rgba(255,255,255,.55) 0 8%,rgba(255,255,255,0) 18% 60%,rgba(255,255,255,.35) 70%,rgba(255,255,255,0) 78%),linear-gradient(180deg,#EAF5F8,#D4E7EC);
+ box-shadow:inset 0 0 0 3px #C9D9DE,0 0 0 6px #B98B4E,0 0 0 8px #E2BE6E,0 14px 0 6px #7A532A,0 16px 26px 6px rgba(40,20,0,.3)}
+.cprod{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 4px 10px;border:0;background:none;cursor:pointer;color:var(--ink);font:inherit;transition:transform .15s}
+.cprod::after{content:"";position:absolute;left:-6px;right:-6px;bottom:52px;height:7px;border-radius:2px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(170,200,208,.9));box-shadow:0 4px 6px rgba(60,90,100,.25)}
+.cfood{position:relative;z-index:1;display:block;width:104px;height:104px;margin-bottom:8px}
+.cfood img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;-webkit-mask:radial-gradient(circle,#000 58%,transparent 71%);mask:radial-gradient(circle,#000 58%,transparent 71%);filter:drop-shadow(0 6px 5px rgba(60,40,10,.25))}
+.cprod:hover .cfood{transform:translateY(-4px) scale(1.04);transition:transform .15s}
+.cprod:active{transform:scale(.95)}
+.cprod:disabled{cursor:default}.cprod:disabled .cfood{opacity:.35;filter:grayscale(1)}
+.ctag{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;min-width:110px;padding:4px 10px 5px;border-radius:3px;background:linear-gradient(180deg,#FFF59A,#FFD84A);
+ box-shadow:0 2px 4px rgba(80,60,0,.3),inset 0 -2px 0 rgba(160,110,0,.25)}
+.ctag b{font:900 21px/1.05 var(--sans);color:#B3170F;letter-spacing:-.02em}
+.ctag span{font:700 13px/1.15 var(--sans);color:#3A2A08}
+.ctag em{font:800 11px/1.2 var(--sans);font-style:normal;color:#fff;background:#C0392B;padding:1px 6px;border-radius:3px;margin-top:2px}
+.cprod i{position:absolute;z-index:3;top:0;right:14px;min-width:32px;height:32px;border-radius:16px;font:900 17px/32px var(--sans);font-style:normal;color:#fff;background:radial-gradient(circle at 35% 30%,#FF7A6B,#C0392B);box-shadow:0 3px 8px rgba(0,0,0,.3),0 0 0 2px #fff;animation:cpop .25s}
+@keyframes cpop{0%{transform:scale(.3)}70%{transform:scale(1.2)}}
+.creceipt{max-width:420px;margin:14px auto 0;padding:16px 20px 18px;border-radius:2px;background:#FFFEF7;color:#2A2A2A;font:600 15px/1.35 ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+ box-shadow:0 8px 20px rgba(60,40,10,.18);-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 9px repeat-x;
+ mask:linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 9px repeat-x}
+.crhead{display:flex;flex-direction:column;align-items:center;gap:2px;padding-bottom:10px;margin-bottom:6px;border-bottom:2px dashed #BBB;font-size:13px;color:#555}
+.crhead b{font-size:17px;letter-spacing:.14em;color:#222}
+.creceipt .cline{display:flex;align-items:center;gap:8px;padding:5px 0;border:0;font-weight:600}
+.creceipt .cline span{flex:1}.creceipt .cline .cq{flex:0 0 26px;color:#777}.creceipt .cline small{color:#888;font-size:12px}
+.cless{width:28px;height:28px;border:0;border-radius:6px;background:#EFE9DB;color:#7A4A08;font:900 18px/1 var(--sans);cursor:pointer}
+.creceipt .ctot{display:flex;justify-content:space-between;margin-top:6px;padding:10px 0 4px;border-top:2px dashed #BBB;font:900 20px/1 ui-monospace,Menlo,Consolas,monospace}
+.cmath{margin-top:10px;padding:10px 12px;border-radius:8px;background:#F2F8F1;box-shadow:inset 0 0 0 1.5px #B8DDBD;font-size:15px}
+.cmath div{display:flex;justify-content:space-between;padding:2px 0}.cmath div:last-child{margin-top:4px;padding-top:6px;border-top:2px solid #6DBB7C;font-weight:900;color:#1F6B30}
+.cmath div.neg:last-child{color:#B3170F;border-color:#E39A90}
+.crfoot{margin-top:10px;text-align:center;font-size:13px;color:#666}
+.cstamp{display:inline-block;margin-top:8px;padding:4px 14px;border:3px solid #2E9A48;border-radius:6px;color:#2E9A48;font:900 22px/1 var(--sans);letter-spacing:.2em;transform:rotate(-8deg)}
+.cprint{animation:cprint .9s ease-out}@keyframes cprint{from{clip-path:inset(0 0 100% 0);transform:translateY(-12px)}to{clip-path:inset(0 0 0 0)}}
+.cticket{position:relative;max-width:300px;margin:16px auto 6px;padding:16px 18px 18px;text-align:center;border-radius:10px;color:#3A2406;
+ background:radial-gradient(circle 10px at 0 50%,transparent 10px,#FFE9A8 11px) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,transparent 10px,#FFE9A8 11px) right/51% 100% no-repeat;filter:drop-shadow(0 8px 14px rgba(80,50,0,.28))}
+.ctk-top{font:800 12px/1 var(--sans);letter-spacing:.2em;color:#8A5A12}
+.ctk-num{font:900 64px/1 var(--sans);color:#B3170F;margin:6px 0 2px;letter-spacing:-.02em}
+.ctk-name{font:800 18px/1.2 var(--sans)}.ctk-items{margin:6px 0 10px;padding:8px 0;border-top:2px dashed rgba(138,90,18,.45);border-bottom:2px dashed rgba(138,90,18,.45);font:600 14px/1.35 var(--sans)}
+.ctk-st{display:inline-block;padding:6px 14px;border-radius:999px;font:800 14px/1 var(--sans);background:#fff;color:#8A5A12}.ctk-st.ready{background:#2E9A48;color:#fff}
+.cpos{margin:6px 0 4px;padding:14px;border-radius:18px;background:linear-gradient(180deg,#3B3F47,#23262C);box-shadow:0 14px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.cpos-disp{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border-radius:10px;background:linear-gradient(180deg,#0E1A12,#06100A);box-shadow:inset 0 2px 10px rgba(0,0,0,.8),0 0 0 2px #111;
+ font:700 17px/1.1 ui-monospace,Menlo,Consolas,monospace;color:#7CFF9A;text-shadow:0 0 8px rgba(80,255,130,.55);letter-spacing:.05em;text-transform:uppercase}
+.cpos-disp b{margin-left:auto;font-size:26px}.cpos-disp .cdim{color:#3E9A57;text-shadow:none}
+.cpos-body{display:grid;grid-template-columns:1fr minmax(260px,360px);gap:14px;margin-top:14px}
+.cpos-in{margin-top:14px;padding:14px;border-radius:12px;background:#ECEEF1}
+.cpos-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;align-content:start}
+.ckey{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px 9px;border:0;border-radius:12px;cursor:pointer;font:800 13px/1.15 var(--sans);color:#222;
+ background:linear-gradient(180deg,#FFFFFF,#E3E6EA);box-shadow:0 4px 0 #9AA1AB,0 6px 10px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s}
+.ckey:active{transform:translateY(4px);box-shadow:0 0 0 #9AA1AB,0 2px 4px rgba(0,0,0,.35)}
+.ckey img{width:58px;height:58px;object-fit:contain;mix-blend-mode:multiply;-webkit-mask:radial-gradient(circle,#000 58%,transparent 71%);mask:radial-gradient(circle,#000 58%,transparent 71%)}.ckey small{font:900 14px/1 var(--sans);color:#B3170F}
+.ckey:disabled{opacity:.4;cursor:default}.ckey i{position:absolute;top:-6px;right:-6px;min-width:26px;height:26px;border-radius:13px;font:900 14px/26px var(--sans);font-style:normal;color:#fff;background:#C0392B;box-shadow:0 0 0 2px #fff}
+.cpos-tape{border-radius:12px;padding:8px;background:#30343B;box-shadow:inset 0 3px 8px rgba(0,0,0,.5)}.cpos-tape .creceipt{margin:0;max-width:none}
+.cpos .tgo .tmsg{color:#FFE7A0}
+.cpad{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:center;margin:14px 0 6px}
+.cpad button{height:58px;border:0;border-radius:12px;cursor:pointer;font:900 24px/1 var(--sans);color:#222;background:linear-gradient(180deg,#FFFFFF,#DCE0E5);box-shadow:0 4px 0 #8C939C,0 6px 10px rgba(0,0,0,.35)}
+.cpad button:active{transform:translateY(4px);box-shadow:none}.cpad .cok{color:#fff;background:linear-gradient(180deg,#4CCB6E,#23963F);box-shadow:0 4px 0 #17652A}.cpad .cclr{font-size:15px;color:#8A2A00}
+.cpinbox{display:block;margin:0 auto;width:220px;text-align:center;font:900 30px/1 ui-monospace,Menlo,monospace;letter-spacing:.5em;padding:10px;border:0;border-radius:10px;background:#0E1A12;color:#7CFF9A;box-shadow:inset 0 2px 8px rgba(0,0,0,.8)}
+.crail{position:relative;display:flex;gap:14px;overflow-x:auto;padding:26px 6px 14px;margin:6px 0}
+.crail::before{content:"";position:absolute;left:0;right:0;top:8px;height:12px;border-radius:6px;background:linear-gradient(180deg,#F2F4F6,#9AA1AB 60%,#6B727C);box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.cslip{position:relative;flex:0 0 190px;padding:16px 12px 12px;background:#FFFEF7;color:#2A2A2A;font:600 14px/1.35 ui-monospace,Menlo,Consolas,monospace;box-shadow:0 8px 14px rgba(0,0,0,.25);transform:rotate(-1deg)}
+.cslip:nth-child(even){transform:rotate(1.2deg)}
+.cslip::before{content:"";position:absolute;top:-14px;left:50%;width:30px;height:18px;margin-left:-15px;border-radius:4px;background:linear-gradient(180deg,#D9DDE2,#8C939C)}
+.csl-num{font:900 26px/1 var(--sans);color:#B3170F}.csl-name{margin:4px 0;font:800 15px/1.2 var(--sans)}.csl-items{padding:6px 0;border-top:1.5px dashed #BBB;border-bottom:1.5px dashed #BBB}
+.csl-st{position:absolute;top:12px;right:10px;padding:2px 8px;border:2.5px solid #2E9A48;border-radius:4px;color:#2E9A48;font:900 13px/1 var(--sans);letter-spacing:.12em;transform:rotate(8deg)}
+.csl-btns{display:flex;flex-direction:column;gap:6px;margin-top:10px}.csl-btns button{width:100%}
+@media (max-width:560px){ .cpos-body{grid-template-columns:1fr} .ccase{grid-template-columns:repeat(2,1fr)} .cfood{width:86px;height:86px} .csign-name{font-size:22px} .thead{padding:22px 18px 18px} .tbody{padding:4px 16px 0} .tcard h2{font-size:28px} .cmenu{grid-template-columns:repeat(2,1fr)} .cplate{width:80px;height:80px} }
 @media (prefers-reduced-motion:reduce){ .thead::after,.tlive{animation:none} .tcard,.citem i{animation:none} }
 .locked #home .halls .tag:not([data-door="@today"]){display:none!important}
 </style>
@@ -496,9 +571,27 @@ TOOLS.give = async () => {
 };
 
 /* Canteen: the counter (HoS 2026-12-14: "that's where they spend their money ... the motivation of the whole thing"). Same canteen server as 1.0 (Canteen.js cnKiosk*). */
-const FOOD = [[/pizza/i, '/pics/cheese-pizza-basil.webp'], [/cookie/i, '/pics/chocolate-chip-cookie-one.webp'], [/bagel/i, '/pics/plain-bagel.webp'], [/juice/i, '/pics/m2-orange-juice-pitcher.webp']];   /* until picture order 10 brings a matching set */
-const foodPic = m => { if (m.pic && /^(https:|data:image)/.test(m.pic)) return m.pic; const f = FOOD.find(x => x[0].test(m.name)); return f ? f[1] : ''; };
+const FOOD = [[/pizza/i, 'pizza'], [/pretzel/i, 'pretzel'], [/apple/i, 'apple'], [/water/i, 'water'], [/juice/i, 'juice'], [/ice ?pop|popsicle/i, 'icepop'], [/granola|bar\b/i, 'granola'], [/cookie/i, 'cookie'], [/bagel/i, 'bagel'],
+ [/chip/i, 'chips'], [/sandwich/i, 'sandwich'], [/falafel|pita/i, 'falafel'], [/muffin/i, 'muffin'], [/donut|doughnut/i, 'donut'], [/milk/i, 'milk']];   /* picture order 10: one painted set:
+ /pics/cn-food-pizza.webp /pics/cn-food-pretzel.webp /pics/cn-food-apple.webp /pics/cn-food-water.webp /pics/cn-food-icepop.webp /pics/cn-food-granola.webp /pics/cn-food-cookie.webp /pics/cn-food-bagel.webp /pics/cn-food-juice.webp /pics/cn-food-chips.webp /pics/cn-food-sandwich.webp /pics/cn-food-falafel.webp /pics/cn-food-muffin.webp /pics/cn-food-donut.webp /pics/cn-food-milk.webp /pics/cn-food-plate.webp */
+const foodPic = m => { if (m.pic && /^(https:|data:image)/.test(m.pic)) return m.pic; const f = FOOD.find(x => x[0].test(m.name)); return '/pics/cn-food-' + (f ? f[1] : 'plate') + '.webp'; };
 const usd = n => '$' + (Number(n) || 0).toFixed(2);
+const onum = id => { const d = String(id || '').replace(/\D/g, ''); return d ? d.slice(-3).padStart(3, '0') : String(id || '').slice(-3).toUpperCase(); };   /* a short order number, as on a real ticket */
+const stamp = () => new Date().toLocaleString([], {weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+/* the shop sign over the counter */
+const cnSign = (open, hours, cash) => `<div class="csign"><div class="csign-name">Tashbar Canteen</div><div class="csign-row"><span class="cbulb ${open ? 'on' : ''}"></span><b>${open ? 'OPEN' : 'CLOSED'}</b>${hours ? `<small>${esc(hours)}</small>` : ''}${cash != null ? `<span class="coin"><i>$</i>${usd(cash)}</span>` : ''}</div></div>`;
+/* the glass display case: each food on a glass shelf with a shelf price tag */
+const cnCase = (menu, cart, outOf, leftOf) => `<div class="ccase">${menu.map(m => { const out = outOf(m), left = leftOf(m);
+ return `<button type="button" class="cprod" data-add="${esc(m.id)}" ${out ? 'disabled' : ''} aria-label="${esc(m.name)}, ${usd(m.price)}"><span class="cfood"><img src="${esc(foodPic(m))}" alt=""></span><span class="ctag"><b>${usd(m.price)}</b><span>${esc(m.name)}</span>${out ? '<em>Sold out</em>' : left !== null && left <= 5 ? `<em>Only ${left} left</em>` : ''}</span>${cart[m.id] ? `<i>${cart[m.id]}</i>` : ''}</button>`; }).join('')}</div>`;
+/* a printed receipt: every line, the total, and the money worked out (what he has, minus this, what is left) */
+const cnReceipt = o => `<div class="creceipt${o.print ? ' cprint' : ''}"><div class="crhead"><b>TASHBAR CANTEEN</b><span>${esc(o.title)}</span><span>${esc(stamp())}</span></div>
+ ${o.lines.map(l => `<div class="cline"><span class="cq">${l.qty}</span><span>${esc(l.name)}${l.qty > 1 ? `<small> @ ${usd(l.price)}</small>` : ''}</span><b>${usd(l.price * l.qty)}</b>${o.less ? `<button type="button" class="cless" data-less="${esc(l.id)}" aria-label="One less ${esc(l.name)}">&minus;</button>` : ''}</div>`).join('') || '<div class="cline"><span class="tnone">Nothing yet</span></div>'}
+ <div class="ctot"><span>TOTAL</span><span>${usd(o.total)}</span></div>
+ ${o.cash != null ? `<div class="cmath"><div><span>Canteen Cash</span><b>${usd(o.cash)}</b></div><div><span>&minus; This order</span><b>${usd(o.total)}</b></div><div class="${o.cash - o.total < 0 ? 'neg' : ''}"><span>= Left after</span><b>${usd(o.cash - o.total)}</b></div></div>` : ''}
+ ${o.foot ? `<div class="crfoot">${o.foot}</div>` : ''}</div>`;
+/* a pick-up ticket with its number; and an order slip for the rail */
+const cnTicket = (id, name, items, status) => `<div class="cticket"><div class="ctk-top">PICK-UP TICKET</div><div class="ctk-num">#${esc(onum(id))}</div><div class="ctk-name">${esc(name)}</div><div class="ctk-items">${esc(items)}</div><div class="ctk-st ${status === 'ready' ? 'ready' : ''}">${status === 'ready' ? 'Ready! Go get it.' : 'Show this at canteen time'}</div></div>`;
+const cnSlip = (o, items, btns) => `<div class="cslip"><div class="csl-num">#${esc(onum(o.id))}</div><div class="csl-name">${esc(o.name)}</div><div class="csl-items">${esc(items)}</div>${o.status === 'ready' ? '<div class="csl-st">READY</div>' : ''}${btns ? `<div class="csl-btns">${btns}</div>` : ''}</div>`;
 /* the counter: crew mode (Canteen Crew boys sell and hand out orders) or office mode (staff: the day's sales and the menu) */
 TOOLS.counter = async (mode = 'crew', cashier = '') => {
  const crew = mode === 'crew';
@@ -510,27 +603,30 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
  const cartList = () => Object.keys(K.cart).filter(id => K.cart[id] > 0).map(id => ({id, qty:K.cart[id]}));
  const itemOf = id => (K.boot.menu || []).find(m => m.id === id) || {name:id, price:0};
  const total = () => cartList().reduce((s, c) => s + itemOf(c.id).price * c.qty, 0);
- const tabs = () => `<div class="tchips" style="margin:6px 0 4px">${(crew ? [['sell', 'Sell'], ['orders', 'Orders waiting']] : [['today', 'Today'], ['menu', 'Menu']]).map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${K.tab === k}">${n}</button>`).join('')}</div>`;
+ const tabs = () => `<div class="tchips" style="margin:6px 0 4px">${(crew ? [['sell', 'Register'], ['orders', 'Order slips']] : [['today', 'Today'], ['menu', 'Menu']]).map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${K.tab === k}">${n}</button>`).join('')}</div>`;
  function sellView() {
-  if (K.done) return `<div class="cdone"><div class="ccheck" aria-hidden="true">&#10003;</div><div class="cbig">Sold to ${esc(K.done.name)}</div><p>${esc(K.done.items || '')} &middot; <b>${usd(K.done.total)}</b></p><p><span class="coin"><i>$</i>${usd(K.done.after)} left</span></p></div>
-   <div class="tgo" style="justify-content:center"><button type="button" class="gold" data-next>Next boy</button></div>`;
+  if (K.done) return `<div class="cpos"><div class="cpos-disp"><span>Paid</span><span class="cdim">${esc(K.done.name)}</span><b>${usd(K.done.total)}</b></div></div>
+   ${cnReceipt({title:'Sale to ' + K.done.name, lines:K.done.lines, total:K.done.total, cash:K.done.total + K.done.after, print:true, foot:'<span class="cstamp">PAID</span><br>Thank you!'})}
+   <div class="tgo" style="justify-content:center"><button type="button" class="gold" data-next>Next customer</button></div>`;
   if (!K.boy) { const q = K.q.toLowerCase(), list = (K.boot.boys || []).filter(b => b.name.toLowerCase().includes(q)).slice(0, 30);
-   return `<h3>Who is buying?</h3><input type="search" id="cq" placeholder="Type his name" aria-label="Type his name" value="${esc(K.q)}">
-    <div class="tpick tchips">${list.map(b => `<button type="button" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('') || '<span class="tnone">No boy by that name.</span>'}</div>`; }
-  if (!K.ticket) return `<h3>${esc(K.boy.name)}: type your code</h3><p class="tlead">He types his own 4-digit code. Nobody else sees it.</p>
-   <input class="tin" id="ccode" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="His code" style="max-width:220px;font-size:26px;letter-spacing:.4em">
-   <div class="tgo"><button type="button" class="gold" data-check>OK</button><button type="button" class="quiet" data-cancel>Back</button><span class="tmsg" aria-live="polite"></span></div>`;
-  const tot = total(), left = K.boy.balance - tot;
-  return `<div class="trow"><span class="tmed" style="margin:0">${esc(initials(K.boy.name))}</span><b>${esc(K.boy.name)}</b><span class="coin"><i>$</i>${usd(K.boy.balance)}</span><button type="button" class="quiet" data-cancel>Another boy</button></div>
-   <div class="cmenu">${(K.boot.menu || []).map(m => `<button type="button" class="citem" data-add="${esc(m.id)}" ${m.stock === 0 ? 'disabled' : ''}><span class="cplate">${foodPic(m) ? `<img src="${esc(foodPic(m))}" alt="">` : `<span class="cem">${esc(m.emoji || '&#127869;')}</span>`}</span><b>${esc(m.name)}</b><small class="${m.stock !== '' && m.stock <= 5 ? 'low' : ''}">${usd(m.price)}${m.stock !== '' && m.stock <= 5 ? ' &middot; ' + (m.stock ? m.stock + ' left' : 'sold out') : ''}</small>${K.cart[m.id] ? `<i>${K.cart[m.id]}</i>` : ''}</button>`).join('')}</div>
-   ${cartList().length ? `<h3>His tray</h3><div class="creceipt">${cartList().map(c => `<div class="cline"><span>${esc(itemOf(c.id).name)}${c.qty > 1 ? ' &times; ' + c.qty : ''}</span><b>${usd(itemOf(c.id).price * c.qty)}</b><button type="button" class="quiet" data-less="${esc(c.id)}" aria-label="One less">&minus;</button></div>`).join('')}<div class="ctot"><span>Total</span><span>${usd(tot)}</span></div></div>` : ''}
-   <div class="tgo"><button type="button" class="gold" data-buy ${cartList().length && left >= 0 ? '' : 'disabled'}>Buy ${usd(tot)}</button><span class="tmsg" aria-live="polite">${left < 0 ? 'Not enough money. Take something off.' : cartList().length ? 'Money left after: ' + usd(left) : 'Tap what he buys.'}</span></div>`;
+   return `<div class="cpos"><div class="cpos-disp"><span>Next customer, please</span></div><div class="cpos-in"><h3 style="margin-top:0">Who is buying?</h3><input type="search" id="cq" placeholder="Type his name" aria-label="Type his name" value="${esc(K.q)}">
+    <div class="tpick tchips">${list.map(b => `<button type="button" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('') || '<span class="tnone">No boy by that name.</span>'}</div></div></div>`; }
+  if (!K.ticket) return `<div class="cpos"><div class="cpos-disp"><span>${esc(K.boy.name)}</span><span class="cdim">enter your code</span></div><div class="cpos-in" style="text-align:center">
+   <p class="tlead" style="margin:0 0 10px">${esc(K.boy.name)} types his own code on the pad. Look away!</p>
+   <input class="cpinbox" id="ccode" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="His code">
+   <div class="cpad">${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-pin="${n}">${n}</button>`).join('')}<button type="button" class="cclr" data-pin="clr">Clear</button><button type="button" data-pin="0">0</button><button type="button" class="cok" data-check aria-label="OK">OK</button></div>
+   <div class="tgo" style="justify-content:center;margin-top:8px"><button type="button" class="quiet" data-cancel>Back</button><span class="tmsg" aria-live="polite"></span></div></div></div>`;
+  const tot = total(), left = K.boy.balance - tot, lines = cartList().map(c => ({id:c.id, qty:c.qty, name:itemOf(c.id).name, price:itemOf(c.id).price}));
+  return `<div class="cpos"><div class="cpos-disp"><span>${esc(K.boy.name)}</span><span class="cdim">has ${usd(K.boy.balance)}</span><b>Total ${usd(tot)}</b></div>
+   <div class="cpos-body"><div class="cpos-keys">${(K.boot.menu || []).map(m => `<button type="button" class="ckey" data-add="${esc(m.id)}" ${m.stock === 0 ? 'disabled' : ''}><img src="${esc(foodPic(m))}" alt="">${esc(m.name)}<small>${usd(m.price)}</small>${K.cart[m.id] ? `<i>${K.cart[m.id]}</i>` : ''}</button>`).join('')}</div>
+   <div class="cpos-tape">${cnReceipt({title:'Sale to ' + K.boy.name, lines, total:tot, cash:K.boy.balance, less:true})}</div></div>
+   <div class="tgo"><button type="button" class="gold" data-buy ${lines.length && left >= 0 ? '' : 'disabled'}>Charge ${usd(tot)}</button><button type="button" class="quiet" data-cancel>Another customer</button><span class="tmsg" aria-live="polite">${left < 0 ? 'Not enough money. Take something off.' : lines.length ? '' : 'Tap what he buys.'}</span></div></div>`;
  }
  function ordersView() {
   if (!K.orders) return '<p class="tnone">Loading...</p>';
-  const row = o => `<div class="trow"><b>${esc(o.name)}</b><small>${esc((o.items || []).map(i => (i.name || itemOf(i.id).name) + (i.qty > 1 ? ' x' + i.qty : '')).join(', '))} &middot; ${usd(o.est)}${o.paid ? ' &middot; paid' : ''}</small>`;
-  return `<h3>Orders waiting</h3>${K.orders.open.map(o => row(o) + `<button type="button" class="quiet" data-give="${esc(o.id)}">Handed over</button>${crew ? '' : `<button type="button" class="quiet" data-nocan="${esc(o.id)}">Can't make it</button>`}</div>`).join('') || '<p class="tnone">No orders waiting.</p>'}
-   ${K.orders.done.length ? `<h3>Done today</h3>${K.orders.done.map(o => row(o) + '</div>').join('')}` : ''}<span class="tmsg" aria-live="polite"></span>`;
+  const items = o => (o.items || []).map(i => (i.name || itemOf(i.id).name) + (i.qty > 1 ? ' x' + i.qty : '')).join(', ') + ' · ' + usd(o.est) + (o.paid ? ' paid' : '');
+  return `<h3>Order slips</h3><div class="crail">${K.orders.open.map(o => cnSlip(o, items(o), `<button type="button" class="quiet" data-give="${esc(o.id)}">Handed over</button>${crew ? '' : `<button type="button" class="quiet" data-nocan="${esc(o.id)}">Can't make it</button>`}`)).join('') || '<p class="tnone" style="margin-top:14px">No orders waiting.</p>'}</div>
+   ${K.orders.done.length ? `<h3>Handed over today</h3><div class="crail">${K.orders.done.map(o => cnSlip(o, items(o), '')).join('')}</div>` : ''}<span class="tmsg" aria-live="polite"></span>`;
  }
  function todayView() {
   const r = K.rep, l = K.last;
@@ -570,6 +666,7 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
     if (d.tab === 'orders') { K.orders = null; render(); K.orders = await kapi('cnKioskOrders', K.tok); }
     if (d.tab === 'today') { K.rep = null; render(); [K.rep, K.last] = await Promise.all([kapi('cnKioskReport', K.tok, ''), kapi('cnKioskLastSale', K.tok)]); }
     if (d.tab === 'menu') { K.menu = null; render(); K.menu = await kapi('cnMenuList', K.tok); } }
+   else if (d.pin) { const c = t.querySelector('#ccode'); if (d.pin === 'clr') c.value = ''; else if (c.value.length < 8) c.value += d.pin; return; }
    else if (d.boy) { K.boy = (K.boot.boys || []).find(x => x.id === d.boy); K.ticket = ''; K.cart = {}; }
    else if ('check' in d) { const r = await kapi('cnKioskCheckBoy', K.tok, K.boy.id, t.querySelector('#ccode').value); if (!r || !r.ok) { msg(r && r.wait ? 'Too many tries. Wait 10 minutes.' : 'That code is not right. Try again.'); t.querySelector('#ccode').value = ''; return; } K.ticket = r.ticket; K.boy.balance = r.balance; }
    else if ('cancel' in d) { K.boy = null; K.ticket = ''; K.cart = {}; K.q = ''; }
@@ -577,7 +674,7 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
    else if (d.less) K.cart[d.less] = Math.max(0, (K.cart[d.less] || 0) - 1);
    else if ('buy' in d) { b.disabled = true; msg('Selling...'); const r = await kapi('cnKioskBuy', K.tok, K.ticket, cartList(), cashier, 'v2' + Date.now() + Math.random().toString(36).slice(2, 8));
     if (!r.ok) { render(); msg(r.short ? 'Not enough money: he has ' + usd(r.before) + '.' : 'That did not work. Try again.'); return; }
-    K.done = {name:K.boy.name, total:r.total, after:r.after, items:r.items}; K.boot = await kapi('cnKioskBoot', K.tok); }
+    K.done = {name:K.boy.name, total:r.total, after:r.after, items:r.items, lines:cartList().map(c => ({id:c.id, qty:c.qty, name:itemOf(c.id).name, price:itemOf(c.id).price}))}; K.boot = await kapi('cnKioskBoot', K.tok); }
    else if ('next' in d) { K.done = null; K.boy = null; K.ticket = ''; K.cart = {}; K.q = ''; }
    else if (d.give) { const r = await kapi('cnKioskOrderSet', K.tok, d.give, 'done', '', cashier); K.orders = r.orders || await kapi('cnKioskOrders', K.tok); }
    else if (d.nocan) { const why = prompt("Why can't the canteen make it? (He gets his money back.)", 'Sold out'); if (why === null) return; const r = await kapi('cnKioskOrderSet', K.tok, d.nocan, 'cancelled', why, ''); K.orders = r.orders || await kapi('cnKioskOrders', K.tok); }
@@ -597,7 +694,8 @@ const DEMO_CN = (() => {   /* the preview's made-up canteen; nothing is saved */
  const boys = ['Dovid S.', 'Moshe L.', 'Yosef R.', 'Ari B.', 'Shmuel K.', 'Eli T.', 'Chaim G.', 'Yehuda M.'].map((n, i) => ({id:'P' + i, name:n}));
  const bal = {P0:12.5, P1:4.25, P2:8, P3:1.5, P4:20, P5:6.75, P6:3, P7:9.5};
  const menu = [{id:'M001', name:'Pizza slice', price:2.5, emoji:'\u{1F355}', stock:14, on:true}, {id:'M002', name:'Pretzel', price:1.25, emoji:'\u{1F968}', stock:'', on:true}, {id:'M003', name:'Apple', price:.75, emoji:'\u{1F34E}', stock:20, on:true},
-  {id:'M004', name:'Water', price:1, emoji:'\u{1F4A7}', stock:'', on:true}, {id:'M005', name:'Ice pop', price:1.5, emoji:'\u{1F367}', stock:3, on:true}, {id:'M006', name:'Granola bar', price:1, emoji:'\u{1F36A}', stock:0, on:true}];
+  {id:'M004', name:'Water', price:1, emoji:'\u{1F4A7}', stock:'', on:true}, {id:'M005', name:'Ice pop', price:1.5, emoji:'\u{1F367}', stock:3, on:true}, {id:'M006', name:'Granola bar', price:1, emoji:'\u{1F36A}', stock:0, on:true}, {id:'M007', name:'Bagel with cream cheese', price:2, emoji:'', stock:8, on:true},
+  {id:'M008', name:'Chocolate chip cookie', price:.75, emoji:'', stock:'', on:true}, {id:'M009', name:'Orange juice', price:1.25, emoji:'', stock:'', on:true}, {id:'M010', name:'Chocolate milk', price:1, emoji:'', stock:12, on:true}];
  let orders = [{id:'o1', sid:'P5', name:'Eli T.', items:[{id:'M001', qty:1}, {id:'M004', qty:1}], est:3.5, paid:true}], done = [], last = null, sales = [];
  return {
   cnKioskSignIn: code => (String(code).length >= 4 ? {ok:true, token:'demo-cn', name:'Preview canteen'} : {ok:false}),
@@ -632,26 +730,27 @@ TOOLS.canteenKid = async () => {
  const tot = () => cart().reduce((n, c) => n + item(c.id).price * c.qty, 0);
  const hours = () => `<div class="trow"><span class="tlive" style="${C.info.openNow ? '' : 'background:#B9A98A;animation:none'}"></span><b>${C.info.openNow ? 'The canteen is open now' : 'The canteen is closed now'}</b><small>${esc(C.info.hours || '')}</small><span class="coin"><i>$</i>${usd(C.menu.cash)}</span></div>`;
  function orderView() {
-  if (C.done) return `<div class="cdone"><div class="ccheck" aria-hidden="true">&#10003;</div><div class="cbig">Your order is in!</div><p>Get it at canteen time.</p><p><span class="coin"><i>$</i>${usd(C.menu.cash)} left</span></p></div>`;
-  const open = (C.menu.open || [])[0];
-  if (open) return hours() + `<h3>Your order</h3><div class="creceipt">${(open.items || []).map(i => `<div class="cline"><span>${esc(i.name || item(i.id).name)}${i.qty > 1 ? ' &times; ' + i.qty : ''}</span><b>${usd((i.price || item(i.id).price) * i.qty)}</b></div>`).join('')}<div class="ctot"><span>${open.status === 'ready' ? 'Ready! Go get it.' : 'Waiting for canteen time'}</span><span>${usd(open.est)}</span></div></div>
-   <div class="tgo"><button type="button" class="quiet" data-cancelord="${esc(open.id)}">Cancel my order</button><span class="tmsg" aria-live="polite"></span></div>`;
-  const t2 = tot(), left = (C.menu.cash || 0) - t2;
-  return hours() + `<div class="cmenu">${(C.menu.menu || []).map(m => `<button type="button" class="citem" data-add="${esc(m.id)}" ${m.out ? 'disabled' : ''}><span class="cplate">${foodPic(m) ? `<img src="${esc(foodPic(m))}" alt="">` : `<span class="cem">${esc(m.emoji || '&#127869;')}</span>`}</span><b>${esc(m.name)}</b><small class="${m.left !== null && m.left <= 5 ? 'low' : ''}">${usd(m.price)}${m.out ? ' &middot; sold out' : m.left !== null && m.left <= 5 ? ' &middot; ' + m.left + ' left' : ''}</small>${C.cart[m.id] ? `<i>${C.cart[m.id]}</i>` : ''}</button>`).join('')}</div>
-   ${cart().length ? `<h3>My tray</h3><div class="creceipt">${cart().map(c => `<div class="cline"><span>${esc(item(c.id).name)}${c.qty > 1 ? ' &times; ' + c.qty : ''}</span><b>${usd(item(c.id).price * c.qty)}</b><button type="button" class="quiet" data-less="${esc(c.id)}" aria-label="One less">&minus;</button></div>`).join('')}<div class="ctot"><span>Total</span><span>${usd(t2)}</span></div></div>` : ''}
-   <div class="tgo"><button type="button" class="gold" data-order ${cart().length && left >= 0 ? '' : 'disabled'}>Order ${usd(t2)}</button><span class="tmsg" aria-live="polite">${left < 0 ? 'Not enough money. Take something off.' : cart().length ? 'Money left after: ' + usd(left) : 'Tap the food you want.'}</span></div>`;
+  const open = (C.menu.open || [])[0], me = boy && boy.name || 'My order';
+  const sign = cnSign(C.info.openNow, C.info.hours, C.menu.cash);
+  if (C.done || open) { const o = open || C.done, its = (o.items || []).map(i => ({id:i.id, qty:i.qty, name:i.name || item(i.id).name, price:i.price || item(i.id).price}));
+   return sign + (C.justIn ? '<div class="cdone" style="padding:6px 0 0"><div class="ccheck" aria-hidden="true">&#10003;</div><div class="cbig">Your order is in!</div></div>' : '')
+    + cnTicket(o.id, me, its.map(i => i.name + (i.qty > 1 ? ' x' + i.qty : '')).join(', '), o.status)
+    + cnReceipt({title:'Order #' + onum(o.id), lines:its, total:o.est, foot:'Paid with Canteen Cash. ' + usd(C.menu.cash) + ' left.'})
+    + (open ? `<div class="tgo" style="justify-content:center"><button type="button" class="quiet" data-cancelord="${esc(open.id)}">Cancel my order</button><span class="tmsg" aria-live="polite"></span></div>` : ''); }
+  const t2 = tot(), left = (C.menu.cash || 0) - t2, lines = cart().map(c => ({id:c.id, qty:c.qty, name:item(c.id).name, price:item(c.id).price}));
+  return sign + cnCase(C.menu.menu || [], C.cart, m => m.out, m => m.left)
+   + (lines.length ? cnReceipt({title:'My order', lines, total:t2, cash:C.menu.cash || 0, less:true}) : '<p class="tlead" style="text-align:center;margin-top:16px">Tap the food you want. Check the price tag first!</p>')
+   + `<div class="tgo" style="justify-content:center"><button type="button" class="gold" data-order ${lines.length && left >= 0 ? '' : 'disabled'}>Order ${usd(t2)}</button><span class="tmsg" aria-live="polite">${left < 0 ? 'Not enough money. Take something off.' : ''}</span></div>`;
  }
  function crewView() {
   const r = C.crew; if (!r) return '<p class="tnone">Loading...</p>';
-  if (!r.open) return `<div class="trow"><span class="tlive" style="background:#B9A98A;animation:none"></span><b>The canteen is closed now</b><small>The crew works at canteen time: ${esc(r.text || '')}</small></div>
-   <div class="tgo"><button type="button" class="quiet" data-counter>Open the counter</button></div>`;
-  const row = o => `<div class="trow${o.status === 'ready' ? '' : ' alert'}"><span class="tmed" style="margin:0">${esc(initials(o.name))}</span><b>${esc(o.name)}</b><small>${esc(o.items)}</small>`;
-  return `<h3>Orders to make</h3>${(r.orders || []).map(o => row(o) + `<span class="tag2${o.status === 'ready' ? ' calm' : ''}">${o.status === 'ready' ? 'Ready' : 'Making'}</span>${o.status === 'ready' ? '' : `<button type="button" class="quiet" data-ready="${esc(o.id)}">Ready</button>`}${o.id && r.me && o.sid === r.me ? '' : `<button type="button" class="quiet" data-handed="${esc(o.id)}">Handed over</button>`}</div>`).join('') || '<p class="tnone">No orders right now.</p>'}
-   ${(r.done || []).length ? `<h3>Handed over today</h3>${r.done.map(o => row(o) + '</div>').join('')}` : ''}
-   <div class="tgo"><button type="button" class="quiet" data-counter>Open the counter</button><span class="tmsg" aria-live="polite"></span></div>`;
+  if (!r.open) return cnSign(false, r.text) + `<p class="tlead" style="text-align:center">The crew works at canteen time.</p><div class="tgo" style="justify-content:center"><button type="button" class="quiet" data-counter>Open the register</button></div>`;
+  return cnSign(true, r.text) + `<h3>Order slips</h3><div class="crail">${(r.orders || []).map(o => cnSlip(o, o.items, `${o.status === 'ready' ? '' : `<button type="button" class="quiet" data-ready="${esc(o.id)}">It's ready</button>`}${r.me && o.sid === r.me ? '' : `<button type="button" class="quiet" data-handed="${esc(o.id)}">Handed over</button>`}`)).join('') || '<p class="tnone" style="margin-top:14px">No orders right now.</p>'}</div>
+   ${(r.done || []).length ? `<h3>Handed over today</h3><div class="crail">${r.done.map(o => cnSlip(o, o.items, '')).join('')}</div>` : ''}
+   <div class="tgo"><button type="button" class="quiet" data-counter>Open the register</button><span class="tmsg" aria-live="polite"></span></div>`;
  }
  function render() {
-  const tabs = isCrew ? `<div class="tchips" style="margin:6px 0 4px"><button type="button" data-tab="order" aria-pressed="${C.tab === 'order'}">Order food</button><button type="button" data-tab="crew" aria-pressed="${C.tab === 'crew'}">Canteen Crew</button></div>` : '';
+  const tabs = isCrew ? `<div class="tchips" style="margin:6px 0 4px"><button type="button" data-tab="order" aria-pressed="${C.tab === 'order'}">Buy food</button><button type="button" data-tab="crew" aria-pressed="${C.tab === 'crew'}">Canteen Crew</button></div>` : '';
   const learn = !isCrew && C.info.crew && C.info.crew.assigned ? `<p class="tlead" style="margin-top:14px">You are on the Canteen Crew list. Finish the Canteen Crew lessons (${(C.info.crew.done || []).length} of ${(C.info.crew.all || []).length} done) to start working.</p>` : '';
   body.innerHTML = tabs + (C.tab === 'crew' ? crewView() : orderView()) + learn;
  }
@@ -663,9 +762,9 @@ TOOLS.canteenKid = async () => {
    else if (d.less) C.cart[d.less] = Math.max(0, C.cart[d.less] - 1);
    else if ('order' in d) { b.disabled = true; msg('Ordering...'); const r = await kidApi('cnOrderPlace', cart(), Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
     if (!r.ok) { render(); msg(r.short ? 'Not enough money: you have ' + usd(r.cash) + '.' : 'That did not work. Try again.'); return; }
-    C.cart = {}; C.menu = await kidApi('cnOrderMenu'); C.done = true; if (boy) { boy.money = C.menu.cash; const m = $('#money span'); if (m) m.textContent = usd(C.menu.cash); }
-    setTimeout(() => { C.done = null; if (t.isConnected) render(); }, 3500); }
-   else if (d.cancelord) { if (!confirm('Cancel your order? You get your money back.')) return; await kidApi('cnOrderCancel', d.cancelord); C.menu = await kidApi('cnOrderMenu'); }
+    const placed = cart().map(c => ({id:c.id, qty:c.qty, name:item(c.id).name, price:item(c.id).price})); C.cart = {}; C.justIn = true; C.menu = await kidApi('cnOrderMenu'); C.done = (C.menu.open || [])[0] ? null : {id:r.id || Date.now(), items:placed, est:placed.reduce((n, i) => n + i.price * i.qty, 0)}; if (boy) { boy.money = C.menu.cash; const m = $('#money span'); if (m) m.textContent = usd(C.menu.cash); }
+    }
+   else if (d.cancelord) { C.justIn = false; C.done = null; if (!confirm('Cancel your order? You get your money back.')) return; await kidApi('cnOrderCancel', d.cancelord); C.menu = await kidApi('cnOrderMenu'); }
    else if (d.ready) C.crew = await kidApi('cnCrewOrderSet', d.ready, 'ready');
    else if (d.handed) C.crew = await kidApi('cnCrewOrderSet', d.handed, 'done');
    else if ('counter' in d) { TOOLS.counter('crew', boy && boy.sid || ''); return; }

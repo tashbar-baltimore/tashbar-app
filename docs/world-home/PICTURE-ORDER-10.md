@@ -1,6 +1,6 @@
 # The Royal Road: picture order 10, the canteen menu foods (2026-12-14)
 
-Sent by email to the HoS image account (address not written here) on 2026-12-14, with the canteen food court (ycw-c-canteen-2) as the style reference. Status: **SENT**, waiting.
+Sent by email to the HoS image account (address not written here) on 2026-12-14, with the canteen food court (ycw-c-canteen-2) as the style reference. Status: **ARRIVED** 2026-12-14 (all 16, checked against this order and the picture rules; in `art/`).
 Asked for (HoS 2026-12-14): "things should be realistic, like in the store, but remember, we want things to look crazy awesome ... Nothing's looking plain in 2.0."
 Why: the 2.0 Canteen counter shows each menu item on a gold plate. Today only a few items have a picture (library photos with mismatched backgrounds); the rest show an emoji. One matching set, painted by the same hand, makes the counter look like a real, rich food stall.
 
