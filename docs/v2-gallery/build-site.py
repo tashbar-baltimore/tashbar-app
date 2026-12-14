@@ -60,6 +60,7 @@ h2{font-size:24px;margin:28px 0 10px;border-bottom:3px solid var(--gold);display
 .rv{background:#fff;border:3px solid #e9a23b;border-radius:16px;padding:6px 22px 14px;margin:18px 0}.rv.ok{border-color:var(--green)}.rv h2{border:0;margin:12px 0 4px}.rv h3{margin:12px 0 2px;font-size:18px}.rv ul{margin:4px 0;padding-left:22px}.rvx{margin:10px 0 0}.rvm{color:var(--soft);margin:0 0 8px}
 .scs{display:flex;flex-wrap:wrap;gap:6px}.sc{font-size:14px;border-radius:10px;padding:3px 10px;background:#f1ece2}.sc b{font-size:16px;margin-right:6px}.sc.s1,.sc.s2{background:#fbe0dc;color:#8a1f12}.sc.s3{background:#fdf0dc}.sc.s4,.sc.s5{background:#e8f3ec}
 .now{border-collapse:collapse;width:100%;font-size:15px;background:#fff}.now td,.now th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.now th{background:#f1ece2}.now code{font-size:13px}
+.caps{columns:2 320px;font-size:15px;color:var(--soft);margin:10px 0 0;padding-left:28px}.caps li{break-inside:avoid;margin:0 0 4px}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.toc a{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none}
 """
 def page(title, body):
@@ -108,6 +109,7 @@ for k, p in enumerate(done):
         lab = e(s.get('kick') or '')
         b.append(f'<section class="screen" id="s{s["i"]}"><h3>Screen {s["i"]} of {len(c["shots"])}: {e(s.get("title") or "")} <span>{lab}</span></h3><img src="shots/{s["a"]}" alt="Screen {s["i"]}" loading="lazy">')
         if s.get('note'): b.append(f'<p>{e(s["note"])}</p>')
+        if s.get('caps'): b.append('<ol class="caps">' + ''.join(f'<li>{e(c)}</li>' for c in s['caps']) + '</ol>')
         if s.get('b'):
             ans = f': “{e(s["ans"])}”' if s.get('ans') else ''
             b.append(f'<div class="after"><p>After the right answer{ans}</p><img src="shots/{s["b"]}" alt="Screen {s["i"]}, answered" loading="lazy"></div>')
