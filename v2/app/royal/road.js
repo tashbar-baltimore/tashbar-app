@@ -7,6 +7,7 @@
    /pics/world-r-cypress.webp /pics/world-r-topiary-cone.webp
    /pics/world-r-flowerbed-1.webp /pics/world-r-flowerbed-2.webp /pics/world-r-flowerbed-3.webp /pics/world-r-hedge-1.webp /pics/world-r-hedge-2.webp /pics/world-r-hedge-3.webp /pics/world-r-balustrade-1.webp /pics/world-r-balustrade-2.webp
    /pics/world-r-ari-walk-1.webp /pics/world-r-ari-walk-2.webp /pics/world-r-ari-stand.webp /pics/world-r-ari-door.webp /pics/dash-run-ari-1.webp /pics/dash-run-ari-2.webp
+   /pics/world-r2-hq-1.webp /pics/world-r2-hq-2.webp /pics/world-r2-clubhouse-1.webp /pics/world-r2-clubhouse-2.webp
 /* THE ROYAL ROAD (HoS 2026-12-10: "take the Midbar Dash type 3D feel ... as if someone's running through the different parts of the program. Run through
    this door to do this, run through that door to do that"). A painted boy (Ari, the Midbar Zoomers sheets) runs up a marble avenue to the Academy's
    great gate: five painted doors, today's lesson in the middle (gold), the four halls on the sides. He picks a door, the boy sprints, the doors swing
@@ -267,6 +268,13 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  sunWash.renderOrder=14; sunWash.position.z=-10; cam.add(sunWash);
  let sunK=1; function layoutSun(t){ const hh=2*10*Math.tan(cam.fov*Math.PI/360), hw=hh*cam.aspect; sunWash.scale.set(hw*1.02,hh*1.02,1); sunK+=((B.mode==='run'||B.mode==='gone'?0:1)-sunK)*.08; sunWash.material.opacity=(1-coverA)*sunK*(.62+Math.sin(t*.7)*.06); sunWash.visible=coverA<.999; }
  let coverA=1, zoomK=0; const FAR=26;
+ /* the two wings at the sides of the plaza (HoS 2026-12-14: "headquarters to the right, and clubhouse to the left"): staff and parents walk up
+    the avenue like the boys, then turn to their wing; its painted door zooms them in (px of the 2048-wide pictures: door centre x, top, bottom; picture height) */
+ const WING={staff:{pic:'world-r2-hq',side:1,H:1554,door:[1028,1170,1456]},parent:{pic:'world-r2-clubhouse',side:-1,H:1495,door:[1025,1170,1394]}}, WX=36, WZ=GZ+6, BW=26;
+ Object.values(WING).forEach(w=>{ const BH=BW*w.H/2048, g=new THREE.Group(); g.position.set(w.side*WX,0,WZ); g.rotation.y=-w.side*Math.PI/2; scene.add(g);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(BW,BH),new THREE.MeshBasicMaterial({map:picTex(slices(w.pic,2),{max:4096}),transparent:true,alphaTest:.35,toneMapped:false})); m.position.y=BH/2; g.add(m);
+  const u=(w.door[0]/2048-.5)*BW, v=(1-(w.door[1]+w.door[2])/2/w.H)*BH; w.dh=(w.door[2]-w.door[1])/w.H*BH;
+  w.P=new THREE.Vector3(u,v,0).applyEuler(g.rotation).add(g.position); w.N=new THREE.Vector3(-w.side,0,0); w.BH=BH; });
  function layoutCover(t){ const hh=2*40*Math.tan(cam.fov*Math.PI/360), hw=hh*cam.aspect, W=Math.max(hw,hh*CVW/CVH)*1.02, s=1+zoomK*zoomK*(cam.aspect<1?5:9);
   coverP.scale.set(W*s,W*s,1); coverP.position.set(-DL.x*W*s*zoomK+Math.sin(t*38)*.25*rattle,-DL.y*W*s*zoomK,0); coverM.opacity=coverA; entry.visible=coverA>.002; }
  const sparks=[];
@@ -379,7 +387,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  let laneX=0, idleAt=performance.now();
  /* signing in: he walks up the avenue to the entry doors and waits by the keypad; the right code opens them and he walks on to the plaza */
  let snap=true;
-  function wait(){ coverA=1; zoomK=0; doorOpen=0; B.mode='gate'; B.ph='stand'; B.t=0; B.z=REST+FAR; B.x=0; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); flash=0; snap=true; dropSparks(); lit=0; badT=0; badPend=false; afterBad=null; codeDone=false; coinsGone=false; unlockFx=0; coinG.visible=false; codeLights(0,''); dirty(); }
+  function wait(){ coverA=1; zoomK=0; doorOpen=0; B.role=null; B.mode='gate'; B.ph='stand'; B.t=0; B.z=REST+FAR; B.x=0; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); flash=0; snap=true; dropSparks(); lit=0; badT=0; badPend=false; afterBad=null; codeDone=false; coinsGone=false; unlockFx=0; coinG.visible=false; codeLights(0,''); dirty(); }
  function enter(){ if(B.mode!=='gate'||reduce){ dropSparks(); codeLights(4,'done'); codeDone=true; coverA=0; snap=true; arrive(); return; } B.mode='enter'; B.ph='unlock'; B.ut=0; B.pt=0; B.t=0; B.speed=0; dirty(); }
  function arrive(){ B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
  function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
@@ -416,7 +424,9 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    if(B.ph==='unlock'){ if(!flies.length){ if(!B.ut){ codeLights(4,'done'); codeDone=true; snd('done'); } B.ut+=dt; unlockFx=Math.sin(Math.min(1,B.ut/1)*Math.PI); if(B.ut>=.8){ B.ph='zoom'; B.pt=0; } } }
    else { B.pt+=dt; doorOpen=Math.min(1,Math.max(0,(B.pt-.05)/1.5)); const k=Math.min(1,B.pt/3.8); zoomK=k*k*(3-2*k); if(B.pt>.4) unlockFx=Math.max(0,unlockFx-dt*1.6); { const f=Math.max(0,Math.min(1,(k-.45)/.5)); coverA=1-f*f*(3-2*f); } if(k>=1){ coverA=0; zoomK=0; doorOpen=0; arrive(); B.z=REST+FAR; } } }
   else if(B.mode==='arrive'){ flash=Math.max(0,flash-dt*1.4); const spd=reduce?99:Math.min(5.2,.9+(B.z-REST)*.55); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
-   if(B.t>5) B.z=REST; if(B.z>REST) pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); else pose(STAND,ARI_H,0); if(B.z<=REST){ B.mode='ready'; B.t=0; } }
+   if(B.t>12) B.z=REST; if(B.z>REST) pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); else pose(STAND,ARI_H,0); if(B.z<=REST){ B.mode=B.role?'wing':'ready'; B.t=0; } }
+  else if(B.mode==='wing'){ pose(STAND,ARI_H,0); }
+  else if(B.mode==='wingin'){ if(B.t>2.3&&B.cb){ const cb=B.cb; B.cb=null; cb(); } }
   else if(B.mode==='ready'){ flash=Math.max(0,flash-dt*1.4); const o=hot&&doors[hot], look=o&&o.x<-1?2:o&&o.x>1?3:(t%4.2>3.6?1:0); pose(STAND,ARI_H,reduce?0:look); }
   else if(B.mode==='run'){ const o=B.target, stopZ=GZ+1.3;
    if(B.ph==='walk'){ B.speed=Math.min(4,B.speed+dt*5); const dz=Math.min(B.speed*dt,B.z-stopZ); B.z-=dz; B.dist+=dz;
@@ -441,6 +451,9 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(B.mode==='arrive'){ const far=B.z-REST; cz=B.z+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* first far back, the whole palace towering over the avenue, then up to the doors */
   if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,Math.max(0,(REST-B.z)/(REST-(GZ-2.8))))), tn=Math.tan(cam.fov*Math.PI/360), rz=GZ-4.95, d=Math.max(.6,Math.min(o.rw/(2*tn*cam.aspect),o.rh/(2*tn))*.97);
    cz=REST+restDist+(rz+d-(REST+restDist))*k; cy=restH+(o.rcy-restH)*k; cx=o.x*k; lz=GZ+(rz-GZ)*k; ly=lookY+(o.rcy-lookY)*k; lx=o.x*k; }   /* into the room's own picture: no flash */
+  if(B.mode==='wing'||B.mode==='wingin'){ const w=WING[B.role], tn=Math.tan(cam.fov*Math.PI/360), k=ease(Math.min(1,B.t/2.6)), dist=Math.min(40,Math.max(BW*.55/(tn*cam.aspect),w.BH*.6/tn)), din=w.dh*.55/tn;
+   const d=B.mode==='wingin'?dist+(din-dist)*ease(Math.min(1,B.t/2.2)):dist, px=w.P.x+w.N.x*d, py=w.P.y+(B.mode==='wingin'?0:w.BH*.12), pz=w.P.z;
+   if(B.mode==='wing'){ cx=cx+(px-cx)*k; cy=cy+(py-cy)*k; cz=cz+(pz-cz)*k; lx=lx+(w.P.x-lx)*k; ly=ly+(w.P.y+w.BH*(cam.aspect<1?.34:.12)-ly)*k; lz=lz+(w.P.z-lz)*k; } else { cx=px; cy=py; cz=pz; lx=w.P.x; ly=w.P.y; lz=w.P.z; } }
   camPos.set(cx,cy,cz); camLook.set(lx,ly,lz);
   /* on a tall screen the keypad sits at the bottom: lift the picture so the doors stand above it */
   { const vt=0; vo=snap?vt:vo+(vt-vo)*Math.min(1,dt*1.5); if(vo>.002){ cam.setViewOffset(lastW,lastH,0,vo*lastH,lastW,lastH); } else if(cam.view&&cam.view.enabled){ cam.clearViewOffset(); } }
@@ -458,12 +471,13 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the names on their doors */
   const r=canvas.getBoundingClientRect(), hide=B.mode==='run'||B.mode==='gone'||B.mode==='gate'||B.mode==='enter';
   { const el=hooks.label('@entry'); if(el&&el.classList.contains('sw-door')){ el.classList.remove('sw-door'); el.style.transform=''; el.style.opacity=''; el.style.visibility=''; } }
+  { const el=hooks.label('@wing'); if(el){ const w=WING[B.role]; if(w&&B.mode==='wing'&&B.t>2){ tmp.set(w.P.x,w.P.y+w.dh*.5,w.P.z).project(cam); el.style.transform=`translate(${(r.left+(tmp.x+1)/2*r.width).toFixed(1)}px,${(r.top+(1-tmp.y)/2*r.height).toFixed(1)}px) translate(-50%,-140%)`; el.style.visibility=''; el.style.opacity=String(Math.min(1,(B.t-2)/.6)); } else { el.style.visibility='hidden'; } } }
   Object.values(doors).forEach(o=>{ const el=hooks.label(o.id); if(!el) return; if(!o.g.visible||tall){ el.style.transform=''; el.style.visibility=tall?'':'hidden'; return; }
    tmp.set(o.x,o.id==='@today'?archTop(o.id)+1.15:o.s.lh*.8,o.id==='@today'?GZ+.3:GZ-.5); tmp.project(cam);
    const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height;
    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${o.id==='@today'?'-100%':'-50%'})`; el.style.visibility=hide?'hidden':''; el.style.opacity=B.mode==='arrive'?String(Math.min(1,Math.max(0,(B.t-1)/.8))):String(Math.max(0,1-o.open*3)); el.classList.toggle('sw-on',o.id===hot); }); }
  if(opts.start==='wait') wait(); else arrive();
- return { layout, focus, step, cam, arrive, wait, enter, runTo, plate:setPlate, code:codeIn, press, get mode(){ return B.mode; },
+ return { layout, focus, step, cam, arrive, wait, enter, runTo, wing:r=>{ B.role=WING[r]?r:null; }, enterWing:cb=>{ if(!B.role){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='wingin'; B.t=0; B.cb=cb; dirty(); }, plate:setPlate, code:codeIn, press, get mode(){ return B.mode; },
   start(){ if(running) return; running=true; dirtyN=3; last=0; if(!raf) raf=requestAnimationFrame(frame); },
   stop(){ running=false; if(raf){ cancelAnimationFrame(raf); raf=0; } },
   dirty, dive(id,ms,cb){ runTo(id,cb); } }; }

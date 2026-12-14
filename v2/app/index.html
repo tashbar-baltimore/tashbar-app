@@ -105,6 +105,9 @@ body:not(.flat) .brand{display:none}
 /* ---- a hall (and today's lesson) ---- */
 .page{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#FBF6EC}
 .page .home{position:absolute;z-index:2;left:18px;top:16px}
+.adult #home .tag[data-door="@today"]{display:none!important}
+body:not(.flat) #home .halls .tag.wingtag{position:fixed;left:0;top:0;opacity:1!important;z-index:5} #home .wingtag .gold{white-space:nowrap}
+body.flat #home .wingtag{position:static}
 .page.room3d{overflow:hidden;background:#EADBC0 center/cover no-repeat;animation:roomin .45s ease-out}
 @keyframes roomin{from{opacity:0}to{opacity:1}}
 .room3d.noring .rcv,.room3d.noring .rarrow,.room3d.noring .rname{display:none}
@@ -138,6 +141,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
  #home .tag{position:relative;transform:none!important}
  #home .halls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #home .hall{width:100%}
+ body:not(.flat) #home .halls .tag.wingtag{position:static!important;grid-column:1/-1} #home .wingtag .gold{width:100%}
  .sign-today{max-width:none}
 }
 @media (max-width:700px){
@@ -219,10 +223,11 @@ function call(fn, ...args) {
   .then(r => r.json()).then(j => { if (!j || !j.ok) throw new Error((j && j.error) || 'no answer'); return j.result; });
 }
 async function signIn(c) {
- if (DEMO) return {kind:'kid', name:'Preview Boy', money:12.5, today:{name:'Factor Hunt', sub:'Math · 0 of 3 done'}};
+ if (DEMO) return c === '7777' ? {kind:'staff', name:'Preview Rebbe'} : c === '5555' ? {kind:'parent', name:'Preview Parent'} : {kind:'kid', name:'Preview Boy', money:12.5, today:{name:'Factor Hunt', sub:'Math · 0 of 3 done'}};   /* preview: 7777 staff, 5555 a parent, any other code a boy */
  const r = await call('msSignInCode', c);
  if (!r || !r.ok) return null;
- if (r.role !== 'kid') return {kind:r.role};
+ if (r.role === 'staff' || r.role === 'parent') return {kind:r.role, name:r.name || '', token:r.token};
+ if (r.role !== 'kid') return null;
  let money = null; try { const L = await call('msLoad', r.token); const st = L && L.states && L.states[r.sid]; if (st && typeof st.balance === 'number') money = st.balance; } catch (e) {}
  return {kind:'kid', token:r.token, name:r.name, money, today:null};
 }
@@ -242,11 +247,31 @@ async function key(k) {
  busy = false; code = '';
  if (!r) { if (road && road.code) { road.code(4, 'bad'); setTimeout(dots, 900); } else dots(); say("That code didn't work. Try again."); $('#signin').classList.remove('shake'); void $('#signin').offsetWidth; $('#signin').classList.add('shake'); return; }
   if (r.kind === 'error') { dots(); say('The school server did not answer. Try again in a minute.'); return; }
-  if (r.kind !== 'kid') { dots(); say('Staff and parents: please use the regular app for now.'); return; }
- say(''); enter(r);
+ say(''); if (r.kind === 'staff' || r.kind === 'parent') enterWing(r); else enter(r);
 }
 document.querySelectorAll('.keys [data-k]').forEach(b => b.addEventListener('click', () => key(b.dataset.k)));
 document.addEventListener('keydown', e => { if ($('#signin-ui').hidden) return; if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('back'); });
+
+/* ---------- staff and parents: their own wing (HoS 2026-12-14: "headquarters to the right, and clubhouse to the left") ---------- */
+const WINGS = {
+ staff: {id:'@hq', name:'Headquarters', head:'/pics/world-r-room-hq.webp',
+  rooms:[['My Classes','/pics/ycw-ic-work.webp'],['Students','/pics/ycw-ic-profile.webp'],['Lessons','/pics/ycw-ic-lessons.webp'],['Reports','/pics/ycw-ic-skills.webp'],['Messages','/pics/ycw-ic-talk.webp'],['Calendar','/pics/ycw-ic-week.webp']]},
+ parent: {id:'@club', name:'Parent Clubhouse', head:'/pics/world-r-room-clubhouse.webp',
+  rooms:[['My Sons','/pics/ycw-ic-profile.webp'],['Progress','/pics/ycw-ic-trophy.webp'],['Messages','/pics/ycw-ic-talk.webp'],['Calendar','/pics/ycw-ic-week.webp']]}};
+let adult = null;
+function enterWing(a) {
+ adult = a; boy = null; document.body.classList.add('adult'); $('#signin-ui').hidden = true; $('#home').hidden = false; $('#money').hidden = true;
+ $('#hi').textContent = hello(); $('#who').textContent = String(a.name || '').trim().split(/\s+/)[0] || 'Welcome';
+ const w = WINGS[a.kind]; $('.halls').innerHTML = `<div class="tag wingtag" data-door="@wing"><button type="button" class="gold" data-wing>${esc(w.name)}</button></div>`;
+ if (road) { road.wing(a.kind); if (road.mode === 'gate') road.enter(); else road.arrive(); }
+}
+function goWing() {
+ if (busy || !adult) return; const w = WINGS[adult.kind];
+ const open = () => { busy = false; closePage(); const p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', w.name); openRoom(w, p); };
+ if (!road || matchMedia('(prefers-reduced-motion: reduce)').matches) { open(); return; }
+ busy = true; setTimeout(() => { if (busy) open(); }, 6000); road.enterWing(open);
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-wing]')) goWing(); });
 
 /* ---------- home ---------- */
 function hello() { const h = new Date().getHours(); return h < 12 ? 'Good morning,' : h < 17 ? 'Good afternoon,' : 'Good evening,'; }
@@ -259,7 +284,7 @@ function enter(b) {
  $('.halls').innerHTML = HALLS.map(h => `<div class="tag" data-door="${h.id}"><button type="button" class="hall" style="--c:${h.css}" data-go="${h.id}"><img src="${h.ic}" alt=""><b>${esc(h.name)}</b><small>${esc(h.rooms.map(r => r[0]).join(' · '))}</small></button></div>`).join('');
  if (road) { road.layout(HALLS); road.plate('@today', 'My Learning', 'My Learning');   /* the middle door is all his learning (HoS 2026-12-14), not one lesson */ if (road.mode === 'gate') road.enter(); else road.arrive(); }
 }
-$('#out').addEventListener('click', () => { boy = null; closePage(); $('#home').hidden = true; $('#signin-ui').hidden = false; code = ''; dots(); say(''); if (road) road.wait(); });
+$('#out').addEventListener('click', () => { boy = null; adult = null; document.body.classList.remove('adult'); closePage(); $('#home').hidden = true; $('#signin-ui').hidden = false; code = ''; dots(); say(''); if (road) road.wait(); });
 
 /* ---------- running through a door ---------- */
 const flash = v => { const f = $('#flash'); f.style.opacity = String(Math.max(0, Math.min(1, v))); f.style.display = v > .01 ? 'block' : 'none'; };

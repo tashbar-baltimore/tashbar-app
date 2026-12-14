@@ -1,6 +1,6 @@
 # The Royal Road: picture order 8, the Headquarters wing and the Parent Clubhouse (2026-12-14)
 
-Sent by email to the HoS image account (address not written here) on 2026-12-14, with a picture of the palace home attached as a style reference. Status: **SENT**, waiting.
+Sent by email to the HoS image account (address not written here) on 2026-12-14, with a picture of the palace home attached as a style reference. Status: **ARRIVED 2026-12-14**, in use (staff and parent wings).
 Asked for (HoS 2026-12-14): "if someone puts in a staff code or a parent code, it has to bring them to a new place. Maybe they should walk down the hall up to the front gate, and then they turn right or left ... make a parent clubhouse and an administrative wing, headquarter, army base, headquarters to the right, and clubhouse to the left."
 
 ## How they fit the app
