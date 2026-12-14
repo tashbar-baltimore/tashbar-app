@@ -224,6 +224,19 @@ canvas.bpic{display:block;width:100%;height:auto;border-radius:8px}
 .spot.ps{position:absolute;transform:translate(-50%,-50%);border:3px dashed var(--tape2);border-radius:10px;background:#f6c51322}.spot.ps.found{border-color:var(--ok);background:#2f9a4433}
 .bigarrow{font-size:34px;line-height:1;margin-right:8px;vertical-align:middle}
 @media(max-width:700px){.sgrid,.partpick{grid-template-columns:1fr}}
+
+/* ---- lesson 7: book stand ---- */
+.standsvg{width:100%;height:auto;display:block}
+.bsim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}.bview{margin:0}
+.bprog{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.bprog li{font:600 13px "Fredoka",sans-serif;border:2px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--soft)}.bprog li.now{background:var(--tape);border-color:var(--tape2);color:#2a1d12}.bprog li.did{color:var(--ok);border-color:var(--ok)}
+.bq h3{margin:0 0 6px}
+.bookfall{animation:fall .7s ease-in}@keyframes fall{0%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.pp2{position:relative;max-width:520px}.tpart{cursor:pointer}.tpart:hover,.tpart:focus{filter:brightness(1.1) drop-shadow(0 0 4px #f6c513)}.tpart.found,.tpart.found rect{stroke:#2f9a44!important;stroke-width:4}
+.planrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.cutlist{border-collapse:collapse;width:100%;max-width:420px;font-size:19px;background:var(--card)}.cutlist th,.cutlist td{border:2px solid var(--line);padding:8px 12px;text-align:left}.cutlist th{font-family:"Fredoka",sans-serif;background:var(--band)}.cutlist tr.hl td{background:light-dark(#fff3c4,#4a3b10)}
+@media(max-width:700px){.bsim,.planrow{grid-template-columns:1fr}}
+.tpart:focus:not(:focus-visible){outline:none}
+.bprev{margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -239,7 +252,7 @@ const COURSE=[
  {t:'Sand With the Grain',c:'I can sand a board smooth without scratches.',id:'sand-grain'},
  {t:'Hammer a Nail',c:'I can start and drive a nail safely.',id:'hammer-nail'},
  {t:'Pilot Holes and Screws',c:'I can pick the right drill bit for a screw.',id:'pilot-holes'},
- {t:'Build a Book Stand',c:'I can follow a plan and a cut list to build something real.'}];
+ {t:'Build a Book Stand',c:'I can follow a plan and a cut list to build something real.',id:'book-stand'}];
 const $=s=>document.querySelector(s);
 const app=$('#app');
 const FR=['','¼','½','¾'];
@@ -1079,6 +1092,120 @@ S.push(()=>{const right=log.check.filter(c=>c.ok).length;
  <p>Comment on the <a href="${BOARD_URL}">Extras board</a>.</p></div>`,'Back to the Review Room');
  $('#next').onclick=()=>{location.hash='home';};});
 }
+/* ---------- lesson 7: Build a Book Stand ---------- */
+/* side view. parts: set of base,lip,back,braces,book. lean in degrees. fall: book falls forward */
+function standSVG(o){o=o||{};const P=o.parts||new Set(),a=o.lean==null?15:o.lean,bx=150,by=220,B0=bx,B1=bx+110,LX=bx+70;
+ const rad=a*Math.PI/180;
+ const brace=P.has('braces')?`<path data-part="braces" d="M${bx+14} ${by} L${bx+104} ${by} L${bx+14-Math.sin(rad)*110} ${by-Math.cos(rad)*110} Z" class="piece" style="filter:brightness(.88)"/>`:'';
+ const back=P.has('back')?`<g data-part="back" transform="rotate(${-a} ${bx} ${by})"><rect x="${bx}" y="${by-170}" width="14" height="170" class="piece"/></g>`:'';
+ const lip=P.has('lip')?`<rect data-part="lip" x="${LX}" y="${by-24}" width="12" height="24" class="piece"/>`:'';
+ const bookR=`<rect x="0" y="-150" width="54" height="150" rx="4" fill="#5b2f2f"/><rect x="4" y="-146" width="8" height="142" fill="#efe6d2"/><rect x="46" y="-146" width="4" height="142" fill="#3e1f1f"/>`;
+ let book='';if(P.has('book')){if(o.fall)book=`<g class="bookfall" style="transform-origin:${LX}px ${by}px"><g transform="translate(${LX} ${by}) rotate(90) translate(-54 0)">${bookR}</g></g>`;
+  else book=`<g transform="rotate(${-a} ${bx} ${by})"><g transform="translate(${bx+15} ${by})">${bookR}</g></g>`;}
+ return `<svg viewBox="0 0 420 260" class="standsvg" role="img" aria-label="${o.aria||'The book stand from the side'}">
+  <rect x="0" y="240" width="420" height="20" fill="#d9c4a0"/>${brace}${P.has('base')?`<rect data-part="base" x="${B0}" y="${by}" width="${B1-B0}" height="20" class="piece"/>`:`<rect x="${B0}" y="${by}" width="${B1-B0}" height="20" fill="none" stroke="#b8925a" stroke-dasharray="6 5"/>`}${back}${book}${lip}</svg>`;}
+const BSTEPS=[
+ {k:'plan',t:'Make the plan',q:'The plan says the back is 9 inches. What goes on the cut list?',o:['Back: 9 inches','Back: about 10, close enough','No list. Just cut.'],r:0,ok:'Yes! Every part and its exact length. That\'s a cut list.',no:['','Not yet. "Close enough" gives a crooked stand. Use the plan\'s number.','Not yet. No list, no plan. You\'ll cut the wrong sizes.'],add:null},
+ {k:'mark',t:'Mark the base',q:'You mark the cut line on the base. How?',o:['Square lip tight on the edge. V and X.','Square near the edge. Close enough.'],r:0,ok:'Yes! Lip tight. Straight line. X on the waste.',no:['','Not yet. Near the edge, the line leans. The base would wobble.'],add:null},
+ {k:'cut',t:'Cut the parts',q:'Who cuts the boards on the saw?',o:['Rabbi Gold. A grown-up cuts.','Me. I watched him do it.'],r:0,ok:'Yes! The grown-up cuts. You measured and marked.',no:['','Not yet. Watching is not learning the saw. A grown-up cuts.'],add:'base'},
+ {k:'sand',t:'Sand every part',q:'How do you sand the parts?',o:['180 only, in little circles.','80, 120, 180, along the grain.'],r:1,ok:'Yes! Rough to fine. Along the grain. Smooth as glass.',no:['Not yet. Circles leave swirls, and 180 can\'t take out saw marks.',''],add:null},
+ {k:'lip',t:'Nail on the lip',q:'Nail the lip on the front. How?',o:['One huge swing to start.','Clothespin, tap, let go, swing, tap.'],r:1,ok:'Yes! Tap, swing, tap. Flush and straight.',no:['Not yet. A huge first swing bends the nail.',''],add:'lip'},
+ {k:'back',t:'Screw on the back',q:'The back gets screws. First what?',o:['A pilot hole that hides just the core.','A big hole, so it goes in easy.','No hole. Just push hard.'],r:0,ok:'Yes! Pilot hole, then righty-tighty. Snug.',no:['','Not yet. In a big hole the screw just spins.','Not yet. No pilot hole cracks the board.'],add:'back'},
+ {k:'braces',t:'Add the braces',q:'The braces hold the back. How much should the back lean?',o:['Straight up.','Back a little.','Way back, almost flat.'],r:1,ok:'Yes! A little lean holds the sefer up.',no:['Not yet. Straight up, the sefer tips forward.','','Not yet. Way back, the sefer lies flat. Hard to learn from!'],add:'braces'},
+ {k:'book',t:'The sefer test',q:'Last step! Put the sefer on.',o:['Put the sefer on the stand.'],r:0,ok:'<b>It stands!</b> Steady, leaning just right. Dovi is going to love it.',no:[''],add:'book'}];
+function buildSim(box,from,to,mode,done){const parts=new Set();let i=from,miss=0;
+ BSTEPS.slice(0,from).forEach(s=>{if(s.add)parts.add(s.add);});
+ function draw(m){const s=BSTEPS[i];
+  box.innerHTML=`<div class="bsim"><div class="panel bview">${standSVG({parts})}<ol class="bprog">${BSTEPS.map((x,j)=>`<li class="${j<i?'did':j==i?'now':''}">${j<i?'✓ ':''}${x.t}</li>`).join('')}</ol></div>
+   <div class="bq">${m?`<p class="fb ok bprev">${m[1]}</p>`:''}<p class="kick k-lesson">Step ${i+1} of ${BSTEPS.length}</p><h3>${s.t}</h3><p class="cmd">${s.q}</p><div class="who" style="grid-template-columns:1fr">${s.o.map((t,j)=>`<button data-bo="${j}">${t}</button>`).join('')}</div><p class="fb" id="bfb"></p></div></div>`;
+  box.querySelectorAll('[data-bo]').forEach(b=>b.onclick=()=>{const j=+b.dataset.bo;
+   if(j!=s.r){miss++;b.disabled=true;const f=box.querySelector('#bfb');f.className='fb no';f.textContent=s.no[j];return;}
+   if(s.add)parts.add(s.add);const msg=['ok',s.ok.startsWith('<b>')?s.ok:'<b>'+s.ok.split(' ')[0]+'</b> '+s.ok.split(' ').slice(1).join(' ')];i++;
+   if(i>=to){box.querySelector('.bview').innerHTML=standSVG({parts})+box.querySelector('.bprog').outerHTML;box.querySelectorAll('[data-bo]').forEach(x=>x.disabled=true);const f=box.querySelector('#bfb');f.className='fb ok';f.innerHTML=msg[1];
+    box.querySelectorAll('.bprog li')[i-1].className='did';done(miss==0);return;}
+   draw(msg);});}
+ draw();}
+
+function buildStand(){Object.assign(ALT,{'wood-book-stand-done':'A finished pine book stand on a desk, holding an open sefer'});
+const OP='wood-book-stand-done.webp',OPA='A smiling boy at his desk beside a finished pine book stand that holds an open sefer';
+S.push(()=>shell(`<div class="opening"><div><p class="kick">Woodshop Basics · Lesson 7</p><h1>Build a Book Stand</h1>
+<p class="say">You can measure, mark, sand, nail and screw. Now put it <mark>all together</mark>!</p>
+<div class="goal"><b>Your job today:</b> Build Dovi a book stand for his sefer. From plan to finish.</div>
+<div class="goal"><b>Today:</b> I can follow a plan and a cut list to build something real.</div>
+<p class="tag">Builds on: all six Woodshop lessons. Next: your own project, with a grown-up.</p></div>
+<img src="${OP}" alt="${OPA}"></div>`,'Start'));
+
+S.push(()=>{shell(`<p class="kick">Warm-up from Pilot Holes</p><h2>Righty-tighty</h2><p class="cmd">Which way drives a screw in?</p>
+ <div class="who"><button data-pk="0"><span class="bigarrow">↺</span> Backward</button><button data-pk="1"><span class="bigarrow">↻</span> Like clock hands</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'Yes! Clockwise. Righty-tighty.',{0:'Not yet. That\'s lefty-loosey. It comes out.'},()=>addNext());});
+
+S.push(()=>{const P={base:'The base. Everything sits on it.',back:'The back. The sefer leans on it.',lip:'The lip. It stops the sefer from sliding off.',braces:'The braces. They hold the back at its lean.'};const seen=new Set();
+ shell(`<p class="kick">Learn</p><h2>Four parts</h2><p class="say">Every book stand has the <mark>same four parts</mark>. Each has a job.</p><p class="cmd">Tap each part of the stand.</p>
+ <div class="partpick"><div class="pp2">${standSVG({parts:new Set(['base','back','lip','braces'])})}</div>
+ <ul class="steps" id="plist"></ul></div><p class="fb" id="fb"></p>`);
+ document.querySelectorAll('.pp2 [data-part]').forEach(b=>{b.setAttribute('tabindex','0');b.setAttribute('role','button');b.setAttribute('aria-label',b.dataset.part);b.classList.add('tpart');b.onclick=b.onkeydown=e=>{if(e.type=='keydown'&&e.key!='Enter'&&e.key!=' ')return;const k=b.dataset.part;if(seen.has(k))return;seen.add(k);b.classList.add('found');$('#plist').insertAdjacentHTML('beforeend',`<li>✓ ${P[k]}</li>`);
+  if(seen.size==4){$('#fb').className='fb ok';$('#fb').innerHTML='<b>All four!</b> Base, back, lip, braces.';addNext();}};});});
+
+S.push(()=>{const A=[[0,'Straight up'],[15,'A little'],[60,'Way back']];let tried=new Set();
+ shell(`<p class="kick">Learn</p><h2>The lean test</h2><p class="say">How much should the back <mark>lean</mark>? Let's test it with a sefer.</p><p class="cmd">Try each lean.</p>
+ <div class="panel" id="lt">${standSVG({parts:new Set(['base','back','lip','braces']),lean:15})}</div>
+ <div class="row">${A.map(([a,t])=>`<button class="tile" data-l="${a}">${t}</button>`).join('')}</div><p class="fb" id="fb"></p>`);
+ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const a=+b.dataset.l;tried.add(a);const fb=$('#fb');
+  $('#lt').innerHTML=standSVG({parts:new Set(['base','back','lip','braces','book']),lean:a,fall:a==0});
+  fb.className='fb '+(a==15?'ok':'no');fb.innerHTML=a==0?'<b>Thud!</b> Straight up, the sefer tips forward.':a==15?'<b>Just right!</b> It leans back and stays.':'<b>Too flat.</b> It lies down. Hard to read!';
+  if(tried.size==3&&!$('#next')){fb.innerHTML+=' <br>So: a back that leans <b>a little</b>.';addNext();}});});
+
+S.push(()=>{let n=0;const steps=['<b>Plan:</b> a sketch with sizes.','<b>Cut list:</b> each part and its length.','<b>Check it:</b> two braces, so write 2.'];
+ shell(`<p class="kick">Watch me</p><h2>Plan first, then cut</h2><p class="say">Real builders never just start cutting. First a <mark>plan</mark>, then a <mark>cut list</mark>.</p>
+ <div class="planrow"><div class="panel">${standSVG({parts:new Set(['base','back','lip','braces'])})}<p class="tag">Base 10 in · Back 9 in · Lip 10 in · Braces 3 in</p></div>
+ <table class="cutlist"><thead><tr><th>Part</th><th>How many</th><th>Length</th></tr></thead><tbody id="cl"></tbody></table></div>
+ <ol class="steps">${steps.map(s=>`<li class="dim">${s}</li>`).join('')}</ol><div class="nav"><button class="go" id="more">Show me</button></div>`);
+ const rows=[['Base',1,'10 in'],['Back',1,'9 in'],['Lip',1,'10 in'],['Brace',2,'3 in']];
+ $('#more').onclick=function(){if(n>=3){go();return;}document.querySelectorAll('.steps li')[n].classList.remove('dim');
+  if(n==1)$('#cl').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[0]=='Brace'?'?':r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  if(n==2)$('#cl').innerHTML=rows.map(r=>`<tr${r[0]=='Brace'?' class="hl"':''}><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  n++;this.textContent=n<3?'Next step':'Next';};});
+
+S.push(()=>{shell(`<p class="kick">Who's right?</p><h2>Just start?</h2><p class="say">Shimon says, "Let's just <mark>start cutting</mark>. We'll figure it out." Ari says, "Plan and cut list first."</p>
+ <div class="who"><button data-pk="0">Shimon: just start.</button><button data-pk="1">Ari: plan first.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'Ari is right! A cut board can\'t grow back. Plan once, cut once.',{0:'Not yet. Cut a board too short, and it\'s wasted. What stops that?'},()=>addNext());});
+
+S.push(()=>{shell(`<p class="kick">We do it together</p><h2>Start the build</h2><p class="say">Steps 1 to 4 together. Watch the stand <mark>grow</mark>.</p><div id="sim"></div>`);buildSim($('#sim'),0,4,'we',()=>addNext());});
+S.push(()=>{shell(`<p class="kick">Your turn · the big one</p><h2>Finish the stand</h2><p class="say">Steps 5 to 8 are <mark>all yours</mark>. Dovi is waiting!</p><div id="sim"></div>`);buildSim($('#sim'),4,8,'you',ok=>{log.you.push(ok);addNext();});});
+
+S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p class="say">Yaakov's stand is done. But every time, his sefer <mark>falls on its face</mark>.</p>
+ <figure class="photo">${standSVG({parts:new Set(['base','back','lip','book']),lean:0,fall:true,aria:'A stand with a straight-up back and no braces; the sefer has fallen forward'})}</figure><p class="cmd">What should he fix?</p>
+ <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Make the lip taller.</button><button data-pk="1">Lean the back a little and add braces.</button><button data-pk="2">Sand it more.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'Yes! The back stands straight up, with no braces. A little lean, held by braces, keeps the sefer up.',{0:'Not yet. The lip stops sliding. But the sefer falls forward. Look at the back.',2:'Not yet. Smooth is nice. But look at the back. Is it leaning?'},ok=>{log.you.push(ok);addNext();});});
+
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three questions. <mark>No hints</mark> this time. I'll show you how you did at the end. You've got this!</p>`,'Start the check'));
+S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>First step</h2><p class="cmd">What comes first in any build?</p>
+ <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Sand the boards.</button><button data-pk="1">Cut the biggest board.</button><button data-pk="2">A plan and a cut list.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,2,'','',ok=>{log.check.push({ok,h:'First step',why:'A plan and a cut list come first. Then measure, mark, cut.'});setTimeout(go,350);},true);});
+S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>The lip's job</h2><figure class="photo sm">${standSVG({parts:new Set(['base','back','lip','braces'])})}</figure><p class="cmd">What does the lip do?</p>
+ <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Stops the sefer from sliding off.</button><button data-pk="1">Makes the stand heavier.</button><button data-pk="2">Holds the back up.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,0,'','',ok=>{log.check.push({ok,h:'The lip\'s job',why:'The lip stops the sefer from sliding off. The braces hold the back.'});setTimeout(go,350);},true);});
+S.push(()=>{shell(`<p class="kick">Check · 3 of 3 · no hints</p><h2>Read the cut list</h2>
+ <table class="cutlist"><thead><tr><th>Part</th><th>How many</th><th>Length</th></tr></thead><tbody><tr><td>Base</td><td>1</td><td>10 in</td></tr><tr><td>Back</td><td>1</td><td>9 in</td></tr><tr><td>Lip</td><td>1</td><td>10 in</td></tr><tr><td>Brace</td><td>2</td><td>3 in</td></tr></tbody></table>
+ <p class="cmd">How many inches of board for both braces?</p><div class="row">${[3,6,9].map((v,i)=>`<button class="tile" data-pk="${i}">${v} in</button>`).join('')}</div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'','',ok=>{log.check.push({ok,h:'Read the cut list',why:'2 braces × 3 inches = 6 inches.'});setTimeout(go,350);},true);});
+
+S.push(()=>{const right=log.check.filter(c=>c.ok).length;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 3</div><h2>${right==3?'You built it, builder!':right==2?'Almost there!':'Let\'s practice once more.'}</h2></div>
+ <div class="opening"><img src="${OP}" alt="${OPA}"><div class="goal"><b>Every build:</b> plan, cut list, measure, mark, a grown-up cuts, sand, nail, screw, test.</div></div>
+ <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} <b>${c.h}${/[?.!]$/.test(c.h)?'':'.'}</b> ${c.why}</li>`).join('')}</ul></div>
+ <div class="goal"><b>I can</b> follow a plan and a cut list to build something real.</div>
+ <div class="panel"><h3>At home, with a grown-up</h3><p>Build a real book stand together. Draw a plan and a cut list: base 10 inches, back 9 inches, lip 10 inches, two braces 3 inches. Measure twice and mark square. The grown-up does every cut and drills the pilot holes. You sand, nail on the lip and drive the screws. Glasses on the whole time. Put a sefer on it: does it stand steady? Weekdays only: no woodwork on Shabbos or Yom Tov.</p></div>
+ <p class="tag">Woodshop Basics is done! Tomorrow: the plan-first rule comes back as a warm-up.</p>
+ <div class="panel"><h3>For reviewers: what changed from 1.0</h3><ul>
+ <li>1.0 had 12 word taps (order steps, type a sum, match parts). Now he builds the stand step by step, using every skill from lessons 1 to 6; each right choice adds a part, each wrong one says what would go wrong. He tests the lean with a sefer and sees it fall, stand or lie flat.</li>
+ <li>Real picture: the finished stand made for this lesson. The stand is drawn in code so it can grow and tip.</li>
+ <li>Taught in order: warm-up (screws), learn (four parts, the lean test), watch me (plan and cut list), who's right, we do, your turn (with a "what went wrong"), a check with no hints, and a next-day check.</li>
+ <li>Kept from 1.0: plan and cut list first, base, back, lip and braces, why the back leans, a grown-up cuts and drills, the cardboard-model idea for home, the Shabbos line.</li>
+ <li>Not yet: read-aloud voice, saving his result.</li></ul>
+ <p>Comment on the <a href="${BOARD_URL}">Extras board</a>.</p></div>`,'Back to the Review Room');
+ $('#next').onclick=()=>{location.hash='home';};});
+}
 /*NEXTLESSON*/
 
 /* ---------- home ---------- */
@@ -1091,10 +1218,10 @@ function home(){app.innerHTML=`<header class="band hero"><div class="wrap" style
 <section class="band" style="background:var(--band)"><div class="wrap notes">
 <div><h3>How to review</h3><ul><li>Play the whole lesson. Try a wrong answer too.</li><li>Try it on a Chromebook and on a phone.</li><li>Comment on the board: what to keep, fix or cut.</li></ul></div>
 <div><h3>Every lesson must have</h3><ul><li>One skill, taught in order.</li><li>One big hands-on moment.</li><li>Real pictures, a miss that teaches, and a check he does alone.</li></ul></div>
-<div><h3>Still to come</h3><ul><li>Read-aloud voice.</li><li>Lesson 7 (its pictures are in).</li><li>Fix-It, Sewing, Knots and Kitchen.</li></ul></div></div></section>`;
+<div><h3>Still to come</h3><ul><li>Read-aloud voice.</li><li>Fix-It, Sewing, Knots and Kitchen.</li></ul></div></div></section>`;
  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.play;});window.scrollTo(0,0);}
 
-const LESSONS={'safety-first':[1,()=>buildSafety()],'measure-twice':[2,()=>buildMeasure()],'mark-square':[3,()=>buildSquare()],'sand-grain':[4,()=>buildSand()],'hammer-nail':[5,()=>buildNail()],'pilot-holes':[6,()=>buildScrew()]};
+const LESSONS={'safety-first':[1,()=>buildSafety()],'measure-twice':[2,()=>buildMeasure()],'mark-square':[3,()=>buildSquare()],'sand-grain':[4,()=>buildSand()],'hammer-nail':[5,()=>buildNail()],'pilot-holes':[6,()=>buildScrew()],'book-stand':[7,()=>buildStand()]};
 function route(){const h=location.hash.slice(1),L=LESSONS[h];if(L){S.length=0;idx=0;LNUM=L[0];have.clear();log.you=[];log.check=[];L[1]();S[0]();}else home();}
 window.addEventListener('hashchange',route);route();
 }
