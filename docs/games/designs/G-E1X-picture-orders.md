@@ -49,7 +49,7 @@ Why: review 24 (look 2) found the low-poly trees cheap next to the painted peopl
 
 On arrival: check each against its order, WebP with alpha (trees at most 200 KB; title at most 300 KB, no alpha), art/pics plus a catalog row; trees replace the low-poly trees as camera-facing billboards; the title picture shows behind the world until it has faded in.
 
-## Order 3 (2026-12-14) · status: SENT 08:28 UTC (Gmail thread 1a273aad3da21e26)
+## Order 3 (2026-12-14) · status: items 1-8 ARRIVED 08:42 UTC (checked, in art/ and the catalog; the backdrop split in two halves, game-harbour-backdrop-1 and -2); items 9-10 (gulls) SENT
 Why: review 25 (look 2) found the loading painting a 5 and the 3D world after it unlike it: no cypress, flowers or ivy, bare terraces, clay hills with a hard horizon, and the storm and winter chapters open on a plain grey screen. Same painted storybook style as orders 1-2 (the style of game-harbour-title). Cut-outs: a TRANSPARENT background (PNG with alpha), clean edge, no ground, no shadow, seen from a little above, warm low sun from the left. No people, no text, letters, numbers or symbols anywhere.
 
 | # | File name | Screen and use | Size | Exact prompt |
