@@ -146,7 +146,7 @@
       marks.map(function (v) { return '<line x1="' + x(v) + '" y1="60" x2="' + x(v) + '" y2="80" stroke="#3a2400" stroke-width="4"/><text x="' + x(v) + '" y="104" font-size="' + (v === lo || v === to ? 24 : 18) + '" font-weight="800" text-anchor="middle" fill="' + (v === to ? '#2e7a3c' : '#3a2400') + '">' + v + '</text>'; }).join('') +
       '<circle cx="' + x(at) + '" cy="70" r="11" fill="#e0452b"/></svg>';
   };
-  /* coins: drawn as clean value tokens (the math model, like the base-ten pieces); q 25, d 10, n 5, p 1 */
+  /* coins: real coin photos (art/pics/g2m-coin-*.webp, Pixabay) with a small value tag; q 25, d 10, n 5, p 1 */
   PV.CV = { q: 25, d: 10, n: 5, p: 1 }; PV.CN = { q: 'quarter', d: 'dime', n: 'nickel', p: 'penny' };
   PV.coin = function (c, attr) { return '<button class="coin c-' + c + '" ' + (attr || '') + ' aria-label="' + PV.CN[c] + ', ' + PV.CV[c] + ' cents"><span>' + PV.CV[c] + '¢</span></button>'; };
   PV.csum = function (cs) { return cs.reduce(function (t, c) { return t + PV.CV[c]; }, 0); };

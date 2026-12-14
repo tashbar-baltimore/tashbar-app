@@ -112,12 +112,14 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 
 .coins,.bank,.tray{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:8px 0}
 .tray{min-height:96px;background:#fff8e6;border:3px dashed #d9b46a;border-radius:18px;padding:8px}.tray em{color:#9a7b4f;font-size:18px}
-.coin{border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;font:800 18px system-ui;color:#3a2a10;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 2px 4px rgba(0,0,0,.2);padding:0}
-.coin span{display:block}.coin.used{opacity:.35;transform:scale(.92)}
-.c-q{width:86px;height:86px;background:radial-gradient(circle at 35% 30%,#f4f6f8,#b9c1c9);font-size:22px}
-.c-n{width:72px;height:72px;background:radial-gradient(circle at 35% 30%,#eef0f2,#aab2ba)}
-.c-d{width:60px;height:60px;background:radial-gradient(circle at 35% 30%,#f4f6f8,#b6bec6);font-size:16px}
-.c-p{width:64px;height:64px;background:radial-gradient(circle at 35% 30%,#f2b27a,#b8642c);color:#fff}
+.coin{position:relative;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;font:800 16px system-ui;color:#3a2a10;cursor:pointer;background:center/cover no-repeat transparent;box-shadow:0 3px 6px rgba(0,0,0,.28);padding:0;margin-bottom:12px;transition:transform .15s,opacity .15s}
+.coin:hover{transform:translateY(-2px)}
+.coin span{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);background:#fffdf6;border:2px solid #d9b46a;border-radius:12px;padding:0 7px;line-height:22px;white-space:nowrap}
+.coin.used{opacity:.35;transform:scale(.92)}
+.c-q{width:86px;height:86px;background-image:url(/pics/g2m-coin-quarter.webp)}
+.c-n{width:72px;height:72px;background-image:url(/pics/g2m-coin-nickel.webp)}
+.c-d{width:60px;height:60px;background-image:url(/pics/g2m-coin-dime.webp)}
+.c-p{width:64px;height:64px;background-image:url(/pics/g2m-coin-penny.webp)}
 .runline{text-align:center;font-size:28px;font-weight:800;color:#2c6aad;min-height:36px}
 @media (max-width:600px){.c-q{width:70px;height:70px}.c-n{width:60px;height:60px}.c-d{width:50px;height:50px}.c-p{width:54px;height:54px}}
 
