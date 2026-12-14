@@ -151,14 +151,16 @@
       S.model(id).then(function (m) { if (!m || !V) return; var b = new T.Box3().setFromObject(m), sz = b.getSize(new T.Vector3()), h = id.indexOf('house') >= 0 ? 2.6 : id.indexOf('pine') >= 0 ? 3.2 : 0.9; m.scale.setScalar(h * s / Math.max(0.01, sz.y)); paintPlain(m); m.position.set(x, 0, z); m.rotation.y = r() * 6.28; if (far) m.traverse(function (k) { k.castShadow = false; }); isl.add(m); });
     })(picks[Math.floor(r() * picks.length)], far ? (r() - 0.5) * 2 * (half - 1) : -len / 2 + 2 + r() * Math.max(0.5, len - 6), -0.5 - r() * 1.1, 0.7 + r() * 0.4);
   }
+  /* the builder's cart: a low wooden cart stacked with pale planks, rolled to each new edge (never a hanging rope or a gallows shape) */
   function crane(S) {
     var T = V.T, g = new T.Group();
-    var post = S.box(0.3, 3.2, 0.3, 'wood', 1); post.position.set(-0.9, 1.6, -1.3); g.add(post);
-    var jib = S.box(2.2, 0.26, 0.26, 'wood', 1); jib.position.set(-0.1, 3.1, -1.3); g.add(jib);
-    var brace = S.box(0.18, 1.5, 0.18, 'wood', 1); brace.position.set(-0.4, 2.5, -1.3); brace.rotation.z = -0.75; g.add(brace);
-    var rope = S.mesh(new T.CylinderGeometry(0.03, 0.03, 1, 6), 'rope', 1, 4); rope.position.set(0.8, 2.6, -1.3); g.add(rope); V.rope = rope;
-    var wheel = S.mesh(new T.TorusGeometry(0.28, 0.07, 8, 18), 'wood', 1, 1); wheel.position.set(-0.9, 0.8, -1.08); g.add(wheel); V.wheel = wheel;
-    V.chain.add(g); V.crane = g;
+    var bed = S.box(2.0, 0.22, 1.1, 'wood', 1); bed.position.set(-1.1, 0.62, -1.4); g.add(bed);
+    for (var k = 0; k < 3; k++) { var pl = new T.Mesh(new T.BoxGeometry(1.9 - k * 0.15, 0.16, 0.9), plankMat(k % 2 ? GOLD : BLUE)); pl.position.set(-1.1, 0.82 + k * 0.17, -1.4); g.add(pl); }
+    var handle = S.box(0.9, 0.1, 0.1, 'wood', 1); handle.position.set(0.25, 0.85, -1.4); handle.rotation.z = 0.35; g.add(handle);
+    var wheels = [];
+    [-0.82, -1.98].forEach(function (z) { var w = S.mesh(new T.CylinderGeometry(0.34, 0.34, 0.12, 16), 'wood', 1, 1); w.rotation.x = Math.PI / 2; w.position.set(-1.1, 0.34, z); g.add(w); wheels.push(w); });
+    V.wheel = { rotation: { set z(v) { wheels.forEach(function (w) { w.rotation.y = v; }); }, get z() { return wheels[0].rotation.y; } } };
+    V.rope = null; V.chain.add(g); V.crane = g;
   }
   /* a new gap: its width is chosen from a range, never from the answer, and its far island waits behind the cloud bank */
   function newGap(it) {
@@ -172,7 +174,7 @@
     if (!great || V.stones >= 19) decorate(S, V.farIsl, rnd0(1 + Math.floor(r() * 9999)), len);
     V.bank.position.set(V.edge + 0.3, -3.2, 0);   /* mist in the gorge, below the beam's line */
   }
-  function pier(S) { var T = V.T, g = new T.Group(); var col = S.box(2.4, 26, 2.4, 'stone', 2); col.position.y = -13;  col.position.y = -11; g.add(col); var cap = S.box(2.8, 0.5, 2.8, 'stone', 1.4); cap.position.y = -0.25; g.add(cap); g.userData.len = 2.4; g.userData.pier = true; return g; }
+  function pier(S) { var T = V.T, g = new T.Group(); var col = S.box(2.4, 26, 2.4, 'granite', 3); col.position.y = -11; g.add(col); var cap = S.box(2.8, 0.5, 2.8, 'granite', 1.4); cap.position.y = -0.25; g.add(cap); g.userData.len = 2.4; g.userData.pier = true; return g; }
   /* the beam he answered: planks of his number, cut to this gap's plank size */
   function beam(it, v, ok) {
     var S = V.S, T = V.T, u = V.gap.u || 0.5, g = new T.Group(), x = 0, ps = parts(it, v, ok), n = 0;
