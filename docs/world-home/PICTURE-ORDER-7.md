@@ -1,6 +1,6 @@
 # The Royal Road: picture order 7, the soaring palace and gatehouse (2026-12-13)
 
-Sent by email to the HoS image account (address not written here) on 2026-12-13, with the present palace front (world-r-gate) and gatehouse (world-r-entry) attached as layout references only. Status: **ARRIVED** 2026-12-13 (4 of 5 in; the gate is over Drive's 10 MB download limit, so a smaller copy was asked for by reply the same day).
+Sent by email to the HoS image account (address not written here) on 2026-12-13, with the present palace front (world-r-gate) and gatehouse (world-r-entry) attached as layout references only. Status: **ARRIVED** 2026-12-13 ; the gate came in two halves on 2026-12-14. All five are in the app.
 Asked for (HoS 2026-12-13): "order the taller palace and gatehouse and really order it. It should be maximum glam, maximum glitz, maximum royal, maximum incredible, soaring, breathtaking, just awe inspiring, majestic."
 Why: the walk-in camera can only add so much; the palace and gatehouse themselves must tower.
 

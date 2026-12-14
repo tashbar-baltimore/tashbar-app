@@ -1,7 +1,7 @@
 /* Tashbar Learning 2.0: THE ROYAL ROAD, the 3D entrance and home (three.js 0.160, our own copy in ../lib/).
    HoS 2026-12-10: "this is going to be the 2.0 sign in for the 2.0 app". Built first as a 1.0 preview (src/ShWorld.html); this is 2.0's own copy.
    Art from the shared library (art/), named here so v2/build.js copies it:
-   /pics/world-r-gate-1.webp /pics/world-r-gate-2.webp /pics/world-r-gate-3.webp /pics/world-r-gate-4.webp /pics/world-r2-entry-1.webp /pics/world-r2-entry-2.webp /pics/world-r2-skyline-1.webp /pics/world-r2-skyline-2.webp /pics/world-r2-skyline-3.webp /pics/world-r2-skyline-4.webp /pics/world-r2-column.webp /pics/world-r2-fountain.webp
+   /pics/world-r2-gate-1.webp /pics/world-r2-gate-2.webp /pics/world-r2-gate-3.webp /pics/world-r2-gate-4.webp /pics/world-r2-entry-1.webp /pics/world-r2-entry-2.webp /pics/world-r2-skyline-1.webp /pics/world-r2-skyline-2.webp /pics/world-r2-skyline-3.webp /pics/world-r2-skyline-4.webp /pics/world-r2-column.webp /pics/world-r2-fountain.webp
    /pics/world-r-door-l.webp /pics/world-r-door-r.webp /pics/world-r-keyplate.webp /pics/world-r-room-today.webp /pics/world-r-room-arena.webp /pics/world-r-room-library.webp /pics/world-r-room-money.webp /pics/world-r-room-me.webp
    /pics/world-r-sky-1.webp /pics/world-r-sky-2.webp /pics/world-r-sky-3.webp /pics/world-lawn.webp /pics/world-r-avenue.webp /pics/world-r-plaza-1.webp /pics/world-r-plaza-2.webp
    /pics/world-r-cypress.webp /pics/world-r-lamp.webp /pics/world-r-topiary-cone.webp /pics/world-r-urn.webp /pics/world-r-fountain.webp
@@ -140,8 +140,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const deco=new THREE.Group(); gate.add(deco); const codeBits=[]; let painted=false;   /* the gate built in code: shown until the painted front (world-gate-facade) comes */
  const WALL_W=31, WALL_H=8, WALL_D=1.4;
  /* the doorways of world-r-gate, measured (px of 4096: centre, width, top; plate centre y, width): one door each */
- const GS=.00882, GM={map:[817,350,1496,1449.5,221],library:[1395,324,1496,1449.5,212],'@today':[2048,503,1479,1429,268],bank:[2699,328,1496,1449.5,214],profile:[3277,347,1496,1449.5,222]};
- const DOOR={}; Object.keys(GM).forEach(id=>{ const g=GM[id]; DOOR[id]={x:(g[0]-2048)*GS,lw:g[1]*GS/2,lh:(2048-g[2])*GS,py:(2048-g[3])*GS,pw:g[4]*GS}; });
+ const GS=.00882, GH=4096, GM={map:[815.5,355,3544,3151,443],library:[1396,319,3544,3151,377],'@today':[2045,507,3539,3151,570],bank:[2699.5,330,3545,3151,387],profile:[3277.5,347,3544,3151,437]};   /* world-r2-gate, 4096x4096: doorway centre, width, top; name band centre y, width */
+ const DOOR={}; Object.keys(GM).forEach(id=>{ const g=GM[id]; DOOR[id]={x:(g[0]-2048)*GS,lw:g[1]*GS/2,lh:(GH-g[2])*GS,py:(GH-g[3])*GS,pw:g[4]*GS}; });
  const size=id=>({lw:DOOR[id].lw,lh:DOOR[id].lh});      /* one door leaf: width, height */
  const archTop=id=>size(id).lh;
  { const sh=new THREE.Shape(); sh.moveTo(-WALL_W/2,0); sh.lineTo(WALL_W/2,0); sh.lineTo(WALL_W/2,WALL_H); sh.lineTo(-WALL_W/2,WALL_H); sh.closePath();
@@ -175,9 +175,12 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const orb=new THREE.Mesh(new THREE.SphereGeometry(.38,20,14),new THREE.MeshBasicMaterial({color:0xFFF3C4})); orb.position.set(0,TH+5.95,-WALL_D/2-1.2); deco.add(orb);
  const orbHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})); orbHalo.scale.set(3.6,3.6,1); orbHalo.position.copy(orb.position); deco.add(orbHalo);
  /* the palace front (world-r-gate, 4 slices of 4000x2000): its doorways are empty, the doors and rooms are set in behind */
- { const t=picTex(slices('world-r-gate',4),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; goldTablets(x,c); Object.keys(carved).forEach(id=>carve(id,carved[id])); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>Object.keys(carved).forEach(id=>carve(id,carved[id]))).catch(()=>{}); },onload:()=>{ painted=true; deco.visible=false; codeBits.forEach(m=>m.visible=false); }});
-   const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,2048*GS),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
-   m.position.set(0,1024*GS,.06); gate.add(m); }
+ { const t=picTex(slices('world-r2-gate',4),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; Object.keys(carved).forEach(id=>carve(id,carved[id])); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>Object.keys(carved).forEach(id=>carve(id,carved[id]))).catch(()=>{}); },onload:()=>{ painted=true; deco.visible=false; codeBits.forEach(m=>m.visible=false); }});
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,GH*GS),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
+   m.position.set(0,GH/2*GS,.06); gate.add(m); }
+ /* the brightest gold on the palace (px of world-r2-gate) twinkles */
+ [[554,3096],[901,2020],[3225,2038],[244,3191],[1446,2880],[2280,2952],[636,2830],[3539,3035],[2611,1766],[3277,2852],[3556,3250],[3866,3193],[2454,2231],[1578,2229],[1799,2310],[2420,1483],[2454,2523],[1578,2450],[1986,2704],[2818,2899],[343,1005],[2218,1954],[2051,194],[1884,1953],[1813,2953],[1621,2675],[2440,1107],[3011,1952],[2725,2057],[3512,2258],[1547,1768],[696,2055],[441,2420],[1306,2059],[2097,2229],[3658,1537],[2610,2828],[3813,1307],[1338,2357],[2150,595],[421,1538],[915,2356],[1374,2566],[2985,2175],[2109,2460],[1688,1095],[3879,1556],[3737,2007]]
+  .forEach(([px,py])=>glint(gate,(px-2048)*GS,(GH-py)*GS,.16,1.1+Math.random()*.8));
  /* flower beds at the foot of the gate, hedges along the front of the plaza, fountains on the lawns */
  [-1,1].forEach(k=>{ strip('world-flowerbed',k*12.5,k*17.2,-.05,.5,6.41,gate); strip('world-hedge',k*(ROAD_W/2+1.4),k*17,0,12.2,10.91,gate); prop('world-fountain',k*20.5,0,GZ+5,4.8); });
  /* banners: one in each hall's colour between the doors (waving) */
@@ -240,7 +243,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* ---------- the door names, cut into the marble frieze over each door (HoS 2026-12-13: not "a sign hanging above it"; "carved in the stone").
     The navy key-pattern panel over each door (measured in px of the 4000x2000 world-r-gate) becomes polished marble with the name cut in and
     gilded; the navy tablets in the gold shells become plain gold. Today's door has the keystone in the middle, so its name sits either side. ---------- */
- const FRIEZE={map:[[535,1034]],library:[[1156,1573]],'@today':[[1700,1948],[2056,2301]],bank:[[2444,2847]],profile:[[2967,3466]]}, FZ=[1132,1202];
+ const FRIEZE={map:[[595,1038]],library:[[1209,1586]],'@today':[[1761,2331]],bank:[[2505,2892]],profile:[[3060,3497]]}, FZ=[3093,3209];   /* the blank marble bands over the doors, px of the 4096 world-r2-gate */
  let gateCv=null; const carved={};
  function marble(x,x0,y0,w,h,seed){ let r=Math.floor(seed*7919)%233280; const rnd=()=>((r=(r*9301+49297)%233280)/233280);
   let g=x.createLinearGradient(0,y0,0,y0+h); g.addColorStop(0,'#F3E9DA'); g.addColorStop(1,'#E7D8C3'); x.fillStyle=g; x.fillRect(x0,y0,w,h);
@@ -261,7 +264,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   const ws=t.split(' '); let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } }
   const a=ws.slice(0,best).join(' '), b=ws.slice(best).join(' '); f=Math.round(h*.36); while(Math.max(fit(a,f),fit(b,f))>w*.9&&f>8) f--;
   cutText(x,a,x0+w/2,y0+h*.3,f); cutText(x,b,x0+w/2,y0+h*.73,f); }
- function carve(id,title){ carved[id]=title; if(!gateCv) return; const {x,c}=gateCv, k=c.width/4000, segs=FRIEZE[id]; if(!segs) return;
+ function carve(id,title){ carved[id]=title; if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096, segs=FRIEZE[id]; if(!segs) return;
   const t=String(title||'').toUpperCase(); let parts=[t];
   if(segs.length===2){ const ws=t.split(' '); if(ws.length>1){ let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } } parts=[ws.slice(0,best).join(' '),ws.slice(best).join(' ')]; } else parts=[t,'★']; }
   segs.forEach((sg,i)=>{ const x0=sg[0]*k, w=(sg[1]-sg[0])*k, y0=FZ[0]*k, h=(FZ[1]-FZ[0])*k; marble(x,x0,y0,w,h,i+1+id.length*3); if(parts[i]==='★') return; if(parts[i]) carveIn(x,parts[i],x0,y0,w,h); });
@@ -406,7 +409,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(badPend&&!flies.length) fireBad();
   if(badT>0){ badT-=dt; if(badT<=0){ const n=afterBad==null?0:afterBad; afterBad=null; lit=0; codeLights(0,''); codeIn(n,''); } } }
  let burst=0; const burstS=new THREE.Sprite(sparkMat.clone()); burstS.renderOrder=30; burstS.visible=false; scene.add(burstS);
- const sunS=new THREE.Sprite(sparkMat.clone()); sunS.renderOrder=29; sunS.visible=false; entry.add(sunS); sunS.position.set(0,(2048-1039)*ES,.3);
+ const sunS=new THREE.Sprite(sparkMat.clone()); sunS.renderOrder=29; sunS.visible=false; entry.add(sunS); sunS.position.set(0,(EH-2051)*ES,.3);
  function stepCoins(dt,t,tall){ const show=B.mode==='gate'&&B.ph==='stand'&&intro>=1||B.mode==='enter'&&!coinsGone;
   if(show&&!coinG.visible){ coinG.visible=true; coinsT=0; coins.forEach(c=>{ c.in=reduce?1:0; c.out=0; }); }
   if(!show&&coinG.visible&&B.mode!=='enter'){ coinG.visible=false; }
@@ -493,7 +496,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   Object.values(doors).forEach(o=>{ const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.45; o.L.rotation.y=a; o.R.rotation.y=-a;
    const g=(o.id===hot&&B.mode==='ready'?.55+Math.sin(t*3)*.15:0)+o.open*.9; o.glow.material.opacity+=(g-o.glow.material.opacity)*.15; o.ld.material.opacity=Math.min(.35,o.open*.5); });
   /* the camera runs behind him */
-  const restDist=tall?29:21.5, restH=tall?7:5.2, lookY=tall?4.4:4.6;
+  const restDist=tall?30:25, restH=tall?3.6:2.4, lookY=tall?9:10;   /* low and looking up: the palace soars over the doors */
   let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;
   if(B.mode==='gate'){ cz=B.z+(tall?16:12); cy=tall?3.8:3.6; cx=0; lx=0; ly=tall?5.0:4.7; lz=B.z-14; }   /* far enough back that the TASHBAR plate shows over the doors */
   let flyCam=false;
