@@ -19,7 +19,7 @@
 ## NEXT (exact)
 1. Check look7 (normal, slow, monkey): no errors, monkey 5 min clean, slow run usable.
 2. Fresh gate-2 reviewer plays the sample (pictures + video) with the gate-5 briefs: fun 5, feel 5, broccoli test. Fix what it finds.
-3. Send the art orders by email (GAME-ART format).
+3. Art orders SENT 2026-12-14 (thread 1a2732a6c6ac4a75): check the inbox; add arrivals to art/ with catalog rows.
 4. Gate 3: server changes in src/GameSky.js (level order per ladder, A7, FX, practices L02.*, FX target 2500) + tests (games.js, gameduel.js, dailyplan.js pin A1..S2), migration test; boss core change; C-FLOW handoff.
 
 ## Decided and why
