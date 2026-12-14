@@ -19,6 +19,7 @@ function addTeacherLessons(r){ (r&&r.lessons||[]).forEach(L=>{ try{ const qs=(L.
   BANK_ALL[L.id]={name:L.title,teach:[],practice,check};
   if(typeof TL_DO!=='undefined'){ const Q={}; (L.qs||[]).forEach(q=>{ if(q.how) Q[q.q]=q.how; }); TL_DO[L.id]={q:Q,s:'Think about what we learned in class.\nRead every answer.\nTap the one that fits best.'}; }
   }catch(e){ console.error('ClassMode teacher lesson',e); } }); }
+window.TL_TCH_ADD=addTeacherLessons;   /* Give Work: a teacher's own lesson given as work (TL_OWN below) */
 const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tm=t=>{ try{ return new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); }catch(e){ return ''; } };
 function css(){ if(document.getElementById('tm-css')) return; const s=document.createElement('style'); s.id='tm-css'; s.textContent=`
@@ -571,5 +572,13 @@ window.addEventListener('resize',()=>{ if(Q.open&&Q.sheet){ const box=document.q
 /* the class time moved on: close the sheet (his work was saved as he went) */
 function sync(skills){ if(!Q.open||!Q.sheet) return; if((skills||[]).indexOf('SHEET.'+Q.sheet.id)>=0) return; if(Q.dirty&&Q.edit) save(false).catch(()=>{}); Q.edit=false; close(); try{ toast('Class time is over. Your work is saved.'); }catch(x){} }
 window.TL_SHEET={open,close,sync,state:()=>Q};
+/* a teacher's own lesson (TCH.*) or worksheet (SHEET.*) given to him as work (Give Work, HoS 2026-12-14): the same screens as in class */
+window.TL_OWN=function(id,name){ id=String(id||'');
+ if(/^SHEET\./.test(id)){ open(id.slice(6),name||'Worksheet'); return true; }
+ if(!/^TCH\./.test(id)) return false;
+ const go=()=>{ A.overlay=null; _start('TCH',id,'skill'); };
+ if(BANK_ALL[id]){ go(); return true; }
+ run('crPickLesson',SRV.token,id).then(L=>{ window.TL_TCH_ADD({lessons:[L]}); if(BANK_ALL[id]) go(); else toast('That lesson has no questions yet.'); }).catch(e=>{ try{ toast(String(e&&e.message||e).replace(/^Error:\s*/,'')); }catch(x){} });
+ return true; };
 })();
 </script>
