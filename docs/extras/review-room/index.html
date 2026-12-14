@@ -546,7 +546,8 @@ function askItem(it,kick,mode,done){
   const fb=$('#fb');document.querySelector(`[data-pk="${it.r}"]`).classList.add('tile','yes');
   if(ok){fb.className='fb ok';fb.innerHTML='<b>Yes!</b> '+it.why;}
   else{b.classList.add('no');fb.className='fb no';fb.innerHTML='<b>Not this one.</b> '+((it.no&&it.no[pk])?it.no[pk]+' ':'')+it.why;}
-  $('#anav').innerHTML=`<button class="go" id="anext">${ok?'Next':'Try a fresh one'}</button>`;$('#anext').onclick=()=>done(ok);});}
+  $('#anav').innerHTML=`<button class="go" id="anext">${ok?'Next':'Try a fresh one'}</button>`;$('#anext').onclick=()=>done(ok);});
+ if(it.after)it.after();}
 /* a learn-mode item: a question, or a hands-on run (it.run(kickHtml, cb(ok), 'you'); the tool gives its own hints and its own Next) */
 function doItem(it,kick,cb){if(!it.run){askItem(it,kick,'learn',cb);return;}
  window.__ai=null;it.run(`<p class="kick">${kick}</p><h2>${it.h||''}</h2>`,ok=>cb(ok),'you');}
@@ -1037,21 +1038,62 @@ S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p clas
  <p class="cmd">Why is it still scratchy?</p><div class="who" style="grid-template-columns:1fr"><button data-pk="0">He needed to press much harder.</button><button data-pk="1">He skipped 120. Fine paper can't take out deep 80 scratches.</button><button data-pk="2">He should have sanded in circles.</button></div><p class="fb" id="fb"></p>`);paintBoards();
  pickRow(0,1,'Yes! 180 is too fine to reach the deep 80 scratches. Go one step at a time: 80, 120, 180.',{0:'Not yet. Pressing hard makes new dips and scratches. What did he skip?',2:'Not yet. Circles make swirly scratches. Look at the numbers he used.'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs for Yosef. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
-S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>Sand the middle shelf</h2><p class="say">Sand it smooth, start to finish.</p><div id="sim"></div>`);
- sandSim($('#sim'),'check',ok=>{log.check.push({ok,h:'Sand the middle shelf',why:ok?'80, 120, 180, all along the grain.':'Go 80, 120, 180, one step at a time, and always along the grain.'});addNext();});});
-S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>What comes next?</h2><p class="say">You just finished with <mark>80 grit</mark>.</p><p class="cmd">Which paper is next?</p>
- <div class="swatches">${[60,120,220].map((gv,i)=>`<button class="swatch" data-pk="${i}"><span class="sp g${gv==60?80:gv}"></span><b class="gnum">${gv} grit</b></button>`).join('')}</div><p class="fb" id="fb"></p>`);
- pickRow(0,1,'','',ok=>{log.check.push({ok,h:'What comes next?',why:'After 80 comes 120: one step finer. 60 is rougher, and 220 jumps too far.'});setTimeout(go,350);},true);});
-S.push(()=>{const B=[['across','Scratches across the board'],['skip','Long rough scratches'],['clean','Smooth and clean']];
- shell(`<p class="kick">Check · 3 of 3 · no hints</p><h2>Side light test</h2><p class="say">Three boys say "Done!" Only <mark>one board</mark> is ready for Yosef's shelf.</p><p class="cmd">Tap the board that is really done.</p>
- <div class="bpick">${B.map(([k,a],i)=>`<button class="pick" data-pk="${i}">${boardPic(k,a)}<span>Board ${'ABC'[i]}</span></button>`).join('')}</div><p class="fb" id="fb"></p>`);paintBoards();
- pickRow(0,2,'','',ok=>{log.check.push({ok,h:'Side light test',why:'Board C is smooth. A has scratches across the grain, and B still has deep 80 scratches.'});setTimeout(go,350);},true);});
+const sw=gs=>`<div class="swatches">${gs.map(g=>`<div class="swatch"><span class="sp g${g==60?80:g==220?180:g}"></span><b class="gnum">${g} grit</b></div>`).join('')}</div>`;
+const grain=rot=>`<img src="px-pine-texture.webp" alt="Pine wood with its grain lines" style="width:100%;max-width:300px;aspect-ratio:1;object-fit:cover;border-radius:10px${rot?';transform:rotate(90deg)':''}">`;
+const bp=(k,a)=>({svg:boardPic(k,a),after:paintBoards});
+const sandRun=(h,s)=>({h,run:(K,cb,mode)=>{shell(K+`<p class="say">${s}</p><div id="sim"></div>`);sandSim($('#sim'),mode||'check',ok=>{if($('#anext'))return;
+ $('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="anext">Next</button></div>');
+ $('#anext').onclick=()=>cb(ok,ok?'80, 120, 180, all along the grain.':'Go 80, 120, 180, one step at a time, and always along the grain.');});}});
+const nextGrit=(after,opts,right)=>({h:'What comes next?',run:(K,cb)=>{shell(K+`<p class="say">You just finished with <mark>${after} grit</mark>.</p><p class="cmd">Which paper is next?</p>
+ <div class="swatches">${opts.map((gv,i)=>`<button class="swatch" data-pk="${i}"><span class="sp g${gv==60?80:gv==220?180:gv}"></span><b class="gnum">${gv} grit</b></button>`).join('')}</div><p class="fb" id="fb"></p>`);
+ pickRow(0,right,'','',ok=>setTimeout(()=>cb(ok,`After ${after} comes ${opts[right]}: one step finer. Never skip a step.`),350),true);}});
+const lightTest=order=>({h:'Side light test',run:(K,cb)=>{const B={across:'Scratches across the board',skip:'Long rough scratches',clean:'Smooth and clean'};
+ shell(K+`<p class="say">Three boys say "Done!" Only <mark>one board</mark> is ready for Yosef's shelf.</p><p class="cmd">Tap the board that is really done.</p>
+ <div class="bpick">${order.map((k,i)=>`<button class="pick" data-pk="${i}">${boardPic(k,B[k])}<span>Board ${'ABC'[i]}</span></button>`).join('')}</div><p class="fb" id="fb"></p>`);paintBoards();
+ pickRow(0,order.indexOf('clean'),'','',ok=>setTimeout(()=>cb(ok,'Only the clean board is done. Scratches across the grain, or deep 80 scratches, mean more sanding.'),350),true);}});
+const ACROSS=Object.assign(bp('across','Scratches across the board'),{h:'What went wrong?',q:'Why does this board look like this?',t:['He sanded across the grain','He used 180 grit','Nothing is wrong'],r:0,why:'Scratches across the grain show forever. Always sand along the stripes.'});
+const SKIP=Object.assign(bp('skip','Long rough scratches'),{h:'Still scratchy',q:'What went wrong?',t:['He jumped from 80 to 180','He sanded along the grain','He used a block'],r:0,why:'180 can\'t erase deep 80 scratches. Go 80, then 120, then 180.'});
+const ROT={h:'Which way?',svg:grain(true),q:'Which way do you sand this board?',t:['Up and down, along the stripes','Side to side, across','In little circles'],r:0,why:'Follow the grain. Here the stripes run up and down.'};
+practice([
+ {name:'Know your paper',items:[
+  {h:'Rough paper',svg:sw([80]),s:'This paper feels rough, like gravel.',q:'Which grit is it?',t:['80','180','120'],r:0,why:'A small number means big, rough grains. 80 is the roughest we use.'},
+  {h:'The finest',svg:sw([80,120,180]),q:'Which paper is the finest?',t:['180','120','80'],r:0,why:'The bigger the number, the finer the grains. 180 is the smoothest.'},
+  {h:'In order',q:'What is the right order?',t:['80, then 120, then 180','180, then 120, then 80','80, then 180'],r:0,why:'Rough first, then finer, one step at a time.'},
+  {h:'The stripes',svg:grain(false),q:'What are these long lines called?',t:['The grain','The knots','Scratches'],r:0,why:'The long lines are the grain. They tell you which way to sand.'},
+  ROT,
+  {h:'After 120',svg:sw([120]),q:'Which paper comes after 120?',t:['180','80','60'],r:0,why:'One step finer: 180.'}]},
+ {name:'Read the board',items:[ACROSS,SKIP,
+  Object.assign(bp('clean','Smooth and clean'),{h:'Ready?',q:'Is this board done?',t:['Yes. Smooth and clean','No. Sand more with 80'],r:0,why:'No scratches, even in side light. It is ready.'}),
+  {h:'Side light',s:'Rabbi Gold shines a flashlight from the side of the board.',q:'Why from the side?',t:['Side light makes every scratch cast a shadow','To see the color better','To dry the wood'],r:0,why:'Light from the side shows every bump and scratch.'},
+  {h:'Between grits',s:'You finish with 80 grit.',q:'Before 120, what do you do?',t:['Brush off the dust','Nothing. Keep going','Blow the dust into the air'],r:0,why:'Loose 80 grains would scratch the board again. Brush them off.'},
+  {h:'Pushing hard',s:'Ari presses the block down very hard.',q:'What works better?',t:['Light, even pressure','Push even harder','Press only the middle'],r:0,why:'Let the paper do the work. Hard pressing makes dips and tired arms.'}]},
+ {name:'Think like a builder',items:[
+  sandRun('Sand the side board','Sand it smooth, start to finish. Your own way.'),
+  {h:'Sharp edges',s:'The edges of the shelf feel sharp.',q:'What do you do?',t:['Sand them lightly with 180','Leave them sharp','Tap them with a hammer'],r:0,why:'A softened edge won\'t splinter or cut a hand.'},
+  {h:'Why a block?',s:'Rabbi Gold wraps the paper around a wooden block.',q:'Why?',t:['It keeps the board flat','It looks nicer','It saves paper'],r:0,why:'Fingers press unevenly and make dips. A block sands flat.'},
+  {h:'Worn out',s:'Your sandpaper is torn and worn smooth.',q:'What now?',t:['Get a fresh piece of the same grit','Switch to 180 now','Keep using it'],r:0,why:'Worn paper just rubs. A fresh piece of the same grit finishes the job.'},
+  {h:'When to stop',s:'Yosef will paint the shelf tomorrow.',q:'When are you done?',t:['After 180, and the side light shows no scratches','After 80','Never. Keep sanding'],r:0,why:'180 and a clean side-light test. Then it is ready to paint.'},
+  {h:'A dust cloud',s:'Sanding makes a cloud of fine dust.',q:'What protects you?',t:['A dust mask and glasses','Holding your breath','Nothing. It\'s only dust'],r:0,why:'Fine dust hurts lungs and eyes. Mask and glasses.'}]}
+],{h:'Fifteen jobs, three levels',s:'Paper, grain and the side light. Let\'s make it <mark>second nature</mark>.'});
+mixed([
+ {from:'Lesson 1',h:'The power sander',img:'wood-water-by-sander',s:'Dovi will use the power sander.',q:'Which gear?',t:['Glasses, ear muffs and a mask','Just glasses','No gear'],r:0,why:'Chips, noise and dust: all three. (And that water goes!)'},
+ Object.assign(readIt(5.25,'Read the tape'),{from:'Lesson 2'}),
+ {from:'Lesson 3',h:'The X',s:'You marked a cut line.',q:'Where does the X go?',t:['On the waste','On the part you keep','On the line'],r:0,why:'X marks the waste, the part Yosef does not need.'},
+ Object.assign({},SKIP,{from:'Today',h:'Today: spot it'})
+],{h:'Mix it up',s:'Safety, tape, square and sandpaper, <mark>together</mark>.'});
+checkSets(
+ [sandRun('Sand the middle shelf','Sand it smooth, start to finish.'),nextGrit(80,[60,120,220],1),lightTest(['across','skip','clean']),ROT,
+  {h:'In order',q:'Which order is right?',t:['80, 120, 180','120, 80, 180','80, 180'],r:0,why:'Rough to fine, one step at a time.'},
+  {h:'Between grits',s:'You switch from 120 to 180.',q:'What first?',t:['Brush off the dust','Nothing','Wet the board'],r:0,why:'Old grains scratch. Brush them off first.'}],
+ [sandRun('Sand the base','Sand the base smooth, start to finish.'),nextGrit(120,[80,180,220],1),lightTest(['clean','across','skip']),ACROSS,
+  {h:'The finest',svg:sw([180,80,120]),q:'Which paper is the finest?',t:['180','80','120'],r:0,why:'Bigger number, finer grains.'},
+  {h:'Pushing hard',s:'Your arm is tired. You push the block harder.',q:'Better?',t:['No. Light, even pressure works best','Yes. Harder is faster'],r:0,why:'Hard pressing makes dips. Light and even.'}]);
 
-S.push(()=>{const right=log.check.filter(c=>c.ok).length;
- shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 3</div><h2>${right==3?'Smooth work, builder!':right==2?'Almost there!':'Let\'s practice once more.'}</h2></div>
+S.push(()=>{const right=checkRight(),n=log.check.length,pass=right>=n-1;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of ${n}</div><h2>${pass?'Smooth work, builder!':'Let\'s practice once more with Rabbi Gold.'}</h2></div>
  <div class="opening">${boardPic('clean','A smooth, clean pine board')}<div class="goal"><b>Sanding:</b> gear on. 80, then 120, then 180. Long strokes, along the grain. Side light to check.</div></div>
- <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} <b>${c.h}${/[?.!]$/.test(c.h)?'':'.'}</b> ${c.why}</li>`).join('')}</ul></div>
+ <p class="tag" style="text-align:center">Practice: ${log.practice} right · Check: ${right} of ${n}${log.tries>1?' on the new set':''}</p>
+ ${checkList()}
  <div class="goal"><b>I can</b> sand a board smooth without scratches.</div>
  <div class="panel"><h3>At home, with a grown-up</h3><p>Sand a scrap board outside or by an open window. Put on a dust mask. Wrap sandpaper around a block and sand along the grain: 80, then 120, then 180. Brush the dust off between grits. Then show your grown-up how smooth it is. Wash your hands after. Weekdays only: no sanding on Shabbos or Yom Tov.</p></div>
  <p class="tag">Tomorrow: "80, 120, 180, along the grain" comes back as a warm-up. Next lesson: Hammer a Nail.</p>
