@@ -12,11 +12,10 @@ Builder branch: claude/funny-thompson-f34ryz (based on claude/focused-cerf-9arl4
 
 - T-0041 (Grade 6, Claim Spotter): Akiva's editorial Keep The Beacon on Paper (C68.ARG.01), case on Eli's reply, new garden-letter check and fountain next-day. Checker passes; laptop and phone play to the end, 0 errors. Claimed. Fresh reviewer scored it (4,4,4,4,3,4,4,3,3,4,4,4; no wrong answers); every must-fix done, listed in gates.fixedAfterScoring.
 
-- T-0042 (Grade 7, Side by Side): The Blue Crab and A Waterman's Year (C68.BAY.02, BAY.04, as in 1.0), oyster case (BAY.03), lighthouse check, Fort McHenry next-day. Checker passes; laptop and phone play to the end, 0 errors. Claimed. Fresh reviewer running.
+- T-0042 (Grade 7, Side by Side): The Blue Crab and A Waterman's Year (C68.BAY.02, BAY.04, as in 1.0), oyster case (BAY.03), lighthouse check, Fort McHenry next-day. Checker passes; laptop and phone play to the end, 0 errors. Claimed. Fresh reviewer (first scores 4,4,3,3,3,4,4,1,3,4,4,3: two bad proof lines) then a re-check after fixes (5,4,4,4,4,5,5,3,4,4,5,4; no wrong answers); all must-fix done.
 
 ## Next step
-- Apply the T-0042 reviewer's mustFix; then T-0043 (Grade 8, Check a Claim, READ.COMP.L09.19 in src/CoreDataC68H2.html). Free texts: C68.POL.01, C68.POL.05, C68.BAY.01, C68.BAY.05 (Saving the Bay: Two Views), C68.OPN.61.
-- Old: T-0041 (Grade 6, Claim Spotter, READ.COMP.L07.04).
+- T-0043 (Grade 8, Check a Claim, READ.COMP.L09.19 in src/CoreDataC68H2.html). Free texts: C68.POL.01, C68.POL.05, C68.BAY.01, C68.BAY.05 (Saving the Bay: Two Views), C68.OPN.61.
 
 ## Decided, and why
 - proofAll means one list per piece: [pieceA, [pieceB option 1, pieceB option 2]]. T-0040's 'Same fact, two sizes' fixed to that shape.

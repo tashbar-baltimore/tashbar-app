@@ -147,12 +147,12 @@
    "type": "watch",
    "pic": "w48-beehive",
    "alt": "Two boys watch a beekeeper hold up a frame of honeycomb in a blossoming apple orchard.",
-   "text": "Text 1, a science book: A honey bee visits up to 100 flowers on one trip. It carries pollen from flower to flower, and that helps fruit grow. A bee stings only to protect its hive.\n\nText 2, a beekeeper's diary: I lift each frame slowly. Three stings this week, and my hand is still puffy. But when the honey runs gold into the jar, every sting is worth it.",
+   "text": "Text 1, a science book: A honey bee visits up to 100 flowers on one trip. It carries pollen from flower to flower, and that helps fruit grow. A bee stings mostly to protect its hive.\n\nText 2, a beekeeper's diary: I lift each frame slowly. Three stings this week, and my hand is still puffy. But when the honey runs gold into the jar, every sting is worth it.",
    "say": "Watch me put two authors side by side.",
    "demo": [
     {
      "say": "Shared facts first: both texts tell about bees and stings.",
-     "mark": "A bee stings only to protect its hive.|Three stings this week,"
+     "mark": "A bee stings mostly to protect its hive.|Three stings this week,"
     },
     {
      "say": "Focus: the science book follows the bee. The diary follows the man who keeps bees.",
@@ -164,7 +164,7 @@
     },
     {
      "say": "One fact, two shapes: the book explains why bees sting. The diary shows stings as part of a job he loves.",
-     "mark": "A bee stings only to protect its hive.|Three stings this week, and my hand is still puffy."
+     "mark": "A bee stings mostly to protect its hive.|Three stings this week, and my hand is still puffy."
     },
     {
      "say": "Same topic does not mean the same picture. Now you try, with two real articles about the Chesapeake Bay!",
@@ -177,19 +177,19 @@
    "title": "Author 1: the blue crab",
    "pic": "chesapeake-bay-from-space",
    "alt": "A satellite photo of a big bay with land around it.",
-   "text": "From “The Blue Crab,” an article.\n\nIf the Chesapeake Bay had a mascot, it would be the blue crab. Its picture is on T-shirts, road signs and restaurant menus all over Maryland. Yet many people who see its picture every day know very little about the real animal and its remarkable life.\n\nIts scientific name, Callinectes, comes from Greek words that mean “beautiful swimmer.” The name fits. Its last pair of legs is flat, like the paddles of a canoe. A blue crab can turn them like little propellers and swim quickly, even sideways, through the water. Many crabs can only crawl. The blue crab is a true swimmer.",
+   "text": "From “The Blue Crab,” an article.\n\nIf the Chesapeake Bay had a mascot, it would be the blue crab. Its picture is on T-shirts, road signs and restaurant menus all over Maryland. Yet many people who see its picture every day know very little about the real animal and its remarkable life.\n\nIts scientific name is Callinectes sapidus. The first part, Callinectes, comes from Greek words that mean “beautiful swimmer.” The name fits. But the last pair of its legs is special. Those legs are flat, like the paddles of a canoe. A blue crab can turn them like little propellers and swim quickly, even sideways, through the water. Many crabs can only crawl. The blue crab is a true swimmer.",
    "ask": {
     "q": "How does this author want you to see the blue crab?",
     "choices": [
      "As a wonder hiding in plain sight",
      "As a famous mascot that makes Maryland proud",
-     "As a creature in danger that needs saving"
+     "As a food found on menus all over Maryland"
     ],
     "answer": "As a wonder hiding in plain sight",
     "proof": [
      "Yet many people who see its picture every day know very little about the real animal and its remarkable life.",
      "The blue crab is a true swimmer.",
-     "The name fits."
+     "The first part, Callinectes, comes from Greek words that mean “beautiful swimmer.”"
     ],
     "pickHint": "The mascot is only how he starts. What does he turn to after the word “Yet”?",
     "hint": "Find a strong word that praises the crab itself.",
@@ -232,6 +232,7 @@
      "It is hot, wet, heavy work, done over and over until the boat is full or the day's limit is reached.",
      "He hauls them up one by one, empties them, rebaits them and drops them back.",
      "A waterman's day usually starts long before sunrise.",
+     "Some families on the bay have worked the water for more than two hundred years, with sons learning from fathers and grandfathers.",
      "By first light, his boat is already out on the water.",
      "A waterman may set hundreds of pots, each marked by a colored float."
     ],
@@ -268,11 +269,11 @@
    "ask": {
     "q": "What do the strong words show about each author?",
     "choices": [
-     "One writes with wonder; one shows a hard, brave job.",
+     "One writes with wonder; one shows how hard the job is.",
      "Both warn that the bay can be dangerous.",
      "One loves crabs; the other dislikes the bay."
     ],
-    "answer": "One writes with wonder; one shows a hard, brave job.",
+    "answer": "One writes with wonder; one shows how hard the job is.",
     "proof": [
      [
       "Yet many people who see its picture every day know very little about the real animal and its remarkable life.",
@@ -318,62 +319,63 @@
    "title": "One fact, shaped two ways",
    "pic": "w48-check-source",
    "alt": "A boy compares two open books and a printed page with a magnifying glass while a friend looks on.",
-   "text": "The crab article:\n\n“Every winter, while crabs are buried in the mud, researchers pull small dredges across the bottom at about 1,500 spots and count them. The count helps Maryland and Virginia decide how many crabs watermen may take, especially how many females, so enough remain to lay eggs.”\n\nThe waterman piece:\n\n“The work has changed a great deal. Maryland sets limits on how many crabs and oysters may be taken and requires each waterman to hold a license. Catches are smaller, costs are higher, and many young people choose other jobs.”",
+   "text": "The crab article:\n\n“Every winter, while crabs are buried in the mud, researchers pull small dredges across the bottom at about 1,500 spots and count them. The count helps Maryland and Virginia decide how many crabs watermen may take, especially how many females, so enough remain to lay eggs.”\n\nThe waterman piece:\n\n“The work has changed a great deal. Wooden sailboats gave way to diesel engines. Radios, depth finders and GPS now help watermen find their way. Maryland sets limits on how many crabs and oysters may be taken and requires each waterman to hold a license.”",
    "ask": {
     "q": "Both tell about limits on the catch. How does each author shape that fact?",
     "choices": [
-     "One gives the reason they help; one lists them with the job's troubles.",
-     "Both say they are hurting the bay and its crabs badly.",
-     "One says there are rules; the other says there are none."
+     "One gives the reason for them; one lists them as one more change, with no reason.",
+     "Both explain that limits keep enough females to lay eggs.",
+     "One tells how crabs are counted; one tells how licenses work."
     ],
-    "answer": "One gives the reason they help; one lists them with the job's troubles.",
+    "answer": "One gives the reason for them; one lists them as one more change, with no reason.",
     "proof": [
      [
       "The count helps Maryland and Virginia decide how many crabs watermen may take, especially how many females, so enough remain to lay eggs."
      ],
      [
       "Maryland sets limits on how many crabs and oysters may be taken and requires each waterman to hold a license.",
-      "The work has changed a great deal."
+      "The work has changed a great deal.",
+      "Radios, depth finders and GPS now help watermen find their way.",
+      "Wooden sailboats gave way to diesel engines."
      ]
     ],
     "proofAll": true,
     "partNote": "Yes, that is how one author tells it. Now find how the other one tells it.",
-    "pickHint": "Read why the crab article says the count matters. Then read what comes before and after the limits in the waterman piece.",
-    "hint": "Find the limits in each text. What reason or change sits next to them?",
-    "showWhy": "The article tells the reason: enough females remain to lay eggs. The waterman piece puts limits among the changes that make his job harder. Same fact, two points.",
+    "pickHint": "Does the waterman piece give any reason for the limits? Read what sits next to them.",
+    "hint": "Find the limits in each text. Is there a reason, or a list of changes?",
+    "showWhy": "The article tells the reason: enough females remain to lay eggs. The waterman piece lists limits with engines and GPS, as one more change in his job. Same fact, two points.",
     "slot": "shape",
     "fill": "limits: why vs. one more change",
     "kind": "same fact shaped two ways (proofAll)",
     "twin": {
-     "text": "A science book: Bees sting only to protect their hive. A beekeeper's diary: Three stings this week. Still, I would not trade this job.",
-     "q": "Both tell about stings. How does each writer shape that fact?",
+     "text": "A park sign: Fishing is limited to five fish a day, so the lake stays full. A fisherman's diary: Five fish and I had to stop, right when they were biting.",
+     "q": "Both tell about the five-fish limit. How does each writer shape it?",
      "choices": [
-      "One explains why; one shows it as part of a job he loves.",
-      "Both say bees are too dangerous to keep.",
-      "One says bees sting; the other says they never do."
+      "One gives the reason; one shows it as a bother.",
+      "Both say the limit keeps the lake full.",
+      "One tells about fish; one tells about the weather."
      ],
-     "answer": "One explains why; one shows it as part of a job he loves.",
+     "answer": "One gives the reason; one shows it as a bother.",
      "proof": [
       [
-       "Bees sting only to protect their hive."
+       "Fishing is limited to five fish a day, so the lake stays full."
       ],
       [
-       "Still, I would not trade this job.",
-       "Three stings this week."
+       "Five fish and I had to stop, right when they were biting."
       ]
      ],
      "proofAll": true,
      "partNote": "Now find how the other writer tells it.",
-     "hint": "Find the stings in each text. What comes with them?"
+     "hint": "Find the limit in each text. What comes with it?"
     }
    }
   },
   {
    "type": "page",
    "title": "How each one ends",
-   "pic": "core-c45-b5-ch7",
-   "alt": "At sunrise a man in a tallis davens by a window while boys sleep on the floor.",
-   "text": "How the crab article ends:\n\n“There is even something to learn from the crab's molting. To grow, it must leave behind a shell that has become too small. Growing is not always comfortable, but the crab does it again and again.”\n\nHow the waterman piece ends:\n\n“Yet on any summer morning, before the sun is up, engines still rumble to life in harbors around the bay. A waterman might say, 'The water's in my blood. I can't imagine doing anything else.'”",
+   "pic": "baltimore-skyline",
+   "alt": "Tall city buildings lit up in the evening, reflected in harbor water.",
+   "text": "How the crab article ends:\n\n“There is even something to learn from the crab's molting. To grow, it must leave behind a shell that has become too small. Growing is not always comfortable, but the crab does it again and again. In its own quiet way, the blue crab is a reminder that every creature in the bay has its place and its purpose.”\n\nHow the waterman piece ends:\n\n“Yet on any summer morning, before the sun is up, engines still rumble to life in harbors around the bay. A waterman might say, 'The water's in my blood. I can't imagine doing anything else.'”",
    "ask": {
     "q": "What does each author leave you with at the end?",
     "choices": [
@@ -384,6 +386,7 @@
     "answer": "A lesson from the crab; a man's love for his work",
     "proof": [
      [
+      "In its own quiet way, the blue crab is a reminder that every creature in the bay has its place and its purpose.",
       "Growing is not always comfortable, but the crab does it again and again.",
       "There is even something to learn from the crab's molting.",
       "To grow, it must leave behind a shell that has become too small."
@@ -431,7 +434,7 @@
    "type": "because",
    "pic": "w48-g7u1-opener",
    "alt": "A friendly school debate: two boys at small podiums while a teacher judges and classmates watch.",
-   "q": "Dovid says: “Both texts are about crabs, so they say the same thing.” Is he right? Say it with the exact words.",
+   "q": "Dovid says: “Both texts are about crabs, so they say the same thing.” Is he right? Pick your answer. Then pick the line that proves it.",
    "answers": [
     {
      "t": "No: same topic, but each puts something else in front",
@@ -454,7 +457,7 @@
     },
     {
      "t": "On the Chesapeake Bay, a person who makes his living catching crabs, oysters and fish is called a waterman.",
-     "why": "That only names the job. It does not show what the author puts in front."
+     "why": "It names the job, but it does not show what he puts in front the way his hard work does."
     },
     {
      "t": "Its picture is on T-shirts, road signs and restaurant menus all over Maryland.",
@@ -475,7 +478,7 @@
    "title": "New case: The oyster, two ways",
    "pic": "boat-on-tidal-flat",
    "alt": "A wooden boat resting on the wet sand at the edge of the sea.",
-   "text": "Text A, from “Oyster Reefs: The Bay's Water Filter”: An oyster does not look like much. It is a lumpy gray shell that sits on the bottom of the bay and never moves. Yet this quiet creature does one of the most important jobs in the Chesapeake. It cleans the water. A single adult oyster can filter up to about 50 gallons of water a day. That is more than a bathtub full.\n\nText B, from “A Waterman's Year”: When the water turns cold, oyster season begins. Standing at the edge of a rocking boat, the waterman opens the tongs and closes them on the bottom. He pulls up a load of oysters and shell. Then he sorts them by hand, throwing back any that are too small.",
+   "text": "Text A, from “Oyster Reefs: The Bay's Water Filter”: An oyster does not look like much. It is a lumpy gray shell that sits on the bottom of the bay and never moves. Yet this quiet creature does one of the most important jobs in the Chesapeake. It cleans the water. A single adult oyster can filter up to about 50 gallons of water a day. That is more than a bathtub full.\n\nText B, from “A Waterman's Year”: When the water turns cold, the crabs bury themselves in the mud, and oyster season begins. Standing at the edge of a rocking boat, the waterman opens the tongs, closes them on the bottom and pulls up a load of oysters and shell. Then he sorts them by hand, throwing back any that are too small.",
    "asks": [
     {
      "q": "What does each author put in front?",
@@ -492,8 +495,7 @@
        "A single adult oyster can filter up to about 50 gallons of water a day."
       ],
       [
-       "Standing at the edge of a rocking boat, the waterman opens the tongs and closes them on the bottom.",
-       "He pulls up a load of oysters and shell.",
+       "Standing at the edge of a rocking boat, the waterman opens the tongs, closes them on the bottom and pulls up a load of oysters and shell.",
        "Then he sorts them by hand, throwing back any that are too small."
       ]
      ],
@@ -511,17 +513,19 @@
      "q": "How does Text A's author make a plain shell seem important?",
      "choices": [
       "He starts with how dull it looks, then turns to its big job.",
-      "He tells about its bright eyes and its strong legs.",
+      "He compares it to a crab to show its speed.",
       "He shows how hard it is for a waterman to catch."
      ],
      "answer": "He starts with how dull it looks, then turns to its big job.",
      "proof": [
       "Yet this quiet creature does one of the most important jobs in the Chesapeake.",
-      "An oyster does not look like much."
+      "An oyster does not look like much.",
+      "It is a lumpy gray shell that sits on the bottom of the bay and never moves.",
+      "It cleans the water."
      ],
      "pickHint": "Watch for the turn. Which word flips the picture?",
      "hint": "Find the sentence that starts with a turn word.",
-     "showWhy": "First a lumpy gray shell with no eyes or legs. Then “Yet”: one of the most important jobs in the bay. The turn makes you care.",
+     "showWhy": "First a lumpy gray shell that never moves. Then “Yet”: one of the most important jobs in the bay. The turn makes you care.",
      "slot": "shape",
      "label": "Shaped by:",
      "icon": "glass",
@@ -562,7 +566,7 @@
      "q": "What does each author follow?",
      "choices": [
       "The building's story; one man's days in it",
-      "Its age; how far ships could see it",
+      "The paint on the cottage; the color of the water",
       "How the light works; how to polish glass"
      ],
      "answer": "The building's story; one man's days in it",
@@ -577,7 +581,8 @@
       [
        "For three weeks at a time, I lived in that little house over the water.",
        "I polished the lens every morning until it shone.",
-       "In a storm, the whole cottage shook, and ice piled against the legs."
+       "In a storm, the whole cottage shook, and ice piled against the legs.",
+       "When my boat came to take me home, I always looked back at my light."
       ]
      ],
      "proofAll": true,
@@ -588,14 +593,13 @@
     {
      "q": "Which line shows the second writer's love for the place?",
      "choices": [
-      "He could not take his eyes off it when he left.",
+      "He kept turning back to see it as he left.",
       "The cottage shook in storms.",
       "He stayed three weeks at a time."
      ],
-     "answer": "He could not take his eyes off it when he left.",
+     "answer": "He kept turning back to see it as he left.",
      "proof": [
-      "When my boat came to take me home, I always looked back at my light.",
-      "I polished the lens every morning until it shone."
+      "When my boat came to take me home, I always looked back at my light."
      ],
      "slot": "words",
      "label": "Feeling:",
@@ -611,7 +615,8 @@
      "answer": "It was a small home on legs in the bay.",
      "proof": [
       [
-       "It is a six-sided wooden cottage on iron legs."
+       "It is a six-sided wooden cottage on iron legs.",
+       "Thomas Point Shoal Light stands in the bay near Annapolis."
       ],
       [
        "In a storm, the whole cottage shook, and ice piled against the legs.",
@@ -643,19 +648,21 @@
    {
     "q": "What does each author follow?",
     "choices": [
-     "The facts of the attack; how the night felt inside",
-     "The flag's size; the rain",
-     "Why the British came; how the fort was built"
+     "The facts of the attack; how the night felt to one soldier",
+     "The British ships; the soldier's family at home",
+     "How flags are sewn; how cannons work"
     ],
-    "answer": "The facts of the attack; how the night felt inside",
+    "answer": "The facts of the attack; how the night felt to one soldier",
     "proof": [
      [
       "In September 1814, British ships fired on Fort McHenry for about twenty-five hours.",
-      "The fort did not fall."
+      "The fort did not fall.",
+      "The next morning, a huge flag, thirty by forty-two feet, flew over its walls."
      ],
      [
       "All night the shells screamed over our heads.",
-      "We could do nothing but wait in the rain."
+      "We could do nothing but wait in the rain.",
+      "When dawn came and our flag was still up, the men cheered until their voices gave out."
      ]
     ],
     "proofAll": true,
@@ -672,8 +679,7 @@
     ],
     "answer": "Joy so big it wore out their throats",
     "proof": [
-     "When dawn came and our flag was still up, the men cheered until their voices gave out.",
-     "All night the shells screamed over our heads."
+     "When dawn came and our flag was still up, the men cheered until their voices gave out."
     ],
     "slot": "words",
     "label": "Feeling:",
@@ -695,17 +701,40 @@
   "why": "Matching each of two short texts to its focus and its feeling gets quick with many short pairs."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null
+  "g1_skill": 5,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
+  "g7_realTeaching": 5,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 5,
+  "g12_independentProof": 4,
+  "scoredBy": "fresh reviewer (re-check)",
+  "scoredVersion": 1,
+  "date": "2026-12-14",
+  "firstScoring": {
+   "scoredBy": "fresh reviewer",
+   "scores": "4,4,3,3,3,4,4,1,3,4,4,3",
+   "why": "Two proof lists held a line that did not prove the answer (Fort McHenry: 'shells screamed'; lighthouse: 'polished the lens'), the limits quote was spliced, the ending page cut the article's real last line, and several wrong choices were about things the text never says."
+  },
+  "notes": {
+   "g8_fairContent": "Re-check: every key right and every proof line proves its answer. One wrong choice (oyster: 'compares it to a bathtub') could be defended and some quotes were not word for word; both fixed after the re-check."
+  },
+  "wrongAnswers": [],
+  "mustFix": [],
+  "fixedAfterScoring": [
+   "Proof lines that did not prove the answer removed (Fort McHenry tomorrow; lighthouse check).",
+   "Limits page quotes the waterman paragraph as written (engines, radios and GPS, then limits); the answer now says he lists limits as one more change, with no reason.",
+   "Endings page has the crab article's real last sentence, which is now proof.",
+   "Off-text wrong choices replaced (crab 'in danger', limits choices, oyster 'bright eyes', lighthouse, Fort McHenry); case showWhy no longer invents 'no eyes or legs'.",
+   "Shaping twin is a new topic (a five-fish limit), not the bees from Watch me.",
+   "Endings picture is the Baltimore harbor, not an unrelated davening scene.",
+   "After the re-check: crab and oyster quotes restored word for word; the oyster 'bathtub' wrong choice is now 'compares it to a crab to show its speed'; more true proof lines added; Fort McHenry and lighthouse wrong choices made clearly off-focus.",
+   "Kept: one 27-word source sentence on the oyster page (quoted as written)."
+  ]
  }
 }
