@@ -757,10 +757,14 @@
   function wake(n) { if (!G || !G.k) return; G.k.buds.forEach(function (b, i) { b.want = i < n ? 1 : 0; }); station(n); }
   /* the court wakes in two steps (review 6: 'a station that wakes at 10 and 20'): at 10 sunflowers the brass sun arc glows gold, at 20 (the page
      filled) the whole floor warms in the sun; each step plays the rise sound and says so in the ink note once the line's own note has been read */
+  /* the page-filled moment: when a round fills the page, Reb Binyomin steps in beside the end card holding up the sun book (wide screens; on a phone the card fills the screen) */
+  function endReb(sum) { if (!G || !G.el || typeof document === 'undefined') return; var e = G.el.querySelector('.tlgg-endreb'); if (e) e.remove();
+    if (!sum || !sum.need || sum.stones < sum.need || G.el.clientWidth < 900) return; cssIn();
+    var d = document.createElement('div'); d.className = 'tlgg-endreb'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<img src="' + PIC.reb + '" alt="">'; G.el.appendChild(d); }
   function station(n) { var k = G.k, was = G.woke || 0, lv = n >= 20 ? 2 : n >= 10 ? 1 : 0; G.woke = lv;
     if (k.arc) { k.arc.material.emissive.set(lv ? '#ffb640' : '#000000'); k.arc.material.emissiveIntensity = lv ? 0.5 : 0; }
     if (k.floor) { k.floor.emissive.set(lv > 1 ? '#ffd890' : '#000000'); k.floor.emissiveIntensity = lv > 1 ? 0.22 : 0; }
-    if (lv > was) { var t = lv > 1 ? 'The whole court glows!' : 'The sun arc wakes up!'; clearTimeout(G.wokeT); G.wokeT = setTimeout(function () { if (!G) return; G.api.sound('game-sfx-rise', { vol: 0.5 }); inkShow(t); }, 2300); } }
+    if (lv > was && lv < 2) { var t = lv > 1 ? 'The whole court glows!' : 'The sun arc wakes up!'; clearTimeout(G.wokeT); G.wokeT = setTimeout(function () { if (!G) return; G.api.sound('game-sfx-rise', { vol: 0.5 }); inkShow(t); }, 2300); } }
   var CSS = '.tlgg-ink{position:absolute;right:18px;top:266px;max-width:260px;z-index:2;pointer-events:none;opacity:0;background:#f4e8cc;color:#3b3355;border-radius:10px;padding:7px 12px;font-weight:600;font-size:16px;line-height:1.3;font-family:inherit;box-shadow:0 3px 10px rgba(40,30,10,.3)}' +
     '.tlgg-ink.on{animation:tlggInk 2.4s ease forwards}@keyframes tlggInk{0%{opacity:0;transform:translateY(-14px) scale(.9)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}' +
     '@media (max-width:600px){.tlgg-ink{top:auto;bottom:128px;right:12px;max-width:62vw;font-size:14px}}' +
@@ -773,6 +777,8 @@
     '.tlgg-open .tlgg-reb,.tlgg-open .tlgg-talk{opacity:0}.tlgg-go .tlgg-reb{animation:tlggStep .8s ease-out 1.8s both}.tlgg-go .tlgg-talk{animation:tlggIn .5s ease-out 3.4s both}' +
     '@keyframes tlggMist{to{opacity:0}}@keyframes tlggIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes tlggStep{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}' +
     '@media (prefers-reduced-motion:reduce){.tlgg-open .tlgg-mist{display:none}.tlgg-open *{animation:none!important;opacity:1!important}}' +
+    '.tlgg-endreb{position:absolute;left:3%;bottom:0;height:72%;pointer-events:none;z-index:3;animation:tlggStep .8s ease-out .6s both}.tlgg-endreb img{height:100%;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}' +
+    '@media (prefers-reduced-motion:reduce){.tlgg-endreb{animation:none}}' +
     '.tlgg-talk{position:absolute;right:10px;bottom:10px;max-width:58%;background:#fff7dd;border-radius:14px;padding:8px 12px;font-size:17px;line-height:1.3;text-align:left;color:#33261a}' +
     '.tlgg-tip{display:flex;gap:12px;align-items:center;justify-content:center;margin:10px auto;max-width:460px;text-align:left;font-size:17px}.tlgg-tip img{height:120px;width:auto;flex:none}' +
     '@media (max-width:600px){.tlgg-talk{font-size:15px;max-width:60%;padding:6px 10px}.tlgg-tip img{height:96px}}' +
@@ -952,9 +958,9 @@
       item: itemIn,
       answer: answerIn,
       focus: function (f) { if (G) { G.aim = f.i; binsState(); } },
-      scene: function (s) { if (s && s.kind === 'intro') heroIn(); if (!G) return; if (G.alm && G.el.clientWidth < G.el.clientHeight) G.alm.style.visibility = 'hidden';   /* on a phone the almanac never covers the map's buttons */ G.idle = true; G.item = null; binsHide(); if (G.stage && !G.stage.flat) { clearTargets(); G.run = null; hideShades(); glide(fitFrame(null), 1200); sunTo('am', 1200); } },
-      roundStart: function () { if (G) { if (G.alm) G.alm.style.visibility = 'visible'; G.idle = false; G.lines = 0; G.proven = []; G.inkT = 0; G.pulse = null; almDraw(); wake(0); G.dir.run(); } },
-      roundEnd: function () { if (!G || !G.stage || G.stage.flat) { binsHide(); return; } clearTargets(); hideShades(); G.idle = true; glide(fitFrame(null), 1400); sunTo('am', 1400); G.api.sound('game-sfx-rise', { vol: 0.4 }); },
+      scene: function (s) { endReb(null); if (s && s.kind === 'intro') heroIn(); if (!G) return; if (G.alm && G.el.clientWidth < G.el.clientHeight) G.alm.style.visibility = 'hidden';   /* on a phone the almanac never covers the map's buttons */ G.idle = true; G.item = null; binsHide(); if (G.stage && !G.stage.flat) { clearTargets(); G.run = null; hideShades(); glide(fitFrame(null), 1200); sunTo('am', 1200); } },
+      roundStart: function () { endReb(null); if (G) { if (G.alm) G.alm.style.visibility = 'visible'; G.idle = false; G.lines = 0; G.proven = []; G.inkT = 0; G.pulse = null; almDraw(); wake(0); G.dir.run(); } },
+      roundEnd: function (sum) { endReb(sum); if (!G || !G.stage || G.stage.flat) { binsHide(); return; } clearTargets(); hideShades(); G.idle = true; glide(fitFrame(null), 1400); sunTo('am', 1400); G.api.sound('game-sfx-rise', { vol: 0.4 }); },
       px: function () { return targetPx(); },   /* B4: the smallest live target, read by TLGAME.targetPx() */
       pick: stepIn,
       destroy: function () { if (!G) return; try { G.el.removeEventListener('pointerdown', onTap); } catch (e) {} try { if (G.stage) G.stage.destroy(); } catch (e) {} try { if (W.TLVoice) W.TLVoice.cancel(); } catch (e) {} try { if (G.bins) G.bins.remove(); if (G.alm) G.alm.remove(); if (G.ink) G.ink.remove(); (G.ew || []).concat(G.you ? [G.you] : []).forEach(function (e) { e.remove(); }); } catch (e) {} document.documentElement.classList.remove('tlgg-on'); G = null; }
