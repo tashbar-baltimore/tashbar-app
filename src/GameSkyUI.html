@@ -196,7 +196,7 @@
       [-0.55, 0.55].forEach(function (dx) { var po = S.box(0.1, 1.5, 0.1, 'wood', 1); po.position.set(dx, 1.05, 0); wg.add(po); }); var rf = S.box(1.5, 0.08, 0.9, 'roof', 1); rf.position.y = 1.85; rf.rotation.x = 0.05; wg.add(rf); var ax = S.mesh(new T.CylinderGeometry(0.05, 0.05, 1.1, 8), 'wood', 1, 1); ax.rotation.z = Math.PI / 2; ax.position.y = 1.4; wg.add(ax);
       wg.position.set(-0.4, 0, -0.9); isl.add(wg); grow(wg); put('game-pine-2', 3.4, 1.8, -1.4, 0.5); return; }
     if (id === 'lamps') { put('game-lantern-2', 1.6, -1.2, -0.9, 0); put('game-lantern-2', 1.6, 1.2, -0.9, 0); put('game-pine-2', 3.6, 0, -1.5, 1); return; }
-    put(id, id === 'game-peak-2' ? 3.2 : id === 'game-gate-2' ? 2.6 : 2.8, 0.4, -1.1, id === 'game-house-2' ? 0.4 : 0);
+    put(id, id === 'game-peak-2' || id === 'game-peak-snow-2' ? 3.4 : id === 'game-gate-2' ? 2.6 : 2.8, 0.4, -1.1, id === 'game-house-2' ? 0.4 : 0);
   }
   /* the market island at the end of the Great Gap: two stalls, lamps and a tree */
   function market(S, isl, len) {
@@ -241,7 +241,7 @@
     V.farIsl = great && V.stones < 19 ? pier(S) : island(S, len, 4.2);
     V.farX = V.edge + V.gap.w + V.farIsl.userData.len / 2; V.farIsl.position.set(V.farX + 3, -1.2, 0); V.chain.add(V.farIsl); V.slideT = 0;
     if (V.stones >= 19) market(S, V.farIsl, len);
-    else if (!great) { var LM = ['game-house-2', 'well', 'lamps', 'mill', 'game-house-2', 'well', 'mill']; V.islN = (V.islN || 0) + 1; landmark(S, V.farIsl, V.stones === 9 ? 'mill' : LM[V.islN % LM.length], len); decorate(S, V.farIsl, rnd0(1 + Math.floor(r() * 9999)), len, false, 2); }
+    else if (!great) { var LM = ['game-house-2', 'game-peak-2', 'well', 'mill', 'game-gate-2', 'lamps', 'game-peak-snow-2', 'game-house-2', 'mill'];   /* round 16: nine settings in turn (houses, a snowy peak, the well, the mill, a stone gate, lamps), so no two gaps in a row look alike */ V.islN = (V.islN || 0) + 1; landmark(S, V.farIsl, V.stones === 9 ? 'mill' : LM[V.islN % LM.length], len); decorate(S, V.farIsl, rnd0(1 + Math.floor(r() * 9999)), len, false, 2); }
     if (V.stones >= 14 && V.stones < 17) { var rp = pier(S); rp.position.set(V.farX + 4 + r() * 4, -16, -7 - r() * 4); V.chain.add(rp); V.risers = (V.risers || []).concat([{ g: rp, t: 0 }]); }
     V.bank.position.set(V.edge + 0.3, -3.2, 0);   /* mist in the gorge, below the beam's line */
   }
