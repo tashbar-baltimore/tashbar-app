@@ -113,7 +113,7 @@
     for (var i = 0; i < 46; i++) { var q = puff(T, 14 + r() * 18, 0.95); q.position.set(-80 + r() * 260, -26 - r() * 8, -140 + r() * 150); sc.add(q); V.drift.push(q); }
     /* distant islands in the haze (far and middle depths) */
     V.far = new T.Group(); sc.add(V.far);
-    for (i = 0; i < 12; i++) { var isl = island(S, 9 + r() * 12, 7, true); isl.position.set(-50 + i * 30 + r() * 14, -14 + r() * 10, -80 - r() * 110); isl.scale.setScalar(0.7 + r() * 0.7); V.far.add(isl); if (r() < 0.6) decorate(S, isl, r, isl.userData.len, true); }
+    for (i = 0; i < 10; i++) { var isl = island(S, 9 + r() * 12, 7, true); isl.position.set(-50 + i * 30 + r() * 14, -14 + r() * 10, -80 - r() * 110); isl.scale.setScalar(0.7 + r() * 0.7); V.far.add(isl); if (r() < 0.45) decorate(S, isl, r, isl.userData.len, true); }
     for (i = 0; i < 9; i++) { var isl2 = island(S, 6 + r() * 5, 5, true); isl2.position.set(-30 + i * 22 + r() * 8, -9 + r() * 5, -30 - r() * 16); isl2.scale.setScalar(0.75 + r() * 0.5); V.far.add(isl2); decorate(S, isl2, r, isl2.userData.len, true); }
     /* the near island he stands on, the crane, the boy and Reb Ezra */
     V.chain = new T.Group(); sc.add(V.chain);
@@ -319,8 +319,8 @@
       V.prevSpan = V.gap.w + V.farIsl.userData.len; if (V.stones % 5 === 0 && !V.reduce) V.pull = 1.1;   /* every 5 bridges the camera pulls back to show the chain */
       V.islands.push(V.farIsl); V.edge = x0 + V.gap.w + V.farIsl.userData.len; V.farIsl = null; V.gap = null;
       V.craneX0 = V.crane.position.x; V.craneT = 0;
-      if (V.done.length > 6) { var old = V.done.shift(); V.chain.remove(old); }
-      if (V.islands.length > 6) V.chain.remove(V.islands.shift());
+      if (V.done.length > 3) { var old = V.done.shift(); V.chain.remove(old); }   /* only the bridges still in view are kept (draw-call budget) */
+      if (V.islands.length > 5) V.chain.remove(V.islands.shift());
     }, 640);
     return 1150;
   }

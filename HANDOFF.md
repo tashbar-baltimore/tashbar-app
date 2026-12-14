@@ -19,11 +19,15 @@
 - Gate-2 review round 1 (2026-12-14): FAIL (look 2, flat 1, feel 2, excitement 2, fun 2; correctness 5). Fixed in round 1: miss keeps his beam + ghost of the right beam; long misses capped at 3 planks past the cliff; landing drop/bounce/dust/plank-by-plank light + tick; kick on every right landing; no sparkle glitter; pier fixed (no clipping, stepped); rock islands (32 segments, noise), far islands lower and varied; landmarks per island, market island with stalls, flock, piers rising from stone 14; finale rainbow/lamps fixed; phone framing tighter, bigger cut-outs, contact shadows, sway; painted flat version with its own finale; island-chain map; sky words (Beams, "Your beam:", map); +? why picture uses the real total; harness greyscale/blur copies; monkey stays in the round; 3D timers stop when it goes flat.
 - NOT a game bug: "The Kingdom could not open" in the monkey run = the harness's stand-in server has no gcKingdom.
 
+- Gate-2 review round 2: FAIL (look 2, flat 1, D1 3, feel 3, excitement 2, Grade 2 4, correct 5, D7 4, fun 2). Fixed: long miss props up and stays until the next item; glow + ghost; phone framing in the free band; chain pull-back every 5 stones; guide follows; wood planks; mill (sails spin on a landing) and well; rope streak glow at 5 in a row; grow-in; calm ramp; finale bow; flat version rebuilt (scrolling chain, props, tilted misses, finale crossing). Core: the typed number on the miss card is struck diagonally (still an <s>). Draw calls cut to 239/250 (fewer kept bridges/islands).
+- look12 (A6, A2; normal + calm): no page errors either size; cb 3D calls 239, tris 16k; phone 3D 21-30 fps.
+- Gate 3 server done (GameSky.js): order A2,A4,A3,A1,A5,A6,A7 | S1,S2,FX | M; rung tags; A7 missing piece; FX fact flash (target 2500); practices list; tests updated (games, gameduel, dailyplan, gapmap, kingdom) all pass singly.
+
 ## NEXT (exact)
-1. Gate-2 review round 2 with a NEW reviewer (reviews/gate2-brief.md, pictures look9 + look10).
-2. Gate 3 (also what review 1 listed as gate-2 #2): lesson handoff from MATH.OPS.L02.04 SHOW ME (C-FLOW), first-round teaching (1+1 with the 2 key pulsing, then 2+2), GameSky.js level order A2,A4,A3,A1,A5,A6,A7 + rung tags + covers/skills incl. L02.*, A7 and FX levels, FX target 2500, tests (games.js, gameduel.js, dailyplan.js), migration test, boss core change.
-3. OPEN (core, not this game alone): the struck-through typed number on the miss card can misread (1 like 4); tests/lib/games.js pins the strike, so change it only with the core owner. Question card height (core). End card "Get a star for: 9 out of 10" (core).
-4. Art orders SENT 2026-12-14 (thread 1a2732a6c6ac4a75): check the inbox; add arrivals to art/ with catalog rows.
+1. Gate-2 review round 3 with a NEW reviewer (reviews/gate2-brief.md, pictures look12). Ship rule after round 3: every score >= 4 and correctness 5, OPEN items noted.
+2. Gate 3 rest: C-FLOW handoff from the SHOW ME of MATH.OPS.L02.04 etc. ("game replaces practice"), first-round teaching (1+1 with the 2 key pulsing, then 2+2), masters gets the rung keys together with C-FLOW, Great Gap boss core change, handoff test.
+3. OPEN (core): question card height; end card "Get a star for: 9 out of 10"; map card opacity.
+4. Art orders 1-4 and 8-9 SENT 2026-12-14 (thread 1a2732a6c6ac4a75): check the inbox; add arrivals to art/ with catalog rows. Sounds 5-7 not found yet. Rim light on cut-outs and the waterfall wait on that art.
 
 ## Decided and why
 - Rebuild, not polish: the old mechanic fails D1 ("type, a stone appears"); the 2D canvas fails Look A / TASTE 22, 24.
@@ -31,7 +35,7 @@
 - K-1 rungs stay with the K-1 math games.
 
 ## Open
-- Art orders written, not sent (docs/games/designs/G-E1G-art-orders.md). Try game-island-2 and game-plank-2 models.
+- Try game-island-2 and game-plank-2 models.
 
 ## Checks
 - `node tests/run.js` single parts: tests/lib/games.js (game core), tests/lib/gamecheck.js (ladder order).
