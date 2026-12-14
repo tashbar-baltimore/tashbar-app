@@ -23,7 +23,7 @@ The builder audited this, so it is not the independent review. The standard is `
 | look (Khan Academy Kids) | About a third of practice answers are typed on a keypad or picked from words (odd/even, fraction names, "What went wrong?"). | Answer by acting on the scene: drag the coin into the hand, tap the slice, move the clock hand. Comes with the kit art. | Kit art for the scenes; the interaction can start now |
 | big | A wrong move shows a "why" line, not its real result (an unfair cut does not show one boy with the big piece). | Show the result in the scene, then retry. | Kit cut-outs |
 | coins, clock | Coins and the clock are drawn in code. Real coin pictures teach better. | Real coin photos (public domain, US Mint) or kit art. | Picture service |
-| minutes | A strong boy finishes in about 12-15 minutes; the standard is 15-20. | A second big-moment round or a short "make your own" in the lessons under 15. | Nothing |
+| minutes | A strong boy finishes in about 12-15 minutes; the standard is 15-20. | Decided 2026-12-14: not added; the games (blended in soon) give the repetition. | Nothing |
 
 ## Self-scores (1-5)
 | Lesson | Teaching rows | Appeal | Main gap |
