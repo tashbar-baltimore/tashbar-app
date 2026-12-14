@@ -342,3 +342,10 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
 - 09:02 UTC: more from review 25 (pushed, each looked at): closer chase camera on the Chromebook, Yossi 1.45 m tall, about 90 px (#10); the full-lock "floating plank" was the gauge post above water: the lock water is now a little see-through, so the gauge board and its 0/1 read at every level (#16); timber cranes, not red masts (the library crane's vertex colours turned off), and the dock crane works from the right quay, clear of the market (#15); a wrong answer bumps the boat (#17). Game checks FAILS [] (harbour 48 fps at 4x slow CPU after the closer camera, down from 57; phone 60). D8 monkey run at both sizes running (scratchpad mk1/mk2 logs).
   NEXT: monkey result; then rope coil (#14), base-ten flat on the quay (#13), ice look with the clearer water (#8); on order 3's arrival wire it in, rv36, review 26 (NEW art director).
 - 09:28 UTC: D8 monkey run again after the changes: cb 195 actions, phone 645, 0 errors, 0 stuck. Rope coils hemp brown (#14), power-of-ten stacks as slatted crates (#13). Tried gulls drawn in code for D9: they read as white spoons, taken out; ordered two painted gull frames as order 3 items 9-10 (same thread).
+
+### 2026-12-14 ~10:00 UTC: picture order 3 wired in
+- Storm and winter loading covers (title-storm / title-winter, class tlg-hbice).
+- paintTrees kinds cypress, olive, bush: about 45% of the hill pines are now cypresses, every 4th leafy tree is an olive, bushes at half the tree feet.
+- Painted ivy hangs over the wall tops (78%) and geranium flower boxes stand on the rest; the leaf balls show only until the paintings load. Hidden in ice (Z.ivy is now a group).
+- Far hills backdrop ring (radius 330, 6 slices A/B, centre z -110), dark in the storm, hidden in ice.
+- Next: gck + art check results, phone look, then rv36 + review 26 (NEW art director, exact brief, D7/D9/D10, D8 results).
