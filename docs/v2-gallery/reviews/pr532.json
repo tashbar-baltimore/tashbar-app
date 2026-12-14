@@ -27,10 +27,19 @@
  ],
  "change": [
   "Same data and questions as PR 542; the only change is where they live",
-  "All six labs on one menu is what the HoS asked to separate on 2026-11-26, so this fails 'one door, one lesson a day'"
+  "All six labs on one menu is what the HoS asked to separate on 2026-11-26, so this fails 'one door, one lesson a day'",
+  "Appeal is 2 (word cards, long menus) and it duplicates PR 542."
  ],
  "upgrade": [
   "Close it and put the work in PR 542"
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "Same content as PR 542 (memory drills plus skills that need teaching), but crammed into one page with a six-lab menu."
+ },
+ "appeal": {
+  "score": 2,
+  "why": "Same white word-card screens as PR 542, with long menus of 21 locked groups; dense and plain."
+ }
 }

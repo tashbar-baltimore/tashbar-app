@@ -32,5 +32,13 @@
   "Show a cross-section of the board for each bit choice (crack, loose, snug) so he sees why the core hides",
   "Add a 10-screw mixed practice with different sizes and woods"
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Teach it",
+  "why": "Why the bit must hide only the core is a new idea that needs teaching; the bit pick can then be a quick game. The form matches."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "The bit-in-front-of-screw picture and the crack or spin result are vivid and make him curious."
+ }
 }

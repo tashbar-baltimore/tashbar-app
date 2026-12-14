@@ -30,11 +30,20 @@
  "change": [
   "Check is 4 items (2 judge, 2 cut), pass 3 for 2 stars and 4 for 3 stars: under the 6 items, 5 of 6 standard",
   "A printable 'equal-parts-print.html' is a good walk-away: kept",
-  "'Different shapes can be equal parts' is a strong point; the same idea appears in 3 items, vary it"
+  "'Different shapes can be equal parts' is a strong point; the same idea appears in 3 items, vary it",
+  "Fit mismatch: a new idea (equal parts) is taught with almost no teach screens before it asks yes/no."
  ],
  "upgrade": [
   "Add a story: Bubby's kugel for 4 hungry cousins; the boy must make equal parts or someone is upset",
   "Raise the check to 6 items with no hints, and add a new set after a miss"
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Teach it",
+  "why": "Equal parts is a new idea (equal does not mean same shape) that needs a clear model, then practice; a lesson with real cutting suits it, but it is mostly drill-style yes/no and cut items with no teach screens of words."
+ },
+ "appeal": {
+  "score": 3,
+  "why": "Clean 3D chocolate and cake pieces are nice, but the table and plain beige background are bare and every screen looks alike."
+ }
 }

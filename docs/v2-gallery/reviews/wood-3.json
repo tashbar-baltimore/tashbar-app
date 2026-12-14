@@ -27,11 +27,20 @@
   "big moment: marking is mostly a tap on a tape, under 5 real steps of consequence"
  ],
  "change": [
-  "Three 'Mark the ...' check items are identical in form; a boy who learned the pattern gets all three by habit"
+  "Three 'Mark the ...' check items are identical in form; a boy who learned the pattern gets all three by habit",
+  "fit mismatch: a drill skill is given only 3 near-identical repeats; turn the repeats into a timed game round"
  ],
  "upgrade": [
   "Let him drag the square himself and see the saw cut a leaning line and the shelf wobble",
   "Add inspector rounds (spot the leaning line on 8 boards) as the main practice"
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "Squaring a line is a physical method to teach, then marking many boards is drill. Three nearly identical mark items are a mismatch for drill; make them a speed game."
+ },
+ "appeal": {
+  "score": 3,
+  "why": "The square and ruler visuals are clear but plain, with many instruction lines and repeated mark screens."
+ }
 }

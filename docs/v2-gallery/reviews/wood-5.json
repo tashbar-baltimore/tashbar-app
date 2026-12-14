@@ -34,5 +34,13 @@
   "Let a bent or hammered-in nail show its real result (dent, bend, split board) in a nailing sim with 5+ nails of different sizes",
   "Add a mixed round: pick the right fastener for 6 jobs (nail vs screw)"
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "Tap-then-swing is a method to teach, then nail-driving rounds are a game. Only a few nails are offered, so the drill half is thin."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "Hands-on nailing with a clothespin and a dent result is engaging; the learn screens are quieter."
+ }
 }

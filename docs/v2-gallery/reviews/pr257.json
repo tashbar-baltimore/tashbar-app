@@ -36,5 +36,13 @@
   "Make it 3 levels: plain triangles, turned/squished ones, then look-alikes (curvy, 4-sided)",
   "Shuffle the 8 pieces and sizes on every play so a second play is new"
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "Knowing a triangle by its rule is a new idea, taught briefly (count corners, turn it), then finding triangles is a game; the form fits."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "A glossy toy room, a smiling Mendy, big shapes and a green play button; clean and inviting, though the room is the same bare beige throughout."
+ }
 }

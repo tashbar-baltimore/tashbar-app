@@ -36,5 +36,13 @@
   "Add a Tenzi sticker or star on the shelf for each finished job",
   "A short 'Show Mommy' summary at the end of each section"
  ],
- "ready": "Ready for final review"
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Game it",
+  "why": "Adding and carrying are practice after a lesson; a page of live jobs with block pictures is a fine drill, but carrying and borrowing as new ideas are only taught by a one-line 'says' bar."
+ },
+ "appeal": {
+  "score": 3,
+  "why": "Colourful block pictures and a mascot help, but the worksheet look, many small boxes and a toolbar of pens read as homework, not play."
+ }
 }

@@ -1,0 +1,35 @@
+{
+ "id": "pr619",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "tool",
+ "scores": {
+  "skill": "n/a",
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": "n/a",
+  "together": "n/a",
+  "practice": "n/a",
+  "big": "n/a",
+  "mistakes": "n/a",
+  "mixed": "n/a",
+  "check": "n/a",
+  "walkaway": "n/a",
+  "pictures": 4,
+  "words": 4,
+  "replay": "n/a"
+ },
+ "overall": 4,
+ "minutes": "under 1 (one tap)",
+ "missing": [],
+ "change": [
+  "Only index.html changes: one big tile (a-b-g letters on blue, the name 'Kindergarten Kriyah' and 'The Alef-Beis, in 3D games', a green play button). It appears only if k-kriyah/units.js exists on the site, so it is safe to merge before or after the games, and falls back to 'Boys: please use the regular app for now.' otherwise.",
+  "On a phone the tile first ran off the right edge; the builder fixed it and shows screens at both sizes.",
+  "The tile has no picture of the games (just the letters א ב ג), and text inside the picture is a letter tile, which is allowed. Where a boy starts the path (he must open Kriyah, then see a path of stones) is outside this PR."
+ ],
+ "upgrade": [
+  "Show Mendy next to the tile so a K boy knows who he is playing with.",
+  "When more than one piece is live, sort tiles by grade so a K boy sees his game first."
+ ],
+ "ready": "Ready for final review"
+}

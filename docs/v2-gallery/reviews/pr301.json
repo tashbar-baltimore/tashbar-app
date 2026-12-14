@@ -32,5 +32,13 @@
   "Use the real things as the questions themselves ('which of these is a circle?') so every screen teaches",
   "Let a boy collect a treasure per game and see them on his shelf at home"
  ],
- "ready": "Ready for final review"
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Game it",
+  "why": "Naming real shapes in real things is recognition practice, so a game in real worlds is the right form."
+ },
+ "appeal": {
+  "score": 5,
+  "why": "Painted garden, bakery and beach worlds with a real-looking boy and textured shapes (sunflower, wood, polka dots) are far more inviting than the plain toy room."
+ }
 }

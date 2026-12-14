@@ -29,11 +29,20 @@
  "change": [
   "Skill says 'counting out loud' but a boy never says anything: the voice counts and he taps (jump.html drum, opener2.html). Nothing checks he says the words; at minimum add a 'say it with me' pause or a mic-free self-check",
   "Counting past ten is only a bonus (bonus: from 6 to 15), so a boy can pass the unit never counting 11-20; the check (6 rounds, passes at 5 of 6) is 1-10 only",
-  "Tatty's car to shul appears only in Countdown (down.html) and the opener; the hook is not carried through"
+  "Tatty's car to shul appears only in Countdown (down.html) and the opener; the hook is not carried through",
+  "fit: a counting-out-loud skill is played by tapping a drum; no step makes him say the words"
  ],
  "upgrade": [
   "Make Count and Jump a real moving game (jump to the beat, ball hops with a drum he plays) and put Tatty's car in every stop",
   "Let him count the stones to a fresh goal each play so it replays"
  ],
- "ready": "Ready for final review"
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Game it",
+  "why": "Number-word order is mostly practice of words many boys half-know, so a game suits; but the skill says 'out loud' and the game never has him say anything."
+ },
+ "appeal": {
+  "score": 3,
+  "why": "Clean and calm, but every screen is the same row of dot stones with a ball; the drum and car are the only fun items and there is no character or story picture."
+ }
 }

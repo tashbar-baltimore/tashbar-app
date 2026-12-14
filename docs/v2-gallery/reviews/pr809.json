@@ -31,5 +31,13 @@
   "Record the teacher's real letter sounds and use them in every game",
   "Add a 'Mendy's mistake' round (thumbs up or down) so he checks someone else"
  ],
- "ready": "Ready for final review"
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Both",
+  "why": "Each letter is a new skill shown once by Mendy (I do, we do) and then practised in a calm game, which is the right form."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "Calm, clean screens with big letters and real painted pictures and Mendy pointing; a little plain, with a bare sky-and-lawn background until the painted ones arrive."
+ }
 }

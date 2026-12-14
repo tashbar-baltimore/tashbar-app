@@ -35,5 +35,13 @@
   "Add a second and third bench hunt (shop, garage, kitchen) and a mixed round of 'safe or fix it' items so practice reaches 15+",
   "Let him fail the drill START once and see the real result (cut cord, flying board) as a short animation"
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Teach it",
+  "why": "Safety habits are a method and a reason (why glasses, why clamp), so they need teaching, then a spot-the-hazard game for drill. The form matches: teach, then bench hunts."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "Real photos of a boy, a bench and Rabbi Gold with big tap cards make the start-the-drill screen inviting; a few screens are text-heavy."
+ }
 }

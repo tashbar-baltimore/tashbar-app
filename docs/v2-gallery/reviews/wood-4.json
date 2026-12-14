@@ -33,5 +33,13 @@
   "Add a real close-up photo of splinters and scratches at each grit so he sees why each step is needed",
   "More boards with different grain directions (curved, end grain) for practice"
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "Grain and grit order are ideas to teach, and sanding many boards is a natural game. Form matches, with too little repeat play."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "Drag-to-sand with a side-light flashlight is tactile and satisfying; some screens have no real picture."
+ }
 }

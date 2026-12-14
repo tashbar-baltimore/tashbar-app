@@ -1,0 +1,41 @@
+{
+ "id": "pr611",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 4,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 3,
+  "walkaway": "n/a",
+  "pictures": 2,
+  "words": 4,
+  "replay": 3
+ },
+ "overall": 3,
+ "minutes": "about 24 for the whole path (8 games)",
+ "missing": [
+  "pictures: Mommy is in the kitchen story (story8.js sets the table with Mommy), against the picture rules",
+  "pictures: four ordered pictures (shoe, sheep, sock, teapot) were not in art/obj yet; stand-ins (3D sneaker, striped sock, teapot, lamb for sheep) show until they arrive",
+  "practice: Look-Alike Detective 14 cards (Shin/Sin, Ches/Tav), Sound Match 6 cards, Find the Mistake 6 (+demo), review Look-Alikes 14; each game under 15 rounds apart from the detectives"
+ ],
+ "change": [
+  "Picture rule (boys and men only): this unit's story uses a painted woman (Mommy in story8.js). Under the picture rules this needs the lesson creator to see it and allow it as a written exception, or the woman comes out of the story.",
+  "Letter sounds are the computer voice ('buh', 'vuh') with a small on-screen note 'The letter sounds are the computer voice for now'; audio/sounds.json is empty, so the sound half of the skill is taught by a robot until the rebbe's recording is in.",
+  "Mastery check: 'Show what you know' passes at 6 of 9 (2 stars, 67%) and 3 stars needs 8 of 9; the standard is 5 of 6. A missed question comes back once but is not counted, and a fail gives the same questions, not a new set; each question is a 3-way tap (a guess is right 1 time in 3).",
+  "Hard letters: Shin/Sin differ only by dot side and Sin/Sav/Samech all say s; the unit handles this well (dots in the story, 'Shin has its dot on the right. Sin has its dot on the left.') but Sav appears only at the end of Sound Match and the story, so Sav gets least practice.",
+  "Sound Match accepts a picture for every letter with the same sound (sun for Samech or Sin), which is correct but should be told to the boy, not left to chance."
+ ],
+ "upgrade": [
+  "Dot Builder (the next PR) is the fun part: let him drag the dot from the right to the left head to make Sin and see Shin turn into Sin.",
+  "Record Shin and Sin sounds so 'sh' and 's' are real."
+ ],
+ "ready": "Needs work"
+}

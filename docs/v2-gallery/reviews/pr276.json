@@ -1,0 +1,40 @@
+{
+ "id": "pr276",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 3,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 3,
+  "together": "n/a",
+  "practice": 4,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 3,
+  "walkaway": "n/a",
+  "pictures": 4,
+  "words": 4,
+  "replay": 3
+ },
+ "overall": 4,
+ "minutes": "about 24 for the whole path (8 games)",
+ "missing": [
+  "teach: four new letters (Tes, Yud, Kaf, Chaf) in one story: Tes and Yud get one screen each with a picture, and Chaf has no picture and no sound apart from 'the sound at the start of challah'",
+  "skill: Chaf's and Ches's 'ch' sound is never asked in the check",
+  "practice: Look-Alike Detective 14 cards, Sound Match 7 cards (+Chaf at the end), Letter Hunt review 7 finds, Find the Mistake 6, bonus 4 rounds (34 drops); each game alone under 15 rounds apart from the bonus"
+ ],
+ "change": [
+  "Letter sounds are the computer voice ('buh', 'vuh') with a small on-screen note 'The letter sounds are the computer voice for now'; audio/sounds.json is empty, so the sound half of the skill is taught by a robot until the rebbe's recording is in. Chaf/Ches use no real sound at all.",
+  "Mastery check: 'Show what you know' passes at 6 of 9 (2 stars, 67%) and 3 stars needs 8 of 9; the standard is 5 of 6. A missed question comes back once but is not counted, and a fail gives the same questions, not a new set; each question is a 3-way tap (a guess is right 1 time in 3).",
+  "The new cues are good but thin for the youngest: 'Tes is the round one' and 'Yud is the little one' tell a boy size, not shape; Kaf has a dot, Chaf has none, so Chaf needs the dot rule every time (same pattern as Beis/Veis, which is good).",
+  "The dot arrow/ring is used correctly (ring at dot place, arrow at shape differences)."
+ ],
+ "upgrade": [
+  "Show Chaf with a real hook (a picture of a challah and a hand that says 'ch') once the recording is in.",
+  "Give Yud its own 'tiny letter' hunt where he finds the smallest letter among big ones."
+ ],
+ "ready": "Ready for final review"
+}

@@ -31,11 +31,20 @@
  "change": [
   "Page is one big grid of 6 items that all have 'Today' pills; no sense of one lesson with a story. Six daily items is a plan idea more than a full lesson",
   "Words use English meanings plus Hebrew, warm enough; line edit grade 2 text 'Read it like: Is...? Am I...? Isn't...?'",
-  "Pesukim that write out a Divine Name were left out: good"
+  "Pesukim that write out a Divine Name were left out: good",
+  "Fit mismatch: prefixes, trop and pasuk reading need real teaching but get card lessons; appeal is 2 (word lists, no pictures)."
  ],
  "upgrade": [
   "Open each item with a 20-second picture story of a pasuk so it has a hook",
   "Give a boy a 'pasuk I can read' card at the end of Pasuk Workshop to show his father"
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "Milim and shorashim are memory work a game could drill, but prefixes, stop signs and pasuk skills need real teaching; the page makes all six as card lessons and quizzes, so the memory items are fine and the rest are under-taught."
+ },
+ "appeal": {
+  "score": 2,
+  "why": "Mostly white cards of Hebrew and English words with a yellow Next; clear, but no pictures on five of six items, so it reads as a word list."
+ }
 }

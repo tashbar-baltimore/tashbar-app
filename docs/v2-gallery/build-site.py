@@ -8,7 +8,7 @@ SITE = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 pieces = json.load(open(os.path.join(HERE, 'pieces.json')))
 caps = {}
-for f in glob.glob(os.path.join(sys.argv[2], '*.json')):
+for f in sorted(glob.glob(os.path.join(sys.argv[2], '*.json'))):  # later files (zz-live-*) replace earlier captures
     for m in json.load(open(f)):
         caps[m['id']] = m
 e = html.escape

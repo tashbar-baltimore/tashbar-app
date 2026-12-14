@@ -29,11 +29,20 @@
  ],
  "change": [
   "Teach 'Watch me' is seven steps shown at once in one screen; with only one worked boy before he serves, 2 worked examples with why are missing",
-  "'Who's right' (slow screen: wait for Buy) is right but only one idea is taught about money"
+  "'Who's right' (slow screen: wait for Buy) is right but only one idea is taught about money",
+  "fit mismatch: a drill skill is given only 3 near-identical repeats; turn the repeats into a timed game round"
  ],
  "upgrade": [
   "Run a real line of 6 boys with different carts and balances, including one who cannot afford his cart",
   "Show the kiosk's receipt and the staff 'Void last sale' result so a wrong move has a visible consequence"
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "The seven-step sale is a procedure to teach once, then serving boys is ideal for a game. A mismatch: only three serves, so the drill is too short for the form."
+ },
+ "appeal": {
+  "score": 3,
+  "why": "The kiosk widget is neat and looks real, but 11 of 13 screens are widget and words with few pictures."
+ }
 }

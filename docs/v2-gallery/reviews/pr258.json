@@ -1,0 +1,40 @@
+{
+ "id": "pr258",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 4,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 3,
+  "walkaway": "n/a",
+  "pictures": 4,
+  "words": 4,
+  "replay": 3
+ },
+ "overall": 4,
+ "minutes": "about 20 for the whole path (7 games, 2-4 each); no single game over 4",
+ "missing": [
+  "practice: each game alone is short: Look-Alike Detective 8 cards, Letter Hunt 7 finds (4 Beis + 3 Veis), Find the Mistake 6 rounds (+1 demo), Feel the Shape 3 letters; the 15+ rounds is met only across the unit (about 60 taps with letter rain's 27)",
+  "check: pass is 6 of 9, needs 5 of 6 with a fresh set on a miss",
+  "replay: a star count and a locked bonus round are the only reasons to come back; decks are random, which helps, but nothing new appears"
+ ],
+ "change": [
+  "Letter sounds are the computer voice ('buh', 'vuh') with a small on-screen note 'The letter sounds are the computer voice for now'; audio/sounds.json is empty, so the sound half of the skill is taught by a robot until the rebbe's recording is in.",
+  "Mastery check: 'Show what you know' passes at 6 of 9 (2 stars, 67%) and 3 stars needs 8 of 9; the standard is 5 of 6. A missed question comes back once but is not counted, and a fail gives the same questions, not a new set; each question is a 3-way tap (a guess is right 1 time in 3).",
+  "Teaching is one story (Alef, Beis house-and-dot, Veis nobody-home, chant, tap each) plus Feel the Shape; it does teach, but the story line 'Alef is quiet. It waits for its nekudah.' uses a word ('nekudah') K boys have not met, and 'Abba starts with Alef' then 'Alef is quiet' may confuse a 5-year-old (sound vs name).",
+  "Hunt/Detective rely on Mendy's house metaphor (dot = someone home); Veis is taught only as 'no dot'; fine, but nothing ties Veis to its sound 'v' besides the robot."
+ ],
+ "upgrade": [
+  "Let Mendy walk through the real cheder and have the rebbe's recorded voice say each sound; sounds are what he takes home.",
+  "Add a short 'Beis or Veis?' speed lap with a streak counter and a new Mendy sticker each time, so he has a reason to replay."
+ ],
+ "ready": "Ready for final review"
+}

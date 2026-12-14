@@ -33,5 +33,13 @@
   "Add easier-to-harder boards (whole inch, half, quarter, eighths) as 10+ more reads, with a mixed set of reading and measuring a gap",
   "Show Yosef's shelf actually cut to the boy's numbers so a wrong reading makes a visibly too-short board"
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "Reading quarter inches needs a taught two-step method, then fast repeated reads are ideal for a game. The piece teaches well but has too few reads; a read-and-cut game would fill practice."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "Interactive tape with a pull-and-read feel is inviting and mostly pictures, though several screens carry a lot of instruction text."
+ }
 }
