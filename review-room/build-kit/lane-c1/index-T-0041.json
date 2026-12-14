@@ -1,0 +1,122 @@
+{
+ "job": "T-0041",
+ "file": "lessons/T-0041.json",
+ "subject": "Reading",
+ "grade": "6",
+ "unit": "Grade 6 · Arguments",
+ "kind": "Story Case",
+ "title": "Claim Spotter: Keep The Beacon on Paper",
+ "from1": "READ.COMP.L07.04 “Claim Spotter”",
+ "version": 1,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "",
+ "summary": "Grade 6 step of the “Comparing texts and arguments” ladder (after T-0040). He traces a real argument, Akiva Feldman's editorial “Keep The Beacon on Paper”: the claim, each reason, the evidence behind each reason, the point Akiva gives to the other side, how he answers it, and the one claim with nothing behind it. Then Eli's reply with help, and a new letter alone.",
+ "changes": [
+  "He traces one whole real argument, one part a page, instead of 1.0's single short article with labels to sort.",
+  "Every question is pick and prove: he picks the answer, said in other words, then taps the sentence that proves it.",
+  "Each step of an argument gets its own page: the claim, evidence for a reason, the point the writer gives up, the kind of evidence, a claim with nothing behind it, a backed answer to the other side, and an answer to a charge against the writer.",
+  "Wrong choices are tempting on purpose: the other side's claim, evidence that backs a different reason, a number that is not there, and 'paper costs less' when Akiva says it costs a little more.",
+  "Twins on a class-trip argument after a shown answer; a because screen where he proves the money answer is backed, with Akiva's exact words.",
+  "The new case is Eli's real reply: his reason on speed, his thinner evidence on cost, and his own wish for a second price. The last case is a new letter about a yeshiva garden, alone; tomorrow's case is a student-council note about a water fountain."
+ ],
+ "kept": [
+  "The same skill and path place (READ.COMP.L07.04 Claim Spotter).",
+  "1.0's big idea: the claim is the engine; reasons and evidence are the cars; a claim with nothing behind it is not backed.",
+  "1.0's moves: find the claim, match evidence to reasons, answer the other side, spot the unsupported claim. 1.0's fish tank returns as the Watch me."
+ ],
+ "open": [
+  "The fish tank, the review, the twins, the garden letter and the fountain note were written for this lesson and need a fairness check.",
+  "The check picture and tomorrow's picture show only after he answers. The HoS wants no empty picture boxes (a scene picture first, the answer picture as a reveal); that waits on a player and checker change by the Review Room owner.",
+  "Grade 6-8 typed sentence: waits on a player change.",
+  "Not yet scored by a fresh reviewer."
+ ],
+ "before": {
+  "teach": {
+   "text": "Avrohom's article “Our Yeshiva Needs a Lending Library” with a train model: the claim is the engine, reasons and evidence are the cars; he labels each part.",
+   "note": "From the 1.0 source (packs/ReadMore.html). No screenshot."
+  },
+  "practice": {
+   "text": "Label the parts of a fish tank argument; find the counterargument and its answer; tap the claim with no support.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "A miss shows the right label and moves on.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "A short bike-helmet argument with tap questions.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0041-after-teach.png",
+   "note": "Watch me, once, on Moshe's fish tank note: the claim, two backed reasons, and one reason with nothing behind it."
+  },
+  "practice": {
+   "img": "shots/T-0041-after-practice.png",
+   "note": "Which claim here has nothing behind it? He picks, then taps Akiva's guess that fast posting means careless checking. The traps are facts Akiva can know."
+  },
+  "miss": {
+   "img": "shots/T-0041-after-miss.png",
+   "note": "A miss teaches the move: is it a fact you could check, or only a guess about what will happen?"
+  },
+  "check": {
+   "img": "shots/T-0041-after-check.png",
+   "note": "A new letter about a yeshiva garden, alone: the claim, the reason with nothing behind it, and the answer to the other side. No hints, scored on the first try."
+  }
+ },
+ "audit": {
+  "verdict": "Builder's notes: 1.0 had the right big idea (the claim is the engine) but he labeled parts of one short article. v1 has him trace a whole real editorial, prove every answer, tell backed from not backed, and see how a fair writer answers the other side, then do it alone on a new letter. Not yet reviewed.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 6 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: claim, reasons, evidence, the other side",
+     "Yes, plus which claims are backed and how the other side is answered",
+     "Trace an argument and its claims; tell claims backed by reasons and evidence from those that are not (RI.6.8)"
+    ],
+    [
+     "Reading",
+     "One short article",
+     "About 800 words: an editorial, its reply, a new letter",
+     "A whole Grade 6 argument"
+    ],
+    [
+     "Questions",
+     "Labels and taps",
+     "Twelve pick-and-prove questions, three more alone",
+     "Each answer proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "A short tap check",
+     "Three pick-and-prove questions on a new letter, then tomorrow",
+     "An unseen text, and again the next day"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Grade 5 (T-0040): several accounts and which to trust for which fact. Grade 6 (this): trace one argument; backed or not. Grade 7 (T-0042): how two authors shape one topic."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Keep The Beacon on Paper and Eli Answers: Tashbar library text C68.ARG.01.",
+     "Pictures: Tashbar art library."
+    ]
+   }
+  ]
+ }
+}
