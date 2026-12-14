@@ -97,7 +97,9 @@ button:disabled{opacity:.45;cursor:default}
 .spot{position:absolute;min-height:0;padding:0;border:3px solid transparent;background:transparent;border-radius:12px}.spot:hover{border-color:rgba(246,197,19,.7)}.spot.found{border-color:var(--ok);background:rgba(31,122,61,.18);opacity:1}
 .pin{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--tape);border:3px solid #2a1d12;color:#2a1d12;font-weight:700;display:grid;place-items:center;transition:opacity .3s}.pin.off{opacity:0}
 .lineup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pick{display:grid;justify-items:center;gap:4px;padding:10px;font-weight:700}.pick svg{width:100%;max-width:170px}.pick.on{border-color:var(--tape2);background:var(--band)}
-@media(max-width:700px){.figpanel{grid-template-columns:1fr;justify-items:center}}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two figure{margin:0;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px}.two figcaption{text-align:center}
+@media(max-width:700px){.two{grid-template-columns:1fr}.figpanel{grid-template-columns:1fr;justify-items:center}}
 @media(max-width:700px){.hero,.opening{grid-template-columns:1fr}.who{grid-template-columns:1fr}.say{font-size:18px}}
 </style>
 </head>
@@ -109,7 +111,7 @@ const BOARD_URL='https://claude.ai/artifact/6ceRvfGZBcnc82XEN8sQgd';
 const COURSE=[
  {t:'Safety First',c:'I can dress and set up safely before I use any tool.',id:'safety-first'},
  {t:'Measure Twice',c:'I can read a tape measure to the quarter inch.',id:'measure-twice'},
- {t:'Mark It Square',c:'I can mark a straight, square cut line.'},
+ {t:'Mark It Square',c:'I can mark a straight, square cut line.',id:'mark-square'},
  {t:'Sand With the Grain',c:'I can sand a board smooth without scratches.'},
  {t:'Hammer a Nail',c:'I can start and drive a nail safely.'},
  {t:'Pilot Holes and Screws',c:'I can pick the right drill bit for a screw.'},
@@ -319,7 +321,7 @@ function spotPic(src,alt,spots){return `<div class="spotpic"><img src="${src}" a
 function pickRow(items,right,fbOk,fbNo,onDone,check){/* items: html strings in .pick buttons */
  let m=0;document.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const fb=$('#fb'),ok=+b.dataset.pk===right;
   if(check){document.querySelectorAll('[data-pk]').forEach(x=>x.disabled=true);b.classList.add('on');onDone(ok);return;}
-  if(ok||m>=1){document.querySelectorAll('[data-pk]').forEach(x=>x.disabled=true);document.querySelector(`[data-pk="${right}"]`).classList.add('yes');fb.className='fb ok';fb.textContent=fbOk;onDone(ok&&m==0);}
+  if(ok||m>=1){document.querySelectorAll('[data-pk]').forEach(x=>x.disabled=true);document.querySelector(`[data-pk="${right}"]`).classList.add('tile','yes');fb.className='fb ok';fb.textContent=fbOk;onDone(ok&&m==0);}
   else{m++;b.disabled=true;fb.className='fb no';fb.textContent=fbNo[+b.dataset.pk]||'Look again.';}});}
 const BENCH=[
  {a:'The saw',b:[2,62,42,20],t:'The saw hangs off the edge.',f:'Lay it flat, teeth away from you, back from the edge. A falling saw cuts feet.'},
@@ -411,6 +413,120 @@ S.push(()=>{const right=log.check.filter(c=>c.ok).length;
  $('#next').onclick=()=>{location.hash='home';};});
 }
 
+/* ---------- Lesson 3: Mark It Square ---------- */
+const BW=10.5,BY=24,BH=126;
+function svgPt(svg,e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse());}
+/* o: v (V mark, inches), line (0..1 drawn), lineAt, xSide ('keep'|'waste'), sq (square at, inches), rot (lean, degrees), fat, hits ('tape'|'sides'|'learn'), pen */
+function markSVG(o){const at=o.lineAt??o.v;let s=`<svg class="tape" viewBox="${-.8*U} ${o.pen?-70:0} ${11.8*U} ${o.pen?284:214}" role="img" aria-label="${o.aria||'A board with a tape along its bottom edge'}">`;
+ s+=`<rect class="board" x="0" y="${BY}" width="${BW*U}" height="${BH}" rx="3"/>`;
+ for(let i=0;i<5;i++){const yy=BY+16+i*24;s+=`<path class="grain" d="M6 ${yy} C ${BW*U*.3} ${yy-7}, ${BW*U*.6} ${yy+8}, ${BW*U-6} ${yy-2}"/>`;}
+ s+=`<rect class="blade" x="0" y="${BY+BH}" width="${BW*U}" height="44"/>`+ticks(0,BW,BY+BH,false)+`<path class="hook" d="M-7 ${BY+BH-20} h7 v64 h-7z"/>`;
+ if(o.line>0){const x2=o.rot?at*U-Math.tan(o.rot*Math.PI/180)*BH*o.line:at*U;s+=`<line x1="${at*U}" y1="${BY}" x2="${x2}" y2="${BY+BH*o.line}" stroke="#2a1d12" stroke-width="${o.fat?14:3}" ${o.fat?'stroke-opacity=".55" stroke-linecap="round"':''}/>`;}
+ if(o.v!=null)s+=`<path d="M${o.v*U-10} ${BY+BH-20} L${o.v*U} ${BY+BH} L${o.v*U+10} ${BY+BH-20}" stroke="#2a1d12" stroke-width="3.5" fill="none" stroke-linejoin="round"/>`;
+ if(o.xSide){const cx=o.xSide=='waste'?(at+BW)/2:at/2;s+=`<path d="M${cx*U-16} ${BY+BH/2-16} l32 32 M${cx*U+16} ${BY+BH/2-16} l-32 32" stroke="#d6262b" stroke-width="5" stroke-linecap="round"/>`;}
+ if(o.sq!=null){const r=o.rot||0;s+=`<g id="sq" class="grab" transform="translate(${o.sq*U},0) rotate(${r} 0 ${BY})"><rect x="-8" y="${BY-22-(r?10:0)}" width="${3.2*U}" height="22" rx="4" fill="#3a3f47"/><rect x="0" y="${BY-(r?10:0)}" width="${.9*U}" height="${BH+6}" fill="#c3ccd5" fill-opacity=".85" stroke="#4b5560" stroke-width="2"/><line x1="1" x2="1" y1="${BY}" y2="${BY+BH}" stroke="#2f6db5" stroke-width="2.5"/></g>`;}
+ if(o.pen)s+=`<g id="pen" class="grab${o.line?'':' pulse'}" transform="translate(${at*U},${BY+BH*(o.line||0)})"><path d="M0 0 l-7 -16 v-58 h14 v58 Z" fill="#f2a33a" stroke="#8a5a1a" stroke-width="2"/><path d="M0 0 l-4 -9 h8 Z" fill="#2a1d12"/><rect x="-7" y="-82" width="14" height="10" fill="#e88" /></g>`;
+ if(o.hits=='tape')s+=`<rect class="hit" id="tapehit" x="0" y="${BY+BH-24}" width="${BW*U}" height="70"/>`;
+ if(o.hits=='sides')s+=`<rect class="hit side" data-side="keep" x="0" y="${BY}" width="${at*U}" height="${BH}"/><rect class="hit side" data-side="waste" x="${at*U}" y="${BY}" width="${(BW-at)*U}" height="${BH}"/>`;
+ if(o.labels)s+=o.labels;
+ return s+'</svg>';}
+function markEx(box,len,mode,done){
+ const st={step:0,v:null,at:len,sq:Math.min(len+2.5,9.5),line:0,x:null,vMiss:0,xMiss:0};
+ const fb=(c,t)=>{const f=box.querySelector('#fb');f.className='fb '+c;f.textContent=t;};
+ function draw(msg){const tips=[`Find ${say(Math.floor(len),Math.round((len%1)*4))} on the tape. Tap there to mark a V.`,'Slide the square until the blue edge of its blade touches the tip of your V.','Drag the pencil down along the blade.','Put an X on the waste: the part Yosef does not need.'];
+  box.innerHTML=`<div class="chips">${['Mark a V','Set the square','Draw','X the waste'].map((t,i)=>`<span class="chip${i==st.step?' now':i<st.step?' did':''}">${i<st.step?'✓ ':''}${t}</span>`).join('')}</div><p class="say">${st.step<4?tips[st.step]:''}</p>
+  <div class="panel">${markSVG({v:st.v,lineAt:st.at,line:st.line,xSide:st.x,sq:st.step==1||st.step==2?st.sq:null,pen:st.step==2,hits:st.step==0?'tape':st.step==3?'sides':null})}
+  ${st.step==1?`<div class="row" style="justify-content:center"><button class="tile" id="lf" aria-label="Slide left">◀</button><button class="tile" id="rt" aria-label="Slide right">▶</button></div>`:''}</div><p class="fb" id="fb"></p>`;
+  if(msg)fb(msg[0],msg[1]);
+  const svg=box.querySelector('svg');
+  const th=box.querySelector('#tapehit');if(th)th.onclick=e=>{const x=Math.round(svgPt(svg,e).x/U*4)/4;
+   if(x===len){st.v=x;st.step=1;draw(['ok','Good V! Its tip points right at '+say(Math.floor(len),Math.round((len%1)*4))+'.']);}
+   else{st.vMiss++;if(mode=='check'){st.v=x;st.at=x;st.sq=Math.min(x+2.5,9.5);st.step=1;draw();return;}
+    st.v=x;draw(['no',mode=='we'||st.vMiss>1?`That V is at ${say(Math.floor(x),Math.round((x%1)*4))}. Find the ${Math.floor(len)}, then count the short lines after it.`:'Not quite. Read the tape again, the way you did in Measure Twice.']);st.v=null;}};
+  const sq=box.querySelector('#sq');
+  const setSq=x=>{st.sq=Math.max(.25,Math.min(9.5,x));sq.setAttribute('transform',`translate(${st.sq*U},0)`);};
+  const land=()=>{st.sq=Math.round(st.sq*4)/4;if(st.sq===st.at){st.step=2;draw(['ok','The blade touches your V, and the lip is tight on the edge. Now draw!']);}else{setSq(st.sq);if(mode!='check')fb('no',st.sq<st.at?'Too far left. Slide right to your V.':'Slide left until the blue edge touches the V.');}};
+  if(sq&&st.step==1){sq.onpointerdown=e=>{sq.setPointerCapture(e.pointerId);const off=svgPt(svg,e).x/U-st.sq;sq.onpointermove=ev=>setSq(svgPt(svg,ev).x/U-off);sq.onpointerup=()=>{sq.onpointermove=null;land();};};
+   box.querySelector('#lf').onclick=()=>{setSq(st.sq-.25);land();};box.querySelector('#rt').onclick=()=>{setSq(st.sq+.25);land();};}
+  const pen=box.querySelector('#pen');
+  if(pen){const grow=()=>{const t0=performance.now(),l0=st.line;const f=t=>{st.line=Math.min(1,l0+(t-t0)/500);if(st.line<1)requestAnimationFrame(f);else{st.line=1;st.step=3;draw(['ok','A straight line, square to the edge.']);return;}const ln=svg.querySelector('line[stroke-width="3"]');if(ln)ln.setAttribute('y2',BY+BH*st.line);pen.setAttribute('transform',`translate(${st.at*U},${BY+BH*st.line})`);};requestAnimationFrame(f);};
+   pen.onpointerdown=e=>{pen.setPointerCapture(e.pointerId);let moved=false;
+    if(!svg.querySelector('line[stroke-width="3"]'))svg.querySelector('#sq').insertAdjacentHTML('beforebegin',`<line x1="${st.at*U}" x2="${st.at*U}" y1="${BY}" y2="${BY}" stroke="#2a1d12" stroke-width="3"/>`);
+    pen.onpointermove=ev=>{moved=true;st.line=Math.max(st.line,Math.min(1,(svgPt(svg,ev).y-BY)/BH));svg.querySelector('line[stroke-width="3"]').setAttribute('y2',BY+BH*st.line);pen.setAttribute('transform',`translate(${st.at*U},${BY+BH*st.line})`);if(st.line>=.96){pen.onpointermove=null;st.line=1;st.step=3;draw(['ok','A straight line, square to the edge.']);}};
+    pen.onpointerup=()=>{pen.onpointermove=null;if(st.step==2)grow();};};}
+  box.querySelectorAll('.side').forEach(h=>h.onclick=()=>{const sd=h.dataset.side;
+   if(sd=='waste'){st.x='waste';st.step=4;draw();finish();}
+   else{st.xMiss++;if(mode=='check'){st.x='keep';st.step=4;draw();finish();return;}fb('no','That side is '+PIECES_NOW+'. Yosef needs it! The X goes on the part he throws away.');}});
+ }
+ let PIECES_NOW='the piece Yosef keeps';
+ function finish(){const ok=st.vMiss==0&&st.xMiss==0;if(mode=='check'){setTimeout(()=>done(ok,st.at),500);return;}
+  fb('ok','Marked! Yosef can cut right on your line.');box.insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="nx">Next</button></div>');box.querySelector('#nx').onclick=()=>done(ok);}
+ draw();}
+
+function buildSquare(){
+const SQ='wood-square-pencil-board.webp',SQA='A metal square lies on a pine board with its thick lip against the edge, and a pencil stands beside its blade';
+const mmission=i=>'<div class="mission"><div><b>Board '+(i+1)+' of 6: '+PIECES[i].n+', '+say(Math.floor(PIECES[i].len),Math.round((PIECES[i].len%1)*4))+'.</b><br>Mark it right and Yosef can cut it.</div>'+shelfSVG()+'</div>';
+S.push(()=>shell(`<div class="opening"><div><p class="kick">Woodshop Basics · Lesson 3</p><h1>Mark It Square</h1>
+<p class="say">A crooked line makes a wobbly shelf. A square line makes boards fit tight.</p>
+<div class="goal"><b>Your job today:</b> You measured Yosef's six boards. Now mark each cut line, so his saw goes exactly where it should.</div>
+<div class="goal"><b>Today:</b> I can mark a straight, square cut line.</div>
+<p class="tag">Builds on: Measure Twice (lesson 2). Next: Sand With the Grain.</p></div>
+<img src="${SQ}" alt="${SQA}"></div>`,'Start'));
+
+S.push(()=>{shell(`<p class="kick">Warm-up from Measure Twice</p><h2>Find 3 and ½</h2><p class="say">You need a true number before you mark. Tap the line for 3 and ½ inches.</p>
+ <div class="panel">${tape({hooked:true,pulled:4.4,from:-.4,to:4.6,caseOn:false,hits:true,aria:'Four inches of a tape measure'})}</div><p class="fb" id="fb"></p>`);
+ let m=0;document.querySelectorAll('svg .hit').forEach(h=>h.onclick=()=>{const x=+h.dataset.x,fb=$('#fb');
+  if(x===3.5){document.querySelectorAll(`.tick[data-x="3.5"]`).forEach(l=>l.classList.add('lit'));fb.className='fb ok';fb.textContent='Yes! Past the 3, on the middle line. That is 3 and ½.';addNext();}
+  else{m++;fb.className='fb no';fb.textContent=m<2?'Find the 3 first. Then the middle line before the 4.':'It is the middle-size line halfway between 3 and 4.';}});});
+
+S.push(()=>{const seen=new Set();const info={lip:['The lip','The thick part. Press it tight against the edge of the board.'],blade:['The blade','The thin part. It lies across the board at a perfect corner, like the corner of a page.'],v:['The V','Mark your spot with a small V. Its tip shows the exact place. A dot can get lost.'],x:['The X','The X goes on the waste, the part you do not need. Then nobody cuts on the wrong side.']};
+ const lab=`<rect class="hit" data-p="lip" x="${3.8*U}" y="0" width="${3.4*U}" height="26"/><rect class="hit" data-p="blade" x="${4*U}" y="${BY+4}" width="${.9*U}" height="${BH-8}"/><rect class="hit" data-p="v" x="${3.6*U}" y="${BY+BH-30}" width="${.8*U}" height="32"/><rect class="hit" data-p="x" x="${6.6*U}" y="${BY+30}" width="${1.4*U}" height="${BH-60}"/>`;
+ shell(`<p class="kick">Learn</p><h2>The square and two marks</h2><p class="say">Tap the lip, the blade, the V and the X. Find out what each one does.</p>
+ <div class="panel">${markSVG({v:4,lineAt:4,line:1,xSide:'waste',sq:4,labels:lab,aria:'A square on a board: its lip on the top edge, its blade across the board, a V at 4 inches and an X on the waste'})}</div>
+ <p class="fb" id="fb">Tap a part.</p><p class="tag" id="cnt">Found 0 of 4.</p>`);
+ document.querySelectorAll('.hit[data-p]').forEach(h=>h.onclick=()=>{const p=h.dataset.p;seen.add(p);document.querySelectorAll('.hit').forEach(x=>x.classList.toggle('lit2',x.dataset.p==p));
+  $('#fb').className='fb';$('#fb').innerHTML=`<b>${info[p][0]}.</b> ${info[p][1]}`;$('#cnt').textContent=`Found ${seen.size} of 4: lip, blade, V, X.`;if(seen.size==4)addNext();});});
+
+S.push(()=>{const st=[{v:5},{v:5,sq:5},{v:5,sq:5,line:1,lineAt:5},{v:5,line:1,lineAt:5,xSide:'waste'}];
+ const steps=['Measure 5 inches. Mark a small <b>V</b> right at 5.','Press the <b>lip</b> tight on the top edge. Slide the blade to the V.','Draw along the <b>blade</b>, with a sharp pencil.','Put an <b>X</b> on the waste side. Done!'];let n=0;
+ shell(`<p class="kick">Watch me</p><h2>A line at 5 inches</h2><p class="say">Dovid needs a cut line 5 inches from the end. Watch me mark it.</p>
+ <div class="panel" id="wm">${markSVG(st[0])}</div><ol class="steps">${steps.map((s,i)=>`<li class="${i?'dim':''}">${s}</li>`).join('')}</ol><div class="nav"><button class="go" id="more">Show the next step</button></div>`);
+ $('#more').onclick=function(){n++;$('#wm').innerHTML=markSVG(st[n]);document.querySelectorAll('.steps li')[n].classList.remove('dim');if(n==3){this.textContent='Next';this.onclick=go;}};});
+
+S.push(()=>{shell(`<p class="kick">Who's right?</p><h2>Close enough?</h2><p class="say">Tuvia and Meir each drew a line at 4 inches. Tuvia held his square near the edge, not on it. "Close enough," he says. Meir says, "Your line leans. The shelf will wobble."</p>
+ <div class="two"><figure><figcaption><b>Tuvia's square</b></figcaption>${markSVG({v:4,sq:4,rot:7,line:1,lineAt:4,aria:'Tuvia: the lip is tilted off the edge and his line leans'})}</figure><figure><figcaption><b>Meir's square</b></figcaption>${markSVG({v:4,sq:4,line:1,lineAt:4,aria:'Meir: the lip is tight on the edge and his line is straight across'})}</figure></div>
+ <div class="who"><button data-pk="0">Tuvia is right: close enough.</button><button data-pk="1">Meir is right: the line leans.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'Meir is right. When the lip comes off the edge, the blade tilts and the line leans. A leaning cut makes a wobbly shelf. Lip tight, every time.',{0:'Look at Tuvia\'s line. Does it go straight across, or does it lean?'},()=>addNext());});
+
+S.push(()=>{shell(`<p class="kick">We do it together</p><h2>Mark the brace</h2>${mmission(0)}<div id="ex"></div>`);markEx($('#ex'),6.25,'we',()=>{have.add(0);go();});});
+[3.5,8.75].forEach((len,i)=>S.push(()=>{shell(`<p class="kick">Your turn · ${i+1} of 3</p><h2>Mark ${PIECES[i+1].n}</h2>${mmission(i+1)}<div id="ex"></div>`);markEx($('#ex'),len,'you',ok=>{log.you.push(ok);have.add(i+1);go();});}));
+
+S.push(()=>{shell(`<p class="kick">Your turn · 3 of 3</p><h2>What went wrong?</h2><p class="say">Meir marked this board. His V is right and his X is on the waste. But Yosef cannot tell where to cut.</p>
+ <div class="panel">${markSVG({v:4.5,line:1,lineAt:4.5,xSide:'waste',fat:true,aria:'A board with a very wide, fuzzy line at 4 and a half inches'})}</div>
+ <p><b>Tap the reason.</b></p><div class="who" style="grid-template-columns:1fr"><button data-pk="0">His pencil was dull. The line is too fat to cut on.</button><button data-pk="1">His X is on the wrong side.</button><button data-pk="2">He forgot to mark a V.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,0,'Yes. A fat line is about ¼ inch wide. Where is the real line: the left side, the middle or the right? Sharpen the pencil and keep it tight against the blade.',{1:'Look again: the X is on the waste, the right side. What else is wrong?',2:'Look at the bottom edge: the V is there. What about the line itself?'},ok=>{log.you.push(ok);addNext();});});
+
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Mark three boards. No hints this time. You will see how you did at the end.</p>`,'Start the check'));
+[5.75,7.25,1.5].forEach((len,i)=>S.push(()=>{shell(`<p class="kick">Check · board ${i+1} of 3 · no hints</p><h2>Mark ${PIECES[i+3].n}</h2>${mmission(i+3)}<div id="ex"></div>`);markEx($('#ex'),len,'check',(ok,at)=>{log.check.push({len,ok,at});if(ok)have.add(i+3);go();});}));
+
+S.push(()=>{const right=log.check.filter(c=>c.ok).length;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 3</div><h2>${right==3?'You can mark a square line!':right==2?'Almost there!':'Let\'s practise once more.'}</h2></div>
+ <div class="panel" style="text-align:center"><div style="max-width:220px;margin:0 auto">${shelfSVG(have.size==6)}</div><p>${have.size==6?'Every line is marked. Yosef cuts, and the boards fit tight!':'Dashed boards need marking again: V on the number, X on the waste.'}</p></div>
+ <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} The line at ${say(Math.floor(c.len),Math.round((c.len%1)*4))}. ${c.ok?'V and X both right.':c.at!==c.len?'Your V was at '+say(Math.floor(c.at),Math.round((c.at%1)*4))+'.':'The X goes on the waste, the part Yosef does not need.'}</li>`).join('')}</ul></div>
+ <div class="goal"><b>I can</b> mark a straight, square cut line. <b>V</b> for the spot, <b>lip</b> on the edge, pencil on the <b>blade</b>, <b>X</b> for the waste.</div>
+ <div class="panel"><h3>At home, with a grown-up</h3><p>Take a piece of thick cardboard, a sharp pencil and a square (or a book's corner). Measure 4 inches, mark a V, and draw a square line. Put an X on the waste. Only a grown-up cuts. Weekdays only: no marking or measuring on Shabbos or Yom Tov.</p></div>
+ <p class="tag">Tomorrow: one board from today comes back as a warm-up. Next lesson: Sand With the Grain.</p>
+ <div class="panel"><h3>For reviewers: what changed from 1.0</h3><ul>
+ <li>1.0 had 26 word taps (order, sort, match, type). Now he marks real boards: a V on the tape, slides the square to it, draws along the blade, and puts an X on the waste.</li>
+ <li>1.0 had text where pictures should be. Now: a real photo of a square on a board (Pixabay), and the board and square drawn in code.</li>
+ <li>The same six boards as Measure Twice, so lesson 2 and lesson 3 build one shelf together.</li>
+ <li>Kept from 1.0: the V and the X, lip on the edge, Tuvia's leaning line, Meir's dull pencil, the home task with its Shabbos line.</li>
+ <li>Not yet: read-aloud voice, checking a line with the square, saving his result.</li></ul>
+ <p>Comment on the <a href="${BOARD_URL}">Extras board</a>.</p></div>`,'Back to the Review Room');
+ $('#next').onclick=()=>{location.hash='home';};});
+}
+/*NEXTLESSON*/
+
 /* ---------- home ---------- */
 function home(){app.innerHTML=`<header class="band hero"><div class="wrap" style="max-width:none"><p class="kick">2.0 Extras · review copy</p><h1>Extras Review Room</h1>
 <p>Rebuilt electives, trades and life skills, played here before anything is approved for 2.0. Play each lesson as a boy would, then comment on the <a href="${BOARD_URL}">Extras board</a>.</p>
@@ -424,7 +540,7 @@ function home(){app.innerHTML=`<header class="band hero"><div class="wrap" style
 <div><h3>Still to come</h3><ul><li>Read-aloud voice.</li><li>Lessons 3 to 7 (their pictures are in).</li><li>Fix-It, Sewing, Knots and Kitchen.</li></ul></div></div></section>`;
  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.play;});window.scrollTo(0,0);}
 
-const LESSONS={'safety-first':[1,()=>buildSafety()],'measure-twice':[2,()=>buildMeasure()]};
+const LESSONS={'safety-first':[1,()=>buildSafety()],'measure-twice':[2,()=>buildMeasure()],'mark-square':[3,()=>buildSquare()]};
 function route(){const h=location.hash.slice(1),L=LESSONS[h];if(L){S.length=0;idx=0;LNUM=L[0];have.clear();log.you=[];log.check=[];L[1]();S[0]();}else home();}
 window.addEventListener('hashchange',route);route();
 }
