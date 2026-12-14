@@ -120,3 +120,14 @@ Changed since round 14 (its fix list):
 8. New (rule 9, the world changes): from bridge 12 the light warms toward a golden evening over the Great Gap (sun colour, fog, sky tint). It eases in over about a second, so the scripted run may show only part of it.
 Not done from round 14's list: shrinking the core's card during the swing (shared core screen), variety events every 15 s, flat props per island. Painted storm bank, pine, walk cycles and the flat house are ordered (art orders 10-12).
 You are a NEW reviewer: judge what is there now.
+
+## Round 16 (2026-12-14)
+Round 15 FAILED (look 3, flat 3, D1 4, feel 4, excitement 3, Grade 2 4, correct 5, D7 3, fun 3). New pictures: scratchpad sky/look40 (full run, both sizes, normal/calm/slow).
+Changed since round 15:
+1. Flat missing planks are hollow (a faint fill, pulsing 2.5-px orange edges), the same as 3D.
+2. Hint: a zero first part reads "5 gold and nothing more make 5".
+3. pier(): no banner.
+4. THE DAY MOVES ON (fixed; it did not show before): a warm evening veil rises from the horizon over the painted sky from bridge 12, the sun warms and the cloud sea catches the light; fully golden by the Great Gap.
+5. THE COUNT: the beam grows plank by plank off the cart as it swings, a rising tick for each (the number he typed becomes planks he sees and hears).
+Not done: the core's card and keypad layout on the phone (shared by every game), variety events every 15 s, flat props per island. Painted storm bank, pine, walk cycles and the flat house are ordered (art orders 10-12).
+You are a NEW reviewer: judge what is there now.
