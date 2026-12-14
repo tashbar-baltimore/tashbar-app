@@ -688,6 +688,8 @@
       if (!Z.hemi) { Z.hemi = []; S7.scene.traverse(function (o) { if (o.isHemisphereLight) Z.hemi.push({ l: o, i: o.intensity, c: o.color.getHex(), g: o.groundColor.getHex() }); }); }   /* review 14: the fill light dims and cools in the storm too (the houses were lit like a sunny afternoon under a black sky) */
       if (on && !Z.boatLamp && Z.boat) { Z.boatLamp = new T.PointLight(0xffc27a, 0, 12, 1.4); Z.boatLamp.position.set(0, 2.4, -1.2); Z.boat.add(Z.boatLamp); }   /* the boat's own lantern, so he can follow it through the storm */
       if (Z.boatLamp) Z.boatLamp.intensity = on ? 16 : 0;
+      (Z.meadowMs || []).forEach(function (o) { if (o.m.map === o.map) o.m.color.setHex(on ? 0x5d6a62 : o.c); });   /* review 23 #10: the lawns go storm-dark too (they stayed bright green) */
+      if (Z.flag && Z.flag.material.emissive) { Z.flag.material.emissive.setHex(on ? 0x6a2018 : 0x000000); Z.flag.material.emissiveIntensity = on ? 0.6 : 0; }   /* the boat lantern catches the pennant (it went black) */
       if (Z.env0 === undefined) Z.env0 = S7.scene.environment || null; if (typeof S7.scene.environmentIntensity === 'number') S7.scene.environmentIntensity = on ? 0.5 : 1; else S7.scene.environment = on ? null : Z.env0;   /* the kit's warm painted room lit every wall like a sunny day */
       Z.hemi.forEach(function (h) { h.l.intensity = on ? h.i * 0.85 : h.i; h.l.color.setHex(on ? 0x93a4bd : h.c); h.l.groundColor.setHex(on ? 0x343a44 : h.g); });
       if (S7.renderer) { if (Z.exp0 == null) Z.exp0 = S7.renderer.toneMappingExposure; S7.renderer.toneMappingExposure = on ? Z.exp0 * 0.9 : Z.exp0; }   /* the whole scene goes storm-dark */
