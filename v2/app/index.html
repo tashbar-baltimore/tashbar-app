@@ -303,6 +303,10 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .csl-num{font:900 26px/1 var(--sans);color:#B3170F}.csl-name{margin:4px 0;font:800 15px/1.2 var(--sans)}.csl-items{padding:6px 0;border-top:1.5px dashed #BBB;border-bottom:1.5px dashed #BBB}
 .csl-st{position:absolute;top:12px;right:10px;padding:2px 8px;border:2.5px solid #2E9A48;border-radius:4px;color:#2E9A48;font:900 13px/1 var(--sans);letter-spacing:.12em;transform:rotate(8deg)}
 .csl-btns{display:flex;flex-direction:column;gap:6px;margin-top:10px}.csl-btns button{width:100%}
+.pson-top{display:flex;align-items:center;gap:14px;margin:4px 0 14px}.pbig{width:56px;height:56px;font-size:20px}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.pstats div{padding:14px;border-radius:14px;background:linear-gradient(180deg,#FFFDF6,#FBF2DC);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.55)}
+.pstats b{display:block;font:800 30px/1 var(--caps);color:#5A3A08}.pstats span{font:700 13px/1.25 var(--sans);color:var(--soft)}
+.pdot{width:14px;height:14px;border-radius:50%;flex:0 0 14px;box-shadow:0 0 0 3px rgba(0,0,0,.06)}.pbell{font-size:20px}
 .tbadge{display:inline-block;min-width:20px;padding:2px 6px;margin-left:4px;border-radius:10px;background:#C0392B;color:#fff;font:800 12px/16px var(--sans)}
 .fmail{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .fenv{border-radius:14px;background:linear-gradient(180deg,#FFFDF6,#FBF2DC);box-shadow:0 4px 12px rgba(80,50,10,.12),inset 0 0 0 1.5px rgba(201,160,74,.55);overflow:hidden}
@@ -823,6 +827,72 @@ TOOLS.families = async () => {
  render();
 };
 
+/* ---------- the Parent Clubhouse (HoS 2026-12-14): My Sons (his week), Messages (two-way with his teachers), At Home (reminders on his screen).
+   The same parent server as 1.0 (Access.js ppLoad, ppMessageTeacher, ppSaveNote, ppDeleteNote). Limudei Kodesh progress is not shown to parents. ---------- */
+const papi = (fn, ...a) => DEMO ? Promise.resolve().then(() => DEMO_PAR[fn](...a)) : call(fn, adult && adult.token, ...a);
+let PAR = null; const parLoad = async (fresh) => { if (!PAR || fresh) PAR = await papi('ppLoad'); return PAR; };
+const SUBJ_DOT = {green:['On track', '#2E9A48'], yellow:['Learning now', '#E0A21B'], orange:['Learning now', '#E0A21B'], red:['Needs a little help', '#C0392B'], gray:['Not started', '#A89F90']};
+function sonPick(P, cur, attr) { return P.kids.length > 1 ? `<div class="tchips" style="margin:6px 0 10px">${P.kids.map((k, i) => `<button type="button" ${attr}="${i}" aria-pressed="${cur === i}"><span class="tmed">${esc(initials(k.name))}</span>${esc(k.first || k.name)}</button>`).join('')}</div>` : ''; }
+async function parentTool(title, lead, draw, onClick) {
+ const t = toolCard(title, lead), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
+ const st = {kid:0, P:null}; body.innerHTML = '<p class="tnone">Opening...</p>';
+ const render = () => { body.innerHTML = st.P.kids.length ? draw(st.P, st) : '<p class="tnone">No sons are linked to your code yet. Please ask the school office.</p>'; };
+ try { st.P = await parLoad(true); } catch (e) { body.innerHTML = '<p class="tmsg">The school did not answer. Try again in a minute.</p>'; return; }
+ body.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = x => { const m = t.querySelector('.tmsg'); if (m) m.textContent = x; };
+  if (d.son !== undefined) { st.kid = Number(d.son); render(); return; }
+  try { if (await onClick(b, d, st, t, msg) === false) return; } catch (er) { render(); msg(String(er.message || er || 'That did not work. Try again.').replace(/^Error:\s*/, '')); return; }
+  render(); });
+ render(); return {t, st, render};
+}
+TOOLS.sons = () => parentTool('My Sons', 'His week at school: what he mastered, how he is doing in each subject.', (P, st) => { const k = P.kids[st.kid], pr = k.practice7 || {};
+ const subj = (k.subjects || []).filter(x => !/^(HEB|LK)/.test(x.key) && !/Limudei Kodesh/i.test(x.name));
+ return sonPick(P, st.kid, 'data-son') + `<div class="pson"><div class="pson-top"><span class="tmed pbig">${esc(initials(k.name))}</span><div><h3 style="margin:0">${esc(k.name)}</h3><small class="tnone">${k.streak > 1 ? k.streak + ' days in a row &#128293;' : 'Every day counts'}</small></div></div>
+  <div class="pstats"><div><b>${(k.week || []).length}</b><span>mastered this week</span></div><div><b>${k.month || 0}</b><span>this month</span></div><div><b>${pr.skills || 0}</b><span>skills practiced, last 7 days</span></div><div><b>${pr.tries ? Math.round(100 * pr.right / pr.tries) + '%' : '&ndash;'}</b><span>right, last 7 days</span></div></div>
+  <h3>Mastered this week</h3>${(k.week || []).length ? `<div class="tchips">${k.week.map(w => `<span class="tpill">&#11088; ${esc(w)}</span>`).join('')}</div>` : '<p class="tnone">Nothing new yet this week. A kind word at home helps a lot.</p>'}
+  <h3>Subjects</h3>${subj.length ? `<div class="psubj">${subj.map(x => { const c = SUBJ_DOT[x.status] || SUBJ_DOT.gray; return `<div class="trow"><span class="pdot" style="background:${c[1]}"></span><b>${esc(x.name)}</b><small>${x.level ? 'Level ' + x.level + ' &middot; ' : ''}${c[0]}${x.now ? ' &middot; now: ' + esc(x.now) : ''}</small></div>`; }).join('')}</div>` : '<p class="tnone">Subjects will show here after his first lessons.</p>'}</div>`;
+}, () => false);
+TOOLS.pmsgs = () => parentTool('Messages', 'Write to his teachers. Their answers come back here.', (P, st) => { const k = P.kids[st.kid], ms = (P.msgs || []).filter(m => m.sid === k.id);
+ return sonPick(P, st.kid, 'data-son') + (k.teachers.length ? `<h3>Write to</h3><div class="tchips">${k.teachers.map((x, i) => `<button type="button" data-to="${esc(x.id)}" aria-pressed="${(st.to || k.teachers[0].id) === x.id}"><span class="tmed">${esc(initials(x.name))}</span>${esc(x.name)}</button>`).join('')}</div>
+  <textarea class="tin" id="pmx" maxlength="600" rows="4" placeholder="Write your message about ${esc(k.first || k.name)}">${esc(st.draft || '')}</textarea>
+  <div class="tgo"><button type="button" class="gold" data-psend>Send</button><span class="tmsg" aria-live="polite">${st.sent ? 'Sent. Thank you!' : ''}</span></div>` : '<p class="tnone">No teachers are set up for his school yet.</p>')
+  + (ms.length ? `<h3>Your messages</h3><div class="fmail">${ms.map(m => `<div class="fenv open"><div class="fhead" style="cursor:default"><span class="tmed">${esc(initials(m.to))}</span><span class="fwho"><b>To ${esc(m.to)}</b><small>${esc(new Date(m.at).toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'}))}</small></span>${m.reply ? '<span class="ftag done">Answered</span>' : `<span class="ftag">${m.read ? 'Read' : 'Sent'}</span>`}</div>
+   <div class="fbody"><p class="ftext">${esc(m.text)}</p>${m.reply ? `<div class="freply"><b>${esc(m.reply.by)} answered</b><p>${esc(m.reply.text)}</p></div>` : ''}</div></div>`).join('')}</div>` : '');
+}, async (b, d, st, t, msg) => { const k = st.P.kids[st.kid];
+ if (d.to) { st.draft = (t.querySelector('#pmx') || {}).value || ''; st.to = d.to; st.sent = false; return; }
+ if ('psend' in d) { const tx = t.querySelector('#pmx').value; st.draft = tx; b.disabled = true; await papi('ppMessageTeacher', k.id, st.to || k.teachers[0].id, tx); st.draft = ''; st.sent = true; st.P = await parLoad(true); return; }
+ return false; });
+const PRESETS = ['Time to take your medicine', 'Drink some water', 'Eat your lunch', 'Get ready, you are being picked up early today', 'Remember your homework', 'We are proud of you!'];
+const REPW = {daily:'Every day (not on Shabbos)', weekdays:'Monday to Friday', once:'Once, on a day', next:'Next time he signs in'};
+const t12 = hm => { const [h, m] = String(hm || '').split(':').map(Number); return isNaN(h) ? '' : (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
+TOOLS.athome = () => parentTool('At Home', 'A reminder pops up on his screen at the time you pick, until he taps "Got it".', (P, st) => { const k = P.kids[st.kid], f = st.f || (st.f = {text:'', repeat:'daily', time:'13:00', date:P.today});
+ const mine = (k.notes || []).slice().sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
+ return sonPick(P, st.kid, 'data-son') + `<h3>On ${esc(k.first || k.name)}'s screen</h3>${mine.length ? mine.map(n => `<div class="trow"><span class="pbell" aria-hidden="true">&#128276;</span><b>${esc(n.text)}</b><small>${n.repeat === 'next' || n.kind === 'note' ? REPW.next : (REPW[n.repeat] || '') + (n.repeat === 'once' && n.date ? ' on ' + esc(n.date) : '') + (n.time ? ' at ' + t12(n.time) : '')}${n.ack ? ' &middot; &#10003; seen' : ''}</small><button type="button" class="quiet" data-pdel="${esc(n.id)}">Remove</button></div>`).join('') : '<p class="tnone">No reminders yet.</p>'}
+  <h3>New reminder</h3><input class="tin" id="prt" maxlength="240" placeholder="For example: Time to take your medicine" value="${esc(f.text)}">
+  <div class="tchips" style="margin-top:8px">${PRESETS.map(x => `<button type="button" data-preset="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <h3>When</h3><div class="tchips">${Object.keys(REPW).map(r => `<button type="button" data-rep="${r}" aria-pressed="${f.repeat === r}">${REPW[r]}</button>`).join('')}</div>
+  <div class="tchips" style="margin-top:8px">${f.repeat === 'next' ? '' : `<input type="time" class="tin fdate" id="prtm" value="${esc(f.time)}" aria-label="Time">`}${f.repeat === 'once' ? `<input type="date" class="tin fdate" id="prd" value="${esc(f.date)}" aria-label="Day">` : ''}</div>
+  <div class="tgo"><button type="button" class="gold" data-padd>Add reminder</button><span class="tmsg" aria-live="polite">${st.added ? 'Added. It will pop up on his screen.' : ''}</span></div>`;
+}, async (b, d, st, t, msg) => { const k = st.P.kids[st.kid], f = st.f, keep = () => { f.text = t.querySelector('#prt').value; const tm = t.querySelector('#prtm'), dt = t.querySelector('#prd'); if (tm) f.time = tm.value; if (dt) f.date = dt.value; };
+ st.added = false;
+ if (d.preset) { keep(); f.text = d.preset; return; }
+ if (d.rep) { keep(); f.repeat = d.rep; return; }
+ if ('padd' in d) { keep(); b.disabled = true; await papi('ppSaveNote', k.id, {text:f.text, kind: f.repeat === 'next' ? 'note' : 'reminder', repeat:f.repeat, time:f.time, date:f.date}); f.text = ''; st.added = true; st.P = await parLoad(true); return; }
+ if (d.pdel) { if (!confirm('Remove this reminder?')) return false; await papi('ppDeleteNote', d.pdel); st.P = await parLoad(true); return; }
+ return false; });
+const DEMO_PAR = (() => {   /* the preview's made-up family; nothing is saved */
+ const kids = [{id:'P0', name:'Dovid Stern', first:'Dovid', streak:4, week:['Factor Hunt: find all the factors of a number', 'Main idea: what is the passage mostly about'], month:9, practice7:{skills:6, tries:84, right:71}, balance:12.5,
+   subjects:[{key:'MATH', name:'Math', level:5, status:'green', now:'Adding fractions with unlike denominators'}, {key:'READ', name:'Reading', level:5, status:'yellow', now:'Cause and effect in a story'}, {key:'LANG', name:'Writing', level:4, status:'red', now:'A strong opening sentence'}, {key:'HEB', name:'Limudei Kodesh · Lashon Hakodesh', level:3, status:'green', now:''}],
+   notes:[{id:'n1', text:'Time to take your medicine', kind:'reminder', repeat:'daily', time:'12:30', ack:Date.now() - 864e5}], teachers:[{id:'T1', name:'Rabbi Katz'}, {id:'T2', name:'Mr. Levine'}]},
+  {id:'P8', name:'Avi Stern', first:'Avi', streak:1, week:[], month:3, practice7:{skills:2, tries:20, right:15}, balance:4, subjects:[{key:'MATH', name:'Math', level:2, status:'yellow', now:'Counting by 5s'}], notes:[], teachers:[{id:'T3', name:'Rabbi Adler'}]}];
+ let msgs = [{id:'q1', at:Date.now() - 2 * 864e5, sid:'P0', to:'Rabbi Katz', text:'Dovid said fractions are hard for him this week. Is there something we can practice at home?', read:true, reply:{text:'Thank you for writing. Practice the fraction cards with him for 10 minutes.', by:'Rabbi Katz'}}];
+ return {
+  ppLoad: () => ({parent:{id:'PAR-D', name:'Mr. Stern', title:'Mr. Stern'}, kids, today:new Date().toISOString().slice(0, 10), msgs}),
+  ppMessageTeacher: (sid, to, text) => { if (String(text || '').trim().length < 2) throw new Error('Type your message.'); const k = kids.find(x => x.id === sid); msgs = [{id:'q' + Date.now(), at:Date.now(), sid, to:k.teachers.find(x => x.id === to).name, text, read:false, reply:null}, ...msgs]; return {ok:true}; },
+  ppSaveNote: (sid, n) => { if (String(n.text || '').trim().length < 2) throw new Error('Type the reminder.'); kids.find(x => x.id === sid).notes.push({id:'n' + Date.now(), ...n}); return {ok:true}; },
+  ppDeleteNote: (id) => { kids.forEach(k => { k.notes = k.notes.filter(n => n.id !== id); }); return {ok:true}; }
+ };
+})();
+
 /* Office (staff): for now the canteen's menu and the day's sales; people, classes and settings come next */
 TOOLS.office = () => TOOLS.counter('office');
 
@@ -933,7 +1003,7 @@ const WINGS = {
  staff: {id:'@hq', name:'Headquarters', head:'/pics/world-r-room-hq.webp',
   rooms:[['Today','/pics/ycw-ic-week.webp',null,null,'today'],['My Classes','/pics/ycw-ic-profile.webp'],['Give Work','/pics/ycw-ic-lessons.webp',null,null,'give'],['Check Work','/pics/ycw-ic-work.webp'],['Families','/pics/ycw-ic-talk.webp',null,null,'families'],['Office','/pics/ycw-ic-skills.webp',null,null,'office']]},
  parent: {id:'@club', name:'Parent Clubhouse', head:'/pics/world-r-room-clubhouse.webp',
-  rooms:[['My Sons','/pics/ycw-ic-profile.webp'],['Messages','/pics/ycw-ic-talk.webp'],['At Home','/pics/ycw-ic-lessons.webp']]}};
+  rooms:[['My Sons','/pics/ycw-ic-profile.webp',null,null,'sons'],['Messages','/pics/ycw-ic-talk.webp',null,null,'pmsgs'],['At Home','/pics/ycw-ic-lessons.webp',null,null,'athome']]}};
 let adult = null;
 function enterWing(a) {
  adult = a; boy = null; document.body.classList.add('adult'); $('#signin-ui').hidden = true; $('#home').hidden = false; $('#money').hidden = true;
