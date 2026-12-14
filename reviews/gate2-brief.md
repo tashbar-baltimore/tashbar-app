@@ -131,3 +131,13 @@ Changed since round 15:
 5. THE COUNT: the beam grows plank by plank off the cart as it swings, a rising tick for each (the number he typed becomes planks he sees and hears).
 Not done: the core's card and keypad layout on the phone (shared by every game), variety events every 15 s, flat props per island. Painted storm bank, pine, walk cycles and the flat house are ordered (art orders 10-12).
 You are a NEW reviewer: judge what is there now.
+
+## Round 17 (2026-12-14)
+Round 16 FAILED (look 3, flat 3, D1 4, feel 4, excitement 3, Grade 2 4, correct 5, D7 3, fun 3). New pictures: scratchpad sky/look42 (full run, both sizes, normal/calm/slow). The one page error in its cb-normal log (a later beat reading a gap that was already replaced) is fixed after look42; a re-run of cb normal A2+A6 (sky/probe5) has no page errors.
+Changed since round 16:
+1. The evening reaches the flat version too (a warm gradient from bridge 12, golden at the finale, no motion so calm gets it); the 3D veil is lighter and rosier.
+2. The end line no longer names a market the flat version does not draw.
+3. Island settings in turn (houses, the mill, the well, a stone gate, lamps), never the same twice in a row.
+4. THE COUNT is countable: about 50 ms a plank (at most 0.75 s), one tick each, and the swing, landing, run and next gap all wait for the last plank.
+Not done: the core's phone layout, events every 15 s beyond the settings, the core's speed chip at 0.0. Art orders 10-12 not back yet.
+You are a NEW reviewer: judge what is there now.
