@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+// Tashbar 2.0 lesson checker, v1 (2026-12-13).
+// Usage: node check-lesson.js <lesson.json> [--art <path to art/pics>] [--json]
+// Runs the machine-checkable rules of the 2.0 Entry Standard on one lesson file
+// (format v4, kind "story-case"). A lesson must PASS here before a person reviews it.
+// It never replaces the human review: it catches the mistakes people should not have to.
+'use strict';
+const fs = require('fs'), path = require('path');
+const args = process.argv.slice(2);
+const file = args.find(a => !a.startsWith('--'));
+const artDir = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--art'));
+if (!file) { console.error('usage: node check-lesson.js <lesson.json> [--art <art/pics>] [--json]'); process.exit(2); }
+const L = JSON.parse(fs.readFileSync(file, 'utf8'));
+
+// Grade rules. Reading words = all text he reads in the lesson (book + cases).
+const GRADE = {
+  K: { pageMax: 12, sentMax: 6, lessonMin: 20, lessonMax: 120, wpm: 20 },
+  1: { pageMax: 25, sentMax: 8, lessonMin: 60, lessonMax: 250, wpm: 35 },
+  2: { pageMax: 35, sentMax: 10, lessonMin: 200, lessonMax: 500, wpm: 50 },
+  3: { pageMax: 60, sentMax: 14, lessonMin: 300, lessonMax: 800, wpm: 70 },
+  4: { pageMax: 90, sentMax: 18, lessonMin: 500, lessonMax: 1200, wpm: 90 },
+  5: { pageMax: 110, sentMax: 20, lessonMin: 500, lessonMax: 1200, wpm: 100 },
+  6: { pageMax: 140, sentMax: 22, lessonMin: 800, lessonMax: 2000, wpm: 115 },
+  7: { pageMax: 160, sentMax: 24, lessonMin: 800, lessonMax: 2000, wpm: 120 },
+  8: { pageMax: 160, sentMax: 25, lessonMin: 800, lessonMax: 2000, wpm: 125 },
+};
+const STOP = new Set(('a an the and or but so of to in on at by for with from up out into onto over under is was were be been are am '
+  + 'do did does done have has had he she it they them him her his its their we us you your i me my our this that these those '
+  + 'there here then than what who whom whose where when why how which tap words word find story page clue another did not '
+  + 'said says say can could will would should very just all any some one two').split(' '));
+const results = [];
+const add = (level, rule, msg) => results.push({ level, rule, msg });
+const toks = t => t.split(/\s+/).filter(Boolean);
+const norm = w => w.toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9']/g, '').replace(/^'+|'+$/g, '');
+const stem = w => w.replace(/'s$/, '').replace(/(ing|ed|es|s)$/, '').replace(/e$/, '');
+const sentences = t => t.replace(/([.!?]["”]?)\s+/g, '$1\n').split('\n').filter(Boolean);
+function spans(text, ans) {
+  const W = toks(text).map(norm), A = toks(ans).map(norm), out = [];
+  for (let i = 0; i + A.length <= W.length; i++) if (A.every((a, j) => W[i + j] === a)) out.push([i, i + A.length]);
+  return out;
+}
+const g = GRADE[String((L.meta || {}).grade || '').replace(/^grade\s*/i, '')];
+if (!g) add('FAIL', 'meta', 'meta.grade is missing or not K-8.');
+
+// 1. Required parts
+for (const k of ['meta', 'skill', 'caseCard', 'scenes', 'nextDay', 'gates'])
+  if (!L[k]) add('FAIL', 'shape', `Missing "${k}".`);
+const S = L.scenes || [];
+const has = t => S.some(s => s.type === t);
+for (const t of ['hook', 'tip', 'watch', 'page', 'solved', 'case', 'check', 'done'])
+  if (!has(t)) add('FAIL', 'flow', `No "${t}" scene. Every story case has: hook, tip, watch, pages, solved, case, check, done.`);
+if (L.skill && !/^I can /.test(L.skill.iCan || '')) add('FAIL', 'skill', 'skill.iCan must start "I can ".');
+
+// 2. Pages: words, sentences, pictures
+let reading = 0, pagesWithoutPic = 0;
+const readers = [...S.filter(s => s.text), ...(L.nextDay ? [L.nextDay] : [])];
+readers.forEach((s, n) => {
+  const w = toks(s.text).length; if (s !== L.nextDay) reading += w;
+  if (g && w > g.pageMax) add('FAIL', 'reading-load', `Page ${n + 1} has ${w} words (most for this grade: ${g.pageMax}). Split it.`);
+  sentences(s.text).forEach(se => { const n2 = toks(se).length; if (g && n2 > g.sentMax) add('WARN', 'sentence-length', `"${se.slice(0, 50)}..." has ${n2} words (aim for ${g.sentMax} or fewer).`); });
+  if (!s.pic && !s.art && !s.order) pagesWithoutPic++;
+});
+if (pagesWithoutPic) add('FAIL', 'pictures', `${pagesWithoutPic} reading page(s) have no picture (pic from the art library, or an "order" line for a new one).`);
+if (g && reading < g.lessonMin) add('FAIL', 'reading-load', `Only ${reading} words of reading in the lesson. Grade ${L.meta.grade} needs at least ${g.lessonMin}.`);
+if (g && reading > g.lessonMax) add('FAIL', 'reading-load', `${reading} words of reading is more than grade ${L.meta.grade} lessons allow (${g.lessonMax}).`);
+
+// 3. Questions
+const qs = [];
+S.forEach(s => { if (s.ask) qs.push({ s, a: s.ask, check: false }); (s.asks || []).forEach(a => qs.push({ s, a, check: s.type === 'check' })); });
+(L.nextDay ? L.nextDay.asks || [] : []).forEach(a => qs.push({ s: L.nextDay, a, check: true, nextDay: true }));
+let match = 0, counted = 0;
+qs.forEach(({ s, a, check, nextDay }) => {
+  const label = `"${a.q}"`;
+  const proofs = a.choices ? (Array.isArray(a.proof) ? a.proof : [a.proof]).filter(Boolean) : null;
+  if (a.choices) {
+    if (!a.choices.includes(a.answer)) add('FAIL', 'answer-in-text', `${label}: the answer is not one of its choices.`);
+    if (a.choices.length < 3) add('FAIL', 'questions-need-reading', `${label}: a pick-and-prove question needs at least 3 choices.`);
+    if (!proofs.length) add('FAIL', 'answer-in-text', `${label}: a pick-and-prove question needs "proof": the story words that prove the answer.`);
+    if (spans(s.text, a.answer).length) add('WARN', 'questions-need-reading', `${label}: the right choice is copied word for word from the story. Say it in other words.`);
+  }
+  const answers = proofs || [a.answer, ...(a.also || [])];
+  answers.forEach(x => { if (!spans(s.text, x).length) add('FAIL', 'answer-in-text', `${label}: the answer "${x}" is not in its page's words.`); });
+  if (/\btap (the|a) word\b|\bfirst tap\b|\btap ['‘"]/i.test(a.q)) add('FAIL', 'learning-not-instructions', `${label} asks him to tap a word for the method's sake. Ask about the story instead.`);
+  if (!check && !a.hint) add('FAIL', 'misses-teach', `${label} has no hint. A practice miss must teach the move.`);
+  if (check && a.hint) add('FAIL', 'independent-check', `${label} is a check question but has a hint. Checks have no hints.`);
+  // word-match: a content word of the question is in the answer's sentence (outside the answer)
+  if (nextDay) return;
+  counted++;
+  const sp = spans(s.text, proofs ? proofs[0] : a.answer)[0]; if (!sp) return;
+  const W = toks(s.text); let start = 0, end = W.length, acc = 0;
+  for (const se of sentences(s.text)) { const n2 = toks(se).length; if (sp[0] >= acc && sp[0] < acc + n2) { start = acc; end = acc + n2; break; } acc += n2; }
+  const sent = new Set(W.slice(start, end).filter((_, k) => k + start < sp[0] || k + start >= sp[1]).map(w => stem(norm(w))));
+  const qWords = toks(a.q).filter(w => !/^[A-Z]/.test(w.replace(/^[“"]/, '')) || /^(Who|What|Where|When|How|Why)$/.test(w)).map(norm).filter(w => w && !STOP.has(w)).map(stem);
+  const hit = qWords.filter(w => w.length > 2 && sent.has(w));
+  if (hit.length) { match++; a._match = hit; }
+});
+if (counted) {
+  const share = match / counted;
+  const listed = qs.filter(q => q.a._match).map(q => `"${q.a.q}" (${q.a._match.join(', ')})`).join('; ');
+  if (share > 1 / 3) add('FAIL', 'questions-need-reading', `${match} of ${counted} questions can be answered by matching a word from the question to the story: ${listed}. At most one in three may.`);
+  else add('PASS', 'questions-need-reading', `${match} of ${counted} questions match a story word${match ? ': ' + listed : ''}.`);
+}
+const checkQs = qs.filter(q => q.check && !q.nextDay);
+if (checkQs.length < 2) add('FAIL', 'independent-check', 'The check needs at least 2 questions.');
+checkQs.forEach(q => { if (q.a._match) add('FAIL', 'independent-check', `Check question "${q.a.q}" can be answered by word-matching.`); });
+const chk = S.find(s => s.type === 'check');
+if (chk) {
+  if (chk.pic && !chk.picAfter) add('FAIL', 'pictures', 'The check picture must show only after he answers (picAfter: true).');
+  const used = S.filter(s => s !== chk && s.text).map(s => s.text);
+  if (used.includes(chk.text)) add('FAIL', 'independent-check', 'The check text is used elsewhere in the lesson.');
+  if (!chk.unseen) add('WARN', 'independent-check', 'Say whether the check text is new ("unseen": true) or from a book he may have read.');
+}
+if (L.nextDay && L.nextDay.text === (chk || {}).text) add('FAIL', 'next-day', 'The next-day check repeats the check text.');
+
+// 4. Pictures must not give the answer away in checks; library files must exist
+qs.filter(q => q.check).forEach(({ s, a }) => {
+  if (s.alt && !a.choices && spans(s.alt, a.answer).length && !s.picAfter) add('FAIL', 'pictures', `The check picture shows the answer "${a.answer}" (its alt text names it) and is shown before he answers.`);
+});
+if (artDir) {
+  const pics = [...S, L.nextDay || {}].flatMap(s => [s.pic, ...((s.choices || []).map(c => c.pic))]).filter(Boolean);
+  [...new Set(pics)].forEach(p => { if (!fs.existsSync(path.join(artDir, p + '.webp')) && !fs.existsSync(path.join(artDir, p + '.jpg'))) add('FAIL', 'pictures', `Picture "${p}" is not in the art library. Use a library file or add an order line.`); });
+}
+
+// 5. Time
+const minutes = g ? Math.round(reading / g.wpm + qs.length * 0.4 + 3) : 0;
+if (g) add(minutes < 10 ? 'FAIL' : minutes > 25 ? 'WARN' : 'PASS', 'time', `About ${minutes} minutes (${reading} words at about ${g.wpm} words a minute, ${qs.length} questions, teaching).`);
+
+// 6. Words a child should not see
+const all = JSON.stringify(S) + JSON.stringify(L.nextDay || {});
+if (/[A-Z][a-z]+ [A-Z][a-z]+ (Elementary|School)\b|@|https?:\/\//.test(all.replace(/"(pic|alt|order|source)":"[^"]*"/g, ''))) add('WARN', 'safety', 'Lesson text has an email, link or school name. Check it.');
+
+const fails = results.filter(r => r.level === 'FAIL').length;
+if (args.includes('--json')) console.log(JSON.stringify({ file, pass: !fails, reading, minutes, results }, null, 1));
+else {
+  console.log(`${path.basename(file)}: ${fails ? 'NOT READY' : 'PASSES the machine checks'} (${reading} words, about ${minutes} minutes)`);
+  results.forEach(r => console.log(`  ${r.level.padEnd(4)} ${r.rule}: ${r.msg}`));
+  if (!fails) console.log('  Next: a person reviews it in the Review Room. This check never clears a lesson.');
+}
+process.exit(fails ? 1 : 0);

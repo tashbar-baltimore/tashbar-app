@@ -1,0 +1,476 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 7 'Words and language', step 2. He reads two whole chapters of a library book and sorts literal words from nonliteral ones: clocks that 'say' tick, dust like a cloud, a new 'case', a heart that 'jumps'. He proves each meaning with the story's words. Watch me shows 1.0's piece of cake once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
+ "meta": {
+  "jobId": "T-0045",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "3",
+  "unit": "Grade 3 · Reading Vocabulary",
+  "pathPosition": "Grade 3 reading, path position 230, READ.VOC.L04.03, after READ.VOC.L04.02 Dictionary Detective.",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "READ.VOC.L04.03",
+   "title": "Literal or Not",
+   "sourceFile": "src/CoreDataG6.html (listed in the Register; teaching from the 1.0 bridge data)",
+   "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
+   "seenHow": "source only; no live playthrough"
+  }
+ },
+ "skill": {
+  "iCan": "I can tell words that mean just what they say (literal) from words that paint a picture (nonliteral), and prove what they really mean with the story's words.",
+  "buildsOn": [
+   "T-0044 READ.VOC.L03.04 Clue Spotter (Grade 2 step of this ladder: clues around a word)",
+   "READ.VOC.L04.01 Clue Hunter (context clues in Grade 3)"
+  ],
+  "ladderStep": "Ladder 'Words and language' (word meaning in context, figurative language, tone; Common Core RL.x.4, L.x.4-5), Grades 2 to 8. Grade 2: T-0044 Clue Spotter. Grade 3 (this lesson, RL.3.4 and L.3.5a): distinguish literal from nonliteral language in a text. Next, Grade 4: T-0046 As Brave as a Lion (similes and metaphors). Then G5 T-0047, G6 T-0048, G7 T-0049, G8 T-0050.",
+  "notThisLesson": [
+   "wise sayings and proverbs (1.0 teaches them here too; they come back in Grade 4, READ.VOC.L05.07)",
+   "similes and metaphors by name (Grade 4, T-0046)",
+   "shades of meaning (READ.VOC.L04.07)"
+  ]
+ },
+ "book": {
+  "title": "The Shabbos Street Club and the Missing Map",
+  "texts": [
+   "C23.B1.01",
+   "C23.B1.02"
+  ],
+  "author": "Tashbar (original)",
+  "art": "No pictures were made for this book yet. Stand-in library pictures of the Shabbos Street Club and Zeidy's workshop; see pictures.orders."
+ },
+ "caseCard": {
+  "title": "Naftali's word file",
+  "slots": [
+   {
+    "id": "cloud",
+    "icon": "what",
+    "label": "like a cloud:"
+   },
+   {
+    "id": "case",
+    "icon": "glass",
+    "label": "new case:"
+   },
+   {
+    "id": "heart",
+    "icon": "who",
+    "label": "heart jump:"
+   }
+  ]
+ },
+ "doneLabel": "Your word file",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "core-f-cast-b23",
+   "alt": "Four boys in a garage clubhouse with a map and jars of gears, their grandfather in the doorway.",
+   "title": "Do the words mean just what they say?",
+   "say": "Some words mean just what they say. Some words paint a picture instead. Read The Missing Map, chapters 1 and 2, and sort out which is which.",
+   "button": "Open the book"
+  },
+  {
+   "type": "tip",
+   "say": "Literal or not?",
+   "rows": [
+    {
+     "slot": "what",
+     "say": "Read it word for word. Does that make sense in the story? Then it is literal."
+    },
+    {
+     "slot": "glass",
+     "say": "If not, the words paint a picture: nonliteral. Look for a clue around them."
+    },
+    {
+     "slot": "who",
+     "say": "Say what it really means. Check that it fits the story."
+    }
+   ],
+   "button": "Show me"
+  },
+  {
+   "type": "watch",
+   "pic": "core-c45-p-spell",
+   "alt": "A school spelling bee on a stage.",
+   "text": "Yosef had a spelling test. He studied all week. “How was it?” asked Abba. “It was a piece of cake!” said Yosef. He got every word right.",
+   "say": "Watch me find out if words mean just what they say.",
+   "demo": [
+    {
+     "say": "A piece of cake? Word for word, that is a slice of cake. But a test is not cake. That does not fit.",
+     "mark": "It was a piece of cake!"
+    },
+    {
+     "say": "So it is nonliteral: a picture. I look for a clue in the story.",
+     "mark": "He studied all week."
+    },
+    {
+     "say": "He got every word right. So a piece of cake means very easy.",
+     "mark": "He got every word right."
+    },
+    {
+     "say": "He studied all week means just what it says: literal. A piece of cake paints a picture: nonliteral.",
+     "mark": "He studied all week.|It was a piece of cake!"
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "core-w13-g3u4-opener",
+   "alt": "Four boys watch their grandfather open an old clock full of brass gears in his workshop.",
+   "text": "It was a rainy Sunday on Shabbos Street. Naftali Rosen sat in his Zeidy’s workshop. The workshop was full of clocks. Big clocks, small clocks, and clocks with no hands at all. Tick, tick, tick, they all said together.\n\n“Zeidy, may I help you fix a clock?” Naftali asked.",
+   "ask": {
+    "q": "The clocks all said tick, tick, tick. Could clocks really talk?",
+    "choices": [
+     "No. It means they all ticked at once.",
+     "Yes. The clocks talked to Naftali.",
+     "No. The clocks were broken and quiet."
+    ],
+    "answer": "No. It means they all ticked at once.",
+    "proof": [
+     "Tick, tick, tick, they all said together."
+    ],
+    "pickHint": "Read it word for word. Do clocks have mouths? Then listen to the sound they made.",
+    "hint": "Tap the line with the clocks’ sound."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "card-filing-cabinet",
+   "alt": "A long wooden cabinet with many small drawers, each drawer with a metal handle and a paper name tag.",
+   "text": "“You may dust the old drawer,” said Zeidy. “Nobody has opened it in years.”\n\nNaftali pulled the drawer. It was stuck. He pulled again, harder. The drawer flew open, and dust puffed up like a little cloud. Naftali sneezed.",
+   "ask": {
+    "q": "Dust puffed up like a little cloud. Was there a real cloud in the workshop?",
+    "choices": [
+     "No. The dust looked like a small cloud.",
+     "Yes. It began to rain inside.",
+     "No. It was smoke from a fire."
+    ],
+    "answer": "No. The dust looked like a small cloud.",
+    "proof": [
+     "dust puffed up like a little cloud."
+    ],
+    "pickHint": "Like is a clue: it compares. What puffed up out of the old drawer?",
+    "hint": "Tap the words that tell what puffed up.",
+    "slot": "cloud",
+    "fill": "just dust"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-u51-opener",
+   "alt": "An old map unfolded in an attic, like the yellow paper Naftali found (a stand-in picture from another book).",
+   "text": "At the bottom of the drawer was a piece of yellow paper. It was folded four times. Naftali opened it slowly."
+  },
+  {
+   "type": "page",
+   "pic": "baltimore-map-with-key",
+   "alt": "An old colored map of streets by the water (a stand-in for Zeidy’s torn map).",
+   "text": "It was a map! There was a street with tiny houses. There was a river with a bridge. There was a big tree with a red X under it. But the paper was torn right down the middle. Half of the map was missing.\n\n“Zeidy, look!” Naftali called. “A map with an X!”",
+   "ask": {
+    "q": "The paper was torn right down the middle. Do those words mean just what they say?",
+    "choices": [
+     "Yes. The map was really ripped in two.",
+     "No. It means the map was sad.",
+     "No. It means the map was in the middle of the street."
+    ],
+    "answer": "Yes. The map was really ripped in two.",
+    "proof": [
+     "Half of the map was missing."
+    ],
+    "pickHint": "Can paper really tear? Read the very next line.",
+    "hint": "Tap the line that shows the map is really in two pieces."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-w13-g3u4-opener",
+   "alt": "Four boys watch their grandfather open an old clock full of brass gears in his workshop.",
+   "text": "Zeidy put on his glasses. He looked at the map for a long time. Then he smiled a small smile.\n\n“Where did the other half go?” Naftali asked.\n\n“That,” said Zeidy, “is a very good question.”"
+  },
+  {
+   "type": "page",
+   "pic": "core-f-cast-b23",
+   "alt": "Four boys in a garage clubhouse with a map and jars of gears, their grandfather in the doorway.",
+   "text": "That afternoon, the Shabbos Street Club met in the Rosens’ garage. The club had four boys. Naftali was the builder. Avi Benhamou loved maps and jokes. Chaim Weiss read every book in the shul library. Dovid Katz was the youngest, and he was always hungry.\n\nNaftali put the map on the table. The boys leaned in close.",
+   "ask": {
+    "q": "Which boy is the club’s expert on directions and routes?",
+    "answer": "Avi Benhamou",
+    "also": [
+     "Avi"
+    ],
+    "hint": "Read about each of the four boys. Who loves the thing that shows the way?"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-f-cast-avi",
+   "alt": "Avi, a curly-haired boy in a green kippah holding a rolled-up map.",
+   "text": "“An X means treasure,” said Dovid. “Maybe it is a treasure of cookies.”\n\nAvi laughed. Then he looked closer. “This river is our river,” he said. “And this bridge is the old bridge by the park.”"
+  },
+  {
+   "type": "page",
+   "pic": "core-f-cast-b23",
+   "alt": "Four boys in a garage clubhouse with a map and jars of gears, their grandfather in the doorway.",
+   "text": "Chaim tapped the torn edge. “Then the other half shows where the tree is,” he said. “We have to find it.”\n\nThe boys looked at each other. A real map. A real X. A real mystery.\n\n“The Shabbos Street Club,” said Naftali, “has a new case.”",
+   "ask": {
+    "q": "Naftali says the club has a new case. What kind of case?",
+    "choices": [
+     "A mystery to solve",
+     "A box to carry things in",
+     "A glass case for clocks"
+    ],
+    "answer": "A mystery to solve",
+    "proof": [
+     "A real mystery."
+    ],
+    "pickHint": "A word can mean more than one thing. Read the lines just before it.",
+    "hint": "Tap the words that tell what the boys have found.",
+    "slot": "case",
+    "fill": "a mystery"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-w13-g2u6-opener",
+   "alt": "Four boys hand the grocer a letter while one holds a bird feeder.",
+   "text": "On Monday after school, the club made a plan. “First, we ask,” said Chaim. “Somebody tore this map. Somebody might have the other half.”\n\nThey walked to the corner grocery. Mr. Benhamou, Avi’s father, was stacking apples.\n\n“Abba, have you ever seen this map?” Avi asked."
+  },
+  {
+   "type": "page",
+   "pic": "chocolate-chip-cookies",
+   "alt": "A white bowl full of chocolate chip cookies.",
+   "text": "Mr. Benhamou looked at it. He shook his head. “No,” he said. “But this paper is very old. Ask somebody who has lived on Shabbos Street a long time.”\n\nDovid looked at the cookies by the counter. Mr. Benhamou smiled and gave each boy one."
+  },
+  {
+   "type": "page",
+   "pic": "core-math-pv0401-today",
+   "alt": "A boy on a step stool looks along a very long shelf of seforim while a smaller boy looks up in wonder.",
+   "text": "Next they went to the shul. Rabbi Feld was in the library, putting seforim back on the shelf.\n\n“Rebbi, do you know who drew this map?” Naftali asked."
+  },
+  {
+   "type": "page",
+   "pic": "core-math-pv0401-today",
+   "alt": "A boy on a step stool looks along a very long shelf of seforim while a smaller boy looks up in wonder.",
+   "text": "Rabbi Feld held the map up to the window. “Look here,” he said. In the corner, in tiny letters, were two letters: Y. R.\n\n“Y. R.,” said Chaim slowly. “Who has the letters Y. R.?”\n\nNaftali felt his heart jump. “My Zeidy’s name is Yaakov Rosen!” he said.",
+   "ask": {
+    "q": "Naftali felt his heart jump. What does that mean?",
+    "choices": [
+     "He felt a sudden thrill.",
+     "His heart hopped out of his body.",
+     "He was tired from walking."
+    ],
+    "answer": "He felt a sudden thrill.",
+    "proof": [
+     "My Zeidy’s name is Yaakov Rosen!"
+    ],
+    "pickHint": "A heart can’t really jump. Read what Naftali calls out next. Is he bored, or excited?",
+    "hint": "Tap what Naftali calls out right after.",
+    "slot": "heart",
+    "fill": "excited!"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-w13-g3u4-opener",
+   "alt": "Four boys watch their grandfather open an old clock full of brass gears in his workshop.",
+   "text": "The boys ran all the way back to the workshop. Zeidy was fixing a tall clock.\n\n“Zeidy, did you draw this map?” Naftali asked.\n\nZeidy put down his tools. “I did,” he said. “A long time ago, when I was eight years old, just like you. My best friend and I drew it together. Then we each kept half.”"
+  },
+  {
+   "type": "page",
+   "pic": "empty-armchair-by-window",
+   "alt": "An empty wooden armchair by a sunny window.",
+   "text": "“Who was your best friend?” asked Avi.\n\nZeidy looked out the window at the rain. “His name was Shmuel,” he said quietly. “His family moved away. I have not seen him in sixty years.”\n\nThe boys were quiet. Then Chaim said, “If Shmuel kept his half, maybe he still has it.”"
+  },
+  {
+   "type": "page",
+   "pic": "core-w13-linking-today",
+   "alt": "A small boy links the cars of a wooden toy train, each car carrying a clock part, while his grandfather smiles.",
+   "text": "Zeidy smiled his small smile again. He reached into his pocket and took out a tiny brass key.\n\n“Then you will need this,” he said.",
+   "ask": {
+    "q": "What did Zeidy give the boys for the next step?",
+    "answer": "a tiny brass key",
+    "also": [
+     "brass key",
+     "key"
+    ],
+    "hint": "Read what Zeidy took out."
+   }
+  },
+  {
+   "type": "solved",
+   "say": "You sorted the real words from the picture words!",
+   "stamp": "Case closed!"
+  },
+  {
+   "type": "case",
+   "title": "New story: Zeidy stays home",
+   "pic": "carpenter-tool-chest",
+   "alt": "A wooden tool chest with a saw, a wood plane and a hammer on top.",
+   "text": "Zeidy was under the weather on Sunday. He stayed in bed with a cold. Naftali wanted to lend a hand. He swept the workshop floor for Zeidy.",
+   "asks": [
+    {
+     "q": "Zeidy was under the weather. What does that mean?",
+     "choices": [
+      "He felt sick.",
+      "He stood outside in the rain.",
+      "He hid under an umbrella."
+     ],
+     "answer": "He felt sick.",
+     "proof": [
+      "He stayed in bed with a cold."
+     ],
+     "pickHint": "Is Zeidy really out in the weather? Read on.",
+     "hint": "Tap the next sentence. Where is Zeidy, and why?",
+     "slot": "weather",
+     "icon": "what",
+     "label": "under the weather:"
+    },
+    {
+     "q": "What does lend a hand mean?",
+     "choices": [
+      "help",
+      "give away your hand",
+      "wave hello"
+     ],
+     "answer": "help",
+     "proof": [
+      "He swept the workshop floor for Zeidy."
+     ],
+     "pickHint": "Did Naftali really give his hand away? What did he do?",
+     "hint": "Tap what Naftali did for Zeidy.",
+     "slot": "lend",
+     "icon": "glass",
+     "label": "lend a hand:"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last story. You do it alone!",
+   "unseen": true,
+   "pic": "empty-classroom-desks",
+   "alt": "An empty classroom with rows of desks and chairs facing the board.",
+   "picAfter": true,
+   "text": "Chaim’s little brother was in hot water. He broke Ima’s vase and hid the pieces. Later, Chaim said, “My math test was a breeze. I finished first!”",
+   "asks": [
+    {
+     "q": "His brother was in hot water. What does that mean?",
+     "choices": [
+      "He was in trouble.",
+      "He was taking a bath.",
+      "He was drinking tea."
+     ],
+     "answer": "He was in trouble.",
+     "proof": [
+      "He broke Ima’s vase and hid the pieces."
+     ],
+     "slot": "hot",
+     "icon": "what",
+     "label": "in hot water:"
+    },
+    {
+     "q": "The math test was a breeze. What does that mean?",
+     "choices": [
+      "It was easy.",
+      "It was windy.",
+      "It was very hard."
+     ],
+     "answer": "It was easy.",
+     "proof": [
+      "I finished first!"
+     ],
+     "slot": "breeze",
+     "icon": "glass",
+     "label": "a breeze:"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can tell words that mean just what they say from words that paint a picture!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's story",
+  "unseen": true,
+  "pic": "core-c45-u41-opener",
+  "alt": "A group of boys working together as detectives in a classroom office.",
+  "picAfter": true,
+  "text": "Dovid was all ears when Rabbi Feld told a story. He did not miss one word. Shimon said, “That story was over my head. I did not get it.”",
+  "asks": [
+   {
+    "q": "Dovid was all ears. What does that mean?",
+    "choices": [
+     "He listened closely.",
+     "He had very big ears.",
+     "He covered his ears."
+    ],
+    "answer": "He listened closely.",
+    "proof": [
+     "He did not miss one word."
+    ],
+    "slot": "ears",
+    "icon": "what",
+    "label": "all ears:"
+   },
+   {
+    "q": "The story was over his head. What does that mean?",
+    "choices": [
+     "It was too hard to understand.",
+     "It flew above him.",
+     "It was too short."
+    ],
+    "answer": "It was too hard to understand.",
+    "proof": [
+     "I did not get it."
+    ],
+    "slot": "head",
+    "icon": "glass",
+    "label": "over my head:"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "The Missing Map has no pictures of its own yet. v1 uses library pictures as stand-ins: the Shabbos Street Club in its garage (core-f-cast-b23, core-f-cast-avi), Zeidy's clock workshop (core-w13-g3u4-opener), the club at the grocer (core-w13-g2u6-opener), a shelf of seforim, a drawer cabinet, an old map, cookies and a window chair. Two are only loose fits; order lines below.",
+  "orders": [
+   {
+    "for": "pages 3-4",
+    "order": "Naftali unfolds a yellow paper map, torn down the middle: a street of tiny houses, a river with a bridge, a big tree with a red X. Zeidy's workshop full of clocks behind him."
+   },
+   {
+    "for": "page 14",
+    "order": "Zeidy looks out a rainy window of his clock workshop, remembering; four boys stand quietly behind him."
+   }
+  ]
+ },
+ "credits": [
+  "Book text: The Shabbos Street Club and the Missing Map, chapters 1-2 (Tashbar original).",
+  "Pictures: Tashbar art library (school-made pictures and licensed photos; licences in art/CATALOG.md).",
+  "Watch me: 1.0's own piece of cake example (READ.VOC.L04.03). Under the weather, lend a hand and in hot water: 1.0's idioms, put into stories written for this lesson."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Picture phrases turn up in every book. A short daily round: one line from a story, literal or not, then pick what it really means and tap the clue."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

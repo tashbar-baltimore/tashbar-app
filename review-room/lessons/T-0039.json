@@ -1,0 +1,478 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "Strand 6 'Comparing texts and arguments', Grade 4 step. He reads two accounts of December 17, 1903, the first airplane flight: a diary page told the way Orville Wright might have told it, and a history book. He sorts what only the firsthand account tells, what only the secondhand account tells, and what both tell, and meets the trap: different does not mean wrong. Then the glider contest with help, and a siyum alone.",
+ "meta": {
+  "jobId": "T-0039",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "4",
+  "unit": "4.6 Reading to learn",
+  "pathPosition": "Grade 4 reading comprehension, right after READ.COMP.L05.22 Firsthand or Secondhand?",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "READ.COMP.L05.23",
+   "title": "Two Accounts, One Event",
+   "sourceFile": "src/CoreDataC4511.html (passages c45_avtwo1903, c45_avglide; TEACH and NL lesson); src/U_G4_READ_COMP.html",
+   "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-14",
+   "seenHow": "source only; no live playthrough"
+  }
+ },
+ "doneLabel": "Your two-accounts card",
+ "skill": {
+  "iCan": "I can compare a firsthand and a secondhand account of one event: what each one focuses on, what only one tells, and what both tell, and prove it with the words.",
+  "buildsOn": [
+   "READ.COMP.L05.22 Firsthand or Secondhand? (was the writer there?)",
+   "G3 T-0038 Two Texts, One Owl (what both tell, what only one tells)"
+  ],
+  "ladder": {
+   "skill": "Comparing texts and arguments (Common Core RL/RI.x.9, RI.x.6, RI.x.8)",
+   "steps": [
+    "G2 T-0037 New: two versions of one story, side by side (RL.2.9)",
+    "G3 T-0038 New: the most important points and key details of two texts on one topic (RI.3.9)",
+    "G4 T-0039 READ.COMP.L05.23 Two Accounts, One Event: firsthand and secondhand (RI.4.6)",
+    "G5 T-0040 READ.COMP.L06.14 One Event, Many Accounts (RI.5.6)",
+    "G6 T-0041 READ.COMP.L07.04 Claim Spotter (RI.6.8)",
+    "G7 T-0042 READ.COMP.L08.01 Side by Side (RI.7.9)",
+    "G8 T-0043 READ.COMP.L09.19 Check a Claim (RI.8.8)"
+   ]
+  },
+  "ladderStep": "Grade 4 step of 'Comparing texts' (RI.4.6). Grade 3 (T-0038) compares the main points of two texts on one topic. Grade 4 (this lesson) compares a firsthand and a secondhand account of one event and how their focus differs. Grade 5 (T-0040) compares several accounts and their points of view.",
+  "notThisLesson": [
+   "telling firsthand from secondhand (READ.COMP.L05.22)",
+   "several accounts with different points of view (Grade 5)"
+  ]
+ },
+ "book": {
+  "title": "December 17, 1903: Two Accounts",
+  "texts": [
+   "c45_avtwo1903 (src/CoreDataC4511.html)"
+  ],
+  "also": [
+   "The Glider Contest: Two Accounts (c45_avglide, same file), the 1.0 check passage"
+  ],
+  "author": "Tashbar (original; 1.0 lesson file)",
+  "art": "Tashbar art library",
+  "note": "Both accounts are read whole, in the 1.0 words. In 1.0 they sat in one long passage; here each one gets its own pages, and the diary keeps 1.0's note that its words are imagined but its facts are real."
+ },
+ "caseCard": {
+  "title": "Two accounts",
+  "slots": [
+   {
+    "id": "first",
+    "label": "Only firsthand",
+    "icon": "who"
+   },
+   {
+    "id": "second",
+    "label": "Only secondhand",
+    "icon": "what"
+   },
+   {
+    "id": "both",
+    "label": "Both",
+    "icon": "glass"
+   },
+   {
+    "id": "focus",
+    "label": "Focus",
+    "icon": "when"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "first-airplane-flight-1903",
+   "alt": "An old black and white photo of the first airplane in the air over sand, with a man running beside it.",
+   "title": "Two Accounts, One Flight",
+   "say": "One man flew the first airplane. One writer told about it long after. Read both accounts. Put them together, and you see the whole day.",
+   "button": "Open Account 1"
+  },
+  {
+   "type": "tip",
+   "say": "How to compare two accounts of one event",
+   "rows": [
+    {
+     "slot": "who",
+     "say": "Firsthand: the writer was there. Look for what he felt, saw and heard up close."
+    },
+    {
+     "slot": "what",
+     "say": "Secondhand: the writer learned it later. Look for numbers, records and what came after."
+    },
+    {
+     "slot": "glass",
+     "say": "Both: find a fact in one account, then look for it in the other. Twelve can be written 12."
+    },
+    {
+     "slot": "when",
+     "say": "Different is not wrong. Each writer tells what he could know best."
+    }
+   ],
+   "button": "Show me"
+  },
+  {
+   "type": "watch",
+   "pic": "snowy-street-winter",
+   "alt": "A snowy street with houses and a car covered in snow.",
+   "text": "Account 1, by Shmuel: I woke up and the whole street was white. I ran outside in my pajamas, and the cold snow stung my feet. No school today!\n\nAccount 2, from the news: On Tuesday, 14 inches of snow fell on Baltimore. All the schools in the city were closed.",
+   "say": "Watch me compare two accounts of one snow day.",
+   "demo": [
+    {
+     "say": "Only firsthand: how it felt. Shmuel was there, and the snow stung his feet.",
+     "mark": "the cold snow stung my feet."
+    },
+    {
+     "say": "Only secondhand: a number from the records, 14 inches.",
+     "mark": "14 inches of snow fell"
+    },
+    {
+     "say": "Both: there was no school. Account 1 says it one way, Account 2 another.",
+     "mark": "No school today!|All the schools in the city were closed."
+    },
+    {
+     "say": "Focus: Shmuel tells it from the inside. The news steps back and tells the whole city. Now you try, with the first airplane!",
+     "mark": "I woke up|Baltimore."
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "first-airplane-flight-1903",
+   "alt": "An old black and white photo of the first airplane in the air over sand, with a man running beside it.",
+   "text": "Account 1: An imagined diary page. Its words are made up for this lesson, told the way Orville Wright might have told them. The facts in it are real.\n\nThursday, December 17, 1903. A cold wind blew hard all morning, and ice covered the puddles near our camp. Wilbur and I waited, hoping the wind would calm down. It did not, so we decided to try anyway.",
+   "ask": {
+    "q": "Is Account 1 told firsthand or secondhand?",
+    "choices": [
+     "Firsthand: it is told by someone who was there.",
+     "Secondhand: it is told by someone who heard about it.",
+     "Secondhand: it is from a history book."
+    ],
+    "answer": "Firsthand: it is told by someone who was there.",
+    "proof": [
+     "Wilbur and I waited"
+    ],
+    "pickHint": "Who is the “I”? Was he at the camp that morning?",
+    "hint": "Tap the words that show the writer was at the camp."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "footprints-in-sand",
+   "alt": "A long line of footprints pressed into smooth sand.",
+   "text": "It was my turn to fly. I lay down on the lower wing, and my heart was pounding. The engine roared and shook. Wilbur ran beside the wing to hold it level. Then the bumping stopped. I was flying! Cold air rushed past my face. The machine bobbed up and down, and it was hard to keep it steady. Twelve seconds later, I came down on the sand. My hands are so cold that I can hardly write.",
+   "ask": {
+    "q": "What does Account 1 focus on?",
+    "choices": [
+     "How it felt to fly the plane",
+     "Exact numbers from the records",
+     "What happened years later"
+    ],
+    "answer": "How it felt to fly the plane",
+    "proof": [
+     "my heart was pounding",
+     "Cold air rushed past my face"
+    ],
+    "pickHint": "Read what Orville tells about his heart, his face and his hands.",
+    "hint": "Tap a feeling or a sight from inside the plane.",
+    "slot": "first",
+    "fill": "How it felt"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "first-airplane-flight-1903",
+   "alt": "The first airplane in the air over sand, with a man running beside it.",
+   "text": "Account 2: From a history book, written long after.\n\nOn December 17, 1903, near Kitty Hawk, North Carolina, Orville Wright made the first flight in an airplane with an engine. It lasted 12 seconds and covered 120 feet. The wind that day blew at more than 20 miles an hour. The brothers took turns and made four flights.",
+   "ask": {
+    "q": "Which fact is in BOTH accounts?",
+    "choices": [
+     "The first flight lasted twelve seconds.",
+     "Ice covered the puddles.",
+     "The wind blew at more than 20 miles an hour."
+    ],
+    "answer": "The first flight lasted twelve seconds.",
+    "proof": [
+     "It lasted 12 seconds"
+    ],
+    "pickHint": "Ice is only in Account 1. The wind speed is only in Account 2. Twelve can be written 12.",
+    "hint": "Find how long the flight lasted in Account 2.",
+    "slot": "both",
+    "fill": "12-second flight"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "first-airplane-flight-1903",
+   "alt": "The first airplane in the air over sand, with a man running beside it.",
+   "text": "The longest, by Wilbur, lasted 59 seconds and covered 852 feet. After the flights, the brothers walked to the weather station in Kitty Hawk and sent a telegram home to their father in Dayton, Ohio. At first, few people believed the news. Today, the Flyer hangs in a museum in Washington, D.C.",
+   "ask": {
+    "q": "What does only Account 2 tell?",
+    "choices": [
+     "What happened after the flights, even today",
+     "How cold Orville's hands were",
+     "That Orville's heart was pounding"
+    ],
+    "answer": "What happened after the flights, even today",
+    "proof": [
+     "sent a telegram home",
+     "Today, the Flyer hangs in a museum"
+    ],
+    "pickHint": "Orville wrote his diary that same day. What could only a later writer know?",
+    "hint": "Tap what the brothers did after the flights, or where the Flyer is today.",
+    "slot": "second",
+    "fill": "Numbers and what came after"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "first-airplane-flight-1903",
+   "alt": "The first airplane in the air over sand, with a man running beside it.",
+   "text": "Account 1 says: “Twelve seconds later, I came down on the sand.”\n\nAccount 2 says: “The wind that day blew at more than 20 miles an hour.”\n\nEli says: “Account 1 never tells the wind speed. Account 2 never tells about the icy puddles. So one of them must be wrong.”",
+   "ask": {
+    "q": "Is Eli right?",
+    "choices": [
+     "No. They have a different focus, and together they tell more.",
+     "Yes. Two true accounts must tell the same facts.",
+     "Yes. Account 1 is wrong because it has almost no numbers."
+    ],
+    "answer": "No. They have a different focus, and together they tell more.",
+    "proof": [
+     "I came down on the sand",
+     "more than 20 miles an hour"
+    ],
+    "pickHint": "Different is not the same as wrong. Who could know each fact best?",
+    "hint": "Tap what Orville felt under him, then the number from the records.",
+    "proofAll": true,
+    "partNote": "Yes: Orville tells what he lived through. Now tap what the history writer could look up.",
+    "slot": "focus",
+    "fill": "Different, not wrong"
+   }
+  },
+  {
+   "type": "solved",
+   "say": "The whole day, from two sides!",
+   "stamp": "Compared!",
+   "button": "Two new accounts ▶"
+  },
+  {
+   "type": "case",
+   "title": "New: The Glider Contest",
+   "pic": "core-c45-cast-binyamin",
+   "alt": "Binyamin, a boy in a kippah.",
+   "text": "Account 1: By Binyamin Yusupov, who flew a glider that day.\n\nOn Tuesday, our class held a glider contest in the park. When Mr. Halpern called my name, my hands were shaking. My glider landed near the big oak tree. Then Dovid's glider sailed all the way to the fence. Dovid won!\n\nAccount 2: By Nosson Abergel, for the Glen Avenue News.\n\nI was home sick, so my classmates told me about the contest. Twenty boys flew balsa gliders. Dovid Lerner won. His glider flew 64 feet.",
+   "asks": [
+    {
+     "q": "Which account tells that Binyamin's hands were shaking?",
+     "choices": [
+      "Only the firsthand account",
+      "Only the secondhand account",
+      "Both accounts"
+     ],
+     "answer": "Only the firsthand account",
+     "proof": [
+      "my hands were shaking"
+     ],
+     "pickHint": "Who could feel Binyamin's hands? Search Account 1, then Account 2.",
+     "hint": "Find his hands in Account 1. Are they in Account 2?",
+     "slot": "first",
+     "label": "Only firsthand",
+     "icon": "who"
+    },
+    {
+     "q": "Which account tells how far the gliders flew, in feet?",
+     "choices": [
+      "Only the secondhand account",
+      "Only the firsthand account",
+      "Both accounts"
+     ],
+     "answer": "Only the secondhand account",
+     "proof": [
+      "His glider flew 64 feet"
+     ],
+     "pickHint": "Look in each account for a number with feet.",
+     "hint": "Find the number of feet.",
+     "slot": "second",
+     "label": "Only secondhand",
+     "icon": "what"
+    },
+    {
+     "q": "Which fact is in BOTH accounts?",
+     "choices": [
+      "Dovid won the contest.",
+      "Binyamin's hands were shaking.",
+      "Dovid's glider flew 64 feet."
+     ],
+     "answer": "Dovid won the contest.",
+     "proof": [
+      "Dovid won!",
+      "Dovid Lerner won."
+     ],
+     "pickHint": "Check each fact in Account 1 AND in Account 2.",
+     "hint": "Tap who won in Account 1, then in Account 2.",
+     "proofAll": true,
+     "partNote": "Yes, Account 1 tells it. Now find it in Account 2.",
+     "slot": "both",
+     "label": "Both",
+     "icon": "glass"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Two more accounts. You do it alone!",
+   "pic": "read-lit-siyum-balcony",
+   "alt": "Two boys watch a siyum from a high balcony.",
+   "picAfter": true,
+   "unseen": true,
+   "text": "Account 1: By Avrumi Katz, who was there.\n\nLast night our class finished Masechta Berachos. When Rebbe read the last line, my voice shook. Then everyone jumped up to dance. I danced so long that my feet hurt, but I didn't care.\n\nAccount 2: From the yeshiva newsletter.\n\nOn Monday night, the fifth grade made a siyum on Masechta Berachos. More than 40 fathers came. The boys sang and danced until nine o'clock.",
+   "asks": [
+    {
+     "q": "Which account shares the writer's own feelings?",
+     "choices": [
+      "Only the firsthand account",
+      "Only the secondhand account",
+      "Both accounts"
+     ],
+     "answer": "Only the firsthand account",
+     "proof": [
+      "my feet hurt"
+     ],
+     "slot": "first",
+     "label": "Only firsthand",
+     "icon": "who"
+    },
+    {
+     "q": "Which account tells how many fathers came?",
+     "choices": [
+      "Only the secondhand account",
+      "Only the firsthand account",
+      "Both accounts"
+     ],
+     "answer": "Only the secondhand account",
+     "proof": [
+      "More than 40 fathers came"
+     ],
+     "slot": "second",
+     "label": "Only secondhand",
+     "icon": "what"
+    },
+    {
+     "q": "Which fact is in BOTH accounts?",
+     "choices": [
+      "The boys danced after the siyum.",
+      "More than 40 fathers came.",
+      "Avrumi's voice shook."
+     ],
+     "answer": "The boys danced after the siyum.",
+     "proof": [
+      "everyone jumped up to dance",
+      "sang and danced"
+     ],
+     "slot": "both",
+     "label": "Both",
+     "icon": "glass"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can compare a firsthand and a secondhand account!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's two accounts",
+  "unseen": true,
+  "pic": "round-wall-clock-white",
+  "alt": "A round white wall clock.",
+  "picAfter": true,
+  "text": "Account 1: By Nosson, in Grade 4.\n\nThe bell rang so loud that I dropped my pencil. We lined up fast and walked outside without talking. It was cold, and I wished I had my coat.\n\nAccount 2: A note from the principal.\n\nOn Wednesday at 10:15, the school held a fire drill. All the boys walked outside in 2 minutes and 40 seconds, faster than last time.",
+  "asks": [
+   {
+    "q": "Which account tells how cold it was?",
+    "choices": [
+     "Only the firsthand account",
+     "Only the secondhand account",
+     "Both accounts"
+    ],
+    "answer": "Only the firsthand account",
+    "proof": [
+     "It was cold"
+    ],
+    "slot": "first",
+    "label": "Only firsthand",
+    "icon": "who"
+   },
+   {
+    "q": "Which account tells how long it took?",
+    "choices": [
+     "Only the secondhand account",
+     "Only the firsthand account",
+     "Both accounts"
+    ],
+    "answer": "Only the secondhand account",
+    "proof": [
+     "2 minutes and 40 seconds"
+    ],
+    "slot": "second",
+    "label": "Only secondhand",
+    "icon": "what"
+   },
+   {
+    "q": "Which fact is in BOTH accounts?",
+    "choices": [
+     "Everyone went out of the building.",
+     "Nosson dropped his pencil.",
+     "It was faster than last time."
+    ],
+    "answer": "Everyone went out of the building.",
+    "proof": [
+     "walked outside"
+    ],
+    "slot": "both",
+    "label": "Both",
+    "icon": "glass"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "All pictures are from the school art library. The 1903 photo (NASA, public domain) is the real first flight. The diary has no picture of Orville on the wing, so one page uses footprints in sand.",
+  "orders": [
+   {
+    "id": "core-c45-p-glider-contest",
+    "mustShow": "Boys in kippot in a park throwing small balsa gliders; one glider sails past a big oak toward a fence; a teacher watching",
+    "band": "E45"
+   }
+  ]
+ },
+ "credits": [
+  "December 17, 1903: Two Accounts and The Glider Contest: Tashbar originals from the 1.0 lesson file (src/CoreDataC4511.html). The diary's words are imagined; its facts are real.",
+  "The snow day, siyum and fire drill pairs: written for this lesson (source: original).",
+  "1903 photo: NASA, public domain. Footprints: Carol M. Highsmith Archive, Library of Congress, no known restrictions. Snowy street and clock: Pixabay Content License. Binyamin and the siyum picture: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school)."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Sorting facts into firsthand only, secondhand only, or both gets quick with many short pairs of accounts."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

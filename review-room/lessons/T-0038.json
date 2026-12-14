@@ -1,0 +1,459 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "Strand 6 'Comparing texts and arguments', Grade 3 step (new). He reads two short science texts about barn owls. He finds the most important point of each, a key detail only one of them gives, and what both tell. Then a pair about the moon with help, and a pair about beavers alone.",
+ "meta": {
+  "jobId": "T-0038",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "3",
+  "unit": "Grade 3 · Reading to learn",
+  "pathPosition": "Grade 3 reading, after the Grade 3 main-idea lessons. New lesson: 1.0 has no Grade 3 lesson that compares two texts on one topic.",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "(none)",
+   "title": "New for 2.0: fills a gap",
+   "seenHow": "1.0 has no lesson for this skill in this grade"
+  }
+ },
+ "doneLabel": "Your two-text card",
+ "skill": {
+  "iCan": "I can read two texts on the same topic, tell the most important point of each, and tell what both say and what only one says, and prove it with the words.",
+  "buildsOn": [
+   "G2 T-0037 Two Rain Stories (same and different)",
+   "Grade 3 main idea and key details (READ.COMP.L04)"
+  ],
+  "ladder": {
+   "skill": "Comparing texts and arguments (Common Core RL/RI.x.9, RI.x.6, RI.x.8)",
+   "steps": [
+    "G2 T-0037 New: two versions of one story, side by side (RL.2.9)",
+    "G3 T-0038 New: the most important points and key details of two texts on one topic (RI.3.9)",
+    "G4 T-0039 READ.COMP.L05.23 Two Accounts, One Event: firsthand and secondhand (RI.4.6)",
+    "G5 T-0040 READ.COMP.L06.14 One Event, Many Accounts (RI.5.6)",
+    "G6 T-0041 READ.COMP.L07.04 Claim Spotter (RI.6.8)",
+    "G7 T-0042 READ.COMP.L08.01 Side by Side (RI.7.9)",
+    "G8 T-0043 READ.COMP.L09.19 Check a Claim (RI.8.8)"
+   ]
+  },
+  "ladderStep": "Grade 3 step of 'Comparing texts' (RI.3.9). Grade 2 (T-0037) compares two tellings of one small story. Grade 3 (this lesson) compares the most important points and key details of two nonfiction texts on one topic. Grade 4 (T-0039) compares a firsthand and a secondhand account of one event and their focus.",
+  "notThisLesson": [
+   "writing about both texts (W.3.7)",
+   "how each text is built (strand 5)"
+  ]
+ },
+ "book": {
+  "title": "Two texts about barn owls",
+  "texts": [
+   "Barn Owls (original)",
+   "How an Owl Hunts in the Dark (original)"
+  ],
+  "author": "Tashbar (original, written for this lesson)",
+  "art": "Tashbar art library",
+  "note": "The library has no pair of Grade 3 texts on one topic, so both owl texts were written for this lesson, with checked facts (heart-shaped face that gathers sound, ears at two heights, soft-edged feathers, pellets)."
+ },
+ "caseCard": {
+  "title": "Two owl texts",
+  "slots": [
+   {
+    "id": "t1",
+    "label": "Text 1 is about",
+    "icon": "who"
+   },
+   {
+    "id": "t2",
+    "label": "Text 2 is about",
+    "icon": "what"
+   },
+   {
+    "id": "both",
+    "label": "Both tell",
+    "icon": "glass"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "barn-owl",
+   "alt": "A barn owl with a round white face.",
+   "title": "Two Texts, One Owl",
+   "say": "Two writers wrote about the barn owl. Each one tells something the other leaves out. Read both, and put them together to learn more.",
+   "button": "Open Text 1"
+  },
+  {
+   "type": "tip",
+   "say": "How to compare two texts on one topic",
+   "rows": [
+    {
+     "slot": "who",
+     "say": "Most important point: what is each text mostly about? Not one small fact, the big point."
+    },
+    {
+     "slot": "what",
+     "say": "Key details: which facts back up that point? Some are only in one text."
+    },
+    {
+     "slot": "glass",
+     "say": "Both tell: find a fact in Text 1, then look for it in Text 2."
+    }
+   ],
+   "button": "Show me"
+  },
+  {
+   "type": "watch",
+   "pic": "apple-blossom-branch",
+   "alt": "An apple tree branch with pink and white blossoms.",
+   "text": "Text 1: Bees fly from flower to flower. They drink the sweet juice and make honey in the hive.\n\nText 2: Bees help apple trees. When a bee visits a flower, it carries pollen, and the flower can grow into an apple.",
+   "say": "Watch me compare two little texts about bees.",
+   "demo": [
+    {
+     "say": "Same topic: both are about bees.",
+     "mark": "Bees fly from flower to flower.|Bees help apple trees."
+    },
+    {
+     "say": "Text 1's most important point: bees make honey.",
+     "mark": "make honey in the hive."
+    },
+    {
+     "say": "Text 2's most important point: bees help apples grow.",
+     "mark": "the flower can grow into an apple."
+    },
+    {
+     "say": "Both tell: bees visit flowers. Now you try, with two texts about owls!",
+     "mark": "from flower to flower.|visits a flower,"
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "barn-owl",
+   "alt": "A barn owl with a round white face.",
+   "text": "Text 1: Barn Owls\n\nA barn owl is a bird that hunts at night. It has a white, heart-shaped face and dark eyes. Barn owls often live in old barns, church towers and hollow trees. That is how they got their name.",
+   "ask": {
+    "q": "Where do barn owls often live?",
+    "choices": [
+     "In old barns and hollow trees",
+     "Under the ground",
+     "Near the sea"
+    ],
+    "answer": "In old barns and hollow trees",
+    "proof": [
+     "often live in old barns, church towers and hollow trees"
+    ],
+    "pickHint": "Their name is a clue.",
+    "hint": "Find the sentence that tells where they live."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-p-owls",
+   "alt": "A barn owl with wide wings swoops toward a mouse on moonlit snow.",
+   "text": "A barn owl eats mice and other small animals. It swallows a mouse whole! Later, it coughs up a little ball of fur and bones. This ball is called a pellet.\n\nA family of barn owls can eat more than a thousand mice in one year. Farmers are glad to have them, because mice eat the farmers' grain.",
+   "ask": {
+    "q": "What is Text 1 mostly about?",
+    "choices": [
+     "What barn owls are like: where they live and what they eat",
+     "How to build a barn",
+     "Why owls cough"
+    ],
+    "answer": "What barn owls are like: where they live and what they eat",
+    "proof": [
+     "A barn owl eats mice and other small animals"
+    ],
+    "pickHint": "One choice is too small: only one fact. One is not in the text at all. Which one covers both pages?",
+    "hint": "Find the sentence that tells what a barn owl eats.",
+    "slot": "t1",
+    "fill": "What owls are like"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "crescent-moon-twilight-trees",
+   "alt": "The moon and a few stars in the evening sky above dark trees.",
+   "text": "Text 2: How an Owl Hunts in the Dark\n\nA barn owl can catch a mouse in a dark barn, even when it cannot see it. How? It uses its ears.\n\nThe owl's round face works like a dish. It gathers tiny sounds and sends them to the owl's ears.",
+   "ask": {
+    "q": "Text 2 is about the same bird. What is it mostly about?",
+    "choices": [
+     "How a barn owl finds a mouse in the dark",
+     "Where barn owls live",
+     "What a pellet is"
+    ],
+    "answer": "How a barn owl finds a mouse in the dark",
+    "proof": [
+     "It uses its ears"
+    ],
+    "pickHint": "Read the title of Text 2 again. Then read the answer to its question, How?",
+    "hint": "Find how the owl catches a mouse it cannot see.",
+    "slot": "t2",
+    "fill": "How owls hunt in the dark"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "barn-owl",
+   "alt": "A barn owl with a round white face.",
+   "text": "An owl's two ears are not at the same height. One is a little higher than the other. A sound reaches each ear at a slightly different time, so the owl can tell exactly where the mouse is.\n\nThe owl's feathers have soft, fuzzy edges. They make its wings quiet, so the mouse never hears it coming.",
+   "ask": {
+    "q": "Which key detail does only Text 2 give?",
+    "choices": [
+     "The owl's ears are at two different heights.",
+     "Barn owls live in barns.",
+     "Barn owls eat mice."
+    ],
+    "answer": "The owl's ears are at two different heights.",
+    "proof": [
+     "One is a little higher than the other"
+    ],
+    "pickHint": "Two of these were in Text 1. Which one is new?",
+    "hint": "Find the sentence about the owl's two ears."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-p-owls",
+   "alt": "A barn owl swoops toward a mouse on moonlit snow.",
+   "text": "Text 1 says: A barn owl is a bird that hunts at night. It has a white, heart-shaped face.\n\nText 2 says: A barn owl can catch a mouse in a dark barn, even when it cannot see it. The owl's round face works like a dish.",
+   "ask": {
+    "q": "What do BOTH texts tell?",
+    "choices": [
+     "Barn owls hunt in the dark.",
+     "Owls cough up pellets.",
+     "An owl's ears are at two heights."
+    ],
+    "answer": "Barn owls hunt in the dark.",
+    "proof": [
+     "hunts at night",
+     "catch a mouse in a dark barn"
+    ],
+    "pickHint": "Pellets are only in Text 1. Ears are only in Text 2. What is in both?",
+    "hint": "Tap it in Text 1, then in Text 2.",
+    "proofAll": true,
+    "partNote": "Yes, Text 1 says it. Now find it in Text 2.",
+    "slot": "both",
+    "fill": "Owls hunt in the dark"
+   }
+  },
+  {
+   "type": "solved",
+   "say": "Two owl texts, put together!",
+   "stamp": "Compared!",
+   "button": "Two new texts ▶"
+  },
+  {
+   "type": "case",
+   "title": "New: two texts about the moon",
+   "pic": "moon-phases",
+   "alt": "Photos of the moon in a row, from a thin crescent to full and back.",
+   "text": "Text 1: The Moon\n\nThe moon goes around the earth about once a month. It has no air and no water. In 1969, astronauts walked on it.\n\nText 2: Why the Moon Shines\n\nThe moon makes no light of its own. Sunlight bounces off it. As it goes around the earth, we see more or less of its sunny side.",
+   "asks": [
+    {
+     "q": "What is Text 1 mostly about?",
+     "choices": [
+      "What the moon is like, and that people walked on it",
+      "How the moon gets its light",
+      "Why the sky is blue"
+     ],
+     "answer": "What the moon is like, and that people walked on it",
+     "proof": [
+      "no air and no water",
+      "astronauts walked on it"
+     ],
+     "pickHint": "One choice is Text 2's point. One is in neither text.",
+     "hint": "Find what the moon does not have, or who walked on it.",
+     "slot": "t1",
+     "label": "Text 1",
+     "icon": "who"
+    },
+    {
+     "q": "What is Text 2 mostly about?",
+     "choices": [
+      "Why the moon shines and seems to change shape",
+      "Astronauts on the moon",
+      "What the moon is made of"
+     ],
+     "answer": "Why the moon shines and seems to change shape",
+     "proof": [
+      "Sunlight bounces off it"
+     ],
+     "pickHint": "Read the title of Text 2.",
+     "hint": "Find where the moon's light comes from.",
+     "slot": "t2",
+     "label": "Text 2",
+     "icon": "what"
+    },
+    {
+     "q": "What do BOTH texts tell?",
+     "choices": [
+      "The moon travels around the earth.",
+      "Astronauts walked on the moon.",
+      "Sunlight bounces off the moon."
+     ],
+     "answer": "The moon travels around the earth.",
+     "proof": [
+      "goes around the earth"
+     ],
+     "pickHint": "Look for a fact in Text 1. Is it in Text 2 too?",
+     "hint": "Find the words about the moon and the earth in both texts.",
+     "slot": "both",
+     "label": "Both tell",
+     "icon": "glass"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Two more texts. You do it alone!",
+   "pic": "beaver-at-dam",
+   "alt": "A beaver in the water next to a pile of sticks.",
+   "picAfter": true,
+   "unseen": true,
+   "text": "Text 1: Beaver Teeth\n\nA beaver's orange front teeth never stop growing. Beavers chew on wood all day. That keeps their teeth from getting too long.\n\nText 2: Beaver Builders\n\nBeavers cut down small trees with their strong teeth. They pile sticks and mud across a stream. This dam makes a pond, where the beaver builds its home, a lodge.",
+   "asks": [
+    {
+     "q": "What is Text 1 mostly about?",
+     "choices": [
+      "A beaver's teeth and why it chews wood",
+      "How beavers build a dam",
+      "Why beavers have flat tails"
+     ],
+     "answer": "A beaver's teeth and why it chews wood",
+     "proof": [
+      "front teeth never stop growing"
+     ],
+     "slot": "t1",
+     "label": "Text 1",
+     "icon": "who"
+    },
+    {
+     "q": "What is Text 2 mostly about?",
+     "choices": [
+      "How beavers build dams and homes",
+      "Why beaver teeth are orange",
+      "What beavers eat"
+     ],
+     "answer": "How beavers build dams and homes",
+     "proof": [
+      "pile sticks and mud across a stream"
+     ],
+     "slot": "t2",
+     "label": "Text 2",
+     "icon": "what"
+    },
+    {
+     "q": "What do BOTH texts tell?",
+     "choices": [
+      "Beavers use their teeth on wood.",
+      "A beaver's home is called a lodge.",
+      "Beaver teeth never stop growing."
+     ],
+     "answer": "Beavers use their teeth on wood.",
+     "proof": [
+      "chew on wood",
+      "cut down small trees"
+     ],
+     "slot": "both",
+     "label": "Both tell",
+     "icon": "glass"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can compare two texts on one topic!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's two texts",
+  "unseen": true,
+  "pic": "pine-cone",
+  "alt": "A brown pine cone lying on pine needles.",
+  "picAfter": true,
+  "text": "Text 1: Green All Winter\n\nPine trees stay green all winter. A pine tree has needles, not flat leaves. The needles have a waxy coat that keeps water in.\n\nText 2: Seeds in a Cone\n\nA pine tree has needles, and it makes its seeds inside cones. When a cone dries, it opens, and the seeds blow away.",
+  "asks": [
+   {
+    "q": "What is Text 1 mostly about?",
+    "choices": [
+     "How pine trees stay green in winter",
+     "How pine seeds travel",
+     "Why leaves fall"
+    ],
+    "answer": "How pine trees stay green in winter",
+    "proof": [
+     "stay green all winter"
+    ],
+    "slot": "t1",
+    "label": "Text 1",
+    "icon": "who"
+   },
+   {
+    "q": "What is Text 2 mostly about?",
+    "choices": [
+     "How pine cones hold and spread seeds",
+     "Why needles are waxy",
+     "How to plant a tree"
+    ],
+    "answer": "How pine cones hold and spread seeds",
+    "proof": [
+     "makes its seeds inside cones"
+    ],
+    "slot": "t2",
+    "label": "Text 2",
+    "icon": "what"
+   },
+   {
+    "q": "What do BOTH texts tell?",
+    "choices": [
+     "Pine trees grow needles, not flat leaves.",
+     "The seeds blow away.",
+     "Needles have a waxy coat."
+    ],
+    "answer": "Pine trees grow needles, not flat leaves.",
+    "proof": [
+     "A pine tree has needles"
+    ],
+    "slot": "both",
+    "label": "Both tell",
+    "icon": "glass"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "All pictures are from the school art library. The owl drawing (core-c45-p-owls) was made for a C45 passage and was not used yet.",
+  "orders": [
+   {
+    "id": "core-g3-owl-ears",
+    "mustShow": "A labelled-free close drawing of a barn owl's heart-shaped face, with sound lines flowing into the face like a dish; no text",
+    "band": "B23"
+   }
+  ]
+ },
+ "credits": [
+  "All texts (owls, bees, moon, beavers, pine trees) written for this lesson (source: original).",
+  "Barn owl photo: Oregon Department of Fish & Wildlife, CC BY-SA 2.0, via Wikimedia Commons. Moon phases: David Warrington, CC BY 2.0. Apple blossom, moon and trees, beaver: Pixabay Content License. Pine cone: Petar Milošević, CC BY-SA 4.0.",
+  "Owl drawing: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school)."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Short pairs of science texts: pick each text's main point, then tap what both tell."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

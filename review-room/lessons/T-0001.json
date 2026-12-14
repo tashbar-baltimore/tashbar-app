@@ -1,0 +1,399 @@
+{
+ "templateVersion": "4",
+ "NOTE": "2.0 lesson format v4: a lesson is a real picture book he reads as a case. Each page: a library picture and the page's own text. Questions ask about the story in different words from the text, track he/it, and use clues across pages. Answers are found by tapping words. The last case shows its picture only after he answers.",
+ "meta": {
+  "jobId": "T-0001",
+  "version": 4,
+  "status": "PREVIEW READY",
+  "from1": {
+   "lessonId": "READ.COMP.L03.05",
+   "title": "Who, What, Where, When",
+   "sourceFile": "src/CoreDataC231.html (sha256 bc419284920a3be6...)",
+   "sourceVersion": "tashbar-app main @ 77e18a0, 2026-12-12",
+   "seenHow": "source only + opening screen in the app's local made-up-boy mode; no live playthrough (no approved test student yet)"
+  },
+  "subject": "READ",
+  "grade": "2",
+  "unit": "2.1 Story Detectives",
+  "pathPosition": "2nd of 4 in the unit, after READ.COMP.L03.04 Ask As You Read",
+  "builder": "Claude Code session (Dec 13)",
+  "reviewer": "",
+  "lastChanged": "2026-12-13",
+  "whyV3": "v2 was turned down by the user on first play: tasks about the method (“tap the word holding”), no pictures, no excitement, too much text on one screen.",
+  "whyV4": "v3 (drawn pictures, 114 words) was judged too simple and too quick by the user: most questions could be answered by matching a word."
+ },
+ "skill": {
+  "iCan": "I can answer who, what, where and when about a story, even when the question uses different words, the story says he or it, or the answer is on another page.",
+  "buildsOn": [
+   "READ.COMP.L02.01 Ask and Answer",
+   "READ.COMP.L03.04 Ask As You Read"
+  ],
+  "ladderStep": "Grade 2, 'Find it and prove it': answer who, what, where and when with words from the story; track he and it; use clues across pages.",
+  "notThisLesson": [
+   "why/how (READ.COMP.L03.06)",
+   "retelling (READ.LIT.L03.01)",
+   "vocabulary beyond the story's own glossary"
+  ]
+ },
+ "book": {
+  "title": "The Bear on the Stairs",
+  "texts": [
+   "F.G2.03.1",
+   "F.G2.03.2",
+   "F.G2.03.3"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Tashbar art library, G2-BOOKS-27 to 39 (made for Tashbar Baltimore with an AI image tool, owned by the school)"
+ },
+ "caseCard": {
+  "title": "Who is on the stairs?",
+  "slots": [
+   {
+    "id": "when",
+    "label": "When?"
+   },
+   {
+    "id": "where",
+    "label": "Where?"
+   },
+   {
+    "id": "who",
+    "label": "Who?"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "g2-bear-cover",
+   "alt": "Two boys in pajamas peek out a door at night. Something furry is on the stairs.",
+   "title": "The Bear on the Stairs",
+   "say": "It is late at night. Something is coming up the stairs! Read the story, find the clues, and solve the case.",
+   "button": "Open the case"
+  },
+  {
+   "type": "tip",
+   "say": "How a detective reads",
+   "rows": [
+    {
+     "slot": "who",
+     "say": "Who did it? A person, an animal, anyone. If the story says he or it, ask: who is that?"
+    },
+    {
+     "slot": "where",
+     "say": "Where? A place. When? A time, like late, tomorrow or at night."
+    },
+    {
+     "slot": "glass",
+     "say": "The question may use other words. Think about what happened, then find the words that prove it."
+    }
+   ],
+   "button": "Let's read"
+  },
+  {
+   "type": "watch",
+   "pic": "g2-bear-c1p1",
+   "alt": "A boy smiles in bed at night. His brother sleeps. A pear sits by the lamp.",
+   "text": "It was late. Eli was in bed. But he could not sleep. Tomorrow was his birthday! A pear sat by his bed for a snack.",
+   "say": "Watch me find when the story happens.",
+   "demo": [
+    {
+     "say": "When? I look for time words.",
+     "mark": "It was late."
+    },
+    {
+     "say": "Late means late at night.",
+     "mark": "It was late."
+    },
+    {
+     "say": "Here is another time word: tomorrow is his birthday. So tonight is the night before his birthday!",
+     "mark": "Tomorrow was his birthday!"
+    },
+    {
+     "say": "And who could not sleep? It says he. He is Eli.",
+     "mark": "Eli|he"
+    }
+   ],
+   "fill": {
+    "slot": "when",
+    "with": "late at night, before Eli's birthday"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-bear-c1p2",
+   "alt": "A boy sits up in bed at night and stares at the open door.",
+   "text": "Creak. Creak. Something was on the stairs. Eli sat up in bed. He stared at the door. He was scared.",
+   "ask": {
+    "q": "Where was the something?",
+    "answer": "on the stairs",
+    "hint": "Where means a place. Find the word something. Where was it?",
+    "slot": "where",
+    "kind": "find"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-bear-c1p3",
+   "alt": "A boy in pajamas shakes his sleeping brother. Glasses sit by the lamp.",
+   "text": "Eli tiptoed to Shmuli's bed. He gave him a shake. “Shmuli! Wake up! There is something on the stairs!”",
+   "ask": {
+    "q": "Who woke Shmuli up?",
+    "answer": "Eli",
+    "trap": "Shmuli; or tapping 'He' without knowing who he is",
+    "hint": "Find: He gave him a shake. Who is he? Look at the sentence before.",
+    "kind": "he/it + other words"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-bear-c1p4",
+   "alt": "Two boys peek out a door. A big brown furry shape is on the stairs.",
+   "text": "Shmuli put on his glasses. The boys peeked out the door. A big brown shape came up the stairs! Eli grabbed Shmuli's arm.",
+   "ask": {
+    "q": "What did the boys see? Tap the words. It is a clue!",
+    "answer": "A big brown shape",
+    "hint": "Find came up the stairs. What came up?",
+    "clue": true,
+    "kind": "what (clue)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-bear-c2p1",
+   "alt": "A big furry shape climbs dark stairs. Two scared boys look down.",
+   "text": "The shape had brown fur. It had a big round head. It was so big! “It's a bear!” said Eli. “A bear on our stairs!”",
+   "ask": {
+    "q": "Find another clue. What did the shape have?",
+    "answer": "brown fur",
+    "also": [
+     "a big round head"
+    ],
+    "hint": "Find the word had. What did the shape have?",
+    "clue": true,
+    "kind": "what (clue)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-bear-c2p2",
+   "alt": "A boy in pajamas holds up a finger. His scared brother hides behind him.",
+   "text": "“Bears do not live on Maple Street,” said Shmuli. But his voice was very, very small.",
+   "ask": {
+    "q": "Who said that bears do not live on Maple Street?",
+    "answer": "Shmuli",
+    "hint": "Look right after the talking marks. Who said it?",
+    "kind": "who said"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-bear-c2p3",
+   "alt": "A boy holds a pear out over the stairs. His brother peeks behind him.",
+   "text": "Shmuli grabbed the pear. “If it is a bear,” he said, “I will give it a pear.”"
+  },
+  {
+   "type": "page",
+   "pic": "g2-bear-c2p4",
+   "alt": "A boy with a pear stands at the top of the stairs. His brother hides by a chair.",
+   "text": "“Who is there?” called Shmuli. The bear did not speak. It just came up, step by step. Eli hid behind a chair.",
+   "ask": {
+    "q": "Where did Eli hide?",
+    "answer": "behind a chair",
+    "hint": "Find the word hid. Where did Eli hide?",
+    "kind": "find"
+   }
+  },
+  {
+   "type": "suspects",
+   "title": "Who is on the stairs?",
+   "say": "Look at your clues. Who do you think it is?",
+   "choices": [
+    {
+     "id": "bear",
+     "pic": "brown-bear-catching-fish",
+     "say": "A real bear",
+     "reply": "Maybe! A real bear has brown fur. But Shmuli said bears do not live on Maple Street."
+    },
+    {
+     "id": "hop",
+     "pic": "g1-cast-hop",
+     "say": "Hop",
+     "reply": "Look at page 4 again. Hop was at the door with the boys! And Hop is small and white."
+    },
+    {
+     "id": "abba",
+     "pic": "core-f-cast-abba",
+     "say": "Abba",
+     "reply": "Hmm! Abba is big. Turn the page and find out."
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "g2-bear-c3p1",
+   "alt": "A father in a robe holds a giant teddy bear. Two boys stare.",
+   "text": "Click! The light went on. There stood Abba, in his slippers! In his arms was a giant teddy bear.",
+   "ask": {
+    "q": "Who was on the stairs?",
+    "answer": "Abba",
+    "trap": "teddy bear (it was in his arms)",
+    "hint": "The teddy bear was in his arms. Who was carrying it?",
+    "slot": "who",
+    "fill": "Abba, with a giant teddy bear",
+    "kind": "who (puts the story together)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-bear-c3p2",
+   "alt": "A father in a robe holds a teddy bear and says shh. Two boys smile.",
+   "text": "“Shh!” said Abba. “This bear is a surprise. It is for tomorrow! I had to hide it.” Eli's mouth hung open.",
+   "ask": {
+    "q": "When will Eli get the bear?",
+    "answer": "tomorrow",
+    "hint": "When is a time. When is the bear for?",
+    "kind": "when + other words"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-bear-c3p3",
+   "alt": "A bunny sits on a giant teddy bear's head. Two boys and their father laugh.",
+   "text": "Then they saw Hop. He sat on top of the bear, like a hat. Shmuli began to grin. Then all of them did. Even Abba.",
+   "ask": {
+    "q": "Where was Hop sitting?",
+    "answer": "on top of the bear",
+    "hint": "It says he sat. He is Hop. Where did he sit?",
+    "kind": "he/it + where"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-bear-c3p4",
+   "alt": "Two boys hug a giant teddy bear with a pear. Their father smiles.",
+   "text": "Shmuli gave the pear to the bear. Eli hugged the bear. “Take care of him,” said Abba. “I will,” said Eli. “His name is Pear Bear!”"
+  },
+  {
+   "type": "solved",
+   "say": "Case solved!"
+  },
+  {
+   "type": "case",
+   "title": "New case: The Robot Rabbit",
+   "pic": "g2-robot-c2p4",
+   "alt": "Two boys put a tin-can robot bunny in a basket. A real bunny hides behind it.",
+   "text": "“He needs a name,” said Shmuli. “Robo-Hop!” said Dov. They set him in the basket. Hop hid behind the basket. No one saw him.",
+   "asks": [
+    {
+     "q": "Who named the robot?",
+     "answer": "Dov",
+     "trap": "Shmuli (he only said it needs a name)",
+     "hint": "The name is Robo-Hop. Who said Robo-Hop?",
+     "slot": "who",
+     "kind": "who said + other words"
+    },
+    {
+     "q": "Where did the real Hop go?",
+     "answer": "behind the basket",
+     "trap": "in the basket (that is the robot)",
+     "hint": "The robot is in the basket. Where did the real Hop hide?",
+     "slot": "where",
+     "kind": "where + trap"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last case. You do it alone!",
+   "pic": "g2-clue-c2p4",
+   "alt": "Two boys sit on a hay bale. A gray donkey trots past an open gate.",
+   "picAfter": true,
+   "text": "Eli sat on a hay bale. “We will never find it,” he said. Just then, Pita trotted out of his pen. He was still chewing.",
+   "asks": [
+    {
+     "q": "Who said, “We will never find it”?",
+     "answer": "Eli",
+     "slot": "said",
+     "kind": "who said + he",
+     "icon": "who",
+     "label": "Who said it?"
+    },
+    {
+     "q": "Who was still chewing?",
+     "answer": "Pita",
+     "trap": "Eli",
+     "slot": "chew",
+     "kind": "he/it",
+     "icon": "who",
+     "label": "Who was chewing?"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You are a story detective!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's case",
+  "pic": "g2-clue-c1p3",
+  "alt": "Shmuli and Eli run through a sunny orchard. Eli jumps up high.",
+  "picAfter": true,
+  "text": "They ran to the fruit trees. A blue card hung on a branch. Eli grabbed it. “Clue two,” said Shmuli. “Look where Pita eats.”",
+  "asks": [
+   {
+    "q": "Who took the blue card?",
+    "answer": "Eli",
+    "trap": "Shmuli",
+    "slot": "who",
+    "kind": "who + other words"
+   },
+   {
+    "q": "Where was the card?",
+    "answer": "on a branch",
+    "slot": "where",
+    "kind": "where"
+   }
+  ]
+ },
+ "credits": [
+  "Story pictures, cast cards: Tashbar art library, made for Tashbar Baltimore with an AI image tool, owned by the school.",
+  "Brown bear photo: Christoph Strässler, CC BY-SA 2.0, via Wikimedia Commons (art library: brown-bear-catching-fish)."
+ ],
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "mustHaves": {
+   "chromebook": null,
+   "readingLoad": null,
+   "rewards": null,
+   "reviewDecision": "yes",
+   "versions": "yes",
+   "safety": "yes",
+   "kodeshFlagged": "Sukkos/challah: routine, flag for normal review",
+   "beforeAfter": null,
+   "testedHonestly": "nothing tested yet on the 'after'"
+  },
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ },
+ "from1": {
+  "lessonId": "READ.COMP.L03.05",
+  "title": "Who, What, Where, When",
+  "sourceFile": "src/CoreDataC231.html (sha256 bc419284920a3be6...)",
+  "sourceVersion": "tashbar-app main @ 77e18a0, 2026-12-12",
+  "seenHow": "source only + opening screen in the app's local made-up-boy mode; no live playthrough (no approved test student yet)"
+ }
+}

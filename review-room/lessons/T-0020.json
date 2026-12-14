@@ -1,0 +1,489 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 3 'Characters, setting and plot', RL.6.3. He reads a whole library short story in four episodes, follows how the plot moves from one episode to the next and how each boy responds, and proves each step with the story's words. Then a new story with help, and a last story alone.",
+ "meta": {
+  "jobId": "T-0020",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "6",
+  "unit": "Grade 6 · Characters, setting and plot",
+  "pathPosition": "Grade 6 reading; new for 2.0 (1.0 has no Grade 6 lesson for RL.6.3)",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "(none)",
+   "title": "New for 2.0: fills a gap",
+   "seenHow": "1.0 has no lesson for this skill in this grade"
+  }
+ },
+ "skill": {
+  "iCan": "I can follow how a plot unfolds in episodes, and tell how the characters respond and change as it moves toward the end.",
+  "buildsOn": [
+   "Strand 3 'Characters, setting and plot', Grade 5: T-0019 READ.LIT.L06.08 Changed by Each Other",
+   "Strand 1 'Prove it with the text', Grade 6: T-0007 READ.COMP.L07.01 Show Me the Proof"
+  ],
+  "ladderStep": "Ladder 'Characters, setting and plot' (Common Core RL.x.3), Grade 2 to Grade 8: G2 T-0016 The Badge on the Ledge; G3 T-0017 Why They Act; G4 T-0018 Trait Detective; G5 T-0019 Changed by Each Other; G6 (this lesson, RL.6.3): a plot unfolds in a series of episodes, and the characters respond or change as it moves toward a resolution; G7 T-0021 How the Setting Shapes the Story; G8 T-0022 Lines That Move the Story.",
+  "notThisLesson": [
+   "how the setting shapes the plot (T-0021, Grade 7)",
+   "how one line of dialogue drives the action (T-0022, Grade 8)",
+   "how a cipher works (the story uses one; the lesson is about the plot)"
+  ]
+ },
+ "book": {
+  "title": "The Letter in the Archive",
+  "texts": [
+   "C68.CODE.06"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Tashbar art library pictures of the Beacon boys and the archive (no pictures were made for this story yet)"
+ },
+ "caseCard": {
+  "title": "Plot File",
+  "slots": [
+   {
+    "id": "what",
+    "label": "Episode:"
+   },
+   {
+    "id": "who",
+    "label": "Response:"
+   },
+   {
+    "id": "glass",
+    "label": "Change:"
+   }
+  ]
+ },
+ "doneLabel": "Your plot file",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "core-c45-b4-ch4-archive",
+   "alt": "In a room of old boxes and shelves, a man in white gloves opens an old water-stained book while boys lean in to look.",
+   "title": "The Envelope in the Program",
+   "say": "Five boys from the school paper are searching an old archive. Inside a dinner program from 1952 they find a letter in code. A story like this moves in episodes: one part sets up the next. Follow each episode, watch how each boy responds, and see how they have changed by the end.",
+   "button": "Open the story"
+  },
+  {
+   "type": "tip",
+   "say": "How to follow a plot",
+   "rows": [
+    {
+     "slot": "what",
+     "say": "An episode is one part of the plot. Ask: what new problem or clue does this part bring?"
+    },
+    {
+     "slot": "who",
+     "say": "Watch how each character responds. What he does shows what he is like, and it moves the plot to the next episode."
+    },
+    {
+     "slot": "glass",
+     "say": "At the end, compare: how is the character different from the start? That is the change."
+    }
+   ],
+   "button": "Let's read"
+  },
+  {
+   "type": "watch",
+   "pic": "core-c45-b4-ch4-archive",
+   "alt": "Boys and a man in white gloves look into an old book in a room full of boxes.",
+   "text": "The school archive was a narrow room behind the library, full of boxes that nobody had opened in years. Mr. Gross had given The Beacon permission to search it for the paper's seventy-fifth anniversary issue. \"Old photographs, old programs, anything with a story,\" he said. \"And put everything back where you found it.\"\n\nGavriel found the envelope on the second afternoon. It was tucked inside a dinner program from 1952, yellow and soft at the edges. Inside was a single sheet of paper covered in neat capital letters that made no sense at all.",
+   "say": "Watch me find where the first episode begins. The writer sets the scene, then something new turns up.",
+   "demo": [
+    {
+     "say": "First, the setting: a narrow room full of old boxes. The boys are here for a plain job, finding things for an anniversary issue.",
+     "mark": "full of boxes that nobody had opened in years."
+    },
+    {
+     "say": "Then the plot starts to move. Something unexpected turns up: an envelope hidden in an old program.",
+     "mark": "Gavriel found the envelope on the second afternoon."
+    },
+    {
+     "say": "And it is a puzzle: neat letters that make no sense. That is the problem of episode 1. Everything after this is a response to it.",
+     "mark": "neat capital letters that made no sense at all."
+    }
+   ],
+   "fill": {
+    "slot": "what",
+    "with": "1: a letter in code"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "wpara-mystery-letter",
+   "alt": "A boy in a sweater vest scratches his head as he reads a strange letter.",
+   "text": "WKH NHB LV XQGHU WKH WKLUG VWHS\n\n\"It's gibberish,\" said Yoni.\n\n\"It's a code,\" said Gavriel. He did not say much, but he noticed everything. \"Look how neat the letters are. Nobody writes gibberish that carefully.\"\n\nAkiva took the paper and frowned at it. \"Then we need Benny. He reads everything.\"",
+   "ask": {
+    "q": "How does Gavriel respond to the strange page, and what does it show about him?",
+    "choices": [
+     "He studies it closely and spots a clue the others miss.",
+     "He laughs and throws it back in the box.",
+     "He hands it straight to Mr. Gross."
+    ],
+    "answer": "He studies it closely and spots a clue the others miss.",
+    "proof": [
+     "He did not say much, but he noticed everything.",
+     "Nobody writes gibberish that carefully."
+    ],
+    "proofAll": true,
+    "partNote": "That tells you what Gavriel is like. Now find the clue he spots.",
+    "hint": "Yoni calls it gibberish. Find what Gavriel says back, and the sentence that tells what he is like.",
+    "pickHint": "Gavriel does not throw it away. He looks hard at the letters.",
+    "slot": "who",
+    "fill": "Gavriel notices"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "read-lit-c68-proved-guessed-board",
+   "alt": "In the school newsroom, boys work at a whiteboard full of scribbles while others think at the table.",
+   "text": "Benny Okafor-Levine read the letters three times, his lips moving. Then he took out a pencil.\n\n\"We just read about this in class,\" he said. \"Caesar's cipher. Every letter is moved the same number of places. If that's what this is, we only have to find the shift.\"\n\n\"How?\" asked Eli. \"There are twenty-five shifts. We could be here all night.\"\n\n\"We could try them all,\" Benny said. \"That's brute force. But there's a faster way. Look at the first word. WKH. Three letters, at the start of a sentence, and it appears twice. What's the most common three-letter word in English?\"",
+   "ask": {
+    "q": "How does Benny's response to Eli's worry move the plot along?",
+    "choices": [
+     "He offers a shortcut instead of trying every shift.",
+     "He agrees they will be there all night.",
+     "He says they should give up."
+    ],
+    "answer": "He offers a shortcut instead of trying every shift.",
+    "proof": [
+     "But there's a faster way."
+    ],
+    "hint": "Eli worries that 25 shifts will take all night. Find the moment Benny says there is another way.",
+    "pickHint": "Benny does not give up. What does he say they can do instead?"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "writ-res-g6-outline-board",
+   "alt": "Two boys in the newsroom pin note cards on a corkboard.",
+   "text": "\"The,\" said Akiva at once.\n\nBenny wrote it out. \"So W is T. That's a shift of three. K is H, also three. H is E, three again.\" He looked up, and for once even Eli was quiet. \"It's three letters down. Just like Caesar.\"\n\nWorking together, they moved every letter three places back up the alphabet. Yoni read the result aloud, slowly.\n\n\"The key is under the third step.\"",
+   "ask": {
+    "q": "Once the message is decoded, what does it do to the plot?",
+    "choices": [
+     "It solves one puzzle but sets up a new one: where to look.",
+     "It ends the mystery for good.",
+     "It shows the letter was a joke."
+    ],
+    "answer": "It solves one puzzle but sets up a new one: where to look.",
+    "proof": [
+     "The key is under the third step."
+    ],
+    "hint": "Read the message Yoni reads aloud. Does it give them an answer, or send them somewhere?",
+    "pickHint": "A key under a step still has to be found. Is the mystery over?",
+    "slot": "what",
+    "fill": "2: a hidden key"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "w48-beacon-cast",
+   "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera and notebooks.",
+   "text": "For a moment nobody spoke. Then everybody spoke at once.\n\n\"Which third step?\"\n\n\"There are a hundred steps in this building!\"\n\n\"Maybe it's not even this building!\"\n\nAkiva held up his hand, the way he did in editorial meetings when everyone was talking. \"Stop. Before we start pulling up stairs, what do we actually know?\" He counted on his fingers. \"The letter was inside a dinner program from 1952. So somebody put it there around then. Who would have hidden a letter in a program?\"",
+   "ask": {
+    "q": "When all the boys talk at once, how does Akiva respond?",
+    "choices": [
+     "He calms them and turns them to the facts they have.",
+     "He tells them to start pulling up stairs.",
+     "He leaves to find another clue alone."
+    ],
+    "answer": "He calms them and turns them to the facts they have.",
+    "proof": [
+     "what do we actually know?"
+    ],
+    "hint": "Akiva holds up his hand. Find the question he asks them.",
+    "pickHint": "Akiva acts the way he does in editorial meetings. Does he rush, or slow them down?"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b4-ch4-archive",
+   "alt": "In an archive room, boys gather around an old book that a man in white gloves opens.",
+   "text": "Gavriel was already turning the program over. On the back was a printed list of names: the dinner committee. At the bottom, in the same neat capital letters as the coded note, someone had added a small line in pencil. MR. GOLDBERG, SHAMASH.\n\n\"The shamash,\" said Yoni. \"He took care of the old building. Zeidy told me about him. He knew every corner of the place.\"\n\n\"The old building,\" Eli said slowly. \"The one that's now the gym. It still has the old stone steps at the side door.\"",
+   "ask": {
+    "q": "Which clue turns the hunt toward the old building?",
+    "choices": [
+     "A penciled name on the back of the program, in the same neat letters.",
+     "A map folded inside the envelope.",
+     "Mr. Gross remembers where the step is."
+    ],
+    "answer": "A penciled name on the back of the program, in the same neat letters.",
+    "proof": [
+     "MR. GOLDBERG, SHAMASH."
+    ],
+    "hint": "Gavriel turns the program over. What did someone add at the bottom, and who was that man?",
+    "pickHint": "The clue is written on something they already have in their hands."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "read-lit-c68-key-red-string",
+   "alt": "Boys lean in around a table where an old brass key lies on a faded red string.",
+   "text": "Mr. Gross came with them, because no one was allowed in the gym after hours without a teacher. The side door opened onto four worn stone steps. The third step had a crack along its front edge, and when Gavriel pressed on one end, the stone shifted slightly.\n\nUnderneath, wrapped in oilcloth, was a small tin box. Inside the box were not jewels or money. There was a brass key, a short letter and a photograph of a group of boys in jackets, standing on these same steps.",
+   "ask": {
+    "q": "What is waiting inside the box instead of a treasure?",
+    "choices": [
+     "Things that tie the boys to their school's first students.",
+     "Jewels and old coins.",
+     "Nothing at all."
+    ],
+    "answer": "Things that tie the boys to their school's first students.",
+    "proof": [
+     "a photograph of a group of boys in jackets, standing on these same steps."
+    ],
+    "hint": "The story says what is NOT in the box. Then it lists what is. Find the last thing on the list.",
+    "pickHint": "Not jewels, not money. Look at who is in the photograph, and where they stand.",
+    "slot": "what",
+    "fill": "3: the tin box"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "read-lit-c68-opening-day-1951",
+   "alt": "An old black-and-white photograph of a rabbi holding up a key on a string, with rows of boys in caps.",
+   "text": "The letter was written in plain English this time. Akiva read it aloud.\n\n\"To whoever finds this: this is the key to the old aron in the bais medrash, which was put away when we moved. These are the boys of the first graduating class, 1952. If you have found this, you are clever enough to be good students. Learn well, and take care of this place. Yisroel Goldberg, shamash.\"",
+   "ask": {
+    "q": "What did the shamash hope for the boys who would one day solve his puzzle?",
+    "choices": [
+     "That they would study well and look after the school.",
+     "That they would sell the old aron.",
+     "That they would keep the key a secret forever."
+    ],
+    "answer": "That they would study well and look after the school.",
+    "proof": [
+     "Learn well, and take care of this place."
+    ],
+    "hint": "Read the end of the shamash's letter, just before he signs his name.",
+    "pickHint": "He calls the finders clever. What does he ask clever students to do?"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "read-lit-c68-opening-day-1951",
+   "alt": "An old photograph: the first boys of a small yeshiva stand in rows with their rabbi.",
+   "text": "They stood on the steps for a long time, looking at the faces in the photograph.\n\n\"So that's our anniversary story,\" said Benny at last.\n\nAkiva nodded. \"That's our front page. But first,\" he said, smiling, \"we find out what the key opens.\"",
+   "ask": {
+    "q": "How have the boys changed from the noisy hunt to the end of the story?",
+    "choices": [
+     "The race to crack a puzzle becomes quiet respect for the boys before them.",
+     "They are angry the box held no money.",
+     "They argue about who gets to keep the key."
+    ],
+    "answer": "The race to crack a puzzle becomes quiet respect for the boys before them.",
+    "proof": [
+     "They stood on the steps for a long time, looking at the faces in the photograph."
+    ],
+    "hint": "Earlier, everybody spoke at once. Find what they do now, on the steps.",
+    "pickHint": "Compare: at the third step they were shouting. What are they doing now?",
+    "slot": "glass",
+    "fill": "noisy hunt to quiet respect"
+   }
+  },
+  {
+   "type": "solved",
+   "say": "Plot followed!",
+   "stamp": "Followed!",
+   "button": "A new story ▶"
+  },
+  {
+   "type": "case",
+   "title": "New story: The Snow Day News",
+   "pic": "core-c45-p-snow",
+   "alt": "A quiet snowy street of rowhouses; a father shovels the steps while a boy watches from a window.",
+   "text": "On Monday, Shmuel's class voted to make a newspaper for the whole school, and Shmuel was chosen to collect the stories. On Tuesday it snowed so hard that school was closed for three days. Shmuel stared out the window and told his mother the paper was ruined.\n\nOn Wednesday his little brother Ari came in with red cheeks and a wet notebook. He had interviewed the mailman, the snowplow driver and old Mr. Katz next door, who remembered the big storm of 1966. Shmuel read the notebook twice. Then he picked up the phone and called every boy in his class. \"Don't wait for school,\" he said. \"Go out and ask people about the snow.\"\n\nWhen school opened again, the paper had a new name: The Snow Day News.",
+   "asks": [
+    {
+     "q": "Which episode turns the plot around?",
+     "choices": [
+      "Ari comes home with a notebook full of interviews.",
+      "The class votes to make a paper.",
+      "School opens again."
+     ],
+     "answer": "Ari comes home with a notebook full of interviews.",
+     "proof": [
+      "He had interviewed the mailman, the snowplow driver"
+     ],
+     "hint": "Find the day something new arrives that Shmuel did not expect.",
+     "pickHint": "Which event comes after 'ruined' and changes what happens next?",
+     "slot": "what",
+     "label": "Episode?"
+    },
+    {
+     "q": "How does Shmuel respond to Ari's notebook?",
+     "choices": [
+      "He gets the whole class gathering stories.",
+      "He tells Ari to stop.",
+      "He waits for school to open."
+     ],
+     "answer": "He gets the whole class gathering stories.",
+     "proof": [
+      "called every boy in his class."
+     ],
+     "hint": "Find what Shmuel does after he reads the notebook twice.",
+     "pickHint": "Does he wait, or act?",
+     "slot": "who",
+     "label": "Response?"
+    },
+    {
+     "q": "How is Shmuel different at the end?",
+     "choices": [
+      "He goes from giving up to leading a new plan.",
+      "He goes from kind to unkind.",
+      "He does not change."
+     ],
+     "answer": "He goes from giving up to leading a new plan.",
+     "proof": [
+      "the paper had a new name: The Snow Day News."
+     ],
+     "hint": "On Tuesday the paper was 'ruined'. What happened to it by the end?",
+     "pickHint": "Compare Tuesday with the last line.",
+     "slot": "glass",
+     "label": "Change?"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last story. You do it alone!",
+   "unseen": true,
+   "pic": "chess-pieces-on-board",
+   "alt": "Chess pieces standing on a chess board.",
+   "picAfter": true,
+   "text": "Dov had never lost a chess game at camp, and he made sure everyone knew it. On the first night of the tournament, a quiet new boy named Pesach beat him in eleven moves. Dov said the board had been set up wrong.\n\nOn the second night, Dov did not play at all. He sat behind Pesach and watched every game, writing the moves in a notebook.\n\nOn the last night, the two of them met in the final. Dov lost again, more slowly this time. When it was over, he did not say a word about the board. He held out his hand and said, \"Teach me that opening you used on the first night.\" By the end of camp, they were practicing together every afternoon.",
+   "asks": [
+    {
+     "q": "How does Dov first respond to losing?",
+     "choices": [
+      "He blames something other than his own play.",
+      "He thanks Pesach for a good game.",
+      "He quits chess for the summer."
+     ],
+     "answer": "He blames something other than his own play.",
+     "proof": [
+      "Dov said the board had been set up wrong."
+     ],
+     "slot": "who",
+     "label": "Response?"
+    },
+    {
+     "q": "In which episode does Dov begin to change?",
+     "choices": [
+      "He spends a night studying Pesach's games instead of playing.",
+      "He wins the final.",
+      "He sets up the board himself."
+     ],
+     "answer": "He spends a night studying Pesach's games instead of playing.",
+     "proof": [
+      "He sat behind Pesach and watched every game,"
+     ],
+     "slot": "what",
+     "label": "Episode?"
+    },
+    {
+     "q": "How is Dov different by the end?",
+     "choices": [
+      "He goes from making excuses to asking to learn.",
+      "He becomes a weaker player.",
+      "He stops talking to Pesach."
+     ],
+     "answer": "He goes from making excuses to asking to learn.",
+     "proof": [
+      "Teach me that opening you used on the first night."
+     ],
+     "slot": "glass",
+     "label": "Change?"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can follow a plot episode by episode and tell how the characters respond and change!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's story",
+  "unseen": true,
+  "pic": "core-math-pv0502-today",
+  "alt": "Two boys look out from a balcony at a huge crowd at a siyum.",
+  "picAfter": true,
+  "text": "Eli had to give a speech at the siyum, and he was terrified. At the first practice he read so fast that nobody understood a word. His rebbe told him to slow down and look up after every sentence. At the second practice he looked up once and lost his place. So he went home and practiced in front of his little brothers, who giggled at the hard words. At the siyum, Eli's hands shook when he stood up. But he looked up after every sentence, and when he finished, the Rosh Yeshiva nodded at him from the front row. That night, Eli asked if he could give the speech again next year.",
+  "asks": [
+   {
+    "q": "Which response to a bad practice helped Eli most?",
+    "choices": [
+     "He practiced at home in front of listeners.",
+     "He gave the speech to his rebbe instead.",
+     "He made the speech shorter."
+    ],
+    "answer": "He practiced at home in front of listeners.",
+    "proof": [
+     "practiced in front of his little brothers,"
+    ],
+    "slot": "who",
+    "label": "Response?"
+   },
+   {
+    "q": "How did Eli change?",
+    "choices": [
+     "From dreading the speech to wanting another turn.",
+     "From calm to nervous.",
+     "He did not change."
+    ],
+    "answer": "From dreading the speech to wanting another turn.",
+    "proof": [
+     "Eli asked if he could give the speech again next year."
+    ],
+    "slot": "glass",
+    "label": "Change?"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "All pictures are from the school art library. None were made for this story, so some show the scenes loosely; see the orders.",
+  "orders": [
+   {
+    "id": "g6-letter-envelope",
+    "mustShow": "A narrow school archive full of old boxes: a quiet boy (kippah, about 12) lifts a yellowed envelope out of an old 1952 dinner program while four friends look over; the sheet shows only rows of capital-letter scribbles (no real letters)",
+    "band": "M68"
+   },
+   {
+    "id": "g6-letter-third-step",
+    "mustShow": "Evening at the side door of an old stone building (now a gym): a teacher (beard, kippah) and five boys crouch at worn stone steps; one presses the cracked third step and it shifts",
+    "band": "M68"
+   },
+   {
+    "id": "g6-letter-tin-box",
+    "mustShow": "A small open tin box on oilcloth: a brass key, a folded letter (no readable writing) and an old black-and-white photo of boys in jackets on stone steps",
+    "band": "M68"
+   }
+  ]
+ },
+ "credits": [
+  "Story: The Letter in the Archive (C68.CODE.06), Tashbar original.",
+  "Pictures: Tashbar art library, made for Tashbar Baltimore with an AI image tool, owned by the school; chess board: art library photo."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Following a plot improves with many short stories: a daily round of 'put the episodes in order' and 'how did he respond?' with proof taps."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

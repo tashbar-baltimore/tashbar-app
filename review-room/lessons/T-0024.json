@@ -1,0 +1,477 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 4 'Point of view and the author', step 2 (new for 2.0). He reads the library story Why Chaim Was Late (Shabbos Street Club). The boys each have a view about why Chaim is late; he makes his OWN guess, then sorts what the narrator shows from what each boy thinks, and fills a 'Whose view?' card. Pick-and-prove questions: pick the view (in other words), then tap the words that show it. A new short story with help, then a last story alone.",
+ "meta": {
+  "jobId": "T-0024",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "3",
+  "unit": "Grade 3 · Read Closely",
+  "pathPosition": "New for 2.0. Suggested place: Grade 3 reading, after T-0003 Prove It: Clock Tower and before READ.LIT.L04.04 Why They Act (T-0017).",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "(none)",
+   "title": "New for 2.0: fills a gap",
+   "seenHow": "1.0 has no lesson for this skill in this grade"
+  }
+ },
+ "skill": {
+  "iCan": "I can tell my own view apart from what a character thinks and from what the narrator shows.",
+  "buildsOn": [
+   "T-0023 How They See It (Grade 2: characters see the same thing in different ways)",
+   "T-0003 READ.COMP.L04.02 Prove It: Clock Tower"
+  ],
+  "ladderStep": "Ladder 'Point of view and the author' (Common Core RL.x.6), Grades 2 to 8. Grade 3 (this lesson, RL.3.6): tell my own point of view apart from the narrator's and the characters'. Before: G2 T-0023 How They See It. Next, Grade 4: T-0025 READ.LIT.L05.02 Who's Telling? (first and third person). Then G5 T-0026 The Narrator's View, G6 T-0027 (new), G7 T-0028 Whose View?, G8 T-0029 Dramatic Irony.",
+  "notThisLesson": [
+   "first person and third person narrators (Grade 4, T-0025)",
+   "writing out his own opinion (see open)"
+  ]
+ },
+ "book": {
+  "title": "Why Chaim Was Late",
+  "texts": [
+   "C23.ST.02"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Tashbar art library: Shabbos Street Club cast pictures (school-made) and library photos"
+ },
+ "caseCard": {
+  "title": "Whose view?",
+  "slots": [
+   {
+    "id": "dovid",
+    "icon": "who",
+    "label": "Dovid:"
+   },
+   {
+    "id": "avi",
+    "icon": "who",
+    "label": "Avi:"
+   },
+   {
+    "id": "me",
+    "icon": "glass",
+    "label": "Clues say:"
+   },
+   {
+    "id": "chaim",
+    "icon": "who",
+    "label": "Chaim:"
+   }
+  ]
+ },
+ "doneLabel": "Your own card",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "core-f-cast-b23",
+   "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway.",
+   "title": "Where is Chaim?",
+   "say": "Chaim is never late to the Shabbos Street Club. Today he is. Every boy has his own idea why, and so will you. Read the story and keep it straight: what does each boy think, what do the clues show, and what do YOU think?",
+   "button": "Open the story"
+  },
+  {
+   "type": "tip",
+   "say": "Whose view is it?",
+   "rows": [
+    {
+     "slot": "who",
+     "say": "A character's view: what HE says or thinks. Look for “said Avi.” He can be wrong!"
+    },
+    {
+     "slot": "what",
+     "say": "The narrator tells what really happens: muddy shoes, a red face. Those are clues."
+    },
+    {
+     "slot": "glass",
+     "say": "Your view: what YOU think, from the clues. It can be different from the boys'."
+    }
+   ],
+   "button": "Show me"
+  },
+  {
+   "type": "watch",
+   "pic": "bicycle-chain-back-wheel",
+   "alt": "The back wheel of a bicycle, with the chain and a pedal.",
+   "text": "Shimmy's bike had a flat tire. “Somebody popped it on purpose!” he said. The narrator lets us look closer. A sharp nail was stuck in the tire. The road by Shimmy's house was full of nails from the new fence.",
+   "say": "Watch me. Shimmy has a view. Do the clues agree with him?",
+   "demo": [
+    {
+     "say": "Shimmy's view: somebody did it on purpose. That is what HE thinks.",
+     "mark": "“Somebody popped it on purpose!”"
+    },
+    {
+     "say": "Now the narrator shows clues: a nail in the tire, and nails all over the road.",
+     "mark": "A sharp nail was stuck in the tire.|The road by Shimmy's house was full of nails"
+    },
+    {
+     "say": "My view, from the clues: nobody did it on purpose. He rode over a nail. My view is different from Shimmy's, and I can prove mine.",
+     "mark": "A sharp nail was stuck in the tire."
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "core-f-cast-b23",
+   "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway.",
+   "text": "Every Tuesday, the Shabbos Street Club met at four o'clock. Every Tuesday, Chaim Weiss came first. But this Tuesday, four o'clock came and went. Chaim did not come.",
+   "ask": {
+    "q": "What does the narrator tell us for sure?",
+    "choices": [
+     "Chaim is always first, but today he is missing.",
+     "Chaim forgot about the club.",
+     "Chaim is sick at home."
+    ],
+    "answer": "Chaim is always first, but today he is missing.",
+    "proof": [
+     "Chaim did not come."
+    ],
+    "pickHint": "The narrator tells what happened. Does he say WHY Chaim is not there?",
+    "hint": "Find the sentence that tells what Chaim did, or didn't do, today."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-f-g2u1-opener",
+   "alt": "Four boys in kippahs cut long paper strips at a workbench while their grandfather watches.",
+   "text": "“Where is Chaim?” asked Naftali. “He is never late.”\n\n“Maybe he forgot,” said Dovid.",
+   "ask": {
+    "q": "Dovid has an idea about why Chaim is missing. What is it?",
+    "choices": [
+     "Chaim did not remember the club.",
+     "Chaim is sick.",
+     "Chaim is helping someone."
+    ],
+    "answer": "Chaim did not remember the club.",
+    "proof": [
+     "“Maybe he forgot,”"
+    ],
+    "pickHint": "Read what Dovid says. What does he guess?",
+    "hint": "Find Dovid's words. “Maybe” tells you it is only his guess.",
+    "slot": "dovid",
+    "fill": "He forgot"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-f-cast-b23",
+   "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway.",
+   "text": "“Chaim never forgets anything,” said Avi.",
+   "ask": {
+    "q": "Does Avi agree with Dovid?",
+    "choices": [
+     "No. He says Chaim always remembers.",
+     "Yes. He thinks Chaim forgot too.",
+     "No. He thinks Chaim is lost."
+    ],
+    "answer": "No. He says Chaim always remembers.",
+    "proof": [
+     "“Chaim never forgets anything,”"
+    ],
+    "pickHint": "Dovid said maybe he forgot. What does Avi say about forgetting?",
+    "hint": "Find Avi's words about forgetting.",
+    "slot": "avi",
+    "fill": "He never forgets"
+   }
+  },
+  {
+   "type": "guess",
+   "pic": "core-f-cast-b23",
+   "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway.",
+   "text": "Naftali says Chaim is never late. Dovid thinks he forgot. Avi says he never forgets.",
+   "q": "Now YOU: why do you think Chaim is late? This is your own view.",
+   "choices": [
+    {
+     "id": "who",
+     "say": "He forgot, like Dovid said."
+    },
+    {
+     "id": "what",
+     "say": "Something stopped him on the way."
+    },
+    {
+     "id": "when",
+     "say": "He is sick and stayed home."
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "core-f-cast-chaim",
+   "alt": "Chaim, a tall boy with glasses and a kippah, hugs a book.",
+   "text": "At four thirty, Chaim ran into the garage. His shoes were muddy. His face was red. He was holding a small bird's nest in his hands.",
+   "ask": {
+    "q": "The narrator gives clues. What do the clues show?",
+    "choices": [
+     "Chaim was busy with something outside.",
+     "Chaim had been asleep at home.",
+     "Chaim forgot and then remembered."
+    ],
+    "answer": "Chaim was busy with something outside.",
+    "proof": [
+     "His shoes were muddy.",
+     "holding a small bird's nest"
+    ],
+    "pickHint": "Look at his shoes and his hands. Where has Chaim been?",
+    "hint": "Find a clue about his shoes or about what is in his hands.",
+    "slot": "me",
+    "fill": "Busy outside"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "dove-sitting-on-its-nest",
+   "alt": "A dove sits on its nest in a green bush.",
+   "text": "“I am sorry I am late,” Chaim said. “On the way here, I saw this nest on the sidewalk. The wind blew it out of the tree. There are two eggs inside.”\n\nThe boys looked. Two tiny blue eggs sat in the nest.",
+   "ask": {
+    "q": "What does Chaim say kept him?",
+    "choices": [
+     "He found a fallen nest with eggs in it.",
+     "He lost his way.",
+     "He had to help Mr. Klein build a fence."
+    ],
+    "answer": "He found a fallen nest with eggs in it.",
+    "proof": [
+     "I saw this nest on the sidewalk."
+    ],
+    "pickHint": "Read what Chaim saw on the way.",
+    "hint": "Find what Chaim saw on the sidewalk."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "tree-root-cracked-sidewalk",
+   "alt": "A tree beside a sidewalk.",
+   "text": "“How did you put it back?” asked Naftali.\n\n“I could not reach the branch,” said Chaim. “So I knocked on Mr. Klein's door. He brought his ladder. I held the ladder, and he put the nest back high in the tree.”",
+   "ask": {
+    "q": "The branch was too high for Chaim. What did he do?",
+    "choices": [
+     "He asked a neighbor to help him.",
+     "He gave up and left the nest.",
+     "He climbed the tree by himself."
+    ],
+    "answer": "He asked a neighbor to help him.",
+    "proof": [
+     "So I knocked on Mr. Klein's door."
+    ],
+    "pickHint": "Chaim did not do it alone. Whose door did he go to?",
+    "hint": "Find what Chaim did after he could not reach."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-f-cast-b23",
+   "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway.",
+   "text": "“That is why your shoes are muddy,” said Avi.\n\n“And that is why you are late,” said Dovid.",
+   "ask": {
+    "q": "Was Dovid's first idea right?",
+    "choices": [
+     "No. Chaim did not forget. He was helping.",
+     "Yes. Chaim forgot the club.",
+     "Yes. Chaim was sick."
+    ],
+    "answer": "No. Chaim did not forget. He was helping.",
+    "proof": [
+     "that is why you are late,"
+    ],
+    "pickHint": "Dovid guessed “he forgot.” Now what does Dovid say is the reason?",
+    "hint": "Find what Dovid says now about why Chaim is late."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-f-cast-chaim",
+   "alt": "Chaim, a tall boy with glasses and a kippah, hugs a book.",
+   "text": "Chaim smiled. “Yes,” he said. “Being late was worth it. Now the eggs are safe.”",
+   "ask": {
+    "q": "What is Chaim's own view of being late today?",
+    "choices": [
+     "Saving the eggs mattered more than being on time.",
+     "He feels bad and should have left the nest.",
+     "Being late is never a big deal."
+    ],
+    "answer": "Saving the eggs mattered more than being on time.",
+    "proof": [
+     "Being late was worth it."
+    ],
+    "pickHint": "Is Chaim sorry or glad? Read what he says at the end.",
+    "hint": "Find Chaim's words about being late.",
+    "slot": "chaim",
+    "fill": "Worth it"
+   }
+  },
+  {
+   "type": "solved",
+   "say": "Your card is done! The boys had their views, the clues had the truth, and you had your own.",
+   "stamp": "Sorted!",
+   "button": "A new story ▶"
+  },
+  {
+   "type": "case",
+   "title": "New story: The Lazy Bird?",
+   "pic": "american-robin",
+   "alt": "A robin with an orange breast sits on a branch with red berries.",
+   "text": "Moishe saw a robin on the fence every morning. “That bird is lazy,” he said. “It just sits there.” But the robin was not resting. It was watching the grass for worms. Each time a worm came up, the robin flew down fast and caught it.",
+   "asks": [
+    {
+     "q": "How does Moishe see the robin?",
+     "choices": [
+      "As a bird that does nothing.",
+      "As a fast hunter.",
+      "As a lost bird."
+     ],
+     "answer": "As a bird that does nothing.",
+     "proof": [
+      "It just sits there."
+     ],
+     "pickHint": "Read Moishe's words. What does he call the bird?",
+     "hint": "Find what Moishe says the bird does all day.",
+     "slot": "moishe",
+     "icon": "who",
+     "label": "Moishe thinks:"
+    },
+    {
+     "q": "The narrator shows more than Moishe sees. What do you know?",
+     "choices": [
+      "The robin is busy hunting for food.",
+      "The robin is sick.",
+      "The robin really is lazy."
+     ],
+     "answer": "The robin is busy hunting for food.",
+     "proof": [
+      "It was watching the grass for worms."
+     ],
+     "pickHint": "What was the robin really doing on the fence?",
+     "hint": "Find what the robin was watching.",
+     "slot": "clues",
+     "icon": "glass",
+     "label": "Clues say:"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last story. You do it alone!",
+   "unseen": true,
+   "pic": "raindrops-on-window-glass",
+   "alt": "Raindrops run down a window on a rainy day.",
+   "picAfter": true,
+   "text": "Rain fell all afternoon. “This is the worst day ever,” said Yossi. “We can't play outside.” His little brother Ari pressed his nose to the window. He watched two drops race down the glass. He cheered for the fast one. Ari had a new game.",
+   "asks": [
+    {
+     "q": "How does Yossi see the rainy afternoon?",
+     "choices": [
+      "As a day that is ruined.",
+      "As a fun day.",
+      "As a day to watch races."
+     ],
+     "answer": "As a day that is ruined.",
+     "proof": [
+      "“This is the worst day ever,”"
+     ],
+     "slot": "yossi",
+     "icon": "who",
+     "label": "Yossi thinks:"
+    },
+    {
+     "q": "What does the narrator show that Yossi does not say?",
+     "choices": [
+      "His brother found a way to have fun.",
+      "His brother is sad too.",
+      "His brother wants to go out."
+     ],
+     "answer": "His brother found a way to have fun.",
+     "proof": [
+      "He cheered for the fast one.",
+      "Ari had a new game."
+     ],
+     "slot": "clues",
+     "icon": "glass",
+     "label": "Clues say:"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can tell your own view from a character's, and prove it!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's story",
+  "unseen": true,
+  "pic": "dove-sitting-on-its-nest",
+  "alt": "A dove sitting on its nest in a green bush.",
+  "picAfter": true,
+  "text": "A dove sat on her nest in the bush by the door. “Shoo!” said Mendy. “That bird is in the way.” Zaidy held his arm. “Walk around her,” he said softly. “She is keeping her eggs warm.”",
+  "asks": [
+   {
+    "q": "How does Mendy see the dove?",
+    "choices": [
+     "As a bother.",
+     "As a mother keeping eggs safe.",
+     "As a pretty bird."
+    ],
+    "answer": "As a bother.",
+    "proof": [
+     "That bird is in the way."
+    ],
+    "slot": "mendy",
+    "icon": "who",
+    "label": "Mendy thinks:"
+   },
+   {
+    "q": "How does Zaidy see her?",
+    "choices": [
+     "As a mother bird with an important job.",
+     "As a bird in the way.",
+     "As a bird that should fly off."
+    ],
+    "answer": "As a mother bird with an important job.",
+    "proof": [
+     "She is keeping her eggs warm."
+    ],
+    "slot": "zaidy",
+    "icon": "who",
+    "label": "Zaidy thinks:"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "All pictures are from the school art library. The story has no pictures of its own, so the pages use the Shabbos Street Club cast pictures (the garage clubhouse, Chaim) and library photos of a nest and a tree by a sidewalk. Two pages would be better with new pictures (orders below).",
+  "orders": [
+   "Order 1: Chaim, out of breath, muddy shoes and red face, runs into the garage clubhouse holding a small bird's nest with two blue eggs; three boys turn from the table. Boys/men only, kippahs, no text.",
+   "Order 2: On a quiet street, an older neighbor on a ladder sets a nest back on a high branch while Chaim (glasses, kippah) holds the ladder. No text."
+  ]
+ },
+ "credits": [
+  "Story: Why Chaim Was Late, C23.ST.02 (Tashbar original). The story's words are unchanged; its paragraphs are kept, split across pages.",
+  "Cast pictures: Tashbar art library (job F picture orders, made for Tashbar Baltimore with an AI image tool, owned by the school).",
+  "Robin, dove, tree and rain photos: art library (licences in art/CATALOG.md).",
+  "Watch me, new, last and tomorrow stories: written for this lesson."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Telling a character's view from the facts and from your own view is used in every grade after this. A short daily round: a character says something, the narrator shows a clue; sort 'he thinks' from 'the story shows'."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

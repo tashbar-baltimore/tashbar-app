@@ -1,0 +1,159 @@
+{
+ "note": "One Review Room per skill (HoS decision 2026-12-14). url/slug are filled in when each room is first published. Job -> room comes from lessons/plan.json (strand + grade); 'jobs' lists extra lessons that are not in the plan. 'live' lists the lessons already published in that room; any other lesson in lessons/index.json links to the legacy room until its room is live. Build a room folder with: python3 build-kit/rooms.py <out> [room-id ...]; a room with no live lessons is built as a shell (home page only).",
+ "rooms": [
+  {
+   "id": "home",
+   "name": "Home: the plan and the ladders",
+   "strand": null,
+   "grades": [],
+   "jobs": [
+    "T-0002"
+   ],
+   "slug": "21064bbf-d337-4263-81f8-514f61f6103a",
+   "url": "https://claude.ai/artifact/55XTAbw41hvGEY8Mds7ToP",
+   "live": [],
+   "version": "1797212936-6d9d"
+  },
+  {
+   "id": "prove-a",
+   "name": "Prove it with the text, Grades 2–4",
+   "strand": "Prove it with the text",
+   "grades": [
+    "2",
+    "3",
+    "4"
+   ],
+   "slug": "7f27728f-7ea2-47e1-8646-16a9cd984d77",
+   "url": "https://claude.ai/artifact/Ghgwo1GaoQ5RksvBBjVwGz",
+   "live": [],
+   "version": "1797212937-af2e"
+  },
+  {
+   "id": "prove-b",
+   "name": "Prove it with the text, Grades 5–8",
+   "strand": "Prove it with the text",
+   "grades": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "slug": "883ee796-a4dc-4a68-9b17-3bb58e4e2a33",
+   "url": "https://claude.ai/artifact/HpocoPCCKP3TsUmzeNS78n",
+   "live": [],
+   "version": "1797212938-1d9e"
+  },
+  {
+   "id": "theme",
+   "name": "Main idea, summary and theme",
+   "strand": "Main idea, summary and theme",
+   "grades": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "slug": "f95adba4-d0e8-4a52-9ab3-8cf33db70819",
+   "url": "https://claude.ai/artifact/XnuJAdTsNyPeZBEUamjHHA",
+   "live": [],
+   "version": "1797212939-15a7"
+  },
+  {
+   "id": "chars",
+   "name": "Characters, setting and plot",
+   "strand": "Characters, setting and plot",
+   "grades": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "slug": "a695ddbf-5497-4f11-81e4-d9fb67a91ab6",
+   "url": "https://claude.ai/artifact/Ma6kySipC8DvRierkqKAP7",
+   "live": [],
+   "version": "1797212939-6f9e"
+  },
+  {
+   "id": "pov",
+   "name": "Point of view and author",
+   "strand": "Point of view and author",
+   "grades": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "slug": "f04a3e7f-4a95-490f-b4e6-16d2fcdf8675",
+   "url": "https://claude.ai/artifact/WfyjDDaGtsaP1Vh3vA5oPr",
+   "live": [],
+   "version": "1797212940-cdf1"
+  },
+  {
+   "id": "struct",
+   "name": "How texts are built",
+   "strand": "How texts are built",
+   "grades": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "slug": "40497013-0382-4eea-ae7c-c68d540e3f00",
+   "url": "https://claude.ai/artifact/8wRqHdYhwSKSpfu2dwjpWb",
+   "live": [],
+   "version": "1797212941-95f4"
+  },
+  {
+   "id": "compare",
+   "name": "Comparing texts and arguments",
+   "strand": "Comparing texts and arguments",
+   "grades": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "slug": "74a0e462-65dc-4fde-a4e2-dd838432bef6",
+   "url": "https://claude.ai/artifact/FQJbbLtwZnk4c9rHAuxbYq",
+   "live": [],
+   "version": "1797212942-3dd8"
+  },
+  {
+   "id": "words",
+   "name": "Words and language",
+   "strand": "Words and language",
+   "grades": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "slug": "f41d1600-c0e2-463d-8681-5a56323979b2",
+   "url": "https://claude.ai/artifact/X9N4E7uXF4nLqyRsHwV2L1",
+   "live": [],
+   "version": "1797212942-4972"
+  }
+ ],
+ "legacy": {
+  "name": "The first Review Room (owned by the HoS)",
+  "url": "https://claude.ai/artifact/WMUufehf3JMVCNDK7kqHye"
+ }
+}

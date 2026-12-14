@@ -1,0 +1,479 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 3 step of the 'How texts are built' ladder. NEW lesson: 1.0 has no Grade 3 lesson on how the sentences and parts of a text link together. He reads a whole library article, Why Do Leaves Change Color?, and finds each link: a cause (because, so, that is why), an order (then, little by little, at last) or a compare (like).",
+ "meta": {
+  "jobId": "T-0031",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "3",
+  "unit": "3.4 Read to Learn",
+  "pathPosition": "After READ.COMP.L04.xx main idea lessons; before Grade 4 READ.COMP.L05.02 What Happened Next and READ.COMP.L05.16 Pick the Organizer",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "(none)",
+   "title": "New for 2.0: fills a gap",
+   "seenHow": "1.0 has no lesson for this skill in this grade"
+  }
+ },
+ "skill": {
+  "iCan": "I can tell how the sentences and parts of an article link together: one causes the next, one comes after the next, or one compares.",
+  "buildsOn": [
+   "Grade 2: READ.COMP.L03.02 Text Tools (T-0030)",
+   "Grade 3: Prove it with the text (T-0003)"
+  ],
+  "ladderStep": "How texts are built, Grade 3 (RI.3.8): describe the logical connection between sentences and paragraphs in a text (comparison, cause and effect, first, second, third in a sequence). Before: Grade 2 Text Tools (T-0030). Next: Grade 4 READ.COMP.L05.16 Pick the Organizer (T-0032): the structure of a whole text.",
+  "notThisLesson": [
+   "naming the structure of a whole text with an organizer (Grade 4, T-0032)",
+   "main idea and key details (Grade 3 main idea lessons)",
+   "word meaning of chlorophyll and other science words (Science)"
+  ]
+ },
+ "book": {
+  "title": "Why Do Leaves Change Color?",
+  "texts": [
+   "W13.LEAF.01"
+  ],
+  "author": "Mr. Levi Adler (Tashbar original, texts/W13/W13.LEAF.01)",
+  "art": "Tashbar art library: the C45 passage picture of maple leaves, a Shabbos Street Club picture and library photos"
+ },
+ "caseCard": {
+  "title": "The leaf chain",
+  "slots": [
+   {
+    "id": "like",
+    "label": "A leaf is like:",
+    "icon": "glass"
+   },
+   {
+    "id": "cause",
+    "label": "Why green:",
+    "icon": "what"
+   },
+   {
+    "id": "order",
+    "label": "In the fall:",
+    "icon": "when"
+   }
+  ]
+ },
+ "doneLabel": "Your link finder",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "core-w13-question-today",
+   "alt": "Four boys rake fall leaves on their street; one holds up a red leaf and wonders.",
+   "title": "Why Do Leaves Change Color?",
+   "say": "Every fall the trees on our street turn red and gold. Why? This article answers in a chain. Each part links to the next one. Find the links, and you will see how the article is built.",
+   "button": "Open the article"
+  },
+  {
+   "type": "tip",
+   "say": "Three kinds of links",
+   "rows": [
+    {
+     "slot": "what",
+     "say": "Cause: one thing makes another happen. Look for because, so, that is why."
+    },
+    {
+     "slot": "when",
+     "say": "Order: one thing comes after another. Look for first, then, little by little, at last."
+    },
+    {
+     "slot": "glass",
+     "say": "Compare: the author says a thing is like something you know, so you can picture it."
+    }
+   ],
+   "button": "Let's read"
+  },
+  {
+   "type": "watch",
+   "pic": "core-c45-p-leaves",
+   "alt": "A maple branch with leaves going from green to yellow, orange, red and brown; one leaf falls.",
+   "text": "A leaf is like a little kitchen. It makes food for the tree. To cook, the leaf needs sunlight, water and air.\n\nA green material inside the leaf catches the sunlight. This green material is called chlorophyll. Chlorophyll is what makes a leaf look green.",
+   "say": "Watch me find the links.",
+   "demo": [
+    {
+     "say": "A leaf is like a little kitchen. The word like tells me: this is a compare. The author compares a leaf to a kitchen, so I can picture it making food.",
+     "mark": "A leaf is like a little kitchen."
+    },
+    {
+     "say": "The next sentences keep the kitchen going: to cook, the leaf needs sunlight, water and air. Each sentence links to the one before it.",
+     "mark": "To cook, the leaf needs sunlight, water and air."
+    },
+    {
+     "say": "Now a cause: why is a leaf green? This sentence tells me. Chlorophyll makes it green.",
+     "mark": "Chlorophyll is what makes a leaf look green."
+    },
+    {
+     "say": "So the leaf is like a kitchen, and chlorophyll is the cause of the green. Two links found!",
+     "mark": "A leaf is like a little kitchen.|Chlorophyll is what makes a leaf look green."
+    }
+   ],
+   "fill": {
+    "slot": "like",
+    "with": "a kitchen"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-w13-question-today",
+   "alt": "Boys in the fall leaves; one holds up a red leaf.",
+   "text": "Every fall, the trees on our street put on a show. Green leaves turn yellow, orange and bright red. Then they float down to the ground.\n\nWhy does this happen?",
+   "ask": {
+    "q": "How does the author begin the article?",
+    "choices": [
+     "With steps for raking leaves",
+     "With a question the rest of the article answers",
+     "With a list of trees that grow on the street"
+    ],
+    "answer": "With a question the rest of the article answers",
+    "proof": [
+     "Why does this happen?"
+    ],
+    "pickHint": "Look at the very last line. What kind of sentence is it?",
+    "hint": "Find the sentence that ends with a question mark. Tap it.",
+    "kind": "how the opening links to the rest"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-p-leaves",
+   "alt": "A maple branch with leaves going from green to red and brown.",
+   "text": "In the summer, the days are long and sunny. The leaf makes lots of chlorophyll, so the green covers up every other color.",
+   "ask": {
+    "q": "Why can't we see yellow or orange in a summer leaf?",
+    "choices": [
+     "The green hides the other colors.",
+     "A summer leaf has no other colors yet.",
+     "The sun is too bright to see them."
+    ],
+    "answer": "The green hides the other colors.",
+    "proof": [
+     "so the green covers up every other color."
+    ],
+    "pickHint": "Find the link word so. What comes after it is the effect.",
+    "hint": "Find the word so in the second sentence. Tap what comes after it.",
+    "slot": "cause",
+    "fill": "chlorophyll",
+    "kind": "cause and effect (link word: so)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "autumn-forest-path-red-leaves",
+   "alt": "A path through a forest of trees with red and orange leaves.",
+   "text": "In the fall, the days get shorter and the nights get cooler. The tree gets ready to rest for the winter. It stops making new chlorophyll.\n\nLittle by little, the green fades away.",
+   "ask": {
+    "q": "What happens to the green, once the tree stops making chlorophyll?",
+    "choices": [
+     "It turns red overnight.",
+     "It gets darker and stronger.",
+     "It slowly goes away."
+    ],
+    "answer": "It slowly goes away.",
+    "proof": [
+     "Little by little, the green fades away."
+    ],
+    "pickHint": "Look for order words. Little by little tells how fast it happens.",
+    "hint": "Find the line that starts Little by little. Tap it.",
+    "slot": "order",
+    "fill": "green fades",
+    "kind": "sequence (link words: little by little)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "autumn-forest-path-red-leaves",
+   "alt": "A path through a forest of trees with red and orange leaves.",
+   "text": "Now we can see colors that were hiding in the leaf all summer long. Yellow and orange were there the whole time! The green was just covering them up.",
+   "ask": {
+    "q": "How does this part link to the summer part?",
+    "choices": [
+     "It tells about a different kind of tree.",
+     "It shows what was under the green all along.",
+     "It says the summer part was wrong."
+    ],
+    "answer": "It shows what was under the green all along.",
+    "proof": [
+     "Yellow and orange were there the whole time!",
+     "The green was just covering them up."
+    ],
+    "proofAll": true,
+    "partNote": "Yes, that is one. Find the sentence that points back to the green.",
+    "pickHint": "Remember summer: the green covered up every other color. What do we see now?",
+    "hint": "Two sentences point back to summer: one about yellow and orange, one about the green.",
+    "kind": "link back to an earlier part"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-p-leaves",
+   "alt": "Maple leaves turning orange and red.",
+   "text": "Some trees, like maples, also make a brand new color in the fall. Sugar gets trapped in their leaves, and the leaf uses it to make a new red color. That is why some maple trees turn bright red.",
+   "ask": {
+    "q": "Why do some maple trees turn bright red?",
+    "choices": [
+     "Red was hiding under the green all summer.",
+     "Cold nights paint the leaves red.",
+     "Sugar stuck in the leaf makes a new red color."
+    ],
+    "answer": "Sugar stuck in the leaf makes a new red color.",
+    "proof": [
+     "Sugar gets trapped in their leaves"
+    ],
+    "pickHint": "That is why points back to the reason. Read the sentence just before it. Is red one of the hiding colors?",
+    "hint": "The words That is why point back. Tap the reason in the sentence before.",
+    "kind": "cause and effect (link words: that is why); trap: red was hiding"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "forest-hiking-path-leaves",
+   "alt": "A hiking path covered in fallen leaves, winding through a forest.",
+   "text": "At last, a thin wall grows where the leaf meets the branch. The leaf cannot get water anymore. It dries up and falls to the ground.",
+   "ask": {
+    "q": "What happens right after the thin wall grows?",
+    "choices": [
+     "Water can't reach the leaf.",
+     "New green leaves grow.",
+     "The leaf makes more sugar."
+    ],
+    "answer": "Water can't reach the leaf.",
+    "proof": [
+     "The leaf cannot get water anymore."
+    ],
+    "pickHint": "At last starts the last step. What comes next, right after the wall?",
+    "hint": "Read the second sentence. Tap it.",
+    "kind": "sequence (link words: at last)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "forest-hiking-path-leaves",
+   "alt": "A hiking path covered in fallen leaves, winding through a forest.",
+   "text": "The tree is not sick. It is resting. In the spring, new green leaves will grow, and the kitchen will start cooking again.",
+   "ask": {
+    "q": "The article ends with a kitchen. What does that link back to?",
+    "choices": [
+     "The part about sugar in maple leaves",
+     "The start, where a leaf is like a little kitchen",
+     "The question at the very beginning"
+    ],
+    "answer": "The start, where a leaf is like a little kitchen",
+    "proof": [
+     "the kitchen will start cooking again."
+    ],
+    "pickHint": "Where did you read about a kitchen before? Think back to the start.",
+    "hint": "Find the kitchen in the last sentence. Tap those words.",
+    "kind": "compare carried to the end"
+   }
+  },
+  {
+   "type": "solved",
+   "say": "You found every link in the chain!",
+   "stamp": "Linked!",
+   "button": "A new article ▶"
+  },
+  {
+   "type": "case",
+   "title": "New article: Maple Seeds Fly",
+   "pic": "maple-seeds-winged",
+   "alt": "A bunch of dry maple seeds with thin wings hanging from a twig.",
+   "unseen": true,
+   "text": "A maple tree cannot walk, so it sends its seeds away on wings. First, the seeds grow in pairs. In late spring, they dry out. Then the wind pulls them off.\n\nEach seed spins like a tiny helicopter. Because it spins, it falls slowly. The wind can carry it far away.",
+   "asks": [
+    {
+     "q": "What problem do the wings solve?",
+     "choices": [
+      "It can't move, so its seeds have to travel.",
+      "Its seeds are too heavy to stay on the branch.",
+      "The birds take them away to eat."
+     ],
+     "answer": "It can't move, so its seeds have to travel.",
+     "proof": [
+      "A maple tree cannot walk,"
+     ],
+     "pickHint": "Find the link word so in the first sentence. What comes before it is the cause.",
+     "hint": "Tap the words before so in the first sentence.",
+     "slot": "cause",
+     "label": "Cause:",
+     "icon": "what",
+     "kind": "cause (link word: so)"
+    },
+    {
+     "q": "The author helps you picture it. What is it like?",
+     "choices": [
+      "a bird flapping its wings",
+      "a leaf floating to the ground",
+      "a little spinning helicopter"
+     ],
+     "answer": "a little spinning helicopter",
+     "proof": [
+      "spins like a tiny helicopter"
+     ],
+     "pickHint": "Look for the word like.",
+     "hint": "Find like in the second part. Tap the words around it.",
+     "slot": "like",
+     "label": "Compare:",
+     "icon": "glass",
+     "kind": "compare (link word: like)"
+    },
+    {
+     "q": "What is the result of that spin?",
+     "choices": [
+      "It breaks into two pieces.",
+      "It drifts down gently.",
+      "It grows roots in the air."
+     ],
+     "answer": "It drifts down gently.",
+     "proof": [
+      "it falls slowly."
+     ],
+     "pickHint": "Find Because. The effect comes right after the comma.",
+     "hint": "Tap what comes after Because it spins.",
+     "slot": "eff",
+     "label": "Effect:",
+     "icon": "when",
+     "kind": "cause and effect (link word: because)"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last article. You do it alone!",
+   "pic": "brown-bear-catching-fish",
+   "alt": "A brown bear stands in a waterfall with a fish in its mouth.",
+   "picAfter": true,
+   "unseen": true,
+   "text": "All fall, a brown bear eats and eats. It catches fish and picks berries. Because it eats so much, it grows a thick layer of fat.\n\nThen the snow comes, and the bear sleeps in a den for months. Its fat is like a pantry full of food. At last, in spring, a thin, hungry bear walks out.",
+   "asks": [
+    {
+     "q": "Find a cause. Why does the bear get so big?",
+     "choices": [
+      "It sleeps all day in the summer.",
+      "Its fur keeps the cold out.",
+      "It eats a huge amount before winter."
+     ],
+     "answer": "It eats a huge amount before winter.",
+     "proof": [
+      "Because it eats so much,"
+     ],
+     "slot": "cause",
+     "label": "Cause:",
+     "icon": "what",
+     "kind": "cause (link word: because)"
+    },
+    {
+     "q": "Find the compare. What does the author say it is like?",
+     "choices": [
+      "a kitchen shelf stocked with food",
+      "a warm, thick blanket",
+      "a deep, dark cave"
+     ],
+     "answer": "a kitchen shelf stocked with food",
+     "proof": [
+      "Its fat is like a pantry full of food."
+     ],
+     "slot": "like",
+     "label": "Compare:",
+     "icon": "glass",
+     "kind": "compare (link word: like)"
+    },
+    {
+     "q": "How does the bear look when winter is over?",
+     "choices": [
+      "Fat and full",
+      "Skinny and ready to eat",
+      "Sleepy and slow"
+     ],
+     "answer": "Skinny and ready to eat",
+     "proof": [
+      "a thin, hungry bear walks out."
+     ],
+     "slot": "order",
+     "label": "Last step:",
+     "icon": "when",
+     "kind": "sequence (link words: at last)"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can see how the parts of an article link together!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's article",
+  "pic": "cranes-in-field",
+  "alt": "A big flock of gray cranes resting in a green field.",
+  "picAfter": true,
+  "unseen": true,
+  "text": "In the fall, the fields up north freeze, so the cranes cannot find food. First, they gather in big flocks. Then they fly south in a long V, like a team on a trip. At last, they rest in warm fields where there is plenty to eat.",
+  "asks": [
+   {
+    "q": "Why do the cranes leave the north?",
+    "choices": [
+     "The frozen fields have no food for them.",
+     "They want to see their friends.",
+     "The days are too long and hot."
+    ],
+    "answer": "The frozen fields have no food for them.",
+    "proof": [
+     "the fields up north freeze,"
+    ],
+    "slot": "cause",
+    "label": "Cause:",
+    "icon": "what"
+   },
+   {
+    "q": "What do the cranes do first?",
+    "choices": [
+     "They fly south alone.",
+     "They rest in warm fields.",
+     "They meet in large groups."
+    ],
+    "answer": "They meet in large groups.",
+    "proof": [
+     "they gather in big flocks."
+    ],
+    "slot": "order",
+    "label": "First:",
+    "icon": "when"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "All pictures are from the school art library. The C45 maple-leaf passage picture fits the article closely. The article has no pictures of its own, so library photos are used for the fall pages.",
+  "orders": []
+ },
+ "credits": [
+  "Why Do Leaves Change Color?, by Mr. Levi Adler: Tashbar original text (texts/W13/W13.LEAF.01), the whole article in its own words and order.",
+  "New case, check and tomorrow texts written for this lesson.",
+  "Pictures: Tashbar art library (library photos with their own licenses, and pictures made for Tashbar Baltimore with an AI image tool, owned by the school)."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Finding the link between two sentences comes up in every science and social studies article. A short daily round (two sentences: cause, order or compare?) keeps it sharp, mixed with the Grade 4 organizer step."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

@@ -1,0 +1,441 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 2 'The lesson of the story', RL.8.2. He reads a whole library short story, follows how setting and plot push the character, finds the turning point, tests readings against the text (supported or not), writes nothing but picks a fair summary, and proves the theme. A new story with help, then a last story alone.",
+ "meta": {
+  "jobId": "T-0015",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "8",
+  "unit": "Grade 8 · What a story means",
+  "pathPosition": "Grade 8 reading; 1.0 READ.LIT.L09.13 What It Means to Me (unit 8.8)",
+  "builder": "Claude Code session (Dec 13)",
+  "reviewer": "",
+  "lastChanged": "2026-12-13",
+  "from1": {
+   "lessonId": "READ.LIT.L09.13",
+   "title": "What It Means to Me",
+   "sourceFile": "src/CoreDataC68H3.html (lines 64-75, 133-140)",
+   "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
+   "seenHow": "source only; no live playthrough"
+  }
+ },
+ "skill": {
+  "iCan": "I can say what a whole story means, show how its setting, plot and characters build that theme, test a reading against the text, and sum the story up fairly.",
+  "buildsOn": [
+   "Strand 2 'The lesson of the story', Grade 7: T-0014 READ.LIT.L08.01 Theme Tracker",
+   "Strand 1 'Prove it with the text', Grade 8: T-0008 READ.COMP.L09.15 Evidence That Does Not Belong"
+  ],
+  "ladderStep": "Ladder 'The lesson of the story' (Common Core RL.x.2), Grade 2 to Grade 8: G2 T-0009 Retell It; G3 T-0010 Moral of the Story; G4 T-0011 What Did He Learn?; G5 T-0012 Summary with a Theme; G6 T-0013 Plot and Theme; G7 T-0014 Theme Tracker; G8 (this lesson, RL.8.2): how the theme develops through its relationship to characters, setting and plot, tested against the text, plus an objective summary.",
+  "notThisLesson": [
+   "comparing a book with its film (READ.LIT.L09.12)",
+   "writing a full literary response (writing strand)"
+  ]
+ },
+ "book": {
+  "title": "The Long Way to the Chasuna",
+  "texts": [
+   "C68.JRN.01"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Tashbar art library pictures that fit the scenes; no pictures were made for this story yet"
+ },
+ "caseCard": {
+  "title": "What It Means",
+  "slots": [
+   {
+    "id": "who",
+    "label": "Benny at start:"
+   },
+   {
+    "id": "what",
+    "label": "Turning point:"
+   },
+   {
+    "id": "glass",
+    "label": "Theme:"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "ss-hist-license-plates-highway",
+   "alt": "From the back seat of a car on an autumn highway, a boy in a kippah points at the road ahead.",
+   "title": "Five Hundred Miles to the Chuppah",
+   "say": "Benny has never traveled alone. His brother's chasuna is in Cleveland, five hundred miles away, and he has to get there by himself. A good reader finishes a story and asks: what does this mean? Not just what happened, and not just a feeling, but a theme the whole story proves, with nothing in the text pointing the other way.",
+   "button": "Open the story"
+  },
+  {
+   "type": "tip",
+   "say": "From a story to what it means",
+   "rows": [
+    {
+     "slot": "who",
+     "say": "Notice how the setting and the plot push the main character. What can he not do at the start?"
+    },
+    {
+     "slot": "what",
+     "say": "Find the turning point: the choice that changes how the plot goes."
+    },
+    {
+     "slot": "glass",
+     "say": "Say the theme as a sentence about life. Test it: does every part of the story support it? A reading the text does not support, like 'he was lucky', must change. A fair summary tells what happened, with no opinions."
+    }
+   ],
+   "button": "Let's read"
+  },
+  {
+   "type": "watch",
+   "pic": "core-math-frac0401-today",
+   "alt": "Two boys at a bus stop point down a long road; a bus waits far away.",
+   "text": "Benny Okafor-Levine had never traveled alone before. That was the first problem.\n\nThe second problem was that his brother Ezra's chasuna was in Cleveland, five hundred miles away, on a Tuesday night, and Benny had a state math exam on Tuesday morning that could not be moved. His parents had flown out on Sunday to help with the preparations. The plan was simple. After the test, Benny would take a bus from the city, change buses once, and arrive two hours before the chuppah. His mother had printed the tickets, written the schedule on an index card, and made him promise three times to call at every stop.\n\n\"It is just a bus,\" Benny told Eli at lunch on Monday. \"How hard can it be?\"\n\nEli looked at him over his sandwich. \"Famous last words,\" he said.",
+   "say": "Watch me read the start for what it sets up. The writer gives Benny a problem before the trip even begins.",
+   "demo": [
+    {
+     "say": "Problem one: Benny has never done this alone.",
+     "mark": "had never traveled alone before."
+    },
+    {
+     "say": "Everyone else did the planning: his mother wrote it all down and made him promise to call.",
+     "mark": "written the schedule on an index card,|made him promise three times to call at every stop."
+    },
+    {
+     "say": "And Benny thinks it will be easy. When a character says 'how hard can it be?', the plot is about to show him. So at the start, Benny has never had to manage on his own.",
+     "mark": "How hard can it be?"
+    }
+   ],
+   "fill": {
+    "slot": "who",
+    "with": "never on his own; 'just a bus'"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "city-bus-seats-inside",
+   "alt": "Empty seats and yellow poles inside a bus.",
+   "text": "The math exam went well. The first bus left on time. Benny sat by the window with his tefillin bag on his lap, a bag of pretzels and two apples from home, and the index card in his shirt pocket. He watched the city turn into fields, and he felt, for the first time, almost grown up.\n\nThe bus broke down two hours later, on the side of a highway, in the rain.\n\nThe driver walked down the aisle and announced that a new bus would come \"within a few hours.\" People groaned. A woman began to call her office. Benny looked at the index card. His connecting bus would leave without him. He called his mother, and his voice came out smaller than he wanted it to.\n\n\"Stay calm,\" she said. \"Let me see what I can find. Call me back in twenty minutes.\"",
+   "ask": {
+    "q": "How do the setting and the plot break Benny's plan?",
+    "choices": [
+     "The bus fails far from anywhere, and his connection will leave.",
+     "His exam is moved to Tuesday night.",
+     "He loses the index card."
+    ],
+    "answer": "The bus fails far from anywhere, and his connection will leave.",
+    "proof": [
+     "on the side of a highway, in the rain.",
+     "His connecting bus would leave without him."
+    ],
+    "hint": "Find where and when the bus stops, then what Benny sees on the index card.",
+    "pickHint": "What happens two hours after the bus leaves?",
+    "proofAll": true,
+    "partNote": "That is the setting. Now find what it does to his plan."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g7-lit-bus-wallet",
+   "alt": "Inside a city bus: an old man with a cane sits near a boy with a backpack who stands by the driver.",
+   "text": "Across the aisle sat an old man in a gray coat with a small sefer open on his knee. He had been learning quietly the whole ride. He looked up at Benny and smiled.\n\n\"Your first time traveling alone?\" he asked.\n\nBenny nodded.\n\n\"Mine was in 1961,\" the man said. \"A train, not a bus. I was going to my sister's wedding, too. I missed it by a whole day.\" He closed his sefer. \"I am Mr. Ashkenazi. Where are you going?\"\n\nBenny told him. Mr. Ashkenazi took out a little notebook and a pencil, and together they looked at the map on Benny's phone. There was a small town six miles ahead with a train station. A train left from there at four o'clock and reached Cleveland at nine. The chuppah was at nine thirty.\n\n\"Six miles,\" Benny said. \"In the rain.\"\n\n\"You will not walk it,\" said Mr. Ashkenazi. \"You will ask.\"",
+   "ask": {
+    "q": "What does Mr. Ashkenazi push Benny to do, instead of sitting still?",
+    "choices": [
+     "Take charge and go get help himself.",
+     "Call his mother again.",
+     "Read the map and walk to town."
+    ],
+    "answer": "Take charge and go get help himself.",
+    "proof": [
+     "You will ask."
+    ],
+    "hint": "Read Mr. Ashkenazi's last words.",
+    "pickHint": "He says Benny will not walk. What will Benny do?"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "old-leather-suitcase-open",
+   "alt": "An old brown leather suitcase.",
+   "text": "Asking was the hardest part. Benny had always let his parents ask. Now he walked up to the front of the bus and asked the driver if anyone was going toward the town. The driver shrugged. Benny asked a man in a work jacket, who said no. He asked a young couple, who said no. He wanted to sit down and wait for the new bus with everyone else.\n\nThen he saw a woman struggling to lift a heavy suitcase down from the rack while holding a baby. Without thinking, Benny reached up and lifted it down for her. She thanked him. Her husband, who had been on the phone outside in the rain, came back in, saw the suitcase on the floor, and asked who had helped.\n\n\"He did,\" his wife said.",
+   "ask": {
+    "q": "Which event is the turning point of the plot?",
+    "choices": [
+     "Benny helps a stranger, and that help opens the way.",
+     "The man in the work jacket says no.",
+     "Benny decides to sit down and wait."
+    ],
+    "answer": "Benny helps a stranger, and that help opens the way.",
+    "proof": [
+     "Without thinking, Benny reached up and lifted it down for her."
+    ],
+    "hint": "Asking keeps failing. What does Benny do that is not asking?",
+    "pickHint": "A turning point changes where the plot goes. What changes it here?",
+    "slot": "what",
+    "fill": "he helps, and help comes"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "ss-hist-license-plates-highway",
+   "alt": "Inside a car on a highway, a boy looks ahead at the road.",
+   "text": "The husband's brother was coming in a van to pick them up. They were going through the town with the train station. \"Come with us,\" the man said. \"There is room.\"\n\nBenny turned back to Mr. Ashkenazi. \"Will you come too?\"\n\nThe old man shook his head. \"My bus is the next bus,\" he said. \"But you go.\" He tore a page from his notebook and wrote down his phone number. \"Call me when you get there. I want to know how the story ends.\"\n\nIn the van, the baby fell asleep on Benny's shoulder. He did not move for forty minutes.",
+   "ask": {
+    "q": "How does the moment with the baby connect to the theme?",
+    "choices": [
+     "Benny, who needed help, is now quietly giving it.",
+     "Benny is too tired to move.",
+     "The baby belongs to Mr. Ashkenazi."
+    ],
+    "answer": "Benny, who needed help, is now quietly giving it.",
+    "proof": [
+     "He did not move for forty minutes."
+    ],
+    "hint": "Why would Benny sit so still for so long?",
+    "pickHint": "Think about who was helping whom on this page."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "freight-train-cars",
+   "alt": "A long train moving along the tracks.",
+   "text": "The train was crowded and slow. Benny davened Minchah standing between two cars, with the fields going by in the dusk. At nine o'clock exactly, the train pulled into Cleveland. His father was waiting on the platform in his suit, holding Benny's suit on a hanger.\n\n\"Change in the car,\" his father said. \"We have twenty-five minutes.\"\n\nBenny walked into the hall just as the music began. He stood next to his brother under the chuppah, in a suit that he had put on in the back seat of a car, with his hair still damp from the rain. Ezra looked over at him and grinned. Benny grinned back.",
+   "ask": {
+    "q": "Pick the fair, objective summary of the trip so far.",
+    "choices": [
+     "After the bus breaks down, Benny gets a ride to a train and reaches the chuppah just in time.",
+     "Benny is amazing, and the bus company should be ashamed.",
+     "Benny goes to Cleveland.",
+     "Benny takes a bus, sits by the window, eats pretzels, the bus breaks, he calls his mother, meets a man, asks the driver, lifts a suitcase, rides in a van and a train, and changes in a car."
+    ],
+    "answer": "After the bus breaks down, Benny gets a ride to a train and reaches the chuppah just in time.",
+    "proof": [
+     "Benny walked into the hall just as the music began."
+    ],
+    "hint": "A summary keeps the big events, leaves out small ones, and adds no opinions.",
+    "pickHint": "One choice has an opinion, one is too short, one is too long."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "crescent-moon-twilight-trees",
+   "alt": "A thin moon over dark trees at night.",
+   "text": "Later that night, during the dancing, Benny stepped outside and called the number on the page from the notebook.\n\n\"I made it,\" he said.\n\n\"I knew you would,\" said Mr. Ashkenazi. \"Now tell me. What did you learn?\"\n\nBenny thought about it. About the broken bus, and the rain, and the suitcase, and the baby asleep on his shoulder.\n\n\"That it is not just a bus,\" Benny said. \"And that you cannot get anywhere without asking, and without helping.\"",
+   "ask": {
+    "q": "A reader says, 'This story is about luck.' Is that reading supported?",
+    "choices": [
+     "No. Benny himself says it took asking and helping.",
+     "Yes. Everything just happened to work out.",
+     "Yes. The train came at the perfect time."
+    ],
+    "answer": "No. Benny himself says it took asking and helping.",
+    "proof": [
+     "you cannot get anywhere without asking, and without helping."
+    ],
+    "hint": "Read Benny's answer to Mr. Ashkenazi. Does he call it luck?",
+    "pickHint": "Check the text: does anything Benny learned point to luck?"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "apple-cut-in-half",
+   "alt": "An apple cut in half.",
+   "text": "On the way home on Wednesday, Benny took the same bus. This time he sat next to a younger boy who was traveling alone for the first time, and who looked, Benny thought, exactly the way he must have looked on Tuesday. Benny took out his last apple and cut it in half.\n\n\"Your first time traveling alone?\" he asked.",
+   "ask": {
+    "q": "The ending circles back. Which theme does the whole story prove?",
+    "choices": [
+     "Growing up means learning to ask for help, and then giving it to others.",
+     "Buses are not safe for boys.",
+     "Benny takes the bus home on Wednesday.",
+     "Independence."
+    ],
+    "answer": "Growing up means learning to ask for help, and then giving it to others.",
+    "proof": [
+     "Benny took out his last apple and cut it in half.",
+     "Your first time traveling alone?"
+    ],
+    "hint": "Who does Benny sit next to now, and what does he do and say? Whose words are those first?",
+    "pickHint": "Compare the last line with the old man's first words on the bus.",
+    "slot": "glass",
+    "fill": "grow up: ask, then give help",
+    "proofAll": true,
+    "partNote": "That is what he gives. Now find the question he asks, the same words Mr. Ashkenazi once asked him."
+   }
+  },
+  {
+   "type": "solved",
+   "say": "Theme proved, start to end!",
+   "stamp": "Proved!"
+  },
+  {
+   "type": "case",
+   "title": "New story: The Van List",
+   "pic": "core-math-ops0505-today",
+   "alt": "A rebbe with a clipboard watches boys climb into vans; two boys wave from the last van.",
+   "text": "Rabbi Stern gave Moshe the clipboard for the class trip. \"You are in charge of the van list,\" he said. Moshe felt very important. He checked off names fast, laughing with his friends, and told the drivers to go. Halfway to the park, Rabbi Stern's phone rang. Shloimy had been in the office getting his inhaler, and the vans had left without him. Moshe's face went hot. At the park he did not run to the ball field. He stood by the gate until the last van came with Shloimy, and he walked him over himself. On the way home, Moshe counted every boy twice before he let the vans move, even when his friends groaned.",
+   "asks": [
+    {
+     "q": "A reader says, 'Moshe just had bad luck.' Is that supported?",
+     "choices": [
+      "No. He rushed the list, and he changes how he does it.",
+      "Yes. The phone rang at a bad time.",
+      "Yes. Shloimy was in the office."
+     ],
+     "answer": "No. He rushed the list, and he changes how he does it.",
+     "proof": [
+      "He checked off names fast, laughing with his friends,"
+     ],
+     "hint": "Find how Moshe did the job the first time.",
+     "pickHint": "Was it luck, or something Moshe did?",
+     "slot": "what"
+    },
+    {
+     "q": "Which theme does the story develop?",
+     "choices": [
+      "Being in charge means caring for every single person, not just feeling important.",
+      "Class trips are fun.",
+      "Moshe counts boys.",
+      "Responsibility."
+     ],
+     "answer": "Being in charge means caring for every single person, not just feeling important.",
+     "proof": [
+      "Moshe counted every boy twice before he let the vans move,"
+     ],
+     "hint": "Compare Moshe at the start and at the end.",
+     "pickHint": "A theme is a sentence about life that fits the whole story.",
+     "slot": "glass"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last story. You do it alone!",
+   "unseen": true,
+   "pic": "g7-lit-bus-wallet",
+   "alt": "Inside a city bus, a boy with a backpack looks down at a brown wallet on the steps by the driver.",
+   "picAfter": true,
+   "text": "Gedalya was the last one off the city bus when he saw it: a brown wallet on the bottom step, thick with bills. The driver was looking at his mirror. Nobody else was near. Gedalya thought about the new bike in the store window on Park Heights. Then he thought about how he would feel if it were his own wallet. He picked it up and handed it to the driver. \"Somebody dropped this,\" he said. The driver opened it, found a card, and made a call. The next morning, an old man was waiting at the bus stop. He did not offer Gedalya money. He shook his hand for a long time and said, \"Your parents should be proud.\" Gedalya walked to yeshiva taller than he had ever felt.",
+   "asks": [
+    {
+     "q": "Pick the fair, objective summary.",
+     "choices": [
+      "Gedalya finds a full wallet on a bus, gives it to the driver, and its owner thanks him the next day.",
+      "Gedalya is the most honest boy in Baltimore.",
+      "A boy rides a bus.",
+      "Gedalya sees a wallet, thinks about a bike, thinks about feelings, picks it up, talks to the driver, and walks to yeshiva."
+     ],
+     "answer": "Gedalya finds a full wallet on a bus, gives it to the driver, and its owner thanks him the next day.",
+     "proof": [
+      "He picked it up and handed it to the driver."
+     ],
+     "slot": "what",
+     "label": "Summary?"
+    },
+    {
+     "q": "Which theme does the text support?",
+     "choices": [
+      "Doing the right thing when no one is watching makes a person stand taller inside.",
+      "Wallets get lost on buses.",
+      "Gedalya wanted a new bike.",
+      "Honesty pays you money."
+     ],
+     "answer": "Doing the right thing when no one is watching makes a person stand taller inside.",
+     "proof": [
+      "walked to yeshiva taller than he had ever felt."
+     ],
+     "slot": "glass",
+     "label": "Theme?"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can say what a story means, and prove it!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's story",
+  "unseen": true,
+  "pic": "writ-para-vans-before-mincha",
+  "alt": "At sunset, a boy with a backpack hurries down the yeshiva steps toward waiting vans.",
+  "picAfter": true,
+  "text": "Yitzy's van left right after Mincha, and the driver never waited. So every day, Yitzy davened as fast as he could and ran out before Aleinu. One day an old man at the back of the beis medrash called him over. He was a guest, and he could not see the page numbers. \"Please,\" he said, \"just help me find Aleinu.\" Yitzy looked at the door. Then he sat down, found the page, and said Aleinu slowly beside him, word by word. When he ran outside, the van was gone. He walked home in the cold, and he was not sorry. The next day he asked the driver for a later van, and he never ran out before Aleinu again.",
+  "asks": [
+   {
+    "q": "A reader says, 'Yitzy was unlucky to miss his van.' Is that reading supported?",
+    "choices": [
+     "No. He chose to stay, and he was glad he did.",
+     "Yes. The driver left early that day.",
+     "Yes. It was cold outside."
+    ],
+    "answer": "No. He chose to stay, and he was glad he did.",
+    "proof": [
+     "and he was not sorry."
+    ],
+    "slot": "what",
+    "label": "Supported?"
+   },
+   {
+    "q": "Which theme does the story develop?",
+    "choices": [
+     "Slowing down for someone else can change what we care about.",
+     "Vans never wait.",
+     "Yitzy walks home.",
+     "Prayer."
+    ],
+    "answer": "Slowing down for someone else can change what we care about.",
+    "proof": [
+     "he never ran out before Aleinu again."
+    ],
+    "slot": "glass",
+    "label": "Theme?"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "All pictures are from the school art library. None were made for this story, so they show the scenes loosely (the train picture is a freight train). See the orders.",
+  "orders": [
+   {
+    "id": "g8-chasuna-bus-rain",
+    "mustShow": "A broken-down bus on a highway shoulder in the rain; inside, a boy of 13 in a kippah and an old man in a gray coat with a small sefer",
+    "band": "M68"
+   },
+   {
+    "id": "g8-chasuna-train",
+    "mustShow": "A boy davens Minchah standing between two passenger train cars at dusk, fields going by",
+    "band": "M68"
+   },
+   {
+    "id": "g8-chasuna-chuppah",
+    "mustShow": "A boy with damp hair in a suit stands beside his brother, the chosson, under a chuppah; men only in the frame",
+    "band": "M68"
+   }
+  ]
+ },
+ "credits": [
+  "Story: The Long Way to the Chasuna (C68.JRN.01), Tashbar original.",
+  "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school); bus seats, suitcase, train, moon and apple: art library photos."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Testing readings against a text is a habit: a daily round of 'supported or not?' and 'pick the fair summary' on short new stories."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

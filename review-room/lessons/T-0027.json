@@ -1,0 +1,412 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 4 'Point of view and the author', RL.6.6. NEW: 1.0 has no Grade 6 lesson for this skill. He reads a whole first-person story and sees how the author builds the narrator's point of view: his judging words, the facts he reports but misreads, and how his view changes. Then a new story with help, and a last story alone.",
+ "meta": {
+  "jobId": "T-0027",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "6",
+  "unit": "Grade 6 · Point of view",
+  "pathPosition": "Grade 6 reading; new for 2.0, fills a gap between READ.LIT.L06.12 The Narrator's View (Grade 5) and READ.LIT.L08.02 Whose View? (Grade 7)",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "(none)",
+   "title": "New for 2.0: fills a gap",
+   "seenHow": "1.0 has no lesson for this skill in this grade"
+  }
+ },
+ "skill": {
+  "iCan": "I can tell how an author builds a narrator's point of view: the words he uses to judge, the facts he reports, and what he misses, and I can see when his view changes.",
+  "buildsOn": [
+   "Strand 4 'Point of view and the author', Grade 5: T-0026 READ.LIT.L06.12 The Narrator's View",
+   "Strand 1 'Prove it with the text', Grade 6: T-0007 READ.COMP.L07.01 Show Me the Proof"
+  ],
+  "ladderStep": "Ladder 'Point of view and the author' (Common Core RL.x.6), Grade 2 to Grade 8: G2 T-0023 (new); G3 T-0024 (new); G4 T-0025 Who's Telling?; G5 T-0026 The Narrator's View; G6 T-0027 (new) How the Author Builds a Narrator; G7 T-0028 Whose View?; G8 T-0029 Dramatic Irony. This lesson (RL.6.6): a first-person narrator's view is built from his judging words and the facts he reports; the reader can see more than he does.",
+  "notThisLesson": [
+   "contrasting the views of two different characters (T-0028, Grade 7)",
+   "dramatic irony in a play (T-0029, Grade 8)"
+  ]
+ },
+ "book": {
+  "title": "The Boy at the Back of the Bus",
+  "texts": [
+   "original"
+  ],
+  "source": "original",
+  "author": "Tashbar (original, written for this lesson)",
+  "art": "Tashbar art library pictures that fit the scenes loosely; new pictures are on order"
+ },
+ "caseCard": {
+  "title": "Witness File",
+  "slots": [
+   {
+    "id": "teller",
+    "label": "Who tells it:"
+   },
+   {
+    "id": "miss",
+    "label": "He misses:"
+   },
+   {
+    "id": "change",
+    "label": "His view now:"
+   }
+  ]
+ },
+ "doneLabel": "Your witness file",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "city-bus-seats-inside",
+   "alt": "Seats and yellow poles inside an empty city bus.",
+   "title": "The Boy at the Back of the Bus",
+   "say": "Chaim is telling you a story about the new boy on his bus. Chaim is sure he is right about him. But a narrator who says 'I' can only tell you what he sees and what he thinks. Read the whole story and find out how the author lets you see more than Chaim does.",
+   "button": "Open the story"
+  },
+  {
+   "type": "tip",
+   "say": "How an author builds a narrator's point of view",
+   "rows": [
+    {
+     "slot": "teller",
+     "say": "Who tells it? 'I', 'me', 'my' means a narrator inside the story. We only get his eyes and his thoughts."
+    },
+    {
+     "slot": "miss",
+     "say": "Split facts from judging words. Facts: what he saw. Judging words: what he decided it means. A careful reader keeps the facts and checks the judgments."
+    },
+    {
+     "slot": "change",
+     "say": "Watch for the moment the narrator learns something. The author shows a change in what he says and does."
+    }
+   ],
+   "button": "Let's read"
+  },
+  {
+   "type": "watch",
+   "pic": "g7-lit-bus-wallet",
+   "alt": "Inside a city bus: a boy with a backpack stands near the driver; an old man sits in a seat.",
+   "text": "I want to say up front that I am a fair person. Everybody in my class will tell you so. So believe me when I say this. Reuven Adler was the most stuck-up boy ever to ride the number 27 bus.\n\nHe moved to our block in Cheshvan. Every morning he got on two stops after me. He walked straight past the seat I had saved and sat in the very last row. He never said good morning. He never asked about the Orioles. He just stared out the window with his bag pressed against his chest, as if we wanted to steal it.",
+   "say": "Watch me read a narrator. Chaim tells this story himself, so we see Reuven only through Chaim's eyes.",
+   "demo": [
+    {
+     "say": "'I', 'my', 'me': the narrator is inside the story. And look how he starts: he tells us he is fair. A narrator who has to tell you that is one to watch.",
+     "mark": "I want to say up front that I am a fair person."
+    },
+    {
+     "say": "Now split the page. These are judging words, Chaim's opinion of Reuven, not facts.",
+     "mark": "the most stuck-up boy ever"
+    },
+    {
+     "say": "But Chaim also reports facts: the last row, the bag held tight. He decides what they mean. We will keep the facts and check his judgment as we read.",
+     "mark": "sat in the very last row.|with his bag pressed against his chest,"
+    }
+   ],
+   "fill": {
+    "slot": "teller",
+    "with": "Chaim, about himself (I)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "city-bus-seats-inside",
+   "alt": "Seats and yellow poles inside a city bus.",
+   "text": "My friend Shloimy said maybe Reuven was shy. I said shy people still say good morning. Shloimy said maybe in his old city they didn't. I said Cleveland is not the moon.\n\nThe strange part was where he got off. Our yeshiva is on Park Heights, but Reuven never got off there. He rode three more stops and climbed down at the big gray hospital on the corner. Then, at about ten o'clock, he walked into class with a late note. Every single day. Rabbi Stern never said a word to him about it. To me that proved it. Some boys get special treatment.",
+   "ask": {
+    "q": "How does Chaim explain why Rabbi Stern lets Reuven come in late?",
+    "choices": [
+     "He decides Reuven is a favorite who gets away with things.",
+     "He thinks Reuven has a long bus ride.",
+     "He thinks Rabbi Stern does not notice."
+    ],
+    "answer": "He decides Reuven is a favorite who gets away with things.",
+    "proof": [
+     "Some boys get special treatment."
+    ],
+    "hint": "Find the end of the page, where Chaim says what the late notes 'proved' to him.",
+    "pickHint": "Chaim does not ask anyone. He decides. What does he decide?"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "long-white-hallway-wood-floor",
+   "alt": "A long, empty white hallway.",
+   "order": "g6-bus-hospital-door",
+   "text": "I decided to find out what was so special about him. On Thursday I didn't get off at Park Heights either. I stayed in my seat, slid down low, and rode to the hospital stop.\n\nReuven got off and stopped at the little store in the lobby. He bought one bottle of apple juice and one newspaper. Then he took the elevator to the fourth floor. I took the stairs, which is why I was breathing like a train when I got there. Through a glass door I saw a man in a bed with tubes in his arm. Reuven pulled a chair close and unfolded the newspaper. He began to read it aloud, slowly, page by page.",
+   "ask": {
+    "q": "What does Chaim see that his idea about Reuven cannot explain?",
+    "choices": [
+     "Reuven sits by a sick man and reads to him.",
+     "Reuven buys himself a snack.",
+     "Reuven is afraid of the stairs."
+    ],
+    "answer": "Reuven sits by a sick man and reads to him.",
+    "proof": [
+     "Reuven pulled a chair close and unfolded the newspaper.",
+     "He began to read it aloud, slowly, page by page."
+    ],
+    "hint": "Look through the glass door with Chaim. What is Reuven doing in that room?",
+    "pickHint": "A stuck-up boy who gets special treatment would not spend his mornings doing what?"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "long-white-hallway-wood-floor",
+   "alt": "A long white hallway with a wooden floor.",
+   "order": "g6-bus-nurse-hall",
+   "text": "I should have gone back to yeshiva right then. Instead I stood there in the hall like a coat rack. A nurse came by with a cart and smiled at me.\n\n\"You must be a friend of Reuven's,\" she said. \"That boy comes every morning before school. His father can't see the print anymore, so Reuven reads him the sports page and the weather. Then he runs to catch the next bus.\"\n\nI did not answer. My face was hot. I was thinking about the bag he always held so tight, and how I had decided he was guarding it from us. It was the newspaper. He was keeping it flat for his father.",
+   "ask": {
+    "q": "Which fact from the start of the story does Chaim now read in a new way?",
+    "choices": [
+     "The bag Reuven held so tight.",
+     "The number of the bus.",
+     "The seat Chaim saved."
+    ],
+    "answer": "The bag Reuven held so tight.",
+    "proof": [
+     "He was keeping it flat for his father."
+    ],
+    "hint": "Go back to the first page in your mind. What did Reuven hold against his chest? Now find what it really was.",
+    "pickHint": "On the first page Chaim said Reuven held something as if they wanted to steal it."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g7-lit-new-boy-seat",
+   "alt": "A boy keeps his hand on the empty chair beside him and smiles at a shy new boy.",
+   "text": "The next morning I got on the bus and walked to the last row. I sat down next to Reuven. He looked at me the way you look at a dog that might bite.\n\n\"Good morning,\" I said.\n\n\"Good morning,\" he said, carefully.\n\nI wanted to tell him I knew. I wanted to tell him I was sorry for a hundred things he had never heard me say. Instead I said, \"Did your father hear the Orioles lost again?\"\n\nReuven stared at me. Then, for the first time since Cheshvan, he laughed. \"He said it was the best news he'd had all week,\" he said. \"He's a Yankees fan.\"",
+   "ask": {
+    "q": "How does the author show that Chaim's view of Reuven has changed?",
+    "choices": [
+     "Chaim goes to Reuven's row and greets him first.",
+     "Chaim tells the whole class he was wrong.",
+     "Chaim stops riding the bus."
+    ],
+    "answer": "Chaim goes to Reuven's row and greets him first.",
+    "proof": [
+     "I sat down next to Reuven.",
+     "\"Good morning,\" I said."
+    ],
+    "proofAll": true,
+    "partNote": "Yes, that is one thing he does. Now find what he says first.",
+    "hint": "The author does not say 'Chaim changed.' Look at what Chaim does and says. Where does he sit? Who speaks first?",
+    "pickHint": "Watch his actions, not a speech. Where does he go on the bus?"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "neighborhood-rowhouses",
+   "alt": "A row of brick houses joined together along a Baltimore street.",
+   "text": "I still think I am a fair person. But I have learned that being fair takes more than a pair of eyes and a loud opinion. I saw everything Reuven did for two months: the last row, the tight bag, the late notes. I saw all of it, and I understood none of it.\n\nNow we ride to the hospital together on Thursdays. I hold the apple juice. Reuven reads the sports page. His father argues with every word of it, and the nurse says he has not been this lively in weeks.",
+   "ask": {
+    "q": "Looking back, what does Chaim admit about the way he told the start of the story?",
+    "choices": [
+     "His facts were right, but his judgments were wrong.",
+     "He made up the facts about the bus.",
+     "He was right about Reuven all along."
+    ],
+    "answer": "His facts were right, but his judgments were wrong.",
+    "proof": [
+     "I saw all of it, and I understood none of it."
+    ],
+    "hint": "Find the sentence where Chaim says what he saw, and what he did not understand.",
+    "pickHint": "Did Chaim get the facts wrong, or what they meant?"
+   }
+  },
+  {
+   "type": "solved",
+   "say": "You saw past the narrator!",
+   "stamp": "Seen clearly!",
+   "button": "A new story ▶"
+  },
+  {
+   "type": "case",
+   "title": "New story: Out at Second",
+   "pic": "read-lit-runner-and-watcher",
+   "alt": "A boy runs a race while another boy watches from behind a rope.",
+   "text": "Everyone knows Dov Weiss cannot referee. Last Sunday he called me out at second base, when my foot was on the bag first. I was there. I know. Then he gave Yanky's team an extra turn, just because Yanky asked nicely. Afterward I told the whole bench that Dov needs glasses.\n\nMy little brother Shimmy was keeping score on the fence. He said Dov had called his own cousin out twice that day too. I told Shimmy that cousins don't count.\n\nShimmy said, \"You were sliding with your eyes closed. You always do.\" I did not answer him. I was busy looking for my glove.",
+   "asks": [
+    {
+     "q": "What is the narrator's view of Dov?",
+     "choices": [
+      "Dov is an unfair referee.",
+      "Dov is his best friend.",
+      "Dov is a great player."
+     ],
+     "answer": "Dov is an unfair referee.",
+     "proof": [
+      "Everyone knows Dov Weiss cannot referee."
+     ],
+     "hint": "Read the first sentence. How does the narrator judge Dov?",
+     "pickHint": "Does the narrator like the way Dov runs the game?",
+     "slot": "teller"
+    },
+    {
+     "q": "Which detail makes the reader doubt the narrator?",
+     "choices": [
+      "His brother says he slides with his eyes closed.",
+      "The game was on a Sunday.",
+      "Yanky asked nicely."
+     ],
+     "answer": "His brother says he slides with his eyes closed.",
+     "proof": [
+      "\"You were sliding with your eyes closed."
+     ],
+     "hint": "Someone else in the story saw the play too. What does he say?",
+     "pickHint": "Which choice shows the narrator could not see the play well?",
+     "slot": "miss"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last story. You do it alone!",
+   "unseen": true,
+   "pic": "neighborhood-rowhouses",
+   "alt": "A row of brick houses along a city street, with cars parked in front.",
+   "picAfter": true,
+   "text": "Mr. Klein shouts at us every afternoon. My friends and I play ball in front of his house, on the flattest street on the block. Every day he leans over his rail and calls, \"Sidewalk! Sidewalk!\" We named him the Siren.\n\nOn Tuesday our ball bounced off Yossi's knee and rolled out between two parked cars. Yossi ran after it. A delivery truck came around the corner, much too fast. Mr. Klein was down his steps before we could move, and he pulled Yossi back by his jacket. The truck roared past. Mr. Klein's hands were shaking. He sat down on his bottom step and said nothing at all.\n\nSince Tuesday, nobody calls him the Siren. We play on the sidewalk now, and we wave when we pass his porch.",
+   "asks": [
+    {
+     "q": "Who is telling this story?",
+     "choices": [
+      "One of the boys, in first person",
+      "Mr. Klein",
+      "A narrator outside the story who knows everyone's thoughts"
+     ],
+     "answer": "One of the boys, in first person",
+     "proof": [
+      "My friends and I play ball"
+     ],
+     "slot": "teller",
+     "label": "Who tells it?"
+    },
+    {
+     "q": "What did the boys fail to understand about Mr. Klein?",
+     "choices": [
+      "He shouted to keep them safe from cars.",
+      "He wanted the ball for himself.",
+      "He did not like the noise."
+     ],
+     "answer": "He shouted to keep them safe from cars.",
+     "proof": [
+      "he pulled Yossi back by his jacket."
+     ],
+     "slot": "miss",
+     "label": "Missed?"
+    },
+    {
+     "q": "How does the narrator's view of Mr. Klein change?",
+     "choices": [
+      "He now sees Mr. Klein as someone looking out for them.",
+      "He is more afraid of him.",
+      "He thinks Mr. Klein should move."
+     ],
+     "answer": "He now sees Mr. Klein as someone looking out for them.",
+     "proof": [
+      "nobody calls him the Siren."
+     ],
+     "slot": "change",
+     "label": "View now?"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can tell how an author builds a narrator's point of view, and see past it!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's story",
+  "unseen": true,
+  "pic": "w48-bakery-friday",
+  "alt": "Friday morning in a kosher bakery: a boy braids challah while friends watch.",
+  "picAfter": true,
+  "text": "My new chavrusa, Eliezer, yawns all through first seder. Huge yawns, with his whole face. I was sure he thought the Gemara was boring, and to be honest, it made me feel boring too. Then on Friday I went to Gold's Bakery at six in the morning for my mother's challah order. Eliezer was behind the counter in a white apron, flour up to his elbows, sliding trays out of the oven. \"My uncle's helper is sick,\" he said. \"I've been here since four.\" On Sunday I brought him a coffee before seder. He drank it in three gulps and asked me the hardest question I had heard all week.",
+  "asks": [
+   {
+    "q": "What did the narrator first decide about Eliezer?",
+    "choices": [
+     "That Eliezer found their learning boring.",
+     "That Eliezer was sick.",
+     "That Eliezer wanted a new chavrusa."
+    ],
+    "answer": "That Eliezer found their learning boring.",
+    "proof": [
+     "I was sure he thought the Gemara was boring,"
+    ],
+    "slot": "teller",
+    "label": "First view?"
+   },
+   {
+    "q": "What did the narrator miss?",
+    "choices": [
+     "Eliezer was tired from working at the bakery before dawn.",
+     "Eliezer did not like coffee.",
+     "Eliezer was a baker's son."
+    ],
+    "answer": "Eliezer was tired from working at the bakery before dawn.",
+    "proof": [
+     "\"I've been here since four.\""
+    ],
+    "slot": "miss",
+    "label": "Missed?"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "All pictures are from the school art library. None were made for this story, so they show the scenes loosely; see the orders.",
+  "orders": [
+   {
+    "id": "g6-bus-back-row",
+    "mustShow": "Morning city bus: a boy of 12 (kippah, tzitzis) sits alone in the last row holding a school bag flat against his chest, looking out the window; other yeshiva boys sit near the front",
+    "band": "M68"
+   },
+   {
+    "id": "g6-bus-hospital-door",
+    "mustShow": "Through the glass door of a hospital room: a boy of 12 reads a newspaper aloud to his father (beard, kippah) in a hospital bed; an apple juice bottle on the tray",
+    "band": "M68"
+   },
+   {
+    "id": "g6-bus-nurse-hall",
+    "mustShow": "A hospital hallway: a boy of 12 with a backpack stands still, face red, while a man in scrubs with a cart smiles at him (men only, per the picture rules)",
+    "band": "M68"
+   },
+   {
+    "id": "g6-bus-two-boys",
+    "mustShow": "Two boys of 12 sit together in the last row of a city bus, laughing over a newspaper sports page",
+    "band": "M68"
+   }
+  ]
+ },
+ "credits": [
+  "Story: The Boy at the Back of the Bus, written for this lesson (Tashbar original).",
+  "New case, last story and next-day story: written for this lesson.",
+  "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school), and library photos."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Splitting a narrator's facts from his judgments improves with many short first-person texts: a daily round of 'fact or judgment?' and 'what is he missing?'."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

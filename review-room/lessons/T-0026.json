@@ -1,0 +1,448 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "Story Case, upper-grade form. Skill: how a narrator's or speaker's point of view influences how events are described (RL.5.6). He reads Chapter 9 of a real Grade 5 library book: the boys watched the storm night from the lighthouse; now Captain Turner tells the same night from his boat. 1.0's frame is kept: three things color a teller's account, his spot (where he is), his news (what he knows) and his heart (how he feels). Every ask is pick-and-prove. The chapter ends on a real puzzle: the captain says the light came back at 9:30, the keeper's log says 9:15. The lesson's last page asks how both can be honest.",
+ "meta": {
+  "jobId": "T-0026",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "from1": {
+   "lessonId": "READ.LIT.L06.12",
+   "title": "The Narrator's View",
+   "sourceFile": "src/CoreDataC4512.html (LESSONS, TEACH and BITE for READ.LIT.L06.12)",
+   "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-14",
+   "seenHow": "source only; no live playthrough"
+  },
+  "subject": "READ",
+  "grade": "5",
+  "unit": "5.6 Whose story is it? (point of view)",
+  "pathPosition": "READ.LIT.L06.12, after READ.FLU.L06.04",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14"
+ },
+ "skill": {
+  "iCan": "I can explain how where a teller is, what he knows and how he feels color the way he tells what happened, and prove it with his words.",
+  "buildsOn": [
+   "T-0025 (Grade 4, from READ.LIT.L05.02 Who's Telling?): first and third person, and what each can know",
+   "READ.LIT.L06.12 The Narrator's View (1.0): his spot, his news, his heart"
+  ],
+  "ladder": {
+   "skill": "Point of view and the author (Common Core RL.x.6)",
+   "grade4": "T-0025, from READ.LIT.L05.02 Who's Telling?: first and third person, and what each lets the reader know",
+   "grade5": "T-0026 (this lesson), from READ.LIT.L06.12 The Narrator's View: how a teller's spot, news and heart color how events are described",
+   "grade6": "T-0027 (new): how an author develops the narrator's or speaker's point of view"
+  },
+  "ladderStep": "Grade 5 step of 'Point of view and the author' (RL.5.6). Grade 4 (T-0025) tells first person from third and what each teller can know. Grade 5 (this lesson) explains how a speaker's spot, news and feelings color HOW he describes events, and tells colored lines from plain facts. Grade 6 (T-0027) looks at how the author builds that point of view on purpose.",
+  "notThisLesson": [
+   "comparing all four accounts of the night side by side (READ.COMP.L06.14, strand 6; Chapter 10 of this book)",
+   "firsthand and secondhand sources (Grade 4, strand 6)",
+   "the author's purpose in building a narrator (Grade 6)"
+  ]
+ },
+ "book": {
+  "title": "Shabbos at the Lighthouse",
+  "texts": [
+   "C45.B5.09"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Tashbar art library (C45 picture orders, made for Tashbar Baltimore with an AI image tool, owned by the school)",
+  "note": "Book passages are excerpts of Chapter 9, in the book's own words and paragraphs, lightly trimmed. The new case, the check and tomorrow's case are short original passages (source: original) about the same night, told by Binyamin, Dovid and Cody."
+ },
+ "caseCard": {
+  "title": "The captain's view",
+  "slots": [
+   {
+    "id": "spot",
+    "label": "His spot",
+    "icon": "where"
+   },
+   {
+    "id": "news",
+    "label": "His news",
+    "icon": "what"
+   },
+   {
+    "id": "heart",
+    "label": "His heart",
+    "icon": "who"
+   }
+  ]
+ },
+ "doneLabel": "Your view file",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "core-c45-b5-ch6",
+   "alt": "Boys at a lighthouse window in the storm point at a tiny green boat light far out on the dark water.",
+   "title": "Shabbos at the Lighthouse: the captain's story",
+   "say": "On the stormy Friday night, the boys watched a tiny green light from the lighthouse window. Now the captain of that boat comes to tell the same night his way. Where he was, what he knew and how he felt will color every word.",
+   "button": "Open the case"
+  },
+  {
+   "type": "tip",
+   "say": "Three things color a teller's story",
+   "rows": [
+    {
+     "slot": "where",
+     "say": "His spot: where is he? What can he see from there, and what can't he?"
+    },
+    {
+     "slot": "what",
+     "say": "His news: what does he know, and what has nobody told him yet?"
+    },
+    {
+     "slot": "who",
+     "say": "His heart: find his feeling words. They color the plain facts."
+    }
+   ],
+   "button": "Let's read"
+  },
+  {
+   "type": "watch",
+   "pic": "core-c45-b5-ch9",
+   "alt": "In the lighthouse room, a big man in a yellow jacket shakes hands with the boys; a thin boy with a bandaged hand stands beside him and an old man with a white beard looks on.",
+   "text": "The man in the yellow jacket waited on the deck of the Coast Guard boat until three stars came out and Reb Shimon made Havdalah. Then he climbed the iron ladder, slowly, with the boy right behind him.\n\n\"I'm Ray Turner,\" the man said, taking off his cap. \"Captain of the Miss Ellie, for what's left of her. This is my son, Cody.\"\n\n\"Sit, please, sit,\" said Reb Shimon. \"Tell us what happened. We saw only a green light. We want to know the rest.\"\n\nSo Captain Turner sat down at the little table, with Cody beside him, and told it his way.",
+   "say": "Watch me find whose view it is.",
+   "demo": [
+    {
+     "say": "The chapter's teller is outside: the man, he, Captain Turner. Third person.",
+     "mark": "The man in the yellow jacket waited"
+    },
+    {
+     "say": "But Reb Shimon's spot was the lighthouse. From there the boys saw only one thing.",
+     "mark": "We saw only a green light"
+    },
+    {
+     "say": "Now the captain will speak, in his own words, with I. He becomes the teller.",
+     "mark": "told it his way"
+    },
+    {
+     "say": "His way means: from his spot, with his news, and with his heart. I'll fill in all three as he talks.",
+     "mark": "told it his way"
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b5-ch2",
+   "alt": "A small workboat climbs steep waves in a storm; an old man steers and boys hold on.",
+   "text": "\"We were out late,\" he said. \"Too late. That's my fault. The forecast said the storm wasn't coming till Saturday night, and the fishing was good, and I got greedy. When the wind came up so fast in the afternoon, we headed for home. And about eight thirty, the engine coughed, and coughed again, and quit. Just quit.\"",
+   "ask": {
+    "q": "How does the captain tell about his choice to stay out late?",
+    "choices": [
+     "He blames himself",
+     "He blames the weather forecast",
+     "He says it was only bad luck"
+    ],
+    "answer": "He blames himself",
+    "proof": [
+     "That's my fault",
+     "I got greedy"
+    ],
+    "pickHint": "He does mention the forecast. But whose fault does he SAY it was?",
+    "hint": "Find the words where he names whose fault it was.",
+    "kind": "heart: how he sees himself (trap: the forecast)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b5-cover",
+   "alt": "A small white lighthouse on iron legs stands in a stormy bay at night.",
+   "text": "\"Then I came up on deck and looked for the light. I've been looking at that light my whole life. Every night I've been out on this bay, there it's been: one white flash, six seconds dark. I look for it the way you look for your own front door.\n\n\"And it wasn't there.\"",
+   "ask": {
+    "q": "Where was the captain when the light went dark, and what did he see?",
+    "choices": [
+     "On his boat, out on the bay, and he saw only dark",
+     "In the lighthouse, watching the lamp go out",
+     "Below deck, so he never looked"
+    ],
+    "answer": "On his boat, out on the bay, and he saw only dark",
+    "proof": [
+     "Then I came up on deck and looked for the light",
+     "And it wasn't there"
+    ],
+    "pickHint": "Where do you come up on deck? What did he find when he looked?",
+    "hint": "Find where he was when he looked for the light.",
+    "slot": "spot",
+    "fill": "On his boat, in the dark",
+    "kind": "spot"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b5-ch2",
+   "alt": "A small workboat climbs steep waves in a storm; an old man steers and boys hold on.",
+   "text": "\"I can't tell you what that felt like. I've been fishing this bay for thirty years, and all of a sudden I didn't know where I was. Everything was black. Black sky, black water, rain in my face. Cody was holding on to the rail, and I could see in his face that he was scared, and I was trying very hard not to let him see that I was scared too.\"",
+   "ask": {
+    "q": "How did the captain feel in the dark?",
+    "choices": [
+     "Scared and lost, but hiding it from Cody",
+     "Calm, because he knew the bay for thirty years",
+     "Angry at the lighthouse keeper"
+    ],
+    "answer": "Scared and lost, but hiding it from Cody",
+    "proof": [
+     "trying very hard not to let him see that I was scared too",
+     "all of a sudden I didn't know where I was"
+    ],
+    "pickHint": "Thirty years sounds calm. Read what happened \"all of a sudden.\"",
+    "hint": "Find the words where he says he was scared, or lost.",
+    "slot": "heart",
+    "fill": "Scared, hid it",
+    "kind": "heart (trap: thirty years)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b5-ch9",
+   "alt": "In the lighthouse room, a big man in a yellow jacket shakes hands with the boys; a thin boy with a bandaged hand stands beside him and an old man with a white beard looks on.",
+   "text": "Cody spoke for the first time. His voice was quiet. \"Dad made me put on my life jacket. And then he called the Coast Guard. I heard him say he couldn't see the light. He said it three times.\"\n\nCaptain Turner nodded. \"I said it three times,\" he admitted. \"And then I waited. I didn't know if anyone could do anything. I figured the light was out for the night, and we'd just have to hope.\"",
+   "ask": {
+    "q": "What did the captain NOT know while he waited?",
+    "choices": [
+     "That people in the lighthouse were working to light it again",
+     "That his engine had quit",
+     "That Cody was scared"
+    ],
+    "answer": "That people in the lighthouse were working to light it again",
+    "proof": [
+     "I figured the light was out for the night",
+     "I didn't know if anyone could do anything"
+    ],
+    "pickHint": "From the boat, what did he think would happen to the light?",
+    "hint": "Find what he figured about the light.",
+    "slot": "news",
+    "fill": "Thought: dark all night",
+    "kind": "news"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b5-ch5",
+   "alt": "In a lighthouse room, an old man climbs a spiral stair with a flashlight while four boys watch from below.",
+   "text": "\"And then, I don't know how long it was, maybe twenty minutes, maybe half an hour, I looked up, and there it was. One white flash. I counted. Six seconds. Another flash. I can't describe it. It was like somebody turned on a light in a dark house and suddenly you can see the furniture again.\"",
+   "ask": {
+    "q": "How does the captain make the light coming back sound?",
+    "choices": [
+     "Like a huge relief: suddenly he could find his way",
+     "Like a small thing that hardly mattered",
+     "Like a warning to stay away"
+    ],
+    "answer": "Like a huge relief: suddenly he could find his way",
+    "proof": [
+     "like somebody turned on a light in a dark house",
+     "suddenly you can see the furniture again"
+    ],
+    "pickHint": "A plain fact would be \"The light came on.\" What does he compare it to?",
+    "hint": "Find the picture he paints: the dark house.",
+    "kind": "heart: a colored line, not a plain fact"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b5-ch9",
+   "alt": "In the lighthouse room, a big man in a yellow jacket shakes hands with the boys; a thin boy with a bandaged hand stands beside him and an old man with a white beard looks on.",
+   "text": "\"If your light hadn't come back on at 9:30, we'd have been on that shoal before I ever got the anchor down. 9:30. I looked at my watch the second I saw it. I'll never forget that time as long as I live.\"\n\nTzvi Hirsch read over Reb Shimon's shoulder and ran his finger down the logbook page.\n\n9:15 p.m. Backup lamp lit.\n\n\"Uncle Shimon,\" he said slowly. \"The captain said the light came back on at 9:30. But your log says 9:15.\"",
+   "ask": {
+    "q": "How can the captain's 9:30 and the log's 9:15 both be honest?",
+    "choices": [
+     "The captain tells when HE first saw the light, from far out on his boat",
+     "The captain made up a time to sound brave",
+     "Reb Shimon wrote the wrong day in the log"
+    ],
+    "answer": "The captain tells when HE first saw the light, from far out on his boat",
+    "proof": [
+     "I looked at my watch the second I saw it"
+    ],
+    "pickHint": "Think about his spot. Did he watch the lamp being lit, or see it from a mile away?",
+    "hint": "Find when he looked at his watch.",
+    "kind": "spot colors a fact (the time)"
+   }
+  },
+  {
+   "type": "solved",
+   "say": "You read the captain's view: his spot, his news and his heart.",
+   "stamp": "Solved!",
+   "button": "A new case ▶"
+  },
+  {
+   "type": "case",
+   "title": "New case: Binyamin at the window",
+   "pic": "core-c45-cast-binyamin",
+   "alt": "Binyamin Yusupov, a boy in a kippah and a green jacket, holding a small chessboard.",
+   "text": "From the lighthouse window, I could see only rain and black water. Then I saw it: a tiny green dot, far out. Nobody had told us there was a boat out there. My heart was pounding so hard I could hear it. I made myself think, one step at a time, like a chess game. Which way was the green dot moving?",
+   "asks": [
+    {
+     "q": "\"I could see only rain and black water.\" What colors this line most?",
+     "choices": [
+      "His spot",
+      "His news",
+      "His heart"
+     ],
+     "answer": "His spot",
+     "proof": [
+      "From the lighthouse window"
+     ],
+     "pickHint": "Is it about where he stands, what he was told, or how he feels?",
+     "hint": "Find where Binyamin is standing.",
+     "slot": "spot",
+     "label": "His spot",
+     "icon": "where",
+     "kind": "spot"
+    },
+    {
+     "q": "Which words show Binyamin's heart, not a plain fact?",
+     "choices": [
+      "Scared, but thinking",
+      "He was bored at the window",
+      "He was sure the boat was safe"
+     ],
+     "answer": "Scared, but thinking",
+     "proof": [
+      "My heart was pounding so hard I could hear it"
+     ],
+     "pickHint": "What is his body doing? What does he make himself do?",
+     "hint": "Find what his heart was doing.",
+     "slot": "heart",
+     "label": "His heart",
+     "icon": "who",
+     "kind": "heart"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last case. You do it alone!",
+   "pic": "core-c45-cast-dovid",
+   "alt": "Dovid Lerner, a boy in a kippah, standing and smiling.",
+   "picAfter": true,
+   "unseen": true,
+   "text": "From the gallery, I watched the searchlight find the little boat. Then a wave as tall as a house rose up out of the dark, and the green light went out. Nobody knew yet if the men were safe. I was sure they were gone. I could not breathe. Reb Shimon put his hand on my shoulder and did not say a word.",
+   "asks": [
+    {
+     "q": "Where is Dovid, and how does that shape what he can tell?",
+     "choices": [
+      "On the gallery, far away",
+      "On the boat, in the wave",
+      "At home, by the radio"
+     ],
+     "answer": "On the gallery, far away",
+     "proof": [
+      "From the gallery",
+      "I watched the searchlight find the little boat"
+     ],
+     "slot": "spot",
+     "label": "His spot",
+     "icon": "where",
+     "kind": "spot"
+    },
+    {
+     "q": "What doesn't Dovid know yet?",
+     "choices": [
+      "Whether the men are safe",
+      "Where the boat is",
+      "That there is a storm"
+     ],
+     "answer": "Whether the men are safe",
+     "proof": [
+      "Nobody knew yet if the men were safe"
+     ],
+     "slot": "news",
+     "label": "His news",
+     "icon": "what",
+     "kind": "news"
+    },
+    {
+     "q": "\"I was sure they were gone.\" Why does Dovid tell it this way?",
+     "choices": [
+      "His fear colors it",
+      "A plain fact he checked",
+      "He saw the men fall in"
+     ],
+     "answer": "His fear colors it",
+     "proof": [
+      "I could not breathe",
+      "I was sure they were gone"
+     ],
+     "slot": "heart",
+     "label": "His heart",
+     "icon": "who",
+     "kind": "heart colors a line"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can tell how a teller's spot, news and heart color his story!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's case",
+  "pic": "core-c45-b5-ch9",
+  "alt": "In the lighthouse room, a big man in a yellow jacket shakes hands with the boys; a thin boy with a bandaged hand stands beside him.",
+  "picAfter": true,
+  "unseen": true,
+  "text": "Cody told it to his class on Monday. \"I held the rail with both hands. The waves were as big as mountains. Dad was down by the engine a long time. When he came up, he smiled at me. So I thought he had a plan. I didn't find out until the lighthouse that he was scared too.\"",
+  "asks": [
+   {
+    "q": "Why did Cody think his father had a plan?",
+    "choices": [
+     "His father smiled at him",
+     "The engine started again",
+     "The Coast Guard told him"
+    ],
+    "answer": "His father smiled at him",
+    "proof": [
+     "When he came up, he smiled at me"
+    ],
+    "slot": "news",
+    "label": "His news",
+    "icon": "what"
+   },
+   {
+    "q": "\"The waves were as big as mountains.\" What is this line?",
+    "choices": [
+     "Colored by his fear",
+     "A plain fact anyone measured",
+     "Colored by his joy"
+    ],
+    "answer": "Colored by his fear",
+    "proof": [
+     "as big as mountains",
+     "I held the rail with both hands"
+    ],
+    "slot": "heart",
+    "label": "His heart",
+    "icon": "who"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "All pictures are from the school art library (Shabbos at the Lighthouse, C45 B5) and the C45 character cards. The book has one Chapter 9 picture, so the captain's story borrows the storm pictures from Chapters 2, 5 and 6. A picture of the Miss Ellie in the storm, seen from her own deck, would fit better (optional order)."
+ },
+ "credits": [
+  "Book text and pictures: Shabbos at the Lighthouse, a Tashbar original; pictures made for Tashbar Baltimore with an AI image tool, owned by the school. The new case, the check and tomorrow's case are short original passages written for this lesson."
+ ],
+ "reviewGame": {
+  "decision": "proposed: skill pack",
+  "why": "Short daily cards: one colored line from a teller, sort it to his spot, his news or his heart, then tap the words that show it. Mixed with the Grade 5 prove-it and theme cards."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

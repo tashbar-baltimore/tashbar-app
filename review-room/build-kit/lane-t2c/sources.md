@@ -1,0 +1,4 @@
+- t2c-bikes-parked-by-lake.webp | https://pixabay.com/photos/bicycles-nature-exercise-sport-4502711/ | Pixabay Content License | OrnaW
+- t2c-notebook-magnifier.webp | https://pixabay.com/photos/magnifying-glass-note-detective-9329547/ | Pixabay Content License | KenamiRyoko
+- t2c-worn-old-book.webp | https://pixabay.com/photos/to-learn-read-a-book-literature-2749236/ | Pixabay Content License | garten-gg
+- t2c-bus-seat-by-window.webp | https://pixabay.com/photos/bus-vehicle-chair-2145402/ | Pixabay Content License | REDioACTIVE

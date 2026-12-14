@@ -1,0 +1,477 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 4 step of the 'How texts are built' ladder. He reads parts of five library articles about the desert and tells how each part is built: time order, cause and effect, compare, or problem and solution. He picks the plan, then proves it with the words that show it. One page has a clue word that would fool him (but), so he learns to check what the whole part does.",
+ "meta": {
+  "jobId": "T-0032",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "4",
+  "unit": "4.5 Read to Learn",
+  "pathPosition": "After READ.COMP.L05.03 Text Structures and READ.COMP.L05.15 How and Why; before READ.COMP.L05.24 What the Diagram Adds",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "READ.COMP.L05.16",
+   "title": "Pick the Organizer",
+   "sourceFile": "src/CoreDataC457.html (lines 93, 180, 249)",
+   "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-14",
+   "seenHow": "source only; no live playthrough"
+  }
+ },
+ "skill": {
+  "iCan": "I can tell how a part of an article is built (time order, cause and effect, compare, or problem and solution) and prove it with the words that show it.",
+  "buildsOn": [
+   "Grade 2: READ.COMP.L03.02 Text Tools (T-0030)",
+   "Grade 3: How the parts link (T-0031)",
+   "READ.COMP.L05.03 Text Structures"
+  ],
+  "ladderStep": "How texts are built, Grade 4 (RI.4.5): describe the overall structure of events, ideas or information in a text or part of a text: chronology, comparison, cause and effect, problem and solution. Before: Grade 3 (T-0031) links between sentences. Next: Grade 5 READ.LIT.L06.11 Stanzas and Scenes (T-0033).",
+  "notThisLesson": [
+   "drawing the organizer itself (writing lessons)",
+   "comparing two whole texts on one topic (Grade 5, Built Two Ways)",
+   "main idea of each article (main idea lessons)"
+  ]
+ },
+ "book": {
+  "title": "Desert articles",
+  "texts": [
+   "C45.DES.01",
+   "C45.DES.02",
+   "C45.DES.03",
+   "C45.DES.04",
+   "C45.DES.05"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Tashbar art library: library photos of camels, a cactus, a flood, a dripping tap and a night sky, and the painted map of Eretz Yisroel"
+ },
+ "caseCard": {
+  "title": "Desert blueprints",
+  "slots": [
+   {
+    "id": "flood",
+    "label": "Flash flood:",
+    "icon": "what"
+   },
+   {
+    "id": "negev",
+    "label": "Negev farms:",
+    "icon": "where"
+   },
+   {
+    "id": "night",
+    "label": "Desert nights:",
+    "icon": "glass"
+   }
+  ]
+ },
+ "doneLabel": "Your blueprints",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "camel-caravan-desert",
+   "alt": "A long line of camels with riders and loads walking across the desert sand.",
+   "title": "Desert Blueprints",
+   "say": "Every building has a plan, called a blueprint. Every article has a plan too. Read parts of five desert articles. For each part, find the plan it is built on, and prove it with the words that show it.",
+   "button": "Open the blueprints"
+  },
+  {
+   "type": "tip",
+   "say": "Four plans",
+   "rows": [
+    {
+     "slot": "when",
+     "say": "Time order: one thing after another. Clues: first, then, years later, today."
+    },
+    {
+     "slot": "what",
+     "say": "Cause and effect: one thing makes the next happen. Clues: because, so, when, that is why."
+    },
+    {
+     "slot": "glass",
+     "say": "Compare: alike and different. Clues: both, but, different, instead. Problem and solution: something is hard, then a fix. Clues: problem, help, thanks to."
+    },
+    {
+     "slot": "where",
+     "say": "A clue word is a hint, not the answer. Always ask: what does the WHOLE part do?"
+    }
+   ],
+   "button": "Let's read"
+  },
+  {
+   "type": "watch",
+   "pic": "brown-rushing-river",
+   "alt": "Fast brown water rushing and splashing in a river.",
+   "text": "Desert ground does not soak up water well. Months of hot sun bake the dirt until it is hard, like a clay pot. When rain falls on it, the water cannot sink in. It runs off the top instead, the way water runs off a driveway. In most deserts, there are also few plants with roots to slow the water down.",
+   "say": "Watch me find the plan of this part of When the Desert Floods.",
+   "demo": [
+    {
+     "say": "First sentence: desert ground does not soak up water well. That sounds like a reason. Let me see what it leads to.",
+     "mark": "Desert ground does not soak up water well."
+    },
+    {
+     "say": "Hot sun bakes the dirt hard. So when rain falls, the water cannot sink in. One thing leads to the next.",
+     "mark": "When rain falls on it, the water cannot sink in."
+    },
+    {
+     "say": "And that leads to the next thing: the water runs off the top. It is a chain: cause, effect, effect.",
+     "mark": "It runs off the top instead,"
+    },
+    {
+     "say": "So this part is built as cause and effect. The proof is the chain: hard ground, water cannot sink in, water runs off.",
+     "mark": "Desert ground does not soak up water well.|the water cannot sink in.|It runs off the top instead,"
+    }
+   ],
+   "fill": {
+    "slot": "flood",
+    "with": "cause → effect"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "brown-rushing-river",
+   "alt": "Fast brown water rushing and splashing in a river.",
+   "text": "All that water rushes into low, dry riverbeds. In America, these riverbeds are called washes. In Israel and other lands of the Middle East, they are called wadis. Most of the year, a wash or a wadi is just a dry path of sand and rocks. People hike along it, and animals walk through it. But when a storm comes, water from miles around pours into the same low path. It turns into a fast, muddy river that can sweep away rocks, branches, and even cars.",
+   "ask": {
+    "q": "How is this part built?",
+    "choices": [
+     "Compare: how a wash is different from a wadi",
+     "Cause and effect: storm water pours in and turns the path into a river",
+     "Time order: what a hiker does first, next and last"
+    ],
+    "answer": "Cause and effect: storm water pours in and turns the path into a river",
+    "proof": [
+     "But when a storm comes, water from miles around pours into the same low path.",
+     "It turns into a fast, muddy river"
+    ],
+    "pickHint": "Washes and wadis are two names for one thing, not two things to compare. What does the storm water DO to the path?",
+    "hint": "Find what happens when a storm comes. Tap that sentence.",
+    "kind": "structure: cause and effect (trap: two names = compare?)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "big-rock-in-desert-sand",
+   "alt": "A huge rock standing alone in a sandy desert.",
+   "text": "There are smart rules for staying safe. Before a desert trip, always check the weather report. Never camp or rest in a dry riverbed, even if it looks calm. If the water starts to rise, climb to high ground right away. Never walk or drive into moving water. Even water that looks shallow can knock a grown man off his feet or carry a car away. Weather experts in America have a short saying to help people remember: \"Turn around, don't drown.\"",
+   "ask": {
+    "q": "How is this part built?",
+    "choices": [
+     "Problem and solution: a danger, and the rules that keep people safe",
+     "Time order: the story of one hiker's trip",
+     "Compare: American rules and Israeli rules"
+    ],
+    "answer": "Problem and solution: a danger, and the rules that keep people safe",
+    "proof": [
+     "There are smart rules for staying safe."
+    ],
+    "pickHint": "The danger is the flash flood. What does this part give for it?",
+    "hint": "Find the sentence that tells what this whole part gives you. It is the first one.",
+    "kind": "structure: problem and solution"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-map-eretz-yisroel",
+   "alt": "A painted map of Eretz Yisroel from above, with the sea on the left and desert hills in the south.",
+   "text": "Look at a map of Israel. The whole bottom part, shaped a bit like a triangle, is the Negev desert. It covers more than half of the country's land. The Negev gets very little rain, and its summers are long and hot. Long ago, many people thought almost nothing could grow there. Today, the Negev is full of farms, thanks to clever ideas that help farmers use every drop of water.",
+   "ask": {
+    "q": "Farming in the Negev starts like this. What plan is the article built on?",
+    "choices": [
+     "Compare: the Negev and the rest of the world",
+     "Time order: a farmer's day from morning to night",
+     "Problem and solution: a dry land, and the ideas that made it grow food"
+    ],
+    "answer": "Problem and solution: a dry land, and the ideas that made it grow food",
+    "proof": [
+     "Long ago, many people thought almost nothing could grow there.",
+     "thanks to clever ideas that help farmers use every drop of water."
+    ],
+    "proofAll": true,
+    "partNote": "Yes, one part of the plan. Now find the other part.",
+    "pickHint": "What was hard about the Negev? And what changed it?",
+    "hint": "Tap the problem (what people thought long ago) and the solution (what changed it).",
+    "slot": "negev",
+    "fill": "problem → fix",
+    "kind": "structure: problem and solution (two parts)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "dripping-tap",
+   "alt": "A tap with drops of water falling from it.",
+   "text": "The most important idea is drip irrigation. With regular watering, a sprinkler sprays water all over a field. Much of it lands on bare ground or dries up in the hot air. Drip irrigation is different. Thin hoses with tiny holes run along the rows of plants. Water comes out drop by drop, right at the roots. Almost nothing is wasted, and each plant gets just what it needs.",
+   "ask": {
+    "q": "How is this paragraph built?",
+    "choices": [
+     "Time order: the steps to build a sprinkler",
+     "Compare: two ways to water a field",
+     "Cause and effect: why the Negev is so hot"
+    ],
+    "answer": "Compare: two ways to water a field",
+    "proof": [
+     "Drip irrigation is different."
+    ],
+    "pickHint": "Two ways of watering are side by side here. Which clue word shows it?",
+    "hint": "Find the short sentence with the word different. Tap it.",
+    "kind": "structure: compare (clue: different)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "dripping-tap",
+   "alt": "A tap with drops of water falling from it.",
+   "text": "Many years ago, an Israeli water engineer named Simcha Blass noticed something strange. In a row of trees, one tree grew much bigger than all the others. Next to it was a pipe with a tiny leak. Years later, Blass and his son worked out a way to water whole fields like that leaky pipe. In the 1960s, a farming village in the Negev started a company to make the new drip hoses. Today, farmers all over the world use them.",
+   "ask": {
+    "q": "How is this paragraph built?",
+    "choices": [
+     "Compare: one big tree and the small trees",
+     "Problem and solution: how to fix a leaky pipe",
+     "Time order: from one leaky pipe to farms all over the world"
+    ],
+    "answer": "Time order: from one leaky pipe to farms all over the world",
+    "proof": [
+     "Many years ago,",
+     "Years later,",
+     "Today,"
+    ],
+    "proofAll": true,
+    "partNote": "That is one time clue. Find the others.",
+    "pickHint": "Look at how the sentences start. Do they tell when?",
+    "hint": "Tap the words that tell WHEN: Many years ago, Years later, Today.",
+    "kind": "structure: time order (three clues)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "big-dipper-and-north-star",
+   "alt": "A clear night sky full of bright stars above rocky mountains.",
+   "text": "Think about a cloudy night at home in Baltimore. The clouds hang over the city like a cozy quilt. Heat from the ground rises up, and much of it is held in under the clouds. Over the desert, the sky is usually clear, with no clouds at all. The heat escapes up through the clear sky and out into space.",
+   "ask": {
+    "q": "How is this paragraph built?",
+    "choices": [
+     "Compare: a cloudy night at home and a clear night in the desert",
+     "Time order: what happens first and last on one night",
+     "Problem and solution: how to stay warm in Baltimore"
+    ],
+    "answer": "Compare: a cloudy night at home and a clear night in the desert",
+    "proof": [
+     "Over the desert, the sky is usually clear, with no clouds at all."
+    ],
+    "pickHint": "First a night in Baltimore, then a night somewhere else. Where?",
+    "hint": "Find the sentence that starts Over the desert. Tap it.",
+    "slot": "night",
+    "fill": "compare",
+    "kind": "structure: compare (no clue word)"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "dromedary-camel-standing",
+   "alt": "A camel with one hump standing on the sand in the desert.",
+   "text": "The camel's hump is not a water tank. Many people think it is, but that is a mistake. The hump is really a big lump of fat. When food is hard to find, the camel's body uses the fat for energy. As the fat gets used up, the hump grows smaller. It can even flop over to one side! When the camel eats well again, the hump fills back up. Keeping its fat in one spot also helps the rest of the camel's body stay cooler.",
+   "ask": {
+    "q": "This paragraph has the word but. Is it built as a compare?",
+    "choices": [
+     "Yes. It compares two camels.",
+     "No. It tells what happens to the hump as its fat gets used up.",
+     "Yes. It compares a hump and a water tank."
+    ],
+    "answer": "No. It tells what happens to the hump as its fat gets used up.",
+    "proof": [
+     "As the fat gets used up, the hump grows smaller."
+    ],
+    "pickHint": "But is only in one sentence. What do most of the sentences tell about?",
+    "hint": "Find what happens to the hump when the fat is used up. Tap that sentence.",
+    "kind": "clue-word trap: but, yet the part is cause and effect"
+   }
+  },
+  {
+   "type": "solved",
+   "say": "Every blueprint found!",
+   "stamp": "Built!",
+   "button": "A new article ▶"
+  },
+  {
+   "type": "case",
+   "title": "New article: Built for the Desert",
+   "pic": "camel-head-closeup",
+   "alt": "The head of a camel, close up, with long eyelashes.",
+   "unseen": true,
+   "text": "Walk across soft sand, and your feet sink with every step. Each step takes extra work. A camel's foot has two toes and a wide, thick pad underneath. When the camel steps down, the pad spreads out flat, like a snowshoe. The pad is tough and leathery, so hot sand does not burn it. A camel can walk on sand all day and hardly sink at all.",
+   "asks": [
+    {
+     "q": "How is this paragraph built?",
+     "choices": [
+      "Problem and solution: sinking in sand, and the camel's foot that fixes it",
+      "Time order: a camel's walk from morning to night",
+      "Compare: two kinds of camels"
+     ],
+     "answer": "Problem and solution: sinking in sand, and the camel's foot that fixes it",
+     "proof": [
+      "your feet sink with every step."
+     ],
+     "pickHint": "What is hard about walking on sand? Then look for what the camel has.",
+     "hint": "Tap the problem, near the start.",
+     "slot": "plan",
+     "label": "Plan:",
+     "icon": "where",
+     "kind": "structure: problem and solution"
+    },
+    {
+     "q": "What is the solution, in the camel's body?",
+     "choices": [
+      "Long legs that step over the sand",
+      "Thick fur on the bottom of its feet",
+      "A wide pad that spreads out flat"
+     ],
+     "answer": "A wide pad that spreads out flat",
+     "proof": [
+      "When the camel steps down, the pad spreads out flat, like a snowshoe."
+     ],
+     "pickHint": "Which part of the foot does the work?",
+     "hint": "Find the sentence with the snowshoe. Tap it.",
+     "slot": "fix",
+     "label": "Fix:",
+     "icon": "what",
+     "kind": "solution detail"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last article. You do it alone!",
+   "pic": "cactus-sharp-spines-closeup",
+   "alt": "A round cactus covered with long, sharp spines, up close.",
+   "picAfter": true,
+   "unseen": true,
+   "text": "A cactus has spines instead of leaves. Big, flat leaves lose a lot of water into the air. Thin, sharp spines lose very little. The spines also keep hungry and thirsty animals from biting into the juicy stem. When many spines grow close together, they even make a bit of shade for the cactus. Since the cactus has no regular leaves, its green stem does the job of making food from sunlight.",
+   "asks": [
+    {
+     "q": "How is this paragraph built?",
+     "choices": [
+      "Time order: how a cactus grows, year by year",
+      "Compare: spines and leaves",
+      "Problem and solution: how to grow a cactus at home"
+     ],
+     "answer": "Compare: spines and leaves",
+     "proof": [
+      "Big, flat leaves lose a lot of water into the air.",
+      "Thin, sharp spines lose very little."
+     ],
+     "slot": "plan",
+     "label": "Plan:",
+     "icon": "glass",
+     "kind": "structure: compare"
+    },
+    {
+     "q": "Which clue word in the first sentence shows the plan? Tap it.",
+     "answer": "instead",
+     "slot": "clue",
+     "label": "Clue:",
+     "icon": "what",
+     "kind": "clue word"
+    },
+    {
+     "q": "Besides saving water, how do the spines help?",
+     "choices": [
+      "They catch the rain for it.",
+      "They help it grow taller.",
+      "They keep animals from biting it."
+     ],
+     "answer": "They keep animals from biting it.",
+     "proof": [
+      "The spines also keep hungry and thirsty animals from biting into the juicy stem."
+     ],
+     "slot": "also",
+     "label": "Also:",
+     "icon": "where",
+     "kind": "detail"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can see how an article is built!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's article",
+  "pic": "bowl-of-flour",
+  "alt": "A metal bowl full of flour.",
+  "picAfter": true,
+  "unseen": true,
+  "text": "Matzah for Pesach must be made fast. First, the baker pours cold water into the flour. Next, he mixes it into a stiff dough and rolls it flat. Then he pokes rows of little holes in it, so it will not puff up. Finally, it goes into a very hot oven. From the first drop of water until the oven, the whole job must take less than eighteen minutes.",
+  "asks": [
+   {
+    "q": "How is this article built?",
+    "choices": [
+     "Time order: the steps from flour to oven",
+     "Compare: matzah and challah",
+     "Problem and solution: how to fix a burned matzah"
+    ],
+    "answer": "Time order: the steps from flour to oven",
+    "proof": [
+     "First,",
+     "Next,",
+     "Finally,"
+    ],
+    "slot": "plan",
+    "label": "Plan:",
+    "icon": "when"
+   },
+   {
+    "q": "Why does the baker poke holes in the dough?",
+    "choices": [
+     "So it bakes more slowly",
+     "So it stays flat in the oven",
+     "So it is easier to carry"
+    ],
+    "answer": "So it stays flat in the oven",
+    "proof": [
+     "so it will not puff up."
+    ],
+    "slot": "why",
+    "label": "Why:",
+    "icon": "what"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "All pictures are from the school art library. The desert articles have no pictures of their own in the library, so library photos are used (camels, a cactus, a flood, a dripping tap, a night sky) and the painted map of Eretz Yisroel for the Negev.",
+  "orders": [
+   {
+    "for": "Negev drip irrigation page",
+    "order": "Rows of pepper plants in a Negev field with thin black drip hoses along the rows, desert hills behind, no people or one farmer in a hat, no text."
+   }
+  ]
+ },
+ "credits": [
+  "Desert articles: Tashbar original texts (texts/C45/C45.DES.01 to C45.DES.05), whole paragraphs in their own words.",
+  "Tomorrow's text written for this lesson.",
+  "Pictures: Tashbar art library (library photos with their own licenses, and pictures made for Tashbar Baltimore with an AI image tool, owned by the school)."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Telling how a text is built helps in every science and social studies article. A short daily round (one paragraph, pick the plan, tap the proof) keeps it sharp, mixed with the Grade 3 and Grade 5 steps."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

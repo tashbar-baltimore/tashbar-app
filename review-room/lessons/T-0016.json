@@ -1,0 +1,499 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 3 'Characters, setting and plot', step 1 (RL.2.3). He reads the whole library chapter book The Badge on the Ledge (3 chapters, 12 pages, its own pictures) and fills a character file: the big event, and how Shmuli, Dov and Shaul each respond. Most questions are pick-and-prove. A new short story with help, then a last story alone. No recorded sounds are needed.",
+ "meta": {
+  "jobId": "T-0016",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "2",
+  "unit": "Grade 2 · Reading Literature",
+  "pathPosition": "Grade 2 reading, after READ.LIT.L03.07 Book: The Badge on the Ledge (he reads the book there first).",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "READ.LIT.L03.07",
+   "title": "Book: The Badge on the Ledge",
+   "sourceFile": "src/U_G2_READ_BOOKS.html",
+   "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-14",
+   "seenHow": "source only; no live playthrough"
+  }
+ },
+ "skill": {
+  "iCan": "I can tell how each character responds to a big event in a story, and show the words that prove it.",
+  "buildsOn": [
+   "READ.LIT.L03.07 Book: The Badge on the Ledge (he read this book there, for tch and dge)",
+   "T-0001 READ.COMP.L03.05 Who, What, Where, When"
+  ],
+  "ladderStep": "Ladder 'Characters, setting and plot' (Common Core RL.x.3), Grades 2 to 8. Grade 2 (this lesson, RL.2.3): how characters respond to major events and challenges. Next, Grade 3: T-0017 Why They Act (traits, motives and feelings, and how his actions move the events). Then G4 T-0018 Trait Detective, G5 T-0019 Changed by Each Other, G6 T-0020 (new), G7 T-0021 (new), G8 T-0022 (new).",
+  "notThisLesson": [
+   "why a character acts the way he does, and what kind of person he is (T-0017, Grade 3)",
+   "tch and dge phonics (READ.LIT.L03.07 itself)"
+  ]
+ },
+ "book": {
+  "title": "The Badge on the Ledge",
+  "texts": [
+   "F.G2.09.1",
+   "F.G2.09.2",
+   "F.G2.09.3"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Tashbar art library, g2-badge-* (made for Tashbar Baltimore with an AI image tool, owned by the school)"
+ },
+ "caseCard": {
+  "title": "My character file",
+  "slots": [
+   {
+    "id": "feel",
+    "icon": "who",
+    "label": "Badge:"
+   },
+   {
+    "id": "event",
+    "icon": "what",
+    "label": "Trouble:"
+   },
+   {
+    "id": "shmuli",
+    "icon": "who",
+    "label": "Shmuli:"
+   },
+   {
+    "id": "shaul",
+    "icon": "who",
+    "label": "Shaul:"
+   },
+   {
+    "id": "end",
+    "icon": "glass",
+    "label": "End:"
+   }
+  ]
+ },
+ "doneLabel": "Your character file",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "g2-badge-cover",
+   "alt": "Shmuli, Dov and Shaul lean over an old stone bridge. Shaul holds a long stick with a tea-strainer net toward a gold star badge on a rock below.",
+   "title": "Who does what when trouble comes?",
+   "say": "In a story, a big thing happens to the characters. Each boy does something about it. One gives up. One gets an idea. Read The Badge on the Ledge and fill a character file: what happens, and how each boy responds.",
+   "button": "Open the book"
+  },
+  {
+   "type": "tip",
+   "say": "How to read a character",
+   "rows": [
+    {
+     "slot": "what",
+     "say": "Find the big thing that happens. That is the event."
+    },
+    {
+     "slot": "who",
+     "say": "Look at each boy. What does he say? What does he do? How does he feel?"
+    },
+    {
+     "slot": "glass",
+     "say": "The book tells you. Find the words that show it."
+    }
+   ],
+   "button": "Show me"
+  },
+  {
+   "type": "watch",
+   "pic": "core-math-ops0405-today",
+   "alt": "Boys at a table watch a friend build a tower of colored blocks.",
+   "text": "Moishe built a tall tower. Bump! It fell down. Moishe put his head on the table. Yaakov picked up a block. “Let’s build it again, together,” he said. Moishe smiled.",
+   "say": "Watch me read the characters in a little story.",
+   "demo": [
+    {
+     "say": "The big event: the tower falls down.",
+     "mark": "Bump! It fell down."
+    },
+    {
+     "say": "How does Moishe respond? He puts his head down. He is sad.",
+     "mark": "Moishe put his head on the table."
+    },
+    {
+     "say": "How does Yaakov respond? He picks up a block and wants to help.",
+     "mark": "Let’s build it again, together,"
+    },
+    {
+     "say": "Two boys, one event, two ways to respond. The words show me each one. Now you, with a whole book!",
+     "mark": "Moishe smiled."
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c1p1",
+   "alt": "In the classroom, Rabbi Gold pins a gold star badge on Shmuli's shirt while the class looks on.",
+   "text": "On Friday, Rabbi Gold called Shmuli to the front. “Shmuli read ten books this month,” he said. He gave Shmuli a gold star badge.",
+   "ask": {
+    "q": "Why did Rabbi Gold give Shmuli a badge?",
+    "answer": "Shmuli read ten books this month",
+    "hint": "Find what Rabbi Gold said about Shmuli."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c1p2",
+   "alt": "The class claps as Shmuli, beaming, holds his gold star badge on his chest.",
+   "text": "The class began to clap. Shmuli’s face turned red. He put the badge on his shirt. It was the best badge in the world.",
+   "ask": {
+    "q": "How does Shmuli feel about his badge?",
+    "choices": [
+     "Proud and a little shy",
+     "Sad and lonely",
+     "Bored with it"
+    ],
+    "answer": "Proud and a little shy",
+    "proof": [
+     "Shmuli’s face turned red.",
+     "It was the best badge in the world."
+    ],
+    "pickHint": "Look at his face, and what he thinks of the badge.",
+    "hint": "Tap the words about his face and about the badge. There are two.",
+    "proofAll": true,
+    "partNote": "Yes! That shows he is a little shy. Now find what shows he is proud.",
+    "slot": "feel",
+    "fill": "Proud"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c1p3",
+   "alt": "Shmuli, Dov and Shaul walk over an old stone bridge by a creek.",
+   "text": "After school, Shmuli walked home with Dov and Shaul. They went over the old bridge by the creek."
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c1p4",
+   "alt": "On the bridge Shmuli holds up his gold star badge, bright in the sun, to Dov and Shaul.",
+   "text": "“Can I see the badge?” asked Dov. Shmuli took it off. He held it up. It was bright in the sun.",
+   "ask": {
+    "q": "Why did Shmuli take the badge off his shirt?",
+    "answer": "Can I see the badge?",
+    "hint": "Find what Dov asked."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c2p1b",
+   "alt": "Shmuli slips on a stone on the old bridge and his gold star badge flies out of his hand.",
+   "text": "Just then, Shmuli slipped on a stone. The badge flew out of his hand. It went over the edge of the bridge!",
+   "ask": {
+    "q": "What is the big event in the story?",
+    "choices": [
+     "The badge falls off the bridge.",
+     "Shmuli gets a new badge.",
+     "Dov takes the badge home."
+    ],
+    "answer": "The badge falls off the bridge.",
+    "proof": [
+     "It went over the edge of the bridge!"
+    ],
+    "pickHint": "This is the trouble. Where did the badge go?",
+    "hint": "Tap the words that tell where the badge went.",
+    "slot": "event",
+    "fill": "Badge falls"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c2p2b",
+   "alt": "Three boys lean over the stone bridge wall and stare down at the gold star badge on a little rock ledge above the water.",
+   "text": "The boys ran to look. The badge was on a little ledge, just above the water. It was too far down to catch."
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c2p3b",
+   "alt": "Dov lies on the bridge wall stretching his arm down toward the badge, but it is just out of reach.",
+   "text": "Dov lay on the bridge and stretched his arm. “I can’t reach it,” he said. “It is too far!”",
+   "ask": {
+    "q": "How does Dov respond to the trouble?",
+    "choices": [
+     "He tries to grab it.",
+     "He runs to get help.",
+     "He laughs at Shmuli."
+    ],
+    "answer": "He tries to grab it.",
+    "proof": [
+     "Dov lay on the bridge and stretched his arm."
+    ],
+    "pickHint": "What does Dov do with his arm?",
+    "hint": "Tap the words that show what Dov does."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c2p4",
+   "alt": "Shmuli hugs his knees on the bridge while Shaul crouches beside him with his hand on his chin, thinking.",
+   "text": "Shmuli sat down. He felt like he could cry. “My best badge,” he said. “Gone.” But Shaul was looking at the ledge.",
+   "ask": {
+    "q": "How does Shmuli respond now?",
+    "choices": [
+     "He is sad and gives up.",
+     "He jumps down to the ledge.",
+     "He gets angry at Dov."
+    ],
+    "answer": "He is sad and gives up.",
+    "proof": [
+     "He felt like he could cry.",
+     "Gone."
+    ],
+    "pickHint": "How does he feel? What does he say about the badge?",
+    "hint": "Tap the words that show how he feels, and what he says.",
+    "proofAll": true,
+    "partNote": "Yes! He is sad. Now find the word he says that shows he gives up.",
+    "slot": "shmuli",
+    "fill": "Gives up"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c3p1",
+   "alt": "Shaul sketches a stick, a string and a tea strainer in a notebook while the other boys watch.",
+   "text": "Shaul took out a pad and made a quick sketch. A long stick. A string. A little net at the end. “Like this,” he said.",
+   "ask": {
+    "q": "Shmuli gave up. How does Shaul respond?",
+    "choices": [
+     "He makes a plan.",
+     "He gives up too.",
+     "He goes home."
+    ],
+    "answer": "He makes a plan.",
+    "proof": [
+     "Shaul took out a pad and made a quick sketch."
+    ],
+    "pickHint": "What does Shaul take out? What does he do with it?",
+    "hint": "Tap the words that show what Shaul does.",
+    "slot": "shaul",
+    "fill": "Makes a plan"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c3p2",
+   "alt": "Dov ties a tea strainer to a long stick with string at a wooden table while the other boys watch.",
+   "text": "They ran to Shaul’s kitchen. They got a stick, a string and a tea strainer. Dov tied it all up, nice and tight.",
+   "ask": {
+    "q": "Dov could not reach the badge. How does he help now?",
+    "answer": "Dov tied it all up, nice and tight.",
+    "hint": "Find the words that tell what Dov did in the kitchen."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c3p3",
+   "alt": "Shmuli reaches the strainer on its stick down to the ledge and scoops up the gold badge.",
+   "text": "Back at the bridge, Shmuli held the stick. He let the net down, down, down. Scoop! He got the badge!",
+   "ask": {
+    "q": "Shmuli gave up before. What does he do now?",
+    "choices": [
+     "He scoops up the badge himself.",
+     "He waits for Shaul to do it.",
+     "He drops the stick."
+    ],
+    "answer": "He scoops up the badge himself.",
+    "proof": [
+     "Shmuli held the stick.",
+     "He got the badge!"
+    ],
+    "pickHint": "Who held the stick? What happened?",
+    "hint": "Tap who held the stick, and what he got. There are two.",
+    "proofAll": true,
+    "partNote": "Yes! Shmuli holds the stick. Now find what happens.",
+    "slot": "end",
+    "fill": "Gets it back"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c3p4",
+   "alt": "Shmuli holds up his badge as Shaul points and laughs at a little frog sitting on Dov's head.",
+   "text": "But the badge was not alone. A little frog sat on it! Jump! The frog landed right on Dov’s head. “Look,” said Shaul. “Dov has a frog hat!” Dov just grinned.",
+   "ask": {
+    "q": "A frog lands on Dov's head! How does Dov respond?",
+    "choices": [
+     "He smiles. He thinks it is funny.",
+     "He yells and runs away.",
+     "He gets angry at Shaul."
+    ],
+    "answer": "He smiles. He thinks it is funny.",
+    "proof": [
+     "Dov just grinned."
+    ],
+    "pickHint": "Look at the last words of the book.",
+    "hint": "Tap the words that show what Dov does."
+   }
+  },
+  {
+   "type": "solved",
+   "say": "Your character file is done! One trouble, and each boy responds his own way.",
+   "stamp": "Filed!",
+   "button": "A new story ▶"
+  },
+  {
+   "type": "case",
+   "title": "New story: The Flour Bag",
+   "pic": "core-math-frac0503-today",
+   "alt": "In a kitchen, a boy scoops flour into a big bowl while his friend holds the flour bag.",
+   "text": "Eli and Ari baked challah. Rip! The flour bag tore. Flour went all over. Eli stamped his foot. “It’s ruined!” he said. Ari got the broom. “We can sweep it up,” he said.",
+   "asks": [
+    {
+     "q": "How does Eli respond when the bag tears?",
+     "choices": [
+      "He gets upset.",
+      "He gets the broom.",
+      "He laughs."
+     ],
+     "answer": "He gets upset.",
+     "proof": [
+      "Eli stamped his foot."
+     ],
+     "pickHint": "What does Eli do with his foot? What does he say?",
+     "hint": "Tap the words that show what Eli does.",
+     "slot": "eli",
+     "icon": "who",
+     "label": "Eli:"
+    },
+    {
+     "q": "How does Ari respond?",
+     "choices": [
+      "He fixes the mess.",
+      "He goes home.",
+      "He gets upset."
+     ],
+     "answer": "He fixes the mess.",
+     "proof": [
+      "Ari got the broom."
+     ],
+     "pickHint": "What does Ari get?",
+     "hint": "Tap the words that show what Ari does.",
+     "slot": "ari",
+     "icon": "who",
+     "label": "Ari:"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last story. You do it alone!",
+   "unseen": true,
+   "pic": "core-math-ops0409-today",
+   "alt": "Boys sit on a bench, each with a juice box.",
+   "picAfter": true,
+   "text": "The class went to the park. Chaim had left his drink at home. He sat on the bench and looked at the ground. Yosef gave Chaim his juice box. “We can share,” he said.",
+   "asks": [
+    {
+     "q": "How does Chaim feel when he has no drink?",
+     "choices": [
+      "Sad",
+      "Proud",
+      "Silly"
+     ],
+     "answer": "Sad",
+     "proof": [
+      "He sat on the bench and looked at the ground."
+     ],
+     "slot": "chaim",
+     "icon": "who",
+     "label": "Chaim:"
+    },
+    {
+     "q": "How does Yosef respond?",
+     "choices": [
+      "He shares",
+      "He laughs",
+      "He runs off"
+     ],
+     "answer": "He shares",
+     "proof": [
+      "Yosef gave Chaim his juice box."
+     ],
+     "slot": "yosef",
+     "icon": "who",
+     "label": "Yosef:"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can tell how each character responds to a big event, and prove it!"
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's story",
+  "unseen": true,
+  "pic": "core-math-alg0401-today",
+  "alt": "Boys watch a friend line up wooden stumps like stepping stones on the floor.",
+  "picAfter": true,
+  "text": "The boys made a path of stumps. Bonk! One stump tipped, and the path fell. Dani sat down. “I’m done,” he said. “Put the big ones on the bottom,” said Avrumi. Now it stood.",
+  "asks": [
+   {
+    "q": "How does Dani respond when the path breaks?",
+    "choices": [
+     "He quits",
+     "He laughs",
+     "He fixes it"
+    ],
+    "answer": "He quits",
+    "proof": [
+     "I’m done,"
+    ],
+    "slot": "dani",
+    "icon": "who",
+    "label": "Dani:"
+   },
+   {
+    "q": "How does Avrumi respond?",
+    "choices": [
+     "He thinks of a fix",
+     "He goes home",
+     "He quits too"
+    ],
+    "answer": "He thinks of a fix",
+    "proof": [
+     "Put the big ones on the bottom,"
+    ],
+    "slot": "avrumi",
+    "icon": "who",
+    "label": "Avrumi:"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "Every picture is from the school art library: the book's own pictures (g2-badge-*), and school-made pictures for Watch me, the new story, the last story and tomorrow's story. Nothing to order. The book's pictures sometimes show a fourth boy (Eli) and grown-ups who are not in the words.",
+  "orders": []
+ },
+ "credits": [
+  "Book text and pictures: The Badge on the Ledge, chapters 1-3 (Tashbar original; pictures made for Tashbar Baltimore with an AI image tool, owned by the school).",
+  "Watch me, new-story, last-story and tomorrow pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school).",
+  "Watch me, new, last and tomorrow stories: written for this lesson."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "How a character responds comes up in every story. A short daily round: one event, two boys, pick how each one responds and tap the proof."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}
