@@ -64,7 +64,7 @@ Known and not in this round: flat finale market houses (no flat house picture in
 You are a NEW reviewer: judge what is there now.
 
 ## Round 11 (2026-12-14)
-Round 10 FAILED (look 3, flat 3, D1 4, feel 4, excitement 3, Grade 2 4, correct 5, D7 3, fun 3). New pictures: scratchpad sky/look32 (full run, both sizes, normal/calm/slow).
+Round 10 FAILED (look 3, flat 3, D1 4, feel 4, excitement 3, Grade 2 4, correct 5, D7 3, fun 3). New pictures: scratchpad sky/look31 (full run, both sizes, normal/calm/slow; all 3D changes) and sky/look32 (Chromebook only, after the flat glow was moved behind the missing planks: use its cb-calm-* in place of look31's).
 Changed since round 10 (every item of its fix list):
 1. THE STORM: layered dark clouds with rain creep up behind him while a gap is open (0.25 units/s, never closer than 3 units); a right beam pushes it back 1.5 (3 in a rush); when it is close, lightning and low thunder; the finale blows it away. Not drawn in calm/flat.
 2. Background islands sit lower and further back, and any that lines up with the gap at bridge height on screen is hidden each frame.
