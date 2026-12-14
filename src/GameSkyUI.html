@@ -465,7 +465,7 @@
       x.fillStyle = pat('trail'); x.fillRect(x0 + 3, y + th * 0.5, x1 - x0 - 6, so + th * 0.5);
       x.fillStyle = pat('meadow'); x.beginPath(); x.moveTo(x0, y + th); x.quadraticCurveTo(x0, y - th * 0.4, x0 + th, y - th * 0.4); x.lineTo(x1 - th, y - th * 0.4); x.quadraticCurveTo(x1, y - th * 0.4, x1, y + th); x.closePath(); x.fill();
       /* each island its own painted props (the same pictures as the 3D models) */
-      var rk = rnd0(k * 7919 + 13), props = k === -1 ? ['lamp', 'lamp', 'lamp', 'lamp'] : [['pine', 'pine', 'lamp'], ['pine', 'lamp'], ['pine', 'lamp', 'pine'], ['lamp', 'pine', 'pine']][((k % 4) + 4) % 4];
+      var rk = rnd0(k * 7919 + 13), props = k === -1 ? ['pine', 'lamp', 'pine', 'lamp', 'pine'] : [['pine', 'pine', 'lamp'], ['pine', 'lamp'], ['pine', 'lamp', 'pine'], ['lamp', 'pine', 'pine']][((k % 4) + 4) % 4];
       props.forEach(function (id, j) { var im = I[id]; if (!im) return; var hh = h * (id === 'peak' ? 0.16 : id === 'pine' ? 0.13 : id === 'gate' ? 0.11 : id === 'lamp' ? 0.075 : 0.04), ww = hh * im.width / im.height, cx = x0 + (x1 - x0) * (k === -1 ? 0.2 + j * 0.2 : 0.3 + j * 0.22 + (rk() - 0.5) * 0.08); x.drawImage(im, cx - ww / 2, y - hh - th * 0.2, ww, hh); }); }
     function planks(list, alpha, unit, lit) { var at = 0, k = 0; list.forEach(function (q) { for (var j = 0; j < q[0]; j++) { var on = lit ? t - land - k * 0.035 : -1, glow = on > 0 ? Math.max(0, 1 - on * 2.2) : 0;
         x.globalAlpha = alpha; x.fillStyle = '#f4ead8'; x.fillRect(at + 1, -ph, unit - 2, ph); x.fillStyle = q[1]; x.globalAlpha = alpha * (0.95 + glow * 0.05); x.fillRect(at + 1, -ph, unit - 2, ph);
@@ -480,8 +480,8 @@
     function bridgeAt(x0, list, a, wd) { if (!list || !a) return; x.save(); x.translate(x0, y); planks(list, 1, wd / a, false); x.restore(); }
     x.save(); x.translate(-off, 0);
     if (V.fprev) { var pg = V.fprev.gw === 0 ? w * 0.012 : w * (wide ? 0.27 : 0.46); bridgeAt(L - iw - pg, V.fprev.parts, V.fprev.a, pg); }   /* the bridge he built before stays behind him */
-    isle(L - iw, L, n); if (!(V.flatFin && I.goal)) isle(R, R + iw, big || (fg && fg.big) || V.flatFin ? -1 : n + 1); if (off > 0) isle(R + iw + gw, R + iw * 2 + gw, n + 2);
-    if (V.flatFin && I.goal) { var gwm = iw * 1.15, ghm = gwm * I.goal.height / I.goal.width; x.drawImage(I.goal, R + iw / 2 - gwm / 2, y - ghm * 0.18, gwm, ghm); }   /* round 13: the market island REPLACES the far island in the flat finale, its grass on the bridge line */
+    isle(L - iw, L, n); isle(R, R + iw, big || (fg && fg.big) || V.flatFin ? -1 : n + 1); if (off > 0) isle(R + iw + gw, R + iw * 2 + gw, n + 2);
+    if (false) { var gwm = iw * 1.15, ghm = gwm * I.goal.height / I.goal.width; x.drawImage(I.goal, R + iw / 2 - gwm / 2, y - ghm * 0.18, gwm, ghm); }   /* round 13: the market island REPLACES the far island in the flat finale, its grass on the bridge line */
     if (!V.flatFin && V.mode !== 'place') { var sq = fg ? 1 : Math.min(1, (now - (V.flatQ0 || now)) / 12000), sa = 0.55 + 0.35 * sq;   /* round 12: the storm in the flat version too, darker the longer he thinks */
       x.save(); for (var sci = 0; sci < 5; sci++) { var scx = w * (-0.02 + sci * 0.035), scy = h * (0.22 + (sci % 2) * 0.09), scr = h * (0.13 + (sci % 3) * 0.03), sg0 = x.createRadialGradient(scx, scy, 0, scx, scy, scr); sg0.addColorStop(0, 'rgba(52,60,76,' + sa.toFixed(2) + ')'); sg0.addColorStop(0.7, 'rgba(70,78,96,' + (sa * 0.7).toFixed(2) + ')'); sg0.addColorStop(1, 'rgba(70,78,96,0)'); x.fillStyle = sg0; x.fillRect(scx - scr, scy - scr, scr * 2, scr * 2); }
       x.strokeStyle = 'rgba(190,205,228,' + (0.35 * sa).toFixed(2) + ')'; x.lineWidth = Math.max(1, h * 0.0025); var rs = rnd0(3); for (var rq = 0; rq < 22; rq++) { var rx0 = rs() * w * 0.16, ry0 = h * (0.3 + rs() * 0.45); x.beginPath(); x.moveTo(rx0, ry0); x.lineTo(rx0 - h * 0.012, ry0 + h * 0.05); x.stroke(); } x.restore(); }
