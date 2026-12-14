@@ -767,7 +767,11 @@
         if (!S) return;
         if (!v || !v.ok) { close(); return; }
         S.view = v; var rl = v.placed && opts.skill ? rungLevel(v, opts.skill) : '';
-        if (rl) startRound('play', rl); else if (v.placed) map(); else intro();   /* the story opens his first visit; after that he lands on his trail; from a lesson he plays that rung's level at once */
+        if (rl) return startRound('play', rl);
+        /* from a lesson (row C-FLOW): no story, no trail, no placement: passing the lesson opens the rung's level on the server, then he plays it */
+        if (S.from === 'lesson' && opts.skill && hasRung(v, opts.skill)) return call('gcFromLesson', tok(), s0.id, id, opts.skill).then(function (v2) {
+          if (!S) return; if (v2 && v2.ok) S.view = v2; var rl2 = S.view.placed ? rungLevel(S.view, opts.skill) : ''; if (rl2) startRound('play', rl2); else if (S.view.placed) map(); else intro(); });
+        if (v.placed) map(); else intro();   /* the story opens his first visit; after that he lands on his trail; from a lesson he plays that rung's level at once */
       }).catch(function () { if (!S) return; paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>The game could not open</h2><p>Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.close, 'data-tlg="close"') + '</div></div>'); });
       return true;
     },
@@ -798,6 +802,7 @@
   function gameFor(id) { var k = Object.keys(GAMES).filter(function (k) { return covers(GAMES[k], id); })[0]; return k || ''; }
   /* THE RUNG'S OWN LEVEL (master prompt 1.5, section 1c): from a lesson, the game opens at a level for that lesson's skill that he may play now:
      the one he is working on, else one he has built, mastered or was placed past (practice); a level he has not reached opens his trail instead. */
+  function hasRung(v, skill) { return (v.levels || []).some(function (l) { return l.skill === skill; }); }
   function rungLevel(v, skill) {
     var ls = (v.levels || []).filter(function (l) { return l.skill === skill; }), pick = '';
     ['working', 'built', 'mastered', 'placed'].some(function (s) { return ls.some(function (l) { if (l.state === s && l.id) { pick = l.id; return true; } return false; }); });
@@ -805,7 +810,7 @@
   }
   function lessonDoor() {
     try {
-      if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || document.getElementById('tlg')) return;
+      if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || A.res.half || document.getElementById('tlg')) return;   /* C-FLOW: the game already played as this lesson's second half */
       var id = String(A.res.id || (A.play && A.play.id) || ''), k = gameFor(id); if (!k) return;
       var b = document.body.classList; if (b.contains('tl-quiet') || b.contains('tlk-dark') || young()) return;
       var foot = document.querySelector('#app .ob-foot'); if (!foot || foot.querySelector('[data-tlgdoor]') || !W.TLK) return;
@@ -816,6 +821,10 @@
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson', skill: b.getAttribute('data-skill') || '' }); });
   W.TLGAME.sounds = function () { return { want: GS.want, music: GS.musId, jingle: GS.jingle || '', played: GS.played.slice(), loading: Object.keys(GS.wait).concat(Object.keys(GS.buf)) }; };   /* for the checks (tests/lib/games.js) */
   W.TLGAME.gameFor = gameFor;   /* which game practises this lesson ('' for none) */
+  /* THE SECOND HALF (row C-FLOW, master prompt 3.0 Part 1, item 3): the game whose level is this lesson's YOU DO, for this boy on this device,
+     or '' (the lesson then plays its own YOU DO Try its): never for K-1 (his own games path), in a quiet or solemn lesson, while a game is open,
+     or on a page with no button kit. */
+  W.TLGAME.half = function (id) { try { var k = gameFor(String(id || '')); if (!k || young() || S || !W.TLK) return ''; var b = document.body.classList; if (b.contains('tl-quiet') || b.contains('tlk-dark')) return ''; return k; } catch (e) { return ''; } };
   /* THE GAME IS THE PRACTICE (master prompt 1.4): a skill a game masters or practises (its register({skills}), the same lesson ids as the
      server's GC_GAMES masters keys plus its practices list) is kept strong inside the game (the core's item picker brings mastered levels back), so the Daily Mix and the Quick
      review no longer serve it as plain questions (Review.html, MasteryReview.html; ClassesBucket.js ycReviewDue_ on the server). */

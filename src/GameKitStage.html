@@ -146,7 +146,9 @@
       var cache = {}, mats = [], frameFns = [], alive = true, raf = 0, last = 0, t0 = 0;
       var S = { THREE: T, scene: scene, camera: camera, renderer: renderer, canvas: canvas, flat: false, mood: mood, reduce: reduce, time: 0, slow: 0 };
       function texOf(id) { if (!PAINT[id]) throw new Error('TLStage: no texture "' + id + '" (TLStage.TEX)'); if (!cache[id]) { var t = new T.CanvasTexture(PAINT[id]()); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); cache[id] = t;
-        t.users = []; realImg(id, function (img) { if (!alive) return; t.source.data = img; t.needsUpdate = true; t.users.forEach(function (u) { u.needsUpdate = true; }); }); }   /* every material's copy shares this picture, so all of them switch at once */ return cache[id]; }
+        t.users = []; realImg(id, function (img) { if (!alive) return; var cv0 = t.source.data, c2 = cv0 && cv0.getContext && cv0.getContext('2d');
+          if (c2 && (cv0.width !== img.width || cv0.height !== img.height)) { c2.clearRect(0, 0, cv0.width, cv0.height); c2.drawImage(img, 0, 0, cv0.width, cv0.height); } else t.source.data = img;
+          t.needsUpdate = true; t.users.forEach(function (u) { u.needsUpdate = true; }); }); }   /* every material's copy shares this picture, so all of them switch at once. The painting is drawn into the drawn texture's own canvas at its size: three.js (r160) sizes a texture once, at its first upload, so a 1024 px painting put in its place after the first frame did not fit and never showed (and copies a game made itself change too) */ return cache[id]; }
       /* a material always wears a texture; rx, ry: how many times it repeats */
       S.mat = function (id, rx, ry, o) { o = o || {}; var base = texOf(id), t = base.clone(); t.needsUpdate = true; base.users.push(t); t.repeat.set(rx || 1, ry || rx || 1);
         var m = new T.MeshStandardMaterial({ map: t, roughness: o.rough == null ? 0.92 : o.rough, metalness: o.metal || 0, side: o.side || T.FrontSide }); if (o.tint) m.color.set(o.tint); mats.push(m); return m; };
