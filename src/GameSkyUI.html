@@ -11,6 +11,10 @@
 (function () {
   if (!window.TLGAME || window.TLGAME.has('sky')) return;
   var OPW = { '+': 'plus', '+?': 'plus', '-': 'minus', '×': 'times', '÷': 'divided by' }, OPS = { '+': '+', '+?': '+', '-': '−', '×': '×', '÷': '÷' };
+  /* a mixed level (FX, Fact flash) gives each item its own sign as d[2]; every other level's items use the level's op */
+  function opd(d, op) { return d && (d[2] === '+' || d[2] === '-') ? d[2] : op; }
+  function O(it) { return opd(it.d, it.op); }
+  function tip(lvId, op) { return TIPS[lvId] || (op === '-' ? TIPS.S2 : TIPS.A6); }
   function calc(op, a, b) { return op === '+' ? a + b : op === '+?' ? b - a : op === '-' ? a - b : op === '×' ? a * b : a / b; }
   function fact(op, a, b) { return op === '+?' ? a + ' + ' + (b - a) + ' = ' + b : a + ' ' + OPS[op] + ' ' + b + ' = ' + calc(op, a, b); }
 
@@ -19,6 +23,8 @@
     A1: function (a, b) { var big = Math.max(a, b), sm = Math.min(a, b); return ['Start at the bigger number: ' + big + '.', sm ? 'Count up ' + sm + (sm === 1 ? ' more.' : ' more, one at a time.') : 'Adding 0 keeps the number the same.', 'The number you land on is the answer.']; },
     A2: function (a) { return ['A double is a number plus the same number.', a + ' + ' + a + ' is two ' + a + 's together.', 'Two ' + a + 's make ' + (a + a) + '.']; },
     A3: function (a) { return ['Two numbers that make 10 are partners.', 'Hold up 10 fingers. Put down ' + a + '. How many are still up?', a + ' and ' + (10 - a) + ' are partners: ' + a + ' + ' + (10 - a) + ' = 10.']; },
+    A7: function (a, c) { var m = c - a; if (c > 10) return ['Jump up to 10 first: ' + a + ' + ' + (10 - a) + ' = 10.', 'Then jump on to ' + c + ': 10 + ' + (c - 10) + ' = ' + c + '.', 'Add the two jumps: ' + (10 - a) + ' + ' + (c - 10) + ' = ' + m + '.'];
+      return ['Count up from ' + a + ' to ' + c + '.', 'Think of it as taking away: ' + c + ' − ' + a + ' = ' + m + '.', 'The missing piece is ' + m + '.']; },
     A4: function (a, b) { var s = Math.min(a, b); return ['Find the double of the smaller number: ' + s + ' + ' + s + ' = ' + (s + s) + '.', 'The other number is 1 more, so add 1.', s + s + ' + 1 = ' + (s + s + 1) + '.']; },
     A5: function (a, b) { var n = b === 9 || b === 8 ? b : a, o = n === b ? a : b; return ['Adding ' + n + ' is close to adding 10.', 'Add 10: ' + o + ' + 10 = ' + (o + 10) + '.', 'Then take away ' + (10 - n) + ': ' + (o + 10) + ' − ' + (10 - n) + ' = ' + (o + n) + '.']; },
     A6: function (a, b) { var big = Math.max(a, b), sm = Math.min(a, b); if (big === 10 && sm) return ['10 plus a number: the number goes after the 1.', '10 + ' + sm + ' = ' + (10 + sm) + '.']; if (a + b <= 10) return ['Start at the bigger number: ' + big + '.', sm ? 'Count up ' + sm + ' more.' : 'Adding 0 keeps the number the same.', big + ' + ' + sm + ' = ' + (a + b) + '.'];
@@ -52,7 +58,7 @@
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + Math.min(w, 300) + '" role="img" aria-label="dots">' + out + '</svg>';
   }
   function why(it) {
-    var a = it.d[0], b = it.d[1], op = it.op;
+    var a = it.d[0], b = it.d[1], op = O(it);
     if (op === '+?') return dots(Math.ceil(b / 10), Math.min(10, b), function (n) { return n < b ? (n < a ? '#3d7fd0' : '#e8a92e') : ''; }) + '<div>' + a + ' blue and ' + (b - a) + ' gold make ' + b + '.</div>';
     if (op === '+') { var t = a + b; if (!t) return '<div>Zero plus zero is zero.</div>'; return dots(Math.ceil(t / 10), Math.min(10, t), function (n) { return n < t ? (n < a ? '#3d7fd0' : '#e8a92e') : ''; }) + '<div>' + a + ' blue and ' + b + ' gold make ' + t + '.</div>'; }
     if (op === '-') { if (!a) return '<div>Nothing take away nothing is nothing.</div>'; return dots(Math.ceil(a / 10), Math.min(10, a), function (n) { return n < a ? '#3d7fd0' : ''; }, function (n) { return n >= a - b && n < a; }) + '<div>' + a + ' take away ' + b + ' leaves ' + (a - b) + '.</div>'; }
@@ -64,8 +70,8 @@
   function example(it) {
     var lv = window.TLGAME.state().view.levels.filter(function (l) { return l.id === it.lv; })[0]; if (!lv) return '';
     var others = lv.items.filter(function (d) { return !(d[0] === it.d[0] && d[1] === it.d[1]) && !(d[0] === it.d[1] && d[1] === it.d[0]); });
-    var d = others[Math.floor(Math.random() * others.length)] || it.d, steps = (TIPS[it.lv] || TIPS.A6)(d[0], d[1]), q = lv.op === '+?' ? d[0] + ' + ? = ' + d[1] : d[0] + ' ' + OPS[lv.op] + ' ' + d[1];
-    return q + ': ' + steps.join(' ') + (/^So /.test(steps[steps.length - 1]) ? '' : ' So ' + fact(lv.op, d[0], d[1]) + '.');
+    var d = others[Math.floor(Math.random() * others.length)] || it.d, steps = tip(it.lv, opd(d, lv.op))(d[0], d[1]), q = lv.op === '+?' ? d[0] + ' + ? = ' + d[1] : d[0] + ' ' + OPS[opd(d, lv.op)] + ' ' + d[1];
+    return q + ': ' + steps.join(' ') + (/^So /.test(steps[steps.length - 1]) ? '' : ' So ' + fact(opd(d, lv.op), d[0], d[1]) + '.');
   }
 
   /* ---------- the 3D world ---------- */
@@ -463,15 +469,15 @@
   window.TLGAME.register({
     id: 'sky',
     name: 'The Sky Bridges',
-    subj: 'Math', icon: '🌉', covers: /^MATH\.OPS\.L0[3-6]\./,
-    skills: ['MATH.OPS.L03.03', 'MATH.OPS.L04.01', 'MATH.OPS.L04.04', 'MATH.OPS.L04.05', 'MATH.OPS.L04.06'],   /* the same as GameSky.js masters */
+    subj: 'Math', icon: '🌉', covers: /^MATH\.OPS\.(L02\.0[1-6]|L0[3-6]\.)/,
+    skills: ['MATH.OPS.L02.01', 'MATH.OPS.L02.02', 'MATH.OPS.L02.03', 'MATH.OPS.L02.04', 'MATH.OPS.L02.05', 'MATH.OPS.L02.06', 'MATH.OPS.L03.03', 'MATH.OPS.L04.01', 'MATH.OPS.L04.04', 'MATH.OPS.L04.05', 'MATH.OPS.L04.06'],   /* the same as GameSky.js masters keys plus practices */
     blurb: 'Math facts: your answer is the length of the beam you swing across the gap',
     story: { lines: ['A storm broke every bridge between the sky islands of the Meadow Valley.', 'Reb Ezra the bridge builder needs a sharp helper: you!', 'Your answer is the length of the beam. Make it fit the gap!'], say: 'A storm broke every bridge between the sky islands of the Meadow Valley. Reb Ezra the bridge builder needs a sharp helper: you! Your answer is the length of the beam. Make it fit the gap!' },
     words: { unit: 'beam', units: 'beams', Units: 'Beams', trail: 'map', higher: 'The bridges reach further!', rule: 'Your answer is the beam. Make it fit the gap.', picked: 'Your beam:' },
-    answer: function (lv, d) { return calc(lv.op, d[0], d[1]); },
-    show: function (it) { if (it.op === '+?') return { pre: it.d[0] + ' + ', post: ' = ' + it.d[1], text: it.d[0] + ' + ? = ' + it.d[1], say: it.d[0] + ' plus what makes ' + it.d[1] + '?' }; return { text: it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1], say: it.d[0] + ' ' + OPW[it.op] + ' ' + it.d[1] }; },
-    howTo: function (it) { var steps = (TIPS[it.lv] || TIPS.A6)(it.d[0], it.d[1]); var ans = String(calc(it.op, it.d[0], it.d[1])), keep = ans === String(it.d[0]) || ans === String(it.d[1]), hide = function (x) { return keep ? x : x.replace(new RegExp('(^|[^0-9])' + ans + '(?![0-9])', 'g'), '$1?'); };
-      return { steps: steps.slice(0, -1).map(hide).concat(['Now you try: ' + (it.op === '+?' ? it.d[0] + ' + ? = ' + it.d[1] : it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1]) + '.']), example: example(it) }; },
+    answer: function (lv, d) { return calc(opd(d, lv.op), d[0], d[1]); },
+    show: function (it) { if (it.op === '+?') return { pre: it.d[0] + ' + ', post: ' = ' + it.d[1], text: it.d[0] + ' + ? = ' + it.d[1], say: it.d[0] + ' plus what makes ' + it.d[1] + '?' }; return { text: it.d[0] + ' ' + OPS[O(it)] + ' ' + it.d[1], say: it.d[0] + ' ' + OPW[O(it)] + ' ' + it.d[1] }; },
+    howTo: function (it) { var steps = tip(it.lv, O(it))(it.d[0], it.d[1]); var ans = String(calc(O(it), it.d[0], it.d[1])), keep = ans === String(it.d[0]) || ans === String(it.d[1]), hide = function (x) { return keep ? x : x.replace(new RegExp('(^|[^0-9])' + ans + '(?![0-9])', 'g'), '$1?'); };
+      return { steps: steps.slice(0, -1).map(hide).concat(['Now you try: ' + (it.op === '+?' ? it.d[0] + ' + ? = ' + it.d[1] : it.d[0] + ' ' + OPS[O(it)] + ' ' + it.d[1]) + '.']), example: example(it) }; },
     why: why,
     mapTop: mapTop,
     hud: hud,

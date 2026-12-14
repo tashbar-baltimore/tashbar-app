@@ -19,14 +19,14 @@ function tipsTrue() {
   const fs = require('fs'), path = require('path'), out = [];
   const src = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'GameSkyUI.html'), 'utf8');
   const block = src.slice(src.indexOf('  var OPW ='), src.indexOf('  function example('));
-  const ctx = {}; vm.createContext(ctx); vm.runInContext(block + '\nthis.TIPS = TIPS; this.why = why; this.calc = calc;', ctx);
+  const ctx = {}; vm.createContext(ctx); vm.runInContext(block + '\nthis.TIPS = TIPS; this.why = why; this.calc = calc; this.tip = tip; this.opd = opd;', ctx);
   const store = { books: {}, props: {} }, rt = createRuntime({ store });
   const L = JSON.parse(vm.runInContext('JSON.stringify(GC_GAMES.sky.levels.map(function (l) { return { id: l.id, op: l.op, items: l.items() }; }))', rt.ctx));
   const re = /(\d+)\s*([+−×÷])\s*(\d+)\s*=\s*(\d+)/g, ops = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b };
   const noEnd = { A1: 1, S1: 1, M1: 1, D1: 1, D2: 1, A3: 1 };
   L.forEach(lv => lv.items.forEach(d => {
-    const want = vm.runInContext('calc(' + JSON.stringify(lv.op) + ',' + d[0] + ',' + d[1] + ')', ctx);
-    const tip = (ctx.TIPS[lv.id] || ctx.TIPS.A6)(d[0], d[1]).join(' '), pic = ctx.why({ lv: lv.id, d: d, op: lv.op }).replace(/<[^>]+>/g, ' ');
+    const op = ctx.opd(d, lv.op), want = vm.runInContext('calc(' + JSON.stringify(op) + ',' + d[0] + ',' + d[1] + ')', ctx);   /* a mixed level (FX) gives each item its own sign as d[2], as the page does */
+    const tip = ctx.tip(lv.id, op)(d[0], d[1]).join(' '), pic = ctx.why({ lv: lv.id, d: d, op: lv.op }).replace(/<[^>]+>/g, ' ');
     [tip, pic].forEach(t => { let m; re.lastIndex = 0; while ((m = re.exec(t))) { if (ops[m[2]](+m[1], +m[3]) !== +m[4]) out.push('untrue help for ' + lv.id + ' ' + JSON.stringify(d) + ': "' + m[0] + '"'); }
       t.replace(/[Hh]alf of (\d+) is (\d+)/g, (x, a, b) => { if (+a / 2 !== +b) out.push('untrue help for ' + lv.id + ' ' + JSON.stringify(d) + ': "' + x + '"'); });
       t.replace(/Double (\d+): (\d+)/g, (x, a, b) => { if (+a * 2 !== +b) out.push('untrue help for ' + lv.id + ' ' + JSON.stringify(d) + ': "' + x + '"'); });
@@ -73,7 +73,7 @@ function server() {
     const srv = ev('Object.keys(GC_GAMES.sky.masters).concat(GC_GAMES.sky.practices || [])').sort();
     if (JSON.stringify(page) !== JSON.stringify(srv)) fails.push('games: The Sky Bridges page skills ' + JSON.stringify(page) + ' must be exactly its server masters keys plus practices ' + JSON.stringify(srv)); }
   const check = ev(`(function(){ var G = GC_GAMES.sky, bad = [], n = 0;
-    G.levels.forEach(function (lv) { lv.items().forEach(function (d) { n++; var a = gcRight_(G, lv.id, d), op = lv.op, x = d[0], y = d[1];
+    G.levels.forEach(function (lv) { lv.items().forEach(function (d) { n++; var a = gcRight_(G, lv.id, d), op = d[2] === '+' || d[2] === '-' ? d[2] : lv.op, x = d[0], y = d[1];   /* a mixed level (FX) carries each item's sign */
       var want = op === '+' ? x + y : op === '+?' ? y - x : op === '-' ? x - y : op === '×' ? x * y : x / y;
       if (a !== String(want) || !(Number(a) >= 0) || Math.floor(Number(a)) !== Number(a)) bad.push(lv.id + ' ' + JSON.stringify(d) + ' -> ' + a); }); });
     return { n: n, bad: bad.slice(0, 5), foreign: gcRight_(G, 'M7', [6, 8]), none: gcRight_(G, 'ZZ', [1, 1]) }; })()`);
@@ -81,10 +81,18 @@ function server() {
   if (check.foreign !== null || check.none !== null) f('an item not in its level (or a made-up level) must be refused');
   if (check.n < 700) f('The Sky Bridges should have every fact family (got ' + check.n + ' items)');
 
+  /* 1b. the ladder order (rebuild 3.1): a boy saved under the old order (A1..A6, S1, S2) keeps every level's state, and his current bridge is the
+     first one in the new order that he has not done (an earlier rung he skipped comes first; placement can still pass it) */
+  { const OLD = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'S1', 'S2'], land = [];
+    for (let k = 0; k <= OLD.length; k++) { const lv = {}; OLD.slice(0, k).forEach(id => { lv[id] = { s: 'mastered' }; });
+      const cur = ev('gcCur_(GC_GAMES.sky, ' + JSON.stringify({ lv }) + ')'), ids = ev('GC_GAMES.sky.levels.map(function (l) { return l.id; })'), i = ids.indexOf(cur);
+      if (i < 0 || lv[cur] || ids.slice(0, i).some(id => !lv[id])) f('old progress ' + k + ' (' + OLD.slice(0, k).join(',') + ') lands on ' + cur + ': not the first undone bridge');
+      land.push(k + '->' + cur); }
+    oks.push('games: old-order progress lands on the first undone bridge of the ladder order: ' + land.join(' ')); }
   /* 2. K-1 refused; a Grade 4 boy starts at the first bridge, not placed */
   const k1 = res('gcMine', B.token, 'TESTGC02', 'sky'); if (!k1 || k1.ok !== false || k1.why !== 'k1') f('a Grade 1 boy must be refused (got ' + JSON.stringify(k1).slice(0, 120) + ')');
   const m0 = res('gcMine', A.token, SID, 'sky');
-  if (!m0 || !m0.ok || m0.cur !== 'A1' || m0.placed || m0.levels.length !== 20 || m0.target !== 3000) f('a new Grade 4 boy: cur A1, not placed, 20 bridges, 3 s target (got ' + JSON.stringify(m0 && { cur: m0.cur, placed: m0.placed, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
+  if (!m0 || !m0.ok || m0.cur !== 'A2' || m0.placed || m0.levels.length !== 22 || m0.target !== 3000) f('a new Grade 4 boy: cur A2 (Doubles, the first rung on the ladder), not placed, 22 bridges, 3 s target (got ' + JSON.stringify(m0 && { cur: m0.cur, placed: m0.placed, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
   /* 2b. the staff preview (Curriculum Preview, Games): every level open, staff only, nothing saved */
   const pv = res('gcPreview', 'gc-staff', 'sky', 7), pk = res('gcPreview', A.token, 'sky', 5);
   if (!pv || !pv.ok || !pv.preview || !pv.placed || pv.levels.some(l => l.state !== 'open') || pv.cents || (pv.today && pv.today.cents) || pv.target !== ev('gcTarget_(GC_GAMES.sky, 7)')) f('the staff preview opens every level for the grade asked (got ' + JSON.stringify(pv && { ok: pv.ok, e: pv.error, s: (pv.levels || []).map(l => l.state).slice(0, 3), t: pv.target }) + ')');
@@ -92,7 +100,8 @@ function server() {
   /* 2c. the games on the skill ladder (master prompt 1.5): staff only, every level on the rung of its skill, in order */
   const gl = res('gcLadder', 'gc-staff'), glk = res('gcLadder', A.token);
   if (!gl || !gl['MATH.OPS.L04.05'] || gl['MATH.OPS.L04.05'][0].g !== 'sky' || !gl['MATH.OPS.L04.05'][0].m || gl['MATH.OPS.L04.05'][0].lv.join('|') !== 'Times 3|Times 4|Times 6'
-    || !gl['MATH.OPS.L04.02'] || gl['MATH.OPS.L04.02'][0].m || (gl['MATH.OPS.L03.03'] || [{ lv: [] }])[0].lv.length !== 8) f('the ladder lists each game level on its rung, masters marked, division practice only (got ' + JSON.stringify(gl).slice(0, 300) + ')');
+    || !gl['MATH.OPS.L04.02'] || gl['MATH.OPS.L04.02'][0].m || (gl['MATH.OPS.L02.01'] || [{ lv: [] }])[0].lv.join('|') !== 'Add 0, 1 and 2|Add 8 and 9|All facts to 20'
+    || (gl['MATH.OPS.L02.04'] || [{ lv: [] }])[0].lv.join('|') !== 'Doubles|Near doubles' || (gl['MATH.OPS.L03.03'] || [{ lv: [] }])[0].lv.join('|') !== 'Fact flash') f('the ladder lists each game level on its rung, masters marked, division practice only (got ' + JSON.stringify(gl).slice(0, 300) + ')');
   if (!glk || !glk.error) f('the games ladder is for staff only: a boy is refused');
   const other = res('gcMine', A.token, 'TESTGC02', 'sky'); if (!other || !other.error) f('a boy may not read another boy\'s game');
 
@@ -100,14 +109,14 @@ function server() {
   let NOW = Date.parse('2026-12-03T15:00:00Z'); vm.runInContext('gcNow_ = function () { return ' + 'globalThis.__gcNow; };', rt.ctx);
   const tick = ms => { NOW += ms; vm.runInContext('globalThis.__gcNow = ' + NOW, rt.ctx); }; tick(0);
   const start = (tk) => { const r = res('gcStart', tk || A.token, SID, 'sky'); tick(600000); return r && r.id; };
-  /* 3. placement: A1..A6 fast and right, S1 missed -> placed A1..A6, cur S1, no money */
+  /* 3. placement: chapter 1 (A2, A4, A3, A1, A5, A6, A7: the ladder order) fast and right, S1 missed -> all 7 placed, cur S1, no money */
   const items = id => m0.levels.find(l => l.id === id).items, rightOf = (id, d) => ev('gcRight_(GC_GAMES.sky,' + JSON.stringify(id) + ',' + JSON.stringify(d) + ')');
   const ans = (id, d, ms, wrong) => ({ lv: id, d, g: wrong ? '999' : rightOf(id, d), ms });
   const place = [];
-  ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'].forEach(id => { place.push(ans(id, items(id)[1], 1500), ans(id, items(id)[2], 1800)); });
+  ['A2', 'A4', 'A3', 'A1', 'A5', 'A6', 'A7'].forEach(id => { place.push(ans(id, items(id)[1], 1500), ans(id, items(id)[2], 1800)); });
   place.push(ans('S1', items('S1')[5], 1500, true), ans('S1', items('S1')[6], 1500));
   const p = res('gcSave', A.token, SID, 'sky', { id: start(), mode: 'place', answers: place });
-  if (!p || !p.ok || p.cur !== 'S1' || p.placedNow.length !== 6 || p.cents !== 0 || gcCents() !== 0) f('placement must place A1-A6, move him to S1 and pay nothing (got ' + JSON.stringify(p && { cur: p.cur, placed: p.placedNow, c: p.cents, e: p.error, w: p.why }) + ')');
+  if (!p || !p.ok || p.cur !== 'S1' || p.placedNow.length !== 7 || p.cents !== 0 || gcCents() !== 0) f('placement must place the 7 chapter-1 bridges, move him to S1 and pay nothing (got ' + JSON.stringify(p && { cur: p.cur, placed: p.placedNow, c: p.cents, e: p.error, w: p.why }) + ')');
   if (p && (p.masteredSkills || []).length) f('placement alone must never master a lesson (got ' + JSON.stringify(p.masteredSkills) + ')');
   const A3 = items('A3'); if (!A3.every(d => rightOf('A3', d) === String(10 - d[0]))) f('Make 10 must be a missing number (7 + ? = 10), never always 10');
 
@@ -144,10 +153,13 @@ function server() {
   if (!r6 || !(r6.mastered || []).includes('S1') || r6.cur !== 'S2') f('a second good day must master S1 and move him to S2 (got ' + JSON.stringify(r6 && { m: r6.mastered, cur: r6.cur, e: r6.error, w: r6.why }) + ')');
   if (!r6 || !r6.newBest || !r6.paid.some(x => x.cents === 300)) f('a round 5% faster than his best must pay $3');
   const r6b = res('gcSave', A.token, SID, 'sky', round('S1', 20, 900)); if (r6b && r6b.paid && r6b.paid.some(x => x.cents === 300)) f('the best pays once a day per level');
-  setDay('2026-12-05'); res('gcSave', A.token, SID, 'sky', round('S2', 20, 1500));
-  setDay('2026-12-06'); const r7 = res('gcSave', A.token, SID, 'sky', round('S2', 20, 1500));
-  if (!r7 || r7.cur !== 'M1') f('S2 mastered must move him to M1 (got ' + JSON.stringify(r7 && r7.cur) + ')');
-  if (r7 && (r7.masteredSkills || []).includes('MATH.OPS.L03.03')) f('placed bridges (A1-A6) must not master the lesson before the chapter test');
+  setDay('2026-12-05'); res('gcSave', A.token, SID, 'sky', round('S2', 20, 1500)); const fx1 = res('gcSave', A.token, SID, 'sky', round('FX', 20, 1500));
+  if (!fx1 || !fx1.ok || fx1.built !== 'FX') f('a strong round on FX (Fact flash, mixed signs) builds it (got ' + JSON.stringify(fx1 && { b: fx1.built, c: fx1.cents, bad: fx1.bad, e: fx1.error, w: fx1.why }) + ')');
+  setDay('2026-12-06'); const r7a = res('gcSave', A.token, SID, 'sky', round('S2', 20, 1500)); const r7 = res('gcSave', A.token, SID, 'sky', round('FX', 20, 1500));
+  if (!r7a || r7a.cur !== 'M1') f('S2 mastered, FX built: he moves on to M1 (got ' + JSON.stringify(r7a && r7a.cur) + ')');
+  if (!r7 || !(r7.mastered || []).includes('FX') || r7.cur !== 'M1') f('a second good day on FX masters it (got ' + JSON.stringify(r7 && { m: r7.mastered, cur: r7.cur }) + ')');
+  if (ev("gcTarget_(GC_GAMES.sky, 4, 'FX')") !== 2500 || ev("gcTarget_(GC_GAMES.sky, 4, 'A6')") !== 3000) f('FX (Fact flash from memory) has its own 2.5 s goal; the other bridges keep theirs');
+  if ((r7 && (r7.masteredSkills || []).includes('MATH.OPS.L03.03')) || (r7a && (r7a.masteredSkills || []).includes('MATH.OPS.L03.03'))) f('placed bridges (A1-A6) must not master the lesson before the chapter test');
   /* 7. chapter tests: the Meadow Valley test (two chapters behind) can be won but pays nothing; winning it masters the placed bridges and the lesson;
         the River Gorge test (one behind) pays once a day */
   const c1 = []; ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'].forEach(id => { for (let i = 0; i < 3; i++) c1.push(ans(id, items(id)[i + 3], 1500)); });
@@ -169,18 +181,18 @@ function server() {
   /* 7b. playtest #1252: one slow answer does not end placement; review facts on a later day confirm a built bridge */
   const startC = () => { const r = res('gcStart', C.token, 'TESTGC03', 'sky'); tick(600000); return r && r.id; };
   setDay('2026-12-10');
-  const pc = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'place', answers: [ans('A1', items('A1')[3], 1500), ans('A1', items('A1')[4], 3300), ans('A1', items('A1')[5], 1600), ans('A2', items('A2')[3], 1500, true), ans('A2', items('A2')[4], 3400)] });
-  if (!pc || JSON.stringify(pc.placedNow) !== '["A1"]' || pc.cur !== 'A2') f('placement: 2 right at speed out of 3 places a level even with one slow answer; 2 slow or wrong stop it (got ' + JSON.stringify(pc && { p: pc.placedNow, cur: pc.cur, e: pc.error, w: pc.why }) + ')');
-  const ca = []; for (let i = 0; i < 14; i++) ca.push(ans('A2', items('A2')[i % 11], 1500));
-  const c2a = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'play', lv: 'A2', answers: ca });
-  if (!c2a || c2a.built !== 'A2' || c2a.cur !== 'A3') f('a strong round on A2 builds it and opens A3 the same day (got ' + JSON.stringify(c2a && { b: c2a.built, cur: c2a.cur }) + ')');
+  const pc = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'place', answers: [ans('A2', items('A2')[3], 1500), ans('A2', items('A2')[4], 3300), ans('A2', items('A2')[5], 1600), ans('A4', items('A4')[3], 1500, true), ans('A4', items('A4')[4], 3400)] });
+  if (!pc || JSON.stringify(pc.placedNow) !== '["A2"]' || pc.cur !== 'A4') f('placement: 2 right at speed out of 3 places a level even with one slow answer; 2 slow or wrong stop it (got ' + JSON.stringify(pc && { p: pc.placedNow, cur: pc.cur, e: pc.error, w: pc.why }) + ')');
+  const ca = []; for (let i = 0; i < 14; i++) ca.push(ans('A4', items('A4')[i % 18], 1500));
+  const c2a = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'play', lv: 'A4', answers: ca });
+  if (!c2a || c2a.built !== 'A4' || c2a.cur !== 'A3') f('a strong round on A4 builds it and opens A3 the same day (the ladder order A2, A4, A3, A1) (got ' + JSON.stringify(c2a && { b: c2a.built, cur: c2a.cur }) + ')');
   setDay('2026-12-11');
-  const cb = []; for (let i = 0; i < 14; i++) cb.push(ans('A3', items('A3')[i % 11], 1500)); for (let i = 0; i < 4; i++) cb.push(ans('A2', items('A2')[i + 2], 1400));
+  const cb = []; for (let i = 0; i < 14; i++) cb.push(ans('A3', items('A3')[i % 11], 1500)); for (let i = 0; i < 4; i++) cb.push(ans('A4', items('A4')[i + 2], 1400));
   const c3 = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'play', lv: 'A3', answers: cb });
-  if (!c3 || !(c3.mastered || []).includes('A2')) f('4 review facts on a built bridge, all right at speed on a later day, master it (got ' + JSON.stringify(c3 && c3.mastered) + ')');
+  if (!c3 || !(c3.mastered || []).includes('A4')) f('4 review facts on a built bridge, all right at speed on a later day, master it (got ' + JSON.stringify(c3 && c3.mastered) + ')');
   setDay('2026-12-12');
-  const cw = []; for (let i = 0; i < 14; i++) cw.push(ans('A4', items('A4')[i % 11], 1500, i < 4)); for (let i = 0; i < 4; i++) cw.push(ans('A3', items('A3')[i + 2], 1400));
-  const c4 = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'play', lv: 'A4', answers: cw });
+  const cw = []; for (let i = 0; i < 14; i++) cw.push(ans('A1', items('A1')[i % 11], 1500, i < 4)); for (let i = 0; i < 4; i++) cw.push(ans('A3', items('A3')[i + 2], 1400));
+  const c4 = res('gcSave', C.token, 'TESTGC03', 'sky', { id: startC(), mode: 'play', lv: 'A1', answers: cw });
   if (!c4 || (c4.mastered || []).includes('A3')) f('review facts count only inside a real round (90%+ right): a weak round must not master a built bridge (got ' + JSON.stringify(c4 && { m: c4.mastered, e: c4.error }) + ')');
   const bl = ev("JSON.stringify((function(){var st=gcState_('TESTGC03','sky');GC_GAMES.sky.levels.forEach(function(l){st.lv[l.id]={s:'mastered',q:[]};});st.lv.D2={s:'built',q:['2026-12-12']};gcPutState_('TESTGC03','sky',st);return gcBucketLine_('TESTGC03','sky','2026-12-12');})())");
   if (!bl || bl === 'null' || bl.indexOf('All dividing') < 0) f('a built bridge still waiting for its second day keeps the game on Independent Study (got ' + bl + ')');

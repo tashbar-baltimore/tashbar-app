@@ -21,7 +21,7 @@ function seedGames(rt, o) {
   const NOW = o.now, D = n => new Date(NOW - n * 864e5), day = n => vm.runInContext('moneyShift_(' + JSON.stringify(o.today) + ', ' + (-n) + ')', rt.ctx);
   const [b1, b2] = o.boys, ev = [];
   const put = (sid, ago, lv, d, ok, n, real, at) => { for (let i = 0; i < (n || 1); i++) ev.push([at || D(ago).toISOString(), sid, 'MATH.OPS.L03.03', 'game', 'sky ' + lv + ' ' + JSON.stringify(d), ok ? 1 : 0, 1, 1, 0, 3, real ? 1 : 0]); };
-  /* boy 1: stuck on M1 (27 answers on 2 days, 22 right), S2 built, S1 mastered, A1-A6 placed */
+  /* boy 1: stuck on M1 (27 answers on 2 days, 22 right), S2 built, S1 mastered, A1-A7 and FX placed */
   for (let k = 0; k < 10; k++) put(b1, 2, 'M1', [0, k], 1); put(b1, 2, 'M1', [1, 2], 1); put(b1, 2, 'M1', [1, 3], 1); put(b1, 2, 'M1', [1, 7], 0, 3);
   for (let k = 0; k < 10; k++) put(b1, 0, 'M1', [k, 0], 1); put(b1, 0, 'M1', [1, 7], 0, 2);
   put(b1, 0, 'S2', [15, 7], 0, 2); put(b1, 0, 'A2', [7, 7], 0); put(b1, 0, 'A2', [8, 8], 0, 2);
@@ -34,11 +34,11 @@ function seedGames(rt, o) {
   (o.extra || []).forEach(x => { const h = Math.ceil(x[1] / 2); for (let i = 0; i < x[1]; i++) put(x[0], i < h ? 3 : 1, 'M1', [1, i % 10], i % 3 ? 1 : 0); });
   ev.push([D(0).toISOString(), b1, 'MATH.OPS.L03.03', 'lesson', 'sky M1 [1,7]', 0, 0, 1, 0, 3, 0]);   /* not a game row */
   ev.sort((x, y) => Date.parse(x[0]) - Date.parse(y[0]));   /* the tab is written in time order */
-  const st1 = { placed: true, lv: { A1: { s: 'placed' }, A2: { s: 'placed' }, A3: { s: 'placed' }, A4: { s: 'placed' }, A5: { s: 'placed' }, A6: { s: 'placed' }, S1: { s: 'mastered', q: [day(5), day(3)] }, S2: { s: 'built', q: [day(0)] }, M1: { s: 'working', miss: [[1, 7]] } },
+  const st1 = { placed: true, lv: { A1: { s: 'placed' }, A2: { s: 'placed' }, A3: { s: 'placed' }, A4: { s: 'placed' }, A5: { s: 'placed' }, A6: { s: 'placed' }, A7: { s: 'placed' }, S1: { s: 'mastered', q: [day(5), day(3)] }, S2: { s: 'built', q: [day(0)] }, FX: { s: 'placed' }, M1: { s: 'working', miss: [[1, 7]] } },
     days: { [day(0)]: { r: 3, ms: 240000 }, [day(2)]: { r: 2, ms: 180000 }, [day(13)]: { r: 5, ms: 600000 } }, boss: {} };
   const st2 = { placed: true, lv: { A1: { s: 'mastered', q: [day(4), day(2)] }, A2: { s: 'working' } }, days: { [day(1)]: { r: 1, ms: 90000 }, [day(6)]: { r: 1, ms: 90000 }, [day(7)]: { r: 5, ms: 600000 } }, boss: {} };
   const rows = [[b1, 'sky', st1], [b2, 'sky', st2]]; if (o.other) rows.push([o.other, 'sky', { placed: true, lv: { M7: { s: 'working' } }, days: { [day(0)]: { r: 1, ms: 60000 } }, boss: {} }]);
-  (o.extra || []).forEach(x => rows.push([x[0], 'sky', { placed: true, lv: { A1: { s: 'placed' }, A2: { s: 'placed' }, A3: { s: 'placed' }, A4: { s: 'placed' }, A5: { s: 'placed' }, A6: { s: 'placed' }, S1: { s: 'placed' }, S2: { s: 'placed' }, M1: { s: 'working' } }, days: { [day(1)]: { r: 2, ms: 120000 } }, boss: {} }]));
+  (o.extra || []).forEach(x => rows.push([x[0], 'sky', { placed: true, lv: { A1: { s: 'placed' }, A2: { s: 'placed' }, A3: { s: 'placed' }, A4: { s: 'placed' }, A5: { s: 'placed' }, A6: { s: 'placed' }, A7: { s: 'placed' }, S1: { s: 'placed' }, S2: { s: 'placed' }, FX: { s: 'placed' }, M1: { s: 'working' } }, days: { [day(1)]: { r: 2, ms: 120000 } }, boss: {} }]));
   vm.runInContext('(function (rows, ev, cls) { var g = gcTab_(); rows.forEach(function (r) { g.appendRow([r[0], r[1], JSON.stringify(r[2]), new Date().toISOString()]); });'
     + ' var e = msTab_("evidence"); ev.forEach(function (r) { var real = r.pop(); if (real) r[0] = new Date(r[0]); e.appendRow(r); });'
     + ' var c = crTab_(CR.CLS); cls.forEach(function (x) { c.appendRow([x[0], x[1], x[2], x[3], "Math", JSON.stringify(x[4]), new Date().toISOString(), true]); }); })('
@@ -89,7 +89,7 @@ function server() {
   const B = {}; t.boys.forEach(b => { B[b.id] = b; });
   if (t.boys.length !== 3 || B.TESTGM04) f('the class has its 3 boys and no one else (got ' + t.boys.map(b => b.id).join(', ') + ')');
   const g1 = B.TESTGM01 && B.TESTGM01.games[0], g2 = B.TESTGM02 && B.TESTGM02.games[0];
-  const want1 = { cur: 'M1', curName: 'Times 0 and 1', chapter: 'The Pine Cliffs', mastered: 1, placed: 6, built: 1, working: 0, answers: 32, right: 22, minutes: 7 };
+  const want1 = { cur: 'M1', curName: 'Times 0 and 1', chapter: 'The Pine Cliffs', mastered: 1, placed: 8, built: 1, working: 0, answers: 32, right: 22, minutes: 7 };
   if (!g1) f('boy 1 has no Sky Bridges row');
   else {
     Object.keys(want1).forEach(k => { if (g1[k] !== want1[k]) f('boy 1: ' + k + ' should be ' + want1[k] + ', got ' + g1[k]); });

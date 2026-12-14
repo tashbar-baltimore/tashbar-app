@@ -82,7 +82,8 @@ Chapter 1, The Meadow Valley, is adding. Chapter 2, The River Gorge, is taking a
   - `covers` and the page's `skills` list the new rungs.
   - Until C-FLOW, the L02.* rungs go into the server's `practices` list. (A game's practice line means the Daily Mix leaves them to the game and the lesson door finds it; it does not mark them mastered.)
   - L02.03 (count on and count back) gets A1 (add 0, 1 and 2, which is counting on) as its practice too.
-  - A7's items: every a + ? = c with 1 ≤ a ≤ 9, a < c ≤ 18, c > 10 or c − a ≥ 3. That is 60 items. Each is listed by the item test with its answer.
+  - A7's items (as built): every a + ? = c with 2 ≤ a ≤ 9, a missing piece of 2-9, c ≤ 18, and c > 10 or a piece of 3 or more. That is 57 items. Each is checked by the item test with its answer, and its help steps end on the answer (TIPS.A7: jump to 10, then on).
+  - FX's items (as built): every a + b with a, b from 2 to 9 (64) and every c − b with c from 11 to 18 and an answer of 2-9 (36): 100 items, each carrying its sign.
 
 ## THE HANDOFF (Part 1, item 3; built by C-FLOW)
 **How it works:**

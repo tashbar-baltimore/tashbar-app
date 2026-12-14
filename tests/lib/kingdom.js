@@ -37,9 +37,9 @@ function server() {
   const k1 = res('gcKingdom', B.token, 'TESTGK02'); if (!k1 || k1.ok !== false || k1.why !== 'k1') f('a Grade 1 boy must be refused (got ' + JSON.stringify(k1).slice(0, 120) + ')');
   const other = res('gcKingdom', A.token, 'TESTGK02'); if (!other || !other.error) f('a boy may not read another boy\'s kingdom');
 
-  /* 2. a new boy: the Sky Bridges asleep, 6 chapter parts, 0 of 20 lit; regions with no live game unnamed */
+  /* 2. a new boy: the Sky Bridges asleep, 6 chapter parts, 0 of 22 lit; regions with no live game unnamed */
   const v0 = res('gcKingdom', A.token, SID), b0 = bridges(v0);
-  if (!v0.ok || !b0.live || b0.parts.length !== 6 || b0.parts.some(p => p.state !== 'asleep') || b0.lit !== 0 || b0.of !== 20) f('a new boy sees the Sky Bridges asleep: 6 chapters, 0 of 20 lanterns (got ' + JSON.stringify(b0).slice(0, 200) + ')');
+  if (!v0.ok || !b0.live || b0.parts.length !== 6 || b0.parts.some(p => p.state !== 'asleep') || b0.lit !== 0 || b0.of !== 22) f('a new boy sees the Sky Bridges asleep: 6 chapters, 0 of 22 lanterns (one per bridge) (got ' + JSON.stringify(b0).slice(0, 200) + ')');
   const dark = (v0.regions || []).filter(r => !r.live); if (dark.length < 6 || dark.some(r => r.name || r.parts)) f('a region with no live game is in mist with no name (got ' + JSON.stringify(dark).slice(0, 160) + ')');
   if (!v0.first || (v0.fresh || []).length) f('the first look says first and has nothing fresh');
   if (!v0.next || v0.next.game !== 'sky') f('his next step is The Sky Bridges (got ' + JSON.stringify(v0.next) + ')');
@@ -51,7 +51,7 @@ function server() {
   if (c2.state !== 'waking' || c2.lit !== 1 || b1.lit !== 1 || v1.light.lit !== 1) f('one mastered level lights one lantern (got ' + JSON.stringify({ s: c2.state, lit: c2.lit, all: b1.lit }) + ')');
   if (!(v1.fresh || []).some(x => x.what === 'lantern' && x.name === 'Take away within 10')) f('a level mastered since his last look is fresh (got ' + JSON.stringify(v1.fresh) + ')');
   const v1b = res('gcKingdom', A.token, SID); if ((v1b.fresh || []).length) f('fresh shows once, not on the next look (got ' + JSON.stringify(v1b.fresh) + ')');
-  put({ S2: 'mastered' });
+  put({ S2: 'mastered', FX: 'mastered' });   /* the River Gorge is S1, S2 and FX (Fact flash) */
   const v2 = res('gcKingdom', A.token, SID), c2b = bridges(v2).parts[1];
   if (c2b.state !== 'alive' || !(v2.fresh || []).some(x => x.what === 'landmark' && x.name === 'The River Gorge') || v2.fresh[0].what !== 'landmark') f('a chapter with every level mastered is alive, and its landmark is fresh first (got ' + JSON.stringify({ s: c2b.state, fresh: v2.fresh }) + ')');
 

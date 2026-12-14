@@ -110,7 +110,7 @@ function server() {
       chk(!G1.items.some(x => x.k === 'GAME'), 'the game is his Math, not an extra line (same things a day)');
       let NOW = Date.now(); vm.runInContext('gcNow_ = function () { return globalThis.__dpNow; };', rt.ctx);
       const tick = ms => { NOW += ms; vm.runInContext('globalThis.__dpNow = ' + NOW, rt.ctx); }; tick(0);
-      const A1 = ev('GC_GAMES.sky.levels[0].items()'), right = d => ev('gcRight_(GC_GAMES.sky,"A1",' + JSON.stringify(d) + ')');
+      const A1 = ev('GC_GAMES.sky.levels.filter(function (l) { return l.id === "A1"; })[0].items()'), right = d => ev('gcRight_(GC_GAMES.sky,"A1",' + JSON.stringify(d) + ')');
       const play = n => { const st = call('gcStart', g6.token, 'TEST-DP06', 'sky'); tick(600000); const a = []; for (let i = 0; i < n; i++) a.push({ lv: 'A1', d: A1[i % A1.length], g: right(A1[i % A1.length]), ms: 1500 });
         return call('gcSave', g6.token, 'TEST-DP06', 'sky', { id: st && st.id, mode: 'play', lv: 'A1', answers: a }); };
       const s1 = play(5); chk(s1 && s1.ok, 'a short game try saves (got ' + JSON.stringify(s1).slice(0, 120) + ')');
@@ -174,7 +174,7 @@ function server() {
         /* nothing new for anyone else: boy A (no skill of the game) has no game on any line; the Math boy keeps The Sky Bridges line */
         const La = call('tdlToday', a.token); chk(La && !La.items.some(x => x.game), 'a boy with no skill a game masters or practises gets nothing new (got ' + JSON.stringify(La && La.items.filter(x => x.game)) + ')');
         if (g6) { const mG = call('tdlToday', g6.token).items.find(x => x.k === 'MATH'); chk(mG && mG.game && mG.game.id === 'sky', 'a READ/LANG/MATH masters game keeps its line exactly as before (got ' + JSON.stringify(mG) + ')'); }
-        chk(ev("typeof tdlPracticeFor_ === 'function' ? tdlPracticeFor_('TEST-DP06', 'MATH', moneyDay_()) : 'missing'") === null && ev('GC_GAMES.sky.practices === undefined'), 'a masters game with no practices list adds no practice line');
+        chk(ev("typeof tdlPracticeFor_ !== 'function' ? 'missing' : (function () { var G = GC_GAMES.sky, p = G.practices; delete G.practices; try { return tdlPracticeFor_('TEST-DP06', 'MATH', moneyDay_()); } finally { if (p) G.practices = p; } })()") === null, 'a masters game with no practices list adds no practice line');   /* The Sky Bridges now practises the L02 rungs, so the check takes its list away for this one call */
         setDay(null);
       }
     }

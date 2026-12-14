@@ -74,7 +74,7 @@ function server() {
 
   const L = res('arGameLevels', A.token), LY = res('arGameLevels', Y.token);
   const sky = L && L.games && L.games.filter(g => g.id === 'sky')[0];
-  if (!sky || sky.levels.map(l => l.id).join(',') !== 'A1,A2,A3,A4,A5,A6,S1,S2,M1,M2,M3,M4,M5,M6,M7' || !sky.levels[14].now) f('the host sees exactly the Sky Bridges levels he reached, in order, M7 marked now (got ' + JSON.stringify(sky && sky.levels.map(l => l.id)) + ')');
+  if (!sky || sky.levels.map(l => l.id).join(',') !== 'A2,A4,A3,A1,A5,A6,A7,S1,S2,FX,M1,M2,M3,M4,M5,M6,M7' || !sky.levels[16].now) f('the host sees exactly the Sky Bridges levels he reached, in order, M7 marked now (got ' + JSON.stringify(sky && sky.levels.map(l => l.id)) + ')');
   else if (L.games.some(g => g.id === 'tower')) f('a game he never played is not offered');
   else oks.push('game duel: a boy sees only the games he played and the levels he reached, in the game\'s order');
   if (!LY || !Array.isArray(LY.games) || LY.games.length) f('a Grade 1 boy gets no game duels');
