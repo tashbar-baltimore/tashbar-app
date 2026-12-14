@@ -1,0 +1,146 @@
+{
+ "job": "T-0034",
+ "file": "lessons/T-0034.json",
+ "subject": "Reading",
+ "grade": "6",
+ "unit": "6.x Read to Learn: how texts are built",
+ "kind": "Story Case",
+ "title": "Author's Build: The Ground Is Moving",
+ "from1": "READ.COMP.L07.03 “Author's Build”",
+ "version": 1,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "reviewer": "",
+ "ladder": "How texts are built · Grade 6",
+ "summary": "Grade 6 step of the “How texts are built” ladder. He reads a library article from The Beacon, The Ground Is Moving (Yoni's cracked-wall photo and the moving plates under it), and explains why the author put each sentence and paragraph where it is: the opening question, a comparison to help you picture a speed, a sentence that plans a section, two links back to the opening, a paragraph that proves a claim, and an ending that closes the circle. He picks, then taps the sentences that prove it.",
+ "changes": [
+  "A whole real article (most of its paragraphs) instead of the 1.0 bagel article read aloud with one-line questions.",
+  "Opens with a quick review from Grade 5 (how a stanza links to the one before), picture after he answers.",
+  "Watch me, once: the opening is the front door: a story, then the big question, answered by the very next sentence.",
+  "Asks about one sentence or paragraph at a time: why is it here, and what would be missing without it.",
+  "Every pick needs proof; wrong choices are true-but-another-part's-job, or ruled out by the text.",
+  "Every practice ask has a twin (a new short text, same move) for the boy who missed it twice.",
+  "Build-the-because before the solved screen: how the whole article is built, with the exact sentence.",
+  "New case with help (Buildings That Bend, opening), last case alone with no hints (The Machine That Breathed, two paragraphs, picture after), tomorrow a new short article (why bagels have holes, after 1.0's bagel article)."
+ ],
+ "kept": [
+  "Same skill and place on the path (RI.6.5).",
+  "1.0's picture of an article built like a house: front door, rooms, the way out.",
+  "1.0's questions: the job of the first paragraph, of one sentence, of the last paragraph, and what would be missing without a part."
+ ],
+ "open": [
+  "1.0 was read from its source only (packs/ReadMore.html, line 1696; packs/KindsMore2.html). No 1.0 screenshots.",
+  "Grade 6-8 typed sentence: waits on a player change. For now he builds the because from tiles.",
+  "Three paragraphs of The Ground Is Moving are left out (magnitude, engineers in Japan, part of the safety advice) to keep the lesson about 20 minutes.",
+  "Six source sentences are 23 to 28 words (the checker aims for 22); kept in the article's own words.",
+  "Buildings That Bend and The Machine That Breathed are in the Grade 7-8 range of the C68 band; only their opening paragraphs are used."
+ ],
+ "before": {
+  "teach": {
+   "text": "An article is built like a house: the beginning is the front door, the middle sections are the rooms, the ending sends you on your way. He listens to Why Is a Bagel Chewy? and is asked the job of the first paragraph, why the middle is Step 1 to Step 4, and what “Here is the secret” does.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "Six picks with three choices: the job of the section A Problem at the Bakery, why the boil comes before the bake, the job of one sentence in Step 2, the job of the last paragraph, what would be missing without Step 3, and how a new snow-day article is built.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "A one-line hint, e.g. “Read the sentence just before it. This sentence tells WHY.” A re-teach labels the house again, then a three-sentence allowance story.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "Three picks: the job of the snow article's first paragraph, why the author says bagel dough has less water, and what the last sentence (“Not one man has missed Shacharis…”) does.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "note": "Watch me, once: Yoni's photo pulls you in, his question is the plan, and the next sentence starts: The answer is."
+  },
+  "practice": {
+   "note": "He explains why the last sentence of the earthquake paragraph is there: it ties the science back to the wall in Yoni's photo, and taps it."
+  },
+  "miss": {
+   "note": "A wrong pick (it explains how stress builds up: true, but another sentence's job). The hint: whose photo does it name, and where did you first meet it? After two misses, a twin about Dovi's bike."
+  },
+  "check": {
+   "note": "Last case alone, The Machine That Breathed: the job of paragraph 1, how paragraph 2 builds on it, and what the last sentence sets up. No hints; the picture shows after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 had the right questions but on a read-aloud article, with no proof asked. v1 has him read a whole real article and prove the job of each sentence and paragraph, with links back to the opening and what would be missing. A fair Grade 6 lesson; not yet reviewed. The typed sentence waits on a player change.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What the grade needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes, but picks without proof",
+     "Yes: say why a part is there, and prove it",
+     "How a sentence, paragraph or section fits the whole (RI.6.5)"
+    ],
+    [
+     "Reading",
+     "One article, heard",
+     "About 800 words: most of one article, two more openings",
+     "Grade 6 nonfiction"
+    ],
+    [
+     "Questions",
+     "About 9 picks",
+     "12 pick-and-prove, plus twins and 2 tomorrow",
+     "Enough to learn and to prove it"
+    ],
+    [
+     "Tempting wrong answers",
+     "Some",
+     "Every pick: another part's job, or ruled out",
+     "Look at what the part does in the whole"
+    ],
+    [
+     "Proof he can do it alone",
+     "3 picks",
+     "3 questions on a new article, no hints",
+     "An unseen text, and a next-day check"
+    ],
+    [
+     "Output",
+     "Pick",
+     "Pick, tap the proof, build the because",
+     "Grade 6: also type one sentence (waits on the player)"
+    ],
+    [
+     "Pictures",
+     "Emoji and a bagel",
+     "The Restless Earth library pictures",
+     "Library first"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Naming a job is half; he must prove it, and several asks need the whole article in mind (links back to the opening)."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 20 minutes at about 115 words a minute; every page is under 140 words."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Grade 5: how scenes and stanzas fit together (T-0033). Grade 6: how one sentence or paragraph fits the whole (this lesson). Grade 7: how the major sections add to the whole (T-0035)."
+    ]
+   }
+  ]
+ }
+}

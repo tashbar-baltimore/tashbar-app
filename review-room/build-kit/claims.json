@@ -344,6 +344,31 @@
    "also": [
     "new case and check texts written for this lesson from 1.0's own lines (What lovely weather, the baker and the dough, the math book's problems, Great start to the trip, a Dovid and Golyas match, the patience of Hillel)"
    ]
+  },
+  "T-0033": {
+   "title": "The Great Baltimore Fire: a play and a poem",
+   "texts": [
+    "C45.FL5.16",
+    "C45.FL5.18",
+    "C45.FL5.15",
+    "C45.FL4.05"
+   ],
+   "also": [
+    "C45.FL5.15 Footprints on the Moon (first three stanzas, new case)",
+    "C45.FL4.05 Desert Night (last case, alone)"
+   ]
+  },
+  "T-0034": {
+   "title": "The Ground Is Moving (The Beacon, The Restless Earth)",
+   "texts": [
+    "S.LAND6.03",
+    "C68.DIS.04",
+    "C68.POL.02"
+   ],
+   "also": [
+    "C68.DIS.04 Buildings That Bend (first paragraph, new case)",
+    "C68.POL.02 The Machine That Breathed (first two paragraphs, last case)"
+   ]
   }
  }
 }

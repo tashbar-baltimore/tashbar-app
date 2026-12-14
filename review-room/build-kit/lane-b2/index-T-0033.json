@@ -1,0 +1,146 @@
+{
+ "job": "T-0033",
+ "file": "lessons/T-0033.json",
+ "subject": "Reading",
+ "grade": "5",
+ "unit": "5.x Literature: how stories, plays and poems are built",
+ "kind": "Story Case",
+ "title": "Stanzas and Scenes: The Great Fire, built two ways",
+ "from1": "READ.LIT.L06.11 “Stanzas and Scenes”",
+ "version": 1,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "reviewer": "",
+ "ladder": "How texts are built · Grade 5",
+ "summary": "Grade 5 step of the “How texts are built” ladder. He reads one day, the Great Baltimore Fire of 1904, told two ways from the library: a play in two scenes (The Hoses That Did Not Fit) and a poem in six stanzas (The Firemen's Train). For each part he names its job (sets the scene, brings the problem, turns it around, ends with the big idea) and how it links to the part before it, picks, and taps the lines that prove it. The two endings differ: the play ends with safer hoses, the poem with “brother” and “friend”.",
+ "changes": [
+  "Real library texts instead of one-line made-up scenes: a whole two-scene play and a whole six-stanza poem about the same day.",
+  "Opens with a quick review from Grade 4 (problem and solution), picture after he answers.",
+  "Watch me, once: the opening of the play sets the scene (when, where, who).",
+  "Each part's job, and how a later part answers an earlier one (the turning hose in Scene 1, the reason in Scene 2).",
+  "Every pick needs proof: he taps the lines; wrong choices are true-but-not-the-job, or ruled out by the text; one trap uses the play's ending inside the poem.",
+  "Every practice ask has a twin (a new short text, same move) for the boy who missed it twice.",
+  "Build-the-because before the solved screen: the play's ending, with the exact quote.",
+  "New case with help (Footprints on the Moon, first three stanzas), last case alone with no hints (Desert Night, whole poem, picture after), tomorrow a new two-scene play."
+ ],
+ "kept": [
+  "Same skill and place on the path (RL.5.5).",
+  "1.0's four jobs: sets the scene, brings the problem, turns it around, ends with the big idea.",
+  "1.0's point that a later scene answers an earlier one, and that the big idea is a lesson for anyone."
+ ],
+ "open": [
+  "1.0 was read from its source only (src/U_G5_READ_LIT.html, line 300). No 1.0 screenshots.",
+  "Footprints on the Moon (126 words) is over the Grade 5 page limit, so the new case shows its first three stanzas only.",
+  "1.0 had him put mixed-up scenes in order (organizer, timeline). v1 names each part's job and link but has no put-in-order step.",
+  "The two new photos (old hydrant, two hose ends) carry tiny maker marks stamped in the metal; not readable at app size. They still need a library pull request (lane b2 lib.json, originals).",
+  "The newsboy and the 1904 hoses pictures are each used on two screens."
+ ],
+ "before": {
+  "teach": {
+   "text": "Hook: “The class put on a play in four scenes. The scenes got mixed up! Can the play still work?” Then three learn cards: scenes and stanzas each do a job (sets the scene, brings the problem, turns it around, ends with the big idea); tap the line with the big idea in a three-line bus scene; Scene 3 fixes the Scene 2 problem (cake falls, boys bake a new one).",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "Put the four mixed-up scenes of “The Sukkah Wall” into their jobs (chain organizer), then place three stanzas of a rainy-day poem on a timeline by job.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "Short “how” tips, e.g. “Start with where and who. The big idea is a lesson.”, and a why question after each activity.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "Join the Scene 2 problem and the Scene 3 fix with but, because or or (Chaim forgets his lines; his friend whispers them). The scenes are one sentence each.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "note": "Watch me, once: the play's opening tells when (1904), where (downtown Baltimore) and who (the Washington firemen). Its job: sets the scene."
+  },
+  "practice": {
+   "note": "He tells how Scene 2 links to Scene 1: it explains why all that turning did not work (the sizes do not match), and taps the line."
+  },
+  "miss": {
+   "note": "A wrong pick (the rags fix it). The hint: Scene 1 left a question open; find the line that gives the reason. After two misses, a twin about a shaking ladder."
+  },
+  "check": {
+   "note": "Last case alone, Desert Night: the job of stanza 1, which stanza turns the poem, and how stanza 3 answers stanza 1. No hints; the picture shows after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 named the four jobs but used one-line scenes and a sorting task. v1 has him read a whole real play and a whole real poem on the same day and prove each part's job and link with the lines. A fair Grade 5 lesson; not yet reviewed.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What the grade needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Partly: sort one-line scenes by job",
+     "Yes: name each part's job and link in a real play and poem, with proof",
+     "How scenes and stanzas fit together (RL.5.5)"
+    ],
+    [
+     "Reading",
+     "One-line scenes and stanzas",
+     "About 700 words: a two-scene play, a six-stanza poem, two more poems",
+     "Grade 5 literature"
+    ],
+    [
+     "Questions",
+     "About 7, sorts and one join",
+     "13 pick-and-prove, plus twins and 2 tomorrow",
+     "Enough to learn and to prove it"
+    ],
+    [
+     "Tempting wrong answers",
+     "Some",
+     "Every pick: true-but-not-the-job or ruled out; the play's ending as a trap in the poem",
+     "Look at what the part does"
+    ],
+    [
+     "Proof he can do it alone",
+     "Join two sentences",
+     "3 questions on a new whole poem, no hints",
+     "An unseen text, and a next-day check"
+    ],
+    [
+     "Time",
+     "About 8 minutes",
+     "About 20 minutes",
+     "A real lesson"
+    ],
+    [
+     "Pictures",
+     "Emoji and one stage photo",
+     "Library pictures of 1904 Baltimore, a steam engine, a telegraph; two new photos",
+     "Library first"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Naming a job is half; he must prove it with the lines and say how a part answers the one before it."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 20 minutes at about 100 words a minute; every page is under 110 words."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Grade 4: the plan of a part of an article (T-0032). Grade 5: how scenes and stanzas fit together (this lesson). Grade 6: how one sentence, paragraph or chapter fits the whole (T-0034)."
+    ]
+   }
+  ]
+ }
+}
