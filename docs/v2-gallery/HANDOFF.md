@@ -21,3 +21,7 @@
 1. Keep it current: when a 2.0 pull request changes or a new one opens, refresh `prfiles/` (GitHub pulls/<n>/files, every page, and the head sha), add it to `pieces.json`, run `collect-screens.py`, `build-site.py`, publish the changed files, push.
 2. Better pictures where builders saved few: K Numbers Units 2, 4, 5 (one picture per game) could be captured live by serving the branch's `v2/app` locally (as done for the Lab, `python3 -m http.server` with `pics` linked to `art/pics`).
 3. The 11 pull requests that fail their tests (list: the 2.0 review doc) join once they are fixed.
+
+## 2026-12-14: full-lesson standard (draft, waiting for the HoS)
+- Draft standard Doc: https://claude.ai/artifact/3kMpEJgaExtjx2WcCRB6XU ("What a Full Lesson Has"). Numbers: 12+ practice in 3 levels, 2 worked examples, 4+ we-do, one 2-minute hands-on moment, 6-item solo check, 15-20 minutes; games 3 levels, 15+ rounds.
+- Next once he approves: live-capture every piece, then an independent reviewer writes a review box (score per row, missing, change, upgrade, ready?) on each gallery page.
