@@ -350,3 +350,7 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
 - Far hills backdrop ring (radius 330, 6 slices A/B, centre z -110), dark in the storm, hidden in ice.
 - Next: gck + art check results, phone look, then rv36 + review 26 (NEW art director, exact brief, D7/D9/D10, D8 results).
 - 09:50 UTC: gulls (order 3 items 9-10) arrived and are in art/ + catalog; three painted gull sprites wheel over the locks with two wing frames (hidden in the storm and with reduced motion). Checks after order 3: gck FAILS [] (harbour 54 fps at 4x slow, 60 phone); art check [] (before the gulls). rv36 picture set running next, then review 26.
+
+### 2026-12-14 ~10:50 UTC: review 26 (rv36, new art director): look 2 ("a high 2"); D7 pass by day, weak in storm; D9 borderline fail. Full list: scratchpad rv36review/REVIEW.md (16 items).
+Fixed so far: #1/#4 every wall, quay and terrace in pale dressed limestone ('stone' = goldstone, tinted 0xe2ddd6 through a game-only S.mat wrapper; granite read as concrete), stone houses in place of brick; summer hill trees all cypress (70%) and olive (no firs); #14 moored boats smaller and blue/white/green; #11 gauge hidden in the ice chapter; #13 cream canvas top over the cabin (the black roof read as a hole); #3 road bridges also fade while over the boat; #8 lock floor takes no shadows.
+Next: #12 crane-chapter brick cube, #5 storm (lightning, heavier rain, bluer ambient), #2 finale shul + "Saving" box (check if core), #6 panels over gauge (core/camera), #7 plazas, #9 pour sheet, #10 ice; then rv37 + review 27.
