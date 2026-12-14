@@ -30,10 +30,10 @@ def extra(r):
 def review_box(r):
     if not r: return '<div class="rv"><h2>Review</h2><p>Not reviewed yet.</p></div>'
     sc = r.get('scores', {})
-    cells = ''.join(f'<span class="sc s{v if isinstance(v,int) else 0}"><b>{v if isinstance(v,int) else "n/a"}</b>{e(lbl)}</span>' for k, lbl in ROWS if k in sc and sc[k] != 'n/a')
+    cells = ''.join(f'<span class="sc s{v if isinstance(v,int) else 0}"><b>{v if isinstance(v,int) else "n/a"}</b>{e(lbl)}</span>' for k, lbl in ROWS for v in [sc.get(k)] if k in sc and v != 'n/a')
     def lst(t, xs): return f'<h3>{t}</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>' if xs else ''
     return (f'<div class="rv {"ok" if ready(r) else "nw"}"><h2>Review: {e(r["ready"])} · {r.get("overall","?")} of 5</h2>'
-            f'<p class="rvm">Scored against <a href="{STD}">What a Full Lesson Has</a> (approved by the HoS) by a reviewer who did not build it, {e(r.get("date",""))}. About {e(str(r.get("minutes","?")))} minutes for a boy.</p>'
+            f'<p class="rvm">Scored against <a href="{STD}">What a Full Lesson Has</a> (approved by the HoS) by a reviewer who did not build it, {e(r.get("date",""))}. Time for a boy: {e(str(r.get("minutes","?")))}{"" if "min" in str(r.get("minutes","")) else " minutes"}.</p>'
             f'<div class="scs">{cells}</div>' + extra(r) + lst('Missing', r.get('missing')) + lst('Change', r.get('change')) + lst('Upgrade', r.get('upgrade')) + '</div>')
 CSS = """
 :root{--ink:#1f1a14;--soft:#6b5f50;--bg:#faf6ee;--card:#fff;--line:#e5dccb;--gold:#f2b705;--green:#2f7d4f}

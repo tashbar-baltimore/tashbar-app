@@ -25,3 +25,10 @@
 ## 2026-12-14: full-lesson standard (draft, waiting for the HoS)
 - Draft standard Doc: https://claude.ai/artifact/3kMpEJgaExtjx2WcCRB6XU ("What a Full Lesson Has"). Numbers: 12+ practice in 3 levels, 2 worked examples, 4+ we-do, one 2-minute hands-on moment, 6-item solo check, 15-20 minutes; games 3 levels, 15+ rounds.
 - Next once he approves: live-capture every piece, then an independent reviewer writes a review box (score per row, missing, change, upgrade, ready?) on each gallery page.
+
+## 2026-12-14 (later): standard approved, all 43 reviewed
+- HoS approved the standard ("Yeah, approved"); the 4 open questions took the defaults (K 8 / Gr 1-5 12 / Gr 6-8 15 practice; 15-20 min; K-1 games follow the game rules; score older pieces now). `STANDARD.md` holds it.
+- HoS added two judgments (2026-12-14): "teach it or game it" (fit) and "is it interesting, appealing, or many words and boring" (appeal). In every review.
+- `reviews/<id>.json`: 43 independent reviews (5 reviewers, named refs `refs/rv/<N>`, not FETCH_HEAD: they share the repo). 25 ready for final review, 18 need work. Site version 1797221315-8bdb shows a review box on every page.
+- Live capture: K Numbers has a GAME.right()/GAME.wrong() autoplay hook. Scratch `cap-kn.js <dist> <out>` (build dist with `V2_OUT=... node v2/build.js` in a worktree of PR 602) plays every game: start, every round with what the voice says, one wrong move, end. `live-kn.py <capture> <site> <manifests>` writes `zz-live-kn.json` (later manifests replace earlier). Running now.
+- Next: publish the K Numbers live pictures; then look for the same hooks in K Kriyah / K ABC; then deepen my Extras (all 8 "Needs work": practice 4-6 vs 12-15, check 3 vs 6, mixed review; wood-1 "Who's right?" safety wording; crew-2 pictures).
