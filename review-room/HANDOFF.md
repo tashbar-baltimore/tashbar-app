@@ -28,3 +28,5 @@ Instructions: `review-room/build-kit/HANDOFF-PROMPT.md` (the HoS's handoff, bind
 - The 03 App session (branch claude/charming-shannon-e36b4o) owns the new FX "game-feel" stage for these lessons: its T-0003 sample is approved by the HoS ("Definitely do all this"), and its next step is the same stage for the other story-case lessons, reading their JSON from this branch. This session does NOT build a second stage.
 - For that builder: T-0001 is now version 6 (The Pink Cupcake, new pictures g2-cup-*), T-0003 and T-0006 are version 2 (outside audit: sentence-tap proofs, proofAll, twins, a "because" scene, picAfter, review page). Read the current lesson JSON here, not an older copy.
 - This session's lane: lesson content. BUILDER-BRIEF.md now carries the outside-audit rules for every new lesson. Building T-0033 and T-0034 (one builder), then T-0035/36, then T-0040-43.
+
+- T-0040-43 (compare, Grades 5-8) handed to another builder with build-kit/PROMPT-NEXT-BUILDER.md (lane-c1, own branch). This session merges and publishes its work; do not build those four here.
