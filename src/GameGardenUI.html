@@ -533,8 +533,9 @@
   function shOf(ob, n) { var o = OBJ[ob]; return shadowOf(n, o.h, o.cap); }
   function sbSun(ob) { return 'noon'; }   /* SORT asks only shadow or light: the midday sun (south) throws every shadow north, out behind the thing and toward the camera */
   /* the dark-spot choices: behind the stick (away), toward the sun (front), and beside it at right angles, nudged toward the sun (side: lit for sure) */
+  /* review 7: the 'side' ring leaned toward the sun and read as 'front'; it now stands straight off to the side of the sun's line, on the camera's side (toward +z), so it is clearly neither front nor back */
   function spotAt(d, v) { var sv = sunVec(d.sun), hz = Math.sqrt(sv.x * sv.x + sv.z * sv.z), ux = -sv.x / hz, uz = -sv.z / hz, D = 2.2;
-    var p = v === 'away' ? [ux * D, uz * D] : v === 'front' ? [-ux * D, -uz * D] : [uz * D - ux * 0.6, -ux * D - uz * 0.6]; return [OBJ.post.x + p[0], OBJ.post.z + p[1]]; }
+    var p = v === 'away' ? [ux * D, uz * D] : v === 'front' ? [-ux * D, -uz * D] : (-ux >= 0 ? [uz * D * 1.1, -ux * D * 1.1] : [-uz * D * 1.1, ux * D * 1.1]); return [OBJ.post.x + p[0], OBJ.post.z + p[1]]; }
 
   /* ---------- the sun on its arc ---------- */
   function sunTo(n, ms) { var p = SUN[n] == null ? SUN.noon : SUN[n]; G.sunGo = { from: G.sunA, to: p, t0: now(), ms: G.api.reduce ? 1 : ms }; G.hidden = n === 'none'; }
