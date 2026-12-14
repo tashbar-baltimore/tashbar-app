@@ -369,6 +369,18 @@
     "C68.DIS.04 Buildings That Bend (first paragraph, new case)",
     "C68.POL.02 The Machine That Breathed (first two paragraphs, last case)"
    ]
+  },
+  "T-0035": {
+   "title": "The Polio Pioneers: The Biggest Test in History",
+   "texts": [
+    "C68.POL.04",
+    "C68.POL.03",
+    "C68.CODE.01"
+   ],
+   "also": [
+    "C68.POL.03 Two Doctors, Two Answers: opening lines of its sections, last case alone",
+    "C68.CODE.01 Three Letters Down: opening lines of its sections, new case with help"
+   ]
   }
  }
 }
