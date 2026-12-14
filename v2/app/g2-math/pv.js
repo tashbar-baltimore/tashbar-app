@@ -210,6 +210,12 @@
     for (var i = 0; i < n; i++) { var g = Math.floor(i / 5), k = i % 5, x = g * 46 + 6 + k * 8;
       h += k < 4 ? '<line x1="' + x + '" y1="6" x2="' + x + '" y2="34" stroke="#3a2510" stroke-width="3" stroke-linecap="round"/>' : '<line x1="' + (g * 46 + 2) + '" y1="30" x2="' + (g * 46 + 36) + '" y2="10" stroke="#3a2510" stroke-width="3" stroke-linecap="round"/>'; }
     return h + '</svg>'; };
+
+  /* counters: n round tokens; o.rows=2 shows them as pairs (two rows); o.r x o.c makes an array */
+  PV.toks = function (n, o) { var h = ''; o = o || {};
+    if (o.c) { for (var r = 0; r < o.r; r++) { h += '<div class="tkrow">'; for (var c = 0; c < o.c; c++) h += '<span class="tk"></span>'; h += '</div>'; } return '<div class="tkarr">' + h + '</div>'; }
+    if (o.rows === 2) { var top = Math.ceil(n / 2); h = '<div class="tkrow">'; for (var i = 0; i < top; i++) h += '<span class="tk"></span>'; h += '</div><div class="tkrow">'; for (var j = 0; j < n - top; j++) h += '<span class="tk"></span>'; return '<div class="tkarr">' + h + '</div></div>'; }
+    for (var k = 0; k < n; k++) h += '<span class="tk"></span>'; return '<div class="tkwrap">' + h + '</div>'; };
   PV.part = function (shape, n, o) { o = o || {}; var sh = o.shaded || [], fill = function (i) { return sh.indexOf(i) >= 0 ? (o.color || '#e0a030') : '#fffdf5'; }, att = function (i) { return o.tap ? ' data-pt="' + i + '" style="cursor:pointer"' : ''; },
       w = o.unequal ? (n === 2 ? [.68, .32] : n === 3 ? [.5, .3, .2] : [.4, .3, .18, .12]) : null, out, i, a0 = 0;
     if (shape === 'rect') { out = '<svg viewBox="0 0 320 200" class="part" role="img" aria-label="a tray cut into ' + n + ' parts">'; var x = 10;
@@ -298,6 +304,19 @@
       $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
       $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), it.why || ('This ribbon is ' + L + ' inches. We need ' + it.n + '.')); };
       drawR(); return;
+    }
+    if (it.kind === 'pairs') {   /* tap two counters to pair them; when one or none is left, say odd or even */
+      var sel = -1, pd = [], np = 0, PC = ['#e0452b', '#2c6aad', '#3c9a5f', '#e0a030', '#8a5cc2', '#d4598f', '#2a9d9d', '#9a6a3a'];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="tkwrap" id="tw">' + Array.apply(null, Array(it.n)).map(function (_, i) { return '<button class="tk tkb" data-tk="' + i + '"></button>'; }).join('') + '</div><p class="tcount" id="pc">0 pairs</p><div class="hopbtns" id="oe" style="visibility:hidden"><button class="trade" data-oe="even">Even: no one left</button> <button class="trade" data-oe="odd">Odd: one left over</button></div>');
+      var left = function () { return it.n - pd.length; };
+      $$('[data-tk]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.tk; if (pd.indexOf(i) >= 0) return;
+        if (sel < 0) { sel = i; b.classList.add('sel'); STAGE.tone([[560, .04, .06, 'sine']]); return; }
+        if (sel === i) { sel = -1; b.classList.remove('sel'); return; }
+        var a = $('[data-tk="' + sel + '"]'), col = PC[np % PC.length]; [a, b].forEach(function (x) { x.classList.remove('sel'); x.classList.add('pr'); x.style.background = col; });
+        pd.push(sel, i); np++; sel = -1; STAGE.tone([[660, .05, .08, 'sine']]); $('#pc').textContent = np + (np === 1 ? ' pair' : ' pairs') + (left() === 1 ? ', 1 left' : '');
+        if (left() <= 1) $('#oe').style.visibility = 'visible'; }; });
+      $$('[data-oe]').forEach(function (b) { b.onclick = function () { if (left() > 1) return; var ok = b.dataset.oe === (it.n % 2 ? 'odd' : 'even'); b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.oe, b, it.why); }; });
+      return;
     }
     if (it.kind === 'bset') {   /* build a graph: tap the top of each bar to its number; Check */
       var bv = it.cats.map(function () { return 0; }), bk = it.keep || [];
