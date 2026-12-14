@@ -15,21 +15,31 @@ Source: the full 1.0 list in `docs/one-door/STAFF-FEATURES.md`, plus the parent 
   - Notes: 2 separate systems (staff notes, parent reminders).
 - Parents can write to a teacher, but the answer goes to the boy, not back to the parent.
 
+## HoS decisions (2026-12-14)
+"Okay, go ahead with all this." Plus:
+- **Class lock is number one.** "Teachers are gonna set up their class, and during that time ... the boys that are in their class are gonna be locked out of everything else."
+- **Keep Write my own lesson and uploaded worksheets.** "Definitely do not leave behind ... the teacher is gonna want to maybe sometimes put their own worksheet in."
+- **The canteen kiosk is a very big part.** "That's where they spend their money ... That's the motivation of the whole thing."
+- Two-way parent messages: yes. Parents see Limudei Kodesh progress: no (as in 1.0).
+
 ## 2.0: one door for each job
 
-### Headquarters (staff): 6 rooms
-1. **Today.** One list, "Needs me now": boys stuck or waiting, boys not started, messages, work to check. Start class (lock screens, +10 minutes, end). Tashbar Points sign-off (attendance, on time, work, middos).
+### Headquarters (staff): 7 rooms
+1. **Today.** **Start class first:** pick the class and the lessons or worksheet, and the boys in that class are locked to it (everything else closed) until the teacher ends it or the time runs out (+10 minutes). Then one list, "Needs me now": boys stuck or waiting, boys not started, messages, work to check. Start class (lock screens, +10 minutes, end). Tashbar Points sign-off (attendance, on time, work, middos).
    *Replaces:* Today, Needs me today, Walk-around, Class now, Where boys get stuck, Teach it together.
 2. **My Classes.** Each class and its boys in one grid of squares (where each boy is, by subject). Tap a boy to open his page: his map, his day, level, notes, sign-in code.
    *Replaces:* Progress grid (General Studies and Kodesh), Steps climbed, His map, Mastery map, Gap map, Same-step groups, Set levels (3 places).
 3. **Give Work.** One tool: pick a boy, a group or the class; pick lessons from the shelf; today or a due date; take back; see who is not done.
-   *Replaces:* Assign work, Pin a lesson, Pick for a group, Work for a day, Independent Study, lesson plan "Assign it", course map assign, Calendar.
+   **My own:** write my own lesson (up to 25 questions) and upload or write my own worksheet; both sit on the shelf with the school's lessons, so they are given, locked to and checked the same way.
+   *Replaces:* Write my own lesson, Worksheets, Assign work, Pin a lesson, Pick for a group, Work for a day, Independent Study, lesson plan "Assign it", course map assign, Calendar.
 4. **Check Work.** One inbox of things to score or pass: writing, workbook pages, bechina.
    *Replaces:* Writing inbox, Workbook pages board, Bechina ready list.
 5. **Families.** Two-way messages with parents. One note system: a note can be ticked "share with parents". The Friday message is built from the shared notes and the week (one boy or the whole class, print or send). Report cards.
    *Replaces:* staff Messages, Notes, Shout-outs, Friday family message, Parent report, whole-class parent reports, Report cards, Family contacts.
-6. **Office** (Head and school admin only). People: staff, boys, parents and codes, in one place, with paste-a-list. Classes and the new school year. School settings: schedule, music, prizes, fix points. Store orders. One export.
-   *Replaces:* Staff accounts, Who sees which boys, Add a boy, Schools and families, Paste a class list, Confirm grades, New school year, Classes, parent linking (3 places), Teacher Time, Monthly prizes, Fix points, Store orders, CSV downloads.
+6. **Canteen.** The kiosk at the canteen counter: a boy signs in with his code, the crew taps what he buys, it comes off his money; last sale, void, the day's report, the menu, opening hours, the crew's pre-orders. Boys see the menu and pre-order from My Money.
+   *Replaces:* Canteen kiosk page, Canteen menu and hours, crew orders, Store orders.
+7. **Office** (Head and school admin only). People: staff, boys, parents and codes, in one place, with paste-a-list. Classes and the new school year. School settings: schedule, music, prizes, fix points. One export.
+   *Replaces:* Staff accounts, Who sees which boys, Add a boy, Schools and families, Paste a class list, Confirm grades, New school year, Classes, parent linking (3 places), Teacher Time, Monthly prizes, Fix points, CSV downloads.
 
 ### Parent Clubhouse: 3 rooms
 1. **My Sons.** One card per son: this week (skills mastered, streak, each subject on track or needs help), the teacher's shared notes, the Friday message, report cards.
@@ -44,12 +54,8 @@ Source: the full 1.0 list in `docs/one-door/STAFF-FEATURES.md`, plus the parent 
 - "Right now" switch and opening-time rules (Give Work's today or due date covers it).
 - Every second and third door listed above.
 
-## HOS QUESTIONS (the work goes on with the answer in brackets until he says otherwise)
-- HOS QUESTION: Two-way parent messages are new (in 1.0 the answer goes to the boy). Bring them in? [yes]
-- HOS QUESTION: Should parents see Limudei Kodesh progress too? [no, as in 1.0]
-- HOS QUESTION: Keep "Write my own lesson" and uploaded worksheets? [leave behind]
-- HOS QUESTION: Canteen kiosk in 2.0? [leave behind for now]
-
 ## Next steps
 1. Rooms named as above in the preview (done 2026-12-14).
-2. Build one room at a time, starting with Today and Give Work, on the 2.0 server, each with its preview link.
+1b. Today room built (2026-12-14): Start class (class, up to 12 lessons with his own lessons starred first, 15-90 minutes; crStartClass), Running now (+10 minutes tmExtend, End class crEndClass), Needs me now (sgNow, only his classes, every minute). A locked boy (tmMine) sees only "My Class" with its lessons; every other door does nothing. Preview codes: 7777 staff, 1111 a locked boy. Lessons do not run inside 2.0 yet, so a locked boy sees the lesson names only. Open: the other doors still show their names on the palace while he is locked.
+2. Build in this order, each with a preview link: Today with Start class (class lock), Give Work with My own lessons and worksheets, Canteen, then the rest.
+3. 2.0 uses the same school server; it may call only the functions on `API_ALLOW` in `src/ApiRoute.js`. The canteen kiosk calls (cnKiosk*) are not on it yet: adding them is a separate 1.0 pull request.
