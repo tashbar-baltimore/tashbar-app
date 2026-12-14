@@ -466,17 +466,47 @@ S.push(()=>{shell(`<p class="kick">Your turn · 3 of 3</p><h2>What went wrong?</
  <p class="cmd">Tap the reason.</p><div class="who" style="grid-template-columns:1fr"><button data-r="1">He read the number after the end, not the number it passed.</button><button data-r="0">He counted the quarter lines wrong.</button><button data-r="0">He forgot to hook the tape.</button></div><p class="fb" id="fb"></p>`);
  let m=0;document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const fb=$('#fb');if(b.dataset.r=='1'||m>=1){if(b.dataset.r=='1')b.classList.add('tile','yes');fb.className='fb ok';fb.textContent='Yes! It passed the 4, then stops at the ½ line. 4 and ½ inches.';log.you.push(m==0&&b.dataset.r=='1');document.querySelectorAll('[data-r]').forEach(x=>x.disabled=true);$('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="next">Next</button></div>');$('#next').onclick=go;}else{m++;fb.className='fb no';fb.textContent='Not yet. Look at the red line. Which number is just before it?';}});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs for Yosef. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
-S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>Measure the middle shelf</h2>${mission(3)}<div id="ex"></div>`);exercise($('#ex'),5.75,'check',(ok,ans)=>{log.check.push({len:5.75,ok,ans});if(ok)have.add(3);go();});});
-S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>Read Yosef's tape</h2>${mission(4)}<p class="say">Yosef pulled the tape on the base. He needs your sharp eyes. <mark>Read it</mark> for him.</p><div id="ex"></div>`);exercise($('#ex'),7.25,'check',(ok,ans)=>{log.check.push({len:7.25,ok,ans});if(ok)have.add(4);go();},{pre:true});});
-S.push(()=>{const L=[1.75,1.5,1.25];shell(`<p class="kick">Check · 3 of 3 · no hints</p><h2>Find the front lip</h2>${mission(5)}<p class="say">Last piece! The front lip is <mark>1 and ½ inches</mark>. Three little pieces sit on the bench.</p><p class="cmd">Tap the 1 and ½ inch piece.</p>
+const fm=l=>say(Math.floor(l),Math.round((l%1)*4));
+const readIt=(len,h,s,why)=>({h,s,svg:`<div class="panel">${tape({len,hooked:true,pulled:len+1.6,end:true,caseOn:false,from:-.4,to:len+2})}${zoomBox(len)}</div>`,q:'How long is the board?',
+ t:[fm(len),fm(len+.25),fm(Math.floor(len)+1+(len%1))],r:0,no:{1:'One line too far. Count the lines after the number again.',2:'That is the number after the end. Use the number it passed.'},why:why||`It passed the ${Math.floor(len)}${len%1?', then stops at the '+FR[Math.round((len%1)*4)]+' line':' and stops right on it'}. ${fm(len)}.`});
+const measureRun=(len,h,s,o)=>({h,run:(K,cb,mode)=>{shell(K+(s?`<p class="say">${s}</p>`:'')+'<div id="ex"></div>');exercise($('#ex'),len,mode||'check',(ok,ans)=>cb(ok,ok?`You read ${fm(len)}.`:`The board was ${fm(len)}.${ans?' You said '+ans+'.':''}`),o);}});
+const shelfRun=(i,len,o)=>({h:'Board '+(i+1)+': '+PIECES[i].n,run:(K,cb)=>{shell(K+mission(i)+(o&&o.pre?'<p class="say">Yosef pulled the tape already. <mark>Read it</mark> for him.</p>':'')+'<div id="ex"></div>');exercise($('#ex'),len,'check',(ok,ans)=>{if(ok)have.add(i);cb(ok,ok?`${fm(len)}. It fits the shelf.`:`It was ${fm(len)}.${ans?' You said '+ans+'.':''}`);},o);}});
+const lipRun=(want,L)=>({h:'Find the front lip',run:(K,cb)=>{shell(K+mission(5)+`<p class="say">The front lip is <mark>${fm(want)}</mark>. Three little pieces sit on the bench.</p><p class="cmd">Tap the ${fm(want)} piece.</p>
  <div class="lineup">${L.map((l,j)=>`<button class="pick" data-pk="${j}">${tape({len:l,hooked:true,pulled:l+.7,from:-.3,to:2.7,caseOn:false,end:true,aria:'A small piece with a tape'})}<span>Piece ${'ABC'[j]}</span></button>`).join('')}</div><p class="fb" id="fb"></p>`);
- pickRow(0,1,'','',ok=>{const pk=+document.querySelector('.pick.on').dataset.pk;log.check.push({len:1.5,ok,ans:say(Math.floor(L[pk]),Math.round((L[pk]%1)*4))});if(ok)have.add(5);setTimeout(go,350);},true);});
+ pickRow(0,L.indexOf(want),'','',ok=>{if(ok)have.add(5);setTimeout(()=>cb(ok,`The lip is ${fm(want)}: it passed the 1, then stops at the ${FR[Math.round((want%1)*4)]} line.`),350);},true);}});
+practice([
+ {name:'Read the tape',items:[readIt(3.25,'The drawer front'),readIt(5.5,'The step'),readIt(2.75,'A little block'),readIt(6,'The side board'),readIt(4.25,'The peg'),readIt(7.5,'The long brace')]},
+ {name:'Measure it yourself',items:[measureRun(6.75,'The shelf back'),measureRun(3.5,'The short peg','Hook it, pull it, read it.'),measureRun(8.25,'The top rail'),measureRun(4.75,'The little door'),measureRun(5.25,'The base strip'),measureRun(2.5,'The wedge')]},
+ {name:'Think like a builder',items:[
+  {h:'Which is longer?',s:'Two boards: <mark>4 and ¾</mark> inches and <mark>4 and ½</mark> inches.',q:'Which one is longer?',t:['4 and ¾','4 and ½','They are the same'],r:0,why:'¾ is three quarters. ½ is only two. So 4 and ¾ is longer.'},
+  {h:'Cut a little off',s:'A board is <mark>5 and ¾</mark> inches. Yosef cuts <mark>¼ inch</mark> off.',q:'How long is it now?',t:['5 and ½','5 and ¼','6'],r:0,why:'Take away one quarter: ¾ becomes ½. 5 and ½ inches.'},
+  {h:'Will it fit?',s:'The space is <mark>7 and ¼</mark> inches.',q:'Which board fits?',t:['7 and ¼','7 and ½','7'],r:0,no:{1:'7 and ½ is too long. It won\'t go in.',2:'7 leaves a gap.'},why:'The board must match the space exactly.'},
+  {h:'A sagging tape',s:'Moshe hooks the tape. It <mark>sags</mark> in the middle.',q:'His number will be...',t:['A little too long','Exactly right','A little too short'],r:0,why:'The sag uses up extra tape. Pull it straight and flat.'},
+  {h:'Measure twice',s:'You measure twice. You get <mark>6 and ½</mark>, then <mark>6 and ¾</mark>.',q:'What now?',t:['Measure a third time, slowly','Pick the bigger one','Cut it and see'],r:0,why:'Two numbers mean one is wrong. Measure again before you cut.'},
+  {h:'The wiggly hook',s:'The metal hook at the end <mark>wiggles</mark> a little.',q:'Is the tape broken?',t:['No. It slides on purpose','Yes. Throw it away'],r:0,why:'The hook slides by its own thickness. Then hooking and pushing both read right.'}]}
+],{h:'Fifteen jobs, three levels',s:'Number first, then the line. Let\'s make it <mark>fast and sure</mark>.'});
+mixed([
+ {from:'Lesson 1',h:'Before you measure',s:'Yosef is cutting at the table saw right next to you.',q:'What do you need?',t:['Glasses and ear muffs','Nothing. You\'re only measuring'],r:0,why:'Near a running saw, chips fly and noise hurts. Gear on.'},
+ Object.assign(readIt(3.75,'Today: read it'),{from:'Today'}),
+ {from:'Lesson 1',h:'A tape on the floor',s:'Someone left a tape measure in the walkway.',q:'Which check is that?',t:['Floor','Bench','Me'],r:0,why:'Anything in the walkway fails the floor check. Pick it up.'},
+ {from:'Today',h:'Rolling it back',s:'You are done measuring.',q:'How does the tape go back?',t:['Slowly, guided by your hand','Let it snap back fast'],r:0,why:'A fast tape whips. Its edge can cut. Guide it back slowly.'}
+],{h:'Mix it up',s:'Last lesson and this one, <mark>together</mark>. Four quick ones.'});
+checkSets(
+ [shelfRun(3,5.75),shelfRun(4,7.25,{pre:true}),lipRun(1.5,[1.75,1.5,1.25]),
+  Object.assign(readIt(2.25,'Read this one'),{}),
+  {h:'Which is longer?',s:'<mark>3 and ½</mark> inches or <mark>3 and ¾</mark> inches?',q:'Which is longer?',t:['3 and ¾','3 and ½','They are the same'],r:0,why:'Three quarters beat two quarters. 3 and ¾ is longer.'},
+  {h:'A slanted tape',s:'Avi lays the tape <mark>slanted</mark> across the board.',q:'His number will be...',t:['Too long','Just right','Too short'],r:0,why:'A slanted tape crosses more than the board. Lay it straight along the edge.'}],
+ [shelfRun(3,4.25),shelfRun(4,6.5,{pre:true}),lipRun(1.75,[1.5,1.25,1.75]),
+  Object.assign(readIt(7.75,'Read this one'),{}),
+  {h:'Will it fit?',s:'The space is <mark>5 and ½</mark> inches.',q:'Which board fits?',t:['5 and ½','5 and ¾','5 and ¼'],r:0,why:'It must match the space exactly: 5 and ½.'},
+  {h:'Cut a little off',s:'A board is <mark>3 and ½</mark> inches. Cut <mark>¼ inch</mark> off.',q:'How long now?',t:['3 and ¼','3','3 and ¾'],r:0,why:'Take away one quarter: ½ becomes ¼. 3 and ¼ inches.'}],
+ 'Six jobs for Yosef. <mark>No hints</mark>. Get 5 right and you pass. You\'ve got this!');
 
-S.push(()=>{const right=log.check.filter(c=>c.ok).length;
- shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 3</div><h2>${right==3?'You can read a tape measure!':right==2?'Almost there!':'Let\'s practice once more.'}</h2></div>
+S.push(()=>{const right=checkRight(),n=log.check.length,pass=right>=n-1;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of ${n}</div><h2>${pass?'You can read a tape measure!':'Let\'s practice once more with Rabbi Gold.'}</h2></div>
  <div class="panel" style="text-align:center"><div style="max-width:220px;margin:0 auto">${shelfSVG(have.size==6)}</div><p>${have.size==6?'Every board fits. Yosef\'s shelf is built, and his sefarim have a home!':'Dashed boards need measuring again. Measure twice, cut once!'}</p></div>
- <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} The board was ${say(Math.floor(c.len),Math.round((c.len%1)*4))}. ${c.ok?'':'You said '+c.ans+'.'}</li>`).join('')}</ul></div>
+ <p class="tag" style="text-align:center">Practice: ${log.practice} right · Check: ${right} of ${n}${log.tries>1?' on the new set':''}</p>
+ ${checkList()}
  <div class="goal"><b>I can</b> read a tape measure to the quarter inch.</div>
  <div class="panel"><h3>At home, with a grown-up</h3><p>Measure a book, a shoe box and a shelf. Write each number down. Then measure each one again. Do the numbers match? Let the tape roll back slowly: its edge can cut. Weekdays only: no measuring on Shabbos or Yom Tov.</p></div>
  <p class="tag">Tomorrow: two boards from today come back as a warm-up. Next lesson: Mark It Square.</p>
@@ -517,15 +547,18 @@ function askItem(it,kick,mode,done){
   if(ok){fb.className='fb ok';fb.innerHTML='<b>Yes!</b> '+it.why;}
   else{b.classList.add('no');fb.className='fb no';fb.innerHTML='<b>Not this one.</b> '+((it.no&&it.no[pk])?it.no[pk]+' ':'')+it.why;}
   $('#anav').innerHTML=`<button class="go" id="anext">${ok?'Next':'Try a fresh one'}</button>`;$('#anext').onclick=()=>done(ok);});}
+/* a learn-mode item: a question, or a hands-on run (it.run(kickHtml, cb(ok), 'you'); the tool gives its own hints and its own Next) */
+function doItem(it,kick,cb){if(!it.run){askItem(it,kick,'learn',cb);return;}
+ window.__ai=null;it.run(`<p class="kick">${kick}</p><h2>${it.h||''}</h2>`,ok=>cb(ok),'you');}
 function practice(levels,intro){
  S.push(()=>shell(`<p class="kick">Practice</p><h2>${intro.h}</h2><p class="say">${intro.s}</p><div class="panel"><ul class="steps">${levels.map((l,i)=>`<li><b>Level ${i+1}: ${l.name}.</b> ${l.items.length>=5?5:l.items.length} jobs.</li>`).join('')}</ul></div><p class="tag">Miss one? You'll see why, then get a fresh one.</p>`,'Start Level 1'));
  S.push(()=>{let L=0,k=0,q,sp,right=0;const start=()=>{q=levels[L].items.slice(0,5);sp=levels[L].items.slice(5);k=0;};start();
   const step=()=>{if(k>=q.length){if(L+1<levels.length){const done=L;L++;start();shell(`<div class="done"><p class="kick">Practice</p><div class="big">Level ${done+1} ✓</div><h2>On to Level ${L+1}: ${levels[L].name}</h2></div>`,`Start Level ${L+1}`);$('#next').onclick=step;return;}
     log.practice=right;go();return;}
-   const it=q[k];askItem(it,`Practice · Level ${L+1}: ${levels[L].name} · ${k+1} of ${q.length}`,'learn',ok=>{if(ok)right++;else if(sp.length)q.splice(k+1,0,sp.shift());k++;step();});};
+   const it=q[k];doItem(it,`Practice · Level ${L+1}: ${levels[L].name} · ${k+1} of ${q.length}`,ok=>{if(ok)right++;else if(sp.length)q.splice(k+1,0,sp.shift());k++;step();});};
   step();});}
 function mixed(items,intro){
- S.push(()=>{let k=0;const step=()=>{if(k>=items.length){go();return;}const it=items[k];askItem(it,`Mixed review · ${k+1} of ${items.length}${it.from?' · '+it.from:''}`,'learn',()=>{k++;step();});};
+ S.push(()=>{let k=0;const step=()=>{if(k>=items.length){go();return;}const it=items[k];doItem(it,`Mixed review · ${k+1} of ${items.length}${it.from?' · '+it.from:''}`,()=>{k++;step();});};
   shell(`<p class="kick">Mixed review</p><h2>${intro.h}</h2><p class="say">${intro.s}</p>`,'Go');$('#next').onclick=step;});}
 function checkSets(A,B,intro){
  S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">${intro||'Six jobs. <mark>No hints</mark>. Get 5 right and you pass. You\'ve got this!'}</p>`,'Start the check'));
