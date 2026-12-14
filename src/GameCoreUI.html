@@ -103,7 +103,7 @@
       '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(640px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
       '#tlg .tlg-ui.tlg-fin #tlg-card,#tlg .tlg-ui.tlg-fin .tlg-pad{opacity:0;transition:opacity .12s;pointer-events:none}' +   /* review 18 #10 (G-E1X): a quick step aside (it took .25 s, and a frame showed a see-through card and a muddy Check over the finale) */
       '#tlg .tlg-q{font-size:min(clamp(44px,8vh,76px),11vw);font-weight:700;letter-spacing:1px;line-height:1.1;white-space:nowrap}',
-      '#tlg .tlg-q .tlg-in{display:inline-block;min-width:1.6em;border-bottom:5px solid #e8b53a;color:#1d5fa8}#tlg .tlg-q .tlg-in.fix{color:#1d2b3a;border-color:#1f8a4c}#tlg .tlg-typed{font-size:22px;font-weight:600;color:#5a4a4a;margin-top:10px}#tlg .tlg-typed s{color:#b33a3a;text-decoration:none;padding:0 .14em;background:linear-gradient(to top right,transparent calc(50% - 1.5px),#b33a3a calc(50% - 1.5px),#b33a3a calc(50% + 1.5px),transparent calc(50% + 1.5px))}',
+      '#tlg .tlg-q .tlg-in{display:inline-block;min-width:1.6em;border-bottom:5px solid #e8b53a;color:#1d5fa8}#tlg .tlg-q .tlg-in.fix{color:#1d2b3a;border-color:#1f8a4c}#tlg .tlg-typed{font-size:22px;font-weight:600;color:#5a4a4a;margin-top:10px}#tlg .tlg-typed s{color:#b33a3a;font-size:1.6em;font-weight:800;vertical-align:-.12em;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:rgba(179,58,58,.55);padding:0 .1em}',
       '#tlg .tlg-sub{font-size:17px;color:#55657c;margin-top:4px;min-height:22px}',
       '#tlg .tlg-card.ok{transform:scale(1.04)}#tlg .tlg-card.no{animation:tlgShake .35s}',
       '@keyframes tlgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}',
@@ -655,7 +655,7 @@
       '<div class="tlg-stars" aria-label="' + stars.filter(Boolean).length + ' of 3 stars">' + stars.map(function (x) { return '<span class="' + (x ? '' : 'off') + '">★</span>'; }).join('') + '</div>' +
       '<div class="tlg-stats">' + k.box('prog', 'Right', oks.length + ' of ' + R.answers.length) + (med ? k.box('rank', 'Speed', (med / 1000).toFixed(1) + ' seconds a ' + w('item')) : '') + k.box('money', 'Earned', money(res.cents)) + '</div>' +
       lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') +
-      '<p style="font-size:14px;color:#617088">Get a star for: 9 out of 10 right. Fast enough. No help.</p>' +
+      '<p style="font-size:14px;color:#617088">Get a star for: ' + (R.answers.length >= 10 ? Math.ceil(R.answers.length * 0.9) + ' of ' + R.answers.length : '9 out of 10') + ' right. Fast enough. No help.</p>' +
       '<div class="tlg-acts">' + (enough ? k.main('Back to my list', 'data-tlg="close"') + (S.view.cur ? k.quiet('One more ' + w('round'), 'data-tlg="play"') : '') : (S.view.cur ? k.main('Next ' + w('round'), 'data-tlg="play"') : '') + k.quiet('My ' + w('trail'), 'data-tlg="map"')) + (mastered || res.bossWon ? kingdomBtn('See it in my Kingdom') : '') + '</div></div>');
   }
   function how() {
