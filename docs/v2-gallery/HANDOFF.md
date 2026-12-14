@@ -81,3 +81,8 @@ HoS: "This is what I was talking about the whole entire time ... We need to inte
   4. Screenshot, republish the Extras Review Room, and show the HoS.
 - **Meanwhile:** start the reading lessons (comprehension Review Rooms, branch `claude/focused-cerf-9arl4f`). Plan each lesson's scenes, then order their art set the same way.
 - Master prompt for other builders: `docs/LESSON-STAGE-PROMPT.md`.
+
+## 2026-12-14 Reading sample on the new stage (done)
+- T-0003 (Grade 3, Prove It, Clock Tower) on the new stage: https://claude.ai/artifact/QAkWXpGhRbmhaitrQ5WrLb
+- Files: docs/v2-gallery/reading-stage/ (kid.css, kid.js, README). Only two files added to the player; the player itself is unchanged.
+- Next: wait for the HoS's look at it; meanwhile plan the reading world kit (one order: library, clubhouse, desk, notebook, badges) per LESSON-STAGE.md, then writing. Hammer scene still waits for art EX-WOOD-9..18.
