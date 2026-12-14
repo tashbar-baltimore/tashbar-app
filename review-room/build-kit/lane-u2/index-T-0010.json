@@ -1,0 +1,153 @@
+{
+ "job": "T-0010",
+ "file": "lessons/T-0010.json",
+ "subject": "Reading",
+ "grade": "3",
+ "unit": "Grade 3 · Reading Literature",
+ "kind": "Story Case",
+ "title": "Moral of the Story: the hard choice and what it teaches",
+ "from1": "READ.LIT.L04.01 “Moral of the Story”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-13",
+ "summary": "Grade 3 step of the “Lesson of the story” ladder. He rereads the whole book The Turtle in the Puddle and fills Pickle's moral card: the hard part, the choice, the moral. Each question is pick and prove. Then he finds the moral of a new story with help, and of one he has never seen, alone.",
+ "changes": [
+  "He reads a whole real book, not one-line made-up stories.",
+  "One job runs the lesson: fill the moral card (Hard part, The choice, Moral).",
+  "Every question is pick and prove.",
+  "Wrong morals are things that happen in the story, or a rule only for this boy, so he learns a moral is a lesson for everyone.",
+  "Watch me uses 1.0's own kite story (Meir and Yehuda), once.",
+  "The last check is a story he has never seen, no hints. Tomorrow's check is another new story.",
+  "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 2 page (how does the story end? Ari's kite; kite photo shown after he answers).",
+  "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the book pages, and after the new story).",
+  "v2: a build-the-because scene before Moral found: why Eli let Pickle go, with Pickle's nose pointing at the pond as proof.",
+  "v2: hook line and the moral hint cut to 20 words or fewer.",
+  "v2: wrong choices rewritten (true in the story but not the answer) so the right choice is the longest in only 3 of 13 questions; two right answers said as conclusions."
+ ],
+ "kept": [
+  "The same skill and path place (234).",
+  "1.0's chain: problem, choice, ending, moral.",
+  "1.0's kite story.",
+  "A moral is for everyone, not just the boy in the story."
+ ],
+ "open": [
+  "The book is a Grade 2 book. A Grade 3 moral story may need writing or ordering.",
+  "1.0 ends with a written moral (Chaim gives his chair). v1 leaves writing out.",
+  "1.0's “combine even when” step is not here.",
+  "The new, last and tomorrow stories were written for this lesson and need a fairness check.",
+  "The finish screen says “Last case”, which is odd for a story lesson (player label, reported)."
+ ],
+ "before": {
+  "teach": {
+   "text": "A kite hook (Meir breaks Yehuda's kite), then a chain organizer: problem, choice, ending, moral.",
+   "note": "From the 1.0 source (src/U_G3_READ_LIT.html). No screenshot."
+  },
+  "practice": {
+   "text": "A web for Akiva's story, an evidence tap in Dani's extra money story, and a “combine: even when” step. All short made-up stories.",
+   "note": "From the 1.0 source (src/U_G3_READ_LIT.html). No screenshot."
+  },
+  "miss": {
+   "text": "A fixed hint line for each item. It does not change with his answer.",
+   "note": "From the 1.0 source (src/U_G3_READ_LIT.html). No screenshot."
+  },
+  "check": {
+   "text": "Write the moral of Chaim's chair story. No proof from a text.",
+   "note": "From the 1.0 source (src/U_G3_READ_LIT.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0010-after-teach.png",
+   "note": "Watch me, once: the kite story. The proof lights up, then the moral, for everyone."
+  },
+  "practice": {
+   "note": "He picks what makes it hard for Eli, taps the proof, and “Hard part” fills the card."
+  },
+  "miss": {
+   "note": "He picked “The turtle bites his finger.” The hint asks what Eli asks and what Abba says."
+  },
+  "check": {
+   "img": "shots/T-0010-after-check.png",
+   "note": "Last story, alone: Avi's cupcakes, never seen, no hints, the picture hidden until he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 had the right steps but used tiny made-up stories and ended with writing the app can't check. v1 has him find a moral in a whole book and prove it, then do it alone on a new story. Ready for review. The book is easy for Grade 3, so it needs a harder text before 2.0.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 3 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: problem, choice, moral",
+     "Yes, in a whole book",
+     "Find the central message or moral and explain how details carry it (RL.3.2)"
+    ],
+    [
+     "Reading",
+     "Short made-up stories",
+     "About 395 words: a whole book plus 3 new stories",
+     "A whole Grade 3 story"
+    ],
+    [
+     "Questions",
+     "Organizers, a tap, a written moral",
+     "11 pick-and-prove questions",
+     "Each moral proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "A written moral, not checked",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 10–12 minutes",
+     "About 14 minutes",
+     "One Grade 3 lesson"
+    ],
+    [
+     "Pictures",
+     "Few",
+     "The book's own pictures plus library pictures",
+     "Pictures that show the story"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "Partly. The skill work is right for Grade 3 (moral vs. event, everyone vs. one boy), but the book is a Grade 2 text. A Grade 3 book would make it a real step up from T-0009."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 14 minutes by the checker (395 words at 70 words a minute, plus 11 questions). Just enough. A longer Grade 3 book would bring it to 18–20."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 Retell It (T-0009), G3 Moral of the Story (this), G4 What Did He Learn?, G5 Summary with a Theme, G6 Plot and Theme, G7 Theme Tracker, G8 What It Means to Me."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Book: The Turtle in the Puddle, chapters 1–3 (Tashbar original; pictures made for Tashbar Baltimore with an AI image tool, owned by the school).",
+     "Kite photo: art library (licence in art/CATALOG.md).",
+     "Other pictures: Tashbar art library (school-made).",
+     "Watch me story from 1.0. New, last and tomorrow stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}

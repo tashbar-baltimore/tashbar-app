@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 2 'The lesson of the story', step 2. He reads a whole library chapter book and fills a moral card: the hard part, the choice, and the moral. He proves each one with the book's words. Watch me shows it once on a short story. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0010",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
   "unit": "Grade 3 · Reading Literature",
   "pathPosition": "Grade 3 reading, path position 234, READ.LIT.L04.01, after the Clock Tower lessons begin (T-0003 is at 227).",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-13",
+  "lastChanged": "2026-12-14",
   "from1": {
    "lessonId": "READ.LIT.L04.01",
    "title": "Moral of the Story",
@@ -69,8 +69,32 @@
    "pic": "g2-turtle-cover",
    "alt": "After the rain, Eli and Shmuli crouch by a shining puddle where a small green turtle peeks out.",
    "title": "What does the story teach?",
-   "say": "Every good story hides a lesson for everyone: a moral. To find it, look for the hard choice, and how it ends. Read The Turtle in the Puddle and prove its moral.",
+   "say": "Every good story hides a lesson for everyone: a moral. Find the hard choice and how it ends.",
    "button": "Open the book"
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 2",
+   "pic": "striped-kite-with-tail",
+   "alt": "A striped kite with a long tail flying in the sky.",
+   "picAfter": true,
+   "text": "Ari's kite got stuck in a tall tree. He pulled the string, but it would not come down. Then Abba brought a ladder. At last, the kite flew again.",
+   "ask": {
+    "q": "How does the story end?",
+    "choices": [
+     "Ari's kite is back up in the air.",
+     "Ari's kite is stuck high in a tree.",
+     "Abba brings a ladder to help."
+    ],
+    "answer": "Ari's kite is back up in the air.",
+    "proof": [
+     "At last, the kite flew again."
+    ],
+    "pickHint": "A story has a beginning, a middle and an end. Which part tells how it turned out?",
+    "hint": "Find the words that show the last thing that happened.",
+    "showWhy": "At last tells the end: the kite flew again. The tree was the beginning. The ladder was the middle.",
+    "kind": "review: retell beginning, middle, end (Grade 2, T-0009)"
+   }
   },
   {
    "type": "tip",
@@ -142,7 +166,16 @@
    "ask": {
     "q": "What wiggled under the water?",
     "answer": "a little turtle",
-    "hint": "Read what Shmuli saw when he bent down."
+    "hint": "Read what Shmuli saw when he bent down.",
+    "twin": {
+     "text": "Dov heard a rustle in the bushes. He pushed the leaves apart. Out hopped a tiny brown bird!",
+     "q": "What made the rustle?",
+     "answer": "a tiny brown bird",
+     "also": [
+      "brown bird"
+     ],
+     "hint": "Read what Dov found when he pushed the leaves apart."
+    }
    }
   },
   {
@@ -153,11 +186,11 @@
    "ask": {
     "q": "What makes this hard for Eli?",
     "choices": [
-     "He wants it for his own, but it belongs in a pond.",
-     "The turtle bites his finger.",
-     "Abba is angry at him."
+     "He wants a pet, but it belongs in the wild.",
+     "Abba is angry that Eli jumped in the puddle.",
+     "The turtle is too small to live in a tub."
     ],
-    "answer": "He wants it for his own, but it belongs in a pond.",
+    "answer": "He wants a pet, but it belongs in the wild.",
     "proof": [
      "Can we keep him?",
      "A turtle needs a pond."
@@ -165,7 +198,22 @@
     "pickHint": "What does Eli ask? What does Abba say a turtle needs?",
     "hint": "Tap what Eli wants, or what Abba says the turtle needs.",
     "slot": "problem",
-    "fill": "Keep it? It needs a pond."
+    "fill": "Keep it? It needs a pond.",
+    "twin": {
+     "text": "“Can I take the puppy home?” asked Yaakov. Mrs. Katz shook her head. “He is not mine to give. His owner is looking for him.”",
+     "q": "What makes this hard for Yaakov?",
+     "choices": [
+      "He wants the puppy, but it is someone else's.",
+      "Mrs. Katz is angry that he asked.",
+      "The puppy is too big to carry home."
+     ],
+     "answer": "He wants the puppy, but it is someone else's.",
+     "proof": [
+      "Can I take the puppy home?",
+      "His owner is looking for him."
+     ],
+     "hint": "Find what Yaakov wants. Then find whose puppy it really is."
+    }
    }
   },
   {
@@ -197,7 +245,22 @@
      "The boys began to giggle."
     ],
     "pickHint": "Read how the boys acted when Pickle ate.",
-    "hint": "Tap what the boys did when Pickle took a big bite."
+    "hint": "Tap what the boys did when Pickle took a big bite.",
+    "twin": {
+     "text": "Zevi's new fish swam in a circle. Zevi pressed his nose to the glass. He smiled and called Ima to come and see.",
+     "q": "How does Zevi feel about his new fish?",
+     "choices": [
+      "He is glad to have him.",
+      "He is afraid of the fish.",
+      "He wishes Ima would take it away."
+     ],
+     "answer": "He is glad to have him.",
+     "proof": [
+      "Zevi pressed his nose to the glass.",
+      "He smiled and called Ima to come and see."
+     ],
+     "hint": "Look at what Zevi does with his face. What does that show?"
+    }
    }
   },
   {
@@ -215,8 +278,8 @@
     "q": "Why is Eli upset?",
     "choices": [
      "His pet is missing.",
-     "His boots are wet.",
-     "Hop ate his apple."
+     "His boots got wet in the big puddle.",
+     "Hop scared Pickle into his shell."
     ],
     "answer": "His pet is missing.",
     "proof": [
@@ -224,7 +287,22 @@
      "Pickle is gone!"
     ],
     "pickHint": "Read what Eli found in the tub.",
-    "hint": "Tap the words that tell what was in the tub, or what Eli called."
+    "hint": "Tap the words that tell what was in the tub, or what Eli called.",
+    "twin": {
+     "text": "Chaim went out to get his bike. The bike rack was empty. “My bike is gone!” he cried.",
+     "q": "Why is Chaim upset?",
+     "choices": [
+      "Someone took his ride.",
+      "His bike has a flat tire.",
+      "The rack is broken."
+     ],
+     "answer": "Someone took his ride.",
+     "proof": [
+      "The bike rack was empty.",
+      "My bike is gone!"
+     ],
+     "hint": "Read what Chaim found at the rack, and what he cried out."
+    }
    }
   },
   {
@@ -241,17 +319,32 @@
    "ask": {
     "q": "What is Pickle looking for?",
     "choices": [
-     "His real home, the pond",
+     "The water he came from",
      "More apple to eat",
      "A place to hide from Hop"
     ],
-    "answer": "His real home, the pond",
+    "answer": "The water he came from",
     "proof": [
      "His little nose pointed right at the pond.",
      "He wants to go home,"
     ],
     "pickHint": "Where is his nose pointing? What does Shmuli say?",
-    "hint": "Tap where Pickle's nose points."
+    "hint": "Tap where Pickle's nose points.",
+    "twin": {
+     "text": "The kitten sat by the window all day. Her eyes followed the big cat across the street. “She misses her mother,” said Ima.",
+     "q": "What is the kitten looking for?",
+     "choices": [
+      "To be with her mom again",
+      "A bird to chase outside",
+      "A sunny spot to sleep in"
+     ],
+     "answer": "To be with her mom again",
+     "proof": [
+      "Her eyes followed the big cat across the street.",
+      "She misses her mother,"
+     ],
+     "hint": "Where do her eyes go? What does Ima say about her?"
+    }
    }
   },
   {
@@ -263,8 +356,8 @@
     "q": "What do the boys choose to do?",
     "choices": [
      "Let him go back where he belongs",
-     "Put him back in the tub",
-     "Give him to Dov"
+     "Keep him in the tub one more day",
+     "Look for him under the table again"
     ],
     "answer": "Let him go back where he belongs",
     "proof": [
@@ -273,7 +366,21 @@
     "pickHint": "Where did they take him?",
     "hint": "Tap the words that tell where they took Pickle.",
     "slot": "choice",
-    "fill": "Back to the pond"
+    "fill": "Back to the pond",
+    "twin": {
+     "text": "Yossi found a lost dog with a tag on its collar. He wanted to keep the dog. Instead, he walked it to the address on the tag.",
+     "q": "What does Yossi choose to do?",
+     "choices": [
+      "Bring the dog back to its owner",
+      "Keep the dog as his own pet",
+      "Leave the dog where he found it"
+     ],
+     "answer": "Bring the dog back to its owner",
+     "proof": [
+      "Instead, he walked it to the address on the tag."
+     ],
+     "hint": "Find the word that shows he changed his mind. Where did he go?"
+    }
    }
   },
   {
@@ -293,11 +400,64 @@
      "Bye, Pickle! Come and visit!",
      "It looked like a wave."
     ],
-    "pickHint": "Eli wanted to keep Pickle. What did he choose? How did it end for Pickle, and for Eli? A moral fits everyone.",
+    "pickHint": "He wanted to keep Pickle, but chose the pond. How did it end? A moral fits everyone.",
     "hint": "How did it end? Tap the words that show the goodbye was a happy one.",
     "slot": "moral",
-    "fill": "Do what is best for him"
+    "fill": "Do what is best for him",
+    "twin": {
+     "text": "Ari had saved up for a new ball. Then his little brother's ball rolled into the lake. Ari gave him the new ball. His brother hugged him tight.",
+     "q": "Which moral fits Ari's story?",
+     "choices": [
+      "Give to others, even when you want the thing yourself.",
+      "Never play ball near a lake.",
+      "Little brothers lose everything."
+     ],
+     "answer": "Give to others, even when you want the thing yourself.",
+     "proof": [
+      "Ari gave him the new ball.",
+      "His brother hugged him tight."
+     ],
+     "hint": "What did Ari give up? How did it end? A moral fits everyone."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "g2-turtle-c3p3",
+   "alt": "Shmuli kneels at a glass door and points at Pickle, who looks out at a pond.",
+   "q": "Why did Eli let Pickle go? Say it with proof.",
+   "answers": [
+    {
+     "t": "Eli saw that Pickle belonged in the pond",
+     "ok": true
+    },
+    {
+     "t": "Eli was tired of feeding Pickle",
+     "why": "The boys giggled when Pickle ate. They liked feeding him."
+    },
+    {
+     "t": "Hop the bunny scared Pickle away",
+     "why": "Pickle hid from Hop, but he was found at the back door."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "His little nose pointed right at the pond.",
+     "ok": true,
+     "why": "Pickle showed where he wanted to be."
+    },
+    {
+     "t": "They looked in Eli's boots.",
+     "why": "That is where they searched, not why they let him go."
+    },
+    {
+     "t": "Eli gave Pickle a bit of apple.",
+     "why": "That is about feeding him, not about letting him go."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -317,8 +477,8 @@
      "q": "What hard choice does Naftali face?",
      "choices": [
       "Hide what he did, or tell Zeidy",
-      "Buy a new mug or not",
-      "Which pen to write with"
+      "Write to Zeidy, or tell him face to face",
+      "Buy a new mug or not"
      ],
      "answer": "Hide what he did, or tell Zeidy",
      "proof": [
@@ -328,13 +488,27 @@
      "hint": "Tap what Naftali could have done with the pieces.",
      "slot": "choice",
      "icon": "glass",
-     "label": "The choice:"
+     "label": "The choice:",
+     "twin": {
+      "text": "Moshe spilled juice on Abba's papers. Nobody was home. He could wipe it up and say nothing. Instead, he told Abba what happened.",
+      "q": "What hard choice does Moshe face?",
+      "choices": [
+       "Keep it quiet, or tell Abba",
+       "Wipe the papers, or leave them wet",
+       "Drink more juice, or stop"
+      ],
+      "answer": "Keep it quiet, or tell Abba",
+      "proof": [
+       "He could wipe it up and say nothing."
+      ],
+      "hint": "Nobody saw. What could Moshe have done?"
+     }
     },
     {
      "q": "What is the moral?",
      "choices": [
       "Tell the truth, even when nobody saw.",
-      "Be careful with mugs.",
+      "Be careful with things that belong to others.",
       "Letters are better than talking."
      ],
      "answer": "Tell the truth, even when nobody saw.",
@@ -346,9 +520,27 @@
      "hint": "Tap what Naftali wrote, or what Zeidy said.",
      "slot": "moral",
      "icon": "who",
-     "label": "Moral:"
+     "label": "Moral:",
+     "twin": {
+      "text": "Shloimy found five dollars on the shul floor. Nobody saw him. He gave it to the gabbai. “Someone will be glad,” the gabbai said.",
+      "q": "What is the moral?",
+      "choices": [
+       "Return what is lost, even when nobody sees.",
+       "Always look at the floor in shul.",
+       "Money is easy to find."
+      ],
+      "answer": "Return what is lost, even when nobody sees.",
+      "proof": [
+       "He gave it to the gabbai.",
+       "Someone will be glad,"
+      ],
+      "hint": "What did he do with what he found? A moral fits every boy."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -364,7 +556,7 @@
      "choices": [
       "He wants all the treats for his class.",
       "The steps are too steep.",
-      "Mrs. Gold does not like sweets."
+      "Mrs. Gold looks too sad to talk to anyone."
      ],
      "answer": "He wants all the treats for his class.",
      "proof": [
@@ -412,7 +604,7 @@
     "choices": [
      "He wants to keep his snack.",
      "Eli is not his friend.",
-     "The rain is too hard."
+     "The rain is falling too hard to stop."
     ],
     "answer": "He wants to keep his snack.",
     "proof": [
@@ -468,6 +660,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "14 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, shorter hook line and moral hint, balanced answer lengths."
+  ]
  }
 }

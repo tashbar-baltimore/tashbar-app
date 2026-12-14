@@ -4,15 +4,15 @@
  "NOTE": "Strand 2 'The lesson of the story', Grade 4 step. He reads a whole library story, Binyamin's Hardest Game, page by page. On each page he picks what is happening inside Binyamin (said in other words than the story) and taps the words that prove it. The lesson card fills: what he is like at the start, how he changes, and the lesson. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0011",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
   "unit": "4.3 Story builders (characters, plot, theme)",
   "pathPosition": "after READ.LIT.L05.05 (motive), before READ.COMP.L05.14 Signal Words",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-13",
+  "lastChanged": "2026-12-14",
   "from1": {
    "lessonId": "READ.LIT.L05.06",
    "title": "What Did He Learn?",
@@ -89,6 +89,30 @@
    "button": "Open the story"
   },
   {
+   "type": "page",
+   "title": "Quick review from Grade 3",
+   "pic": "g7-lit-bus-wallet",
+   "alt": "Inside a city bus, a boy in a kippah looks down at a brown wallet on the steps by the open door.",
+   "picAfter": true,
+   "text": "Shlomo saw a wallet on the bus steps. Nobody saw him pick it up. He could have kept the money. Instead, he called the number inside. The owner thanked him again and again.",
+   "ask": {
+    "q": "Which moral fits this story?",
+    "choices": [
+     "Be honest, even when nobody is watching.",
+     "Always ride the bus to school.",
+     "Look under the seats when you ride a bus."
+    ],
+    "answer": "Be honest, even when nobody is watching.",
+    "proof": [
+     "Instead, he called the number inside."
+    ],
+    "pickHint": "A moral is a lesson for everyone. What hard choice did Shlomo make?",
+    "hint": "Nobody saw him. Find what he did instead of keeping the money.",
+    "showWhy": "He could have kept it, and nobody would know. He called the owner. That is honesty when nobody is watching.",
+    "kind": "review: moral of the story (Grade 3, T-0010)"
+   }
+  },
+  {
    "type": "tip",
    "say": "How to find the lesson of a story",
    "rows": [
@@ -151,10 +175,10 @@
     "q": "What kind of boy is Binyamin when the story begins?",
     "choices": [
      "A boy who does not care who wins",
-     "A boy who hates losing and badly wants to win",
-     "A boy who is afraid of Zeidy"
+     "A boy who badly wants to win",
+     "A boy who is a little afraid of his Zeidy"
     ],
-    "answer": "A boy who hates losing and badly wants to win",
+    "answer": "A boy who badly wants to win",
     "proof": [
      "did not like to lose",
      "cracked his knuckles"
@@ -162,7 +186,22 @@
     "pickHint": "Read the first two sentences again. How does he feel about losing?",
     "hint": "Find what the story says about losing, or what Binyamin does with his hands before the game.",
     "slot": "who",
-    "fill": "Hates to lose"
+    "fill": "Hates to lose",
+    "twin": {
+     "text": "Gavriel always had to be first. First in line, first out the door, first to finish his work. When Rebbi said, “Let's race to the gate,” Gavriel tied his shoes tight.",
+     "q": "What kind of boy is Gavriel?",
+     "choices": [
+      "A boy who must beat everyone",
+      "A boy who does not like races",
+      "A boy who is slow and careful"
+     ],
+     "answer": "A boy who must beat everyone",
+     "proof": [
+      "Gavriel always had to be first.",
+      "Gavriel tied his shoes tight."
+     ],
+     "hint": "What does the story say he always needs? What does he do before the race?"
+    }
    }
   },
   {
@@ -173,17 +212,32 @@
    "ask": {
     "q": "What has Binyamin so happy in the middle of the game?",
     "choices": [
-     "Zeidy told him a funny joke",
-     "He took a strong piece and is sure he will win",
-     "Zeidy let him go first"
+     "Zeidy is going easy on him after all",
+     "He is ahead and expects to win",
+     "He moved his knight before Zeidy did"
     ],
-    "answer": "He took a strong piece and is sure he will win",
+    "answer": "He is ahead and expects to win",
     "proof": [
      "took one of Zeidy's bishops",
      "sure, completely sure"
     ],
     "pickHint": "Read what happens to one of Zeidy's pieces.",
-    "hint": "Find what Binyamin takes from Zeidy, or how sure he is."
+    "hint": "Find what Binyamin takes from Zeidy, or how sure he is.",
+    "twin": {
+     "text": "Yehuda's team scored three goals in a row. He grinned at his friends and pumped his fist. “We've got this one for sure!” he shouted.",
+     "q": "What has Yehuda so happy in the middle of the game?",
+     "choices": [
+      "His team is ahead, and he expects to win",
+      "His friends told him a funny joke",
+      "The game is over, and he can rest"
+     ],
+     "answer": "His team is ahead, and he expects to win",
+     "proof": [
+      "Yehuda's team scored three goals in a row.",
+      "We've got this one for sure!"
+     ],
+     "hint": "Find what his team did, and what he shouts about how the game will end."
+    }
    }
   },
   {
@@ -194,8 +248,8 @@
    "ask": {
     "q": "How does Binyamin feel when the game ends?",
     "choices": [
-     "Proud of himself",
-     "Bored and sleepy",
+     "Proud that he played so well",
+     "Bored and ready for bed",
      "Upset and embarrassed"
     ],
     "answer": "Upset and embarrassed",
@@ -204,7 +258,21 @@
      "His hands felt cold"
     ],
     "pickHint": "Look at his face and his hands. When does your face get hot?",
-    "hint": "Find what happens to his face, or to his hands."
+    "hint": "Find what happens to his face, or to his hands.",
+    "twin": {
+     "text": "The rebbe read out the answer. It was not the one Dovi had written. Dovi's ears turned red, and he slid lower in his seat.",
+     "q": "How does Dovi feel when he hears the answer?",
+     "choices": [
+      "Ashamed of his mistake",
+      "Proud that he got it right",
+      "Sleepy after a long day"
+     ],
+     "answer": "Ashamed of his mistake",
+     "proof": [
+      "Dovi's ears turned red, and he slid lower in his seat."
+     ],
+     "hint": "Look at his ears, and at how he sits. When does that happen to you?"
+    }
    }
   },
   {
@@ -229,7 +297,24 @@
     "pickHint": "He wants to do three things. Read on: what does he really do?",
     "hint": "Find what he does with his breath, and what he asks Zeidy.",
     "slot": "what",
-    "fill": "Stays calm and asks why"
+    "fill": "Stays calm and asks why",
+    "twin": {
+     "text": "Avi's little brother knocked over his block tower. Avi wanted to yell. Instead, he took a deep breath. Then he said, “Want to help me build it bigger?”",
+     "q": "Avi feels like yelling. What does he do?",
+     "choices": [
+      "He calms down and invites his brother to build",
+      "He yells at his brother to leave his room",
+      "He builds the tower again all by himself"
+     ],
+     "answer": "He calms down and invites his brother to build",
+     "proof": [
+      "he took a deep breath",
+      "Want to help me build it bigger?"
+     ],
+     "proofAll": true,
+     "partNote": "That shows he calms down. Now find what he asks his brother.",
+     "hint": "Find what he does with his breath, and what he asks his brother."
+    }
    }
   },
   {
@@ -242,14 +327,28 @@
     "choices": [
      "Zeidy moved when Binyamin was not looking",
      "Binyamin played too slowly",
-     "He was so busy enjoying his bishop that he did not watch the queen"
+     "His bishop made him forget the queen"
     ],
-    "answer": "He was so busy enjoying his bishop that he did not watch the queen",
+    "answer": "His bishop made him forget the queen",
     "proof": [
      "busy being happy about the bishop"
     ],
     "pickHint": "Zeidy plays the game again for him. What was the queen doing, and what was Binyamin doing?",
-    "hint": "Find what Binyamin was busy doing while the queen sneaked closer."
+    "hint": "Find what Binyamin was busy doing while the queen sneaked closer.",
+    "twin": {
+     "text": "Shaya's team lost the relay race. Afterward, the coach showed him why. While Shaya waved to his friends in the stands, the runner behind him raced past.",
+     "q": "Why did Shaya's team really lose?",
+     "choices": [
+      "He looked away, and someone passed him",
+      "The coach picked the wrong runners",
+      "Shaya's shoe came untied"
+     ],
+     "answer": "He looked away, and someone passed him",
+     "proof": [
+      "While Shaya waved to his friends in the stands, the runner behind him raced past."
+     ],
+     "hint": "Find what Shaya was doing while the other runner came close."
+    }
    }
   },
   {
@@ -273,8 +372,62 @@
     "pickHint": "A lesson is for everyone: a full sentence, with no names. One choice is only the topic. One is only something that happens.",
     "hint": "Find what Binyamin does and says at the end. He wants to play again, and he knows what to watch now.",
     "slot": "glass",
-    "fill": "Losing teaches, if you ask why"
+    "fill": "Losing teaches, if you ask why",
+    "twin": {
+     "text": "Mendy burned the first batch of cookies. He did not throw out the recipe. He asked Bubby what went wrong. The next batch came out golden.",
+     "q": "What lesson does Mendy's story teach everyone?",
+     "choices": [
+      "Cookies burn easily.",
+      "Mistakes can teach you, if you look for the reason.",
+      "Mendy bakes cookies.",
+      "Never bake without Bubby."
+     ],
+     "answer": "Mistakes can teach you, if you look for the reason.",
+     "proof": [
+      "He asked Bubby what went wrong.",
+      "The next batch came out golden."
+     ],
+     "hint": "A lesson is for everyone, with no names. What did he do after the mistake? How did it end?"
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "chess-pieces-on-board",
+   "alt": "Chess pieces standing on a chessboard: a king, a queen and a knight.",
+   "q": "What does Binyamin learn from losing? Say it with proof.",
+   "answers": [
+    {
+     "t": "Asking why you lost helps you play better",
+     "ok": true
+    },
+    {
+     "t": "Zeidy will always win, so there is no use trying",
+     "why": "Binyamin sets up the board for one more game."
+    },
+    {
+     "t": "Taking Zeidy's bishop was the smartest move",
+     "why": "The bishop is what made him miss the queen."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "“When you lose, and you ask why, you learn a lot.”",
+     "ok": true,
+     "why": "Zeidy says it, and Binyamin does it."
+    },
+    {
+     "t": "Binyamin took one of Zeidy's bishops, and he could not stop smiling.",
+     "why": "That is from before he lost. It shows no lesson yet."
+    },
+    {
+     "t": "He looked at every square on the board.",
+     "why": "That shows he was stuck, not what he learned."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -293,11 +446,11 @@
     {
      "q": "What goes wrong for Ezra?",
      "choices": [
-      "Pinchas will not let him help",
-      "Working alone, he cannot make the lantern stand",
+      "Pinchas will not let him help with the lantern",
+      "On his own, it keeps falling apart",
       "He has no paper or tape"
      ],
-     "answer": "Working alone, he cannot make the lantern stand",
+     "answer": "On his own, it keeps falling apart",
      "proof": [
       "another corner fell down",
       "the lantern was still flat"
@@ -306,16 +459,32 @@
      "hint": "Find what happens to the corners, or how the lantern looks after an hour.",
      "slot": "prob",
      "label": "Problem",
-     "icon": "what"
+     "icon": "what",
+     "twin": {
+      "text": "Shimon tried to carry the long table by himself. One end bumped the wall. The other end scraped the floor. After ten minutes, the table was still in the hall.",
+      "q": "What goes wrong for Shimon?",
+      "choices": [
+       "By himself, he cannot get it moved",
+       "Someone took his table away",
+       "The table is too short for the room"
+      ],
+      "answer": "By himself, he cannot get it moved",
+      "proof": [
+       "One end bumped the wall.",
+       "The other end scraped the floor.",
+       "After ten minutes, the table was still in the hall."
+      ],
+      "hint": "Read what happens to each end of the table, and where it is at the end."
+     }
     },
     {
      "q": "How is Ezra different at the end?",
      "choices": [
-      "He gives up on the lantern",
+      "He gives up and leaves the lantern flat",
       "He gets angry at Pinchas",
-      "He stops doing it alone and asks for help"
+      "He lets his brother help him"
      ],
-     "answer": "He stops doing it alone and asks for help",
+     "answer": "He lets his brother help him",
      "proof": [
       "can you hold the corners while I tape them?"
      ],
@@ -323,7 +492,21 @@
      "hint": "Find what Ezra asks Pinchas when he goes outside.",
      "slot": "change",
      "label": "Change",
-     "icon": "who"
+     "icon": "who",
+     "twin": {
+      "text": "At first, Leibel said, “I don't need a map. I know the way.” After three wrong turns, he stopped. He pulled out the map and asked Abba to help him read it.",
+      "q": "How is Leibel different at the end?",
+      "choices": [
+       "He is ready to use help now",
+       "He still says he knows the way",
+       "He gives up and goes home"
+      ],
+      "answer": "He is ready to use help now",
+      "proof": [
+       "He pulled out the map and asked Abba to help him read it."
+      ],
+      "hint": "At the start he says no to the map. What does he do after the wrong turns?"
+     }
     },
     {
      "q": "What lesson does the story teach everyone?",
@@ -331,7 +514,7 @@
       "Some jobs go better when you let others help.",
       "Ezra builds a lantern.",
       "Sukkah lanterns.",
-      "Never ask your brother for anything."
+      "Never ask your brother for help, even when you are stuck."
      ],
      "answer": "Some jobs go better when you let others help.",
      "proof": [
@@ -342,9 +525,27 @@
      "hint": "Find how many hands it took, and how fast the lantern stood up.",
      "slot": "lesson",
      "label": "Lesson",
-     "icon": "glass"
+     "icon": "glass",
+     "twin": {
+      "text": "Dov and Meir each tried to lift the heavy box. Neither could do it alone. Together, they carried it up the stairs in one trip.",
+      "q": "What lesson does the story teach everyone?",
+      "choices": [
+       "Hard jobs get easier when people work as a team.",
+       "Boxes are heavy.",
+       "Dov carries a box.",
+       "Always do your own work alone."
+      ],
+      "answer": "Hard jobs get easier when people work as a team.",
+      "proof": [
+       "Together, they carried it up the stairs in one trip."
+      ],
+      "hint": "A lesson is for everyone. What could they not do alone? What happened when they joined?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -375,11 +576,11 @@
     {
      "q": "What does Yaakov do, even before he loses, that shows this lesson?",
      "choices": [
-      "He helps Shloime calm down, though he could win",
+      "He calms Shloime down, though he could win",
       "He misses the word rhythm",
-      "He asks the rebbe for the trophy"
+      "He asks the rebbe to give Shloime the trophy"
      ],
-     "answer": "He helps Shloime calm down, though he could win",
+     "answer": "He calms Shloime down, though he could win",
      "proof": [
       "leaned over and whispered"
      ],
@@ -424,11 +625,11 @@
    {
     "q": "What did Moshe give up to help?",
     "choices": [
-     "His hot cocoa",
-     "The snowball fight with his friends",
+     "His hot cocoa from Mr. Abrams",
+     "Playing with his friends",
      "His new shovel"
     ],
-    "answer": "The snowball fight with his friends",
+    "answer": "Playing with his friends",
     "proof": [
      "the snowball fight was over"
     ],
@@ -477,6 +678,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "14 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths."
+  ]
  }
 }

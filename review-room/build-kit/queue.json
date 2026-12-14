@@ -1366,7 +1366,7 @@
    "kind": "upgrade",
    "grade": "5",
    "title": "Shabbos at the Lighthouse: prove it with the story's words",
-   "status": "in progress (lane-u1)",
+   "status": "done 14 Dec (reviewed, live in prove-b)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1374,7 +1374,7 @@
    "kind": "upgrade",
    "grade": "7",
    "title": "Enough evidence? Prove it from the text",
-   "status": "in progress (lane-u1)",
+   "status": "done 14 Dec (reviewed, live in prove-b)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1382,7 +1382,7 @@
    "kind": "upgrade",
    "grade": "6",
    "title": "The Locked Archive: prove what the text says, and what it shows",
-   "status": "in progress (lane-u1)",
+   "status": "done 14 Dec (reviewed, live in prove-b)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1390,7 +1390,7 @@
    "kind": "upgrade",
    "grade": "8",
    "title": "The Fact-Checker: evidence that does not belong",
-   "status": "in progress (lane-u1)",
+   "status": "done 14 Dec (reviewed, live in prove-b)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1406,7 +1406,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "Moral of the Story: the hard choice and what it teaches",
-   "status": "queued",
+   "status": "in progress (lane-u2)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1414,7 +1414,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "What Did Binyamin Learn? Theme from the lesson a character learns",
-   "status": "queued",
+   "status": "in progress (lane-u2)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1422,7 +1422,7 @@
    "kind": "upgrade",
    "grade": "5",
    "title": "Sum It Up: a summary that ends with the theme",
-   "status": "queued",
+   "status": "in progress (lane-u2)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1430,7 +1430,7 @@
    "kind": "upgrade",
    "grade": "6",
    "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
-   "status": "queued",
+   "status": "in progress (lane-u2)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {

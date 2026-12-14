@@ -320,7 +320,8 @@
      ],
      "hint": "Why is there only one line of tracks? What makes a path like that?"
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -450,7 +451,7 @@
     },
     {
      "t": "Mr. Gross, who brought them down",
-     "why": "He frowned. He thought the room was locked."
+     "why": "He was as surprised as the boys. He said the room had been locked for years."
     },
     {
      "t": "Nobody: the custodian swept a path",
@@ -459,7 +460,7 @@
    ],
    "proofs": [
     {
-     "t": "It was the same kind.",
+     "t": "Then he looked at the wrapper again. It was the same kind.",
      "ok": true,
      "why": "The wrapper matches Reb Feivel's peppermints."
     },
@@ -688,7 +689,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, shorter hook, Benny hints teach the move, balanced answer lengths."
+   "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, shorter hook, Benny hints teach the move, balanced answer lengths.",
+   "14 Dec 2026 upgrade review: every must-fix applied."
   ]
  }
 }

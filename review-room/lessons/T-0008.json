@@ -161,7 +161,7 @@
     "proof": [
      "His gemach began twenty-two years ago with three thousand dollars that his father left him."
     ],
-    "hint": "Take away the three thousand dollars. Is the claim about trust any weaker? Now take away the neighbors who gave. Which one did the claim need?",
+    "hint": "Take each detail away, one at a time. Which one can go without making the claim about trust any weaker?",
     "pickHint": "All three are true. Which one says nothing about how people acted toward the gemach?",
     "slot": "out",
     "fill": "the $3,000 start: true, but proves nothing about trust",
@@ -226,11 +226,11 @@
    "ask": {
     "q": "Yoni's point: a loan helps a person stand on his own feet again. Which detail proves it best?",
     "choices": [
-     "A father kept up with his bills until he found work",
+     "A father paid his bills while he looked for a new job",
      "Most loans are between $500 and $3,000",
      "Most people pay back a little each month, for a year or more"
     ],
-    "answer": "A father kept up with his bills until he found work",
+    "answer": "A father paid his bills while he looked for a new job",
     "proof": [
      "A father who lost his job borrowed enough to pay his bills while he looked for a new one."
     ],
@@ -300,7 +300,7 @@
     "choices": [
      "The same dollar was lent again and again",
      "Former borrowers later gave to the fund",
-     "Neighbors added money when they heard of it"
+     "Borrowers pay a small fee on each loan"
     ],
     "answer": "The same dollar was lent again and again",
     "proof": [
@@ -341,7 +341,7 @@
     "choices": [
      "The Rambam ranks a loan that stops a fall above other giving",
      "The Torah forbids charging interest",
-     "Neighborhood gemachs lend gowns, strollers, chairs and even tools"
+     "The idea of lending is very old"
     ],
     "answer": "The Rambam ranks a loan that stops a fall above other giving",
     "proof": [
@@ -370,7 +370,7 @@
    "type": "page",
    "pic": "core-t-cover-m68",
    "alt": "A study desk in the early morning with an open sefer, a notebook and a pen.",
-   "text": "Before I left, I asked Mr. Abergel what he would say to a boy my age. He thought about it.\n\n\"Start small,\" he said.\n\n\"Lend your pencil. Lend your time. Pay back what you borrow, on the day you promised, even if nobody reminds you. When you are older, you will have something better than money. You will have a good name, and people will trust you.\"\n\nThen he took out his father's little notebook, and showed me the last page. In neat handwriting, the last line said: \"Paid in full.\"",
+   "text": "Before I left, I asked Mr. Abergel what he would say to a boy my age. He thought about it.\n\n\"Start small,\" he said.\n\n\"Lend your pencil. Lend your time. Pay back what you borrow, on the day you promised, even if nobody reminds you. When you are older, you will have something better than money. You will have a good name, and people will trust you.\"\n\nThen he took out his father's little notebook, and showed me the last page. In neat handwriting, the last line said: “Paid in full.”",
    "ask": {
     "q": "Why does Yoni end with the last line of the father's notebook? Pick what the ending suggests, then prove it.",
     "choices": [
@@ -470,8 +470,8 @@
      "proof": [
       "The first card of this kind was made in 1950."
      ],
-     "hint": "Take each fact away. Is Eli's claim weaker without the story from 1950?",
-     "pickHint": "All three are true. Which one is about the past, not about a young man today?",
+     "hint": "Take each fact away, one at a time. Which one can go without making Eli's claim weaker?",
+     "pickHint": "All three are true. Which one does not help a young man decide about a card today?",
      "slot": "hist",
      "label": "Does not belong",
      "icon": "what",
@@ -488,7 +488,7 @@
       "proof": [
        "The first bikes were built over two hundred years ago."
       ],
-      "hint": "Take each fact away. Which one is about the past, not his ride today?"
+      "hint": "Take each fact away, one at a time. Which one can go without making Chaim's claim weaker?"
      }
     },
     {
@@ -648,7 +648,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths."
+   "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths.",
+   "14 Dec 2026 upgrade review: every must-fix applied."
   ]
  },
  "from1": {

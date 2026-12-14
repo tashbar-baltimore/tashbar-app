@@ -50,7 +50,7 @@
     "T-0007",
     "T-0008"
    ],
-   "version": "1797255288-e5b6"
+   "version": "1797280412-d1b1"
   },
   {
    "id": "theme",
@@ -316,15 +316,15 @@
   },
   "prove-b": {
    "art.js": "231bb149dd7228cf18fcfc7f832a88cb99520c532f2207ff84292d31c1f286d4",
-   "room.json": "8f70ffb320c403d431b201a88959613a55dea66659eb0014f0b990994a0eb886",
-   "index.html": "963dcbc3fdf27ffb8357d6d9e94a7f933827553eb285a4130273b1b050e84c10",
-   "lessons/T-0004.json": "aaf7541998997963a8bc79443948d589bf759056d9dd8bdf55784687db718b40",
-   "lessons/T-0005.json": "7efc401a310bdf5307a9b56be15f445afa8b19650b5d58e9075fccd7a8a8d49e",
-   "lessons/plan.json": "8d622e1c2f0072259751c138340713deba9dd5623fd4a70165cbb9aeef60152f",
-   "lessons/T-0007.json": "ee6acdc8ba9a31a6b8c6cef7b48b96158f99e005a07a0ccec71593add3dd7483",
+   "room.json": "20632fa24118ebad68f4ea8e1040bfaa4abd692b15509cfa91b310efa7322d0e",
+   "index.html": "05d44fe30c1390c343f134ef95b6673b165c5f806e2d2e4f2f4d209ca31247b0",
+   "lessons/T-0004.json": "4831c6d7b772ccc1ad99fe96c5a092a5fd47e636c32cfef42a0dce9318ea1a0b",
+   "lessons/T-0005.json": "8cc55a4e199e00188b187a8021cba506084756944d6dc3c7b6fb62219d624825",
+   "lessons/plan.json": "7045ee005d08008a2015742cf7c14a934954080a4c87a6206cfd8c8074b71afe",
+   "lessons/T-0007.json": "5c4ea5640a5f0a8fe0a6bf8d46e9bb77f2bdab9f0eab37a38f9fc0a4117c9820",
    "lessons/ladders.json": "4daf8ec649e02c6cbb17659cdaac5cbd1eec16e10c9933e7b97ba1f554ea986c",
-   "lessons/T-0008.json": "7aa68fbb6f05bb53978ba2fc54b463b817c33ba671804ca55d5db9bcbd82ce48",
-   "lessons/index.json": "d96c23694249ef15c99503b06b35b97d63e0f578c352a6d8ff9049bc7b467272",
+   "lessons/T-0008.json": "b6135fd085fead9cbf4551ccd8679d1ed48eccb3f34f0b9b7bae70d228ec78f1",
+   "lessons/index.json": "012a257a6b354002a37ca02b0d8e5ab23bd21eb4bac5d7d6690f6eb755db47b1",
    "shots/T-0005-after-teach.png": "44290a434747bca2d1bdb5f742ad40b8af48add56b70e5acf43b36b47b2ee9ce",
    "shots/T-0007-after-teach.png": "5b7d91cadf10ed1792199de0ec5bf14c50ef3b246697ff9b2dee9d47e0ae6025",
    "shots/T-0008-after-check.png": "d0b21021cd3e1ccdcb8587234fd560a88854fd51141207a04bee2beb9f61b1c0",
@@ -343,6 +343,7 @@
    "pics/g7-lit-kitchen-note.webp": "4e8fdcaaf12cd401a660e376c4df7bf1a77c4e35935d7d4ddbded14c70df1e93",
    "pics/core-math-pv0401-today.webp": "d57a3a77ea21cb514ff71f59d61ccb1ef1604f0aac332edeb2c86cb3a9071203",
    "pics/core-math-num0501-today.webp": "42cd7452cd4310fe92eedfb84ffef5b2f0479e1082f458401aa9afa929deebc4",
+   "pics/raindrops-on-window-glass.webp": "8719fff07d05c089745e8235e8753fd42d5f67b5527d1dafdeccbe0d8103c534",
    "pics/read-lit-c68-archive-plan.webp": "5622a01c5d3e05c1137a5d318d881662325031d7d24afb4e4ee3a57908dbc01b",
    "pics/t2c-red-green-lollipops.webp": "97a7cb0ede5cb8dbc90a589e9ed911a6247e211891aacdfba07b00daf51d1004",
    "pics/core-c45-b5-ch4.webp": "1028d58d6ebdfd9484a84169fc50740bafd68a2319180b07e23956c8b23ca8c0",
@@ -356,6 +357,7 @@
    "pics/g7-lit-attic-stairs.webp": "fe65f5c7cae7c61eb53f773c7910588563b2c1ae6c62f40d21d3d94e6e1cd320",
    "pics/g7-lit-polio-line.webp": "c3736ae9c9e8f691f8cb7eed359804a85e269205262b6eb8a6d3729e09309908",
    "pics/brown-wallet-in-pocket.webp": "4611e6a40eca027c52b544788e90ba098030ad3148f997f4f53fb91bc0e68ee0",
+   "pics/empty-classroom-desks.webp": "edcbec6f0ab4c86a5ed2940aaab60b14294354b3ed57433a7be101f28288dbda",
    "pics/t2c-door-ajar-dark.webp": "b985a992d6fbfbd713bb9ad9dcb1131eed2fcc7f40cb98e3ee579e3181bdef38",
    "pics/two-black-drawers-brass-handles.webp": "e0fbc78a68f459638b5bfcb72c4a215580c694df4252d8b41bcdf1a1469b2239",
    "pics/t2c-white-mints.webp": "4ad1e0d8e1111f1ba8efaf740c29f5e89e39ecbba3c339aabc7be45a13c22bc2",

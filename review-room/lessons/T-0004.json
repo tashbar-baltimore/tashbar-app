@@ -295,7 +295,7 @@
      "proof": [
       "The class stopped talking at once."
      ],
-     "hint": "What do the boys do when they see his face? Why would a class do that?"
+     "hint": "What does the class do when Rebbe puts the note down? Why would a class do that?"
     }
    }
   },
@@ -360,11 +360,11 @@
      "text": "The bus driver shook his head. “The road is closed until morning,” he said. The rebbe handed out blankets, and the boys unrolled sleeping bags on the gym floor.",
      "q": "Where will the boys sleep tonight?",
      "choices": [
-      "Right where they are, far from home",
+      "Here in the gym, not in their own beds",
       "At home in their own beds",
       "On the bus, driving all night"
      ],
-     "answer": "Right where they are, far from home",
+     "answer": "Here in the gym, not in their own beds",
      "proof": [
       "The road is closed until morning",
       "unrolled sleeping bags"
@@ -634,7 +634,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths."
+   "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
+   "14 Dec 2026 upgrade review: every must-fix applied."
   ]
  }
 }
