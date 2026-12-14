@@ -23,11 +23,13 @@
 - look12 (A6, A2; normal + calm): no page errors either size; cb 3D calls 239, tris 16k; phone 3D 21-30 fps.
 - Gate 3 server done (GameSky.js): order A2,A4,A3,A1,A5,A6,A7 | S1,S2,FX | M; rung tags; A7 missing piece; FX fact flash (target 2500); practices list; tests updated (games, gameduel, dailyplan, gapmap, kingdom) all pass singly.
 
+- Round 3: FAIL (look 4, flat 3, D1 4, feel 3, excitement 3, Grade 2 4, correct 5, D7 3, fun 2). Fixed: miss camera in, streak swoop + villager crossings, finale villagers, blue-and-gold wrong sums, piers in cliff rock with banners, painted cloud sea, flat rainbow/wrong piece, core big typed number and round-sized star line. Art 1-4 ARRIVED and in art/ + the game. look14: plain 0, calls 249/250, no page errors.
+
 ## NEXT (exact)
-1. Gate-2 review round 3 with a NEW reviewer (reviews/gate2-brief.md, pictures look12). Ship rule after round 3: every score >= 4 and correctness 5, OPEN items noted.
+1. Gate-2 review round 4 with a NEW reviewer (brief Round 4, pictures look13/look14). Ship: every score >= 4 and correctness 5.
 2. Gate 3 rest: C-FLOW handoff from the SHOW ME of MATH.OPS.L02.04 etc. ("game replaces practice"), first-round teaching (1+1 with the 2 key pulsing, then 2+2), masters gets the rung keys together with C-FLOW, Great Gap boss core change, handoff test.
 3. OPEN (core): question card height; end card "Get a star for: 9 out of 10"; map card opacity.
-4. Art orders 1-4 and 8-9 SENT 2026-12-14 (thread 1a2732a6c6ac4a75): check the inbox; add arrivals to art/ with catalog rows. Sounds 5-7 not found yet. Rim light on cut-outs and the waterfall wait on that art.
+4. Art 1-4 ARRIVED (in). Art orders 8-9 SENT 2026-12-14 (thread 1a2732a6c6ac4a75): check the inbox; add arrivals to art/ with catalog rows. Sounds 5-7 not found yet. Rim light on cut-outs and the waterfall wait on that art.
 
 ## Decided and why
 - Rebuild, not polish: the old mechanic fails D1 ("type, a stone appears"); the 2D canvas fails Look A / TASTE 22, 24.
