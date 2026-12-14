@@ -381,6 +381,15 @@
     "C68.POL.03 Two Doctors, Two Answers: opening lines of its sections, last case alone",
     "C68.CODE.01 Three Letters Down: opening lines of its sections, new case with help"
    ]
+  },
+  "T-0040": {
+   "title": "Three Accounts of the Great Fire",
+   "texts": [
+    "c45_u56three"
+   ],
+   "also": [
+    "c45_u56memory (A Memory and a History), new case"
+   ]
   }
  }
 }

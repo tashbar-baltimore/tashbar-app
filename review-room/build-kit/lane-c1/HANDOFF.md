@@ -1,0 +1,21 @@
+# HANDOFF: lane c1, Comparing texts and arguments, T-0040 to T-0043 (Grades 5-8)
+
+Builder branch: claude/funny-thompson-f34ryz (based on claude/focused-cerf-9arl4f). The owner session merges and publishes; this lane never publishes.
+
+## How to work here
+- Work folder: a copy of review-room/ with pics/ filled from art/pics (main and the art branches), served by `python3 -m http.server 8768`.
+- Each lesson is written by a script in `src/t00NN.py` (run with `RR=<work folder> python3 src/t00NN.py`); edit the script, not the JSON.
+- Checks: `node build-kit/check-lesson.js lessons/T-00NN.json --art pics`; `python3 build-kit/merge-index.py`; `NODE_PATH=$(npm root -g) RR=$PWD node build-kit/shoot.js T-00NN <out> hook,because,check,done` and again with `phone`.
+
+## Done
+- T-0040 (Grade 5, One Event, Many Accounts): Three Accounts of the Great Fire (1.0 passage c45_u56three), new case from c45_u56memory, new Sefer Torah check and bus next-day texts. Checker passes; laptop and phone play to the end, 0 errors. Claimed in claims.json.
+
+## Next step
+- Fresh reviewer scores T-0040 (12 gates, every answer); fix mustFix, list in gates.fixedAfterScoring.
+- Then T-0041 (Grade 6, Claim Spotter, READ.COMP.L07.04).
+
+## Decided, and why
+- The check and next-day pictures use picAfter, because check-lesson.js fails a check picture without it. The HoS (14 Dec) wants no empty picture boxes: a scene picture first and the answer picture as a reveal. That needs a player and checker change; listed in each lesson's open list.
+
+## Open
+- See each index entry's "open" list.
