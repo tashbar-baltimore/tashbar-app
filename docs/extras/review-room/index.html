@@ -127,7 +127,7 @@ body{font-size:18px;line-height:1.6}
 .kick{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pine2);margin:0 0 6px}
 h2{margin-bottom:.45em}
 .say{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 20px 14px 86px;min-height:82px;font-size:20px;line-height:1.5;max-width:62ch;margin:.2em 0 14px}
-.say::before{content:"";position:absolute;left:14px;top:12px;width:58px;height:58px;border-radius:50%;background:url("wood-rabbi-gold-face.webp") center/cover;box-shadow:0 0 0 2px var(--line)}
+.say::before{content:"";position:absolute;left:14px;top:12px;width:58px;height:58px;border-radius:50%;background:url("rabbi-gold-avatar.webp") center/cover;box-shadow:0 0 0 2px var(--line)}
 .say::after{content:"Rabbi Gold";position:absolute;left:10px;top:72px;width:66px;text-align:center;font-size:11px;font-weight:700;color:var(--soft)}
 .fb{font-size:18px;line-height:1.5;color:var(--ink);border-radius:12px;margin:10px 0;min-height:0}
 .fb:not(:empty){padding:10px 16px;border-left:6px solid var(--tape2);background:var(--band)}
@@ -172,6 +172,28 @@ button,.tile,.go,.who button,.gear,.pick,.chip{font-family:"Fredoka","Nunito",sa
 @media(max-width:700px){body{font-size:18px}.say{font-size:19px;padding:28px 16px 14px 76px}.say::before{width:50px;height:50px;left:13px;top:16px}.say::after{left:76px;top:7px;width:auto}.cmd{font-size:20px;width:auto}}
 ol.steps{counter-reset:s}ol.steps li{counter-increment:s;position:relative;padding-left:58px}ol.steps li::before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:var(--tape);color:#2a1d12;font:700 18px/32px "Fredoka",sans-serif;text-align:center}
 @media(prefers-reduced-motion:reduce){.fb:not(:empty){animation:none}}
+
+/* ---- lesson 4: sanding ---- */
+.sandbench{display:grid;gap:10px}
+.grits{display:flex;gap:10px;flex-wrap:wrap}
+.grit{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 10px;padding:8px 14px 8px 8px;text-align:left}.grit .sp{grid-row:span 2;width:46px;height:46px;border-radius:8px}.grit b{font-size:22px;line-height:1}.grit small{font-size:13px;color:var(--soft)}
+.grit.on{border-color:var(--tape2);background:var(--band);box-shadow:0 0 0 3px var(--tape)}
+.sp{display:block;background-color:#9a4a2c;box-shadow:inset 0 0 0 2px #0002}
+.sp.g80,.sp.g120,.sp.g180{background:url("sandpaper-sheet.webp") center/cover}.sp.g80{background-size:520%;filter:contrast(1.25) saturate(1.1)}.sp.g120{background-size:260%}.sp.g180{background-size:170%;filter:contrast(.9)}
+.swatch:disabled,.grit:disabled{opacity:1}
+.sboard{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 6px 0 #8a6a3e,0 10px 18px #0003;touch-action:none}
+.sboard canvas{display:block;width:100%;height:auto;cursor:grab}
+.sblock{position:absolute;width:17%;aspect-ratio:2.2;transform:translate(-50%,-50%);pointer-events:none;border-radius:6px;background:linear-gradient(#c08a52,#8f5f30);box-shadow:0 6px 10px #0005, inset 0 -6px 0 #9a4a2c;display:grid;place-items:center}
+.sblock span{font:700 18px "Fredoka",sans-serif;color:#fff8;}
+.grainhint{position:absolute;right:10px;top:8px;background:#2a1d12cc;color:#fff;font:600 15px "Fredoka",sans-serif;border-radius:999px;padding:2px 12px;pointer-events:none}
+.smeter{display:flex;align-items:center;gap:10px;font:600 14px "Fredoka",sans-serif;color:var(--soft)}.smeter i{flex:1;height:14px;border-radius:999px;background:var(--band);overflow:hidden;border:2px solid var(--line)}.smeter b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tape),#2f9a44);transition:width .2s}
+.grainpick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}.gframe{aspect-ratio:1;border-radius:16px;overflow:hidden;border:3px solid var(--line)}.gframe img{width:100%;height:100%;object-fit:cover}
+.arrows{display:grid;gap:10px}.arrows .tile{display:flex;align-items:center;gap:12px;justify-content:flex-start}.arr{font-size:30px;line-height:1;width:40px;text-align:center}
+.swatches{display:flex;gap:14px;flex-wrap:wrap}.swatch{display:grid;gap:6px;justify-items:center;padding:8px}.swatch .sp{width:120px;height:120px;border-radius:10px}.swatch.yes{border-color:var(--ok)}
+.tile.yes,.swatch.yes{box-shadow:0 0 0 3px var(--ok)}
+canvas.bpic{display:block;width:100%;height:auto;border-radius:8px}
+.bpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.grainpick{grid-template-columns:1fr}.bpick{grid-template-columns:1fr}.swatch .sp{width:84px;height:84px}.grit{padding:6px 10px 6px 6px}.grit .sp{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -184,7 +206,7 @@ const COURSE=[
  {t:'Safety First',c:'I can dress and set up safely before I use any tool.',id:'safety-first'},
  {t:'Measure Twice',c:'I can read a tape measure to the quarter inch.',id:'measure-twice'},
  {t:'Mark It Square',c:'I can mark a straight, square cut line.',id:'mark-square'},
- {t:'Sand With the Grain',c:'I can sand a board smooth without scratches.'},
+ {t:'Sand With the Grain',c:'I can sand a board smooth without scratches.',id:'sand-grain'},
  {t:'Hammer a Nail',c:'I can start and drive a nail safely.'},
  {t:'Pilot Holes and Screws',c:'I can pick the right drill bit for a screw.'},
  {t:'Build a Book Stand',c:'I can follow a plan and a cut list to build something real.'}];
@@ -233,7 +255,7 @@ function fitSVG(T,got){const k=260/Math.max(T,got,1)*.8,x0=70,ok=Math.abs(got-T)
  if(got>T+.01)s+=`<rect x="${x0-22}" y="14" width="${got*k}" height="24" fill="var(--pine)" stroke="${c}" stroke-width="3"/>`;
  else s+=`<rect x="${x0}" y="70" width="${got*k}" height="24" fill="var(--pine)" stroke="${c}" stroke-width="3"/>`;
  if(got<T-.01)s+=`<rect x="${x0+got*k}" y="70" width="${(T-got)*k}" height="24" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 3"/>`;
- s+=`<text x="200" y="142" text-anchor="middle" font-size="17" font-weight="700" fill="${c}">${ok?'It fits!':got>T?'Too long: it will not go in.':'Too short: it leaves a gap.'}</text>`;
+ s+=`<text x="200" y="142" text-anchor="middle" font-size="17" font-weight="700" fill="${c}">${ok?'It fits!':got>T?'Too long! It won\'t go in.':'Too short! It leaves a gap.'}</text>`;
  return s+'</svg>';}
 const num=(w,q)=>w+q/4;
 
@@ -289,7 +311,7 @@ function shelfSVG(books){let s='<svg viewBox="0 0 170 200" role="img" aria-label
  PIECES.forEach((p,i)=>{s+='<path class="'+(have.has(i)?'piece':'ghost')+'" d="'+p.d+'"/>';});
  if(books)s+=[[34,30,'#b5462f'],[46,34,'#2f6db5'],[60,26,'#3d8b4f'],[36,86,'#7a4fb5'],[50,92,'#b58a2f'],[66,84,'#b5462f'],[84,90,'#2f6db5'],[104,88,'#3d8b4f']].map(b=>'<rect x="'+b[0]+'" y="'+b[1]+'" width="11" height="'+(b[1]<60?62-b[1]:118-b[1])+'" rx="2" fill="'+b[2]+'"/>').join('');
  return s+'</svg>';}
-function mission(i){return '<div class="mission"><div><b>Board '+(i+1)+' of 6: '+PIECES[i].n+'.</b><br>Measure it right and it goes into Yosef\'s shelf.</div>'+shelfSVG()+'</div>';}
+function mission(i){return '<div class="mission"><div><b>Board '+(i+1)+' of 6: '+PIECES[i].n+'.</b><br>Measure it right, and it goes into Yosef\'s shelf!</div>'+shelfSVG()+'</div>';}
 function lineIcon(q){let s='<svg viewBox="0 0 54 30" aria-hidden="true"><rect x="0" y="0" width="54" height="30" rx="4" fill="var(--tape)"/>';
  [0,1,2,3,4].forEach(k=>{const x=3+k*12,h=k%4==0?24:k==2?17:11,red=(q==0&&k==0)||k==q;s+='<line x1="'+x+'" x2="'+x+'" y1="0" y2="'+h+'" stroke="'+(red?'#d6262b':'#2a1d12')+'" stroke-width="'+(red?4:2)+'"/>';});
  return s+'</svg>';}
@@ -316,7 +338,7 @@ S.push(()=>{shell(`<p class="kick">Warm-up</p><h2>Remember quarters?</h2><p clas
   if(b.dataset.a=='½'){b.classList.add('yes');fb.className='fb ok';fb.textContent='Yes! 2 quarters make one half. A tape measure works the same way.';$('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="next">Next</button></div>');$('#next').onclick=go;document.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);}
   else{m++;fb.className='fb no';fb.textContent=m<2?'Not yet. Count the yellow parts: 2 out of 4.':'2 quarters is the same as ½.';}});});
 
-S.push(()=>{const seen=new Set();const info={whole:'The longest line, with a number. It marks a whole inch.',half:'The middle line of each inch. It marks a half inch.',quarter:'Halfway to the middle line. It marks a quarter inch.',eighth:'The tiny lines are eighths. Today we read to the quarter, so you can skip them.'};
+S.push(()=>{const seen=new Set();const info={whole:'The longest line, with a number. It marks a whole inch.',half:'The middle line of each inch. It marks a half inch.',quarter:'Halfway to the middle line. It marks a quarter inch.',eighth:'The tiny lines are eighths. Today you can skip them!'};
  shell(`<p class="kick">Learn</p><h2>Big piece, big line</h2><p class="say">Look closely! The lines on a tape are <mark>different sizes</mark>. Each size is a clue.</p><p class="cmd">Tap a long, a middle and a short line.</p>
  <div class="panel">${tape({hooked:true,pulled:3.3,from:-.4,to:3.5,caseOn:false,hits:true,aria:'Three inches of a tape measure'})}</div>
  <p class="fb" id="fb">Tap a line on the tape.</p><p class="tag" id="cnt">Found 0 of 3: whole inch, half inch, quarter inch.</p>`);
@@ -348,7 +370,7 @@ S.push(()=>{let step=0;const LEN=8.75,PILE=[8.5,9,8.75];
   $('#ex .nav')?.remove();$('#pile').innerHTML=`<p class="cmd">Pick the board that fits the space.</p><div class="lineup">${PILE.map((l,j)=>`<button class="pick" data-pk="${j}"><svg class="pb" viewBox="0 0 280 50" aria-hidden="true"><rect x="4" y="6" width="${l*29}" height="38" rx="3" class="board"/><path d="M12 18 H${l*29-6} M12 32 H${l*29-10}" class="grain"/></svg><span>${say(Math.floor(l),Math.round((l%1)*4))}</span></button>`).join('')}</div><p class="fb" id="fb2"></p><div id="fit2"></div>`;
   let m=0;document.querySelectorAll('#pile [data-pk]').forEach(b=>b.onclick=()=>{const l=PILE[+b.dataset.pk],fb=$('#fb2');$('#fit2').innerHTML=fitSVG(LEN,l);
    if(l===LEN){document.querySelectorAll('#pile [data-pk]').forEach(x=>x.disabled=true);b.classList.add('tile','yes');fb.className='fb ok';fb.textContent='It fits! The space and the board are both 8 and ¾ inches.';have.add(2);addNext();}
-   else{m++;b.disabled=true;fb.className='fb no';fb.textContent=l>LEN?'Not yet. That board is too long for the space.':'Not yet. That board leaves a gap.';}});},{gap:true});});
+   else{m++;b.disabled=true;fb.className='fb no';fb.textContent=l>LEN?'Not yet. That board is too long for the space.':'Not yet. That one leaves a gap.';}});},{gap:true});});
 
 S.push(()=>{shell(`<p class="kick">Your turn · 3 of 3</p><h2>What went wrong?</h2><p class="say">Avi says this board is 5 and ½ inches. Hmm. <mark>Something's off.</mark> Look at the close-up.</p>
  <div class="panel">${tape({len:4.5,hooked:true,pulled:6.4,end:true,caseOn:false,from:-.6,to:7})}${zoomBox(4.5)}</div>
@@ -388,15 +410,15 @@ function pickRow(items,right,fbOk,fbNo,onDone,check){/* items: html strings in .
   else{m++;b.disabled=true;fb.className='fb no';fb.textContent=fbNo[+b.dataset.pk]||'Look again.';}});}
 const BENCH=[
  {a:'The saw',b:[2,62,42,20],t:'The saw hangs off the edge.',f:'Lay it flat, teeth away from you, back from the edge. A falling saw cuts feet.'},
- {a:'The glass of water',b:[26,38,8,20],t:'Water next to a power tool.',f:'Water and electricity never mix. Drinks stay away from the bench.'},
- {a:'The cord on the floor',b:[72,40,27,50],t:'A cord across the floor.',f:'Someone can trip on it. Run cords along the wall, or unplug them.'},
+ {a:'The glass of water',b:[26,38,8,20],t:'Water next to a power tool.',f:'Water and power tools never mix. Drinks stay off the bench.'},
+ {a:'The cord on the floor',b:[72,40,27,50],t:'A cord across the floor.',f:'Someone will trip on it! Run cords along the wall, or unplug them.'},
  {a:'The loose board',b:[49,42,28,18],t:'The board is not clamped.',f:'A loose board slips when you cut it. Clamp it down first.'},
- {a:'The safety glasses on the hook',b:[92,4,8,20],t:'The glasses are far away on a hook.',f:'Glasses do no good on a hook. Put them on before any tool starts.'},
+ {a:'The safety glasses on the hook',b:[92,4,8,20],t:'The glasses are far away on a hook.',f:'Glasses on a hook protect nobody! Put them on first.'},
  {a:'The pile of sawdust',b:[34,40,15,14],t:'A big pile of sawdust.',f:'Sawdust is slippery and hides things. Sweep it up as you go.'}];
 const SAFE_SPOTS=[{a:'The window',b:[0,0,28,36]},{a:'The tools in the wooden box',b:[35,23,14,17]},{a:'The basket under the bench',b:[36,84,22,16]}];
 
 /* ---------- photo helpers ---------- */
-const ALT={'wood-dovi-glasses-on':'Dovi in safety glasses and ear muffs','wood-dovi-no-glasses':'Dovi with no safety glasses','wood-board-clamped':'A board clamped tight to the bench','wood-board-loose':'A board lying loose on the bench','wood-bench-clear':'A clear workbench','wood-water-by-sander':'A glass of water next to a sander on the bench','px-clear-floor':'A clear, clean shop floor','wood-cord-on-floor':'A power cord running across the floor','wood-rabbi-gold-face':'Rabbi Gold, the shop teacher','px-drill-into-wood':'A drill making a clean hole in wood','px-safety-glasses':'Clear safety glasses','px-ear-muffs':'Ear muffs','wood-dust-mask':'A dust mask','px-music-headphones':'Music headphones','wood-sanding-block-hands':'Hands sanding a board with a sanding block','px-table-saw-blade':'The blade of a table saw','px-chisel':'A wood chisel','px-taped-cord':'Power cords wrapped with tape'};
+const ALT={'wood-dovi-glasses-on':'Dovi in safety glasses and ear muffs','wood-dovi-no-glasses':'Dovi with no safety glasses','wood-board-clamped':'A board clamped tight to the bench','wood-board-loose':'A board lying loose on the bench','wood-bench-clear':'A clear workbench','wood-water-by-sander':'A glass of water next to a sander on the bench','px-clear-floor':'A clear, clean shop floor','wood-cord-on-floor':'A power cord running across the floor','rabbi-gold-avatar':'Rabbi Gold, the shop teacher','px-drill-into-wood':'A drill making a clean hole in wood','px-safety-glasses':'Clear safety glasses','px-ear-muffs':'Ear muffs','wood-dust-mask':'A dust mask','px-music-headphones':'Music headphones','wood-sanding-block-hands':'Hands sanding a board with a sanding block','px-table-saw-blade':'The blade of a table saw','px-chisel':'A wood chisel','px-taped-cord':'Power cords wrapped with tape'};
 const pic=(n,c)=>`<img src="${n}.webp" alt="${ALT[n]||''}"${c?` class="${c}"`:''}>`;
 
 /* ---------- Before START: inspect five things on real photos ---------- */
@@ -406,7 +428,7 @@ const INSP=[
  {z:'bench',t:'Bench',safe:'wood-bench-clear',bad:'wood-water-by-sander',fix:'Water moved off the bench.',bang:['The bench shakes. The water spills onto the tool!','Bench: no drinks near a tool.']},
  {z:'floor',t:'Floor',safe:'px-clear-floor',bad:'wood-cord-on-floor',fix:'Cord moved along the wall.',bang:['Shmuel trips on the cord and yanks the drill!','Floor: keep cords out of the walkway.']}];
 function inspCards(st,o){o=o||{};return `<div class="insp">${INSP.map(c=>`<div class="icard${st.hit==c.z?' stop':''}${o.lit==c.z?' lit':''}" data-z="${c.z}">${pic(st[c.z]?c.safe:c.bad)}<div class="ib"><b>${c.t}</b>${o.buttons?`<div class="ibtn"><button class="tile sm${st.j[c.z]=='ok'?' on':''}" data-ok="${c.z}">Looks safe</button><button class="tile sm" data-fix="${c.z}">Fix it</button></div>`:''}${o.note&&o.note[c.z]?`<small>${o.note[c.z]}</small>`:''}</div>${st.hit==c.z?'<span class="stopb">STOP</span>':''}</div>`).join('')}
- <div class="icard${st.hit=='teacher'?' stop':''}${o.lit=='teacher'?' lit':''}">${pic('wood-rabbi-gold-face')}<div class="ib"><b>Teacher</b>${o.buttons?`<div class="ibtn"><button class="tile sm${st.asked?' yes':''}" id="ask" ${st.asked?'disabled':''}>${st.asked?'✓ He said yes':'Ask Rabbi Gold'}</button></div>`:''}${o.note&&o.note.teacher?`<small>${o.note.teacher}</small>`:''}</div>${st.hit=='teacher'?'<span class="stopb">STOP</span>':''}</div></div>`;}
+ <div class="icard${st.hit=='teacher'?' stop':''}${o.lit=='teacher'?' lit':''}">${pic('rabbi-gold-avatar')}<div class="ib"><b>Teacher</b>${o.buttons?`<div class="ibtn"><button class="tile sm${st.asked?' yes':''}" id="ask" ${st.asked?'disabled':''}>${st.asked?'✓ He said yes':'Ask Rabbi Gold'}</button></div>`:''}${o.note&&o.note.teacher?`<small>${o.note.teacher}</small>`:''}</div>${st.hit=='teacher'?'<span class="stopb">STOP</span>':''}</div></div>`;}
 function inspEx(box,init,mode,done){const st={j:{},asked:false,hit:null,...init};let starts=0,over=false;const note={};
  const fb=(c,t)=>{const f=box.querySelector('#fb');f.className='fb '+c;f.innerHTML=t;};
  function draw(m){box.innerHTML=`${inspCards(st,{buttons:!over,note})}<div class="row"><span style="flex:1"></span><button class="go" id="start" ${over?'disabled':''}>▶ START the drill</button></div><p class="fb" id="fb"></p><div id="win"></div>`;if(m)fb(m[0],m[1]);
@@ -428,10 +450,10 @@ function inspEx(box,init,mode,done){const st={j:{},asked:false,hit:null,...init}
 
 /* ---------- the right gear for the job, on real photos ---------- */
 const GEARS=[['glasses','px-safety-glasses','Safety glasses'],['muffs','px-ear-muffs','Ear muffs'],['mask','wood-dust-mask','Dust mask'],['phones','px-music-headphones','Music headphones']];
-const JOBS={drill:{t:'Drill a hole',img:'px-drill-into-wood',need:['glasses'],ok:'Glasses for the chips. The drill is not very loud, and makes no dust cloud.'},
- sand:{t:'Sand a board by hand',img:'wood-sanding-block-hands',need:['glasses','mask'],ok:'Glasses for the bits that fly, and a mask for the fine dust.'},
- saw:{t:'Cut on the table saw',img:'px-table-saw-blade',need:['glasses','muffs'],ok:'Glasses for the chips, and ear muffs. A table saw is very loud.'},
- power:{t:'Sand with the power sander',img:'wood-water-by-sander',need:['glasses','muffs','mask'],ok:'All three: chips, noise and dust.'}};
+const JOBS={drill:{t:'Drill a hole',img:'px-drill-into-wood',need:['glasses'],ok:'Just glasses! The drill isn\'t very loud, and it makes no dust cloud.'},
+ sand:{t:'Sand a board by hand',img:'wood-sanding-block-hands',need:['glasses','mask'],ok:'Glasses for flying bits, and a mask for the fine dust.'},
+ saw:{t:'Cut on the table saw',img:'px-table-saw-blade',need:['glasses','muffs'],ok:'Glasses and ear muffs. A table saw is super loud!'},
+ power:{t:'Sand with the power sander',img:'wood-water-by-sander',need:['glasses','muffs','mask'],ok:'All three! Chips, noise AND dust.'}};
 function gearEx(box,job,mode,done){const J=JOBS[job],on=new Set();let miss=0;
  function draw(m){box.innerHTML=`<div class="job"><figure>${pic(J.img)}<figcaption>${J.t}</figcaption></figure><div><p class="cmd">Tap what Dovi needs. Then press Ready.</p>
   <div class="gears">${GEARS.map(([k,img,n])=>`<button class="gear${on.has(k)?' on':''}" data-k="${k}" aria-pressed="${on.has(k)}">${pic(img)}<span>${on.has(k)?'✓ ':''}${n}</span></button>`).join('')}</div>
@@ -442,32 +464,32 @@ function gearEx(box,job,mode,done){const J=JOBS[job],on=new Set();let miss=0;
    if(mode=='check'){box.querySelectorAll('button').forEach(x=>x.disabled=true);done(right);return;}
    if(right){box.querySelectorAll('button').forEach(x=>x.disabled=true);const f=box.querySelector('#fb');f.className='fb ok';f.innerHTML='<b>Yes!</b> '+J.ok;done(miss==0);return;}
    miss++;const f=box.querySelector('#fb');f.className='fb no';
-   f.innerHTML=ph?'Not yet. Music headphones do not block the noise. And he could not hear Rabbi Gold.':miss1=='glasses'?'Not yet. Chips fly from every tool. What protects his eyes?':miss1=='mask'?'Not yet. This job makes fine dust. What protects his lungs?':'Not yet. This tool is very loud. What protects his ears?';};}
+   f.innerHTML=ph?'Not yet. Music headphones don\'t block noise. And he can\'t hear Rabbi Gold!':miss1=='glasses'?'Not yet. Chips fly from every tool. What protects his eyes?':miss1=='mask'?'Not yet. This job makes fine dust. What protects his lungs?':'Not yet. This tool is very loud. What protects his ears?';};}
  draw();}
 function buildSafety(){
 const RB='wood-shop-ready-boy.webp',RBA='A boy in safety glasses, orange ear muffs and a shop apron stands at a workbench with a board clamped to it, while his teacher watches';
 const UB='wood-shop-unsafe-bench.webp',UBA='A messy workbench: a saw hangs off the edge, a glass of water stands by a sander, sawdust is piled up, a board lies loose, a cord runs across the floor, and safety glasses hang on a far hook';
 S.push(()=>shell(`<div class="opening"><div><p class="kick">Woodshop Basics · Lesson 1</p><h1>Safety First</h1>
 <p class="say">Welcome to my shop! Real builders keep <mark>ten fingers and two eyes</mark>, for life. Let's learn how.</p>
-<div class="goal"><b>Your job today:</b> Dovi starts woodshop tomorrow. Get him ready, fix a dangerous bench, and help him drill his first hole safely.</div>
+<div class="goal"><b>Your job today:</b> Dovi starts woodshop tomorrow. Get him ready, fix a messy bench, and help him drill his first hole. Safely!</div>
 <div class="goal"><b>Today:</b> I can dress and set up safely before I use any tool.</div>
 <p class="tag">Builds on: being careful with sharp and hot things at home. Next: Measure Twice.</p></div>
 <img src="${RB}" alt="${RBA}"></div>`,'Start'));
 
 S.push(()=>{shell(`<p class="kick">Warm-up</p><h2>You already know this</h2><p class="say">Quick! You're carrying a <mark>sharp knife</mark> across the kitchen.</p><p class="cmd">How do you hold it?</p>
 <div class="row">${['Point down, at your side','Point up, near your face','Swinging in your hand'].map((t,i)=>`<button class="tile" data-pk="${i}">${t}</button>`).join('')}</div><p class="fb" id="fb"></p>`);
- pickRow(0,0,'Yes! Point down, at your side. If you trip, the point stays away from you. Shop tools work the same way.',{1:'Not yet. If you trip, the point goes near your face.',2:'Not yet. A swinging knife can cut someone near you.'},()=>addNext());});
+ pickRow(0,0,'Yes! Point down, at your side. Trip, and the point stays away from you. Shop tools work the same way.',{1:'Not yet. Trip, and that point flies at your face!',2:'Not yet. A swinging knife can cut a friend nearby!'},()=>addNext());});
 
-S.push(()=>{const seen=new Set();const info={glasses:['Safety glasses','Chips fly at the very first cut. Glasses go on before any tool starts.'],muffs:['Ear muffs','Saws and drills are loud. Loud noise can hurt your hearing for good.'],sleeves:['Sleeves rolled up','Rolled to the elbow. A spinning tool can grab loose cloth and pull a hand in.'],apron:['A snug apron','Tied tight, nothing hanging. Tzitzis tucked in, no scarf.'],clamp:['The board is clamped','Clamped to the bench, so it cannot spin or slip when he cuts.'],teacher:['The teacher watches','Rabbi Gold says when Ari may start, and only on tools he has learned.']};
+S.push(()=>{const seen=new Set();const info={glasses:['Safety glasses','Chips fly on the very first cut. Glasses go on first. Always.'],muffs:['Ear muffs','Saws and drills are LOUD. Too much noise hurts your ears for good.'],sleeves:['Sleeves rolled up','Rolled to the elbow. A spinning tool can grab a loose sleeve and pull your hand in.'],apron:['A snug apron','Tied tight, nothing hanging. Tzitzis tucked in, no scarf.'],clamp:['The board is clamped','Clamped tight. No spinning, no slipping.'],teacher:['The teacher watches','Rabbi Gold says when to start. And only on tools Ari has learned.']};
  const SP=[['glasses',[31,14,10,8]],['muffs',[26.5,9,4.5,17]],['muffs',[38,13,4.5,14]],['apron',[26,32,14,58]],['sleeves',[13.5,44,8,20]],['sleeves',[41,47,6.5,20]],['teacher',[72,0,28,64]],['clamp',[54,56,24,40]]];
- shell(`<p class="kick">Learn</p><h2>What makes Ari ready?</h2><p class="say">Meet Ari, Dovi's big brother. He's all set for his <mark>first cut</mark>. Can you see why?</p><p class="cmd">Find 6 things that keep him safe.</p>
+ shell(`<p class="kick">Learn</p><h2>What makes Ari ready?</h2><p class="say">Meet Ari, Dovi's big brother. He's all set for his <mark>first cut</mark>. Can you see why?</p><p class="cmd">Find 6 things that keep Ari safe.</p>
  <div class="spotpic"><img src="${RB}" alt="${RBA}">${SP.map(([k,b],i)=>`<button class="spot" data-k="${k}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%" aria-label="${info[k][0]}"></button>`).join('')}</div>
  <p class="tag" id="cnt">Found 0 of 6.</p><p class="fb" id="fb"></p>`);
  document.querySelectorAll('.spot').forEach(b=>b.onclick=()=>{const k=b.dataset.k;seen.add(k);document.querySelectorAll(`.spot[data-k="${k}"]`).forEach(x=>x.classList.add('found'));
-  $('#fb').className='fb ok';$('#fb').innerHTML=`<b>${info[k][0]}.</b> ${info[k][1]}`;$('#cnt').textContent=`Found ${seen.size} of 6.`;if(seen.size==6){$('#fb').innerHTML+=' <br><b>All 6!</b> Now learn the routine that checks them every time.';addNext();}});});
+  $('#fb').className='fb ok';$('#fb').innerHTML=`<b>${info[k][0]}.</b> ${info[k][1]}`;$('#cnt').textContent=`Found ${seen.size} of 6.`;if(seen.size==6){$('#fb').innerHTML+=' <br><b>All 6!</b> Now learn how to check them every single time.';addNext();}});});
 
 S.push(()=>{const order=['me','board','bench','floor','teacher'];const st={j:{},asked:false};const note={};
- const steps=['<b>Me.</b> Glasses on, ear muffs on, sleeves rolled, strings tucked.','<b>Board.</b> Clamp it tight to the bench.','<b>Bench.</b> Clear it. No drinks near a tool.','<b>Floor.</b> Cords out of the walkway.','<b>Teacher.</b> Ask. He says when to start.'];let n=0;
+ const steps=['<b>Me.</b> Glasses on, ear muffs on, sleeves rolled, strings tucked.','<b>Board.</b> Clamp it tight to the bench.','<b>Bench.</b> Clear it. No drinks near a tool.','<b>Floor.</b> Cords out of the walkway.','<b>Teacher.</b> Ask first. He says when.'];let n=0;
  shell(`<p class="kick">Watch me</p><h2>Before START: me, board, bench, floor, teacher</h2><p class="say"><mark>Five words</mark> keep you safe. Every time, every tool. Watch me check Dovi before he drills.</p>
  <div id="wm">${inspCards(st,{lit:'me'})}</div><ol class="steps">${steps.map(s=>`<li class="dim">${s}</li>`).join('')}</ol><div id="win"></div><div class="nav"><button class="go" id="more">Check: Me</button></div>`);
  $('#more').onclick=function(){if(n<5){const z=order[n];if(z=='teacher'){st.asked=true;note.teacher='✓ He said yes';}else{st[z]=true;note[z]='✓ '+INSP.find(c=>c.z==z).fix;}
@@ -477,7 +499,7 @@ S.push(()=>{const order=['me','board','bench','floor','teacher'];const st={j:{},
 
 S.push(()=>{shell(`<p class="kick">Who's right?</p><h2>Just one quick cut</h2><p class="say">Shmuel just learned the drill. Now he wants the saw, "just for <mark>one quick cut</mark>." Baruch says, "First ask Rabbi Gold to teach you the saw."</p>
  <div class="who"><button data-pk="0">Shmuel is right: one cut is fine.</button><button data-pk="1">Baruch is right: learn the saw first.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,1,'Baruch is right. Each tool needs its own lesson first. Knowing the drill does not mean you know the saw.',{0:'Not yet. Riding a bike does not mean you can drive a car. Is the saw the same as the drill?'},()=>addNext());});
+ pickRow(0,1,'Baruch is right! Every tool needs its own lesson. The drill is not the saw.',{0:'Not yet. Can you drive a car because you can ride a bike? Same with the saw.'},()=>addNext());});
 
 S.push(()=>{const list=['drill','sand','saw'];let k=0;
  shell(`<p class="kick">We do it together</p><h2>The right gear for the job</h2><p class="say">Every job needs its own gear. <mark>Glasses</mark> always. Then ask: Is it <mark>loud</mark>? Is it <mark>dusty</mark>?</p><div id="gear"></div><p class="tag" id="jn">Job 1 of 3</p>`);
@@ -487,24 +509,24 @@ S.push(()=>{const found=new Set();let miss=0;
  shell(`<p class="kick">Your turn</p><h2>Spot the unsafe bench</h2><p class="say">Yikes! Dovi's class comes in five minutes, and this bench is a <mark>mess</mark>.</p><p class="cmd">Find all 6 problems.</p>
  ${spotPic(UB,UBA,BENCH.concat(SAFE_SPOTS))}<p class="tag" id="cnt">Found 0 of 6.</p><p class="fb" id="fb"></p><ul class="steps" id="list"></ul>`);
  document.querySelectorAll('.spot').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,fb=$('#fb');
-  if(i>=BENCH.length){miss++;fb.className='fb no';fb.textContent='That one is fine. Look for something that could cut, shock, trip or slip.';return;}
+  if(i>=BENCH.length){miss++;fb.className='fb no';fb.textContent='That one\'s fine! Hunt for things that cut, shock, trip or slip.';return;}
   if(found.has(i))return;found.add(i);b.classList.add('found');b.disabled=true;fb.className='fb ok';fb.innerHTML=`<b>${BENCH[i].t}</b> ${BENCH[i].f}`;
   $('#list').insertAdjacentHTML('beforeend',`<li>✓ <b>${BENCH[i].t}</b> ${BENCH[i].f}</li>`);$('#cnt').textContent=`Found ${found.size} of 6.`;
-  if(found.size==6){log.you.push(miss<=1);fb.textContent='All 6! The bench is safe for Dovi\'s class.';addNext();}});});
+  if(found.size==6){log.you.push(miss<=1);fb.textContent='All 6! Dovi\'s class can come in now.';addNext();}});});
 
 S.push(()=>{shell(`<p class="kick">Your turn · the big one</p><h2>Press START</h2><p class="say">Big moment! Dovi drills his <mark>first hole</mark>. Some things are safe. Some are sneaky.</p><p class="cmd">Check each one. Then ask, and press START.</p><div id="sim"></div>`);inspEx($('#sim'),{me:false,board:true,bench:false,floor:true},'you',ok=>{log.you.push(ok);go();});});
 
 S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p class="say">Moshe spots a <mark>cut in the drill's cord</mark>. He wraps it in tape and keeps going.</p>
  <figure class="photo">${pic('px-taped-cord')}</figure>
  <p class="cmd">What should Moshe do?</p><div class="who" style="grid-template-columns:1fr"><button data-pk="0">Wrap more tape around it so it holds.</button><button data-pk="1">Stop, unplug it and tell the teacher.</button><button data-pk="2">Finish the hole fast, then tell the teacher.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,1,'Yes. A damaged tool can shock you. Stop, unplug it and tell Rabbi Gold. A damaged tool is never used.',{0:'Not yet. Tape does not make a cut cord safe. It can still shock him.',2:'Not yet. Even one more hole could shock him.'},ok=>{log.you.push(ok);addNext();});});
+ pickRow(0,1,'Yes! A cut cord can shock you. Stop, unplug it, and tell Rabbi Gold. A broken tool is never used.',{0:'Not yet. Tape can\'t fix a cut cord. It can still shock him!',2:'Not yet. One more hole could be one shock too many!'},ok=>{log.you.push(ok);addNext();});});
 
 S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Four jobs. <mark>No hints</mark> this time. I'll show you how you did at the end. You've got this!</p>`,'Start the check'));
 const CHECKS=[
  {h:'The right gear',gear:'power',why:'The power sander needs all three: glasses for chips, ear muffs for the noise, a mask for the dust.'},
- {h:'Carry the chisel',img:'px-chisel',s:'You need to carry this <mark>chisel</mark> to your bench.',q:'How do you carry it?',t:['Blade down, at your side.','In your back pocket.','Blade up, near your face.'],r:0,why:'Blade down, at your side, just like the knife. In a pocket it can stab you. Blade up can reach your face.'},
+ {h:'Carry the chisel',img:'px-chisel',s:'You need to carry this <mark>chisel</mark> to your bench.',q:'How do you carry it?',t:['Blade down, at your side.','In your back pocket.','Blade up, near your face.'],r:0,why:'Blade down, at your side, just like the knife! In a pocket, it stabs you. Blade up, it can reach your face.'},
  {h:'Press START',insp:{me:true,board:false,bench:true,floor:false},why:'This time the board was loose and the cord ran across the floor. Check all five before START.',whyOk:'Safe on the first START. You checked all five.'},
- {h:'Someone is hurt',s:'Oh no! Yaakov <mark>cut his finger</mark> at the next bench.',q:'What do you do first?',t:['Tell Rabbi Gold right away.','Finish your cut, then help.','Look for a bandage in the cabinet.'],r:0,why:'Rabbi Gold must know first, and fast. He brings the right help.'}];
+ {h:'Someone is hurt',s:'Oh no! Yaakov <mark>cut his finger</mark> at the next bench.',q:'What do you do first?',t:['Tell Rabbi Gold right away.','Finish your cut, then help.','Look for a bandage in the cabinet.'],r:0,why:'Tell Rabbi Gold first, and fast! He knows what to do.'}];
 CHECKS.forEach((c,i)=>S.push(()=>{const K=`<p class="kick">Check · ${i+1} of ${CHECKS.length} · no hints</p><h2>${c.h}</h2>`;
  if(c.insp){shell(K+`<p class="say">A brand-new setup. Make it safe on the <mark>very first</mark> START.</p><div id="sim"></div>`);inspEx($('#sim'),c.insp,'check',ok=>{log.check.push({ok,why:ok?c.whyOk:c.why,h:c.h});go();});return;}
  if(c.gear){shell(K+`<p class="say">Dovi has a big board to sand. The power sander is <mark>loud</mark> and <mark>dusty</mark>.</p><div id="gear"></div>`);gearEx($('#gear'),c.gear,'check',ok=>{log.check.push({ok,why:c.why,h:c.h});setTimeout(go,350);});return;}
@@ -583,7 +605,7 @@ const SQ='wood-square-pencil-board.webp',SQA='A metal square lies on a pine boar
 const mmission=i=>'<div class="mission"><div><b>Board '+(i+1)+' of 6: '+PIECES[i].n+', '+say(Math.floor(PIECES[i].len),Math.round((PIECES[i].len%1)*4))+'.</b><br>Mark it right and Yosef can cut it.</div>'+shelfSVG()+'</div>';
 S.push(()=>shell(`<div class="opening"><div><p class="kick">Woodshop Basics · Lesson 3</p><h1>Mark It Square</h1>
 <p class="say">A crooked line means a <mark>wobbly shelf</mark>. A square line means boards that fit <mark>snug</mark>.</p>
-<div class="goal"><b>Your job today:</b> You measured Yosef's six boards. Now mark each cut line, so his saw goes exactly where it should.</div>
+<div class="goal"><b>Your job today:</b> You measured Yosef's six boards. Now mark each cut line, so his saw hits the spot.</div>
 <div class="goal"><b>Today:</b> I can mark a straight, square cut line.</div>
 <p class="tag">Builds on: Measure Twice (lesson 2). Next: Sand With the Grain.</p></div>
 <img src="${SQ}" alt="${SQA}"></div>`,'Start'));
@@ -594,7 +616,7 @@ S.push(()=>{shell(`<p class="kick">Warm-up from Measure Twice</p><h2>Find 3 and 
   if(x===3.5){document.querySelectorAll(`.tick[data-x="3.5"]`).forEach(l=>l.classList.add('lit'));fb.className='fb ok';fb.textContent='Yes! Past the 3, on the middle line. That is 3 and ½.';addNext();}
   else{m++;fb.className='fb no';fb.textContent=m<2?'Not yet. Find the 3 first. Then the middle line before the 4.':'It is the middle line, halfway between 3 and 4.';}});});
 
-S.push(()=>{const seen=new Set();const info={lip:['The lip','The thick part. Press it tight against the edge of the board.'],blade:['The blade','The thin part. It lies across the board at a perfect corner, like the corner of a page.'],v:['The V','Mark your spot with a small V. Its tip shows the exact place. A dot can get lost.'],x:['The X','The X goes on the waste, the part you do not need. Then nobody cuts on the wrong side.']};
+S.push(()=>{const seen=new Set();const info={lip:['The lip','The thick part. Press it tight against the edge of the board.'],blade:['The blade','The thin part. It lies across the board at a perfect corner, like the corner of a page.'],v:['The V','Mark your spot with a small V. Its tip points to the exact spot. A dot gets lost.'],x:['The X','The X goes on the waste, the part you don\'t need. Now nobody cuts the wrong side.']};
  const lab=`<rect class="hit" data-p="lip" x="${3.8*U}" y="0" width="${3.4*U}" height="26"/><rect class="hit" data-p="blade" x="${4*U}" y="${BY+4}" width="${.9*U}" height="${BH-8}"/><rect class="hit" data-p="v" x="${3.6*U}" y="${BY+BH-30}" width="${.8*U}" height="32"/><rect class="hit" data-p="x" x="${6.6*U}" y="${BY+30}" width="${1.4*U}" height="${BH-60}"/>`;
  shell(`<p class="kick">Learn</p><h2>The square and two marks</h2><p class="say">Meet my favorite tool: the <mark>square</mark>. Two parts, and two marks to learn.</p><p class="cmd">Tap the lip, the blade, the V and the X.</p>
  <div class="panel">${markSVG({v:4,lineAt:4,line:1,xSide:'waste',sq:4,labels:lab,aria:'A square on a board: its lip on the top edge, its blade across the board, a V at 4 inches and an X on the waste'})}</div>
@@ -627,7 +649,7 @@ S.push(()=>{const L=[[7,'Levi'],[0,'Gavriel'],[-6,'Uri']],on=new Set();
 S.push(()=>{shell(`<p class="kick">Your turn · 3 of 3</p><h2>What went wrong?</h2><p class="say">Meir's V is right. His X is on the waste. But Yosef scratches his head: <mark>where do I cut?</mark></p>
  <div class="panel">${markSVG({v:4.5,line:1,lineAt:4.5,xSide:'waste',fat:true,aria:'A board with a very wide, fuzzy line at 4 and a half inches'})}</div>
  <p class="cmd">Tap the reason.</p><div class="who" style="grid-template-columns:1fr"><button data-pk="0">His pencil was dull. The line is too fat to cut on.</button><button data-pk="1">His X is on the wrong side.</button><button data-pk="2">He forgot to mark a V.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,0,'Yes. A fat line is almost ¼ inch wide. Where is the real line: left, middle or right? Sharpen the pencil. Keep it tight on the blade.',{1:'Look again: the X is on the waste, the right side. What else is wrong?',2:'Look at the bottom edge: the V is there. What about the line itself?'},ok=>{log.you.push(ok);addNext();});});
+ pickRow(0,0,'Yes! A fat line is almost ¼ inch wide. Left, middle or right? Nobody knows! Sharpen that pencil, and keep it tight on the blade.',{1:'Look again: the X is on the waste, the right side. What else is wrong?',2:'Look at the bottom edge: the V is there. What about the line itself?'},ok=>{log.you.push(ok);addNext();});});
 
 S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Mark three boards for Yosef. <mark>No hints</mark> this time. I'll show you how you did at the end.</p>`,'Start the check'));
 [5.75,7.25,1.5].forEach((len,i)=>S.push(()=>{shell(`<p class="kick">Check · board ${i+1} of 3 · no hints</p><h2>Mark ${PIECES[i+3].n}</h2>${mmission(i+3)}<div id="ex"></div>`);markEx($('#ex'),len,'check',(ok,at)=>{log.check.push({len,ok,at});if(ok)have.add(i+3);go();});}));
@@ -648,6 +670,165 @@ S.push(()=>{const right=log.check.filter(c=>c.ok).length;
  <p>Comment on the <a href="${BOARD_URL}">Extras board</a>.</p></div>`,'Back to the Review Room');
  $('#next').onclick=()=>{location.hash='home';};});
 }
+/* ---------- lesson 4: Sand With the Grain ---------- */
+const TEX=new Image();TEX.src='px-pine-texture.webp';
+function rnd(s){return()=>{s=(s*16807)%2147483647;return s/2147483647;};}
+const OV={};/* overlays: 0 saw marks, 1 80-grit streaks, 2 120 streaks, x across scratches, swirl */
+function mkOverlays(W,H){if(OV.W==W)return;OV.W=W;const mk=f=>{const c=document.createElement('canvas');c.width=W;c.height=H;f(c.getContext('2d'),rnd(7));return c;};
+ OV[0]=mk((g,r)=>{for(let i=0;i<26;i++){const x=r()*W*1.4-W*.2;g.strokeStyle=`rgba(70,40,15,${.18+r()*.2})`;g.lineWidth=3+r()*7;g.beginPath();g.arc(x,H*2.6,H*2.3+r()*30,Math.PI*1.32,Math.PI*1.68);g.stroke();}
+  for(let i=0;i<900;i++){g.fillStyle=`rgba(${r()<.5?'255,240,210':'60,35,10'},${.25+r()*.35})`;g.fillRect(r()*W,r()*H,1+r()*3,1+r()*2);}});
+ OV[1]=mk((g,r)=>{for(let i=0;i<190;i++){const y=r()*H,x=r()*W;g.strokeStyle=`rgba(${r()<.6?'90,55,20':'255,245,220'},${.25+r()*.25})`;g.lineWidth=1+r()*1.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+60+r()*160,y+(r()-.5)*2);g.stroke();}});
+ OV[2]=mk((g,r)=>{for(let i=0;i<120;i++){const y=r()*H,x=r()*W;g.strokeStyle=`rgba(90,55,20,${.1+r()*.12})`;g.lineWidth=.8;g.beginPath();g.moveTo(x,y);g.lineTo(x+40+r()*120,y);g.stroke();}});
+ OV.x=mk((g,r)=>{for(let i=0;i<260;i++){const y=r()*H,x=r()*W;g.strokeStyle=`rgba(${r()<.7?'70,35,10':'255,240,215'},${.45+r()*.3})`;g.lineWidth=1.2+r()*1.8;g.beginPath();g.moveTo(x,y);g.lineTo(x+(r()-.5)*6,y+25+r()*40);g.stroke();}});
+ OV.swirl=mk((g,r)=>{for(let i=0;i<70;i++){const x=r()*W,y=r()*H,R=10+r()*26;g.strokeStyle=`rgba(80,45,15,${.3+r()*.3})`;g.lineWidth=1.2+r();g.beginPath();g.arc(x,y,R,0,Math.PI*2*(.6+r()*.4));g.stroke();}});}
+function drawTex(g,W,H){if(TEX.complete&&TEX.naturalWidth){const s=Math.max(W/TEX.naturalWidth,H/TEX.naturalHeight)*1.05;g.drawImage(TEX,0,0,W/s,H/s,0,0,W,H);}else{g.fillStyle='#e6c793';g.fillRect(0,0,W,H);}}
+/* a finished-looking board for pictures: kind = clean | swirl | skip | across | rough */
+function boardPic(kind,label){return `<canvas class="bpic" data-kind="${kind}" width="600" height="150" role="img" aria-label="${label}"></canvas>`;}
+function paintBoards(){document.querySelectorAll('canvas.bpic').forEach(c=>{const g=c.getContext('2d'),W=c.width,H=c.height;mkOverlays(900,240);drawTex(g,W,H);const k=c.dataset.kind;
+ const o={rough:[0],swirl:['swirl',2],skip:[1],across:['x',2],clean:[]}[k]||[];o.forEach(z=>g.drawImage(OV[z],0,0,900,240,0,0,W,H));
+ if(k=='clean'){const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.18)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);}
+ g.strokeStyle='#b8925a';g.lineWidth=3;g.strokeRect(1.5,1.5,W-3,H-3);});}
+TEX.addEventListener('load',paintBoards);
+
+const GRITS=[80,120,180],STAGE={80:1,120:2,180:3};
+/* the sanding bench. mode: watch | we | you | check */
+function sandSim(box,mode,done){const W=900,H=240,GX=18,GY=4,N=GX*GY,cw=W/GX,ch=H/GY;mkOverlays(W,H);
+ const lv=new Array(N).fill(0),xs=new Array(N).fill(false),rub=new Array(N).fill(0);let grit=null,across=0,skips=0,said={},finished=false,parts=[],raf=0,light=false;
+ box.innerHTML=`<div class="sandbench">
+  <div class="grits" role="group" aria-label="Sandpaper">${GRITS.map(g=>`<button class="grit" data-g="${g}"><span class="sp g${g}"></span><b>${g}</b><small>${g==80?'rough':g==120?'medium':'fine'}</small></button>`).join('')}</div>
+  <div class="sboard"><canvas width="${W}" height="${H}" role="img" aria-label="A pine board on the bench. Drag the sanding block to sand it."></canvas><div class="sblock" hidden><span></span></div>${mode=='we'?'<div class="grainhint">⟵ grain ⟶</div>':''}</div>
+  <div class="smeter"><span>Rough</span><i><b></b></i><span>Smooth</span></div>
+  <div class="row"><button id="light" class="tile sm">🔦 Side light</button><span class="tag" id="sstat"></span></div><p class="fb" id="sfb"></p></div>`;
+ const cv=box.querySelector('canvas'),g=cv.getContext('2d'),blk=box.querySelector('.sblock'),fb=box.querySelector('#sfb');
+ const say=(c,h,key)=>{if(key){if(said[key]&&mode!='watch')return;said[key]=1;}fb.className='fb '+c;fb.innerHTML=h;};
+ const stage=()=>Math.min(...lv),allDone=()=>lv.every(v=>v==3)&&!xs.some(Boolean);
+ function render(){drawTex(g,W,H);
+  for(let i=0;i<N;i++){const c0=i%GX,r0=Math.floor(i/GX),x=Math.round(c0*cw),y=Math.round(r0*ch),w2=Math.round((c0+1)*cw)-x,h2=Math.round((r0+1)*ch)-y;if(lv[i]<3)g.drawImage(OV[lv[i]],x,y,w2,h2,x,y,w2,h2);if(xs[i])g.drawImage(OV.x,x,y,w2,h2,x,y,w2,h2);
+   if(light&&(lv[i]<3||xs[i])){g.fillStyle='rgba(255,120,0,.28)';g.fillRect(x,y,cw,ch);}}
+  if(allDone()){const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,.22)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);}
+  parts=parts.filter(p=>(p.a-=.03)>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;g.fillStyle=`rgba(245,225,190,${p.a})`;g.fillRect(p.x,p.y,3,3);});
+  g.strokeStyle='#b8925a';g.lineWidth=4;g.strokeRect(2,2,W-4,H-4);
+  const done3=lv.filter((v,i)=>v==3&&!xs[i]).length;box.querySelector('.smeter b').style.width=(done3/N*100)+'%';
+  box.querySelector('#sstat').textContent=grit?`Sandpaper: ${grit} grit`:'Pick a sandpaper.';
+  if(parts.length&&!raf)raf=requestAnimationFrame(()=>{raf=0;render();});}
+ function pick(gv){grit=gv;box.querySelectorAll('.grit').forEach(b=>b.classList.toggle('on',+b.dataset.g==gv));blk.querySelector('span').textContent=gv;blk.className='sblock g'+gv;
+  if(mode=='we'){const s=stage();const want=s==0?80:s==1?120:180;if(gv!=want&&!allDone())say('no',`Hmm. Right now the board needs <b>${want}</b>. ${s==0?'Saw marks need the rough one first.':'Go one step finer at a time.'}`);
+   else say('','<b>Now sand.</b> Drag the block along the grain, the way the lines run. Cover the whole board.');}
+  render();}
+ /* one rub of the block at board point (x,y), moving (dx,dy) */
+ function rubAt(x,y,dx,dy){if(finished)return;const d=Math.hypot(dx,dy);if(d<1)return;const isAcross=Math.abs(dy)>Math.abs(dx)*1.2;
+  const bw=150,bh=ch*1.6;for(let i=0;i<N;i++){const cx=(i%GX+.5)*cw,cy=(Math.floor(i/GX)+.5)*ch;if(Math.abs(cx-x)>bw/2||Math.abs(cy-y)>bh/2)continue;
+   if(isAcross){if(!xs[i]){xs[i]=true;lv[i]=Math.min(lv[i],1);}continue;}
+   rub[i]+=d;if(rub[i]<70)continue;rub[i]=0;const want=STAGE[grit];
+   if(want==lv[i]+1){lv[i]=want;xs[i]=false;}
+   else if(want<=lv[i]){if(want==1&&lv[i]>1){lv[i]=1;say('no','Whoa! 80 is rough. It put the big scratches back. Go finer: <b>120</b>, then <b>180</b>.','back');}else if(xs[i]&&want<3){xs[i]=false;}
+    else if(xs[i]&&want==3){say('no','Those deep scratches won\'t come out with fine paper. Go back to <b>120</b> and sand along the grain.','x180');}}
+   else{skips++;say('no',lv[i]==0?`<b>${grit}</b> slides right over the saw marks. Start rough: <b>80</b>.`:'Too fine! <b>180</b> can\'t take out the deep 80 scratches. Go one step: <b>120</b>.','skip'+grit);}}
+  if(isAcross){across++;say('no','<b>Scratches!</b> You sanded across the grain. Sand along the lines, the long way.','across');}
+  for(let k=0;k<2;k++)parts.push({x:x+(Math.random()-.5)*120,y:y+(Math.random()-.5)*40,vx:(Math.random()-.5)*2,vy:-Math.random()*1.5,a:.9});
+  check();render();}
+ function check(){if(finished||!allDone())return;finished=true;blk.hidden=true;box.querySelectorAll('button').forEach(b=>b.disabled=true);
+  if(mode=='check'){done(across==0&&skips==0);return;}
+  say('ok','<b>Smooth as glass!</b> Run your hand along it. Not one scratch.');done(across==0&&skips==0);}
+ let last=null;const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height];};
+ const moveBlk=(x,y)=>{blk.hidden=false;blk.style.left=(x/W*100)+'%';blk.style.top=(y/H*100)+'%';};
+ if(mode!='watch'){
+ cv.addEventListener('pointerdown',e=>{if(finished)return;if(!grit){say('no','Pick a sandpaper first. Which one starts the job?');return;}cv.setPointerCapture(e.pointerId);last=pt(e);moveBlk(...last);});
+ cv.addEventListener('pointermove',e=>{if(!last)return;const p=pt(e);moveBlk(...p);const dx=p[0]-last[0],dy=p[1]-last[1];if(Math.hypot(dx,dy)<10)return;rubAt(p[0],p[1],dx,dy);last=p;});
+ const up=()=>{last=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ box.querySelectorAll('.grit').forEach(b=>b.onclick=()=>pick(+b.dataset.g));}
+ else box.querySelectorAll('.grit').forEach(b=>b.disabled=true);
+ box.querySelector('#light').onclick=()=>{light=true;render();const n=lv.filter((v,i)=>v<3||xs[i]).length;
+  if(mode!='check')say(n?'no':'ok',n?`The side light shows <b>${n} rough spots</b> (orange). Keep sanding.`:'<b>No rough spots!</b>');setTimeout(()=>{light=false;render();},1600);};
+ if(TEX.complete)render();else TEX.addEventListener('load',render,{once:true});render();
+ /* for watch me: sand the whole board with one grit, row by row */
+ function auto(gv){pick(gv);return new Promise(res=>{const rows=[ch*.8,ch*2,ch*3.2];let r=0,x=-40,dir=1;
+  (function step(){x+=dir*30;moveBlk(Math.max(0,Math.min(W,x)),rows[r]);rubAt(x,rows[r],dir*30,0);
+   if(x>W+40||x<-40){r++;dir=-dir;if(r>=rows.length){blk.hidden=true;res();return;}}setTimeout(step,16);})();});}
+ function scratch(){pick(120);for(let y=20;y<H;y+=24)rubAt(W*.45,y,0,24);}
+ return {auto,scratch,light:()=>box.querySelector('#light').click(),say};}
+
+function buildSand(){Object.assign(ALT,{'sandpaper-sheet':'A sheet of red-brown sandpaper','px-pine-texture':'Close-up of pine wood with its grain lines'});
+const OP='wood-sanding-block-hands.webp',OPA='A boy\'s hands sand a pine board with a sanding block, along the grain, with a dust mask on the bench';
+S.push(()=>shell(`<div class="opening"><div><p class="kick">Woodshop Basics · Lesson 4</p><h1>Sand With the Grain</h1>
+<p class="say">Yosef's boards are cut. But touch them. <mark>Ouch!</mark> Rough and full of splinters. Let's fix that.</p>
+<div class="goal"><b>Your job today:</b> Sand Yosef's shelf boards so smooth, his sefarim slide right on.</div>
+<div class="goal"><b>Today:</b> I can sand a board smooth without scratches.</div>
+<p class="tag">Builds on: Mark It Square (lesson 3), and the gear check from Safety First. Next: Hammer a Nail.</p></div>
+<img src="${OP}" alt="${OPA}"></div>`,'Start'));
+
+S.push(()=>{shell(`<p class="kick">Warm-up from Safety First</p><h2>Gear up first</h2><p class="say">Sanding makes <mark>fine dust</mark>. Before we start, gear up.</p><div id="gear"></div>`);
+ gearEx($('#gear'),'sand','we',()=>addNext());});
+
+S.push(()=>{let r=0;const R=[{rot:0,ok:'h'},{rot:90,ok:'v'}];
+ const draw=()=>{const q=R[r];shell(`<p class="kick">Learn</p><h2>Find the grain</h2><p class="say">See the long lines in the wood? That's the <mark>grain</mark>. It runs like stripes.</p>
+ <p class="cmd">${r==0?'Which way does the grain run?':'I turned the board. Which way now?'}</p>
+ <div class="grainpick"><div class="gframe"><img src="px-pine-texture.webp" alt="Pine wood up close" style="transform:rotate(${q.rot}deg) scale(${q.rot?1.6:1})"></div>
+ <div class="arrows">${[['h','⟷','Side to side'],['v','↕','Up and down'],['d','⤢','Corner to corner']].map(([k,a,t])=>`<button class="tile" data-a="${k}"><span class="arr">${a}</span>${t}</button>`).join('')}</div></div><p class="fb" id="fb"></p>`);
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const fb=$('#fb');if(b.dataset.a==q.ok){document.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);b.classList.add('yes');fb.className='fb ok';
+   fb.innerHTML=r==0?'<b>Yes!</b> The lines run side to side. That\'s the way you sand: <b>along the grain</b>.':'<b>Yes!</b> The board turned, so the grain turned too. Always look first!';
+   if(r==0){$('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="again">Turn the board</button></div>');$('#again').onclick=()=>{r=1;draw();};}else addNext();}
+   else{b.disabled=true;fb.className='fb no';fb.textContent='Not yet. Follow one long line with your eye. Where does it go?';}});};draw();});
+
+S.push(()=>{const sw=[{g:180,k:'fine'},{g:80,k:'rough'},{g:120,k:'medium'}];const got=[];
+ shell(`<p class="kick">Learn</p><h2>Rough, medium, fine</h2><p class="say">Sandpaper comes in <mark>grits</mark>. Some feel like gravel. Some feel like flour.</p>
+ <p class="cmd">Tap them from roughest to smoothest.</p><div class="swatches">${sw.map((s,i)=>`<button class="swatch" data-i="${i}"><span class="sp g${s.g}"></span><b class="gnum" hidden>${s.g} grit</b></button>`).join('')}</div><p class="tag" id="ord">Roughest first.</p><p class="fb" id="fb"></p>`);
+ document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>{const s=sw[+b.dataset.i],want=[80,120,180][got.length],fb=$('#fb');
+  if(s.g!=want){fb.className='fb no';fb.textContent=got.length==0?'Not yet. Look for the biggest, bumpiest bits.':'Not yet. Which one is in the middle?';return;}
+  got.push(s.g);b.disabled=true;b.classList.add('yes');b.querySelector('.gnum').hidden=false;$('#ord').textContent=['','1. roughest','2. medium','3. smoothest'][got.length]+' ✓';
+  if(got.length==3){fb.className='fb ok';fb.innerHTML='<b>You got it!</b> Flip them over: <b>80, 120, 180</b>. <b>Small number = big rough bits.</b> Big number = smooth. We always go rough → medium → fine.';addNext();}});});
+
+S.push(()=>{let n=0;const steps=['<b>80 grit</b> eats the saw marks. Fast!','<b>120 grit</b> takes out the 80 scratches.','<b>180 grit</b> makes it silky smooth.','<b>Side light</b>: a flashlight from the side shows any rough spot.'];
+ shell(`<p class="kick">Watch me</p><h2>Rough, medium, fine. Always along.</h2><p class="say">Watch my block. <mark>Long strokes</mark>, end to end, along the grain. Light pressure. Let the paper work.</p>
+ <div id="sim"></div><ol class="steps">${steps.map(s=>`<li class="dim">${s}</li>`).join('')}</ol><div class="nav"><button class="go" id="more">Show me: 80 grit</button></div>`);
+ const sim=sandSim($('#sim'),'watch',()=>{});
+ $('#more').onclick=async function(){if(n>=4){go();return;}this.disabled=true;document.querySelectorAll('.steps li')[n].classList.remove('dim');
+  if(n<3)await sim.auto(GRITS[n]);else{sim.light();sim.say('ok','<b>No rough spots!</b> That board is ready for Yosef.');}
+  n++;this.disabled=false;this.textContent=n<3?'Show me: '+GRITS[n]+' grit':n==3?'Show me: side light':'Next';};});
+
+S.push(()=>{shell(`<p class="kick">Who's right?</p><h2>Fast circles?</h2><p class="say">Yonah sands in fast little <mark>circles</mark>. "It's quicker!" he says. Eli sands in long strokes <mark>along the grain</mark>.</p>
+ <div class="who"><div class="panel">${boardPic('swirl','Yonah\'s board: round scratches all over')}<p class="tag">Yonah's board</p></div><div class="panel">${boardPic('clean','Eli\'s board: smooth and clean')}<p class="tag">Eli's board</p></div>
+ <button data-pk="0">Yonah is right: circles are faster.</button><button data-pk="1">Eli is right: go along the grain.</button></div><p class="fb" id="fb"></p>`);paintBoards();
+ pickRow(0,1,'Eli is right! Circles cut across the grain. Look at Yonah\'s board: swirly scratches everywhere. Paint would make them show even more.',{0:'Not yet. Look closely at Yonah\'s board. See the swirls? Those are scratches.'},()=>addNext());});
+
+S.push(()=>{shell(`<p class="kick">We do it together</p><h2>Sand the brace</h2><p class="say">Your turn on the block. I'll help. Pick the paper, then drag the block <mark>along the grain</mark>.</p><div id="sim"></div>`);
+ sandSim($('#sim'),'we',()=>addNext());});
+
+S.push(()=>{shell(`<p class="kick">Your turn · the big one</p><h2>Sand the top shelf</h2><p class="say">The top shelf is the one everyone sees. <mark>No help</mark> from me this time. Make it shine!</p><div id="sim"></div>`);
+ sandSim($('#sim'),'you',ok=>{log.you.push(ok);addNext();});});
+
+S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p class="say">Yonah used <mark>80</mark>, then jumped to <mark>180</mark>. "I sanded forever," he says. "It's still scratchy!"</p>
+ <figure class="photo">${boardPic('skip','Yonah\'s board: long rough scratches still show')}</figure>
+ <p class="cmd">Why is it still scratchy?</p><div class="who" style="grid-template-columns:1fr"><button data-pk="0">He needed to press much harder.</button><button data-pk="1">He skipped 120. Fine paper can't take out deep 80 scratches.</button><button data-pk="2">He should have sanded in circles.</button></div><p class="fb" id="fb"></p>`);paintBoards();
+ pickRow(0,1,'Yes! 180 is too fine to reach the deep 80 scratches. Go one step at a time: 80, 120, 180.',{0:'Not yet. Pressing hard makes new dips and scratches. What did he skip?',2:'Not yet. Circles make swirly scratches. Look at the numbers he used.'},ok=>{log.you.push(ok);addNext();});});
+
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs for Yosef. <mark>No hints</mark> this time. I'll show you how you did at the end. You've got this!</p>`,'Start the check'));
+S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>Sand the middle shelf</h2><p class="say">Sand it smooth, start to finish.</p><div id="sim"></div>`);
+ sandSim($('#sim'),'check',ok=>{log.check.push({ok,h:'Sand the middle shelf',why:ok?'80, 120, 180, all along the grain.':'Go 80, 120, 180, one step at a time, and always along the grain.'});addNext();});});
+S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>What comes next?</h2><p class="say">You just finished with <mark>80 grit</mark>.</p><p class="cmd">Which paper is next?</p>
+ <div class="swatches">${[60,120,220].map((gv,i)=>`<button class="swatch" data-pk="${i}"><span class="sp g${gv==60?80:gv}"></span><b class="gnum">${gv} grit</b></button>`).join('')}</div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'','',ok=>{log.check.push({ok,h:'What comes next?',why:'After 80 comes 120: one step finer. 60 is rougher, and 220 jumps too far.'});setTimeout(go,350);},true);});
+S.push(()=>{const B=[['across','Scratches across the board'],['skip','Long rough scratches'],['clean','Smooth and clean']];
+ shell(`<p class="kick">Check · 3 of 3 · no hints</p><h2>Side light test</h2><p class="say">Three boys say "Done!" Only <mark>one board</mark> is ready for Yosef's shelf.</p><p class="cmd">Tap the board that is really done.</p>
+ <div class="bpick">${B.map(([k,a],i)=>`<button class="pick" data-pk="${i}">${boardPic(k,a)}<span>Board ${'ABC'[i]}</span></button>`).join('')}</div><p class="fb" id="fb"></p>`);paintBoards();
+ pickRow(0,2,'','',ok=>{log.check.push({ok,h:'Side light test',why:'Board C is smooth. A has scratches across the grain, and B still has deep 80 scratches.'});setTimeout(go,350);},true);});
+
+S.push(()=>{const right=log.check.filter(c=>c.ok).length;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 3</div><h2>${right==3?'Smooth work, builder!':right==2?'Almost there!':'Let\'s practice once more.'}</h2></div>
+ <div class="opening">${boardPic('clean','A smooth, clean pine board')}<div class="goal"><b>Sanding:</b> gear on. 80, then 120, then 180. Long strokes, along the grain. Side light to check.</div></div>
+ <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} <b>${c.h}${/[?.!]$/.test(c.h)?'':'.'}</b> ${c.why}</li>`).join('')}</ul></div>
+ <div class="goal"><b>I can</b> sand a board smooth without scratches.</div>
+ <div class="panel"><h3>At home, with a grown-up</h3><p>Sand a scrap board outside or by an open window. Put on a dust mask. Wrap sandpaper around a block and sand along the grain: 80, then 120, then 180. Brush the dust off between grits. Then show your grown-up how smooth it is. Wash your hands after. Weekdays only: no sanding on Shabbos or Yom Tov.</p></div>
+ <p class="tag">Tomorrow: "80, 120, 180, along the grain" comes back as a warm-up. Next lesson: Hammer a Nail.</p>
+ <div class="panel"><h3>For reviewers: what changed from 1.0</h3><ul>
+ <li>1.0 had 12 word taps (order the grits, sort, match, type). Now he sands real boards himself: picks the grit, drags the block, sees saw marks vanish, and sees scratches appear when he goes across the grain or skips a grit.</li>
+ <li>Real pictures: the sanding photo made for this lesson, a Pixabay photo of pine grain, and that same real wood on every board he sands.</li>
+ <li>Taught in order: warm-up (gear from Safety First), learn the grain and the grits, watch me, who's right, we do, your turn (with a "what went wrong"), a check with no hints, and a next-day check.</li>
+ <li>Kept from 1.0: along the grain, 80 → 120 → 180, the block, light pressure, the dust mask, Yonah's scratches, the home task with its Shabbos line.</li>
+ <li>Not yet: read-aloud voice, saving his result.</li></ul>
+ <p>Comment on the <a href="${BOARD_URL}">Extras board</a>.</p></div>`,'Back to the Review Room');paintBoards();
+ $('#next').onclick=()=>{location.hash='home';};});
+}
 /*NEXTLESSON*/
 
 /* ---------- home ---------- */
@@ -660,10 +841,10 @@ function home(){app.innerHTML=`<header class="band hero"><div class="wrap" style
 <section class="band" style="background:var(--band)"><div class="wrap notes">
 <div><h3>How to review</h3><ul><li>Play the whole lesson. Try a wrong answer too.</li><li>Try it on a Chromebook and on a phone.</li><li>Comment on the board: what to keep, fix or cut.</li></ul></div>
 <div><h3>Every lesson must have</h3><ul><li>One skill, taught in order.</li><li>One big hands-on moment.</li><li>Real pictures, a miss that teaches, and a check he does alone.</li></ul></div>
-<div><h3>Still to come</h3><ul><li>Read-aloud voice.</li><li>Lessons 3 to 7 (their pictures are in).</li><li>Fix-It, Sewing, Knots and Kitchen.</li></ul></div></div></section>`;
+<div><h3>Still to come</h3><ul><li>Read-aloud voice.</li><li>Lessons 5 to 7 (their pictures are in).</li><li>Fix-It, Sewing, Knots and Kitchen.</li></ul></div></div></section>`;
  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.play;});window.scrollTo(0,0);}
 
-const LESSONS={'safety-first':[1,()=>buildSafety()],'measure-twice':[2,()=>buildMeasure()],'mark-square':[3,()=>buildSquare()]};
+const LESSONS={'safety-first':[1,()=>buildSafety()],'measure-twice':[2,()=>buildMeasure()],'mark-square':[3,()=>buildSquare()],'sand-grain':[4,()=>buildSand()]};
 function route(){const h=location.hash.slice(1),L=LESSONS[h];if(L){S.length=0;idx=0;LNUM=L[0];have.clear();log.you=[];log.check=[];L[1]();S[0]();}else home();}
 window.addEventListener('hashchange',route);route();
 }
