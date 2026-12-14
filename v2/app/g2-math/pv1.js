@@ -145,6 +145,7 @@
   } });
   /* 7. WHAT WENT WRONG? */
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
+    window.__oops = 1;
     STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.naftali + '" alt="Naftali">' + STAGE.say('Naftali wrote <em>46</em>. <em>What went wrong?</em> Tap it.') + '</div>' +
       '<div class="ask2"><div class="picbox">' + PV.pieces(4, 0, 6, 9) + '</div><div><div class="chart" id="nc">' +

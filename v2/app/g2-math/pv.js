@@ -95,8 +95,15 @@
     return '';
   };
 
+  PV.whyCmp = function (a, b) {
+    var x = PV.hto(a), y = PV.hto(b), sg = a > b ? '&gt;' : a < b ? '&lt;' : '=';
+    for (var i = 0; i < 3; i++) if (x[i] !== y[i]) return (i ? 'The ' + PV.PLACE.slice(0, i).join(' and ') + ' are the same. ' : '') + 'Look at the ' + PV.PLACE[i] + ': ' + Math.max(x[i], y[i]) + ' is more than ' + Math.min(x[i], y[i]) + '. So <b>' + a + ' ' + sg + ' ' + b + '</b>.';
+    return 'Every place is the same. <b>' + a + ' = ' + b + '</b>.';
+  };
   PV.whyOf = function (it, ans) {
     if (it.why) return it.why;
+    if (it.kind === 'sign') return PV.whyCmp(it.a, it.b);
+    if (it.kind === 'rank') return 'In order: ' + it.nums.slice().sort(function (x, y) { return x - y; }).join(' &lt; ') + '.';
     if (it.kind === 'build') return PV.whyMat(it.n, PV.hto(ans));
     if (it.kind === 'stretch') { var a = PV.hto(it.n); return it.n + ' = ' + [a[0] * 100, a[1] * 10, a[2]].join(' + ') + '.'; }
     return PV.whyNum(it.n, ans);
@@ -146,6 +153,35 @@
       $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       return;
     }
+    if (it.kind === 'sign') {   /* tap <, = or > between two numbers */
+      var pa = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.a).concat([6])) + '</div>' : '', pb = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.b).concat([6])) + '</div>' : '';
+      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp"><div>' + pa + '<b class="num">' + it.a + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + it.b + '</b></div></div>');
+      var want = it.a > it.b ? '>' : it.a < it.b ? '<' : '=';
+      $$('[data-g]').forEach(function (b) { b.onclick = function () { var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, PV.whyCmp(it.a, it.b)); }; });
+      return;
+    }
+    if (it.kind === 'rank') {   /* tap the numbers from smallest to biggest */
+      var got = [], sorted = it.nums.slice().sort(function (x, y) { return x - y; });
+      PV.show(sc, head + STAGE.say(it.say || 'Tap from <em>smallest</em> to <em>biggest</em>.') + '<div class="cards" id="rk">' + it.nums.map(function (n, i) { return '<button class="card" data-r="' + i + '"><b class="num">' + n + '</b><small class="rk"></small></button>'; }).join('') + '</div><div class="slipline" id="rl"></div>');
+      $$('[data-r]').forEach(function (b) { b.onclick = function () {
+        if (b.classList.contains('pick')) return; got.push(it.nums[+b.dataset.r]); b.classList.add('pick'); $('.rk', b).textContent = '#' + got.length;
+        $('#rl').innerHTML = got.map(function (n) { return '<span class="sl full" style="display:inline-grid;place-items:center">' + n + '</span>'; }).join('<b>&lt;</b>');
+        if (got.length === it.nums.length) { var ok = got.join() === sorted.join(); finish(ok, got, b, ok ? '' : 'Compare hundreds first, then tens. In order: <b>' + sorted.join(' &lt; ') + '</b>.'); }
+      }; });
+      return;
+    }
+    if (it.kind === 'make') {   /* make the biggest or smallest number from 3 digit cards */
+      var dg = it.digits.slice(), used = [], line = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div id="w"></div>');
+      var drawM = function () {
+        $('#w').innerHTML = '<div class="chartwrap"><div class="chart">' + PV.PLACE.map(function (p, i) { return '<div class="pl' + (i === line.length ? ' cur' : '') + '"><small>' + p + '</small><b>' + (line[i] == null ? '' : line[i]) + '</b></div>'; }).join('') + '</div>' +
+          '<div class="tiles">' + dg.map(function (d, i) { return '<button class="tile" data-i="' + i + '"' + (used.indexOf(i) >= 0 ? ' disabled' : '') + '>' + d + '</button>'; }).join('') + '<button class="tile" data-i="x" aria-label="start again">↺</button></div>' +
+          '<div class="st-nav" style="justify-content:center"><button class="st-go" id="mkck">Check</button></div></div>';
+        $$('[data-i]', $('#w')).forEach(function (b) { b.onclick = function () { if (b.dataset.i === 'x') { used = []; line = []; drawM(); return; } if (line.length >= 3) return; used.push(+b.dataset.i); line.push(dg[+b.dataset.i]); drawM(); }; });
+        $('#mkck').onclick = function (e) { if (line.length < 3) { PV.info('Use all three cards.'); return; } var v = +line.join(''); finish(v === it.n && line[0] !== 0, v, e.currentTarget, it.why); };
+      };
+      drawM(); return;
+    }
     if (it.kind === 'pad') {
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + (it.show || '') + '</div><div id="w"></div></div>');
       PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); });
@@ -189,7 +225,7 @@
       finish(ok, val, el, it.why || PV.whyNum(it.n, val));
     });
   };
-  PV.lock = function () { $$('#w button, .cards button, .chart .pl, .digits button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
+  PV.lock = function () { $$('#w button, .cards button, .chart .pl, .digits button, .signs button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
 
   /* PRACTICE LADDER: levels [{name, n, gen()}]; a miss explains, then a fresh item at the same level (at most 2 fresh items a slot) */
   PV.ladder = function (sc, levels, done) {

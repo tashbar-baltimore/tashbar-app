@@ -119,6 +119,7 @@
   } });
   /* 7. WHAT WENT WRONG? */
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
+    window.__oops = 1;
     STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.avi + '" alt="Avi">' + STAGE.say('Avi stretched <em>352</em>. Tap the wrong part.') + '</div>' +
       '<div class="slipline" id="nc">' + [300, 5, 2].map(function (x, i) { return '<button class="sl full" data-p="' + i + '">' + x + '</button>'; }).join('<b>+</b>') + '</div>');
