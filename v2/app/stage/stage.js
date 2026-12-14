@@ -88,8 +88,8 @@
       if (S.streak) { S.streak = 0; setTimeout(S.redraw, 100); }
     },
     finish: function (stars) {
-      var key = 'stbest-' + S.key, old = +(localStorage.getItem(key) || 0), nb = S.cents > old && old > 0;
-      if (S.cents > old) localStorage.setItem(key, S.cents);
+      var key = 'stbest-' + S.key, old = 0; try { old = +(localStorage.getItem(key) || 0); if (S.cents > old) localStorage.setItem(key, S.cents); } catch (e) {}
+      var nb = S.cents > old && old > 0;
       S.tone([[523, .12], [659, .12], [784, .12], [1047, .4]]);
       return '<div class="st-stars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= stars ? 'on' : '') + '" style="animation-delay:' + i * 0.25 + 's">★</span>'; }).join('') + '</div>' +
         '<p style="text-align:center;font-size:22px;margin:4px 0 14px"><b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? ' (preview)' : '') + ' · <b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>';

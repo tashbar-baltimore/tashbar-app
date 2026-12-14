@@ -2,6 +2,12 @@
 
 Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Claim: row in `docs/v2-gallery/WORKING.json` (this branch adds the row; account 03's branch `claude/charming-shannon-e36b4o` holds the board file, so merge the row there).
 
+## 2026-12-14 (later)
+- Fresh review of PV1 (`docs/v2-gallery/reviews/g2-pv1.json`): overall 4, appeal 3, ready for final review; fixed: trades now taught (teach4, we5) before Level 3, Trade button on every mat, van picture on a wrong pack, "1 hundred" grammar, fixed form order in the ladder, check slips show their why, Naftali's chart.
+- Lesson 2 "Zaidy's slips" (stretch and squeeze) built on the same tools; `v2/tests/g2-math-pv.js` plays both lessons, both sizes, all pass.
+- Look page for the HoS (private to account 06 until shared): https://claude.ai/artifact/31tw6BLwggvjnFRPVjVfTq (slug 1052482a-f983-43e2-912c-959167f51d6c). Republish: copy dist, rewrite '/pics/' to '../pics/', publish_files patch.
+- Next: Lesson 3 (compare), Lesson 4 (10/100 more and less), then one fresh review of Lessons 2-4.
+
 ## 2026-12-14
 **Done**
 - The shared stage for 2.0 lessons: `v2/app/stage/stage.js` + `stage.css` (port of the FX test: grower, jar, streak, voice, sounds, sparks, coin, stars, New best; money shown as a preview of the server's rates, pays nothing itself).
