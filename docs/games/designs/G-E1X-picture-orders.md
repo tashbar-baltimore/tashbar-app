@@ -18,7 +18,7 @@ Why: three fresh art directors in a row (reviews 19, 20, 21) scored the look 2, 
 - The townsmen: bearded men in black hats and long dark coats.
 - The dock men: bearded men in flat caps, rolled sleeves, dark trousers.
 
-## Order 1 (2026-12-14) · status: SENT
+## Order 1 (2026-12-14) · status: ARRIVED (all 10, 03:40 UTC; checked, in art/ and the catalog)
 | # | File name | Screen and use | Size | Exact prompt |
 |---|---|---|---|---|
 | 1 | game-harbour-pilot-back.png | The Harbour Pilot: Yossi standing at the stern of his boat, seen from behind; billboard on the boat | 1024 px tall | Painted storybook illustration, transparent background: an 11-year-old frum boy with dark hair and a navy kippah, navy short coat, white shirt, tzitzis, standing seen from behind and a little above, hands forward as if on a ship's wheel, warm low sun from the left, clean cut-out, no ground, no text |
