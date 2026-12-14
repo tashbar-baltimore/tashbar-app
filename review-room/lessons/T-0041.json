@@ -99,7 +99,7 @@
    "rows": [
     {
      "slot": "what",
-     "say": "Claim: what the writer wants you to believe. It is the engine. Everything else pulls for it."
+     "say": "Claim: what the writer wants you to believe. It is the engine. Reasons and evidence are the cars it pulls."
     },
     {
      "slot": "who",
@@ -195,18 +195,18 @@
     "fill": "keep it on paper",
     "kind": "find the claim (trap: the other side's claim)",
     "twin": {
-     "text": "Yoni wrote: Should our class trip be to the zoo or the science museum? Benny wants the zoo. I want the museum. Benny has good reasons, so I will tell them first.",
-     "q": "What is Yoni's claim?",
+     "text": "Shimmy wrote: Should our class trip be to the zoo or the science museum? Dovi wants the zoo. I want the museum. Dovi has good reasons, so I will tell them first.",
+     "q": "What is Shimmy's claim?",
      "choices": [
       "The trip should be to the museum.",
       "The trip should be to the zoo.",
-      "Benny has good reasons."
+      "Dovi has good reasons."
      ],
      "answer": "The trip should be to the museum.",
      "proof": [
       "I want the museum."
      ],
-     "hint": "Which side does Yoni pick for himself?"
+     "hint": "Which side does Shimmy pick for himself?"
     }
    }
   },
@@ -225,20 +225,19 @@
     ],
     "answer": "A yearly bill of about $800",
     "proof": [
-     "Printing costs the yeshiva about eight hundred dollars a year.",
-     "That money could buy seforim for the library or a new table for the lunchroom."
+     "Printing costs the yeshiva about eight hundred dollars a year."
     ],
     "pickHint": "Eli gives three reasons: money, speed and waste. Each has its own evidence. Which fact goes with money?",
     "hint": "Find the sentence with a dollar amount.",
     "showWhy": "A reason says why. Evidence is the fact that backs it. The money reason is backed by the cost: about $800 a year. The bus floor backs waste, not money.",
     "kind": "match evidence to its reason",
     "twin": {
-     "text": "Benny wrote: The zoo is cheaper. A zoo ticket costs $8, and the museum costs $15. It is also closer: the bus ride is 20 minutes.",
-     "q": "Which evidence backs Benny's reason that the zoo is cheaper?",
+     "text": "Dovi wrote: The zoo is cheaper. A zoo ticket costs $8, and the museum costs $15. It also has a picnic area for lunch.",
+     "q": "Which evidence backs Dovi's reason that the zoo is cheaper?",
      "choices": [
       "The two ticket prices",
-      "The 20-minute bus ride",
-      "That the zoo is closer"
+      "The picnic area",
+      "That there is space for lunch"
      ],
      "answer": "The two ticket prices",
      "proof": [
@@ -255,7 +254,7 @@
    "alt": "At a newsroom desk under a lamp, a boy with glasses draws red lines through extra words on a draft while a friend points.",
    "text": "I agree with Eli on one point completely: we waste too many copies. We should print fewer, perhaps two hundred instead of three hundred, and stop leaving piles on the bus. That change alone would save about a third of the paper and a good part of the cost.",
    "ask": {
-    "q": "Which of Eli's three reasons does Akiva accept?",
+    "q": "Which of Eli's reasons does Akiva fully agree with here?",
     "choices": [
      "Waste: The Beacon throws paper away.",
      "Money: printing costs too much.",
@@ -271,16 +270,16 @@
     "showWhy": "Akiva gives Eli one point: waste. A fair writer admits what the other side gets right. Then he shows why it still does not mean going online.",
     "kind": "find the point he concedes (trap: a side effect)",
     "twin": {
-     "text": "Yoni wrote: Benny is right about one thing. The museum costs more to get in. So we should go on a Sunday, when it costs less.",
-     "q": "What does Yoni agree with Benny about?",
+     "text": "Shimmy wrote: Dovi is right about one thing. The museum costs more to get in. So we should go on a Sunday, when it costs less.",
+     "q": "What does Shimmy agree with Dovi about?",
      "choices": [
       "Getting in there is pricier.",
       "The trip should be on a Sunday.",
-      "The zoo is closer."
+      "The museum is the better trip."
      ],
      "answer": "Getting in there is pricier.",
      "proof": [
-      "Benny is right about one thing.",
+      "Dovi is right about one thing.",
       "The museum costs more to get in."
      ],
      "hint": "Find the words that tell he agrees. What comes right after?"
@@ -290,8 +289,8 @@
   {
    "type": "page",
    "title": "Akiva's first reason",
-   "pic": "read-flu-shabbos-table-letter",
-   "alt": "At a Shabbos table with candles and challah, a boy reads a letter aloud to his family.",
+   "pic": "core-math-frac0405-today",
+   "alt": "Two boys at a Shabbos table each hold a piece of kugel from two pans.",
    "text": "But I do not agree that the answer is to give up paper altogether. Here is why.\n\nFirst, a paper copy reaches people that a website does not. Many of our grandparents read The Beacon at the Shabbos table. Rabbi Rosen, our menahel, told me that his father keeps every issue in a drawer. A website cannot be read on Shabbos, and a link is not something a Zaidy keeps in a drawer.",
    "ask": {
     "q": "What backs Akiva's first reason?",
@@ -303,8 +302,7 @@
     "answer": "What real readers do with the paper",
     "proof": [
      "Many of our grandparents read The Beacon at the Shabbos table.",
-     "Rabbi Rosen, our menahel, told me that his father keeps every issue in a drawer.",
-     "A website cannot be read on Shabbos, and a link is not something a Zaidy keeps in a drawer."
+     "Rabbi Rosen, our menahel, told me that his father keeps every issue in a drawer."
     ],
     "pickHint": "Evidence is something you could check. Does he give a number, or tell about real people?",
     "hint": "Find a sentence about a real reader and what he does with The Beacon.",
@@ -313,12 +311,12 @@
     "fill": "real readers keep it",
     "kind": "kind of evidence (trap: a number that is not there)",
     "twin": {
-     "text": "Benny wrote: Second, the zoo teaches us about Hashem's creatures. Last year Rabbi Weiss's class went, and they wrote twenty pages about animals.",
-     "q": "What backs Benny's second reason?",
+     "text": "Dovi wrote: Second, the zoo teaches us about Hashem's creatures. Last year Rabbi Weiss's class went, and they wrote twenty pages about animals.",
+     "q": "What backs Dovi's second reason?",
      "choices": [
       "What another class did after its trip",
-      "How much the trip costs",
-      "How Benny feels about animals"
+      "How many pages the class wrote",
+      "That animals are Hashem's creatures"
      ],
      "answer": "What another class did after its trip",
      "proof": [
@@ -343,7 +341,8 @@
     ],
     "answer": "Speed will make the paper careless.",
     "proof": [
-     "When a story can be posted in five minutes, the checking is the first thing to go."
+     "When a story can be posted in five minutes, the checking is the first thing to go.",
+     "That is true, but faster is not always better for a newspaper like ours."
     ],
     "pickHint": "The editors know each story is read twice. Eli showed online is faster. Which line only guesses what will happen?",
     "hint": "Find the sentence about what will happen online. Does he show it ever happened?",
@@ -352,12 +351,12 @@
     "fill": "fast means careless",
     "kind": "spot the claim that is not backed (trap: facts he can know)",
     "twin": {
-     "text": "Benny wrote: The museum is boring. Everyone falls asleep there. The zoo has 400 kinds of animals.",
+     "text": "Dovi wrote: The museum is boring. Everyone falls asleep there. The zoo has 400 kinds of animals.",
      "q": "Which claim has nothing behind it?",
      "choices": [
       "Nobody stays awake on that trip.",
       "The zoo has many kinds of animals.",
-      "Benny wants the zoo."
+      "The zoo has a lot to see."
      ],
      "answer": "Nobody stays awake on that trip.",
      "proof": [
@@ -377,11 +376,11 @@
    "ask": {
     "q": "How does Akiva answer Eli's money reason?",
     "choices": [
-     "A checked fact: going online is not free either.",
+     "A real price: going online is not free either.",
      "He shows that paper costs less than a website.",
      "He says the money does not matter."
     ],
-    "answer": "A checked fact: going online is not free either.",
+    "answer": "A real price: going online is not free either.",
     "proof": [
      "Mr. Gross, our adviser, asked a company for a price.",
      "The answer was about six hundred dollars a year.",
@@ -394,19 +393,19 @@
     "fill": "a website costs $600",
     "kind": "answer to the other side, backed (traps: overstated, opposite)",
     "twin": {
-     "text": "Yoni wrote: Benny says the zoo is cheaper. But I called the museum. On Sundays, a ticket costs only $9.",
-     "q": "How does Yoni answer the reason that the zoo is cheaper?",
+     "text": "Shimmy wrote: Dovi says the zoo is cheaper. But I called the museum. On Sundays, a ticket costs only $9.",
+     "q": "How does Shimmy answer the reason that the zoo is cheaper?",
      "choices": [
       "With a real Sunday price",
       "By saying money does not matter",
-      "By showing the museum is free"
+      "By saying the zoo costs more"
      ],
      "answer": "With a real Sunday price",
      "proof": [
       "On Sundays, a ticket costs only $9.",
       "But I called the museum."
      ],
-     "hint": "What did Yoni find out when he called?"
+     "hint": "What did Shimmy find out when he called?"
     }
    }
   },
@@ -434,19 +433,19 @@
     "showWhy": "A strong writer answers the other side. Akiva even admits he may be old-fashioned. Then he shows it does not matter: the paper is for its readers.",
     "kind": "how the writer answers the other side (trap: denial)",
     "twin": {
-     "text": "Benny wrote: Some will say the zoo is too far. It is farther, yes. But the bus ride is only 20 minutes, and we can daven Mincha there.",
-     "q": "How does Benny answer people who say the zoo is too far?",
+     "text": "Dovi wrote: Some will say the zoo is too far. It is farther, yes. But the bus ride is only 20 minutes, and we can daven Mincha there.",
+     "q": "How does Dovi answer people who say the zoo is too far?",
      "choices": [
       "He admits it, then shows the ride is short.",
       "He says the zoo is closer.",
-      "He says the trip will be long."
+      "He says the zoo is not far at all."
      ],
      "answer": "He admits it, then shows the ride is short.",
      "proof": [
       "It is farther, yes.",
       "But the bus ride is only 20 minutes, and we can daven Mincha there."
      ],
-     "hint": "Does Benny say they are wrong? What does he add?"
+     "hint": "Does Dovi say they are wrong? What does he add?"
     }
    }
   },
@@ -506,11 +505,11 @@
     {
      "q": "Why does Eli say scores can go online fast?",
      "choices": [
-      "Final results leave nothing to argue about.",
+      "A final result is settled; no one needs to look again.",
       "Long stories need no care at all.",
       "His cousin can post them for free."
      ],
-     "answer": "Final results leave nothing to argue about.",
+     "answer": "A final result is settled; no one needs to look again.",
      "proof": [
       "The game ended, the numbers are known, and there is nothing to check twice.",
       "A score is a score."
@@ -528,7 +527,7 @@
      "choices": [
       "A guess from someone in his family",
       "A price Mr. Gross got from a company",
-      "The bill for last year's page"
+      "What Akiva said a website costs"
      ],
      "answer": "A guess from someone in his family",
      "proof": [
@@ -574,13 +573,13 @@
    "text": "A letter to The Beacon, by Nosson Gold, Grade 6.\n\nOur yeshiva should plant a vegetable garden behind the gym. First, a garden teaches real science. Last spring, Rabbi Weiss's class grew beans in cups, and every boy learned how a seed sprouts. Second, a garden can help others. Each summer, the garden on Park Street gives forty pounds of tomatoes to the food pantry. Third, every boy in the yeshiva wants a garden.\n\nSome will say the ground behind the gym is too shady. But Mr. Gross checked the sun there in May. It gets six hours of sun a day.",
    "asks": [
     {
-     "q": "What is his claim?",
+     "q": "What is Nosson's claim?",
      "choices": [
-      "They should start growing their own food.",
+      "There should be a place to grow food at school.",
       "Every class needs more science.",
       "The food pantry needs tomatoes."
      ],
-     "answer": "They should start growing their own food.",
+     "answer": "There should be a place to grow food at school.",
      "proof": [
       "Our yeshiva should plant a vegetable garden behind the gym."
      ],
@@ -608,7 +607,7 @@
      "choices": [
       "With a measurement someone took",
       "By saying shade does not matter",
-      "By moving it to Park Street"
+      "With food the garden would give"
      ],
      "answer": "With a measurement someone took",
      "proof": [
@@ -682,17 +681,38 @@
   "why": "Sorting short lines into claim, reason, evidence or not backed gets quick with many short arguments."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 3,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 4,
+  "scoredBy": "fresh reviewer",
+  "scoredVersion": 1,
+  "date": "2026-12-14",
+  "notes": {
+   "g5_noConfusion": "Twins said the zoo was closer and then farther; 'accept' was loose; twin writers shared Beacon cast names.",
+   "g8_fairContent": "Answer keys right, but several wrong choices were silly or off-text, and some proof lists were off.",
+   "g9_graphics": "The Shabbos-table reading picture showed the 'real readers' answer before he answered."
+  },
+  "wrongAnswers": [],
+  "mustFix": [],
+  "fixedAfterScoring": [
+   "Twins: the zoo's second reason is now a picnic area, so near/far no longer clash; twin writers renamed Shimmy and Dovi.",
+   "Akiva's first reason: picture changed to a Shabbos-table scene with no reading in it (no empty box); the 'website cannot be read on Shabbos' line left out of the proof (it is reasoning, not readers).",
+   "Akiva's second reason: 'That is true, but faster is not always better...' added to the proof.",
+   "Eli's side: proof is the $800 sentence only.",
+   "'Where Akiva agrees' asks which reason he fully agrees with here.",
+   "Case: the speed key follows the text (a final result is settled; no one needs to look again); 'last year's page' choice replaced by 'What Akiva said a website costs'.",
+   "Silly or off-text wrong choices replaced in every twin, check ask 3 ('With food the garden would give') and the case.",
+   "Should-fix done: the engine pulls the cars; 'What is Nosson's claim?'; 'A real price' instead of 'A checked fact'.",
+   "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes)."
+  ]
  }
 }

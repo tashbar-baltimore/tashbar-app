@@ -10,13 +10,15 @@ Builder branch: claude/funny-thompson-f34ryz (based on claude/focused-cerf-9arl4
 ## Done
 - T-0040 (Grade 5, One Event, Many Accounts): Three Accounts of the Great Fire (1.0 passage c45_u56three), new case from c45_u56memory, new Sefer Torah check and bus next-day texts. Checker passes; laptop and phone play to the end, 0 errors. Claimed in claims.json. Fresh reviewer scored it (5,4,4,4,3,5,5,3,4,4,5,4; no wrong answers); every must-fix and most should-fix done, listed in gates.fixedAfterScoring.
 
-- T-0041 (Grade 6, Claim Spotter): Akiva's editorial Keep The Beacon on Paper (C68.ARG.01), case on Eli's reply, new garden-letter check and fountain next-day. Checker passes; laptop and phone play to the end, 0 errors. Claimed. Fresh reviewer running.
+- T-0041 (Grade 6, Claim Spotter): Akiva's editorial Keep The Beacon on Paper (C68.ARG.01), case on Eli's reply, new garden-letter check and fountain next-day. Checker passes; laptop and phone play to the end, 0 errors. Claimed. Fresh reviewer scored it (4,4,4,4,3,4,4,3,3,4,4,4; no wrong answers); every must-fix done, listed in gates.fixedAfterScoring.
 
 ## Next step
-- Apply the T-0041 reviewer's mustFix, then T-0042 (Grade 7, Side by Side: plan C68.POL.01 article vs C68.POL.05 opinion, both free in claims).
+- T-0042 (Grade 7, Side by Side: plan C68.POL.01 article vs C68.POL.05 opinion, both free in claims).
 - Old: T-0041 (Grade 6, Claim Spotter, READ.COMP.L07.04).
 
 ## Decided, and why
+- proofAll means one list per piece: [pieceA, [pieceB option 1, pieceB option 2]]. T-0040's 'Same fact, two sizes' fixed to that shape.
+- No Pixabay key in this session: library art only; missing photos go in each lesson's open list.
 - The check and next-day pictures use picAfter, because check-lesson.js fails a check picture without it. The HoS (14 Dec) wants no empty picture boxes: a scene picture first and the answer picture as a reveal. That needs a player and checker change; listed in each lesson's open list.
 
 ## Open

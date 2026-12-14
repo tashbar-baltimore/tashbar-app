@@ -358,8 +358,10 @@
     "answer": "Both say people lived: the city, and Mendel's family.",
     "proof": [
      "No deaths from the fire itself have been reported.",
-     "Baruch Hashem, we are all safe.",
-     "Tell Mama we will be at her table for Shabbos."
+     [
+      "Baruch Hashem, we are all safe.",
+      "Tell Mama we will be at her table for Shabbos."
+     ]
     ],
     "proofAll": true,
     "partNote": "Yes, that is the city's good news. Now find Mendel's good news for his family.",

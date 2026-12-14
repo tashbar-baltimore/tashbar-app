@@ -195,7 +195,7 @@ L = {
                        "Both mean the whole city: everyone in Baltimore was safe, Mendel too.",
                        "They disagree: the report says no one died, but Mendel says he lost his store."],
            "answer": "Both say people lived: the city, and Mendel's family.",
-           "proof": ["No deaths from the fire itself have been reported.", "Baruch Hashem, we are all safe.", "Tell Mama we will be at her table for Shabbos."],
+           "proof": ["No deaths from the fire itself have been reported.", ["Baruch Hashem, we are all safe.", "Tell Mama we will be at her table for Shabbos."]],
            "proofAll": True,
            "partNote": "Yes, that is the city's good news. Now find Mendel's good news for his family.",
            "pickHint": "Who is “we” in Mendel's letter? Who does the report tell about?",
