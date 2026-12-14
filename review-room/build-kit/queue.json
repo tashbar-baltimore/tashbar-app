@@ -9,7 +9,7 @@
    "from1": "READ.COMP.L05.14",
    "title": "Signal Words",
    "goal": "Use signal words to see how a text is built",
-   "status": "queued"
+   "status": "live in words room 14 Dec"
   },
   {
    "job": "T-0052",
@@ -19,7 +19,7 @@
    "from1": "READ.COMP.L05.19",
    "title": "Clarify It",
    "goal": "Fix a confusing part: reread, read on, or look at word parts",
-   "status": "queued"
+   "status": "live in words room 14 Dec"
   },
   {
    "job": "T-0053",
@@ -1366,7 +1366,7 @@
    "kind": "upgrade",
    "grade": "5",
    "title": "Shabbos at the Lighthouse: prove it with the story's words",
-   "status": "queued",
+   "status": "in progress (lane-u1)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1374,7 +1374,7 @@
    "kind": "upgrade",
    "grade": "7",
    "title": "Enough evidence? Prove it from the text",
-   "status": "queued",
+   "status": "in progress (lane-u1)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1382,7 +1382,7 @@
    "kind": "upgrade",
    "grade": "6",
    "title": "The Locked Archive: prove what the text says, and what it shows",
-   "status": "queued",
+   "status": "in progress (lane-u1)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1390,7 +1390,7 @@
    "kind": "upgrade",
    "grade": "8",
    "title": "The Fact-Checker: evidence that does not belong",
-   "status": "queued",
+   "status": "in progress (lane-u1)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {

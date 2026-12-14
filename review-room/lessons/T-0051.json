@@ -176,7 +176,7 @@
      "q": "What do the signal words in this text show?",
      "choices": [
       "How the bean grew, as time went by.",
-      "Why a bean plant needs sun and water.",
+      "Why a seed grows roots before leaves.",
       "How a bean and a root are alike."
      ],
      "answer": "How the bean grew, as time went by.",
@@ -200,7 +200,7 @@
    "alt": "A thin moon and a few stars in the evening sky above dark trees.",
    "text": "When the moon is between the Earth and the sun, its lit half faces away from us, and we see almost nothing. Then a thin sliver appears, and it grows a little bigger each night. When the Earth is between the sun and the moon, we see the whole lit half. That is a full moon. Then the moon shrinks back again.",
    "ask": {
-    "q": "First the moon looks almost dark. What do we see after that?",
+    "q": "First the moon looks almost dark. What do we see next?",
     "choices": [
      "A tiny edge of light that slowly grows.",
      "The whole lit half: a full moon.",
@@ -228,7 +228,8 @@
      ],
      "hint": "Tap the sentence with the time signal right after the oven is lit."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -258,8 +259,8 @@
      "q": "What made the bus late?",
      "choices": [
       "Bad roads after the storm.",
-      "The driver woke up late.",
-      "School started very early."
+      "Heavy snow, so there was no school.",
+      "The roads were dry and clear."
      ],
      "answer": "Bad roads after the storm.",
      "proof": [
@@ -297,16 +298,16 @@
     "showWhy": "Because no wind blows them away. Nothing on the moon wipes them off.",
     "kind": "signal: cause and effect (trap: so = a different effect)",
     "twin": {
-     "text": "Leib drew a picture in the wet cement. Soon the cement dried hard. So his picture is still there today.",
-     "q": "Why is Leib's picture still there?",
+     "text": "Leib pressed his hand into wet clay. Soon the clay dried hard. So his handprint is still there today.",
+     "q": "Why is Leib's handprint still there?",
      "choices": [
-      "The cement set and could not change.",
-      "Leib pressed very deep.",
-      "Leib drew it yesterday."
+      "The clay set and could not change.",
+      "The clay stayed wet and soft.",
+      "Leib made it yesterday."
      ],
-     "answer": "The cement set and could not change.",
+     "answer": "The clay set and could not change.",
      "proof": [
-      "Soon the cement dried hard."
+      "Soon the clay dried hard."
      ],
      "hint": "Find the cause signal so. The cause is told just before it."
     }
@@ -357,7 +358,7 @@
   {
    "type": "page",
    "pic": "r1-tides-mendel-high-tide",
-   "alt": "At sunset the sea covers the sand; a boy holds his head and his father points at the full moon.",
+   "alt": "At sunset the sea covers the sand; a boy and his father look up at the evening sky.",
    "text": "The sun pulls on the oceans too, but more weakly. At new moon and full moon, the sun and moon pull in a straight line, and the tides are extra high and extra low. Avrumi smiled. The thin silver moon over his house was pulling on oceans thousands of miles away.",
    "ask": {
     "q": "How is the sun's pull on the sea different from the moon's?",
@@ -449,15 +450,15 @@
      "q": "What made the creek spill out of its banks?",
      "choices": [
       "A long, heavy storm.",
-      "The old bridge fell into it.",
-      "The boys walked across it."
+      "The old wooden bridge blocked the water.",
+      "The new stone bridge stood in its way."
      ],
      "answer": "A long, heavy storm.",
      "proof": [
       "For three days, rain poured down on the hills."
      ],
      "pickHint": "As a result shows an effect. The cause is told just before it.",
-     "hint": "Find As a result. Tap the sentence just before it.",
+     "hint": "Find As a result. What made that happen? Read the line before.",
      "showWhy": "As a result comes after the rain. Three days of rain made the creek rise.",
      "slot": "rain",
      "icon": "glass",
@@ -467,11 +468,11 @@
       "text": "The wind blew hard all night. As a result, the sukkah walls fell flat. Abba fixed them in the morning.",
       "q": "What knocked the sukkah down?",
       "choices": [
-       "A strong storm in the night.",
+       "Strong wind in the night.",
        "Abba in the morning.",
-       "Boys playing ball."
+       "Rain that fell in the morning."
       ],
-      "answer": "A strong storm in the night.",
+      "answer": "Strong wind in the night.",
       "proof": [
        "The wind blew hard all night."
       ],
@@ -530,7 +531,7 @@
      "choices": [
       "The heat in the room.",
       "The cold in the freezer.",
-      "Moshe poured water on them."
+      "Two hours of waiting."
      ],
      "answer": "The heat in the room.",
      "proof": [
@@ -546,7 +547,7 @@
      "choices": [
       "It holds its form.",
       "It spreads out flat.",
-      "It is hotter."
+      "It stays on the plate."
      ],
      "answer": "It holds its form.",
      "proof": [
@@ -651,6 +652,24 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "scores": {
+   "g1": 4,
+   "g2": 4,
+   "g3": 4,
+   "g4": 4,
+   "g5": 3,
+   "g6": 4,
+   "g7": 4,
+   "g8": 5,
+   "g9": 3,
+   "g10": 5,
+   "g11": 4,
+   "g12": 3
+  },
+  "reviewer": "fresh reviewer, 14 Dec 2026",
+  "fixedAfterScoring": [
+   "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin."
+  ]
  }
 }

@@ -4,8 +4,8 @@
  "NOTE": "Story Case, upper-grade form. Skill: prove an answer with the story's exact words (RL.5.1). He reads the opening of a real Grade 5 library chapter book. Some answers the story says outright; most it only shows. Each question is pick-and-prove: he picks the answer (said in other words than the story), then taps the exact story words that prove it. A tap on words that are only about the same thing, but do not prove the answer, is a miss.",
  "meta": {
   "jobId": "T-0004",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L06.06",
    "title": "Quote to Prove It",
@@ -19,7 +19,7 @@
   "pathPosition": "after READ.COMP.L06.01 Read Between the Lines",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-13"
+  "lastChanged": "2026-12-14"
  },
  "skill": {
   "iCan": "I can prove my answer with the story's exact words, both when the story says it outright and when I have to work it out from clues.",
@@ -79,7 +79,7 @@
    "pic": "core-c45-b5-cover",
    "alt": "A small white lighthouse on iron legs stands in a stormy bay at night.",
    "title": "Shabbos at the Lighthouse",
-   "say": "Four boys go out to an old lighthouse in the Chesapeake Bay for a morning of work. Some things the story tells you. Some it only shows. Answer each question and prove it with the story's own words.",
+   "say": "Four boys sail out to an old lighthouse for a morning of work. Some things the story tells you. Some it only shows. Prove each answer.",
    "button": "Open the case"
   },
   {
@@ -102,6 +102,30 @@
    "button": "Let's read",
    "pic": "t2c-open-books-pencils",
    "alt": "A stack of open books with pencils tucked between the pages."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 4",
+   "pic": "read-comp-lost-siddur",
+   "text": "Moshe left his siddur in shul. He looked under his seat. He looked on the shelf. At last the gabbai found it in the lost-and-found box.",
+   "ask": {
+    "q": "Where was Moshe's siddur?",
+    "choices": [
+     "With things people left behind",
+     "Under his seat in shul",
+     "On the shelf with the other siddurim"
+    ],
+    "answer": "With things people left behind",
+    "proof": [
+     "At last the gabbai found it in the lost-and-found box."
+    ],
+    "pickHint": "Looking is not finding. Which sentence tells where it was found?",
+    "hint": "He looked in two places first. Find the sentence where someone found it.",
+    "showWhy": "The gabbai found it in the lost-and-found box. The seat and shelf were only places he looked.",
+    "kind": "review: prove it with one sentence"
+   },
+   "alt": "In a shul lobby an older man with a white beard lifts a dark blue siddur out of a lost-and-found box for a happy boy.",
+   "picAfter": true
   },
   {
    "type": "watch",
@@ -150,7 +174,21 @@
     ],
     "pickHint": "Look at what Tzvi Hirsch does while his mother packs. What does that show?",
     "hint": "Find what he does with his eyes. That is the clue.",
-    "kind": "feeling from an action"
+    "kind": "feeling from an action",
+    "twin": {
+     "text": "“Pack an umbrella,” said Abba. The sky was bright blue. Shmuli shrugged and pushed the umbrella back into the closet.",
+     "q": "What does Shmuli think of Abba's idea?",
+     "choices": [
+      "He thinks it is not needed.",
+      "He is afraid it will rain.",
+      "He wants to bring two umbrellas."
+     ],
+     "answer": "He thinks it is not needed.",
+     "proof": [
+      "Shmuli shrugged and pushed the umbrella back into the closet."
+     ],
+     "hint": "Look at what Shmuli does with his shoulders and hands. What does that show?"
+    }
    }
   },
   {
@@ -162,7 +200,7 @@
     "q": "How does Reb Shimon feel about the box?",
     "choices": [
      "He thinks bringing it was smart.",
-     "He thinks it is silly.",
+     "He thinks it is a silly thing to bring.",
      "He wants to eat it now."
     ],
     "answer": "He thinks bringing it was smart.",
@@ -171,7 +209,21 @@
     ],
     "pickHint": "The eyebrow can fool you. Read what he says next.",
     "hint": "Find what Reb Shimon says about Ima. What does wise mean?",
-    "kind": "feeling from words (trap: the eyebrow)"
+    "kind": "feeling from words (trap: the eyebrow)",
+    "twin": {
+     "text": "Mendel showed Zeidy his tall tower of blocks. Zeidy frowned and leaned in close. “Now that,” said Zeidy, “is fine building.”",
+     "q": "How does Zeidy feel about the tower?",
+     "choices": [
+      "He is impressed by it.",
+      "He does not like it at all.",
+      "He wants to knock it down."
+     ],
+     "answer": "He is impressed by it.",
+     "proof": [
+      "is fine building"
+     ],
+     "hint": "A face can fool you. Read what Zeidy says after he looks."
+    }
    }
   },
   {
@@ -183,16 +235,30 @@
     "q": "When did Binyamin find out how these legs work?",
     "choices": [
      "From Reb Shimon, on the boat",
-     "The night before the trip",
+     "At home, ahead of time",
      "In school, that week"
     ],
-    "answer": "The night before the trip",
+    "answer": "At home, ahead of time",
     "proof": [
      "read about it the night before"
     ],
     "pickHint": "Reb Shimon explains the legs, but did Binyamin already know? Read the last line.",
     "hint": "Reb Shimon's words are about the legs, but they do not say when Binyamin learned. Find what Binyamin had done.",
-    "kind": "said outright (trap: words on the same topic)"
+    "kind": "said outright (trap: words on the same topic)",
+    "twin": {
+     "text": "“This bird is a heron,” said the guide. “It eats fish.” “I know,” said Eli. He had seen one at the zoo last summer.",
+     "q": "When did Eli first learn about herons?",
+     "choices": [
+      "From the guide, on this walk",
+      "Before the walk, on another outing",
+      "From a book in school this week"
+     ],
+     "answer": "Before the walk, on another outing",
+     "proof": [
+      "He had seen one at the zoo last summer."
+     ],
+     "hint": "The guide talks about herons, but did Eli already know? Find what Eli had done before."
+    }
    }
   },
   {
@@ -204,7 +270,7 @@
     "q": "How do the boys feel when Reb Shimon goes quiet?",
     "choices": [
      "Worried that something is wrong",
-     "Bored and ready to go home",
+     "Bored and ready to pack up and go home",
      "Proud of their painting"
     ],
     "answer": "Worried that something is wrong",
@@ -216,7 +282,21 @@
     "hint": "Find what the boys did with their scrapers, or how Reb Shimon looked to them.",
     "slot": "when",
     "fill": "Barometer fell",
-    "kind": "feeling from an action"
+    "kind": "feeling from an action",
+    "twin": {
+     "text": "Rebbe read the note from the office. He put it down slowly and rubbed his forehead. The class stopped talking at once.",
+     "q": "How does the class feel when Rebbe reads the note?",
+     "choices": [
+      "Worried that the news is bad",
+      "Bored and ready for recess",
+      "Excited about a class trip"
+     ],
+     "answer": "Worried that the news is bad",
+     "proof": [
+      "The class stopped talking at once."
+     ],
+     "hint": "What do the boys do when they see his face? Why would a class do that?"
+    }
    }
   },
   {
@@ -237,7 +317,21 @@
     ],
     "pickHint": "His face does not show it. What part of him does?",
     "hint": "Find his hands. How are they holding the wheel?",
-    "kind": "hidden feeling (face says one thing, body another)"
+    "kind": "hidden feeling (face says one thing, body another)",
+    "twin": {
+     "text": "Abba smiled at the doctor and nodded. “I'm sure it is nothing,” he said. But his foot tapped and tapped on the floor.",
+     "q": "What is Abba really feeling under his smile?",
+     "choices": [
+      "Nervous about what the doctor will say",
+      "Happy to have a day off from work",
+      "Angry at the doctor for being late"
+     ],
+     "answer": "Nervous about what the doctor will say",
+     "proof": [
+      "But his foot tapped and tapped on the floor."
+     ],
+     "hint": "His face does not show it. What part of him does?"
+    }
    }
   },
   {
@@ -250,7 +344,7 @@
     "choices": [
      "Out in the bay, in the lighthouse",
      "At home in Baltimore",
-     "On a Coast Guard ship"
+     "On a Coast Guard ship that comes for them"
     ],
     "answer": "Out in the bay, in the lighthouse",
     "proof": [
@@ -261,8 +355,61 @@
     "hint": "Find what the Coast Guard will do through the night, or what it tells them to do.",
     "slot": "glass",
     "fill": "Shabbos out there",
-    "kind": "what will happen (prediction from clues)"
+    "kind": "what will happen (prediction from clues)",
+    "twin": {
+     "text": "The bus driver shook his head. “The road is closed until morning,” he said. The rebbe handed out blankets, and the boys unrolled sleeping bags on the gym floor.",
+     "q": "Where will the boys sleep tonight?",
+     "choices": [
+      "Right where they are, far from home",
+      "At home in their own beds",
+      "On the bus, driving all night"
+     ],
+     "answer": "Right where they are, far from home",
+     "proof": [
+      "The road is closed until morning",
+      "unrolled sleeping bags"
+     ],
+     "hint": "Nobody says where they sleep. What does the driver say, and what do the boys spread out?"
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "t2c-bay-pier-calm-morning",
+   "alt": "A long wooden pier reaching into a calm bay in the morning.",
+   "q": "Why did Ima pack Shabbos food for a work trip? Say it with proof.",
+   "answers": [
+    {
+     "t": "Ima thought they might be stuck out there for Shabbos",
+     "ok": true
+    },
+    {
+     "t": "Ima wanted the boys to have a picnic lunch on the boat",
+     "why": "Nobody needs Shabbos candles for a lunch."
+    },
+    {
+     "t": "Ima thought Reb Shimon would forget his own food",
+     "why": "The story never says that. The box is for Shabbos."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "A box of matches, two Shabbos candles in little tin cups, and a stack of paper plates.",
+     "ok": true,
+     "why": "Shabbos candles are only for Shabbos."
+    },
+    {
+     "t": "“We'll be home by one o'clock.”",
+     "why": "That is Tzvi Hirsch's plan, not Ima's worry."
+    },
+    {
+     "t": "Reb Shimon looked at it and raised one white eyebrow.",
+     "why": "That shows Reb Shimon's face, not why Ima packed."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -294,13 +441,28 @@
      "slot": "old",
      "label": "Opened lately?",
      "icon": "when",
-     "kind": "inference from two clues"
+     "kind": "inference from two clues",
+     "twin": {
+      "text": "The jar of buttons sat on the high shelf. A thick gray coat of dust covered its lid. A spider had spun a web from the jar to the wall.",
+      "q": "Has anyone used this jar lately?",
+      "choices": [
+       "No, not for a long time",
+       "Yes, just this morning",
+       "Yes, every Sunday"
+      ],
+      "answer": "No, not for a long time",
+      "proof": [
+       "A thick gray coat of dust covered its lid.",
+       "A spider had spun a web from the jar to the wall."
+      ],
+      "hint": "Look at the lid and the web. What builds up when nobody touches a thing?"
+     }
     },
     {
      "q": "Why does Yehuda take so long to pick?",
      "choices": [
       "He wants to choose well, since he gets just one",
-      "He is scared of the dark attic",
+      "He is scared of being up in the dark, dusty attic",
       "He cannot find a box he likes"
      ],
      "answer": "He wants to choose well, since he gets just one",
@@ -313,9 +475,26 @@
      "slot": "why",
      "label": "Why so slow?",
      "icon": "who",
-     "kind": "said outright"
+     "kind": "said outright",
+     "twin": {
+      "text": "Rabbi Klein gave each boy one ticket for the prize table. Yaakov stood there for ten minutes. You could trade a ticket only once, and he wanted it to count.",
+      "q": "Why does Yaakov take so long at the prize table?",
+      "choices": [
+       "He wants to choose the best prize carefully",
+       "He does not like any of the prizes",
+       "He is waiting for his friend to come"
+      ],
+      "answer": "He wants to choose the best prize carefully",
+      "proof": [
+       "You could trade a ticket only once, and he wanted it to count."
+      ],
+      "hint": "What rule does Yaakov know about the tickets? Find it."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -453,6 +632,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths."
+  ]
  }
 }

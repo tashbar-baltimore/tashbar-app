@@ -4,8 +4,8 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, the 'Prove it with the text' ladder (RL.x.1). He reads a whole library story as a case file. Each question is pick-and-prove: he decides what the text says outright, what he can infer, or whether one quote is enough, then taps the story words that prove it. The last case is a new text, alone, with no hints; its picture shows only after he answers.",
  "meta": {
   "jobId": "T-0005",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L08.14",
    "title": "Enough Evidence?",
@@ -19,7 +19,7 @@
   "pathPosition": "after READ.COMP.L08.13 Is It Sound?. Ladder 'Prove it with the text': Grade 6 READ.COMP.L07.01 Show Me the Proof, then this lesson, then Grade 8 READ.COMP.L09.15 Evidence That Does Not Belong.",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-13"
+  "lastChanged": "2026-12-14"
  },
  "skill": {
   "iCan": "I can prove what a story says outright and what I infer from it, and I can tell when one quote is not enough and find a second.",
@@ -68,7 +68,7 @@
    "pic": "g7-lit-polio-line",
    "alt": "A 1954 school hallway: boys in kippot wait in line; at the front a boy with a lollipop and a round button pin gets a shot from a doctor.",
    "title": "The Button on Dovi's Jacket",
-   "say": "Spring 1954. Polio is crippling children every summer, and there is no cure. A note comes home: Dovi's class will test a new vaccine. Nobody in this family says what he really feels. Your job: prove what the story says outright, prove what you can only infer, and decide when one quote is not enough.",
+   "say": "Spring 1954. Polio cripples children every summer, and there is no cure. Dovi's class will test a new vaccine. Nobody says what he feels. Prove what is said outright, what you infer, and when one quote is not enough.",
    "button": "Open the file"
   },
   {
@@ -91,6 +91,31 @@
    "button": "Let's read",
    "pic": "t2c-glasses-on-open-book",
    "alt": "Reading glasses resting on an open book."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 6",
+   "pic": "empty-classroom-desks",
+   "text": "Mr. Weiss handed back the math tests. Gedalya looked at his paper and slid it face down into his desk. At recess, he stayed in his seat.",
+   "ask": {
+    "q": "How did Gedalya do on the test?",
+    "choices": [
+     "Not as well as he hoped",
+     "He got the best mark in the whole class",
+     "He forgot to take the test that day"
+    ],
+    "answer": "Not as well as he hoped",
+    "proof": [
+     "Gedalya looked at his paper and slid it face down into his desk.",
+     "At recess, he stayed in his seat."
+    ],
+    "pickHint": "Nobody says his mark. What does he do with the paper?",
+    "hint": "Find what he does with his test, and where he stays at recess. What do both show?",
+    "showWhy": "He hid the paper and stayed in at recess. A boy proud of his mark would show it off.",
+    "kind": "review: show me the proof (Grade 6)"
+   },
+   "alt": "An empty classroom with rows of desks and chairs facing the board.",
+   "picAfter": true
   },
   {
    "type": "watch",
@@ -136,7 +161,22 @@
     ],
     "hint": "Dovi never says how he feels. Find two things his body does.",
     "pickHint": "Does Dovi say how he feels, or does the story show it?",
-    "kind": "said or inferred"
+    "kind": "said or inferred",
+    "twin": {
+     "text": "The dentist picked up the drill. Moishy gripped the arms of the chair. His knuckles turned white.",
+     "q": "Is Moishy's fear said outright, or inferred?",
+     "choices": [
+      "Inferred: the story shows it but never says it",
+      "Said outright: Moishy says he is scared",
+      "Neither: there is no sign he is afraid"
+     ],
+     "answer": "Inferred: the story shows it but never says it",
+     "proof": [
+      "Moishy gripped the arms of the chair.",
+      "His knuckles turned white."
+     ],
+     "hint": "Moishy never says how he feels. Find two things his hands do."
+    }
    }
   },
   {
@@ -149,7 +189,7 @@
     "choices": [
      "Shmuel knows how bad polio can be",
      "Shmuel is afraid of shots",
-     "Avromi Klein stopped coming to shul"
+     "Avromi Klein stopped coming to shul after he got sick"
     ],
     "answer": "Shmuel knows how bad polio can be",
     "proof": [
@@ -158,7 +198,22 @@
     ],
     "hint": "Read what happened to Avromi. What does Shmuel know from it?",
     "pickHint": "Read carefully: does Avromi still come to shul?",
-    "kind": "evidence for an inference"
+    "kind": "evidence for an inference",
+    "twin": {
+     "text": "Last winter, Zeidy slipped on the ice by the shul steps. He broke his hip and spent two months in bed. He still walks with a cane today. This morning, Yisroel spread salt on every step before anyone came out.",
+     "q": "Which claim does this text give evidence for?",
+     "choices": [
+      "Yisroel knows how dangerous ice can be",
+      "Yisroel is afraid of the cold",
+      "Zeidy stopped walking after his fall"
+     ],
+     "answer": "Yisroel knows how dangerous ice can be",
+     "proof": [
+      "He broke his hip and spent two months in bed.",
+      "He still walks with a cane today."
+     ],
+     "hint": "Read what happened to Zeidy. Does he still walk? What does Yisroel know from it?"
+    }
    }
   },
   {
@@ -170,7 +225,7 @@
     "q": "Which of these is stated directly in the text, with nothing to infer?",
     "choices": [
      "Mama asks whether the vaccine is safe",
-     "Tatty has already decided to sign",
+     "Tatty has already made up his mind to sign the note",
      "Mama wants to say no"
     ],
     "answer": "Mama asks whether the vaccine is safe",
@@ -181,7 +236,21 @@
     "pickHint": "Only one choice is in Mama's own words. The others are guesses.",
     "slot": "said",
     "fill": "Mama asks: is it safe?",
-    "kind": "said outright"
+    "kind": "said outright",
+    "twin": {
+     "text": "“Did you lock the back door?” Abba asked. Ima was already putting on her coat. “I think so,” she said, but she went back to check.",
+     "q": "Which of these is stated directly in the text, with nothing to infer?",
+     "choices": [
+      "Abba wants to know if the house is shut",
+      "Ima forgot to lock the door",
+      "Abba is angry at Ima for being late"
+     ],
+     "answer": "Abba wants to know if the house is shut",
+     "proof": [
+      "Did you lock the back door?"
+     ],
+     "hint": "Find Abba's own words. Which choice says what he asks, and nothing more?"
+    }
    }
   },
   {
@@ -192,11 +261,11 @@
    "ask": {
     "q": "One line: “He stood very still.” Is that enough to prove Shmuel is frightened?",
     "choices": [
-     "No: he could be still for another reason. It needs a second line.",
-     "Yes: standing still always means fear",
+     "No. Stillness alone could mean many things",
+     "Yes: standing still like that always means a boy is afraid",
      "No: nothing here shows any feeling"
     ],
-    "answer": "No: he could be still for another reason. It needs a second line.",
+    "answer": "No. Stillness alone could mean many things",
     "proof": [
      "He had never seen his parents afraid before"
     ],
@@ -204,7 +273,21 @@
     "pickHint": "Could a boy stand still for a reason that is not fear?",
     "slot": "enough",
     "fill": "Shmuel is scared (2 lines)",
-    "kind": "is one quote enough"
+    "kind": "is one quote enough",
+    "twin": {
+     "text": "Chaim sat alone at the edge of the field. The other boys were picking teams. Nobody had called his name in three days.",
+     "q": "One line: “Chaim sat alone.” Is that enough to prove he feels left out?",
+     "choices": [
+      "No. He could sit alone for another reason",
+      "Yes: sitting alone always means a boy is sad",
+      "No: nothing here shows any feeling"
+     ],
+     "answer": "No. He could sit alone for another reason",
+     "proof": [
+      "Nobody had called his name in three days."
+     ],
+     "hint": "Could a boy sit alone for a happy reason? Find a line that gives a stronger clue."
+    }
    }
   },
   {
@@ -215,17 +298,31 @@
    "ask": {
     "q": "What can you infer about why Mama signs?",
     "choices": [
-     "She decides it is worth the risk, for everyone's sake",
+     "It is worth the risk, for everyone's sake",
      "Tatty makes her sign",
-     "She has stopped worrying"
+     "She has stopped worrying now that doctors will watch"
     ],
-    "answer": "She decides it is worth the risk, for everyone's sake",
+    "answer": "It is worth the risk, for everyone's sake",
     "proof": [
      "it works for everyone, not only for us"
     ],
     "hint": "Read her last words before she signs. Who is she thinking about?",
     "pickHint": "Look at as if she were telling herself. Has she stopped worrying?",
-    "kind": "inference"
+    "kind": "inference",
+    "twin": {
+     "text": "Shloimy looked at the last slice of cake for a long time. Then he pushed the plate toward his little brother. “You have it,” he said. “You didn't get any at the party.”",
+     "q": "What can you infer about why Shloimy gives the cake away?",
+     "choices": [
+      "He thinks his brother needs it more",
+      "He does not like this kind of cake",
+      "Ima told him he has to share it"
+     ],
+     "answer": "He thinks his brother needs it more",
+     "proof": [
+      "You didn't get any at the party."
+     ],
+     "hint": "Read his last words. Who is he thinking about?"
+    }
    }
   },
   {
@@ -247,7 +344,22 @@
     ],
     "hint": "Two clues: what he says about the button, and what he does with Dovi's hand all the way to school.",
     "pickHint": "Shmuel heard his parents at night. Is he calm?",
-    "kind": "inference, 2 clues"
+    "kind": "inference, 2 clues",
+    "twin": {
+     "text": "Before the race, Akiva tied his little brother's sneakers twice. “You're the fastest runner I know,” he told him. He walked him all the way to the starting line.",
+     "q": "What can you infer about why Akiva praises his brother?",
+     "choices": [
+      "He is trying to give him courage",
+      "He thinks his brother will surely win the race",
+      "He wants to run the race himself"
+     ],
+     "answer": "He is trying to give him courage",
+     "proof": [
+      "You're the fastest runner I know",
+      "He walked him all the way to the starting line."
+     ],
+     "hint": "Two clues: what he says to his brother, and how far he goes with him."
+    }
    }
   },
   {
@@ -268,7 +380,21 @@
     ],
     "hint": "Find the last thing Dovi does on this page. When did he last smile?",
     "pickHint": "Look for the words not afraid. Are they there?",
-    "kind": "said or inferred"
+    "kind": "said or inferred",
+    "twin": {
+     "text": "Mordy's hands shook as he stood up to lein. He read the first pasuk slowly. By the last pasuk, his voice rang out across the shul.",
+     "q": "Does the text say outright that Mordy stopped being nervous?",
+     "choices": [
+      "No, but how he sounds at the end is strong evidence",
+      "Yes: it says Mordy was calm now",
+      "No, and nothing hints at it"
+     ],
+     "answer": "No, but how he sounds at the end is strong evidence",
+     "proof": [
+      "his voice rang out across the shul"
+     ],
+     "hint": "Look for the words calm or nervous. Are they there? Then listen to the end."
+    }
    }
   },
   {
@@ -279,7 +405,7 @@
     "q": "Mama is still afraid all summer. Is that said outright, or inferred?",
     "choices": [
      "Inferred, from what she keeps doing",
-     "Said outright, in one sentence",
+     "Said outright, in one sentence about Mama",
      "Not supported by the text"
     ],
     "answer": "Inferred, from what she keeps doing",
@@ -289,7 +415,22 @@
     ],
     "hint": "Find two things Mama keeps doing. What does each one show?",
     "pickHint": "Is there a sentence that says Mama was afraid?",
-    "kind": "inference, 2 clues"
+    "kind": "inference, 2 clues",
+    "twin": {
+     "text": "All week, Abba listened to the weather on the radio. Twice a night, he went out to look at the river. He moved the sefarim to the top shelf.",
+     "q": "Abba is worried about a flood. Is that said outright, or inferred?",
+     "choices": [
+      "Inferred, from what he keeps doing",
+      "Said outright, in one sentence about Abba",
+      "Not supported by the text"
+     ],
+     "answer": "Inferred, from what he keeps doing",
+     "proof": [
+      "he went out to look at the river",
+      "He moved the sefarim to the top shelf."
+     ],
+     "hint": "Is there a sentence that says Abba was worried? Find what he keeps doing."
+    }
    },
    "pic": "neighborhood-rowhouses",
    "alt": "A street of brick rowhouses with cars parked in front."
@@ -311,7 +452,22 @@
     ],
     "hint": "Find what Shmuel thinks about his brother in line. What two things did Dovi do?",
     "pickHint": "Is crying alone proof of being brave?",
-    "kind": "is one quote enough"
+    "kind": "is one quote enough",
+    "twin": {
+     "text": "Nachum was afraid of deep water. At camp, his legs shook on the diving board. He held his nose and jumped anyway.",
+     "q": "What proves Nachum was brave?",
+     "choices": [
+      "Two facts together: he was scared, and he still did it",
+      "One fact: his legs shook",
+      "One fact: he went to camp"
+     ],
+     "answer": "Two facts together: he was scared, and he still did it",
+     "proof": [
+      "his legs shook on the diving board",
+      "He held his nose and jumped anyway."
+     ],
+     "hint": "Is fear alone proof of courage? Find what he did next, too."
+    }
    },
    "pic": "t2c-hallway-door-cap-hook",
    "alt": "A narrow front hall with a door and a cap hanging on a hook."
@@ -321,6 +477,44 @@
    "pic": "apple-blossom-branch",
    "alt": "A branch of white and pink apple blossoms in spring.",
    "text": "Dovi did not get polio that summer. Neither did anyone else in his class. And the next April, when the radio announced that the vaccine was safe and that it worked, Dovi ran through the house shouting, holding his button high above his head, and Shmuel ran right behind him."
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "g7-lit-polio-line",
+   "alt": "A 1954 school hallway: boys in kippot wait in line; at the front a boy with a lollipop and a round button pin gets a shot from a doctor.",
+   "q": "Was Dovi brave on the day of the shot? Say it with proof.",
+   "answers": [
+    {
+     "t": "Yes: he was scared, but he went through with it",
+     "ok": true
+    },
+    {
+     "t": "No: he cried in line, so he was not brave",
+     "why": "Crying shows fear. He still rolled up his sleeve."
+    },
+    {
+     "t": "Yes: he was never scared of the shot at all",
+     "why": "His lip shook and he would not eat. He was scared."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "He thought about his little brother crying in line and still rolling up his sleeve.",
+     "ok": true,
+     "why": "Scared, and he did it anyway."
+    },
+    {
+     "t": "Some of the boys were crying.",
+     "why": "That is about other boys, not Dovi."
+    },
+    {
+     "t": "Then he looked at the button, and he smiled for the first time all day.",
+     "why": "That shows he felt better after. It does not show courage."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -340,7 +534,7 @@
      "choices": [
       "It was found on the bottom step of the bus",
       "It belongs to the old man",
-      "Ari wants to keep it"
+      "Ari wants to keep it for himself, since his bike was stolen"
      ],
      "answer": "It was found on the bottom step of the bus",
      "proof": [
@@ -351,7 +545,21 @@
      "slot": "said",
      "icon": "what",
      "label": "Said outright",
-     "kind": "said outright"
+     "kind": "said outright",
+     "twin": {
+      "text": "A blue umbrella hung on the coat rack in shul. It was there after Maariv. A tall man looked at it and frowned, then walked out into the rain.",
+      "q": "Which of these does the story state directly?",
+      "choices": [
+       "It was still hanging there late that evening",
+       "The umbrella belongs to the tall man who frowned",
+       "The tall man forgot it"
+      ],
+      "answer": "It was still hanging there late that evening",
+      "proof": [
+       "It was there after Maariv."
+      ],
+      "hint": "Two choices are guesses. Which one could you point to in a single line?"
+     }
     },
     {
      "q": "What can you infer about the old man?",
@@ -370,7 +578,21 @@
      "slot": "inferred",
      "icon": "glass",
      "label": "Inferred",
-     "kind": "inference"
+     "kind": "inference",
+     "twin": {
+      "text": "A small boy stood by the bakery door, holding a coin. He read the prices on the board. Then he looked at his coin and slowly put it back in his pocket.",
+      "q": "What can you infer about the boy?",
+      "choices": [
+       "He does not have enough money",
+       "He does not like the bakery",
+       "He is waiting for his father"
+      ],
+      "answer": "He does not have enough money",
+      "proof": [
+       "Then he looked at his coin and slowly put it back in his pocket."
+      ],
+      "hint": "Watch what he reads first, then what he does with the coin."
+     }
     },
     {
      "q": "Is “his face went white” enough on its own to prove the wallet is his?",
@@ -388,9 +610,27 @@
      "slot": "enough",
      "icon": "who",
      "label": "Took 2 clues",
-     "kind": "is one quote enough"
+     "kind": "is one quote enough",
+     "twin": {
+      "text": "The window was broken, and a baseball lay on the rug. Outside, Yanky stood holding a bat. His cap was pulled low, and he would not look at the house.",
+      "q": "Is “holding a bat” enough on its own to prove Yanky broke the window?",
+      "choices": [
+       "No, but with how he hides his face, it is stronger",
+       "Yes: holding a bat always means he hit it",
+       "No, and nothing else points to him"
+      ],
+      "answer": "No, but with how he hides his face, it is stronger",
+      "proof": [
+       "he would not look at the house",
+       "His cap was pulled low"
+      ],
+      "hint": "Many boys hold a bat. Find a second clue in how he acts."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -543,6 +783,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "14 Dec 2026: audit upgrade: review page from Grade 6, 12 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths."
+  ]
  }
 }
