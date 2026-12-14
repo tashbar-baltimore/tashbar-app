@@ -106,7 +106,7 @@ body:not(.flat) .brand{display:none}
 .page{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#FBF6EC}
 .page .home{position:absolute;z-index:2;left:18px;top:16px}
 .adult #home .tag[data-door="@today"]{display:none!important}
-body:not(.flat) #home .halls .tag.wingtag{position:fixed;left:0;top:0;opacity:1!important;z-index:5} #home .wingtag .gold{white-space:nowrap}
+body:not(.flat) #home .halls .tag.wingtag{position:fixed;left:50%;top:auto;bottom:8vh;transform:translateX(-50%);opacity:1!important;z-index:5} #home .wingtag .gold{white-space:nowrap;font-size:1.15em;padding:.85em 2.2em}
 body.flat #home .wingtag{position:static}
 .page.room3d{overflow:hidden;background:#EADBC0 center/cover no-repeat;animation:roomin .45s ease-out}
 @keyframes roomin{from{opacity:0}to{opacity:1}}
@@ -727,7 +727,7 @@ let adult = null;
 function enterWing(a) {
  adult = a; boy = null; document.body.classList.add('adult'); $('#signin-ui').hidden = true; $('#home').hidden = false; $('#money').hidden = true;
  $('#hi').textContent = hello(); $('#who').textContent = String(a.name || '').trim().split(/\s+/)[0] || 'Welcome';
- const w = WINGS[a.kind]; $('.halls').innerHTML = `<div class="tag wingtag" data-door="@wing"><button type="button" class="gold" data-wing>${esc(w.name)}</button></div>`;
+ const w = WINGS[a.kind]; $('.halls').innerHTML = `<div class="tag wingtag" data-door="@wing"><button type="button" class="gold" data-wing>Enter ${esc(w.name)}</button></div>`;
  if (road) { road.wing(a.kind); if (road.mode === 'gate') road.enter(); else road.arrive(); }
 }
 function goWing() {

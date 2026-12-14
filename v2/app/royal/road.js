@@ -66,6 +66,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  [-1,1].forEach(s=>{ const c=new THREE.Mesh(new THREE.BoxGeometry(.28,.22,ROAD_L-0.2),GOLD); c.position.set(s*(ROAD_W/2+.14),.11,GZ+12+ROAD_L/2); scene.add(c); });
  /* ---------- the avenue's furniture: balustrades, cypresses, columns, flowers ---------- */
  const FROM=GZ+13, TO=GZ+12+ROAD_L-2, SIDE=ROAD_W/2+1.1;
+ const WX=36, WZ=GZ+8;   /* the two wings stand at x = +-WX, their doors at z = WZ: a walkway runs to each from the plaza */
  function cypress(x,z,h,potted){ return prop('world-cypress',x,0,z,h+1.2); }
  /* topiaries by the path: clipped cones and balls in marble pots with gold rims (a royal garden) */
  function topiary(x,z,kind){ prop('world-topiary-cone',x,0,z,2.7); }
@@ -74,8 +75,9 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const propT={}; const propTex=n=>{ const r=RP[n]||n; return propT[n]||(propT[n]=picTex(Array.isArray(r)?slices(r[0],r[1]):[r],{max:4096})); };
  const ASP={'world-cypress':.176,'world-topiary-cone':.42,'world-topiary-ball':.42,'world-fountain':1.002,'world-column':.2073};
  const propG=new THREE.PlaneGeometry(1,1).translate(0,.5,0), shadowG=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2), shadowM=new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false,opacity:.8});
+ const faces=[];   /* painted pieces on the lawns turn to face you as you walk (HoS 2026-12-14: no awkward one-sided pictures) */
  function prop(n,x,y,z,h,parent){ /* a painted piece standing upright (it does not tip with the camera), with a soft shadow at its foot */
-  const m=new THREE.Mesh(propG,new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.scale.set(h*ASP[n],h,1); m.position.set(x,y,z); (parent||scene).add(m);
+  const m=new THREE.Mesh(propG,new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.scale.set(h*ASP[n],h,1); m.position.set(x,y,z); (parent||scene).add(m); if(!parent) faces.push(m);
   const w=h*ASP[n]; const sh=new THREE.Mesh(shadowG,shadowM); sh.scale.set(w*1.25,1,Math.min(1.6,w*.55)); sh.position.set(x+w*.12,y+.025,z+.05); (parent||scene).add(sh); return m; }
  function strip(n,x0,x1,y,z,asp,parent){ const w=Math.abs(x1-x0), h=w/asp; const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.position.set((x0+x1)/2,y+h/2,z); (parent||scene).add(m); return m; }
  { const L=4.4, h=L/4.938; for(let z=FROM+L/2; z<TO; z+=L) [-1,1].forEach(k=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(L,h),new THREE.MeshBasicMaterial({map:propTex('world-balustrade'),transparent:true,alphaTest:.35,toneMapped:false,side:THREE.DoubleSide})); m.position.set(k*SIDE,h/2,z); m.rotation.y=-k*Math.PI/2; scene.add(m); }); }
@@ -89,7 +91,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    { const m=strip('world-flowerbed',0,5.9,0,0,6.41); m.position.set(s*(SIDE+1.05),m.position.y,z+.3); m.rotation.y=-s*Math.PI/2; }   /* a painted flower bed along the rail, facing the avenue */
    if(i%2===0) topiary(s*(SIDE+2.4),z+3,i%4===0); else lamp(s*(SIDE+2.4),z+3); }); }
  /* rows of trees further out, so the lawns are a park */
- for(let z=GZ-6; z<TO; z+=5.5){ [-1,1].forEach(s=>{ if(z>GZ+8) cypress(s*(SIDE+7+Math.random()*1.5),z+Math.random()*2,6.5+Math.random()*1.5); cypress(s*(17.5+Math.random()*3),z+Math.random()*3,7+Math.random()*2.5); }); }
+ for(let z=GZ-6; z<TO; z+=5.5){ [-1,1].forEach(s=>{ if(z>GZ+8) cypress(s*(SIDE+7+Math.random()*1.5),z+Math.random()*2,6.5+Math.random()*1.5); const zz=z+Math.random()*3; if(Math.abs(zz-WZ)>4.2) cypress(s*(17.5+Math.random()*3),zz,7+Math.random()*2.5); }); }
  /* ---------- the great gate ---------- */
  const gate=new THREE.Group(); gate.position.z=GZ; scene.add(gate);
  const codeBits=[]; let painted=false;
@@ -106,7 +108,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  [[554,3096],[901,2020],[3225,2038],[244,3191],[1446,2880],[2280,2952],[636,2830],[3539,3035],[2611,1766],[3277,2852],[3556,3250],[3866,3193],[2454,2231],[1578,2229],[1799,2310],[2420,1483],[2454,2523],[1578,2450],[1986,2704],[2818,2899],[343,1005],[2218,1954],[2051,194],[1884,1953],[1813,2953],[1621,2675],[2440,1107],[3011,1952],[2725,2057],[3512,2258],[1547,1768],[696,2055],[441,2420],[1306,2059],[2097,2229],[3658,1537],[2610,2828],[3813,1307],[1338,2357],[2150,595],[421,1538],[915,2356],[1374,2566],[2985,2175],[2109,2460],[1688,1095],[3879,1556],[3737,2007]]
   .forEach(([px,py])=>glint(gate,(px-2048)*GS,(GH-py)*GS,.16,1.1+Math.random()*.8));
  /* flower beds at the foot of the gate, hedges along the front of the plaza, fountains on the lawns */
- [-1,1].forEach(k=>{ strip('world-flowerbed',k*12.5,k*17.2,-.05,.5,6.41,gate); strip('world-hedge',k*(ROAD_W/2+1.4),k*17,0,12.2,10.91,gate); prop('world-fountain',k*20.5,0,GZ+5,4.8); });
+ [-1,1].forEach(k=>{ strip('world-flowerbed',k*12.5,k*17.2,-.05,.5,6.41,gate); strip('world-hedge',k*(ROAD_W/2+1.4),k*17,0,12.2,10.91,gate); prop('world-fountain',k*25,0,WZ+8.5,4.8); });
  /* ---------- the doors: carved mahogany leaves on hinges, gold mouldings and a gold ring pull; a room painted behind each ---------- */
  const goldG=(x,x0,y0,x1,y1)=>{ const g=x.createLinearGradient(x0,y0,x1,y1); g.addColorStop(0,'#8A5A12'); g.addColorStop(.28,'#F7D77A'); g.addColorStop(.5,'#B8862B'); g.addColorStop(.72,'#FFF1B0'); g.addColorStop(1,'#9C6B1C'); return g; };
  function mahogany(side){ return canvasTex(512,1024,(x)=>{ let seed=side>0?7:3; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
@@ -270,11 +272,25 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  let coverA=1, zoomK=0; const FAR=26;
  /* the two wings at the sides of the plaza (HoS 2026-12-14: "headquarters to the right, and clubhouse to the left"): staff and parents walk up
     the avenue like the boys, then turn to their wing; its painted door zooms them in (px of the 2048-wide pictures: door centre x, top, bottom; picture height) */
- const WING={staff:{pic:'world-r2-hq',side:1,H:1554,door:[1028,1170,1456]},parent:{pic:'world-r2-clubhouse',side:-1,H:1495,door:[1025,1170,1394]}}, WX=36, WZ=GZ+6, BW=26;
+ const WING={staff:{pic:'world-r2-hq',side:1,H:1554,door:[1028,1170,1456],name:'HEADQUARTERS',sign:1062},parent:{pic:'world-r2-clubhouse',side:-1,H:1495,door:[1025,1170,1394],name:'PARENT CLUBHOUSE',sign:1050}}, BW=26;
  Object.values(WING).forEach(w=>{ const BH=BW*w.H/2048, g=new THREE.Group(); g.position.set(w.side*WX,0,WZ); g.rotation.y=-w.side*Math.PI/2; scene.add(g);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(BW,BH),new THREE.MeshBasicMaterial({map:picTex(slices(w.pic,2),{max:4096}),transparent:true,alphaTest:.35,toneMapped:false})); m.position.y=BH/2; g.add(m);
   const u=(w.door[0]/2048-.5)*BW, v=(1-(w.door[1]+w.door[2])/2/w.H)*BH; w.dh=(w.door[2]-w.door[1])/w.H*BH;
-  w.P=new THREE.Vector3(u,v,0).applyEuler(g.rotation).add(g.position); w.N=new THREE.Vector3(-w.side,0,0); w.BH=BH; });
+  w.P=new THREE.Vector3(u,v,0).applyEuler(g.rotation).add(g.position); w.N=new THREE.Vector3(-w.side,0,0); w.BH=BH;
+  /* its name over the door: a navy plaque framed in gold, raised gold letters (HoS 2026-12-14: "much better presentation") */
+  const SW=6.6, SH=1.25, sv=(1-w.sign/w.H)*BH, sg=canvasTex(1320,250,x=>{ const W=1320,H=250, g0=x.createLinearGradient(0,0,0,H); g0.addColorStop(0,'#22357A'); g0.addColorStop(.5,'#14225A'); g0.addColorStop(1,'#0B1440'); x.fillStyle=g0; x.fillRect(0,0,W,H);
+   x.strokeStyle=goldG(x,0,0,0,H); x.lineWidth=16; x.strokeRect(8,8,W-16,H-16); x.lineWidth=3; x.strokeRect(30,30,W-60,H-60);
+   [[46,H/2],[W-46,H/2]].forEach(([cx,cy])=>{ x.fillStyle=goldG(x,cx-9,cy-9,cx+9,cy+9); x.beginPath(); x.moveTo(cx,cy-12); x.lineTo(cx+8,cy); x.lineTo(cx,cy+12); x.lineTo(cx-8,cy); x.fill(); });
+   let f=150; const set=()=>{ x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.16)+'px'; }; set(); while(x.measureText(w.name).width>W*.84&&f>20){ f--; set(); }
+   const cx=W/2+f*.08, cy=H*.55, sh=Math.max(1,f*.05); x.textAlign='center'; x.textBaseline='middle';
+   x.fillStyle='rgba(0,0,0,.6)'; x.fillText(w.name,cx+sh,cy+sh*1.4); x.fillStyle='rgba(255,240,190,.55)'; x.fillText(w.name,cx-sh*.6,cy-sh*.8);
+   const gl=x.createLinearGradient(0,cy-f*.5,0,cy+f*.5); gl.addColorStop(0,'#FFF0B0'); gl.addColorStop(.35,'#E9B84A'); gl.addColorStop(.62,'#B9801E'); gl.addColorStop(1,'#F2CD6A'); x.fillStyle=gl; x.fillText(w.name,cx,cy); x.letterSpacing='0px'; });
+  w.sgTex=sg; const sm=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),new THREE.MeshBasicMaterial({map:sg,toneMapped:false})); sm.position.set(u,sv,.18); g.add(sm);
+  /* the walkway: cream marble with gold curbs, lamps and clipped cones along it */
+  const x0=17, x1=WX-.6, L=x1-x0, PW=4.6, pt=picTex(['world-r-avenue'],{max:1024,fill:'#F2EADB'}); pt.wrapT=THREE.RepeatWrapping; pt.repeat.set(1,L/PW);
+  const pm=new THREE.Mesh(new THREE.PlaneGeometry(PW,L),new THREE.MeshStandardMaterial({map:pt,roughness:.35,envMapIntensity:.6})); pm.rotation.set(-Math.PI/2,0,Math.PI/2); pm.position.set(w.side*(x0+L/2),.012,WZ); pm.receiveShadow=true; scene.add(pm);
+  [-1,1].forEach(s=>{ const c=new THREE.Mesh(new THREE.BoxGeometry(L,.22,.24),GOLD); c.position.set(w.side*(x0+L/2),.11,WZ+s*(PW/2+.12)); scene.add(c);
+   [20.5,27.5].forEach(px=>lamp(w.side*px,WZ+s*3.3,5)); [24,31].forEach(px=>topiary(w.side*px,WZ+s*3.1)); }); });
  function layoutCover(t){ const hh=2*40*Math.tan(cam.fov*Math.PI/360), hw=hh*cam.aspect, W=Math.max(hw,hh*CVW/CVH)*1.02, s=1+zoomK*zoomK*(cam.aspect<1?5:9);
   coverP.scale.set(W*s,W*s,1); coverP.position.set(-DL.x*W*s*zoomK+Math.sin(t*38)*.25*rattle,-DL.y*W*s*zoomK,0); coverM.opacity=coverA; entry.visible=coverA>.002; }
  const sparks=[];
@@ -412,20 +428,27 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  let vo=0, raf=0, running=false, last=0, t0=performance.now(), dirtyN=3, lastW=0, lastH=0, flash=0; const tmp=new THREE.Vector3(), camPos=new THREE.Vector3(), camLook=new THREE.Vector3(), curLook=new THREE.Vector3();
  function sizeUp(){ const w=canvas.clientWidth, h=canvas.clientHeight; if(!w||!h) return; if(w!==lastW||h!==lastH){ lastW=w; lastH=h; R3.setSize(w,h,false); cam.aspect=w/h; cam.fov=w/h<1?64:40; cam.updateProjectionMatrix(); dirtyN=3; } }
  const ease=k=>k*k*(3-2*k);
+ /* the walk to a wing: a smooth curve from where he stands, across the plaza and down the walkway to the wing's steps */
+ const WPATH={}; function wingDist(w){ const tn=Math.tan(cam.fov*Math.PI/360); return cam.aspect<1?Math.min(24,w.BH*.62/tn):Math.min(40,Math.max(BW*.55/(tn*cam.aspect),w.BH*.6/tn)); }   /* a phone frames the door and its sign, not the whole building */
+ function wingPath(r){ if(WPATH[r]) return WPATH[r]; const sd=WING[r].side, a=[0,REST], b=[0,WZ], c=[sd*(WX-Math.max(7.5,Math.min(18,wingDist(WING[r])-(cam.aspect<1?8.5:7)))),WZ], pts=[]; let L=0, px=0, pz=REST;
+  for(let i=0;i<=80;i++){ const t=i/80, u=1-t, x=u*u*a[0]+2*u*t*b[0]+t*t*c[0], z=u*u*a[1]+2*u*t*b[1]+t*t*c[1]; L+=Math.hypot(x-px,z-pz); px=x; pz=z; pts.push({x,z,d:L}); }
+  return WPATH[r]={pts,L}; }
+ function wpAt(wp,d){ const p=wp.pts; let i=1; while(i<p.length-1&&p[i].d<d) i++; const A=p[i-1], C=p[i], k=C.d>A.d?(d-A.d)/(C.d-A.d):1, l=Math.hypot(C.x-A.x,C.z-A.z)||1; return {x:A.x+(C.x-A.x)*k,z:A.z+(C.z-A.z)*k,tx:(C.x-A.x)/l,tz:(C.z-A.z)/l}; }
  function frame(now){ raf=0; if(!running) return; raf=requestAnimationFrame(frame);
   if(lite&&B.mode==='ready'&&now-last<32) return; const dt=Math.min(.12,(now-(last||now))/1000); last=now;
   const moving=B.mode!=='ready'||Math.abs(B.x-laneX)>.01; if(reduce&&!moving&&dirtyN<=0) return; dirtyN--;
   sizeUp(); const t=(now-t0)/1000, tall=cam.aspect<1; B.t+=dt;
   /* the boy: he walks calmly, stands, pushes the doors open and steps in */
   const STEP=.3;
-  boy.visible=coverA<1&&!((B.mode==='run'||B.mode==='gone')&&B.z<GZ-.6);
+  boy.visible=coverA<1&&!((B.mode==='run'||B.mode==='gone')&&B.z<GZ-.6)&&!B.role;   /* staff and parents: no boy walks for them (their own walker is ordered, picture order 11) */
   if(B.mode==='gate'){ pose(STAND,ARI_H,0); }
   else if(B.mode==='enter'){
    if(B.ph==='unlock'){ if(!flies.length){ if(!B.ut){ codeLights(4,'done'); codeDone=true; snd('done'); } B.ut+=dt; unlockFx=Math.sin(Math.min(1,B.ut/1)*Math.PI); if(B.ut>=.8){ B.ph='zoom'; B.pt=0; } } }
    else { B.pt+=dt; doorOpen=Math.min(1,Math.max(0,(B.pt-.05)/1.5)); const k=Math.min(1,B.pt/3.8); zoomK=k*k*(3-2*k); if(B.pt>.4) unlockFx=Math.max(0,unlockFx-dt*1.6); { const f=Math.max(0,Math.min(1,(k-.45)/.5)); coverA=1-f*f*(3-2*f); } if(k>=1){ coverA=0; zoomK=0; doorOpen=0; arrive(); B.z=REST+FAR; } } }
   else if(B.mode==='arrive'){ flash=Math.max(0,flash-dt*1.4); const spd=reduce?99:Math.min(5.2,.9+(B.z-REST)*.55); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
-   if(B.t>12) B.z=REST; if(B.z>REST) pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); else pose(STAND,ARI_H,0); if(B.z<=REST){ B.mode=B.role?'wing':'ready'; B.t=0; } }
-  else if(B.mode==='wing'){ pose(STAND,ARI_H,0); }
+   if(B.t>12) B.z=REST; if(B.z>REST) pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); else pose(STAND,ARI_H,0); if(B.z<=REST){ B.mode=B.role?'wing':'ready'; B.t=0; B.ph='walk'; B.wd=0; B.speed=0; B.hx=0; B.hz=-1; delete WPATH[B.role]; } }
+  else if(B.mode==='wing'){ if(B.ph==='walk'){ const wp=wingPath(B.role); B.speed=reduce?999:Math.min(4.6,B.speed+dt*3); B.wd=Math.min(wp.L,B.wd+B.speed*dt); B.dist+=B.speed*dt; const q=wpAt(wp,B.wd); B.x=q.x; B.z=q.z; B.hx=q.tx; B.hz=q.tz;
+    pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); if(B.wd>=wp.L){ B.ph='stand'; B.t=0; } } else pose(STAND,ARI_H,0); }
   else if(B.mode==='wingin'){ if(B.t>2.3&&B.cb){ const cb=B.cb; B.cb=null; cb(); } }
   else if(B.mode==='ready'){ flash=Math.max(0,flash-dt*1.4); const o=hot&&doors[hot], look=o&&o.x<-1?2:o&&o.x>1?3:(t%4.2>3.6?1:0); pose(STAND,ARI_H,reduce?0:look); }
   else if(B.mode==='run'){ const o=B.target, stopZ=GZ+1.3;
@@ -438,7 +461,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    if(B.z<GZ-4) { B.mode='gone'; } }
   else if(B.mode==='gone'){ }
   boy.position.y=0;
-  boy.position.x=B.x; boy.position.z=B.z; blob.position.set(B.x,.03,B.z+.1); blob.visible=boy.position.y<.05||true;
+  boy.position.x=B.x; boy.position.z=B.z; blob.position.set(B.x,.03,B.z+.1); blob.visible=boy.visible;
   /* the doors swing, glow */
   rattle=Math.max(0,rattle-dt*2.2); layoutCover(t); layoutDoors(); layoutSun(t);
   const walkingIn=B.mode==="run"||B.mode==="gone"; Object.values(doors).forEach(o=>{ const inV=!walkingIn||B.target===o; o.inside.forEach(m=>m.visible=inV);   /* the rooms are wider than their doorways: only his room is there while he walks in */
@@ -451,7 +474,9 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(B.mode==='arrive'){ const far=B.z-REST; cz=B.z+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* first far back, the whole palace towering over the avenue, then up to the doors */
   if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,Math.max(0,(REST-B.z)/(REST-(GZ-2.8))))), tn=Math.tan(cam.fov*Math.PI/360), rz=GZ-4.95, d=Math.max(.6,Math.min(o.rw/(2*tn*cam.aspect),o.rh/(2*tn))*.97);
    cz=REST+restDist+(rz+d-(REST+restDist))*k; cy=restH+(o.rcy-restH)*k; cx=o.x*k; lz=GZ+(rz-GZ)*k; ly=lookY+(o.rcy-lookY)*k; lx=o.x*k; }   /* into the room's own picture: no flash */
-  if(B.mode==='wing'||B.mode==='wingin'){ const w=WING[B.role], tn=Math.tan(cam.fov*Math.PI/360), k=ease(Math.min(1,B.t/2.6)), dist=Math.min(40,Math.max(BW*.55/(tn*cam.aspect),w.BH*.6/tn)), din=w.dh*.55/tn;
+  if(B.mode==='wing'||B.mode==='wingin'){ const fb=tall?8.5:7, fh=tall?3.4:3.1, hx=B.mode==='wing'&&B.ph==='walk'?B.hx:WING[B.role].side, hz=B.mode==='wing'&&B.ph==='walk'?B.hz:0;   /* walking: the camera follows just behind, looking down the walkway */
+   cx=B.x-hx*fb; cy=fh; cz=B.z-hz*fb; lx=B.x+hx*12; ly=3.4; lz=B.z+hz*12; }
+  if(B.mode==='wingin'||(B.mode==='wing'&&B.ph==='stand')){ const w=WING[B.role], tn=Math.tan(cam.fov*Math.PI/360), k=ease(Math.min(1,B.t/2.6)), dist=wingDist(w), din=w.dh*.55/tn;
    const d=B.mode==='wingin'?dist+(din-dist)*ease(Math.min(1,B.t/2.2)):dist, px=w.P.x+w.N.x*d, py=w.P.y+(B.mode==='wingin'?0:w.BH*.12), pz=w.P.z;
    if(B.mode==='wing'){ cx=cx+(px-cx)*k; cy=cy+(py-cy)*k; cz=cz+(pz-cz)*k; lx=lx+(w.P.x-lx)*k; ly=ly+(w.P.y+w.BH*(cam.aspect<1?.34:.12)-ly)*k; lz=lz+(w.P.z-lz)*k; } else { cx=px; cy=py; cz=pz; lx=w.P.x; ly=w.P.y; lz=w.P.z; } }
   camPos.set(cx,cy,cz); camLook.set(lx,ly,lz);
@@ -459,6 +484,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   { const vt=0; vo=snap?vt:vo+(vt-vo)*Math.min(1,dt*1.5); if(vo>.002){ cam.setViewOffset(lastW,lastH,0,vo*lastH,lastW,lastH); } else if(cam.view&&cam.view.enabled){ cam.clearViewOffset(); } }
   if(reduce||snap){ cam.position.copy(camPos); curLook.copy(camLook); snap=false; } else { const e=1-Math.exp(-dt*3.2); cam.position.lerp(camPos,e); curLook.lerp(camLook,1-Math.exp(-dt*4.5)); }   /* both ease by time, so a slow frame never jerks */
   cam.lookAt(curLook);
+  faces.forEach(m=>{ m.rotation.y=Math.atan2(cam.position.x-m.position.x,cam.position.z-m.position.z); }); boy.rotation.y=Math.atan2(cam.position.x-boy.position.x,cam.position.z-boy.position.z);
   /* little life */
   if(!reduce){ lamps.forEach((h,i)=>h.material.opacity=.45+Math.sin(t*2+i)*.1);
    glints.forEach(g=>{ const u=((t+g.ph)%g.per)/.7; const v=u<1?Math.sin(u*Math.PI):0; g.m.visible=v>.01; if(v>.01){ g.m.material.opacity=v; const k=g.s*(.4+v*.8); g.m.scale.set(k,k,1); g.m.material.rotation=t*.8; } });
@@ -471,7 +497,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the names on their doors */
   const r=canvas.getBoundingClientRect(), hide=B.mode==='run'||B.mode==='gone'||B.mode==='gate'||B.mode==='enter';
   { const el=hooks.label('@entry'); if(el&&el.classList.contains('sw-door')){ el.classList.remove('sw-door'); el.style.transform=''; el.style.opacity=''; el.style.visibility=''; } }
-  { const el=hooks.label('@wing'); if(el){ const w=WING[B.role]; if(w&&B.mode==='wing'&&B.t>2){ tmp.set(w.P.x,w.P.y+w.dh*.5,w.P.z).project(cam); el.style.transform=`translate(${(r.left+(tmp.x+1)/2*r.width).toFixed(1)}px,${(r.top+(1-tmp.y)/2*r.height).toFixed(1)}px) translate(-50%,-140%)`; el.style.visibility=''; el.style.opacity=String(Math.min(1,(B.t-2)/.6)); } else { el.style.visibility='hidden'; } } }
+  { const el=hooks.label('@wing'); if(el){ const w=WING[B.role]; if(w&&B.mode==='wing'&&B.ph==='stand'&&B.t>2){ el.style.visibility=''; el.style.opacity=String(Math.min(1,(B.t-2)/.6)); } else { el.style.visibility='hidden'; } } }
   Object.values(doors).forEach(o=>{ const el=hooks.label(o.id); if(!el) return; if(!o.g.visible||tall){ el.style.transform=''; el.style.visibility=tall?'':'hidden'; return; }
    tmp.set(o.x,o.id==='@today'?archTop(o.id)+1.15:o.s.lh*.8,o.id==='@today'?GZ+.3:GZ-.5); tmp.project(cam);
    const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height;
