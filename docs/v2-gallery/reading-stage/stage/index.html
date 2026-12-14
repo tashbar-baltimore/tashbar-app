@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reading sample: the new look (Grade 3, Prove It)</title>
+<title>Reading on the new stage: sample lessons</title>
 <meta name="claude:search" content="A sample Grade 3 reading lesson on a game-like stage: the boy reads a chapter book in short pieces, a boy guide talks him through, he picks an answer and then proves it with a magnifying glass, clue cards fly into his case notebook, a case board fills with pictures, and he earns books, a streak, money and stars.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -72,7 +72,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .more{align-self:flex-start;margin-top:4px}
 /* right column */
 .pic{border-radius:16px;overflow:hidden;box-shadow:0 3px 0 #0002;flex:none;background:#f3ecd9;position:relative}
-.pic img{display:block;width:100%;height:220px;object-fit:cover;transition:height .4s}
+.pic img{display:block;width:100%;height:220px;object-fit:cover;object-position:50% 22%;transition:height .4s}
 .asking .pic img{height:150px}
 .picwait{height:150px;display:flex;align-items:center;justify-content:center;gap:10px;color:#6b5b3a;font-size:18px;padding:10px;text-align:center}
 .guide{display:flex;gap:10px;align-items:flex-start;flex:none}
@@ -166,12 +166,36 @@ button{font:inherit;cursor:pointer;color:inherit}
  .bigboard,.end,.tiles{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* v3 additions */
+.pb{display:block;height:.5em}
+.face.badge{background:var(--navy);display:flex;align-items:center;justify-content:center;color:var(--gold)}.face.badge svg{width:38px;height:38px}
+.bpic .ic,.bp .ic{display:flex;width:26px;height:26px;color:#8fa6cc}.bslot.full .bpic .ic{color:var(--navy)}
+.bp .ic{width:80px;height:80px;color:var(--navy)}
+.bpic svg,.bp svg{position:static}
+.bp .clk svg{position:absolute;inset:0}
+.solo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:150px;background:#e7f0ff;color:var(--navy);font:600 22px Fredoka,sans-serif;text-align:center;padding:10px}
+.solo .ic{width:54px;height:54px;display:flex}
+.because{font-size:25px;line-height:1.8;background:#fff;border:3px dashed #efe3c4;border-radius:18px;padding:16px 20px}
+.because .gap{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-bottom:3px solid #c9bfa3;color:#a99c7c;padding:0 6px;border-radius:6px}
+.because .gap.full{background:#fff6d6;border-bottom-color:var(--gold);color:var(--ink);font-weight:700}
+.card.pic{flex-direction:column;align-items:center;text-align:center}.card.pic img{width:100%;height:120px;object-fit:cover;border-radius:10px}
+.cards.sus{grid-template-columns:repeat(3,minmax(0,1fr))}
+.picker{grid-template-columns:minmax(0,1fr);align-content:start;overflow:auto}
+.picker h1{font:700 38px Fredoka,sans-serif;margin:0;color:var(--navy)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lcard{display:flex;flex-direction:column;background:#fff;border:3px solid #efe3c4;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s}
+.lcard:hover{transform:translateY(-3px);border-color:var(--gold)}
+.lcard img{width:100%;height:150px;object-fit:cover}
+.lcard div{padding:10px 14px}.lcard b{display:block;font:600 20px Fredoka,sans-serif;color:var(--navy)}.lcard small{color:var(--soft);font-size:15px}
+.hbtn.home{background:#0b1730d9}
+@media (max-width:820px){.cards.sus{grid-template-columns:minmax(0,1fr)}.picker h1{font-size:28px}}
 </style>
 </head>
 <body>
 <div id="bg"></div>
 <div id="app">
  <div class="hud">
+  <button class="hbtn home" id="homeb" aria-label="All lessons">☰</button>
   <div class="pill shelf"><b>My reading shelf</b><div class="books" id="books"></div><span id="bookn">0</span></div>
   <div class="pill stat" id="streakP"><big id="streak">0</big><small>in a row</small></div>
   <div class="pill stat jar" id="jarP"><big id="jar">$0.00</big><small>earned</small></div>
@@ -182,6 +206,7 @@ button{font:inherit;cursor:pointer;color:inherit}
  <div class="stage" id="stage"></div>
 </div>
 <div id="fx"></div>
+<script src="art.js"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
@@ -189,171 +214,236 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const norm=s=>String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
 const toks=t=>String(t).split(/\s+/).filter(Boolean);
 const nw=w=>norm(w).replace(/^'+|'+$/g,'');
-function spans(text,answers){const W=toks(text).map(nw),hit=new Set();(Array.isArray(answers)?answers:[answers]).forEach(a=>{const A=toks(a).map(nw);for(let i=0;i+A.length<=W.length;i++)if(A.every((x,j)=>W[i+j]===x))A.forEach((_,j)=>hit.add(i+j))});return hit}
-function phraseAt(text,answers,i){return (Array.isArray(answers)?answers:[answers]).find(a=>spans(text,a).has(i))}
+function spans(text,answers){const W=toks(text).map(nw),hit=new Set();[].concat(answers).forEach(a=>{const A=toks(a).map(nw).filter(Boolean);if(!A.length)return;const Wf=W;for(let i=0;i+A.length<=Wf.length;i++)if(A.every((x,j)=>Wf[i+j]===x))A.forEach((_,j)=>hit.add(i+j))});return hit}
+const ABBR=/^["“‘']*(Mr|Mrs|Ms|Dr|St)\.$/;
+function sentIdx(text){const ids=[];let k=0;String(text).split('\n').forEach(ln=>{const T=toks(ln);T.forEach(t=>{ids.push(k);if(/[.!?;:]["”’'*)]*$/.test(t)&&!ABBR.test(t))k++});if(T.length)k++});return ids}
+function paraEnds(text){const ends=new Set();let n=0;String(text).split(/\n/).forEach(ln=>{const T=toks(ln);n+=T.length;if(T.length)ends.add(n-1)});return ends}
+const groups=a=>a.proofAll?[].concat(a.proof).map(p=>[].concat(p)):[[].concat(a.proof).flat()];
+function sentHas(text,k,list){const ids=sentIdx(text);return [...spans(text,list)].some(j=>ids[j]===k)}
 function mix(a,k){const h=t=>{let x=2166136261;for(const ch of String(k)+'|'+t){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0};return [...a].sort((p,q)=>h(p)-h(q))}
-const proofList=a=>a.choices?(Array.isArray(a.proof)?a.proof:[a.proof]):[a.answer,...(a.also||[])];
+const firstSent=t=>{const m=String(t).match(/^.*?[.!?](\s|$)/);return m?m[0].trim():String(t)};
+const restSents=t=>String(t).slice(firstSent(t).length).trim().match(/[^.!?]+[.!?]+/g)||[];
 
-/* sound */
+/* sound + voice */
 let AC=null,muted=false;
 function ac(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
 function tones(list,type='triangle',vol=.2,gap=.12){if(muted)return;const a=ac();if(!a)return;list.forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;const t=a.currentTime+.02+i*gap;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.45)})}
-const SND={ok:()=>tones([660,880,1320]),no:()=>tones([220,180],'sine',.16,.15),coin:()=>tones([988,1319],'square',.07,.08),fly:()=>tones([520,780],'sine',.1,.08),win:()=>tones([523,659,784,1047,1319],'triangle',.2,.13),tick:()=>tones([520],'sine',.12)};
-let VOICE=null;function pickVoice(){const v=speechSynthesis.getVoices();VOICE=v.find(x=>/en-US/.test(x.lang)&&/Google|Samantha|Aria|Guy/.test(x.name))||v.find(x=>/^en/.test(x.lang))||null}
+const SND={ok:()=>tones([660,880,1320]),no:()=>tones([220,180],'sine',.16,.15),coin:()=>tones([988,1319],'square',.07,.08),fly:()=>tones([520,780],'sine',.1,.08),win:()=>tones([523,659,784,1047,1319],'triangle',.2,.13),tick:()=>tones([520],'sine',.12),part:()=>tones([600,760],'sine',.14,.1)};
+let VOICE=null;function pickVoice(){try{const v=speechSynthesis.getVoices();VOICE=v.find(x=>/en-US/.test(x.lang)&&/Google|Samantha|Aria|Guy/.test(x.name))||v.find(x=>/^en/.test(x.lang))||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function say(t,onb,onend){if(muted)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.88;if(VOICE)u.voice=VOICE;if(onb)u.onboundary=onb;if(onend)u.onend=onend;speechSynthesis.speak(u)}catch(e){}}
+function say(t,onb,onend){if(muted||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[“”]/g,'"'));u.rate=.88;if(VOICE)u.voice=VOICE;if(onb)u.onboundary=onb;if(onend)u.onend=onend;speechSynthesis.speak(u)}catch(e){}}
 
 /* state */
-let L=null,S=null,G=null;const FAST=/fast/.test(location.search),T_=ms=>FAST?ms/10:ms;
-function fresh(){return {i:0,phase:'',chunk:0,ai:0,pickMiss:0,tapMiss:0,picked:'',state:'',money:0,books:0,streak:0,bestStreak:0,missed:0,asks:0,board:{},cboard:{},notes:[],check:[],demo:-1,proved:[]}}
+let LIST=[],STAGE={},L=null,S=null,G=null,CFG={};const FAST=/fast/.test(location.search),T_=ms=>FAST?ms/10:ms;
+function fresh(){return {i:0,phase:'',chunk:0,ai:0,pickMiss:0,tapMiss:0,picked:'',money:0,books:0,streak:0,bestStreak:0,missed:0,asks:0,board:{},cboard:{},notes:[],check:[],demo:-1,got:[],twins:[]}}
 const ICON={glass:'<svg viewBox="0 0 40 40"><circle cx="16" cy="16" r="10" fill="none" stroke="currentColor" stroke-width="4"/><path d="M24 24 L35 35" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>',
  book:'<svg viewBox="0 0 40 40"><path d="M6 8 h12 a4 4 0 0 1 4 4 v22 a3 3 0 0 0 -3 -3 H6Z" fill="#2f6db5"/><path d="M34 8 h-10 a3 3 0 0 0 -2 1 v25 a3 3 0 0 1 3 -3 h9Z" fill="#f5b700"/></svg>',
- star:(on)=>`<svg viewBox="0 0 50 50"><path d="M25 3 L31.5 17.5 L47 19 L35 29.5 L38.5 45 L25 37 L11.5 45 L15 29.5 L3 19 L18.5 17.5Z" fill="${on?'#f5b700':'#e3dccb'}" stroke="${on?'#b88900':'#cfc6ad'}" stroke-width="2" stroke-linejoin="round"/></svg>`};
-const hands=(h,m)=>{const ha=(h%12+m/60)*30,ma=m*6;return `<svg viewBox="0 0 100 100"><line x1="50" y1="55" x2="${50+20*Math.sin(ha*Math.PI/180)}" y2="${55-20*Math.cos(ha*Math.PI/180)}" stroke="#2a2a2a" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="55" x2="${50+29*Math.sin(ma*Math.PI/180)}" y2="${55-29*Math.cos(ma*Math.PI/180)}" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="55" r="4" fill="#2a2a2a"/></svg>`};
-function boardPic(id){const p=(L.stage.boardPics||{})[id];if(!p)return '?';return `<img src="pics/${p}.webp" alt="">${p==='clock-face'?hands(4,15):''}`}
+ star:on=>`<svg viewBox="0 0 50 50"><path d="M25 3 L31.5 17.5 L47 19 L35 29.5 L38.5 45 L25 37 L11.5 45 L15 29.5 L3 19 L18.5 17.5Z" fill="${on?'#f5b700':'#e3dccb'}" stroke="${on?'#b88900':'#cfc6ad'}" stroke-width="2" stroke-linejoin="round"/></svg>`};
+const icon=id=>{const s=window.ART&&ART.icon(id);return `<span class="ic">${s||ICON.glass}</span>`};
+const hands=(h,m)=>{const ha=(h%12+m/60)*30,ma=m*6,r=Math.PI/180;return `<svg viewBox="0 0 100 100"><line x1="50" y1="55" x2="${50+20*Math.sin(ha*r)}" y2="${55-20*Math.cos(ha*r)}" stroke="#2a2a2a" stroke-width="6" stroke-linecap="round"/><line x1="50" y1="55" x2="${50+29*Math.sin(ma*r)}" y2="${55-29*Math.cos(ma*r)}" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="55" r="4" fill="#2a2a2a"/></svg>`};
+function boardPic(sl){const p=(CFG.boardPics||{})[sl.id];if(!p)return icon(sl.icon||sl.id);return `<img src="pics/${p}.webp" alt="">${p==='clock-face'?`<span class="clk">${hands(4,15)}</span>`:''}`}
 
 /* HUD */
 function hud(){const b=$('#books');if(!b.children.length)b.innerHTML='<i></i>'.repeat(30);[...b.children].forEach((x,k)=>{x.classList.toggle('on',k<G.books);x.style.background=k<G.books?['#e0533d','#2f6db5','#2e8b57','#f5b700','#9b59b6','#e67e22'][k%6]:''});
  $('#bookn').textContent=G.books+(G.books===1?' book':' books');$('#streak').textContent=G.streak;$('#jar').textContent='$'+(G.money/100).toFixed(2)}
-function bump(el){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
+function bump(el){if(!el)return;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 
 /* board */
-function drawBoard(s){const part=(L.stage.parts||{})[s.type]||'';const col={hook:'#6941c6',tip:'#6941c6',watch:'#2f6db5',page:'#2e8b57',solved:'#f5b700',case:'#e67e22',check:'#c0392b',done:'#f5b700'}[s.type]||'#6941c6';
- document.documentElement.style.setProperty('--part',col);
+const PARTS={hook:'Warm-up',tip:'Warm-up',watch:'Watch me',page:'Your turn',suspects:'Your turn',guess:'Your turn',because:'Say it with proof',solved:'Case board',case:'New case',check:'On your own',done:'Case closed'};
+const PCOL={hook:'#6941c6',tip:'#6941c6',watch:'#2f6db5',page:'#2e8b57',suspects:'#2e8b57',guess:'#2e8b57',because:'#0f6e64',solved:'#f5b700',case:'#e67e22',check:'#c0392b',done:'#f5b700'};
+function drawBoard(s){const solo=s.ask&&s.ask.solo;document.documentElement.style.setProperty('--part',solo?'#0f6e64':PCOL[s.type]||'#6941c6');
  let title,slots;
- if(s.type==='case'||s.type==='check'){title=s.title;slots=s.asks.map(a=>({id:a.slot,label:a.label,val:G.cboard[a.slot],pic:null}))}
- else{title=L.caseCard.title;slots=L.caseCard.slots.map(sl=>({id:sl.id,label:sl.label,val:G.board[sl.id],pic:true}))}
- $('#board').innerHTML=`<span class="part">${esc(part)}</span><span class="ctitle">${esc(title)}</span>
- <div class="slots">${slots.map(sl=>`<div class="bslot ${sl.val?'full':''}" data-slot="${esc(sl.id)}"><span class="bpic">${sl.val&&sl.pic?boardPic(sl.id):'?'}</span><span class="btx"><b>${esc(sl.label)}</b><span>${esc(sl.val||'not found yet')}</span></span></div>`).join('')}</div>
+ if(s.type==='case'||s.type==='check'){title=s.title;slots=s.asks.map(a=>({id:a.slot,icon:a.icon,label:a.label||'Clue:',val:G.cboard[a.slot],pic:false}))}
+ else{title=L.caseCard.title;slots=L.caseCard.slots.map(sl=>({id:sl.id,icon:sl.icon,label:sl.label,val:G.board[sl.id],pic:true}))}
+ $('#board').innerHTML=`<span class="part">${esc(solo?'One more, on your own':PARTS[s.type]||'')}</span><span class="ctitle">${esc(title)}</span>
+ <div class="slots">${slots.map(sl=>`<div class="bslot ${sl.val?'full':''}" data-slot="${esc(sl.id)}"><span class="bpic">${sl.val?(sl.pic?boardPic(sl):icon(sl.icon||sl.id)):'?'}</span><span class="btx"><b>${esc(sl.label)}</b><span>${esc(sl.val||'not found yet')}</span></span></div>`).join('')}</div>
  <button class="nb" id="nb" aria-label="Open my case notebook">${ICON.book}<span>Notebook</span><span class="n" id="nbn">${G.notes.length}</span></button>`;
  $('#nb').onclick=notebook}
+function popSlot(id){const sl=document.querySelector(`[data-slot="${CSS.escape(String(id))}"]`);if(sl){sl.classList.add('pop');const r=rectOf(sl);sparks(r.left+30,r.top+25)}}
 function notebook(){const d=document.querySelector('.drawer');if(d){d.remove();return}
  const el=document.createElement('div');el.className='drawer';el.innerHTML=`<h2>My case notebook</h2>${G.notes.length?G.notes.map(n=>`<div class="clue">“${esc(n.q)}”<small>${esc(n.why)}</small></div>`).join(''):'<p>No clues yet. Prove an answer to add one!</p>'}<button class="ghost" style="margin-top:8px">Close</button>`;
  document.body.append(el);el.querySelector('button').onclick=()=>el.remove()}
 
 /* fx */
-function rectOf(el){return el.getBoundingClientRect()}
+const rectOf=el=>el.getBoundingClientRect();
 function sparks(x,y,n=14){const fx=$('#fx');for(let k=0;k<n;k++){const s=document.createElement('i');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';s.style.background=['#f5b700','#2e8b57','#2f6db5','#e0533d'][k%4];fx.append(s);const a=k/n*Math.PI*2,d=50+Math.random()*50;s.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`,opacity:0}],{duration:700,easing:'ease-out'}).onfinish=()=>s.remove()}}
-function zoomAt(el){const r=rectOf(el),z=document.createElement('div');z.className='zoom';z.style.left=(r.left+r.width/2)+'px';z.style.top=(r.top+r.height/2)+'px';$('#fx').append(z);setTimeout(()=>z.remove(),800)}
-function fly(fromEl,text,toEl,done){const r=rectOf(fromEl),t=rectOf(toEl),c=document.createElement('div');c.className='fly';c.textContent='“'+text+'”';c.style.left=r.left+'px';c.style.top=(r.top-8)+'px';document.body.append(c);
+function zoomAt(el){if(!el)return;const r=rectOf(el),z=document.createElement('div');z.className='zoom';z.style.left=(r.left+r.width/2)+'px';z.style.top=(r.top+r.height/2)+'px';$('#fx').append(z);setTimeout(()=>z.remove(),800)}
+function fly(fromEl,text,toEl,done){if(!fromEl||!toEl){done&&done();return}const r=rectOf(fromEl),t=rectOf(toEl),c=document.createElement('div');c.className='fly';c.textContent='“'+text+'”';c.style.left=Math.max(8,r.left)+'px';c.style.top=(r.top-8)+'px';document.body.append(c);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{const cr=rectOf(c);c.style.transform=`translate(${t.left+t.width/2-cr.left-cr.width/2}px,${t.top+t.height/2-cr.top-cr.height/2}px) scale(.15)`;c.style.opacity='.3'}));
  SND.fly();setTimeout(()=>{c.remove();bump(toEl);done&&done()},950)}
-function coinTo(fromEl,txt){const r=rectOf(fromEl),j=rectOf($('#jarP')),c=document.createElement('div');c.className='coin';c.textContent=txt;c.style.left=(r.left+r.width/2)+'px';c.style.top=r.top+'px';document.body.append(c);
+function coinTo(fromEl,txt){if(!fromEl)return;const r=rectOf(fromEl),j=rectOf($('#jarP')),c=document.createElement('div');c.className='coin';c.textContent=txt;c.style.left=(r.left+r.width/2)+'px';c.style.top=r.top+'px';document.body.append(c);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${j.left-r.left-r.width/2+10}px,${j.top-r.top}px) scale(.6)`;c.style.opacity='.2'}));setTimeout(()=>{c.remove();bump($('#jarP'));SND.coin()},950)}
 function banner(t){const b=document.createElement('div');b.className='banner';b.textContent=t;document.body.append(b);setTimeout(()=>b.remove(),1900)}
 function confetti(){const f=document.createElement('div');f.className='confetti';f.innerHTML=[...Array(40)].map((_,i)=>`<i style="left:${(i*37)%100}%;background:${['#f5b700','#e0533d','#2f6db5','#2e8b57','#9b59b6'][i%5]};animation-delay:${(i%10)*.08}s"></i>`).join('');document.body.append(f);setTimeout(()=>f.remove(),3200)}
 
+/* scoring */
+function score(first,el){G.asks++;if(first){G.money+=10;G.books=Math.min(30,G.books+1);G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);coinTo(el,'+10¢');if(G.streak%10===0){G.money+=100;setTimeout(()=>banner('10 in a row! +$1'),500)}}else{G.streak=0;G.missed++}hud()}
+
 /* guide */
-function guideHTML(t,mood){return `<div class="guide"><div class="face talk" style="background-image:url('pics/${L.stage.guide.pic}.webp')" role="img" aria-label="${esc(L.stage.guide.name)}"></div><div class="bubble ${mood||''}" id="bub">${esc(t)}</div></div>`}
+function guideHTML(t,mood){const gd=CFG.guide;const face=gd?`<div class="face talk" style="background-image:url('pics/${gd.pic}.webp')" role="img" aria-label="${esc(gd.name)}"></div>`:`<div class="face badge talk" role="img" aria-label="Your detective guide">${ICON.glass}</div>`;
+ return `<div class="guide">${face}<div class="bubble ${mood||''}" id="bub">${esc(t)}</div></div>`}
 function setGuide(t,mood,speak=true){const b=$('#bub');if(b){b.textContent=t;b.className='bubble '+(mood||'');const f=document.querySelector('.face');if(f){f.classList.remove('talk');void f.offsetWidth;f.classList.add('talk')}}if(speak)say(t)}
+const line=(k,def)=>((CFG.lines||{})[(S[G.i]||{}).type]||{})[k]||def;
 
-/* chunks */
-function chunksOf(text){const T=toks(text),out=[];let st=0,n=0;T.forEach((w,i)=>{n++;const end=/[.!?]["”’)]*$/.test(w)&&!(T[i+1]&&/^[a-z]/.test(T[i+1]));if((end&&n>=11)||n>=26||i===T.length-1){out.push([st,i]);st=i+1;n=0}});return out}
+/* text parts */
+function chunksOf(text){const T=toks(text),P=paraEnds(text),out=[];let st=0,n=0;T.forEach((w,i)=>{n++;const end=(/[.!?]["”’)]*$/.test(w)&&!ABBR.test(w)&&!(T[i+1]&&/^[a-z]/.test(T[i+1])))||P.has(i);if((end&&n>=11)||n>=28||i===T.length-1){out.push([st,i]);st=i+1;n=0}});return out}
+function bookHTML(s,tag,all){const T=toks(s.text),C=chunksOf(s.text),P=paraEnds(s.text);
+ return `<div class="book" id="book"><p class="tag"><span>${esc(tag)}</span><span>${all||C.length<2?'':`Part ${Math.min(G.chunk+1,C.length)} of ${C.length}`}</span></p>${C.map(([a,b],c)=>`<span class="chunk ${!all&&c>G.chunk?'hide':''} ${!all&&c<G.chunk?'past':''}" data-c="${c}">${T.slice(a,b+1).map((w,k)=>`<span class="w" data-w="${a+k}">${esc(w)}</span>${P.has(a+k)&&a+k<b?'<span class="pb"></span>':' '}`).join('')}</span>`).join('')}</div>`}
+function karaoke(s,from,to){const words=toks(s.text).slice(from,to+1),starts=[];let p=0;words.forEach(w=>{starts.push(p);p+=w.length+1});
+ let got=false,timer=null;const clear=()=>document.querySelectorAll('.w.say').forEach(x=>x.classList.remove('say'));const mark=k=>{clear();const el=document.querySelector(`.w[data-w="${from+k}"]`);if(el)el.classList.add('say')};
+ say(words.join(' '),e=>{if(e.name&&e.name!=='word')return;got=true;clearInterval(timer);const k=starts.findIndex((v,j)=>e.charIndex>=v&&(j===starts.length-1||e.charIndex<starts[j+1]));if(k>=0)mark(k)},()=>{clearInterval(timer);clear()});
+ let k=0;setTimeout(()=>{if(!got&&!muted)timer=setInterval(()=>{if(got||k>=words.length){clearInterval(timer);if(!got)clear();return}mark(k++)},380)},700)}
+const W=i=>document.querySelector(`#book .w[data-w="${i}"]`);
+function lightSent(s,k,cls){const ids=sentIdx(s.text);ids.forEach((v,j)=>{if(v===k){const e=W(j);e&&e.classList.add(cls)}})}
+function sentText(s,k){const ids=sentIdx(s.text),T=toks(s.text);return T.filter((_,j)=>ids[j]===k).join(' ')}
 
-/* scenes */
-function go(i){G.i=i;G.phase='';G.chunk=0;G.ai=0;G.demo=-1;resetAsk();if(['case','check'].includes((S[i]||{}).type))G.cboard={};const d=document.querySelector('.drawer');if(d)d.remove();render()}
-function resetAsk(){G.pickMiss=0;G.tapMiss=0;G.picked='';G.state='';G.proved=[]}
+/* navigation */
+function expandTwins(){while(S[G.i]&&S[G.i].type==='twins'){const tw=G.twins.splice(0);S.splice(G.i,1,...tw.map(t=>({type:'page',title:'One more like that, on your own',text:t.text,pic:t.pic,alt:t.alt,picAfter:true,ask:Object.assign({},t,{solo:true,twin:null})})))}}
+function go(i){G.i=i;expandTwins();G.phase='';G.chunk=0;G.ai=0;G.demo=-1;resetAsk();G.bA='';G.bP='';G.bMiss=0;G.guess='';if(['case','check'].includes((S[G.i]||{}).type))G.cboard={};const d=document.querySelector('.drawer');if(d)d.remove();render()}
+function resetAsk(){G.pickMiss=0;G.tapMiss=0;G.picked='';G.got=[];G.pickOk=false}
 function render(){const s=S[G.i];drawBoard(s);hud();
- const bgp=s.pic||'g3-clock-cover';$('#bg').style.backgroundImage=`url('pics/${bgp}.webp')`;
- const st=$('#stage');try{speechSynthesis.cancel()}catch(e){}
- $('#read').onclick=()=>say(s.guide||s.say||'');
- ({hook,tip,watch,page,case:page,check:page,solved,done})[s.type](s,st)}
+ $('#bg').style.backgroundImage=`url('pics/${s.pic||L.scenes[0].pic}.webp')`;
+ try{speechSynthesis.cancel()}catch(e){}
+ $('#read').onclick=()=>say(s.say||s.q||s.title||'');
+ const st=$('#stage');const f={hook,tip,watch,page,case:page,check:page,because,suspects,guess,solved,done}[s.type];if(f)f(s,st);else go(G.i+1)}
 
-function hook(s,st){st.innerHTML=`<div class="scene hook"><div class="full" style="background-image:url('pics/${s.pic}.webp')"></div><div class="shade"></div>
- <div class="over"><p class="kick">A new case</p><h1>${esc(s.title)}</h1><ul>${(s.short||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${guideHTML(s.guide)}<button class="go gold" id="next">${esc(s.button)} ▶</button></div></div>`;
- $('#next').onclick=()=>{ac();go(G.i+1)};setTimeout(()=>say(s.guide),400)}
-function tip(s,st){st.innerHTML=`<div class="scene"><div class="col colL"><h2 class="ttl">${esc(s.say)}</h2><div class="steps">${s.rows.map((r,k)=>`<div class="step"><span class="num">${k+1}</span><span>${esc(r.say)}</span></div>`).join('')}</div></div>
- <div class="col colR"><div class="pic"><img src="pics/${s.pic}.webp" alt="${esc(s.alt)}"></div>${guideHTML(s.guide)}<button class="go" id="next">${esc(s.button)} ▶</button></div></div>`;
- $('#next').onclick=()=>go(G.i+1);setTimeout(()=>say(s.guide),300)}
-
-function bookHTML(s,tag,all){const T=toks(s.text),C=chunksOf(s.text);
- return `<div class="book" id="book"><p class="tag"><span>${esc(tag)}</span><span>${all?'':`Part ${Math.min(G.chunk+1,C.length)} of ${C.length}`}</span></p>${C.map(([a,b],c)=>`<span class="chunk ${!all&&c>G.chunk?'hide':''} ${!all&&c<G.chunk?'past':''}" data-c="${c}">${T.slice(a,b+1).map((w,k)=>`<span class="w" data-w="${a+k}">${esc(w)}</span>`).join(' ')}</span>`).join('')}</div>`}
-function karaoke(s,from,to){const T=toks(s.text),words=T.slice(from,to+1),txt=words.join(' ');const starts=[];let p=0;words.forEach(w=>{starts.push(p);p+=w.length+1});
- let got=false,timer=null;const mark=k=>{document.querySelectorAll('.w.say').forEach(x=>x.classList.remove('say'));const el=document.querySelector(`.w[data-w="${from+k}"]`);if(el)el.classList.add('say')};
- say(txt,e=>{if(e.name&&e.name!=='word')return;got=true;clearInterval(timer);let k=starts.findIndex((v,j)=>e.charIndex>=v&&(j===starts.length-1||e.charIndex<starts[j+1]));if(k>=0)mark(k)},()=>{clearInterval(timer);document.querySelectorAll('.w.say').forEach(x=>x.classList.remove('say'))});
- let k=0;setTimeout(()=>{if(!got&&!muted){timer=setInterval(()=>{if(got||k>=words.length){clearInterval(timer);if(!got)document.querySelectorAll('.w.say').forEach(x=>x.classList.remove('say'));return}mark(k++)},380)}},700)}
-
-function watch(s,st){const T=toks(s.text);
+/* scene: hook */
+function hook(s,st){const g=line('guide',firstSent(s.say)),sh=line('short',restSents(s.say).slice(0,3));
+ st.innerHTML=`<div class="scene hook"><div class="full" style="background-image:url('pics/${s.pic}.webp')"></div><div class="shade"></div>
+ <div class="over"><p class="kick">Grade ${esc(L.meta.grade)} · A new case</p><h1>${esc(s.title)}</h1><ul>${sh.map(x=>`<li>${esc(x.trim())}</li>`).join('')}</ul>${guideHTML(g)}<button class="go gold" id="next">${esc(s.button||'Start')} ▶</button></div></div>`;
+ $('#next').onclick=()=>{ac();go(G.i+1)};setTimeout(()=>say(g),400)}
+/* scene: tip */
+function tip(s,st){const g=line('guide','Detectives don\'t guess. They prove it.');
+ st.innerHTML=`<div class="scene"><div class="col colL"><h2 class="ttl">${esc(s.say)}</h2><div class="steps">${s.rows.map((r,k)=>`<div class="step"><span class="num">${k+1}</span><span>${esc(r.say)}</span></div>`).join('')}</div></div>
+ <div class="col colR">${s.pic?`<div class="pic"><img src="pics/${s.pic}.webp" alt="${esc(s.alt)}"></div>`:''}${guideHTML(g)}<button class="go" id="next">${esc(s.button||'Next')} ▶</button></div></div>`;
+ $('#next').onclick=()=>go(G.i+1);setTimeout(()=>say(g),300)}
+/* scene: watch */
+function watch(s,st){
  st.innerHTML=`<div class="scene"><div class="col colL">${bookHTML(s,'Watch me prove it',true)}</div>
  <div class="col colR"><div class="pic"><img src="pics/${s.pic}.webp" alt="${esc(s.alt)}"></div>${guideHTML(s.say)}<span class="lens">${ICON.glass}Watch my magnifying glass</span><div id="act"><button class="go" disabled>Watch…</button></div></div></div>`;
  say(s.say);
- const step=()=>{G.demo++;const d=s.demo[G.demo];if(!d){if(s.fill){G.board[s.fill.slot]=s.fill.with;drawBoard(s);const sl=document.querySelector(`[data-slot="${s.fill.slot}"]`);sl&&sl.classList.add('pop');SND.ok()}
+ const step=()=>{if(S[G.i]!==s)return;G.demo++;const d=s.demo[G.demo];
+  if(!d){if(s.fill){G.board[s.fill.slot]=s.fill.with;drawBoard(s);popSlot(s.fill.slot);SND.ok()}
    $('#act').innerHTML=`<button class="ghost" id="again">Show me again</button> <button class="go" id="next">My turn! ▶</button>`;$('#next').onclick=()=>go(G.i+1);$('#again').onclick=()=>{if(s.fill)delete G.board[s.fill.slot];G.demo=-1;watch(s,st)};return}
-  document.querySelectorAll('.w.show').forEach(x=>x.classList.remove('show'));const hit=spans(s.text,d.mark.split('|'));hit.forEach(i=>{const el=document.querySelector(`.w[data-w="${i}"]`);el&&el.classList.add('show')});
-  const first=document.querySelector(`.w[data-w="${Math.min(...hit)}"]`);if(first)zoomAt(first);setGuide(d.say,'',true);setTimeout(step,T_(3400))};
+  document.querySelectorAll('.w.show').forEach(x=>x.classList.remove('show'));
+  if(d.mark){const hit=spans(s.text,d.mark.split('|'));hit.forEach(i=>{const e=W(i);e&&e.classList.add('show')});if(hit.size)zoomAt(W(Math.min(...hit)))}
+  setGuide(d.say,'',true);setTimeout(step,T_(3600))};
  setTimeout(step,T_(2600))}
 
-function page(s,st){const ask=s.ask||(s.asks&&s.asks[G.ai]);const C=chunksOf(s.text);const isCheck=s.type==='check';
- if(!G.phase)G.phase=C.length>1&&G.ai===0?'read':'ask';
- const reading=G.phase==='read';const picShown=!s.picAfter||G.phase==='done'&&G.ai>=s.asks.length-1;
- const tag=s.type==='page'?'The book':s.type==='case'?s.title:'Read it alone';
- let gl=reading?(G.chunk===0?(s.guide||'Read this part. Tap a word to hear it.'):'Keep going!'):'';
- st.innerHTML=`<div class="scene ${reading?'':'asking'}"><div class="col colL">${bookHTML(s,tag,!reading)}${reading?`<button class="go more" id="more">${G.chunk<C.length-1?'Keep reading ▶':'I read it! ▶'}</button>`:''}</div>
- <div class="col colR"><div class="pic">${picShown?`<img src="pics/${s.pic}.webp" alt="${esc(s.alt)}">`:`<div class="picwait">${ICON.glass} The picture shows after you answer.</div>`}</div>
- ${reading?guideHTML(gl):`${guideHTML('')}<p class="q">${esc(ask.q)}</p><div class="cards" id="cards"></div><div id="act"></div>`}</div></div>`;
+/* scene: page / case / check */
+function page(s,st){const ask=s.ask||(s.asks&&s.asks[G.ai]);const C=chunksOf(s.text);const isCheck=s.type==='check',solo=ask&&ask.solo;
+ if(!G.phase)G.phase=C.length>1&&G.ai===0?'read':(ask?'ask':'end');
+ const reading=G.phase==='read';const last=!s.asks||G.ai>=s.asks.length-1;const picShown=!s.picAfter||(G.phase==='done'&&last);
+ const tag=s.type==='page'?(s.title||'The book'):s.type==='case'?'New case':'Read it alone';
+ const gl=reading?(G.chunk===0?line('guide',solo?'One more like that. You can do it!':s.type==='case'?'A new case! Read it, then prove it.':isCheck?'Last case. You do it alone. No hints!':'Read this part. Tap a word to hear it.'):'Keep going!'):'';
+ const picBox=s.pic?(picShown?`<img src="pics/${s.pic}.webp" alt="${esc(s.alt||'')}">`:`<div class="picwait">${ICON.glass} The picture shows after you answer.</div>`):`<div class="solo">${icon('glass')}${solo?'One more, on your own':'Read closely'}</div>`;
+ st.innerHTML=`<div class="scene ${reading?'':'asking'}"><div class="col colL">${bookHTML(s,tag,!reading)}${reading?`<button class="go more" id="more">${G.chunk<C.length-1?'Keep reading ▶':(ask?'I read it! ▶':'Next ▶')}</button>`:''}</div>
+ <div class="col colR"><div class="pic">${picBox}</div>
+ ${reading||!ask?guideHTML(gl||line('guide','Good reading!')):`${guideHTML('')}<p class="q">${esc(ask.q)}</p><div class="cards" id="cards"></div>`}<div id="act"></div></div></div>`;
  const book=$('#book');
- book.querySelectorAll('.w').forEach(el=>el.onclick=()=>{if(book.classList.contains('proving'))tap(s,ask,+el.dataset.w,el);else{say(el.textContent.replace(/[^\w'’-]/g,''))}});
+ book.querySelectorAll('.w').forEach(el=>el.onclick=()=>{if(book.classList.contains('proving'))tap(s,ask,+el.dataset.w,el);else say(el.textContent.replace(/[^\w'’-]/g,''))});
  if(reading){if(G.chunk===0)setTimeout(()=>say(gl),300);
-  $('#more').onclick=()=>{if(G.chunk<C.length-1){G.chunk++;page(s,st);const c=document.querySelector(`.chunk[data-c="${G.chunk}"]`);c&&c.scrollIntoView({block:'nearest',behavior:'smooth'})}else{G.phase='ask';page(s,st)}};
+  $('#more').onclick=()=>{if(G.chunk<C.length-1){G.chunk++;page(s,st);const c=document.querySelector(`.chunk[data-c="${G.chunk}"]`);c&&c.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(ask){G.phase='ask';page(s,st)}else go(G.i+1)};
   $('#read').onclick=()=>{const [a,b]=C[G.chunk];karaoke(s,a,b)};return}
- $('#read').onclick=()=>{karaoke(s,0,toks(s.text).length-1)};
+ $('#read').onclick=()=>karaoke(s,0,toks(s.text).length-1);
+ if(!ask){$('#act').innerHTML=`<button class="go" id="next">Next ▶</button>`;$('#next').onclick=()=>go(G.i+1);return}
  if(G.phase==='ask'&&!ask.choices)G.phase='prove';
  drawAsk(s,ask)}
 
 function drawAsk(s,ask){const isCheck=s.type==='check';const cards=$('#cards'),book=$('#book');
- if(ask.choices){cards.innerHTML=mix(ask.choices,ask.q).map((c,k)=>{let cl='';if(G.picked){if(isCheck)cl=c===G.picked?'picked':'dim';else if(c===ask.answer)cl='right';else cl='dim'}return `<button class="card ${cl}" data-c="${esc(c)}" ${G.picked?'disabled':''}><span class="L">${'ABC'[k]}</span><span>${esc(c)}</span></button>`}).join('');
+ if(ask.choices){cards.innerHTML=mix(ask.choices,ask.q).map((c,k)=>{let cl='';if(G.picked){if(isCheck)cl=c===G.picked?'picked':'dim';else cl=c===ask.answer?'right':'dim'}return `<button class="card ${cl}" data-c="${esc(c)}" ${G.picked?'disabled':''}><span class="L">${'ABCD'[k]}</span><span>${esc(c)}</span></button>`}).join('');
   cards.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>pick(s,ask,b.dataset.c,b))}
  if(G.phase==='ask'){setGuide(isCheck?'Pick one. Then prove it.':'Pick the best answer.','',false);say(ask.q)}
- if(G.phase==='prove'){book.classList.add('proving');$('#act').innerHTML=`<span class="lens">${ICON.glass}Tap the proof in the book</span>`;
-  setGuide(ask.choices?(isCheck?'Now tap the words that prove it.':'Yes! Now use your magnifying glass. Tap the words that prove it.'):(isCheck?'Tap the answer in the story.':'Use your magnifying glass. Tap the answer in the book.'),ask.choices&&!isCheck?'ok':'',true)}
- if(G.phase==='done')afterAsk(s,ask,true)}
+ if(G.phase==='prove'){book.classList.add('proving');const two=ask.proofAll&&groups(ask).length>1;
+  $('#act').innerHTML=`<span class="lens">${ICON.glass}${ask.choices?(two?'Tap the two sentences that prove it':'Tap the sentence that proves it'):'Tap the answer in the story'}</span>`;
+  setGuide(ask.choices?(isCheck?'Now tap the proof.':`Yes! Now use your magnifying glass. ${two?'Find two pieces of proof.':'Tap the sentence that proves it.'}`):(isCheck?'Tap the answer in the story.':'Use your magnifying glass. Tap the answer in the story.'),ask.choices&&!isCheck?'ok':'',true)}}
 
 function pick(s,ask,c,btn){if(G.picked)return;const isCheck=s.type==='check';
  if(isCheck){G.picked=c;G.pickOk=c===ask.answer;SND.tick();G.phase='prove';drawAsk(s,ask);return}
  if(c===ask.answer){G.picked=c;SND.ok();const r=rectOf(btn);sparks(r.left+30,r.top+r.height/2);G.phase='prove';drawAsk(s,ask)}
  else{G.pickMiss++;SND.no();btn.classList.remove('wrong');void btn.offsetWidth;btn.classList.add('wrong');btn.disabled=true;
-  if(G.pickMiss>=2){G.picked=ask.answer;setGuide('It is this one. Now let\'s find the proof.','no');setTimeout(()=>{G.phase='prove';drawAsk(s,ask)},1500)}
-  else setGuide(ask.pickHint||'Read it again. What does the book show?','no')}}
+  if(G.pickMiss>=2){G.picked=ask.answer;setGuide('It is this one. Now find the proof.','no');setTimeout(()=>{G.phase='prove';drawAsk(s,ask)},T_(1500))}
+  else setGuide(ask.pickHint||'Read it again. What does the story show?','no')}}
 
-function tap(s,ask,i,el){if(G.phase!=='prove')return;const isCheck=s.type==='check';const P=proofList(ask);const ok=spans(s.text,P).has(i);const book=$('#book');
- if(isCheck){const good=ok&&(!ask.choices||G.pickOk);G.check.push(good);G.cboard[ask.slot]=ask.choices?G.picked:el.textContent.replace(/[.,!?“”"]/g,'');SND.tick();el.classList.add('show');finish(s,ask,el,null,false);return}
- if(ok){const ph=phraseAt(s.text,P,i);spans(s.text,ph).forEach(j=>{const e=book.querySelector(`.w[data-w="${j}"]`);e&&e.classList.add('right')});zoomAt(el);SND.ok();const r=rectOf(el);sparks(r.left+r.width/2,r.top+r.height/2);finish(s,ask,el,ph,G.pickMiss===0&&G.tapMiss===0)}
+function tap(s,ask,i,el){if(G.phase!=='prove')return;const isCheck=s.type==='check';const ids=sentIdx(s.text),k=ids[i];let ok,phrase;
+ if(ask.choices){const Gs=groups(ask);
+  if(G.got.some(g=>sentHas(s.text,k,Gs[g]))){setGuide('You have that one. '+(ask.partNote||'Find the other piece.'),'ok');return}
+  const gi=Gs.findIndex((g,gx)=>!G.got.includes(gx)&&sentHas(s.text,k,g));ok=gi>=0;phrase=sentText(s,k);
+  if(ok&&!isCheck){G.got.push(gi);lightSent(s,k,'right');zoomAt(el);SND.part();
+   if(G.got.length<Gs.length){G.notes.push({q:phrase,why:ask.q});fly(el,phrase,$('#nbn'),()=>{$('#nbn').textContent=G.notes.length});setGuide(ask.partNote||'Good, that is one piece. Find the other one.','ok');return}}}
+ else{const A=[ask.answer,...(ask.also||[])];ok=spans(s.text,A).has(i);phrase=ok?(A.find(a=>spans(s.text,a).has(i))):ask.answer}
+ if(isCheck){const good=ok&&(!ask.choices||G.pickOk);G.check.push(good);G.cboard[ask.slot]=ask.choices?G.picked:el.textContent.replace(/[.,!?“”"]/g,'');SND.tick();if(ask.choices)lightSent(s,k,'show');else el.classList.add('show');finish(s,ask,el,null,false);return}
+ if(ok){if(!ask.choices)spans(s.text,phrase).forEach(j=>{const e=W(j);e&&e.classList.add('right')});zoomAt(el);SND.ok();const r=rectOf(el);sparks(r.left+r.width/2,r.top+r.height/2);finish(s,ask,el,phrase,G.pickMiss===0&&G.tapMiss===0)}
  else{G.tapMiss++;SND.no();el.classList.remove('miss');void el.offsetWidth;el.classList.add('miss');
-  if(G.tapMiss>=2){const ph=P.find(p=>spans(s.text,p).size);spans(s.text,ph).forEach(j=>{const e=book.querySelector(`.w[data-w="${j}"]`);e&&e.classList.add('show')});setGuide('Here is the proof, lit up. Read it.','no');const first=book.querySelector('.w.show');finish(s,ask,first||el,ph,false)}
+  if(G.tapMiss>=(ask.solo?3:2)){let first=null;if(ask.choices){groups(ask).forEach((g,gx)=>{if(G.got.includes(gx))return;const hit=[...spans(s.text,g)];if(hit.length){lightSent(s,ids[hit[0]],'show');first=first||W(hit[0])}})}else spans(s.text,[ask.answer,...(ask.also||[])]).forEach(j=>{const e=W(j);e&&e.classList.add('show');first=first||e});
+   setGuide((ask.showWhy||'Here is the proof, lit up.')+(ask.twin&&!ask.solo?' You will get one more like this.':''),'no');if(ask.twin&&!ask.solo)G.twins.push(ask.twin);finish(s,ask,first||el,ask.choices?null:ask.answer,false,true)}
   else setGuide(ask.hint||'Look again.','no')}}
 
-function finish(s,ask,el,phrase,first){G.phase='done';$('#book').classList.remove('proving');const isCheck=s.type==='check';
- if(!isCheck){G.asks++;if(first){G.money+=10;G.books=Math.min(30,G.books+1);G.streak++;G.bestStreak=Math.max(G.bestStreak,G.streak);coinTo(el,'+10¢');if(G.streak%10===0){G.money+=100;banner('10 in a row! +$1')}}else{G.streak=0;G.missed++}
+function finish(s,ask,el,phrase,first,shown){G.phase='done';$('#book').classList.remove('proving');const isCheck=s.type==='check';
+ if(!isCheck){score(first,el);
   if(phrase)G.notes.push({q:phrase,why:ask.q});
   if(s.type==='case')G.cboard[ask.slot]=ask.answer;else if(ask.slot)G.board[ask.slot]=ask.fill||ask.answer;
-  if(phrase)fly(el,phrase,$('#nbn')||$('#nb'),()=>{$('#nbn').textContent=G.notes.length;if(ask.slot||s.type==='case'){drawBoard(s);const sl=document.querySelector(`[data-slot="${ask.slot}"]`);if(sl){sl.classList.add('pop');const r=rectOf(sl);sparks(r.left+30,r.top+25)}}$('#nbn').textContent=G.notes.length;hud()});else hud();
-  if(first)setGuide(['Proved! Into the notebook it goes.','Great detective work!','Yes! That is real proof.','You found it!'][G.asks%4],'ok')}
+  const after=()=>{$('#nbn')&&($('#nbn').textContent=G.notes.length);if(ask.slot){drawBoard(s);popSlot(ask.slot)}};
+  if(phrase)fly(el,phrase,$('#nbn'),after);else after();
+  if(first)setGuide(['Proved! Into the notebook it goes.','Great detective work!','Yes! That is real proof.','You found it!'][G.asks%4]+(ask.showWhy&&!ask.solo?' '+ask.showWhy:''),'ok')}
  else{drawBoard(s);setGuide('Got it.','',false)}
- afterAsk(s,ask,false)}
-
-function afterAsk(s,ask,redraw){const last=!s.asks||G.ai>=s.asks.length-1;
- if(s.picAfter&&last&&!redraw){const p=document.querySelector('.pic');if(p)p.innerHTML=`<img src="pics/${s.pic}.webp" alt="${esc(s.alt)}">`}
+ const last=!s.asks||G.ai>=s.asks.length-1;
+ if(s.picAfter&&last){const p=document.querySelector('.pic');if(p&&s.pic)p.innerHTML=`<img src="pics/${s.pic}.webp" alt="${esc(s.alt||'')}">`}
  $('#act').innerHTML=`<button class="go" id="next">${last?'Next ▶':'Next question ▶'}</button>`;
  $('#next').onclick=()=>{if(last)go(G.i+1);else{G.ai++;resetAsk();G.phase='ask';page(s,$('#stage'))}};setTimeout(()=>{const n=$('#next');n&&n.focus({preventScroll:true})},50)}
 
-function solved(s,st){const sl=L.caseCard.slots;
- st.innerHTML=`<div class="scene center"><div style="display:grid;gap:16px;justify-items:center;width:100%"><h2 class="ttl">${esc(s.say)}</h2>
- <div class="bigboard">${sl.map(x=>`<div class="bcard"><div class="bp">${boardPic(x.id)}</div><b>${esc(x.label)}</b><span>${esc(G.board[x.id]||'')}</span></div>`).join('')}</div>
- <div class="stamp">${esc(s.stamp||'Proved!')}</div><div style="width:min(620px,100%);text-align:left">${guideHTML(s.guide)}</div><button class="go gold" id="next">A new case ▶</button></div></div>`;
- SND.win();confetti();setTimeout(()=>say(s.guide),900);$('#next').onclick=()=>go(G.i+1)}
-
+/* scene: because */
+function because(s,st){const stage=G.bA?(G.bP?2:1):0;const list=stage===0?s.answers:s.proofs;
+ st.innerHTML=`<div class="scene"><div class="col colL"><h2 class="ttl">${esc(s.q)}</h2>
+ <div class="because"><span class="gap ${G.bA?'full':''}">${esc(G.bA||'the answer')}</span> because the text says <span class="gap ${G.bP?'full':''}">${esc(G.bP?'“'+G.bP+'”':'the proof')}</span></div>
+ ${stage<2?`<div class="cards" id="cards">${mix(list.map(x=>x.t),s.q+stage).map((t,k)=>`<button class="card" data-t="${esc(t)}"><span class="L">${'ABCD'[k]}</span><span>${esc(t)}</span></button>`).join('')}</div>`:''}</div>
+ <div class="col colR">${s.pic?`<div class="pic"><img src="pics/${s.pic}.webp" alt="${esc(s.alt||'')}"></div>`:''}${guideHTML(stage===0?'Build it like a detective. First, pick your answer.':stage===1?'Now pick the proof from the story.':'Now you can say it with proof!','',)}<div id="act">${stage===2?'<button class="go" id="next">Next ▶</button>':''}</div></div></div>`;
+ if(stage===0&&!G.bMiss)setTimeout(()=>say(s.q),300);
+ if(stage===2){$('#next').onclick=()=>go(G.i+1);say(G.bA+', because the text says, '+G.bP);return}
+ st.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const it=list.find(x=>x.t===b.dataset.t);
+  if(it.ok){SND.ok();const r=rectOf(b);sparks(r.left+30,r.top+20);if(stage===0)G.bA=it.t;else{G.bP=it.t;score(!G.bMiss,b);G.notes.push({q:it.t,why:s.q});$('#nbn').textContent=G.notes.length}because(s,st);setTimeout(()=>it.why&&setGuide(it.why,'ok',false),50)}
+  else{G.bMiss++;SND.no();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');b.disabled=true;setGuide(it.why||'Not that one. Look again.','no')}})}
+/* scene: suspects (picture choices) and guess (word choices) */
+function suspects(s,st){
+ st.innerHTML=`<div class="scene center"><div style="display:grid;gap:14px;width:min(900px,100%)"><h2 class="ttl">${esc(s.title)}</h2>${guideHTML(s.say)}
+ <div class="cards sus">${s.choices.map(c=>`<button class="card pic ${G.guess===c.id?'picked':''}" data-g="${esc(c.id)}"><img src="pics/${c.pic}.webp" alt="${esc(c.alt||'')}"><span>${esc(c.say)}</span></button>`).join('')}</div><div id="act"></div></div></div>`;
+ say(s.say);st.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{G.guess=b.dataset.g;SND.tick();st.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('picked',x===b));const c=s.choices.find(x=>x.id===G.guess);setGuide(c.reply||'Let\'s find out!','',true);$('#act').innerHTML='<button class="go" id="next">Turn the page ▶</button>';$('#next').onclick=()=>go(G.i+1)})}
+function guess(s,st){
+ st.innerHTML=`<div class="scene"><div class="col colL">${bookHTML(s,s.title||'The book',true)}<p class="q">${esc(s.q)}</p><div class="cards">${s.choices.map((c,k)=>`<button class="card" data-g="${esc(c.id)}"><span class="L">${'ABCD'[k]}</span><span>${esc(c.say)}</span></button>`).join('')}</div></div>
+ <div class="col colR">${s.pic?`<div class="pic"><img src="pics/${s.pic}.webp" alt="${esc(s.alt||'')}"></div>`:''}${guideHTML('What do you think? Make a guess.')}<div id="act"></div></div></div>`;
+ st.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{st.querySelectorAll('[data-g]').forEach(x=>{x.classList.toggle('picked',x===b);x.disabled=true});SND.tick();setGuide(s.after||'Let\'s find out!','',true);$('#act').innerHTML='<button class="go" id="next">Turn the page ▶</button>';$('#next').onclick=()=>go(G.i+1)})}
+/* scene: solved */
+function solved(s,st){const sl=L.caseCard.slots,g=line('guide',s.say||'Case solved!');
+ st.innerHTML=`<div class="scene center"><div style="display:grid;gap:16px;justify-items:center;width:100%"><h2 class="ttl">${esc(s.say||'Case solved!')}</h2>
+ <div class="bigboard">${sl.map(x=>`<div class="bcard"><div class="bp">${boardPic(x)}</div><b>${esc(x.label)}</b><span>${esc(G.board[x.id]||'')}</span></div>`).join('')}</div>
+ <div class="stamp">${esc(s.stamp||'Solved!')}</div><div style="width:min(620px,100%);text-align:left">${guideHTML(g)}</div><button class="go gold" id="next">A new case ▶</button></div></div>`;
+ SND.win();confetti();setTimeout(()=>say(g),900);$('#next').onclick=()=>go(G.i+1)}
+/* scene: done */
 function done(s,st){const n=G.check.filter(Boolean).length,m=G.check.length;const bonus=n*10;G.money+=bonus;
- const stars=G.missed<=1&&n===m?3:G.missed<=3?2:1;let best=false;try{const k='tl-stage-best-'+L.meta.jobId,old=+localStorage.getItem(k)||0;if(G.money>old){best=old>0;localStorage.setItem(k,G.money)}}catch(e){}
- st.innerHTML=`<div class="scene center"><div class="end"><img src="pics/${s.pic}.webp" alt="${esc(s.alt)}">
+ const stars=G.missed<=1&&n===m?3:G.missed<=3?2:1;let best=false;try{const key='tl-stage-best-'+L.meta.jobId,old=+localStorage.getItem(key)||0;if(G.money>old){best=old>0;localStorage.setItem(key,G.money)}}catch(e){}
+ const g=line('guide',s.say);
+ st.innerHTML=`<div class="scene center"><div class="end"><img src="pics/${s.pic}.webp" alt="${esc(s.alt||'')}">
  <div style="display:grid;gap:14px"><h2 class="ttl" style="font-size:42px">Case closed!</h2><div class="stars">${[0,1,2].map(k=>`<span class="s">${ICON.star(k<stars)}</span>`).join('')}</div>
  <div class="tiles"><div class="tile"><big>$${(G.money/100).toFixed(2)}</big><small>earned</small></div><div class="tile"><big>${G.books}</big><small>books on my shelf</small></div><div class="tile"><big>${n} of ${m}</big><small>last case alone</small></div></div>
- ${best?'<span class="best">New best!</span>':''}${guideHTML(s.guide)}<div><button class="ghost" id="again">Play again</button></div></div></div></div>`;
- SND.win();confetti();hud();if(bonus)setTimeout(()=>banner(`Last case: +${bonus}¢`),600);setTimeout(()=>say(s.guide),1200);
- $('#again').onclick=()=>{G=fresh();hud();go(0)}}
+ ${best?'<span class="best">New best!</span>':''}${guideHTML(g)}<div><button class="ghost" id="again">Play again</button> <button class="ghost" id="more2">More lessons</button></div></div></div></div>`;
+ SND.win();confetti();hud();if(bonus)setTimeout(()=>banner(`Last case: +${bonus}¢`),600);setTimeout(()=>say(g),1200);
+ $('#again').onclick=()=>open(L.meta.jobId);$('#more2').onclick=()=>{location.hash=''}}
 
+/* lesson list */
+function picker(){L=null;try{speechSynthesis.cancel()}catch(e){}
+ document.documentElement.style.setProperty('--part','#6941c6');$('#board').innerHTML=`<span class="part">Reading</span><span class="ctitle">Pick a case</span>`;
+ $('#bg').style.backgroundImage=LIST[0]?`url('pics/${LIST[0].pic}.webp')`:'';G=G||fresh();hud();
+ $('#stage').innerHTML=`<div class="scene picker"><h1>Reading cases</h1><div class="lgrid">${LIST.map(x=>`<a class="lcard" href="#${esc(x.job)}"><img src="pics/${esc(x.pic)}.webp" alt=""><div><b>${esc(x.title)}</b><small>Grade ${esc(x.grade)} · ${esc(x.skill)}</small></div></a>`).join('')}</div></div>`;
+ $('#read').onclick=()=>say('Pick a case.')}
+async function open(job){const j=await (await fetch('lessons/'+job+'.json')).json();L=j;S=JSON.parse(JSON.stringify(j.scenes));CFG=STAGE[job]||{};G=fresh();go(0)}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(LIST.find(x=>x.job===h))open(h);else picker()}
+$('#homeb').onclick=()=>{location.hash=''};
 $('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔕':'🔔';if(muted)try{speechSynthesis.cancel()}catch(e){}};
-window.__sg=()=>{const s=S[G.i],ask=s.ask||(s.asks&&s.asks[G.ai]);return {i:G.i,n:S.length,type:s.type,phase:G.phase,chunk:G.chunk,ai:G.ai,ask:ask||null,proof:ask?[...spans(s.text,proofList(ask))]:[],G}};
-fetch('lessons/T-0003.json').then(r=>r.json()).then(j=>{L=j;S=j.scenes;G=fresh();go(0)}).catch(()=>{$('#stage').innerHTML='<p style="padding:30px">The lesson did not load. Reload the page.</p>'});
+window.__sg=()=>{if(!L)return {type:'picker'};const s=S[G.i],ask=s.ask||(s.asks&&s.asks[G.ai]);let proof=[];if(ask){if(ask.choices){const Gs=groups(ask),ids=sentIdx(s.text);proof=Gs.map((g,gx)=>G.got.includes(gx)?null:[...spans(s.text,g)][0]).filter(x=>x!=null)}else proof=[...spans(s.text,[ask.answer,...(ask.also||[])])]}
+ return {job:L.meta.jobId,i:G.i,n:S.length,type:s.type,phase:G.phase,chunk:G.chunk,ai:G.ai,ask:ask||null,proof,stage:s.type==='because'?(G.bA?(G.bP?2:1):0):null,scene:s.type==='because'?{answers:s.answers,proofs:s.proofs}:null,solo:S.filter(x=>x.ask&&x.ask.solo).length,G:{money:G.money,books:G.books,check:G.check,notes:G.notes.length,twins:G.twins.length}}};
+addEventListener('hashchange',route);
+document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.pic')&&t.naturalHeight>t.naturalWidth)t.style.objectPosition='50% 6%'},true);
+Promise.all([fetch('lessons/list.json').then(r=>r.json()),fetch('lessons/stage.json').then(r=>r.json()).catch(()=>({}))]).then(([a,b])=>{LIST=a;STAGE=b;route()}).catch(()=>{$('#stage').innerHTML='<p style="padding:30px">The lessons did not load. Reload the page.</p>'});
 })();
 </script>
 </body>

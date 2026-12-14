@@ -24,3 +24,10 @@ After the HoS's look ("still a page and a quiz"), a new player for story-case le
 4. The case board fills with pictures (clock at 4:15, feather from Pixabay, sun), not words.
 5. Case board celebration mid-lesson and a "Case closed" end: stars, money, books, the last case alone, New best.
 The last case stays neutral (no hints, no right/wrong until the end). Pictures: see stage/PICS.md.
+
+## Version 3 (2026-12-14): one stage for every reading case
+`stage/index.html` now plays any Story Case lesson straight from the Review Room JSON (no copies, no edits to the lessons):
+a lesson-card picker, sentence-tap proofs (two-piece proofs too), "one more like that, on your own" twins after a shown answer,
+the "say it with proof" builder, suspects, guess, pages with no question, paragraphs, and a guide per book (crop of the book's
+own picture) or a magnifier guide. Settings per lesson in `stage/lessons/stage.json`. How to run and test: `stage/PICS.md`.
+Published sample: T-0001 (G2), T-0003 (G3), T-0006 (G4), T-0008 (G8) at the same link, version 1797276005-4a45.

@@ -92,3 +92,9 @@ HoS: "This is what I was talking about the whole entire time ... We need to inte
 - Code: docs/v2-gallery/reading-stage/stage/ (README explains). Art added to the library: g3-clock-naftali-guide, kabc-pic-clock-nohands, feather-black-quill (Pixabay). Rules: picture sources in order, Pixabay when needed (LESSON-STAGE.md).
 - Checked: bot played to the end on Chromebook and phone, 0 errors, one wrong pick, one wrong tap, one wrong in the last case.
 - Next: the HoS's look. Then: the same stage for the other story-case lessons (it reads their JSON; each needs a `stage` block and guide lines), then writing.
+
+## 2026-12-14 Reading stage v3 (done)
+- One stage plays every Story Case lesson from the Review Room JSON (branch claude/focused-cerf-9arl4f, which says it will not build a second stage).
+- Sample published, same link, version 1797276005-4a45: Grades 2, 3, 4, 8. Bot played all four to the end, 0 errors; phone checked (G8).
+- Library: g2-cup-eli-guide, core-c45-avrumi-guide (crops for guide faces).
+- Next: (1) the HoS's look; (2) add the other 37 story-case lessons (needs a reading of each file before publishing, and its pictures); (3) reading world kit order: ONE recurring guide/mascot per grade band would replace per-book crops and the plain magnifier (Grade 8 has none); (4) writing on the same stage.

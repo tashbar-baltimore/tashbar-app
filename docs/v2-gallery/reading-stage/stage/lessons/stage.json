@@ -1,0 +1,74 @@
+{
+ "T-0003": {
+  "guide": {
+   "name": "Naftali",
+   "pic": "guide-naftali"
+  },
+  "boardPics": {
+   "when": "clock-face",
+   "what": "feather",
+   "glass": "sun"
+  },
+  "lines": {
+   "hook": {
+    "guide": "The shul clock keeps stopping. Let's find out why!",
+    "short": [
+     "Chanukah starts in ten days.",
+     "Read chapters 1 to 3.",
+     "Prove every answer."
+    ]
+   },
+   "solved": {
+    "guide": "Three clues, all proved! Who stops the clock? Keep reading the book."
+   },
+   "done": {
+    "guide": "Case closed. You are a real detective!"
+   }
+  }
+ },
+ "T-0001": {
+  "guide": {
+   "name": "Eli",
+   "pic": "guide-eli"
+  },
+  "lines": {
+   "hook": {
+    "guide": "A cupcake is missing! Help me find who took it.",
+    "short": [
+     "Find who, what, where and when.",
+     "He and it point back. Follow them!"
+    ]
+   },
+   "done": {
+    "guide": "Case solved. Thank you, detective!"
+   }
+  }
+ },
+ "T-0006": {
+  "guide": {
+   "name": "Avrumi",
+   "pic": "guide-avrumi"
+  },
+  "lines": {
+   "hook": {
+    "guide": "I notice things. Help me build the file, with proof.",
+    "short": [
+     "Bunk Daled goes on the big hike.",
+     "Read chapters 1 and 2.",
+     "Prove every answer."
+    ]
+   }
+  }
+ },
+ "T-0008": {
+  "lines": {
+   "hook": {
+    "guide": "You are the fact-checker. Every claim needs real proof.",
+    "short": [
+     "A feature about a free-loan fund.",
+     "A fact can be true and still not belong."
+    ]
+   }
+  }
+ }
+}
