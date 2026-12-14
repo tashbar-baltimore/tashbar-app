@@ -25,8 +25,11 @@
 
 - Round 3: FAIL (look 4, flat 3, D1 4, feel 3, excitement 3, Grade 2 4, correct 5, D7 3, fun 2). Fixed: miss camera in, streak swoop + villager crossings, finale villagers, blue-and-gold wrong sums, piers in cliff rock with banners, painted cloud sea, flat rainbow/wrong piece, core big typed number and round-sized star line. Art 1-4 ARRIVED and in art/ + the game. look14: plain 0, calls 249/250, no page errors.
 
+- Round 4: FAIL (correct 3: capped long beam turned all blue). Fixed with the round-4 list (true-length long misses in blue/gold, steeper tilt, slower swing, thicker planks, landing lean-in, islands out of the gap band, cliff-rock pier caps, finale at bridge level, flat villagers, gold missing piece, a surprise every ~15 s). look16: plain 0, calls 228, no page errors.
+- C-FLOW (the handoff) started in a separate worktree /home/user/tashbar-flow on branch claude/work-flow-C-FLOW-1 (plan in that branch's HANDOFF.md).
+
 ## NEXT (exact)
-1. Gate-2 review round 4 with a NEW reviewer (brief Round 4, pictures look13/look14). Ship: every score >= 4 and correctness 5.
+1. Gate-2 review round 5 with a NEW reviewer (brief Round 5, pictures look16). Ship: every score >= 4 and correctness 5.
 2. Gate 3 rest: C-FLOW handoff from the SHOW ME of MATH.OPS.L02.04 etc. ("game replaces practice"), first-round teaching (1+1 with the 2 key pulsing, then 2+2), masters gets the rung keys together with C-FLOW, Great Gap boss core change, handoff test.
 3. OPEN (core): question card height; end card "Get a star for: 9 out of 10"; map card opacity.
 4. Art 1-4 ARRIVED (in). Art orders 8-9 SENT 2026-12-14 (thread 1a2732a6c6ac4a75): check the inbox; add arrivals to art/ with catalog rows. Sounds 5-7 not found yet. Rim light on cut-outs and the waterfall wait on that art.
