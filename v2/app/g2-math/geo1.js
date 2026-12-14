@@ -76,7 +76,7 @@
   S.push({ id: 'big', sec: 'build', label: 'Make the decorations', run: function bigRun(sc) {
     var n = ORD[oi]; window.__big = { dots: true }; STAGE.item();
     var it = I.dots(n); it.say = 'Decoration ' + (oi + 1) + ' of 4: a <em>' + SN[n] + '</em>.'; it.why = 'A ' + SN[n] + ' needs <b>' + n + ' corners</b>. Not in a line.'; it.pay = 'A ' + SN[n] + ' for the sukkah!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: n + ' sides', slip: SN[n] }); oi++; if (oi < 4) bigRun(sc); else PV.go(); },
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: n + ' sides', slip: SN[n] }); oi++; if (oi < 4) bigRun(sc); else PV.go(); },
       { head: '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy"><p style="margin:0;font-size:20px">Zaidy holds the paper. You draw.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Make the decorations', run: function (sc) {

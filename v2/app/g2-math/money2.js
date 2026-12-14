@@ -74,7 +74,7 @@
   var BUY = [['Shmuli', 'a granola bar', 45], ['Naftali', 'a notebook', 72], ['Chaim', 'a sticker sheet', 39]], bi = 0, fund = 0;
   S.push({ id: 'big', sec: 'build', label: 'Store is open', run: function bigRun(sc) {
     var b = BUY[bi], it = I.give(b[2], b[1]); it.say = b[0] + ' buys ' + b[1] + ': ' + b[2] + '¢. Give change from $1.'; it.pay = 'Change given! ' + b[2] + '¢ goes to the chesed fund.';
-    PV.ask(sc, it, 'learn', function () { fund += b[2]; PV.log.product.push({ who: b[0], slip: b[1] + ': ' + b[2] + '¢, change ' + (100 - b[2]) + '¢' }); bi++; if (bi < 3) bigRun(sc); else PV.go(); },
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } fund += b[2]; PV.log.product.push({ who: b[0], slip: b[1] + ': ' + b[2] + '¢, change ' + (100 - b[2]) + '¢' }); bi++; if (bi < 3) bigRun(sc); else PV.go(); },
       { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Customer ' + (bi + 1) + ' of 3</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Store is open', run: function (sc) {

@@ -69,7 +69,7 @@
   var DAY = [[8, 5, 'Shacharis'], [1, 40, 'Mincha'], [3, 55, 'The bus']], di = 0;
   S.push({ id: 'big', sec: 'build', label: 'Fix the clocks', run: function bigRun(sc) {
     var d = DAY[di], it = I.set([d[0], d[1]], d[2] + ' is at <em>' + T(d[0], d[1]) + '</em>. Set the clock.'); it.noRing = di === 2; it.pay = 'Fixed! ' + d[2] + ': ' + T(d[0], d[1]) + '.';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: d[2], slip: T(d[0], d[1]) }); di++; if (di < 3) bigRun(sc); else PV.go(); },
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: d[2], slip: T(d[0], d[1]) }); di++; if (di < 3) bigRun(sc); else PV.go(); },
       { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Clock ' + (di + 1) + ' of 3</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Fix the clocks', run: function (sc) {

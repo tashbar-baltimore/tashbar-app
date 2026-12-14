@@ -12,7 +12,7 @@
       why: n % 2 ? 'One has no partner: <b>odd</b>.' : 'Every one has a partner: <b>even</b>.' }; },
     digit: function () { var n = R(11, 99); return { kind: 'pick', say: 'Is <em>' + n + '</em> odd or even?', show: '<div class="num" style="text-align:center">' + Math.floor(n / 10) + '<span style="color:#e0452b">' + (n % 10) + '</span></div>', opts: ['even', 'odd'], right: n % 2, n: OE(n), short: 'is ' + n + ' odd or even',
       why: 'Look at the ones: ' + (n % 10) + ' is ' + OE(n % 10) + '. So ' + n + ' is <b>' + OE(n) + '</b>.' }; },
-    double: function () { var h = R(2, 9), n = h * 2; return { kind: 'pad', n: h, say: n + ' is even. ' + n + ' = ? + ?', show: '<div class="partshow">' + PV.toks(n, { rows: 2 }) + '</div>', short: n + ' as a double',
+    double: function () { var h = R(2, 9), n = h * 2; return { kind: 'pad', n: h, say: 'Two equal rows make ' + n + '. Each row?', show: '<div class="partshow">' + PV.toks(n, { rows: 2 }) + '</div>', short: n + ' as a double',
       why: 'Two equal rows of ' + h + '. ' + h + ' + ' + h + ' = ' + n + '. <b>' + h + '</b>.' }; },
     skip: function () { var s = R(1, 6) * 2, seq = [s, s + 2, s + 4]; return { kind: 'pad', n: s + 6, say: 'Count by 2s. What comes next?', show: '<div class="num" style="text-align:center">' + seq.join(', ') + ', <span style="color:#e0452b">?</span></div>', short: 'count by 2s from ' + s,
       why: 'Add 2 each time: ' + (s + 4) + ' + 2 = <b>' + (s + 6) + '</b>.' }; }
@@ -20,7 +20,7 @@
   var LEVELS = [
     { name: 'Level 1: make pairs', n: 4, gen: function (k) { return [function () { return I.pairs(4, 7); }, function () { return I.pairs(6, 9); }, function () { return I.look(4, 10); }, function () { return I.pairs(8, 11); }][k](); } },
     { name: 'Level 2: doubles', n: 4, gen: function (k) { return [I.double, function () { return I.look(9, 16); }, function () { return I.pairs(11, 15); }, I.skip][k](); } },
-    { name: 'Level 3: look at the ones', n: 4, gen: function (k) { return [I.digit, I.digit, I.double, I.digit][k](); } }
+    { name: 'Level 3: look at the ones', n: 4, gen: function (k) { return [I.digit, I.skip, I.double, I.digit][k](); } }
   ];
   var checkSet = function () { return [I.pairs(9, 15), I.look(10, 18), I.digit(), I.double(), I.skip(), I.digit()]; };
 
@@ -55,7 +55,7 @@
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: the ones digit', run: function (sc) {
     worked(sc, 'Big numbers? Look at the <em>ones</em>.', '<div class="num" style="text-align:center">3<span style="color:#e0452b">6</span> &nbsp; 4<span style="color:#e0452b">7</span></div>',
-      ['Even ones: 0, 2, 4, 6, 8.', '36 ends in 6. 36 is even.', '47 ends in 7. 47 is odd.'], 'The ones digit tells you.');
+      ['Even ones: 0, 2, 4, 6, 8.', 'Odd ones: 1, 3, 5, 7, 9.', '36 ends in 6. 36 is even.', '47 ends in 7. 47 is odd.'], 'The ones digit tells you.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.pairs(9, 9); it.say = 'Pair them with me. Odd or even?'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
@@ -72,11 +72,11 @@
     var n = TB[ti]; window.__big = { ask: true }; STAGE.item();
     var it = { kind: 'pairs', n: n, ansText: OE(n), say: 'Table ' + (ti + 1) + ': ' + n + ' boys. Make partners!', pay: n % 2 ? 'One boy learns with the Rebbi.' : 'Everyone has a partner!',
       why: n % 2 ? Math.floor(n / 2) + ' pairs and 1 left: <b>odd</b>.' : n / 2 + ' pairs, none left: <b>even</b>.' };
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: n + ' boys', slip: OE(n) }); ti++; if (ti < 3) bigRun(sc); else PV.go(); },
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: n + ' boys', slip: OE(n) }); ti++; if (ti < 3) bigRun(sc); else PV.go(); },
       { head: '<div class="guide"><img src="' + PIC.bm + '" alt="Rows of shtenders in a beis medrash" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0;font-size:20px">Learning time in the beis medrash.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Learning partners', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'One more boy joins the 9. Now?', show: '<div class="partshow">' + PV.toks(10, { rows: 2 }) + '</div>', opts: ['even', 'odd'], right: 0, n: 'even', why: '9 + 1 = 10. Everyone has a partner: <b>even</b>.', pay: '10 is even!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Now 10 boys. Odd or even?', show: '<div class="partshow">' + PV.toks(10, { rows: 2 }) + '</div>', opts: ['even', 'odd'], right: 0, n: 'even', why: '9 + 1 = 10. Everyone has a partner: <b>even</b>.', pay: '10 is even!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 7 is even. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><div class="partshow">' + PV.toks(7, { rows: 2 }) + '</div></div>',

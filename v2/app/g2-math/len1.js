@@ -69,7 +69,7 @@
   var BOX = [[7, 'The small box'], [10, 'The big box'], [4, 'The tiny box']], bi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Ribbon cutting', run: function bigRun(sc) {
     var b = BOX[bi], it = I.cut(b[0]); it.say = b[1] + ' needs <em>' + b[0] + ' inches</em>. Cut it.'; it.pay = 'Tied! ' + b[0] + ' inches.'; it.color = ['#c0392b', '#2c6aad', '#2e7a3c'][bi];
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: b[1], slip: b[0] + ' inches' }); bi++; if (bi < 3) bigRun(sc); else PV.go(); },
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: b[1], slip: b[0] + ' inches' }); bi++; if (bi < 3) bigRun(sc); else PV.go(); },
       { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Box ' + (bi + 1) + ' of 3</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Ribbon cutting', run: function (sc) {

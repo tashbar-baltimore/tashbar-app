@@ -76,7 +76,7 @@
   S.push({ id: 'big', sec: 'build', label: 'Bake the rest', run: function bigRun(sc) {
     var o = ORD[oi], it = I.hop([o[0], o[1]], o[2] + ' needs ' + o[1] + '. We have ' + o[0] + '.');
     it.pay = 'Bake ' + (o[1] - o[0]) + ' more!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: o[2], slip: o[0] + ' + ' + (o[1] - o[0]) + ' = ' + o[1] }); oi++; if (oi < 3) bigRun(sc); else PV.go(); },
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[2], slip: o[0] + ' + ' + (o[1] - o[0]) + ' = ' + o[1] }); oi++; if (oi < 3) bigRun(sc); else PV.go(); },
       { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Order ' + (oi + 1) + ' of 3</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Bake the rest', run: function (sc) {

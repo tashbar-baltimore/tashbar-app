@@ -75,7 +75,7 @@
     PV.$$('[data-cut]').forEach(function (b) { b.onclick = function () {
       var n = +b.dataset.cut; if (n !== t[0]) { STAGE.wrong(b); PV.fb('no', 'Count the boys: ' + t[0] + '. Cut ' + t[0] + ' equal parts.'); return; }
       var it = I.shade(t[0], t[1]); it.say = 'Now shade <em>one</em> boy\'s share.'; it.why = 'One share of ' + t[0] + ' is <b>one ' + FN[t[0]][0] + '</b>.'; it.pay = 'Each boy gets one ' + FN[t[0]][0] + '!';
-      PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: t[2], slip: 'one ' + FN[t[0]][0] + ' each' }); ti++; if (ti < 3) bigRun(sc); else PV.go(); });
+      PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: t[2], slip: 'one ' + FN[t[0]][0] + ' each' }); ti++; if (ti < 3) bigRun(sc); else PV.go(); });
     }; });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Cut fairly', run: function (sc) {

@@ -163,12 +163,14 @@
     return opt.ring ? '<div class="clockwrap ring">' + out + '</div>' : '<div class="clockwrap">' + out + '</div>'; };
   PV.tstr = function (h, m) { return h + ':' + ('0' + m).slice(-2); };
   /* a ruler 0-12 inches with a ribbon strip lying on it (the math model for length); tap=true makes the numbers buttons */
-  PV.ruler = function (start, len, opt) { opt = opt || {}; var W = 1000, x = function (v) { return 40 + v * 76; }, out = '<svg viewBox="0 0 ' + W + ' 150" class="ruler" role="img" aria-label="a ruler">';
-    if (len > 0) out += '<rect x="' + x(start) + '" y="14" width="' + (len * 76) + '" height="40" rx="6" fill="' + (opt.color || '#c0392b') + '"/><rect x="' + x(start) + '" y="14" width="' + (len * 76) + '" height="10" rx="5" fill="rgba(255,255,255,.25)"/>';
+  PV.ruler = function (start, len, opt) { opt = opt || {}; var W = 1000, U = opt.cm ? 76 / 2.54 : 76, N = opt.cm ? 30 : 12, SUB = opt.cm ? 2 : 4, x = function (v) { return 40 + v * U; }, out = '<svg viewBox="0 0 ' + W + ' 150" class="ruler" role="img" aria-label="a ruler">';
+    if (len > 0) out += '<rect x="' + x(start) + '" y="14" width="' + (len * U) + '" height="40" rx="6" fill="' + (opt.color || '#c0392b') + '"/><rect x="' + x(start) + '" y="14" width="' + (len * U) + '" height="10" rx="5" fill="rgba(255,255,255,.25)"/>';
     out += '<rect x="20" y="64" width="960" height="78" rx="10" fill="#f6d27a" stroke="#a67400" stroke-width="3"/>';
-    for (var i = 0; i <= 48; i++) { var v = i / 4, h = i % 4 ? (i % 2 ? 12 : 20) : 32; out += '<line x1="' + x(v) + '" y1="64" x2="' + x(v) + '" y2="' + (64 + h) + '" stroke="#3a2400" stroke-width="' + (i % 4 ? 2 : 3) + '"/>'; }
-    for (i = 0; i <= 12; i++) out += opt.tap ? '<g class="rnum" data-rn="' + i + '"><rect x="' + (x(i) - 24) + '" y="98" width="48" height="40" rx="8" fill="transparent"/><text x="' + x(i) + '" y="128" font-size="26" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text></g>'
-      : '<text x="' + x(i) + '" y="128" font-size="26" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text>';
+    for (var i = 0; i <= N * SUB; i++) { var v = i / SUB, h = i % SUB ? (opt.cm ? 14 : (i % 2 ? 12 : 20)) : 32; out += '<line x1="' + x(v) + '" y1="64" x2="' + x(v) + '" y2="' + (64 + h) + '" stroke="#3a2400" stroke-width="' + (i % SUB ? 2 : 3) + '"/>'; }
+    var fs = opt.cm ? 17 : 26, hw = opt.cm ? 14 : 24;
+    for (i = 0; i <= N; i++) out += opt.tap ? '<g class="rnum" data-rn="' + i + '"><rect x="' + (x(i) - hw) + '" y="98" width="' + (2 * hw) + '" height="40" rx="8" fill="rgba(0,0,0,0)"/><text x="' + x(i) + '" y="128" font-size="' + fs + '" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text></g>'
+      : '<text x="' + x(i) + '" y="128" font-size="' + fs + '" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text>';
+    if (opt.cm) out += '<text x="965" y="90" font-size="18" font-weight="800" text-anchor="end" fill="#a67400">cm</text>';
     return out + '</svg>'; };
   /* a shape cut into parts (the math model for fractions): 'rect' strips or 'circle' slices; unequal cuts for "is it fair?" items */
 
@@ -292,24 +294,24 @@
     }
     if (it.kind === 'rmeas') {   /* measure: ribbon from 0 -> tap where it ends; ribbon not from 0 -> write how long */
       var tapIt = !it.start;
-      PV.show(sc, head + STAGE.say(it.say || (tapIt ? 'Tap the number where it ends.' : 'How many inches long?')) + '<div id="rl2">' + PV.ruler(it.start, it.n, { tap: tapIt }) + '</div><div id="w"></div>');
+      PV.show(sc, head + STAGE.say(it.say || (tapIt ? 'Tap the number where it ends.' : 'How many ' + (it.cm ? 'centimeters' : 'inches') + ' long?')) + '<div id="rl2">' + PV.ruler(it.start, it.n, { tap: tapIt, cm: it.cm }) + '</div><div id="w"></div>');
       if (tapIt) $$('[data-rn]').forEach(function (g) { g.onclick = function () { if (PV.$('#fb') && /ok|no/.test(PV.$('#fb').className)) return; var v = +g.dataset.rn; finish(v === it.n, v, g, it.why); }; });
       else PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); });
       return;
     }
     if (it.kind === 'rcut') {   /* cut a ribbon: stretch it to a length */
       var L = it.from || 1;
-      PV.show(sc, head + STAGE.say(it.say) + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 inch</button><button class="trade" data-rc="1">+ 1 inch</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
-      var drawR = function () { $('#rl2').innerHTML = PV.ruler(0, L, { color: it.color }); };
-      $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
-      $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), it.why || ('This ribbon is ' + L + ' inches. We need ' + it.n + '.')); };
+      PV.show(sc, head + STAGE.say(it.say) + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 ' + (it.cm ? 'cm' : 'inch') + '</button><button class="trade" data-rc="1">+ 1 ' + (it.cm ? 'cm' : 'inch') + '</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
+      var drawR = function () { $('#rl2').innerHTML = PV.ruler(0, L, { color: it.color, cm: it.cm }); };
+      $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(it.cm ? 30 : 12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
+      $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), it.why || ('This ribbon is ' + L + (it.cm ? ' cm' : ' inches') + '. We need ' + it.n + '.')); };
       drawR(); return;
     }
     if (it.kind === 'arr') {   /* build an array: tap a square; everything above and left fills in */
       var ar = 0, ac = 0, M = it.max || 5;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="argrid" id="ag" style="grid-template-columns:repeat(' + M + ',1fr)"></div><p class="tcount" id="arc">Tap a square</p><div style="text-align:right"><button class="trade" id="ark" style="font-size:22px;padding:12px 26px">Check</button></div>');
       var drawA = function () { var h = ''; for (var r = 1; r <= M; r++) for (var c = 1; c <= M; c++) h += '<button class="arc' + (r <= ar && c <= ac ? ' on' : '') + '" data-ac="' + r + ',' + c + '"></button>';
-        $('#ag').innerHTML = h; $('#arc').textContent = ar ? ar + (ar === 1 ? ' row' : ' rows') + ' of ' + ac + ' = ' + ar * ac : 'Tap a circle';
+        $('#ag').innerHTML = h; $('#arc').textContent = ar ? ar + (ar === 1 ? ' row' : ' rows') + ' of ' + ac : 'Tap a circle';
         $$('[data-ac]').forEach(function (b) { b.onclick = function () { var p = b.dataset.ac.split(',').map(Number); ar = p[0]; ac = p[1]; STAGE.tone([[440 + ar * ac * 12, .04, .06, 'sine']]); drawA(); }; }); };
       $('#ark').onclick = function () { finish(ar === it.r && ac === it.c, ar + 'x' + ac, $('#ark'), it.why); };
       drawA(); return;

@@ -78,7 +78,7 @@
   var ENV = [[45, 'Hatzolah'], [72, 'Tomchei Shabbos'], [90, 'Yeshiva']], ei = 0;
   S.push({ id: 'big', sec: 'build', label: 'Tzedakah envelopes', run: function bigRun(sc) {
     var e = ENV[ei], it = I.make(e[0]); it.say = 'Put <em>' + e[0] + '¢</em> in the ' + e[1] + ' envelope.'; it.pay = e[1] + ' gets ' + e[0] + '¢!';
-    PV.ask(sc, it, 'learn', function (ok, x, ans) { PV.log.product.push({ who: e[1], slip: e[0] + '¢' }); ei++; if (ei < 3) bigRun(sc); else PV.go(); },
+    PV.ask(sc, it, 'learn', function (ok, x, ans) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: e[1], slip: e[0] + '¢' }); ei++; if (ei < 3) bigRun(sc); else PV.go(); },
       { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Envelope ' + (ei + 1) + ' of 3</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Tzedakah envelopes', run: function (sc) {

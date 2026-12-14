@@ -6,14 +6,14 @@
   var PIC = { scene: '/pics/core-math-ops0406-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
   var rep = function (c, r) { return Array.apply(null, Array(r)).map(function () { return c; }).join(' + '); };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
-  var rc = function (lo, hi) { var r = R(lo, hi), c = R(2, 5); if (r === c && R(0, 1)) c = c === 5 ? 4 : c + 1; return [r, c]; };
+  var rc = function (lo, hi) { var r = R(lo, hi), c = R(2, 5); if (r === c) c = c === 5 ? 4 : c + 1; return [r, c]; };
   var I = {
     rows: function () { var p = rc(2, 5); return { kind: 'pad', n: p[0], say: 'How many <em>rows</em>? Rows go across.', show: A(p[0], p[1]), short: 'rows in ' + p[0] + ' by ' + p[1], why: 'Count the rows going across: <b>' + p[0] + '</b>.' }; },
     each: function () { var p = rc(2, 5); return { kind: 'pad', n: p[1], say: 'How many in <em>each row</em>?', show: A(p[0], p[1]), short: 'in each row', why: 'Count one row: <b>' + p[1] + '</b>.' }; },
     total: function (lo, hi) { var p = rc(lo || 2, hi || 4), n = p[0] * p[1]; return { kind: 'pad', n: n, say: 'Add the rows. How many in all?', show: A(p[0], p[1]), short: p[0] + ' rows of ' + p[1],
       why: rep(p[1], p[0]) + ' = <b>' + n + '</b>.' }; },
-    match: function () { var p = rc(2, 5), r = p[0], c = p[0] === p[1] ? p[1] + 1 : p[1], right = rep(c, r), opts = [right, r + ' + ' + c, rep(c, r - 1 || 1) === right ? rep(c + 1, r) : rep(c, r - 1)];
-      opts = opts.sort(function () { return Math.random() - .5; }); return { kind: 'pick', say: 'Add the rows. Which matches?', show: A(r, c), opts: opts, right: opts.indexOf(right), n: right, short: r + ' rows of ' + c,
+    match: function () { var p = rc(2, 5), r = p[0], c = p[1], right = rep(c, r), opts = [right, r + ' + ' + c, rep(c, r === 2 ? 3 : r - 1)];
+      opts = opts.sort(function () { return Math.random() - .5; }); return { kind: 'pick', say: 'Which adding matches the rows?', show: A(r, c), opts: opts, right: opts.indexOf(right), n: right, short: r + ' rows of ' + c,
       why: r + ' rows of ' + c + ': <b>' + right + '</b>.' }; },
     build: function (lo) { var p = rc(lo || 2, 5); return { kind: 'arr', r: p[0], c: p[1], ansText: p[0] + ' rows of ' + p[1], say: 'Make <em>' + p[0] + ' rows of ' + p[1] + '</em>.', short: 'make ' + p[0] + ' rows of ' + p[1],
       why: 'Go down ' + p[0] + ' rows. Go across ' + p[1] + '. Tap that circle.' }; }
@@ -33,7 +33,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Rows of shtenders', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Just look. Which has more?', show: '<div class="partrow">' + PV.toks(0, { r: 2, c: 3 }) + '<span style="width:30px"></span>' + PV.toks(0, { r: 3, c: 3 }) + '</div>', opts: ['the left one', 'the right one'], right: 1, n: 'the right one',
+    PV.ask(sc, { kind: 'pick', say: 'Just look. Which has more counters?', show: '<div class="partrow">' + PV.toks(0, { r: 2, c: 3 }) + '<span style="width:30px"></span>' + PV.toks(0, { r: 3, c: 3 }) + '</div>', opts: ['the left one', 'the right one'], right: 1, n: 'the right one',
       why: 'Same rows of 3. The right one has one more row.', pay: 'One more row means more!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -72,13 +72,13 @@
   S.push({ id: 'big', sec: 'build', label: 'Set up the shtenders', run: function bigRun(sc) {
     var o = ORD[oi], r = o[0], c = o[1], n = r * c; window.__big = { ask: true }; STAGE.item();
     var it = { kind: 'arr', r: r, c: c, ansText: r + ' rows of ' + c, say: o[2] + ': set up <em>' + r + ' rows of ' + c + '</em>.', why: 'Go down ' + r + ' rows. Go across ' + c + '. Tap that circle.', pay: 'Set up!' };
-    PV.ask(sc, it, 'learn', function () {
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; }
       PV.ask(sc, { kind: 'pad', n: n, say: 'How many shtenders? Add the rows.', show: A(r, c), why: rep(c, r) + ' = <b>' + n + '</b>.', pay: n + ' shtenders!' }, 'learn', function () {
         PV.log.product.push({ who: o[2], slip: r + ' rows of ' + c + ' = ' + n }); oi++; if (oi < 3) bigRun(sc); else PV.go(); });
     }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Shiur ' + (oi + 1) + ' of 3</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Set up the shtenders', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which shiur needs the most shtenders?', show: '<div class="partrow">' + ORD.map(function (o) { return PV.toks(0, { r: o[0], c: o[1] }); }).join('<span style="width:20px"></span>') + '</div>', opts: ORD.map(function (o) { return o[2]; }), right: 2, n: 'Gemara shiur',
+    PV.ask(sc, { kind: 'pick', say: 'Which shiur needs the most shtenders?', show: '<div class="partrow">' + ORD.map(function (o) { return '<div style="text-align:center">' + PV.toks(0, { r: o[0], c: o[1] }) + '<p style="margin:2px 0;font-weight:800">' + o[2].split(' ')[0] + '</p></div>'; }).join('<span style="width:20px"></span>') + '</div>', opts: ORD.map(function (o) { return o[2]; }), right: 2, n: 'Gemara shiur',
       why: '12, 10 and 16. The Gemara shiur has <b>16</b>.', pay: 'The Gemara shiur!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {

@@ -73,7 +73,7 @@
   S.push({ id: 'big', sec: 'build', label: 'Set the tables', run: function bigRun(sc) {
     var t = TABLES[ti], it = I.three(t[0], t[1] + ' gets 3 trays. Find the ten!');
     it.pay = t[1] + ' gets ' + it.n + ' rugelach.';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: t[1], slip: t[0].join(' + ') + ' = ' + it.n }); ti++; if (ti < 3) bigRun(sc); else PV.go(); },
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: t[1], slip: t[0].join(' + ') + ' = ' + it.n }); ti++; if (ti < 3) bigRun(sc); else PV.go(); },
       { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Table ' + (ti + 1) + ' of 3</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Set the tables', run: function (sc) {

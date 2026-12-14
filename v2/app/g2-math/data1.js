@@ -23,10 +23,10 @@
       var a = d.v[i], b = d.v[j]; return { kind: 'pad', n: a - b, say: 'How many more voted ' + d.s.cats[i] + ' than ' + d.s.cats[j] + '?', show: graph(d), short: 'how many more',
       why: d.s.cats[i] + ' ' + a + ', ' + d.s.cats[j] + ' ' + b + '. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' }; },
     total: function (all) { var d = data(false), i = R(0, 2), j = R(i + 1, 3), n = all ? d.v.reduce(function (x, y) { return x + y; }, 0) : d.v[i] + d.v[j];
-      return { kind: 'pad', n: n, say: all ? 'How many ' + d.s.what + ' in all?' : 'How many voted ' + d.s.cats[i] + ' and ' + d.s.cats[j] + '?', show: graph(d), short: all ? 'all together' : 'two bars together',
+      return { kind: 'pad', n: n, say: all ? 'How many ' + d.s.what + ' in all?' : 'How many votes for ' + d.s.cats[i] + ' and ' + d.s.cats[j] + '?', show: graph(d), short: all ? 'all together' : 'two bars together',
         why: (all ? d.v.join(' + ') : d.v[i] + ' + ' + d.v[j]) + ' = <b>' + n + '</b>.' }; },
     build: function (pic, k) { var s = pic ? SETS[0] : SETS[R(1, 3)], v = vals(4, 1, 8), keep = k ? [0, 1, 2, 3].slice(0, 4 - k) : [];
-      return { kind: 'bset', cats: s.cats, vals: v, keep: keep, ansText: v.join(', '), pic: pic, say: k === 1 ? 'Finish the graph. Tap to make the last bar.' : 'Make the graph. Tap to fill each bar.',
+      return { kind: 'bset', cats: s.cats, vals: v, keep: keep, ansText: s.cats.map(function (c, i) { return c + ' ' + v[i]; }).join(', '), pic: pic, say: k === 1 ? 'Finish the graph. Tap to make the last bar.' : k ? 'Finish the graph. Tap to fill each bar.' : 'Make the graph. Tap to fill each bar.',
         data: '<div class="dchips">' + s.cats.map(function (c, i) { return '<span>' + c + ': <b>' + v[i] + '</b></span>'; }).join('') + '</div>', short: 'make the graph',
         why: 'Each bar stops at its number: ' + s.cats.map(function (c, i) { return c + ' ' + v[i]; }).join(', ') + '.' }; }
   };
@@ -75,19 +75,19 @@
     var d = { s: SETS[1], v: [5, 6, 2, 4], pic: false };
     PV.ask(sc, { kind: 'who', say: 'How many chose Lokshen? Who\'s right?', show: graph(d),
       opts: [{ name: 'Chaim', say: '7, I counted the lines', pic: PIC.chaim }, { name: 'Avi', say: '6, I read the number', pic: PIC.avi }], right: 1,
-      why: 'Chaim counted the 0 line too. Read the number: 6.', pay: 'Avi read the number!' }, 'learn', PV.go);
+      why: 'Chaim counted the bottom line. Read the number: 6.', pay: 'Avi read the number!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.more(); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.build(true, 1); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: the class votes on the Chol Hamoed trip; he makes the bar graph from the tally, then reads it */
   var TV = [7, 4, 5, 2], TC = SETS[2].cats;
-  S.push({ id: 'big', sec: 'build', label: 'The trip vote', run: function (sc) {
+  S.push({ id: 'big', sec: 'build', label: 'The trip vote', run: function bigRun(sc) {
     window.__big = { ask: true }; STAGE.item();
     var it = { kind: 'bset', cats: TC, vals: TV, keep: [], say: 'The class voted! Make the bar graph.', pay: 'Your graph is done!',
       data: '<table class="dtab">' + TC.map(function (c, i) { return '<tr><td>' + c + '</td><td>' + PV.tally(TV[i]) + '</td></tr>'; }).join('') + '</table>',
       why: 'Count the tally marks. Zoo 7, Farm 4, Park 5, Boats 2.' };
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Our graph', slip: '4 bars' });
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Our graph', slip: '4 bars' });
       var w = { kind: 'pick', say: 'Which trip won?', show: graph({ s: SETS[2], v: TV }), opts: TC, right: 0, n: 'Zoo', why: 'Tallest bar: <b>Zoo</b> with 7.', pay: 'Chol Hamoed at the zoo!' };
       PV.ask(sc, w, 'learn', function () { PV.log.product.push({ who: 'Winner', slip: 'Zoo' }); PV.go(); });
     }, { head: '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy"><p style="margin:0;font-size:20px">Zaidy will drive. Where to?</p></div>' });
