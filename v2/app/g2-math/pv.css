@@ -90,3 +90,17 @@
 .pk{font:inherit;font-size:24px;font-weight:700;text-align:left;border:4px solid #e8d3a6;background:#fff;border-radius:18px;padding:14px 20px;cursor:pointer;color:#3a2400}
 .pk.pick{border-color:#2e9e4f;background:#f1fbf3}.pk.nope{opacity:.5}
 @media (max-width:700px){.pk{font-size:20px;padding:12px 14px}.trade{font-size:16px;padding:8px 12px}}
+.addgrid{display:grid;grid-template-columns:repeat(3,64px);gap:4px 6px;font-size:56px;font-weight:800;justify-content:center;font-variant-numeric:tabular-nums}
+.addgrid span{text-align:center;line-height:1.15}.addgrid span:nth-child(n+7){border-top:4px solid #3a2400}
+@media (max-width:700px){.addgrid{grid-template-columns:repeat(3,48px);font-size:42px}}
+.skill{margin:0 0 6px;display:inline-block;background:#2e9e4f;color:#fff;font-weight:800;font-size:18px;border-radius:12px;padding:4px 14px}
+.hopline{width:100%;max-height:150px;display:block;background:#fffdf5;border-radius:16px;margin:6px 0}
+.hopbtns{display:flex;gap:10px;justify-content:center;margin:8px 0}.hopbtns .trade{font-size:22px;padding:12px 20px}
+.story{display:flex;gap:14px;align-items:center;background:#fffdf5;border:3px solid #e9d9b0;border-radius:18px;padding:10px 16px;margin:6px 0}
+.story img{width:110px;height:110px;object-fit:cover;border-radius:14px;flex:none}.story p{margin:4px 0;font-size:24px;line-height:1.35}
+.story b{color:#b5651d}.opbtns{display:flex;gap:12px;justify-content:center;margin:8px 0}.opbtns .pk{font-size:26px;min-width:200px}
+@media (max-width:600px){.story img{width:70px;height:70px}.story p{font-size:20px}.opbtns .pk{min-width:0;flex:1}}
+.sortcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.sortcards .card{font-size:20px;padding:12px;min-height:70px}
+.sortbins{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bin{background:#fff8e6;border:4px dashed #d9b46a;border-radius:18px;min-height:110px;padding:8px;font:inherit;cursor:pointer;text-align:left}
+.bin b{display:block;font-size:26px;text-align:center}.bin i{display:block;font-style:normal;font-size:16px;background:#fff;border-radius:8px;padding:3px 8px;margin:4px 0}
+@media (max-width:600px){.sortcards{grid-template-columns:1fr 1fr}.sortcards .card{font-size:17px}}

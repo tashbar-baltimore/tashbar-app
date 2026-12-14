@@ -1,0 +1,56 @@
+{
+ "id": "g2-pv3",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "lesson",
+ "scores": {
+  "skill": 4,
+  "hook": 5,
+  "review": 4,
+  "teach": 4,
+  "together": 4,
+  "practice": 3,
+  "big": 3,
+  "mistakes": 4,
+  "mixed": 3,
+  "check": 3,
+  "walkaway": 3,
+  "pictures": 3,
+  "words": 4
+ },
+ "overall": 3,
+ "minutes": "about 10-12 (about 33 answered items, but 9 of the 12 practice items and 4 of 6 check items are a single tap)",
+ "missing": [
+  "skill: 'I can compare numbers to 999' is only on the Done screen; not stated at the top",
+  "practice: 12 items in 3 levels, but 7 are tap-a-sign and 2 are tap-the-deciding-place (9 of 12 one tap, a sign has 3 choices). Only rank (1) and make (2) make him build anything. The skill header says '<, = and >' (pv3.js:1) and teach2 teaches '=' (pv3.js:64), but no generator ever makes two equal numbers (pv3.js:10-13), so '=' is never the answer in practice or in the check",
+  "practice: 'make the biggest/smallest number' (Level 3 k=2,3, pv3.js:27; check item 6, pv3.js:29) is a new task that nothing taught or did together, and it is not the lesson's skill. make(false) has a 0 in the digits only about 1 time in 10 (pv3.js:19: only the middle card can be 0), so the 'never 0 first' trap is almost never met; the why (pv3.js:22) says 'Smallest digit in the hundreds, but never 0 first' and does not say 'then the 0'",
+  "teach: the highlight is one step behind the words. worked() lights place number (step-1) (pv3.js:53), so on note 3 ('Stop there. The tens decide.' pv3.js:61 and 'The 0 means no trays at all.' pv3.js:69) the ONES column glows. The 'model' is the digit chart only; no pieces until together 1",
+  "big: sort 4 orders smallest first = 4 taps + big2 (one make item) = 5 steps but under 1 minute; a wrong tap shows only a text line, no picture of the van (pv3.js:95). It is a quiz, not a simulation where a wrong move has a result",
+  "mixed: 4 items (read, stretch, squeeze, build; pv3.js:120-125), none compares. Today's skill is not mixed in",
+  "check: 6 items, pass 5, set B. But 3 are sign taps with no '=' case, so a boy guessing between < and > gets them by luck; no check item uses a 0 in the tens or an '=' case. A fail goes straight to set B with no re-teach",
+  "walkaway: product is the sorted van list plus '960'; good. The home task ('two prices or page numbers') is fine but gives no number range",
+  "pictures: hook/Done photo and pieces are good; teach, check intro, mixed and oops are plain. The hook picture ('Zaidy loads the van') is the best opener of the three",
+  "words: all sentences read at Grade 2 except pv3.js:16 ('The first place that is not the same is the tens', 11 words) and pv3.js:22 (9 words). Review 2 is labelled 'Grade 1 warm-up' (pv3.js:48), which a Grade 2 boy may take as a put-down"
+ ],
+ "change": [
+  "Add '=' cases: add an equal pair to Level 2 and the check (e.g. 405 and 405 beside a close pair) so he must use all 3 signs. Without it half the signs are never right",
+  "Fix teach highlight (pv3.js:53): light place `step-2` or move the first note so words and glow match; make the zero example (605 vs 650) show the pieces",
+  "Teach 'make' before it is asked: one together item 'Make the biggest number from 4, 7, 2', or drop make from Level 3 and the check and use compare items; make(false) should often include a 0 (pv3.js:19) and say 'smallest nonzero first, then 0'",
+  "Mix today's skill into the mixed review: 2 compare items plus 2 older ones (pv3.js:118-129)",
+  "Make the big moment a simulation: the van gets taller as he loads, and a wrong order shows what happens ('the heavy order crushes the small one' or a van picture)",
+  "State the skill at the top and add a re-teach or hint line to the check fail screen before set B"
+ ],
+ "upgrade": [
+  "Make it a van game: after the lesson, a 'who is bigger?' duel with Zaidy's customers, one second per answer, a streak that loads the van",
+  "Let him pick which two numbers to compare from real orders (rugelach counts, page numbers) and see the pieces beside the number on every sign item, not only Level 1 item 1"
+ ],
+ "fit": {
+  "verdict": "Both",
+  "why": "Comparing 3-digit numbers (left to right, the deciding place, the signs, a zero place) is a real idea, so the teach screens fit. Once he has the method, comparing is a fast reaction skill that is best practised as a timed game. The form matches, but the practice and check lean on a one-tap sign, so as a lesson it is short of 'full'."
+ },
+ "appeal": {
+  "score": 3,
+  "why": "Strong hook: the boys around the van, a clear puzzle (a 9 and an 8 lose to a 3) and boxes to count. The van sort is a good idea. After that it is tap < or >, the same layout each time, and the check and mixed screens are plain."
+ },
+ "ready": "Ready for final review"
+}

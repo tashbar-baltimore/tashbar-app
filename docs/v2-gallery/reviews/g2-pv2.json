@@ -1,0 +1,55 @@
+{
+ "id": "g2-pv2",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "lesson",
+ "scores": {
+  "skill": 4,
+  "hook": 4,
+  "review": 4,
+  "teach": 4,
+  "together": 4,
+  "practice": 3,
+  "big": 3,
+  "mistakes": 4,
+  "mixed": 3,
+  "check": 4,
+  "walkaway": 4,
+  "pictures": 3,
+  "words": 3
+ },
+ "overall": 3,
+ "minutes": "about 15-17 (about 36 answered items; build, keypad and tile items take a while)",
+ "missing": [
+  "skill: 'I can stretch and squeeze numbers' appears only on the Done screen; the top of the lesson never states it (STANDARD: stated at the top)",
+  "practice: WRONG QUESTION. worthPad (pv2.js:25-27, used in Level 3 at line 34) asks 'What is the 6 worth?' with no digit marked; when the digit repeats (663, 466, 565...) the answer is ambiguous (60 or 600 or 6). About 1 number in 5 from noZero() repeats the tens digit, and worthPad is 1 of 4 Level 3 forms, so a boy meets it about 1 lesson in 3. worth() (pv2.js:18) already avoids repeats; worthPad does not",
+  "practice: Level 1-3 forms are chosen at random (pv2.js:32-34), so 4 items in a level can be all 'squeeze'; Level 3 tradeSum (pv2.js:28-29, '300 + 14') uses a part with 11-19 that nothing in the lesson taught",
+  "practice: stretch of a number with a 0 (Level 2, check item 6) demands the tile 0 as a third part ('400 + 0 + 5', pv.js:204-217 and pv2.js:8), but the hook, the teach screens and every squeeze show drop the zero part ('600 + 8'). A boy who writes the natural 400 + 5 cannot; the 0 form is never taught",
+  "big: 3 slips + 1 write-the-slip = 4 steps (needs 5+); a wrong Send gets only a text line ('The van gets 215', pv2.js:111), no picture of what the van gets; slip 3 ('2 hundreds + 13 tens', pv2.js:103) uses 'tens' counts that were never taught here; big2 (pv2.js:117-119) is one more stretch item, not a build",
+  "mixed: 4 items (read, words, 10 more, count by 100) but NONE stretch or squeeze (pv2.js:136-141), so today's skill is not mixed in",
+  "pictures: one story picture (reused on hook and Done, and the same oven picture opens pv4) plus pieces and Zaidy/Avi/Chaim heads; check intro, oops and the empty mat are words and white boxes",
+  "words: grammar and length. 'Put each part in its place: 1 hundreds, 2 tens...' (pv2.js:16, and pv2.js:20 '100 is 1 hundreds') plural bug when a digit is 1; sentences over 8 words at pv2.js:16 (11), pv2.js:99 (12), pv2.js:111 (the slip line, 9+). 'stretch' and 'squeeze' are not words a weak reader knows, but they are taught on screen 1",
+  "mistakes: the 'oops' fix item is the same number (352), not a fresh one (pv2.js:130); the wrong-tap line 'That part is right. Check the 5 in 352.' (pv2.js:127) points straight at the answer"
+ ],
+ "change": [
+  "Fix worthPad (pv2.js:25): pick a number whose tens digit is unique, or show the digit in colour and ask 'What is this 6 worth?'. Same rule as worth() at pv2.js:18",
+  "Add 2 mixed items that stretch or squeeze (and keep 2 older ones) at pv2.js:136-141",
+  "Teach or drop tradeSum (pv2.js:28): either one worked screen '300 + 14 = 314' or replace it with a mixed-up squeeze. Make stretch-with-zero consistent: accept 400 + 5 (two parts) or teach '400 + 0 + 5' on teach3",
+  "Big moment: add 1-2 more slips (a slip with a 0 and one with 14 tens), and on a wrong Send draw the pieces the van would get beside the slip (pv4 does this at pv4.js:99). Make big2 a real build: show the pieces, he builds the slip total, not another stretch",
+  "Fix plurals ('1 hundred', 'hundred' vs 'hundreds') in pv2.js:16 and pv2.js:20 with PV.pl; shorten the three long 'why' sentences; make the level forms a fixed order instead of random",
+  "State the skill at the top: first screen or a line under the title 'I can stretch a number and squeeze it back'"
+ ],
+ "upgrade": [
+  "Make the slip the star: Zaidy's slip prints on screen as he stretches, and Dovid reads it out; a wrong stretch shows the pieces that slip really means",
+  "Add a 'beat the clock' rush slip after the check (unlocked by passing) so there is a reason to replay"
+ ],
+ "fit": {
+  "verdict": "Both",
+  "why": "Expanded form (463 = 400 + 60 + 3) and the zero place-holder are a real new idea, so the model, worked examples and I-do/we-do are right. Once taught, stretching and squeezing 12 more numbers is drill and would be faster and more fun as a timed game. Form fits; the one gap is that the zero stretch and 'a part like 14' are used but not taught."
+ },
+ "appeal": {
+  "score": 3,
+  "why": "The oven hook picture, the pieces and the sound and coin feedback are warm and the stretch tiles are a nice tap. But the screens after the hook are white mats, tile rows and keypads, the check intro is plain text, and a wrong Send has no visible result. The 'stretch/squeeze' words are cute but the slip never feels like a real order."
+ },
+ "ready": "Needs work"
+}

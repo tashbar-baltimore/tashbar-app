@@ -15,15 +15,15 @@ Zaidy packs rugelach for Kiddushes, smachos and Tomchei Shabbos. A **box holds 1
 ## Unit 1, Place Value (1.0 MATH.PV.L03, in the boy's order .02, .03, .01, .04)
 | # | I can ... | Builds on | Hands-on big moment | What went wrong? |
 |---|---|---|---|---|
-| 1 (built, sample) | build and read numbers to 999 with hundreds, tens and ones | Gr 1 tens and ones | Pack 3 Kiddush orders (214, 403, 16 trays into 160); a wrong pack shows what the van would bring | Naftali wrote 46 for 4 boxes 6 ones |
-| 2 | stretch a number (463 = 400 + 60 + 3) and squeeze it back; find a missing part | Lesson 1 | Fill packing slips: each slip shows boxes, trays, ones as hundreds + tens + ones; the van takes only matched slips | 400 + 6 written as 46 |
-| 3 | compare two 3-digit numbers place by place with <, >, = | Lessons 1-2 | Tomchei Shabbos can drive: rank the classes; line up the digits, decide at the first place that differs | "More digits that are big wins" (298 vs 312) |
-| 4 | find 10 more, 10 less, 100 more, 100 less in my head, also across a hundred (195 + 10) | Lessons 1-3, Gr 1 ten more | The pushka count: add a tray or a box and predict before you see | 195 + 10 = 1105 / 105 |
+| 1 (built) | build and read numbers to 999 with hundreds, tens and ones | Gr 1 tens and ones | Pack 3 Kiddush orders (214, 403, 16 trays into 160); a wrong pack shows what the van would bring | Naftali wrote 46 for 4 boxes 6 ones |
+| 2 (built) | stretch a number (463 = 400 + 60 + 3) and squeeze it back; find a missing part | Lesson 1 | Fill packing slips: each slip shows boxes, trays, ones as hundreds + tens + ones; the van takes only matched slips | 400 + 6 written as 46 |
+| 3 (built) | compare two 3-digit numbers place by place with <, >, = | Lessons 1-2 | Tomchei Shabbos can drive: rank the classes; line up the digits, decide at the first place that differs | "More digits that are big wins" (298 vs 312) |
+| 4 (built) | find 10 more, 10 less, 100 more, 100 less in my head, also across a hundred (195 + 10) | Lessons 1-3, Gr 1 ten more | The pushka count: add a tray or a box and predict before you see | 195 + 10 = 1105 / 105 |
 
 Each lesson: hook (scene picture), review 2-3, teach 3 screens (2 worked examples with why), together 4 with fading hints and one "Who's right?", practice ladder 12 in 3 levels (fresh item after a miss), big moment 5+ steps, What went wrong?, mixed review 4, check 6 (pass 5, set B after a fail), Done with what he made and one thing to do at home.
 
 ## Next units (from 1.0, same stage and tools)
-2. Add and subtract within 100 (OPS) with the tray-and-ones mat: break a ten, make a ten.
+2. Add and subtract within 100 (OPS) with the tray-and-ones mat. **Built:** Lesson 1 `add1.js` (add with a trade, on the mat and on paper), Lesson 2 `sub1.js` (take away with a break), Lesson 3 `add2.js` (count up on a number line: hops of 10 and 1; 62 − 38 as 38 → 62). Next: 4 word problems (which operation?), 5 three numbers and checking with the other operation.
 3. Add and subtract within 1,000 (OPS) with the same mat: trade a box.
 4. Measurement (MEAS: length, time to 5 minutes, money). 5. Geometry and fractions (GEO). 6. Data (STAT). 7. Odd/even and arrays (NUM).
 

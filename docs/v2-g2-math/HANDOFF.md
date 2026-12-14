@@ -2,6 +2,15 @@
 
 Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Claim: row in `docs/v2-gallery/WORKING.json` (this branch adds the row; account 03's branch `claude/charming-shannon-e36b4o` holds the board file, so merge the row there).
 
+## 2026-12-14 (night): reviews of Lessons 2-4 fixed; Unit 2 Lessons 1-2 built
+- Fresh review (`reviews/g2-pv2..4.json`): overall 3 / 3 / 4, appeal 3 / 3 / 4; pv2 "Needs work" for an ambiguous "What is the 6 worth?" (repeated digit). All findings fixed:
+  - pv2: worth question uses distinct digits; stretch drops a 0 part (600 + 8, as taught); untaught "300 + 14" and "13 tens" removed; 4 slips (5+ steps) with a picture of what the van gets; grammar.
+  - pv3: highlight matches the words; "=" items in practice and the check; "make the biggest" done together first (we5); the smallest-number task always has a 0; shorter lines.
+  - pv4: teach3 picture matches its words; new teach4 "10 less than 403" (break a box); jumpWhy shown on mat misses; breaking a box is no longer called a mistake; shorter lines.
+  - All: today's skill shown at the top of the first screen ("Today: I can ..."); mixed review has 2 items of today's skill; a wrong amount is judged wrong before any "trade" note.
+- Unit 2: `add1` (add with a trade, mat + paper) and `sub1` (take away with a break, mat + paper) built; both in the test.
+- Next (exact): run the test (all 6 lessons), push, republish the look page; fresh review of add1 + sub1; then Unit 2 Lesson 3 (count up on a number line: 47 + ? = 80, 80 - 47).
+
 ## 2026-12-14 (evening): the whole Place Value unit is built
 - Lesson 3 "Load the van" (compare with <, =, >; order 3 numbers; make the biggest/smallest from digit cards) and Lesson 4 "The phone rings" (10/100 more and less, across a hundred, with Break on the mat) are built on the same tools.
 - New tools in `pv.js`: sign, rank, make, pick, pad, digits, stretch; the mat has Break (box -> 10 trays, tray -> 10 ones).

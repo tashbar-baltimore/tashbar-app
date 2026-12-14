@@ -16,23 +16,23 @@
         why: 'Go left to right. The first place that is not the same is the <b>' + PV.PLACE[i] + '</b>.' }; },
     rank: function () { var h = R(2, 8) * 100, a = [h + R(10, 49), h + R(50, 99), (h / 100 + P([-1, 1])) * 100 + R(0, 99)]; while (a[1] === a[0]) a[1]++; a.sort(function () { return Math.random() - .5; });
       return { kind: 'rank', nums: a, n: a.slice().sort(function (x, y) { return x - y; }).join(' < '), short: 'Order ' + a.join(', ') }; },
-    make: function (big) { var d = [R(1, 9), R(0, 9), R(1, 9)]; while (d[0] === d[1] || d[1] === d[2] || d[0] === d[2]) d = [R(1, 9), R(0, 9), R(1, 9)];
+    make: function (big) { var d = [R(1, 9), big ? R(0, 9) : 0, R(1, 9)]; while (d[0] === d[1] || d[1] === d[2] || d[0] === d[2]) d = [R(1, 9), big ? R(0, 9) : 0, R(1, 9)]; d.sort(function () { return Math.random() - .5; });
       var s = d.slice().sort(function (x, y) { return y - x; }), n = big ? +s.join('') : (function () { var u = d.slice().sort(function (x, y) { return x - y; }); if (u[0] === 0) { u[0] = u[1]; u[1] = 0; } return +u.join(''); })();
       return { kind: 'make', digits: d, n: n, say: 'Make the <em>' + (big ? 'biggest' : 'smallest') + '</em> number you can.', short: (big ? 'Biggest' : 'Smallest') + ' from ' + d.join(', '),
-        why: big ? 'Put the biggest digit in the hundreds. Then the next. <b>' + n + '</b>.' : 'Smallest digit in the hundreds, but never 0 first. <b>' + n + '</b>.' }; }
+        why: big ? 'Put the biggest digit in the hundreds. Then the next. <b>' + n + '</b>.' : 'Never 0 first. Smallest other digit, then the 0. <b>' + n + '</b>.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: the hundreds decide', n: 4, gen: function (k) { var p = I.diffH(); return k === 2 ? I.decide(p) : I.sign(p[0], p[1], k === 0); } },
-    { name: 'Level 2: the same hundreds', n: 4, gen: function (k) { var p = I.sameH(); return k === 1 ? I.decide(p) : k === 3 ? I.rank() : I.sign(p[0], p[1]); } },
+    { name: 'Level 2: the same hundreds', n: 4, gen: function (k) { var p = I.sameH(); if (k === 2) { var e = R(1, 9) * 100 + R(0, 9) * 10 + R(0, 9); return I.sign(e, e); } return k === 1 ? I.decide(p) : k === 3 ? I.rank() : I.sign(p[0], p[1]); } },
     { name: 'Level 3: look closely', n: 4, gen: function (k) { if (k === 0) { var p = I.sameHT(); return I.sign(p[0], p[1]); } if (k === 1) { var q = I.trap(); return I.sign(q[0], q[1]); } return k === 2 ? I.make(true) : I.make(false); } }
   ];
-  var checkSet = function () { var a = I.diffH(), b = I.sameH(), c = I.trap(); return [I.sign(a[0], a[1]), I.sign(b[0], b[1]), I.sign(c[0], c[1]), I.decide(I.sameHT()), I.rank(), I.make(true)]; };
+  var checkSet = function () { var a = I.diffH(), b = I.sameH(), c = I.trap(); if (Math.random() < .4) b = [b[0], b[0]]; return [I.sign(a[0], a[1]), I.sign(b[0], b[1]), I.sign(c[0], c[1]), I.decide(I.sameHT()), I.rank(), I.make(true)]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Load the van', run: function (sc) {
     PV.show(sc, STAGE.say('Which order is <em>bigger</em>?') +
       '<div class="scene"><img src="' + PIC.scene + '" alt="Zaidy packs orders into boxes while the boys watch"><div class="side">' +
-      '<p>Zaidy loads the van. The smallest order goes in first.</p><p>Dovid says <b>298</b> beats <b>312</b>.</p><p>It has a 9 and an 8! Is he right?</p></div></div>');
+      '<p>Zaidy loads the van. Smallest order first.</p><p>Dovid says <b>298</b> beats <b>312</b>.</p><p>It has a 9 and an 8! Is he right?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hook2', sec: 'warm', label: 'Load the van', run: function (sc) {
@@ -47,10 +47,10 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'compare', say: 'Grade 1 warm-up: tap the <em>bigger</em> one.', opts: [58, 85], right: 1, why: 'Tens first: 8 tens beat 5 tens. 85 is bigger.', pay: '8 tens beat 5 tens.' }, 'learn', PV.go);
   } });
-  var worked = function (sc, title, a, b, notes, end) {
+  var worked = function (sc, title, a, b, notes, end, lit) {
     var step = 0, x = H(a), y = H(b);
     PV.show(sc, STAGE.say(title) + '<div class="ask2"><div id="wc"></div><ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>');
-    var draw = function () { var row = function (v) { return '<div class="chart">' + v.map(function (d, i) { return '<div class="pl' + (step - 1 === i ? ' lit' : '') + '"><small>' + PV.PLACE[i] + '</small><b>' + d + '</b></div>'; }).join('') + '</div>'; };
+    var draw = function () { var row = function (v) { return '<div class="chart">' + v.map(function (d, i) { return '<div class="pl' + (step > 0 && lit[step - 1] === i ? ' lit' : '') + '"><small>' + PV.PLACE[i] + '</small><b>' + d + '</b></div>'; }).join('') + '</div>'; };
       PV.$('#wc').innerHTML = '<div class="chartwrap">' + row(x) + row(y) + '</div>'; };
     draw();
     var more = function () { step++; draw(); var li = PV.$$('.steps li')[step - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
@@ -58,7 +58,7 @@
     PV.next('Show me', more);
   };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn', run: function (sc) {
-    worked(sc, 'Watch me compare <em>452</em> and <em>437</em>.', 452, 437, ['Line them up. Hundreds: 4 and 4. Same!', 'Tens: 5 and 3. Different! 5 is more.', 'Stop there. The tens decide.', 'So <b>452 is bigger</b>. We never need the ones.'], '452 > 437');
+    worked(sc, 'Watch me compare <em>452</em> and <em>437</em>.', 452, 437, ['Line them up. Hundreds: 4 and 4. Same!', 'Tens: 5 and 3. Different! 5 is more.', 'Stop there. The tens decide.', 'So <b>452 is bigger</b>. We never need the ones.'], '452 > 437', [0, 1, 1, -1]);
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: the signs', run: function (sc) {
     var seen = {}, lines = { '<': '< means less than. 437 < 452.', '=': '= means the same. 452 = 452.', '>': '> means more than. 452 > 437.' };
@@ -66,7 +66,7 @@
     PV.$$('[data-g]').forEach(function (b) { b.onclick = function () { seen[b.dataset.g] = 1; b.classList.add('pick'); PV.info(lines[b.dataset.g]); if (Object.keys(seen).length === 3) { PV.fb('ok', 'The open side faces the bigger number: 452 > 437.'); PV.next(); } }; });
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn', run: function (sc) {
-    worked(sc, 'Watch me compare <em>605</em> and <em>650</em>.', 605, 650, ['Hundreds: 6 and 6. Same!', 'Tens: 0 and 5. 5 is more.', 'The 0 means no trays at all.', 'So <b>605 &lt; 650</b>.'], '605 < 650');
+    worked(sc, 'Watch me compare <em>605</em> and <em>650</em>.', 605, 650, ['Hundreds: 6 and 6. Same!', 'Tens: 0 and 5. 5 is more.', 'The 0 means no trays at all.', 'So <b>605 &lt; 650</b>.'], '605 < 650', [0, 1, 1, -1]);
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'sign', a: 341, b: 329, pics: true, n: '>', say: 'Let\'s compare. Count the trays.', pay: 'Same boxes. 4 trays beat 2: 341 > 329.' }, 'learn', PV.go);
@@ -82,6 +82,9 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, I.sign(563, 568), 'learn', PV.go);
   } });
+  S.push({ id: 'we5', sec: 'together', label: 'Together', run: function (sc) {
+    PV.ask(sc, { kind: 'make', digits: [4, 8, 1], n: 841, say: 'Make the <em>biggest</em>. Biggest digit goes first!', why: 'Biggest first: 8, then 4, then 1. <b>841</b>.', pay: '841: biggest digit in the hundreds.' }, 'learn', PV.go);
+  } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* BIG MOMENT: load the van, smallest order first; then the biggest order from Zaidy's digit cards */
   S.push({ id: 'big', sec: 'build', label: 'Load the van', run: function (sc) {
@@ -92,7 +95,7 @@
       '<div class="slipline" id="van" style="min-height:90px;background:#f6ead1;border-radius:18px;padding:8px">🚚</div>');
     PV.$$('[data-n]').forEach(function (b) { b.onclick = function () {
       var n = +b.dataset.n, want = sorted[got.length];
-      if (n !== want) { STAGE.wrong(b); PV.fb('no', n + ' is not the smallest left. ' + PV.whyCmp(want, n).replace(/^.*?Look/, 'Look')); return; }
+      if (n !== want) { STAGE.wrong(b); PV.fb('no', n + ' is not the smallest left. Try ' + want + '? ' + PV.whyCmp(want, n).replace(/^.*?Look/, 'Look')); return; }
       got.push(n); b.disabled = true; b.classList.add('pick'); STAGE.tone([[500 + got.length * 90, .1, .12, 'sine']]);
       PV.$('#van').innerHTML = '🚚 ' + got.map(function (x) { return '<span class="sl full" style="display:inline-grid;place-items:center;min-width:90px">' + x + '</span>'; }).join('');
       if (got.length === 4) { STAGE.right(b); PV.log.product.push({ who: 'Van loaded', slip: got.join(' &lt; ') }); PV.fb('ok', 'Loaded! ' + got.join(' &lt; ')); PV.next(); }
@@ -120,10 +123,9 @@
     var items = [
       { kind: 'read', n: a, v: H(a), say: 'How many rugelach? Write the number.' },
       { kind: 'stretch', n: b, say: 'Stretch <em>' + b + '</em>.' },
-      { kind: 'squeeze', n: c, say: 'Mixed up! Squeeze it.', show: '<div class="num" style="text-align:center;font-size:56px">' + [H(c)[2], H(c)[0] * 100, H(c)[1] * 10].join(' + ') + '</div>' },
-      { kind: 'build', n: 100 + R(1, 8) * 10, say: 'Pack this number.' }
+      (function () { var p = I.sameH(); return I.sign(p[0], p[1]); })(),
+      I.rank()
     ];
-    items[3].say = 'Pack <em>' + items[3].n + '</em> rugelach.';
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of 4</p>' }); };
     one();
   } });
@@ -140,5 +142,5 @@
       '<div class="home">🏠 <b>At home:</b> find two prices or page numbers. Which is bigger? Say it with "more than".</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-pv3', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-pv3', skill: 'I can compare numbers with &lt;, = and &gt;.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

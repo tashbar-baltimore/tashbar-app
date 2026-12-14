@@ -1,0 +1,53 @@
+{
+ "id": "g2-pv4",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "lesson",
+ "scores": {
+  "skill": 4,
+  "hook": 4,
+  "review": 4,
+  "teach": 3,
+  "together": 4,
+  "practice": 4,
+  "big": 4,
+  "mistakes": 4,
+  "mixed": 3,
+  "check": 4,
+  "walkaway": 4,
+  "pictures": 3,
+  "words": 3
+ },
+ "overall": 4,
+ "minutes": "about 14-17 (about 36 answered items; the mat items and the 4-call big moment take time)",
+ "missing": [
+  "skill: 'I can jump by 10 and 100' only on the Done screen; the hook says '10 more' but never states the skill",
+  "teach: BUG, the picture is one step ahead of the words on teach3 (pv4.js:72). worked() shows frames[step] with note[step-1] (pv4.js:57-59). Frames are [395, 3-10-5 '3?5', 405, 405], so on note 1 ('395 has 9 trays') the picture already shows 10 trays, and on note 2 ('10 trays! Too many') it already shows the trade to 405. The key moment, 'too many, so trade', is never shown. Frames should be [395, 395, 3-10-5, 405]. teach1 and teach2 are aligned",
+  "teach: 10 less across a hundred (305 - 10 = 295, 'break a box') is asked in Level 3 (pv4.js:28 items 2 and 3) and in the check (pv4.js:30 item 4) and in big call 4, but is never taught or done together; the break button first appears in practice. 100 more and 10 less are only shown by symmetry",
+  "practice: 12 items, 3 levels, fixed order (good), but 'changed' (pv4.js:16) is a 4-option text pick and appears in Level 1, Level 2 and the check; the HoS rule is no plain multiple choice in practice. Mat items ignore the lesson's why: the build kind uses PV.whyMat (pv.js:146), not it.why, so matJump's jumpWhy (pv4.js:15) is never shown; a miss says 'You have 3 boxes. 347 needs 2 boxes.' with no 'only the tens change'",
+  "big: 4 calls + the write-the-last-order = 5 steps, 2-3 minutes, and a wrong Send draws the pieces he sent and the right reason (pv4.js:99): the best big moment of the three. Weak spots: big2 (pv4.js:105) repeats call 4 (205 to 195) with the answer shown in the chain; and when he breaks a box to subtract and has 10 trays, the 'Trade them up' message (pv4.js:98, pv.js:145) tells him to undo the break",
+  "mixed: 4 items (read, stretch, sign, words; pv4.js:116-121) and NONE is 10/100 more or less. Today's skill is not mixed in",
+  "pictures: hook photo is the same oven image that opens pv2 (pv2.js:6 and pv4.js:6); pieces are on teach, together and the big moment, which is good; mixed, check intro and oops are text",
+  "words: long 'why' sentences at pv4.js:10 ('9 trays and 1 more makes 10 trays: trade them for a box', 12 words; 'No trays left: break a box into 10 trays, take one', 11), pv4.js:81 (15). 'Grade 1:' label on review 2 (pv4.js:52)"
+ ],
+ "change": [
+  "Fix teach3 frames (pv4.js:72) to [[3,9,5,'395'],[3,9,5,'395'],[3,10,5,'3?5'],[4,0,5,'405']], and add a 4th teach screen or a together item for 10 less across a hundred ('Watch me find 10 less than 305': 0 trays, break a box, 9 trays)",
+  "Mix today's skill into the mixed review: add 2 items (10 more / 100 less) in place of 'words' and 'read' (pv4.js:116-121)",
+  "Show the jump reason on mat misses: let build items use it.why (pv.js:146) or append jumpWhy; reword the break/10-trays messages to 'You broke a box. Now take 1 tray away.'",
+  "Replace the MC 'changed' item with a tap-the-changed-digit item ('Which place changed? Tap it in 563 to 573'), and replace big2 with a fresh chain ('195 to 205 to 105 to ?')",
+  "State the skill at the top; shorten the three 'why' sentences to 8 words or fewer"
+ ],
+ "upgrade": [
+  "Make the phone ring for real: a ringing phone icon and a caller (a customer name) with each call, and let the Kiddush tray picture on Done show the final order of 195",
+  "Add a speed round of 10 rings after the check that earns a streak bonus, so he wants to play again"
+ ],
+ "fit": {
+  "verdict": "Both",
+  "why": "Adding or taking 10 or 100 is a pattern in place value that has to be taught once (only one digit changes, and a 9 or a 0 makes a trade or break); after that it is fast mental math and is best as a game. The tray/box mat on the mat items fits teaching; the keypad items are drill. Form fits, except 10 less across a hundred is practised but not taught."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "The ringing phone, the order that changes under his hands, the pieces on the mat and the 'that is 305' picture on a miss feel like a real job. Hook2 (add a tray, watch the number) is a good tap. The keypad items and the text-only mixed and oops screens are plain."
+ },
+ "ready": "Ready for final review"
+}

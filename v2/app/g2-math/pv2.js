@@ -13,16 +13,16 @@
     stretch: function (n) { return { kind: 'stretch', n: n, short: 'Stretch ' + n }; },
     squeeze: function (n, mix) { var p = parts(n); if (mix) { var q = shuffle(p); if (q.join() === p.join()) q.reverse(); p = q; }
       return { kind: 'squeeze', n: n, say: mix ? 'Mixed up! Squeeze it into one number.' : 'Squeeze it into one number.', show: expr(p), short: p.join(' + '),
-        why: 'Put each part in its place: ' + H(n).join(', ').replace(/^(\d), (\d), (\d)$/, '$1 hundreds, $2 tens, $3 ones') + '. It is <b>' + n + '</b>.' }; },
+        why: 'Each part to its place. It is <b>' + n + '</b>.' }; },
     worth: function (n) { var a = H(n), i = R(0, 2), w = a[i] * [100, 10, 1][i];
       if (!a[i] || a.indexOf(a[i]) !== a.lastIndexOf(a[i])) { n = 100 * R(1, 3) + 10 * R(4, 6) + R(7, 9); a = H(n); w = a[i] * [100, 10, 1][i]; }
       return { kind: 'digits', num: n, right: i, say: 'Tap the digit worth <em>' + w + '</em>.', short: 'In ' + n + ', the digit worth ' + w, n: a[i],
-        why: w + ' is ' + a[i] + ' ' + PV.PLACE[i] + '. Tap the <b>' + a[i] + '</b> in the ' + PV.PLACE[i] + ' place.' }; },
+        why: w + ' is ' + PV.pl(a[i], i) + '. Tap the <b>' + a[i] + '</b> in the ' + PV.PLACE[i] + '.' }; },
     missing: function (n) { var a = H(n), p = [a[0] * 100, a[1] * 10, a[2]], k = a[1] ? R(0, 2) : P([0, 2]); if (!p[k]) k = 0; var ans = p[k];
       var shown = p.map(function (x, i) { return i === k ? '<span style="color:#e0452b">?</span>' : x; }).filter(function (x, i) { return i === k || p[i]; });
       return { kind: 'pad', n: ans, say: 'What part is missing?', show: '<div class="num" style="font-size:48px">' + shown.join(' + ') + ' = ' + n + '</div>', short: shown.join(' + ').replace(/<[^>]+>/g, '') + ' = ' + n,
         why: 'Look at the ' + PV.PLACE[k] + ' in ' + n + ': ' + a[k] + '. The missing part is <b>' + ans + '</b>.' }; },
-    worthPad: function (n) { var a = H(n), i = a[1] ? 1 : 0, w = a[i] * [100, 10, 1][i];
+    worthPad: function (n) { var a = H(n); while (a[0] === a[1] || a[1] === a[2] || a[0] === a[2] || !a[1]) { n = R(1, 9) * 100 + R(1, 9) * 10 + R(1, 9); a = H(n); } var i = 1, w = a[i] * 10;
       return { kind: 'pad', n: w, say: 'What is the ' + a[i] + ' worth?', show: '<div class="num" style="text-align:center">' + n + '</div>', short: 'The ' + a[i] + ' in ' + n,
         why: 'The ' + a[i] + ' is in the ' + PV.PLACE[i] + '. It is worth <b>' + w + '</b>.' }; },
     tradeSum: function () { var h = R(1, 8), t = R(11, 19), n = h * 100 + t;
@@ -31,7 +31,7 @@
   var LEVELS = [
     { name: 'Level 1: stretch and squeeze', n: 4, gen: function () { var n = noZero(); return P([I.stretch, function (n) { return I.squeeze(n, false); }, I.worth])(n); } },
     { name: 'Level 2: an empty place', n: 4, gen: function () { var n = withZero(); return P([I.stretch, function (n) { return I.squeeze(n, false); }, I.missing])(n); } },
-    { name: 'Level 3: mixed up and missing', n: 4, gen: function () { var n = noZero(); return P([function () { return I.squeeze(n, true); }, function () { return I.missing(n); }, function () { return I.worthPad(n); }, I.tradeSum])(); } }
+    { name: 'Level 3: mixed up and missing', n: 4, gen: function () { var n = noZero(); return P([function () { return I.squeeze(n, true); }, function () { return I.missing(n); }, function () { return I.worthPad(n); }, function () { return I.squeeze(withZero(), true); }])(); } }
   ];
   var checkSet = function () { return [I.stretch(noZero()), I.squeeze(noZero(), false), I.squeeze(withZero(), true), I.missing(noZero()), I.worth(noZero()), I.stretch(withZero())]; };
 
@@ -100,18 +100,18 @@
   } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* 6. BIG MOMENT: pack from the slips */
-  var SLIPS = [{ who: 'Siyum at Rabbi Dayan\'s', n: 325, slip: '5 + 300 + 20' }, { who: 'Tomchei Shabbos', n: 904, slip: '900 + 4' }, { who: 'Shua\'s Sheva Brachos', n: 330, slip: '2 hundreds + 13 tens' }];
+  var SLIPS = [{ who: 'Siyum at Rabbi Dayan\'s', n: 325, slip: '5 + 300 + 20' }, { who: 'Tomchei Shabbos', n: 904, slip: '900 + 4' }, { who: 'Shua\'s Sheva Brachos', n: 330, slip: '30 + 300' }, { who: 'The yeshiva', n: 562, slip: '2 + 60 + 500' }];
   var si = 0;
   S.push({ id: 'big', sec: 'build', label: 'Pack from the slips', run: function bigRun(sc) {
     var o = SLIPS[si]; window.__big = o; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Slip ' + (si + 1) + ' of 3. Pack what it says.') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Slip ' + (si + 1) + ' of 4. Pack what it says.') + '</div>' +
       '<p><span class="slip">🧾 ' + o.who + ': <b>' + o.slip + '</b></span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { trade: true, check: 'Send it' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
-      if (val !== o.n) { STAGE.wrong(el); PV.fb('no', 'The van gets <b>' + val + '</b>. The slip says ' + o.slip + ' = ' + o.n + '. ' + PV.whyMat(o.n, v)); return; }
+      if (val !== o.n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(v[0], v[1], v[2], 4) + '</span> The van gets <b>' + val + '</b>. The slip says ' + o.slip + ' = ' + o.n + '. ' + PV.whyMat(o.n, v)); return; }
       if (v[1] > 9 || v[2] > 9) { PV.info('Right amount! Too many pieces. Trade 10 for 1.'); return; }
       STAGE.right(el); PV.log.product.push(o); PV.fb('ok', 'Sent! ' + o.slip + ' = <b>' + o.n + '</b>.'); PV.lock();
-      PV.next(si < 2 ? 'Next slip' : 'Next', function () { si++; if (si < 3) bigRun(sc); else PV.go(); });
+      PV.next(si < 3 ? 'Next slip' : 'Next', function () { si++; if (si < 4) bigRun(sc); else PV.go(); });
     });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Pack from the slips', run: function (sc) {
@@ -135,10 +135,12 @@
     var n1 = withZero(), w = R(1, 9) * 100 + R(1, 9), g = R(2, 8) * 10 + R(1, 9), h0 = R(1, 5) * 100;
     var items = [
       { kind: 'read', n: n1, v: H(n1), say: 'How many rugelach? Write the number.' },
-      { kind: 'words', n: w, say: 'Write this number.', show: '<div class="words">' + PV.words(w) + '</div>' },
+      I.stretch(noZero()),
+      I.squeeze(noZero(), true),
       { kind: 'more10', n: g + 10, places: 2, say: 'What is <em>10 more</em> than ' + g + '?', show: '<div class="num">' + g + ' + 10</div>', why: '10 more: the tens go up by 1. It is <b>' + (g + 10) + '</b>.' },
-      { kind: 'count10', n: h0 + 300, say: 'Count by hundreds. What comes next?', show: '<div class="num" style="font-size:44px">' + h0 + ', ' + (h0 + 100) + ', ' + (h0 + 200) + ', ?</div>', why: 'Each jump adds one hundred. Next is <b>' + (h0 + 300) + '</b>.' }
+      { skip: 1, kind: 'count10', n: h0 + 300, say: 'Count by hundreds. What comes next?', show: '<div class="num" style="font-size:44px">' + h0 + ', ' + (h0 + 100) + ', ' + (h0 + 200) + ', ?</div>', why: 'Each jump adds one hundred. Next is <b>' + (h0 + 300) + '</b>.' }
     ];
+    items = items.filter(function (x) { return !x.skip; });
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of 4</p>' }); };
     one();
   } });
@@ -155,5 +157,5 @@
       '<div class="home">🏠 <b>At home:</b> pick a house number. Stretch it for Abba: hundreds + tens + ones.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-pv2', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-pv2', skill: 'I can stretch a number and squeeze it back.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

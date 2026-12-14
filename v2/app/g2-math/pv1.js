@@ -188,5 +188,5 @@
     window.__pv.done = true;
   } });
   S.forEach(function (s, i) { s.i = i; });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-pv1', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-pv1', skill: 'I can build and read numbers to 999.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

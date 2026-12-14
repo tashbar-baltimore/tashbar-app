@@ -37,8 +37,8 @@
         return '<div class="col' + (hint ? ' hint' : '') + '"><h3>' + PV.PLACE[i] + '</h3><div class="grp">' + s + '</div><div class="cnt">' + (o.counts ? v[i] : '') + '</div></div>';
       };
       var bin = function (i, lab, pic) { return bins[i] ? '<button class="bin" data-add="' + i + '"' + (v[i] >= LIM ? ' disabled' : '') + '>' + pic + '<span><b>' + lab + '</b><small>' + PV.NAME[i][0] + '</small></span></button>' : ''; };
-      host.innerHTML = '<div class="mat"><div class="bins">' + bin(0, '100', '<i class="pc-h"></i>') + bin(1, '10', '<i class="pc-t"></i>') + bin(2, '1', '<i class="pc-o" style="--u:9px"></i>') + '</div>' +
-        '<div class="cols">' + col(0) + col(1) + col(2) + '</div></div>' +
+      host.innerHTML = '<div class="mat"' + (bins.some(function (x) { return x; }) ? '' : ' style="grid-template-columns:1fr"') + '><div class="bins">' + bin(0, '100', '<i class="pc-h"></i>') + bin(1, '10', '<i class="pc-t"></i>') + bin(2, '1', '<i class="pc-o" style="--u:9px"></i>') + '</div>' +
+        (bins[0] || v[0] ? '<div class="cols">' + col(0) : '<div class="cols" style="grid-template-columns:1.3fr 1fr">') + col(1) + col(2) + '</div></div>' +
         '<div class="mat-act"><span>' + (o.trade && v[2] >= 10 ? '<button class="trade" data-tr="2">Trade 10 ones for a tray</button> ' : '') + (o.trade && v[1] >= 10 ? '<button class="trade" data-tr="1">Trade 10 trays for a box</button>' : '') + (o.brk && v[0] > 0 ? ' <button class="trade brk" data-bk="0">Break a box into 10 trays</button>' : '') + (o.brk && v[1] > 0 ? ' <button class="trade brk" data-bk="1">Break a tray into 10 ones</button>' : '') + '</span>' +
         '<button class="st-go" id="matck">' + (o.check || 'Check') + '</button></div>';
       $$('[data-add]', host).forEach(function (b) { b.onclick = function () { v[+b.dataset.add]++; STAGE.tone([[520 + 120 * b.dataset.add, .06, .08, 'sine']]); draw(); }; });
@@ -106,7 +106,7 @@
     if (it.kind === 'sign') return PV.whyCmp(it.a, it.b);
     if (it.kind === 'rank') return 'In order: ' + it.nums.slice().sort(function (x, y) { return x - y; }).join(' &lt; ') + '.';
     if (it.kind === 'build') return PV.whyMat(it.n, PV.hto(ans));
-    if (it.kind === 'stretch') { var a = PV.hto(it.n); return it.n + ' = ' + [a[0] * 100, a[1] * 10, a[2]].join(' + ') + '.'; }
+    if (it.kind === 'stretch') { var a = PV.hto(it.n); return it.n + ' = ' + [a[0] * 100, a[1] * 10, a[2]].filter(function (x) { return x; }).join(' + ') + '.'; }
     return PV.whyNum(it.n, ans);
   };
   /* feedback line */
@@ -118,7 +118,7 @@
     var app = $('#app'), idx = 0, total = L.screens.length;
     PV.log = { practiceMiss: 0, checkA: null, checkB: null, product: [] };
     PV.show = function (sc, html) {
-      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + html + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
+      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + html + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
       STAGE.wire(); window.scrollTo(0, 0);
       var h = $('.st-cmd h1'); if (h) setTimeout(function () { STAGE.speak(h.innerHTML); }, 200);
     };
@@ -130,6 +130,15 @@
   };
 
   /* ONE ITEM, asked on screen. it: {kind, ...}; mode: 'learn' (feedback + pay), 'check' (quiet). done(right, it, answer) */
+  /* a number line from lo to the target with the hops made so far (+10 arcs high and orange, +1 arcs low and blue) and a red dot at "at" */
+  PV.hopline = function (lo, to, at, hops) {
+    var hi = Math.max(to, at), W = 1000, x = function (v) { return 30 + (v - lo) / Math.max(1, hi - lo) * (W - 60); }, arcs = '', p = lo, marks = [lo, to];
+    hops.forEach(function (h) { var x1 = x(p), x2 = x(p + h), big = h >= 10; arcs += '<path d="M' + x1 + ' 70 Q' + (x1 + x2) / 2 + ' ' + (big ? 6 : 38) + ' ' + x2 + ' 70" fill="none" stroke="' + (big ? '#d9822b' : '#4a8fd8') + '" stroke-width="4"/><text x="' + (x1 + x2) / 2 + '" y="' + (big ? 26 : 50) + '" font-size="' + (big ? 20 : 15) + '" text-anchor="middle" font-weight="800">+' + h + '</text>'; p += h; if ((h > 1 || p % 10 === 0) && marks.indexOf(p) < 0) marks.push(p); });
+    if (marks.indexOf(at) < 0) marks.push(at);
+    return '<svg viewBox="0 0 ' + W + ' 110" class="hopline" role="img" aria-label="number line from ' + lo + ' to ' + to + '"><line x1="20" y1="70" x2="' + (W - 20) + '" y2="70" stroke="#3a2400" stroke-width="4"/>' + arcs +
+      marks.map(function (v) { return '<line x1="' + x(v) + '" y1="60" x2="' + x(v) + '" y2="80" stroke="#3a2400" stroke-width="4"/><text x="' + x(v) + '" y="104" font-size="' + (v === lo || v === to ? 24 : 18) + '" font-weight="800" text-anchor="middle" fill="' + (v === to ? '#2e7a3c' : '#3a2400') + '">' + v + '</text>'; }).join('') +
+      '<circle cx="' + x(at) + '" cy="70" r="11" fill="#e0452b"/></svg>';
+  };
   PV.ask = function (sc, it, mode, done, extra) {
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
     var head = (extra && extra.head) || '';
@@ -142,9 +151,23 @@
     if (it.kind === 'build') {
       PV.show(sc, head + STAGE.say(it.say || ('Build <em>' + it.n + '</em>.')) + '<div id="w"></div>');
       PV.mat($('#w'), { counts: it.counts, hint: it.hint ? PV.hto(it.n) : null, bins: it.bins, trade: it.trade !== false, brk: it.brk, start: it.start }, function (v, el) {
-        if (v[0] > 9 || v[1] > 9 || v[2] > 9) { PV.info('10 in one place? Trade them up.'); return; }
-        var val = v[0] * 100 + v[1] * 10 + v[2]; finish(val === it.n, val, el, PV.whyMat(it.n, v));
+        var val = v[0] * 100 + v[1] * 10 + v[2];
+        if ((v[0] > 9 || v[1] > 9 || v[2] > 9) && val === it.n) { PV.info('Right amount! Now trade 10 for 1.'); return; }
+        finish(val === it.n, val, el, it.why || PV.whyMat(it.n, v));
       });
+      return;
+    }
+    if (it.kind === 'story') {   /* a word problem: read it, choose add or take away, then solve */
+      PV.show(sc, head + STAGE.say(it.say || 'Read it. Add or take away?') + '<div class="story">' + (it.pic ? '<img src="' + it.pic + '" alt="">' : '') + '<div>' + it.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>' +
+        '<div class="opbtns"><button class="pk" data-op="+">+ Add</button><button class="pk" data-op="-">− Take away</button></div><div id="w"></div>');
+      $$('[data-op]').forEach(function (b) { b.onclick = function () {
+        if ($('#w').innerHTML) return;
+        var ok = b.dataset.op === it.op; b.classList.add(ok ? 'pick' : 'nope');
+        if (!ok) { finish(false, b.dataset.op, b, it.whyOp || it.why); return; }
+        STAGE.tone([[660, .06, .08, 'sine']]);
+        $('#w').innerHTML = '<div class="num" style="text-align:center">' + it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ?</div><div id="w2"></div>';
+        PV.pad($('#w2'), function (val, el) { finish(val === it.n, val, el, it.why); });
+      }; });
       return;
     }
     if (it.kind === 'pick') {   /* choose the reason: big text buttons */
@@ -188,6 +211,17 @@
       };
       drawM(); return;
     }
+    if (it.kind === 'hop') {   /* count up on a number line with +10 and +1 hops from it.from to it.to, then say how far */
+      var at = it.from, hops = [];
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="hl"></div><div class="hopbtns"><button class="trade" data-h="10">Hop +10</button><button class="trade" data-h="1">Hop +1</button><button class="trade brk" data-h="u">Undo</button></div><div id="w"></div>');
+      var drawH = function () {
+        $('#hl').innerHTML = PV.hopline(it.from, it.to, at, hops);
+        if (at === it.to && !$('#w').innerHTML) { PV.info('You landed on ' + it.to + '! How far did you hop?'); PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('Add your hops: <b>' + it.n + '</b>.')); }); }
+        if (at > it.to) PV.info('Too far! Undo a hop.');
+      };
+      $$('[data-h]').forEach(function (b) { b.onclick = function () { if (at === it.to) return; var h = b.dataset.h; if (h === 'u') { if (hops.length) at -= hops.pop(); } else { hops.push(+h); at += +h; STAGE.tone([[500 + hops.length * 30, .06, .08, 'sine']]); } drawH(); }; });
+      drawH(); return;
+    }
     if (it.kind === 'pad') {
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + (it.show || '') + '</div><div id="w"></div></div>');
       PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); });
@@ -201,10 +235,10 @@
       return;
     }
     if (it.kind === 'stretch') {   /* fill the slip ___ + ___ + ___ from worth tiles */
-      var a3 = PV.hto(it.n), want = a3.map(function (d, i) { return d * [100, 10, 1][i]; }), tiles = [];
-      a3.forEach(function (d) { var opts = d ? [d, d * 10, d * 100] : [0]; opts.forEach(function (x) { if (tiles.indexOf(x) < 0) tiles.push(x); }); });
+      var a3 = PV.hto(it.n), want = a3.map(function (d, i) { return d * [100, 10, 1][i]; }).filter(function (x) { return x; }), tiles = [];
+      a3.forEach(function (d) { if (!d) return; [d, d * 10, d * 100].forEach(function (x) { if (tiles.indexOf(x) < 0) tiles.push(x); }); });
       tiles.sort(function () { return Math.random() - .5; });
-      var slot = [null, null, null];
+      var slot = want.map(function () { return null; });
       PV.show(sc, head + STAGE.say(it.say || ('Stretch <em>' + it.n + '</em>.')) + (it.show || '<div class="num" style="text-align:center">' + it.n + '</div>') + '<div id="w"></div>');
       var drawS = function () {
         $('#w').innerHTML = '<div class="slipline">' + slot.map(function (x, i) { return '<button class="sl' + (x == null ? '' : ' full') + '" data-s="' + i + '">' + (x == null ? '?' : x) + '</button>'; }).join('<b>+</b>') + '</div>' +
@@ -213,9 +247,9 @@
         $$('[data-s]', $('#w')).forEach(function (b) { b.onclick = function () { slot[+b.dataset.s] = null; drawS(); }; });
         $$('[data-v]', $('#w')).forEach(function (b) { b.onclick = function () { var k = slot.indexOf(null); if (k < 0) return; slot[k] = +b.dataset.v; STAGE.tone([[600, .05, .08, 'sine']]); drawS(); }; });
         $('#slck').onclick = function (e) {
-          if (slot.indexOf(null) >= 0) { PV.info('Fill all three parts.'); return; }
+          if (slot.indexOf(null) >= 0) { PV.info('Fill every part.'); return; }
           var ok = slot.slice().sort(function (x, y) { return x - y; }).join() === want.slice().sort(function (x, y) { return x - y; }).join(), why = '';
-          if (!ok) { for (var i = 0; i < 3; i++) if (slot.indexOf(want[i]) < 0) { why = 'The ' + a3[i] + ' is in the ' + PV.PLACE[i] + '. It is worth <b>' + want[i] + '</b>.'; break; }
+          if (!ok) { for (var i = 0; i < 3; i++) { var wi = a3[i] * [100, 10, 1][i]; if (wi && slot.indexOf(wi) < 0) { why = 'The ' + a3[i] + ' is in the ' + PV.PLACE[i] + '. It is worth <b>' + wi + '</b>.'; break; } }
             why += ' ' + it.n + ' = ' + want.join(' + ') + '.'; }
           finish(ok, slot.slice(), e.currentTarget, why);
         };
@@ -231,7 +265,7 @@
       finish(ok, val, el, it.why || PV.whyNum(it.n, val));
     });
   };
-  PV.lock = function () { $$('#w button, .cards button, .chart .pl, .digits button, .signs button, .picks button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
+  PV.lock = function () { $$('#w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
 
   /* PRACTICE LADDER: levels [{name, n, gen()}]; a miss explains, then a fresh item at the same level (at most 2 fresh items a slot) */
   PV.ladder = function (sc, levels, done) {

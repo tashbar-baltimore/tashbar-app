@@ -7,7 +7,7 @@
   var WORD = { '10': '10 more', '100': '100 more', '-10': '10 less', '-100': '100 less' };
   var jumpWhy = function (n, d) {
     var m = n + d, a = H(n), b = H(m), pl = Math.abs(d) === 100 ? 0 : 1;
-    if (pl === 1 && a[0] !== b[0]) return d > 0 ? a[1] + ' trays and 1 more makes 10 trays: trade them for a box. <b>' + m + '</b>.' : 'No trays left: break a box into 10 trays, take one. <b>' + m + '</b>.';
+    if (pl === 1 && a[0] !== b[0]) return d > 0 ? '10 trays now! Trade them for a box. <b>' + m + '</b>.' : 'No trays! Break a box. Take one tray. <b>' + m + '</b>.';
     return WORD[d] + ': only the ' + PV.PLACE[pl] + ' change, ' + a[pl] + ' to ' + b[pl] + '. <b>' + m + '</b>.';
   };
   var I = {
@@ -69,8 +69,12 @@
       ['100 less means one box less.', 'Take a box away: 5 hundreds become 4.', 'The tens and ones stay.', 'So 100 less than 512 is <b>412</b>.'], '512 − 100 = 412');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: across a hundred', run: function (sc) {
-    worked(sc, 'Watch me find <em>10 more</em> than 395.', [[3, 9, 5, '395'], [3, 10, 5, '3?5'], [4, 0, 5, '405'], [4, 0, 5, '405']],
+    worked(sc, 'Watch me find <em>10 more</em> than 395.', [[3, 9, 5, '395'], [3, 9, 5, '395'], [3, 10, 5, '3?5'], [4, 0, 5, '405'], [4, 0, 5, '405']],
       ['395 has 9 trays.', 'Add a tray: 10 trays! Too many.', 'Trade 10 trays for a box.', 'So 10 more than 395 is <b>405</b>.'], '395 + 10 = 405');
+  } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: break a box', run: function (sc) {
+    worked(sc, 'Watch me find <em>10 less</em> than 403.', [[4, 0, 3, '403'], [4, 0, 3, '403'], [3, 10, 3, '403'], [3, 9, 3, '393'], [3, 9, 3, '393']],
+      ['403 has no trays to take!', 'Break a box into 10 trays.', 'Now take one tray away.', 'So 10 less than 403 is <b>393</b>.'], '403 − 10 = 393');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'build', n: 273, start: [2, 6, 3], counts: true, hint: true, brk: true, say: 'This is 263. Show <em>10 more</em>. The glow helps.', pay: 'One more tray: 273.' }, 'learn', PV.go);
@@ -78,7 +82,7 @@
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
     PV.ask(sc, { kind: 'who', say: '10 more than 195? <em>Who\'s right?</em>', show: '<div class="num" style="text-align:center">195 + 10</div>',
       opts: [{ name: 'Chaim', say: '196', pic: PIC.chaim }, { name: 'Avi', say: '205', pic: PIC.avi }], right: 1,
-      why: '196 is only 1 more. 10 more is a tray: 9 trays + 1 = 10 trays, a new box. <b>205</b>.', pay: 'Avi traded 10 trays for a box: 205.' }, 'learn', PV.go);
+      why: '196 is only 1 more. 10 trays make a new box: <b>205</b>.', pay: 'Avi traded 10 trays for a box: 205.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, { kind: 'jump', n: 508, say: '<em>100 less</em> than 608? Only the hundreds change.', show: '<div class="num" style="text-align:center">608 − 100</div>', why: 'One box less: 6 hundreds become 5. <b>508</b>.', pay: '6 hundreds became 5: 508.' }, 'learn', PV.go);
@@ -95,8 +99,8 @@
       '<p><span class="slip">☎️ The order is <b>' + cur + '</b>. Change it.</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { trade: true, brk: true, start: H(cur), check: 'Send it' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
-      if (v[0] > 9 || v[1] > 9 || v[2] > 9) { PV.info('10 in one place? Trade them up.'); return; }
       if (val !== target) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(v[0], v[1], v[2], 4) + '</span> That is ' + val + '. ' + jumpWhy(cur, d)); return; }
+      if (v[0] > 9 || v[1] > 9 || v[2] > 9) { PV.info('Right amount! Now trade 10 for 1.'); return; }
       STAGE.right(el); PV.log.product.push({ who: WORD[d], slip: cur + ' → ' + target }); PV.fb('ok', 'Sent! ' + cur + ' → <b>' + target + '</b>.'); PV.lock();
       PV.next(ci < 3 ? 'Next call' : 'Next', function () { cur = target; ci++; if (ci < 4) bigRun(sc); else PV.go(); });
     });
@@ -115,10 +119,10 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var a = R(1, 9) * 100 + R(1, 9) * 10, b = R(2, 9) * 100 + R(1, 9) * 10 + R(1, 9), c = R(1, 4) * 100 + R(0, 9) * 10 + R(0, 9), e = c + R(1, 4) * 100;
     var items = [
-      { kind: 'read', n: a, v: H(a), say: 'How many rugelach? Write the number.' },
+      I.cross(true),
       { kind: 'stretch', n: b, say: 'Stretch <em>' + b + '</em>.' },
       { kind: 'sign', a: e, b: c, n: '>', say: 'Tap the right sign.' },
-      { kind: 'words', n: b - 1, say: 'Write this number.', show: '<div class="words">' + PV.words(b - 1) + '</div>' }
+      I.changed()
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of 4</p>' }); };
     one();
@@ -136,5 +140,5 @@
       '<div class="home">🏠 <b>At home:</b> say a number to Abba. He says 10 more. You say 100 more!</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-pv4', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-pv4', skill: 'I can find 10 or 100 more and less.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();
