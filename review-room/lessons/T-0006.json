@@ -70,7 +70,7 @@
    "pic": "core-c45-b2-cover",
    "alt": "Two camp boys stand on a high rock at dawn beside an orange poncho and an arrow of white stones.",
    "title": "Lost on the Ridge Trail",
-   "say": "Bunk Daled is going on the big hike. Anyone can say what happened. A real reader can prove it. Read the first two chapters and build the file on Tzvi Hirsch and Avrumi, with proof.",
+   "say": "Bunk Daled is going on the big hike. A real reader proves what happened. Read chapters 1 and 2. Build the file on Tzvi Hirsch and Avrumi.",
    "button": "Open the file"
   },
   {
@@ -206,7 +206,22 @@
     "pickHint": "Weather words are about the sky. What did Avrumi see when he looked up?",
     "hint": "Find the words that tell what the sky looked like in the morning.",
     "kind": "right there, other words",
-    "showWhy": "A pale blue sky with small puffy clouds is a calm, clear morning."
+    "showWhy": "A pale blue sky with small puffy clouds is a calm, clear morning.",
+    "twin": {
+     "text": "Shmuel woke up early on the day of the trip. He looked out the window. The sky was bright blue from end to end. Not one leaf moved on the big oak tree.",
+     "q": "What was the weather when the day began?",
+     "choices": [
+      "Clear and still",
+      "Dark and stormy",
+      "Windy and wet"
+     ],
+     "answer": "Clear and still",
+     "proof": [
+      "The sky was bright blue from end to end.",
+      "Not one leaf moved on the big oak tree."
+     ],
+     "hint": "Find the words about the sky and the leaves."
+    }
    }
   },
   {
@@ -229,7 +244,21 @@
     "pickHint": "Reb Akiva gives rules with numbers. Which rule is about not getting lost?",
     "hint": "Find the rule about getting lost. What must you be able to see?",
     "showWhy": "Rule two: as long as you can see a blue mark, you are not lost.",
-    "kind": "right there, other words"
+    "kind": "right there, other words",
+    "twin": {
+     "text": "Before the swim, the lifeguard gave one rule. “Stay inside the ropes,” he said. “If you can touch a rope, you are in the safe part of the lake.”",
+     "q": "How can a swimmer tell he is still safe?",
+     "choices": [
+      "He can still touch a rope.",
+      "He can see the lifeguard's chair.",
+      "He swims as fast as he can."
+     ],
+     "answer": "He can still touch a rope.",
+     "proof": [
+      "“If you can touch a rope, you are in the safe part of the lake.”"
+     ],
+     "hint": "Find the rule. What must a swimmer be able to touch?"
+    }
    },
    "title": "Reb Akiva gives the trail rules."
   },
@@ -253,7 +282,21 @@
     "pickHint": "Nosson says Reb Akiva knows the way. Does Avrumi stop drawing? What does he say?",
     "hint": "Avrumi's own words tell why he draws. Find what he says.",
     "kind": "inference + proof (trap: doesn't trust)",
-    "showWhy": "He draws so he knows the way back, even though Reb Akiva knows it. That is planning ahead."
+    "showWhy": "He draws so he knows the way back, even though Reb Akiva knows it. That is planning ahead.",
+    "twin": {
+     "text": "Before the long drive, Pinny packed two extra snacks and a bottle of water. “We will stop for lunch,” said his brother. “I know,” said Pinny. “But what if we get stuck in traffic?”",
+     "q": "What do the snacks show about Pinny?",
+     "choices": [
+      "He gets ready for what might go wrong.",
+      "He is very hungry right now.",
+      "He does not like the lunch stop."
+     ],
+     "answer": "He gets ready for what might go wrong.",
+     "proof": [
+      "“But what if we get stuck in traffic?”"
+     ],
+     "hint": "Pinny's own words tell why he packs. Find what he asks."
+    }
    }
   },
   {
@@ -279,7 +322,22 @@
     "slot": "sign",
     "fill": "a flat-topped cloud",
     "kind": "right there + inference (trouble = storm)",
-    "showWhy": "The cloud's top went flat, and Abba said a flat top means trouble."
+    "showWhy": "The cloud's top went flat, and Abba said a flat top means trouble.",
+    "twin": {
+     "text": "The pond was hard and white in the morning. By noon the sun was warm. Gedalya saw dark cracks spread across the ice. Water pooled on top. Rebbe had said, “Dark cracks mean the ice is melting.”",
+     "q": "What warned Gedalya that the ice was not safe?",
+     "choices": [
+      "The ice was starting to melt.",
+      "The pond was white in the morning.",
+      "The water was very cold."
+     ],
+     "answer": "The ice was starting to melt.",
+     "proof": [
+      "Gedalya saw dark cracks spread across the ice.",
+      "Rebbe had said, “Dark cracks mean the ice is melting.”"
+     ],
+     "hint": "Compare the ice in the morning with the ice at noon. Then find what Rebbe said."
+    }
    },
    "picAfter": true
   },
@@ -343,7 +401,21 @@
     "pickHint": "The story tells why right out. Find the sentence about how he felt.",
     "hint": "Find what saying it loudly did for him.",
     "kind": "right there (said outright)",
-    "showWhy": "Saying it loudly made him less nervous: braver."
+    "showWhy": "Saying it loudly made him less nervous: braver.",
+    "twin": {
+     "text": "The classroom was dark during the fire drill. Meir hummed a niggun softly. Humming made the dark feel less scary to him.",
+     "q": "Why did Meir hum in the dark?",
+     "choices": [
+      "It calmed his fear.",
+      "The teacher asked him to hum.",
+      "He was practicing for a concert."
+     ],
+     "answer": "It calmed his fear.",
+     "proof": [
+      "Humming made the dark feel less scary to him."
+     ],
+     "hint": "Find what humming did for him."
+    }
    }
   },
   {
@@ -405,7 +477,22 @@
     "pickHint": "Remember the start: Tzvi Hirsch ran everywhere. Is this the same boy?",
     "hint": "Look at what he does the second the cap flies. Does he stop, or go?",
     "kind": "inference across chapters",
-    "showWhy": "He ran after it without a word, just like he runs everywhere."
+    "showWhy": "He ran after it without a word, just like he runs everywhere.",
+    "twin": {
+     "text": "Yehuda always counts his change twice. At the store, the man gave him two coins. Yehuda stopped. He counted them once, then once again, before he left.",
+     "q": "Does this fit what you know about Yehuda?",
+     "choices": [
+      "Yes: he checks things with care.",
+      "No: he usually rushes out fast.",
+      "No: he never looks at money."
+     ],
+     "answer": "Yes: he checks things with care.",
+     "proof": [
+      "Yehuda always counts his change twice.",
+      "He counted them once, then once again, before he left."
+     ],
+     "hint": "What does he always do? Does he do it here?"
+    }
    },
    "picAfter": true
   },
@@ -478,7 +565,21 @@
      "label": "Shimon felt:",
      "icon": "who",
      "kind": "inference + proof",
-     "showWhy": "He got ready and ran out to help. He was eager."
+     "showWhy": "He got ready and ran out to help. He was eager.",
+     "twin": {
+      "text": "Mendy saw Zeidy raking the big yard. He dropped his book on the couch. He grabbed his coat and raced outside to get a rake.",
+      "q": "How did Mendy feel about helping Zeidy?",
+      "choices": [
+       "He was eager to help.",
+       "He wanted to keep reading.",
+       "He was too tired to rake."
+      ],
+      "answer": "He was eager to help.",
+      "proof": [
+       "He grabbed his coat and raced outside to get a rake."
+      ],
+      "hint": "Actions show feelings. What did Mendy do, and how fast?"
+     }
     },
     {
      "q": "What made Shimon carry his shovel to the neighbor's house?",
@@ -497,7 +598,22 @@
      "label": "Why he went:",
      "icon": "glass",
      "kind": "inference (clue + what I know); trap: called him over",
-     "showWhy": "An old man with a cane cannot shovel snow. Shimon saw that and went to help."
+     "showWhy": "An old man with a cane cannot shovel snow. Shimon saw that and went to help.",
+     "twin": {
+      "text": "Down the block, an old man stood by his car. His hand was in a big cast. A big box of food sat on the curb next to him. Ari walked over and picked up the box.",
+      "q": "What made Ari pick up the box?",
+      "choices": [
+       "He saw a man who could not lift it.",
+       "The man asked Ari to carry it.",
+       "Ari wanted to see what was in it."
+      ],
+      "answer": "He saw a man who could not lift it.",
+      "proof": [
+       "His hand was in a big cast.",
+       "A big box of food sat on the curb next to him."
+      ],
+      "hint": "Did the man ask for help? Look at what is wrong with his hand."
+     }
     }
    ]
   },
@@ -651,7 +767,8 @@
   ],
   "fixedAfterScoring": [
    "\"He holds up two fingers\" replaced by \"Blow the whistle three times.\" (true, but for trouble).",
-   "Cap page has a title naming the cap; \"Mr.\" no longer splits a sentence in the player."
+   "Cap page has a title naming the cap; \"Mr.\" no longer splits a sentence in the player.",
+   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied."
   ]
  }
 }

@@ -70,7 +70,7 @@
    "pic": "core-c45-b4-ch3-microfilm",
    "alt": "A father and five boys crowd around an old machine in a library, reading a page of an old newspaper on its screen.",
    "title": "The Great Fire, Built Two Ways",
-   "say": "In 1904, a great fire burned Baltimore. Read about it as a play and as a poem. Every scene and stanza has a job. Find each job, and how the parts fit.",
+   "say": "In 1904, a great fire burned Baltimore. Read it as a play and a poem. Find the job of each scene and stanza.",
    "button": "Open the blueprint"
   },
   {
@@ -110,7 +110,7 @@
     "choices": [
      "Time order: the steps for building a sukkah",
      "Problem and solution: a trouble, and a fix that worked",
-     "Compare: two different sukkahs"
+     "Compare: how two families built different sukkahs"
     ],
     "answer": "Problem and solution: a trouble, and a fix that worked",
     "proof": [
@@ -190,7 +190,7 @@
     "q": "Scene 1 ends here. What job do its last lines do?",
     "choices": [
      "They show the fire starting to go out.",
-     "They tell where the fire first began.",
+     "They tell where and when the fire first began downtown.",
      "They end on trouble: the hose won't go on."
     ],
     "answer": "They end on trouble: the hose won't go on.",
@@ -435,7 +435,7 @@
     "choices": [
      "It gives the big idea: helping in hard times turns strangers into family.",
      "It tells that every city fixed its hoses.",
-     "It brings a new problem: the river."
+     "It brings a new problem: the river is rising fast and the hoses are gone."
     ],
     "answer": "It gives the big idea: helping in hard times turns strangers into family.",
     "proof": [
@@ -628,7 +628,7 @@
      "choices": [
       "Stanza 2: the hot day comes to an end.",
       "Stanza 4: the stars come out.",
-      "Stanza 1: the hawk flies away."
+      "Stanza 1: the hawk flies away from the hot, still sand."
      ],
      "answer": "Stanza 2: the hot day comes to an end.",
      "proof": [
@@ -700,7 +700,7 @@
     "choices": [
      "It sets the scene: who and where.",
      "It gives the big idea: trouble can be solved.",
-     "It brings a new problem."
+     "It brings a new problem that the family cannot fix."
     ],
     "answer": "It gives the big idea: trouble can be solved.",
     "proof": [
@@ -761,7 +761,8 @@
    "5. Desert Night: ask 3 answer now 'In the cool dark, life starts stirring again.'; ask 2 proof adds the sunset sky lines.",
    "6. Because answer tile now a conclusion: 'It shows that something good came out of the disaster'.",
    "7. Review text now matches its picture: Abba screws each wall panel tight to the frame (picAfter kept).",
-   "8. Blocks twin poem fixed: 'and down came every piece.'"
+   "8. Blocks twin poem fixed: 'and down came every piece.'",
+   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied."
   ]
  }
 }

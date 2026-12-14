@@ -67,7 +67,7 @@
    "pic": "g3-clock-cover",
    "alt": "Five boys stand in the snow in front of the shul tower clock at sunset. A black feather floats in the air.",
    "title": "The Case of the Tower Clock",
-   "say": "The shul clock keeps stopping, and Chanukah starts in ten days. The Shabbos Street Club wants to know why. A good detective does not just guess. He proves it. Read chapters 1 to 3 and prove every answer from the book.",
+   "say": "The shul clock keeps stopping. Why? A good detective does not guess. He proves it. Read chapters 1 to 3.",
    "button": "Open the case"
   },
   {
@@ -241,7 +241,22 @@
     "pickHint": "What does a broken clock do? What did this clock do?",
     "hint": "Find Naftali's reason. Compare a broken clock with this one.",
     "showWhy": "A broken clock stays broken. This one starts with a push, so it is not just broken.",
-    "kind": "pick and prove (reason)"
+    "kind": "pick and prove (reason)",
+    "twin": {
+     "text": "Moshe's bike light went dark. “It is broken,” said Eli. Moshe tapped it once. The light came on and stayed on. A broken light stays dark when you tap it.",
+     "q": "Why is Moshe sure the light is not broken?",
+     "choices": [
+      "It came on after one tap.",
+      "It went dark on the ride home.",
+      "Eli said it was broken."
+     ],
+     "answer": "It came on after one tap.",
+     "proof": [
+      "The light came on and stayed on.",
+      "A broken light stays dark when you tap it."
+     ],
+     "hint": "What does a broken light do? What did this light do?"
+    }
    }
   },
   {
@@ -265,7 +280,22 @@
     "pickHint": "Did someone really look at the gears? What did he find?",
     "hint": "A know comes from someone who looked. Find who looked and what he said.",
     "showWhy": "Zeidy looked at every gear and found nothing wrong. That is a know.",
-    "kind": "know or think"
+    "kind": "know or think",
+    "twin": {
+     "text": "“The ice is thick,” said Yossi. “I think we can skate.” Abba went to the pond. He cut a small hole. He measured the ice. “It is five inches thick,” he said. “That is safe.”",
+     "q": "Do the boys KNOW the ice is safe, or only THINK so?",
+     "choices": [
+      "They know. Abba measured it.",
+      "They only think so. Yossi guessed.",
+      "They know. It has been cold all week."
+     ],
+     "answer": "They know. Abba measured it.",
+     "proof": [
+      "He measured the ice.",
+      "“It is five inches thick,” he said."
+     ],
+     "hint": "A know comes from someone who checked. Find who checked."
+    }
    }
   },
   {
@@ -290,7 +320,22 @@
     "showWhy": "On the sill lay a long, shiny black feather. Birds leave feathers.",
     "slot": "what",
     "fill": "a black feather",
-    "kind": "pick and prove"
+    "kind": "pick and prove",
+    "twin": {
+     "text": "The cookies were gone from the plate. Ari looked under the table. There lay a soft gray hair. Next to it was one small paw print.",
+     "q": "What clue did Ari find under the table?",
+     "choices": [
+      "Something a pet left behind",
+      "Something Ima left behind",
+      "A crumb from the cookies"
+     ],
+     "answer": "Something a pet left behind",
+     "proof": [
+      "There lay a soft gray hair.",
+      "Next to it was one small paw print."
+     ],
+     "hint": "Follow Ari. Find what he saw under the table."
+    }
    },
    "picAfter": true
   },
@@ -314,7 +359,22 @@
     "pickHint": "Weather words tell about the sky and the light.",
     "hint": "Find the words about the sky and the light that afternoon.",
     "showWhy": "The sun was shining, and the light was so bright they squinted.",
-    "kind": "pick and prove"
+    "kind": "pick and prove",
+    "twin": {
+     "text": "The game was called off. Rain beat on the windows. Gray clouds hid the sun. The wind bent the trees in the yard.",
+     "q": "What was the weather like when the game was called off?",
+     "choices": [
+      "Rainy and windy",
+      "Bright and sunny",
+      "Cold and snowy"
+     ],
+     "answer": "Rainy and windy",
+     "proof": [
+      "Rain beat on the windows.",
+      "The wind bent the trees in the yard."
+     ],
+     "hint": "Find the words about the sky, the rain and the wind."
+    }
    },
    "picAfter": true
   },
@@ -337,8 +397,23 @@
     ],
     "pickHint": "When does the clock stop? Who would see a climber then?",
     "hint": "Proof must fit the time the clock stops. When does it stop?",
-    "showWhy": "The clock stops in the afternoon, when the whole street can see the tower. Nobody could climb up without being seen.",
-    "kind": "pick and prove (knock out a guess)"
+    "showWhy": "It stops in the afternoon, when the whole street sees the tower. A climber would be seen.",
+    "kind": "pick and prove (knock out a guess)",
+    "twin": {
+     "text": "Someone rang the bell at night. “A boy did it for fun,” said Dovi. Shmuli shook his head. “It rings at two in the morning. Every boy on this street is asleep then.”",
+     "q": "Shmuli crosses out Dovi's idea. What is his proof?",
+     "choices": [
+      "No boy is awake then to do it.",
+      "Boys are out playing at that time.",
+      "The bell is too high to reach."
+     ],
+     "answer": "No boy is awake then to do it.",
+     "proof": [
+      "It rings at two in the morning.",
+      "Every boy on this street is asleep then."
+     ],
+     "hint": "Proof must fit the time the bell rings. When does it ring?"
+    }
    }
   },
   {
@@ -469,7 +544,22 @@
      "slot": "think",
      "icon": "what",
      "label": "Proved?",
-     "kind": "know or think"
+     "kind": "know or think",
+     "twin": {
+      "text": "The ball was on the roof. “It must have been the wind,” said Gavriel. Nobody saw how it got there. Nobody saw it fly up.",
+      "q": "Is Gavriel's idea proved?",
+      "choices": [
+       "No. It is only his guess.",
+       "Yes. The ball is on the roof.",
+       "Yes. It was a windy day."
+      ],
+      "answer": "No. It is only his guess.",
+      "proof": [
+       "“It must have been the wind,” said Gavriel.",
+       "Nobody saw how it got there."
+      ],
+      "hint": "Must have is like maybe: a guess. Find his words."
+     }
     },
     {
      "q": "What does Chaim know about the kite?",
@@ -638,7 +728,8 @@
   "mustFix": [],
   "fixedAfterScoring": [
    "Chaim knock-out wrong choice is now \"It stops in the morning, when nobody is out.\" (the text rules it out).",
-   "Check Q1: Dovid says \"I bet a rabbit took them\", so he must reason, not spot \"maybe\"."
+   "Check Q1: Dovid says \"I bet a rabbit took them\", so he must reason, not spot \"maybe\".",
+   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied."
   ]
  }
 }

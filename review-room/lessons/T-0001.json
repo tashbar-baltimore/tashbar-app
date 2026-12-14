@@ -157,7 +157,13 @@
     "showWhy": "At lunch is a time. That is when.",
     "slot": "when",
     "fill": "at lunch",
-    "kind": "when, other words"
+    "kind": "when, other words",
+    "twin": {
+     "text": "At six, Dov ran to the den. His red cap was gone!",
+     "q": "When did Dov find his cap was gone?",
+     "answer": "At six",
+     "hint": "When is a time. Find the time word."
+    }
    }
   },
   {
@@ -177,7 +183,13 @@
     "slot": "what",
     "fill": "pink frosting",
     "clue": true,
-    "kind": "what + it (clue)"
+    "kind": "what + it (clue)",
+    "twin": {
+     "text": "Ben had a cup. It had a bit of milk in it.",
+     "q": "What was in the cup?",
+     "answer": "a bit of milk",
+     "hint": "It points back to the cup. What did it have?"
+    }
    },
    "picAfter": true
   },
@@ -192,7 +204,13 @@
     "answer": "on the rug",
     "hint": "Where is a place. Find the words that tell where Shmuli sat.",
     "showWhy": "Shmuli sat on the rug. That is a place.",
-    "kind": "where"
+    "kind": "where",
+    "twin": {
+     "text": "Sam had a hat. He sat on the deck with his dog.",
+     "q": "Where did Sam sit?",
+     "answer": "on the deck",
+     "hint": "Where is a place. Find the place words."
+    }
    },
    "picAfter": true
   },
@@ -210,7 +228,13 @@
     ],
     "hint": "Shmuli is the one talking. Find what he says he likes.",
     "showWhy": "Shmuli says, “I only like the green ones.”",
-    "kind": "what + I, other words"
+    "kind": "what + I, other words",
+    "twin": {
+     "text": "“I like the big red ones,” said Tal. He got a plum.",
+     "q": "What kind of plum does Tal like?",
+     "answer": "the big red ones",
+     "hint": "Tal is the one talking. Find what he says he likes."
+    }
    }
   },
   {
@@ -218,7 +242,7 @@
    "pic": "g2-cup-p6",
    "order": "G2-CUP",
    "alt": "Eli points at a white bunny on the sofa. The bunny has pink on his nose.",
-   "text": "Then Eli spotted Hop, his pet. Hop sat on the sofa. He had pink on his nose!",
+   "text": "Then Eli saw Hop, his pet. Hop sat on the sofa. He had pink on his nose!",
    "ask": {
     "q": "Who had pink on his nose?",
     "answer": "Hop",
@@ -279,7 +303,13 @@
     "answer": "jump up on the bench",
     "hint": "He points back to Hop. What can he not do?",
     "showWhy": "Hop is not big. He can not jump up on the bench.",
-    "kind": "what + he"
+    "kind": "what + he",
+    "twin": {
+     "text": "Mitz is a cat. He is fat. He can not fit in the box.",
+     "q": "What can Mitz not do?",
+     "answer": "fit in the box",
+     "hint": "He points back to Mitz. What can he not do?"
+    }
    },
    "picAfter": true
   },
@@ -296,7 +326,13 @@
     "showWhy": "Abba came in. He had a plate. On it was the pink cupcake.",
     "slot": "who",
     "fill": "Abba",
-    "kind": "who + he + it, two sentences"
+    "kind": "who + he + it, two sentences",
+    "twin": {
+     "text": "Zeidy came in with Dov. He had a mop. It had mud on it.",
+     "q": "Who had the mop?",
+     "answer": "Zeidy",
+     "hint": "He points back. Who had the mop: Dov or Zeidy?"
+    }
    },
    "picAfter": true
   },
@@ -312,7 +348,13 @@
     "also": [],
     "hint": "Who is it for? Look at what Abba says.",
     "showWhy": "Abba says, “It is for Zeidy.” He is sick, and pink is his best.",
-    "kind": "who, other words"
+    "kind": "who, other words",
+    "twin": {
+     "text": "“This hot dish is for Gad,” said Ima. “He is sick.”",
+     "q": "Who is the hot dish for?",
+     "answer": "Gad",
+     "hint": "Who is it for? Look at what Ima says."
+    }
    }
   },
   {
@@ -326,7 +368,13 @@
     "answer": "at ten",
     "hint": "When is a time. Look for a time word.",
     "showWhy": "Hop sat by Abba at ten. That is when he got pink on his nose.",
-    "kind": "when + he, two sentences"
+    "kind": "when + he, two sentences",
+    "twin": {
+     "text": "Rex sat on the mat at six. Then he got a bath.",
+     "q": "When did Rex sit on the mat?",
+     "answer": "at six",
+     "hint": "When is a time. Look for a time word."
+    }
    },
    "picAfter": true
   },
@@ -391,7 +439,13 @@
      "slot": "who",
      "icon": "who",
      "label": "Who?",
-     "kind": "who + he"
+     "kind": "who + he",
+     "twin": {
+      "text": "Mendel and Levi had a pet frog. Mendel ran to the pond with it.",
+      "q": "Who ran to the pond?",
+      "answer": "Mendel",
+      "hint": "He points back to a name. Read back to find it."
+     }
     },
     {
      "q": "Where was the hat?",
@@ -401,7 +455,13 @@
      "slot": "where",
      "icon": "where",
      "label": "Where?",
-     "kind": "where + it"
+     "kind": "where + it",
+     "twin": {
+      "text": "Dan lost his bag. It was in the van!",
+      "q": "Where was the bag?",
+      "answer": "in the van",
+      "hint": "It points back to the bag. Look for a place word."
+     }
     }
    ],
    "picAfter": true
@@ -534,7 +594,8 @@
    "Because screen uses the plate-clue picture; done screen uses the cover.",
    "Hints no longer give a word of the answer; tip examples are not answers.",
    "Shmuli hint fixed; tip says he = name, it = thing.",
-   "Because tile reason rules it out by the text."
+   "Because tile reason rules it out by the text.",
+   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied."
   ]
  }
 }

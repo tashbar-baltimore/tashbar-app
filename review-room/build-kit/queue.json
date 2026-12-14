@@ -1318,7 +1318,7 @@
    "kind": "upgrade",
    "grade": "2",
    "title": "Who took the pink cupcake? Who, what, where, when",
-   "status": "queued",
+   "status": "done 14 Dec",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1326,7 +1326,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "The Case of the Tower Clock: prove it from the book",
-   "status": "queued",
+   "status": "done 14 Dec",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1334,7 +1334,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "Prove it: Lost on the Ridge Trail",
-   "status": "queued",
+   "status": "done 14 Dec",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1342,7 +1342,7 @@
    "kind": "upgrade",
    "grade": "5",
    "title": "Stanzas and Scenes: The Great Fire, built two ways",
-   "status": "queued",
+   "status": "done 14 Dec",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1350,7 +1350,7 @@
    "kind": "upgrade",
    "grade": "8",
    "title": "Long Book Builder: Two Disasters, Two Builds",
-   "status": "queued",
+   "status": "done 14 Dec",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {

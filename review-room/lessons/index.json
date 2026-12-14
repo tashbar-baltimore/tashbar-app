@@ -35,7 +35,8 @@
    "Questions that need reading, not word-matching. 9 of 13 use other words than the story (“Who woke Shmuli up?” → “He gave him a shake”), track he or it, or need two pages.",
    "Real mystery thinking: he collects clues (a big brown shape, brown fur), then picks a suspect (a real bear, Hop or Abba) and gets told why it fits or not, before the answer.",
    "One plain watch-me: how to find when (“late”, “tomorrow”) and who “he” is.",
-   "A new case from The Robot Rabbit, then a last case alone from The Blue Clues: no hints, no timer, and the picture only shows after he answers, so it cannot give the answer away."
+   "A new case from The Robot Rabbit, then a last case alone from The Blue Clues: no hints, no timer, and the picture only shows after he answers, so it cannot give the answer away.",
+   "Added an \"on your own\" twin to all 10 practice questions (fresh review, fixes applied)."
   ],
   "kept": [
    "The skill and its place on the ladder: READ.COMP.L03.05, after Ask As You Read, before Why and How.",
@@ -385,7 +386,8 @@
    "Know or think is taught inside the story: Zeidy checked the gears (a know), Dovid's giant moth and Avi's climber (thinks), and Chaim's proof that knocks one out.",
    "One shown example first (watch me prove the clock is wrong from the orange light and the street lamps), then practice with hints that teach the move.",
    "A case card fills as he reads: Stops at a quarter past four, the clue (a black feather and scratches), and only on sunny days.",
-   "The last case is a new text (the missing tomato plants), with no hints, and its picture shows only after he answers. Tomorrow's check is another new text (the flat challah)."
+   "The last case is a new text (the missing tomato plants), with no hints, and its picture shows only after he answers. Tomorrow's check is another new text (the flat challah).",
+   "Added an \"on your own\" twin to the 6 practice questions that lacked one; shortened 2 long lines (fresh review, fixes applied)."
   ],
   "kept": [
    "Same skill and place on the path: chapters 1 to 3, after Five Questions, before READ.LIT.L04.04 (chapters 4 to 6).",
@@ -904,7 +906,8 @@
    "Watch me, once: a sentence that is true but is not proof, then the sentences that are.",
    "One question connects the two chapters: Tzvi Hirsch chasing his cap fits what we learned about him on page 1.",
    "A miss teaches the move: where to look and what to ask. After two misses the proof lights up.",
-   "New case with help (a snow day), then a last case alone (a spelling bee): no hints, no timer, picture only after he answers. Tomorrow: a different new text (building a sukkah)."
+   "New case with help (a snow day), then a last case alone (a spelling bee): no hints, no timer, picture only after he answers. Tomorrow: a different new text (building a sukkah).",
+   "Added an \"on your own\" twin to the 8 practice questions that lacked one; shortened the opening line (fresh review, fixes applied)."
   ],
   "kept": [
    "Same skill and same place on the path (after Where Does the Answer Live?).",
@@ -4738,7 +4741,8 @@
    "Every pick needs proof: he taps the lines; wrong choices are true-but-not-the-job, or ruled out by the text; one trap uses the play's ending inside the poem.",
    "Every practice ask has a twin (a new short text, same move) for the boy who missed it twice.",
    "Build-the-because before the solved screen: the play's ending, with the exact quote.",
-   "New case with help (Footprints on the Moon, first three stanzas), last case alone with no hints (Desert Night, whole poem, picture after), tomorrow a new two-scene play."
+   "New case with help (Footprints on the Moon, first three stanzas), last case alone with no hints (Desert Night, whole poem, picture after), tomorrow a new two-scene play.",
+   "Balanced answer lengths so the right choice is not usually the longest; shortened the opening line."
   ],
   "kept": [
    "Same skill and place on the path (RL.5.5).",
@@ -5177,7 +5181,8 @@
    "Every pick needs proof; wrong choices are another section's or the other text's job, a misreading, or ruled out by the text.",
    "Every practice ask has a twin (a new short text, same move) for the boy who missed it twice.",
    "Two build-the-because screens before solved: one for each text's build, each with the exact sentence.",
-   "New case with help (two openings about money: From Barter to Coins and How a Bank Lends), last case alone with no hints (Hurricane Ready, a family guide, compared with the report), tomorrow a news report and a story about the same lost boy."
+   "New case with help (two openings about money: From Barter to Coins and How a Bank Lends), last case alone with no hints (Hurricane Ready, a family guide, compared with the report), tomorrow a news report and a story about the same lost boy.",
+   "Balanced answer lengths so the right choice is not usually the longest."
   ],
   "kept": [
    "1.0's place on the path (Grade 8, READ.LIT.L09.02, the top of this ladder).",
@@ -6682,6 +6687,140 @@
       "Speech: The Last Edition; scene: Proved and Guessed (Tashbar originals).",
       "Pictures: art library (school-made Beacon art, Pixabay; licences in art/CATALOG.md).",
       "Watch me lines from 1.0. New stories written for this lesson."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "job": "T-0051",
+  "file": "lessons/T-0051.json",
+  "subject": "Reading",
+  "grade": "4",
+  "unit": "Grade 4 · Reading Comprehension",
+  "kind": "Story Case",
+  "title": "Signal Words: how the moon article is built",
+  "from1": "READ.COMP.L05.14 “Signal Words”",
+  "version": 1,
+  "lessonStatus": "DRAFT, not reviewed",
+  "gameStatus": "Proposed only (skill pack), not built",
+  "ready": "2026-12-14",
+  "reviewer": "",
+  "summary": "Grade 4, Words and language room, beside T-0046. Builds on T-0046 As Brave as a Lion (how words work in a text) and T-0045 Literal or Not (the review page). He reads the whole library article The Pull of the Moon and fills a signal-word file: time order (a week later, then), cause and effect (that is why, because) and compare (but, too). Each ask: what do the signals show, then tap the sentence that proves it.",
+  "changes": [
+   "He meets signal words inside a whole real article, not single lines.",
+   "Every question is pick and prove; each practice ask has a twin text he does again after two misses.",
+   "Opens with a Grade 3 review page (literal or not).",
+   "Watch me uses 1.0's own shul pipe lines once: one signal of each kind, then what the part is built on.",
+   "Build-the-because scene: how the tides part is built, with the proving sentence.",
+   "A new case (the flooded creek) with help, then a last case alone (ice cubes), no hints, picture after he answers."
+  ],
+  "kept": [
+   "The same skill and path place (after READ.LIT.L05.06, before READ.COMP.L05.15).",
+   "1.0's three kinds of signal words: time, cause and effect, compare.",
+   "1.0's shul pipe lines (Because of the cold, As a result, Later, Unlike)."
+  ],
+  "open": [
+   "Five of the article's sentences are 20-25 words; they are left in the article's own words (checker WARN).",
+   "Review, twin, case, check and next-day texts were written for this lesson and need a fairness check.",
+   "The checker estimates about 20 minutes, at the top of the Grade 4 range.",
+   "The player's pics folder grew by 9 library files (8 copied, full-moon converted from .jpg); the 512-file limit is the lead's decision."
+  ],
+  "before": {
+   "teach": {
+    "text": "A notice hook (a photo of the frozen shul pipe: which small words will tell us why?), a compare chart of signal words (time, cause, compare), tap every cause-and-effect signal in two sentences, and a Who's right? about the cause after 'because of'.",
+    "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+   },
+   "practice": {
+    "text": "Build the cause-and-effect chain of the pipe page (with an extra card), match three sentences to time, cause or compare, and put three events in order with the time signals.",
+    "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+   },
+   "miss": {
+    "text": "Fixed 'how' lines (for example: Find the signal word in each sentence. When? Why? Alike or different?) and a why-question after each task.",
+    "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+   },
+   "check": {
+    "text": "No separate check on a new text: the lesson ends after the order task.",
+    "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+   }
+  },
+  "after": {
+   "teach": {
+    "img": "shots/T-0051-after-teach.png",
+    "note": "Watch me, once: Because of and As a result (cause), Later (time), Unlike (compare); most signals are cause, so the part tells why the pipe cracked."
+   },
+   "practice": {
+    "note": "That is why: he picks what sets a month's length (the moon's trip through its shapes), then taps the sentence before the signal."
+   },
+   "miss": {
+    "note": "Wrong pick: 'That is why is a cause signal. The cause is told just before it.' After two misses, a twin text comes back before the because scene."
+   },
+   "check": {
+    "img": "shots/T-0051-after-check.png",
+    "note": "Last case alone: ice cubes melt; cause, compare and time signals, no hints, the picture after he answers."
+   }
+  },
+  "audit": {
+   "verdict": "1.0 taught the three kinds of signal words with one short pipe story and sorting tasks, with no check on a new text. v1 has him read a whole Grade 4 article, say what its signals show, prove it, build the because, and then do it alone on a new text. DRAFT, not reviewed.",
+   "table": {
+    "head": [
+     "",
+     "1.0 (now)",
+     "2.0 draft v1",
+     "What Grade 4 needs"
+    ],
+    "rows": [
+     [
+      "Is the skill real?",
+      "Yes: name a signal word's kind",
+      "Yes, inside a whole article, and what it shows",
+      "Use signal words to see how a text is built (RI.4.5)"
+     ],
+     [
+      "Reading",
+      "One 7-sentence story",
+      "About 700 words: one article plus new short texts",
+      "A whole Grade 4 text"
+     ],
+     [
+      "Questions",
+      "A chain, a match, an order",
+      "9 questions, all pick and prove, each with a twin",
+      "Each answer proved from the text"
+     ],
+     [
+      "Proof he can do it alone",
+      "None",
+      "A new text: no hints",
+      "A text he has never seen, and again the next day"
+     ],
+     [
+      "Time",
+      "About 8 minutes",
+      "About 20 minutes",
+      "One Grade 4 lesson"
+     ],
+     [
+      "Pictures",
+      "One photo",
+      "Library photos on every screen",
+      "Pictures that show each page"
+     ]
+    ]
+   },
+   "sections": [
+    {
+     "h": "Where it sits on the ladder",
+     "items": [
+      "Beside T-0046 (Grade 4, Words and language). Leads to T-0032 Pick the Organizer, which names how a whole text is built."
+     ]
+    },
+    {
+     "h": "Credits",
+     "items": [
+      "Article: The Pull of the Moon (Tashbar original, S.SKY4.03).",
+      "Pictures: the art library (licences in art/CATALOG.md).",
+      "Watch me lines from 1.0. Other short texts written for this lesson."
      ]
     }
    ]

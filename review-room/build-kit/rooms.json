@@ -30,7 +30,7 @@
     "T-0003",
     "T-0006"
    ],
-   "version": "1797263127-c8ea"
+   "version": "1797279290-ee2b"
   },
   {
    "id": "prove-b",
@@ -154,7 +154,7 @@
     "T-0035",
     "T-0036"
    ],
-   "version": "1797278260-0cd4"
+   "version": "1797279293-754f"
   },
   {
    "id": "compare",
@@ -242,14 +242,14 @@
   },
   "prove-a": {
    "art.js": "231bb149dd7228cf18fcfc7f832a88cb99520c532f2207ff84292d31c1f286d4",
-   "room.json": "ae37bac439a667f4b0bb924a2a88840a50c74ccaa6cec303b2289c6680060da4",
+   "room.json": "78d92ae9cb895f7ac610b4f3a4117cba3b2affb3f824804afb35e1b662aa60a3",
    "index.html": "05d44fe30c1390c343f134ef95b6673b165c5f806e2d2e4f2f4d209ca31247b0",
-   "lessons/T-0001.json": "5512a9beda56c1db6db2058cf523ca2a07d162e2859da2c0999cc2b7ff7da542",
-   "lessons/plan.json": "8d622e1c2f0072259751c138340713deba9dd5623fd4a70165cbb9aeef60152f",
+   "lessons/T-0001.json": "b424ef9e266a1da112a8190e9e20761c1ec4e3b6b89caf5c4f5a84a644597a35",
+   "lessons/plan.json": "7045ee005d08008a2015742cf7c14a934954080a4c87a6206cfd8c8074b71afe",
    "lessons/ladders.json": "4daf8ec649e02c6cbb17659cdaac5cbd1eec16e10c9933e7b97ba1f554ea986c",
-   "lessons/T-0003.json": "0c856b03f63683ecd48228ded8ec3b10a76552b6e4c3519e9d5417b6a411fbd0",
-   "lessons/T-0006.json": "15270cc987cb48a2d7468d404cc7814d034bbb5908bb4b5c8ffead20efa02b6c",
-   "lessons/index.json": "536062f0c3e79126fd5da2d44fe91a8b346fbf2b8b6ffb74e2938038f83240a5",
+   "lessons/T-0003.json": "c7cde63961841fa8652098b46b80c2998e1ab7fc1cb17169e51c2e46477bbfc7",
+   "lessons/T-0006.json": "a8eccf11bbe1b1e8f2945953fe628a304b740343a4d81f311010de91c3bb7d71",
+   "lessons/index.json": "c724f7ce8310edb7696ebc30d94e5ea83575867baaa893358c6bc9e4ff103ce1",
    "shots/T-0006-after-practice.png": "1812e34d71868a82a6cf49003c15f30d523e79868627e7ba59469fbf4c3d85e8",
    "shots/T-0001-after-check.png": "05331214a8eedf0f78ce2c7e8ddaee1c393da8ca8cbf53900895b865cc0c4130",
    "shots/T-0001-after-practice.png": "036c68976d7188c73b76def32c632dcc35d7eba1da4ccfc3b47965a02414dfe1",
@@ -281,9 +281,9 @@
    "pics/core-c45-b2-ch10.webp": "bc1052990daaf9ed706f6f97ec1eea0eb478df6bc09b01f0c7c7f524bf95cc95",
    "pics/magnifying-glass-wooden-handle.webp": "7c9183cbdf77ce37a52b7a763958cfe6e72163508dab3e4f8535b3cd15defe95",
    "pics/g2-cup-p5.webp": "ae5474ea881d5e3790a05037ac379fbd1acb09475ad89c6da6887e21fdd1ebdc",
-   "pics/g2-cup-review.webp": "c59a5fcdbcd30912efc89938ff1583ec587550a1bc0a4139dfd5013e88cb7467",
+   "pics/g2-cup-review.webp": "3dad3a45fa4f2cb8c7351527fa7739175d316f64aafd5182c44a2b665b4eedb3",
    "pics/core-c45-cast-avrumi.webp": "fec7aa126a1232f9c5fc058cb42ab5ce865214c53e06654461afc6f562546c7e",
-   "pics/g2-cup-case.webp": "35309513d3b3e3e4e67134cfa62c76455a35e68a70c72e0e0363a8df94a8063b",
+   "pics/g2-cup-case.webp": "80d820ec41cc53e63d313d2ec7cb10e7c0670ec861c1df787403b5c03d457665",
    "pics/g2-cup-p4.webp": "565b943a62981cc5d6319ea1151f9c6b7d60aec37492b67e980c800303f8253e",
    "pics/g3-clock-c2-left.webp": "3365e9c8107e566d640eaeb95f2bcfb0bf390b93a5b681ffae57259483f7e208",
    "pics/core-c45-p-snow.webp": "8e6918806888bf8c8ce72be77e28b8aab97d7da4ce70af43e61468e9e3a128f8",
@@ -754,18 +754,18 @@
   },
   "struct": {
    "art.js": "231bb149dd7228cf18fcfc7f832a88cb99520c532f2207ff84292d31c1f286d4",
-   "room.json": "6196e1b83cf783d2ddd990932b33e14833e257788f86aa8d994c77e784f8653f",
+   "room.json": "d753cff92502b495be7a85011cf6c5c32f35cdbfe06b4d348f4200eaa786f227",
    "index.html": "05d44fe30c1390c343f134ef95b6673b165c5f806e2d2e4f2f4d209ca31247b0",
    "lessons/T-0034.json": "d0ba01ba39225527885a561c9aaec29b7bfb8c748e13c85d58e55a567c2c539b",
    "lessons/T-0030.json": "ffb9335caf63e27eaad8060fe604d55e61ee67add67e58b5558ab1f2216d8bc1",
-   "lessons/plan.json": "8d622e1c2f0072259751c138340713deba9dd5623fd4a70165cbb9aeef60152f",
+   "lessons/plan.json": "7045ee005d08008a2015742cf7c14a934954080a4c87a6206cfd8c8074b71afe",
    "lessons/T-0031.json": "460c4a9119fe46da4e9348736c8519d1a2f3be7d2ed54f7c3746418ed77baeb0",
-   "lessons/T-0033.json": "e07e9bb8570c1c0d8e77610c24af6885d79547e10805cad6795d06389c101b90",
+   "lessons/T-0033.json": "2901242b05fb6483ef6308a207992f9bef74110324b0ab43730ee77ef064c855",
    "lessons/ladders.json": "4daf8ec649e02c6cbb17659cdaac5cbd1eec16e10c9933e7b97ba1f554ea986c",
    "lessons/T-0035.json": "5873f3b6c023aa9c64a1054a75e907243057d216579620c5fe91b12319b94744",
    "lessons/T-0032.json": "f26876fe241c7d5e696cf04be5f29edfc6c602f89ab6e7738e6ba4d0a7fb7b26",
-   "lessons/T-0036.json": "ededfdb48f1ad63838ede45e30914f992d97d2b28c72f835307f2db042399bb3",
-   "lessons/index.json": "84b033b20d1e1b7e41bca65460d1e9a034d2b5061b1bf3dc2ea6ecd023eddff5",
+   "lessons/T-0036.json": "4695d5f6a4335f56b03489207c3ab42f797946cd7deeffc15a5084783554aac5",
+   "lessons/index.json": "6a90f2c8804a013067634d18c3751ccb6c58f504ba128dfb8fe6c5e4f91174c0",
    "shots/T-0031-after-check.png": "ef51f8e54302bfc3faafcd00c7b7da35d33a6abaf17dd982ea4404ed60cb33be",
    "shots/T-0032-after-teach.png": "911d3c19175d7e0b8911ed2a85ab3819c6a7d13f9a8b618d236a6e9281f432d3",
    "shots/T-0031-after-teach.png": "0ae83d945b3a0b7dfe321406463dec230701120406c08321819d11b4cc4fafcc",

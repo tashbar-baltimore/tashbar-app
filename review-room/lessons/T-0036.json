@@ -223,7 +223,7 @@
     "choices": [
      "Warning signs people saw long before the end",
      "A new cause that the summary got wrong",
-     "Why the deck was built so thin"
+     "Why the builders chose such a thin deck for the bridge"
     ],
     "answer": "Warning signs people saw long before the end",
     "proof": [
@@ -701,7 +701,7 @@
      "choices": [
       "It names the worst danger and what to avoid.",
       "It says wind hurts more people than water.",
-      "It tells what to pack in your kit."
+      "It tells what to pack in your kit before the storm comes."
      ],
      "answer": "It names the worst danger and what to avoid.",
      "proof": [
@@ -752,7 +752,7 @@
     "choices": [
      "The news report",
      "The story",
-     "Neither one"
+     "Neither one gives the ending first"
     ],
     "answer": "The news report",
     "proof": [
@@ -767,7 +767,7 @@
     "choices": [
      "The day he was found",
      "How it felt to be lost, moment by moment",
-     "Who found him, and how"
+     "Who found him in the woods, and how they did it"
     ],
     "answer": "How it felt to be lost, moment by moment",
     "proof": [
@@ -836,7 +836,8 @@
    "Section 2: 'The thin deck looked graceful, and it cost far less to build.' now counts as proof.",
    "Twin wrong choices about things the twin never mentions replaced (9 twins).",
    "Brooklyn Bridge photo removed: section 1 shows the twisted ribbon, section 3 the sea waves; pictures note rewritten screen by screen.",
-   "Long source sentences: kept in the authors' words (splitting would change their style); listed in open."
+   "Long source sentences: kept in the authors' words (splitting would change their style); listed in open.",
+   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied."
   ]
  }
 }
