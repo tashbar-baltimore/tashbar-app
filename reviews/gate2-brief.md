@@ -106,3 +106,17 @@ Changed since round 13 (its fix list):
 8. Phone: the cloud sea sits lower in the gorge. Chromebook: the goal is lifted clear of the far island's trees and houses.
 Known and not in this round: the speed badge ("0.0 seconds a fact" in the scripted run, where answers are instant) is the core's; painted storm bank, painted pine, walk cycles and the flat house are ordered (art orders 10-12).
 You are a NEW reviewer: judge what is there now.
+
+## Round 15 (2026-12-14)
+Round 14 FAILED (look 3, flat 3, D1 4, feel 4, excitement 3, Grade 2 4, correct 5, D7 3, fun 3). New pictures: scratchpad sky/look38 (full run, both sizes, normal/calm/slow).
+Changed since round 14 (its fix list):
+1. missMark(): the missing planks are hollow: a see-through fill (opacity 0.3) with bright orange edges that pulse, so they never read as real planks.
+2. demo(): only the short swing that falls away; no slab is left standing.
+3. Flat finale rainbow: one soft gradient band with blurred edges, low alpha.
+4. The cloud sea far below is tinted sky-blue, so the gorge falls away into distance.
+5. pier(): a short rock spur that tapers to a point (no 40-unit trunk).
+6. A miss darkens the light for 0.7 s and rolls the storm bank in on screen, with a flash.
+7. The hint for a zero part reads "6 and nothing more make 6".
+8. New (rule 9, the world changes): from bridge 12 the light warms toward a golden evening over the Great Gap (sun colour, fog, sky tint). It eases in over about a second, so the scripted run may show only part of it.
+Not done from round 14's list: shrinking the core's card during the swing (shared core screen), variety events every 15 s, flat props per island. Painted storm bank, pine, walk cycles and the flat house are ordered (art orders 10-12).
+You are a NEW reviewer: judge what is there now.
