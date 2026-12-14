@@ -69,3 +69,15 @@ HoS: "This is what I was talking about the whole entire time ... We need to inte
 - **2026-12-14:** Extras Review Room artifact republished: version 1797224936-96d4, https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw. It has Woodshop 1-7 as full lessons, plus "Test the new look: Hammer a Nail".
 - The rules for every builder are published in pull request https://github.com/tashbar-baltimore/tashbar-app/pull/1465 (`docs/LESSON-STAGE.md`, `docs/v2-gallery/STANDARD.md` and a CLAUDE.md banner). Documents only; it goes in when the tests pass.
 - **Exact next step:** put the same `FX` stage on the 2.0 comprehension Review Rooms (worktree of branch `claude/focused-cerf-9arl4f`). There the growing thing is the boy's own reading: a story map, or a stack of books he has read. Then show the HoS.
+
+## 2026-12-14, late: scenes, art and the master prompt
+- HoS on the framed test: "still ... plain ... a lot of text". He chose a Khan Academy Kids style: far fewer and clearer words, but reading kept.
+- First scene sample, drawn in code: `#hammer-scene` (`buildNailScene`, `SC.*`). HoS: "your graphics are horrific". **Decision: the art comes from the image account; the code only moves it** (docs/LESSON-STAGE.md).
+- Ordered EX-WOOD-9 to 18 by email on 2026-12-14: 10 pieces in one storybook style (backgrounds and cut-outs).
+- **Exact next step:** when the reply arrives:
+  1. Check each piece against its order and the picture rules.
+  2. Add the pieces to `art/` with catalog rows.
+  3. Swap the `SC.*` drawings in `buildNailScene` for the pictures. The hammer, nail and clothespin become positioned `<image>` elements, animated the same way.
+  4. Screenshot, republish the Extras Review Room, and show the HoS.
+- **Meanwhile:** start the reading lessons (comprehension Review Rooms, branch `claude/focused-cerf-9arl4f`). Plan each lesson's scenes, then order their art set the same way.
+- Master prompt for other builders: `docs/LESSON-STAGE-PROMPT.md`.

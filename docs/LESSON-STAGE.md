@@ -45,6 +45,19 @@ The HoS's verdict on the first test, which framed the same text screens: "It sti
 - **Words:** far fewer, but real. One clear instruction per screen, in big type, read aloud as he follows along. Explanations are one short line, not a paragraph. Reading stays: the voice supports reading and never replaces it.
 - **The frame alone is not enough.** Board, jar, streak and sounds around a worksheet still look like a worksheet. Change the middle of the screen.
 
+- **Pictures are drawn by the image account, never in code** (HoS 2026-12-14, seeing code-drawn scenes: "your graphics are horrific ... it's not going to work"). Order each lesson's art as a set in ONE storybook style: scene backgrounds plus separate cut-out objects on transparent backgrounds (hammer, nail, clothespin...). The code only moves, animates and lays them out. Code may draw only plain helpers (a progress bar, an arrow, a highlight). Example order: EX-WOOD-9 to 18 in `docs/art-orders/EXTRAS-WOOD.md`.
+- **Show the HoS a sample with the real art before spreading a look to more lessons.**
+
+- **Art is built once and reused (HoS 2026-12-14: "is this sustainable? ... you can't order every single thing").** Never order art lesson by lesson. Each subject world gets one **world kit**, ordered once in the shared style:
+  - the cast: a few recurring boys, a rebbe or teacher, a father, each in 6-8 poses (pointing, thinking, cheering, worried, explaining);
+  - 4-6 backgrounds (classroom, home kitchen, shul, park, store, woodshop);
+  - 30-60 cut-out objects that the world's lessons use again and again.
+
+  Lessons build their scenes from the kit. Before any order, search `art/CATALOG.md` and the kit. Order a new piece only when no kit piece can be made to work, and then add it to the kit for everyone.
+- **Where art is not needed:** reading and writing screens are mostly interactive words, drawn in code as part of the interface: word tiles, highlights, drag-to-build sentences, story maps. Code-drawn interface can look great; code-drawn illustrations cannot. One story picture per lesson, from the kit or the library, is enough.
+- **Free libraries first** for interface pieces (coins, stars, sparkles, buttons, icons): Kenney (kenney.nl, CC0) and OpenGameArt, catalogued in `art/` like everything else.
+- **Rough size:** about 8 world kits of 60-100 pieces each cover all of 2.0. That is a few hundred pictures in total, ordered in batches, instead of thousands.
+
 Guardrails:
 - Money and growth come only from a **first-try right answer** in learning and practice.
 - Checks give no hints and no live feedback; the reward comes on the Done screen.
