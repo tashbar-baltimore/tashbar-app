@@ -28,9 +28,20 @@ Extras Review Room (play the lessons): https://claude.ai/artifact/YJAqtTeGN8ykvh
   - Still drawn and still to upgrade: the shelf mission icon and the `fitSVG` cut drawings (lessons 2-3).
   - Every new task in a lesson must change something he can see (the shelf, a cut, a STOP). No row of the same drill.
 
+
+## Working prompt: finish Woodshop (HoS 2026-12-14: "continue working through these lessons till the end ... line edit ... sharper, clearer, funner ... don't clutter with words, make instructions very, very simple ... the work should be understanding the concepts ... audit it yourself")
+For each of lessons 5, 6, 7, in `review-room/index.html`:
+1. Read the 1.0 lesson (`packs/ElectivesMore.html`, ELEC.WOOD.L06.0x): keep every fact and safety line it taught.
+2. One big moment: a hands-on model where a wrong move shows its real result (bent nail, split board, wobbly stand). The boy must understand WHY, not tap words.
+3. Order: opening (photo), warm-up from the lesson before, learn (1-2 hands-on cards), watch me, who's right, we do (hints), your turn (no hints), what went wrong, check (3, no hints), done (home task with grown-up and Shabbos line, reviewer notes).
+4. Words: Rabbi Gold lines 1-3 short sentences, one or two <mark> key words; one command per screen in .cmd, 8 words or fewer; feedback starts "Yes!" or "Not yet." and says why in one sentence. No word a weak Grade 4 reader would stumble on.
+5. Pictures: real (library, Pixabay, our stories); no drawn people.
+6. Audit before publishing: play it with a script at 1366x768 and 390x844, look at the pictures, check every answer, fix, then publish to the Review Room and push. No pull request.
+Then: a last line edit of all 7 lessons, the board, and this HANDOFF.
+
 ## Next step (exact)
 1. On the board, set Woodshop lessons 1, 2 and 3 to "In review" and note that all Woodshop pictures are in.
-2. (Lesson 4 done.) Build Woodshop lesson 5, Hammer a Nail (picture `wood-nail-clothespin`), then 6 and 7. Old note for 4: Sand With the Grain (big moment: sand along the grain; across it leaves scratches; pictures `wood-sanding-block-hands`, `px-pine-texture`, plus Pixabay photos; photo-based from the start, no drawn people), as `buildSand()` in `review-room/index.html`, next to `buildSquare()`. Then 5 (`wood-nail-clothespin`), 6 (`wood-bit-beside-screw`), 7 (`wood-book-stand-done`).
+2. (Lessons 4 and 5 done; 5 = `buildNail()`, `hammerSim()`, `nailSVG()`, picture `px-claw-hammer`.) Build lesson 6, Pilot Holes and Screws (picture `wood-bit-beside-screw`), then 7. Old note for 4: Sand With the Grain (big moment: sand along the grain; across it leaves scratches; pictures `wood-sanding-block-hands`, `px-pine-texture`, plus Pixabay photos; photo-based from the start, no drawn people), as `buildSand()` in `review-room/index.html`, next to `buildSquare()`. Then 5 (`wood-nail-clothespin`), 6 (`wood-bit-beside-screw`), 7 (`wood-book-stand-done`).
 3. Then Canteen Crew lesson 2, the practice kiosk (`CREW.md`).
 How to check a lesson: copy `review-room/index.html` and the pictures it names (from `art/pics/`) into a scratch folder, open `index.html#<lesson-id>` with Playwright at 1366x768 and 390 px, play it to the end, look at the pictures. Republish with publish_files (slug above), listing index.html and any new picture.
 Pixabay: `curl -s "https://pixabay.com/api/?key=$PIXABAY_API_KEY&q=<words>&image_type=photo&safesearch=true&per_page=20"` (never print the key); `pageURL` is the catalog source, licence Pixabay Content License.
