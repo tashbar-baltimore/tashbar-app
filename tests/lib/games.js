@@ -48,6 +48,10 @@ function server() {
     ids.forEach(id => { ['ogg', 'mp3'].forEach(x => { if (!fs.existsSync(path.join(root, 'art', 'sounds', id + '.' + x))) f('sound ' + id + '.' + x + ' is named by the game core but missing from art/sounds'); }); if (cat.indexOf(id) < 0) f('sound ' + id + ' has no catalog row'); });
     if (ids.length >= 20) oks.push('games: the core\'s ' + ids.length + ' kit sounds are all in the art library');
   }
+  { /* C-FLOW: the game is the lesson's second half, so the lesson player's "hide everything but the lesson" rule must leave the game overlay (#tlg) showing */
+    const ob = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'OneBite.html'), 'utf8'), m = /body\.ob-on > ([^{]+)\{[^}]*display:\s*none/.exec(ob);
+    if (m && !/:not\(\[id="tlg"\]\)/.test(m[1])) f('C-FLOW: OneBite.html hides every page part but the lesson (body.ob-on > ...) and that hides the game that opens after Show me; add :not([id="tlg"]) (an attribute: #tlg would outrank the shows allowed on the Done screen)');
+  }
   { /* the finale stays in view (G-E1X review 26 #2): after a world's finale the save shows as a small pill in the top bar, never a panel over the middle of the world */
     const core = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'GameCoreUI.html'), 'utf8'), i = core.indexOf('function endRound()'), seg = i < 0 ? '' : core.slice(i, core.indexOf('var payload', i)), fin = seg.slice(seg.indexOf('after(function () {'));
     if (!seg || fin.length === seg.length) f('the game core has no endRound finale branch to check');
@@ -59,10 +63,10 @@ function server() {
   TABLES.forEach(n => { bk.tabs['TL ' + n] = { rows: [['Record ID', 'Record JSON', 'Updated at (UTC)', 'Updated by']] }; bk.order.push('TL ' + n); });
   res('msBootstrap');
   const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
-  const boys = [['TESTGC01', 'Made-up Boy A', '7511', 'grade 4'], ['TESTGC02', 'Made-up Boy B', '7512', 'grade 1'], ['TESTGC03', 'Made-up Boy C', '7513', 'grade 5']];
+  const boys = [['TESTGC01', 'Made-up Boy A', '7511', 'grade 4'], ['TESTGC02', 'Made-up Boy B', '7512', 'grade 1'], ['TESTGC03', 'Made-up Boy C', '7513', 'grade 5'], ['TESTGC04', 'Made-up Boy D', '7514', 'grade 3']];
   const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'gcsalt' + i; row[6] = H('gcsalt' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
   vm.runInContext("CacheService.getScriptCache().put('ms_tok_gc-staff', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'GCT',name:'Made-up Rebbe',role:'head'}}), 600)", rt.ctx);
-  const A = res('msSignInFast', '7511'), B = res('msSignInFast', '7512'), C = res('msSignInFast', '7513');
+  const A = res('msSignInFast', '7511'), B = res('msSignInFast', '7512'), C = res('msSignInFast', '7513'), D = res('msSignInFast', '7514');
   if (!A || !A.token || !B || !B.token) return { fails: fails.concat('games (server): the made-up boys could not sign in'), oks };
   const SID = 'TESTGC01', setDay = d => vm.runInContext('gcDay_ = function () { return ' + JSON.stringify(d) + '; }', rt.ctx);
   const gcCents = () => ev("moneyRowsFor_('" + SID + "')").filter(r => /^gc:/.test(r.key)).reduce((a, r) => a + r.cents, 0);
@@ -90,6 +94,23 @@ function server() {
   const k1 = res('gcMine', B.token, 'TESTGC02', 'sky'); if (!k1 || k1.ok !== false || k1.why !== 'k1') f('a Grade 1 boy must be refused (got ' + JSON.stringify(k1).slice(0, 120) + ')');
   const m0 = res('gcMine', A.token, SID, 'sky');
   if (!m0 || !m0.ok || m0.cur !== 'A1' || m0.placed || m0.levels.length !== 20 || m0.target !== 3000) f('a new Grade 4 boy: cur A1, not placed, 20 bridges, 3 s target (got ' + JSON.stringify(m0 && { cur: m0.cur, placed: m0.placed, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
+  /* 2a. FROM A LESSON (row C-FLOW): passing a lesson opens its rung's level for a boy who has none to play yet: the levels before it
+     become placed (never mastered, never paid), he counts as placed (no story, no trail), and he lands on that rung */
+  { const sk = ev("(function(){ var L = GC_GAMES.sky.levels; for (var i = 1; i < L.length; i++) if (L[i].skill !== L[0].skill) return [L[i].skill, L[i].id, i]; return null; })()");
+    const d0 = res('gcMine', D.token, 'TESTGC04', 'sky'), fl = sk && res('gcFromLesson', D.token, 'TESTGC04', 'sky', sk[0]);
+    if (!d0 || d0.placed) f('C-FLOW: the made-up Grade 3 boy starts unplaced');
+    else if (!fl || !fl.ok || !fl.placed || fl.cur !== sk[1]) f('C-FLOW: passing the lesson for ' + (sk && sk[0]) + ' must open its first level ' + (sk && sk[1]) + ' (got ' + JSON.stringify(fl && { ok: fl.ok, placed: fl.placed, cur: fl.cur }) + ')');
+    else {
+      const before = fl.levels.slice(0, sk[2]);
+      if (!before.every(l => l.state === 'placed')) f('C-FLOW: the levels before the rung become placed (got ' + before.map(l => l.id + ':' + l.state).join(' ') + ')');
+      if ((fl.masteredSkills || []).length) f('C-FLOW: opening a rung from a lesson never masters a lesson');
+      if (ev("moneyRowsFor_('TESTGC04')").some(r => /^gc:/.test(r.key))) f('C-FLOW: opening a rung from a lesson never pays');
+      const again = res('gcFromLesson', D.token, 'TESTGC04', 'sky', 'READ.FLU.L05.03');
+      if (!again || again.cur !== sk[1]) f('C-FLOW: a lesson no level teaches changes nothing (got cur ' + (again && again.cur) + ')');
+    }
+    const k1f = res('gcFromLesson', B.token, 'TESTGC02', 'sky', sk && sk[0]); if (!k1f || k1f.ok !== false) f('C-FLOW: a K-1 boy is refused (his own games path)');
+    let other = null; try { other = res('gcFromLesson', D.token, 'TESTGC01', 'sky', sk && sk[0]); } catch (e) { other = 'refused'; }
+    if (other !== 'refused' && other && other.ok) f('C-FLOW: a boy may only open his own levels'); }
   /* 2b. the staff preview (Curriculum Preview, Games): every level open, staff only, nothing saved */
   const pv = res('gcPreview', 'gc-staff', 'sky', 7), pk = res('gcPreview', A.token, 'sky', 5);
   if (!pv || !pv.ok || !pv.preview || !pv.placed || pv.levels.some(l => l.state !== 'open') || pv.cents || (pv.today && pv.today.cents) || pv.target !== ev('gcTarget_(GC_GAMES.sky, 7)')) f('the staff preview opens every level for the grade asked (got ' + JSON.stringify(pv && { ok: pv.ok, e: pv.error, s: (pv.levels || []).map(l => l.state).slice(0, 3), t: pv.target }) + ')');
@@ -926,6 +947,16 @@ async function page(pg) {
         { const rv = { levels: [{ id: 'A1', skill: 'MATH.OPS.L03.03', state: 'mastered' }, { id: 'A2', skill: 'MATH.OPS.L03.03', state: 'working' }, { id: 'M1', skill: 'MATH.OPS.L04.04', state: 'new' }, { id: 'M4', skill: 'MATH.OPS.L04.05', state: 'new' }] };
           if (TLGAME.rungLevel(rv, 'MATH.OPS.L03.03') !== 'A2' || TLGAME.rungLevel(rv, 'MATH.OPS.L04.04') !== '' || TLGAME.rungLevel({ levels: [rv.levels[0]] }, 'MATH.OPS.L03.03') !== 'A1')
             bad('from a lesson the game opens that rung\'s level he may play: the one he works on, else one he finished; never one he has not reached'); }
+        /* C-FLOW: the game IS the lesson's second half: TLGAME.half names it, the lesson drops its YOU DO Try its, and no quiet door follows */
+        if (TLGAME.half('MATH.OPS.L03.03') !== 'sky' || TLGAME.half('READ.FLU.L05.03') !== '') bad('C-FLOW: TLGAME.half names the game that is a lesson\'s second half (got ' + TLGAME.half('MATH.OPS.L03.03') + ')');
+        if (!window.OB || !OB.halfSetup) bad('C-FLOW: the lesson player (OneBite.html) must offer OB.halfSetup'); else { const mk = () => ({ id: 'MATH.OPS.L03.03', ob: { bite: { band: 'E45' }, flow: [{ k: 'hook' }, { k: 'try', i: 0, help: [] }, { k: 'learn', i: 0 }, { k: 'learn', i: 1 }, { k: 'try', i: 1, help: [] }, { k: 'try', i: 2, help: [2] }, { k: 'try', i: 3, help: [] }, { k: 'check' }] } });
+          const p1 = mk(); OB.halfSetup(p1); const sh = p1.ob.flow.map(x => x.k + (x.i != null ? x.i : '')).join(' ');
+          if (p1.ob.half !== 'sky' || sh !== 'hook try0 learn0 learn1 try1 learn2 check') bad('C-FLOW: with a game, the lesson plays review, I do, we do and Show me; the YOU DO Try its are skipped and their help cards stay (got ' + sh + ')');
+          const p2 = mk(); p2.ob.retry = true; OB.halfSetup(p2); if (p2.ob.flow.length !== 8 || p2.ob.half !== 'sky') bad('C-FLOW: the re-teach plays every Try it, then the game');
+          const p3 = mk(); p3.ob.bite.band = 'K1'; OB.halfSetup(p3); if (p3.ob.half || p3.ob.flow.length !== 8) bad('C-FLOW: a K-1 lesson keeps its own YOU DO');
+          const p4 = mk(); p4.id = 'READ.FLU.L05.03'; OB.halfSetup(p4); if (p4.ob.half || p4.ob.flow.length !== 8) bad('C-FLOW: a lesson no game covers keeps its own YOU DO'); }
+        foot.innerHTML = ''; A.res = { id: 'MATH.OPS.L03.03', outcome: 'mastered', half: 'sky' }; await sleep(900);
+        if (foot.querySelector('[data-tlgdoor]')) bad('C-FLOW: after the game played as the second half, the Done screen has no extra game door');
         foot.innerHTML = ''; A.res = { id: 'READ.FLU.L05.03', outcome: 'mastered' }; await sleep(900);
         if (foot.querySelector('[data-tlgdoor]')) bad('a lesson no game covers must not offer a practice game');
         if (TLGAME.gameFor('MATH.OPS.L04.04') !== 'sky' || TLGAME.gameFor('READ.FLU.L05.03') !== '') bad('the core names the game that practises a lesson (TLGAME.gameFor; master prompt 1.4)');
