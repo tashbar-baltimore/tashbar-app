@@ -248,7 +248,7 @@
         list.forEach(function (o) { o.updateMatrixWorld(true); var g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g.applyMatrix4(o.matrixWorld); var rp = o.material.map.repeat, pa = g.attributes.position.array, na = g.attributes.normal.array, ua = g.attributes.uv.array, i;
           for (i = 0; i < pa.length; i++) { P.push(pa[i]); N.push(na[i]); } for (i = 0; i < ua.length; i += 2) { U.push(ua[i] * rp.x, ua[i + 1] * rp.y); } g.dispose(); gone.push(o); });
         var G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.computeBoundingSphere();
-        var M = list[0].material.clone(); M.map = list[0].material.map.clone(); M.map.repeat.set(1, 1); M.map.needsUpdate = true;
+        var M = list[0].material.clone(); M.map = list[0].material.map; M.map.repeat.set(1, 1); M.map.needsUpdate = true;   /* the kit's own copy (its first owner leaves the scene), so a painting arriving later reaches the batch too (the kit lets its copies go; a copy of our own kept the old size) */
         var one = new T.Mesh(G, M); one.castShadow = list[0].castShadow; one.receiveShadow = true; sc.add(one); });
       gone.forEach(function (o) { sc.remove(o); o.geometry.dispose(); }); }
     function glowTx(T) {   /* a soft round glow, made once */
