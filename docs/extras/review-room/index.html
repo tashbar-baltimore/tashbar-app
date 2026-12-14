@@ -466,9 +466,6 @@ S.push(()=>{shell(`<p class="kick">Your turn · 3 of 3</p><h2>What went wrong?</
  <p class="cmd">Tap the reason.</p><div class="who" style="grid-template-columns:1fr"><button data-r="1">He read the number after the end, not the number it passed.</button><button data-r="0">He counted the quarter lines wrong.</button><button data-r="0">He forgot to hook the tape.</button></div><p class="fb" id="fb"></p>`);
  let m=0;document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const fb=$('#fb');if(b.dataset.r=='1'||m>=1){if(b.dataset.r=='1')b.classList.add('tile','yes');fb.className='fb ok';fb.textContent='Yes! It passed the 4, then stops at the ½ line. 4 and ½ inches.';log.you.push(m==0&&b.dataset.r=='1');document.querySelectorAll('[data-r]').forEach(x=>x.disabled=true);$('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="next">Next</button></div>');$('#next').onclick=go;}else{m++;fb.className='fb no';fb.textContent='Not yet. Look at the red line. Which number is just before it?';}});});
 
-const fm=l=>say(Math.floor(l),Math.round((l%1)*4));
-const readIt=(len,h,s,why)=>({h,s,svg:`<div class="panel">${tape({len,hooked:true,pulled:len+1.6,end:true,caseOn:false,from:-.4,to:len+2})}${zoomBox(len)}</div>`,q:'How long is the board?',
- t:[fm(len),fm(len+.25),fm(Math.floor(len)+1+(len%1))],r:0,no:{1:'One line too far. Count the lines after the number again.',2:'That is the number after the end. Use the number it passed.'},why:why||`It passed the ${Math.floor(len)}${len%1?', then stops at the '+FR[Math.round((len%1)*4)]+' line':' and stops right on it'}. ${fm(len)}.`});
 const measureRun=(len,h,s,o)=>({h,run:(K,cb,mode)=>{shell(K+(s?`<p class="say">${s}</p>`:'')+'<div id="ex"></div>');exercise($('#ex'),len,mode||'check',(ok,ans)=>cb(ok,ok?`You read ${fm(len)}.`:`The board was ${fm(len)}.${ans?' You said '+ans+'.':''}`),o);}});
 const shelfRun=(i,len,o)=>({h:'Board '+(i+1)+': '+PIECES[i].n,run:(K,cb)=>{shell(K+mission(i)+(o&&o.pre?'<p class="say">Yosef pulled the tape already. <mark>Read it</mark> for him.</p>':'')+'<div id="ex"></div>');exercise($('#ex'),len,'check',(ok,ans)=>{if(ok)have.add(i);cb(ok,ok?`${fm(len)}. It fits the shelf.`:`It was ${fm(len)}.${ans?' You said '+ans+'.':''}`);},o);}});
 const lipRun=(want,L)=>({h:'Find the front lip',run:(K,cb)=>{shell(K+mission(5)+`<p class="say">The front lip is <mark>${fm(want)}</mark>. Three little pieces sit on the bench.</p><p class="cmd">Tap the ${fm(want)} piece.</p>
@@ -533,6 +530,9 @@ function pickRow(items,right,fbOk,fbNo,onDone,check){/* items: html strings in .
    practice(levels): 3 levels, 5 items each (+ spares): a wrong answer says why, then a fresh item from the same level.
    mixed(items): today's skill mixed with earlier lessons (it.from names the lesson).
    checkSets(A,B): 6 items, no hints, pass 5 of 6; a miss gets a look at what slipped, then the NEW set B. */
+const fm=l=>say(Math.floor(l),Math.round((l%1)*4));
+const readIt=(len,h,s,why)=>({h,s,svg:`<div class="panel">${tape({len,hooked:true,pulled:len+1.6,end:true,caseOn:false,from:-.4,to:len+2})}${zoomBox(len)}</div>`,q:'How long is the board?',
+ t:[fm(len),fm(len+.25),fm(Math.floor(len)+1+(len%1))],r:0,no:{1:'One line too far. Count the lines after the number again.',2:'That is the number after the end. Use the number it passed.'},why:why||`It passed the ${Math.floor(len)}${len%1?', then stops at the '+FR[Math.round((len%1)*4)]+' line':' and stops right on it'}. ${fm(len)}.`});
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function askItem(it,kick,mode,done){
  window.__ai=it; /* read only by the test and gallery tools */
@@ -853,13 +853,46 @@ S.push(()=>{shell(`<p class="kick">Your turn · 3 of 3</p><h2>What went wrong?</
  <p class="cmd">Tap the reason.</p><div class="who" style="grid-template-columns:1fr"><button data-pk="0">His pencil was dull. The line is too fat to cut on.</button><button data-pk="1">His X is on the wrong side.</button><button data-pk="2">He forgot to mark a V.</button></div><p class="fb" id="fb"></p>`);
  pickRow(0,0,'Yes! A fat line is almost ¼ inch wide. Cut where? Nobody knows! Keep that pencil sharp.',{1:'Look again: the X is on the waste, the right side. What else is wrong?',2:'Look at the bottom edge: the V is there. What about the line itself?'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Mark three boards for Yosef. <mark>No hints</mark>. Your score comes at the end. Go!</p>`,'Start the check'));
-[5.75,7.25,1.5].forEach((len,i)=>S.push(()=>{shell(`<p class="kick">Check · board ${i+1} of 3 · no hints</p><h2>Mark ${PIECES[i+3].n}</h2>${mmission(i+3)}<div id="ex"></div>`);markEx($('#ex'),len,'check',(ok,at)=>{log.check.push({len,ok,at});if(ok)have.add(i+3);go();});}));
+const mk=o=>`<div class="panel">${markSVG(o)}</div>`;
+const markRun=(len,h)=>({h,run:(K,cb,mode)=>{shell(K+'<div id="ex"></div>');markEx($('#ex'),len,mode||'check',(ok,at)=>cb(ok,ok?`V at ${fm(len)}, square line, X on the waste.`:at!==len&&at!=null?`The V belongs at ${fm(len)}. Yours was at ${fm(at)}.`:'The X goes on the waste, the part Yosef does not need.'));}});
+const markShelf=(i,len)=>({h:'Mark '+PIECES[i].n,run:(K,cb)=>{shell(K+mmission(i)+'<div id="ex"></div>');markEx($('#ex'),len,'check',(ok,at)=>{if(ok)have.add(i);cb(ok,ok?`V at ${fm(len)}, square line, X on the waste.`:at!==len?`The V belongs at ${fm(len)}. Yours was at ${fm(at)}.`:'The X goes on the waste, the part Yosef does not need.');});}});
+const LEAN={h:'Can he cut it?',svg:mk({v:6,sq:6,line:1,lineAt:6,lineRot:7,aria:'A line that leans away from the blade of the square'}),q:'Can Yosef cut on this line?',t:['No. It leans away from the blade','Yes. It is close enough'],r:0,why:'A square line hugs the blade top to bottom. A leaning line makes a wobbly shelf.'};
+const XKEEP={h:'Check the X',svg:mk({v:4,line:1,lineAt:4,xSide:'keep',aria:'A board with the X on the part Yosef keeps'}),s:'Yosef keeps the <mark>left</mark> part.',q:'What is wrong?',t:['The X is on the part he keeps','The V is missing','Nothing'],r:0,why:'The X goes on the waste. Here it marks the part he needs!'};
+const FAT={h:'Where do I cut?',svg:mk({v:3.5,line:1,lineAt:3.5,xSide:'waste',fat:true,aria:'A very wide, fuzzy pencil line'}),q:'What is wrong?',t:['The line is too fat','The X is wrong','It leans'],r:0,why:'A dull pencil makes a fat line. Nobody knows where to cut. Keep it sharp.'};
+const KERF={h:'The saw is wide',s:'A saw blade eats a thin strip of wood as it cuts.',q:'Where does Yosef saw?',t:['Just on the waste side of the line','Right in the middle of the X','On the side he keeps'],r:0,why:'Saw on the waste side. Then the piece he keeps stays the full length.'};
+practice([
+ {name:'Spot the mistake',items:[
+  {h:'The lip',svg:mk({v:5,sq:5,aria:'A square on the board at the V'}),q:'Where does the thick lip go?',t:['Tight against the edge of the board','In the middle of the board','Off the board'],r:0,why:'Lip tight on the edge. Then the blade is square across the board.'},
+  XKEEP,LEAN,FAT,
+  {h:'Ready to cut?',svg:mk({v:5,line:1,lineAt:5,xSide:'waste',aria:'A V, a square line and an X on the waste'}),q:'Can Yosef cut now?',t:['Yes. V, square line, X on the waste','No. Something is missing'],r:0,why:'All four steps are there: V, lip, blade, X.'},
+  {h:'The V',svg:mk({v:6.5,aria:'A small V at 6 and a half inches'}),q:'What does the little V show?',t:['The exact spot','The waste','The end of the board'],r:0,why:'The point of the V sits right on the number. That is your spot.'}]},
+ {name:'Mark it yourself',items:[markRun(4.5,'Mark 4 and ½'),markRun(6.75,'Mark 6 and ¾'),markRun(2.25,'Mark 2 and ¼'),markRun(8.5,'Mark 8 and ½'),markRun(5.25,'Mark 5 and ¼'),markRun(3.75,'Mark 3 and ¾')]},
+ {name:'Think like a builder',items:[
+  {h:'Which side gets the X?',s:'Yosef needs the <mark>left 5 inches</mark>. The rest is scrap.',q:'Where does the X go?',t:['On the right, past the line','On the left','On both sides'],r:0,why:'The X marks the waste, the part he does not need.'},
+  KERF,
+  {h:'The square slipped',s:'While you draw, the lip slides off the edge.',q:'What now?',t:['Erase, press the lip tight, draw again','Keep drawing','Bend the line back by hand'],r:0,why:'A slipped square gives a leaning line. Start that line again.'},
+  {h:'Marker or pencil?',s:'Ari wants to mark with a thick marker.',q:'What should he use?',t:['A sharp pencil','The marker is fine'],r:0,why:'A marker makes a fat line. A sharp pencil makes a thin, exact one.'},
+  {h:'A chipped end',s:'One end of the board is chipped and crooked.',q:'Where do you hook the tape?',t:['On the clean, square end','On the chipped end'],r:0,why:'Measure from a clean end, or every number starts wrong.'},
+  {h:'Why a V?',s:'Dovi marks a big dot instead of a V.',q:'Why is a V better?',t:['Its point shows the exact spot','It looks nicer','It is easier to erase'],r:0,why:'A dot is wide. The point of a V is exact.'}]}
+],{h:'Fifteen jobs, three levels',s:'V, lip, blade, X. Let\'s make it <mark>fast and sure</mark>.'});
+mixed([
+ Object.assign(readIt(4.75,'Read the tape'),{from:'Lesson 2'}),
+ {from:'Lesson 1',h:'Before you mark',s:'You are about to mark a board.',q:'Where is the board?',t:['Flat and still on the bench','Held up in the air','On your knee'],r:0,why:'A board that moves gives a wobbly line. Flat on the bench.'},
+ {from:'Lesson 2',h:'Two numbers',s:'You measure twice: <mark>5 and ¼</mark>, then <mark>5 and ½</mark>.',q:'What now?',t:['Measure a third time, slowly','Mark the bigger one','Mark both'],r:0,why:'Two numbers mean one is wrong. Measure again, then mark.'},
+ Object.assign({},LEAN,{from:'Today',h:'Today: check it'})
+],{h:'Mix it up',s:'Tape, safety and square, <mark>together</mark>. Four quick ones.'});
+checkSets(
+ [markShelf(3,5.75),markShelf(4,7.25),markShelf(5,1.5),LEAN,XKEEP,KERF],
+ [markShelf(3,4.25),markShelf(4,6.5),markShelf(5,1.75),FAT,
+  {h:'The V',s:'You found 6 and ¼ on the tape.',q:'What do you mark?',t:['A small V right at 6 and ¼','A big dot near 6','An X at 6 and ¼'],r:0,why:'A small V, its point right on the number.'},
+  {h:'The square slipped',s:'Halfway down, the lip slides off the edge.',q:'What now?',t:['Erase, press it tight, draw again','Finish the line','Draw a second line next to it'],r:0,why:'A slipped square means a leaning line. Start again.'}],
+ 'Mark three boards for Yosef, then three quick ones. <mark>No hints</mark>. Get 5 of 6 and you pass!');
 
-S.push(()=>{const right=log.check.filter(c=>c.ok).length;
- shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 3</div><h2>${right==3?'You can mark a square line!':right==2?'Almost there!':'Let\'s practice once more.'}</h2></div>
+S.push(()=>{const right=checkRight(),n=log.check.length,pass=right>=n-1;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of ${n}</div><h2>${pass?'You can mark a square line!':'Let\'s practice once more with Rabbi Gold.'}</h2></div>
  <div class="panel" style="text-align:center"><div style="max-width:220px;margin:0 auto">${shelfSVG(have.size==6)}</div><p>${have.size==6?'Every line is marked. Yosef cuts, and the boards fit tight!':'Dashed boards need marking again: V on the number, X on the waste.'}</p></div>
- <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} The line at ${say(Math.floor(c.len),Math.round((c.len%1)*4))}. ${c.ok?'V and X both right.':c.at!==c.len?'Your V was at '+say(Math.floor(c.at),Math.round((c.at%1)*4))+'.':'The X goes on the waste, the part Yosef does not need.'}</li>`).join('')}</ul></div>
+ <p class="tag" style="text-align:center">Practice: ${log.practice} right · Check: ${right} of ${n}${log.tries>1?' on the new set':''}</p>
+ ${checkList()}
  <div class="goal"><b>I can</b> mark a straight, square cut line. <b>V</b> for the spot, <b>lip</b> on the edge, pencil on the <b>blade</b>, <b>X</b> for the waste.</div>
  <div class="panel"><h3>At home, with a grown-up</h3><p>Take a piece of thick cardboard, a sharp pencil and a square (or a book's corner). Measure 4 inches, mark a V, and draw a square line. Put an X on the waste. Only a grown-up cuts. Weekdays only: no marking or measuring on Shabbos or Yom Tov.</p></div>
  <p class="tag">Tomorrow: one board from today comes back as a warm-up. Next lesson: Sand With the Grain.</p>
