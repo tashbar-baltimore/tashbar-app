@@ -5,7 +5,7 @@
    nothing is wider than the screen; the Done screen shows what he made. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
-const LESSONS = [{ page: 'pv1', minPaid: 29, product: 3 }, { page: 'pv2', minPaid: 28, product: 4 }, { page: 'pv3', minPaid: 26, product: 2 }];
+const LESSONS = [{ page: 'pv1', minPaid: 29, product: 3 }, { page: 'pv2', minPaid: 28, product: 4 }, { page: 'pv3', minPaid: 26, product: 2 }, { page: 'pv4', minPaid: 28, product: 4 }];
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] };
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2g2pv-'));
@@ -35,7 +35,7 @@ module.exports = async function (browser) {
       const key = st.pv.id + st.h1 + st.next + st.fb + st.head; if (key === last) { if (++same > 8) { bad(`stuck at ${st.pv.id} (${w}px)`); break; } } else same = 0; last = key;
       const id = st.pv.id, ai = st.ai || {}, inCheck = /On your own ·/.test(st.head), fresh = JSON.stringify(ai) !== lastAi;
       if (st.next && (/ok|no|info/.test(st.fb) || /^(hook|teach\d|check)$/.test(id) || /You got/.test(st.h1))) { await next(); continue; }
-      if (id === 'hook2') { await clickAll('[data-t]'); await clickAll('.dg:not(.pick)'); if (await pg.$('.card[data-c="1"]:not(.pick)')) await pg.click('.card[data-c="1"]'); continue; }
+      if (id === 'hook2') { await clickAll('[data-a]'); await clickAll('[data-t]'); await clickAll('.dg:not(.pick)'); if (await pg.$('.card[data-c="1"]:not(.pick)')) await pg.click('.card[data-c="1"]'); continue; }
       if (/^teach/.test(id) && await pg.$('[data-g]:not(.pick)')) { await clickAll('[data-g]:not(.pick)'); continue; }
       if (id === 'teach1' && await pg.$('[data-m]')) { for (const i of [0, 1, 2]) await pg.click(`[data-m="${i}"]`); continue; }
       if (id === 'oops' && await pg.$('#nc [data-p]')) { const k = await pg.evaluate(() => window.__oops); await pg.click(`#nc [data-p="${k}"]`); continue; }
@@ -46,13 +46,14 @@ module.exports = async function (browser) {
       const hto = n => [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10];
       if (id === 'big' && st.big && st.big.rank) { lastAi = null; for (const n of st.big.rank) await pg.click(`[data-n="${n}"]`); continue; }
       if (id === 'big' && st.big) { lastAi = null; const cur = await pg.evaluate(() => [...document.querySelectorAll('.col')].map(c => c.querySelectorAll('[data-rm]').length));
-        if (cur[1] >= 10) { await clickAll('[data-tr]'); await pg.click('#matck'); await pg.waitForTimeout(60); } else await pack(hto(st.big.n), cur); continue; }
-      if (ai.kind === 'build' && ai.start) { await clickAll('[data-tr]'); await pg.click('#matck'); await pg.waitForTimeout(60); continue; }
+        if (cur[1] >= 10) { await clickAll('[data-tr]'); await pg.click('#matck'); await pg.waitForTimeout(60); } else { await clickAll('[data-rm]'); await pack(hto(st.big.n)); } continue; }
+      if (ai.kind === 'build' && ai.start) { await clickAll('[data-rm]'); const a = hto(ai.n); if (wrong) a[1] = (a[1] + 1) % 10; await pack(a); continue; }
       if (ai.kind === 'build') { const a = hto(ai.n); if (wrong) a[1] = (a[1] + 1) % 10; await pack(a); continue; }
       if (ai.kind === 'who' || ai.kind === 'compare') { await pg.click(`[data-c="${wrong ? 1 - ai.right : ai.right}"]`); continue; }
       if (ai.kind === 'sign') { const g = wrong ? (ai.n === '=' ? '<' : '=') : ai.n; await pg.click(`[data-g="${g}"]`); continue; }
       if (ai.kind === 'rank') { const o = ai.nums.slice().sort((x, y) => x - y); if (wrong) o.reverse(); for (const n of o) await pg.click(`[data-r="${ai.nums.indexOf(n)}"]`); continue; }
       if (ai.kind === 'make') { const s = String(wrong ? ai.digits.join('') : ai.n), used = []; for (const c of s) { const i = ai.digits.findIndex((d, j) => String(d) === c && !used.includes(j)); used.push(i); await pg.click(`[data-i="${i}"]`); } await pg.click('#mkck'); await pg.waitForTimeout(60); continue; }
+      if (ai.kind === 'pick') { await pg.click(`.pk[data-c="${wrong ? (ai.right + 1) % ai.opts.length : ai.right}"]`); continue; }
       if (ai.kind === 'digits') { await pg.click(`[data-d="${wrong ? (ai.right + 1) % String(ai.num).length : ai.right}"]`); continue; }
       if (ai.kind === 'stretch') { const a = hto(ai.n), want = [a[0] * 100, a[1] * 10, a[2]]; if (wrong) want[1] = a[1] ? a[1] : want[1];
         for (const x of want) await pg.click(`.tile[data-v="${x}"]`); await pg.click('#slck'); await pg.waitForTimeout(60); continue; }

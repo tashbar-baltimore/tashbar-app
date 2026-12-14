@@ -39,10 +39,11 @@
       var bin = function (i, lab, pic) { return bins[i] ? '<button class="bin" data-add="' + i + '"' + (v[i] >= LIM ? ' disabled' : '') + '>' + pic + '<span><b>' + lab + '</b><small>' + PV.NAME[i][0] + '</small></span></button>' : ''; };
       host.innerHTML = '<div class="mat"><div class="bins">' + bin(0, '100', '<i class="pc-h"></i>') + bin(1, '10', '<i class="pc-t"></i>') + bin(2, '1', '<i class="pc-o" style="--u:9px"></i>') + '</div>' +
         '<div class="cols">' + col(0) + col(1) + col(2) + '</div></div>' +
-        '<div class="mat-act"><span>' + (o.trade && v[2] >= 10 ? '<button class="trade" data-tr="2">Trade 10 ones for a tray</button> ' : '') + (o.trade && v[1] >= 10 ? '<button class="trade" data-tr="1">Trade 10 trays for a box</button>' : '') + '</span>' +
+        '<div class="mat-act"><span>' + (o.trade && v[2] >= 10 ? '<button class="trade" data-tr="2">Trade 10 ones for a tray</button> ' : '') + (o.trade && v[1] >= 10 ? '<button class="trade" data-tr="1">Trade 10 trays for a box</button>' : '') + (o.brk && v[0] > 0 ? ' <button class="trade brk" data-bk="0">Break a box into 10 trays</button>' : '') + (o.brk && v[1] > 0 ? ' <button class="trade brk" data-bk="1">Break a tray into 10 ones</button>' : '') + '</span>' +
         '<button class="st-go" id="matck">' + (o.check || 'Check') + '</button></div>';
       $$('[data-add]', host).forEach(function (b) { b.onclick = function () { v[+b.dataset.add]++; STAGE.tone([[520 + 120 * b.dataset.add, .06, .08, 'sine']]); draw(); }; });
       $$('[data-rm]', host).forEach(function (b) { b.onclick = function () { v[+b.dataset.rm]--; draw(); }; });
+      $$('[data-bk]', host).forEach(function (b) { b.onclick = function () { var i = +b.dataset.bk; v[i]--; v[i + 1] += 10; STAGE.tone([[940, .08], [700, .12]]); draw(); }; });
       $$('[data-tr]', host).forEach(function (b) { b.onclick = function () { var i = +b.dataset.tr; v[i] -= 10; v[i - 1]++; STAGE.tone([[700, .08], [940, .12]]); draw(); }; });
       $('#matck', host).onclick = function (e) { onCheck(v.slice(), e.currentTarget); };
     };
@@ -140,10 +141,15 @@
     var body = '';
     if (it.kind === 'build') {
       PV.show(sc, head + STAGE.say(it.say || ('Build <em>' + it.n + '</em>.')) + '<div id="w"></div>');
-      PV.mat($('#w'), { counts: it.counts, hint: it.hint ? PV.hto(it.n) : null, bins: it.bins, trade: it.trade !== false, start: it.start }, function (v, el) {
+      PV.mat($('#w'), { counts: it.counts, hint: it.hint ? PV.hto(it.n) : null, bins: it.bins, trade: it.trade !== false, brk: it.brk, start: it.start }, function (v, el) {
         if (v[0] > 9 || v[1] > 9 || v[2] > 9) { PV.info('10 in one place? Trade them up.'); return; }
         var val = v[0] * 100 + v[1] * 10 + v[2]; finish(val === it.n, val, el, PV.whyMat(it.n, v));
       });
+      return;
+    }
+    if (it.kind === 'pick') {   /* choose the reason: big text buttons */
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="picks">' + it.opts.map(function (o, i) { return '<button class="pk" data-c="' + i + '">' + o + '</button>'; }).join('') + '</div>');
+      $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       return;
     }
     if (it.kind === 'who' || it.kind === 'compare') {
@@ -225,7 +231,7 @@
       finish(ok, val, el, it.why || PV.whyNum(it.n, val));
     });
   };
-  PV.lock = function () { $$('#w button, .cards button, .chart .pl, .digits button, .signs button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
+  PV.lock = function () { $$('#w button, .cards button, .chart .pl, .digits button, .signs button, .picks button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
 
   /* PRACTICE LADDER: levels [{name, n, gen()}]; a miss explains, then a fresh item at the same level (at most 2 fresh items a slot) */
   PV.ladder = function (sc, levels, done) {

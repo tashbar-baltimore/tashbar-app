@@ -2,6 +2,12 @@
 
 Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Claim: row in `docs/v2-gallery/WORKING.json` (this branch adds the row; account 03's branch `claude/charming-shannon-e36b4o` holds the board file, so merge the row there).
 
+## 2026-12-14 (evening): the whole Place Value unit is built
+- Lesson 3 "Load the van" (compare with <, =, >; order 3 numbers; make the biggest/smallest from digit cards) and Lesson 4 "The phone rings" (10/100 more and less, across a hundred, with Break on the mat) are built on the same tools.
+- New tools in `pv.js`: sign, rank, make, pick, pad, digits, stretch; the mat has Break (box -> 10 trays, tray -> 10 ones).
+- `v2/tests/g2-math-pv.js` plays all 4 lessons at 1366x768 (all right) and 390x844 (with misses). `G2SHOTS=<dir>` saves a picture of every screen (scratch only, never in the project).
+- Next (exact): one fresh review of Lessons 2-4 (`reviews/g2-pv2..4.json`), fix under-3 rows; republish the look page with all 4 lessons; then Unit 2 (add and subtract within 100 on the tray mat).
+
 ## 2026-12-14 (later)
 - Fresh review of PV1 (`docs/v2-gallery/reviews/g2-pv1.json`): overall 4, appeal 3, ready for final review; fixed: trades now taught (teach4, we5) before Level 3, Trade button on every mat, van picture on a wrong pack, "1 hundred" grammar, fixed form order in the ladder, check slips show their why, Naftali's chart.
 - Lesson 2 "Zaidy's slips" (stretch and squeeze) built on the same tools; `v2/tests/g2-math-pv.js` plays both lessons, both sizes, all pass.
