@@ -362,3 +362,9 @@ Next: #12 crane-chapter brick cube, #5 storm (lightning, heavier rain, bluer amb
 Fixed: #1 waterfalls spill over the gates of the 4 locks ahead (Z.falls, white, not tone-mapped; hidden in ice/reduced motion); #2 terrace walls warm plaster (0xe9cfa3, marked wall so winter frosts them), plaster houses in cream/peach/ochre; #3 canvas top z 1.3 depth 1.55, pilot z 2.45 (no clipping); #7 quay flower boxes + bushes; #9 bollards 0.42 m; #10 brass plates in the paving instead of signs on posts. gck FAILS [] (harbour 59 fps at 4x slow).
 Next: rv38 running -> review 28 (new art director). Then likely: #6/#7 right/wrong payoff in the world (splash, camera lift, slosh), #4 finale shul (try game-shul-4 or arched windows), #8 white warehouse boxes, #11 storm chop, #12 ice floes look, #15 opening composition. Core OPEN: panels over the world (#13), place-value header (#14), shader warm-up.
 Core PR 1467 still in CI.
+
+### ~12:50 UTC: review 28 (rv38): look 2 (4th round at 2). D7 partial (storm gate black on black; gauge cream on cream; gold Check grey), D9 unproven in 3.5 s captures.
+Core PR 1467 MERGED (Saving pill); HQ LOG note written; main merged into this branch.
+Fixed after 28: lighthouse moved to the left quay head (in the opening view, as in the painting); waterfalls over 8 locks ahead; the question panel waits (class tlg-hbglide) until the glide from the sea lands (8 s safety timer; the picture machine runs game time ~3x slow, so pictures may still show it early). gck FAILS [], harbour 57 fps.
+Decided: code tweaks alone keep the look at 2 (the world is code-built, the painting painted), so picture order 4 was sent (limestone + paving textures, a painted shul front for the finale, bougainvillea). Next review (29) waits until order 4 is wired in; a check-in fires ~13:50 UTC.
+Not this game's to change: the white answer cards (UiKit, binding; HoS only), panels over the world (core).
