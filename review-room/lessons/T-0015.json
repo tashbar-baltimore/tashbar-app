@@ -61,8 +61,8 @@
  "scenes": [
   {
    "type": "hook",
-   "pic": "ss-hist-license-plates-highway",
-   "alt": "From the back seat of a car on an autumn highway, a boy in a kippah points at the road ahead.",
+   "pic": "t2c-long-road-gray-sky",
+   "alt": "A long, empty road runs through wide fields under a gray, cloudy sky.",
    "title": "Five Hundred Miles to the Chuppah",
    "say": "Benny has never traveled alone. His brother's chasuna is in Cleveland, five hundred miles away, and he has to get there by himself. A good reader finishes a story and asks: what does this mean? Not just what happened, and not just a feeling, but a theme the whole story proves, with nothing in the text pointing the other way.",
    "button": "Open the story"
@@ -84,7 +84,9 @@
      "say": "Say the theme as a sentence about life. Test it: does every part of the story support it? A reading the text does not support, like 'he was lucky', must change. A fair summary tells what happened, with no opinions."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-brass-compass-old-map",
+   "alt": "A brass compass and a rope lying on an old map."
   },
   {
    "type": "watch",
@@ -113,8 +115,8 @@
   },
   {
    "type": "page",
-   "pic": "city-bus-seats-inside",
-   "alt": "Empty seats and yellow poles inside a bus.",
+   "pic": "t2c-bus-seats-rainy-window",
+   "alt": "Red seats inside a bus beside a rainy window, with green fields outside.",
    "text": "The math exam went well. The first bus left on time. Benny sat by the window with his tefillin bag on his lap, a bag of pretzels and two apples from home, and the index card in his shirt pocket. He watched the city turn into fields, and he felt, for the first time, almost grown up.\n\nThe bus broke down two hours later, on the side of a highway, in the rain.\n\nThe driver walked down the aisle and announced that a new bus would come \"within a few hours.\" People groaned. A woman began to call her office. Benny looked at the index card. His connecting bus would leave without him. He called his mother, and his voice came out smaller than he wanted it to.\n\n\"Stay calm,\" she said. \"Let me see what I can find. Call me back in twenty minutes.\"",
    "ask": {
     "q": "How do the setting and the plot break Benny's plan?",
@@ -136,8 +138,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-lit-bus-wallet",
-   "alt": "Inside a city bus: an old man with a cane sits near a boy with a backpack who stands by the driver.",
+   "pic": "t2c-spiral-notepad-pencils",
+   "alt": "A small spiral notepad and three short pencils on a white table.",
    "text": "Across the aisle sat an old man in a gray coat with a small sefer open on his knee. He had been learning quietly the whole ride. He looked up at Benny and smiled.\n\n\"Your first time traveling alone?\" he asked.\n\nBenny nodded.\n\n\"Mine was in 1961,\" the man said. \"A train, not a bus. I was going to my sister's wedding, too. I missed it by a whole day.\" He closed his sefer. \"I am Mr. Ashkenazi. Where are you going?\"\n\nBenny told him. Mr. Ashkenazi took out a little notebook and a pencil, and together they looked at the map on Benny's phone. There was a small town six miles ahead with a train station. A train left from there at four o'clock and reached Cleveland at nine. The chuppah was at nine thirty.\n\n\"Six miles,\" Benny said. \"In the rain.\"\n\n\"You will not walk it,\" said Mr. Ashkenazi. \"You will ask.\"",
    "ask": {
     "q": "What does Mr. Ashkenazi push Benny to do, instead of sitting still?",
@@ -198,8 +200,8 @@
   },
   {
    "type": "page",
-   "pic": "freight-train-cars",
-   "alt": "A long train moving along the tracks.",
+   "pic": "t2c-small-train-green-fields",
+   "alt": "A small red train rolls through green fields past two big trees.",
    "text": "The train was crowded and slow. Benny davened Minchah standing between two cars, with the fields going by in the dusk. At nine o'clock exactly, the train pulled into Cleveland. His father was waiting on the platform in his suit, holding Benny's suit on a hanger.\n\n\"Change in the car,\" his father said. \"We have twenty-five minutes.\"\n\nBenny walked into the hall just as the music began. He stood next to his brother under the chuppah, in a suit that he had put on in the back seat of a car, with his hair still damp from the rain. Ezra looked over at him and grinned. Benny grinned back.",
    "ask": {
     "q": "Pick the fair, objective summary of the trip so far.",
@@ -266,7 +268,9 @@
   {
    "type": "solved",
    "say": "Theme proved, start to end!",
-   "stamp": "Proved!"
+   "stamp": "Proved!",
+   "pic": "old-leather-suitcase-open",
+   "alt": "An old leather suitcase, open."
   },
   {
    "type": "case",
@@ -351,7 +355,9 @@
   },
   {
    "type": "done",
-   "say": "You can say what a story means, and prove it!"
+   "say": "You can say what a story means, and prove it!",
+   "pic": "read-comp-new-torah",
+   "alt": "At night, men and boys dance and sing together under strings of lights."
   }
  ],
  "nextDay": {
@@ -394,7 +400,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. None were made for this story, so they show the scenes loosely (the train picture is a freight train). See the orders.",
+  "note": "Every screen has a picture. From the school art library: the boys at the bus stop, the car on the highway, the old suitcase, a moon at night, the cut apple, men and boys dancing at night for the last screen, and the van and bus pictures for the new story and the last story. New Pixabay photos: the long road, a compass for the tip, the bus seats by a rainy window, a small notepad and pencils, a train in green fields, and a helping hand for the solved screen. None of the library pictures were made for this story; the three scenes below are still on order.",
   "orders": [
    {
     "id": "g8-chasuna-bus-rain",

@@ -100,7 +100,9 @@
      "say": "The book tells you. Find the words that show it."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "t2c-folder-edges-closeup",
+   "alt": "The edges of a row of paper file folders, close up."
   },
   {
    "type": "watch",
@@ -335,7 +337,9 @@
    "type": "solved",
    "say": "Your character file is done! One trouble, and each boy responds his own way.",
    "stamp": "Filed!",
-   "button": "A new story ▶"
+   "button": "A new story ▶",
+   "pic": "g2-badge-c3p4",
+   "alt": "Shmuli holds up his gold star badge on the bridge while his friends laugh."
   },
   {
    "type": "case",
@@ -423,7 +427,9 @@
   },
   {
    "type": "done",
-   "say": "You can tell how each character responds to a big event, and prove it!"
+   "say": "You can tell how each character responds to a big event, and prove it!",
+   "pic": "g2-badge-c1p2",
+   "alt": "The class claps as Shmuli, beaming, holds his gold star badge on his chest."
   }
  ],
  "nextDay": {
@@ -467,7 +473,7 @@
   ]
  },
  "pictures": {
-  "note": "Every picture is from the school art library: the book's own pictures (g2-badge-*), and school-made pictures for Watch me, the new story, the last story and tomorrow's story. Nothing to order. The book's pictures sometimes show a fourth boy (Eli) and grown-ups who are not in the words.",
+  "note": "Every screen has a picture. From the school art library: the book's own pictures (g2-badge-*, also on the solved and done screens) and school-made pictures for Watch me, the new story and the last story. One new Pixabay photo (file folders) on the tip screen. Nothing to order. The book's pictures sometimes show a fourth boy (Eli) and grown-ups who are not in the words.",
   "orders": []
  },
  "credits": [

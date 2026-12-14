@@ -98,7 +98,9 @@
      "say": "The lesson: a good thing we learn to do. Skip the small details."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "t2c-stepping-stones-across-water",
+   "alt": "A path of flat stepping stones across shallow water."
   },
   {
    "type": "watch",
@@ -337,7 +339,9 @@
   {
    "type": "solved",
    "say": "Your retell card is done!",
-   "stamp": "Retold!"
+   "stamp": "Retold!",
+   "pic": "t2c-sidewalk-chalk-sticks",
+   "alt": "Thick sticks of colored chalk lying on a gray sidewalk."
   },
   {
    "type": "case",
@@ -426,7 +430,9 @@
   },
   {
    "type": "done",
-   "say": "You can retell a whole story, with the lesson!"
+   "say": "You can retell a whole story, with the lesson!",
+   "pic": "g2-badge-c1p3",
+   "alt": "Shmuli, Dov and Shaul, with backpacks, walk together over an old stone bridge, smiling."
   }
  ],
  "nextDay": {
@@ -472,7 +478,7 @@
   ]
  },
  "pictures": {
-  "note": "Every picture is from the school art library: the book's own pictures (g2-draw-*), a bean sprout photo for Watch me, and Shabbos Street Club pictures for the new story, the last story and tomorrow's story. Nothing to order.",
+  "note": "Every screen has a picture. From the school art library: the book's own pictures (g2-draw-*), a bean sprout photo for Watch me, Shabbos Street Club pictures for the new story and the last story, and, for the last screen, Shmuli, Dov and Shaul walking together (from the next book in the series, g2-badge). New Pixabay photos: stepping stones for the tip and sidewalk chalk (Shaul's chalk) for the solved screen. Nothing to order.",
   "orders": []
  },
  "credits": [

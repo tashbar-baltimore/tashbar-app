@@ -90,7 +90,9 @@
      "say": "Good proof uses the text's exact words, so anyone can check it. \"I just know\" is not proof."
     }
    ],
-   "button": "Start reading"
+   "button": "Start reading",
+   "pic": "read-lit-c68-proved-guessed-board",
+   "alt": "Five boys in a small newsroom talk over a whiteboard split into two halves. One holds up a marker."
   },
   {
    "type": "watch",
@@ -169,8 +171,8 @@
   },
   {
    "type": "page",
-   "pic": "w48-beacon-cast",
-   "alt": "Five older boys in kippot stand together in their school newsroom with a clipboard, a camera and notebooks.",
+   "pic": "t2c-white-mints",
+   "alt": "A pile of small white candies.",
    "text": "\"You are the new one,\"\n\nReb Feivel said to Benny Okafor-Levine, and he pressed a peppermint into Benny's hand.\n\n\"Welcome. A new boy should not walk down dark stairs without something sweet.\"\n\nBenny, who had moved to Baltimore only in September, said thank you and put it in his pocket. It was the first time an old man in this building had spoken to him by name. Well, almost by name.",
    "src": "C68.W1.01 p4",
    "ask": {
@@ -191,8 +193,8 @@
   },
   {
    "type": "page",
-   "pic": "read-lit-c68-archive-plan",
-   "alt": "A drawing of the archive room from above: dust everywhere, a clean path from the door to a metal cabinet and on to a chair by the window.",
+   "pic": "t2c-wooden-door-brass-key",
+   "alt": "A brass key in the lock of an old wooden door.",
    "text": "The basement smelled of cold stone and old paper. At the end of the hall was a wooden door with a brass lock, darker than the wall around it. Mr. Gross turned the key. The lock was stiff, and he had to use both hands. The door groaned open. Gavriel's flashlight swept the room. There were shelves of boxes, a long wooden table, one chair by a high window, and a tall gray metal cabinet with four drawers. Everything wore a gray coat of dust, thick enough to write your name in. Eli stepped in first.\n\n\"Nobody has touched this place in fifty years.\"",
    "src": "C68.W1.01 p5",
    "ask": {
@@ -232,8 +234,8 @@
   },
   {
    "type": "page",
-   "pic": "read-lit-c68-archive-plan",
-   "alt": "A drawing of the archive room from above: dust everywhere, a clean path from the door to a metal cabinet and on to a chair by the window.",
+   "pic": "two-black-drawers-brass-handles",
+   "alt": "Two dark drawers with brass handles and empty label holders.",
    "text": "Akiva did not say anything. He walked carefully beside the path, not on it, to the cabinet. Each drawer had a small paper label in old, neat handwriting: 1956–1960, 1961–1965, 1966–1970. The top drawer said 1951–1955. He pulled it open. It was empty. Not a folder, not a page, not a paper clip. The bottom of the drawer was clean and bare. The drawers below it were full and dusty.\n\n\"The first five years,\"\n\nYoni whispered.\n\n\"The exact years Rabbi Rosen wants.\"\n\nMr. Gross frowned and looked at the lock on the door, then at the path in the dust.\n\n\"This room has been locked for years,\" he said slowly.\n\n\"And as far as I know, the only key is the one in your hand.\"",
    "src": "C68.W1.01 p7",
    "ask": {
@@ -256,8 +258,8 @@
   },
   {
    "type": "page",
-   "pic": "w48-beacon-cast",
-   "alt": "Five older boys in kippot stand together in their school newsroom with a clipboard, a camera and notebooks.",
+   "pic": "t2c-old-chair-dusty-window",
+   "alt": "An old wooden chair by a high window in a dusty stone room.",
    "text": "Benny had wandered to the chair by the window. The seat of the chair was clean too. On the floor beside it, half hidden under the table, was a small twist of clear paper. He picked it up. It crinkled, and a sharp, cool smell rose from it, a smell he knew from twenty minutes before. He put his hand in his pocket and felt the peppermint Reb Feivel had given him. Then he looked at the wrapper again. It was the same kind.",
    "src": "C68.W1.01 p8",
    "ask": {
@@ -301,7 +303,9 @@
   },
   {
    "type": "solved",
-   "say": "Case file, chapter 1"
+   "say": "Case file, chapter 1",
+   "pic": "read-lit-c68-archive-plan",
+   "alt": "A drawing of the archive room from above: dust everywhere, a clean path from the door to the cabinet and the chair."
   },
   {
    "type": "case",
@@ -397,7 +401,9 @@
   },
   {
    "type": "done",
-   "say": "Every claim, proved from the text. Good reporting!"
+   "say": "Every claim, proved from the text. Good reporting!",
+   "pic": "read-lit-c68-boiler-room-tea",
+   "alt": "In a boiler room, a boy hands a cup of tea to the laughing custodian, who holds up a ring of keys."
   }
  ],
  "nextDay": {
@@ -444,7 +450,7 @@
   ]
  },
  "pictures": {
-  "note": "Every picture is from the school art library. The archive drawing is a plain plan made in code; a painted picture of the dusty room with the clean path (no people) would be better. Order: c68-archive-dust-path.",
+  "note": "Every screen has a picture. From the school art library: The Beacon book pictures (the key on the red string, the 1951 photograph, the Beacon team, the newsroom whiteboard on the tip, the boiler room on the done screen), the archive plan drawing, and the lost-siddur and silver-cups pictures for the new cases. New Pixabay photos (added to the library): white mints, an old door with a brass key, drawers with empty label holders, and an old chair by a high window. Still on order: c68-archive-dust-path (a painted dusty room with the clean path); the plan drawing stands in for it.",
   "orders": [
    {
     "id": "c68-archive-dust-path",

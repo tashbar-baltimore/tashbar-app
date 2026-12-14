@@ -1,0 +1,474 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 6. Strand 7 'Words and language', step 5. He reads the whole library article When Mountains Breathe Fire (The Beacon's volcano article), in its own words, and fills a word-feelings file: magma that waits, lava that oozes, volcanoes that give. New for Grade 6: a word's feeling (connotation) and how the strong words set the tone, and where the tone turns. Watch me shows 1.0's own lines once (the breeze whispered, the wind howled, the stairs groaned). Then a new story with help, and a last story alone.",
+ "meta": {
+  "jobId": "T-0048",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "6",
+  "unit": "Grade 6 · Reading Vocabulary",
+  "pathPosition": "Grade 6 reading, READ.VOC.L07.06, after READ.VOC.L07.05 Thrifty or Stingy?",
+  "builder": "Claude Code session b1 (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "READ.VOC.L07.06",
+   "title": "The Wind Whispered",
+   "sourceFile": "src/CoreDataG7.html (BITE and CORE entries)",
+   "sourceVersion": "tashbar-app local checkout @ b9251ae, 2026-12-14",
+   "seenHow": "source only; no live playthrough"
+  }
+ },
+ "skill": {
+  "iCan": "I can explain the feeling a strong word carries, and how those words set the tone of a text and where it turns, with proof.",
+  "buildsOn": [
+   "T-0047 READ.VOC.L06.06 What the Saying Means (Grade 5 step of this ladder: personification and what it adds)",
+   "T-0046 As Brave as a Lion (Grade 4: simile and metaphor)"
+  ],
+  "ladderStep": "Ladder 'Words and language' (word meaning in context, figurative language, tone; Common Core RL.x.4, L.x.4-5), Grades 2 to 8. G2 T-0044, G3 T-0045, G4 T-0046, G5 T-0047 figurative language and what it adds. Grade 6 (this lesson, RL.6.4 / RI.6.4 and L.6.5c): a word's feeling (connotation) and how word choice sets the tone. Next, Grade 7: T-0049 how word choice and sound shape meaning and tone. Then G8 T-0050.",
+  "notThisLesson": [
+   "naming every kind of figure of speech (Grades 4 to 5, and Grade 7)",
+   "repeated sounds and rhythm (Grade 7, T-0049)",
+   "the author's argument or point of view"
+  ]
+ },
+ "book": {
+  "title": "When Mountains Breathe Fire (The Beacon, The Restless Earth)",
+  "texts": [
+   "S.LAND6.02"
+  ],
+  "author": "Tashbar (original)",
+  "art": "The article has no pictures of its own. Library volcano photos, a USGS photo of Mount St. Helens and a Pixabay photo of Pompeii stand in."
+ },
+ "caseCard": {
+  "title": "Word feelings file",
+  "slots": [
+   {
+    "id": "waits",
+    "icon": "when",
+    "label": "magma waits:"
+   },
+   {
+    "id": "ooze",
+    "icon": "what",
+    "label": "lava oozes:"
+   },
+   {
+    "id": "give",
+    "icon": "who",
+    "label": "volcanoes give:"
+   }
+  ]
+ },
+ "doneLabel": "Your word feelings file",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "volcano-lava-fountain",
+   "alt": "A volcano shoots fiery orange rock into the air while a white cloud rises.",
+   "title": "One word, a whole feeling",
+   "say": "Two words can mean almost the same thing and feel very different. Lava can ooze, or it can explode. Read The Beacon’s volcano article. Find how its strong words set the tone.",
+   "button": "Open the article"
+  },
+  {
+   "type": "tip",
+   "say": "How to hear a word’s feeling",
+   "pic": "kettle-with-steam",
+   "alt": "Steam rises from the spout of a shiny kettle.",
+   "rows": [
+    {
+     "slot": "what",
+     "say": "Find a strong word, often a verb: ooze, raced, buried."
+    },
+    {
+     "slot": "glass",
+     "say": "Ask what feeling it carries. Soft or harsh? Slow or fast? Safe or scary? That feeling is its connotation."
+    },
+    {
+     "slot": "who",
+     "say": "Add up the feelings: that is the tone. Watch for the word where the tone turns. Prove it with the text."
+    }
+   ],
+   "button": "Show me"
+  },
+  {
+   "type": "watch",
+   "pic": "writ-para7-sukkah-storm",
+   "alt": "A grandfather and a boy look out a door at a sukkah in a rainy windstorm at night.",
+   "text": "On a calm night, the breeze whispered through the sukkah. Then the storm came. The wind howled and shook the walls. The old stairs groaned under Zeidy’s feet as he came out to look.",
+   "say": "Watch me hear what each word feels like, and how it sets the tone.",
+   "demo": [
+    {
+     "say": "Whispered is a soft, gentle word. The breeze acts like someone speaking quietly. The tone is calm.",
+     "mark": "the breeze whispered through the sukkah."
+    },
+    {
+     "say": "Same wind, new word. Howled is loud and wild. One word, and now the tone is scary.",
+     "mark": "The wind howled and shook the walls."
+    },
+    {
+     "say": "Groaned sounds like a tired old man. It makes the stairs feel old and heavy.",
+     "mark": "The old stairs groaned"
+    },
+    {
+     "say": "So I ask: what feeling does this word carry? Whispered or howled: the word sets the tone.",
+     "mark": "whispered|howled"
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "model-volcano-pink-foam",
+   "alt": "A model volcano covered in bubbly pink foam.",
+   "text": "When Mountains Breathe Fire\n\nEli Mizrahi held up a bottle of seltzer for the Beacon team. “Watch,” he said. He shook it hard and twisted the cap. Fizz exploded out of the bottle and all over his sleeve. “That,” Eli said, wiping his arm, “is how a volcano works.”\n\nHe was almost right. A volcano is an opening in the earth’s crust where melted rock, gas and ash escape from deep inside. It starts far underground. In some places, rock in the upper mantle and lower crust gets so hot that it melts. Melted rock that is still underground is called magma.",
+   "ask": {
+    "q": "Fizz exploded out of the bottle. Why exploded, and not came?",
+    "choices": [
+     "It burst out fast and wild, all at once.",
+     "It dripped out slowly.",
+     "It stayed inside the bottle."
+    ],
+    "answer": "It burst out fast and wild, all at once.",
+    "proof": [
+     "He shook it hard and twisted the cap.",
+     "all over his sleeve."
+    ],
+    "pickHint": "Picture a shaken bottle when the cap comes off. Read what Eli did first, and where the fizz landed.",
+    "hint": "Tap what Eli did to the bottle, or where the fizz went."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "lava-flow-glowing",
+   "alt": "Glowing orange melted rock on dark rocky ground.",
+   "text": "Magma is lighter than the solid rock around it, so it slowly rises, the way a cork rises in water. It collects in a huge underground pocket called a magma chamber. There it waits, sometimes for hundreds of years. Gas dissolved in the magma, like the gas in Eli’s seltzer, pushes harder and harder. When the pressure is too great, the magma bursts upward through a tube called the vent and out of an opening at the top called the crater. Once magma reaches the surface, it has a new name: lava.",
+   "ask": {
+    "q": "There it waits, sometimes for hundreds of years. What feeling does waits give?",
+    "choices": [
+     "Quiet danger: it is getting ready to burst.",
+     "It is bored and wants to sleep.",
+     "Nothing will ever happen."
+    ],
+    "answer": "Quiet danger: it is getting ready to burst.",
+    "proof": [
+     "pushes harder and harder.",
+     "the magma bursts upward"
+    ],
+    "pickHint": "Someone who waits is getting ready for something. Read what the gas does while the magma waits.",
+    "hint": "Tap what the gas does, or what the magma does in the end.",
+    "slot": "waits",
+    "fill": "quiet danger"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "sci-land-runny-lava-river",
+   "alt": "A glowing river of runny orange lava flows down a gentle dark mountainside at dusk.",
+   "text": "Not every volcano explodes. The kind of eruption depends on the lava.\n\nSome lava is runny, almost like hot syrup. Gas bubbles slip out of it easily, so the pressure never builds very high. These volcanoes ooze rivers of glowing lava that flow down their sides for miles. The volcanoes of Hawaii are like this. Their runny lava builds wide, gently sloping mountains, and over a very long time it built the Hawaiian Islands themselves, rising from the bottom of the Pacific.",
+   "ask": {
+    "q": "These volcanoes ooze lava. How does ooze feel different from explode?",
+    "choices": [
+     "Ooze feels slow and gentle.",
+     "Ooze feels sudden and loud.",
+     "They feel the same."
+    ],
+    "answer": "Ooze feels slow and gentle.",
+    "proof": [
+     "Gas bubbles slip out of it easily, so the pressure never builds very high.",
+     "gently sloping mountains,"
+    ],
+    "pickHint": "Think of syrup coming out of a bottle. Then read what the gas bubbles do.",
+    "hint": "Tap why the pressure stays low, or what shape the mountains are.",
+    "slot": "ooze",
+    "fill": "slow, gentle"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-st-helens-eruption-1980",
+   "alt": "An old black and white photo of a mountain with a huge column of ash rising from its top.",
+   "text": "Other lava is thick and sticky, like cold honey. Gas cannot escape from it, so the pressure builds and builds, the way it did inside Eli’s shaken bottle. When the volcano finally erupts, it explodes. In 1980, Mount St. Helens in Washington State blew off the whole top of the mountain. The blast flattened forests for miles, and a cloud of ash rose more than 20 kilometers into the sky.",
+   "ask": {
+    "q": "The blast flattened forests for miles. Why flattened, and not hurt?",
+    "choices": [
+     "Every tree was knocked flat. It shows huge power.",
+     "A few leaves fell off.",
+     "The trees grew back fast."
+    ],
+    "answer": "Every tree was knocked flat. It shows huge power.",
+    "proof": [
+     "blew off the whole top of the mountain."
+    ],
+    "pickHint": "Flat means nothing is left standing. Read what the blast did to the mountain itself.",
+    "hint": "Tap what happened to the top of the mountain."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "volcano-ash-plume-above-clouds",
+   "alt": "A volcano peak above the clouds with a dark cloud of ash rising from the top.",
+   "text": "A volcano can send out more than lava. It can throw out chunks of rock called volcanic bombs, pour out poisonous gases, and spread clouds of ash that block the sun and fall like gray snow on towns far away. Pilots must steer their planes around ash clouds, because ash can stop a jet engine.\n\nLava is very hot when it leaves the vent, often about 1,100 to 1,200 degrees Celsius. As it flows, it cools. By about 700 degrees, most lava has stiffened and stops flowing. Then it hardens into new rock. Every eruption adds new land to the earth.",
+   "ask": {
+    "q": "Ash falls like gray snow on towns. What mood does gray snow give?",
+    "choices": [
+     "Quiet and gloomy: soft like snow, but dark and dirty.",
+     "Happy, like a snow day off from school.",
+     "Loud and fast, like a race."
+    ],
+    "answer": "Quiet and gloomy: soft like snow, but dark and dirty.",
+    "proof": [
+     "block the sun"
+    ],
+    "pickHint": "Snow is soft and quiet. But this snow is gray. Read what the ash does to the sky.",
+    "hint": "Tap what the ash clouds do to the sun."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-pompeii-street-vesuvius",
+   "alt": "An old stone street lined with ruined walls, with a tall mountain in the distance.",
+   "text": "Volcanoes have changed history. Almost two thousand years ago, Mount Vesuvius in Italy erupted. Hot ash and gas raced down its sides and buried the Roman town of Pompeii in a single day. The ash covered the town so completely that it stayed hidden for more than 1,500 years. When diggers finally uncovered it, they found streets, bakeries and even loaves of bread burned black, just as they were on the day of the eruption.",
+   "ask": {
+    "q": "Hot ash and gas raced down and buried the town. What tone do raced and buried set?",
+    "choices": [
+     "Fast and frightening: there was no time to get away.",
+     "Slow and peaceful.",
+     "Silly and light."
+    ],
+    "answer": "Fast and frightening: there was no time to get away.",
+    "proof": [
+     "loaves of bread burned black, just as they were on the day of the eruption.",
+     "in a single day."
+    ],
+    "pickHint": "Raced is fast. Buried is dark. Read what the diggers found, just as it was that day.",
+    "hint": "Tap what the diggers found, or how long it took."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "read-comp-olive-harvest",
+   "alt": "A father and two boys in kippahs pick olives on a sunny hillside.",
+   "text": "Yet volcanoes also give. Volcanic ash breaks down into some of the richest soil on earth, so farmers grow grapes, olives and vegetables on the slopes of old volcanoes. In Iceland, heat from deep underground warms the water that heats people’s homes, and steam spins machines that make electricity. The same fire that can destroy a town can also warm a house and feed a family.",
+   "ask": {
+    "q": "Yet volcanoes also give. How does the tone change here?",
+    "choices": [
+     "From danger to hope: the same fire helps people.",
+     "From calm to scary.",
+     "It stays sad to the end."
+    ],
+    "answer": "From danger to hope: the same fire helps people.",
+    "proof": [
+     "The same fire that can destroy a town can also warm a house and feed a family."
+    ],
+    "pickHint": "Yet means a turn is coming. Before this, the fire destroys. Read what it does now.",
+    "hint": "Tap the line that shows both sides of the fire.",
+    "slot": "give",
+    "fill": "danger to hope"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "volcano-inside-drawing",
+   "alt": "A drawing of a volcano cut open, with red melted rock rising from a pocket deep below to the top.",
+   "text": "From deepest to highest, a volcano has the magma chamber far below, then the vent, then the crater at the top, and above it all, the ash cloud of an eruption.\n\nScientists who study volcanoes are called volcanologists. They measure small earthquakes, gases and even tiny bulges in the ground to warn people before an eruption. Many lives have been saved by their warnings.\n\nBenny Okafor-Levine wrote the headline for Eli’s article: “The Earth Has a Pressure Valve.” Akiva liked it. “And next time,” he told Eli, “do the seltzer experiment outside.”",
+   "ask": {
+    "q": "Mountains Breathe Fire, or The Earth Has a Pressure Valve. How does Benny’s headline feel different?",
+    "choices": [
+     "Calmer: a valve is a tool that lets pressure out safely.",
+     "Scarier: a valve is a monster.",
+     "No different: both feel angry."
+    ],
+    "answer": "Calmer: a valve is a tool that lets pressure out safely.",
+    "proof": [
+     "Many lives have been saved by their warnings."
+    ],
+    "pickHint": "Breathe fire sounds like a dragon. A valve is a safe part of a machine. Read how scientists keep people safe.",
+    "hint": "Tap the line that shows people can be kept safe."
+   }
+  },
+  {
+   "type": "solved",
+   "say": "You heard what each strong word feels like, and how the tone turned!",
+   "stamp": "Tone found!",
+   "pic": "sci-land-runny-lava-river",
+   "alt": "A glowing river of orange lava flows down a dark mountainside at dusk."
+  },
+  {
+   "type": "case",
+   "title": "New story: A long morning",
+   "pic": "t2c-green-alarm-clock",
+   "alt": "The two bells on top of a green wind-up alarm clock.",
+   "text": "At six, the alarm clock screamed. Yoni rolled over and groaned. Outside, Abba’s old car coughed twice and died. Rain slapped against the window. “Today is going to be a long day,” Yoni said, and he pulled the blanket over his head.",
+   "asks": [
+    {
+     "q": "Why does the writer say the clock screamed, not rang?",
+     "choices": [
+      "It was loud and harsh, and Yoni did not want to wake up.",
+      "The clock was in pain.",
+      "It rang softly."
+     ],
+     "answer": "It was loud and harsh, and Yoni did not want to wake up.",
+     "proof": [
+      "Yoni rolled over and groaned."
+     ],
+     "pickHint": "Who screams? Someone loud and upset. Read what Yoni did next.",
+     "hint": "Tap what Yoni did when the clock went off.",
+     "slot": "scream",
+     "icon": "what",
+     "label": "screamed:"
+    },
+    {
+     "q": "What tone do screamed, groaned and coughed set?",
+     "choices": [
+      "Grumpy and gloomy: the day starts badly.",
+      "Calm and cozy.",
+      "Excited and happy."
+     ],
+     "answer": "Grumpy and gloomy: the day starts badly.",
+     "proof": [
+      "Today is going to be a long day,"
+     ],
+     "pickHint": "Add up the three feelings. Then read what Yoni says about his day.",
+     "hint": "Tap what Yoni says.",
+     "slot": "tone",
+     "icon": "glass",
+     "label": "tone:"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last story. You do it alone!",
+   "unseen": true,
+   "pic": "tomato-plant-red-and-orange",
+   "alt": "Red and orange tomatoes growing on a green plant.",
+   "picAfter": true,
+   "text": "After the long, hot week, the clouds finally opened. Zeidy’s thirsty garden drank the rain. In the morning, the sun smiled on the wet tomatoes. The plants stood tall again. Zeidy came out with his cup of tea and laughed. “Look,” he said. “Everything is saying thank you.”",
+   "asks": [
+    {
+     "q": "Why does the writer say the garden drank the rain?",
+     "choices": [
+      "The dry ground soaked up the water fast.",
+      "The garden had a cup.",
+      "The rain ran away."
+     ],
+     "answer": "The dry ground soaked up the water fast.",
+     "proof": [
+      "After the long, hot week, the clouds finally opened."
+     ],
+     "slot": "drank",
+     "icon": "what",
+     "label": "drank:"
+    },
+    {
+     "q": "What tone do drank and smiled set?",
+     "choices": [
+      "Happy relief: the dry days are over.",
+      "Angry and wild.",
+      "Scary and dark."
+     ],
+     "answer": "Happy relief: the dry days are over.",
+     "proof": [
+      "The plants stood tall again."
+     ],
+     "slot": "tone",
+     "icon": "glass",
+     "label": "tone:"
+    },
+    {
+     "q": "Which line would make the rain feel scary instead?",
+     "choices": [
+      "The rain attacked the garden.",
+      "The rain fell on the garden.",
+      "The rain watered the garden."
+     ],
+     "answer": "The rain attacked the garden.",
+     "proof": [
+      "Zeidy’s thirsty garden drank the rain."
+     ],
+     "slot": "swap",
+     "icon": "who",
+     "label": "scary word:"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can hear a word’s feeling, and show how it sets the tone!",
+   "pic": "read-comp-olive-harvest",
+   "alt": "A father and two boys in kippahs pick olives on a sunny hillside."
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's story",
+  "unseen": true,
+  "pic": "g7-lit-attic-stairs",
+  "alt": "A boy with a flashlight climbs old wooden stairs into a dusty attic.",
+  "picAfter": true,
+  "text": "The old stairs creaked as Shimon crept down for a drink. The house was asleep. Outside, the wind whispered at the door.",
+  "asks": [
+   {
+    "q": "Why crept, and not walked?",
+    "choices": [
+     "He moved slowly and quietly.",
+     "He ran down fast.",
+     "He fell down the stairs."
+    ],
+    "answer": "He moved slowly and quietly.",
+    "proof": [
+     "The house was asleep."
+    ],
+    "slot": "crept",
+    "icon": "what",
+    "label": "crept:"
+   },
+   {
+    "q": "What tone do asleep and whispered set?",
+    "choices": [
+     "quiet and peaceful",
+     "loud and angry",
+     "busy and happy"
+    ],
+    "answer": "quiet and peaceful",
+    "proof": [
+     "the wind whispered at the door."
+    ],
+    "slot": "tone",
+    "icon": "glass",
+    "label": "tone:"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "Every screen has a picture. The article has no pictures of its own. From the school art library: a lava fountain (hook), a kettle (tip), Zeidy at the sukkah in a storm (watch me), a model volcano, glowing lava, a runny lava river (also solved), an ash cloud, an olive harvest on a hillside (also done), a drawing of a volcano cut open, tomatoes, attic stairs. New photos: Mount St. Helens erupting in 1980 (USGS, public domain), a street in Pompeii (Pixabay) and the bells of an alarm clock (Pixabay).",
+  "orders": []
+ },
+ "credits": [
+  "Article: When Mountains Breathe Fire (Tashbar original, texts/S/S.LAND6.02), complete and in its own words, except the word list.",
+  "Pictures: art library (Pixabay and school-made; licences in art/CATALOG.md); Mount St. Helens photo: U.S. Geological Survey, CC0.",
+  "Watch me: 1.0's own lines (the breeze whispered, the wind howled, the old stairs groaned). Alarm clock, garden and stairs stories: written for this lesson from 1.0's own examples (the alarm clock screamed, the old car coughed, the flowers drank the rain)."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Word feelings come back in every text. A short daily round: two words that mean almost the same (ooze or explode, walked or crept), which feeling each carries, and which fits the tone of a line."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

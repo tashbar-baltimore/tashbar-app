@@ -84,7 +84,9 @@
      "say": "At the end, compare: how is the character different from the start? That is the change."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-stepping-stones-reeds",
+   "alt": "A path of flat stepping stones across water between tall reeds."
   },
   {
    "type": "watch",
@@ -220,8 +222,8 @@
   },
   {
    "type": "page",
-   "pic": "read-lit-c68-key-red-string",
-   "alt": "Boys lean in around a table where an old brass key lies on a faded red string.",
+   "pic": "t2c-side-door-stone-steps",
+   "alt": "A blue wooden door in an old stone wall, with worn stone steps below it.",
    "text": "Mr. Gross came with them, because no one was allowed in the gym after hours without a teacher. The side door opened onto four worn stone steps. The third step had a crack along its front edge, and when Gavriel pressed on one end, the stone shifted slightly.\n\nUnderneath, wrapped in oilcloth, was a small tin box. Inside the box were not jewels or money. There was a brass key, a short letter and a photograph of a group of boys in jackets, standing on these same steps.",
    "ask": {
     "q": "What is waiting inside the box instead of a treasure?",
@@ -286,7 +288,9 @@
    "type": "solved",
    "say": "Plot followed!",
    "stamp": "Followed!",
-   "button": "A new story ▶"
+   "button": "A new story ▶",
+   "pic": "read-lit-c68-key-red-string",
+   "alt": "Boys lean in around a table where an old brass key lies on a faded red string."
   },
   {
    "type": "case",
@@ -400,7 +404,9 @@
   },
   {
    "type": "done",
-   "say": "You can follow a plot episode by episode and tell how the characters respond and change!"
+   "say": "You can follow a plot episode by episode and tell how the characters respond and change!",
+   "pic": "w48-beacon-cast",
+   "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera and notebooks."
   }
  ],
  "nextDay": {
@@ -442,7 +448,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. None were made for this story, so some show the scenes loosely; see the orders.",
+  "note": "Every screen has a picture. From the school art library: the archive room, the Beacon boys, the newsroom boards, the key on its red string (also on the solved screen), the 1951 photograph and the crew (done screen). None were made for this story, so some show the scenes loosely; see the orders. New Pixabay photos (to add to the library): stepping stones (tip: a plot moves step by step) and a door with worn stone steps (the third step), which stands in until the ordered scene comes.",
   "orders": [
    {
     "id": "g6-letter-envelope",

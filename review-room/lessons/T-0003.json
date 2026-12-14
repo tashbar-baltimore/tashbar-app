@@ -87,7 +87,9 @@
      "say": "Know or think? Words like maybe and I think mean a guess. A guess is not proof."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "w48-notebook-clues",
+   "alt": "A spiral notebook on a park bench with pencil sketches of footprints, a key and a little map."
   },
   {
    "type": "watch",
@@ -292,7 +294,9 @@
   {
    "type": "solved",
    "say": "Case notes proved!",
-   "stamp": "Proved!"
+   "stamp": "Proved!",
+   "pic": "g3-clock-c7",
+   "alt": "A boy in pajamas writes in his notebook in bed by a lamp. A black feather lies on the quilt."
   },
   {
    "type": "case",
@@ -385,7 +389,9 @@
   },
   {
    "type": "done",
-   "say": "You proved it like a real detective!"
+   "say": "You proved it like a real detective!",
+   "pic": "core-f-cast-b23",
+   "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway."
   }
  ],
  "nextDay": {
@@ -430,7 +436,7 @@
   ]
  },
  "pictures": {
-  "note": "Every picture is from the school art library: the Clock Tower book's own pictures, and Shabbos Street Club pictures for the new cases. Nothing to order.",
+  "note": "Every screen has a picture, all from the school art library: the Clock Tower book's own pictures (story pages and the solved screen), the Shabbos Street Club cast picture on the done screen, a clue notebook on the tip, and other school pictures for the new cases. The clubhouse picture is on three pages because the book has one picture of that scene. Nothing to order.",
   "orders": []
  },
  "credits": [

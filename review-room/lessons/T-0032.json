@@ -98,12 +98,14 @@
      "say": "A clue word is a hint, not the answer. Always ask: what does the WHOLE part do?"
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-house-frame-and-tools",
+   "alt": "A small wooden frame shaped like a house, next to a hammer, pliers and work gloves on wooden boards."
   },
   {
    "type": "watch",
-   "pic": "brown-rushing-river",
-   "alt": "Fast brown water rushing and splashing in a river.",
+   "pic": "t2c-cracked-dry-desert-ground",
+   "alt": "Dry, cracked ground stretches across a desert toward low hills.",
    "text": "Desert ground does not soak up water well. Months of hot sun bake the dirt until it is hard, like a clay pot. When rain falls on it, the water cannot sink in. It runs off the top instead, the way water runs off a driveway. In most deserts, there are also few plants with roots to slow the water down.",
    "say": "Watch me find the plan of this part of When the Desert Floods.",
    "demo": [
@@ -131,8 +133,8 @@
   },
   {
    "type": "page",
-   "pic": "brown-rushing-river",
-   "alt": "Fast brown water rushing and splashing in a river.",
+   "pic": "t2c-dry-wadi-desert",
+   "alt": "A dry, sandy riverbed winds between bare desert hills.",
    "text": "All that water rushes into low, dry riverbeds. In America, these riverbeds are called washes. In Israel and other lands of the Middle East, they are called wadis. Most of the year, a wash or a wadi is just a dry path of sand and rocks. People hike along it, and animals walk through it. But when a storm comes, water from miles around pours into the same low path. It turns into a fast, muddy river that can sweep away rocks, branches, and even cars.",
    "ask": {
     "q": "How is this part built?",
@@ -153,8 +155,8 @@
   },
   {
    "type": "page",
-   "pic": "big-rock-in-desert-sand",
-   "alt": "A huge rock standing alone in a sandy desert.",
+   "pic": "brown-rushing-river",
+   "alt": "Fast brown water rushing and splashing in a river.",
    "text": "There are smart rules for staying safe. Before a desert trip, always check the weather report. Never camp or rest in a dry riverbed, even if it looks calm. If the water starts to rise, climb to high ground right away. Never walk or drive into moving water. Even water that looks shallow can knock a grown man off his feet or carry a car away. Weather experts in America have a short saying to help people remember: \"Turn around, don't drown.\"",
    "ask": {
     "q": "How is this part built?",
@@ -200,8 +202,8 @@
   },
   {
    "type": "page",
-   "pic": "dripping-tap",
-   "alt": "A tap with drops of water falling from it.",
+   "pic": "t2c-drip-hose-along-plants",
+   "alt": "Young green plants in a row, with a thin black hose running along the ground beside them.",
    "text": "The most important idea is drip irrigation. With regular watering, a sprinkler sprays water all over a field. Much of it lands on bare ground or dries up in the hot air. Drip irrigation is different. Thin hoses with tiny holes run along the rows of plants. Water comes out drop by drop, right at the roots. Almost nothing is wasted, and each plant gets just what it needs.",
    "ask": {
     "q": "How is this paragraph built?",
@@ -221,8 +223,8 @@
   },
   {
    "type": "page",
-   "pic": "dripping-tap",
-   "alt": "A tap with drops of water falling from it.",
+   "pic": "t2c-drops-on-drip-line",
+   "alt": "Drops of water hang from a thin black hose.",
    "text": "Many years ago, an Israeli water engineer named Simcha Blass noticed something strange. In a row of trees, one tree grew much bigger than all the others. Next to it was a pipe with a tiny leak. Years later, Blass and his son worked out a way to water whole fields like that leaky pipe. In the 1960s, a farming village in the Negev started a company to make the new drip hoses. Today, farmers all over the world use them.",
    "ask": {
     "q": "How is this paragraph built?",
@@ -292,7 +294,9 @@
    "type": "solved",
    "say": "Every blueprint found!",
    "stamp": "Built!",
-   "button": "A new article ▶"
+   "button": "A new article ▶",
+   "pic": "read-comp-shabbos-camels",
+   "alt": "At the Shabbos table a boy shapes a hump with his hands beside a picture book of camels."
   },
   {
    "type": "case",
@@ -394,7 +398,9 @@
   },
   {
    "type": "done",
-   "say": "You can see how an article is built!"
+   "say": "You can see how an article is built!",
+   "pic": "core-c45-u41-opener",
+   "alt": "The boys of the crew work like detectives in a classroom office: one reads with a magnifying glass, one writes, one pins a map to the wall."
   }
  ],
  "nextDay": {
@@ -440,7 +446,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. The desert articles have no pictures of their own in the library, so library photos are used (camels, a cactus, a flood, a dripping tap, a night sky) and the painted map of Eretz Yisroel for the Negev.",
+  "note": "Every screen has a picture. From the school art library: camels, a night sky over mountains, rushing brown water, the painted map of Eretz Yisroel for the Negev, a cactus, the Shabbos camel picture (solved) and the C45 crew (done). New Pixabay photos (added to the library): a house frame with tools (tip, for the blueprint idea), cracked dry desert ground, a dry wadi between desert hills, young plants with a drip hose, and water drops on a drip line. The order below for a Negev pepper field stays open; the drip-hose photo stands in for it.",
   "orders": [
    {
     "for": "Negev drip irrigation page",

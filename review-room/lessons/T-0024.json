@@ -91,7 +91,9 @@
      "say": "Your view: what YOU think, from the clues. It can be different from the boys'."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "old-binoculars-on-books",
+   "alt": "Old binoculars resting on a stack of books by a window."
   },
   {
    "type": "watch",
@@ -158,8 +160,8 @@
   },
   {
    "type": "page",
-   "pic": "core-f-cast-b23",
-   "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway.",
+   "pic": "core-f-cast-avi",
+   "alt": "Avi, a curly-haired boy in a green kippah, holding a rolled-up map.",
    "text": "“Chaim never forgets anything,” said Avi.",
    "ask": {
     "q": "Does Avi agree with Dovid?",
@@ -224,8 +226,8 @@
   },
   {
    "type": "page",
-   "pic": "dove-sitting-on-its-nest",
-   "alt": "A dove sits on its nest in a green bush.",
+   "pic": "t2c-nest-two-blue-eggs",
+   "alt": "Two small blue eggs in a bird's nest.",
    "text": "“I am sorry I am late,” Chaim said. “On the way here, I saw this nest on the sidewalk. The wind blew it out of the tree. There are two eggs inside.”\n\nThe boys looked. Two tiny blue eggs sat in the nest.",
    "ask": {
     "q": "What does Chaim say kept him?",
@@ -240,7 +242,8 @@
     ],
     "pickHint": "Read what Chaim saw on the way.",
     "hint": "Find what Chaim saw on the sidewalk."
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -264,8 +267,8 @@
   },
   {
    "type": "page",
-   "pic": "core-f-cast-b23",
-   "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway.",
+   "pic": "muddy-leather-work-boots",
+   "alt": "A pair of old boots covered in mud.",
    "text": "“That is why your shoes are muddy,” said Avi.\n\n“And that is why you are late,” said Dovid.",
    "ask": {
     "q": "Was Dovid's first idea right?",
@@ -308,7 +311,9 @@
    "type": "solved",
    "say": "Your card is done! The boys had their views, the clues had the truth, and you had your own.",
    "stamp": "Sorted!",
-   "button": "A new story ▶"
+   "button": "A new story ▶",
+   "pic": "dove-sitting-on-its-nest",
+   "alt": "A bird sits on its nest in a green bush."
   },
   {
    "type": "case",
@@ -397,7 +402,9 @@
   },
   {
    "type": "done",
-   "say": "You can tell your own view from a character's, and prove it!"
+   "say": "You can tell your own view from a character's, and prove it!",
+   "pic": "core-f-cast-b23",
+   "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway."
   }
  ],
  "nextDay": {
@@ -441,7 +448,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. The story has no pictures of its own, so the pages use the Shabbos Street Club cast pictures (the garage clubhouse, Chaim) and library photos of a nest and a tree by a sidewalk. Two pages would be better with new pictures (orders below).",
+  "note": "Every screen has a picture. From the school art library: the Shabbos Street Club cast pictures (the garage clubhouse, Chaim, Avi, the paper-strip workbench), binoculars on books for the tip, a robin, a dove on its nest (the solved screen: the eggs are safe), a tree by a sidewalk, muddy boots and a rainy window. New Pixabay photo (added to the library): two blue eggs in a nest. The story has no pictures of its own; the two scenes below are still on order.",
   "orders": [
    "Order 1: Chaim, out of breath, muddy shoes and red face, runs into the garage clubhouse holding a small bird's nest with two blue eggs; three boys turn from the table. Boys/men only, kippahs, no text.",
    "Order 2: On a quiet street, an older neighbor on a ladder sets a nest back on a high branch while Chaim (glasses, kippah) holds the ladder. No text."

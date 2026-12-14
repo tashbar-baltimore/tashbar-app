@@ -87,12 +87,14 @@
      "say": "Compare: the author says a thing is like something you know, so you can picture it."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-silver-chain-links",
+   "alt": "A silver metal chain, its links joined one to the next."
   },
   {
    "type": "watch",
-   "pic": "core-c45-p-leaves",
-   "alt": "A maple branch with leaves going from green to yellow, orange, red and brown; one leaf falls.",
+   "pic": "green-leaf-light-shining-through",
+   "alt": "A green leaf up close, with light shining through it.",
    "text": "A leaf is like a little kitchen. It makes food for the tree. To cook, the leaf needs sunlight, water and air.\n\nA green material inside the leaf catches the sunlight. This green material is called chlorophyll. Chlorophyll is what makes a leaf look green.",
    "say": "Watch me find the links.",
    "demo": [
@@ -141,8 +143,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-p-leaves",
-   "alt": "A maple branch with leaves going from green to red and brown.",
+   "pic": "lone-tree-in-field",
+   "alt": "A big green tree stands alone in a green field.",
    "text": "In the summer, the days are long and sunny. The leaf makes lots of chlorophyll, so the green covers up every other color.",
    "ask": {
     "q": "Why can't we see yellow or orange in a summer leaf?",
@@ -164,8 +166,8 @@
   },
   {
    "type": "page",
-   "pic": "autumn-forest-path-red-leaves",
-   "alt": "A path through a forest of trees with red and orange leaves.",
+   "pic": "leaf-green-turning-colours",
+   "alt": "A maple leaf that is part green, part red and part yellow.",
    "text": "In the fall, the days get shorter and the nights get cooler. The tree gets ready to rest for the winter. It stops making new chlorophyll.\n\nLittle by little, the green fades away.",
    "ask": {
     "q": "What happens to the green, once the tree stops making chlorophyll?",
@@ -187,8 +189,8 @@
   },
   {
    "type": "page",
-   "pic": "autumn-forest-path-red-leaves",
-   "alt": "A path through a forest of trees with red and orange leaves.",
+   "pic": "t2c-yellow-orange-beech-leaves",
+   "alt": "A branch of leaves, some still green and many turned yellow and orange.",
    "text": "Now we can see colors that were hiding in the leaf all summer long. Yellow and orange were there the whole time! The green was just covering them up.",
    "ask": {
     "q": "How does this part link to the summer part?",
@@ -211,8 +213,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-p-leaves",
-   "alt": "Maple leaves turning orange and red.",
+   "pic": "t2c-red-maple-leaves-branch",
+   "alt": "Bright red maple leaves on thin branches.",
    "text": "Some trees, like maples, also make a brand new color in the fall. Sugar gets trapped in their leaves, and the leaf uses it to make a new red color. That is why some maple trees turn bright red.",
    "ask": {
     "q": "Why do some maple trees turn bright red?",
@@ -232,8 +234,8 @@
   },
   {
    "type": "page",
-   "pic": "forest-hiking-path-leaves",
-   "alt": "A hiking path covered in fallen leaves, winding through a forest.",
+   "pic": "t2c-leaf-falling-by-trunk",
+   "alt": "One brown leaf falls through the air beside a tree trunk.",
    "text": "At last, a thin wall grows where the leaf meets the branch. The leaf cannot get water anymore. It dries up and falls to the ground.",
    "ask": {
     "q": "What happens right after the thin wall grows?",
@@ -253,8 +255,8 @@
   },
   {
    "type": "page",
-   "pic": "forest-hiking-path-leaves",
-   "alt": "A hiking path covered in fallen leaves, winding through a forest.",
+   "pic": "t2c-new-spring-leaves-twig",
+   "alt": "Small new green leaves opening on a twig.",
    "text": "The tree is not sick. It is resting. In the spring, new green leaves will grow, and the kitchen will start cooking again.",
    "ask": {
     "q": "The article ends with a kitchen. What does that link back to?",
@@ -276,7 +278,9 @@
    "type": "solved",
    "say": "You found every link in the chain!",
    "stamp": "Linked!",
-   "button": "A new article ▶"
+   "button": "A new article ▶",
+   "pic": "core-w13-notes-today",
+   "alt": "Two boys at a library table: one writes notes, the other points to a book with leaf pictures."
   },
   {
    "type": "case",
@@ -403,7 +407,9 @@
   },
   {
    "type": "done",
-   "say": "You can see how the parts of an article link together!"
+   "say": "You can see how the parts of an article link together!",
+   "pic": "core-w13-sortnotes-today",
+   "alt": "Two boys sit on the clubhouse floor and sort note cards into piles under a green, a yellow and a red leaf."
   }
  ],
  "nextDay": {
@@ -447,7 +453,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. The C45 maple-leaf passage picture fits the article closely. The article has no pictures of its own, so library photos are used for the fall pages.",
+  "note": "Every screen has a picture. From the school art library: the Shabbos Street Club pictures (the boys in the fall leaves, the notes on the solved screen, the note cards on the done screen), the C45 maple-leaf passage picture, a green leaf with light through it, a tree in a field, a three-colored maple leaf, and the maple seeds and the bear for the new cases. New Pixabay photos (added to the library): a metal chain (tip), yellow and orange leaves, red maple leaves, a leaf falling by a trunk, and new spring leaves. Each page picture shows that page's step in the chain.",
   "orders": []
  },
  "credits": [

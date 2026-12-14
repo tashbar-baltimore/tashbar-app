@@ -96,7 +96,9 @@
      "say": "His heart: find his feeling words. They color the plain facts."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "brass-telescope-on-stand",
+   "alt": "An old brass telescope on a three-legged stand."
   },
   {
    "type": "watch",
@@ -171,8 +173,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-b5-ch2",
-   "alt": "A small workboat climbs steep waves in a storm; an old man steers and boys hold on.",
+   "pic": "t2c-dark-sea-black-sky",
+   "alt": "A dark sea under a black, cloudy sky.",
    "text": "\"I can't tell you what that felt like. I've been fishing this bay for thirty years, and all of a sudden I didn't know where I was. Everything was black. Black sky, black water, rain in my face. Cody was holding on to the rail, and I could see in his face that he was scared, and I was trying very hard not to let him see that I was scared too.\"",
    "ask": {
     "q": "How did the captain feel in the dark?",
@@ -264,7 +266,9 @@
    "type": "solved",
    "say": "You read the captain's view: his spot, his news and his heart.",
    "stamp": "Solved!",
-   "button": "A new case ▶"
+   "button": "A new case ▶",
+   "pic": "core-c45-b5-ch12",
+   "alt": "At sunset on the lighthouse deck, a boy pulls the rope of a big green bell while the other boys and two men watch."
   },
   {
    "type": "case",
@@ -374,7 +378,9 @@
   },
   {
    "type": "done",
-   "say": "You can tell how a teller's spot, news and heart color his story!"
+   "say": "You can tell how a teller's spot, news and heart color his story!",
+   "pic": "core-c45-b5-ch10",
+   "alt": "The boys of the crew lean over a big chart on a table in a bakery back room."
   }
  ],
  "nextDay": {
@@ -419,7 +425,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library (Shabbos at the Lighthouse, C45 B5) and the C45 character cards. The book has one Chapter 9 picture, so the captain's story borrows the storm pictures from Chapters 2, 5 and 6. A picture of the Miss Ellie in the storm, seen from her own deck, would fit better (optional order)."
+  "note": "Every screen has a picture. From the school art library: the pictures of Shabbos at the Lighthouse (C45 B5), with the fog bell at sunset on the solved screen and the crew at the bakery table on the done screen, the C45 character cards, and a brass telescope for the tip. New Pixabay photo (added to the library): a dark sea under a black sky, for the captain's 'everything was black' page. The book has one Chapter 9 picture, so the captain's story borrows the storm pictures from Chapters 2, 5 and 6. A picture of the Miss Ellie in the storm, seen from her own deck, would fit better (optional order)."
  },
  "credits": [
   "Book text and pictures: Shabbos at the Lighthouse, a Tashbar original; pictures made for Tashbar Baltimore with an AI image tool, owned by the school. The new case, the check and tomorrow's case are short original passages written for this lesson."

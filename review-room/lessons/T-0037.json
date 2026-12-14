@@ -100,7 +100,9 @@
      "say": "Prove it: tap the words in the story, then in the poem."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "t2c-red-and-green-apples-bowl",
+   "alt": "Red and green apples in and beside a wooden bowl on a striped cloth."
   },
   {
    "type": "watch",
@@ -233,14 +235,14 @@
   },
   {
    "type": "page",
-   "pic": "g1-sukkah-yard-bg",
-   "alt": "An autumn backyard with a wooden sukkah frame, reed walls and an open roof.",
+   "pic": "raindrops-on-branch",
+   "alt": "Drops of rain hang on a green leafy branch.",
    "text": "Drip, drip, drip from the leafy top, we sing the song we know. Dovid holds his soup bowl tight and watches raindrops go."
   },
   {
    "type": "page",
-   "pic": "kabc-pic-sun",
-   "alt": "A bright yellow sun with pointed rays.",
+   "pic": "sunbeams-through-parting-clouds",
+   "alt": "Sunbeams shine down through parting clouds above dark trees.",
    "text": "Then out comes the sun, all gold and warm, it shines on every chair. The Shabbos Street Club sings again, with sunshine everywhere.",
    "ask": {
     "q": "What does the poem tell that the story does not?",
@@ -261,8 +263,8 @@
   },
   {
    "type": "page",
-   "pic": "g1-sukkah-p6",
-   "alt": "Shmuli and Eli point up at a rainbow over the sukkah.",
+   "pic": "g1-sukkah-p8",
+   "alt": "Eli laughs with his hands out as a drop of rain splashes on his kippah in the sukkah.",
    "text": "The story ends: Drip! Rain fell on Eli. “I like rain!” he said.\n\nThe poem ends: Then out comes the sun, all gold and warm.",
    "ask": {
     "q": "How are the two endings different?",
@@ -286,7 +288,9 @@
    "type": "solved",
    "say": "Two rain stories, side by side!",
    "stamp": "Compared!",
-   "button": "Two new stories ▶"
+   "button": "Two new stories ▶",
+   "pic": "g1-sukkah-p7",
+   "alt": "Abba, Shmuli, Eli and Zeidy eat soup and challah together in the sukkah."
   },
   {
    "type": "case",
@@ -379,7 +383,9 @@
   },
   {
    "type": "done",
-   "say": "You can put two stories side by side!"
+   "say": "You can put two stories side by side!",
+   "pic": "core-f-cast-b23",
+   "alt": "The four boys of the Shabbos Street Club and their grandfather in their clubhouse."
   }
  ],
  "nextDay": {
@@ -424,7 +430,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. The story pages use the book's own pictures (g1-sukkah-*). The poem has no pictures of its own, so its pages use the empty sukkah backdrop and a plain sun.",
+  "note": "Every screen has a picture. From the school art library: the story pages use the book's own pictures (g1-sukkah-*), including the sukkah meal on the solved screen. The poem has no pictures of its own, so its pages use the empty sukkah backdrop, rain drops on a leafy branch and sunbeams through clouds; the done screen shows the poem's four boys, the Shabbos Street Club. The kite, mitten and challah pictures are library art. New Pixabay photo (added to the library): red and green apples (tip). The order below for the poem's boys singing in the sukkah stays open.",
   "orders": [
    {
     "id": "core-f-po01-sun",

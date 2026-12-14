@@ -88,7 +88,9 @@
      "say": "The question may use other words. Think about what happened, then find the words that prove it."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "magnifying-glass-wooden-handle",
+   "alt": "A magnifying glass with a dark wooden handle."
   },
   {
    "type": "watch",
@@ -276,7 +278,9 @@
   },
   {
    "type": "solved",
-   "say": "Case solved!"
+   "say": "Case solved!",
+   "pic": "g2-bear-c3p1",
+   "alt": "A father in a robe holds a giant teddy bear at the top of the stairs. Two boys in pajamas stare."
   },
   {
    "type": "case",
@@ -332,7 +336,9 @@
   },
   {
    "type": "done",
-   "say": "You are a story detective!"
+   "say": "You are a story detective!",
+   "pic": "g2-bear-c3p3",
+   "alt": "A bunny sits on a giant teddy bear. Two boys and their father laugh."
   }
  ],
  "nextDay": {
@@ -395,5 +401,9 @@
   "sourceFile": "src/CoreDataC231.html (sha256 bc419284920a3be6...)",
   "sourceVersion": "tashbar-app main @ 77e18a0, 2026-12-12",
   "seenHow": "source only + opening screen in the app's local made-up-boy mode; no live playthrough (no approved test student yet)"
+ },
+ "pictures": {
+  "note": "Every screen has a picture, all from the school art library: the Bear on the Stairs book's own pictures (story pages, solved and done), the Robot Rabbit and Missing Clue book pictures for the new cases, a magnifying glass on the tip, and on the suspects screen one picture per choice (a real brown bear photo, Hop's cast card, Abba's cast card). Nothing to order.",
+  "orders": []
  }
 }

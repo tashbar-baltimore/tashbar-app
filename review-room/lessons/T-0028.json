@@ -86,12 +86,14 @@
      "say": "Ask: what do I know that this character does not? The author often lets the reader see more than anyone in the story."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-two-doors-one-stoop",
+   "alt": "Two front doors side by side, one red and one white, above the same stone steps."
   },
   {
    "type": "watch",
-   "pic": "lang-sent-walk-to-bubby",
-   "alt": "A boy walks down a street of brick rowhouses toward his grandfather waiting on the steps.",
+   "pic": "t2c-rowhouses-with-porches",
+   "alt": "A row of painted rowhouses with porches and small front yards.",
    "text": "NACHUM\n\nThe sign went up on Zeidy's lawn on a Sunday: FOR SALE, in red letters, tilted a little to the left. Nachum saw it from the car window and felt something drop inside him, like a stone into the harbor. He had learned to ride a bike on this street. He had learned Havdalah in that dining room, standing on a chair so he could reach the candle. Now strangers would walk through it with their shoes on and talk about the kitchen.\n\n\"It's only a house,\" his mother said. Nachum thought that people always said \"only\" about things that were not only anything.",
    "say": "Watch me read a point of view. This part is told from inside Nachum's head.",
    "demo": [
@@ -115,8 +117,8 @@
   },
   {
    "type": "page",
-   "pic": "neighborhood-rowhouses",
-   "alt": "Brick rowhouses with porches along a quiet street.",
+   "pic": "lang-sent-walk-to-bubby",
+   "alt": "A grandfather waits on the steps of a brick rowhouse as a boy walks toward him.",
    "text": "SHUEY\n\nShuey saw the sign too, and he thought it looked official and important, like something in a newspaper. Zeidy was moving to an apartment two blocks from them. Two blocks! That meant Zeidy for Shabbos lunch every week, Zeidy at every siyum, Zeidy walking him to shul on the dark winter mornings. Shuey ran up the porch steps two at a time.\n\n\"Zeidy, can I help pack? I'm a professional. I packed for camp myself.\"\n\nZeidy laughed. \"A professional. Good. There is an attic full of work for a professional.\"\n\nBehind him, Shuey heard Nachum close the car door very slowly, as if it weighed a ton.",
    "ask": {
     "q": "How does Shuey see Zeidy's sale, compared with Nachum?",
@@ -197,8 +199,8 @@
   },
   {
    "type": "page",
-   "pic": "lang-sent-walk-to-bubby",
-   "alt": "A grandfather waits on the steps of a brick rowhouse as a boy walks toward him.",
+   "pic": "neighborhood-rowhouses",
+   "alt": "A row of brick houses joined together along a Baltimore street.",
    "order": "g7-zeidy-lamp-window",
    "text": "NACHUM AND SHUEY\n\nOn moving day, the young couple came to see the house. The husband held the baby. His wife stood in the dining room and cried a little, and said it was exactly the house she had always hoped for.\n\nNachum watched her. Something in his chest let go. A house that held memories, he thought, could hold some more.\n\nHe went up to the attic and brought down Bubby's lamp. \"It needs a plug,\" he told Shuey. \"Think a professional could fix it?\"\n\nShuey grinned. They fixed it together. It stands in Zeidy's new apartment now, by the window, two blocks away.",
    "ask": {
@@ -220,7 +222,9 @@
    "type": "solved",
    "say": "You set the two views side by side!",
    "stamp": "Both views!",
-   "button": "A new story ▶"
+   "button": "A new story ▶",
+   "pic": "t2c-old-floor-lamp-orange",
+   "alt": "An old floor lamp with an orange shade by a worn wall."
   },
   {
    "type": "case",
@@ -316,7 +320,9 @@
   },
   {
    "type": "done",
-   "say": "You can set two characters' views side by side, prove each one, and see what the reader knows that they do not!"
+   "say": "You can set two characters' views side by side, prove each one, and see what the reader knows that they do not!",
+   "pic": "g7-gram-park-drinks",
+   "alt": "On a park bench, a grandfather with a white beard and kippah hands cold drinks to three boys after a ball game."
   }
  ],
  "nextDay": {
@@ -358,7 +364,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. None were made for this story, so they show the scenes loosely; see the orders.",
+  "note": "Every screen has a picture. From the school art library: the rowhouse street, a boy walking to his grandfather's steps (Shuey runs up to Zeidy), the attic stairs, boxes, an old suitcase, the rebbe and the vans, Shabbos candles, and a grandfather with boys on a park bench for the done screen. New Pixabay photos (added to the library): two front doors side by side (the tip; a house number was retouched out), painted rowhouses with porches, and an old floor lamp (the solved screen: Bubby's lamp). None were made for this story, so they show the scenes loosely; the three story pictures below are still on order.",
   "orders": [
    {
     "id": "g7-zeidy-sale-sign",

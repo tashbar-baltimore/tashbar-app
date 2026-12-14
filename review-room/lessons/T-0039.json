@@ -113,12 +113,14 @@
      "say": "Different is not wrong. Each writer tells what he could know best."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "t2c-glasses-on-old-books",
+   "alt": "A pair of reading glasses and a glasses case on a stack of old books."
   },
   {
    "type": "watch",
-   "pic": "snowy-street-winter",
-   "alt": "A snowy street with houses and a car covered in snow.",
+   "pic": "read-comp-snow-day-diary",
+   "alt": "On a snow day a boy writes in his diary at the kitchen table while his father shovels snow outside.",
    "text": "Account 1, by Shmuel: I woke up and the whole street was white. I ran outside in my pajamas, and the cold snow stung my feet. No school today!\n\nAccount 2, from the news: On Tuesday, 14 inches of snow fell on Baltimore. All the schools in the city were closed.",
    "say": "Watch me compare two accounts of one snow day.",
    "demo": [
@@ -142,8 +144,8 @@
   },
   {
    "type": "page",
-   "pic": "first-airplane-flight-1903",
-   "alt": "An old black and white photo of the first airplane in the air over sand, with a man running beside it.",
+   "pic": "t2c-windy-sand-dunes-grass",
+   "alt": "Sand dunes with tall grass bent by the wind under a cloudy sky.",
    "text": "Account 1: An imagined diary page. Its words are made up for this lesson, told the way Orville Wright might have told them. The facts in it are real.\n\nThursday, December 17, 1903. A cold wind blew hard all morning, and ice covered the puddles near our camp. Wilbur and I waited, hoping the wind would calm down. It did not, so we decided to try anyway.",
    "ask": {
     "q": "Is Account 1 told firsthand or secondhand?",
@@ -162,8 +164,8 @@
   },
   {
    "type": "page",
-   "pic": "footprints-in-sand",
-   "alt": "A long line of footprints pressed into smooth sand.",
+   "pic": "first-airplane-flight-1903",
+   "alt": "An old black and white photo of the first airplane in the air over sand, with a man running beside it.",
    "text": "It was my turn to fly. I lay down on the lower wing, and my heart was pounding. The engine roared and shook. Wilbur ran beside the wing to hold it level. Then the bumping stopped. I was flying! Cold air rushed past my face. The machine bobbed up and down, and it was hard to keep it steady. Twelve seconds later, I came down on the sand. My hands are so cold that I can hardly write.",
    "ask": {
     "q": "What does Account 1 focus on?",
@@ -185,8 +187,8 @@
   },
   {
    "type": "page",
-   "pic": "first-airplane-flight-1903",
-   "alt": "The first airplane in the air over sand, with a man running beside it.",
+   "pic": "wright-flyer-1903-kitty-hawk",
+   "alt": "An old black and white photo of an early airplane lifting off over sand.",
    "text": "Account 2: From a history book, written long after.\n\nOn December 17, 1903, near Kitty Hawk, North Carolina, Orville Wright made the first flight in an airplane with an engine. It lasted 12 seconds and covered 120 feet. The wind that day blew at more than 20 miles an hour. The brothers took turns and made four flights.",
    "ask": {
     "q": "Which fact is in BOTH accounts?",
@@ -207,8 +209,8 @@
   },
   {
    "type": "page",
-   "pic": "first-airplane-flight-1903",
-   "alt": "The first airplane in the air over sand, with a man running beside it.",
+   "pic": "old-telegraph-key-board",
+   "alt": "An old brass telegraph key on a dark wooden base.",
    "text": "The longest, by Wilbur, lasted 59 seconds and covered 852 feet. After the flights, the brothers walked to the weather station in Kitty Hawk and sent a telegram home to their father in Dayton, Ohio. At first, few people believed the news. Today, the Flyer hangs in a museum in Washington, D.C.",
    "ask": {
     "q": "What does only Account 2 tell?",
@@ -257,13 +259,15 @@
    "type": "solved",
    "say": "The whole day, from two sides!",
    "stamp": "Compared!",
-   "button": "Two new accounts ▶"
+   "button": "Two new accounts ▶",
+   "pic": "wright-flyer-1903-kitty-hawk",
+   "alt": "An old black and white photo of an early airplane lifting off over sand."
   },
   {
    "type": "case",
    "title": "New: The Glider Contest",
-   "pic": "core-c45-cast-binyamin",
-   "alt": "Binyamin, a boy in a kippah.",
+   "pic": "paper-airplane-on-gravel",
+   "alt": "A folded paper airplane resting on the ground.",
    "text": "Account 1: By Binyamin Yusupov, who flew a glider that day.\n\nOn Tuesday, our class held a glider contest in the park. When Mr. Halpern called my name, my hands were shaking. My glider landed near the big oak tree. Then Dovid's glider sailed all the way to the fence. Dovid won!\n\nAccount 2: By Nosson Abergel, for the Glen Avenue News.\n\nI was home sick, so my classmates told me about the contest. Twenty boys flew balsa gliders. Dovid Lerner won. His glider flew 64 feet.",
    "asks": [
     {
@@ -381,7 +385,9 @@
   },
   {
    "type": "done",
-   "say": "You can compare a firsthand and a secondhand account!"
+   "say": "You can compare a firsthand and a secondhand account!",
+   "pic": "core-c45-u51-opener",
+   "alt": "Two boys of the crew kneel in an attic and unfold an old map from a trunk."
   }
  ],
  "nextDay": {
@@ -440,7 +446,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. The 1903 photo (NASA, public domain) is the real first flight. The diary has no picture of Orville on the wing, so one page uses footprints in sand.",
+  "note": "Every screen has a picture. From the school art library: the two copies of the real 1903 photo of the first flight (from NASA and from Pixabay, public domain), the snow-day diary picture, a paper airplane for the glider contest, the siyum balcony picture and the C45 crew in the attic (done). New Pixabay photos (added to the library): glasses on old books (tip), windy sand dunes for the cold morning at camp, and an old telegraph key for the telegram home. The diary has no picture of Orville on the wing, so that page uses the real photo of that moment. The order below for the glider contest stays open; the paper airplane stands in for it.",
   "orders": [
    {
     "id": "core-c45-p-glider-contest",

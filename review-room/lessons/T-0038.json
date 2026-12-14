@@ -100,12 +100,14 @@
      "say": "Both tell: find a fact in Text 1, then look for it in Text 2."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "t2c-two-puzzle-pieces",
+   "alt": "Two white puzzle pieces side by side on a red cloth."
   },
   {
    "type": "watch",
-   "pic": "apple-blossom-branch",
-   "alt": "An apple tree branch with pink and white blossoms.",
+   "pic": "honey-bee-pollen-flower",
+   "alt": "A honey bee covered in yellow pollen on a purple flower.",
    "text": "Text 1: Bees fly from flower to flower. They drink the sweet juice and make honey in the hive.\n\nText 2: Bees help apple trees. When a bee visits a flower, it carries pollen, and the flower can grow into an apple.",
    "say": "Watch me compare two little texts about bees.",
    "demo": [
@@ -171,8 +173,8 @@
   },
   {
    "type": "page",
-   "pic": "crescent-moon-twilight-trees",
-   "alt": "The moon and a few stars in the evening sky above dark trees.",
+   "pic": "t2c-barn-owl-heart-face",
+   "alt": "A barn owl's white, heart-shaped face with two dark eyes, up close.",
    "text": "Text 2: How an Owl Hunts in the Dark\n\nA barn owl can catch a mouse in a dark barn, even when it cannot see it. How? It uses its ears.\n\nThe owl's round face works like a dish. It gathers tiny sounds and sends them to the owl's ears.",
    "ask": {
     "q": "Text 2 is about the same bird. What is it mostly about?",
@@ -193,8 +195,8 @@
   },
   {
    "type": "page",
-   "pic": "barn-owl",
-   "alt": "A barn owl with a round white face.",
+   "pic": "t2c-barn-owl-wings-spread",
+   "alt": "A barn owl flies low over the grass with its wings spread wide.",
    "text": "An owl's two ears are not at the same height. One is a little higher than the other. A sound reaches each ear at a slightly different time, so the owl can tell exactly where the mouse is.\n\nThe owl's feathers have soft, fuzzy edges. They make its wings quiet, so the mouse never hears it coming.",
    "ask": {
     "q": "Which key detail does only Text 2 give?",
@@ -213,8 +215,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-p-owls",
-   "alt": "A barn owl swoops toward a mouse on moonlit snow.",
+   "pic": "barn-owl",
+   "alt": "A barn owl with a round white face.",
    "text": "Text 1 says: A barn owl is a bird that hunts at night. It has a white, heart-shaped face.\n\nText 2 says: A barn owl can catch a mouse in a dark barn, even when it cannot see it. The owl's round face works like a dish.",
    "ask": {
     "q": "What do BOTH texts tell?",
@@ -240,7 +242,9 @@
    "type": "solved",
    "say": "Two owl texts, put together!",
    "stamp": "Compared!",
-   "button": "Two new texts ▶"
+   "button": "Two new texts ▶",
+   "pic": "barn-owl",
+   "alt": "A barn owl with a white, heart-shaped face."
   },
   {
    "type": "case",
@@ -362,7 +366,9 @@
   },
   {
    "type": "done",
-   "say": "You can compare two texts on one topic!"
+   "say": "You can compare two texts on one topic!",
+   "pic": "core-c45-p-owls",
+   "alt": "A drawing of a barn owl swooping toward a mouse on snowy ground at night."
   }
  ],
  "nextDay": {
@@ -421,7 +427,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. The owl drawing (core-c45-p-owls) was made for a C45 passage and was not used yet.",
+  "note": "Every screen has a picture. From the school art library: the barn owl photo, the C45 owl drawing (core-c45-p-owls), a honey bee on a flower, and the moon and beaver photos for the new cases. New Pixabay photos (added to the library): two puzzle pieces (tip), a barn owl's heart-shaped face, a barn owl flying with wings spread, a barn owl on a branch (solved) and a barn owl over a field at sunset (done). The order below for a drawing of the owl's face gathering sound stays open; the face photo stands in for it.",
   "orders": [
    {
     "id": "core-g3-owl-ears",

@@ -116,6 +116,7 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:120px;border:1px soli
 .prog{height:6px;background:#e8e1cf}.prog i{display:block;height:100%;background:#2e8b57;transition:width .4s}
 .kbody{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;padding:20px 22px;min-height:400px;align-items:start}
 .kbody.one{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.kbody.picrule{align-items:center}.kbody.picrule .art img{max-height:320px;width:auto;max-width:100%;margin:0 auto;object-fit:contain}
 @media(max-width:820px){.kbody{grid-template-columns:minmax(0,1fr)}}
 .art svg{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 2px 0 #0002}
 .side{display:flex;flex-direction:column;gap:14px}
@@ -335,7 +336,7 @@ function draw(L){
   demoTimers.forEach(clearTimeout);demoTimers=[];
   const scr=$('#scr');if(!scr)return;
   const s=P.S[P.i];let body='',foot='',say='';
-  const answeredAll=s.asks?(P.ask>=s.asks.length-1&&['right','show','checked'].includes(P.state)):true;
+  const answeredAll=s.asks?(P.ask>=s.asks.length-1&&['right','show','checked'].includes(P.state)):s.ask?['right','show','checked'].includes(P.state):true;
   const art=s.pic?(s.picAfter&&!answeredAll?`<div class="art"><div class="picwait"><span class="ic">${ART.icon('glass')}</span>The picture shows after you answer.</div></div>`:`<div class="art"><img src="pics/${esc(s.pic)}.webp" alt="${esc(s.alt||'')}"></div>`):s.art?`<div class="art">${ART.draw(s.art)}</div>`:'';
   const ask=s.ask||(s.asks&&s.asks[P.ask]);
   const textCard=(tappable)=>{
@@ -397,7 +398,8 @@ function draw(L){
     foot=`<button class="kgo" data-next>${esc(s.button||'A new case ▶')}</button>`;fanfare()}
 
   else if(s.type==='rule'){const added=P.step>0;say=s.lines.join(' ')+(added?' '+s.to:'');
-    body=`<div class="kbody one"><div><p class="kick">New this week</p><h3 class="ktitle">${esc(s.title)}</h3>
+    const rp=added?s.picTo:s.pic,ra=rp?`<div class="art"><img src="pics/${esc(rp)}.webp" alt="${esc(added?(s.altTo||''):(s.alt||''))}"></div>`:'';
+    body=`<div class="kbody ${ra?'picrule':'one'}">${ra}<div><p class="kick">New this week</p><h3 class="ktitle">${esc(s.title)}</h3>
       ${tilesHTML(s.from,added,true)}
       <div class="arrowword">${added?`<b>${esc(s.from)}</b> → <b>${esc(s.to)}</b>`:`This word is <b>${esc(s.from)}</b>. Tap the quiet e to add it.`}</div>
       ${added?`<ul class="rule">${s.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</div></div>`;

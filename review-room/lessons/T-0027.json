@@ -84,7 +84,9 @@
      "say": "Watch for the moment the narrator learns something. The author shows a change in what he says and does."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-old-door-keyhole",
+   "alt": "An old iron keyhole and handle on a wooden door."
   },
   {
    "type": "watch",
@@ -133,8 +135,8 @@
   },
   {
    "type": "page",
-   "pic": "long-white-hallway-wood-floor",
-   "alt": "A long, empty white hallway.",
+   "pic": "t2c-hospital-hallway-bright",
+   "alt": "A long, bright hospital hallway with doors on both sides.",
    "order": "g6-bus-hospital-door",
    "text": "I decided to find out what was so special about him. On Thursday I didn't get off at Park Heights either. I stayed in my seat, slid down low, and rode to the hospital stop.\n\nReuven got off and stopped at the little store in the lobby. He bought one bottle of apple juice and one newspaper. Then he took the elevator to the fourth floor. I took the stairs, which is why I was breathing like a train when I got there. Through a glass door I saw a man in a bed with tubes in his arm. Reuven pulled a chair close and unfolded the newspaper. He began to read it aloud, slowly, page by page.",
    "ask": {
@@ -199,8 +201,8 @@
   },
   {
    "type": "page",
-   "pic": "neighborhood-rowhouses",
-   "alt": "A row of brick houses joined together along a Baltimore street.",
+   "pic": "eyeglasses-wooden-frame",
+   "alt": "A pair of eyeglasses on a wooden table.",
    "text": "I still think I am a fair person. But I have learned that being fair takes more than a pair of eyes and a loud opinion. I saw everything Reuven did for two months: the last row, the tight bag, the late notes. I saw all of it, and I understood none of it.\n\nNow we ride to the hospital together on Thursdays. I hold the apple juice. Reuven reads the sports page. His father argues with every word of it, and the nurse says he has not been this lively in weeks.",
    "ask": {
     "q": "Looking back, what does Chaim admit about the way he told the start of the story?",
@@ -221,13 +223,15 @@
    "type": "solved",
    "say": "You saw past the narrator!",
    "stamp": "Seen clearly!",
-   "button": "A new story ▶"
+   "button": "A new story ▶",
+   "pic": "t2c-glass-apple-juice",
+   "alt": "A glass of apple juice next to an apple."
   },
   {
    "type": "case",
    "title": "New story: Out at Second",
-   "pic": "read-lit-runner-and-watcher",
-   "alt": "A boy runs a race while another boy watches from behind a rope.",
+   "pic": "baseball-glove-on-grass",
+   "alt": "A baseball glove holding a ball, lying on the grass.",
    "text": "Everyone knows Dov Weiss cannot referee. Last Sunday he called me out at second base, when my foot was on the bag first. I was there. I know. Then he gave Yanky's team an extra turn, just because Yanky asked nicely. Afterward I told the whole bench that Dov needs glasses.\n\nMy little brother Shimmy was keeping score on the fence. He said Dov had called his own cousin out twice that day too. I told Shimmy that cousins don't count.\n\nShimmy said, \"You were sliding with your eyes closed. You always do.\" I did not answer him. I was busy looking for my glove.",
    "asks": [
     {
@@ -317,7 +321,9 @@
   },
   {
    "type": "done",
-   "say": "You can tell how an author builds a narrator's point of view, and see past it!"
+   "say": "You can tell how an author builds a narrator's point of view, and see past it!",
+   "pic": "g7-lit-new-boy-seat",
+   "alt": "In a classroom, a boy keeps his hand on the empty chair beside him and smiles at a shy new boy."
   }
  ],
  "nextDay": {
@@ -359,7 +365,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. None were made for this story, so they show the scenes loosely; see the orders.",
+  "note": "Every screen has a picture. From the school art library: the bus seats, the bus scene, the welcome-the-new-boy classroom (page 6 and the done screen), a white hallway, eyeglasses on a table ('more than a pair of eyes'), a baseball glove for the referee case and the rowhouse street for the last story. New Pixabay photos (added to the library): an old keyhole (the tip: an 'I' narrator sees only part), a bright hospital hallway, and a glass of apple juice (the solved screen). None were made for this story, so they show the scenes loosely; the four story pictures below are still on order.",
   "orders": [
    {
     "id": "g6-bus-back-row",

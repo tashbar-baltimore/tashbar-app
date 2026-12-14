@@ -91,7 +91,9 @@
      "say": "Ask what the two things share. That is what it means. Prove it with the poem."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "t2c-brush-painting-colors",
+   "alt": "A paintbrush spreading pink, purple and orange paint on paper."
   },
   {
    "type": "watch",
@@ -176,8 +178,8 @@
   },
   {
    "type": "page",
-   "pic": "brooklyn-bridge-stone-tower",
-   "alt": "A tall stone tower of the Brooklyn Bridge, with its arches and steel cables.",
+   "pic": "read-flu-three-bridges",
+   "alt": "A boy walks a log across a stream with his arms out; behind him are an old stone arch bridge and a long bridge hung from towers.",
    "text": "Bridges\n\nA log across a little stream\nis just a bridge, a simple beam.\nDovid walks it, arms out wide,\nand hops down on the other side.\n\nA stone bridge bends in one round arch.\nThe heavy stones press in and march.\nEach stone leans hard against its friend,\nso none can fall from end to end.",
    "ask": {
     "q": "The poem calls the next stone a friend. What does that show?",
@@ -196,8 +198,8 @@
   },
   {
    "type": "page",
-   "pic": "brooklyn-bridge-stone-tower",
-   "alt": "Long steel cables run down from a stone bridge tower.",
+   "pic": "t2c-bay-bridge-sunset",
+   "alt": "A long bridge over wide water at sunset, its road hung from cables between tall towers.",
    "text": "But look! Across the Chesapeake,\na bridge so long it makes you speak\nin whispers: cables, long and fine,\nthat swing like giant fishing line.\n\nThe road hangs down from cables strong,\nheld up by towers, high and long.\nAvrumi counts the miles roll by:\n“Four miles of bridge, up in the sky!”\n\nA beam, an arch, a hanging road:\neach bridge was made to hold a load.\nAnd every bridge, from stream to bay,\nhelps someone get across today.",
    "ask": {
     "q": "They swing like giant fishing line. What does that tell you?",
@@ -218,8 +220,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-b2-ch10",
-   "alt": "Boys sit around a campfire at night while one of them tells a story.",
+   "pic": "read-flu-campfire-niggun",
+   "alt": "Boys in kippahs sit around a campfire by a lake at night.",
    "text": "Campfire Night\n\nThe sun goes down behind the hill.\nThe lake is dark, the air is still.\nWe gather wood, both thick and thin,\nand build our fire. Then we begin.\n\nA crackle, then a pop, a spark!\nThe flames leap up against the dark.\nThey dance in orange, red and gold,\nand chase away the evening cold.\n\nReb Akiva tells a story, slow,\nof camp, and rain, so long ago,\nwhen all the tents blew down one night\nand everyone was fine by light.",
    "ask": {
     "q": "The flames dance in orange, red and gold. Can flames really dance?",
@@ -262,7 +264,9 @@
   {
    "type": "solved",
    "say": "You found the picture words and what they mean!",
-   "stamp": "Pictures found!"
+   "stamp": "Pictures found!",
+   "pic": "g4-bridge-c6",
+   "alt": "A boy stands on the basement stairs reading from his notebook while his friends listen around a table."
   },
   {
    "type": "case",
@@ -365,7 +369,9 @@
   },
   {
    "type": "done",
-   "say": "You can spot a simile and a metaphor, and say what each one means!"
+   "say": "You can spot a simile and a metaphor, and say what each one means!",
+   "pic": "core-c45-b2-ch10",
+   "alt": "Boys sit around a campfire at night by a cabin, listening and smiling."
   }
  ],
  "nextDay": {
@@ -409,7 +415,7 @@
   ]
  },
  "pictures": {
-  "note": "The three poems have no pictures of their own. v1 uses library pictures: the 1903 first flight photo, a golden sunrise, a flag in the wind, the Brooklyn Bridge tower, a campfire and a night sky. Two are loose fits; order lines below.",
+  "note": "Every screen has a picture. The three poems have no pictures of their own. From the school art library: the 1903 first flight photo, a golden sunrise, a flag in the wind, the three bridges (a log, a stone arch and a long bridge), boys at a campfire by a lake, a night sky, a boy reading his poem to friends (solved), the crew at a campfire (done), challah, a forest path and a snowy street. New Pixabay photos (added to the library): a paintbrush in colors for the tip and the long bay bridge at sunset. The two orders below can still replace the bridge stand-ins.",
   "orders": [
    {
     "for": "Bridges, stanzas 1-2",

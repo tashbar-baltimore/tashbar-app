@@ -38,11 +38,11 @@ for e in index:
     elif cfg.get('legacy'): links[e['job']] = cfg['legacy']['url']
 total = {}
 for r in cfg['rooms']:
+    if only and r['id'] not in only: continue
     d = f"{OUT}/{r['id']}"
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d + '/lessons'); os.makedirs(d + '/pics'); os.makedirs(d + '/shots')
     for f in ('index.html', 'art.js'): shutil.copy(f'{M}/{f}', d)
     live = set(r.get('live', [])) if r['id'] != 'home' else {e['job'] for e in index if room_of(e['job']) == 'home'}
-    if only and r['id'] not in only: continue
     mine = [e for e in index if room_of(e['job']) == r['id'] and e['job'] in live]
     json.dump(mine, open(d + '/lessons/index.json', 'w'), indent=1, ensure_ascii=False)
     for f in ('ladders.json', 'plan.json'): shutil.copy(f'{M}/lessons/{f}', d + '/lessons')
@@ -59,3 +59,19 @@ for r in cfg['rooms']:
     for p in used: shutil.copy(f'{M}/pics/{p}.webp', d + '/pics')
     n = sum(len(fs) for _, _, fs in os.walk(d)); total[r['id']] = n
     print(f"{r['id']:8} lessons {len(mine):3}  pics {len(used):3}  files {n}{'  OVER 512!' if n > 512 else ''}")
+
+# ---- what changed since the last publish of each room ----
+import hashlib
+pub = cfg.setdefault('published', {})
+for r in cfg['rooms']:
+    if only and r['id'] not in only: continue
+    d = f"{OUT}/{r['id']}"; cur = {}
+    for dp, _, fs in os.walk(d):
+        for f in fs:
+            p = os.path.join(dp, f); cur[os.path.relpath(p, d)] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+    old = pub.get(r['id'], {})
+    ch = [{'as': k, 'path': f'{d}/{k}'} for k in sorted(cur) if old.get(k) != cur[k]]
+    gone = [k for k in old if k not in cur]
+    json.dump({'files': ch, 'remove': gone}, open(f"{OUT}/{r['id']}.changed.json", 'w'))
+    json.dump(cur, open(f"{OUT}/{r['id']}.state.json", 'w'))
+    print(f"  {r['id']}: {len(ch)} changed, {len(gone)} to remove")

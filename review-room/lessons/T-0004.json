@@ -99,7 +99,9 @@
      "say": "Your proof must answer the question, not just be about the same thing."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-open-books-pencils",
+   "alt": "A stack of open books with pencils tucked between the pages."
   },
   {
    "type": "watch",
@@ -132,8 +134,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-b5-ch1",
-   "alt": "An old man in a navy cap points from a workboat. Four boys look toward a lighthouse on legs in calm water.",
+   "pic": "t2c-bay-pier-calm-morning",
+   "alt": "A long wooden pier reaching into a calm bay in the morning.",
    "text": "Tzvi Hirsch rolled his eyes and said it with her, in a deep, slow voice, the way his great-uncle said it: “The bay keeps its own schedule.” “Exactly,” said Ima. “Just in case.” It was a Friday, the week after Purim. There was no school, and Tzvi Hirsch had been waiting for this day for a month.",
    "ask": {
     "q": "What does Tzvi Hirsch think of Ima's plan?",
@@ -174,8 +176,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-cast-binyamin",
-   "alt": "Binyamin Yusupov, a boy in a kippah and a green jacket, holding a small chessboard.",
+   "pic": "t2c-screwpile-lighthouse-legs",
+   "alt": "A small white lighthouse standing on iron legs above the water.",
    "text": "Binyamin Yusupov sat very still in the middle of the boat, the way he sat in front of a chessboard, thinking several moves ahead. As they came closer, the boys could see that the whole house stood high above the water on iron legs.\n\n“Why is it on legs?” asked Dovid.\n\n“Good question,” said Reb Shimon.\n\n“They screwed each leg deep into the mud.”\n\n“A screwpile,” said Binyamin, who had read about it the night before.",
    "ask": {
     "q": "When did Binyamin find out how these legs work?",
@@ -195,8 +197,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-cast-dovid",
-   "alt": "Dovid Lerner, a boy in a kippah and a green sweater vest, holding a screwdriver.",
+   "pic": "t2c-barometer-dial-wood",
+   "alt": "A round barometer dial with a needle, set in carved wood.",
    "text": "At eleven o'clock, Reb Shimon stopped working. He walked over to the barometer by the door and tapped its glass gently with one finger. The needle jumped, and settled lower. Reb Shimon looked at the little pencil mark he had made at eight o'clock that morning. The needle was far below it. Reb Shimon did not say anything for a moment. The boys stopped scraping. They had never seen him look so serious.",
    "ask": {
     "q": "How do the boys feel when Reb Shimon goes quiet?",
@@ -264,7 +266,9 @@
   },
   {
    "type": "solved",
-   "say": "Case solved!"
+   "say": "Case solved!",
+   "pic": "core-c45-b5-ch3",
+   "alt": "An old man lights two candles at a table as four boys watch. Rain beats on the windows."
   },
   {
    "type": "case",
@@ -377,7 +381,9 @@
   },
   {
    "type": "done",
-   "say": "You can prove it with the story's words!"
+   "say": "You can prove it with the story's words!",
+   "pic": "core-c45-b5-ch4",
+   "alt": "Four boys and an old man sing at a table with challah while a storm rages outside."
   }
  ],
  "nextDay": {
@@ -422,7 +428,8 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library (C45 books). No new pictures needed. The book has one picture per chapter, so two pages use character cards and two pages share a chapter picture."
+  "note": "Every screen has a picture. From the school art library: the Lighthouse book's own chapter pictures (cover, chapters 1 to 4), the C45 cast cards and the Map in Zeidy's Attic cover. New Pixabay photos (added to the library): the open books with pencils (tip), the pier on the bay, a real lighthouse on iron legs, and a barometer dial. The book has one picture per chapter, so Tzvi Hirsch's cast card stands in on the packing page.",
+  "orders": []
  },
  "credits": [
   "Book text and pictures: Shabbos at the Lighthouse and The Map in Zeidy's Attic, Tashbar originals; pictures made for Tashbar Baltimore with an AI image tool, owned by the school."

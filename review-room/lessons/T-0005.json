@@ -88,7 +88,9 @@
      "say": "Is one quote enough? One clue can often be explained another way. An inference usually needs two or more clues that point the same way."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-glasses-on-open-book",
+   "alt": "Reading glasses resting on an open book."
   },
   {
    "type": "watch",
@@ -117,8 +119,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-lit-kitchen-note",
-   "alt": "Night in a 1950s kitchen: a folded note and a pen lie on the wooden table under a green lamp; a father and his son stand in the doorway.",
+   "pic": "t2c-empty-plate-fork",
+   "alt": "An empty white plate with a fork and a knife beside it.",
    "text": "Dovi, who was seven, looked from one face to the other. “Is it a shot?” he asked. “Three shots,” Shmuel said, reading the bottom of the page. “Over a few weeks.” Dovi put down his fork. He did not say anything, but Shmuel saw his lip begin to shake.",
    "ask": {
     "q": "Is Dovi's fear said outright, or inferred?",
@@ -139,8 +141,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-lit-kitchen-note",
-   "alt": "Night in a 1950s kitchen: a folded note and a pen lie on the wooden table under a green lamp; a father and his son stand in the doorway.",
+   "pic": "baseball-glove-on-grass",
+   "alt": "A baseball glove lying on the grass.",
    "text": "That night, Shmuel could not sleep. He kept thinking about Avromi Klein from shul. Two summers ago, Avromi had gone to day camp on a Monday with a headache. By Thursday he was in the hospital, and now he walked to shul with metal braces on both legs, swinging himself forward on crutches. He still came every Shabbos. He still sang louder than anyone. But he would never play ball again.",
    "ask": {
     "q": "Which claim does this page give evidence for?",
@@ -184,8 +186,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-lit-kitchen-note",
-   "alt": "Night in a 1950s kitchen: a folded note and a pen lie on the wooden table under a green lamp; a father and his son stand in the doorway.",
+   "pic": "t2c-door-ajar-dark",
+   "alt": "A dark doorway with light coming from the room beyond.",
    "text": "Neither of them noticed Shmuel in the doorway. He stood very still. He had never seen his parents afraid before.",
    "ask": {
     "q": "One line: “He stood very still.” Is that enough to prove Shmuel is frightened?",
@@ -207,8 +209,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-lit-kitchen-note",
-   "alt": "Night in a 1950s kitchen: a folded note and a pen lie on the wooden table under a green lamp; a father and his son stand in the doorway.",
+   "pic": "t2c-fountain-pen-blank-page",
+   "alt": "A fountain pen resting on a blank page.",
    "text": "After a long time, Mama picked up the pen. “They will have doctors watching every child,” she said, as if she were telling herself. “And if it works, it works for everyone, not only for us.” She signed her name.",
    "ask": {
     "q": "What can you infer about why Mama signs?",
@@ -228,8 +230,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-lit-polio-line",
-   "alt": "A 1954 school hallway: boys in kippot wait in line; at the front a boy with a lollipop and a round button pin gets a shot from a doctor.",
+   "pic": "t2c-red-green-lollipops",
+   "alt": "Red and green lollipops on a white table.",
    "text": "On the morning of the first shot, Dovi would not eat breakfast. Shmuel walked him to school, holding his hand the whole way, which he had not done since Dovi was in kindergarten.\n\n“Will it hurt?”\n\nDovi asked at the corner.\n\n“For a second,”\n\nShmuel said.\n\n“Then you get a lollipop. And a button.”\n\n“What button?”\n\n“A button that says Polio Pioneer. It means you are helping. Like a soldier, except nobody has to fight.”\n\nDovi thought about this.\n\n“Do I get to keep it?”\n\n“Forever,”\n\nShmuel promised.",
    "ask": {
     "q": "What can you infer about why Shmuel calls the button an honor?",
@@ -288,7 +290,9 @@
     "hint": "Find two things Mama keeps doing. What does each one show?",
     "pickHint": "Is there a sentence that says Mama was afraid?",
     "kind": "inference, 2 clues"
-   }
+   },
+   "pic": "neighborhood-rowhouses",
+   "alt": "A street of brick rowhouses with cars parked in front."
   },
   {
    "type": "page",
@@ -308,17 +312,21 @@
     "hint": "Find what Shmuel thinks about his brother in line. What two things did Dovi do?",
     "pickHint": "Is crying alone proof of being brave?",
     "kind": "is one quote enough"
-   }
+   },
+   "pic": "t2c-hallway-door-cap-hook",
+   "alt": "A narrow front hall with a door and a cap hanging on a hook."
   },
   {
    "type": "page",
-   "pic": "g7-lit-polio-line",
-   "alt": "A 1954 school hallway: boys in kippot wait in line; at the front a boy with a lollipop and a round button pin gets a shot from a doctor.",
+   "pic": "apple-blossom-branch",
+   "alt": "A branch of white and pink apple blossoms in spring.",
    "text": "Dovi did not get polio that summer. Neither did anyone else in his class. And the next April, when the radio announced that the vaccine was safe and that it worked, Dovi ran through the house shouting, holding his button high above his head, and Shmuel ran right behind him."
   },
   {
    "type": "solved",
-   "say": "Case file closed!"
+   "say": "Case file closed!",
+   "pic": "g7-lit-polio-line",
+   "alt": "A 1954 school hallway: boys in kippot wait in line. At the front, a boy with a lollipop gets his shot."
   },
   {
    "type": "case",
@@ -448,7 +456,9 @@
   },
   {
    "type": "done",
-   "say": "You can prove it from the text!"
+   "say": "You can prove it from the text!",
+   "pic": "core-t-cover-m68",
+   "alt": "A study desk in the early morning with an open sefer, a notebook and a pen."
   }
  ],
  "nextDay": {
@@ -495,7 +505,7 @@
   ]
  },
  "pictures": {
-  "note": "Pictures are from the school art library. Two new pictures are on order (pages 9 and 10: Dovi's jacket with the button). Until they come, those pages show no picture.",
+  "note": "Every screen has a picture. From the school art library: the polio-line and kitchen pictures made for this story (hook, kitchen pages, the line, solved), the bus and new-boy pictures for the new cases, and a ball glove, a rowhouse street, apple blossoms and a study desk. New Pixabay photos (added to the library): reading glasses on a book (tip), an empty plate, a dark doorway, a fountain pen, lollipops and a front hall with a cap on a hook. The two ordered pictures of Dovi's jacket with the button are still on order: until they come, the rowhouse street and the front hall stand in on pages 10 and 11 (both are modern photos, not 1954).",
   "orders": [
    {
     "id": "g7-lit-polio-jacket",

@@ -1,0 +1,9 @@
+{
+ "lane": "b1",
+ "jobs": {
+  "T-0047": "done",
+  "T-0048": "done",
+  "T-0049": "building: texts C68.DIS.06 + C68.DIS.01 claimed",
+  "T-0050": "todo"
+ }
+}

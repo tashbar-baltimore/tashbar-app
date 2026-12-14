@@ -89,7 +89,9 @@
      "say": "Pick the strongest proof: it speaks right to the claim. One person's story shows something CAN happen, not that it usually does."
     }
    ],
-   "button": "Start checking"
+   "button": "Start checking",
+   "pic": "w48-check-source",
+   "alt": "A boy compares two open books and a printed page with a magnifying glass while a friend looks on."
   },
   {
    "type": "watch",
@@ -121,8 +123,8 @@
   },
   {
    "type": "page",
-   "pic": "coin-stacks-and-jar-sprouts",
-   "alt": "Stacks of coins grow taller from left to right, next to a jar full of coins.",
+   "pic": "old-shul-interior-wooden-benches",
+   "alt": "Inside an old shul: rows of wooden benches, white pillars and a balcony all around.",
    "text": "His gemach began twenty-two years ago with three thousand dollars that his father left him.\n\n\"My father lent money to anyone in shul who asked,\"\n\nMr. Abergel said.\n\n\"He kept the records in a little notebook in his pocket. When he passed away, I found the notebook. Every loan in it had been paid back. Every single one.\"\n\nHe decided to keep his father's fund going. Today it has grown to about forty thousand dollars, mostly from neighbors who heard about it and added to it.",
    "ask": {
     "q": "Yoni wants to show that people trusted this gemach. Which detail is true but proves nothing about trust?",
@@ -187,8 +189,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-lit-kitchen-note",
-   "alt": "A father in a kippah and his son stand in a lamp-lit kitchen, thinking, by a note on the table.",
+   "pic": "t2c-glass-tea-cup-wood",
+   "alt": "A glass cup of tea on a wooden table.",
    "text": "The gemach keeps no list of who borrowed, except in Mr. Abergel's own records. Nobody in shul knows who sat at his kitchen table.\n\n\"That is part of the chessed,\" he said.\n\n\"A person who needs help should not also have to feel embarrassed. His secret is safe with me.\"\n\nEven his own children do not know the names in his notebook. I asked whether anyone ever fails to pay. Mr. Abergel was quiet for a moment.\n\n\"Twice in twenty-two years,\" he said.\n\n\"Both times the guarantor paid. Both times, later, the borrower came to me and paid back the guarantor himself. People want to be honest. You only have to give them the chance.\"",
    "ask": {
     "q": "Does the trust pay off? Pick the strongest proof that borrowers live up to it.",
@@ -283,7 +285,9 @@
   {
    "type": "solved",
    "say": "Case checked!",
-   "stamp": "Checked!"
+   "stamp": "Checked!",
+   "pic": "t2c-fountain-pen-blank-page",
+   "alt": "A fountain pen resting on a blank page."
   },
   {
    "type": "case",
@@ -375,7 +379,9 @@
   },
   {
    "type": "done",
-   "say": "You can tell proof from a fact that only looks like proof!"
+   "say": "You can tell proof from a fact that only looks like proof!",
+   "pic": "w48-beacon-cast",
+   "alt": "Five older boys in kippot stand together in their school newsroom with a clipboard and notebooks."
   }
  ],
  "nextDay": {
@@ -419,7 +425,8 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. Some repeat (coins, kitchen). A picture of a man at a kitchen table with a glass of tea and a small notebook would fit the gemach pages better: order g8-gemach-kitchen-table (no text, kippah, modest)."
+  "note": "Every screen has a picture. From the school art library: the source cards, the doorbell, coins and bills, the tool chest, seforim, the study desk, the old shul, the boy checking sources (tip) and The Beacon team (done). New Pixabay photos (added to the library): a glass of tea on a wooden table (the kitchen-table pages) and a fountain pen on a blank page (solved). Still worth ordering: g8-gemach-kitchen-table (a man in a kippah at a kitchen table with a glass of tea and a small notebook); the tea photo stands in for it.",
+  "orders": []
  },
  "credits": [
   "The Gemach on Linden Street and Credit Cards: Help or Trap?: The Beacon texts, Tashbar (original).",

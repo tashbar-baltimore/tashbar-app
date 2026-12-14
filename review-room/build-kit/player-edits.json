@@ -44,5 +44,20 @@
   "old_text": "ls.map(l=>{const it=l.job&&INDEX.find(x=>x.job===l.job);return it?`<a class=\"pl ok\" href=\"#${esc(l.job)}\">",
   "new_text": "ls.map(l=>{const it=l.job&&jobReady(l.job);return it?`<a class=\"pl ok\" href=\"${esc(jobHref(l.job))}\">",
   "why": "room-per-skill links (2026-12-14)"
+ },
+ {
+  "old_text": "else if(s.type==='rule'){const added=P.step>0;say=s.lines.join(' ')+(added?' '+s.to:'');\n    body=`<div class=\"kbody one\"><div><p class=\"kick\">New this week</p>",
+  "new_text": "else if(s.type==='rule'){const added=P.step>0;say=s.lines.join(' ')+(added?' '+s.to:'');\n    const rp=added?s.picTo:s.pic,ra=rp?`<div class=\"art\"><img src=\"pics/${esc(rp)}.webp\" alt=\"${esc(added?(s.altTo||''):(s.alt||''))}\"></div>`:'';\n    body=`<div class=\"kbody ${ra?'picrule':'one'}\">${ra}<div><p class=\"kick\">New this week</p>",
+  "why": "T-0002 rule screen: show s.pic (picture of the start word, e.g. cap) before the quiet e is added, and s.picTo (if set) after; picture left, words right, capped height, stacks on phone (2026-12-14, w6)"
+ },
+ {
+  "old_text": ".kbody.one{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}",
+  "new_text": ".kbody.one{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}\n.kbody.picrule{align-items:center}.kbody.picrule .art img{max-height:320px;width:auto;max-width:100%;margin:0 auto;object-fit:contain}",
+  "why": "CSS for the rule picture (capped height) (2026-12-14, w6)"
+ },
+ {
+  "old_text": "const answeredAll=s.asks?(P.ask>=s.asks.length-1&&['right','show','checked'].includes(P.state)):true;",
+  "new_text": "const answeredAll=s.asks?(P.ask>=s.asks.length-1&&['right','show','checked'].includes(P.state)):s.ask?['right','show','checked'].includes(P.state):true;",
+  "why": "picAfter also hides the picture on a one-question screen until he answers (2026-12-14)"
  }
 ]

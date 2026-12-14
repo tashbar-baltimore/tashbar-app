@@ -100,7 +100,9 @@
      "say": "Prove each one with the book's words."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "old-binoculars-on-books",
+   "alt": "Old binoculars resting on two books by a window."
   },
   {
    "type": "watch",
@@ -155,8 +157,8 @@
   },
   {
    "type": "page",
-   "pic": "g3-clock-c4",
-   "alt": "Five boys on a park bench under a bare oak across from the shul clock tower. A big yellow moving truck pulls up, and Avi jumps up on the bench.",
+   "pic": "g3-clock-c1",
+   "alt": "Five boys at a big window stare at the brick clock tower, its hands at a quarter past four.",
    "text": "At last the truck’s engine roared, and it rumbled away. The boys looked up at the tower.\n\nThe long hand lay flat across the clock face, pointing straight at the three. A quarter past four. And there it stayed.\n\n“It stopped,” said Dovid sadly. “And we missed it.”"
   },
   {
@@ -215,7 +217,7 @@
   {
    "type": "page",
    "pic": "g3-clock-c6",
-   "alt": "In the clubhouse, Naftali points angrily while Avi storms out carrying his jacket and Shimon watches from an armchair, beside a drawing of the clock tower.",
+   "alt": "In the clubhouse workshop, beside a poster drawing of the clock tower, the boys argue.",
    "text": "Naftali had brought a big sheet of paper and spread it out on the workbench. On it he had drawn the clock tower, the clock face, and a crow sitting on the long hand.\n\n“Here’s my plan,” he said. “If a crow is sitting on the hand, we have to keep it away. We put spikes on the hand.”",
    "ask": {
     "q": "What does Naftali want?",
@@ -235,7 +237,7 @@
   {
    "type": "page",
    "pic": "g3-clock-c6",
-   "alt": "In the clubhouse, Naftali points angrily while Avi storms out carrying his jacket and Shimon watches from an armchair, beside a drawing of the clock tower.",
+   "alt": "In the clubhouse, Naftali points angrily while Avi storms out carrying his jacket and Shimon watches.",
    "text": "“Spikes?” said Avi. He frowned. “That would hurt it.”\n\n“Not hurt it,” said Naftali. “Just keep it off.”\n\n“It would hurt its feet,” said Avi. “My Saba says you don’t chase away a guest. Even a bird.”\n\n“It’s not a guest,” said Naftali. “It’s breaking the clock!”",
    "ask": {
     "q": "Why is Avi against the spikes?",
@@ -301,8 +303,8 @@
   },
   {
    "type": "page",
-   "pic": "g3-clock-cover",
-   "alt": "Five boys look up at a red-brick shul clock tower stopped at a quarter past four as a black feather drifts down.",
+   "pic": "t2c-open-window-moon-night",
+   "alt": "An open window looks out at a moon behind dark clouds.",
    "text": "That night, Naftali could not sleep. He kept thinking about the crow on his drawing, and about Avi’s face when he said spikes. He thought about what Rabbi Feld had said about noticing like an animal. If he were a crow, he wondered, what would he want?",
    "ask": {
     "q": "Why can't Naftali sleep?",
@@ -321,14 +323,14 @@
   },
   {
    "type": "page",
-   "pic": "g3-clock-cover",
-   "alt": "Five boys look up at a red-brick shul clock tower stopped at a quarter past four as a black feather drifts down.",
+   "pic": "t2c-wooden-front-door-steps",
+   "alt": "A wooden front door at the top of a few stone steps.",
    "text": "The next morning, Naftali left early for school. He did not go the usual way. He went around the corner to the Benhamous’ house and knocked on the door.\n\nAvi opened it, still chewing his breakfast. He looked surprised. Then he looked a little bit angry again."
   },
   {
    "type": "page",
-   "pic": "g3-clock-cover",
-   "alt": "Five boys look up at a red-brick shul clock tower stopped at a quarter past four as a black feather drifts down.",
+   "pic": "t2c-paper-torn-in-two",
+   "alt": "An old sheet of paper torn into two pieces.",
    "text": "Naftali held out the folded paper. He unfolded it and tore it in half, right through the spikes. “You were right,” he said. “Spikes would be mean. I’m sorry I said you only care about jokes. That wasn’t true.”\n\nAvi looked at the torn spikes. Slowly, he smiled.",
    "ask": {
     "q": "How has Naftali changed?",
@@ -354,7 +356,9 @@
    "type": "solved",
    "say": "Your character file is done! A trait, a reason, and an action that moved the story.",
    "stamp": "Filed!",
-   "button": "A new story ▶"
+   "button": "A new story ▶",
+   "pic": "t2c-crow-on-wooden-rail",
+   "alt": "A black crow stands on a wooden rail."
   },
   {
    "type": "case",
@@ -442,7 +446,9 @@
   },
   {
    "type": "done",
-   "say": "You can tell what a character is like, why he acts, and what his actions make happen, and prove it!"
+   "say": "You can tell what a character is like, why he acts, and what his actions make happen, and prove it!",
+   "pic": "g3-clock-cover",
+   "alt": "Five boys of the Shabbos Street Club look up at a red-brick clock tower against a golden winter sky."
   }
  ],
  "nextDay": {
@@ -489,7 +495,7 @@
   ]
  },
  "pictures": {
-  "note": "The book's own pictures (g3-clock-c4, c5, c6, cover) and school-made pictures for Watch me, the new story, the last story and tomorrow's story. The last three book pages (that night, the next morning, saying sorry) have no picture of their own, so they show the book cover. One order below.",
+  "note": "Every screen has a picture. The book's own pictures (g3-clock-c1, c4, c5, c6, cover; the cover on the done screen) and school-made pictures for Watch me, the new story and the last story. New Pixabay photos (to add to the library): old binoculars (tip), an open window at night (Naftali cannot sleep), a front door (the next morning), a torn sheet (he tears the plan) and a crow on a rail (solved; kept off the spikes pages so it does not hint at Avi's reason). The next-morning scene is still on order (below); the door photo stands in until it comes.",
   "orders": [
    {
     "for": "Chapter 6, the next morning",

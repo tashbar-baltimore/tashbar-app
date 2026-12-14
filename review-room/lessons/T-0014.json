@@ -60,8 +60,8 @@
  "scenes": [
   {
    "type": "hook",
-   "pic": "core-f-cast-zaidy",
-   "alt": "A smiling grandfather with a white beard, a black hat and a watchmaker's leather apron.",
+   "pic": "t2c-street-clock-on-bracket",
+   "alt": "A round clock on an iron arm hangs from an old building.",
    "title": "The Clock That Stopped at 4:17",
    "say": "For eleven years the great clock over Zeidy's shop has said 4:17. Now the building is sold, and on April 1 a crew will tear the clock down. A theme is not stamped on one page. It starts as a seed, gets tested, and shows its full meaning at the end. Track it through the whole story.",
    "button": "Open the story"
@@ -83,12 +83,14 @@
      "say": "Snapshot 3, the end: how has he changed? The change points to the theme, a full sentence about life."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "seedling-from-seed-glass",
+   "alt": "A small plant growing from a seed in a glass jar."
   },
   {
    "type": "watch",
-   "pic": "core-w13-g3u4-opener",
-   "alt": "An old watchmaker opens a clock full of brass gears at his workbench while boys watch.",
+   "pic": "t2c-wall-of-round-clocks",
+   "alt": "A wall covered with many round clocks.",
    "text": "Yehoshua Adler, whom everyone called Shuey, came to the shop every afternoon after yeshiva. He was thirteen, and he liked the shop better than anywhere except the beis medrash. It ticked. Fifty clocks on the walls, all ticking a little differently, like a room full of people learning out loud.\n\nThat Monday a boy of about six came in with his father, holding out a stopped plastic watch with a cartoon on it.\n\nZeidy bent over it with his loupe in his eye. He worked on that watch for forty minutes. He cleaned it, oiled it, and fixed a tiny bent pin. Then he charged two dollars.\n\n\"Zeidy, that watch costs eight dollars new,\" Shuey said after they left.\n\n\"To you it costs eight dollars,\" Zeidy said. \"To him it is his watch.\"",
    "say": "Watch me take Snapshot 1. I look for what Zeidy does, not just what he says.",
    "demo": [
@@ -132,8 +134,8 @@
   },
   {
    "type": "page",
-   "pic": "core-w13-g3u4-opener",
-   "alt": "Old brass clock parts on a workbench.",
+   "pic": "t2c-brass-clockwork-inside",
+   "alt": "Brass wheels and rods inside an old clock.",
    "text": "While the two men talked, Kenny wandered over to Shuey and looked up at the clock through the window. \"You know what I'd do?\" he said quietly. He reached into his truck by the curb and came back with a small cardboard box. Inside was a black plastic motor, the kind that runs on a battery. \"Pull out the old guts, stick this behind the face, and those hands will move in ten minutes. Keeps perfect time. If the clock works, maybe the boss lets it stay up as decoration.\" He winked. \"The old man never has to know.\"\n\nShuey stared at the box. Eleven years of stopped hands, fixed in ten minutes. Zeidy could keep his clock. Maybe Mr. Tavares would even feel generous about the shop.\n\n\"Keep it,\" Kenny said. \"No charge.\"\n\nWhen Shuey walked home that evening, the box was in his backpack.",
    "ask": {
     "q": "Here comes Snapshot 2, the test. What tempts Shuey?",
@@ -180,8 +182,8 @@
   },
   {
    "type": "page",
-   "pic": "core-w13-tide-today",
-   "alt": "A boy and his grandfather look at a brass gear together at a workbench.",
+   "pic": "t2c-hands-filing-metal-vise",
+   "alt": "Two hands push a steel file across metal held in a vise.",
    "text": "Shuey looked at the motor. Ten minutes. Then he looked at the notebook. Years.\n\nHe picked up the box and walked out to Kenny's truck, which was parked across the street. He handed it back. \"Thank you,\" he said. \"We're going to fix the real one.\"\n\nWhen he came back inside, Zeidy was holding out a fine steel file.\n\n\"Eighteen days,\" Zeidy said. \"Three teeth. Can you do it?\"\n\n\"I don't know,\" said Shuey.\n\nFor the first four days, Zeidy did not let him touch the wheel at all. He made Shuey practice on scraps of brass clamped in the vise. Stroke, look, stroke, look. Hold the file flat. Let the file do the work. Check with the gauge every few strokes, because a tooth that is too short cannot be made longer.",
    "ask": {
     "q": "How does Shuey's choice move the theme forward?",
@@ -200,8 +202,8 @@
   },
   {
    "type": "page",
-   "pic": "g3-clock-c10",
-   "alt": "At night in a clock workshop, an old watchmaker files a brass gear held in a vise.",
+   "pic": "t2c-brass-clock-wheel-teeth",
+   "alt": "A brass clock wheel with fine teeth, close up.",
    "text": "Tooth fifty-nine went more slowly. Yeshiva had a big Gemara test that week, and Shuey learned until late every night. By the time he got to the shop on Monday, there were only six days left.\n\nSix days, two teeth. He did the math in his head, again and again. The numbers would not change.\n\nSo he hurried. Zeidy had stepped out to daven Mincha at the shul on the corner, and Shuey thought he could get far ahead before he came back. He filed faster. He checked the gauge less. Stroke, stroke, stroke, look. Stroke, stroke, stroke, stroke.\n\nWhen he finally held the gauge against the tooth, his stomach dropped.\n\nThe tooth was too short. Only by a hair, but a hair was everything. A clock with one short tooth would slip, gain time, and lose its way.\n\nHe had ruined the wheel.",
    "ask": {
     "q": "Shuey slips. How does this scene test the theme?",
@@ -263,8 +265,8 @@
   },
   {
    "type": "page",
-   "pic": "round-wall-clock-white",
-   "alt": "A round clock with a white face, keeping time.",
+   "pic": "t2c-clock-winding-key",
+   "alt": "A small brass clock-winding key.",
    "text": "Mr. Tavares was quiet for a long time. \"My grandfather used to set his watch by this clock,\" he said finally. \"I forgot that.\" He turned to Zeidy. \"Mr. Adler, I can't keep your shop. But a clock like this needs someone to wind it every week. If someone will do that, it stays.\"\n\nZeidy did not answer. He looked at Shuey.\n\n\"Someone will,\" said Shuey.\n\nThe shop closed on March 31, and Zeidy moved his bench into the basement at home, where little Chaya Leah brings him broken watches from all her friends. But every Friday afternoon, before Shabbos, Shuey climbs the ladder on Lombard Street with a brass key in his pocket. He winds the clock slowly, exactly forty turns. He never hurries.",
    "ask": {
     "q": "Snapshot 3. Which theme fits the WHOLE story?",
@@ -290,7 +292,9 @@
   {
    "type": "solved",
    "say": "Theme tracked from seed to fruit!",
-   "stamp": "Tracked!"
+   "stamp": "Tracked!",
+   "pic": "t2c-pocket-watch-movement",
+   "alt": "The open works of an old pocket watch on a leather pouch."
   },
   {
    "type": "case",
@@ -374,7 +378,9 @@
   },
   {
    "type": "done",
-   "say": "You can track a theme from the first page to the last!"
+   "say": "You can track a theme from the first page to the last!",
+   "pic": "core-w13-g3u4-opener",
+   "alt": "Boys watch an old watchmaker open a clock full of brass gears in his workshop."
   }
  ],
  "nextDay": {
@@ -417,7 +423,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. None were made for this story, so some show other people (the workshop pictures come from the Grade 3 Clock Tower book and a writing unit). See the orders.",
+  "note": "Every screen has a picture. From the school art library: the clock face, the grandfather showing a boy a brass gear, the old watchmaker at his vise (from the Grade 3 Clock Tower book), Shabbos candles, a seedling for the tip, the workshop scene for the last screen, and the carving and attic pictures for the new story and the last story. New Pixabay photos: the clock on an iron arm, a wall of clocks, the brass works inside a clock, hands filing metal in a vise, a brass clock wheel, a clock key, and pocket-watch works for the solved screen. None of the library pictures were made for this story; the three scenes below are still on order.",
   "orders": [
    {
     "id": "g7-clock-street",

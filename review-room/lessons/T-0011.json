@@ -109,7 +109,9 @@
      "say": "Careful: one word is only the topic. One thing that happens is only an event. Neither is the lesson."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "t2c-ornate-key-dark-cloth",
+   "alt": "An old ornate key on a chain, lying on a dark worn surface."
   },
   {
    "type": "watch",
@@ -165,8 +167,8 @@
   },
   {
    "type": "page",
-   "pic": "chess-pieces-on-board",
-   "alt": "Chess pieces standing on a chessboard: a king, a queen and a knight.",
+   "pic": "t2c-chess-game-wooden-pieces",
+   "alt": "Wooden chess pieces stand on a board in the middle of a game.",
    "text": "The game started well. Binyamin moved his knight. Zeidy moved a pawn. Binyamin took one of Zeidy's bishops, and he could not stop smiling. He was sure, completely sure, that tonight would be the night he finally won.",
    "ask": {
     "q": "What has Binyamin so happy in the middle of the game?",
@@ -186,8 +188,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-cast-binyamin",
-   "alt": "Binyamin Yusupov, a boy in a kippah and a green jacket, holding a small chessboard.",
+   "pic": "t2c-chess-king-knocked-over",
+   "alt": "A black chess king lies on its side beside standing white pieces.",
    "text": "But then Zeidy moved his queen, very quietly, all the way across the board.\n\n“Check,” said Zeidy.\n\nBinyamin stared. He moved his king. Zeidy moved his rook.\n\n“Check,” said Zeidy again, softly.\n\nBinyamin's face grew hot. His hands felt cold. He looked at every square on the board. There was nowhere left to go.\n\n“Checkmate,” said Zeidy.",
    "ask": {
     "q": "How does Binyamin feel when the game ends?",
@@ -252,8 +254,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-p-chess",
-   "alt": "A boy in a kippah leans over a chessboard in the kitchen. His white-bearded grandfather watches, thinking.",
+   "pic": "t2c-almonds-white-bowl",
+   "alt": "A white bowl full of almonds, with more almonds on the table.",
    "text": "Binyamin nodded. Then he set up the board again.\n\nZeidy laughed his big, warm laugh and pushed the plate of almonds across the table.\n\n“One more game,” said Binyamin. “And this time, Zeidy, I'm watching your queen.”",
    "ask": {
     "q": "What lesson does Binyamin's story teach everyone?",
@@ -277,7 +279,9 @@
   {
    "type": "solved",
    "say": "Lesson found!",
-   "stamp": "Lesson found!"
+   "stamp": "Lesson found!",
+   "pic": "core-c45-cast-binyamin",
+   "alt": "Binyamin Yusupov, a boy in a kippah and a green jacket, holding a small chessboard."
   },
   {
    "type": "case",
@@ -387,7 +391,9 @@
   },
   {
    "type": "done",
-   "say": "You can find the lesson of a story!"
+   "say": "You can find the lesson of a story!",
+   "pic": "core-c45-b1-ch7",
+   "alt": "The boys of the Glen Avenue crew lean close over a pencil drawing of an esrog."
   }
  ],
  "nextDay": {
@@ -433,7 +439,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. The story has one picture of its own (the chess game); the other pages use Binyamin's character card and a chessboard photo. The Sukkah Lantern picture shows a man helping, where the story has a big brother.",
+  "note": "Every screen has a picture. From the school art library: the story's own picture (the chess game), Binyamin's character card, a chessboard photo, the bakery, the sukkah, the spelling bee and the Glen Avenue crew. New Pixabay photos: an old key for the tip, a chess game in play, a knocked-over king (the checkmate) and a bowl of almonds (Zeidy's plate). The Sukkah Lantern picture shows a man helping, where the story has a big brother. The two scenes below are still on order.",
   "orders": [
    {
     "id": "core-c45-p-chess-2",

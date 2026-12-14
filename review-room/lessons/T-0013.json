@@ -61,8 +61,8 @@
  "scenes": [
   {
    "type": "hook",
-   "pic": "read-comp-ari-waits-window",
-   "alt": "Friday night: a boy looks out of a dark window while his family stands by the Shabbos table.",
+   "pic": "t2c-empty-chair-hat-on-seat",
+   "alt": "An empty wooden chair by a plain wall, a hat resting on its seat.",
    "title": "The Empty Chair",
    "say": "For years, old Mr. Weiss sat in the same chair at Shalosh Seudos. Then, one winter, the chair was empty. Natan noticed. A story's lesson is never just told to you. The writer hides it in the details. Read the whole story, follow the problem and the turning point, and find the lesson it teaches.",
    "button": "Open the story"
@@ -84,7 +84,9 @@
      "say": "The lesson (the theme) is a full sentence about life. It fits the whole story, not just one part. A topic, like 'kindness', is only one word."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "jigsaw-puzzle-pieces-pile",
+   "alt": "Many jigsaw puzzle pieces spread out on a table."
   },
   {
    "type": "watch",
@@ -136,8 +138,8 @@
   },
   {
    "type": "page",
-   "pic": "read-comp-lost-siddur",
-   "alt": "An older man with a white beard holds a dark blue siddur in a shul lobby, a boy beside him.",
+   "pic": "t2c-handrail-concrete-steps",
+   "alt": "A metal handrail curves along a few concrete steps.",
    "text": "The third week, Natan watched more carefully. He did not want to be a spy. He just wanted to understand.\n\nHe noticed that Mr. Weiss did not sit in his own seat during Minchah. He stood by the side door, the one closest to the street. He noticed that when the gabbai called out the page number, Mr. Weiss leaned close to the man next to him and asked him to repeat it. He noticed that the siddur Mr. Weiss held had very big letters, much bigger than the ones in Natan's siddur. And he noticed that, as Mr. Weiss went out the side door, he stopped on the top step and looked down for a long moment, holding the cold metal rail with both hands, before he took the first step.",
    "ask": {
     "q": "Which detail hints that Mr. Weiss's eyes are getting weak?",
@@ -156,8 +158,8 @@
   },
   {
    "type": "page",
-   "pic": "crescent-moon-twilight-trees",
-   "alt": "Dusk: the sky turns dark blue over the trees.",
+   "pic": "t2c-wall-lantern-street-dusk",
+   "alt": "A lit lantern on a house wall, and a quiet street of houses at dusk.",
    "text": "Then he walked home, very slowly, close to the houses, while the sky turned from blue to gray to black.\n\nThat night, after Havdalah, Natan asked his father what time it got dark in January.\n\n\"Early,\" said his father. \"By the end of Shalosh Seudos, it's night. Why?\"\n\nNatan did not answer right away. He was thinking about the big letters in the siddur, and the page number Mr. Weiss had asked for twice, and the long look down the dark steps.",
    "ask": {
     "q": "Natan asks his father about January evenings. What is he working out?",
@@ -221,8 +223,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-essay-matzah-walk",
-   "alt": "At dusk, a boy carries a round wrapped package toward an old man waiting at his front door.",
+   "pic": "t2c-bundt-cake-white-plate",
+   "alt": "A round ring-shaped cake on a white plate.",
    "text": "The next Shabbos, after Minchah, Natan was waiting by the side door before Mr. Weiss got there. He had his coat on already.\n\n\"Good Shabbos, Mr. Weiss,\" he said. \"My mother baked a cake for the Benarochs, on your street. Can I walk with you? I would like the company.\"\n\nAll of it was true. Natan had asked his mother that morning if there was anything to bring to that street, and she had laughed and given him the cake. He had not said one word about eyes, or the dark, or steps. He did not need to.",
    "ask": {
     "q": "This is the turning point. What makes Natan's choice so wise?",
@@ -261,8 +263,8 @@
   },
   {
    "type": "page",
-   "pic": "read-comp-lost-siddur",
-   "alt": "An old man with a white beard and a smiling boy in the shul.",
+   "pic": "t2c-herring-onions-black-plate",
+   "alt": "Herring fillets with onion rings on a black plate.",
    "text": "\"Next week,\" he said, \"I think I will stay for Shalosh Seudos. If someone could walk me home after, I would sing better. Even the herring would taste better.\"\n\n\"I'll be there,\" said Natan. And he was, every week, all winter long.",
    "ask": {
     "q": "Which sentence is the theme: what the whole story teaches about life?",
@@ -288,7 +290,9 @@
   {
    "type": "solved",
    "say": "The lesson is found!",
-   "stamp": "Found!"
+   "stamp": "Found!",
+   "pic": "t2c-old-street-lamp-dusk",
+   "alt": "An old street lamp glowing against the evening sky."
   },
   {
    "type": "case",
@@ -373,7 +377,9 @@
   },
   {
    "type": "done",
-   "say": "You can find how a story's details teach its lesson!"
+   "say": "You can find how a story's details teach its lesson!",
+   "pic": "read-comp-lost-siddur",
+   "alt": "In a shul lobby, an older man with a white beard smiles at a boy."
   }
  ],
  "nextDay": {
@@ -416,7 +422,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. None were made for this story, so they show the scenes loosely; see the orders.",
+  "note": "Every screen has a picture. From the school art library: the old man and the boy in the shul, the father and son at night, the boy bringing a package to an old man's door, a moon at dusk, jigsaw pieces for the tip, and classroom and bike pictures for the new story and the last story. New Pixabay photos: the empty chair, the handrail on the steps, a lantern on a street of houses at dusk, the cake, the herring, and a street lamp for the solved screen. None of the library pictures were made for this story; the three scenes below are still on order.",
   "orders": [
    {
     "id": "g6-longway-seat",

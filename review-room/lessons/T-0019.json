@@ -111,7 +111,9 @@
      "say": "Careful: 'one is fast and one is slow' only tells what they are like. A change needs a before and an after."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "t2c-two-puzzle-pieces",
+   "alt": "Two white puzzle pieces side by side on a red cloth."
   },
   {
    "type": "watch",
@@ -189,8 +191,8 @@
   },
   {
    "type": "page",
-   "pic": "school-rulers",
-   "alt": "Several rulers marked in inches and centimetres.",
+   "pic": "t2c-cardboard-tubes",
+   "alt": "A few plain brown cardboard tubes, some standing and some lying down.",
    "text": "BINYAMIN: Then the test will be quick.\n\nNARRATOR: They test one tube. It bends in the middle and folds like a sad noodle.\n\nTZVI HIRSCH: Okay. Okay! Maybe we test.",
    "ask": {
     "q": "What makes Tzvi Hirsch start to change his mind?",
@@ -209,8 +211,8 @@
   },
   {
    "type": "page",
-   "pic": "read-flu-paper-tower",
-   "alt": "In a bakery kitchen, Tzvi Hirsch holds up a roll of paper, grinning, while Binyamin carefully tests a paper tube. Folded paper triangles lie on the table.",
+   "pic": "core-c45-cast-binyamin",
+   "alt": "Binyamin Yusupov, a boy in a kippah and a green jacket, holding a small chessboard.",
    "text": "NARRATOR: For three days, they test. Binyamin writes every result in neat columns. Tzvi Hirsch tries a new idea every ten minutes.\n\nBINYAMIN: That one fell. Write it down.\n\nTZVI HIRSCH: Triangles! What if we fold the paper into triangles?\n\nBINYAMIN: That is a very fast idea. Let's test it carefully.",
    "ask": {
     "q": "When they work together, what does each partner bring?",
@@ -281,7 +283,9 @@
    "type": "solved",
    "say": "Partner file done!",
    "stamp": "Filed!",
-   "button": "A new story ▶"
+   "button": "A new story ▶",
+   "pic": "read-flu-science-fair-tower",
+   "alt": "At the science fair, Tzvi Hirsch and Binyamin stand by their tall tower of folded paper."
   },
   {
    "type": "case",
@@ -352,8 +356,8 @@
   {
    "type": "check",
    "title": "Last story. You do it alone!",
-   "pic": "core-f-cast-zaidy",
-   "alt": "A smiling grandfather with a white beard, a black hat and a leather watchmaker's apron.",
+   "pic": "t2c-open-pocket-watches",
+   "alt": "The open backs of old pocket watches, full of tiny gold gears.",
    "picAfter": true,
    "unseen": true,
    "text": "Moshe did everything in a hurry. He ate in a hurry and davened in a hurry. He even tied his shoes in a hurry, so they always came undone.\n\nHis Zeidy fixed watches. One afternoon Zeidy handed him a tiny screw. \"Put it in,\" he said. Moshe rushed and dropped it three times. Zeidy waited. \"Slowly,\" he said. \"Breathe.\" The fourth time, Moshe did it slowly, and the screw went in.\n\nZeidy's eyes were not so good anymore. So Moshe showed him the flashlight on his own old phone. Now Zeidy shines it into every watch. And Moshe? He ties his shoes twice, slowly, and they stay tied.",
@@ -396,7 +400,9 @@
   },
   {
    "type": "done",
-   "say": "You can show how two characters change each other!"
+   "say": "You can show how two characters change each other!",
+   "pic": "core-c45-u41-opener",
+   "alt": "The boys of the crew work like detectives in a classroom office: one reads with a magnifying glass, one writes, one pins a map to the wall."
   }
  ],
  "nextDay": {
@@ -444,7 +450,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. The play has two pictures of its own (the boys at work, the science fair). Other pages use Tzvi Hirsch's character card and a rulers photo. The Levi and Ari case uses a printed Mishnah page; the check uses the Zaidy character card (a watchmaker).",
+  "note": "Every screen has a picture. From the school art library: the play's own two pictures (the boys at work, the science fair; the science fair also on the solved screen), the Tzvi Hirsch and Binyamin character cards, the crew opener (done screen) and, for the Levi and Ari case, a printed Mishnah page. New Pixabay photos (to add to the library): two puzzle pieces (tip), cardboard tubes (the tube that bends) and open pocket watches (the last story: Zeidy fixes watches). Two scenes are still on order (below).",
   "orders": [
    {
     "id": "read-lit-sad-noodle",

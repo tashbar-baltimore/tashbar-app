@@ -83,7 +83,9 @@
      "say": "Provoke a decision: the line makes someone stop and choose what to do. The words in brackets, like (sharply), are clues to how a line is said."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-red-stage-curtain",
+   "alt": "A closed red stage curtain."
   },
   {
    "type": "watch",
@@ -137,8 +139,8 @@
   },
   {
    "type": "page",
-   "pic": "writ-res-g6-outline-board",
-   "alt": "Two boys in the newsroom pin note cards on a corkboard.",
+   "pic": "t2c-leather-briefcase-dark",
+   "alt": "A brown leather bag with buckles and a shoulder strap, on a dark background.",
    "text": "NARRATOR: The audience should know something that the boys do not. At five o'clock, Mr. Gross, the faculty adviser, walked in, saw the blue folder and smiled. \"I will read these on the bus,\" he said to the empty room, and he slipped the folder into his briefcase. Then he went home.\n\nAKIVA: (calmly) Eli, slow down. A newspaper does not print a story without proof, and we do not blame a person without proof either.",
    "ask": {
     "q": "Why is this narrator's speech so important to the rest of the play?",
@@ -225,8 +227,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-b1-ch9b",
-   "alt": "Boys and a rabbi lean in around a desk where a phone on a stand is speaking.",
+   "pic": "t2c-black-rotary-phone",
+   "alt": "An old black desk telephone with a round dial.",
    "text": "AKIVA: (smiling) Let us call him before we jump to the next conclusion.\n\nNARRATOR: Akiva dials. The phone rings once.\n\nMR. GROSS: (cheerfully, on the phone) Good evening, editors! I have your proofs right here. Page seven has a spelling mistake in the second headline, and page nine is the best page you have ever made.\n\nALL: (laughing with relief) Thank you, Mr. Gross!\n\nELI: (to Benny) Next year, I am putting your story on the front page myself.",
    "ask": {
     "q": "What does Eli's last line show about how he has changed?",
@@ -247,7 +249,9 @@
    "type": "solved",
    "say": "Every line has a job!",
    "stamp": "Proved!",
-   "button": "A new scene ▶"
+   "button": "A new scene ▶",
+   "pic": "t2c-leather-briefcase-dark",
+   "alt": "A brown leather bag with buckles and a shoulder strap, on a dark background."
   },
   {
    "type": "case",
@@ -361,7 +365,9 @@
   },
   {
    "type": "done",
-   "say": "You can tell what a line of dialogue does: move the action, reveal a character, or lead to a decision!"
+   "say": "You can tell what a line of dialogue does: move the action, reveal a character, or lead to a decision!",
+   "pic": "w48-beacon-cast",
+   "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera and notebooks."
   }
  ],
  "nextDay": {
@@ -403,7 +409,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. None were made for this play, so they show the newsroom and the boys only loosely; see the orders.",
+  "note": "Every screen has a picture. From the school art library: the Beacon boys (also on the done screen), the newsroom boards, the library stakeout and the key, the vans (new scene) and the baseball glove (last scene). None were made for this play, so they show the newsroom and the boys only loosely; see the orders. New Pixabay photos (to add to the library): a red stage curtain (tip), a leather bag (Mr. Gross takes the folder home; also on the solved screen) and an old desk telephone (Akiva calls him), in place of a Glen Avenue picture of a different crew.",
   "orders": [
    {
     "id": "g8-proofs-empty-table",

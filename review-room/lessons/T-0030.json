@@ -89,12 +89,14 @@
      "say": "A caption is the sentence by a picture. It tells about the picture."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "old-binoculars-on-books",
+   "alt": "Old brass binoculars resting on two closed books by a window."
   },
   {
    "type": "watch",
-   "pic": "bare-tree-in-snow",
-   "alt": "A big bare tree in a snowy field.",
+   "pic": "small-bird-puffed-on-snow",
+   "alt": "A small yellow and black bird sits on the snow.",
    "text": "# Winter Is Hard\n\nWinter is a hard time for birds. Snow covers the ground. Bugs are hard to find.\n\nA *feeder* can help them. A *feeder* is a small house or tube for seeds.",
    "say": "Watch me use the tools.",
    "demo": [
@@ -134,8 +136,8 @@
   },
   {
    "type": "page",
-   "pic": "core-w13-findit-today",
-   "alt": "A boy holds a book with a red bird on the page.",
+   "pic": "t2c-cardinal-on-snowy-branch",
+   "alt": "A red cardinal sits on a thin branch while snow falls.",
    "text": "# Different Birds, Different Food\n\nCardinals love sunflower seeds. A cardinal has a short, thick *beak*. It cracks the hard *shell* like a nutcracker.\n\n^ A cardinal is a red bird.",
    "ask": {
     "q": "What does a cardinal love to eat?",
@@ -155,8 +157,8 @@
   },
   {
    "type": "page",
-   "pic": "evening-grosbeak-feeder",
-   "alt": "A yellow and black bird with a big pale beak sits on the edge of a feeder.",
+   "pic": "t2c-hawk-perched-in-tree",
+   "alt": "A brown and white hawk sits in a tree with yellow leaves.",
    "text": "# Word Box\n\n*beak*: the hard, pointed mouth of a bird\n\n*shell*: the hard outside of a seed\n\n*hawk*: a big bird that hunts smaller animals",
    "ask": {
     "q": "Beak was a bold word. What is a beak?",
@@ -178,8 +180,8 @@
   },
   {
    "type": "page",
-   "pic": "core-w13-g2u6-opener",
-   "alt": "Four boys in a grocery store; one holds a wooden bird feeder.",
+   "pic": "t2c-blue-jay-on-branch",
+   "alt": "A blue jay with a white chest sits on a bare branch.",
    "text": "Chickadees are small and quick. A chickadee takes one seed to a branch to eat it.\n\nBlue jays are loud birds. When a *hawk* is near, they call out to warn the others.",
    "ask": {
     "q": "Why do blue jays call out when a hawk is near?",
@@ -234,8 +236,8 @@
   },
   {
    "type": "page",
-   "pic": "core-w13-g2u6-opener",
-   "alt": "Four boys in a grocery store; one holds a wooden bird feeder.",
+   "pic": "t2c-cardinal-at-snowy-birdbath",
+   "alt": "A red cardinal stands on the edge of a stone bird bath in the snow.",
    "text": "# Keep Birds Safe\n\nBirds need water too, even in winter. A small dish of fresh water helps them.\n\nKeep your feeder clean and full. If you do, the birds will come back every day.",
    "ask": {
     "q": "What will happen if you keep your feeder clean and full?",
@@ -257,7 +259,9 @@
    "type": "solved",
    "say": "You used every tool!",
    "stamp": "Found it!",
-   "button": "A new page ▶"
+   "button": "A new page ▶",
+   "pic": "t2c-chickadee-on-feeder-tray",
+   "alt": "A small black and white chickadee stands on a hanging feeder tray."
   },
   {
    "type": "case",
@@ -350,7 +354,9 @@
   },
   {
    "type": "done",
-   "say": "You can use text tools to find facts fast!"
+   "say": "You can use text tools to find facts fast!",
+   "pic": "core-f-cast-b23",
+   "alt": "The four boys of the Shabbos Street Club and their grandfather in their clubhouse."
   }
  ],
  "nextDay": {
@@ -386,7 +392,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. The fact page has no pictures of its own, so library photos and Shabbos Street Club pictures are used. The chickadee and blue jay page uses the club picture with a bird feeder; a picture of a chickadee or blue jay at a feeder would fit better.",
+  "note": "Every screen has a picture. From the school art library: the Shabbos Street Club pictures (the bird book, the club on the done screen), the evening grosbeak at a feeder (the caption page), a small bird on snow, and the owl and bee passage pictures for the new cases. New Pixabay photos (added to the library): binoculars on old books (tip), a cardinal in falling snow, a hawk, a blue jay, a cardinal at a snowy bird bath, and a chickadee on a feeder tray (solved). The order below for a chickadee and blue jay at one feeder stays open; the blue jay photo stands in for it.",
   "orders": [
    {
     "for": "chickadee and blue jay page",

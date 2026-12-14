@@ -93,7 +93,9 @@
      "say": "Look at what he does: a smile, a sad face, big eyes. That shows it too."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "eyeglasses-wooden-frame",
+   "alt": "A pair of eyeglasses on a wooden table."
   },
   {
    "type": "watch",
@@ -364,7 +366,9 @@
    "type": "solved",
    "say": "Your card is done! Four people, four ways to see it.",
    "stamp": "Seen!",
-   "button": "A new story ▶"
+   "button": "A new story ▶",
+   "pic": "g2-robot-cover",
+   "alt": "Shmuli holds a basket with a tin-can robot rabbit. The real rabbit Hop peeks out beside it."
   },
   {
    "type": "case",
@@ -452,7 +456,9 @@
   },
   {
    "type": "done",
-   "say": "You can tell how different people see the same thing!"
+   "say": "You can tell how different people see the same thing!",
+   "pic": "g2-camp-cover",
+   "alt": "Shmuli, Eli and Dov lie in a glowing tent with cupcakes. Hop the rabbit sits at the door."
   }
  ],
  "nextDay": {
@@ -496,7 +502,7 @@
   ]
  },
  "pictures": {
-  "note": "Every picture is from the school art library: the book's own pictures (g2-robot-*), a rain photo for Watch me, the snow street for the new story, a hatching chick for the last story and an evening sky for tomorrow's story. Nothing to order.",
+  "note": "Every screen has a picture, all from the school art library: the book's own pictures (g2-robot-*; the cover again on the solved screen), eyeglasses on a table for the tip, a rain photo for Watch me, the snow street for the new story, a hatching chick for the last story, and the Read with Shmuli boys in their tent (g2-camp-cover) on the done screen. Nothing to order.",
   "orders": []
  },
  "credits": [

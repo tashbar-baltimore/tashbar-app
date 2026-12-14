@@ -46,6 +46,7 @@ if (!g) add('FAIL', 'meta', 'meta.grade is missing or not K-8.');
 for (const k of ['meta', 'skill', 'caseCard', 'scenes', 'nextDay', 'gates'])
   if (!L[k]) add('FAIL', 'shape', `Missing "${k}".`);
 const S = L.scenes || [];
+const ND = Array.isArray(L.nextDay) ? L.nextDay : (L.nextDay ? [L.nextDay] : []); // a sound-it-out lesson has a list
 const has = t => S.some(s => s.type === t);
 for (const t of ['hook', 'tip', 'watch', 'page', 'solved', 'case', 'check', 'done'])
   if (!has(t)) add('FAIL', 'flow', `No "${t}" scene. Every story case has: hook, tip, watch, pages, solved, case, check, done.`);
@@ -53,9 +54,9 @@ if (L.skill && !/^I can /.test(L.skill.iCan || '')) add('FAIL', 'skill', 'skill.
 
 // 2. Pages: words, sentences, pictures
 let reading = 0, pagesWithoutPic = 0;
-const readers = [...S.filter(s => s.text), ...(L.nextDay ? [L.nextDay] : [])];
+const readers = [...S.filter(s => s.text), ...ND.filter(s => s.text)];
 readers.forEach((s, n) => {
-  const w = toks(s.text).length; if (s !== L.nextDay) reading += w;
+  const w = toks(s.text).length; if (!ND.includes(s)) reading += w;
   if (g && w > g.pageMax) add('FAIL', 'reading-load', `Page ${n + 1} has ${w} words (most for this grade: ${g.pageMax}). Split it.`);
   sentences(s.text).forEach(se => { const n2 = toks(se).length; if (g && n2 > g.sentMax) add('WARN', 'sentence-length', `"${se.slice(0, 50)}..." has ${n2} words (aim for ${g.sentMax} or fewer).`); });
   if (!s.pic && !s.art && !s.order) pagesWithoutPic++;
@@ -67,7 +68,7 @@ if (g && reading > g.lessonMax) add('FAIL', 'reading-load', `${reading} words of
 // 3. Questions
 const qs = [];
 S.forEach(s => { if (s.ask) qs.push({ s, a: s.ask, check: false }); (s.asks || []).forEach(a => qs.push({ s, a, check: s.type === 'check' })); });
-(L.nextDay ? L.nextDay.asks || [] : []).forEach(a => qs.push({ s: L.nextDay, a, check: true, nextDay: true }));
+ND.forEach(nd => (nd.asks || []).forEach(a => qs.push({ s: nd, a, check: true, nextDay: true })));
 let match = 0, counted = 0;
 qs.forEach(({ s, a, check, nextDay }) => {
   const label = `"${a.q}"`;
@@ -110,14 +111,14 @@ if (chk) {
   if (used.includes(chk.text)) add('FAIL', 'independent-check', 'The check text is used elsewhere in the lesson.');
   if (!chk.unseen) add('WARN', 'independent-check', 'Say whether the check text is new ("unseen": true) or from a book he may have read.');
 }
-if (L.nextDay && L.nextDay.text === (chk || {}).text) add('FAIL', 'next-day', 'The next-day check repeats the check text.');
+if (ND.some(nd => nd.text && nd.text === (chk || {}).text)) add('FAIL', 'next-day', 'The next-day check repeats the check text.');
 
 // 4. Pictures must not give the answer away in checks; library files must exist
 qs.filter(q => q.check).forEach(({ s, a }) => {
   if (s.alt && !a.choices && spans(s.alt, a.answer).length && !s.picAfter) add('FAIL', 'pictures', `The check picture shows the answer "${a.answer}" (its alt text names it) and is shown before he answers.`);
 });
 if (artDir) {
-  const pics = [...S, L.nextDay || {}].flatMap(s => [s.pic, ...((s.choices || []).map(c => c.pic))]).filter(Boolean);
+  const pics = [...S, ...ND].flatMap(s => [s.pic, ...((s.choices || []).map(c => c.pic))]).filter(Boolean);
   [...new Set(pics)].forEach(p => { if (!fs.existsSync(path.join(artDir, p + '.webp')) && !fs.existsSync(path.join(artDir, p + '.jpg'))) add('FAIL', 'pictures', `Picture "${p}" is not in the art library. Use a library file or add an order line.`); });
 }
 
@@ -126,7 +127,7 @@ const minutes = g ? Math.round(reading / g.wpm + qs.length * 0.4 + 3) : 0;
 if (g) add(minutes < 10 ? 'FAIL' : minutes > 25 ? 'WARN' : 'PASS', 'time', `About ${minutes} minutes (${reading} words at about ${g.wpm} words a minute, ${qs.length} questions, teaching).`);
 
 // 6. Words a child should not see
-const all = JSON.stringify(S) + JSON.stringify(L.nextDay || {});
+const all = JSON.stringify(S) + JSON.stringify(ND);
 if (/[A-Z][a-z]+ [A-Z][a-z]+ (Elementary|School)\b|@|https?:\/\//.test(all.replace(/"(pic|alt|order|source)":"[^"]*"/g, ''))) add('WARN', 'safety', 'Lesson text has an email, link or school name. Check it.');
 
 const fails = results.filter(r => r.level === 'FAIL').length;

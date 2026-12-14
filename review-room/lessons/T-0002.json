@@ -2,39 +2,387 @@
  "templateVersion": "1",
  "kind": "sound-it-out",
  "NOTE": "Pilot of the Sound It Out kind. He makes words with the new pattern, reads them for meaning (picks the picture), hears and spells, and each word he makes unlocks the next book. The voice never says a lone letter: it says 'the quiet e' and 'the vowel says its name'.",
- "meta": {"jobId": "T-0002", "version": 1, "status": "PREVIEW READY", "subject": "Reading", "grade": "1", "unit": "Unit 5 · Silent e", "pathPosition": "after READ.LV.L02.03 Bone, Cube, These; before READ.FLU.L02.05", "builder": "Claude Code session, Dec 13", "reviewer": "", "lastChanged": "2026-12-13",
-  "from1": {"lessonId": "READ.LV.L02.04", "title": "Add the E", "sourceFile": "src/CoreDataF2.html (line 316)", "sourceVersion": "tashbar-app main @ 77e18a0, 2026-12-12", "seenHow": "source only"}},
- "skill": {"iCan": "I can add a quiet e to a short word and read the new word: cap, cape.", "buildsOn": ["READ.LV.L02.01 Magic E", "READ.LV.L02.03 Bone, Cube, These"], "ladderStep": "Grade 1, Unit 5 Silent e: change a short word into a long-vowel word with a quiet e, and read both.", "notThisLesson": ["spelling silent-e words from scratch (READ.LV.L02.05)", "silent e in long words (READ.PHON.L03.06)"]},
- "goal": {"title": "Open the book", "count": 6, "cover": "g1-cake-cover"},
+ "meta": {
+  "jobId": "T-0002",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "Reading",
+  "grade": "1",
+  "unit": "Unit 5 · Silent e",
+  "pathPosition": "after READ.LV.L02.03 Bone, Cube, These; before READ.FLU.L02.05",
+  "builder": "Claude Code session, Dec 13",
+  "reviewer": "",
+  "lastChanged": "2026-12-13",
+  "from1": {
+   "lessonId": "READ.LV.L02.04",
+   "title": "Add the E",
+   "sourceFile": "src/CoreDataF2.html (line 316)",
+   "sourceVersion": "tashbar-app main @ 77e18a0, 2026-12-12",
+   "seenHow": "source only"
+  }
+ },
+ "skill": {
+  "iCan": "I can add a quiet e to a short word and read the new word: cap, cape.",
+  "buildsOn": [
+   "READ.LV.L02.01 Magic E",
+   "READ.LV.L02.03 Bone, Cube, These"
+  ],
+  "ladderStep": "Grade 1, Unit 5 Silent e: change a short word into a long-vowel word with a quiet e, and read both.",
+  "notThisLesson": [
+   "spelling silent-e words from scratch (READ.LV.L02.05)",
+   "silent e in long words (READ.PHON.L03.06)"
+  ]
+ },
+ "goal": {
+  "title": "Open the book",
+  "count": 6,
+  "cover": "g1-cake-cover"
+ },
  "scenes": [
-  {"type": "hook", "pic": "g1-cake-cover", "alt": "Shmuli holds up a frosted cake in the bakery beside Abba, while Hop peeks over the counter.", "title": "A new book is locked!", "say": "Shmuli and Abba are baking. Here is a new book, but it is locked. Make 6 words with the quiet e to open it!", "button": "Let's make words"},
-  {"type": "rule", "title": "The quiet e", "from": "cap", "to": "cape", "lines": ["Add a quiet e to the end of a short word.", "The quiet e makes no sound.", "It makes the vowel say its name."], "button": "Show me"},
-  {"type": "makewatch", "from": "man", "to": "mane", "picFrom": "core-f-cast-abba", "picTo": "lion-mane-portrait", "altTo": "A lion with a big golden mane",
-   "demo": ["This word is man. Abba is a man.", "Now I add the quiet e.", "The vowel says its name: mane. Like a lion's mane!"]},
-  {"type": "make", "from": "kit", "to": "kite", "q": "Which picture is the new word?", "choices": [{"pic": "kabc-pic-kite", "word": "kite"}, {"pic": "kabc-pic-cap", "word": "cap"}, {"pic": "kabc-pic-mop", "word": "mop"}], "hint": "Read it again. With a quiet e, the vowel says its name. What flies in the wind?", "voice": true},
-  {"type": "make", "from": "cub", "to": "cube", "q": "Which picture is the new word?", "choices": [{"pic": "one-pink-rose-bloom", "word": "rose"}, {"pic": "ice-cubes", "word": "cube"}, {"pic": "kabc-pic-kite", "word": "kite"}], "hint": "Read it again. With a quiet e, the vowel says its name, like in cute.", "voice": false},
-  {"type": "make", "from": "plan", "to": "plane", "q": "Which picture is the new word?", "choices": [{"pic": "g2-robot-c2p1", "word": "plan", "trap": true}, {"pic": "kabc-pic-cap", "word": "cap"}, {"pic": "small-plane-among-clouds", "word": "plane"}], "hint": "That is a plan on paper: no quiet e. Your word has a quiet e. What flies in the clouds?", "voice": false},
-  {"type": "hearspell", "word": "cape", "options": ["cap", "cape"], "q": "Listen. Which word did you hear?", "hint": "Listen again. Does the vowel say its name? Then the word needs a quiet e."},
-  {"type": "hearspell", "word": "hop", "options": ["hope", "hop"], "q": "Careful! Listen. Which word did you hear?", "hint": "Listen again. Hop like a bunny: the vowel does not say its name. No quiet e.", "trap": "not every word gets a quiet e"},
-  {"type": "unlock", "say": "You made 6 words! The book is open."},
-  {"type": "page", "pic": "g1-cake-p1", "alt": "Shmuli and Abba pour flour and eggs into a big mixing bowl.", "text": "Shmuli and Abba bake a cake.", "ask": {"q": "What do Shmuli and Abba make?", "answer": "a cake", "also": ["cake"], "hint": "Find the word with a quiet e at the end. Read it. What do they bake?"}},
-  {"type": "page", "pic": "g1-cake-p2", "alt": "Shmuli stirs the batter while Abba slides a cake pan into the oven and Hop sniffs.", "text": "Shmuli can mix. Abba can bake. Hop can sniff!", "ask": {"q": "What can Abba do?", "answer": "bake", "hint": "Find Abba. Read the word after can. It has a quiet e."}},
-  {"type": "page", "pic": "g1-cake-p3", "alt": "Shmuli imagines Zeidy smiling as he looks at a tall frosted cake.", "text": "It is a big cake. Zeidy will like it!", "ask": {"q": "How will Zeidy feel about the cake?", "answer": "like it", "also": ["like"], "hint": "Find Zeidy. What will Zeidy do? The word has a quiet e."}},
-  {"type": "teaser", "pic": "g1-cake-p3", "say": "What will happen to the cake? Read the whole book next time!"},
-  {"type": "readpick", "check": true, "title": "Last words. You do them alone!", "word": "rope", "choices": [{"pic": "one-pink-rose-bloom", "word": "rose"}, {"pic": "coiled-rope-on-boards", "word": "rope"}, {"pic": "kabc-pic-mop", "word": "mop"}]},
-  {"type": "readpick", "check": true, "title": "Last words. You do them alone!", "word": "mop", "choices": [{"pic": "kabc-pic-mop", "word": "mop"}, {"pic": "coiled-rope-on-boards", "word": "rope"}, {"pic": "kabc-pic-pan", "word": "pan"}]},
-  {"type": "readpick", "check": true, "title": "Last words. You do them alone!", "word": "rose", "choices": [{"pic": "kabc-pic-pin", "word": "pin"}, {"pic": "coiled-rope-on-boards", "word": "rope"}, {"pic": "one-pink-rose-bloom", "word": "rose"}]},
-  {"type": "hearspell", "check": true, "title": "Last words. You do them alone!", "word": "pine", "options": ["pin", "pine"], "q": "Listen. Which word did you hear?"},
-  {"type": "done", "say": "You can make and read words with a quiet e!"}
+  {
+   "type": "hook",
+   "pic": "g1-cake-cover",
+   "alt": "Shmuli holds up a frosted cake in the bakery beside Abba, while Hop peeks over the counter.",
+   "title": "A new book is locked!",
+   "say": "Shmuli and Abba are baking. Here is a new book, but it is locked. Make 6 words with the quiet e to open it!",
+   "button": "Let's make words"
+  },
+  {
+   "type": "rule",
+   "title": "The quiet e",
+   "from": "cap",
+   "to": "cape",
+   "lines": [
+    "Add a quiet e to the end of a short word.",
+    "The quiet e makes no sound.",
+    "It makes the vowel say its name."
+   ],
+   "button": "Show me",
+   "pic": "kabc-pic-cap",
+   "alt": "A blue cap."
+  },
+  {
+   "type": "makewatch",
+   "from": "man",
+   "to": "mane",
+   "picFrom": "core-f-cast-abba",
+   "picTo": "lion-mane-portrait",
+   "altTo": "A lion with a big golden mane",
+   "demo": [
+    "This word is man. Abba is a man.",
+    "Now I add the quiet e.",
+    "The vowel says its name: mane. Like a lion's mane!"
+   ]
+  },
+  {
+   "type": "make",
+   "from": "kit",
+   "to": "kite",
+   "q": "Which picture is the new word?",
+   "choices": [
+    {
+     "pic": "kabc-pic-kite",
+     "word": "kite"
+    },
+    {
+     "pic": "kabc-pic-cap",
+     "word": "cap"
+    },
+    {
+     "pic": "kabc-pic-mop",
+     "word": "mop"
+    }
+   ],
+   "hint": "Read it again. With a quiet e, the vowel says its name. What flies in the wind?",
+   "voice": true
+  },
+  {
+   "type": "make",
+   "from": "cub",
+   "to": "cube",
+   "q": "Which picture is the new word?",
+   "choices": [
+    {
+     "pic": "one-pink-rose-bloom",
+     "word": "rose"
+    },
+    {
+     "pic": "ice-cubes",
+     "word": "cube"
+    },
+    {
+     "pic": "kabc-pic-kite",
+     "word": "kite"
+    }
+   ],
+   "hint": "Read it again. With a quiet e, the vowel says its name, like in cute.",
+   "voice": false
+  },
+  {
+   "type": "make",
+   "from": "plan",
+   "to": "plane",
+   "q": "Which picture is the new word?",
+   "choices": [
+    {
+     "pic": "g2-robot-c2p1",
+     "word": "plan",
+     "trap": true
+    },
+    {
+     "pic": "kabc-pic-cap",
+     "word": "cap"
+    },
+    {
+     "pic": "jet-airplane-front-sky",
+     "word": "plane"
+    }
+   ],
+   "hint": "That is a plan on paper: no quiet e. Your word has a quiet e. What flies in the clouds?",
+   "voice": false
+  },
+  {
+   "type": "hearspell",
+   "word": "cape",
+   "options": [
+    "cap",
+    "cape"
+   ],
+   "q": "Listen. Which word did you hear?",
+   "hint": "Listen again. Does the vowel say its name? Then the word needs a quiet e."
+  },
+  {
+   "type": "hearspell",
+   "word": "hop",
+   "options": [
+    "hope",
+    "hop"
+   ],
+   "q": "Careful! Listen. Which word did you hear?",
+   "hint": "Listen again. Hop like a bunny: the vowel does not say its name. No quiet e.",
+   "trap": "not every word gets a quiet e"
+  },
+  {
+   "type": "unlock",
+   "say": "You made 6 words! The book is open."
+  },
+  {
+   "type": "page",
+   "pic": "g1-cake-p1",
+   "alt": "Shmuli and Abba pour flour and eggs into a big mixing bowl.",
+   "text": "Shmuli and Abba bake a cake.",
+   "ask": {
+    "q": "What do Shmuli and Abba make?",
+    "answer": "a cake",
+    "also": [
+     "cake"
+    ],
+    "hint": "Find the word with a quiet e at the end. Read it. What do they bake?"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g1-cake-p2",
+   "alt": "Shmuli stirs the batter while Abba slides a cake pan into the oven and Hop sniffs.",
+   "text": "Shmuli can mix. Abba can bake. Hop can sniff!",
+   "ask": {
+    "q": "What can Abba do?",
+    "answer": "bake",
+    "hint": "Find Abba. Read the word after can. It has a quiet e."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g1-cake-p3",
+   "alt": "Shmuli imagines Zeidy smiling as he looks at a tall frosted cake.",
+   "text": "It is a big cake. Zeidy will like it!",
+   "ask": {
+    "q": "How will Zeidy feel about the cake?",
+    "answer": "like it",
+    "also": [
+     "like"
+    ],
+    "hint": "Find Zeidy. What will Zeidy do? The word has a quiet e."
+   }
+  },
+  {
+   "type": "teaser",
+   "pic": "g1-cake-p3",
+   "say": "What will happen to the cake? Read the whole book next time!"
+  },
+  {
+   "type": "readpick",
+   "check": true,
+   "title": "Last words. You do them alone!",
+   "word": "rope",
+   "choices": [
+    {
+     "pic": "one-pink-rose-bloom",
+     "word": "rose"
+    },
+    {
+     "pic": "coiled-rope-on-boards",
+     "word": "rope"
+    },
+    {
+     "pic": "kabc-pic-mop",
+     "word": "mop"
+    }
+   ]
+  },
+  {
+   "type": "readpick",
+   "check": true,
+   "title": "Last words. You do them alone!",
+   "word": "mop",
+   "choices": [
+    {
+     "pic": "kabc-pic-mop",
+     "word": "mop"
+    },
+    {
+     "pic": "coiled-rope-on-boards",
+     "word": "rope"
+    },
+    {
+     "pic": "kabc-pic-pan",
+     "word": "pan"
+    }
+   ]
+  },
+  {
+   "type": "readpick",
+   "check": true,
+   "title": "Last words. You do them alone!",
+   "word": "rose",
+   "choices": [
+    {
+     "pic": "kabc-pic-pin",
+     "word": "pin"
+    },
+    {
+     "pic": "coiled-rope-on-boards",
+     "word": "rope"
+    },
+    {
+     "pic": "one-pink-rose-bloom",
+     "word": "rose"
+    }
+   ]
+  },
+  {
+   "type": "hearspell",
+   "check": true,
+   "title": "Last words. You do them alone!",
+   "word": "pine",
+   "options": [
+    "pin",
+    "pine"
+   ],
+   "q": "Listen. Which word did you hear?"
+  },
+  {
+   "type": "done",
+   "say": "You can make and read words with a quiet e!",
+   "pic": "g1-cake-p8",
+   "alt": "Zeidy holds up a piece of the flat cake while he, Shmuli and Abba laugh, with Hop in a flour sack."
+  }
  ],
  "nextDay": [
-  {"type": "readpick", "check": true, "title": "Tomorrow's words", "word": "bike", "choices": [{"pic": "kabc-pic-kite", "word": "kite"}, {"pic": "old-bicycle-green-wall", "word": "bike"}, {"pic": "kabc-pic-pin", "word": "pin"}]},
-  {"type": "hearspell", "check": true, "title": "Tomorrow's words", "word": "pin", "options": ["pine", "pin"], "q": "Listen. Which word did you hear?"},
-  {"type": "readpick", "check": true, "title": "Tomorrow's words", "word": "pan", "choices": [{"pic": "kabc-pic-pan", "word": "pan"}, {"pic": "small-plane-among-clouds", "word": "plane"}, {"pic": "kabc-pic-cap", "word": "cap"}]}
+  {
+   "type": "readpick",
+   "check": true,
+   "title": "Tomorrow's words",
+   "word": "bike",
+   "choices": [
+    {
+     "pic": "kabc-pic-kite",
+     "word": "kite"
+    },
+    {
+     "pic": "old-bicycle-green-wall",
+     "word": "bike"
+    },
+    {
+     "pic": "kabc-pic-pin",
+     "word": "pin"
+    }
+   ]
+  },
+  {
+   "type": "hearspell",
+   "check": true,
+   "title": "Tomorrow's words",
+   "word": "pin",
+   "options": [
+    "pine",
+    "pin"
+   ],
+   "q": "Listen. Which word did you hear?"
+  },
+  {
+   "type": "readpick",
+   "check": true,
+   "title": "Tomorrow's words",
+   "word": "pan",
+   "choices": [
+    {
+     "pic": "kabc-pic-pan",
+     "word": "pan"
+    },
+    {
+     "pic": "small-plane-among-clouds",
+     "word": "plane"
+    },
+    {
+     "pic": "kabc-pic-cap",
+     "word": "cap"
+    }
+   ]
+  }
  ],
- "pictures": {"note": "All pictures are from the school art library. To order: a clearer picture of a plane (the library photo shows a tiny plane in clouds), and a boy in a cape for 'cape'.", "orders": [{"id": "g1-word-plane", "mustShow": "a small friendly airplane, big in the frame, plain background", "band": "K1"}, {"id": "g1-word-cape", "mustShow": "a boy in a kippah wearing a red play cape, plain background", "band": "K1"}]},
- "credits": ["Book pages and cast cards: Tashbar art library, made for Tashbar Baltimore with an AI image tool.", "Lion, plane, ice cubes, rope, rose, bicycle: Pixabay Content License (art library)."],
- "reviewGame": {"decision": "skill pack", "why": "Silent e is worth repeating until it is automatic: a short daily round of make-the-word and hear-and-pick, mixed with words from earlier patterns."},
- "gates": {"g1_skill": null, "g2_learningNotInstructions": null, "g3_understandsRightAway": null, "g4_clearWords": null, "g5_noConfusion": null, "g6_flow": null, "g7_realTeaching": null, "g8_fairContent": null, "g9_graphics": null, "g10_interesting": null, "g11_connection": null, "g12_independentProof": null, "scoredBy": "", "scoredVersion": "", "date": ""},
- "from1": {"lessonId": "READ.LV.L02.04", "title": "Add the E"}
+ "pictures": {
+  "note": "All pictures are from the school art library. New: the rule screen shows a cap for the start word (the picture goes away once the quiet e is added; when the cape picture on order arrives, set it as picTo), the plane choice now uses a big clear jet photo, and the done screen shows the end of the cake book. Make, hear-and-spell and read-and-pick screens have no picture of their own on purpose: a picture of the new word would give away the answer, and the pick screens already show one clear picture per word. Makewatch and unlock already show pictures. Still to order: a small friendly airplane drawing, and a boy in a cape for 'cape'.",
+  "orders": [
+   {
+    "id": "g1-word-plane",
+    "mustShow": "a small friendly airplane, big in the frame, plain background",
+    "band": "K1"
+   },
+   {
+    "id": "g1-word-cape",
+    "mustShow": "a boy in a kippah wearing a red play cape, plain background",
+    "band": "K1"
+   }
+  ]
+ },
+ "credits": [
+  "Book pages and cast cards: Tashbar art library, made for Tashbar Baltimore with an AI image tool.",
+  "Lion, plane, ice cubes, rope, rose, bicycle: Pixabay Content License (art library)."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Silent e is worth repeating until it is automatic: a short daily round of make-the-word and hear-and-pick, mixed with words from earlier patterns."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ },
+ "from1": {
+  "lessonId": "READ.LV.L02.04",
+  "title": "Add the E"
+ }
 }

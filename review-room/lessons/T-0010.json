@@ -89,7 +89,9 @@
      "say": "The moral: a lesson for everyone, not one fact from the story. Prove it with the story's words."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "t2c-magnifier-over-game-houses",
+   "alt": "A hand holds a magnifying glass over small colored game houses on a wooden table."
   },
   {
    "type": "watch",
@@ -276,8 +278,8 @@
   },
   {
    "type": "page",
-   "pic": "g2-turtle-c3p4",
-   "alt": "Pickle swims happily in the pond while the boys wave from a rock.",
+   "pic": "t2c-turtle-head-in-pond",
+   "alt": "A turtle lifts its head out of calm pond water.",
    "text": "“Bye, Pickle! Come and visit!” said Eli. A little head came up. It looked like a wave.",
    "ask": {
     "q": "Which moral fits Pickle's story?",
@@ -300,7 +302,9 @@
   {
    "type": "solved",
    "say": "You found the moral, with proof!",
-   "stamp": "Moral found!"
+   "stamp": "Moral found!",
+   "pic": "g2-turtle-c3p3",
+   "alt": "Shmuli kneels at a glass door and points at Pickle, who looks out at a pond."
   },
   {
    "type": "case",
@@ -390,7 +394,9 @@
   },
   {
    "type": "done",
-   "say": "You can find a story's moral and prove it!"
+   "say": "You can find a story's moral and prove it!",
+   "pic": "core-f-cast-k1",
+   "alt": "A father in a baker's apron hands a challah to Eli and Shmuli."
   }
  ],
  "nextDay": {
@@ -434,7 +440,7 @@
   ]
  },
  "pictures": {
-  "note": "Every picture is from the school art library: the book's own pictures (g2-turtle-*), a kite photo for Watch me, and Shabbos Street Club pictures for the new story, the last story and tomorrow's story. Nothing to order.",
+  "note": "Every screen has a picture. From the school art library: the book's own pictures (g2-turtle-*), a kite photo for Watch me, Shabbos Street Club pictures for the new story and the last story, and the Abba, Eli and Shmuli cast picture for the last screen. New Pixabay photos: a magnifying glass for the tip, and a turtle lifting its head out of a pond for the last page (the book has one picture for its last two pages). Nothing to order.",
   "orders": []
  },
  "credits": [

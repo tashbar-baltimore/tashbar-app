@@ -60,8 +60,8 @@
  "scenes": [
   {
    "type": "hook",
-   "pic": "crescent-moon-twilight-trees",
-   "alt": "A thin moon and a few stars over dark trees at night.",
+   "pic": "t2c-wet-cobbled-alley-night",
+   "alt": "A narrow old street of wet cobblestones between dark buildings at night.",
    "title": "A Promise Made Twenty Years Ago",
    "say": "Ten o'clock at night in old New York. Cold wind, a taste of rain, empty streets. A man waits in a dark doorway to keep a promise he made twenty years ago. In this story the setting is not just a background. The dark, the rain and the lights decide what happens. Read the whole story and prove how.",
    "button": "Open the story"
@@ -83,12 +83,14 @@
      "say": "Then ask how it shapes a choice: what does a character do because of where and when he is?"
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-compass-rope-old-map",
+   "alt": "A brass compass and a coil of rope on old paper."
   },
   {
    "type": "watch",
-   "pic": "g7-hist-pushcart-street",
-   "alt": "A crowded New York street long ago, by day. In the story it is night and the street is almost empty.",
+   "pic": "t2c-wet-stone-street-tower-night",
+   "alt": "A wet stone street at night, shining under a few lamps, with an old tower ahead.",
    "text": "The policeman on the beat moved up the avenue with a firm step. It was barely ten o'clock at night, but chilly gusts of wind with a taste of rain in them had almost emptied the streets.\n\nHe tried doors as he went, twirling his club, now and then turning to cast his watchful eye down the quiet street. He was a tall, strong man, with a slight swagger, and he looked like a guardian of the peace. Here and there you might see the lights of a small lunch counter, but most of the doors belonged to shops that had long since closed for the night.",
    "say": "Watch me read the setting. The writer gives the hour, the weather and the street before anything happens.",
    "demo": [
@@ -112,8 +114,8 @@
   },
   {
    "type": "page",
-   "pic": "crescent-moon-twilight-trees",
-   "alt": "Night: a thin moon over dark trees.",
+   "pic": "t2c-dark-doorway-brick-night",
+   "alt": "A dark doorway in a brick wall at night, under one lamp.",
    "text": "About midway down a certain block, the policeman suddenly slowed his walk. In the doorway of a darkened hardware store, a man leaned with his hands in his pockets. As the policeman walked up to him, the man spoke quickly.\n\n\"It's all right, officer,\" he said. \"I'm just waiting for a friend. It's an appointment made twenty years ago. Sounds a little funny to you, doesn't it? Well, I'll explain, if you'd like to make certain it's all straight. About that long ago, there used to be a restaurant where this store stands. Big Joe Brady's restaurant.\"\n\n\"Until five years ago,\" said the policeman. \"It was torn down then.\"",
    "ask": {
     "q": "Why does the waiting man explain himself before the officer even asks?",
@@ -132,8 +134,8 @@
   },
   {
    "type": "page",
-   "pic": "crescent-moon-twilight-trees",
-   "alt": "A dark night sky with a thin moon.",
+   "pic": "t2c-gold-pocket-watch-dark",
+   "alt": "An open gold pocket watch on a dark background.",
    "text": "The man in the doorway struck a match to look at his watch. The light showed a pale, square-jawed face with keen eyes, and a little white scar near his right eyebrow. His scarfpin was a large diamond, oddly set.\n\n\"Twenty years ago tonight,\" said the man, \"I ate supper here at Big Joe Brady's with Jimmy Wells, my best friend and the finest fellow in the world. He and I grew up here in New York, just like two brothers. I was eighteen and Jimmy was twenty. The next morning, I was to start for the West to make my fortune. You couldn't have dragged Jimmy out of New York. He thought it was the only place on earth.",
    "ask": {
     "q": "In such darkness, what lets anyone see the stranger's face for a moment?",
@@ -177,8 +179,8 @@
   },
   {
    "type": "page",
-   "pic": "crescent-moon-twilight-trees",
-   "alt": "A thin moon over dark trees at night.",
+   "pic": "t2c-western-desert-mountains",
+   "alt": "A wide, dry land with mountains far away.",
    "text": "\"Well, yes, for a time we wrote,\" said the other. \"But after a year or two we lost track of each other. You see, the West is a pretty big place, and I kept hustling around over it pretty lively. But I know Jimmy will meet me here if he's alive, for he always was the truest, most dependable old fellow in the world. He'll never forget. I came a thousand miles to stand in this door tonight, and it's worth it if my old partner turns up.\"\n\nThe waiting man pulled out a handsome watch, the lids of it set with small diamonds.\n\n\"Three minutes to ten,\" he announced. \"It was exactly ten o'clock when we parted here at the restaurant door.\"\n\n\"Did pretty well out West, didn't you?\" asked the policeman.",
    "ask": {
     "q": "Why is he sure Jimmy will come, even with no letters for years?",
@@ -220,8 +222,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-essay-matzah-walk",
-   "alt": "Rain at dusk: a figure in a long coat hurries toward a lit front door while an old man looks out.",
+   "pic": "t2c-foggy-lamps-bench-night",
+   "alt": "Street lamps glow in thick fog at night beside an empty bench.",
    "text": "There was now a fine, cold drizzle falling, and the wind had risen. The few people on the street hurried along, silent, with coat collars turned high and their hands in their pockets. And in the door of the hardware store, the man who had come a thousand miles to keep an appointment, uncertain almost to foolishness, with the friend of his youth, waited.\n\nAbout twenty minutes he waited, and then a tall man in a long overcoat, with the collar turned up to his ears, hurried across from the opposite side of the street. He went directly to the waiting man.",
    "ask": {
     "q": "How has the weather changed, and why does it matter for what comes next?",
@@ -245,8 +247,8 @@
   },
   {
    "type": "page",
-   "pic": "crescent-moon-twilight-trees",
-   "alt": "A dark night sky with a thin moon.",
+   "pic": "t2c-dark-doorway-brick-night",
+   "alt": "A dark doorway in a brick wall at night, under one lamp.",
    "text": "\"Is that you, Bob?\" he asked, doubtfully.\n\n\"Is that you, Jimmy Wells?\" cried the man in the door.\n\n\"Bless my heart!\" exclaimed the new arrival, grasping both the other's hands with his own. \"It's Bob, sure as fate. I was certain I'd find you here if you were still in existence. Well, well, well! Twenty years is a long time. The old restaurant's gone, Bob. I wish it had lasted, so we could have had another dinner there. How has the West treated you, old man?\"\n\n\"Bully. It has given me everything I asked it for. You've changed lots, Jimmy. I never thought you were so tall by two or three inches.\"\n\n\"Oh, I grew a bit after I was twenty.\"\n\n\"Doing well in New York, Jimmy?\"\n\n\"Fairly well. I have a position in one of the city departments. Come on, Bob. We'll go around to a place I know of and have a good long talk about old times.\"",
    "ask": {
     "q": "Which detail shows Bob half-senses that something is off?",
@@ -265,8 +267,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-essay-matzah-walk",
-   "alt": "At dusk, a lit lamp and a bright window shine onto a wet street.",
+   "pic": "t2c-bright-lamp-brick-wall-night",
+   "alt": "A bright lamp lights an old brick wall and its windows at night.",
    "text": "The two men started up the street, arm in arm. The man from the West, his pride enlarged by success, was beginning to outline the history of his career. The other, sunk in his overcoat, listened with interest.\n\nAt the corner stood a drug store, brilliant with electric lights. When they came into this glare, each of them turned at the same moment to look at the other's face.\n\nThe man from the West stopped suddenly and pulled his arm free.\n\n\"You're not Jimmy Wells,\" he snapped. \"Twenty years is a long time, but not long enough to change a man's nose from a Roman to a pug.\"",
    "ask": {
     "q": "What job does the bright light at the corner do in the plot?",
@@ -285,8 +287,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-lit-kitchen-note",
-   "alt": "A folded note lies on a table under a hanging lamp.",
+   "pic": "t2c-handcuffs-and-keys",
+   "alt": "A pair of black handcuffs with two small keys.",
    "text": "\"It sometimes changes a good man into a bad one,\" said the tall man. \"You've been under arrest for ten minutes, 'Silky' Bob. Chicago thinks you may have dropped over our way, and wires us she wants to have a chat with you. Going quietly, are you? That's sensible. Now, before we go on to the station, here's a note I was asked to hand you. You may read it here at the window. It's from Patrolman Wells.\"\n\nThe man from the West unfolded the little piece of paper handed him. His hand was steady when he began to read, but it trembled a little by the time he had finished. The note was rather short.",
    "ask": {
     "q": "How does Bob react as he reads the note?",
@@ -305,8 +307,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-lit-kitchen-note",
-   "alt": "A folded note on a table at night.",
+   "pic": "t2c-old-yellow-paper",
+   "alt": "A plain old sheet of paper, a little worn.",
    "text": "\"Bob: I was at the appointed place on time. When you struck the match to look at your watch, I saw it was the face of the man wanted in Chicago. Somehow I couldn't do it myself, so I went around and got a plain-clothes man to do the job. JIMMY.\"",
    "ask": {
     "q": "What did the dark doorway and the match together let Jimmy do?",
@@ -329,7 +331,9 @@
    "type": "solved",
    "say": "The setting decided the story!",
    "stamp": "Proved!",
-   "button": "A new story ▶"
+   "button": "A new story ▶",
+   "pic": "t2c-hand-lit-match",
+   "alt": "A hand holds a lit match in the dark."
   },
   {
    "type": "case",
@@ -443,7 +447,9 @@
   },
   {
    "type": "done",
-   "say": "You can show how a setting shapes the characters and the plot!"
+   "say": "You can show how a setting shapes the characters and the plot!",
+   "pic": "t2c-lantern-on-cobblestones",
+   "alt": "A small lantern glows on cobblestones at night."
   }
  ],
  "nextDay": {
@@ -485,7 +491,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. None were made for this story, so they show the night, the rain and the old city only loosely; see the orders.",
+  "note": "Every screen has a picture. From the school art library: the old New York street (page 5), the steam engine (page 7), the Shabbos table (new story) and the bell on the dock (last story). New Pixabay photos (to add to the library) show the night, the fog and the things in the story: wet streets at night, a dark doorway, a gold pocket watch, the wide West, street lamps in fog, a bright lamp on a brick wall, handcuffs, a plain old sheet of paper (Jimmy's note), a brass compass (tip), a lit match (solved; not on the match page, so it does not give away that question) and a lantern (done). No photo shows the two men; the scenes with them are still on order (below).",
   "orders": [
    {
     "id": "g7-twenty-doorway",

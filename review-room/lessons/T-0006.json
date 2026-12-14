@@ -90,12 +90,14 @@
      "say": "Then say it: my answer, because the text says..."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-compass-rope-old-map",
+   "alt": "A brass compass and a coil of rope on an old map."
   },
   {
    "type": "watch",
-   "pic": "core-c45-b2-ch1",
-   "alt": "A counselor and a line of camp boys on a forest trail. One boy points at the sky.",
+   "pic": "core-c45-cast-tzvi",
+   "alt": "Tzvi Hirsch Gold, a boy in a kippah and a green apron, smiling with his hands on his hips.",
    "text": "The bugle at Camp Pine Lake blew at seven o'clock, the way it did every morning. But on Monday, Tzvi Hirsch Gold was already awake. He was already dressed. He had already laced his sneakers twice. \"Get up, Avrumi,\" he said, shaking the top bunk. \"Today is the hike!\"",
    "say": "Watch me prove it. My answer: Tzvi Hirsch can't wait for the hike.",
    "demo": [
@@ -123,8 +125,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-b2-ch1",
-   "alt": "Boys of the bunk on the forest trail with their counselor.",
+   "pic": "core-c45-cast-avrumi",
+   "alt": "Avrumi Katz, a boy in a kippah and glasses, holding a green notebook.",
    "text": "Avrumi sighed and reached under his pillow for his notebook. Tzvi Hirsch ran everywhere. He ran to the lake, he ran to the dining room, and once he had run straight into the flagpole. Avrumi did not run. Avrumi looked.",
    "ask": {
     "q": "What kind of boy is Avrumi?",
@@ -146,8 +148,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-b2-cover",
-   "alt": "Two camp boys on a mountain rock under a calm dawn sky.",
+   "pic": "t2c-log-cabin-in-forest",
+   "alt": "A small log cabin among tall trees in a green forest.",
    "text": "Through the screen window, he looked at the sky. It was pale blue, with a few small puffy clouds over the lake, like cotton balls. He drew three little clouds in the corner of the page and wrote: Monday, 7:05. Small clouds.",
    "ask": {
     "q": "What was the weather when the day began?",
@@ -182,8 +184,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-b2-ch1",
-   "alt": "Boys walk in a line on a forest trail beside a stream.",
+   "pic": "w48-notebook-clues",
+   "alt": "A spiral notebook with pencil sketches of footprints, a key and a little map.",
    "text": "He drew the trail as a wiggly line in his notebook, with a little star at every split. Nosson Abergel walked next to him. \"Why do you draw every turn?\" he asked. \"So I know how to get back,\" said Avrumi. \"But Reb Akiva knows how to get back.\" Avrumi shrugged. \"It's good to know anyway.\"",
    "ask": {
     "q": "What does Avrumi's map show about him?",
@@ -313,7 +315,9 @@
   },
   {
    "type": "solved",
-   "say": "File complete!"
+   "say": "File complete!",
+   "pic": "core-c45-b2-ch3",
+   "alt": "Two boys in rain ponchos crouch on their packs in the rain. Lightning flashes far off."
   },
   {
    "type": "case",
@@ -424,7 +428,9 @@
   },
   {
    "type": "done",
-   "say": "You can prove it from the text!"
+   "say": "You can prove it from the text!",
+   "pic": "core-c45-b2-ch10",
+   "alt": "A boy tells a story at a night campfire while a man holds up a red cap. A brown dog rests nearby."
   }
  ],
  "nextDay": {
@@ -469,7 +475,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library: the Ridge Trail book's own chapter pictures, and C45 passage pictures for the new cases. No new pictures needed. The chapter 1 picture is used on several pages because the library has one picture per chapter.",
+  "note": "Every screen has a picture. From the school art library: the Ridge Trail book's own pictures (cover, chapters 1, 2, 3 and 10), the C45 cast cards for Tzvi Hirsch and Avrumi, a notebook with a sketch map, and C45 passage pictures for the new cases. New Pixabay photos (added to the library): a compass on an old map (tip) and a log cabin in the woods. The chapter 1 picture is on three pages (the blue trail mark, the flat-topped cloud and the creek are all in it). Nothing to order.",
   "orders": []
  },
  "credits": [

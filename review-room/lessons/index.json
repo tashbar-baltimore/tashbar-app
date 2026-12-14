@@ -5455,5 +5455,298 @@
     }
    ]
   }
+ },
+ {
+  "job": "T-0047",
+  "file": "lessons/T-0047.json",
+  "subject": "Reading",
+  "grade": "5",
+  "unit": "Grade 5 · Reading Vocabulary",
+  "kind": "Story Case",
+  "title": "Figurative Language: what storm words mean and what they add",
+  "from1": "READ.VOC.L06.06 “What the Saying Means”",
+  "version": 1,
+  "lessonStatus": "PREVIEW READY",
+  "gameStatus": "Proposed only (skill pack), not built",
+  "ready": "2026-12-14",
+  "summary": "Grade 5 step of the “Words and language” ladder. He reads chapter 3 of the library book Shabbos at the Lighthouse (Erev Shabbos at Sea) and fills a storm-words file: eat like kings, a house that hums like a guitar string, waves that march. New for Grade 5: personification and idioms, and he says what each picture adds. Then a new story with help, and a last story alone.",
+  "changes": [
+   "He meets the picture words inside a real chapter book, not a list of sayings.",
+   "New for Grade 5: personification (waves march, rain drums its fingers) next to idioms and similes.",
+   "He says what each picture adds (a picture, a sound, a feeling), not only what it means.",
+   "Every question is pick and prove.",
+   "Watch me uses 1.0's own color war lines (neck and neck, cold feet), once.",
+   "The last check is a story he has never seen, no hints: what it means, which kind, and what it adds."
+  ],
+  "kept": [
+   "The same skill and path place (after READ.VOC.L06.05 Thesaurus Smart).",
+   "1.0's idea: a saying paints one picture, and its real meaning is another; the clue in the story shows the real meaning.",
+   "1.0's examples: neck and neck, cold feet, break the ice, all ears."
+  ],
+  "open": [
+   "1.0 also teaches proverbs (advice sayings) in this lesson; v1 leaves them out to keep one skill. A reviewer may want them back, or in their own lesson.",
+   "Six of the book's sentences are longer than 20 words; they are left in the book's own words.",
+   "A few passages of chapter 3 are skipped between pages (the tide talk and the 1933 storm line).",
+   "The wind page uses a stand-in photo of dark storm water; a picture order is in the lesson.",
+   "The new boy, Zeidy's story and the ball game were written for this lesson and need a fairness check."
+  ],
+  "before": {
+   "teach": {
+    "text": "A story hook (color war: It's neck and neck!), a compare chart (break the ice, in hot water), a fix-the-note card (a piece of cake) and a Who's right? about a proverb (the early bird catches the worm).",
+    "note": "From the 1.0 source (src/U_G5_READ_VOC.html). No screenshot."
+   },
+   "practice": {
+    "text": "Sort six sayings into idiom or proverb; fill a word map for cold feet; place four color war sayings on a timeline.",
+    "note": "From the 1.0 source (src/U_G5_READ_VOC.html). No screenshot."
+   },
+   "miss": {
+    "text": "A fixed two-line hint for each item (for example: Was there real ice? No.).",
+    "note": "From the 1.0 source (src/U_G5_READ_VOC.html). No screenshot."
+   },
+   "check": {
+    "text": "No separate check: the last practice item (tap the sentence that shows Don't judge a book by its cover is true) ends the lesson.",
+    "note": "From the 1.0 source (src/U_G5_READ_VOC.html). No screenshot."
+   }
+  },
+  "after": {
+   "teach": {
+    "img": "shots/T-0047-after-teach.png",
+    "note": "Watch me, once: neck and neck and cold feet are idioms, and the clues (tied, would not go) show what they mean; the wind began to howl is personification, and it adds a wild, loud sound."
+   },
+   "practice": {
+    "note": "Waves can't really march: he picks what marched adds (they keep coming in lines, strong like an army) and taps the words that prove it."
+   },
+   "miss": {
+    "note": "He picked a wrong meaning. The hint: how do kings eat? Fine food, and lots of it. Now read what is in the box."
+   },
+   "check": {
+    "img": "shots/T-0047-after-check.png",
+    "note": "Last story, alone: all ears and the rain drummed its fingers, never seen, no hints, the picture hidden until he answers."
+   }
+  },
+  "audit": {
+   "verdict": "1.0 taught idioms and proverbs with good camp examples, but in single lines, and it had no check he does alone. v1 has him find similes, personification and idioms in a real chapter book, say what each means and what it adds, prove it, and then do it alone on a new story. Ready for review.",
+   "table": {
+    "head": [
+     "",
+     "1.0 (now)",
+     "2.0 draft v1",
+     "What Grade 5 needs"
+    ],
+    "rows": [
+     [
+      "Is the skill real?",
+      "Yes: idiom and proverb meanings",
+      "Yes, in a real chapter book, and what each adds",
+      "Explain figurative language, including similes and metaphors, in a story (RL.5.4, L.5.5)"
+     ],
+     [
+      "Reading",
+      "Single lines",
+      "About 530 words: one chapter plus 2 new stories",
+      "A whole Grade 5 text"
+     ],
+     [
+      "Questions",
+      "A sort, a word map, a timeline, a tap",
+      "11 questions, all pick and prove",
+      "Each meaning proved from the text"
+     ],
+     [
+      "Proof he can do it alone",
+      "None",
+      "A new story: no hints, scored on his first try",
+      "A story he has never seen, and again the next day"
+     ],
+     [
+      "Time",
+      "About 8 minutes",
+      "About 14 minutes",
+      "One Grade 5 lesson"
+     ],
+     [
+      "Pictures",
+      "One photo",
+      "The book's own pictures and library photos (one order)",
+      "Pictures that show each page"
+     ]
+    ]
+   },
+   "sections": [
+    {
+     "h": "Is it too simple?",
+     "items": [
+      "No. Grade 5 adds two new kinds (personification, idiom) and a second question for each: what it adds."
+     ]
+    },
+    {
+     "h": "Is it too quick?",
+     "items": [
+      "About 14 minutes by the checker (530 words at 100 a minute, 13 questions)."
+     ]
+    },
+    {
+     "h": "Where it sits on the ladder",
+     "items": [
+      "G2 Clue Spotter, G3 Literal or Not, G4 As Brave as a Lion, G5 What the Saying Means (this), G6 word feeling and tone, G7 sound and word choice, G8 irony, puns and allusion."
+     ]
+    },
+    {
+     "h": "Credits",
+     "items": [
+      "Book: Shabbos at the Lighthouse, chapter 3 (Tashbar original).",
+      "Pictures: the book's own art and the art library (Pixabay; licences in art/CATALOG.md).",
+      "Watch me lines from 1.0. New stories written for this lesson."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "job": "T-0048",
+  "file": "lessons/T-0048.json",
+  "subject": "Reading",
+  "grade": "6",
+  "unit": "Grade 6 · Reading Vocabulary",
+  "kind": "Story Case",
+  "title": "Word Feelings and Tone: how strong words set the mood",
+  "from1": "READ.VOC.L07.06 “The Wind Whispered”",
+  "version": 1,
+  "lessonStatus": "PREVIEW READY",
+  "gameStatus": "Proposed only (skill pack), not built",
+  "ready": "2026-12-14",
+  "summary": "Grade 6 step of the “Words and language” ladder. He reads the whole Beacon article When Mountains Breathe Fire and fills a word-feelings file: magma that waits, lava that oozes, volcanoes that give. New for Grade 6: the feeling a word carries (connotation), how strong words set the tone, and the word where the tone turns. Then a new story with help, and a last story alone.",
+  "changes": [
+   "He hears word feelings inside a whole real article, not single lines.",
+   "New for Grade 6: connotation (ooze or explode, flattened or hurt) and tone, built on Grade 5's personification.",
+   "He finds where the tone turns (Yet volcanoes also give: from danger to hope).",
+   "Every question is pick and prove.",
+   "Watch me uses 1.0's own lines (the breeze whispered, the wind howled, the stairs groaned), once.",
+   "The last check is a story he has never seen, no hints: what a word shows, the tone, and which word would flip it."
+  ],
+  "kept": [
+   "The same skill and path place (after READ.VOC.L07.05 Thrifty or Stingy?).",
+   "1.0's big idea: the verb sets the mood (whispered feels calm, howled feels wild).",
+   "1.0's examples: the old stairs groaned, the alarm clock screamed, the old car coughed, the flowers drank the rain."
+  ],
+  "open": [
+   "1.0 drills naming personification (sort, Mistake Detective); v1 keeps that to Grade 5 and puts the time on word feeling and tone.",
+   "The article is a science text; a reviewer may want a story for RL.6.4. No unused Grade 6 story in the library fits (the Grade 6 stories have their own lessons).",
+   "Six of the article's sentences are longer than 22 words; they are left in its own words.",
+   "The article has no pictures of its own; library and new photos stand in.",
+   "The Mount St. Helens photo was saved from a 600-pixel copy (the full-size file could not be downloaded here).",
+   "The alarm clock, garden and stairs stories were written for this lesson and need a fairness check."
+  ],
+  "before": {
+   "teach": {
+    "text": "A notice hook (The old stairs groaned under Zeidy's feet), a sort (personification or not), a match (The alarm clock screamed: the alarm rang loudly), a calm-or-wild sort, a Who's right? (Akiva laughed is not personification) and a teach-it-back.",
+    "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+   },
+   "practice": {
+    "text": "Mistake Detective sort, a fill-in (the breeze ___ through the sukkah), build a sentence from tiles (The tired old bus groaned up the hill), order the three spotting steps.",
+    "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+   },
+   "miss": {
+    "text": "A fixed how-to line for each item (for example: Gentle night, gentle human action).",
+    "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+   },
+   "check": {
+    "text": "No separate check: the last practice item (put the spotting steps in order) ends the lesson.",
+    "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+   }
+  },
+  "after": {
+   "teach": {
+    "img": "shots/T-0048-after-teach.png",
+    "note": "Watch me, once: the breeze whispered feels calm; the same wind howled feels wild; the stairs groaned feel old and heavy. One word sets the tone."
+   },
+   "practice": {
+    "note": "Yet volcanoes also give: he picks how the tone turns (from danger to hope) and taps the line that shows both sides of the fire."
+   },
+   "miss": {
+    "note": "He picked the wrong feeling for waits. The hint: someone who waits is getting ready for something. Read what the gas does while the magma waits."
+   },
+   "check": {
+    "img": "shots/T-0048-after-check.png",
+    "note": "Last story, alone: the thirsty garden drank the rain and the sun smiled. What drank shows, the tone, and which line would make the rain scary. No hints, the picture hidden until he answers."
+   }
+  },
+  "audit": {
+   "verdict": "1.0 taught that the verb sets the mood, with good examples, but in single lines and with no check he does alone. v1 has him hear word feelings and tone through a whole article, find where the tone turns, prove it, and then do it alone on a new story. Ready for review.",
+   "table": {
+    "head": [
+     "",
+     "1.0 (now)",
+     "2.0 draft v1",
+     "What Grade 6 needs"
+    ],
+    "rows": [
+     [
+      "Is the skill real?",
+      "Partly: spotting personification, one calm-or-wild sort",
+      "Yes: word feeling and tone through a whole text",
+      "The impact of a word choice on meaning and tone (RL.6.4, L.6.5c)"
+     ],
+     [
+      "Reading",
+      "Single lines",
+      "About 800 words: a whole article plus 2 new stories",
+      "A whole Grade 6 text"
+     ],
+     [
+      "Questions",
+      "Sorts, a fill-in, tiles, an order",
+      "13 questions, all pick and prove",
+      "Each feeling proved from the text"
+     ],
+     [
+      "Proof he can do it alone",
+      "None",
+      "A new story: no hints, scored on his first try",
+      "A story he has never seen, and again the next day"
+     ],
+     [
+      "Time",
+      "About 8 minutes",
+      "About 16 minutes",
+      "One Grade 6 lesson"
+     ],
+     [
+      "Pictures",
+      "Emoji and one scene",
+      "Library and new photos on every screen",
+      "Pictures that show each page"
+     ]
+    ]
+   },
+   "sections": [
+    {
+     "h": "Is it too simple?",
+     "items": [
+      "No. Each question asks for a feeling, not a definition, and the last article page asks him to compare two headlines."
+     ]
+    },
+    {
+     "h": "Is it too quick?",
+     "items": [
+      "About 16 minutes by the checker (804 words at 115 a minute, 15 questions)."
+     ]
+    },
+    {
+     "h": "Where it sits on the ladder",
+     "items": [
+      "G2 Clue Spotter, G3 Literal or Not, G4 As Brave as a Lion, G5 What the Saying Means, G6 The Wind Whispered (this), G7 sound and word choice, G8 irony, puns and allusion."
+     ]
+    },
+    {
+     "h": "Credits",
+     "items": [
+      "Article: When Mountains Breathe Fire (Tashbar original).",
+      "Pictures: art library (Pixabay, school-made), USGS (CC0), Pixabay; licences in art/CATALOG.md.",
+      "Watch me lines from 1.0. New stories written for this lesson."
+     ]
+    }
+   ]
+  }
  }
 ]

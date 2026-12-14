@@ -109,7 +109,9 @@
      "say": "Prove it: tap the story's words."
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "t2c-fingerprint-on-glass",
+   "alt": "A fingerprint left on a misty glass."
   },
   {
    "type": "watch",
@@ -162,8 +164,8 @@
   },
   {
    "type": "page",
-   "pic": "empty-classroom-desks",
-   "alt": "A classroom with rows of empty desks and chairs facing the board.",
+   "pic": "t2c-yellow-esrog-dark",
+   "alt": "A bright yellow esrog with a small stem, on a dark background.",
    "text": "Twenty-two desks went quiet. Even Tzvi Hirsch Gold closed his mouth.\n\nThe rebbe set the box down and lifted the lid. Inside, on a soft white cloth, lay an esrog. It was bright yellow, like sunshine on a Shabbos afternoon. A tiny brown stem stood up at the top, straight as a soldier.",
    "ask": {
     "q": "What can you tell about Tzvi Hirsch from one small word?",
@@ -294,7 +296,9 @@
    "type": "solved",
    "say": "Character file done! Keep it: Yehuda's notebook may matter soon.",
    "stamp": "Filed!",
-   "button": "A new story ▶"
+   "button": "A new story ▶",
+   "pic": "t2c-spiral-notepad-pencils",
+   "alt": "A small blank spiral notepad with three pencils beside it."
   },
   {
    "type": "case",
@@ -405,7 +409,9 @@
   },
   {
    "type": "done",
-   "say": "You can describe a character from what he does, says and thinks!"
+   "say": "You can describe a character from what he does, says and thinks!",
+   "pic": "core-c45-u41-opener",
+   "alt": "The boys of the crew work like detectives in a classroom office: one reads with a magnifying glass, one writes, one pins a map to the wall."
   }
  ],
  "nextDay": {
@@ -454,7 +460,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. The chapter has two pictures of its own (the silver box, the empty box); other pages use the character cards, a classroom photo and a magnifying glass photo. The empty-box picture is used only on the last page, where the chapter itself says the box will be empty.",
+  "note": "Every screen has a picture. From the school art library: the chapter's own two pictures (the silver box, the empty box), the character cards, the magnifying glass photo and the crew opener (done screen). New Pixabay photos (to add to the library): a fingerprint on glass (tip), a bright yellow esrog (the esrog in the box) and a small notepad with pencils (solved: Yehuda's notebook). The empty-box picture is used only on the last page, where the chapter itself says the box will be empty. Two scenes are still on order (below).",
   "orders": [
    {
     "id": "core-c45-b1-ch1-ears",

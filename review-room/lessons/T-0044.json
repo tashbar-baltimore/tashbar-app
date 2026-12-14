@@ -91,12 +91,14 @@
      "say": "Guess what it means. Put your guess in the sentence. Does it fit?"
     }
    ],
-   "button": "Show me"
+   "button": "Show me",
+   "pic": "jigsaw-puzzle-pieces-pile",
+   "alt": "Many jigsaw puzzle pieces spread out on a table."
   },
   {
    "type": "watch",
-   "pic": "fanned-white-envelopes",
-   "alt": "A row of plain white envelopes spread out on a table.",
+   "pic": "t2c-kosel-stones-sunlit",
+   "alt": "Huge old stones of the Kosel in bright sun, with small plants growing between them.",
    "text": "A letter came for Chaim from Yerushalayim. “I touched the Kosel today,” wrote his cousin. “Its stones are ancient, very, very old. The sun was blazing, but the stones felt cool.”",
    "say": "Watch me find what two hard words mean.",
    "demo": [
@@ -294,7 +296,9 @@
   {
    "type": "solved",
    "say": "You found every clue, and filled the word file!",
-   "stamp": "Word file full!"
+   "stamp": "Word file full!",
+   "pic": "core-f-cast-shmuli",
+   "alt": "Shmuli, a boy with round glasses and a green kippah, smiling and holding a small book."
   },
   {
    "type": "case",
@@ -343,8 +347,8 @@
    "type": "check",
    "title": "Last story. You do it alone!",
    "unseen": true,
-   "pic": "core-t-cover-b23",
-   "alt": "A boy reads a chapter book on a cozy window seat at dusk.",
+   "pic": "t2c-tidy-bedroom-desk",
+   "alt": "A neat bedroom: a made bed, a desk and a bookshelf, with nothing on the floor.",
    "picAfter": true,
    "text": "Eli made his bed and put away every toy. His side was tidy, but Shmuli's side was messy. That night, Eli was drowsy. He was so sleepy that he yawned at supper.",
    "asks": [
@@ -383,7 +387,9 @@
   },
   {
    "type": "done",
-   "say": "Stuck on a word? You can find the clue and figure it out!"
+   "say": "Stuck on a word? You can find the clue and figure it out!",
+   "pic": "g2-camp-c2p3",
+   "alt": "Dov, Eli and Shmuli laugh and eat cupcakes inside the glowing tent, with Hop beside them."
   }
  ],
  "nextDay": {
@@ -427,7 +433,7 @@
   ]
  },
  "pictures": {
-  "note": "Every picture is from the school art library: the book's own pictures (g2-camp-*), envelopes for Watch me, and library pictures for the new story, the last story and tomorrow's story. Nothing to order.",
+  "note": "Every screen has a picture. From the school art library: the book's own pictures (g2-camp-*, also on the done screen), Shmuli's cast card on the solved screen, puzzle pieces on the tip, and the market stand for the new story. New Pixabay photos (added to the library): the Kosel stones in the sun for Watch me, and a tidy bedroom for the last story (shown after he answers). Nothing to order.",
   "orders": []
  },
  "credits": [

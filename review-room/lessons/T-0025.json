@@ -97,7 +97,9 @@
      "say": "Third person: the teller is outside. He says he, they and names, and he can go to other places and into other people's heads."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-hand-writes-in-notebook",
+   "alt": "A hand writes with a pen in an open notebook."
   },
   {
    "type": "watch",
@@ -316,7 +318,9 @@
    "type": "solved",
    "say": "Two tellers, one rescue. Now you know who can know what.",
    "stamp": "Solved!",
-   "button": "A new case ▶"
+   "button": "A new case ▶",
+   "pic": "core-c45-b2-ch7",
+   "alt": "A drone flies over a big arrow of white stones on a mountain rock while two boys jump and wave."
   },
   {
    "type": "case",
@@ -428,7 +432,9 @@
   },
   {
    "type": "done",
-   "say": "You can tell who is telling, and what he can know!"
+   "say": "You can tell who is telling, and what he can know!",
+   "pic": "core-c45-b2-ch10",
+   "alt": "Boys sit around a campfire at night. One boy stands and tells a story; a ranger holds up a red cap."
   }
  ],
  "nextDay": {
@@ -475,7 +481,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library (Lost on the Ridge Trail, C45 B2) and the C45 character cards. Some pages reuse a chapter picture; the Nosson page uses the Chapter 3 storm picture because the book has no picture of Nosson. No new pictures are needed; a Chapter 9 picture of Nosson pointing west would fit better (optional order)."
+  "note": "Every screen has a picture. From the school art library: the pictures of Lost on the Ridge Trail (C45 B2), including the drone over the stone arrow on the solved screen and the campfire telling on the done screen, and the C45 character cards. New Pixabay photo (added to the library): a hand writing in a notebook, for the tip. Some pages reuse a chapter picture; the Nosson page uses the Chapter 3 storm picture because the book has no picture of Nosson (optional order: Nosson pointing west)."
  },
  "credits": [
   "Book text and pictures: Lost on the Ridge Trail, a Tashbar original; pictures made for Tashbar Baltimore with an AI image tool, owned by the school. The new case, the check and tomorrow's case are short original passages written for this lesson."

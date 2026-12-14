@@ -86,7 +86,9 @@
      "say": "The gap between them is the irony. Ask what it makes you feel: worry about what will happen (suspense), or laughter (humor)."
     }
    ],
-   "button": "Let's read"
+   "button": "Let's read",
+   "pic": "t2c-theater-seats-curtain",
+   "alt": "Rows of red seats face a closed stage curtain lit from above."
   },
   {
    "type": "watch",
@@ -198,8 +200,8 @@
   },
   {
    "type": "page",
-   "pic": "w48-close-case",
-   "alt": "A boy finishes a short speech to his class, one hand open, while classmates listen.",
+   "pic": "round-chocolate-cake",
+   "alt": "A whole round cake on a plate.",
    "order": "g8-thursday-banner",
    "text": "(The lights come on. The rest of the class jumps up from behind the desks with a cake.)\n\nBOYS: SURPRISE!\n\nRABBI FEIN: (staring at the banner) Miss me? Where am I going?\n\nBENNY: (from the ladder) You're leaving. Thursday is your last day. You said so.\n\nRABBI FEIN: My last day in this ROOM. Tomorrow we move to the new building. Room 204. Bigger windows.\n\n(A long silence. SHIMMY slowly lowers the cake.)\n\nSHIMMY: So all the speeches...\n\nRABBI FEIN: (sitting down, laughing until he has to wipe his eyes) Keep them. Read them to me in thirty-one years. I'll still be here.",
    "ask": {
@@ -221,13 +223,15 @@
    "type": "solved",
    "say": "You found the irony in every scene!",
    "stamp": "Caught it!",
-   "button": "A new scene ▶"
+   "button": "A new scene ▶",
+   "pic": "w48-close-case",
+   "alt": "A boy finishes a short speech to his class, one hand open, while classmates listen."
   },
   {
    "type": "case",
    "title": "New scene: The Hall Closet",
-   "pic": "brown-cardboard-box",
-   "alt": "A stack of cardboard boxes with lids.",
+   "pic": "coats-on-hangers-rail",
+   "alt": "Winter coats hang close together on wooden hangers.",
    "text": "Yaakov hid the birthday present, a new pair of tefillin straps, in the hall closet behind the winter coats. He told no one, not even his little brother.\n\nThat evening his father came home shivering. \"Freezing out there,\" he said. \"I'd better find my heavy coat.\" He opened the hall closet.\n\nFrom the kitchen, Yaakov heard the hinge creak, dropped his fork, and ran. He threw himself in front of the coats. \"Wait! Tatty! I'll get it for you! I'll get you everything, all week!\"\n\nHis father looked at him for a long moment. \"All week?\"\n\n\"All week.\"\n\nTatty closed the closet slowly, smiling, and went to find a sweater instead.",
    "asks": [
     {
@@ -317,7 +321,9 @@
   },
   {
    "type": "done",
-   "say": "You can spot dramatic irony and tell how it builds suspense and humor!"
+   "say": "You can spot dramatic irony and tell how it builds suspense and humor!",
+   "pic": "read-flu-twelve-seconds-play",
+   "alt": "Boys act out a class play on a stage with a model airplane while boys and men in the audience watch."
   }
  ],
  "nextDay": {
@@ -359,7 +365,7 @@
   ]
  },
  "pictures": {
-  "note": "All pictures are from the school art library. None were made for this play, so they show the scenes loosely; see the orders.",
+  "note": "Every screen has a picture. From the school art library: the play rehearsal, the empty classroom, the hallway, the classroom by the door, the letter to the menahel, the wall clock, a round cake for the surprise, a boy finishing a speech to his class (solved), the Shabbos candles, and a class play on stage for the done screen. New Pixabay photos (added to the library): theater seats facing a curtain (the tip: you are the audience) and winter coats on a rack (the hidden present case). None were made for this play, so they show the scenes loosely; the five scene pictures below are still on order.",
   "orders": [
    {
     "id": "g8-thursday-phone",
