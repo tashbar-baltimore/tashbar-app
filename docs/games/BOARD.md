@@ -38,6 +38,20 @@ _Coordinator pass 2026-12-03 06:40 UTC (master prompt 2.0): **TAKE OVER FIRST: n
 
 _Coordinator pass 2026-12-03 03:40 UTC: live since the Games Lead pass: the gap map (#1277), a teacher can give a game on Independent Study (#1280), the lesson Done-screen door for every game (#1283), minus and point keys (#1285), The Word Tower (#1284, #1287), master prompt 1.5 (#1290). Open and in tests: #1289, #1291, #1292; none stuck. PLAYTEST LEAD taken over (session_01RanvkndaMdRjvBzwJ9Yywk). One new HoS question (#1287)._
 
+## Version 3.0 (2026-12-14): core skills, every game is the second half of its rung's lesson
+
+Plan: `docs/games/CORE-PLAN.md`. Prompt: `docs/games/PROMPTS.md` version 3.0. **Pick order** (Part 6): quiet core rows first, then C-FLOW, then G-E2, G-E5, G-E4, G-E3, G-E1X, then the live games' missing rungs (G-E1G, G-E1W), then C-MEAS, C-FLU, C-GEO, C-ALG, then C-GAME2.
+**Paused** (work kept on their branches, nothing deleted): G-K2 The Star Chart, G-E6 The Map Tower, G-E7 The Sky Garden, G-K1 The Kiddush Kitchen. G-K3 (kriyah) stays on its own track.
+
+| Row | What | Skills (ids) | Needs | Status | Owner (session link) | Pull requests |
+|---|---|---|---|---|---|---|
+| C-FLOW | **The handoff**: the lesson player runs the first half (review, I do, we do, the BIG MOMENT, Show me), then opens the rung's game level by itself as the YOU DO; one line on today's list counts when the round is done; re-teach after a weak Show me; the YOU DO Try its play when no game can; `tools/game-day.js` plays a full lesson + game day as a made-up boy; tests for every live game's rungs | every rung with a live game level | G-CORE | TAKEN | https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm | |
+| C-MEAS | **Measurement game**: time and clocks, money and change, length, units, elapsed time (its own kind of play, place and story) | MATH.MEAS.* | G-KIT, C-FLOW | OPEN | | |
+| C-FLU | **Fluency game**: sight phrases in a flash, reading speed against his own best (English, never kriyah) | READ.FLU.* | G-KIT, C-FLOW | OPEN | | |
+| C-GEO | **Shapes and graphs game**: name and build shapes, angles, area and perimeter, the coordinate plane, read a graph fast | MATH.GEO.*, MATH.STAT.* | G-KIT, C-FLOW | OPEN | | |
+| C-ALG | **Balance game**: one-step and two-step equations on a balance | MATH.ALG.*, MATH.FUNC.* | G-KIT, C-FLOW | OPEN | | |
+| C-GAME2 | **The second half of LESSON rungs**: The Word Tower takes a lesson's `game2.words`, The Case Files its `game2.sentences`, for READ.COMP, READ.LIT, READ.LV and WRIT lessons | READ.COMP/LIT/LV, WRIT.* | G-E1W, G-E4, C-FLOW | OPEN | | |
+
 **Claim a row** with the lock branch `claude/claim-game-<row>` (empty commit "claim game <row> <your session link>" on origin/main). Do not edit this board to claim; the coordinator updates it from the lock branches. Order: top to bottom (the Games Lead keeps the rows in plan order). "Needs" lists rows that must be live first. Until then, build everything that does not depend on them.
 
 | Row | What | Skills (ids) | Needs | Status | Owner (session link) | Pull requests |

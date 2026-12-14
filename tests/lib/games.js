@@ -357,7 +357,10 @@ async function page(pg) {
               const w0 = Q('#tlg-card').getBoundingClientRect().width; typeAns('999'); await waitFor(() => Q('#tlg .tlg-why') && Q('#tlg .tlg-typed')); await sleep(400);
               const cw = Q('#tlg-card').getBoundingClientRect(), wy = Q('#tlg .tlg-why').getBoundingClientRect(), ty = Q('#tlg .tlg-typed').getBoundingClientRect(), bi = Q('#tlg-in').getBoundingClientRect();
               if (cw.width > w0 + 4 || wy.right > cw.right + 1 || wy.left < cw.left - 1) bad('miss line: a long why wraps inside the card and never widens it (card ' + Math.round(w0) + ' -> ' + Math.round(cw.width) + ' px)');
-              if (ty.top < bi.bottom + 6) bad('miss line: "You typed" has room under the blank (' + Math.round(ty.top - bi.bottom) + ' px)'); }
+              if (ty.top < bi.bottom + 6) bad('miss line: "You typed" has room under the blank (' + Math.round(ty.top - bi.bottom) + ' px)');
+              const tf = parseFloat(getComputedStyle(Q('#tlg .tlg-typed')).fontSize), fc = getComputedStyle(Q('#tlg-in')).color;   /* review 16 #12 (G-E1X): a miss never looks like a right answer: his answer is big enough to read, the right one in plain ink (green read as "you got it") */
+              if (tf < 20) bad('miss line: "You typed" is big enough to read at a glance, 20 px or more (got ' + tf + ' px)');
+              if (fc === 'rgb(31, 138, 76)') bad('miss line: the right answer is in plain ink, not the green of a right answer'); }
             TLGAME.close(); await sleep(100);
             /* the miss card (review 15, G-E1X): the card keeps one width from a short question to a usual one, and the worked answer (the why's last line) is big, bold and dark */
             TLGAME.register({ id: 'cardtest', name: 'Card test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), why: it => '<div>Count on from ' + it.d[0] + '.</div><div>So ' + it.d[0] + ' + ' + it.d[1] + ' = ' + it.a + '.</div>', howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
@@ -697,6 +700,11 @@ async function page(pg) {
                 if (kind === 'fill') { const sv = Q('#tlg .tlg-lsvg'), zt = [...sv.querySelectorAll('path')].filter(e => /H194$/.test(e.getAttribute('d') || '')).length;
                   if (sv.getAttribute('viewBox') !== '0 0 252 300' || zt !== 11) bad('fill: hundredths get a zoom on the tenth he is in, its 11 lines wide apart (viewBox ' + sv.getAttribute('viewBox') + ', lines ' + zt + ')');
                   const mt = [...sv.querySelectorAll('path')].filter(e => /H62$/.test(e.getAttribute('d') || '')).length; if (mt !== 11) bad('fill: with the zoom, the tube shows only its 11 tenth lines, not 101 hairlines (got ' + mt + ')');
+                  { const zl = sv.querySelector('.tlg-zlink'), zb = sv.querySelector('.tlg-zband'), tube = sv.querySelector('rect'), ty = +tube.getAttribute('y'), tb = ty + +tube.getAttribute('height'), ends = [...sv.querySelectorAll('text')].filter(e => e.getAttribute('x') === '76').map(e => +e.getAttribute('y') - 8);   /* review 15 (G-E1X) */
+                    if (!zb || !zl || !/^M66 /.test(zl.getAttribute('d') || '')) bad('fill: the part of the tube the zoom shows is marked on the tube, and the zoom\'s link starts at the tube\'s edge (band ' + !!zb + ', link ' + (zl && zl.getAttribute('d')) + ')');
+                    { const rs = [...sv.querySelectorAll('rect')].map(e => e.getBoundingClientRect()), pd = Q('#tlg .tlg-pad').getBoundingClientRect(), mid = (Math.min(...rs.map(r => r.left)) + Math.max(...rs.map(r => r.right))) / 2, pm = (pd.left + pd.right) / 2;
+                      if (Math.abs(mid - pm) > 12) bad('fill: the gauge and its zoom sit centred in the panel (their middle ' + Math.round(mid) + ' px, the panel\'s ' + Math.round(pm) + ' px)'); }
+                    if (!ends.length || ends.some(y => y <= ty + 6 || y >= tb - 6)) bad('fill: every gauge number sits by its own line inside the tube, not by a corner (tube ' + ty + '-' + tb + ', lines at ' + ends.join(',') + ')'); }
                   const fsz = [...sv.querySelectorAll('text')].map(e => Number(e.getAttribute('font-size'))); if (!fsz.length || Math.min(...fsz) < 20) bad('fill: the gauge numbers are drawn at 20 or more (26 when there are 5 or fewer), so a phone shows them at about 13 px (got ' + fsz.join(',') + ')'); }
                 if (kind === 'fill' && [...Q('#tlg .tlg-lsvg').querySelectorAll('text')].some(e => e.getAttribute('x') === '198')) bad('fill: with zoomBare the zoom has no numbers while he works (its ends would print the tenth he must find)');
                 if (!missed[kind]) { missed[kind] = 1; key(want < L.n ? 'ArrowUp' : 'ArrowDown'); key('Enter');
@@ -740,6 +748,29 @@ async function page(pg) {
           }
           TLGAME.close(); await sleep(100);
         }
+        /* the place names read easily and line up; the number line's marker stands on its line (review 15 #23, G-E1X) */
+        TLGAME.register({ id: 'pvltest', name: 'Place test', answer: () => '5640', inputFor: () => 'slide', slide: () => ({ digits: '564', at: 0 }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('pvltest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-col small'))) { await sleep(100); const ls = [...document.querySelectorAll('#tlg .tlg-col small')], fz = ls.map(e => parseFloat(getComputedStyle(e).fontSize)), bt = ls.map(e => Math.round(e.getBoundingClientRect().bottom));
+            const wide = ls.filter(e => { const r = document.createRange(); r.selectNodeContents(e.querySelector(innerWidth < 600 ? '.tlg-pls' : '.tlg-plf') || e); return r.getBoundingClientRect().width > e.getBoundingClientRect().width + 0.5; }).map(e => { const r = document.createRange(); r.selectNodeContents(e.querySelector(innerWidth < 600 ? '.tlg-pls' : '.tlg-plf') || e); return e.getAttribute('aria-label') + ' ' + r.getBoundingClientRect().width.toFixed(1) + '/' + e.getBoundingClientRect().width.toFixed(1) + ' px'; });
+            if (Math.min(...fz) < (innerWidth < 600 ? 12 : 13) || new Set(bt).size !== 1 || wide.length) bad('the place names are ' + (innerWidth < 600 ? 12 : 13) + ' px or more, line up along one line, and each fits its own column (sizes ' + [...new Set(fz)].join(',') + ', bottoms ' + [...new Set(bt)].join(',') + ', too wide: ' + wide.join('|') + ')'); }
+          else bad('place test: the slide did not open'); }
+        TLGAME.close(); await sleep(100);
+        TLGAME.register({ id: 'mrktest', name: 'Marker test', answer: () => '3', inputFor: () => 'step', step: () => ({ min: -10, max: 10, step: 1, start: 0, big: 5, marks: [{ at: -10, label: '-10' }, { at: 0, label: '0' }, { at: 10, label: '10' }] }), show: () => ({ html: 'Go to {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('mrktest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-lsvg'))) { await sleep(100); const sv = Q('#tlg .tlg-lsvg'), tip = [...sv.querySelectorAll('path')].filter(e => e.getAttribute('fill') === '#e0533d').map(e => Math.max(...(e.getAttribute('d').match(/-?[\d.]+/g) || []).filter((v, i) => i % 2).map(Number)));
+            if (!tip.length || Math.abs(tip[0] - 58) > 2) bad('the number line\'s marker stands on its line, a point from the marker down to it (tip at ' + (tip[0] == null ? 'none' : tip[0]) + ', line at 58)'); }
+          else bad('marker test: the line did not open'); }
+        TLGAME.close(); await sleep(100);
+        /* Read it to me is a drawn speaker, not an emoji (review 15 #21, G-E1X): the same on every screen and system */
+        TLGAME.register({ id: 'saytest', name: 'Say test', answer: () => '2', show: () => ({ text: '1 + 1', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('saytest', { from: 'test' });
+        { const sy = () => Q('#tlg [data-tlg="say"]'), drawn = () => !!(sy() && sy().querySelector('svg') && !/\p{Extended_Pictographic}/u.test(sy().textContent));
+          if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { if (!drawn()) bad('the map\'s Read it to me is a drawn speaker, not an emoji (' + (sy() ? JSON.stringify(sy().textContent) : 'no button') + ')'); tap('[data-tlg="play"]');
+            if (await waitFor(() => Q('#tlg .tlg-q'))) { if (!drawn()) bad('the play screen\'s Read it to me is a drawn speaker, not an emoji (' + (sy() ? JSON.stringify(sy().textContent) : 'no button') + ')'); } } }
+        TLGAME.close(); await sleep(100);
         /* the place-value strip fits its panel (review 15, G-E1X): on a phone the eight places and the point stay inside the panel, never past its edges */
         TLGAME.register({ id: 'striptest', name: 'Strip test', answer: () => '5640', inputFor: () => 'slide', slide: () => ({ digits: '564', at: 0 }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
         TLGAME.open('striptest', { from: 'test' });
@@ -747,6 +778,59 @@ async function page(pg) {
           if (await waitFor(() => Q('#tlg .tlg-arm') && Q('#tlg .tlg-pad'))) { await sleep(100); const ar = Q('#tlg .tlg-arm').getBoundingClientRect(), pr2 = Q('#tlg .tlg-pad').getBoundingClientRect();
             if (ar.left < pr2.left - 0.5 || ar.right > pr2.right + 0.5) bad('slide: the place-value strip fits inside its panel (strip ' + Math.round(ar.left) + '-' + Math.round(ar.right) + ', panel ' + Math.round(pr2.left) + '-' + Math.round(pr2.right) + ' px)'); }
           else bad('strip test: the slide panel did not open'); }
+        TLGAME.close(); await sleep(100);
+        /* a short question that just misses the card shrinks a little instead of dropping to the small wrapped font (gamecheck B4 failed at 390 on CI,
+           where the fallback font is wider: Sky's '100 \u00f7 10 = ___' needed more than the card's 303 px); a question that fits at the smallest size (40 px phone, 48 px wide) never wraps */
+        for (const wt of ['100 \u00f7 10', '1000 \u00f7 10', '1000 \u00f7 1.5', '1000 \u00f7 100', '10000 \u00f7 100', '10000 \u00f7 1000', '100000 \u00f7 1000']) {
+          TLGAME.register({ id: 'widetest', name: 'Wide test', answer: () => '10', show: () => ({ text: wt, say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('widetest', { from: 'test' });
+          if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+            if (await waitFor(() => Q('#tlg .tlg-q'))) { await sleep(100); const q = Q('#tlg .tlg-q'), lo = innerWidth < 600 ? 40 : 48, fs = parseFloat(getComputedStyle(q).fontSize);
+              const m = document.createElement('div'); m.className = 'tlg-q'; m.style.cssText = 'position:absolute;visibility:hidden;font-size:' + lo + 'px'; m.innerHTML = q.innerHTML; q.parentNode.appendChild(m); const need = m.scrollWidth; m.remove(); const cs = getComputedStyle(q.parentNode), maxW = Math.floor(parseFloat(cs.maxWidth) - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+              if (q.scrollWidth > q.clientWidth + 2) bad('wide test: "' + wt + '" runs off its card');
+              else if (q.classList.contains('long') && need <= maxW) bad('wide test: "' + wt + '" fits at ' + lo + ' px (' + need + ' of ' + maxW + ' px) but dropped to the small wrapped font (' + fs + ' px)');
+              else if (!q.classList.contains('long') && fs < lo - 0.5) bad('wide test: "' + wt + '" shrank below ' + lo + ' px (' + fs + ' px)'); }
+            else bad('wide test: the question did not open'); }
+          TLGAME.close(); await sleep(100); }
+        /* the same questions in a wide font (DejaVu Sans, GitHub's fallback): a short question that cannot fit at the smallest size wraps at that size, never the small font (gamecheck B4) */
+        { const ff = document.createElement('style'); ff.textContent = '#tlg{font-family:"DejaVu Sans",sans-serif!important}'; document.head.appendChild(ff);
+          for (const wt of ['100 \u00f7 10', '1000 \u00f7 1.5', '100000 \u00f7 1000', { html: '0.3 = {in} hundredths' }]) {   /* review 18 #5 (G-E1X): a short question with a blank that cannot fit on a line even when wrapped ran off the card on a phone */
+            TLGAME.register({ id: 'widetest', name: 'Wide test', answer: () => '10', show: () => (typeof wt === 'string' ? { text: wt, say: '' } : { html: wt.html, say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('widetest', { from: 'test' });
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+              if (await waitFor(() => Q('#tlg .tlg-q'))) { await sleep(100); const q = Q('#tlg .tlg-q'), lo = innerWidth < 600 ? 40 : 48, fs = parseFloat(getComputedStyle(q).fontSize);
+                const rg = document.createRange(); rg.selectNodeContents(q); const tr = rg.getBoundingClientRect(), cr = Q('#tlg .tlg-card').getBoundingClientRect(), nm = typeof wt === 'string' ? wt : wt.html;
+                if (q.scrollWidth > q.clientWidth + 2 || tr.left < cr.left - 1 || tr.right > cr.right + 1) bad('wide font: "' + nm + '" runs off its card (text ' + Math.round(tr.left) + '-' + Math.round(tr.right) + ', card ' + Math.round(cr.left) + '-' + Math.round(cr.right) + ' px)');
+                else if (typeof wt === 'string' && fs < lo - 0.5) bad('wide font: "' + wt + '" dropped below ' + lo + ' px (' + fs + ' px); a short question wraps at ' + lo + ' px instead'); }
+              else bad('wide font: the question did not open'); }
+            TLGAME.close(); await sleep(100); }
+          ff.remove(); }
+        /* the finale fade is quick (review 18 #10, G-E1X): when the goal is reached the card and the controls step aside in 150 ms or less, so no frame shows a see-through card and a muddy Check over the world's moment */
+        TLGAME.register({ id: 'fintest', name: 'Fin test', answer: () => '10', show: () => ({ text: '5 + 5', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('fintest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-q') && Q('#tlg .tlg-ui'))) { const u = Q('#tlg .tlg-ui'); u.classList.add('tlg-fin'); const ms = e => { const d = getComputedStyle(e).transitionDuration.split(',')[0]; return /ms$/.test(d) ? parseFloat(d) : parseFloat(d) * 1000; };
+            [['#tlg-card', 'the card fades'], ['#tlg .tlg-pad', 'the controls fade']].forEach(([sel, nm]) => { const e = Q(sel); if (e && ms(e) > 150) bad('finale: ' + nm + ' in ' + ms(e) + ' ms (150 ms or less, so no frame shows it half see-through)'); });
+            await sleep(200); const c = Q('#tlg-card'); if (c && parseFloat(getComputedStyle(c).opacity) > 0.02) bad('finale: the card is still showing 200 ms after the goal (opacity ' + getComputedStyle(c).opacity + ')'); u.classList.remove('tlg-fin'); }
+          else bad('finale test: the question did not open'); }
+        TLGAME.close(); await sleep(100);
+        /* the step keys breathe (review 15 #18, G-E1X): on a phone the four step keys of a gauge sit in one row inside the panel, each with room around its words */
+        TLGAME.register({ id: 'lkeytest', name: 'Key test', answer: () => '0.37', inputFor: () => 'fill', fill: () => ({ min: 0, max: 1, step: 0.01, marks: [{ at: 0, label: '0' }, { at: 1, label: '1' }] }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('lkeytest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-lkeys') && Q('#tlg .tlg-pad'))) { await sleep(100); const pd = Q('#tlg .tlg-pad').getBoundingClientRect(), ks = [...document.querySelectorAll('#tlg .tlg-lkeys [data-tlg="ln"]')].filter(k => k.getAttribute('data-ln') !== 'ok');
+            const tops = ks.map(k => Math.round(k.getBoundingClientRect().top)), room = ks.map(k => { const r = document.createRange(); r.selectNodeContents(k); const t = r.getBoundingClientRect(), b = k.getBoundingClientRect(); return Math.round(Math.min(t.left - b.left, b.right - t.right)); });
+            if (ks.length !== 4 || new Set(tops).size !== 1 || ks.some(k => k.getBoundingClientRect().left < pd.left || k.getBoundingClientRect().right > pd.right)) bad('lines: the four step keys sit in one row inside the panel (tops ' + tops.join(',') + ')');
+            if (Math.min(...room) < 8) bad('lines: each step key has room around its words, 8 px or more each side (got ' + room.join(',') + ' px at ' + innerWidth + ' px)'); }
+          else bad('key test: the gauge panel did not open'); }
+        TLGAME.close(); await sleep(100);
+        /* on a phone the number pad leaves room for the world (review 15 #19, G-E1X: the panel took most of the screen): keys 48 to 58 px tall, the pad at most 45% of the screen */
+        TLGAME.register({ id: 'padhtest', name: 'Pad height test', answer: () => '2', show: () => ({ text: '1 + 1', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('padhtest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-pad [data-tlg="k"][data-k="1"]'))) { await sleep(100); const kh = Q('#tlg .tlg-pad [data-tlg="k"][data-k="1"]').getBoundingClientRect().height, ph = Q('#tlg .tlg-pad').getBoundingClientRect().height;
+            if (innerWidth < 600 && (kh < 48 || kh > 58 || ph > innerHeight * 0.45)) bad('a phone\'s number pad leaves room for the world: keys 48-58 px, the pad at most 45% of the screen (keys ' + Math.round(kh) + ' px, pad ' + Math.round(ph) + ' of ' + innerHeight + ' px)'); }
+          else bad('pad height test: the number pad did not open'); }
         TLGAME.close(); await sleep(100);
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
            stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
