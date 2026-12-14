@@ -255,9 +255,9 @@ document.addEventListener('keydown', e => { if ($('#signin-ui').hidden) return; 
 /* ---------- staff and parents: their own wing (HoS 2026-12-14: "headquarters to the right, and clubhouse to the left") ---------- */
 const WINGS = {
  staff: {id:'@hq', name:'Headquarters', head:'/pics/world-r-room-hq.webp',
-  rooms:[['My Classes','/pics/ycw-ic-work.webp'],['Students','/pics/ycw-ic-profile.webp'],['Lessons','/pics/ycw-ic-lessons.webp'],['Reports','/pics/ycw-ic-skills.webp'],['Messages','/pics/ycw-ic-talk.webp'],['Calendar','/pics/ycw-ic-week.webp']]},
+  rooms:[['Today','/pics/ycw-ic-week.webp'],['My Classes','/pics/ycw-ic-profile.webp'],['Give Work','/pics/ycw-ic-lessons.webp'],['Check Work','/pics/ycw-ic-work.webp'],['Families','/pics/ycw-ic-talk.webp'],['Office','/pics/ycw-ic-skills.webp']]},
  parent: {id:'@club', name:'Parent Clubhouse', head:'/pics/world-r-room-clubhouse.webp',
-  rooms:[['My Sons','/pics/ycw-ic-profile.webp'],['Progress','/pics/ycw-ic-trophy.webp'],['Messages','/pics/ycw-ic-talk.webp'],['Calendar','/pics/ycw-ic-week.webp']]}};
+  rooms:[['My Sons','/pics/ycw-ic-profile.webp'],['Messages','/pics/ycw-ic-talk.webp'],['At Home','/pics/ycw-ic-lessons.webp']]}};
 let adult = null;
 function enterWing(a) {
  adult = a; boy = null; document.body.classList.add('adult'); $('#signin-ui').hidden = true; $('#home').hidden = false; $('#money').hidden = true;
