@@ -133,8 +133,8 @@
     var big = (S.canvas.clientWidth || 1366) / (S.canvas.clientHeight || 768) < 1.2 ? 1.4 : 1;
     V.shadowTex = (function () { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(20,30,20,.5)'); g.addColorStop(1, 'rgba(20,30,20,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); var t = new T.CanvasTexture(c); return t; })();
     function shadowUnder(o, w) { var m = new T.Mesh(new T.PlaneGeometry(w, w * 0.5), new T.MeshBasicMaterial({ map: V.shadowTex, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = 0.03; o.userData.shadow = m; V.chain.add(m); }
-    img('/pics/game-boy-flat.webp').then(function (im) { if (!V || !im) return; V.boy = S.cutout(im, 1.7 * big); V.boy.position.set(V.edge - 1.3, 0, 0.9); V.chain.add(V.boy); shadowUnder(V.boy, 1.3 * big); });
-    img('/pics/game-guide-flat.webp').then(function (im) { if (!V || !im) return; V.guide = S.cutout(im, 1.8 * big); V.guide.position.set(V.edge - 3.6, 0, 0.3); V.chain.add(V.guide); shadowUnder(V.guide, 1.4 * big); });
+    img('/pics/game-boy-flat-2.webp').then(function (im) { if (!V || !im) return; V.boy = S.cutout(im, 1.85 * big);   /* the painted boy (art order 8) */ V.boy.position.set(V.edge - 1.3, 0, 0.9); V.chain.add(V.boy); shadowUnder(V.boy, 1.3 * big); });
+    img('/pics/game-guide-flat-2.webp').then(function (im) { if (!V || !im) return; V.guide = S.cutout(im, 2.25 * big); V.guide.position.set(V.edge - 3.6, 0, 0.3); V.chain.add(V.guide); shadowUnder(V.guide, 1.4 * big); });
     img('/pics/game-eagle-flat.webp').then(function (im) { if (V && im) V.birdImg = im; });
     V.vill = []; [1, 2, 3, 4].forEach(function (k) { img('/pics/game-villager-' + k + '-flat.webp').then(function (im) { if (V && im) V.vill[k - 1] = im; }); }); V.walkers = []; V.big = big;
     /* the glow of the missing (or extra) piece after a miss */
@@ -188,6 +188,9 @@
   /* the market island at the end of the Great Gap: two stalls, lamps and a tree */
   function market(S, isl, len) {
     var T = V.T; landmark(S, isl, 'game-house-2', len);
+    /* the waterfall (art order 9): it pours off the market island's front edge into the cloud sea; its painted water scrolls down */
+    var fm = new T.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide }), fw = new T.Mesh(new T.PlaneGeometry(2.4, 26), fm); fw.position.set(len * 0.28, -13, 2.25); isl.add(fw);
+    img('/pics/game-falls-' + (isl === (V.goal && V.goal.children[0]) ? 2 : 1) + '.webp').then(function (im) { if (!V || !im) return; var tx = new T.Texture(im); tx.colorSpace = T.SRGBColorSpace; tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.repeat.set(1, 5.4); tx.needsUpdate = true; fm.map = tx; fm.opacity = 0.95; fm.needsUpdate = true; V.falls = (V.falls || []).concat([tx]); });
     S.model('game-house-2').then(function (m) { if (!m || !V) return; var b = new T.Box3().setFromObject(m), sz = b.getSize(new T.Vector3()); m.scale.setScalar(2.4 / Math.max(0.01, sz.y)); paintPlain(m); m.position.set(-2.6, 0, -1.2); m.rotation.y = -0.3; isl.add(m); });
     [[-1.3, GOLD], [1.6, BLUE]].forEach(function (a) { var aw = new T.Mesh(new T.BoxGeometry(1.6, 0.08, 0.9), plankMat(a[1])); aw.position.set(a[0], 1.35, 0.1); aw.rotation.x = 0.25; isl.add(aw); [-0.7, 0.7].forEach(function (dx) { var po = S.box(0.08, 1.35, 0.08, 'wood', 1); po.position.set(a[0] + dx, 0.67, 0.45); isl.add(po); }); var tb = S.box(1.4, 0.12, 0.6, 'wood', 1); tb.position.set(a[0], 0.75, 0.15); isl.add(tb); });
   }
@@ -300,6 +303,7 @@
     if (V.rushT > 0 || (V.streaks && V.streaks.vis)) { if (!V.streaks) { V.streaks = []; for (var si = 0; si < 14; si++) { var sk = new V.T.Sprite(new V.T.SpriteMaterial({ map: V.glowTex, color: '#ffffff', transparent: true, opacity: 0, depthWrite: false, fog: false })); sk.scale.set(4 + Math.random() * 3, 0.07, 1); sk.userData.o = Math.random(); sk.userData.y = -0.5 + Math.random() * 4.5; sk.userData.z = 1 + Math.random() * 6; V.S.scene.add(sk); V.streaks.push(sk); } }
       V.rushT = Math.max(0, (V.rushT || 0) - dt); var ro = Math.min(1, V.rushT * 2); V.streaks.vis = ro > 0;
       V.streaks.forEach(function (sk) { var ph = (sk.userData.o + t * 1.6) % 1; sk.position.set((V.cx || 0) + 14 - ph * 30, sk.userData.y, sk.userData.z); sk.material.opacity = ro * 0.75 * Math.sin(ph * Math.PI); }); }
+    if (V.falls) V.falls.forEach(function (tx) { tx.offset.y += dt * 0.9; });
     if (V.sails && V.spin > 0) { V.spin -= dt; V.sails.forEach(function (sl) { sl.rotation.z -= dt * 2.6 * Math.min(1, V.spin); }); }
     if (V.drift) V.drift.forEach(function (q, i) { q.position.x += dt * (0.3 + (i % 7) * 0.06); if (q.position.x > V.cx + 150) q.position.x -= 260; });
     if (V.fin) finTick(dt);
@@ -396,7 +400,7 @@
     if (!V) return; var S = V.S, now = performance.now(), wide = w / h >= 1.2, y = h * (wide ? 0.62 : Math.min(0.645, freeBand(S.canvas).mid + 0.06));
     var iw = w * (wide ? 0.17 : 0.3), L = w * (wide ? 0.27 : 0.24), zero = V.flatA === 0, gw = zero ? w * 0.012 : w * (wide ? 0.27 : 0.46), R = L + gw;
     var fgL = V.flatGap; if (fgL && !fgL.ok && fgL.a > 0 && fgL.v > fgL.a) { var cpL = Math.max(fgL.a + 3, 2 * fgL.a + 2), nL = Math.min(fgL.v, cpL) + (fgL.v > cpL ? 2.4 : 0), mxL = wide ? w * 0.72 : w - 12, kL = Math.min(1, (mxL - L) / (nL * gw / fgL.a * 0.98)); gw *= kL; iw *= kL; R = L + gw; }   /* round 7: the whole extra piece of a long miss stays in view (left of the pad, inside a phone) */
-    if (!V.flatImgs) { V.flatImgs = {}; [['sky', 'game-sky-day-2.webp'], ['boy', 'game-boy-flat.webp'], ['guide', 'game-guide-flat.webp'], ['pine', 'game-pine-2-flat.webp'], ['lamp', 'game-lantern-2-flat.webp'], ['peak', 'game-peak-2-flat.webp'], ['rock', 'game-rock-2-flat.webp'], ['v0', 'game-villager-1-flat.webp'], ['v1', 'game-villager-2-flat.webp'], ['v2', 'game-villager-3-flat.webp'], ['v3', 'game-villager-4-flat.webp'], ['goal', 'game-island-2-flat.webp'], ['gate', 'game-gate-2-flat.webp']].forEach(function (q) { img('/pics/' + q[1]).then(function (im) { if (V && im) { V.flatImgs[q[0]] = im; if (V.S && V.S.flat) V.S.paint(); } }); }); }
+    if (!V.flatImgs) { V.flatImgs = {}; [['sky', 'game-sky-day-2.webp'], ['boy', 'game-boy-flat-2.webp'], ['guide', 'game-guide-flat-2.webp'], ['pine', 'game-pine-2-flat.webp'], ['lamp', 'game-lantern-2-flat.webp'], ['peak', 'game-peak-2-flat.webp'], ['rock', 'game-rock-2-flat.webp'], ['v0', 'game-villager-1-flat.webp'], ['v1', 'game-villager-2-flat.webp'], ['v2', 'game-villager-3-flat.webp'], ['v3', 'game-villager-4-flat.webp'], ['goal', 'game-island-2-flat.webp'], ['gate', 'game-gate-2-flat.webp']].forEach(function (q) { img('/pics/' + q[1]).then(function (im) { if (V && im) { V.flatImgs[q[0]] = im; if (V.S && V.S.flat) V.S.paint(); } }); }); }
     var I = V.flatImgs, pat = function (id) { return x.createPattern(S.tex(id), 'repeat'); }, fg = V.flatGap, t = fg ? (now - fg.t0) / 1000 : 0, land = V.reduce ? 0 : 0.27;
     var big = fg && fg.ok && fg.big, sc0 = fg && fg.ok && !big ? (V.reduce ? (t > 0.9 ? 1 : 0) : ease((t - 0.6) / 0.5)) : 0, off = sc0 * (gw + iw);   /* after a right answer the chain scrolls left */
     if (I.sky) { var sk = Math.max(w / I.sky.width, h / I.sky.height); x.drawImage(I.sky, (w - I.sky.width * sk) / 2, (h - I.sky.height * sk) / 2, I.sky.width * sk, I.sky.height * sk); } else { var sg = x.createLinearGradient(0, 0, 0, h); sg.addColorStop(0, '#7cc4f2'); sg.addColorStop(1, '#e4f3fb'); x.fillStyle = sg; x.fillRect(0, 0, w, h); }
@@ -448,7 +452,7 @@
     /* the cast: Reb Ezra a step behind; after a right answer the boy runs across */
     function cut(im, cx, hh) { if (!im) return; var ww = hh * im.width / im.height; x.fillStyle = 'rgba(20,30,20,.25)'; x.beginPath(); x.ellipse(cx, y, ww * 0.45, hh * 0.05, 0, 0, 6.3); x.fill(); x.drawImage(im, cx - ww / 2, y - hh - h * 0.006, ww, hh); }
     var run = fg && fg.ok ? ease((t - 0.45) / 0.5) : 0, bx = L - ch * 0.45 + run * (big ? gw + ch * 1.2 : gw + iw) - off;
-    cut(I.guide, Math.max(L - iw + ch * 0.4, bx - ch * 0.95), ch * 1.05); cut(I.boy, bx, ch);
+    cut(I.guide, Math.max(L - iw + ch * 0.4, bx - ch * 0.95), ch * 1.2); cut(I.boy, bx, ch);
     /* the finale: the lanterns on the market island light one by one, and a rainbow stands over the gap he crossed */
     if (V.flatFin) { var ft = (now - V.flatFin) / 1000, cx = L + gw / 2;
       for (var q2 = 0; q2 < 4; q2++) { var lx = R + iw * (0.2 + q2 * 0.2), on2 = ft - 0.25 - q2 * 0.18; if (on2 > 0) { var ly = y - h * 0.06, lg = x.createRadialGradient(lx, ly, 0, lx, ly, h * 0.045); lg.addColorStop(0, 'rgba(255,240,200,' + Math.min(0.85, on2 * 4).toFixed(2) + ')'); lg.addColorStop(1, 'rgba(255,190,90,0)'); x.fillStyle = lg; x.beginPath(); x.arc(lx, ly, h * 0.045, 0, 6.3); x.fill(); } } }
