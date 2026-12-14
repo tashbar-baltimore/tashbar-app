@@ -152,6 +152,16 @@
     for (i = 2; i >= 0; i--) { if (A[i] < B[i]) { for (j = i - 1; j >= 0 && A[j] === 0; j--) ; if (j < 0) break; A[j]--; for (var k = j + 1; k < i; k++) A[k] = 9; A[i] += 10; out.push(nm[i] + ': not enough, break' + (i - j > 1 ? ' across the 0' : '')); }
       if (A[i] || B[i] || i === 2) out.push(nm[i] + ': ' + A[i] + ' − ' + B[i] + ' = ' + (A[i] - B[i])); }
     return out.join('. ') + '. <b>' + (a - b) + '</b>.'; };
+  /* a clock face (the math model for time, like the number line): hour hand moves with the minutes; ring = minute labels by 5s */
+  PV.clock = function (h, m, opt) { opt = opt || {}; var c = 110, out = '<svg viewBox="0 0 220 220" class="clock" role="img" aria-label="a clock"><circle cx="110" cy="110" r="104" fill="#fffdf5" stroke="#3a2400" stroke-width="6"/>', i, a;
+    for (i = 0; i < 60; i++) { a = i * Math.PI / 30; var r1 = i % 5 ? 94 : 88; out += '<line x1="' + (c + r1 * Math.sin(a)) + '" y1="' + (c - r1 * Math.cos(a)) + '" x2="' + (c + 99 * Math.sin(a)) + '" y2="' + (c - 99 * Math.cos(a)) + '" stroke="#3a2400" stroke-width="' + (i % 5 ? 1.5 : 3.5) + '"/>'; }
+    for (i = 1; i <= 12; i++) { a = i * Math.PI / 6; out += '<text x="' + (c + 72 * Math.sin(a)) + '" y="' + (c - 72 * Math.cos(a) + 8) + '" font-size="22" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text>';
+      if (opt.ring) out += '<text x="' + (c + 118 * Math.sin(a)) + '" y="' + (c - 118 * Math.cos(a) + 5) + '" font-size="13" font-weight="800" text-anchor="middle" fill="#2c6aad">' + (i === 12 ? '00' : ('0' + i * 5).slice(-2)) + '</text>'; }
+    var ha = ((h % 12) + m / 60) * Math.PI / 6, ma = m * Math.PI / 30;
+    out += '<line x1="110" y1="110" x2="' + (c + 50 * Math.sin(ha)) + '" y2="' + (c - 50 * Math.cos(ha)) + '" stroke="#d9822b" stroke-width="9" stroke-linecap="round"/>';
+    out += '<line x1="110" y1="110" x2="' + (c + 84 * Math.sin(ma)) + '" y2="' + (c - 84 * Math.cos(ma)) + '" stroke="#2c6aad" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="110" r="7" fill="#3a2400"/></svg>';
+    return opt.ring ? '<div class="clockwrap ring">' + out + '</div>' : '<div class="clockwrap">' + out + '</div>'; };
+  PV.tstr = function (h, m) { return h + ':' + ('0' + m).slice(-2); };
   PV.ask = function (sc, it, mode, done, extra) {
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
     var head = (extra && extra.head) || '';
@@ -183,13 +193,37 @@
       PV.show(sc, head + STAGE.say(it.say) + '<div class="bank">' + ['q', 'd', 'n', 'p'].map(function (c) { return PV.coin(c, 'data-coin="' + c + '"'); }).join('') + '</div>' +
         '<div class="tray" id="tr"></div><div class="runline" id="rl"></div><div style="text-align:right"><button class="trade" id="mkc" style="font-size:22px;padding:12px 26px">Check</button></div>');
       var drawT = function () { $('#tr').innerHTML = tray.length ? tray.map(function (c, i) { return PV.coin(c, 'data-tc="' + i + '"'); }).join('') : '<em>Tap coins to put them here.</em>';
-        $('#rl').innerHTML = quiet || it.noTotal ? '' : 'In the tray: <b>' + PV.csum(tray) + '¢</b>';
+        $('#rl').innerHTML = quiet || it.noTotal ? '' : it.from != null ? it.from + '¢ + ' + PV.csum(tray) + '¢ change = <b>' + (it.from + PV.csum(tray)) + '¢</b>' + (it.from + PV.csum(tray) === 100 ? ' = $1 ✔' : '') : 'In the tray: <b>' + PV.csum(tray) + '¢</b>';
         $$('[data-tc]').forEach(function (b) { b.onclick = function () { tray = tray.filter(function (x, j) { return j !== +b.dataset.tc; }); drawT(); }; }); };
       $$('[data-coin]').forEach(function (b) { b.onclick = function () { if (tray.length >= 12) return; tray.push(b.dataset.coin); STAGE.tone([[700, .04, .06, 'triangle']]); drawT(); }; });
       $('#mkc').onclick = function () { var t = PV.csum(tray), ok = t === it.n && (!it.fewest || tray.length === PV.fewest(it.n).length);
         if (!ok && t === it.n && it.fewest && !quiet) { PV.info('Right amount! Can you use fewer coins?'); return; }
         finish(ok, tray.join(''), $('#mkc'), it.why || ('You made ' + t + '¢. We need ' + it.n + '¢.')); };
       drawT(); return;
+    }
+    if (it.kind === 'tread') {   /* read the clock: tap the hour, then the minutes */
+      var hh = null, mm = null;
+      PV.show(sc, head + STAGE.say(it.say || 'What time is it?') + '<div class="ask2"><div>' + PV.clock(it.h, it.m, { ring: it.ring && !quiet }) + '</div><div>' +
+        '<div class="tdig" id="td">__:__</div><p class="tlab">Hour</p><div class="tkeys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (v) { return '<button class="key" data-th="' + v + '">' + v + '</button>'; }).join('') + '</div>' +
+        '<p class="tlab">Minutes</p><div class="tkeys">' + [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(function (v) { return '<button class="key" data-tm="' + v + '">' + ('0' + v).slice(-2) + '</button>'; }).join('') + '</div>' +
+        '<div style="text-align:right;margin-top:8px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
+      var drawD = function () { $('#td').innerHTML = (hh == null ? '__' : hh) + ':' + (mm == null ? '__' : ('0' + mm).slice(-2)); };
+      $$('[data-th]').forEach(function (b) { b.onclick = function () { hh = +b.dataset.th; $$('[data-th]').forEach(function (x) { x.classList.toggle('on', x === b); }); drawD(); }; });
+      $$('[data-tm]').forEach(function (b) { b.onclick = function () { mm = +b.dataset.tm; $$('[data-tm]').forEach(function (x) { x.classList.toggle('on', x === b); }); drawD(); }; });
+      $('#tck').onclick = function () { if (hh == null || mm == null) { PV.info('Tap an hour and the minutes.'); return; } finish(hh === it.h && mm === it.m, PV.tstr(hh, mm), $('#tck'), it.why); };
+      return;
+    }
+    if (it.kind === 'tset') {   /* set the clock: move the hands to a time */
+      var ch = it.sh || 12, cm = it.sm || 0;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div id="ck"></div><div>' +
+        '<div class="tset"><b>Minute hand</b><button class="trade" data-mv="-5">− 5 min</button><button class="trade" data-mv="5">+ 5 min</button></div>' +
+        '<div class="tset"><b>Hour hand</b><button class="trade" data-hv="-1">− 1 hour</button><button class="trade" data-hv="1">+ 1 hour</button></div>' +
+        '<div style="text-align:right;margin-top:12px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
+      var drawC = function () { $('#ck').innerHTML = PV.clock(ch, cm, { ring: !quiet && !it.noRing }); };
+      $$('[data-mv]').forEach(function (b) { b.onclick = function () { cm += +b.dataset.mv; if (cm >= 60) { cm -= 60; ch = ch % 12 + 1; } if (cm < 0) { cm += 60; ch = ch === 1 ? 12 : ch - 1; } STAGE.tone([[600, .03, .05, 'sine']]); drawC(); }; });
+      $$('[data-hv]').forEach(function (b) { b.onclick = function () { ch = ((ch - 1 + +b.dataset.hv + 12) % 12) + 1; STAGE.tone([[450, .04, .06, 'sine']]); drawC(); }; });
+      $('#tck').onclick = function () { finish(ch === it.h && cm === it.m, PV.tstr(ch, cm), $('#tck'), it.why || ('The clock shows ' + PV.tstr(ch, cm) + '. We need ' + PV.tstr(it.h, it.m) + '.')); };
+      drawC(); return;
     }
     if (it.kind === 'three') {   /* add three numbers: tap the two that make a ten first, then the total */
       var pk = [];
@@ -321,7 +355,8 @@
     var li = 0, k = 0, fresh = 0, total = levels.reduce(function (s, l) { return s + l.n; }, 0), count = 0;
     var one = function () {
       if (li >= levels.length) { done(); return; }
-      var L = levels[li], it = L.gen(k);
+      var L = levels[li], it = L.gen(k), tries = 0;
+      while (tries++ < 8 && JSON.stringify(it) === JSON.stringify(window.__ai)) it = L.gen(k);   /* never the same item twice in a row */
       var head = '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">' + L.name + '<span class="lvl">' + (count + 1) + ' of ' + total + '</span></p>';
       PV.ask(sc, it, 'learn', function (ok) {
         if (!ok) PV.log.practiceMiss++;

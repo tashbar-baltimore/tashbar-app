@@ -120,3 +120,10 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .c-p{width:64px;height:64px;background:radial-gradient(circle at 35% 30%,#f2b27a,#b8642c);color:#fff}
 .runline{text-align:center;font-size:28px;font-weight:800;color:#2c6aad;min-height:36px}
 @media (max-width:600px){.c-q{width:70px;height:70px}.c-n{width:60px;height:60px}.c-d{width:50px;height:50px}.c-p{width:54px;height:54px}}
+
+.clockwrap{display:flex;justify-content:center}.clockwrap .clock{width:260px;height:260px}.clockwrap.ring .clock{overflow:visible;padding:18px}
+.tdig{font:800 52px system-ui;text-align:center;color:#3a2400;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.tlab{margin:6px 0 2px;font-weight:800;color:#6b4e1f;font-size:18px}.tkeys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tkeys .key{font-size:22px;padding:8px 0}.tkeys .key.on{background:#2c6aad;color:#fff}
+.tset{display:flex;gap:10px;align-items:center;margin:10px 0;flex-wrap:wrap}.tset b{min-width:130px;font-size:20px}.tset .trade{font-size:22px;padding:12px 18px}
+@media (max-width:600px){.clockwrap .clock{width:210px;height:210px}.tdig{font-size:40px}.tkeys .key{font-size:18px}}
+.tkeys .key{font:inherit;font-weight:800;border:0;border-radius:12px;background:#fff;box-shadow:0 3px 0 #d9c49c;cursor:pointer;color:#3a2400;font-size:22px;padding:8px 0}.tkeys .key.on{background:#2c6aad;color:#fff;box-shadow:0 3px 0 #1d4a7a}@media (max-width:600px){.tkeys .key{font-size:18px}}
