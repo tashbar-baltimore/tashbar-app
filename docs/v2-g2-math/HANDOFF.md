@@ -73,4 +73,5 @@ Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Cl
 
 ## 2026-12-14 (later): Unit 5 L1 built
 - frac1 (fair shares: halves, thirds, fourths). New kinds `shade`, `equal`; big moment cuts 3 tables, then shades one share. Test passes at 1366 and 390 (with misses); screens looked at.
-- Next (exact): Unit 5 L2 shapes by sides and corners (geo1), then Unit 6 data (picture and bar graphs), then a fresh review of Unit 5.
+- geo1 (shapes by sides and corners) built: new kinds `trace` (tap sides or corners), `shapes` (tap the shape), `dots` (make a shape on a dot grid; three dots in a line are caught). Passes at both sizes; screens looked at.
+- Next (exact): fresh review of Unit 5 (frac1, geo1), then Unit 6 data (picture and bar graphs).

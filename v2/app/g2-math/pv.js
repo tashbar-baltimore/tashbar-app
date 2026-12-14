@@ -171,6 +171,27 @@
       : '<text x="' + x(i) + '" y="128" font-size="26" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text>';
     return out + '</svg>'; };
   /* a shape cut into parts (the math model for fractions): 'rect' strips or 'circle' slices; unequal cuts for "is it fair?" items */
+
+  /* shapes: corner points in a 100x100 box; several looks for each count so he counts, not guesses by looks */
+  PV.SHP = {
+    tri: [[50, 8], [94, 90], [6, 90]], tri2: [[10, 20], [92, 60], [20, 92]], tri3: [[8, 88], [92, 88], [80, 14]],
+    sq: [[12, 12], [88, 12], [88, 88], [12, 88]], rect: [[4, 28], [96, 28], [96, 74], [4, 74]], trap: [[30, 18], [70, 18], [96, 84], [4, 84]], kite: [[50, 6], [86, 40], [50, 96], [14, 40]],
+    pent: [[50, 6], [94, 38], [78, 92], [22, 92], [6, 38]], pent2: [[10, 10], [90, 10], [90, 60], [50, 92], [10, 60]],
+    hex: [[28, 8], [72, 8], [96, 50], [72, 92], [28, 92], [4, 50]], hex2: [[10, 10], [60, 10], [60, 45], [92, 45], [92, 90], [10, 90]]
+  };
+  PV.SN = { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon' };
+  PV.poly = function (pts, o) { o = o || {}; var m = o.marked || [], n = pts.length, h = '<svg class="poly" viewBox="-8 -8 116 116">';
+    h += '<polygon points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="' + (o.fill || '#fde7b0') + '" stroke="#3a2510" stroke-width="3" stroke-linejoin="round"/>';
+    if (o.tap === 'side') pts.forEach(function (p, i) { var q = pts[(i + 1) % n], on = m.indexOf(i) >= 0, mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      h += '<g data-tp="' + i + '" style="cursor:pointer"><line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="' + (on ? '#e0452b' : 'transparent') + '" stroke-width="' + (on ? 7 : 16) + '" stroke-linecap="round"/>' + PV.hit(p, q) +
+        (on ? '<circle cx="' + mx + '" cy="' + my + '" r="8" fill="#e0452b"/><text x="' + mx + '" y="' + (my + 4) + '" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">' + (m.indexOf(i) + 1) + '</text>' : '') + '</g>'; });
+    if (o.tap === 'corner') pts.forEach(function (p, i) { var on = m.indexOf(i) >= 0;
+      h += '<g data-tp="' + i + '" style="cursor:pointer"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="11" fill="' + (on ? '#2c6aad' : 'rgba(44,106,173,.12)') + '" stroke="#2c6aad" stroke-width="2"/>' +
+        (on ? '<text x="' + p[0] + '" y="' + (p[1] + 4) + '" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">' + (m.indexOf(i) + 1) + '</text>' : '') + '</g>'; });
+    return h + '</svg>'; };
+  PV.hit = function (p, q) { var dx = q[0] - p[0], dy = q[1] - p[1], L = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / L * 9, ny = dx / L * 9;
+    return '<polygon points="' + [[p[0] + nx, p[1] + ny], [q[0] + nx, q[1] + ny], [q[0] - nx, q[1] - ny], [p[0] - nx, p[1] - ny]].map(function (v) { return v.join(','); }).join(' ') + '" fill="rgba(0,0,0,0)"/>'; };
+  PV.line3 = function (a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) === 0; };
   PV.part = function (shape, n, o) { o = o || {}; var sh = o.shaded || [], fill = function (i) { return sh.indexOf(i) >= 0 ? (o.color || '#e0a030') : '#fffdf5'; }, att = function (i) { return o.tap ? ' data-pt="' + i + '" style="cursor:pointer"' : ''; },
       w = o.unequal ? (n === 2 ? [.68, .32] : n === 3 ? [.5, .3, .2] : [.4, .3, .18, .12]) : null, out, i, a0 = 0;
     if (shape === 'rect') { out = '<svg viewBox="0 0 320 200" class="part" role="img" aria-label="a tray cut into ' + n + ' parts">'; var x = 10;
@@ -259,6 +280,33 @@
       $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
       $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), it.why || ('This ribbon is ' + L + ' inches. We need ' + it.n + '.')); };
       drawR(); return;
+    }
+    if (it.kind === 'shapes') {   /* tap the shape that fits */
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partrow">' + it.opts.map(function (o, i) { return '<button class="card" data-sh="' + i + '">' + PV.poly(PV.SHP[o], { fill: '#fffdf5' }) + '</button>'; }).join('') + '</div>');
+      $$('[data-sh]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.sh, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
+      return;
+    }
+    if (it.kind === 'trace') {   /* tap every side (or corner) to count it; Check */
+      var tm = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="tb"></div><p class="tcount" id="tc">0</p><div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">Done counting</button></div>');
+      var drawT = function () { $('#tb').innerHTML = PV.poly(it.pts, { tap: it.what, marked: tm }); $('#tc').textContent = tm.length + ' ' + it.what + (tm.length === 1 ? '' : 's');
+        $$('[data-tp]').forEach(function (g) { g.onclick = function () { var i = +g.dataset.tp; if (tm.indexOf(i) >= 0) tm = tm.filter(function (x) { return x !== i; }); else tm.push(i); STAGE.tone([[520 + tm.length * 60, .04, .06, 'sine']]); drawT(); }; }); };
+      $('#trk').onclick = function () { finish(tm.length === it.pts.length, tm.length, $('#trk'), it.why); };
+      drawT(); return;
+    }
+    if (it.kind === 'dots') {   /* tap dots to make the corners of a shape; Check */
+      var dp = [], W = 6, H = 4;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="db"></div><p class="tcount" id="dc">0 corners</p><div class="hopbtns"><button class="trade" id="dtu">Undo</button> <button class="trade" id="dtk">Check</button></div>');
+      var drawD = function () { var h = '<svg class="dotgrid" viewBox="-10 -10 ' + (W * 40 + 0) + ' ' + (H * 40 + 0) + '">';
+        if (dp.length > 1) h += '<polygon points="' + dp.map(function (p) { return (p[0] * 40) + ',' + (p[1] * 40); }).join(' ') + '" fill="rgba(224,160,48,.35)" stroke="#3a2510" stroke-width="3" stroke-linejoin="round"/>';
+        for (var r = 0; r < H; r++) for (var c = 0; c < W; c++) { var k = -1; dp.forEach(function (p, j) { if (p[0] === c && p[1] === r) k = j; });
+          h += '<g data-dt="' + c + ',' + r + '" style="cursor:pointer"><circle cx="' + c * 40 + '" cy="' + r * 40 + '" r="16" fill="transparent"/><circle cx="' + c * 40 + '" cy="' + r * 40 + '" r="' + (k >= 0 ? 9 : 5) + '" fill="' + (k >= 0 ? '#e0452b' : '#6b5a48') + '"/></g>'; }
+        $('#db').innerHTML = h + '</svg>'; $('#dc').textContent = dp.length + (dp.length === 1 ? ' corner' : ' corners');
+        $$('[data-dt]').forEach(function (g) { g.onclick = function () { var p = g.dataset.dt.split(',').map(Number); if (dp.some(function (q) { return q[0] === p[0] && q[1] === p[1]; })) return; dp.push(p); STAGE.tone([[560, .04, .06, 'sine']]); drawD(); }; }); };
+      $('#dtu').onclick = function () { dp.pop(); drawD(); };
+      $('#dtk').onclick = function () { var bad = false; dp.forEach(function (p, i) { if (PV.line3(dp[(i + dp.length - 1) % dp.length], p, dp[(i + 1) % dp.length])) bad = true; });
+        var ok = dp.length === it.n && !bad; finish(ok, dp.length, $('#dtk'), bad && dp.length >= 3 ? 'Three dots in a line make one side. Try again.' : it.why); };
+      drawD(); return;
     }
     if (it.kind === 'shade') {   /* tap parts to shade them; Check */
       var on = [];

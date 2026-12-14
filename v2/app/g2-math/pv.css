@@ -134,3 +134,5 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .partrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.partrow .card{padding:10px}.partrow .part{width:170px;height:auto}
 .partshow{display:flex;justify-content:center}.partshow .part{width:220px;height:auto}
 @media (max-width:600px){.partrow .part{width:100px}}
+
+.poly{width:260px;max-width:70vw;height:auto}.partrow .poly,.card .poly{width:130px}.tcount{text-align:center;font-size:26px;font-weight:800;color:#e0452b;margin:4px 0}.dotgrid{width:440px;max-width:86vw;height:auto;touch-action:manipulation}
