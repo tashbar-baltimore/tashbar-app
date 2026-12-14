@@ -29,6 +29,7 @@ const TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', glb: 'm
       if (/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u)) return r.continue();
       return r.abort(); });
     await pg.goto('http://app.test/'); await pg.waitForFunction(() => window.TLT && window.TLGAME && window.TLStage, null, { timeout: 240000 }); await pg.waitForTimeout(3000);
+    if (how === 'normal') await pg.evaluate(() => { window.TLSKY_keep3d = true; });   /* software 3D in the test browser is slow; the normal run stands for a Chromebook with a graphics chip */
     if (how === 'slow') { const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 }); }
     await pg.evaluate(V0 => { const orig = window.google.script.run;
       const chain = (okf, nof) => new Proxy({}, { get(_, k) { if (k === 'withSuccessHandler') return f => chain(f, nof); if (k === 'withFailureHandler') return f => chain(okf, f); if (k === 'withUserObject') return () => chain(okf, nof);
@@ -49,7 +50,7 @@ const TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', glb: 'm
       await pg.click('#tlg [data-tlg="old"][data-lv="' + lv + '"]'); await ready(); await pg.waitForTimeout(1600);
       await shot(lv + '-1question');
       if (lv === LVS[0] && how === 'normal') { await shot(lv + '-1grey', {}); }
-      let a = await answerOf(); await type(a); await pg.waitForTimeout(330); await shot(lv + '-2land'); await pg.waitForTimeout(500); await shot(lv + '-2settle');
+      let a = await answerOf(); await type(a); await pg.waitForTimeout(120); await shot(lv + '-2land'); await pg.waitForTimeout(250); await shot(lv + '-2settle');
       await ready(); await pg.waitForTimeout(500); await shot(lv + '-3next');
       a = await answerOf(); await type(Math.max(0, Number(a) - 3)); await pg.waitForTimeout(800); await shot(lv + '-4short');
       await ready(); await pg.waitForTimeout(400); a = await answerOf(); await type(Number(a) + 4); await pg.waitForTimeout(800); await shot(lv + '-5long');
@@ -60,7 +61,7 @@ const TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', glb: 'm
     /* the Great Gap: right answers to the end of the round, a picture at the finale */
     await pg.click('#tlg [data-tlg="old"][data-lv="' + LVS[0] + '"]'); await ready();
     for (let i = 0; i < 60; i++) { const sc = await pg.evaluate(() => { const S = TLGAME.state(); return S ? S.screen + ':' + ((S.round && S.round.stones) || 0) : ''; }); if (!/^play/.test(sc)) break;
-      if (sc === 'play:19') { await ready().catch(() => {}); const a = await answerOf(); await type(a); await pg.waitForTimeout(700); await shot('6finale'); break; }
+      if (sc === 'play:19') { await ready().catch(() => {}); const a = await answerOf(); await type(a); await pg.waitForTimeout(1900); await shot('6finale'); break; }
       await ready().catch(() => {}); await type(await answerOf()); await pg.waitForTimeout(60); }
     await pg.waitForTimeout(2600); await shot('7end');
     if (WAYS.indexOf('monkey') >= 0 && vp.n === 'cb' && how === 'normal') { await open(); await pg.click('#tlg [data-tlg="old"][data-lv="' + LVS[0] + '"]'); const t0 = Date.now();
