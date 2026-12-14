@@ -1,0 +1,179 @@
+/* v2/app/g2-math/pv.js: the place-value tools every Grade 2 place-value lesson shares (work mat, place chart, keypad, number words,
+   the "why" for a miss) and the lesson runner (screens, practice ladder, check with a second set). Lessons: pv1.js, ... */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var PV = window.PV = {};
+  PV.$ = $; PV.$$ = $$;
+  PV.rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+  PV.pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  PV.hto = function (n) { return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; };
+  var ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  var TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  PV.words = function (n) {
+    var h = Math.floor(n / 100), r = n % 100, w = [];
+    if (h) w.push(ONES[h] + ' hundred');
+    if (r) w.push(r < 20 ? ONES[r] : TENS[Math.floor(r / 10)] + (r % 10 ? '-' + ONES[r % 10] : ''));
+    return w.join(' ') || 'zero';
+  };
+  PV.NAME = [['box', 'boxes'], ['tray', 'trays'], ['one', 'ones']];
+  PV.PLACE = ['hundreds', 'tens', 'ones'];
+  PV.nm = function (i, k) { return k + ' ' + PV.NAME[i][k === 1 ? 0 : 1]; };
+
+  /* pictures of pieces (clean interface, not illustration) */
+  PV.pieces = function (h, t, o, u) {
+    var g = function (cls, n, extra) { var s = ''; for (var i = 0; i < n; i++) s += '<i class="' + cls + '"></i>'; return n ? '<div class="grp ' + (extra || '') + '">' + s + '</div>' : ''; };
+    return '<div class="pcs" style="--u:' + (u || 9) + 'px">' + g('pc-h', h) + g('pc-t', t) + g('pc-o', o, 'o') + '</div>';
+  };
+
+  /* THE WORK MAT: tap a bin to put a piece on the mat, tap a piece to take it back. o: {bins:[1,1,1], counts:bool, trade:bool, hint:[h,t,o]|null, start:[h,t,o], check:'Check'} */
+  PV.mat = function (host, o, onCheck) {
+    var v = (o.start || [0, 0, 0]).slice(), bins = o.bins || [1, 1, 1], LIM = 19;
+    var draw = function () {
+      var col = function (i) {
+        var cls = ['pc-h', 'pc-t', 'pc-o'][i], s = '';
+        for (var k = 0; k < v[i]; k++) s += '<button data-rm="' + i + '" aria-label="take back one ' + PV.NAME[i][0] + '"><i class="' + cls + '"></i></button>';
+        var hint = o.hint && v[i] !== o.hint[i];
+        return '<div class="col' + (hint ? ' hint' : '') + '"><h3>' + PV.PLACE[i] + '</h3><div class="grp">' + s + '</div><div class="cnt">' + (o.counts ? v[i] : '') + '</div></div>';
+      };
+      var bin = function (i, lab, pic) { return bins[i] ? '<button class="bin" data-add="' + i + '"' + (v[i] >= LIM ? ' disabled' : '') + '>' + pic + '<span><b>' + lab + '</b><small>' + PV.NAME[i][0] + '</small></span></button>' : ''; };
+      host.innerHTML = '<div class="mat"><div class="bins">' + bin(0, '100', '<i class="pc-h"></i>') + bin(1, '10', '<i class="pc-t"></i>') + bin(2, '1', '<i class="pc-o" style="--u:9px"></i>') + '</div>' +
+        '<div class="cols">' + col(0) + col(1) + col(2) + '</div></div>' +
+        '<div class="mat-act"><span>' + (o.trade && v[2] >= 10 ? '<button class="trade" data-tr="2">Trade 10 ones for a tray</button> ' : '') + (o.trade && v[1] >= 10 ? '<button class="trade" data-tr="1">Trade 10 trays for a box</button>' : '') + '</span>' +
+        '<button class="st-go" id="matck">' + (o.check || 'Check') + '</button></div>';
+      $$('[data-add]', host).forEach(function (b) { b.onclick = function () { v[+b.dataset.add]++; STAGE.tone([[520 + 120 * b.dataset.add, .06, .08, 'sine']]); draw(); }; });
+      $$('[data-rm]', host).forEach(function (b) { b.onclick = function () { v[+b.dataset.rm]--; draw(); }; });
+      $$('[data-tr]', host).forEach(function (b) { b.onclick = function () { var i = +b.dataset.tr; v[i] -= 10; v[i - 1]++; STAGE.tone([[700, .08], [940, .12]]); draw(); }; });
+      $('#matck', host).onclick = function (e) { onCheck(v.slice(), e.currentTarget); };
+    };
+    draw(); return { get: function () { return v.slice(); }, set: function (n) { v = n.slice(); draw(); } };
+  };
+
+  /* THE PLACE CHART + KEYPAD: digits fill from the left; tap a place to fix it. */
+  PV.chart = function (host, places, onCheck, o) {
+    o = o || {}; var names = places === 2 ? ['tens', 'ones'] : PV.PLACE, d = [], cur = 0;
+    for (var i = 0; i < places; i++) d.push('');
+    var draw = function () {
+      host.innerHTML = '<div class="chartwrap"><div class="chart">' + names.map(function (n, i) { return '<div class="pl' + (i === cur ? ' cur' : '') + (o.lit === i ? ' lit' : '') + '" data-pl="' + i + '"><small>' + n + '</small><b>' + d[i] + '</b></div>'; }).join('') + '</div>' +
+        '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
+      $$('[data-pl]', host).forEach(function (p) { p.onclick = function () { cur = +p.dataset.pl; d[cur] = ''; draw(); }; });
+      $$('[data-k]', host).forEach(function (b) { b.onclick = function () {
+        var k = b.dataset.k;
+        if (k === 'del') { if (cur > 0 && d[cur] === '') cur--; d[cur] = ''; draw(); return; }
+        if (k === 'ck') { if (d.some(function (x) { return x === ''; })) { b.classList.remove('st-shake'); void b.offsetWidth; b.classList.add('st-shake'); PV.info('Fill every place. An empty place gets 0.'); return; } onCheck(+d.join(''), d.slice(), b); return; }
+        if (cur >= places) return; d[cur] = k; cur = Math.min(cur + 1, places); draw();
+      }; });
+    };
+    draw();
+    return { mark: function (i) { var p = $$('.pl', host)[i]; if (p) p.classList.add('bad'); } };
+  };
+
+  /* the "why" for a miss: name the place that slipped, in one short line */
+  PV.whyNum = function (n, got) {
+    if (n === got) return '';
+    var a = PV.hto(n), b = PV.hto(got);
+    if (got < 100 && n >= 100 && a[1] === 0 && Math.floor(got / 10) === a[0] && got % 10 === a[2]) return 'No tens? Write <b>0</b> in the tens place. It is ' + n + ', not ' + got + '.';
+    for (var i = 0; i < 3; i++) if (a[i] !== b[i]) return 'Look at the ' + PV.PLACE[i] + '. There ' + (a[i] === 1 ? 'is <b>1</b>' : 'are <b>' + a[i] + '</b>') + '. The number is <b>' + n + '</b>.';
+    return 'The number is <b>' + n + '</b>.';
+  };
+  PV.whyMat = function (n, v) {
+    var a = PV.hto(n); for (var i = 0; i < 3; i++) if (v[i] !== a[i]) return 'You have ' + PV.nm(i, v[i]) + '. ' + n + ' needs <b>' + PV.nm(i, a[i]) + '</b>.';
+    return '';
+  };
+
+  /* feedback line */
+  PV.fb = function (cls, html, speak) { var f = $('#fb'); if (!f) return; f.className = 'st-fb ' + cls; f.innerHTML = html; if (speak !== false) STAGE.speak(html); };
+  PV.info = function (html) { PV.fb('info', html); };
+
+  /* THE RUNNER: screens in order; a screen is {sec, label, run(next)} */
+  PV.run = function (L) {
+    var app = $('#app'), idx = 0, total = L.screens.length;
+    PV.log = { practiceMiss: 0, checkA: null, checkB: null, product: [] };
+    PV.show = function (sc, html) {
+      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + html + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
+      STAGE.wire(); window.scrollTo(0, 0);
+      var h = $('.st-cmd h1'); if (h) setTimeout(function () { STAGE.speak(h.innerHTML); }, 200);
+    };
+    PV.next = function (label, cb) { var n = $('#nav'); n.innerHTML = '<button class="st-go" id="next">' + (label || 'Next') + '</button>'; $('#next').onclick = cb || go; };
+    var go = PV.go = function () { idx++; if (idx < total) start(); };
+    var start = function () { var sc = L.screens[idx]; window.__pv = { idx: idx, id: sc.id }; sc.run(sc); };
+    STAGE.mount({ grower: L.grower, key: L.id });
+    start();
+  };
+
+  /* ONE ITEM, asked on screen. it: {kind, ...}; mode: 'learn' (feedback + pay), 'check' (quiet). done(right, it, answer) */
+  PV.ask = function (sc, it, mode, done, extra) {
+    var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
+    var head = (extra && extra.head) || '';
+    var finish = function (ok, ans, el, why) {
+      if (quiet) { done(ok, it, ans); return; }
+      if (ok) { STAGE.right(el); PV.fb('ok', PV.pick(['Right!', 'Yes!', 'You got it!', 'Exactly!']) + ' ' + (it.pay || '')); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
+      else { STAGE.wrong(el); PV.fb('no', why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
+    };
+    var body = '';
+    if (it.kind === 'build') {
+      PV.show(sc, head + STAGE.say(it.say || ('Build <em>' + it.n + '</em>.')) + '<div id="w"></div>');
+      PV.mat($('#w'), { counts: it.counts, hint: it.hint ? PV.hto(it.n) : null, bins: it.bins, trade: it.trade, start: it.start }, function (v, el) {
+        if (v[0] > 9 || v[1] > 9 || v[2] > 9) { PV.info('10 in one place? Trade them up.'); return; }
+        var val = v[0] * 100 + v[1] * 10 + v[2]; finish(val === it.n, val, el, PV.whyMat(it.n, v));
+      });
+      return;
+    }
+    if (it.kind === 'who' || it.kind === 'compare') {
+      var cards = it.kind === 'who' ? it.opts.map(function (o, i) { return '<button class="card" data-c="' + i + '">' + (o.pic ? '<img src="' + o.pic + '" alt="' + o.name + '">' : '') + '<small>' + o.name + ' says</small><b>' + o.say + '</b></button>'; })
+        : it.opts.map(function (n, i) { return '<button class="card" data-c="' + i + '"><b class="num">' + n + '</b></button>'; });
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="cards" style="margin-top:14px">' + cards.join('') + '</div>');
+      $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
+      return;
+    }
+    /* chart answers: read, words, order, trade, more10, count10 */
+    var places = it.places || 3, show = it.show || '';
+    if (it.kind === 'read') show = '<div class="picbox">' + PV.pieces(it.v[0], it.v[1], it.v[2], it.u || 9) + '</div>';
+    PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + show + '</div><div id="w"></div></div>');
+    var ch = PV.chart($('#w'), places, function (val, d, el) {
+      var ok = val === it.n; if (!ok && !quiet) { var a = String(it.n).padStart(places, '0'); d.forEach(function (x, i) { if (x !== a[i]) ch.mark(i); }); }
+      finish(ok, val, el, it.why || PV.whyNum(it.n, val));
+    });
+  };
+  PV.lock = function () { $$('#w button, .cards button, .chart .pl').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
+
+  /* PRACTICE LADDER: levels [{name, n, gen()}]; a miss explains, then a fresh item at the same level (at most 2 fresh items a slot) */
+  PV.ladder = function (sc, levels, done) {
+    var li = 0, k = 0, fresh = 0, total = levels.reduce(function (s, l) { return s + l.n; }, 0), count = 0;
+    var one = function () {
+      if (li >= levels.length) { done(); return; }
+      var L = levels[li], it = L.gen();
+      var head = '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">' + L.name + '<span class="lvl">' + (count + 1) + ' of ' + total + '</span></p>';
+      PV.ask(sc, it, 'learn', function (ok) {
+        if (!ok) PV.log.practiceMiss++;
+        if (ok || fresh >= 2) { fresh = 0; k++; count++; if (k >= L.n) { li++; k = 0; } }
+        else fresh++;
+        one();
+      }, { head: head });
+    };
+    one();
+  };
+
+  /* CHECK: 6 items, no hints, no live feedback; pass at 5 of 6; a fail shows what slipped and gives set B. */
+  PV.check = function (sc, makeSet, done) {
+    var run = function (set, which) {
+      var i = 0, res = [];
+      var one = function () {
+        if (i >= set.length) { STAGE.quiet(false); after(res, which); return; }
+        var head = '<p style="margin:0 0 4px;font-weight:800;color:#3550a0">On your own · ' + (i + 1) + ' of ' + set.length + '</p>';
+        PV.ask(sc, set[i], 'check', function (ok, it, ans) { res.push({ ok: ok, it: it, ans: ans }); i++; one(); }, { head: head });
+      };
+      one();
+    };
+    var after = function (res, which) {
+      var right = res.filter(function (r) { return r.ok; }).length, pass = right >= res.length - 1;
+      PV.log['check' + which] = right;
+      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.short || r.it.say).replace(/<[^>]+>/g, '') + ' → <b>' + r.it.n + '</b></li>'; }).join('');
+      PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
+        (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>'));
+      if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]); PV.next('Finish', function () { done(which === 'A' ? 3 : 2); }); }
+      else if (which === 'A') PV.next('Try a new set', function () { run(makeSet(), 'B'); });
+      else PV.next('Finish', function () { done(1); });
+    };
+    run(makeSet(), 'A');
+  };
+})();
