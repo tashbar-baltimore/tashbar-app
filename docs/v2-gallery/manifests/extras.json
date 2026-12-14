@@ -1,0 +1,806 @@
+[
+ {
+  "id": "wood-1",
+  "course": "wood",
+  "n": 1,
+  "title": "",
+  "shots": [
+   {
+    "i": 1,
+    "kick": "Woodshop Basics · Lesson 1",
+    "title": "Safety First",
+    "a": "wood-1/01a.jpg"
+   },
+   {
+    "i": 2,
+    "kick": "Warm-up",
+    "title": "You already know this",
+    "a": "wood-1/02a.jpg",
+    "ans": "Point down, at your side",
+    "b": "wood-1/02b.jpg"
+   },
+   {
+    "i": 3,
+    "kick": "Learn",
+    "title": "What makes Ari ready?",
+    "a": "wood-1/03a.jpg"
+   },
+   {
+    "i": 4,
+    "kick": "Watch me",
+    "title": "Before START: me, board, bench, floor, teacher",
+    "a": "wood-1/04a.jpg"
+   },
+   {
+    "i": 5,
+    "kick": "Who's right?",
+    "title": "Just one quick cut",
+    "a": "wood-1/05a.jpg",
+    "ans": "Baruch is right: learn the saw first.",
+    "b": "wood-1/05b.jpg"
+   },
+   {
+    "i": 6,
+    "kick": "We do it together",
+    "title": "The right gear for the job",
+    "a": "wood-1/06a.jpg"
+   },
+   {
+    "i": 7,
+    "kick": "Your turn",
+    "title": "Spot the unsafe bench",
+    "a": "wood-1/07a.jpg"
+   },
+   {
+    "i": 8,
+    "kick": "Your turn · the big one",
+    "title": "Press START",
+    "a": "wood-1/08a.jpg"
+   },
+   {
+    "i": 9,
+    "kick": "Your turn",
+    "title": "What went wrong?",
+    "a": "wood-1/09a.jpg",
+    "ans": "Stop, unplug it and tell the teacher.",
+    "b": "wood-1/09b.jpg"
+   },
+   {
+    "i": 10,
+    "kick": "Check",
+    "title": "Now on your own",
+    "a": "wood-1/10a.jpg"
+   },
+   {
+    "i": 11,
+    "kick": "Check · 1 of 4 · no hints",
+    "title": "The right gear",
+    "a": "wood-1/11a.jpg"
+   },
+   {
+    "i": 12,
+    "kick": "Check · 2 of 4 · no hints",
+    "title": "Carry the chisel",
+    "a": "wood-1/12a.jpg",
+    "ans": "Blade down, at your side.",
+    "b": "wood-1/12b.jpg"
+   },
+   {
+    "i": 13,
+    "kick": "Check · 3 of 4 · no hints",
+    "title": "Press START",
+    "a": "wood-1/13a.jpg"
+   },
+   {
+    "i": 14,
+    "kick": "Check · 4 of 4 · no hints",
+    "title": "Someone is hurt",
+    "a": "wood-1/14a.jpg",
+    "ans": "Tell Rabbi Gold right away.",
+    "b": "wood-1/14b.jpg"
+   },
+   {
+    "i": 15,
+    "kick": "Done",
+    "title": "Let's go over it once more.",
+    "a": "wood-1/15a.jpg"
+   }
+  ]
+ },
+ {
+  "id": "wood-2",
+  "course": "wood",
+  "n": 2,
+  "title": "",
+  "shots": [
+   {
+    "i": 1,
+    "kick": "Woodshop Basics · Lesson 2",
+    "title": "Measure Twice",
+    "a": "wood-2/01a.jpg"
+   },
+   {
+    "i": 2,
+    "kick": "Warm-up",
+    "title": "Remember quarters?",
+    "a": "wood-2/02a.jpg"
+   },
+   {
+    "i": 3,
+    "kick": "Learn",
+    "title": "Big piece, big line",
+    "a": "wood-2/03a.jpg"
+   },
+   {
+    "i": 4,
+    "kick": "Watch me",
+    "title": "Read it in two steps",
+    "a": "wood-2/04a.jpg"
+   },
+   {
+    "i": 5,
+    "kick": "Who's right?",
+    "title": "Two boys read the same board",
+    "a": "wood-2/05a.jpg"
+   },
+   {
+    "i": 6,
+    "kick": "We do it together",
+    "title": "Measure the brace",
+    "a": "wood-2/06a.jpg"
+   },
+   {
+    "i": 7,
+    "kick": "Your turn · 1 of 3",
+    "title": "Measure the top shelf",
+    "a": "wood-2/07a.jpg"
+   },
+   {
+    "i": 8,
+    "kick": "Your turn · 2 of 3",
+    "title": "Will it fit?",
+    "a": "wood-2/08a.jpg"
+   },
+   {
+    "i": 9,
+    "kick": "Your turn · 3 of 3",
+    "title": "What went wrong?",
+    "a": "wood-2/09a.jpg"
+   },
+   {
+    "i": 10,
+    "kick": "Check",
+    "title": "Now on your own",
+    "a": "wood-2/10a.jpg"
+   },
+   {
+    "i": 11,
+    "kick": "Check · 1 of 3 · no hints",
+    "title": "Measure the middle shelf",
+    "a": "wood-2/11a.jpg"
+   },
+   {
+    "i": 12,
+    "kick": "Check · 2 of 3 · no hints",
+    "title": "Read Yosef's tape",
+    "a": "wood-2/12a.jpg"
+   },
+   {
+    "i": 13,
+    "kick": "Check · 3 of 3 · no hints",
+    "title": "Find the front lip",
+    "a": "wood-2/13a.jpg",
+    "ans": "12Piece B",
+    "b": "wood-2/13b.jpg"
+   },
+   {
+    "i": 14,
+    "kick": "Done",
+    "title": "Let's practice once more.",
+    "a": "wood-2/14a.jpg"
+   }
+  ]
+ },
+ {
+  "id": "wood-3",
+  "course": "wood",
+  "n": 3,
+  "title": "",
+  "shots": [
+   {
+    "i": 1,
+    "kick": "Woodshop Basics · Lesson 3",
+    "title": "Mark It Square",
+    "a": "wood-3/01a.jpg"
+   },
+   {
+    "i": 2,
+    "kick": "Warm-up from Measure Twice",
+    "title": "Find 3 and ½",
+    "a": "wood-3/02a.jpg"
+   },
+   {
+    "i": 3,
+    "kick": "Learn",
+    "title": "The square and two marks",
+    "a": "wood-3/03a.jpg"
+   },
+   {
+    "i": 4,
+    "kick": "Watch me",
+    "title": "A line at 5 inches",
+    "a": "wood-3/04a.jpg"
+   },
+   {
+    "i": 5,
+    "kick": "Who's right?",
+    "title": "Close enough?",
+    "a": "wood-3/05a.jpg",
+    "ans": "Meir is right: the line leans.",
+    "b": "wood-3/05b.jpg"
+   },
+   {
+    "i": 6,
+    "kick": "We do it together",
+    "title": "Mark the brace",
+    "a": "wood-3/06a.jpg"
+   },
+   {
+    "i": 7,
+    "kick": "Your turn · 1 of 3",
+    "title": "Mark the top shelf",
+    "a": "wood-3/07a.jpg"
+   },
+   {
+    "i": 8,
+    "kick": "Your turn · 2 of 3",
+    "title": "Check the lines",
+    "a": "wood-3/08a.jpg"
+   },
+   {
+    "i": 9,
+    "kick": "Your turn · 3 of 3",
+    "title": "What went wrong?",
+    "a": "wood-3/09a.jpg",
+    "ans": "His pencil was dull. The line is too fat to cut on.",
+    "b": "wood-3/09b.jpg"
+   },
+   {
+    "i": 10,
+    "kick": "Check",
+    "title": "Now on your own",
+    "a": "wood-3/10a.jpg"
+   },
+   {
+    "i": 11,
+    "kick": "Check · board 1 of 3 · no hints",
+    "title": "Mark the middle shelf",
+    "a": "wood-3/11a.jpg"
+   },
+   {
+    "i": 12,
+    "kick": "Check · board 2 of 3 · no hints",
+    "title": "Mark the base",
+    "a": "wood-3/12a.jpg"
+   },
+   {
+    "i": 13,
+    "kick": "Check · board 3 of 3 · no hints",
+    "title": "Mark the front lip",
+    "a": "wood-3/13a.jpg"
+   },
+   {
+    "i": 14,
+    "kick": "Done",
+    "title": "Let's practice once more.",
+    "a": "wood-3/14a.jpg"
+   }
+  ]
+ },
+ {
+  "id": "wood-4",
+  "course": "wood",
+  "n": 4,
+  "title": "",
+  "shots": [
+   {
+    "i": 1,
+    "kick": "Woodshop Basics · Lesson 4",
+    "title": "Sand With the Grain",
+    "a": "wood-4/01a.jpg"
+   },
+   {
+    "i": 2,
+    "kick": "Warm-up from Safety First",
+    "title": "Gear up first",
+    "a": "wood-4/02a.jpg"
+   },
+   {
+    "i": 3,
+    "kick": "Learn",
+    "title": "Find the grain",
+    "a": "wood-4/03a.jpg"
+   },
+   {
+    "i": 4,
+    "kick": "Learn",
+    "title": "Rough, medium, fine",
+    "a": "wood-4/04a.jpg"
+   },
+   {
+    "i": 5,
+    "kick": "Watch me",
+    "title": "Rough, medium, fine. Always along.",
+    "a": "wood-4/05a.jpg"
+   },
+   {
+    "i": 6,
+    "kick": "Who's right?",
+    "title": "Fast circles?",
+    "a": "wood-4/06a.jpg",
+    "ans": "Eli is right: go along the grain.",
+    "b": "wood-4/06b.jpg"
+   },
+   {
+    "i": 7,
+    "kick": "We do it together",
+    "title": "Sand the brace",
+    "a": "wood-4/07a.jpg"
+   },
+   {
+    "i": 8,
+    "kick": "Your turn · the big one",
+    "title": "Sand the top shelf",
+    "a": "wood-4/08a.jpg"
+   },
+   {
+    "i": 9,
+    "kick": "Your turn",
+    "title": "What went wrong?",
+    "a": "wood-4/09a.jpg",
+    "ans": "He skipped 120. Fine paper can't take out deep 80 scratches.",
+    "b": "wood-4/09b.jpg"
+   },
+   {
+    "i": 10,
+    "kick": "Check",
+    "title": "Now on your own",
+    "a": "wood-4/10a.jpg"
+   },
+   {
+    "i": 11,
+    "kick": "Check · 1 of 3 · no hints",
+    "title": "Sand the middle shelf",
+    "a": "wood-4/11a.jpg"
+   },
+   {
+    "i": 12,
+    "kick": "Check · 2 of 3 · no hints",
+    "title": "What comes next?",
+    "a": "wood-4/12a.jpg",
+    "ans": "120 grit",
+    "b": "wood-4/12b.jpg"
+   },
+   {
+    "i": 13,
+    "kick": "Check · 3 of 3 · no hints",
+    "title": "Side light test",
+    "a": "wood-4/13a.jpg",
+    "ans": "Board C",
+    "b": "wood-4/13b.jpg"
+   },
+   {
+    "i": 14,
+    "kick": "Done",
+    "title": "Almost there!",
+    "a": "wood-4/14a.jpg"
+   }
+  ]
+ },
+ {
+  "id": "wood-5",
+  "course": "wood",
+  "n": 5,
+  "title": "",
+  "shots": [
+   {
+    "i": 1,
+    "kick": "Woodshop Basics · Lesson 5",
+    "title": "Hammer a Nail",
+    "a": "wood-5/01a.jpg"
+   },
+   {
+    "i": 2,
+    "kick": "Warm-up from Sand With the Grain",
+    "title": "One more sand",
+    "a": "wood-5/02a.jpg",
+    "ans": "120 grit",
+    "b": "wood-5/02b.jpg"
+   },
+   {
+    "i": 3,
+    "kick": "Learn",
+    "title": "Where do you hold it?",
+    "a": "wood-5/03a.jpg"
+   },
+   {
+    "i": 4,
+    "kick": "Learn",
+    "title": "Tap or swing?",
+    "a": "wood-5/04a.jpg"
+   },
+   {
+    "i": 5,
+    "kick": "Watch me",
+    "title": "Tap, swing, tap",
+    "a": "wood-5/05a.jpg"
+   },
+   {
+    "i": 6,
+    "kick": "Who's right?",
+    "title": "Watch what?",
+    "a": "wood-5/06a.jpg",
+    "ans": "Shmuel: watch the nail head.",
+    "b": "wood-5/06b.jpg"
+   },
+   {
+    "i": 7,
+    "kick": "We do it together",
+    "title": "Nail the first corner",
+    "a": "wood-5/07a.jpg"
+   },
+   {
+    "i": 8,
+    "kick": "Your turn · the big one",
+    "title": "Nail the front lip",
+    "a": "wood-5/08a.jpg"
+   },
+   {
+    "i": 9,
+    "kick": "Your turn",
+    "title": "What went wrong?",
+    "a": "wood-5/09a.jpg",
+    "ans": "Pull it out with the claw. Start again with taps.",
+    "b": "wood-5/09b.jpg"
+   },
+   {
+    "i": 10,
+    "kick": "Check",
+    "title": "Now on your own",
+    "a": "wood-5/10a.jpg"
+   },
+   {
+    "i": 11,
+    "kick": "Check · 1 of 3 · no hints",
+    "title": "Nail the base",
+    "a": "wood-5/11a.jpg"
+   },
+   {
+    "i": 12,
+    "kick": "Check · 2 of 3 · no hints",
+    "title": "Eyes where?",
+    "a": "wood-5/12a.jpg",
+    "ans": "At the nail head.",
+    "b": "wood-5/12b.jpg"
+   },
+   {
+    "i": 13,
+    "kick": "Check · 3 of 3 · no hints",
+    "title": "Almost in",
+    "a": "wood-5/13a.jpg",
+    "ans": "A gentle tap.",
+    "b": "wood-5/13b.jpg"
+   },
+   {
+    "i": 14,
+    "kick": "Done",
+    "title": "Almost there!",
+    "a": "wood-5/14a.jpg"
+   }
+  ]
+ },
+ {
+  "id": "wood-6",
+  "course": "wood",
+  "n": 6,
+  "title": "",
+  "shots": [
+   {
+    "i": 1,
+    "kick": "Woodshop Basics · Lesson 6",
+    "title": "Pilot Holes and Screws",
+    "a": "wood-6/01a.jpg"
+   },
+   {
+    "i": 2,
+    "kick": "Warm-up from Hammer a Nail",
+    "title": "Almost in",
+    "a": "wood-6/02a.jpg",
+    "ans": "A gentle tap.",
+    "b": "wood-6/02b.jpg"
+   },
+   {
+    "i": 3,
+    "kick": "Learn",
+    "title": "Inside a screw",
+    "a": "wood-6/03a.jpg"
+   },
+   {
+    "i": 4,
+    "kick": "Learn",
+    "title": "Righty-tighty",
+    "a": "wood-6/04a.jpg",
+    "ans": "↻ Like clock hands",
+    "b": "wood-6/04b.jpg"
+   },
+   {
+    "i": 5,
+    "kick": "Watch me",
+    "title": "Pick, drill, drive",
+    "a": "wood-6/05a.jpg"
+   },
+   {
+    "i": 6,
+    "kick": "Who's right?",
+    "title": "Bigger is easier?",
+    "a": "wood-6/06a.jpg",
+    "ans": "Meir: just hide the core.",
+    "b": "wood-6/06b.jpg"
+   },
+   {
+    "i": 7,
+    "kick": "We do it together",
+    "title": "A test screw",
+    "a": "wood-6/07a.jpg"
+   },
+   {
+    "i": 8,
+    "kick": "Your turn · the big one",
+    "title": "Screw on the back post",
+    "a": "wood-6/08a.jpg"
+   },
+   {
+    "i": 9,
+    "kick": "Your turn",
+    "title": "What went wrong?",
+    "a": "wood-6/09a.jpg",
+    "ans": "Drill a pilot hole first.",
+    "b": "wood-6/09b.jpg"
+   },
+   {
+    "i": 10,
+    "kick": "Check",
+    "title": "Now on your own",
+    "a": "wood-6/10a.jpg"
+   },
+   {
+    "i": 11,
+    "kick": "Check · 1 of 3 · no hints",
+    "title": "Screw on the base",
+    "a": "wood-6/11a.jpg"
+   },
+   {
+    "i": 12,
+    "kick": "Check · 2 of 3 · no hints",
+    "title": "Which screwdriver?",
+    "a": "wood-6/12a.jpg",
+    "ans": "— Flat screwdriver",
+    "b": "wood-6/12b.jpg"
+   },
+   {
+    "i": 13,
+    "kick": "Check · 3 of 3 · no hints",
+    "title": "Too fat?",
+    "a": "wood-6/13a.jpg",
+    "ans": "The screw spins loose.",
+    "b": "wood-6/13b.jpg"
+   },
+   {
+    "i": 14,
+    "kick": "Done",
+    "title": "Almost there!",
+    "a": "wood-6/14a.jpg"
+   }
+  ]
+ },
+ {
+  "id": "wood-7",
+  "course": "wood",
+  "n": 7,
+  "title": "",
+  "shots": [
+   {
+    "i": 1,
+    "kick": "Woodshop Basics · Lesson 7",
+    "title": "Build a Book Stand",
+    "a": "wood-7/01a.jpg"
+   },
+   {
+    "i": 2,
+    "kick": "Warm-up from Pilot Holes",
+    "title": "Righty-tighty",
+    "a": "wood-7/02a.jpg",
+    "ans": "↻ Like clock hands",
+    "b": "wood-7/02b.jpg"
+   },
+   {
+    "i": 3,
+    "kick": "Learn",
+    "title": "Four parts",
+    "a": "wood-7/03a.jpg"
+   },
+   {
+    "i": 4,
+    "kick": "Learn",
+    "title": "The lean test",
+    "a": "wood-7/04a.jpg"
+   },
+   {
+    "i": 5,
+    "kick": "Watch me",
+    "title": "Plan first, then cut",
+    "a": "wood-7/05a.jpg"
+   },
+   {
+    "i": 6,
+    "kick": "Who's right?",
+    "title": "Just start?",
+    "a": "wood-7/06a.jpg",
+    "ans": "Ari: plan first.",
+    "b": "wood-7/06b.jpg"
+   },
+   {
+    "i": 7,
+    "kick": "We do it together",
+    "title": "Start the build",
+    "a": "wood-7/07a.jpg"
+   },
+   {
+    "i": 8,
+    "kick": "Your turn · the big one",
+    "title": "Finish the stand",
+    "a": "wood-7/08a.jpg"
+   },
+   {
+    "i": 9,
+    "kick": "Your turn",
+    "title": "What went wrong?",
+    "a": "wood-7/09a.jpg",
+    "ans": "Lean the back a little and add braces.",
+    "b": "wood-7/09b.jpg"
+   },
+   {
+    "i": 10,
+    "kick": "Check",
+    "title": "Now on your own",
+    "a": "wood-7/10a.jpg"
+   },
+   {
+    "i": 11,
+    "kick": "Check · 1 of 3 · no hints",
+    "title": "First step",
+    "a": "wood-7/11a.jpg",
+    "ans": "A plan and a cut list.",
+    "b": "wood-7/11b.jpg"
+   },
+   {
+    "i": 12,
+    "kick": "Check · 2 of 3 · no hints",
+    "title": "The lip's job",
+    "a": "wood-7/12a.jpg",
+    "ans": "Stops the sefer from sliding off.",
+    "b": "wood-7/12b.jpg"
+   },
+   {
+    "i": 13,
+    "kick": "Check · 3 of 3 · no hints",
+    "title": "Read the cut list",
+    "a": "wood-7/13a.jpg",
+    "ans": "6 in",
+    "b": "wood-7/13b.jpg"
+   },
+   {
+    "i": 14,
+    "kick": "Done",
+    "title": "You built it, builder!",
+    "a": "wood-7/14a.jpg"
+   }
+  ]
+ },
+ {
+  "id": "crew-2",
+  "course": "crew",
+  "n": 2,
+  "title": "",
+  "shots": [
+   {
+    "i": 1,
+    "kick": "Canteen Crew · Lesson 2",
+    "title": "Running the Kiosk",
+    "a": "crew-2/01a.jpg"
+   },
+   {
+    "i": 2,
+    "kick": "Warm-up from Honest Service",
+    "title": "Whose code?",
+    "a": "crew-2/02a.jpg",
+    "ans": "\"Your code is your secret. You type it.\"",
+    "b": "crew-2/02b.jpg"
+   },
+   {
+    "i": 3,
+    "kick": "Learn",
+    "title": "Left after",
+    "a": "crew-2/03a.jpg"
+   },
+   {
+    "i": 4,
+    "kick": "Watch me",
+    "title": "Seven steps",
+    "a": "crew-2/04a.jpg"
+   },
+   {
+    "i": 5,
+    "kick": "Who's right?",
+    "title": "The slow screen",
+    "a": "crew-2/05a.jpg",
+    "ans": "Shmuel: wait",
+    "b": "crew-2/05b.jpg"
+   },
+   {
+    "i": 6,
+    "kick": "We do it together",
+    "title": "Serve Avi",
+    "a": "crew-2/06a.jpg"
+   },
+   {
+    "i": 7,
+    "kick": "Your turn · the big one",
+    "title": "Serve Moshe",
+    "a": "crew-2/07a.jpg"
+   },
+   {
+    "i": 8,
+    "kick": "Your turn",
+    "title": "What went wrong?",
+    "a": "crew-2/08a.jpg",
+    "ans": "Ask the staff to \"Void last sale,\" with a reason.",
+    "b": "crew-2/08b.jpg"
+   },
+   {
+    "i": 9,
+    "kick": "Check",
+    "title": "Now on your own",
+    "a": "crew-2/09a.jpg"
+   },
+   {
+    "i": 10,
+    "kick": "Check · 1 of 3 · no hints",
+    "title": "Serve Yehuda",
+    "a": "crew-2/10a.jpg"
+   },
+   {
+    "i": 11,
+    "kick": "Check · 2 of 3 · no hints",
+    "title": "What comes next?",
+    "a": "crew-2/11a.jpg",
+    "ans": "He sees his Canteen Cash.",
+    "b": "crew-2/11b.jpg"
+   },
+   {
+    "i": 12,
+    "kick": "Check · 3 of 3 · no hints",
+    "title": "Left after",
+    "a": "crew-2/12a.jpg",
+    "ans": "$0.75",
+    "b": "crew-2/12b.jpg"
+   },
+   {
+    "i": 13,
+    "kick": "Done",
+    "title": "Almost there!",
+    "a": "crew-2/13a.jpg"
+   }
+  ]
+ }
+]

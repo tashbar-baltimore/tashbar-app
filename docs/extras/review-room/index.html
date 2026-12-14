@@ -1411,6 +1411,8 @@ const LESSONS={'safety-first':[1,()=>buildSafety()],'measure-twice':[2,()=>build
 const CRSE={wood:['Woodshop Basics',7],crew:['Canteen Crew',6]};
 function route(){const h=location.hash.slice(1),L=LESSONS[h];if(!L)document.body.classList.remove('crew');if(L){S.length=0;idx=0;LNUM=L[0];[CNAME,CTOT]=CRSE[L[2]||'wood'];document.body.classList.toggle('crew',L[2]=='crew');have.clear();log.you=[];log.check=[];L[1]();S[0]();}else home();}
 window.addEventListener('hashchange',route);route();
+/* hook for the 2.0 gallery capture tool (docs/v2-gallery); does nothing on its own */
+window.__rr={lessons:()=>Object.entries(LESSONS).map(([id,v])=>({id,n:v[0],c:v[2]||'wood'})),n:()=>S.length,show:i=>{idx=i;window.__r=null;S[i]();window.scrollTo(0,0);},hook:()=>{const P=pickRow;pickRow=function(a,r,...x){window.__r=r;return P.call(this,a,r,...x);};go=function(){};}};
 }
 </script>
 </body>
