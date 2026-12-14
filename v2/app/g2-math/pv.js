@@ -525,6 +525,8 @@
 
   /* CHECK: 6 items, no hints, no live feedback; pass at 5 of 6; a fail shows what slipped and gives set B. */
   PV.check = function (sc, makeSet, done) {
+    var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
+      do { set = mk0(); t++; } while (t < 12 && set.some(function (x, i) { return i && J(x) === J(set[i - 1]); })); return set; };
     var run = function (set, which) {
       var i = 0, res = [];
       var one = function () {

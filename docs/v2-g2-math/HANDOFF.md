@@ -81,4 +81,7 @@ Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Cl
 - num2 built (Unit 7 L2, arrays): kind `arr` (tap a spot; the array fills to it). Passes at both sizes; screens looked at.
 - Review of data1, num1, num2 (docs/v2-gallery/reviews/g2-unit6-7.json, all 4/5) fixed: num1 doubles ask is no longer ambiguous; the array readout no longer shows the total; num2 never makes square arrays for rows/each and its match options are clean; data1 wording and slips. Big moments in the newer lessons now give the same task again after a miss, so what he made is always right.
 - len2 built (Unit 4 L5, centimeters, how much longer): PV.ruler takes {cm:true} (0-30 cm, true scale against inches); rmeas and rcut take it.cm.
-- Next (exact): refresh the look page with num1, num2, len2; then the same "redo after a miss" for the big moments in the earlier lessons (pv1-4, add/sub, money, time1, len1); then a 3-digit word problem lesson or feet and yards.
+- Look page refreshed (version 1797233095-935b): every lesson through num2 and len2.
+- "Redo after a miss" added to the PV.ask big moments of add2, add3, len1, money1, money2, time1 (mat-style big moments already wait for the right build). Tests pass.
+- PV.check never gives the same question twice in a row (it was a rare random repeat in len1's check).
+- Next (exact): a feet and yards lesson (len3) or a 3-digit word-problem lesson with a bar model (word3); then a full run of every G2 lesson; then a fresh review of len2.
