@@ -321,14 +321,14 @@
     valleyInto(T, sc);
     var path = new T.Mesh(new T.PlaneGeometry(3.2, 40), S.mat('trail', 1, 12)); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.012, 31); sc.add(path);
     /* the Sun Court: a round paved court, raised a step, with a low wall all round (open only where the path comes in) */
-    var court = new T.Mesh(new T.CylinderGeometry(9.4, 9.6, 0.24, 72), [own(S, 'sandwall', 30, 0.15), own(S, 'flag', 4, 4), own(S, 'flag', 4, 4)]); court.position.y = 0.12; sc.add(court);
+    var court = new T.Mesh(new T.CylinderGeometry(9.4, 9.6, 0.24, 72), [own(S, 'sandwall', 30, 0.15), own(S, 'flag', 4, 4), own(S, 'flag', 4, 4)]); court.position.y = 0.12; sc.add(court); k.floor = court.material[1];
     var gap = 0.34, a0 = Math.PI * 0.5 + gap / 2, al = Math.PI * 2 - gap;   /* the opening faces north, where the path comes in */
     var wallO = new T.Mesh(new T.CylinderGeometry(10.5, 10.5, 0.5, 96, 1, true, a0, al), own(S, 'sandwall', 40, 0.3, { emissive: '#ffffff', ei: 0.3 })); wallO.position.y = 0.25; sc.add(wallO);
     var wallI = new T.Mesh(new T.CylinderGeometry(10.1, 10.1, 0.5, 96, 1, true, a0, al), own(S, 'sandwall', 38, 0.3, { side: T.BackSide, emissive: '#ffffff', ei: 0.3 })); wallI.position.y = 0.25; sc.add(wallI);
     var wallT = new T.Mesh(new T.RingGeometry(10.1, 10.5, 96, 1, -a0 + Math.PI, -al), own(S, 'sandwall', 40, 0.25, { side: T.DoubleSide })); wallT.rotation.x = -Math.PI / 2; wallT.position.y = 0.5; sc.add(wallT);
     /* the two slim plinths the brass sun arc stands on, east and west */
     [-1, 1].forEach(function (sx) { var pd = new T.Mesh(new T.CylinderGeometry(0.34, 0.42, ARC_Y, 20), own(S, 'sandwall', 1, 0.6)); pd.position.set(sx * ARC_R, ARC_Y / 2 + 0.2, ARC_Z); sc.add(pd); });
-    var arc = new T.Mesh(new T.TorusGeometry(ARC_R, 0.11, 10, 128, Math.PI), own(S, 'bronze', 24, 1, { rough: 0.42, metal: 0.25 })); arc.position.set(0, ARC_Y + 0.2, ARC_Z); arc.rotation.x = -rad(TILT); sc.add(arc);
+    var arc = new T.Mesh(new T.TorusGeometry(ARC_R, 0.11, 10, 128, Math.PI), own(S, 'bronze', 24, 1, { rough: 0.42, metal: 0.25 })); arc.position.set(0, ARC_Y + 0.2, ARC_Z); arc.rotation.x = -rad(TILT); sc.add(arc); k.arc = arc;
     k.balls = {}; Object.keys(SUN).forEach(function (n) { var p = sunPos(n), b = new T.Mesh(new T.SphereGeometry(0.19, 16, 12), own(S, 'bronze', 1, 1, { rough: 0.4, metal: 0.25 })); b.position.set(p.x, p.y + 0.2, p.z); sc.add(b); k.balls[n] = b; });
     /* the court wakes (review 4: the lamps meant nothing): 20 sunflowers along the wall top, green buds at first; each line he proves opens one (wake),
        and every open flower turns its face to the sun, as real sunflowers do; the proven station's ball glows */
@@ -754,7 +754,13 @@
     (G.ew || []).forEach(function (e) { if (e.style.display === 'none') return; var q = e.getBoundingClientRect(); if (q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom) { n.style.bottom = 'auto'; n.style.top = Math.max(0, q.top - er.top - r.height - 6) + 'px'; r = n.getBoundingClientRect(); } }); }
   function almMount() { var c = document.createElement('canvas'), ph = G.el.clientWidth < 700, w = ph ? 100 : 170, h = ph ? 66 : 112, dpr = Math.min(W.devicePixelRatio || 1, 2);
     c.width = w * dpr * 1.6; c.height = h * dpr * 1.6; c.className = 'tlgg-alm';   /* drawn at 1.6 x so it stays sharp when it grows to show a new line */ c.style.width = w + 'px'; c.style.height = h + 'px'; c.setAttribute('aria-hidden', 'true'); G.el.appendChild(c); G.alm = c; var cs0 = null; try { cs0 = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (ph && cs0 && cs0.screen && cs0.screen !== 'play') c.style.visibility = 'hidden'; almDraw(); }
-  function wake(n) { if (!G || !G.k) return; G.k.buds.forEach(function (b, i) { b.want = i < n ? 1 : 0; }); }
+  function wake(n) { if (!G || !G.k) return; G.k.buds.forEach(function (b, i) { b.want = i < n ? 1 : 0; }); station(n); }
+  /* the court wakes in two steps (review 6: 'a station that wakes at 10 and 20'): at 10 sunflowers the brass sun arc glows gold, at 20 (the page
+     filled) the whole floor warms in the sun; each step plays the rise sound and says so in the ink note once the line's own note has been read */
+  function station(n) { var k = G.k, was = G.woke || 0, lv = n >= 20 ? 2 : n >= 10 ? 1 : 0; G.woke = lv;
+    if (k.arc) { k.arc.material.emissive.set(lv ? '#ffb640' : '#000000'); k.arc.material.emissiveIntensity = lv ? 0.5 : 0; }
+    if (k.floor) { k.floor.emissive.set(lv > 1 ? '#ffd890' : '#000000'); k.floor.emissiveIntensity = lv > 1 ? 0.22 : 0; }
+    if (lv > was) { var t = lv > 1 ? 'The whole court glows!' : 'The sun arc wakes up!'; clearTimeout(G.wokeT); G.wokeT = setTimeout(function () { if (!G) return; G.api.sound('game-sfx-rise', { vol: 0.5 }); inkShow(t); }, 2300); } }
   var CSS = '.tlgg-ink{position:absolute;right:18px;top:266px;max-width:260px;z-index:2;pointer-events:none;opacity:0;background:#f4e8cc;color:#3b3355;border-radius:10px;padding:7px 12px;font-weight:600;font-size:16px;line-height:1.3;font-family:inherit;box-shadow:0 3px 10px rgba(40,30,10,.3)}' +
     '.tlgg-ink.on{animation:tlggInk 2.4s ease forwards}@keyframes tlggInk{0%{opacity:0;transform:translateY(-14px) scale(.9)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}' +
     '@media (max-width:600px){.tlgg-ink{top:auto;bottom:128px;right:12px;max-width:62vw;font-size:14px}}' +
@@ -935,6 +941,9 @@
     show: function (it) { return { html: esc(card(it.d)), say: card(it.d), long: true, tag: 'The Sun Court' }; },
     missSay: function (it) { return why(it.d, pickNow()); },
     howTo: function (it) { var h = howTo(it.d); h.pic = REB_TIP; return h; },
+    endLines: function (sum) { var full = sum && sum.need && sum.stones >= sum.need, left = sum && sum.need ? Math.max(0, sum.need - (sum.stones || 0)) : 0;
+      return [full ? 'Reb Binyomin: The page is full! You read the sun like a farmer.' : left ? 'Reb Binyomin: ' + left + ' more sunflower' + (left === 1 ? '' : 's') + ' and this page is full.' : '',
+        full ? 'Next time: a harder page of the sun book.' : 'Next time: fill the rest of this page.']; },
     mapTop: function () { cssIn(); if (!OPENED) { OPENED = true; openGo(0); return { html: heroHtml('Our sun book is empty. Will you help me fill it?', true), say: 'Reb Binyomin says: our sun book is empty. Will you help me fill it?' }; }
       return { html: heroHtml("Let's fill the sun book together!"), say: "Reb Binyomin says: let's fill the sun book together!" }; },
     why: function (it) { return '<b style="font-size:22px;color:#7a4e12">' + esc(why(it.d, pickNow())) + '</b>'; },
