@@ -213,6 +213,17 @@ canvas.bpic{display:block;width:100%;height:auto;border-radius:8px}
 .hpick{margin-bottom:44px}
 .tapsw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tapsw .panel{display:grid;gap:6px;justify-items:center;margin:0}.tapsw .row{justify-content:center}
 @media(max-width:700px){.tapsw{grid-template-columns:1fr}.hbtn{min-width:110px}.spot.hs span{font-size:12px;bottom:-30px}}
+
+/* ---- lesson 6: screws ---- */
+.sbench{display:grid;gap:8px}.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px}.sgrid .panel{margin:0;display:grid;gap:8px;align-content:start;justify-items:center}
+.bitsvg{width:100%;max-width:230px;height:auto}.drivesvg{width:100%;height:auto}
+.bits{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.bitb{display:flex;align-items:center;gap:6px}.bitb i{display:inline-block;height:26px;background:#3b434c;border-radius:3px}
+.turns .turn{font-size:20px;min-height:54px}.headrow{gap:8px}
+.spinme{animation:spin .4s linear infinite;transform-origin:300px 150px;transform-box:view-box}@keyframes spin{0%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}100%{transform:rotate(-4deg)}}
+.partpick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}.pp{position:relative;max-width:300px}.pp svg{width:100%;height:auto;max-width:none}
+.spot.ps{position:absolute;transform:translate(-50%,-50%);border:3px dashed var(--tape2);border-radius:10px;background:#f6c51322}.spot.ps.found{border-color:var(--ok);background:#2f9a4433}
+.bigarrow{font-size:34px;line-height:1;margin-right:8px;vertical-align:middle}
+@media(max-width:700px){.sgrid,.partpick{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -227,7 +238,7 @@ const COURSE=[
  {t:'Mark It Square',c:'I can mark a straight, square cut line.',id:'mark-square'},
  {t:'Sand With the Grain',c:'I can sand a board smooth without scratches.',id:'sand-grain'},
  {t:'Hammer a Nail',c:'I can start and drive a nail safely.',id:'hammer-nail'},
- {t:'Pilot Holes and Screws',c:'I can pick the right drill bit for a screw.'},
+ {t:'Pilot Holes and Screws',c:'I can pick the right drill bit for a screw.',id:'pilot-holes'},
  {t:'Build a Book Stand',c:'I can follow a plan and a cut list to build something real.'}];
 const $=s=>document.querySelector(s);
 const app=$('#app');
@@ -957,6 +968,117 @@ S.push(()=>{const right=log.check.filter(c=>c.ok).length;
  <p>Comment on the <a href="${BOARD_URL}">Extras board</a>.</p></div>`,'Back to the Review Room');
  $('#next').onclick=()=>{location.hash='home';};});
 }
+/* ---------- lesson 6: Pilot Holes and Screws ---------- */
+/* big test view: a screw standing up, a bit held in front of it */
+function bitTestSVG(core,outer,bit){const x=150,top=30,bot=250,teeth=[];for(let y=top+40;y<bot-10;y+=16)teeth.push(`<path d="M${x-core/2} ${y} L${x-outer/2} ${y+5} L${x-core/2} ${y+10} Z M${x+core/2} ${y+6} L${x+outer/2} ${y+11} L${x+core/2} ${y+16} Z" fill="url(#steel2)"/>`);
+ const b=bit?`<g opacity=".93"><rect x="${x-bit/2}" y="${top+10}" width="${bit}" height="${bot-top+18}" rx="${bit/4}" fill="#3b434c"/>${Array.from({length:9},(_,i)=>`<path d="M${x-bit/2} ${top+24+i*26} L${x+bit/2} ${top+38+i*26}" stroke="#7e8a96" stroke-width="3"/>`).join('')}</g>`:'';
+ return `<svg viewBox="0 0 300 290" class="bitsvg" role="img" aria-label="A screw with a drill bit held in front of it"><defs><linearGradient id="steel2" x1="0" x2="1"><stop offset="0" stop-color="#b08d3a"/><stop offset=".5" stop-color="#ecd28a"/><stop offset="1" stop-color="#8f6f28"/></linearGradient></defs>
+  <rect x="${x-outer/2-14}" y="${top}" width="${outer+28}" height="16" rx="5" fill="url(#steel2)"/><rect x="${x-core/2}" y="${top+14}" width="${core}" height="${bot-top-14}" fill="url(#steel2)"/>${teeth.join('')}<path d="M${x-core/2} ${bot} L${x} ${bot+22} L${x+core/2} ${bot} Z" fill="url(#steel2)"/>${b}</svg>`;}
+/* side view of the screw going into the board */
+function driveSVG(o){const x=300,top=120,len=150,d=o.depth||0,y0=top-len*(1-d/100)+ (o.loose?0:0);const sc=o.core,so=o.outer,teeth=[];
+ for(let y=y0+22;y<y0+len-14;y+=13)teeth.push(`<path d="M${x-sc/2} ${y} L${x-so/2} ${y+4} L${x-sc/2} ${y+8} Z M${x+sc/2} ${y+5} L${x+so/2} ${y+9} L${x+sc/2} ${y+13} Z" fill="url(#steel2)"/>`);
+ const hole=o.hole?`<rect x="${x-o.hole/2}" y="${top}" width="${o.hole}" height="${len-10}" fill="rgba(60,35,12,.55)"/>`:'';
+ const crack=o.split?`<path d="M${x} ${top+40} l-10 30 l14 26 l-12 34 l10 40 M${x+4} ${top+60} l22 24 l-6 30 l26 30" fill="none" stroke="#3a2210" stroke-width="5" stroke-linejoin="round"/>`:'';
+ const head=o.head=='flat'?`<rect x="${x-3}" y="${y0-14}" width="6" height="12" fill="#6a5020"/>`:`<path d="M${x-12} ${y0-8} h24 M${x} ${y0-16} v16" stroke="#6a5020" stroke-width="4"/>`;
+ return `<svg viewBox="0 0 600 300" class="drivesvg" role="img" aria-label="${o.aria||'A screw going into a board'}"><defs><linearGradient id="steel2" x1="0" x2="1"><stop offset="0" stop-color="#b08d3a"/><stop offset=".5" stop-color="#ecd28a"/><stop offset="1" stop-color="#8f6f28"/></linearGradient></defs>
+  <rect x="60" y="${top}" width="480" height="${len+20}" class="board"/>${hole}${crack}<g ${o.spin?'class="spinme"':''}><rect x="${x-sc/2}" y="${y0}" width="${sc}" height="${len-16}" fill="url(#steel2)"/>${teeth.join('')}<path d="M${x-sc/2} ${y0+len-16} L${x} ${y0+len} L${x+sc/2} ${y0+len-16} Z" fill="url(#steel2)"/><rect x="${x-so/2-12}" y="${y0-16}" width="${so+24}" height="16" rx="5" fill="url(#steel2)"/>${head}</g></svg>`;}
+function headSVG(kind,size){size=size||90;return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${kind=='flat'?'A screw head with one straight slot':'A screw head with a cross'}"><circle cx="50" cy="50" r="44" fill="url(#hg)" stroke="#8f6f28" stroke-width="3"/><defs><radialGradient id="hg"><stop offset="0" stop-color="#f3dc98"/><stop offset="1" stop-color="#a8852f"/></radialGradient></defs>${kind=='flat'?'<rect x="14" y="44" width="72" height="12" rx="3" fill="#5a4418"/>':'<rect x="44" y="18" width="12" height="64" rx="3" fill="#5a4418"/><rect x="18" y="44" width="64" height="12" rx="3" fill="#5a4418"/>'}</svg>`;}
+const BITS=[10,18,26,38];
+function screwSim(box,mode,done,o){o=o||{};const core=o.core||26,outer=o.outer||46,head=o.head||'ph';let bit=null,drilled=false,driver=null,d=0,miss=0,state='bit';
+ const right=BITS.indexOf(BITS.reduce((a,b)=>Math.abs(b-core)<Math.abs(a-core)?b:a));
+ function draw(m){const B=bit==null?0:BITS[bit];
+  box.innerHTML=`<div class="sbench"><div class="sgrid"><div class="panel stest"><b>Hold it in front</b>${bitTestSVG(core,outer,state=='bit'?B:0)}
+   ${state=='bit'?`<div class="bits">${BITS.map((w,i)=>`<button class="tile sm bitb${bit===i?' on':''}" data-b="${i}"><i style="width:${w/2.4}px"></i>Bit ${i+1}</button>`).join('')}</div>`:`<p class="tag">Bit ${bit+1} drilled the hole.</p>`}</div>
+   <div class="panel sside">${driveSVG({core,outer,depth:d,hole:drilled?B:0,split:state=='split',spin:state=='loose',head})}
+   ${state=='bit'?`<button class="go" id="drill" ${bit==null?'disabled':''}>Rabbi Gold, drill it!</button>`:''}
+   ${state=='drive'?`<div class="row"><span class="tag">Screwdriver:</span>${[['ph','+ Phillips'],['flat','— Flat']].map(([k,t])=>`<button class="tile sm${driver==k?' on':''}" data-d="${k}">${t}</button>`).join('')}</div>
+    <div class="row turns"><button class="tile turn" id="cw" aria-label="Turn clockwise">↻ Turn right</button><button class="tile turn" id="ccw" aria-label="Turn counterclockwise">↺ Turn left</button></div>`:''}
+   ${state=='split'||state=='loose'?`<button class="tile" id="again">Try again with a new board</button>`:''}</div></div>
+   <div class="row headrow"><span class="tag">This screw's head:</span>${headSVG(head,54)}</div>
+   ${mode=='we'&&(state=='bit'||state=='drive')?`<p class="cmd">${state=='bit'?'Pick the bit that hides only the solid middle.':!driver?'Pick the screwdriver that fits the head.':'Turn it the right way.'}</p>`:''}<p class="fb" id="sfb"></p></div>`;
+  const fb=box.querySelector('#sfb');if(m){fb.className='fb '+m[0];fb.innerHTML=m[1];}
+  box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{bit=+b.dataset.b;const w=BITS[bit];draw(['',w<core-3?'Too thin? You can see the solid middle on both sides.':w>core+3?'Too fat? It hides the threads too.':'The threads stick out on both sides. Looks good!'].map((s,i)=>i==0?'':mode=='we'?s:'Bit '+(bit+1)+' is in front of the screw.'));});
+  const dr=box.querySelector('#drill');if(dr)dr.onclick=()=>{drilled=true;state='drive';draw(['','<b>Bzzzt!</b> The pilot hole is ready. Only a grown-up drills.']);};
+  box.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{driver=b.dataset.d;if(driver!=head){miss++;driver=null;draw(['no','Not yet. It slips right out! Match the shape of the head.']);}else draw(['ok','It fits snug in the head.']);});
+  const cw=box.querySelector('#cw');if(cw){cw.onclick=()=>{if(!driver){draw(['no','Pick a screwdriver first.']);return;}
+    if(BITS[bit]<core-3&&d>=40){state='split';miss++;draw(['no','<b>Crack!</b> The hole was too small. The screw pushed the wood apart.']);return;}
+    if(BITS[bit]>core+3&&d>=40){state='loose';miss++;draw(['no','<b>It just spins!</b> The hole was too big. The threads have nothing to bite.']);return;}
+    d=Math.min(100,d+20);if(d>=100){state='done';draw(['ok','<b>Snug!</b> Righty-tighty. The threads bit into the wood. Stop turning now.']);done(miss==0);return;}draw(['','Turning... righty-tighty.']);};
+   box.querySelector('#ccw').onclick=()=>{if(!driver){draw(['no','Pick a screwdriver first.']);return;}miss++;d=Math.max(0,d-20);draw(['no','Lefty-loosey! That turns it out. Turn the other way.']);};}
+  const ag=box.querySelector('#again');if(ag)ag.onclick=()=>{bit=null;drilled=false;driver=null;d=0;state='bit';draw(['','New board. Pick a bit again.']);};}
+ draw();
+ return {auto:async steps=>{for(const s of steps){const sel=s=='bit'?`[data-b="${right}"]`:s=='drill'?'#drill':s=='driver'?`[data-d="${head}"]`:'#cw';const el=box.querySelector(sel);if(el)el.click();await new Promise(r=>setTimeout(r,450));}}};}
+
+function buildScrew(){Object.assign(ALT,{'wood-bit-beside-screw':'Fingers hold a thin drill bit in front of a wood screw, so the bit hides the solid middle and the threads stick out'});
+const OP='wood-bit-beside-screw.webp',OPA='Fingers hold a thin drill bit in front of a wood screw: the bit hides the solid middle, and the threads stick out on both sides';
+S.push(()=>shell(`<div class="opening"><div><p class="kick">Woodshop Basics · Lesson 6</p><h1>Pilot Holes and Screws</h1>
+<p class="say">Nails hold. But <mark>screws grab</mark>. The back post needs a screw, so the shelf never wobbles.</p>
+<div class="goal"><b>Your job today:</b> Screw the back post onto Yosef's shelf. No cracks, no wobbles.</div>
+<div class="goal"><b>Today:</b> I can pick the right drill bit for a screw.</div>
+<p class="tag">Builds on: Hammer a Nail (lesson 5). Next: Build a Book Stand.</p></div>
+<img src="${OP}" alt="${OPA}"></div>`,'Start'));
+
+S.push(()=>{shell(`<p class="kick">Warm-up from Hammer a Nail</p><h2>Almost in</h2><figure class="photo sm">${nailSVG(88,{aria:'A nail almost all the way in'})}</figure><p class="cmd">Which hit now?</p>
+ <div class="who"><button data-pk="0">A gentle tap.</button><button data-pk="1">A big swing.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,0,'Yes! A gentle tap. A big swing now dents the wood.',{1:'Not yet. A big swing this close dents the wood.'},()=>addNext());});
+
+S.push(()=>{const P={head:'The head. The screwdriver fits in here.',thread:'The threads. They bite into the wood and hold.',core:'The core. The solid middle, inside the threads.'};const seen=new Set();
+ shell(`<p class="kick">Learn</p><h2>Inside a screw</h2><p class="say">A screw has a <mark>solid middle</mark> with sharp <mark>threads</mark> around it.</p><p class="cmd">Tap the head, the threads and the core.</p>
+ <div class="partpick"><div class="pp">${bitTestSVG(30,58,0)}<button class="spot ps" data-p="head" style="left:50%;top:13%;width:34%;height:8%" aria-label="Head"></button><button class="spot ps" data-p="thread" style="left:41%;top:52%;width:7%;height:62%" aria-label="Threads"></button><button class="spot ps" data-p="core" style="left:50%;top:52%;width:9%;height:62%" aria-label="Core"></button></div>
+ <ul class="steps" id="plist"></ul></div><p class="fb" id="fb"></p>`);
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p;if(seen.has(k))return;seen.add(k);b.classList.add('found');$('#plist').insertAdjacentHTML('beforeend',`<li>✓ ${P[k]}</li>`);
+  if(seen.size==3){$('#fb').className='fb ok';$('#fb').innerHTML='<b>Remember the core!</b> The pilot hole is as wide as the core. The threads need wood to bite.';addNext();}});});
+
+S.push(()=>{shell(`<p class="kick">Learn</p><h2>Righty-tighty</h2><p class="say">Screws go in the way <mark>clock hands</mark> go. That's called <mark>clockwise</mark>.</p><p class="cmd">Which arrow turns a screw in?</p>
+ <div class="who"><button data-pk="0"><span class="bigarrow">↻</span> Like clock hands</button><button data-pk="1"><span class="bigarrow">↺</span> Backward</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,0,'Yes! Righty-tighty, lefty-loosey. Clockwise goes in. The other way comes out.',{1:'Not yet. That way takes a screw out. Lefty-loosey!'},()=>addNext());});
+
+S.push(()=>{let n=0;const steps=['<b>Hold bits</b> in front of the screw. Pick the one that hides just the core.','<b>A grown-up drills</b> the pilot hole.','<b>Pick the screwdriver</b> that fits the head.','<b>Turn right</b> until it\'s snug. Then stop.'];
+ const seq=[['bit'],['drill'],['driver'],['cw','cw','cw','cw','cw']];
+ shell(`<p class="kick">Watch me</p><h2>Pick, drill, drive</h2><p class="say">A <mark>pilot hole</mark> is a small hole drilled first. It guides the screw and stops cracks.</p>
+ <div id="sim"></div><ol class="steps">${steps.map(s=>`<li class="dim">${s}</li>`).join('')}</ol><div class="nav"><button class="go" id="more">Show me</button></div>`);
+ const sim=screwSim($('#sim'),'watch',()=>{});
+ $('#more').onclick=async function(){if(n>=4){go();return;}this.disabled=true;document.querySelectorAll('.steps li')[n].classList.remove('dim');await sim.auto(seq[n]);n++;this.disabled=false;this.textContent=n<4?'Next step':'Next';};});
+
+S.push(()=>{shell(`<p class="kick">Who's right?</p><h2>Bigger is easier?</h2><p class="say">Dovid says, "A <mark>big hole</mark> makes the screw go in easy!" Meir says, "Just hide the <mark>core</mark>."</p>
+ <div class="who"><div class="panel">${driveSVG({core:26,outer:46,depth:60,hole:40,spin:true,aria:'A screw spinning loose in a big hole'})}<p class="tag">Dovid's screw</p></div><div class="panel">${driveSVG({core:26,outer:46,depth:100,hole:26,aria:'A screw snug in the board'})}<p class="tag">Meir's screw</p></div>
+ <button data-pk="0">Dovid: bigger is easier.</button><button data-pk="1">Meir: just hide the core.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'Meir is right! In a big hole the threads touch nothing. The screw just spins.',{0:'Not yet. Easy, yes. But will it hold? Look at Dovid\'s screw.'},()=>addNext());});
+
+S.push(()=>{shell(`<p class="kick">We do it together</p><h2>A test screw</h2><p class="say">Your turn. I'll guide you, <mark>step by step</mark>.</p><div id="sim"></div>`);screwSim($('#sim'),'we',()=>addNext(),{core:26,outer:46,head:'ph'});});
+S.push(()=>{shell(`<p class="kick">Your turn · the big one</p><h2>Screw on the back post</h2><p class="say">This screw is <mark>different</mark>. Look closely. No help from me!</p><div id="sim"></div>`);screwSim($('#sim'),'you',ok=>{log.you.push(ok);addNext();},{core:18,outer:36,head:'flat'});});
+
+S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p class="say">Moshe skipped the pilot hole. He just <mark>forced</mark> the screw in.</p>
+ <figure class="photo">${driveSVG({core:26,outer:46,depth:55,split:true,aria:'A board cracked around a screw'})}</figure><p class="cmd">What should he do next time?</p>
+ <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Push down harder.</button><button data-pk="1">Drill a pilot hole first.</button><button data-pk="2">Use a hammer on the screw.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'Yes! A pilot hole makes room for the core. No room means the wood cracks.',{0:'Not yet. Harder pushing makes a worse crack.',2:'Not yet. A hammer cracks it more. Screws turn, nails get hit.'},ok=>{log.you.push(ok);addNext();});});
+
+S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs. <mark>No hints</mark> this time. I'll show you how you did at the end. You've got this!</p>`,'Start the check'));
+S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>Screw on the base</h2><p class="say">Pick, drill and drive.</p><div id="sim"></div>`);
+ screwSim($('#sim'),'check',ok=>{log.check.push({ok,h:'Screw on the base',why:ok?'Right bit, right screwdriver, righty-tighty.':'Pick the bit that hides just the core. Match the screwdriver. Turn right.'});addNext();},{core:38,outer:60,head:'ph'});});
+S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>Which screwdriver?</h2><div class="row">${headSVG('flat',110)}</div><p class="cmd">This head needs a...</p>
+ <div class="who"><button data-pk="0">+ Phillips screwdriver</button><button data-pk="1">— Flat screwdriver</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'','',ok=>{log.check.push({ok,h:'Which screwdriver?',why:'One straight slot takes a flat screwdriver. A cross takes a Phillips.'});setTimeout(go,350);},true);});
+S.push(()=>{shell(`<p class="kick">Check · 3 of 3 · no hints</p><h2>Too fat?</h2><figure class="photo sm">${bitTestSVG(24,46,40)}</figure><p class="cmd">This bit hides the threads. What happens?</p>
+ <div class="who" style="grid-template-columns:1fr"><button data-pk="0">The screw holds tight.</button><button data-pk="1">The board cracks.</button><button data-pk="2">The screw spins loose.</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,2,'','',ok=>{log.check.push({ok,h:'Too fat?',why:'Too fat a hole: the threads bite nothing, so the screw spins.'});setTimeout(go,350);},true);});
+
+S.push(()=>{const right=log.check.filter(c=>c.ok).length;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 3</div><h2>${right==3?'Screwed on tight!':right==2?'Almost there!':'Let\'s practice once more.'}</h2></div>
+ <div class="opening"><img src="${OP}" alt="${OPA}"><div class="goal"><b>Screws:</b> the bit hides just the core. A grown-up drills. Match the screwdriver. Righty-tighty, then stop.</div></div>
+ <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} <b>${c.h}${/[?.!]$/.test(c.h)?'':'.'}</b> ${c.why}</li>`).join('')}</ul></div>
+ <div class="goal"><b>I can</b> pick the right drill bit for a screw.</div>
+ <div class="panel"><h3>At home, with a grown-up</h3><p>Both of you wear safety glasses. The grown-up clamps a scrap board and holds a drill bit in front of a screw to check the size, then drills the pilot hole. You pick the screwdriver that fits, press in, and turn clockwise until it's snug. Then back it out the other way. Only the grown-up uses the drill. Weekdays only: no woodwork on Shabbos or Yom Tov.</p></div>
+ <p class="tag">Tomorrow: "hide the core, righty-tighty" comes back as a warm-up. Next lesson: Build a Book Stand.</p>
+ <div class="panel"><h3>For reviewers: what changed from 1.0</h3><ul>
+ <li>1.0 had 12 word taps (match screw parts, match heads to screwdrivers, sort clockwise jobs). Now he holds bits in front of a screw, has the hole drilled, picks the screwdriver and drives it, and sees the real result: a crack, a screw that spins, or a snug screw.</li>
+ <li>Real picture: the bit-in-front-of-a-screw photo made for this lesson. The screw, bits and board are drawn in code so they can move.</li>
+ <li>Taught in order: warm-up (hammering), learn (inside a screw, righty-tighty), watch me, who's right, we do, your turn (with a "what went wrong"), a check with no hints, and a next-day check.</li>
+ <li>Kept from 1.0: what a pilot hole is, the core rule, clockwise, Phillips and flat, only a grown-up drills, stop when snug, the Shabbos line.</li>
+ <li>Not yet: read-aloud voice, saving his result.</li></ul>
+ <p>Comment on the <a href="${BOARD_URL}">Extras board</a>.</p></div>`,'Back to the Review Room');
+ $('#next').onclick=()=>{location.hash='home';};});
+}
 /*NEXTLESSON*/
 
 /* ---------- home ---------- */
@@ -969,10 +1091,10 @@ function home(){app.innerHTML=`<header class="band hero"><div class="wrap" style
 <section class="band" style="background:var(--band)"><div class="wrap notes">
 <div><h3>How to review</h3><ul><li>Play the whole lesson. Try a wrong answer too.</li><li>Try it on a Chromebook and on a phone.</li><li>Comment on the board: what to keep, fix or cut.</li></ul></div>
 <div><h3>Every lesson must have</h3><ul><li>One skill, taught in order.</li><li>One big hands-on moment.</li><li>Real pictures, a miss that teaches, and a check he does alone.</li></ul></div>
-<div><h3>Still to come</h3><ul><li>Read-aloud voice.</li><li>Lessons 6 and 7 (their pictures are in).</li><li>Fix-It, Sewing, Knots and Kitchen.</li></ul></div></div></section>`;
+<div><h3>Still to come</h3><ul><li>Read-aloud voice.</li><li>Lesson 7 (its pictures are in).</li><li>Fix-It, Sewing, Knots and Kitchen.</li></ul></div></div></section>`;
  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.play;});window.scrollTo(0,0);}
 
-const LESSONS={'safety-first':[1,()=>buildSafety()],'measure-twice':[2,()=>buildMeasure()],'mark-square':[3,()=>buildSquare()],'sand-grain':[4,()=>buildSand()],'hammer-nail':[5,()=>buildNail()]};
+const LESSONS={'safety-first':[1,()=>buildSafety()],'measure-twice':[2,()=>buildMeasure()],'mark-square':[3,()=>buildSquare()],'sand-grain':[4,()=>buildSand()],'hammer-nail':[5,()=>buildNail()],'pilot-holes':[6,()=>buildScrew()]};
 function route(){const h=location.hash.slice(1),L=LESSONS[h];if(L){S.length=0;idx=0;LNUM=L[0];have.clear();log.you=[];log.check=[];L[1]();S[0]();}else home();}
 window.addEventListener('hashchange',route);route();
 }
