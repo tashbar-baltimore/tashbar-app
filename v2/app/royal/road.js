@@ -1,8 +1,8 @@
 /* Tashbar Learning 2.0: THE ROYAL ROAD, the 3D entrance and home (three.js 0.160, our own copy in ../lib/).
    HoS 2026-12-10: "this is going to be the 2.0 sign in for the 2.0 app". Built first as a 1.0 preview (src/ShWorld.html); this is 2.0's own copy.
    Art from the shared library (art/), named here so v2/build.js copies it:
-   /pics/world-r-gate-1.webp /pics/world-r-gate-2.webp /pics/world-r-gate-3.webp /pics/world-r-gate-4.webp /pics/world-r-entry-1.webp /pics/world-r-entry-2.webp
-   /pics/world-r-door-l.webp /pics/world-r-door-r.webp /pics/world-r-keyplate.webp /pics/world-r-room-today.webp /pics/world-r-room-learning.webp /pics/world-r-room-library.webp /pics/world-r-room-money.webp /pics/world-r-room-me.webp
+   /pics/world-r-gate-1.webp /pics/world-r-gate-2.webp /pics/world-r-gate-3.webp /pics/world-r-gate-4.webp /pics/world-r2-entry-1.webp /pics/world-r2-entry-2.webp /pics/world-r2-skyline-1.webp /pics/world-r2-skyline-2.webp /pics/world-r2-skyline-3.webp /pics/world-r2-skyline-4.webp /pics/world-r2-column.webp /pics/world-r2-fountain.webp
+   /pics/world-r-door-l.webp /pics/world-r-door-r.webp /pics/world-r-keyplate.webp /pics/world-r-room-today.webp /pics/world-r-room-arena.webp /pics/world-r-room-library.webp /pics/world-r-room-money.webp /pics/world-r-room-me.webp
    /pics/world-r-sky-1.webp /pics/world-r-sky-2.webp /pics/world-r-sky-3.webp /pics/world-lawn.webp /pics/world-r-avenue.webp /pics/world-r-plaza-1.webp /pics/world-r-plaza-2.webp
    /pics/world-r-cypress.webp /pics/world-r-lamp.webp /pics/world-r-topiary-cone.webp /pics/world-r-urn.webp /pics/world-r-fountain.webp
    /pics/world-r-flowerbed-1.webp /pics/world-r-flowerbed-2.webp /pics/world-r-flowerbed-3.webp /pics/world-r-hedge-1.webp /pics/world-r-hedge-2.webp /pics/world-r-hedge-3.webp /pics/world-r-balustrade-1.webp /pics/world-r-balustrade-2.webp
@@ -19,7 +19,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const R3=new THREE.WebGLRenderer({canvas,antialias:!lite,powerPreference:'high-performance'});
  R3.setPixelRatio(Math.min(window.devicePixelRatio||1,lite?1:1.5)); R3.outputColorSpace=THREE.SRGBColorSpace; R3.toneMapping=THREE.ACESFilmicToneMapping; R3.toneMappingExposure=1.08;
  if(!lite){ R3.shadowMap.enabled=true; R3.shadowMap.type=THREE.PCFSoftShadowMap; }
- const scene=new THREE.Scene(); scene.background=new THREE.Color(0x63B5F8); scene.fog=new THREE.Fog(0xCFE3F2,80,200);
+ const scene=new THREE.Scene(); scene.background=new THREE.Color(0x63B5F8); scene.fog=new THREE.Fog(0xA7C59A,110,300);
  const cam=new THREE.PerspectiveCamera(42,1,0.1,700);
  const dirty=()=>{ dirtyN=Math.max(dirtyN,3); };
  /* ---------- pictures ---------- */
@@ -45,15 +45,16 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const GZ=-18;                                   /* the gate's front */
  function backdrop(names,w,h,y,z,opa){ const t=picTex(names,{max:4096}); const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:!!opa,fog:false,depthWrite:!opa}));
   m.position.set(0,y,z); scene.add(m); return m; }
- { const t=picTex(slices('world-r-sky',3),{max:4096,fill:'#63B5F8'}); t.wrapS=THREE.RepeatWrapping; t.repeat.set(2,1);
-   const m=new THREE.Mesh(new THREE.CylinderGeometry(300,300,236,64,1,true),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false})); m.position.y=108; m.renderOrder=-2; scene.add(m); }
+ { const t=picTex(slices('world-r2-skyline',4),{max:4096,fill:'#63B5F8'}); t.wrapS=THREE.RepeatWrapping; t.repeat.set(2,1);   /* the royal city on its hills under snowy mountains, all round */
+   const m=new THREE.Mesh(new THREE.CylinderGeometry(300,300,236,64,1,true),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false})); m.position.y=62; m.renderOrder=-2; scene.add(m);
+   const top=new THREE.Mesh(new THREE.CircleGeometry(300,64),new THREE.MeshBasicMaterial({color:0x3F86E6,side:THREE.DoubleSide,fog:false,depthWrite:false,toneMapped:false})); top.rotation.x=Math.PI/2; top.position.y=179.5; top.renderOrder=-2; scene.add(top); }
  const cloudT=picTex(['ycw-k-clouds']); const clouds=[];
  for(let i=0;i<0;i++){ const m=new THREE.Mesh(new THREE.PlaneGeometry(36,12),new THREE.MeshBasicMaterial({map:cloudT,transparent:true,depthWrite:false,fog:false,opacity:.92})); m.position.set(i?52:-58,44+i*6,-125); scene.add(m); clouds.push(m); }
  /* ground: lawns to the horizon */
  const grassTex=canvasTex(256,256,(x)=>{ x.fillStyle='#5DAA4E'; x.fillRect(0,0,256,256); for(let i=0;i<2600;i++){ const g=120+Math.random()*80|0; x.fillStyle=`rgba(${60+Math.random()*40|0},${g},${50+Math.random()*30|0},.55)`; x.fillRect(Math.random()*256,Math.random()*256,1.5,2.5); } },[40,40]);
- const lawnT=picTex(['world-lawn'],{max:1024,fill:'#4E9A1C'}); lawnT.wrapS=lawnT.wrapT=THREE.RepeatWrapping; lawnT.repeat.set(50,50);
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({map:lawnT,roughness:.95}));
- ground.rotation.x=-Math.PI/2; ground.position.set(0,-.02,-60); ground.receiveShadow=true; scene.add(ground);
+ const lawnT=picTex(['world-lawn'],{max:1024,fill:'#4E9A1C'}); lawnT.wrapS=lawnT.wrapT=THREE.RepeatWrapping; lawnT.repeat.set(74,74);
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(296,72),new THREE.MeshStandardMaterial({map:lawnT,roughness:.95}));
+ ground.rotation.x=-Math.PI/2; ground.position.set(0,-.02,0); ground.receiveShadow=true; scene.add(ground);
  /* the avenue: cream marble tiles with gold inlay, then the plaza before the gate */
  const roadTex=canvasTex(512,1024,(x)=>{ x.drawImage(marbleTex.image,0,0,512,512); x.drawImage(marbleTex.image,0,512,512,512);
   x.strokeStyle='rgba(180,150,110,.35)'; x.lineWidth=2; for(let i=0;i<=8;i++){ x.beginPath(); x.moveTo(0,i*128); x.lineTo(512,i*128); x.stroke(); } x.beginPath(); x.moveTo(256,0); x.lineTo(256,1024); x.stroke();
@@ -108,17 +109,21 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(kind){ const c=new THREE.Mesh(coneG,TOP); c.position.y=1.65; c.castShadow=true; g.add(c); } else { const b1=new THREE.Mesh(ballG,TOP); b1.position.y=1.15; b1.castShadow=true; g.add(b1); const b2=new THREE.Mesh(ballG,TOP); b2.scale.setScalar(.6); b2.position.y=2; g.add(b2); }
   g.position.set(x,0,z); scene.add(g); }
  /* painted garden pieces (world-*): pictures that stand up and face us */
- const RP={'world-lamp':'world-r-lamp','world-cypress':'world-r-cypress','world-topiary-cone':'world-r-topiary-cone','world-topiary-ball':'world-r-topiary-cone','world-urn-flowers':'world-r-urn','world-fountain':'world-r-fountain','world-flowerbed':['world-r-flowerbed',3],'world-hedge':['world-r-hedge',3],'world-balustrade':['world-r-balustrade',2]};
+ const RP={'world-lamp':'world-r-lamp','world-cypress':'world-r-cypress','world-topiary-cone':'world-r-topiary-cone','world-topiary-ball':'world-r-topiary-cone','world-urn-flowers':'world-r-urn','world-fountain':'world-r2-fountain','world-column':'world-r2-column','world-flowerbed':['world-r-flowerbed',3],'world-hedge':['world-r-hedge',3],'world-balustrade':['world-r-balustrade',2]};
  const propT={}; const propTex=n=>{ const r=RP[n]||n; return propT[n]||(propT[n]=picTex(Array.isArray(r)?slices(r[0],r[1]):[r],{max:4096})); };
- const ASP={'world-lamp':.146,'world-cypress':.176,'world-topiary-cone':.42,'world-topiary-ball':.42,'world-urn-flowers':.94,'world-fountain':1.333};
+ const ASP={'world-lamp':.146,'world-cypress':.176,'world-topiary-cone':.42,'world-topiary-ball':.42,'world-urn-flowers':.94,'world-fountain':1.002,'world-column':.2073};
  const propG=new THREE.PlaneGeometry(1,1).translate(0,.5,0), shadowG=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2), shadowM=new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false,opacity:.8});
  function prop(n,x,y,z,h,parent){ /* a painted piece standing upright (it does not tip with the camera), with a soft shadow at its foot */
   const m=new THREE.Mesh(propG,new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.scale.set(h*ASP[n],h,1); m.position.set(x,y,z); (parent||scene).add(m);
   const w=h*ASP[n]; const sh=new THREE.Mesh(shadowG,shadowM); sh.scale.set(w*1.25,1,Math.min(1.6,w*.55)); sh.position.set(x+w*.12,y+.025,z+.05); (parent||scene).add(sh); return m; }
  function strip(n,x0,x1,y,z,asp,parent){ const w=Math.abs(x1-x0), h=w/asp; const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:propTex(n),transparent:true,alphaTest:.35,toneMapped:false})); m.position.set((x0+x1)/2,y+h/2,z); (parent||scene).add(m); return m; }
  { const L=4.4, h=L/4.938; for(let z=FROM+L/2; z<TO; z+=L) [-1,1].forEach(k=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(L,h),new THREE.MeshBasicMaterial({map:propTex('world-balustrade'),transparent:true,alphaTest:.35,toneMapped:false,side:THREE.DoubleSide})); m.position.set(k*SIDE,h/2,z); m.rotation.y=-k*Math.PI/2; scene.add(m); }); }
- const lamps=[];
- function lamp(x,z){ prop('world-lamp',x,0,z,4.4); const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55})); h.scale.set(1.5,1.5,1); h.position.set(x,4.4*.86,z+.05); scene.add(h); lamps.push(h); }
+ const lamps=[], glints=[];
+ /* sparkle: little four-point stars that flash now and then on the gold */
+ const starTex=canvasTex(128,128,(x)=>{ const g=x.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,'rgba(255,255,240,1)'); g.addColorStop(.12,'rgba(255,244,200,.9)'); g.addColorStop(.35,'rgba(255,214,120,.25)'); g.addColorStop(1,'rgba(255,200,90,0)'); x.fillStyle=g; x.fillRect(0,0,128,128);
+  x.globalCompositeOperation='lighter'; [[128,5],[5,128]].forEach(([w,h])=>{ const r=x.createRadialGradient(64,64,0,64,64,64); r.addColorStop(0,'rgba(255,255,255,1)'); r.addColorStop(1,'rgba(255,230,160,0)'); x.fillStyle=r; x.fillRect(64-w/2,64-h/2,w,h); }); });
+ function glint(parent,x,y,z,s){ if(lite&&glints.length>40) return; const m=new THREE.Sprite(new THREE.SpriteMaterial({map:starTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false})); m.position.set(x,y,z); m.scale.set(s,s,1); m.visible=false; parent.add(m); glints.push({m,s,ph:Math.random()*6,per:2.6+Math.random()*3.4}); }
+ function lamp(x,z,H,parent){ H=H||5.8; prop('world-column',x,0,z,H,parent); const h=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:.55})); h.scale.set(H*.3,H*.3,1); h.position.set(x,H*.958,z+.05); (parent||scene).add(h); lamps.push(h); glint(parent||scene,x,H*.958,z+.1,H*.16); }   /* a white marble column, its gold dome and lit finial (world-r2-column) */
  function lamp3d(x,z){ const g=new THREE.Group(); const p=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,3.4,8),GOLD); p.position.y=1.7; g.add(p);
   const b=new THREE.Mesh(new THREE.CylinderGeometry(.22,.28,.3,8),GOLD); b.position.y=.15; g.add(b);
   const lt=new THREE.Mesh(new THREE.SphereGeometry(.22,12,8),new THREE.MeshBasicMaterial({color:0xFFF0C0})); lt.position.y=3.55; g.add(lt);
@@ -174,7 +179,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,2048*GS),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
    m.position.set(0,1024*GS,.06); gate.add(m); }
  /* flower beds at the foot of the gate, hedges along the front of the plaza, fountains on the lawns */
- [-1,1].forEach(k=>{ strip('world-flowerbed',k*12.5,k*17.2,-.05,.5,6.41,gate); strip('world-hedge',k*(ROAD_W/2+1.4),k*17,0,12.2,10.91,gate); prop('world-fountain',k*20.5,0,GZ+5,3.8); });
+ [-1,1].forEach(k=>{ strip('world-flowerbed',k*12.5,k*17.2,-.05,.5,6.41,gate); strip('world-hedge',k*(ROAD_W/2+1.4),k*17,0,12.2,10.91,gate); prop('world-fountain',k*20.5,0,GZ+5,4.8); });
  /* banners: one in each hall's colour between the doors (waving) */
  const BANNER_V='uniform float t;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;float k=1.-uv.y;p.z+=sin(uv.y*5.+t*2.2)*.08*k+sin(uv.x*3.+t*1.7)*.03;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}';
  const BANNER_F='uniform sampler2D map;varying vec2 vUv;void main(){vec4 c=texture2D(map,vUv);if(c.a<.5)discard;float s=.85+.15*sin(vUv.x*3.1416);gl_FragColor=vec4(c.rgb*s,1.);}';
@@ -229,7 +234,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   m.userData.set=t=>{ m.userData.text=t; draw(String(t||'').toUpperCase()); tex.needsUpdate=true; dirty(); }; m.userData.text=title; draw(String(title||'').toUpperCase());
   if(document.fonts&&document.fonts.load) document.fonts.load('700 80px Cinzel').then(()=>m.userData.set(m.userData.text)).catch(()=>{});
   return m; }
- const ROOM={map:'world-r-room-learning',library:'world-r-room-library','@today':'world-r-room-today',bank:'world-r-room-money',profile:'world-r-room-me'};
+ const ROOM={map:'world-r-room-arena',library:'world-r-room-library','@today':'world-r-room-today',bank:'world-r-room-money',profile:'world-r-room-me'};
  function roomTex(n,aspect){ const t=picTex([n],{max:1100}); const k=Math.min(1,aspect/1.5); t.repeat.set(k,1); t.offset.set((1-k)/2,0); return t; }
  const doors={}, HNAME={};
  /* ---------- the door names, cut into the marble frieze over each door (HoS 2026-12-13: not "a sign hanging above it"; "carved in the stone").
@@ -301,17 +306,20 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* the middle door opens on gold light; a soft sun stands in it */
  /* ---------- the entry: a gatehouse out on the avenue (world-r-entry); its right door carries the keypad ---------- */
  const ENT=12, entry=new THREE.Group(); entry.position.z=ENT; scene.add(entry);
- const ES=4.0/833, ENTD={lw:2.0,lh:(2048-1155)*ES,open:0,want:0};
- { const t=picTex(slices('world-r-entry',2),{max:2048});
-   const m=new THREE.Mesh(new THREE.PlaneGeometry(2048*ES,2048*ES),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
-   m.position.set((1024-1023)*ES,1024*ES,.06); entry.add(m);
-   const p1=plateMesh(701*ES*.92,701*ES*.92/6.4,'Tashbar'); p1.position.set(0,(2048-678.5)*ES,.075); entry.add(p1);
-   const p2=plateMesh(423*ES*.92,423*ES*.92/5.9,''); p2.position.set(0,(2048-1039)*ES,.075); entry.add(p2); ENTD.plate=p2; codeLights(0,'');
+ const ES=4.0/833, EH=3072, ENTD={lw:2.0,lh:(EH-2176)*ES,open:0,want:0};   /* world-r2-entry: 2048x3072, doorway 833 wide, its top at 2176 */
+ { const t=picTex(slices('world-r2-entry',2),{max:4096});
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(2048*ES,EH*ES),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
+   m.position.set((1024-1023)*ES,EH/2*ES,.06); entry.add(m);
+   const p1=plateMesh(704*ES*.92,704*ES*.92/5.66,'Tashbar'); p1.position.set(0,(EH-1601)*ES,.075); entry.add(p1);
+   const p2=plateMesh(431*ES*.92,431*ES*.92/5.25,''); p2.position.set(0,(EH-2051)*ES,.075); entry.add(p2); ENTD.plate=p2; codeLights(0,'');
    const mk=(tex,side)=>{ const piv=new THREE.Group(); piv.position.set(side*ENTD.lw,0,-.03); entry.add(piv); const d=new THREE.Mesh(new THREE.BoxGeometry(ENTD.lw,ENTD.lh,.12),[WOOD,WOOD,WOOD,WOOD,LEAFM(tex),LEAFM(tex)]);
     d.position.set(-side*ENTD.lw/2,ENTD.lh/2,0); d.castShadow=true; piv.add(d); return piv; };
    ENTD.L=mk(leafL,-1); ENTD.R=mk(leafR,1);
    /* clipped hedges run off to either side, a cypress at each corner and a lamp before it */
-   [-1,1].forEach(k=>{ strip('world-hedge',k*4.8,k*18,0,-.3,10.91,entry); prop('world-cypress',k*5.4,0,-.5,7.2,entry); prop('world-lamp',k*6.2,0,1.2,4.2,entry); }); }
+   [-1,1].forEach(k=>{ strip('world-hedge',k*4.8,k*18,0,-.3,10.91,entry); prop('world-cypress',k*5.4,0,-.5,7.2,entry); lamp(k*6.4,1.2,8.2,entry); });
+   /* the brightest gold on the gatehouse (px of world-r2-entry) twinkles */
+   [[849,544],[163,2001],[981,1345],[1180,1858],[455,979],[1145,1490],[1888,1945],[772,1457],[934,951],[895,1850],[595,890],[999,129],[272,1177],[1664,530],[1549,1923],[175,2736],[672,2035],[498,1944],[948,1493],[238,1627],[1446,1245],[1082,987],[696,594],[1336,2057],[591,1211],[371,530],[833,1290],[878,744],[1128,1324],[423,2735],[1285,1509],[1155,508],[1727,1197],[1324,1908],[660,1624],[1038,1958],[263,712],[1566,2736],[1615,672],[771,945]]
+    .forEach(([px,py])=>glint(entry,(px-1023)*ES,(EH-py)*ES,.14,.75+Math.random()*.5)); }
  const sparks=[];
  { const n=lite?60:140, g=new THREE.BufferGeometry(), p=new Float32Array(n*3); for(let i=0;i<n;i++){ p[i*3]=(Math.random()-.5)*30; p[i*3+1]=Math.random()*12; p[i*3+2]=GZ+Math.random()*24; } g.setAttribute('position',new THREE.BufferAttribute(p,3));
    const m=new THREE.Points(g,new THREE.PointsMaterial({map:glowTex,size:.35,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:0xFFE7A0})); sparks.push(m); }
@@ -371,7 +379,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* flies: from the coin he tapped up to the next jewel on the plate */
  const flies=[]; let lit=0, lastCoin=null, unlockFx=0, badT=0, badPend=false, afterBad=null;
  const sparkMat=new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,toneMapped:false,fog:false});
- function jewelPos(i,v){ const pw=423*ES*.92, ph=pw/5.9; v.set((i-1.5)*.17*pw,(2048-1039)*ES+(.5-.52)*ph,.12); return entry.localToWorld(v); }
+ function jewelPos(i,v){ const pw=431*ES*.92, ph=pw/5.25; v.set((i-1.5)*.17*pw,(EH-2051)*ES+(.5-.52)*ph,.12); return entry.localToWorld(v); }
  function launch(idx){ const s={idx,t:0,a:new THREE.Vector3(),b:new THREE.Vector3(),m:new THREE.Vector3(),trail:[]};
   const c=lastCoin||coins[4]; c.face.getWorldPosition(s.a); jewelPos(idx,s.b); s.m.copy(s.a).lerp(s.b,.5); s.m.y+=1.2; s.m.z+=1.5;
   for(let k=0;k<7;k++){ const sp=new THREE.Sprite(sparkMat.clone()); sp.renderOrder=30; sp.material.opacity=1-k/7; scene.add(sp); s.trail.push(sp); }
@@ -487,13 +495,13 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the camera runs behind him */
   const restDist=tall?29:21.5, restH=tall?7:5.2, lookY=tall?4.4:4.6;
   let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;
-  if(B.mode==='gate'){ cz=B.z+(tall?14:10.5); cy=tall?3.4:3.3; cx=0; lx=0; ly=tall?4.4:3.9; lz=B.z-14; }
+  if(B.mode==='gate'){ cz=B.z+(tall?16:12); cy=tall?3.8:3.6; cx=0; lx=0; ly=tall?5.0:4.7; lz=B.z-14; }   /* far enough back that the TASHBAR plate shows over the doors */
   let flyCam=false;
   if(B.mode==='gate'&&intro<1){ intro=Math.min(1,intro+dt/6.5); const k=1-Math.pow(1-intro,2.4);
    /* from high over the gardens, the whole palace ahead under the sky, down behind the boy at the gatehouse */
-   const hx=tall?-6:-11, hy=tall?9:7.5, hz=ENT+(tall?46:38), hly=tall?8.5:7.2, hlz=ENT-6;   /* a low sweeping glide in along the avenue: the gatehouse grows tall against the sky */
+   const hx=tall?-2.5:-3.5, hy=tall?11:9.5, hz=ENT+(tall?46:38), hly=tall?10:8.6, hlz=ENT-6;   /* a low sweeping glide in along the avenue: the gatehouse grows tall against the sky */
    cx=hx*(1-k)+cx*k; cy=hy+(cy-hy)*k; cz=hz+(cz-hz)*k; lx=lx*k; ly=hly+(ly-hly)*k; lz=hlz+(lz-hlz)*k; flyCam=true; }
-  if(B.mode==='enter'){ const k=ease(Math.min(1,Math.max(0,(ENT-B.z)/(ENT-REST-5)))), d0=tall?14:10.5, h0=tall?3.4:3.3; cz=B.z+d0+(tall?2:.6)*k; cy=h0+.6*k; ly=(tall?4.4:3.9)+(lookY-(tall?4.4:3.9))*k; lz=B.z-14+(GZ-B.z+14)*k; cx=0; lx=0; }
+  if(B.mode==='enter'){ const k=ease(Math.min(1,Math.max(0,(ENT-B.z)/(ENT-REST-5)))), d0=tall?16:12, h0=tall?3.8:3.6, l0=tall?5.0:4.7; cz=B.z+d0+(tall?2:.6)*k; cy=h0+.6*k; ly=l0+(lookY-l0)*k; lz=B.z-14+(GZ-B.z+14)*k; cx=0; lx=0; }
   if(B.mode==='enter'&&B.ph==='walk'){ const k=Math.min(1,Math.max(0,(ENT-B.z)/(ENT-REST-5))), q=Math.max(0,(k-.3)/.7), up=Math.sin(q*Math.PI);   /* through the gate the camera soars up and the palace rises into view */
    cy+=up*(tall?6:4.5); cz+=up*(tall?4:3); ly+=up*(tall?2:1.5); }
   if(B.mode==='arrive'){ cz=B.z+restDist+2*((B.z-REST)/9); }
@@ -505,6 +513,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   cam.lookAt(camLook);
   /* little life */
   if(!reduce){ flags.forEach(m=>m.uniforms.t.value=t); orbHalo.material.opacity=.75+Math.sin(t*2.2)*.25; lamps.forEach((h,i)=>h.material.opacity=.45+Math.sin(t*2+i)*.1);
+   glints.forEach(g=>{ const u=((t+g.ph)%g.per)/.7; const v=u<1?Math.sin(u*Math.PI):0; g.m.visible=v>.01; if(v>.01){ g.m.material.opacity=v; const k=g.s*(.4+v*.8); g.m.scale.set(k,k,1); g.m.material.rotation=t*.8; } });
    const P=sparks[0].geometry.attributes.position; for(let i=0;i<P.count;i++){ let y=P.array[i*3+1]+dt*.6; if(y>12) y=0; P.array[i*3+1]=y; } P.needsUpdate=true; }
   stepSparks(dt); stepCoins(dt,t,tall);
   burst=Math.max(0,burst-dt*2.4); burstS.visible=burst>.01; if(burstS.visible){ jewelPos(Math.max(0,lit-1),burstS.position); const b=.25+(1-burst)*.7; burstS.scale.set(b,b,1); burstS.material.opacity=burst; }

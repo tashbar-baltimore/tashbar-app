@@ -1,6 +1,6 @@
 # The Royal Road: picture order 6, course icons (2026-12-13)
 
-Sent by email to the HoS image account (address not written here) on 2026-12-13, with ycb-ic-math, ycb-ic-electives and ycb-ic-trades attached for style. Status: **ORDERED**, waiting.
+Sent by email to the HoS image account (address not written here) on 2026-12-13, with ycb-ic-math, ycb-ic-electives and ycb-ic-trades attached for style. Status: **ARRIVED** 2026-12-13, in the app.
 Asked for (HoS 2026-12-13): the courses inside Electives ("wood shop, fix it, sewing, knots, kitchen ... art, music, photography, piano, rhythm ... speaking and logic ... money, budgeting, study skills"), each a layer on the turning ring.
 Style: glossy 3D-rendered single object like the ycb-ic icons; 1024 x 1024 PNG, transparent; no people, hands, text, letters, numbers or other religions' symbols.
 

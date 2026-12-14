@@ -1,6 +1,6 @@
 # The Royal Road: picture order 5, The Arena room (2026-12-13)
 
-Sent by email to the HoS image account (address not written here) on 2026-12-13, with two style references attached (world-r-room-money, world-r-room-library from order 4). Status: **ORDERED**, waiting.
+Sent by email to the HoS image account (address not written here) on 2026-12-13, with two style references attached (world-r-room-money, world-r-room-library from order 4). Status: **ARRIVED** 2026-12-13, in the app.
 Asked for (HoS 2026-12-13): "Yeah, you can order that arena picture."
 Why: the left door is now The Arena; its room still shows the study-hall picture.
 

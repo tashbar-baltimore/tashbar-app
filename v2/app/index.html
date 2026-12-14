@@ -191,7 +191,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 const DEMO = new URLSearchParams(location.search).has('demo');
 const API = '__V2_API_URL__';
 const HALLS = [
- {id:'map', name:'The Arena', css:'#1E40AF', pic:'world-r-room-learning', ic:'/pics/ycw-ic-arena.webp', head:'/pics/world-r-room-learning.webp',
+ {id:'map', name:'The Arena', css:'#1E40AF', pic:'world-r-room-arena', ic:'/pics/ycw-ic-arena.webp', head:'/pics/world-r-room-arena.webp',
   lead:'Play against the other boys with what you learned.',
   /* HoS 2026-12-13: all learning goes through the middle door (each lesson's practice is its game; Chumash Lab and Torah Tracks join the
      Kodesh curriculum); "the arena is fine by itself", so this door is The Arena */
@@ -206,11 +206,11 @@ const HALLS = [
   lead:'Your trophies, your music, and notes from your rebbe.',
   rooms:[['Talk to my Rebbe','/pics/ycw-ic-talk.webp'],['Music','/pics/ycw-ic-music.webp'],['Olam Haba','/pics/ycw-ic-calm.webp'],['My trophies','/pics/ycw-ic-trophy.webp'],['My Passport','/pics/ycw-ic-passport.webp']]}];
 /* the courses inside Electives (HoS 2026-12-13). A fourth item true = this course still borrows a near icon; its own is in picture order 6 */
-const TRADES = [['Wood Shop','/pics/ycb-ic-trades.webp',null,true],['Fix It','/pics/ycb-ic-trades.webp',null,true],['Sewing','/pics/ycb-ic-trades.webp',null,true],['Knots','/pics/ycb-ic-trades.webp',null,true],['Kitchen','/pics/ycb-ic-canteen.webp',null,true]];
-const STUDIO = [['Art','/pics/ycw-ic-music.webp',null,true],['Music','/pics/ycw-ic-music.webp'],['Photography','/pics/ycw-ic-music.webp',null,true],['Piano','/pics/ycw-ic-music.webp',null,true],['Rhythm','/pics/ycw-ic-music.webp',null,true]];
-const THINKING = [['Speaking','/pics/ycw-ic-talk.webp',null,true],['Logic','/pics/ycw-ic-games.webp',null,true]];
-const LIFE = [['Money','/pics/ycw-ic-bank.webp'],['Budgeting','/pics/ycb-ic-store.webp',null,true],['Study Skills','/pics/ycb-ic-worksheet.webp',null,true]];
-const ELECTIVES = [['Trades','/pics/ycb-ic-trades.webp',TRADES],['Studio','/pics/ycw-ic-music.webp',STUDIO,true],['Thinking','/pics/ycb-ic-electives.webp',THINKING,true],['Life Skills','/pics/ycw-ic-skills.webp',LIFE,true]];
+const TRADES = [['Wood Shop','/pics/world-ic-woodshop.webp'],['Fix It','/pics/world-ic-fixit.webp'],['Sewing','/pics/world-ic-sewing.webp'],['Knots','/pics/world-ic-knots.webp'],['Kitchen','/pics/world-ic-kitchen.webp']];
+const STUDIO = [['Art','/pics/world-ic-art.webp'],['Music','/pics/ycw-ic-music.webp'],['Photography','/pics/world-ic-photography.webp'],['Piano','/pics/world-ic-piano.webp'],['Rhythm','/pics/world-ic-rhythm.webp']];
+const THINKING = [['Speaking','/pics/world-ic-speaking.webp'],['Logic','/pics/world-ic-logic.webp']];
+const LIFE = [['Money','/pics/ycw-ic-bank.webp'],['Budgeting','/pics/world-ic-budgeting.webp'],['Study Skills','/pics/world-ic-studyskills.webp']];
+const ELECTIVES = [['Trades','/pics/ycb-ic-trades.webp',TRADES],['Studio','/pics/world-ic-studio.webp',STUDIO],['Thinking','/pics/world-ic-thinking.webp',THINKING],['Life Skills','/pics/world-ic-lifeskills.webp',LIFE]];
 /* behind the middle door: the subjects (HoS 2026-12-13: "today's lesson ... the middle door also into this ... English, math, elective, vocational ... Kodesh");
    Vocational: ycb-ic-trades (the HoS allowed it here, 2026-12-13: "That's not a cross ... That's fine.") */
 const TODAY_ROOM = {id:'@today', name:"Today's Lesson", head:'/pics/world-r-room-today.webp',
