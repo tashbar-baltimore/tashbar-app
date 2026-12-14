@@ -13,3 +13,7 @@ Score with both gate-5 briefs, then the 3.1 additions:
 3. Fun and feel (3.1): "Would a 10-year-old choose this over free time?" Name the first moment he would stop, and what looks cheaper than the best game he plays at home. "Good for an educational game" is a fail.
 
 Give a 5 only if you cannot name one flaw; otherwise give 4 and name the flaw. For every score under 5 say exactly what to change (file, function, what). Reply with a score table and a numbered fix list, most important first. Do not edit any file.
+
+## Round 2 (2026-12-14)
+Round 1 failed (look 2, flat 1, feel 2, excitement 2, fun 2; correctness 5); the fixes are listed in HANDOFF.md ("Gate-2 review round 1"). You are a NEW reviewer: judge what is there now, not the old list.
+Out of scope for gate 2 (they are gate 3, already planned in HANDOFF.md NEXT 2): the lesson handoff, first-round teaching, server level order and rung tags. Core screens shared by every game (the question card, the miss card's strike, the end card's star line) are noted as OPEN; mention them only if a boy would be hurt.

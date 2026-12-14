@@ -16,11 +16,14 @@
 - Fixed from pictures: dark/black planks (light lacquer + emissive floor), untextured model parts painted, the crane read as a gallows (now a plank cart), brick piers now granite.
 - Art and sound orders: docs/games/designs/G-E1G-art-orders.md (NOT SENT yet; stand-ins in the game).
 
+- Gate-2 review round 1 (2026-12-14): FAIL (look 2, flat 1, feel 2, excitement 2, fun 2; correctness 5). Fixed in round 1: miss keeps his beam + ghost of the right beam; long misses capped at 3 planks past the cliff; landing drop/bounce/dust/plank-by-plank light + tick; kick on every right landing; no sparkle glitter; pier fixed (no clipping, stepped); rock islands (32 segments, noise), far islands lower and varied; landmarks per island, market island with stalls, flock, piers rising from stone 14; finale rainbow/lamps fixed; phone framing tighter, bigger cut-outs, contact shadows, sway; painted flat version with its own finale; island-chain map; sky words (Beams, "Your beam:", map); +? why picture uses the real total; harness greyscale/blur copies; monkey stays in the round; 3D timers stop when it goes flat.
+- NOT a game bug: "The Kingdom could not open" in the monkey run = the harness's stand-in server has no gcKingdom.
+
 ## NEXT (exact)
-1. Check look7 (normal, slow, monkey): no errors, monkey 5 min clean, slow run usable.
-2. Fresh gate-2 reviewer plays the sample (pictures + video) with the gate-5 briefs: fun 5, feel 5, broccoli test. Fix what it finds.
-3. Art orders SENT 2026-12-14 (thread 1a2732a6c6ac4a75): check the inbox; add arrivals to art/ with catalog rows.
-4. Gate 3: server changes in src/GameSky.js (level order per ladder, A7, FX, practices L02.*, FX target 2500) + tests (games.js, gameduel.js, dailyplan.js pin A1..S2), migration test; boss core change; C-FLOW handoff.
+1. Gate-2 review round 2 with a NEW reviewer (reviews/gate2-brief.md, pictures look9 + look10).
+2. Gate 3 (also what review 1 listed as gate-2 #2): lesson handoff from MATH.OPS.L02.04 SHOW ME (C-FLOW), first-round teaching (1+1 with the 2 key pulsing, then 2+2), GameSky.js level order A2,A4,A3,A1,A5,A6,A7 + rung tags + covers/skills incl. L02.*, A7 and FX levels, FX target 2500, tests (games.js, gameduel.js, dailyplan.js), migration test, boss core change.
+3. OPEN (core, not this game alone): the struck-through typed number on the miss card can misread (1 like 4); tests/lib/games.js pins the strike, so change it only with the core owner. Question card height (core). End card "Get a star for: 9 out of 10" (core).
+4. Art orders SENT 2026-12-14 (thread 1a2732a6c6ac4a75): check the inbox; add arrivals to art/ with catalog rows.
 
 ## Decided and why
 - Rebuild, not polish: the old mechanic fails D1 ("type, a stone appears"); the 2D canvas fails Look A / TASTE 22, 24.
