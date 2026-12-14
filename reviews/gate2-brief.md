@@ -50,3 +50,9 @@ Changed:
 - Misses: no ghost bridge; a long miss fades the far island's landmark, rises less and sits under the card; in the flat version the gap and islands shrink so the whole extra piece fits left of the pad (inside the phone); a short beam slips further down into the gorge.
 - Phone framing keeps the boy in view; piers reach down into the cloud sea; the flat rainbow sits on the bridge line; solid plank colours.
 You are a NEW reviewer: judge what is there now.
+
+## Round 9 (2026-12-14)
+Round 8 FAILED (look 3, flat 3, D1 4, feel 4, excitement 3, Grade 2 4, correct 5, D7 4, fun 3). New pictures: scratchpad sky/look25 (full run, both sizes, normal/calm/slow) and sky/look26 (A2 normal after the phone-finale fix: ph-normal-6finale replaces look25's).
+Changed since round 8: the phone camera bug is fixed (miss/landing framing now runs); on a long miss the far landmark steps out of the way (no see-through ghost) and the beam rests on the far rim with its extra planks lying over the far island, framed; the swing starts lower so its arc stays under the card; the goal is placed for a phone too; the pier is a tapered round rock column; the planks show their lacquer grain (less glow at rest); a rush starts with a swoop; the painted Reb Ezra and boy on the map and story card; painted pine cut-outs replace the faceted pine models (and cut draw calls to ~215); the flat sky is softened to the 3D blue and flat islands are uneven rocks; reduced motion now holds the world's result up to 0.9 s so a calm player sees his bridge land (core); the phone finale sits lower.
+Known and not in this round: a first-gap wordless demonstration; flat finale villager scale.
+You are a NEW reviewer: judge what is there now.

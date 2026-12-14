@@ -31,7 +31,7 @@
 - Round 5: FAIL (correct 3: flat missing piece always gold). Fixed (plank-by-plank colours, ghost lifted, solid glow, longer payoff, phone framing, 25-degree long miss, shorter piers, lower swing, no grey props, windy gaps). look18: plain 0, calls 227, no page errors.
 
 ## NEXT (exact)
-1. Gate-2 review round 8 with a NEW reviewer (brief Round 8, pictures look22 + look23). Round 7 FAILED (3,3,4,4,3,4,5,4,3); its fixes plus the goal on the horizon, the flow rush, the painted cast (art 8) and the waterfall (art 9) are in. Ship: every score >= 4 and correctness 5.
+1. Gate-2 review round 9 with a NEW reviewer (brief Round 9, pictures look25 + look26). Round 8 FAILED (3,3,4,4,3,4,5,4,3); its fixes, painted pines and the calm-hold core change are in. Ship: every score >= 4 and correctness 5. Still to do: first-gap wordless demo, flat finale villager scale.
    C-FLOW step 1 is its own PR: tashbar-baltimore/tashbar-app#1469 (branch claude/work-flow-C-FLOW-1).
 2. Gate 3 rest: C-FLOW handoff from the SHOW ME of MATH.OPS.L02.04 etc. ("game replaces practice"), first-round teaching (1+1 with the 2 key pulsing, then 2+2), masters gets the rung keys together with C-FLOW, Great Gap boss core change, handoff test.
 3. OPEN (core): question card height; end card "Get a star for: 9 out of 10"; map card opacity.
