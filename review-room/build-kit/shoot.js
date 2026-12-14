@@ -10,13 +10,18 @@ const p=await b.newPage({viewport:vp,deviceScaleFactor:1});const errs=[];
 p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 p.on('response',r=>{if(r.status()>=400)errs.push(r.status()+' '+r.url())});
 await p.goto('http://localhost:8768/#'+job+'-play');await p.waitForSelector('#scr .prog i',{state:'attached'});
+const MO=process.env.MOMENTS,mo={};const moment=async(k)=>{if(!MO||mo[k])return;mo[k]=1;await p.waitForTimeout(500);await (await p.$('#scr')).screenshot({path:`${MO}/${job}-after-${k}.png`})};
 const shot=new Set();let steps=0,done=false,wrongPick=0,wrongProof=0,lastKey='',askN=0;
-const idx=async()=>{const w=await p.$eval('#scr .prog i',e=>parseFloat(e.style.width));return Math.round(w*(n-1)/100)};
+const idx=async()=>p.evaluate(()=>window.__P.i);const cur=async()=>p.evaluate(()=>window.__P.S[window.__P.i]);let missTarget=null,missN=0,ftLine='';
 while(steps++<700){
-  const i=await idx(),s=S[i]||{};
+  const i=await idx(),s=(await cur())||{};
   for(const k of [s.type,String(i)]) if(want.includes(k)&&!shot.has(i)){shot.add(i);await p.waitForTimeout(700);
     await p.screenshot({path:`${out}/${job}-${String(i).padStart(2,'0')}-${s.type}${phone?'-phone':''}.png`,fullPage:true})}
-  if(await p.$('#scr [data-again]')){done=true;break}
+  if(s.type==='watch'&&await p.$('#scr [data-next]'))await moment('teach');
+  if(s.type==='check'&&!(await p.$('#scr .kfb')))await moment('check');
+  if(s.type==='page'&&(await p.$('#scr .kfb.ok'))&&(await p.$('#scr [data-next]'))&&!s.title&&s.ask&&(s.ask.choices||!(L.scenes||[]).some(x=>x.ask&&x.ask.choices)))await moment('practice');
+  if(await p.$('#scr [data-again]')){done=true;ftLine=await p.$eval('#scr',e=>((e.querySelector('.rnote')||{}).innerText||'').slice(0,60));break}
+  if(s.type==='because'){for(const key of ['a','p']){const list=key==='a'?s.answers:s.proofs;const bs=await p.$$('#scr [data-b'+key+']');if(!bs.length)continue;const tx=await Promise.all(bs.map(e=>e.getAttribute('data-b'+key)));let k=tx.indexOf(list.find(x=>x.ok).t);if(!s._m&&key==='a'){s._m=1;k=(k+1)%bs.length}await bs[k].click();await p.waitForTimeout(120);break}const nx2=await p.$('#scr [data-next]');if(nx2){await nx2.click()}continue}
   const nx=await p.$('#scr [data-next]');if(nx){await nx.click();askN=0;continue}
   const asks=s.asks||(s.ask?[s.ask]:[]);
   const picks=await p.$$('#scr [data-pick]:not([disabled])');
@@ -33,16 +38,16 @@ while(steps++<700){
     // the current ask: the first one whose proof phrase is not yet marked right
     const marked=await p.$$eval('#scr [data-w]',es=>es.map(e=>/right|show/.test(e.className)));
     let target=-1;
-    for(const a of asks){const ph=[].concat(a.proof||a.answer||[]).flatMap(x=>String(x).split('|'));
-      for(const phrase of ph){const pw=norm(phrase).split(' ');
-        for(let k=0;k+pw.length<=wn.length;k++){if(pw.every((w,j)=>wn[k+j]===w)){if(!marked[k]){target=k}break}}
-        if(target>=0)break}
+    const findP=phrase=>{const pw=norm(phrase).split(' ');for(let k=0;k+pw.length<=wn.length;k++)if(pw.every((w,j)=>wn[k+j]===w))return k;return -1};
+    for(const a of asks){const G=a.proofAll?[].concat(a.proof).map(g=>[].concat(g)):[[].concat(a.proof||a.answer||[]).flat(9)];
+      for(const g of G){const pos=g.flatMap(x=>String(x).split('|')).map(findP).filter(k=>k>=0);if(!pos.length||pos.some(k=>marked[k]))continue;target=pos[0];break}
       if(target>=0)break}
-    if(!wrongProof&&s.type!=='check'){const bad=wn.findIndex((w,k)=>w.length>3&&!marked[k]&&k!==target&&Math.abs(k-target)>6);
-      if(bad>=0){wrongProof=1;await ws[bad].click();await p.waitForTimeout(150);continue}}
+    const wantMiss=(asks.some(a=>a.twin)&&missN<2)?2:1;
+    if(wrongProof<wantMiss&&s.type!=='check'&&!(asks[0]||{}).solo){missN++;const bad=wn.findIndex((w,k)=>w.length>3&&!marked[k]&&k!==target&&Math.abs(k-target)>6);
+      if(bad>=0){wrongProof++;await ws[bad].click();await p.waitForTimeout(150);if(s.type==='page'&&!s.title)await moment('miss');continue}}
     await ws[target>=0?target:0].click();await p.waitForTimeout(150);continue}
   let did=false;
   for(const q of ['#scr [data-adde]','#scr [data-guess]','#scr [data-opt]']){const e=await p.$(q);if(e){await e.click();did=true;break}}
   if(!did)await p.waitForTimeout(500)}
-console.log(job,done?'REACHED END':'STUCK at '+(await idx()),'steps',steps,'wrongPick',wrongPick,'wrongProof',wrongProof,'errors',errs.length,JSON.stringify(errs.slice(0,4)));
+console.log(job,done?'REACHED END':'STUCK at '+(await idx()),'steps',steps,'wrongPick',wrongPick,'wrongProof',wrongProof,'errors',errs.length,ftLine,JSON.stringify(errs.slice(0,4)));
 await b.close()})();

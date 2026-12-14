@@ -1,0 +1,497 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 7. Strand 7 'Words and language', step 6. He reads most of the library article The Day the Dam Broke (the Johnstown flood of 1889) and the whole library poem After the Water, in their own words, and fills a word-and-sound file: a wall of water, the river took, We again and again, it's you. New for Grade 7: hyperbole, and how word choice and repeated sounds (repeated words, repeated first sounds, a long piled-up list, a short line) shape meaning and tone. Watch me uses 1.0's own camp lines once. Then a new story with help, and a last story alone.",
+ "meta": {
+  "jobId": "T-0049",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "7",
+  "unit": "Grade 7 · Reading Vocabulary",
+  "pathPosition": "Grade 7 reading, READ.VOC.L08.01, the first lesson of the Grade 7 vocabulary unit (it builds on READ.VOC.L06.02).",
+  "builder": "Claude Code session b1 (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "READ.VOC.L08.01",
+   "title": "Beyond Literal",
+   "sourceFile": "src/U_G7_READ_VOC.html",
+   "sourceVersion": "tashbar-app local checkout @ b9251ae, 2026-12-14",
+   "seenHow": "source only; no live playthrough"
+  }
+ },
+ "skill": {
+  "iCan": "I can show how a writer's word choices and repeated sounds shape the meaning and tone of an article or a poem, with proof.",
+  "buildsOn": [
+   "T-0048 READ.VOC.L07.06 The Wind Whispered (Grade 6 step of this ladder: a word's feeling and tone)",
+   "T-0047 What the Saying Means (Grade 5: figurative language and what it adds)"
+  ],
+  "ladderStep": "Ladder 'Words and language' (word meaning in context, figurative language, tone; Common Core RL.x.4, L.x.4-5), Grades 2 to 8. G2 T-0044, G3 T-0045, G4 T-0046, G5 T-0047, G6 T-0048 word feeling and tone. Grade 7 (this lesson, RL.7.4 and RI.7.4, L.7.5a): hyperbole, and how word choice and repeated sounds shape meaning and tone. Next, Grade 8: T-0050 word play, irony and allusion.",
+  "notThisLesson": [
+   "rhyme scheme and meter by name (only what the sounds do)",
+   "the argument of the article (who was to blame)",
+   "irony and puns (Grade 8, T-0050)"
+  ]
+ },
+ "book": {
+  "title": "The Day the Dam Broke (article) and After the Water (poem)",
+  "texts": [
+   "C68.DIS.01",
+   "C68.DIS.06"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Neither text has pictures of its own. Library photos stand in; one picture order is in the lesson."
+ },
+ "caseCard": {
+  "title": "Words and sounds file",
+  "slots": [
+   {
+    "id": "wall",
+    "icon": "what",
+    "label": "wall of water:"
+   },
+   {
+    "id": "took",
+    "icon": "when",
+    "label": "the river took:"
+   },
+   {
+    "id": "we",
+    "icon": "who",
+    "label": "We, We, We:"
+   }
+  ]
+ },
+ "doneLabel": "Your words and sounds file",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "read-lit-flooded-creek",
+   "alt": "Two boys in kippahs stop at a wide, rushing brown creek in a forest.",
+   "title": "Every word, and every sound, on purpose",
+   "say": "A writer picks each word, and even each sound, on purpose. Read a news article about a great flood. Then read a poem about the morning after. See how the words and sounds shape what you feel.",
+   "button": "Open the article"
+  },
+  {
+   "type": "tip",
+   "say": "How to read a word choice",
+   "pic": "yellow-pencil-on-notebook",
+   "alt": "A yellow pencil lying on an open notebook.",
+   "rows": [
+    {
+     "slot": "what",
+     "say": "Find what stands out: a strong word, a huge stretch, or a word or sound said again and again."
+    },
+    {
+     "slot": "glass",
+     "say": "A huge stretch that can’t be true is hyperbole. Repeated words and first sounds build a beat."
+    },
+    {
+     "slot": "who",
+     "say": "Ask why the writer chose it. What does it make you see, hear or feel? That is its effect on meaning and tone. Prove it."
+    }
+   ],
+   "button": "Show me"
+  },
+  {
+   "type": "watch",
+   "pic": "tents-in-meadow-campsite",
+   "alt": "Orange tents set up in a green meadow at a campsite by a forest.",
+   "text": "Moshe wrote about his first night at camp. “I hiked a thousand miles to get here. The lake was a mirror. All night, the wind tugged and tugged at our tent: tap, tap, tap.”",
+   "say": "Watch me ask why each word and sound was chosen.",
+   "demo": [
+    {
+     "say": "A thousand miles? Can it be true? No. A huge stretch is hyperbole. It says: the hike felt very long.",
+     "mark": "I hiked a thousand miles"
+    },
+    {
+     "say": "Mirror is a metaphor. It makes me see still, shining water. The tone is calm.",
+     "mark": "The lake was a mirror."
+    },
+    {
+     "say": "Tugged is what a person does when he pulls. Tugged and tugged: said twice, the pulling goes on and on.",
+     "mark": "the wind tugged and tugged at our tent:"
+    },
+    {
+     "say": "Tap, tap, tap. I can hear the night. Now the calm tone turns restless. Every word and sound did a job.",
+     "mark": "tap, tap, tap."
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "brown-rushing-river",
+   "alt": "Fast brown water rushing and splashing.",
+   "text": "On the afternoon of May 31, 1889, a wall of water as tall as a three-story building rushed down a narrow valley in western Pennsylvania. Within an hour, it had destroyed most of the city of Johnstown. More than 2,200 people lost their lives. It remains one of the deadliest disasters in American history, and one of the most important lessons in why the work of engineers matters.",
+   "ask": {
+    "q": "Why does the writer call it a wall of water, and not a lot of water?",
+    "choices": [
+     "A wall is tall and solid. Nothing could stand against it.",
+     "A wall is made of bricks.",
+     "It was only a small wave."
+    ],
+    "answer": "A wall is tall and solid. Nothing could stand against it.",
+    "proof": [
+     "it had destroyed most of the city of Johnstown."
+    ],
+    "pickHint": "Picture a wall coming at you. Then read what it did within an hour.",
+    "hint": "Tap what the water did within an hour.",
+    "slot": "wall",
+    "fill": "solid, unstoppable"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "river-dam-water-rushing",
+   "alt": "A big dam with water pouring through its gates.",
+   "text": "The lake was held back by the South Fork Dam, a long wall of earth and rock built years earlier to store water for a canal. When the canal closed, the dam was sold. In time, it was bought by a club of wealthy businessmen from Pittsburgh, who turned the lake into a private summer resort. They lowered the top of the dam so that a road for carriages could run across it. They put screens over the spillway, the channel that lets extra water flow out safely, to keep their fish from escaping. Their repairs were done cheaply, with mud, rocks and straw instead of careful engineering. People in the valley worried about the dam for years. Some joked that one day it would break. Few believed it really would.",
+   "ask": {
+    "q": "Their repairs were done with mud, rocks and straw. What do those words make you think of the dam?",
+    "choices": [
+     "It was weak and careless, a danger waiting to happen.",
+     "It was strong and well built.",
+     "It was made for fish to swim in."
+    ],
+    "answer": "It was weak and careless, a danger waiting to happen.",
+    "proof": [
+     "People in the valley worried about the dam for years."
+    ],
+    "pickHint": "Would you build a dam with straw? Read how the people in the valley felt.",
+    "hint": "Tap how the people in the valley felt about the dam."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "rain-shafts-dark-cloud",
+   "alt": "A big dark cloud with gray streaks of rain falling from it.",
+   "text": "At the end of May 1889, a huge storm dropped six to ten inches of rain on the region in one day. The lake rose fast. Workers at the dam dug frantically to cut a new spillway and pull out the fish screens, but the screens were clogged with branches. By the early afternoon, water was pouring over the top of the dam.",
+   "ask": {
+    "q": "Workers dug frantically. What does frantically add?",
+    "choices": [
+     "They dug fast and in a panic, because time was running out.",
+     "They dug slowly and calmly.",
+     "They dug for fun."
+    ],
+    "answer": "They dug fast and in a panic, because time was running out.",
+    "proof": [
+     "By the early afternoon, water was pouring over the top of the dam."
+    ],
+    "pickHint": "Frantic people are scared and rushing. Read what was happening to the water.",
+    "hint": "Tap what the water was doing by the early afternoon."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "storm-fallen-tree-house",
+   "alt": "A big tree pulled up by its roots, lying beside a house.",
+   "text": "That day, messages were sent down the telegraph line to warn Johnstown that the dam might fail. But warnings about the dam had come before, almost every spring, and nothing had happened. Many people did not take this one seriously. Some were already on the upper floors of their homes because of the ordinary flood in the streets, and they thought they were safe. At about three o'clock, the dam gave way.\n\nTwenty million tons of water rushed down the valley. It swept up trees, houses, railroad cars and barbed wire from a wire factory, and it grew into a moving wall of wreckage. People in its path heard a roar like thunder. Some climbed onto rooftops and floating pieces of houses. At a stone railroad bridge below the city, the wreckage piled up into a huge jam, and many people were trapped there.",
+   "ask": {
+    "q": "Why does the writer pile up a long list of what the water carried?",
+    "choices": [
+     "The list piles up, the way the wreckage piled up.",
+     "The writer wants a shopping list.",
+     "Only a few small things were lost."
+    ],
+    "answer": "The list piles up, the way the wreckage piled up.",
+    "proof": [
+     "and it grew into a moving wall of wreckage."
+    ],
+    "pickHint": "Read the list slowly: trees, houses, railroad cars, wire. What did all of it become?",
+    "hint": "Tap what the water grew into."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "old-carpentry-workshop",
+   "alt": "An old workshop with workbenches, wood and tools.",
+   "text": "Rebuilding took years. The steel mills reopened within weeks, because the city needed work and wages to survive. New houses, schools and shops went up. Many families who had lost everything chose to stay, saying that Johnstown was their home and they would build it again. Neighbors who had survived took in families who had not. Children went back to school in tents and borrowed buildings.\n\nToday, a national memorial stands on the hillside where the dam once was. Visitors can stand where the water broke through and look down the valley toward Johnstown. The lesson of that day is not only that nature is powerful. It is that people who build something that others depend on have a responsibility to build it well, to check it carefully, and to listen when others warn that something is wrong.",
+   "ask": {
+    "q": "Families who had lost everything chose to stay. Why chose, and not had to?",
+    "choices": [
+     "It shows they were brave and loyal: Johnstown was home.",
+     "It shows they had nowhere else to go.",
+     "It shows they did not care."
+    ],
+    "answer": "It shows they were brave and loyal: Johnstown was home.",
+    "proof": [
+     "saying that Johnstown was their home and they would build it again."
+    ],
+    "pickHint": "Chose means they could have left. Read why they stayed.",
+    "hint": "Tap what the families said."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g7-essay-storm-branch",
+   "alt": "A man and a boy on a rowhouse porch look at a street full of fallen branches after a storm.",
+   "text": "After the Water\n\nThe river took the bridge at night,\nthe bakery, the school,\nthe bench where Zaidy sat each day\nbeside the shady pool.\n\nIt took the photographs, the chairs,\nthe seforim on the shelf.\nIt left the mud, and left the town\nto find its way itself.",
+   "ask": {
+    "q": "Why does the poet say the river took the bridge, and not flooded it?",
+    "choices": [
+     "It makes the river a thief that carried off what they loved.",
+     "It shows the river was polite.",
+     "It means the river borrowed the bridge."
+    ],
+    "answer": "It makes the river a thief that carried off what they loved.",
+    "proof": [
+     "It took the photographs, the chairs,\nthe seforim on the shelf."
+    ],
+    "pickHint": "Who takes things? Read what else the river took. Were they things people loved?",
+    "hint": "Tap the line that tells what else the river took.",
+    "slot": "took",
+    "fill": "like a thief"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "broom-sweeping-leaves",
+   "alt": "A broom sweeping a pile of dry leaves.",
+   "text": "At dawn the neighbors came with brooms,\nwith buckets, bread and tea.\nA boy I'd never spoken to\nbegan to work with me.\n\nWe scraped the floors. We hauled the wood.\nWe sorted what was found.\nWe sang the way my father sings\nwhen hope is hard to sound.",
+   "ask": {
+    "q": "We scraped. We hauled. We sorted. What does starting with We, again and again, add?",
+    "choices": [
+     "A steady beat of hard work, done together.",
+     "It shows only one boy worked.",
+     "It makes the work sound quick and easy."
+    ],
+    "answer": "A steady beat of hard work, done together.",
+    "proof": [
+     "A boy I'd never spoken to\nbegan to work with me."
+    ],
+    "pickHint": "Who is We? Read who began to work with him.",
+    "hint": "Tap the lines about the boy who joined him.",
+    "slot": "we",
+    "fill": "work, together"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "muddy-leather-work-boots",
+   "alt": "A pair of old work boots covered in mud.",
+   "text": "They say the water rose ten feet.\nThey say it rose in an hour.\nThey say a town is only stone,\nand stone gives way to power.\n\nBut I have seen what rivers miss,\nwhat flood can never take:\nthe hands that reach, the hands that hold,\nthe hands that help remake.",
+   "ask": {
+    "q": "The hands that reach, the hands that hold, the hands that help. What do the repeated words and h sounds do?",
+    "choices": [
+     "They build a strong, steady beat, so the helping hands feel stronger than the flood.",
+     "They make the poem sound silly.",
+     "They show the hands were tired."
+    ],
+    "answer": "They build a strong, steady beat, so the helping hands feel stronger than the flood.",
+    "proof": [
+     "the hands that reach, the hands that hold,\nthe hands that help remake."
+    ],
+    "pickHint": "Read the lines aloud. Hear the h, h, h. Now read what flood can never take.",
+    "hint": "Tap the lines with the hands."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "truss-bridge",
+   "alt": "An old iron bridge crossing a river.",
+   "text": "So when they build the bridge again,\nand paint the school bright blue,\nI'll know that what was strongest here\nwas never stone. It's you.",
+   "ask": {
+    "q": "The poem ends: It's you. What tone does this short ending set?",
+    "choices": [
+     "Warm and thankful: the people mattered most.",
+     "Angry at the river.",
+     "Sad and hopeless."
+    ],
+    "answer": "Warm and thankful: the people mattered most.",
+    "proof": [
+     "I'll know that what was strongest here\nwas never stone."
+    ],
+    "pickHint": "What did the town think was strong? What does the poet say was strongest?",
+    "hint": "Tap what the poet says was strongest."
+   }
+  },
+  {
+   "type": "solved",
+   "say": "You showed how each word and sound did its job!",
+   "stamp": "Words and sounds solved!",
+   "pic": "g4-bridge-cover",
+   "alt": "In a school gym, boys and grown-ups lean around a long bridge built of craft sticks."
+  },
+  {
+   "type": "case",
+   "title": "New story: The long climb",
+   "pic": "blue-school-backpack",
+   "alt": "A blue school backpack full of pencils and supplies.",
+   "text": "Dovid's backpack weighed a ton. Up the hill he huffed and puffed: step, step, stop. Step, step, stop. At the top, he dropped it with a thud and flopped onto the grass.",
+   "asks": [
+    {
+     "q": "His backpack weighed a ton. What does that stretch tell you?",
+     "choices": [
+      "It felt very, very heavy to him.",
+      "It really weighed two thousand pounds.",
+      "It was empty and light."
+     ],
+     "answer": "It felt very, very heavy to him.",
+     "proof": [
+      "he dropped it with a thud and flopped onto the grass."
+     ],
+     "pickHint": "Could a boy carry a real ton? Read what he did at the top.",
+     "hint": "Tap what Dovid did at the top.",
+     "slot": "ton",
+     "icon": "what",
+     "label": "weighed a ton:"
+    },
+    {
+     "q": "Step, step, stop. Why say those sounds again?",
+     "choices": [
+      "You hear how slow and tired his climb was.",
+      "It shows he ran up fast.",
+      "It is a song he sang."
+     ],
+     "answer": "You hear how slow and tired his climb was.",
+     "proof": [
+      "he huffed and puffed:"
+     ],
+     "pickHint": "Say it aloud: step, step, stop. Is it fast or slow? Read how he was breathing.",
+     "hint": "Tap how Dovid was breathing.",
+     "slot": "sound",
+     "icon": "glass",
+     "label": "step, step, stop:"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last story. You do it alone!",
+   "unseen": true,
+   "pic": "read-lit-siyum-balcony",
+   "alt": "Two boys watch a siyum from a high balcony while men dance below.",
+   "picAfter": true,
+   "text": "At the siyum, the hall was a sea of smiles. Rebbi read the last line slowly, word by word by word. Then the whole room sang, louder and louder and louder, until the windows shook.",
+   "asks": [
+    {
+     "q": "The hall was a sea of smiles. What does that show?",
+     "choices": [
+      "Happy faces filled the whole room.",
+      "The hall was flooded with water.",
+      "Only a few boys were happy."
+     ],
+     "answer": "Happy faces filled the whole room.",
+     "proof": [
+      "Then the whole room sang,"
+     ],
+     "slot": "sea",
+     "icon": "what",
+     "label": "sea of smiles:"
+    },
+    {
+     "q": "Word by word by word. What does the repeated word do?",
+     "choices": [
+      "It slows you down, the way Rebbi read.",
+      "It makes the reading sound rushed.",
+      "It shows Rebbi forgot the words."
+     ],
+     "answer": "It slows you down, the way Rebbi read.",
+     "proof": [
+      "Rebbi read the last line slowly, word by word by word."
+     ],
+     "slot": "word",
+     "icon": "glass",
+     "label": "word by word:"
+    },
+    {
+     "q": "Until the windows shook. What is that, and what does it add?",
+     "choices": [
+      "A stretch: the singing was very loud and full of joy.",
+      "True: the windows broke.",
+      "A stretch: the room was quiet."
+     ],
+     "answer": "A stretch: the singing was very loud and full of joy.",
+     "proof": [
+      "Then the whole room sang, louder and louder and louder, until the windows shook."
+     ],
+     "slot": "shook",
+     "icon": "who",
+     "label": "windows shook:"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can show how a writer’s words and sounds shape what you feel!",
+   "pic": "read-flu-counting-thunder",
+   "alt": "A father and two boys watch a summer storm from the window on Friday night."
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's story",
+  "unseen": true,
+  "pic": "row-of-yellow-buses",
+  "alt": "A long row of yellow buses parked under trees.",
+  "picAfter": true,
+  "text": "The old bus crawled up the hill. Inside, forty boys waited, and waited, and waited. “We’ll get there next year,” Shmuel sighed.",
+  "asks": [
+   {
+    "q": "Why does the writer say the bus crawled?",
+    "choices": [
+     "It went very slowly.",
+     "It had legs.",
+     "It went very fast."
+    ],
+    "answer": "It went very slowly.",
+    "proof": [
+     "forty boys waited, and waited, and waited."
+    ],
+    "slot": "crawl",
+    "icon": "what",
+    "label": "crawled:"
+   },
+   {
+    "q": "We’ll get there next year. What is it, and why say it?",
+    "choices": [
+     "A stretch, to show the ride felt endless.",
+     "A true plan for next year.",
+     "A promise from the driver."
+    ],
+    "answer": "A stretch, to show the ride felt endless.",
+    "proof": [
+     "Shmuel sighed."
+    ],
+    "slot": "year",
+    "icon": "glass",
+    "label": "next year:"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "Every screen has a picture. Neither text has pictures of its own. From the school art library: a flooded creek (hook), a pencil on a notebook (tip), tents at camp (watch me, 1.0's own picture), rushing brown water, a dam, a dark rain cloud, a fallen tree by a house, a workshop, a street after a storm, a broom, muddy boots, an old iron bridge, the crew's craft-stick bridge (solved), a backpack, a siyum, a family watching a storm (done), yellow buses. No new photos. The dam photo is a modern concrete dam, a stand-in for the earth dam of 1889; the order below would show the poem itself.",
+  "orders": [
+   {
+    "for": "After the Water, stanzas 3-4",
+    "order": "Morning after a flood on a small-town street: men and boys in kippahs with brooms, buckets and wheelbarrows carry out wet chairs and mud; a boy hands a bucket to a boy he does not know. Boys and men only, no words or signs."
+   }
+  ]
+ },
+ "credits": [
+  "Article: The Day the Dam Broke (Tashbar original, texts/C68/C68.DIS.01), in its own words; four paragraphs are left out (the town, the help, the law and the new study).",
+  "Poem: After the Water (Tashbar original, texts/C68/C68.DIS.06), complete.",
+  "Pictures: art library (Pixabay and school-made; licences in art/CATALOG.md).",
+  "Watch me: 1.0's own camp lines (I hiked a thousand miles, the lake was a mirror, the wind tugged at our tent). Backpack, siyum and bus stories: written for this lesson from 1.0's own examples (my backpack weighs a ton)."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Word choice and sound come back in every poem and article. A short daily round: one line, what stands out (a stretch, a strong word, a repeated sound), and what it does to the meaning or the tone."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

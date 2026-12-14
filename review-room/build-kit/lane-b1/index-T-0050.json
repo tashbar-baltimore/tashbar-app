@@ -1,0 +1,146 @@
+{
+ "job": "T-0050",
+ "file": "lessons/T-0050.json",
+ "subject": "Reading",
+ "grade": "8",
+ "unit": "Grade 8 · Reading Vocabulary",
+ "kind": "Story Case",
+ "title": "Irony, Word Play and Allusion: words that do two jobs",
+ "from1": "READ.VOC.L09.04 “Irony and Puns”",
+ "version": 1,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Grade 8 step, the top of the “Words and language” ladder. He reads Akiva's whole graduation speech The Last Edition and the whole Beacon scene Proved and Guessed, and fills a two-jobs file: one issue at a time, the last edition, Good. Now do it better. New for Grade 8: verbal irony, puns and word play, callbacks and allusion, and what each adds. Then a new story with help, and a last story alone.",
+ "changes": [
+  "He finds irony and word play inside a real speech and a real scene, not a list of jokes.",
+  "New for Grade 8: word play that carries a big idea (one issue at a time; The Last Edition), a callback (Good. Now do it better.), sharp questions and witty answers, and allusion (Dovid and Golyas, the patience of Hillel).",
+  "Every question asks what it really says and why the writer said it that way.",
+  "Every question is pick and prove.",
+  "Watch me uses 1.0's own lines (What lovely weather, the baker's dough, a Dovid and Golyas match), once.",
+  "The last check is a story he has never seen, no hints: verbal irony, an allusion, and why the speaker joked."
+ ],
+ "kept": [
+  "The same skill and path place (after READ.VOC.L09.03 Clue Strategies).",
+  "1.0's rule: verbal irony flips the meaning; a pun doubles it; keep humor kind.",
+  "1.0's examples: What lovely weather, the baker and the dough, the math book's problems, Great start to the trip; and from 1.0's Allusions lesson, a Dovid and Golyas match and the patience of Hillel."
+ ],
+ "open": [
+  "Allusion is taught in 1.0's own lesson (READ.VOC.L08.05 Allusions, Grade 7). v1 adds it here because the ladder step names it; a reviewer may prefer it only in L08.05.",
+  "Proved and Guessed is a Grade 6 library scene from The Beacon and the Locked Archive; it shows only chapter 2's set-up and does not give away the mystery.",
+  "One sentence of the speech is longer than 25 words; it is left in its own words.",
+  "The speech has no pictures of its own; one picture order (Akiva at the lectern) is in the lesson.",
+  "The sports page, bus and ink stories were written for this lesson and need a fairness check."
+ ],
+ "before": {
+  "teach": {
+   "text": "A riddle hook (I used to be a banker, but I lost interest), a fill-in (Soaked by the rain, Yoni said...), cards on verbal irony and puns, and a card on keeping humor kind.",
+   "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+  },
+  "practice": {
+   "text": "Match terms to meanings; sort lines into irony or pun; Mistake Detective; build why the dough joke is a pun; tap every line of verbal irony; build Mr. Gross's line of irony.",
+   "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+  },
+  "miss": {
+   "text": "A fixed how-to line for each item (Irony flips. A pun doubles.).",
+   "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+  },
+  "check": {
+   "text": "No separate check: the last practice item ends the lesson.",
+   "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0050-after-teach.png",
+   "note": "Watch me, once: What lovely weather is verbal irony; a Dovid and Golyas game is an allusion; the baker's dough is a pun. Each time: what does it really say, and why say it this way?"
+  },
+  "practice": {
+   "note": "The speech ends with Mr. Gross's words, Good. Now do it better: he picks what they mean now (keep growing all your life) and taps where the boys are going next."
+  },
+  "miss": {
+   "note": "He picked one meaning of issue. The hint: read about their first issues. Were they papers? Did they have problems?"
+  },
+  "check": {
+   "img": "shots/T-0050-after-check.png",
+   "note": "Last story, alone: Great start to the trip after the bus breaks down, and the patience of Hillel. What it really means, what the allusion says, and why Yoni joked. No hints, the picture hidden until he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught verbal irony and puns with good lines, but as sorts and matches, and with no check he does alone. v1 has him catch words doing two jobs in a real speech and a real scene, explain what each adds, prove it, and then do it alone on a new story. Ready for review.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 8 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: naming irony and puns",
+     "Yes: irony, word play and allusion, and their effect",
+     "Word play, irony and allusion and their effect on meaning and tone (RL.8.4, L.8.5)"
+    ],
+    [
+     "Reading",
+     "Single lines",
+     "About 810 words: a speech, a scene and 2 new stories",
+     "Whole Grade 8 texts"
+    ],
+    [
+     "Questions",
+     "Matches, sorts, builds",
+     "13 questions, all pick and prove",
+     "Each effect proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "None",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 8 minutes",
+     "About 16 minutes",
+     "One Grade 8 lesson"
+    ],
+    [
+     "Pictures",
+     "Emoji",
+     "Beacon cast and newsroom art on every screen (one order)",
+     "Pictures that show each page"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Most questions ask why the writer said it that way, the hardest question on this ladder."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 16 minutes by the checker (813 words at 125 a minute, 15 questions)."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 Clue Spotter, G3 Literal or Not, G4 As Brave as a Lion, G5 What the Saying Means, G6 The Wind Whispered, G7 Beyond Literal, G8 Irony and Puns (this, the top step)."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Speech: The Last Edition; scene: Proved and Guessed (Tashbar originals).",
+     "Pictures: art library (school-made Beacon art, Pixabay; licences in art/CATALOG.md).",
+     "Watch me lines from 1.0. New stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}

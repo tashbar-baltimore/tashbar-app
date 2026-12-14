@@ -1,0 +1,480 @@
+{
+ "templateVersion": 4,
+ "kind": "story-case",
+ "NOTE": "DRAFT of the new Unit 1 mystery for T-0001 (audit 2026-12-14, Part C). Not playable until its pictures (order G2-CUP, docs/art-orders/G2-CUPCAKE.md) arrive. Every word is in the Grade 2 Unit 1 decoding (Grade 1 patterns plus open/closed syllables, ro-bot words and silent e in long words) or is a common sight word; no air/are/ear, aw/au/al, ew/ue/ui, -le, -dge or -tch words. At most 20 words a page and 8 words a sentence.",
+ "meta": {
+  "jobId": "T-0001",
+  "version": "5-next",
+  "status": "DRAFT, waiting for pictures",
+  "grade": "2",
+  "subject": "READ",
+  "lastChanged": "2026-12-14"
+ },
+ "skill": {
+  "iCan": "I can find who, what, where and when in a story, even when it says he or it."
+ },
+ "caseCard": {
+  "title": "Who took the cupcake?",
+  "slots": [
+   {
+    "id": "when",
+    "label": "When?"
+   },
+   {
+    "id": "what",
+    "label": "Clue:"
+   },
+   {
+    "id": "who",
+    "label": "Who?"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "g2-cup-cover",
+   "order": "G2-CUP",
+   "alt": "",
+   "title": "The Pink Cupcake",
+   "say": "A cupcake is missing. Who took it? A good detective finds who, what, where and when.",
+   "button": "Open the case"
+  },
+  {
+   "type": "tip",
+   "say": "How a detective reads",
+   "rows": [
+    {
+     "slot": "who",
+     "say": "Who is a person. He or it points back to a name."
+    },
+    {
+     "slot": "where",
+     "say": "Where is a place: on, in, at."
+    },
+    {
+     "slot": "when",
+     "say": "When is a time: at lunch, on Sunday."
+    }
+   ],
+   "button": "Let's read",
+   "pic": "magnifying-glass-wooden-handle",
+   "alt": "A magnifying glass with a wooden handle."
+  },
+  {
+   "type": "page",
+   "title": "Quick review",
+   "pic": "g2-cup-review",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "Eli has a red cap. He likes it a lot.",
+   "ask": {
+    "q": "Who likes the red cap?",
+    "answer": "Eli",
+    "hint": "He points back to a name.",
+    "showWhy": "Eli has a red cap. He likes it. He is Eli.",
+    "kind": "review (Grade 1): who + he"
+   }
+  },
+  {
+   "type": "watch",
+   "pic": "g2-cup-watch",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "It was Friday. Abba was home. He had a big plan.",
+   "say": "Watch me find when, and who he is.",
+   "demo": [
+    {
+     "say": "When? I look for a time word.",
+     "mark": "Friday."
+    },
+    {
+     "say": "Who is he? I look back for a name.",
+     "mark": "Abba"
+    },
+    {
+     "say": "So: on Friday, Abba had a big plan.",
+     "mark": "Friday.|Abba"
+    }
+   ],
+   "fill": {
+    "slot": "when",
+    "with": "Friday"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p1",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "Abba made six cupcakes. Three were pink. Three were green. He set them on the bench.",
+   "ask": {
+    "q": "Who put the cupcakes on the bench?",
+    "answer": "Abba",
+    "hint": "He points back to a name. Read the sentence before he.",
+    "showWhy": "Abba made them. He set them on the bench. He is Abba.",
+    "kind": "who + he, other words",
+    "twin": {
+     "text": "Dov had a big kite. He gave it to Ari.",
+     "q": "Who gave Ari a gift?",
+     "answer": "Dov",
+     "hint": "He points back to a name. Read the sentence before he."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p2",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "At lunch, Eli ran in from the yard. He went to the bench. One pink cupcake was gone!",
+   "ask": {
+    "q": "When did Eli find out one was missing?",
+    "answer": "At lunch",
+    "hint": "When is a time. Look for a time word, like at lunch.",
+    "showWhy": "At lunch is a time. That is when.",
+    "slot": "when",
+    "fill": "at lunch",
+    "kind": "when, other words"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p3",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "Eli looked at the plate. It had a dab of pink frosting. A pink trail went to the den.",
+   "ask": {
+    "q": "What was on the plate? It is a clue!",
+    "answer": "a dab of pink frosting",
+    "also": [
+     "pink frosting"
+    ],
+    "hint": "It points back to a thing. What did it have?",
+    "showWhy": "It is the plate. It had a dab of pink frosting.",
+    "slot": "what",
+    "fill": "pink frosting",
+    "clue": true,
+    "kind": "what + it (clue)"
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p4",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "Eli went into the den. Shmuli sat on the rug. He was reading a book.",
+   "ask": {
+    "q": "Where was Shmuli?",
+    "answer": "on the rug",
+    "hint": "Where is a place. Look for a place word, like on or in.",
+    "showWhy": "Shmuli sat on the rug. That is a place.",
+    "kind": "where"
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p5",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "“Did you take a cupcake?” asked Eli. “Not me,” said Shmuli. “I only like the green ones.”",
+   "ask": {
+    "q": "What kind of cupcake does Shmuli like?",
+    "answer": "the green ones",
+    "also": [
+     "green ones"
+    ],
+    "hint": "I points back to the one talking. Who is talking, and what does he like?",
+    "showWhy": "Shmuli says, “I only like the green ones.”",
+    "kind": "what + I, other words"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p6",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "Then Eli spotted Hop, his pet. Hop sat on the sofa. He had pink on his nose!",
+   "ask": {
+    "q": "Who had pink on his nose?",
+    "answer": "Hop",
+    "hint": "He points back to a name. Read the sentence before he.",
+    "showWhy": "Hop sat on the sofa. He had pink on his nose. He is Hop.",
+    "clue": true,
+    "kind": "who + he (clue)",
+    "twin": {
+     "text": "Mo spotted the cat. It sat on his bed.",
+     "q": "Where did the cat sit?",
+     "answer": "on his bed",
+     "hint": "It points back to the cat. Look for a place word."
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "suspects",
+   "title": "Who took the pink cupcake?",
+   "say": "Look at your clues. Who do you think it is?",
+   "defaultClues": [
+    "pink frosting"
+   ],
+   "extraClues": [
+    "one pink cupcake is gone"
+   ],
+   "choices": [
+    {
+     "id": "shmuli",
+     "pic": "g2-cup-sus-shmuli",
+     "say": "Shmuli",
+     "reply": "Shmuli said he only likes the green ones. The one that is gone is pink."
+    },
+    {
+     "id": "hop",
+     "pic": "g2-cup-sus-hop",
+     "say": "Hop",
+     "reply": "Good clue! Hop had pink on his nose. Turn the page."
+    },
+    {
+     "id": "abba",
+     "pic": "core-f-cast-abba",
+     "say": "Abba",
+     "reply": "Abba made the cupcakes. Why would he take one? Turn the page and see."
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p8",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "“Hop, did you take it?” asked Eli. But Hop is not big. He can not jump up on the bench.",
+   "ask": {
+    "q": "What can Hop not do?",
+    "answer": "jump up on the bench",
+    "hint": "He points back to Hop. What can he not do?",
+    "showWhy": "Hop is not big. He can not jump up on the bench.",
+    "kind": "what + he"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p9",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "Just then, Abba came in. He had a plate in his hand. On it was the pink cupcake!",
+   "ask": {
+    "q": "Who had the pink cupcake?",
+    "answer": "Abba",
+    "hint": "He and it point back. Who came in, and what was on the plate?",
+    "showWhy": "Abba came in. He had a plate. On it was the pink cupcake.",
+    "slot": "who",
+    "fill": "Abba",
+    "kind": "who + he + it, two sentences"
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p10",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "“It is for Zeidy,” said Abba. “He is sick in bed. Pink is his best!”",
+   "ask": {
+    "q": "Who is the pink cupcake for?",
+    "answer": "Zeidy",
+    "also": [],
+    "hint": "Who is it for? Look at what Abba says.",
+    "showWhy": "Abba says, “It is for Zeidy.” He is sick, and pink is his best.",
+    "kind": "who, other words"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p11",
+   "order": "G2-CUP",
+   "alt": "",
+   "text": "Hop sat by Abba at ten. He got pink frosting on his nose. Then he hopped to the den.",
+   "ask": {
+    "q": "When did Hop get pink on his nose?",
+    "answer": "at ten",
+    "hint": "When is a time. Look for a time word.",
+    "showWhy": "Hop sat by Abba at ten. That is when he got pink on his nose.",
+    "kind": "when + he, two sentences"
+   },
+   "picAfter": true
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "g2-cup-p10",
+   "alt": "",
+   "q": "Who took the pink cupcake? Say it with proof.",
+   "answers": [
+    {
+     "t": "Abba took the pink cupcake",
+     "ok": true
+    },
+    {
+     "t": "Hop took the pink cupcake",
+     "why": "Hop is not big. He can not jump up on the bench."
+    },
+    {
+     "t": "Shmuli took the pink cupcake",
+     "why": "Shmuli only likes the green ones."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "“It is for Zeidy,” said Abba.",
+     "ok": true,
+     "why": "Abba says the cupcake is for Zeidy."
+    },
+    {
+     "t": "He had pink on his nose!",
+     "why": "That pink came from the frosting."
+    },
+    {
+     "t": "He was reading a book.",
+     "why": "That is about Shmuli, not the cupcake."
+    }
+   ]
+  },
+  {
+   "type": "solved",
+   "say": "Case solved!",
+   "pic": "g2-cup-p10",
+   "alt": ""
+  },
+  {
+   "type": "case",
+   "title": "New case: The Lost Hat",
+   "pic": "g2-cup-case",
+   "order": "G2-CUP",
+   "alt": "",
+   "unseen": true,
+   "text": "Zev lost his hat. It was not in his room. He went to the yard. There it was, on the bench!",
+   "asks": [
+    {
+     "q": "Who went to the yard?",
+     "answer": "Zev",
+     "hint": "He points back to a name. Read back to find it.",
+     "showWhy": "Zev lost his hat. He went to the yard. He is Zev.",
+     "slot": "who",
+     "icon": "who",
+     "label": "Who?"
+    },
+    {
+     "q": "Where was the hat?",
+     "answer": "on the bench",
+     "hint": "It points back to the hat. Look for a place word.",
+     "showWhy": "There it was, on the bench. It is the hat.",
+     "slot": "where",
+     "icon": "where",
+     "label": "Where?"
+    }
+   ]
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "check",
+   "title": "Last case. You do it alone!",
+   "pic": "striped-kite-with-tail",
+   "alt": "A striped kite with a long tail high in the sky.",
+   "picAfter": true,
+   "unseen": true,
+   "text": "On Sunday, Dov and Zev ran to the pond. Zev had a big kite. He let it go up, up, up!",
+   "asks": [
+    {
+     "q": "Who let the kite go up?",
+     "answer": "Zev",
+     "slot": "who",
+     "icon": "who",
+     "label": "Who?",
+     "kind": "who + he"
+    },
+    {
+     "q": "When did Zev fly his kite?",
+     "answer": "On Sunday",
+     "slot": "when",
+     "icon": "when",
+     "label": "When?",
+     "kind": "when, two sentences"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You found who, what, where and when!",
+   "pic": "g2-cup-p10",
+   "alt": ""
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's case",
+  "unseen": true,
+  "pic": "core-f-l0304b-today",
+  "alt": "A boy with glasses at a sunny table with juice, a bowl of fruit, a blue cup and a toy boat.",
+  "picAfter": true,
+  "text": "Eli made a boat from a box. He set it in the tub. It did not sink!",
+  "asks": [
+   {
+    "q": "What did not sink?",
+    "answer": "a boat",
+    "also": [
+     "boat"
+    ],
+    "slot": "what",
+    "icon": "what",
+    "label": "What?"
+   },
+   {
+    "q": "Where did Eli put the boat?",
+    "answer": "in the tub",
+    "slot": "where",
+    "icon": "where",
+    "label": "Where?"
+   }
+  ]
+ },
+ "pictures": {
+  "order": "G2-CUP",
+  "prompts": {
+   "g2-cup-p1": "Abba, smiling, sets a big plate with six cupcakes (three pink, three green frosting) on a long wooden bench in a sunny kitchen. Eli and Shmuli are not in the picture.",
+   "g2-cup-p2": "Eli (curly hair, blue kippah) runs in from the back yard at midday and stops at the kitchen bench, mouth open: the plate now has five cupcakes and one empty spot.",
+   "g2-cup-p3": "Close up: Eli bends over the plate and looks at a small dab of pink frosting in the empty spot. A thin trail of tiny pink drips leads across the floor toward a doorway.",
+   "g2-cup-p4": "A cozy den: Shmuli (round glasses, green kippah, striped shirt) sits cross-legged on a round rug, reading a book. Eli stands in the doorway. A sofa against the wall.",
+   "g2-cup-p5": "Shmuli looks up from his book and shakes his head, hands up, as Eli asks him. No cupcakes in the picture.",
+   "g2-cup-p6": "Hop, the small white bunny with one brown ear, sits on the sofa cushion with a little dab of pink frosting on his nose. Eli points at him, eyebrows up.",
+   "g2-cup-p8": "Back in the kitchen: tiny Hop sits on the floor looking up at the tall bench with the plate far above him. Eli kneels beside him, thinking.",
+   "g2-cup-p9": "Abba walks into the kitchen holding a small plate with one pink cupcake. Eli and Shmuli turn to look; Hop sits at their feet.",
+   "g2-cup-p10": "Abba, kind and smiling, holds a small plate with one pink-frosted cupcake and points toward the hallway (to Zeidy’s room); Eli and Shmuli look up at him, surprised and happy. Warm home kitchen.",
+   "g2-cup-p11": "Flashback in a soft round vignette: earlier that morning Abba whisks pink frosting in a bowl and Hop the pet bunny sits on a chair beside him, a dab of pink frosting on his nose; a clock on the wall shows ten o’clock (hands only, no numbers).",
+   "g2-cup-case": "Zev, a new boy about 7 (short brown hair, navy kippah, tzitzis), finds his blue hat sitting on a wooden bench in a sunny back yard and grins.",
+   "g2-cup-cover": "Book cover: Abba, Eli and Shmuli in a sunny kitchen around a plate of pink and green cupcakes, one empty spot on the plate; Hop the bunny peeks over the bench edge. Leave calm space at the top for a title added by the app (no words in the picture).",
+   "g2-cup-review": "Eli (curly hair, blue kippah) proudly wears a red baseball cap and smiles.",
+   "g2-cup-watch": "Friday morning in the Peretz kitchen: Abba in an apron, a mixing bowl and a muffin tin on the counter, a thoughtful 'big plan' smile.",
+   "g2-cup-sus-shmuli": "Shmuli (round glasses, green kippah) shrugs with both hands up, innocent face; plain light background (suspect card).",
+   "g2-cup-sus-hop": "Hop the small white bunny with one brown ear, a dab of pink frosting on his nose, looking innocent; plain light background (suspect card)."
+  }
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null
+ }
+}

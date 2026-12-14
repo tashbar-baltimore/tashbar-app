@@ -65,14 +65,23 @@ if (pagesWithoutPic) add('FAIL', 'pictures', `${pagesWithoutPic} reading page(s)
 if (g && reading < g.lessonMin) add('FAIL', 'reading-load', `Only ${reading} words of reading in the lesson. Grade ${L.meta.grade} needs at least ${g.lessonMin}.`);
 if (g && reading > g.lessonMax) add('FAIL', 'reading-load', `${reading} words of reading is more than grade ${L.meta.grade} lessons allow (${g.lessonMax}).`);
 
+S.filter(s => s.type === 'because').forEach(b => ['answers', 'proofs'].forEach(k => { if ((b[k] || []).filter(x => x.ok).length !== 1 || (b[k] || []).length !== 3) add('FAIL', 'because', `Build-the-because: "${k}" needs 3 tiles, exactly one right.`); (b[k] || []).filter(x => !x.ok).forEach(x => { if (!x.why) add('FAIL', 'misses-teach', `Build-the-because tile "${x.t}" needs a why.`); }); }));
 // 3. Questions
 const qs = [];
 S.forEach(s => { if (s.ask) qs.push({ s, a: s.ask, check: false }); (s.asks || []).forEach(a => qs.push({ s, a, check: s.type === 'check' })); });
+// twins (audit 2026-12-14): a short new text he does alone after two misses; checked like a practice question
+qs.slice().forEach(({ a }) => { if (a.twin) qs.push({ s: { text: a.twin.text }, a: a.twin, check: false, twin: true }); });
 ND.forEach(nd => (nd.asks || []).forEach(a => qs.push({ s: nd, a, check: true, nextDay: true })));
 let match = 0, counted = 0;
 qs.forEach(({ s, a, check, nextDay }) => {
   const label = `"${a.q}"`;
-  const proofs = a.choices ? (Array.isArray(a.proof) ? a.proof : [a.proof]).filter(Boolean) : null;
+  const proofs = a.choices ? [].concat(a.proof).flat(9).filter(Boolean) : null;
+  if (a.choices && a.proofAll && !Array.isArray(a.proof)) add('FAIL', 'answer-in-text', `${label}: proofAll needs a list of proofs.`);
+  // the hint must teach the move, never quote the proof (audit A7)
+  const h = (a.hint || '') + ' ' + (a.pickHint || '');
+  (proofs || []).forEach(x => { const xs = toks(x).map(norm); for (let i = 0; i + 4 <= xs.length; i++) if (spans(h, xs.slice(i, i + 4).join(' ')).length) { add('FAIL', 'misses-teach', `${label}: the hint quotes the proof ("${xs.slice(i, i + 4).join(' ')}"). Teach the move instead.`); break; } });
+  // the right choice should not name the proof (audit A2)
+  if (a.choices) { const pw = new Set(proofs.flatMap(x => toks(x).map(norm)).filter(w => w.length > 3 && !STOP.has(w)).map(stem)); const named = toks(a.answer).map(norm).filter(w => w.length > 3 && !STOP.has(w)).map(stem).filter(w => pw.has(w)); if (named.length > 1) add('WARN', 'right-names-proof', `${label}: the right choice uses the proof's own words (${named.join(', ')}). Say it as a conclusion.`); }
   if (a.choices) {
     if (!a.choices.includes(a.answer)) add('FAIL', 'answer-in-text', `${label}: the answer is not one of its choices.`);
     if (a.choices.length < 3) add('FAIL', 'questions-need-reading', `${label}: a pick-and-prove question needs at least 3 choices.`);
@@ -85,7 +94,7 @@ qs.forEach(({ s, a, check, nextDay }) => {
   if (!check && !a.hint) add('FAIL', 'misses-teach', `${label} has no hint. A practice miss must teach the move.`);
   if (check && a.hint) add('FAIL', 'independent-check', `${label} is a check question but has a hint. Checks have no hints.`);
   // word-match: a content word of the question is in the answer's sentence (outside the answer)
-  if (nextDay) return;
+  if (nextDay || arguments[0].twin) return;
   counted++;
   const sp = spans(s.text, proofs ? proofs[0] : a.answer)[0]; if (!sp) return;
   const W = toks(s.text); let start = 0, end = W.length, acc = 0;

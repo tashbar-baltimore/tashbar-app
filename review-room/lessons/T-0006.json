@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4 step of the 'Prove it with the text' ladder. He reads the first two chapters of a real library chapter book and proves each answer by tapping the exact words. Most questions are pick-and-prove: he picks the answer (said in other words than the story), then taps the words that make it true.",
  "meta": {
   "jobId": "T-0006",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
   "unit": "4.1 Read Closely",
   "pathPosition": "After READ.COMP.L05.05 Where Does the Answer Live?; before READ.COMP.L05.07 Quote It or Say It",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-13",
+  "lastChanged": "2026-12-14",
   "from1": {
    "lessonId": "READ.COMP.L05.06",
    "title": "Prove It!",
@@ -79,11 +79,11 @@
    "rows": [
     {
      "slot": "what",
-     "say": "Say your answer first. Then find the words that make it TRUE, not just words that sound the same."
+     "say": "Say your answer. Then find the sentence that makes it TRUE, not one that only sounds the same."
     },
     {
      "slot": "glass",
-     "say": "Some answers the story says right out. Others it only shows: a clue, plus what you already know."
+     "say": "Some answers the story says right out. Others it shows: a clue, plus what you know."
     },
     {
      "slot": "who",
@@ -93,6 +93,30 @@
    "button": "Let's read",
    "pic": "t2c-compass-rope-old-map",
    "alt": "A brass compass and a coil of rope on an old map."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 3",
+   "pic": "aquarium-with-plants",
+   "text": "“Maybe the cat ate a fish,” said Leib. Abba pointed at the tank. All four fish were swimming in the water.",
+   "ask": {
+    "q": "Was Leib right?",
+    "choices": [
+     "No. Nothing happened to the fish.",
+     "Yes. The cat ate one fish.",
+     "We can't tell. Nobody looked."
+    ],
+    "answer": "No. Nothing happened to the fish.",
+    "proof": [
+     "All four fish were swimming in the water."
+    ],
+    "pickHint": "Maybe means a guess. What did they see?",
+    "hint": "A guess is not proof. Find what someone saw.",
+    "showWhy": "All four fish were there. Leib only guessed.",
+    "kind": "review: know or guess"
+   },
+   "alt": "A fish tank with green water plants and small fish.",
+   "picAfter": true
   },
   {
    "type": "watch",
@@ -137,13 +161,29 @@
     ],
     "answer": "He takes his time and notices things.",
     "proof": [
-     "Avrumi did not run. Avrumi looked."
+     "Avrumi did not run.",
+     "Avrumi looked."
     ],
-    "pickHint": "The story puts the two boys side by side. Tzvi Hirsch runs. What does Avrumi do instead?",
-    "hint": "Find the two short sentences about Avrumi at the end. They show what he does instead of running.",
+    "pickHint": "The story puts the two boys side by side. Tzvi Hirsch runs. What does Avrumi do?",
+    "hint": "The story compares the boys. Find what Avrumi does instead of what Tzvi Hirsch does.",
     "slot": "avrumi",
     "fill": "looks carefully",
-    "kind": "inference + proof (trap: he sighed, so 'lazy')"
+    "kind": "inference + proof (trap: he sighed, so 'lazy')",
+    "showWhy": "Avrumi did not run. He looked. So he takes his time and notices things.",
+    "twin": {
+     "text": "At recess, Dov ran to the ball. Moshe ran to the swings. Ezra knelt by the fence and watched a line of ants for a long time.",
+     "q": "What kind of boy is Ezra?",
+     "choices": [
+      "He takes his time and notices small things.",
+      "He is always in a hurry.",
+      "He is tired and wants to rest."
+     ],
+     "answer": "He takes his time and notices small things.",
+     "proof": [
+      "Ezra knelt by the fence and watched a line of ants for a long time."
+     ],
+     "hint": "Compare the boys. Find what Ezra does that the others do not."
+    }
    }
   },
   {
@@ -160,27 +200,38 @@
     ],
     "answer": "Calm and clear",
     "proof": [
-     "pale blue, with a few small puffy clouds"
+     "It was pale blue, with a few small puffy clouds over the lake, like cotton balls.",
+     "Small clouds."
     ],
-    "pickHint": "Find what Avrumi saw when he looked out the window.",
-    "hint": "Find the sentence that tells what the sky looked like. Tap the words that show it was a nice day.",
-    "kind": "right there, other words"
+    "pickHint": "Weather words are about the sky. What did Avrumi see when he looked up?",
+    "hint": "Find the words that tell what the sky looked like in the morning.",
+    "kind": "right there, other words",
+    "showWhy": "A pale blue sky with small puffy clouds is a calm, clear morning."
    }
   },
   {
    "type": "page",
-   "pic": "core-c45-b2-ch1",
-   "alt": "The counselor leads the line of boys up the trail.",
+   "pic": "core-c45-b2-cover",
+   "alt": "Two boys stand on a big mountain rock at sunrise.",
    "text": "He held up a second finger.\n\n\"Two. Follow the blue marks. Every trail here has its own color, painted on the trees. Ridge Trail is blue. As long as you can see a blue mark, you are not lost.\"\n\nHe held up a third finger.\n\n\"Three. If you are ever in trouble, blow your whistle three times. Three blasts means: I need help.\"",
    "ask": {
     "q": "How can a hiker tell he is still on the right path?",
-    "answer": "you can see a blue mark",
-    "also": [
+    "choices": [
+     "He can still spot the trail's paint.",
+     "He hears three whistle blasts.",
+     "Blow the whistle three times."
+    ],
+    "answer": "He can still spot the trail's paint.",
+    "proof": [
+     "As long as you can see a blue mark, you are not lost.",
      "Follow the blue marks."
     ],
-    "hint": "Find rule number two. What keeps you from getting lost?",
+    "pickHint": "Reb Akiva gives rules with numbers. Which rule is about not getting lost?",
+    "hint": "Find the rule about getting lost. What must you be able to see?",
+    "showWhy": "Rule two: as long as you can see a blue mark, you are not lost.",
     "kind": "right there, other words"
-   }
+   },
+   "title": "Reb Akiva gives the trail rules."
   },
   {
    "type": "page",
@@ -191,111 +242,154 @@
     "q": "What does Avrumi's map show about him?",
     "choices": [
      "He plans ahead, in case something goes wrong.",
-     "He is bored on the hike.",
+     "He is lost and needs the map now.",
      "He doesn't trust Reb Akiva."
     ],
     "answer": "He plans ahead, in case something goes wrong.",
     "proof": [
-     "It's good to know anyway."
+     "“So I know how to get back,” said Avrumi.",
+     "“It's good to know anyway.”"
     ],
     "pickHint": "Nosson says Reb Akiva knows the way. Does Avrumi stop drawing? What does he say?",
-    "hint": "Avrumi's last words tell why he keeps drawing even though Reb Akiva knows the way. Tap them.",
-    "kind": "inference + proof (trap: doesn't trust)"
+    "hint": "Avrumi's own words tell why he draws. Find what he says.",
+    "kind": "inference + proof (trap: doesn't trust)",
+    "showWhy": "He draws so he knows the way back, even though Reb Akiva knows it. That is planning ahead."
    }
   },
   {
    "type": "page",
    "pic": "core-c45-b2-ch1",
-   "alt": "A giant cloud with a flat, spread-out top rises over the hills.",
+   "alt": "A counselor and a line of camp boys stand by a creek. One boy points at a huge cloud with a flat top.",
    "text": "In the morning, the clouds had been small and round. Now they had grown. One big cloud in the west had been puffing up all through lunch, higher and higher, like dough rising in a warm kitchen. Its bottom was dark gray. The top of the giant cloud was no longer round. It had spread out flat and wide, like a table. Avrumi remembered something his Abba had told him on their hike last fall. A cloud with a flat top means trouble is coming.",
    "ask": {
     "q": "What warned Avrumi that a storm was on its way?",
     "choices": [
-     "The top of the cloud went flat.",
-     "The air was hot at lunch.",
-     "Tzvi Hirsch stopped counting."
+     "The big cloud changed shape.",
+     "The clouds were small and round.",
+     "It started to rain at lunch."
     ],
-    "answer": "The top of the cloud went flat.",
+    "answer": "The big cloud changed shape.",
     "proof": [
-     "It had spread out flat and wide",
+     "The top of the giant cloud was no longer round.",
+     "It had spread out flat and wide, like a table.",
      "A cloud with a flat top means trouble is coming."
     ],
-    "pickHint": "Avrumi compares the clouds now with the clouds in the morning. What changed?",
-    "hint": "Find what his Abba told him. What kind of cloud means trouble?",
+    "pickHint": "Compare the clouds in the morning with the cloud now. What changed?",
+    "hint": "Compare the morning clouds with the cloud now. Then find what Abba taught him.",
     "slot": "sign",
     "fill": "a flat-topped cloud",
-    "kind": "right there + inference (trouble = storm)"
+    "kind": "right there + inference (trouble = storm)",
+    "showWhy": "The cloud's top went flat, and Abba said a flat top means trouble."
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b2-ch1",
+   "alt": "A counselor and a line of camp boys stand by a creek. One boy points at a huge cloud with a flat top.",
+   "text": "Then a breeze came across the creek. It was a cool breeze, much cooler than the air had been all day. Reb Akiva's face changed. He stopped smiling. He put his whistle in his mouth and blew one short blast, the signal for \"line up\". \"Packs on,\" he said. \"We are not going to Eagle Rock today.\"",
+   "ask": {
+    "q": "How did Reb Akiva feel when the cool breeze came?",
+    "choices": [
+     "Worried about his boys",
+     "Glad to go back early",
+     "Cold from the cool breeze"
+    ],
+    "answer": "Worried about his boys",
+    "proof": [
+     "Reb Akiva's face changed.",
+     "He stopped smiling.",
+     "“Packs on,” he said.",
+     "“We are not going to Eagle Rock today.”",
+     "He put his whistle in his mouth and blew one short blast, the signal for \"line up\"."
+    ],
+    "pickHint": "Look at his face and at what he decides.",
+    "hint": "Feelings show in faces and in what people do. Look at both.",
+    "kind": "inference + proof",
+    "showWhy": "He stopped smiling and turned the boys back. He was worried about them.",
+    "twin": {
+     "text": "Abba read the letter. He stopped smiling. He sat down slowly and held his head in his hands.",
+     "q": "How did Abba feel about the letter?",
+     "choices": [
+      "Upset by the news",
+      "Happy with the letter",
+      "Tired from work"
+     ],
+     "answer": "Upset by the news",
+     "proof": [
+      "He stopped smiling.",
+      "He sat down slowly and held his head in his hands."
+     ],
+     "hint": "Feelings show in faces and in what people do."
+    }
    }
   },
   {
    "type": "page",
    "pic": "core-c45-b2-ch1",
-   "alt": "The counselor and the boys stare up at the storm cloud.",
-   "text": "Then a breeze came across the creek. It was a cool breeze, much cooler than the air had been all day. Reb Akiva's face changed. He stopped smiling. He put his whistle in his mouth and blew one short blast, the signal for \"line up\". \"Packs on,\" he said. \"We are not going to Eagle Rock today.\"",
-   "ask": {
-    "q": "How did Reb Akiva feel when he saw the cloud?",
-    "choices": [
-     "Worried about his boys",
-     "Glad to go back early",
-     "Angry at Avrumi"
-    ],
-    "answer": "Worried about his boys",
-    "proof": [
-     "He stopped smiling.",
-     "Reb Akiva's face changed."
-    ],
-    "pickHint": "Look at his face, and at what he decides. Would a happy counselor cancel the best view at camp?",
-    "hint": "Find what happened to Reb Akiva's face. That is your proof.",
-    "kind": "inference + proof"
-   }
-  },
-  {
-   "type": "page",
-   "pic": "core-c45-b2-ch2-wide",
-   "alt": "Rain on the mountain. A boy slides down a slope after a red cap.",
+   "alt": "A counselor and a line of camp boys stand by a creek. One boy points at a huge cloud with a flat top.",
    "text": "Then they heard it. Far away, low and long, like a heavy table being dragged across a floor upstairs. Thunder. Reb Akiva stopped. \"Boys,\" he said, \"when we hear thunder, there is a bracha. Say it with me.\" Tzvi Hirsch said it loudly. Saying it loudly made him feel a little less nervous.",
    "ask": {
     "q": "Why did Tzvi Hirsch say the bracha so loudly?",
     "choices": [
      "It helped him feel braver.",
-     "He wanted to be first.",
-     "He could not hear Reb Akiva."
+     "Reb Akiva told him to say it loudly.",
+     "The thunder was very loud."
     ],
     "answer": "It helped him feel braver.",
     "proof": [
-     "made him feel a little less nervous."
+     "Saying it loudly made him feel a little less nervous."
     ],
-    "pickHint": "The story tells you right out. Look at the very last sentence.",
-    "hint": "The last sentence says what saying it loudly did for him. Tap it.",
-    "kind": "right there (said outright)"
+    "pickHint": "The story tells why right out. Find the sentence about how he felt.",
+    "hint": "Find what saying it loudly did for him.",
+    "kind": "right there (said outright)",
+    "showWhy": "Saying it loudly made him less nervous: braver."
    }
   },
   {
    "type": "page",
-   "pic": "core-c45-b2-ch2",
-   "alt": "A boy skids down a steep slope after a red cap in the wind.",
+   "pic": "core-c45-cast-tzvi",
+   "alt": "Tzvi Hirsch Gold, a boy in a kippah and a green apron, smiling with his hands on his hips.",
    "text": "It was not just any cap. It was red, with a gold letter G on the front, for Gold's Bakery. His father had given it to him on the last day of school. His father had worn it himself when he was a boy. Tzvi Hirsch wore it every single day of camp, even on Shabbos afternoon, when everybody teased him about it.",
    "ask": {
     "q": "Why might the cap matter so much to Tzvi Hirsch?",
     "choices": [
-     "It came from his father and his family's bakery.",
-     "It was brand new from the camp store.",
+     "It ties him to his family.",
+     "Everybody teased him about it.",
      "It kept the rain off his head."
     ],
-    "answer": "It came from his father and his family's bakery.",
+    "answer": "It ties him to his family.",
     "proof": [
-     "His father had given it to him",
-     "His father had worn it himself when he was a boy."
+     "His father had given it to him on the last day of school.",
+     "His father had worn it himself when he was a boy.",
+     "It was red, with a gold letter G on the front, for Gold's Bakery."
     ],
     "pickHint": "Where did the cap come from? Who wore it before him?",
-    "hint": "Find who gave him the cap, and who wore it before him.",
-    "kind": "inference + proof"
-   }
+    "hint": "Find who gave him the cap, and who wore it first.",
+    "kind": "inference + proof",
+    "showWhy": "His father gave it to him and wore it as a boy. It is from the family bakery.",
+    "twin": {
+     "text": "Leib kept the old wooden spoon in a drawer by itself. It was his Zeidy's. Zeidy had stirred the cholent with it every Friday.",
+     "q": "Why does the spoon matter to Leib?",
+     "choices": [
+      "It reminds him of someone he loves.",
+      "It is the newest spoon.",
+      "It makes the best cholent."
+     ],
+     "answer": "It reminds him of someone he loves.",
+     "proof": [
+      "It was his Zeidy's.",
+      "Zeidy had stirred the cholent with it every Friday."
+     ],
+     "hint": "Find where the spoon came from, and who used it."
+    }
+   },
+   "title": "Tzvi Hirsch's cap"
   },
   {
    "type": "page",
    "pic": "core-c45-b2-ch2",
-   "alt": "The red cap tumbles down the hill. A boy chases it.",
+   "alt": "A boy in a green apron slides down a steep, rainy slope after a red cap.",
    "text": "A gust came roaring up the slope. It snatched the cap right off his head. The cap tumbled once in the air, landed on the slope, and rolled away down the hill like a red wheel, bouncing between the bushes. \"My cap!\" yelled Tzvi Hirsch. And without one more word, he ran after it.",
    "ask": {
     "q": "Does this fit what you already know about Tzvi Hirsch?",
@@ -306,12 +400,52 @@
     ],
     "answer": "Yes: he rushes before he stops to think.",
     "proof": [
-     "without one more word, he ran after it."
+     "And without one more word, he ran after it."
     ],
-    "pickHint": "Remember the start: Tzvi Hirsch ran everywhere, even into the flagpole. Is this the same boy?",
-    "hint": "Find what he does the second the cap flies. Does he stop, or go?",
-    "kind": "inference across chapters"
-   }
+    "pickHint": "Remember the start: Tzvi Hirsch ran everywhere. Is this the same boy?",
+    "hint": "Look at what he does the second the cap flies. Does he stop, or go?",
+    "kind": "inference across chapters",
+    "showWhy": "He ran after it without a word, just like he runs everywhere."
+   },
+   "picAfter": true
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "core-c45-b2-ch2",
+   "alt": "A boy in a green apron slides down a steep, rainy slope after a red cap.",
+   "q": "What kind of boy is Tzvi Hirsch? Say it with proof.",
+   "answers": [
+    {
+     "t": "Tzvi Hirsch rushes in without stopping to think",
+     "ok": true
+    },
+    {
+     "t": "Tzvi Hirsch takes his time and looks",
+     "why": "That is Avrumi, not Tzvi Hirsch."
+    },
+    {
+     "t": "Tzvi Hirsch does not care about his cap",
+     "why": "He ran after it, so he cares a lot."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "And without one more word, he ran after it.",
+     "ok": true,
+     "why": "He ran before he thought."
+    },
+    {
+     "t": "His father had given it to him on the last day of school.",
+     "why": "True, but it shows why the cap matters, not how he acts."
+    },
+    {
+     "t": "Avrumi did not run. Avrumi looked.",
+     "why": "That is about Avrumi."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -331,39 +465,44 @@
      "q": "How did Shimon feel about the work outside?",
      "choices": [
       "He was eager to pitch in.",
-      "He wished he could stay in bed.",
-      "He was scared of the cold."
+      "He was cold and wanted to stay in.",
+      "He was watching Abba, not helping."
      ],
      "answer": "He was eager to pitch in.",
      "proof": [
-      "ran out to help."
+      "Then Shimon pulled on two pairs of socks and ran out to help."
      ],
-     "pickHint": "What did Shimon do as soon as he saw Abba working? Did he go slowly or fast?",
-     "hint": "Find the sentence with two pairs of socks. How did he go out?",
+     "pickHint": "What did Shimon do once he saw Abba working? Slowly or fast?",
+     "hint": "Actions show feelings. What did Shimon do, and how fast?",
      "slot": "feel",
      "label": "Shimon felt:",
      "icon": "who",
-     "kind": "inference + proof"
+     "kind": "inference + proof",
+     "showWhy": "He got ready and ran out to help. He was eager."
     },
     {
      "q": "What made Shimon carry his shovel to the neighbor's house?",
      "choices": [
-      "Mr. Bloom could not clear his steps himself.",
+      "He saw a neighbor who needed help.",
       "Mr. Bloom called him over to help.",
       "His own steps were already finished."
      ],
-     "answer": "Mr. Bloom could not clear his steps himself.",
+     "answer": "He saw a neighbor who needed help.",
      "proof": [
-      "stood in his doorway with his cane, looking at his steps."
+      "Next door, old Mr. Bloom stood in his doorway with his cane, looking at his steps."
      ],
      "pickHint": "Did Mr. Bloom say anything? Look at what he holds and what he looks at.",
-     "hint": "Find Mr. Bloom. An old man with a cane, looking at snowy steps: what do you know about that?",
+     "hint": "Clue plus what you know: what can an old man with a cane do on snowy steps?",
      "slot": "why",
      "label": "Why he went:",
      "icon": "glass",
-     "kind": "inference (clue + what I know); trap: called him over"
+     "kind": "inference (clue + what I know); trap: called him over",
+     "showWhy": "An old man with a cane cannot shovel snow. Shimon saw that and went to help."
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -378,13 +517,13 @@
      "q": "Did Yossi get ready for the contest?",
      "choices": [
       "Yes, he worked hard to prepare.",
-      "No, he forgot it was that day.",
-      "Only a little, at lunch."
+      "No, he was too nervous to practice.",
+      "Yes, his brother helped him practice."
      ],
      "answer": "Yes, he worked hard to prepare.",
      "proof": [
-      "he had practiced until his Ima turned off the light.",
-      "whispered the hard words in bed in the dark."
+      "Last night he had practiced until his Ima turned off the light.",
+      "Then he had whispered the hard words in bed in the dark."
      ],
      "slot": "prep",
      "label": "Ready?",
@@ -401,7 +540,7 @@
      "answer": "No, he had to slow down and think.",
      "proof": [
       "Yossi closed his eyes for a second.",
-      "he spelled it slowly, one letter at a time."
+      "Then he spelled it slowly, one letter at a time."
      ],
      "slot": "think",
      "label": "Easy word?",
@@ -412,12 +551,12 @@
      "q": "How did Yossi's family in the crowd react to the judge's nod?",
      "choices": [
       "They were thrilled for him.",
-      "They were bored and sleepy.",
-      "They were upset with him."
+      "They were nervous he would miss.",
+      "They were surprised his kippah fell."
      ],
      "answer": "They were thrilled for him.",
      "proof": [
-      "jumped up and clapped so hard that his kippah fell off."
+      "In the third row, Yossi's little brother jumped up and clapped so hard that his kippah fell off."
      ],
      "slot": "fam",
      "label": "His family:",
@@ -450,8 +589,8 @@
     ],
     "answer": "Yes, but he kept going.",
     "proof": [
-     "even though his arms were shaking.",
-     "he held on."
+     "Meir held the long white panel steady, even though his arms were shaking.",
+     "\"I'm fine,\" said Meir, and he held on."
     ],
     "slot": "hard",
     "label": "Hard work?",
@@ -461,12 +600,12 @@
     "q": "How did Meir feel when the walls were finally up?",
     "choices": [
      "Proud and happy",
-     "Tired and grumpy",
+     "Tired and ready for bed",
      "Worried it would fall"
     ],
     "answer": "Proud and happy",
     "proof": [
-     "he grinned up at the stars"
+     "Then he grinned up at the stars through the bare roof."
     ],
     "slot": "feel",
     "label": "Meir felt:",
@@ -487,20 +626,32 @@
   "why": "Proving an answer with the text is used in every reading lesson from Grade 2 to 8. A short daily 'prove it' round (one short text, pick and prove) keeps it sharp, mixed with earlier grades' steps."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": ""
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 4,
+  "scoredBy": "fresh reviewer (re-check)",
+  "scoredVersion": 2,
+  "date": "2026-12-14",
+  "notes": {
+   "g5_noConfusion": "Cloud picture moved off the rules page; Reb Akiva named in the page title; breeze question reworded. Still: rules page text starts 'He held up a second finger' with no rule one; the cap page starts 'It was not just any cap' with no cap introduced; 'Mr. Bloom' text unchanged so the 'Mr.' sentence split likely remains.",
+   "g8_fairContent": "Wrong choice 'He holds up two fingers' is still there (silly). 'Kept the rain off his head' and 'his brother helped him practice' are not in the story."
+  },
+  "wrongAnswers": [],
+  "mustFix": [
+   "Rules page: introduce rule one or say 'He held up one finger' first"
+  ],
+  "fixedAfterScoring": [
+   "\"He holds up two fingers\" replaced by \"Blow the whistle three times.\" (true, but for trouble).",
+   "Cap page has a title naming the cap; \"Mr.\" no longer splits a sentence in the player."
+  ]
  }
 }

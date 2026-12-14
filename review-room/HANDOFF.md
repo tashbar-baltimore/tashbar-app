@@ -10,8 +10,12 @@ Instructions: `review-room/build-kit/HANDOFF-PROMPT.md` (the HoS's handoff, bind
 - 109 new pictures sent to the art library: PRs #1459 (40), #1460 (40), #1461 (29) (art-only, go live by themselves).
 - Seven skill rooms filled (rooms.json `live`), published by rooms.py + publish_files (patch), state recorded by rooms-mark.py.
 - check-lesson.js no longer crashes on a list nextDay (T-0002 sound-it-out still fails story-case rules that do not fit it).
+- Outside audit (Parts A–F) applied to T-0001 (v5), T-0003 (v2), T-0006 (v2): every ask rewritten (plausible wrong choices, hint teaches the move, all true proofs accepted, sentence taps, proofAll), twins after a shown answer, "build the because" screen, first-try score on the done screen, picAfter on answer pictures, Builder's notes tab, status "DRAFT, not reviewed". Fresh reviewer scored all 12 gates on each (scores in each lesson's `gates`, plus `fixedAfterScoring`). Played start to finish at 1366x768 and phone size with misses on purpose: 0 errors. prove-a republished (version 1797257216-8927, read "org", pass shared_live "org").
+- T-0001 next version written: `lessons/T-0001-next-pink-cupcake.json` (new Unit 1 mystery; checker passes; not in index). Its 16 pictures ordered (docs/art-orders/G2-CUPCAKE.md; correction for p10/p11 sent 2026-12-14).
+- T-0003 page 6 uses `pics/g3-clock-c2-left` (crop of g3-clock-c2 without the feather); add it to the art library in the next art batch.
 
 ## Next step
+0. Remaining reviewer mustFix: T-0001 story pages over 20 words / 8-word sentences (Bear book; ends when Pink Cupcake pictures arrive and it replaces the Bear book), T-0001 check/next-day need an other-words question; T-0006 rules page opens "He held up a second finger" (book text). Then the 2.0 stage sample (FX stage, STANDARD.md, reading world kit order, WORKING.json claim).
 1. Builder b1 (T-0047–50, words): when lane-b1 is complete, review, merge-index.py, check-lesson, add to words `live`, rooms.py, publish.
 2. Build T-0033–36 (struct) and T-0040–43 (compare) with BUILDER-BRIEF.md, then the rest of plan.json (new job ids after the highest; add "job" to plan rows).
 3. Drive HQ LOG CHANGE note for the art PRs once merged (not done from this account yet).

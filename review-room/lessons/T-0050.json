@@ -1,0 +1,478 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 8. Strand 7 'Words and language', step 7 (top of the ladder). He reads the whole library speech The Last Edition (Akiva's graduation speech as editor of The Beacon) and the whole library scene Proved and Guessed, in their own words, and fills a two-jobs file: one issue at a time, the last edition, Good. Now do it better. New for Grade 8: verbal irony, puns and word play, callbacks and allusion, and the effect of each. Watch me uses 1.0's own lines once (What lovely weather, a Dovid and Golyas match, the baker's dough). Then a new story with help, and a last story alone.",
+ "meta": {
+  "jobId": "T-0050",
+  "version": 1,
+  "status": "PREVIEW READY",
+  "subject": "READ",
+  "grade": "8",
+  "unit": "Grade 8 · Reading Vocabulary",
+  "pathPosition": "Grade 8 reading, READ.VOC.L09.04, after READ.VOC.L09.03 Clue Strategies.",
+  "builder": "Claude Code session b1 (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "READ.VOC.L09.04",
+   "title": "Irony and Puns",
+   "sourceFile": "src/CoreDataG7.html (CORE entry); allusion examples from READ.VOC.L08.05 Allusions (same file)",
+   "sourceVersion": "tashbar-app local checkout @ b9251ae, 2026-12-14",
+   "seenHow": "source only; no live playthrough"
+  }
+ },
+ "skill": {
+  "iCan": "I can explain verbal irony, word play and allusion in a text, and what each one adds to its meaning and tone, with proof.",
+  "buildsOn": [
+   "T-0049 READ.VOC.L08.01 Beyond Literal (Grade 7 step of this ladder: word choice and sound)",
+   "T-0048 The Wind Whispered (Grade 6: a word's feeling and tone)",
+   "READ.VOC.L08.05 Allusions (1.0, Grade 7)"
+  ],
+  "ladderStep": "Ladder 'Words and language' (word meaning in context, figurative language, tone; Common Core RL.x.4, L.x.4-5), Grades 2 to 8. G2 T-0044, G3 T-0045, G4 T-0046, G5 T-0047, G6 T-0048, G7 T-0049 word choice and sound. Grade 8 (this lesson, RL.8.4 and L.8.5a): verbal irony, puns and word play, and allusion, and their effect on meaning and tone. The top step of the ladder.",
+  "notThisLesson": [
+   "dramatic irony in a whole plot (a reader knows what a character does not)",
+   "analogies in an argument",
+   "writing his own puns"
+  ]
+ },
+ "book": {
+  "title": "The Last Edition (speech) and Proved and Guessed (a scene)",
+  "texts": [
+   "C68.SP.01",
+   "C68.FL6.01"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Proved and Guessed has its own pictures (the whiteboard and the archive plan). The speech has none; the Beacon cast art and newsroom pictures stand in."
+ },
+ "caseCard": {
+  "title": "Two-jobs file",
+  "slots": [
+   {
+    "id": "issue",
+    "icon": "what",
+    "label": "one issue:"
+   },
+   {
+    "id": "edition",
+    "icon": "when",
+    "label": "last edition:"
+   },
+   {
+    "id": "better",
+    "icon": "who",
+    "label": "do it better:"
+   }
+  ]
+ },
+ "doneLabel": "Your two-jobs file",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "microphone-on-stand-warm-light",
+   "alt": "A microphone on a stand, with soft warm lights behind it.",
+   "title": "Words that do two jobs",
+   "say": "At graduation, Akiva gives his last speech as editor of The Beacon. Then you go back to a morning in the newsroom. Smart writers make words do two jobs. Find the irony, the word play and the callbacks, and what each one adds.",
+   "button": "Open the speech"
+  },
+  {
+   "type": "tip",
+   "say": "How to catch a word doing two jobs",
+   "pic": "open-lined-notebook",
+   "alt": "An open notebook with lined pages and a pen on a wooden table.",
+   "rows": [
+    {
+     "slot": "what",
+     "say": "Look for a trick: words that mean the opposite, one word with two meanings, or a famous name or story."
+    },
+    {
+     "slot": "glass",
+     "say": "Name it. Verbal irony flips the meaning. A pun or word play doubles it. An allusion points to a famous story: ask what that story is known for."
+    },
+    {
+     "slot": "who",
+     "say": "Ask why the writer said it this way. A laugh? A sting? A callback? A big idea in a few words? Prove it."
+    }
+   ],
+   "button": "Show me"
+  },
+  {
+   "type": "watch",
+   "pic": "umbrella-raindrops-closeup",
+   "alt": "Raindrops on top of an open umbrella.",
+   "text": "Eli walked into the newsroom soaked, with no umbrella. “What lovely weather,” he said. Yoni held up the sports page. “Our little team beat the champions. It was a Dovid and Golyas game!” Benny grinned. “And the baker on the back page quit. He could not make enough dough.”",
+   "say": "Watch me catch words that do two jobs.",
+   "demo": [
+    {
+     "say": "He is soaked, and he says lovely. He means the opposite. That is verbal irony. It turns a bad moment into a dry joke.",
+     "mark": "What lovely weather,"
+    },
+    {
+     "say": "Dovid and Golyas is a famous story: a shepherd boy beat a giant. That is an allusion. Two names carry the whole story: a small team beat a big one.",
+     "mark": "It was a Dovid and Golyas game!"
+    },
+    {
+     "say": "Dough is what a baker makes bread from. Dough is also a slang word for money. Both meanings fit. That is a pun.",
+     "mark": "He could not make enough dough."
+    },
+    {
+     "say": "Each time I ask: what does it really say, and why say it this way? A smile, a sting, or a whole story in two words.",
+     "mark": "lovely|Golyas|dough."
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "w48-g8u1-opener",
+   "alt": "Two boys check a page proof with red pens beside stacks of a finished school newspaper.",
+   "text": "The Last Edition\n\nA speech by Akiva Feldman, editor of The Beacon, at the eighth grade graduation.\n\nRabbi Rosen, Mr. Gross, our rebbeim, our parents, and my friends.\n\nThree years ago, five boys sat in a small room next to the library with one broken stapler and a question. Could a class of boys write a newspaper that people would actually read?\n\nWe did not know how. Our first issue had four spelling mistakes on the front page. Our second issue came out two weeks late. Our third issue had a headline about the wrong basketball team. Mr. Gross read every one of them, and every time, he said the same thing: \"Good. Now do it better.\"\n\nSo we did it better. Not all at once. One issue at a time.",
+   "ask": {
+    "q": "One issue at a time. Issue can mean one printing of a paper, or a problem. Which meaning fits?",
+    "choices": [
+     "Both: one paper at a time, and one problem at a time.",
+     "Only a problem: the paper had no printings.",
+     "Neither: issue means a holiday."
+    ],
+    "answer": "Both: one paper at a time, and one problem at a time.",
+    "proof": [
+     "Our first issue had four spelling mistakes on the front page."
+    ],
+    "pickHint": "Read about their first issues. Were they papers? Did they have problems?",
+    "hint": "Tap the line about their very first issue.",
+    "slot": "issue",
+    "fill": "paper and problem"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "w48-check-source",
+   "alt": "A boy compares two open books and a printed page with a magnifying glass while a friend looks on.",
+   "text": "We learned that a story is not true because it is exciting. It is true because you checked it. We learned that a quote belongs to the person who said it, not to the reporter who wishes he had said it. We learned to listen to the other side, even when the other side was Eli, at a very late hour, arguing about a comma.",
+   "ask": {
+    "q": "They listened to the other side, even when it was Eli at a late hour, arguing about a comma. Why add that?",
+    "choices": [
+     "A friendly joke: a tiny thing, argued hard, shows how hard listening was and how close they were.",
+     "To get Eli in trouble at graduation.",
+     "To teach the parents about commas."
+    ],
+    "answer": "A friendly joke: a tiny thing, argued hard, shows how hard listening was and how close they were.",
+    "proof": [
+     "We learned to listen to the other side,"
+    ],
+    "pickHint": "Is a comma a big thing? Would a friend tease a friend at graduation? Read what they learned to do.",
+    "hint": "Tap what they learned to do."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "w48-closing-bow",
+   "alt": "A boy ties a red ribbon around a neat stack of finished newspaper pages.",
+   "text": "And we learned something that no one taught us in a lesson. We learned that every person in this building has a story. The custodian who has fixed every broken desk for thirty years. The cook who knows which boys skip breakfast and saves them a roll. The first grader who lost his tooth in the lunchroom and wanted it on the front page. Each one of them mattered, and each one of them was worth a careful sentence.\n\nTonight, The Beacon prints its last edition with the five of us as its editors. Next year, new boys will sit in that room. They will make spelling mistakes. They will argue about commas. They will be late. And one day, if they keep going, they will be good.",
+   "ask": {
+    "q": "Why is The Last Edition a clever title for a graduation speech?",
+    "choices": [
+     "It is their last paper, and also the end of their time at the school.",
+     "The paper is closing forever.",
+     "It is the last copy left in the room."
+    ],
+    "answer": "It is their last paper, and also the end of their time at the school.",
+    "proof": [
+     "with the five of us as its editors."
+    ],
+    "pickHint": "Read the line about tonight. Whose last edition is it? Will the paper go on?",
+    "hint": "Tap whose last edition it is.",
+    "slot": "edition",
+    "fill": "paper and class"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "w48-g4u1-opener",
+   "alt": "Five younger boys around a kitchen table make a club newsletter with paper and pencils.",
+   "text": "To them I want to say one thing. A newspaper is a promise. It is a promise to the reader that you looked carefully, that you were fair, and that you told the truth, even when the truth was not exciting.\n\nThat promise is not only for newspapers. It is a good promise for a whole life.",
+   "ask": {
+    "q": "Akiva starts with a newspaper's promise. Where does he take that word?",
+    "choices": [
+     "From newspapers to a whole way of living.",
+     "From a promise to a lie.",
+     "From the paper to the printer."
+    ],
+    "answer": "From newspapers to a whole way of living.",
+    "proof": [
+     "It is a good promise for a whole life."
+    ],
+    "pickHint": "Read the last two lines. Is the promise only for reporters?",
+    "hint": "Tap the line that takes the promise further."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "w48-close-case",
+   "alt": "A boy finishes a short speech to his class, one hand open, while classmates listen.",
+   "text": "So to my friends Eli, Gavriel, Yoni and Benny: thank you for three years of late nights and early mornings. To our parents: thank you for reading every issue, even the one with the wrong team.\n\nAnd to all of us, as we go on to the next chapter: do not just write the story. Check it. Be fair. Tell the truth.\n\nGood. Now do it better.",
+   "ask": {
+    "q": "Akiva ends with Mr. Gross's words: Good. Now do it better. What do they mean now?",
+    "choices": [
+     "Keep growing all your life, the way we grew as a paper.",
+     "The speech was not good enough.",
+     "Fix your spelling next year."
+    ],
+    "answer": "Keep growing all your life, the way we grew as a paper.",
+    "proof": [
+     "as we go on to the next chapter:"
+    ],
+    "pickHint": "Where did those words come first? Mr. Gross said them about each issue. Now read where the boys are going.",
+    "hint": "Tap where they are all going next.",
+    "slot": "better",
+    "fill": "keep growing"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "read-lit-c68-proved-guessed-board",
+   "alt": "Boys in a newsroom at a whiteboard split into two halves, one boy holding a marker.",
+   "text": "Proved and Guessed (a scene)\n\nNARRATOR: The closet, early morning. Akiva has drawn a line down the whiteboard. On the left it says PROVED. On the right it says GUESSED.\n\nAKIVA: (firm but friendly) Rule of the newsroom. Nothing goes on the left unless we saw it.\n\nELI: (groaning) You sound like my math teacher.\n\nAKIVA: (handing him the marker) Your math teacher is a wise man.",
+   "ask": {
+    "q": "Eli groans that Akiva sounds like his math teacher. Akiva answers that his math teacher is a wise man. What is Akiva doing?",
+    "choices": [
+     "Turning Eli's complaint into a compliment, with a smile.",
+     "Getting angry at Eli.",
+     "Saying the rule is silly."
+    ],
+    "answer": "Turning Eli's complaint into a compliment, with a smile.",
+    "proof": [
+     "(firm but friendly)"
+    ],
+    "pickHint": "Eli means it as a complaint. Does Akiva take it that way? Read how Akiva speaks.",
+    "hint": "Tap how Akiva speaks in this scene."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "read-lit-c68-proved-guessed-board",
+   "alt": "Boys in a newsroom at a whiteboard split into two halves, one boy holding a marker.",
+   "text": "ELI: (writing fast, excited) Someone stole the files! Someone has a second key! Someone is hiding the yeshiva's history!\n\nAKIVA: (calmly) Stole is a strong word. Maybe someone borrowed them.\n\nELI: (throwing up his hands) Who borrows a whole drawer?\n\nAKIVA: I don't know yet. That is why it is on the right side.",
+   "ask": {
+    "q": "Eli asks, Who borrows a whole drawer? What does he really mean?",
+    "choices": [
+     "Nobody borrows that much. He is sure it was stolen.",
+     "He wants to borrow a drawer.",
+     "He agrees the files were borrowed."
+    ],
+    "answer": "Nobody borrows that much. He is sure it was stolen.",
+    "proof": [
+     "Someone stole the files!"
+    ],
+    "pickHint": "Is he asking a real question? Read what Eli wrote first.",
+    "hint": "Tap what Eli wrote on the board first."
+   }
+  },
+  {
+   "type": "page",
+   "pic": "read-lit-c68-archive-plan",
+   "alt": "A plan of a dusty archive room seen from above, with a clean path worn from the door to the drawers.",
+   "text": "GAVRIEL: (quietly, looking at his camera) The dust on the path is thin. But it is not gone.\n\nELI: (impatient) So?\n\nGAVRIEL: (slowly, choosing each word) So someone has been walking there for a while. Weeks, maybe. Again and again.\n\nAKIVA: (pausing, marker in the air) Can we prove it?\n\nGAVRIEL: (honestly) Not yet. It is what the dust tells me. It is not a fact.\n\nNARRATOR: At the end of the table, Benny holds something small in his pocket. Twice he almost speaks. Twice someone else is faster.\n\nBENNY: (to himself, very softly) Tell them. Just tell them.\n\nNARRATOR: But the bell rings, and the moment is gone.",
+   "ask": {
+    "q": "Gavriel says, It is what the dust tells me. Why does he choose tells?",
+    "choices": [
+     "The dust is a clue that hints, but a hint is not proof.",
+     "The dust can really talk.",
+     "He is sure the dust proves it."
+    ],
+    "answer": "The dust is a clue that hints, but a hint is not proof.",
+    "proof": [
+     "It is not a fact."
+    ],
+    "pickHint": "Dust can't talk. What can a clue do? Read what Gavriel says right after.",
+    "hint": "Tap what Gavriel says right after."
+   }
+  },
+  {
+   "type": "solved",
+   "say": "You caught every word doing two jobs, and what each one adds!",
+   "stamp": "Two jobs found!",
+   "pic": "w48-g6u1-opener",
+   "alt": "Five boys around a newsroom table covered in papers and photos, talking."
+  },
+  {
+   "type": "case",
+   "title": "New story: The sports page",
+   "pic": "read-lit-relay-race",
+   "alt": "Boys in kippahs cheer as a boy runs to the finish ribbon in a park race.",
+   "text": "The sports page said: “Our small team raced the tallest, fastest runners in the league. It was a Dovid and Golyas match, and we won by one step.” Under it, Eli added a joke: “Why was the math book sad? It had too many problems.”",
+   "asks": [
+    {
+     "q": "A Dovid and Golyas match. What does that tell you?",
+     "choices": [
+      "A small team beat a much bigger one.",
+      "Two boys named Dovid ran.",
+      "The race was about slingshots."
+     ],
+     "answer": "A small team beat a much bigger one.",
+     "proof": [
+      "Our small team raced the tallest, fastest runners in the league."
+     ],
+     "pickHint": "What is the story of Dovid and Golyas known for? Read who the team raced.",
+     "hint": "Tap who the small team raced.",
+     "slot": "allusion",
+     "icon": "what",
+     "label": "Dovid and Golyas:"
+    },
+    {
+     "q": "Why is the math book joke a pun?",
+     "choices": [
+      "Problems means math questions, and also troubles. Both fit.",
+      "Math books can really feel sad.",
+      "The book had a torn page."
+     ],
+     "answer": "Problems means math questions, and also troubles. Both fit.",
+     "proof": [
+      "It had too many problems."
+     ],
+     "pickHint": "What is inside a math book? What makes someone sad? One word does both.",
+     "hint": "Tap the line with the answer to the joke.",
+     "slot": "pun",
+     "icon": "glass",
+     "label": "pun:"
+    }
+   ]
+  },
+  {
+   "type": "check",
+   "title": "Last story. You do it alone!",
+   "unseen": true,
+   "pic": "lang-use-bus-chat",
+   "alt": "Two boys in kippahs chat on a yellow school bus.",
+   "picAfter": true,
+   "text": "After the bus broke down on the highway, Yoni smiled at the long line of cars. “Great start to the trip,” he said. Rebbi waited calmly for two hours and never once complained. “He has the patience of Hillel,” Shmuel whispered.",
+   "asks": [
+    {
+     "q": "Great start to the trip. What does Yoni really mean?",
+     "choices": [
+      "The trip is starting badly.",
+      "The trip is starting well.",
+      "He loves long highways."
+     ],
+     "answer": "The trip is starting badly.",
+     "proof": [
+      "After the bus broke down on the highway,"
+     ],
+     "slot": "irony",
+     "icon": "what",
+     "label": "great start:"
+    },
+    {
+     "q": "The patience of Hillel. What does it say about Rebbi?",
+     "choices": [
+      "He stayed very calm and patient.",
+      "His name is Hillel.",
+      "He was in a hurry."
+     ],
+     "answer": "He stayed very calm and patient.",
+     "proof": [
+      "Rebbi waited calmly for two hours and never once complained."
+     ],
+     "slot": "hillel",
+     "icon": "glass",
+     "label": "Hillel:"
+    },
+    {
+     "q": "Why does Yoni make a joke instead of just saying it is a bad start?",
+     "choices": [
+      "A dry joke keeps everyone calm and smiling.",
+      "He does not see that the bus broke.",
+      "He wants to make Rebbi angry."
+     ],
+     "answer": "A dry joke keeps everyone calm and smiling.",
+     "proof": [
+      "Yoni smiled at the long line of cars."
+     ],
+     "slot": "why",
+     "icon": "who",
+     "label": "why joke:"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can explain irony, word play and allusion, and what each one adds!",
+   "pic": "w48-beacon-cast",
+   "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera, a notebook and a book."
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's story",
+  "unseen": true,
+  "pic": "kabc-pic-ink",
+  "alt": "A glass bottle of blue ink with a black cap.",
+  "picAfter": true,
+  "text": "Benny spilled a whole bottle of ink across the front page. Eli looked at the mess. “Well,” he said, “that is one way to make a splash.” Akiva sighed. “Perfect. Just perfect.”",
+  "asks": [
+   {
+    "q": "One way to make a splash. Why is that word play?",
+    "choices": [
+     "Splash means a spill, and also getting lots of attention.",
+     "Ink cannot splash.",
+     "Eli means the paper is clean."
+    ],
+    "answer": "Splash means a spill, and also getting lots of attention.",
+    "proof": [
+     "Benny spilled a whole bottle of ink across the front page."
+    ],
+    "slot": "splash",
+    "icon": "what",
+    "label": "a splash:"
+   },
+   {
+    "q": "Perfect. Just perfect. What does Akiva really mean?",
+    "choices": [
+     "It is a mess.",
+     "The page looks perfect.",
+     "He loves ink."
+    ],
+    "answer": "It is a mess.",
+    "proof": [
+     "Akiva sighed."
+    ],
+    "slot": "perfect",
+    "icon": "glass",
+    "label": "just perfect:"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "Every screen has a picture. Proved and Guessed keeps its own pictures (the whiteboard and the archive plan). The speech has none; the Beacon cast art and newsroom pictures from the school art library stand in (page proof, checking a source, the tied stack of finished pages, younger boys making a newsletter, a boy giving a speech, the newsroom table, the cast). Also from the library: a microphone (hook), a notebook (tip), an umbrella in the rain (watch me), the relay race, boys on a bus, an ink bottle. No new photos.",
+  "orders": [
+   {
+    "for": "The Last Edition",
+    "order": "Eighth grade graduation in a yeshiva hall: Akiva (from the Beacon cast) at a lectern, the four other Beacon boys in the front row, fathers and rebbeim behind. Boys and men only, no words on any banner."
+   }
+  ]
+ },
+ "credits": [
+  "Speech: The Last Edition (Tashbar original, texts/C68/C68.SP.01), complete.",
+  "Scene: Proved and Guessed (Tashbar original, texts/C68/C68.FL6.01), complete.",
+  "Pictures: art library (school-made Beacon cast and newsroom art, Pixabay; licences in art/CATALOG.md).",
+  "Watch me: 1.0's own lines (What lovely weather; the baker who could not make enough dough; a Dovid and Golyas match from READ.VOC.L08.05). Sports page, bus and ink stories: written for this lesson from 1.0's own examples (the math book's problems, Great start to the trip, the patience of Hillel)."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Irony, puns and allusions are quick to practice. A short daily round: one line, which trick it is, what it really says, and why the writer said it that way."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": ""
+ }
+}

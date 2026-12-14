@@ -7,12 +7,25 @@
   "unit": "Unit 1 · Story Detectives",
   "title": "Who is on the stairs? Who, what, where, when",
   "from1": "READ.COMP.L03.05 “Who, What, Where, When”",
-  "version": 4,
-  "lessonStatus": "PREVIEW READY",
+  "version": 5,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (Witness Notes), not built",
-  "ready": "2026-12-13",
+  "ready": "",
   "summary": "He reads a real Grade 2 picture book from the school library, The Bear on the Stairs, as a detective. He answers who, what, where and when when the question uses different words, the story says he or it, or the answer is on another page. He collects clues, picks a suspect, then solves a new case and a last case alone.",
   "changes": [
+   "Version 5 (outside audit, 14 Dec 2026):",
+   "No clicking through: after two misses the answer is shown, and later he gets a short new text with the same move (he or it) that he must do on his own.",
+   "Every practice question is scored on the first try; reviewers see “first try: x of y” on the done screen.",
+   "Before the solved screen he builds “Abba was on the stairs because the text says ...” from tiles; each wrong tile says why.",
+   "First-miss hints teach the move (he points back to a name; where is a place word) and never name the sentence.",
+   "“Who was on the stairs?”: the picture of Abba now shows only after he answers.",
+   "Suspects: every reply now matches the text. Hop is gone from the suspects (the old reply pointed to a page that does not say it).",
+   "The last case and tomorrow's case are new short texts he has never seen (a kite on Sunday; a boat in the tub), not pages from other library books.",
+   "Today's check plus tomorrow's cover who (with he), when, what (with it) and where.",
+   "Honest count: 3 of 16 questions can be answered by finding the question's word in the story; 13 need he or it, other words, or two pages.",
+   "A new Unit 1 mystery is written: “The Pink Cupcake” (11 pages, at most 20 words a page and 8 a sentence, Unit 1 words only, clues, suspects with a reason each, a twist). Its 16 pictures were ordered today (G2-CUP). It replaces the Bear book when they arrive.",
+   "Status is now “DRAFT, not reviewed”. The Audit tab is renamed “Builder's notes”.",
+   "Version 4:",
    "A real book from the school art library: The Bear on the Stairs, 12 pages with its own watercolor pictures. About 300 words of reading in all, the size of the school’s own Grade 2 books.",
    "Questions that need reading, not word-matching. 9 of 13 use other words than the story (“Who woke Shmuli up?” → “He gave him a shake”), track he or it, or need two pages.",
    "Real mystery thinking: he collects clues (a big brown shape, brown fur), then picks a suspect (a real bear, Hop or Abba) and gets told why it fits or not, before the answer.",
@@ -25,11 +38,14 @@
    "The balance chip in the real app (required). The preview does not touch balances."
   ],
   "open": [
-   "Decoding: the book uses air/are/ear words (stairs, bear, pear, chair), which the path teaches mid-year. This lesson is in Unit 1. Head of School decision needed (see the Audit tab).",
-   "Spoiler: the book has its own lesson (READ.LIT.L03.04). Whichever comes second, he already knows the ending.",
-   "The last case and tomorrow’s case come from two other library books he may have read. A true unseen check needs two new short texts.",
+   "The preview still uses The Bear on the Stairs, which has air/are/ear words (stairs, bear, chair, pear) and pages over 20 words. It stays only until the G2-CUP pictures arrive; then “The Pink Cupcake” (lessons/T-0001-next-pink-cupcake.json, already written and checked) takes its place.",
+   "Spoiler, while the Bear book stays: it has its own lesson (READ.LIT.L03.04). This goes away with The Pink Cupcake.",
+   "Needs a fresh reviewer (a different session) to score all 12 gates on version 5 and check every answer.",
+   "Twin questions are short texts with no picture.",
+   "Not yet on the full 2.0 standard (STANDARD.md): 8-12 practice items in 3 levels, mixed review, a 6-item check with a second set, and the new stage look.",
    "Read-to-me uses the computer’s voice in the preview.",
-   "Review game: Witness Notes is proposed, not built."
+   "Review game: Witness Notes is proposed, not built.",
+   "The next version (Pink Cupcake, a new Unit 1 mystery) is written and checked; it waits on 16 pictures ordered from the HoS image account (2 prompts corrected today)."
   ],
   "before": {
    "teach": {
@@ -158,7 +174,7 @@
    },
    "check": {
     "img": "shots/T-0001-after-check.png",
-    "note": "Last case alone: no hints, no timer, no choices. The picture stays hidden until he answers, so it cannot give the answer away."
+    "note": "Last case alone, on a new text: no hints, no timer. “Who let the kite go up?” needs “he” = Zev, not Dov. The picture stays hidden until he answers."
    }
   }
  },
@@ -339,12 +355,29 @@
   "kind": "Story Case",
   "title": "The Case of the Tower Clock: prove it from the book",
   "from1": "READ.COMP.L04.02 “Prove It: Clock Tower”",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-13",
-  "summary": "Grade 3 step of the “Prove it with the text” ladder (after T-0001). He reads chapters 1 to 3 of the library chapter book The Shabbos Street Club and the Clock Tower Mystery as a detective. For most questions he picks the answer, said in other words than the book, then taps the exact words that prove it. He also sorts what the boys know from what they only think. Then he solves a new case with help and a last case alone, on texts he has never seen.",
+  "ready": "",
+  "summary": "Grade 3 step of the “Prove it with the text” ladder (after T-0001). He reads chapters 1 to 3 of the library chapter book The Shabbos Street Club and the Clock Tower Mystery as a detective. For most questions he picks the answer, said in other words than the book, then taps the sentence that proves it. He also sorts what the boys know from what they only think. Then he solves a new case with help and a last case alone, on texts he has never seen.",
   "changes": [
+   "Version 2 (outside audit, 14 Dec 2026):",
+   "Every proof is a whole sentence now: a tap lights up the sentence it is in, and it counts if that sentence proves the answer. When two pieces are needed, he taps both.",
+   "No clicking through: after two misses the proof is shown, and later he gets a short new text with the same move that he must do on his own.",
+   "Every practice question is scored on the first try; reviewers see “first try: x of y” on the done screen.",
+   "Before the solved screen he builds “[answer] because the text says [proof]” from tiles (3 answers, 3 proofs, each wrong tile says why).",
+   "First-miss hints teach the move and never name the sentence; only the second miss shows the proof.",
+   "Status is now “DRAFT, not reviewed”. The old Audit tab is renamed “Builder's notes”: it is not a review.",
+   "Every wrong choice is now something a careless reader could believe: true in the story but not the answer, or a guess the text rules out (no more “a storm broke the gears”, “it rings too loudly”, “it rained on Tuesday”).",
+   "Right choices no longer name their proof: “A person took them, not an animal”, “Something a bird left behind”.",
+   "More true proofs are accepted (for example “low and golden” and the glare off the clock face for the weather).",
+   "Watch me now proves only what the light shows: the clock is wrong, it is later than it says. That it stopped is proved on the next page, where the hand does not move.",
+   "“What is the same about every day it stopped?” now needs two proofs: a sunny day it stopped AND a rainy or cloudy day it did not. The hint teaches comparing days.",
+   "Chaim's knock-out uses only the afternoon proof (the whole street can see the tower). The locked-at-night door is now the tempting wrong choice. The book's own sentence “Nobody could climb up there without being seen” is now on the page. The book file was not changed.",
+   "Reb Shloime's push now says “After Havdalah”, as the book already does (the lesson had cut those words).",
+   "Opens with a quick Grade 2 review (who is “he”).",
+   "Pictures that gave away an answer now show only after he answers (the feather, the sunny steps). Each picture has one true alt text.",
+   "Version 1:",
    "He reads the real chapters, page by page with the book's own pictures. In 1.0 he answered about the chapters without seeing them on the screen.",
    "Every answer needs proof: he picks an answer, then taps the words in the book that show it. In 1.0 he only picked from three sentences.",
    "The right answer is said in other words than the book, so he cannot just match words (the lesson checker found 0 of 12 questions that can be answered by matching a word).",
@@ -358,11 +391,17 @@
    "1.0's best ideas: the two lists (what we know, what we think), maybe and I think as guess words, and the proof questions about the sunny days and the locked door."
   ],
   "open": [
+   "HOS QUESTION: none for this lesson.",
+   "Needs a fresh reviewer (a different session) to score all 12 gates on version 2 and check every answer.",
+   "Rebbe review: Reb Shloime climbs up to restart the clock after Havdalah (Motzei Shabbos),. The book (texts/C23/C23.B2.01.txt) already says After Havdalah.",
+   "Twin questions are short texts with no picture.",
+   "Not yet on the full 2.0 standard (STANDARD.md): 12+ practice items in 3 levels, mixed review, a 6-item check with a second set, and the new stage look. That is the next sample.",
    "1.0 was looked at from its source only (src/CoreDataC23H1.html). No 1.0 screenshots were taken for this lesson.",
    "The lesson shows about 330 words of chapters 1 to 3, not every word (the chapters are about 1,800 words). Should he also read the full chapters in the reader before or after? 1.0 assigned all three chapters.",
    "The “solved” screen says “Solved!” but the book's mystery is not solved until later chapters. The player needs its own wording for “case notes proved”.",
    "The new-case and check texts were written for this lesson, using Shabbos Street Club pictures from the library. A reviewer should check they read as fair, short Grade 3 texts.",
-   "Nothing in the lesson gives away what stops the clock; chapters 4 to 12 have their own lessons."
+   "Nothing in the lesson gives away what stops the clock; chapters 4 to 12 have their own lessons.",
+   "Page 6 uses a crop of g3-clock-c2 (left part, no feather) so the picture does not give away the next page. The crop goes into the art library in the next art batch."
   ],
   "before": {
    "teach": {
@@ -388,10 +427,12 @@
     "note": "Watch me, once: the clock says a quarter past four, but the orange light and the street lamps prove it is later. Stops at: fills on his case card."
    },
    "practice": {
-    "note": "Was Avi right that the clock is just slow? He picks the answer, then must tap the words in the chapter that prove it."
+    "note": "Was Avi right that the clock is just slow? He picks the answer, then taps the sentence in the chapter that proves it.",
+    "img": "shots/T-0003-after-practice.png"
    },
    "miss": {
-    "note": "He tapped “Maybe”, Avi's guess. The hint teaches the move: find what the long hand did while the boys watched."
+    "note": "He tapped a sentence that is only a guess. The hint teaches the move: proof is what the boys found out when they watched.",
+    "img": "shots/T-0003-after-miss.png"
    },
    "check": {
     "img": "shots/T-0003-after-check.png",
@@ -833,13 +874,28 @@
   "kind": "Story Case",
   "title": "Prove it: Lost on the Ridge Trail",
   "from1": "READ.COMP.L05.06 “Prove It!”",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-13",
+  "ready": "",
   "ladder": "Prove it with the text · Grade 4",
-  "summary": "Grade 4 step of the “Prove it with the text” ladder. He reads the first two chapters of a real library chapter book, Lost on the Ridge Trail, and builds a file on two campers and a storm. For most questions he picks the answer (said in other words than the story), then taps the exact words that make it true. Some answers the story says right out; most he has to figure out from clues. Then a new case with help, and a last case alone.",
+  "summary": "Grade 4 step of the “Prove it with the text” ladder. He reads the first two chapters of a real library chapter book, Lost on the Ridge Trail, and builds a file on two campers and a storm. For most questions he picks the answer (said in other words than the story), then taps the sentence that makes it true. Some answers the story says right out; most he has to figure out from clues. Then a new case with help, and a last case alone.",
   "changes": [
+   "Version 2 (outside audit, 14 Dec 2026):",
+   "Every proof is a whole sentence now: a tap lights up the sentence it is in, and it counts if that sentence proves the answer. When two pieces are needed, he taps both.",
+   "No clicking through: after two misses the proof is shown, and later he gets a short new text with the same move that he must do on his own.",
+   "Every practice question is scored on the first try; reviewers see “first try: x of y” on the done screen.",
+   "Before the solved screen he builds “[answer] because the text says [proof]” from tiles (3 answers, 3 proofs, each wrong tile says why).",
+   "First-miss hints teach the move and never name the sentence; only the second miss shows the proof.",
+   "Status is now “DRAFT, not reviewed”. The old Audit tab is renamed “Builder's notes”: it is not a review.",
+   "Every wrong choice is now something a careless reader could believe (no more “angry at Avrumi”, “tired and grumpy”, “he forgot it was that day”, “bored and sleepy”).",
+   "Right choices no longer name their proof (“The big cloud changed shape”, “It ties him to his family”).",
+   "More true proofs are accepted: Reb Akiva's “Packs on” and “We are not going to Eagle Rock today”; Avrumi's “So I know how to get back”.",
+   "The tip's promise is delivered: he builds the because sentence about Tzvi Hirsch from tiles.",
+   "Opens with a quick Grade 3 review (a guess or a know).",
+   "The thunder page no longer shows the cap chase from the next page; the cap page shows Tzvi Hirsch, and the chase picture shows only after he answers. The cloud picture shows only after he answers what warned Avrumi. One true alt text per picture.",
+   "The blue-marks question is now pick and prove, like the rest.",
+   "Version 1:",
    "One real book instead of loose one-line examples: chapters 1 and 2 of Lost on the Ridge Trail, with the book's own pictures.",
    "Pick, then prove: he chooses the answer, then taps the words in the story that make it true. Saying the answer is not enough.",
    "Both kinds of answer from the Grade 4 standard: ones the story says right out (the blue marks, why he said the bracha loudly) and ones he figures out (Avrumi is careful, Reb Akiva is worried).",
@@ -855,12 +911,14 @@
    "The 1.0 sentence frame: my answer, because the text says…"
   ],
   "open": [
+   "HOS QUESTION: may this lesson use the opening of Lost on the Ridge Trail, which has its own lessons?",
+   "Needs a fresh reviewer (a different session) to score all 12 gates on version 2 and check every answer.",
+   "Twin questions are short texts with no picture.",
+   "Not yet on the full 2.0 standard (STANDARD.md): 12+ practice items in 3 levels, mixed review, a 6-item check with a second set, and the new stage look.",
    "1.0 was read from its source only (src/CoreDataC451.html). No 1.0 screenshots.",
-   "Lost on the Ridge Trail has its own reading lessons in Grade 4 (Ridge Trail 1–4). This lesson uses only chapters 1 and 2, the opening, and stops at the cliffhanger. Is that all right, or should it use a different book?",
    "The library has one picture per chapter, so the chapter 1 picture is used on five pages.",
    "Four book sentences are longer than the Grade 4 aim (19–25 words). They are the book's own sentences and were left as written.",
-   "The case and the check use short new texts written for this lesson, with library passage pictures (snow day, spelling bee, sukkah).",
-   "He proves by tapping, not by writing. Writing the answer with “because the text says…” is the next step (READ.COMP.L05.07 Quote It or Say It) and the writing lessons."
+   "The case and the check use short new texts written for this lesson, with library passage pictures (snow day, spelling bee, sukkah)."
   ],
   "before": {
    "teach": {
@@ -886,10 +944,12 @@
     "note": "Watch me, once: “The bugle blew at seven” is true but is not proof. “Already dressed” and “laced his sneakers twice” are. Tzvi Hirsch: can't wait fills on the file."
    },
    "practice": {
-    "note": "He picked “He takes his time and notices things.” Now he must tap the words that prove it."
+    "note": "He picked “He takes his time and notices things.” Now he must tap the sentence that proves it.",
+    "img": "shots/T-0006-after-practice.png"
    },
    "miss": {
-    "note": "He tapped a word that is not proof. The hint teaches where to look: the two short sentences about Avrumi at the end."
+    "note": "He tapped a sentence that is not proof. The hint teaches the move without naming the sentence; only a second miss shows it.",
+    "img": "shots/T-0006-after-miss.png"
    },
    "check": {
     "img": "shots/T-0006-after-check.png",
@@ -5339,7 +5399,6 @@
   ],
   "open": [
    "The poems have no pictures of their own; two picture orders are in the lesson.",
-   "The player shows each stanza as one paragraph; poem line breaks are lost until the player keeps single line breaks (reported).",
    "1.0's edit step (turn plain words into metaphors) is writing, left out of v1.",
    "Flames that dance and sleepy trees are personification; v1 calls them metaphors, as 1.0 does. A reviewer may want the word personification in Grade 5.",
    "The hike, snow and bike stories were written for this lesson and need a fairness check."
@@ -5743,6 +5802,298 @@
      "items": [
       "Article: When Mountains Breathe Fire (Tashbar original).",
       "Pictures: art library (Pixabay, school-made), USGS (CC0), Pixabay; licences in art/CATALOG.md.",
+      "Watch me lines from 1.0. New stories written for this lesson."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "job": "T-0049",
+  "file": "lessons/T-0049.json",
+  "subject": "Reading",
+  "grade": "7",
+  "unit": "Grade 7 · Reading Vocabulary",
+  "kind": "Story Case",
+  "title": "Word Choice and Sound: how words and sounds shape meaning and tone",
+  "from1": "READ.VOC.L08.01 “Beyond Literal”",
+  "version": 1,
+  "lessonStatus": "PREVIEW READY",
+  "gameStatus": "Proposed only (skill pack), not built",
+  "ready": "2026-12-14",
+  "summary": "Grade 7 step of the “Words and language” ladder. He reads most of the library article The Day the Dam Broke (the Johnstown flood of 1889) and the whole poem After the Water, and fills a words-and-sounds file: a wall of water, the river took, We again and again. New for Grade 7: hyperbole, and how word choice and repeated sounds shape meaning and tone. Then a new story with help, and a last story alone.",
+  "changes": [
+   "He reads a real article and a real poem about the same kind of day, not single lines.",
+   "New for Grade 7: hyperbole, and what repeated words and sounds do (We, We, We; the hands, the hands, the hands; step, step, stop).",
+   "He asks why the writer chose each word (wall, frantically, took, chose) and proves its effect.",
+   "Every question is pick and prove.",
+   "Watch me uses 1.0's own camp lines (I hiked a thousand miles, the lake was a mirror, the wind tugged at our tent), once.",
+   "The last check is a story he has never seen, no hints: a metaphor, a repeated word and a stretch, and what each adds."
+  ],
+  "kept": [
+   "The same skill and path place (the first Grade 7 vocabulary lesson).",
+   "1.0's steps: can it be true? Name it. What does it really mean?",
+   "1.0's examples: my backpack weighs a ton, I hiked a thousand miles, the lake was a mirror, the wind tugged at our tent."
+  ],
+  "open": [
+   "1.0 drills sorting four kinds (simile, metaphor, personification, hyperbole) and fixing labels; v1 names hyperbole and spends the time on what words and sounds do.",
+   "The article tells of a disaster in which more than 2,200 people died; a reviewer should check it suits Grade 7 in this place (it is a library text for Grades 6 to 8).",
+   "Four paragraphs of the article are left out to fit the lesson.",
+   "Neither text has pictures of its own; one picture order is in the lesson.",
+   "The backpack, siyum and bus stories were written for this lesson and need a fairness check."
+  ],
+  "before": {
+   "teach": {
+    "text": "A notice hook (The kettle sang on the stove), a watch-me card (My backpack weighs a ton: can it be true, name it, real meaning), a sort of four kinds, a Who's right? (Our tent was an oven is a metaphor) and a teach-it-back.",
+    "note": "From the 1.0 source (src/U_G7_READ_VOC.html). No screenshot."
+   },
+   "practice": {
+    "text": "Join two lines with like (the bus was packed like a can of sardines); a chart for Moshe's three camp lines (kind and real meaning); fix three wrong labels in Avi's list.",
+    "note": "From the 1.0 source (src/U_G7_READ_VOC.html). No screenshot."
+   },
+   "miss": {
+    "text": "Fixed how-to lines and a set reply for a wrong card (Can a lake turn to glass? Read it as a picture).",
+    "note": "From the 1.0 source (src/U_G7_READ_VOC.html). No screenshot."
+   },
+   "check": {
+    "text": "No separate check: the last practice item (fix Avi's labels) ends the lesson.",
+    "note": "From the 1.0 source (src/U_G7_READ_VOC.html). No screenshot."
+   }
+  },
+  "after": {
+   "teach": {
+    "img": "shots/T-0049-after-teach.png",
+    "note": "Watch me, once: a thousand miles is hyperbole (the hike felt long); a mirror makes the lake calm; tugged and tugged and tap, tap, tap make the night restless."
+   },
+   "practice": {
+    "note": "The hands that reach, the hands that hold, the hands that help: he picks what the repeated words and h sounds do (a strong, steady beat) and taps the lines."
+   },
+   "miss": {
+    "note": "He picked a wrong reason for wall of water. The hint: picture a wall coming at you. Then read what it did within an hour."
+   },
+   "check": {
+    "img": "shots/T-0049-after-check.png",
+    "note": "Last story, alone: a sea of smiles, word by word by word, and until the windows shook. No hints, the picture hidden until he answers."
+   }
+  },
+  "audit": {
+   "verdict": "1.0 named four kinds of figurative language and their meanings, in single lines, with no check he does alone. v1 asks the Grade 7 question: why did the writer choose this word or this sound, and what does it do to meaning and tone? He answers it through a real article and a real poem, proves each answer, and then does it alone. Ready for review.",
+   "table": {
+    "head": [
+     "",
+     "1.0 (now)",
+     "2.0 draft v1",
+     "What Grade 7 needs"
+    ],
+    "rows": [
+     [
+      "Is the skill real?",
+      "Partly: naming four kinds and their meanings",
+      "Yes: the effect of word choice and sound",
+      "The impact of word choice and repeated sounds on meaning and tone (RL.7.4, RI.7.4)"
+     ],
+     [
+      "Reading",
+      "Single lines",
+      "About 820 words: an article, a poem and 2 new stories",
+      "Whole Grade 7 texts"
+     ],
+     [
+      "Questions",
+      "A join, a chart, a fix",
+      "14 questions, all pick and prove",
+      "Each effect proved from the text"
+     ],
+     [
+      "Proof he can do it alone",
+      "None",
+      "A new story: no hints, scored on his first try",
+      "A story he has never seen, and again the next day"
+     ],
+     [
+      "Time",
+      "About 8 minutes",
+      "About 16 minutes",
+      "One Grade 7 lesson"
+     ],
+     [
+      "Pictures",
+      "Four photos",
+      "Library photos on every screen (one order)",
+      "Pictures that show each page"
+     ]
+    ]
+   },
+   "sections": [
+    {
+     "h": "Is it too simple?",
+     "items": [
+      "No. Every question asks why a word or sound was chosen and what it does, and two are about sound alone."
+     ]
+    },
+    {
+     "h": "Is it too quick?",
+     "items": [
+      "About 16 minutes by the checker (820 words at 120 a minute, 16 questions)."
+     ]
+    },
+    {
+     "h": "Where it sits on the ladder",
+     "items": [
+      "G2 Clue Spotter, G3 Literal or Not, G4 As Brave as a Lion, G5 What the Saying Means, G6 The Wind Whispered, G7 Beyond Literal (this), G8 irony, puns and allusion."
+     ]
+    },
+    {
+     "h": "Credits",
+     "items": [
+      "Article: The Day the Dam Broke; poem: After the Water (Tashbar originals).",
+      "Pictures: art library (Pixabay, school-made; licences in art/CATALOG.md).",
+      "Watch me lines from 1.0. New stories written for this lesson."
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "job": "T-0050",
+  "file": "lessons/T-0050.json",
+  "subject": "Reading",
+  "grade": "8",
+  "unit": "Grade 8 · Reading Vocabulary",
+  "kind": "Story Case",
+  "title": "Irony, Word Play and Allusion: words that do two jobs",
+  "from1": "READ.VOC.L09.04 “Irony and Puns”",
+  "version": 1,
+  "lessonStatus": "PREVIEW READY",
+  "gameStatus": "Proposed only (skill pack), not built",
+  "ready": "2026-12-14",
+  "summary": "Grade 8 step, the top of the “Words and language” ladder. He reads Akiva's whole graduation speech The Last Edition and the whole Beacon scene Proved and Guessed, and fills a two-jobs file: one issue at a time, the last edition, Good. Now do it better. New for Grade 8: verbal irony, puns and word play, callbacks and allusion, and what each adds. Then a new story with help, and a last story alone.",
+  "changes": [
+   "He finds irony and word play inside a real speech and a real scene, not a list of jokes.",
+   "New for Grade 8: word play that carries a big idea (one issue at a time; The Last Edition), a callback (Good. Now do it better.), sharp questions and witty answers, and allusion (Dovid and Golyas, the patience of Hillel).",
+   "Every question asks what it really says and why the writer said it that way.",
+   "Every question is pick and prove.",
+   "Watch me uses 1.0's own lines (What lovely weather, the baker's dough, a Dovid and Golyas match), once.",
+   "The last check is a story he has never seen, no hints: verbal irony, an allusion, and why the speaker joked."
+  ],
+  "kept": [
+   "The same skill and path place (after READ.VOC.L09.03 Clue Strategies).",
+   "1.0's rule: verbal irony flips the meaning; a pun doubles it; keep humor kind.",
+   "1.0's examples: What lovely weather, the baker and the dough, the math book's problems, Great start to the trip; and from 1.0's Allusions lesson, a Dovid and Golyas match and the patience of Hillel."
+  ],
+  "open": [
+   "Allusion is taught in 1.0's own lesson (READ.VOC.L08.05 Allusions, Grade 7). v1 adds it here because the ladder step names it; a reviewer may prefer it only in L08.05.",
+   "Proved and Guessed is a Grade 6 library scene from The Beacon and the Locked Archive; it shows only chapter 2's set-up and does not give away the mystery.",
+   "One sentence of the speech is longer than 25 words; it is left in its own words.",
+   "The speech has no pictures of its own; one picture order (Akiva at the lectern) is in the lesson.",
+   "The sports page, bus and ink stories were written for this lesson and need a fairness check."
+  ],
+  "before": {
+   "teach": {
+    "text": "A riddle hook (I used to be a banker, but I lost interest), a fill-in (Soaked by the rain, Yoni said...), cards on verbal irony and puns, and a card on keeping humor kind.",
+    "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+   },
+   "practice": {
+    "text": "Match terms to meanings; sort lines into irony or pun; Mistake Detective; build why the dough joke is a pun; tap every line of verbal irony; build Mr. Gross's line of irony.",
+    "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+   },
+   "miss": {
+    "text": "A fixed how-to line for each item (Irony flips. A pun doubles.).",
+    "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+   },
+   "check": {
+    "text": "No separate check: the last practice item ends the lesson.",
+    "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+   }
+  },
+  "after": {
+   "teach": {
+    "img": "shots/T-0050-after-teach.png",
+    "note": "Watch me, once: What lovely weather is verbal irony; a Dovid and Golyas game is an allusion; the baker's dough is a pun. Each time: what does it really say, and why say it this way?"
+   },
+   "practice": {
+    "note": "The speech ends with Mr. Gross's words, Good. Now do it better: he picks what they mean now (keep growing all your life) and taps where the boys are going next."
+   },
+   "miss": {
+    "note": "He picked one meaning of issue. The hint: read about their first issues. Were they papers? Did they have problems?"
+   },
+   "check": {
+    "img": "shots/T-0050-after-check.png",
+    "note": "Last story, alone: Great start to the trip after the bus breaks down, and the patience of Hillel. What it really means, what the allusion says, and why Yoni joked. No hints, the picture hidden until he answers."
+   }
+  },
+  "audit": {
+   "verdict": "1.0 taught verbal irony and puns with good lines, but as sorts and matches, and with no check he does alone. v1 has him catch words doing two jobs in a real speech and a real scene, explain what each adds, prove it, and then do it alone on a new story. Ready for review.",
+   "table": {
+    "head": [
+     "",
+     "1.0 (now)",
+     "2.0 draft v1",
+     "What Grade 8 needs"
+    ],
+    "rows": [
+     [
+      "Is the skill real?",
+      "Yes: naming irony and puns",
+      "Yes: irony, word play and allusion, and their effect",
+      "Word play, irony and allusion and their effect on meaning and tone (RL.8.4, L.8.5)"
+     ],
+     [
+      "Reading",
+      "Single lines",
+      "About 810 words: a speech, a scene and 2 new stories",
+      "Whole Grade 8 texts"
+     ],
+     [
+      "Questions",
+      "Matches, sorts, builds",
+      "13 questions, all pick and prove",
+      "Each effect proved from the text"
+     ],
+     [
+      "Proof he can do it alone",
+      "None",
+      "A new story: no hints, scored on his first try",
+      "A story he has never seen, and again the next day"
+     ],
+     [
+      "Time",
+      "About 8 minutes",
+      "About 16 minutes",
+      "One Grade 8 lesson"
+     ],
+     [
+      "Pictures",
+      "Emoji",
+      "Beacon cast and newsroom art on every screen (one order)",
+      "Pictures that show each page"
+     ]
+    ]
+   },
+   "sections": [
+    {
+     "h": "Is it too simple?",
+     "items": [
+      "No. Most questions ask why the writer said it that way, the hardest question on this ladder."
+     ]
+    },
+    {
+     "h": "Is it too quick?",
+     "items": [
+      "About 16 minutes by the checker (813 words at 125 a minute, 15 questions)."
+     ]
+    },
+    {
+     "h": "Where it sits on the ladder",
+     "items": [
+      "G2 Clue Spotter, G3 Literal or Not, G4 As Brave as a Lion, G5 What the Saying Means, G6 The Wind Whispered, G7 Beyond Literal, G8 Irony and Puns (this, the top step)."
+     ]
+    },
+    {
+     "h": "Credits",
+     "items": [
+      "Speech: The Last Edition; scene: Proved and Guessed (Tashbar originals).",
+      "Pictures: art library (school-made Beacon art, Pixabay; licences in art/CATALOG.md).",
       "Watch me lines from 1.0. New stories written for this lesson."
      ]
     }
