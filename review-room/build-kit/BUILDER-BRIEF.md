@@ -31,12 +31,14 @@ Model lessons that already follow every rule: `lessons/T-0003.json` (Grade 3) an
 1. Both wrong choices are plausible after careless reading: true in the story but not the answer, or a guess the text rules out. Never about something the story never mentions. From Grade 5, one wrong choice is real but weaker proof.
 2. The right choice never repeats its proof's words (check-lesson warns `right-names-proof`): say it as a conclusion.
 3. `proof` lists EVERY sentence that truly proves the answer (a tap selects the whole sentence). Two pieces needed together: `proofAll:true` with one list per piece, plus `partNote`.
-4. No clicking through: every practice ask has a `twin` (a new 2-4 sentence text, same move, same shape as the ask: text, q, choices, answer, proof, hint). Put a `{"type":"twins"}` scene before the `because` scene and before the check; twins he missed come there.
+4. No clicking through: EVERY practice ask (not the review page, case asks count as practice) has a `twin` (a new 2-4 sentence text, same move, same shape as the ask: text, q, choices, answer, proof, hint). Put a `{"type":"twins"}` scene before the `because` scene and before the check; twins he missed come there.
 5. Before the solved screen, a `because` scene: answers (3 tiles, one ok) and proofs (3 tiles, one ok); every wrong tile has a `why` that the text rules out. Shape: T-0003 scene "because".
 6. Hints: `pickHint` and the first-miss `hint` teach the move and never quote or name the proof sentence (no 4+ proof words in a row; check-lesson FAILs it). `showWhy` explains the answer after the second miss.
 7. Pictures: never show the answer before he answers (`picAfter:true` on that screen), never the next page's event; one true `alt` per picture, written from what the picture shows.
 8. Every lesson opens with a short review page from the grade before (a `page` titled "Quick review from Grade N", its own tiny text and one ask, picAfter).
-9. Ladder limits per screen: story text about G5 120 words, G6 160, G7 200, G8 250. App text (questions, hints, tips): at most 30 words a block in G4-5, 40 in G6-8. One question per screen up to Grade 5.
+9. Ladder limits per screen: story text G2 at most 20 words a screen and 8 a sentence (unit-taught words), G3 about 60, G4 90, G5 120, G6 160, G7 200, G8 250. App text (questions, hints, tips, hook and tip lines): at most 20 words a block in G2-3, 30 in G4-5, 40 in G6-8. One question per screen up to Grade 5. The right choice may not be the longest in more than half the questions.
 10. Output grows by grade: G5 builds the because from tiles with the exact quote; G6-8 also type one sentence (an ask with `"type":"write"` is not built in the player; instead end with a `because` scene and add to "open": "Grade 6-8 typed sentence: waits on a player change").
 11. Index entry `changes`/`open` lists honest; `open` names anything not done.
 After building: `node build-kit/check-lesson.js` PASS with no FAIL; shoot.js on laptop and `phone` reaches the end with 0 errors (it misses on purpose); LOOK at the screens.
+
+check-lesson.js enforces these as FAIL rules named audit-*: a lesson with any FAIL is not done.

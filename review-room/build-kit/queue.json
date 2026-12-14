@@ -1,5 +1,5 @@
 {
- "note": "Build queue for unbuilt plan rows (job ids assigned 14 Dec 2026). Two lessons per builder, then a fresh review, fixes, publish.",
+ "note": "Build queue for unbuilt plan rows (job ids assigned 14 Dec 2026). Two lessons per builder, then a fresh review, fixes, publish. Upgrades of already-built lessons to the audit rules come first (list \"upgrade\").",
  "queue": [
   {
    "job": "T-0051",
@@ -1310,6 +1310,360 @@
    "title": "Book and Film",
    "goal": "Compare a book and its film: what each one changes, and why",
    "status": "queued"
+  }
+ ],
+ "upgrade": [
+  {
+   "job": "T-0001",
+   "kind": "upgrade",
+   "grade": "2",
+   "title": "Who took the pink cupcake? Who, what, where, when",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0003",
+   "kind": "upgrade",
+   "grade": "3",
+   "title": "The Case of the Tower Clock: prove it from the book",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0006",
+   "kind": "upgrade",
+   "grade": "4",
+   "title": "Prove it: Lost on the Ridge Trail",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0033",
+   "kind": "upgrade",
+   "grade": "5",
+   "title": "Stanzas and Scenes: The Great Fire, built two ways",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0036",
+   "kind": "upgrade",
+   "grade": "8",
+   "title": "Long Book Builder: Two Disasters, Two Builds",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0002",
+   "kind": "upgrade",
+   "grade": "1",
+   "title": "Add the E: make words with the quiet e",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0004",
+   "kind": "upgrade",
+   "grade": "5",
+   "title": "Shabbos at the Lighthouse: prove it with the story's words",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0005",
+   "kind": "upgrade",
+   "grade": "7",
+   "title": "Enough evidence? Prove it from the text",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0007",
+   "kind": "upgrade",
+   "grade": "6",
+   "title": "The Locked Archive: prove what the text says, and what it shows",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0008",
+   "kind": "upgrade",
+   "grade": "8",
+   "title": "The Fact-Checker: evidence that does not belong",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0009",
+   "kind": "upgrade",
+   "grade": "2",
+   "title": "Retell It: the whole story and its lesson",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0010",
+   "kind": "upgrade",
+   "grade": "3",
+   "title": "Moral of the Story: the hard choice and what it teaches",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0011",
+   "kind": "upgrade",
+   "grade": "4",
+   "title": "What Did Binyamin Learn? Theme from the lesson a character learns",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0012",
+   "kind": "upgrade",
+   "grade": "5",
+   "title": "Sum It Up: a summary that ends with the theme",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0013",
+   "kind": "upgrade",
+   "grade": "6",
+   "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0014",
+   "kind": "upgrade",
+   "grade": "7",
+   "title": "Theme Tracker: follow the theme through The Clock on Lombard Street",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0015",
+   "kind": "upgrade",
+   "grade": "8",
+   "title": "What It Means to Me: prove what Benny's trip teaches",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0016",
+   "kind": "upgrade",
+   "grade": "2",
+   "title": "When Trouble Comes: how each boy responds",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0017",
+   "kind": "upgrade",
+   "grade": "3",
+   "title": "Why They Act: traits, reasons and what happens next",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0018",
+   "kind": "upgrade",
+   "grade": "4",
+   "title": "Trait Detective: describe a character from what he does, says and thinks",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0019",
+   "kind": "upgrade",
+   "grade": "5",
+   "title": "Changed by Each Other: compare two characters and how they change each other",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0020",
+   "kind": "upgrade",
+   "grade": "6",
+   "title": "Plot File: The Letter in the Archive",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0021",
+   "kind": "upgrade",
+   "grade": "7",
+   "title": "Setting File: After Twenty Years",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0022",
+   "kind": "upgrade",
+   "grade": "8",
+   "title": "Line File: The Missing Proofs",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0023",
+   "kind": "upgrade",
+   "grade": "2",
+   "title": "How They See It: one event, different eyes",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0024",
+   "kind": "upgrade",
+   "grade": "3",
+   "title": "Whose View? Mine, the narrator's, or theirs",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0025",
+   "kind": "upgrade",
+   "grade": "4",
+   "title": "Who's Telling? One rescue, two tellers",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0026",
+   "kind": "upgrade",
+   "grade": "5",
+   "title": "The Narrator's View: the captain tells the storm",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0027",
+   "kind": "upgrade",
+   "grade": "6",
+   "title": "Witness File: how the author builds Chaim's point of view",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0028",
+   "kind": "upgrade",
+   "grade": "7",
+   "title": "Whose View? Two brothers and Zeidy's house",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0029",
+   "kind": "upgrade",
+   "grade": "8",
+   "title": "Dramatic Irony: the play called Thursday",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0030",
+   "kind": "upgrade",
+   "grade": "2",
+   "title": "Text tools: Birds at the Feeder",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0031",
+   "kind": "upgrade",
+   "grade": "3",
+   "title": "How the parts link: Why Do Leaves Change Color?",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0032",
+   "kind": "upgrade",
+   "grade": "4",
+   "title": "Pick the plan: Desert blueprints",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0037",
+   "kind": "upgrade",
+   "grade": "2",
+   "title": "Two Rain Stories: a story and a poem, side by side",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0038",
+   "kind": "upgrade",
+   "grade": "3",
+   "title": "Two Texts, One Owl: compare two texts on one topic",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0039",
+   "kind": "upgrade",
+   "grade": "4",
+   "title": "Two Accounts, One Flight: firsthand and secondhand",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0044",
+   "kind": "upgrade",
+   "grade": "2",
+   "title": "Clue Spotter: find what a word means from the clues around it",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0045",
+   "kind": "upgrade",
+   "grade": "3",
+   "title": "Literal or Not: words that mean what they say, and words that paint a picture",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0046",
+   "kind": "upgrade",
+   "grade": "4",
+   "title": "Similes and Metaphors: what picture words mean in a poem",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0047",
+   "kind": "upgrade",
+   "grade": "5",
+   "title": "Figurative Language: what storm words mean and what they add",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0048",
+   "kind": "upgrade",
+   "grade": "6",
+   "title": "Word Feelings and Tone: how strong words set the mood",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0049",
+   "kind": "upgrade",
+   "grade": "7",
+   "title": "Word Choice and Sound: how words and sounds shape meaning and tone",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
+  },
+  {
+   "job": "T-0050",
+   "kind": "upgrade",
+   "grade": "8",
+   "title": "Irony, Word Play and Allusion: words that do two jobs",
+   "status": "queued",
+   "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   }
  ]
 }

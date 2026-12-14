@@ -16,13 +16,13 @@ const L = JSON.parse(fs.readFileSync(file, 'utf8'));
 const GRADE = {
   K: { pageMax: 12, sentMax: 6, lessonMin: 20, lessonMax: 120, wpm: 20 },
   1: { pageMax: 25, sentMax: 8, lessonMin: 60, lessonMax: 250, wpm: 35 },
-  2: { pageMax: 35, sentMax: 10, lessonMin: 200, lessonMax: 500, wpm: 50 },
+  2: { pageMax: 20, sentMax: 8, lessonMin: 200, lessonMax: 500, wpm: 50 },
   3: { pageMax: 60, sentMax: 14, lessonMin: 300, lessonMax: 800, wpm: 70 },
   4: { pageMax: 90, sentMax: 18, lessonMin: 500, lessonMax: 1200, wpm: 90 },
-  5: { pageMax: 110, sentMax: 20, lessonMin: 500, lessonMax: 1200, wpm: 100 },
-  6: { pageMax: 140, sentMax: 22, lessonMin: 800, lessonMax: 2000, wpm: 115 },
-  7: { pageMax: 160, sentMax: 24, lessonMin: 800, lessonMax: 2000, wpm: 120 },
-  8: { pageMax: 160, sentMax: 25, lessonMin: 800, lessonMax: 2000, wpm: 125 },
+  5: { pageMax: 120, sentMax: 20, lessonMin: 500, lessonMax: 1200, wpm: 100 },
+  6: { pageMax: 160, sentMax: 22, lessonMin: 800, lessonMax: 2000, wpm: 115 },
+  7: { pageMax: 200, sentMax: 24, lessonMin: 800, lessonMax: 2000, wpm: 120 },
+  8: { pageMax: 250, sentMax: 25, lessonMin: 800, lessonMax: 2000, wpm: 125 },
 };
 const STOP = new Set(('a an the and or but so of to in on at by for with from up out into onto over under is was were be been are am '
   + 'do did does done have has had he she it they them him her his its their we us you your i me my our this that these those '
@@ -58,7 +58,7 @@ const readers = [...S.filter(s => s.text), ...ND.filter(s => s.text)];
 readers.forEach((s, n) => {
   const w = toks(s.text).length; if (!ND.includes(s)) reading += w;
   if (g && w > g.pageMax) add('FAIL', 'reading-load', `Page ${n + 1} has ${w} words (most for this grade: ${g.pageMax}). Split it.`);
-  sentences(s.text).forEach(se => { const n2 = toks(se).length; if (g && n2 > g.sentMax) add('WARN', 'sentence-length', `"${se.slice(0, 50)}..." has ${n2} words (aim for ${g.sentMax} or fewer).`); });
+  sentences(s.text).forEach(se => { const n2 = toks(se).length; if (g && n2 > g.sentMax) add(String(L.meta.grade) === '2' ? 'FAIL' : 'WARN', 'sentence-length', `"${se.slice(0, 50)}..." has ${n2} words (aim for ${g.sentMax} or fewer).`); });
   if (!s.pic && !s.art && !s.order) pagesWithoutPic++;
 });
 if (pagesWithoutPic) add('FAIL', 'pictures', `${pagesWithoutPic} reading page(s) have no picture (pic from the art library, or an "order" line for a new one).`);
@@ -129,6 +129,31 @@ qs.filter(q => q.check).forEach(({ s, a }) => {
 if (artDir) {
   const pics = [...S, ...ND].flatMap(s => [s.pic, ...((s.choices || []).map(c => c.pic))]).filter(Boolean);
   [...new Set(pics)].forEach(p => { if (!fs.existsSync(path.join(artDir, p + '.webp')) && !fs.existsSync(path.join(artDir, p + '.jpg'))) add('FAIL', 'pictures', `Picture "${p}" is not in the art library. Use a library file or add an order line.`); });
+}
+
+
+// 4b. Outside audit rules (HoS, 14 Dec 2026): binding on every lesson
+{
+  const gr = String(L.meta.grade), appMax = /^[23]$/.test(gr) ? 20 : /^[45]$/.test(gr) ? 30 : 40;
+  const practice = qs.filter(q => !q.check && !q.twin && !q.nextDay);
+  const noTwin = practice.filter(q => !q.a.twin && !/review/i.test(q.a.kind || '') && !/review/i.test(q.s.title || ''));
+  if (noTwin.length) add('FAIL', 'audit-twins', `${noTwin.length} practice question(s) have no twin (a new short text he does alone after two misses): ${noTwin.slice(0, 3).map(q => '"' + q.a.q + '"').join(', ')}.`);
+  if (practice.some(q => q.a.twin) && !S.some(s => s.type === 'twins')) add('FAIL', 'audit-twins', 'Twins exist but no {"type":"twins"} scene brings them back.');
+  if (!S.some(s => s.type === 'because')) add('FAIL', 'audit-because', 'No "build the because" scene before the solved screen.');
+  if (!S.some(s => /review/i.test(s.title || '') || /review/i.test((s.ask || {}).kind || ''))) add('FAIL', 'audit-review', 'No review page from the grade before (a page titled "Quick review from Grade N").');
+  // a picture must not show the answer before he answers
+  qs.filter(q => !q.twin).forEach(({ s, a }) => { if (s.alt && !s.picAfter && !a.choices && a.answer && spans(s.alt, a.answer).length) add('FAIL', 'audit-pictures', `"${a.q}": the picture's alt names the answer "${a.answer}" and it shows before he answers (picAfter).`); });
+  // app text blocks
+  const blocks = [];
+  qs.forEach(({ a }) => ['q', 'hint', 'pickHint', 'showWhy', 'partNote'].forEach(k => a[k] && blocks.push(a[k])));
+  S.forEach(s => { ['say', 'sub'].forEach(k => typeof s[k] === 'string' && blocks.push(s[k])); (s.rows || []).forEach(r => r.say && blocks.push(r.say)); });
+  const long = blocks.filter(b => toks(b).length > appMax);
+  if (long.length) add('FAIL', 'audit-app-words', `${long.length} app text block(s) over ${appMax} words for Grade ${gr}: "${long[0].slice(0, 60)}...".`);
+  // the right choice must not be the longest most of the time
+  const ch = qs.filter(q => q.a.choices && !q.twin);
+  const longest = ch.filter(({ a }) => a.choices.every(c => c === a.answer || c.length < a.answer.length));
+  if (ch.length >= 4 && longest.length > ch.length / 2) add('FAIL', 'audit-longest', `The right choice is the longest in ${longest.length} of ${ch.length} questions. Balance the lengths.`);
+  if (!/DRAFT|review/i.test(String(L.meta.status || ''))) add('WARN', 'audit-status', `Status is "${L.meta.status}". New and changed lessons are "DRAFT, not reviewed" until a fresh reviewer scores them.`);
 }
 
 // 5. Time

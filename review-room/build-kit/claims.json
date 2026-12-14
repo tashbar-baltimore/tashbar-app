@@ -395,6 +395,24 @@
     "C68.MON.01 From Barter to Coins and C68.MON.02 How a Bank Lends: opening paragraphs, new case with help",
     "C68.DIS.03 Hurricane Ready: parts of its sections, last case alone"
    ]
+  },
+  "T-0051": {
+   "title": "The Pull of the Moon",
+   "texts": [
+    "S.SKY4.03"
+   ],
+   "also": [
+    "new case and check texts written for this lesson from 1.0's own signal-word lines (the shul pipe that froze)"
+   ]
+  },
+  "T-0052": {
+   "title": "Dear Zeidy, from Camp",
+   "texts": [
+    "C45.FL4.15"
+   ],
+   "also": [
+    "new case and check texts written for this lesson from 1.0's own fix-up lines (Zeidy's bees, the lighthouse keeper)"
+   ]
   }
  }
 }
