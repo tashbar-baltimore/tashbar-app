@@ -179,7 +179,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
   <div class="me"><span class="chip" id="money" hidden><i>$</i><span></span></span><button type="button" class="quiet" id="out">Sign out</button></div>
  </div>
  <nav class="doors" aria-label="My doors">
-  <div class="tag" data-door="@today"><section class="card sign-today" aria-label="Today's lesson"><small>Today's lesson</small><h2 id="t-name"></h2><p id="t-sub"></p><button type="button" class="gold" data-go="@today">Start</button></section></div>
+  <div class="tag" data-door="@today"><section class="card sign-today" aria-label="My Learning"><small>My Learning · today</small><h2 id="t-name"></h2><p id="t-sub"></p><button type="button" class="gold" data-go="@today">Start</button></section></div>
   <div class="halls"></div>
  </nav>
 </main>
@@ -213,7 +213,7 @@ const LIFE = [['Money','/pics/ycw-ic-bank.webp'],['Budgeting','/pics/world-ic-bu
 const ELECTIVES = [['Trades','/pics/ycb-ic-trades.webp',TRADES],['Studio','/pics/world-ic-studio.webp',STUDIO],['Thinking','/pics/world-ic-thinking.webp',THINKING],['Life Skills','/pics/world-ic-lifeskills.webp',LIFE]];
 /* behind the middle door: the subjects (HoS 2026-12-13: "today's lesson ... the middle door also into this ... English, math, elective, vocational ... Kodesh");
    Vocational: ycb-ic-trades (the HoS allowed it here, 2026-12-13: "That's not a cross ... That's fine.") */
-const TODAY_ROOM = {id:'@today', name:"Today's Lesson", head:'/pics/world-r-room-today.webp',
+const TODAY_ROOM = {id:'@today', name:'My Learning', head:'/pics/world-r-room-today.webp',
  /* HoS 2026-12-13: "for now, let's put all the potential icons in it so we can see what options we have ... take in and take out" */
  rooms:[['Kodesh','/pics/ycb-ic-chumash.webp'],['Chumash Lab','/pics/ycw-ic-lab.webp'],['Torah Tracks','/pics/ycw-ic-tracks.webp'],['English','/pics/ycb-ic-writing.webp'],['Reading','/pics/ycb-ic-reading.webp'],
   ['Math','/pics/ycb-ic-math.webp'],['Science','/pics/ycb-ic-science.webp'],['Electives','/pics/ycb-ic-electives.webp',ELECTIVES],['Vocational','/pics/ycb-ic-trades.webp',TRADES],['Lessons','/pics/ycw-ic-lessons.webp'],
@@ -266,7 +266,7 @@ function enter(b) {
  $('#t-name').textContent = b.today ? b.today.name : 'Coming to 2.0';
  $('#t-sub').textContent = b.today ? b.today.sub : 'Your lessons move in as they are approved.';
  $('.halls').innerHTML = HALLS.map(h => `<div class="tag" data-door="${h.id}"><button type="button" class="hall" style="--c:${h.css}" data-go="${h.id}"><img src="${h.ic}" alt=""><b>${esc(h.name)}</b><small>${esc(h.rooms.map(r => r[0]).join(' · '))}</small></button></div>`).join('');
- if (road) { road.layout(HALLS); road.plate('@today', b.today ? b.today.name : 'Coming soon', "Today's lesson"); if (road.mode === 'gate') road.enter(); else road.arrive(); }
+ if (road) { road.layout(HALLS); road.plate('@today', 'My Learning', 'My Learning');   /* the middle door is all his learning (HoS 2026-12-14), not one lesson */ if (road.mode === 'gate') road.enter(); else road.arrive(); }
 }
 $('#out').addEventListener('click', () => { boy = null; closePage(); $('#home').hidden = true; $('#signin-ui').hidden = false; code = ''; dots(); say(''); if (road) road.wait(); });
 
