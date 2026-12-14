@@ -28,37 +28,82 @@ This first batch is **chapter 1 only** (gates 1-3). Chapters 2-6 follow, one cha
 - Magnitude sense is trained too: 11 for 12 nearly fits; 21 for 12 is absurd and looks absurd.
 - **How sure I am:** this is the "intrinsic integration" the strongest study in the field tested (`docs/games/GOOD-GAMES.md` section 1). There, the maths was the move; here, the number is the length.
 
-**The gap shows the fact, never the count.** The gap has no tick marks while he answers, so he recalls the fact and does not count marks.
+**Nothing on screen can be counted before he answers (fixes review 1, gate 1).** Before he answers, he sees only:
+- the near cliff;
+- the plate;
+- a bank of cloud where the far cliff will be.
+
+Each step, in order:
+1. The plate swings down and the keypad goes live. The far cliff is hidden in the cloud. There is no beam yet, no stub, no saw and no preview that grows as he types.
+2. He answers (Enter, or the last digit when his answer has as many digits as the level's longest answer).
+3. Only now is the beam cut to his number, while the cloud parts and the far cliff slides in at the true distance.
+4. The beam swings and lands.
+
+The plank size changes from gap to gap (0.5-1.0 of a unit, at random), so earlier landings teach no ruler. Width alone never tells him the answer.
 - The fact is on a big stone plate hanging from Reb Ezra's crane at the near cliff ("7 + 5"), spoken as it rises (B5).
 - After the beam lands, it lights up in two colours: 7 gold planks, then 5 sky-blue planks. Every right answer quietly re-teaches what the fact is made of.
-- For take-away: a 12-long beam has 5 sawn off with a zip of the saw, and 7 spans.
-- For a missing number (7 + ? = 12): a 7-long beam already sticks out from the near cliff, and his piece completes it.
+- **For take-away (chapter 2):** after he answers, a 12-long beam comes out, 5 is sawn off with a zip, and his 7 spans.
+- **For a missing number** (7 + ? = 12): after he answers, a 7-long stub slides out from the near cliff and his piece completes it.
+- **For an answer of 0** (0 + 0, 10 + ? = 10): after he answers, the cloud parts on two cliffs already touching. The crane lowers an empty hook and Reb Ezra says "No gap: zero!"
+  - It has a picture, but is never a big moment.
+  - These items stay: zero facts are on the rung's checks.
 
-## The rungs (ladder order, `src/Placement.js` MATH_K8) and their levels, chapter 1
-| Rung | Name on the ladder | Lesson that teaches it | Level(s) | Change |
+## The rungs (ladder order, `src/Placement.js` MATH_K8), their levels, and the rung's own checks
+Chapter 1, The Meadow Valley, is adding. Chapter 2, The River Gorge, is taking away and the mixed fact flash; it is the next batch and is listed here so the rung table is whole.
+
+| Ch | Rung | Ladder name | Its lesson's check kinds (OneBiteDataMath) | Level(s), new order | Change |
+|---|---|---|---|---|---|
+| 1 | MATH.OPS.L02.04 | Doubles | tenframe, match | A2 Doubles, A4 Near doubles | tag L03.03 → L02.04 |
+| 1 | MATH.OPS.L02.05 | Make Ten | tenframe, sort (mistake), match | A3 Make 10 | tag → L02.05 |
+| 1 | MATH.OPS.L02.01 | Twenty Trail | tenframe, hop, match | A1 Add 0, 1 and 2; A5 Add 8 and 9; A6 All facts to 20 | tag → L02.01 |
+| 1 | MATH.OPS.L02.06 | Missing Piece | tenframe, hop, match (fact families) | **new A7 Missing piece** (a + ? = c, c ≤ 20, op `+?`) | new level |
+| 2 | MATH.OPS.L02.02 | Block Quest | hop, tenframe | S1, S2 (stay in chapter c2) | tag → L02.02 |
+| 2 | MATH.OPS.L03.03 | Fact Flash | tenframe, hop, match, sort (mistake) | **new FX Fact flash**, mixed + and − | new level |
+
+**Left out, and why:**
+- L01.01-L01.04 are K-1 rungs. They belong to the K-1 math games (`tests/lib/k1home.js`).
+- L02.03 (count on and count back) is a strategy rung with no fact to make fluent.
+  - It goes in `docs/games/COVERAGE.md` section 6 as "lesson only: the YOU DO Try its play" (CORE-PLAN: every rung has a second half; for this one it is the lesson's own Try its).
+- L02.07-L02.11 and L03.01+ are later chapters, or The Builders' Yard (trading).
+
+**Server and data changes (fixes review 7 and 8):**
+- **Level order.** It follows the ladder: A2, A4, A3, A1, A5, A6, A7 | S1, S2, FX, then the times tables.
+  - The core's current level is the first one not done (`gcCur_`). A live boy with A1 done but not A2 will now be sent to A2.
+  - That is right: it is the earlier rung, and placement can skip it.
+  - A migration test runs the old and new order on made-up boys at every progress point, and prints where each lands. No level's state is lost: states are kept per level id.
+- **Mixed fact flash.** FX items carry their own sign, `[a, b, '-']` or `[a, b, '+']`.
+  - `answer()`, `duel()` and the page's `show()` read the item's sign before the level's.
+  - A test lists every item of every level with its answer, and checks: 0 ≤ answer ≤ 20; c ≤ 20; no negative; the page's answer equals the server's.
+- **Evidence.** Old rows stay under L03.03 (`skillOf` acts only when a row is written). New rows go under the new rungs. The gap map reads both.
+- **Mastery (L1: the game's mastery counts only "together with the rung's own check in the lesson").**
+  - `masters` gets the new rung keys only in the same pull request that makes the core grant a rung after its lesson's SHOW ME was passed (C-FLOW). Until then `masters` stays as it is today, so no boy is given L02.04, L02.05 or L02.01 by retagging alone.
+  - A boy who already has L03.03 keeps it (lesson mastery is never taken away).
+- **Targets.** "Instant" means it: A6, A7 and FX get 2500 ms for every grade (`target(grade, lvId)`). The other chapter-1 levels keep 4000 ms (Grade 3 and under) and 3000 ms, because they are the way in.
+
+## THE HANDOFF (Part 1, item 3; built by C-FLOW)
+**How it works:**
+- He passes the lesson's SHOW ME.
+- C-FLOW unlocks the rung's level (today `rungLevel` opens only a level that is working or done; C-FLOW makes a passed SHOW ME set it to working).
+- The round opens by itself: no Done-screen button, no story opening, no map, no placement.
+- The screen slides from the lesson's last card straight to the near cliff of that rung's chapter.
+- Items are the core's own mix: about 70% the opened level, 20% just learned, 10% older. The first three are always from the opened level.
+
+**When each rung's lesson hands off:**
+
+| Rung | Level opened | 0-2 s (spoken, nothing to read) | First items | Scene |
 |---|---|---|---|---|
-| MATH.OPS.L02.04 | Doubles | "Doubles" (Grade 2) | A2 Doubles, A4 Near doubles | skill tag moves from L03.03 to L02.04 |
-| MATH.OPS.L02.05 | Make Ten | "Make Ten" | A3 Make 10 | tag moves to L02.05 |
-| MATH.OPS.L02.01 | Twenty Trail | "Add within 20" | A1 Add 0, 1 and 2; A5 Add 8 and 9; A6 All facts to 20 | tag moves to L02.01 |
-| MATH.OPS.L02.06 | Missing Piece | "Fact families and missing numbers" | **new A7 Missing piece** (a + ? = c, c ≤ 20) | new level |
-| MATH.OPS.L02.02 | Block Quest | "Subtract within 20" | S1 Take away within 10, S2 Take away within 20 | tag moves to L02.02 |
-| MATH.OPS.L03.03 | Fact Flash | "Add and subtract within 20 from memory" | **new FX Fact flash** (adding and taking away mixed, at speed) | new level; masters L03.03 alone |
+| L02.04 Doubles | A2 (A4 once A2 is built) | Reb Ezra: "Doubles, like you just did. Six and six." | 6 + 6, 3 + 3, 8 + 8 | Meadow chain, morning |
+| L02.05 Make Ten | A3 | "Make ten. Seven and what make ten?" | 7 + ? = 10, 4 + ? = 10, 9 + ? = 10 | Meadow chain, the well island |
+| L02.01 Twenty Trail | the first of A1, A5, A6 not yet built (A1 if none) | "Add them. Eight and four." | items of that level, easiest first | Meadow chain, the bakery island |
+| L02.06 Missing Piece | A7 | "Seven and what make twelve?" | 7 + ? = 12, 5 + ? = 9, 9 + ? = 15 | the mill island |
+| L02.02 Block Quest (ch 2) | S1 (S2 once S1 is built) | "Take away. Twelve take away five." | items of that level | River Gorge |
+| L03.03 Fact Flash (ch 2) | FX | "Fast now. Add or take away." | mixed | River Gorge |
 
-- **Left out of chapter 1, and why:**
-  - L01.01-L01.04 are Kindergarten and Grade 1 rungs. They belong to the K-1 math games (K-1 boys see only their own path, `tests/lib/k1home.js`).
-  - L02.03 (count on and back) is a strategy the lesson teaches; its practice is A1.
-  - L02.07-L02.11 and L03.01+ are not single facts. They go to later chapters, or to The Builders' Yard where trading is needed (CORE-PLAN section 3).
-- **Server change:**
-  - `masters` gets one entry per rung above.
-  - L03.03 keeps the evidence from old rounds (level ids are unchanged; `skillOf` maps old rows by level).
-  - A boy who had L03.03 mastered keeps it.
-
-## THE HANDOFF (Part 1, item 3; C-FLOW)
-He finishes the lesson's SHOW ME, and the Done screen does not offer a button: the round opens by itself. What he sees:
-- **0-1 s:** the screen slides from the lesson's last card straight into the Meadow Valley, the camera already at the near cliff of the first gap. No story opening, no trail, no placement. (The level is the rung's, from `TLGAME.rungLevel`; items come from that level only, the rung's own facts.)
-- **1-3 s:** Reb Ezra, from the crane, spoken: "Doubles, like you just did. Six and six." The plate "6 + 6" swings down, glowing.
-- **3-5 s:** the keypad rises under the plate, one key softly pulsing. He types; the beam swings. He is playing within 5 seconds of the lesson, with nothing to read.
-- **End of the round:** the line on his list is done (12+ answers and 80%). The end card says, in one line, what he can now do ("You can do doubles to 20 from memory"). Below 80%: "One more bridge?" on easier items, as CORE-PLAN says.
+**From the first plate to the end of the round:**
+- **3-5 s:** the plate swings down with the first fact; the keypad goes live as it lands; he answers.
+- **End of the round:** the line on his list is done at 12+ answers and 80%.
+  - The end card says what he can now do ("You can do doubles to 20 from memory").
+  - Below 80%: "One more bridge?" on easier items (CORE-PLAN).
 
 ## How it differs from every live and claimed game
 - **The Word Tower:** keys and locks with words.
@@ -90,21 +135,40 @@ None makes the size of a number into a physical length that must fit. The Harbou
   - while he chooses, only the waterfall and one cloud move (D7: at most two things).
 
 ## One round, second by second (chapter 1, an average Grade 2-3 boy), and the ramp (D3, C3)
-A round is **20 gaps**, a chain of islands from the near cliff to a goal island. The camera dollies along after each landing (0.6 s), so the next gap is always in view before the plate swings down (B1: never 3 seconds without a question).
+A round is the core's: **20 stones** (one stone = one gap = one right answer; 30 in push mode). A miss does not advance the chain. The 40-answer cap stays.
 
-**The ramp:**
-- **Gaps 1-6, calm.** Items 70/20/10 as the core picks, easiest first. Wide shots. Reb Ezra names the fact on the first two only.
-- **Gaps 7-14, the push.**
-  - At gap 7, the world changes: a hay cart waits on the next island and rolls across each new span as he builds (D9).
-  - At gap 10, the mill's sails start turning when its island is linked.
-  - The camera moves closer and quicker; his streak shows as a glow running along the rope.
-- **Gaps 15-20, the finale: THE GREAT GAP.**
-  - The last island is the market, across a wide gorge with a waterfall. It needs **three spans in a row** on two stone piers that rise out of the cloud as he reaches gap 15.
-  - Gaps 18-20 are the round's three hardest items (the core's "finale" pick).
-  - When the third span lands: the freeze, the camera kick, the three-layer chord, and the market's lanterns light. The people of the village (painted cut-outs) walk across his bridge in a line, with the hay cart. That is the payoff he sees.
+**The ramp, with the core's own `ramp(level, stones, pool)` hook:**
+- **Stones 1-6, calm.**
+  - `ramp` gives the easiest third of the level.
+  - Wide shots. Reb Ezra names the fact on the first two only.
+- **Stones 7-14, the push.** `ramp` gives the whole level. The world changes:
+  - stone 7: a hay cart waits on the next island, and from then on it rolls across each new span;
+  - stone 10: the mill's sails start turning when its island is linked;
+  - his streak shows as a glow running along the rope.
+  - The camera moves closer only while he is at 90% or more, so a struggling boy never feels pushed.
+- **Stones 18-20, the finale: THE GREAT GAP.**
+  - At stone 15 two stone piers rise out of the cloud ahead.
+  - Stones 18, 19 and 20 are the three spans across the waterfall gorge to the market. `ramp` gives the hardest third of the level, and a `levelFor` guard keeps those three on his own level (no review item replaces them).
+  - When the third lands (the core's `finale` hold, up to 2 s): the freeze, the camera kick, the three-layer chord, the market's lanterns, and the villagers (painted cut-outs) walking across his bridge with the cart.
+- **If the 40-answer cap ends the round before stone 20:**
+  - the round ends where his bridge ends, with no finale and nothing built for him;
+  - the end card says "Tomorrow: the Great Gap", and the next round starts at its calm part as usual.
 
-**Answers a minute:** about 1.6 s of motion per right answer (cut, swing, land, light), plus his thinking time. Expected 14-22 a minute for an average Grade 3 boy. The floor is 12 (B1).
-- The swing is never in his way. He may type the next answer while the beam is still settling; it is kept and runs the moment the next plate is up (the input buffer, D2 and D8).
+**Speed (fixes review 3 and 4).**
+- **A right answer has a hard budget of 1.2 s.** The world returns at most 1200 to the core's hold.
+  - 0-0.25 s: the cut and swing.
+  - 0.25 s: the thunk.
+  - 0.25-0.6 s: the planks light in two batches (gold, then blue).
+  - 0.6-1.0 s: the bounce and settle, while the camera's dolly runs and the next plate is already swinging down.
+  - 1.2 s: the plate is up and the keypad is live (the core's next item). The boy's run across plays under the next plate.
+- **A miss:** the beam lands short or long and the missing or extra part glows. The core's 2.2 s miss screen (the why picture) is that moment. No extra crane swap time: the right beam replaces his during the same 2.2 s.
+- **Expected answers a minute:**
+  - average Grade 3 boy (2.0-2.5 s to answer): 16-19 a minute;
+  - struggling boy at the 4000 ms target: about 11-12 a minute in the calm third, rising after;
+  - floor 12 overall (B1), measured at gate 4 by `tools/game-day.js`.
+- **No input buffer.** He never types before he has seen the plate.
+- **The voice lead (B5):** the spoken fact starts as the plate starts to swing. With no timer, he may answer whenever he is ready; the voice never runs under a 3 s countdown.
+- **Enter:** answers shorter than the level's longest answer need Enter (the core submits by itself at full length). The pad's Enter key is big and always in the same place.
 
 ## Feel, beat by beat (D2)
 - **The tap:** the key presses down 3 px in the same frame, with a soft wooden click.
@@ -124,29 +188,28 @@ A round is **20 gaps**, a chain of islands from the near cliff to a goal island.
 - **The test:** frames from tap to first motion, at most 2, filmed at 60 frames a second by the look harness.
 
 ## Teach by doing, the first 20 seconds of his very first round (D4)
-0 words to read.
+0 words to read. This runs only on his very first Sky Bridges round ever, never in a handoff. The handoff starts on his rung's own facts, because the lesson just taught them.
 1. The first gap is tiny, "1 + 1", and the keypad's 2 key pulses. Whatever he presses, the beam shows its size.
-2. The second gap is "2 + 1", and nothing pulses. He has seen how it works.
+2. The second gap is "2 + 2", and nothing pulses. He has seen how it works.
 3. The third is a real item of his level.
 
-## The three needs (D5)
+## The three needs (D5) (fixes review 10)
 - **Competence:**
-  - the round's end shows his spans a minute against his own best;
-  - a small bar for each fact family on the map ("Doubles: sure");
-  - after 7+ days: "Two weeks ago, 8 + 9 was hard. Today: 1.2 seconds."
-- **Choice:**
-  - on the map before each round, he picks which island chain to link next (two routes, both on his level);
-  - every 3 stars earn a new beam style for his bridges (rope-and-plank, timber, stone arch, gold-leaf). It looks different only: no money, no change to the skill.
-- **Not alone:** Reb Ezra reacts to events, spoken, never the same line twice in a round:
-  - his first span of the day;
-  - a streak of 5;
-  - a fact he missed earlier now right ("You remembered 8 + 7!");
-  - the Great Gap.
-  - His rebbe and his parents can see his village on My Kingdom.
+  - the end card shows his stones a minute against his own best on this level (the core keeps `best`);
+  - each fact family on the map has a bar (built, mastered);
+  - Reb Ezra names a fact he missed earlier in the round when he now gets it right ("You remembered 8 + 7!").
+  - (The "two weeks ago" line is cut: the core keeps no time history per fact.)
+- **Choice** (real, and each changes what he plays):
+  - **push mode:** 30 stones and the Great Gap twice, offered when he is at 90%;
+  - **"Harden a bridge":** on the map (not in a handoff), he picks one of his built levels for a round of its facts only;
+  - **his beam style:** rope-and-plank, timber, stone arch, gold-leaf, earned every 3 stars. It looks different only and is a small extra, never the reason to play.
+- **Not alone:**
+  - Reb Ezra reacts to events, spoken and never the same line twice in a round: his first span of the day, a streak of 5, a missed fact now right, the Great Gap;
+  - his rebbe and his parents see his village on My Kingdom.
 
 ## Three loops (D6)
 - **A second:** type, saw, swing, thunk, the colours light, he runs, the next plate.
-- **A round** (about 2-3 minutes at 20 gaps): the ramp, the Great Gap, the village crossing his bridge.
+- **A round** (about 2-3 minutes at 20 stones): the ramp, the Great Gap, the village crossing his bridge.
 - **A day and a season:**
   - the map of the Kingdom's valleys fills with his bridges; the chapter's village grows as each level is mastered (the bakery's chimney smokes; the market's awnings go up);
   - the boss is the chapter test, in which the Great Gap is the whole round;
@@ -179,30 +242,31 @@ Every change is the world responding to what he built. No banners, no pop-ups.
 
 ## It really works (D8)
 - double taps and fast taps are one answer;
-- typing during the swing is kept (buffer);
+- keys pressed while the beam is moving are ignored (the keypad is live only once the next plate is up), and nothing is lost;
 - sound starts on the first tap;
 - switching tabs pauses;
-- closing mid-round brings him back to the same gap and item (the core's resume);
+- closing mid-round: today the core saves a round only at its end, so a closed round is lost. **Resume** (back to the same stone and item) is a core change in its own pull request (C-FLOW). It is listed as a dependency for C2; it is not claimed until it exists;
 - a lost connection waits and retries;
 - the flat version (the kit's flat stage) runs the same round on a slow Chromebook.
 - **Look harness** (`tools/screens/sky-bridges.js`): 10 rounds with zero console errors, a 5-minute monkey run at both sizes, a run with the CPU slowed 4 times and a slow network.
 
 ## The scenes (8 or more), chapter 1
 1. Near cliff and crane (the handoff lands here).
-2. The meadow chain (gaps 1-6).
-3. The cart island (gap 7).
-4. The mill island (gap 10).
+2. The meadow chain (stones 1-6).
+3. The cart island (stone 7).
+4. The mill island (stone 10).
 5. The flock island.
 6. The piers rising.
 7. The Great Gap with the falls.
 8. The market lit, with the villagers crossing.
-9. The map of the valley (choose a route).
-10. The end card.
+9. The bakery island, its chimney smoking once linked.
+10. The rainbow in the falls, close up, as the third span lands.
 
 ## Be harsh (D10), written before building
 - **Would a 10-year-old choose it over free time?** The swing-and-thunk must feel as good as a good physics toy, or no. The gate-2 sample decides: if the landing does not feel great, the feel is redone before anything else.
+- **Can he solve it by looking instead of remembering?** No. The far cliff is hidden until he answers, and plank size changes each gap (review 1).
 - **What looks smaller than the best game he plays at home?** The risk is the cut-out characters on a 3D island. Mitigation: a rim light, a soft shadow and an idle sway on each cut-out. If the reviewer still says "cheap", order painted 3D-angle cut-outs.
-- **The first moment he would stop:** a long run of easy facts in a strong boy's push mode. The core's push mode starts him at 30 gaps with the finale earlier.
+- **The first moment he would stop:** the calm third for a strong boy. `ramp` shortens it to 3 stones when he is placed above the level.
 - **What would a lead designer cut?** The beam styles (choice) if they slow the map, and any story line longer than 6 words.
 
 ## For reviewers (C5)
@@ -213,6 +277,7 @@ Every change is the world responding to what he built. No banners, no pop-ups.
   - start: link the first island;
   - middle: bring the cart and the mill to life;
   - end: build the three spans of the Great Gap so the village crosses to the market.
+- **Gate 1 review:** a fresh reviewer scored the first draft 2/5 and named 13 problems. All 13 are fixed above (the order of what he sees, zero answers, speed, no buffer, `ramp` for the finale, resume as a dependency, mixed signs, mastery and level order, a handoff per rung, real choices, check kinds, targets, and the smaller points).
 - **As each lesson's second half:** after the lesson's SHOW ME, the round on that rung's level opens by itself (the handoff above) and is the YOU DO practice. The line on his list is done at 12+ answers and 80%.
 
 ## Gates, time boxes, next steps
