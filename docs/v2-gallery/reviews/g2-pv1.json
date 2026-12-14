@@ -1,0 +1,23 @@
+{"id":"g2-pv1","reviewer":"independent (did not build it)","date":"2026-12-14","kind":"lesson",
+ "scores":{"skill":5,"hook":4,"review":4,"teach":3,"together":4,"practice":4,"big":3,"mistakes":4,"mixed":3,"check":4,"walkaway":4,"pictures":3,"words":4},
+ "overall":4,
+ "minutes":"about 15-18 (about 34 answered items, most are build-with-pieces taps)",
+ "missing":[
+  "teach: 3 teaching screens (meet pieces, 243, 305), but regrouping (10 ones = 1 tray, 11+ tens, 11-19 ones) is never taught or done together, yet Level 3 trade items and the check trade item use it; the first hands-on trade is in the big moment, after practice",
+  "big: a wrong pack gets only a text line ('The van gets 215'), not a picture of what the shul would get; orders 1-2 never need a trade; big2 (777) quietly adds 3-digit numbers, which is not today's skill, and the pieces picture hands him the answer",
+  "mixed: 4 items, but none build or read a 3-digit number, so today's skill is not mixed in. 10 more, compare, count by tens and '7 tens and 2 ones' are all Grade 1 or 2-digit",
+  "pictures: one story picture (reused on the Hook and Done screens) plus small cast heads. Check intro, mixed review and the empty work mats are words and white boxes. Fails 'no screen only words' on the check intro",
+  "check: a fail shows only 'What slipped' (the number) and goes straight to set B with no re-teach; set B failing just ends at 1 star"],
+ "change":[
+  "Teach and do regrouping before Level 3: add a together item (build 14 tens, tap Trade 10 trays for a box, read it) and a worked screen (13 tens and 5 ones). Also fix 'Trade them up' on a ladder build item with no Trade button (pv.js:131; set trade:true on build items or word it 'Take some back')",
+  "Make the big moment show the result: on a wrong Send, draw the van load (boxes, trays, ones the pieces make) beside the order slip. Add a trade-forcing order in order 1 or 2. Drop or reword big2 (pv1.js:131) so it does not require adding",
+  "Fix grammar in generated text: 'why' and show text say '1 hundreds', '1 tens', '1 ones' (pv1.js:19 order item; pv1.js:26-27 trade, e.g. '11 tens is 1 hundred and 1 tens'; pv1.js:29 'h hundreds' when h is 1). Use PV.nm-style singular. Also whyNum (pv.js:89) says 'No tens? Write 0' when he typed 045 for 405, which is a slide of the digits, not a forgotten 0",
+  "Make mixed review mix today's skill: add 2 items that build or read a 3-digit number next to 1-2 older ones",
+  "Make level 3 and the check pick forms in a fixed order (one order, one trade, then one of each) instead of random; as written, four trades or four reads in a row can happen",
+  "Check fail path: show the 1-line why for each slip and let him redo the build before set B"],
+ "upgrade":[
+  "Show real consequences: a Zaidy van with the packed boxes, trays and ones filling up, and a 'too few' empty crate for a miss; Zaidy and a boy cheering or worried (cast poses) on every right or wrong screen",
+  "A reason to replay: a fourth rush order ('beat the clock', unlocked after the check) with new customers, and let the Kiddush tray fill up into a picture on the Done screen"],
+ "fit":{"verdict":"Both","why":"Place value with a zero as a place-holder and regrouping is a new idea, so the model, worked examples and I-do/we-do (this lesson's form) are right. After that, 12 practice items and the check are repeat building and reading, and would be faster and more fun as a timed game once the trade idea is taught. The form fits, except that regrouping is practised but not taught."},
+ "appeal":{"score":3,"why":"Clean, warm and readable. The Zaidy hook picture, the pieces and the streak, coin and tray growth feel good. But from practice on, every screen is the same white mat or keypad with no characters, the check intro and mixed review are plain text, and the big moment has no visual payoff for a wrong pack."},
+ "ready":"Ready for final review"}

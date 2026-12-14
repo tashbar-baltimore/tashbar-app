@@ -17,6 +17,7 @@
   };
   PV.NAME = [['box', 'boxes'], ['tray', 'trays'], ['one', 'ones']];
   PV.PLACE = ['hundreds', 'tens', 'ones'];
+  PV.pl = function (k, i) { return k + ' ' + (k === 1 ? ['hundred', 'ten', 'one'][i] : PV.PLACE[i]); };
   PV.nm = function (i, k) { return k + ' ' + PV.NAME[i][k === 1 ? 0 : 1]; };
 
   /* pictures of pieces (clean interface, not illustration) */
@@ -67,11 +68,25 @@
     return { mark: function (i) { var p = $$('.pl', host)[i]; if (p) p.classList.add('bad'); } };
   };
 
+
+  /* ONE NUMBER BOX + KEYPAD (for a missing part, a sum): up to 4 digits */
+  PV.pad = function (host, onCheck) {
+    var d = '';
+    var draw = function () {
+      host.innerHTML = '<div class="chartwrap"><div class="padbox">' + (d || '&nbsp;') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') +
+        '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
+      $$('[data-k]', host).forEach(function (b) { b.onclick = function () { var k = b.dataset.k;
+        if (k === 'del') { d = d.slice(0, -1); draw(); return; }
+        if (k === 'ck') { if (!d) { PV.info('Type a number first.'); return; } onCheck(+d, b); return; }
+        if (d.length < 4) { d = (d === '0' ? '' : d) + k; draw(); } }; });
+    };
+    draw();
+  };
+
   /* the "why" for a miss: name the place that slipped, in one short line */
   PV.whyNum = function (n, got) {
     if (n === got) return '';
     var a = PV.hto(n), b = PV.hto(got);
-    if (got < 100 && n >= 100 && a[1] === 0 && Math.floor(got / 10) === a[0] && got % 10 === a[2]) return 'No tens? Write <b>0</b> in the tens place. It is ' + n + ', not ' + got + '.';
     for (var i = 0; i < 3; i++) if (a[i] !== b[i]) return 'Look at the ' + PV.PLACE[i] + '. There ' + (a[i] === 1 ? 'is <b>1</b>' : 'are <b>' + a[i] + '</b>') + '. The number is <b>' + n + '</b>.';
     return 'The number is <b>' + n + '</b>.';
   };
@@ -80,6 +95,12 @@
     return '';
   };
 
+  PV.whyOf = function (it, ans) {
+    if (it.why) return it.why;
+    if (it.kind === 'build') return PV.whyMat(it.n, PV.hto(ans));
+    if (it.kind === 'stretch') { var a = PV.hto(it.n); return it.n + ' = ' + [a[0] * 100, a[1] * 10, a[2]].join(' + ') + '.'; }
+    return PV.whyNum(it.n, ans);
+  };
   /* feedback line */
   PV.fb = function (cls, html, speak) { var f = $('#fb'); if (!f) return; f.className = 'st-fb ' + cls; f.innerHTML = html; if (speak !== false) STAGE.speak(html); };
   PV.info = function (html) { PV.fb('info', html); };
@@ -112,7 +133,7 @@
     var body = '';
     if (it.kind === 'build') {
       PV.show(sc, head + STAGE.say(it.say || ('Build <em>' + it.n + '</em>.')) + '<div id="w"></div>');
-      PV.mat($('#w'), { counts: it.counts, hint: it.hint ? PV.hto(it.n) : null, bins: it.bins, trade: it.trade, start: it.start }, function (v, el) {
+      PV.mat($('#w'), { counts: it.counts, hint: it.hint ? PV.hto(it.n) : null, bins: it.bins, trade: it.trade !== false, start: it.start }, function (v, el) {
         if (v[0] > 9 || v[1] > 9 || v[2] > 9) { PV.info('10 in one place? Trade them up.'); return; }
         var val = v[0] * 100 + v[1] * 10 + v[2]; finish(val === it.n, val, el, PV.whyMat(it.n, v));
       });
@@ -125,6 +146,40 @@
       $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       return;
     }
+    if (it.kind === 'pad') {
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + (it.show || '') + '</div><div id="w"></div></div>');
+      PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); });
+      return;
+    }
+    if (it.kind === 'digits') {   /* tap the digit that is worth it.worth */
+      var ds = String(it.num).split('');
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="digits">' + ds.map(function (c, i) { return '<button class="dg" data-d="' + i + '">' + c + '</button>'; }).join('') + '</div>' +
+        '<div class="digits lab">' + PV.PLACE.slice(3 - ds.length).map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</div>');
+      $$('[data-d]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.d, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
+      return;
+    }
+    if (it.kind === 'stretch') {   /* fill the slip ___ + ___ + ___ from worth tiles */
+      var a3 = PV.hto(it.n), want = a3.map(function (d, i) { return d * [100, 10, 1][i]; }), tiles = [];
+      a3.forEach(function (d) { var opts = d ? [d, d * 10, d * 100] : [0]; opts.forEach(function (x) { if (tiles.indexOf(x) < 0) tiles.push(x); }); });
+      tiles.sort(function () { return Math.random() - .5; });
+      var slot = [null, null, null];
+      PV.show(sc, head + STAGE.say(it.say || ('Stretch <em>' + it.n + '</em>.')) + (it.show || '<div class="num" style="text-align:center">' + it.n + '</div>') + '<div id="w"></div>');
+      var drawS = function () {
+        $('#w').innerHTML = '<div class="slipline">' + slot.map(function (x, i) { return '<button class="sl' + (x == null ? '' : ' full') + '" data-s="' + i + '">' + (x == null ? '?' : x) + '</button>'; }).join('<b>+</b>') + '</div>' +
+          '<div class="tiles">' + tiles.map(function (x) { return '<button class="tile" data-v="' + x + '"' + (slot.indexOf(x) >= 0 ? ' disabled' : '') + '>' + x + '</button>'; }).join('') + '</div>' +
+          '<div class="st-nav" style="justify-content:center"><button class="st-go" id="slck">Check</button></div>';
+        $$('[data-s]', $('#w')).forEach(function (b) { b.onclick = function () { slot[+b.dataset.s] = null; drawS(); }; });
+        $$('[data-v]', $('#w')).forEach(function (b) { b.onclick = function () { var k = slot.indexOf(null); if (k < 0) return; slot[k] = +b.dataset.v; STAGE.tone([[600, .05, .08, 'sine']]); drawS(); }; });
+        $('#slck').onclick = function (e) {
+          if (slot.indexOf(null) >= 0) { PV.info('Fill all three parts.'); return; }
+          var ok = slot.slice().sort(function (x, y) { return x - y; }).join() === want.slice().sort(function (x, y) { return x - y; }).join(), why = '';
+          if (!ok) { for (var i = 0; i < 3; i++) if (slot.indexOf(want[i]) < 0) { why = 'The ' + a3[i] + ' is in the ' + PV.PLACE[i] + '. It is worth <b>' + want[i] + '</b>.'; break; }
+            why += ' ' + it.n + ' = ' + want.join(' + ') + '.'; }
+          finish(ok, slot.slice(), e.currentTarget, why);
+        };
+      };
+      drawS(); return;
+    }
     /* chart answers: read, words, order, trade, more10, count10 */
     var places = it.places || 3, show = it.show || '';
     if (it.kind === 'read') show = '<div class="picbox">' + PV.pieces(it.v[0], it.v[1], it.v[2], it.u || 9) + '</div>';
@@ -134,14 +189,14 @@
       finish(ok, val, el, it.why || PV.whyNum(it.n, val));
     });
   };
-  PV.lock = function () { $$('#w button, .cards button, .chart .pl').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
+  PV.lock = function () { $$('#w button, .cards button, .chart .pl, .digits button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
 
   /* PRACTICE LADDER: levels [{name, n, gen()}]; a miss explains, then a fresh item at the same level (at most 2 fresh items a slot) */
   PV.ladder = function (sc, levels, done) {
     var li = 0, k = 0, fresh = 0, total = levels.reduce(function (s, l) { return s + l.n; }, 0), count = 0;
     var one = function () {
       if (li >= levels.length) { done(); return; }
-      var L = levels[li], it = L.gen();
+      var L = levels[li], it = L.gen(k);
       var head = '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">' + L.name + '<span class="lvl">' + (count + 1) + ' of ' + total + '</span></p>';
       PV.ask(sc, it, 'learn', function (ok) {
         if (!ok) PV.log.practiceMiss++;
@@ -167,7 +222,7 @@
     var after = function (res, which) {
       var right = res.filter(function (r) { return r.ok; }).length, pass = right >= res.length - 1;
       PV.log['check' + which] = right;
-      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.short || r.it.say).replace(/<[^>]+>/g, '') + ' → <b>' + r.it.n + '</b></li>'; }).join('');
+      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.short || r.it.say).replace(/<[^>]+>/g, '') + ' → <b>' + r.it.n + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
       PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
         (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>'));
       if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]); PV.next('Finish', function () { done(which === 'A' ? 3 : 2); }); }
