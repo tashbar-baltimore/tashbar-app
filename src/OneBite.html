@@ -868,7 +868,8 @@ function vLearn(p){ const ob=p.ob, L=ob.bite.learn||[], i=ob.li, c=L[i]||{}, las
 
 /* ---------- look ---------- */
 function css(){ if(document.getElementById('ob-css')) return; const s=document.createElement('style'); s.id='ob-css'; s.textContent=`
-body.ob-on > :not(.wrap):not(script):not(style){ display:none !important; }
+body.ob-on > :not(.wrap):not(script):not(style):not(#tlg){   /* C-FLOW: the game, the lesson's second half, opens over the lesson */
+ display:none !important; }
 .ob-head > :not(.ob-x):not(.ob-dots):not(.ob-say):not(.ob-aa):not(.ob-fx):not(.ob-mid){ display:none !important; } .ob-head::before,.ob-head::after{ display:none !important; content:none !important; }
 body.ob-on{ background:#F6F3EC !important; }
 body.ob-on .wrap{ max-width:760px; margin:0 auto; padding:0 !important; background:none !important; }

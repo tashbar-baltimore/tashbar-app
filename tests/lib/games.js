@@ -48,6 +48,10 @@ function server() {
     ids.forEach(id => { ['ogg', 'mp3'].forEach(x => { if (!fs.existsSync(path.join(root, 'art', 'sounds', id + '.' + x))) f('sound ' + id + '.' + x + ' is named by the game core but missing from art/sounds'); }); if (cat.indexOf(id) < 0) f('sound ' + id + ' has no catalog row'); });
     if (ids.length >= 20) oks.push('games: the core\'s ' + ids.length + ' kit sounds are all in the art library');
   }
+  { /* C-FLOW: the game is the lesson's second half, so the lesson player's "hide everything but the lesson" rule must leave the game overlay (#tlg) showing */
+    const ob = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'OneBite.html'), 'utf8'), m = /body\.ob-on > ([^{]+)\{[^}]*display:\s*none/.exec(ob);
+    if (m && !/:not\(#tlg\)/.test(m[1])) f('C-FLOW: OneBite.html hides every page part but the lesson (body.ob-on > ...) and that hides the game that opens after Show me; add :not(#tlg)');
+  }
   { /* the finale stays in view (G-E1X review 26 #2): after a world's finale the save shows as a small pill in the top bar, never a panel over the middle of the world */
     const core = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'GameCoreUI.html'), 'utf8'), i = core.indexOf('function endRound()'), seg = i < 0 ? '' : core.slice(i, core.indexOf('var payload', i)), fin = seg.slice(seg.indexOf('after(function () {'));
     if (!seg || fin.length === seg.length) f('the game core has no endRound finale branch to check');
