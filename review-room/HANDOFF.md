@@ -30,3 +30,4 @@ Instructions: `review-room/build-kit/HANDOFF-PROMPT.md` (the HoS's handoff, bind
 - This session's lane: lesson content. BUILDER-BRIEF.md now carries the outside-audit rules for every new lesson. Building T-0033 and T-0034 (one builder), then T-0035/36, then T-0040-43.
 
 - T-0040-43 (compare, Grades 5-8) handed to another builder with build-kit/PROMPT-NEXT-BUILDER.md (lane-c1, own branch). This session merges and publishes its work; do not build those four here.
+- T-0033-36 (How texts are built, Grades 5-8) built, reviewed by a fresh reviewer, fixed, published to the struct room (version 1797278260-0cd4). Their 11 new photos: art PR #1473. Next for this session: the next unbuilt strand of plan.json (T-0040-43 belong to the other builder).

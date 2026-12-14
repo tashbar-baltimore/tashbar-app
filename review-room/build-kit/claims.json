@@ -381,6 +381,20 @@
     "C68.POL.03 Two Doctors, Two Answers: opening lines of its sections, last case alone",
     "C68.CODE.01 Three Letters Down: opening lines of its sections, new case with help"
    ]
+  },
+  "T-0036": {
+   "title": "Report: Why the Bridge Fell, and Two Cities and the 1918 Flu",
+   "texts": [
+    "C68.DIS.05",
+    "C68.DIS.02",
+    "C68.MON.01",
+    "C68.MON.02",
+    "C68.DIS.03"
+   ],
+   "also": [
+    "C68.MON.01 From Barter to Coins and C68.MON.02 How a Bank Lends: opening paragraphs, new case with help",
+    "C68.DIS.03 Hurricane Ready: parts of its sections, last case alone"
+   ]
   }
  }
 }

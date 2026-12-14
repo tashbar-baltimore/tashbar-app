@@ -1,0 +1,147 @@
+{
+ "job": "T-0036",
+ "file": "lessons/T-0036.json",
+ "subject": "Reading",
+ "grade": "8",
+ "unit": "8.x Read to Learn: how texts are built",
+ "kind": "Story Case",
+ "title": "Long Book Builder: Two Disasters, Two Builds",
+ "from1": "READ.LIT.L09.02 “Long Book Builder”",
+ "version": 1,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "reviewer": "",
+ "ladder": "How texts are built · Grade 8",
+ "summary": "Grade 8 step (the top) of the “How texts are built” ladder. He reads two library texts about disasters, built in very different ways: Report: Why the Bridge Fell gives the ending first, digs for the cause and ends with rules; Two Cities and the 1918 Flu tells Philadelphia step by step, sets St. Louis beside it, and ends with a caution. He explains how each build shapes what the text means, picks, then taps the sentences that prove it.",
+ "changes": [
+  "Teaches the ladder's Grade 8 step (compare how two texts are built, and how each build shapes the meaning) on two real library texts, read part by part.",
+  "Opens with a quick review from Grade 7 (the job of a section), picture after he answers.",
+  "Watch me, once: the report's first section gives away the ending and the cause, so you read it for why.",
+  "Asks about each build and what it does: evidence for the summary, signs that came before, the cause tied back to the design, rules for future builders; then the second text's opening, time order, side by side, and its caution.",
+  "Every pick needs proof; wrong choices are another section's or the other text's job, a misreading, or ruled out by the text.",
+  "Every practice ask has a twin (a new short text, same move) for the boy who missed it twice.",
+  "Two build-the-because screens before solved: one for each text's build, each with the exact sentence.",
+  "New case with help (two openings about money: From Barter to Coins and How a Bank Lends), last case alone with no hints (Hurricane Ready, a family guide, compared with the report), tomorrow a news report and a story about the same lost boy."
+ ],
+ "kept": [
+  "1.0's place on the path (Grade 8, READ.LIT.L09.02, the top of this ladder).",
+  "1.0's idea that each part has a job, and that an opening can start at the end (its Reuven question: why open at the end of his story?).",
+  "1.0's habit of naming each part's job in a few words (here, on the case bar)."
+ ],
+ "open": [
+  "1.0's Long Book Builder works on one long story (set-up, flashback, echo, payoff). This lesson follows the ladder: comparing how two texts are built (RL/RI.8.5), on nonfiction. Flashbacks and echoes in a long story are not taught here.",
+  "1.0 was read from its source only (src/CoreDataC68H3.html, line 278). No 1.0 screenshots.",
+  "Grade 6-8 typed sentence: waits on a player change. For now he builds the because from tiles.",
+  "Both main texts are cut to fit about 25 minutes: the report leaves out part of section 3 and most of section 5; Two Cities leaves out a few sentences, its numbers paragraph and its rebuilding paragraph. Eight source sentences are 26 to 31 words (the checker aims for 25), kept in their own words.",
+  "No photo of the Tacoma Narrows Bridge: the library has none, and Wikimedia and Flickr are blocked here. Section 1 shows a twisted ribbon (the report's own image) and section 3 sea waves; no other bridge is shown as Tacoma.",
+  "Five new photos (four Pixabay, one NASA) are in lane b3; they still need catalog rows in the shared art library."
+ ],
+ "before": {
+  "teach": {
+   "text": "A ready question (a flashback is a jump back in time), then Watch me on The Long Way to the Chasuna: name each page's job (set-up, problem and guide, test, payoff), spot a memory from 1961 and a line that echoes at the end. An oops: “Page 3 is just people saying no.”",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "Read the whole story; sort events (on the trip, or a memory from long ago); find the sentence that shows Benny in Mr. Ashkenazi's place; build the story's map page by page; match each part to its job (set-up, flashback, echo, entries day by day).",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "One-line “how” hints, e.g. “Read the last paragraph.” or “What is each page's job?”",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "Pick-the-reason questions, e.g. a book that opens with Reuven old at his grandson's chasunah, then jumps back sixty years: why open at the end? And a repeated line, “Hold on to your name”: what does it do?",
+   "note": "From the 1.0 source (src/CoreDataC68H3.html, line 418). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "note": "Watch me, once: the report says what it is, gives away the ending and the cause in section 1, so you read it for why and for what was learned."
+  },
+  "practice": {
+   "note": "He explains why the author puts St. Louis right after Philadelphia: side by side, the difference stands out. He taps the sentences."
+  },
+  "miss": {
+   "note": "A wrong pick (St. Louis escaped the flu: ruled out, thousands died there too). The hint: find the short sentence that turns to the second city. After two misses, a twin about two teams."
+  },
+  "check": {
+   "note": "Last case alone, Hurricane Ready: how the guide is built, what Part 2 adds, and how its purpose differs from the bridge report's. No hints; the picture shows after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 teaches the parts of one long story, with good questions but no proof asked. v1 teaches the ladder's top step: compare how two real texts are built and what each build does to the meaning, with proof for every answer. A fair Grade 8 lesson; not yet reviewed. The typed sentence waits on a player change.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What the grade needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: the parts of one long story",
+     "Yes: compare two builds, and say what each does to the meaning",
+     "Compare structures and how they shape meaning (RL/RI.8.5)"
+    ],
+    [
+     "Reading",
+     "One story (about 980 words)",
+     "Two texts in parts (about 1,000 words), two openings and a guide",
+     "Grade 8 nonfiction"
+    ],
+    [
+     "Questions",
+     "About 6 picks, sorts and maps",
+     "10 pick-and-prove, twins, 2 with help, 3 alone, 2 tomorrow",
+     "Enough to learn and to prove it"
+    ],
+    [
+     "Tempting wrong answers",
+     "Some",
+     "Every pick: the other text's build, another section's job, or ruled out",
+     "Look at how the whole text is built"
+    ],
+    [
+     "Proof he can do it alone",
+     "Pick-the-reason checks",
+     "3 questions on a new text, no hints",
+     "An unseen text, and a next-day check"
+    ],
+    [
+     "Output",
+     "Pick, sort, map",
+     "Pick, tap the proof, build the because",
+     "Grade 8: also type one sentence (waits on the player)"
+    ],
+    [
+     "Pictures",
+     "Emoji",
+     "Library art and new photos, one per screen",
+     "Library first"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. He must hold two texts in mind and say what each build does: read for why, or weigh two choices and doubt a neat story."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 25 minutes at about 125 words a minute; every page is under 160 words."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Grade 7: how the major sections of one text add to the whole (T-0035). Grade 8: compare how two texts are built and what that does to the meaning (this lesson, the top step)."
+    ]
+   }
+  ]
+ }
+}
