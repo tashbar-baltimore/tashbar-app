@@ -98,7 +98,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const size=id=>({lw:DOOR[id].lw,lh:DOOR[id].lh});      /* one door leaf: width, height */
  const archTop=id=>size(id).lh;
  /* the palace front (world-r-gate, 4 slices of 4000x2000): its doorways are empty, the doors and rooms are set in behind */
- { const t=picTex(slices('world-r2-gate',4),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>{ Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); dirty(); }).catch(()=>{}); },onload:()=>{ painted=true; codeBits.forEach(m=>m.visible=false); }});
+ { const t=picTex(slices('world-r2-gate',4),{max:4096,draw:(x,c)=>{ gateCv={x,c,t}; goldKeys(); Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>{ Object.keys(carved).forEach(id=>carve(id,carved[id])); tashbarGate(); dirty(); }).catch(()=>{}); },onload:()=>{ painted=true; codeBits.forEach(m=>m.visible=false); }});
    const m=new THREE.Mesh(new THREE.PlaneGeometry(4096*GS,GH*GS),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.4,toneMapped:false}));
    m.position.set(0,GH/2*GS,.06); gate.add(m); }
  /* the brightest gold on the palace (px of world-r2-gate) twinkles */
@@ -169,22 +169,26 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   x.restore(); x.strokeStyle=goldG(x,0,y0,0,y0+h); x.lineWidth=2.6; x.strokeRect(x0+1.3,y0+1.3,w-2.6,h-2.6); }
  function cutText(x,t,cx,cy,f){ x.textAlign='center'; x.textBaseline='middle'; x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.1)+'px';
   x.fillStyle='rgba(255,253,244,.95)'; x.fillText(t,cx,cy+Math.max(1,f*.05));      /* the lit lower wall of the cut */
-  x.fillStyle='rgba(52,30,8,.95)'; x.fillText(t,cx,cy-Math.max(1.2,f*.06));         /* the shaded upper wall */
-  const g=x.createLinearGradient(0,cy-f*.5,0,cy+f*.5); g.addColorStop(0,'#6E440A'); g.addColorStop(.4,'#B57F22'); g.addColorStop(.7,'#DDA53A'); g.addColorStop(1,'#9C6A18'); x.fillStyle=g; x.fillText(t,cx,cy); x.letterSpacing='0px'; }
+  x.fillStyle='rgba(30,16,2,.98)'; x.fillText(t,cx,cy-Math.max(1.6,f*.08));         /* the shaded upper wall */
+  const g=x.createLinearGradient(0,cy-f*.5,0,cy+f*.5); g.addColorStop(0,'#3A2206'); g.addColorStop(.45,'#6A440E'); g.addColorStop(.8,'#9A6A1C'); g.addColorStop(1,'#C9922E');   /* deep-cut, dark bronze: reads from across the plaza */ x.fillStyle=g; x.fillText(t,cx,cy); x.letterSpacing='0px'; }
  function carveIn(x,t,x0,y0,w,h){ const fit=(s,f)=>{ x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.1)+'px'; const m=x.measureText(s).width; x.letterSpacing='0px'; return m; };
-  let f=Math.round(h*.58); while(fit(t,f)>w*.88&&f>8) f--;
-  if(f>=h*.42||t.indexOf(' ')<0){ cutText(x,t,x0+w/2,y0+h*.54,f); return; }
+  let f=Math.round(h*.72); while(fit(t,f)>w*.92&&f>8) f--;
+  if(f>=h*.4||t.indexOf(' ')<0){ cutText(x,t,x0+w/2,y0+h*.54,f); return; }
   const ws=t.split(' '); let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } }
-  const a=ws.slice(0,best).join(' '), b=ws.slice(best).join(' '); f=Math.round(h*.36); while(Math.max(fit(a,f),fit(b,f))>w*.9&&f>8) f--;
-  cutText(x,a,x0+w/2,y0+h*.3,f); cutText(x,b,x0+w/2,y0+h*.73,f); }
+  const a=ws.slice(0,best).join(' '), b=ws.slice(best).join(' '); f=Math.round(h*.42); while(Math.max(fit(a,f),fit(b,f))>w*.9&&f>8) f--;
+  cutText(x,a,x0+w/2,y0+h*.29,f); cutText(x,b,x0+w/2,y0+h*.74,f); }
  /* TASHBAR in raised gold letters on a marble band (HoS 2026-12-14: "TASHBAR should be written prominently ... in a subtle way, but in a real way. The pride of being in Tashbar") */
- function tashbarBand(x,x0,y0,w,h,seed){ marble(x,x0,y0,w,h,seed); const t='TASHBAR', cx=x0+w/2, cy=y0+h*.56; let f=Math.round(h*.98); const set=()=>{ x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.3)+'px'; }; set(); while(x.measureText(t).width>w*.9&&f>6){ f--; set(); }
+ function tashbarBand(x,x0,y0,w,h,seed,navy){ if(navy){ const g0=x.createLinearGradient(0,y0,0,y0+h); g0.addColorStop(0,'#1E2F6B'); g0.addColorStop(.5,'#14225A'); g0.addColorStop(1,'#0C1640'); x.fillStyle=g0; x.fillRect(x0,y0,w,h); } else marble(x,x0,y0,w,h,seed);   /* navy plaque on the palace: gold reads strongly on it */ const t='TASHBAR', cx=x0+w/2, cy=y0+h*.56; let f=Math.round(h*.98); const set=()=>{ x.font=`700 ${f}px Cinzel, 'Trajan Pro', Georgia, serif`; x.letterSpacing=Math.round(f*.3)+'px'; }; set(); while(x.measureText(t).width>w*.9&&f>6){ f--; set(); }
   x.textAlign='center'; x.textBaseline='middle'; const sh=Math.max(1,f*.05), ox=f*.15;   /* letterSpacing adds space after the last letter too: shift back by half of it */
-  x.fillStyle='rgba(70,40,6,.55)'; x.fillText(t,cx+ox+sh,cy+sh*1.4);
-  x.fillStyle='rgba(255,252,236,.9)'; x.fillText(t,cx+ox-sh*.6,cy-sh*.8);
+  x.fillStyle=navy?'rgba(0,0,0,.6)':'rgba(70,40,6,.55)'; x.fillText(t,cx+ox+sh,cy+sh*1.4);
+  x.fillStyle=navy?'rgba(255,240,190,.55)':'rgba(255,252,236,.9)'; x.fillText(t,cx+ox-sh*.6,cy-sh*.8);
   const g=x.createLinearGradient(0,cy-f*.5,0,cy+f*.5); g.addColorStop(0,'#FFF0B0'); g.addColorStop(.35,'#E9B84A'); g.addColorStop(.62,'#B9801E'); g.addColorStop(1,'#F2CD6A'); x.fillStyle=g; x.fillText(t,cx+ox,cy); x.letterSpacing='0px';
   x.strokeStyle=goldG(x,0,y0,0,y0+h); x.lineWidth=Math.max(1.5,h*.05); x.beginPath(); x.moveTo(x0,y0+x.lineWidth/2); x.lineTo(x0+w,y0+x.lineWidth/2); x.moveTo(x0,y0+h-x.lineWidth/2); x.lineTo(x0+w,y0+h-x.lineWidth/2); x.stroke(); }
- function tashbarGate(){ if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096; tashbarBand(x,1696*k,1982*k,708*k,76*k,11); gateCv.t.needsUpdate=true; }
+ function goldKeys(){ if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096; Object.keys(GM).forEach(id=>{ const cx=GM[id][0], x0=Math.round((cx-90)*k), y0=Math.round(3200*k), w=Math.round(180*k), h=Math.round(190*k);
+   const im=x.getImageData(x0,y0,w,h), d=im.data; for(let o=0;o<d.length;o+=4){ const r=d[o], g=d[o+1], b=d[o+2], mx=Math.max(r,g,b), mn=Math.min(r,g,b); if(mx-mn<70) continue;
+    const gold=r>=g&&g>=b&&(g-b)>(r-g)*.6; if(gold) continue; const L=(r*.3+g*.59+b*.11)/255, v=.55+L*.9; d[o]=Math.min(255,236*v); d[o+1]=Math.min(255,178*v); d[o+2]=Math.min(255,62*v); }
+   x.putImageData(im,x0,y0); }); }   /* the red, blue, green and purple keystones in the picture looked cheap (HoS 2026-12-14) */
+ function tashbarGate(){ if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096; tashbarBand(x,1696*k,1982*k,708*k,76*k,11,true); gateCv.t.needsUpdate=true; }
  function carve(id,title){ carved[id]=title; if(!gateCv) return; const {x,c}=gateCv, k=c.width/4096, segs=FRIEZE[id]; if(!segs) return;
   const t=String(title||'').toUpperCase(); let parts=[t];
   if(segs.length===2){ const ws=t.split(' '); if(ws.length>1){ let best=1,bd=1e9; for(let i=1;i<ws.length;i++){ const d=Math.abs(ws.slice(0,i).join(' ').length-ws.slice(i).join(' ').length); if(d<bd){ bd=d; best=i; } } parts=[ws.slice(0,best).join(' '),ws.slice(best).join(' ')]; } else parts=[t,'★']; }
@@ -212,14 +216,13 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* gold arch frame */
   const arc=new THREE.Mesh(new THREE.TorusGeometry(s.lw+.12,.14,10,40,Math.PI),GOLD); arc.position.set(0,s.lh,.04); g.add(arc);
   [-1,1].forEach(k=>{ const sd=new THREE.Mesh(new THREE.BoxGeometry(.26,s.lh,.3),GOLD); sd.position.set(k*(s.lw+.12),s.lh/2,.04); sd.userData.side=1; g.add(sd); });
-  const key=new THREE.Mesh(new THREE.BoxGeometry(.6,.8,.36),new THREE.MeshStandardMaterial({color:new THREE.Color(css),roughness:.35,metalness:.2})); key.position.set(0,s.lh+s.lw+.3,.12); g.add(key);
+  /* (the coloured key blocks over the doors are gone: HoS 2026-12-14, the palace front should not look cheap) */
   const keyG=new THREE.Mesh(new THREE.BoxGeometry(.7,.12,.4),GOLD); keyG.position.set(0,s.lh+s.lw-.1,.12); g.add(keyG);
   /* steps up to it */
   const st=new THREE.Mesh(new THREE.BoxGeometry(s.lw*2+1.2,.18,.9),MARBLE); st.position.set(0,.09,.45); st.receiveShadow=true; g.add(st);
-  const ld=new THREE.Mesh(new THREE.PlaneGeometry(s.lw*2.3,(s.lh+s.lw)*1.12),new THREE.MeshBasicMaterial({map:propTex('world-light-door'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false,fog:false})); ld.position.set(0,(s.lh+s.lw)*.53,-D*.5-.1); g.add(ld);
-  [arc,key,keyG,st].concat(g.children.filter(c=>c.userData.side)).forEach(m=>{ codeBits.push(m); if(painted) m.visible=false; });
+  [arc,keyG,st].concat(g.children.filter(c=>c.userData.side)).forEach(m=>{ codeBits.push(m); if(painted) m.visible=false; });
   const plate={userData:{set:tt=>carve(id,tt)}}; carve(id,id==='@today'?'My Learning':(HNAME[id]||id));
-  g.userData.id=id; const o={id,g,L,R:Rr,glow,ld,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH}; doors[id]=o; return o; }
+  g.userData.id=id; const o={id,g,L,R:Rr,glow,inside:[tun,room,fl],open:0,want:0,x,s,css,plate,rcy:RH/2,rw:RW,rh:RH}; doors[id]=o; return o; }
  let rattle=0;
  function codeLights(n,state){ const pl=ENTD.plate; if(!pl||(codeDone&&state!=='done')) return; pl.userData.paint((x,W,H)=>{ x.clearRect(0,0,W,H); const r=H*.24, gap=W*.17, y=H*.52;
   for(let i=0;i<4;i++){ const cx=W/2+(i-1.5)*gap; x.beginPath(); x.arc(cx,y,r,0,TAU);
@@ -234,7 +237,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
     code flashes the door gold and the picture zooms down the avenue into it, and the 3D palace opens. ---------- */
  const ENT=12, entry=new THREE.Group(); cam.add(entry); entry.position.z=-40;
  const CVW=2200, CVH=1238, DOORP=[1100,492];          /* px of the two slices side by side; the palace door */
- const ENTD={}, coverM=new THREE.MeshBasicMaterial({map:picTex(['world-signin-bg-1','world-signin-bg-2'],{max:4096,fill:'#CFE3F2',draw:(x,c)=>{ const k=c.width/CVW, paint=()=>{ tashbarBand(x,1004*k,298*k,192*k,30*k,5); }; paint(); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>{ paint(); coverM.map.needsUpdate=true; dirty(); }).catch(()=>{}); }}),transparent:true,depthTest:false,depthWrite:false,fog:false,toneMapped:false});
+ const ENTD={}, coverM=new THREE.MeshBasicMaterial({map:picTex(['world-signin-bg-1','world-signin-bg-2'],{max:4096,fill:'#CFE3F2',draw:(x,c)=>{ coverCv={x,c}; const k=c.width/CVW, paint=()=>{ tashbarBand(x,1004*k,298*k,192*k,30*k,5); }; setTimeout(cutHole,0); paint(); if(document.fonts&&document.fonts.load) document.fonts.load('700 40px Cinzel').then(()=>{ paint(); coverM.map.needsUpdate=true; dirty(); }).catch(()=>{}); }}),transparent:true,depthTest:false,depthWrite:false,fog:false,toneMapped:false});
  const coverP=new THREE.Mesh(new THREE.PlaneGeometry(1,CVH/CVW),coverM); coverP.renderOrder=15; entry.add(coverP);
  const DL=new THREE.Vector2((DOORP[0]-CVW/2)/CVW,(CVH/2-DOORP[1])/CVW);   /* the door in the plane's own units */
  { const pw=.06, p2=plateMesh(pw,pw/5.25,''); p2.material.depthTest=false; p2.renderOrder=16; p2.position.set(DL.x,DL.y,.001); coverP.add(p2); ENTD.plate=p2; ENTD.pw=pw; codeLights(0,''); }
@@ -242,9 +245,9 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const DPX={x0:1047.5,x1:1152.5,y0:432.5,y1:602,cy:487.5,rx:65,ry:55}, DK=4, toL=(px,py)=>[(px-CVW/2)/CVW,(CVH/2-py)/CVW];
  const archPath=(x,ox,oy)=>{ x.beginPath(); x.ellipse((1100-ox)*DK,(DPX.cy-oy)*DK,DPX.rx*DK,DPX.ry*DK,0,Math.PI,TAU); x.lineTo((DPX.x1+20-ox)*DK,(DPX.cy-oy)*DK); x.lineTo((DPX.x1+20-ox)*DK,(DPX.y1-oy)*DK); x.lineTo((DPX.x0-20-ox)*DK,(DPX.y1-oy)*DK); x.lineTo((DPX.x0-20-ox)*DK,(DPX.cy-oy)*DK); x.closePath(); };
  const dW=(DPX.x1-DPX.x0)/2, dH=DPX.y1-DPX.y0, lw=dW/CVW, lh=dH/CVW;
- const doorLight=new THREE.Mesh(new THREE.PlaneGeometry(lw*2,lh),new THREE.MeshBasicMaterial({map:canvasTex(Math.round(dW*2*DK),Math.round(dH*DK),(x,c)=>{
-   x.save(); archPath(x,DPX.x0,DPX.y0); x.clip(); const g=x.createRadialGradient(c.width/2,c.height*.62,0,c.width/2,c.height*.62,c.height*.7); g.addColorStop(0,'#FFFFFF'); g.addColorStop(.3,'#FFF6D8'); g.addColorStop(.7,'#FFD978'); g.addColorStop(1,'#E9A93A'); x.fillStyle=g; x.fillRect(0,0,c.width,c.height); x.restore(); }),transparent:true,depthTest:false,depthWrite:false,fog:false,toneMapped:false,opacity:0}));
- { const [cx,cy]=toL(1100,(DPX.y0+DPX.y1)/2); doorLight.position.set(cx,cy,.0004); doorLight.renderOrder=15.2; coverP.add(doorLight); }
+ /* behind the painted door: a hole in the painting, so the real 3D palace shows through as the leaves open (HoS 2026-12-14: "it just looks like we're walking into the real palace") */
+ let coverCv=null, leavesReady=false, holeCut=false;
+ function cutHole(){ if(holeCut||!coverCv||!leavesReady) return; const {x,c}=coverCv, k=c.width/CVW; x.save(); x.globalCompositeOperation='destination-out'; x.beginPath(); x.ellipse(1100*k,DPX.cy*k,(DPX.rx-1)*k,(DPX.ry-1)*k,0,Math.PI,TAU); x.lineTo((DPX.x1-1)*k,(DPX.y1-.5)*k); x.lineTo((DPX.x0+1)*k,(DPX.y1-.5)*k); x.closePath(); x.fill(); x.restore(); coverM.map.needsUpdate=true; holeCut=true; dirty(); }
  const leaves=[-1,1].map(k=>{ const m=new THREE.MeshBasicMaterial({transparent:true,depthTest:false,depthWrite:false,fog:false,toneMapped:false,side:THREE.DoubleSide,opacity:0});
    const geo=new THREE.PlaneGeometry(lw,lh).translate(-k*lw/2,0,0), mesh=new THREE.Mesh(geo,m), hinge=new THREE.Group(); mesh.renderOrder=15.4;
    const [hx,hy]=toL(k<0?DPX.x0:DPX.x1,(DPX.y0+DPX.y1)/2); hinge.position.set(hx,hy,.0006); hinge.add(mesh); coverP.add(hinge); return {k,hinge,m}; });
@@ -252,19 +255,19 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    leaves.forEach(L=>{ const ox=L.k<0?DPX.x0:1100, c=document.createElement('canvas'); c.width=Math.round(dW*DK); c.height=Math.round(dH*DK); const x=c.getContext('2d');
     x.save(); archPath(x,ox,DPX.y0); x.clip(); const im=L.k<0?a:b, ix=L.k<0?ox:0; x.drawImage(im,ix*sx,DPX.y0*sx,dW*sx,dH*sx,0,0,c.width,c.height); x.restore();
     x.fillStyle='rgba(60,30,0,.35)'; x.fillRect(L.k<0?c.width-2:0,0,2,c.height);   /* the seam between the leaves */
-    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; L.m.map=t; L.m.opacity=1; L.m.needsUpdate=true; }); dirty(); });
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; L.m.map=t; L.m.opacity=1; L.m.needsUpdate=true; }); leavesReady=true; cutHole(); dirty(); });
  let doorOpen=0;
- function layoutDoors(){ const a=doorOpen*doorOpen*(3-2*doorOpen)*1.5; leaves.forEach(L=>{ L.hinge.rotation.y=-L.k*a; L.m.color.setScalar(1-.45*Math.sin(Math.min(a,1.5)/1.5*Math.PI/2)); });
-  doorLight.material.opacity=Math.min(1,doorOpen*3); if(ENTD.plate){ ENTD.plate.material.transparent=true; ENTD.plate.material.opacity=Math.max(0,1-doorOpen*4); ENTD.plate.visible=doorOpen<.25; } }
+ function layoutDoors(){ const a=doorOpen*doorOpen*(3-2*doorOpen)*1.5; leaves.forEach(L=>{ L.hinge.rotation.y=-L.k*a; L.m.color.setScalar(1-.45*Math.sin(Math.min(a,1.5)/1.5*Math.PI/2)); if(L.m.map) L.m.opacity=Math.max(0,1-zoomK*2.2); });
+  if(ENTD.plate){ ENTD.plate.material.transparent=true; ENTD.plate.material.opacity=Math.max(0,1-doorOpen*4); ENTD.plate.visible=doorOpen<.25; } }
  /* the painting's warm sun: golden light pours in from the top left over the palace home, with soft rays */
  const sunWash=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:canvasTex(1024,512,(x,c)=>{
    let g=x.createRadialGradient(60,20,0,60,20,620); g.addColorStop(0,'rgba(255,250,228,1)'); g.addColorStop(.12,'rgba(255,236,170,.75)'); g.addColorStop(.45,'rgba(255,205,110,.22)'); g.addColorStop(1,'rgba(255,190,90,0)'); x.fillStyle=g; x.fillRect(0,0,1024,512);
-   x.globalCompositeOperation='lighter'; for(let i=0;i<7;i++){ const a=.12+i*.11, w=.025+(i%3)*.012; x.save(); x.translate(60,20); x.rotate(a); const r=x.createLinearGradient(0,0,900,0); r.addColorStop(0,'rgba(255,240,190,.32)'); r.addColorStop(1,'rgba(255,220,150,0)'); x.fillStyle=r; x.beginPath(); x.moveTo(0,0); x.lineTo(900,-900*w); x.lineTo(900,900*w); x.closePath(); x.fill(); x.restore(); }
+   x.globalCompositeOperation='lighter'; for(let i=0;i<7;i++){ const a=.12+i*.11, w=.025+(i%3)*.012; x.save(); x.translate(60,20); x.rotate(a); const r=x.createLinearGradient(0,0,900,0); r.addColorStop(0,'rgba(255,240,190,.12)'); r.addColorStop(1,'rgba(255,220,150,0)'); x.fillStyle=r; x.beginPath(); x.moveTo(0,0); x.lineTo(900,-900*w); x.lineTo(900,900*w); x.closePath(); x.fill(); x.restore(); }
    g=x.createLinearGradient(0,512,0,300); g.addColorStop(0,'rgba(255,214,140,.25)'); g.addColorStop(1,'rgba(255,214,140,0)'); x.fillStyle=g; x.fillRect(0,300,1024,212); }),transparent:true,depthTest:false,depthWrite:false,fog:false,toneMapped:false,blending:THREE.AdditiveBlending,opacity:0}));
  sunWash.renderOrder=14; sunWash.position.z=-10; cam.add(sunWash);
  let sunK=1; function layoutSun(t){ const hh=2*10*Math.tan(cam.fov*Math.PI/360), hw=hh*cam.aspect; sunWash.scale.set(hw*1.02,hh*1.02,1); sunK+=((B.mode==='run'||B.mode==='gone'?0:1)-sunK)*.08; sunWash.material.opacity=(1-coverA)*sunK*(.62+Math.sin(t*.7)*.06); sunWash.visible=coverA<.999; }
- let coverA=1, zoomK=0;
- function layoutCover(t){ const hh=2*40*Math.tan(cam.fov*Math.PI/360), hw=hh*cam.aspect, W=Math.max(hw,hh*CVW/CVH)*1.02, s=1+zoomK*zoomK*(cam.aspect<1?2.2:3.4);
+ let coverA=1, zoomK=0; const FAR=26;
+ function layoutCover(t){ const hh=2*40*Math.tan(cam.fov*Math.PI/360), hw=hh*cam.aspect, W=Math.max(hw,hh*CVW/CVH)*1.02, s=1+zoomK*zoomK*(cam.aspect<1?5:9);
   coverP.scale.set(W*s,W*s,1); coverP.position.set(-DL.x*W*s*zoomK+Math.sin(t*38)*.25*rattle,-DL.y*W*s*zoomK,0); coverM.opacity=coverA; entry.visible=coverA>.002; }
  const sparks=[];
  { const n=lite?60:140, g=new THREE.BufferGeometry(), p=new Float32Array(n*3); for(let i=0;i<n;i++){ p[i*3]=(Math.random()-.5)*30; p[i*3+1]=Math.random()*12; p[i*3+2]=GZ+Math.random()*24; } g.setAttribute('position',new THREE.BufferAttribute(p,3));
@@ -376,7 +379,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  let laneX=0, idleAt=performance.now();
  /* signing in: he walks up the avenue to the entry doors and waits by the keypad; the right code opens them and he walks on to the plaza */
  let snap=true;
-  function wait(){ coverA=1; zoomK=0; doorOpen=0; B.mode='gate'; B.ph='stand'; B.t=0; B.z=REST; B.x=0; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); flash=0; snap=true; dropSparks(); lit=0; badT=0; badPend=false; afterBad=null; codeDone=false; coinsGone=false; unlockFx=0; coinG.visible=false; codeLights(0,''); dirty(); }
+  function wait(){ coverA=1; zoomK=0; doorOpen=0; B.mode='gate'; B.ph='stand'; B.t=0; B.z=REST+FAR; B.x=0; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); flash=0; snap=true; dropSparks(); lit=0; badT=0; badPend=false; afterBad=null; codeDone=false; coinsGone=false; unlockFx=0; coinG.visible=false; codeLights(0,''); dirty(); }
  function enter(){ if(B.mode!=='gate'||reduce){ dropSparks(); codeLights(4,'done'); codeDone=true; coverA=0; snap=true; arrive(); return; } B.mode='enter'; B.ph='unlock'; B.ut=0; B.pt=0; B.t=0; B.speed=0; dirty(); }
  function arrive(){ B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
  function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
@@ -411,7 +414,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(B.mode==='gate'){ pose(STAND,ARI_H,0); }
   else if(B.mode==='enter'){
    if(B.ph==='unlock'){ if(!flies.length){ if(!B.ut){ codeLights(4,'done'); codeDone=true; snd('done'); } B.ut+=dt; unlockFx=Math.sin(Math.min(1,B.ut/1)*Math.PI); if(B.ut>=.8){ B.ph='zoom'; B.pt=0; } } }
-   else { B.pt+=dt; doorOpen=Math.min(1,Math.max(0,(B.pt-.05)/1.5)); const k=Math.min(1,B.pt/3.8); zoomK=k*k*(3-2*k); if(B.pt>.4) unlockFx=Math.max(0,unlockFx-dt*1.6); flash=Math.max(0,Math.min(1,(B.pt-2.9)/.9)); if(k>=1){ coverA=0; zoomK=0; doorOpen=0; snap=true; arrive(); B.z=REST+26; flash=1; } } }
+   else { B.pt+=dt; doorOpen=Math.min(1,Math.max(0,(B.pt-.05)/1.5)); const k=Math.min(1,B.pt/3.8); zoomK=k*k*(3-2*k); if(B.pt>.4) unlockFx=Math.max(0,unlockFx-dt*1.6); { const f=Math.max(0,Math.min(1,(k-.45)/.5)); coverA=1-f*f*(3-2*f); } if(k>=1){ coverA=0; zoomK=0; doorOpen=0; arrive(); B.z=REST+FAR; } } }
   else if(B.mode==='arrive'){ flash=Math.max(0,flash-dt*1.4); const spd=reduce?99:Math.min(5.2,.9+(B.z-REST)*.55); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
    if(B.t>5) B.z=REST; if(B.z>REST) pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); else pose(STAND,ARI_H,0); if(B.z<=REST){ B.mode='ready'; B.t=0; } }
   else if(B.mode==='ready'){ flash=Math.max(0,flash-dt*1.4); const o=hot&&doors[hot], look=o&&o.x<-1?2:o&&o.x>1?3:(t%4.2>3.6?1:0); pose(STAND,ARI_H,reduce?0:look); }
@@ -430,11 +433,11 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   rattle=Math.max(0,rattle-dt*2.2); layoutCover(t); layoutDoors(); layoutSun(t);
   const walkingIn=B.mode==="run"||B.mode==="gone"; Object.values(doors).forEach(o=>{ const inV=!walkingIn||B.target===o; o.inside.forEach(m=>m.visible=inV);   /* the rooms are wider than their doorways: only his room is there while he walks in */
   const w=o.want?1:0; o.open+=(w-o.open)*Math.min(1,dt*(w?2.2:3)); const a=ease(Math.min(1,o.open))*1.45; o.L.rotation.y=a; o.R.rotation.y=-a;
-   const g=o.id===hot&&B.mode==='ready'?.35+Math.sin(t*3)*.08:0; o.glow.material.opacity+=(g-o.glow.material.opacity)*(1-Math.exp(-dt*8)); o.ld.material.opacity=0; });
+   const g=o.id===hot&&B.mode==='ready'?.35+Math.sin(t*3)*.08:0; o.glow.material.opacity+=(g-o.glow.material.opacity)*(1-Math.exp(-dt*8)); });
   /* the camera runs behind him */
   const restDist=tall?31:26.5, restH=tall?3.6:2.4, lookY=tall?9:10;   /* low and looking up: the palace soars over the doors */
   let cz=B.z+restDist, cy=restH, cx=0, lz=GZ, ly=lookY, lx=0;
-  if(B.mode==='gate'||B.mode==='enter'){ cz=GZ+90; cy=60; cx=0; lx=0; ly=60; lz=GZ; }   /* out of the way: the picture covers the world */
+  if(B.mode==='gate'||B.mode==='enter'){ const far=FAR; cz=REST+far+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* where the walk-up begins: the palace he sees through the painted door */
   if(B.mode==='arrive'){ const far=B.z-REST; cz=B.z+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* first far back, the whole palace towering over the avenue, then up to the doors */
   if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,Math.max(0,(REST-B.z)/(REST-(GZ-2.8))))), tn=Math.tan(cam.fov*Math.PI/360), rz=GZ-4.95, d=Math.max(.6,Math.min(o.rw/(2*tn*cam.aspect),o.rh/(2*tn))*.97);
    cz=REST+restDist+(rz+d-(REST+restDist))*k; cy=restH+(o.rcy-restH)*k; cx=o.x*k; lz=GZ+(rz-GZ)*k; ly=lookY+(o.rcy-lookY)*k; lx=o.x*k; }   /* into the room's own picture: no flash */
@@ -449,7 +452,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    const P=sparks[0].geometry.attributes.position; for(let i=0;i<P.count;i++){ let y=P.array[i*3+1]+dt*.6; if(y>12) y=0; P.array[i*3+1]=y; } P.needsUpdate=true; }
   stepSparks(dt); stepCoins(dt,t,tall);
   burst=Math.max(0,burst-dt*2.4); burstS.visible=burst>.01; if(burstS.visible){ jewelPos(Math.max(0,lit-1),burstS.position); const b=(.25+(1-burst)*.7)*(coverA>.5?4:1); burstS.scale.set(b,b,1); burstS.material.opacity=burst; }
-  { const sv=Math.max(unlockFx,doorOpen*.75); sunS.visible=sv>.01; if(sunS.visible){ ENTD.plate.getWorldPosition(sunS.position); const b=(1.2+unlockFx*2.6)*(1+zoomK*4); sunS.scale.set(b*1.6,b,1); sunS.material.opacity=sv; } }
+  { const sv=0; sunS.visible=false; if(sunS.visible){ ENTD.plate.getWorldPosition(sunS.position); const b=(1.2+unlockFx*2.6)*(1+zoomK*4); sunS.scale.set(b*1.6,b,1); sunS.material.opacity=sv; } }
   R3.render(scene,cam);
   hooks.flash&&hooks.flash(flash);
   /* the names on their doors */
