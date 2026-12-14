@@ -261,6 +261,7 @@
     for (var pp = 0; pp <= Math.max(1, Math.round(x / 1.6)); pp++) [-0.68, 0.68].forEach(function (z) { var po = S.box(0.08, 0.56, 0.08, 'wood', 1); po.position.set(Math.min(x, pp * x / Math.max(1, Math.round(x / 1.6))), 0.45, z); g.add(po); });
     g.userData.len = x; g.position.set(V.edge, 0.02, 0); V.chain.add(g); return g;
   }
+  function tilt(o, a) { if (!o) return; if (o.isSprite) o.material.rotation = a; else o.rotation.z = a; }   /* round 10: a heel-toe rock while walking, so the cut-outs stop sliding like paper */
   function tick(dt, t) {
     if (!V || !V.S) return;
     if (V.freeze > 0) { V.freeze -= dt; return; }
@@ -304,12 +305,12 @@
       if (B.hit && B.ok && (B.streak || 0) >= 5 && B.g.userData.ropes) B.g.userData.ropes.forEach(function (rl, ri) { var on = B.t - land - ri * 0.05, e = on > 0 ? Math.max(0, 1.4 - on * 1.6) : 0; rl.material.emissive = rl.material.emissive || new V.T.Color('#ffb040'); rl.material.emissive.set('#ffb040'); rl.material.emissiveIntensity = e; });
       if (B.hit && B.ok) B.g.children.forEach(function (c) { if (c.userData.part == null || !c.material.emissive) return; var on = B.t - land - (c.userData.idx || 0) * 0.035; var e = on > 0 ? Math.max(0.16, 1.1 - on * 2.2) : 0.06; c.material.emissiveIntensity = e; if (on > 0 && !c.userData.ticked) { c.userData.ticked = 1; try { V.api.sound('game-sfx-step', { vol: 0.22, rate: 1.1 + (c.userData.idx || 0) * 0.045 }); } catch (e2) {} } }); }
     if (V.dust) V.dust = V.dust.filter(function (d) { d.t += dt; var k = d.t / 0.45; d.s.scale.set(d.z * (0.6 + k), d.z * 0.62 * (0.6 + k), 1); d.s.position.y = d.y + k * 0.35; d.s.material.opacity = Math.max(0, 0.75 * (1 - k)); if (k >= 1) { V.chain.remove(d.s); return false; } return true; });
-    if (V.walkers && V.walkers.length) V.walkers = V.walkers.filter(function (wk) { wk.t += dt; if (wk.t < 0) return true; var k = Math.min(1, wk.t / wk.dur); wk.s.visible = true; wk.s.position.x = wk.x0 + (wk.x1 - wk.x0) * k; wk.s.position.y = 0.04 + Math.abs(Math.sin(wk.t * 9)) * 0.06; if (wk.sh) wk.sh.position.x = wk.s.position.x; if (k >= 1 && !wk.stay) { V.chain.remove(wk.s); if (wk.sh) V.chain.remove(wk.sh); return false; } return k < 1; });
+    if (V.walkers && V.walkers.length) V.walkers = V.walkers.filter(function (wk) { wk.t += dt; if (wk.t < 0) return true; var k = Math.min(1, wk.t / wk.dur); wk.s.visible = true; wk.s.position.x = wk.x0 + (wk.x1 - wk.x0) * k; wk.s.position.y = 0.04 + Math.abs(Math.sin(wk.t * 9)) * 0.06; tilt(wk.s, k < 1 ? Math.sin(wk.t * 9) * 0.06 : 0); if (wk.sh) wk.sh.position.x = wk.s.position.x; if (k >= 1 && !wk.stay) { V.chain.remove(wk.s); if (wk.sh) V.chain.remove(wk.sh); return false; } return k < 1; });
     if (!V.reduce && !V.fin && !(V.b && !V.b.ok)) { V.surT = (V.surT || 0) + dt; if (V.surT > (V.surNext || 13)) { V.surT = 0; V.surNext = 12 + Math.random() * 6; surprise(); } }
     if (V.ghost) { V.ghost.t += dt; var go = Math.min(0.38, V.ghost.t * 1.2); V.ghost.g.traverse(function (k) { if (k.isMesh) k.material.opacity = go; }); }
     if (V.glow.visible) { V.glowT += dt; var pz = 0.5 + 0.5 * Math.sin(V.glowT * 6); if (V.missGlow) V.missGlow.material.opacity = 0.55 + 0.35 * pz; (V.missMats || []).forEach(function (m) { m.emissiveIntensity = 0.35 + 0.55 * pz; }); }
     /* the boy runs across after a right answer */
-    if (V.boy && V.run) { V.run.t += dt; var q = ease(V.run.t / (V.run.dur || 0.9)); V.boy.position.x = V.run.x0 + (V.run.x1 - V.run.x0) * q; V.boy.position.y = Math.abs(Math.sin(V.run.t * 14)) * 0.12 * (q < 1 ? 1 : 0); if (q >= 1) V.run = null; }
+    if (V.boy && V.run) { V.run.t += dt; var q = ease(V.run.t / (V.run.dur || 0.9)); V.boy.position.x = V.run.x0 + (V.run.x1 - V.run.x0) * q; V.boy.position.y = Math.abs(Math.sin(V.run.t * 14)) * 0.12 * (q < 1 ? 1 : 0); tilt(V.boy, q < 1 ? Math.sin(V.run.t * 14) * 0.07 : 0); if (q >= 1) V.run = null; }
     else if (V.boy && V.hop > 0) { V.hop = Math.max(0, V.hop - dt); V.boy.position.y = Math.sin((1 - V.hop / 0.45) * Math.PI) * 0.35; }   /* a little hop of joy when the beam lands */
     if (V.craneT != null && V.crane) { V.craneT += dt; var c2 = ease(V.craneT / 0.6); V.crane.position.x = V.craneX0 + (V.edge - V.craneX0) * c2; V.wheel.rotation.z -= dt * 8 * (c2 < 1 ? 1 : 0); if (c2 >= 1) V.craneT = null; }
     if (V.guide && V.boy) V.guide.position.x += (V.boy.position.x - 1.9 - V.guide.position.x) * Math.min(1, dt * 2.2);   /* Reb Ezra walks a step behind him */
