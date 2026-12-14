@@ -34,7 +34,7 @@ Why: three fresh art directors in a row (reviews 19, 20, 21) scored the look 2, 
 
 On arrival: check each against its order (cast, angle, light, clean alpha edge, no text or symbols), convert to WebP with alpha (at most 1,100 px, at most 200 KB), add to art/pics with a catalog row, and swap the 3D figures in src/GameHarbourUI.html for camera-facing billboards (the 3D ones stay as the fallback).
 
-## Order 2 (2026-12-14) · status: SENT
+## Order 2 (2026-12-14) · status: ARRIVED (all 7, 06:44 UTC; checked, in art/ and the catalog)
 Why: review 24 (look 2) found the low-poly trees cheap next to the painted people (Art Bible rule 2), the winter finale in summer clothes, and blank frames while the world loads. Same style rules as order 1. Trees: a single tree with its trunk base at the bottom centre, seen from a little above, no ground.
 
 | # | File name | Screen and use | Size | Exact prompt |
