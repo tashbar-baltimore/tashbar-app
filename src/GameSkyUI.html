@@ -456,7 +456,7 @@
     if (V.flatFin) { var ftb = (performance.now() - V.flatFin) / 1000, cxb = L + gw / 2; ['#ff6b6b', '#ffb84d', '#ffe66b', '#7ee081', '#5fb4ea', '#8f7bea'].forEach(function (c, k) { x.strokeStyle = c; x.globalAlpha = Math.min(0.7, ftb * 0.6); x.lineWidth = Math.min(h * 0.02, gw * 0.035); x.beginPath(); x.arc(cxb, y, Math.min(w * 0.48, gw * 0.95) - k * Math.min(h * 0.02, gw * 0.035), Math.PI, 0); x.stroke(); }); x.globalAlpha = 1; }   /* the rainbow stands behind the islands and the cast */
     function isle(x0, x1, k) { var th = h * 0.035, so = h * 0.05, dep = Math.min(h * 0.3, (x1 - x0) * 0.8), mid = (x0 + x1) / 2;
       var tp = y + th + so - 2, ww0 = x1 - x0, fl = ((k % 2) + 2) % 2 ? -1 : 1, ax = function (f) { return fl > 0 ? x0 + ww0 * f : x1 - ww0 * f; };   /* round 8: an uneven rock, not a symmetric cone */
-      var rj = rnd0(((k * 131) % 997 + 997) % 997 + 7), jx = function () { return (rj() - 0.5) * 0.1; }, jy = function () { return (rj() - 0.5) * 0.16; }, dq = 0.85 + rj() * 0.3;   /* round 10: every island its own outline */
+      var rj = rnd0(((k * 131) % 997 + 997) % 997 + 7), jx = function () { return (rj() - 0.5) * 0.2; }, jy = function () { return (rj() - 0.5) * 0.3; }, dq = 0.7 + rj() * 0.6;   /* round 10: every island its own outline */
       x.fillStyle = pat('rock'); x.beginPath(); x.moveTo(ax(0.02), tp); x.quadraticCurveTo(ax(0.06 + jx()), tp + dep * (0.3 + jy()), ax(0.2 + jx()), tp + dep * (0.42 + jy())); x.quadraticCurveTo(ax(0.3 + jx()), tp + dep * (0.5 + jy()), ax(0.38 + jx()), tp + dep * (0.78 + jy())); x.lineTo(ax(0.47 + jx()), tp + dep * dq); x.quadraticCurveTo(ax(0.55 + jx()), tp + dep * (0.7 + jy()), ax(0.66 + jx()), tp + dep * (0.62 + jy())); x.quadraticCurveTo(ax(0.8 + jx()), tp + dep * (0.52 + jy()), ax(0.86 + jx()), tp + dep * (0.26 + jy())); x.quadraticCurveTo(ax(0.95 + jx()), tp + dep * (0.12 + jy()), ax(0.98), tp); x.closePath(); x.fill();
       var shd = x.createLinearGradient(x0, 0, x1, 0); shd.addColorStop(0, 'rgba(255,240,220,.12)'); shd.addColorStop(1, 'rgba(40,20,10,.3)'); x.fillStyle = shd; x.fill();
       x.fillStyle = pat('trail'); x.fillRect(x0 + 3, y + th * 0.5, x1 - x0 - 6, so + th * 0.5);
@@ -478,6 +478,10 @@
     x.save(); x.translate(-off, 0);
     if (V.fprev) { var pg = V.fprev.gw === 0 ? w * 0.012 : w * (wide ? 0.27 : 0.46); bridgeAt(L - iw - pg, V.fprev.parts, V.fprev.a, pg); }   /* the bridge he built before stays behind him */
     isle(L - iw, L, n); isle(R, R + iw, big || (fg && fg.big) || V.flatFin ? -1 : n + 1); if (off > 0) isle(R + iw + gw, R + iw * 2 + gw, n + 2);
+    if (V.flatFin && I.goal) { var gwm = iw * 1.1, ghm = gwm * I.goal.height / I.goal.width; x.drawImage(I.goal, R + iw / 2 - gwm / 2, y - ghm * 0.62, gwm, ghm); }   /* round 12: the flat finale lands on the market island */
+    if (!V.flatFin && V.mode !== 'place') { var sq = fg ? 1 : Math.min(1, (now - (V.flatQ0 || now)) / 12000), sa = 0.55 + 0.35 * sq;   /* round 12: the storm in the flat version too, darker the longer he thinks */
+      x.save(); for (var sci = 0; sci < 5; sci++) { var scx = w * (-0.02 + sci * 0.035), scy = h * (0.22 + (sci % 2) * 0.09), scr = h * (0.13 + (sci % 3) * 0.03), sg0 = x.createRadialGradient(scx, scy, 0, scx, scy, scr); sg0.addColorStop(0, 'rgba(52,60,76,' + sa.toFixed(2) + ')'); sg0.addColorStop(0.7, 'rgba(70,78,96,' + (sa * 0.7).toFixed(2) + ')'); sg0.addColorStop(1, 'rgba(70,78,96,0)'); x.fillStyle = sg0; x.fillRect(scx - scr, scy - scr, scr * 2, scr * 2); }
+      x.strokeStyle = 'rgba(190,205,228,' + (0.35 * sa).toFixed(2) + ')'; x.lineWidth = Math.max(1, h * 0.0025); var rs = rnd0(3); for (var rq = 0; rq < 22; rq++) { var rx0 = rs() * w * 0.16, ry0 = h * (0.3 + rs() * 0.45); x.beginPath(); x.moveTo(rx0, ry0); x.lineTo(rx0 - h * 0.012, ry0 + h * 0.05); x.stroke(); } x.restore(); }
     if (fg) {
       var a = Math.max(1, fg.a || 1), unit = zero || !fg.a ? w * 0.035 : gw / a, dy = 0;
       if (t < land) dy = -(1 - easeIn(t / land)) * h * 0.09; else { var f = t - land; dy = V.reduce ? 0 : Math.sin(f * 20) * Math.exp(-f * 7) * h * 0.012; }
@@ -601,7 +605,7 @@
     V.fb = { t: now, mid: ((top + bot) / 2 - c.top) / (c.height || 1), h: (bot - top) / (c.height || 1) }; return V.fb;
   }
   function clearMiss() { if (!V) return; if (V.faded) { V.faded.forEach(function (c) { c.visible = true; }); V.faded = null; } if (V.ghost) { V.chain.remove(V.ghost.g); V.ghost = null; } if (V.glow) { V.glow.visible = false; if (V.glow.parent !== V.chain && V.chain) { V.glow.parent && V.glow.parent.remove(V.glow); V.chain.add(V.glow); } } if (V.b && !V.b.ok) { V.chain.remove(V.b.g); V.b = null; } }
-  function itemUp(it) { if (!V || !V.S) return; if (V.S.flat) { var fg = V.flatGap; if (fg && fg.ok && !fg.big) { V.fprev = { parts: fg.parts, a: fg.a, gw: V.flatA === 0 ? 0 : null }; V.flatN = (V.flatN || 0) + 1; } V.flatA = Number(it.a); V.flatGap = null; V.S.paint(); return; } V.flatA = Number(it.a); clearMiss(); newGap(it); demo(it); }
+  function itemUp(it) { if (!V || !V.S) return; if (V.S.flat) { var fg = V.flatGap; if (fg && fg.ok && !fg.big) { V.fprev = { parts: fg.parts, a: fg.a, gw: V.flatA === 0 ? 0 : null }; V.flatN = (V.flatN || 0) + 1; } V.flatA = Number(it.a); V.flatGap = null; V.flatQ0 = performance.now(); V.S.paint(); return; } V.flatA = Number(it.a); clearMiss(); newGap(it); demo(it); }
   /* round 9: the first gap of his first round shows, without words, what a number does: a faint short beam swings, falls short and slips into the gorge (once per device) */
   function demo(it) {
     var a = Number(it.a); if (V.reduce || V.mode !== 'play' || (V.stones || 0) > 0 || V.demoDone || !(a >= 3)) return;
