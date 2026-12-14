@@ -1,0 +1,124 @@
+{
+ "job": "T-0043",
+ "file": "lessons/T-0043.json",
+ "subject": "Reading",
+ "grade": "8",
+ "unit": "Grade 8 · Judging arguments",
+ "kind": "Story Case",
+ "title": "Check a Claim: Test First",
+ "from1": "READ.COMP.L09.19 “Check a Claim”",
+ "version": 1,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "",
+ "summary": "Grade 8 step, the top of the “Comparing texts and arguments” ladder (after T-0042). He judges a real editorial, Akiva Feldman's “Test First: Why a Cure Must Wait for Proof”: the exact claim, whether the reasoning is sound, which evidence is real, relevant and strong, what is only a guess, how the other side is treated, which lines add no evidence, and a fair verdict. Then he checks three claims against a polio article with help, and a new claim with three sources alone.",
+ "changes": [
+  "He judges one whole real argument, a part a page, instead of 1.0's short teach items and a sort.",
+  "Every question is pick and prove; for 'evidence or guess' he proves both parts.",
+  "Grade 8 moves, one a page: sound reasoning vs. a real case, relevant evidence vs. a guess, the strongest evidence, fair treatment of the other side, and lines that add no evidence.",
+  "Wrong choices are tempting on purpose: the question instead of the claim, an overstated 'it proves exactly', 'nothing to do with it', a friend agreeing, a big word like 'always'.",
+  "The because screen is his verdict: mostly backed, with one guess, proved with the strongest line.",
+  "The new case checks three claims against a polio article (one false because of 'always', one the source contradicts, one backed). The last case is a new claim with three sources, alone (numbers, the weakest evidence, another cause); tomorrow's case is a sports-drink claim."
+ ],
+ "kept": [
+  "The same skill and path place (READ.COMP.L09.19).",
+  "1.0's big idea: check a claim against more than one careful source and give a fair verdict: backed, partly backed or not backed.",
+  "1.0's moves: look for another cause; many careful cases beat one story."
+ ],
+ "open": [
+  "1.0's 1918 flu texts are claimed by other lessons, so this lesson uses the polio editorial C68.POL.05 and article C68.POL.01.",
+  "The heater, review, twins, reading-program and ZoomUp texts were written for this lesson and need a fairness check; ZoomUp and Avi Klein are made up.",
+  "One source sentence on the factory page has 29 words; it is quoted as written.",
+  "The check picture and tomorrow's picture show only after he answers. The HoS wants no empty picture boxes (a scene picture first, the answer picture as a reveal); that waits on a player and checker change by the Review Room owner.",
+  "Grade 6-8 typed sentence: waits on a player change.",
+  "Not yet scored by a fresh reviewer."
+ ],
+ "before": {
+  "teach": {
+   "text": "Three multiple-choice teach items on the 1918 flu claim ('the parade caused the disaster'), and a worked example.",
+   "note": "From the 1.0 source (src/CoreDataC68H2.html). No screenshot."
+  },
+  "practice": {
+   "text": "Sort what the article says into 'supports the claim' or 'adds doubt'; cloze items.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "A miss shows the right bin.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "Short cloze items on new claims.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0043-after-teach.png",
+   "note": "Watch me, once, on a shul heater: the exact claim, real numbers, another cause (a warm January), and a verdict of partly backed."
+  },
+  "practice": {
+   "img": "shots/T-0043-after-practice.png",
+   "note": "Does the factory mistake prove rushing would have been worse? He proves the real event, then the part that is only imagined."
+  },
+  "miss": {
+   "img": "shots/T-0043-after-miss.png",
+   "note": "A miss teaches the move: one part happened; one part asks you to imagine."
+  },
+  "check": {
+   "img": "shots/T-0043-after-check.png",
+   "note": "A new claim with three sources, alone: do the numbers back 'every boy', which evidence is weakest, and what else could explain it. No hints, scored on the first try."
+  }
+ },
+ "audit": {
+  "verdict": "Builder's notes: 1.0 had the right big idea (check a claim against sources, fair verdict) but taught it with multiple choice and sorts. v1 has him judge a whole real editorial, prove every judgment, tell reasoning from evidence and evidence from a guess, set aside what adds no evidence, and give a verdict, then do it alone on a new claim. Not yet reviewed.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 8 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: check a claim, fair verdict",
+     "Yes, plus sound reasoning, relevance, a guess, no-evidence lines",
+     "Judge whether reasoning is sound and evidence relevant and sufficient; spot irrelevant evidence (RI.8.8)"
+    ],
+    [
+     "Reading",
+     "Short passages",
+     "About 860 words: an editorial, an article, two new claims",
+     "A whole Grade 8 argument"
+    ],
+    [
+     "Questions",
+     "Multiple choice, sorts, cloze",
+     "Ten pick-and-prove questions, five more alone",
+     "Each judgment proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "Cloze items",
+     "Three questions on a new claim with three sources, then tomorrow",
+     "An unseen text, and again the next day"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Grade 6 (T-0041): is a claim backed at all. Grade 7 (T-0042): how two authors shape one topic. Grade 8 (this): is the reasoning sound and the evidence enough."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Test First and The Summer Fear: Tashbar library texts C68.POL.05 and C68.POL.01.",
+     "Pictures: Tashbar art library."
+    ]
+   }
+  ]
+ }
+}
