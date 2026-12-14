@@ -1260,7 +1260,7 @@ function driveSVG(o){const x=300,top=120,len=150,d=o.depth||0,y0=top-len*(1-d/10
   <rect x="60" y="${top}" width="480" height="${len+20}" class="board"/>${hole}${crack}<g ${o.spin?'class="spinme"':''}><rect x="${x-sc/2}" y="${y0}" width="${sc}" height="${len-16}" fill="url(#steel2)"/>${teeth.join('')}<path d="M${x-sc/2} ${y0+len-16} L${x} ${y0+len} L${x+sc/2} ${y0+len-16} Z" fill="url(#steel2)"/><rect x="${x-so/2-12}" y="${y0-16}" width="${so+24}" height="16" rx="5" fill="url(#steel2)"/>${head}</g></svg>`;}
 function headSVG(kind,size){size=size||90;return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${kind=='flat'?'A screw head with one straight slot':'A screw head with a cross'}"><circle cx="50" cy="50" r="44" fill="url(#hg)" stroke="#8f6f28" stroke-width="3"/><defs><radialGradient id="hg"><stop offset="0" stop-color="#f3dc98"/><stop offset="1" stop-color="#a8852f"/></radialGradient></defs>${kind=='flat'?'<rect x="14" y="44" width="72" height="12" rx="3" fill="#5a4418"/>':'<rect x="44" y="18" width="12" height="64" rx="3" fill="#5a4418"/><rect x="18" y="44" width="64" height="12" rx="3" fill="#5a4418"/>'}</svg>`;}
 const BITS=[10,18,26,38];
-function screwSim(box,mode,done,o){o=o||{};const core=o.core||26,outer=o.outer||46,head=o.head||'ph';let bit=null,drilled=false,driver=null,d=0,miss=0,state='bit';
+function screwSim(box,mode,done,o){o=o||{};const core=o.core||26,outer=o.outer||46,head=o.head||'ph';window.__ss={core,head};let bit=null,drilled=false,driver=null,d=0,miss=0,state='bit';
  const right=BITS.indexOf(BITS.reduce((a,b)=>Math.abs(b-core)<Math.abs(a-core)?b:a));
  function draw(m){const B=bit==null?0:BITS[bit];
   box.innerHTML=`<div class="sbench"><div class="sgrid"><div class="panel stest"><b>Hold it in front</b>${bitTestSVG(core,outer,state=='bit'?B:0)}
@@ -1329,20 +1329,49 @@ S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p clas
  <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Push down harder.</button><button data-pk="1">Drill a pilot hole first.</button><button data-pk="2">Use a hammer on the screw.</button></div><p class="fb" id="fb"></p>`);
  pickRow(0,1,'Yes! A pilot hole makes room for the core. No room means the wood cracks.',{0:'Not yet. Harder pushing makes a worse crack.',2:'Not yet. A hammer cracks it more. Screws turn, nails get hit.'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
-S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>Screw on the base</h2><p class="say">Pick, drill and drive.</p><div id="sim"></div>`);
- screwSim($('#sim'),'check',ok=>{log.check.push({ok,h:'Screw on the base',why:ok?'Right bit, right screwdriver, righty-tighty.':'Pick the bit that hides just the core. Match the screwdriver. Turn right.'});addNext();},{core:38,outer:60,head:'ph'});});
-S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>Which screwdriver?</h2><div class="row">${headSVG('flat',110)}</div><p class="cmd">This head needs a...</p>
- <div class="who"><button data-pk="0">+ Phillips screwdriver</button><button data-pk="1">— Flat screwdriver</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,1,'','',ok=>{log.check.push({ok,h:'Which screwdriver?',why:'One straight slot takes a flat screwdriver. A cross takes a Phillips.'});setTimeout(go,350);},true);});
-S.push(()=>{shell(`<p class="kick">Check · 3 of 3 · no hints</p><h2>Too fat?</h2><figure class="photo sm">${bitTestSVG(24,46,40)}</figure><p class="cmd">This bit hides the threads. What happens?</p>
- <div class="who" style="grid-template-columns:1fr"><button data-pk="0">The screw holds tight.</button><button data-pk="1">The board cracks.</button><button data-pk="2">The screw spins loose.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,2,'','',ok=>{log.check.push({ok,h:'Too fat?',why:'Too fat a hole: the threads bite nothing, so the screw spins.'});setTimeout(go,350);},true);});
+const screwRun=(h,s,o)=>({h,run:(K,cb,mode)=>{shell(K+`<p class="say">${s}</p><div id="sim"></div>`);screwSim($('#sim'),mode||'check',ok=>{if($('#anext'))return;
+ $('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="anext">Next</button></div>');
+ $('#anext').onclick=()=>cb(ok,ok?'Right bit, right screwdriver, righty-tighty.':'Pick the bit that hides just the core. Match the screwdriver. Turn right.');},o);}});
+const pv=h=>`<div class="panel" style="text-align:center">${h}</div>`;
+const S_PH={h:'Which screwdriver?',svg:pv(headSVG('ph',120)),q:'This head needs a...',t:['+ Phillips screwdriver','— Flat screwdriver'],r:0,no:{1:'A flat blade slips out of a cross.'},why:'A cross takes a Phillips. One straight slot takes a flat.'};
+const S_FLAT={h:'Which screwdriver?',svg:pv(headSVG('flat',120)),q:'This head needs a...',t:['— Flat screwdriver','+ Phillips screwdriver'],r:0,no:{1:'A cross doesn\'t fit one straight slot.'},why:'One straight slot takes a flat screwdriver.'};
+const S_CW={h:'Righty-tighty',q:'Which way turns a screw in?',t:['↻ Clockwise, like clock hands','↺ Backward'],r:0,no:{1:'That way takes it out. Lefty-loosey!'},why:'Righty-tighty: clockwise goes in.'};
+const S_OUT={h:'Take it out',s:'Oops, the screw went in the wrong spot.',q:'Which way takes it out?',t:['↺ Backward, lefty-loosey','↻ Clockwise, like clock hands'],r:0,no:{1:'Clockwise drives it in deeper.'},why:'Lefty-loosey: turn backward to take it out.'};
+const S_CORE={h:'Inside a screw',svg:pv(bitTestSVG(30,58,0)),q:'What is the solid middle called?',t:['The core','The threads','The head'],r:0,no:{1:'The threads are the sharp ridges around it.',2:'The head is on top, where the screwdriver fits.'},why:'The core. The pilot hole is as wide as the core.'};
+const S_PILOT={h:'Pilot hole',q:'What is a pilot hole?',t:['A small hole drilled first to guide the screw','A hole for a nail','A big hole the screw drops into'],r:0,no:{1:'Nails don\'t need one. Screws do.',2:'In a big hole the screw just spins.'},why:'A small hole first. It guides the screw and stops cracks.'};
+const S_WHY={h:'Why a screw?',q:'Why does a screw hold better than a nail?',t:['Its threads bite into the wood','It is shinier','It is heavier'],r:0,why:'The threads grab the wood all the way down.'};
+const S_RIGHT={h:'Right bit?',svg:pv(bitTestSVG(26,46,26)),q:'Is this the right bit?',t:['Yes. It hides just the core','No. It is too thin','No. It is too fat'],r:0,no:{1:'You can\'t see the core on either side. It\'s hidden.',2:'The threads still stick out on both sides.'},why:'Core hidden, threads sticking out: just right.'};
+const S_THIN={h:'Too thin?',svg:pv(bitTestSVG(30,54,10)),q:'This bit is too thin. What happens?',t:['The board cracks','The screw spins loose','It holds tight'],r:0,no:{1:'Spinning comes from a hole that is too big.',2:'The fat core has no room. Something has to give.'},why:'The core has no room, so it pushes the wood apart. Crack!'};
+const S_FAT={h:'Too fat?',svg:pv(bitTestSVG(24,46,40)),q:'This bit hides the threads. What happens?',t:['The screw spins loose','The board cracks','The screw holds tight'],r:0,no:{1:'Cracks come from a hole that is too small.',2:'The threads touch nothing. Nothing holds.'},why:'Too fat a hole: the threads bite nothing, so the screw spins.'};
+const S_SPLIT={h:'What went wrong?',svg:driveSVG({core:26,outer:46,depth:55,split:true,aria:'A board cracked around a screw'}),q:'Why did the board crack?',t:['The hole was too small, or there was none','The hole was too big','He turned it the wrong way'],r:0,no:{1:'A big hole makes the screw spin, not crack.',2:'Turning backward brings it out. It doesn\'t crack.'},why:'No room for the core. Drill a pilot hole that hides the core.'};
+const S_SPIN={h:'It just spins',svg:driveSVG({core:26,outer:46,depth:60,hole:40,spin:true,aria:'A screw spinning loose in a big hole'}),q:'Why does this screw spin?',t:['The hole is too big','The hole is too small','The screwdriver is wrong'],r:0,no:{1:'A small hole cracks the wood. This one is loose.',2:'The screwdriver turns it fine. The threads touch nothing.'},why:'In a big hole the threads have nothing to bite.'};
+const S_SNUG={h:'Snug',svg:driveSVG({core:26,outer:46,depth:100,hole:26,aria:'A screw snug in the board'}),q:'The screw is snug. What now?',t:['Stop turning','Turn it as hard as you can'],r:0,no:{1:'Too hard rips the wood, and then it won\'t hold.'},why:'Snug means stop. Extra turns strip the wood.'};
+const S_WHO={h:'Who drills?',q:'Who uses the drill to make the pilot hole?',t:['A grown-up','Me, if I\'m careful','Any friend'],r:0,no:{1:'You pick the bit. The grown-up drills.',2:'Only a grown-up uses the drill.'},why:'Only a grown-up drills. You pick the bit and drive the screw.'};
+practice([
+ {name:'Know your screw',items:[S_CORE,S_PH,S_CW,S_PILOT,S_FLAT,S_OUT,S_WHY]},
+ {name:'Pick the bit',items:[S_RIGHT,S_THIN,S_FAT,S_SPLIT,S_SPIN,S_SNUG,
+  {h:'Right bit?',svg:pv(bitTestSVG(38,60,38)),q:'A fat screw. Is this the right bit?',t:['Yes. It hides just the core','No. It is too fat'],r:0,no:{1:'The threads still stick out. It is just right.'},why:'A fat screw needs a fat bit. Core hidden, threads out.'}]},
+ {name:'Think like a builder',items:[screwRun('Screw on the side','Pick, drill and drive. Your own way.',{core:26,outer:46,head:'flat'}),S_WHO,
+  {h:'It slips out',s:'The screwdriver keeps slipping out of the head.',q:'What helps?',t:['Match the shape and press in as you turn','Turn faster','Tap it with a hammer'],r:0,no:{1:'Faster slips more.',2:'Hammers are for nails, not screws.'},why:'The right screwdriver, pressed in firmly, stays put.'},
+  {h:'Glasses',s:'Rabbi Gold drills. You stand next to him.',q:'Who wears safety glasses?',t:['Both of you','Only Rabbi Gold','Nobody. It\'s a small hole'],r:0,no:{1:'Chips fly at you too.',2:'Small chips fly fast.'},why:'Everyone near the drill wears glasses.'},
+  {h:'Sliding board',s:'The board slides while Rabbi Gold drills.',q:'What should you do first?',t:['Clamp it to the bench','Hold it with your hand','Drill faster'],r:0,no:{1:'A drill can grab and spin a board. Hands stay away.',2:'Faster makes it slide more.'},why:'Clamp the board tight before any drilling.'},
+  {h:'Why stop?',s:'The screw is snug.',q:'Why not give it a few more hard turns?',t:['It rips the wood, and the screw won\'t hold','It goes in better','The head gets shinier'],r:0,no:{1:'Past snug, the threads tear the wood.',2:'Nothing gets better past snug.'},why:'Snug, then stop. Ripped wood can\'t hold a screw.'}]}
+],{h:'Eighteen jobs, three levels',s:'Screws, bits and screwdrivers. Let\'s make it <mark>second nature</mark>.'});
+mixed([
+ {from:'Lesson 1',h:'Drill gear',img:'px-drill-into-wood',q:'Drilling a hole. Which gear?',t:['Safety glasses','Ear muffs and a mask','No gear'],r:0,why:'Just glasses. Chips fly, but a drill is not very loud or dusty.'},
+ Object.assign(readIt(3.75,'Read the tape'),{from:'Lesson 2'}),
+ {from:'Lesson 5',h:'Almost in',svg:pv(nailSVG(88,{aria:'A nail almost all the way in'}).replace('viewBox="0 0 600 260"','viewBox="150 40 300 170"')),q:'Which hit now?',t:['A gentle tap','A big swing'],r:0,why:'A gentle tap. A big swing now dents the wood.'},
+ Object.assign({},S_SPLIT,{from:'Today',h:'Today: spot it'})
+],{h:'Mix it up',s:'Safety, tape, hammer and screws, <mark>together</mark>.'});
+checkSets(
+ [screwRun('Screw on the base','Pick, drill and drive.',{core:38,outer:60,head:'ph'}),S_FLAT,S_FAT,S_THIN,S_OUT,S_SNUG],
+ [screwRun('Screw on the side','Pick, drill and drive.',{core:18,outer:36,head:'flat'}),S_PH,S_RIGHT,S_SPLIT,S_WHO,S_PILOT]);
 
-S.push(()=>{const right=log.check.filter(c=>c.ok).length;
- shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 3</div><h2>${right==3?'Screwed on tight!':right==2?'Almost there!':'Let\'s practice once more.'}</h2></div>
- <div class="opening"><img src="${OP}" alt="${OPA}"><div class="goal"><b>Screws:</b> the bit hides just the core. A grown-up drills. Match the screwdriver. Righty-tighty, then stop.</div></div>
- <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} <b>${c.h}${/[?.!]$/.test(c.h)?'':'.'}</b> ${c.why}</li>`).join('')}</ul></div>
+S.push(()=>{const right=checkRight(),n=log.check.length,pass=right>=n-1;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of ${n}</div><h2>${pass?'Screwed on tight!':'Let\'s practice once more with Rabbi Gold.'}</h2></div>
+ <div class="opening card-made"><img src="${OP}" alt="${OPA}"><div class="goal"><b>My screw card:</b> the bit hides just the core. A grown-up drills. Match the screwdriver. Righty-tighty, then stop.</div></div>
+ <p class="tag" style="text-align:center">Practice: ${log.practice} right · Check: ${right} of ${n}${log.tries>1?' on the new set':''}</p>
+ ${checkList()}
  <div class="goal"><b>I can</b> pick the right drill bit for a screw.</div>
  <div class="panel"><h3>At home, with a grown-up</h3><p>Both of you wear safety glasses. The grown-up clamps a scrap board and holds a drill bit in front of a screw to check the size, then drills the pilot hole. You pick the screwdriver that fits, press in, and turn clockwise until it's snug. Then back it out the other way. Only the grown-up uses the drill. Weekdays only: no woodwork on Shabbos or Yom Tov.</p></div>
  <p class="tag">Tomorrow: "hide the core, righty-tighty" comes back as a warm-up. Next lesson: Build a Book Stand.</p>
