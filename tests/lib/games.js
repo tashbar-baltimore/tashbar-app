@@ -261,6 +261,7 @@ function freshView() {
 }
 async function page(pg) {
   const fails = [], oks = [], view = freshView();
+  const hookErr = [], onCon = m => { if (m.type() === 'error' && /TLGAME hook/.test(m.text())) hookErr.push(m.text().slice(0, 160)); }; pg.on('console', onCon);   /* review 29 (G-E1X): a game hook that throws is caught by the core and only logged, so the page check counts the log */
   for (const vp of [{ width: 1366, height: 768 }, { width: 390, height: 844 }]) {
     await pg.setViewportSize(vp); const at = 'games page ' + vp.width + 'px: ';
     const r = await pg.evaluate(async (V0) => {
@@ -966,6 +967,7 @@ async function page(pg) {
     r.bad.forEach(m => fails.push(at + m));
   }
   try { (await harbourPage(pg)).forEach(m => fails.push(m)); } catch (e) { fails.push('harbour page check crashed: ' + String(e).slice(0, 200)); }
+  pg.off('console', onCon); if (hookErr.length) fails.push('games page: a game hook threw while the games were played (the core caught it and logged "TLGAME hook"): ' + hookErr.slice(0, 3).join(' | ')); else oks.push('games page: no game hook threw while the games were played');
   if (!fails.length) oks.push('games page: The Harbour Pilot plays as a Grade 6 boy (minus and point keys, an integer round with its depth-line picture, decimals, the lesson door, no Grade 1)');
   if (!fails.length) oks.push('games page: The Sky Bridges opens with its story, places him, plays a round (miss picture, How to do it, 20 stones), shows the server\'s money, the lesson door, no K-1 (1366 and 390 px); the core hooks work; choices (key tiles, keys 1-4) and a game\'s own words work; the quiet My Kingdom door; it grows: trail map, Reb Ezra\'s chapter moment once, the River Gorge and High Falls twists, Next time');
   return { fails, oks };
