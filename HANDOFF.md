@@ -308,3 +308,4 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
   OPEN from review 20: #4 storm rough water/rain sheets, docks own set (cranes over water, ships), #5 bare wall beside camera at some ice locks, #7 toy-kit look in general (cast billboards for people?), #9 lighthouse sliced in the opening glide, #10-#12 core (card width in storm, sentence gap, '0.48' line, chips, phone room), #13 market in the storm, #14 phone gate rails, #15 hbice repeats.
   NEXT: rv31 full set + NEW art director (review 21).
 - 23:56 UTC: #1456 LIVE (HQ LOG note; worktree removed; main merged). Only #1451 (pv labels) still open.
+- 00:07 UTC: #1451 LIVE (HQ LOG note; worktree removed; main merged). No games-core PR open now.
