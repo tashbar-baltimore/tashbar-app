@@ -5,7 +5,7 @@
    nothing is wider than the screen; the Done screen shows what he made. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
-const LESSONS = [{ page: 'pv1', minPaid: 29, product: 3 }, { page: 'pv2', minPaid: 29, product: 5 }, { page: 'pv3', minPaid: 27, product: 2 }, { page: 'pv4', minPaid: 28, product: 4 }, { page: 'add1', minPaid: 29, product: 3 }, { page: 'sub1', minPaid: 29, product: 3 }, { page: 'add2', minPaid: 28, product: 3 }, { page: 'word1', minPaid: 27, product: 6 }, { page: 'add3', minPaid: 28, product: 3 }, { page: 'add4', minPaid: 28, product: 3 }, { page: 'sub2', minPaid: 28, product: 3 }];
+const LESSONS = [{ page: 'pv1', minPaid: 29, product: 3 }, { page: 'pv2', minPaid: 29, product: 5 }, { page: 'pv3', minPaid: 27, product: 2 }, { page: 'pv4', minPaid: 28, product: 4 }, { page: 'add1', minPaid: 29, product: 3 }, { page: 'sub1', minPaid: 29, product: 3 }, { page: 'add2', minPaid: 28, product: 3 }, { page: 'word1', minPaid: 27, product: 6 }, { page: 'add3', minPaid: 28, product: 3 }, { page: 'add4', minPaid: 28, product: 3 }, { page: 'sub2', minPaid: 28, product: 3 }, { page: 'word2', minPaid: 27, product: 2 }];
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] };
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2g2pv-'));
@@ -51,9 +51,10 @@ module.exports = async function (browser) {
         await pg.click('#matck'); await pg.waitForTimeout(60); };
       const less1 = a => { a = a.slice(); if (a[2]) a[2]--; else a[1]--; return a; };
       if (id === 'big' && st.big && st.big.rank) { lastAi = null; for (const n of st.big.rank) await pg.click(`[data-n="${n}"]`); continue; }
+      if (id === 'big' && st.big && st.big.make && await pg.$('#mk button:not([disabled])')) { lastAi = null; await pg.click('[data-m0="0"]'); if (!st.big.fixed) await pg.click('[data-m1="0"]'); await pg.click('[data-m2="0"]'); continue; }
       if (id === 'big' && st.big && st.big.sort) { lastAi = null; for (let i = 0; i < st.big.sort.length; i++) { await pg.click(`[data-s="${i}"]`); await pg.click(`[data-b="${st.big.sort[i]}"]`); } continue; }
       if (id === 'big' && st.big && st.big.start && !(await pg.$('[data-add]'))) { lastAi = null; await takeTo(hto(st.big.n)); continue; }
-      if (id === 'big' && st.big) { lastAi = null; const cur = await pg.evaluate(() => [...document.querySelectorAll('.col')].map(c => c.querySelectorAll('[data-rm]').length));
+      if (id === 'big' && st.big && !st.big.make) { lastAi = null; const cur = await pg.evaluate(() => [...document.querySelectorAll('.col')].map(c => c.querySelectorAll('[data-rm]').length));
         if (cur[1] >= 10) { await clickAll('[data-tr]'); await pg.click('#matck'); await pg.waitForTimeout(60); } else { await clickAll('[data-rm]'); await pack(hto(st.big.n)); } continue; }
       if (ai.kind === 'build' && ai.start && ai.bins && !ai.bins.some(Boolean)) { await takeTo(wrong ? less1(hto(ai.n)) : hto(ai.n)); continue; }
       if (ai.kind === 'build' && ai.start) { await clickAll('[data-rm]'); const a = hto(ai.n); if (wrong) a[1] = (a[1] + 1) % 10; await pack(a); continue; }

@@ -24,7 +24,7 @@ Each lesson: hook (scene picture), review 2-3, teach 3 screens (2 worked example
 
 ## Next units (from 1.0, same stage and tools)
 2. Add and subtract within 100 (OPS) with the tray-and-ones mat. **Built:** Lesson 1 `add1.js` (add with a trade, on the mat and on paper), Lesson 2 `sub1.js` (take away with a break), Lesson 3 `add2.js` (count up on a number line), Lesson 4 `word1.js` (word problems: add or take away?), Lesson 5 `add3.js` (three numbers: find a ten first). Unit 2 done.
-3. Add and subtract within 1,000 (OPS) with the same mat: trade a box. **Built:** Lesson 1 `add4.js` (add 3-digit numbers, trading ones and trays; Chanukah trucks). Lesson 2 `sub2.js` (take away 3-digit with breaks, across a zero, check by adding back). Next: 3 word problems within 1,000.
+3. Add and subtract within 1,000 (OPS) with the same mat: trade a box. **Built:** Lesson 1 `add4.js` (add 3-digit numbers, trading ones and trays; Chanukah trucks). Lesson 2 `sub2.js` (take away 3-digit with breaks, across a zero, check by adding back). Lesson 3 `word2.js` (word problems within 1,000; big moment: he makes his own story and solves it). Unit 3 done.
 4. Measurement (MEAS: length, time to 5 minutes, money). 5. Geometry and fractions (GEO). 6. Data (STAT). 7. Odd/even and arrays (NUM).
 
 ## Open (what waits on what)
