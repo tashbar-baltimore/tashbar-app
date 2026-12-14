@@ -39,3 +39,14 @@ Changed: the flat missing (or extra) piece is drawn plank by plank in the colour
 Round 6 FAILED (look 4, flat 3, D1 4, feel 3, excitement 3, Grade 2 4, correct 4, D7 3, fun 3). New pictures: scratchpad sky/look19 (A2, A6; normal, calm, slow; both sizes) and sky/look20 (A2 normal, the long miss after its last fix).
 Changed: the 3D missing piece is now planks in the card's colours inside a red frame (no solid glow), and a long miss's extra planks get the same frame; a long miss rises less (at most about 17 degrees) and the camera sits lower, so its tail stays under the card; a short beam tips down about 20 degrees and slips into the gorge; the right answer's payoff runs 1.5 s before the next gap; the flat right answer holds 1.6 s with a light wave along the bridge and dust where it lands; the flat long miss uses the same length cap as 3D (twice the gap); drawn rails (posts and a wooden rail) in the flat version; a bigger flat rainbow and villagers spaced apart in the flat finale; every right answer in a row rings the stone a little higher and the boy hops; the first swoop comes at 3 in a row (then every 5); the flat ground sits lower on a phone.
 You are a NEW reviewer: judge what is there now.
+
+## Round 8 (2026-12-14)
+Round 7 FAILED (look 3, flat 3, D1 4, feel 4, excitement 3, Grade 2 4, correct 5, D7 4, fun 3). New pictures: scratchpad sky/look22 (full run, both sizes, normal/calm/slow) and sky/look23 (A2 normal, after the last phone-framing fix: these replace look22's A2 normal pictures).
+Changed:
+- The painted boy and Reb Ezra (art order 8) replace the blocky figures in 3D and flat; the waterfall (art order 9) pours off the market island.
+- THE GOAL: the market island with a lit beacon and its waterfall waits on the horizon from the first fact and glides closer after every beam (flat: a small island with a glow above the pad).
+- FLOW: three quick right answers in a row (each under 3 s) start a rush: wind streaks, a whoosh, a faster run, a shorter wait.
+- The ramp: from stone 12, every third gap is windy; a new best streak above 5 earns the swoop and a villager.
+- Misses: no ghost bridge; a long miss fades the far island's landmark, rises less and sits under the card; in the flat version the gap and islands shrink so the whole extra piece fits left of the pad (inside the phone); a short beam slips further down into the gorge.
+- Phone framing keeps the boy in view; piers reach down into the cloud sea; the flat rainbow sits on the bridge line; solid plank colours.
+You are a NEW reviewer: judge what is there now.
