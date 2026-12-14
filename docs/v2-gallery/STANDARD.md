@@ -1,0 +1,38 @@
+# What a Full Lesson Has (approved by the HoS 2026-12-14)
+Doc: https://claude.ai/artifact/3kMpEJgaExtjx2WcCRB6XU. Every 2.0 piece is scored against this; each piece's gallery page shows a review box.
+
+A full lesson keeps a boy learning 15-20 minutes and sends him away able to do something he could not do before. (Round 2 design and master prompt 5.3 still set order and variety; this sets how much is enough.)
+
+| Row key | Part | Must have | Check |
+|---|---|---|---|
+| skill | The skill | One "I can ..." skill a person really uses | Stated at the top; last screen proves it |
+| hook | Hook | Real situation he cares about, with a person, that the lesson solves | Same story first screen to last |
+| review | Review | Quick pull from an earlier lesson | 1 screen, 2-3 items |
+| teach | Teach (I do) | Idea on a real model, then 2 worked examples with why | 3+ teaching screens before he answers alone |
+| together | Together (we do) | He does it with fading hints | 4+ items, hints shrink |
+| practice | Practice (you do) | Easy to hard, more than one form | 8+ items (K), 12+ (Gr 1-5), 15+ (Gr 6-8), in 3+ levels, no two the same |
+| big | Big moment | One hands-on build or simulation where a wrong move shows its real result | 2+ minutes, 5+ steps |
+| mistakes | Mistakes | Each wrong answer says why, then a fresh item | Never only "try again" |
+| mixed | Mixed review | Today's skill mixed with 1-2 earlier ones | 4+ items near the end |
+| check | Check (alone) | No hints; passing means he has it | 6+ items, pass 5 of 6; a miss gives a new set |
+| walkaway | Walk away with | Something he made or can now do | A product on screen + one thing to do at home |
+| pictures | Pictures | Real pictures that teach, every screen | No screen only words |
+| words | Words | Short, warm, clear | Line-edited as the weakest reader in the grade |
+
+Games (K-1 and the games sprint): 3+ levels, 15+ rounds in all, rounds that change, a teaching moment before level 1, a reason to play again. For a game piece, score rows skill, teach, practice (= rounds/levels), mistakes, check (= a mastery round), pictures, words, plus "replay" (reason to play again); mark the rest "n/a".
+
+Empty test: finishable in under 8 minutes, or more than half the screens are one tap → not full.
+
+## Review box (one JSON per piece in `reviews/<piece id>.json`)
+```
+{"id":"pr258","reviewer":"independent (did not build it)","date":"2026-12-14",
+ "kind":"lesson|game|unit of games|plan|tool",
+ "scores":{"skill":4,"hook":3,...},   // 1-5 or "n/a"
+ "overall":3,
+ "minutes":"about 6",                 // honest estimate of a boy's time
+ "missing":["practice: 5 rounds, needs 15", ...],
+ "change":["...", ...],
+ "upgrade":["...", ...],              // 1-2 items that would make boys love it
+ "ready":"Ready for final review" | "Needs work"}
+```
+Any row below 3 → "Needs work". Counts must come from the code/data, not guesses.
