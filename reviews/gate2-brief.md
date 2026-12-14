@@ -92,3 +92,17 @@ Round 12 FAILED (look 3, flat 3, D1 4, feel 4, excitement 3, Grade 2 4, correct 
 Changed since round 12: THE STORM HAS A STAKE: as it nears, the sun and the goal's beacon dim; at its closest, rain falls on the boy; every right beam tears it back (puffs fly off to the left, the beacon flares); the surge at bridge 10 lunges the bank on screen and darkens the light for 1.5 s. Storm look: lit tops on the upper clouds, harder slanted rain. Phone: both rims stay in view (centred framing, wider margin). Demo: the ghost is warm lit wood, hidden until it swings, and the boy leans toward the gap while it plays. A long miss lands with a heavier thunk. The finale pier has a grass top. Flat: a storm at the left with rain, island outlines vary much more, the flat finale lands on the market island picture.
 Known and not in this round: painted storm bank and painted pine (art order 12), walk cycles and flat house (orders 10, 11) — all ordered 2026-12-14; a short miss still hangs tipped at the rim (by design: the missing piece glows against the far rim).
 You are a NEW reviewer: judge what is there now.
+
+## Round 14 (2026-12-14)
+Round 13 FAILED (look 3, flat 2, D1 4, feel 4, excitement 3, Grade 2 4, correct 5, D7 3, fun 3). New pictures: scratchpad sky/look36 (full run, both sizes, normal/calm/slow; look35 is the run before the last three fixes).
+Changed since round 13 (its fix list):
+1. Flat finale: one island under the rainbow (no stacked picture), with pines and lamps; the floating lamp glows are gone.
+2. Flat long miss: his beam stays whole (no fade, no tilt) and the faint right beam on top of it is gone.
+3. Grey contrast: extra planks are a lighter red (#d9472b) in both versions; missing planks are stronger (opacity 0.9 in 3D, dark 1.5-px edges in flat).
+4. A short miss: after a beat the beam falls away into the gorge with a soft whoosh; only the glowing missing piece is left.
+5. Storm: a miss lets it roll 1 closer with a lightning flash.
+6. The demo's ghost slab is warmer wood (#c98a4a, warm glow).
+7. Finale villagers walk 1.8 apart.
+8. Phone: the cloud sea sits lower in the gorge. Chromebook: the goal is lifted clear of the far island's trees and houses.
+Known and not in this round: the speed badge ("0.0 seconds a fact" in the scripted run, where answers are instant) is the core's; painted storm bank, painted pine, walk cycles and the flat house are ordered (art orders 10-12).
+You are a NEW reviewer: judge what is there now.
