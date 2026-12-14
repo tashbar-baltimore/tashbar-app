@@ -4,7 +4,7 @@ Usage: python3 -I tools/pics-find.py <outdir> "<search words>" [--src pixabay,lo
   --allow un-bans single words for one search (e.g. "temple" for the Beis Hamikdash). You still LOOK at every picture.
   Writes <outdir>/cands.json (one entry per tile number: url, big, page, licence, author, title, tags, w, h, src)
   and <outdir>/sheet.jpg (numbered tiles). LOOK at the sheet before choosing. Then: tools/pics-save.py.
-Keys come from the environment (PIXABAY_KEY, PEXELS_KEY); they are never printed.
+Keys come from the environment (PIXABAY_KEY or PIXABAY_API_KEY, PEXELS_KEY); they are never printed.
 Sources, best first: pixabay (safesearch on), pexels (if PEXELS_KEY), loc (no known restrictions only), nasa (public domain),
 openverse (cc0 / pdm / by / by-sa only), commons (slow: pauses 12 s; standard thumbnail sizes only)."""
 import json, os, re, sys, time, io, urllib.request, urllib.parse
@@ -24,8 +24,8 @@ def get(url, headers=None, raw=False, tries=3):
             time.sleep(3 + 5 * t)
 
 def pixabay(q, n, illus):
-    k = os.environ.get('PIXABAY_KEY');
-    if not k: print('Pixabay skipped: PIXABAY_KEY is not set in this session (see art/README.md, "Free photos from Pixabay").'); return []
+    k = os.environ.get('PIXABAY_KEY') or os.environ.get('PIXABAY_API_KEY');
+    if not k: print('Pixabay skipped: PIXABAY_API_KEY is not set in this session (see art/README.md, "Free photos from Pixabay").'); return []
     u = 'https://pixabay.com/api/?' + urllib.parse.urlencode({'key': k, 'q': q[:100], 'image_type': 'illustration' if illus else 'photo', 'safesearch': 'true', 'per_page': max(3, min(200, n * 2)), 'order': 'popular'})
     out = []
     for h in get(u).get('hits', []):
