@@ -305,6 +305,15 @@
       $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), it.why || ('This ribbon is ' + L + ' inches. We need ' + it.n + '.')); };
       drawR(); return;
     }
+    if (it.kind === 'arr') {   /* build an array: tap a square; everything above and left fills in */
+      var ar = 0, ac = 0, M = it.max || 5;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="argrid" id="ag" style="grid-template-columns:repeat(' + M + ',1fr)"></div><p class="tcount" id="arc">Tap a square</p><div style="text-align:right"><button class="trade" id="ark" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawA = function () { var h = ''; for (var r = 1; r <= M; r++) for (var c = 1; c <= M; c++) h += '<button class="arc' + (r <= ar && c <= ac ? ' on' : '') + '" data-ac="' + r + ',' + c + '"></button>';
+        $('#ag').innerHTML = h; $('#arc').textContent = ar ? ar + (ar === 1 ? ' row' : ' rows') + ' of ' + ac + ' = ' + ar * ac : 'Tap a circle';
+        $$('[data-ac]').forEach(function (b) { b.onclick = function () { var p = b.dataset.ac.split(',').map(Number); ar = p[0]; ac = p[1]; STAGE.tone([[440 + ar * ac * 12, .04, .06, 'sine']]); drawA(); }; }); };
+      $('#ark').onclick = function () { finish(ar === it.r && ac === it.c, ar + 'x' + ac, $('#ark'), it.why); };
+      drawA(); return;
+    }
     if (it.kind === 'pairs') {   /* tap two counters to pair them; when one or none is left, say odd or even */
       var sel = -1, pd = [], np = 0, PC = ['#e0452b', '#2c6aad', '#3c9a5f', '#e0a030', '#8a5cc2', '#d4598f', '#2a9d9d', '#9a6a3a'];
       PV.show(sc, head + STAGE.say(it.say) + '<div class="tkwrap" id="tw">' + Array.apply(null, Array(it.n)).map(function (_, i) { return '<button class="tk tkb" data-tk="' + i + '"></button>'; }).join('') + '</div><p class="tcount" id="pc">0 pairs</p><div class="hopbtns" id="oe" style="visibility:hidden"><button class="trade" data-oe="even">Even: no one left</button> <button class="trade" data-oe="odd">Odd: one left over</button></div>');

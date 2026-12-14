@@ -78,4 +78,5 @@ Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Cl
 - data1 built (Unit 6 L1): kinds `bset` (tap to set each bar), helpers PV.bars (bar or picture graph), PV.tally. Passes at both sizes; screens looked at.
 - Look page refreshed with frac1, geo1, data1 (version 1797232348-8f55).
 - num1 built (Unit 7 L1, odd and even): kind `pairs` (tap two counters to pair; then Even or Odd), helper PV.toks (counters, two rows, arrays). Passes at both sizes; screens looked at.
-- Next (exact): Unit 7 L2 arrays and repeated addition (num2), then a fresh review of data1 + num1 + num2, then refresh the look page.
+- num2 built (Unit 7 L2, arrays): kind `arr` (tap a spot; the array fills to it). Passes at both sizes; screens looked at.
+- Next (exact): fix the fresh review of data1 + num1 + num2 (docs/v2-gallery/reviews/g2-unit6-7.json), refresh the look page, then second lessons where the plan has more (cm and feet, 3-digit word problems).
