@@ -70,3 +70,7 @@ Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Cl
 
 **Run the checks**
 `node v2/build.js` then serve `v2/dist` (any static server) and open `/g2-math/pv1.html`. Test alone: a Playwright browser passed to `require('./v2/tests/g2-math-pv.js')` (`G2ONLY=add2,word1` plays only those; `G2SHOTS=dir` saves every screen).
+
+## 2026-12-14 (later): Unit 5 L1 built
+- frac1 (fair shares: halves, thirds, fourths). New kinds `shade`, `equal`; big moment cuts 3 tables, then shades one share. Test passes at 1366 and 390 (with misses); screens looked at.
+- Next (exact): Unit 5 L2 shapes by sides and corners (geo1), then Unit 6 data (picture and bar graphs), then a fresh review of Unit 5.

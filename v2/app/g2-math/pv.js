@@ -170,6 +170,18 @@
     for (i = 0; i <= 12; i++) out += opt.tap ? '<g class="rnum" data-rn="' + i + '"><rect x="' + (x(i) - 24) + '" y="98" width="48" height="40" rx="8" fill="transparent"/><text x="' + x(i) + '" y="128" font-size="26" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text></g>'
       : '<text x="' + x(i) + '" y="128" font-size="26" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text>';
     return out + '</svg>'; };
+  /* a shape cut into parts (the math model for fractions): 'rect' strips or 'circle' slices; unequal cuts for "is it fair?" items */
+  PV.part = function (shape, n, o) { o = o || {}; var sh = o.shaded || [], fill = function (i) { return sh.indexOf(i) >= 0 ? (o.color || '#e0a030') : '#fffdf5'; }, att = function (i) { return o.tap ? ' data-pt="' + i + '" style="cursor:pointer"' : ''; },
+      w = o.unequal ? (n === 2 ? [.68, .32] : n === 3 ? [.5, .3, .2] : [.4, .3, .18, .12]) : null, out, i, a0 = 0;
+    if (shape === 'rect') { out = '<svg viewBox="0 0 320 200" class="part" role="img" aria-label="a tray cut into ' + n + ' parts">'; var x = 10;
+      for (i = 0; i < n; i++) { var pw = 300 * (w ? w[i] : 1 / n); out += '<rect x="' + x + '" y="10" width="' + pw + '" height="180" fill="' + fill(i) + '" stroke="#3a2400" stroke-width="4"' + att(i) + '/>'; x += pw; }
+      return out + '</svg>'; }
+    out = '<svg viewBox="0 0 220 220" class="part" role="img" aria-label="a round cake cut into ' + n + ' parts">';
+    if (n === 1) return out + '<circle cx="110" cy="110" r="100" fill="' + fill(0) + '" stroke="#3a2400" stroke-width="4"' + att(0) + '/></svg>';
+    for (i = 0; i < n; i++) { var da = 2 * Math.PI * (w ? w[i] : 1 / n), a1 = a0 + da, big = da > Math.PI ? 1 : 0;
+      out += '<path d="M110 110 L' + (110 + 100 * Math.sin(a0)) + ' ' + (110 - 100 * Math.cos(a0)) + ' A100 100 0 ' + big + ' 1 ' + (110 + 100 * Math.sin(a1)) + ' ' + (110 - 100 * Math.cos(a1)) + ' Z" fill="' + fill(i) + '" stroke="#3a2400" stroke-width="4"' + att(i) + '/>'; a0 = a1; }
+    return out + '</svg>'; };
+  PV.FN = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'] };
   PV.ask = function (sc, it, mode, done, extra) {
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
     var head = (extra && extra.head) || '';
@@ -247,6 +259,19 @@
       $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
       $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), it.why || ('This ribbon is ' + L + ' inches. We need ' + it.n + '.')); };
       drawR(); return;
+    }
+    if (it.kind === 'shade') {   /* tap parts to shade them; Check */
+      var on = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="pb"></div><div style="text-align:right"><button class="trade" id="shk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawP = function () { $('#pb').innerHTML = PV.part(it.shape, it.n, { shaded: on, tap: true });
+        $$('[data-pt]').forEach(function (g) { g.onclick = function () { var i = +g.dataset.pt, j = on.indexOf(i); if (j >= 0) on = on.filter(function (x) { return x !== i; }); else on.push(i); STAGE.tone([[640, .04, .06, 'sine']]); drawP(); }; }); };
+      $('#shk').onclick = function () { finish(on.length === it.k, on.length, $('#shk'), it.why); };
+      drawP(); return;
+    }
+    if (it.kind === 'equal') {   /* tap the shape that is cut into equal parts */
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partrow">' + it.opts.map(function (o, i) { return '<button class="card" data-eq="' + i + '">' + PV.part(o[0], o[1], { unequal: o[2] }) + '</button>'; }).join('') + '</div>');
+      $$('[data-eq]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.eq, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
+      return;
     }
     if (it.kind === 'three') {   /* add three numbers: tap the two that make a ten first, then the total */
       var pk = [];
