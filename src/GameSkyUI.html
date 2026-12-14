@@ -230,6 +230,8 @@
     if (B.ok) { try { api.sound('game-sfx-stone-2', { vol: 0.55, rate: 1 + Math.min(10, B.streak || 0) * 0.03 }); } catch (e) {} setTimeout(function () { try { if (V) api.sound('game-sfx-sparkle', { vol: 0.5, rate: 1 + Math.min(10, B.streak || 0) * 0.04 }); } catch (e) {} }, 180); }
     else { try { api.sound('game-sfx-soft-miss', { vol: 0.6 }); } catch (e) {} }
   }
+  /* timers from a 3D answer run only while that same 3D stage is up (a slow machine can switch to the flat version mid-answer) */
+  function later(f, ms) { var S0 = V && V.S; setTimeout(function () { if (V && V.S && V.S === S0 && !S0.flat) f(); }, ms); }
   function answered(res) {
     var it = res.item, v = Number(String(res.his == null ? it.a : res.his).replace(/[^0-9.\-]/g, '')), ok = !!res.ok;
     if (!isFinite(v) || v < 0) v = 0;
@@ -242,22 +244,22 @@
     V.glow.visible = false;
     if (!ok && V.gap.a !== v) {   /* the missing or extra piece glows */
       var lo = Math.min(len, V.gap.w), hi = Math.max(len, V.gap.w); V.glow.scale.set(Math.max(0.05, hi - lo), 1, 1); V.glow.position.set(V.edge + (lo + hi) / 2, 0.04, 0); V.glowT = 0;
-      setTimeout(function () { if (V && V.b && V.b.g === g) V.glow.visible = true; }, 280);
+      later(function () { if (V && V.b && V.b.g === g) V.glow.visible = true; }, 280);
       /* the right beam replaces his during the miss screen, then the cloud closes over the far cliff again (a miss lays no stone) */
-      setTimeout(function () { if (!V || !V.b || V.b.g !== g) return; V.chain.remove(g); V.glow.visible = false; V.b = { g: beam(it, Number(it.a), true), t: 0.3, ok: true, rest: 0, streak: 0, hit: 1 }; }, 1150);
-      setTimeout(function () { if (!V || !V.b) return; V.chain.remove(V.b.g); V.b = null; }, 2050);
+      later(function () { if (!V || !V.b || V.b.g !== g) return; V.chain.remove(g); V.glow.visible = false; V.b = { g: beam(it, Number(it.a), true), t: 0.3, ok: true, rest: 0, streak: 0, hit: 1 }; }, 1150);
+      later(function () { if (!V || !V.b) return; V.chain.remove(V.b.g); V.b = null; }, 2050);
       return 0;
     }
-    if (!ok) { setTimeout(function () { if (V && V.b) { V.chain.remove(V.b.g); V.b = null; } }, 2050); return 0; }
+    if (!ok) { later(function () { if (V && V.b) { V.chain.remove(V.b.g); V.b = null; } }, 2050); return 0; }
     /* a right answer: the boy runs across, the camera follows, and the far island becomes the near one */
     V.stones = res.stones; GG.stones = res.stones;
     var x0 = V.edge;
     if (V.b.big) {   /* the last span: the camera stays on the Great Gap, he runs onto the market island, and the finale lights it */
       V.last = { x0: x0 + V.gap.w, len: V.farIsl.userData.len };
-      setTimeout(function () { if (!V) return; if (V.boy) V.run = { t: 0, x0: V.boy.position.x, x1: x0 + V.gap.w + 1.6 }; try { V.api.sound('game-sfx-step', { vol: 0.4 }); } catch (e) {} }, 640);
+      later(function () { if (!V) return; if (V.boy) V.run = { t: 0, x0: V.boy.position.x, x1: x0 + V.gap.w + 1.6 }; try { V.api.sound('game-sfx-step', { vol: 0.4 }); } catch (e) {} }, 640);
       return 1150;
     }
-    setTimeout(function () {
+    later(function () {
       if (!V) return; V.done.push(V.b.g); V.b = null;
       var ne = x0 + V.gap.w + V.farIsl.userData.len; if (V.boy) V.run = { t: 0, x0: V.boy.position.x, x1: ne - 1.3 };
       try { V.api.sound('game-sfx-step', { vol: 0.4 }); } catch (e) {}

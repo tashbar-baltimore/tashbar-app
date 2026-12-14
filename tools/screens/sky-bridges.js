@@ -64,8 +64,10 @@ const TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', glb: 'm
       if (sc === 'play:19') { await ready().catch(() => {}); const a = await answerOf(); await type(a); await pg.waitForTimeout(1900); await shot('6finale'); break; }
       await ready().catch(() => {}); await type(await answerOf()); await pg.waitForTimeout(60); }
     await pg.waitForTimeout(2600); await shot('7end');
-    if (WAYS.indexOf('monkey') >= 0 && vp.n === 'cb' && how === 'normal') { await open(); await pg.click('#tlg [data-tlg="old"][data-lv="' + LVS[0] + '"]'); const t0 = Date.now();
-      while (Date.now() - t0 < 300000) { const r = Math.random(); if (r < 0.5) await pg.keyboard.press(String(Math.floor(Math.random() * 10))); else if (r < 0.65) await pg.keyboard.press('Enter'); else if (r < 0.7) await pg.keyboard.press('Backspace'); else await pg.mouse.click(Math.random() * vp.width, Math.random() * vp.height); await pg.waitForTimeout(40 + Math.random() * 120); }
+    if (WAYS.indexOf('monkey') >= 0 && vp.n === 'cb' && how === 'normal') { await open(); await pg.click('#tlg [data-tlg="old"][data-lv="' + LVS[0] + '"]'); const t0 = Date.now(); let mk = 0, left = 0;
+      while (Date.now() - t0 < 300000) { const r = Math.random(); if (r < 0.5) await pg.keyboard.press(String(Math.floor(Math.random() * 10))); else if (r < 0.65) await pg.keyboard.press('Enter'); else if (r < 0.7) await pg.keyboard.press('Backspace'); else await pg.mouse.click(Math.random() * vp.width, 70 + Math.random() * (vp.height - 70)); await pg.waitForTimeout(40 + Math.random() * 120);
+        if (++mk % 60 === 0 && !(await pg.$('#tlg canvas'))) { left++; await open(); await pg.click('#tlg [data-tlg="old"][data-lv="' + LVS[0] + '"]').catch(() => {}); } }
+      console.log('monkey: left the game screen', left, 'times (taps on end-screen buttons), reopened each time');
       await shot('8monkey'); }
     const st = await pg.evaluate(() => { try { return JSON.stringify(window.TLSKY_stats ? TLSKY_stats() : null); } catch (e) { return String(e); } });
     console.log(vp.n, how, 'frames a second', JSON.stringify(fps), 'stage', st, errs.length ? 'PAGE ERRORS ' + JSON.stringify(errs.slice(0, 4)) : 'no page errors');
