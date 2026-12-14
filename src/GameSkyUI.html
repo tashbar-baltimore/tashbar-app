@@ -317,17 +317,52 @@
   function finTick(dt) { var F = V.fin; F.t += dt; F.lamps.forEach(function (l) { l.L.material.opacity = F.t > l.at ? Math.min(0.75, (F.t - l.at) * 4) : 0; }); if (F.bow) F.bow.material.opacity = Math.min(0.55, F.t * 0.6); }
   /* ---------- flat (no 3D, or a slow Chromebook): the same round, a painted side view ---------- */
   function flatFrame(x, w, h) {
-    if (!V) return; var S = V.S, y = h * (w / h >= 1.2 ? 0.58 : 0.4), L = w * 0.08, gw = w * (w / h >= 1.2 ? 0.34 : 0.5), R = L + w * 0.18 + gw;
-    var mead = x.createPattern(S.tex('meadow'), 'repeat'), gran = x.createPattern(S.tex('granite'), 'repeat'), wood = x.createPattern(S.tex('wood'), 'repeat');
-    x.fillStyle = gran; x.fillRect(0, y, L + w * 0.18, h * 0.22); x.fillStyle = mead; x.fillRect(0, y - 8, L + w * 0.18, 12);
-    if (V.flatGap && V.flatGap.open) { x.fillStyle = gran; x.fillRect(R, y, w - R, h * 0.22); x.fillStyle = mead; x.fillRect(R, y - 8, w - R, 12); }
-    else { x.fillStyle = 'rgba(255,248,236,.94)'; for (var i = 0; i < 6; i++) { x.beginPath(); x.arc(L + w * 0.2 + i * gw * 0.22, y - 10 + (i % 2) * 18, 46, 0, 6.3); x.fill(); } }
-    var fg = V.flatGap; if (fg && fg.open) { var unit = gw / Math.max(1, fg.a || 1), bx = L + w * 0.18, len = fg.v * unit; x.fillStyle = wood; x.fillRect(bx, y - 10, Math.min(len, w - bx), 12);
-      if (fg.ok) { var p = fg.parts, at = bx; p.forEach(function (q) { x.fillStyle = q[1]; x.globalAlpha = 0.55; x.fillRect(at, y - 10, q[0] * unit, 12); at += q[0] * unit; }); x.globalAlpha = 1; }
-      else { x.fillStyle = 'rgba(255,154,58,.75)'; x.fillRect(bx + Math.min(len, gw), y - 12, Math.abs(gw - len), 16); } }
+    if (!V) return; var S = V.S, now = performance.now(), wide = w / h >= 1.2, y = h * (wide ? 0.6 : 0.56), L = w * (wide ? 0.22 : 0.17), gw = w * (wide ? 0.28 : 0.56), R = L + gw;
+    if (!V.flatImgs) { V.flatImgs = {}; [['sky', '/pics/game-sky-day-2.webp'], ['boy', '/pics/game-boy-flat.webp'], ['guide', '/pics/game-guide-flat.webp']].forEach(function (q) { img(q[1]).then(function (im) { if (V && im) { V.flatImgs[q[0]] = im; if (V.S && V.S.flat) V.S.paint(); } }); }); }
+    var I = V.flatImgs, pat = function (id) { return x.createPattern(S.tex(id), 'repeat'); };
+    /* the painted sky over the whole stage, then the cloud sea far below */
+    if (I.sky) { var sc = Math.max(w / I.sky.width, h / I.sky.height); x.drawImage(I.sky, (w - I.sky.width * sc) / 2, (h - I.sky.height * sc) / 2, I.sky.width * sc, I.sky.height * sc); } else { var sg = x.createLinearGradient(0, 0, 0, h); sg.addColorStop(0, '#7cc4f2'); sg.addColorStop(1, '#e4f3fb'); x.fillStyle = sg; x.fillRect(0, 0, w, h); }
+    var r0 = rnd0(11); for (var i = 0; i < 16; i++) { var px = r0() * w, py = h * (0.86 + r0() * 0.12), rr = h * (0.08 + r0() * 0.08), cg = x.createRadialGradient(px, py, 0, px, py, rr); cg.addColorStop(0, 'rgba(255,255,255,.95)'); cg.addColorStop(1, 'rgba(240,246,252,0)'); x.fillStyle = cg; x.beginPath(); x.arc(px, py, rr, 0, 6.3); x.fill(); }
+    function isle(x0, x1) { var th = h * 0.035, so = h * 0.05, dep = Math.min(h * 0.32, (x1 - x0) * 0.75), mid = (x0 + x1) / 2;
+      x.fillStyle = pat('rock'); x.beginPath(); x.moveTo(x0 + 6, y + th + so - 2); x.quadraticCurveTo(x0 + (mid - x0) * 0.35, y + th + so + dep * 0.55, mid, y + th + so + dep); x.quadraticCurveTo(x1 - (x1 - mid) * 0.35, y + th + so + dep * 0.55, x1 - 6, y + th + so - 2); x.closePath(); x.fill();
+      var shd = x.createLinearGradient(x0, 0, x1, 0); shd.addColorStop(0, 'rgba(255,240,220,.12)'); shd.addColorStop(1, 'rgba(40,20,10,.28)'); x.fillStyle = shd; x.fill();
+      x.fillStyle = pat('trail'); x.fillRect(x0 + 3, y + th * 0.5, x1 - x0 - 6, so + th * 0.5);
+      x.fillStyle = pat('meadow'); x.beginPath(); x.moveTo(x0, y + th); x.quadraticCurveTo(x0, y - th * 0.4, x0 + th, y - th * 0.4); x.lineTo(x1 - th, y - th * 0.4); x.quadraticCurveTo(x1, y - th * 0.4, x1, y + th); x.closePath(); x.fill(); }
+    isle(-w * 0.1, L); isle(R, R + w * (wide ? 0.22 : 0.4));
+    var ch = h * (wide ? 0.13 : 0.1);
+    function cut(im, cx, hh) { if (!im) return; var ww = hh * im.width / im.height; x.fillStyle = 'rgba(20,30,20,.25)'; x.beginPath(); x.ellipse(cx, y, ww * 0.45, hh * 0.05, 0, 0, 6.3); x.fill(); x.drawImage(im, cx - ww / 2, y - hh - h * 0.006, ww, hh); }
+    cut(I.guide, L - ch * 1.3, ch * 1.05); cut(I.boy, L - ch * 0.45, ch);
+    /* the beam: plank by plank, it drops in and bounces; right planks light one after another */
+    var fg = V.flatGap; if (fg) {
+      var a = Math.max(1, fg.a || 1), unit = gw / a, ph = h * 0.026, t = (now - fg.t0) / 1000, land = V.reduce ? 0 : 0.27, dy = 0;
+      if (t < land) dy = -(1 - easeIn(t / land)) * h * 0.09; else { var f = t - land; dy = V.reduce ? 0 : Math.sin(f * 20) * Math.exp(-f * 7) * h * 0.012; }
+      function planks(list, alpha, oy, lit) { var at = L, k = 0; list.forEach(function (q) { for (var j = 0; j < q[0]; j++) { var on = lit ? t - land - k * 0.035 : -1, glow = on > 0 ? Math.max(0, 1 - on * 2.2) : 0;
+          x.globalAlpha = alpha; x.fillStyle = '#f4ead8'; x.fillRect(at + 1, y - ph + oy, unit - 2, ph); x.fillStyle = q[1]; x.globalAlpha = alpha * (0.78 + glow * 0.22); x.fillRect(at + 1, y - ph + oy, unit - 2, ph);
+          if (glow) { x.fillStyle = 'rgba(255,255,230,' + (glow * 0.6).toFixed(2) + ')'; x.fillRect(at + 1, y - ph + oy, unit - 2, ph); }
+          x.globalAlpha = alpha; x.strokeStyle = 'rgba(70,45,20,.6)'; x.lineWidth = Math.max(1, h * 0.002); x.strokeRect(at + 1, y - ph + oy, unit - 2, ph); at += unit; k++; } }); x.globalAlpha = 1; return at; }
+      if (fg.ok) planks(fg.parts, 1, dy, true);
+      else {
+        var v = Math.min(fg.v, a + 3), end = planks([[v, WOOD]], 1, dy, false);
+        if (fg.v > a + 3) { var tg = x.createLinearGradient(end, 0, end + unit * 2.4, 0); tg.addColorStop(0, 'rgba(224,191,148,.8)'); tg.addColorStop(1, 'rgba(224,191,148,0)'); x.fillStyle = tg; x.fillRect(end, y - ph + dy, unit * 2.4, ph); }
+        if (t > 0.28) { var lo = L + Math.min(fg.v, a) * unit, hi = L + Math.min(Math.max(fg.v, a), a + 3) * unit, pu = V.reduce ? 0.8 : 0.6 + 0.3 * Math.sin(t * 7); x.fillStyle = 'rgba(255,154,58,' + pu.toFixed(2) + ')'; x.fillRect(lo, y - ph * 1.4, Math.max(3, hi - lo), ph * 1.8); }
+        if (t > 0.9) planks(fg.parts, Math.min(0.55, (t - 0.9) * 2.2), -h * 0.05, false);
+      }
+    }
+    /* the finale: lanterns light along the far island one by one, and a rainbow stands over the gap */
+    if (V.flatFin) { var ft = (now - V.flatFin) / 1000, cx = L + gw / 2;
+      ['#ff6b6b', '#ffb84d', '#ffe66b', '#7ee081', '#5fb4ea', '#8f7bea'].forEach(function (c, k) { x.strokeStyle = c; x.globalAlpha = Math.min(0.5, ft * 0.6); x.lineWidth = h * 0.012; x.beginPath(); x.arc(cx, y + h * 0.08, gw * 0.55 - k * h * 0.012, Math.PI, 0); x.stroke(); }); x.globalAlpha = 1;
+      for (var q2 = 0; q2 < 4; q2++) { var lx = R + w * 0.03 + q2 * w * (wide ? 0.045 : 0.08), lh = h * 0.06; x.fillStyle = '#5a4630'; x.fillRect(lx - 2, y - lh, 4, lh); x.fillStyle = '#3a2e22'; x.fillRect(lx - 6, y - lh - 12, 12, 12);
+        var on2 = ft - 0.25 - q2 * 0.18; if (on2 > 0) { var lg = x.createRadialGradient(lx, y - lh - 6, 0, lx, y - lh - 6, h * 0.05); lg.addColorStop(0, 'rgba(255,240,200,' + Math.min(0.9, on2 * 4).toFixed(2) + ')'); lg.addColorStop(1, 'rgba(255,190,90,0)'); x.fillStyle = lg; x.beginPath(); x.arc(lx, y - lh - 6, h * 0.05, 0, 6.3); x.fill(); } } }
   }
-  function flatAnswer(res) { var it = res.item, v = Number(res.his); if (!isFinite(v)) v = 0; V.flatGap = { open: true, ok: !!res.ok, v: res.ok ? Number(it.a) : v, a: Number(it.a), parts: parts(it, Number(it.a), true) }; V.S.paint();
-    try { V.api.sound('sfx-thunk', { vol: 0.8 }); } catch (e) {} setTimeout(function () { if (V && V.S && V.S.flat) { V.flatGap = null; V.S.paint(); } }, res.ok ? 900 : 2050); return res.ok ? 900 : 0; }
+  /* the flat version animates only while something moves (a slow machine is not asked to draw when nothing changes) */
+  function flatRun(ms) { if (!V || !V.S || !V.S.flat) return; V.flatUntil = Math.max(V.flatUntil || 0, performance.now() + ms); if (V.flatRaf) return;
+    var me = V; (function step() { if (V !== me || !me.S || !me.S.flat || !me.S.alive) { me.flatRaf = 0; return; } me.S.paint(); if (performance.now() < me.flatUntil) me.flatRaf = requestAnimationFrame(step); else me.flatRaf = 0; })(); }
+  function flatAnswer(res) { var it = res.item, v = Number(String(res.his == null ? it.a : res.his).replace(/[^0-9.\-]/g, '')); if (!isFinite(v) || v < 0) v = 0;
+    V.flatGap = { t0: performance.now(), ok: !!res.ok, v: res.ok ? Number(it.a) : v, a: Number(it.a), parts: parts(it, Number(it.a), true) };
+    var me = V.S; setTimeout(function () { try { V.api.sound('sfx-thunk', { vol: 0.9 }); if (res.ok) V.api.sound('game-sfx-stone-2', { vol: 0.5 }); else V.api.sound('game-sfx-soft-miss', { vol: 0.6 }); } catch (e) {} }, V.reduce ? 0 : 270);
+    flatRun(res.ok ? 1100 : 2200);
+    setTimeout(function () { if (V && V.S === me && V.S.flat && !V.flatFin) { V.flatGap = null; V.S.paint(); } }, res.ok ? 1150 : 2150); return res.ok ? 1150 : 0; }
+  function flatFinale() { V.flatFin = performance.now(); try { V.api.sound('game-jingle-summit', { vol: 0.8 }); } catch (e) {} flatRun(1900); return 1900; }
   /* difficulty inside a round (the ramp, D3): calm, then the whole level, then its hardest third for the Great Gap */
   function hardness(d, op) { var a = Number(d[0]), b = Number(d[1]); op = d[2] || op; if (op === '+') return a + b + (a % 10 + b % 10 >= 10 ? 6 : 0) + Math.min(a, b); if (op === '+?') return b - a + (b > 10 ? 5 : 0); if (op === '-') return a + (a % 10 < b % 10 ? 6 : 0); if (op === '×') return a * b; return a; }
   function svgBoy(s) {   /* the stand-in boy for the trail map, facing him */
@@ -374,10 +409,11 @@
     }).join('');
     var lampG = '<g><rect x="' + (lamp[0] - 5) + '" y="' + (lamp[1] + 2) + '" width="10" height="14" fill="#6d5a3c"/><rect x="' + (lamp[0] - 6) + '" y="' + (lamp[1] - 10) + '" width="12" height="12" rx="2" fill="' + (allDone ? '#ffd65a' : '#b9a98a') + '"/>' +
       (allDone ? '<circle cx="' + lamp[0] + '" cy="' + (lamp[1] - 4) + '" r="16" fill="#ffd65a" opacity=".35"/>' : '') + '</g>';
-    var svg = '<svg class="sky-trail" viewBox="0 0 500 172" role="img" aria-label="Your trail: ' + built + ' of ' + chs.length + ' gorges built" style="width:100%;height:auto;display:block;border-radius:16px">' +
+    var svg = '<svg class="sky-trail" viewBox="0 0 500 172" role="img" aria-label="Your map: ' + built + ' of ' + chs.length + ' island groups joined" style="width:100%;height:auto;display:block;border-radius:16px">' +
       '<defs><linearGradient id="skyTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f2"/><stop offset="1" stop-color="#dff1fb"/></linearGradient></defs>' +
-      '<rect width="500" height="172" fill="url(#skyTg)"/><path d="M0 172L70 120L120 136L210 82L260 100L340 46L380 60L470 8L500 30V172z" fill="#9fc48a"/><path d="M340 46L380 60L470 8L500 30L500 60L460 34L384 76L344 62z" fill="#ffffff" opacity=".7"/>' +
-      '<path d="' + trail + '" fill="none" stroke="#f6e7c4" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/>' + nodes + lampG + '</svg>';
+      '<rect width="500" height="172" fill="url(#skyTg)"/><g fill="#ffffff" opacity=".8"><ellipse cx="90" cy="168" rx="120" ry="16"/><ellipse cx="300" cy="172" rx="150" ry="18"/><ellipse cx="480" cy="166" rx="90" ry="14"/></g>' +
+      pts.concat([lamp]).map(function (p, i) { var rx = i === pts.length ? 26 : 20; return '<path d="M' + (p[0] - rx) + ' ' + (p[1] + 2) + 'Q' + p[0] + ' ' + (p[1] + 40) + ' ' + (p[0] + rx) + ' ' + (p[1] + 2) + 'z" fill="#b5764a"/><ellipse cx="' + p[0] + '" cy="' + (p[1] + 2) + '" rx="' + rx + '" ry="6" fill="#7fbf5a"/>'; }).join('') +
+      '<path d="' + trail + '" fill="none" stroke="#f6e7c4" stroke-width="4" stroke-dasharray="3 6" stroke-linecap="round" opacity=".9"/>' + nodes + lampG + '</svg>';
     var key = cur ? cur.ch : 'done', seen = -1; try { seen = Number(localStorage.getItem(seenKey())); if (!isFinite(seen)) seen = -1; if (localStorage.getItem(seenKey()) == null) seen = -1; } catch (e) { seen = 99; }
     var lines = '', say = '';
     if (ci > seen && MOMENT[key]) {
@@ -430,7 +466,8 @@
     subj: 'Math', icon: '🌉', covers: /^MATH\.OPS\.L0[3-6]\./,
     skills: ['MATH.OPS.L03.03', 'MATH.OPS.L04.01', 'MATH.OPS.L04.04', 'MATH.OPS.L04.05', 'MATH.OPS.L04.06'],   /* the same as GameSky.js masters */
     blurb: 'Math facts: your answer is the length of the beam you swing across the gap',
-    story: { lines: ['A winter storm took every bridge on the mountain trail.', 'Reb Ezra the bridge builder needs a sharp helper: you!', 'Your answer is the length of the beam. Make it fit the gap!'], say: 'A winter storm took every bridge on the mountain trail. Reb Ezra the bridge builder needs a sharp helper: you! Your answer is the length of the beam. Make it fit the gap!' },
+    story: { lines: ['A storm broke every bridge between the sky islands of the Meadow Valley.', 'Reb Ezra the bridge builder needs a sharp helper: you!', 'Your answer is the length of the beam. Make it fit the gap!'], say: 'A storm broke every bridge between the sky islands of the Meadow Valley. Reb Ezra the bridge builder needs a sharp helper: you! Your answer is the length of the beam. Make it fit the gap!' },
+    words: { unit: 'beam', units: 'beams', Units: 'Beams', trail: 'map', higher: 'The bridges reach further!', rule: 'Your answer is the beam. Make it fit the gap.', picked: 'Your beam:' },
     answer: function (lv, d) { return calc(lv.op, d[0], d[1]); },
     show: function (it) { if (it.op === '+?') return { pre: it.d[0] + ' + ', post: ' = ' + it.d[1], text: it.d[0] + ' + ? = ' + it.d[1], say: it.d[0] + ' plus what makes ' + it.d[1] + '?' }; return { text: it.d[0] + ' ' + OPS[it.op] + ' ' + it.d[1], say: it.d[0] + ' ' + OPW[it.op] + ' ' + it.d[1] }; },
     howTo: function (it) { var steps = (TIPS[it.lv] || TIPS.A6)(it.d[0], it.d[1]); var ans = String(calc(it.op, it.d[0], it.d[1])), keep = ans === String(it.d[0]) || ans === String(it.d[1]), hide = function (x) { return keep ? x : x.replace(new RegExp('(^|[^0-9])' + ans + '(?![0-9])', 'g'), '$1?'); };
@@ -454,14 +491,14 @@
     world: {
       mount: function (el, api) { mountWorld(el, api); },
       scene: function (o) { if (!V) return; V.mode = o.kind; },
-      roundStart: function (o) { if (!V) return; V.mode = o.mode; V.stones = 0; GG.stones = 0; V.fin = null; V.last = null; },
+      roundStart: function (o) { if (!V) return; V.mode = o.mode; V.stones = 0; GG.stones = 0; V.fin = null; V.last = null; V.flatFin = null; V.flatGap = null; },
       item: function (it) { itemUp(it); },
       answer: function (r) {
         if (!V || !V.S) return 0;
         if (V.S.flat) return flatAnswer(r);
                 return answered(r);
       },
-      finale: function () { return V && V.S && !V.S.flat ? finale() : 900; },
+      finale: function () { return V && V.S ? (V.S.flat ? flatFinale() : finale()) : 900; },
       roundEnd: function () {},
       destroy: function () { if (V && V.S) { try { V.S.destroy(); } catch (e) {} } V = null; }
     }

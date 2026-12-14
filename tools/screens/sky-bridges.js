@@ -49,7 +49,7 @@ const TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', glb: 'm
     for (const lv of LVS) {
       await pg.click('#tlg [data-tlg="old"][data-lv="' + lv + '"]'); await ready(); await pg.waitForTimeout(1600);
       await shot(lv + '-1question');
-      if (lv === LVS[0] && how === 'normal') { await shot(lv + '-1grey', {}); }
+      if (lv === LVS[0] && how === 'normal') { await pg.evaluate(() => { document.documentElement.style.filter = 'grayscale(1) blur(3px)'; }); await pg.waitForTimeout(150); await shot(lv + '-1grey', {}); await pg.evaluate(() => { document.documentElement.style.filter = ''; }); }   /* D7: still readable in greyscale and blurred */
       let a = await answerOf(); await type(a); await pg.waitForTimeout(120); await shot(lv + '-2land'); await pg.waitForTimeout(250); await shot(lv + '-2settle');
       await ready(); await pg.waitForTimeout(500); await shot(lv + '-3next');
       a = await answerOf(); await type(Math.max(0, Number(a) - 3)); await pg.waitForTimeout(800); await shot(lv + '-4short');
