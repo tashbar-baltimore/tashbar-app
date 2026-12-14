@@ -241,7 +241,7 @@
     V.farIsl = great && V.stones < 19 ? pier(S) : island(S, len, 4.2);
     V.farX = V.edge + V.gap.w + V.farIsl.userData.len / 2; V.farIsl.position.set(V.farX + 3, -1.2, 0); V.chain.add(V.farIsl); V.slideT = 0;
     if (V.stones >= 19) market(S, V.farIsl, len);
-    else if (!great) { var LM = ['game-house-2', 'game-peak-2', 'well', 'mill', 'game-gate-2', 'lamps', 'game-peak-snow-2', 'game-house-2', 'mill'];   /* round 16: nine settings in turn (houses, a snowy peak, the well, the mill, a stone gate, lamps), so no two gaps in a row look alike */ V.islN = (V.islN || 0) + 1; landmark(S, V.farIsl, V.stones === 9 ? 'mill' : LM[V.islN % LM.length], len); decorate(S, V.farIsl, rnd0(1 + Math.floor(r() * 9999)), len, false, 2); }
+    else if (!great) { var LM = ['game-house-2', 'mill', 'well', 'game-gate-2', 'lamps', 'game-house-2', 'well', 'mill', 'game-gate-2'];   /* round 16: settings in turn (houses, the mill, the well, a stone gate, lamps), never the same twice in a row; the peak models read as grey boulders, so they are out */ V.islN = (V.islN || 0) + 1; landmark(S, V.farIsl, V.stones === 9 ? 'mill' : LM[V.islN % LM.length], len); decorate(S, V.farIsl, rnd0(1 + Math.floor(r() * 9999)), len, false, 2); }
     if (V.stones >= 14 && V.stones < 17) { var rp = pier(S); rp.position.set(V.farX + 4 + r() * 4, -16, -7 - r() * 4); V.chain.add(rp); V.risers = (V.risers || []).concat([{ g: rp, t: 0 }]); }
     V.bank.position.set(V.edge + 0.3, -3.2, 0);   /* mist in the gorge, below the beam's line */
   }
