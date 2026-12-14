@@ -596,7 +596,7 @@
     else { try { var pp = document.querySelector('#tlg .tlg-top .tlk-prog'); if (pp) pp.textContent = w('Units') + ' ' + R.stones + ' of ' + R.need;
         Array.prototype.forEach.call(document.querySelectorAll('#tlg .tlg-top .tlk-now'), function (pn) { if (/ in a row$/.test(pn.textContent) && R.streak >= 3) pn.textContent = R.streak + ' in a row'; });
         var u0 = ui(); if (u0) u0.classList.add('tlg-fin'); } catch (e) {}   /* the finale: the bar shows the goal reached; the card and tiles step aside so the world's moment shows */
-      after(function () { if (S.screen === 'saving') paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>'); }); }
+      after(function () { if (S.screen !== 'saving') return; var k = K(); paint(top(GAMES[S.id].name, '<span role="status">' + (k ? k.pill('now', 'Saving…') : 'Saving…') + '</span>')); }); }   /* after a finale the save is a small pill in the top bar; a panel in the middle hid the world's moment (G-E1X review 26 #2) */
     var payload = { id: R.id, mode: R.mode, lv: R.lv, push: !!S.push, answers: R.answers.map(function (a) { return { lv: a.lv, d: a.d, g: a.g, ms: a.ms, h: a.h }; }) };
     (S.preview ? Promise.resolve(previewResult(R)) : call('gcSave', tok(), st().id, S.id, payload)).then(function (res) { if (S === me) after(function () { saved(res); }); }).catch(function (e) {
       if (S !== me) return; if (S.closeAfter) { S.closeAfter = false; S.round = null; S.screen = 'closing'; return close(); }
