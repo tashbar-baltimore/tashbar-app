@@ -357,3 +357,8 @@ Next: #12 crane-chapter brick cube, #5 storm (lightning, heavier rain, bluer amb
 - ~11:40 UTC: core PR https://github.com/tashbar-baltimore/tashbar-app/pull/1467 (branch claude/nifty-allen-1vkdd8, worktree ../core-saving): after a finale "Saving…" is a top-bar pill, not a panel (review 26 #2); new check in tests/lib/games.js fails on the old core. Watching it. When it merges: HQ LOG CHANGE note; then merge main into this branch.
   Also done: pour = three wide sheets (#9). rv37 picture set running; then review 27 (NEW art director, exact brief, D7/D9/D10, D8 results; tell it what changed in review 26 fixes).
   OPEN core: panels over the world (#6), card width (#16), shader warm-up. OPEN game: bare plazas (#7), finale shul shape (#2), edge-clipped people (#15).
+
+### ~12:10 UTC: review 27 (rv37): look 2 (D7 partial, D9 marginal pass). Full list scratchpad rv37review/REVIEW.md (16 items).
+Fixed: #1 waterfalls spill over the gates of the 4 locks ahead (Z.falls, white, not tone-mapped; hidden in ice/reduced motion); #2 terrace walls warm plaster (0xe9cfa3, marked wall so winter frosts them), plaster houses in cream/peach/ochre; #3 canvas top z 1.3 depth 1.55, pilot z 2.45 (no clipping); #7 quay flower boxes + bushes; #9 bollards 0.42 m; #10 brass plates in the paving instead of signs on posts. gck FAILS [] (harbour 59 fps at 4x slow).
+Next: rv38 running -> review 28 (new art director). Then likely: #6/#7 right/wrong payoff in the world (splash, camera lift, slosh), #4 finale shul (try game-shul-4 or arched windows), #8 white warehouse boxes, #11 storm chop, #12 ice floes look, #15 opening composition. Core OPEN: panels over the world (#13), place-value header (#14), shader warm-up.
+Core PR 1467 still in CI.
