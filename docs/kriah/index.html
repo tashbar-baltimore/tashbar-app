@@ -90,7 +90,24 @@ const EAR = [ // no page: the adult says it, he answers
  ['Ask: how many beats in "Shabbos"? (He claps.)','2','clap'],['Ask: how many beats in "Moshiach"? (He claps.)','3','clap']];
 const STEPS = [ // the ladder; t = seconds that count as fast (includes your tap)
  {id:'ear',name:'Hearing sounds (no page)',t:5},{id:'let',name:'Letters',t:2},{id:'nek',name:'Nekudos',t:2},{id:'beat',name:'Letter + nekudah (one beat)',t:2.5},
- {id:'two',name:'Two beats',t:3.5},{id:'closed',name:'Closed beats (letter at the end)',t:3.5},{id:'sheva',name:'Sheva at the start',t:4},{id:'long',name:'Long words',t:5},{id:'siddur',name:'Siddur words',t:3.5}];
+ {id:'two',name:'Two beats',t:3.5},{id:'closed',name:'Closed beats (letter at the end)',t:3.5},{id:'sheva',name:'Sheva at the start',t:4},{id:'long',name:'Long words',t:5},{id:'siddur',name:'Siddur words',t:3.5},
+ // the reading rules, one at a time
+ {id:'sheva2',name:'Quiet Sheva in the middle',t:5,rule:'A Sheva right after a short sound (Pasach, Segol or Chirik) is quiet. It closes the beat: מַלְ says "mal".',tip:'Cover the word after the quiet Sheva. He reads the first beat with its closing letter, then you uncover the rest.'},
+ {id:'vav',name:'The three jobs of Vav',t:5,rule:'Vav has three jobs. A dot on top (וֹ) says "o". A dot in the middle (וּ) says "oo". With its own nekudah it is the letter Vov: "v".',tip:'Point to each Vav first and ask: "Which job?" Then he reads the word.'},
+ {id:'yud',name:'Yud after Chirik or Tzeirei',t:5,rule:'A Yud after Chirik or Tzeirei is quiet. It only helps: בִּי says "bee", בֵּי says "bay".',tip:'Find the helper Yud first and put a finger over it. He reads the word, then you lift your finger.'},
+ {id:'quiet',name:'Quiet letters at the end',t:5,rule:'An א or ה at the end of a word with no nekudah is quiet: בָּה says "baw".',tip:'Before he reads, ask: "Is the last letter quiet?"'},
+ {id:'chataf',name:'Chataf',t:5,rule:'A Chataf is two dots with a nekudah beside them. Say that nekudah, quick: אֲ says a short "a".',tip:'Clap once quickly for the Chataf beat and slowly for the others.'},
+ {id:'dagesh',name:'A dot that works twice',t:5,rule:'A dot inside a letter in the middle of a word makes it work twice. It closes one beat and starts the next: מַלָּם says "mal-lawm".',tip:'Draw a line through the doubled letter on paper: he reads it at the end of one beat and at the start of the next.'},
+ {id:'endpasach',name:'Pasach at the end',t:5,rule:'A Pasach under the last ח or ע is said before the letter: רוּחַ says "roo-ach".',tip:'Point to the Pasach and say: "First the ah, then the ch."'},
+ {id:'katan',name:'Kometz Katan',t:5,rule:'In some words the Kometz is short and says "o": כָּל says "kol". These words are learned one by one.',tip:'Keep these words on a card and read them every day until they are quick.'},
+ // smooth reading
+ {id:'phrase',name:'Siddur phrases',t:7,rule:'Read the words together in one breath, the way we say them, not word ... by ... word.',tip:'Read the phrase to him once smoothly; he reads it after you; then alone.'},
+ {id:'line',name:'Whole siddur lines',t:16,rule:'Read the whole line smoothly, with a finger under the words, right to left.',tip:'Read the line three times in a row. Each time should be smoother.'},
+ // meaning: it opens once he reads siddur words well, and runs alongside the reading rules
+ {id:'m1',name:'Meaning: common siddur words',t:5,mean:1,rule:'Every word we say means something. He reads the word, then says what it means.',tip:'Five words at a time. Say each word with its meaning, then quiz him in mixed order.'},
+ {id:'m2',name:'Meaning: letters on the front',t:6,mean:1,rule:'A little letter on the front adds a word: וְ and, הַ the, בְּ in or with, לְ to, מִ from, שֶׁ that. Cover the front letter, read the word, then add its meaning.',tip:'Cover the front letter with your finger: "What does the word mean? Now what does the front add?"'},
+ {id:'m3',name:'Meaning: endings',t:6,mean:1,rule:'The ending tells whose it is: ־נוּ our or us, ־ךָ your, ־וֹ his, ־י my.',tip:'Cover the ending first: "What is the word?" Then: "Whose is it?"'},
+ {id:'m4',name:'Meaning: the shoresh (root)',t:9,mean:1,rule:'Most words grow from 3 root letters, the shoresh. Find the 3 and the meaning comes from them: מַלְכוּתוֹ comes from מ-ל-ך, king.',tip:'Write the word on paper; he circles the 3 root letters and says what they are about.'}];
 const STEP = Object.fromEntries(STEPS.map(s=>[s.id,s]));
 
 /* ================= THE BANK (made-up words are built from rules, so he cannot know them by heart) ================= */
@@ -105,6 +122,44 @@ const syl = (c,v) => ({show:c+(v==='shuruk'?'וּ':N[v].m), say:L[c].v+N[v].s, p
 const closer = () => { const c=pick(CLOSE); return {show:SOF[c]||c, say:L[c].v, parts:[c], neks:[], closer:true}; };
 const SHORT = {ah:'a',eh:'e',ee:'i'}; // a closed beat sounds short: shach, mesh, mis
 const join = xs => (xs.forEach((x,i)=>{ const nx=xs[i+1]; if(nx&&nx.closer) x.say=x.say.replace(/(ah|eh|ee)$/,m=>SHORT[m]); }), {show:xs.map(x=>x.show).join(''), say:xs.map(x=>x.say).join('-').replace(/-(?=[^-]*$)/, m=>xs[xs.length-1].neks.length?'-':''), parts:xs.flatMap(x=>x.parts), neks:xs.flatMap(x=>x.neks)});
+const piece = (show,say,parts,neks) => ({show,say,parts:parts||[],neks:neks||[]});
+const short = v => SHORT[N[v].s] || N[v].s;
+const glue = (xs, say) => ({show:xs.map(x=>x.show).join(''), say, parts:xs.flatMap(x=>x.parts), neks:xs.flatMap(x=>x.neks)});
+const RULE = {
+ sheva2:()=>{ const a=pick(ONSET), v=pick(['pasach','segol','chirik']), b=pick(MIDH), c=pick(MIDH), w=pick(OPEN), d=pick(CLOSE);
+   return glue([syl(a,v),piece(b+'ְ','',[b],['sheva']),syl(c,w),piece(SOF[d]||d,'',[d])], L[a].v+short(v)+L[b].v+'-'+L[c].v+short(w)+L[d].v); },
+ vav:()=>{ const a=pick(ONSET), v=pick(OPEN), b=pick(MID), d=pick(CLOSE), j=pick(['o','oo','v']);
+   const mid = j==='o'?piece(b+'וֹ',L[b].v+'o',[b],['cholam']) : j==='oo'?piece(b+'וּ',L[b].v+'oo',[b],['shuruk']) : (()=>{ const w=pick(['kometz','pasach','segol','tzeirei','chirik']); return piece('ו'+N[w].m,'v'+short(w),['ו'],[w]); })();
+   return glue([syl(a,v),mid,piece(SOF[d]||d,'',[d])], L[a].v+N[v].s+'-'+mid.say+L[d].v); },
+ yud:()=>{ const a=pick(ONSET), y=pick(['chirik','tzeirei']), b=pick(MID), w=pick(OPEN), d=pick(CLOSE);
+   return glue([piece(a+N[y].m+'י',L[a].v+N[y].s,[a],[y]),syl(b,w),piece(SOF[d]||d,'',[d])], L[a].v+N[y].s+'-'+L[b].v+short(w)+L[d].v); },
+ quiet:()=>{ const a=pick(ONSET), v=pick(OPEN), b=pick(MID), e=pick([['ָה','aw'],['ֶה','eh'],['ֵא','ay'],['ָא','aw']]);
+   return glue([syl(a,v),piece(b+e[0],L[b].v+e[1],[b],[])], L[a].v+N[v].s+'-'+L[b].v+e[1]); },
+ chataf:()=>{ const c=pick([['אֲ','a'],['הֲ','ha'],['חֲ','cha'],['עֲ','a'],['אֱ','e']]), b=pick(MID), w=pick(OPEN), d=pick(CLOSE);
+   return glue([piece(c[0],c[1],[],[]),syl(b,w),piece(SOF[d]||d,'',[d])], c[1]+'-'+L[b].v+short(w)+L[d].v); },
+ dagesh:()=>{ const a=pick(ONSET), v=pick(['pasach','chirik','kubutz']), b=pick(['ל','מ','נ','ס','ק','ז','ט','צ']), w=pick(OPEN), d=pick(CLOSE);
+   return glue([syl(a,v),piece(b+'ּ'+N[w].m,'',[b],[w]),piece(SOF[d]||d,'',[d])], L[a].v+short(v)+L[b].v+'-'+L[b].v+short(w)+L[d].v); },
+ endpasach:()=>{ const a=pick(ONSET), v=pick(OPEN), b=pick(MID), m=pick([['וּ','oo'],['ִי','ee'],['וֹ','o']]), e=pick([['חַ','ach'],['עַ','a']]);
+   return glue([syl(a,v),piece(b+m[0],L[b].v+m[1],[b],[]),piece(e[0],e[1],[],['pasach'])], L[a].v+N[v].s+'-'+L[b].v+m[1]+'-'+e[1]); },
+};
+const KATAN = [['כָּל','kol'],['חָכְמָה','choch-maw'],['קָדְשְׁךָ',"kod-sh'chaw"],['צָהֳרַיִם','tzo-ho-ra-yim'],['בָּרְכִי','bor-chee'],['מָרְדְּכַי',"mor-d'chai"]];
+const PHRASE = [['מוֹדֶה אֲנִי','mo-deh a-nee'],['מֶלֶךְ חַי וְקַיָּם',"me-lech chai v'ka-yawm"],['בָּרוּךְ אַתָּה','baw-ruch a-taw'],['מֶלֶךְ הָעוֹלָם','me-lech haw-o-lawm'],
+ ['אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו',"a-sher kid-d'shaw-noo b'mitz-vo-sawv"],['שְׁמַע יִשְׂרָאֵל',"sh'ma yis-raw-ayl"],['בְּכָל לְבָבְךָ',"b'chol l'vawv-chaw"],['תּוֹרָה צִוָּה לָנוּ מֹשֶׁה','to-raw tzi-vaw law-noo mo-sheh'],
+ ['הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ','ha-mo-tzee le-chem min haw-aw-retz'],['בּוֹרֵא פְּרִי הַגָּפֶן',"bo-ray p'ree ha-gaw-fen"],['שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ','she-ha-kol nih-yaw bid-vaw-ro'],['בָּרוּךְ שֵׁם כְּבוֹד','baw-ruch shaym k\'vod']];
+const LINES = [['מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם','Modeh Ani, first half'],['שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ','Modeh Ani, second half'],
+ ['שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד','Shema, first line'],['בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','Baruch Shem'],
+ ['וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ',"V'ahavta, first line"],['תּוֹרָה צִוָּה לָנוּ מֹשֶׁה מוֹרָשָׁה קְהִלַּת יַעֲקֹב','Torah Tziva']];
+const MEAN1 = [['בָּרוּךְ','blessed'],['אַתָּה','You'],['מֶלֶךְ','king'],['עוֹלָם','world'],['אֲשֶׁר','who, that'],['שָׁלוֹם','peace'],['תּוֹרָה','Torah, teaching'],['מִצְוָה','commandment, mitzvah'],
+ ['לֵב','heart'],['יוֹם','day'],['לַיְלָה','night'],['בֹּקֶר','morning'],['לֶחֶם','bread'],['פְּרִי','fruit'],['עֵץ','tree'],['אֶרֶץ','land, earth'],['שָׁמַיִם','heaven, sky'],['מַיִם','water'],
+ ['אוֹר','light'],['טוֹב','good'],['גָּדוֹל','great, big'],['קָדוֹשׁ','holy'],['אֶחָד','one'],['כָּל','all, every'],['עַם','nation, people'],['אָב','father'],['בֵּן','son'],['יָד','hand'],
+ ['חַיִּים','life'],['אֱמֶת','truth'],['חֶסֶד','kindness'],['רַחֲמִים','mercy'],['בְּרָכָה','blessing'],['נְשָׁמָה','soul'],['שֵׁם','name'],['עַל','on, about'],['עִם','with'],['לֹא','no, not'],
+ ['כִּי','because, that'],['אֲנִי','I'],['אֲנַחְנוּ','we'],['הוּא','he'],['עוֹשֶׂה','makes, does'],['נוֹתֵן','gives'],['קוֹל','voice'],['גְּאֻלָּה','redemption']];
+const MEAN2 = [['וְשָׁלוֹם','and peace (וְ = and)'],['הַמֶּלֶךְ','the king (הַ = the)'],['הָעוֹלָם','the world (הָ = the)'],['הַתּוֹרָה','the Torah (הַ = the)'],['לְעוֹלָם','forever, to the world (לְ = to)'],
+ ['בְּשָׁלוֹם','in peace (בְּ = in, with)'],['בְּכָל','with all (בְּ = with)'],['מִצִּיּוֹן','from Tzion (מִ = from)'],['שֶׁהַכֹּל','that everything (שֶׁ = that, הַ = the)'],['וּבְכָל','and with all (וּ = and, בְ = with)'],['וְהָאָרֶץ','and the land (וְ = and, הָ = the)'],['בַּבֹּקֶר','in the morning (בַּ = in the)']];
+const MEAN3 = [['מַלְכֵּנוּ','our King (־נוּ = our)'],['אָבִינוּ','our Father (־נוּ = our)'],['אֱלֹקֵינוּ','our G-d (־נוּ = our)'],['קִדְּשָׁנוּ','He made us holy (־נוּ = us)'],['וְצִוָּנוּ','and He commanded us (־נוּ = us)'],
+ ['לְפָנֶיךָ','before You (־ךָ = you)'],['תּוֹרָתְךָ','your Torah (־ךָ = your)'],['שְׁמוֹ','His name (־וֹ = his)'],['מַלְכוּתוֹ','His kingship (־וֹ = his)'],['נִשְׁמָתִי','my soul (־י = my)'],['לִבִּי','my heart (־י = my)']];
+const MEAN4 = [['מַלְכוּתוֹ','מ-ל-ך: king, ruling'],['מְבָרֵךְ','ב-ר-ך: blessing'],['קְדֻשָּׁה','ק-ד-ש: holy'],['שׁוֹמֵעַ','ש-מ-ע: hearing'],['אוֹהֵב','א-ה-ב: love'],
+ ['זוֹכֵר','ז-כ-ר: remembering'],['עוֹשֶׂה','ע-ש-ה: making, doing'],['נוֹתֵן','נ-ת-ן: giving'],['כּוֹתֵב','כ-ת-ב: writing'],['לוֹמֵד','ל-מ-ד: learning']];
 const MAKE = {
  two:()=>join([syl(pick(ONSET),pick(OPEN)),syl(pick(MID),pick(OPEN))]),
  closed:()=>join([syl(pick(ONSET),pick(OPEN)),closer()]),
@@ -122,6 +177,12 @@ function buildBank(saved){
  const made = saved.made || (saved.made = {});
  Object.keys(MAKE).forEach(s=>{ if(!made[s]){const seen=new Set();made[s]=[];while(made[s].length<18){const w=MAKE[s]();if(!seen.has(w.show)){seen.add(w.show);made[s].push(w);}}}
    made[s].forEach(w=>B.push({id:'W:'+s+':'+w.show,step:s,show:w.show,say:w.say,parts:w.parts,neks:w.neks,real:false})); });
+ Object.keys(RULE).forEach(s=>{ if(!made[s]){const seen=new Set();made[s]=[];while(made[s].length<12){const w=RULE[s]();if(!seen.has(w.show)){seen.add(w.show);made[s].push(w);}}}
+   made[s].forEach(w=>B.push({id:'W:'+s+':'+w.show,step:s,show:w.show,say:w.say,parts:w.parts,neks:w.neks,real:false})); });
+ KATAN.forEach(([w,x])=>B.push({id:'K:'+w,step:'katan',show:w,say:x,parts:[],neks:[]}));
+ PHRASE.forEach(([w,x])=>B.push({id:'P:'+w,step:'phrase',show:w,say:x,parts:[],neks:[]}));
+ LINES.forEach(([w,x])=>B.push({id:'LN:'+w,step:'line',show:w,say:x,parts:[],neks:[],t:2+1.6*w.split(' ').length}));
+ [['m1',MEAN1],['m2',MEAN2],['m3',MEAN3],['m4',MEAN4]].forEach(([s,xs])=>xs.forEach(([w,x])=>B.push({id:s+':'+w,step:s,show:w,say:x,parts:[],neks:[]})));
  return B;
 }
 
@@ -137,13 +198,15 @@ const HOLES = {
  GUESS:{t:'Guessing',means:'He reads the start of the word and guesses the rest.',fix:'Slow it down: every beat is read before the next one is uncovered. Praise reading every beat, not speed, until the guessing stops.',tonight:'The same uncovering card. When he guesses, ask: "Show me where you see that."'},
  FORGET:{t:'Gets it, then forgets it',means:'He learns it, but after a day or two away it is gone. It was learned, not yet overlearned.',fix:'Shorter gaps between reviews, two extra days of practice after he gets it right, and nothing new until the old things hold.',tonight:'Two minutes of yesterday\'s items before anything new.'},
  SLOW:{t:'Right, but slow',means:'He is right, but each one takes effort. Right-but-slow is where forgetting happens: it is not finished yet.',fix:'A one-minute race on these every day, with his number written down, until he is right and quick.',tonight:'One-minute race (the button on the first page). Write his number; beat it tomorrow.'},
+ RULE:{t:'A reading rule',means:'This rule is not clear to him yet, so words that use it go wrong, even though the letters and nekudos are fine.',fix:'Teach the rule again with its card (I do), read a few words together (we do), then 5 words with only this rule (you do). It comes back every day until it is quick.',tonight:''},
+ MEANING:{t:'Reads it, does not know what it means',means:'His reading is fine here; the gap is the meaning. This is a vocabulary gap, not a reading gap.',fix:'Small groups of 5 words: say each word with its meaning, quiz in mixed order, and point to the words in the tefillah he davens. They come back every day until they are quick.',tonight:'Five words from the brachah he says most. Say each with its meaning, then quiz him.'},
  ADULT:{t:'Worth a closer look',means:'He is slow across many steps, including the no-page sound tasks. That pattern is worth a reading specialist\'s look. It does not mean something is wrong; it means he may need this same work, more of it, with an expert.',fix:'Keep the daily practice going. Ask the school\'s reading specialist to see him, and check his vision and hearing.',tonight:'Nothing different: short, daily, ending on a win.'}
 };
 function Brain(S){
  S.items = S.items || {}; S.gapRight = S.gapRight||0; S.gapLost = S.gapLost||0;
  const BANK = buildBank(S), ITEM = Object.fromEntries(BANK.map(i=>[i.id,i]));
  const st = id => S.items[id] || (S.items[id] = {h:[],box:0,due:0,last:null});
- const tgt = i => STEP[i.step].t*1000;
+ const tgt = i => (i.t||STEP[i.step].t)*1000;
  const recent = id => (S.items[id]?S.items[id].h.slice(-10):[]);
  function status(id){ const s=S.items[id]; if(!s||!s.h.length) return 'NEW'; const h=s.h.slice(-5), r=h.filter(x=>x.ok);
   if(r.length < Math.ceil(h.length*.8)) return 'LEARNING'; const ms=r.map(x=>x.ms).sort((a,b)=>a-b)[r.length>>1];
@@ -184,14 +247,24 @@ function Brain(S){
   if((errs.GUESS||[]).length>=3) add('GUESS','longer words',errs.GUESS.length+' times he said a different word that starts the same.');
   if((errs.ORDER||[]).length>=2) add('ORDER','direction',errs.ORDER.length+' times the sounds came out in the wrong order.');
   if(S.gapRight>=8 && S.gapLost/S.gapRight>=.35) add('FORGET','after a day or two away',S.gapLost+' of '+S.gapRight+' things he had right were lost after 2+ days away.');
+  // a reading rule that is not clear yet (over 2+ days, so not just a hard first day)
+  STEPS.filter(sp=>sp.rule&&!sp.mean).forEach(sp=>{ const h=BANK.filter(i=>i.step===sp.id).flatMap(i=>recent(i.id)); const days=new Set(h.map(x=>x.day)).size;
+   if(h.length>=8&&days>=2&&h.filter(x=>x.ok).length/h.length<.6) add('RULE',sp.name,'Only '+Math.round(100*h.filter(x=>x.ok).length/h.length)+'% right lately.',{cue:sp.rule,tonight:sp.tip,step:sp.id}); });
+  // reads it, does not know what it means
+  const mnh=BANK.filter(i=>STEP[i.step].mean).flatMap(i=>recent(i.id)), mm=mnh.filter(x=>x.code==='MEANING').length, mr=mnh.filter(x=>x.code==='READSLIP').length;
+  if(mm>=3&&mm/Math.max(1,mnh.filter(x=>!x.ok).length)>=.5) add('MEANING','siddur words',mm+' times he read the word right but did not know what it means.');
+  if(mr>=3) add('PART','reading inside the meaning steps',mr+' times he misread a word he was asked to translate. Reading comes first: those words go back into reading practice.');
   const slow=[]; STEPS.forEach(sp=>{ const h=BANK.filter(i=>i.step===sp.id).flatMap(i=>recent(i.id).slice(-5)); if(h.length<6) return; const r=h.filter(x=>x.ok);
    if(r.length/h.length<.85) return; const ms=r.map(x=>x.ms).sort((a,b)=>a-b)[r.length>>1]; if(ms>1.3*sp.t*1000) slow.push([sp,ms]); });
   slow.forEach(([sp,ms])=>add('SLOW',sp.name,'Right, but each one takes him about '+(ms/1000).toFixed(1)+' seconds (quick is under '+sp.t+').',{step:sp.id}));
   if(slow.length>=4 && (out.some(h=>h.type==='EAR')||out.some(h=>h.type==='FORGET'))) add('ADULT','speed across the board','Slow in '+slow.length+' steps, together with '+(out.some(h=>h.type==='EAR')?'trouble hearing sounds':'forgetting')+'.');
-  const order=['EAR','PART','TWIN','BLEND','ORDER','MEMORY','GUESS','FORGET','SLOW','ADULT'];
+  const order=['EAR','PART','TWIN','BLEND','ORDER','MEMORY','GUESS','RULE','MEANING','FORGET','SLOW','ADULT'];
   return out.sort((a,b)=>order.indexOf(a.type)-order.indexOf(b.type));
  }
- const stepDone = id => { const xs=BANK.filter(i=>i.step===id), tr=xs.filter(i=>S.items[i.id]); return tr.length>=Math.min(6,xs.length) && tr.filter(i=>solid(i.id)).length/tr.length>=.8; };
+ function place(){ // after the checkup: a step he got fully right (2+ tried, mostly quick) counts as finished; it still comes back in review
+  S.placed={}; STEPS.forEach(sp=>{ const tr=BANK.filter(i=>i.step===sp.id&&S.items[i.id]&&S.items[i.id].h.length);
+   if(tr.length>=2&&tr.every(i=>S.items[i.id].h.every(h=>h.ok))&&tr.filter(i=>solid(i.id)).length/tr.length>=.75) S.placed[sp.id]=true; }); }
+ const stepDone = id => (S.placed&&S.placed[id]) || (()=>{ const xs=BANK.filter(i=>i.step===id), tr=xs.filter(i=>S.items[i.id]); return tr.length>=Math.min(6,xs.length) && tr.filter(i=>solid(i.id)).length/tr.length>=.8; })();
  const shuffle = a => a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
  function checkup(){ // short sections, bottom up; a section is skipped when the one under it was mostly wrong
   const by=s=>BANK.filter(i=>i.step===s);
@@ -200,7 +273,9 @@ function Brain(S){
    {name:'Nekudos',items:shuffle(by('nek')).map(i=>i.id)},
    {name:'Hearing sounds (no page)',items:by('ear').map(i=>i.id)},
    {name:'Letter + nekudah',need:['let','nek'],items:shuffle(by('beat').filter(i=>i.parts.some(p=>twinsOf(p).length)||['kometz','pasach','segol','tzeirei'].includes(i.neks[0]))).slice(0,12).map(i=>i.id)},
-   {name:'Words',need:['beat'],items:shuffle([...by('two').slice(0,4),...by('closed').slice(0,4),...by('sheva').slice(0,4),...by('long').slice(0,3),...shuffle(by('siddur')).slice(0,8)]).map(i=>i.id)}];
+   {name:'Words',need:['beat'],items:shuffle([...by('two').slice(0,4),...by('closed').slice(0,4),...by('sheva').slice(0,4),...by('long').slice(0,3),...shuffle(by('siddur')).slice(0,8)]).map(i=>i.id)},
+   {name:'Reading rules and siddur lines',need:['long','siddur'],items:[...['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'].map(s=>shuffle(by(s))[0]),...shuffle(by('phrase')).slice(0,2),by('line')[0]].map(i=>i.id)},
+   {name:'Meaning',need:['siddur'],items:[...shuffle(by('m1')).slice(0,6),...shuffle(by('m2')).slice(0,2),...shuffle(by('m3')).slice(0,2)].map(i=>i.id)}];
  }
  function sectionOk(steps){ return steps.every(s=>{ const h=BANK.filter(i=>i.step===s).flatMap(i=>recent(i.id)); return h.length && h.filter(x=>x.ok).length/h.length>=.55; }); }
  function plan(day){
@@ -215,6 +290,8 @@ function Brain(S){
      push(ids[0],why,{both:ids,cue:top.cue}); for(let n=0;n<8;n++) push(pick(ids),why);
      shuffle(BANK.filter(i=>i.step==='beat'&&(top.nek?i.neks.some(k=>k===top.a||k===top.b):i.parts.some(p=>p===top.a||p===top.b)))).slice(0,4).forEach(i=>push(i.id,why)); }
    else if(top.type==='PART'){ push(top.item,why,{cue:'This is '+ITEM[top.item].say+'. Say it together 3 times, then he says it alone.'}); for(let n=0;n<5;n++) push(top.item,why); }
+   else if(top.type==='RULE'){ const xs=shuffle(BANK.filter(i=>i.step===top.step)).slice(0,6); push(xs[0].id,why,{cue:top.cue}); xs.forEach(i=>push(i.id,why)); }
+   else if(top.type==='MEANING'){ const xs=shuffle(BANK.filter(i=>STEP[i.step].mean&&S.items[i.id]&&!solid(i.id))).slice(0,5); if(xs.length){ push(xs[0].id,why,{both:xs.map(i=>i.id),cue:'Say each word with its meaning, together, twice. Then he does them alone, mixed.'}); xs.concat(shuffle(xs)).forEach(i=>push(i.id,why)); } }
    else if(top.type==='EAR'){ BANK.filter(i=>i.step==='ear').forEach(i=>push(i.id,why)); }
    else if(top.type==='BLEND'){ const b=BANK.filter(i=>i.step==='beat'&&['מ','ל','שׁ','ס','נ'].includes(i.parts[0])&&solid('N:'+i.neks[0]));
      const xs=shuffle(b.length?b:BANK.filter(i=>i.step==='beat'&&['מ','ל','שׁ','ס','נ'].includes(i.parts[0]))).slice(0,6);
@@ -225,9 +302,12 @@ function Brain(S){
   }
   // new: from the lowest step not done yet; a look-alike waits until its partner is solid; nothing new while he is forgetting
   const maxNew = S.forget?0:(top&&top.type!=='SLOW'?1:3);
-  const fresh=[]; for(const sp of STEPS){ if(sp.id==='ear'||sp.id==='siddur') continue; if(stepDone(sp.id)) continue;
-   BANK.filter(i=>i.step===sp.id&&status(i.id)==='NEW'&&!(sp.id==='let'&&twinsOf(i.show).some(t=>S.items['L:'+t.o]&&S.items['L:'+t.o].h.length&&!solid('L:'+t.o)))).forEach(i=>fresh.push(i)); if(fresh.length) break; }
-  fresh.slice(0,maxNew).forEach(i=>{ push(i.id,'New',{cue:'Read it to him first. He reads it with you. Then he reads it alone.'}); push(i.id,'New'); push(i.id,'New'); });
+  const nextOf = list => { for(const sp of list){ if(stepDone(sp.id)) continue;   // the first step not finished; never skip ahead past it
+    return BANK.filter(i=>i.step===sp.id&&status(i.id)==='NEW'&&!(sp.id==='let'&&twinsOf(i.show).some(t=>S.items['L:'+t.o]&&S.items['L:'+t.o].h.length&&!solid('L:'+t.o)))); } return []; };
+  const reading=nextOf(STEPS.filter(sp=>sp.id!=='ear'&&!sp.mean)), meaning=stepDone('siddur')?nextOf(STEPS.filter(sp=>sp.mean)):[];
+  const fresh=[...reading.slice(0,Math.max(1,maxNew-1)),...meaning.slice(0,1)].slice(0,Math.max(maxNew,0));
+  fresh.forEach(i=>{ const sp=STEP[i.step], first=sp.rule&&!BANK.some(x=>x.step===sp.id&&S.items[x.id]&&S.items[x.id].h.length);
+   push(i.id,'New: '+sp.name,{cue:first?'New rule. '+sp.rule+' Then: read it to him, read it together, and he reads it alone.':'Read it to him first. He reads it with you. Then he reads it alone.'}); push(i.id,'New'); push(i.id,'New'); });
   // learning-but-not-solid items from his current steps fill the session, then an easy last one
   shuffle(BANK.filter(i=>['LEARNING','RIGHT'].includes(status(i.id)))).slice(0,Math.max(0,24-out.length)).forEach(i=>push(i.id,'Practice'));
   if(known.length) push(known[known.length-1].id,'Last one: an easy win');
@@ -235,7 +315,7 @@ function Brain(S){
  }
  function raceItems(){ const xs=BANK.filter(i=>i.step!=='ear'&&['RIGHT','FAST','KEPT'].includes(status(i.id))); const lead=xs.filter(i=>status(i.id)==='RIGHT');
   return shuffle(lead.length>=6?lead.concat(shuffle(xs).slice(0,6)):xs).slice(0,60).map(i=>i.id); }
- return {S,BANK,ITEM,status,record,holes,plan,checkup,sectionOk,raceItems,stepDone};
+ return {S,BANK,ITEM,status,record,holes,plan,checkup,sectionOk,raceItems,stepDone,place};
 }
 
 /* ================= SAVING (on this device only) ================= */
@@ -275,26 +355,28 @@ function nextSection(){ // checkup: move on, skipping a section whose foundation
  while(++RUN.si<RUN.secs.length){ const s=RUN.secs[RUN.si]; if(!s.need||K.sectionOk(s.need)){ RUN.q=s.items.map(id=>({id})); RUN.i=0; return true; } RUN.total-=s.items.length; }
  return false;
 }
-function finish(){ if(RUN.kind==='check') K.S.checkupDone=true; K.S.sessions=(K.S.sessions||0)+1; save(); RUN=null; map(true); }
+function finish(){ if(RUN.kind==='check'){ K.S.checkupDone=true; K.place(); } K.S.sessions=(K.S.sessions||0)+1; save(); RUN=null; map(true); }
 function show(){
  if(RUN.i>=RUN.q.length){ if(RUN.kind==='check'&&nextSection()) return show(); return finish(); }
  const step=RUN.q[RUN.i], it=K.ITEM[step.id], pct=Math.round(100*RUN.n/RUN.total);
  const sec = RUN.kind==='check'?RUN.secs[RUN.si].name:(step.why||'');
  if(step.teach){ const both=(step.teach.both||[step.id]).map(id=>K.ITEM[id]);
   app.innerHTML=`<section class="panel teach flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>Teach first (not scored)</span></div>
-   <div class="big ${both.length>1?'':''}">${both.map(i=>esc(i.show)).join('&nbsp;&nbsp;&nbsp;')}</div>
-   <p class="should">${both.map(i=>'<b>'+esc(i.show)+'</b> = '+esc(i.say)).join(' &nbsp;·&nbsp; ')}</p>
+   <div class="big ${both.length>2||STEP[both[0].step].mean||!['let','nek','beat'].includes(both[0].step)?'word':''} ${both[0].step==='line'||both[0].step==='phrase'?'line':''}">${both.map(i=>esc(i.show)).join('&nbsp;&nbsp;&nbsp;')}</div>
+   <p class="should">${both.map(i=>'<b dir="rtl">'+esc(i.show)+'</b> = '+esc(i.say)).join(' &nbsp;·&nbsp; ')}</p>
    <p class="say">${esc(step.teach.cue||'')}</p><div class="row" style="justify-content:center"><button class="gold" id="tdone">Done, go on</button></div></section>`;
   document.getElementById('tdone').onclick=()=>{ step.teach=null; show(); }; return; }
- const isWord=/^(two|closed|sheva|long|siddur)$/.test(it.step), isEar=it.step==='ear';
- const slips = isEar?[['WRONG','Not right']]:it.step==='let'?[['TW','Said a look-alike'],['WRONG','Said another letter'],['STUCK','Did not know it']]
+ const sp=STEP[it.step], isMean=!!sp.mean, isLine=it.step==='line', isWord=!['let','nek','beat','ear'].includes(it.step), isEar=it.step==='ear';
+ const slips = isMean?(it.step==='m4'?[['ROOT','Wrong root letters'],['MEANING','Found the root, not the meaning'],['STUCK','Did not know']]:[['READSLIP','Read the word wrong'],['MEANING','Read it right, did not know the meaning'],['STUCK','Did not know']])
+  : isLine?[['SLIP','1 or 2 slips'],['MANY','More slips, or stuck']]
+  : isEar?[['WRONG','Not right']]:it.step==='let'?[['TW','Said a look-alike'],['WRONG','Said another letter'],['STUCK','Did not know it']]
   : it.step==='nek'?[['NTW','Said a look-alike nekudah'],['WRONG','Said another sound'],['STUCK','Did not know it']]
   : it.step==='beat'?[['TW','Letter slip'],['NTW','Nekudah slip'],['BLEND','Said the pieces, not one beat'],['STUCK','Did not know it']]
   : [['TW','Letter slip'],['NTW','Nekudah slip'],['GUESS','Said a different word'],['ORDER','Sounds in the wrong order'],['BLEND','Sounded it out, could not put it together'],['STUCK','Stuck']];
  app.innerHTML=`<section class="panel flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>${RUN.n+1} of ${RUN.total}</span></div>
   ${isEar?`<p class="say">${esc(it.ear)}</p><p class="should">He should say: <b>${esc(it.say)}</b></p>`
-   :`<div class="big ${isWord?'word':''}">${esc(it.show)}</div><p class="should">He should say: <b>${esc(it.say)}</b></p>`}
-  <div class="answers"><button class="ok" data-a="RIGHT">Right</button>${slips.map(([c,t])=>`<button class="no" data-a="${c}">${esc(t)}</button>`).join('')}</div>
+   :`<div class="big ${isLine||it.step==='phrase'?'line':isWord?'word':''}">${esc(it.show)}</div><p class="should">${isMean?(it.step==='m4'?'Ask: what are the 3 root letters, and what is it about? He should say: ':'Ask: what does it mean? He should say: '):isLine?'Read the whole line: ':'He should say: '}<b>${esc(it.say)}</b></p>`}
+  <div class="answers"><button class="ok" data-a="RIGHT">${isLine?'Smooth, no slips':'Right'}</button>${slips.map(([c,t])=>`<button class="no" data-a="${c}">${esc(t)}</button>`).join('')}</div>
   <div id="ask"></div><div class="row"><button class="plain" data-go="home">Stop for now (saved)</button></div></section>`;
  const t0=performance.now();
  const answer=(ok,code)=>{ K.record(it.id,ok,code,Math.round(performance.now()-t0),RUN.day,RUN.kind); save(); RUN.i++; RUN.n++; show(); };
@@ -314,7 +396,7 @@ function race(){
  let i=0,right=0,left=60,t0=performance.now(),tick; const day=today();
  const draw=()=>{ const it=K.ITEM[ids[i%ids.length]];
   app.innerHTML=`<section class="panel"><div class="timer">${left}</div><div class="top"><span>One-minute race</span><span>${right} right</span></div>
-   <div class="big ${/^(two|closed|sheva|long|siddur)$/.test(it.step)?'word':''}">${esc(it.show)}</div><p class="should">${esc(it.say)}</p>
+   <div class="big ${it.step==='line'||it.step==='phrase'?'line':['let','nek','beat'].includes(it.step)?'':'word'}">${esc(it.show)}</div><p class="should">${esc(it.say)}</p>
    <div class="answers"><button class="ok" id="r1">Right</button><button class="no" id="r0">Wrong</button></div></section>`;
   t0=performance.now(); document.getElementById('r1').onclick=()=>go(true,it); document.getElementById('r0').onclick=()=>go(false,it); };
  const go=(ok,it)=>{ K.record(it.id,ok,ok?null:'WRONG',Math.round(performance.now()-t0),day,'race'); if(ok) right++; i++; draw(); };
