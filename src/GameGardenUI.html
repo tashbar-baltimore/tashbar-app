@@ -167,7 +167,8 @@
     oak: function () { var c = cv(1024), x = c.getContext('2d'); x.fillStyle = '#e0a957'; x.fillRect(0, 0, 1024, 1024); return c; },
     soil: function () { seed = 71; var n = 256, c = cv(n), x = c.getContext('2d'); x.fillStyle = '#5a3d27'; x.fillRect(0, 0, n, n); noiseInto(x, n, [70, 50, 35], 1, 8); noiseInto(x, n, [50, 40, 30], 1, 64);
       for (var i = 0; i < 220; i++) { var px = rnd() * n, py = rnd() * n, r = 1 + rnd() * 2.5; x.fillStyle = rnd() < 0.5 ? 'rgba(30,18,10,.6)' : 'rgba(150,115,80,.5)'; x.beginPath(); x.arc(px, py, r, 0, 6.3); x.fill(); } return c; },
-    glass: function () { var c = cv(256), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 256); g.addColorStop(0, 'rgba(225,240,255,.55)'); g.addColorStop(0.45, 'rgba(190,220,245,.18)'); g.addColorStop(0.55, 'rgba(255,255,255,.42)'); g.addColorStop(0.62, 'rgba(190,220,245,.14)'); g.addColorStop(1, 'rgba(170,205,235,.3)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return c; },
+    glass: function () { var c = cv(256), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 256); g.addColorStop(0, 'rgba(225,240,255,.75)'); g.addColorStop(0.45, 'rgba(190,220,245,.45)'); g.addColorStop(0.55, 'rgba(255,255,255,.85)'); g.addColorStop(0.62, 'rgba(190,220,245,.42)'); g.addColorStop(1, 'rgba(170,205,235,.6)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+      x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineCap = 'round'; [[40, 18], [70, 10], [150, 22]].forEach(function (q) { x.lineWidth = q[1]; x.beginPath(); x.moveTo(q[0], 256); x.lineTo(q[0] + 110, 146); x.stroke(); }); return c; },   /* review 7: the glass must read as glass: a blue sheen and three bright streaks */
     sun: function () { var c = cv(256), x = c.getContext('2d'), g = x.createRadialGradient(128, 118, 8, 128, 128, 128); g.addColorStop(0, '#fffbe8'); g.addColorStop(0.45, '#ffe9a6'); g.addColorStop(0.8, '#ffc955'); g.addColorStop(1, '#f2a531'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); return c; },
     glow: function () { var rgb = '255,236,180', c = cv(128), x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(0.3, 'rgba(' + rgb + ',.55)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return c; },
     /* a shadow's wash along its length: dark and crisp at the foot, softer at the tip (u along the shadow, v across it) */
@@ -364,7 +365,7 @@
     var wi = new T.Group(); wi.position.set(OBJ.window.x, 0.24, OBJ.window.z); wi.rotation.y = 0;
     [-0.9, 0.9].forEach(function (x0) { var up = S.box(0.12, 1.8, 0.12, 'wood', 1); up.position.set(x0, 0.9, 0); wi.add(up); var ft = S.box(0.42, 0.08, 0.42, 'stone', 1); ft.position.set(x0, 0.04, 0); wi.add(ft); });
     [0.1, 1.74].forEach(function (y) { var hz = S.box(1.92, 0.12, 0.12, 'wood', 1); hz.position.set(0, y, 0); wi.add(hz); });
-    var pane = new T.Mesh(new T.PlaneGeometry(1.68, 1.52), own(S, 'glass', 1, 1, { transparent: true, opacity: 0.62, rough: 0.05, metal: 0.2, side: T.DoubleSide, depthWrite: false, emissive: '#cfe6ff', ei: 0.25 })); pane.position.y = 0.92; wi.add(pane);
+    var pane = new T.Mesh(new T.PlaneGeometry(1.68, 1.52), own(S, 'glass', 1, 1, { transparent: true, opacity: 0.8, rough: 0.05, metal: 0.2, side: T.DoubleSide, depthWrite: false, tint: '#bfe2ff', emissive: '#d6ecff', ei: 0.55 })); pane.position.y = 0.92; wi.add(pane);
     sc.add(wi); k.window = wi;
     k.boy = makeBoy(S); k.boy.position.set(OBJ.boy.x, 0.24, OBJ.boy.z); k.boy.rotation.y = -0.15; k.boy.visible = false; sc.add(k.boy);   /* he stands in the court only when an item asks about him */
     k.stake = makeStake(S); k.stake.position.set(OBJ.stake.x, 0, OBJ.stake.z); k.stake.visible = false; sc.add(k.stake);
@@ -690,7 +691,12 @@
     el.style.left = Math.round(Math.max(w.l, Math.min(w.r - ow, X - ow / 2))) + 'px'; el.style.top = Math.round(Math.max(w.t, Math.min(w.b - oh, above ? Y - oh - 6 : Y + 6))) + 'px'; }
   function labelsMount() { var K = W.TLK, pill = function (kind, t) { return K && K.pill ? K.pill(kind, t) : '<span class="tlk-pill tlk-' + kind + '">' + esc(t) + '</span>'; };
     G.ew = ['East (sunrise)', 'West (sunset)'].map(function (t) { var e = document.createElement('div'); e.className = 'tlgg-lab'; e.innerHTML = pill('subj', t); e.setAttribute('aria-hidden', 'true'); G.el.appendChild(e); return e; });
-    var y = document.createElement('div'); y.className = 'tlgg-lab tlgg-you'; y.innerHTML = pill('lock', 'You'); y.setAttribute('aria-hidden', 'true'); G.el.appendChild(y); G.you = y; }
+    var y = document.createElement('div'); y.className = 'tlgg-lab tlgg-you'; y.innerHTML = pill('lock', 'You'); y.setAttribute('aria-hidden', 'true'); G.el.appendChild(y); G.you = y;
+    G.sbl = {}; [['shadow', 'Stops'], ['light', 'Goes through']].forEach(function (q) { var e = document.createElement('div'); e.className = 'tlgg-lab'; e.innerHTML = pill('subj', q[1]); e.setAttribute('aria-hidden', 'true'); e.style.display = 'none'; G.el.appendChild(e); G.sbl[q[0]] = e; }); }
+  /* review 7: on SORT the two rings had no words; each gets its pill just above it ('Stops' at the shadow ring, 'Goes through' at the light ring), the card's own two words */
+  function sbLabels(rings, w) { if (!G.sbl) return; var on = G.item && G.item.k === 'sb' && (G.live || G.run), cs = null; try { cs = W.TLGAME.state && W.TLGAME.state(); } catch (e) {}
+    if (cs && cs.screen && cs.screen !== 'play') on = false;
+    Object.keys(G.sbl).forEach(function (v) { var r = on && rings.filter(function (q) { return q.v === v; })[0]; if (!r) { G.sbl[v].style.display = 'none'; return; } labelPlace(G.sbl[v], r.x, r.y - r.r, w, true); }); }
   function youTarget() { if (!G.run || G.run.ok) return null; return (G.tg || []).filter(function (t) { return t.state === 'mine'; })[0] || null; }
   function labelsApart(w) { var a = G.ew[0], b = G.ew[1], ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); if (ra.right + 8 <= rb.left) return;   /* never on top of each other: East to the left edge, West to the right */
     var y = Math.max(parseFloat(a.style.top) || 0, parseFloat(b.style.top) || 0); a.style.left = Math.round(w.l) + 'px'; b.style.left = Math.round(w.r - (b.offsetWidth || 90)) + 'px'; a.style.top = b.style.top = y + 'px'; }
@@ -705,6 +711,7 @@
       if (sortOff && (v.z > 1 || X < w.l - 10 || X > w.r + 10 || Y < w.t - 10 || Y > w.b + 10)) G.ew[i].style.display = 'none'; else labelPlace(G.ew[i], X, Y, w, false); }); labelsApart(w);
     G.labHits = (G.tg || []).filter(function (t) { return t.handle && t.state !== 'gone'; }).map(function (t) { var h = t.handle, c0 = h.getWorldPosition(new S.THREE.Vector3()), p = c0.clone().project(S.camera), b = h.userData.base ? h.scale.x / h.userData.base.x : 1; return { x: (p.x + 1) / 2 * w.W, y: (1 - p.y) / 2 * w.H, r: Math.max(30, sizeOnScreen(h, (t.minPx || 1) * b) / 2) }; });   /* review 6: each ring's real size on screen (it was taken too small, and East sat on the right ghost) */
     labelsOffTargets(G.labHits, 1, w);
+    sbLabels((G.tg || []).filter(function (t) { return t.handle && t.state !== 'gone'; }).map(function (t, i) { return { v: t.v, x: G.labHits[i].x, y: G.labHits[i].y, r: G.labHits[i].r }; }), w);
     var cs = null; try { cs = W.TLGAME.state && W.TLGAME.state(); } catch (e) {} if (cs && cs.screen && cs.screen !== 'play') { G.ew.forEach(function (e) { e.style.display = 'none'; }); }   /* the sun's labels belong to the question: never over the map, the opening or How to do it */
     if (G.alm) G.alm.style.visibility = w.W < w.H && ((G.item && G.item.k === 'sq') || (cs && cs.screen && cs.screen !== 'play')) ? 'hidden' : 'visible';   /* on a phone the order pad needs the corner, and the map's buttons too */
     var yt = youTarget(); if (yt && yt.handle) { yt.handle.getWorldPosition(v); v.project(S.camera); var yx = (v.x + 1) / 2 * w.W, yy = (1 - v.y) / 2 * w.H; labelPlace(G.you, yx, yy - 18, w, true);
@@ -851,7 +858,7 @@
       if (fi < nOpen) x.drawImage(fc, fq[0] - fr, fq[1] - fr, fr * 2, fr * 2); else { x.beginPath(); x.arc(fq[0], fq[1], fr * 0.35, 0, 6.3); x.fillStyle = pat('leaf', 0.3); x.fill(); } }
     flatLabels(P, dpr, PS); G.flatSc = sc / dpr;
     /* the targets: the same places as in 3D */
-    G.flat2 = { hits: [], px: 0 }; if (!d || !(G.live || G.run)) return;
+    G.flat2 = { hits: [], px: 0 }; if (!d || !(G.live || G.run)) { sbLabels([], null); return; }
     var ring = function (t, X, Y, r) { x.save(); x.globalAlpha = t.state === 'off' ? 0.25 : 1; x.strokeStyle = t.state === 'mine' ? '#8d949c' : 'rgba(255,211,90,1)'; x.lineWidth = 5 * dpr; x.fillStyle = 'rgba(14,18,32,.3)'; x.beginPath(); x.arc(X, Y, r, 0, 6.3); x.fill(); x.stroke(); x.restore(); G.flat2.hits.push({ v: t.v, oi: t.oi, off: !!t.state, x: X, y: Y, r: r }); };
     G.tg.forEach(function (t) { if (t.state === 'gone') return;
       if (d.k === 'pr' || d.k === 'sq' || d.k === 'sl') { var s = d.k === 'sl' ? slSh(d, t.v) : t.v === 'none' ? { x: 0, z: 0, len: 0 } : shOf(ob0, MAKER[t.v]); if (s.len) { x.save(); x.globalAlpha = t.state === 'off' ? 0.25 : 1; if (t.state === 'mine') x.filter = 'grayscale(1)'; x.restore(); lay(ob0, s, true, t.state === 'off' ? 0.25 : 1, t.state === 'mine'); } var pf = s.len && d.k === 'sq' ? 1 + (SEQ_PUSH[t.v] || 0) / s.len : 1, tp = P(OBJ[ob0].x + s.x * pf, OBJ[ob0].z + s.z * pf), bp = P(OBJ[ob0].x, OBJ[ob0].z), dl = Math.hypot(tp[0] - bp[0], tp[1] - bp[1]), need = minR * 2.2 + 6 * dpr; if (s.len && (d.opts || []).indexOf('none') >= 0 && dl && dl < need) tp = [bp[0] + (tp[0] - bp[0]) / dl * need, bp[1] + (tp[1] - bp[1]) / dl * need];   /* a short shadow's ring stands clear of the "no shadow" ring at the foot */
@@ -860,7 +867,7 @@
       else if (d.k === 'st') { var q2 = PS(sunPos(t.v)); ring(t, q2[0], q2[1], minR); }
       else if (d.k === 'sb') { var so = OBJ[d.ob], ss = shOf(d.ob === 'air' ? 'fence' : d.ob, sbSun(d.ob)), sl = Math.max(ss.len * 0.7, 1.6), su = ss.len ? [ss.x / ss.len, ss.z / ss.len] : [0, -1], qs = t.v === 'shadow' ? P(so.x + (d.ob === 'fence' ? -0.75 : 0), so.z) : P(so.x + su[0] * sl, so.z + su[1] * sl); ring(t, qs[0], qs[1], minR); }
     });
-    G.flat2.px = minR * 2 / dpr; flatLabels(P, dpr, PS); labelsOffTargets(G.flat2.hits, dpr, winRect(d)); G.labHits = G.flat2.hits.map(function (h) { return { x: h.x / dpr, y: h.y / dpr, r: h.r / dpr }; }); G.flatSc = sc / dpr;
+    G.flat2.px = minR * 2 / dpr; flatLabels(P, dpr, PS); labelsOffTargets(G.flat2.hits, dpr, winRect(d)); G.labHits = G.flat2.hits.map(function (h) { return { x: h.x / dpr, y: h.y / dpr, r: h.r / dpr }; }); sbLabels(G.flat2.hits.map(function (h) { return { v: h.v, x: h.x / dpr, y: h.y / dpr, r: h.r / dpr }; }), winRect(d)); G.flatSc = sc / dpr;
   }
   /* the same labels on the flat panel: East (sunrise) and West (sunset) at the foot-stones, "You" over his pick after a miss */
   function flatLabels(P, dpr, PS) { if (!G.ew) return; var w = winRect(G.item), d = G.item; [-1, 1].forEach(function (sx, i) { var q = P(sx * ARC_R, ARC_Z), X = q[0] / dpr, Y = q[1] / dpr + 8;
