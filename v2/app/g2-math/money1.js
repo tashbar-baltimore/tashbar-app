@@ -14,7 +14,7 @@
     var t = PV.csum(cs), kinds = order.filter(function (c) { return cs.indexOf(c) >= 0; }).length; if (t >= 11 && t <= 99 && kinds >= 2 && cs.length <= 9) return cs; } };
   var why = function (cs) { var s = sortc(cs), run = 0; return 'Biggest first: ' + s.map(function (c) { run += CV[c]; return run; }).join(', ') + '. <b>' + run + '¢</b>.'; };
   var I = {
-    count: function (cs, mix) { var show = mix ? shuffle(cs.slice()) : sortc(cs); return { kind: 'count', coins: show, n: PV.csum(cs), short: show.join(''), why: why(cs) }; },
+    count: function (cs, mix) { var show = mix ? shuffle(cs.slice()) : sortc(cs); return { kind: 'count', coins: show, n: PV.csum(cs), short: sortc(cs).map(function (c) { return CV[c] + '¢'; }).join(' '), why: why(cs) }; },
     make: function (n) { var f = PV.fewest(n); return { kind: 'pay', n: n, say: 'Make <em>' + n + '¢</em>.', short: 'make ' + n, why: 'One way: ' + f.map(function (c) { return CV[c] + '¢'; }).join(' + ') + ' = <b>' + n + '¢</b>.' }; }
   };
   var LEVELS = [
@@ -43,7 +43,7 @@
   var worked = function (sc, title, frames, notes, end) {
     var k = 0;
     PV.show(sc, STAGE.say(title) + '<div class="coins" id="wc"></div><div class="runline" id="wr"></div><ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
-    var draw = function () { var f = frames[Math.min(k, frames.length - 1)]; PV.$('#wc').innerHTML = f[0].map(function (c, i) { return PV.coin(c, 'tabindex="-1"' + (f[2] && f[2] <= i ? ' style="opacity:.35"' : '')); }).join(''); PV.$('#wr').innerHTML = f[1]; };
+    var draw = function () { var f = frames[Math.min(k, frames.length - 1)]; PV.$('#wc').innerHTML = f[0].map(function (c, i) { return PV.coin(c, 'tabindex="-1"' + (f[2] != null && f[2] <= i ? ' style="opacity:.35"' : '')); }).join(''); PV.$('#wr').innerHTML = f[1]; };
     draw();
     var more = function () { k++; draw(); var li = PV.$$('.steps li')[k - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
       if (k < notes.length) PV.next('Show me', more); else { PV.fb('ok', end, false); PV.next(); } };

@@ -13,13 +13,13 @@
   var I = {
     hop: function (p) { return { kind: 'hop', from: p, to: 100, n: 100 - p, say: 'It costs ' + p + '¢. He pays $1. Hop to 100.', short: p + '¢ from $1', why: why(p) }; },
     give: function (p, what) { return { kind: 'pay', n: 100 - p, from: p, say: (what ? 'He buys ' + what + ' for ' + p + '¢.' : 'It costs ' + p + '¢.') + ' Give change from $1.', short: 'change ' + p, why: why(p) }; },
-    story: function (p, what) { return { kind: 'pad', n: 100 - p, say: 'How much change?', short: what + ' ' + p,
+    story: function (p, what) { return { kind: 'pad', n: 100 - p, say: 'How much change?', short: p + '¢, paid $1',
       show: '<div class="story"><div><p>' + PV.pick(['Dovid', 'Eli', 'Moshe', 'Yossi', 'Avi']) + ' buys ' + what + '.</p><p>It costs <b>' + p + '¢</b>.</p><p>He pays with <b>$1</b>.</p></div></div>', why: why(p) }; }
   };
   var LEVELS = [
     { name: 'Level 1: prices by 5s', n: 4, gen: function (k) { var p = price(true); return [I.hop, I.hop, I.give, I.story][k](p, PV.pick(ITEMS)); } },
     { name: 'Level 2: any price', n: 4, gen: function (k) { var p = price(false); return [I.hop, I.give, I.hop, I.story][k](p, PV.pick(ITEMS)); } },
-    { name: 'Level 3: in your head', n: 4, gen: function (k) { var p = price(false); return [I.story, I.give, I.story, I.story][k](p, PV.pick(ITEMS)); } }
+    { name: 'Level 3: in your head', n: 4, gen: function (k) { var p = price(false), it = [I.story, I.give, I.story, I.story][k](p, PV.pick(ITEMS)); if (it.kind === 'pay') it.noTotal = true; return it; } }
   ];
   var checkSet = function () { return [I.story(price(true), PV.pick(ITEMS)), I.story(price(false), PV.pick(ITEMS)), I.give(price(false)), I.story(price(false), PV.pick(ITEMS)), I.hop(price(false)), I.story(price(false), PV.pick(ITEMS))]; };
 
@@ -65,7 +65,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.hop(48); it.say = 'It costs 48¢. Hop to 50 first.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) {
     PV.ask(sc, { kind: 'who', say: 'It costs 35¢. Paid $1. Who\'s right?', show: big('35¢ from $1'),
-      opts: [{ name: 'Chaim', say: '75¢', pic: PIC.chaim }, { name: 'Avi', say: '65¢', pic: PIC.avi }], right: 1,
+      opts: [{ name: 'Chaim', say: '60¢', pic: PIC.chaim }, { name: 'Avi', say: '65¢', pic: PIC.avi }], right: 1,
       why: 'Count up: 35 to 40 is 5. 40 to 100 is 60. <b>65¢</b>. Chaim forgot the 5 small steps.', pay: 'Avi counted up: 65¢.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { var it = I.give(80, 'a juice box'); it.say = 'Juice is 80¢. Give change from $1.'; PV.ask(sc, it, 'learn', PV.go); } });

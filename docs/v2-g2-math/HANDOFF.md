@@ -8,7 +8,8 @@ Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Cl
 - Unit 4 Lesson 2 `money2` (make change from $1: hop to 100, give coins with a live 'price + change = 100' line) and Lesson 3 `time1` (time to 5 minutes; new kinds `tread` read the clock, `tset` set the clock; scenes g3-clock-c10/c2 from the library).
 - Ladder: never gives the same item twice in a row.
 - Unit 4 Lesson 4 `len1` (inches with a ruler; kinds `rmeas`, `rcut`) built and passing.
-- Next (exact): apply the fresh review of money1, money2, time1 (`reviews/g2-unit4.json`); then Unit 5 geometry and fractions (GEO) from 1.0.
+- Fresh review of money1, money2, time1 (`reviews/g2-unit4.json`): 4 / 4 / 3, no wrong answers. Fixed: time1 teach3 words now match the clock; no "undefined" after a failed check; money2 Who's right distractor 60¢ matches its why; time1 big2 is a clock reading; plain "What slipped" lines; level 3 change items show no running total.
+- Next (exact): Unit 5 geometry and fractions (GEO): L1 shapes by sides and corners, L2 halves, thirds, fourths; then Unit 6 data (picture and bar graphs).
 
 ## 2026-12-14 (before dawn): Unit 2 reviewed and fixed; Unit 3 Lessons 1-2 built
 - Fresh review of sub1, add2, word1, add3 (`docs/v2-gallery/reviews/g2-unit2.json`): no wrong answers; overall 4 / 4 / 3 / 4. Fixed: word1 drops the untaught "how many did he get" stories; word1 Done shows the sorted cards; add3 check has no method prompts; sub1 missing-number why uses take away (count up comes next lesson); mixed review has today's skill; no 3-number sums before add3; hop screen gives no hints in the check; sub1 "What went wrong?" options are clean.
