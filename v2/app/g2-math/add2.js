@@ -80,7 +80,7 @@
       { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Order ' + (oi + 1) + ' of 3</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Bake the rest', run: function (sc) {
-    PV.ask(sc, { kind: 'sum', n: 105, places: 3, say: 'How many did Zaidy bake in all?', show: big('36 + 37 + 32'), why: '36 + 37 = 73. 73 + 32 = 105. <b>105</b>.', pay: '105 more rugelach!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'sum', n: 73, places: 2, say: 'How many for the first two orders?', show: big('36 + 37'), why: '6 + 7 = 13: trade a tray. 3 + 3 + 1 = 7 tens. <b>73</b>.', pay: '73 more rugelach!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali hopped 47 to 80. He says 30. What went wrong?',

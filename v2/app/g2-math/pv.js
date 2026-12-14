@@ -231,8 +231,8 @@
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="hl"></div><div class="hopbtns"><button class="trade" data-h="10">Hop +10</button><button class="trade" data-h="1">Hop +1</button><button class="trade brk" data-h="u">Undo</button></div><div id="w"></div>');
       var drawH = function () {
         $('#hl').innerHTML = PV.hopline(it.from, it.to, at, hops);
-        if (at === it.to && !$('#w').innerHTML) { PV.info('You landed on ' + it.to + '! How far did you hop?'); PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('Add your hops: <b>' + it.n + '</b>.')); }); }
-        if (at > it.to) PV.info('Too far! Undo a hop.');
+        if (at === it.to && !$('#w').innerHTML) { if (!quiet) PV.info('You landed on ' + it.to + '! How far did you hop?'); PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('Add your hops: <b>' + it.n + '</b>.')); }); }
+        if (at > it.to && !quiet) PV.info('Too far! Undo a hop.');
       };
       $$('[data-h]').forEach(function (b) { b.onclick = function () { if (at === it.to) return; var h = b.dataset.h; if (h === 'u') { if (hops.length) at -= hops.pop(); } else { hops.push(+h); at += +h; STAGE.tone([[500 + hops.length * 30, .06, .08, 'sine']]); } drawH(); }; });
       drawH(); return;

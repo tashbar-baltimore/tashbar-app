@@ -14,7 +14,7 @@
     return (x % 10) + ' + ' + (y % 10) + ' make a ten. ' + x + ' + ' + y + ' = ' + (x + y) + '. ' + (x + y) + ' + ' + z + ' = <b>' + (x + y + z) + '</b>.'; };
   var I = {
     three: function (ns, say) { return { kind: 'three', nums: ns, n: ns[0] + ns[1] + ns[2], say: say, short: ns.join(' + '), why: why(ns) }; },
-    head: function (ns) { return { kind: 'sum', n: ns[0] + ns[1] + ns[2], places: 2, say: 'Find the ten in your head.', show: big(ns.join(' + ')), short: ns.join(' + '), why: why(ns) }; },
+    head: function (ns) { return { kind: 'sum', n: ns[0] + ns[1] + ns[2], places: 2, say: 'Add all three.', show: big(ns.join(' + ')), short: ns.join(' + '), why: why(ns) }; },
     story: function (ns) { return { kind: 'sum', n: ns[0] + ns[1] + ns[2], places: 2, say: 'How many on all 3 trays?', short: 'trays ' + ns.join(', '),
       show: '<div class="story"><div><p>Tray 1 has ' + ns[0] + '.</p><p>Tray 2 has ' + ns[1] + '.</p><p>Tray 3 has ' + ns[2] + '.</p></div></div>', why: why(ns) }; }
   };
@@ -23,7 +23,7 @@
     { name: 'Level 2: bigger numbers', n: 4, gen: function (k) { var t = trio(true); return k === 3 ? I.story(t) : I.three(t); } },
     { name: 'Level 3: in your head', n: 4, gen: function (k) { var t = trio(k > 1); return k % 2 ? I.story(t) : I.head(t); } }
   ];
-  var checkSet = function () { return [I.head(trio(false)), I.three(trio(true)), I.story(trio(false)), I.head(trio(true)), I.story(trio(true)), I.head(trio(true))]; };
+  var checkSet = function () { return [I.head(trio(false)), I.head(trio(true)), I.story(trio(false)), I.head(trio(true)), I.story(trio(true)), I.head(trio(true))]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Three trays', run: function (sc) {

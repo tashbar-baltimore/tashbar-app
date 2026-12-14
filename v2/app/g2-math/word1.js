@@ -25,9 +25,9 @@
   var LEVELS = [
     { name: 'Level 1: add or take away?', n: 4, gen: function (k) { return story(['join', 'sep', 'sep', 'join'][k], false); } },
     { name: 'Level 2: with a trade', n: 4, gen: function (k) { return story(['sep', 'join', 'cmp', 'join'][k], true); } },
-    { name: 'Level 3: tricky stories', n: 4, gen: function (k) { return story(['cmp', 'part', 'cmp', 'part'][k], k > 1); } }
+    { name: 'Level 3: tricky stories', n: 4, gen: function (k) { return story(['cmp', 'sep', 'cmp', 'join'][k], k > 0); } }
   ];
-  var checkSet = function () { return [story('join', true), story('sep', true), story('cmp', false), story('part', false), story('sep', false), story('cmp', true)]; };
+  var checkSet = function () { return [story('join', true), story('sep', true), story('cmp', false), story('join', false), story('sep', false), story('cmp', true)]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Kiddush in shul', run: function (sc) {
@@ -117,7 +117,7 @@
       { kind: 'sum', n: p[0] + p[1], places: 2, say: 'Add them.', show: big(p[0] + ' + ' + p[1]) },
       { kind: 'diff', n: a - b, places: 2, say: 'Take away.', show: big(a + ' − ' + b) },
       { kind: 'pad', n: hi - lo, say: 'Count up.', show: big(lo + ' + <span style="color:#e0452b">?</span> = ' + hi), why: 'Hop to the next ten, then by tens: <b>' + (hi - lo) + '</b>.' },
-      { kind: 'sign', a: c, b: c + 10, n: '<', say: 'Tap the right sign.' }
+      story('cmp', true)
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of 4</p>' }); };
     one();
@@ -132,7 +132,7 @@
     PV.show(sc, STAGE.say('I can read a story and <em>choose</em>!') +
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your sorted stories</b></p><div class="product">' +
-      '<div class="slip">+ Add<b>' + add.length + ' cards</b></div><div class="slip">− Take away<b>' + sub.length + ' cards</b></div></div>' +
+      '<div class="slip">+ Add<b>' + add.map(function (o) { return o.slip; }).join('<br>') + '</b></div><div class="slip">− Take away<b>' + sub.map(function (o) { return o.slip; }).join('<br>') + '</b></div></div>' +
       '<div class="home">🏠 <b>At home:</b> make up an add story and a take-away story for your family.</div>');
     window.__pv.done = true;
   } });

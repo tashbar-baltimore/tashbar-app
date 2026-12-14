@@ -107,3 +107,4 @@
 .cards.three{display:flex;gap:14px;justify-content:center}.cards.three .card{min-width:130px}
 .cards.three .card{min-width:200px;padding:12px 14px}.cards.three .card .num{font-size:56px;display:block}@media (max-width:600px){.cards.three{gap:6px}.cards.three .card{min-width:0;flex:1;padding:6px}.cards.three .card .num{font-size:38px}}
 .addgrid.g4{grid-template-columns:repeat(4,64px)}.addgrid.g4 span:nth-child(n+7){border-top:0}.addgrid.g4 span:nth-child(n+9){border-top:4px solid #3a2400}@media (max-width:600px){.addgrid,.addgrid.g4{font-size:40px;grid-template-columns:repeat(4,44px)}.addgrid:not(.g4){grid-template-columns:repeat(3,44px)}}
+p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:600px){p > .slip{font-size:20px}}

@@ -15,7 +15,7 @@
     mat: function (p) { var a = p[0], b = p[1]; return { kind: 'build', n: a - b, start: H(a), bins: [0, 0, 0], brk: true, say: 'This is ' + a + '. Take away <em>' + b + '</em>.', short: a + ' − ' + b, why: why(a, b) }; },
     missing: function () { var a = R(4, 9) * 10 + R(1, 9), c = Math.floor(a / 10) * 10 - R(1, 2) * 10, b = a - c;
       return { kind: 'pad', n: b, say: 'What did Zaidy give away?', show: '<div class="num" style="text-align:center">' + a + ' − <span style="color:#e0452b">?</span> = ' + c + '</div>', short: a + ' − ? = ' + c,
-        why: 'From ' + c + ' count up to ' + a + ': ' + (a - c) + '. <b>' + b + '</b>.' }; }
+        why: 'Take away: ' + a + ' − ' + c + ' = ' + b + '. <b>' + b + '</b>.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: no break', n: 4, gen: function (k) { var p = pair(false); return [I.mat, function (p) { return I.chart(p, true); }, function (p) { return I.chart(p); }, I.mat][k](p); } },
@@ -86,11 +86,11 @@
     });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Tomchei Shabbos', run: function (sc) {
-    PV.ask(sc, { kind: 'sum', n: 109, say: 'How many did Zaidy give in all?', show: '<div class="num" style="text-align:center;font-size:44px">28 + 45 + 36</div>', why: '28 + 45 = 73. 73 + 36 = 109. <b>109</b>.', pay: '109 rugelach for Tomchei Shabbos!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'sum', n: 73, places: 2, say: 'How many did the first two get?', show: '<div class="num" style="text-align:center;font-size:44px">28 + 45</div>', why: '8 + 5 = 13: trade a tray. 2 + 4 + 1 = 7 tens. <b>73</b>.', pay: '73 rugelach for two families!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 81 − 46 = 45. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><b class="num">81 − 46 = 45</b></div>',
-      opts: ['He did 6 − 1, not 1 − 6.', 'He added.', 'He took away the tens wrong.'], right: 0, n: 'flipped the ones',
+      opts: ['He did 6 − 1, not 1 − 6.', 'He added.', 'He added the tens.'], right: 0, n: 'flipped the ones',
       why: '1 take 6 is not enough. Break a tray: 11 − 6 = 5, tens 7 − 4 = 3.', pay: 'Never flip! Break a tray.' }, 'learn', function () {
       PV.ask(sc, { kind: 'diff', n: 35, places: 2, say: 'Fix it. What is 81 − 46?', show: expr(81, 46), why: why(81, 46), pay: '35!' }, 'learn', PV.go);
     });
@@ -100,7 +100,7 @@
     var c = R(2, 8) * 100 + R(1, 9) * 10 + R(0, 9), d = R(2, 8) * 100 + R(1, 8) * 10 + R(0, 9);
     var items = [
       { kind: 'sum', n: p[0] + p[1], places: 2, say: 'Add them.', show: '<div class="num" style="text-align:center">' + p[0] + ' + ' + p[1] + '</div>' },
-      { kind: 'sign', a: c, b: c - 100, n: '>', say: 'Tap the right sign.' },
+      I.chart(pair(true)),
       { kind: 'jump', n: d - 10, say: 'What is <em>10 less</em> than ' + d + '?', show: '<div class="num" style="text-align:center">' + d + ' − 10</div>', why: 'One tray less: only the tens change. <b>' + (d - 10) + '</b>.' },
       { kind: 'stretch', n: c, say: 'Stretch <em>' + c + '</em>.' }
     ];

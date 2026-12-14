@@ -2,6 +2,12 @@
 
 Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Claim: row in `docs/v2-gallery/WORKING.json` (this branch adds the row; account 03's branch `claude/charming-shannon-e36b4o` holds the board file, so merge the row there).
 
+## 2026-12-14 (before dawn): Unit 2 reviewed and fixed; Unit 3 Lessons 1-2 built
+- Fresh review of sub1, add2, word1, add3 (`docs/v2-gallery/reviews/g2-unit2.json`): no wrong answers; overall 4 / 4 / 3 / 4. Fixed: word1 drops the untaught "how many did he get" stories; word1 Done shows the sorted cards; add3 check has no method prompts; sub1 missing-number why uses take away (count up comes next lesson); mixed review has today's skill; no 3-number sums before add3; hop screen gives no hints in the check; sub1 "What went wrong?" options are clean.
+- Not fixed yet (judgement, for the next pass): big moments in add2/add3 repeat the practice tool (3 orders/tables); same oven picture on hook and Done (waits on the kit art).
+- Unit 3: `add4` (add 3-digit with trades, Chanukah trucks) and `sub2` (take away 3-digit with breaks, across a zero, check by adding back).
+- Next (exact): confirm the test run of sub1, add2, word1, add3, sub2; push; republish the look page with add4 and sub2 cards; then Unit 3 Lesson 3 (word problems within 1,000) or Unit 4 (measurement: money, time from 1.0).
+
 ## 2026-12-14 (late night): Unit 2 Lessons 3-5 built
 - New shared tools in `pv.js`: `hop` (number line, hops of +10 and +1, then "how far?"; `PV.hopline` draws it), `story` (read a word problem, tap + Add or − Take away, then solve), `three` (tap the two numbers that make a ten, then the total).
 - `add2` count up on a number line (47 → 80; 62 − 38 as 38 → 62). `word1` word problems (in all / left / how many more / how many did he get), big moment = sort 6 story cards into the add and take-away piles. `add3` add three numbers by finding a ten first, big moment = 3 Kiddush tables.
