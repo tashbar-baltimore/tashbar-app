@@ -21,7 +21,7 @@ module.exports = async function (browser) {
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
     await pg.goto(`http://v2.test/g2-math/${page}.html`); await pg.waitForTimeout(300);
-    let last = '', same = 0, checkMiss = 0, practiceMissed = false, wide = false, lastAi = null;
+    let last = '', same = 0, checkMiss = 0, practiceMissed = false, bigMissed = false, wide = false, lastAi = null;
     const next = async () => { await pg.click('#next'); await pg.waitForTimeout(60); };
     const key0 = st => st.pv.id + st.h1 + st.next + st.fb + st.head;
     const clickAll = async sel => { while (await pg.$(sel)) await pg.click(sel); };
@@ -50,7 +50,10 @@ module.exports = async function (browser) {
           const i = [0, 1, 2].find(k => cur[k] > tgt[k]); if (i == null) break; await pg.click(`[data-rm="${i}"]`); }
         await pg.click('#matck'); await pg.waitForTimeout(60); };
       const less1 = a => { a = a.slice(); if (a[2]) a[2]--; else a[1]--; return a; };
-      if (id === 'big' && st.big && st.big.cut && await pg.$('[data-cut]')) { lastAi = null; await pg.click(`[data-cut="${st.big.cut}"]`); await pg.waitForTimeout(60); continue; }
+      if (id === 'big' && st.big && st.big.cut && await pg.$('[data-cut]')) { lastAi = null;
+        if (miss && !bigMissed) { bigMissed = true; const wc = st.big.cut === 2 ? 3 : 2; await pg.click(`[data-cut="${wc}"]`); await pg.waitForTimeout(60);
+          if (await pg.evaluate(n => document.querySelectorAll('.partshow svg [stroke-width="4"]').length !== n, wc)) bad(`big: a wrong cut does not show ${wc} parts (${w}px)`); continue; }
+        await pg.click(`[data-cut="${st.big.cut}"]`); await pg.waitForTimeout(60); continue; }
       if (id === 'big' && st.big && st.big.rank) { lastAi = null; for (const n of st.big.rank) await pg.click(`[data-n="${n}"]`); continue; }
       if (id === 'big' && st.big && st.big.make && await pg.$('#mk button:not([disabled])')) { lastAi = null; await pg.click('[data-m0="0"]'); if (!st.big.fixed) await pg.click('[data-m1="0"]'); await pg.click('[data-m2="0"]'); continue; }
       if (id === 'big' && st.big && st.big.sort) { lastAi = null; for (let i = 0; i < st.big.sort.length; i++) { await pg.click(`[data-s="${i}"]`); await pg.click(`[data-b="${st.big.sort[i]}"]`); } continue; }

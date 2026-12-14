@@ -73,7 +73,11 @@
     PV.show(sc, '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Table ' + (ti + 1) + ' of 3</p><div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say(t[2] + ' share a ' + OF[t[1]] + '. Cut it!') + '</div>' +
       '<div class="partshow">' + PV.part(t[1], 1, {}) + '</div><div class="hopbtns">' + [2, 3, 4].map(function (n) { return '<button class="trade" data-cut="' + n + '">' + n + ' equal parts</button>'; }).join('') + '</div>');
     PV.$$('[data-cut]').forEach(function (b) { b.onclick = function () {
-      var n = +b.dataset.cut; if (n !== t[0]) { STAGE.wrong(b); PV.fb('no', 'Count the boys: ' + t[0] + '. Cut ' + t[0] + ' equal parts.'); return; }
+      var n = +b.dataset.cut; if (n !== t[0]) {   /* show what that cut does: a piece left over, or a boy with none */
+        var k = Math.min(n, t[0]), sh = []; for (var j = 0; j < k; j++) sh.push(j);
+        PV.$('.partshow').innerHTML = PV.part(t[1], n, { shaded: sh });
+        STAGE.wrong(b); PV.fb('no', n > t[0] ? n + ' parts, ' + t[0] + ' boys. <b>' + (n - t[0]) + ' part' + (n - t[0] > 1 ? 's are' : ' is') + ' left over!</b> Cut ' + t[0] + ' equal parts.'
+          : n + ' parts, ' + t[0] + ' boys. <b>' + (t[0] - n === 1 ? 'One boy gets' : (t[0] - n) + ' boys get') + ' nothing!</b> Cut ' + t[0] + ' equal parts.'); return; }
       var it = I.shade(t[0], t[1]); it.say = 'Now shade <em>one</em> boy\'s share.'; it.why = 'One share of ' + t[0] + ' is <b>one ' + FN[t[0]][0] + '</b>.'; it.pay = 'Each boy gets one ' + FN[t[0]][0] + '!';
       PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: t[2], slip: 'one ' + FN[t[0]][0] + ' each' }); ti++; if (ti < 3) bigRun(sc); else PV.go(); });
     }; });
