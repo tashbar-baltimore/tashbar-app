@@ -103,6 +103,27 @@ function gcMine(token, sid, game) {
   return gcView_(G, gcState_(sid, G.id), sid, gcGrade_(sid), gcDay_());
 }
 
+/* FROM A LESSON (row C-FLOW, games master prompt 3.0 Part 1, item 3): the lesson's SHOW ME was the first half of his day; the game is the
+   YOU DO. When he has no level he may play for the lesson's rung yet (a first visit, or he has not reached it on his trail), passing that
+   lesson opens it: every level before the rung's first level that is not done yet becomes placed (as "find my level" would; placed never
+   masters a lesson and never pays), and he counts as placed, so the game skips the story and the trail and opens on that rung. A rung no
+   level of this game teaches, or a level he already has, changes nothing. */
+function gcFromLesson(token, sid, game, skill) {
+  gcAuth_(token, sid); sid = String(sid); skill = String(skill || '');
+  var G = gcGame_(game); G.id = String(game);
+  if (gcYoung_(sid)) return { ok: false, why: 'k1' };
+  var at = -1; for (var i = 0; i < G.levels.length; i++) if (String(G.levels[i].skill) === skill) { at = i; break; }
+  if (at < 0) return gcView_(G, gcState_(sid, G.id), sid, gcGrade_(sid), gcDay_());
+  var lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    var st = gcState_(sid, G.id), ch = false;
+    for (var j = 0; j < at; j++) { var x = st.lv[G.levels[j].id] = st.lv[G.levels[j].id] || {}; if (!gcDone_(x.s)) { x.s = 'placed'; ch = true; } }
+    if (!st.placed) { st.placed = true; ch = true; }
+    if (ch) gcPutState_(sid, G.id, st);
+    return gcView_(G, st, sid, gcGrade_(sid), gcDay_());
+  } finally { lock.releaseLock(); }
+}
+
 /* STAFF PREVIEW (2026-12-02: "unlock all the features ... so that I can go in there, I can play ... people to test them"): the Curriculum Preview
    (?cp=1, src/CurriculumPreview.html) opens a game with EVERY level and chapter test open, for a made-up boy of the grade asked (default 5).
    Staff session only; read-only: no state, no money, no evidence (the preview page never calls gcStart or gcSave). */
