@@ -379,8 +379,8 @@
     }
     S.say = sh.say || '';
     var inSpan = '<span class="tlg-in' + (fix ? ' fix' : '') + '" id="tlg-in">' + esc(fix ? R.item.a : R.build || R.line || R.slide || R.coins ? '' : (R.typed || '')) + '</span>';
-    var glue = function (a, b) {   /* review 14 (G-E1X): the blank never stands alone on a line; it keeps the word before it and the word after it on its own line */
-      var ma = /(\S+ ?)$/.exec(a), mb = /^( ?[^\s<]+)/.exec(b), wa = ma ? ma[1].slice(ma[1].lastIndexOf('>') + 1) : '', wb = mb ? mb[1] : '';
+    var glue = function (a, b) {   /* review 14 (G-E1X): the blank never stands alone on a line; it keeps the word before it and the word after it on its own line; review 22 (G-E1X): after a sign (= + − × ÷) it keeps the number before the sign too, so a line never starts with the sign */
+      var ma = /((?:[^\s<>]{1,8} )?[=+\u2212\u00d7\u00f7] ?)$/.exec(a) || /(\S+ ?)$/.exec(a), mb = /^( ?[^\s<]+)/.exec(b), wa = ma ? ma[1].slice(ma[1].lastIndexOf('>') + 1) : '', wb = mb ? mb[1] : '';
       return a.slice(0, a.length - wa.length) + '<span class="tlg-glue">' + wa + inSpan + wb + '</span>' + b.slice(wb.length);
     };
     var hs = sh.html != null ? String(sh.html) : null, hi = hs != null ? hs.indexOf('{in}') : -1;
