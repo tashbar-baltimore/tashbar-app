@@ -66,7 +66,7 @@ module.exports = async function (browser) {
       if (ai.kind === 'make') { const s = String(wrong ? ai.digits.join('') : ai.n), used = []; for (const c of s) { const i = ai.digits.findIndex((d, j) => String(d) === c && !used.includes(j)); used.push(i); await pg.click(`[data-i="${i}"]`); } await pg.click('#mkck'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'pick') { await pg.click(`.pk[data-c="${wrong ? (ai.right + 1) % ai.opts.length : ai.right}"]`); continue; }
       if (ai.kind === 'digits') { await pg.click(`[data-d="${wrong ? (ai.right + 1) % String(ai.num).length : ai.right}"]`); continue; }
-      if (ai.kind === 'stretch') { const a = hto(ai.n); let want = [a[0] * 100, a[1] * 10, a[2]].filter(x => x); if (wrong) want = want.map((x, i) => i === 0 && want.length > 1 ? a[0] : x);
+      if (ai.kind === 'stretch') { const a = hto(ai.n); let want = [a[0] * 100, a[1] * 10, a[2]].filter(x => x); if (wrong) want = want.map((x, i) => i === 0 && want.length > 1 ? a[0] : x); if (new Set(want).size < want.length) want = want.slice(0, -1);
         for (const x of want) await pg.click(`.tile[data-v="${x}"]`); await pg.click('#slck'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'three') { const k = [0, 1, 2], pr = k.flatMap(i => k.filter(j => j > i && (ai.nums[i] + ai.nums[j]) % 10 === 0).map(j => [i, j]))[0]; for (const i of pr) await pg.click(`[data-t3="${i}"]`);
         const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
