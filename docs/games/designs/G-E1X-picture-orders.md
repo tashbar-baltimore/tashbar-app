@@ -67,7 +67,7 @@ Why: review 25 (look 2) found the loading painting a 5 and the 3D world after it
 
 On arrival: check each against its order and the picture rules, clean the edge, WebP (at most 1,100 px, at most 200 KB; the backdrop may be split in two halves if needed), into art/ with catalog rows, then: backdrop ring behind the town, cypress/olive/bushes on the terraces (paintTrees), flower boxes on sills and quays, ivy over the wall tops, the storm and winter paintings as those chapters' loading covers.
 
-## Order 4 (2026-12-14) · status: SENT
+## Order 4 (2026-12-14) · status: ARRIVED (all 4, 12:38-12:41 UTC; checked against the order: five arched windows with upright bars only, no dome, spire, symbol or text; in the game: limestone on every stone wall, paving on the quays and town square, the painted shul front at the finale over the model, bougainvillea over every third wall top)
 Why: art director reviews 26-28 (look 2) still find the world unlike the loading painting: one brick texture on every surface, a box shul at the finale, no flowers on the walls. Same painted storybook style as orders 1-3 (the style of game-harbour-title). Textures: SEAMLESS on all four edges (they repeat), seen straight on, even light, no text. Cut-outs: TRANSPARENT background (PNG with alpha), clean edge, no ground, no shadow.
 
 | # | File name | Screen and use | Size | Exact prompt |
