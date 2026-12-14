@@ -2,6 +2,12 @@
 
 Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Claim: row in `docs/v2-gallery/WORKING.json` (this branch adds the row; account 03's branch `claude/charming-shannon-e36b4o` holds the board file, so merge the row there).
 
+## 2026-12-14 (late night): Unit 2 Lessons 3-5 built
+- New shared tools in `pv.js`: `hop` (number line, hops of +10 and +1, then "how far?"; `PV.hopline` draws it), `story` (read a word problem, tap + Add or − Take away, then solve), `three` (tap the two numbers that make a ten, then the total).
+- `add2` count up on a number line (47 → 80; 62 − 38 as 38 → 62). `word1` word problems (in all / left / how many more / how many did he get), big moment = sort 6 story cards into the add and take-away piles. `add3` add three numbers by finding a ten first, big moment = 3 Kiddush tables.
+- Test: take-away mats are now played by breaking and taking back (`takeTo`), plus hop, story, three and sort handlers. All 9 lessons pass the test at 1366 and 390 (with misses).
+- Next (exact): one fresh review of the 4 new Unit 2 lessons; then Unit 2 Lesson 6 (check take-away with adding) or Unit 3 (money / time from 1.0).
+
 ## 2026-12-14 (night): reviews of Lessons 2-4 fixed; Unit 2 Lessons 1-2 built
 - Fresh review (`reviews/g2-pv2..4.json`): overall 3 / 3 / 4, appeal 3 / 3 / 4; pv2 "Needs work" for an ambiguous "What is the 6 worth?" (repeated digit). All findings fixed:
   - pv2: worth question uses distinct digits; stretch drops a 0 part (600 + 8, as taught); untaught "300 + 14" and "13 tens" removed; 4 slips (5+ steps) with a picture of what the van gets; grammar.
@@ -47,4 +53,4 @@ Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Cl
 - A 2.0 approver's look; the HoS sees the full thing before anything goes live.
 
 **Run the checks**
-`node v2/build.js` then serve `v2/dist` (any static server) and open `/g2-math/pv1.html`. Test alone: a Playwright browser passed to `require('./v2/tests/g2-math-pv1.js')`.
+`node v2/build.js` then serve `v2/dist` (any static server) and open `/g2-math/pv1.html`. Test alone: a Playwright browser passed to `require('./v2/tests/g2-math-pv.js')` (`G2ONLY=add2,word1` plays only those; `G2SHOTS=dir` saves every screen).

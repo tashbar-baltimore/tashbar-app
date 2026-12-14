@@ -157,8 +157,23 @@
       });
       return;
     }
+    if (it.kind === 'three') {   /* add three numbers: tap the two that make a ten first, then the total */
+      var pk = [];
+      PV.show(sc, head + STAGE.say(it.say || 'Tap two that make a ten.') + '<div class="cards three">' + it.nums.map(function (v, i) { return '<button class="card" data-t3="' + i + '"><b class="num">' + v + '</b>' + PV.pieces(0, Math.floor(v / 10), v % 10, 4) + '</button>'; }).join('') + '</div><div id="w"></div>');
+      $$('[data-t3]').forEach(function (b) { b.onclick = function () {
+        if ($('#w').innerHTML || pk.indexOf(+b.dataset.t3) >= 0) return;
+        pk.push(+b.dataset.t3); b.classList.add('pick'); if (pk.length < 2) return;
+        var x = it.nums[pk[0]], y = it.nums[pk[1]];
+        if ((x + y) % 10) { finish(false, x + '+' + y, b, it.whyPair || ('Look at the ones: ' + (x % 10) + ' + ' + (y % 10) + ' is not 10. ' + it.why)); return; }
+        STAGE.tone([[660, .06, .08, 'sine'], [880, .06, .08, 'sine', .07]]);
+        var z = it.nums.filter(function (v, i) { return pk.indexOf(i) < 0; })[0];
+        $('#w').innerHTML = '<div class="num" style="text-align:center">' + x + ' + ' + y + ' = <b style="color:#2e7a3c">' + (x + y) + '</b> &nbsp; ' + (x + y) + ' + ' + z + ' = ?</div><div id="w2"></div>';
+        PV.pad($('#w2'), function (val, el) { finish(val === it.n, val, el, it.why); });
+      }; });
+      return;
+    }
     if (it.kind === 'story') {   /* a word problem: read it, choose add or take away, then solve */
-      PV.show(sc, head + STAGE.say(it.say || 'Read it. Add or take away?') + '<div class="story">' + (it.pic ? '<img src="' + it.pic + '" alt="">' : '') + '<div>' + it.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>' +
+      PV.show(sc, head + STAGE.say(it.say || 'Read it. Add or take away?') + '<div class="story">' + (it.pic ? '<img src="' + it.pic + '" alt="">' : '') + '<div>' + it.lines.map(function (l) { return '<p>' + (quiet ? l.replace(/<\/?b>/g, '') : l) + '</p>'; }).join('') + '</div></div>' +
         '<div class="opbtns"><button class="pk" data-op="+">+ Add</button><button class="pk" data-op="-">− Take away</button></div><div id="w"></div>');
       $$('[data-op]').forEach(function (b) { b.onclick = function () {
         if ($('#w').innerHTML) return;

@@ -97,10 +97,12 @@
 .hopline{width:100%;max-height:150px;display:block;background:#fffdf5;border-radius:16px;margin:6px 0}
 .hopbtns{display:flex;gap:10px;justify-content:center;margin:8px 0}.hopbtns .trade{font-size:22px;padding:12px 20px}
 .story{display:flex;gap:14px;align-items:center;background:#fffdf5;border:3px solid #e9d9b0;border-radius:18px;padding:10px 16px;margin:6px 0}
-.story img{width:110px;height:110px;object-fit:cover;border-radius:14px;flex:none}.story p{margin:4px 0;font-size:24px;line-height:1.35}
+.story img{width:110px;height:110px;object-fit:cover;border-radius:14px;flex:none}main .story p,.story p{margin:4px 0;font-size:28px !important;line-height:1.35;font-weight:600}
 .story b{color:#b5651d}.opbtns{display:flex;gap:12px;justify-content:center;margin:8px 0}.opbtns .pk{font-size:26px;min-width:200px}
-@media (max-width:600px){.story img{width:70px;height:70px}.story p{font-size:20px}.opbtns .pk{min-width:0;flex:1}}
+@media (max-width:600px){.story img{width:70px;height:70px}main .story p,.story p{font-size:22px !important}.opbtns .pk{min-width:0;flex:1}}
 .sortcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.sortcards .card{font-size:20px;padding:12px;min-height:70px}
-.sortbins{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bin{background:#fff8e6;border:4px dashed #d9b46a;border-radius:18px;min-height:110px;padding:8px;font:inherit;cursor:pointer;text-align:left}
+.sortbins{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bin{display:block !important;background:#fff8e6;border:4px dashed #d9b46a;border-radius:18px;min-height:110px;padding:8px;font:inherit;cursor:pointer;text-align:left}
 .bin b{display:block;font-size:26px;text-align:center}.bin i{display:block;font-style:normal;font-size:16px;background:#fff;border-radius:8px;padding:3px 8px;margin:4px 0}
 @media (max-width:600px){.sortcards{grid-template-columns:1fr 1fr}.sortcards .card{font-size:17px}}
+.cards.three{display:flex;gap:14px;justify-content:center}.cards.three .card{min-width:130px}
+.cards.three .card{min-width:200px;padding:12px 14px}.cards.three .card .num{font-size:56px;display:block}@media (max-width:600px){.cards.three{gap:6px}.cards.three .card{min-width:0;flex:1;padding:6px}.cards.three .card .num{font-size:38px}}
