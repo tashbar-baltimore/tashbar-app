@@ -48,10 +48,10 @@
   {
    "type": "hook",
    "kick": "Writing",
-   "pic": "w48-check-source",
-   "alt": "A boy compares two open books with a magnifying glass while a friend looks on",
+   "pic": "g7-lit-new-boy-seat",
+   "alt": "In a sunny classroom, a rebbe and his boys; a shy new boy stands in the doorway",
    "title": "Where does it say that?",
-   "say": "Rebbe asks a question about a story. Yoni says, “Because he is nice.” Rebbe asks, “Where does it say that?” Today you answer so he never has to ask.",
+   "say": "Rebbe asks about a story. Yoni says, “Because he is nice.” Rebbe asks, “Where does it say that?” Today you learn to answer so well that he never has to ask.",
    "button": "Start"
   },
   {
@@ -60,7 +60,7 @@
    "title": "Quick look back",
    "pic": "w48-beacon-cast",
    "alt": "Five older boys stand together in their school newsroom",
-   "say": "Last time you joined a quote to what it shows.",
+   "say": "Last time you matched a quote to what it shows.",
    "items": [
     {
      "q": "Zeidy said, “One each, and we split the last one.” Which line explains the quote?",
@@ -97,16 +97,16 @@
    "guide": "Four parts. Each one does a job.",
    "rows": [
     {
-     "say": "R: Restate. Use the question’s words."
+     "say": "R: Restate. Say the question again inside your answer."
     },
     {
      "say": "A: Answer it."
     },
     {
-     "say": "C: Cite. Give proof from the story."
+     "say": "C: Cite. Start with “In the story,” and give proof."
     },
     {
-     "say": "E: Explain what the proof shows."
+     "say": "E: Explain. Tell what the proof shows."
     }
    ],
    "pic": "g7-lit-new-boy-seat",
@@ -190,7 +190,7 @@
     "This shows he thinks about how others feel."
    ],
    "steps": [
-    "Restate and answer: Dovid is a caring friend. I used the words kind of friend from the question.",
+    "Restate and answer: Dovid is a caring friend. I used words from the question.",
     "Cite: In the story, and the proof. Why this proof? It shows him caring.",
     "Explain: This shows. Without it, the proof just sits there.",
     "That is a full answer."
@@ -201,7 +201,7 @@
    "part": "Try it together",
    "title": "Together: the saved seat",
    "q": "Why does Dovid save a seat?",
-   "say": "Drag each line into its part.",
+   "say": "Drag each line to the right box. One line does not belong.",
    "hint": 2,
    "parts": [
     "Dovid saves a seat because Shaul is new.",
@@ -237,24 +237,25 @@
      "ok": true,
      "why": "Shlomo restates, answers, cites and explains."
     }
-   ]
+   ],
+   "pic": "g7-lit-new-boy-seat"
   },
   {
    "type": "race",
    "part": "Try it together",
    "title": "Together: the last day",
    "q": "How does Shaul feel on the last day?",
-   "say": "Build it. The help comes only if you need it.",
+   "say": "Build it. A line glows only if you get stuck.",
    "hint": 1,
    "parts": [
     "On the last day, Shaul feels thankful.",
     "In the story, he said, “Dovid made school my home.”",
-    "This shows he knows Dovid changed his year."
+    "This shows Dovid meant a lot to him."
    ],
    "extra": [
     {
      "t": "Shaul feels thankful because he is nice.",
-     "why": "That answer has no proof. Rebbe would ask, “Where does it say that?”"
+     "why": "“He is nice” is not in the story. Rebbe would ask, “Where does it say that?”"
     }
    ],
    "pic": "g7-lit-new-boy-seat"
@@ -264,7 +265,7 @@
    "part": "Try it together",
    "title": "Together: the first morning",
    "q": "How does Shaul feel on the first morning?",
-   "say": "Last one together. No line will light up.",
+   "say": "Last one together. This time no line glows to help you.",
    "hint": 0,
    "parts": [
     "On the first morning, Shaul feels nervous.",
@@ -274,7 +275,7 @@
    "extra": [
     {
      "t": "In the story, Dovid split his sandwich.",
-     "why": "That is a real cite. But it proves something else, not how Shaul feels."
+     "why": "That is a real cite, but it is about the sandwich, not how Shaul feels."
     }
    ],
    "pic": "g7-lit-new-boy-seat"
@@ -334,7 +335,7 @@
    "title": "Which part is it?",
    "pic": "g7-essay-matzah-walk",
    "alt": "Erev Pesach in heavy rain: a boy in a raincoat hurries to his grandfather’s steps with a wrapped package of matzah",
-   "say": "Rebbe asked, “What does Nachum give up?” Name each line’s part.",
+   "say": "Rebbe asked, “What does Nachum give up?” Tap the part each line is.",
    "items": [
     {
      "q": "“Nachum gives up staying dry for Zeidy.”",
@@ -346,7 +347,7 @@
      ],
      "a": "Restate and answer",
      "why": {
-      "Cite": "A cite starts with a tag, like In the story.",
+      "Cite": "A cite starts with words like “In the story,”.",
       "Explain": "An explain starts with This shows.",
       "Retell, not proof": "It uses the question’s words and answers it."
      }
@@ -392,7 +393,7 @@
      "a": "Retell, not proof",
      "why": {
       "Restate and answer": "Does it answer what he gives up?",
-      "Cite": "It has no tag, and it proves nothing.",
+      "Cite": "It has no “In the story,” and it proves nothing.",
       "Explain": "It does not tell what anything shows."
      }
     }
@@ -413,11 +414,63 @@
    "extra": [
     {
      "t": "It was Erev Pesach.",
-     "why": "That retells when. It is not proof about the hug."
+     "why": "That only tells when it happened. It is not proof about the hug."
     },
     {
      "t": "This shows it rained.",
-     "why": "That explain does not fit the question. It is about rain, not the hug."
+     "why": "That explanation is about the rain, not the hug."
+    }
+   ],
+   "pic": "g7-essay-matzah-walk"
+  },
+  {
+   "type": "proof",
+   "part": "Practice · Level 2",
+   "title": "Find the proof",
+   "q": "How do we know the walk was hard?",
+   "lines": [
+    "It was Erev Pesach.",
+    "Rain poured down.",
+    "Zeidy needed his shmurah matzah, and Nachum hated getting wet.",
+    "Still, he pulled on his raincoat and ran six blocks.",
+    "His socks were soaked.",
+    "Zeidy hugged him at the door.",
+    "“You came in this?” he said."
+   ],
+   "a": [
+    1,
+    4
+   ],
+   "say": "Tap the two lines that prove it.",
+   "no": {
+    "0": "That tells when, not how hard it was.",
+    "2": "That tells why he went.",
+    "3": "That tells what he did. What made it hard?",
+    "5": "That happens at the end, after the walk.",
+    "6": "Zeidy is surprised. What made the walk hard?"
+   },
+   "yes": {
+    "1": "Yes! Pouring rain.",
+    "4": "Yes! He got soaked."
+   },
+   "pic": "g7-essay-matzah-walk"
+  },
+  {
+   "type": "race",
+   "part": "Practice · Level 2",
+   "title": "Build it: getting wet",
+   "q": "How does Nachum feel about getting wet?",
+   "say": "Build it on your own. One line does not belong.",
+   "hint": 0,
+   "parts": [
+    "Nachum does not like getting wet.",
+    "In the story, Nachum hated getting wet.",
+    "This shows the walk was hard for him."
+   ],
+   "extra": [
+    {
+     "t": "Zeidy hugged him at the door.",
+     "why": "That happens later. It is not about how Nachum feels about the rain."
     }
    ],
    "pic": "g7-essay-matzah-walk"
@@ -447,7 +500,12 @@
         "warm",
         "comfort",
         "wet",
-        "socks"
+        "socks",
+        "comfortable",
+        "cozy",
+        "time",
+        "rain",
+        "home"
        ],
        "tip": "Say what he gives up."
       }
@@ -468,7 +526,7 @@
         "it says",
         "the text says"
        ],
-       "tip": "Start the proof with a tag, like In the story."
+       "tip": "Start the proof with “In the story,”."
       }
      ],
      "traps": [],
@@ -486,7 +544,11 @@
         "this means",
         "this proves",
         "that shows",
-        "which shows"
+        "which shows",
+        "this showed",
+        "this tells us",
+        "that means",
+        "this tells"
        ],
        "tip": "Start with This shows. Tell what the proof means."
       }
@@ -515,7 +577,8 @@
    ],
    "part": "Practice · Level 3",
    "title": "Write it: what he gives up",
-   "say": "Write all four parts in three boxes."
+   "say": "Write all four parts in three boxes.",
+   "pic": "g7-essay-matzah-walk"
   },
   {
    "type": "tapone",
@@ -531,13 +594,13 @@
      "q": "What is missing at the start?",
      "o": [
       "He did not restate the question.",
-      "He did not use a tag.",
+      "He did not start the proof with “In the story,”.",
       "It is too long."
      ],
      "a": "He did not restate the question.",
      "why": {
-      "He did not use a tag.": "He did: In the story. Look at the first line.",
-      "It is too long.": "It is short. What does “Because he is nice” answer?"
+      "He did not start the proof with “In the story,”.": "He did start with “In the story,”. Look at the first line.",
+      "It is too long.": "It is short enough. Look at the start. Does it say who is nice?"
      }
     },
     {
@@ -557,7 +620,9 @@
       "A title.": "An answer needs no title. What comes after the cite?"
      }
     }
-   ]
+   ],
+   "pic": "g7-lit-new-boy-seat",
+   "alt": "The new boy in the doorway on his first morning"
   },
   {
    "type": "race",
@@ -574,7 +639,7 @@
    "extra": [
     {
      "t": "Because he is nice.",
-     "why": "That does not restate the question. Who is nice? Why does it matter?"
+     "why": "That does not restate the question. Who is nice?"
     }
    ],
    "pic": "g7-lit-new-boy-seat"
@@ -589,9 +654,9 @@
     "run",
     "rain"
    ],
-   "say": "The Beacon prints one answer to Rebbe’s question. Step 1: tap the three key words.",
+   "say": "The Beacon is the school paper. It prints the best answer to Rebbe’s question. Step 1: tap the three key words.",
    "why": {
-    "Why": "Why tells you to give a reason. Now tap the words about what happens.",
+    "Why": "“Why” asks for a reason. Tap the words about Nachum and what he does.",
     "six": "Six blocks is a detail. Tap the main words.",
     "blocks": "Blocks is a detail. Tap the main words."
    },
@@ -620,7 +685,7 @@
     "0": "That tells when. Not why he runs.",
     "1": "Rain tells the weather. Not why he runs.",
     "3": "That tells what he did, not why.",
-    "4": "Wet socks come after. Not why he runs.",
+    "4": "The wet socks happen after he runs. They are not the reason.",
     "5": "The hug comes after. Not why he runs.",
     "6": "Zeidy talks after. Not why he runs."
    },
@@ -659,6 +724,11 @@
        "w": [
         "zeidy",
         "matzah",
+        "grandfather",
+        "grandpa",
+        "zaidy",
+        "zayde",
+        "shmurah",
         "grandfather"
        ],
        "tip": "Answer it: why does he run?"
@@ -680,7 +750,7 @@
         "it says",
         "the text says"
        ],
-       "tip": "Start the proof with a tag, like In the story."
+       "tip": "Start the proof with “In the story,”."
       }
      ],
      "traps": [],
@@ -698,7 +768,11 @@
         "this means",
         "this proves",
         "that shows",
-        "which shows"
+        "which shows",
+        "this showed",
+        "this tells us",
+        "that means",
+        "this tells"
        ],
        "tip": "Start with This shows. Tell what the proof means."
       }
@@ -740,7 +814,7 @@
    "say": "Mixed review. Some from today, some from before.",
    "items": [
     {
-     "q": "Shaul stood in the doorway. He held his backpack tight. He looked at his shoes. Which sentence covers all three?",
+     "q": "Shaul stood in the doorway. He held his backpack tight. He looked at his shoes. Which sentence tells what all three show?",
      "o": [
       "Shaul felt shy on his first day.",
       "Shaul held his backpack.",
@@ -822,7 +896,7 @@
        "This shows Eli is good."
       ],
       "a": "In the story, Eli said, “Sir, you dropped this.”",
-      "why": "A cite starts with a tag and gives proof."
+      "why": "A cite starts with “In the story,” and gives proof."
      },
      {
       "q": "Which line explains the proof?",
@@ -884,7 +958,7 @@
        "This shows he is good."
       ],
       "a": "In the story, Eli ran after the old man.",
-      "why": "A tag and proof from the story."
+      "why": "“In the story,” plus proof."
      },
      {
       "q": "Which line explains?",
@@ -914,7 +988,7 @@
        "Because"
       ],
       "a": "In the story,",
-      "why": "A cite starts with a tag."
+      "why": "A cite starts with words like \u201cIn the story,\u201d."
      },
      {
       "q": "What is missing? “In the story, Eli ran after the man. This shows he is honest.”",
@@ -936,7 +1010,7 @@
    "say": "Your answer is in The Beacon. Rebbe never had to ask where it says that.",
    "pic": "w48-g6u1-opener",
    "alt": "Five boys around a newsroom table",
-   "home": "At home: ask someone a question about a story. Answer it with RACE: restate, answer, cite, explain."
+   "home": "At home: read a short story with someone. Ask a question about it. Answer it with RACE."
   }
  ]
 }

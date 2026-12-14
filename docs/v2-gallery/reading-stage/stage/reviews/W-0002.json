@@ -1,0 +1,160 @@
+{
+ "reviewer": "independent, not the author",
+ "date": "2026-12-14",
+ "answers": {
+  "verdict": "All fixed-answer keys are right (warm-up 2, proof demo [3,6], proof L1 [2,4], proof big [2], 3 which-part items, whosright Shlomo, what-went-wrong 2, keywords Nachum/run/rain, mixed 4, checkset 12). All race part orders and traps are sound. No wrong answer found. Issues are about key strictness and a few debatable calls.",
+  "problems": [
+   "racewrite 1 box 1 (give up): second key accepts only dry/staying dry/warm/comfort/wet/socks. Good kid answers rejected: 'gave up his time', 'gives up being comfortable' (comfort needs a whole-word match), 'gives up staying out of the rain', 'gives up a cozy night'. Add: comfortable, cozy, time, rain, raincoat, dryness. Also the model of the first key list wants 'gives up' only; 'sacrificed' is fine to reject because the ask says restate.",
+   "racewrite big box 1: third key needs zeidy/matzah/grandfather. Rejected good answers: 'because his grandpa needs it', 'Zaidy', 'Zayde', 'because he needed the shmurah', 'to bring the shmurah'. Add: grandpa, zaidy, zayde, shmurah, grandfather's, bring. Also a vague answer 'because Zeidy asked' passes, fine.",
+   "Box 3 (explain) keys accept only: this shows, this means, this proves, that shows, which shows. A boy writing 'This showed', 'This tells us', 'It shows' or 'That proves' gets rejected. Add: this showed, this tells us, it shows, that proves, that means.",
+   "Cite box (quote:true) needs 3 words in a row copied from a story line, which is a good rule, but nothing checks the cite is on topic: 'In the story, rain poured down.' passes the give-up question. Acceptable for a first RACE lesson but note it. Also the together cites ('Shaul stood in the doorway' vs story 'He stood...') are paraphrased while the write boxes demand real words: make the model cites copy the story exactly.",
+   "Explain box has no content check: 'This shows Nachum is wet.' passes. Acceptable.",
+   "Trap ' then ' correctly does not fire on 'than' (checked). The model answers all pass checkWrite and quoteOk (checked every box).",
+   "Proof demo: key [3,6] omits line 2 (hand on the empty chair) and line 8 ('Dovid made school my home') which is the story's own statement of the answer. Demo only, so no harm, but the lesson later says restating is not proof; fine to leave and say why line 8 is not used ('that is the answer, not the proof').",
+   "Together 'last day': the extra 'Shaul feels thankful because he is nice.' looks like a rival Restate+Answer line, but its reason talks about missing proof. The real fault is that it does not use 'On the last day' and 'he is nice' is not in the story. Reason text does not fit the slot it could be dragged to.",
+   "Proof L1: line 3 ('ran six blocks') is marked wrong; defensible, since the writing task counts only wet-related lines, but a strong boy may argue time/effort. Reason text handles it ('What did it cost him?'). OK.",
+   "Keywords: 'Why' is marked not a key word. Many teachers count it as the signal word. The reason text is confusing ('Now tap the words about what happens'). Also what happens when he taps 'in' or 'the' is not covered by a reason (check the engine has a generic one).",
+   "Check items are all recognition (which line is the cite/explain), solvable by the cue words 'In the story,' and 'This shows' without understanding. Passing does not prove he can build an answer. The only production is the big moment, which is scored by keys, not by the check.",
+   "Race demo 2 step 1 says 'I used the words kind of friend from the question', but the model answer says 'a caring friend', not 'kind of friend'."
+  ]
+ },
+ "lines": [
+  {
+   "now": "Rebbe asks a question about a story. Yoni says, “Because he is nice.” Rebbe asks, “Where does it say that?” Today you answer so he never has to ask.",
+   "better": "Rebbe asks about a story. Yoni says, “Because he is nice.” Rebbe asks, “Where does it say that?” Today you learn to answer so well that he never has to ask."
+  },
+  {
+   "now": "Last time you joined a quote to what it shows.",
+   "better": "Last time you matched a quote to what it shows."
+  },
+  {
+   "now": "R: Restate. Use the question’s words.",
+   "better": "R: Restate. Say the question again inside your answer."
+  },
+  {
+   "now": "E: Explain what the proof shows.",
+   "better": "E: Explain. Tell what the proof shows."
+  },
+  {
+   "now": "Drag each line into its part.",
+   "better": "Drag each line to the right box. One line does not belong."
+  },
+  {
+   "now": "Build it. The help comes only if you need it.",
+   "better": "Build it. A line glows only if you get stuck."
+  },
+  {
+   "now": "Last one together. No line will light up.",
+   "better": "Last one together. This time no line glows to help you."
+  },
+  {
+   "now": "Restate and answer: Dovid is a caring friend. I used the words kind of friend from the question.",
+   "better": "Restate and answer: Dovid is a caring friend. I used words from the question."
+  },
+  {
+   "now": "That explain does not fit the question. It is about rain, not the hug.",
+   "better": "That explanation is about the rain, not the hug."
+  },
+  {
+   "now": "That retells when. It is not proof about the hug.",
+   "better": "That only tells when it happened. It is not proof about the hug."
+  },
+  {
+   "now": "That answer has no proof. Rebbe would ask, “Where does it say that?”",
+   "better": "“He is nice” is not in the story. Rebbe would ask, “Where does it say that?”"
+  },
+  {
+   "now": "That is a real cite. But it proves something else, not how Shaul feels.",
+   "better": "That is a real cite, but it is about the sandwich, not how Shaul feels."
+  },
+  {
+   "now": "This shows he knows Dovid changed his year.",
+   "better": "This shows Dovid meant a lot to him."
+  },
+  {
+   "now": "Rebbe asked, “What does Nachum give up?” Name each line’s part.",
+   "better": "Rebbe asked, “What does Nachum give up?” Tap the part each line is."
+  },
+  {
+   "now": "A cite starts with a tag, like In the story.",
+   "better": "A cite starts with “In the story,”. (The word tag is never taught: say 'story starter' in the Learn screen, or avoid it everywhere, including the write tips.)"
+  },
+  {
+   "now": "It is short. What does “Because he is nice” answer?",
+   "better": "It is short enough. Look at the start. Does it say who is nice?"
+  },
+  {
+   "now": "That does not restate the question. Who is nice? Why does it matter?",
+   "better": "That does not restate the question. Who is nice?"
+  },
+  {
+   "now": "The Beacon prints one answer to Rebbe’s question. Step 1: tap the three key words.",
+   "better": "The Beacon is the school paper. It prints the best answer to Rebbe’s question. Step 1: tap the three key words."
+  },
+  {
+   "now": "Why tells you to give a reason. Now tap the words about what happens.",
+   "better": "“Why” asks for a reason. Tap the words about Nachum and what he does."
+  },
+  {
+   "now": "Wet socks come after. Not why he runs.",
+   "better": "The wet socks happen after he runs. They are not the reason."
+  },
+  {
+   "now": "Which sentence covers all three?",
+   "better": "Which sentence tells what all three show?"
+  },
+  {
+   "now": "At home: ask someone a question about a story. Answer it with RACE: restate, answer, cite, explain.",
+   "better": "At home: read a short story with someone. Ask a question about it. Answer it with RACE."
+  },
+  {
+   "now": "Last time … hook picture (a boy compares two open books with a magnifying glass)",
+   "better": "Pick a picture of Rebbe or a boy at a desk. This picture shows looking at books, not Yoni and Rebbe."
+  }
+ ],
+ "content": {
+  "boys_and_men_only": "PASS: Shaul, Dovid, Nachum, Zeidy, Eli, Moshe, Shlomo, Yoni, Rebbe, an old man. All pictures described as boys.",
+  "modest_frum_life": "PASS: Erev Pesach, shmurah matzah, rebbe, Zeidy, sharing a sandwich. Nothing immodest.",
+  "kosher": "PASS: sandwich, matzah only.",
+  "divine_name": "PASS: none.",
+  "other": "Money in the bus wallet is fine. Setting is hashkafically good (returning a lost item)."
+ },
+ "standard": {
+  "skill": "PASS: 'I can answer a reading question with RACE.' at the top (Learn screen), proven by the Beacon answer and the Done screen.",
+  "hook": "FAIL/weak: the hook (Rebbe and Yoni, 'Where does it say that?') is a nice moment but it is never met again as a stake. The Beacon first appears at the Keywords step. The hook picture (two books and a magnifying glass) does not show Yoni and Rebbe. A boy needs one situation first to last.",
+  "review": "PASS: 1 screen, 2 items on Quote and Explain.",
+  "teach": "PASS: 5 teaching screens (tip, story, proof demo, 2 race demos), each with why steps.",
+  "together": "PASS: 4 items (3 builds plus Who's right?); hints go 2, 1, 0. Hint 0 comes at the last together item and again at Level 2, so fading ends one step early.",
+  "practice": "FAIL: need 15+ items in 3+ levels for Gr 6-8. Counting generously: L1 5 (1 proof, 4 which-part), L2 1 (one build), L3 3 boxes in 1 write; mistakes 3; big moment 5 steps. About 12-13 scored items, L2 has only 1 and L3 has 1 screen. Needs 3-4 more in Level 2 (two more builds, one with 2 traps and a different question) and a second Level 3 write (the lesson only repeats the same drag-and-write form).",
+  "big": "PASS with caveat: 5 steps (key words, proof, three boxes), 2+ minutes. A wrong move shows only a tip, not a real result, such as a Beacon page where the weak answer shows 'Where does it say that?' from Rebbe. Add that consequence.",
+  "mistakes": "PASS: every wrong option has a reason; checkset fail shows what slipped and gives set 2.",
+  "mixed": "PASS: 4 items, 2 earlier skills (main idea, quote punctuation) plus 2 of today's.",
+  "check": "PASS on form (6 items, pass 5, set 2, no hints). Weak as an honest check: all items are identify-the-part and can be solved from cue words.",
+  "walkaway": "PASS: the written answer is placed in The Beacon; one home task.",
+  "pictures": "FAIL (partial): screens with no pic field: race demo 2, Who's right?, What went wrong?, Write L3 (first racewrite), mixed? has one. Heavy reuse of the one new-boy-seat picture (9 screens) and the matzah-walk picture (7 screens). Add art or confirm the stage supplies a default.",
+  "words": "PASS with fixes: mostly 6 to 12 word sentences. See lines. 'tag' is not taught; 'restate' is shown only as 'use the question's words'."
+ },
+ "minutes": "About 16 to 19 minutes for a Gr 6 boy: two stories, 3 demos, 4 builds, 2 write screens with 6 boxes, 4 mixed, 6 check. Inside the 15-20 target. Not an empty lesson (more than half the screens are not one-tap).",
+ "scores": {
+  "clear_skill": 5,
+  "builds_on_before": 4,
+  "teaches_before_asking": 4,
+  "worked_examples_with_why": 4,
+  "guided_practice_fading_help": 4,
+  "enough_varied_practice": 3,
+  "real_big_moment": 4,
+  "honest_check": 3,
+  "words_kid_understands": 4,
+  "overall": 4,
+  "fit": {
+   "verdict": "Teach it",
+   "why": "RACE is a method a boy cannot find out by playing. The form (explicit model, build, write) matches."
+  },
+  "appeal": {
+   "score": 3,
+   "why": "Warm story and the Beacon goal pull him in, but many screens are a story and a drag list with the same picture; the hook is text over an unrelated picture."
+  }
+ },
+ "verdict": "Needs work, then ship. Fix before live: (1) widen racewrite keys (give-up synonyms, grandpa/zaidy/shmurah, this showed/tells us); (2) add 3-4 Level 2 items and one more write to reach 15+; (3) add pictures to the 5 picture-less screens and swap the hook picture; (4) add a real consequence to the weak-answer path in the big moment; (5) give the check one production item (e.g. fix this answer) or note that production is judged in the big moment; (6) apply the line edits and teach or drop the word 'tag'. No wrong answer keys found.",
+ "fixed": "2026-12-14: all line edits, the word 'tag' replaced, wider write keys, 2 more Level 2 items (proof + build), pictures on the Who's right, What went wrong and write screens, hook picture changed to the story's own. Bot replayed to the end, 0 errors. Not changed: the check stays recognition only (the build skill is checked in the big moment)."
+}

@@ -574,7 +574,7 @@ function whyThen(s,st){const y=s.why;const nx=()=>nextBtn();
 /* who's right? */
 function whosright(s,st){const x=G.x;x.m=x.m||0;
  st.innerHTML=`<div class="scene"><div class="col colL"><h2 class="ttl">${esc(s.title)}</h2>${detCards(s.details)}<div class="boys">${s.boys.map((b,k)=>`<button class="boy" data-b="${k}">${faceHTML(b.name,'big')}<b>${esc(b.name)}</b><span>“${esc(b.t)}”</span></button>`).join('')}</div></div>
- <div class="col colR">${guideHTML(s.say)}<div id="act"></div></div></div>`;say(s.say);
+ <div class="col colR">${guideHTML(s.say)}${s.pic?`<img class="wpic small" src="pics/${s.pic}.webp" alt="">`:''}<div id="act"></div></div></div>`;say(s.say);
  st.querySelectorAll('[data-b]').forEach(e=>e.onclick=()=>{const b=s.boys[+e.dataset.b];
   if(b.ok){SND.ok();score(!x.m,e);e.classList.add('right');st.querySelectorAll('.boy').forEach(q=>q.disabled=true);const wb=s.boys.find(q=>!q.ok);setGuide(b.why+' '+(wb?wb.why:''),'ok');const r=rectOf(e);sparks(r.left+40,r.top+30);nextBtn()}
   else{x.m++;SND.no();e.classList.add('wrong');e.disabled=true;setGuide(b.why,'no')}})}
@@ -713,7 +713,7 @@ function racewrite(s,st){const x=G.x;x.v=x.v||['','',''];x.tries=x.tries||0;x.ok
  st.innerHTML=`<div class="scene"><div class="col colL"><h2 class="ttl">${esc(s.title)}</h2><div class="qcard"><small>Rebbe asks:</small>${esc(s.q)}</div>
  ${s.boxes.map((b,k)=>`<label class="rbox"><span class="rl r${k}">${RLAB[k][0]}</span><textarea rows="2" maxlength="200" data-w="${k}" placeholder="${esc(b.ph)}" aria-label="${esc(RLAB[k][1])}">${esc(x.v[k])}</textarea></label>`).join('')}
  <div class="wrow"><button class="go" id="chk">Check it ✓</button>${x.tries>=2?'<button class="ghost" id="model">Show me one</button>':''}</div></div>
- <div class="col colR">${guideHTML(x.msg||s.say,x.msg?'no':'')}${s.lines?`<div class="storyc small">${s.lines.map(esc).join(' ')}</div>`:''}<div id="act"></div></div></div>`;
+ <div class="col colR">${guideHTML(x.msg||s.say,x.msg?'no':'')}${s.lines?`<div class="storyc small">${s.lines.map(esc).join(' ')}</div>`:''}${s.pic?`<img class="wpic small" src="pics/${s.pic}.webp" alt="">`:''}<div id="act"></div></div></div>`;
  if(!x.tries)say(s.say);
  $('#chk').onclick=()=>{st.querySelectorAll('[data-w]').forEach(t=>x.v[+t.dataset.w]=t.value);let tip='',bk=-1;
   for(let k=0;k<s.boxes.length&&!tip;k++){const b=s.boxes[k];tip=checkWrite(b,x.v[k]);if(!tip&&b.quote&&!quoteOk(x.v[k],s.lines||[]))tip='Cite: copy some real words from the story.';if(tip){tip=RLAB[k][0]+': '+tip;bk=k}}
