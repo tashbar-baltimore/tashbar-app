@@ -376,7 +376,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 </main>
 
 <div class="flash" id="flash" aria-hidden="true"></div>
-<div class="demo" id="demo" hidden>Preview: a made-up boy. Nothing is saved.</div>
+<div class="demo" id="demo" hidden>Preview: made-up names. Nothing is saved.</div>
 
 <script type="module">
 const DEMO = new URLSearchParams(location.search).has('demo');
@@ -649,8 +649,8 @@ const cnSlip = (o, items, btns) => `<div class="cslip"><div class="csl-num">#${e
 /* the counter: crew mode (Canteen Crew boys sell and hand out orders) or office mode (staff: the day's sales and the menu) */
 TOOLS.counter = async (mode = 'crew', cashier = '') => {
  const crew = mode === 'crew';
- const t = toolCard(crew ? 'The Counter' : 'Canteen Office', crew ? 'Sell at the counter. The money comes off his Canteen Cash.' : 'The day\'s sales and the menu.', crew ? {pic:'/pics/ycw-c-canteen-2.webp',
-  scene:'url(/pics/ycw-c-canteen-1.webp) left top/33.4% 100% no-repeat, url(/pics/ycw-c-canteen-2.webp) center top/33.4% 100% no-repeat, url(/pics/ycw-c-canteen-3.webp) right top/33.4% 100% no-repeat, #F3D9A0'} : {pic:'/pics/ycw-c-canteen-2.webp'}), body = t.querySelector('.tbody');
+ const t = toolCard(crew ? 'The Counter' : 'Canteen Office', crew ? 'Sell at the counter. The money comes off his Canteen Cash.' : 'The day\'s sales and the menu.', crew ? {pic:'/pics/cn-room-register-2.webp',   /* picture order 11: behind the counter */
+  scene:'url(/pics/cn-room-register-1.webp) left top/50.1% 100% no-repeat, url(/pics/cn-room-register-2.webp) right top/50% 100% no-repeat, #E8B878'} : {pic:'/pics/ycw-c-canteen-2.webp'}), body = t.querySelector('.tbody');
  t.querySelector('.tcard').classList.add('wide');
  const K = {tok: sessionStorage.getItem('tl2-cn') || '', boot:null, tab: crew ? 'sell' : 'today', boy:null, ticket:'', cart:{}, q:'', done:null, orders:null, last:null, rep:null, menu:null, edit:null};
  const kapi = (fn, ...a) => DEMO ? Promise.resolve().then(() => DEMO_CN[fn](...a)) : call(fn, ...a);
@@ -1020,8 +1020,8 @@ TOOLS.office = () => TOOLS.counter('office');
    every boy orders his food here and picks it up at canteen time; a Canteen Crew boy also works the orders and the counter */
 const kidApi = (fn, ...a) => DEMO ? Promise.resolve().then(() => DEMO_KID[fn](...a)) : fn === 'talkLoad' ? talkLoadLive() : call(fn, boy && boy.token, ...a);
 TOOLS.canteenKid = async () => {
- const t = toolCard('The Canteen', 'Pick your food. Get it at canteen time.', {pic:'/pics/ycw-c-canteen-2.webp',
-  scene:'url(/pics/ycw-c-canteen-1.webp) left top/33.4% 100% no-repeat, url(/pics/ycw-c-canteen-2.webp) center top/33.4% 100% no-repeat, url(/pics/ycw-c-canteen-3.webp) right top/33.4% 100% no-repeat, #F3D9A0'});
+ const t = toolCard('The Canteen', 'Pick your food. Get it at canteen time.', {pic:'/pics/cn-room-counter-1.webp',   /* picture order 11: the canteen from the line */
+  scene:'url(/pics/cn-room-counter-1.webp) left top/50.1% 100% no-repeat, url(/pics/cn-room-counter-2.webp) right top/50% 100% no-repeat, #E8B878'});
  t.querySelector('.tcard').classList.add('wide');
  const body = t.querySelector('.tbody'), C = {info:null, menu:null, cart:{}, tab:'order', crew:null, done:null};
  body.innerHTML = '<p class="tnone">Opening the canteen...</p>';

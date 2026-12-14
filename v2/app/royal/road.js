@@ -6,7 +6,7 @@
    /pics/world-lawn.webp /pics/world-r-avenue.webp /pics/world-r-plaza-1.webp /pics/world-r-plaza-2.webp
    /pics/world-r-cypress.webp /pics/world-r-topiary-cone.webp
    /pics/world-r-flowerbed-1.webp /pics/world-r-flowerbed-2.webp /pics/world-r-flowerbed-3.webp /pics/world-r-hedge-1.webp /pics/world-r-hedge-2.webp /pics/world-r-hedge-3.webp /pics/world-r-balustrade-1.webp /pics/world-r-balustrade-2.webp
-   /pics/world-r-ari-walk-1.webp /pics/world-r-ari-walk-2.webp /pics/world-r-ari-stand.webp /pics/world-r-ari-door.webp /pics/dash-run-ari-1.webp /pics/dash-run-ari-2.webp
+   /pics/world-r-ari-walk-1.webp /pics/world-r-ari-walk-2.webp /pics/world-r-ari-stand.webp /pics/world-r-adult-walk-1.webp /pics/world-r-adult-walk-2.webp /pics/world-r-adult-stand.webp /pics/world-r-ari-door.webp /pics/dash-run-ari-1.webp /pics/dash-run-ari-2.webp
    /pics/world-r2-hq-1.webp /pics/world-r2-hq-2.webp /pics/world-r2-clubhouse-1.webp /pics/world-r2-clubhouse-2.webp
 /* THE ROYAL ROAD (HoS 2026-12-10: "take the Midbar Dash type 3D feel ... as if someone's running through the different parts of the program. Run through
    this door to do this, run through that door to do that"). A painted boy (Ari, the Midbar Zoomers sheets) runs up a marble avenue to the Academy's
@@ -307,10 +307,13 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* Ari walking, standing, opening the doors (world-ari-walk 8 frames, world-ari-stand 4, world-ari-door 4; frames 256x450, feet on the bottom) */
  const WALK=sheet(slices('world-r-ari-walk',2),8), STAND=sheet(['world-r-ari-stand'],4), PUSH=sheet(['world-r-ari-door'],4), ARI_H=[256,471,460];
  const BOY_H=1.9;
+ /* staff and parents: a grown-up walks instead of Ari (picture order 11: world-r-adult-walk 8 frames 256x496, world-r-adult-stand 4 frames 256x498; [w, frame h, figure h, height]) */
+ const AWALK=sheet(slices('world-r-adult-walk',2),8), ASTAND=sheet(['world-r-adult-stand'],4), AW_H=[256,496,482,2.45], AS_H=[256,498,486,2.45];
+ const WK=()=>B.role?[AWALK,AW_H]:[WALK,ARI_H], ST=()=>B.role?[ASTAND,AS_H]:[STAND,ARI_H];
  const boyMat=new THREE.MeshBasicMaterial({map:RUN.t,transparent:true,alphaTest:.45,depthWrite:true,fog:false});
  const boy=new THREE.Mesh(new THREE.PlaneGeometry(1,1),boyMat); boy.geometry.translate(0,.5,0); scene.add(boy);
  const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.5,.8),new THREE.MeshBasicMaterial({map:blobTex,transparent:true,depthWrite:false})); blob.rotation.x=-Math.PI/2; blob.position.y=.03; scene.add(blob);
- function pose(sh,hh,f,sx,sy){ if(boyMat.map!==sh.t){ boyMat.map=sh.t; boyMat.needsUpdate=true; } sh.t.offset.x=f/sh.n; const h=BOY_H*hh[1]/hh[2]; boy.scale.set(h*hh[0]/hh[1]*(sx||1),h*(sy||1),1); }
+ function pose(sh,hh,f,sx,sy){ if(boyMat.map!==sh.t){ boyMat.map=sh.t; boyMat.needsUpdate=true; } sh.t.offset.x=f/sh.n; const h=(hh[3]||BOY_H)*hh[1]/hh[2]; boy.scale.set(h*hh[0]/hh[1]*(sx||1),h*(sy||1),1); }
  /* ---------- the code: ten gold coins float before the gatehouse (HoS: "natural ... super cool and smooth ... immersive"; "gold coin keys").
     He taps a coin: it sinks, spins, and a spark of gold flies up to the gatehouse plate, where a jewel lights with a chime.
     After four the jewels flash, the sun over the door glows and the doors swing in. The coins ride with the camera, so they always sit
@@ -440,15 +443,16 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   sizeUp(); const t=(now-t0)/1000, tall=cam.aspect<1; B.t+=dt;
   /* the boy: he walks calmly, stands, pushes the doors open and steps in */
   const STEP=.3;
-  boy.visible=coverA<1&&!((B.mode==='run'||B.mode==='gone')&&B.z<GZ-.6)&&!B.role;   /* staff and parents: no boy walks for them (their own walker is ordered, picture order 11) */
-  if(B.mode==='gate'){ pose(STAND,ARI_H,0); }
+  boy.visible=coverA<1&&!((B.mode==='run'||B.mode==='gone')&&B.z<GZ-.6)&&B.mode!=='wingin';   /* staff and parents: the grown-up walker (WK/ST) */
+  if(B.mode==='gate'){ pose(...ST(),0); }
   else if(B.mode==='enter'){
    if(B.ph==='unlock'){ if(!flies.length){ if(!B.ut){ codeLights(4,'done'); codeDone=true; snd('done'); } B.ut+=dt; unlockFx=Math.sin(Math.min(1,B.ut/1)*Math.PI); if(B.ut>=.8){ B.ph='zoom'; B.pt=0; } } }
    else { B.pt+=dt; doorOpen=Math.min(1,Math.max(0,(B.pt-.05)/1.5)); const k=Math.min(1,B.pt/3.8); zoomK=k*k*(3-2*k); if(B.pt>.4) unlockFx=Math.max(0,unlockFx-dt*1.6); { const f=Math.max(0,Math.min(1,(k-.45)/.5)); coverA=1-f*f*(3-2*f); } if(k>=1){ coverA=0; zoomK=0; doorOpen=0; arrive(); B.z=REST+FAR; } } }
   else if(B.mode==='arrive'){ flash=Math.max(0,flash-dt*1.4); const spd=reduce?99:Math.min(5.2,.9+(B.z-REST)*.55); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
-   if(B.t>12) B.z=REST; if(B.z>REST) pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); else pose(STAND,ARI_H,0); if(B.z<=REST){ B.mode=B.role?'wing':'ready'; B.t=0; B.ph='walk'; B.wd=0; B.speed=0; B.hx=0; B.hz=-1; delete WPATH[B.role]; } }
+   if(B.t>12) B.z=REST; if(B.z>REST) pose(...WK(),Math.floor(B.dist/STEP)%8); else pose(...ST(),0); if(B.z<=REST){ B.mode=B.role?'wing':'ready'; B.t=0; B.ph='walk'; B.wd=0; B.speed=0; B.hx=0; B.hz=-1; delete WPATH[B.role]; } }
   else if(B.mode==='wing'){ if(B.ph==='walk'){ const wp=wingPath(B.role); B.speed=reduce?999:Math.min(4.6,B.speed+dt*3); B.wd=Math.min(wp.L,B.wd+B.speed*dt); B.dist+=B.speed*dt; const q=wpAt(wp,B.wd); B.x=q.x; B.z=q.z; B.hx=q.tx; B.hz=q.tz;
-    pose(WALK,ARI_H,Math.floor(B.dist/STEP)%8); if(B.wd>=wp.L){ B.ph='stand'; B.t=0; } } else pose(STAND,ARI_H,0); }
+    pose(...WK(),Math.floor(B.dist/STEP)%8); if(B.wd>=wp.L){ B.ph='stand'; B.t=0; } } else { const tx=WING[B.role].side*(WX-3.2), gap=tx-B.x;   /* he walks on up to the door while the camera frames the building */
+    if(!reduce&&Math.abs(gap)>.05){ const st=Math.min(Math.abs(gap),1.7*dt); B.x+=Math.sign(gap)*st; B.dist+=st; pose(...WK(),Math.floor(B.dist/STEP)%8); } else pose(...ST(),!reduce?[0,1,0,2,0,3][Math.floor(B.t/1.6)%6]:0); } }
   else if(B.mode==='wingin'){ if(B.t>2.3&&B.cb){ const cb=B.cb; B.cb=null; cb(); } }
   else if(B.mode==='ready'){ flash=Math.max(0,flash-dt*1.4); const o=hot&&doors[hot], look=o&&o.x<-1?2:o&&o.x>1?3:(t%4.2>3.6?1:0); pose(STAND,ARI_H,reduce?0:look); }
   else if(B.mode==='run'){ const o=B.target, stopZ=GZ+1.3;

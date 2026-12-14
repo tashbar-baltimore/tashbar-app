@@ -1,6 +1,6 @@
 # The Royal Road: picture order 11, the grown-up walker and a real school canteen (2026-12-14)
 
-Sent by email to the HoS image account (address not written here) on 2026-12-14. Status: **SENT**, waiting.
+Sent by email to the HoS image account (address not written here) on 2026-12-14. Status: **ARRIVED** 2026-12-14, all 4 checked against the order and the picture rules (men only, no text, no people in the canteen), in `art/` and in use: the man walks for staff and parents (road.js), the canteen line view behind the boys' canteen, the behind-the-counter view behind the crew's register. The canteen views are split in halves (`-1`, `-2`) because a library picture may be at most 1100 wide.
 Asked for (HoS 2026-12-14): "if someone puts in a staff code or a parent code ... we should have an adult ... be the one that's walking, not a child" and "the store for the canteen for the boys to order from, and the canteen for the canteen crew should look ... as realistic to a real school ... to a real store as possible, so to teach them skills."
 
 Until 1-2 arrive, no one walks for staff and parents: the camera itself walks the walkway to the wing (`v2/app/royal/road.js`, `boy.visible ... !B.role`).
