@@ -86,8 +86,31 @@ async function goPlace(id) { // swipe her world round to a place, the way a girl
     await pg.route(/world\.html/, rt => rt.fulfill({ status: 204 }), { times: 1 });
     await tap(pg.locator('button:visible', { hasText: /^4$/ }).first()); await wait(1300); await endSeg();
     await pg.goto(h.url + 'world.html'); await pg.waitForLoadState('networkidle'); await wait(2600);
-    // 3. her world: in and out of the Timeline
-    await startSeg('world-timeline'); cap('Her Keser world', 'Every place is a door. Tap one to go in.'); await wait(1000);
+    // 3. her world, then in and out of the Chumash Lab (it opens inside her world)
+    await startSeg('world'); cap('Her Keser world', 'Every place is a door. Tap one to go in.'); await wait(1000);
+    await goPlace('kodesh'); await wait(300);
+    await tap('#enter'); await wait(1300); cap('Chumash Lab', 'Learn Chumash the way a talmidah does');
+    await wait(900);
+    { const body = pg.locator('.clab-body'); await body.evaluate(e => e.scrollTo({ top: e.scrollHeight, behavior: 'smooth' })); }
+    await wait(500); cap('Five labs inside', 'Shorashim, Milim, Prefixes & Suffixes, Stop Signs, Pasuk Workshop'); await wait(1800);
+    await pg.locator('.clab-body').evaluate(e => e.scrollTo({ top: 0, behavior: 'smooth' })); await wait(900);
+    await tap('button:has-text("Shorashim") >> visible=true'); await wait(1100); cap('Shorashim', 'The 200 shorashim that come up most');
+    await tap(pg.locator('button:visible').filter({ hasText: /^\s*Group 1(?!\d)/ }).first()); await wait(900);
+    cap('Every group, step by step', 'A lesson, practice, a game and a quiz'); await wait(1900);
+    await tap(pg.locator('button:visible').filter({ hasText: /^\s*Step 2/ }).first()); await wait(900);
+    cap('Build the shoresh', 'Letter by letter, from the right');
+    { const meaning = await pg.evaluate(() => { const m = document.body.innerText.match(/means “([^”]+)”/); return m && m[1]; });
+      const data = fs.readFileSync(path.join(H.ROOT, 'keser/app/kodesh/data.js'), 'utf8');
+      let rest = data.match(new RegExp('"r":"([^"]+)","m":"' + meaning.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"'))[1];
+      await wait(500);
+      while (rest.length) { const tiles = await pg.locator('.bank button.piece:not([disabled]) >> visible=true').all(); let hit = null, len = 0;
+        for (const t of tiles) { const tx = (await t.textContent()).trim(); if (rest.startsWith(tx) && tx.length > len) { hit = t; len = tx.length; } }
+        if (!hit) throw new Error('no tile for ' + rest); await tap(hit); rest = rest.slice(len); await wait(420); }
+      await tap('button:has-text("Check") >> visible=true'); await wait(600); cap('Right!', 'Every question has a How to do it box'); await wait(1600); }
+    cap('In and out, as she likes', 'Her place in every lab is saved');
+    await tap('[aria-label="Leave this lesson?"] >> visible=true'); await wait(600); await tap('[data-m="leave"] >> visible=true'); await wait(600);
+    await tap('.clab-top [data-c="close"]:visible'); await wait(900);
+    // 4. in and out of the Timeline
     await goPlace('timeline'); await wait(300);
     await tap('#enter'); await wait(1400); cap('The Timeline', 'Put the events of Tanach in order');
     await tap('button:has-text("Timeline Game") >> visible=true'); await wait(1500);
@@ -97,24 +120,15 @@ async function goPlace(id) { // swipe her world round to a place, the way a girl
     cap('Back out, any time', 'Then pick something else');
     await tap('[aria-label="Leave this lesson?"] >> visible=true'); await wait(600); await tap('[data-m="leave"] >> visible=true'); await wait(600);
     await tap('.clab-top [data-c="back"]:visible, .clab-top [data-c="close"]:visible'); await wait(1000);
-    // 4. Gematria (its own page)
+    // 5. Gematria (its own page)
     await goPlace('gematria'); await wait(300);
     await tapTo('#enter', /gematria\//, 'gematria', 700);
     cap('Gematria', 'Crack the number, earn a gem'); await wait(500);
-    await tap('#lvPick button:has-text("3")').catch(() => {}); await wait(700);
     { const s = await pg.locator('.stage').innerText(); const n = [...s].reduce((a, c) => a + (GEM[c] || 0), 0); await tap('#ans');
       for (const d of String(n)) { await pg.evaluate(d => { const a = document.getElementById('ans'); a.value += d; a.dispatchEvent(new Event('input', { bubbles: true })); }, d); await wait(170); }
       await wait(250); await tap('#f button'); await wait(1500); }
     cap('Every right answer earns a gem', 'Watch the corner: +1 gem'); await wait(1300);
-    await tapTo('#back, #kback, a[href*="world"]', /world\.html/, 'world-chumash', 2600);
-    // 5. the Chumash Lab (opens inside her world)
-    cap('Back in her world', 'Now the Chumash Lab'); await wait(400);
-    await goPlace('kodesh'); await wait(300);
-    await tap('#enter'); await wait(1300); cap('Chumash Lab', 'Shorashim, Milim, Stop Signs, Pasuk Workshop'); await wait(700);
-    await tap('button:has-text("Shorashim") >> visible=true'); await wait(1700);
-    cap('In and out, as she likes', 'Her place in every lab is saved');
-    await tap('.clab-top [data-c="back"]:visible'); await wait(900);
-    await tap('.clab-top [data-c="close"]:visible'); await wait(800);
+    await tapTo('#back, #kback, a[href*="world"]', /world\.html/, 'world-gems', 2600);
     // 6. her gems and her house
     cap('Her gems', 'Tap them to see her house'); await point('#gems'); await wait(300); await tap('#gems'); await wait(1300);
     cap('Every 1,000 gems wins a point for her house', 'כֶּתֶר תּוֹרָה · כֶּתֶר מַלְכוּת · כֶּתֶר כְּהֻנָּה'); await wait(2700);
@@ -122,19 +136,16 @@ async function goPlace(id) { // swipe her world round to a place, the way a girl
     // 7. the Gem Shop and her room
     cap('Spend gems in the Gem Shop', 'And make her room her own');
     await tapTo('#roombtn', /room\//, 'room', 1200);
-    cap('Her own room', 'She decorates it with what she buys'); await wait(1500);
+    await pg.evaluate(() => scrollTo(0, 0)); cap('Her own room', 'She decorates it with what she buys'); await wait(1200);
     await smooth(80, '#shop'); await wait(1100); cap('The Gem Shop', '40 things for her room');
     await tap('button:has-text("Walls")'); await wait(700);
     { const card = pg.locator('#items > *', { hasText: 'Starry sky' }).first(); await card.evaluate(e => e.scrollIntoView({ behavior: 'smooth', block: 'center' })); await wait(700);
       await tap(card.locator('button:has-text("Buy")')); await wait(1700); }
     await tap('#askYes'); await wait(700); await smooth(0); await wait(1800);
-    await pg.evaluate(() => { const all = [...document.querySelectorAll('#room section, #room .panel')]; const e = all.find(x => /crown has/i.test(x.textContent) && x.id !== 'myroom') || all[all.indexOf(document.getElementById('shop')) + 1]; scrollTo({ top: e.getBoundingClientRect().top + scrollY - 64, behavior: 'smooth' }); }); await wait(500); cap('Her crown gets a new jewel', 'at every level she reaches'); await wait(1900);
+    await pg.evaluate(() => { const all = [...document.querySelectorAll('#room section, #room .panel')]; const e = all.find(x => /crown has/i.test(x.textContent) && x.id !== 'myroom') || all[all.indexOf(document.getElementById('shop')) + 1]; scrollTo({ top: e.getBoundingClientRect().top + scrollY - 64, behavior: 'smooth' }); }); await wait(500); cap('Her crown gets a new jewel', 'at every level she reaches'); await wait(1600);
     await pg.evaluate(() => { const e = document.querySelector('#shelf').closest('section') || document.querySelector('#shelf'); scrollTo({ top: e.getBoundingClientRect().top + scrollY - 64, behavior: 'smooth' }); }); await wait(500);
-    cap('Trophies and badges', 'for everything she works hard at'); await wait(1900);
+    cap('Trophies and badges', 'for everything she works hard at'); await wait(1700);
     await endSeg();
-    // 8. the classroom board
-    await pg.goto(h.url + 'board.html'); await pg.waitForLoadState('networkidle'); await wait(1500);
-    await startSeg('board'); cap('House Points', 'Live on the classroom board'); await wait(3000); await endSeg();
     // 9. the closing card
     await full(); await pg.goto(h.url + 'promo-title.html?h=' + encodeURIComponent('Keser Girls 3.0') + '&p=' + encodeURIComponent('Learn. Earn gems. Win for your house.')); await pg.waitForLoadState('networkidle');
     await startSeg('end'); await wait(3200); await endSeg();

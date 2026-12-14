@@ -3,9 +3,9 @@ const fs = require('fs'), path = require('path'), cp = require('child_process');
 const TAG = process.argv[2] || 'tall', MUSIC = process.argv[3] || null;
 const SIZE = TAG === 'tall' ? [1080, 1920] : [1920, 1080], FULLH = TAG === 'tall' ? 768 : 720;
 const RAW = path.join(__dirname, 'raw2', TAG), WORK = path.join(__dirname, 'work2', TAG); fs.mkdirSync(WORK, { recursive: true });
-const FPS = 30, XF = 0.4, SPEED = +(process.env.SPEED || 1.08);
+const FPS = 30, XF = 0.4, SPEED = +(process.env.SPEED || 1.18);
 // trims (seconds of the filmed segment) and how each one joins the one before
-const TRIM = { title: [0, 2.6], signin: [0.15, 99], board: [0, 2.8], end: [0, 2.8] };
+const TRIM = { title: [0, 2.3], signin: [0.5, 99], 'world-gems': [0.3, 99], room: TAG === 'tall' ? [0, 12.4] : [0, 99], board: [0, 2.8], end: [0, 2.4] };
 const FADE_IN = new Set(['signin', 'board', 'end']);   // soft fade into these; every other join is a straight cut (a tap that opens the next page)
 const sh = a => { const r = cp.spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...a], { stdio: 'inherit' }); if (r.status) throw new Error('ffmpeg failed'); };
 // 1. the words, as pictures (one per caption)
