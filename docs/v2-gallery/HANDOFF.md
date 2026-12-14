@@ -49,3 +49,17 @@
 - The play scripts (scratchpad `play1b.js` to `play7b.js`) all reach Done with no errors on both sizes, including a deliberate fail of Set A followed by Set B.
 - **Next:** Canteen Crew lesson 2 (`buildKiosk`, uses `kioskSim`), then Canteen 1 and 3-6. Then a fresh re-review, and republish the Extras Review Room artifact.
 - Helper prompt for other people's Claude: `docs/extras/PROMPT.md`.
+
+## 2026-12-14: HoS decision — every 2.0 lesson gets the "game feel"
+HoS: "This is what I was talking about the whole entire time ... We need to integrate this for all lessons ... that are going to 2.0."
+- **Plan:** build one shared lesson stage, not lesson-by-lesson styling. It has:
+  - a full-screen scene with few words
+  - a guide who speaks the lines
+  - something that grows with every right answer (what he builds, plus the money jar)
+  - lively right and wrong feedback, with motion and sound
+  - streaks, stars, and a "new best"
+- Money amounts stay server-set (GameCore / Money.js rules).
+- **Step 1:** Hammer a Nail rebuilt on the stage, shown side by side with the plain version in the Extras Review Room.
+- **Step 2:** the rest of the Extras.
+- **Step 3:** the same stage offered to every 2.0 lesson. This needs the 2.0 approvers (Mrs. Khaver, Esti) to approve it via their look link.
+- Canteen deepening waits for the stage, so it is built once, in the new style.
