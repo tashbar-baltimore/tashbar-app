@@ -64,6 +64,10 @@ button:disabled{opacity:.45;cursor:default}
 .opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:center}
 .opening img{border-radius:16px;width:100%;aspect-ratio:4/3;object-fit:cover}
 .goal{background:var(--band);border-radius:14px;padding:12px 16px;margin:10px 0}
+.ask{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:22px;align-items:start}.ask .photo{margin:0}@media(max-width:700px){.ask{grid-template-columns:1fr}.ask .photo{max-width:280px}}
+.who button.yes:disabled{opacity:1;color:#fff;background:var(--ok)}.who button.no:disabled{opacity:1}
+.who button.no{border-color:var(--red);background:light-dark(#fdecec,#3a1a1a)}
+.card-made{background:#fffbea;border:3px dashed var(--gold,#e0a800);border-radius:16px;padding:10px 20px;margin:12px 0}.card-made h3{margin:2px 0 6px}.card-made ol{margin:0;padding-left:22px;font-size:18px;line-height:1.6}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .who button{text-align:left;font-size:18px;padding:12px 16px}
 .nav{display:flex;justify-content:flex-end;margin-top:16px}
@@ -402,9 +406,9 @@ function lineIcon(q){let s='<svg viewBox="0 0 54 30" aria-hidden="true"><rect x=
  return s+'</svg>';}
 
 /* ---------- the lesson ---------- */
-const S=[];let idx=0,LNUM=2,CNAME='Woodshop Basics',CTOT=7;const log={you:[],check:[]};
+const S=[];let idx=0,LNUM=2,CNAME='Woodshop Basics',CTOT=7;const log={you:[],check:[],practice:0,tries:1};
 function shell(html,next){app.innerHTML=`<div class="bar"><a href="#home">← Review Room</a><span>${CNAME} · Lesson ${LNUM} of ${CTOT} · review copy</span><span class="sp"></span><span>${idx+1} / ${S.length}</span></div><div class="prog"><i style="width:${(idx+1)/S.length*100}%"></i></div><main class="stage">${html}${next?`<div class="nav"><button class="go" id="next">${next}</button></div>`:''}</main>`;const n=$('#next');if(n)n.onclick=go;tagKicks();window.scrollTo(0,0);}
-function tagKicks(){document.querySelectorAll('.kick').forEach(k=>{const s=k.textContent.toLowerCase();const c=s.startsWith('warm')?'k-warm':s.startsWith('learn')?'k-learn':s.startsWith('watch')?'k-watch':s.startsWith('who')?'k-who':s.startsWith('we do')?'k-we':s.startsWith('your turn')?'k-you':s.startsWith('check')?'k-check':s.startsWith('done')?'k-done':'k-lesson';k.classList.add(c);});}
+function tagKicks(){document.querySelectorAll('.kick').forEach(k=>{const s=k.textContent.toLowerCase();const c=s.startsWith('warm')?'k-warm':s.startsWith('learn')?'k-learn':s.startsWith('watch')?'k-watch':s.startsWith('who')?'k-who':s.startsWith('we do')?'k-we':s.startsWith('your turn')||s.startsWith('practice')?'k-you':s.startsWith('mixed')?'k-warm':s.startsWith('check')?'k-check':s.startsWith('done')?'k-done':'k-lesson';k.classList.add(c);});}
 function go(){idx++;S[idx]();}
 function addNext(){if($('#next'))return;$('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="next">Next</button></div>');$('#next').onclick=go;}
 
@@ -493,6 +497,49 @@ function pickRow(items,right,fbOk,fbNo,onDone,check){/* items: html strings in .
   if(check){document.querySelectorAll('[data-pk]').forEach(x=>x.disabled=true);b.classList.add('on');onDone(ok);return;}
   if(ok||m>=1){document.querySelectorAll('[data-pk]').forEach(x=>x.disabled=true);document.querySelector(`[data-pk="${right}"]`).classList.add('tile','yes');fb.className='fb ok';fb.textContent=fbOk;onDone(ok&&m==0);}
   else{m++;b.disabled=true;fb.className='fb no';fb.textContent=fbNo[+b.dataset.pk]||'Look again.';}});}
+/* ===== Full-lesson parts (HoS standard 2026-12-14, docs/v2-gallery/STANDARD.md) =====
+   An item: {h,s,q,t:[choices],r:right index,why,no:{index:'why this one is wrong'},img|svg,from}  (choices are shown shuffled)
+   or a hands-on item for a check: {h,run:(kickHtml,cb)=>{...cb(ok,why)}}.
+   practice(levels): 3 levels, 5 items each (+ spares): a wrong answer says why, then a fresh item from the same level.
+   mixed(items): today's skill mixed with earlier lessons (it.from names the lesson).
+   checkSets(A,B): 6 items, no hints, pass 5 of 6; a miss gets a look at what slipped, then the NEW set B. */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function askItem(it,kick,mode,done){
+ window.__ai=it; /* read only by the test and gallery tools */
+ const order=shuf(it.t.map((t,j)=>j)),wide=it.img||it.svg||it.t.length>3||it.t.some(t=>t.length>30);
+ const fig=it.img?pic(it.img):it.svg||'';
+ shell(`<p class="kick">${kick}</p><h2>${it.h||'Your call'}</h2><div class="${fig?'ask':''}">${fig?`<figure class="photo">${fig}</figure>`:''}<div>${it.s?`<p class="say">${it.s}</p>`:''}<p class="cmd">${it.q}</p>
+ <div class="who" style="grid-template-columns:${wide?'1fr':'repeat('+it.t.length+',1fr)'}">${order.map(j=>`<button data-pk="${j}">${it.t[j]}</button>`).join('')}</div></div></div><p class="fb" id="fb"></p><div class="nav" id="anav"></div>`);
+ const bs=document.querySelectorAll('[data-pk]');
+ bs.forEach(b=>b.onclick=()=>{const pk=+b.dataset.pk,ok=pk===it.r;bs.forEach(x=>x.disabled=true);
+  if(mode=='check'){b.classList.add('on');setTimeout(()=>done(ok),350);return;}
+  const fb=$('#fb');document.querySelector(`[data-pk="${it.r}"]`).classList.add('tile','yes');
+  if(ok){fb.className='fb ok';fb.innerHTML='<b>Yes!</b> '+it.why;}
+  else{b.classList.add('no');fb.className='fb no';fb.innerHTML='<b>Not this one.</b> '+((it.no&&it.no[pk])?it.no[pk]+' ':'')+it.why;}
+  $('#anav').innerHTML=`<button class="go" id="anext">${ok?'Next':'Try a fresh one'}</button>`;$('#anext').onclick=()=>done(ok);});}
+function practice(levels,intro){
+ S.push(()=>shell(`<p class="kick">Practice</p><h2>${intro.h}</h2><p class="say">${intro.s}</p><div class="panel"><ul class="steps">${levels.map((l,i)=>`<li><b>Level ${i+1}: ${l.name}.</b> ${l.items.length>=5?5:l.items.length} jobs.</li>`).join('')}</ul></div><p class="tag">Miss one? You'll see why, then get a fresh one.</p>`,'Start Level 1'));
+ S.push(()=>{let L=0,k=0,q,sp,right=0;const start=()=>{q=levels[L].items.slice(0,5);sp=levels[L].items.slice(5);k=0;};start();
+  const step=()=>{if(k>=q.length){if(L+1<levels.length){const done=L;L++;start();shell(`<div class="done"><p class="kick">Practice</p><div class="big">Level ${done+1} ✓</div><h2>On to Level ${L+1}: ${levels[L].name}</h2></div>`,`Start Level ${L+1}`);$('#next').onclick=step;return;}
+    log.practice=right;go();return;}
+   const it=q[k];askItem(it,`Practice · Level ${L+1}: ${levels[L].name} · ${k+1} of ${q.length}`,'learn',ok=>{if(ok)right++;else if(sp.length)q.splice(k+1,0,sp.shift());k++;step();});};
+  step();});}
+function mixed(items,intro){
+ S.push(()=>{let k=0;const step=()=>{if(k>=items.length){go();return;}const it=items[k];askItem(it,`Mixed review · ${k+1} of ${items.length}${it.from?' · '+it.from:''}`,'learn',()=>{k++;step();});};
+  shell(`<p class="kick">Mixed review</p><h2>${intro.h}</h2><p class="say">${intro.s}</p>`,'Go');$('#next').onclick=step;});}
+function checkSets(A,B,intro){
+ S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">${intro||'Six jobs. <mark>No hints</mark>. Get 5 right and you pass. You\'ve got this!'}</p>`,'Start the check'));
+ S.push(()=>{let set=A,k=0,res=[];log.tries=1;
+  const one=()=>{if(k>=set.length)return end();const it=set[k],K=`<p class="kick">Check · ${k+1} of ${set.length} · no hints</p><h2>${it.h||'Your call'}</h2>`;
+   const cb=(ok,why)=>{res.push({ok,h:it.h||it.q,why:why||it.why});k++;one();};
+   if(it.run)it.run(K,cb);else askItem(it,`Check · ${k+1} of ${set.length} · no hints`,'check',ok=>cb(ok));};
+  const end=()=>{const right=res.filter(c=>c.ok).length;
+   if(right>=set.length-1||set===B){log.check=res;go();return;}
+   shell(`<div class="done"><p class="kick">Check</p><div class="big">${right} of ${set.length}</div><h2>Almost! Let's look at what slipped.</h2></div><div class="panel"><ul class="steps">${res.filter(c=>!c.ok).map(c=>`<li>✗ <b>${c.h}${/[?.!]$/.test(c.h)?'':'.'}</b> ${c.why}</li>`).join('')}</ul></div><p class="say">Now a <mark>new set</mark> of six. Same skill, new jobs.</p>`,'Try the new set');
+   $('#next').onclick=()=>{set=B;k=0;res=[];log.tries=2;one();};};
+  one();});}
+function checkList(){return `<div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} <b>${c.h}${/[?.!]$/.test(c.h)?'':'.'}</b> ${c.why}</li>`).join('')}</ul></div>`;}
+const checkRight=()=>log.check.filter(c=>c.ok).length;
 const BENCH=[
  {a:'The saw',b:[2,62,42,20],t:'The saw hangs off the edge.',f:'Lay it flat, teeth away from you, back from the edge. A falling saw cuts feet.'},
  {a:'The glass of water',b:[26,38,8,20],t:'Water next to a power tool.',f:'Water and power tools never mix. Drinks stay off the bench.'},
@@ -606,22 +653,59 @@ S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p clas
  <p class="cmd">What should Moshe do?</p><div class="who" style="grid-template-columns:1fr"><button data-pk="0">Wrap more tape around it so it holds.</button><button data-pk="1">Stop, unplug it and tell the teacher.</button><button data-pk="2">Finish the hole fast, then tell the teacher.</button></div><p class="fb" id="fb"></p>`);
  pickRow(0,1,'Yes! A cut cord can shock you. Stop, unplug, tell. Never use a broken tool.',{0:'Not yet. Tape can\'t fix a cut cord. It can still shock him!',2:'Not yet. One more hole could be one shock too many!'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Four jobs. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
 const CHECKS=[
  {h:'The right gear',gear:'power',why:'The power sander needs all three: glasses for chips, ear muffs for the noise, a mask for the dust.'},
  {h:'Carry the chisel',img:'px-chisel',s:'You need to carry this <mark>chisel</mark> to your bench.',q:'How do you carry it?',t:['Blade down, at your side.','In your back pocket.','Blade up, near your face.'],r:0,why:'Blade down, at your side, just like the knife! In a pocket, it stabs you. Blade up, it can reach your face.'},
  {h:'Press START',insp:{me:true,board:false,bench:true,floor:false},why:'This time the board was loose and the cord ran across the floor. Check all five before START.',whyOk:'Safe on the first START. You checked all five.'},
  {h:'Someone is hurt',s:'Oh no! Yaakov <mark>cut his finger</mark> at the next bench.',q:'What do you do first?',t:['Tell Rabbi Gold right away.','Finish your cut, then help.','Look for a bandage in the cabinet.'],r:0,why:'Tell Rabbi Gold first, and fast! He knows what to do.'}];
-CHECKS.forEach((c,i)=>S.push(()=>{const K=`<p class="kick">Check · ${i+1} of ${CHECKS.length} · no hints</p><h2>${c.h}</h2>`;
- if(c.insp){shell(K+`<p class="say">A brand-new setup. Make it safe on the <mark>very first</mark> START.</p><div id="sim"></div>`);inspEx($('#sim'),c.insp,'check',ok=>{log.check.push({ok,why:ok?c.whyOk:c.why,h:c.h});go();});return;}
- if(c.gear){shell(K+`<p class="say">Dovi has a big board to sand. The power sander is <mark>loud</mark> and <mark>dusty</mark>.</p><div id="gear"></div>`);gearEx($('#gear'),c.gear,'check',ok=>{log.check.push({ok,why:c.why,h:c.h});setTimeout(go,350);});return;}
- shell(K+`${c.img?`<figure class="photo sm">${pic(c.img)}</figure>`:''}<p class="say">${c.s}</p><p class="cmd">${c.q}</p><div class="who" style="grid-template-columns:1fr">${c.t.map((t,j)=>`<button data-pk="${j}">${t}</button>`).join('')}</div><p class="fb" id="fb"></p>`);
- pickRow(0,c.r,'','',ok=>{log.check.push({ok,why:c.why,h:c.h});setTimeout(go,350);},true);}));
+const asRun=c=>c.insp?{h:c.h,run:(K,cb)=>{shell(K+`<p class="say">A brand-new setup. Make it safe on the <mark>very first</mark> START.</p><div id="sim"></div>`);inspEx($('#sim'),c.insp,'check',ok=>cb(ok,ok?c.whyOk:c.why));}}
+ :c.gear?{h:c.h,run:(K,cb)=>{shell(K+`<p class="say">${c.gs||'Dovi has a big board to sand. The power sander is <mark>loud</mark> and <mark>dusty</mark>.'}</p><div id="gear"></div>`);gearEx($('#gear'),c.gear,'check',ok=>setTimeout(()=>cb(ok,c.why),350));}}
+ :{h:c.h,img:c.img,s:c.s,q:c.q,t:c.t,r:c.r,why:c.why};
+practice([
+ {name:'Gear and setup',items:[
+  {h:'First cut',img:'px-safety-glasses',s:'Rabbi Gold hands Dovi these.',q:'When do they go on?',t:['Before the first cut','After dust gets in his eye','Only for big saws'],r:0,why:'Chips fly on the very first cut. Glasses go on before you start.'},
+  {h:'Loud saw',img:'px-ear-muffs',s:'The table saw is about to start.',q:'What do these protect?',t:['His ears','His eyes','His hands'],r:0,why:'Ear muffs block loud noise. Too much noise hurts ears for good.'},
+  {h:'Big sanding job',img:'wood-dust-mask',s:'Dovi will sand a big board.',q:'Why the mask?',t:['It keeps dust out of his lungs','It keeps his face warm','It looks cool'],r:0,why:'Sanding makes fine dust. The mask keeps it out of your lungs.'},
+  {h:'Ready to drill?',img:'wood-board-loose',s:'Shmuel wants to drill this board.',q:'What is wrong?',t:['It is not clamped','It is the wrong color','It is too smooth'],r:0,why:'A loose board slips or spins. Clamp it first.'},
+  {h:'On the bench',img:'wood-water-by-sander',q:'What has to go?',t:['The cup of water','The sander','The board'],r:0,why:'Water and power tools never mix. Drinks stay off the bench.'},
+  {h:'Music instead?',img:'px-music-headphones',s:'Avi wears music headphones, not ear muffs.',q:'Is that OK?',t:['No. They add sound, not block it','Yes. They cover his ears'],r:0,why:'Music headphones make more noise, not less. Ear muffs only.'}]},
+ {name:'The five checks',items:[
+  {h:'What comes next?',s:'Me, board, ___, floor, teacher.',q:'Which check is missing?',t:['Bench','Tools','Snack'],r:0,why:'Me, board, bench, floor, teacher. Five checks, in that order.'},
+  {h:'Which check?',img:'wood-cord-on-floor',q:'This problem fails which check?',t:['Floor','Me','Board'],r:0,why:'A cord across the floor is a trip danger. That is the floor check.'},
+  {h:'Press START?',s:'Glasses on. Board clamped. Bench clear. Floor clear.',q:'Can Dovi press START?',t:['Not yet. Ask the teacher','Yes, go!','Yes, if he is quick'],r:0,why:'The last check is the teacher. Always ask first.'},
+  {h:'Long sleeves',s:'Moshe\'s long sleeves hang loose near the drill.',q:'What does he do?',t:['Roll them to the elbow','Hold them with one hand','Drill very carefully'],r:0,why:'A spinning tool can grab a loose sleeve and pull your arm in.'},
+  {h:'Sawdust pile',s:'Sawdust is piled up on the bench.',q:'How does it go?',t:['Sweep it off with a brush','Blow it away hard','Leave it there'],r:0,no:{1:'Blowing sends dust right into eyes.'},why:'Use a brush. A clear bench is a safe bench.'},
+  {h:'Teacher steps out',s:'Rabbi Gold leaves the room for a minute.',q:'Can Yaakov use the drill?',t:['No. Wait for the teacher','Yes, he knows how'],r:0,why:'No teacher in the room means no tools. Wait.'}]},
+ {name:'Think like a builder',items:[
+  {h:'Strange noise',s:'The drill starts to make a grinding sound.',q:'What first?',t:['Let go of the switch and stop','Push harder','Keep going to see'],r:0,why:'A strange sound means something is wrong. Stop, then tell.'},
+  {h:'A near miss',s:'A board flies off the bench. Nobody is hurt.',q:'What now?',t:['Stop and tell Rabbi Gold','Pick it up and keep going','Laugh it off'],r:0,why:'Tell about near misses too. The teacher finds out why it happened.'},
+  {h:'Pass the hammer',s:'Your friend asks, "Toss me the hammer!"',q:'What do you do?',t:['Walk it over, handle first','Toss it gently','Slide it on the floor'],r:0,why:'Never throw a tool. Hand it over, handle first.'},
+  {h:'Wet hands',s:'You just washed your hands. They are still wet.',q:'Can you plug in the sander?',t:['Dry them first','Yes, quickly','Use one finger'],r:0,why:'Wet hands and electricity can shock you. Dry hands, always.'},
+  {h:'Who\'s right?',s:'Eli: "Glasses only for power tools." Natan: "Glasses for every tool."',q:'Who\'s right?',t:['Natan','Eli'],r:0,why:'A hand saw and a chisel throw chips too. Glasses for every tool.'},
+  {h:'Crowded bench',s:'Three boys crowd one bench.',q:'Where do you drill?',t:['Wait for your own clear spot','Squeeze in','Reach over their arms'],r:0,why:'You need room to move. Wait for a clear spot.'}]}
+],{h:'Fifteen jobs, three levels',s:'You know the five checks. Now make them <mark>fast and sure</mark>. Each level is a little harder.'});
+mixed([
+ {from:'From home',h:'In the kitchen',s:'A sharp knife sits on the edge of the counter.',q:'Safest move?',t:['Push it back, blade away','Leave it there','Grab it by the blade'],r:0,why:'Same idea as the shop: sharp things stay away from edges and hands.'},
+ {from:'Today',h:'Quiet but dusty',img:'wood-sanding-block-hands',s:'Dovi sands by hand with a block. No machine.',q:'Which gear?',t:['Glasses and a mask','Ear muffs only','No gear'],r:0,why:'Hand sanding is quiet but dusty. Glasses and a mask.'},
+ {from:'Today',h:'Done for the day',s:'You finish with the drill.',q:'What now?',t:['Unplug it and put it away','Leave it on the bench, plugged in','Hand it to a friend, still on'],r:0,why:'A tool you\'re done with gets unplugged and put away.'},
+ {from:'From home',h:'Helping Abba',s:'Abba will drill a hole to hang a picture.',q:'What do you do?',t:['Stand back and wear glasses if you help','Hold the wall right by the bit','Plug in a second drill'],r:0,why:'The same rules work at home. Stand back, protect your eyes.'}
+],{h:'Mix it up',s:'Shop rules work <mark>everywhere</mark>. Four quick ones, home and shop.'});
+checkSets(
+ CHECKS.map(asRun).concat([
+  {h:'Ear muffs slip',s:'Your ear muffs fall off while the saw is running.',q:'What now?',t:['Step back and put them on','Keep cutting, it\'s short','Ask a friend to hold them'],r:0,why:'Step back, gear on, then go on. Never work without it.'},
+  {h:'Foggy glasses',s:'Your glasses fog up in the middle of a cut.',q:'What do you do?',t:['Stop, clear them, then go on','Lift them up and keep cutting','Squint and finish'],r:0,why:'If you can\'t see, you stop. Clear them, then go on.'}]),
+ [asRun({h:'The right gear',gear:'saw',gs:'Dovi will cut a board on the <mark>table saw</mark>. It is <mark>very loud</mark>.',why:'Glasses and ear muffs. A table saw throws chips and is super loud.'}),
+  {h:'Bench check',s:'A saw hangs off the edge of the bench.',q:'How do you fix it?',t:['Lay it flat, back from the edge','Hang it a little lower','Leave it'],r:0,why:'A falling saw cuts feet. Flat, teeth away, back from the edge.'},
+  {h:'The five checks',s:'Me, board, bench, floor, ___.',q:'What is the last check?',t:['Teacher','Tools','Trash'],r:0,why:'Last of all, ask the teacher.'},
+  {h:'Stuck switch',s:'The sander\'s switch sticks. It won\'t turn off.',q:'What do you do?',t:['Unplug it and tell the teacher','Hold the switch off','Keep sanding'],r:0,why:'Unplug a broken tool, then tell. Never use it again until it\'s fixed.'},
+  {h:'Hand tools too?',s:'Today you only use a hand saw. No power.',q:'Glasses?',t:['Yes. Chips still fly','No. It isn\'t a power tool'],r:0,why:'Every tool can throw chips. Glasses, always.'},
+  {h:'A friend is hurt',s:'Your friend\'s finger is bleeding a little.',q:'What first?',t:['Tell Rabbi Gold','Wipe it on his shirt','Keep working'],r:0,why:'Tell the teacher first, and fast.'}]);
 
-S.push(()=>{const right=log.check.filter(c=>c.ok).length;
- shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 4</div><h2>${right==4?'You are ready for the shop!':right==3?'Almost there!':'Let\'s go over it once more.'}</h2></div>
+S.push(()=>{const right=checkRight(),n=log.check.length,pass=right>=n-1;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of ${n}</div><h2>${pass?'You are ready for the shop!':'Let\'s go over it once more with Rabbi Gold.'}</h2></div>
+ <div class="card-made"><p class="kick">You made this</p><h3>My shop safety card</h3><ol><li>Me: glasses on, sleeves up, gear for the job</li><li>Board: clamped tight</li><li>Bench: clear, no drinks</li><li>Floor: no cords, no mess</li><li>Teacher: ask, then START</li></ol><p class="tag">Practice: ${log.practice} right · Check: ${right} of ${n}${log.tries>1?' on the new set':''}</p></div>
  <div class="opening"><img src="${RB}" alt="${RBA}"><div class="goal"><b>Before START:</b> me, board, bench, floor, teacher. Every time, every tool.</div></div>
- <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} <b>${c.h}${/[?.!]$/.test(c.h)?'':'.'}</b> ${c.why}</li>`).join('')}</ul></div>
+ ${checkList()}
  <div class="goal"><b>I can</b> dress and set up safely before I use any tool.</div>
  <div class="panel"><h3>At home, with a grown-up</h3><p>Find three things at home that need care: something sharp, something loud and something with a cord. Tell your grown-up how you stay safe with each one. Do not plug in or switch on anything.</p></div>
  <p class="tag">Tomorrow: me, board, bench, floor, teacher comes back as a warm-up. Next lesson: Measure Twice.</p>
@@ -1409,7 +1493,7 @@ function home(){app.innerHTML=`<header class="band hero"><div class="wrap" style
 
 const LESSONS={'safety-first':[1,()=>buildSafety()],'measure-twice':[2,()=>buildMeasure()],'mark-square':[3,()=>buildSquare()],'sand-grain':[4,()=>buildSand()],'hammer-nail':[5,()=>buildNail()],'pilot-holes':[6,()=>buildScrew()],'book-stand':[7,()=>buildStand()],'kiosk':[2,()=>buildKiosk(),'crew']};
 const CRSE={wood:['Woodshop Basics',7],crew:['Canteen Crew',6]};
-function route(){const h=location.hash.slice(1),L=LESSONS[h];if(!L)document.body.classList.remove('crew');if(L){S.length=0;idx=0;LNUM=L[0];[CNAME,CTOT]=CRSE[L[2]||'wood'];document.body.classList.toggle('crew',L[2]=='crew');have.clear();log.you=[];log.check=[];L[1]();S[0]();}else home();}
+function route(){const h=location.hash.slice(1),L=LESSONS[h];if(!L)document.body.classList.remove('crew');if(L){S.length=0;idx=0;LNUM=L[0];[CNAME,CTOT]=CRSE[L[2]||'wood'];document.body.classList.toggle('crew',L[2]=='crew');have.clear();log.you=[];log.check=[];log.practice=0;log.tries=1;L[1]();S[0]();}else home();}
 window.addEventListener('hashchange',route);route();
 /* hook for the 2.0 gallery capture tool (docs/v2-gallery); does nothing on its own */
 window.__rr={lessons:()=>Object.entries(LESSONS).map(([id,v])=>({id,n:v[0],c:v[2]||'wood'})),n:()=>S.length,show:i=>{idx=i;window.__r=null;S[i]();window.scrollTo(0,0);},hook:()=>{const P=pickRow;pickRow=function(a,r,...x){window.__r=r;return P.call(this,a,r,...x);};go=function(){};}};
