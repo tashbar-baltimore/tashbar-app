@@ -120,10 +120,12 @@
     /* the near island he stands on, the crane, the boy and Reb Ezra */
     V.chain = new T.Group(); sc.add(V.chain);
     /* round 10: THE STORM (stakes he can see): dark cloud creeps up behind him while a gap is open; every right beam pushes it back, a quick one pushes it further. It never reaches him. */
-    V.storm = new T.Group(); V.stormP = []; var STC = ['#3a4252', '#4d5668', '#626c80', '#2f3644']; for (var si = 0; si < 16; si++) { var tier = si < 6 ? 0 : si < 12 ? 1 : 2, sp0 = puff(T, (tier === 2 ? 5 : 8) + r() * 5, tier === 2 ? 0.75 : 0.95); sp0.material.color.set(STC[(si + tier) % 4]); sp0.position.set(-r() * 12 + (tier === 2 ? 2 : 0), tier === 0 ? 1 + r() * 2 : tier === 1 ? 3.5 + r() * 3 : 6 + r() * 2, -2 - r() * 4); V.storm.add(sp0); V.stormP.push(sp0); }   /* a dark base, a rolling middle, lighter tops */
+    V.storm = new T.Group(); V.stormP = []; var STC = ['#3a4252', '#4d5668', '#626c80', '#2f3644']; for (var si = 0; si < 16; si++) { var tier = si < 6 ? 0 : si < 12 ? 1 : 2, sp0 = puff(T, (tier === 2 ? 5 : 8) + r() * 5, tier === 2 ? 0.75 : 0.95); sp0.material.color.set(tier === 2 ? (si % 2 ? '#9aa3b8' : '#7d879c') : STC[(si + tier) % 4]);   /* round 12: a dark core with lit tops */ sp0.position.set(-r() * 12 + (tier === 2 ? 2 : 0), tier === 0 ? 1 + r() * 2 : tier === 1 ? 3.5 + r() * 3 : 6 + r() * 2, -2 - r() * 4); V.storm.add(sp0); V.stormP.push(sp0); }   /* a dark base, a rolling middle, lighter tops */
     var rc = document.createElement('canvas'); rc.width = 64; rc.height = 256; var rx = rc.getContext('2d'), rr0 = rnd0(9); for (var ri = 0; ri < 70; ri++) { rx.strokeStyle = 'rgba(200,214,235,' + (0.25 + rr0() * 0.4).toFixed(2) + ')'; rx.lineWidth = 1 + rr0(); var rxx = rr0() * 64, ryy = rr0() * 256; rx.beginPath(); rx.moveTo(rxx, ryy); rx.lineTo(rxx - 3, ryy + 18 + rr0() * 14); rx.stroke(); }
     V.rainTex = new T.CanvasTexture(rc); V.rainTex.wrapS = V.rainTex.wrapT = T.RepeatWrapping; V.rainTex.repeat.set(3, 1.5);
-    var rain = new T.Mesh(new T.PlaneGeometry(13, 14), new T.MeshBasicMaterial({ map: V.rainTex, transparent: true, opacity: 0.55, depthWrite: false, fog: false })); rain.position.set(-5.5, -5, -2.5); V.storm.add(rain);   /* rain falling out of it */
+    var rain = new T.Mesh(new T.PlaneGeometry(13, 14), new T.MeshBasicMaterial({ map: V.rainTex, transparent: true, opacity: 0.85, depthWrite: false, fog: false })); rain.position.set(-5.5, -5, -1.5); rain.rotation.z = -0.18; V.storm.add(rain);
+    V.rainBoy = new T.Mesh(new T.PlaneGeometry(6, 9), new T.MeshBasicMaterial({ map: V.rainTex, transparent: true, opacity: 0, depthWrite: false, fog: false })); V.rainBoy.rotation.z = -0.18; V.rainBoy.position.z = 1.4; V.chain.add(V.rainBoy);   /* rain on the boy when the storm reaches him */
+    V.sunL = null; sc.children.forEach(function (c) { if (c.isDirectionalLight && !V.sunL) V.sunL = c; }); V.sunI = V.sunL ? V.sunL.intensity : 0;   /* rain falling out of it */
     V.flash = new T.Sprite(new T.SpriteMaterial({ map: V.glowTex, color: '#dfe8ff', transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, fog: false })); V.flash.scale.set(10, 10, 1); V.flash.position.set(-4, 3, -1.5); V.storm.add(V.flash);
     V.storm.visible = false; V.chain.add(V.storm); V.stormD = 9;
     /* THE GOAL (D5: he always sees where he is going): the market island with a lit beacon waits on the horizon from the first fact and comes closer with every beam */
@@ -229,7 +231,7 @@
     var S = V.S, T = V.T, a = Number(it.a), r = Math.random;
     var w = 4.6 + r() * 3.2; V.gap = { w: w, u: a > 0 ? w / a : 0, a: a, it: it };
     if (a === 0) V.gap.w = 0.35;
-    if ((V.stones || 0) === 10 && !V.surged && V.mode !== 'place' && !V.reduce) { V.surged = 1; V.gustN = 3; V.stormD = Math.max(3, (V.stormD || 6) - 2.5); V.flashT = 0; try { V.api.sound('sfx-rain-thunder', { vol: 0.5 }); } catch (e) {} }   /* round 11: THE SURGE, a beat in the middle of the round: the storm lunges and the next 3 gaps sway */
+    if ((V.stones || 0) === 10 && !V.surged && V.mode !== 'place' && !V.reduce) { V.surged = 1; V.gustN = 3; V.stormD = Math.max(3, (V.stormD || 6) - 2.5); V.flashT = 0; V.darkT = 1.5; if (V.storm) V.storm.position.x += 4; try { V.api.sound('sfx-rain-thunder', { vol: 0.5 }); } catch (e) {} }   /* round 11: THE SURGE, a beat in the middle of the round: the storm lunges and the next 3 gaps sway */
     V.windy = !V.reduce && a > 0 && ((V.gustN || 0) > 0 || ((V.stones || 0) >= 12 ? (V.stones || 0) % 3 === 0 : (V.stones || 0) % 6 === 3)); if (V.gustN > 0) V.gustN--;   /* every sixth gap is windy: the far island bobs (motion, not a trick: the gap is the same width) */
     var len = 8 + r() * 3, great = V.stones >= 17;
     if (V.farIsl) { V.chain.remove(V.farIsl); }
@@ -241,7 +243,7 @@
     V.bank.position.set(V.edge + 0.3, -3.2, 0);   /* mist in the gorge, below the beam's line */
   }
   function pier(S) { var T = V.T, g = new T.Group(); var col = S.mesh(new T.CylinderGeometry(1.15, 0.55, 40, 12), 'granite', 3, 14); col.position.y = -20.9; artTex('game-tex-cliffrock', 3, 14).onLoad(col.material); g.add(col); if (!V.banTex) { var bc = document.createElement('canvas'); bc.width = 64; bc.height = 160; var bx = bc.getContext('2d'), rb = rnd0(5); bx.fillStyle = '#2f6fb5'; bx.fillRect(0, 0, 64, 160); for (var bi = 0; bi < 40; bi++) { bx.fillStyle = 'rgba(255,255,255,' + (rb() * 0.06).toFixed(3) + ')'; bx.fillRect(0, rb() * 160, 64, 1 + rb() * 2); } bx.fillStyle = '#f0a224'; bx.fillRect(0, 128, 64, 14); bx.beginPath(); bx.moveTo(0, 150); bx.lineTo(32, 160); bx.lineTo(64, 150); bx.lineTo(64, 160); bx.lineTo(0, 160); bx.fill(); bx.clearRect(0, 150, 64, 10); bx.fillStyle = '#2f6fb5'; bx.beginPath(); bx.moveTo(0, 150); bx.lineTo(32, 158); bx.lineTo(64, 150); bx.lineTo(64, 142); bx.lineTo(0, 142); bx.fill(); V.banTex = new T.CanvasTexture(bc); V.banTex.colorSpace = T.SRGBColorSpace; }
-    var ban = new T.Mesh(new T.PlaneGeometry(1.1, 2.8), new T.MeshStandardMaterial({ map: V.banTex, transparent: true, roughness: 0.85, side: T.DoubleSide })); ban.position.set(0, -2.3, 0.87); g.add(ban);   /* one painted cloth banner: blue with a gold band */ var cap = S.mesh(new T.CylinderGeometry(1.45, 1.3, 0.5, 14), 'granite', 4, 0.4); cap.position.y = -0.25; artTex('game-tex-cliffrock', 4, 0.4).onLoad(cap.material); g.add(cap); var cap2 = S.mesh(new T.CylinderGeometry(1.3, 1.15, 0.34, 14), 'granite', 4, 0.4); cap2.position.y = -0.66; artTex('game-tex-cliffrock', 4, 0.4).onLoad(cap2.material); g.add(cap2);   /* round 10: round rock caps that follow the column (no square log caps, no band) */ g.userData.len = 2.4; g.userData.pier = true; return g; }
+    var ban = new T.Mesh(new T.PlaneGeometry(1.1, 2.8), new T.MeshStandardMaterial({ map: V.banTex, transparent: true, roughness: 0.85, side: T.DoubleSide })); ban.position.set(0, -2.3, 0.87); g.add(ban);   /* one painted cloth banner: blue with a gold band */ var cap = S.mesh(new T.CylinderGeometry(1.45, 1.3, 0.5, 14), 'granite', 4, 0.4); cap.position.y = -0.25; artTex('game-tex-cliffrock', 4, 0.4).onLoad(cap.material); g.add(cap); var cap2 = S.mesh(new T.CylinderGeometry(1.3, 1.15, 0.34, 14), 'granite', 4, 0.4); cap2.position.y = -0.66; artTex('game-tex-cliffrock', 4, 0.4).onLoad(cap2.material); g.add(cap2);   /* round 10: round rock caps that follow the column (no square log caps, no band) */ var moss = S.mesh(new T.CylinderGeometry(1.55, 1.5, 0.22, 16), 'meadow', 2, 0.3); moss.position.y = 0.06; g.add(moss);   /* round 12: a grass top like the islands, so the cap is not a stump */ g.userData.len = 2.4; g.userData.pier = true; return g; }
   /* the beam he answered: planks of his number, cut to this gap's plank size */
   /* the colour of plank j of the right beam (the card's colours: first number blue, second gold) */
   function colAt(it, j) { var ps = parts(it, Number(it.a), true), k = 0; for (var i = 0; i < ps.length; i++) { k += ps[i][0]; if (j < k) return ps[i][1]; } return GOLD; }
@@ -274,8 +276,8 @@
     /* the camera dollies along the chain from the side, so the beam's length reads at a glance; a view offset puts the gap in the free
        part of the screen (left of the pad and under the card on a Chromebook, between the card and the pad on a phone) */
     var cam = V.S.camera, W0 = V.S.canvas.clientWidth || 1366, H0 = V.S.canvas.clientHeight || 768, asp = W0 / H0, wide = asp >= 1.2, gw = V.gap ? V.gap.w : 6;
-    var miss = V.b && !V.b.ok, hit = V.b && V.b.ok && !V.b.big, lm = miss && V.b.rest > 0, fx = wide ? 0.34 : (hit ? 0.62 : 0.5), fy = wide ? (lm ? 0.75 : 0.69) : V.fin ? 0.6 : freeBand(V.S.canvas).mid + (lm ? 0.04 : 0),   /* the phone finale sits lower: no empty half */   /* a long miss sits lower, so its tail stays under the card */ fw = wide ? 0.62 : 0.98;   /* a miss: the camera moves in so the gap fills the free area; a right landing: it leans in on the bridge */   /* the free area's centre and width, as parts of the screen */
-    var span = Math.max(gw, V.b && V.b.g ? V.b.g.userData.len : 0), back = miss || hit ? 0 : V.pull > 0 ? 26 : Math.min(9, V.prevSpan || 0), need = (Math.max(span, miss ? 4 : 6) + back + (miss ? (wide ? 3.5 : 4.5) : hit ? (wide ? 5 : 3) : wide ? 10 : 5)) / fw, fovH = 2 * Math.atan(Math.tan(cam.fov * Math.PI / 360) * asp), d = need / 2 / Math.tan(fovH / 2);
+    var miss = V.b && !V.b.ok, hit = V.b && V.b.ok && !V.b.big, lm = miss && V.b.rest > 0, fx = wide ? 0.34 : 0.5, fy = wide ? (lm ? 0.75 : 0.69) : V.fin ? 0.6 : freeBand(V.S.canvas).mid + (lm ? 0.04 : 0),   /* the phone finale sits lower: no empty half */   /* a long miss sits lower, so its tail stays under the card */ fw = wide ? 0.62 : 0.98;   /* a miss: the camera moves in so the gap fills the free area; a right landing: it leans in on the bridge */   /* the free area's centre and width, as parts of the screen */
+    var span = Math.max(gw, V.b && V.b.g ? V.b.g.userData.len : 0), back = miss || hit ? 0 : V.pull > 0 ? 26 : Math.min(9, V.prevSpan || 0), need = (Math.max(span, miss ? 4 : 6) + back + (miss ? (wide ? 3.5 : 4.5) : hit ? (wide ? 5 : 4.5) : wide ? 10 : 6.5)) / fw, fovH = 2 * Math.atan(Math.tan(cam.fov * Math.PI / 360) * asp), d = need / 2 / Math.tan(fovH / 2);
     var tx = V.fin && V.last ? V.last.x0 - 2 : V.edge + (span - back) / 2 + (V.swoop > 0 ? Math.sin(V.swoop * Math.PI) * 1.5 : 0); V.pull = Math.max(0, (V.pull || 0) - dt);
     V.cx += (tx - V.cx) * Math.min(1, dt * (V.reduce ? 20 : 3.2)); V.cd += (d - V.cd) * Math.min(1, dt * 2.5);
     var kick = V.kick > 0 ? Math.sin(V.kick * 70) * V.kick * 0.5 : 0; V.kick = Math.max(0, V.kick - dt);
@@ -302,12 +304,17 @@
       V.stormP.forEach(function (q, qi) { q.material.rotation = Math.sin(t * 0.3 + qi) * 0.15; q.position.y += Math.sin(t * 0.8 + qi * 1.7) * dt * 0.3; });
       var near = Math.max(0, 1 - (V.stormD - 3) / 6);   /* 0 far ... 1 at its closest */
       V.flashT = (V.flashT || 0) - dt; if (near > 0.4 && V.flashT <= 0) { V.flashT = 2.5 + Math.random() * 3; V.flash.material.opacity = 0.9; try { V.api.sound('sfx-thunder-1', { vol: 0.25 + near * 0.3 }); } catch (e) {} }
-      V.flash.material.opacity = Math.max(0, V.flash.material.opacity - dt * 3); if (V.rainTex) V.rainTex.offset.y += dt * 1.6; }
-    var D = V.demo; if (D) { D.t += dt; var dk = Math.max(0, D.t);
+      V.flash.material.opacity = Math.max(0, V.flash.material.opacity - dt * 3); if (V.rainTex) V.rainTex.offset.y += dt * 1.6;
+      V.stormNear = V.fin ? 0 : near0; V.darkT = Math.max(0, (V.darkT || 0) - dt); V.flareT = Math.max(0, (V.flareT || 0) - dt * 1.5);
+      if (V.sunL) V.sunL.intensity = V.sunI * (1 - 0.3 * V.stormNear - (V.darkT > 0 ? 0.45 * Math.min(1, V.darkT) : 0));   /* the light drops as it nears, and hard during a surge */
+      if (V.rainBoy) { var bx1 = V.boy ? V.boy.position.x : V.edge - 1.3; V.rainBoy.position.x = bx1 - 0.5; V.rainBoy.position.y = 2; V.rainBoy.material.opacity = Math.max(0, (near0 - 0.75) * 3) * 0.8; } }
+    else if (V.sunL && V.sunL.intensity !== V.sunI) V.sunL.intensity = V.sunI;
+    if (V.gusts && V.gusts.length) V.gusts = V.gusts.filter(function (gq) { gq.t += dt; gq.s.position.x -= dt * gq.v; gq.s.position.y += dt * 0.6; gq.s.material.opacity = Math.max(0, 0.9 - gq.t * 1.1); if (gq.t > 0.85) { V.chain.remove(gq.s); return false; } return true; });   /* the storm torn back: puffs fly left */
+    var D = V.demo; if (D) { D.t += dt; var dk = Math.max(0, D.t); D.g.visible = D.t >= 0; tilt(V.boy, D.t >= 0 ? -0.08 : 0);   /* hidden until it swings; the boy leans toward the gap while it plays */
       if (dk < 0.45 && !D.k) D.g.rotation.z = 0.55 * (1 - easeIn(dk / 0.45)) - 0.35 * easeIn(dk / 0.45);
       else if (dk < 0.45) D.g.rotation.z = 0.55 * (1 - easeIn(dk / 0.45));
-      else if (!D.k) { var df = Math.min(1, (dk - 0.45) / 0.9); D.g.rotation.z = -0.35 - 0.3 * df; D.g.position.y = 0.02 - 2.4 * df * df; D.g.children.forEach(function (c) { if (c.material) c.material.opacity = 0.5 * (1 - df); }); if (df >= 1) { V.chain.remove(D.g); D.g = ghost(D.it, Number(D.it.a)); D.k = 1; D.t = 0; } }   /* too short falls ... */
-      else { var dz = dk - 0.45; if (dz < 0) D.g.rotation.z = 0.55; else { D.g.rotation.z = 0; if (!D.hit) { D.hit = 1; try { V.api.sound('sfx-thunk', { vol: 0.35 }); } catch (e) {} } var fo = Math.min(1, Math.max(0, dz - 0.7) / 0.5); D.g.children.forEach(function (c) { if (c.material) c.material.opacity = 0.5 * (1 - fo); }); if (fo >= 1) demoEnd(); } } }   /* ... the right length fits, clicks, and fades */
+      else if (!D.k) { var df = Math.min(1, (dk - 0.45) / 0.9); D.g.rotation.z = -0.35 - 0.3 * df; D.g.position.y = 0.02 - 2.4 * df * df; D.g.children.forEach(function (c) { if (c.material) c.material.opacity = 0.8 * (1 - df); }); if (df >= 1) { V.chain.remove(D.g); D.g = ghost(D.it, Number(D.it.a)); D.k = 1; D.t = 0; } }   /* too short falls ... */
+      else { var dz = dk - 0.45; if (dz < 0) D.g.rotation.z = 0.55; else { D.g.rotation.z = 0; if (!D.hit) { D.hit = 1; try { V.api.sound('sfx-thunk', { vol: 0.35 }); } catch (e) {} } var fo = Math.min(1, Math.max(0, dz - 0.7) / 0.5); D.g.children.forEach(function (c) { if (c.material) c.material.opacity = 0.8 * (1 - fo); }); if (fo >= 1) demoEnd(); } } }   /* ... the right length fits, clicks, and fades */
     var B = V.b; if (B) { B.t += dt; var sw = 0.12, land = sw + 0.38;
       if (B.t < sw) B.g.rotation.z = 0.55 + Math.sin(B.t / sw * Math.PI) * 0.05;   /* the saw's zip: it lifts a little */
       else if (B.t < land) { var kk = easeIn((B.t - sw) / (land - sw)); B.g.rotation.z = 0.55 * (1 - kk) + B.rest * kk; B.g.position.y = 0.02 + 0.5 * (1 - kk); }
@@ -334,7 +341,7 @@
       if (gw0 && V.goal.visible) { var cm = V.S.camera, gv = V.goal.position.clone().project(cm), gd = cm.position.distanceTo(V.goal.position), hw = gd * Math.tan((cm.fov || 50) * Math.PI / 360);   /* round 10: on a Chromebook keep the goal in the clear column between the card and the keys */
         if (gv.x < 0.26 || gv.x > 0.42) V.goal.position.x += (Math.min(0.42, Math.max(0.26, gv.x)) - gv.x) * hw * (cm.aspect || 1.78);
         if (gv.y < 0.02 || gv.y > 0.3) V.goal.position.y += (Math.min(0.3, Math.max(0.02, gv.y)) - gv.y) * hw; }
-      if (V.beacon) { V.beacon.material.opacity = 0.55 + 0.3 * V.goalP + 0.15 * Math.sin(t * 2.4); var bs = 6 + V.goalP * 3 + Math.sin(t * 2.4) * 0.4; V.beacon.scale.set(bs, bs, 1); } }
+      if (V.beacon) { V.beacon.material.opacity = (0.55 + 0.3 * V.goalP + 0.15 * Math.sin(t * 2.4)) * (1 - 0.7 * (V.stormNear || 0)) + (V.flareT > 0 ? V.flareT : 0);   /* round 12: the storm dims the goal's beacon; a right beam flares it back */ var bs = 6 + V.goalP * 3 + Math.sin(t * 2.4) * 0.4; V.beacon.scale.set(bs, bs, 1); } }
     if (V.rushT > 0 || (V.streaks && V.streaks.vis)) { if (!V.streaks) { V.streaks = []; for (var si = 0; si < 14; si++) { var sk = new V.T.Sprite(new V.T.SpriteMaterial({ map: V.glowTex, color: '#ffffff', transparent: true, opacity: 0, depthWrite: false, fog: false })); sk.scale.set(4 + Math.random() * 3, 0.07, 1); sk.userData.o = Math.random(); sk.userData.y = -0.5 + Math.random() * 4.5; sk.userData.z = 1 + Math.random() * 6; V.S.scene.add(sk); V.streaks.push(sk); } }
       V.rushT = Math.max(0, (V.rushT || 0) - dt); var ro = Math.min(1, V.rushT * 2); V.streaks.vis = ro > 0;
       V.streaks.forEach(function (sk) { var ph = (sk.userData.o + t * 1.6) % 1; sk.position.set((V.cx || 0) + 14 - ph * 30, sk.userData.y, sk.userData.z); sk.material.opacity = ro * 0.75 * Math.sin(ph * Math.PI); }); }
@@ -344,7 +351,7 @@
     if (V.fin) finTick(dt);
   }
   function impact(B) {
-    var api = V.api; V.kick = B.big ? 0.15 : B.ok && B.streak && B.streak % 5 === 0 ? 0.1 : B.ok ? 0.06 + Math.min(0.07, B.g.userData.len * 0.006) : 0.03;   /* round 9: a long beam lands heavier */
+    var api = V.api; V.kick = B.big ? 0.15 : B.ok && B.streak && B.streak % 5 === 0 ? 0.1 : B.ok ? 0.06 + Math.min(0.07, B.g.userData.len * 0.006) : B.rest > 0 ? 0.07 : 0.03;   /* round 9: a long beam lands heavier */
     if (!V.reduce) { V.dust = V.dust || []; var ends = B.ok ? [V.edge, V.edge + B.g.userData.len] : [V.edge]; ends.forEach(function (ex) { for (var q = 0; q < 3; q++) { var sp = puff(V.T, 1, 0.75); var d = { s: sp, t: 0, z: 0.9 + Math.random() * 0.6, y: -0.1 }; sp.position.set(ex + (Math.random() - 0.5) * 0.8, d.y, 0.9 - q * 0.9); V.chain.add(sp); V.dust.push(d); } }); } if (B.ok) V.freeze = V.reduce ? 0 : B.big ? 0.1 : B.streak && B.streak % 5 === 0 ? 0.07 : 0.05;   /* round 10: every right landing stops the world for a beat */
     if (V.reduce) V.kick = 0;
     try { api.sound('sfx-thunk', { vol: 0.9, rate: 0.92 + Math.min(10, B.streak || 0) * 0.025 }); } catch (e) {}
@@ -381,7 +388,8 @@
     if (V.birdImg && !V.reduce && res.stones % 4 === 2) later(function () { var T = V.T, tx0 = new T.Texture(V.birdImg); tx0.colorSpace = T.SRGBColorSpace; tx0.needsUpdate = true; V.flock = V.flock || []; for (var q = 0; q < 5; q++) { var sp = new T.Sprite(new T.SpriteMaterial({ map: tx0, transparent: true, depthWrite: false })); sp.scale.set(1.5, 1, 1); sp.position.set(V.farX + (Math.random() - 0.5) * 3, 0.8 + Math.random(), 0.5 - Math.random() * 1.5); V.chain.add(sp); V.flock.push({ s: sp, t: -q * 0.08, vx: -1.5 - Math.random(), vy: 1.6 + Math.random() * 0.8 }); } }, 380);
     var x0 = V.edge, st = res.streak || 0;
     V.fast = res.ms > 0 && res.ms < 3000 ? (V.fast || 0) + 1 : 0; var rush = !V.reduce && V.fast >= 3;   /* FLOW (runner games): three quick right answers in a row and he no longer stops: wind streaks, a faster run, a shorter wait */
-    V.stormD = Math.min(10, (V.stormD || 6) + (rush ? 2 : 1));   /* a right beam pushes the storm back */
+    V.stormD = Math.min(10, (V.stormD || 6) + (rush ? 2 : 1));
+    if (V.storm && V.storm.visible && !V.reduce) { V.flareT = 0.6; V.gusts = V.gusts || []; for (var gi = 0; gi < 6; gi++) { var gp0 = puff(V.T, 2 + Math.random() * 2, 0.9); gp0.material.color.set('#5a6478'); gp0.position.set(V.storm.position.x + Math.random() * 2, 1 + Math.random() * 5, -1.5); V.chain.add(gp0); V.gusts.push({ s: gp0, t: 0, v: 8 + Math.random() * 6 }); } }   /* a right beam pushes the storm back */
     if (rush) { V.rushT = 1.4; if (V.fast === 3) V.swoop = 1; if (V.fast === 3) try { V.api.sound('sfx-whoosh-2', { vol: 0.5 }); } catch (e) {} }
     if (!V.reduce && st >= 3) { V.kick = st >= 5 ? 0.12 : 0.07; }
     later(function () { try { V.api.sound('game-sfx-stone-2', { vol: 0.3, rate: 1 + Math.min(st, 12) * 0.05 }); } catch (e) {} }, 520);   /* each right answer in a row rings a little higher */
@@ -602,9 +610,9 @@
     V.demo = { it: it, g: ghost(it, Math.max(1, Math.floor(a * 0.55))), t: -0.6, k: 0 };
   }
   function ghost(it, v) {   /* round 11: a plain wood slab with no plank lines (nothing to count, so it never gives the answer away) */
-    var T = V.T, len = v === Number(it.a) ? V.gap.w : V.gap.w * 0.55, g = new T.Group(), m = plankMat(WOOD).clone(); m.transparent = true; m.opacity = 0.5; m.depthWrite = false;
+    var T = V.T, len = v === Number(it.a) ? V.gap.w : V.gap.w * 0.55, g = new T.Group(), m = plankMat(WOOD).clone(); m.transparent = true; m.opacity = 0.8; m.depthWrite = false; m.emissive = new T.Color('#fff4d8'); m.emissiveIntensity = 0.35;   /* round 12: warm wood with a soft light, not a grey stick */
     var sl = new T.Mesh(new T.BoxGeometry(len, 0.3, 1.5), m); sl.position.set(len / 2, 0, 0); g.add(sl); g.position.set(V.edge, 0.02, 0); g.rotation.z = 0.55; V.chain.add(g); return g; }
-  function demoEnd() { if (V && V.demo) { V.chain.remove(V.demo.g); V.demo = null; } }
+  function demoEnd() { if (V && V.demo) { V.chain.remove(V.demo.g); V.demo = null; tilt(V.boy, 0); } }
   function hud(R) {
     var k = window.TLK; if (!k || !R || R.mode === 'place' || !R.need) return '';
     var left = R.need - (R.stones || 0);
