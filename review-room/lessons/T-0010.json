@@ -278,8 +278,8 @@
     "q": "Why is Eli upset?",
     "choices": [
      "His pet is missing.",
-     "His boots got wet in the big puddle.",
-     "Hop scared Pickle into his shell."
+     "The tub has no water left.",
+     "He lost the pebbles."
     ],
     "answer": "His pet is missing.",
     "proof": [
@@ -431,7 +431,7 @@
    "q": "Why did Eli let Pickle go? Say it with proof.",
    "answers": [
     {
-     "t": "Eli saw that Pickle belonged in the pond",
+     "t": "The boys saw that Pickle wanted to go back to the pond",
      "ok": true
     },
     {
@@ -662,7 +662,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "14 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, shorter hook line and moral hint, balanced answer lengths."
+   "14 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, shorter hook line and moral hint, balanced answer lengths.",
+   "14 Dec 2026 upgrade review: every must-fix and should-fix applied."
   ]
  }
 }

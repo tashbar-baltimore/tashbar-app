@@ -173,7 +173,7 @@
      ],
      "proofAll": true,
      "partNote": "That shows he is well. Now find what he does when the game starts.",
-     "hint": "A boy with a cold does not run laps. Find how he seems in gym, and then what he does after school."
+     "hint": "Find how he seems in gym. Then find what he does after school."
     }
    }
   },
@@ -196,12 +196,12 @@
     "hint": "Read the list of things Natan noticed. Which one is about reading?",
     "pickHint": "Which thing would help a man who cannot see small print?",
     "twin": {
-     "text": "Zeidy Avraham still davens every morning by the window. He holds his sefer far from his face. Last week he called Shaya by his brother's name, and he laughed about it.",
+     "text": "Zeidy Avraham still davens every morning by the window. He holds his sefer far from his face. Last week he left his hat on the bench, and he laughed about it.",
      "q": "Which detail hints that Zeidy's eyes are getting weak?",
      "choices": [
       "How far away he keeps his sefer",
-      "How he mixes up Shaya's name",
-      "How he laughs at his own mistake"
+      "Where he left his hat",
+      "How he laughs about it"
      ],
      "answer": "How far away he keeps his sefer",
      "proof": [
@@ -343,11 +343,11 @@
      "text": "Baruch's trip money was due Friday. Yoni asked Rebbi to give a free trip to whoever sold the most raffle tickets. He made sure Baruch got the best corner, by the bakery. He never said one word about money.",
      "q": "This is the turning point. What makes Yoni's choice so wise?",
      "choices": [
-      "He gives Baruch a fair way to earn it, with no talk of being poor.",
+      "He gives Baruch a chance to earn it, with no word about money.",
       "He pays for the trip himself and tells Baruch.",
       "He asks Rebbi to cancel the trip."
      ],
-     "answer": "He gives Baruch a fair way to earn it, with no talk of being poor.",
+     "answer": "He gives Baruch a chance to earn it, with no word about money.",
      "proof": [
       "He made sure Baruch got the best corner, by the bakery.",
       "He never said one word about money."
@@ -498,7 +498,7 @@
      "pickHint": "Which choice is a decision, not just something that happens every day?",
      "slot": "what",
      "twin": {
-      "text": "Each recess, Pinny kept the swing for himself, all period long. One day, a small boy from Grade 2 stood watching, hands in his pockets. Pinny dragged his feet to stop. He hopped off and held the chains steady.",
+      "text": "Each recess, Pinny kept the swing for himself, all period long. One day, a small boy from Grade 2 stood watching, hands in his pockets. Pinny dragged his feet to stop. He hopped off and held the chains steady for the boy.",
       "q": "What is Pinny's turning point?",
       "choices": [
        "He gives up the spot he kept for himself.",
@@ -507,7 +507,7 @@
       ],
       "answer": "He gives up the spot he kept for himself.",
       "proof": [
-       "He hopped off and held the chains steady."
+       "He hopped off and held the chains steady for the boy."
       ],
       "hint": "Find the moment Pinny decides what to do with the swing."
      }
@@ -681,7 +681,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, hook line cut to 40 words, balanced answer lengths."
+   "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, hook line cut to 40 words, balanced answer lengths.",
+   "14 Dec 2026 upgrade review: every must-fix and should-fix applied."
   ]
  }
 }

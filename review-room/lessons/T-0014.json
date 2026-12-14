@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 2 'The lesson of the story', RL.7.2. He tracks one theme through a whole library short story in three snapshots (start, test, end), proving each step, then states the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0014",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
   "unit": "Grade 7 · Theme",
   "pathPosition": "Grade 7 reading; 1.0 READ.LIT.L08.01 Theme Tracker",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-13",
+  "lastChanged": "2026-12-14",
   "from1": {
    "lessonId": "READ.LIT.L08.01",
    "title": "Theme Tracker",
@@ -63,7 +63,7 @@
    "pic": "t2c-street-clock-on-bracket",
    "alt": "A round clock on an iron arm hangs from an old building.",
    "title": "The Clock That Stopped at 4:17",
-   "say": "For eleven years the great clock over Zeidy's shop has said 4:17. Now the building is sold, and on April 1 a crew will tear the clock down. A theme is not stamped on one page. It starts as a seed, gets tested, and shows its full meaning at the end. Track it through the whole story.",
+   "say": "For eleven years the clock over Zeidy's shop has said 4:17. On April 1 a crew will take it down. A theme starts as a seed, gets tested, then grows. Track it through the story.",
    "button": "Open the story"
   },
   {
@@ -86,6 +86,30 @@
    "button": "Let's read",
    "pic": "seedling-from-seed-glass",
    "alt": "A small plant growing from a seed in a glass jar."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 6",
+   "pic": "t2c-chess-king-knocked-over",
+   "alt": "A chess king lies knocked over on a wooden board.",
+   "picAfter": true,
+   "text": "Moshe wanted to win the chess contest all by himself. He would not let his brother Dovid practice with him. In the last game, he fell into a trap that Dovid always spots. That night, Moshe asked Dovid to go over the game with him.",
+   "ask": {
+    "q": "What theme do the events of this story build?",
+    "choices": [
+     "Working with others can make you stronger",
+     "Chess is a hard game, and anyone can lose one",
+     "Dovid is better at chess, so he should have played in the contest"
+    ],
+    "answer": "Working with others can make you stronger",
+    "proof": [
+     "That night, Moshe asked Dovid to go over the game with him."
+    ],
+    "pickHint": "A theme is a lesson for anyone. Which choice fits how Moshe changes at the end?",
+    "hint": "Compare what Moshe wanted at the start with what he does at the end.",
+    "showWhy": "Moshe wanted to do it alone, lost, and then asked his brother for help. Losing one game is an event, not a lesson.",
+    "kind": "review: plot events build a theme (Grade 6)"
+   }
   },
   {
    "type": "watch",
@@ -120,16 +144,30 @@
    "ask": {
     "q": "What question does the writer plant here to keep you reading?",
     "choices": [
-     "Why Zeidy chose to stop the clock, and what the locked drawer holds.",
-     "Whether Mr. Tavares will buy the shop.",
-     "How old Shuey is."
+     "Why Zeidy stopped the clock, and what he keeps hidden",
+     "Who bought the building and sent Zeidy the envelope",
+     "When the lease ends and the crew will come for the old clock"
     ],
-    "answer": "Why Zeidy chose to stop the clock, and what the locked drawer holds.",
+    "answer": "Why Zeidy stopped the clock, and what he keeps hidden",
     "proof": [
      "It was the only drawer in the shop that had a lock."
     ],
-    "hint": "Find what Zeidy will not explain, and where his eyes go.",
-    "pickHint": "Which choice is still a mystery at the end of this page?"
+    "hint": "The page answers some questions. Find what Zeidy will not explain, and where his eyes keep going.",
+    "pickHint": "Which choice is still a mystery at the end of this page?",
+    "twin": {
+     "text": "Mendy's uncle kept a small wooden box on the top shelf of the shed. Every year he took down the sukkah boards and the lights, but never the box. When Mendy reached for it, his uncle said, \"Not that one. Not yet.\"",
+     "q": "What question does the writer plant here to keep you reading?",
+     "choices": [
+      "What is in the box, and why it must wait",
+      "Where the sukkah boards and lights are kept",
+      "Who takes the sukkah things down each year"
+     ],
+     "answer": "What is in the box, and why it must wait",
+     "proof": [
+      "Every year he took down the sukkah boards and the lights, but never the box."
+     ],
+     "hint": "The page answers some questions. Find the one thing the uncle will not touch or explain."
+    }
    }
   },
   {
@@ -140,21 +178,35 @@
    "ask": {
     "q": "Here comes Snapshot 2, the test. What tempts Shuey?",
     "choices": [
-     "A quick, hidden shortcut instead of the real repair.",
-     "Selling the shop to Mr. Tavares.",
-     "Skipping yeshiva to work in the shop."
+     "A fast fix, done behind Zeidy's back",
+     "Leaving the clock stopped so Zeidy never has to know",
+     "Hoping Mr. Tavares will feel generous and let Zeidy keep the shop"
     ],
-    "answer": "A quick, hidden shortcut instead of the real repair.",
+    "answer": "A fast fix, done behind Zeidy's back",
     "proof": [
      "fixed in ten minutes.",
      "The old man never has to know."
     ],
-    "hint": "What does Kenny offer, how long would it take, and who would not know?",
+    "hint": "What does Kenny offer, how long would it take, and who would not find out?",
     "pickHint": "Kenny's box would make the hands move. Would it fix the old clock?",
     "slot": "what",
     "fill": "a ten-minute shortcut",
     "proofAll": true,
-    "partNote": "That shows how fast it is. Now find the part about hiding it from Zeidy."
+    "partNote": "That shows how fast it is. Now find the part about hiding it from Zeidy.",
+    "twin": {
+     "text": "Dov's model bridge had to hold ten books by Friday. His cousin said, \"Just glue a steel ruler under it. It will hold anything, and your teacher will never see it.\" Dov looked at the ruler for a long time.",
+     "q": "What tempts Dov?",
+     "choices": [
+      "A hidden trick in place of real building",
+      "Making a bridge that holds ten books by Friday",
+      "Asking his cousin to build the whole bridge for him"
+     ],
+     "answer": "A hidden trick in place of real building",
+     "proof": [
+      "It will hold anything, and your teacher will never see it."
+     ],
+     "hint": "What does the cousin offer, and who would not find out?"
+    }
    }
   },
   {
@@ -165,19 +217,34 @@
    "ask": {
     "q": "What do the wheel and the notebook show about Zeidy?",
     "choices": [
-     "He has been making the real part by hand, slowly, for years.",
-     "He gave up on the clock long ago.",
-     "He wanted to buy a new clock."
+     "He has worked on the real part, slowly, for years",
+     "He stopped at fifty-seven teeth because he gave up on the clock",
+     "His hands shake, so he never cut any of the teeth himself"
     ],
-    "answer": "He has been making the real part by hand, slowly, for years.",
+    "answer": "He has worked on the real part, slowly, for years",
     "proof": [
      "The dates went back years.",
      "You cannot rush brass."
     ],
-    "hint": "Read the notebook lines and Zeidy's words about each tooth.",
+    "hint": "Look at the dates in the notebook, and at Zeidy's rule. How long has he worked, and how fast?",
     "pickHint": "Count how often Zeidy cuts a tooth.",
     "proofAll": true,
-    "partNote": "That shows how long. Now find Zeidy's rule about brass."
+    "partNote": "That shows how long. Now find Zeidy's rule about brass.",
+    "twin": {
+     "text": "Reb Shlomo is writing a sefer Torah for the shul. His notebook lists one column for each morning, going back four years. He never writes a second column on the same day.",
+     "q": "What do the notebook and his mornings show about Reb Shlomo?",
+     "choices": [
+      "He works slowly and steadily, over a long time",
+      "He wants to finish the sefer Torah this week",
+      "He writes only when the shul asks him to"
+     ],
+     "answer": "He works slowly and steadily, over a long time",
+     "proof": [
+      "His notebook lists one column for each morning, going back four years.",
+      "He never writes a second column on the same day."
+     ],
+     "hint": "Look at what the notebook lists. How much does he write each time, and for how long?"
+    }
    }
   },
   {
@@ -188,39 +255,68 @@
    "ask": {
     "q": "How does Shuey's choice move the theme forward?",
     "choices": [
-     "He picks the slow, real repair over the hidden shortcut.",
-     "He keeps the motor just in case.",
-     "He lets Zeidy finish alone."
+     "He chooses the slow, real repair",
+     "He keeps Kenny's motor in his backpack, just in case",
+     "He lets Zeidy cut the last three teeth alone"
     ],
-    "answer": "He picks the slow, real repair over the hidden shortcut.",
+    "answer": "He chooses the slow, real repair",
     "proof": [
      "We're going to fix the real one."
     ],
-    "hint": "What does Shuey do with Kenny's box, and what does he say?",
-    "pickHint": "Ten minutes or years: which did Shuey choose?"
-   }
+    "hint": "What does Shuey do with Kenny's box, and what does he tell Kenny?",
+    "pickHint": "Ten minutes or years: which did Shuey choose?",
+    "twin": {
+     "text": "Yaakov's cousin offered him last year's answers for the Chumash test. Yaakov thought about the easy mark. Then he gave the paper back and opened his own Chumash to study.",
+     "q": "How does Yaakov's choice show the lesson of doing it right?",
+     "choices": [
+      "He picks real work over an easy trick",
+      "He keeps the old answers, just in case",
+      "He asks his cousin to study with him"
+     ],
+     "answer": "He picks real work over an easy trick",
+     "proof": [
+      "Then he gave the paper back and opened his own Chumash to study."
+     ],
+     "hint": "What does Yaakov do with the paper, and what does he do next?"
+    }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
    "pic": "t2c-brass-clock-wheel-teeth",
    "alt": "A brass clock wheel with fine teeth, close up.",
-   "text": "Tooth fifty-nine went more slowly. Yeshiva had a big Gemara test that week, and Shuey learned until late every night. By the time he got to the shop on Monday, there were only six days left.\n\nSix days, two teeth. He did the math in his head, again and again. The numbers would not change.\n\nSo he hurried. Zeidy had stepped out to daven Mincha at the shul on the corner, and Shuey thought he could get far ahead before he came back. He filed faster. He checked the gauge less. Stroke, stroke, stroke, look. Stroke, stroke, stroke, stroke.\n\nWhen he finally held the gauge against the tooth, his stomach dropped.\n\nThe tooth was too short. Only by a hair, but a hair was everything. A clock with one short tooth would slip, gain time, and lose its way.\n\nHe had ruined the wheel.",
+   "text": "Tooth fifty-nine went more slowly. Yeshiva had a big Gemara test that week, and Shuey learned until late every night. By the time he got to the shop on Monday, there were only six days left.\n\nSix days, two teeth. He did the math in his head, again and again. The numbers would not change.\n\nSo he hurried. Zeidy had stepped out to daven Mincha at the shul on the corner. Shuey thought he could get far ahead before he came back. He filed faster. He checked the gauge less. Stroke, stroke, stroke, look. Stroke, stroke, stroke, stroke.\n\nWhen he finally held the gauge against the tooth, his stomach dropped.\n\nThe tooth was too short. Only by a hair, but a hair was everything. A clock with one short tooth would slip, gain time, and lose its way.\n\nHe had ruined the wheel.",
    "ask": {
     "q": "Shuey slips. How does this scene test the theme?",
     "choices": [
-     "Rushing ruins the work, so speed costs him.",
-     "Speed works, and he finishes early.",
-     "Zeidy scolds him for being late."
+     "Hurrying costs him the work he did",
+     "The Gemara test leaves him too little time to finish at all",
+     "Speed helps him get far ahead before Zeidy comes back"
     ],
-    "answer": "Rushing ruins the work, so speed costs him.",
+    "answer": "Hurrying costs him the work he did",
     "proof": [
      "He had ruined the wheel.",
      "He checked the gauge less."
     ],
-    "hint": "What did Shuey change about how he worked, and what happened to the tooth?",
+    "hint": "Compare how he worked before with how he works now. Then see what happens to the tooth.",
     "pickHint": "Look at the end of the page. Did hurrying help?",
     "proofAll": true,
-    "partNote": "That is the result. Now find what he stopped doing while he hurried."
+    "partNote": "That is the result. Now find what he stopped doing while he hurried.",
+    "twin": {
+     "text": "Naftali had one hour to paint the sign for the Chanukah sale. He skipped the pencil outline to save time. The letters ran crooked, and he had to paint the whole sign again.",
+     "q": "Naftali slips. How does this test the lesson about patience?",
+     "choices": [
+      "Skipping a step made the job take longer",
+      "One hour was plenty, and the sign came out fine",
+      "The Chanukah sale needed a bigger sign"
+     ],
+     "answer": "Skipping a step made the job take longer",
+     "proof": [
+      "The letters ran crooked, and he had to paint the whole sign again."
+     ],
+     "hint": "What step did he skip to save time? What did it cost him in the end?"
+    }
    }
   },
   {
@@ -231,16 +327,30 @@
    "ask": {
     "q": "Which line says the theme almost out loud?",
     "choices": [
-     "Going fast often takes longer in the end.",
-     "A broken tooth can be replaced.",
-     "Zeidy likes to sit quietly."
+     "Going fast often takes longer in the end",
+     "A broken tooth is only set back, not ruined",
+     "Zeidy says a lot by saying nothing"
     ],
-    "answer": "Going fast often takes longer in the end.",
+    "answer": "Going fast often takes longer in the end",
     "proof": [
      "is usually the slowest way."
     ],
     "hint": "Find the words Zeidy says very quietly.",
-    "pickHint": "Which choice is a lesson for anyone, not just about clocks?"
+    "pickHint": "Which choice is a lesson for anyone, not just about clocks?",
+    "twin": {
+     "text": "Rabbi Klein watched Eli rush through his Mishnah review. \"Slow down,\" he said. \"Learning it once with care is quicker than learning it three times in a hurry.\" Eli turned back to the first line.",
+     "q": "Which line says the lesson almost out loud?",
+     "choices": [
+      "Careful work saves time in the end",
+      "Eli turns back to the first line",
+      "Rabbi Klein wants Eli to stop his review"
+     ],
+     "answer": "Careful work saves time in the end",
+     "proof": [
+      "Learning it once with care is quicker than learning it three times in a hurry."
+     ],
+     "hint": "Find the line that could be a lesson for anyone, not just for Eli."
+    }
    }
   },
   {
@@ -251,43 +361,110 @@
    "ask": {
     "q": "Zeidy explains his old decision at last. How does it fit the story's lesson?",
     "choices": [
-     "He would rather wait than let it be wrong.",
-     "He wanted to save money on repairs.",
-     "He was too tired to climb the ladder."
+     "He would rather wait than let it be wrong",
+     "He wanted to stop Shuey from rushing before Shabbos",
+     "He was too old to climb up and fix the pendulum"
     ],
-    "answer": "He would rather wait than let it be wrong.",
+    "answer": "He would rather wait than let it be wrong",
     "proof": [
      "A clock that tells no time is better than a clock that tells the wrong time."
     ],
-    "hint": "Read Zeidy's last sentence at shalosh seudos.",
-    "pickHint": "Is Zeidy choosing fast, or right?"
+    "hint": "Zeidy chose a stopped clock. Ask what was worse to him than a stopped clock.",
+    "pickHint": "Is Zeidy choosing fast, or right?",
+    "twin": {
+     "text": "The baker on Park Heights saw that his new oven baked unevenly. He closed the shop for a week to fix it. He would rather sell no challah than sell bad challah.",
+     "q": "How does the baker's choice fit the lesson of doing it right?",
+     "choices": [
+      "Waiting is better than baking it wrong",
+      "He wanted a week off from baking",
+      "His new oven baked faster than the old one"
+     ],
+     "answer": "Waiting is better than baking it wrong",
+     "proof": [
+      "He would rather sell no challah than sell bad challah."
+     ],
+     "hint": "Ask what was worse to the baker than closing for a whole week."
+    }
    }
   },
   {
    "type": "page",
    "pic": "t2c-clock-winding-key",
    "alt": "A small brass clock-winding key.",
-   "text": "Mr. Tavares was quiet for a long time. \"My grandfather used to set his watch by this clock,\" he said finally. \"I forgot that.\" He turned to Zeidy. \"Mr. Adler, I can't keep your shop. But a clock like this needs someone to wind it every week. If someone will do that, it stays.\"\n\nZeidy did not answer. He looked at Shuey.\n\n\"Someone will,\" said Shuey.\n\nThe shop closed on March 31, and Zeidy moved his bench into the basement at home, where little Chaya Leah brings him broken watches from all her friends. But every Friday afternoon, before Shabbos, Shuey climbs the ladder on Lombard Street with a brass key in his pocket. He winds the clock slowly, exactly forty turns. He never hurries.",
+   "text": "Mr. Tavares was quiet for a long time. \"My grandfather used to set his watch by this clock,\" he said finally. \"I forgot that.\" He turned to Zeidy. \"Mr. Adler, I can't keep your shop. But a clock like this needs someone to wind it every week. If someone will do that, it stays.\"\n\nZeidy did not answer. He looked at Shuey.\n\n\"Someone will,\" said Shuey.\n\nThe shop closed on March 31, and Zeidy moved his bench into the basement at home. There, little Chaya Leah brings him broken watches from all her friends. But every Friday afternoon, before Shabbos, Shuey climbs the ladder on Lombard Street with a brass key in his pocket. He winds the clock slowly, exactly forty turns. He never hurries.",
    "ask": {
     "q": "Snapshot 3. Which theme fits the WHOLE story?",
     "choices": [
-     "Doing something right takes patience, and shortcuts cost more in the end.",
+     "Doing it right takes patience; shortcuts cost more.",
      "Old clocks are better than new ones.",
      "Patience.",
-     "Shuey fixes the clock in time."
+     "Shuey winds the clock every week, so it stays on Lombard Street."
     ],
-    "answer": "Doing something right takes patience, and shortcuts cost more in the end.",
+    "answer": "Doing it right takes patience; shortcuts cost more.",
     "proof": [
      "He never hurries.",
      "He winds the clock slowly, exactly forty turns."
     ],
-    "hint": "Compare Shuey here with the Shuey who took Kenny's box. A theme is a full sentence, not one word and not just what happened.",
+    "hint": "Compare Shuey here with the Shuey who took Kenny's box. A theme is a full sentence about life, not one word and not just what happened.",
     "pickHint": "How does Shuey wind the clock now?",
     "slot": "glass",
     "fill": "right takes patience; shortcuts cost more",
     "proofAll": true,
-    "partNote": "Good. Now find how he winds it."
+    "partNote": "Good. Now find how he winds it.",
+    "twin": {
+     "text": "When Moshe began the violin, he wanted to play songs on the first day. His teacher gave him only scales for a month. Now Moshe plays at every family simcha, and he still starts each morning with slow scales.",
+     "q": "Which theme fits the whole story?",
+     "choices": [
+      "Skill comes from slow, steady practice",
+      "Moshe plays at every family simcha now",
+      "The violin is hard to learn",
+      "Practice."
+     ],
+     "answer": "Skill comes from slow, steady practice",
+     "proof": [
+      "Now Moshe plays at every family simcha, and he still starts each morning with slow scales."
+     ],
+     "hint": "Compare Moshe at the start and at the end. A theme is a full sentence about life."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "t2c-open-pocket-watches",
+   "alt": "Several old pocket watches lie open on a table.",
+   "q": "What is the theme of the clock story? Say it with the best proof.",
+   "answers": [
+    {
+     "t": "Doing a job right takes patience",
+     "ok": true
+    },
+    {
+     "t": "Old clocks should never be replaced",
+     "why": "The clock stays because Shuey will wind it, not because old is better."
+    },
+    {
+     "t": "Speed is what saves the day",
+     "why": "Rushing ruined tooth fifty-nine."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "You cannot rush brass.",
+     "ok": true,
+     "why": "Zeidy's rule: real work takes time."
+    },
+    {
+     "t": "Keeps perfect time.",
+     "why": "Kenny says this about his shortcut, which Shuey gives back."
+    },
+    {
+     "t": "Eleven years of stopped hands, fixed in ten minutes.",
+     "why": "That is the temptation, not the lesson."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -306,35 +483,69 @@
     {
      "q": "What is Snapshot 2, the test?",
      "choices": [
-      "He rushes the first letter and the wood splits.",
-      "Saba gives him a practice board.",
-      "He hangs the sign over his bed."
+      "He hurries his first letter and ruins the board",
+      "Saba hands him a practice board instead of the sign he wanted",
+      "He hangs the sign over his bed"
      ],
-     "answer": "He rushes the first letter and the wood splits.",
+     "answer": "He hurries his first letter and ruins the board",
      "proof": [
       "The wood split down the middle."
      ],
      "hint": "Find the moment things go wrong because of how Akiva worked.",
      "pickHint": "The test is where he slips.",
-     "slot": "what"
+     "slot": "what",
+     "twin": {
+      "text": "Yitzy wanted to bake challah alone for the first time. He did not wait for the dough to rise. The challah came out flat and hard as a brick. The next week he waited the whole hour.",
+      "q": "What is Snapshot 2, the test?",
+      "choices": [
+       "He skips a step, and the bread fails",
+       "He bakes challah alone for the first time",
+       "He waits the whole hour the next week"
+      ],
+      "answer": "He skips a step, and the bread fails",
+      "proof": [
+       "He did not wait for the dough to rise.",
+       "The challah came out flat and hard as a brick."
+      ],
+      "hint": "The test is where he slips. Find the moment things go wrong because of how he worked."
+     }
     },
     {
      "q": "Which theme does the whole story build?",
      "choices": [
-      "Careful work, done step by step, is worth the wait.",
+      "Careful work, step by step, is worth the wait.",
       "Wood is hard to carve.",
-      "Akiva has a sign.",
+      "Akiva is proud of the sign that still hangs over his bed.",
       "Saba."
      ],
-     "answer": "Careful work, done step by step, is worth the wait.",
+     "answer": "Careful work, step by step, is worth the wait.",
      "proof": [
       "It took him two weeks to finish the sign."
      ],
      "hint": "Compare Akiva on the first day and at the end.",
      "pickHint": "A theme is a full sentence that fits the start, the test and the end.",
-     "slot": "glass"
+     "slot": "glass",
+     "twin": {
+      "text": "Shmuli wanted to read a whole Mishnah on his first day. Rebbi had him read one line, slowly, again and again. By Pesach, Shmuli could read a whole perek out loud with no mistakes.",
+      "q": "Which theme does the whole story build?",
+      "choices": [
+       "Going slowly at the start builds real skill",
+       "Shmuli reads a perek by Pesach",
+       "Mishnah is hard to read",
+       "Reading."
+      ],
+      "answer": "Going slowly at the start builds real skill",
+      "proof": [
+       "Rebbi had him read one line, slowly, again and again.",
+       "By Pesach, Shmuli could read a whole perek out loud with no mistakes."
+      ],
+      "hint": "Compare Shmuli on the first day and by Pesach. A theme is a full sentence about life."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -348,11 +559,11 @@
     {
      "q": "Which detail shows that Yehuda has changed?",
      "choices": [
-      "He goes up every week and comforts his little brother.",
-      "He finds the box of Pesach dishes.",
-      "Chaim is at a friend's house."
+      "He now visits the attic gladly and helps his brother",
+      "He finds the box of Pesach dishes",
+      "He finds a sefer with his great-grandfather's name inside it"
      ],
-     "answer": "He goes up every week and comforts his little brother.",
+     "answer": "He now visits the attic gladly and helps his brother",
      "proof": [
       "After that, Yehuda went up to the attic every week."
      ],
@@ -362,12 +573,12 @@
     {
      "q": "What theme does the story develop?",
      "choices": [
-      "Facing a fear step by step can turn it into something good.",
+      "Facing a fear slowly can turn it into something good.",
       "Attics are full of old things.",
       "Courage.",
-      "Yehuda gets the Pesach dishes."
+      "Yehuda brings down the Pesach dishes and a very old sefer."
      ],
-     "answer": "Facing a fear step by step can turn it into something good.",
+     "answer": "Facing a fear slowly can turn it into something good.",
      "proof": [
       "climbed one step at a time."
      ],
@@ -394,11 +605,11 @@
    {
     "q": "Which detail shows that Ari has changed?",
     "choices": [
-     "He leaves early now so he can walk with Mr. Feld.",
-     "He says good morning quickly.",
-     "The walk signal breaks."
+     "He now plans his morning around walking with Mr. Feld",
+     "He always says good morning to Mr. Feld and keeps on walking",
+     "The walk signal breaks on a rainy day"
     ],
-    "answer": "He leaves early now so he can walk with Mr. Feld.",
+    "answer": "He now plans his morning around walking with Mr. Feld",
     "proof": [
      "Now Ari leaves for school five minutes early."
     ],
@@ -410,7 +621,7 @@
     "choices": [
      "Stopping to really notice someone can turn a habit into a friendship.",
      "Rainy days are dangerous.",
-     "Ari crosses the street.",
+     "Ari helps Mr. Feld cross the street on a rainy day when the signal breaks.",
      "Kindness."
     ],
     "answer": "Stopping to really notice someone can turn a habit into a friendship.",
@@ -465,6 +676,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "14 Dec 2026: audit upgrade: review page from Grade 6, 10 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page."
+  ]
  }
 }

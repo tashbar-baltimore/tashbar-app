@@ -415,7 +415,7 @@
    ],
    "proofs": [
     {
-     "t": "“When you lose, and you ask why, you learn a lot.”",
+     "t": "When you lose, and you ask why, you learn a lot.",
      "ok": true,
      "why": "Zeidy says it, and Binyamin does it."
     },
@@ -680,7 +680,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "14 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths."
+   "14 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths.",
+   "14 Dec 2026 upgrade review: every must-fix and should-fix applied."
   ]
  }
 }
