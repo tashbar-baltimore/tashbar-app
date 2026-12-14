@@ -17,3 +17,8 @@ Give a 5 only if you cannot name one flaw; otherwise give 4 and name the flaw. F
 ## Round 2 (2026-12-14)
 Round 1 failed (look 2, flat 1, feel 2, excitement 2, fun 2; correctness 5); the fixes are listed in HANDOFF.md ("Gate-2 review round 1"). You are a NEW reviewer: judge what is there now, not the old list.
 Out of scope for gate 2 (they are gate 3, already planned in HANDOFF.md NEXT 2): the lesson handoff, first-round teaching, server level order and rung tags. Core screens shared by every game (the question card, the miss card's strike, the end card's star line) are noted as OPEN; mention them only if a boy would be hurt.
+
+## Round 3 (2026-12-14)
+New pictures: scratchpad sky/look12 (cb = Chromebook 1366x768, ph = phone; normal = 3D, calm = flat painted version; A2 doubles, A6 all facts; 1question, 2land, 2settle, 3next, 4short, 5long, 6finale, 7end, 0map, -1grey = greyscale copy) plus the video (.webm).
+Changed since round 2: long misses prop up past the far cliff and stay until the next question; red glow on the wrong part; ghost of the right beam; phone framing in the free band between card and keys; the chain pulls back every 5 stones; guide follows the boy; light wood planks; mill (sails spin on a landing) and well landmarks; rope glow at 5 in a row; islands grow in; calm (flat) version rebuilt with scrolling chain, props, tilted misses and its own finale crossing; the typed number on the miss card is struck diagonally. Draw calls 239/250.
+Ship rule after this round: every score >= 4 and correctness 5 ships, with OPEN items listed. Be as harsh as before.
