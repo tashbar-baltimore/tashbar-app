@@ -80,7 +80,7 @@
    {
     "id": "letter",
     "label": "Mendel:",
-    "icon": "when"
+    "icon": "who"
    }
   ]
  },
@@ -144,7 +144,7 @@
   {
    "type": "watch",
    "pic": "read-lit-storyteller-flashlight",
-   "alt": "On a stormy night, a grandfather holds a flashlight over a picture book while three boys in blankets listen.",
+   "alt": "On a stormy night, a storyteller holds a flashlight over a picture book while boys in blankets listen.",
    "text": "Account 1, Yaakov, age 10: The lights blinked and went out. I found my flashlight and read under the blanket until I fell asleep.\n\nAccount 2, the electric company: At 7:40 p.m., a fallen tree cut power to 3,000 homes. Workers fixed the line by 11 p.m.\n\nAccount 3, the shul's gabbai: Maariv went on by candlelight. Twelve men came, and we finished on time.",
    "say": "Watch me compare three accounts of one night.",
    "demo": [
@@ -179,11 +179,11 @@
    "ask": {
     "q": "What does the fireman care about most?",
     "choices": [
-     "Putting out the fire, and the trouble his crew had doing it",
-     "How the heat and the cold hurt his own body",
-     "How much of the whole city was lost"
+     "Fighting the fire with his crew",
+     "How the heat and the cold hurt his own hands and face",
+     "How much of the whole city was lost in the fire"
     ],
-    "answer": "Putting out the fire, and the trouble his crew had doing it",
+    "answer": "Fighting the fire with his crew",
     "proof": [
      "We came by train on Sunday and rushed our engine to a hydrant.",
      "Our hose end would not fit it.",
@@ -197,12 +197,12 @@
     "fill": "fighting the fire",
     "kind": "focus from point of view (trap: a true detail that is not the focus)",
     "twin": {
-     "text": "Coach Levi wrote about the big game: The gym was packed with fathers. We started slow. In the second half we changed our defense, and our boys stopped their best shooter. My voice was hoarse from yelling.",
+     "text": "Coach Levi wrote about the big game: The gym was packed with fathers. We started slow. In the second half we changed our defense, and our boys stopped their best shooter. My voice was sore from yelling.",
      "q": "What does Coach Levi care about most?",
      "choices": [
       "How his team played the game",
       "How full the gym was",
-      "How hoarse his voice got"
+      "How sore his voice got"
      ],
      "answer": "How his team played the game",
      "proof": [
@@ -218,19 +218,21 @@
    "title": "The report",
    "pic": "read-flu-newsboy-1904",
    "alt": "On an old city street, a newsboy on a crate holds up a newspaper while men in hats read theirs.",
-   "text": "Account 2: A newspaper-style report (written for this lesson)\n\nBALTIMORE, Tuesday, February 9, 1904. The great fire that began on Sunday morning in the Hurst building is under control at last. It burned for about thirty hours. More than 1,500 buildings are gone, across about 140 acres of downtown. Firemen came by train from Washington, Philadelphia and New York. Dynamite was used to knock down buildings in the fire's path. The fire was stopped at the Jones Falls. No deaths from the fire itself have been reported.",
+   "text": "Account 2: A newspaper-style report (written for this lesson)\n\nBALTIMORE, Tuesday, February 9, 1904. The great fire that began on Sunday morning in the Hurst building was brought under control on Monday. It burned for about thirty hours. More than 1,500 buildings are gone, across about 70 city blocks of downtown. Firemen came by train from Washington, Philadelphia and New York. Dynamite was used to knock down buildings in the fire's path. The fire was stopped at the Jones Falls, a river through the city. No deaths from the fire itself have been reported.",
    "ask": {
     "q": "What is the report's point of view?",
     "choices": [
-     "An outside writer telling everyone what happened to the whole city",
-     "A fireman who counted every building himself",
+     "A writer who gathered facts for the whole city",
+     "A fireman telling what he saw from where he stood",
      "A shopkeeper telling his family what he lost"
     ],
-    "answer": "An outside writer telling everyone what happened to the whole city",
+    "answer": "A writer who gathered facts for the whole city",
     "proof": [
      "It burned for about thirty hours.",
-     "More than 1,500 buildings are gone, across about 140 acres of downtown.",
-     "Firemen came by train from Washington, Philadelphia and New York."
+     "More than 1,500 buildings are gone, across about 70 city blocks of downtown.",
+     "Firemen came by train from Washington, Philadelphia and New York.",
+     "The fire was stopped at the Jones Falls, a river through the city.",
+     "No deaths from the fire itself have been reported."
     ],
     "pickHint": "Does the report ever say “I” or “we”? Are its numbers about one block or about all of downtown?",
     "hint": "Find a sentence with numbers. Are they about one person, or about everyone?",
@@ -264,11 +266,11 @@
    "ask": {
     "q": "Why does Mendel never tell how many buildings burned?",
     "choices": [
-     "He writes to his family about what matters to them: his people and his shop.",
-     "He did not know that the fire was very big.",
-     "He wants to hide how much he lost."
+     "He tells his family what matters to them: his people and his shop.",
+     "He did not know how big the fire was, so he left it out.",
+     "He wants to hide from his family how much he lost."
     ],
-    "answer": "He writes to his family about what matters to them: his people and his shop.",
+    "answer": "He tells his family what matters to them: his people and his shop.",
     "proof": [
      "Baruch Hashem, we are all safe.",
      "My little seforim store is gone.",
@@ -349,14 +351,15 @@
    "ask": {
     "q": "The report and Mendel both tell good news. How is it the same, and how is it different?",
     "choices": [
-     "Both say people lived, but the report means the whole city and Mendel means his family.",
-     "Both mean only Mendel's family: the report and the letter tell it two ways.",
+     "Both say people lived: the city, and Mendel's family.",
+     "Both mean the whole city: everyone in Baltimore was safe, Mendel too.",
      "They disagree: the report says no one died, but Mendel says he lost his store."
     ],
-    "answer": "Both say people lived, but the report means the whole city and Mendel means his family.",
+    "answer": "Both say people lived: the city, and Mendel's family.",
     "proof": [
      "No deaths from the fire itself have been reported.",
-     "Baruch Hashem, we are all safe."
+     "Baruch Hashem, we are all safe.",
+     "Tell Mama we will be at her table for Shabbos."
     ],
     "proofAll": true,
     "partNote": "Yes, that is the city's good news. Now find Mendel's good news for his family.",
@@ -388,17 +391,17 @@
    "title": "Which account for which fact?",
    "pic": "core-c45-b4-ch3-microfilm",
    "alt": "Boys of the crew crowd around an old microfilm reader in a library while a father points at the screen.",
-   "text": "Chaim is writing a report on the Great Fire. He needs to know how much of the city burned.\n\nThe fireman: “We stood beside a full engine with no water while the building in front of us burned.”\n\nThe report: “More than 1,500 buildings are gone, across about 140 acres of downtown.”",
+   "text": "Chaim is writing a report on the Great Fire. He needs to know how much of the city burned.\n\nThe fireman: “We stood beside a full engine with no water while the building in front of us burned.”\n\nThe report: “More than 1,500 buildings are gone, across about 70 city blocks of downtown.”",
    "ask": {
     "q": "Which account should Chaim trust to tell how much of the city burned?",
     "choices": [
      "The report: its writer gathered facts for the whole city.",
      "The fireman: he was there all night, so he saw it all.",
-     "Either one: they tell the same thing."
+     "The fireman: he fought the fire, so he knows the most."
     ],
     "answer": "The report: its writer gathered facts for the whole city.",
     "proof": [
-     "More than 1,500 buildings are gone, across about 140 acres of downtown."
+     "More than 1,500 buildings are gone, across about 70 city blocks of downtown."
     ],
     "pickHint": "Being there does not mean seeing everything. What could the fireman see from where he stood?",
     "hint": "Find the line that gives a number for all of downtown.",
@@ -410,7 +413,7 @@
      "choices": [
       "The electric company: it counts every home.",
       "Yaakov: he was in the dark himself.",
-      "Either one: they say the same thing."
+      "Yaakov: he says the whole street went dark."
      ],
      "answer": "The electric company: it counts every home.",
      "proof": [
@@ -449,7 +452,7 @@
      "why": "His job was to get water on the fire."
     },
     {
-     "t": "More than 1,500 buildings are gone, across about 140 acres of downtown.",
+     "t": "More than 1,500 buildings are gone, across about 70 city blocks of downtown.",
      "why": "Those are the report's words, not the fireman's."
     },
     {
@@ -476,11 +479,11 @@
     {
      "q": "What does the man's memory care about most?",
      "choices": [
-      "What it meant to his own home and neighbors",
+      "His own home and street",
       "Why the fire spread so fast",
       "How long the fire burned"
      ],
-     "answer": "What it meant to his own home and neighbors",
+     "answer": "His own home and street",
      "proof": [
       "Our family lived above Tatty's bakery.",
       "On Monday the fire stopped at the Jones Falls, and our bakery was saved.",
@@ -515,6 +518,25 @@
      "label": "Both:",
      "icon": "glass",
      "kind": "shared fact (proofAll)"
+    },
+    {
+     "q": "Which account would you trust for why the fire spread so fast?",
+     "choices": [
+      "The history book: it explains how the fire moved.",
+      "The memory: he lived right there as a boy.",
+      "The memory: it tells the day the fire stopped."
+     ],
+     "answer": "The history book: it explains how the fire moved.",
+     "proof": [
+      "Strong winds carried the flames from block to block."
+     ],
+     "pickHint": "Does the boy ever say why the fire spread? Which account tells the cause?",
+     "hint": "Find the sentence that tells what pushed the fire along.",
+     "showWhy": "The boy tells what happened to his home. The history book gathered why it happened: the wind. For the cause, trust the history book.",
+     "slot": "trust",
+     "label": "Trust for why:",
+     "icon": "glass",
+     "kind": "which account to trust (trap: being there)"
     }
    ]
   },
@@ -547,7 +569,7 @@
      "q": "Why does only Mr. Klein tell about Zeidy?",
      "choices": [
       "It is his own family's story, written for his children.",
-      "Dovid and the newsletter did not want to tell it.",
+      "Zeidy wrote the note to his own children.",
       "Zeidy was the one who held the chuppah."
      ],
      "answer": "It is his own family's story, written for his children.",
@@ -559,7 +581,7 @@
      "icon": "who"
     },
     {
-     "q": "Which fact do two of the accounts share?",
+     "q": "Which fact do all three tell?",
      "choices": [
       "It was brought to its new home on foot.",
       "About 300 people came.",
@@ -567,6 +589,7 @@
      ],
      "answer": "It was brought to its new home on foot.",
      "proof": [
+      "I held one pole of the chuppah the whole way.",
       "When we danced into shul, I cried a little.",
       "On Sunday, 300 people walked the Sefer Torah from the Klein home to the shul.",
       "On Sunday his dream walked down our street."
@@ -595,11 +618,11 @@
    {
     "q": "What does the bus company care about most?",
     "choices": [
-     "What went wrong with the bus and when it was fixed",
+     "What broke, and when",
      "How the boys spent the wait",
      "Whether the boys would make it to supper"
     ],
-    "answer": "What went wrong with the bus and when it was fixed",
+    "answer": "What broke, and when",
     "proof": [
      "On Sunday at 1:10 p.m., Bus 12 had an engine problem on Route 30.",
      "A new bus came at 3:15 p.m."
@@ -609,11 +632,11 @@
     "icon": "what"
    },
    {
-    "q": "Which account should parents read to know their son is all right?",
+    "q": "Which account tells every parent that all the boys are all right?",
     "choices": [
      "The camp head's note: it tells about every boy.",
      "The bus company's: it gives the exact times.",
-     "Shmuel's postcard: he was on the bus himself."
+     "Shmuel's postcard: he was on the bus and loved it."
     ],
     "answer": "The camp head's note: it tells about every boy.",
     "proof": [
@@ -639,20 +662,33 @@
   "why": "Sorting a fact into 'shared' or 'only one account', and naming which account to trust for it, gets quick with many short sets of accounts."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": ""
+  "g1_skill": 5,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 5,
+  "g7_realTeaching": 5,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 5,
+  "g12_independentProof": 4,
+  "scoredBy": "fresh reviewer",
+  "scoredVersion": 1,
+  "date": "2026-12-14",
+  "notes": {
+   "g5_noConfusion": "nextDay trust question could be defended for Shmuel's postcard; check 'two of the accounts' when all three tell the walk.",
+   "g8_fairContent": "Some proof lists left out real proof; several wrong choices were silly; the right choice was often the longest."
+  },
+  "wrongAnswers": [],
+  "mustFix": [],
+  "fixedAfterScoring": [
+   "nextDay: asks which account tells EVERY parent that all the boys are all right.",
+   "Check: 'Which fact do all three tell?'; Dovid's chuppah line counts as proof.",
+   "Report: the Jones Falls and no-deaths lines count as proof; silly 'counted every building' choice replaced by 'a fireman telling what he saw from where he stood'.",
+   "'Same fact, two sizes': 'Tell Mama ... Shabbos' counts as proof; silly choice replaced by 'Both mean the whole city'.",
+   "Should-fix also done: right answers no longer the longest; '140 acres' is '70 city blocks'; the Jones Falls explained as a river; dateline says the fire was brought under control on Monday; 'hoarse' is 'sore'; 'outside writer' is 'a writer who gathered facts for the whole city'; a 'which to trust' question added to the new case; silly choices in the trust page, its twin and check Q2 replaced; watch alt text and the Mendel slot icon fixed."
+  ]
  }
 }

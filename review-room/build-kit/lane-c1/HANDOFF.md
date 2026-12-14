@@ -8,11 +8,10 @@ Builder branch: claude/funny-thompson-f34ryz (based on claude/focused-cerf-9arl4
 - Checks: `node build-kit/check-lesson.js lessons/T-00NN.json --art pics`; `python3 build-kit/merge-index.py`; `NODE_PATH=$(npm root -g) RR=$PWD node build-kit/shoot.js T-00NN <out> hook,because,check,done` and again with `phone`.
 
 ## Done
-- T-0040 (Grade 5, One Event, Many Accounts): Three Accounts of the Great Fire (1.0 passage c45_u56three), new case from c45_u56memory, new Sefer Torah check and bus next-day texts. Checker passes; laptop and phone play to the end, 0 errors. Claimed in claims.json.
+- T-0040 (Grade 5, One Event, Many Accounts): Three Accounts of the Great Fire (1.0 passage c45_u56three), new case from c45_u56memory, new Sefer Torah check and bus next-day texts. Checker passes; laptop and phone play to the end, 0 errors. Claimed in claims.json. Fresh reviewer scored it (5,4,4,4,3,5,5,3,4,4,5,4; no wrong answers); every must-fix and most should-fix done, listed in gates.fixedAfterScoring.
 
 ## Next step
-- Fresh reviewer scores T-0040 (12 gates, every answer); fix mustFix, list in gates.fixedAfterScoring.
-- Then T-0041 (Grade 6, Claim Spotter, READ.COMP.L07.04).
+- T-0041 (Grade 6, Claim Spotter, READ.COMP.L07.04).
 
 ## Decided, and why
 - The check and next-day pictures use picAfter, because check-lesson.js fails a check picture without it. The HoS (14 Dec) wants no empty picture boxes: a scene picture first and the answer picture as a reveal. That needs a player and checker change; listed in each lesson's open list.
