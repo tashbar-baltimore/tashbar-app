@@ -1189,20 +1189,49 @@ S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p clas
  <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Hammer the bent nail flat into the wood.</button><button data-pk="1">Pull it out with the claw. Start again with taps.</button><button data-pk="2">Hit it from the side to straighten it.</button></div><p class="fb" id="fb"></p>`);
  pickRow(0,1,'Yes! The claw pulls it out. Fresh nail, and start with taps.',{0:'Not yet. A flat bent nail is weak, and it scratches.',2:'Not yet. Side hits can fly off at someone.'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three jobs. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
-S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>Nail the base</h2><p class="say">One nail, start to finish.</p><div id="sim"></div>`);
- hammerSim($('#sim'),'check',ok=>{log.check.push({ok,h:'Nail the base',why:ok?'Clothespin, tap, let go, swing, tap. Perfect.':'Clothespin and taps to start, swings in the middle, taps to finish.'});addNext();});});
-S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>Eyes where?</h2><p class="cmd">When you swing, where do you look?</p>
- <div class="who" style="grid-template-columns:1fr"><button data-pk="0">At the hammer.</button><button data-pk="1">At the nail head.</button><button data-pk="2">At your friend.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,1,'','',ok=>{log.check.push({ok,h:'Eyes where?',why:'Eyes on the nail head. Your arm follows your eyes.'});setTimeout(go,350);},true);});
-S.push(()=>{shell(`<p class="kick">Check · 3 of 3 · no hints</p><h2>Almost in</h2><figure class="photo sm">${nailSVG(88,{aria:'A nail almost all the way in'})}</figure><p class="cmd">Which hit now?</p>
- <div class="who"><button data-pk="0">A gentle tap.</button><button data-pk="1">A big swing.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,0,'','',ok=>{log.check.push({ok,h:'Almost in',why:'A gentle tap. A big swing now dents the wood.'});setTimeout(go,350);},true);});
+const hammerRun=(h,s)=>({h,run:(K,cb,mode)=>{shell(K+`<p class="say">${s}</p><div id="sim"></div>`);hammerSim($('#sim'),mode||'check',ok=>{if($('#anext'))return;
+ $('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="anext">Next</button></div>');
+ $('#anext').onclick=()=>cb(ok,ok?'Clothespin, tap, let go, swing, tap. Flush and straight.':'Clothespin and taps to start, let go, swings in the middle, taps to finish.');});}});
+const nv=(d,o)=>`<div class="panel">${nailSVG(d,o).replace('viewBox="0 0 600 260"','viewBox="150 40 300 170"')}</div>`;
+const N_START={h:'Just starting',svg:nv(8,{aria:'A nail just starting into the board'}),q:'Which hit now?',t:['Small taps','A big swing'],r:0,no:{1:'A big swing on a loose nail bends it or knocks it over.'},why:'Taps until the nail stands up by itself.'};
+const N_MID={h:'Halfway in',svg:nv(50,{aria:'A nail halfway into the board'}),q:'Which hit now?',t:['A big swing','Small taps'],r:0,no:{1:'Taps work, but slowly. It stands by itself now, so use power.'},why:'It stands alone. Time to swing, eyes on the nail head.'};
+const N_END={h:'Almost in',svg:nv(88,{aria:'A nail almost all the way in'}),q:'Which hit now?',t:['A gentle tap','A big swing'],r:0,no:{1:'A big swing now hits the wood and leaves a dent.'},why:'Gentle taps finish it flush, with no dent.'};
+const N_PIN={h:'It stands!',svg:nv(22,{pin:true,aria:'A nail standing up, still held by a clothespin'}),q:'The nail stands up. What now?',t:['Let go of the clothespin','Swing hard with the clothespin on','Keep tapping forever'],r:0,no:{1:'The hammer would smash the clothespin, and it could fly.',2:'It already stands. Taps forever take too long.'},why:'Let go first. Then it is safe to swing.'};
+const N_HOLD={h:'A new nail',svg:nv(4,{pin:true,aria:'A clothespin holding a new nail on the board'}),q:'How do you hold a brand-new nail?',t:['With a clothespin','With your fingers','Don\'t hold it at all'],r:0,no:{1:'One missed tap and it\'s your thumb. Ouch!',2:'A loose nail just falls over.'},why:'The clothespin holds the nail. Your fingers stay far away.'};
+const N_DENT={h:'What went wrong?',svg:nv(100,{dent:true,aria:'A nail all the way in, with a dent in the wood around it'}),q:'Why is there a dent around the nail?',t:['He swung big at the very end','He tapped at the start','He used a clothespin'],r:0,no:{1:'Taps at the start are right.',2:'The clothespin is right.'},why:'The last big swing hit the wood. Finish with taps.'};
+const N_BENT={h:'Bent!',svg:nv(0,{bent:true,aria:'A nail bent over on the board'}),q:'The nail bent over. What now?',t:['Pull it out with the claw. Start again with taps','Hammer it flat into the wood','Hit it from the side'],r:0,no:{1:'A flat bent nail holds nothing, and it scratches.',2:'Side hits can make it fly at someone.'},why:'The claw pulls it out. Fresh nail, start with taps.'};
+const N_GRIP={h:'Hold the hammer',img:'px-claw-hammer',q:'Where do you hold the hammer?',t:['Near the end of the handle','Near the head','In the middle'],r:0,no:{1:'Up by the head, every hit is weak.',2:'Closer, but slide all the way down.'},why:'Near the end. A long swing does the work for you.'};
+const N_EYES={h:'Eyes where?',q:'When you swing, where do you look?',t:['At the nail head','At the hammer','At your friend'],r:0,no:{1:'You don\'t watch your hand to catch a ball. Watch the target.',2:'Eyes on the job, always.'},why:'Your arm follows your eyes. Look at the nail head.'};
+const N_LEN={h:'Which nail?',s:'The lip board is <mark>½ inch</mark> thick. It goes on top of the shelf.',q:'Which nail is best?',t:['1½ inches long','½ inch long','4 inches long'],r:0,no:{1:'It would hardly reach the shelf below. Nothing holds.',2:'Way too long. It pokes out the bottom.'},why:'About three times the top board. Most of the nail grips the board below.'};
+const N_EDGE={h:'Too close',s:'Avi puts his nail right at the very end of the board.',q:'What might happen?',t:['The end of the board splits','Nothing. Ends are strongest','The nail goes in faster'],r:0,no:{1:'The end is the weakest part. The wood cracks.',2:'Speed is not the problem. The wood cracks.'},why:'Too close to the end, the wood splits. Move the nail in about half an inch.'};
+const N_BACK={h:'Behind you',s:'Moshe stands right behind you while you swing.',q:'What do you do?',t:['Ask him to step back first','Swing anyway, carefully','Swing softer'],r:0,no:{1:'A hammer swings back too. He could get hit.',2:'Any swing can hit him. Space first.'},why:'Keep others back from your swing. Then hammer.'};
+practice([
+ {name:'Tap or swing',items:[N_START,N_MID,N_END,N_PIN,N_HOLD,N_DENT,
+  {h:'Second try',svg:nv(30,{aria:'A nail standing up by itself'}),q:'It stands alone now. Which hit?',t:['A big swing','Hold it with your fingers'],r:0,no:{1:'It stands by itself. Fingers stay far away.'},why:'Standing alone means: let go and swing.'}]},
+ {name:'Hold and aim',items:[N_GRIP,N_EYES,N_BENT,N_LEN,N_BACK,
+  {h:'Glasses?',s:'It\'s only one little nail.',q:'Do you need safety glasses?',t:['Yes. A nail can fly up','No. Nails are small','Only for big nails'],r:0,no:{1:'Small things fly fastest. Eyes are hard to fix.',2:'Any nail can fly up.'},why:'Glasses on, every time a tool moves.'},
+  {h:'Flush',svg:nv(100,{aria:'A nail all the way in, head flat on the wood'}),q:'Is this nail done?',t:['Yes. The head sits flat on the wood','No. Hit it harder'],r:0,no:{1:'One more hard hit makes a dent.'},why:'Flush means the head sits flat on the wood. Stop.'}]},
+ {name:'Think like a builder',items:[hammerRun('Nail the side','Drive one nail, start to finish. Your own way.'),N_EDGE,
+  {h:'A wobbly head',s:'The hammer head wobbles on its handle.',q:'What do you do?',t:['Stop and give it to Rabbi Gold','Keep hammering','Hammer softer'],r:0,no:{1:'The head could fly off at someone.',2:'Even soft hits can send it flying.'},why:'A loose head can fly off. Stop and tell the teacher.'},
+  {h:'Pulling a nail',s:'The claw leaves a dent when you pull a nail out.',q:'What helps?',t:['Slide a scrap of wood under the hammer','Pull faster','Twist the nail first'],r:0,no:{1:'Speed doesn\'t matter. The hammer still presses the wood.',2:'Twisting bends it more.'},why:'The scrap takes the dent, not your shelf.'},
+  {h:'Done for now',s:'You finished nailing.',q:'Where does the hammer go?',t:['Back in its place','On the edge of the bench','On the floor'],r:0,no:{1:'It can fall on a foot.',2:'Someone will trip on it.'},why:'A tool back in its place can\'t fall or trip anyone.'},
+  {h:'Two nails',s:'The lip needs two nails.',q:'Where do they go?',t:['One near each end, about half an inch in','Both in the middle, side by side','Right at the very ends'],r:0,no:{1:'Two nails close together can crack the wood, and the ends stay loose.',2:'Right at the end the wood splits.'},why:'Spread them out, a little in from each end.'}]}
+],{h:'Eighteen jobs, three levels',s:'Taps, swings and good habits. Let\'s make it <mark>second nature</mark>.'});
+mixed([
+ {from:'Lesson 1',h:'Hammer gear',s:'Dovi will hammer a nail.',q:'What gear does he need?',t:['Safety glasses','Ear muffs and a mask','No gear'],r:0,why:'Glasses. A nail or chip can fly up. Hammering makes no dust cloud.'},
+ Object.assign(readIt(6.5,'Read the tape'),{from:'Lesson 2'}),
+ {from:'Lesson 4',h:'Before the nails',s:'The lip still has 120 scratches.',q:'Which paper next?',t:['180','80','60'],r:0,why:'One step finer: 180. Then it is ready.'},
+ Object.assign({},N_DENT,{from:'Today',h:'Today: spot it'})
+],{h:'Mix it up',s:'Safety, tape, sandpaper and hammer, <mark>together</mark>.'});
+checkSets(
+ [hammerRun('Nail the base','One nail, start to finish.'),N_EYES,N_END,N_PIN,N_BENT,N_GRIP],
+ [hammerRun('Nail the side','One nail, start to finish.'),N_START,N_DENT,N_LEN,N_EDGE,N_BACK]);
 
-S.push(()=>{const right=log.check.filter(c=>c.ok).length;
- shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 3</div><h2>${right==3?'Nailed it!':right==2?'Almost there!':'Let\'s practice once more.'}</h2></div>
- <div class="opening"><img src="${OP}" alt="${OPA}"><div class="goal"><b>Hammering:</b> glasses on. Clothespin. Tap, let go, swing, tap. Eyes on the nail head.</div></div>
- <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} <b>${c.h}${/[?.!]$/.test(c.h)?'':'.'}</b> ${c.why}</li>`).join('')}</ul></div>
+S.push(()=>{const right=checkRight(),n=log.check.length,pass=right>=n-1;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of ${n}</div><h2>${pass?'Nailed it!':'Let\'s practice once more with Rabbi Gold.'}</h2></div>
+ <div class="opening card-made"><img src="${OP}" alt="${OPA}"><div class="goal"><b>My hammer card:</b> glasses on. Clothespin. Tap, let go, swing, tap. Eyes on the nail head.</div></div>
+ <p class="tag" style="text-align:center">Practice: ${log.practice} right · Check: ${right} of ${n}${log.tries>1?' on the new set':''}</p>
+ ${checkList()}
  <div class="goal"><b>I can</b> start and drive a nail safely.</div>
  <div class="panel"><h3>At home, with a grown-up</h3><p>Glasses on. Clamp a scrap board. Hold a small nail with a clothespin and tap until it stands. Let go. Hold the hammer near the end and swing, eyes on the nail head. Finish with taps. Bent nail? Pull it out with the claw. Keep others back from your swing. Weekdays only: no hammering on Shabbos or Yom Tov.</p></div>
  <p class="tag">Tomorrow: "tap, swing, tap" comes back as a warm-up. Next lesson: Pilot Holes and Screws.</p>

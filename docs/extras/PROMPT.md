@@ -40,7 +40,7 @@ These are the short rules from STANDARD.md. Grades 1–5 get 12+ practice items.
 - **What's next and what was decided:** `docs/v2-gallery/HANDOFF.md`.
 
 ## Still to do (in this order)
-1. Woodshop 5 Hammer a Nail (`buildNail`, uses `hammerSim`, `nailSVG`)
+1. ~~Woodshop 5 Hammer a Nail~~ (done 2026-12-14)
 2. Woodshop 6 Pilot Holes and Screws
 3. Woodshop 7 Build a Book Stand
 4. Canteen Crew lesson 2 (the kiosk)
