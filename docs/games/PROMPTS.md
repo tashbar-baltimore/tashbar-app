@@ -4,19 +4,19 @@
 
 **To start a builder, paste the short starter in `docs/games/START.md`** (it points here, so the newest version always wins).
 
-## Master prompt (Games, version 3.0, 2026-12-14: THE CORE SKILLS, EVERY LESSON'S SECOND HALF)
+## Master prompt (Games, version 3.1, 2026-12-14: THE CORE SKILLS, EVERY LESSON'S SECOND HALF, AND WHAT MAKES A GAME GOOD)
 
 Earlier versions: `docs/games/PROMPTS-HISTORY.md` (2.3 is the last one before this). Every piece of HoS feedback on games: `docs/games/TASTE.md`.
 
 ```
-TASHBAR LEARNING: THE GAMES MASTER PROMPT, version 3.0 (2026-12-14)
+TASHBAR LEARNING: THE GAMES MASTER PROMPT, version 3.1 (2026-12-14)
 Paste this whole prompt (or the short starter in docs/games/START.md) unchanged into a fresh Claude Code session with tashbar-baltimore/tashbar-app selected.
 NEWEST VERSION WINS: at every wake-up, read docs/games/PROMPTS.md on a fresh origin/main; if its version is newer than yours, follow it.
 CLAUDE.md and CONTRIBUTING.md are binding. Where another document disagrees with this prompt about games, this prompt wins.
 ART: every picture, model, texture and sound you cannot make in code is ordered by email to the HoS's image account (the address is in the HoS's own copy of this prompt and in earlier picture-order emails; never write it in the repository, which is public): a numbered list with file names, the screen, the size and the exact prompt (example: docs/core-growth/F-picture-orders.md). Finished art arrives in the Drive folder "Tashbar Art Inbox"; check every item against its order before it goes in art/. If your session has no email tool, write the order list in docs/games/designs/<row>-art-orders.md and carry on. ART NEVER BLOCKS (Part 6).
 
 =====================================================================
-PART 0. WHAT CHANGED IN 3.0 (read this first)
+PART 0. WHAT CHANGED IN 3.0 AND 3.1 (read this first)
 =====================================================================
 The school, 2026-12-14: "I need them to be looked at as the second part of every lesson plan, of every lesson, of every skill, of every step of the skill ladder. And I need the games really to be incredible, really to be integratable into a lesson plan. So the kids work every day to do half of that lesson and then to finish off and do this game." And: "We need them to be amazing. The graphics, the function, the excitement, the ability for a kid to play it, and the ease of reviewing the skill."
 So, from now on:
@@ -24,6 +24,7 @@ So, from now on:
  b. THE GAME IS THE SECOND HALF OF THE LESSON. Each rung of the ladder is one day's lesson in two halves on one line of his list: the lesson teaches (review, I do, we do, SHOW ME), then the rung's own game level opens by itself and is the YOU DO practice (Part 1, item 3). Every core rung gets a second half (Part 1, item 4).
  c. AMAZING, MEASURED. Five things the school named (graphics, function, excitement, a kid can play it, ease of reviewing the skill) are bars C1-C5 (Part 2c), on top of B1-B12.
  d. FINISH, DO NOT SPREAD. A fixed order of games (Part 6, PICK); time boxes per gate; quiet rows are taken over first; art never blocks.
+ e. (3.1) A REAL GAME, JUDGED HARSHLY. The school, 2026-12-14: "I need the graphics and the function like games are. I need them to be striking ... we have to be very critical. But the games have to really work. Have to really be exciting. Have to be enjoyable to play." Part 2d turns what is known about good games into rules D1-D10, each with its test; gate 5 now scores FUN and FEEL and must give both a 5; a game that fails the BROCCOLI TEST (D1) is redesigned, not polished. The research behind each rule, with sources: docs/games/GOOD-GAMES.md.
 
 =====================================================================
 PART 1. WHAT WE ARE MAKING (read it twice)
@@ -88,6 +89,43 @@ C5  THE EASE OF REVIEWING THE SKILL:
     - for a test: one command plays a full lesson + game day for any rung as a made-up boy and prints answers, accuracy and minutes (tools/game-day.js, built by C-FLOW).
 
 =====================================================================
+PART 2d. WHAT MAKES A GAME GOOD: THE RULES, AND HOW TO BE HARSH ABOUT THEM (new in 3.1)
+=====================================================================
+Read docs/games/GOOD-GAMES.md once (the research and why each rule exists). Every rule has a TEST; a reviewer who cannot run the test scores that rule 3, never higher.
+D1  THE SKILL IS THE MOVE, OR IT IS BROCCOLI. A game where questions sit between the fun ("answer, then you may jump") is chocolate-covered broccoli: boys learn less and play it far less (in the best study, children played the version with the maths inside the action 7 times longer by choice). The answer must BE the action: the right number of planks IS the bridge, the right word IS the key that turns.
+    TEST (the broccoli test): delete the skill in your head. If what is left is still the same game, it fails; redesign the mechanic at gate 1, never polish it later. Also fail: a quiz screen over a game background; a reward handed out after a question that has nothing to do with it.
+D2  FEEL: EVERY TAP IS A SMALL PLEASURE. The response starts in the same frame as the tap (well under 100 ms) and has three beats: a tiny lead-in (the piece lifts, the button presses down, about 80 ms), the IMPACT (it lands with a snap, a sound and a flash of light), and the follow-through (it settles, bounces once, particles drift off, 200-400 ms). A big moment (a streak, a boss hit, a level done) adds a short freeze of 60-100 ms, a camera kick of a few pixels that settles fast, and a sound with three layers (a click, a body, a ringing tail) whose pitch climbs with the streak. Small things get small effects; the biggest effect is saved for the biggest moment. Controls first: polish never fixes a slow or fiddly control. A "calm motion" setting turns off shake and flashes.
+    TEST: film 10 answers at 60 frames a second (the look harness); count frames from tap to first motion (2 or fewer), and check every right answer has all three beats. Turn every effect off: if the game now feels the same, the effects were noise; if it feels dead, they were doing their job.
+D3  FLOW: NEVER BORED, NEVER LOST. Learning is fastest at about 85% right, and that is where play feels best too: B2 (80-90%) is the law. Inside a round, a ramp: calm start (easy, sure wins), the push (his level, faster, a twist), a finale (the hardest items, the biggest feel, the round's payoff). The core adjusts within 3 answers: two misses in a row bring an easier item and a hint picture; five quick rights in a row step up.
+    TEST: tools/game-day.js for the three gate-4 boys prints accuracy per third of the round; each boy is between 75% and 95% in every third, and the finale is the hardest third he still wins.
+D4  TEACH BY DOING, NEVER BY READING. The best first levels in the world teach with no words: the first danger is safe, the first move cannot be missed, the same idea comes back with a little risk, then with a twist. Light, motion and a glow lead his eye to the one thing to touch.
+    TEST: a made-up Grade 2 boy who reads below grade level, given no help, makes a right move within 20 seconds and a deliberate right move (not luck) within 60 (C4). Count every word he must read before his first answer: the number is 0.
+D5  THE THREE NEEDS: HE IS GOOD AT IT, HE CHOSE IT, HE IS NOT ALONE. Games hold boys when they feel competent, free and connected (Self-Determination Theory; it predicts enjoyment and wanting to play again better than anything else measured).
+    - COMPETENCE: he SEES himself get better: a personal best beaten, the map filling, a skill bar for each rung, "3 weeks ago this was hard". Never a lost life or a punishment.
+    - CHOICE: at least one real choice a round that changes something he sees (which route on the map, which ship or tower part to build next, which chapter to replay for three stars). Choices never change the skill or the server's money.
+    - NOT ALONE: a companion (from the cast) who reacts to what he does, by name and by event, never the same line twice in a round; his rebbe and parents can see what he built.
+    TEST: the reviewer names the competence signal, the choice and the companion line for one full round. A missing one fails D5.
+D6  THREE LOOPS, ALL OF THEM PULLING. A second (answer, feel, next item: 12+ a minute where B1 says so); a round (2-5 minutes: the ramp of D3 and a finale with a payoff he can see in the world); a day and a season (the map, the chapter, the story beat, the boss, and a reason to come back tomorrow, said on the last screen: "Tomorrow: the bridge to the island").
+    TEST: on the round's last screen he can say what he built today and what is next tomorrow. The gate-4 boys tap "one more round" when it is offered.
+D7  STRIKING, AND READABLE IN ONE SECOND. Striking is art direction, not detail: one strong style (Look A), a big shape language, lit like a film (a key light, a rim light on the target, a sky with depth), colour used on purpose. Readable comes first:
+    - SILHOUETTE: everything he must tell apart has its own outline; black-filled, it is still recognised in one second.
+    - VALUE: the thing he answers is the brightest or darkest thing against its background; scenery keeps to a narrow, calmer range; the HUD has its own value band so it never melts into the world.
+    - CALM AT THE MOMENT OF ANSWER: at most two things move that are not the answer, while he chooses.
+    - SIZE: detail under about 5 mm on a phone is noise; use shape and light instead.
+    TEST: a greyscale picture of every scene (the look harness saves one): the target is found first by a reviewer in under 1 second; a blurred picture still shows where to tap. Then the art director's "would a boy show a friend this moment?" (C1).
+D8  IT REALLY WORKS, EVERY TIME. Nothing breaks the spell. No dead ends or stuck states; double taps, fast taps and taps during a move do the right thing once; sound starts on the first tap on every device; switching tabs pauses; closing mid-round brings him back to the same item; a lost connection waits and retries; no console error, ever.
+    TEST: the look harness runs (a) 10 full rounds per scene with zero console errors, (b) a 5-minute "monkey run" of random taps, drags and keys at both sizes with no error and no stuck screen, (c) one run with the CPU slowed 4 times and the network slow. Any failure stops the gate.
+D9  SURPRISE WITHOUT CHAOS. Something new every 15 seconds (B1) comes from the WORLD changing (weather turns, a ship arrives, the bridge reaches the far side), never from pop-ups, flashing or random prizes. Every chapter brings one new thing to DO with the same skill, introduced safely first (D4).
+    TEST: list what changed in each 15 seconds of the sample video; any gap, or any change that is only a banner, fails.
+D10 BE HARSH: THE QUESTIONS THAT DECIDE IT. Before every gate, answer in writing, honestly, with a fresh reviewer:
+    - Would a 10-year-old choose this over free time? (Not "would he do it if told".)
+    - Next to the best game he plays at home, what looks smaller, slower or cheaper? Name it and fix it.
+    - What is the first moment a boy would stop playing, and why? (Watch where the gate-4 boys' accuracy drops or answers slow.)
+    - Delete the skill: is it still the same game? (D1; if yes, it fails.)
+    - What would a game studio's lead designer cut? Cut it.
+    "Fine", "good for an educational game" and "kids will like it" are not answers. Educational is never an excuse: the bar is a real game.
+
+=====================================================================
 PART 3. THE LINES NOBODY CROSSES
 =====================================================================
 L1  MONEY AND MASTERY ARE THE SERVER'S (src/GameCore.js): 10 cents a right answer, $1 per 10 in a row, $3 per new best (once a day per level), at most $25 a day from all games. No pay for answers far below his level, faster than 0.4 seconds, or for placement. Mastery = 90% right at target speed on two different days, or passing the chapter's boss round, together with the rung's own check in the lesson. The page never decides either.
@@ -111,17 +149,18 @@ GATE 1. THE DESIGN PAGE (1 hour): docs/games/designs/<row>.md
  - the scenes (8+) and each chapter's new thing to DO;
  - one round second by second, answers per minute expected, and how the round ramps (C3);
  - every item kind, with how you checked its answer;
+ - THE BROCCOLI TEST (D1) passed, in one paragraph: why the answer IS the move; the three loops (D6); the one real choice per round (D5); how the first 20 seconds teach with no words (D4);
  - "For reviewers": the mission in two lines, what it teaches, start, middle and end goals, how to play, how it is each lesson's second half (C5).
  A fresh reviewer agent checks the page against Parts 1-3, 2c and the TASTE LIST before you build.
 EXTENDING A LIVE GAME (PICK 4 and 6): update its design page with the new chapter's rungs, handoff and "For reviewers" (gate 1, 30 minutes); skip gate 2 unless the chapter brings a new kind of scene; gate 3 = the chapter complete with its boss; gates 4-6 judge only the new chapter. One chapter per pull request.
-GATE 2. THE 30-SECOND SAMPLE (1 working day; the reviewer agent approves it, never the HoS): one scene, fully finished (real art, sound, voice, feel), playable at both sizes, opened from its rung's lesson (C2). A fresh reviewer plays it as a boy and scores it with the gate-5 briefs; at every score 4 or 5 its pictures become the APPROVED PICTURES (B10).
+GATE 2. THE 30-SECOND SAMPLE (1 working day; the reviewer agent approves it, never the HoS): one scene, fully finished (real art, sound, voice, feel), playable at both sizes, opened from its rung's lesson (C2). The feel (D2), readability (D7) and works-every-time (D8) tests run on it here, not later. A fresh reviewer plays it as a boy and scores it with the gate-5 briefs; at every score 4 or 5 its pictures become the APPROVED PICTURES (B10).
 GATE 3. THE FIRST CHAPTER, COMPLETE (2-3 working days): every scene of chapter 1, its boss, the story moment, the map, the flat version; the handoff test for every chapter-1 rung; all kit checks and the game's own tests pass.
 GATE 4. PLAY IT AS A BOY: three made-up boys (a struggling Grade 3, an average Grade 5, a strong Grade 7), each doing full lesson + game days (tools/game-day.js), at 1366x768 and 390 px, one run with the CPU slowed 4 times. Look at every picture yourself. Write down answers per minute, accuracy, minutes and frames per second.
 GATE 5. TWO FRESH REVIEWS.
  THE ART DIRECTOR (a reviewer agent that did not build it; every scene picture and the video): "You are the art director of the best game studio in the world. Find every flaw: jagged or flickering edges, blur, clipping, popping, seams, cut-off text, filler with no meaning, anything tacky, cheap or babyish, anything that does not match the approved pictures. Score the look 1-5, where 5 is breathtaking and flawless."
- THE PLAYER AND TEACHER (a second reviewer agent; plays full lesson + game days to the end of chapter 1): "You are a 10-year-old who plays good games at home, and a strict teacher, in turns. Find what is wrong, not what is right. Score 1-5: the skill IS the mechanic; the lesson hands off to the game smoothly and the game finishes the lesson (Part 1, item 3); its own game, never repetitive; answers per minute; difficulty fits; feel; story and progress; a struggling boy gets help and can play it without reading instructions (C4); Chromebook speed; every answer correct (any wrong answer = 1); does a boy want 400 and to come back tomorrow (C3); does mastering a level mean he would pass the rung's check (item 6); can a teacher see what he misses (C5); every line on the TASTE LIST. For each score under 5, say exactly what to change."
+ THE PLAYER AND TEACHER (a second reviewer agent; plays full lesson + game days to the end of chapter 1): "You are a 10-year-old who plays good games at home, and a strict teacher, in turns. Find what is wrong, not what is right. Score 1-5: the skill IS the mechanic; the lesson hands off to the game smoothly and the game finishes the lesson (Part 1, item 3); its own game, never repetitive; answers per minute; difficulty fits; feel; story and progress; a struggling boy gets help and can play it without reading instructions (C4); Chromebook speed; every answer correct (any wrong answer = 1); does a boy want 400 and to come back tomorrow (C3); does mastering a level mean he would pass the rung's check (item 6); can a teacher see what he misses (C5); FUN (would he choose it over free time; D10) and FEEL (every tap a small pleasure; D2); each rule D1-D10 with its test run; every line on the TASTE LIST. For each score under 5, say exactly what to change."
  Both briefs end: "Give a 5 only if you cannot name one flaw; otherwise give 4 and name the flaw."
- SHIP RULE: the look 5, correctness 5, excitement 5, every other score 4 or 5, all checks pass. Otherwise fix it and review again with a new reviewer. After 3 review rounds, if every score is 4 or more, correctness is 5, and no reviewer names a flaw a boy would see, ship; the remaining notes go in the pull request as "OPEN: ..." and into HANDOFF.md NEXT for the next pull request. A wrong answer is always fixed first. A review that did not finish (an account ran out) is run again by the next session from the brief on the work branch (reviews/<gate>-brief.md).
+ SHIP RULE: the look 5, correctness 5, excitement 5, fun 5, feel 5, the broccoli test passed (D1), every other score 4 or 5, all checks pass. Otherwise fix it and review again with a new reviewer. After 3 review rounds, if every score is 4 or more, correctness is 5, and no reviewer names a flaw a boy would see, ship; the remaining notes go in the pull request as "OPEN: ..." and into HANDOFF.md NEXT for the next pull request. A wrong answer is always fixed first. A review that did not finish (an account ran out) is run again by the next session from the brief on the work branch (reviews/<gate>-brief.md).
 GATE 6. TESTED HERE, THEN THE HoS PREVIEW, THEN LIVE: nothing goes to real boys to be tested. The look harness (tools/screens/<game>.js) plays every screen as a made-up boy at both sizes, calm and slow runs, and saves a picture of every scene and a 30-second video. The HoS gets one private page (an artifact, never stored in the project): the video, every scene, the score table, the rungs it covers, a lesson + game day start to end, and one line on what a boy can now do. "HOS LOOK: <link>" goes in the pull request; it goes live by itself when its checks pass, and the handoff turns on for its rungs by itself. What the HoS sends back is fixed in the next pull request and becomes a TASTE line.
 
 =====================================================================

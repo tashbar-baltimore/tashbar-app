@@ -1,6 +1,10 @@
 # Games master prompt: earlier versions
 
-Kept so no rule is lost. The prompt in force is in `docs/games/PROMPTS.md` (version 3.0 from 2026-12-14, which carries every rule below).
+Kept so no rule is lost. The prompt in force is in `docs/games/PROMPTS.md` (version 3.1 from 2026-12-14, which carries every rule below).
+
+## Version 3.0 (2026-12-14), replaced by 3.1 the same day
+
+3.1 keeps every line of 3.0 and adds: Part 0 item e; Part 2d (rules D1-D10, what makes a game good, each with its test; research in `docs/games/GOOD-GAMES.md`); the broccoli test and loops at gate 1; the feel, readability and works-every-time tests at gate 2; FUN and FEEL scores at gate 5, both needed at 5 to ship. Nothing was removed.
 
 ## Version 2.3 (2026-12-03), replaced by 3.0 on 2026-12-14
 
