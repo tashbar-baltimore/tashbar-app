@@ -174,8 +174,7 @@
     var kind = Math.floor(rr() * 3), lean = (rr() - 0.5) * 0.5;   /* round 11: three underside shapes (cone, bulging, leaning) so no two islands are copies */
     for (var vi = 0; vi < pa.count; vi++) { var vy = pa.getY(vi); if (vy > 0.49 || vy < -0.49) continue; var h01 = 0.5 - vy, n = 1 + (rr() - 0.5) * 0.22; if (kind === 1) n *= 1 + 0.32 * Math.sin(h01 * Math.PI); pa.setX(vi, pa.getX(vi) * n + (kind === 2 ? lean * h01 : 0)); pa.setZ(vi, pa.getZ(vi) * n); pa.setY(vi, vy + (rr() - 0.5) * 0.05); }
     cg.computeVertexNormals();
-    var under = S.mesh(cg, 'rock', 3, 4); under.material.color.set('#d9c3a5'); (function (mt) { var at = artTex('game-tex-cliffrock', 3, 2); mt.userData.art = at.tex; at.onLoad(mt); if (mt.map === at.tex) mt.color.set('#ffffff'); })(under.material); under.rotation.x = Math.PI; under.rotation.y = rr() * Math.PI * 2; var dpt = Math.max(3, len * 0.7) * (0.75 + rr() * 0.6); under.scale.set(sx, dpt, sz); under.position.y = -2 - dpt / 2; g.add(under);
-    if (!far && rr() < 0.6) { var ld = S.mesh(new T.DodecahedronGeometry(1, 0), 'rock', 1, 1); ld.material = under.material; ld.scale.set(len * 0.12, 0.6, depth * 0.18); ld.position.set((rr() - 0.5) * len * 0.7, -2.2 - rr() * 1.5, depth * 0.35); ld.castShadow = true; g.add(ld); }   /* a rock ledge breaks the cone's outline */
+    var under = S.mesh(cg, 'rock', 3, 4); under.material.color.set('#d9c3a5'); (function (mt) { var at = artTex('game-tex-cliffrock', 3, 2); mt.userData.art = at.tex; at.onLoad(mt); if (mt.map === at.tex) mt.color.set('#ffffff'); })(under.material); under.rotation.x = Math.PI; var dpt = Math.max(3, len * 0.7) * (0.75 + rr() * 0.6); under.scale.set(sx, dpt, sz); under.position.y = -2 - dpt / 2; g.add(under);
     if (far) [top, soil, under].forEach(function (m) { m.castShadow = false; });
     g.userData.len = len; return g;
   }
