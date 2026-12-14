@@ -138,14 +138,15 @@ async function page(pg) {
         const st = await p2.evaluate(async () => { const T = await TLStage.ready(); if (!T) return { skip: 'no three.js' };
           const el = document.createElement('div'); el.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:240px'; document.body.appendChild(el);
           const S = await TLStage.make(el, { mood: 'day' }), gl = S.renderer.getContext(), log = []; if (!gl.texStorage2D) { S.destroy(); el.remove(); return { skip: 'no texStorage2D (WebGL1)' }; }
-          const o = gl.texStorage2D; gl.texStorage2D = function (tg, lv, f2, w, h) { log.push(w); return o.apply(gl, arguments); };
-          const b = S.box(2, 2, 2, 'stone'); S.scene.add(b); S.start(); await new Promise(x => setTimeout(x, 600)); window.__late = { S: S, el: el, log: log }; return { first: log.slice() }; });
+          const o = gl.texStorage2D, o2 = gl.texSubImage2D, sub = []; gl.texStorage2D = function (tg, lv, f2, w, h) { log.push(w); return o.apply(gl, arguments); }; gl.texSubImage2D = function () { const src = arguments[6]; if (arguments.length === 7 && arguments[1] === 0 && src && src.width) sub.push(src.width); return o2.apply(gl, arguments); };
+          const b = S.box(2, 2, 2, 'stone'); S.scene.add(b); S.start(); await new Promise(x => setTimeout(x, 600)); window.__late = { S: S, el: el, log: log, sub: sub }; const n0 = sub.length; window.__late.n0 = n0; return { first: log.slice() }; });
         if (st.skip) oks.push('game kit world: a late painting was not checked here (' + st.skip + ')');
         else { open();
-          const late = await p2.evaluate(async () => { const L = window.__late; for (let i = 0; i < 40 && !L.log.some(w => w >= 1024); i++) await new Promise(x => setTimeout(x, 100)); const out = L.log.slice(); L.S.destroy(); L.el.remove(); return out; });
+          const late = await p2.evaluate(async () => { const L = window.__late; for (let i = 0; i < 30 && L.sub.length <= L.n0; i++) await new Promise(x => setTimeout(x, 100)); await new Promise(x => setTimeout(x, 600)); const out = { store: L.log.slice(), sub: L.sub.slice(L.n0) }; L.S.destroy(); L.el.remove(); return out; });   /* the uploads after the paintings were let in */
           if (!st.first.some(w => w === 512)) f('a late painting: the drawn 512 px stone was never uploaded before the painting arrived (got ' + JSON.stringify(st.first) + '), so the check did not run');
-          else if (!late.some(w => w >= 1024)) f('a painting that arrives after the first frame must replace the drawn texture: three.js sizes a texture once, at its first upload, so the kit must give it a fresh one (stone was only ever stored at ' + JSON.stringify(late) + ' px)');
-          else oks.push('game kit world: a painting that arrives after the first frame replaces the drawn texture (stone stored at 512, then ' + Math.max.apply(null, late) + ' px)'); }
+          else if (!late.sub.length) f('a painting that arrives after the first frame must be uploaded in place of the drawn texture (no upload came after the paintings arrived)');
+          else if (late.sub.some(w => w > Math.max.apply(null, late.store))) f('a painting that arrives after the first frame must fit the texture it goes into: three.js sizes a texture once, at its first upload (stored at ' + JSON.stringify(late.store) + ' px, a ' + Math.max.apply(null, late.sub) + ' px picture was put in, so the boy still sees the drawn one)');
+          else oks.push('game kit world: a painting that arrives after the first frame goes into the drawn texture at its size (' + late.sub.length + ' uploads, stored at ' + JSON.stringify(late.store) + ' px)'); }
       } catch (e) { f('a late painting: the check crashed: ' + String(e).slice(0, 200)); } finally { open(); await p2.close(); }
     }
     const files = await pg.evaluate(() => ({ tex: window.TLStage ? TLStage.TEX : [], files: (window.TLStage && TLStage.FILES) || {} }));
