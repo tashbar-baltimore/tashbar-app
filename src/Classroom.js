@@ -166,6 +166,15 @@ function crDeleteLesson(token, id) {
   });
 }
 /* the boy page needs the questions of a teacher lesson in his running class */
+/* a boy opens a teacher's own lesson that was given to him (Give Work) or that his running class uses */
+function crPickLesson(token, id) {
+  var sess = msSession_(token); if (!sess || !sess.sid) throw new Error('Please sign in again.');
+  id = String(id || ''); if (!/^TCH\./.test(id)) throw new Error('That lesson is not on your list.');
+  var mine = false; try { mine = !!sgdPicks_()[sess.sid + '|' + id]; } catch (e) {}
+  if (!mine) mine = tmRead_().some(function (x) { return x.sids.indexOf(sess.sid) >= 0 && (x.skills || [x.skill]).indexOf(id) >= 0; });
+  if (!mine) throw new Error('That lesson is not on your list.');
+  return crLessonBody_(id);
+}
 function crLessonBody_(id) {
   var l = crAllLessons_().filter(function (x) { return 'TCH.' + x.id === id; })[0];
   return l ? { id: 'TCH.' + l.id, title: l.title, subject: l.subject, intro: l.intro, qs: l.qs, by: l.staff } : null;
@@ -192,6 +201,7 @@ function crStartClass(token, classId, skills, minutes) {
   var mine = {}; crAllLessons_().forEach(function (l) { if (l.staffId === me.id) mine['TCH.' + l.id] = l.title; });
   var built = {}; plBuilt_().forEach(function (x) { built[x] = 1; });
   var names = {}; crCatalog_().forEach(function (x) { names[x[0]] = x[1]; });
+  if (typeof ycRows_ === 'function') ycRows_().forEach(function (x) { if (x.kind === 'sht' && x.j.ready) names['SHEET.' + x.key] = x.j.title; });   /* worksheets too (HoS 2026-12-14) */
   skills = (Array.isArray(skills) ? skills : []).map(String).filter(function (x, i, a) { return a.indexOf(x) === i && (mine[x] || built[x] || names[x]); }).slice(0, 12);
   if (!skills.length) throw new Error('Pick at least one lesson.');
   if (!(minutes >= TM.MIN && minutes <= TM.MAX)) throw new Error('Pick how long: ' + TM.MIN + ' to ' + TM.MAX + ' minutes.');
