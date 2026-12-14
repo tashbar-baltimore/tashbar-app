@@ -108,3 +108,12 @@ HoS: "This is what I was talking about the whole entire time ... We need to inte
 - **Published (private, 2026-12-14):** an artifact holds at most 512 files, so two pages. Grades 2-4 + writing W-0001: https://claude.ai/artifact/QAkWXpGhRbmhaitrQ5WrLb (slug bb9eb253-3a17-49c6-8036-a6654bc2513c, version 1797279937-28e8). Grades 5-8: https://claude.ai/artifact/QjrUPgWbvkwNebP62shWAT (slug c03dea77-4e94-4689-83a7-261cae8eb678, version 1797280157-5d8b). Each page's lessons/list.json lists only its own grades; index.html and stage.json are the same on both.
 - **Checked:** the bot played all 45 story cases to the end at Chromebook size, with deliberate misses: 0 errors. W-0001 played on Chromebook and phone: 0 errors. The 28 pictures the helper did not see were looked at by me: all fine.
 - Note: Review Room branch moved on (cc19d369: 44 lessons to be upgraded to the audit rules). When they land, copy the new JSON and republish both pages.
+
+## 2026-12-14 night: HoS "stop breaking rules ... the umbrella was very weak, very typewriterish. Khan Academy"
+- Rules for everyone: PR 1474 (LESSON-STAGE.md section 0, CLAUDE.md 2.0 bullet, prompt). Checker results for the 45 reading lessons went to the Review Room builder in issue 1475.
+- W-0001 was taken off the Grades 2-4 page (version 1797284994-5cb7) until it meets the rules.
+- W-0001 rebuilt (`reading-stage/stage/lessons/W-0001.json` + the writing scenes in `stage/index.html`):
+  - Story: Friday at Abba Gold's bakery, Glen Avenue Crew, all existing storybook art (w48-bakery-friday, w48-umbrella as the backdrop, w48-g4u1-opener, core-c45-p-bakery, cast portraits). The umbrella is the library picture kabc-pic-umbrella; code only moves and sizes it. No picture is drawn in code.
+  - Parts: hook, review (2), I can + learn, Watch me (3 sentences), 2 worked examples step by step, 4 builds with fading hints + Who's right?, sort (4 cards + spares), 4 umbrella picks (each miss inserts a fresh spare), 3 written sentences, What went wrong? + fix, the big moment (5-step newsletter paragraph: an off-topic strip visibly sticks out), mixed review (4), a silent check (6, pass 5, a fail shows what slipped and gives a fresh set of 6), done with the newsletter page and one thing to do at home.
+  - The bot plays it to the end with 0 errors at Chromebook and phone size (`play-test-writing.js`).
+- Next: the independent review (`w2/review-W-0001.json` in the scratchpad, copied to `reviews/` when done); fix what it finds; then publish it back on the Grades 2-4 page.

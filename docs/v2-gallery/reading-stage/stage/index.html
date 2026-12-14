@@ -516,7 +516,7 @@ function umbrella(s,st){const demo=!!s.demo,x=G.x;x.m=x.m||0;const order=demo?s.
  st.innerHTML=`<div class="scene"><div class="col colL"><h2 class="ttl">${esc(s.title)}</h2>${umbHTML(s)}</div>
  <div class="col colR">${guideHTML(s.say)}<div class="chips col" id="chips">${order.map(c=>`<button class="chip" data-chip data-k="${s.choices.indexOf(c)}" ${demo?'disabled':''}>${esc(c.t)}</button>`).join('')}</div><div id="act"></div></div></div>`;
  say(s.say);
- const show=c=>{$('#ubox').outerHTML=umbHTML(s,{fit:c.fit,covers:c.covers,txt:c.t});bump($('#utext'));if(c.fit==='right'){const r=rectOf($('#ubox'));sparks(r.left+r.width/2,r.top+70)}else SND.no()};
+ const show=c=>{$('#ubox').outerHTML=umbHTML(s,{fit:c.fit,covers:c.covers,txt:c.t});bump($('#utext'));if(innerWidth<820)$('#ubox').scrollIntoView({block:'center',behavior:'smooth'});if(c.fit==='right'){const r=rectOf($('#ubox'));sparks(r.left+r.width/2,r.top+70)}else SND.no()};
  if(demo){let k=0;const step=()=>{if(S[G.i]!==s)return;if(k>=s.choices.length){boardSet(s,s.slot,s.choices.find(c=>c.fit==='right').t);nextBtn('Now you try');return}
    const c=s.choices[k],b=st.querySelector(`[data-k="${k}"]`);st.querySelectorAll('.chip').forEach(e=>e.classList.remove('hint'));b.classList.add(c.fit==='right'?'right':'hint');fly(b,c.t,$('#utext'),()=>{if(S[G.i]!==s)return;show(c);if(c.fit==='right')SND.ok();setGuide(c.why,c.fit==='right'?'ok':'',true);k++;setTimeout(step,T_(c.why.split(' ').length*380+1700))})};
   setTimeout(step,T_(2600));return}
