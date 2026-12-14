@@ -23,8 +23,8 @@ Zaidy packs rugelach for Kiddushes, smachos and Tomchei Shabbos. A **box holds 1
 Each lesson: hook (scene picture), review 2-3, teach 3 screens (2 worked examples with why), together 4 with fading hints and one "Who's right?", practice ladder 12 in 3 levels (fresh item after a miss), big moment 5+ steps, What went wrong?, mixed review 4, check 6 (pass 5, set B after a fail), Done with what he made and one thing to do at home.
 
 ## Next units (from 1.0, same stage and tools)
-2. Add and subtract within 100 (OPS) with the tray-and-ones mat. **Built:** Lesson 1 `add1.js` (add with a trade, on the mat and on paper), Lesson 2 `sub1.js` (take away with a break), Lesson 3 `add2.js` (count up on a number line: hops of 10 and 1; 62 − 38 as 38 → 62). Next: 4 word problems (which operation?), 5 three numbers and checking with the other operation.
-3. Add and subtract within 1,000 (OPS) with the same mat: trade a box.
+2. Add and subtract within 100 (OPS) with the tray-and-ones mat. **Built:** Lesson 1 `add1.js` (add with a trade, on the mat and on paper), Lesson 2 `sub1.js` (take away with a break), Lesson 3 `add2.js` (count up on a number line), Lesson 4 `word1.js` (word problems: add or take away?), Lesson 5 `add3.js` (three numbers: find a ten first). Unit 2 done.
+3. Add and subtract within 1,000 (OPS) with the same mat: trade a box. **Built:** Lesson 1 `add4.js` (add 3-digit numbers, trading ones and trays; Chanukah trucks). Next: 2 take away 3-digit with breaks (and across a 0: 403 − 158), 3 word problems within 1,000.
 4. Measurement (MEAS: length, time to 5 minutes, money). 5. Geometry and fractions (GEO). 6. Data (STAT). 7. Odd/even and arrays (NUM).
 
 ## Open (what waits on what)
