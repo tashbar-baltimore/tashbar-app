@@ -583,8 +583,8 @@ S.push(()=>{const order=['me','board','bench','floor','teacher'];const st={j:{},
   else{$('#win').innerHTML=`<p class="fb ok"><b>Clean, safe hole!</b> That's the routine. Every time, every tool.</p><figure class="win">${pic('px-drill-into-wood')}</figure>`;this.textContent='Next';this.onclick=go;}};});
 
 S.push(()=>{shell(`<p class="kick">Who's right?</p><h2>Just one quick cut</h2><p class="say">Shmuel learned the drill. Now he wants the saw: "Just <mark>one quick cut</mark>!" Baruch says, "Ask Rabbi Gold first."</p>
- <div class="who"><button data-pk="0">Shmuel is right: one cut is fine.</button><button data-pk="1">Baruch is right: learn the saw first.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,1,'Baruch is right! Every tool needs its own lesson. The drill is not the saw.',{0:'Not yet. Can you drive a car because you can ride a bike? Same with the saw.'},()=>addNext());});
+ <p class="cmd">Who's right?</p><div class="who"><button data-pk="0">Shmuel: "Just one cut."</button><button data-pk="1">Baruch: "Ask first."</button></div><p class="fb" id="fb"></p>`);
+ pickRow(0,1,'Baruch is right! Every tool needs its own lesson. The drill is not the saw.',{0:'No! Never use a tool you weren\'t taught. Can you drive a car because you ride a bike?'},()=>addNext());});
 
 S.push(()=>{const list=['drill','sand','saw'];let k=0;
  shell(`<p class="kick">We do it together</p><h2>The right gear for the job</h2><p class="say">Every job needs its own gear. <mark>Glasses</mark> always. Then ask: Is it <mark>loud</mark>? Is it <mark>dusty</mark>?</p><div id="gear"></div><p class="tag" id="jn">Job 1 of 3</p>`);
