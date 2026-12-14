@@ -119,6 +119,10 @@
     for (i = 0; i < 9; i++) { var isl2 = island(S, 6 + r() * 5, 5, true); isl2.position.set(-30 + i * 22 + r() * 8, -42 - r() * 6, -60 - r() * 20);   /* below the band between the cliffs: nothing a boy could aim at */ isl2.scale.setScalar(0.75 + r() * 0.5); V.far.add(isl2); decorate(S, isl2, r, isl2.userData.len, true); }
     /* the near island he stands on, the crane, the boy and Reb Ezra */
     V.chain = new T.Group(); sc.add(V.chain);
+    /* round 10: THE STORM (stakes he can see): dark cloud creeps up behind him while a gap is open; every right beam pushes it back, a quick one pushes it further. It never reaches him. */
+    V.storm = new T.Group(); V.stormP = []; for (var si = 0; si < 9; si++) { var sp0 = puff(T, 6 + r() * 5, 0.92); sp0.material.color.set(si % 3 ? '#4b5466' : '#363d4d'); sp0.position.set(-r() * 9, -1 + r() * 7, -2 - r() * 3); V.storm.add(sp0); V.stormP.push(sp0); }
+    V.flash = new T.Sprite(new T.SpriteMaterial({ map: V.glowTex, color: '#dfe8ff', transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, fog: false })); V.flash.scale.set(10, 10, 1); V.flash.position.set(-4, 3, -1.5); V.storm.add(V.flash);
+    V.storm.visible = false; V.chain.add(V.storm); V.stormD = 9;
     /* THE GOAL (D5: he always sees where he is going): the market island with a lit beacon waits on the horizon from the first fact and comes closer with every beam */
     V.goal = new T.Group(); var gI = island(S, 12, 5, true); V.goal.add(gI); market(S, gI, 12);
     var tw0 = S.box(0.9, 5.2, 0.9, 'plaster', 1.5); tw0.position.set(3.6, 2.6, -1.2); gI.add(tw0); var tr0 = S.mesh(new T.ConeGeometry(0.9, 1.3, 4), 'roof', 1, 1); tr0.position.set(3.6, 5.85, -1.2); tr0.rotation.y = Math.PI / 4; gI.add(tr0);
@@ -281,6 +285,13 @@
     if (V.farIsl && V.slideT != null) { V.slideT += dt; var k = ease(V.slideT / 0.25); V.farIsl.position.x = V.farX + (1 - k) * 3; V.farIsl.position.y = (1 - k) * -1.2; if (V.farIsl.userData.pier) V.farIsl.position.y = (1 - ease(V.slideT / 0.5)) * -14; }
     /* the beam: lead-in, swing, impact, follow-through */
     if (V.windy && V.farIsl && !V.b && V.slideT > 0.6) { V.farIsl.position.y = Math.sin(t * 1.9) * 0.28; V.farIsl.rotation.z = Math.sin(t * 1.3) * 0.02; }   /* a windy gap: the far island bobs while he thinks */
+    if (V.storm && V.storm.visible) { var open = V.gap && !V.b && !V.run && !V.fin && !V.demo && V.mode !== 'place';
+      if (open) V.stormD = Math.max(3, V.stormD - 0.25 * dt); else if (V.fin) V.stormD += dt * 12;
+      var bx0 = V.boy ? V.boy.position.x : V.edge - 1.3; V.storm.position.x += ((bx0 - V.stormD) - V.storm.position.x) * Math.min(1, dt * 2.5); V.storm.position.y = 1.2;
+      V.stormP.forEach(function (q, qi) { q.material.rotation = Math.sin(t * 0.3 + qi) * 0.15; q.position.y += Math.sin(t * 0.8 + qi * 1.7) * dt * 0.3; });
+      var near = Math.max(0, 1 - (V.stormD - 3) / 6);   /* 0 far ... 1 at its closest */
+      V.flashT = (V.flashT || 0) - dt; if (near > 0.4 && V.flashT <= 0) { V.flashT = 2.5 + Math.random() * 3; V.flash.material.opacity = 0.9; try { V.api.sound('sfx-thunder-1', { vol: 0.25 + near * 0.3 }); } catch (e) {} }
+      V.flash.material.opacity = Math.max(0, V.flash.material.opacity - dt * 3); }
     var D = V.demo; if (D) { D.t += dt; var dk = Math.max(0, D.t);
       if (dk < 0.45 && !D.k) D.g.rotation.z = 0.55 * (1 - easeIn(dk / 0.45)) - 0.35 * easeIn(dk / 0.45);
       else if (dk < 0.45) D.g.rotation.z = 0.55 * (1 - easeIn(dk / 0.45));
@@ -356,6 +367,7 @@
     if (V.birdImg && !V.reduce && res.stones % 4 === 2) later(function () { var T = V.T, tx0 = new T.Texture(V.birdImg); tx0.colorSpace = T.SRGBColorSpace; tx0.needsUpdate = true; V.flock = V.flock || []; for (var q = 0; q < 5; q++) { var sp = new T.Sprite(new T.SpriteMaterial({ map: tx0, transparent: true, depthWrite: false })); sp.scale.set(1.5, 1, 1); sp.position.set(V.farX + (Math.random() - 0.5) * 3, 0.8 + Math.random(), 0.5 - Math.random() * 1.5); V.chain.add(sp); V.flock.push({ s: sp, t: -q * 0.08, vx: -1.5 - Math.random(), vy: 1.6 + Math.random() * 0.8 }); } }, 380);
     var x0 = V.edge, st = res.streak || 0;
     V.fast = res.ms > 0 && res.ms < 3000 ? (V.fast || 0) + 1 : 0; var rush = !V.reduce && V.fast >= 3;   /* FLOW (runner games): three quick right answers in a row and he no longer stops: wind streaks, a faster run, a shorter wait */
+    V.stormD = Math.min(12, (V.stormD || 9) + (rush ? 3 : 1.5));   /* a right beam pushes the storm back */
     if (rush) { V.rushT = 1.4; if (V.fast === 3) V.swoop = 1; if (V.fast === 3) try { V.api.sound('sfx-whoosh-2', { vol: 0.5 }); } catch (e) {} }
     if (!V.reduce && st >= 3) { V.kick = st >= 5 ? 0.12 : 0.07; }
     later(function () { try { V.api.sound('game-sfx-stone-2', { vol: 0.3, rate: 1 + Math.min(st, 12) * 0.05 }); } catch (e) {} }, 520);   /* each right answer in a row rings a little higher */
@@ -625,7 +637,7 @@
     world: {
       mount: function (el, api) { mountWorld(el, api); },
       scene: function (o) { if (!V) return; V.mode = o.kind; },
-      roundStart: function (o) { if (!V) return; V.mode = o.mode; V.need = o.need || 20; V.fast = 0; V.bestSt = 0; V.stones = 0; GG.stones = 0; V.fin = null; V.last = null; V.flatFin = null; V.flatGap = null; },
+      roundStart: function (o) { if (!V) return; V.mode = o.mode; V.stormD = 9; if (V.storm) V.storm.visible = !V.reduce && o.mode !== 'place'; V.need = o.need || 20; V.fast = 0; V.bestSt = 0; V.stones = 0; GG.stones = 0; V.fin = null; V.last = null; V.flatFin = null; V.flatGap = null; },
       item: function (it) { itemUp(it); },
       answer: function (r) {
         if (!V || !V.S) return 0;
