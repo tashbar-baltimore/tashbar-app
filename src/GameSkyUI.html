@@ -120,7 +120,10 @@
     /* the near island he stands on, the crane, the boy and Reb Ezra */
     V.chain = new T.Group(); sc.add(V.chain);
     /* round 10: THE STORM (stakes he can see): dark cloud creeps up behind him while a gap is open; every right beam pushes it back, a quick one pushes it further. It never reaches him. */
-    V.storm = new T.Group(); V.stormP = []; for (var si = 0; si < 9; si++) { var sp0 = puff(T, 6 + r() * 5, 0.92); sp0.material.color.set(si % 3 ? '#4b5466' : '#363d4d'); sp0.position.set(-r() * 9, -1 + r() * 7, -2 - r() * 3); V.storm.add(sp0); V.stormP.push(sp0); }
+    V.storm = new T.Group(); V.stormP = []; var STC = ['#3a4252', '#4d5668', '#626c80', '#2f3644']; for (var si = 0; si < 16; si++) { var tier = si < 6 ? 0 : si < 12 ? 1 : 2, sp0 = puff(T, (tier === 2 ? 5 : 8) + r() * 5, tier === 2 ? 0.75 : 0.95); sp0.material.color.set(STC[(si + tier) % 4]); sp0.position.set(-r() * 12 + (tier === 2 ? 2 : 0), tier === 0 ? 1 + r() * 2 : tier === 1 ? 3.5 + r() * 3 : 6 + r() * 2, -2 - r() * 4); V.storm.add(sp0); V.stormP.push(sp0); }   /* a dark base, a rolling middle, lighter tops */
+    var rc = document.createElement('canvas'); rc.width = 64; rc.height = 256; var rx = rc.getContext('2d'), rr0 = rnd0(9); for (var ri = 0; ri < 70; ri++) { rx.strokeStyle = 'rgba(200,214,235,' + (0.25 + rr0() * 0.4).toFixed(2) + ')'; rx.lineWidth = 1 + rr0(); var rxx = rr0() * 64, ryy = rr0() * 256; rx.beginPath(); rx.moveTo(rxx, ryy); rx.lineTo(rxx - 3, ryy + 18 + rr0() * 14); rx.stroke(); }
+    V.rainTex = new T.CanvasTexture(rc); V.rainTex.wrapS = V.rainTex.wrapT = T.RepeatWrapping; V.rainTex.repeat.set(3, 1.5);
+    var rain = new T.Mesh(new T.PlaneGeometry(13, 14), new T.MeshBasicMaterial({ map: V.rainTex, transparent: true, opacity: 0.55, depthWrite: false, fog: false })); rain.position.set(-5.5, -5, -2.5); V.storm.add(rain);   /* rain falling out of it */
     V.flash = new T.Sprite(new T.SpriteMaterial({ map: V.glowTex, color: '#dfe8ff', transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, fog: false })); V.flash.scale.set(10, 10, 1); V.flash.position.set(-4, 3, -1.5); V.storm.add(V.flash);
     V.storm.visible = false; V.chain.add(V.storm); V.stormD = 9;
     /* THE GOAL (D5: he always sees where he is going): the market island with a lit beacon waits on the horizon from the first fact and comes closer with every beam */
@@ -280,6 +283,8 @@
     if (V.ox !== ox || V.oy !== oy || V.vw !== W0) { V.ox = ox; V.oy = oy; V.vw = W0; cam.setViewOffset(W0, H0, ox, oy, W0, H0); }
     if (V.back) V.back.position.x = V.cx;
     if (V.far) V.far.children.forEach(function (f) { if (f.position.x < V.cx - 170) f.position.x += 380; });
+    if (V.far && V.gap) { var pa = new V.T.Vector3(V.edge - 1, 0, 0).project(cam), pb = new V.T.Vector3(V.edge + gw + 1, 0, 0).project(cam), pv = new V.T.Vector3();   /* round 10: nothing in the background may sit in the gap at bridge height */
+      V.far.children.forEach(function (f) { pv.copy(f.position).project(cam); f.visible = !(pv.x > pa.x && pv.x < pb.x && Math.abs(pv.y - pa.y) < 0.28); }); }
     V.S.follow(new V.T.Vector3(V.cx, 0, 0));
     /* the cloud bank breathes; when he answers it parts and slides away */
     if (V.bank) V.bank.children.forEach(function (p) { var h = p.userData.home; p.position.set(h.x + Math.sin(t * 0.25 + p.userData.ph) * 0.5, h.y + Math.sin(t * 0.6 + p.userData.ph) * 0.12, h.z); });
@@ -292,7 +297,7 @@
       V.stormP.forEach(function (q, qi) { q.material.rotation = Math.sin(t * 0.3 + qi) * 0.15; q.position.y += Math.sin(t * 0.8 + qi * 1.7) * dt * 0.3; });
       var near = Math.max(0, 1 - (V.stormD - 3) / 6);   /* 0 far ... 1 at its closest */
       V.flashT = (V.flashT || 0) - dt; if (near > 0.4 && V.flashT <= 0) { V.flashT = 2.5 + Math.random() * 3; V.flash.material.opacity = 0.9; try { V.api.sound('sfx-thunder-1', { vol: 0.25 + near * 0.3 }); } catch (e) {} }
-      V.flash.material.opacity = Math.max(0, V.flash.material.opacity - dt * 3); }
+      V.flash.material.opacity = Math.max(0, V.flash.material.opacity - dt * 3); if (V.rainTex) V.rainTex.offset.y += dt * 1.6; }
     var D = V.demo; if (D) { D.t += dt; var dk = Math.max(0, D.t);
       if (dk < 0.45 && !D.k) D.g.rotation.z = 0.55 * (1 - easeIn(dk / 0.45)) - 0.35 * easeIn(dk / 0.45);
       else if (dk < 0.45) D.g.rotation.z = 0.55 * (1 - easeIn(dk / 0.45));
@@ -358,7 +363,7 @@
     if (!ok && V.gap.a !== v) {   /* the missing or extra piece glows */
       var lo = Math.min(len, V.gap.w), hi = Math.max(len, V.gap.w); V.glowT = 0; missMark(it, v, lo, long ? len : hi, short);
       if (long && V.farIsl) { V.faded = []; V.farIsl.children.forEach(function (c, ci) { if (ci < 3 || !c.visible) return; V.faded.push(c); c.visible = false; }); }   /* round 8: the far landmark steps out of the beam's way while the miss shows */
-      if (long) { g.children.forEach(function (c) { if (c.userData.part != null && c.userData.idx >= V.gap.a) { c.material = c.material.clone(); c.material.color.set('#b8321f'); c.material.emissive = new V.T.Color('#ff4a1a'); c.material.emissiveIntensity = 0.5; c.rotation.y = (Math.random() - 0.5) * 0.16; V.missMats.push(c.material); } }); V.chain.remove(V.glow); g.add(V.glow); V.glow.position.set(lo, 0, 0); } else { if (V.glow.parent !== V.chain) { V.glow.parent && V.glow.parent.remove(V.glow); V.chain.add(V.glow); } V.glow.position.set(V.edge + lo, 0.02, 0); }
+      if (long) { g.children.forEach(function (c) { if (c.userData.part != null && c.userData.idx >= V.gap.a) { c.material = c.material.clone(); c.material.color.set('#9a2414'); c.material.emissive = new V.T.Color('#7a1a08'); c.material.emissiveIntensity = 0.5; c.rotation.y = (Math.random() - 0.5) * 0.16; V.missMats.push(c.material); } }); V.chain.remove(V.glow); g.add(V.glow); V.glow.position.set(lo, 0, 0); } else { if (V.glow.parent !== V.chain) { V.glow.parent && V.glow.parent.remove(V.glow); V.chain.add(V.glow); } V.glow.position.set(V.edge + lo, 0.02, 0); }
       later(function () { if (V && V.b && V.b.g === g) V.glow.visible = true; }, 300);
       /* the right beam replaces his during the miss screen, then the cloud closes over the far cliff again (a miss lays no stone) */
       /* his beam and the glowing piece stay for the whole miss; the right beam fades in as a ghost just above it */
