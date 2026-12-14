@@ -303,7 +303,23 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .csl-num{font:900 26px/1 var(--sans);color:#B3170F}.csl-name{margin:4px 0;font:800 15px/1.2 var(--sans)}.csl-items{padding:6px 0;border-top:1.5px dashed #BBB;border-bottom:1.5px dashed #BBB}
 .csl-st{position:absolute;top:12px;right:10px;padding:2px 8px;border:2.5px solid #2E9A48;border-radius:4px;color:#2E9A48;font:900 13px/1 var(--sans);letter-spacing:.12em;transform:rotate(8deg)}
 .csl-btns{display:flex;flex-direction:column;gap:6px;margin-top:10px}.csl-btns button{width:100%}
-@media (max-width:560px){ .cpos-body{grid-template-columns:1fr} .ccase{grid-template-columns:repeat(2,1fr)} .cfood{width:86px;height:86px} .csign-name{font-size:22px} .thead{padding:22px 18px 18px} .tbody{padding:4px 16px 0} .tcard h2{font-size:28px} .cmenu{grid-template-columns:repeat(2,1fr)} .cplate{width:80px;height:80px} }
+.tbadge{display:inline-block;min-width:20px;padding:2px 6px;margin-left:4px;border-radius:10px;background:#C0392B;color:#fff;font:800 12px/16px var(--sans)}
+.fmail{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.fenv{border-radius:14px;background:linear-gradient(180deg,#FFFDF6,#FBF2DC);box-shadow:0 4px 12px rgba(80,50,10,.12),inset 0 0 0 1.5px rgba(201,160,74,.55);overflow:hidden}
+.fenv.new{box-shadow:0 6px 16px rgba(80,50,10,.18),inset 0 0 0 2px #D9AE52}
+.fhead{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;background:none;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.fwho{flex:1;display:flex;flex-direction:column;gap:2px}.fwho b{font:800 16px/1.2 var(--sans)}.fwho small{color:var(--soft);font-weight:600}
+.ftag{display:inline-block;padding:1px 8px;border-radius:999px;font:800 12px/1.5 var(--sans)}.ftag.par{background:#FFF0B8;color:#6A4A08}.ftag.boy{background:#DCE8FF;color:#203C80}.ftag.done{background:#DDF5DF;color:#1F6B30}
+.fdot{width:12px;height:12px;border-radius:50%;background:#C0392B;box-shadow:0 0 0 3px rgba(192,57,43,.2)}
+.fbody{padding:0 16px 16px 66px}.ftext{margin:0 0 12px;padding:12px 14px;border-radius:10px;background:#fff;font:500 16px/1.5 var(--serif);box-shadow:inset 0 0 0 1px rgba(120,90,40,.15)}
+.freply{padding:10px 14px;border-radius:10px;background:#EEF7EE;box-shadow:inset 3px 0 0 #2E9A48}.freply p{margin:4px 0 0}.flab{display:block;font:800 13px/1.2 var(--sans);color:#6A4A08;margin:0 0 6px}
+.fletters{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:14px}
+.fpaper{position:relative;padding:22px 24px 16px;border-radius:4px;color:#2A2016;font:16px/1.5 Georgia,var(--serif);background:linear-gradient(180deg,#FFFEF8,#FBF4E2);box-shadow:0 10px 22px rgba(60,40,10,.18),inset 0 0 0 1px rgba(160,120,50,.25),inset 0 0 0 7px #FFFEF8,inset 0 0 0 8px rgba(201,160,74,.6)}
+.fpaper h1{margin:0;text-align:center;font:700 20px/1.2 var(--caps);letter-spacing:.2em;color:#6A4A08}.fpaper .sub{margin:2px 0 12px;text-align:center;font-size:13px;color:#8A7A5A}.fpaper p{margin:0 0 10px}.fpaper ul{margin:0 0 10px;padding-left:22px}
+.fpaper table{width:100%;border-collapse:collapse;margin:6px 0 12px;font:14px/1.3 var(--sans)}.fpaper th,.fpaper td{padding:7px 6px;border-bottom:1px solid rgba(120,90,40,.2);text-align:left}.fpaper th{font-weight:800;color:#6A4A08}
+.fseal{position:absolute;top:14px;right:16px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:700 20px/1 var(--caps);color:#FFF3C8;background:radial-gradient(circle at 35% 30%,#D9443A,#8A1E16);box-shadow:0 3px 6px rgba(0,0,0,.3),inset 0 0 0 3px rgba(255,220,180,.3)}
+.fcard{margin-top:14px;max-width:760px}.fdate{width:auto;max-width:180px}.fmailto{display:inline-flex;align-items:center;text-decoration:none}
+@media (max-width:560px){ .fbody{padding:0 12px 14px} .cpos-body{grid-template-columns:1fr} .ccase{grid-template-columns:repeat(2,1fr)} .cfood{width:86px;height:86px} .csign-name{font-size:22px} .thead{padding:22px 18px 18px} .tbody{padding:4px 16px 0} .tcard h2{font-size:28px} .cmenu{grid-template-columns:repeat(2,1fr)} .cplate{width:80px;height:80px} }
 @media (prefers-reduced-motion:reduce){ .thead::after,.tlive{animation:none} .tcard,.citem i{animation:none} }
 .locked #home .halls .tag:not([data-door="@today"]){display:none!important}
 </style>
@@ -404,6 +420,14 @@ const DEMO_API = (() => {   /* the preview's made-up school; nothing is saved */
   ycSheets: () => DEMO_API._sheets, ycSheetNew: (t, x) => { const id = 's' + Date.now(); DEMO_API._sheets.unshift({id, skill:'SHEET.' + id, title:x.title, kind:x.kind, lines:x.lines, pages: x.kind === 'text' ? 1 : 0, mine:true}); return {id}; },
   ycSheetPage: () => ({ok:true}), ycSheetReady: (t, id, n) => { const s = DEMO_API._sheets.find(x => x.id === id); if (s) s.pages = n; return DEMO_API._sheets; },
   ycSheetDelete: (t, id) => { DEMO_API._sheets.splice(DEMO_API._sheets.findIndex(x => x.id === id), 1); return DEMO_API._sheets; },
+  crInbox: () => DEMO_API._inbox, _inbox: [
+   {id:'m1', at:new Date(Date.now() - 36e5).toISOString(), from:'Mrs. Stern (parent of Dovid S.)', sid:'P0', parent:true, read:false, text:'Dovid said fractions are hard for him this week. Is there something we can practice at home?', reply:null},
+   {id:'m2', at:new Date(Date.now() - 5e6).toISOString(), from:'Moshe L.', sid:'P1', parent:false, read:false, text:'Can I do the next math lesson? I finished the factors one.', reply:null},
+   {id:'m3', at:new Date(Date.now() - 9e7).toISOString(), from:'Mr. Rosen (parent of Yosef R.)', sid:'P2', parent:true, read:true, text:'Yosef will be picked up early on Thursday for a simcha.', reply:{text:'Thank you for letting me know. Mazel tov!', at:new Date(Date.now() - 8e7).toISOString()}}],
+  crMarkRead: () => true, crReply: (t, id, text) => ({ok:true, reply:{text, at:new Date().toISOString()}}),
+  sgFamily: () => ({week:Date.now() - new Date().getDay() * 864e5, head:false, boys:boys.map((b, i) => ({id:b.id, name:b.name, week: i % 3 === 2 ? [] : cat.slice(i % 3, i % 3 + 1 + (i % 2)).map(c => c[0]), streak:[4, 2, 0, 6, 1, 3, 5, 2][i], parents:['Mr. and Mrs. Stern', 'Mr. and Mrs. Levi', 'Mr. and Mrs. Rosen', '', 'Mr. and Mrs. Katz', '', 'Mr. and Mrs. Gold', ''][i], email: i % 2 ? '' : 'family' + i + '@example.org'}))}),
+  rcCard: (t, sid, from, to) => ({sid, name:boys.find(b => b.id === sid).name, grade:'Grade 5', from, to, subjects:[{name:'Math', level:5, mastered:14, pct:86, mark:'Very good'}, {name:'Reading', level:5, mastered:9, pct:78, mark:'Good'}, {name:'Writing', level:4, mastered:3, pct:null, mark:''}],
+   attendance:{present:62, late:3, absent:2, attendPct:97}, patterns:{activeDays:58, schoolDays:67, minutesPerDay:24, firstTryPct:74, trend:6}, notes:[{text:'Great focus on fractions this week!', by:'Rabbi Katz'}], basis:{rule:'Each subject’s score is the average of his weekly scores, so a few strong or weak days cannot change it much.'}}),
   sgNow: () => ({at:Date.now(), list:[{sid:'P1', name:'Moshe L.', kind:'stuck', skill:'MATH.L05.03', n:5}, {sid:'P3', name:'Ari B.', kind:'idle', skill:'MATH.L05.04', n:14}, {sid:'P6', name:'Chaim G.', kind:'checkin', skill:'READ.L05.02', n:4}]})
  };
 })();
@@ -711,6 +735,94 @@ const DEMO_CN = (() => {   /* the preview's made-up canteen; nothing is saved */
  };
 })();
 
+/* Families (HoS 2026-12-14: two-way messages with parents; "only one of each thing"): Messages (parents and boys write to me, I answer),
+   the Friday letter home (built from his week, one boy or the whole class, print or email), and report cards (rcCard, any period). */
+const printHtml = (title, html) => { const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;right:0;bottom:0'; document.body.appendChild(f);
+ const d = f.contentDocument; d.open(); d.write(`<!DOCTYPE html><html><head><title>${esc(title)}</title><style>body{font:16px/1.5 Georgia,serif;color:#2A2016;margin:28px}.letter{page-break-after:always;max-width:640px;margin:0 auto 30px}.letter:last-child{page-break-after:auto}
+ h1{font:700 22px/1.2 Georgia,serif;letter-spacing:.12em;text-align:center;margin:0 0 4px}.sub{text-align:center;color:#7A6A50;margin:0 0 18px}ul{margin:6px 0 12px}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border-bottom:1px solid #DDD;padding:6px;text-align:left}</style></head><body>${html}</body></html>`); d.close();
+ setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} setTimeout(() => f.remove(), 2000); }, 300); };
+TOOLS.families = async () => {
+ const t = toolCard('Families', 'Messages from parents and boys, the Friday letter home, report cards.'), body = t.querySelector('.tbody');
+ t.querySelector('.tcard').classList.add('wide');
+ const F = {tab:'msgs', inbox:null, open:null, fam:null, cls:null, cat:{}, note:'', who:'', boy:null, from:'', to:ymd(new Date()), card:null, pick:''};
+ { const n = new Date(), y = n.getMonth() >= 7 ? n.getFullYear() : n.getFullYear() - 1; F.from = y + '-09-01'; }
+ const me = adult && adult.name || 'Your teacher';
+ const tabs = () => { const un = (F.inbox || []).filter(m => !m.read).length;
+  return `<div class="tchips" style="margin:6px 0 4px">${[['msgs', 'Messages' + (un ? ` <span class="tbadge">${un}</span>` : '')], ['friday', 'Friday letter'], ['cards', 'Report cards']].map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${F.tab === k}">${n}</button>`).join('')}</div>`; };
+ const when = at => { const d = new Date(at); return isNaN(d) ? '' : d.toLocaleDateString([], {weekday:'short', month:'short', day:'numeric'}) + ', ' + d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); };
+ const who = m => m.parent ? String(m.from).replace(/\s*\(parent of [^)]*\)\s*$/, '') : m.from;
+ const about = m => { const x = /\(parent of ([^)]*)\)/.exec(m.from); return x ? x[1] : ''; };
+ function msgsView() {
+  if (!F.inbox) return '<p class="tnone">Opening the mail...</p>';
+  if (!F.inbox.length) return '<p class="tnone">No messages yet. When a parent or a boy writes to you, it comes here.</p>';
+  return `<div class="fmail">${F.inbox.map(m => `<div class="fenv${m.read ? '' : ' new'}${F.open === m.id ? ' open' : ''}">
+   <button type="button" class="fhead" data-open="${esc(m.id)}" aria-expanded="${F.open === m.id}"><span class="tmed">${esc(initials(who(m)))}</span><span class="fwho"><b>${esc(who(m))}</b><small>${m.parent ? `<span class="ftag par">Parent</span> of ${esc(about(m))}` : '<span class="ftag boy">Boy</span>'} &middot; ${esc(when(m.at))}</small></span>${m.read ? '' : '<span class="fdot" aria-label="New"></span>'}${m.reply ? '<span class="ftag done">Answered</span>' : ''}</button>
+   ${F.open === m.id ? `<div class="fbody"><p class="ftext">${esc(m.text)}</p>
+    ${m.reply ? `<div class="freply"><b>You answered</b> <small>${esc(when(m.reply.at))}</small><p>${esc(m.reply.text)}</p></div>`
+     : `<label class="flab" for="fr">Your answer${m.parent ? ' (goes back to the parent)' : ' (he sees it on his screen)'}</label><textarea id="fr" class="tin" maxlength="300" rows="3" placeholder="Write a short, warm answer"></textarea>
+       <div class="tgo"><button type="button" class="gold" data-send="${esc(m.id)}">Send answer</button><span class="tmsg" aria-live="polite">One answer per message. The Head of School can read every answer.</span></div>`}</div>` : ''}</div>`).join('')}</div>`;
+ }
+ const skillNames = b => (b.week || []).map(id => F.cat[id] || '').filter(Boolean);
+ function letter(b) { const sk = skillNames(b), n = (b.week || []).length, first = String(b.name).split(' ')[0];
+  return `<h1>TASHBAR</h1><p class="sub">Good Shabbos! &middot; The week of ${esc(new Date(F.fam.week || Date.now()).toLocaleDateString([], {month:'long', day:'numeric'}))}</p>
+   <p>Dear ${esc(b.parents || 'family of ' + b.name)},</p>
+   <p>${n ? `This week ${esc(first)} mastered ${n === 1 ? 'a new skill' : n + ' new skills'}${sk.length ? ':' : '.'}` : `This week ${esc(first)} kept working on his skills. A kind word at home helps a lot.`}</p>
+   ${sk.length ? `<ul>${sk.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+   ${b.streak > 1 ? `<p>He has worked ${b.streak} days in a row.</p>` : ''}
+   ${F.note ? `<p>${esc(F.note)}</p>` : ''}
+   <p>Good Shabbos,<br>${esc(me)}</p>`; }
+ function fridayView() {
+  if (!F.fam) return '<p class="tnone">Writing the letters...</p>';
+  const ids = F.who ? (F.cls.classes.find(c => c.id === F.who) || {sids:[]}).sids : null, list = F.fam.boys.filter(b => !ids || ids.includes(b.id));
+  return `<h3>Which boys</h3><div class="tchips"><button type="button" data-who="" aria-pressed="${!F.who}">All my boys</button>${(F.cls.classes || []).map(c => `<button type="button" data-who="${esc(c.id)}" aria-pressed="${F.who === c.id}">${esc(c.name)}</button>`).join('')}</div>
+   <h3>A line from you (in every letter)</h3><textarea class="tin" id="fnote" maxlength="300" rows="2" placeholder="For example: We learned about fractions this week. Ask him to show you!">${esc(F.note)}</textarea>
+   <div class="tgo"><button type="button" class="gold" data-printall ${list.length ? '' : 'disabled'}>Print ${list.length === 1 ? 'the letter' : 'all ' + list.length + ' letters'}</button><span class="tmsg" aria-live="polite"></span></div>
+   <div class="fletters">${list.map(b => `<div class="fpaper"><div class="fseal" aria-hidden="true">T</div>${letter(b)}<div class="tgo" style="margin-top:8px"><button type="button" class="quiet" data-print1="${esc(b.id)}">Print</button>${b.email ? `<a class="quiet fmailto" href="mailto:${esc(b.email)}?subject=${encodeURIComponent('Good Shabbos from Tashbar: ' + b.name)}&body=${encodeURIComponent(letterText(b))}">Email</a>` : '<small class="tnone">No email on file</small>'}</div></div>`).join('') || '<p class="tnone">No boys in this class.</p>'}</div>`;
+ }
+ const letterText = b => { const d = document.createElement('div'); d.innerHTML = letter(b).replace(/<li>/g, '<li>- ').replace(/<\/(p|li|h1)>/g, '\n'); return d.textContent.replace(/\n{3,}/g, '\n\n').trim(); };
+ function cardsView() {
+  const boys = (F.cls && F.cls.boys) || [], q = F.pick.toLowerCase();
+  const pick = `<h3>Which boy</h3><input type="search" id="fq" class="tin" placeholder="Type his name" value="${esc(F.pick)}"><div class="tpick tchips">${boys.filter(b => b.name.toLowerCase().includes(q)).slice(0, 24).map(b => `<button type="button" data-boy="${esc(b.id)}" aria-pressed="${F.boy === b.id}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('')}</div>
+   <h3>From when to when</h3><div class="tchips"><input type="date" class="tin fdate" id="ffrom" value="${esc(F.from)}" aria-label="From"><span>to</span><input type="date" class="tin fdate" id="fto" value="${esc(F.to)}" aria-label="To"></div>`;
+  if (!F.boy) return pick + '<p class="tnone">Pick a boy to see his report card.</p>';
+  if (!F.card) return pick + '<p class="tnone">Building his report card from his work...</p>';
+  return pick + `<div class="fpaper fcard"><div class="fseal" aria-hidden="true">T</div>${cardHtml(F.card)}<div class="tgo"><button type="button" class="gold" data-printcard>Print report card</button></div></div>`;
+ }
+ const longDay = x => { const d = new Date(x + 'T12:00:00'); return isNaN(d) ? x : d.toLocaleDateString([], {month:'long', day:'numeric', year:'numeric'}); };
+ function cardHtml(c) { const a = c.attendance, p = c.patterns || {};
+  return `<h1>TASHBAR</h1><p class="sub">Report card &middot; ${esc(c.name)}${c.grade ? ' &middot; ' + esc(c.grade) : ''}<br>${esc(longDay(c.from))} to ${esc(longDay(c.to))}</p>
+   <table><tr><th>Subject</th><th>Level</th><th>Steps mastered</th><th>Score</th><th>Mark</th></tr>${(c.subjects || []).map(x => `<tr><td>${esc(x.name)}</td><td>${x.level || ''}</td><td>${x.mastered}</td><td>${x.pct != null ? x.pct + '%' : ''}</td><td>${x.mark ? esc(x.mark) : '<i>Not enough work yet</i>'}</td></tr>`).join('')}</table>
+   ${a ? `<p><b>Attendance:</b> present ${a.present}, late ${a.late}, absent ${a.absent} (${a.attendPct}%).</p>` : ''}
+   <p><b>How he works:</b> ${p.activeDays || 0} days worked of ${p.schoolDays || 0} school days${p.minutesPerDay ? ', about ' + p.minutesPerDay + ' minutes a day' : ''}${p.firstTryPct != null ? ', right on the first try ' + p.firstTryPct + '%' : ''}${p.trend != null ? (p.trend >= 0 ? ', getting better (+' + p.trend + '%)' : ', a little lower lately (' + p.trend + '%)') : ''}.</p>
+   ${(c.notes || []).length ? `<p><b>From his rebbe and teachers:</b></p><ul>${c.notes.map(n => `<li>${esc(n.text)} <i>(${esc(n.by)})</i></li>`).join('')}</ul>` : ''}
+   ${c.basis ? `<p class="sub" style="font-size:13px;text-align:left">${esc(c.basis.rule || '')}</p>` : ''}`; }
+ async function render() {
+  body.innerHTML = tabs() + (F.tab === 'msgs' ? msgsView() : F.tab === 'friday' ? fridayView() : cardsView());
+  const fq = t.querySelector('#fq'); if (fq && F.focusQ) { fq.focus(); fq.setSelectionRange(fq.value.length, fq.value.length); }
+ }
+ async function loadCard() { F.card = null; render(); try { F.card = await api('rcCard', F.boy, F.from, F.to); } catch (e) { F.card = {name:'', subjects:[], notes:[], from:F.from, to:F.to}; } render(); }
+ body.addEventListener('input', e => { if (e.target.id === 'fnote') F.note = e.target.value; if (e.target.id === 'fq') { F.pick = e.target.value; F.focusQ = true; render(); F.focusQ = false; } });
+ body.addEventListener('change', e => { if (e.target.id === 'fnote') render(); if ((e.target.id === 'ffrom' || e.target.id === 'fto') && e.target.value) { F[e.target.id === 'ffrom' ? 'from' : 'to'] = e.target.value; if (F.boy) loadCard(); } });
+ body.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = x => { const m = t.querySelector('.tmsg'); if (m) m.textContent = x; };
+  try {
+   if (d.tab) { F.tab = d.tab; render();
+    if (d.tab === 'friday' && !F.fam) { const [fam, cat] = await Promise.all([api('sgFamily'), api('crCatalog')]); F.fam = fam; (cat || []).forEach(c => { F.cat[c[0]] = c[1]; }); }
+    render(); return; }
+   if (d.open !== undefined) { F.open = F.open === d.open ? null : d.open; const m = F.inbox.find(x => x.id === d.open); if (m && !m.read) { m.read = true; api('crMarkRead', m.id).catch(() => {}); } render(); const ta = t.querySelector('#fr'); if (ta) ta.focus(); return; }
+   if (d.send) { const tx = (t.querySelector('#fr').value || '').trim(); if (!tx) { msg('Write your answer first.'); return; } b.disabled = true; const r = await api('crReply', d.send, tx); const m = F.inbox.find(x => x.id === d.send); if (m) m.reply = r.reply || {text:tx, at:new Date().toISOString()}; render(); return; }
+   if (d.who !== undefined) { F.who = d.who; render(); return; }
+   if ('printall' in d) { const ids = F.who ? (F.cls.classes.find(c => c.id === F.who) || {sids:[]}).sids : null; printHtml('Friday letters', F.fam.boys.filter(x => !ids || ids.includes(x.id)).map(x => `<div class="letter">${letter(x)}</div>`).join('')); return; }
+   if (d.print1) { const x = F.fam.boys.find(y => y.id === d.print1); printHtml('Friday letter: ' + x.name, `<div class="letter">${letter(x)}</div>`); return; }
+   if (d.boy) { F.boy = d.boy; loadCard(); return; }
+   if ('printcard' in d) { printHtml('Report card: ' + F.card.name, `<div class="letter">${cardHtml(F.card)}</div>`); return; }
+  } catch (er) { render(); msg(String(er.message || 'That did not work. Try again.').replace(/^Error:\s*/, '')); }
+ });
+ render();
+ try { const [inbox, cls] = await Promise.all([api('crInbox'), api('crClasses')]); F.inbox = inbox || []; F.cls = cls || {classes:[], boys:[]}; } catch (e) { F.inbox = []; F.cls = {classes:[], boys:[]}; }
+ render();
+};
+
 /* Office (staff): for now the canteen's menu and the day's sales; people, classes and settings come next */
 TOOLS.office = () => TOOLS.counter('office');
 
@@ -819,7 +931,7 @@ document.addEventListener('keydown', e => { if ($('#signin-ui').hidden) return; 
 /* ---------- staff and parents: their own wing (HoS 2026-12-14: "headquarters to the right, and clubhouse to the left") ---------- */
 const WINGS = {
  staff: {id:'@hq', name:'Headquarters', head:'/pics/world-r-room-hq.webp',
-  rooms:[['Today','/pics/ycw-ic-week.webp',null,null,'today'],['My Classes','/pics/ycw-ic-profile.webp'],['Give Work','/pics/ycw-ic-lessons.webp',null,null,'give'],['Check Work','/pics/ycw-ic-work.webp'],['Families','/pics/ycw-ic-talk.webp'],['Office','/pics/ycw-ic-skills.webp',null,null,'office']]},
+  rooms:[['Today','/pics/ycw-ic-week.webp',null,null,'today'],['My Classes','/pics/ycw-ic-profile.webp'],['Give Work','/pics/ycw-ic-lessons.webp',null,null,'give'],['Check Work','/pics/ycw-ic-work.webp'],['Families','/pics/ycw-ic-talk.webp',null,null,'families'],['Office','/pics/ycw-ic-skills.webp',null,null,'office']]},
  parent: {id:'@club', name:'Parent Clubhouse', head:'/pics/world-r-room-clubhouse.webp',
   rooms:[['My Sons','/pics/ycw-ic-profile.webp'],['Messages','/pics/ycw-ic-talk.webp'],['At Home','/pics/ycw-ic-lessons.webp']]}};
 let adult = null;
