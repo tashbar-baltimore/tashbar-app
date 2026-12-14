@@ -12,6 +12,23 @@ for f in glob.glob(os.path.join(sys.argv[2], '*.json')):
     for m in json.load(open(f)):
         caps[m['id']] = m
 e = html.escape
+reviews = {}
+for f in glob.glob(os.path.join(HERE, 'reviews', '*.json')):
+    r = json.load(open(f)); reviews[r['id']] = r
+ROWS = [('skill','The skill'),('hook','Hook'),('review','Review'),('teach','Teach (I do)'),('together','Together (we do)'),('practice','Practice'),('big','Big moment'),('mistakes','Mistakes'),('mixed','Mixed review'),('check','Check (alone)'),('walkaway','Walk away with'),('pictures','Pictures'),('words','Words'),('replay','Reason to play again')]
+STD = 'https://claude.ai/artifact/3kMpEJgaExtjx2WcCRB6XU'
+def ready(r): return r.get('ready','').lower().startswith('ready')
+def badge(r):
+    if not r: return ''
+    return f'<span class="pill {"ok" if ready(r) else "nw"}">{e(r["ready"])} · {r.get("overall","?")}/5</span>'
+def review_box(r):
+    if not r: return '<div class="rv"><h2>Review</h2><p>Not reviewed yet.</p></div>'
+    sc = r.get('scores', {})
+    cells = ''.join(f'<span class="sc s{v if isinstance(v,int) else 0}"><b>{v if isinstance(v,int) else "n/a"}</b>{e(lbl)}</span>' for k, lbl in ROWS if k in sc and sc[k] != 'n/a')
+    def lst(t, xs): return f'<h3>{t}</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>' if xs else ''
+    return (f'<div class="rv {"ok" if ready(r) else "nw"}"><h2>Review: {e(r["ready"])} · {r.get("overall","?")} of 5</h2>'
+            f'<p class="rvm">Scored against <a href="{STD}">What a Full Lesson Has</a> (approved by the HoS) by a reviewer who did not build it, {e(r.get("date",""))}. About {e(str(r.get("minutes","?")))} minutes for a boy.</p>'
+            f'<div class="scs">{cells}</div>' + lst('Missing', r.get('missing')) + lst('Change', r.get('change')) + lst('Upgrade', r.get('upgrade')) + '</div>')
 CSS = """
 :root{--ink:#1f1a14;--soft:#6b5f50;--bg:#faf6ee;--card:#fff;--line:#e5dccb;--gold:#f2b705;--green:#2f7d4f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -31,6 +48,9 @@ h2{font-size:24px;margin:28px 0 10px;border-bottom:3px solid var(--gold);display
 .after{margin-top:12px}.after p{margin:4px 4px 8px;font-weight:700;color:var(--green)}
 .nav{display:flex;justify-content:space-between;gap:10px;margin:22px 0 40px}
 .doc{background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px 24px 18px;margin:16px 0}.doc table{border-collapse:collapse;width:100%;font-size:16px}.doc td,.doc th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.pill.ok{background:#e8f3ec;color:var(--green)}.pill.nw{background:#fdf0dc;color:#a35a00}
+.rv{background:#fff;border:3px solid #e9a23b;border-radius:16px;padding:6px 22px 14px;margin:18px 0}.rv.ok{border-color:var(--green)}.rv h2{border:0;margin:12px 0 4px}.rv h3{margin:12px 0 2px;font-size:18px}.rv ul{margin:4px 0;padding-left:22px}.rvm{color:var(--soft);margin:0 0 8px}
+.scs{display:flex;flex-wrap:wrap;gap:6px}.sc{font-size:14px;border-radius:10px;padding:3px 10px;background:#f1ece2}.sc b{font-size:16px;margin-right:6px}.sc.s1,.sc.s2{background:#fbe0dc;color:#8a1f12}.sc.s3{background:#fdf0dc}.sc.s4,.sc.s5{background:#e8f3ec}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.toc a{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none}
 """
 def page(title, body):
@@ -40,14 +60,14 @@ groups = []
 for p in pieces:
     if p['group'] not in groups: groups.append(p['group'])
 done = [p for p in pieces if p['id'] in caps]
-home = [f'<header><div class="wrap"><h1>Tashbar Learning 2.0: everything in the works</h1><p>Every piece being prepared for 2.0, new or moving over from 1.0. Open a piece and scroll: every screen, as a boy sees it. Nothing to click, nothing locked.</p><p>{len(done)} of {len(pieces)} pieces shown so far. The rest are being added.</p></div></header><main class="wrap">']
+home = [f'<header><div class="wrap"><h1>Tashbar Learning 2.0: everything in the works</h1><p>Every piece being prepared for 2.0, new or moving over from 1.0. Open a piece and scroll: every screen, as a boy sees it. Nothing to click, nothing locked.</p><p>{len(done)} of {len(pieces)} pieces shown. Each piece has a review against <a href=\"{STD}\">What a Full Lesson Has</a>: what is missing, what to change, what to upgrade. {sum(1 for r in reviews.values() if ready(r))} ready for final review, {sum(1 for r in reviews.values() if not ready(r))} need work.</p></div></header><main class="wrap">']
 for g in groups:
     home.append(f'<h2>{e(g)}</h2><div class="grid">')
     for p in [x for x in pieces if x['group'] == g]:
         c = caps.get(p['id'])
         if c:
             first = c['shots'][0]['a'] if c['shots'] else None
-            home.append(f'<a class="card" href="{p["id"]}.html">' + (f'<img src="shots/{first}" alt="" loading="lazy">' if first else '<div style="height:150px;display:grid;place-items:center;background:#f1ece2;border-radius:8px">A written plan</div>') + f'<b>{e(p["title"])}</b><small>{e(p["source"])}{" · " + e(p["note"]) if p["note"] else ""}</small><span class="pill">{(str(len(c["shots"]))+(" parts" if c.get("from") else " screens")) if c["shots"] else "Plan to read"}</span></a>')
+            home.append(f'<a class="card" href="{p["id"]}.html">' + (f'<img src="shots/{first}" alt="" loading="lazy">' if first else '<div style="height:150px;display:grid;place-items:center;background:#f1ece2;border-radius:8px">A written plan</div>') + f'<b>{e(p["title"])}</b><small>{e(p["source"])}{" · " + e(p["note"]) if p["note"] else ""}</small>{badge(reviews.get(p["id"]))} <span class="pill">{(str(len(c["shots"]))+(" parts" if c.get("from") else " screens")) if c["shots"] else "Plan to read"}</span></a>')
         else:
             home.append(f'<div class="card wait"><b>{e(p["title"])}</b><small>{e(p["source"])}{" · " + e(p["note"]) if p["note"] else ""}</small><span class="pill">Being added</span></div>')
     home.append('</div>')
@@ -61,7 +81,7 @@ for k, p in enumerate(done):
     links = []
     if p.get('pr'): links.append(f'<a href="https://github.com/tashbar-baltimore/tashbar-app/pull/{p["pr"]}">Pull request #{p["pr"]}</a>')
     if p.get('look'): links.append(f'<a href="{p["look"]}">Play it live</a>')
-    b = [f'<header><div class="wrap"><p><a href="index.html">← All 2.0 pieces</a></p><h1>{e(p["title"])}</h1><p>{e(p["group"])} · {e(p["source"])}{" · " + e(p["note"]) if p["note"] else ""}</p></div></header><main class="wrap">']
+    b = [f'<header><div class="wrap"><p><a href="index.html">← All 2.0 pieces</a></p><h1>{e(p["title"])}</h1><p>{e(p["group"])} · {e(p["source"])}{" · " + e(p["note"]) if p["note"] else ""}</p></div></header><main class="wrap">', review_box(reviews.get(p['id']))]
     if c.get('doc'): b.append(f'<div class="meta">{"".join(f"<span>{l}</span>" for l in links)}</div><article class="doc">{c["doc"]}</article>')
     b.append(f'<div class="meta"><span>{len(c["shots"])} screens</span>{"".join(f"<span>{l}</span>" for l in links)}</div>')
     b.append('<div class="toc">' + ''.join(f'<a href="#s{s["i"]}">{s["i"]}. {e(s.get("title") or s.get("kick") or "")}</a>' for s in c['shots']) + '</div>')
