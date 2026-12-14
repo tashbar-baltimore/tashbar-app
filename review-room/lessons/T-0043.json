@@ -90,7 +90,7 @@
    "pic": "g7-lit-polio-line",
    "alt": "In a 1954 school hallway, boys in kippot wait in line while a doctor in a white coat gives a boy a shot.",
    "title": "Test First",
-   "say": "The polio vaccine was ready in 1953, but children waited almost two more years. Akiva Feldman says waiting was right. Is his case strong? Today you are the judge.",
+   "say": "Jonas Salk had a polio vaccine in 1953, but children waited almost two more years. Akiva Feldman says waiting was right. Is his case strong? Today you are the judge.",
    "button": "Read the case"
   },
   {
@@ -154,16 +154,16 @@
    "type": "watch",
    "pic": "glowing-electric-room-heater",
    "alt": "An electric room heater with its coils glowing orange in a dark room.",
-   "text": "Claim, in the shul newsletter: “Our new heater cut the gas bill in half.”\n\nThe gabbai's records: Last January's gas bill was $800. This January's bill was $420.\n\nThe weather report: This January was the warmest in twenty years.",
+   "text": "Claim, in the shul newsletter: “Our new heater cut the electric bill in half.”\n\nThe gabbai's records: Last January's electric bill was $800. This January's bill was $420.\n\nThe weather report: This January was the warmest in twenty years.",
    "say": "Watch me judge a claim.",
    "demo": [
     {
      "say": "First, the exact claim: the new heater cut the bill in half.",
-     "mark": "Our new heater cut the gas bill in half."
+     "mark": "Our new heater cut the electric bill in half."
     },
     {
      "say": "Check the evidence: $800 down to $420. That is about half. The numbers are real.",
-     "mark": "Last January's gas bill was $800.|This January's bill was $420."
+     "mark": "Last January's electric bill was $800.|This January's bill was $420."
     },
     {
      "say": "Now look for another cause. A warm January needs less heat anyway.",
@@ -175,7 +175,7 @@
     },
     {
      "say": "Claim, evidence, another cause, verdict. Now judge a real editorial!",
-     "mark": "Our new heater cut the gas bill in half."
+     "mark": "Our new heater cut the electric bill in half."
     }
    ]
   },
@@ -195,10 +195,11 @@
     "answer": "Holding the shots back was the right call.",
     "proof": [
      "I believe it was the most responsible choice the scientists could have made, and that the story of polio proves it.",
-     "I believe the waiting was not cruel at all."
+     "I believe the waiting was not cruel at all.",
+     "But after reading more about what happened, I have come to the opposite view."
     ],
     "pickHint": "Eli asks the question, and Akiva grants that waiting feels cruel. What does Akiva himself believe?",
-    "hint": "Find the sentences that start with “I believe.”",
+    "hint": "Find where Akiva says what he himself thinks.",
     "showWhy": "Akiva's claim is that the wait was the most responsible choice. Notice the big word: he says the story “proves” it. Now we test that.",
     "slot": "claim",
     "fill": "waiting was right",
@@ -209,7 +210,7 @@
      "choices": [
       "Too little practice cost them the game.",
       "The rain made them lose.",
-      "The other team was better."
+      "They stopped practicing because of the rain."
      ],
      "answer": "Too little practice cost them the game.",
      "proof": [
@@ -229,11 +230,11 @@
    "ask": {
     "q": "What kind of support is his first reason, and does it hold?",
     "choices": [
-     "Sound reasoning with numbers, though not a real case yet",
+     "Sound math, but not a real case yet",
      "A real event where many children were hurt",
      "A weak guess with no numbers behind it"
     ],
-    "answer": "Sound reasoning with numbers, though not a real case yet",
+    "answer": "Sound math, but not a real case yet",
     "proof": [
      "A mistake that harms one child in ten thousand would harm hundreds of children across the country.",
      "But when you give a shot to a healthy child, even a tiny risk is multiplied by millions."
@@ -250,7 +251,7 @@
      "choices": [
       "Reasoning with numbers, not a real case",
       "A real bakery that had a problem",
-      "A baker's own story"
+      "A rule a rabbi gave the bakery"
      ],
      "answer": "Reasoning with numbers, not a real case",
      "proof": [
@@ -265,15 +266,15 @@
    "title": "Reason 2: the factory mistake",
    "pic": "w48-check-source",
    "alt": "A boy compares two open books and a printed page with a magnifying glass while a friend looks on.",
-   "text": "My second reason is what happened when something did go wrong. In April 1955, just days after the vaccine was approved, a problem was found at one of the companies making it. Some of its batches had not been treated properly, and the virus in them had not been fully killed. Thousands of children who received those batches became sick. About two hundred people were left with some paralysis, and ten died.\n\nThink about that. Even after the biggest test in history, a mistake in one factory hurt hundreds of children. Now imagine how much worse it might have been if the vaccine had been rushed out in 1953, before anyone knew how to make it safely in huge amounts.",
+   "text": "My second reason is what happened when something did go wrong. In April 1955, just days after the vaccine was approved, a problem was found at one of the companies making it. Some of its batches had not been treated properly, and the virus in them had not been fully killed. Thousands of children who received those batches became sick, and the virus spread to some of their families. About two hundred people were left with some paralysis, and ten died.\n\nThink about that. Even after the biggest test in history, a mistake in one factory hurt hundreds of children. Now imagine how much worse it might have been if the vaccine had been rushed out in 1953, before anyone knew how to make it safely in huge amounts.",
    "ask": {
     "q": "Does the factory mistake prove that rushing in 1953 would have been worse?",
     "choices": [
-     "Real and on topic, but the rest is imagined.",
-     "Yes: it shows exactly what rushing would have done.",
-     "No: a factory mistake has nothing to do with testing."
+     "Partly: the mistake is real, but the 1953 part is a guess.",
+     "Fully: it shows exactly what rushing would have done.",
+     "Not at all: a factory mistake has nothing to do with testing."
     ],
-    "answer": "Real and on topic, but the rest is imagined.",
+    "answer": "Partly: the mistake is real, but the 1953 part is a guess.",
     "proof": [
      [
       "Even after the biggest test in history, a mistake in one factory hurt hundreds of children.",
@@ -287,8 +288,8 @@
     "proofAll": true,
     "partNote": "Yes, that is the real event. Now find the part that is only his guess.",
     "pickHint": "One part happened. One part asks you to imagine. Which is which?",
-    "hint": "Find a real fact about the mistake, then the sentence that starts “Now imagine.”",
-    "showWhy": "The mistake really happened, and it is about making the vaccine safely, so it is relevant. But no one can know how much worse 1953 would have been. That part is a guess.",
+    "hint": "Find a real fact about the mistake. Then find where he asks you to picture something that never happened.",
+    "showWhy": "The mistake really happened, and it is about making the vaccine safely, so it is relevant. But no one can know how much worse 1953 would have been: a guess. Notice too: the mistake came after the big test, so testing alone did not stop it.",
     "slot": "weak",
     "fill": "“how much worse” in 1953",
     "kind": "relevant evidence vs. a guess (proofAll; traps: overstated, irrelevant)",
@@ -320,7 +321,7 @@
    "title": "Reason 3: trust",
    "pic": "g7-lit-polio-line",
    "alt": "In a 1954 school hallway, boys in kippot wait in line while a doctor in a white coat gives a boy a shot.",
-   "text": "My third reason is trust. A vaccine only works if people agree to take it. After the factory mistake, many parents were afraid. What brought them back? The evidence. Scientists could point to the giant field trial, with its careful records from almost two million children. It showed that the vaccine itself was safe and that the problem had come from one company's mistakes. New rules were written so that every batch would be tested before it left the factory. Within two years, cases of polio in America dropped by more than three quarters.",
+   "text": "My third reason is trust. A vaccine only works if people agree to take it. After the factory mistake, many parents were afraid. What brought them back? The evidence. Scientists could point to the giant field trial, with its careful records from almost two million children. They could show that the vaccine itself was safe and that the problem had come from one company's mistakes. New rules were written so that every batch would be tested before it left the factory. Within two years, cases of polio in America dropped by more than three quarters.",
    "ask": {
     "q": "What evidence backs his point that testing won back parents' trust?",
     "choices": [
@@ -331,7 +332,7 @@
     "answer": "Data gathered on a huge number of children",
     "proof": [
      "Scientists could point to the giant field trial, with its careful records from almost two million children.",
-     "It showed that the vaccine itself was safe and that the problem had come from one company's mistakes."
+     "They could show that the vaccine itself was safe and that the problem had come from one company's mistakes."
     ],
     "pickHint": "Afraid parents are the problem, not the evidence. What could scientists point to?",
     "hint": "Find the proof he says brought parents back. Is it a feeling or a record?",
@@ -344,8 +345,8 @@
      "q": "What evidence won the parents over?",
      "choices": [
       "A health expert's check of the food",
-      "Parents who worried",
-      "The price of lunch"
+      "The families who signed up",
+      "Parents who worried the lunch was unhealthy"
      ],
      "answer": "A health expert's check of the food",
      "proof": [
@@ -384,7 +385,7 @@
      "choices": [
       "He agrees it matters, then shows his plan solves it.",
       "He says money does not matter.",
-      "He says the trip is off."
+      "He says the worry is wrong."
      ],
      "answer": "He agrees it matters, then shows his plan solves it.",
      "proof": [
@@ -402,16 +403,15 @@
    "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera, a notebook and a book.",
    "text": "When I told this to Eli, he thought for a moment and then said, “So the waiting was a kind of protection too.” I think that is right.\n\nRabbi Rosen once told our class that a wise person thinks about where his actions will lead before he takes them. The polio scientists did that. They felt the pressure of every summer that passed, and they still insisted on proof.",
    "ask": {
-    "q": "Which of these adds no new evidence, only someone agreeing?",
+    "q": "Which line is only someone agreeing with Akiva?",
     "choices": [
      "Eli's reply when Akiva told him",
-     "The scientists' choice to wait for proof",
-     "The pressure of each summer that passed"
+     "The records from almost two million children",
+     "The April 1955 factory mistake"
     ],
     "answer": "Eli's reply when Akiva told him",
     "proof": [
-     "When I told this to Eli, he thought for a moment and then said, “So the waiting was a kind of protection too.”",
-     "I think that is right."
+     "When I told this to Eli, he thought for a moment and then said, “So the waiting was a kind of protection too.”"
     ],
     "pickHint": "A friend nodding along feels good. Does it show anything new about the vaccine?",
     "hint": "Find the line where someone says he agrees.",
@@ -443,15 +443,15 @@
    "q": "Your verdict: is Akiva's claim backed? Pick your answer. Then pick the line that proves it best.",
    "answers": [
     {
-     "t": "Mostly: real records back it, with one guess",
+     "t": "Partly backed: real records back it, with one guess",
      "ok": true
     },
     {
-     "t": "Fully: every line is a proven fact",
+     "t": "Backed: every line is a proven fact",
      "why": "His “imagine how much worse” is a guess, not a fact."
     },
     {
-     "t": "Not at all: it is only his opinion",
+     "t": "Not backed: it is only his opinion",
      "why": "Records from almost two million children are real evidence."
     }
    ],
@@ -484,7 +484,7 @@
    "title": "New case: Check three claims",
    "pic": "core-c45-b4-ch3-microfilm",
    "alt": "Boys of the crew crowd around an old microfilm reader in a library while a father points at the screen.",
-   "text": "From “The Summer Fear: What Polio Did,” an article.\n\nPolio is caused by a tiny germ, a virus, that spreads from person to person. Most people who caught it never knew they had it. Some felt sick for a few days, with a fever and an upset stomach, and then got better. But in a small number of cases, the virus attacked the nerves in the spine that tell the muscles to move.\n\nDoctors could not predict who would be hurt. Two brothers could catch the virus in the same week. One might have a mild fever, while the other might never walk again.\n\nIn 1916, a terrible epidemic struck the northeastern United States. About 27,000 people became sick, and about 6,000 died. Most of them were young children. Families who could afford it fled the city.",
+   "text": "From “The Summer Fear: What Polio Did,” an article.\n\nPolio is caused by a tiny germ, a virus, that spreads from person to person. Most people who caught it never knew they had it. Some felt sick for a few days, with a fever and an upset stomach, and then got better. But in a small number of cases, the virus attacked the nerves in the spine that tell the muscles to move.\n\nDoctors could not predict who would be hurt. Two brothers could catch the virus in the same week. One might have a mild fever, while the other might never walk again.\n\nIn 1916, a terrible epidemic struck the northeastern United States. New York City was hit the hardest. About 27,000 people became sick, and about 6,000 died. Most of them were young children. Families who could afford it fled the city.",
    "asks": [
     {
      "q": "Claim to check: “Polio always crippled the people who caught it.” What does the article show?",
@@ -496,7 +496,9 @@
      "answer": "Not backed: most cases passed without anyone noticing.",
      "proof": [
       "Most people who caught it never knew they had it.",
-      "Some felt sick for a few days, with a fever and an upset stomach, and then got better."
+      "Some felt sick for a few days, with a fever and an upset stomach, and then got better.",
+      "But in a small number of cases, the virus attacked the nerves in the spine that tell the muscles to move.",
+      "One might have a mild fever, while the other might never walk again."
      ],
      "pickHint": "Watch the big word “always.” Does the article say it happened to everyone?",
      "hint": "Find what happened in most cases.",
@@ -527,7 +529,7 @@
      "kind": "claim the source contradicts"
     },
     {
-     "q": "Claim to check: “In 1916, polio hit young children hardest.” Is it backed?",
+     "q": "Claim to check: “In 1916, most people polio struck were young children.” Is it backed?",
      "choices": [
       "Backed: most of the victims were small kids.",
       "Not backed: the article gives no ages.",
@@ -665,17 +667,37 @@
   "why": "Sorting short evidence lines into real, only a guess or not evidence, and giving a verdict, gets quick with many short claims."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null
+  "g1_skill": 5,
+  "g2_learningNotInstructions": 5,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
+  "g7_realTeaching": 5,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 5,
+  "g12_independentProof": 5,
+  "scoredBy": "fresh reviewer (re-check)",
+  "scoredVersion": 1,
+  "date": "2026-12-14",
+  "firstScoring": {
+   "scoredBy": "fresh reviewer",
+   "scores": "4,4,4,4,3,4,4,2,3,4,4,4",
+   "why": "A true proof sentence was missing (case: 'a small number of cases'), and the trust page reworded the source so the 1954 trial seemed to explain a 1955 factory problem. Also off-text twin choices and a yes/no question with a muddy key."
+  },
+  "notes": {},
+  "wrongAnswers": [],
+  "mustFix": [],
+  "fixedAfterScoring": [
+   "Trust page: 'They could show that the vaccine itself was safe...', as in the source; proof updated.",
+   "Case: missing proof sentences added; 'New York City was hit the hardest.' restored, so 'fled the city' makes sense.",
+   "Reason 2 key and choices say Partly / Fully / Not at all; showWhy adds that the mistake came after the big test.",
+   "'What adds no evidence?' asks which line is only someone agreeing; the wrong choices are real evidence.",
+   "Off-text twin choices replaced; the cut words 'and the virus spread to some of their families' restored; the hook no longer states Eli's view as fact; hints teach the move instead of giving the opening words; Watch me is an electric bill, to match the heater picture.",
+   "After the re-check: the verdict uses backed / partly backed / not backed; 'I think that is right.' left out of the agreeing proof; the 1916 claim says 'most people polio struck were young children'.",
+   "Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes)."
+  ]
  }
 }

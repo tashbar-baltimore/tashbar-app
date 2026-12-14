@@ -14,10 +14,10 @@ Builder branch: claude/funny-thompson-f34ryz (based on claude/focused-cerf-9arl4
 
 - T-0042 (Grade 7, Side by Side): The Blue Crab and A Waterman's Year (C68.BAY.02, BAY.04, as in 1.0), oyster case (BAY.03), lighthouse check, Fort McHenry next-day. Checker passes; laptop and phone play to the end, 0 errors. Claimed. Fresh reviewer (first scores 4,4,3,3,3,4,4,1,3,4,4,3: two bad proof lines) then a re-check after fixes (5,4,4,4,4,5,5,3,4,4,5,4; no wrong answers); all must-fix done.
 
-- T-0043 (Grade 8, Check a Claim): Akiva's editorial Test First (C68.POL.05), case checks three claims against The Summer Fear (C68.POL.01), new reading-program check, ZoomUp next-day. 1.0's 1918 flu texts are claimed by T-0036/T-0049. Checker passes; laptop and phone play to the end, 0 errors. Claimed. Fresh reviewer running.
+- T-0043 (Grade 8, Check a Claim): Akiva's editorial Test First (C68.POL.05), case checks three claims against The Summer Fear (C68.POL.01), new reading-program check, ZoomUp next-day. 1.0's 1918 flu texts are claimed by T-0036/T-0049. Checker passes; laptop and phone play to the end, 0 errors. Claimed. Fresh reviewer (first scores 4,4,4,4,3,4,4,2,3,4,4,4: a missing proof line, a reworded source line) then a re-check after fixes (5,5,4,4,4,5,5,4,4,4,5,5; no wrong answers); all must-fix done.
 
 ## Next step
-- Apply the T-0043 reviewer's mustFix, write its gates, commit. Then the lane is done: tell the HoS one line per lesson.
+- Lane done. Waits on: the owner session merging and publishing; a person playing each lesson in the Review Room; a player and checker change for scene pictures instead of empty after-answer boxes; a player change for the Grade 6-8 typed sentence; blue crab and waterman photos for T-0042.
 
 ## Decided, and why
 - proofAll means one list per piece: [pieceA, [pieceB option 1, pieceB option 2]]. T-0040's 'Same fact, two sizes' fixed to that shape.

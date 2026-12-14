@@ -16,13 +16,13 @@ R1 = ("Here is my first reason. A vaccine is not given to a few sick people. It 
 R2 = ("My second reason is what happened when something did go wrong. "
       "In April 1955, just days after the vaccine was approved, a problem was found at one of the companies making it. "
       "Some of its batches had not been treated properly, and the virus in them had not been fully killed. "
-      "Thousands of children who received those batches became sick. About two hundred people were left with some paralysis, and ten died.\n\n"
+      "Thousands of children who received those batches became sick, and the virus spread to some of their families. About two hundred people were left with some paralysis, and ten died.\n\n"
       "Think about that. Even after the biggest test in history, a mistake in one factory hurt hundreds of children. "
       "Now imagine how much worse it might have been if the vaccine had been rushed out in 1953, before anyone knew how to make it safely in huge amounts.")
 R3 = ("My third reason is trust. A vaccine only works if people agree to take it. After the factory mistake, many parents were afraid. "
       "What brought them back? The evidence. "
       "Scientists could point to the giant field trial, with its careful records from almost two million children. "
-      "It showed that the vaccine itself was safe and that the problem had come from one company's mistakes. "
+      "They could show that the vaccine itself was safe and that the problem had come from one company's mistakes. "
       "New rules were written so that every batch would be tested before it left the factory. "
       "Within two years, cases of polio in America dropped by more than three quarters.")
 OTHER = ("I want to be fair to the other side. The people who wanted the vaccine sooner were not foolish. "
@@ -39,7 +39,7 @@ SUMMER = ("From “The Summer Fear: What Polio Did,” an article.\n\n"
           "But in a small number of cases, the virus attacked the nerves in the spine that tell the muscles to move.\n\n"
           "Doctors could not predict who would be hurt. Two brothers could catch the virus in the same week. "
           "One might have a mild fever, while the other might never walk again.\n\n"
-          "In 1916, a terrible epidemic struck the northeastern United States. About 27,000 people became sick, and about 6,000 died. "
+          "In 1916, a terrible epidemic struck the northeastern United States. New York City was hit the hardest. About 27,000 people became sick, and about 6,000 died. "
           "Most of them were young children. Families who could afford it fled the city.")
 READ = ("A statement in the yeshiva newsletter: “Our new reading program made every boy a better reader.”\n\n"
         "First, the yeshiva's test results: In September and again in May, 120 boys took the same reading test. "
@@ -101,7 +101,7 @@ L = {
   {"type": "hook", "pic": "g7-lit-polio-line",
    "alt": "In a 1954 school hallway, boys in kippot wait in line while a doctor in a white coat gives a boy a shot.",
    "title": "Test First",
-   "say": "The polio vaccine was ready in 1953, but children waited almost two more years. Akiva Feldman says waiting was right. Is his case strong? Today you are the judge.",
+   "say": "Jonas Salk had a polio vaccine in 1953, but children waited almost two more years. Akiva Feldman says waiting was right. Is his case strong? Today you are the judge.",
    "button": "Read the case"},
   {"type": "tip", "say": "How to judge an argument",
    "rows": [
@@ -127,14 +127,14 @@ L = {
            "kind": "review: two authors' focus (G7)"}},
   {"type": "watch", "pic": "glowing-electric-room-heater",
    "alt": "An electric room heater with its coils glowing orange in a dark room.",
-   "text": "Claim, in the shul newsletter: “Our new heater cut the gas bill in half.”\n\nThe gabbai's records: Last January's gas bill was $800. This January's bill was $420.\n\nThe weather report: This January was the warmest in twenty years.",
+   "text": "Claim, in the shul newsletter: “Our new heater cut the electric bill in half.”\n\nThe gabbai's records: Last January's electric bill was $800. This January's bill was $420.\n\nThe weather report: This January was the warmest in twenty years.",
    "say": "Watch me judge a claim.",
    "demo": [
-    {"say": "First, the exact claim: the new heater cut the bill in half.", "mark": "Our new heater cut the gas bill in half."},
-    {"say": "Check the evidence: $800 down to $420. That is about half. The numbers are real.", "mark": "Last January's gas bill was $800.|This January's bill was $420."},
+    {"say": "First, the exact claim: the new heater cut the bill in half.", "mark": "Our new heater cut the electric bill in half."},
+    {"say": "Check the evidence: $800 down to $420. That is about half. The numbers are real.", "mark": "Last January's electric bill was $800.|This January's bill was $420."},
     {"say": "Now look for another cause. A warm January needs less heat anyway.", "mark": "This January was the warmest in twenty years."},
     {"say": "Verdict: partly backed. The bill did drop by half, but the weather may explain some of it. To be sure, compare a cold month.", "mark": "This January's bill was $420.|warmest in twenty years."},
-    {"say": "Claim, evidence, another cause, verdict. Now judge a real editorial!", "mark": "Our new heater cut the gas bill in half."}]},
+    {"say": "Claim, evidence, another cause, verdict. Now judge a real editorial!", "mark": "Our new heater cut the electric bill in half."}]},
   {"type": "page", "title": "The claim", "pic": "w48-g7u1-opener",
    "alt": "A friendly school debate: two boys at small podiums while a teacher judges and classmates watch.",
    "text": CLAIM,
@@ -144,15 +144,15 @@ L = {
                        "Waiting for tests feels cruel to parents."],
            "answer": "Holding the shots back was the right call.",
            "proof": ["I believe it was the most responsible choice the scientists could have made, and that the story of polio proves it.",
-                     "I believe the waiting was not cruel at all."],
+                     "I believe the waiting was not cruel at all.", "But after reading more about what happened, I have come to the opposite view."],
            "pickHint": "Eli asks the question, and Akiva grants that waiting feels cruel. What does Akiva himself believe?",
-           "hint": "Find the sentences that start with “I believe.”",
+           "hint": "Find where Akiva says what he himself thinks.",
            "showWhy": "Akiva's claim is that the wait was the most responsible choice. Notice the big word: he says the story “proves” it. Now we test that.",
            "slot": "claim", "fill": "waiting was right",
            "kind": "state the exact claim (traps: the question; a point he grants)",
            "twin": {"text": "Mendy wrote: Some say our team lost because of the rain. But I think we lost because we stopped practicing. That is the real reason.",
                     "q": "What is Mendy claiming?",
-                    "choices": ["Too little practice cost them the game.", "The rain made them lose.", "The other team was better."],
+                    "choices": ["Too little practice cost them the game.", "The rain made them lose.", "They stopped practicing because of the rain."],
                     "answer": "Too little practice cost them the game.",
                     "proof": ["But I think we lost because we stopped practicing.", "That is the real reason."],
                     "hint": "Some say one thing. What does Mendy think?"}}},
@@ -160,10 +160,10 @@ L = {
    "alt": "A black and silver microscope on a wooden table.",
    "text": R1,
    "ask": {"q": "What kind of support is his first reason, and does it hold?",
-           "choices": ["Sound reasoning with numbers, though not a real case yet",
+           "choices": ["Sound math, but not a real case yet",
                        "A real event where many children were hurt",
                        "A weak guess with no numbers behind it"],
-           "answer": "Sound reasoning with numbers, though not a real case yet",
+           "answer": "Sound math, but not a real case yet",
            "proof": ["A mistake that harms one child in ten thousand would harm hundreds of children across the country.",
                      "But when you give a shot to a healthy child, even a tiny risk is multiplied by millions."],
            "pickHint": "Does he tell about something that happened, or work it out step by step? Do the steps follow?",
@@ -173,7 +173,7 @@ L = {
            "kind": "reasoning vs. evidence; is it sound",
            "twin": {"text": "If one egg in a hundred has a blood spot, a bakery that uses ten thousand eggs a week will find about a hundred. So every egg must be checked.",
                     "q": "What kind of support is this?",
-                    "choices": ["Reasoning with numbers, not a real case", "A real bakery that had a problem", "A baker's own story"],
+                    "choices": ["Reasoning with numbers, not a real case", "A real bakery that had a problem", "A rule a rabbi gave the bakery"],
                     "answer": "Reasoning with numbers, not a real case",
                     "proof": ["If one egg in a hundred has a blood spot, a bakery that uses ten thousand eggs a week will find about a hundred."],
                     "hint": "Did something happen, or is it worked out?"}}},
@@ -181,10 +181,10 @@ L = {
    "alt": "A boy compares two open books and a printed page with a magnifying glass while a friend looks on.",
    "text": R2,
    "ask": {"q": "Does the factory mistake prove that rushing in 1953 would have been worse?",
-           "choices": ["Real and on topic, but the rest is imagined.",
-                       "Yes: it shows exactly what rushing would have done.",
-                       "No: a factory mistake has nothing to do with testing."],
-           "answer": "Real and on topic, but the rest is imagined.",
+           "choices": ["Partly: the mistake is real, but the 1953 part is a guess.",
+                       "Fully: it shows exactly what rushing would have done.",
+                       "Not at all: a factory mistake has nothing to do with testing."],
+           "answer": "Partly: the mistake is real, but the 1953 part is a guess.",
            "proof": [["Even after the biggest test in history, a mistake in one factory hurt hundreds of children.",
                       "About two hundred people were left with some paralysis, and ten died.",
                       "In April 1955, just days after the vaccine was approved, a problem was found at one of the companies making it."],
@@ -192,8 +192,8 @@ L = {
            "proofAll": True,
            "partNote": "Yes, that is the real event. Now find the part that is only his guess.",
            "pickHint": "One part happened. One part asks you to imagine. Which is which?",
-           "hint": "Find a real fact about the mistake, then the sentence that starts “Now imagine.”",
-           "showWhy": "The mistake really happened, and it is about making the vaccine safely, so it is relevant. But no one can know how much worse 1953 would have been. That part is a guess.",
+           "hint": "Find a real fact about the mistake. Then find where he asks you to picture something that never happened.",
+           "showWhy": "The mistake really happened, and it is about making the vaccine safely, so it is relevant. But no one can know how much worse 1953 would have been: a guess. Notice too: the mistake came after the big test, so testing alone did not stop it.",
            "slot": "weak", "fill": "“how much worse” in 1953",
            "kind": "relevant evidence vs. a guess (proofAll; traps: overstated, irrelevant)",
            "twin": {"text": "Last winter, one bus with bald tires slid into a ditch. So if the camp had used old buses all winter, dozens of crashes would have happened.",
@@ -212,7 +212,7 @@ L = {
                        "A promise from the company that made it"],
            "answer": "Data gathered on a huge number of children",
            "proof": ["Scientists could point to the giant field trial, with its careful records from almost two million children.",
-                     "It showed that the vaccine itself was safe and that the problem had come from one company's mistakes."],
+                     "They could show that the vaccine itself was safe and that the problem had come from one company's mistakes."],
            "pickHint": "Afraid parents are the problem, not the evidence. What could scientists point to?",
            "hint": "Find the proof he says brought parents back. Is it a feeling or a record?",
            "showWhy": "Records from almost two million children are real, relevant and large. This is his strongest evidence.",
@@ -220,7 +220,7 @@ L = {
            "kind": "find the strongest evidence (traps: the problem; evidence not given)",
            "twin": {"text": "Some parents worried the new lunch was unhealthy. The yeshiva shared the menu and a nurse's report on every meal. Soon, 90 percent of families signed up.",
                     "q": "What evidence won the parents over?",
-                    "choices": ["A health expert's check of the food", "Parents who worried", "The price of lunch"],
+                    "choices": ["A health expert's check of the food", "The families who signed up", "Parents who worried the lunch was unhealthy"],
                     "answer": "A health expert's check of the food",
                     "proof": ["The yeshiva shared the menu and a nurse's report on every meal."],
                     "hint": "What did the yeshiva show the parents?"}}},
@@ -241,20 +241,19 @@ L = {
            "kind": "how the other side is answered (traps: insult, giving in)",
            "twin": {"text": "Some say the trip is too expensive. They are right to worry: money is tight for many families. That is exactly why we found a free museum day.",
                     "q": "How does the writer answer the worry?",
-                    "choices": ["He agrees it matters, then shows his plan solves it.", "He says money does not matter.", "He says the trip is off."],
+                    "choices": ["He agrees it matters, then shows his plan solves it.", "He says money does not matter.", "He says the worry is wrong."],
                     "answer": "He agrees it matters, then shows his plan solves it.",
                     "proof": ["That is exactly why we found a free museum day.", "They are right to worry: money is tight for many families."],
                     "hint": "Does he say they are wrong? What does he do about it?"}}},
   {"type": "page", "title": "What adds no evidence?", "pic": "w48-beacon-cast",
    "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera, a notebook and a book.",
    "text": END,
-   "ask": {"q": "Which of these adds no new evidence, only someone agreeing?",
+   "ask": {"q": "Which line is only someone agreeing with Akiva?",
            "choices": ["Eli's reply when Akiva told him",
-                       "The scientists' choice to wait for proof",
-                       "The pressure of each summer that passed"],
+                       "The records from almost two million children",
+                       "The April 1955 factory mistake"],
            "answer": "Eli's reply when Akiva told him",
-           "proof": ["When I told this to Eli, he thought for a moment and then said, “So the waiting was a kind of protection too.”",
-                     "I think that is right."],
+           "proof": ["When I told this to Eli, he thought for a moment and then said, “So the waiting was a kind of protection too.”"],
            "pickHint": "A friend nodding along feels good. Does it show anything new about the vaccine?",
            "hint": "Find the line where someone says he agrees.",
            "showWhy": "Eli agreeing is nice, but it is not evidence. A careful judge sets it aside and weighs only what shows something.",
@@ -270,9 +269,9 @@ L = {
    "alt": "Two boys sort evidence cards: a folder with a chart on one side, a crumpled flyer on the other.",
    "q": "Your verdict: is Akiva's claim backed? Pick your answer. Then pick the line that proves it best.",
    "answers": [
-    {"t": "Mostly: real records back it, with one guess", "ok": True},
-    {"t": "Fully: every line is a proven fact", "why": "His “imagine how much worse” is a guess, not a fact."},
-    {"t": "Not at all: it is only his opinion", "why": "Records from almost two million children are real evidence."}],
+    {"t": "Partly backed: real records back it, with one guess", "ok": True},
+    {"t": "Backed: every line is a proven fact", "why": "His “imagine how much worse” is a guess, not a fact."},
+    {"t": "Not backed: it is only his opinion", "why": "Records from almost two million children are real evidence."}],
    "proofs": [
     {"t": "Scientists could point to the giant field trial, with its careful records from almost two million children.", "ok": True, "why": "Real records from a huge trial are strong evidence."},
     {"t": "It is a fair question.", "why": "That is about Eli's question. It is not evidence."},
@@ -286,7 +285,7 @@ L = {
     {"q": "Claim to check: “Polio always crippled the people who caught it.” What does the article show?",
      "choices": ["Not backed: most cases passed without anyone noticing.", "Backed: it attacked the nerves in the spine.", "Backed: two brothers could catch it."],
      "answer": "Not backed: most cases passed without anyone noticing.",
-     "proof": ["Most people who caught it never knew they had it.", "Some felt sick for a few days, with a fever and an upset stomach, and then got better."],
+     "proof": ["Most people who caught it never knew they had it.", "Some felt sick for a few days, with a fever and an upset stomach, and then got better.", "But in a small number of cases, the virus attacked the nerves in the spine that tell the muscles to move.", "One might have a mild fever, while the other might never walk again."],
      "pickHint": "Watch the big word “always.” Does the article say it happened to everyone?",
      "hint": "Find what happened in most cases.",
      "showWhy": "Only a small number were paralyzed. Most never knew they had it. One word, “always,” makes the claim false.",
@@ -299,7 +298,7 @@ L = {
      "hint": "Find what the article says doctors could or could not do.",
      "showWhy": "The article says doctors could not predict it. The brothers show why: same virus, very different results.",
      "slot": "doctors", "label": "Doctors knew?", "icon": "who", "kind": "claim the source contradicts"},
-    {"q": "Claim to check: “In 1916, polio hit young children hardest.” Is it backed?",
+    {"q": "Claim to check: “In 1916, most people polio struck were young children.” Is it backed?",
      "choices": ["Backed: most of the victims were small kids.", "Not backed: the article gives no ages.", "Partly: only for families who fled."],
      "answer": "Backed: most of the victims were small kids.",
      "proof": ["Most of them were young children."],
@@ -356,9 +355,7 @@ L = {
   "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school; photos under the Pixabay Content License or public domain)."
  ],
  "reviewGame": {"decision": "skill pack", "why": "Sorting short evidence lines into real, only a guess or not evidence, and giving a verdict, gets quick with many short claims."},
- "gates": {"g1_skill": None, "g2_learningNotInstructions": None, "g3_understandsRightAway": None, "g4_clearWords": None,
-           "g5_noConfusion": None, "g6_flow": None, "g7_realTeaching": None, "g8_fairContent": None, "g9_graphics": None,
-           "g10_interesting": None, "g11_connection": None, "g12_independentProof": None}
+ "gates": {'g1_skill': 5, 'g2_learningNotInstructions': 5, 'g3_understandsRightAway': 4, 'g4_clearWords': 4, 'g5_noConfusion': 4, 'g6_flow': 5, 'g7_realTeaching': 5, 'g8_fairContent': 4, 'g9_graphics': 4, 'g10_interesting': 4, 'g11_connection': 5, 'g12_independentProof': 5, 'scoredBy': 'fresh reviewer (re-check)', 'scoredVersion': 1, 'date': '2026-12-14', 'firstScoring': {'scoredBy': 'fresh reviewer', 'scores': '4,4,4,4,3,4,4,2,3,4,4,4', 'why': "A true proof sentence was missing (case: 'a small number of cases'), and the trust page reworded the source so the 1954 trial seemed to explain a 1955 factory problem. Also off-text twin choices and a yes/no question with a muddy key."}, 'notes': {}, 'wrongAnswers': [], 'mustFix': [], 'fixedAfterScoring': ["Trust page: 'They could show that the vaccine itself was safe...', as in the source; proof updated.", "Case: missing proof sentences added; 'New York City was hit the hardest.' restored, so 'fled the city' makes sense.", 'Reason 2 key and choices say Partly / Fully / Not at all; showWhy adds that the mistake came after the big test.', "'What adds no evidence?' asks which line is only someone agreeing; the wrong choices are real evidence.", "Off-text twin choices replaced; the cut words 'and the virus spread to some of their families' restored; the hook no longer states Eli's view as fact; hints teach the move instead of giving the opening words; Watch me is an electric bill, to match the heater picture.", "After the re-check: the verdict uses backed / partly backed / not backed; 'I think that is right.' left out of the agreeing proof; the 1916 claim says 'most people polio struck were young children'.", 'Not done: the review page keeps its picture (it does not show the answer, and the HoS wants no empty picture boxes).']}
 }
 json.dump(L, open(RR + '/lessons/T-0043.json', 'w'), ensure_ascii=False, indent=1)
 print('ok')
