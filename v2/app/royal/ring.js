@@ -7,16 +7,17 @@
    Reduce motion: no idle spin, no bob; turns are quick. Used by v2/app/index.html (openPage); the plain list stays for the flat page. */
 export function createRing(THREE, canvas, o) {
   let items = o.items || [], n = items.length; const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, TAU = Math.PI * 2;
-  const R3 = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-  R3.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R3.outputColorSpace = THREE.SRGBColorSpace;
+  const R3 = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); R3.setClearColor(0x000000, 0);   /* clear: the page's own copy of the room picture shows until this one is drawn */
+  R3.setPixelRatio(Math.min(1.5, devicePixelRatio || 1));
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); canvas.style.visibility = 'hidden'; o.lost && o.lost(); }); R3.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 200); scene.add(cam);
   const loader = new THREE.TextureLoader(); let dirtyN = 4;
   const tex = (url, cb) => loader.load(url, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; cb && cb(t); dirtyN = 4; });
   const ctex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 
   /* the room picture, as big as the view, far behind */
-  const bgM = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }); const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bgM); bg.position.z = -40; cam.add(bg); let bgAsp = 1.5;
-  tex(o.bg, t => { bgM.map = t; bgM.needsUpdate = true; bgAsp = t.image.width / t.image.height; size(true); findShine(t.image); });
+  const bgM = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }); const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bgM); bg.position.z = -40; bg.visible = false; cam.add(bg); let bgAsp = 1.5;
+  tex(o.bg, t => { bgM.map = t; bgM.needsUpdate = true; bg.visible = true; bgAsp = t.image.width / t.image.height; size(true); findShine(t.image); });
 
   /* shine (HoS 2026-12-14: "make the inside room shine more. Shinier"): stars twinkle on the brightest gold and glass of the room picture,
      a slow band of light sweeps across it now and then, and a warm glow stands behind the place in front */
