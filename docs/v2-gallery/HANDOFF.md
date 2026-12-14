@@ -11,6 +11,7 @@
 - Publish: `publish_files` to the slug above, patch mode, listing new or changed files only (max 256 a call).
 
 ## Done
+- The 2.0 pull requests: 32 pieces from the screens their builders saved in `v2/screens/` (`collect-screens.py`; each game's moments stacked into one picture; repeats from stacked earlier units skipped). Site version 1797219966-d384.
 - Extras: Woodshop 1-7, Canteen Crew 2 (8 pieces, ~150 pictures). Site version 1797219443-75c7.
 
 ## Next (exact)
