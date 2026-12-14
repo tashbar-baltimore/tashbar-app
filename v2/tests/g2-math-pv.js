@@ -5,7 +5,7 @@
    nothing is wider than the screen; the Done screen shows what he made. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
-const LESSONS = [{ page: 'pv1', minPaid: 29, product: 3 }, { page: 'pv2', minPaid: 29, product: 5 }, { page: 'pv3', minPaid: 27, product: 2 }, { page: 'pv4', minPaid: 28, product: 4 }, { page: 'add1', minPaid: 29, product: 3 }, { page: 'sub1', minPaid: 29, product: 3 }, { page: 'add2', minPaid: 28, product: 3 }, { page: 'word1', minPaid: 27, product: 6 }, { page: 'add3', minPaid: 28, product: 3 }, { page: 'add4', minPaid: 28, product: 3 }, { page: 'sub2', minPaid: 28, product: 3 }, { page: 'word2', minPaid: 27, product: 2 }, { page: 'money1', minPaid: 28, product: 3 }, { page: 'money2', minPaid: 28, product: 3 }, { page: 'time1', minPaid: 28, product: 3 }];
+const LESSONS = [{ page: 'pv1', minPaid: 29, product: 3 }, { page: 'pv2', minPaid: 29, product: 5 }, { page: 'pv3', minPaid: 27, product: 2 }, { page: 'pv4', minPaid: 28, product: 4 }, { page: 'add1', minPaid: 29, product: 3 }, { page: 'sub1', minPaid: 29, product: 3 }, { page: 'add2', minPaid: 28, product: 3 }, { page: 'word1', minPaid: 27, product: 6 }, { page: 'add3', minPaid: 28, product: 3 }, { page: 'add4', minPaid: 28, product: 3 }, { page: 'sub2', minPaid: 28, product: 3 }, { page: 'word2', minPaid: 27, product: 2 }, { page: 'money1', minPaid: 28, product: 3 }, { page: 'money2', minPaid: 28, product: 3 }, { page: 'time1', minPaid: 28, product: 3 }, { page: 'len1', minPaid: 28, product: 3 }];
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] };
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2g2pv-'));
@@ -76,6 +76,9 @@ module.exports = async function (browser) {
         for (const c of cs) await pg.click(`[data-coin="${c}"]`); await pg.click('#mkc'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'tread') { await pg.click(`[data-th="${ai.h}"]`); await pg.click(`[data-tm="${wrong ? (ai.m + 5) % 60 : ai.m}"]`); await pg.click('#tck'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'tset') { const hs = ((ai.h - (ai.sh || 12)) % 12 + 12) % 12; for (let k = 0; k < hs; k++) await pg.click('[data-hv="1"]'); const ms = (ai.m - (ai.sm || 0)) / 5 + (wrong ? 1 : 0); for (let k = 0; k < ms; k++) await pg.click('[data-mv="5"]'); await pg.click('#tck'); await pg.waitForTimeout(60); continue; }
+      if (ai.kind === 'rmeas' && !ai.start) { await pg.click(`[data-rn="${wrong ? ai.n + 1 : ai.n}"]`); await pg.waitForTimeout(60); continue; }
+      if (ai.kind === 'rmeas') { const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
+      if (ai.kind === 'rcut') { const d = ai.n - (ai.from || 1) + (wrong ? 1 : 0); for (let k = 0; k < d; k++) await pg.click('[data-rc="1"]'); await pg.click('#rck'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'hop') { const d = ai.to - ai.from, t = Math.floor(d / 10); for (let k = 0; k < t; k++) await pg.click('[data-h="10"]'); for (let k = 0; k < d % 10; k++) await pg.click('[data-h="1"]');
         const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'pad') { const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }

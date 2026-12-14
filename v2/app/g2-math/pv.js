@@ -162,6 +162,14 @@
     out += '<line x1="110" y1="110" x2="' + (c + 84 * Math.sin(ma)) + '" y2="' + (c - 84 * Math.cos(ma)) + '" stroke="#2c6aad" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="110" r="7" fill="#3a2400"/></svg>';
     return opt.ring ? '<div class="clockwrap ring">' + out + '</div>' : '<div class="clockwrap">' + out + '</div>'; };
   PV.tstr = function (h, m) { return h + ':' + ('0' + m).slice(-2); };
+  /* a ruler 0-12 inches with a ribbon strip lying on it (the math model for length); tap=true makes the numbers buttons */
+  PV.ruler = function (start, len, opt) { opt = opt || {}; var W = 1000, x = function (v) { return 40 + v * 76; }, out = '<svg viewBox="0 0 ' + W + ' 150" class="ruler" role="img" aria-label="a ruler">';
+    if (len > 0) out += '<rect x="' + x(start) + '" y="14" width="' + (len * 76) + '" height="40" rx="6" fill="' + (opt.color || '#c0392b') + '"/><rect x="' + x(start) + '" y="14" width="' + (len * 76) + '" height="10" rx="5" fill="rgba(255,255,255,.25)"/>';
+    out += '<rect x="20" y="64" width="960" height="78" rx="10" fill="#f6d27a" stroke="#a67400" stroke-width="3"/>';
+    for (var i = 0; i <= 48; i++) { var v = i / 4, h = i % 4 ? (i % 2 ? 12 : 20) : 32; out += '<line x1="' + x(v) + '" y1="64" x2="' + x(v) + '" y2="' + (64 + h) + '" stroke="#3a2400" stroke-width="' + (i % 4 ? 2 : 3) + '"/>'; }
+    for (i = 0; i <= 12; i++) out += opt.tap ? '<g class="rnum" data-rn="' + i + '"><rect x="' + (x(i) - 24) + '" y="98" width="48" height="40" rx="8" fill="transparent"/><text x="' + x(i) + '" y="128" font-size="26" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text></g>'
+      : '<text x="' + x(i) + '" y="128" font-size="26" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text>';
+    return out + '</svg>'; };
   PV.ask = function (sc, it, mode, done, extra) {
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
     var head = (extra && extra.head) || '';
@@ -224,6 +232,21 @@
       $$('[data-hv]').forEach(function (b) { b.onclick = function () { ch = ((ch - 1 + +b.dataset.hv + 12) % 12) + 1; STAGE.tone([[450, .04, .06, 'sine']]); drawC(); }; });
       $('#tck').onclick = function () { finish(ch === it.h && cm === it.m, PV.tstr(ch, cm), $('#tck'), it.why || ('The clock shows ' + PV.tstr(ch, cm) + '. We need ' + PV.tstr(it.h, it.m) + '.')); };
       drawC(); return;
+    }
+    if (it.kind === 'rmeas') {   /* measure: ribbon from 0 -> tap where it ends; ribbon not from 0 -> write how long */
+      var tapIt = !it.start;
+      PV.show(sc, head + STAGE.say(it.say || (tapIt ? 'Tap the number where it ends.' : 'How many inches long?')) + '<div id="rl2">' + PV.ruler(it.start, it.n, { tap: tapIt }) + '</div><div id="w"></div>');
+      if (tapIt) $$('[data-rn]').forEach(function (g) { g.onclick = function () { if (PV.$('#fb') && /ok|no/.test(PV.$('#fb').className)) return; var v = +g.dataset.rn; finish(v === it.n, v, g, it.why); }; });
+      else PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); });
+      return;
+    }
+    if (it.kind === 'rcut') {   /* cut a ribbon: stretch it to a length */
+      var L = it.from || 1;
+      PV.show(sc, head + STAGE.say(it.say) + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 inch</button><button class="trade" data-rc="1">+ 1 inch</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
+      var drawR = function () { $('#rl2').innerHTML = PV.ruler(0, L, { color: it.color }); };
+      $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
+      $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), it.why || ('This ribbon is ' + L + ' inches. We need ' + it.n + '.')); };
+      drawR(); return;
     }
     if (it.kind === 'three') {   /* add three numbers: tap the two that make a ten first, then the total */
       var pk = [];
