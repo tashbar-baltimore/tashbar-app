@@ -1407,7 +1407,7 @@ const BSTEPS=[
  {k:'book',t:'The sefer test',q:'Last step! Put the sefer on.',o:['Put the sefer on the stand.'],r:0,ok:'<b>It stands!</b> Steady, leaning just right. Dovi is going to love it.',no:[''],add:'book'}];
 function buildSim(box,from,to,mode,done){const parts=new Set();let i=from,miss=0;
  BSTEPS.slice(0,from).forEach(s=>{if(s.add)parts.add(s.add);});
- function draw(m){const s=BSTEPS[i];
+ function draw(m){const s=BSTEPS[i];window.__br=s.r;
   box.innerHTML=`<div class="bsim"><div class="panel bview">${standSVG({parts})}<ol class="bprog">${BSTEPS.map((x,j)=>`<li class="${j<i?'did':j==i?'now':''}">${j<i?'✓ ':''}${x.t}</li>`).join('')}</ol></div>
    <div class="bq">${m?`<p class="fb ok bprev">${m[1]}</p>`:''}<p class="kick k-lesson">Step ${i+1} of ${BSTEPS.length}</p><h3>${s.t}</h3><p class="cmd">${s.q}</p><div class="who" style="grid-template-columns:1fr">${s.o.map((t,j)=>`<button data-bo="${j}">${t}</button>`).join('')}</div><p class="fb" id="bfb"></p></div></div>`;
   box.querySelectorAll('[data-bo]').forEach(b=>b.onclick=()=>{const j=+b.dataset.bo;
@@ -1470,22 +1470,53 @@ S.push(()=>{shell(`<p class="kick">Your turn</p><h2>What went wrong?</h2><p clas
  <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Make the lip taller.</button><button data-pk="1">Lean the back a little and add braces.</button><button data-pk="2">Sand it more.</button></div><p class="fb" id="fb"></p>`);
  pickRow(0,1,'Yes! The back stands straight up, with no braces. Give it a little lean, and add braces.',{0:'Not yet. The lip stops sliding. But the sefer falls forward. Look at the back.',2:'Not yet. Smooth is nice. But look at the back. Is it leaning?'},ok=>{log.you.push(ok);addNext();});});
 
-S.push(()=>shell(`<p class="kick">Check</p><h2>Now on your own</h2><p class="say">Three questions. <mark>No hints</mark>. Your score comes at the end. You've got this!</p>`,'Start the check'));
-S.push(()=>{shell(`<p class="kick">Check · 1 of 3 · no hints</p><h2>First step</h2><p class="cmd">What comes first in any build?</p>
- <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Sand the boards.</button><button data-pk="1">Cut the biggest board.</button><button data-pk="2">A plan and a cut list.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,2,'','',ok=>{log.check.push({ok,h:'First step',why:'A plan and a cut list come first. Then measure, mark, cut.'});setTimeout(go,350);},true);});
-S.push(()=>{shell(`<p class="kick">Check · 2 of 3 · no hints</p><h2>The lip's job</h2><figure class="photo sm">${standSVG({parts:new Set(['base','back','lip','braces'])})}</figure><p class="cmd">What does the lip do?</p>
- <div class="who" style="grid-template-columns:1fr"><button data-pk="0">Stops the sefer from sliding off.</button><button data-pk="1">Makes the stand heavier.</button><button data-pk="2">Holds the back up.</button></div><p class="fb" id="fb"></p>`);
- pickRow(0,0,'','',ok=>{log.check.push({ok,h:'The lip\'s job',why:'The lip stops the sefer from sliding off. The braces hold the back.'});setTimeout(go,350);},true);});
-S.push(()=>{shell(`<p class="kick">Check · 3 of 3 · no hints</p><h2>Read the cut list</h2>
- <table class="cutlist"><thead><tr><th>Part</th><th>How many</th><th>Length</th></tr></thead><tbody><tr><td>Base</td><td>1</td><td>10 in</td></tr><tr><td>Back</td><td>1</td><td>9 in</td></tr><tr><td>Lip</td><td>1</td><td>10 in</td></tr><tr><td>Brace</td><td>2</td><td>3 in</td></tr></tbody></table>
- <p class="cmd">How many inches of board for both braces?</p><div class="row">${[3,6,9].map((v,i)=>`<button class="tile" data-pk="${i}">${v} in</button>`).join('')}</div><p class="fb" id="fb"></p>`);
- pickRow(0,1,'','',ok=>{log.check.push({ok,h:'Read the cut list',why:'2 braces × 3 inches = 6 inches.'});setTimeout(go,350);},true);});
+const buildRun=(h,s,from,to)=>({h,run:(K,cb,mode)=>{shell(K+`<p class="say">${s}</p><div id="sim"></div>`);buildSim($('#sim'),from,to,mode||'check',ok=>{if($('#anext'))return;
+ $('main').insertAdjacentHTML('beforeend','<div class="nav"><button class="go" id="anext">Next</button></div>');
+ $('#anext').onclick=()=>cb(ok,ok?'Every step in order, every choice right.':'Plan, mark square, a grown-up cuts, sand, tap-swing-tap, pilot hole, a little lean.');});}});
+const cutT=rows=>`<table class="cutlist"><thead><tr><th>Part</th><th>How many</th><th>Length</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]} in</td></tr>`).join('')}</tbody></table>`;
+const CL=[['Base',1,10],['Back',1,9],['Lip',1,10],['Brace',2,3]],CL2=[['Base',1,12],['Back',1,11],['Lip',1,12],['Brace',2,4]];
+const ALL4=new Set(['base','back','lip','braces']),sv=o=>`<div class="panel">${standSVG(o)}</div>`;
+const B_LIP={h:'The lip\'s job',svg:sv({parts:ALL4}),q:'What does the lip do?',t:['Stops the sefer from sliding off','Makes the stand heavier','Holds the back up'],r:0,no:{1:'Weight is not its job.',2:'The braces hold the back.'},why:'The lip stops the sefer from sliding off.'};
+const B_BRACE={h:'The braces\' job',svg:sv({parts:ALL4}),q:'What do the braces do?',t:['Hold the back at its lean','Stop the sefer sliding','Decorate the stand'],r:0,no:{1:'That\'s the lip.',2:'Every part has a real job.'},why:'The braces hold the back at its lean.'};
+const B_BACK={h:'The back',q:'What leans on the back?',t:['The sefer','The braces','Your hand'],r:0,why:'The sefer leans on the back. The braces hold it there.'};
+const B_FIRST={h:'First step',q:'What comes first in any build?',t:['A plan and a cut list','Sand the boards','Cut the biggest board'],r:0,no:{1:'Sanding comes after cutting.',2:'Cut before a plan, and you may cut it wrong.'},why:'Plan and cut list first. Then measure, mark, cut.'};
+const B_FALL={h:'What went wrong?',svg:sv({parts:new Set(['base','back','lip','book']),lean:0,fall:true,aria:'A stand with a straight-up back; the sefer fell forward'}),q:'Why did the sefer fall?',t:['The back stands straight up, with no braces','The lip is too short','The base is too smooth'],r:0,no:{1:'The lip stops sliding. This sefer tipped forward.',2:'Smooth wood doesn\'t tip a sefer.'},why:'Lean the back a little and add braces.'};
+const B_GOOD={h:'Good lean?',svg:sv({parts:new Set(['base','back','lip','braces','book']),lean:15,aria:'The sefer leaning back a little on the stand'}),q:'Is this lean right?',t:['Yes. A little lean','No. Make it straight up','No. Lean it way back'],r:0,no:{1:'Straight up, the sefer tips forward.',2:'Way back, it lies flat. Hard to read.'},why:'A little lean holds the sefer up and easy to read.'};
+const B_FLAT={h:'Too flat?',svg:sv({parts:new Set(['base','back','lip','braces','book']),lean:60,aria:'The sefer lying almost flat on the stand'}),q:'What is wrong here?',t:['The back leans too far','The lip is missing','Nothing'],r:0,no:{1:'The lip is there.',2:'Can he read a sefer lying flat?'},why:'Way back, the sefer lies down. Just a little lean.'};
+const cq=(h,rows,q,t,why,no)=>({h,svg:cutT(rows),q,t,r:0,why,no});
+const C_BR=cq('How many?',CL,'How many braces does the stand need?',['2','1','3'],'The "How many" column says 2.',{1:'Look at the "How many" column.',2:'Look at the "How many" column.'});
+const C_BACK=cq('How long?',CL,'How long is the back?',['9 inches','10 inches','3 inches'],'Find the Back row: 9 inches.',{1:'That\'s the base or the lip.',2:'That\'s a brace.'});
+const C_TWO=cq('Both braces',CL,'How many inches of board for both braces?',['6 inches','3 inches','9 inches'],'2 braces × 3 inches = 6 inches.',{1:'That\'s only one brace.',2:'Count again: 3 + 3.'});
+const C_ALL=cq('All of it',CL,'How many inches of board for the whole stand?',['35 inches','32 inches','29 inches'],'10 + 9 + 10 + 3 + 3 = 35 inches.',{1:'Don\'t forget the second brace.',2:'Add every part, both braces too.'});
+const C_30=cq('Enough wood?',CL,'Your board is 30 inches long. Is it enough?',['No. The stand needs 35 inches','Yes, plenty','Yes, exactly'],'You need 35. A 30-inch board is 5 inches short.',{1:'Add it all up first: 35.',2:'Add it all up first: 35.'});
+const C_BIG=cq('A bigger stand',CL2,'How many inches for both braces now?',['8 inches','4 inches','6 inches'],'2 braces × 4 inches = 8 inches.',{1:'That\'s only one brace.',2:'That was the small stand.'});
+const C_SHORT=cq('Shorter part',CL2,'Which is shorter: the back or the base?',['The back','The base','They are the same'],'Back 11, base 12. The back is shorter.',{1:'The base is 12. The back is 11.',2:'Look again: 11 and 12.'});
+practice([
+ {name:'Parts and lean',items:[B_LIP,B_BRACE,B_FIRST,B_GOOD,B_FALL,B_FLAT,B_BACK]},
+ {name:'Read the cut list',items:[C_BR,C_BACK,C_TWO,C_ALL,C_30,C_BIG,C_SHORT]},
+ {name:'Think like a builder',items:[buildRun('Finish a stand','Steps 5 to 8. Your own way.',4,8),
+  {h:'Sand first?',q:'Sand the parts, or nail them on first?',t:['Sand each part first','Nail first, sand later'],r:0,no:{1:'Once it\'s together, the corners are hard to reach.'},why:'Sand every part first. Corners are hard to reach later.'},
+  {h:'Off by a bit',s:'The plan says the back is 9 inches. Your mark says 9¼.',q:'What do you do?',t:['Measure again and fix the mark','Cut it. Close enough','Cut it at 10'],r:0,no:{1:'A ¼ inch off makes a crooked stand.',2:'That is even further off.'},why:'Measure twice, cut once.'},
+  {h:'Too short',s:'Oops! The back was cut at 8 inches. The plan says 9.',q:'What now?',t:['Cut a new back from another board','Stretch it','Use it. Nobody will see'],r:0,no:{1:'Wood can\'t grow back.',2:'The stand comes out crooked.'},why:'A cut board can\'t grow back. Cut a new one, and plan better.'},
+  {h:'A wobble',s:'The finished stand rocks on the desk.',q:'What went wrong?',t:['A cut line was not square','Too much sanding','The sefer is too heavy'],r:0,no:{1:'Sanding keeps it flat.',2:'It wobbles even empty.'},why:'A leaning cut line makes a wobbly part. Mark it with the square.'},
+  {h:'The saw',s:'The parts need cutting.',q:'Who cuts on the saw?',t:['Rabbi Gold, a grown-up','You, after watching him','Your friend'],r:0,no:{1:'Watching is not learning the saw.',2:'Only a grown-up cuts.'},why:'A grown-up cuts. You plan, measure and mark.'}]}
+],{h:'Eighteen jobs, three levels',s:'Parts, cut lists and building smart. Let\'s make it <mark>second nature</mark>.'});
+mixed([
+ {from:'Lesson 1',h:'Saw gear',img:'px-table-saw-blade',q:'Rabbi Gold cuts on the table saw. Which gear?',t:['Glasses and ear muffs','Just a mask','No gear'],r:0,why:'Glasses and ear muffs. A table saw is super loud.'},
+ {from:'Lesson 3',h:'The X',s:'You marked the cut line on the base.',q:'Where does the X go?',t:['On the waste','On the part you keep','On the line'],r:0,why:'X marks the waste, the part you don\'t need.'},
+ {from:'Lesson 6',h:'It just spins',q:'The back post screw just spins. Why?',t:['The pilot hole is too big','The pilot hole is too small','He turned it right'],r:0,why:'In a big hole, the threads have nothing to bite.'},
+ Object.assign({},C_TWO,{from:'Today',h:'Today: cut list'})
+],{h:'Mix it up',s:'Safety, marking, screws and plans, <mark>together</mark>.'});
+checkSets(
+ [buildRun('Build it','The whole stand, start to finish.',0,8),B_FIRST,B_LIP,C_TWO,B_FALL,C_30],
+ [buildRun('Finish the stand','Steps 5 to 8.',4,8),B_BRACE,C_BIG,B_FLAT,C_BACK,
+  {h:'Too short',s:'The lip was cut at 9 inches. The plan says 10.',q:'What now?',t:['Cut a new lip','Stretch it','Glue on a bit'],r:0,why:'A cut board can\'t grow back. Cut a new one.'}]);
 
-S.push(()=>{const right=log.check.filter(c=>c.ok).length;
- shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of 3</div><h2>${right==3?'You built it, builder!':right==2?'Almost there!':'Let\'s practice once more.'}</h2></div>
- <div class="opening"><img src="${OP}" alt="${OPA}"><div class="goal"><b>Every build:</b> plan, cut list, measure, mark, a grown-up cuts, sand, nail, screw, test.</div></div>
- <div class="panel"><ul class="steps">${log.check.map(c=>`<li>${c.ok?'✓':'✗'} <b>${c.h}${/[?.!]$/.test(c.h)?'':'.'}</b> ${c.why}</li>`).join('')}</ul></div>
+S.push(()=>{const right=checkRight(),n=log.check.length,pass=right>=n-1;
+ shell(`<div class="done"><p class="kick">Done</p><div class="big">${right} of ${n}</div><h2>${pass?'You built it, builder!':'Let\'s practice once more with Rabbi Gold.'}</h2></div>
+ <div class="opening card-made"><img src="${OP}" alt="${OPA}"><div class="goal"><b>My build card:</b> plan, cut list, measure, mark, a grown-up cuts, sand, nail, screw, test.</div></div>
+ <p class="tag" style="text-align:center">Practice: ${log.practice} right · Check: ${right} of ${n}${log.tries>1?' on the new set':''}</p>
+ ${checkList()}
  <div class="goal"><b>I can</b> follow a plan and a cut list to build something real.</div>
  <div class="panel"><h3>At home, with a grown-up</h3><p>Build a real book stand together. Draw a plan and a cut list: base 10 inches, back 9 inches, lip 10 inches, two braces 3 inches. Measure twice and mark square. The grown-up does every cut and drills the pilot holes. You sand, nail on the lip and drive the screws. Glasses on the whole time. Put a sefer on it: does it stand steady? Weekdays only: no woodwork on Shabbos or Yom Tov.</p></div>
  <p class="tag">Woodshop Basics is done! Tomorrow: the plan-first rule comes back as a warm-up.</p>

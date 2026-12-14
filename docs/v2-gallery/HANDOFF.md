@@ -37,3 +37,15 @@
 - HoS: "The woman is fine" (K Kriyah 3,5,7,8 now ready); Chumash on the side; focus Extras, deepen to the standard; "work in a way that everyone can see what everyone else is working on" -> the "Now being worked on" board on the gallery home (`activity.py` from git + `WORKING.json` by hand).
 - HoS: the core curriculum work was missing: the 2.0 comprehension Review Rooms (branch claude/focused-cerf-9arl4f, 9 rooms on account 02) and the Royal Road (claude/sweet-euler-2m2yex). Capture of every comprehension lesson running with the rooms' own `build-kit/shoot.js` (scratch `rr-run.sh`, worktree of that branch, pics linked from art/pics + t2c batch branches). Next: sheets per lesson into the gallery as their own group, then reviews.
 - K Numbers live: `live-kn.py` makes one numbered sheet per game (artifact cap ~512 files: now 470). Site version 1797223023-1456. Plan to free room: redo Extras pictures as sheets after the deepening (~150 files -> 8).
+
+## 2026-12-14: Woodshop 1-7 at the full standard
+- Every Woodshop lesson now has the following:
+  - an 18-item practice ladder over 3 levels
+  - 4 mixed-review items
+  - a 6-item check with a second set B
+  - a Done screen with the score and a card he made
+- Hands-on items in the ladder and checks use `sandRun`, `hammerRun`, `screwRun` and `buildRun`. Each waits for its own Next.
+- Test hooks: `window.__ai` (the current question), `window.__ss` (the screw's core and head) and `window.__br` (the right choice in the build step).
+- The play scripts (scratchpad `play1b.js` to `play7b.js`) all reach Done with no errors on both sizes, including a deliberate fail of Set A followed by Set B.
+- **Next:** Canteen Crew lesson 2 (`buildKiosk`, uses `kioskSim`), then Canteen 1 and 3-6. Then a fresh re-review, and republish the Extras Review Room artifact.
+- Helper prompt for other people's Claude: `docs/extras/PROMPT.md`.
