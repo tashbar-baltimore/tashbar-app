@@ -1,0 +1,37 @@
+{
+ "id": "wood-2",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "lesson",
+ "scores": {
+  "skill": 4,
+  "hook": 4,
+  "review": 4,
+  "teach": 4,
+  "together": 3,
+  "practice": 2,
+  "big": 4,
+  "mistakes": 4,
+  "mixed": 1,
+  "check": 2,
+  "walkaway": 3,
+  "pictures": 4,
+  "words": 4
+ },
+ "overall": 3,
+ "minutes": "about 9",
+ "missing": [
+  "practice: 3 'your turn' items plus 1 warm-up, needs 15+ in 3+ levels (all boards are the same kind of read)",
+  "check: 3 items, needs 6+ pass 5 of 6",
+  "mixed review: none (all items are today's skill), needs 4+",
+  "walkaway: no product; the shelf of boards is the mission but no finished thing is shown, one home task only"
+ ],
+ "change": [
+  "Who's Right? ends 'Ezra is right: 5 inches. Nissim is right: 4 and 1/2 inches' as the two options; Ezra (side peek) is wrong; make sure the verdict says so plainly"
+ ],
+ "upgrade": [
+  "Add easier-to-harder boards (whole inch, half, quarter, eighths) as 10+ more reads, with a mixed set of reading and measuring a gap",
+  "Show Yosef's shelf actually cut to the boy's numbers so a wrong reading makes a visibly too-short board"
+ ],
+ "ready": "Needs work"
+}

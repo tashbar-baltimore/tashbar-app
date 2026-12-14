@@ -1,0 +1,40 @@
+{
+ "id": "pr438",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "plan",
+ "scores": {
+  "skill": 4,
+  "hook": 3,
+  "review": 3,
+  "teach": 4,
+  "together": 3,
+  "practice": 2,
+  "big": 4,
+  "mistakes": 4,
+  "mixed": 4,
+  "check": 4,
+  "walkaway": 4,
+  "pictures": 3,
+  "words": 4
+ },
+ "overall": 3,
+ "minutes": "Equal parts sample: about 6 to 8",
+ "missing": [
+  "Equal parts (FR1) sample lesson: 3 judge items + 2 cuts + 2 Mistake Detective items + 2 more cuts in the middle, 4 in the check (2 judge, 2 cut); that is about 9 practice items in 1 level, needs 12+ (Gr 1-5) in 3+ levels",
+  "Together: hints are 1-2 lines per cut; they do not fade in steps",
+  "Review: no screen that pulls an earlier skill",
+  "Hook: no person with a problem; it is cutting cakes with no story",
+  "The Ladder: LADDER.md lists 130 skills on 11 ladders with 'He can', needs and an 'On paper' line, but the builder must still write each rung's worked examples, 30+ problems and 2-day-later check; none are built beyond FR1"
+ ],
+ "change": [
+  "Check is 4 items (2 judge, 2 cut), pass 3 for 2 stars and 4 for 3 stars: under the 6 items, 5 of 6 standard",
+  "A printable 'equal-parts-print.html' is a good walk-away: kept",
+  "'Different shapes can be equal parts' is a strong point; the same idea appears in 3 items, vary it"
+ ],
+ "upgrade": [
+  "Add a story: Bubby's kugel for 4 hungry cousins; the boy must make equal parts or someone is upset",
+  "Raise the check to 6 items with no hints, and add a new set after a miss"
+ ],
+ "ready": "Needs work"
+}

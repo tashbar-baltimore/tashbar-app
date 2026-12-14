@@ -1,0 +1,43 @@
+{
+ "id": "pr293",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "hook": 3,
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 2,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": 3,
+  "check": 2,
+  "walkaway": 2,
+  "pictures": 3,
+  "words": 4,
+  "replay": 3
+ },
+ "overall": 3,
+ "minutes": "about 4 per game (24 games, 12 units); a unit with 2 games is about 8",
+ "missing": [
+  "Counts from the game files: the 'find / sort / flat-or-solid / big-and-small / count-corners / solid / sorter' games (13) each have 8 rug pieces + 3 bonus + 1 find-the-mistake = 8-12 rounds, 1 level; needs 15+ in 3+ levels",
+  "Pattern games (what-comes-next, copy-and-sing, fix-the-pattern, pattern-train, build-shapes): 10 rounds (build-shapes 8); fix-shape 5; heavy-and-light 6; line-them-up 6; where-is-it 6 + 2 bonus: all below 15",
+  "Unit 1 (5 games) is the only one over 15 rounds in all; Units 4, 7, 10, 11 are 1-2 games under 15 rounds in total",
+  "Mastery check: none per unit; only 'stars' (2 of 3 opens the next). Shape parties 1-3 and Graduation are the only mixed rounds (clue lists of ~6-7 clues)",
+  "Walk away: only Graduation has a certificate; no home activity anywhere",
+  "Review rows: no review screen at the start of units 2-12"
+ ],
+ "change": [
+  "Counts differ per unit: Unit 1 is the strongest (5 games, ~45 rounds), Unit 11 (one game, 6 rounds) the weakest",
+  "Every game is the same template: learn, watch, sort, bonus, mistake. 'No two the same' fails across units 1, 3, 5",
+  "Chants and voice lines are 12 words or fewer; wording is warm and clear",
+  "Words are spoken: no captions anywhere for a boy with the sound off; add short captions"
+ ],
+ "upgrade": [
+  "Give each game 3 levels and 15+ shuffled rounds; make Units 10-11 (measuring) 2 games each",
+  "Turn shape-party-3 and Graduation into real mastery checks (no hints, 5 of 6) and add a certificate boys can print and bring home"
+ ],
+ "ready": "Needs work"
+}

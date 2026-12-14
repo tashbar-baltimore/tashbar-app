@@ -1,0 +1,33 @@
+{
+ "id": "pr610",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "teach": 4,
+  "practice": 4,
+  "mistakes": 4,
+  "check": 4,
+  "pictures": 4,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 40 for 19 games",
+ "missing": [
+  "practice: hunts have 3 rounds each (inchworm fork about 4-5); sound boxes 6 words, slide words 5 and 8; one game is under 8 (K), whole unit is well over 15",
+  "check: 10 items (4 sounds, 4 read, 2 count sounds); no pass mark or fresh set on a miss"
+ ],
+ "change": [
+  "Every hunt is a new kind of play (fork path, basket catch, memory cards, drum only on d), none repeats Units 1-2; sound boxes (it = 2, pin = 3) teach hearing sounds in a word",
+  "Reviewer-fixed: m and n never next to each other in the check, n pictures are nest, net, noodles (not nut), look-alike words pin/tin and mat/map so he must read",
+  "Fix It: Dovid reads, thumbs up or down, then he taps the wrong letter: 5 items",
+  "Counted only units/u3.js; u2.js shared with Unit 2"
+ ],
+ "upgrade": [
+  "Add a 'say it' step where the voice waits for him to blend before saying the word (already begun in the slide)",
+  "Add a speed bonus for boys who finish quickly"
+ ],
+ "ready": "Ready for final review"
+}

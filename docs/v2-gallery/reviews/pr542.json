@@ -1,0 +1,41 @@
+{
+ "id": "pr542",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "tool",
+ "scores": {
+  "skill": 4,
+  "hook": 2,
+  "review": 3,
+  "teach": 3,
+  "together": 3,
+  "practice": 4,
+  "big": "n/a",
+  "mistakes": 3,
+  "mixed": 3,
+  "check": 4,
+  "walkaway": 3,
+  "pictures": 2,
+  "words": 3
+ },
+ "overall": 3,
+ "minutes": "6 items a day, each about 3 to 4 (about 20 in all)",
+ "missing": [
+  "Hook: no story or person; every item is a word list screen",
+  "Pictures: only the timeline item has art; the five Hebrew items are words only",
+  "Prefix unit data: 9+ units each with 3 teach lines and 4-8 examples, enough; but each unit's 'worked examples with why' is one line",
+  "Mistakes: wrong answers say which part to look at in the Stop Signs and Pasuk items; the Milim/Shorashim multiple-choice answers are checked only by 'right or wrong'; confirm each says why",
+  "A rebbe must review all Hebrew text and pesukim before it is live (per the project rule)",
+  "No check item count shown for Milim/Shorashim (mastery: each item right twice, quiz pass is 80-85%)"
+ ],
+ "change": [
+  "Page is one big grid of 6 items that all have 'Today' pills; no sense of one lesson with a story. Six daily items is a plan idea more than a full lesson",
+  "Words use English meanings plus Hebrew, warm enough; line edit grade 2 text 'Read it like: Is...? Am I...? Isn't...?'",
+  "Pesukim that write out a Divine Name were left out: good"
+ ],
+ "upgrade": [
+  "Open each item with a 20-second picture story of a pasuk so it has a hook",
+  "Give a boy a 'pasuk I can read' card at the end of Pasuk Workshop to show his father"
+ ],
+ "ready": "Needs work"
+}

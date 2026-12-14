@@ -1,0 +1,35 @@
+{
+ "id": "pr809",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "teach": 4,
+  "practice": 3,
+  "mistakes": 4,
+  "check": 3,
+  "pictures": 4,
+  "words": 4,
+  "replay": 3
+ },
+ "overall": 4,
+ "minutes": "about 12 for all five games (about 2-3 each)",
+ "missing": [
+  "practice: hear 5 rounds, meet 5, write 5 (2 on dots, 3 alone), find 5, read 6 (3 blends + 3 hear-and-find) = 26 rounds in 5 games; each single game has 5-6, under 8 (K)",
+  "check: no separate mastery round with a pass mark; the last you-do rounds act as the check and give stars (3 at 85% first try)",
+  "replay: stars kept per game in the browser, rounds reshuffle; no bonus or new content on replay",
+  "Only one letter (p) is built; a builder must make the other letters with the same kit"
+ ],
+ "change": [
+  "Each game has one skill and the same order: Mendy does one, they do one together, then 5-6 alone. After 2 misses Mendy shows the answer. Clear, calm, and the same on every letter",
+  "The /p/ sound is made by the device, not recorded; a reviewer already asked for a teacher recording (Esti's help); until then the sound can be unclear",
+  "Backgrounds are plain sky and lawn until the painted ones (order C1) arrive; 89 painted word pictures are in. 'pan' and 'pin' are held out unless named",
+  "Read game has no mixed old-sound words beyond at/sat/tap/pat, so he can finish by guessing from the first letter only a little; the hear-and-find word pairs are fair"
+ ],
+ "upgrade": [
+  "Record the teacher's real letter sounds and use them in every game",
+  "Add a 'Mendy's mistake' round (thumbs up or down) so he checks someone else"
+ ],
+ "ready": "Ready for final review"
+}

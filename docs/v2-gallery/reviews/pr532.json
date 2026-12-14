@@ -1,0 +1,36 @@
+{
+ "id": "pr532",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "tool",
+ "scores": {
+  "skill": 3,
+  "hook": 2,
+  "review": 3,
+  "teach": 3,
+  "together": 3,
+  "practice": 4,
+  "big": "n/a",
+  "mistakes": 3,
+  "mixed": 3,
+  "check": 4,
+  "walkaway": 3,
+  "pictures": 2,
+  "words": 3
+ },
+ "overall": 3,
+ "minutes": "about 15 to 20 across all six items in one page",
+ "missing": [
+  "Replaced by PR 542 (the six items as separate pages), so this should not go in",
+  "Hook: none; one 1194-line page with a six-lab menu",
+  "Pictures: timeline art only"
+ ],
+ "change": [
+  "Same data and questions as PR 542; the only change is where they live",
+  "All six labs on one menu is what the HoS asked to separate on 2026-11-26, so this fails 'one door, one lesson a day'"
+ ],
+ "upgrade": [
+  "Close it and put the work in PR 542"
+ ],
+ "ready": "Needs work"
+}

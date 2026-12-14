@@ -21,6 +21,12 @@ def ready(r): return r.get('ready','').lower().startswith('ready')
 def badge(r):
     if not r: return ''
     return f'<span class="pill {"ok" if ready(r) else "nw"}">{e(r["ready"])} · {r.get("overall","?")}/5</span>'
+def extra(r):
+    o = ''
+    f = r.get('fit'); a = r.get('appeal')
+    if f: o += f'<p class="rvx"><b>Teach it or game it?</b> {e(f.get("verdict",""))}. {e(f.get("why",""))}</p>'
+    if a: o += f'<p class="rvx"><b>Does it pull a boy in?</b> {a.get("score","?")} of 5. {e(a.get("why",""))}</p>'
+    return o
 def review_box(r):
     if not r: return '<div class="rv"><h2>Review</h2><p>Not reviewed yet.</p></div>'
     sc = r.get('scores', {})
@@ -28,7 +34,7 @@ def review_box(r):
     def lst(t, xs): return f'<h3>{t}</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>' if xs else ''
     return (f'<div class="rv {"ok" if ready(r) else "nw"}"><h2>Review: {e(r["ready"])} · {r.get("overall","?")} of 5</h2>'
             f'<p class="rvm">Scored against <a href="{STD}">What a Full Lesson Has</a> (approved by the HoS) by a reviewer who did not build it, {e(r.get("date",""))}. About {e(str(r.get("minutes","?")))} minutes for a boy.</p>'
-            f'<div class="scs">{cells}</div>' + lst('Missing', r.get('missing')) + lst('Change', r.get('change')) + lst('Upgrade', r.get('upgrade')) + '</div>')
+            f'<div class="scs">{cells}</div>' + extra(r) + lst('Missing', r.get('missing')) + lst('Change', r.get('change')) + lst('Upgrade', r.get('upgrade')) + '</div>')
 CSS = """
 :root{--ink:#1f1a14;--soft:#6b5f50;--bg:#faf6ee;--card:#fff;--line:#e5dccb;--gold:#f2b705;--green:#2f7d4f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -49,7 +55,7 @@ h2{font-size:24px;margin:28px 0 10px;border-bottom:3px solid var(--gold);display
 .nav{display:flex;justify-content:space-between;gap:10px;margin:22px 0 40px}
 .doc{background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px 24px 18px;margin:16px 0}.doc table{border-collapse:collapse;width:100%;font-size:16px}.doc td,.doc th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
 .pill.ok{background:#e8f3ec;color:var(--green)}.pill.nw{background:#fdf0dc;color:#a35a00}
-.rv{background:#fff;border:3px solid #e9a23b;border-radius:16px;padding:6px 22px 14px;margin:18px 0}.rv.ok{border-color:var(--green)}.rv h2{border:0;margin:12px 0 4px}.rv h3{margin:12px 0 2px;font-size:18px}.rv ul{margin:4px 0;padding-left:22px}.rvm{color:var(--soft);margin:0 0 8px}
+.rv{background:#fff;border:3px solid #e9a23b;border-radius:16px;padding:6px 22px 14px;margin:18px 0}.rv.ok{border-color:var(--green)}.rv h2{border:0;margin:12px 0 4px}.rv h3{margin:12px 0 2px;font-size:18px}.rv ul{margin:4px 0;padding-left:22px}.rvx{margin:10px 0 0}.rvm{color:var(--soft);margin:0 0 8px}
 .scs{display:flex;flex-wrap:wrap;gap:6px}.sc{font-size:14px;border-radius:10px;padding:3px 10px;background:#f1ece2}.sc b{font-size:16px;margin-right:6px}.sc.s1,.sc.s2{background:#fbe0dc;color:#8a1f12}.sc.s3{background:#fdf0dc}.sc.s4,.sc.s5{background:#e8f3ec}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.toc a{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none}
 """

@@ -1,0 +1,41 @@
+{
+ "id": "pr601",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 5,
+  "hook": 5,
+  "review": 4,
+  "teach": 4,
+  "together": 4,
+  "practice": 4,
+  "big": 4,
+  "mistakes": 5,
+  "mixed": 4,
+  "check": 4,
+  "walkaway": 3,
+  "pictures": 4,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 18 to 20 for the full 7-stone hill",
+ "missing": [
+  "Opener lesson: Mendy shows tens up the hill, one demo (101, 102), then the boy taps 103-110 and writes 3 numbers; the opener is the only teaching screen set: 2 worked examples with why are there (101-102 and 113), so teach is 4",
+  "Practice: Hop ahead 4 (+1 demo, +1 bonus), Fix the wall 3 walls (3+3+2-4 stones), Crate count 3 + 1 hear-and-write, Find the mistake 3 = about 14 items in 4 forms; meets 12+",
+  "Walk away: no product to take home; no 'count 120 steps at home' line",
+  "Check: 8 items, mastered at 7 of 8 and a missed type sends him to that practice game; the standard is 5 of 6 with a new set, close enough",
+  "Mixed review: the Review game uses K skills (teen numbers, tens, adding within 10); today's skill is mixed only in the check"
+ ],
+ "change": [
+  "The story is Bubby's Shabbos cake apples, said in the opener, and not repeated again in the practice games after crates",
+  "Wrong answers are explained and fixed (Mendy counts the hops with him, wrong gap hint, tens-first on apples). No 'try again' alone",
+  "Voice lines are short; a 'hear again' and a 'How to do it' box are in every game; the number pad makes him write the numbers"
+ ],
+ "upgrade": [
+  "Add a printed 120 chart he can colour at home from the Fix the wall game",
+  "A 'Bubby's cake' picture of the finished crates at the end so he sees what he made"
+ ],
+ "ready": "Ready for final review"
+}

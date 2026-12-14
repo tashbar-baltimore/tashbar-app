@@ -1,0 +1,33 @@
+{
+ "id": "pr248",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "tool",
+ "scores": {
+  "skill": "n/a",
+  "teach": "n/a",
+  "practice": 3,
+  "mistakes": 3,
+  "check": "n/a",
+  "pictures": 3,
+  "words": 4,
+  "replay": 3
+ },
+ "overall": 3,
+ "minutes": "sign-in about 1; each K-1 game about 6-8 (8 stations per lesson, per the pack headers)",
+ "missing": [
+  "K-1 games part: the lessons are 1.0's live packs reused unchanged (KLessons 17 K math, KReading 14, KKriyah 47 K-3 Kriyah, G1Math 21, G1Reading 13), so 2.0 adds no new teaching; a builder must still make the 2.0 versions boy by boy",
+  "replay: no reason to replay beyond stars; later games stay locked until the one before has 2 stars"
+ ],
+ "change": [
+  "Sign-in (PIN pad, error box, sign-out) and the K/1 path work and are tested as a made-up boy at 1366 and phone size; a Grade 3 boy only gets a 'coming soon' note",
+  "The game tiles and subject buttons are emoji and words ('Kindergarten Reading' style cards), not the painted 2.0 look",
+  "The K-1 games are the 1.0 lesson pages in a frame, so they have the same weak spots the 1.0 lessons have; this piece does not review them lesson by lesson",
+  "Side-by-side compare page (1.0 left, 2.0 right) works as a review tool; it is a tool for the team, not for boys"
+ ],
+ "upgrade": [
+  "Replace emoji tiles with painted pictures and show the next game as one big Start",
+  "Let a boy who passes with 3 stars open a bonus round"
+ ],
+ "ready": "Needs work"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "pr260",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "plan",
+ "scores": {
+  "skill": 4,
+  "hook": 3,
+  "review": 4,
+  "teach": 4,
+  "together": 3,
+  "practice": 3,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": 4,
+  "check": 4,
+  "walkaway": 3,
+  "pictures": 3,
+  "words": 4
+ },
+ "overall": 4,
+ "minutes": "n/a (plan: 36 weeks, 2-3 games a day of 3-5 minutes)",
+ "missing": [
+  "A day of 2-3 games at 3-5 minutes each is 6-15 minutes, under the 15-20 minute standard on short days",
+  "No per-unit practice counts: each game is only said to be '3-5 minutes'; the plan never says 8+ rounds in 3+ levels",
+  "Walk-away: only Unit 12 has a certificate; no 'one thing to do at home' in any unit",
+  "No hook story that runs across a unit (Mendy's room is the only setting)",
+  "Check is 'mastered' per unit but no item count or pass mark (needs 6+ items, 5 of 6)"
+ ],
+ "change": [
+  "Units 1-3 have 4-5 near-identical 'drag the shape into the box' games; the plan should name a different big moment per unit",
+  "Unit 9 sorting and Unit 7 position each have one game for 1-2 weeks: add a second game and a level ladder",
+  "Writes 'Nothing to read' yet every game also needs a 'How to do it' box per the app rules; add it to the plan"
+ ],
+ "upgrade": [
+  "Add a home page for each unit ('find 3 triangles in your kitchen')",
+  "Give each unit a running story (Mendy cleans up for Shabbos) so the games feel like one adventure"
+ ],
+ "ready": "Ready for final review"
+}

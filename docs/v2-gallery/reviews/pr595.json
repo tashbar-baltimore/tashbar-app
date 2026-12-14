@@ -1,0 +1,33 @@
+{
+ "id": "pr595",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "teach": 4,
+  "practice": 5,
+  "mistakes": 4,
+  "check": 3,
+  "pictures": 4,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 25 for nine games (2-4 each)",
+ "missing": [
+  "check: 6 items (2 rhyme, 2 claps, 2 first sound); a low score only says 'Let's practice more', with no pass mark and no new set",
+  "Fix It uses Mendy as the one who is wrong; Eli's painted picture is still ordered (art-requests.md)"
+ ],
+ "change": [
+  "Counts from the code: opener 5, rhyme 6 (+3 bonus pond if he got 6 right), clap 6, sort 6, train 8, bee paths 5, fix it 5, review 4, check 6 = about 51 rounds in 9 games of 9 different kinds, easy to hard (1, 2, 3 claps; star-start last)",
+  "Wrong answers: rhyme says the two words; check says 'Hmm. Listen again.' first and only names the answer after 2 tries. Good, though the first try is generic",
+  "Objects have no faces; animals have small kind eyes; Mendy is the painted one; no text in pictures; Shabbos and cheder song is warm and normal",
+  "The 3D scenes need a good graphics chip on a school Chromebook; the test checks 1366 and phone size"
+ ],
+ "upgrade": [
+  "Make the check pass at 5 of 6 and give a fresh set on a miss",
+  "Add Eli's real picture to Fix It"
+ ],
+ "ready": "Ready for final review"
+}

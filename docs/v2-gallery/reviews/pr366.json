@@ -1,0 +1,38 @@
+{
+ "id": "pr366",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 4,
+  "big": "n/a",
+  "mistakes": 5,
+  "mixed": "n/a",
+  "check": 4,
+  "walkaway": "n/a",
+  "pictures": 4,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 15 (6 stops)",
+ "missing": [
+  "practice: touch 5 + give-me 5 + mix-up 5 + oops 5 = 20 rounds in 4 games, numbers 3-7 (check goes to 9): fine, but a boy never practises 8-10 before the check asks for 9",
+  "walkaway: no thing to do at home (e.g. 'show Tatty a number on your fingers'); K games end on stars only"
+ ],
+ "change": [
+  "Check (check3.html) asks 'give 9' and 'count 9' but practice only goes to 7 (PLAN = [3,4,5,6,7], [2..6]); 9 appears first in the check; add an 8-9 round in practice or in the bonus before the check",
+  "Find-the-mistake (twice.html) is strong: it names who counted and why ('That apple has one touch. Find two touches.'); keep it",
+  "Check passes at 5 of 6 with no counting voice: good, and a miss counts together once then goes on"
+ ],
+ "upgrade": [
+  "Let him give Bubby a number and then 'seal' the tray to bring home a picture of what he counted",
+  "Add Bubby's real challah and a Shabbos table so the story is one story"
+ ],
+ "ready": "Ready for final review"
+}

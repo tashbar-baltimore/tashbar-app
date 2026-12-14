@@ -1,0 +1,34 @@
+{
+ "id": "pr252",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "game",
+ "scores": {
+  "skill": 4,
+  "teach": 4,
+  "practice": 3,
+  "mistakes": 4,
+  "check": 4,
+  "pictures": 4,
+  "words": 4,
+  "replay": 3
+ },
+ "overall": 4,
+ "minutes": "about 4 (meet-s: 8 steps, about 9 answers)",
+ "missing": [
+  "practice: trace 1 + wiggle 3 taps + listen 3 + find 3 rounds (up to 6 with the easier retry) = about 10 answers, 2 levels; needs 3+ levels and 15+ rounds in all for a full game, so it is a good first game, not a full one",
+  "replay: stars saved, but nothing new on a second play; listen order shuffles only a little"
+ ],
+ "change": [
+  "Good: the snake grows along the s as he traces; the sound is 'the snake sound' (pure sss made by the device, never the voice); every instruction is spoken, 'hear it again' button always on",
+  "Wrong answer in find: 'Not that one. Look for the curvy snake.' then a ghost snake appears inside the right letter, then the sound; wrong answer in listen replays the sound and the snake. Kind and specific",
+  "The find set has only s a t m; a boy can pass 2 of 3 by looking at the shape of s alone",
+  "If WebGL is missing, he gets only a snake picture and no game",
+  "MAP.md (year plan, units 1-13, letter order s a t p, i n m d...) is a clear plan; it is a plan, not something a boy plays"
+ ],
+ "upgrade": [
+  "Add a 4th and 5th find round with look-alike letters (s and z later) and a mixed 'sound or not' round",
+  "Let him keep the snake he grew as a sticker for the day"
+ ],
+ "ready": "Ready for final review"
+}

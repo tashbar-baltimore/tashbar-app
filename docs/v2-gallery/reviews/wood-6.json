@@ -1,0 +1,36 @@
+{
+ "id": "wood-6",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "lesson",
+ "scores": {
+  "skill": 4,
+  "hook": 4,
+  "review": 4,
+  "teach": 4,
+  "together": 3,
+  "practice": 2,
+  "big": 5,
+  "mistakes": 4,
+  "mixed": 1,
+  "check": 2,
+  "walkaway": 3,
+  "pictures": 4,
+  "words": 4
+ },
+ "overall": 3,
+ "minutes": "about 9",
+ "missing": [
+  "practice: about 4 tasks (inside a screw, direction, bit pick x2 plus why), needs 15+ in 3+ levels",
+  "check: 3 items (bit pick, screwdriver, too-fat), needs 6+ pass 5 of 6",
+  "mixed review: none beyond warm-up; needs 4+"
+ ],
+ "change": [
+  "Pilot-hole drilling is done by a grown-up ('Rabbi Gold, drill it'): good for safety, but it means the boy never performs the key step; say plainly it is a model of the real job"
+ ],
+ "upgrade": [
+  "Show a cross-section of the board for each bit choice (crack, loose, snug) so he sees why the core hides",
+  "Add a 10-screw mixed practice with different sizes and woods"
+ ],
+ "ready": "Needs work"
+}

@@ -1,0 +1,38 @@
+{
+ "id": "pr368",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 5,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 5,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 5,
+  "walkaway": "n/a",
+  "pictures": 4,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 22 (8 stops; check alone has 12 items)",
+ "missing": [
+  "walkaway: no thing to do at home (e.g. 'show Tatty a number on your fingers'); K games end on stars only",
+  "hook: Bubby's cookies appear only in Empty Plate (zero4.html); the rest are fruit and frames"
+ ],
+ "change": [
+  "Tracing (trace4.html): 6 rounds, a miss shows the path again; good, but there is no way to tell a boy traced a '3' versus a loop; make sure the tracer rejects a mirrored or reversed stroke",
+  "Check (check4.html) is 12 items, each number twice (read it + match it), 11 of 12 passes, a miss is shown and he goes on: strong and it counts as the full 'alone' check",
+  "Review (review4.html) is 9 items mixing Units 1-3, more than needed; good spaced practice"
+ ],
+ "upgrade": [
+  "Let him trace his own number to 'print' and keep a number poster on his map",
+  "Add a bonus where he finds the secret number hiding in a picture"
+ ],
+ "ready": "Ready for final review"
+}

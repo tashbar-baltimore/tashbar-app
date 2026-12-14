@@ -1,0 +1,39 @@
+{
+ "id": "pr602",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 4,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 3,
+  "walkaway": "n/a",
+  "pictures": 5,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 16 (7 stops in Bubby's 3D kitchen)",
+ "missing": [
+  "check: check8.html has 5 items (hide 3 times, bond 2 times), needs 6+; passes at 4 of 5 (a miss gives 3 of 5), so one slip is a large share of the grade",
+  "walkaway: no thing to do at home (e.g. 'show Tatty a number on your fingers'); K games end on stars only",
+  "dependency: stacked on Unit 7 (600) through unit6.css and kitchen/orchard shared files"
+ ],
+ "change": [
+  "practice: hide 6 + shake 6 + bond 6 = 18 rounds, numbers only 2-5, no level above 5 (right for 'parts of 5')",
+  "Review (review8.html) has 6 items from Units 5-7 but none from Unit 8; add Unit 8 items in the mixed part",
+  "Bubby's kitchen (kugel, silver candlesticks, no writing): picture rules ok"
+ ],
+ "upgrade": [
+  "Let him shake the cup himself to make a bond he chooses, then save it as a card for the fridge",
+  "A take-home: 'Hide some of the kugel, show me how many are hiding'"
+ ],
+ "ready": "Ready for final review"
+}

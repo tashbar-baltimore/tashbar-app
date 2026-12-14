@@ -1,0 +1,38 @@
+{
+ "id": "pr582",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 4,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 4,
+  "walkaway": "n/a",
+  "pictures": 5,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 18 (7 stops in a 3D garden)",
+ "missing": [
+  "practice: race 6 + where 6 + steps 6 = 18 rounds in 3 games; numbers 0-10 only (the plan's three levels are 'more empty stones each round' in Where Does It Go?: 2, 3, 4)",
+  "walkaway: no thing to do at home (e.g. 'show Tatty a number on your fingers'); K games end on stars only"
+ ],
+ "change": [
+  "Real 3D (path6.js, three.js): check it runs on the school Chromebooks and phones at 1366x768 and in 4-stones mode; if three.js fails, the game cannot be played",
+  "Spinner lands only where the game plans (race6.html: 6 turns always reach ten), so a boy never sees a real random spin; fine for teaching, but tell him nothing about luck",
+  "Mendy and Avi are boys: picture rules ok; the 3D art arrived from the image account and is in the catalog (art-requests.md)"
+ ],
+ "upgrade": [
+  "Let him pick which friend to race and give a different garden each play",
+  "Add a stand-up 'Big Steps' wall-sticker to do at home"
+ ],
+ "ready": "Ready for final review"
+}

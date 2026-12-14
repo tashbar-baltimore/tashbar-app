@@ -1,0 +1,38 @@
+{
+ "id": "wood-5",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "lesson",
+ "scores": {
+  "skill": 4,
+  "hook": 4,
+  "review": 4,
+  "teach": 4,
+  "together": 3,
+  "practice": 2,
+  "big": 4,
+  "mistakes": 4,
+  "mixed": 1,
+  "check": 2,
+  "walkaway": 3,
+  "pictures": 4,
+  "words": 4
+ },
+ "overall": 3,
+ "minutes": "about 8",
+ "missing": [
+  "practice: about 4 tasks (hold spot, tap/swing x3, nail x2, why), needs 15+ in 3+ levels",
+  "check: 3 items (nail, eyes, almost-in), needs 6+ pass 5 of 6",
+  "mixed review: only the warm-up grit question; needs 4+ near the end",
+  "walkaway: no product on screen"
+ ],
+ "change": [
+  "Who's Right? has the winner Shmuel but the choices read as two statements; make sure the verdict is stated",
+  "Warm-up (grit) is from lesson 4 but the lip being sanded is the same decision seen in lesson 4's check"
+ ],
+ "upgrade": [
+  "Let a bent or hammered-in nail show its real result (dent, bend, split board) in a nailing sim with 5+ nails of different sizes",
+  "Add a mixed round: pick the right fastener for 6 jobs (nail vs screw)"
+ ],
+ "ready": "Needs work"
+}

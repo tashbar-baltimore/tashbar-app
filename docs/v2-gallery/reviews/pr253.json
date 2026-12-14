@@ -1,0 +1,39 @@
+{
+ "id": "pr253",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 5,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 4,
+  "walkaway": "n/a",
+  "pictures": 4,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 18 (8 stops of 2-4 minutes)",
+ "missing": [
+  "practice: 8+8 meet rounds, 5 match, 6 fingers, 8 peek = 35 rounds in 5 games (needs 8 in 3 levels: met)",
+  "walkaway: no thing to do at home (e.g. 'show Tatty a number on your fingers'); K games end on stars only",
+  "hook: no one story runs through the unit (apples, dice, candles, fingers); Shloimy and a basket appear only in some stops"
+ ],
+ "change": [
+  "Check (check1.html): 8 peeks, 7 of 8 passes (2 stars); a miss shows the shape then lets him fix it, but a low score only says 'practice with Finger Flash' rather than giving a fresh set of 8",
+  "Opener (opener1.html) is 6 watch-and-tap slides with one real peek on slide 1 and 6; the peek is only twice so most slides are one tap on the arrow",
+  "The map has a ?look=1 link that opens every unit and stop; fine for approvers but make sure boys never get that link"
+ ],
+ "upgrade": [
+  "Give the unit one small story (Tatty setting the Shabbos table: candles, plates, apples) so Peek and Match feel like one job",
+  "Add a 'show a grown-up' step on the last screen"
+ ],
+ "ready": "Ready for final review"
+}

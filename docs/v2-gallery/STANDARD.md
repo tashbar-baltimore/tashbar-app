@@ -33,6 +33,11 @@ Empty test: finishable in under 8 minutes, or more than half the screens are one
  "missing":["practice: 5 rounds, needs 15", ...],
  "change":["...", ...],
  "upgrade":["...", ...],              // 1-2 items that would make boys love it
+ "fit":{"verdict":"Teach it","why":"..."}, "appeal":{"score":3,"why":"..."},
  "ready":"Ready for final review" | "Needs work"}
 ```
+Two more judgments the HoS added (2026-12-14), in every review:
+- "fit": {"verdict": "Teach it" | "Game it" | "Both", "why": "..."} — does this skill need real teaching (a new idea, a method, a reason, something he can't discover by playing), or can it be built up and made fast by a game (practice of something already taught)? Then: does the piece's form match? (A new skill taught only through a game, or a drill skill wrapped in a long wordy lesson, is a mismatch: put it in "change".)
+- "appeal": {"score": 1-5, "why": "..."} — is it interesting? Would a boy want to look at it: real, inviting pictures and a page that pulls him in, or a lot of words and boringness? Judge from the screens (gallery pictures) as well as the code. Under 3 → "Needs work".
+
 Any row below 3 → "Needs work". Counts must come from the code/data, not guesses.

@@ -1,0 +1,38 @@
+{
+ "id": "pr373",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 5,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 5,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 4,
+  "walkaway": "n/a",
+  "pictures": 4,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 20 (8 stops)",
+ "missing": [
+  "walkaway: no thing to do at home (e.g. 'show Tatty a number on your fingers'); K games end on stars only",
+  "mixed: review5 has 8 items from Units 1-4 but Unit 5's own skill is not mixed in; add 2 items of 6-10 in review"
+ ],
+ "change": [
+  "Beads (beads.html) and ten-frame (tenframe.html) both teach 'five and some more' in the same way; the third form (two hands, hands5.html) is the strong one",
+  "Check (check5.html) is 8 items in three forms, 7 of 8 passes; a miss says 'Eight is five and three' and goes on, good",
+  "Trace is 5 rounds (6-10) but the others are 6; fine"
+ ],
+ "upgrade": [
+  "Add a 'two hands' finger-flash race to beat his own best",
+  "End with a poster of 6-10 built from beads he can show Tatty"
+ ],
+ "ready": "Ready for final review"
+}
