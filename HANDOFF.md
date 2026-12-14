@@ -349,3 +349,4 @@ REVIEW 12 ART DIRECTOR: look 2. (1) chapters 2-3 no own world: c3 cold set (game
 - Painted ivy hangs over the wall tops (78%) and geranium flower boxes stand on the rest; the leaf balls show only until the paintings load. Hidden in ice (Z.ivy is now a group).
 - Far hills backdrop ring (radius 330, 6 slices A/B, centre z -110), dark in the storm, hidden in ice.
 - Next: gck + art check results, phone look, then rv36 + review 26 (NEW art director, exact brief, D7/D9/D10, D8 results).
+- 09:50 UTC: gulls (order 3 items 9-10) arrived and are in art/ + catalog; three painted gull sprites wheel over the locks with two wing frames (hidden in the storm and with reduced motion). Checks after order 3: gck FAILS [] (harbour 54 fps at 4x slow, 60 phone); art check [] (before the gulls). rv36 picture set running next, then review 26.
