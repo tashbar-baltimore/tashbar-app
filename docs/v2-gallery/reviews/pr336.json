@@ -36,5 +36,13 @@
   "Add a Pei/Fei dot-pop game: tap the dot to turn Pei into Fei and hear 'p' then 'f'.",
   "Record sounds so the 's', 'p', 'f' in the story are a real voice."
  ],
- "ready": "Ready for final review"
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Both",
+  "why": "A new letter needs one short teaching story (what it is called, what it sounds like, how it differs from its look-alike) and then fast play to build recognition; the piece does exactly that, so the form matches."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "A painted farm with horse, tree and butterfly pictures is lovely; the look-alike sorting is the same shape as before."
+ }
 }

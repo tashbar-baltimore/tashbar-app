@@ -31,5 +31,13 @@
   "Show Mendy next to the tile so a K boy knows who he is playing with.",
   "When more than one piece is live, sort tiles by grade so a K boy sees his game first."
  ],
- "ready": "Ready for final review"
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Game it",
+  "why": "A front-page link needs no teaching; it just needs to be easy to find and tap, and it is."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "One clean, big blue tile with the letters and a green play button; simple and clear, though it has no picture of the games and the page around it is plain."
+ }
 }

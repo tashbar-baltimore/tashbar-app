@@ -36,5 +36,13 @@
   "Make the train a 16-car race the boy fills over several visits: each unit adds cars, and the finished train is his trophy.",
   "Have Eli's picnic basket fill with the letters he got right so he can see what he now knows."
  ],
- "ready": "Needs work"
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "A new letter needs one short teaching story (what it is called, what it sounds like, how it differs from its look-alike) and then fast play to build recognition; the piece does exactly that, so the form matches."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "Picnic story, train and basket are friendly pictures; repeat of the same sorting and tapping patterns as earlier units."
+ }
 }
