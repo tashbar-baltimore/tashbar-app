@@ -303,6 +303,11 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .csl-num{font:900 26px/1 var(--sans);color:#B3170F}.csl-name{margin:4px 0;font:800 15px/1.2 var(--sans)}.csl-items{padding:6px 0;border-top:1.5px dashed #BBB;border-bottom:1.5px dashed #BBB}
 .csl-st{position:absolute;top:12px;right:10px;padding:2px 8px;border:2.5px solid #2E9A48;border-radius:4px;color:#2E9A48;font:900 13px/1 var(--sans);letter-spacing:.12em;transform:rotate(8deg)}
 .csl-btns{display:flex;flex-direction:column;gap:6px;margin-top:10px}.csl-btns button{width:100%}
+.mtable{margin-top:14px;display:flex;flex-direction:column;gap:6px}.mrow{display:grid;grid-template-columns:1.6fr repeat(3,.8fr) .8fr 1.8fr;gap:8px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;background:#fff;border:0;box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.4);font:600 14px/1.3 var(--sans);color:var(--ink);cursor:pointer}
+.mrow:hover{box-shadow:inset 0 0 0 2px #C9A04A}.mrow.mh{background:none;box-shadow:none;cursor:default;font:800 12px/1 var(--caps);letter-spacing:.08em;text-transform:uppercase;color:#7A5A1C}
+.mname{display:flex;align-items:center;gap:8px;font-weight:800}.mlv.up{color:#2E7A3A;font-weight:800}
+.kboy{width:100%;border:0;cursor:pointer;text-align:left;font:inherit}.kpages{display:flex;flex-direction:column;gap:14px;margin-top:10px}.kpage{width:100%;max-width:760px;height:auto;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.18);background:#fff}
+@media (max-width:700px){.mrow.mh{display:none}.mrow{grid-template-columns:1fr 1fr 1fr}.mname{grid-column:1/-1}.mrow>span[data-l]::before{content:attr(data-l);display:block;font:700 10px/1.2 var(--sans);color:var(--soft);text-transform:uppercase}.mrow>span[data-l="Needs you"]{grid-column:1/-1}}
 .pson-top{display:flex;align-items:center;gap:14px;margin:4px 0 14px}.pbig{width:56px;height:56px;font-size:20px}
 .pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.pstats div{padding:14px;border-radius:14px;background:linear-gradient(180deg,#FFFDF6,#FBF2DC);box-shadow:inset 0 0 0 1.5px rgba(201,160,74,.55)}
 .pstats b{display:block;font:800 30px/1 var(--caps);color:#5A3A08}.pstats span{font:700 13px/1.25 var(--sans);color:var(--soft)}
@@ -415,12 +420,20 @@ const DEMO_API = (() => {   /* the preview's made-up school; nothing is saved */
   ['READ.L05.02', 'Main idea: what is the passage mostly about'], ['READ.L05.05', 'Cause and effect in a story'], ['WRIT.L05.01', 'A strong opening sentence']];
  let run = [];
  return {
-  crClasses: () => ({classes, boys}), crCatalog: () => cat, crLessons: () => DEMO_API._mine, _mine: [{id:'m1', title:'My review: factors and multiples', intro:'', qs:[{q:'Which is a factor of 12?', right:'4', wrong:['5', '7'], how:'A factor divides 12 with nothing left over.'}]}], _sheets: [{id:'s1', skill:'SHEET.s1', title:'Fractions page 12', kind:'pages', pages:2, mine:true}], crRunning: () => run.filter(r => r.until > Date.now()),
+  crClasses: () => ({classes, boys}), crCatalog: () => cat, crLessons: () => DEMO_API._mine, _mine: [{id:'m1', title:'My review: factors and multiples', intro:'', qs:[{q:'Which is a factor of 12?', right:'4', wrong:['5', '7'], how:'A factor divides 12 with nothing left over.'}]}], _sheets: [{id:'s2', skill:'SHEET.s2', title:'Adding fractions', kind:'text', pages:1, mine:true, by:'Preview Rebbe', lines:['What is a fraction with the same bottom number called? Write it.', 'Add: 3/8 + 2/8', 'How do you add 1/2 + 1/4? Show your steps.', 'Draw a picture of 3/4 of a pizza.']}, {id:'s1', skill:'SHEET.s1', title:'Fractions page 12', kind:'pages', pages:2, mine:true}], crRunning: () => run.filter(r => r.until > Date.now()),
   crStartClass: (t, cid, skills, min) => { const c = classes.find(x => x.id === cid); run = run.filter(r => r.cls !== cid); run.push({id:'r' + Date.now(), cls:cid, clsName:c.name, skills, name: skills.length === 1 ? (cat.find(x => x[0] === skills[0]) || [0, 'My own lesson'])[1].split(':')[0] : c.name, sids:c.sids, until:Date.now() + min * 60000}); return run; },
   tmExtend: (t, id, m) => { run.forEach(r => { if (r.id === id) r.until += m * 60000; }); return run; }, crEndClass: (t, id) => { run = run.filter(r => r.id !== id); return run; },
   libApply: (t, req) => ({ok:true, msg: (req.action === 'unassign' ? 'Took back ' : 'Gave ') + (req.cards.length === 1 ? 'one lesson' : req.cards.length + ' lessons') + (req.action === 'unassign' ? ' from ' : ' to ') + req.boys.length + ' boys' + (req.due && req.action !== 'unassign' ? ', due ' + new Date(req.due + 'T12:00').toLocaleDateString([], {weekday:'long', month:'short', day:'numeric'}) : '') + '.', undo: req.action === 'assign' ? {action:'unassign', boys:req.boys, cards:req.cards} : null}),
   crSaveLesson: (t, l) => { const L = DEMO_API._mine; const i = L.findIndex(x => x.id === l.id); const x = {...l, id: l.id || 'm' + Date.now()}; if (i >= 0) L[i] = x; else L.push(x); return L; },
   crDeleteLesson: (t, id) => { DEMO_API._mine.splice(DEMO_API._mine.findIndex(x => x.id === id), 1); return DEMO_API._mine; },
+  ycStudyBoard: (t, sids) => ({boys: sids.map((sid, i) => ({id:sid, name:boys.find(b => b.id === sid).name, grade:5, levels:{MATH:{lv:5}, READ:{lv: i % 2 ? 4 : 5}, LANG:{lv:4}}, yday:[2, 0, 1, 3][i % 4],
+   stuck: i === 1 ? [{k:'MATH', id:'MATH.L05.07', name:'Adding fractions with unlike denominators'}] : [], ready: i === 3 ? ['READ'] : []}))}),
+  sgBoy: (t, sid) => ({id:sid, name:boys.find(b => b.id === sid).name, mm:7, mt:41, cells:{MATH:{level:5, status: sid === 'P1' ? 'red' : 'green', now:'MATH.L05.07'}, READ:{level:5, status:'yellow', now:'READ.L05.05'}, LANG:{level:4, status:'green', now:'WRIT.L05.01'}, SCI:{level:0, status:'gray', now:''}, HEB:{level:3, status:'green', now:''}}}),
+  ycSheetWork: (t, id) => ({sheet:DEMO_API._sheets.find(s => s.id === id), boys: id === 's2' ? [{sid:'P0', name:'Dovid S.', status:'done', at:Date.now() - 36e5}, {sid:'P1', name:'Moshe L.', status:'started', at:Date.now() - 6e5}, {sid:'P2', name:'Yosef R.', status:'done', at:Date.now() - 72e5}] : []}),
+  ycSheetAnswer: (t, id, sid) => ({sheet:DEMO_API._sheets.find(s => s.id === id), status: sid === 'P1' ? 'started' : 'done', at:Date.now() - 36e5,
+   work:{pages:[{t:[{x:900, y:2350, v:'Fractions with the same bottom number'}, {x:900, y:3800, v:'3/8 + 2/8 = 5/8'}, {x:900, y:5250, v:'Make the bottoms the same: 1/2 = 2/4'}],
+    s:[{c:'#C0392B', w:30, p:[8200, 3700, 8500, 4050, 9100, 3300]}, {c:'#1E3A8A', w:22, p:[900, 6800, 1400, 6950, 2000, 6800, 2600, 6950, 3200, 6800]}]}]}}),
+  ycSheetReopen: (t, id, sid) => DEMO_API.ycSheetWork(t, id),
   ycSheets: () => DEMO_API._sheets, ycSheetNew: (t, x) => { const id = 's' + Date.now(); DEMO_API._sheets.unshift({id, skill:'SHEET.' + id, title:x.title, kind:x.kind, lines:x.lines, pages: x.kind === 'text' ? 1 : 0, mine:true}); return {id}; },
   ycSheetPage: () => ({ok:true}), ycSheetReady: (t, id, n) => { const s = DEMO_API._sheets.find(x => x.id === id); if (s) s.pages = n; return DEMO_API._sheets; },
   ycSheetDelete: (t, id) => { DEMO_API._sheets.splice(DEMO_API._sheets.findIndex(x => x.id === id), 1); return DEMO_API._sheets; },
@@ -893,6 +906,100 @@ const DEMO_PAR = (() => {   /* the preview's made-up family; nothing is saved */
  };
 })();
 
+/* ---------- My Classes and Check Work (HoS 2026-12-14 audit: two empty staff rooms).
+   My Classes: one row per boy, his Math / Reading / Writing level, what he mastered yesterday, where he is stuck, ready to move up (1.0 ycStudyBoard),
+   and his full card (sgBoy). Check Work: the worksheets the boys handed in, each boy's page with his writing on it (ycSheetWork, ycSheetAnswer, ycSheetImg),
+   and "Give it back to fix" (ycSheetReopen). ---------- */
+const BSUBJ = [['MATH', 'Math'], ['READ', 'Reading'], ['LANG', 'Writing']];
+const SGN = {MATH:'Math', READ:'Reading', LANG:'Writing', SCI:'Science', SOC:'Social Studies', COMP:'Computing', ELEC:'Electives', VOC:'Trades', LIFE:'Life & Money'};   /* 1.0 SG_SUBJ, without Limudei Kodesh */
+TOOLS.classes = async () => {
+ const t = toolCard('My Classes', 'Every boy in your class: his level, what he mastered, where he is stuck.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
+ const M = {cls:null, board:null, boy:null, card:null}; let C, CAT = {};
+ body.innerHTML = '<p class="tnone">Opening...</p>';
+ try { let cat; [C, cat] = await Promise.all([api('crClasses'), api('crCatalog')]); (cat || []).forEach(x => { CAT[x[0]] = x[1]; }); } catch (e) { body.innerHTML = '<p class="tmsg">The school did not answer. Try again in a minute.</p>'; return; }
+ const nm = id => (C.boys.find(b => b.id === id) || {name:id}).name;
+ const pick = async (cid) => { M.cls = cid; M.boy = null; M.board = null; draw(); const c = C.classes.find(x => x.id === cid); try { M.board = await api('ycStudyBoard', c.sids); } catch (e) { M.board = {err:String(e.message || e)}; } draw(); };
+ const draw = () => {
+  if (!C.classes.length) { body.innerHTML = '<p class="tnone">You have no classes yet. The office sets up classes in the Office room.</p>'; return; }
+  let h = `<div class="tchips">${C.classes.map(c => `<button type="button" data-cls="${esc(c.id)}" aria-pressed="${M.cls === c.id}">${esc(c.name)} <small>&middot; ${c.sids.length}</small></button>`).join('')}</div>`;
+  if (M.boy) { const k = M.card, b = (M.board.boys || []).find(x => x.id === M.boy) || {id:M.boy, name:nm(M.boy)};
+   h += `<div class="tgo" style="margin:10px 0"><button type="button" class="quiet" data-back>&larr; Back to the class</button></div><div class="pson-top"><span class="tmed pbig">${esc(initials(b.name))}</span><div><h3 style="margin:0">${esc(b.name)}</h3><small class="tnone">${b.grade != null ? 'Grade ' + (b.grade || 'K') : ''}</small></div></div>`;
+   if (!k) h += '<p class="tnone">Opening his card...</p>';
+   else h += `<div class="pstats"><div><b>${k.mm || 0}</b><span>mastered this month</span></div><div><b>${k.mt || 0}</b><span>mastered in all</span></div><div><b>${b.yday || 0}</b><span>mastered yesterday</span></div></div>
+    <h3>Subjects</h3><div class="psubj">${Object.keys(k.cells || {}).filter(x => SGN[x] && (k.cells[x].level || k.cells[x].status !== 'gray')).map(x => { const c = k.cells[x], d = SUBJ_DOT[c.status] || SUBJ_DOT.gray, nw = c.now && (CAT[c.now] || c.now); return `<div class="trow"><span class="pdot" style="background:${d[1]}"></span><b>${SGN[x]}</b><small>${c.level ? 'Level ' + c.level + ' &middot; ' : ''}${d[0]}${nw ? ' &middot; now: ' + esc(nw) : ''}</small></div>`; }).join('') || '<p class="tnone">No lessons yet.</p>'}</div>
+    ${(b.stuck || []).length ? `<h3>Stuck on</h3>${b.stuck.map(s => `<div class="trow"><span class="ftag">${esc((BSUBJ.find(y => y[0] === s.k) || [0, s.k])[1])}</span><b>${esc(s.name)}</b><small>missed twice, not mastered yet</small></div>`).join('')}` : ''}`;
+   body.innerHTML = h; return; }
+  if (!M.cls) { body.innerHTML = h + '<p class="tnone" style="margin-top:14px">Pick a class.</p>'; return; }
+  if (!M.board) { body.innerHTML = h + '<p class="tnone">Opening the class...</p>'; return; }
+  if (M.board.err) { body.innerHTML = h + `<p class="tmsg">${esc(M.board.err)}</p>`; return; }
+  const B = M.board.boys || [], stuckN = B.filter(b => b.stuck.length).length, readyN = B.filter(b => b.ready.length).length;
+  h += `<div class="pstats" style="margin-top:12px"><div><b>${B.length}</b><span>boys</span></div><div><b>${B.reduce((a, b) => a + (b.yday || 0), 0)}</b><span>lessons mastered yesterday</span></div><div><b>${stuckN}</b><span>stuck on a lesson</span></div><div><b>${readyN}</b><span>ready to move up</span></div></div>
+   <div class="mtable" role="table"><div class="mrow mh" role="row"><span>Boy</span>${BSUBJ.map(y => `<span>${y[1]}</span>`).join('')}<span>Yesterday</span><span>Needs you</span></div>
+   ${B.map(b => `<button type="button" class="mrow" role="row" data-boy="${esc(b.id)}"><span class="mname"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</span>${BSUBJ.map(y => { const l = b.levels[y[0]]; return `<span class="mlv${b.ready.includes(y[0]) ? ' up' : ''}" data-l="${y[1]}">${l ? 'Level ' + l.lv : '&ndash;'}${b.ready.includes(y[0]) ? ' &#11014;' : ''}</span>`; }).join('')}<span data-l="Yesterday">${b.yday ? '&#11088; ' + b.yday : '&ndash;'}</span><span data-l="Needs you">${b.stuck.length ? b.stuck.map(s => `<span class="ftag">Stuck: ${esc(s.name.split(':')[0])}</span>`).join(' ') : b.ready.length ? '<span class="ftag done">Ready to move up</span>' : '<small class="tnone">Doing fine</small>'}</span></button>`).join('')}</div>
+   <p class="tnone" style="margin-top:8px">&#11014; ready to move up: his level is finished, or he got his last 3 lessons right the first time. Tap a boy for his card.</p>`;
+  body.innerHTML = h;
+ };
+ body.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.cls) return pick(d.cls);
+  if ('back' in d) { M.boy = null; draw(); return; }
+  if (d.boy) { M.boy = d.boy; M.card = null; draw(); try { M.card = await api('sgBoy', d.boy); } catch (er) { M.card = {cells:{}}; } if (M.boy === d.boy) draw(); } });
+ if (C.classes.length === 1) pick(C.classes[0].id); else draw();
+};
+const SHEET_W = 1000, SHEET_H = 1294, SHEET_U = 10000;
+function sheetTextPage(sh, i) {   /* a typed worksheet's page, drawn the same way the boy saw it (1.0 PortalYC textPage) */
+ const c = document.createElement('canvas'); c.width = SHEET_W; c.height = SHEET_H; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, SHEET_W, SHEET_H); let y = 70;
+ if (i === 0) { g.fillStyle = '#111827'; g.font = 'bold 40px Inter,Arial,sans-serif'; g.fillText(String(sh.title).slice(0, 60), 60, y + 10); y += 50; g.strokeStyle = '#CBD5E1'; g.lineWidth = 2; g.beginPath(); g.moveTo(60, y); g.lineTo(SHEET_W - 60, y); g.stroke(); y += 40; }
+ g.font = '26px Inter,Arial,sans-serif';
+ (sh.lines || []).slice(i * 8, i * 8 + 8).forEach((tx, j) => { g.fillStyle = '#111827'; const out = []; let line = ''; ((i * 8 + j + 1) + '. ' + tx).split(' ').forEach(w => { const tr = line ? line + ' ' + w : w; if (g.measureText(tr).width > SHEET_W - 120) { out.push(line); line = w; } else line = tr; }); out.push(line);
+  out.slice(0, 3).forEach(l => { g.fillText(l, 60, y); y += 34; }); g.strokeStyle = '#E2E8F0'; g.lineWidth = 2; for (let k = 0; k < 2; k++) { y += 36; g.beginPath(); g.moveTo(80, y); g.lineTo(SHEET_W - 60, y); g.stroke(); } y += 44; });
+ return c.toDataURL('image/png');
+}
+async function sheetPages(box, a) {   /* each page, with his pen strokes and typed answers on top */
+ const sh = a.sheet, work = a.work || {pages:[]}; box.innerHTML = '';
+ for (let i = 0; i < (sh.pages || 1); i++) {
+  try {
+   const src = sh.kind === 'text' ? sheetTextPage(sh, i) : await api('ycSheetImg', sh.id, i);
+   const im = await new Promise((ok, no) => { const x = new Image(); x.onload = () => ok(x); x.onerror = no; x.src = src; });
+   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.className = 'kpage'; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+   const f = c.width / SHEET_U, p = (work.pages || [])[i] || {s:[], t:[]}; g.lineCap = 'round'; g.lineJoin = 'round';
+   (p.s || []).forEach(st => { g.strokeStyle = st.c; g.lineWidth = Math.max(1.5, st.w * f); g.beginPath(); g.moveTo(st.p[0] * f, st.p[1] * f); if (st.p.length === 2) g.lineTo(st.p[0] * f + .1, st.p[1] * f); for (let j = 2; j < st.p.length; j += 2) g.lineTo(st.p[j] * f, st.p[j + 1] * f); g.stroke(); });
+   const fs = Math.round(18 * c.width / 900); g.fillStyle = '#1E3A8A'; g.font = '600 ' + fs + 'px Inter,Arial,sans-serif';
+   (p.t || []).forEach(tt => String(tt.v || '').split('\n').forEach((l, k) => g.fillText(l, tt.x * f + 6, tt.y * f + Math.round(22 * c.width / 900) * (k + 1))));
+   box.appendChild(c);
+  } catch (e) { box.insertAdjacentHTML('beforeend', `<p class="tmsg">Page ${i + 1} did not load.</p>`); }
+ }
+}
+const WSTAT = {done:['Handed in', 'done'], started:['Still working', ''], 'new':['Not opened', '']};
+TOOLS.check = async () => {
+ const t = toolCard('Check Work', 'The worksheets your boys handed in. Open one to see his page.'), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
+ const K = {list:null, sheet:null, work:null, boy:null, ans:null, all:false};
+ const load = async () => { body.innerHTML = '<p class="tnone">Opening...</p>'; try { K.list = (await api('ycSheets')) || []; } catch (e) { body.innerHTML = '<p class="tmsg">The school did not answer. Try again in a minute.</p>'; return; } draw(); };
+ const draw = async () => {
+  if (K.boy) { const a = K.ans, b = (K.work.boys || []).find(x => x.sid === K.boy) || {name:''};
+   body.innerHTML = `<div class="tgo" style="margin:0 0 10px"><button type="button" class="quiet" data-back="sheet">&larr; ${esc(K.work.sheet.title)}</button></div>
+    <div class="pson-top"><span class="tmed pbig">${esc(initials(b.name))}</span><div><h3 style="margin:0">${esc(b.name)}</h3><small class="tnone">${a ? esc((WSTAT[a.status] || WSTAT.new)[0]) + (a.at ? ' &middot; ' + new Date(a.at).toLocaleString([], {weekday:'short', hour:'numeric', minute:'2-digit'}) : '') : 'Opening...'}</small></div>
+    ${a && a.status === 'done' ? '<button type="button" class="quiet" data-reopen style="margin-left:auto">Give it back to fix</button>' : ''}</div><span class="tmsg" aria-live="polite"></span><div class="kpages" id="kpg"></div>`;
+   if (a) { if (!a.work) body.querySelector('#kpg').innerHTML = '<p class="tnone">He has not written anything yet.</p>'; else sheetPages(body.querySelector('#kpg'), a); }
+   return; }
+  if (K.sheet) { const W = K.work;
+   body.innerHTML = `<div class="tgo" style="margin:0 0 10px"><button type="button" class="quiet" data-back="list">&larr; All worksheets</button></div><h3 style="margin-top:0">${esc(K.sheet.title)}</h3>` + (!W ? '<p class="tnone">Opening...</p>' : (() => { const bs = W.boys || [], done = bs.filter(b => b.status === 'done');
+    return `<div class="pstats"><div><b>${done.length}</b><span>handed in</span></div><div><b>${bs.length - done.length}</b><span>still working</span></div></div>
+     ${bs.length ? `<div class="fmail" style="margin-top:12px">${bs.map(b => `<button type="button" class="trow kboy" data-kboy="${esc(b.sid)}"><span class="tmed">${esc(initials(b.name))}</span><b>${esc(b.name)}</b><small>${b.at ? new Date(b.at).toLocaleString([], {weekday:'short', hour:'numeric', minute:'2-digit'}) : ''}</small><span class="ftag ${(WSTAT[b.status] || WSTAT.new)[1]}">${(WSTAT[b.status] || WSTAT.new)[0]}</span></button>`).join('')}</div>` : '<p class="tnone">No boy has opened it yet. Give it to a class in the Give Work room.</p>'}`; })());
+   return; }
+  const L = K.list.filter(s => K.all || s.mine);
+  body.innerHTML = `<div class="tchips"><button type="button" data-all="0" aria-pressed="${!K.all}">My worksheets</button><button type="button" data-all="1" aria-pressed="${K.all}">Every teacher's</button></div>
+   ${L.length ? `<div class="fmail" style="margin-top:12px">${L.map(s => `<button type="button" class="trow kboy" data-sheet="${esc(s.id)}"><span class="pbell" aria-hidden="true">&#128221;</span><b>${esc(s.title)}</b><small>${s.kind === 'text' ? 'Typed' : (s.pages || 0) + ' page' + (s.pages === 1 ? '' : 's')}${s.by && !s.mine ? ' &middot; ' + esc(s.by) : ''}</small><span class="ftag">Open</span></button>`).join('')}</div>` : '<p class="tnone">No worksheets yet. Make one in the Give Work room.</p>'}`;
+ };
+ body.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.all) { K.all = d.all === '1'; draw(); return; }
+  if (d.sheet) { K.sheet = K.list.find(s => s.id === d.sheet); K.work = null; draw(); try { K.work = await api('ycSheetWork', d.sheet); } catch (er) { K.work = {boys:[], sheet:K.sheet}; } draw(); return; }
+  if (d.back === 'list') { K.sheet = null; draw(); return; }
+  if (d.back === 'sheet') { K.boy = null; draw(); return; }
+  if (d.kboy) { K.boy = d.kboy; K.ans = null; draw(); try { K.ans = await api('ycSheetAnswer', K.sheet.id, d.kboy); } catch (er) { K.ans = {sheet:K.sheet, work:null, status:'new'}; } draw(); return; }
+  if ('reopen' in d) { if (!confirm('Give this worksheet back so he can fix it?')) return; b.disabled = true; try { K.work = await api('ycSheetReopen', K.sheet.id, K.boy); K.ans.status = 'started'; draw(); body.querySelector('.tmsg').textContent = 'Given back. He can fix it and hand it in again.'; } catch (er) { b.disabled = false; body.querySelector('.tmsg').textContent = String(er.message || er); } } });
+ load();
+};
+
 /* Office (staff): for now the canteen's menu and the day's sales; people, classes and settings come next */
 TOOLS.office = () => TOOLS.counter('office');
 
@@ -1001,7 +1108,7 @@ document.addEventListener('keydown', e => { if ($('#signin-ui').hidden) return; 
 /* ---------- staff and parents: their own wing (HoS 2026-12-14: "headquarters to the right, and clubhouse to the left") ---------- */
 const WINGS = {
  staff: {id:'@hq', name:'Headquarters', head:'/pics/world-r-room-hq.webp',
-  rooms:[['Today','/pics/ycw-ic-week.webp',null,null,'today'],['My Classes','/pics/ycw-ic-profile.webp'],['Give Work','/pics/ycw-ic-lessons.webp',null,null,'give'],['Check Work','/pics/ycw-ic-work.webp'],['Families','/pics/ycw-ic-talk.webp',null,null,'families'],['Office','/pics/ycw-ic-skills.webp',null,null,'office']]},
+  rooms:[['Today','/pics/ycw-ic-week.webp',null,null,'today'],['My Classes','/pics/ycw-ic-profile.webp',null,null,'classes'],['Give Work','/pics/ycw-ic-lessons.webp',null,null,'give'],['Check Work','/pics/ycw-ic-work.webp',null,null,'check'],['Families','/pics/ycw-ic-talk.webp',null,null,'families'],['Office','/pics/ycw-ic-skills.webp',null,null,'office']]},
  parent: {id:'@club', name:'Parent Clubhouse', head:'/pics/world-r-room-clubhouse.webp',
   rooms:[['My Sons','/pics/ycw-ic-profile.webp',null,null,'sons'],['Messages','/pics/ycw-ic-talk.webp',null,null,'pmsgs'],['At Home','/pics/ycw-ic-lessons.webp',null,null,'athome']]}};
 let adult = null;
