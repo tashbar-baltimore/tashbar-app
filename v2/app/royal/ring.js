@@ -16,7 +16,22 @@ export function createRing(THREE, canvas, o) {
 
   /* the room picture, as big as the view, far behind */
   const bgM = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }); const bg = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), bgM); bg.position.z = -40; cam.add(bg); let bgAsp = 1.5;
-  tex(o.bg, t => { bgM.map = t; bgM.needsUpdate = true; bgAsp = t.image.width / t.image.height; size(true); });
+  tex(o.bg, t => { bgM.map = t; bgM.needsUpdate = true; bgAsp = t.image.width / t.image.height; size(true); findShine(t.image); });
+
+  /* shine (HoS 2026-12-14: "make the inside room shine more. Shinier"): stars twinkle on the brightest gold and glass of the room picture,
+     a slow band of light sweeps across it now and then, and a warm glow stands behind the place in front */
+  const starT = ctex(128, 128, (x) => { const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,240,1)'); g.addColorStop(.12, 'rgba(255,244,200,.9)'); g.addColorStop(.35, 'rgba(255,214,120,.25)'); g.addColorStop(1, 'rgba(255,200,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+    x.globalCompositeOperation = 'lighter'; [[128, 5], [5, 128]].forEach(([w, h]) => { const r = x.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,230,160,0)'); x.fillStyle = r; x.fillRect(64 - w / 2, 64 - h / 2, w, h); }); });
+  const glowT = ctex(128, 128, (x) => { const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,246,210,.95)'); g.addColorStop(.4, 'rgba(255,214,120,.4)'); g.addColorStop(1, 'rgba(255,200,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
+  const stars = [];
+  function findShine(im) { if (reduce || !im || !im.width) return; const W = 96, H = Math.round(96 / bgAsp), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.drawImage(im, 0, 0, W, H);
+    let d; try { d = x.getImageData(0, 0, W, H).data; } catch (e) { return; } const L = (i, j) => { const k = (j * W + i) * 4; return d[k] * .3 + d[k + 1] * .59 + d[k + 2] * .11 + (d[k] - d[k + 2]) * .25; };   /* bright, a little warm */
+    const pts = []; for (let j = 2; j < H - 2; j++) for (let i = 2; i < W - 2; i++) { const v = L(i, j); let top = true; for (let b = -2; b <= 2 && top; b++) for (let a = -2; a <= 2; a++) if ((a || b) && L(i + a, j + b) > v) { top = false; break; } if (top) pts.push([v, i, j]); }
+    pts.sort((a, b) => b[0] - a[0]); const keep = []; for (const p of pts) { if (keep.length >= 34) break; if (keep.every(q => Math.hypot(q[1] - p[1], q[2] - p[2]) > 6)) keep.push(p); }
+    keep.forEach(p => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: starT, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, opacity: 0 })); m.position.set(p[1] / W - .5, .5 - p[2] / H, .01); bg.add(m); stars.push({ m, ph: Math.random() * 6, per: 2 + Math.random() * 2.4, s: .022 + Math.random() * .02 }); }); }
+  const sweepM = new THREE.MeshBasicMaterial({ map: ctex(256, 8, (x, w) => { const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(255,240,200,0)'); g.addColorStop(.45, 'rgba(255,246,220,.16)'); g.addColorStop(.5, 'rgba(255,250,235,.3)'); g.addColorStop(.55, 'rgba(255,246,220,.16)'); g.addColorStop(1, 'rgba(255,240,200,0)'); x.fillStyle = g; x.fillRect(0, 0, w, 8); }),
+    transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, toneMapped: false });
+  const sweep = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), sweepM); sweep.position.z = .02; sweep.rotation.z = -.5; bg.add(sweep); sweep.visible = false;
 
   /* the ring */
   /* a layer of places on the ring; a new layer (setItems) flies in while the old one rises and fades away */
@@ -27,11 +42,12 @@ export function createRing(THREE, canvas, o) {
       const icM = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .05, toneMapped: false, side: THREE.DoubleSide, opacity: 0, color: 0xffffff });
       const ic = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), icM); ic.position.y = 1.1; g.add(ic);
       tex(it.pic, t => { icM.map = t; icM.opacity = 1; icM.needsUpdate = true; const a = t.image.width / t.image.height; ic.scale.set(a >= 1 ? 1.15 : 1.15 * a, a >= 1 ? 1.15 / a : 1.15, 1); });
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); halo.position.set(0, 1.05, -.05); halo.scale.set(2.2, 2.2, 1); g.add(halo);
       ic.userData.i = i; g.scale.setScalar(.001);
-      return { g, ic, i, f: 0, in: reduce ? 1 : 0, delay: i * .035 }; }); }
+      return { g, ic, halo, i, f: 0, in: reduce ? 1 : 0, delay: i * .035 }; }); }
   build(items);
   /* turning: idx is the one in front; ang follows it smoothly; a drag turns it by hand */
-  let idx = Math.max(0, Math.min(n - 1, o.start || 0)), ang = -idx * STEP, drag = null, idleAt = performance.now(), lastFront = -1;
+  let idx = Math.max(0, Math.min(n - 1, o.start || 0)), ang = -idx * STEP, angV = 0, drag = null, idleAt = performance.now(), lastFront = -1;
   const mod = (a, m) => ((a % m) + m) % m;
   function front() { return wrap ? mod(Math.round(-ang / STEP), n) : Math.max(0, Math.min(n - 1, Math.round(-ang / STEP))); }
   function turn(d) { if (wrap) idx += d; else idx = mod(idx + d, n); idleAt = performance.now(); dirtyN = 4; }
@@ -55,14 +71,16 @@ export function createRing(THREE, canvas, o) {
   function frame(now) { raf = requestAnimationFrame(frame); const dt = Math.min(.1, (now - (last || now)) / 1000); last = now; const t = (now - t0) / 1000; size();
     /* when he has not touched it for a while, the ring turns on by itself, one place at a time */
     if (!reduce && !drag && wrap && now - idleAt > 15000) { turn(1); idleAt = now - 11000; }
-    if (!drag) { const target = -idx * STEP; ang += (target - ang) * Math.min(1, dt * (reduce ? 20 : 5)); }
+    if (!drag) { const target = -idx * STEP; if (reduce) ang = target; else { const K = 38; angV += ((target - ang) * K - angV * 2 * Math.sqrt(K)) * dt; ang += angV * dt; } } else angV = 0;
     ring.rotation.y = ang;
     const tall = cam.aspect < 1, f = front();
     nodes.forEach((nd, i) => { const want = i === f ? 1 : 0; nd.f += (want - nd.f) * Math.min(1, dt * 6);
       nd.g.rotation.y = -ang; /* each faces him */
       const s = .9 + nd.f * .3, hov = reduce ? 0 : (Math.sin(t * 1.4 + i) * .5 + .5) * .08; nd.ic.position.y = .95 + nd.f * .08 + hov * 1.5;
       nd.ic.rotation.y = reduce ? 0 : Math.sin(t * .9 + i) * (.08 + nd.f * .12); if (nd.delay > 0) nd.delay -= dt; else nd.in = Math.min(1, nd.in + dt * 2.8); const ein = 1 - Math.pow(1 - nd.in, 3); nd.g.scale.setScalar(Math.max(.001, s * ein)); nd.ic.position.y += (1 - ein) * -1.2;
-      const wp = nd.g.getWorldPosition(new THREE.Vector3()), depth = Math.max(0, Math.min(1, (wp.z + R) / (2 * R))), k = .55 + .45 * depth; nd.ic.material.color.setRGB(k, k, k); });
+      const wp = nd.g.getWorldPosition(new THREE.Vector3()), depth = Math.max(0, Math.min(1, (wp.z + R) / (2 * R))), k = .55 + .45 * depth; nd.ic.material.color.setRGB(k, k, k); nd.halo.material.opacity = reduce ? nd.f * .35 : nd.f * (.85 + Math.sin(t * 2.2) * .15) * ein; });
+    if (!reduce) { stars.forEach(g => { const u = ((t + g.ph) % g.per) / 1.1, v = u < 1 ? Math.sin(u * Math.PI) : 0; g.m.material.opacity = v; const k = g.s * (.4 + v * .9); g.m.scale.set(k, k * bgAsp, 1); g.m.material.rotation = t * .7; });
+      const sp = (t % 7) / 2.2; sweep.visible = sp < 1; if (sweep.visible) { sweep.scale.set(.32, 2.4 * bgAsp, 1); sweep.position.x = -.8 + sp * 1.6; } }
     if (f !== lastFront) { lastFront = f; o.front && o.front(f); }
     for (let j = leaving.length - 1; j >= 0; j--) { const L = leaving[j]; L.k += dt * 3; const e = Math.min(1, L.k); L.nodes.forEach(nd => { nd.g.scale.setScalar(Math.max(.001, nd.s0 * (1 - e))); nd.ic.position.y = nd.y0 + e * 1.6; });
       if (L.k >= 1) { scene.remove(L.wrapG); L.nodes.forEach(nd => { nd.ic.material.map && nd.ic.material.map.dispose(); nd.ic.material.dispose(); }); leaving.splice(j, 1); } }
