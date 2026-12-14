@@ -251,7 +251,7 @@
     /* the camera dollies along the chain from the side, so the beam's length reads at a glance; a view offset puts the gap in the free
        part of the screen (left of the pad and under the card on a Chromebook, between the card and the pad on a phone) */
     var cam = V.S.camera, W0 = V.S.canvas.clientWidth || 1366, H0 = V.S.canvas.clientHeight || 768, asp = W0 / H0, wide = asp >= 1.2, gw = V.gap ? V.gap.w : 6;
-    var fx = wide ? 0.34 : 0.5, fy = wide ? 0.69 : freeBand(V.S.canvas).mid, fw = wide ? 0.62 : 0.98, miss = V.b && !V.b.ok, hit = V.b && V.b.ok && !V.b.big;   /* a miss: the camera moves in so the gap fills the free area; a right landing: it leans in on the bridge */   /* the free area's centre and width, as parts of the screen */
+    var lm = V.b && !V.b.ok && V.b.rest > 0, fx = wide ? 0.34 : 0.5, fy = wide ? (lm ? 0.75 : 0.69) : freeBand(V.S.canvas).mid + (lm ? 0.04 : 0),   /* a long miss sits lower, so its tail stays under the card */ fw = wide ? 0.62 : 0.98, miss = V.b && !V.b.ok, hit = V.b && V.b.ok && !V.b.big;   /* a miss: the camera moves in so the gap fills the free area; a right landing: it leans in on the bridge */   /* the free area's centre and width, as parts of the screen */
     var span = Math.max(gw, V.b && V.b.g ? V.b.g.userData.len : 0), back = miss || hit ? 0 : V.pull > 0 ? 26 : Math.min(9, V.prevSpan || 0), need = (Math.max(span, miss ? 4 : 6) + back + (miss ? (wide ? 3.5 : 1.5) : hit ? (wide ? 5 : 3) : wide ? 10 : 7)) / fw, fovH = 2 * Math.atan(Math.tan(cam.fov * Math.PI / 360) * asp), d = need / 2 / Math.tan(fovH / 2);
     var tx = V.fin && V.last ? V.last.x0 - 2 : V.edge + (span - back) / 2 + (V.swoop > 0 ? Math.sin(V.swoop * Math.PI) * 1.5 : 0); V.pull = Math.max(0, (V.pull || 0) - dt);
     V.cx += (tx - V.cx) * Math.min(1, dt * (V.reduce ? 20 : 3.2)); V.cd += (d - V.cd) * Math.min(1, dt * 2.5);
@@ -312,7 +312,7 @@
     try { V.api.sound('game-sfx-carve', { vol: 0.35, rate: 1.6 }); } catch (e) {}
     if (V.b && V.b.g) V.chain.remove(V.b.g);
     var g = beam(it, ok ? Number(it.a) : v, ok), len = g.userData.len, short = !ok && len < V.gap.w - 0.01;
-    var long = !ok && len > V.gap.w + 0.01, rest = short ? -0.35 : long ? Math.min(0.42, Math.atan2(2.2, Math.max(0.5, len - V.gap.w))) : 0;   /* about 25 degrees: the extra length sticks up into the air */   /* short dips into the gorge; long props on the far rim with its tail in the air */
+    var long = !ok && len > V.gap.w + 0.01, rest = short ? -0.35 : long ? Math.min(0.3, Math.atan2(0.9, Math.max(0.5, len - V.gap.w))) : 0;   /* about 25 degrees: the extra length sticks up into the air */   /* short dips into the gorge; long props on the far rim with its tail in the air */
     g.rotation.z = 0.9; V.b = { g: g, t: 0, ok: ok, rest: rest, drop: short ? -0.35 : 0, streak: res.streak, big: ok && res.stones >= res.need && res.need > 0 };
     V.glow.visible = false;
     if (!ok && V.gap.a !== v) {   /* the missing or extra piece glows */
