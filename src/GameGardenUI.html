@@ -31,6 +31,8 @@
   var SHOWN = { p1: [1, 2, 0], c3: [2, 0, 3, 1] };   /* the order the tiles are laid out in (never already right) */
   /* SEQUENCE: each tile is one moment of the day on the model; a tap (world.pick, #1385) slides the sun there and the stick's shadow follows */
   var STEP = { 'long in the morning': 'early', 'short at midday': 'noon', 'long in the evening': 'late', 'long shadow': 'early', 'shorter shadow': 'am', 'shortest at noon': 'noon', 'long again': 'late' };
+  /* review 7 ('every card says THE SUN COURT'): the card's heading names the corner of the garden the question is about */
+  var PLACE = { post: 'The Sun Court', tree: 'The Apple Tree', fence: 'The Fence', cart: 'The Garden Cart', window: 'The Glass Window', air: 'The Fence', boy: 'The Sun Court', stake: 'The Bean Rows', gate: 'The Garden Gate' };
   var SPOT_NAME = { away: 'behind the stick, away from the sun', front: 'in front, toward the sun', side: 'off to the side, in the sun' };
   var SL_TIME = { early: 'Early morning', late: 'Near sunset', midday: 'Midday', lunch: 'Lunchtime' };
   function lenOf(n) { return LEN[SHADOW[n]]; }
@@ -952,7 +954,7 @@
     inputFor: function (it) { return it && it.d && it.d.k === 'sq' ? 'order' : 'world'; },
     targets: function (it) { return targetsOf(it.d); },
     order: function (it) { return orderOf(it.d); },
-    show: function (it) { return { html: esc(card(it.d)), say: card(it.d), long: true, tag: 'The Sun Court' }; },
+    show: function (it) { return { html: esc(card(it.d)), say: card(it.d), long: true, tag: PLACE[(it.d && it.d.ob) || 'post'] || 'The Sun Court' }; },
     missSay: function (it) { return why(it.d, pickNow()); },
     howTo: function (it) { var h = howTo(it.d); h.pic = REB_TIP; return h; },
     endLines: function (sum) { var full = sum && sum.need && sum.stones >= sum.need, left = sum && sum.need ? Math.max(0, sum.need - (sum.stones || 0)) : 0;
