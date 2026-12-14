@@ -1,7 +1,7 @@
 # Builder brief: build a new Review Room lesson (Job B)
 
 You build the lessons named in your prompt, one at a time, finishing each before the next. Master folder: `/home/user/review-room` (served at http://localhost:8768; do not start or stop the server). Repo: `/home/user/tashbar-app` (read only for you; never commit or push).
-You build; you never clear your own work. Status is always `PREVIEW READY` with an empty reviewer.
+You build; you never clear your own work. Status is always `DRAFT, not reviewed` with an empty reviewer (outside audit, 14 Dec 2026).
 
 ## Read first (only what you need, once)
 1. `build-kit/HANDOFF-PROMPT.md` sections 4 and 6 (picture pass and the build pipeline). Binding.
@@ -16,7 +16,7 @@ You build; you never clear your own work. Status is always `PREVIEW READY` with 
 2. Text: a real library text from `/home/user/tashbar-app/texts/` (F, C23, C45, C68, S, W13) at the right grade band, used in its own words, with its own library pictures where it has them. Check `build-kit/claims.json` and add your claim (job -> title, texts) BEFORE you write, so nobody else uses it.
 3. Write `lessons/T-xxxx.json` in the story-case format: "I can" skill, builds on the step before it on the ladder, proven order (review, I do, we do, you do, check), pick-and-prove asks (pick the answer, then tap the words that prove it), a check on an unseen text with no hints, nextDay. Line edit every word as the weakest reader in the grade.
 4. Pictures on every screen (WORKER-BRIEF rules); new pictures saved through psave into your lane `build-kit/lane-<you>/`, app files copied into `pics/`.
-5. Index entry: write it to `build-kit/lane-<you>/index-T-xxxx.json` (same shape as the existing entries in lessons/index.json; "before" from the 1.0 source only, read it, never invent; lessonStatus "PREVIEW READY"; gameStatus like the others; reviewer empty). Do NOT edit lessons/index.json, plan.json or ladders.json yourself: the lead merges.
+5. Index entry: write it to `build-kit/lane-<you>/index-T-xxxx.json` (same shape as the existing entries in lessons/index.json; "before" from the 1.0 source only, read it, never invent; lessonStatus "DRAFT, not reviewed"; gameStatus like the others; reviewer empty). Do NOT edit lessons/index.json, plan.json or ladders.json yourself: the lead merges.
 6. Checks: `node build-kit/check-lesson.js lessons/T-xxxx.json --art pics` PASS; `NODE_PATH=$(npm root -g) node build-kit/shoot.js T-xxxx build-kit/lane-<you>/shots hook,<a page with an ask index>,solved,done` reaches the end, errors 0, no 404s; same with two screens and `phone`. LOOK at every screenshot and fix what is wrong. Before that, run `python3 build-kit/merge-index.py` so the player can find your lesson (see below).
 
 ## Testing before merge
@@ -24,3 +24,19 @@ The player reads `lessons/index.json`. To play your lesson before the lead merge
 
 ## Report (short)
 Per lesson: title, text used, skill line, scenes outline (one line each), new pictures (id, shows, source, author), check-lesson and shoot results, anything left open (e.g. pictures on order) and any HOS QUESTION.
+
+## Outside audit rules (HoS, 14 Dec 2026) — binding on every new lesson
+The bar: "Does it teach them properly, or is it clicks and emptiness?" If a boy who did not read can still get a question right, it does not count.
+Model lessons that already follow every rule: `lessons/T-0003.json` (Grade 3) and `lessons/T-0006.json` (Grade 4). Read one before you write.
+1. Both wrong choices are plausible after careless reading: true in the story but not the answer, or a guess the text rules out. Never about something the story never mentions. From Grade 5, one wrong choice is real but weaker proof.
+2. The right choice never repeats its proof's words (check-lesson warns `right-names-proof`): say it as a conclusion.
+3. `proof` lists EVERY sentence that truly proves the answer (a tap selects the whole sentence). Two pieces needed together: `proofAll:true` with one list per piece, plus `partNote`.
+4. No clicking through: every practice ask has a `twin` (a new 2-4 sentence text, same move, same shape as the ask: text, q, choices, answer, proof, hint). Put a `{"type":"twins"}` scene before the `because` scene and before the check; twins he missed come there.
+5. Before the solved screen, a `because` scene: answers (3 tiles, one ok) and proofs (3 tiles, one ok); every wrong tile has a `why` that the text rules out. Shape: T-0003 scene "because".
+6. Hints: `pickHint` and the first-miss `hint` teach the move and never quote or name the proof sentence (no 4+ proof words in a row; check-lesson FAILs it). `showWhy` explains the answer after the second miss.
+7. Pictures: never show the answer before he answers (`picAfter:true` on that screen), never the next page's event; one true `alt` per picture, written from what the picture shows.
+8. Every lesson opens with a short review page from the grade before (a `page` titled "Quick review from Grade N", its own tiny text and one ask, picAfter).
+9. Ladder limits per screen: story text about G5 120 words, G6 160, G7 200, G8 250. App text (questions, hints, tips): at most 30 words a block in G4-5, 40 in G6-8. One question per screen up to Grade 5.
+10. Output grows by grade: G5 builds the because from tiles with the exact quote; G6-8 also type one sentence (an ask with `"type":"write"` is not built in the player; instead end with a `because` scene and add to "open": "Grade 6-8 typed sentence: waits on a player change").
+11. Index entry `changes`/`open` lists honest; `open` names anything not done.
+After building: `node build-kit/check-lesson.js` PASS with no FAIL; shoot.js on laptop and `phone` reaches the end with 0 errors (it misses on purpose); LOOK at the screens.

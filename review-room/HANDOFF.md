@@ -23,3 +23,8 @@ Instructions: `review-room/build-kit/HANDOFF-PROMPT.md` (the HoS's handoff, bind
 ## Open
 - T-0027–29: empty card slots on the solved screen and blank tip icons (w4). T-0019 uses a printed Mishnah page (HoS call). Word-meaning choices cannot show pictures (player change). Many pictures.orders still open.
 - The first room (owned by the HoS) cannot be edited from account 02; once all lessons have moved, the HoS can point it at the new home room.
+
+## 2026-12-14 (evening): split with the 2.0 stage builder (account 03)
+- The 03 App session (branch claude/charming-shannon-e36b4o) owns the new FX "game-feel" stage for these lessons: its T-0003 sample is approved by the HoS ("Definitely do all this"), and its next step is the same stage for the other story-case lessons, reading their JSON from this branch. This session does NOT build a second stage.
+- For that builder: T-0001 is now version 6 (The Pink Cupcake, new pictures g2-cup-*), T-0003 and T-0006 are version 2 (outside audit: sentence-tap proofs, proofAll, twins, a "because" scene, picAfter, review page). Read the current lesson JSON here, not an older copy.
+- This session's lane: lesson content. BUILDER-BRIEF.md now carries the outside-audit rules for every new lesson. Building T-0033 and T-0034 (one builder), then T-0035/36, then T-0040-43.
