@@ -30,6 +30,7 @@ h2{font-size:24px;margin:28px 0 10px;border-bottom:3px solid var(--gold);display
 .screen img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
 .after{margin-top:12px}.after p{margin:4px 4px 8px;font-weight:700;color:var(--green)}
 .nav{display:flex;justify-content:space-between;gap:10px;margin:22px 0 40px}
+.doc{background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px 24px 18px;margin:16px 0}.doc table{border-collapse:collapse;width:100%;font-size:16px}.doc td,.doc th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.toc a{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 10px;text-decoration:none}
 """
 def page(title, body):
@@ -45,8 +46,8 @@ for g in groups:
     for p in [x for x in pieces if x['group'] == g]:
         c = caps.get(p['id'])
         if c:
-            first = c['shots'][0]['a']
-            home.append(f'<a class="card" href="{p["id"]}.html"><img src="shots/{first}" alt="" loading="lazy"><b>{e(p["title"])}</b><small>{e(p["source"])}{" · " + e(p["note"]) if p["note"] else ""}</small><span class="pill">{len(c["shots"])} screens</span></a>')
+            first = c['shots'][0]['a'] if c['shots'] else None
+            home.append(f'<a class="card" href="{p["id"]}.html">' + (f'<img src="shots/{first}" alt="" loading="lazy">' if first else '<div style="height:150px;display:grid;place-items:center;background:#f1ece2;border-radius:8px">A written plan</div>') + f'<b>{e(p["title"])}</b><small>{e(p["source"])}{" · " + e(p["note"]) if p["note"] else ""}</small><span class="pill">{(str(len(c["shots"]))+(" parts" if c.get("from") else " screens")) if c["shots"] else "Plan to read"}</span></a>')
         else:
             home.append(f'<div class="card wait"><b>{e(p["title"])}</b><small>{e(p["source"])}{" · " + e(p["note"]) if p["note"] else ""}</small><span class="pill">Being added</span></div>')
     home.append('</div>')
@@ -61,6 +62,7 @@ for k, p in enumerate(done):
     if p.get('pr'): links.append(f'<a href="https://github.com/tashbar-baltimore/tashbar-app/pull/{p["pr"]}">Pull request #{p["pr"]}</a>')
     if p.get('look'): links.append(f'<a href="{p["look"]}">Play it live</a>')
     b = [f'<header><div class="wrap"><p><a href="index.html">← All 2.0 pieces</a></p><h1>{e(p["title"])}</h1><p>{e(p["group"])} · {e(p["source"])}{" · " + e(p["note"]) if p["note"] else ""}</p></div></header><main class="wrap">']
+    if c.get('doc'): b.append(f'<div class="meta">{"".join(f"<span>{l}</span>" for l in links)}</div><article class="doc">{c["doc"]}</article>')
     b.append(f'<div class="meta"><span>{len(c["shots"])} screens</span>{"".join(f"<span>{l}</span>" for l in links)}</div>')
     b.append('<div class="toc">' + ''.join(f'<a href="#s{s["i"]}">{s["i"]}. {e(s.get("title") or s.get("kick") or "")}</a>' for s in c['shots']) + '</div>')
     for s in c['shots']:

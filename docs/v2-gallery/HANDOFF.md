@@ -14,6 +14,10 @@
 - The 2.0 pull requests: 32 pieces from the screens their builders saved in `v2/screens/` (`collect-screens.py`; each game's moments stacked into one picture; repeats from stacked earlier units skipped). Site version 1797219966-d384.
 - Extras: Woodshop 1-7, Canteen Crew 2 (8 pieces, ~150 pictures). Site version 1797219443-75c7.
 
+- The last 3: the Chumash and Timeline Lab (#532) played here (first screens of each of its 6 sections), and the two year plans (#260, #578) as text pages. All 43 pieces are on the site, version 1797220167-fa7b.
+- Flagged on the site: a woman appears in K Kriyah Units 3, 5, 7, 8 (picture rule: boys and men only); the creator of those lessons decides (art rule g).
+
 ## Next (exact)
-1. The 2.0 pull requests in `pieces.json` (state ready): for each, fetch its branch, build `v2/` (`node v2/build.js`), serve it locally, and capture every screen of the piece (a capture script per kind: K Kriyah units, K Numbers units, K ABC units, K Shapes, Grade 1 Math, Chumash, Block Builders, sign-in). Write `manifests/<group>.json`, rebuild, publish, push.
-2. Order: #248 sign-in, then K Kriyah 1-9, K Numbers 1-8, K ABC, K Shapes, Grade 1 Math, the rest.
+1. Keep it current: when a 2.0 pull request changes or a new one opens, refresh `prfiles/` (GitHub pulls/<n>/files, every page, and the head sha), add it to `pieces.json`, run `collect-screens.py`, `build-site.py`, publish the changed files, push.
+2. Better pictures where builders saved few: K Numbers Units 2, 4, 5 (one picture per game) could be captured live by serving the branch's `v2/app` locally (as done for the Lab, `python3 -m http.server` with `pics` linked to `art/pics`).
+3. The 11 pull requests that fail their tests (list: the 2.0 review doc) join once they are fixed.
