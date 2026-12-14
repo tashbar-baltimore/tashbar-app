@@ -23,6 +23,34 @@ Games (K-1 and the games sprint): 3+ levels, 15+ rounds in all, rounds that chan
 
 Empty test: finishable in under 8 minutes, or more than half the screens are one tap → not full.
 
+## Where these ingredients come from (not invented here)
+Each part of the standard comes from well-known teaching research:
+- **Rosenshine, "Principles of Instruction" (2012):** 10 steps that the best teachers were seen to use.
+  - Start with a short review.
+  - Teach in small steps.
+  - Show a worked model.
+  - Guided practice, with lots of questions.
+  - Check that every student understands.
+  - Aim for a high success rate.
+  - Give scaffolds, then remove them.
+  - Independent practice.
+  - Weekly and monthly review.
+- **Explicit instruction (Archer and Hughes, 2011) and gradual release (Pearson and Gallagher, 1983):** I do, we do, you do.
+- **Retrieval, spaced and mixed practice (Dunlosky et al. 2013; "Make It Stick", 2014):** mixed review, and the next-day warm-up.
+- **Worked examples and cognitive load (Sweller):** short text, one step at a time, and a picture model.
+- **Mastery learning (Bloom) and formative assessment (Wiliam):** a check with a pass mark, feedback on every miss, and a second set.
+
+| Standard row | Source |
+|---|---|
+| review | Rosenshine 1 (daily review) |
+| teach | Rosenshine 2, 4 (small steps, models); Sweller (worked examples) |
+| together | Rosenshine 3, 5, 6 (guided practice, many questions); gradual release |
+| practice | Rosenshine 7, 9 (high success, independent practice); feedback (Hattie) |
+| mixed, replay | Retrieval and spaced practice; Rosenshine 10 (weekly and monthly review) |
+| check | Rosenshine 6 (check for understanding); mastery learning |
+| mistakes | Error-based learning; misconceptions are taught on purpose |
+| words, pictures | Cognitive load; dual coding (Paivio, Mayer) |
+
 ## Review box (one JSON per piece in `reviews/<piece id>.json`)
 ```
 {"id":"pr258","reviewer":"independent (did not build it)","date":"2026-12-14",
