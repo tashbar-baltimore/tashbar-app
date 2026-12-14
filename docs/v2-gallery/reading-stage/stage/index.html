@@ -189,6 +189,30 @@ button{font:inherit;cursor:pointer;color:inherit}
 .lcard div{padding:10px 14px}.lcard b{display:block;font:600 20px Fredoka,sans-serif;color:var(--navy)}.lcard small{color:var(--soft);font-size:15px}
 .hbtn.home{background:#0b1730d9}
 @media (max-width:820px){.cards.sus{grid-template-columns:minmax(0,1fr)}.picker h1{font-size:28px}}
+
+.ubox{position:relative;background:#fff;border:3px solid #efe3c4;border-radius:18px;padding:10px 12px 12px;display:grid;gap:8px;justify-items:center}
+.umb{width:170px;height:96px;color:#9aa3b5;transition:transform .5s,color .4s}
+.u-right .umb{color:var(--gold);transform:scale(1.25)}.u-small .umb{transform:scale(.6);color:#7fa7d9}.u-big .umb{transform:scale(1.6);color:#c9b8e8;opacity:.75}
+.utext{font:600 22px Fredoka,system-ui,sans-serif;text-align:center;min-height:30px;color:var(--ink)}.u-right .utext{color:#0f6e64}
+.dets{display:grid;gap:6px;width:100%}
+.det{background:#f4f6fa;border-radius:12px;padding:6px 12px;font-size:19px;transition:background .4s,transform .4s;border:2px solid transparent}
+.det.dry{background:#dff5e6;border-color:var(--green)}.det.rain{background:#e3edf9;border-color:#7fa7d9;background-image:repeating-linear-gradient(115deg,transparent 0 10px,#7fa7d955 10px 12px);animation:shake .4s}
+.det.lost{opacity:.55;transform:scale(.96)}
+.sortcard{background:#fffbe6;border:3px dashed var(--gold);border-radius:16px;padding:12px 16px;font:600 22px Fredoka,system-ui,sans-serif;text-align:center}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bin{display:grid;justify-items:center;gap:2px;background:#fff;border:3px solid #efe3c4;border-radius:16px;padding:6px;font-size:17px;position:relative}
+.bin .umb{width:90px;height:52px}.bin.u-right .umb,.bin:nth-child(2) .umb{color:var(--gold)}
+.bin .bn{position:absolute;top:4px;right:8px;background:var(--navy);color:#fff;border-radius:99px;min-width:24px;font-size:14px}
+.bin.wrong{animation:shake .4s;border-color:#e0533d}
+.line{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:52px}
+.slotw{min-width:70px;border-bottom:4px solid #cfc6ad;padding:4px 8px;font:600 22px Fredoka,system-ui,sans-serif;text-align:center}.slotw.full{border-color:var(--green);color:#0f6e64}
+.tiles2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile2{background:#fff;border:3px solid #d9c690;border-radius:12px;padding:8px 14px;font:600 21px Fredoka,system-ui,sans-serif;box-shadow:0 3px 0 #0000001a}
+.tile2:disabled{opacity:.25}.tile2.wrong{animation:shake .4s;border-color:#e0533d}
+#wbox{width:100%;font:500 22px/1.35 system-ui,sans-serif;padding:10px 12px;border:3px solid #d9c690;border-radius:14px;resize:none;background:#fffef8}
+#wbox:focus{outline:3px solid var(--gold)}.wrow{display:flex;gap:10px;justify-content:center}
+.paper{width:100%;background:#fffef8 repeating-linear-gradient(transparent 0 33px,#c9d8ee 33px 34px);border:2px solid #e8dfc6;border-radius:12px;padding:8px 16px;font-size:20px;line-height:34px}
+.paper b{font-family:Fredoka,system-ui,sans-serif;color:#0f6e64}.paper p{margin:0;text-indent:28px}
 </style>
 </head>
 <body>
@@ -249,13 +273,13 @@ function hud(){const b=$('#books');if(!b.children.length)b.innerHTML='<i></i>'.r
 function bump(el){if(!el)return;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 
 /* board */
-const PARTS={hook:'Warm-up',tip:'Warm-up',watch:'Watch me',page:'Your turn',suspects:'Your turn',guess:'Your turn',because:'Say it with proof',solved:'Case board',case:'New case',check:'On your own',done:'Case closed'};
-const PCOL={hook:'#6941c6',tip:'#6941c6',watch:'#2f6db5',page:'#2e8b57',suspects:'#2e8b57',guess:'#2e8b57',because:'#0f6e64',solved:'#f5b700',case:'#e67e22',check:'#c0392b',done:'#f5b700'};
-function drawBoard(s){const solo=s.ask&&s.ask.solo;document.documentElement.style.setProperty('--part',solo?'#0f6e64':PCOL[s.type]||'#6941c6');
+const PARTS={hook:'Warm-up',tip:'Warm-up',watch:'Watch me',page:'Your turn',suspects:'Your turn',guess:'Your turn',because:'Say it with proof',solved:'Case board',case:'New case',check:'On your own',done:'Case closed',sortfit:'Try it together',build:'Your turn',write:'Write it'};
+const PCOL={hook:'#6941c6',tip:'#6941c6',watch:'#2f6db5',page:'#2e8b57',suspects:'#2e8b57',guess:'#2e8b57',because:'#0f6e64',solved:'#f5b700',case:'#e67e22',check:'#c0392b',done:'#f5b700',sortfit:'#2f6db5',build:'#2e8b57',write:'#0f6e64'};
+function drawBoard(s){const solo=s.ask&&s.ask.solo,pk=s.check?'check':s.demo?'watch':s.type==='umbrella'?'page':s.type;document.documentElement.style.setProperty('--part',solo?'#0f6e64':PCOL[pk]||'#6941c6');
  let title,slots;
  if(s.type==='case'||s.type==='check'){title=s.title;slots=s.asks.map(a=>({id:a.slot,icon:a.icon,label:a.label||'Clue:',val:G.cboard[a.slot],pic:false}))}
  else{title=L.caseCard.title;slots=L.caseCard.slots.map(sl=>({id:sl.id,icon:sl.icon,label:sl.label,val:G.board[sl.id],pic:true}))}
- $('#board').innerHTML=`<span class="part">${esc(solo?'One more, on your own':PARTS[s.type]||'')}</span><span class="ctitle">${esc(title)}</span>
+ $('#board').innerHTML=`<span class="part">${esc(solo?'One more, on your own':PARTS[pk]||'')}</span><span class="ctitle">${esc(title)}</span>
  <div class="slots">${slots.map(sl=>`<div class="bslot ${sl.val?'full':''}" data-slot="${esc(sl.id)}"><span class="bpic">${sl.val?(sl.pic?boardPic(sl):icon(sl.icon||sl.id)):'?'}</span><span class="btx"><b>${esc(sl.label)}</b><span>${esc(sl.val||'not found yet')}</span></span></div>`).join('')}</div>
  <button class="nb" id="nb" aria-label="Open my case notebook">${ICON.book}<span>Notebook</span><span class="n" id="nbn">${G.notes.length}</span></button>`;
  $('#nb').onclick=notebook}
@@ -299,18 +323,18 @@ function sentText(s,k){const ids=sentIdx(s.text),T=toks(s.text);return T.filter(
 
 /* navigation */
 function expandTwins(){while(S[G.i]&&S[G.i].type==='twins'){const tw=G.twins.splice(0);S.splice(G.i,1,...tw.map(t=>({type:'page',title:'One more like that, on your own',text:t.text,pic:t.pic,alt:t.alt,picAfter:true,ask:Object.assign({},t,{solo:true,twin:null})})))}}
-function go(i){G.i=i;expandTwins();G.phase='';G.chunk=0;G.ai=0;G.demo=-1;resetAsk();G.bA='';G.bP='';G.bMiss=0;G.guess='';if(['case','check'].includes((S[G.i]||{}).type))G.cboard={};const d=document.querySelector('.drawer');if(d)d.remove();render()}
+function go(i){G.i=i;expandTwins();G.phase='';G.chunk=0;G.ai=0;G.demo=-1;resetAsk();G.bA='';G.bP='';G.bMiss=0;G.guess='';G.sk=0;G.sm=0;G.bw=null;G.bm=0;G.tiles=null;G.wr=null;if(['case','check'].includes((S[G.i]||{}).type))G.cboard={};const d=document.querySelector('.drawer');if(d)d.remove();render()}
 function resetAsk(){G.pickMiss=0;G.tapMiss=0;G.picked='';G.got=[];G.pickOk=false}
 function render(){const s=S[G.i];drawBoard(s);hud();
  $('#bg').style.backgroundImage=`url('pics/${s.pic||L.scenes[0].pic}.webp')`;
  try{speechSynthesis.cancel()}catch(e){}
  $('#read').onclick=()=>say(s.say||s.q||s.title||'');
- const st=$('#stage');const f={hook,tip,watch,page,case:page,check:page,because,suspects,guess,solved,done}[s.type];if(f)f(s,st);else go(G.i+1)}
+ const st=$('#stage');const f={hook,tip,watch,page,case:page,check:page,because,suspects,guess,solved,done,umbrella,sortfit,build,write}[s.type];if(f)f(s,st);else go(G.i+1)}
 
 /* scene: hook */
 function hook(s,st){const g=line('guide',firstSent(s.say)),sh=line('short',restSents(s.say).slice(0,3));
  st.innerHTML=`<div class="scene hook"><div class="full" style="background-image:url('pics/${s.pic}.webp')"></div><div class="shade"></div>
- <div class="over"><p class="kick">Grade ${esc(L.meta.grade)} · A new case</p><h1>${esc(s.title)}</h1><ul>${sh.map(x=>`<li>${esc(x.trim())}</li>`).join('')}</ul>${guideHTML(g)}<button class="go gold" id="next">${esc(s.button||'Start')} ▶</button></div></div>`;
+ <div class="over"><p class="kick">Grade ${esc(L.meta.grade)} · ${esc(s.kick||'A new case')}</p><h1>${esc(s.title)}</h1><ul>${sh.map(x=>`<li>${esc(x.trim())}</li>`).join('')}</ul>${guideHTML(g)}<button class="go gold" id="next">${esc(s.button||'Start')} ▶</button></div></div>`;
  $('#next').onclick=()=>{ac();go(G.i+1)};setTimeout(()=>say(g),400)}
 /* scene: tip */
 function tip(s,st){const g=line('guide','Detectives don\'t guess. They prove it.');
@@ -412,6 +436,74 @@ function guess(s,st){
  st.innerHTML=`<div class="scene"><div class="col colL">${bookHTML(s,s.title||'The book',true)}<p class="q">${esc(s.q)}</p><div class="cards">${s.choices.map((c,k)=>`<button class="card" data-g="${esc(c.id)}"><span class="L">${'ABCD'[k]}</span><span>${esc(c.say)}</span></button>`).join('')}</div></div>
  <div class="col colR">${s.pic?`<div class="pic"><img src="pics/${s.pic}.webp" alt="${esc(s.alt||'')}"></div>`:''}${guideHTML('What do you think? Make a guess.')}<div id="act"></div></div></div>`;
  st.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{st.querySelectorAll('[data-g]').forEach(x=>{x.classList.toggle('picked',x===b);x.disabled=true});SND.tick();setGuide(s.after||'Let\'s find out!','',true);$('#act').innerHTML='<button class="go" id="next">Turn the page ▶</button>';$('#next').onclick=()=>go(G.i+1)})}
+/* ===== writing scenes (umbrella, sortfit, build, write) ===== */
+const UMB=(cls)=>`<svg class="umb ${cls||''}" viewBox="0 0 200 120" aria-hidden="true"><path d="M10 70 Q100 -20 190 70 Q172 58 155 70 Q137 58 118 70 Q100 58 82 70 Q63 58 45 70 Q27 58 10 70Z" fill="currentColor"/><path d="M100 70 V108 q0 9 -9 9 q-8 0 -8 -8" fill="none" stroke="#5a4630" stroke-width="6" stroke-linecap="round"/></svg>`;
+function detailsHTML(ds,lit){return `<div class="dets">${ds.map((d,k)=>`<div class="det ${lit&&lit[k]?lit[k]:''}" data-d="${k}">${esc(d)}</div>`).join('')}</div>`}
+function umbBox(s,txt,cls,lit){return `<div class="ubox ${cls||''}" id="ubox">${UMB()}<div class="utext" id="utext">${esc(txt||'Which sentence covers them all?')}</div>${detailsHTML(s.details,lit)}</div>`}
+function tryUmb(s,c,box){const lit=s.details.map((_,k)=>c.fit==='right'?'dry':c.fit==='small'?(k===c.covers?'dry':'rain'):'lost');
+ box.outerHTML=umbBox(s,c.t,'u-'+c.fit,lit)}
+function umbrella(s,st){const demo=!!s.demo;
+ st.innerHTML=`<div class="scene"><div class="col colL"><h2 class="ttl">${esc(s.title)}</h2>${umbBox(s)}</div>
+ <div class="col colR">${guideHTML(s.say)}<div class="cards" id="cards">${(demo?s.choices:mix(s.choices,s.title)).map((c,k)=>`<button class="card" data-k="${s.choices.indexOf(c)}" ${demo?'disabled':''}><span class="L">${'ABCD'[k]}</span><span>${esc(c.t)}</span></button>`).join('')}</div><div id="act"></div></div></div>`;
+ say(s.say);let miss=0;
+ const show=(c,b)=>{tryUmb(s,c,$('#ubox'));b&&b.classList.add(c.fit==='right'?'right':'wrong')};
+ if(demo){let k=0;const step=()=>{if(S[G.i]!==s)return;if(k>=s.choices.length){if(s.slot)G.board[s.slot]=s.choices.find(c=>c.fit==='right').t;drawBoard(s);popSlot(s.slot);$('#act').innerHTML='<button class="go" id="next">Now you try ▶</button>';$('#next').onclick=()=>go(G.i+1);return}
+   const c=s.choices[k],b=st.querySelector(`[data-k="${k}"]`);show(c,b);c.fit==='right'?SND.ok():SND.tick();setGuide(c.why,c.fit==='right'?'ok':'',true);k++;setTimeout(step,T_(c.why.split(' ').length*380+1600))};setTimeout(step,T_(2600));return}
+ st.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const c=s.choices[+b.dataset.k];show(c,b);
+  if(c.fit==='right'){SND.ok();const r=rectOf(b);sparks(r.left+30,r.top+20);score(!miss,b);if(s.check)G.check.push(!miss);if(s.slot){G.board[s.slot]=c.t;drawBoard(s);popSlot(s.slot)}
+   st.querySelectorAll('[data-k]').forEach(x=>x.disabled=true);setGuide(c.why,'ok');$('#act').innerHTML='<button class="go" id="next">Next ▶</button>';$('#next').onclick=()=>go(G.i+1)}
+  else{miss++;SND.no();b.disabled=true;setGuide(c.why,'no')}})}
+function sortfit(s,st){G.sk=G.sk||0;G.sm=G.sm||0;const BIN=['Too small','Just right','Too big'],SZ=['u-small','u-right','u-big'];
+ const c=s.cards[G.sk];
+ st.innerHTML=`<div class="scene"><div class="col colL"><h2 class="ttl">${esc(s.title)}</h2>${detailsHTML(s.details)}
+ ${c?`<div class="sortcard" id="sc">${esc(c[0])}</div>`:''}
+ <div class="bins">${BIN.map((n,k)=>`<button class="bin" data-b="${k}">${UMB(SZ[k])}<b>${n}</b><span class="bn">${s.cards.slice(0,G.sk).filter(x=>x[1]===k).length}</span></button>`).join('')}</div></div>
+ <div class="col colR">${guideHTML(c?(G.sk?'Next one. Hold it over all three details.':s.say):'All sorted! You can tell a real umbrella sentence.')}<div id="act"></div></div></div>`;
+ if(!c){$('#act').innerHTML='<button class="go" id="next">Next ▶</button>';$('#next').onclick=()=>{G.sk=0;go(G.i+1)};return}
+ if(!G.sk)say(s.say);
+ st.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const k=+b.dataset.b;
+  if(k===c[1]){SND.ok();score(!G.sm,b);if(s.slots&&s.slots[k]&&!G.board[s.slots[k]]){G.board[s.slots[k]]=c[0];drawBoard(s);popSlot(s.slots[k])}
+   fly($('#sc'),c[0],b,()=>{G.sk++;G.sm=0;sortfit(s,st);if(c[2])setGuide(c[2],'ok',false)})}
+  else{G.sm++;SND.no();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
+   setGuide(G.sm>1?`It goes in ${BIN[c[1]]}. ${c[2]||''}`:(s.how||[])[0]||'Hold it over all three. Does it cover them all?','no')}})}
+function build(s,st){G.bw=G.bw||[];G.bm=G.bm||0;const all=G.tiles||(G.tiles=mix(s.words.concat(s.extra||[]),s.title));const doneB=G.bw.length===s.words.length;
+ st.innerHTML=`<div class="scene"><div class="col colL"><h2 class="ttl">${esc(s.title)}</h2>${umbBox(s,doneB?s.words.join(' '):'',doneB?'u-right':'',doneB?s.details.map(()=>'dry'):null)}
+ <div class="line" id="line">${s.words.map((w,k)=>`<span class="slotw ${k<G.bw.length?'full':''}">${k<G.bw.length?esc(w):''}</span>`).join('')}</div>
+ ${doneB?'':`<div class="tiles2">${all.map((w,k)=>`<button class="tile2" data-t="${k}" ${G.bw.includes(k)?'disabled':''}>${esc(w)}</button>`).join('')}</div>`}</div>
+ <div class="col colR">${guideHTML(doneB?'That covers all three!':s.say)}<div id="act"></div></div></div>`;
+ if(!G.bw.length&&!G.bm)say(s.say);
+ if(doneB){whyThen(s,st);return}
+ st.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const k=+b.dataset.t,w=all[k];
+  if(w===s.words[G.bw.length]){SND.tick();G.bw.push(k);if(G.bw.length===s.words.length){SND.ok();score(!G.bm,$('#line'));sparks(innerWidth/3,innerHeight/2)}build(s,st)}
+  else{G.bm++;SND.no();b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');setGuide((s.how||[])[Math.min(G.bm-1,(s.how||[]).length-1)]||'Not that one yet.','no')}})}
+function whyThen(s,st){const y=s.why;const nx=()=>{$('#act').innerHTML='<button class="go" id="next">Next ▶</button>';$('#next').onclick=()=>{G.bw=null;G.bm=0;G.tiles=null;G.wr=null;go(G.i+1)}};
+ if(!y){nx();return}
+ $('#act').innerHTML=`<p class="q">${esc(y.q)}</p><div class="cards">${mix(y.o,y.q).map((o,k)=>`<button class="card" data-y="${esc(o)}"><span class="L">${'ABC'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+ setTimeout(()=>say(y.q),900);let m=0;
+ $('#act').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{if(b.dataset.y===y.a){SND.ok();b.classList.add('right');score(!m,b);$('#act').querySelectorAll('[data-y]').forEach(x=>x.disabled=true);setTimeout(nx,900)}else{m++;SND.no();b.disabled=true;b.classList.add('wrong');setGuide('Look at the details again. How many does it cover?','no')}})}
+const wnorm=t=>' '+String(t).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+function checkWrite(s,v){const t=v.trim(),n=wnorm(t),wc=t.split(/\s+/).filter(Boolean).length;
+ for(const tr of s.traps||[])if(tr.w.some(w=>n.includes(wnorm(w))))return tr.tip;
+ if(wc<(s.min||3))return 'Say a bit more. Who does what?';
+ if(wc>(s.max||20))return 'Shorter! One sentence, about '+(s.max||20)+' words at most.';
+ for(const k of s.keys||[])if(!k.w.some(w=>n.includes(wnorm(w))))return k.tip;
+ if(/\?$/.test(t))return 'Tell. Do not ask.';
+ if(!/^[A-Z]/.test(t))return 'Start with a capital letter.';
+ if(!/[.!]$/.test(t))return 'End with a period.';
+ return ''}
+function write(s,st){G.wr=G.wr||{tries:0,ok:false,txt:''};const W_=G.wr;
+ st.innerHTML=`<div class="scene"><div class="col colL"><h2 class="ttl">${esc(s.title)}</h2>${umbBox(s,W_.ok?W_.txt:'Your sentence goes here',W_.ok?'u-right':'',W_.ok?s.details.map(()=>'dry'):null)}
+ ${W_.ok?`<div class="paper"><b>My paragraph</b><p>${esc(W_.txt)} ${s.details.map(esc).join(' ')}</p></div>`:`<textarea id="wbox" rows="2" maxlength="160" placeholder="Type your umbrella sentence" aria-label="Your sentence">${esc(W_.txt)}</textarea>
+ <div class="wrow"><button class="go" id="chk">Check it ✓</button>${W_.tries>=2?'<button class="ghost" id="model">Show me one</button>':''}</div>`}</div>
+ <div class="col colR">${guideHTML(W_.ok?'Look! Your sentence covers every detail. Now it is a paragraph.':s.say)}<div id="act"></div></div></div>`;
+ if(W_.ok){say('Your paragraph. '+W_.txt+' '+s.details.join(' '));whyThen(s,st);return}
+ if(!W_.tries)say(s.say);const box=$('#wbox');box.focus();
+ $('#chk').onclick=()=>{W_.txt=box.value;const tip=checkWrite(s,box.value);
+  if(!tip){W_.ok=true;SND.ok();score(!W_.tries,$('#chk'));if(s.slot){G.board[s.slot]=W_.txt.trim();}
+   const r=rectOf(box);fly(box,W_.txt.trim(),$('#ubox'),()=>{write(s,st);drawBoard(s);popSlot(s.slot);sparks(r.left+80,r.top)})}
+  else{W_.tries++;SND.no();bump(box);if(W_.tries===2)write(s,st);setGuide(tip,'no')}};
+ const m=$('#model');if(m)m.onclick=()=>{setGuide('Here is one way: '+s.model+' Now type it in your own words.','',true)}}
+
 /* scene: solved */
 function solved(s,st){const sl=L.caseCard.slots,g=line('guide',s.say||'Case solved!');
  st.innerHTML=`<div class="scene center"><div style="display:grid;gap:16px;justify-items:center;width:100%"><h2 class="ttl">${esc(s.say||'Case solved!')}</h2>
@@ -423,8 +515,8 @@ function done(s,st){const n=G.check.filter(Boolean).length,m=G.check.length;cons
  const stars=G.missed<=1&&n===m?3:G.missed<=3?2:1;let best=false;try{const key='tl-stage-best-'+L.meta.jobId,old=+localStorage.getItem(key)||0;if(G.money>old){best=old>0;localStorage.setItem(key,G.money)}}catch(e){}
  const g=line('guide',s.say);
  st.innerHTML=`<div class="scene center"><div class="end"><img src="pics/${s.pic}.webp" alt="${esc(s.alt||'')}">
- <div style="display:grid;gap:14px"><h2 class="ttl" style="font-size:42px">Case closed!</h2><div class="stars">${[0,1,2].map(k=>`<span class="s">${ICON.star(k<stars)}</span>`).join('')}</div>
- <div class="tiles"><div class="tile"><big>$${(G.money/100).toFixed(2)}</big><small>earned</small></div><div class="tile"><big>${G.books}</big><small>books on my shelf</small></div><div class="tile"><big>${n} of ${m}</big><small>last case alone</small></div></div>
+ <div style="display:grid;gap:14px"><h2 class="ttl" style="font-size:42px">${esc(s.title||'Case closed!')}</h2><div class="stars">${[0,1,2].map(k=>`<span class="s">${ICON.star(k<stars)}</span>`).join('')}</div>
+ <div class="tiles"><div class="tile"><big>$${(G.money/100).toFixed(2)}</big><small>earned</small></div><div class="tile"><big>${G.books}</big><small>books on my shelf</small></div><div class="tile"><big>${n} of ${m}</big><small>${esc(s.alone||'last case alone')}</small></div></div>
  ${best?'<span class="best">New best!</span>':''}${guideHTML(g)}<div><button class="ghost" id="again">Play again</button> <button class="ghost" id="more2">More lessons</button></div></div></div></div>`;
  SND.win();confetti();hud();if(bonus)setTimeout(()=>banner(`Last case: +${bonus}¢`),600);setTimeout(()=>say(g),1200);
  $('#again').onclick=()=>open(L.meta.jobId);$('#more2').onclick=()=>{location.hash=''}}
@@ -433,14 +525,15 @@ function done(s,st){const n=G.check.filter(Boolean).length,m=G.check.length;cons
 function picker(){L=null;try{speechSynthesis.cancel()}catch(e){}
  document.documentElement.style.setProperty('--part','#6941c6');$('#board').innerHTML=`<span class="part">Reading</span><span class="ctitle">Pick a case</span>`;
  $('#bg').style.backgroundImage=LIST[0]?`url('pics/${LIST[0].pic}.webp')`:'';G=G||fresh();hud();
- $('#stage').innerHTML=`<div class="scene picker"><h1>Reading cases</h1><div class="lgrid">${LIST.map(x=>`<a class="lcard" href="#${esc(x.job)}"><img src="pics/${esc(x.pic)}.webp" alt=""><div><b>${esc(x.title)}</b><small>Grade ${esc(x.grade)} · ${esc(x.skill)}</small></div></a>`).join('')}</div></div>`;
+ $('#stage').innerHTML=`<div class="scene picker"><h1>Reading and writing</h1><div class="lgrid">${LIST.map(x=>`<a class="lcard" href="#${esc(x.job)}"><img src="pics/${esc(x.pic)}.webp" alt=""><div><b>${esc(x.title)}</b><small>Grade ${esc(x.grade)} · ${esc(x.skill)}</small></div></a>`).join('')}</div></div>`;
  $('#read').onclick=()=>say('Pick a case.')}
-async function open(job){const j=await (await fetch('lessons/'+job+'.json')).json();L=j;S=JSON.parse(JSON.stringify(j.scenes));CFG=STAGE[job]||{};G=fresh();go(0)}
+async function open(job){const j=await (await fetch('lessons/'+job+'.json')).json();L=j;S=JSON.parse(JSON.stringify(j.scenes));CFG=Object.assign({},(STAGE._grade||{})[j.meta.grade]||{},STAGE[job]||{});G=fresh();go(0)}
 function route(){const h=decodeURIComponent(location.hash.slice(1));if(LIST.find(x=>x.job===h))open(h);else picker()}
 $('#homeb').onclick=()=>{location.hash=''};
 $('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔕':'🔔';if(muted)try{speechSynthesis.cancel()}catch(e){}};
 window.__sg=()=>{if(!L)return {type:'picker'};const s=S[G.i],ask=s.ask||(s.asks&&s.asks[G.ai]);let proof=[];if(ask){if(ask.choices){const Gs=groups(ask),ids=sentIdx(s.text);proof=Gs.map((g,gx)=>G.got.includes(gx)?null:[...spans(s.text,g)][0]).filter(x=>x!=null)}else proof=[...spans(s.text,[ask.answer,...(ask.also||[])])]}
  return {job:L.meta.jobId,i:G.i,n:S.length,type:s.type,phase:G.phase,chunk:G.chunk,ai:G.ai,ask:ask||null,proof,stage:s.type==='because'?(G.bA?(G.bP?2:1):0):null,scene:s.type==='because'?{answers:s.answers,proofs:s.proofs}:null,solo:S.filter(x=>x.ask&&x.ask.solo).length,G:{money:G.money,books:G.books,check:G.check,notes:G.notes.length,twins:G.twins.length}}};
+window.__w=()=>({G,S});
 addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.pic')&&t.naturalHeight>t.naturalWidth)t.style.objectPosition='50% 6%'},true);
 Promise.all([fetch('lessons/list.json').then(r=>r.json()),fetch('lessons/stage.json').then(r=>r.json()).catch(()=>({}))]).then(([a,b])=>{LIST=a;STAGE=b;route()}).catch(()=>{$('#stage').innerHTML='<p style="padding:30px">The lessons did not load. Reload the page.</p>'});

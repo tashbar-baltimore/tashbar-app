@@ -2,7 +2,7 @@
  "T-0003": {
   "guide": {
    "name": "Naftali",
-   "pic": "guide-naftali"
+   "pic": "g3-clock-naftali-guide"
   },
   "boardPics": {
    "when": "clock-face",
@@ -47,7 +47,7 @@
  "T-0006": {
   "guide": {
    "name": "Avrumi",
-   "pic": "guide-avrumi"
+   "pic": "core-c45-avrumi-guide"
   },
   "lines": {
    "hook": {
@@ -68,6 +68,50 @@
      "A feature about a free-loan fund.",
      "A fact can be true and still not belong."
     ]
+   }
+  }
+ },
+ "_grade": {
+  "2": {
+   "guide": {
+    "name": "Naftali",
+    "pic": "g3-clock-naftali-guide"
+   }
+  },
+  "3": {
+   "guide": {
+    "name": "Naftali",
+    "pic": "g3-clock-naftali-guide"
+   }
+  },
+  "4": {
+   "guide": {
+    "name": "Avrumi",
+    "pic": "core-c45-avrumi-guide"
+   }
+  },
+  "5": {
+   "guide": {
+    "name": "Avrumi",
+    "pic": "core-c45-avrumi-guide"
+   }
+  },
+  "6": {
+   "guide": {
+    "name": "Gavriel",
+    "pic": "w48-gavriel-guide"
+   }
+  },
+  "7": {
+   "guide": {
+    "name": "Gavriel",
+    "pic": "w48-gavriel-guide"
+   }
+  },
+  "8": {
+   "guide": {
+    "name": "Gavriel",
+    "pic": "w48-gavriel-guide"
    }
   }
  }
