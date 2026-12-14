@@ -63,3 +63,6 @@ HoS: "This is what I was talking about the whole entire time ... We need to inte
 - **Step 2:** the rest of the Extras.
 - **Step 3:** the same stage offered to every 2.0 lesson. This needs the 2.0 approvers (Mrs. Khaver, Esti) to approve it via their look link.
 - Canteen deepening waits for the stage, so it is built once, in the new style.
+- **HoS 2026-12-14, later:** "build the hammer and nail as the test, but ... switch over to the actual curriculum, the reading, the writing."
+  - New order: (1) the stage, tested on Hammer a Nail; (2) the stage on the 2.0 reading and writing lessons (the comprehension Review Rooms on branch claude/focused-cerf-9arl4f first).
+  - The rest of the Extras come after that.

@@ -1,0 +1,68 @@
+# Lesson rules for every builder: full lessons on a "game feel" stage
+**HoS 2026-12-14. Binding on every lesson going to 2.0.**
+
+The HoS's words:
+- "Bring it up to the standard."
+- "Our lessons look very plain, very simple still. They're not grabbing my attention."
+- "This is what I was talking about the whole entire time ... We need to integrate this for all lessons, for all things ... that are going to 2.0."
+- "Build the hammer and nail as the test, but ... switch over to the actual curriculum, the reading, the writing."
+
+## 1. What every lesson teaches with (the ingredients)
+The full rules, with the numbers the HoS approved: `docs/v2-gallery/STANDARD.md`.
+
+In order, a lesson has:
+1. A skill line ("I can ...").
+2. A hook.
+3. A review of the lesson before.
+4. Teach (I do).
+5. Together (we do), with a "Who's right?".
+6. A practice ladder: 3 levels, easy to hard, 12 or more items (K: 8; Grades 6-8: 15).
+   - A miss explains why, then gives a fresh item at the same level.
+7. One big hands-on moment.
+8. One "What went wrong?" item.
+9. Mixed review of earlier lessons.
+10. A check with no hints.
+    - It passes at all but one right.
+    - On a fail, he sees what slipped and gets a new set.
+11. A Done screen with his score and something he made.
+
+The lesson takes 15-20 minutes. These steps are not invented here. They come from Rosenshine's Principles of Instruction, explicit teaching (I do, we do, you do), retrieval and spaced practice, worked examples, and mastery learning. STANDARD.md matches each step to its source.
+
+## 2. What every lesson looks and feels like (the stage)
+The ingredients alone still look like a worksheet. Every lesson runs on **one shared stage**, built once and used everywhere, like the button system. Never style a lesson by hand. The stage gives every screen these things:
+- **A big picture or action, few words.** One short line, then something he does: tap, drag or build.
+- **Something that grows.** Each first-try right answer adds to a thing he can see. In Woodshop, a nail goes into Yosef's board. In reading, it could be a story map filling in or a book growing.
+- **Money.** The money jar fills on screen. Every amount is set only by the server (`src/GameCore.js`, Money.js): 10 cents a right answer, $1 per 10 in a row, at most $25 a day.
+- **A streak:** "5 in a row", which glows at 3 and up. A miss resets it.
+- **A guide who speaks.** Every screen's lines are read aloud, with a button to hear them again and a sound-off button.
+- **Lively answers.** A right answer sparkles, glows, plays a chime and sends a coin into the jar. A wrong answer shakes and makes a soft low sound, then gives the kind reason.
+- **Changing scenes.** Each part has its own colour (warm-up, learn, practice, check), so it never looks like one screen repeated.
+- **A payoff at the end:** 1-3 stars (3 means he passed the first set), the total earned, and "New best!"
+
+Guardrails:
+- Money and growth come only from a **first-try right answer** in learning and practice.
+- Checks give no hints and no live feedback; the reward comes on the Done screen.
+- The game feel serves the thinking. Every tap must still make him think (`CLAUDE.md`, Teaching standard).
+- The picture rules still hold (`docs/HANDOFF-PICS.md`).
+
+## 3. Where it is and what is next (start here when you take over)
+- **The stage code (test):**
+  - `docs/extras/review-room/index.html`: the `FX` object and the `body.fx` CSS.
+  - Play link inside the Extras Review Room: "Test the new look: Hammer a Nail" (`#hammer-nail-new`).
+  - It hooks in once, in `shell()`. Every right/wrong message (`.fb.ok` / `.fb.no`) drives it, so a lesson needs no changes to get it.
+- **Work branch:** `claude/charming-shannon-e36b4o`. Daily notes: `docs/v2-gallery/HANDOFF.md`. Who is working on what: `docs/v2-gallery/WORKING.json` (shown on the 2.0 gallery under "Now being worked on").
+- **Done so far:** Woodshop 1-7 meet the full-lesson standard (plain look). Each was played to the Done screen at 1366×768 and phone size, with no errors.
+- **Order of work (HoS):**
+  1. The stage, tested on Hammer a Nail. Show the HoS plain and new side by side.
+  2. Move the stage to the **2.0 reading and writing lessons**. First the comprehension Review Rooms ("Prove it, Grades 2–4", branch `claude/focused-cerf-9arl4f`), then writing.
+     - Each lesson also meets STANDARD.md.
+     - As a 2.0 change, it needs a 2.0 approver (Mrs. Khaver or Esti) to look at it and approve it.
+  3. The rest of the Extras: Canteen Crew 1-6.
+- **Helper prompt** for another person's Claude on the Extras: `docs/extras/PROMPT.md`.
+- **Nothing goes live** until the HoS has seen the full thing and authorized it. Extras and 2.0 work stay on branches and in review artifacts. Never use the label `hold`. Keep working; nothing waits.
+
+## 4. What we learned on 2026-12-14
+- An independent review scored every Extras lesson 3 of 5: too little practice, a thin check, no mixed review. Reviews: `docs/v2-gallery/reviews/`.
+- Reviews now also judge **fit** (does this skill need teaching, or can a game reinforce it?) and **appeal** (is the screen interesting, or a lot of words?). Appeal under 3 means "Needs work".
+- Following the teaching steps fixes the learning but not the attention. The look, sound and sense of progress must be built in. That is section 2.
+- The HoS relaxed the picture rule for the K Kriyah pictures of Mommy and Bubby: "The woman is fine." Chumash is on the side for now.
