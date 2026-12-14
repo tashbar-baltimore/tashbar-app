@@ -80,12 +80,18 @@ module.exports = async function (browser) {
         if (ai.act === 'clock5') await pg.click(`[data-cn="${((wrong ? ai.n + 5 : ai.n) / 5) % 12 || 12}"]`);
         if (ai.act === 'scale') await pg.click(`[data-lv="${wrong ? ai.n + 1 : ai.n}"]`);
         if (ai.act === 'gap') for (let v = ai.vj + 1; v <= ai.vi - (wrong ? 1 : 0); v++) await pg.click(`[data-gc="${v}"]`);
+        if (ai.act === 'longer') for (let v = ai.b + 1; v <= ai.a - (wrong ? 1 : 0); v++) await pg.click(`[data-lg="${v}"]`);
+        if (ai.act === 'onerow') for (let v = 0; v < ai.n - (wrong ? 1 : 0); v++) await pg.click(`[data-or="${v}"]`);
+        if (ai.act === 'pieces') await pg.evaluate(k => { for (let v = 0; v < k; v++) document.querySelector(`[data-pc="${v}"]`).dispatchEvent(new MouseEvent('click')); }, ai.n - (wrong ? 1 : 0));
         await pg.click('#actok'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'count') { const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'pay') { const V = { q: 25, d: 10, n: 5, p: 1 }; let n = ai.n; const cs = []; for (const c of ['q', 'd', 'n', 'p']) while (n >= V[c]) { cs.push(c); n -= V[c]; } if (wrong) cs.push('p');
         for (const c of cs) await pg.click(`[data-coin="${c}"]`); await pg.click('#mkc'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'tread') { await pg.click(`[data-th="${ai.h}"]`); await pg.click(`[data-tm="${wrong ? (ai.m + 5) % 60 : ai.m}"]`); await pg.click('#tck'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'tset') { const hs = ((ai.h - (ai.sh || 12)) % 12 + 12) % 12; for (let k = 0; k < hs; k++) await pg.click('[data-hv="1"]'); const ms = (ai.m - (ai.sm || 0)) / 5 + (wrong ? 1 : 0); for (let k = 0; k < ms; k++) await pg.click('[data-mv="5"]'); await pg.click('#tck'); await pg.waitForTimeout(60); continue; }
+      if (ai.kind === 'rmeas' && await pg.$('.rdrag')) { const rd = await pg.evaluate(() => window.__rdrag);   /* slide the ruler so 0 is at the ribbon, then tap the end */
+        for (let k = rd.o; k !== rd.a; k += rd.a > k ? 1 : -1) await pg.click(`[data-rs="${rd.a > k ? 1 : -1}"]`);
+        await pg.click(`[data-rn="${wrong ? ai.n + 1 : ai.n}"]`); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'rmeas' && !ai.start) { await pg.click(`[data-rn="${wrong ? ai.n + 1 : ai.n}"]`); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'rmeas') { const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'rcut') { const d = ai.n - (ai.from || 1) + (wrong ? 1 : 0); for (let k = 0; k < d; k++) await pg.click('[data-rc="1"]'); await pg.click('#rck'); await pg.waitForTimeout(60); continue; }

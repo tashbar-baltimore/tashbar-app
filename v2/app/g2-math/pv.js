@@ -100,6 +100,29 @@
           rl.innerHTML = '<b>' + n + '</b> more'; STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); };
         svg.appendChild(r); })(v);
       $('#actok').onclick = function () { if (!n) { PV.info('Tap a part of the taller bar.'); return; } done(n, $('#actok')); }; },
+    onerow: function (it, w, done) {   /* how many in each row: tap each counter in the top row */
+      var r0 = $$('.tkrow')[0], n = 0, rl = actBox(w, 'Tap each one in the top row.');
+      $$('.tkrow').forEach(function (r, i) { if (i) r.style.opacity = '.55'; });
+      Array.prototype.forEach.call(r0.querySelectorAll('.tk,.tkb'), function (t, i) { t.classList.add('tapme'); t.dataset.or = i; t.style.cursor = 'pointer';
+        t.onclick = function () { if (t.dataset.on) return; t.dataset.on = 1; n++; t.style.outline = '4px solid #2e7a3c'; t.style.outlineOffset = '2px';
+          rl.innerHTML = '<b>' + n + '</b> in the row'; STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); }; });
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap the top row.'); return; } done(n, $('#actok')); }; },
+    pieces: function (it, w, done) {   /* how many parts make the whole: tap each part */
+      var n = 0, rl = actBox(w, 'Tap each part.'), ps = $$('.partshow [data-pi]');
+      if (!ps.length) ps = $$('.partshow svg path, .partshow svg rect').filter(function (p) { return p.getAttribute('fill') && p.getAttribute('fill') !== 'none'; });
+      ps.forEach(function (p, i) { p.dataset.pc = i; p.style.cursor = 'pointer';
+        p.addEventListener('click', function () { if (p.dataset.on) return; p.dataset.on = 1; n++; p.setAttribute('fill', '#f2c14e');
+          rl.innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'part' : 'parts'); STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); }); });
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap a part.'); return; } done(n, $('#actok')); }; },
+    longer: function (it, w, done) {   /* how much longer: a line where the short ribbon ends; tap each inch of the long ribbon past it */
+      var svg = $$('svg.ruler')[0], U = it.cm ? 76 / 2.54 : 76, x = function (v) { return 40 + v * U; }, n = 0, rl = actBox(w, 'Tap each inch past the line.');
+      $$('svg.ruler').forEach(function (g) { g.appendChild(mk('line', { x1: x(it.b), x2: x(it.b), y1: 4, y2: 62, stroke: '#2c6aad', 'stroke-width': 4, 'stroke-dasharray': '7 5' })); });
+      for (var v = it.b + 1; v <= it.a; v++) (function (v) { var r = mk('rect', { x: x(v - 1) + 3, y: 16, width: U - 6, height: 36, rx: 5, fill: 'rgba(255,255,255,0)', stroke: 'rgba(0,0,0,0)', 'stroke-width': 2, 'data-lg': v, style: 'cursor:pointer' });
+        r.onclick = function () { if (r.dataset.on) return; r.dataset.on = 1; n++; r.setAttribute('fill', 'rgba(255,255,255,.6)'); r.setAttribute('stroke', '#3a2510');
+          var t = mk('text', { x: x(v - 1) + U / 2, y: 44, 'font-size': 24, 'font-weight': 800, 'text-anchor': 'middle', fill: '#3a2510' }); t.textContent = n; svg.appendChild(t);
+          rl.innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'inch' : 'inches') + ' longer'; STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); };
+        svg.appendChild(r); })(v);
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap the red past the blue line.'); return; } done(n, $('#actok')); }; },
     scale: function (it, w, done) { var svg = $('svg.bars'), vb = svg.viewBox.baseVal, B = vb.height - 34, top = Math.round((B - 8) / 24), v = null, rl = actBox(w, 'Tap the line at the top of the bar.'),
         ln = mk('line', { x1: 34, x2: vb.width - 6, stroke: '#e0452b', 'stroke-width': 3, 'stroke-dasharray': '7 5', opacity: 0 }), tx = mk('text', { x: vb.width - 8, 'font-size': 16, 'font-weight': 800, 'text-anchor': 'end', fill: '#e0452b' });
       svg.appendChild(ln); svg.appendChild(tx);
@@ -193,7 +216,8 @@
       case 'build': return 'You packed ' + ans + '. The order is ' + it.n + '.';
       case 'pay': return 'Your coins make ' + PV.csum(String(ans).split('')) + '¢. We need ' + it.n + '¢.';
       case 'tset': case 'tread': return 'Your clock says ' + ans + '.';
-      case 'rcut': case 'rmeas': return typeof ans === 'number' ? 'That makes ' + ans + unit + '. We need ' + it.n + unit + '.' : '';
+      case 'rmeas': if (window.__rdrag && window.__rdrag.o !== window.__rdrag.a) return 'The ruler\'s 0 was not at the start.'; /* falls through */
+      case 'rcut': return typeof ans === 'number' ? 'That makes ' + ans + unit + '. We need ' + it.n + unit + '.' : '';
       case 'arr': var rc = String(ans).split('x'); return rc[0] + ' rows of ' + rc[1] + ' make ' + (rc[0] * rc[1]) + '. We need ' + it.r + ' rows of ' + it.c + '.';
       case 'stretch': var t = (ans || []).reduce(function (a, x) { return a + (+x || 0); }, 0); return t ? 'Your slip adds up to ' + t + '. The order is ' + it.n + '.' : '';
       case 'make': return 'You made ' + ans + '.';
@@ -370,8 +394,35 @@
       $('#tck').onclick = function () { finish(ch === it.h && cm === it.m, PV.tstr(ch, cm), $('#tck'), it.why || ('The clock shows ' + PV.tstr(ch, cm) + '. We need ' + PV.tstr(it.h, it.m) + '.')); };
       drawC(); return;
     }
+    if (it.kind === 'rmeas' && !quiet && !it.nodrag) {   /* measure with a real move: slide the ruler so 0 lines up with the ribbon, then tap where it ends */
+      var ra = it.start || 0, rN = it.cm ? 30 : 12, rU = it.cm ? 76 / 2.54 : 76, ro = ra ? 0 : (ra + it.n + 2 <= rN ? 2 : 1), rmoved = false;
+      var rin = PV.ruler(0, 0, { tap: true, cm: it.cm }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+      var rx = function (v) { return 40 + v * rU; };
+      PV.show(sc, head + STAGE.say(it.say && !/how many|tap where|tap the number/i.test(it.say) ? it.say : (ra ? 'Not at 0! Slide the ruler to the start.' : 'Slide the ruler. Put 0 at the start.')) +
+        '<div id="rl2"><svg viewBox="0 0 1000 150" class="ruler rdrag" role="img" aria-label="a ribbon and a ruler you can slide">' +
+        '<rect x="' + rx(ra) + '" y="14" width="' + (it.n * rU) + '" height="40" rx="6" fill="' + (it.color || '#c0392b') + '"/><rect x="' + rx(ra) + '" y="14" width="' + (it.n * rU) + '" height="10" rx="5" fill="rgba(255,255,255,.25)"/>' +
+        '<line id="rstart" x1="' + rx(ra) + '" y1="6" x2="' + rx(ra) + '" y2="64" stroke="#3a2510" stroke-width="3" stroke-dasharray="6 5"/>' +
+        '<g id="rg" style="cursor:grab;touch-action:none">' + rin + '</g></svg></div>' +
+        '<div class="hopbtns"><button class="trade" data-rs="-1" aria-label="slide left">◀ Slide</button><span class="rhint" id="rst"></span><button class="trade" data-rs="1" aria-label="slide right">Slide ▶</button></div>' +
+        '<p class="rhint" style="text-align:center;margin:6px 0 0">Then tap the number where it ends.</p>');
+      var rg = $('#rg'), rsv = $('.rdrag');
+      var rdraw = function (px) { var dx = (px != null ? px : (ro - 0) * rU); rg.setAttribute('transform', 'translate(' + dx + ',0)');
+        var ok = ro === ra; window.__rdrag = { o: ro, a: ra }; $('#rst').innerHTML = ok ? '<b style="color:#2e7a3c">0 is at the start ✓</b>' : '0 is not at the start';
+        $('#rstart').setAttribute('stroke', ok ? '#2e7a3c' : '#3a2510'); };
+      var rset = function (v) { var was = ro === ra; ro = Math.max(-3, Math.min(rN - 1, v)); rdraw(); if (!was && ro === ra) STAGE.tone([[660, .05, .08, 'sine'], [880, .05, .1, 'sine']]); else STAGE.tone([[420 + ro * 20, .03, .05, 'sine']]); };
+      $$('[data-rs]').forEach(function (b) { b.onclick = function () { rset(ro + +b.dataset.rs); }; });
+      var rdown = null;
+      rg.addEventListener('pointerdown', function (e) { rdown = { x: e.clientX, o: ro, k: 1000 / rsv.getBoundingClientRect().width }; rmoved = false; });
+      rg.addEventListener('pointermove', function (e) { if (!rdown) return; var d = (e.clientX - rdown.x) * rdown.k; if (Math.abs(d) > 8 && !rmoved) { rmoved = true; try { rg.setPointerCapture(e.pointerId); } catch (er) {} } if (rmoved) rdraw(rdown.o * rU + d); });
+      var rup = function (e) { if (!rdown) return; var d = (e.clientX - rdown.x) * rdown.k, o0 = rdown.o; rdown = null; if (rmoved) { rset(o0 + Math.round(d / rU)); setTimeout(function () { rmoved = false; }, 0); } };
+      rg.addEventListener('pointerup', rup); rg.addEventListener('pointercancel', rup);
+      $$('[data-rn]').forEach(function (g) { g.onclick = function () { if (rmoved) { rmoved = false; return; } if (PV.$('#fb') && /ok|no/.test(PV.$('#fb').className)) return;
+        var v = +g.dataset.rn, real = ra + it.n - ro, okk = ro === ra && v === it.n;
+        finish(okk, v, g, ro !== ra ? '0 was not at the start of the ribbon. Slide the ruler first. ' + (it.why || '') : (v !== real ? 'Look where the ribbon ends. ' : '') + (it.why || '')); }; });
+      rdraw(); return;
+    }
     if (it.kind === 'rmeas') {   /* measure: ribbon from 0 -> tap where it ends; ribbon not from 0 -> write how long */
-      var tapIt = !it.start;
+      var tapIt = !it.start; window.__rdrag = null;
       PV.show(sc, head + STAGE.say(it.say || (tapIt ? 'Tap the number where it ends.' : 'How many ' + (it.cm ? 'centimeters' : 'inches') + ' long?')) + '<div id="rl2">' + PV.ruler(it.start, it.n, { tap: tapIt, cm: it.cm }) + '</div><div id="w"></div>');
       if (tapIt) $$('[data-rn]').forEach(function (g) { g.onclick = function () { if (PV.$('#fb') && /ok|no/.test(PV.$('#fb').className)) return; var v = +g.dataset.rn; finish(v === it.n, v, g, it.why); }; });
       else PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); });

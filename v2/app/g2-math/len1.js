@@ -10,7 +10,7 @@
     zero: function (n) { return { kind: 'rmeas', start: 0, n: n, short: '0-' + n, why: 'It starts at 0 and ends at ' + n + '. <b>' + n + ' inches</b>.' }; },
     off: function () { var s = R(1, 4), n = R(2, 11 - s); return { kind: 'rmeas', start: s, n: n, short: s + '-' + (s + n), why: 'It starts at ' + s + ', not 0. From ' + s + ' to ' + (s + n) + ': ' + (s + n) + ' − ' + s + ' = <b>' + n + ' inches</b>.' }; },
     cut: function (n) { return { kind: 'rcut', n: n, from: 1, say: 'Cut a ribbon <em>' + n + ' inches</em> long.', short: 'cut ' + n, why: 'Stretch it from 0 to ' + n + ' on the ruler.' }; },
-    cmp: function () { var a = R(6, 11), b = R(2, a - 2); return { kind: 'pad', n: a - b, say: 'How much longer is red?', short: a + ' vs ' + b,
+    cmp: function () { var a = R(6, 11), b = R(2, a - 2); return { kind: 'pad', act: 'longer', a: a, b: b, n: a - b, say: 'How much longer is red?', short: a + ' vs ' + b,
       show: PV.ruler(0, a, {}) + PV.ruler(0, b, { color: '#2c6aad' }), why: 'Red is ' + a + '. Blue is ' + b + '. ' + a + ' − ' + b + ' = <b>' + (a - b) + ' inches</b> longer.' }; }
   };
   var LEVELS = [

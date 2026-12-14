@@ -9,7 +9,7 @@
   var rc = function (lo, hi) { var r = R(lo, hi), c = R(2, 5); if (r === c) c = c === 5 ? 4 : c + 1; return [r, c]; };
   var I = {
     rows: function () { var p = rc(2, 5); return { kind: 'pad', act: 'rows', n: p[0], say: 'How many <em>rows</em>? Rows go across.', show: A(p[0], p[1]), short: 'rows in ' + p[0] + ' by ' + p[1], why: 'Count the rows going across: <b>' + p[0] + '</b>.' }; },
-    each: function () { var p = rc(2, 5); return { kind: 'pad', n: p[1], say: 'How many in <em>each row</em>?', show: A(p[0], p[1]), short: 'in each row', why: 'Count one row: <b>' + p[1] + '</b>.' }; },
+    each: function () { var p = rc(2, 5); return { kind: 'pad', act: 'onerow', n: p[1], say: 'How many in <em>each row</em>?', show: A(p[0], p[1]), short: 'in each row', why: 'Count one row: <b>' + p[1] + '</b>.' }; },
     total: function (lo, hi) { var p = rc(lo || 2, hi || 4), n = p[0] * p[1]; return { kind: 'pad', act: 'addrows', n: n, say: 'Add the rows. How many in all?', show: A(p[0], p[1]), short: p[0] + ' rows of ' + p[1],
       why: rep(p[1], p[0]) + ' = <b>' + n + '</b>.' }; },
     match: function () { var p = rc(2, 5), r = p[0], c = p[1], right = rep(c, r), opts = [right, r + ' + ' + c, rep(c, r === 2 ? 3 : r - 1)];

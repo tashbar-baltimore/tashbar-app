@@ -12,7 +12,7 @@
       why: n % 2 ? 'One has no partner: <b>odd</b>.' : 'Every one has a partner: <b>even</b>.' }; },
     digit: function () { var n = R(11, 99); return { kind: 'pick', say: 'Is <em>' + n + '</em> odd or even?', show: '<div class="num" style="text-align:center">' + Math.floor(n / 10) + '<span style="color:#e0452b">' + (n % 10) + '</span></div>', opts: ['even', 'odd'], right: n % 2, n: OE(n), short: 'is ' + n + ' odd or even',
       why: 'Look at the ones: ' + (n % 10) + ' is ' + OE(n % 10) + '. So ' + n + ' is <b>' + OE(n) + '</b>.' }; },
-    double: function () { var h = R(2, 9), n = h * 2; return { kind: 'pad', n: h, say: 'Two equal rows make ' + n + '. Each row?', show: '<div class="partshow">' + PV.toks(n, { rows: 2 }) + '</div>', short: n + ' as a double',
+    double: function () { var h = R(2, 9), n = h * 2; return { kind: 'pad', act: 'onerow', n: h, say: 'Two equal rows make ' + n + '. Each row?', show: '<div class="partshow">' + PV.toks(n, { rows: 2 }) + '</div>', short: n + ' as a double',
       why: 'Two equal rows of ' + h + '. ' + h + ' + ' + h + ' = ' + n + '. <b>' + h + '</b>.' }; },
     skip: function () { var s = R(1, 6) * 2, seq = [s, s + 2, s + 4]; return { kind: 'pad', n: s + 6, say: 'Count by 2s. What comes next?', show: '<div class="num" style="text-align:center">' + seq.join(', ') + ', <span style="color:#e0452b">?</span></div>', short: 'count by 2s from ' + s,
       why: 'Add 2 each time: ' + (s + 4) + ' + 2 = <b>' + (s + 6) + '</b>.' }; }

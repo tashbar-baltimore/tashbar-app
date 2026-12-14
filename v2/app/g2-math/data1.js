@@ -93,7 +93,7 @@
     }, { head: '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy"><p style="margin:0;font-size:20px">Zaidy will drive. Where to?</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'The trip vote', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 5, say: 'How many more voted Zoo than Boats?', show: graph({ s: SETS[2], v: TV }), why: '7 − 2 = <b>5</b>.', pay: '5 more!' }, 'learn', function () { PV.log.product.push({ who: 'Zoo beat Boats', slip: 'by 5' }); PV.go(); });
+    PV.ask(sc, { kind: 'pad', act: 'gap', gi: 0, vi: 7, vj: 2, n: 5, say: 'How many more voted Zoo than Boats?', show: graph({ s: SETS[2], v: TV }), why: '7 − 2 = <b>5</b>.', pay: '5 more!' }, 'learn', function () { PV.log.product.push({ who: 'Zoo beat Boats', slip: 'by 5' }); PV.go(); });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Apple got 4 votes. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali">' + graph({ s: SETS[1], v: [6, 3, 5, 2] }) + '</div>',
