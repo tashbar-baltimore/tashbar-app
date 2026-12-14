@@ -86,3 +86,9 @@ HoS: "This is what I was talking about the whole entire time ... We need to inte
 - T-0003 (Grade 3, Prove It, Clock Tower) on the new stage: https://claude.ai/artifact/QAkWXpGhRbmhaitrQ5WrLb
 - Files: docs/v2-gallery/reading-stage/ (kid.css, kid.js, README). Only two files added to the player; the player itself is unchanged.
 - Next: wait for the HoS's look at it; meanwhile plan the reading world kit (one order: library, clubhouse, desk, notebook, badges) per LESSON-STAGE.md, then writing. Hammer scene still waits for art EX-WOOD-9..18.
+
+## 2026-12-14 Reading sample v2 (done; HoS: "Definitely do all this")
+- Same link, version 1797263785-452f: reading in parts with word-by-word Read to me, Naftali as guide, magnifying-glass proof that flies into a case notebook, picture case board (clock at 4:15, Pixabay feather, sun), "Case closed" end.
+- Code: docs/v2-gallery/reading-stage/stage/ (README explains). Art added to the library: g3-clock-naftali-guide, kabc-pic-clock-nohands, feather-black-quill (Pixabay). Rules: picture sources in order, Pixabay when needed (LESSON-STAGE.md).
+- Checked: bot played to the end on Chromebook and phone, 0 errors, one wrong pick, one wrong tap, one wrong in the last case.
+- Next: the HoS's look. Then: the same stage for the other story-case lessons (it reads their JSON; each needs a `stage` block and guide lines), then writing.

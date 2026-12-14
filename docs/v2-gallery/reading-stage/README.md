@@ -15,3 +15,12 @@ To use: copy the player folder, add `<link rel="stylesheet" href="kid.css">` bef
 Sample: T-0003 (Grade 3, The Case of the Tower Clock), published as a private artifact
 https://claude.ai/artifact/QAkWXpGhRbmhaitrQ5WrLb (version 1797255345-653e). Checked: plays to the
 end, 0 errors, Chromebook and phone.
+
+## Version 2 (2026-12-14): its own player, `stage/index.html` (HoS: "Definitely do all this")
+After the HoS's look ("still a page and a quiz"), a new player for story-case lessons, reading the same lesson JSON plus a `stage` block and a `guide` line per scene:
+1. He reads in short parts (1-2 sentences, "Keep reading"); a tap on a word says it; "Read to me" lights each word as it is spoken.
+2. A guide (Naftali, a crop of the book's own picture) gives one short spoken line per screen and the hints.
+3. Proving: after the right answer he gets the magnifying glass, taps the proof, a lens zooms on it and the proof flies into his case notebook.
+4. The case board fills with pictures (clock at 4:15, feather from Pixabay, sun), not words.
+5. Case board celebration mid-lesson and a "Case closed" end: stars, money, books, the last case alone, New best.
+The last case stays neutral (no hints, no right/wrong until the end). Pictures: see stage/PICS.md.
