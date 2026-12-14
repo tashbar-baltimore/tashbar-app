@@ -1,9 +1,10 @@
 {
- "templateVersion": "4",
- "NOTE": "2.0 lesson format v4: a lesson is a real picture book he reads as a case. Each page: a library picture and the page's own text. Questions ask about the story in different words from the text, track he/it, and use clues across pages. Answers are found by tapping words. The last case shows its picture only after he answers.",
+ "templateVersion": 4,
+ "kind": "story-case",
+ "NOTE": "DRAFT of the new Unit 1 mystery for T-0001 (audit 2026-12-14, Part C). Not playable until its pictures (order G2-CUP, docs/art-orders/G2-CUPCAKE.md) arrive. Every word is in the Grade 2 Unit 1 decoding (Grade 1 patterns plus open/closed syllables, ro-bot words and silent e in long words) or is a common sight word; no air/are/ear, aw/au/al, ew/ue/ui, -le, -dge or -tch words. At most 20 words a page and 8 words a sentence.",
  "meta": {
   "jobId": "T-0001",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L03.05",
@@ -20,41 +21,28 @@
   "reviewer": "",
   "lastChanged": "2026-12-14",
   "whyV3": "v2 was turned down by the user on first play: tasks about the method (“tap the word holding”), no pictures, no excitement, too much text on one screen.",
-  "whyV4": "v3 (drawn pictures, 114 words) was judged too simple and too quick by the user: most questions could be answered by matching a word."
+  "whyV4": "v3 (drawn pictures, 114 words) was judged too simple and too quick by the user: most questions could be answered by matching a word.",
+  "whyV6": "Outside audit Part C: a new Unit 1 decodable mystery (no air/are/ear words, at most 20 words a page and 8 a sentence) replaces the Bear book."
  },
  "skill": {
-  "iCan": "I can answer who, what, where and when about a story, even when the question uses different words, the story says he or it, or the answer is on another page.",
-  "buildsOn": [
-   "READ.COMP.L02.01 Ask and Answer",
-   "READ.COMP.L03.04 Ask As You Read"
-  ],
-  "ladderStep": "Grade 2, 'Find it and prove it': answer who, what, where and when with words from the story; track he and it; use clues across pages.",
-  "notThisLesson": [
-   "why/how (READ.COMP.L03.06)",
-   "retelling (READ.LIT.L03.01)",
-   "vocabulary beyond the story's own glossary"
-  ]
+  "iCan": "I can find who, what, where and when in a story, even when it says he or it."
  },
  "book": {
-  "title": "The Bear on the Stairs",
-  "texts": [
-   "F.G2.03.1",
-   "F.G2.03.2",
-   "F.G2.03.3"
-  ],
+  "title": "The Pink Cupcake",
+  "texts": [],
   "author": "Tashbar (original)",
-  "art": "Tashbar art library, G2-BOOKS-27 to 39 (made for Tashbar Baltimore with an AI image tool, owned by the school)"
+  "art": "Tashbar art library, order G2-CUP (made for Tashbar Baltimore with an AI image tool, owned by the school)"
  },
  "caseCard": {
-  "title": "Who is on the stairs?",
+  "title": "Who took the cupcake?",
   "slots": [
    {
     "id": "when",
     "label": "When?"
    },
    {
-    "id": "where",
-    "label": "Where?"
+    "id": "what",
+    "label": "Clue:"
    },
    {
     "id": "who",
@@ -65,10 +53,11 @@
  "scenes": [
   {
    "type": "hook",
-   "pic": "g2-bear-cover",
-   "alt": "Two boys in pajamas peek out a door at night. Something furry is on the stairs.",
-   "title": "The Bear on the Stairs",
-   "say": "It is late at night. Something is coming up the stairs! Read the story, find the clues, and solve the case.",
+   "pic": "g2-cup-cover",
+   "order": "G2-CUP",
+   "alt": "Abba, Eli and Shmuli smile at a plate of pink and green cupcakes. A white bunny peeks up.",
+   "title": "The Pink Cupcake",
+   "say": "A cupcake is missing. Who took it? A good detective finds who, what, where and when.",
    "button": "Open the case"
   },
   {
@@ -77,315 +66,342 @@
    "rows": [
     {
      "slot": "who",
-     "say": "Who did it? A person, an animal, anyone. If the story says he or it, ask: who is that?"
+     "say": "Who is a person. He points back to a name. It points back to a thing."
     },
     {
      "slot": "where",
-     "say": "Where? A place. When? A time, like late, tomorrow or at night."
+     "say": "Where is a place, like in the yard."
     },
     {
-     "slot": "glass",
-     "say": "The question may use other words. Think about what happened, then find the words that prove it."
+     "slot": "when",
+     "say": "When is a time, like in the morning."
     }
    ],
    "button": "Let's read",
    "pic": "magnifying-glass-wooden-handle",
-   "alt": "A magnifying glass with a dark wooden handle."
+   "alt": "A magnifying glass with a wooden handle."
+  },
+  {
+   "type": "page",
+   "title": "Quick review",
+   "pic": "g2-cup-review",
+   "order": "G2-CUP",
+   "alt": "Eli, a boy with curly hair, smiles in a red cap.",
+   "text": "Eli has a red cap. He likes it a lot.",
+   "ask": {
+    "q": "Who likes the red cap?",
+    "answer": "Eli",
+    "hint": "He points back to a name.",
+    "showWhy": "Eli has a red cap. He likes it. He is Eli.",
+    "kind": "review (Grade 1): who + he"
+   },
+   "picAfter": true
   },
   {
    "type": "watch",
-   "pic": "g2-bear-c1p1",
-   "alt": "A boy smiles in bed at night. His brother sleeps. A pear sits by the lamp.",
-   "text": "It was late. Eli was in bed. But he could not sleep. Tomorrow was his birthday! A pear sat by his bed for a snack.",
-   "say": "Watch me find when the story happens.",
+   "pic": "g2-cup-watch",
+   "order": "G2-CUP",
+   "alt": "Abba in an apron leans on the kitchen counter and smiles, thinking. A bowl and a muffin pan are by him.",
+   "text": "It was Friday. Abba was home. He had a big plan.",
+   "say": "Watch me find when, and who he is.",
    "demo": [
     {
-     "say": "When? I look for time words.",
-     "mark": "It was late."
+     "say": "When? I look for a time word.",
+     "mark": "Friday."
     },
     {
-     "say": "Late means late at night.",
-     "mark": "It was late."
+     "say": "Who is he? I look back for a name.",
+     "mark": "Abba"
     },
     {
-     "say": "Here is another time word: tomorrow is his birthday. So tonight is the night before his birthday!",
-     "mark": "Tomorrow was his birthday!"
-    },
-    {
-     "say": "And who could not sleep? It says he. He is Eli.",
-     "mark": "Eli|he"
+     "say": "So: on Friday, Abba had a big plan.",
+     "mark": "Friday.|Abba"
     }
    ],
    "fill": {
     "slot": "when",
-    "with": "late at night, before Eli's birthday"
+    "with": "Friday"
    }
   },
   {
    "type": "page",
-   "pic": "g2-bear-c1p2",
-   "alt": "A boy sits up in bed at night and stares at the open door.",
-   "text": "Creak. Creak. Something was on the stairs. Eli sat up in bed. He stared at the door. He was scared.",
+   "pic": "g2-cup-p1",
+   "order": "G2-CUP",
+   "alt": "Abba sets a plate of six cupcakes, three pink and three green, on a wooden bench.",
+   "text": "Abba made six cupcakes. Three were pink. Three were green. He set them on the bench.",
    "ask": {
-    "q": "Where was the something?",
-    "answer": "on the stairs",
-    "hint": "Where is a place. Look for a place word, like on or in.",
-    "slot": "where",
-    "kind": "find",
-    "showWhy": "On the stairs is a place."
-   }
-  },
-  {
-   "type": "page",
-   "pic": "g2-bear-c1p3",
-   "alt": "A boy in pajamas shakes his sleeping brother. Glasses sit by the lamp.",
-   "text": "Eli tiptoed to Shmuli's bed. He gave him a shake. “Shmuli! Wake up! There is something on the stairs!”",
-   "ask": {
-    "q": "Who woke Shmuli up?",
-    "answer": "Eli",
-    "trap": "Shmuli; or tapping 'He' without knowing who he is",
+    "q": "Who put the cupcakes on the bench?",
+    "answer": "Abba",
     "hint": "He points back to a name. Read the sentence before he.",
-    "kind": "he/it + other words",
-    "showWhy": "Eli went to Shmuli's bed. He gave him a shake. He is Eli.",
+    "showWhy": "Abba made them. He set them on the bench. He is Abba.",
+    "kind": "who + he, other words",
     "twin": {
-     "text": "Dov got a new ball. He gave it to Ari.",
-     "q": "Who shared with Ari?",
+     "text": "Dov had a big kite. He gave it to Ari.",
+     "q": "Who gave Ari a gift?",
      "answer": "Dov",
      "hint": "He points back to a name. Read the sentence before he."
     }
-   }
-  },
-  {
-   "type": "page",
-   "pic": "g2-bear-c1p4",
-   "alt": "Two boys peek out a door. A big brown furry shape is on the stairs.",
-   "text": "Shmuli put on his glasses. The boys peeked out the door. A big brown shape came up the stairs! Eli grabbed Shmuli's arm.",
-   "ask": {
-    "q": "What did the boys see? It is a clue!",
-    "answer": "A big brown shape",
-    "hint": "What is the thing the boys saw? Look for what came up.",
-    "clue": true,
-    "kind": "what (clue)",
-    "showWhy": "A big brown shape came up the stairs.",
-    "twin": {
-     "text": "Zev found a box. It had a red ribbon.",
-     "q": "What was on the box?",
-     "answer": "a red ribbon",
-     "also": [
-      "red ribbon"
-     ],
-     "hint": "It points back to a thing. What did it have?"
-    }
    },
    "picAfter": true
   },
   {
    "type": "page",
-   "pic": "g2-bear-c2p1",
-   "alt": "A big furry shape climbs dark stairs. Two scared boys look down.",
-   "text": "The shape had brown fur. It had a big round head. It was so big! “It's a bear!” said Eli. “A bear on our stairs!”",
+   "pic": "g2-cup-p2",
+   "order": "G2-CUP",
+   "alt": "Eli runs in from the yard and stares at the plate. One spot on it is empty.",
+   "text": "At lunch, Eli ran in from the yard. He went to the bench. One pink cupcake was gone!",
    "ask": {
-    "q": "Find another clue. What did the shape have?",
-    "answer": "brown fur",
+    "q": "When did Eli find out one was missing?",
+    "answer": "At lunch",
+    "hint": "When is a time. Find the words that tell when Eli ran in.",
+    "showWhy": "At lunch is a time. That is when.",
+    "slot": "when",
+    "fill": "at lunch",
+    "kind": "when, other words"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p3",
+   "order": "G2-CUP",
+   "alt": "Eli points at a dab of pink frosting on the plate. Pink drops lead out of the room.",
+   "text": "Eli looked at the plate. It had a dab of pink frosting. A pink trail went to the den.",
+   "ask": {
+    "q": "What was on the plate? It is a clue!",
+    "answer": "a dab of pink frosting",
     "also": [
-     "a big round head"
+     "pink frosting"
     ],
-    "hint": "A clue tells what something looks like. Look for what it had.",
+    "hint": "It points back to a thing. What did it have?",
+    "showWhy": "It is the plate. It had a dab of pink frosting.",
+    "slot": "what",
+    "fill": "pink frosting",
     "clue": true,
-    "kind": "what (clue)",
-    "showWhy": "The shape had brown fur and a big round head."
+    "kind": "what + it (clue)"
    },
    "picAfter": true
   },
   {
    "type": "page",
-   "pic": "g2-bear-c2p2",
-   "alt": "A boy in pajamas holds up a finger. His scared brother hides behind him.",
-   "text": "“Bears do not live on Maple Street,” said Shmuli. But his voice was very, very small.",
+   "pic": "g2-cup-p4",
+   "order": "G2-CUP",
+   "alt": "Shmuli sits on a round rug, reading a book. Eli peeks in at the door.",
+   "text": "Eli went into the den. Shmuli sat on the rug. He was reading a book.",
    "ask": {
-    "q": "Who said that bears do not live on Maple Street?",
-    "answer": "Shmuli",
-    "hint": "Look right after the talking marks. Who said it?",
-    "kind": "who said",
-    "showWhy": "The words after the talking marks say: said Shmuli."
+    "q": "Where was Shmuli?",
+    "answer": "on the rug",
+    "hint": "Where is a place. Find the words that tell where Shmuli sat.",
+    "showWhy": "Shmuli sat on the rug. That is a place.",
+    "kind": "where"
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p5",
+   "order": "G2-CUP",
+   "alt": "Shmuli shrugs and talks to Eli on the sofa.",
+   "text": "“Did you take a cupcake?” asked Eli. “Not me,” said Shmuli. “I only like the green ones.”",
+   "ask": {
+    "q": "What kind of cupcake does Shmuli like?",
+    "answer": "the green ones",
+    "also": [
+     "green ones"
+    ],
+    "hint": "Shmuli is the one talking. Find what he says he likes.",
+    "showWhy": "Shmuli says, “I only like the green ones.”",
+    "kind": "what + I, other words"
    }
   },
   {
    "type": "page",
-   "pic": "g2-bear-c2p3",
-   "alt": "A boy holds a pear out over the stairs. His brother peeks behind him.",
-   "text": "Shmuli grabbed the pear. “If it is a bear,” he said, “I will give it a pear.”"
-  },
-  {
-   "type": "page",
-   "pic": "g2-bear-c2p4",
-   "alt": "A boy with a pear stands at the top of the stairs. His brother hides by a chair.",
-   "text": "“Who is there?” called Shmuli. The bear did not speak. It just came up, step by step. Eli hid behind a chair.",
+   "pic": "g2-cup-p6",
+   "order": "G2-CUP",
+   "alt": "Eli points at a white bunny on the sofa. The bunny has pink on his nose.",
+   "text": "Then Eli spotted Hop, his pet. Hop sat on the sofa. He had pink on his nose!",
    "ask": {
-    "q": "Where was Eli when the shape came up?",
-    "answer": "behind a chair",
-    "hint": "Where is a place. Look for a place word, like behind or under.",
-    "kind": "find",
-    "showWhy": "Eli hid behind a chair."
-   },
-   "picAfter": true
-  },
-  {
-   "type": "suspects",
-   "title": "Who is on the stairs?",
-   "say": "Look at your clues. Who do you think it is?",
-   "choices": [
-    {
-     "id": "bear",
-     "pic": "brown-bear-catching-fish",
-     "say": "A real bear",
-     "reply": "Maybe! It had brown fur. But Shmuli said bears do not live on Maple Street."
-    },
-    {
-     "id": "dog",
-     "pic": "dog-sitting-on-grass",
-     "say": "A big dog",
-     "reply": "A dog can have brown fur. But the story says the shape was so big!"
-    },
-    {
-     "id": "abba",
-     "pic": "core-f-cast-abba",
-     "say": "Abba",
-     "reply": "Hmm! Abba is big. And the shape did not speak. Turn the page and find out."
-    }
-   ],
-   "defaultClues": [
-    "a big brown shape"
-   ],
-   "extraClues": [
-    "it did not speak"
-   ]
-  },
-  {
-   "type": "page",
-   "pic": "g2-bear-c3p1",
-   "alt": "A father in a robe holds a giant teddy bear. Two boys stare.",
-   "text": "Click! The light went on. There stood Abba, in his slippers! In his arms was a giant teddy bear.",
-   "ask": {
-    "q": "Who was on the stairs?",
-    "answer": "Abba",
-    "trap": "teddy bear (it was in his arms)",
-    "hint": "The teddy bear was in someone's arms. Who stood there?",
-    "slot": "who",
-    "fill": "Abba, with a giant teddy bear",
-    "kind": "who (puts the story together)",
-    "showWhy": "There stood Abba. The bear was in his arms."
-   },
-   "picAfter": true
-  },
-  {
-   "type": "page",
-   "pic": "g2-bear-c3p2",
-   "alt": "A father in a robe holds a teddy bear and says shh. Two boys smile.",
-   "text": "“Shh!” said Abba. “This bear is a surprise. It is for tomorrow! I had to hide it.” Eli's mouth hung open.",
-   "ask": {
-    "q": "When will Eli get the bear?",
-    "answer": "tomorrow",
-    "hint": "When is a time. When is the bear for?",
-    "kind": "when + other words",
-    "showWhy": "It is for tomorrow. Tomorrow is a when."
-   }
-  },
-  {
-   "type": "page",
-   "pic": "g2-bear-c3p3",
-   "alt": "A bunny sits on a giant teddy bear's head. Two boys and their father laugh.",
-   "text": "Then they saw Hop. He sat on top of the bear, like a hat. Shmuli began to grin. Then all of them did. Even Abba.",
-   "ask": {
-    "q": "Where was Hop sitting?",
-    "answer": "on top of the bear",
-    "hint": "He points back to a name. Who did they see?",
-    "kind": "he/it + where",
-    "showWhy": "They saw Hop. He sat on top of the bear.",
+    "q": "Who had pink on his nose?",
+    "answer": "Hop",
+    "hint": "He points back to a name. Read the sentence before he.",
+    "showWhy": "Hop sat on the sofa. He had pink on his nose. He is Hop.",
+    "clue": true,
+    "kind": "who + he (clue)",
     "twin": {
-     "text": "Mo saw the cat. It sat on his bed.",
+     "text": "Mo spotted the cat. It sat on his bed.",
      "q": "Where did the cat sit?",
      "answer": "on his bed",
      "hint": "It points back to the cat. Look for a place word."
     }
    },
-   "picAfter": true,
-   "title": "Hop is the boys' pet bunny."
+   "picAfter": true
+  },
+  {
+   "type": "suspects",
+   "title": "Who took the pink cupcake?",
+   "say": "Look at your clues. Who do you think it is?",
+   "defaultClues": [
+    "pink frosting"
+   ],
+   "extraClues": [
+    "one pink cupcake is gone"
+   ],
+   "choices": [
+    {
+     "id": "shmuli",
+     "pic": "g2-cup-sus-shmuli",
+     "say": "Shmuli",
+     "reply": "Shmuli said he only likes the green ones. The one that is gone is pink.",
+     "alt": "Shmuli shrugs with both hands up."
+    },
+    {
+     "id": "hop",
+     "pic": "g2-cup-sus-hop",
+     "say": "Hop",
+     "reply": "Good clue! Hop had pink on his nose. Turn the page.",
+     "alt": "A white bunny with one brown ear and pink on his nose."
+    },
+    {
+     "id": "abba",
+     "pic": "core-f-cast-abba",
+     "say": "Abba",
+     "reply": "Abba made the cupcakes. Why would he take one? Turn the page and see."
+    }
+   ]
   },
   {
    "type": "page",
-   "pic": "g2-bear-c3p4",
-   "alt": "Two boys hug a giant teddy bear with a pear. Their father smiles.",
-   "text": "Shmuli gave the pear to the bear. Eli hugged the bear. “Take care of him,” said Abba. “I will,” said Eli. “His name is Pear Bear!”"
+   "pic": "g2-cup-p8",
+   "order": "G2-CUP",
+   "alt": "Eli and a small bunny look up at the tall bench with the cupcakes on top.",
+   "text": "“Hop, did you take it?” asked Eli. But Hop is not big. He can not jump up on the bench.",
+   "ask": {
+    "q": "What can Hop not do?",
+    "answer": "jump up on the bench",
+    "hint": "He points back to Hop. What can he not do?",
+    "showWhy": "Hop is not big. He can not jump up on the bench.",
+    "kind": "what + he"
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p9",
+   "order": "G2-CUP",
+   "alt": "Abba walks in holding a plate with one pink cupcake. Eli, Shmuli and the bunny watch.",
+   "text": "Just then, Abba came in. He had a plate in his hand. On it was the pink cupcake!",
+   "ask": {
+    "q": "Who had the pink cupcake?",
+    "answer": "Abba",
+    "hint": "He and it point back. Who came in, and what was on the plate?",
+    "showWhy": "Abba came in. He had a plate. On it was the pink cupcake.",
+    "slot": "who",
+    "fill": "Abba",
+    "kind": "who + he + it, two sentences"
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p10",
+   "order": "G2-CUP",
+   "alt": "Abba holds the pink cupcake and points down the hall. Eli and Shmuli smile.",
+   "text": "“It is for Zeidy,” said Abba. “He is sick in bed. Pink is his best!”",
+   "ask": {
+    "q": "Who is the pink cupcake for?",
+    "answer": "Zeidy",
+    "also": [],
+    "hint": "Who is it for? Look at what Abba says.",
+    "showWhy": "Abba says, “It is for Zeidy.” He is sick, and pink is his best.",
+    "kind": "who, other words"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-cup-p11",
+   "order": "G2-CUP",
+   "alt": "Earlier: Abba mixes pink frosting. The bunny sits on a chair by him. The clock shows ten.",
+   "text": "Hop sat by Abba at ten. He got pink frosting on his nose. Then he hopped to the den.",
+   "ask": {
+    "q": "When did Hop get pink on his nose?",
+    "answer": "at ten",
+    "hint": "When is a time. Look for a time word.",
+    "showWhy": "Hop sat by Abba at ten. That is when he got pink on his nose.",
+    "kind": "when + he, two sentences"
+   },
+   "picAfter": true
   },
   {
    "type": "twins"
   },
   {
    "type": "because",
-   "pic": "g2-bear-c3p2",
-   "alt": "A father in a robe holds a teddy bear and says shh. Two boys smile.",
-   "q": "Who was on the stairs? Say it with proof.",
+   "pic": "g2-cup-p3",
+   "alt": "Eli points at a dab of pink frosting on the plate. Pink drops lead out of the room.",
+   "q": "Who took the pink cupcake? Say it with proof.",
    "answers": [
     {
-     "t": "Abba was on the stairs",
+     "t": "Abba took the pink cupcake",
      "ok": true
     },
     {
-     "t": "A real bear was on the stairs",
-     "why": "It was a teddy bear, in Abba's arms."
+     "t": "Hop took the pink cupcake",
+     "why": "Hop is not big. He can not jump up on the bench."
     },
     {
-     "t": "Shmuli was on the stairs",
-     "why": "Shmuli was at the top, with the pear."
+     "t": "Shmuli took the pink cupcake",
+     "why": "Shmuli only likes the green ones."
     }
    ],
    "proofs": [
     {
-     "t": "There stood Abba, in his slippers!",
+     "t": "“It is for Zeidy,” said Abba.",
      "ok": true,
-     "why": "The light went on, and there stood Abba."
+     "why": "Abba says the cupcake is for Zeidy."
     },
     {
-     "t": "The shape had brown fur.",
-     "why": "True, but a teddy bear has brown fur too."
+     "t": "He had pink on his nose!",
+     "why": "That tells about Hop’s nose. It does not say who has the cupcake."
     },
     {
-     "t": "Eli hid behind a chair.",
-     "why": "That tells where Eli was."
+     "t": "He was reading a book.",
+     "why": "That is about Shmuli, not the cupcake."
     }
    ]
   },
   {
    "type": "solved",
    "say": "Case solved!",
-   "pic": "g2-bear-c3p1",
-   "alt": "A father in a robe holds a giant teddy bear. Two boys stare."
+   "pic": "g2-cup-p10",
+   "alt": "Abba holds the pink cupcake and points down the hall. Eli and Shmuli smile."
   },
   {
    "type": "case",
-   "title": "New case: The Robot Rabbit",
-   "pic": "g2-robot-c2p4",
-   "alt": "Two boys put a tin-can robot bunny in a basket. A real bunny hides behind it.",
-   "text": "“He needs a name,” said Shmuli. “Robo-Hop!” said Dov. They set him in the basket. Hop hid behind the basket. No one saw him.",
+   "title": "New case: The Lost Hat",
+   "pic": "g2-cup-case",
+   "order": "G2-CUP",
+   "alt": "A boy finds his blue cap on a bench in the yard.",
+   "unseen": true,
+   "text": "Zev lost his hat. It was not in his room. He ran to the yard. It was on the bench!",
    "asks": [
     {
-     "q": "Who named the robot?",
-     "answer": "Dov",
-     "trap": "Shmuli (he only said it needs a name)",
-     "hint": "Who said the name? Look at the words right after it.",
+     "q": "Who ran to the yard?",
+     "answer": "Zev",
+     "hint": "He points back to a name. Read back to find it.",
+     "showWhy": "Zev lost his hat. He ran to the yard. He is Zev.",
      "slot": "who",
-     "kind": "who said + other words",
-     "showWhy": ""
+     "icon": "who",
+     "label": "Who?",
+     "kind": "who + he"
     },
     {
-     "q": "Where did the real Hop go?",
-     "answer": "behind the basket",
-     "trap": "in the basket (that is the robot)",
-     "hint": "The robot is in the basket. Look for a place word for the real Hop.",
+     "q": "Where was the hat?",
+     "answer": "on the bench",
+     "hint": "It points back to the hat. Look for a place word.",
+     "showWhy": "It was on the bench. It is the hat.",
      "slot": "where",
-     "kind": "where + trap",
-     "showWhy": ""
+     "icon": "where",
+     "label": "Where?",
+     "kind": "where + it"
     }
    ],
    "picAfter": true
@@ -399,7 +415,8 @@
    "pic": "striped-kite-with-tail",
    "alt": "A striped kite with a long tail high in the sky.",
    "picAfter": true,
-   "text": "On Sunday, Dov and Zev ran to the pond. Zev had a big kite. He let it go up, up, up!",
+   "unseen": true,
+   "text": "It was Sunday. Dov and Zev ran to the pond. Zev had a kite. He let it go up!",
    "asks": [
     {
      "q": "Who let the kite go up?",
@@ -411,20 +428,22 @@
     },
     {
      "q": "When did Zev fly his kite?",
-     "answer": "On Sunday",
+     "answer": "Sunday",
      "slot": "when",
      "icon": "when",
      "label": "When?",
-     "kind": "when"
+     "kind": "when, two sentences",
+     "also": [
+      "It was Sunday"
+     ]
     }
-   ],
-   "unseen": true
+   ]
   },
   {
    "type": "done",
-   "say": "You are a story detective!",
-   "pic": "g2-bear-c3p3",
-   "alt": "A bunny sits on a giant teddy bear. Two boys and their father laugh."
+   "say": "You found who, what, where and when!",
+   "pic": "g2-cup-cover",
+   "alt": "Abba, Eli and Shmuli smile at a plate of pink and green cupcakes. A white bunny peeks up."
   }
  ],
  "nextDay": {
@@ -444,7 +463,7 @@
     "slot": "what",
     "icon": "what",
     "label": "What?",
-    "kind": "what + it, two sentences"
+    "kind": "what + it, other words"
    },
    {
     "q": "Where did Eli put the boat?",
@@ -452,57 +471,34 @@
     "slot": "where",
     "icon": "where",
     "label": "Where?",
-    "kind": "where, other words"
+    "kind": "where + it, other words"
    }
   ]
  },
- "credits": [
-  "Story pictures, cast cards: Tashbar art library, made for Tashbar Baltimore with an AI image tool, owned by the school.",
-  "Brown bear photo: Christoph Strässler, CC BY-SA 2.0, via Wikimedia Commons (art library: brown-bear-catching-fish)."
- ],
- "gates": {
-  "g1_skill": 4,
-  "g2_learningNotInstructions": 4,
-  "g3_understandsRightAway": 3,
-  "g4_clearWords": 2,
-  "g5_noConfusion": 3,
-  "g6_flow": 4,
-  "g7_realTeaching": 4,
-  "g8_fairContent": 3,
-  "g9_graphics": 3,
-  "g10_interesting": 4,
-  "g11_connection": 4,
-  "g12_independentProof": 3,
-  "mustHaves": {
-   "chromebook": null,
-   "readingLoad": null,
-   "rewards": null,
-   "reviewDecision": "yes",
-   "versions": "yes",
-   "safety": "yes",
-   "kodeshFlagged": "Sukkos/challah: routine, flag for normal review",
-   "beforeAfter": null,
-   "testedHonestly": "nothing tested yet on the 'after'"
-  },
-  "scoredBy": "fresh reviewer (re-check)",
-  "scoredVersion": 5,
-  "date": "2026-12-14",
-  "notes": {
-   "g4_clearWords": "Still over limits: 11 of 14 story screens exceed 20 words or an 8-word sentence (e.g. watch 25, Hop page 25/10-word sentence, Pear Bear 26, pear page 13-word sentence).",
-   "g5_noConfusion": "Because tile fixed (Shmuli at top of stairs); Hop now introduced on his page by a title line.",
-   "g9_graphics": "Robot, chair, Hop pictures now picAfter. But the alt on the 'What did the boys see?' page says 'a big brown furry shape is on the stairs' (gives the answer) and the next page alt says 'furry'; kite picture is striped, text says red.",
-   "g12_independentProof": "Check is still two direct matches (Zev after 'He', 'On Sunday'); next-day the same."
-  },
-  "wrongAnswers": [],
-  "mustFix": [
-   "Cut story pages to 20 words and sentences to 8 (Bear pages known open exception, but Robot/check/Hop pages and others also over)",
-   "Check/next-day: ask an other-words or across-sentence question, not a name/time match"
-  ],
-  "fixedAfterScoring": [
-   "Alt text on the clue pages: pictures now show only after he answers.",
-   "Check kite text says \"a big kite\" (picture is striped)."
-  ]
+ "pictures": {
+  "order": "G2-CUP",
+  "prompts": {
+   "g2-cup-p1": "Abba, smiling, sets a big plate with six cupcakes (three pink, three green frosting) on a long wooden bench in a sunny kitchen. Eli and Shmuli are not in the picture.",
+   "g2-cup-p2": "Eli (curly hair, blue kippah) runs in from the back yard at midday and stops at the kitchen bench, mouth open: the plate now has five cupcakes and one empty spot.",
+   "g2-cup-p3": "Close up: Eli bends over the plate and looks at a small dab of pink frosting in the empty spot. A thin trail of tiny pink drips leads across the floor toward a doorway.",
+   "g2-cup-p4": "A cozy den: Shmuli (round glasses, green kippah, striped shirt) sits cross-legged on a round rug, reading a book. Eli stands in the doorway. A sofa against the wall.",
+   "g2-cup-p5": "Shmuli looks up from his book and shakes his head, hands up, as Eli asks him. No cupcakes in the picture.",
+   "g2-cup-p6": "Hop, the small white bunny with one brown ear, sits on the sofa cushion with a little dab of pink frosting on his nose. Eli points at him, eyebrows up.",
+   "g2-cup-p8": "Back in the kitchen: tiny Hop sits on the floor looking up at the tall bench with the plate far above him. Eli kneels beside him, thinking.",
+   "g2-cup-p9": "Abba walks into the kitchen holding a small plate with one pink cupcake. Eli and Shmuli turn to look; Hop sits at their feet.",
+   "g2-cup-p10": "Abba, kind and smiling, holds a small plate with one pink-frosted cupcake and points toward the hallway (to Zeidy’s room); Eli and Shmuli look up at him, surprised and happy. Warm home kitchen.",
+   "g2-cup-p11": "Flashback in a soft round vignette: earlier that morning Abba whisks pink frosting in a bowl and Hop the pet bunny sits on a chair beside him, a dab of pink frosting on his nose; a clock on the wall shows ten o’clock (hands only, no numbers).",
+   "g2-cup-case": "Zev, a new boy about 7 (short brown hair, navy kippah, tzitzis), finds his blue hat sitting on a wooden bench in a sunny back yard and grins.",
+   "g2-cup-cover": "Book cover: Abba, Eli and Shmuli in a sunny kitchen around a plate of pink and green cupcakes, one empty spot on the plate; Hop the bunny peeks over the bench edge. Leave calm space at the top for a title added by the app (no words in the picture).",
+   "g2-cup-review": "Eli (curly hair, blue kippah) proudly wears a red baseball cap and smiles.",
+   "g2-cup-watch": "Friday morning in the Peretz kitchen: Abba in an apron, a mixing bowl and a muffin tin on the counter, a thoughtful 'big plan' smile.",
+   "g2-cup-sus-shmuli": "Shmuli (round glasses, green kippah) shrugs with both hands up, innocent face; plain light background (suspect card).",
+   "g2-cup-sus-hop": "Hop the small white bunny with one brown ear, a dab of pink frosting on his nose, looking innocent; plain light background (suspect card)."
+  }
  },
+ "credits": [
+  "Story pictures, cast cards: Tashbar art library, made for Tashbar Baltimore with an AI image tool, owned by the school (order G2-CUP)."
+ ],
  "from1": {
   "lessonId": "READ.COMP.L03.05",
   "title": "Who, What, Where, When",
@@ -510,8 +506,35 @@
   "sourceVersion": "tashbar-app main @ 77e18a0, 2026-12-12",
   "seenHow": "source only + opening screen in the app's local made-up-boy mode; no live playthrough (no approved test student yet)"
  },
- "pictures": {
-  "note": "Every screen has a picture, all from the school art library: the Bear on the Stairs book's own pictures (story pages, solved and done), the Robot Rabbit and Missing Clue book pictures for the new cases, a magnifying glass on the tip, and on the suspects screen one picture per choice (a real brown bear photo, Hop's cast card, Abba's cast card). Nothing to order.",
-  "orders": []
+ "gates": {
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 3,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 3,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 4,
+  "scoredBy": "fresh reviewer",
+  "scoredVersion": 6,
+  "notes": "All marked answers match text. Questions: 11 need he/it/other words/two sentences, 3-4 direct match (p2 when, p4 where, p10 for Zeidy, p5 semi). Limits and decodable breaks below. Pictures not yet made; judged from alts.",
+  "wrongAnswers": [],
+  "mustFix": [
+   "App labels (review, clue, Watch me) are not Unit 1 decodable; story text is. Decide if labels count.",
+   "Tomorrow's case picture shows a toy boat on a table, not in a tub (picture after answer; alt is true).",
+   "Shmuli is on the rug on one page and on the sofa in the next picture."
+  ],
+  "fixedAfterScoring": [
+   "Case and check texts at most 20 words.",
+   "Review picture shows after he answers.",
+   "Because screen uses the plate-clue picture; done screen uses the cover.",
+   "Hints no longer give a word of the answer; tip examples are not answers.",
+   "Shmuli hint fixed; tip says he = name, it = thing.",
+   "Because tile reason rules it out by the text."
+  ]
  }
 }

@@ -5,14 +5,19 @@
   "subject": "Reading",
   "grade": "2",
   "unit": "Unit 1 · Story Detectives",
-  "title": "Who is on the stairs? Who, what, where, when",
+  "title": "Who took the pink cupcake? Who, what, where, when",
   "from1": "READ.COMP.L03.05 “Who, What, Where, When”",
-  "version": 5,
+  "version": "6",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (Witness Notes), not built",
   "ready": "",
-  "summary": "He reads a real Grade 2 picture book from the school library, The Bear on the Stairs, as a detective. He answers who, what, where and when when the question uses different words, the story says he or it, or the answer is on another page. He collects clues, picks a suspect, then solves a new case and a last case alone.",
+  "summary": "He reads a new short Grade 2 mystery, The Pink Cupcake, as a detective. Every page is decodable for Unit 1 (at most 20 words a page, 8 a sentence). He answers who, what, where and when, and proves each answer from the page, often by working out who “he” or “it” is.",
   "changes": [
+   "Version 6 (14 Dec 2026):",
+   "New book: The Pink Cupcake, a Unit 1 mystery with Eli, Shmuli, Abba and Hop the bunny. It has clues, a suspect screen whose replies match the text, and a twist: the cupcake was for Zeidy, who is sick. It replaces the Bear book (which had air/are/ear words and long pages).",
+   "All 16 pictures drawn for it from the HoS image account, checked against the order and the picture rules. Pictures that show an answer appear only after he answers.",
+   "New last case (Zev and Dov at the pond) and tomorrow's case (Eli's boat). Together with the case they cover who, what, where and when.",
+   "Honest count: 16 of 17 questions need “he”, “it”, other words or two sentences. Only “Where was Shmuli?” is a direct match.",
    "Version 5 (outside audit, 14 Dec 2026):",
    "No clicking through: after two misses the answer is shown, and later he gets a short new text with the same move (he or it) that he must do on his own.",
    "Every practice question is scored on the first try; reviewers see “first try: x of y” on the done screen.",
@@ -38,14 +43,10 @@
    "The balance chip in the real app (required). The preview does not touch balances."
   ],
   "open": [
-   "The preview still uses The Bear on the Stairs, which has air/are/ear words (stairs, bear, chair, pear) and pages over 20 words. It stays only until the G2-CUP pictures arrive; then “The Pink Cupcake” (lessons/T-0001-next-pink-cupcake.json, already written and checked) takes its place.",
-   "Spoiler, while the Bear book stays: it has its own lesson (READ.LIT.L03.04). This goes away with The Pink Cupcake.",
-   "Needs a fresh reviewer (a different session) to score all 12 gates on version 5 and check every answer.",
-   "Twin questions are short texts with no picture.",
-   "Not yet on the full 2.0 standard (STANDARD.md): 8-12 practice items in 3 levels, mixed review, a 6-item check with a second set, and the new stage look.",
-   "Read-to-me uses the computer’s voice in the preview.",
-   "Review game: Witness Notes is proposed, not built.",
-   "The next version (Pink Cupcake, a new Unit 1 mystery) is written and checked; it waits on 16 pictures ordered from the HoS image account (2 prompts corrected today)."
+   "Shmuli sits on the rug on one page and on the sofa on the next (he moved; the text does not say so).",
+   "The 16 pictures go into the art library in the next art batch.",
+   "Not yet on the full 2.0 standard or the new stage look.",
+   "Scored by a fresh reviewer on version 6 (scores in Builder's notes); a few small points it raised are fixed after scoring and listed there."
   ],
   "before": {
    "teach": {
@@ -162,15 +163,15 @@
   "after": {
    "teach": {
     "img": "shots/T-0001-after-teach.png",
-    "note": "Watch me, once: the time words light up (late, tomorrow), then who “he” is. When? fills on his case card."
+    "note": "Watch me, once: “It was Friday. Abba was home.” The time and the name light up, then “he” is Abba. When? fills on his case card."
    },
    "practice": {
     "img": "shots/T-0001-after-practice.png",
-    "note": "His first try, in the real book page and picture: Where was the something? The Where? spot fills."
+    "note": "Who put the cupcakes on the bench? He works out that “he” is Abba and taps Abba. The picture shows only after he answers."
    },
    "miss": {
     "img": "shots/T-0001-after-miss.png",
-    "note": "Who woke Shmuli up? He tapped Shmuli. The hint teaches the move: He gave him a shake. Who is he? Look at the sentence before."
+    "note": "He tapped a word that is not the answer. The hint teaches the move: “he” points back to a name in the sentence before."
    },
    "check": {
     "img": "shots/T-0001-after-check.png",
