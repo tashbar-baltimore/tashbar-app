@@ -9,14 +9,18 @@
 - Two fresh reviews (2/5, then 3/5); all 26 points fixed in the design page. Big change: the far cliff is in view; each gap has a random width and its own plank size, so nothing can be counted.
 
 ## Gate 2 in progress (2026-12-14)
-- src/GameSkyUI.html: the 2D canvas world is deleted; new 3D world on the kit (islands, crane, beam cut to his number, misses short/long with the glowing piece, the Great Gap finale with lanterns and rainbow, flat fallback, ramp + reviewOk keep the last 3 stones on his level).
-- Core: world.answer res now carries `his` (what he typed). Kit: new `rope` texture (game-tex-rope.webp).
-- Look harness: tools/screens/sky-bridges.js OUTDIR [levels] [ways].
+- src/GameSkyUI.html: the 2D canvas world is deleted; new 3D world on the kit (floating islands, builder's cart, beam cut to his number in lacquered blue/gold planks, misses short/long with the glowing piece, the Great Gap finale with lanterns and rainbow on granite piers, flat fallback, ramp + reviewOk keep the last 3 stones on his level).
+- Core: world.answer res now carries `his` (what he typed). Kit: `rope` texture id (file game-tex-rope.webp).
+- Look harness: tools/screens/sky-bridges.js OUTDIR [levels] [ways] (normal, calm, slow, monkey).
+- look6 (A2, A6): no page errors; plain meshes 0 (Look A); Chromebook software-3D 9-12 fps, calls 184/250, tris 10k; phone 27-40 fps.
+- Fixed from pictures: dark/black planks (light lacquer + emissive floor), untextured model parts painted, the crane read as a gallows (now a plank cart), brick piers now granite.
+- Art and sound orders: docs/games/designs/G-E1G-art-orders.md (NOT SENT yet; stand-ins in the game).
 
 ## NEXT (exact)
-1. Run the look harness, look at every picture, fix what is wrong (first run found the missing rope texture).
-2. Gate 2 (rest): build the 30-second sample in src/GameSkyUI.html on the kit (src/GameKitStage.html, Look A): near cliff, crane, plate, keypad, beam cut to the typed number, two-colour planks, land/settle, wrong = short/long with the gap glowing, camera dolly to the next gap. Server: GameSky.js skill tags per the design's rung table, new A7 and FX levels, masters per rung.
-3. Look harness tools/screens/sky-bridges.js: frames tap→motion, greyscale scenes, monkey run.
+1. Check look7 (normal, slow, monkey): no errors, monkey 5 min clean, slow run usable.
+2. Fresh gate-2 reviewer plays the sample (pictures + video) with the gate-5 briefs: fun 5, feel 5, broccoli test. Fix what it finds.
+3. Send the art orders by email (GAME-ART format).
+4. Gate 3: server changes in src/GameSky.js (level order per ladder, A7, FX, practices L02.*, FX target 2500) + tests (games.js, gameduel.js, dailyplan.js pin A1..S2), migration test; boss core change; C-FLOW handoff.
 
 ## Decided and why
 - Rebuild, not polish: the old mechanic fails D1 ("type, a stone appears"); the 2D canvas fails Look A / TASTE 22, 24.
@@ -24,8 +28,7 @@
 - K-1 rungs stay with the K-1 math games.
 
 ## Open
-- New art orders (beam lacquer planks, island underside, cloud sea): write docs/games/designs/G-E1G-art-orders.md at gate 2. Art never blocks: kit stand-ins until then.
-- Three new sound clips (saw zip, wood thunk, chord).
+- Art orders written, not sent (docs/games/designs/G-E1G-art-orders.md). Try game-island-2 and game-plank-2 models.
 
 ## Checks
 - `node tests/run.js` single parts: tests/lib/games.js (game core), tests/lib/gamecheck.js (ladder order).
