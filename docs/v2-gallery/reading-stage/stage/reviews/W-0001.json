@@ -1,0 +1,165 @@
+{
+ "reviewer": "independent, not the author",
+ "date": "2026-12-14",
+ "answers": [
+  "Scene 15 (Avrumi price signs): right answer 'Avrumi puts up the price signs.' does not cover 'writes the price signs' or 'fixes a wrong price'. Doubtful. Suggest 'Avrumi takes care of the price signs.' or 'Avrumi makes the price signs.'",
+  "Scene 23 set 2 item 6 (Dovid sefarim): 'Dovid puts the sefarim in order.' leaves 'wipes the shelves' mostly out. Doubtful. Suggest 'Dovid tidies the sefarim shelf.'",
+  "Scene 11 card 'Tzvi Hirsch gets the bakery ready for Shabbos.' marked just right: details say nothing about Shabbos (inference). Doubtful; safer to drop it or add 'for Shabbos' to a detail.",
+  "Scene 23 set 1 items 4 and 6 ('for the trip') and set 2 item 3 ('after the snow'): the details never say trip or snow, so 'right' covers more than the three details. Mild; add the word to a detail (e.g. 'Avrumi packs a snack for the trip').",
+  "Scene 16 write (Binyamin) rejects good answers: 'Binyamin bakes.../helps in the kitchen/cooks/works with the ingredients' ('bakes' and 'helps' and 'cooks' are not in the key list; 'bake' only matches whole word). Add bakes, helps, kitchen, cooks, prepares already ok.",
+  "Scene 20 write (Yehuda) rejects good answers: 'Yehuda boxes the rugelach', 'Yehuda prepares the rugelach boxes', 'Yehuda makes the boxes', 'Yehuda wraps the rugelach'. Add boxes, prepares, makes, wraps, rugelach.",
+  "Scene 17 write (Dovid) rejects 'Dovid helps customers.' / 'Dovid takes orders.' for min 4 words (they are 3, with the unclear tip 'Say a bit more'), and 'Dovid works at the counter.' for no key word. Lower min to 3 for all writes or accept more words.",
+  "Scene 21 topic key rejects 'The Crew makes Shabbos.' / 'The Crew bakes challah.' ('bakes', 'makes' missing). Add bakes, makes, challah, busy.",
+  "Scene 18 tapone: the 'wrote' sentence is by Binyamin about Yehuda's trays; the details are Yehuda's. Confusing but answer is right. Also 'It has no end mark.' is a throwaway decoy with a period shown.",
+  "Scene 21 headline 'The Crew Bakes for Shabbos' is slightly untrue (they help, not bake); distractors 'My Favorite Color' / 'Bikes and Buses' are absent-from-text decoys (CLAUDE.md rule against label tasks done by looks alone). Closing and strip decoys are also obvious.",
+  "Verified right: scene 3 (small covers 1 = sweeps), 4-5 worked, 6, 7, 9, 10, 19 build orders form correct sentences; whosright (scene 8) right; warm-up tapone right; mixed review right; scene 12, 13, 14 and their spares right; checkset small 'covers' indexes all match the detail; big choices all too broad; sortfit bins correct."
+ ],
+ "lines": [
+  {
+   "now": "Build one sentence for Dovid. Who goes first.",
+   "better": "Build one sentence for Dovid. Start with who it is about."
+  },
+  {
+   "now": "Step 3. Who? Abba. Who goes first.",
+   "better": "Step 3. Who is it about? Abba. I put who first."
+  },
+  {
+   "now": "Too big covers things that are not there.",
+   "better": "Too big talks about things that are not in the list."
+  },
+  {
+   "now": "Too small leaves details out in the rain.",
+   "better": "Too small leaves some details out in the rain."
+  },
+  {
+   "now": "Binyamin wrote an umbrella sentence. What went wrong?",
+   "better": "Binyamin wrote this umbrella sentence for Yehuda's jobs. What is wrong with it?"
+  },
+  {
+   "now": "Say a bit more. Who does what?",
+   "better": "Write a little more. Tell who, and what he does. (at least 3 words)"
+  },
+  {
+   "now": "Look again. It names only the trays.",
+   "better": "Look again. It tells about only one job, the trays."
+  },
+  {
+   "now": "Last one together. No help this time.",
+   "better": "Last one together. The words will not light up this time."
+  },
+  {
+   "now": "The Crew Bakes for Shabbos",
+   "better": "The Crew Helps at the Bakery"
+  },
+  {
+   "now": "Dovid is right. Eggs, flour and mixing all make the batter.",
+   "better": "Dovid is right. Eggs, flour and mixing are all part of making the batter."
+  },
+  {
+   "now": "At home: tell your family one umbrella sentence about your Friday. Then tell three details.",
+   "better": "At home: tell your family one umbrella sentence about your Friday. Then tell three details it covers."
+  }
+ ],
+ "content": [
+  "Boys and men only: pass (Crew, Abba, brothers). Pictures not seen here; check the cast pics and bakery art show only boys and men, and the 'people in line' are not shown as women.",
+  "Frum family life and kosher: pass (challah, rugelach, shul, sukkah, siddurim, sefarim).",
+  "No Divine Name: pass.",
+  "Minor: 'Abba' is used for Abba Gold in the hook but as a generic father in check items; clarify whose Abba (e.g. 'Tzvi Hirsch's Abba') to avoid confusion.",
+  "Check items drift away from the bakery (chess, snow, fish), so the story is not same-first-to-last; harmless for a check but see hook row."
+ ],
+ "standard": {
+  "skill": {
+   "result": "PASS",
+   "why": "'I can write a topic sentence that covers every detail' stated on the tip screen; check and big moment prove it."
+  },
+  "hook": {
+   "result": "PASS",
+   "why": "Bakery Friday with Avrumi's newsletter runs through to the big moment and done screen; check items leave the bakery."
+  },
+  "review": {
+   "result": "PASS",
+   "why": "One warm-up screen, 2 items, builds on big idea and details."
+  },
+  "teach": {
+   "result": "PASS",
+   "why": "Tip, a watch-me umbrella demo and 2 worked examples with why before any solo answer."
+  },
+  "together": {
+   "result": "PASS",
+   "why": "4 builds plus a Who's right with hints 2,1,0,0 fading."
+  },
+  "practice": {
+   "result": "PASS",
+   "why": "About 13 items (4 sort, 4 umbrella, 3 write, 1 what-went-wrong, 1 fix) in 3 levels; right at the Gr 4-5 line of 12, and the 4 umbrella items are the same form."
+  },
+  "big": {
+   "result": "PASS",
+   "why": "5-step newsletter paragraph; off-topic strips fall out 'wet'. Steps 3 and 4 are easy obvious-decoy taps."
+  },
+  "mistakes": {
+   "result": "PASS",
+   "why": "Every wrong choice has a why; misses add spare items. Write tips are specific, though some good answers are wrongly rejected."
+  },
+  "mixed": {
+   "result": "PASS",
+   "why": "4 items mixing sentences, capitals, big/small and fit; only 1 is today's skill."
+  },
+  "check": {
+   "result": "PASS",
+   "why": "6 items, silent, pass 5 of 6, second set on a fail."
+  },
+  "walkaway": {
+   "result": "PASS",
+   "why": "The Crew's newsletter paragraph he built, plus an at-home line."
+  },
+  "pictures": {
+   "result": "PASS",
+   "why": "Umbrella/case card art on practice screens and real art on hook, warm-up, big, done; scene 18 has alt but no pic and several build/practice screens rely on the same umbrella picture."
+  },
+  "words": {
+   "result": "FAIL",
+   "why": "Mostly short and warm, but several lines are unclear ('Who goes first', 'covers things that are not there', scene 18 setup) and the answer keys reject good answers; fix before ship."
+  }
+ },
+ "minutes": "about 15-18 (about 45 interactions, 4 typed sentences)",
+ "scores": {
+  "clear skill": {
+   "score": 5,
+   "why": "One 'I can' skill, repeated and proven."
+  },
+  "builds on before": {
+   "score": 4,
+   "why": "Warm-up and buildsOn name the big idea and details lesson."
+  },
+  "teaches before asking": {
+   "score": 4,
+   "why": "Demo and two worked examples precede answers; worked step 3 wording is thin."
+  },
+  "worked examples with why": {
+   "score": 4,
+   "why": "Three steps with why for both; second explains why not the small one."
+  },
+  "guided practice with fading help": {
+   "score": 4,
+   "why": "Hints 2,1,0,0 and Who's right; good fade."
+  },
+  "enough varied practice": {
+   "score": 4,
+   "why": "Sort, drag, build, type, spot-the-error; umbrella items are same form."
+  },
+  "a real big moment": {
+   "score": 3,
+   "why": "Real newsletter product, but steps 2-4 are easy taps with obvious decoys."
+  },
+  "honest check": {
+   "score": 4,
+   "why": "Silent, 5 of 6, second set; 'right' wording in a few items goes beyond details."
+  },
+  "words a kid understands": {
+   "score": 3,
+   "why": "Simple vocabulary, but a few unclear asks and over-strict write keys."
+  }
+ },
+ "verdict": "Solid, near ready: fix 3 doubtful right answers (scenes 15, 23 sefarim, 11), widen the write keys and the 3-word minimum, and reword the unclear lines.",
+ "fixed": "All 3 doubtful answers, the write keys, the 3-word minimum and all 11 line rewrites were applied 2026-12-14; bot replayed to the end, 0 errors."
+}

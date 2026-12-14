@@ -107,10 +107,10 @@
      "say": "It must cover every detail."
     },
     {
-     "say": "Too small leaves details out in the rain."
+     "say": "Too small leaves some details out in the rain."
     },
     {
-     "say": "Too big covers things that are not there."
+     "say": "Too big talks about things not in the list."
     }
    ],
    "pic": "w48-umbrella",
@@ -208,7 +208,7 @@
      "piece": "makes the bread at the bakery."
     },
     {
-     "say": "Step 3. Who? Abba. Who goes first.",
+     "say": "Step 3. Who is it about? Abba. I put who first.",
      "piece": "Abba",
      "first": true
     },
@@ -222,7 +222,7 @@
   {
    "type": "build",
    "title": "Together: Dovid's jobs",
-   "say": "Build one sentence for Dovid. Who goes first.",
+   "say": "Build one sentence for Dovid. Start with who it is about.",
    "details": [
     "Dovid counts the coins.",
     "He gives back change.",
@@ -283,7 +283,7 @@
      "pic": "core-c45-cast-dovid",
      "t": "Tzvi Hirsch makes the cake batter.",
      "ok": true,
-     "why": "Dovid is right. Eggs, flour and mixing all make the batter."
+     "why": "Dovid is right. Eggs, flour and mixing are all part of making the batter."
     }
    ],
    "part": "Try it together"
@@ -313,7 +313,7 @@
   {
    "type": "build",
    "title": "Together: Avrumi's jobs",
-   "say": "Last one together. No help this time.",
+   "say": "Last one together. No words will light up this time.",
    "details": [
     "Avrumi carries the bags.",
     "He walks them to each house.",
@@ -364,7 +364,7 @@
      "That is about the whole day, not his jobs."
     ],
     [
-     "Tzvi Hirsch gets the bakery ready for Shabbos.",
+     "Tzvi Hirsch cleans up at the end of the day.",
      1,
      "Also just right: all three jobs."
     ]
@@ -568,7 +568,7 @@
    ],
    "choices": [
     {
-     "t": "Avrumi puts up the price signs.",
+     "t": "Avrumi takes care of the price signs.",
      "fit": "right",
      "why": "Yes! It covers all three."
     },
@@ -625,7 +625,7 @@
     "He measures the sugar.",
     "He cracks the eggs."
    ],
-   "min": 4,
+   "min": 3,
    "max": 14,
    "keys": [
     {
@@ -648,7 +648,15 @@
       "getting",
       "gets",
       "prepares",
-      "mix"
+      "mix",
+      "bakes",
+      "helps",
+      "cooks",
+      "boxes",
+      "prepares",
+      "makes",
+      "serves",
+      "works"
      ],
      "tip": "Tell the one job all three share."
     }
@@ -684,7 +692,7 @@
     "He finds the right challah.",
     "He puts it in a bag."
    ],
-   "min": 4,
+   "min": 3,
    "max": 14,
    "keys": [
     {
@@ -705,7 +713,15 @@
       "fills",
       "packs",
       "sells",
-      "gives"
+      "gives",
+      "bakes",
+      "helps",
+      "cooks",
+      "boxes",
+      "prepares",
+      "makes",
+      "serves",
+      "works"
      ],
      "tip": "Tell the one job all three share."
     }
@@ -734,8 +750,7 @@
    "type": "tapone",
    "part": "What went wrong?",
    "title": "What went wrong?",
-   "alt": "Friday morning in a kosher bakery",
-   "say": "Binyamin wrote an umbrella sentence. What went wrong?",
+   "say": "Binyamin wrote this sentence for Yehuda's jobs. What is wrong with it?",
    "items": [
     {
      "details": [
@@ -755,7 +770,7 @@
      ],
      "a": "It covers only one job.",
      "why": {
-      "It is too big.": "Look again. It names only the trays.",
+      "It is too big.": "Look again. It tells only one job, the trays.",
       "It has no end mark.": "It has a period. Count the jobs it covers."
      }
     }
@@ -793,7 +808,7 @@
     "He puts in the rugelach.",
     "He tapes each box shut."
    ],
-   "min": 4,
+   "min": 3,
    "max": 14,
    "keys": [
     {
@@ -811,7 +826,15 @@
       "ready",
       "boxes up",
       "fills",
-      "gets"
+      "gets",
+      "bakes",
+      "helps",
+      "cooks",
+      "boxes",
+      "prepares",
+      "makes",
+      "serves",
+      "works"
      ],
      "tip": "Tell the one job all three share."
     }
@@ -852,7 +875,7 @@
    "pic": "w48-g4u1-opener",
    "topic": {
     "say": "Step 1. Write the umbrella sentence for the whole Crew's Friday.",
-    "min": 4,
+    "min": 3,
     "max": 14,
     "keys": [
      {
@@ -875,7 +898,10 @@
        "works",
        "worked",
        "bakery",
-       "friday"
+       "friday",
+       "makes",
+       "bakes",
+       "busy"
       ],
       "tip": "Tell the one job they all share."
      }
@@ -937,11 +963,11 @@
    "head": {
     "say": "Step 4. Pick a headline for the page.",
     "o": [
-     "The Crew Bakes for Shabbos",
+     "The Crew Helps at the Bakery",
      "Bikes and Buses",
      "My Favorite Color"
     ],
-    "a": "The Crew Bakes for Shabbos",
+    "a": "The Crew Helps at the Bakery",
     "why": {
      "Bikes and Buses": "That is not what the paragraph is about.",
      "My Favorite Color": "That is not what the paragraph is about."
@@ -1105,7 +1131,7 @@
       ],
       "choices": [
        {
-        "t": "Avrumi gets ready for the trip.",
+        "t": "Avrumi packs his things for the trip.",
         "fit": "right",
         "why": "Yes! It covers all three."
        },
@@ -1237,7 +1263,7 @@
       ],
       "choices": [
        {
-        "t": "Yehuda cleans up after the snow.",
+        "t": "Yehuda clears away the snow.",
         "fit": "right",
         "why": "Yes! It covers all three."
        },
@@ -1315,7 +1341,7 @@
       ],
       "choices": [
        {
-        "t": "Dovid puts the sefarim in order.",
+        "t": "Dovid takes care of the sefarim shelf.",
         "fit": "right",
         "why": "Yes! It covers all three."
        },
@@ -1343,7 +1369,7 @@
    "say": "You wrote the Crew's paragraph. Every detail is under the umbrella.",
    "pic": "w48-g4u1-opener",
    "alt": "Five boys around a kitchen table making a club newsletter",
-   "home": "At home: tell your family one umbrella sentence about your Friday. Then tell three details."
+   "home": "At home: tell your family one umbrella sentence about your Friday. Then tell three details it covers."
   }
  ]
 }

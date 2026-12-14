@@ -592,7 +592,7 @@ function sortfit(s,st){const x=G.x,BIN=['Too small','Just right','Too big'];x.q=
 const wnorm=t=>' '+String(t).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
 function checkWrite(s,v){const t=v.trim(),n=wnorm(t),wc=t.split(/\s+/).filter(Boolean).length;
  for(const tr of s.traps||[])if(tr.w.some(w=>n.includes(wnorm(w))))return tr.tip;
- if(wc<(s.min||3))return 'Say a bit more. Who does what?';
+ if(wc<(s.min||3))return 'Write a little more. Tell who, and what he does.';
  if(wc>(s.max||20))return 'Shorter! One sentence, about '+(s.max||20)+' words at most.';
  for(const k of s.keys||[])if(!k.w.some(w=>n.includes(wnorm(w))))return k.tip;
  if(/\?$/.test(t))return 'Tell. Do not ask.';
