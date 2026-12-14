@@ -171,9 +171,11 @@
     var top = S.mesh(new T.CylinderGeometry(1, 0.97, 0.7, 28), 'meadow', 3, 1); top.scale.set(sx, 1, sz); top.position.y = -0.35; g.add(top);
     var soil = S.mesh(new T.CylinderGeometry(0.97, 0.86, 1.3, 28), 'trail', 3, 1); soil.scale.set(sx, 1, sz); soil.position.y = -1.35; g.add(soil);
     var cg = new T.ConeGeometry(0.86, 1, 32, 6), pa = cg.attributes.position, rr = rnd0(Math.floor(len * 977) + 3);
-    for (var vi = 0; vi < pa.count; vi++) { var vy = pa.getY(vi); if (vy > 0.49 || vy < -0.49) continue; var n = 1 + (rr() - 0.5) * 0.22; pa.setX(vi, pa.getX(vi) * n); pa.setZ(vi, pa.getZ(vi) * n); pa.setY(vi, vy + (rr() - 0.5) * 0.05); }
+    var kind = Math.floor(rr() * 3), lean = (rr() - 0.5) * 0.5;   /* round 11: three underside shapes (cone, bulging, leaning) so no two islands are copies */
+    for (var vi = 0; vi < pa.count; vi++) { var vy = pa.getY(vi); if (vy > 0.49 || vy < -0.49) continue; var h01 = 0.5 - vy, n = 1 + (rr() - 0.5) * 0.22; if (kind === 1) n *= 1 + 0.32 * Math.sin(h01 * Math.PI); pa.setX(vi, pa.getX(vi) * n + (kind === 2 ? lean * h01 : 0)); pa.setZ(vi, pa.getZ(vi) * n); pa.setY(vi, vy + (rr() - 0.5) * 0.05); }
     cg.computeVertexNormals();
-    var under = S.mesh(cg, 'rock', 3, 4); under.material.color.set('#d9c3a5'); (function (mt) { var at = artTex('game-tex-cliffrock', 3, 2); mt.userData.art = at.tex; at.onLoad(mt); if (mt.map === at.tex) mt.color.set('#ffffff'); })(under.material); under.rotation.x = Math.PI; under.scale.set(sx, Math.max(3, len * 0.7), sz); under.position.y = -2 - Math.max(3, len * 0.7) / 2; g.add(under);
+    var under = S.mesh(cg, 'rock', 3, 4); under.material.color.set('#d9c3a5'); (function (mt) { var at = artTex('game-tex-cliffrock', 3, 2); mt.userData.art = at.tex; at.onLoad(mt); if (mt.map === at.tex) mt.color.set('#ffffff'); })(under.material); under.rotation.x = Math.PI; under.rotation.y = rr() * Math.PI * 2; var dpt = Math.max(3, len * 0.7) * (0.75 + rr() * 0.6); under.scale.set(sx, dpt, sz); under.position.y = -2 - dpt / 2; g.add(under);
+    if (!far && rr() < 0.6) { var ld = S.mesh(new T.DodecahedronGeometry(1, 0), 'rock', 1, 1); ld.material = under.material; ld.scale.set(len * 0.12, 0.6, depth * 0.18); ld.position.set((rr() - 0.5) * len * 0.7, -2.2 - rr() * 1.5, depth * 0.35); ld.castShadow = true; g.add(ld); }   /* a rock ledge breaks the cone's outline */
     if (far) [top, soil, under].forEach(function (m) { m.castShadow = false; });
     g.userData.len = len; return g;
   }
@@ -228,7 +230,8 @@
     var S = V.S, T = V.T, a = Number(it.a), r = Math.random;
     var w = 4.6 + r() * 3.2; V.gap = { w: w, u: a > 0 ? w / a : 0, a: a, it: it };
     if (a === 0) V.gap.w = 0.35;
-    V.windy = !V.reduce && a > 0 && ((V.stones || 0) >= 12 ? (V.stones || 0) % 3 === 0 : (V.stones || 0) % 6 === 3);   /* every sixth gap is windy: the far island bobs (motion, not a trick: the gap is the same width) */
+    if ((V.stones || 0) === 10 && !V.surged && V.mode !== 'place' && !V.reduce) { V.surged = 1; V.gustN = 3; V.stormD = Math.max(3, (V.stormD || 6) - 2.5); V.flashT = 0; try { V.api.sound('sfx-rain-thunder', { vol: 0.5 }); } catch (e) {} }   /* round 11: THE SURGE, a beat in the middle of the round: the storm lunges and the next 3 gaps sway */
+    V.windy = !V.reduce && a > 0 && ((V.gustN || 0) > 0 || ((V.stones || 0) >= 12 ? (V.stones || 0) % 3 === 0 : (V.stones || 0) % 6 === 3)); if (V.gustN > 0) V.gustN--;   /* every sixth gap is windy: the far island bobs (motion, not a trick: the gap is the same width) */
     var len = 8 + r() * 3, great = V.stones >= 17;
     if (V.farIsl) { V.chain.remove(V.farIsl); }
     V.farIsl = great && V.stones < 19 ? pier(S) : island(S, len, 4.2);
@@ -283,7 +286,7 @@
     if (V.ox !== ox || V.oy !== oy || V.vw !== W0) { V.ox = ox; V.oy = oy; V.vw = W0; cam.setViewOffset(W0, H0, ox, oy, W0, H0); }
     if (V.back) V.back.position.x = V.cx;
     if (V.far) V.far.children.forEach(function (f) { if (f.position.x < V.cx - 170) f.position.x += 380; });
-    if (V.far && V.gap) { var pa = new V.T.Vector3(V.edge - 1, 0, 0).project(cam), pb = new V.T.Vector3(V.edge + gw + 1, 0, 0).project(cam), pv = new V.T.Vector3();   /* round 10: nothing in the background may sit in the gap at bridge height */
+    if (V.far && V.gap) { var pa = new V.T.Vector3(V.edge - (V.prevSpan || 0) - 5, 0, 0).project(cam), pb = new V.T.Vector3(V.edge + gw + 1, 0, 0).project(cam), pv = new V.T.Vector3();   /* round 10: nothing in the background may sit in the gap at bridge height */
       V.far.children.forEach(function (f) { pv.copy(f.position).project(cam); f.visible = !(pv.x > pa.x && pv.x < pb.x && Math.abs(pv.y - pa.y) < 0.28); }); }
     V.S.follow(new V.T.Vector3(V.cx, 0, 0));
     /* the cloud bank breathes; when he answers it parts and slides away */
@@ -328,7 +331,7 @@
     if (V.risers) V.risers.forEach(function (p) { if (p.t < 1) { p.t = Math.min(1, p.t + dt / 1.4); p.g.position.y = -16 + 16 * ease(p.t); } });
     if (V.grows) V.grows = V.grows.filter(function (g0) { g0.t += dt; var k = ease(g0.t / 0.25); g0.o.scale.set(g0.s.x * Math.max(0.001, k), g0.s.y * Math.max(0.001, k), g0.s.z * Math.max(0.001, k)); return k < 1; });
     if (V.goal) { var gp0 = Math.min(1, (V.stones || 0) / Math.max(1, V.need || 20)); V.goalP = (V.goalP == null ? gp0 : V.goalP + (gp0 - V.goalP) * Math.min(1, dt * 1.5));   /* it glides closer after each beam */
-      V.goal.visible = !V.fin && (V.stones || 0) < (V.need || 20) - 1; var gw0 = (V.S.canvas.clientWidth || 1366) / (V.S.canvas.clientHeight || 768) >= 1.2; V.goal.position.set((V.cx || 0) + (gw0 ? 34 - V.goalP * 10 : 13 - V.goalP * 4), (gw0 ? -6 : -1) + V.goalP * 3, -95 + V.goalP * 55);
+      V.goal.visible = !V.fin && (V.stones || 0) < (V.need || 20) - 1; var gw0 = (V.S.canvas.clientWidth || 1366) / (V.S.canvas.clientHeight || 768) >= 1.2; V.goal.position.set((V.cx || 0) + (gw0 ? 34 - V.goalP * 10 : 20 - V.goalP * 5), (gw0 ? -6 : 5) + V.goalP * 3, -95 + V.goalP * 55);
       if (gw0 && V.goal.visible) { var cm = V.S.camera, gv = V.goal.position.clone().project(cm), gd = cm.position.distanceTo(V.goal.position), hw = gd * Math.tan((cm.fov || 50) * Math.PI / 360);   /* round 10: on a Chromebook keep the goal in the clear column between the card and the keys */
         if (gv.x < 0.26 || gv.x > 0.42) V.goal.position.x += (Math.min(0.42, Math.max(0.26, gv.x)) - gv.x) * hw * (cm.aspect || 1.78);
         if (gv.y < 0.02 || gv.y > 0.3) V.goal.position.y += (Math.min(0.3, Math.max(0.02, gv.y)) - gv.y) * hw; }
@@ -608,6 +611,7 @@
     var left = R.need - (R.stones || 0);
     if (left <= 3 && left > 0) return k.pill('now', 'The Great Gap: span ' + (4 - left) + ' of 3');
     if (left <= 6 && left > 3) return k.pill('prog', 'The Great Gap is ahead');
+    if ((R.stones || 0) >= 10 && (R.stones || 0) <= 12 && (R.need || 20) >= 16) return k.pill('now', 'The storm is coming! Build fast!');
     return '';
   }
   function endLines(sum) {
@@ -653,7 +657,7 @@
     world: {
       mount: function (el, api) { mountWorld(el, api); },
       scene: function (o) { if (!V) return; V.mode = o.kind; },
-      roundStart: function (o) { if (!V) return; V.mode = o.mode; V.stormD = 6; if (V.storm) V.storm.visible = !V.reduce && o.mode !== 'place'; V.need = o.need || 20; V.fast = 0; V.bestSt = 0; V.stones = 0; GG.stones = 0; V.fin = null; V.last = null; V.flatFin = null; V.flatGap = null; },
+      roundStart: function (o) { if (!V) return; V.mode = o.mode; V.surged = 0; V.gustN = 0; V.stormD = 6; if (V.storm) V.storm.visible = !V.reduce && o.mode !== 'place'; V.need = o.need || 20; V.fast = 0; V.bestSt = 0; V.stones = 0; GG.stones = 0; V.fin = null; V.last = null; V.flatFin = null; V.flatGap = null; },
       item: function (it) { itemUp(it); },
       answer: function (r) {
         if (!V || !V.S) return 0;
