@@ -1,8 +1,8 @@
 /* Made-up boys for the Kriah brain (no real student data). Each boy has ONE hidden problem; the brain never sees it.
    We let each boy learn for 21 days and check that the brain names his real hole, and that a boy with no problem gets
-   no false alarm. Run: node tools/kriah/simulate.js   (add -v to see each boy's sessions and gap map) */
-const Kriah = require('./engine.js');
-const L = require('./ladder.js');
+   no false alarm. Run: node docs/kriah/simulate.js   (add -v to see each boy's sessions and gap map) */
+const Kriah = require('./engine-v0.js');
+const L = require('./ladder-v0.js');
 const STEP = Object.fromEntries(L.STEPS.map(s => [s.id, s]));
 let seed = +(process.argv.find(a => /^\d+$/.test(a)) || 7); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 

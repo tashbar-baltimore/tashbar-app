@@ -1,5 +1,5 @@
 /* Kriah ladder: every skill from the ground up, as data (HoS 2026-12-14: "from the ground up the most basic stuff ... put the whole
-   ladder in and how to review it"). Plan in plain words: docs/kriah/KRIAH-ENGINE.md. The brain that reads it: tools/kriah/engine.js.
+   ladder in and how to review it"). Plan in plain words: docs/kriah/KRIAH-ENGINE.md. The brain that reads it: docs/kriah/engine.js.
    Havarah follows the app's live Kriyah lessons (Kometz "aw", Cholam "oh", Sav without dagesh "s").
    Every ITEM is one small thing a boy can know (one letter, one nekuda, one beat, one word). Every item belongs to one STEP;
    a step NEEDS earlier steps. The brain never blames a step until it has checked the steps it needs. */

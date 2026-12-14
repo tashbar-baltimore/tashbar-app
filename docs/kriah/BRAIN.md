@@ -3,9 +3,9 @@
 **What the HoS asked (2026-12-14), in his words:** "a Kriya app that has from the ground up the most basic stuff ... all the repetition with games with all the ways, and then the app is basically understanding the whole time where the gap is ... what that hole probably means and how to address it ... the assessment would be the actual learning itself." No glitz yet: the whole ladder, how to review it, and how the learning itself finds the hole.
 
 **What is built so far (no screens yet):**
-- `tools/kriah/ladder.js`: the whole ladder as data: every step, every letter and nekuda, every look-alike twin with its cue, and a sample bank of items.
-- `tools/kriah/engine.js`: the brain. It plans each day, gives the taps for each question, records every answer and its time, and says where the hole is, what it probably means and how to fix it.
-- `tools/kriah/simulate.js`: made-up boys, each with one hidden problem. The brain never sees the problem; the test checks that it finds it. Today: **88 of 90 boys read right** (`node tools/kriah/simulate.js --all`). The 2 misses are boys with no problem whom the brain flagged as "stuck" or "a part not right" while they were still learning a new step: a mild, short-lived alarm, never a wrong diagnosis of a boy who had a real problem.
+- `docs/kriah/ladder.js`: the whole ladder as data: every step, every letter and nekuda, every look-alike twin with its cue, and a sample bank of items.
+- `docs/kriah/engine.js`: the brain. It plans each day, gives the taps for each question, records every answer and its time, and says where the hole is, what it probably means and how to fix it.
+- `docs/kriah/simulate.js`: made-up boys, each with one hidden problem. The brain never sees the problem; the test checks that it finds it. Today: **88 of 90 boys read right** (`node docs/kriah/simulate.js --all`). The 2 misses are boys with no problem whom the brain flagged as "stuck" or "a part not right" while they were still learning a new step: a mild, short-lived alarm, never a wrong diagnosis of a boy who had a real problem.
 
 ---
 
@@ -104,9 +104,9 @@ A one-page gap map: every step green, yellow, red, placed or not yet; the top ho
 ## 9. How to run the checks
 
 ```
-node tools/kriah/simulate.js          # 6 made-up boys, one class
-node tools/kriah/simulate.js 31 -v    # one class, with each boy's gap map
-node tools/kriah/simulate.js --all    # 15 classes (90 boys): passes at 95% read right
+node docs/kriah/simulate.js          # 6 made-up boys, one class
+node docs/kriah/simulate.js 31 -v    # one class, with each boy's gap map
+node docs/kriah/simulate.js --all    # 15 classes (90 boys): passes at 95% read right
 ```
 
 ## Handoff (for the next session)

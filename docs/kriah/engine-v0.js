@@ -1,5 +1,5 @@
 /* Kriah brain (HoS 2026-12-14: "the assessment would be the actual learning itself ... as the kid is learning, it can be assessing ...
-   where the issue is and how to fix it"). Plain-words plan: docs/kriah/KRIAH-ENGINE.md. Ladder data: tools/kriah/ladder.js.
+   where the issue is and how to fix it"). Plain-words plan: docs/kriah/KRIAH-ENGINE.md. Ladder data: docs/kriah/ladder.js.
    No screens here: this decides WHAT he does next and WHY, from every answer he gives. A screen (1.0 or 2.0) calls:
      const k = Kriah.create();           // one boy
      k.plan(day, {adult})                // today's session: [{item, mode, why}]
@@ -8,7 +8,7 @@
      k.holes()                           // where the hole is, what it probably means, how to fix it
      k.report()                          // the gap map for his rebbe and parents
    Every number below (targets, thresholds, intervals) is a starting point, to be tuned from real boys' answers. */
-const L = require('./ladder.js');
+const L = require('./ladder-v0.js');
 
 const BOX_DAYS = [0, 1, 2, 4, 7, 14, 30];   // spaced review: right AND fast moves him up a box; wrong sends him back to box 1
 const STEP = Object.fromEntries(L.STEPS.map(s => [s.id, s]));

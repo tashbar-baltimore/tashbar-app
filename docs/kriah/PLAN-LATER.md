@@ -1,5 +1,7 @@
 # Kriah 2.0: the full curriculum (teach, reinforce, find the hole, fix it)
 
+> **Not started (HoS 2026-12-14: "don't put anything yet into 2.0 ... make it a very practical job").** Kept for later. What is in use now: `docs/kriah/index.html`, the practical page.
+
 **What the HoS asked (2026-12-14), in his words:** "Kriya is the key that unlocks a Jewish boy to have access to everything ... We're building this fresh in 2.0 ... It has to be a full curriculum that can teach Kriya, that can remedial, can fix, can find holes, can reinforce ... the Orton-Gillingham approach, the reinforcements that we have elsewhere, the graphics and all that we have elsewhere. But it has to be full." Earlier the same day: "the assessment would be the actual learning itself."
 
 **Checked against that line:** one program that (1) teaches every boy from the first letter to fluent davening and knowing what he says, (2) keeps what he learned alive with spaced review, (3) finds the exact hole from his everyday answers, and (4) fixes it from the ground up, for a Kindergarten boy and for a Grade 6 boy who is still stuck.
@@ -170,7 +172,7 @@ The brain checks from the bottom up, never blames a step before the steps under 
 
 Every hole comes with three lines for the adult: what it means, the fix, and one 2-minute thing to do tonight.
 
-**Tested on made-up boys** (`node v2/curriculum/kriah/simulate-v0.js --all`): 88 of 90 boys read right; the 2 misses were boys with no problem briefly flagged while learning a new step.
+**Tested on made-up boys** (`node docs/kriah/simulate-v0.js --all`): 88 of 90 boys read right; the 2 misses were boys with no problem briefly flagged while learning a new step.
 
 ## 6. Finished means right, fast and kept
 
