@@ -39,6 +39,12 @@ The ingredients alone still look like a worksheet. Every lesson runs on **one sh
 - **Changing scenes.** Each part has its own colour (warm-up, learn, practice, check), so it never looks like one screen repeated.
 - **A payoff at the end:** 1-3 stars (3 means he passed the first set), the total earned, and "New best!"
 
+### The look (HoS 2026-12-14, after seeing the first test)
+The HoS's verdict on the first test, which framed the same text screens: "It still gets pretty plain once you click it 1 or 2 steps ... There's a lot of text and a lot of just plainness." He chose: "You can go for Khan Academy ... definitely a lot less words and much clearer instructions ... we do want the kids to learn how to read as well. We don't want to handicap them."
+- **Model:** Khan Academy Kids. Each screen is a drawn scene. He answers by acting on the scene (tap the nail, swing the hammer, drag the board), not by picking a sentence.
+- **Words:** far fewer, but real. One clear instruction per screen, in big type, read aloud as he follows along. Explanations are one short line, not a paragraph. Reading stays: the voice supports reading and never replaces it.
+- **The frame alone is not enough.** Board, jar, streak and sounds around a worksheet still look like a worksheet. Change the middle of the screen.
+
 Guardrails:
 - Money and growth come only from a **first-try right answer** in learning and practice.
 - Checks give no hints and no live feedback; the reward comes on the Done screen.
