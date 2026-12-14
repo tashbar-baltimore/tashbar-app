@@ -5,16 +5,20 @@
   var R = PV.rnd, CV = PV.CV;
   var PIC = { scene: '/pics/core-math-frac0504-today.webp', pushka: '/pics/math-ops-class-pushka.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp', dovid: '/pics/core-f-cast-dovid.webp' };
   var big = function (s) { return '<div class="num" style="text-align:center;font-size:44px">' + s + '</div>'; };
-  var ITEMS = ['a pretzel bag', 'a juice box', 'a pencil', 'an eraser', 'a sticker sheet', 'a granola bar', 'a ruler', 'a notebook'];
+  /* the store's goods: real photos from the shared library (Pixabay), so he sees what he sells */
+  var ITEMS = [{ n: 'a pretzel', pic: '/pics/soft-pretzels-basket.webp' }, { n: 'a cup of juice', pic: '/pics/t2c-glass-apple-juice.webp' }, { n: 'a pencil', pic: '/pics/pencil-tip-green.webp' },
+    { n: 'an eraser', pic: '/pics/m2-pink-eraser.webp' }, { n: 'a cookie', pic: '/pics/chocolate-chip-cookie-one.webp' }, { n: 'a notebook', pic: '/pics/open-lined-notebook.webp' }, { n: 'crayons', pic: '/pics/crayons-in-round-holder.webp' }];
+  var IT = function (n) { return ITEMS.filter(function (x) { return x.n === n; })[0]; };
+  var tag = function (p, what) { return what ? '<div class="story shop"><img src="' + what.pic + '" alt="' + what.n.replace(/^(a|an) /, '') + '"><div><p>' + what.n.charAt(0).toUpperCase() + what.n.slice(1) + '</p><p class="price"><b>' + p + '¢</b></p></div></div>' : ''; };
   var price = function (easy) { for (;;) { var p = easy ? R(3, 18) * 5 : R(21, 94); if (p % 10 !== 0 || easy) return p; } };
   var why = function (p) { var t = Math.ceil(p / 10) * 10, s = 'Count up from ' + p + '¢.';
     if (t > p) s += ' ' + p + ' to ' + t + ' is ' + (t - p) + '.'; if (t < 100) s += ' ' + t + ' to 100 is ' + (100 - t) + '.';
     return s + ' Change: <b>' + (100 - p) + '¢</b>.'; };
   var I = {
-    hop: function (p) { return { kind: 'hop', from: p, to: 100, n: 100 - p, say: 'It costs ' + p + '¢. He pays $1. Hop to 100.', short: p + '¢ from $1', why: why(p) }; },
-    give: function (p, what) { return { kind: 'pay', n: 100 - p, from: p, say: (what ? 'He buys ' + what + ' for ' + p + '¢.' : 'It costs ' + p + '¢.') + ' Give change from $1.', short: 'change ' + p, why: why(p) }; },
+    hop: function (p, what) { return { kind: 'hop', from: p, to: 100, n: 100 - p, say: 'It costs ' + p + '¢. He pays $1. Hop to 100.', show: tag(p, what), short: p + '¢ from $1', why: why(p) }; },
+    give: function (p, what) { return { kind: 'pay', n: 100 - p, from: p, say: (what ? 'He buys ' + what.n + ' for ' + p + '¢.' : 'It costs ' + p + '¢.') + ' Give change from $1.', show: tag(p, what), short: 'change ' + p, why: why(p) }; },
     story: function (p, what) { return { kind: 'pad', n: 100 - p, say: 'How much change?', short: p + '¢, paid $1',
-      show: '<div class="story"><div><p>' + PV.pick(['Dovid', 'Eli', 'Moshe', 'Yossi', 'Avi']) + ' buys ' + what + '.</p><p>It costs <b>' + p + '¢</b>.</p><p>He pays with <b>$1</b>.</p></div></div>', why: why(p) }; }
+      show: '<div class="story"><img src="' + what.pic + '" alt="' + what.n.replace(/^(a|an) /, '') + '"><div><p>' + PV.pick(['Dovid', 'Eli', 'Moshe', 'Yossi', 'Avi']) + ' buys ' + what.n + '.</p><p>It costs <b>' + p + '¢</b>.</p><p>He pays with <b>$1</b>.</p></div></div>', why: why(p) }; }
   };
   var LEVELS = [
     { name: 'Level 1: prices by 5s', n: 4, gen: function (k) { var p = price(true); return [I.hop, I.hop, I.give, I.story][k](p, PV.pick(ITEMS)); } },
@@ -68,13 +72,13 @@
       opts: [{ name: 'Chaim', say: '60¢', pic: PIC.chaim }, { name: 'Avi', say: '65¢', pic: PIC.avi }], right: 1,
       why: 'Count up: 35 to 40 is 5. 40 to 100 is 60. <b>65¢</b>. Chaim forgot the 5 small steps.', pay: 'Avi counted up: 65¢.' }, 'learn', PV.go);
   } });
-  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up from 80 to 100.', true]; var it = I.give(80, 'a juice box'); it.say = 'Juice is 80¢. Give change from $1.'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.story(56, 'a ruler'), 'learn', PV.go); } });
+  S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up from 80 to 100.', true]; var it = I.give(80, IT('a cup of juice')); it.say = 'Juice is 80¢. Give change from $1.'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.story(56, IT('a pencil')), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var BUY = [['Shmuli', 'a granola bar', 45], ['Naftali', 'a notebook', 72], ['Chaim', 'a sticker sheet', 39]], bi = 0, fund = 0;
+  var BUY = [['Shmuli', IT('a cookie'), 45], ['Naftali', IT('a notebook'), 72], ['Chaim', IT('crayons'), 39]], bi = 0, fund = 0;
   S.push({ id: 'big', sec: 'build', label: 'Store is open', run: function bigRun(sc) {
-    var b = BUY[bi], it = I.give(b[2], b[1]); it.say = b[0] + ' buys ' + b[1] + ': ' + b[2] + '¢. Give change from $1.'; it.pay = 'Change given! ' + b[2] + '¢ goes to the chesed fund.';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } fund += b[2]; PV.log.product.push({ who: b[0], slip: b[1] + ': ' + b[2] + '¢, change ' + (100 - b[2]) + '¢' }); bi++; if (bi < 3) bigRun(sc); else PV.go(); },
+    var b = BUY[bi], it = I.give(b[2], b[1]); it.say = b[0] + ' buys ' + b[1].n + ': ' + b[2] + '¢. Give change from $1.'; it.pay = 'Change given! ' + b[2] + '¢ goes to the chesed fund.';
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } fund += b[2]; PV.log.product.push({ who: b[0], slip: b[1].n + ': ' + b[2] + '¢, change ' + (100 - b[2]) + '¢' }); bi++; if (bi < 3) bigRun(sc); else PV.go(); },
       { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Customer ' + (bi + 1) + ' of 3</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Store is open', run: function (sc) {

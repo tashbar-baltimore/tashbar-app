@@ -267,7 +267,7 @@
     }
     if (it.kind === 'pay') {   /* make an amount: tap coins from the bank into the tray; tap a coin in the tray to take it back */
       var tray = [];
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="bank">' + ['q', 'd', 'n', 'p'].map(function (c) { return PV.coin(c, 'data-coin="' + c + '"'); }).join('') + '</div>' +
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="bank">' + ['q', 'd', 'n', 'p'].map(function (c) { return PV.coin(c, 'data-coin="' + c + '"'); }).join('') + '</div>' +
         '<div class="tray" id="tr"></div><div class="runline" id="rl"></div><div style="text-align:right"><button class="trade" id="mkc" style="font-size:22px;padding:12px 26px">Check</button></div>');
       var drawT = function () { $('#tr').innerHTML = tray.length ? tray.map(function (c, i) { return PV.coin(c, 'data-tc="' + i + '"'); }).join('') : '<em>Tap coins to put them here.</em>';
         $('#rl').innerHTML = quiet || it.noTotal ? '' : it.from != null ? it.from + '¢ + ' + PV.csum(tray) + '¢ change = <b>' + (it.from + PV.csum(tray)) + '¢</b>' + (it.from + PV.csum(tray) === 100 ? ' = $1 ✔' : '') : 'In the tray: <b>' + PV.csum(tray) + '¢</b>';

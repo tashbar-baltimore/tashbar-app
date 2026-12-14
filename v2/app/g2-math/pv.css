@@ -98,7 +98,7 @@
 .hopbtns{display:flex;gap:10px;justify-content:center;margin:8px 0}.hopbtns .trade{font-size:22px;padding:12px 20px}
 .story{display:flex;gap:14px;align-items:center;background:#fffdf5;border:3px solid #e9d9b0;border-radius:18px;padding:10px 16px;margin:6px 0}
 .story img{width:110px;height:110px;object-fit:cover;border-radius:14px;flex:none}main .story p,.story p{margin:4px 0;font-size:28px !important;line-height:1.35;font-weight:600}
-.story b{color:#b5651d}.opbtns{display:flex;gap:12px;justify-content:center;margin:8px 0}.opbtns .pk{font-size:26px;min-width:200px}
+.story b{color:#b5651d}.story.shop{width:fit-content;margin:4px auto;padding:6px 14px}.story.shop img{width:84px;height:84px}.story.shop .price b{font-size:34px}.opbtns{display:flex;gap:12px;justify-content:center;margin:8px 0}.opbtns .pk{font-size:26px;min-width:200px}
 @media (max-width:600px){.story img{width:70px;height:70px}main .story p,.story p{font-size:22px !important}.opbtns .pk{min-width:0;flex:1}}
 .sortcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.sortcards .card{font-size:20px;padding:12px;min-height:70px}
 .sortbins{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bin{display:block !important;background:#fff8e6;border:4px dashed #d9b46a;border-radius:18px;min-height:110px;padding:8px;font:inherit;cursor:pointer;text-align:left}
