@@ -241,6 +241,7 @@
       case 'two': return typeof ans === 'number' ? (ans === it.n ? '' : 'You got ' + ans + '. Step 1 makes ' + it.r1 + '.') : 'The sign ' + ans + ' does not fit that step.';
       case 'hchart': return it.res || '';
       case 'fline': return it.res || '';
+      case 'fbar': return it.res || '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
         return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
@@ -262,6 +263,8 @@
   };
   /* ONE ITEM, asked on screen. it: {kind, ...}; mode: 'learn' (feedback + pay), 'check' (quiet). done(right, it, answer) */
   /* a number line from lo to the target with the hops made so far (+10 arcs high and orange, +1 arcs low and blue) and a red dot at "at" */
+  /* a fraction bar (tray) cut in d pieces with the first a shaded: plain pieces, no picture drawn */
+  PV.fbarH = function (d, a) { var h = ''; for (var k = 1; k <= d; k++) h += '<span class="fbp' + (k <= a ? ' on' : '') + '"></span>'; return h; };
   PV.hopline = function (lo, to, at, hops) {
     var hi = Math.max(to, at), W = 1000, x = function (v) { return 30 + (v - lo) / Math.max(1, hi - lo) * (W - 60); }, arcs = '', p = lo, marks = [lo, to];
     hops.forEach(function (h) { var x1 = x(p), x2 = x(p + h), big = h >= 10; arcs += '<path d="M' + x1 + ' 70 Q' + (x1 + x2) / 2 + ' ' + (big ? 6 : 38) + ' ' + x2 + ' 70" fill="none" stroke="' + (big ? '#d9822b' : '#4a8fd8') + '" stroke-width="4"/><text x="' + (x1 + x2) / 2 + '" y="' + (big ? 26 : 50) + '" font-size="' + (big ? 20 : 15) + '" text-anchor="middle" font-weight="800">+' + h + '</text>'; p += h; if ((h > 1 || p % 10 === 0) && marks.indexOf(p) < 0) marks.push(p); });
@@ -561,6 +564,21 @@
         if (!got.length && !quiet) { PV.info('Tap the jumps first.'); return; }
         it.res = ok ? '' : 'You shaded ' + got.length + '/' + fd + '. The dot is at ' + it.a + '/' + fd + '.';
         finish(ok, got.length, $('#flk'), it.why); };
+      return;
+    }
+    if (it.kind === 'fbar') {   /* equal fractions: the top tray shows it.a/it.b; his tray is cut in it.d pieces; he shades until it covers the same, then Check (n = a*d/b) */
+      var fbs = {}, fbn = function () { return Object.keys(fbs).filter(function (k) { return fbs[k]; }).length; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fbars"><div class="fbrow"><span class="fbl">' + it.a + '/' + it.b + '</span><div class="fbar">' + PV.fbarH(it.b, it.a) + '</div></div>' +
+        '<div class="fbrow"><span class="fbl" id="fbl">?/' + it.d + '</span><div class="fbar mine" id="fbm"></div></div></div><div class="runline" id="rl"></div>' +
+        '<div style="text-align:right"><button class="trade" id="fbk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawB = function () { var h = ''; for (var k = 1; k <= it.d; k++) h += '<button class="fbp' + (fbs[k] ? ' on' : '') + '" data-fb="' + k + '" aria-label="piece ' + k + '"></button>';
+        $('#fbm').innerHTML = h; $('#fbl').textContent = (quiet ? '?' : fbn()) + '/' + it.d;
+        if (!quiet) $('#rl').innerHTML = 'Shade pieces until yours covers the same.';
+        $$('#fbm [data-fb]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.fb; fbs[k] = !fbs[k]; STAGE.tone([[480 + k * 35, .03, .05, 'sine']]); drawB(); }; }); };
+      drawB();
+      $('#fbk').onclick = function () { var g = fbn(); if (!g && !quiet) { PV.info('Tap pieces to shade them.'); return; }
+        it.res = g === it.n ? '' : 'You shaded ' + g + '/' + it.d + '. ' + it.a + '/' + it.b + ' covers ' + it.n + '/' + it.d + '.';
+        finish(g === it.n, g, $('#fbk'), it.why); };
       return;
     }
     if (it.kind === 'group') {   /* equal groups: tap the pile to fill bags of it.g; a full bag closes; count the bags */
