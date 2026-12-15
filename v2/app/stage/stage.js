@@ -82,7 +82,7 @@
       setTimeout(S.redraw, 420);
     },
     wrong: function (el) {
-      el = el || S.last; if (S.silent) return; S.miss = true; S.misses.push(((window.__pv && window.__pv.id) || '') + '#' + S.items);
+      el = el || S.last; if (S.silent) return; S.miss = true; S.misses.push(((window.__pv && window.__pv.id) || '') + '#' + S.items + ':' + JSON.stringify(window.__ai || {}).slice(0, 160));
       if (el && el.classList) { el.classList.remove('st-shake'); void el.offsetWidth; el.classList.add('st-shake'); }
       S.tone([[180, .18, .2, 'sawtooth'], [140, .22, .15, 'sawtooth']]);
       if (S.streak) { S.streak = 0; setTimeout(S.redraw, 100); }
