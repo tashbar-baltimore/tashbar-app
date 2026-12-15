@@ -1,0 +1,80 @@
+rules_version = '2';
+// Kriah site privacy rules.
+// - A parent sees and changes only the boys he added (boys.guardians).
+// - A rebbe sees a boy only after the boy's parent typed that class's code.
+//   He may practice with him (state) and update his summary; nothing else.
+// - Class codes can be looked up one at a time, never listed.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function uid() { return request.auth.uid; }
+    function signedIn() { return request.auth != null; }
+    function isGuardian(b) { return signedIn() && uid() in b.guardians; }
+    function isRebbeOf(classId) {
+      return signedIn() && classId is string
+        && uid() in get(/databases/$(db)/documents/classes/$(classId)).data.rebbes;
+    }
+    function boy(bid) { return get(/databases/$(db)/documents/boys/$(bid)).data; }
+    function okName(n) { return n is string && n.size() >= 1 && n.size() <= 30; }
+    // a class link is either empty, or matches a real class code
+    function okClass(d) {
+      return (d.classId == null && d.classCode == null && d.get('className', null) == null)
+        || (d.classCode is string
+            && exists(/databases/$(db)/documents/joinCodes/$(d.classCode))
+            && get(/databases/$(db)/documents/joinCodes/$(d.classCode)).data.classId == d.classId
+            && d.get('className', null) == get(/databases/$(db)/documents/joinCodes/$(d.classCode)).data.className);
+    }
+
+    match /boys/{bid} {
+      allow read: if isGuardian(resource.data) || isRebbeOf(resource.data.classId);
+      allow create: if signedIn()
+        && request.resource.data.guardians == [uid()]
+        && okName(request.resource.data.name)
+        && request.resource.data.classId == null && request.resource.data.classCode == null
+        && request.resource.data.keys().hasOnly(['name','guardians','classId','classCode','className','summary','created']);
+      allow update: if (isGuardian(resource.data)
+          && request.resource.data.guardians == resource.data.guardians
+          && okName(request.resource.data.name)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','classId','classCode','className','summary'])
+          && okClass(request.resource.data))
+        || (isRebbeOf(resource.data.classId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['summary']));
+      allow delete: if isGuardian(resource.data);
+
+      match /state/{doc} {
+        allow read, write: if doc == 'main'
+          && (isGuardian(boy(bid)) || isRebbeOf(boy(bid).classId));
+      }
+    }
+
+    match /classes/{cid} {
+      allow read: if signedIn() && uid() in resource.data.rebbes;
+      allow create: if signedIn() && request.resource.data.rebbes == [uid()]
+        && okName(request.resource.data.name)
+        && request.resource.data.code is string
+        && getAfter(/databases/$(db)/documents/joinCodes/$(request.resource.data.code)).data.classId == cid;
+      allow update: if signedIn() && uid() in resource.data.rebbes
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']);
+      allow delete: if signedIn() && uid() in resource.data.rebbes;
+    }
+
+    // Recordings: everyone who signs in agrees to be recorded. A recording carries NO child,
+    // account or class: only the item, what he should say and the adult's mark.
+    // The app can add one; nobody can read, change or list them from the app (only the school's own tools).
+    match /clips/{cid} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['item','say','step','mark','ms','type','path','at'])
+        && request.resource.data.item is string && request.resource.data.item.size() < 80
+        && request.resource.data.path is string && request.resource.data.path.matches('clips/' + cid + '[.](webm|m4a)');
+      allow read, update, delete: if false;
+    }
+
+    match /joinCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.owner == uid()
+        && request.resource.data.keys().hasOnly(['classId','className','owner'])
+        && getAfter(/databases/$(db)/documents/classes/$(request.resource.data.classId)).data.rebbes == [uid()];
+      allow update, delete: if false;
+    }
+  }
+}

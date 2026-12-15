@@ -1,0 +1,17 @@
+/* Copies the shared library's pictures and sounds that the site uses into public/art and public/sfx for publishing.
+   They live once in art/ (art/README.md); these copies are never committed (.gitignore). Run: node kriah-site/tools/site-art.js */
+const fs=require('fs'), path=require('path');
+const pub=path.join(__dirname,'../public'), lib=path.join(__dirname,'../../art');
+const code=fs.readdirSync(pub).filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync(path.join(pub,f),'utf8')).join('\n');
+const out=(dir)=>{ fs.mkdirSync(path.join(pub,dir),{recursive:true}); return path.join(pub,dir); };
+let n=0;
+// pictures: every 'ycw-...' name in the code; a wide one comes in slices -1, -2, -3
+const pics=new Set(code.match(/'ycw-[a-z0-9-]+'/g).map(s=>s.slice(1,-1)));
+for(const p of pics){ const one=path.join(lib,'pics',p+'.webp');
+  const files=fs.existsSync(one)?[p+'.webp']:[1,2,3].map(i=>p+'-'+i+'.webp');
+  for(const f of files){ fs.copyFileSync(path.join(lib,'pics',f), path.join(out('art'),f)); n++; } }
+// sounds: every 'sfx-...' name; a name ending in '-' is a numbered set (sfx-right-1 ... )
+const all=fs.readdirSync(path.join(lib,'sounds'));
+for(const s of new Set(code.match(/sfx-[a-z0-9-]+/g))){ for(const f of all.filter(f=>f.endsWith('.mp3')&&(s.endsWith('-')?f.startsWith(s)&&/^\d+\.mp3$/.test(f.slice(s.length)):f===s+'.mp3'))){
+  fs.copyFileSync(path.join(lib,'sounds',f), path.join(out('sfx'),f)); n++; } }
+console.log('copied', n, 'library files into kriah-site/public/art and /sfx');
