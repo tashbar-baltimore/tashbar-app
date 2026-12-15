@@ -38,7 +38,7 @@
     var it = { kind: 'shade', shape: 'rect', n: 4, k: 1, say: 'Warm-up! Shade <em>one fourth</em>.', why: '4 equal parts. Shade <b>1 part</b>.', pay: 'One fourth!' }; PV.ask(sc, it, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Warm-up! Is this cut in halves?', show: '<div class="partshow">' + PV.part('rect', 2, { unequal: true }) + '</div>', opts: ['Yes', 'No, not equal'], right: 1, n: 'No', why: 'Halves are equal. These are not.', pay: 'Halves must be equal!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Warm-up! Is this cut in halves?', show: '<div class="partshow">' + PV.part('rect', 2, { unequal: true }) + '</div>', opts: ['Yes, 2 equal parts', 'No, not equal'], right: 1, n: 'No', why: 'Halves are equal. These are not.', pay: 'Halves must be equal!' }, 'learn', PV.go);
   } });
   var worked = function (sc, title, k, what, notes, end) {
     var m = [];
@@ -65,7 +65,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at the top. Tap each side once.', false]; var it = I.sides(4); it.say = 'Count with me. Tap each <em>side</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Count the sides first.', true];
     PV.ask(sc, { kind: 'who', say: 'Is this a hexagon? Who\'s right?', show: '<div class="partshow">' + PV.poly(SHP.hex2) + '</div>',
-      opts: [{ name: 'Chaim', say: 'No, it has a dent', pic: PIC.chaim }, { name: 'Avi', say: 'Yes, it has 6 sides', pic: PIC.avi }], right: 1,
+      opts: [{ name: 'Chaim', say: 'No, it has a dent in it', pic: PIC.chaim }, { name: 'Avi', say: 'Yes, it has 6 sides', pic: PIC.avi }], right: 1,
       why: 'Count: 6 sides. Any 6-sided shape is a hexagon.', pay: 'Avi counted the sides!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A corner is where two sides meet.', true]; var it = I.corners(5); it.say = 'Now tap each <em>corner</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
@@ -84,7 +84,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali counted 5 sides here. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><div class="partshow">' + PV.poly(SHP.sq, { tap: 'side', marked: [0, 1, 2, 3] }).replace('</svg>', '<circle cx="74" cy="12" r="8" fill="#e0452b"/><text x="74" y="16" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">5</text></svg>') + '</div></div>',
-      opts: ['He counted one side twice.', 'A square has 5 sides.', 'He counted the corners.'], right: 0, n: 'twice',
+      opts: ['He counted one side twice.', 'A square has 5 sides, so he is right.', 'He counted the corners.'], right: 0, n: 'twice',
       why: 'A square has 4 sides. He counted one again.', pay: 'Count each side once!' }, 'learn', function () {
       var it = I.sides(4); it.say = 'Fix it. Count each side <em>once</em>.'; PV.ask(sc, it, 'learn', PV.go);
     });

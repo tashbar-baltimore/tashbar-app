@@ -78,7 +78,7 @@
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Learning partners', run: function (sc) {
     PV.tok(PIC.avi);
-    PV.ask(sc, { kind: 'pick', say: 'Now 10 boys. Odd or even?', show: '<div class="partshow">' + PV.toks(10, { rows: 2 }) + '</div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: 0, n: 'even', why: '9 + 1 = 10. Everyone has a partner: <b>even</b>.', pay: '10 is even!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Now 10 boys. Odd or even?', show: '<div class="partshow">' + PV.toks(10, { rows: 2 }) + '</div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: 0, n: 'even', why: '5 pairs, none left over: <b>even</b>.', pay: '10 is even!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.tok();

@@ -105,8 +105,8 @@
     var a = R(31, 89), b = R(11, a - 10); while (a % 10 >= b % 10) { a = R(31, 89); b = R(11, a - 10); }
     var c = R(2, 8) * 100 + R(1, 8) * 10 + R(1, 9), p = pair(2);
     var items = [
-      { kind: 'diff', n: a - b, places: 2, say: 'Take away.', show: '<div class="num" style="text-align:center">' + a + ' − ' + b + '</div>', why: 'Break a tray if the ones are too few. <b>' + (a - b) + '</b>.' },
-      { kind: 'story', lines: ['Eli has ' + (a + 7) + ' cups.', 'He gives ' + (b - 3) + ' away.', 'How many are <b>left</b>?'], op: '-', a: a + 7, b: b - 3, n: a - b + 10, whyOp: 'Some went away: <b>take away</b>.', why: a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' },
+      { kind: 'diff', n: a - b, places: 2, say: 'Take away.', show: '<div class="num" style="text-align:center">' + a + ' − ' + b + '</div>', why: PV.whySub(a, b) },
+      { kind: 'story', lines: ['Eli has ' + (a + 7) + ' cups.', 'He gives ' + (b - 3) + ' away.', 'How many are <b>left</b>?'], op: '-', a: a + 7, b: b - 3, n: a - b + 10, whyOp: 'Some went away: <b>take away</b>.', why: (a + 7) + ' − ' + (b - 3) + ' = <b>' + (a - b + 10) + '</b>.' },
       { kind: 'sign', a: c, b: c + 100, n: '<', say: 'Tap the right sign.' },
       I.chart(p)
     ];

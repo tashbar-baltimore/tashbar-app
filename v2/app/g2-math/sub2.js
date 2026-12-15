@@ -109,7 +109,7 @@
     var a = R(31, 89), b = R(11, a - 10); while (a % 10 >= b % 10) { a = R(31, 89); b = R(11, a - 10); }
     var c = R(2, 6) * 100 + R(1, 8) * 10 + R(1, 9), e = R(1, 2) * 100 + R(1, 9) * 10 + R(1, 9);
     var items = [
-      { kind: 'sum', n: c + e, places: 3, say: 'Add them.', show: '<div class="num" style="text-align:center">' + c + ' + ' + e + '</div>' },
+      { kind: 'sum', n: c + e, places: 3, say: 'Add them.', show: '<div class="num" style="text-align:center">' + c + ' + ' + e + '</div>', why: PV.whyAdd(c, e) },
       { kind: 'story', lines: ['Moshe has ' + a + ' plates.', 'Dovid has ' + b + '.', 'How many <b>more</b> does Moshe have?'], op: '-', a: a, b: b, n: a - b, whyOp: '"How many more" compares: <b>take away</b>.', why: a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' },
       { kind: 'jump', n: c - 100, say: 'What is <em>100 less</em> than ' + c + '?', show: '<div class="num" style="text-align:center">' + c + ' − 100</div>', why: 'One box less: only the hundreds change. <b>' + (c - 100) + '</b>.' },
       I.chart(pair(2))

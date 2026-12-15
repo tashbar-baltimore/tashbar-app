@@ -16,7 +16,7 @@
       show: '<div class="num" style="text-align:center">' + a + '/' + b + ' = <span style="color:#e0452b">?</span>/' + d + '</div>', why: b + ' × ' + t + ' = ' + d + ', so ' + a + ' × ' + t + ' = <b>' + n + '</b>.' }; },
     same: function () { var p = PV.pick(PAIRS), a = p[0], b = p[1], d = p[2], ok = R(0, 1), n = ok ? a * d / b : a * d / b + PV.pick([-1, 1]); if (n < 1) { n = a * d / b; ok = 1; }
       return { kind: 'pick', say: 'Are ' + a + '/' + b + ' and ' + n + '/' + d + ' the same share?', show: '<div class="num" style="text-align:center">' + a + '/' + b + ' &nbsp; and &nbsp; ' + n + '/' + d + '</div>',
-        opts: ['Yes, the same share', 'No, not the same'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'same ' + a + b + n + d,
+        opts: ['Yes, the same share', 'No, not the same share'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'same ' + a + b + n + d,
         why: a + '/' + b + ' = ' + a * d / b + '/' + d + '. ' + (ok ? '<b>Yes</b>, the same.' : '<b>No</b>, ' + n + '/' + d + ' is not.') }; }
   };
   var LEVELS = [

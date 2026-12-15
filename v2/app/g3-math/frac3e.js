@@ -11,7 +11,7 @@
     cut: function (d, a) { d = d || PV.pick([3, 4, 6, 8]); a = a || R(1, d - 1); return { kind: 'fcut', d: d, a: a, say: 'Cut it in ' + d + '. Shade ' + a + '.', short: 'cut ' + a + '/' + d,
       why: d + ' equal parts: the bottom is ' + d + '. ' + a + ' shaded: the top is ' + a + '. <b>' + a + '/' + d + '</b>.' }; },
     fair: function () { var ok = R(0, 1), n = R(3, 5), w = []; for (var i = 0; i < n; i++) w.push(ok ? 1 : PV.pick([1, 2, 3])); if (!ok && w.every(function (x) { return x === w[0]; })) w[0] = w[0] + 1;
-      return { kind: 'pick', say: 'Is this cut into equal parts?', show: strip(w), opts: ['Yes, equal parts', 'No, not equal'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'fair ' + w.join(''),
+      return { kind: 'pick', say: 'Is this cut into equal parts?', show: strip(w), opts: ['Yes, equal parts', 'No, the parts are not equal'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'fair ' + w.join(''),
         why: ok ? 'Every piece is the same size: <b>equal parts</b>.' : 'Some pieces are bigger: <b>not equal</b>. Not a fraction yet.' }; },
     name: function () { var d = PV.pick([3, 4, 5, 6, 8]), a = R(1, d - 1), w = []; for (var i = 0; i < d; i++) w.push(1);
       var right = a + '/' + d, opts = [right, d + '/' + a, a + '/' + (d - a)].filter(function (x, i, A) { return A.indexOf(x) === i; }).sort(function () { return Math.random() - .5; });
@@ -33,7 +33,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Zaidy\'s honey cake', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Is Avi\'s cut fair?', show: strip([3, 1, 1, 1]), opts: ['Yes, fair', 'No, not fair'], right: 1, n: 'not fair',
+    PV.ask(sc, { kind: 'pick', say: 'Is Avi\'s cut fair?', show: strip([3, 1, 1, 1]), opts: ['Yes, it is fair', 'No, not fair'], right: 1, n: 'not fair',
       why: 'One piece is much bigger. A fraction needs <b>equal parts</b>.', pay: 'Not fair! Fractions need equal parts.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {

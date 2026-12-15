@@ -91,7 +91,7 @@
     var a = R(31, 89), b = R(11, a - 10); while (a % 10 >= b % 10) { a = R(31, 89); b = R(11, a - 10); }
     var lo = R(23, 57); while (lo % 10 === 0) lo++; var hi = (Math.floor(lo / 10) + R(2, 3)) * 10;
     var items = [
-      { kind: 'diff', n: a - b, places: 2, say: 'Take away.', show: big(a + ' − ' + b) },
+      { kind: 'diff', n: a - b, places: 2, say: 'Take away.', show: big(a + ' − ' + b), why: PV.whySub(a, b) },
       { kind: 'pad', n: hi - lo, say: 'Count up.', show: big(lo + ' + <span style="color:#e0452b">?</span> = ' + hi), why: 'Hop to the next ten, then by tens: <b>' + (hi - lo) + '</b>.' },
       { kind: 'story', lines: ['Eli has ' + a + ' cups.', 'He gives ' + b + ' away.', 'How many are <b>left</b>?'], op: '-', a: a, b: b, n: a - b, whyOp: 'Some went away: <b>take away</b>.', why: a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' },
       I.head(trio(false))

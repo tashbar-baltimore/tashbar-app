@@ -99,7 +99,7 @@
     var p = [R(25, 47), R(15, 52)];
     var c = R(2, 8) * 100 + R(1, 9) * 10 + R(0, 9), d = R(2, 8) * 100 + R(1, 8) * 10 + R(0, 9);
     var items = [
-      { kind: 'sum', n: p[0] + p[1], places: 2, say: 'Add them.', show: '<div class="num" style="text-align:center">' + p[0] + ' + ' + p[1] + '</div>' },
+      { kind: 'sum', n: p[0] + p[1], places: 2, say: 'Add them.', show: '<div class="num" style="text-align:center">' + p[0] + ' + ' + p[1] + '</div>', why: PV.whyAdd(p[0], p[1]) },
       I.chart(pair(true)),
       { kind: 'jump', n: d - 10, say: 'What is <em>10 less</em> than ' + d + '?', show: '<div class="num" style="text-align:center">' + d + ' − 10</div>', why: 'One tray less: only the tens change. <b>' + (d - 10) + '</b>.' },
       { kind: 'stretch', n: c, say: 'Stretch <em>' + c + '</em>.' }

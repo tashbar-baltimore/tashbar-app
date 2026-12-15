@@ -75,9 +75,9 @@
     PV.ask(sc, I.decide([728, 795]), 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Compare the hundreds. Then the tens.', true];
-    PV.ask(sc, { kind: 'who', say: 'Which is bigger? <em>Who\'s right?</em>', show: '<div class="num" style="text-align:center">298 &nbsp;or&nbsp; 312</div>',
-      opts: [{ name: 'Dovid', say: '298', pic: PIC.dovid }, { name: 'Chaim', say: '312', pic: PIC.chaim }], right: 1,
-      why: 'Start with the hundreds: 3 beats 2. Big digits later do not matter. <b>312</b>.', pay: 'Chaim looked at the hundreds first.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'who', say: 'Which is bigger? <em>Who\'s right?</em>', show: '<div class="num" style="text-align:center">389 &nbsp;or&nbsp; 412</div>',
+      opts: [{ name: 'Dovid', say: '389', pic: PIC.dovid }, { name: 'Chaim', say: '412', pic: PIC.chaim }], right: 1,
+      why: 'Start with the hundreds: 4 beats 3. Big digits later do not matter. <b>412</b>.', pay: 'Chaim looked at the hundreds first.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) {
     PV.ask(sc, I.sign(563, 568), 'learn', PV.go);

@@ -7,9 +7,9 @@
   var SH = function () { return PV.pick(['rect', 'circle']); }, OF = { rect: 'tray of kugel', circle: 'round cake' };
   var I = {
     shade: function (n, shape) { shape = shape || SH(); return { kind: 'shade', shape: shape, n: n, k: 1, ansText: 'one ' + FN[n][0], say: 'Shade <em>one ' + FN[n][0] + '</em>.', short: 'one ' + FN[n][0] + ' of a ' + OF[shape], why: n + ' equal parts: each is one ' + FN[n][0] + '. Shade <b>1 part</b>.' }; },
-    name: function (n, shape) { shape = shape || SH(); return { kind: 'pick', say: 'What part is shaded?', show: '<div class="partshow">' + PV.part(shape, n, { shaded: [0] }) + '</div>', opts: ['one half', 'one third', 'one fourth'], right: n - 2, n: 'one ' + FN[n][0], short: '1 of ' + n + ' parts',
+    name: function (n, shape) { shape = shape || SH(); var nm = ['one half', 'one third', 'one fourth'], o = nm.slice().sort(function () { return Math.random() - .5; }); return { kind: 'pick', say: 'What part is shaded?', show: '<div class="partshow">' + PV.part(shape, n, { shaded: [0] }) + '</div>', opts: o, right: o.indexOf(nm[n - 2]), n: 'one ' + FN[n][0], short: '1 of ' + n + ' parts',
       why: n + ' equal parts, 1 shaded: <b>one ' + FN[n][0] + '</b>.' }; },
-    equal: function (n) { var shape = SH(), r = R(0, 2), opts = [0, 1, 2].map(function (i) { return [shape, n, i !== r]; }); return { kind: 'equal', opts: opts, right: r, ansText: 'equal parts', say: 'Which is cut into <em>' + FN[n][1] + '</em>?', short: 'fair ' + FN[n][1], why: FN[n][1].charAt(0).toUpperCase() + FN[n][1].slice(1) + ' must be <b>equal</b> parts. Only one is fair.' }; },
+    equal: function (n) { var shape = SH(), r = R(0, 2), u = 0, opts = [0, 1, 2].map(function (i) { return [shape, n, i === r ? false : (u++ ? 2 : true)]; });   /* two different unfair cuts */ return { kind: 'equal', opts: opts, right: r, ansText: 'equal parts', say: 'Which is cut into <em>' + FN[n][1] + '</em>?', short: 'fair ' + FN[n][1], why: FN[n][1].charAt(0).toUpperCase() + FN[n][1].slice(1) + ' must be <b>equal</b> parts. Only one is fair.' }; },
     whole: function (n) { return { kind: 'pad', act: 'pieces', n: n, say: 'How many ' + FN[n][1] + ' make the whole?', show: '<div class="partshow">' + PV.part(SH(), n, {}) + '</div>', short: FN[n][1] + ' in a whole', why: n + ' ' + FN[n][1] + ' make one whole: <b>' + n + '</b>.' }; },
     bigger: function () { var a = R(2, 3), b = a + 1, sw = R(0, 1), L = sw ? b : a, Rt = sw ? a : b; return { kind: 'pick', say: 'Which piece is bigger?', show: '<div class="partrow">' + PV.part('circle', L, { shaded: [0] }) + PV.part('circle', Rt, { shaded: [0] }) + '</div>', opts: ['one ' + FN[L][0], 'one ' + FN[Rt][0]], right: sw, n: 'one ' + FN[a][0], short: FN[a][0] + ' or ' + FN[b][0],
       why: 'Fewer parts means bigger pieces. <b>One ' + FN[a][0] + '</b> is bigger.' }; }
@@ -60,7 +60,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the parts: 4. Tap just one.', false]; var it = I.shade(4, 'rect'); it.say = '4 boys share the kugel. Shade one share.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Are both parts the same size?', true];
     PV.ask(sc, { kind: 'who', say: 'Is this cake cut in halves?', show: '<div class="partshow">' + PV.part('circle', 2, { unequal: true }) + '</div>',
-      opts: [{ name: 'Chaim', say: 'Yes, 2 parts', pic: PIC.chaim }, { name: 'Avi', say: 'No, not equal', pic: PIC.avi }], right: 1,
+      opts: [{ name: 'Chaim', say: 'Yes, it has 2 parts', pic: PIC.chaim }, { name: 'Avi', say: 'No, not equal', pic: PIC.avi }], right: 1,
       why: 'Halves must be equal. One part is bigger. Not halves!', pay: 'Avi checked: not equal.' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the parts first.', true]; var it = I.name(3, 'circle'); it.say = 'Count the parts. Then name it.'; PV.ask(sc, it, 'learn', PV.go); } });
@@ -87,7 +87,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says these are fourths. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><div class="partshow">' + PV.part('rect', 4, { unequal: true }) + '</div></div>',
-      opts: ['The parts are not equal.', 'There are only 3 parts.', 'It should be a circle.'], right: 0, n: 'not equal',
+      opts: ['The parts are not equal.', 'There are only 3 parts.', 'He should cut it as a circle.'], right: 0, n: 'not equal',
       why: '4 parts, but not equal. Fourths must be equal.', pay: 'Fair shares are equal!' }, 'learn', function () {
       var it = I.equal(4); it.say = 'Fix it. Which shows real fourths?'; PV.ask(sc, it, 'learn', PV.go);
     });

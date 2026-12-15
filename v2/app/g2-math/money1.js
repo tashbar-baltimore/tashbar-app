@@ -96,7 +96,7 @@
     var a = R(31, 89), b = R(11, a - 10); while (a % 10 >= b % 10) { a = R(31, 89); b = R(11, a - 10); }
     var p = [R(25, 47), R(15, 49)];
     var items = [
-      { kind: 'sum', n: p[0] + p[1], places: 2, say: 'Add them.', show: big(p[0] + ' + ' + p[1]) },
+      { kind: 'sum', n: p[0] + p[1], places: 2, say: 'Add them.', show: big(p[0] + ' + ' + p[1]), why: PV.whyAdd(p[0], p[1]) },
       { kind: 'story', lines: ['Eli has ' + a + ' stickers.', 'He gives ' + b + ' away.', 'How many are <b>left</b>?'], op: '-', a: a, b: b, n: a - b, whyOp: 'Some went away: <b>take away</b>.', why: a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' },
       { kind: 'jump', n: 245 + 100, say: 'What is <em>100 more</em> than 245?', show: big('245 + 100'), why: 'One more box: only the hundreds change. <b>345</b>.' },
       I.count(hand(true), true)

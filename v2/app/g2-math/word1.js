@@ -114,8 +114,8 @@
     var p = [R(25, 47), R(15, 49)], c = R(2, 8) * 100 + R(1, 8) * 10 + R(1, 9), lo = R(23, 57); while (lo % 10 === 0) lo++;
     var hi = (Math.floor(lo / 10) + R(2, 3)) * 10;
     var items = [
-      { kind: 'sum', n: p[0] + p[1], places: 2, say: 'Add them.', show: big(p[0] + ' + ' + p[1]) },
-      { kind: 'diff', n: a - b, places: 2, say: 'Take away.', show: big(a + ' − ' + b) },
+      { kind: 'sum', n: p[0] + p[1], places: 2, say: 'Add them.', show: big(p[0] + ' + ' + p[1]), why: PV.whyAdd(p[0], p[1]) },
+      { kind: 'diff', n: a - b, places: 2, say: 'Take away.', show: big(a + ' − ' + b), why: PV.whySub(a, b) },
       { kind: 'pad', n: hi - lo, say: 'Count up.', show: big(lo + ' + <span style="color:#e0452b">?</span> = ' + hi), why: 'Hop to the next ten, then by tens: <b>' + (hi - lo) + '</b>.' },
       story('cmp', true)
     ];

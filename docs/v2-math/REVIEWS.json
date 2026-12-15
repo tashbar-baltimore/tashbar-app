@@ -931,5 +931,1248 @@
   ],
   "mustFix": [],
   "notes": "Every mk() call is same-top or same-bottom, so its why line (written for those two cases) is always true; the sign is computed by cross-multiplying. bottom()/top() never draw two equal fractions, so '=' is never the answer - fine for this skill, but a boy never meets '='. Oops choices are of even length (no giveaway). Polish: big say lines 'Chaim: 2/3 or Avi: 2/8?' could add 'Who gets more?' for the weakest reader (the head line does say it)."
+ },
+ "pv1": {
+  "version": "0d901de6dc7c",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 4,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "build (pack n): whyMat names the place that is off",
+    "yes": true
+   },
+   {
+    "q": "read (write how many): whyNum names the place",
+    "yes": true
+   },
+   {
+    "q": "words: whyNum",
+    "yes": true
+   },
+   {
+    "q": "order (mixed up): each part to its place",
+    "yes": true
+   },
+   {
+    "q": "trade: 13 tens = 1 hundred and 3 tens",
+    "yes": true
+   },
+   {
+    "q": "who (57 or 507): count the boxes, write 0",
+    "yes": true
+   },
+   {
+    "q": "compare (mixed): tens first",
+    "yes": true
+   },
+   {
+    "q": "more10 / count10 (mixed)",
+    "yes": true
+   },
+   {
+    "q": "big: pack the order (whyMat)",
+    "yes": true
+   },
+   {
+    "q": "oops: tap the wrong place, then read 406",
+    "yes": true
+   }
+  ],
+  "mustFix": [],
+  "notes": "Right answer longest in 1 of 2 choice items (we3 who: '507' vs '57'), inherent to the skill. hook2 is 10 plain taps (no thinking). Some feedback lines run 9-11 words (oops: 'He put 4 in the tens, but there are no trays.')."
+ },
+ "pv2": {
+  "version": "c95095d4889b",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 4,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "stretch: wrong slip names the digit and its worth",
+    "yes": true
+   },
+   {
+    "q": "squeeze: each part to its place",
+    "yes": true
+   },
+   {
+    "q": "digits (tap the digit worth w)",
+    "yes": true
+   },
+   {
+    "q": "pad missing part: look at the place",
+    "yes": true
+   },
+   {
+    "q": "pad worth of the tens digit",
+    "yes": true
+   },
+   {
+    "q": "who 46 or 406",
+    "yes": true
+   },
+   {
+    "q": "big: pack from the slip (whyMat)",
+    "yes": true
+   },
+   {
+    "q": "oops: tap the wrong part (5 is worth 50)",
+    "yes": true
+   }
+  ],
+  "mustFix": [],
+  "notes": "Only choice item is we3 who ('406' vs '46'): right is longer, inherent. tradeSum maker is never used. In the check, a stretch miss shows only 'n = 300 + 50 + 2' (whyOf), not why."
+ },
+ "pv3": {
+  "version": "ec4ca4ebff4f",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "sign: whyCmp names the deciding place",
+    "yes": true
+   },
+   {
+    "q": "decide (which place decides)",
+    "yes": true
+   },
+   {
+    "q": "rank: in order a < b < c",
+    "yes": true
+   },
+   {
+    "q": "make biggest/smallest",
+    "yes": true
+   },
+   {
+    "q": "compare (Grade 1 warm-up)",
+    "yes": true
+   },
+   {
+    "q": "who 298 or 312",
+    "yes": true
+   },
+   {
+    "q": "big: load the van (whyCmp)",
+    "yes": true
+   },
+   {
+    "q": "oops: tap where to look first",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "we3 (Who's right? 298 or 312) repeats the exact question the boy already answered in hook2. Use a new pair, e.g. 389 or 412."
+  ]
+ },
+ "pv4": {
+  "version": "86a4fb38e1b2",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 4,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "jump (10/100 more or less, across a hundred)",
+    "yes": true
+   },
+   {
+    "q": "build on the mat (matJump)",
+    "yes": true
+   },
+   {
+    "q": "pick: what happened (n became m)",
+    "yes": true
+   },
+   {
+    "q": "pattern: count by tens",
+    "yes": true
+   },
+   {
+    "q": "who 196 or 205",
+    "yes": true
+   },
+   {
+    "q": "big: phone calls on the mat",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   }
+  ],
+  "mustFix": [],
+  "notes": "'What happened?' why says 'The tens changed by 1: 10 less' without saying up or down; better: 'The tens went down from 5 to 4: 10 less.' In 'What happened?' the right answer ties for longest half the time ('100 more'/'100 less'); oops right answer is the longest."
+ },
+ "add1": {
+  "version": "3e5932cede59",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 4,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "sum (chart): tens, ones, trade",
+    "yes": true
+   },
+   {
+    "q": "build (add on the mat)",
+    "yes": true
+   },
+   {
+    "q": "pad missing addend: make the next ten",
+    "yes": true
+   },
+   {
+    "q": "who 712 or 82",
+    "yes": true
+   },
+   {
+    "q": "big: one van (why)",
+    "yes": true
+   },
+   {
+    "q": "big2 pick: which van has most (83, 77, 90)",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed: stretch, sign, 100 more, read (defaults)",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "mixed: none of the 4 items uses today's skill (adding two 2-digit numbers). Swap one (e.g. the read item) for I.chart(pair(true))."
+  ]
+ },
+ "sub1": {
+  "version": "6c8c8f30694e",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 3,
+   "7 right answers": 5,
+   "8 pictures": 3,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "diff (chart): break a tray",
+    "yes": true
+   },
+   {
+    "q": "build (take away on the mat)",
+    "yes": true
+   },
+   {
+    "q": "pad missing part",
+    "yes": true
+   },
+   {
+    "q": "who 35 or 25",
+    "yes": true
+   },
+   {
+    "q": "big: Tomchei Shabbos boxes",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed item 1 (sum p0 + p1): no why; a miss shows only \"Look at the tens. There are 7.\"",
+    "yes": false
+   }
+  ],
+  "mustFix": [
+   "mixed item 1 (kind 'sum', 'Add them.'): add why: PV.whyAdd(p[0], p[1])."
+  ],
+  "notes": "6=3: one mixed question has no How to do it. 8=3: hook scene is Dovid and Zaidy at the oven, not a Tomchei Shabbos give-away; the same two scenes are reused across most of Units 1-3."
+ },
+ "add2": {
+  "version": "8d9723a69c1e",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 3,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "hop: a to next ten, tens, ones",
+    "yes": true
+   },
+   {
+    "q": "pad missing addend (count up)",
+    "yes": true
+   },
+   {
+    "q": "diff by counting up",
+    "yes": true
+   },
+   {
+    "q": "who 36 or 24",
+    "yes": true
+   },
+   {
+    "q": "big: bake the rest (hop)",
+    "yes": true
+   },
+   {
+    "q": "big2 sum 36 + 37",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed diff (a − b): no why",
+    "yes": false
+   },
+   {
+    "q": "mixed sum (p0 + p1): no why",
+    "yes": false
+   }
+  ],
+  "mustFix": [
+   "mixed items 1-2 (kind 'diff' and 'sum'): add why: PV.whySub(a, b) and PV.whyAdd(p[0], p[1])."
+  ],
+  "notes": "6=3: two mixed questions show only the default 'Look at the tens...' line."
+ },
+ "word1": {
+  "version": "c7cc902b7056",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 3,
+   "7 right answers": 5,
+   "8 pictures": 3,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "story: whyOp (add/take away) then a op b = n",
+    "yes": true
+   },
+   {
+    "q": "who 72 or 32",
+    "yes": true
+   },
+   {
+    "q": "big: sort story cards (feedback names the clue)",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed sum (p0 + p1): no why",
+    "yes": false
+   },
+   {
+    "q": "mixed diff (a − b): no why",
+    "yes": false
+   },
+   {
+    "q": "mixed count up",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "mixed items 1-2 (kind 'sum' and 'diff'): add why: PV.whyAdd / PV.whySub."
+  ],
+  "notes": "6=3: two mixed questions lack a How to do it. 8=3: the story is the shul Kiddush (cups, chairs) but the picture is Dovid and Zaidy at the oven. The story 'why' for practice/check is just 'a + b = n' (no column steps); acceptable, PV.whyAdd/whySub would teach more."
+ },
+ "add3": {
+  "version": "d14a2fd311aa",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 3,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "three: which two make a ten, then total",
+    "yes": true
+   },
+   {
+    "q": "sum (in your head / story): find the ten",
+    "yes": true
+   },
+   {
+    "q": "pick: which two make 10",
+    "yes": true
+   },
+   {
+    "q": "who 61 or 71",
+    "yes": true
+   },
+   {
+    "q": "big: set the tables (three)",
+    "yes": true
+   },
+   {
+    "q": "big2 pick 71/72/59",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed diff (a − b): no why",
+    "yes": false
+   },
+   {
+    "q": "mixed story / count up",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "mixed item 1 (kind 'diff', 'Take away.'): add why: PV.whySub(a, b)."
+  ],
+  "notes": "6=3: the mixed take-away question has no How to do it. trio() can give two equal cards (o=5: 15 + 15 + z); both are right to tap, so not wrong, but looks odd. Level 1 is 4 items of one form. oops: right answer is the longest choice."
+ },
+ "add4": {
+  "version": "2c1ac00bb28d",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 2,
+   "7 right answers": 1,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 1,
+  "proofCheck": [
+   {
+    "q": "sum (chart): ones, tens, hundreds with trades",
+    "yes": true
+   },
+   {
+    "q": "build (add on the mat)",
+    "yes": true
+   },
+   {
+    "q": "jump: add hundreds",
+    "yes": true
+   },
+   {
+    "q": "who 61214 or 734",
+    "yes": true
+   },
+   {
+    "q": "big: Chanukah trucks",
+    "yes": true
+   },
+   {
+    "q": "big2 / oops",
+    "yes": true
+   },
+   {
+    "q": "mixed story (Eli has a+7 cups, gives b−3 away): why shows a − b = (a − b), a different problem with a different answer",
+    "yes": false
+   },
+   {
+    "q": "mixed diff: why is only \"Break a tray if the ones are too few. n.\"",
+    "yes": false
+   }
+  ],
+  "mustFix": [
+   "mixed item 2 (story): the question is (a+7) − (b−3) and the lesson accepts a − b + 10 (right), but its why says '<a> − <b> = <a−b>', e.g. 'Eli has 59 cups, gives 24 away' → why '52 − 27 = 25' while the answer is 35. A boy who misses is told a wrong answer. Fix: why: PV.whySub(a + 7, b − 3), whyOp with those numbers.",
+   "mixed item 1 (diff a − b): why only says 'Break a tray if the ones are too few. <n>.' Use PV.whySub(a, b)."
+  ],
+  "notes": "7=1 and wrongAnswers=1 for the mixed story: the How to do it states a wrong answer (strict reading). Every accepted answer is right otherwise."
+ },
+ "sub2": {
+  "version": "3eef7e61d742",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 3,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "diff (chart): break a tray / a box / across a zero",
+    "yes": true
+   },
+   {
+    "q": "build (take away on the mat)",
+    "yes": true
+   },
+   {
+    "q": "pad add back (? − b = d)",
+    "yes": true
+   },
+   {
+    "q": "who 225 or 175",
+    "yes": true
+   },
+   {
+    "q": "big: the big store",
+    "yes": true
+   },
+   {
+    "q": "big2 sum of the three orders",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed sum (c + e): no why",
+    "yes": false
+   },
+   {
+    "q": "mixed story / 100 less",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "mixed item 1 (kind 'sum', c + e): add why: PV.whyAdd(c, e)."
+  ],
+  "notes": "6=3: the mixed add question has no How to do it. big: the three orders come from three unrelated amounts (503, then 265, then 137) - the first result 268 is not carried; fine, but the chain reads oddly."
+ },
+ "word2": {
+  "version": "61e22ead4933",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 5,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "story (join/tot/sep/cmp): whyOp, then PV.whyAdd / whySub column steps",
+    "yes": true
+   },
+   {
+    "q": "who 850 or 350 (does it make sense)",
+    "yes": true
+   },
+   {
+    "q": "big: make your own story (pad, why = column steps)",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed: count up, 10 more, three addends, story",
+    "yes": true
+   }
+  ],
+  "mustFix": []
+ },
+ "money1": {
+  "version": "3af0741a8147",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 5,
+   "6 How to do it": 3,
+   "7 right answers": 5,
+   "8 pictures": 5,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "count: biggest first, running totals",
+    "yes": true
+   },
+   {
+    "q": "pay (make n¢): one way with coins",
+    "yes": true
+   },
+   {
+    "q": "who 3 dimes or 4 nickels",
+    "yes": true
+   },
+   {
+    "q": "big: tzedakah envelopes (pay)",
+    "yes": true
+   },
+   {
+    "q": "big2 fewest coins",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed sum (p0 + p1): no why",
+    "yes": false
+   },
+   {
+    "q": "mixed story / 100 more",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "mixed item 1 (kind 'sum'): add why: PV.whyAdd(p[0], p[1])."
+  ],
+  "notes": "6=3: the mixed add question has no How to do it. PIC.dimes is declared but never used."
+ },
+ "money2": {
+  "version": "e2649497d533",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 5,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "hop to 100: count up from the price",
+    "yes": true
+   },
+   {
+    "q": "pay change from $1 (counts on from the price)",
+    "yes": true
+   },
+   {
+    "q": "pad story: how much change",
+    "yes": true
+   },
+   {
+    "q": "who 60¢ or 65¢",
+    "yes": true
+   },
+   {
+    "q": "big: store customers",
+    "yes": true
+   },
+   {
+    "q": "big2 45 + 72 + 39 = 156¢ = $1.56",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed: count, diff (whySub), sum (whyAdd), change",
+    "yes": true
+   }
+  ],
+  "mustFix": [],
+  "notes": "oops: the right choice 'Too much. 85 to 100 is 15¢.' contains the answer to the Fix-it that follows. Hook picture shows a boy counting dimes, not a store."
+ },
+ "time1": {
+  "version": "b0e2898a4c9f",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 5,
+   "5 words a weak reader gets": 5,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 5,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "tread: short hand past h, long hand on k, count by 5s",
+    "yes": true
+   },
+   {
+    "q": "tset: hour hand to h, minute hand on k",
+    "yes": true
+   },
+   {
+    "q": "pad five (minutes past)",
+    "yes": true
+   },
+   {
+    "q": "who 3:50 or 2:50",
+    "yes": true
+   },
+   {
+    "q": "big: set Shacharis / Mincha / bus clocks",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed: count, change, diff (whySub), read",
+    "yes": true
+   }
+  ],
+  "mustFix": []
+ },
+ "len1": {
+  "version": "d8e21e82c1a1",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 5,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "rmeas from 0: starts at 0, ends at n",
+    "yes": true
+   },
+   {
+    "q": "rmeas not at 0: end − start",
+    "yes": true
+   },
+   {
+    "q": "rcut: stretch from 0 to n",
+    "yes": true
+   },
+   {
+    "q": "pad longer: red − blue",
+    "yes": true
+   },
+   {
+    "q": "who 6 or 5 inches",
+    "yes": true
+   },
+   {
+    "q": "big: ribbon cutting",
+    "yes": true
+   },
+   {
+    "q": "big2 7 + 10 + 4",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed: read clock, change, count coins, measure",
+    "yes": true
+   }
+  ],
+  "mustFix": [],
+  "notes": "Hook scene is Zaidy packing rugelach boxes (ribbon photos shown elsewhere)."
+ },
+ "len2": {
+  "version": "2f884a5e051f",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 4,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 3,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "rmeas cm from 0",
+    "yes": true
+   },
+   {
+    "q": "rmeas cm not at 0: end − start",
+    "yes": true
+   },
+   {
+    "q": "rcut cm",
+    "yes": true
+   },
+   {
+    "q": "pad longer (red − blue)",
+    "yes": true
+   },
+   {
+    "q": "pick more: cm number is bigger",
+    "yes": true
+   },
+   {
+    "q": "pick est: about how long",
+    "yes": true
+   },
+   {
+    "q": "pick inch or cm smaller (hookb)",
+    "yes": true
+   },
+   {
+    "q": "who 11 cm or 8 cm",
+    "yes": true
+   },
+   {
+    "q": "big: bookmarks; big2 15 − 9",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed: add rows, odd/even, inches, longer",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "mixed: items 1-2 use odd/even and adding the rows of an array, which are Unit 7 (num1, num2) and not taught yet at Unit 4. Swap for earlier skills (e.g. a clock read and a coin count).",
+   "I.more: the answer is always the first choice 'bigger' (opts never shuffled) and the ask 'This is n inches. In cm, the number is?' is hard for a weak reader. Shuffle the choices; reword: 'This ribbon is n inches. Is the number of cm bigger or smaller?'"
+  ],
+  "notes": "3=4: mixed review reaches ahead. 5=3: 'In cm, the number is?' and 'About how long is a Chumash?' with '25 inches'/'2 cm' are fine, but the more-item wording needs a fix. est: the right choice is always the one with 'cm' and the repeated number (9 cm / 9 inches / 90 cm) - a pattern a boy can learn; vary distractors (e.g. 9 cm / 3 cm / 30 cm). who: Avi's card '8 cm, from 3 to 11' gives the method away."
+ },
+ "frac1": {
+  "version": "6ddaad3d0b8d",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 3,
+   "5 words a weak reader gets": 5,
+   "6 How to do it": 5,
+   "7 right answers": 3,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "shade one part",
+    "yes": true
+   },
+   {
+    "q": "pick name the part (half/third/fourth)",
+    "yes": true
+   },
+   {
+    "q": "equal: which is cut fair",
+    "yes": true
+   },
+   {
+    "q": "pad pieces in a whole",
+    "yes": true
+   },
+   {
+    "q": "pick which piece is bigger",
+    "yes": true
+   },
+   {
+    "q": "who: halves? not equal",
+    "yes": true
+   },
+   {
+    "q": "big: choose the cut, then shade a share",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed: clock, ruler, coins, name the part",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "kind 'equal' (hookb, we4, practice, check, oops Fix it): the two wrong cards are always the same drawing (PV.part(shape, n, {unequal:true}) is fixed), so the boy sees two identical pictures and one odd one out: he can pick the right card without thinking. Make the wrong cards differ (another unequal cut, or the wrong number of parts).",
+   "Right answer is the longest choice in about a third of the choice questions (who 'No, not equal', oops 'The parts are not equal.', and 'one fourth' in the fixed-order name list). Shuffle the name choices or vary lengths."
+  ],
+  "notes": "4=3 and 7=3: answers are right, but the equal-parts item has two identical choice cards (giveaway)."
+ },
+ "geo1": {
+  "version": "33ed1976be58",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 4,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "trace sides / corners: tap each once",
+    "yes": true
+   },
+   {
+    "q": "pick name by sides",
+    "yes": true
+   },
+   {
+    "q": "shapes: which is a <name>",
+    "yes": true
+   },
+   {
+    "q": "pad corners = sides",
+    "yes": true
+   },
+   {
+    "q": "dots: make n corners (line and cross checks)",
+    "yes": true
+   },
+   {
+    "q": "who: hexagon with a dent",
+    "yes": true
+   },
+   {
+    "q": "big: sukkah decorations on dot grid",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed: fraction name, clock, ruler, shape name",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "Right answer is the longest choice in more than a third of the choice questions: review2 'No, not equal' vs 'Yes', we2 'Yes, it has 6 sides', oops 'He counted one side twice.', and 'quadrilateral' every time the shape has 4 sides. Make wrong choices as long (e.g. review2 'Yes, 2 parts' / 'No, not equal'; oops 'A square has five sides.')."
+  ]
+ },
+ "data1": {
+  "version": "9159b9d9fe0b",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 5,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "pad count (picture / bar): count or look across",
+    "yes": true
+   },
+   {
+    "q": "pick most / fewest: tallest / shortest",
+    "yes": true
+   },
+   {
+    "q": "pad how many more: a − b",
+    "yes": true
+   },
+   {
+    "q": "pad total: a + b (+ ...)",
+    "yes": true
+   },
+   {
+    "q": "bset make the graph: each bar stops at its number",
+    "yes": true
+   },
+   {
+    "q": "who 7 or 6 (read the number)",
+    "yes": true
+   },
+   {
+    "q": "big: trip vote from tallies, then which won",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed: shape, fraction, add (whyAdd), bar read",
+    "yes": true
+   }
+  ],
+  "mustFix": [],
+  "notes": "who: the cards '7, I counted the lines' / '6, I read the number' say the method; fine for a together screen."
+ },
+ "num1": {
+  "version": "32e80b5b3937",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 5,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 4,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "pairs: n makes k pairs and 1 left",
+    "yes": true
+   },
+   {
+    "q": "pick look: partner or none",
+    "yes": true
+   },
+   {
+    "q": "pick digit: look at the ones",
+    "yes": true
+   },
+   {
+    "q": "pad double: two equal rows",
+    "yes": true
+   },
+   {
+    "q": "pad skip by 2s",
+    "yes": true
+   },
+   {
+    "q": "who: 10 odd or even",
+    "yes": true
+   },
+   {
+    "q": "big: learning partners",
+    "yes": true
+   },
+   {
+    "q": "big2: 10 boys (why starts \"9 + 1 = 10\")",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed: bar gap, shape, coins, odd/even",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "big2 why: '9 + 1 = 10. Everyone has a partner: even.' The '9 + 1' part does not show even and confuses; use '5 pairs, none left over: even.'"
+  ],
+  "notes": "oops: the right choice 'One is left over, so it is odd.' is the longest and states the answer."
+ },
+ "num2": {
+  "version": "d5a6629e8fda",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 5,
+   "5 words a weak reader gets": 5,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "pad rows / each row",
+    "yes": true
+   },
+   {
+    "q": "pad add the rows: c + c + c = n",
+    "yes": true
+   },
+   {
+    "q": "pick which adding matches",
+    "yes": true
+   },
+   {
+    "q": "arr: build r rows of c",
+    "yes": true
+   },
+   {
+    "q": "who 5 + 5 or 2 + 5",
+    "yes": true
+   },
+   {
+    "q": "big: shtenders, build then add",
+    "yes": true
+   },
+   {
+    "q": "big2 which shiur most (12, 10, 16)",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix",
+    "yes": true
+   },
+   {
+    "q": "mixed: odd/even, bar read, half, add rows",
+    "yes": true
+   }
+  ],
+  "mustFix": []
  }
 }

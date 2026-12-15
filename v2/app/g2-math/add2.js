@@ -94,8 +94,8 @@
     var a = R(31, 89), b = R(11, a - 10); while (a % 10 >= b % 10) { a = R(31, 89); b = R(11, a - 10); }
     var p = [R(25, 47), R(15, 49)], c = R(2, 8) * 100 + R(1, 9) * 10 + R(1, 9), q = pairA();
     var items = [
-      { kind: 'diff', n: a - b, places: 2, say: 'Take away. Break a tray if you must.', show: big(a + ' − ' + b) },
-      { kind: 'sum', n: p[0] + p[1], places: 2, say: 'Add them.', show: big(p[0] + ' + ' + p[1]) },
+      { kind: 'diff', n: a - b, places: 2, say: 'Take away. Break a tray if you must.', show: big(a + ' − ' + b), why: PV.whySub(a, b) },
+      { kind: 'sum', n: p[0] + p[1], places: 2, say: 'Add them.', show: big(p[0] + ' + ' + p[1]), why: PV.whyAdd(p[0], p[1]) },
       { kind: 'jump', n: c + 100, say: 'What is <em>100 more</em> than ' + c + '?', show: big(c + ' + 100'), why: 'One more box: only the hundreds change. <b>' + (c + 100) + '</b>.' },
       I.miss(q)
     ];

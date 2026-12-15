@@ -5,7 +5,7 @@
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-math-meas0402-today.webp', zaidy: '/pics/core-f-cast-zaidy.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', naftali: '/pics/core-f-cast-naftali.webp' };
   var two = function (a, b) { return '<div>' + PV.ruler(0, a, { cm: true, color: '#c0392b' }) + '</div><div>' + PV.ruler(0, b, { cm: true, color: '#2c6aad' }) + '</div>'; };
-  var EST = [['a crayon', 9, ['9 cm', '9 inches', '90 cm']], ['an eraser', 5, ['5 cm', '5 inches', '50 cm']], ['a Chumash', 25, ['25 cm', '25 inches', '2 cm']], ['a pencil', 18, ['18 cm', '18 inches', '1 cm']]];
+  var EST = [['a crayon', 9, ['9 cm', '20 inches', '90 cm']], ['an eraser', 5, ['5 cm', '12 inches', '50 cm']], ['a Chumash', 25, ['25 cm', '25 inches', '2 cm']], ['a pencil', 18, ['18 cm', '1 cm', '40 inches']]];
   var I = {
     tap: function (lo, hi) { var n = R(lo, hi); return { kind: 'rmeas', cm: true, start: 0, n: n, ansText: n + ' cm', say: 'Tap the number where it ends.', short: 'a ' + n + ' cm bookmark', why: 'It starts at 0 and ends at ' + n + ': <b>' + n + ' cm</b>.' }; },
     read: function () { var s = R(1, 8), n = R(4, 14); return { kind: 'rmeas', cm: true, start: s, n: n, ansText: n + ' cm', say: 'Not at 0! How many centimeters long?', short: 'from ' + s + ' to ' + (s + n),
@@ -13,7 +13,7 @@
     cut: function () { var n = R(8, 16); return { kind: 'rcut', cm: true, from: n - R(3, 6), n: n, color: '#3c9a5f', ansText: n + ' cm', say: 'Make a bookmark <em>' + n + ' cm</em> long.', short: 'cut ' + n + ' cm', why: 'Stretch it until it ends at ' + n + '.' }; },
     longer: function () { var b = R(4, 14), a = b + R(2, 9); return { kind: 'pad', n: a - b, say: 'How much longer is red than blue?', show: two(a, b), short: a + ' cm and ' + b + ' cm',
       why: 'Red ' + a + ', blue ' + b + '. ' + a + ' − ' + b + ' = <b>' + (a - b) + ' cm</b>.' }; },
-    more: function () { var n = R(3, 8); return { kind: 'pick', say: 'This is ' + n + ' inches. In cm, the number is?', show: PV.ruler(0, n, {}), opts: ['bigger', 'smaller', 'the same'], right: 0, n: 'bigger', short: n + ' inches in cm',
+    more: function () { var n = R(3, 8), o = ['bigger', 'smaller', 'the same'].sort(function () { return Math.random() - .5; }); return { kind: 'pick', say: n + ' inches. In cm: bigger or smaller?', show: PV.ruler(0, n, {}), opts: o, right: o.indexOf('bigger'), n: 'bigger', short: n + ' inches in cm',
       why: 'Centimeters are small. You need <b>more</b> of them.' }; },
     est: function () { var e = PV.pick(EST), o = e[2].slice().sort(function () { return Math.random() - .5; }); return { kind: 'pick', say: 'About how long is ' + e[0] + '?', opts: o, right: o.indexOf(e[2][0]), n: e[2][0], short: e[0],
       why: e[0].charAt(0).toUpperCase() + e[0].slice(1) + ' is about <b>' + e[2][0] + '</b>.' }; }
@@ -88,8 +88,8 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var n = R(21, 98);
     var items = [
-      { kind: 'pad', act: 'addrows', n: 12, say: 'Add the rows. How many in all?', show: '<div class="partshow">' + PV.toks(0, { r: 3, c: 4 }) + '</div>', why: '4 + 4 + 4 = <b>12</b>.' },
-      { kind: 'pick', say: 'Is <em>' + n + '</em> odd or even?', show: '<div class="num" style="text-align:center">' + Math.floor(n / 10) + '<span style="color:#e0452b">' + (n % 10) + '</span></div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: n % 2, n: n % 2 ? 'odd' : 'even', why: 'Look at the ones: ' + (n % 10) + '. <b>' + (n % 2 ? 'Odd' : 'Even') + '</b>.' },
+      { kind: 'pad', act: 'clock5', n: 20, say: 'How many minutes past?', show: PV.clock(3, 20), why: 'The long hand is on the 4. Count by 5s, 4 times: <b>20</b>.' },
+      { kind: 'pay', n: 35, say: 'Make <em>35¢</em>.', why: 'One way: 25¢ + 10¢ = <b>35¢</b>.' },
       { kind: 'rmeas', start: 0, n: 9, say: 'Tap where the ribbon ends.', why: 'It ends at 9: <b>9 inches</b>.' },
       I.longer()
     ];

@@ -358,7 +358,7 @@
     if (o.rows === 2) { var top = Math.ceil(n / 2); h = '<div class="tkrow">'; for (var i = 0; i < top; i++) h += '<span class="tk"></span>'; h += '</div><div class="tkrow">'; for (var j = 0; j < n - top; j++) h += '<span class="tk"></span>'; return '<div class="tkarr">' + h + '</div></div>'; }
     for (var k = 0; k < n; k++) h += '<span class="tk"></span>'; return '<div class="tkwrap">' + h + '</div>'; };
   PV.part = function (shape, n, o) { o = o || {}; var sh = o.shaded || [], fill = function (i) { return sh.indexOf(i) >= 0 ? (o.color || '#e0a030') : '#fffdf5'; }, att = function (i) { return o.tap ? ' data-pt="' + i + '" style="cursor:pointer"' : ''; },
-      w = o.unequal ? (n === 2 ? [.68, .32] : n === 3 ? [.5, .3, .2] : [.4, .3, .18, .12]) : null, out, i, a0 = 0;
+      w = o.unequal === 2 ? (n === 2 ? [.25, .75] : n === 3 ? [.2, .35, .45] : [.12, .22, .28, .38]) : o.unequal ? (n === 2 ? [.68, .32] : n === 3 ? [.5, .3, .2] : [.4, .3, .18, .12]) : null   /* unequal: 2 is a second, different unfair cut */, out, i, a0 = 0;
     if (shape === 'rect') { out = '<svg viewBox="0 0 320 200" class="part" role="img" aria-label="a tray cut into ' + n + ' parts">'; var x = 10;
       for (i = 0; i < n; i++) { var pw = 300 * (w ? w[i] : 1 / n); out += '<rect x="' + x + '" y="10" width="' + pw + '" height="180" fill="' + fill(i) + '" stroke="#3a2400" stroke-width="4"' + att(i) + '/>'; x += pw; }
       return out + '</svg>'; }

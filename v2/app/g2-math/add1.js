@@ -104,7 +104,7 @@
       { kind: 'stretch', n: b, say: 'Stretch <em>' + b + '</em>.' },
       { kind: 'sign', a: c, b: c + 10, n: '<', say: 'Tap the right sign.' },
       { kind: 'jump', n: d + 100, say: 'What is <em>100 more</em> than ' + d + '?', show: '<div class="num" style="text-align:center">' + d + ' + 100</div>', why: 'One more box: only the hundreds change. <b>' + (d + 100) + '</b>.' },
-      { kind: 'read', n: c, v: H(c), say: 'How many rugelach? Write the number.' }
+      I.chart(pair(true))
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of 4</p>' }); };
     one();
