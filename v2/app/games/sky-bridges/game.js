@@ -105,7 +105,7 @@ function pickRun(lv) {
 }
 function start(id) {
   R = { lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false };
-  S.mount({ grower: { label: 'Bridges', slots: RUN }, key: 'sky' });
+  S.mount({ grower: { label: 'Right first time', slots: RUN }, key: 'sky' });
   W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
   ui.innerHTML = '<div class="sk-run"><div id="hud"></div><div class="sk-card" id="card"></div><div class="sk-banner" id="banner" hidden></div><div class="sk-panel" id="panel"></div><div class="sk-why" id="why" hidden></div></div>';
   hud();
@@ -135,7 +135,7 @@ function next() {
   W.crystalNext(crystal); W.newGap(it, kind);
   if (W.gustStep && W.gustStep() > 0) {}
   W.dusk(n <= 11 ? 0 : (n - 11) / 8);
-  if (n === 10 && !R.surged) { R.surged = true; W.surge(); banner('The storm is coming! Build fast!'); }
+  if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner('The storm is coming! Build fast!'); }
   else if (rest === 2) { banner('The Great Gap! Three beams to the market!'); SFX.page(); }
   else if (kind === 'spire' && rest > 2) { banner('A rock spire! Land your beam on it.'); }
   else if (crystal) { banner('A crystal! Answer fast to catch it.'); }
@@ -149,7 +149,11 @@ function next() {
   inp = ''; armed = true; askedAt = performance.now();
 }
 /* the storm creeps closer while he thinks (tension, never a loss) */
-function stormTick() { if (!R || !armed) return; const d = W.storm(true); W.storm(true, d - 0.18); }
+function stormTick() { if (!R || !armed || R.fix) return; const d = W.storm(true); W.storm(true, d - 0.16);
+  if (d - 0.16 <= 2) {   /* the storm caught him: it blows a crystal away (or just shakes him) and rolls back */
+    W.storm(true, 6.5); W.flash(); SFX.wind();
+    if (R.crystals > 0) { R.crystals--; P.crystals = Math.max(0, P.crystals - 1); banner('The storm blew a crystal away! Build faster!'); } else banner('The storm caught you! Build faster!');
+    hud(); } }
 
 /* ---------- the keypad: digits, back, Build ---------- */
 function panel() {
@@ -167,7 +171,9 @@ function key(k) {
 }
 /* he built it: THE JUDGE decides; the world shows what his number makes */
 function send() {
-  if (!armed || !cur || !inp) return; armed = false;
+  if (!armed || !cur || !inp) return;
+  if (R && R.fix) return sendFix();
+  armed = false;
   const it = cur, v = B.judge(it.lv, it.i, inp), secs = (performance.now() - askedAt) / 1000;
   it.sent = inp; it.right = v.right; it.secs = secs;
   document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
@@ -176,10 +182,10 @@ function send() {
   W.build(Number(inp), Number(v.right), res => { if (R !== run) return; if (v.ok) right(it); else miss(it, res); });
 }
 function right(it) {
-  if (!it.again) { R.right++; R.answers.push(1); }
-  R.streak++; R.best = Math.max(R.best, R.streak); R.built++; P.bridges++;
+  if (!it.again) { R.right++; R.answers.push(1); R.streak++; R.best = Math.max(R.best, R.streak); }
+  R.built++; P.bridges++;
   S.right(spot()); W.cheer(); setTimeout(hud, 460);
-  if (it.secs <= FAST && !it.again && W.grab()) { R.crystals++; P.crystals++; banner('You caught the crystal!'); } else W.lose();
+  if (it.secs <= FAST && !it.again && W.grab()) { R.crystals++; P.crystals++; SFX.sparkle(); banner('You caught the crystal!'); } else W.lose();
   const d = W.storm(true); W.storm(true, d + 2.4);
   if (R.streak === 5 || R.streak === 10) banner(R.streak + ' in a row! The storm falls back!');
   save(); afterLand();
@@ -196,14 +202,27 @@ function miss(it, res) {
   const d = W.storm(true); W.storm(true, d - 1);
   if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* the same fact soon, then a new fact of the same level */
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
-  const steps = H.steps(it), w = $('#why'); w.hidden = false; if (matchMedia('(max-width:700px)').matches) W.band = 0.27;   /* on a phone the WHY card would hide the gap: lift the gap above it */
+  const steps = H.steps(it), w = $('#why'); w.hidden = false; W.band = matchMedia('(max-width:700px)').matches ? 0.27 : 0.3;   /* the WHY card would hide his beam: lift the gap above it */
   const said = 'You built ' + it.sent + '. ';
   w.innerHTML = '<h3>' + esc(said + H.missSay(it, a, it.sent)) + '</h3><div class="sk-whypic">' + H.why(it, a) + '</div>' +
     '<p class="sk-rem"><b>Remember:</b> ' + esc(steps.slice(0, 2).join(' ')) + '</p>' + go('Build it right', 'gotit');
   S.speak(said + H.missSay(it, a, it.sent) + ' Remember: ' + steps.slice(0, 2).join(' '));
   const run = R; let gone = false;
-  $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; w.hidden = true; W.band = BAND(); R.built++; P.bridges++; W.fix(a, () => { if (R === run) afterLand(); }); };
+  $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; w.hidden = true; W.band = BAND(); fixMode(it); };
   save();
+}
+/* after a miss HE builds it right: the fact stays on the card, he types the answer the WHY card showed, and only then the beam goes in */
+function fixMode(it) {
+  R.fix = it; inp = '';
+  const sl = $('#slot'); if (sl) { sl.textContent = '?'; sl.classList.add('sk-fixing'); }
+  $('#card small').textContent = 'Now you: build it right';
+  panel(); armed = true; banner('Type ' + it.right + ' to build it right.'); S.speak('Now you. Type ' + it.right + '.');
+}
+function sendFix() {
+  const it = R.fix, run = R;
+  if (inp !== String(it.right)) { inp = ''; const sl = $('#slot'); if (sl) sl.textContent = '?'; $('#send').disabled = true; S.speak('Type ' + it.right + '.'); banner('Type ' + it.right + '.'); return; }
+  armed = false; R.fix = null; document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
+  R.built++; P.bridges++; W.fix(it.right, () => { if (R === run) { W.cheer(); afterLand(); } });
 }
 function howTo(it) {
   const h = H.howTo(it), w = $('#why'); w.hidden = false;
@@ -218,7 +237,7 @@ function finale() {
   $('#card').innerHTML = '<div class="sk-intro">' + bubble(['You reached the market!', R.crystals ? 'Your ' + R.crystals + ' crystals light the lamps.' : 'The villagers cross your road!']) + '</div>';
   $('#panel').innerHTML = '';
   S.speak('You reached the market! ' + (R.crystals ? 'Your crystals light the lamps.' : 'The villagers cross your road!'));
-  setTimeout(() => { if (R === run) finish(); }, 4200);
+  setTimeout(() => { if (R === run) finish(); }, 7500);
 }
 const BAND = () => matchMedia('(max-width:700px)').matches ? 0.46 : 0.5;   /* where the deck sits: the middle of the open band between the card and the keypad */
 let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
