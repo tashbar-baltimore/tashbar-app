@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 4 'Point of view and the author', RL.7.6. Rebuilt from 1.0 READ.LIT.L08.02 Whose View? He reads a whole story told in turns by two brothers (and once by their Zeidy) and sees how the author builds and contrasts their points of view on the same event, and what the reader knows that neither boy does. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0028",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
   "unit": "Grade 7 · Whose View?",
   "pathPosition": "Grade 7 reading; 1.0 READ.LIT.L08.02 Whose View? (unit C68.U75)",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "READ.LIT.L08.02",
    "title": "Whose View? (Contrast how two characters see the same thing)",
@@ -66,7 +66,7 @@
    "pic": "neighborhood-rowhouses",
    "alt": "A row of brick houses joined together along a Baltimore street.",
    "title": "Zeidy's House",
-   "say": "Zeidy is selling his house. Two brothers see the same sign on the same lawn, and feel two different things. In this story the author takes turns: one part inside Nachum's head, the next inside Shuey's. Your job: prove each brother's view, and find what the author lets you know that neither of them does.",
+   "say": "Zeidy is selling his house. Two brothers see the same sign and feel two different things. The author takes turns inside each brother's head. Prove each view, and find what only you, the reader, know.",
    "button": "Open the story"
   },
   {
@@ -89,6 +89,30 @@
    "button": "Let's read",
    "pic": "t2c-two-doors-one-stoop",
    "alt": "Two front doors side by side, one red and one white, above the same stone steps."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 6",
+   "pic": "empty-classroom-desks",
+   "picAfter": true,
+   "alt": "An empty classroom with rows of desks.",
+   "text": "I was sure the new boy, Hillel, was a show off. He raised his hand for every single question. Then at recess I saw him kneel down and tie a first grader's shoes. Maybe I had judged him too fast.",
+   "ask": {
+    "q": "How does the narrator's view of Hillel change?",
+    "choices": [
+     "He starts to see Hillel as kind, not a show off.",
+     "He still thinks Hillel raises his hand far too much.",
+     "He thinks Hillel should not help the first grader."
+    ],
+    "answer": "He starts to see Hillel as kind, not a show off.",
+    "proof": [
+     "Maybe I had judged him too fast."
+    ],
+    "pickHint": "A narrator's view can change. Compare his first line with his last.",
+    "hint": "Find the moment he sees Hillel do something new. What does he think after that?",
+    "showWhy": "At first he calls Hillel a show off. After he sees Hillel help, he says he judged too fast.",
+    "kind": "review: how an author builds a narrator's view (Grade 6)"
+   }
   },
   {
    "type": "watch",
@@ -124,7 +148,7 @@
     "q": "How does Shuey see Zeidy's sale, compared with Nachum?",
     "choices": [
      "As good news, because Zeidy will live close by.",
-     "As a loss, the same as Nachum.",
+     "As a sad loss of the house, the same way Nachum sees it.",
      "As too much hard work for Zeidy."
     ],
     "answer": "As good news, because Zeidy will live close by.",
@@ -132,7 +156,22 @@
      "That meant Zeidy for Shabbos lunch every week,"
     ],
     "hint": "Find what Shuey thinks the move will mean for him, week after week.",
-    "pickHint": "Shuey runs up the steps two at a time. Is he sad?"
+    "pickHint": "Shuey runs up the steps two at a time. Is he sad?",
+    "twin": {
+     "text": "The family next door was moving to Lakewood. Gedalya sat on the steps and watched his best friend carry boxes to the truck. Now he had no one to walk to cheder with. His little brother Yanky ran over with a grin. \"Now they will give us their old basketball hoop!\"",
+     "q": "How does Yanky see the move, compared with Gedalya?",
+     "choices": [
+      "As good news, since he will get something from it",
+      "As a sad loss, the same way Gedalya sees it",
+      "As a chance to help carry the heavy boxes"
+     ],
+     "answer": "As good news, since he will get something from it",
+     "proof": [
+      "His little brother Yanky ran over with a grin.",
+      "Now they will give us their old basketball hoop!"
+     ],
+     "hint": "Look at Yanky's face and his words. What does he think the move will mean for him?"
+    }
    }
   },
   {
@@ -144,16 +183,30 @@
     "q": "Why does Nachum snap at his brother over the lamp?",
     "choices": [
      "To him it is a piece of Bubby, not junk.",
-     "The lamp is worth a lot of money.",
-     "He wants it for his own room."
+     "Shuey's tape is making a horrible screech in the attic.",
+     "Shuey is writing KEEP and GIVE AWAY in giant letters."
     ],
     "answer": "To him it is a piece of Bubby, not junk.",
     "proof": [
      "every object up there was a door into another year.",
      "A broken lamp that had once stood by Bubby's chair."
     ],
-    "hint": "We are inside Nachum's head again. What does every object in the attic mean to him? Whose chair did the lamp stand by?",
-    "pickHint": "Shuey sees a broken lamp. What does Nachum see?"
+    "hint": "We are inside Nachum's head again. What does each old thing in the attic mean to him? Whose chair did the lamp stand by?",
+    "pickHint": "Shuey sees a broken lamp. What does Nachum see?",
+    "twin": {
+     "text": "Aunt Rivka was clearing out her old kitchen. Shmuli found a chipped blue cup and dropped it into the trash bag. His cousin Tzvi pulled it right back out. To Tzvi, that cup was every Shabbos morning of cocoa at Aunt Rivka's table.",
+     "q": "Why does Tzvi pull the cup out of the trash?",
+     "choices": [
+      "It holds years of happy times for him",
+      "He wants a cup for cocoa right now",
+      "Shmuli put it in the wrong bag"
+     ],
+     "answer": "It holds years of happy times for him",
+     "proof": [
+      "To Tzvi, that cup was every Shabbos morning of cocoa at Aunt Rivka's table."
+     ],
+     "hint": "Find what the cup means to Tzvi, not what it looks like."
+    }
    }
   },
   {
@@ -165,15 +218,29 @@
     "q": "In this part, why is Shuey hurt?",
     "choices": [
      "He was trying to help, and Nachum snapped at him.",
-     "He fell on the attic stairs.",
-     "Zeidy told him to stop packing."
+     "He hurt his knee on the steep attic stairs going down.",
+     "Zeidy is angry at him for picking up Bubby's old lamp."
     ],
     "answer": "He was trying to help, and Nachum snapped at him.",
     "proof": [
      "Helping was the whole point."
     ],
     "hint": "We are inside Shuey's head now. What did Shuey want to do in the attic?",
-    "pickHint": "The same moment, seen by Shuey. What did he want?"
+    "pickHint": "The same moment, seen by Shuey. What did he want?",
+    "twin": {
+     "text": "Moshe spent all morning baking a cake for his father's birthday. When his father came home, he frowned at the flour on the floor. \"Who made this mess in my kitchen?\" he asked. Moshe went to his room and shut the door. He had only wanted to make Abba happy.",
+     "q": "Why is Moshe hurt?",
+     "choices": [
+      "His kind surprise was met with a frown",
+      "He is tired from baking all morning",
+      "His father does not like birthday cake"
+     ],
+     "answer": "His kind surprise was met with a frown",
+     "proof": [
+      "He had only wanted to make Abba happy."
+     ],
+     "hint": "We are inside Moshe's head. What did he hope would happen?"
+    }
    }
   },
   {
@@ -185,16 +252,30 @@
    "ask": {
     "q": "What does the reader learn here that neither brother knows?",
     "choices": [
-     "Zeidy set a low price so a young family can have a home.",
-     "Zeidy wants to throw away the lamp.",
-     "Zeidy is moving far away."
+     "Zeidy is quietly helping a poor young couple buy a home.",
+     "Zeidy put Bubby's lamp on the Pesach bench to give it away.",
+     "Zeidy is moving to an apartment far from the boys."
     ],
-    "answer": "Zeidy set a low price so a young family can have a home.",
+    "answer": "Zeidy is quietly helping a poor young couple buy a home.",
     "proof": [
      "Zeidy had set the price low enough that they could afford it."
     ],
     "hint": "This part is inside Zeidy's head. Find the second reason he has told no one.",
-    "pickHint": "Zeidy keeps a secret. Is it about the lamp, or about who will live in the house?"
+    "pickHint": "Zeidy keeps a secret. Is it about the lamp, or about who will live in the house?",
+    "twin": {
+     "text": "Levi and Dov thought the bakery closed early on Fridays because Mr. Stern was lazy. After they left, Mr. Stern packed the last loaves into a box. He drove them to the hospital kitchen, as he did every Friday. He never told anyone.",
+     "q": "What does the reader learn that the boys do not know?",
+     "choices": [
+      "The baker closes early to bring bread to the hospital",
+      "The baker closes early because he is lazy",
+      "The bakery is closing for good very soon"
+     ],
+     "answer": "The baker closes early to bring bread to the hospital",
+     "proof": [
+      "He drove them to the hospital kitchen, as he did every Friday."
+     ],
+     "hint": "Read what happens after the boys are gone. What do they never see?"
+    }
    }
   },
   {
@@ -206,17 +287,69 @@
    "ask": {
     "q": "By the end, how has Nachum's view of the sale changed?",
     "choices": [
-     "He sees the house can give new memories to another family.",
-     "He is still angry at Shuey.",
-     "He thinks the house was never special."
+     "He sees that another family can be happy there too.",
+     "He is still upset with Shuey over Bubby's broken lamp.",
+     "He wishes the young couple had picked another house."
     ],
-    "answer": "He sees the house can give new memories to another family.",
+    "answer": "He sees that another family can be happy there too.",
     "proof": [
      "A house that held memories, he thought, could hold some more."
     ],
     "hint": "Find Nachum's thought as he watches the young family in the dining room.",
-    "pickHint": "Does Nachum stop loving the house, or see something new about it?"
+    "pickHint": "Does Nachum stop loving the house, or see something new about it?",
+    "twin": {
+     "text": "Eli did not like his new school at first. The halls were too big, and he knew nobody. Then a boy named Shaya saved him a seat at lunch. By Chanukah, Eli thought a big school just meant more room for friends.",
+     "q": "By the end, how has Eli's view of the school changed?",
+     "choices": [
+      "He now sees its size as a good thing",
+      "He still thinks it is too big and lonely",
+      "He wants to go back to his old school"
+     ],
+     "answer": "He now sees its size as a good thing",
+     "proof": [
+      "By Chanukah, Eli thought a big school just meant more room for friends."
+     ],
+     "hint": "Find Eli's thought at the end. Compare it with how he felt at the start."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "g7-lit-attic-stairs",
+   "alt": "A boy at the top of dark attic stairs shines a flashlight on old trunks and books.",
+   "q": "How does Nachum see Zeidy's sale? Say it with proof.",
+   "answers": [
+    {
+     "t": "As losing a place that holds years of his memories",
+     "ok": true
+    },
+    {
+     "t": "As good news, since Zeidy will live close by",
+     "why": "That is Shuey's view. Nachum feels something drop inside him."
+    },
+    {
+     "t": "As a chance to help Zeidy pack the attic",
+     "why": "That is what Shuey wants. Nachum snaps when Shuey packs."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "To Nachum, every object up there was a door into another year.",
+     "ok": true,
+     "why": "Each old thing takes him back to a year he lived there."
+    },
+    {
+     "t": "That meant Zeidy for Shabbos lunch every week,",
+     "why": "That is Shuey's thought about the move, not Nachum's."
+    },
+    {
+     "t": "The attic smelled of dust and old cedar.",
+     "why": "That tells how the attic smells, not how Nachum feels."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -237,8 +370,8 @@
      "q": "How does Yehuda see the wait?",
      "choices": [
       "As wasted time that will make them miss things.",
-      "As a chance to learn.",
-      "As a fun adventure."
+      "As a chance to learn some Gemara, the same as Pinchas.",
+      "As a good time to rest on the curb."
      ],
      "answer": "As wasted time that will make them miss things.",
      "proof": [
@@ -246,24 +379,56 @@
      ],
      "hint": "We are with Yehuda first. What does he keep thinking about?",
      "pickHint": "He checks his watch every thirty seconds. Happy or upset?",
-     "slot": "v1"
+     "slot": "v1",
+     "twin": {
+      "text": "The rain started just as the boys reached the park. Shimon stamped his foot. \"Now the whole game is ruined!\" His brother Akiva pulled on his boots and ran for the biggest puddle.",
+      "q": "How does Shimon see the rain?",
+      "choices": [
+       "As something that spoils their plans",
+       "As a chance to splash in puddles",
+       "As good weather for a ball game"
+      ],
+      "answer": "As something that spoils their plans",
+      "proof": [
+       "Shimon stamped his foot.",
+       "Now the whole game is ruined!"
+      ],
+      "hint": "Look at what Shimon does and says when the rain starts."
+     }
     },
     {
      "q": "Which detail shows that Pinchas truly sees the wait as a gift?",
      "choices": [
-      "He looks almost sorry when the bus comes.",
-      "He sits on the curb.",
-      "He wants the breakfast."
+      "He seems a little sorry when the bus finally comes.",
+      "He checks his watch every thirty seconds on the curb.",
+      "He wants to get to the breakfast on time."
      ],
-     "answer": "He looks almost sorry when the bus comes.",
+     "answer": "He seems a little sorry when the bus finally comes.",
      "proof": [
       "Pinchas looked almost disappointed."
      ],
      "hint": "Look at the very end. How does Pinchas look when the bus arrives?",
      "pickHint": "Someone who loves the extra time feels how when it ends?",
-     "slot": "v2"
+     "slot": "v2",
+     "twin": {
+      "text": "Dovid's flight home was three hours late. Most people grumbled at the desk. Dovid opened the sefer he had brought and read. When they finally called his flight, he asked his father, \"Can't we wait just one more page?\"",
+      "q": "Which detail shows that Dovid truly enjoys the wait?",
+      "choices": [
+       "He wishes the wait could last a bit longer",
+       "His flight home is three hours late",
+       "Other people grumble at the desk"
+      ],
+      "answer": "He wishes the wait could last a bit longer",
+      "proof": [
+       "Can't we wait just one more page?"
+      ],
+      "hint": "Look at the end. What does he say when the wait is over?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -278,7 +443,7 @@
      "q": "How does Mendy feel about the cholent?",
      "choices": [
       "Happy and eager: it means Shabbos is coming.",
-      "Worried that it is ruined.",
+      "Worried that the cholent is burned and ruined.",
       "Bored with it."
      ],
      "answer": "Happy and eager: it means Shabbos is coming.",
@@ -306,8 +471,8 @@
      "q": "What does the reader know that the father does not?",
      "choices": [
       "The cholent is fine and needs no rescue.",
-      "Mendy ate it all.",
-      "The flame went out."
+      "The flame went out in the night, so it is cold.",
+      "Mendy ate it all."
      ],
      "answer": "The cholent is fine and needs no rescue.",
      "proof": [
@@ -407,6 +572,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 6, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page, right answers said as conclusions."
+  ]
  }
 }

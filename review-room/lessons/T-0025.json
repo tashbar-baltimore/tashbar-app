@@ -337,7 +337,7 @@
      "proof": [
       "I still do not know who left it there."
      ],
-     "hint": "He knows what he saw. Find the thing he says he cannot figure out."
+     "hint": "He knows what he saw. What is still a puzzle to him?"
     }
    }
   },
@@ -634,7 +634,7 @@
      "choices": [
       "Tzvi Hirsch's secret promise",
       "Where the last stone went",
-      "That Avrumi's arms ached from the stones"
+      "He told Tzvi Hirsch to stay"
      ],
      "answer": "Tzvi Hirsch's secret promise",
      "proof": [
@@ -725,7 +725,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene (could Tzvi Hirsch know how they knew?), hook cut to 30 words, wrong choices lengthened and kept to things on each page, three right choices said as conclusions."
+   "15 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene (could Tzvi Hirsch know how they knew?), hook cut to 30 words, wrong choices lengthened and kept to things on each page, three right choices said as conclusions.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }

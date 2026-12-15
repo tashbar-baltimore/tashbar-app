@@ -302,7 +302,7 @@
       "His hands were black with grease.",
       "He was holding a bike chain."
      ],
-     "hint": "Look at his hands and at what he is holding. What job makes hands look like that?"
+     "hint": "Look at his hands and at what he is holding. What do they tell you?"
     }
    }
   },
@@ -427,7 +427,7 @@
      "Being late was worth it."
     ],
     "pickHint": "Is Chaim sorry or glad? Read what he says at the end.",
-    "hint": "Find Chaim's words about being late.",
+    "hint": "Find what Chaim says about being late. How does he feel about it?",
     "slot": "chaim",
     "fill": "Worth it",
     "twin": {
@@ -505,7 +505,7 @@
      "choices": [
       "As a bird that does nothing.",
       "As a quick hunter that catches worms.",
-      "As a bird that watches the grass."
+      "As a bird that is afraid of worms."
      ],
      "answer": "As a bird that does nothing.",
      "proof": [
@@ -692,7 +692,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene (did Chaim forget?), hook cut to 20 words, wrong choices lengthened and kept to things on each page so the right choice is not the longest."
+   "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene (did Chaim forget?), hook cut to 20 words, wrong choices lengthened and kept to things on each page so the right choice is not the longest.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }

@@ -272,16 +272,15 @@
    "alt": "In the lighthouse room, a big man in a yellow jacket shakes hands with the boys; a thin boy with a bandaged hand stands beside him and an old man with a white beard looks on.",
    "text": "Cody spoke for the first time. His voice was quiet. \"Dad made me put on my life jacket. And then he called the Coast Guard. I heard him say he couldn't see the light. He said it three times.\"\n\nCaptain Turner nodded. \"I said it three times,\" he admitted. \"And then I waited. I didn't know if anyone could do anything. I figured the light was out for the night, and we'd just have to hope.\"",
    "ask": {
-    "q": "What did the captain NOT know while he waited?",
+    "q": "What did the captain think while he waited?",
     "choices": [
-     "That people in the lighthouse were working to light it again",
-     "That his engine had quit",
-     "That Cody was scared"
+     "That the light was out for the night",
+     "That his engine would start again soon",
+     "That Cody was not scared at all"
     ],
-    "answer": "That people in the lighthouse were working to light it again",
+    "answer": "That the light was out for the night",
     "proof": [
-     "I figured the light was out for the night",
-     "I didn't know if anyone could do anything"
+     "I figured the light was out for the night"
     ],
     "pickHint": "From the boat, what did he think would happen to the light?",
     "hint": "Find what he figured about the light.",
@@ -290,18 +289,17 @@
     "kind": "news",
     "twin": {
      "text": "“I sat on the bench after the game and waited,” said Moishe. “I figured everyone had gone home without me. I had no idea my father was out in the lot, fixing a flat tire.”",
-     "q": "What did Moishe NOT know while he waited?",
+     "q": "What did Moishe think while he waited?",
      "choices": [
-      "That his father was close by, busy with the car",
-      "That the game was already over",
-      "That he was sitting on the bench alone"
+      "That everyone had left without him",
+      "That his father was fixing the car",
+      "That the game would start again"
      ],
-     "answer": "That his father was close by, busy with the car",
+     "answer": "That everyone had left without him",
      "proof": [
-      "I had no idea my father was out in the lot, fixing a flat tire",
       "I figured everyone had gone home without me"
      ],
-     "hint": "Find what he guessed while he sat. Then find what he did not know."
+     "hint": "Find what he figured while he sat on the bench."
     }
    }
   },
@@ -315,7 +313,7 @@
     "choices": [
      "A huge relief: at last he could find his way",
      "A small thing that hardly mattered to him",
-     "A warning to stay far away from the shoal"
+     "A small light that made him more afraid"
     ],
     "answer": "A huge relief: at last he could find his way",
     "proof": [
@@ -331,7 +329,7 @@
      "choices": [
       "Like a great weight was lifted off him",
       "Like a small thing that hardly mattered",
-      "Like a heavy rock fell on him"
+      "Like he was in trouble"
      ],
      "answer": "Like a great weight was lifted off him",
      "proof": [
@@ -349,11 +347,11 @@
    "ask": {
     "q": "How can the captain's 9:30 and the log's 9:15 both be honest?",
     "choices": [
-     "The captain tells when HE first saw the light, from far out on his boat",
+     "The captain tells when HE first saw the light, not when it was lit",
      "The captain made up a time to sound brave",
      "Reb Shimon wrote the wrong day in the log"
     ],
-    "answer": "The captain tells when HE first saw the light, from far out on his boat",
+    "answer": "The captain tells when HE first saw the light, not when it was lit",
     "proof": [
      "I looked at my watch the second I saw it"
     ],
@@ -387,7 +385,7 @@
    "q": "The log says 9:15. Why does the captain say 9:30? Say it with proof.",
    "answers": [
     {
-     "t": "He told it from his spot, far out on the bay",
+     "t": "He told when HE first saw it",
      "ok": true
     },
     {
@@ -403,7 +401,7 @@
     {
      "t": "I looked at my watch the second I saw it.",
      "ok": true,
-     "why": "He timed the moment HE saw it, from far away."
+     "why": "He timed the moment he saw it. The log tells when the lamp was lit."
     },
     {
      "t": "I'll never forget that time as long as I live.",
@@ -636,7 +634,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene with the exact quote (why 9:30, not 9:15), hook cut to 30 words, two hints rewritten so they teach the move without quoting the proof."
+   "15 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene with the exact quote (why 9:30, not 9:15), hook cut to 30 words, two hints rewritten so they teach the move without quoting the proof.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }

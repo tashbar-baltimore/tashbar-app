@@ -218,15 +218,15 @@
     "q": "Which fact from the start of the story does Chaim now read in a new way?",
     "choices": [
      "The bag Reuven held so tight.",
-     "The number 27 bus they both ride every day.",
-     "The seat Chaim saved that Reuven walked past."
+     "The nurse who smiled at him in the hall.",
+     "The cart the nurse pushed down the hall."
     ],
     "answer": "The bag Reuven held so tight.",
     "proof": [
      "He was keeping it flat for his father."
     ],
     "hint": "Go back to the first page in your mind. What did Reuven hold against his chest? Now find what it really was.",
-    "pickHint": "On the first page Chaim said Reuven held something as if they wanted to steal it.",
+    "pickHint": "Think back to the first page. What did Chaim think Reuven was guarding?",
     "twin": {
      "text": "All week, Gershon came to minyan with ink on his hands. I thought he was too lazy to wash. On Thursday I found out he spends every night writing letters for the old men at the home. The ink was from their letters.",
      "q": "Which fact from the start does the narrator now read in a new way?",
@@ -372,11 +372,11 @@
     {
      "q": "What is the narrator's view of Dov?",
      "choices": [
-      "Dov is an unfair referee.",
-      "Dov goes easy on his own cousin.",
+      "Dov is a bad referee.",
+      "Dov is fair to his own cousin.",
       "Dov is great at keeping score on the fence."
      ],
-     "answer": "Dov is an unfair referee.",
+     "answer": "Dov is a bad referee.",
      "proof": [
       "Everyone knows Dov Weiss cannot referee."
      ],
@@ -582,7 +582,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 5, 7 twins with two twins scenes, a build-the-because scene with the exact quote (was Reuven stuck up?), hook cut to 40 words, wrong choices lengthened and kept to things on each page, two right choices said as conclusions. The Grade 6 typed sentence waits on a player change."
+   "15 Dec 2026: audit upgrade: review page from Grade 5, 7 twins with two twins scenes, a build-the-because scene with the exact quote (was Reuven stuck up?), hook cut to 40 words, wrong choices lengthened and kept to things on each page, two right choices said as conclusions. The Grade 6 typed sentence waits on a player change.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }
