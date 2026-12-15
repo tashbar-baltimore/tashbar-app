@@ -326,7 +326,7 @@ function ycMasteredToday_(sid, day) {
 function ycReviewDue_(sid, date) {
   var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) { return 0; }
   var M = st.mr || {}, p = String(date || '').split('-').map(Number), t = p.length === 3 ? Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 864e5) : 0;
-  var G = {}; try { Object.keys(GC_GAMES).forEach(function (k) { Object.keys(GC_GAMES[k].masters || {}).forEach(function (id) { G[id] = 1; }); }); } catch (e) {}   /* a skill a game keeps strong is reviewed in the game (master prompt 1.4) */
+  var G = {}; try { Object.keys(GC_GAMES).forEach(function (k) { Object.keys(GC_GAMES[k].masters || {}).concat(Array.isArray(GC_GAMES[k].practices) ? GC_GAMES[k].practices : []).forEach(function (id) { G[id] = 1; }); }); } catch (e) {}   /* a skill a game keeps strong (masters) or practises (practices, BOTH skills: DailyPlan.js tdlPracticeFor_) is reviewed in the game (master prompt 1.4) */
   return Object.keys(M).filter(function (id) { return !/^(SIM|TCH)/.test(id) && !G[id] && Array.isArray(M[id]) && Number(M[id][1]) <= t; }).length;
 }
 function ycMasteredEver_(sid) { var st = {}; try { msStateRowOf_(sid).forEach(function (r) { if (String(r[0]) === sid) st = JSON.parse(r[1]) || {}; }); } catch (e) {} try { return sgMastered_(st) || {}; } catch (e) { return {}; } }
@@ -424,7 +424,8 @@ function ycSheetDelete(token, id) { var me = crMe_(token), r = ycMySheet_(me, id
 function ycBoyOpen_(sid, skill) {
   var sess = tmRead_().filter(function (x) { return x.sids.indexOf(sid) >= 0; }).pop() || null, r = ycMine_(sid, sess);
   var skills = r === undefined ? (sess ? (sess.skills || [sess.skill]) : []) : (r ? r.skills : []);
-  return skills.indexOf(skill) >= 0;
+  if (skills.indexOf(skill) >= 0) return true;
+  try { return !!sgdPicks_()[sid + '|' + skill]; } catch (e) { return false; }   /* given to him as work (Give Work, HoS 2026-12-14) */
 }
 function ycAnsRow_(id, sid, rows) { return (rows || ycRows_()).filter(function (x) { return x.kind === 'ans' && x.key === id + '|' + sid; })[0] || null; }
 /* the boy opens a sheet: its pages (or questions) and his own work so far */

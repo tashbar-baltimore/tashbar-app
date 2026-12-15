@@ -183,6 +183,6 @@ CORE_SKILLS.F = [
   ["READ.LIT.L03.05", "Book: The Backyard Campout", "Read a chapter book with silent e in long words by himself and tell the story in order", { after: "READ.PHON.L03.06", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
   ["READ.LIT.L03.06", "Book: The Turtle in the Puddle", "Read a chapter book with -le words by himself and tell where Pickle goes", { after: "READ.PHON.L03.07", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
   ["READ.LIT.L03.07", "Book: The Badge on the Ledge", "Read a chapter book with tch and dge by himself and tell how the boys solved the problem", { after: "READ.PHON.L03.08", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
-  ["READ.LIT.L03.08", "Book: Shmuli's Story", "Read the end-of-year chapter book by himself and tell how it ties the whole year together", { after: "READ.PHON.L03.18", std: "RF.2.4", file: "CoreDataFH6", min: 12 }]
+  ["READ.LIT.L03.08", "Book: Shmuli's Story", "Read the end-of-year chapter book by himself and tell how it ties the whole year together", { after: "READ.PHON.L03.18", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
   ["READ.LIT.L03.09", "Book: The Robot Rabbit", "Read a chapter book with open and closed syllables by himself and tell what the boys made", { after: "READ.PHON.L03.04", std: "RF.2.4", file: "CoreDataFH6", min: 12 }],
 ];

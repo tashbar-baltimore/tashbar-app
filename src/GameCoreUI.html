@@ -97,34 +97,37 @@
       '#tlg .tlg-ui>*{pointer-events:auto}',
       '#tlg .tlg-top{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 64px 0;box-sizing:border-box;flex-wrap:wrap;min-height:58px}',
       '#tlg .tlg-top .tlk-x{position:absolute;top:10px;right:12px}',
+      '#tlg .tlg-top.tlg-play{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:34px auto;column-gap:8px;row-gap:6px;align-items:center}#tlg .tlg-play .tlg-tbl{grid-column:1;grid-row:1;justify-self:end;min-width:0}#tlg .tlg-play .tlg-tbp{grid-column:2;grid-row:1}#tlg .tlg-play .tlg-tbs{grid-column:3;grid-row:1;justify-self:start;min-width:0}#tlg .tlg-play .tlg-tb2{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:28px}',
+      '@media (max-width:600px){#tlg .tlg-top.tlg-play{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-rows:34px 30px auto;row-gap:5px}#tlg .tlg-play .tlg-tbp{grid-column:2}#tlg .tlg-play .tlg-tbs{grid-column:3}#tlg .tlg-play .tlg-tbl{grid-column:1/-1;grid-row:2;justify-self:center}#tlg .tlg-play .tlg-tb2{grid-row:3;margin:0 -52px}}',   /* a phone: the progress and streak between the round buttons, the level on its own row, the story line under it */
       '#tlg .tlg-say{position:absolute;top:10px;left:12px}',
-      '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:rgba(255,255,255,.93);border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(420px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
-      '#tlg .tlg-ui.tlg-fin #tlg-card,#tlg .tlg-ui.tlg-fin .tlg-pad{opacity:0;transition:opacity .25s;pointer-events:none}' +
+      '#tlg .tlg-card{margin-top:clamp(8px,4vh,40px);background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(20,40,80,.25);padding:16px 28px;min-width:min(640px,88vw);max-width:92vw;text-align:center;box-sizing:border-box;transition:transform .12s ease}',
+      '#tlg .tlg-ui.tlg-fin #tlg-card,#tlg .tlg-ui.tlg-fin .tlg-pad{opacity:0;transition:opacity .12s;pointer-events:none}' +   /* review 18 #10 (G-E1X): a quick step aside (it took .25 s, and a frame showed a see-through card and a muddy Check over the finale) */
       '#tlg .tlg-q{font-size:min(clamp(44px,8vh,76px),11vw);font-weight:700;letter-spacing:1px;line-height:1.1;white-space:nowrap}',
-      '#tlg .tlg-q .tlg-in{display:inline-block;min-width:1.6em;border-bottom:5px solid #e8b53a;color:#1d5fa8}#tlg .tlg-q .tlg-in.fix{color:#1f8a4c;border-color:#1f8a4c}#tlg .tlg-typed{font-size:17px;color:#7a6a6a}#tlg .tlg-typed s{color:#b33a3a}',
+      '#tlg .tlg-q .tlg-in{display:inline-block;min-width:1.6em;border-bottom:5px solid #e8b53a;color:#1d5fa8}#tlg .tlg-q .tlg-in.fix{color:#1d2b3a;border-color:#1f8a4c}#tlg .tlg-typed{font-size:22px;font-weight:600;color:#5a4a4a;margin-top:10px}#tlg .tlg-typed s{color:#b33a3a;text-decoration-thickness:3px}',
       '#tlg .tlg-sub{font-size:17px;color:#55657c;margin-top:4px;min-height:22px}',
       '#tlg .tlg-card.ok{transform:scale(1.04)}#tlg .tlg-card.no{animation:tlgShake .35s}',
       '@keyframes tlgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}',
-      '#tlg .tlg-why{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:18px}',
+      '#tlg .tlg-why{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:18px;line-height:1.45;color:#3d4c63;width:0;min-width:100%;box-sizing:border-box;text-wrap:pretty}#tlg .tlg-why:not(:empty){background:#f3f6fa;border-radius:14px;padding:10px 16px}',   /* review 14 (G-E1X): the why wraps inside the card it is in, never widens it, with room to breathe */
       '#tlg .tlg-why svg{max-width:100%;height:auto;max-height:24vh}',
-      '#tlg .tlg-pad{margin-top:auto;margin-bottom:clamp(10px,3vh,28px);display:grid;grid-template-columns:repeat(3,minmax(64px,92px));gap:10px;background:rgba(246,249,253,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:12px;border-radius:24px}',
+      '#tlg .tlg-why > div:last-child{font-size:20px;font-weight:800;color:#1d2b44}',   /* review 15 (G-E1X): the worked answer, a why's last line, reads big and dark; the card starts wide (above), so most questions share one width; a long one still grows, never shrinks its text */
+      '#tlg .tlg-pad{margin-top:auto;margin-bottom:clamp(10px,3vh,28px);display:grid;grid-template-columns:repeat(3,minmax(64px,92px));gap:10px;background:#f6f9fd;box-shadow:0 8px 28px rgba(20,40,80,.22);padding:12px;border-radius:24px}',
       '#tlg .tlg-pad .tlk{min-height:clamp(52px,8vh,66px);font-size:28px;font-weight:700;margin:0;width:100%}',
-      '#tlg .tlg-pad .tlg-wide{grid-column:span 3}',
+      '#tlg .tlg-pad .tlg-wide{grid-column:span 3}#tlg .tlg-pad .tlg-w2{grid-column:span 2}',
       '#tlg .tlg-help{margin-top:10px}',
       '#tlg .tlg-keys:not(.tlg-long)>.tlg-c:nth-child(odd):last-child{grid-column:1 / -1;justify-self:center;width:calc(50% - 5px)}' +
       '#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(110px,150px))}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(200px,300px)}',
-      '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
+      '#tlg .tlg-keys .tlk{font-size:clamp(20px,3.2vh,28px);white-space:normal;line-height:1.15;min-height:clamp(56px,9vh,74px)}#tlg .tlg-keys.tlg-big .tlk{font-size:clamp(40px,6.4vh,48px);line-height:1.05}#tlg .tlg-keys.tlg-big.tlg-long{grid-template-columns:minmax(240px,440px)}#tlg .tlg-c{display:flex}#tlg .tlg-c>.tlk{flex:1}',
       '#tlg .tlg-build{display:flex;flex-direction:column;gap:8px;grid-template-columns:none}#tlg .tlg-brow{display:flex;align-items:center;gap:8px}#tlg .tlg-blab{min-width:84px;font-weight:800;font-size:18px;line-height:1.1;text-align:right}#tlg .tlg-blab small{display:block;font-size:13px;font-weight:700;opacity:.7}',
       '#tlg .tlg-pegs{display:grid;grid-template-columns:repeat(10,44px);gap:4px}#tlg .tlg-pegs .tlk{min-width:0;min-height:44px;padding:0;justify-content:center}#tlg .tlg-pegs .tlk[aria-pressed=true]{box-shadow:0 0 0 3px #1f8a4c}#tlg .tlg-bgo{display:flex;justify-content:center}#tlg .tlg-c-in{opacity:.55}#tlg .tlg-turn{display:inline-block;min-width:1.4em;border-radius:50%;background:#1f8a4c;color:#fff;font-size:.8em}',
-      '#tlg .tlg-line,#tlg .tlg-slide,#tlg .tlg-cents{display:flex;flex-direction:column;align-items:center;gap:10px;grid-template-columns:none}#tlg .tlg-lsvg{width:min(640px,88vw);height:auto}#tlg .tlg-lsvg.tall{width:auto;height:min(300px,36vh)}#tlg .tlg-lkeys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#tlg .tlg-lkeys .tlk{flex:0 0 auto;width:auto;min-width:64px;min-height:48px;font-size:20px}',
-      '#tlg .tlg-arm{display:flex;align-items:flex-end;gap:4px;background:#f3ede0;border:3px solid #8a6a32;border-radius:12px;padding:6px}#tlg .tlg-col{width:62px;display:flex;flex-direction:column;align-items:center;gap:4px}#tlg .tlg-col small{font-size:10px;font-weight:700;line-height:1.1;text-align:center;min-height:26px;overflow-wrap:anywhere;hyphens:auto}#tlg .tlg-pls{display:none}#tlg .tlg-col i{display:block;width:48px;height:56px;border:2px dashed #c9b48a;border-radius:8px}',
+      '#tlg .tlg-line,#tlg .tlg-slide,#tlg .tlg-cents{display:flex;flex-direction:column;align-items:center;gap:10px;grid-template-columns:none}#tlg .tlg-lsvg{width:min(640px,88vw);height:auto;cursor:pointer;touch-action:none}#tlg .tlg-lsvg.tall{width:auto;height:min(300px,36vh)}#tlg .tlg-lsvg.tall.bare{transform:translateX(7.5%)}#tlg .tlg-lkeys{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#tlg .tlg-lkeys .tlk{flex:0 0 auto;width:auto;min-width:64px;min-height:48px;font-size:20px}',
+      '#tlg .tlg-arm{display:flex;align-items:flex-end;gap:4px;background:linear-gradient(#fcf8ee,#efe4cc);border:2px solid #b08d4f;border-radius:14px;padding:8px 8px 10px;box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(80,50,10,.14)}#tlg .tlg-col{width:82px;display:flex;flex-direction:column;align-items:center;gap:4px}#tlg .tlg-col small{font-size:13px;letter-spacing:-.01em;font-weight:700;line-height:1.1;text-align:center;min-height:32px;overflow-wrap:normal;hyphens:manual;display:flex;align-items:flex-end;justify-content:center;align-self:stretch;color:#6b5326;border-bottom:1.5px solid #dccaa2;padding-bottom:4px}#tlg .tlg-slrow{display:flex;align-items:center;justify-content:center;gap:12px}#tlg .tlg-slide .tlg-slrow .tlk-quiet{flex:0 0 auto;width:auto;min-width:84px;min-height:58px;font-size:26px;padding:0 14px}#tlg .tlg-slide .tlg-slrow .tlk-main{flex:0 0 auto;width:auto;min-width:150px;padding:0 26px}#tlg .tlg-pls{display:none}#tlg .tlg-col i{display:block;width:48px;height:56px;border:2px dashed #c9b48a;border-radius:8px}',
       '#tlg .tlg-tile{display:flex;align-items:center;justify-content:center;width:48px;height:56px;border-radius:8px;background:#ffd36b;border:2px solid #8a5a12;font-size:34px;font-weight:800}#tlg .tlg-tile.z{background:#fff7dd;color:#8a5a12}#tlg .tlg-pt{font-size:44px;font-weight:900;align-self:flex-end;line-height:1}',
       '#tlg .tlg-tray{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap;justify-content:center;font-size:20px}#tlg .tlg-coins{display:flex;flex-wrap:wrap;max-width:420px}#tlg .tlg-ct{font-size:24px}#tlg .tlg-cents .tlk svg{margin-right:6px;vertical-align:middle}',
       '#tlg .tlg-wkeys{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}#tlg .tlg-wkeys:focus-within{position:static;width:auto;height:auto;overflow:visible}',
       '#tlg .tlg-c-off>.tlk{opacity:1;color:#9aa3b2;background:#eef1f5;box-shadow:none}#tlg .tlg-c-right{border-radius:18px;box-shadow:0 0 0 4px #1f8a4c}',
       '#tlg .tlg-spot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;max-width:900px}#tlg .tlg-spot .tlk{font-size:clamp(40px,6.4vh,52px);font-weight:700;min-height:0;padding:2px 10px;line-height:1.2;white-space:nowrap}',
-      '#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(40px,6vh,48px);text-transform:none;padding:0}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
-      '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
+      '#tlg .tlg-spot .tlk[aria-pressed="true"]{border-radius:14px;box-shadow:0 0 0 4px #2f6fb5}#tlg .tlg-spot .tlk.tlg-c-right{border-radius:14px;box-shadow:0 0 0 4px #1f8a4c}#tlg .tlg-blocks{grid-template-columns:repeat(6,minmax(52px,74px))}#tlg .tlg-blocks .tlk{font-size:clamp(40px,6.4vh,48px);text-transform:none;padding:0}#tlg .tlg-blocks .tlk-main{grid-column:span 2;font-size:22px}',
+      '#tlg .tlg-q.long{font-size:clamp(22px,3.6vh,32px);white-space:normal;line-height:1.35;letter-spacing:0;font-weight:600;max-width:640px}#tlg .tlg-q.long .tlg-in{min-width:3em}#tlg .tlg-glue{white-space:nowrap}#tlg .tlg-q mark{background:#ffe9a8;color:inherit;border-radius:6px;padding:0 4px}',
       '#tlg .tlg-tag{font-size:15px;font-weight:700;letter-spacing:1px;color:#8a5a12;text-transform:uppercase;margin-bottom:2px}',
       '#tlg .tlg-panel{margin:auto;background:rgba(255,255,255,.96);border-radius:26px;box-shadow:0 16px 50px rgba(20,40,80,.3);padding:22px 26px;width:min(560px,92vw);max-height:86vh;overflow:auto;box-sizing:border-box;text-align:center}',
       '#tlg .tlg-panel h2{margin:4px 0 8px;font-size:30px}#tlg .tlg-panel p{font-size:19px;margin:8px 0;line-height:1.4}',
@@ -139,8 +142,8 @@
       '#tlg .tlg-hud{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}',
       '#tlg .tlg-steps{text-align:left;font-size:19px;line-height:1.45;margin:10px 0}#tlg .tlg-steps li{margin:4px 0}',
       '#tlg .tlg-ex{background:#fff7dd;border-radius:14px;padding:10px 14px;font-size:18px;margin-top:8px}',
-      '@media (max-width:600px){#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(0,1fr)!important}#tlg .tlg-pad{grid-template-columns:repeat(3,minmax(0,1fr));width:92vw;box-sizing:border-box}#tlg .tlg-brow{flex-direction:column;align-items:stretch;gap:2px}#tlg .tlg-blab{text-align:left}#tlg .tlg-pegs{grid-template-columns:repeat(5,minmax(0,1fr))}#tlg .tlg-col{width:40px}#tlg .tlg-tile,#tlg .tlg-col i{width:36px;height:46px;font-size:26px}#tlg .tlg-col small{font-size:14px;min-height:18px}#tlg .tlg-plf{display:none}#tlg .tlg-pls{display:inline}#tlg .tlg-arm{gap:2px;padding:4px}#tlg .tlg-pad .tlk{min-width:0;padding-left:4px;padding-right:4px}#tlg .tlg-hud{display:none}#tlg .tlg-top{padding:10px 56px 0}#tlg .tlg-card{min-width:0;width:92vw;padding:12px 14px}}',
-      '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg .tlg-pad{position:absolute;right:3vw;top:54%;transform:translateY(-50%);margin:0}#tlg .tlg-card{margin-right:min(30vw,380px)}}',   
+      '@media (max-width:600px){#tlg .tlg-keys{grid-template-columns:repeat(2,minmax(0,1fr))!important}#tlg .tlg-keys.tlg-long{grid-template-columns:minmax(0,1fr)!important}#tlg .tlg-pad{grid-template-columns:repeat(3,minmax(0,1fr));width:92vw;box-sizing:border-box}#tlg .tlg-brow{flex-direction:column;align-items:stretch;gap:2px}#tlg .tlg-blab{text-align:left}#tlg .tlg-pegs{grid-template-columns:repeat(5,minmax(0,1fr))}#tlg .tlg-col{width:40px}#tlg .tlg-tile,#tlg .tlg-col i{width:36px;height:46px;font-size:26px}#tlg .tlg-col small{font-size:12px;min-height:16px;letter-spacing:-.02em}#tlg .tlg-plf{display:none}#tlg .tlg-pls{display:inline;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}#tlg .tlg-arm{gap:1px;padding:4px 2px;max-width:100%;box-sizing:border-box}#tlg .tlg-col{flex:1 1 40px;max-width:46px;min-width:0}#tlg .tlg-pad .tlk{min-width:0;padding-left:4px;padding-right:4px;min-height:clamp(48px,6.2vh,56px)}#tlg .tlg-pad{gap:8px;padding:10px}#tlg .tlg-line .tlg-lkeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%}#tlg .tlg-pad.tlg-line .tlg-lkeys .tlk{width:100%;min-width:0;font-size:17px;padding-left:6px;padding-right:6px}#tlg .tlg-hud{display:none}#tlg .tlg-lsvg.tall{height:min(260px,22vh)}#tlg .tlg-top{padding:10px 60px 0 68px}#tlg .tlg-top .tlk-pill{max-width:100%;white-space:normal;text-align:center;line-height:1.25}#tlg .tlg-sub:empty{min-height:0;margin:0}#tlg .tlg-help{margin-top:4px}#tlg .tlg-card{min-width:0;width:92vw;padding:10px 14px}}',
+      '@media (min-width:760px) and (min-aspect-ratio:6/5){#tlg .tlg-pad{position:absolute;right:3vw;top:54%;transform:translateY(-50%);margin:0}#tlg .tlg-card{margin-right:min(30vw,380px)}#tlg .tlg-card.tlg-mid{margin-right:0}}',   /* WORLD input: no pad takes the right side, so the card stays in the middle */   
       '@media (max-height:640px){#tlg .tlg-pad .tlk{min-height:46px;font-size:24px}#tlg .tlg-card{padding:10px 20px}}'
     ].join('\n'); document.head.appendChild(s);
   }
@@ -150,6 +153,7 @@
   function el() { return document.getElementById('tlg'); }
   function ui() { var r = el(); return r && r.querySelector('.tlg-ui'); }
   function lvOf(id) { return S.view.levels.filter(function (l) { return l.id === id; })[0]; }
+  function lvTarget(id) { var l = lvOf(id); return (l && l.target) || S.view.target; }   /* the server may give each level its own goal (GameCore.js gcTarget_) */
   function idxOf(id) { for (var i = 0; i < S.view.levels.length; i++) if (S.view.levels[i].id === id) return i; return -1; }
   function done(l) { return l && (l.state === 'mastered' || l.state === 'placed' || l.state === 'built'); }
   /* A GAME'S OWN WORDS (G-E1W, 2026-12-03): the core's screens name the game's things through w(); a game gives words: { level, Level, levels,
@@ -175,7 +179,7 @@
      tiles always spell the answer; the arrow keys slide it) or 'cents' (he lays out coins: cents(item) gives { pre: '$7 and', coins: [{ name,
      value, pic }], max }; the tray shows only the cents he laid out; the answer is that number of cents; keys 1-4 add a coin, Backspace takes the
      last back) */
-  function inputOf(it) { var g = S && GAMES[S.id]; if (g && typeof g.inputFor === 'function') { try { var m = g.inputFor(it); if (m === 'spot' || m === 'blocks' || m === 'choices' || m === 'pad' || m === 'build' || m === 'order' || m === 'world' || m === 'fill' || m === 'step' || m === 'slide' || m === 'cents') return m; } catch (e) {} } return choicy() ? 'choices' : 'pad'; }
+  function inputOf(it) { var g = S && GAMES[S.id]; if (g && typeof g.inputFor === 'function') { try { var m = g.inputFor(it); if (m === 'spot' || m === 'multi' || m === 'blocks' || m === 'choices' || m === 'pad' || m === 'build' || m === 'order' || m === 'world' || m === 'fill' || m === 'step' || m === 'slide' || m === 'cents') return m; } catch (e) {} } return choicy() ? 'choices' : 'pad'; }
   function rightOf(lv, d) { var g = GAMES[S.id]; return String(g.answer(lvOf(lv), d)); }
   /* optional hooks a game may give (docs/games/CORE-API.md): mapTop(view) -> html or {html, say} at the top of the map screen; hud(round) ->
      html (button-kit pills) on the play screen's top bar; endLines(sum) -> plain lines on the round's end card. A hook that throws is skipped. */
@@ -183,12 +187,38 @@
   /* MY KINGDOM (row G-META, src/GameKingdomUI.html): the one map of every game, opened from the core's map screen and from a round that mastered
      something; it shows only when the Kingdom page is loaded */
   function kingdomBtn(label) { return W.TLKINGDOM && W.TLKINGDOM.open ? K().quiet(label, 'data-tlg="kingdom"') : ''; }
-  function world(fn, a) { try { var gw = GAMES[S.id].world; if (gw && gw[fn]) gw[fn](a, S.api); } catch (e) { try { console.error('TLGAME world', fn, e); } catch (x) {} } }
+  function world(fn, a) { try { var gw = GAMES[S.id].world; if (gw && gw[fn]) return gw[fn](a, S.api); } catch (e) { try { console.error('TLGAME world', fn, e); } catch (x) {} } }
+  /* THE KEY GATE (B5: no answer lands before the targets are shown; G-E7, 2026-12-08). A game that registers liveGate: true keeps every answer
+     input of an item (the keys 1-9, Enter, Tab, its key buttons, a tap in the scene, api.answer) inert until the world calls api.live() (the
+     targets are on screen now) or api.live(ms) (they will be in ms; at most LIVE_MAX). The core's own fallback opens the gate LIVE_MS after the
+     item is drawn if the world says nothing, so the gate never stays shut. His clock starts when the gate opens. Games without liveGate: no gate. */
+  var LIVE_MS = 3000, LIVE_MAX = 8000;
+  function gateItem(R) {
+    clearTimeout(R.gateT); R.shut = false; var g = GAMES[S.id];
+    if (!g || !g.liveGate) return;
+    R.shut = true; R.gateT = setTimeout(function () { liveNow(R); }, LIVE_MS);
+  }
+  function liveNow(R) {
+    if (!S || S.round !== R || !R.shut) return;
+    clearTimeout(R.gateT); R.shut = false; R.t0 = now();
+    var p = document.querySelector('#tlg .tlg-pad'); if (p) { p.removeAttribute('inert'); p.removeAttribute('aria-disabled'); }
+  }
+  function liveCall(ms) {
+    var R = S && S.round; if (!R || !R.shut) return false; ms = Number(ms);
+    if (ms > 0) { clearTimeout(R.gateT); R.gateT = setTimeout(function () { liveNow(R); }, Math.min(LIVE_MAX, ms)); return true; }
+    liveNow(R); return true;
+  }
 
   function top(title, extra) {
     var k = K();
-    return '<div class="tlg-top">' + (k ? k.tool('🔊', k.WORDS.readToMe, 'data-tlg="say"').replace('class="tlk tlk-tool"', 'class="tlk tlk-tool tlg-say"') : '') +
+    return '<div class="tlg-top">' + (k ? k.tool(SAY_SVG, k.WORDS.readToMe, 'data-tlg="say"').replace('class="tlk tlk-tool"', 'class="tlk tlk-tool tlg-say"') : '') +
       (k ? k.pill('now', title) : '') + (extra || '') + (k ? k.x('data-tlg="close"', '', 'Close the game') : '') + '</div>';
+  }
+  function topPlay(title, prog, streak, more) {   /* review 14 (G-E1X): the play screen's top bar never jumps: the progress pill keeps one place, the streak appears beside it, the story line has its own row */
+    var k = K(); if (!k) return top(title, prog + streak + more);
+    return '<div class="tlg-top tlg-play">' + k.tool(SAY_SVG, k.WORDS.readToMe, 'data-tlg="say"').replace('class="tlk tlk-tool"', 'class="tlk tlk-tool tlg-say"') +
+      '<span class="tlg-tbl">' + k.pill('now', title) + '</span><span class="tlg-tbp">' + prog + '</span><span class="tlg-tbs">' + streak + '</span><div class="tlg-tb2">' + more + '</div>' +
+      k.x('data-tlg="close"', '', 'Close the game') + '</div>';
   }
   function moneyPill() { var t = S.view.today || {}; return K() ? K().pill('money', 'Games today ' + money(t.cents) + ' of ' + money(t.cap)) : ''; }
   function paint(html) { var u = ui(); if (u) { u.classList.remove('tlg-fin'); u.innerHTML = html; } }
@@ -219,7 +249,7 @@
     paint(top(g.name, moneyPill()) + '<div class="tlg-panel">' + (S.preview ? '<p class="tlg-prev"><b>Staff preview:</b> every ' + w('level') + ' and chapter test is open. Nothing is saved and no money is paid.</p>' : '') + mtHtml + (note ? '<p><b>' + esc(note) + '</b></p>' : '') +
       (cur ? '<p>Next ' + w('level') + ': <b>' + esc(cur.name) + '</b>' + (cur.days ? '. Strong rounds: ' + cur.days + ' of 2 days. One more day ' + w('builds') + ' it for good.' : '') + '</p>' : '<h2>Every ' + w('level') + ' is ' + w('built') + '!</h2><p>Come back to keep them strong.</p>') +
       '<div class="tlg-acts">' + main + K().quiet(S.push ? 'Hard mode: on' : 'Hard mode: off', 'data-tlg="push"') + oldBtn + again + kingdomBtn('My Kingdom') + '</div>' +
-      '<p style="font-size:15px;color:#617088">' + (S.push ? 'Hard mode: 30 ' + w('units') + ' and a faster goal. For when you want to push yourself.' : w('rule') + ' Goal: ' + (v.target / 1000).toFixed(0) + ' seconds a ' + w('item') + '.') + '</p>' +
+      '<p style="font-size:15px;color:#617088">' + (S.push ? 'Hard mode: 30 ' + w('units') + ' and a faster goal. For when you want to push yourself.' : w('rule') + ' Goal: ' + (((cur && cur.target) || v.target) / 1000).toFixed(0) + ' seconds a ' + w('item') + '.') + '</p>' +
       '<div class="tlg-map">' + chs + '</div></div>');
     world('scene', { kind: 'map', level: cur });
   }
@@ -241,6 +271,7 @@
   function maxLen(lvId) { var l = lvOf(lvId); if (!l._max) l._max = l.items.reduce(function (m, d) { return Math.max(m, String(rightOf(lvId, d)).length); }, 1); return l._max; }
   function itemFrom(lvId, fromMiss) {
     var l = lvOf(lvId), pool = l.items;
+    var gR = GAMES[S.id]; if (S.round && S.round.mode === 'play' && gR && typeof gR.ramp === 'function') { try { var rp = gR.ramp(lvId, S.round.stones || 0, pool); if (rp && rp.length) pool = rp; } catch (e) {} }   /* optional ramp(level, stonesSoFar, items): the items for this point in the round, easy to hard (G-E1X) */
     if (S.round && S.round.mode === 'place' && l.op === '×') { var hard = pool.filter(function (d) { return d[0] > 1 && d[1] > 1; }); if (hard.length) pool = hard; }   /* placement: no 0 or 1 facts on a times bridge */
     var R0 = S.round, ms = fromMiss && l.miss ? l.miss.filter(function (m) { var k = JSON.stringify(m); return !(R0 && ((R0.fixed || {})[k] || ((R0.served || {})[k] || 0) >= 2)); }) : [];
     var d = ms.length ? pick(ms) : pick(pool); if (R0 && ms.length) { R0.served = R0.served || {}; var kk = JSON.stringify(d); R0.served[kk] = (R0.served[kk] || 0) + 1; }
@@ -257,8 +288,11 @@
     if (!prev.length) { for (var j = ci - 1; j >= 0; j--) if (done(v.levels[j])) { prev.push(v.levels[j].id); break; } old = old.filter(function (x) { return prev.indexOf(x) < 0; }); }
     var g0 = GAMES[S.id]; if (g0 && typeof g0.reviewOk === 'function') {   /* optional reviewOk(curLevel, otherLevel): which earlier levels may mix in as review and easy items */
       var okf = function (id) { try { return !!g0.reviewOk(lvOf(R.lv), lvOf(id)); } catch (e) { return true; } }; prev = prev.filter(okf); old = old.filter(okf); }
-    if (R.ease > 0 && (prev.length || old.length)) { R.ease--; return itemFrom(pick(prev.length ? prev : old)); }   /* he is struggling: a few easier facts to get his feet back */
     var left = R.need - R.stones, needCur = 12 - R.onLv;   /* the server counts a round only with 12+ answers on his level: never let that slip out of reach */
+    if (g0 && typeof g0.levelFor === 'function' && needCur < left) {   /* optional levelFor(curLevel, stonesSoFar, earlierLevels): a game names the earlier level of the next item, e.g. every third gate a lock again (G-E1X carry-over); only a finished earlier level the round may mix in counts */
+      var lf = null; try { lf = g0.levelFor(lvOf(R.lv), R.stones || 0, prev.concat(old).map(lvOf)); } catch (e) { lf = null; } if (lf && typeof lf === 'object') lf = lf.id;
+      if (lf && (prev.indexOf(lf) >= 0 || old.indexOf(lf) >= 0)) return itemFrom(lf); }
+    if (R.ease > 0 && (prev.length || old.length)) { R.ease--; return itemFrom(pick(prev.length ? prev : old)); }   /* he is struggling: a few easier facts to get his feet back */
     var r = rnd(100), id = needCur >= left || r < 70 || (!prev.length && !old.length) ? R.lv : r < 90 && prev.length ? pick(prev) : old.length ? pick(old) : (prev.length ? pick(prev) : R.lv);
     var it, tries = 0; do { it = itemFrom(id, id === R.lv && rnd(100) < 30); tries++; } while (tries < 6 && JSON.stringify([it.lv, it.d]) === R.last);
     return it;
@@ -270,26 +304,35 @@
     if (R.input === 'slide') { try { R.slide = slideOf(GAMES[S.id].slide(R.item) || {}); } catch (e) { R.slide = null; } if (R.slide) R.typed = slideVal(R.slide); }
     if (R.input === 'cents') { try { R.coins = coinsOf(GAMES[S.id].cents(R.item) || {}); } catch (e) { R.coins = null; } }
     if (R.input === 'world') { try { R.world = (GAMES[S.id].targets(R.item) || []).slice(0, 9).map(function (t) { return t && typeof t === 'object' ? { v: String(t.v), name: String(t.name != null ? t.name : t.v) } : { v: String(t), name: String(t) }; }); } catch (e) { R.world = []; } }
+    R.multi = null; if (R.input === 'multi') R.multi = [];
     if (R.input === 'build') { try { R.build = (GAMES[S.id].build(R.item) || []).slice(0, 4).map(function (p) { return { name: String(p.name || ''), place: String(p.place || ''), value: Number(p.value) || 1, n: 0 }; }); } catch (e) { R.build = []; } }
     if (R.input === 'order') { try { R.order = (GAMES[S.id].order(R.item) || []).map(String).slice(0, 4); } catch (e) { R.order = []; } R.picked = []; }
-    if (R.input === 'spot') { try { R.spot = (GAMES[S.id].spot(R.item) || []).map(String); } catch (e) { R.spot = []; } }
+    if (R.input === 'spot' || R.input === 'multi') { try { R.spot = (GAMES[S.id].spot(R.item) || []).map(String); } catch (e) { R.spot = []; } }
     if (R.input === 'blocks') { try { R.blocks = (GAMES[S.id].blocks(R.item) || []).map(String).slice(0, 18); } catch (e) { R.blocks = []; } }
     R.choices = null; if (R.input === 'choices' && typeof GAMES[S.id].choices === 'function') { try { R.choices = (GAMES[S.id].choices(R.item) || []).map(String).slice(0, 4); } catch (e) { R.choices = []; } if (R.choices.indexOf(String(R.item.a)) < 0) { R.choices = R.choices.slice(0, 3); R.choices.splice(rnd(R.choices.length + 1), 0, String(R.item.a)); } }   /* the right key is always on the ring */
-    S.screen = 'play'; drawPlay(); world('item', R.item);
+    gateItem(R); S.screen = 'play'; drawPlay(); world('item', R.item);
     try { requestAnimationFrame(function () { requestAnimationFrame(function () { if (S && S.round === R && !R.typed) R.t0 = now(); }); }); } catch (e) {}   /* his clock starts when the fact is really on screen (playtest #1252) */
   }
+  var SAY_SVG = '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3.5 8.5h3.2L11 4.8v12.4L6.7 13.5H3.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.2 8.2a4 4 0 0 1 0 5.6M16.9 5.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';   /* review 15 #21 (G-E1X): Read it to me is a drawn speaker in the kit's line style, not an emoji (the kit sizes a tool's svg) */
   function show(it) { var g = GAMES[S.id]; return g.show ? g.show(it) : { text: it.d.join(' ' + it.op + ' '), say: '' }; }
   function drawPlay(extra, fix) {
     var R = S.round, g = GAMES[S.id], it = R.item, sh = show(it), k = K();
-    var title = R.mode === 'place' ? 'Finding your ' + w('level') : R.mode === 'boss' ? w('Test') : (lvOf(R.lv) || {}).name || g.name;
+    var title = R.mode === 'place' ? 'Finding your ' + w('level') : R.mode === 'boss' ? w('Test') : (lvOf((R.item && R.item.lv) || R.lv) || lvOf(R.lv) || {}).name || g.name;   /* review 15 (G-E1X): the skill pill names the skill of the question on screen (an earlier level mixed in names its own skill) */
     var prog = R.mode === 'place' ? k.pill('prog', w('Level') + ' ' + (R.pi + 1) + ' of ' + R.plan.length) : k.pill('prog', w('Units') + ' ' + R.stones + ' of ' + R.need);
     var pace = '';
     if (R.mode !== 'place' && R.answers.length >= 5) {
       var oks = R.answers.filter(function (a) { return a.ok; }), acc = oks.length / R.answers.length;
-      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })); pace = k.pill('rank', (med / 1000).toFixed(1) + ' seconds a ' + w('item') + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
+      if (acc >= 0.8) { var med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; })), gp = null;
+        if (typeof g.pace === 'function') { try { gp = g.pace(med, (lvOf(R.lv) || {}).best || null, R); } catch (e) { gp = null; } }   /* a game may tell his pace in its own story (a clock to Shabbos, the tide), or '' to show none */
+        pace = typeof gp === 'string' ? (gp ? k.pill('rank', gp) : '') : k.pill('rank', (med / 1000).toFixed(1) + ' seconds a ' + w('item') + ((lvOf(R.lv) || {}).best ? ' · your best ' + ((lvOf(R.lv).best) / 1000).toFixed(1) : '')); }
     }
     var keys = '', pad, spotQ = '';
-    if (R.spot) {   /* SPOT (G-E4): every word is a big tap target in the card; the Clean key says the document has no mistake */
+    if (R.multi) {   /* MULTI (G-E4): he taps every word that needs a fix (a tap again lets it go), then Check; the answer is the indices joined by ',' */
+      var want = fix ? String(it.a).split(',') : [];
+      R.spot.forEach(function (wd, i) { spotQ += k.quiet(wd, 'data-tlg="m" data-m="' + i + '" aria-pressed="' + (R.multi.indexOf(i) >= 0 ? 'true' : 'false') + '"', fix && want.indexOf(String(i)) >= 0 ? 'tlg-c-right' : ''); });
+      spotQ = '<div class="tlg-spot" role="group" aria-label="Tap every word that needs a fix">' + spotQ + '</div>';
+      pad = '<div class="tlg-pad tlg-keys tlg-long" role="group">' + k.main(k.WORDS.check, 'data-tlg="m" data-m="ok"') + '</div>';
+    } else if (R.spot) {   /* SPOT (G-E4): every word is a big tap target in the card; the Clean key says the document has no mistake */
       R.spot.forEach(function (wd, i) { spotQ += k.quiet(wd, 'data-tlg="s" data-s="' + i + '"', fix && String(i) === String(it.a) ? 'tlg-c-right' : ''); });
       spotQ = '<div class="tlg-spot" role="group" aria-label="Tap the mistake">' + spotQ + '</div>';
       pad = '<div class="tlg-pad tlg-keys tlg-long" role="group"><div class="tlg-c' + (fix ? (String(it.a) === 'ok' ? ' tlg-c-right' : ' tlg-c-off') : '') + '">' + k.quiet(w('clean') || 'Clean: no mistake', 'data-tlg="s" data-s="ok"') + '</div></div>';
@@ -307,13 +350,12 @@
       keys += k.quiet('⌫', 'data-tlg="b" data-b="del" aria-label="Delete"') + k.main(k.WORDS.check, 'data-tlg="b" data-b="ok"');
       pad = '<div class="tlg-pad tlg-blocks" role="group" aria-label="Letter blocks">' + keys + '</div>';
     } else if (R.line) {   /* FILL and STEP (G-E1X): the gauge or the line, the marker where he set it, four step keys and Check */
-      pad = '<div class="tlg-pad tlg-line" role="group" aria-label="' + (R.line.kind === 'fill' ? 'Fill to the mark' : 'Move step by step') + '">' + lineSvg(R.line, fix ? it.a : null) +
+      pad = '<div class="tlg-pad tlg-line" role="group" aria-label="' + (R.line.kind === 'fill' ? 'Set the water to the mark' : 'Move step by step') + '">' + lineSvg(R.line, fix ? it.a : null) +
         '<div class="tlg-lkeys">' + [-R.line.big, -1, 1, R.line.big].map(function (n) { return k.quiet(stepLabel(R.line, n), 'data-tlg="ln" data-ln="' + n + '"'); }).join('') + '</div>' +
         '<div class="tlg-bgo">' + k.main(k.WORDS.check, 'data-tlg="ln" data-ln="ok"') + '</div></div>';
     } else if (R.slide) {   /* SLIDE (G-E1X): the load of digits on the place-value arm, the point fixed; zero tiles fill the empty columns */
       pad = '<div class="tlg-pad tlg-slide" role="group" aria-label="Slide the load">' + slideHtml(R.slide) +
-        '<div class="tlg-lkeys">' + k.quiet('◀', 'data-tlg="sl" data-sl="1" aria-label="Slide left"') + k.quiet('▶', 'data-tlg="sl" data-sl="-1" aria-label="Slide right"') + '</div>' +
-        '<div class="tlg-bgo">' + k.main(k.WORDS.check, 'data-tlg="sl" data-sl="ok"') + '</div></div>';
+        '<div class="tlg-slrow">' + k.quiet('◀', 'data-tlg="sl" data-sl="1" aria-label="Slide left"') + k.main(k.WORDS.check, 'data-tlg="sl" data-sl="ok"') + k.quiet('▶', 'data-tlg="sl" data-sl="-1" aria-label="Slide right"') + '</div></div>';   /* review 14 (G-E1X): big arrows either side of Check, one row, no empty band */
     } else if (R.coins) {   /* CENTS (G-E1X): tap a coin to lay it out; the tray shows only the cents he laid out */
       pad = '<div class="tlg-pad tlg-cents" role="group" aria-label="Lay out the cents">' + coinTray(R.coins) +
         '<div class="tlg-lkeys">' + R.coins.kinds.map(function (c, i) { return k.quiet(c.name, 'data-tlg="cn" data-cn="' + i + '" aria-keyshortcuts="' + (i + 1) + '"').replace(/(<button[^>]*>)/, '$1' + coinPic(c)); }).join('') + k.quiet(w('undo') || 'Undo', 'data-tlg="cn" data-cn="del"') + '</div>' +
@@ -324,22 +366,37 @@
     } else if (R.choices) {   /* CHOICES (G-E1W): 2-4 big tiles from the button kit; a tap (or the keys 1-4) is the answer; no Check */
       var longC = R.choices.some(function (c) { return c.length > 14; });
       R.choices.forEach(function (c, i) { var st0 = fix ? (c === String(it.a) ? ' tlg-c-right' : ' tlg-c-off') : ''; keys += '<div class="tlg-c' + st0 + '">' + k.quiet(c, 'data-tlg="c" data-c="' + i + '" aria-keyshortcuts="' + (i + 1) + '"') + '</div>'; });
-      pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';
+      pad = '<div class="tlg-pad tlg-keys' + (longC ? ' tlg-long' : '') + (g.keys === 'big' ? ' tlg-big' : '') + '" role="group" aria-label="Choose one">' + keys + '</div>';   /* keys: 'big' (G-E4): tiles at 48 px (40 on a phone), B4 */
     } else {
       ['1', '2', '3', '4', '5', '6', '7', '8', '9'].forEach(function (d) { keys += k.quiet(d, 'data-tlg="k" data-k="' + d + '"'); });
-      keys += k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"') + k.quiet('0', 'data-tlg="k" data-k="0"') + k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"');
-      var pd = padOf();   /* a game may ask for a minus key and a point key: TLGAME.register({ pad: { neg: true, dot: true } }) */
-      if (pd.neg) keys += k.quiet('−', 'data-tlg="k" data-k="neg" aria-label="Minus"');
-      if (pd.dot) keys += k.quiet('.', 'data-tlg="k" data-k="dot" aria-label="Point"');
+      var pd = padOf(), kDel = k.quiet('⌫', 'data-tlg="k" data-k="del" aria-label="Delete"'), kZero = k.quiet('0', 'data-tlg="k" data-k="0"'), kOk = k.main(k.WORDS.check, 'data-tlg="k" data-k="ok"'),   /* a game may ask for a minus key and a point key: TLGAME.register({ pad: { neg: true, dot: true } }) */
+        kNeg = k.quiet('−', 'data-tlg="k" data-k="neg" aria-label="Minus"'), kDot = k.quiet('.', 'data-tlg="k" data-k="dot" aria-label="Point"');
+      /* review 14 (G-E1X): the point and the minus sit on the 0 row, as on a real number pad, and Check gets its own wide row; no key is ever alone on a row */
+      if (pd.neg && pd.dot) keys += kNeg + kZero + kDot + kDel + '<div class="tlg-w2">' + kOk + '</div>';
+      else if (pd.neg || pd.dot) keys += (pd.neg ? kNeg : kDot) + kZero + kDel + '<div class="tlg-wide">' + kOk + '</div>';
+      else keys += kDel + kZero + kOk;
       pad = '<div class="tlg-pad" role="group" aria-label="Number pad">' + keys + '</div>';
     }
     S.say = sh.say || '';
     var inSpan = '<span class="tlg-in' + (fix ? ' fix' : '') + '" id="tlg-in">' + esc(fix ? R.item.a : R.build || R.line || R.slide || R.coins ? '' : (R.typed || '')) + '</span>';
-    var q = spotQ ? spotQ : sh.html != null ? String(sh.html).replace('{in}', inSpan) : esc(sh.pre != null ? sh.pre : sh.text + ' = ') + inSpan + esc(sh.post || '');   /* sh.html: the game's own (escaped) markup, {in} marks the answer's place */
-    paint(top(title, prog + (R.streak >= 3 ? k.pill('now', R.streak + ' in a row') : '') + pace + (hook('hud', R) || '')) +
-      '<div class="tlg-card" id="tlg-card">' + (sh.tag ? '<div class="tlg-tag">' + esc(sh.tag) + '</div>' : '') + '<div class="tlg-q' + (sh.long ? ' long' : '') + '">' + q + '</div>' +
-      '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"') + '</div>') + '</div>' +
+    var glue = function (a, b) {   /* review 14 (G-E1X): the blank never stands alone on a line; it keeps the word before it and the word after it on its own line; review 22 (G-E1X): after a sign (= + − × ÷) it keeps the number before the sign too, so a line never starts with the sign */
+      var ma = /((?:[^\s<>]{1,8} )?[=+\u2212\u00d7\u00f7] ?)$/.exec(a) || /(\S+ ?)$/.exec(a), mb = /^( ?[^\s<]+)/.exec(b), wa = ma ? ma[1].slice(ma[1].lastIndexOf('>') + 1) : '', wb = mb ? mb[1] : '';
+      return a.slice(0, a.length - wa.length) + '<span class="tlg-glue">' + wa + inSpan + wb + '</span>' + b.slice(wb.length);
+    };
+    var hs = sh.html != null ? String(sh.html) : null, hi = hs != null ? hs.indexOf('{in}') : -1;
+    var q = spotQ ? spotQ : hs != null ? (hi < 0 ? hs : glue(hs.slice(0, hi), hs.slice(hi + 4))) : glue(esc(sh.pre != null ? sh.pre : sh.text + ' = '), esc(sh.post || ''));   /* sh.html: the game's own (escaped) markup, {in} marks the answer's place */
+    paint(topPlay(title, prog, R.streak >= 3 ? k.pill('now', R.streak + ' in a row') : '', pace + (hook('hud', R) || '')) +
+      '<div class="tlg-card' + (R.world ? ' tlg-mid' : '') + '" id="tlg-card">' + (sh.tag ? '<div class="tlg-tag">' + esc(sh.tag) + '</div>' : '') + '<div class="tlg-q' + (sh.long ? ' long' : '') + '">' + q + '</div>' +
+      '<div class="tlg-sub" id="tlg-sub">' + (extra || '') + '</div>' + (extra ? '' : '<div class="tlg-help">' + k.quiet('How to do it', 'data-tlg="how"', 'tlk-small') + '</div>') + '</div>' +
       pad);
+    var qq = document.querySelector('#tlg .tlg-q'); if (qq && !qq.classList.contains('long') && qq.scrollWidth > qq.clientWidth + 2) {   /* a question that does not fit the card wraps, never runs off it */
+      var qf = parseFloat(getComputedStyle(qq).fontSize), qlo = W.innerWidth < 600 ? 40 : 48, qfit = Math.floor(qf * qq.clientWidth / qq.scrollWidth * 10) / 10;   /* one that just misses shrinks first, never below 40 px on a phone or 48 px wide (gamecheck B4); on CI's wider fallback font Sky's 100 ÷ 10 just missed */
+      if (qfit >= qlo && qfit < qf) { qq.style.fontSize = qfit + 'px'; if (qq.scrollWidth > qq.clientWidth + 2) qq.style.fontSize = Math.max(qlo, qfit - 1) + 'px'; }
+      if (qq.scrollWidth > qq.clientWidth + 2) { var qwr = (qq.textContent || '').length <= 24; if (qwr) { qq.style.fontSize = qlo + 'px'; qq.style.whiteSpace = 'normal'; qq.style.lineHeight = '1.2'; qq.style.textWrap = 'balance'; var qr = document.createRange(), qmiss = function () { qr.selectNodeContents(qq); var qb = qr.getBoundingClientRect(), qc = qq.getBoundingClientRect(); return qq.scrollWidth > qq.clientWidth + 2 || qb.left < qc.left - 1 || qb.right > qc.right + 1; };
+          for (var qs = qlo; qmiss() && qs > 26; ) { qs -= 2; qq.style.fontSize = qs + 'px'; }   /* review 18 #5 (G-E1X): in balanced lines; a line that still cannot fit ("= ___ hundredths" on a phone) steps down until it fits, as large as it can be */
+          if (qmiss()) { qq.style.fontSize = qq.style.whiteSpace = qq.style.lineHeight = qq.style.textWrap = ''; qwr = false; } }
+        if (!qwr) { qq.style.fontSize = ''; qq.classList.add('long'); } } }   /* a short one that still misses wraps at the smallest size (40 px phone, 48 px wide) and never drops to the small font: CI's wider fallback font failed gamecheck B4 on Sky's '100 \u00f7 10 = ___' at 30 px */
+    if (R.shut) { var p0 = document.querySelector('#tlg .tlg-pad'); if (p0) { p0.setAttribute('inert', ''); p0.setAttribute('aria-disabled', 'true'); } }   /* the key gate: no key or Tab reaches the keys yet */
   }
   function padOf() { var g = GAMES[S && S.id] || {}; return g.pad || {}; }
   /* the same number: "0.75" and ".75", "-3" and "−3" (the server re-checks with the same rule, gcSame_) */
@@ -360,6 +417,12 @@
   function spotIt(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.spot) return;
     R.typed = String(i); R.shown = i === 'ok' ? (w('clean') || 'Clean') : (R.spot[Number(i)] || ''); submit();
+  }
+  function multiIt(i) {
+    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.multi) return;
+    if (i === 'ok') { if (!R.multi.length) return; var sel = R.multi.slice().sort(function (a, b) { return a - b; }); R.typed = sel.join(','); R.shown = sel.map(function (j) { return R.spot[j]; }).join(' '); return submit(); }
+    var n = Number(i), at = R.multi.indexOf(n); if (at >= 0) R.multi.splice(at, 1); else R.multi.push(n);
+    var b = document.querySelector('#tlg [data-tlg="m"][data-m="' + n + '"]'); if (b) b.setAttribute('aria-pressed', at >= 0 ? 'false' : 'true'); sfx('type');
   }
   function block(i) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.blocks) return;
@@ -386,21 +449,44 @@
   function decs(x) { var m = /\.(\d+)$/.exec(String(x)); return m ? m[1].length : 0; }
   function lineOf(o, kind) { var st = Number(o.step) > 0 ? Number(o.step) : 1, mn = Number(o.min) || 0, mx = Number(o.max), d = Math.max(decs(st), decs(mn)), n = Math.round((mx - mn) / st);
     if (!(n >= 1 && n <= 1000)) return null; var at = o.start == null ? 0 : Math.round((Number(o.start) - mn) / st);
-    return { kind: kind, min: mn, step: st, n: n, k: Math.max(0, Math.min(n, at)), big: Math.max(2, Math.round(Number(o.big) || 10)), d: d, count: !!o.count,
+    return { kind: kind, min: mn, step: st, n: n, k: Math.max(0, Math.min(n, at)), big: Math.max(2, Math.round(Number(o.big) || 10)), d: d, count: !!o.count, zb: !!o.zoomBare,   /* zoomBare: the gauge's zoom has no numbers while he works (its ends would print the tenth he must find: 0.6 for 6/10); after a miss they come back to explain */
       marks: (o.marks || []).slice(0, 41).map(function (m) { return { k: Math.round((Number(m.at) - mn) / st), label: String(m.label == null ? '' : m.label) }; }).filter(function (m) { return m.k >= 0 && m.k <= n; }) }; }
   function dec(units, d) { var neg = units < 0, s = String(Math.abs(units)); if (d) { while (s.length <= d) s = '0' + s; s = s.slice(0, -d) + '.' + s.slice(-d); s = s.replace(/0+$/, '').replace(/\.$/, ''); } return (neg && s !== '0' ? '-' : '') + s; }
   function lineVal(L) { if (L.count) return String(L.k); var p = Math.pow(10, L.d); return dec(Math.round(L.min * p) + L.k * Math.round(L.step * p), L.d); }
   function stepLabel(L, n) { var u = L.count ? String(Math.abs(n)) : dec(Math.abs(n) * Math.round(L.step * Math.pow(10, L.d)), L.d); return (n < 0 ? '− ' : '+ ') + u; }
   function lineSvg(L, show) {   /* fill: a tall gauge, the water up to the mark; step: a long line, the boat on its mark; marks labelled only as the game gives */
-    var fill = L.kind === 'fill', W0 = fill ? 120 : 640, H0 = fill ? 300 : 120, pos = function (k) { return fill ? 280 - 260 * k / L.n : 20 + 600 * k / L.n; }, h = '';
-    var tick = L.n <= 200 ? 1 : L.n <= 1000 ? 10 : 100;
+    var bare = '', fill = L.kind === 'fill', W0 = fill ? 120 : 640, H0 = fill ? 300 : 120, pos = function (k) { return fill ? 280 - 260 * k / L.n : 20 + 600 * k / L.n; }, h = '';
+    var tick = fill && L.n >= 50 && L.n % 10 === 0 ? 10 : L.n <= 200 ? 1 : L.n <= 1000 ? 10 : 100;   /* a gauge with a zoom: only the tenths on the tube (100 hairlines read as a grey stripe); the zoom shows the hundredths */
     for (var k = 0; k <= L.n; k += tick) { var mj = k % 10 === 0, p0 = pos(k); h += fill ? '<path d="M' + (mj ? 30 : 40) + ' ' + p0 + 'H62" stroke="#24405e" stroke-width="' + (mj ? 2.4 : 1) + '"/>' : '<path d="M' + p0 + ' ' + (mj ? 46 : 52) + 'V64" stroke="#24405e" stroke-width="' + (mj ? 2.4 : 1) + '"/>'; }
-    L.marks.forEach(function (m) { var p1 = pos(m.k); if (m.label) h += fill ? '<text x="70" y="' + (p1 + 6) + '" font-size="18" font-weight="700" fill="#24405e">' + esc(m.label) + '</text>' : '<text x="' + p1 + '" y="90" font-size="18" font-weight="700" text-anchor="middle" fill="#24405e">' + esc(m.label) + '</text>'; });
-    var pk = pos(L.k), out = fill ? '<rect x="22" y="20" width="44" height="260" rx="10" fill="#e8f2fb" stroke="#24405e" stroke-width="2"/><rect x="24" y="' + pk + '" width="40" height="' + (280 - pk) + '" rx="8" fill="#3d8fd6" opacity=".85"/>' + h + '<path d="M14 ' + pk + 'H70" stroke="#0e5aa6" stroke-width="4" stroke-linecap="round"/>'
-      : '<path d="M20 58H620" stroke="#24405e" stroke-width="3"/>' + h + '<circle cx="' + pk + '" cy="40" r="12" fill="#e0533d" stroke="#fff" stroke-width="3"/>';
-    if (show != null && !L.count) { var sk = Math.round((Number(show) - L.min) / L.step); if (sk >= 0 && sk <= L.n) out += fill ? '<path d="M8 ' + pos(sk) + 'H76" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="6 4"/>' : '<circle cx="' + pos(sk) + '" cy="40" r="15" fill="none" stroke="#1f8a4c" stroke-width="4"/>'; }
-    return '<svg class="tlg-lsvg' + (fill ? ' tall' : '') + '" viewBox="0 0 ' + W0 + ' ' + H0 + '" role="img" aria-label="' + (fill ? 'A gauge' : 'A number line') + '">' + out + '</svg>';
+    var lfs = L.marks.filter(function (m) { return m.label; }).length <= 5 ? 26 : 20;   /* a gauge with few numbers draws them big (13 px or more on a phone); a full row of tenths stays apart at 20 */
+    L.marks.forEach(function (m) { var p1 = pos(m.k); if (m.label) h += fill ? '<text x="76" y="' + (p1 + 8) + '" font-size="' + lfs + '" font-weight="700" fill="#24405e" stroke="#f6f9fd" stroke-width="5" paint-order="stroke">' + esc(m.label) + '</text>' : '<text x="' + p1 + '" y="92" font-size="' + (W.innerWidth < 600 ? 24 : 18) + '" font-weight="700" text-anchor="middle" fill="#24405e">' + esc(m.label) + '</text>'; });
+    var pk = pos(L.k), out = fill ? '<rect x="22" y="10" width="44" height="280" rx="8" fill="#e8f2fb" stroke="#24405e" stroke-width="2"/><rect x="24" y="' + pk + '" width="40" height="' + (288 - pk) + '" rx="6" fill="#3d8fd6" opacity=".85"/>' + h + '<path d="M14 ' + pk + 'H70" stroke="#0e5aa6" stroke-width="4" stroke-linecap="round"/>'
+      : '<path d="M20 58H620" stroke="#24405e" stroke-width="3"/>' + h + '<path d="M' + (pk - 6) + ' 46L' + pk + ' 57L' + (pk + 6) + ' 46Z" fill="#e0533d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="' + pk + '" cy="38" r="12" fill="#e0533d" stroke="#fff" stroke-width="3"/>';
+    var sk = show == null ? null : L.count ? Math.round(Number(show)) : Math.round((Number(show) - L.min) / L.step);   /* the right mark after a miss (a count gauge counts its steps) */
+    if (sk != null && sk >= 0 && sk <= L.n) { out += fill ? '<path d="M8 ' + pos(sk) + 'H76" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="6 4"/>' : '<circle cx="' + pos(sk) + '" cy="38" r="15" fill="none" stroke="#1f8a4c" stroke-width="4"/>'; }
+    if (fill && L.n >= 50 && L.n % 10 === 0) {   /* a zoom on the tenth he is in: the hundredths spaced wide enough to count (gate 2 review: 2.6 px apart smeared together) */
+      var g = L.n / 10, zk0 = sk != null && sk >= 0 && sk <= L.n ? sk : L.k, t0 = Math.min(L.n - g, Math.floor(zk0 / g) * g), span = g;
+      if (sk != null && sk >= 0 && sk <= L.n && Math.abs(Math.min(Math.floor(sk / g), 9) - Math.min(Math.floor(L.k / g), 9)) === 1) { t0 = Math.min(Math.floor(Math.min(sk, L.k) / g), 8) * g; span = 2 * g; }   /* after a miss in the next tenth: the zoom shows both tenths, so his mark and the right one are side by side (review: his mark left the zoom) */
+      var zp = function (k) { return 260 - 220 * (k - t0) / span; }, zv = function (k) { var q = { count: L.count, min: L.min, step: L.step, d: L.d, k: k }; return lineVal(q); };
+      out = '<path class="tlg-zlink" d="M66 ' + pos(t0 + span) + 'L150 40M66 ' + pos(t0) + 'L150 260" stroke="#7d93ab" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>' + out + '<rect class="tlg-zband" x="20" y="' + pos(t0 + span) + '" width="48" height="' + (pos(t0) - pos(t0 + span)) + '" rx="3" fill="#f2c14e" fill-opacity=".22" stroke="#c99a2e" stroke-width="2"/>';   /* review 15 (G-E1X): the part of the tube the zoom shows is marked on the tube, and the link starts at its edge */
+      out += '<rect x="150" y="32" width="44" height="236" rx="8" fill="#e8f2fb" stroke="#24405e" stroke-width="2"/>';   /* the same round ends as the tube; its end lines sit inside it */
+      if (L.k > t0) { var zk = zp(Math.min(L.k, t0 + span)); out += '<rect x="152" y="' + zk + '" width="40" height="' + (266 - zk) + '" rx="6" fill="#3d8fd6" opacity=".85"/>'; }
+      for (var zz = t0; zz <= t0 + span; zz++) { var zy = zp(zz), zm = zz === t0 || zz === t0 + g || zz === t0 + span; out += '<path d="M' + (zm ? 150 : 166) + ' ' + zy + 'H194" stroke="#24405e" stroke-width="' + (zm ? 2.4 : 1.4) + '"/>'; }
+      if (!L.zb || show != null) out += '<text x="198" y="47" font-size="21" font-weight="700" fill="#24405e">' + esc(zv(t0 + span)) + '</text>' + (span > g ? '<text x="198" y="' + (zp(t0 + g) + 7) + '" font-size="21" font-weight="700" fill="#24405e">' + esc(zv(t0 + g)) + '</text>' : '') + '<text x="198" y="268" font-size="21" font-weight="700" fill="#24405e">' + esc(zv(t0)) + '</text>';
+      if (L.k >= t0 && L.k <= t0 + span) out += '<path d="M144 ' + zp(L.k) + 'H198" stroke="#0e5aa6" stroke-width="3.5" stroke-linecap="round"/>';
+      if (sk != null && sk >= t0 && sk <= t0 + span) out += '<path d="M140 ' + zp(sk) + 'H200" stroke="#1f8a4c" stroke-width="4" stroke-dasharray="6 4"/>';   /* the right mark in the zoom too: he counts the hundredths to it */
+      W0 = 252; if (L.zb && show == null) bare = ' bare';   /* no zoom numbers yet: the right side is empty, so the drawing shifts to sit centred (review 15: the phone gauge sat left) */
+    }
+    return '<svg class="tlg-lsvg' + (fill ? ' tall' + bare : '') + '" viewBox="0 0 ' + W0 + ' ' + H0 + '" role="img" aria-label="' + (fill ? 'A gauge' : 'A number line') + '">' + out + '</svg>';
   }
+  function linePtr(e, start) {   /* the mark goes where he touches: the tall gauge, its tenth zoom, or the long line */
+    var R = S && S.round; if (!R || !R.line || R.lock || S.screen !== 'play') return false;
+    var sv = start ? (e.target && e.target.closest && e.target.closest('#tlg .tlg-lsvg')) : document.querySelector('#tlg .tlg-lsvg'); if (!sv) return false;
+    var L = R.line, vb = sv.viewBox && sv.viewBox.baseVal, rc = sv.getBoundingClientRect(); if (!vb || !rc.width || !rc.height) return false;
+    var x = (e.clientX - rc.left) / rc.width * vb.width, y = (e.clientY - rc.top) / rc.height * vb.height, k;
+    if (L.kind === 'fill') { if (vb.width > 200 && x >= 140) { var g = L.n / 10, t0 = Math.min(L.n - g, Math.floor(L.k / g) * g); k = t0 + Math.round((260 - y) / 220 * g); } else k = Math.round((280 - y) / 260 * L.n); }
+    else k = Math.round((x - 20) / 600 * L.n);
+    k = Math.max(0, Math.min(L.n, k)); if (k !== L.k) lineIt(k - L.k); return true; }
   function lineIt(n) {
     var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.line) return;
     if (n === 'ok') { R.shown = R.typed; submit(); return; }
@@ -408,8 +494,8 @@
     var sv = document.querySelector('#tlg .tlg-lsvg'); if (sv) sv.outerHTML = lineSvg(L, null); sfx('type'); world('line', { k: L.k, n: L.n, value: R.typed, item: R.item });
   }
   /* SLIDE (G-E1X): the digits keep their order; 'at' is the place of the last digit (0 ones, -1 tenths, 2 hundreds) */
-  var PLACES = { 4: 'ten-thousands', 3: 'thousands', 2: 'hundreds', 1: 'tens', 0: 'ones', '-1': 'tenths', '-2': 'hundredths', '-3': 'thousandths' },
-    PL_SHORT = { 4: 'TTh', 3: 'Th', 2: 'H', 1: 'T', 0: 'O', '-1': 't', '-2': 'h', '-3': 'th' };   /* the short names a phone shows, as on a class place-value chart */
+  var PLACES = { 4: 'ten thousands', 3: 'thousands', 2: 'hundreds', 1: 'tens', 0: 'ones', '-1': 'tenths', '-2': 'hundredths', '-3': 'thousandths' },
+    PL_SHORT = { 4: '10000', 3: '1000', 2: '100', 1: '10', 0: '1', '-1': '0.1', '-2': '0.01', '-3': '0.001' };   /* a phone shows each place's value (review of G-E1X: 'T' and 't' for tens and tenths were easy to mix up); the full name stays as the aria-label */
   function slideOf(o) { var ds = String(o.digits || '').replace(/\D/g, ''), hi = o.hi == null ? 4 : Math.min(4, Number(o.hi)), lo = o.lo == null ? -3 : Math.max(-3, Number(o.lo)), at = Number(o.at) || 0;
     if (!ds || ds.length > hi - lo + 1) return null; at = Math.max(lo, Math.min(hi - ds.length + 1, at)); return { ds: ds, at: at, hi: hi, lo: lo }; }
   function slideVal(L) { return L.at >= 0 ? String(Number(L.ds + new Array(L.at + 1).join('0'))) : dec(Number(L.ds), -L.at); }
@@ -417,7 +503,7 @@
     var top = L.at + L.ds.length - 1, h = '';
     for (var p = L.hi; p >= L.lo; p--) { var j = top - p, tile = '';
       if (j >= 0 && j < L.ds.length) tile = '<b class="tlg-tile">' + L.ds.charAt(j) + '</b>'; else if ((p >= 0 && p < L.at) || (p === 0 && top < 0) || (p < 0 && p > top)) tile = '<b class="tlg-tile z">0</b>';
-      h += '<div class="tlg-col' + (p === 0 ? ' one' : '') + '"><small aria-label="' + PLACES[p] + '"><span class="tlg-plf">' + PLACES[p] + '</span><span class="tlg-pls">' + PL_SHORT[p] + '</span></small>' + (tile || '<i></i>') + '</div>' + (p === 0 && L.lo < 0 ? '<div class="tlg-pt">.</div>' : ''); }
+      h += '<div class="tlg-col' + (p === 0 ? ' one' : '') + '"><small aria-label="' + PLACES[p] + '"><span class="tlg-plf">' + PLACES[p].replace(/(hundred|thousand)ths$/, '$1\u00adths') + '</span><span class="tlg-pls">' + PL_SHORT[p] + '</span></small>' + (tile || '<i></i>') + '</div>' + (p === 0 && L.lo < 0 ? '<div class="tlg-pt">.</div>' : ''); }
     return '<div class="tlg-arm" aria-label="The load spells ' + slideVal(L) + '">' + h + '</div>';
   }
   function slideIt(n) {
@@ -442,18 +528,20 @@
     R.typed = String(centsOf(C)); var el = document.querySelector('#tlg .tlg-tray'); if (el) el.outerHTML = coinTray(C); sfx('type'); world('cents', { cents: centsOf(C), item: R.item });
   }
   function orderIt(i) {
-    var R = S.round; if (!R || R.lock || S.screen !== 'play' || !R.order) return;
-    if (i === 'del') R.picked.pop(); else { i = Number(i); if (R.order[i] == null || R.picked.indexOf(i) >= 0) return; R.picked.push(i); }
+    var R = S.round; if (!R || R.lock || R.shut || S.screen !== 'play' || !R.order) return;
+    var undo = i === 'del', j0;
+    if (undo) { if (!R.picked.length) return; j0 = R.picked.pop(); } else { i = Number(i); if (R.order[i] == null || R.picked.indexOf(i) >= 0) return; R.picked.push(i); j0 = i; }
     R.typed = R.picked.map(function (j) { return R.order[j]; }).join(', '); R.shown = R.picked.map(function (j) { return R.order[j]; }).join(' → '); sfx('type');
+    world('pick', { i: j0, tile: R.order[j0], undo: undo, at: undo ? R.picked.length : R.picked.length - 1, picked: R.picked.slice(), n: R.order.length, item: R.item });   /* the scene plays that step on the model (Undo takes it back) */
     if (R.picked.length === R.order.length) return submit();
     drawPlay();
   }
   function land(i) {   /* WORLD: he landed on lit target i (a tap in the scene, a key, or Enter) */
-    var R = S && S.round; if (!R || R.lock || S.screen !== 'play' || !R.world || !R.world[i]) return;
+    var R = S && S.round; if (!R || R.lock || R.shut || S.screen !== 'play' || !R.world || !R.world[i]) return;
     R.typed = R.world[i].v; R.shown = R.world[i].name; submit();
   }
   function aim(i) {   /* WORLD: the keys 1-9 and Tab put the keyboard on lit target i; the scene shows where it is */
-    var R = S && S.round; if (!R || R.lock || !R.world || !R.world[i]) return; R.aim = i;
+    var R = S && S.round; if (!R || R.lock || R.shut || !R.world || !R.world[i]) return; R.aim = i;
     var b = document.querySelector('#tlg [data-tlg="wt"][data-wt="' + i + '"]'); if (b && document.activeElement !== b) b.focus();
     world('focus', { i: i, v: R.world[i].v, name: R.world[i].name, item: R.item });
   }
@@ -471,15 +559,16 @@
       R.streak++; if (R.mode !== 'place') R.stones++; R.fixed = R.fixed || {}; R.fixed[JSON.stringify(it.d)] = 1;
       if (card) card.classList.add('ok');
       sfx(R.streak && R.streak % 10 === 0 ? 'combo' : 'right');
-      world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need, n: R.answers.length });
+      var hold = world('answer', { ok: true, item: it, ms: ms, streak: R.streak, stones: R.stones, need: R.need, n: R.answers.length });   /* a world may ask for its move to be seen first: up to 1.6 s */
       if (R.mode === 'play' && typeof GAMES[S.id].follow === 'function') { try { var fd = GAMES[S.id].follow(it); if (fd && rightOf(it.lv, fd) != null && JSON.stringify(fd) !== JSON.stringify(it.d) && lvOf(it.lv).items.some(function (x) { return JSON.stringify(x) === JSON.stringify(fd); })) R.follow = { lv: it.lv, d: fd, a: rightOf(it.lv, fd), op: it.op, follow: true }; } catch (e) {} }   /* optional follow(item): after a right answer, an item of the same level to come next */
-      R.timer = setTimeout(after, reduce() ? 120 : 260);
+      var ie = document.getElementById('tlg-in'); if (ie && !ie.textContent) { ie.textContent = it.a; ie.classList.add('fix'); }   /* a gauge, slide or coins answer: while the world plays its move he sees what he made, written ("47/100 = 0.47") */
+      R.timer = setTimeout(after, reduce() ? 120 : Math.max(260, Math.min(1600, Number(hold) || 0)));
     } else {
       R.streak = 0; if (card) card.classList.add('no'); sfx('wrong');
       R.recent = (R.recent || []).concat([R.answers.length]).filter(function (x) { return x > R.answers.length - 5; }); if (R.recent.length >= 2) { R.ease = 3; R.recent = []; }
       var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
       world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need, n: R.answers.length });
-      var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it) : ''; } catch (e) { pic = ''; }
+      var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it, R.typed) : '';   /* his own answer too, so the picture can name his mistake */ } catch (e) { pic = ''; }
       drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.build ? 'You built' : R.line ? 'You set' : R.slide ? 'Your load spells' : R.coins ? 'You laid out' : R.choices || R.spot || R.order || R.world ? 'You picked' : 'You typed')) + ' <s>' + esc(R.shown || R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
       var ms0 = null; try { ms0 = g.missSay ? g.missSay(it) : null; } catch (e) { ms0 = null; }
       S.say = ms0 || show(it).say + ' is ' + it.a + '.';
@@ -489,7 +578,7 @@
   function after() {
     var R = S.round; if (!R) return;
     if (R.mode === 'place') {
-      var last = R.answers[R.answers.length - 1], tgt = S.view.target;
+      var last = R.answers[R.answers.length - 1], tgt = lvTarget(last.lv);
       R.pn++; if (last.ok && last.ms <= tgt && last.ms >= 400) R.pok = (R.pok || 0) + 1;
       var bad = R.pn - (R.pok || 0), pass = R.pok >= 2 && bad <= 1, fail = bad >= 2;   /* 2 right at speed out of at most 3: one slow or wrong answer may pass (playtest #1252) */
       if (pass || fail || R.pn >= 3) { if (!pass || R.pi >= R.plan.length - 1 || R.answers.length >= 38) return endRound(); R.pi++; R.pn = 0; R.pok = 0; }
@@ -499,7 +588,7 @@
     nextItem();
   }
   function endRound() {
-    var R = S.round; S.screen = 'saving'; R.lock = true; clearTimeout(R.timer);
+    var R = S.round; S.screen = 'saving'; R.lock = true; clearTimeout(R.timer); clearTimeout(R.gateT);
     var gw = GAMES[S.id].world, hold = 0, me = S;   /* finale: the world's own moment when the goal is reached (a door swings open), at most 2 s; the save runs meanwhile */
     if (!S.closeAfter && gw && typeof gw.finale === 'function' && R.stones >= R.need) { try { hold = Math.max(0, Math.min(2000, Number(gw.finale({ stones: R.stones, need: R.need, mode: R.mode, lv: R.lv }, S.api)) || 0)); } catch (e) { hold = 0; } }
     var t0 = Date.now(), after = function (fn) { var left = hold - (Date.now() - t0); if (left > 0) setTimeout(function () { if (S === me) fn(); }, left); else fn(); };
@@ -507,7 +596,7 @@
     else { try { var pp = document.querySelector('#tlg .tlg-top .tlk-prog'); if (pp) pp.textContent = w('Units') + ' ' + R.stones + ' of ' + R.need;
         Array.prototype.forEach.call(document.querySelectorAll('#tlg .tlg-top .tlk-now'), function (pn) { if (/ in a row$/.test(pn.textContent) && R.streak >= 3) pn.textContent = R.streak + ' in a row'; });
         var u0 = ui(); if (u0) u0.classList.add('tlg-fin'); } catch (e) {}   /* the finale: the bar shows the goal reached; the card and tiles step aside so the world's moment shows */
-      after(function () { if (S.screen === 'saving') paint(top(GAMES[S.id].name) + '<div class="tlg-panel"><h2>Saving your ' + w('level') + '…</h2></div>'); }); }
+      after(function () { if (S.screen !== 'saving') return; var k = K(); paint(top(GAMES[S.id].name, '<span role="status">' + (k ? k.pill('now', 'Saving…') : 'Saving…') + '</span>')); }); }   /* after a finale the save is a small pill in the top bar; a panel in the middle hid the world's moment (G-E1X review 26 #2) */
     var payload = { id: R.id, mode: R.mode, lv: R.lv, push: !!S.push, answers: R.answers.map(function (a) { return { lv: a.lv, d: a.d, g: a.g, ms: a.ms, h: a.h }; }) };
     (S.preview ? Promise.resolve(previewResult(R)) : call('gcSave', tok(), st().id, S.id, payload)).then(function (res) { if (S === me) after(function () { saved(res); }); }).catch(function (e) {
       if (S !== me) return; if (S.closeAfter) { S.closeAfter = false; S.round = null; S.screen = 'closing'; return close(); }
@@ -518,7 +607,7 @@
   function previewResult(R) {   /* staff preview: what a boy sees, worked out on the page; nothing is sent, saved or paid */
     var v = S.view, ok = R.answers.filter(function (a) { return a.ok; }).length;
     return { ok: true, preview: true, paid: [], cents: 0, bad: 0, qualified: false, newBest: false, best: 0, mastered: [], built: '', placedNow: [], cur: v.cur, levels: v.levels, today: v.today, bossDays: v.boss,
-      bossWon: R.mode === 'boss' && R.answers.length && ok / R.answers.length >= 0.9 ? R.lv : '', note: { n: R.onLv, need: 12, acc: R.answers.length ? Math.round(ok * 100 / R.answers.length) : 0, target: v.target } };
+      bossWon: R.mode === 'boss' && R.answers.length && ok / R.answers.length >= 0.9 ? R.lv : '', note: { n: R.onLv, need: 12, acc: R.answers.length ? Math.round(ok * 100 / R.answers.length) : 0, target: R.mode === 'boss' ? v.target : lvTarget(R.lv) } };
   }
   function saved(res) {
     if (S.closeAfter) { S.round = null; S.closeAfter = false; S.screen = 'closing'; if (res && res.ok && res.balance != null && st()) st().balance = res.balance; return close(); }
@@ -538,7 +627,7 @@
       return map((res.placedNow || []).length ? 'You already know ' + res.placedNow.length + (res.placedNow.length === 1 ? ' ' + w('level') : ' ' + w('levels')) + '! Your ' + w('trail') + ' starts at ' + (cur ? cur.name : 'the top') + '.' : 'Your ' + w('trail') + ' starts at the first ' + w('level') + '. Let\'s ' + w('build').toLowerCase() + ' it!');
     }
     var oks = R.answers.filter(function (a) { return a.ok; }), acc = R.answers.length ? oks.length / R.answers.length : 0, med = median(oks.map(function (a) { return a.ms; }).filter(function (x) { return x >= 400; }));
-    var tgt = S.view.target * (S.push ? 0.8 : 1);
+    var tgt = (R.mode === 'boss' ? S.view.target : lvTarget(R.lv)) * (S.push ? 0.8 : 1);
     var stars = [acc >= 0.9, med && med <= tgt, !R.answers.some(function (a) { return a.h; })];
     var lv = lvOf(R.lv), mastered = (res.mastered || []).indexOf(R.lv) >= 0, others = (res.mastered || []).filter(function (id) { return id !== R.lv; }).map(function (id) { return (lvOf(id) || {}).name || id; }), k = K();
     var boss = R.mode === 'boss', nt = res.note || {}, goal = ((nt.target || S.view.target) / 1000).toFixed(1);
@@ -577,12 +666,15 @@
       (h.example ? '<div class="tlg-ex"><b>Example:</b> ' + esc(h.example) + '</div>' : '') + (h.pic || '') + '<div class="tlg-acts">' + k.main('Back to my question', 'data-tlg="unhow"') + '</div></div>');
   }
 
+  function unhow() { var R = S.round; if (!R || S.screen !== 'how') return; S.screen = 'play'; drawPlay(); R.t0 = now(); }
+
   /* ---------- open and close ---------- */
   function close() {
     if (!S) return;
     if (S.screen === 'saving') { S.closeAfter = true; return; }   /* saving: the game closes itself when the save comes back */
     if (S && S.round && S.round.answers.length && (S.screen === 'play' || S.screen === 'how')) { S.closeAfter = true; return endRound(); }   /* never throw away answers he already gave */
     try { var gw = GAMES[S.id].world; if (gw && gw.destroy) gw.destroy(S.api); } catch (e) {}
+    if (S.round) clearTimeout(S.round.gateT);
     document.removeEventListener('keydown', onKey, true);
     var r = el(); if (r) r.remove(); document.body.classList.remove('tlg-on');
     gsMusicStop(400); GS.want = ''; var back = S && S.onClose; S = null; sfx('close');
@@ -590,9 +682,11 @@
   }
   function onKey(e) {
     if (!S) return;
-    if (e.key === 'Escape') { e.preventDefault(); return close(); }
+    if (e.key === 'Escape') { e.preventDefault(); return S.screen === 'how' ? unhow() : close(); }   /* Escape in How to do it goes back to his question, not out of the game */
     if (S.screen !== 'play') return;
+    if (S.round && S.round.shut) { if (!e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault(); return; }   /* the key gate: no key (1-9, Enter, Tab, letters) answers before the targets show */
     if (S.round && S.round.blocks) { if (e.key === 'Enter') { e.preventDefault(); block('ok'); } else if (e.key === 'Backspace') { e.preventDefault(); block('del'); } else if (e.key.length === 1 && /[A-Za-z'\u2019.,!?\-\u2014]/.test(e.key)) { e.preventDefault(); block(e.key); } return; }
+    if (S.round && S.round.multi) { if (e.key === 'Enter') { e.preventDefault(); multiIt('ok'); } return; }
     if (S.round && S.round.spot) return;
     if (S.round && S.round.build) { var bi = /^Digit[1-4]$/.test(e.code || '') ? Number(e.code.slice(5)) - 1 : /^[1-4]$/.test(e.key) ? Number(e.key) - 1 : -1;
       if (bi >= 0) { e.preventDefault(); buildIt(bi, S.round.build[bi] ? S.round.build[bi].n + (e.shiftKey ? -1 : 1) : 0); }
@@ -613,14 +707,17 @@
     else if (e.key === 'Backspace') { e.preventDefault(); type('del'); }
     else if (e.key === 'Enter') { e.preventDefault(); type('ok'); }
   }
+  var GATED = { k: 1, c: 1, wt: 1, s: 1, b: 1, m: 1, bd: 1, o: 1, ln: 1, sl: 1, cn: 1 };
   function onClick(e) {
     var b = e.target.closest && e.target.closest('[data-tlg]'); if (!b || !S) return;
     var a = b.getAttribute('data-tlg');
+    if (S.round && S.round.shut && S.screen === 'play' && GATED[a]) return;   /* the key gate: the key buttons are inert until the targets show */
     if (a === 'k') return type(b.getAttribute('data-k'));
     if (a === 'c') return choose(Number(b.getAttribute('data-c')));
     if (a === 'wt') return land(Number(b.getAttribute('data-wt')));
     if (a === 's') return spotIt(b.getAttribute('data-s'));
     if (a === 'b') return block(b.getAttribute('data-b'));
+    if (a === 'm') return multiIt(b.getAttribute('data-m'));
     if (a === 'bd') return buildIt(b.getAttribute('data-bd'), Number(b.getAttribute('data-bn')));
     if (a === 'o') return orderIt(b.getAttribute('data-o'));
     if (a === 'ln') { var lv0 = b.getAttribute('data-ln'); return lineIt(lv0 === 'ok' ? 'ok' : Number(lv0)); }
@@ -636,7 +733,7 @@
     if (a === 'map') { sfx('tap'); return map(); }
     if (a === 'push') { S.push = !S.push; sfx(S.push ? 'toggleOn' : 'toggleOff'); return map(); }
     if (a === 'how') { sfx('tool'); return how(); }
-    if (a === 'unhow') { var R = S.round; S.screen = 'play'; drawPlay(); R.t0 = now(); return; }
+    if (a === 'unhow') return unhow();
     if (a === 'retry') return endRound();
     if (a === 'kingdom') { sfx('tap'); try { W.TLKINGDOM.open({ from: S.id }); } catch (x) {} return; }
   }
@@ -652,10 +749,16 @@
       var r = document.createElement('div'); r.id = 'tlg'; r.setAttribute('role', 'dialog'); r.setAttribute('aria-label', GAMES[id].name);
       r.innerHTML = '<div class="tlg-world"></div><div class="tlg-ui"></div>'; document.body.appendChild(r); document.body.classList.add('tlg-on');
       r.addEventListener('click', onClick); document.addEventListener('keydown', onKey, true);
+      r.addEventListener('pointerdown', function (e) { if (linePtr(e, true)) { S.ldrag = true; e.preventDefault(); } });   /* tap or drag on the gauge or line sets his mark there */
+      r.addEventListener('pointermove', function (e) { if (S && S.ldrag) linePtr(e, false); });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { r.addEventListener(ev, function () { if (S) S.ldrag = false; }); });
       r.addEventListener('focusin', function (e) { var b = e.target && e.target.closest && e.target.closest('[data-tlg="wt"]'); if (b && S && S.round && S.round.aim !== Number(b.getAttribute('data-wt'))) aim(Number(b.getAttribute('data-wt'))); });
       S = { id: id, from: opts.from || '', onClose: opts.onClose, opened: Date.now(), push: false, screen: 'load', view: null, preview: !!opts.preview,
         api: { flat: reduce(), reduce: reduce(), sfx: sfx, say: say, sound: gsSound, music: gsMusic, setFlat: function (f) { if (S) S.api.flat = !!f; },
-          answer: function (v) { var R = S && S.round; if (!R || !R.world) return false; for (var i = 0; i < R.world.length; i++) if (R.world[i].v === String(v)) { land(i); return true; } return false; } } };
+          answer: function (v) { var R = S && S.round; if (!R || !R.world || R.shut) return false; for (var i = 0; i < R.world.length; i++) if (R.world[i].v === String(v)) { land(i); return true; } return false; },
+          order: function (i) { var R = S && S.round; if (!R || !R.order || R.lock || R.shut || S.screen !== 'play') return false; var n = R.picked.length, ok = i === 'del' ? n > 0 : (R.order[Number(i)] != null && R.picked.indexOf(Number(i)) < 0); if (!ok) return false; orderIt(i === 'del' ? 'del' : Number(i)); return true; },   /* an order item played on the model (G-E7, 2026-12-12): a tap in the scene places tile i (or 'del' takes the last back) exactly as a tile tap does; false when refused */
+          live: liveCall,   /* the key gate (liveGate: true): api.live() the targets are shown now; api.live(ms) they will be in ms */
+          px: function (n) { if (S) S.wpx = Number(n) > 0 ? Number(n) : 0; } } };   /* a world-input scene reports the size of its smallest live target (B4) */
       gsCtx(); gsPreload();   /* he just tapped to open the game: the audio may start now */
       world('mount', r.querySelector('.tlg-world'));
       paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>' + esc(GAMES[id].name) + '</h2><p>Getting your ' + w('trail') + ' ready…</p></div>');
@@ -664,12 +767,29 @@
         if (!S) return;
         if (!v || !v.ok) { close(); return; }
         S.view = v; var rl = v.placed && opts.skill ? rungLevel(v, opts.skill) : '';
-        if (rl) startRound('play', rl); else if (v.placed) map(); else intro();   /* the story opens his first visit; after that he lands on his trail; from a lesson he plays that rung's level at once */
+        if (rl) return startRound('play', rl);
+        /* from a lesson (row C-FLOW): no story, no trail, no placement: passing the lesson opens the rung's level on the server, then he plays it */
+        if (S.from === 'lesson' && opts.skill && hasRung(v, opts.skill)) return call('gcFromLesson', tok(), s0.id, id, opts.skill).then(function (v2) {
+          if (!S) return; if (v2 && v2.ok) S.view = v2; var rl2 = S.view.placed ? rungLevel(S.view, opts.skill) : ''; if (rl2) startRound('play', rl2); else if (S.view.placed) map(); else intro(); });
+        if (v.placed) map(); else intro();   /* the story opens his first visit; after that he lands on his trail; from a lesson he plays that rung's level at once */
       }).catch(function () { if (!S) return; paint(top(GAMES[id].name) + '<div class="tlg-panel"><h2>The game could not open</h2><p>Check the internet and try again.</p><div class="tlg-acts">' + K().main(K().WORDS.close, 'data-tlg="close"') + '</div></div>'); });
       return true;
     },
     close: function () { if (S) close(); },
     state: function () { return S; },
+    /* for the page checks (tests/lib/gamecheck.js) and test drivers, input: 'world' (docs/games/CORE-API.md):
+       isWorld() the item on screen (else the game) answers in the scene; targetPx() the smallest live target in px, from world.px(api) or the
+       last api.px(n), 0 when the world never said; pick(v) lands the lit target whose value is v as if he tapped it (a value that is not lit
+       lands a lit target that is not the answer, so a driver can miss on purpose), false while the key gate is shut; isLive() the gate is open */
+    isWorld: function () { if (!S) return false; var R = S.round; if (R && R.item && (S.screen === 'play' || S.screen === 'how')) return !!R.world; var g = GAMES[S.id]; return !!(g && g.input === 'world'); },
+    targetPx: function () { if (!S) return 0; var gw = GAMES[S.id].world, n = 0; if (gw && typeof gw.px === 'function') { try { n = Number(gw.px(S.api)) || 0; } catch (e) { n = 0; } } return n > 0 ? n : (S.wpx || 0); },
+    pick: function (v) {
+      var R = S && S.round; if (!R || !R.world || R.lock || R.shut || S.screen !== 'play') return false; v = String(v);
+      for (var i = 0; i < R.world.length; i++) if (R.world[i].v === v) { land(i); return true; }
+      for (var j = 0; j < R.world.length; j++) if (!same(R.world[j].v, R.item.a)) { land(j); return true; }
+      return false;
+    },
+    isLive: function () { var R = S && S.round; return !!(R && R.item && !R.shut && !R.lock && S.screen === 'play'); },
     rungLevel: rungLevel
   };
 
@@ -682,6 +802,7 @@
   function gameFor(id) { var k = Object.keys(GAMES).filter(function (k) { return covers(GAMES[k], id); })[0]; return k || ''; }
   /* THE RUNG'S OWN LEVEL (master prompt 1.5, section 1c): from a lesson, the game opens at a level for that lesson's skill that he may play now:
      the one he is working on, else one he has built, mastered or was placed past (practice); a level he has not reached opens his trail instead. */
+  function hasRung(v, skill) { return (v.levels || []).some(function (l) { return l.skill === skill; }); }
   function rungLevel(v, skill) {
     var ls = (v.levels || []).filter(function (l) { return l.skill === skill; }), pick = '';
     ['working', 'built', 'mastered', 'placed'].some(function (s) { return ls.some(function (l) { if (l.state === s && l.id) { pick = l.id; return true; } return false; }); });
@@ -689,7 +810,7 @@
   }
   function lessonDoor() {
     try {
-      if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || document.getElementById('tlg')) return;
+      if (typeof A === 'undefined' || !A || A.view !== 'result' || !A.res || !OKS[A.res.outcome] || A.res.half || document.getElementById('tlg')) return;   /* C-FLOW: the game already played as this lesson's second half */
       var id = String(A.res.id || (A.play && A.play.id) || ''), k = gameFor(id); if (!k) return;
       var b = document.body.classList; if (b.contains('tl-quiet') || b.contains('tlk-dark') || young()) return;
       var foot = document.querySelector('#app .ob-foot'); if (!foot || foot.querySelector('[data-tlgdoor]') || !W.TLK) return;
@@ -700,8 +821,12 @@
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tlgdoor]'); if (!b) return; e.preventDefault(); W.TLGAME.open(b.getAttribute('data-tlgdoor'), { from: 'lesson', skill: b.getAttribute('data-skill') || '' }); });
   W.TLGAME.sounds = function () { return { want: GS.want, music: GS.musId, jingle: GS.jingle || '', played: GS.played.slice(), loading: Object.keys(GS.wait).concat(Object.keys(GS.buf)) }; };   /* for the checks (tests/lib/games.js) */
   W.TLGAME.gameFor = gameFor;   /* which game practises this lesson ('' for none) */
-  /* THE GAME IS THE PRACTICE (master prompt 1.4): a skill a game masters (its register({skills}), the same lesson ids as the server's
-     GC_GAMES masters) is kept strong inside the game (the core's item picker brings mastered levels back), so the Daily Mix and the Quick
+  /* THE SECOND HALF (row C-FLOW, master prompt 3.0 Part 1, item 3): the game whose level is this lesson's YOU DO, for this boy on this device,
+     or '' (the lesson then plays its own YOU DO Try its): never for K-1 (his own games path), in a quiet or solemn lesson, while a game is open,
+     or on a page with no button kit. */
+  W.TLGAME.half = function (id) { try { var k = gameFor(String(id || '')); if (!k || young() || S || !W.TLK) return ''; var b = document.body.classList; if (b.contains('tl-quiet') || b.contains('tlk-dark')) return ''; return k; } catch (e) { return ''; } };
+  /* THE GAME IS THE PRACTICE (master prompt 1.4): a skill a game masters or practises (its register({skills}), the same lesson ids as the
+     server's GC_GAMES masters keys plus its practices list) is kept strong inside the game (the core's item picker brings mastered levels back), so the Daily Mix and the Quick
      review no longer serve it as plain questions (Review.html, MasteryReview.html; ClassesBucket.js ycReviewDue_ on the server). */
   W.TLGAME.practises = function (id) { id = String(id || ''); return Object.keys(GAMES).some(function (k) { var s = GAMES[k].skills; return Array.isArray(s) && s.indexOf(id) >= 0; }); };
 })();

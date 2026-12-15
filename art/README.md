@@ -32,6 +32,13 @@ Open `art/CATALOG.md` and search (Ctrl+F) for the thing, the character, the less
 4. Fill in the rest of the row by hand: what it shows, the characters (by cast name), the band (K1 / B23 / E45 / M68 / staff), source, licence, author, who ordered or made it, and the alt text. For an AI picture the licence is "made for Tashbar Baltimore with an AI image tool, owned by the school". The script never overwrites a cell that has text.
 5. `node tests/run.js` must pass. It fails when a file has no row, a row points to a missing file, an item has no source, licence or alt text, a picture is too big or too wide, or the same file is in the library twice.
 
+## Free photos from Pixabay (HoS 2026-12-14)
+The school has a Pixabay key, so any session can search Pixabay's free photos and drawings and add the good ones to this library.
+- **Where the key is:** saved as the setting `PIXABAY_KEY` on the "tashbar-app" cloud environment (and pixabay.com, cdn.pixabay.com are allowed there). Every session started on that environment has it; nobody needs to do anything. **The key is never written in this repository** (it is public) and never pasted in a chat.
+- **Someone on another account** (2.0, Keser): add the same setting `PIXABAY_KEY` to your own cloud environment (environment menu in the session's title bar, Edit), with the two hosts above. Get the key from the HoS privately, or make your own free one at pixabay.com/api/docs.
+- **How:** search with `python3 -I tools/pics-find.py <folder> "words" --src pixabay` (look at the numbered sheet it makes), save with `tools/pics-save.py`, and add to the library with `node tools/pics-lane.js merge` (1.0) or as in step 3 above. Details: `docs/HANDOFF-PICS.md`.
+- **Same rules as every picture:** look at each one and check it against the picture rules before it goes in. Pixabay has many pictures that break them (women and girls, other religions' symbols, words in the picture); skip those. Licence cell: "Pixabay Content License"; source: the picture's Pixabay page; author: the uploader.
+
 ## Ordering new pictures
 Pictures from the HoS's image account are ordered by email: a numbered order list with the file names, the screen, the size and the exact prompt. Example: `docs/core-growth/F-picture-orders.md` (job F). Check the inbox for replies, check each picture against its order, then add it as in step 3.
 Write each order line in `docs/art-orders/<row>.md` (one file per unit; QUEUE.md holds older lines), and mark its order line DONE wherever it is when the picture comes in. Two picture pull requests then never clash: each unit has its own order file, and `art/CATALOG.md` has no counts (run `node tools/art-catalog.js` to see them).
