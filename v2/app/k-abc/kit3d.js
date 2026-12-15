@@ -461,16 +461,16 @@ export function tracer(S, strokes, o = {}) {
   const up = () => { if (T.down) { T.down = false; if (o.onUp) o.onUp(); } };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
   /* glowing guide dots along the path and a pulsing green start light */
-  const dots = new THREE.Group(), dm = new THREE.MeshBasicMaterial({ color: C(0xffffff).multiplyScalar(1.4), transparent: true, opacity: 0.9 }), dg = new THREE.SphereGeometry(0.1, 12, 8);
+  const dots = new THREE.Group(), dm = new THREE.MeshBasicMaterial({ color: C(0x2B3A8C), transparent: true, opacity: 0.95 }), dg = new THREE.SphereGeometry(0.12, 12, 8);   /* K clarity: dark dots on a white road, like a tracing worksheet (white dots on green could not be seen) */
   strokes.forEach(P => P.forEach((p, i) => { if (i % 3) return; const d = new THREE.Mesh(dg, dm); d.position.copy(p); d.position.z += 0.05; dots.add(d); }));
   const start = new THREE.Mesh(new THREE.SphereGeometry(0.26, 24, 16), glow(0x3DFF7A, 2.4)), halo = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.42, 40), new THREE.MeshBasicMaterial({ color: C(0x9CFFBE).multiplyScalar(1.6), transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
   start.add(halo); dots.visible = start.visible = false; S.scene.add(dots, start); if (o.ringOnly) { start.material.visible = false; }
   /* a wide, soft, shiny track under the dots so the path is easy to see on bright grass */
-  const trackM = new THREE.MeshBasicMaterial({ color: C(0xFFFBE8), transparent: true, opacity: 0.32, depthWrite: false });
+  const trackM = new THREE.MeshBasicMaterial({ color: C(0xFFFFFF), transparent: true, opacity: 0.9, depthWrite: false });
   strokes.forEach(P => { const g = growTube(P, () => 0.3, (t, n, c) => c.set(0xffffff), 10); g.userData.grow(1); const m = new THREE.Mesh(g, trackM); m.scale.z = 0.15; dots.add(m); });
   T.dots = dots; T.start = start; T.dm = dm;
   S.tick(t => { start.visible = T.on && (T.k < 3 || !T.down); if (start.visible) { start.position.copy(strokes[T.si][T.k]); start.position.z += o.startZ || 0.25; const k = 1 + Math.sin(t * 6) * 0.15; start.scale.setScalar(k); halo.scale.setScalar((o.ringOnly ? 1.7 : 1) * (1 + ((t * 1.2) % 1) * (o.ringOnly ? 0.3 : 0.8))); halo.material.opacity = 0.8 * (1 - (t * 1.2) % 1); }
-    dots.visible = !!(T.on || T.showDots); if (dots.visible) dm.opacity = 0.55 + Math.sin(t * 3) * 0.25; });
+    dots.visible = !!(T.on || T.showDots); });   /* the dots stay still (nothing moves that is not the game) */
   return T;
 }
 
@@ -534,7 +534,7 @@ audio.vowel = (f1, f2, f3, ms = 420, pitch = 225) => { const c = audio.ctx(); if
 audio.iN = 0; audio.nN = 0; audio.dN = 0;
 audio.vowelI = (ms = 380) => { audio.iN++; return audio.vowel(400, 2000, 2600, ms); };   /* short i, as in "it" */
 audio.nasalN = (ms = 750) => { audio.nN++; const c = audio.ctx(); if (c && !FAST) { const t0 = c.currentTime, d = ms / 1000, o = c.createOscillator(), lp = c.createBiquadFilter(), pk = c.createBiquadFilter(), g = c.createGain();
-    o.type = 'sawtooth'; o.frequency.value = 165; lp.type = 'lowpass'; lp.frequency.value = 650; lp.Q.value = 4; pk.type = 'peaking'; pk.frequency.value = 1300; pk.gain.value = 8; pk.Q.value = 3;
+    o.type = 'sawtooth'; o.frequency.value = 210; lp.type = 'lowpass'; lp.frequency.value = 1100; lp.Q.value = 2; pk.type = 'peaking'; pk.frequency.value = 1900; pk.gain.value = 14; pk.Q.value = 4;   /* brighter and higher than the closed-lip mmm, so the two are easy to tell apart */
     o.connect(lp); lp.connect(pk); pk.connect(g); g.connect(c.destination); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.42, t0 + 0.06); g.gain.setValueAtTime(0.42, t0 + d - 0.1); g.gain.linearRampToValueAtTime(0, t0 + d); o.start(t0); o.stop(t0 + d + 0.05); }
   return new Promise(r => setTimeout(r, FAST ? 0 : ms + 60)); };   /* the pure "nnn" (tongue up, a hum through the nose) */
 audio.dee = () => { audio.dN++; const c = audio.ctx(); if (c && !FAST) { const t0 = c.currentTime, o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 130; lp.type = 'lowpass'; lp.frequency.value = 400;

@@ -80,3 +80,26 @@ Small choices: the p picture is a **pinwheel** (p's stick and round top), the t 
 ### Unit 2 — reviewer fixes (independent review, 2026-11-26)
 First review about 3.8 (thinking steps 3, variety/age 3, taught→asked 3, correct/clear 3). Fixed: no written "sss" in spoken lines (the device makes the sound; a voice might say a letter name); "A crate full of pictures!"; the story now shows three word cards (sat, pat, tap) under each page, so he must read to find the word; each meet's last round shows the letter only (no sound), as the check asks; t-meet says "Tap the woodpecker"; the opener uses the same pictures as the meets (snake, apple, tree, pinwheel); Fix It starts with a "watch me" round and gives a hint after two wrong thumbs; slide2 ends with "hear a word, tap it" (practice for the check); the check's four letter tiles sit in a 2 x 2 grid on a phone; the apple crate and the hanging pictures are fully in view.
 Not changed: tree stays the t picture (the world is a tree that a woodpecker taps); "tree" is heard with its first sound t, and the meet plays the pure t sound.
+
+### Unit 3 — i n m d
+The letter kit again, each letter with its own world; every hunt is a new kind of play that no earlier unit used.
+| Game | Kind | World / twist |
+|---|---|---|
+| opener | lesson: four new sounds with inchworm, nest, moon, duck; tap each letter; the chant "Mmm, the Shabbos soup is yum!" | garden table with a bowl of soup |
+| i-meet, n-meet, m-meet, d-meet | meet (as Unit 2), new pictures and mouth pictures | inchworm stretches up and pops up his head (the dot) · butterfly net (handle + hoop) · two mountains, a moon rises · a drum and its drumstick |
+| i-trace ... d-trace | trace 3 rounds (path, dots, alone) | same worlds |
+| i-hunt | **fork path**: the inchworm crawls along stepping stones; at each fork he taps the i picture to show the way | garden path |
+| n-hunt | **net catch**: butterflies carry pictures; he drags the net (a tool) over the n ones | meadow |
+| m-hunt | **memory cards**: flip cards to find every m picture; others flip back | sunset |
+| d-hunt | **go / no-go**: pictures pop up on a stump; tap the drum only for d, wait for the others | golden hill |
+| slide, slide2 | the word slide with it, in, sit, tin, pin / nap, man, mat, map, dip, dad, did, mad; pictures for pin, tin, mat, map; slide2 ends with "hear a word, tap it" | playground slide |
+| boxes | **sound boxes (light, Elkonin)**: he hears a word and pushes one button into a box per sound (it = 2, pin = 3), then the check button | garden shelf |
+| fixit | Dovid (painted) **reads a word aloud**; thumbs up or down; then he **taps the letter Dovid read wrong** (new: judging reading, not building) | meadow shelf |
+| review | Units 1–3: rhyme, first sound d, read a word → its picture, how many sounds (dot stones) | pond |
+| check | tap kinds: sound → letter (i, n, m, d), tap the word (4), how many sounds (2) | sunset stage |
+Small choices: Dovid is the friend for Unit 3 (the map names no one). "Mountain" and "net" are the m and n pictures that grow into the letters (m's two humps, n's hoop).
+
+### Unit 3 — reviewer fixes (independent review, 2026-11-27)
+First review about 3.6 (correct/clear 2). Fixed: the device "nnn" is now higher and brighter than the closed-lip "mmm", and the check never offers m and n side by side; "Tap the butterfly" (n) and "Tap the moon" (m) in the meets; the n pictures are nest, net, noodles (the nut looked like an acorn) and the i pictures are igloo, inchworm, iguana ("ink" is a weak short i); no spelled-out letters in speech ("Pin. Three sounds!"); every hunt ends with a word made with that day's sound (sit, tin, mat, dad); sound boxes use only known sounds (it, in, pin, tin, sit, tip), call the tokens green chips, make no sound for an extra chip, and show the dot stone after each right answer (as in the check); memory cards start with a long look at all the pictures, so it is memory, not guessing; the inchworm's fork pictures stand side by side; the opener uses the meets' pictures (inchworm, net, mountain, drum); Fix It starts with a "watch me" round; on a phone the check shows letters in a 2 x 2 grid and words in a column.
+Second review about 4.3 (thinking steps 3). Fixed: from the third word in sound boxes the chips are silent (he says the sounds himself); every letter shown so far can be tapped in the opener (a real choice, as in the check); "Tap the net" (its hoop); look-alike decoys (pin/tin, mat/map; sit/sat/tin in the check); a missed d gets one more try with the drum glowing; butterflies wait when the net comes near; the net picture shows its mesh bag.
+Third review about 4.7 (every point 4 or 5). Also done: "What word is it? Say it!" with a pause before the voice says a blended word (word slide and the day's word); the memory game's fix plays the m sound to listen for.

@@ -20,16 +20,12 @@ import { LW, mouthCard } from '../lworlds.js';
 export const ORDER = ['opener', 's-meet', 's-trace', 's-hunt', 'a-meet', 'a-trace', 'a-hunt', 't-meet', 't-trace', 't-hunt', 'slide',
   'p-meet', 'p-trace', 'p-hunt', 'slide2', 'story', 'fixit', 'review', 'check'];
 const say = w => (WORDS[w] ? WORDS[w].say : w);
-/* the name at the top of each game (play.html; K-CLARITY-RULES 13: the title is always on screen) */
-export const TITLES = { opener: 'First Sounds', 's-meet': 'Meet s', 's-trace': 'Trace s', 's-hunt': 'Find s', 'a-meet': 'Meet a', 'a-trace': 'Trace a', 'a-hunt': 'Find a',
-  't-meet': 'Meet t', 't-trace': 'Trace t', 't-hunt': 'Find t', slide: 'Slide It', 'p-meet': 'Meet p', 'p-trace': 'Trace p', 'p-hunt': 'Find p', slide2: 'Slide It Again',
-  story: 'Story Time', fixit: 'Fix It', review: 'Review', check: 'Show Me' };
 const an = w => (/^[aeiou]/.test(w) ? 'An ' : 'A ') + w;
 const cap = w => w[0].toUpperCase() + w.slice(1);
 const snd = ch => echo(() => audio.letter(ch));
 export const KEYWORD = { s: 'snake', a: 'apple', t: 'tree', p: 'pinwheel', i: 'inchworm', n: 'net', m: 'mountain', d: 'drum' };
 export const START = { s: ['sun', 'sock', 'soup', 'snake'], a: ['apple', 'ant', 'alligator', 'anchor'], t: ['top', 'tent', 'turtle', 'teapot'], p: ['pot', 'pear', 'pan', 'pumpkin', 'penguin'],
-  i: ['igloo', 'inchworm', 'ink'], n: ['nest', 'nut', 'noodles'], m: ['moon', 'mop', 'mug', 'mouse', 'milk', 'mitten', 'mailbox'], d: ['duck', 'door', 'donut', 'dish']   /* no dog (school rule 2026-11-28: no pet dogs or puppies in K-2) */ };
+  i: ['igloo', 'inchworm', 'iguana'], n: ['nest', 'net', 'noodles'], m: ['moon', 'mop', 'mug', 'mouse', 'milk', 'mitten', 'mailbox'], d: ['duck', 'door', 'donut', 'dish']   /* no dog (school rule 2026-11-28: no pet dogs or puppies in K-2) */ };
 export const OTHER = ['cat', 'bee', 'fish', 'hat', 'goat', 'bell', 'car', 'sun', 'sock', 'pear', 'top'];
 export const others = ch => OTHER.filter(w => !START[ch].includes(w) && WORDS[w] && WORDS[w].say[0] !== ch);
 function clearItems(G) { return Promise.all(G.items.slice().map(i => i.remove())); }
@@ -49,20 +45,24 @@ export function meet(ch) {
       await G.say('Look! ' + an(KEYWORD[ch]) + '!', 'Watch it make a shape.');
       G.mendy.set('point', 2.5); await W.demo(); W.cheer(); await G.wait(800);
       await G.say('This shape is a letter.', 'It shows a sound.');
+      /* K clarity (like plain shapes before real things): the plain letter, as it looks in a book, stands beside the picture-letter all game */
+      const plain = letterTile(ch), pAt = () => G.narrow() ? V(-1.25, 0.95, 1.6) : V(-3.0, 3.0, 0.4); plain.position.copy(pAt()); plain.scale.setScalar(0.0001); S.scene.add(plain);
+      const lay0 = G.W.layout; G.W.layout = () => { lay0 && lay0(); plain.position.copy(pAt()); };
+      await S.tween(400, e => plain.scale.setScalar(Math.max(0.0001, e * 1.5)), ease.back); await G.say('In a book, it looks like this.');
       await G.say(cap(say(KEYWORD[ch])) + ' starts with this sound.', snd(ch), 'Say it with me!', snd(ch), echo(() => G.wait(250)), snd(ch));
       /* the mouth picture */
-      const mouth = mouthCard(S, L.mouth), mAt = () => G.narrow() ? V(1.25, 0.95, 1.6) : V(3.8, 3.6, 0.4); mouth.position.copy(mAt()); G.W.layout = () => mouth.position.copy(mAt());
+      const mouth = mouthCard(S, L.mouth), mAt = () => G.narrow() ? V(1.25, 0.95, 1.6) : V(3.8, 3.6, 0.4); mouth.position.copy(mAt()); const lay1 = G.W.layout; G.W.layout = () => { lay1 && lay1(); mouth.position.copy(mAt()); };
       await S.tween(400, e => mouth.scale.setScalar(Math.max(0.0001, e)), ease.back);
       await G.say({ s: 'Teeth together. Let the air hiss out.', a: 'Open your mouth wide, like this.', t: 'Tongue up behind your teeth. Tap!', p: 'Lips together, then pop!',
         i: 'A little smile. Short and quick!', n: 'Tongue up. Hum through your nose.', m: 'Lips together. Hum!', d: 'Tongue up, then drop it. Quick!' }[ch], snd(ch));
       await G.say(L.action); G.mendy.wiggle(); W.cheer(); await audio.letter(ch); await G.wait(400);
       /* round 1: tap the picture-letter to hear it */
       G.newRound(); const target = W.hero || tapHit(G, (() => { const o = new THREE.Object3D(); o.position.set(0, 2.75, 0.2); S.scene.add(o); return o; })(), 1.6);
-      await G.say('Tap the ' + ({ t: 'woodpecker', a: 'apple vine' }[ch] || KEYWORD[ch]) + ' to hear its sound.');
+      await G.say('Tap the ' + ({ t: 'woodpecker', a: 'apple vine', m: 'moon' }[ch] || KEYWORD[ch]) + ' to hear its sound.');
       await new Promise(res => { G.expect({ kind: 'tap', at: () => target.getWorldPosition(new THREE.Vector3()) }); G.A.wrongMove = null; G.tap(target, () => { W.poke(); audio.letter(ch); G.taps = []; res(); }); });
       await G.right(V(0, 3.2, 0.6), 'You heard it!');
       /* rounds 2-3: which picture starts with it? (two pictures stand on the grass) */
-      const pairs = shuffle(START[ch].filter(w => w !== KEYWORD[ch])).slice(0, 2).map((w, i) => [w, shuffle(others(ch))[i]]);
+      const pairs = shuffle(START[ch].filter(w => w !== KEYWORD[ch] && w !== 'dish')).slice(0, 2)   /* the dish looks like a plate (a p word): never asked about */.map((w, i) => [w, shuffle(others(ch))[i]]);
       for (const [pi, [good, bad]] of pairs.entries()) {
         G.newRound(); const order = shuffle([good, bad]), its = order.map((w, i) => G.item(w, () => G.narrow() ? V(-1.2 + i * 2.4, 0.85, 1.2) : V(-1.6 + i * 3.2, 0.9, 0.9), { size: 1.1 }));
         const g = its[order.indexOf(good)], b = its[order.indexOf(bad)];
@@ -205,7 +205,7 @@ const hunt = {
         const timer = setInterval(exp, 200); exp();
         G.hint(async () => { const g = its.find(i => i.data.yes && !i.placed); if (g) { g.glow(true); await G.say(say(g.name) + '.', snd('p')); } });
         await new Promise(res => its.forEach(it => it.onTap = async () => { if (it.placed) return; it.poke(); await it.say();
-          if (it.data.yes) { its.forEach(x => x.onTap = () => {}); it.placed = true; audio.pop(); G.P.burst(it.obj.position, 0.12); it.bub.visible = false; it.size *= 0.75;
+          if (it.data.yes) { its.forEach(x => x.onTap = () => {}); it.placed = true; audio.pop(); G.P.burst(it.obj.position, 0.3); it.bub.visible = false; it.size *= 0.75;
             await it.moveTo(G.bk.position.clone().add(V(-0.4 + r * 0.4, 0.8 * G.bk.scale.x, 0.2)), 500); await G.right(G.bk.position, say(it.name) + '!'); res(); }
           else await G.wrong([say(it.name) + '. Not this sound.', snd('p')], it); }));
         clearInterval(timer); its.forEach(it => { if (!it.placed) it.onTap = () => it.say(); });
@@ -252,11 +252,12 @@ export function slide(words, title, decoy = 'pan', finalRead = false) {
           tiles.slice(0, lead + 2).forEach(t => t.userData.joined = true); for (let k = 0; k <= lead + 1; k++) await audio.letter(chs[k]);
           lead++;
         }
+        if (!PIC[w]) { await G.say('What word is it? Say it!'); await G.wait(1800); }   /* he says it before the voice does */
         await G.right(tiles[tiles.length - 1].position.clone().add(V(0, 0.6, 0.4)), PIC[w] ? 'You blended it!' : say(w) + '!');
         /* the word goes to its picture, if it has one */
-        if (PIC[w]) { const opts = shuffle([PIC[w], decoy]).map((p, i) => G.item(p, () => n() ? V(-1.2 + i * 2.4, 0.8, 2.2) : V(-1.6 + i * 3.2, 0.8, 2.2), { size: 1.0 })); const good = opts.find(o => o.name === PIC[w]);
+        if (PIC[w]) { const dk = typeof decoy === 'string' ? decoy : (PIC[decoy[w]] || 'pan'), opts = shuffle([PIC[w], dk]).map((p, i) => G.item(p, () => n() ? V(-1.2 + i * 2.4, 0.8, 2.2) : V(-1.6 + i * 3.2, 0.8, 2.2), { size: 1.0 })); const good = opts.find(o => o.name === PIC[w]);
           await G.say('Which picture shows this word?'); G.expect({ kind: 'tap', at: good }); G.A.wrongMove = { kind: 'tap', at: opts.find(o => o !== good) };
-          await new Promise(res => opts.forEach(it => it.onTap = async () => { it.poke(); if (it === good) { audio.chime([784, 988, 1319]); G.P.burst(it.obj.position, 0.4); await G.say('Yes! ' + say(w) + '!'); res(); } else await G.wrong(['That is ' + an(say(decoy)).toLowerCase() + '. Read it again.', echo(async () => { for (const c of chs) await audio.letter(c); })], it); }));
+          await new Promise(res => opts.forEach(it => it.onTap = async () => { it.poke(); if (it === good) { audio.chime([784, 988, 1319]); G.P.burst(it.obj.position, 0.4); await G.say('Yes! ' + say(w) + '!'); res(); } else await G.wrong(['That is ' + an(say(dk)).toLowerCase() + '. Read it again.', echo(async () => { for (const c of chs) await audio.letter(c); })], it); }));
           await clearItems(G); }
         await S.tween(300, e => tiles.forEach(t => t.scale.setScalar(Math.max(0.0001, (1 - e) * (n() ? 0.8 : 1))))); tiles.forEach(t => S.scene.remove(t)); G.taps = [];
       }
@@ -397,7 +398,7 @@ const check = {
       const targets = q.k === 'pic' ? G.items.filter(i => i.live) : objs;
       G.expect({ kind: 'tap', at: goal.obj || goal }); const wr = targets.find(t => t !== goal && !(t.userData && t.userData.keep)); G.A.wrongMove = { kind: 'tap', at: wr.obj || wr };
       await new Promise(res => { let tries = 0; const hit = async t => { if (t === goal) { G.taps = []; G.items.forEach(i => i.onTap = () => {}); await G.right((goal.obj || goal).position); res(); }
-          else { tries++; await G.wrong(tries < 2 ? ['Look again.', ...ask] : ['This one!']); if (tries >= 2) { if (goal.glow) goal.glow(true); else goal.scale.multiplyScalar(1.2); } } };
+          else { tries++; if (q.ch) { try { const k = 'kabc-weak', w = JSON.parse(localStorage.getItem(k) || '[]'); if (!w.includes(q.ch)) w.push(q.ch); localStorage.setItem(k, JSON.stringify(w)); } catch (e) {} }   /* a missed sound comes back first in the review */ await G.wrong(tries < 2 ? ['Look again.', ...ask] : ['This one!']); if (tries >= 2) { if (goal.glow) goal.glow(true); else goal.scale.multiplyScalar(1.2); } } };
         if (q.k === 'pic') targets.forEach(it => it.onTap = () => { it.say(); hit(it); });
         else objs.forEach(o => { const h = tapHit(G, o, 0.85); if (q.k === 'word') h.scale.set(1.6, 0.8, 1); G.tap(h, () => { if (q.k === 'sound') audio.letter(o.userData.c); hit(o); }); }); });
       await clearItems(G); objs.forEach(o => S.scene.remove(o)); G.taps = [];

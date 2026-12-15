@@ -1,4 +1,4 @@
-# Kindergarten clarity checklist (ABC Units 1 and 2, pull requests #595 and #603)
+# Kindergarten clarity checklist (ABC Unit 1, pull request #595)
 
 Checked against the Kindergarten clarity rules (`v2/curriculum/K-CLARITY-RULES.md` on the Shapes and Numbers branches; rules numbered the same).
 Every game was played as a made-up boy in the full 3D look (`?fast=1&tier=2`: quick waits, full picture) at Chromebook (1366×768) and phone (390×844) size, with one wrong move. Pictures: `v2/screens/k-clarity/abc-u1-<game>-<before|after>-<chromebook|phone>.jpg` (opener, rhyme, clap, sort and fixit; the other games share the same world change).
@@ -20,15 +20,21 @@ Every game was played as a made-up boy in the full 3D look (`?fast=1&tier=2`: qu
 
 Not changed (for Esti): ABC is being rebuilt "the calm way" (#620, a sample waiting for her). These Unit 1 games stay 3D; if the calm rebuild replaces them, these fixes can be dropped.
 
-## other-603: Kindergarten ABC Unit 2 "First sounds s a t p"
+## other-610: Kindergarten ABC Unit 3 "i n m d" (pull request #610)
 
-This branch now has Unit 1's clarity changes (merged from #595), so every Unit 2 game also gets the calm pond, garden and hill worlds, the small reward burst and the game's name at the top.
+Played as a made-up boy in the full look at Chromebook and phone size, one wrong move per game. Pictures: `v2/screens/k-clarity/abc-u3-<game>-before-*.jpg` (the builder's own pictures, plus full-look ones for Trace i and the n hunt) and `-after-*.jpg`. Unit 1's calm world (#595: no grass blades, butterflies or floating sparkles; a small reward burst; the game's name on screen) is merged into this branch, so Unit 3 has it too.
 
 | Game | What was wrong (rule) | What changed | Pictures |
 |---|---|---|---|
-| All 19 games | No game name on screen (13). | Names at the top: First Sounds, Meet s, Trace s, Find s, ... Slide It, Story Time, Fix It, Review, Show Me (`units/u2.js` TITLES). | all |
-| Meet s, Meet a (and the s and a letter worlds) | The letter worlds kept their own older "calm": still 6,000 swaying grass blades, 45 flowers, floating pollen and a butterfly (10). Each step of the lesson set off a full confetti storm around the snake (10). | No grass blades, 12 flowers, nothing floating or flying (`worlds.js`, also the Unit 1 look sample); the letter-world cheers and the hunt bursts are about a third as big (`lworlds.js`, `units/u2.js`). | s-meet |
-| Find s, Find a, Find t, Find p | Busy grass all round the pond (10). | Calm world (from Unit 1). | s-hunt |
-| First Sounds, Slide It, Story Time | Busy world (10). | Calm world. | opener |
+| Every Unit 3 game | The title said "Kindergarten ABC", not the game (13); on a phone a long name was cut ("Memory Ca...") | Each game shows its own name (Meet i, Trace n, Basket Catch, Memory Cards ...); a long name wraps on a phone | all |
+| Meet i, n, m, d | The letter was shown only as a picture made of things (an inchworm, a net, mountains, a drum and stick): it barely looked like a letter (1, the letter version of "plain shapes first"). Big sparkle storms on every cheer (10). A purple butterfly flew round the n (10) | Right after "This shape is a letter", the plain letter, as it looks in a book, pops up beside the picture-letter ("In a book, it looks like this.") and stays all game. The letter worlds cheer with a small burst. No butterfly (he still taps the net's hoop). The dish (it looks like a plate, a p word) is never asked about | abc-u3-i-meet, n-meet |
+| Trace i, n, m, d | The path to trace was a pale cream ghost on light green, with white pulsing dots: almost invisible (9) | A white road with still, dark-blue dots, like a tracing worksheet (shared tracer, so every tracing game gains) | abc-u3-i-trace |
+| The Inchworm Path (i hunt) | Clear. One answer is an iguana, which many children call a "lizard"; the other choice (a fish) is clearly not i, so it can still be solved | Left as is (the word list is shared with Unit 2; noted for Esti) | abc-u3-i-hunt |
+| Basket Catch (n hunt) | Butterflies carried the pictures, flying all over the screen (Esti's exact complaint, 10); the catcher was a net while a net was also one of the answers (11) | The pictures sit still in neat rows; the catcher is a basket ("Drag the basket over them"); the leftover pictures clear away before the new word; on a phone the basket waits below the pictures, never on top of one | abc-u3-n-hunt |
+| Memory Cards (m hunt) | Each card back had a gold ring with a dot: it looked like one more picture | Plain card backs | abc-u3-m-hunt |
+| Drum on d (d hunt) | The dish looked like a plate (p), so "does it start with d?" was arguable (7) | The dish is not used | abc-u3-d-hunt |
+| Listening Walk (review) | The mop looked like a cupcake liner on a stick | A real mop: long floppy strands (shared picture, so Unit 1 gains too) | abc-u3-review |
+| Slide the Sounds, Sound Boxes, Slide Again, Fix It, Show Me | Clear: big letter tiles, one thing at a time | No change | abc-u3-slide, boxes, fixit, check |
 
-Pictures: `v2/screens/k-clarity/abc-u2-<game>-<before|after>-chromebook.jpg`.
+Choices made without asking: the picture-letters stay (a picture that becomes the letter helps children remember the sound), but always next to the plain letter; the iguana stays for now. Not changed: ABC is also being rebuilt "the calm way" in a sample (#620) that waits for Esti; these 3D games stay until she decides.
+Tests: the whole Unit 3 test (`v2/tests/k-abc-unit3.js`) passes: all 19 games to the end at Chromebook and phone size, wrong moves get a gentle fix, 3 stars for perfect play. (Under heavy load the "Drum on d" wrong-move check, which waits only 4 seconds, can time out; it passes on a quiet machine.)
