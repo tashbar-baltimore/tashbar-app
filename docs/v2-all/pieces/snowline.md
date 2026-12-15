@@ -13,7 +13,7 @@ Feel and polish we measure it against (never copied: no characters, art, levels 
 One level per sound rung, in ladder order (68 levels, 1,475 items; 1.0's reviewed answer keys, unchanged).
 - **Complements:** the prompt, the WHY after a miss and "How to do it" are the lesson's own words and steps (`help.js`; 1.0's line-edited text).
 - **Reviews:** 4 of every 20 gates come from slopes he already marked, the weakest (most missed) more often.
-- **Reinforces:** a miss shows the right gate in gold, the sounds under its letters and the lesson's "Remember" step, and that gate comes back 3 and 8 gates later.
+- **Reinforces:** a miss shows the gate he skied crossed out beside the right one, the sounds under its letters where they are sure, and the level's own rule as "Remember"; the same gate comes back 2 gates later, then a new gate of the same level 7 gates later (at most two).
 
 | Slope | Levels | Core skills (rungs) | Its 2.0 lesson |
 |---|---|---|---|
