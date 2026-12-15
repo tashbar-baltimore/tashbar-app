@@ -30,7 +30,7 @@ Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main
 
 | Job | Game | Skills (its rungs) | State | Next step |
 |---|---|---|---|---|
-| B1 | **The Sky Bridges** | Math facts | LIVE, MOVING (`work-game-G-E1G-4`) | more chapters for every fact rung |
+| B1 | **The Sky Bridges** | Math facts (Grade 2 add and take away to 20, Grade 3 times and divide) | DRAFT, not reviewed: rebuilt in 2.0 (`v2-sky-bridges`, `v2/app/games/sky-bridges/`); part two of g3-math times1-4 and div2 | a fresh review (G8); the Grade 2 fact lessons in 2.0 so A1-FX get their lesson |
 | B2 | **The Word Tower** | vocabulary; key words of every reading lesson | LIVE, MOVING (`work-game-G-E1W-4`) | the key-word round for each reading lesson |
 | B3 | **The handoff** (lesson opens its game by itself) | every rung with a game | MOVING (`work-flow-C-FLOW-2`, 12-14). 2.0: IN (2026-12-15, `claude/v2-handoff`): `v2/app/games/half.js` maps each lesson to its game level; g2-math pv1-pv4 → The Builders' Yard (`node v2/tests/half.js`) | next: every other game as its lessons and levels exist; "one line on his list" when 2.0 has a home list |
 | B4 | **Snowline** | phonics (READ.PA, READ.PHON) | MOVING, IN (2026-12-15): rebuilt in 2.0, `v2/app/games/snowline/` (3D slope on the shared painted models, the painted skier, 68 levels, the judge, review + reinforce, gear he keeps); DRAFT, not reviewed: fresh review 1 said not ready (freeze, wrong sound lines, flat feel); its fixes 1-8 are in (`reviews/snowline.md`). Card `pieces/snowline.md`, branch `claude/v2-snowline` | excitement and feel (obstacles, a challenge per slope), second fresh review (G8), G6 tapping test, panorama pictures (ordered) |

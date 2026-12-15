@@ -1,0 +1,53 @@
+# Piece: The Sky Bridges 2.0 (math facts game; row G-E1G)
+
+- **What the HoS asked, in his words (2026-12-15):** "our best games must be rebuilt in 2.0 now. Stop patching the 1.0 Sky Bridges ... rebuild The Sky Bridges in 2.0 (v2/app/games/), starting from your newest work." And for every game: "a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... comparable to something that you would buy"; "part two of every core skill".
+- **Code:** `v2/app/games/sky-bridges/` (`index.html`, `game.js` the game, `world.js` the 3D sky, `bank.js` the levels and THE JUDGE, `help.js` the lessons' words and pictures, `sky.css`, `HANDOFF.md`). Uses 2.0's three.js and GLTFLoader in `v2/app/lib/` and the shared models, textures and painted clouds in `art/`.
+- **Open it:** `/games/sky-bridges/` in the 2.0 app; `?lv=<level>` or `?skill=<rung>`. **The handoff:** passing SHOW ME in g3-math times1, times2, times3, times4 and div2 opens it over the lesson on the first level of that rung he has not built (`&from=lesson`: one bridge line, the road, then "Back to the lesson").
+- **Status:** DRAFT, not reviewed. Plays a whole road at 1366x768 (20 bridges, 2 misses, the spires, the storm surge, the Great Gap, the finale, the end card) and facts at 390x844. No fresh reviewer yet; G6 (5-minute random tapping, CPU 4x) not yet run.
+- **Shared core it uses:** the lesson stage `v2/app/stage/` (preview money, streak, sparks, stars, voice, the gold button).
+
+## The game
+The sky villages are cut off. He is the bridge builder; Reb Ezra calls the fact. THE NUMBER HE ANSWERS IS THE LENGTH OF THE BEAM: it
+grows out of his cart plank by plank with a rising tick, and the gap is exactly the answer wide. Right: it lands with a thump and he
+walks across. Too short: it tips and falls into the cloud, and the missing planks stay in the gap as glowing hollows. Too long: it sticks
+out past the far rim with every extra plank red. The planks are the card's colours (first number blue, second gold; times and divide in
+groups). A road is 20 bridges from his island to the market island: rock spires to land on (bridges 7 and 14), a storm wall that creeps
+in behind him while he thinks and falls back with every right beam (it surges at bridge 10, with thunder), a crystal over every third gap
+that a fast answer catches, evening light from bridge 12, and THE GREAT GAP at the end: two spires, then the market, where a lamp lights
+for every crystal, a rainbow stands over the gap and the villagers cross his road. Gear he keeps for each chapter finished: rope rails,
+bridge lamps, a faster cart, an eagle friend, golden beams. The map: six chapters (Meadow Valley to the Summit Road), 22 islands.
+
+## Comparable to a game you would buy (G0)
+Measured against (never copied): the "your number is the bridge" feel of a bridge-building puzzle game, the plank-by-plank build and
+fall of a physics game, and the road-to-a-goal run with a finale of a good kids' adventure. Today: a real 3D sky (floating meadow islands
+with rock undersides, painted cumulus and a cloud sea, snowy peaks, windmills, wells, a stone gate, houses, lamps, a waterfall off the
+market island), the beam as real lacquered planks. Not yet: the painted storm and the walking villagers ordered for 1.0 (orders 10-12)
+have not come back; the storm is the library's painted clouds darkened, the villagers the shared models.
+
+## Part two of every core skill (G00): coverage
+| Skill (rung) | Levels | Its 2.0 lesson |
+|---|---|---|
+| MATH.OPS.L02.04 doubles and near doubles | A2 Doubles, A4 Near doubles | not built in 2.0 yet |
+| MATH.OPS.L02.05 make 10 | A3 Make 10 | not built in 2.0 yet |
+| MATH.OPS.L02.01 add within 20 | A1 Add 0, 1 and 2, A5 Add 8 and 9, A6 All facts to 20 | not built in 2.0 yet |
+| MATH.OPS.L02.06 missing number | A7 Missing piece | not built in 2.0 yet |
+| MATH.OPS.L02.02 take away within 20 | S1 within 10, S2 within 20 | not built in 2.0 yet |
+| MATH.OPS.L03.03 fluent add and take away | FX Fact flash | not built in 2.0 yet |
+| MATH.OPS.L04.04 times 0, 1, 2, 5, 10 | M1, M2, M3 | `g3-math/times1` |
+| MATH.OPS.L04.05 times 3, 4, 6 | M4, M5, M6 | `g3-math/times2` |
+| MATH.OPS.L04.06 times 7, 8, 9 | M7, M8, M9 | `g3-math/times3` |
+| MATH.OPS.L04.01 every times fact | MX | `g3-math/times4` |
+| MATH.OPS.L04.02 divide | D1, D2 | `g3-math/div2` |
+22 levels, 938 facts (1.0's answer keys, unchanged).
+- **Complements:** "How to do it" and the "Remember:" line are the lessons' own steps (times 3: a double and one more; times 9: times 10, less one row; divide asks a times question backwards; the Grade 2 strategies: doubles, near doubles, make 10, add 9 as 10 less 1, think addition to take away). The steps never say the answer.
+- **Reviews:** 4 of every 20 facts come from levels he already passed, the most missed more often.
+- **Reinforces:** a miss shows his own beam (fallen with the hollow left, or long with red extras), the dot picture in the card's colours, the fact said whole and the lesson's step; the same fact comes back 2 facts later, then a new fact of the same level 7 later. No fact repeats in a run.
+- **Not covered yet:** multiply by tens (g3-math/times5, MATH.OPS.L04.08) has no level; dividing by sharing (div1) is taught as division facts in D1-D2.
+
+## Checks
+- `node v2/tests/sky-bridges.js`: bank (22 levels in order, all 938 facts: key, judge, help, steps never say the answer); a whole A2 road at 1366x768 with 2 misses to the end card and the market; 4 facts of M4 at 390x844 with a miss.
+- `node v2/tests/half.js`: the map check FAILS on purpose, and says why: the six Grade 2 fact rungs have no 2.0 lesson yet. That is a real gap (the lessons), not a game fault; the check is not loosened.
+- Played as a boy (2026-12-15): 1366x768 A2 (title, the road, a short beam, a long beam, the WHY card, the storm surge, the spires, the Great Gap, the finale, the end card); 390x844 M4 (times beams in groups, long and short misses). Looked at every picture; fixed the boy's spot after crossing, the phone card, the WHY card hiding the gap on a phone.
+
+## Open questions
+- None for the HoS. Waiting on: the Grade 2 fact lessons in 2.0 (lesson builders), the 1.0 art orders 10-12.
