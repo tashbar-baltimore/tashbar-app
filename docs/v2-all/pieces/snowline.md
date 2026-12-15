@@ -28,4 +28,4 @@ One level per sound rung, in ladder order (68 levels, 1,475 items; 1.0's reviewe
 
 ## Open questions
 - HOS QUESTION: Snowline's levels are the Grade 2-3 sound rungs. Should a Grade 4-8 boy who is weak in phonics (the placement says so) also get Snowline, or only Grades 2-3?
-- Picture order SNOW2-PICS-1 SENT 2026-12-15 (`docs/art-orders/SNOW2.md`): far-mountain panorama day/dusk/night, Pinewood Hollow at dusk. Sound order 1 (45 sounds) from 1.0 still pending.
+- Picture order SNOW2-PICS-1 RECEIVED and in (2026-12-15): far-mountain sky day/dusk/night on the slopes, Pinewood Hollow at dusk behind the map and end card. Sound order 1 (45 sounds) from 1.0 still pending.
