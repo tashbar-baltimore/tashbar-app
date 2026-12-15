@@ -1,0 +1,12 @@
+# The Royal Road: picture order 9, the palace front in the painting's style (2026-12-14)
+
+Sent by email to the HoS image account (address not written here) on 2026-12-14, with the sign-in painting (world-signin-bg) as the style reference and the present palace front (world-r2-gate) as the layout reference. Status: **SENT**, waiting.
+Asked for (HoS 2026-12-14): "the whole face of that palace looks somewhat cheap compared to the first door ... what's above the doors isn't so pronounced."
+Why: the painting is warm, glowing and rich; the present palace front is flatter, and its doors are drawn by the app. A front painted by the same hand, with its own carved golden doors, will match the painting.
+
+## How it fits the app
+Same five doorways at the same places, widths and heights as world-r2-gate (so the door names, the hall rooms and the walk-in keep working), but this time the doors are painted in, closed. The app cuts each pair of leaves out of the picture and swings them open, as it already does for the painting's door. Over each door a clearly framed blank marble band for the carved name; in the frieze under the central pediment a wider blank band for TASHBAR.
+
+| # | File name | Size | Prompt |
+|---|---|---|---|
+| 1 | world-r3-palace.png | 4096 x 4096, transparent background (send in two halves if over 10 MB) | The front of the soaring royal palace in exactly the style, light and finish of the attached painting: warm golden sunlight from the upper left, glowing white marble, rich polished gold, soft sparkle, painted with the same hand. Seen perfectly straight on. Keep the layout of the attached palace front: five tall arched doorways in a row along the bottom quarter at the same places, widths and heights (the middle one the biggest), tiers of gold-framed windows and white columns rising above, two towers and a great gold dome on top. In each doorway, a pair of closed carved golden doors like the door in the painting (gold leaf, carved vines and leaves, a gold ring handle on each leaf, a clear dark seam between the two leaves). Above each doorway a clearly framed blank band of smooth white marble with a thick gold frame (no letters). In the frieze under the central pediment, one wider blank marble band with a thick gold frame (no letters). Gold, not coloured, keystones. Flower boxes and gold lanterns as in the painting. The building only, on a transparent background. No people, no text or letters, no numbers, no crosses or symbols of other religions, no statues of people or animals. |
