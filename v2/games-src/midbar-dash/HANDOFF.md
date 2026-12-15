@@ -6,7 +6,9 @@ Phone (390x844) played 2026-12-15: works; the preview label now fades after 5 s;
 
 DONE also (2026-12-15): bottom line wraps clear of the sound button on phones; timed run (see the card); MY CAMP (main.js CAMP, myCamp, campBuild; scene.js buildCamp(z, D, built); learn.js keeps ls and cb), played: built 6 pieces, ran into camp, they stand there.
 
-NEXT (exact): 1. The end card covers the camp: move it to the side or let the camp show 2 s first. 2. An early world event in the first 20 s of a run. 3. A clear mission per world on the Worlds screen. 4. A fresh reviewer scores it (G8: all 5s).
+End card: now 3.2 s after arrival and on the right on wide screens (checked at 1366x768).
+
+NEXT (exact): 1. Turn the end camera toward the camp so all built pieces show (play.js line ~324, R.mode end). 2. An early world event in the first 20 s of a run. 3. A clear mission per world on the Worlds screen. 4. A fresh reviewer scores it (G8: all 5s).
 
 DECIDED: start from the 3D version (the HoS: "a different world"), not the 2D one; src/ unchanged on day one so the jump to 2.0 is clean; the kit comes from src/UiKit.html at build time.
 

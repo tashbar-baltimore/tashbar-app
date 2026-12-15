@@ -351,7 +351,7 @@ function endRun() {
       '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + K.quiet('⛺ My Camp', 'data-m3="camp"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet('🛠️ ' + T.fix, 'data-m3="fix"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + K.quiet(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
     UI.querySelectorAll('.m3-row .tlk-pill').forEach((p) => { if (/[֐-׿]/.test(p.textContent)) { p.classList.add('he'); p.dir = 'rtl'; } });
     say(T.end); for (let k = 0; k < st; k++) setTimeout(() => { if (S.screen === 'end') AU.hit(k * 3); }, 380 + k * 420);
-  }, 2300);
+  }, 3200);   /* the camp he built shows first (2.0) */
 }
 
 /* ---------------- the run's screen: HUD, the sign's words, tips, pops, the How-to card ---------------- */
