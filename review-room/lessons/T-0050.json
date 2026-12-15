@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8. Strand 7 'Words and language', step 7 (top of the ladder). He reads the whole library speech The Last Edition (Akiva's graduation speech as editor of The Beacon) and the whole library scene Proved and Guessed, in their own words, and fills a two-jobs file: one issue at a time, the last edition, Good. Now do it better. New for Grade 8: verbal irony, puns and word play, callbacks and allusion, and the effect of each. Watch me uses 1.0's own lines once (What lovely weather, a Dovid and Golyas match, the baker's dough). Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0050",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
   "unit": "Grade 8 · Reading Vocabulary",
   "pathPosition": "Grade 8 reading, READ.VOC.L09.04, after READ.VOC.L09.03 Clue Strategies.",
   "builder": "Claude Code session b1 (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "READ.VOC.L09.04",
    "title": "Irony and Puns",
@@ -71,7 +71,7 @@
    "pic": "microphone-on-stand-warm-light",
    "alt": "A microphone on a stand, with soft warm lights behind it.",
    "title": "Words that do two jobs",
-   "say": "At graduation, Akiva gives his last speech as editor of The Beacon. Then you go back to a morning in the newsroom. Smart writers make words do two jobs. Find the irony, the word play and the callbacks, and what each one adds.",
+   "say": "At graduation, Akiva gives his last speech as editor of The Beacon. Then you go back to a morning in the newsroom. Smart writers make words do two jobs. Find the irony, word play and callbacks.",
    "button": "Open the speech"
   },
   {
@@ -94,6 +94,30 @@
     }
    ],
    "button": "Show me"
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 7",
+   "pic": "snowy-street-winter",
+   "alt": "A snowy street with houses and a car covered in snow.",
+   "picAfter": true,
+   "text": "Moshe had told his little brother a million times to close the front door. He sighed and got up again. The cold wind blew in once more.",
+   "ask": {
+    "q": "Moshe had told him a million times. What does that stretch tell you?",
+    "choices": [
+     "He had said it many times and was tired of it.",
+     "He really said it a million times that day.",
+     "He had never told his brother about the door."
+    ],
+    "answer": "He had said it many times and was tired of it.",
+    "proof": [
+     "He sighed and got up again."
+    ],
+    "pickHint": "Could anyone say something a million times? A stretch shows a feeling. Read what Moshe did next.",
+    "hint": "Find what Moshe did with his breath, and with his feet.",
+    "showWhy": "He sighed and got up again. A million times is a stretch on purpose: he had said it often and was tired of it.",
+    "kind": "review: hyperbole, a stretch on purpose (Grade 7)"
+   }
   },
   {
    "type": "watch",
@@ -129,8 +153,8 @@
     "q": "One issue at a time. Issue can mean one printing of a paper, or a problem. Which meaning fits?",
     "choices": [
      "Both: one paper at a time, and one problem at a time.",
-     "Only a problem: the paper had no printings.",
-     "Neither: issue means a holiday."
+     "Only a printing: it means one paper, and nothing more.",
+     "Only a problem: they fixed one spelling mistake at a time."
     ],
     "answer": "Both: one paper at a time, and one problem at a time.",
     "proof": [
@@ -139,7 +163,21 @@
     "pickHint": "Read about their first issues. Were they papers? Did they have problems?",
     "hint": "Tap the line about their very first issue.",
     "slot": "issue",
-    "fill": "paper and problem"
+    "fill": "paper and problem",
+    "twin": {
+     "text": "Our class worked hard on the bake sale. Every cake sold, and we raised four hundred dollars. Rabbi Stern said, “That was a sweet success.”",
+     "q": "Sweet success. Sweet can mean full of sugar, or very nice. Which meaning fits?",
+     "choices": [
+      "Both: there were sugary treats, and it went very well.",
+      "Only sugar: the cakes were sweet, nothing more.",
+      "Only nice: there was no food at the sale."
+     ],
+     "answer": "Both: there were sugary treats, and it went very well.",
+     "proof": [
+      "Every cake sold, and we raised four hundred dollars."
+     ],
+     "hint": "Read what was sold, and how much money they raised. Does each meaning fit?"
+    }
    }
   },
   {
@@ -150,16 +188,31 @@
    "ask": {
     "q": "They listened to the other side, even when it was Eli at a late hour, arguing about a comma. Why add that?",
     "choices": [
-     "A friendly joke: a tiny thing, argued hard, shows how hard listening was and how close they were.",
-     "To get Eli in trouble at graduation.",
-     "To teach the parents about commas."
+     "A friendly tease: even a tiny comma was argued, yet they listened.",
+     "To get Eli in trouble at graduation, in front of all of the parents.",
+     "To show the paper cared most about commas and spelling."
     ],
-    "answer": "A friendly joke: a tiny thing, argued hard, shows how hard listening was and how close they were.",
+    "answer": "A friendly tease: even a tiny comma was argued, yet they listened.",
     "proof": [
      "We learned to listen to the other side,"
     ],
     "pickHint": "Is a comma a big thing? Would a friend tease a friend at graduation? Read what they learned to do.",
-    "hint": "Tap what they learned to do."
+    "hint": "Tap what they learned to do.",
+    "twin": {
+     "text": "At the siyum, Rabbi Weiss thanked every boy. “And thank you, Chaim,” he said, “for asking the same question forty times. We all learned it better because of you.” Chaim laughed louder than anyone.",
+     "q": "Why does Rabbi Weiss mention the same question forty times?",
+     "choices": [
+      "A warm tease: it was a lot, yet it helped them all.",
+      "To shame Chaim in front of the whole class.",
+      "To show Chaim never learned the answer."
+     ],
+     "answer": "A warm tease: it was a lot, yet it helped them all.",
+     "proof": [
+      "We all learned it better because of you.",
+      "Chaim laughed louder than anyone."
+     ],
+     "hint": "Is he angry, or smiling? Read what he says next, and how Chaim takes it."
+    }
    }
   },
   {
@@ -170,18 +223,33 @@
    "ask": {
     "q": "Why is The Last Edition a clever title for a graduation speech?",
     "choices": [
-     "It is their last paper, and also the end of their time at the school.",
-     "The paper is closing forever.",
-     "It is the last copy left in the room."
+     "Their last paper, and also the end of their time at the school.",
+     "The paper is closing forever, and no new boys will ever write it.",
+     "It is the last copy of the paper left in the room."
     ],
-    "answer": "It is their last paper, and also the end of their time at the school.",
+    "answer": "Their last paper, and also the end of their time at the school.",
     "proof": [
-     "with the five of us as its editors."
+     "with the five of us as its editors.",
+     "Next year, new boys will sit in that room."
     ],
     "pickHint": "Read the line about tonight. Whose last edition is it? Will the paper go on?",
     "hint": "Tap whose last edition it is.",
     "slot": "edition",
-    "fill": "paper and class"
+    "fill": "paper and class",
+    "twin": {
+     "text": "The camp play was called Final Bow. It was the last night of the summer. After the play, the boys bowed, then packed their bags for home.",
+     "q": "Why is Final Bow a clever name for the camp play?",
+     "choices": [
+      "It is the play’s last bow, and camp is ending too.",
+      "It is about the last bow and arrow in camp.",
+      "It is the first play of the summer."
+     ],
+     "answer": "It is the play’s last bow, and camp is ending too.",
+     "proof": [
+      "It was the last night of the summer."
+     ],
+     "hint": "Read when the play was. What else was ending that night?"
+    }
    }
   },
   {
@@ -193,15 +261,29 @@
     "q": "Akiva starts with a newspaper's promise. Where does he take that word?",
     "choices": [
      "From newspapers to a whole way of living.",
-     "From a promise to a lie.",
-     "From the paper to the printer."
+     "From being fair to being exciting, like a good story.",
+     "From the newspaper to the editors who wrote it."
     ],
     "answer": "From newspapers to a whole way of living.",
     "proof": [
      "It is a good promise for a whole life."
     ],
     "pickHint": "Read the last two lines. Is the promise only for reporters?",
-    "hint": "Tap the line that takes the promise further."
+    "hint": "Tap the line that takes the promise further.",
+    "twin": {
+     "text": "Zeidy fixed old clocks. He would say, “A clock must be wound every day, or it stops.” Then he winked. “Same with a good habit.”",
+     "q": "Zeidy starts with winding a clock. Where does he take that idea?",
+     "choices": [
+      "From clocks to the habits people keep.",
+      "From one clock to a whole shop of clocks.",
+      "From good habits to bad ones."
+     ],
+     "answer": "From clocks to the habits people keep.",
+     "proof": [
+      "Same with a good habit."
+     ],
+     "hint": "Read what Zeidy says after he winks."
+    }
    }
   },
   {
@@ -212,18 +294,32 @@
    "ask": {
     "q": "Akiva ends with Mr. Gross's words: Good. Now do it better. What do they mean now?",
     "choices": [
-     "Keep growing all your life, the way we grew as a paper.",
-     "The speech was not good enough.",
-     "Fix your spelling next year."
+     "Keep growing all your life, as the paper did.",
+     "Mr. Gross thinks this speech was not good enough.",
+     "Next year’s boys must fix the wrong team headline."
     ],
-    "answer": "Keep growing all your life, the way we grew as a paper.",
+    "answer": "Keep growing all your life, as the paper did.",
     "proof": [
      "as we go on to the next chapter:"
     ],
     "pickHint": "Where did those words come first? Mr. Gross said them about each issue. Now read where the boys are going.",
     "hint": "Tap where they are all going next.",
     "slot": "better",
-    "fill": "keep growing"
+    "fill": "keep growing",
+    "twin": {
+     "text": "On the first day of camp, the counselor said, “Leave it better than you found it.” He meant the bunk. On the last day, he said it again as the boys left for home.",
+     "q": "The counselor says it again on the last day. What does it mean now?",
+     "choices": [
+      "Make things better wherever you go.",
+      "Clean the bunk better next summer.",
+      "The bunk was left messy this year."
+     ],
+     "answer": "Make things better wherever you go.",
+     "proof": [
+      "On the last day, he said it again as the boys left for home."
+     ],
+     "hint": "First it was about one place. Read where the boys are going now."
+    }
    }
   },
   {
@@ -234,16 +330,30 @@
    "ask": {
     "q": "Eli groans that Akiva sounds like his math teacher. Akiva answers that his math teacher is a wise man. What is Akiva doing?",
     "choices": [
-     "Turning Eli's complaint into a compliment, with a smile.",
-     "Getting angry at Eli.",
-     "Saying the rule is silly."
+     "Turning the complaint into praise, with a smile.",
+     "Getting angry at Eli for groaning about the rule.",
+     "Saying the rule is silly, like a math class."
     ],
-    "answer": "Turning Eli's complaint into a compliment, with a smile.",
+    "answer": "Turning the complaint into praise, with a smile.",
     "proof": [
      "(firm but friendly)"
     ],
     "pickHint": "Eli means it as a complaint. Does Akiva take it that way? Read how Akiva speaks.",
-    "hint": "Tap how Akiva speaks in this scene."
+    "hint": "Tap how Akiva speaks in this scene.",
+    "twin": {
+     "text": "Shuey groaned, “You sound just like my grandfather.” Dov smiled and bowed. “Thank you. Your grandfather is a very smart man.”",
+     "q": "What is Dov doing when he says thank you?",
+     "choices": [
+      "Taking a complaint as praise, with a smile.",
+      "Getting upset with Shuey.",
+      "Agreeing that he sounds old and boring."
+     ],
+     "answer": "Taking a complaint as praise, with a smile.",
+     "proof": [
+      "Dov smiled and bowed."
+     ],
+     "hint": "Shuey groaned. Does Dov take it that way? Read what Dov does before he speaks."
+    }
    }
   },
   {
@@ -255,15 +365,30 @@
     "q": "Eli asks, Who borrows a whole drawer? What does he really mean?",
     "choices": [
      "Nobody borrows that much. He is sure it was stolen.",
-     "He wants to borrow a drawer.",
-     "He agrees the files were borrowed."
+     "He agrees with Akiva that the files were only borrowed.",
+     "He wants Akiva to write it on the left side."
     ],
     "answer": "Nobody borrows that much. He is sure it was stolen.",
     "proof": [
      "Someone stole the files!"
     ],
     "pickHint": "Is he asking a real question? Read what Eli wrote first.",
-    "hint": "Tap what Eli wrote on the board first."
+    "hint": "Tap what Eli wrote on the board first.",
+    "twin": {
+     "text": "“Who leaves a whole pizza on the bus?” Mendy laughed. “Somebody wanted it gone. That pizza was dropped on purpose.”",
+     "q": "Mendy asks, Who leaves a whole pizza on the bus? What does he really mean?",
+     "choices": [
+      "Nobody forgets that much. He is sure it was meant.",
+      "He wants to know who to give it back to.",
+      "He thinks someone just forgot it."
+     ],
+     "answer": "Nobody forgets that much. He is sure it was meant.",
+     "proof": [
+      "Somebody wanted it gone.",
+      "That pizza was dropped on purpose."
+     ],
+     "hint": "Is it a real question? Read what Mendy says right after."
+    }
    }
   },
   {
@@ -274,17 +399,69 @@
    "ask": {
     "q": "Gavriel says, It is what the dust tells me. Why does he choose tells?",
     "choices": [
-     "The dust is a clue that hints, but a hint is not proof.",
-     "The dust can really talk.",
-     "He is sure the dust proves it."
+     "A clue hints at something, but it is not proof.",
+     "He is sure the dust proves someone stole the files.",
+     "The dust is thick, so no one has walked there."
     ],
-    "answer": "The dust is a clue that hints, but a hint is not proof.",
+    "answer": "A clue hints at something, but it is not proof.",
     "proof": [
      "It is not a fact."
     ],
     "pickHint": "Dust can't talk. What can a clue do? Read what Gavriel says right after.",
-    "hint": "Tap what Gavriel says right after."
+    "hint": "Tap what Gavriel says right after.",
+    "twin": {
+     "text": "The cookie jar was empty. Yitzy had crumbs on his shirt. “The crumbs say it was you,” said his brother. “But I did not see you take any.”",
+     "q": "Why does his brother say the crumbs say it, and not prove it?",
+     "choices": [
+      "Crumbs are a clue, but he did not see it happen.",
+      "The crumbs can really talk.",
+      "He is sure the crumbs prove it."
+     ],
+     "answer": "Crumbs are a clue, but he did not see it happen.",
+     "proof": [
+      "But I did not see you take any."
+     ],
+     "hint": "Can crumbs talk? Read what the brother says next."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "w48-close-case",
+   "alt": "A boy finishes a short speech to his class, one hand open, while classmates listen.",
+   "q": "Why does Akiva end with Good. Now do it better? Say it with proof.",
+   "answers": [
+    {
+     "t": "He turns Mr. Gross’s words into advice for life",
+     "ok": true
+    },
+    {
+     "t": "He thinks his speech was not good enough",
+     "why": "He just thanked everyone warmly. He is not unhappy with the speech."
+    },
+    {
+     "t": "He wants next year’s editors to fix their spelling",
+     "why": "He speaks to all of us, going on to the next chapter, not only to new editors."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "And to all of us, as we go on to the next chapter: do not just write the story.",
+     "ok": true,
+     "why": "The next chapter is the rest of their lives, not the paper."
+    },
+    {
+     "t": "Our second issue came out two weeks late.",
+     "why": "That shows an early mistake, not what the last words mean."
+    },
+    {
+     "t": "To our parents: thank you for reading every issue, even the one with the wrong team.",
+     "why": "That thanks the parents. It does not tell what the last words mean."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -303,11 +480,11 @@
     {
      "q": "A Dovid and Golyas match. What does that tell you?",
      "choices": [
-      "A small team beat a much bigger one.",
-      "Two boys named Dovid ran.",
-      "The race was about slingshots."
+      "The little team beat a much bigger one.",
+      "Two boys named Dovid ran in the big race.",
+      "The other team was small and slow."
      ],
-     "answer": "A small team beat a much bigger one.",
+     "answer": "The little team beat a much bigger one.",
      "proof": [
       "Our small team raced the tallest, fastest runners in the league."
      ],
@@ -315,16 +492,30 @@
      "hint": "Tap who the small team raced.",
      "slot": "allusion",
      "icon": "what",
-     "label": "Dovid and Golyas:"
+     "label": "Dovid and Golyas:",
+     "twin": {
+      "text": "Shimmy gave his last candy to the new boy, then his snack, then his spot in line. “He’s a real Avraham Avinu,” Rebbi said with a smile.",
+      "q": "A real Avraham Avinu. What does that tell you about Shimmy?",
+      "choices": [
+       "He is kind and loves to give to others.",
+       "His name is Avraham.",
+       "He wants the new boy to leave."
+      ],
+      "answer": "He is kind and loves to give to others.",
+      "proof": [
+       "Shimmy gave his last candy to the new boy, then his snack, then his spot in line."
+      ],
+      "hint": "What is Avraham Avinu known for? Read what Shimmy did."
+     }
     },
     {
      "q": "Why is the math book joke a pun?",
      "choices": [
-      "Problems means math questions, and also troubles. Both fit.",
-      "Math books can really feel sad.",
+      "Problems means math questions, and also troubles.",
+      "Math books can really feel sad, just like people can.",
       "The book had a torn page."
      ],
-     "answer": "Problems means math questions, and also troubles. Both fit.",
+     "answer": "Problems means math questions, and also troubles.",
      "proof": [
       "It had too many problems."
      ],
@@ -332,9 +523,26 @@
      "hint": "Tap the line with the answer to the joke.",
      "slot": "pun",
      "icon": "glass",
-     "label": "pun:"
+     "label": "pun:",
+     "twin": {
+      "text": "Yanky told a joke at the Chanukah party: “Why did the baker quit making donuts? He got tired of the hole business.” Everyone groaned and laughed.",
+      "q": "Why is the donut joke a pun?",
+      "choices": [
+       "Hole sounds like whole: the donut’s middle, and his entire job.",
+       "Donuts can really get tired.",
+       "The baker ran out of flour."
+      ],
+      "answer": "Hole sounds like whole: the donut’s middle, and his entire job.",
+      "proof": [
+       "He got tired of the hole business."
+      ],
+      "hint": "Say the word aloud. What other word sounds the same? Does it fit too?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -350,7 +558,7 @@
      "choices": [
       "The trip is starting badly.",
       "The trip is starting well.",
-      "He loves long highways."
+      "He loves waiting on long highways."
      ],
      "answer": "The trip is starting badly.",
      "proof": [
@@ -364,7 +572,7 @@
      "q": "The patience of Hillel. What does it say about Rebbi?",
      "choices": [
       "He stayed very calm and patient.",
-      "His name is Hillel.",
+      "Rebbi’s first name is really Hillel.",
       "He was in a hurry."
      ],
      "answer": "He stayed very calm and patient.",
@@ -379,7 +587,7 @@
      "q": "Why does Yoni make a joke instead of just saying it is a bad start?",
      "choices": [
       "A dry joke keeps everyone calm and smiling.",
-      "He does not see that the bus broke.",
+      "He does not see that the bus broke down at all.",
       "He wants to make Rebbi angry."
      ],
      "answer": "A dry joke keeps everyone calm and smiling.",
@@ -473,6 +681,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 7 (told him a million times), 10 twins with two twins scenes, a build-the-because scene (why Akiva ends with Good. Now do it better), hook cut to 40 words, wrong choices about things on the page, a second proof for The Last Edition, right choices no longer the longest in most questions."
+  ]
  }
 }

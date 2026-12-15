@@ -5579,8 +5579,7 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 2 page (two versions of a kite story: what is not the same; kite picture shown after he answers).",
    "v2: every practice question (8) has a twin, a new short text he does alone after two misses (puffins, squirrels, bats, tadpoles, camels, ants, falling leaves, whales); two twins scenes (after the owl texts, and after the moon case).",
    "v2: a build-the-because scene before the solved screen: what Text 2 adds (the owl hunts by sound), with \"It uses its ears.\" as proof.",
-   "v2: hook cut to 20 words or fewer; a hint that quoted the proof now teaches the move; wrong choices rewritten to be about things on the page and lengthened so the right choice is not the longest most of the time.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (hints that nearly named the answer, an ambiguous question) and the should-fixes."
+   "v2: hook cut to 20 words or fewer; a hint that quoted the proof now teaches the move; wrong choices rewritten to be about things on the page and lengthened so the right choice is not the longest most of the time."
   ],
   "kept": [
    "The Grade 3 main-idea language from 1.0 (most important point, key details).",
@@ -5705,8 +5704,7 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (two robin texts: what Text 2 is mostly about; robin picture shown after he answers).",
    "v2: every practice question (8) has a twin, a new short pair of accounts he does alone after two misses (sukkah, skating, beach trip, bake sale, storm, spelling bee, apple picking, power cut); two twins scenes (after the flight, and after the glider case).",
    "v2: a build-the-because scene before the solved screen: what only Account 1 can tell, with \"Cold air rushed past my face.\" as proof.",
-   "v2: wrong choices rewritten to be about things on the page (Wilbur told it, four flights, seconds, Wilbur at the wing); right choices shortened so they are not the longest most of the time.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (hints that nearly named the answer, an ambiguous question) and the should-fixes."
+   "v2: wrong choices rewritten to be about things on the page (Wilbur told it, four flights, seconds, Wilbur at the wing); right choices shortened so they are not the longest most of the time."
   ],
   "kept": [
    "The same skill and place on the path (after Firsthand or Secondhand?).",
@@ -5980,8 +5978,7 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 2 page (a clue around a new word: famished; cookie picture shown after he answers).",
    "v2: every practice question (9) has a twin, a new short text he does alone after two misses (the howling wind, like the wind, a broken glass, the garden helper, a baseball bat, a face lit up, a flashlight, feeling blue, keep an eye on); two twins scenes (after the book, and after the new case).",
    "v2: a build-the-because scene before the solved screen: was there a real cloud in the workshop, with the dust sentence as proof.",
-   "v2: hook cut to 20 words or fewer; the dust question gets wrong choices about things on the page and a right choice that is not the longest; the heart-jump hint no longer names the feeling.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (hints that nearly named the answer, an ambiguous question) and the should-fixes."
+   "v2: hook cut to 20 words or fewer; the dust question gets wrong choices about things on the page and a right choice that is not the longest; the heart-jump hint no longer names the feeling."
   ],
   "kept": [
    "The same skill and path place (230).",
@@ -6130,8 +6127,7 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (a frog in his throat: literal or not; classroom picture shown after he answers).",
    "v2: every practice question (9) has a twin, a new short poem or story he does alone after two misses (the hill, a sponge field, rain on the roof, the guarding pine, a line of bikes, dancing papers, a tired street, a cloud bed, soft as silk); two twins scenes (after the poems, and after the hike case).",
    "v2: a build-the-because scene before the solved screen: what the stone friend means, with \"Each stone leans hard against its friend, so none can fall from end to end.\" as proof.",
-   "v2: hook cut to 30 words or fewer; the golden-torch picture shows after he answers; wrong choices about the campfire and the sleepy trees rewritten to be about things in the poem.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (hints that nearly named the answer, an ambiguous question) and the should-fixes."
+   "v2: hook cut to 30 words or fewer; the golden-torch picture shows after he answers; wrong choices about the campfire and the sleepy trees rewritten to be about things in the poem."
   ],
   "kept": [
    "The same skill and path place (309).",
@@ -6265,10 +6261,10 @@
   "kind": "Story Case",
   "title": "Figurative Language: what storm words mean and what they add",
   "from1": "READ.VOC.L06.06 “What the Saying Means”",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-14",
+  "ready": "2026-12-15",
   "summary": "Grade 5 step of the “Words and language” ladder. He reads chapter 3 of the library book Shabbos at the Lighthouse (Erev Shabbos at Sea) and fills a storm-words file: eat like kings, a house that hums like a guitar string, waves that march. New for Grade 5: personification and idioms, and he says what each picture adds. Then a new story with help, and a last story alone.",
   "changes": [
    "He meets the picture words inside a real chapter book, not a list of sayings.",
@@ -6276,7 +6272,11 @@
    "He says what each picture adds (a picture, a sound, a feeling), not only what it means.",
    "Every question is pick and prove.",
    "Watch me uses 1.0's own color war lines (neck and neck, cold feet), once.",
-   "The last check is a story he has never seen, no hints: what it means, which kind, and what it adds."
+   "The last check is a story he has never seen, no hints: what it means, which kind, and what it adds.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 4 page (the classroom was an oven: what it means; classroom picture shown after he answers).",
+   "v2: every practice question (8) has a twin, a new short story he does alone after two misses (slept like a log, a coat like a tent, a cabin that creaks, marching clouds, snow like diamonds, cups that jump, hit the books, a piece of cake); two twins scenes (after the chapter, and after the new-boy case).",
+   "v2: a build-the-because scene before the solved screen: what marched adds, with the burst of white spray as proof.",
+   "v2: hook cut to 30 words or fewer; the falling-silver hint no longer quotes its proof; wrong choices rewritten to be about things on the page (crackers and tea, the radio, sleeves too short); right choices no longer the longest in most questions."
   ],
   "kept": [
    "The same skill and path place (after READ.VOC.L06.05 Thesaurus Smart).",
@@ -6288,7 +6288,8 @@
    "Six of the book's sentences are longer than 20 words; they are left in the book's own words.",
    "A few passages of chapter 3 are skipped between pages (the tide talk and the 1933 storm line).",
    "The wind page uses a stand-in photo of dark storm water; a picture order is in the lesson.",
-   "The new boy, Zeidy's story and the ball game were written for this lesson and need a fairness check."
+   "The new boy, Zeidy's story and the ball game were written for this lesson and need a fairness check.",
+   "v2 twins were written for this lesson and need a fairness check."
   ],
   "before": {
    "teach": {
@@ -6411,10 +6412,10 @@
   "kind": "Story Case",
   "title": "Word Feelings and Tone: how strong words set the mood",
   "from1": "READ.VOC.L07.06 “The Wind Whispered”",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-14",
+  "ready": "2026-12-15",
   "summary": "Grade 6 step of the “Words and language” ladder. He reads the whole Beacon article When Mountains Breathe Fire and fills a word-feelings file: magma that waits, lava that oozes, volcanoes that give. New for Grade 6: the feeling a word carries (connotation), how strong words set the tone, and the word where the tone turns. Then a new story with help, and a last story alone.",
   "changes": [
    "He hears word feelings inside a whole real article, not single lines.",
@@ -6422,7 +6423,11 @@
    "He finds where the tone turns (Yet volcanoes also give: from danger to hope).",
    "Every question is pick and prove.",
    "Watch me uses 1.0's own lines (the breeze whispered, the wind howled, the stairs groaned), once.",
-   "The last check is a story he has never seen, no hints: what a word shows, the tone, and which word would flip it."
+   "The last check is a story he has never seen, no hints: what a word shows, the tone, and which word would flip it.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 5 page (the old bus coughed up the hill: what coughed adds; bus picture shown after he answers).",
+   "v2: every practice question (10) has a twin, a new short text he does alone after two misses (flour that exploded, a crouching cat, trickling honey, a smashed bridge, smoke like a dirty blanket, a fire that raced, a shul basement flood with Yet, two fire-drill headlines, a shrieking kettle, a sunny morning); two twins scenes (after the article, and after the alarm-clock case).",
+   "v2: a build-the-because scene before the solved screen: how the article's tone turns from danger to hope, with the same-fire line as proof.",
+   "v2: the flattened-forests hint no longer quotes its proof; wrong choices rewritten to be about things on the page (a cork rising, the ash cloud, the diggers, Abba's car, Zeidy's tea), one of them real but weaker; right choices no longer the longest in most questions."
   ],
   "kept": [
    "The same skill and path place (after READ.VOC.L07.05 Thrifty or Stingy?).",
@@ -6435,7 +6440,9 @@
    "Six of the article's sentences are longer than 22 words; they are left in its own words.",
    "The article has no pictures of its own; library and new photos stand in.",
    "The Mount St. Helens photo was saved from a 600-pixel copy (the full-size file could not be downloaded here).",
-   "The alarm clock, garden and stairs stories were written for this lesson and need a fairness check."
+   "The alarm clock, garden and stairs stories were written for this lesson and need a fairness check.",
+   "Grade 6-8 typed sentence: waits on a player change.",
+   "v2 twins were written for this lesson and need a fairness check."
   ],
   "before": {
    "teach": {
@@ -6558,10 +6565,10 @@
   "kind": "Story Case",
   "title": "Word Choice and Sound: how words and sounds shape meaning and tone",
   "from1": "READ.VOC.L08.01 “Beyond Literal”",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-14",
+  "ready": "2026-12-15",
   "summary": "Grade 7 step of the “Words and language” ladder. He reads most of the library article The Day the Dam Broke (the Johnstown flood of 1889) and the whole poem After the Water, and fills a words-and-sounds file: a wall of water, the river took, We again and again. New for Grade 7: hyperbole, and how word choice and repeated sounds shape meaning and tone. Then a new story with help, and a last story alone.",
   "changes": [
    "He reads a real article and a real poem about the same kind of day, not single lines.",
@@ -6569,7 +6576,11 @@
    "He asks why the writer chose each word (wall, frantically, took, chose) and proves its effect.",
    "Every question is pick and prove.",
    "Watch me uses 1.0's own camp lines (I hiked a thousand miles, the lake was a mirror, the wind tugged at our tent), once.",
-   "The last check is a story he has never seen, no hints: a metaphor, a repeated word and a stretch, and what each adds."
+   "The last check is a story he has never seen, no hints: a metaphor, a repeated word and a stretch, and what each adds.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 6 page (Shimmy strutted into class: what feeling the word gives; classroom picture shown after he answers).",
+   "v2: every practice question (11) has a twin, a new short text he does alone after two misses (a white wall of snow, a roof fixed with tape, running frantically for a bus, a coat drive list, choosing to come to a siyum, a wind that takes a hat, We packed and We loaded, a Lag BaOmer drum beat, a one-word ending, waiting forever, tick tock); two twins scenes (after the poem, and after the long-climb case).",
+   "v2: a build-the-because scene before the solved screen: how the writer wants you to see the club's repairs, with the mud, rocks and straw line as proof.",
+   "v2: three hints (mud and straw, frantically, We) no longer quote their proofs; wrong choices rewritten to be about things on the page (a three-story wall, the club's fish, the wire factory, the steel mills, the river rising ten feet), one of them real but weaker; right choices no longer the longest in most questions."
   ],
   "kept": [
    "The same skill and path place (the first Grade 7 vocabulary lesson).",
@@ -6581,7 +6592,9 @@
    "The article tells of a disaster in which more than 2,200 people died; a reviewer should check it suits Grade 7 in this place (it is a library text for Grades 6 to 8).",
    "Four paragraphs of the article are left out to fit the lesson.",
    "Neither text has pictures of its own; one picture order is in the lesson.",
-   "The backpack, siyum and bus stories were written for this lesson and need a fairness check."
+   "The backpack, siyum and bus stories were written for this lesson and need a fairness check.",
+   "Grade 6-8 typed sentence: waits on a player change.",
+   "v2 twins were written for this lesson and need a fairness check."
   ],
   "before": {
    "teach": {
@@ -6704,10 +6717,10 @@
   "kind": "Story Case",
   "title": "Irony, Word Play and Allusion: words that do two jobs",
   "from1": "READ.VOC.L09.04 “Irony and Puns”",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-14",
+  "ready": "2026-12-15",
   "summary": "Grade 8 step, the top of the “Words and language” ladder. He reads Akiva's whole graduation speech The Last Edition and the whole Beacon scene Proved and Guessed, and fills a two-jobs file: one issue at a time, the last edition, Good. Now do it better. New for Grade 8: verbal irony, puns and word play, callbacks and allusion, and what each adds. Then a new story with help, and a last story alone.",
   "changes": [
    "He finds irony and word play inside a real speech and a real scene, not a list of jokes.",
@@ -6715,7 +6728,11 @@
    "Every question asks what it really says and why the writer said it that way.",
    "Every question is pick and prove.",
    "Watch me uses 1.0's own lines (What lovely weather, the baker's dough, a Dovid and Golyas match), once.",
-   "The last check is a story he has never seen, no hints: verbal irony, an allusion, and why the speaker joked."
+   "The last check is a story he has never seen, no hints: verbal irony, an allusion, and why the speaker joked.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 7 page (told him a million times: what the stretch tells you; snowy street picture shown after he answers).",
+   "v2: every practice question (10) has a twin, a new short text he does alone after two misses (a sweet success, a forty-times tease, the Final Bow play, Zeidy's clocks and habits, Leave it better than you found it, a grandfather compliment, a whole pizza on the bus, crumbs that say it, a real Avraham Avinu, the donut hole pun); two twins scenes (after the Beacon scene, and after the sports-page case).",
+   "v2: a build-the-because scene before the solved screen: why Akiva ends with Good. Now do it better, with the next-chapter line as proof.",
+   "v2: hook cut to 40 words; wrong choices rewritten to be about things on the page (spelling mistakes, the parents, the left side of the board, thick dust, the wrong team headline), one of them real but weaker; a second proof for The Last Edition (new boys next year); right choices no longer the longest in most questions."
   ],
   "kept": [
    "The same skill and path place (after READ.VOC.L09.03 Clue Strategies).",
@@ -6727,7 +6744,9 @@
    "Proved and Guessed is a Grade 6 library scene from The Beacon and the Locked Archive; it shows only chapter 2's set-up and does not give away the mystery.",
    "One sentence of the speech is longer than 25 words; it is left in its own words.",
    "The speech has no pictures of its own; one picture order (Akiva at the lectern) is in the lesson.",
-   "The sports page, bus and ink stories were written for this lesson and need a fairness check."
+   "The sports page, bus and ink stories were written for this lesson and need a fairness check.",
+   "Grade 6-8 typed sentence: waits on a player change.",
+   "v2 twins were written for this lesson and need a fairness check."
   ],
   "before": {
    "teach": {

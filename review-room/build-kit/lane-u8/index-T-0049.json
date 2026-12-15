@@ -1,0 +1,152 @@
+{
+ "job": "T-0049",
+ "file": "lessons/T-0049.json",
+ "subject": "Reading",
+ "grade": "7",
+ "unit": "Grade 7 · Reading Vocabulary",
+ "kind": "Story Case",
+ "title": "Word Choice and Sound: how words and sounds shape meaning and tone",
+ "from1": "READ.VOC.L08.01 “Beyond Literal”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "summary": "Grade 7 step of the “Words and language” ladder. He reads most of the library article The Day the Dam Broke (the Johnstown flood of 1889) and the whole poem After the Water, and fills a words-and-sounds file: a wall of water, the river took, We again and again. New for Grade 7: hyperbole, and how word choice and repeated sounds shape meaning and tone. Then a new story with help, and a last story alone.",
+ "changes": [
+  "He reads a real article and a real poem about the same kind of day, not single lines.",
+  "New for Grade 7: hyperbole, and what repeated words and sounds do (We, We, We; the hands, the hands, the hands; step, step, stop).",
+  "He asks why the writer chose each word (wall, frantically, took, chose) and proves its effect.",
+  "Every question is pick and prove.",
+  "Watch me uses 1.0's own camp lines (I hiked a thousand miles, the lake was a mirror, the wind tugged at our tent), once.",
+  "The last check is a story he has never seen, no hints: a metaphor, a repeated word and a stretch, and what each adds.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 6 page (Shimmy strutted into class: what feeling the word gives; classroom picture shown after he answers).",
+  "v2: every practice question (11) has a twin, a new short text he does alone after two misses (a white wall of snow, a roof fixed with tape, running frantically for a bus, a coat drive list, choosing to come to a siyum, a wind that takes a hat, We packed and We loaded, a Lag BaOmer drum beat, a one-word ending, waiting forever, tick tock); two twins scenes (after the poem, and after the long-climb case).",
+  "v2: a build-the-because scene before the solved screen: how the writer wants you to see the club's repairs, with the mud, rocks and straw line as proof.",
+  "v2: three hints (mud and straw, frantically, We) no longer quote their proofs; wrong choices rewritten to be about things on the page (a three-story wall, the club's fish, the wire factory, the steel mills, the river rising ten feet), one of them real but weaker; right choices no longer the longest in most questions."
+ ],
+ "kept": [
+  "The same skill and path place (the first Grade 7 vocabulary lesson).",
+  "1.0's steps: can it be true? Name it. What does it really mean?",
+  "1.0's examples: my backpack weighs a ton, I hiked a thousand miles, the lake was a mirror, the wind tugged at our tent."
+ ],
+ "open": [
+  "1.0 drills sorting four kinds (simile, metaphor, personification, hyperbole) and fixing labels; v1 names hyperbole and spends the time on what words and sounds do.",
+  "The article tells of a disaster in which more than 2,200 people died; a reviewer should check it suits Grade 7 in this place (it is a library text for Grades 6 to 8).",
+  "Four paragraphs of the article are left out to fit the lesson.",
+  "Neither text has pictures of its own; one picture order is in the lesson.",
+  "The backpack, siyum and bus stories were written for this lesson and need a fairness check.",
+  "Grade 6-8 typed sentence: waits on a player change.",
+  "v2 twins were written for this lesson and need a fairness check."
+ ],
+ "before": {
+  "teach": {
+   "text": "A notice hook (The kettle sang on the stove), a watch-me card (My backpack weighs a ton: can it be true, name it, real meaning), a sort of four kinds, a Who's right? (Our tent was an oven is a metaphor) and a teach-it-back.",
+   "note": "From the 1.0 source (src/U_G7_READ_VOC.html). No screenshot."
+  },
+  "practice": {
+   "text": "Join two lines with like (the bus was packed like a can of sardines); a chart for Moshe's three camp lines (kind and real meaning); fix three wrong labels in Avi's list.",
+   "note": "From the 1.0 source (src/U_G7_READ_VOC.html). No screenshot."
+  },
+  "miss": {
+   "text": "Fixed how-to lines and a set reply for a wrong card (Can a lake turn to glass? Read it as a picture).",
+   "note": "From the 1.0 source (src/U_G7_READ_VOC.html). No screenshot."
+  },
+  "check": {
+   "text": "No separate check: the last practice item (fix Avi's labels) ends the lesson.",
+   "note": "From the 1.0 source (src/U_G7_READ_VOC.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0049-after-teach.png",
+   "note": "Watch me, once: a thousand miles is hyperbole (the hike felt long); a mirror makes the lake calm; tugged and tugged and tap, tap, tap make the night restless."
+  },
+  "practice": {
+   "note": "The hands that reach, the hands that hold, the hands that help: he picks what the repeated words and h sounds do (a strong, steady beat) and taps the lines."
+  },
+  "miss": {
+   "note": "He picked a wrong reason for wall of water. The hint: picture a wall coming at you. Then read what it did within an hour."
+  },
+  "check": {
+   "img": "shots/T-0049-after-check.png",
+   "note": "Last story, alone: a sea of smiles, word by word by word, and until the windows shook. No hints, the picture hidden until he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 named four kinds of figurative language and their meanings, in single lines, with no check he does alone. v1 asks the Grade 7 question: why did the writer choose this word or this sound, and what does it do to meaning and tone? He answers it through a real article and a real poem, proves each answer, and then does it alone. Ready for review.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 7 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Partly: naming four kinds and their meanings",
+     "Yes: the effect of word choice and sound",
+     "The impact of word choice and repeated sounds on meaning and tone (RL.7.4, RI.7.4)"
+    ],
+    [
+     "Reading",
+     "Single lines",
+     "About 820 words: an article, a poem and 2 new stories",
+     "Whole Grade 7 texts"
+    ],
+    [
+     "Questions",
+     "A join, a chart, a fix",
+     "14 questions, all pick and prove",
+     "Each effect proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "None",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 8 minutes",
+     "About 16 minutes",
+     "One Grade 7 lesson"
+    ],
+    [
+     "Pictures",
+     "Four photos",
+     "Library photos on every screen (one order)",
+     "Pictures that show each page"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Every question asks why a word or sound was chosen and what it does, and two are about sound alone."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 16 minutes by the checker (820 words at 120 a minute, 16 questions)."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 Clue Spotter, G3 Literal or Not, G4 As Brave as a Lion, G5 What the Saying Means, G6 The Wind Whispered, G7 Beyond Literal (this), G8 irony, puns and allusion."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Article: The Day the Dam Broke; poem: After the Water (Tashbar originals).",
+     "Pictures: art library (Pixabay, school-made; licences in art/CATALOG.md).",
+     "Watch me lines from 1.0. New stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}
