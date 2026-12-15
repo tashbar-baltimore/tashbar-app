@@ -14,12 +14,14 @@ DONE (2026-12-15, step 2): THE EARLY WORLD EVENTS (moments.js herdStart, hawkSta
 
 DONE (2026-12-15, step 3): A MISSION PER WORLD (main.js missionOf, skillLine; index.html .m3-wbadge .m3-mis .m3-goal .m3-now): each world tile shows who or what he saves there with a badge (the friend's cheering face for W1-3; lantern, water jar, tent for W4-6), the mission ("Free Mendel!", "Find Zeidy's lantern!"), its skill in one line, and "Yehuda is free!" once done; the world he is on has a gold ring and a gold "now" pill; the guide says "Your mission: ..." when the screen opens; the level screen shows the mission too. Looked at 1366x768 and 390x844.
 
-NEXT (exact): 4. Order animated runners (numbered order list, art rules) and keep building. 5. A fresh reviewer scores it (G8: all 5s).
+DONE (2026-12-15, step 4): ORDER 9 written: docs/art-orders/MIDBAR-DASH-9.md (13 pictures: a 16-frame run, turning views and 16 moves for each boy, Zeidy's 4 poses; re-sends Order 8, which never arrived). NOT SENT: this session had no way to reach the HoS's image account (address not in the repo, not in the 04@ mailbox; orders 1-8 went from 00@). Whoever can, sends it and marks it SENT. Meanwhile, with the pictures there: he banks into lane changes (play.js draw, lean frames rotate with P.lean).
+
+NEXT (exact): 5. A fresh reviewer scores it (G8: all 5s).
 
 PLAY SCRIPT: drive the game inside the host page (/games/midbar-dash/), not play.html alone (alone it has no pictures); Playwright frame.evaluate on the play.html frame; MD3.finale() jumps to the camp. Serve the built site with an Access-Control-Allow-Origin header or the Hebrew font is blocked.
 
 DECIDED: start from the 3D version (the HoS: "a different world"), not the 2D one; src/ unchanged on day one so the jump to 2.0 is clean; the kit comes from src/UiKit.html at build time.
 
-OPEN: no Hebrew sound (the rebbe's recordings are not in; HOS QUESTION in the card); 2.0 has no game server, so answers are judged in the frame (preview only).
+OPEN: Order 9 waits to be sent (HOS QUESTION in the card). No Hebrew sound (the rebbe's recordings are not in; HOS QUESTION in the card); 2.0 has no game server, so answers are judged in the frame (preview only).
 
 CHECKS: npm install --ignore-scripts here once; node v2/games-src/midbar-dash/build.js; V2_OUT=<dir> node v2/build.js; play with window.MD3 hooks (card, "How to build and check").
