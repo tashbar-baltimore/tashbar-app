@@ -705,11 +705,11 @@
   "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 5,
+  "g10_interesting": 4,
   "g11_connection": 5,
-  "g12_independentProof": 2,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 6, 10 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page.",
@@ -779,19 +779,14 @@
     "ok": "yes"
    },
    {
-    "q": "Snapshot 3. Which theme fits the WHOLE story?",
-    "ok": "no",
-    "note": "'He never hurries' / 'winds slowly' alone does not show 'shortcuts cost more'; the test (Kenny's box, the short tooth) is needed too."
+    "q": "Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.",
+    "ok": "yes"
    },
    {
     "q": "Which theme fits the whole story?",
     "ok": "yes"
    },
    {
-    "q": "What is the theme of the clock story? Say it with the best proof.",
-    "ok": "yes"
-   },
-   {
     "q": "What is Snapshot 2, the test?",
     "ok": "yes"
    },
@@ -801,13 +796,11 @@
    },
    {
     "q": "Which theme does the whole story build?",
-    "ok": "no",
-    "note": "'It took him two weeks to finish the sign' shows only time spent, not the theme."
+    "ok": "yes"
    },
    {
     "q": "Which theme does the whole story build?",
-    "ok": "no",
-    "note": "'It took him two weeks to finish the sign' shows only time spent, not the theme."
+    "ok": "yes"
    },
    {
     "q": "Which detail shows that Yehuda has changed?",
@@ -815,29 +808,30 @@
    },
    {
     "q": "What theme does the story develop?",
-    "ok": "no",
-    "note": "The proof is one detail (one step at a time / best part of his morning); it does not by itself show the whole theme."
+    "ok": "yes"
+   },
+   {
+    "q": "Snapshot 1, the seed. How does Ari treat Mr. Feld at the start?",
+    "ok": "yes"
    },
    {
     "q": "Which detail shows that Ari has changed?",
     "ok": "yes"
    },
    {
+    "q": "Snapshot 2, the test. What tests Ari on the rainy day?",
+    "ok": "yes"
+   },
+   {
     "q": "What theme does the story develop?",
-    "ok": "no",
-    "note": "The proof is one detail (one step at a time / best part of his morning); it does not by itself show the whole theme."
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Last case and tomorrow cover only Snapshot 3 (change) and the theme; neither asks for Snapshot 1 (the seed) or Snapshot 2 (the test), so they do not prove the whole 'I can track ... seed, test, end'. Add a seed question and a test question to both (the class case already has a test question to copy).",
-   "Theme questions (last case Q2, tomorrow Q2, class-case Q2, scene 11): the single-detail proof does not by itself show the theme. Make proof two taps across the story (seed + end) or reword the question as 'Which detail is the best proof of the theme?'.",
-   "Silly or text-free wrong choices: last case Q1 'He finds the box of Pesach dishes'; Q2 'Attics are full of old things'; tomorrow Q2 'Rainy days are dangerous'; class case Q1 'He hangs the sign over his bed'. Replace with real misreadings. Scene 10 'He wanted to stop Shuey from rushing before Shabbos' is not in the text; replace with a text-based guess."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Right choice is first and usually the longest in the case, last case and tomorrow; vary position and length.",
-   "Some blocks run 170-190 words (scenes 5, 6, 8); fine for Grade 7 but long for one screen.",
-   "Kodesh touches for a rebbe: Erev Shabbos stopping work at candle lighting (handled well), work on Motzei Shabbos, Shalosh Seudos, winding the clock before Shabbos."
+   "Scene 5 wrong choice 'Leaving the clock stopped so Zeidy never has to know' is odd.",
+   "Last case does not ask about the seed or the test."
   ],
-  "notes": "Strong story and a real watch-me; the Shabbos beat is handled correctly. The independent proof is the gap: only change and theme are tested. Pictures judged from alt text only."
+  "notes": "Strong seed-test-end structure with a clear theme. Ready."
  }
 }

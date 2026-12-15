@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC454.html (TEACH and NL lesson); its stories in the same file",
    "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can sum up a whole story in a few sentences, with only the big events, and end with its theme, and I can prove each part with the story's words.",

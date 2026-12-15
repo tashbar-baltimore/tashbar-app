@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 3 'Characters, setting and plot', RL.8.3. He reads a whole short play from the library and proves how particular lines of dialogue and incidents push the action forward, reveal a character, or provoke a decision. Then a new scene with help, and a last scene alone.",
  "meta": {
   "jobId": "T-0022",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -149,7 +149,7 @@
     "choices": [
      "He jumps to blame a person before he has any facts.",
      "He is a careful detective who checks every clue before he speaks.",
-     "He is Benny's closest friend."
+     "He knows Benny well enough to be sure he did it."
     ],
     "answer": "He jumps to blame a person before he has any facts.",
     "proof": [
@@ -191,7 +191,7 @@
     "choices": [
      "We learn the adviser took the folder, so every accusation is unfair.",
      "It tells us that Benny took the pages while he returned the stapler.",
-     "It explains how a printer works."
+     "It shows Akiva is calm, so the boys can stop worrying."
     ],
     "answer": "We learn the adviser took the folder, so every accusation is unfair.",
     "proof": [
@@ -224,8 +224,8 @@
     "q": "What does Eli's 'proof' really reveal about him?",
     "choices": [
      "He is jealous about whose story gets the front page.",
-     "He saw Benny carry the blue folder out of the office this afternoon.",
-     "He found the folder in Benny's bag."
+     "He has solid proof that Benny took the folder.",
+     "He is sure Benny was the last one alone in the room."
     ],
     "answer": "He is jealous about whose story gets the front page.",
     "proof": [
@@ -300,8 +300,8 @@
     "q": "Akiva asks one question. What decision does it lead Eli to?",
     "choices": [
      "He sees who has the pages and decides to say sorry to Benny.",
-     "He decides to ask Mr. Gross to come back and search the room again.",
-     "He decides to go home and give up."
+     "He decides to blame Mr. Gross instead of Benny.",
+     "He decides to ask who else has a key."
     ],
     "answer": "He sees who has the pages and decides to say sorry to Benny.",
     "proof": [
@@ -389,9 +389,9 @@
    ],
    "proofs": [
     {
-     "t": "And Benny left at four.",
+     "t": "Benny left at four, and the folder was still on the table at four thirty.",
      "ok": true,
-     "why": "Benny was gone by four, and the folder was still there at four thirty."
+     "why": "Benny was gone by four, and the folder was there at four thirty. So Benny could not have taken it."
     },
     {
      "t": "Two minutes is enough to pick up a folder.",
@@ -527,7 +527,7 @@
      "q": "Which line sets the action going?",
      "choices": [
       "Kalman demands to know who kicked the ball up.",
-      "Yosef shrugs.",
+      "Shimmy whispers to Yosef to say nothing.",
       "Kalman drags the bench."
      ],
      "answer": "Kalman demands to know who kicked the ball up.",
@@ -542,7 +542,7 @@
      "choices": [
       "He is honest, even if no one sees.",
       "He is proud of how far he kicked it.",
-      "He wants the ball for himself."
+      "He is cheeky and does not take Kalman seriously."
      ],
      "answer": "He is honest, even if no one sees.",
      "proof": [
@@ -556,7 +556,7 @@
      "choices": [
       "To get the ball back together.",
       "To report Yosef to the rebbe.",
-      "To buy a new ball for Yosef."
+      "To make Yosef fetch the ball alone, as a punishment."
      ],
      "answer": "To get the ball back together.",
      "proof": [
@@ -583,10 +583,25 @@
   "text": "ZEV: (excited) Tatty, I finished the whole masechta!\n\nTATTY: (quietly) I know. I heard you learning every night at eleven, when you thought we were asleep.\n\nZEV: (embarrassed) You heard me?\n\nTATTY: (smiling) Every night. Tomorrow, we make you a siyum.",
   "asks": [
    {
+    "q": "Which line moves the action forward after Zev's news?",
+    "choices": [
+     "Tatty tells Zev that he knew all along.",
+     "Zev asks, \"You heard me?\"",
+     "Zev says he finished the whole masechta."
+    ],
+    "answer": "Tatty tells Zev that he knew all along.",
+    "proof": [
+     "I know. I heard you learning every night at eleven, when you thought we were asleep.",
+     "Tomorrow, we make you a siyum."
+    ],
+    "slot": "what",
+    "label": "Line?"
+   },
+   {
     "q": "What does Tatty's first line reveal about him?",
     "choices": [
      "He noticed Zev's quiet effort.",
-     "He did not know Zev was learning.",
+     "He is surprised that Zev finished the masechta.",
      "He was angry that Zev stayed up."
     ],
     "answer": "He noticed Zev's quiet effort.",
@@ -658,7 +673,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, a hint that no longer quotes the proof, balanced answer lengths.",
-   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
+   "v4 15 Dec 2026: fresh-review must-fixes applied (build-the-because proof tile, wrong choices, tomorrow covers all three jobs)."
   ],
   "wrongAnswers": [],
   "proofCheck": [

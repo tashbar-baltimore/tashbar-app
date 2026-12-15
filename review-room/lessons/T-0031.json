@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3 step of the 'How texts are built' ladder. NEW lesson: 1.0 has no Grade 3 lesson on how the sentences and parts of a text link together. He reads a whole library article, Why Do Leaves Change Color?, and finds each link: a cause (because, so, that is why), an order (then, little by little, at last) or a compare (like).",
  "meta": {
   "jobId": "T-0031",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -123,7 +123,11 @@
    "say": "Watch me find the links.",
    "demo": [
     {
-     "say": "A leaf is like a little kitchen. The word like tells me: this is a compare. The author compares a leaf to a kitchen, so I can picture it making food.",
+     "say": "Like is a compare word.",
+     "mark": "A leaf is like a little kitchen."
+    },
+    {
+     "say": "A leaf is compared to a kitchen, so I can picture it making food.",
      "mark": "A leaf is like a little kitchen."
     },
     {
@@ -152,9 +156,9 @@
    "ask": {
     "q": "How does the author begin the article?",
     "choices": [
-     "With steps for raking up the leaves on the ground",
+     "With the reason the leaves float down to the ground",
      "With a question the rest of the article answers",
-     "With a list of all the trees on our street"
+     "With a list of colors: first yellow, then orange, then red"
     ],
     "answer": "With a question the rest of the article answers",
     "proof": [
@@ -168,8 +172,8 @@
      "q": "How does the author begin this article?",
      "choices": [
       "With a question the article will answer",
-      "With steps to keep cars safe from ice",
-      "With a story about a boy in the rain"
+      "With the reason hail bounces on cars",
+      "With a list of what ice does: first cars, then grass"
      ],
      "answer": "With a question the article will answer",
      "proof": [
@@ -189,7 +193,7 @@
     "choices": [
      "A summer leaf has no other colors yet.",
      "So much chlorophyll hides them.",
-     "The sun is too bright to see them."
+     "The long sunny days make the other colors fade."
     ],
     "answer": "So much chlorophyll hides them.",
     "proof": [
@@ -224,7 +228,7 @@
    "ask": {
     "q": "What happens to the green, once the tree stops making chlorophyll?",
     "choices": [
-     "It turns red overnight.",
+     "It fades away fast.",
      "It gets ready to rest for the winter.",
      "It slowly goes away."
     ],
@@ -261,9 +265,9 @@
    "ask": {
     "q": "How does this part link to the summer part?",
     "choices": [
-     "It tells about a different kind of tree that grows here.",
+     "It tells why the leaf made so much chlorophyll.",
      "It shows what was under the green all along.",
-     "It says the summer part was wrong."
+     "It shows that green was the leaf's only color."
     ],
     "answer": "It shows what was under the green all along.",
     "proof": [
@@ -302,14 +306,14 @@
     "choices": [
      "Red was hiding under the green all summer.",
      "Cold nights paint the leaves red.",
-     "The leaf turns stuck sugar into red."
+     "The leaf makes red from what is trapped inside it."
     ],
-    "answer": "The leaf turns stuck sugar into red.",
+    "answer": "The leaf makes red from what is trapped inside it.",
     "proof": [
-     "Sugar gets trapped in their leaves"
+     "Sugar gets trapped in their leaves, and the leaf uses it to make a new red color."
     ],
     "pickHint": "That is why points back to a reason. Read the sentence just before it.",
-    "hint": "Red was not hiding. Find what the maple leaf uses to make it.",
+    "hint": "Find what the maple leaf uses to make the red.",
     "kind": "cause and effect (link words: that is why); trap: red was hiding",
     "twin": {
      "text": "In the fall, a squirrel buries lots of nuts. In winter, it forgets some of them. In spring, those nuts sprout. That is why little oak trees pop up all over the yard.",
@@ -367,16 +371,17 @@
    "type": "page",
    "pic": "t2c-new-spring-leaves-twig",
    "alt": "Small new green leaves opening on a twig.",
-   "text": "The tree is not sick. It is resting. In the spring, new green leaves will grow, and the kitchen will start cooking again.",
+   "text": "Remember: a leaf is like a little kitchen.\n\nThe tree is not sick. It is resting. In the spring, new green leaves will grow, and the kitchen will start cooking again.",
    "ask": {
     "q": "The article ends with a kitchen. What does that link back to?",
     "choices": [
      "The part about the sugar trapped in maple leaves",
-     "The first part, where a leaf is like a little kitchen",
+     "The first part, where the leaf is compared to a place that makes food",
      "The question about leaves at the very beginning of it"
     ],
-    "answer": "The first part, where a leaf is like a little kitchen",
+    "answer": "The first part, where the leaf is compared to a place that makes food",
     "proof": [
+     "Remember: a leaf is like a little kitchen.",
      "the kitchen will start cooking again."
     ],
     "pickHint": "Where else in the article did you read about a kitchen?",
@@ -386,18 +391,20 @@
      "text": "Our class planted a garden. At the start, Rebbi said it was like a tiny farm. We grew beans and peas. At the end of summer, our tiny farm gave a big basket of food.",
      "q": "The article ends with a tiny farm. What does that link back to?",
      "choices": [
-      "The start, where the garden is called a farm",
+      "The opening, where Rebbi says the garden is like a small place that grows food",
       "The beans and peas the class grew",
       "The big basket of food at the end"
      ],
-     "answer": "The start, where the garden is called a farm",
+     "answer": "The opening, where Rebbi says the garden is like a small place that grows food",
      "proof": [
       "At the start, Rebbi said it was like a tiny farm.",
       "At the end of summer, our tiny farm gave a big basket of food."
      ],
      "hint": "Where did you first read about a farm?",
      "proofAll": true
-    }
+    },
+    "proofAll": true,
+    "partNote": "Yes, that is one. Find the sentence that gives the kitchen its start."
    }
   },
   {
@@ -458,8 +465,8 @@
      "q": "What problem do the wings solve?",
      "choices": [
       "It can't move, so its seeds have to travel.",
-      "Its seeds are too heavy to stay on the branch.",
-      "The birds take them away to eat."
+      "Its seeds dry out in late spring.",
+      "The wind has to pull the seeds off the branch."
      ],
      "answer": "It can't move, so its seeds have to travel.",
      "proof": [
@@ -598,20 +605,20 @@
      "kind": "compare (link word: like)"
     },
     {
-     "q": "How does the bear look when winter is over?",
+     "q": "What comes right before the bear walks out in spring?",
      "choices": [
-      "Fat and full from all the fish",
-      "Skinny and ready to eat",
-      "Sleepy and slow"
+      "It hunts for fish in the river.",
+      "It rests through the cold, snowy months.",
+      "It puts on its thick layer of fat."
      ],
-     "answer": "Skinny and ready to eat",
+     "answer": "It rests through the cold, snowy months.",
      "proof": [
-      "a thin, hungry bear walks out."
+      "Then the snow comes, and the bear sleeps in a den for months."
      ],
      "slot": "order",
      "label": "Last step:",
      "icon": "when",
-     "kind": "sequence (link words: at last)"
+     "kind": "sequence (link words: then, at last)"
     }
    ]
   },
@@ -634,8 +641,8 @@
     "q": "Why do the cranes leave the north?",
     "choices": [
      "The frozen fields have no food for them.",
-     "They want to see their friends in the warm south.",
-     "The days are too long and hot."
+     "They want to rest in the warm fields.",
+     "They want to join a big flock."
     ],
     "answer": "The frozen fields have no food for them.",
     "proof": [
@@ -659,6 +666,18 @@
     "slot": "order",
     "label": "First:",
     "icon": "when"
+   },
+   {
+    "q": "What is the long V of cranes like?",
+    "choices": [
+     "a group of players on a journey",
+     "a flock gathering in a field",
+     "a line of tired birds stopping to rest"
+    ],
+    "answer": "a group of players on a journey",
+    "proof": [
+     "Then they fly south in a long V, like a team on a trip."
+    ]
    }
   ]
  },
@@ -817,7 +836,8 @@
   "notes": "Clear science chain, good variety of link words and good twins. Weak: two proofs that do not prove, many silly decoys, and tomorrow skips compare.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, balanced answer lengths, hints that teach the move instead of pointing at the proof.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "v4 15 Dec 2026: fresh-review must-fixes applied (maple proof, kitchen link, demo line split, wrong choices, tomorrow compare)."
   ]
  }
 }
