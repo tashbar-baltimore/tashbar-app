@@ -5829,7 +5829,7 @@
   "kind": "Story Case",
   "title": "Two Accounts, One Flight: firsthand and secondhand",
   "from1": "READ.COMP.L05.23 “Two Accounts, One Event”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-15",
@@ -5842,7 +5842,8 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (two robin texts: what Text 2 is mostly about; robin picture shown after he answers).",
    "v2: every practice question (8) has a twin, a new short pair of accounts he does alone after two misses (sukkah, skating, beach trip, bake sale, storm, spelling bee, apple picking, power cut); two twins scenes (after the flight, and after the glider case).",
    "v2: a build-the-because scene before the solved screen: what only Account 1 can tell, with \"Cold air rushed past my face.\" as proof.",
-   "v2: wrong choices rewritten to be about things on the page (Wilbur told it, four flights, seconds, Wilbur at the wing); right choices shortened so they are not the longest most of the time."
+   "v2: wrong choices rewritten to be about things on the page (Wilbur told it, four flights, seconds, Wilbur at the wing); right choices shortened so they are not the longest most of the time.",
+   "v3: fresh-review must-fixes applied: focus question added to the case, last case and tomorrow; last case adds a question needing both accounts ('struck nine' / 'until nine o'clock'); right answers no longer always first"
   ],
   "kept": [
    "The same skill and place on the path (after Firsthand or Secondhand?).",
