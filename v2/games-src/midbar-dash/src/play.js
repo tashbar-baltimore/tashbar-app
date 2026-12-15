@@ -179,7 +179,7 @@ export function begin(o) {
   camPos.set(0, 3.5, 7.6); roomT = null; momentsReset();
 }
 export function titleMode() { momentsReset(); R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); R.on = false; R.mode = 'title'; P.x = 0; P.z = 0; P.lane = 1; P.speed = 0; P.y = 0; R.ride = false; R.storm = 0; R.ended = false; camPos.set(1.6, 2.6, 6.5); }
-export function arrive(z, D, built) { R.camp = { z }; buildCamp(z, D, built || []); }
+export function arrive(z, D, built, next) { R.camp = { z }; buildCamp(z, D, built || [], next || null); }
 
 /* the end view over his camp: [camX, camY, camZ from the camp, lookX, lookY, lookZ from the camp]; wide, then portrait */
 const CAMV = [[-3.5, 4.8, 4, 5.5, 0, -11], [0, 12, 12, -1, -3.5, 1]];   /* test hook: MD3.R.endCam = [...] tries another */
@@ -349,7 +349,7 @@ export function draw(dt, rdt) {
   lampDraw(); nightApply(R.night || 0, P.x, P.y, P.z); if (R.night > 0.001) { const lp = new THREE.Vector3(P.x, P.y + 1.0, P.z).project(camera); finalPass.uniforms.uLamp.value.set(lp.x * 0.5 + 0.5, lp.y * 0.5 + 0.5); }
   sun.target.position.set(P.x, P.y, P.z - 18); sun.position.copy(sun.target.position).addScaledVector(T.lightDir, 80);
   const sc = sunScreen(), u = finalPass.uniforms; u.uSun.value.set(sc.x * 0.5 + 0.5, sc.y * 0.5 + 0.5, sc.z < 1 ? 1 - R.dip * 0.9 : 0); u.uTime.value = t;
-  u.uStorm.value = R.mode === 'run' ? smooth(0.1, 0.9, R.storm) : 0; u.uGold.value = R.gold * 0.3; u.uDark.value = Math.max(R.dark, (R.fade || 0) * 0.95); u.uFocus.value = port ? 0.36 : 0.40;
+  u.uStorm.value = R.mode === 'run' ? smooth(0.1, 0.9, R.storm) * (port ? 0.45 : 0.75) : 0;   /* lighter: the path and doors stay clear, most of all on a phone */ u.uGold.value = R.gold * 0.3; u.uDark.value = Math.max(R.dark, (R.fade || 0) * 0.95); u.uFocus.value = port ? 0.36 : 0.40;
   bloom.strength = 0.55 + R.gold * 0.8 + (R.mode === 'end' ? 0.3 : 0);
 }
 export { laneOf, input };
