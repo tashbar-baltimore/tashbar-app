@@ -104,7 +104,7 @@
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali got 864. What went wrong?',
       show: '<div class="story"><img src="' + PIC.naftali + '" alt="Naftali"><div><p>Shmuli has 572 stickers.</p><p>Moshe has 292.</p><p>How many <b>more</b> does Shmuli have?</p></div></div>',
-      opts: ['"How many more" compares. Take away.', 'He added wrong.', 'He forgot to trade.'], right: 0, n: 'should take away',
+      opts: ['"How many more" means take away.', 'He added the numbers wrong.', 'He forgot to trade ten ones for a ten.'], right: 0, n: 'should take away',
       why: '572 + 292 = 864 is right, but the story compares: 572 − 292.', pay: 'Compare? Take away!' }, 'learn', function () {
       PV.ask(sc, { kind: 'story', say: 'Fix it.', lines: ['Shmuli has 572 stickers.', 'Moshe has 292.', 'How many <b>more</b> does Shmuli have?'], op: '-', a: 572, b: 292, n: 280,
         whyOp: WHY.cmp + ' 572 − 292 = 280.', why: '2 − 2 = 0. 7 take 9? Break a box: 17 − 9 = 8. 4 − 2 = 2. <b>280</b>.', pay: '280 more!' }, 'learn', PV.go);
