@@ -183,7 +183,7 @@
         sp.scale.set(h * c.width / c.height, h, 1); sp.center.set(0.5, 0); return sp; };
       /* an answer plate: the word or letter painted big on a plate of a texture; .px() is its text's height on screen now */
       S.plate = function (text, o) { o = o || {}; var w = o.w || 2.4, h = o.h || 1.4, c = cv(512, Math.round(512 * h / w)), x = c.getContext('2d'), pat = x.createPattern(PAINT[o.tex || 'plaster'](), 'repeat');
-        x.fillStyle = pat; x.fillRect(0, 0, c.width, c.height); x.strokeStyle = 'rgba(120,80,30,.9)'; x.lineWidth = 14; x.strokeRect(7, 7, c.width - 14, c.height - 14);
+        x.fillStyle = o.fill || pat; x.fillRect(0, 0, c.width, c.height); x.strokeStyle = o.edge || 'rgba(120,80,30,.9)';   /* optional o.fill / o.edge: a plain colour plate (e.g. a key's own cream plate) */ x.lineWidth = 14; x.strokeRect(7, 7, c.width - 14, c.height - 14);
         var fs = c.height * 0.62; x.font = '700 ' + fs + 'px ' + (o.font || "'Frank Ruhl Libre','Trebuchet MS',serif"); x.textAlign = 'center'; x.textBaseline = 'middle'; if (o.rtl) x.direction = 'rtl';
         var mw = x.measureText(text).width; if (mw > c.width * 0.86) { fs *= c.width * 0.86 / mw; x.font = '700 ' + fs + 'px ' + (o.font || "'Frank Ruhl Libre','Trebuchet MS',serif"); }
         x.fillStyle = o.ink || '#2a1606'; x.fillText(text, c.width / 2, c.height / 2);   /* dark ink on a light plaque: the clearest thing on screen (Art Bible 1.6) */
