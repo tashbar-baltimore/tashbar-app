@@ -13,7 +13,8 @@ Owner: https://claude.ai/code/session_01JPKZXHA4JbUQbAHYejfM1E · claim `claude/
 1. Look at the phone size (390x844) and every slope's mood (`window.__snow.start('C1')` etc.); fix what looks wrong.
 2. G6: 5-minute random tapping, CPU slowed 4x, 10 runs clean.
 3. A fresh reviewer (a helper that did not write it) with G0-G8 and the 9 points; fix to all 5s (G8).
-4. Picture order (HoS image account, numbered list like `docs/core-growth/F-picture-orders.md`): far-mountain panorama day/dusk/night (replace the low-poly peaks), Pinewood Hollow at dusk for the map and the end card. Recorded sounds: 1.0's order 1 (`docs/games/orders/G-E2-sounds.md` on `claude/work-game-G-E2-1`).
+4. Picture order SNOW2-PICS-1 SENT 2026-12-15: when the pictures arrive, check them against the order, add to art/ (original, webp, catalog row) and put the panorama behind the slope (replace the far peaks). Recorded sounds: 1.0 order 1 (`docs/games/orders/G-E2-sounds.md` on `claude/work-game-G-E2-1`).
+3b. Fresh reviewer started 2026-12-15 (G0-G8 scores); its table and fixes go in `docs/v2-all/reviews/snowline.md`.
 5. Placement: start a boy at his own rung (src/Placement.js) instead of A1 when 2.0 is wired to the school server; the judge then moves to the server (src/GameCore.js style) so money is real.
 6. The handoff: `/games/snowline/?lv=<level id>` or `?skill=<rung id>` opens that level's run directly (built 2026-12-15); the 2.0 lesson player must link to it when a phonics lesson is done.
 

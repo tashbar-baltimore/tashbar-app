@@ -1,4 +1,4 @@
-# Picture order SNOW2-PICS-1: Snowline 2.0 (to the HoS's image account; status: WRITTEN, NOT SENT)
+# Picture order SNOW2-PICS-1: Snowline 2.0 (to the HoS's image account; status: SENT 2026-12-15 (email from the HoS account to the image account, subject "Picture order SNOW2-PICS-1"); check the inbox for replies)
 
 For the 2.0 rebuild of Snowline (`v2/app/games/snowline/`, card `docs/v2-all/pieces/snowline.md`). The game is in 3D; these are painted backdrops behind it. Same painted look as the skier and Reb Nosson pictures (SNOW-PICS-1, `art/pics/snow-skier-back.webp`): rich painted storybook, soft light, clean shapes. **No words, letters or numbers anywhere. No people in the backdrops.** No other religions' symbols. Send as PNG; we cut and convert to WebP (at most 200 KB) and add catalog rows.
 
