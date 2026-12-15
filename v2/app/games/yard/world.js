@@ -1,0 +1,264 @@
+/* v2/app/games/yard/world.js: THE BUILDERS' YARD 2.0, the yard in 3D (three.js, 2.0's own copy in v2/app/lib).
+   A stone yard in late golden light outside the Golden City: cobbles, the city wall and towers on the hills, Jerusalem pines, the Stone Gate
+   rising course by course, a timber crane with its rope and hook, the dispatch table, and the wagons he loads. The load is the base-ten
+   picture, exact: a slab is a 10 x 10 face of carved blocks (one hundred), a beam ten blocks (one ten), a block one (one); slabs stand on
+   edge fanned so every one shows, beams stand as poles, blocks in a row. The shared painted models (art/models) and textures (game-tex-*).
+   The world never judges: the game tells it what happened.
+   Pictures named here (so v2/build.js copies them): /pics/game-tex-cobble.webp /pics/game-tex-goldstone.webp /pics/game-tex-sandstone.webp
+   /pics/game-tex-planks.webp /pics/game-tex-meadow.webp /pics/game-tex-rope.webp /pics/game-tex-gravel.webp /pics/game-tex-granite.webp
+   /pics/game-tex-bark.webp /pics/game-tex-brass.webp
+   /models/game-pine-2.glb /models/game-peak-2.glb /models/game-boy.glb /models/game-guide.glb /models/game-lantern-2.glb */
+import * as THREE from '../../lib/three.module.min.js';
+import { GLTFLoader } from '../../lib/GLTFLoader.js';
+
+function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+function dig(n) { n = Number(n) || 0; return [Math.floor(n / 100) % 10, Math.floor(n / 10) % 10, n % 10]; }
+
+export async function createYard(canvas) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  let pr = Math.min(window.devicePixelRatio || 1, 1.5); renderer.setPixelRatio(pr);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(42, 1, 0.1, 1500);
+  const TL = new THREE.TextureLoader(), maxA = renderer.capabilities.getMaxAnisotropy();
+  function tex(name, rx, ry) { const t = TL.load('/pics/game-tex-' + name + '.webp'); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, maxA); t.repeat.set(rx || 1, ry || rx || 1); return t; }
+  const mat = (name, rx, ry, o) => new THREE.MeshStandardMaterial(Object.assign({ map: tex(name, rx, ry), roughness: 0.88, metalness: 0 }, o || {}));
+  function box(w, h, d, m, cast) { const x = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); x.castShadow = cast !== false; x.receiveShadow = true; return x; }
+
+  /* ---------- sky and light: late golden afternoon ---------- */
+  const skyU = { top: { value: new THREE.Color(0x4f7fc4) }, hor: { value: new THREE.Color(0xf6dcb4) }, glow: { value: new THREE.Color(0xffd79a) }, sunDir: { value: new THREE.Vector3(0.55, 0.22, -0.8).normalize() } };
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1300, 32, 16), new THREE.ShaderMaterial({ uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false,
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 hor; uniform vec3 glow; uniform vec3 sunDir; varying vec3 vP; void main(){ float h = max(vP.y, 0.0); vec3 c = mix(hor, top, pow(h, 0.5)); float s = max(dot(vP, sunDir), 0.0); c += glow * (pow(s, 80.0) * 1.2 + pow(s, 5.0) * 0.25); gl_FragColor = vec4(c, 1.0); }' }));
+  scene.add(sky);
+  scene.fog = new THREE.Fog(0xf0dcc0, 60, 420);
+  const hemi = new THREE.HemisphereLight(0xdbe6ff, 0xa88a62, 1.15); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffe2b0, 2.6); sun.position.set(18, 22, -10); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 70 }); sun.shadow.bias = -0.0005; scene.add(sun);
+
+  /* ---------- the ground: cobbled yard, gravel road, meadow hills ---------- */
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(400, 64), mat('meadow', 90)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const yard = new THREE.Mesh(new THREE.CircleGeometry(19, 64), mat('cobble', 7)); yard.rotation.x = -Math.PI / 2; yard.position.y = 0.02; yard.receiveShadow = true; scene.add(yard);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 3.6), mat('gravel', 30, 1)); road.rotation.x = -Math.PI / 2; road.position.set(-40, 0.015, 3.2); road.receiveShadow = true; scene.add(road);
+  /* hills and the Golden City on them */
+  const hillM = mat('meadow', 14);
+  [[-80, -150, 70, 16], [40, -170, 90, 22], [150, -140, 60, 13], [-170, -120, 55, 12], [90, -230, 120, 30]].forEach(h => { const m = new THREE.Mesh(new THREE.SphereGeometry(h[2], 40, 14, 0, Math.PI * 2, 0, Math.PI / 2), hillM); m.scale.y = h[3] / h[2]; m.position.set(h[0], -0.5, h[1]); scene.add(m); });
+  const city = new THREE.Group(); city.position.set(30, 20, -175); scene.add(city);
+  const gold = mat('goldstone', 10, 1), goldT = mat('goldstone', 2, 3);
+  { const wl = box(110, 7, 2.5, gold, false); wl.position.set(0, 3.5, 0); city.add(wl); }
+  for (let i = -5; i <= 5; i++) { const t = box(6, 12, 6, goldT, false); t.position.set(i * 11, 6, 0); city.add(t); for (let k = -1; k <= 1; k += 2) { const c = box(1.6, 1.6, 6.4, goldT, false); c.position.set(i * 11 + k * 2.2, 12.8, 0); city.add(c); } }
+  for (let i = -24; i <= 24; i++) { const c = box(1.2, 1.2, 2.6, gold, false); c.position.set(i * 2.3, 7.6, 0); city.add(c); }
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(7, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat('goldstone', 3)); dome.position.set(-20, 12, -14); city.add(dome);
+  const cityHouses = rnd(3); for (let i = 0; i < 26; i++) { const w = 4 + cityHouses() * 6, h = 4 + cityHouses() * 8, b = box(w, h, 5, goldT, false); b.position.set(-55 + cityHouses() * 110, h / 2, -6 - cityHouses() * 22); city.add(b); }
+
+  /* ---------- the shared models ---------- */
+  const gl = new GLTFLoader();
+  const load = u => new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null)));
+  const [pineS, peakS, boyS, guideS, lanS] = await Promise.all(['/models/game-pine-2.glb', '/models/game-peak-2.glb', '/models/game-boy.glb', '/models/game-guide.glb', '/models/game-lantern-2.glb'].map(load));
+  function place(src, x, y, z, s, ry) { if (!src) return null; const o = src.clone(true); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry || 0; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); scene.add(o); return o; }
+  const r = rnd(11);
+  [[-17, -8], [-21, -2], [-15, -16], [16, -14], [21, -5], [24, 4], [-26, 8], [12, -22], [-9, -24], [28, -18]].forEach(p => place(pineS, p[0], 0, p[1], 2.2 + r() * 1.6, r() * 6));
+  for (let i = 0; i < 9; i++) { const a = -1.1 + i * 0.28, d = 330 + r() * 80; const pk = place(peakS, Math.sin(a) * d, -10, -Math.cos(a) * d, 9 + r() * 7, r() * 6); if (pk) pk.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.lerp(new THREE.Color(0xf0d8c0), 0.45); m.castShadow = false; } }); }
+
+  /* the boy (his yard) by the wagon, the site foreman by the gate who calls the orders */
+  const boy = place(boyS, -3.3, 0, 1.6, 1.0, 0.5), foreman = place(guideS, 4.6, 0, -6.5, 1.05, -0.5);
+  const parts = o => { const p = {}; if (o) o.traverse(m => { if (m.name) p[m.name] = m; }); return p; };
+  const boyP = parts(boy), foreP = parts(foreman);
+
+  /* ---------- the Stone Gate: two piers that rise one stone per right load, then the lintel ---------- */
+  const gateG = new THREE.Group(); gateG.position.set(0, 0, -9); scene.add(gateG);
+  const stoneM = mat('goldstone', 1, 1), stoneTop = new THREE.MeshStandardMaterial({ map: tex('goldstone', 1), color: 0xffe9a8, roughness: 0.6, metalness: 0.15, emissive: 0x332200 });
+  const footing = box(9, 0.4, 2.6, mat('sandstone', 4, 1)); footing.position.y = 0.2; gateG.add(footing);
+  const COURSES = 9, SW = 1.5, SH = 0.62;
+  const slots = [];   /* 20 stones: 9 courses x 2 piers, then the 2 lintel halves */
+  for (let c = 0; c < COURSES; c++) for (const side of [-1, 1]) slots.push({ x: side * 2.6 + (c % 2 ? 0.05 : -0.05) * side, y: 0.4 + SH / 2 + c * SH, w: SW, h: SH, d: 1.6 });
+  slots.push({ x: -1.4, y: 0.4 + COURSES * SH + 0.35, w: 3.6, h: 0.7, d: 1.7 }, { x: 1.4, y: 0.4 + COURSES * SH + 0.35, w: 3.6, h: 0.7, d: 1.7 });
+  const laid = [];
+  /* wooden scaffold beside the gate */
+  const plank = mat('planks', 1, 3);
+  [[-4.2, -1], [-4.2, 1], [4.2, -1], [4.2, 1]].forEach(p => { const pole = box(0.16, 7.2, 0.16, plank); pole.position.set(p[0], 3.6, p[1]); gateG.add(pole); });
+  [1.8, 3.6, 5.4].forEach(y => { [-4.2, 4.2].forEach(x => { const b = box(0.2, 0.12, 2.3, plank); b.position.set(x, y, 0); gateG.add(b); }); });
+
+  /* ---------- the crane: a timber mast, a boom that slews, the rope and the hook ---------- */
+  const crane = new THREE.Group(); crane.position.set(-6.2, 0, -4.6); scene.add(crane);
+  const mast = box(0.45, 9, 0.45, plank); mast.position.y = 4.5; crane.add(mast);
+  [-1, 1].forEach(s => { const st = box(0.22, 5, 0.22, plank); st.position.set(s * 0.9, 2.2, 0); st.rotation.z = s * 0.35; crane.add(st); });
+  const wheel = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.13, 10, 28), plank); wheel.position.set(0, 1.5, 0.9); wheel.castShadow = true; crane.add(wheel);
+  for (let i = 0; i < 8; i++) { const sp = box(0.08, 2.7, 0.08, plank); sp.position.copy(wheel.position); sp.rotation.z = i * Math.PI / 8; crane.add(sp); }
+  const slew = new THREE.Group(); slew.position.y = 8.8; crane.add(slew);
+  const boom = box(9.5, 0.35, 0.35, plank); boom.position.x = 3.7; slew.add(boom);
+  const ropeM = new THREE.MeshStandardMaterial({ map: tex('rope', 1, 6), roughness: 1 });
+  const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 6), ropeM); rope.geometry.translate(0, -0.5, 0); slew.add(rope);
+  const hook = new THREE.Group(); slew.add(hook);
+  const brass = mat('brass', 1, 1, { metalness: 0.6, roughness: 0.4 });
+  const hk = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.06, 8, 16, Math.PI * 1.4), brass); hk.rotation.z = Math.PI * 0.8; hook.add(hk);
+  const sling = new THREE.Group(); hook.add(sling);   /* the load hangs here while lifted */
+  const crn = { arm: 7.4, drop: 3, slewA: 0.0 };
+  function poseCrane() { slew.rotation.y = crn.slewA; rope.position.x = crn.arm; rope.scale.y = crn.drop; hook.position.set(crn.arm, -crn.drop - 0.2, 0); }
+  poseCrane();
+
+  /* dispatch table with its striped awning (an upgrade), lanterns */
+  const table = new THREE.Group(); table.position.set(-6, 0, 3.6); table.rotation.y = 0.4; scene.add(table);
+  const top = box(2.2, 0.1, 1.1, plank); top.position.y = 1.0; table.add(top); [[-1, -0.45], [-1, 0.45], [1, -0.45], [1, 0.45]].forEach(p => { const l = box(0.1, 1, 0.1, plank); l.position.set(p[0], 0.5, p[1]); table.add(l); });
+  const awning = new THREE.Group(); table.add(awning);
+  (function () { const c = document.createElement('canvas'); c.width = 256; c.height = 32; const x = c.getContext('2d'); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#f4ead2' : '#2f6ea8'; x.fillRect(i * 32, 0, 32, 32); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const cl = new THREE.Mesh(new THREE.PlaneGeometry(3, 1.6), new THREE.MeshStandardMaterial({ map: t, side: THREE.DoubleSide, roughness: 0.9 }));
+    cl.position.set(0, 2.5, 0.2); cl.rotation.x = -1.2; cl.castShadow = true; awning.add(cl); [[-1.4, -0.5], [1.4, -0.5]].forEach(p => { const pole = box(0.08, 2.7, 0.08, plank); pole.position.set(p[0], 1.35, p[1]); awning.add(pole); }); })();
+  awning.visible = false;
+  const lanterns = [place(lanS, -2.6, 0, -8.2, 1.4, 0), place(lanS, 2.6, 0, -8.2, 1.4, 0), place(lanS, -8, 0, 1, 1.3, 0)].filter(Boolean); lanterns.forEach(l => l.visible = false);
+  const capM = stoneTop;
+
+  /* ---------- the load: base-ten pieces drawn on carved stone ---------- */
+  const goldImg = new Image(); goldImg.src = '/pics/game-tex-goldstone.webp';
+  function pieceTex(nx, ny, glow) {
+    const c = document.createElement('canvas'), u = 26; c.width = nx * u; c.height = ny * u; const x = c.getContext('2d');
+    x.fillStyle = glow ? '#ffb46b' : '#e9c98a'; x.fillRect(0, 0, c.width, c.height);
+    try { if (goldImg.complete && goldImg.naturalWidth) { x.globalAlpha = glow ? 0.35 : 0.6; x.drawImage(goldImg, 0, 0, c.width, c.height); x.globalAlpha = 1; } } catch (e) {}
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { x.strokeStyle = 'rgba(90,55,20,.55)'; x.lineWidth = 2; x.strokeRect(i * u + 1, j * u + 1, u - 2, u - 2); x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(i * u + 3, j * u + 3, u - 6, 3); }
+    x.strokeStyle = '#6b3f12'; x.lineWidth = 5; x.strokeRect(2, 2, c.width - 4, c.height - 4);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  }
+  const PM = {};
+  function pieceMats(glow) { const k = glow ? 'g' : 'n'; if (PM[k]) return PM[k];
+    const em = glow ? { emissive: 0x7a2a00, emissiveIntensity: 0.6 } : {};
+    PM[k] = { slab: new THREE.MeshStandardMaterial(Object.assign({ map: pieceTex(10, 10, glow), roughness: 0.8 }, em)), beam: new THREE.MeshStandardMaterial(Object.assign({ map: pieceTex(1, 10, glow), roughness: 0.8 }, em)),
+      block: new THREE.MeshStandardMaterial(Object.assign({ map: pieceTex(1, 1, glow), roughness: 0.8 }, em)), side: new THREE.MeshStandardMaterial(Object.assign({ color: glow ? 0xf0a060 : 0xd6b070, roughness: 0.85 }, em)) };
+    return PM[k]; }
+  goldImg.onload = () => { delete PM.n; delete PM.g; };
+  const U = 0.12;   /* one block = 12 cm, so a slab is 1.2 m square */
+  const geo = { slab: new THREE.BoxGeometry(10 * U, 10 * U, U), beam: new THREE.BoxGeometry(U, 10 * U, U), block: new THREE.BoxGeometry(U, U, U) };
+  function piece(kind, glow) { const m = pieceMats(glow); const faces = [m.side, m.side, m.side, m.side, m[kind], m[kind]]; if (kind === 'beam') { faces[0] = faces[1] = m.beam; } const o = new THREE.Mesh(geo[kind], faces); o.castShadow = true; o.receiveShadow = true; return o; }
+  /* a load: slabs fanned on edge, beams standing, blocks in a row; returns the group and its width */
+  function makeLoad(n, mark) {
+    const d = dig(n), g = new THREE.Group(); let x = 0;
+    for (let i = 0; i < d[0]; i++) { const p = piece('slab', mark && mark[0]); p.position.set(x + 5 * U, 5 * U, -i * 0.02); p.rotation.y = -0.5; g.add(p); x += 0.2; }
+    if (d[0]) x += 0.75;
+    for (let i = 0; i < d[1]; i++) { const p = piece('beam', mark && mark[1]); p.position.set(x + U / 2, 5 * U, 0); g.add(p); x += U + 0.05; }
+    if (d[1]) x += 0.2;
+    for (let i = 0; i < d[2]; i++) { const p = piece('block', mark && mark[2]); p.position.set(x + U / 2, U / 2, 0); g.add(p); x += U + 0.05; }
+    g.userData.w = x; return g;
+  }
+
+  /* ---------- the wagons ---------- */
+  const wheelM = mat('planks', 1, 1), ironM = new THREE.MeshStandardMaterial({ color: 0x3a3530, roughness: 0.6, metalness: 0.5 });
+  function makeWagon(len) {
+    const w = new THREE.Group(), bedL = len || 4.6;
+    const bed = box(bedL, 0.18, 1.5, plank); bed.position.y = 0.75; w.add(bed);
+    [-1, 1].forEach(s => { const side = box(bedL, 0.32, 0.08, plank); side.position.set(0, 0.98, s * 0.73); w.add(side); });
+    [-1, 1].forEach(s => { const end = box(0.08, 0.32, 1.5, plank); end.position.set(s * bedL / 2, 0.98, 0); w.add(end); });
+    [[-bedL / 2 + 0.6, 1], [-bedL / 2 + 0.6, -1], [bedL / 2 - 0.6, 1], [bedL / 2 - 0.6, -1]].forEach(p => { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.12, 20), wheelM); wh.rotation.x = Math.PI / 2; wh.position.set(p[0], 0.5, p[1] * 0.85); wh.castShadow = true; w.add(wh);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.04, 6, 20), ironM); rim.position.copy(wh.position); w.add(rim); w.userData.wheels = (w.userData.wheels || []).concat([wh, rim]); });
+    const shaft = box(1.6, 0.08, 0.08, plank); shaft.position.set(-bedL / 2 - 0.8, 0.8, 0); w.add(shaft);
+    const cargo = new THREE.Group(); cargo.position.set(-bedL / 2 + 0.25, 0.84, 0); w.add(cargo); w.userData.cargo = cargo; w.userData.len = bedL;
+    scene.add(w); return w;
+  }
+  /* number boards over wagons (for comparing and lining up) */
+  function board(text, hot) { const c = document.createElement('canvas'); c.width = 320; c.height = 140; const x = c.getContext('2d');
+    x.fillStyle = hot ? '#ffe07a' : '#fff3d8'; x.strokeStyle = '#6b4320'; x.lineWidth = 12; x.beginPath(); x.roundRect(8, 8, 304, 124, 26); x.fill(); x.stroke();
+    x.fillStyle = '#2b1d10'; x.font = '900 92px Nunito, "Trebuchet MS", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 160, 76);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); s.scale.set(1.5, 0.66, 1); s.renderOrder = 9; return s; }
+
+  let wagons = [];   /* { g, n, load, x, tx, board } */
+  function clearWagons() { wagons.forEach(w => scene.remove(w.g)); wagons = []; }
+  const LANE = { 1: [0], 2: [-2.7, 2.7], 3: [-4.6, 0, 4.6], 4: [-5.7, -1.9, 1.9, 5.7] };
+  /* bring wagons in: nums = their loads (null = empty, he builds it); labels = boards (or none) */
+  function wagonsIn(nums, labels) {
+    clearWagons(); const xs = LANE[nums.length] || LANE[1], len = nums.length >= 3 ? 3.4 : 4.6;
+    nums.forEach((n, i) => { const g = makeWagon(len), w = { g, n: null, load: null, x: xs[i] - 26, tx: xs[i], z: nums.length > 1 ? -0.4 : 0.6 };
+      g.position.set(w.x, 0, w.z); wagons.push(w); setLoad(i, n, null, len < 4 ? 0.72 : 1);
+      if (labels && labels[i] != null) { w.board = board(String(labels[i])); w.board.position.set(0, 2.85, 0); g.add(w.board); } });
+    dust(-6, 0.2, 2.5, 20);
+  }
+  function setLoad(i, n, mark, scale) {
+    const w = wagons[i]; if (!w) return; const cg = w.g.userData.cargo; if (w.load) cg.remove(w.load); w.n = n;
+    if (n == null || n === 0) { w.load = null; return; }
+    const L = makeLoad(n, mark), s = scale || w.scale || 1; w.scale = s; L.scale.setScalar(s); const room = w.g.userData.len - 0.5; if (L.userData.w * s > room) L.scale.x = room / L.userData.w; cg.add(L); w.load = L;
+  }
+  function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; w.g.remove(w.board); w.board = board(text, hot); w.board.position.set(0, 2.85, 0); w.g.add(w.board); }
+
+  /* ---------- particles: dust and gold sparkle ---------- */
+  function dotTex(rgb) { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const g = x.createRadialGradient(16, 16, 0, 16, 16, 15); g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); }
+  function pool(n, size, color, add) { const p = new Float32Array(n * 3), v = new Float32Array(n * 3), l = new Float32Array(n); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    const pts = new THREE.Points(g, new THREE.PointsMaterial({ map: dotTex(color), size, transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending })); pts.frustumCulled = false; scene.add(pts); return { p, v, l, g, i: 0, n }; }
+  const DU = pool(160, 0.5, '222,200,160'), GL = pool(90, 0.32, '255,214,90', true);
+  function emit(P, x, y, z, k, sp, up) { for (let j = 0; j < k; j++) { const i = P.i++ % P.n; P.p[i * 3] = x + (Math.random() - 0.5) * 0.6; P.p[i * 3 + 1] = y; P.p[i * 3 + 2] = z + (Math.random() - 0.5) * 0.6;
+    P.v[i * 3] = (Math.random() - 0.5) * sp; P.v[i * 3 + 1] = Math.random() * up; P.v[i * 3 + 2] = (Math.random() - 0.5) * sp; P.l[i] = 0.7 + Math.random() * 0.6; } }
+  const dust = (x, y, z, k) => emit(DU, x, y, z, k || 14, 1.6, 0.9), sparkle = (x, y, z) => emit(GL, x, y, z, 50, 3, 4.5);
+  function stepPool(P, dt, grav) { for (let i = 0; i < P.n; i++) { if (P.l[i] <= 0) { P.p[i * 3 + 1] = -99; continue; } P.l[i] -= dt; P.v[i * 3 + 1] -= grav * dt; P.p[i * 3] += P.v[i * 3] * dt; P.p[i * 3 + 1] += P.v[i * 3 + 1] * dt; P.p[i * 3 + 2] += P.v[i * 3 + 2] * dt; } P.g.attributes.position.needsUpdate = true; }
+
+  /* ---------- the camera ---------- */
+  const cam = { pos: new THREE.Vector3(0, 4.2, 10), look: new THREE.Vector3(0, 1.6, -2), tp: new THREE.Vector3(0, 4.2, 10), tl: new THREE.Vector3(0, 1.6, -2) };
+  function shot(kind) {
+    const tall = camera.aspect < 0.8;
+    if (kind === 'wagon') { cam.tp.set(0.3, tall ? 4.6 : 3.3, tall ? 10.5 : 7.4); cam.tl.set(0.3, tall ? 0.6 : 1.25, -1.2); }
+    else if (kind === 'wide') { cam.tp.set(0, tall ? 9 : 6.2, tall ? 21 : 14.5); cam.tl.set(0, 2.2, -4); }
+    else if (kind === 'gate') { cam.tp.set(-1.5, 4.8, 5.5); cam.tl.set(0, 3.2, -9); }
+    else if (kind === 'title') { cam.tp.set(-9, 5.5, 14); cam.tl.set(0, 3, -7); }
+  }
+  function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = camera.aspect < 0.8 ? 62 : 42; camera.updateProjectionMatrix(); }
+  addEventListener('resize', resize); resize(); shot('title');
+
+  /* ---------- the lift: hook down to a wagon, up, slew to the gate, the stone set ---------- */
+  let lift = null, t = 0, last = performance.now(), slowT = 0, hoistSpeed = 1;
+  function liftTo(wi, onDone) {
+    const w = wagons[wi]; if (!w || !w.load) { if (onDone) onDone(); return; }
+    lift = { w, stage: 0, k: 0, onDone };
+  }
+  function setStone(i, gold) {
+    const s = slots[i]; if (!s) return null; const m = box(s.w, s.h, s.d, gold ? capM : stoneM); m.position.set(s.x, s.y + 1.2, 0); gateG.add(m); laid.push({ m, y: s.y, k: 0 }); dust(s.x, s.y + 0.2, -9 + 1, 16); return m;
+  }
+  function gateTo(n, gold) { while (laid.length > n) { const l = laid.pop(); gateG.remove(l.m); } for (let i = laid.length; i < Math.min(n, slots.length); i++) { setStone(i, gold && i >= slots.length - 2); laid[i].k = 1; laid[i].m.position.y = laid[i].y; } }
+
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = Math.min((now - last) / 1000, 0.05); last = now; t += dt;
+    /* wagons roll to their places */
+    wagons.forEach(w => { const dx = w.tx - w.x; w.x += dx * Math.min(1, dt * 2.4); w.g.position.x = w.x; (w.g.userData.wheels || []).forEach(wh => { wh.rotation.y += 0; wh.rotation.z = -w.x / 0.5; }); });
+    /* the crane */
+    if (lift) {
+      const L = lift, w = L.w, wp = new THREE.Vector3(); w.g.getWorldPosition(wp);
+      const sp = hoistSpeed;
+      const to = { a: Math.atan2(-(wp.z - crane.position.z), wp.x - crane.position.x), arm: Math.hypot(wp.x - crane.position.x, wp.z - crane.position.z) };
+      const gate = { a: Math.atan2(-(gateG.position.z - crane.position.z), gateG.position.x - crane.position.x), arm: Math.hypot(gateG.position.x - crane.position.x, gateG.position.z - crane.position.z) };
+      L.k += dt * sp;
+      const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+      if (L.stage === 0) { const e = ease(L.k / 0.8); crn.slewA += (to.a - crn.slewA) * e; crn.arm += (to.arm - crn.arm) * e; crn.drop = 3 + e * 4.6; if (L.k > 0.9) { L.stage = 1; L.k = 0; const ld = w.load; w.g.userData.cargo.remove(ld); w.load = null; ld.position.set(-0.6 * ld.scale.x * (ld.userData.w || 1) / 1.2, -1.15, 0); sling.add(ld); L.ld = ld; dust(wp.x, 0.9, wp.z, 10); } }
+      else if (L.stage === 1) { const e = ease(L.k / 0.7); crn.drop = 7.6 - e * 5.4; if (L.k > 0.75) { L.stage = 2; L.k = 0; L.a0 = crn.slewA; L.r0 = crn.arm; } }
+      else if (L.stage === 2) { const e = ease(L.k / 0.9); crn.slewA = L.a0 + (gate.a - L.a0) * e; crn.arm = L.r0 + (gate.arm - L.r0) * e; if (L.k > 0.95) { L.stage = 3; L.k = 0; } }
+      else if (L.stage === 3) { const e = ease(L.k / 0.5); crn.drop = 2.2 + e * 1.2; if (L.k > 0.55) { sling.remove(L.ld); const done = L.onDone; lift = null; if (done) done(); } }
+      wheel.rotation.z += dt * 3 * sp;
+      poseCrane();
+    } else { crn.drop += (3 - crn.drop) * Math.min(1, dt * 1.5); poseCrane(); }
+    /* stones settle into place */
+    laid.forEach(l => { if (l.k < 1) { l.k = Math.min(1, l.k + dt * 2.2); l.m.position.y = l.y + (1 - l.k) * (1 - l.k) * 1.2; } });
+    /* the boy and the foreman breathe; a cheer lifts the boy's arms */
+    if (boyP.armL && boyP.armR) { const c = cheer > 0 ? 1 : 0; boyP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; boyP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
+    if (boy) boy.position.y = cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.18 : 0;
+    if (foreP.armR) foreP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
+    cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt);
+    stepPool(DU, dt, 0.4); stepPool(GL, dt, 5);
+    /* camera eases to its shot */
+    cam.pos.lerp(cam.tp, Math.min(1, dt * 2)); cam.look.lerp(cam.tl, Math.min(1, dt * 2.4));
+    camera.position.copy(cam.pos); camera.lookAt(cam.look); sky.position.copy(camera.position);
+    renderer.render(scene, camera);
+    if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
+    if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
+  }
+  let cheer = 0, talk = 0;
+  requestAnimationFrame(loop);
+
+  const proj = new THREE.Vector3();
+  return {
+    shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons,
+    stones() { return laid.length; },
+    lay(gold) { const i = laid.length; if (i >= slots.length) return; const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
+    cheer() { cheer = 1.4; }, talk() { talk = 2.2; },
+    upgrades(u) { awning.visible = !!u.awning; lanterns.forEach(l => l.visible = !!u.lanterns); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
+    /* where a wagon is on the screen (taps, sparks, coins) */
+    screenOf(i) { const w = wagons[i]; if (!w) return null; w.g.getWorldPosition(proj); proj.y += 1.6; proj.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
+    wagonAt(cx) { let best = -1, bd = 1e9; wagons.forEach((w, i) => { const s = this.screenOf(i); const d = Math.abs(s.x - cx); if (d < bd) { bd = d; best = i; } }); return best; },
+    count() { return wagons.length; },
+    busy() { return !!lift; },
+    stats() { return { pr, stones: laid.length, wagons: wagons.map(w => w.n) }; }
+  };
+}
