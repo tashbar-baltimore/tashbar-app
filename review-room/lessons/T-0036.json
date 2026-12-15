@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8 step of the 'How texts are built' ladder. He reads two library texts about disasters, built in very different ways: a report that gives the ending first and digs for the cause (Report: Why the Bridge Fell), and an article that sets two cities side by side and ends with a caution (Two Cities and the 1918 Flu). He explains how each build shapes what the text means, picks, then proves it with the sentences.",
  "meta": {
   "jobId": "T-0036",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -187,9 +187,7 @@
     "answer": "To give the evidence behind the cause the summary named",
     "proof": [
      "To save money, its designer chose a deck that was very narrow and very shallow, with solid steel girders along its sides only eight feet deep.",
-     "Most long suspension bridges of that time had much deeper, open frameworks of steel, called trusses, under the road.",
-     "Some engineers questioned the design before it was built, but their concerns were set aside.",
-     "The thin deck looked graceful, and it cost far less to build."
+     "Most long suspension bridges of that time had much deeper, open frameworks of steel, called trusses, under the road."
     ],
     "pickHint": "The summary said the deck was too thin. Does this section back that up, or praise it? Compare it with other bridges.",
     "hint": "Find what the designer chose, and how most other big bridges were built back then.",
@@ -262,7 +260,7 @@
     "q": "How does section 4 build on section 2?",
     "choices": [
      "It shows how section 2's cheap design brought it down.",
-     "It names a new cause: the traffic on it was too heavy.",
+     "It shows that the extra cables caused the twisting.",
      "It tells how fast the wind blew that day."
     ],
     "answer": "It shows how section 2's cheap design brought it down.",
@@ -343,12 +341,11 @@
     "choices": [
      "It gives away the ending, just like the report does.",
      "It sets up two places to compare, and saves the results.",
-     "It explains how doctors fought the flu with a vaccine."
+     "It tells how many people died in each of the two cities."
     ],
     "answer": "It sets up two places to compare, and saves the results.",
     "proof": [
-     "The choices made by two American cities, Philadelphia and St. Louis, have been studied ever since.",
-     "What cities could do was decide how people would gather."
+     "The choices made by two American cities, Philadelphia and St. Louis, have been studied ever since."
     ],
     "pickHint": "Does this opening tell you how each city did? Or only that two cities made choices?",
     "hint": "Find the sentence that names the two places. Does it say how things turned out for them?",
@@ -389,9 +386,13 @@
     ],
     "answer": "So you watch one choice grow into harm",
     "proof": [
-     "Some doctors warned that a crowd of hundreds of thousands of people, packed shoulder to shoulder, would spread the disease.",
-     "City leaders went ahead.",
-     "Within three days, every hospital bed in the city was full."
+     [
+      "Some doctors warned that a crowd of hundreds of thousands of people, packed shoulder to shoulder, would spread the disease.",
+      "City leaders went ahead."
+     ],
+     [
+      "Within three days, every hospital bed in the city was full."
+     ]
     ],
     "pickHint": "Look at what came first: a warning. Then what did leaders do, and what came within days?",
     "hint": "Find the warning, the leaders' choice, and the first thing that happened after.",
@@ -411,7 +412,9 @@
       "By noon he was shivering, and by night he had a fever."
      ],
      "hint": "What did Dovi choose? What came after, step by step?"
-    }
+    },
+    "proofAll": true,
+    "partNote": "Yes, that is the choice. Now find what came of it."
    }
   },
   {
@@ -423,9 +426,9 @@
    "ask": {
     "q": "Why does the author put St. Louis right after Philadelphia?",
     "choices": [
-     "To show that St. Louis escaped the flu completely",
+     "To show that St. Louis did everything right",
      "To set the two cities side by side",
-     "To start a new topic about business owners"
+     "To show that Philadelphia's leaders were foolish"
     ],
     "answer": "To set the two cities side by side",
     "proof": [
@@ -664,6 +667,40 @@
       "proofAll": true,
       "partNote": "That is one part. Find the other."
      }
+    },
+    {
+     "q": "Why does the first text put you inside the problem?",
+     "choices": [
+      "So the problem feels like your own.",
+      "So you learn what the word barter means.",
+      "So you can picture how money sits in a bank."
+     ],
+     "answer": "So the problem feels like your own.",
+     "proof": [
+      "Imagine you have a basket of apples and you need a pair of shoes.",
+      "If the shoemaker wanted wool instead, you were stuck."
+     ],
+     "pickHint": "Who is the you in the opening? What happens to a reader who has to stand in his shoes?",
+     "hint": "Think about what it does to you when the problem is yours, not someone else's.",
+     "showWhy": "The author says you, not some people. So you feel stuck with your apples, and you see why barter was a problem.",
+     "slot": "t3",
+     "label": "Why inside:",
+     "icon": "what",
+     "kind": "how an opening build shapes the meaning",
+     "twin": {
+      "text": "Picture yourself at the back of a long line at the bakery on Friday morning. Everyone ahead of you is ordering for ten people. The challah is almost gone.",
+      "q": "Why does the author put you in the line?",
+      "choices": [
+       "So you feel the worry as your own",
+       "So you learn how a bakery is run",
+       "So you see why challah costs so much"
+      ],
+      "answer": "So you feel the worry as your own",
+      "proof": [
+       "Picture yourself at the back of a long line at the bakery on Friday morning."
+      ],
+      "hint": "Who is you? Why would an author make you stand there?"
+     }
     }
    ]
   },
@@ -677,7 +714,7 @@
    "alt": "A giant swirl of white clouds over the blue ocean, seen from space.",
    "picAfter": true,
    "unseen": true,
-   "text": "HURRICANE READY: A FAMILY GUIDE. Prepared by a coastal town's emergency office for the families it serves. Read this guide before hurricane season begins on June 1, and keep it where everyone in your home can find it.\n\nPART 2: THE WATER IS THE GREATEST DANGER. In most hurricanes, more people are hurt by water than by wind. Never walk or drive through flood water. Just six inches of moving water can knock a grown man off his feet. Turn around; do not drown.\n\nPART 3: MAKE A KIT. Pack a kit now, before any storm appears, and keep it in a waterproof bin. It should hold:\n1. Water: one gallon for each person for each day, for at least three days.\n2. Food that will not spoil: canned and packaged food, with a manual can opener. Families who keep kosher should pack kosher food, since a shelter may not have any.",
+   "text": "HURRICANE READY: A FAMILY GUIDE. Prepared by a coastal town's emergency office for the families it serves. Read this guide before hurricane season begins on June 1, and keep it where everyone in your home can find it.\n\nPART 1: THE WATER IS THE GREATEST DANGER. In most hurricanes, more people are hurt by water than by wind. Never walk or drive through flood water. Just six inches of moving water can knock a grown man off his feet. Turn around; do not drown.\n\nPART 2: MAKE A KIT. Pack a kit now, before any storm appears, and keep it in a waterproof bin. It should hold:\n1. Water: one gallon for each person for each day, for at least three days.\n2. Food that will not spoil: canned and packaged food, with a manual can opener. Families who keep kosher should pack kosher food, since a shelter may not have any.",
    "asks": [
     {
      "q": "How is this guide built?",
@@ -688,8 +725,8 @@
      ],
      "answer": "In labeled chunks, each telling a family what to do",
      "proof": [
-      "PART 2: THE WATER IS THE GREATEST DANGER.",
-      "PART 3: MAKE A KIT."
+      "PART 1: THE WATER IS THE GREATEST DANGER.",
+      "PART 2: MAKE A KIT."
      ],
      "slot": "g1",
      "label": "Its build:",
@@ -697,7 +734,7 @@
      "kind": "name a build"
     },
     {
-     "q": "What does Part 2 add to the guide?",
+     "q": "What does Part 1 add to the guide?",
      "choices": [
       "It names the worst danger and what to avoid.",
       "It says wind hurts more people than water.",
@@ -709,7 +746,7 @@
       "Never walk or drive through flood water."
      ],
      "slot": "g2",
-     "label": "Part 2:",
+     "label": "Part 1:",
      "icon": "what",
      "kind": "job of a section"
     },
@@ -953,7 +990,8 @@
    "Twin wrong choices about things the twin never mentions replaced (9 twins).",
    "Brooklyn Bridge photo removed: section 1 shows the twisted ribbon, section 3 the sea waves; pictures note rewritten screen by screen.",
    "Long source sentences: kept in the authors' words (splitting would change their style); listed in open.",
-   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied."
+   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
+   "v2 15 Dec 2026: fresh-review must-fixes applied (proof keys, wrong choices, case covers how the build shapes meaning, check numbering)."
   ]
  }
 }

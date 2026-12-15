@@ -5420,7 +5420,7 @@
   "kind": "Story Case",
   "title": "Long Book Builder: Two Disasters, Two Builds",
   "from1": "READ.LIT.L09.02 “Long Book Builder”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -5435,7 +5435,8 @@
    "Every pick needs proof; wrong choices are another section's or the other text's job, a misreading, or ruled out by the text.",
    "Every practice ask has a twin (a new short text, same move) for the boy who missed it twice.",
    "Two build-the-because screens before solved: one for each text's build, each with the exact sentence.",
-   "New case with help (two openings about money: From Barter to Coins and How a Bank Lends), last case alone with no hints (Hurricane Ready, a family guide, compared with the report), tomorrow a news report and a story about the same lost boy."
+   "New case with help (two openings about money: From Barter to Coins and How a Bank Lends), last case alone with no hints (Hurricane Ready, a family guide, compared with the report), tomorrow a news report and a story about the same lost boy.",
+   "v2: fresh-review must-fixes applied: proofs tightened (section 2 evidence, Philadelphia proofAll); contradicted and text-free wrong choices replaced; check text now numbered Part 1-2; case adds 'why put you inside the problem' with twin"
   ],
   "kept": [
    "1.0's place on the path (Grade 8, READ.LIT.L09.02, the top of this ladder).",
