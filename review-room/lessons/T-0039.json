@@ -4,8 +4,8 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 4 step. He reads two accounts of December 17, 1903, the first airplane flight: a diary page told the way Orville Wright might have told it, and a history book. He sorts what only the firsthand account tells, what only the secondhand account tells, and what both tell, and meets the trap: different does not mean wrong. Then the glider contest with help, and a siyum alone.",
  "meta": {
   "jobId": "T-0039",
-  "version": 3,
-  "status": "DRAFT, not reviewed",
+  "version": 4,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "4",
   "unit": "4.6 Reading to learn",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC4511.html (passages c45_avtwo1903, c45_avglide; TEACH and NL lesson); src/U_G4_READ_COMP.html",
    "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "doneLabel": "Your two-accounts card",
  "skill": {
@@ -244,7 +247,7 @@
    "type": "page",
    "pic": "wright-flyer-1903-kitty-hawk",
    "alt": "An old black and white photo of an early airplane lifting off over sand.",
-   "text": "Account 2: From a history book, written long after.\n\nOn December 17, 1903, near Kitty Hawk, North Carolina, Orville Wright made the first flight in an airplane with an engine. It lasted 12 seconds and covered 120 feet. The wind that day blew at more than 20 miles an hour. The brothers took turns and made four flights.",
+   "text": "Account 1 said: \"Twelve seconds later, I came down on the sand.\"\n\nAccount 2: From a history book, written long after.\n\nOn December 17, 1903, near Kitty Hawk, North Carolina, Orville Wright made the first flight in an airplane with an engine. It lasted 12 seconds and covered 120 feet. The wind that day blew at more than 20 miles an hour. The brothers took turns and made four flights.",
    "ask": {
     "q": "Which fact is in BOTH accounts?",
     "choices": [
@@ -254,10 +257,15 @@
     ],
     "answer": "The first flight lasted twelve seconds.",
     "proof": [
-     "It lasted 12 seconds"
+     [
+      "Twelve seconds later, I came down on the sand."
+     ],
+     [
+      "It lasted 12 seconds"
+     ]
     ],
     "pickHint": "Check each fact in Account 1 too. Twelve can be written 12.",
-    "hint": "Find how long the flight lasted in Account 2.",
+    "hint": "Find how long the flight lasted in each account.",
     "slot": "both",
     "fill": "12-second flight",
     "twin": {
@@ -270,10 +278,19 @@
      ],
      "answer": "They rode for three hours.",
      "proof": [
-      "The ride took 3 hours."
+      [
+       "After three long hours"
+      ],
+      [
+       "The ride took 3 hours."
+      ]
      ],
-     "hint": "Check each fact in both accounts. A number can be written as a word."
-    }
+     "hint": "Check each fact in both accounts. A number can be written as a word.",
+     "proofAll": true,
+     "partNote": "Good. Now find it in the other account."
+    },
+    "proofAll": true,
+    "partNote": "Good. Now find the same fact in the other account."
    }
   },
   {
@@ -600,12 +617,18 @@
      ],
      "answer": "The boys danced after the siyum.",
      "proof": [
-      "everyone jumped up to dance",
-      "sang and danced"
+      [
+       "everyone jumped up to dance"
+      ],
+      [
+       "sang and danced"
+      ]
      ],
      "slot": "both",
      "label": "Both",
-     "icon": "glass"
+     "icon": "glass",
+     "proofAll": true,
+     "partNote": "Good. Now find it in the other account."
     },
     {
      "q": "What does Account 1 mostly tell about?",
@@ -701,11 +724,18 @@
     ],
     "answer": "Everyone went out of the building.",
     "proof": [
-     "walked outside"
+     [
+      "We lined up fast and walked outside"
+     ],
+     [
+      "All the boys walked outside"
+     ]
     ],
     "slot": "both",
     "label": "Both",
-    "icon": "glass"
+    "icon": "glass",
+    "proofAll": true,
+    "partNote": "Good. Now find it in the other account."
    },
    {
     "q": "What does Account 2 mostly tell about?",
@@ -747,23 +777,24 @@
  "gates": {
   "g1_skill": 5,
   "g2_learningNotInstructions": 4,
-  "g3_understandsRightAway": 5,
-  "g4_clearWords": 5,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
-  "g7_realTeaching": 3,
-  "g8_fairContent": 5,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 5,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 8 twins with two twins scenes, a build-the-because scene, balanced answer lengths, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
-   "v3 15 Dec 2026: fresh-review must-fixes applied (focus questions in case, last case and tomorrow; two-account question; answer positions varied)."
+   "v3 15 Dec 2026: fresh-review must-fixes applied (focus questions in case, last case and tomorrow; two-account question; answer positions varied).",
+   "15 Dec 2026 (lead): \"in BOTH accounts\" questions (scene 6 and twin, check Q3, tomorrow Q3) now need one proof from each account; scene 6 shows the Account 1 line."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -812,10 +843,6 @@
     "ok": "yes"
    },
    {
-    "q": "What can only Account 1 tell you? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "Which account tells that Binyamin's hands were shaking?",
     "ok": "yes"
    },
@@ -840,6 +867,14 @@
     "ok": "yes"
    },
    {
+    "q": "What does Account 1 mostly tell about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Account 1 mostly tell about?",
+    "ok": "yes"
+   },
+   {
     "q": "Which account shares the writer's own feelings?",
     "ok": "yes"
    },
@@ -849,6 +884,14 @@
    },
    {
     "q": "Which fact is in BOTH accounts?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Account 1 mostly tell about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do both accounts say about when the dancing ended?",
     "ok": "yes"
    },
    {
@@ -862,18 +905,20 @@
    {
     "q": "Which fact is in BOTH accounts?",
     "ok": "yes"
+   },
+   {
+    "q": "What does Account 2 mostly tell about?",
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "The 'I can' says 'what each one focuses on', but the case (scene 12), the last case (scene 14) and tomorrow never ask a 'focus' question (the case card even has a 'Focus' slot). Add one question to each: 'What does Account 1 mostly tell about?' with real, tempting choices (what he felt / the numbers / what came after).",
-   "Last case and tomorrow are fixed three-way 'Only firsthand / Only secondhand / Both' questions in the same order, so a boy can find the answer by matching one word in a single account without comparing; add a question that needs both accounts (a fact written two ways, like 'twelve' and '12') in the last case."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "'Only firsthand/secondhand' questions: the one proof sentence shows the fact is in one account, not that it is missing from the other; add a note or a second tap for 'it is not in Account 2'.",
-   "Right choice is first in almost every question; vary position.",
-   "Account 1 of the Wright flight is an imagined diary; it is honestly labelled, keep that label on screen.",
-   "Kodesh touches for a rebbe: siyum on Berachos and dancing, sukkah walls (twin); no Shabbos melacha."
+   "The glider-contest picture order is still open (paper airplane stands in).",
+   "Check Q1 proof 'my feet hurt' should match the text case 'My feet hurt'."
   ],
-  "notes": "Accurate facts, honest labelling of the made-up diary, and a good 'different is not wrong' step. The independent proof leaves out the focus part of the skill. Pictures judged from alt text only."
+  "notes": [
+   "Every BOTH question now needs one proof tap from each account, and each proof is in the text shown.",
+   "Firsthand/secondhand/both and 'different is not wrong' are taught fairly."
+  ]
  }
 }

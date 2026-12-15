@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0036",
   "version": 2,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
   "unit": "8.x Read to Learn: how texts are built",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC68H3.html (line 278, rebuilt as a One Bite lesson); packs/ReadMore.html (line 2026)",
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 2,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can compare how two texts are built, and explain how each build shapes what the text means, and prove it with the text.",
@@ -839,16 +842,30 @@
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
+  "g6_flow": 5,
   "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 4,
+  "g9_graphics": 3,
   "g10_interesting": 4,
   "g11_connection": 5,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 1,
+  "scoredVersion": 2,
   "date": "2026-12-15",
+  "fixedAfterScoring": [
+   "Sections 6/7: 'Share every failure openly...' and 'A failure that is hidden teaches no one.' now count as proof.",
+   "Sections 6/7: absurd wrong choices replaced (one true but weaker: the collapse was filmed; one a misreading of rule 3).",
+   "Choice lengths balanced in sections 4-7, all of Two Cities, the new case and the last case.",
+   "Because split in two: one for the report (proof: the ending in section 1) and one for Two Cities (proof: 'St. Louis acted differently.').",
+   "Tomorrow Q2 now asks what the story gives that the news report does not, and its proof includes 'Then, far below, he heard voices.'",
+   "Hints that pointed at the proof rewritten to teach the move (St. Louis, the ending, sections 6/7, both new-case asks).",
+   "Section 2: 'The thin deck looked graceful, and it cost far less to build.' now counts as proof.",
+   "Twin wrong choices about things the twin never mentions replaced (9 twins).",
+   "Brooklyn Bridge photo removed: section 1 shows the twisted ribbon, section 3 the sea waves; pictures note rewritten screen by screen.",
+   "Long source sentences: kept in the authors' words (splitting would change their style); listed in open.",
+   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
+   "v2 15 Dec 2026: fresh-review must-fixes applied (proof keys, wrong choices, case covers how the build shapes meaning, check numbering)."
+  ],
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -856,9 +873,12 @@
     "ok": "yes"
    },
    {
+    "q": "What job does the middle section do?",
+    "ok": "yes"
+   },
+   {
     "q": "Why does section 2 tell so much about how the bridge was made?",
-    "ok": "no",
-    "note": "The key accepts any one of four sentences, but 'The thin deck looked graceful, and it cost far less to build.' and 'Some engineers questioned the design...' alone do not show it is evidence for the cause. Keep the deck-choice and truss-comparison sentences only."
+    "ok": "yes"
    },
    {
     "q": "Why does the text describe the walls?",
@@ -898,8 +918,7 @@
    },
    {
     "q": "Why does the author tell Philadelphia's part step by step, in order?",
-    "ok": "no",
-    "note": "The key accepts any one of three sentences; 'City leaders went ahead.' alone does not show one choice growing into harm. Make it proofAll: the warning/choice sentence plus 'Within three days, every hospital bed in the city was full.'"
+    "ok": "yes"
    },
    {
     "q": "Why tell it in order, step by step?",
@@ -922,14 +941,6 @@
     "ok": "yes"
    },
    {
-    "q": "How is the report built, and why? Say it with proof.",
-    "ok": "yes"
-   },
-   {
-    "q": "How is Two Cities built, and why? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "How does From Barter to Coins begin?",
     "ok": "yes"
    },
@@ -946,11 +957,19 @@
     "ok": "yes"
    },
    {
+    "q": "Why does the first text put you inside the problem?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the author put you in the line?",
+    "ok": "yes"
+   },
+   {
     "q": "How is this guide built?",
     "ok": "yes"
    },
    {
-    "q": "What does Part 2 add to the guide?",
+    "q": "What does Part 1 add to the guide?",
     "ok": "yes"
    },
    {
@@ -966,32 +985,14 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Case (scene 16): both asks only name an opening build (inside a problem; question then corrects a mistake). The 'I can' also needs how each build shapes the meaning. Add one ask: 'Why does the first text put you inside the problem?' (so the problem feels like yours) with the proof sentence.",
-   "Scene 4 and scene 9 proof keys: see proof checks. Remove the sentences that do not prove the answer alone, or set proofAll.",
-   "Scene 8: wrong choice 'explains how doctors fought the flu with a vaccine' is contradicted by the text ('There were no flu vaccines in 1918'); replace with 'It tells how many died in each city'. Scene 8 proof list also accepts 'What cities could do was decide how people would gather.' which does not show the results are saved; keep the two-cities sentence only."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 10 wrong choices 'St. Louis escaped the flu completely' (the text says it did not) and 'a new topic about business owners' are easy to rule out; use 'To show St. Louis did everything right' and 'To show Philadelphia's leaders were foolish'.",
-   "Check text starts at 'PART 2' with no Part 1: make it clear it is an excerpt, or number it from 1.",
-   "Scene 6 wrong choice 'the traffic on it was too heavy' is text-free.",
-   "Scene 5 picture (open sea waves) and scene 10 (empty theater seats) are loose fits; alt text is true.",
-   "Kodesh touches for a rebbe: sefer Torah cover, gabbai and Shabbos in the review, sukkah in a twin, the kosher-food line in the hurricane guide, 'houses of worship' closed in 1918 (check wording)."
+   "Hook and tip pictures: a red suspension bridge (not the Tacoma bridge) and a twisted ribbon stand in; add 'a different bridge' to the alt or order the real pictures.",
+   "Check Q1 is the longest-choice answer; shorten it."
   ],
-  "notes": "Ambitious, true and well built: two real texts, real compare of builds and endings, strong traps. Weak: the new-text case never asks how the build shapes the meaning, and two proof keys accept half-proofs.",
-  "fixedAfterScoring": [
-   "Sections 6/7: 'Share every failure openly...' and 'A failure that is hidden teaches no one.' now count as proof.",
-   "Sections 6/7: absurd wrong choices replaced (one true but weaker: the collapse was filmed; one a misreading of rule 3).",
-   "Choice lengths balanced in sections 4-7, all of Two Cities, the new case and the last case.",
-   "Because split in two: one for the report (proof: the ending in section 1) and one for Two Cities (proof: 'St. Louis acted differently.').",
-   "Tomorrow Q2 now asks what the story gives that the news report does not, and its proof includes 'Then, far below, he heard voices.'",
-   "Hints that pointed at the proof rewritten to teach the move (St. Louis, the ending, sections 6/7, both new-case asks).",
-   "Section 2: 'The thin deck looked graceful, and it cost far less to build.' now counts as proof.",
-   "Twin wrong choices about things the twin never mentions replaced (9 twins).",
-   "Brooklyn Bridge photo removed: section 1 shows the twisted ribbon, section 3 the sea waves; pictures note rewritten screen by screen.",
-   "Long source sentences: kept in the authors' words (splitting would change their style); listed in open.",
-   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
-   "v2 15 Dec 2026: fresh-review must-fixes applied (proof keys, wrong choices, case covers how the build shapes meaning, check numbering)."
+  "notes": [
+   "Two texts are compared on opening, middle and ending, with the meaning question each time; the last case uses a third build.",
+   "Facts about Tacoma and 1918 are all in the text."
   ]
  }
 }

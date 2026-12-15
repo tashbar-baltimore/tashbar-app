@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0034",
   "version": 2,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "6",
   "unit": "6.x Read to Learn: how texts are built",
@@ -19,7 +19,10 @@
    "sourceFile": "packs/ReadMore.html (line 1696); packs/KindsMore2.html (line 446)",
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 2,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can explain why an author put a sentence or paragraph where it is, and how it fits the whole text, and prove it with the text.",
@@ -714,19 +717,29 @@
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
+  "g6_flow": 5,
   "g7_realTeaching": 4,
-  "g8_fairContent": 3,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
-  "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g11_connection": 5,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 1,
+  "scoredVersion": 2,
   "date": "2026-12-15",
-  "wrongAnswers": [
-   "Last article (check) Q1 'What job does the first paragraph do?': 'It explains how the diaphragm pulls air in.' is also true of paragraph 1 ('A muscle under your lungs, called the diaphragm, pulled down, and air rushed in'), so the marked answer is not the only right one."
+  "fixedAfterScoring": [
+   "1. Because 'why' no longer cites Japan: California and Eretz Yisroel are two examples of one kind of edge.",
+   "2. Right choices reworded as conclusions: last-sentence ask ('It takes you back to the start of the article.') and the because tile ('It opens by asking, and every part after that explains').",
+   "3. Dead Sea ask changed so it needs only its own page: why add Eretz Yisroel after California (close to home); hints and showWhy to match.",
+   "4. Right choices no longer the longest: balanced in the fingernails, plans-section, Eretz Yisroel, 1927, GPS, ending, new case, last case and tomorrow asks.",
+   "5. Wrong choices never in the text rewritten (tsunami, ending, GPS, last case, tomorrow, and the twins: cake, whale, candles, geese, bike, winds, ice, Mendy, homework).",
+   "6. GPS proof: proofAll with two groups (the question, the result) and a partNote.",
+   "7. Plans-section hint teaches the move (count the paragraphs that start the same way, then look back for the warning) without naming the sentence.",
+   "8. Review picture now a snow shovel in a cleared path (no father); picAfter kept.",
+   "9. index-T-0034 open: 'Grade 6-8 typed sentence: waits on a player change.'",
+   "v2 15 Dec 2026: fresh-review must-fixes applied (check Q1, Eretz Yisroel link, ending claim softened, picture, middle question)."
   ],
+  "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "How does stanza 2 link to stanza 1?",
@@ -754,8 +767,7 @@
    },
    {
     "q": "California already gave an example. Why does the author add Eretz Yisroel?",
-    "ok": "no",
-    "note": "The proof sentences show a second example, not why it was added; 'close to home' is not in the text (and Eretz Yisroel is not close to home for a Baltimore reader). The purpose the text supports is the link to the uncle in Yerushalayim from the opening."
+    "ok": "yes"
    },
    {
     "q": "Why does the author add the lake behind the yeshiva?",
@@ -790,7 +802,11 @@
     "ok": "yes"
    },
    {
-    "q": "How is the whole article built? Say it with proof.",
+    "q": "What job does the last sentence do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job do the first two sentences do?",
     "ok": "yes"
    },
    {
@@ -799,6 +815,10 @@
    },
    {
     "q": "What job does the last sentence do for the whole article?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the last sentence do?",
     "ok": "yes"
    },
    {
@@ -818,33 +838,22 @@
     "ok": "yes"
    },
    {
+    "q": "What job does the second paragraph do?",
+    "ok": "yes"
+   },
+   {
     "q": "What job does the last paragraph do?",
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Check Q1: rewrite the wrong choice 'It explains how the diaphragm pulls air in' so it is false of paragraph 1 (e.g. 'It explains why polio patients need help'), or ask 'Why does the author start with the reader's own breath?' with the proof 'You did not have to think about it.' so that the mark is the only right one.",
-   "Scene 6 ask: 'close to home' is unsupported. Change the right choice to 'To link the article back to Yoni's uncle in Yerushalayim' with proof 'Yoni Kaplan's uncle in Yerushalayim ...' plus 'Eretz Yisroel has one too.' (proofAll), and drop the claim that readers 'care about' it.",
-   "Scene 10: the ending line 'has moved a little every year since the time of Dovid HaMelech' is a historical/kodesh claim the lesson never supports; soften to 'for thousands of years' or send to a rebbe before it is live."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Case picture 'united-nations-headquarters' is a real institution's building for an article on earthquake-proof buildings; use a neutral city or bridge picture.",
-   "Tomorrow and the check ask only about openings and endings; add one question about a middle paragraph or sentence (why it is placed where it is).",
-   "Scene 4 twin wrong choice 'a piano is as big as a whale' is silly; scene 14 Q1 'stay in an open field' is a rule the text does not give.",
-   "Kodesh touches for a rebbe: Dovid HaMelech, Yerushalayim and Eretz Yisroel, Motzei Shabbos, shul, Shabbos candles, the Yarden valley."
+   "Last article Q3: the proof shows the danger but not 'sets up what comes next'; add the 'Now imagine' lead-in or reword the choice.",
+   "Typed one-sentence step for Grade 6 waits on a player change (listed in open)."
   ],
-  "notes": "Excellent, true and engaging earthquake article with a real step up (why a part is where it is) and good traps. Fix the one ambiguous check answer and the unsupported 'close to home'.",
-  "fixedAfterScoring": [
-   "1. Because 'why' no longer cites Japan: California and Eretz Yisroel are two examples of one kind of edge.",
-   "2. Right choices reworded as conclusions: last-sentence ask ('It takes you back to the start of the article.') and the because tile ('It opens by asking, and every part after that explains').",
-   "3. Dead Sea ask changed so it needs only its own page: why add Eretz Yisroel after California (close to home); hints and showWhy to match.",
-   "4. Right choices no longer the longest: balanced in the fingernails, plans-section, Eretz Yisroel, 1927, GPS, ending, new case, last case and tomorrow asks.",
-   "5. Wrong choices never in the text rewritten (tsunami, ending, GPS, last case, tomorrow, and the twins: cake, whale, candles, geese, bike, winds, ice, Mendy, homework).",
-   "6. GPS proof: proofAll with two groups (the question, the result) and a partNote.",
-   "7. Plans-section hint teaches the move (count the paragraphs that start the same way, then look back for the warning) without naming the sentence.",
-   "8. Review picture now a snow shovel in a cleared path (no father); picAfter kept.",
-   "9. index-T-0034 open: 'Grade 6-8 typed sentence: waits on a player change.'",
-   "v2 15 Dec 2026: fresh-review must-fixes applied (check Q1, Eretz Yisroel link, ending claim softened, picture, middle question)."
+  "notes": [
+   "Strong 'why is this sentence here' teaching; the Yoni thread ties opening to ending and the last case shows it alone.",
+   "Wrong choices are tempting true-but-weaker readings."
   ]
  }
 }

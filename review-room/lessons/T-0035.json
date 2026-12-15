@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0035",
   "version": 3,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "7.x Read to Learn: how texts are built",
@@ -19,7 +19,10 @@
    "sourceFile": "src/U_G7_READ_LIT.html (line 157); older version src/CoreDataC68H8.html (line 12)",
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 3,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can explain how each major section of a text adds to the whole and to its ideas, and prove it with the text.",
@@ -774,8 +777,8 @@
   "why": "Seeing an article as sections with jobs is how a strong reader keeps a long text in his head. A short daily round (one article cut into sections, name each section's job, tap the proof) keeps it sharp, mixed with the Grade 6 and Grade 8 steps."
  },
  "gates": {
-  "g1_skill": 5,
-  "g2_learningNotInstructions": 5,
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
@@ -783,12 +786,23 @@
   "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 5,
+  "g10_interesting": 4,
   "g11_connection": 5,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 3,
   "date": "2026-12-15",
+  "fixedAfterScoring": [
+   "Section 3 start: right choice now says the groups lived side by side (the text says 'in many areas', not every town).",
+   "Section 3 next paragraph and the ending: absurd wrong choices replaced; one is now true but weaker (the name of the test; how young the Pioneers were).",
+   "Section 3 last paragraph: 'who paid for the vaccine' replaced with a choice the text rules out (the work took only a few days).",
+   "Choice lengths balanced: right choices shortened, wrong ones lengthened (section 1, section 3, ending, last case, because).",
+   "Twin wrong choices about things the twin never mentions replaced with true-but-not-the-answer or ruled-out choices (11 twins).",
+   "Because: answer is now 'built to answer one big question, step by step', which the question sentence proves; 'Here was the problem.' replaced by a detail tile.",
+   "Hints that pointed at the proof ('starts with But', 'the word Because', 'first word of paragraph 3') rewritten to teach the move.",
+   "Tomorrow Q2: right choice reworded as a conclusion (the facts come from careful study).",
+   "v3 15 Dec 2026: fresh-review must-fixes applied (check, case and tomorrow wrong choices, tomorrow ending question, picture, numbers)."
+  ],
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -864,10 +878,6 @@
     "ok": "yes"
    },
    {
-    "q": "How is the whole article built? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "Paragraph 1 tells Caesar's problem. What job does paragraph 2 do?",
     "ok": "yes"
    },
@@ -877,6 +887,10 @@
    },
    {
     "q": "What job does paragraph 3 do in the article?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the second sentence do?",
     "ok": "yes"
    },
    {
@@ -898,31 +912,20 @@
    {
     "q": "Why does the article add the paragraph about the scientist?",
     "ok": "yes"
+   },
+   {
+    "q": "What job does the last paragraph do?",
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Last article (check) Q1, Q2, Q3: most wrong choices are contradicted by the text a boy has just read ('tells which doctor was right', 'working together as partners' vs 'disagreed sharply'; 'shows that Salk won the argument'; 'names a winner: Salk alone'; 'asks a new question for the next article'). A boy can pass by elimination. Replace with true-but-weaker readings, e.g. Q1 'It tells how each vaccine was made', Q3 'It shows how many countries are free of polio'.",
-   "Case (scene 15) Q2 wrong choices 'It proves his code could never be broken' (contradicted) and 'It gives one more way to send secret letters' (not in text) are silly; use 'It repeats the danger from paragraph 1' and 'It tells how Caesar's officers read the letters'.",
-   "nextDay Q1 and Q2: 'tells where bees live' and 'tells what bees eat in the spring' are text-free; 'To ask a new question about bees' is silly. Use tempting readings, e.g. Q2 'To explain how the dance works' and 'To show that bees can win a Nobel Prize'. Add one question about the last paragraph's job (link back to the opening) so tomorrow covers how the sections build the whole."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 9 wrong choices 'each child needed only one shot' and 'work took only a few days' contradict the paragraph; the picture (a rebbe with a tzedakah box) does not match the March of Dimes; use a polio-era picture.",
-   "Scene 5 wrong choice 'results of the trial, town by town' is silly.",
-   "Scene 13 wrong choice 'Two scientists compared side by side' is weak; the right choice is the longest of three.",
-   "Check facts to confirm: '40,000 nurses and about 200,000 volunteers' (sources give about 64,000 school personnel and 220,000 volunteers); '80 to 90 percent' is stated as 'strongest results', fine.",
-   "Kodesh touches: sukkah, siyum and davening in twins; none in the article itself."
+   "Scene 6 and others: five-line proofs are accepted one at a time; mark the best two in the key.",
+   "Typed sentence for Grades 6 to 8 waits on a player change."
   ],
-  "notes": "The best lesson of this batch: real, true history, every section's job taught, strong watch-me and links, answers need the text. Weak only in the check, case and tomorrow decoys.",
-  "fixedAfterScoring": [
-   "Section 3 start: right choice now says the groups lived side by side (the text says 'in many areas', not every town).",
-   "Section 3 next paragraph and the ending: absurd wrong choices replaced; one is now true but weaker (the name of the test; how young the Pioneers were).",
-   "Section 3 last paragraph: 'who paid for the vaccine' replaced with a choice the text rules out (the work took only a few days).",
-   "Choice lengths balanced: right choices shortened, wrong ones lengthened (section 1, section 3, ending, last case, because).",
-   "Twin wrong choices about things the twin never mentions replaced with true-but-not-the-answer or ruled-out choices (11 twins).",
-   "Because: answer is now 'built to answer one big question, step by step', which the question sentence proves; 'Here was the problem.' replaced by a detail tile.",
-   "Hints that pointed at the proof ('starts with But', 'the word Because', 'first word of paragraph 3') rewritten to teach the move.",
-   "Tomorrow Q2: right choice reworded as a conclusion (the facts come from careful study).",
-   "v3 15 Dec 2026: fresh-review must-fixes applied (check, case and tomorrow wrong choices, tomorrow ending question, picture, numbers)."
+  "notes": [
+   "The polio article is built section by section with a link question each time; the train tip carries the idea.",
+   "The case and last article test section jobs alone."
   ]
  }
 }

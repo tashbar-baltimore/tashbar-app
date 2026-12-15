@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0032",
   "version": 3,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "4",
   "unit": "4.5 Read to Learn",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC457.html (lines 93, 180, 249)",
    "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 3,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell how a part of an article is built (time order, cause and effect, compare, or problem and solution) and prove it with the words that show it.",
@@ -687,19 +690,24 @@
  "gates": {
   "g1_skill": 4,
   "g2_learningNotInstructions": 4,
-  "g3_understandsRightAway": 3,
-  "g4_clearWords": 3,
-  "g5_noConfusion": 3,
-  "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 3,
   "date": "2026-12-15",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, hints that teach the move instead of pointing at the proof.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "v3 15 Dec 2026: fresh-review must-fixes applied (two-part proofs, split text, build-it wording, cause and effect covered, wrong choices)."
+  ],
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -711,7 +719,19 @@
     "ok": "yes"
    },
    {
-    "q": "Farming in the Negev starts like this. What plan is this part built on?",
+    "q": "How is this part built?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is this part built?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is this part built?",
+    "ok": "yes"
+   },
+   {
+    "q": "What plan is this part built on?",
     "ok": "yes"
    },
    {
@@ -720,19 +740,42 @@
    },
    {
     "q": "How is this paragraph built?",
-    "ok": "no",
-    "note": "Several 'How is this paragraph built?' questions have a proof that does not show the answer alone: scene 9 (compare; 'Over the desert, the sky is usually clear' needs the Baltimore sentence too) and its twin ('On the farm, the only sound at night is the crickets.' needs the city sentence), scene 14 case ('your feet sink with every step.' shows only the problem, not the solution) and its twin ('Ice on the sidewalk makes people slip and fall.' shows only the problem). Make each proofAll with both sentences."
-   },
-   {
-    "q": "This paragraph has the word but. Is most of it built as a compare?",
     "ok": "yes"
    },
    {
-    "q": "This part has the word but. Is it built as a compare?",
+    "q": "How is this paragraph built?",
     "ok": "yes"
    },
    {
-    "q": "How is the part about desert floods built? Say it with proof.",
+    "q": "How is this paragraph built?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is this paragraph built?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is this paragraph built?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is this paragraph built?",
+    "ok": "yes"
+   },
+   {
+    "q": "What plan is most of it built on?",
+    "ok": "yes"
+   },
+   {
+    "q": "What plan is most of this part built on?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is this paragraph built?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is this paragraph built?",
     "ok": "yes"
    },
    {
@@ -744,6 +787,10 @@
     "ok": "yes"
    },
    {
+    "q": "How is this paragraph built?",
+    "ok": "yes"
+   },
+   {
     "q": "Besides saving water, how do the spines help?",
     "ok": "yes"
    },
@@ -752,28 +799,19 @@
     "ok": "yes"
    },
    {
-    "q": "Why does the baker poke holes in the dough?",
+    "q": "One sentence says why the baker pokes holes. What plan is that sentence built on?",
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 9 Q and twin, scene 14 Q1 and twin: each proof is only one half of a two-part structure (compare needs both sides, problem and solution needs both parts). Set proof to both sentences with proofAll and a partNote.",
-   "Scene 4 text is about 125 words; the Grade 4 limit is about 90. Split it over two screens (washes and wadis / the flood), with the question on the second.",
-   "Scene 12 (build it) 'How is the part about desert floods built?' is ambiguous: scene 5 (flood safety rules) is also about desert floods and is problem and solution. Say 'the part about why the dry riverbed floods (scene 4)', and also accept 'But when a storm comes, water ... pours into the same low path.' as proof.",
-   "The last case, check and tomorrow never ask for cause and effect, one of the four structures in the 'I can' (case: problem and solution; check: compare; tomorrow: time order; tomorrow Q2 is a detail question, not a structure). Change one of them (for example make tomorrow's Q2 'The baker pokes holes so the dough stays flat: what plan is that?' cause and effect) so all four are used alone.",
-   "Scene 6 ask starts 'Farming in the Negev starts like this.' which is confusing; ask 'What plan is this part built on?'. Silly wrong choices (text-free): scene 4 and twin 'Time order: what a hiker does first', 'a frog's day'; scene 5 'one hiker's desert trip'; scene 6 'a farmer's day'; scene 7 'steps to build a sprinkler'; scene 14 'two kinds of camels'; check Q1 'how a cactus grows, year by year' and 'how to grow a cactus at home'; tomorrow 'matzah and challah', 'how to fix a burned matzah', 'easier to carry to the store'. Replace with plans a careless reader could believe from sentences on the page."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 10: one 'No' among two 'Yes' choices is guessable by shape; ask 'What plan is most of it built on?' with four plan names.",
-   "Check Q2 (tap the clue word) has no proof check or choices; fine, but 'instead' is also the only clue in the tip: make the clue word a tap in the text.",
-   "Pictures: scene 6 map and scene 5 river are fine; no picture gives an answer away.",
-   "Kodesh touches for a rebbe: tomorrow's matzah article (cold water into flour, rolling, holes, 'less than eighteen minutes' from first water to oven) must be checked by a rebbe for halacha and wording; also Eretz Yisroel map, shul, yeshiva, Shabbos table picture."
+   "Last article Q1: the paragraph also has a cause-effect line and a problem-solution line; ask 'How is most of this paragraph built?' so only compare fits.",
+   "Check Q1 and case Q1: two pieces are needed, so set proofAll with a partNote.",
+   "The Negev pepper-field picture order is still open (drip hose photo stands in)."
   ],
-  "notes": "Good desert content and a real step up from linking; true facts about drip irrigation and the Negev. Weak: half-proofs, one overlong text, and the last cases miss cause and effect.",
-  "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, hints that teach the move instead of pointing at the proof.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "v3 15 Dec 2026: fresh-review must-fixes applied (two-part proofs, split text, build-it wording, cause and effect covered, wrong choices)."
+  "notes": [
+   "Four plans are taught with clue words and the clue-word trap (but) is practiced; the whole-part question is asked in every scene.",
+   "Wrong choices are real other plans."
   ]
  }
 }
