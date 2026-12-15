@@ -4,7 +4,7 @@
  "NOTE": "Story Case, upper-grade form. Skill: prove an answer with the story's exact words (RL.5.1). He reads the opening of a real Grade 5 library chapter book. Some answers the story says outright; most it only shows. Each question is pick-and-prove: he picks the answer (said in other words than the story), then taps the exact story words that prove it. A tap on words that are only about the same thing, but do not prove the answer, is a miss.",
  "meta": {
   "jobId": "T-0004",
-  "version": 2,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L06.06",
@@ -19,7 +19,7 @@
   "pathPosition": "after READ.COMP.L06.01 Read Between the Lines",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-14"
+  "lastChanged": "2026-12-15"
  },
  "skill": {
   "iCan": "I can prove my answer with the story's exact words, both when the story says it outright and when I have to work it out from clues.",
@@ -215,8 +215,8 @@
      "q": "How does Zeidy feel about the tower?",
      "choices": [
       "He is impressed by it.",
-      "He does not like it at all.",
-      "He wants to knock it down."
+      "He is unhappy: he frowned at it.",
+      "He thinks the tower of blocks is too tall."
      ],
      "answer": "He is impressed by it.",
      "proof": [
@@ -508,9 +508,9 @@
     {
      "q": "What is Avrumi's project on?",
      "choices": [
-      "The weather",
+      "His brother Yossi",
       "A volcano",
-      "Rivers"
+      "Note cards"
      ],
      "answer": "A volcano",
      "proof": [
@@ -524,11 +524,11 @@
     {
      "q": "How does Avrumi feel at the start?",
      "choices": [
-      "Bored with his project",
-      "Nervous in front of the class",
+      "Excited to show his poster",
+      "Nervous in front of class",
       "Angry at his brother"
      ],
-     "answer": "Nervous in front of the class",
+     "answer": "Nervous in front of class",
      "proof": [
       "His ears turned red",
       "dropped two",
@@ -578,7 +578,7 @@
     "choices": [
      "He does not like what Ima made",
      "He forgot his sandwich at home",
-     "He already ate it at recess"
+     "Shloimy took his sandwich"
     ],
     "answer": "He forgot his sandwich at home",
     "proof": [
@@ -618,24 +618,132 @@
   "why": "Short daily 'show, don't tell' cards (a few lines, pick and prove) mixed with earlier Grade 5 skills."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 5,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 5,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 5,
+  "g12_independentProof": 4,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 4,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Where was Moshe's siddur?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Tzvi Hirsch think of Ima's plan?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Shmuli think of Abba's idea?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Reb Shimon feel about the box?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Zeidy feel about the tower?",
+    "ok": "yes"
+   },
+   {
+    "q": "When did Binyamin find out how these legs work?",
+    "ok": "yes"
+   },
+   {
+    "q": "When did Eli first learn about herons?",
+    "ok": "yes"
+   },
+   {
+    "q": "How do the boys feel when Reb Shimon goes quiet?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the class feel when Rebbe reads the note?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Reb Shimon really feeling, under the quiet look?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Abba really feeling under his smile?",
+    "ok": "yes"
+   },
+   {
+    "q": "Where will the boys spend Shabbos?",
+    "ok": "yes"
+   },
+   {
+    "q": "Where will the boys sleep tonight?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did Ima pack Shabbos food for a work trip? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Has anyone opened this box lately?",
+    "ok": "yes"
+   },
+   {
+    "q": "Has anyone used this jar lately?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Yehuda take so long to pick?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Yaakov take so long at the prize table?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Avrumi's project on?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Avrumi feel at the start?",
+    "ok": "yes"
+   },
+   {
+    "q": "What has changed for Avrumi by the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the problem with Yehuda's lunch?",
+    "ok": "yes"
+   },
+   {
+    "q": "What kind of friend is Shloimy?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 4: choice 'He is afraid of the storm' is about a storm the page never mentions; replace with a text-based guess, e.g. 'He thinks Ima is right to pack so much'.",
+   "Scene 5: choice 'He wants to eat it now' is silly; replace with a tempting reading, e.g. 'He is angry that the box is in the way' (eyebrow trap).",
+   "Scene 6: choice 'In school, that week' (and twin 'From a book in school this week') is about something the text never mentions; use 'From Dovid, who asked the question'.",
+   "Scene 7: 'Proud of their painting' is not in this page (only scraping); use 'Pleased that the work is nearly done'. Scene 8: 'Angry at the boys for being slow' is never in the text; use 'Calm, because the storm is small'.",
+   "Scene 13 case Q2 'scared of being up in the dark, dusty attic' and last case Q3 'gives up and sits down / asks the teacher for help' are text-free silly choices; replace with real misreadings from the text. Tomorrow Q2 'Selfish with his food' / 'Loud and bossy' are silly; make one 'Kind, but only because he is hungry too'-style real misreading."
+  ],
+  "shouldFix": [
+   "Several sentences run 22-27 words (scenes 4, 5, 6, 13); split them.",
+   "Last case covers stated + feeling + change but never needs the 'work it out from two clues' pair; tomorrow Q1 is stated, only Q2 inferred.",
+   "Kodesh touch: Shabbos candles/boat trip on Friday morning and radio contact on Shabbos eve (pikuach nefesh) for a rebbe; nothing treated as ordinary melacha."
+  ],
+  "notes": "Strong, airtight watch-me and twins. Weakness is decoys about things the text never mentions. Pictures judged from alt text only."
  }
 }

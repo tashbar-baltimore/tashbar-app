@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2 step of the 'How texts are built' ladder. He reads a real library fact page about birds in winter and uses its text tools: headings to find the right part, bold words and the word box to learn a word, captions to learn about a picture. Page text uses three small marks the player draws: a line starting '# ' is a heading, a line starting '^ ' is a caption, *word* is a bold word.",
  "meta": {
   "jobId": "T-0030",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -111,13 +111,14 @@
     "answer": "a bird and her eggs",
     "proof": [
      "A robin makes a nest.",
-     "She lays blue eggs.",
-     "She sits on them."
+     "She lays blue eggs."
     ],
     "pickHint": "All about means what every line tells about. Who is in every line?",
-    "hint": "Find a line that tells what the robin does.",
+    "hint": "Find a line that tells who the page is about, and a line that tells what she does.",
     "showWhy": "Every line is about the robin and her eggs. Blue and warm are small parts.",
-    "kind": "review (Grade 1): main topic"
+    "kind": "review (Grade 1): main topic",
+    "proofAll": true,
+    "partNote": "Good. Now find what she lays."
    }
   },
   {
@@ -172,7 +173,7 @@
    "type": "page",
    "pic": "t2c-cardinal-on-snowy-branch",
    "alt": "A red cardinal sits on a thin branch while snow falls.",
-   "text": "# Food for Birds\n\nCardinals love sunflower seeds. Blue jays love nuts. Wrens eat bugs.\n\n^ A cardinal in snow.",
+   "text": "# Food for Birds\n\nCardinals love big seeds. Blue jays love nuts. Wrens eat bugs.\n\n^ A cardinal in snow.",
    "ask": {
     "q": "What does a cardinal love to eat?",
     "choices": [
@@ -182,15 +183,15 @@
     ],
     "answer": "one kind of seed",
     "proof": [
-     "Cardinals love sunflower seeds."
+     "Cardinals love big seeds."
     ],
     "pickHint": "The heading says this part is about food. Each bird has its own food.",
     "hint": "Find the line that names the cardinal's food.",
-    "showWhy": "Cardinals love sunflower seeds. Nuts are for blue jays. Bugs are for wrens.",
+    "showWhy": "Cardinals love big seeds. Nuts are for blue jays. Bugs are for wrens.",
     "kind": "right there, found with the heading",
     "twin": {
-     "text": "# Pond Food\n\nDucks eat plants. Herons eat fish. Frogs eat bugs.",
-     "q": "What does a heron eat?",
+     "text": "# Pond Food\n\nDucks eat plants. Birds with long legs eat fish. Frogs eat bugs.",
+     "q": "What do the birds with long legs eat?",
      "choices": [
       "food that swims",
       "green plants, like ducks",
@@ -198,9 +199,9 @@
      ],
      "answer": "food that swims",
      "proof": [
-      "Herons eat fish."
+      "Birds with long legs eat fish."
      ],
-     "hint": "Each animal has its own food. Find the heron's food."
+     "hint": "Each animal has its own food. Find the long-legged birds' food."
     }
    }
   },
@@ -252,49 +253,49 @@
    "type": "page",
    "pic": "t2c-blue-jay-on-branch",
    "alt": "A blue jay with a white chest sits on a bare branch.",
-   "text": "# Keep Birds Safe\n\nA *hawk* hunts small birds. Blue jays yell when a hawk is near.",
+   "text": "# Keep Birds Safe\n\nA *hawk* hunts birds. Blue jays yell if a hawk is near. Then small birds hide.",
    "ask": {
     "q": "Why do blue jays yell when a hawk is near?",
     "choices": [
      "to warn the others",
-     "to call the hawk to come",
-     "to tell the hawk to go"
+     "to tell the hawk where the nest is",
+     "to call the other jays to eat"
     ],
     "answer": "to warn the others",
     "proof": [
      [
-      "A *hawk* hunts small birds."
+      "Blue jays yell if a hawk is near."
      ],
      [
-      "Blue jays yell when a hawk is near."
+      "Then small birds hide."
      ]
     ],
     "proofAll": true,
-    "partNote": "Good. Now find what the blue jays do.",
-    "pickHint": "Hawk is a bold word. What does a hawk do to little birds?",
-    "hint": "Read what a hawk does. Then read when the jays yell.",
-    "showWhy": "A hawk hunts small birds. The jays yell to warn the others.",
+    "partNote": "Good. Now find what the small birds do.",
+    "pickHint": "Hawk is a bold word. What do the small birds do after the jays yell?",
+    "hint": "Read when the jays yell. Then read what the small birds do.",
+    "showWhy": "The jays yell when a hawk is near. Then small birds hide. So the yell warns the others.",
     "kind": "bold word helps the meaning",
     "twin": {
-     "text": "A fox hunts hens. The dog barks when a fox is near.",
+     "text": "A fox hunts hens. The dog barks if a fox is near. Then the hens run in.",
      "q": "Why does the dog bark when a fox is near?",
      "choices": [
       "to keep the hens safe",
       "to call the fox over",
-      "to scare the hens"
+      "to tell the fox where the hens are"
      ],
      "answer": "to keep the hens safe",
      "proof": [
       [
-       "A fox hunts hens."
+       "The dog barks if a fox is near."
       ],
       [
-       "The dog barks when a fox is near."
+       "Then the hens run in."
       ]
      ],
      "proofAll": true,
-     "partNote": "Good. Now find what the dog does.",
-     "hint": "What does a fox do to hens? Is a fox good news for them?"
+     "partNote": "Good. Now find what the hens do.",
+     "hint": "Read when the dog barks. Then read what the hens do."
     }
    }
   },
@@ -302,18 +303,18 @@
    "type": "page",
    "pic": "evening-grosbeak-feeder",
    "alt": "A yellow and black bird with a big pale beak sits on the edge of a feeder.",
-   "text": "# Keep Birds Safe\n\nHang your feeder by a bush. Then birds can hide there.\n\n^ A grosbeak eats seeds.",
+   "text": "# Keep Birds Safe\n\nHang your feeder by a bush. Then birds can hide there.\n\n^ This bird eats seeds.",
    "ask": {
-    "q": "Which sentence is the caption? Tap it.",
-    "answer": "A grosbeak eats seeds.",
-    "hint": "A heading names a part. A caption tells about the picture. Which line is about this bird?",
+    "q": "Which line tells what the bird in the picture does? Tap it.",
+    "answer": "This bird eats seeds.",
+    "hint": "A heading names a part. A caption tells about the picture. Which line is about the bird you see?",
     "showWhy": "The caption is the line by the picture. It tells about the bird you see.",
     "slot": "cap",
     "fill": "tells about the picture",
     "kind": "caption vs heading",
     "twin": {
      "text": "# Frogs in Winter\n\nFrogs sleep in the mud. They wake up in spring.\n\n^ A frog naps in the mud.",
-     "q": "Which sentence is the caption? Tap it.",
+     "q": "Which line tells about the one frog in the picture? Tap it.",
      "answer": "A frog naps in the mud.",
      "hint": "A heading names a part. A caption tells about a picture. Find the line set apart at the end."
     }
@@ -323,33 +324,33 @@
    "type": "page",
    "pic": "evening-grosbeak-feeder",
    "alt": "A yellow and black bird with a big pale beak sits on the edge of a feeder.",
-   "text": "# Keep Birds Safe\n\nHang your feeder by a bush. Then birds can hide there.\n\n^ A grosbeak eats seeds.",
+   "text": "# Keep Birds Safe\n\nHang your feeder by a bush. Then birds can hide there.\n\n^ This bird eats seeds.",
    "ask": {
     "q": "What does the caption tell you that the other lines do not?",
     "choices": [
-     "the bird's name",
-     "where to hang a feeder",
-     "where birds can hide"
+     "what the bird in the picture likes for lunch",
+     "where you should hang a feeder in the yard",
+     "where small birds can hide in the winter"
     ],
-    "answer": "the bird's name",
+    "answer": "what the bird in the picture likes for lunch",
     "proof": [
-     "A grosbeak eats seeds."
+     "This bird eats seeds."
     ],
     "pickHint": "Read the caption. Then read the rest. What is only in the caption?",
     "hint": "The caption tells about the picture. What does it tell about this bird?",
-    "showWhy": "Only the caption names the bird: a grosbeak. The rest tells where to hang a feeder.",
+    "showWhy": "Only the caption tells what the bird in the picture eats. The rest tells where to hang a feeder.",
     "kind": "fact only in the caption",
     "twin": {
-     "text": "# Help the Ducks\n\nDo not feed ducks bread. Give them peas.\n\n^ A mallard duck swims.",
+     "text": "# Help the Ducks\n\nDo not feed ducks bread. Give them peas.\n\n^ A duck swims.",
      "q": "What does the caption tell you that the other lines do not?",
      "choices": [
-      "the duck's name",
+      "what the duck in the picture does",
       "what to feed ducks",
       "what not to give ducks"
      ],
-     "answer": "the duck's name",
+     "answer": "what the duck in the picture does",
      "proof": [
-      "A mallard duck swims."
+      "A duck swims."
      ],
      "hint": "Read the caption. Then read the rest. What is only in the caption?"
     }
@@ -358,13 +359,13 @@
   {
    "type": "page",
    "pic": "t2c-cardinal-at-snowy-birdbath",
-   "alt": "A red cardinal stands on the edge of a stone bird bath in the snow.",
+   "alt": "A red cardinal stands on the edge of a stone dish of water in the snow.",
    "text": "# Keep Birds Safe\n\nIn winter, ponds freeze. Birds need water too. Set out a dish."
   },
   {
    "type": "page",
    "pic": "t2c-cardinal-at-snowy-birdbath",
-   "alt": "A red cardinal stands on the edge of a stone bird bath in the snow.",
+   "alt": "A red cardinal stands on the edge of a stone dish of water in the snow.",
    "text": "Keep the water fresh. Keep the feeder full. Then birds will come back each day.",
    "ask": {
     "q": "What will happen if you do these two jobs?",
@@ -415,15 +416,15 @@
      "why": "A hawk hunts small birds. No bird wants it near."
     },
     {
-     "t": "To ask for more nuts",
-     "why": "Nuts are what blue jays eat. That is not why they yell."
+     "t": "To call the other jays to eat",
+     "why": "The jays yell at a hawk, not at food."
     }
    ],
    "proofs": [
     {
-     "t": "A hawk hunts small birds. Blue jays yell when a hawk is near.",
+     "t": "Blue jays yell if a hawk is near. Then small birds hide.",
      "ok": true,
-     "why": "A hawk hunts small birds, and the jays yell just when it comes."
+     "why": "The jays yell, and then the small birds hide. So the yell warns them."
     },
     {
      "t": "Blue jays love nuts.",
@@ -441,7 +442,7 @@
    "stamp": "Found it!",
    "button": "A new page ▶",
    "pic": "t2c-chickadee-on-feeder-tray",
-   "alt": "A small black and white chickadee stands on a hanging feeder tray."
+   "alt": "A small black and white bird stands on a hanging feeder tray."
   },
   {
    "type": "case",
@@ -485,35 +486,19 @@
      }
     },
     {
-     "q": "Tap the heading. It tells what this page is about.",
-     "answer": "How Owls Hunt",
-     "hint": "The heading is the short name at the top, by itself.",
-     "showWhy": "The heading is at the top. It names the whole page.",
-     "slot": "head",
-     "label": "Heading:",
-     "icon": "where",
-     "kind": "heading",
-     "twin": {
-      "text": "# How Bats Hunt\n\nBats fly at night. They use their ears to find bugs.",
-      "q": "Tap the heading. It tells what this page is about.",
-      "answer": "How Bats Hunt",
-      "hint": "The heading is the short name at the top, by itself."
-     }
-    },
-    {
-     "q": "Which sentence is the caption? Tap it.",
+     "q": "Which line tells what the owl in the picture is doing? Tap it.",
      "answer": "An owl spots a mouse.",
-     "hint": "The caption tells about the picture. It is not the heading or the word box.",
-     "showWhy": "The caption tells what the owl in the picture is doing.",
+     "hint": "The caption tells about the picture. Which line is about the owl you see?",
+     "showWhy": "The caption tells what the owl in the picture is doing: it spots a mouse.",
      "slot": "cap",
      "label": "Caption:",
      "icon": "what",
      "kind": "caption",
      "twin": {
       "text": "# Seals\n\nSeals swim in cold seas. Fat keeps them warm.\n\n^ A seal naps on the ice.",
-      "q": "Which sentence is the caption? Tap it.",
+      "q": "Which line tells about the one seal in the picture? Tap it.",
       "answer": "A seal naps on the ice.",
-      "hint": "The caption tells about a picture. It is not the heading."
+      "hint": "The caption tells about a picture. Which line is about the seal you see?"
      }
     }
    ]
@@ -528,39 +513,31 @@
    "alt": "Inside a snowy beehive, the bees huddle in a big ball on the honeycomb.",
    "picAfter": true,
    "unseen": true,
-   "text": "# Bees in Winter\n\nIn the hive, bees form a *cluster*.\n\n^ Bees keep warm.\n\n*cluster*: a group packed close",
+   "text": "# Food\n\nBees eat honey.\n\n# Homes\n\nA hive.\n\n# Keeping Warm\n\nBees huddle.\n\n^ Bees in a ball.",
    "asks": [
     {
-     "q": "What is this page about? Tap the heading.",
-     "answer": "Bees in Winter",
+     "q": "You want to know how bees do not freeze. Tap the heading of the part to read.",
+     "answer": "Keeping Warm",
      "slot": "head",
      "label": "Heading:",
      "icon": "where",
-     "kind": "heading"
+     "kind": "use a heading"
     },
     {
-     "q": "Look at the bold word. What does it mean?",
+     "q": "How do the bees sit in the picture?",
      "choices": [
-      "the hive where bees live",
-      "many packed in tight",
-      "a kind of honey bee"
+      "close together in a round shape",
+      "in a long line on a branch",
+      "far apart, each in its own spot"
      ],
-     "answer": "many packed in tight",
+     "answer": "close together in a round shape",
      "proof": [
-      "a group packed close"
+      "Bees in a ball."
      ],
-     "slot": "bold",
-     "label": "Bold word:",
-     "icon": "glass",
-     "kind": "bold word + word box"
-    },
-    {
-     "q": "Tap the caption. It tells about the picture.",
-     "answer": "Bees keep warm.",
      "slot": "cap",
      "label": "Caption:",
      "icon": "what",
-     "kind": "caption"
+     "kind": "fact from the caption"
     }
    ]
   },
@@ -583,8 +560,8 @@
     "q": "What is a parachute on a seed?",
     "choices": [
      "a fluffy top that drifts",
-     "one of its many seeds",
-     "a kind of dandelion"
+     "one of the many seeds it has",
+     "a kind of dandelion flower"
     ],
     "answer": "a fluffy top that drifts",
     "proof": [
@@ -595,8 +572,16 @@
     "icon": "glass"
    },
    {
-    "q": "Tap the caption.",
-    "answer": "A dandelion has many seeds.",
+    "q": "What does the caption tell you that the other lines do not?",
+    "choices": [
+     "which plant the seeds come from",
+     "what a parachute on a seed is",
+     "what a seed needs to grow well"
+    ],
+    "answer": "which plant the seeds come from",
+    "proof": [
+     "A dandelion has many seeds."
+    ],
     "slot": "cap",
     "label": "Caption:",
     "icon": "what"
@@ -621,21 +606,106 @@
   "why": "Text tools come back on every fact page in science and social studies. A short round (one page, three tools) fits the daily review, mixed with the Grade 3 step."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 3,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 3,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 2,
+  "g9_graphics": 4,
+  "g10_interesting": 3,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "notes": "The tools (heading, bold word, caption, word box) are taught on real pages and the word-box questions have fair wrong choices. Blocking: one why-question the page does not answer, caption/heading taps that can be done by looks, and no 'use a heading to find a fact' in the last case.",
+  "wrongAnswers": [
+   "Scene 8 'Why do blue jays yell when a hawk is near?' (answer 'to warn the others'): the page never says why they yell, and the wrong choice 'to tell the hawk to go' fits the text just as well. The answer is a guess, not a fact from the page."
+  ],
+  "proofCheck": [
+   {
+    "q": "What is this page all about?",
+    "ok": "no",
+    "note": "[2] 'She lays blue eggs.' and 'She sits on them.' alone do not show the page is about a bird and her eggs ('them' is not named)."
+   },
+   {
+    "q": "What does a cardinal love to eat?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does a heron eat?",
+    "ok": "yes"
+   },
+   {
+    "q": "Beak was a bold word. What is a beak?",
+    "ok": "yes"
+   },
+   {
+    "q": "Fin is a bold word. What is a fin?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why do blue jays yell when a hawk is near?",
+    "ok": "no",
+    "note": "[8] The two proofs together show a hawk hunts and jays yell, but not why; 'warn the others' is not in the text."
+   },
+   {
+    "q": "Why does the dog bark when a fox is near?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the caption tell you that the other lines do not?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the caption tell you that the other lines do not?",
+    "ok": "yes"
+   },
+   {
+    "q": "What will happen if you do these two jobs?",
+    "ok": "yes"
+   },
+   {
+    "q": "What will happen if you do these two jobs?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why do blue jays yell when a hawk is near? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Talons is a bold word. What are talons?",
+    "ok": "yes"
+   },
+   {
+    "q": "Pincers is a bold word. What are pincers?",
+    "ok": "yes"
+   },
+   {
+    "q": "Look at the bold word. What does it mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is a parachute on a seed?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 8 (and the because screen 14, which asks the same 'why'): the text says only that a hawk hunts small birds and that jays yell when it is near. 'Warn the others' is not in the text and 'tell the hawk to go' is not ruled out. Change the page so it says it ('Blue jays yell to warn the others when a hawk is near.') or ask something the text shows, e.g. 'What do blue jays do when a hawk is near?' (They yell / They hide / They eat nuts).",
+   "Scenes 9 and 16 (caption and heading asks), scene 18 asks 1 and 3, Tomorrow ask 2: 'Tap the heading' and 'Tap the caption' can be answered by looks alone (the heading is the big line at the top, the caption is the line with the picture mark). A boy who read nothing gets them right. Rewrite so he must read to choose: 'Which line tells him what the bird in the picture is?' with two other real lines, or 'Which part tells you about the owl's claws? Tap its heading.' with three real headings.",
+   "Last case (scene 16 + 18) and Tomorrow never ask him to USE a heading to find a fact fast (only scene 4 does). Add to the check: 'You want to know how bees keep warm. Which part do you read? Tap the heading' with 3 headings, and a fact question that needs the caption.",
+   "Scene 2 (review): the proofs 'She lays blue eggs.' and 'She sits on them.' do not alone show the page is about a bird and her eggs ('them' has no name). Make the proof the whole four lines or 'A robin makes a nest.' only plus 'She lays blue eggs.' as proofAll.",
+   "Hard words that the unit has not taught, in text he reads: 'grosbeak' (scenes 9, 10), 'mallard' (scene 10 twin), 'heron' (scene 5 twin), 'chickadee' (alt), 'sunflower' (scene 5). Use 'bird with a big beak', 'duck', 'long-legged bird' or name them in the word box with the bold-word move."
+  ],
+  "shouldFix": [
+   "Scene 8 wrong choice 'to call the hawk to come' is silly; in its twin 'to scare the hens' is silly. Use 'to tell the hawk where the nest is' (a sensible mistake).",
+   "Scene 5 and 12: both questions can be answered by reading the sentence and never need the heading; add 'Which heading tells you where to look?' as a first step so the tool is used.",
+   "Scene 14 wrong choice 'To ask for more nuts' is silly (nuts are food, not a warning); use 'To call the other blue jays to eat'.",
+   "Scene 12 alt shows a stone bird bath, text says a dish; make the alt a dish of water."
+  ],
   "fixedAfterScoring": [
    "15 Dec 2026 (v2): every page cut to at most 20 words and 8 a sentence, in simple words; long pages split (cardinal food / beak, word box, hawk and blue jays, the feeder jobs); headings now Winter Is Hard, Food for Birds, Keep Birds Safe, Word Box.",
    "v2: Quick review from Grade 1 (a robin and her eggs: what is it all about), picture after he answers.",
@@ -643,7 +713,8 @@
    "v2: a because scene (why blue jays yell when a hawk is near, with proof).",
    "v2: owl caption changed to 'An owl spots a mouse.' so the picture's alt no longer gives the caption away.",
    "v2: wrong choices now about things on their own page; right choices said as conclusions; hook cut to 17 words.",
-   "v2: new page (owls), last page (bees) and tomorrow's page (seeds) cut to at most 20 words."
+   "v2: new page (owls), last page (bees) and tomorrow's page (seeds) cut to at most 20 words.",
+   "15 Dec 2026 must-fix pass: the why of the jays' yell is now shown in the text; caption/heading asks need reading; check uses a heading to find a fact; hard words swapped."
   ]
  }
 }

@@ -14,7 +14,7 @@ const OUTJ = path.join(R, 'docs', 'v2-math', 'STATUS.json'), OUTM = path.join(R,
 const sha = files => { const h = crypto.createHash('sha256'); files.forEach(f => h.update(fs.readFileSync(f))); return h.digest('hex').slice(0, 12); };
 const pages = [...fs.readFileSync(TEST, 'utf8').matchAll(/\{ page: '([^']+)', minPaid/g)].map(m => m[1]);
 const fileOf = p => path.join(R, 'v2', 'app', p.includes('/') ? p : 'g2-math/' + p);
-const engine = sha(['v2/app/g2-math/pv.js', 'v2/app/g2-math/pv.css', 'v2/app/stage/stage.js', 'v2/app/stage/stage.css'].map(f => path.join(R, f)));
+const engine = sha(['v2/app/stage/pv.js', 'v2/app/stage/pv.css', 'v2/app/stage/stage.js', 'v2/app/stage/stage.css'].map(f => path.join(R, f)));
 
 function reviewOk(rv, version) {
   if (!rv) return 'no outside review';
@@ -40,6 +40,7 @@ function reviewOk(rv, version) {
     let r; try { r = await mod(b); } catch (e) { r = { fails: ['test crashed: ' + String(e.message).slice(0, 120)], oks: [], picks: [] }; }
     const picks = r.picks || [], longest = picks.filter(q => { const L = q.opts.map(o => String(o.name ? o.say : o).length); return L[q.right] === Math.max(...L) && L.filter(x => x === L[q.right]).length === 1; }).length;
     const longOk = !picks.length || longest <= picks.length / 3;
+    if (process.env.SHOW_LONGEST) picks.forEach(q => { const L = q.opts.map(o => String(o.name ? o.say : o).length); if (L[q.right] === Math.max(...L)) console.log('  LONGEST', q.id, '|', q.say, '|', q.opts.map((o, i) => (i === q.right ? '*' : '') + (o.name ? o.say : o)).join(' / ')); });
     const why = reviewOk(reviews[p], version), played = r.fails.length === 0;
     const ready = played && !why && longOk;
     lessons[p] = { version, engine, fails: r.fails.length, failList: r.fails.slice(0, 5), played: played ? { by: 'v2/tests/g2-math-pv.js', sizes: '1366x768 all right; 390x844 with misses', date: new Date().toISOString().slice(0, 10) } : null,

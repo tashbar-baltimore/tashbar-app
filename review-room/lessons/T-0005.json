@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, the 'Prove it with the text' ladder (RL.x.1). He reads a whole library story as a case file. Each question is pick-and-prove: he decides what the text says outright, what he can infer, or whether one quote is enough, then taps the story words that prove it. The last case is a new text, alone, with no hints; its picture shows only after he answers.",
  "meta": {
   "jobId": "T-0005",
-  "version": 2,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L08.14",
@@ -19,7 +19,7 @@
   "pathPosition": "after READ.COMP.L08.13 Is It Sound?. Ladder 'Prove it with the text': Grade 6 READ.COMP.L07.01 Show Me the Proof, then this lesson, then Grade 8 READ.COMP.L09.15 Evidence That Does Not Belong.",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-14"
+  "lastChanged": "2026-12-15"
  },
  "skill": {
   "iCan": "I can prove what a story says outright and what I infer from it, and I can tell when one quote is not enough and find a second.",
@@ -150,11 +150,11 @@
    "ask": {
     "q": "Is Dovi's fear said outright, or inferred?",
     "choices": [
-     "Inferred: the story shows it but never says it",
-     "Said outright: Dovi says he is scared",
-     "Neither: there is no sign he is afraid"
+     "Inferred: shown in the story, never said",
+     "Said outright: Dovi tells us he is scared",
+     "Neither: nothing shows that he is afraid"
     ],
-    "answer": "Inferred: the story shows it but never says it",
+    "answer": "Inferred: shown in the story, never said",
     "proof": [
      "his lip begin to shake",
      "put down his fork"
@@ -166,11 +166,11 @@
      "text": "The dentist picked up the drill. Moishy gripped the arms of the chair. His knuckles turned white.",
      "q": "Is Moishy's fear said outright, or inferred?",
      "choices": [
-      "Inferred: the story shows it but never says it",
+      "Inferred: shown in the story, never said",
       "Said outright: Moishy says he is scared",
-      "Neither: there is no sign he is afraid"
+      "Neither: nothing shows that he is afraid"
      ],
-     "answer": "Inferred: the story shows it but never says it",
+     "answer": "Inferred: shown in the story, never said",
      "proof": [
       "Moishy gripped the arms of the chair.",
       "His knuckles turned white."
@@ -442,11 +442,11 @@
    "ask": {
     "q": "Shmuel decides Dovi really is a pioneer. What proves Dovi was brave?",
     "choices": [
-     "Two facts together: he cried, and he still rolled up his sleeve",
-     "One fact: he cried in line",
-     "One fact: he got a button"
+     "Two facts: he cried, yet still rolled up his sleeve",
+     "One fact: he cried in line, so he was not brave",
+     "One fact: he got a button, so he was brave"
     ],
-    "answer": "Two facts together: he cried, and he still rolled up his sleeve",
+    "answer": "Two facts: he cried, yet still rolled up his sleeve",
     "proof": [
      "crying in line and still rolling up his sleeve"
     ],
@@ -565,8 +565,8 @@
      "q": "What can you infer about the old man?",
      "choices": [
       "The wallet is his",
-      "He is annoyed by the noise",
-      "He wants Ari's seat"
+      "He is angry at the driver",
+      "He is feeling sick on the bus"
      ],
      "answer": "The wallet is his",
      "proof": [
@@ -597,11 +597,11 @@
     {
      "q": "Is “his face went white” enough on its own to prove the wallet is his?",
      "choices": [
-      "No, but with his hand checking both pockets, it is enough",
+      "No. Add his hand checking both pockets.",
       "Yes: a white face always means a lost wallet",
-      "No, and nothing else points to him"
+      "No, and nothing else in the story points to him"
      ],
-     "answer": "No, but with his hand checking both pockets, it is enough",
+     "answer": "No. Add his hand checking both pockets.",
      "proof": [
       "his hand went to the pocket of his coat"
      ],
@@ -617,7 +617,7 @@
       "choices": [
        "No, but with how he hides his face, it is stronger",
        "Yes: holding a bat always means he hit it",
-       "No, and nothing else points to him"
+       "No, and nothing else in the story points to him"
       ],
       "answer": "No, but with how he hides his face, it is stronger",
       "proof": [
@@ -678,11 +678,11 @@
     {
      "q": "Claim: Yaakov planned ahead to welcome the newcomer. Which evidence is enough?",
      "choices": [
-      "He was the new boy once, and he kept the seat free for weeks",
-      "He smiled",
-      "He sits in the third row"
+      "Once new, he kept a seat free for weeks",
+      "He smiled at the new boy from his seat",
+      "He sits in the third row with a clear view"
      ],
-     "answer": "He was the new boy once, and he kept the seat free for weeks",
+     "answer": "Once new, he kept a seat free for weeks",
      "proof": [
       "the one he had kept free since Rosh Chodesh",
       "he had been the new boy"
@@ -712,11 +712,11 @@
    {
     "q": "What can you infer about what the pitcher means to Zeidy?",
     "choices": [
-     "It is precious because of his family's past",
-     "It is worth a lot of money",
-     "It is broken junk"
+     "It links him to his family's past",
+     "It is worth a lot of money to the junk man",
+     "It is just old junk, black with age"
     ],
-    "answer": "It is precious because of his family's past",
+    "answer": "It links him to his family's past",
     "proof": [
      "the only thing the family had carried out in 1938",
      "sat down hard on the bottom step"
@@ -730,8 +730,8 @@
     "q": "Which of these does the story state directly?",
     "choices": [
      "Eli nearly threw it away",
-     "Zeidy was angry at Eli",
-     "Abba knew it was there"
+     "Zeidy was angry that Eli took it",
+     "Abba knew it was in the attic"
     ],
     "answer": "Eli nearly threw it away",
     "proof": [
@@ -769,24 +769,165 @@
   "why": "Proving claims is worth repeating on many short texts: a daily round of 'said or inferred?' and 'is one quote enough?' on new passages."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 5,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 4,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 6, 12 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "How did Gedalya do on the test?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is Dovi's fear said outright, or inferred?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is Moishy's fear said outright, or inferred?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which claim does this page give evidence for?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which claim does this text give evidence for?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which of these is stated directly in the text, with nothing to infer?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which of these is stated directly in the text, with nothing to infer?",
+    "ok": "yes"
+   },
+   {
+    "q": "One line: “He stood very still.” Is that enough to prove Shmuel is frightened?",
+    "ok": "no",
+    "note": "The proof sentence shows a second clue, not why one quote is not enough; it does not by itself show the answer."
+   },
+   {
+    "q": "One line: “Chaim sat alone at the edge of the field.” Is that enough to prove he feels left out?",
+    "ok": "no",
+    "note": "The proof sentence shows a second clue, not why one quote is not enough; it does not by itself show the answer."
+   },
+   {
+    "q": "What can you infer about why Mama signs?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can you infer about why Shloimy gives the cake away?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can you infer about why Shmuel talks up the button?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can you infer about why Akiva praises his brother?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does the text say outright that Dovi stopped being afraid?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does the text say outright that Mordy stopped being nervous?",
+    "ok": "yes"
+   },
+   {
+    "q": "Mama is still afraid all summer. Is that said outright, or inferred?",
+    "ok": "yes"
+   },
+   {
+    "q": "Abba is worried about a flood. Is that said outright, or inferred?",
+    "ok": "yes"
+   },
+   {
+    "q": "Shmuel decides Dovi really is a pioneer. What proves Dovi was brave?",
+    "ok": "yes"
+   },
+   {
+    "q": "What proves Nachum was brave?",
+    "ok": "yes"
+   },
+   {
+    "q": "Was Dovi brave on the day of the shot? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Which of these does the story state directly?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which of these does the story state directly?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can you infer about the old man?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can you infer about the boy?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is “his face went white” enough on its own to prove the wallet is his?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is “holding a bat” enough on its own to prove Yanky broke the window?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which of these does the story state directly?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can you infer about how Moshe Tzvi feels?",
+    "ok": "yes"
+   },
+   {
+    "q": "Claim: Yaakov planned ahead to welcome the newcomer. Which evidence is enough?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can you infer about what the pitcher means to Zeidy?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which of these does the story state directly?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 7 (and its twin): proof 'He had never seen his parents afraid before' / 'Nobody had called his name in three days' does not alone show 'one quote is not enough'. Set the proof to the pair of lines (the still stance plus the second clue) or ask 'Which second line, with 'He stood very still', proves he is frightened?' with the tap on the second line.",
+   "Tomorrow's case (nextDay) has only inferred and said-outright; it never asks 'is one quote enough', so it does not cover the whole 'I can'. Add a third question of that kind.",
+   "Last case Q3: the right choice is the longest and the other two ('a clear view in the third row', 'smiled from his seat') are silly; make the wrong choices full-length real-but-weak evidence.",
+   "Silly or text-free wrong choices: scene 9 'He wants a button for himself'; scene 10/10 twin 'No, and nothing hints at it' (he smiled); scene 12 'he got a button, so he was brave'; scene 8 'Tatty makes her sign' (text never says it). Replace with tempting real misreadings."
+  ],
+  "shouldFix": [
+   "The right choice is first in almost every question (scenes 4-12, case, last case); shuffle or confirm the player shuffles.",
+   "Watch-me step 3: two clues for 'Mama is worried' are not airtight (quiet voice, 'on the children'); pick a stronger second clue or say 'points the same way' not 'proved'.",
+   "No kodesh touches beyond shul/Shabbos attendance."
+  ],
+  "notes": "Good Grade-7 step (outright vs inferred vs enough). Fails on tomorrow coverage and a weak proof on the 'enough' question. Pictures judged from alt text only."
  }
 }

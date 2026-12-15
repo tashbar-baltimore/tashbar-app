@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 2 'The lesson of the story' (main idea, summary and theme), RL.6.2. He reads a whole library short story, follows the character, the problem and the turning point, and proves the theme from details. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0013",
-  "version": 2,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -331,7 +331,7 @@
     "choices": [
      "He offers his company and never hints at the real reason.",
      "He tells Mr. Weiss kindly that the steps are dangerous in the dark.",
-     "He asks the gabbai to drive Mr. Weiss home."
+     "He asks the gabbai to find Mr. Weiss a seat by the door."
     ],
     "answer": "He offers his company and never hints at the real reason.",
     "proof": [
@@ -401,7 +401,7 @@
      "Real kindness helps a person and protects his dignity.",
      "Old men should not walk home in the dark.",
      "Natan walks Mr. Weiss home every week.",
-     "Kindness."
+     "Helping works best when you tell a person plainly what is wrong with him."
     ],
     "answer": "Real kindness helps a person and protects his dignity.",
     "proof": [
@@ -421,7 +421,7 @@
       "The best help lets a person keep his pride.",
       "Old seforim are kept in attics.",
       "The boys bring Reb Zalman a sefer every week.",
-      "Learning."
+      "The best way to help an old man is to do his work for him."
      ],
      "answer": "The best help lets a person keep his pride.",
      "proof": [
@@ -518,7 +518,7 @@
       "Making room for someone new can matter more than our own comfort.",
       "Window seats are the best seats.",
       "Shimmy is fast on the stairs.",
-      "Friendship."
+      "Being first to a good seat is worth protecting every morning."
      ],
      "answer": "Making room for someone new can matter more than our own comfort.",
      "proof": [
@@ -534,7 +534,7 @@
        "Reaching out to someone alone can grow a whole friendship.",
        "Lunch is the best part of the day.",
        "Ari moves his tray.",
-       "Friendship."
+       "Sitting with the same friends every day is the safest way to eat lunch."
       ],
       "answer": "Reaching out to someone alone can grow a whole friendship.",
       "proof": [
@@ -611,7 +611,7 @@
      "Owning up to a mistake earns people's trust.",
      "Dishes break easily.",
      "Moshe wants to drive a car.",
-     "Honesty."
+     "Hiding a mistake is the safest way to keep people happy."
     ],
     "answer": "Owning up to a mistake earns people's trust.",
     "proof": [
@@ -665,24 +665,149 @@
   "why": "Theme statements improve with many short stories: a daily round of 'topic, summary or theme?' and 'which details prove this lesson?'."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 5,
+  "g11_connection": 5,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 4,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, hook line cut to 40 words, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Which is the best summary of this story?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why doesn't Natan believe Mr. Weiss is simply sick?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why doesn't Shloimy believe Yisroel just has a cold?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which detail hints that Mr. Weiss's eyes are getting weak?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which detail hints that Zeidy's eyes are getting weak?",
+    "ok": "yes"
+   },
+   {
+    "q": "Natan asks his father about January evenings. What is he working out?",
+    "ok": "no",
+    "note": "The proof (sky going dark) does not by itself show Natan is working out why Mr. Weiss leaves early."
+   },
+   {
+    "q": "Gedalya asks about an elevator. What is he working out?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Natan support his idea when his father asks?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Ephraim support his idea when Abba asks?",
+    "ok": "yes"
+   },
+   {
+    "q": "Now Natan has a harder problem. What is it?",
+    "ok": "yes"
+   },
+   {
+    "q": "Now Yoni has a harder problem. What is it?",
+    "ok": "yes"
+   },
+   {
+    "q": "This is the turning point. What makes Natan's choice so wise?",
+    "ok": "yes"
+   },
+   {
+    "q": "This is the turning point. What makes Yoni's choice so wise?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Mr. Weiss's answer show the plan worked?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Reb Shraga's answer show the plan worked?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which sentence is the theme: what the whole story teaches about life?",
+    "ok": "no",
+    "note": "Proof shows Mr. Weiss is happy and Natan kept coming; it does not by itself show the theme sentence."
+   },
+   {
+    "q": "Which sentence is the theme: what the whole story teaches about life?",
+    "ok": "no",
+    "note": "Proof shows Mr. Weiss is happy and Natan kept coming; it does not by itself show the theme sentence."
+   },
+   {
+    "q": "Why did Natan's plan work? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Shimmy's turning point?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Pinny's turning point?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which is the theme of this story?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which is the theme of this story?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does this story teach about life?",
+    "ok": "no",
+    "note": "The proof 'He kept grinning all through supper' shows only that Elchonon was happy, not the full theme."
+   },
+   {
+    "q": "Pick the fair summary, with no opinions in it.",
+    "ok": "no",
+    "note": "Proof 'Yossi rode all the way to the corner by himself' covers only the ending, not the whole summary."
+   },
+   {
+    "q": "What does this story teach?",
+    "ok": "yes"
+   },
+   {
+    "q": "What was Moshe's choice?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 9 choice 'He asks the gabbai to drive Mr. Weiss home' puts driving on Shabbos in a decoy and treats it as ordinary; replace with 'He tells Mr. Weiss he will walk behind him at a distance'. Rebbe to check.",
+   "Scene 6, 'He asks about January evenings': change proof to the pair 'By the end of Shalosh Seudos, it's night' plus the walk home; remove silly choice 'Whether he can stay up late'.",
+   "Silly or text-free wrong choices: scene 4 'Avi saw him at the doctor'; scene 7 'whole shul agrees' and 'already asked Mr. Weiss'; scene 8 'How to get out of eating herring'; scene 10 'asks Natan to carry him'; last case Q1 'Sports are less important than bikes' / 'Little boys fall a lot' and Q2 'A boy has a bike'. Replace with real, tempting misreadings from each text.",
+   "Theme questions (scene 11, last case Q1): proofs must show the theme; tap the two lines 'You will hold the cake, and I will hold your arm' and the ending, or the 'ask without a word about eyes' line. Last case Q1 right choice is also the longest by far; lengthen the others.",
+   "Last case has no question on a detail or the turning point, and tomorrow has no summary question, so neither covers the whole 'I can' (details, turning point, theme, summary without opinion). Add a turning-point question to the last case and a fair-summary question to tomorrow."
+  ],
+  "shouldFix": [
+   "Scene 11 'Old men should not walk home in the dark' as a theme decoy is fair; keep.",
+   "Summary right choice is longest in last case; make the others full sentences.",
+   "Kodesh touches for a rebbe: carrying a cake and walking on Shabbos (needs an eruv), Shalosh Seudos, Havdalah."
+  ],
+  "notes": "Lovely story with a real worked example and a great turning point. Proofs on the theme and summary questions are too thin, and one decoy drives on Shabbos. Pictures judged from alt text only."
  }
 }

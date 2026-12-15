@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 3 'Characters, setting and plot', RL.7.3. He reads a whole classic short story (O. Henry's After Twenty Years, adapted, public domain) and proves, page by page, how the dark, rainy street and the changed city shape what the characters do and how the plot turns. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0021",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -561,11 +561,11 @@
     {
      "q": "Which part of the setting creates the problem?",
      "choices": [
-      "A storm cuts the power just before Shabbos.",
+      "The power goes out before Shabbos.",
       "The Golds are away for Shabbos.",
       "Mendy's family has no chicken to cook."
      ],
-     "answer": "A storm cuts the power just before Shabbos.",
+     "answer": "The power goes out before Shabbos.",
      "proof": [
       "The storm knocked out the power on Friday afternoon,"
      ],
@@ -669,11 +669,11 @@
     {
      "q": "Why is the fog so dangerous for Zeidy?",
      "choices": [
-      "It hides the dock and the lights that would guide him in.",
-      "It makes the water too cold.",
-      "It breaks his engine."
+      "It hides the dock and the guiding lights.",
+      "It makes the water too cold to sail in.",
+      "It breaks his engine in the middle of the water."
      ],
-     "answer": "It hides the dock and the lights that would guide him in.",
+     "answer": "It hides the dock and the guiding lights.",
      "proof": [
       "The marina lights did nothing; the fog swallowed them."
      ],
@@ -683,11 +683,11 @@
     {
      "q": "How does the setting shape Reuven's plan?",
      "choices": [
-      "Since no one can see, he guides the boat with sound.",
+      "He guides the boat by sound.",
       "He swims out to find the boat.",
       "He waits inside until morning."
      ],
-     "answer": "Since no one can see, he guides the boat with sound.",
+     "answer": "He guides the boat by sound.",
      "proof": [
       "began to ring it, slowly, every ten seconds,"
      ],
@@ -728,11 +728,11 @@
    {
     "q": "What did the setting do to the twelve men?",
     "choices": [
-     "The snow trapped them in the shul overnight.",
-     "The snow kept them home from shul.",
+     "Snow trapped them in the shul overnight.",
+     "The snow kept them home from shul all night.",
      "The cold made them sick."
     ],
-    "answer": "The snow trapped them in the shul overnight.",
+    "answer": "Snow trapped them in the shul overnight.",
     "proof": [
      "could not get home through the drifts."
     ],
@@ -742,11 +742,11 @@
    {
     "q": "How did the place shape what they did?",
     "choices": [
-     "They turned the shul into a home for Shabbos.",
-     "They walked home anyway.",
-     "They left the shul empty."
+     "They made the shul their home.",
+     "They walked home through the drifts anyway.",
+     "They locked the shul and left it empty."
     ],
-    "answer": "They turned the shul into a home for Shabbos.",
+    "answer": "They made the shul their home.",
     "proof": [
      "slept on the benches in their coats."
     ],
@@ -789,24 +789,171 @@
   "why": "Setting and plot improve with many short scenes: a daily round of 'what does this place or weather make the character do?' with proof taps."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 5,
+  "g11_connection": 4,
+  "g12_independentProof": 4,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 6, 13 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, tonight's date said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "In which episode does Yitzchok begin to change?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the waiting man explain himself before the officer even asks?",
+    "ok": "no",
+    "note": "The proof only shows a man in a dark doorway; it does not by itself show why he explains himself to the officer (the suspicion)."
+   },
+   {
+    "q": "Why does Elchonon explain himself before the guard asks?",
+    "ok": "yes"
+   },
+   {
+    "q": "In such darkness, what lets anyone see the stranger's face for a moment?",
+    "ok": "yes"
+   },
+   {
+    "q": "In the dark room, what lets them see the gabbai's face?",
+    "ok": "yes"
+   },
+   {
+    "q": "What makes tonight's date so important to him?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the fifth night of Chanukah matter so much to Yisrael Meir?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is he sure Jimmy will come, even with no letters for years?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is Ephraim sure Nachman will come?",
+    "ok": "yes"
+   },
+   {
+    "q": "According to the waiting man, how do the two places shape the people who live there?",
+    "ok": "yes"
+   },
+   {
+    "q": "According to Zeidy, how do the two places shape people?",
+    "ok": "yes"
+   },
+   {
+    "q": "How has the weather changed, and why does it matter for what comes next?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the weather matter for what comes next?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which detail shows Bob half-senses that something is off?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which detail shows Hershel half-senses that something is off?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the bright light at the corner do in the plot?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the porch light do in the story?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Bob react as he reads the note?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Dovber react as he reads the letter?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did the dark doorway and the match together let Jimmy do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did the dark hall and the bright room together let Leibel do?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did the dark street help Jimmy do his job? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Which part of the setting creates the problem?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which part of the setting creates the problem?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the setting force Mendy to do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the setting force Fishel to do?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the setting shape the families' choice for Shabbos?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the setting shape where the men daven?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is the fog so dangerous for Zeidy?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the setting shape Reuven's plan?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the ending show the plan worked?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did the setting do to the twelve men?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did the place shape what they did?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scenes 3 and 7: the story says 'barely ten o'clock' (scene 3, and the watch-me line uses it) and later 'Three minutes to ten'. A weak reader sees a contradiction. Change scene 3 to 'barely a quarter to ten' and the demo line to match.",
+   "Scene 4 'Why does the waiting man explain himself?': the proof tap ('a man leaned in the doorway of a darkened store') does not show suspicion; add the officer's walking up to him ('As the policeman walked up to him, the man spoke quickly') as the second proof.",
+   "Silly or text-free wrong choices: scene 6 'It is his birthday' and 'Big Joe Brady's restaurant opens again' (it was torn down); scene 7 'The officer promised to find him'; scene 9 'The rain stops, the sun comes out'; scene 10 'He will not shake hands' (they grasp hands); scene 11 'It shows them the way to the police station'; last case Q1 'The water too cold' and Q2 'He swims out to find the boat'; tomorrow Q1 'The snow kept them home from shul all night' and Q2 'locked the shul and left it empty'; class case 'The Golds are away', 'They go to a restaurant'. Replace with tempting misreadings from each text."
+  ],
+  "shouldFix": [
+   "Frum fit: the main story is a secular classic (a restaurant supper, a wanted man from Chicago); a rebbe or the HoS should confirm it for a school text, and no kosher food is shown.",
+   "Kodesh touches for a rebbe: Erev Shabbos power outage and cooking before Shabbos (fine, finished before candle lighting), carrying the pan three blocks before Shabbos, the Blizzard Minyan (Kiddush, challah from the freezer, davening). Nothing treats a melacha as ordinary.",
+   "The last case and tomorrow test mostly 'what the setting did'; add one question where the setting changes a character's choice in a way the boy must infer."
+  ],
+  "notes": "Strong mystery that really lets setting do the work, with a clean worked example. Most problems are silly decoys and one time slip. Pictures judged from alt text only."
  }
 }

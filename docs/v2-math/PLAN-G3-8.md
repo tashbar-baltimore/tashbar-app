@@ -1,8 +1,8 @@
 # 2.0 Math, Grades 3-8: plan (the person working on 2.0, 2026-12-15: "just go from 2 to 8")
 
-Every lesson follows the permanent template `docs/v2-g2-math/LESSON-TEMPLATE.md` on the shared engine (`v2/app/g2-math/pv.js` + `pv.css`, `v2/app/stage/`). Rules: `docs/LESSON-STAGE.md`, `docs/v2-gallery/STANDARD.md`. Content comes from the 1.0 Round 2 unit files (`src/U_G<n>_MATH_*.html`): the same skills, examples and story pictures, rebuilt as full 2.0 lessons.
+Every lesson follows the permanent template `docs/v2-g2-math/LESSON-TEMPLATE.md` on the shared engine (`v2/app/stage/pv.js` + `pv.css`, `v2/app/stage/`). Rules: `docs/LESSON-STAGE.md`, `docs/v2-gallery/STANDARD.md`. Content comes from the 1.0 Round 2 unit files (`src/U_G<n>_MATH_*.html`): the same skills, examples and story pictures, rebuilt as full 2.0 lessons.
 
-Files: `v2/app/g<n>-math/<id>.html` + `<id>.js` (the html loads `../g2-math/pv.css` and `../g2-math/pv.js`). Test: one row per lesson in `LESSONS` in `v2/tests/g2-math-pv.js` with `page: 'g<n>-math/<id>'`.
+Files: `v2/app/g<n>-math/<id>.html` + `<id>.js` (the html loads `../stage/pv.css` and `../stage/pv.js`). Test: one row per lesson in `LESSONS` in `v2/tests/g2-math-pv.js` with `page: 'g<n>-math/<id>'`.
 
 ## Order of work
 Grade 3, then 4, 5, 6, 7, 8. Inside a grade, the unit order of the 1.0 skill map. One lesson at a time: build, test at 1366 and 390, look, HANDOFF, commit, push.

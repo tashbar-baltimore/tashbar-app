@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 2 'The lesson of the story', step 2. He reads a whole library chapter book and fills a moral card: the hard part, the choice, and the moral. He proves each one with the book's words. Watch me shows it once on a short story. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0010",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -237,7 +237,7 @@
     "q": "How do Shmuli and Eli feel about their new pet?",
     "choices": [
      "They love having him.",
-     "They are scared of him.",
+     "They are scared he will bite.",
      "They wish he would leave."
     ],
     "answer": "They love having him.",
@@ -337,7 +337,7 @@
      "choices": [
       "To be with her mom again",
       "A bird to chase outside",
-      "A sunny spot to sleep in"
+      "A way to cross the street"
      ],
      "answer": "To be with her mom again",
      "proof": [
@@ -394,7 +394,7 @@
     "choices": [
      "Do what is best for someone, even when you want something else.",
      "Turtles make good pets.",
-     "Never jump in puddles."
+     "Turtles hide in their shells."
     ],
     "answer": "Do what is best for someone, even when you want something else.",
     "proof": [
@@ -509,7 +509,7 @@
      "q": "What is the moral?",
      "choices": [
       "Tell the truth, even when nobody saw.",
-      "Be careful with things that belong to others.",
+      "Be careful with a favorite mug.",
       "Letters are better than talking."
      ],
      "answer": "Tell the truth, even when nobody saw.",
@@ -528,7 +528,7 @@
       "choices": [
        "Return what is lost, even when nobody sees.",
        "Always look at the floor in shul.",
-       "Money is easy to find."
+       "Five dollars is a lot to find."
       ],
       "answer": "Return what is lost, even when nobody sees.",
       "proof": [
@@ -647,21 +647,126 @@
   "why": "Finding the moral comes back in every story he reads. A short daily round: a 6-sentence story, tap the hard choice, pick the moral that fits everyone (not a fact)."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 3,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 2,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 3,
+  "g12_independentProof": 2,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "How does the story end?",
+    "ok": "yes"
+   },
+   {
+    "q": "What makes this hard for Eli?",
+    "ok": "no",
+    "note": "'Can we keep him?' alone and 'A turtle needs a pond.' alone each show only half of the hard part."
+   },
+   {
+    "q": "What makes this hard for Yaakov?",
+    "ok": "no",
+    "note": "'Can I take the puppy home?' alone shows only the wish."
+   },
+   {
+    "q": "How do Shmuli and Eli feel about their new pet?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Zevi feel about his new fish?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is Eli upset?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is Chaim upset?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Pickle looking for?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the kitten looking for?",
+    "ok": "no",
+    "note": "'Her eyes followed the big cat' alone does not show she wants her mother."
+   },
+   {
+    "q": "What do the boys choose to do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Yossi choose to do?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which moral fits Pickle's story?",
+    "ok": "no",
+    "note": "'Bye, Pickle! Come and visit!' and 'It looked like a wave.' do not show a moral or the choice."
+   },
+   {
+    "q": "Which moral fits Ari's story?",
+    "ok": "yes"
+   },
+   {
+    "q": "What hard choice does Naftali face?",
+    "ok": "yes"
+   },
+   {
+    "q": "What hard choice does Moshe face?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the moral?",
+    "ok": "no",
+    "note": "'I broke your mug. I am sorry.' alone does not show the moral."
+   },
+   {
+    "q": "What is the moral?",
+    "ok": "yes"
+   },
+   {
+    "q": "What makes the choice hard for Avi?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which moral fits this story?",
+    "ok": "no",
+    "note": "'Her face lit up.' alone does not show the moral."
+   },
+   {
+    "q": "What makes Dovid's choice hard?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which moral fits?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Every moral question (scene 16, twin, case Q2 and twin, check Q2, tomorrow Q2): the wrong choices are silly or about nothing in the story ('Turtles hide in their shells', 'Never play ball near a lake', 'Always bake twelve cupcakes', 'Parties are more fun than porches', 'Never walk in the rain', 'Peanuts are the best snack'). A boy who did not read picks the only real moral. Write wrong morals a careless reader could take from the story.",
+   "Check Q1 'The steps are too steep' and tomorrow Q1 'The rain is falling too hard to stop' / 'Eli is not his friend': silly or false. Use text-based reasons.",
+   "Scene 7: make the key proofAll ('Can we keep him?' + 'A turtle needs a pond.').",
+   "Scene 16: the story never shows Eli wanting to keep Pickle once he hears 'just one day', so the hard choice is thin. Add one line on page 15 (e.g. 'Eli's throat felt tight. He wanted Pickle to stay.') and key the moral on that plus 'They took Pickle to the pond.'",
+   "Check Q2: key 'gave her two.' alone passes; make proofAll with 'Avi wanted every cupcake'."
+  ],
+  "shouldFix": [
+   "Eleven of 19 reading pages have no task, so he mostly taps Next.",
+   "Scene 6 and twin are tap-only questions that are easy word matches."
+  ],
+  "notes": "Gentle story and a clear skill, but the moral questions can be won by form alone and the hard choice is barely shown. No kodesh issues.",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, shorter hook line and moral hint, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",

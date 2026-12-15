@@ -1,5 +1,5 @@
 {
- "engine": "c87c8d517e48",
+ "engine": "c46aa5f845b3",
  "lessons": {
   "g3-math/frac3e": {
    "version": "4de59995e7ef",
@@ -12,9 +12,638 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "no outside review",
+   "reviewNote": "engine changed since its last run: run math-status again",
    "picks": 13,
    "rightIsLongest": 2,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/times1": {
+   "version": "f70a03013580",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 2,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/times2": {
+   "version": "f4f914b1d74f",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 4,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/times3": {
+   "version": "ca557a6cc066",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 4,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/times4": {
+   "version": "c36296f4ce52",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 2,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/div1": {
+   "version": "d40590350c31",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 7,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/div2": {
+   "version": "331774ae5d61",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 5,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/times5": {
+   "version": "f366b02690e5",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 6,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/est1": {
+   "version": "f6e7a0ee257a",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 2,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/est2": {
+   "version": "0cbc55ed23f4",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 7,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/word3": {
+   "version": "efbafd155d40",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 6,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/pat1": {
+   "version": "9666fbfc9d51",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 8,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/frac3a": {
+   "version": "fd4c718dbc05",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 6,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/frac3b": {
+   "version": "9b91b3410ce5",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 7,
+   "rightIsLongest": 2,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/frac3c": {
+   "version": "8964371a0184",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 6,
+   "rightIsLongest": 2,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/frac3d": {
+   "version": "7cd680350342",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 2,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "pv1": {
+   "version": "0d901de6dc7c",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 0,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "pv2": {
+   "version": "c95095d4889b",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 0,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "pv3": {
+   "version": "ec4ca4ebff4f",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 0,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "pv4": {
+   "version": "86a4fb38e1b2",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 5,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "add1": {
+   "version": "3e5932cede59",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 2,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "sub1": {
+   "version": "6c8c8f30694e",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "add2": {
+   "version": "8d9723a69c1e",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "word1": {
+   "version": "c7cc902b7056",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "add3": {
+   "version": "d14a2fd311aa",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 3,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "add4": {
+   "version": "2c1ac00bb28d",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 2,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "sub2": {
+   "version": "3eef7e61d742",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "word2": {
+   "version": "61e22ead4933",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "money1": {
+   "version": "3af0741a8147",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 1,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "money2": {
+   "version": "e2649497d533",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "time1": {
+   "version": "b0e2898a4c9f",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "len1": {
+   "version": "d8e21e82c1a1",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "frac1": {
+   "version": "6ddaad3d0b8d",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 11,
+   "rightIsLongest": 2,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "geo1": {
+   "version": "33ed1976be58",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 9,
+   "rightIsLongest": 2,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "data1": {
+   "version": "9159b9d9fe0b",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "engine changed since its last run: run math-status again",
+   "picks": 8,
+   "rightIsLongest": 2,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "num1": {
+   "version": "32e80b5b3937",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 12,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "num2": {
+   "version": "d5a6629e8fda",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 11,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "len2": {
+   "version": "2f884a5e051f",
+   "engine": "c46aa5f845b3",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 9,
+   "rightIsLongest": 1,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   }

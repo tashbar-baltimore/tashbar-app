@@ -1,6 +1,6 @@
 # The permanent template: one 2.0 math lesson (any grade)
 
-Every 2.0 math lesson is built this way, on the shared engine `v2/app/g2-math/pv.js` + `v2/app/stage/stage.js`. Rules it must meet: `docs/LESSON-STAGE.md` (branch `claude/lesson-stage-rules-2`) and `docs/v2-gallery/STANDARD.md`. Audit of the Grade 2 lessons against them: `SELF-AUDIT.md`.
+Every 2.0 math lesson is built this way, on the shared engine `v2/app/stage/pv.js` + `v2/app/stage/stage.js`. Rules it must meet: `docs/LESSON-STAGE.md` (branch `claude/lesson-stage-rules-2`) and `docs/v2-gallery/STANDARD.md`. Audit of the Grade 2 lessons against them: `SELF-AUDIT.md`.
 
 ## 1. Files
 - `v2/app/<grade>-math/<id>.html`: copy `num1.html`, change the title and the lesson script name.

@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. He reads chapters 1 to 3 of a real library chapter book as a detective. Most questions are pick-and-prove: he picks the answer (said in other words than the book), then taps the sentence in the book that prove it. A few are plain tap questions. The last case is a new text he has never seen, with no hints, and its picture shows only after he answers.",
  "meta": {
   "jobId": "T-0003",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -178,11 +178,11 @@
    "ask": {
     "q": "Chaim says, “That's not an accident. That's a clue.” Why is he right?",
     "choices": [
-     "It stopped at the same time two days in a row.",
+     "It stopped at the same time twice.",
      "Reb Shloime pushed the hand, and it started.",
      "It stopped at a different time each day."
     ],
-    "answer": "It stopped at the same time two days in a row.",
+    "answer": "It stopped at the same time twice.",
     "proofAll": true,
     "proof": [
      [
@@ -228,11 +228,11 @@
    "ask": {
     "q": "Why is Naftali sure the clock is not just broken?",
     "choices": [
-     "It runs fine again after a small help.",
+     "It runs again after a small help.",
      "It stops at the same time every day.",
      "Reb Shloime fixed the gears."
     ],
-    "answer": "It runs fine again after a small help.",
+    "answer": "It runs again after a small help.",
     "proof": [
      "A push should not fix it.",
      "a push starts it again,",
@@ -267,11 +267,11 @@
    "ask": {
     "q": "Do the boys KNOW the gears are fine, or only THINK so?",
     "choices": [
-     "They know. Someone who knows clocks looked.",
+     "They know. A clock expert looked.",
      "They only think so. It is a guess.",
      "They know. The gears are old."
     ],
-    "answer": "They know. Someone who knows clocks looked.",
+    "answer": "They know. A clock expert looked.",
     "proof": [
      "There is nothing wrong in here,",
      "looking at every gear.",
@@ -306,11 +306,11 @@
    "ask": {
     "q": "What clue did Shimon find by the little round window?",
     "choices": [
-     "Something a bird left behind",
+     "Something from a bird",
      "Something Zeidy left behind",
      "A piece of a broken gear"
     ],
-    "answer": "Something a bird left behind",
+    "answer": "Something from a bird",
     "proof": [
      "There, on the sill, lay a feather.",
      "It was long and shiny and black."
@@ -425,8 +425,8 @@
     "q": "What is the same about every day the clock stopped?",
     "choices": [
      "It stops only on sunny days.",
-     "It stops on Shabbos.",
-     "It stops when it rains."
+     "It stops every time it is a Shabbos.",
+     "It stops on the days when it rains."
     ],
     "answer": "It stops only on sunny days.",
     "proofAll": true,
@@ -708,24 +708,136 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 4,
+  "g5_noConfusion": 3,
   "g6_flow": 4,
-  "g7_realTeaching": 4,
-  "g8_fairContent": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 3,
-  "scoredBy": "fresh reviewer (re-check)",
-  "scoredVersion": 2,
-  "date": "2026-12-14",
-  "notes": {
-   "g8_fairContent": "Clock-door choice rewritten, kite Q1 now accepts both proofs, 'Yes.' gone. Weak wrong choice 'Everyone groaned at the idea' (never in story); 'Nobody. Zeidy never planted them' is silly.",
-   "g9_graphics": "Feather now hidden until after the page (picAfter); kite picture fine.",
-   "g12_independentProof": "Check Q1 is still a maybe=guess word spot; Q2 is a good two-clue proof."
-  },
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
   "wrongAnswers": [],
-  "mustFix": [],
+  "proofCheck": [
+   {
+    "q": "Was Avi right that the clock is just slow?",
+    "ok": "yes"
+   },
+   {
+    "q": "Was Ari's watch just slow?",
+    "ok": "yes"
+   },
+   {
+    "q": "Chaim says, “That's not an accident. That's a clue.” Why is he right?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is the flat tire a clue, not just bad luck?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is Naftali sure the clock is not just broken?",
+    "ok": "no",
+    "note": "'A clock that is broken stays broken,' states a rule only; it does not show this clock ran again."
+   },
+   {
+    "q": "Why is Moshe sure the light is not broken?",
+    "ok": "no",
+    "note": "'A broken light stays dark when you tap it.' is a rule, not what this light did."
+   },
+   {
+    "q": "Do the boys KNOW the gears are fine, or only THINK so?",
+    "ok": "no",
+    "note": "'looking at every gear.' shows he looked, not what he found."
+   },
+   {
+    "q": "Do the boys KNOW the ice is safe, or only THINK so?",
+    "ok": "yes"
+   },
+   {
+    "q": "What clue did Shimon find by the little round window?",
+    "ok": "yes"
+   },
+   {
+    "q": "What clue did Ari find under the table?",
+    "ok": "yes"
+   },
+   {
+    "q": "What was the weather like when the clock stopped this time?",
+    "ok": "yes"
+   },
+   {
+    "q": "What was the weather like when the game was called off?",
+    "ok": "yes"
+   },
+   {
+    "q": "Chaim crosses out Avi's idea. What is his proof?",
+    "ok": "yes"
+   },
+   {
+    "q": "Shmuli crosses out Dovi's idea. What is his proof?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the same about every day the clock stopped?",
+    "ok": "yes"
+   },
+   {
+    "q": "When does the dog bark?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is Naftali's idea proved?",
+    "ok": "no",
+    "note": "The second proof ('the tree was empty') shows Naftali may be wrong, not that his idea is only a guess."
+   },
+   {
+    "q": "Is Gavriel's idea proved?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Chaim know about the kite?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Abba know about the milk?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which idea is only a guess?",
+    "ok": "yes"
+   },
+   {
+    "q": "Who took the plants?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is Zeidy's idea proved?",
+    "ok": "yes"
+   },
+   {
+    "q": "What else could explain the flat dough?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 7 (gears): the right choice says 'A clock expert looked', but the text never calls Zeidy an expert. Change it to 'They know. Zeidy looked at every gear and found nothing wrong.' and make the key proofAll: 'looking at every gear' + 'There is nothing wrong in here'. Wrong choice 'They know. The gears are old.' is silly: use 'They know. Reb Shloime said so.'",
+   "Scene 6 (Naftali): wrong choice 'Reb Shloime fixed the gears.' is never in the story; replace with something said on the page (e.g. 'Dovid says it keeps stopping.'). Drop 'A clock that is broken stays broken,' as a lone proof or make it proofAll with 'a push starts it again,'.",
+   "Scene 10 (Chaim): wrong choice 'Dovid's moth idea is better.' is silly. Use a true but weaker one from the page, e.g. 'Reb Shloime locks the tower door every night.'",
+   "Scene 8 (feather): wrong choice 'Something Zeidy left behind' is never in the text, and 'a bird' is guessable from the cover picture. Use decoys taken from the page (e.g. the scratches on the hand) and keep the cover picture out of this screen.",
+   "Last case Q2: 'Nobody. Zeidy never planted them.' contradicts the first sentence. Replace with a real mistake, e.g. 'Dovid's rabbit took them, and the boots were there before.'",
+   "Last case and tomorrow: both Q1 answers are 'No, only a guess', so he can learn the pattern. Make tomorrow Q1 a proved idea (answer 'Yes') with its proof."
+  ],
+  "shouldFix": [
+   "Scene 4: choice 'We can't tell. Nobody watched it.' is false on the page (they watched).",
+   "Scene 3 says lamps blinking on at a quarter past four; scene 9 has bright low sun at four fifteen: reads as a contradiction.",
+   "Scene 2 alt says 'brick wall'; text says 'fence'.",
+   "Scene 3 demo uses 'street lamps go on when it gets dark', which is not in the text.",
+   "Tomorrow Q2 wrong choice 'The dough sat too long in the bowl' is not in the text."
+  ],
+  "notes": "Clear skill and good evidence work; gears question rests on an unstated 'expert', last case has silly choice and guessable 'No' pattern. Rebbe: Shabbos and Havdalah in the story (clock stops on Shabbos, pushed after Havdalah).",
   "fixedAfterScoring": [
    "Chaim knock-out wrong choice is now \"It stops in the morning, when nobody is out.\" (the text rules it out).",
    "Check Q1: Dovid says \"I bet a rabbit took them\", so he must reason, not spot \"maybe\".",

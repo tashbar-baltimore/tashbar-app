@@ -8,9 +8,9 @@
   var I = {
     pairs: function (lo, hi) { var n = R(lo, hi); return { kind: 'pairs', n: n, ansText: OE(n), say: 'Tap two at a time to make <em>pairs</em>.', short: 'pair up ' + n,
       why: n % 2 ? n + ' makes ' + Math.floor(n / 2) + ' pairs and 1 left: <b>odd</b>.' : n + ' makes ' + n / 2 + ' pairs, none left: <b>even</b>.' }; },
-    look: function (lo, hi) { var n = R(lo, hi); return { kind: 'pick', say: 'Odd or even? Look at the pairs.', show: '<div class="partshow">' + PV.toks(n, { rows: 2 }) + '</div>', opts: ['even', 'odd'], right: n % 2, n: OE(n), short: n + ' in two rows',
+    look: function (lo, hi) { var n = R(lo, hi); return { kind: 'pick', say: 'Odd or even? Look at the pairs.', show: '<div class="partshow">' + PV.toks(n, { rows: 2 }) + '</div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: n % 2, n: OE(n), short: n + ' in two rows',
       why: n % 2 ? 'One has no partner: <b>odd</b>.' : 'Every one has a partner: <b>even</b>.' }; },
-    digit: function () { var n = R(11, 99); return { kind: 'pick', say: 'Is <em>' + n + '</em> odd or even?', show: '<div class="num" style="text-align:center">' + Math.floor(n / 10) + '<span style="color:#e0452b">' + (n % 10) + '</span></div>', opts: ['even', 'odd'], right: n % 2, n: OE(n), short: 'is ' + n + ' odd or even',
+    digit: function () { var n = R(11, 99); return { kind: 'pick', say: 'Is <em>' + n + '</em> odd or even?', show: '<div class="num" style="text-align:center">' + Math.floor(n / 10) + '<span style="color:#e0452b">' + (n % 10) + '</span></div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: n % 2, n: OE(n), short: 'is ' + n + ' odd or even',
       why: 'Look at the ones: ' + (n % 10) + ' is ' + OE(n % 10) + '. So ' + n + ' is <b>' + OE(n) + '</b>.' }; },
     double: function () { var h = R(2, 9), n = h * 2; return { kind: 'pad', act: 'onerow', n: h, say: 'Two equal rows make ' + n + '. Each row?', show: '<div class="partshow">' + PV.toks(n, { rows: 2 }) + '</div>', short: n + ' as a double',
       why: 'Two equal rows of ' + h + '. ' + h + ' + ' + h + ' = ' + n + '. <b>' + h + '</b>.' }; },
@@ -78,7 +78,7 @@
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Learning partners', run: function (sc) {
     PV.tok(PIC.avi);
-    PV.ask(sc, { kind: 'pick', say: 'Now 10 boys. Odd or even?', show: '<div class="partshow">' + PV.toks(10, { rows: 2 }) + '</div>', opts: ['even', 'odd'], right: 0, n: 'even', why: '9 + 1 = 10. Everyone has a partner: <b>even</b>.', pay: '10 is even!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Now 10 boys. Odd or even?', show: '<div class="partshow">' + PV.toks(10, { rows: 2 }) + '</div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: 0, n: 'even', why: '9 + 1 = 10. Everyone has a partner: <b>even</b>.', pay: '10 is even!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.tok();

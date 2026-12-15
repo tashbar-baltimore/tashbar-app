@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 3 'Characters, setting and plot', RL.8.3. He reads a whole short play from the library and proves how particular lines of dialogue and incidents push the action forward, reveal a character, or provoke a decision. Then a new scene with help, and a last scene alone.",
  "meta": {
   "jobId": "T-0022",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -97,11 +97,11 @@
    "ask": {
     "q": "How does the setting shape what the boys do?",
     "choices": [
-     "Stuck far from help, they go to the one lit house",
+     "Far from help, they go to the one lit house",
      "They call home and ask for a ride from the bus",
      "They wait on the dark road until morning comes"
     ],
-    "answer": "Stuck far from help, they go to the one lit house",
+    "answer": "Far from help, they go to the one lit house",
     "proof": [
      "There was no phone signal in the hills.",
      "So the boys walked to the only lit farmhouse they could see, and knocked."
@@ -540,11 +540,11 @@
     {
      "q": "What does Yosef's short reply, after Kalman's surprise, reveal about him?",
      "choices": [
-      "He is honest even when no one is watching.",
-      "He is proud of his kick.",
+      "He is honest, even if no one sees.",
+      "He is proud of how far he kicked it.",
       "He wants the ball for himself."
      ],
-     "answer": "He is honest even when no one is watching.",
+     "answer": "He is honest, even if no one sees.",
      "proof": [
       "I saw me."
      ],
@@ -554,11 +554,11 @@
     {
      "q": "What decision does Yosef's honesty lead Kalman to?",
      "choices": [
-      "To work with Yosef to get the ball back.",
+      "To get the ball back together.",
       "To report Yosef to the rebbe.",
-      "To buy a new ball."
+      "To buy a new ball for Yosef."
      ],
-     "answer": "To work with Yosef to get the ball back.",
+     "answer": "To get the ball back together.",
      "proof": [
       "We'll get it together."
      ],
@@ -585,11 +585,11 @@
    {
     "q": "What does Tatty's first line reveal about him?",
     "choices": [
-     "He noticed Zev's quiet effort all along.",
+     "He noticed Zev's quiet effort.",
      "He did not know Zev was learning.",
      "He was angry that Zev stayed up."
     ],
-    "answer": "He noticed Zev's quiet effort all along.",
+    "answer": "He noticed Zev's quiet effort.",
     "proof": [
      "I heard you learning every night at eleven,"
     ],
@@ -599,11 +599,11 @@
    {
     "q": "What decision does the talk lead to?",
     "choices": [
-     "To hold a celebration for Zev's learning.",
+     "To celebrate Zev's learning.",
      "To make Zev go to sleep earlier.",
      "To start a new masechta tonight."
     ],
-    "answer": "To hold a celebration for Zev's learning.",
+    "answer": "To celebrate Zev's learning.",
     "proof": [
      "Tomorrow, we make you a siyum."
     ],
@@ -641,24 +641,138 @@
   "why": "Reading dialogue for its job improves with many short scenes: a daily round of 'propel, reveal or decide?' with proof taps."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
+  "g10_interesting": 5,
+  "g11_connection": 4,
+  "g12_independentProof": 4,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, a hint that no longer quotes the proof, balanced answer lengths.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "How does the setting shape what the boys do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Eli's first accusation reveal about him?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Tuli's blame reveal about him?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is this narrator's speech so important to the rest of the play?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the narrator's line matter for the rest of the scene?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Eli's 'proof' really reveal about him?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Mendel's complaint really reveal about him?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Yoni's short answer change the direction of the scene?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Berl's answer change the direction of the scene?",
+    "ok": "yes"
+   },
+   {
+    "q": "Akiva asks one question. What decision does it lead Eli to?",
+    "ok": "yes"
+   },
+   {
+    "q": "What decision does Saul's question lead Yakov to?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Eli's last line show about how he has changed?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Nachum's last line show about how he has changed?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why was Eli wrong to blame Benny? Say it with proof.",
+    "ok": "no",
+    "note": "The proof 'And Benny left at four.' alone does not show Benny was gone before the folder went missing; it needs 'The folder was on the table at four thirty.'"
+   },
+   {
+    "q": "Which line moves the action toward a solution?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line moves the action toward a solution?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Shloime's firm answer reveal about him?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Berel's answer reveal about him?",
+    "ok": "yes"
+   },
+   {
+    "q": "What decision does Avrohom's line provoke?",
+    "ok": "yes"
+   },
+   {
+    "q": "What decision does Simcha's line provoke?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line sets the action going?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Yosef's short reply, after Kalman's surprise, reveal about him?",
+    "ok": "yes"
+   },
+   {
+    "q": "What decision does Yosef's honesty lead Kalman to?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Tatty's first line reveal about him?",
+    "ok": "yes"
+   },
+   {
+    "q": "What decision does the talk lead to?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 11 (build-the-because): the key proof 'And Benny left at four.' does not by itself show the answer; require the pair 'The folder was on the table at four thirty' + 'Benny left at four', or reword the because to 'Benny left before ...' and let the second tile carry the time.",
+   "Silly or text-free wrong choices: scene 4 'He is Benny's closest friend'; scene 5 'It explains how a printer works'; scene 6 'He saw Benny carry the blue folder out' and 'He found the folder in Benny's bag' (the play says neither); scene 8 'go home and give up'; last case Q1 'Yosef shrugs', Q2 'He wants the ball for himself', Q3 'buy a new ball for Yosef'; tomorrow Q1 'He did not know Zev was learning' (the line says he did). Replace with tempting misreadings of the lines."
+  ],
+  "shouldFix": [
+   "Tomorrow tests 'reveals' and 'decision' but not 'moves the action'; add the third job.",
+   "The Shabbaton case has Dani rushing back for his tefillin on a Shabbaton; a boy may ask why: say 'for Sunday morning' or use a siddur.",
+   "Kodesh touches for a rebbe: Minchah, tefillin, Shabbaton, siyum on a masechta; nothing treats a melacha as ordinary."
+  ],
+  "notes": "Clever whodunit-style play where each line really has a job; the three jobs are well taught and the last case covers all three. Decoys are the weak spot. Pictures judged from alt text only."
  }
 }

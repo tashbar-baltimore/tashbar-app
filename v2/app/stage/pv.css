@@ -1,4 +1,4 @@
-/* v2/app/g2-math/pv.css: place-value tools (the work mat, the place chart, the keypad). Clean interface, drawn in code
+/* v2/app/stage/pv.css: THE 2.0 lesson player look (README.md here). Began as the place-value tools (the work mat, the place chart, the keypad). Clean interface, drawn in code
    (docs/LESSON-STAGE.md: models and interface may be code; illustrations come from the art library). */
 .pc-h,.pc-t,.pc-o{display:inline-block;flex:none;border:1.5px solid #8a4f12;border-radius:3px;background-color:#f3b860;
   background-image:linear-gradient(rgba(138,79,18,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(138,79,18,.45) 1px,transparent 1px);background-size:var(--u) var(--u)}

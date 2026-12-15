@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4, Grade 8 step of the 'Prove it with the text' ladder. He reads a real Beacon feature as the newspaper's fact-checker: for each claim he picks what the text shows (in his own words) and then taps the exact words that prove it, and he rejects facts that are true but prove nothing.",
  "meta": {
   "jobId": "T-0008",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L09.15",
@@ -339,11 +339,11 @@
    "ask": {
     "q": "Yoni says a gemach is tzedakah at its highest. Which source proves that best?",
     "choices": [
-     "The Rambam ranks a loan that stops a fall above other giving",
-     "The Torah forbids charging interest",
-     "The idea of lending is very old"
+     "The Rambam ranks a loan that stops a fall highest",
+     "The Torah forbids charging interest on a loan",
+     "The idea of lending goes back many hundreds of years"
     ],
-    "answer": "The Rambam ranks a loan that stops a fall above other giving",
+    "answer": "The Rambam ranks a loan that stops a fall highest",
     "proof": [
      "The Rambam writes that the highest level of tzedakah is helping a person before he falls, with a loan, or a job, or a partnership, so that he will not need to ask for help at all."
     ],
@@ -374,11 +374,11 @@
    "ask": {
     "q": "Why does Yoni end with the last line of the father's notebook? Pick what the ending suggests, then prove it.",
     "choices": [
-     "Trust that is given is paid back, and builds a good name",
-     "The old notebook is worth a lot of money",
-     "Mr. Abergel plans to close the gemach"
+     "Trust that is given is repaid, and builds a name",
+     "The old notebook is worth a great deal of money today",
+     "Mr. Abergel plans to close the gemach soon, for good"
     ],
-    "answer": "Trust that is given is paid back, and builds a good name",
+    "answer": "Trust that is given is repaid, and builds a name",
     "proof": [
      "“Paid in full.”",
      "You will have a good name, and people will trust you."
@@ -494,11 +494,11 @@
     {
      "q": "His brother has paid in full for four years. What does that story really show?",
      "choices": [
-      "Paying in full can work for one careful person",
-      "Most young men will pay in full",
-      "Cards never charge interest"
+      "It can work for one careful person",
+      "Most young men can pay in full every time",
+      "Cards never charge interest to anyone"
      ],
-     "answer": "Paying in full can work for one careful person",
+     "answer": "It can work for one careful person",
      "proof": [
       "My brother has done this for four years and has never paid a cent of interest."
      ],
@@ -556,11 +556,11 @@
     {
      "q": "Which detail is the strongest proof that a gemach would actually fix the problem?",
      "choices": [
-      "A shul that tried it saw the sharing end",
-      "Nineteen boys shared one sefer",
-      "Seforim cost a lot"
+      "A shul that tried it saw sharing end",
+      "Nineteen boys had to share one sefer there",
+      "Seforim cost a lot of money for a boy"
      ],
-     "answer": "A shul that tried it saw the sharing end",
+     "answer": "A shul that tried it saw sharing end",
      "proof": [
       "When the Ridge Avenue shul opened a seforim gemach three years ago, the line of boys sharing seforim there disappeared within one month."
      ],
@@ -632,21 +632,135 @@
   "why": "Spotting evidence that does not belong is worth short repeated rounds: a claim and four true facts, pull the one that proves nothing."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 2,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "wrongAnswers": [
+   "Scene 8 'The fund grew from $3,000 to $40,000. One of his reasons is true but cannot explain that growth': Mr. Abergel himself names re-lending the same dollar as one of his two ways it grew, so the key contradicts the text; the third choice (a fee) is not his reason at all."
+  ],
+  "proofCheck": [
+   {
+    "q": "Yossi's coat is wet. Is that alone enough to prove it rained?",
+    "ok": "yes"
+   },
+   {
+    "q": "Yoni wants to show that people trusted this gemach. Which detail is true but proves nothing about trust?",
+    "ok": "yes"
+   },
+   {
+    "q": "The claim: people trust and respect this library. Which detail is true but proves nothing about that?",
+    "ok": "yes"
+   },
+   {
+    "q": "Every borrower must bring a guarantor. Does that mean Mr. Abergel does not trust borrowers? What does he say?",
+    "ok": "yes"
+   },
+   {
+    "q": "Families must sign a card. Does the gabbai distrust them? What does he say?",
+    "ok": "yes"
+   },
+   {
+    "q": "Yoni's point: a loan helps a person stand on his own feet again. Which detail proves it best?",
+    "ok": "no",
+    "note": "'A father ... borrowed enough to pay his bills while he looked for a new one' does not show he stood on his own feet again."
+   },
+   {
+    "q": "The point: a gemach helps a person stand on his own feet. Which detail proves it best?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does the trust pay off? Pick the strongest proof that borrowers live up to it.",
+    "ok": "yes"
+   },
+   {
+    "q": "Does the trust pay off? Pick the strongest proof that customers live up to it.",
+    "ok": "yes"
+   },
+   {
+    "q": "The fund grew from $3,000 to $40,000. One of his reasons is true but cannot explain that growth. Which one?",
+    "ok": "no",
+    "note": "'The same dollar has been lent maybe fifty times.' does not by itself show it cannot explain growth."
+   },
+   {
+    "q": "The gemach grew from ten games to two hundred. Which reason is true but cannot explain the growth?",
+    "ok": "no",
+    "note": "'Each game goes out to a new family every week' does not show it adds no new games."
+   },
+   {
+    "q": "Yoni says a gemach is tzedakah at its highest. Which source proves that best?",
+    "ok": "yes"
+   },
+   {
+    "q": "The claim: a cheerful greeting is worth as much as a big gift. Which source proves that best?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Yoni end with the last line of the father's notebook? Pick what the ending suggests, then prove it.",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer end with the key? Pick what the ending suggests, then prove it.",
+    "ok": "yes"
+   },
+   {
+    "q": "Eli's claim: a credit card is a useful tool for a young man today. Which of his facts is true but proves nothing about that?",
+    "ok": "yes"
+   },
+   {
+    "q": "Chaim's claim: a bike is the best way to get to yeshiva. Which fact proves nothing about that?",
+    "ok": "yes"
+   },
+   {
+    "q": "His brother has paid in full for four years. What does that story really show?",
+    "ok": "yes"
+   },
+   {
+    "q": "His cousin wakes on time without a clock. What does that story really show?",
+    "ok": "yes"
+   },
+   {
+    "q": "One sentence in Shimon's letter is true but proves nothing for his case. Which one?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which detail is the strongest proof that a gemach would actually fix the problem?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which evidence shows that the gemach helps the whole neighborhood, not only one family?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which detail is true but says nothing about saving money?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 8 and twin: the question asks for a stated reason that 'cannot explain' growth, but the text says it can. Reword to 'Which of these does NOT bring in new money?' or change the text; replace the third choice (a fee) with a real reason from the text.",
+   "Scene 6: nothing in the text shows the father (or anyone) got back on his feet. Add a sentence ('Three months later he had a new job and paid back the loan') or change the claim to 'a loan helps in a hard time'.",
+   "Scene 5 and twin: both wrong choices ('cheated by borrowers many times', 'only for show') are never in the text. Use choices a careless reader might believe from the page (e.g. 'Yes. He makes them sign a note because he does not trust them').",
+   "Scene 11 and twin: wrong choices ('worth a great deal of money', 'plans to close the gemach soon', 'made of real gold', 'plans to sell the clock') are silly and not in the text. Replace with real misreadings.",
+   "Check Q1, tomorrow Q1 and Q2, case Q1 and others: the odd fact ('brass window handles', 'color of the garage', '1950 first card') can be spotted without reading. Make the irrelevant fact believable (e.g. the yeshiva's size) so he must test each fact against the claim.",
+   "Scene 4: 'people trusted this gemach' but the key evidence is borrowers repaying; say 'borrowers can be trusted'."
+  ],
+  "shouldFix": [
+   "Scene 7 wrong choice 'Mr. Abergel was quiet before he answered' is a throwaway.",
+   "Scene 2 review fine; scene 9 has no question.",
+   "Tomorrow Q1 'whole neighborhood' is solved by the word 'whole'."
+  ],
+  "notes": "Good unit and hard skill, but several keys contradict or outrun the text and the check's odd-one-out is guessable. Rebbe: gemach and ribbis, Rambam's levels, interest on credit cards, pacifiers lost on Shabbos, Sages quote on a cheerful face.",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix applied."
