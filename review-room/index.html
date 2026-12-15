@@ -133,6 +133,15 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:120px;border:1px soli
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .kq .qq{font-size:28px;font-weight:700;margin:0;line-height:1.2}
 .qh{margin:6px 0 0;color:#5a6478;font-size:17px}
+.kq{background:#fff;border:2px solid #e8dcc0;border-radius:18px;padding:16px 18px;box-shadow:0 2px 0 #e8dcc0}
+.qbub{position:relative;display:flex;gap:10px;align-items:center;margin:14px 0 4px;background:#13294b;color:#fff;border-radius:18px;padding:12px 18px;font-size:22px;font-weight:700;line-height:1.25}
+.qbub:after{content:"";position:absolute;left:34px;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:#13294b}
+.qbub.up:after{bottom:auto;top:-12px;border-top:0;border-bottom:12px solid #13294b}
+.qbub .ic{width:28px;height:28px;flex:none;color:#f5b700}
+.guide{display:flex;gap:10px;align-items:flex-start;background:#fff7d6;border-radius:16px;padding:10px 14px;font-size:20px;color:#13294b;margin:0 0 10px}
+.guide b{color:#127a6e}
+.reveal{position:absolute;left:12px;top:12px;background:#f5b700;color:#13294b;font-weight:800;border-radius:12px;padding:6px 12px;font-size:18px}
+.art{position:relative}
 .kfb{border-radius:14px;padding:12px 14px;margin-top:10px;font-size:22px;background:#eef2f8}
 .kfb.ok{background:#dff5e6;color:#0f5f30}.kfb.no{background:#fff0d6;color:#6b4300}
 .bubble{display:flex;gap:10px;align-items:center;background:#e7f0ff;border-radius:16px;padding:12px 16px;font-size:23px;color:#13294b}
@@ -330,6 +339,9 @@ function record(first){(P.ft=P.ft||[]).push(!!first)}
 function toks(t){return t.split(/\s+/).filter(Boolean)}
 const nw=w=>norm(w).replace(/^'+|'+$/g,'');
 function spans(text,answers){const W=toks(text).map(nw),hit=new Set();(Array.isArray(answers)?answers:[answers]).forEach(a=>{const A=toks(a).map(nw);for(let i=0;i+A.length<=W.length;i++)if(A.every((x,j)=>W[i+j]===x))A.forEach((_,j)=>hit.add(i+j))});return hit}
+function sceneBefore(){const cur=P.S[P.i]||{},ok=x=>x&&x.pic&&!x.picAfter&&x.pic!==cur.pic&&x.type!=='done'&&x.type!=='solved';const first=P.S.find(x=>(x.type==='hook'||x.type==='case'&&x===cur)&&ok(x));if(first)return first;for(let k=P.i-1;k>=0;k--)if(ok(P.S[k]))return P.S[k];return null} // the opening picture sets the scene and never gives the answer
+// right answers spread evenly, never twice in a row in the same spot (HoS reading note 8)
+function order(ask,key){P.ord=P.ord||{};if(P.ord[key])return P.ord[key];const n=ask.choices.length;P.slot=(P.slot==null?(key.length%n):P.slot);let want=(P.slot+1+(key.length%2))%n;if(want===P.lastPos)want=(want+1)%n;const rest=mix(ask.choices.filter(c=>c!==ask.answer),key);const o=[...rest];o.splice(want,0,ask.answer);P.lastPos=want;P.slot=want;return P.ord[key]=o}
 function mix(a,k){const h=t=>{let x=2166136261;for(const ch of String(k)+'|'+t){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0};return [...a].sort((p,q)=>h(p)-h(q))}
 function wordsHTML(text,cls,tappable){let n=0,bold=false;const paras=String(text).split(/\n\s*\n/);const one=tok=>{const i=n++;let t=tok,b=bold;if(/^[^\w*]*\*/.test(t)){b=true;bold=true;t=t.replace('*','')}if(/\*[^\w*]*$/.test(t)){bold=false;t=t.replace(/\*([^\w*]*)$/,'$1')}const bc=b?' bw':'';return tappable?`<span class="w ${cls[i]||''}${bc}" role="button" tabindex="0" data-w="${i}">${esc(t)}</span>`:`<span class="w0 ${cls[i]||''}${bc}">${esc(t)}</span>`};const para=pp=>{let tag='p',c='kp',body=pp.replace(/^\s+/,'');if(/^#\s/.test(body)){n++;body=body.replace(/^#\s+/,'');tag='h4';c='kp kh'}else if(/^\^\s/.test(body)){n++;body=body.replace(/^\^\s+/,'');c='kp kcap'}return `<${tag} class="${c}">${body.split('\n').map(ln=>toks(ln).map(one).join(' ')).join('<br>')}</${tag}>`};return paras.length>1||/^\s*[#^]\s/.test(text)?paras.map(para).join(''):toks(text).map(one).join(' ')}
 function caseBar(L,s){
@@ -348,7 +360,7 @@ function draw(L){
   const scr=$('#scr');if(!scr)return;
   const s=P.S[P.i];let body='',foot='',say='';
   const answeredAll=s.asks?(P.ask>=s.asks.length-1&&['right','show','checked'].includes(P.state)):s.ask?['right','show','checked'].includes(P.state):true;
-  const art=s.pic?(s.picAfter&&!answeredAll?`<div class="art"><div class="picwait"><span class="ic">${ART.icon('glass')}</span>The picture shows after you answer.</div></div>`:`<div class="art"><img src="pics/${esc(s.pic)}.webp" alt="${esc(s.alt||'')}"></div>`):s.art?`<div class="art">${ART.draw(s.art)}</div>`:'';
+  const art=s.pic?(s.picAfter&&!answeredAll?(()=>{const b=sceneBefore();return b?`<div class="art"><img src="pics/${esc(b.pic)}.webp" alt="${esc(b.alt||'')}"></div>`:`<div class="art"><div class="picwait"><span class="ic">${ART.icon('glass')}</span></div></div>`})():`<div class="art"><img src="pics/${esc(s.pic)}.webp" alt="${esc(s.alt||'')}">${s.picAfter?'<span class="reveal">Here’s what happened!</span>':''}</div>`):s.art?`<div class="art">${ART.draw(s.art)}</div>`:'';
   const ask=s.ask||(s.asks&&s.asks[P.ask]);
   const textCard=(tappable)=>{
     let cls={};
@@ -369,7 +381,7 @@ function draw(L){
     body=`<div class="kbody${art?' pictip':' one'}">${art}<div><h3 class="ktitle">${esc(s.say)}</h3><div class="tips">${s.rows.map(r=>`<div class="tip"><span class="bigic">${ART.icon(r.slot)}</span><span>${esc(r.say)}</span></div>`).join('')}</div></div></div>`;
     foot=`<button class="kgo" data-next>${esc(s.button)}</button>`}
   else if(s.type==='watch'){const st=s.demo[Math.min(s.demo.length-1,Math.max(0,P.demo))];say=s.text+' '+(st?st.say:'');
-    body=`<div class="kbody">${art}<div class="side"><p class="kick">Watch me</p>${textCard(false)}
+    body=`<div class="kbody">${art}<div class="side"><div class="guide"><span>This one is <b>MY</b> turn. Just watch me! Then it’s <b>your</b> turn.</span></div>${textCard(false)}
       <div class="bubble"><span class="ic">${ART.icon('glass')}</span><span>${esc(P.demo<0?s.say:st.say)}</span></div></div></div>`;
     foot=P.demo>=s.demo.length?`<button class="kghost" data-replay>Show me again</button><button class="kgo" data-next>My turn!</button>`:`<button class="kgo" disabled>Watch…</button>`;
     if(P.demo<s.demo.length){const step=()=>{P.demo++;if(P.demo===s.demo.length){if(s.fill){P.slots[s.fill.slot]=s.fill.with;P.pop=s.fill.slot}ding()}draw(L)};demoTimers.push(setTimeout(step,P.demo<0?900:2600))}}
@@ -385,13 +397,13 @@ function draw(L){
     const done=!ask||['right','show','checked'].includes(P.state);
     const pickStage=ask&&ask.choices&&!P.pickDone;
     let pickHTML='';
-    if(ask&&ask.choices){pickHTML=`<div class="tchoices">${mix(ask.choices,ask.q).map(c=>{let cl='';if(P.picked===c)cl=s.type==='check'?'picked':(c===ask.answer?'right':'wrongp');if(s.type!=='check'&&P.pickDone&&c===ask.answer)cl='right';return `<button class="tchoice ${cl}" data-pick="${esc(c)}" ${P.pickDone?'disabled':''}>${esc(c)}</button>`}).join('')}</div>`;
+    if(ask&&ask.choices){pickHTML=`<div class="tchoices">${order(ask,s.type+'|'+ask.q).map(c=>{let cl='';if(P.picked===c)cl=s.type==='check'?'picked':(c===ask.answer?'right':'wrongp');if(s.type!=='check'&&P.pickDone&&c===ask.answer)cl='right';return `<button class="tchoice ${cl}" data-pick="${esc(c)}" ${P.pickDone?'disabled':''}>${esc(c)}</button>`}).join('')}</div>`;
       if(pickStage&&P.pickMiss)fb=`<div class="kfb no">${esc(ask.pickHint||'Read the story again. Which one does the story show?')}</div>`;
       if(!pickStage&&!done&&P.pickNote)fb=`<div class="kfb ${P.pickNote==='ok'?'ok':'no'}">${P.pickNote==='ok'?'Yes!':'It is: <b>'+esc(ask.answer)+'</b>.'} ${s.type==='check'?'':''}Now prove it.</div>`+fb;
       if(s.type==='check'&&!pickStage&&!done)fb='';}
-    const hint=pickStage?'Pick one.':(ask&&ask.choices?(ask.proofAll?'Tap the two sentences that prove it.':'Tap the sentence that proves it.'):'Tap the answer in the story.');
+    const hint=pickStage?'Read it. Then tap the answer that fits.':(ask&&ask.choices?(ask.proofAll?'Now show me: tap the two sentences that prove it.':'Now show me: tap the sentence that proves it.'):'Tap the answer in the story.');
     body=`<div class="kbody${toks(s.text).length>70?' lt':''}">${art}<div class="side">${s.title?`<p class="kick">${esc(s.title)}</p>`:''}${textCard(!!ask&&!done&&!pickStage)}
-      ${ask?`<div class="kq"><p class="qq">${esc(ask.q)}</p>${pickHTML}${done?'':`<p class="qh">${hint}</p>`}${fb}</div>`:''}
+      ${ask?`${done?'':`<div class="qbub"><span class="ic">${ART.icon('glass')}</span><span>${hint}</span></div>`}<div class="kq"><p class="qq">${esc(ask.q)}</p>${pickHTML}${fb}</div>`:''}
       ${s.sound==='scratch'?`<button class="kghost" data-sound>🔊 Hear the noise</button>`:''}</div></div>`;
     foot=done?`<button class="kgo" data-next>Next ▶</button>`:'';
     if(s.sound==='scratch'&&!P.played){P.played=1;scratchSound()}}

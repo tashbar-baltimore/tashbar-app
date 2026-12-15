@@ -56,3 +56,16 @@ Next, in order:
 4. When check-all shows 0 FAIL and reviewed yes, run `node build-kit/play-record.js T-...`, then check-all
    --fix-labels, then republish the rooms (rooms.py, publish_files, rooms-mark.py).
 Waits on the user: sharing 7 rooms with the organization (prove-b, theme, chars, pov, struct, compare, words).
+
+## State 15 Dec 2026 evening (2.0 builder prompt v2, docs/v2-all/PROMPT.md)
+- Claimed: claude/claim-v2-reading (job A8). Every step: save = sync master -> repo (build-kit/sync-to-repo.sh, never a bare tar),
+  commit on claude/focused-cerf-9arl4f, merge into claude/v2-all, push. The board reads review-room/lessons/status.json.
+- Loop per lesson: MUSTFIX-TASK.md (builder) -> REVIEW-TASK.md (NEW fresh reviewer, same bar, mustFix = blockers only)
+  -> `node build-kit/play-record.js T-...` -> `node build-kit/check-all.js --fix-labels` -> republish rooms.
+  An open mustFix keeps a lesson "not reviewed" (checker rule).
+- Player (index.html), HoS reading notes done: no empty picture box (opening picture first, real one after, "Here's what happened!"),
+  question in its own card, big pointing instruction bubble, Watch me "MY turn / your turn", right answers spread evenly.
+  Still to do: a friendly guide line on every screen, child-friendly help words ("Stuck? Try this"), thin progress only (no banners),
+  then move onto the lesson engine (v2/app/stage/README.md).
+- Next lessons: builder on T-0045..48, T-0052, T-0021 (truly original plot); then second-review must-fixes for T-0003, 06, 07, 10, 11,
+  12, 29, 51; then first-review must-fixes for T-0004, 05, 13, 14, 15, 17, 18, 19, 20, 22, 31-36, 39.

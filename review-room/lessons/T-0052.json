@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4, 'Words and language' room. He reads a whole library letter, Dear Zeidy, from Camp, and fixes each confusing part with the right fix-up: reread (who is he? who is she?), read on (a puzzling line or phrase), or word parts. Each ask is pick and prove. Watch me uses 1.0's own lighthouse lines once; the new case uses 1.0's own bees lines.",
  "meta": {
   "jobId": "T-0052",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -465,7 +465,7 @@
      "choices": [
       "More than he could imagine.",
       "Sweet enough that he did not want any more.",
-      "Hard to believe, because he did not taste it."
+      "Not true: the honey was not really sweet."
      ],
      "answer": "More than he could imagine.",
      "proof": [
@@ -484,7 +484,7 @@
       "choices": [
        "It cannot be broken.",
        "It breaks very easily.",
-       "It was new, so nobody had flown it yet."
+       "It is too heavy to fly."
       ],
       "answer": "It cannot be broken.",
       "proof": [
@@ -505,7 +505,7 @@
    "alt": "A painted harbor with a wooden dock, small sailboats and a lighthouse far off.",
    "picAfter": true,
    "unseen": true,
-   "text": "Shimon's family went to the harbor. A tugboat, a small strong boat, pushed a huge ship to the dock. Shimon waved to the captain. He waved back from the deck. The ship was unloading crates of oranges. Shimon counted twelve crates on the dock. Then the tugboat gave two loud toots and chugged away to help the next ship.",
+   "text": "Shimon's family went to the harbor. A tugboat, a small strong boat, pushed a huge ship to the dock. Shimon waved to the captain. He waved back from the deck. The ship was unloading its crates of oranges. Then the tugboat gave two loud toots and chugged away to help the next ship.",
    "asks": [
     {
      "q": "What is a tugboat?",
@@ -542,20 +542,18 @@
     {
      "q": "What does unloading mean here?",
      "choices": [
-      "Taking them off.",
-      "Putting more on.",
-      "Counting them."
+      "Taking the crates off.",
+      "Putting more crates on.",
+      "Counting the crates."
      ],
-     "answer": "Taking them off.",
+     "answer": "Taking the crates off.",
      "proof": [
-      "Shimon counted twelve crates on the dock.",
-      "The ship was unloading crates of oranges."
+      "The ship was unloading its crates of oranges."
      ],
      "slot": "unload",
      "label": "unloading:",
      "icon": "glass",
-     "kind": "fix-up: word parts",
-     "proofAll": true
+     "kind": "fix-up: word parts"
     }
    ]
   },
@@ -572,7 +570,7 @@
   "pic": "forest-hiking-path-leaves",
   "alt": "A hiking path covered in fallen leaves, winding through a forest.",
   "picAfter": true,
-  "text": "Ezra and Abba drove to the park. After the storm, the trail was impassable. Fallen trees lay across the path, so no one could get through. Abba sighed. He turned the car around.",
+  "text": "Ezra and Abba drove to the park. After the storm, the trail was impassable. Fallen trees lay across the path, so no one could get through. Abba sighed. He turned the car around. At home, Abba said, “Ezra, please unbuckle your seat belt.”",
   "asks": [
    {
     "q": "What does impassable mean?",
@@ -603,6 +601,21 @@
     "slot": "he",
     "icon": "who",
     "label": "He:"
+   },
+   {
+    "q": "What does unbuckle mean?",
+    "choices": [
+     "Open it so it is not fastened.",
+     "Fasten the seat belt tight.",
+     "Pull it out longer."
+    ],
+    "answer": "Open it so it is not fastened.",
+    "proof": [
+     "At home, Abba said, “Ezra, please unbuckle your seat belt.”"
+    ],
+    "slot": "unb",
+    "icon": "glass",
+    "label": "unbuckle:"
    }
   ]
  },
@@ -741,7 +754,8 @@
   "notes": "Clear fix-up lesson with a steady routine. The word-parts skill is not tested in the last case or tomorrow.",
   "fixedAfterScoring": [
    "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin.",
-   "15 Dec 2026 must-fix round: two practice questions added before the case, proofs and decoys fixed."
+   "15 Dec 2026 must-fix round: two practice questions added before the case, proofs and decoys fixed.",
+   "15 Dec 2026 must-fix pass (v4): check unloading and tomorrow unbuckle now work only by breaking the word into parts; weak choices replaced."
   ]
  }
 }
