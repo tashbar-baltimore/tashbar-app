@@ -208,7 +208,7 @@ function signIn(){ BID = null; K = null;
    <div class="row"><input class="in" id="em" type="email" placeholder="Email" autocomplete="email"><input class="in" id="pw" type="password" placeholder="Password" autocomplete="current-password"></div>
    <div class="row"><button id="si">Sign in</button><button id="su">Make an account</button><button class="plain" id="fp">Forgot password</button></div>
    <p class="err" id="err"></p>
-   <p class="note"><b>Practice is recorded.</b> By signing in you agree that his reading aloud is recorded while he practices. Recordings are saved with no name and no account on them, only the word and whether it was right, to build a tool that can hear children read. For parents, rebbeim and tutors.</p>
+   <p class="note"><b>Practice is recorded.</b> By signing in you agree that his reading aloud is recorded while he practices. Recordings are saved with no name and no account on them, only the word and whether it was right. They are kept as long as needed to build a tool that can hear a child read and tell him himself whether he read it right. For parents, rebbeim and tutors.</p>
    <p class="note">We save only what you type: his first name (or a nickname) and his practice. Nobody else sees him unless you give his rebbe's class code.</p></section>`;
   const v = id => document.getElementById(id).value, err = errBox('err');
   document.getElementById('g').onclick = () => Store.google().catch(err);

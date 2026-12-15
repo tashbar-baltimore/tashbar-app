@@ -12,11 +12,10 @@ HoS 2026-12-15: children will mostly use Kriyah Kingdom alone, so "we need to bu
   (the look-alikes), so the listener only has to choose among about four answers.
 
 ## Steps
-1. **Record (built, in `kriah-site/`).** With the parent's permission (`voice.rec`), each item he reads
-   in practice is a short clip, saved with the adult's tap as its mark. Parents and his rebbe can hear
-   and re-mark clips ("Hear him read"). A second permission (`voice.train`) allows using his clips,
-   with no name, to build the listener. Clips: Storage `voice/<boy>/<clip>`, details in
-   `boys/<boy>/clips`. Rules tested: `tests/rules.test.js`, `tests/storage.test.js`.
+1. **Record (built, in `kriah-site/`).** Each item he reads in practice is a short clip, saved with the
+   adult's tap as its mark and no name: Storage `clips/<random id>`, details in Firestore `clips/`.
+   The app can only add clips; nobody can read them from the app. Rules tested: `tests/rules.test.js`,
+   `tests/storage.test.js`. (The school's own tool will export them for training.)
 2. **Test early (when the rebbe's recordings arrive).** Check whether open listening models can tell
    look-alikes apart (בָּ/כָּ, Kometz/Pasach) on his clean recordings.
 3. **Train (after a few thousand marked children's clips with `voice.train`).** Export with no names,
@@ -24,6 +23,11 @@ HoS 2026-12-15: children will mostly use Kriyah Kingdom alone, so "we need to bu
 4. **Switch on piece by piece.** Only items where it agrees with the rebbeim about 95% of the time,
    letters and nekudos first. Everything else stays with a person.
 
-## Open questions for the HoS
-- How long recordings are kept (suggestion: until the parent erases them, or 2 years).
-- The wording of the permission screen, checked by whoever handles the school's privacy notices.
+## Decided by the HoS (2026-12-15)
+- Recording is on for everyone who signs in (said on the sign-in screen, like "this call is recorded").
+- A recording carries no child, account or class: only the item, what he should say and the adult's mark.
+- Recordings are kept as long as needed to build the listener. The goal: a child talks into his device
+  alone, and it tells him whether he read it right.
+
+## Still open
+- The wording on the sign-in screen, checked by whoever handles the school's privacy notices.

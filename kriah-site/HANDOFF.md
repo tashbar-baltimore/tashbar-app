@@ -1,27 +1,73 @@
-# Kriyah Kingdom: handoff (2026-12-15)
+# Kriyah Kingdom: handoff (updated 2026-12-15)
 
-## Done
-- Site in `kriah-site/` (see README): sign-in, my boys, class view, privacy rules, ladder brain,
-  plain-words marking with examples, ranks, the game (in a row, crown jewels, quest, stars, treasure room,
-  sounds), always-on nameless recording, grown-ups' report behind a lock with signs worth checking.
-- Research: `docs/kriah/reports/Hebrew letter and nekudah pegs.md` (a peg for every letter and nekudah).
-- Preview (device-only mode): https://claude.ai/artifact/DaeJmzXf417vbLohcmUq9T
+Everything for the Kriyah (Hebrew reading) program, for the HoS and for any Claude session that
+continues it. Branch: `claude/lucid-gates-yf8of1` (nothing is live; no pull request yet).
 
-## Next step (HoS plan, in order)
-3. Teach each letter and nekudah with its peg (picture built into the letter, faded; see, say, hear, write
-   from memory), using the pegs report; pictures from `art/` and Pixabay with catalog rows; rebbe checks.
-4. More game: the palace look (2.0 Royal Road art), palace rooms opening by rank.
-5. Solo warm-ups (need the rebbe's recordings).
+## What the HoS asked for (his words, in short)
+Find the exact gap in a child's Kriyah, focus on it, then advance through every skill to Kriyah master;
+show the signs of a possible learning difficulty. For now an adult (parent, rebbe, tutor, sibling) sits
+with the child and taps right or what went wrong, in words anyone understands. It must feel like a game
+he wants to win. Solo play only for what needs no listener. Lean on Orton-Gillingham, memory pegs and
+every way children learn. Use the art library and Pixabay. Eventually the child talks into the device
+alone and it tells him if he was right.
 
-## Decided
-- HoS: name Kriyah Kingdom, with ranks; for girls and boys later (son/daughter wording and pictures).
-- HoS: adults tap for now; recording always on, agreed at sign-in, recordings carry no child.
-- HoS: signs worth checking stay where a child does not see them by accident (grown-ups' lock).
+## Where everything is
+| What | Where |
+|---|---|
+| The site (Kriyah Kingdom) | `kriah-site/` (README there explains every file) |
+| Preview to try (saves on the device only) | https://claude.ai/artifact/DaeJmzXf417vbLohcmUq9T |
+| First one-page tool (same brain) | `docs/kriah/index.html`, https://claude.ai/artifact/A8KtTZyohGFsyLnbZ2cTCB |
+| The ladder, how it works, how success is measured | `docs/kriah/OVERVIEW.html`, https://claude.ai/artifact/FuaokPF365eA7E1PAfWWgR |
+| Review sheet for the rebbe (every item) | `docs/kriah/REVIEW-SHEET.html`, https://claude.ai/artifact/L6RAo9iCWd4Ep8GPARVPmk |
+| Recording script for the rebbe + cutter | `docs/kriah/RECORDING-SCRIPT.html` (https://claude.ai/artifact/1BGf3VV66huuwCqhSarwtX), `docs/kriah/cut_recordings.py`, `CLIPS.csv` |
+| Memory-peg research (a peg for every letter and nekudah) | `docs/kriah/reports/Hebrew letter and nekudah pegs.md` (notes in `docs/kriah/research_notes/`) |
+| The listener plan (child talks, device checks) | `docs/kriah/LISTENER-PLAN.md` |
+| Growing to many schools | `docs/kriah/SCALE-PLAN.md` |
+
+## Built (all tested, see Checks)
+- **Ladder brain** (`kriah-site/public/brain.js`): 23 steps, 547 items (156 made-up words, fixed list),
+  checkup that places him, daily plan (review, his top gap, a little new), spaced review, gap finder.
+- **Sign-in and saving**: Google or email; parents add boys by first name; rebbeim make classes with a
+  6-letter code; a boy joins a class only when his parent types the code. Privacy rules: `firestore.rules`.
+- **Marking in plain words**: every button says what happened with an example from that word, plus
+  "Right, but slow" and "What do these mean?".
+- **Game**: chime per right answer, 5 and 10 in a row, no buzzer for wrong, crown jewels for what becomes
+  solid, Treasure room, daily quest from his own days, 3 stars at the end, days in a row, royal ranks
+  (Guest of the King, Gatekeeper, Palace Guard, Royal Scribe, Minister, Sar HaKriyah) with a crown screen.
+  Sounds come from `art/sounds` (served at `/sfx/`).
+- **Recording**: always on for signed-in users (said on the sign-in screen); no name on a recording; kept
+  as long as needed to build the listener; the app can add but never read them (`storage.rules`).
+- **Grown-ups' report** behind a lock (type a number written in words): where he is, his gap (what we
+  saw, what it looks like, why, what the app does, tonight), his last mistakes, week by week, signs worth
+  checking (patterns only, never a diagnosis).
+
+## Decided by the HoS
+- Own site, Tashbar first; Ashkenazi first; pilot with parents at home. Not in 1.0 or 2.0.
+- Name: Kriyah Kingdom, with royal ranks. For girls and boys (girls' wording and pictures still to do).
+- Adults tap for now. Recording always on, agreed at sign-in, no child on a recording, kept as long as needed.
+- Signs worth checking: where a child does not see them by accident (the grown-ups' lock).
+- Recordings of letters/nekudos: the school records its own with a rebbe.
+
+## Next steps, in the HoS's order
+1. ~~Clear marking~~ (done) 2. ~~Gap report~~ (done) 4. ~~Game~~ (first version done)
+3. **Teach each letter and nekudah with its peg** (next): picture built into the letter's shape, faded
+   over days; see it, say it, hear it, write it from memory; look-alike pairs taught apart. Pegs from the
+   research report; pictures from `art/` and Pixabay (key is in the environment as `PIXABAY_API_KEY`;
+   every picture gets an `art/` catalog row and follows `docs/HANDOFF-PICS.md`); a rebbe checks the pegs.
+5. **Palace look**: the 2.0 Royal Road art (shared `art/` library) for the entry and rooms by rank.
+6. **Solo warm-ups** (hear it, tap it; build it): need the rebbe's recordings.
+7. **Girls**: son/daughter, wording, girls' pictures (Keser library).
+8. **Listener**: when recordings exist, test and train (`docs/kriah/LISTENER-PLAN.md`).
 
 ## Waiting on the HoS
-- Firebase project "kriyah-kingdom" (clicks in README), a rebbe for the review sheet, recordings and pegs,
-  the school's Ashkenazi dialect (Cholam, Kometz), how long recordings are kept.
+- Firebase project "kriyah-kingdom" (clicks in `kriah-site/README.md`), then the publishing step.
+- A rebbe: check the review sheet and the pegs, record the script, confirm the school's sounds
+  (how Cholam and Kometz are said).
+- Privacy wording on the sign-in screen checked by whoever handles the school's notices.
 
 ## Checks
+```
 node kriah-site/tests/play-local.js [pictures folder]
-cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/rules.test.js"   (also storage.test.js, play-cloud.js)
+cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/rules.test.js"
+(the same for tests/storage.test.js and tests/play-cloud.js; needs firebase-tools, @firebase/rules-unit-testing and Java)
+```
