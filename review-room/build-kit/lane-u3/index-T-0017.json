@@ -1,0 +1,152 @@
+{
+ "job": "T-0017",
+ "file": "lessons/T-0017.json",
+ "subject": "Reading",
+ "grade": "3",
+ "unit": "Grade 3 · Reading Literature",
+ "kind": "Story Case",
+ "title": "Why They Act: traits, reasons and what happens next",
+ "from1": "READ.LIT.L04.04 “Why They Act: Clock Tower”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Grade 3 step of the “Characters, setting and plot” ladder (RL.3.3). He reads chapters 4 to 6 of The Clock Tower Mystery in short parts, with the book's own pictures: the stakeout, the bird book, the argument. He fills a character file: what Shimon is like, what Naftali and Avi each want, what Avi's walking out makes happen, and how Naftali changes. Most questions are pick and prove. Then a new short story with help, and one he has never seen, alone.",
+ "changes": [
+  "One job runs the lesson: a character file (a trait, a reason, what happens next, how he changes), filled as he reads.",
+  "The three 1.0 parts (trait, reason, feeling) are joined with the part 1.0 left out: how a boy's action moves the story (Avi walks out, the club splits up).",
+  "Every answer is proved with the book's words; the wrong choices are things from the same chapter (Dovid's clementine, the moving men).",
+  "1.0's sentence-joining and photo-labelling games are replaced by reading the chapters and proving each answer.",
+  "The last check is a story he has never seen, no hints, picture after he answers. Tomorrow's check is another new story.",
+  "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 2 page (how does Max act when the wind hits the tent? decodable text; picture shown after he answers).",
+  "v2: every practice question (12) has a twin, a new short text he does alone after two misses; two twins scenes (after the book pages, and after the new story).",
+  "v2: a build-the-because scene before the solved screen: what Naftali is like at the end, with him tearing up the spikes as proof.",
+  "v2: hook cut to 20 words or fewer.",
+  "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 16 questions; two right answers said as conclusions.",
+  "v2: the truck, argument, walk-out, torn-paper and new-story pictures show only after he answers (they show the answer or the next page)."
+ ],
+ "kept": [
+  "The same chapters (4 to 6) and the book's own pictures.",
+  "1.0's questions: why Avi is upset, why Shimon looked at the top of the tower, what Shimon is like, why Naftali says sorry.",
+  "1.0's watch-me idea of a kind act with a reason (Mendy's cookies stands in for Yossi's bus seat)."
+ ],
+ "open": [
+  "The chapters are read in short parts (about 60 words a page, the Grade 3 limit). Some of each chapter is left out; the 1.0 lesson reads all three chapters whole. Is that right, or should the whole chapters come back as a reading step before the lesson?",
+  "The last three book pages have no picture of their own and show the cover. One picture is ordered (Naftali at Avi's door).",
+  "The new, last and tomorrow stories were written for this lesson. A teacher should check they are fair for Grade 3.",
+  "Several book sentences are longer than the Grade 3 aim (14 words). They are the book's own sentences, kept as is.",
+  "The 12 new twin texts were written for this upgrade and need a fairness check.",
+  "Eight book sentences (15-22 words) are still over the Grade 3 aim (warning only; book text kept)."
+ ],
+ "before": {
+  "teach": {
+   "text": "A hook (a truck stops by the bench: how might the boys feel?), a three-column organizer (what he does, what it shows, why) with Yaakov and Dani, Zeidy listening to the gears, then read chapter 4 and find the weather sentence.",
+   "note": "From the 1.0 source (src/U_G3_READ_BOOKS.html). No screenshot."
+  },
+  "practice": {
+   "text": "Join two parts with “because” (Yossi gives his seat), read chapter 6, label a photo of the argument with each boy's feeling.",
+   "note": "From the 1.0 source (src/U_G3_READ_BOOKS.html). No screenshot."
+  },
+  "miss": {
+   "text": "A fixed hint line for each question (“Read the page where the truck drives away…”). It does not change with his answer.",
+   "note": "From the 1.0 source (src/U_G3_READ_BOOKS.html). No screenshot."
+  },
+  "check": {
+   "text": "A story map of one short scene (Shimon caught by Rabbi Feld): who, feels, why, what he does. Cards to drag; no proof from the text.",
+   "note": "From the 1.0 source (src/U_G3_READ_BOOKS.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0017-after-teach.png",
+   "note": "Watch me, once: Mendy shares his cookies. The trait, the reason, and what happens next light up in turn."
+  },
+  "practice": {
+   "note": "He picks why Avi is against the spikes and taps both reasons (it would hurt; Saba says don't chase away a guest). “Avi wants: Bird safe” fills the file."
+  },
+  "miss": {
+   "note": "He picked “He dropped his clementine.” That was Dovid. The hint sends him back: what is Avi trying to see?"
+  },
+  "check": {
+   "img": "shots/T-0017-after-check.png",
+   "note": "Last story, alone: Yehuda rushes the sukkah wall; what does Ari's check make happen? No hints, the picture shown after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught traits, reasons and feelings with organizers, card games and a labelled photo, and its check was a drag-the-cards story map. v1 keeps the same chapters and questions but has him prove each answer in the book, adds how a boy's action moves the story, and ends with a new story alone. Ready for review. Reading the chapters in parts is the main question.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 3 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: trait, reason, feeling",
+     "Yes, plus how actions move the events",
+     "Traits, motivations, feelings, and how actions add to the events (RL.3.3)"
+    ],
+    [
+     "Reading",
+     "Chapters 4, 5, 6 whole",
+     "About 746 words: parts of chapters 4 to 6 plus 3 short new stories",
+     "Chapter-book reading"
+    ],
+    [
+     "Questions",
+     "Organizer, join, label, story map",
+     "14 questions, most pick and prove",
+     "Each answer proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "A card story map",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 20 minutes",
+     "About 20 minutes",
+     "One Grade 3 lesson"
+    ],
+    [
+     "Pictures",
+     "The book's pictures and emoji",
+     "The book's pictures plus library pictures; one ordered",
+     "Pictures that show the story"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. He must keep five boys apart, and the wrong choices are true things other boys did. The last check asks what an action makes happen, which 1.0 never asked."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 20 minutes by the checker (746 words at 70 words a minute, plus 16 questions). Right for one Grade 3 lesson."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 When Trouble Comes (T-0016), G3 Why They Act (this), G4 Trait Detective (T-0018), G5 Changed by Each Other (T-0019), G6 (new, T-0020), G7 (new, T-0021), G8 (new, T-0022)."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Book: The Shabbos Street Club and the Clock Tower Mystery, chapters 4–6 (Tashbar original; pictures made for Tashbar Baltimore with an AI image tool, owned by the school).",
+     "Other pictures: Tashbar art library (school-made).",
+     "Watch me, new, last and tomorrow stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}

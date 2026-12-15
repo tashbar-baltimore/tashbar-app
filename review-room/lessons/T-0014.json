@@ -152,7 +152,7 @@
     "proof": [
      "It was the only drawer in the shop that had a lock."
     ],
-    "hint": "The page answers some questions. Find what Zeidy will not explain, and where his eyes keep going.",
+    "hint": "Which question does the page leave open on purpose?",
     "pickHint": "Which choice is still a mystery at the end of this page?",
     "twin": {
      "text": "Mendy's uncle kept a small wooden box on the top shelf of the shed. Every year he took down the sukkah boards and the lights, but never the box. When Mendy reached for it, his uncle said, \"Not that one. Not yet.\"",
@@ -166,7 +166,7 @@
      "proof": [
       "Every year he took down the sukkah boards and the lights, but never the box."
      ],
-     "hint": "The page answers some questions. Find the one thing the uncle will not touch or explain."
+     "hint": "Which question does this page leave open on purpose?"
     }
    }
   },
@@ -180,7 +180,7 @@
     "choices": [
      "A fast fix, done behind Zeidy's back",
      "Leaving the clock stopped so Zeidy never has to know",
-     "Hoping Mr. Tavares will feel generous and let Zeidy keep the shop"
+     "Giving the box back to Kenny right away"
     ],
     "answer": "A fast fix, done behind Zeidy's back",
     "proof": [
@@ -231,7 +231,7 @@
     "proofAll": true,
     "partNote": "That shows how long. Now find Zeidy's rule about brass.",
     "twin": {
-     "text": "Reb Shlomo is writing a sefer Torah for the shul. His notebook lists one column for each morning, going back four years. He never writes a second column on the same day.",
+     "text": "Reb Shlomo is writing a sefer Torah for the shul. His notebook has one line for each morning, going back four years. He never writes a second line on the same day.",
      "q": "What do the notebook and his mornings show about Reb Shlomo?",
      "choices": [
       "He works slowly and steadily, over a long time",
@@ -240,8 +240,8 @@
      ],
      "answer": "He works slowly and steadily, over a long time",
      "proof": [
-      "His notebook lists one column for each morning, going back four years.",
-      "He never writes a second column on the same day."
+      "His notebook has one line for each morning, going back four years.",
+      "He never writes a second line on the same day."
      ],
      "hint": "Look at what the notebook lists. How much does he write each time, and for how long?"
     }
@@ -328,7 +328,7 @@
     "q": "Which line says the theme almost out loud?",
     "choices": [
      "Going fast often takes longer in the end",
-     "A broken tooth is only set back, not ruined",
+     "Shuey's tooth came out too short",
      "Zeidy says a lot by saying nothing"
     ],
     "answer": "Going fast often takes longer in the end",
@@ -489,7 +489,8 @@
      ],
      "answer": "He hurries his first letter and ruins the board",
      "proof": [
-      "The wood split down the middle."
+      "The wood split down the middle.",
+      "carved the alef in three hard strokes"
      ],
      "hint": "Find the moment things go wrong because of how Akiva worked.",
      "pickHint": "The test is where he slips.",
@@ -508,7 +509,8 @@
        "The challah came out flat and hard as a brick."
       ],
       "hint": "The test is where he slips. Find the moment things go wrong because of how he worked."
-     }
+     },
+     "proofAll": true
     },
     {
      "q": "Which theme does the whole story build?",
@@ -678,7 +680,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "14 Dec 2026: audit upgrade: review page from Grade 6, 10 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page."
+   "14 Dec 2026: audit upgrade: review page from Grade 6, 10 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page.",
+   "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied."
   ]
  }
 }

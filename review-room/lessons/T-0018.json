@@ -4,8 +4,8 @@
  "NOTE": "Strand 3 'Characters, setting and plot', Grade 4 step. He reads the whole first chapter of The Missing Esrog (Inside the Silver Box) and builds a character file on the boys: what each one does, says and thinks, what kind of boy that shows, and which clues are only a feeling. Each ask: pick, then tap the words that prove it. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0018",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
   "unit": "4.3 Story builders (characters, plot, theme)",
@@ -85,7 +85,7 @@
    "pic": "core-c45-b1-ch1-silverbox",
    "alt": "Rabbi Feldman holds an open silver box with a yellow esrog on a white cloth. Boys in kippot crowd close; one looks through a magnifying glass.",
    "title": "Inside the Silver Box",
-   "say": "Nobody in a story wears a sign that says 'careful' or 'brave'. A good reader figures it out, like a detective. Read the first chapter of The Missing Esrog and build a character file on Yehuda Benaim.",
+   "say": "Nobody in a story wears a sign that says 'careful' or 'brave'. A good reader figures it out. Read chapter one of The Missing Esrog, and build Yehuda's character file.",
    "button": "Open the chapter"
   },
   {
@@ -112,6 +112,30 @@
    "button": "Show me",
    "pic": "t2c-fingerprint-on-glass",
    "alt": "A fingerprint left on a misty glass."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 3",
+   "pic": "muddy-leather-work-boots",
+   "alt": "A pair of muddy leather work boots.",
+   "picAfter": true,
+   "text": "After Maariv, the shoe rack in the shul hall was a mess. Pinny stayed behind and lined up every pair. When the men came out, they found their shoes fast.",
+   "ask": {
+    "q": "What does Pinny's action make happen?",
+    "choices": [
+     "The men find their shoes quickly",
+     "The shoe rack is still a mess after Maariv",
+     "The men line up the shoes themselves"
+    ],
+    "answer": "The men find their shoes quickly",
+    "proof": [
+     "When the men came out, they found their shoes fast."
+    ],
+    "pickHint": "First find what Pinny does. Then ask what happens next because of it.",
+    "hint": "Find what Pinny does, then find what happens when the men come out.",
+    "showWhy": "Pinny lined up every pair, so the men found their shoes fast. The mess came before he fixed it.",
+    "kind": "review: what a character's action makes happen (Grade 3)"
+   }
   },
   {
    "type": "watch",
@@ -152,14 +176,29 @@
     "choices": [
      "He thinks it is precious and must not be hurt",
      "He thinks it is heavy and wants to put it down",
-     "He thinks it is a joke for the class"
+     "He thinks it is hot, like a cup of tea"
     ],
     "answer": "He thinks it is precious and must not be hurt",
     "proof": [
      "Slowly. Carefully. With both hands."
     ],
     "pickHint": "How do you carry a full cup of hot tea?",
-    "hint": "Find how he holds the box: three short sentences."
+    "hint": "Find how he holds the box: three short sentences.",
+    "twin": {
+     "text": "Abba carried the old sefer from the car to the house. He walked slowly and held it close to his chest. He did not let anyone else take it.",
+     "q": "How does Abba feel about the sefer?",
+     "choices": [
+      "It is dear to him, and he guards it",
+      "It is too heavy for anyone else",
+      "He wants to leave it in the car"
+     ],
+     "answer": "It is dear to him, and he guards it",
+     "proof": [
+      "He walked slowly and held it close to his chest.",
+      "He did not let anyone else take it."
+     ],
+     "hint": "Look at how Abba carries it. What does careful carrying tell you about how he feels?"
+    }
    }
   },
   {
@@ -179,7 +218,21 @@
      "Even Tzvi Hirsch Gold closed his mouth."
     ],
     "pickHint": "Why does the story say EVEN Tzvi Hirsch? What is he usually doing with his mouth?",
-    "hint": "Find the sentence with the word 'Even'."
+    "hint": "Find the sentence with the word 'Even'.",
+    "twin": {
+     "text": "When the menahel walked in, the room went silent. Even Shloime stopped tapping his pencil.",
+     "q": "What can you tell about Shloime from one small word?",
+     "choices": [
+      "He is usually busy and noisy",
+      "He never taps his pencil",
+      "He is scared of the menahel"
+     ],
+     "answer": "He is usually busy and noisy",
+     "proof": [
+      "Even Shloime stopped tapping his pencil."
+     ],
+     "hint": "Why does the story say EVEN Shloime? What is he usually doing?"
+    }
    }
   },
   {
@@ -192,14 +245,29 @@
     "choices": [
      "Eager: he wants to see new things up close",
      "Lazy: he does not care about the esrog",
-     "Careful: he never moves without thinking"
+     "Clumsy: he tips chairs over in every class"
     ],
     "answer": "Eager: he wants to see new things up close",
     "proof": [
      "leaned so far forward that his chair tipped"
     ],
     "pickHint": "What does Dovid do with his body when he sees the esrog?",
-    "hint": "Find what happens to Dovid's chair, and why."
+    "hint": "Find what happens to Dovid's chair, and why.",
+    "twin": {
+     "text": "When the new globe came in, Ari ran to the front. He spun it, and he asked where Yerushalayim was, and how far it was from Baltimore.",
+     "q": "What kind of boy is Ari?",
+     "choices": [
+      "Curious: he wants to learn about new things",
+      "Bored: he does not care about the globe",
+      "Rough: he spins things to break them"
+     ],
+     "answer": "Curious: he wants to learn about new things",
+     "proof": [
+      "When the new globe came in, Ari ran to the front.",
+      "He spun it, and he asked where Yerushalayim was, and how far it was from Baltimore."
+     ],
+     "hint": "Look at what Ari does and asks when he sees something new."
+    }
    }
   },
   {
@@ -210,11 +278,11 @@
    "ask": {
     "q": "What does Yehuda DO when it is his turn?",
     "choices": [
-     "He looks a long time and notices tiny things",
+     "He studies it closely and slowly",
      "He touches the esrog to feel it",
      "He takes a quick look and sits down"
     ],
-    "answer": "He looks a long time and notices tiny things",
+    "answer": "He studies it closely and slowly",
     "proof": [
      "looked for a long time",
      "He noticed a tiny scratch on the silver lid."
@@ -222,7 +290,22 @@
     "pickHint": "Read what Yehuda does with the magnifying glass. Is it quick?",
     "hint": "Find how long he looks, or one tiny thing he notices.",
     "slot": "does",
-    "fill": "Looks long, notices tiny things"
+    "fill": "Looks long, notices tiny things",
+    "twin": {
+     "text": "When it was Meir's turn at the microscope, he did not rush. He turned the knob a little at a time. He saw tiny green dots inside the leaf, and he drew each one.",
+     "q": "What does Meir DO when it is his turn?",
+     "choices": [
+      "He takes his time and studies the details",
+      "He takes a fast look and passes it on",
+      "He turns the knob as fast as he can"
+     ],
+     "answer": "He takes his time and studies the details",
+     "proof": [
+      "He turned the knob a little at a time.",
+      "He saw tiny green dots inside the leaf, and he drew each one."
+     ],
+     "hint": "Is Meir quick or slow? Find what he does, and what he sees."
+    }
    }
   },
   {
@@ -233,11 +316,11 @@
    "ask": {
     "q": "So what is Yehuda like, most of the time?",
     "choices": [
-     "Careful: he notices details and keeps track of them",
-     "Embarrassed: his ears get hot",
-     "Forgetful: he loses track of things"
+     "Careful: he keeps track of details",
+     "Forgetful: he loses track of small things",
+     "Tidy: he keeps a small blue notebook in his pocket"
     ],
-    "answer": "Careful: he notices details and keeps track of them",
+    "answer": "Careful: he keeps track of details",
     "proof": [
      "Yehuda always wrote things down.",
      "You never knew which small thing would turn out to matter."
@@ -247,8 +330,24 @@
     "proofAll": true,
     "partNote": "That is what he does. Now find what he thinks: why does he write it all down?",
     "slot": "trait",
-    "fill": "Careful with details"
-   }
+    "fill": "Careful with details",
+    "twin": {
+     "text": "Yitzy always checks his tzitzis before he goes out. He looks at every string, one by one. A torn string can change everything, he says.",
+     "q": "So what is Yitzy like, most of the time?",
+     "choices": [
+      "Careful: he checks the little things",
+      "Rushed: he runs out the door",
+      "Forgetful: he forgets his tzitzis"
+     ],
+     "answer": "Careful: he checks the little things",
+     "proof": [
+      "Yitzy always checks his tzitzis before he goes out.",
+      "He looks at every string, one by one."
+     ],
+     "hint": "Look for what he does every time. A trait is what he is like most of the time."
+    }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -269,7 +368,21 @@
     "pickHint": "Will his ears be hot tomorrow too? A feeling comes and goes.",
     "hint": "Find what happens to his ears when the class laughs.",
     "slot": "feel",
-    "fill": "Embarrassed (now)"
+    "fill": "Embarrassed (now)",
+    "twin": {
+     "text": "Rebbi read Chezky's answer out loud, and it was wrong. Chezky's face turned pink, and he looked down at his desk. By lunch he was laughing with his friends again.",
+     "q": "Chezky's face turns pink. What does that show?",
+     "choices": [
+      "How he feels then: embarrassed",
+      "His trait: he is shy all the time",
+      "He is angry at his rebbe"
+     ],
+     "answer": "How he feels then: embarrassed",
+     "proof": [
+      "Chezky's face turned pink, and he looked down at his desk."
+     ],
+     "hint": "Does it last? Check how Chezky is by lunch. A feeling comes and goes."
+    }
    }
   },
   {
@@ -281,7 +394,7 @@
     "q": "The chapter ends here. What is about to go wrong?",
     "choices": [
      "The esrog will be gone when the boys come back",
-     "The rebbe will drop the silver box",
+     "The boys will grab their jackets and not come back after recess",
      "Recess will be cancelled"
     ],
     "answer": "The esrog will be gone when the boys come back",
@@ -289,8 +402,61 @@
      "the silver box would be empty"
     ],
     "pickHint": "Read the last sentence slowly. What will the boys find?",
-    "hint": "Find what the boys will find when they come back."
-   }
+    "hint": "Find what the boys will find when they come back.",
+    "twin": {
+     "text": "Chaim set the cake on the low table and went to answer the phone. The puppy sat right next to the table, sniffing. Nobody guessed what the cake would look like in five minutes.",
+     "q": "What is about to go wrong?",
+     "choices": [
+      "The puppy will get into the cake",
+      "Chaim will drop the phone",
+      "The cake will burn in the oven"
+     ],
+     "answer": "The puppy will get into the cake",
+     "proof": [
+      "The puppy sat right next to the table, sniffing."
+     ],
+     "hint": "Read the end slowly. Who is left alone with the cake?"
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "core-c45-cast-yehuda",
+   "alt": "Yehuda Benaim, a boy in a kippah and a green sweater vest, holding a blue notebook and a pencil.",
+   "q": "What kind of boy is Yehuda? Say it with proof.",
+   "answers": [
+    {
+     "t": "Careful: he keeps track of details",
+     "ok": true
+    },
+    {
+     "t": "Embarrassed: his ears turn hot",
+     "why": "That is a feeling for one moment, not what he is like most of the time."
+    },
+    {
+     "t": "Eager: his chair tips over",
+     "why": "That was Dovid, not Yehuda."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "Yehuda always wrote things down.",
+     "ok": true,
+     "why": "Always: that is what he is like most of the time."
+    },
+    {
+     "t": "Yehuda's ears turned hot, and he hurried back to his seat.",
+     "why": "A feeling that comes and goes."
+    },
+    {
+     "t": "He leaned so far forward that his chair tipped, and Avrumi had to grab it before it fell.",
+     "why": "That is Dovid."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -310,11 +476,11 @@
     {
      "q": "What does Shmuel do each time his tower falls?",
      "choices": [
-      "He starts again from the bottom",
-      "He gives up and gets a drink",
-      "He blames the other boys"
+      "He builds it up once more",
+      "He gives up and gets a drink like most boys",
+      "He stops at twenty cups"
      ],
-     "answer": "He starts again from the bottom",
+     "answer": "He builds it up once more",
      "proof": [
       "He started again from the bottom.",
       "Shmuel started again from the bottom, slower this time."
@@ -323,13 +489,28 @@
      "hint": "Find what Shmuel does after the tower falls.",
      "slot": "does",
      "label": "Does",
-     "icon": "what"
+     "icon": "what",
+     "twin": {
+      "text": "Avi's kite crashed in the wind. He fixed the stick and ran again. It crashed again. He tied the string tighter and tried once more.",
+      "q": "What does Avi do each time his kite crashes?",
+      "choices": [
+       "He mends it and keeps going",
+       "He gives up and goes home",
+       "He asks for a new kite"
+      ],
+      "answer": "He mends it and keeps going",
+      "proof": [
+       "He fixed the stick and ran again.",
+       "He tied the string tighter and tried once more."
+      ],
+      "hint": "Find what Avi does right after each crash."
+     }
     },
     {
      "q": "What trait does that show?",
      "choices": [
       "Determined: he does not give up",
-      "Nervous: his hand shook",
+      "Nervous: his hand shook at the very last cup",
       "Bored: he does not care"
      ],
      "answer": "Determined: he does not give up",
@@ -340,13 +521,27 @@
      "hint": "Find the words that show he tries again, more carefully.",
      "slot": "trait",
      "label": "Trait",
-     "icon": "who"
+     "icon": "who",
+     "twin": {
+      "text": "Yossi lost the chess game three times. Each time, he set up the board and played again. On the fourth game he won.",
+      "q": "What trait does that show?",
+      "choices": [
+       "Determined: he keeps trying",
+       "Angry: he lost three times",
+       "Lucky: he won once"
+      ],
+      "answer": "Determined: he keeps trying",
+      "proof": [
+       "Each time, he set up the board and played again."
+      ],
+      "hint": "A trait is what he is like most of the time. What does Yossi keep doing?"
+     }
     },
     {
      "q": "What does Shmuel SAY at the end that shows one more trait?",
      "choices": [
       "Kind: he offers to teach Moshe",
-      "Proud: he says he is the best",
+      "Proud: he shows off that his tower stood",
       "Shy: he says nothing"
      ],
      "answer": "Kind: he offers to teach Moshe",
@@ -357,9 +552,27 @@
      "hint": "Find what Shmuel says to Moshe.",
      "slot": "says",
      "label": "Says",
-     "icon": "glass"
+     "icon": "glass",
+     "twin": {
+      "text": "Shloimy finished his puzzle first. He looked at Baruch, who was stuck. \"Want me to find the edge pieces with you?\" he asked.",
+      "q": "What does Shloimy SAY that shows a trait?",
+      "choices": [
+       "Kind: he offers to help Baruch",
+       "Proud: he says he finished first",
+       "Bossy: he tells Baruch what to do"
+      ],
+      "answer": "Kind: he offers to help Baruch",
+      "proof": [
+       "Want me to find the edge pieces with you?"
+      ],
+      "hint": "Find Shloimy's words to Baruch. Who is he thinking about?"
+     }
     }
-   ]
+   ],
+   "picAfter": true
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -393,7 +606,7 @@
      "choices": [
       "How Elchanan feels right now: embarrassed",
       "Elchanan's trait: he is always angry",
-      "Gavriel's trait: he is shy"
+      "Elchanan's trait: he is a shy boy all the time"
      ],
      "answer": "How Elchanan feels right now: embarrassed",
      "proof": [
@@ -445,7 +658,7 @@
     "choices": [
      "A feeling, just for that night",
      "A trait he has every day",
-     "It is not about Avrumi"
+     "A trait: he is nervous every single day"
     ],
     "answer": "A feeling, just for that night",
     "proof": [
@@ -498,6 +711,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "14 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, wrong choices about things on the page; notebook, empty-box and cup-tower pictures shown after he answers."
+  ]
  }
 }
