@@ -402,8 +402,8 @@ var GT_BUILD = (function () {
       var p = x.split('|'), v = p[0], o = p[1], n = GT_NAMES[i % GT_NAMES.length], m = GT_NAMES[(i + 3) % GT_NAMES.length];
       /* review 8: more sentence shapes, each one only one tense can fit (never "Every day, Eli walked", which is also right) */
       var ed = ['Yesterday, ' + n + ' ' + v + '_ ' + o + '.', 'Last week, ' + n + ' ' + v + '_ ' + o + '.', n + ' ' + v + '_ ' + o + ' an hour ago.'][i % 3];
-      var ing = ['Right now, ' + m + ' is ' + v + '_ ' + o + '.', 'Look! ' + m + ' is ' + v + '_ ' + o + '.', n + ' and ' + m + ' are ' + v + '_ ' + o + ' now.'][(i + 1) % 3];
-      var es = [n + ' ' + v + '_ ' + o + ', and so does ' + m + '.', n + ' ' + v + '_ ' + o + '. He does it every day.'][i % 2];
+      var ing = ['Right now, ' + m + ' is ' + v + '_ ' + o + '.', 'Look! ' + m + ' is ' + v + '_ ' + o + '.', n + ' and ' + m + ' are ' + v + '_ ' + o.replace(/\bhis\b/, 'their') + ' now.'][(i + 1) % 3];   /* review 9: two boys pack THEIR bag */
+      var es = n + ' ' + v + '_ ' + o + ', and so does ' + m + '.';   /* review 9: never "He does it every day." as its own sentence: "Moshe cleaned the table. He does it every day." is right too */
       out.push(['end', ed, v, '-ed', '-s', '-ing']);
       out.push(['end', ing, v, '-ing', '-s', '-ed']);
       out.push(['end', es, v, '-s', '-ed', '-ing']);
