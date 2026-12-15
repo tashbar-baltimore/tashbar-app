@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15T03:46:46.923Z",
+ "checked": "2026-12-15T04:04:08.175Z",
  "checker": "build-kit/check-lesson.js",
  "ready": 0,
  "drafts": 48,
@@ -52,7 +52,7 @@
    "job": "T-0004",
    "title": "Shabbos at the Lighthouse: prove it with the story's words",
    "room": "prove-b",
-   "version": 3,
+   "version": 4,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -63,7 +63,7 @@
    "job": "T-0005",
    "title": "Enough evidence? Prove it from the text",
    "room": "prove-b",
-   "version": 3,
+   "version": 4,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -108,8 +108,10 @@
    "title": "Retell It: the whole story and its lesson",
    "room": "theme",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -151,7 +153,7 @@
    "job": "T-0013",
    "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
    "room": "theme",
-   "version": 3,
+   "version": 4,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -162,7 +164,7 @@
    "job": "T-0014",
    "title": "Theme Tracker: follow the theme through The Clock on Lombard Street",
    "room": "theme",
-   "version": 3,
+   "version": 4,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -173,7 +175,7 @@
    "job": "T-0015",
    "title": "What It Means to Me: prove what Benny's trip teaches",
    "room": "theme",
-   "version": 3,
+   "version": 4,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -185,8 +187,10 @@
    "title": "When Trouble Comes: how each boy responds",
    "room": "chars",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -262,17 +266,6 @@
    "title": "How They See It: one event, different eyes",
    "room": "pov",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
-  },
-  {
-   "job": "T-0024",
-   "title": "Whose View? Mine, the narrator's, or theirs",
-   "room": "pov",
-   "version": 2,
    "fails": 1,
    "failRules": [
     "proof-check"
@@ -282,41 +275,8 @@
    "shown": "DRAFT, not reviewed"
   },
   {
-   "job": "T-0025",
-   "title": "Who's Telling? One rescue, two tellers",
-   "room": "pov",
-   "version": 2,
-   "fails": 0,
-   "failRules": [],
-   "reviewed": "yes",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
-  },
-  {
-   "job": "T-0026",
-   "title": "The Narrator's View: the captain tells the storm",
-   "room": "pov",
-   "version": 2,
-   "fails": 0,
-   "failRules": [],
-   "reviewed": "yes",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
-  },
-  {
-   "job": "T-0027",
-   "title": "Witness File: how the author builds Chaim's point of view",
-   "room": "pov",
-   "version": 2,
-   "fails": 0,
-   "failRules": [],
-   "reviewed": "yes",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
-  },
-  {
-   "job": "T-0028",
-   "title": "Whose View? Two brothers and Zeidy's house",
+   "job": "T-0024",
+   "title": "Whose View? Mine, the narrator's, or theirs",
    "room": "pov",
    "version": 3,
    "fails": 0,
@@ -326,14 +286,58 @@
    "shown": "DRAFT, not reviewed"
   },
   {
-   "job": "T-0029",
-   "title": "Dramatic Irony: the play called Thursday",
+   "job": "T-0025",
+   "title": "Who's Telling? One rescue, two tellers",
    "room": "pov",
-   "version": 2,
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "no",
+   "played": "no",
+   "shown": "DRAFT, not reviewed"
+  },
+  {
+   "job": "T-0026",
+   "title": "The Narrator's View: the captain tells the storm",
+   "room": "pov",
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "no",
+   "played": "no",
+   "shown": "DRAFT, not reviewed"
+  },
+  {
+   "job": "T-0027",
+   "title": "Witness File: how the author builds Chaim's point of view",
+   "room": "pov",
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "no",
+   "played": "no",
+   "shown": "DRAFT, not reviewed"
+  },
+  {
+   "job": "T-0028",
+   "title": "Whose View? Two brothers and Zeidy's house",
+   "room": "pov",
+   "version": 3,
    "fails": 1,
    "failRules": [
     "proof-check"
    ],
+   "reviewed": "no",
+   "played": "no",
+   "shown": "DRAFT, not reviewed"
+  },
+  {
+   "job": "T-0029",
+   "title": "Dramatic Irony: the play called Thursday",
+   "room": "pov",
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -343,8 +347,10 @@
    "title": "Text tools: Birds at the Feeder",
    "room": "struct",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -354,8 +360,10 @@
    "title": "How the parts link: Why Do Leaves Change Color?",
    "room": "struct",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -365,8 +373,10 @@
    "title": "Pick the plan: Desert blueprints",
    "room": "struct",
    "version": 2,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -404,7 +414,7 @@
    "version": 2,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
+   "reviewed": "yes",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
@@ -426,8 +436,10 @@
    "title": "Two Rain Stories: a story and a poem, side by side",
    "room": "compare",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -459,8 +471,10 @@
    "title": "Clue Spotter: find what a word means from the clues around it",
    "room": "words",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -469,11 +483,9 @@
    "job": "T-0045",
    "title": "Literal or Not: words that mean what they say, and words that paint a picture",
    "room": "words",
-   "version": 2,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -482,11 +494,9 @@
    "job": "T-0046",
    "title": "Similes and Metaphors: what picture words mean in a poem",
    "room": "words",
-   "version": 2,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -495,11 +505,9 @@
    "job": "T-0047",
    "title": "Figurative Language: what storm words mean and what they add",
    "room": "words",
-   "version": 2,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -508,11 +516,9 @@
    "job": "T-0048",
    "title": "Word Feelings and Tone: how strong words set the mood",
    "room": "words",
-   "version": 2,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -522,8 +528,10 @@
    "title": "Word Choice and Sound: how words and sounds shape meaning and tone",
    "room": "words",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -533,8 +541,10 @@
    "title": "Irony, Word Play and Allusion: words that do two jobs",
    "room": "words",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -555,8 +565,10 @@
    "title": "Clarify It: get unstuck in a letter from camp",
    "room": "words",
    "version": 2,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
