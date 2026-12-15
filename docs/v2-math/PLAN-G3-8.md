@@ -21,10 +21,10 @@ Grade 3, then 4, 5, 6, 7, 8. Inside a grade, the unit order of the 1.0 skill map
 | 9 | est2 | estimate first: is the answer about right? | OPS.L04.03 | built, passes 1366 + 390 |
 | 10 | word3 | solve two-step stories | OPS.L04.09 | built, passes 1366 + 390 |
 | 11 | pat1 | find the rule in a number pattern | ALG.L04.01 | built, passes 1366 + 390 |
-| 12-16 | frac3a-e | fractions: parts of a whole, on a number line, equal fractions, whole numbers as fractions, compare | FRAC.L04.01-05 | |
-| 17-21 | meas3a-e | area by counting, area by multiplying, perimeter, elapsed time, liters and grams | MEAS.L04.01-05 | |
-| 22 | geo3 | name four-sided shapes | GEO.L04.01 | |
-| 23 | data3 | read and build scaled graphs | STAT.L04.01 | |
+| 12-16 | frac3a-e | fractions: parts of a whole, on a number line, equal fractions, whole numbers as fractions, compare | FRAC.L04.01-05 | built, passes 1366 + 390 |
+| 17-21 | meas3a-e | area by counting, area by multiplying, perimeter, elapsed time, liters and grams | MEAS.L04.01-05 | built, passes 1366 + 390 |
+| 22 | geo3 | name four-sided shapes | GEO.L04.01 | built, passes 1366 + 390 |
+| 23 | data3 | read and build scaled graphs | STAT.L04.01 | built, passes 1366 + 390 |
 
 ## Grades 4-8
 Planned from the 1.0 units when Grade 3 is done (Grade 4: `U_G4_MATH_*` exist; Grades 5-8 from the 1.0 math map).

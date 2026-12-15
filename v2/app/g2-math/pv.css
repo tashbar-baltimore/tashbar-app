@@ -194,3 +194,22 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .hcc.on{background:#f0b429;border-color:#c98a0e;color:#2a1a00}
 .hcc.shown{background:#2c6aad;border-color:#1d4f86;color:#fff}
 @media (max-width:600px){.hchart{gap:3px}.hcc{font-size:15px;border-radius:6px}}
+
+/* fraction number line (kind fline) */
+.fl{position:relative;height:120px;margin:34px 40px 8px}
+.flbar{position:absolute;left:0;right:0;top:48px;height:6px;margin-top:-3px;background:#3a2400;border-radius:3px}
+.flseg{position:absolute;top:26px;height:44px;border:0;background:transparent;border-radius:8px;cursor:pointer;padding:0}
+.flseg[data-fs]{background:rgba(44,106,173,.08)}
+.flseg[data-fs]:hover{background:rgba(44,106,173,.18)}
+.flseg.on{background:#f0b429 !important;box-shadow:inset 0 0 0 3px #c98a0e}
+.flm{position:absolute;top:22px;width:36px;height:52px;margin-left:-18px;border:0;background:none;padding:0;cursor:pointer;z-index:2}
+.flm[disabled]{cursor:default;pointer-events:none}
+.flm i{display:block;width:4px;height:30px;margin:11px auto 0;background:#3a2400;border-radius:2px}
+.flm[data-fm] i{width:6px;background:#2c6aad;box-shadow:0 0 0 4px #cfe0f6}
+.flm.pick i{background:#e0452b}
+.flm.end i{width:6px;height:40px;margin-top:6px}
+.flm.end b{display:block;text-align:center;font-size:24px;font-weight:900;margin-top:2px}
+.fldot{position:absolute;top:37px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#e0452b;box-shadow:0 2px 0 #9a2a14;pointer-events:none;z-index:3}
+.flend{position:absolute;top:-30px;font-size:17px;font-weight:800;color:#7a5a2a;white-space:nowrap}
+.flend.l{left:0;transform:translateX(-30%)}.flend.r{right:0;transform:translateX(30%)}
+@media (max-width:600px){.fl{margin:34px 26px 8px}.flm{width:28px;margin-left:-14px}}

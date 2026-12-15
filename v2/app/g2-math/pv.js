@@ -240,6 +240,7 @@
       case 'deal': return ans && ans.length ? 'Your plates: ' + ans.join(', ') + '. ' + (ans.every(function (v) { return v === ans[0]; }) ? '' : 'Not fair yet.') : '';
       case 'two': return typeof ans === 'number' ? (ans === it.n ? '' : 'You got ' + ans + '. Step 1 makes ' + it.r1 + '.') : 'The sign ' + ans + ' does not fit that step.';
       case 'hchart': return it.res || '';
+      case 'fline': return it.res || '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
         return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
@@ -538,6 +539,28 @@
         if (!got.length && !quiet) { PV.info('Tap the numbers first.'); return; }
         it.res = miss.length ? 'You missed ' + miss.slice(0, 3).join(', ') + '.' : extra.length ? extra[0] + ' does not fit the rule.' : '';
         finish(!miss.length && !extra.length, got.length, $('#hck'), it.why); };
+      return;
+    }
+    if (it.kind === 'fline') {   /* fractions on a 0-1 line cut into it.d equal jumps. mode 'place': tap the mark for it.a/it.d (only 0 and 1 are labeled). mode 'shade': a dot sits at it.a/it.d; shade the jumps from 0 to it, then Check */
+      var fd = it.d, fsh = {}, fpos = function (k) { return k / fd * 100; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fl" id="fl"></div><div class="runline" id="rl"></div>' +
+        (it.mode === 'shade' ? '<div style="text-align:right"><button class="trade" id="flk" style="font-size:22px;padding:12px 26px">Check</button></div>' : ''));
+      var drawF = function () { var h = '<div class="flbar"></div>', n = 0;
+        for (var k = 1; k <= fd; k++) { if (fsh[k]) n++; h += '<button class="flseg' + (fsh[k] ? ' on' : '') + '" style="left:' + fpos(k - 1) + '%;width:' + (100 / fd) + '%"' + (it.mode === 'shade' ? ' data-fs="' + k + '"' : ' tabindex="-1" disabled') + ' aria-label="jump ' + k + '"></button>'; }
+        for (var m = 0; m <= fd; m++) { var end = m === 0 || m === fd;
+          h += (end ? '<span class="flm end" style="left:' + fpos(m) + '%"><i></i><b>' + (m / fd) + '</b></span>' : '<button class="flm" style="left:' + fpos(m) + '%"' + (it.mode === 'place' ? ' data-fm="' + m + '"' : ' disabled') + ' aria-label="mark ' + m + '"><i></i></button>'); }
+        if (it.mode === 'shade') h += '<div class="fldot" style="left:' + fpos(it.a) + '%"></div>';
+        if (it.home) h += '<span class="flend l">' + it.home[0] + '</span><span class="flend r">' + it.home[1] + '</span>';
+        $('#fl').innerHTML = h;
+        if (!quiet) $('#rl').innerHTML = it.mode === 'place' ? 'Count the jumps. Tap the mark.' : (n ? n + ' of ' + fd + ' jumps: ' + n + '/' + fd : 'Shade each jump from 0 to the dot.');
+        $$('#fl [data-fs]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.fs; fsh[k] = !fsh[k]; STAGE.tone([[500 + k * 40, .03, .05, 'sine']]); drawF(); }; });
+        $$('#fl [data-fm]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.fm; it.res = v === it.a ? '' : 'That mark is ' + v + '/' + fd + '. We need ' + it.a + '/' + fd + '.'; b.classList.add('pick'); finish(v === it.a, v, b, it.why); }; });
+      };
+      drawF();
+      if (it.mode === 'shade') $('#flk').onclick = function () { var got = Object.keys(fsh).filter(function (k) { return fsh[k]; }).map(Number), ok = got.length === it.a && got.every(function (k) { return k <= it.a; });
+        if (!got.length && !quiet) { PV.info('Tap the jumps first.'); return; }
+        it.res = ok ? '' : 'You shaded ' + got.length + '/' + fd + '. The dot is at ' + it.a + '/' + fd + '.';
+        finish(ok, got.length, $('#flk'), it.why); };
       return;
     }
     if (it.kind === 'group') {   /* equal groups: tap the pile to fill bags of it.g; a full bag closes; count the bags */
