@@ -11,6 +11,7 @@
     var b1 = function (n, c) { return '<b style="color:' + c + '">' + n + '</b>'; };
     if (op === '+?') return { html: b1(a, BLUE) + ' ' + s + ' {in} = ' + b, say: a + ' plus what makes ' + b + '?', tag: '' };
     if (op === '+') return { html: b1(a, BLUE) + ' ' + s + ' ' + b1(b, GOLD) + ' = {in}', say: a + ' plus ' + b, tag: '' };
+    if (op === '-') return { html: a + ' ' + s + ' ' + b1(b, BLUE) + ' = {in}', say: a + ' take away ' + b, tag: '' };   /* the part he knows is blue, as on the beam */
     return { html: a + ' ' + s + ' ' + b + ' = {in}', say: a + ' ' + WORD[op] + ' ' + b, tag: '' };
   }
   /* the lesson's step for this kind of fact (the "Remember:" line); never the answer */
@@ -29,11 +30,11 @@
     if (op === '-') return ['Think addition: ' + b + ' + ? = ' + a + '.', 'Count up from ' + b + ' to ' + a + '.'];
     if (op === '×') {
       var n = (lv === 'M1' || lv === 'M2' || lv === 'M3' || lv === 'M4' || lv === 'M5' || lv === 'M6' || lv === 'M7' || lv === 'M8' || lv === 'M9') ? { M1: lo, M2: 2, M3: (a === 10 || b === 10) ? 10 : 5, M4: 3, M5: 4, M6: 6, M7: 7, M8: 8, M9: 9 }[lv] : null;
-      var other = n == null ? null : (a === n ? b : a), g = a + ' × ' + b + ' is ' + a + ' groups of ' + b + '.';
-      if (a === 0 || b === 0) return ['Zero groups is nothing.', g];
-      if (a === 1 || b === 1) return ['One group of ' + (a === 1 ? b : a) + ' is just ' + (a === 1 ? b : a) + '.'];
+      var other = n == null ? null : (a === n ? b : a), g = a + ' × ' + b + ' is ' + a + (a === 1 ? ' group of ' : ' groups of ') + b + '.';
+      if (a === 0 || b === 0) return [a === 0 ? 'Zero groups of anything make nothing.' : 'Groups with nothing in them make nothing.', g];
+      if (a === 1 || b === 1) return ['Times 1: the number stays the same.', g];
       if (n === 2) return ['Times 2 is a double.', 'Double ' + other + '.'];
-      if (n === 10) return ['Times 10 puts a 0 on the end.', other + ' with a 0 on the end.'];
+      if (n === 10) return ['Times 10 puts a 0 on the end.', 'Write ' + other + ', then the 0.'];
       if (n === 5) return ['Count by 5s, ' + other + ' times.', 'Or: times 10, then half.'];
       if (n === 3) return ['Times 3: a double and one more.', 'Double ' + other + ', then one more ' + other + '.'];
       if (n === 4) return ['Times 4: double, then double again.', 'Double ' + other + '. Double that.'];
@@ -41,12 +42,20 @@
       if (n === 7) return ['Times 7: 5 rows and 2 more.', '5 × ' + other + ', plus 2 × ' + other + '.'];
       if (n === 8) return ['Times 8: times 4, then double.', '4 × ' + other + ', then double it.'];
       if (n === 9) return ['Times 9: times 10, less one row.', '10 × ' + other + ', take away one ' + other + '.'];
-      return ['Hard fact? Break it apart.', '5 × ' + b + ' first, then ' + (a - 5 > 0 ? (a - 5) + ' × ' + b + ' more.' : 'the rest.'), 'Or turn it around: ' + b + ' × ' + a + '.'];
+      if (hi > 5) return ['Hard fact? Break it apart.', 'Break ' + hi + ' into 5 and ' + (hi - 5) + ': 5 × ' + lo + ', then ' + (hi - 5) + ' × ' + lo + ' more.', 'Or turn it around: ' + b + ' × ' + a + '.'];
+      return ['Turn it around if it helps: ' + b + ' × ' + a + '.', 'Count by ' + hi + 's, ' + lo + ' times.'];
     }
     if (op === '÷') return ['Divide asks a times question.', a + ' ÷ ' + b + ' asks: ' + b + ' times what is ' + a + '?', 'Count up by ' + b + 's to ' + a + '.'];
     return [''];
   }
-  function howTo(it) { var s = steps(it); return { steps: s, example: { '+': 'Example: 6 + 7. Double 6 is 12, one more: 13.', '+?': 'Example: 6 + ? = 10. Count up: 7, 8, 9, 10. That is 4.', '-': 'Example: 12 − 9. Count up from 9: 10, 11, 12. That is 3.', '×': 'Example: 4 × 7. Double 7 is 14. Double 14 is 28.', '÷': 'Example: 24 ÷ 6. Count by 6s: 6, 12, 18, 24. That is 4.' }[it.op] }; }
+  /* a worked example of the same kind, never the fact on the card or its turnaround */
+  var EX = { '+': [[6, 7, 'Example: 6 + 7. Double 6 is 12, one more: 13.'], [8, 5, 'Example: 8 + 5. 8 + 2 makes 10, 3 more: 13.'], [9, 4, 'Example: 9 + 4. 9 + 1 makes 10, 3 more: 13.']],
+    '+?': [[6, 10, 'Example: 6 + ? = 10. Count up: 7, 8, 9, 10. That is 4.'], [8, 15, 'Example: 8 + ? = 15. Count up: 9 to 10 is 2, 10 to 15 is 5. That is 7.'], [3, 9, 'Example: 3 + ? = 9. Count up: 4, 5, 6, 7, 8, 9. That is 6.']],
+    '-': [[12, 9, 'Example: 12 − 9. Count up from 9: 10, 11, 12. That is 3.'], [15, 7, 'Example: 15 − 7. Count up from 7: 3 to 10, 5 more to 15. That is 8.'], [17, 8, 'Example: 17 − 8. Count up from 8: 2 to 10, 7 more to 17. That is 9.']],
+    '×': [[4, 7, 'Example: 4 × 7. Double 7 is 14. Double 14 is 28.'], [3, 6, 'Example: 3 × 6. Double 6 is 12, one more 6: 18.'], [7, 8, 'Example: 7 × 8. 5 × 8 is 40, 2 × 8 is 16: 56.']],
+    '÷': [[24, 6, 'Example: 24 ÷ 6. Count by 6s: 6, 12, 18, 24. That is 4.'], [35, 5, 'Example: 35 ÷ 5. Count by 5s: 5, 10, 15, 20, 25, 30, 35. That is 7.'], [18, 2, 'Example: 18 ÷ 2. Count by 2s to 18: 9 jumps. That is 9.']] };
+  function howTo(it) { var s = steps(it), L = EX[it.op] || [], e = L.filter(function (x) { return [x[0], x[1]].indexOf(it.a) < 0 && [x[0], x[1]].indexOf(it.b) < 0; })[0];   /* shares no number with the card: not the fact, its turnaround or its family */
+    return { steps: s, example: e ? e[2] : '' }; }
   /* the fact said whole, from THE JUDGE's answer */
   function fact(it, r) { var a = it.a, b = it.b, op = it.op;
     if (op === '+') return a + ' + ' + b + ' = ' + r; if (op === '+?') return a + ' + ' + r + ' = ' + b; if (op === '-') return a + ' − ' + b + ' = ' + r;
@@ -56,7 +65,7 @@
     if (op === '+') return how + a + ' blue and ' + b + ' gold make ' + r + '.';
     if (op === '+?') return how + a + ' and ' + r + ' make ' + b + '.';
     if (op === '-') return how + b + ' and ' + r + ' make ' + a + '. So ' + a + ' take away ' + b + ' is ' + r + '.';
-    if (op === '×') return how + a + ' groups of ' + b + ' make ' + r + '.';
+    if (op === '×') return how + a + (a === 1 ? ' group of ' : ' groups of ') + b + (a === 1 ? ' makes ' : ' make ') + r + '.';
     return how + b + ' times ' + r + ' is ' + a + '. So ' + a + ' divided by ' + b + ' is ' + r + '.';
   }
   /* the picture: dots in the card's colours (first number blue, second gold); groups for times and divide */

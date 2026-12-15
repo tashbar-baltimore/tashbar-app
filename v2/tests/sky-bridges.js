@@ -2,7 +2,7 @@
    1. The bank: 22 levels in ladder order (A2..D2); every fact's key is judged right and a wrong number wrong; the item on the page never
       holds its key; every fact has its spoken line, its lesson step (which never says the answer), a WHY line and picture.
    2. The page: builds v2/, plays a whole road of A2 at 1366x768 with 2 misses on purpose (one short beam, one long) to the end card, and
-      the first 4 facts of M4 at 390x844. Checks: no page errors; a miss shows the WHY card with "Remember"; the run ends on its end card;
+      the first 4 facts of M4 at 390x844. Checks: no page errors; a miss shows the WHY card with "Remember", then he types the right answer himself; the run ends on its end card;
       one pay (preview) per first-try right fact; the Great Gap's market is reached; no fact twice in a run (re-asks aside); nothing wider
       than the screen; the keys are at least 64 px (G4); a fact comes twice only when its level has fewer facts than the road.
    Run alone: node v2/tests/sky-bridges.js. Returns { fails, oks }. */
@@ -59,7 +59,8 @@ module.exports = async function (browser) {
         if (really) missed++; sent++;
         const seq0 = await pg.evaluate(() => window.__sky.state().seq);
         await pg.evaluate(v => window.__sky.answer(v), v);
-        if (really) { await pg.waitForSelector('#gotit', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#gotit'); }
+        if (really) { await pg.waitForSelector('#gotit', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#gotit');
+          await pg.waitForFunction(() => window.__sky.state().armed, null, { timeout: 30000 }); await pg.evaluate(v => window.__sky.answer(v), right); }   /* he builds it right himself */
         await pg.waitForFunction(q => !window.__sky.state().R || window.__sky.state().seq !== q, seq0, { timeout: 60000 });
       }
       if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push('Sky ' + tag + ': wider than the screen');

@@ -333,7 +333,10 @@ export async function createSky(canvas) {
       }
     } else if (job && job.kind === 'zero') {
       job.k += raw; const e = ease(job.k / 0.9); if (far) { far.position.x = farX - gap.w * e; }
-      if (job.k > 1) { const J = job; job = null; edge -= 0; gap.x0 = gap.x0; farX -= gap.w; gap.w = 0; SND.thunk(); emit(DU, gap.x0, 0.1, 0.5, 20, 2, 1); J.onDone(J.v === 0 ? 'land' : 'long'); }
+      if (job.k > 1) { const J = job; job = null; farX -= gap.w; gap.w = 0; SND.thunk(); emit(DU, gap.x0, 0.1, 0.5, 20, 2, 1);
+        if (J.v > 0) {   /* the answer was 0: no plank was needed, so every plank he typed is extra, laid red over the far island */
+          const n = Math.min(J.v, 14), u = 0.55, g = beamOf(n, () => RED, u); g.position.set(gap.x0, 0.02, 0); road.add(g); gap.beam = g; showExtra(gap.x0, n, u); }
+        J.onDone(J.v === 0 ? 'land' : 'long'); }
     }
     /* a short beam tips over its end and falls into the cloud */
     if (fallJob) { fallJob.k += dt; const g = fallJob.g; g.rotation.z = -Math.min(1.3, fallJob.k * fallJob.k * 2.2); g.position.y = -Math.max(0, fallJob.k - 0.35) * Math.max(0, fallJob.k - 0.35) * 18;
