@@ -1,0 +1,22 @@
+{
+ "engine": "c87c8d517e48",
+ "lessons": {
+  "g3-math/frac3e": {
+   "version": "4de59995e7ef",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 13,
+   "rightIsLongest": 2,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  }
+ }
+}
