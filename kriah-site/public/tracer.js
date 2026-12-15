@@ -11,7 +11,9 @@ const mk = (tag, at, parent) => { const e=document.createElementNS(NS, tag); for
 /* draws one letter in el and calls onDone() when every stroke is traced */
 function traceOnce(el, ch, onDone){
   const T=window.KriahTrace[base(ch)], W=T.adv+16, R=9;
-  el.innerHTML=''; const svg=mk('svg',{viewBox:`-8 -76 ${W} 86`, class:'tracesvg', role:'img', 'aria-label':'Trace the letter'}, el);
+  // the end letters (ך ן ף ץ) and ק go below the line, so the box grows down for them
+  const lo=Math.min(0,...T.strokes.flat().map(p=>p[1])), H=86+Math.max(0,-lo-2);
+  el.innerHTML=''; const svg=mk('svg',{viewBox:`-8 -76 ${W} ${H}`, class:'tracesvg', role:'img', 'aria-label':'Trace the letter'}, el);
   const g=mk('g',{transform:'scale(1,-1)'}, svg);
   mk('path',{d:T.d, class:'tr-shape'}, g);
   const roads=T.strokes.map(s=>mk('polyline',{points:s.map(p=>p.join(',')).join(' '), class:'tr-road'}, g));
