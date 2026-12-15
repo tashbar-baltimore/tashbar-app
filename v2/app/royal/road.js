@@ -272,11 +272,11 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  let coverA=1, zoomK=0; const FAR=26;
  /* the two wings at the sides of the plaza (HoS 2026-12-14: "headquarters to the right, and clubhouse to the left"): staff and parents walk up
     the avenue like the boys, then turn to their wing; its painted door zooms them in (px of the 2048-wide pictures: door centre x, top, bottom; picture height) */
- const WING={staff:{pic:'world-r2-hq',side:1,H:1554,door:[1028,1170,1456],name:'HEADQUARTERS',sign:1062},parent:{pic:'world-r2-clubhouse',side:-1,H:1495,door:[1025,1170,1394],name:'PARENT CLUBHOUSE',sign:1050}}, BW=26;
+ const WING={staff:{pic:'world-r2-hq',side:1,H:1554,door:[1028,1170,1456],dw:254,name:'HEADQUARTERS',sign:1062},parent:{pic:'world-r2-clubhouse',side:-1,H:1495,door:[1025,1170,1394],dw:212,name:'PARENT CLUBHOUSE',sign:1050}}, BW=26;
  Object.values(WING).forEach(w=>{ const BH=BW*w.H/2048, g=new THREE.Group(); g.position.set(w.side*WX,0,WZ); g.rotation.y=-w.side*Math.PI/2; scene.add(g);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(BW,BH),new THREE.MeshBasicMaterial({map:picTex(slices(w.pic,2),{max:4096}),transparent:true,alphaTest:.35,toneMapped:false})); m.position.y=BH/2; g.add(m);
   const u=(w.door[0]/2048-.5)*BW, v=(1-(w.door[1]+w.door[2])/2/w.H)*BH; w.dh=(w.door[2]-w.door[1])/w.H*BH;
-  w.P=new THREE.Vector3(u,v,0).applyEuler(g.rotation).add(g.position); w.N=new THREE.Vector3(-w.side,0,0); w.BH=BH;
+  w.P=new THREE.Vector3(u,v,0).applyEuler(g.rotation).add(g.position); w.N=new THREE.Vector3(-w.side,0,0); w.BH=BH; w.ww=w.dw/2048*BW;
   /* its name over the door: a navy plaque framed in gold, raised gold letters (HoS 2026-12-14: "much better presentation") */
   const SW=6.6, SH=1.25, sv=(1-w.sign/w.H)*BH, sg=canvasTex(1320,250,x=>{ const W=1320,H=250, g0=x.createLinearGradient(0,0,0,H); g0.addColorStop(0,'#22357A'); g0.addColorStop(.5,'#14225A'); g0.addColorStop(1,'#0B1440'); x.fillStyle=g0; x.fillRect(0,0,W,H);
    x.strokeStyle=goldG(x,0,0,0,H); x.lineWidth=16; x.strokeRect(8,8,W-16,H-16); x.lineWidth=3; x.strokeRect(30,30,W-60,H-60);
@@ -501,7 +501,11 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the names on their doors */
   const r=canvas.getBoundingClientRect(), hide=B.mode==='run'||B.mode==='gone'||B.mode==='gate'||B.mode==='enter';
   { const el=hooks.label('@entry'); if(el&&el.classList.contains('sw-door')){ el.classList.remove('sw-door'); el.style.transform=''; el.style.opacity=''; el.style.visibility=''; } }
-  { const el=hooks.label('@wing'); if(el){ const w=WING[B.role]; if(w&&B.mode==='wing'&&B.ph==='stand'&&B.t>2){ el.style.visibility=''; el.style.opacity=String(Math.min(1,(B.t-2)/.6)); } else { el.style.visibility='hidden'; } } }
+  { const el=hooks.label('@wing'); if(el){ const w=WING[B.role]; if(w&&B.mode==='wing'&&B.ph==='stand'&&B.t>2){ el.style.visibility=''; el.style.opacity=String(Math.min(1,(B.t-2)/.6));
+   /* the door itself is the way in (HoS 2026-12-15: "engraved into the hall", not a floating button): the tap area sits on the doorway */
+   const c=[[-1,1],[1,1],[-1,-1],[1,-1]].map(([sx,sy])=>{ tmp.set(w.P.x,w.P.y+sy*w.dh/2,w.P.z+sx*w.ww/2); tmp.project(cam); return [r.left+(tmp.x+1)/2*r.width, r.top+(1-tmp.y)/2*r.height]; });
+   const x0=Math.min(...c.map(q=>q[0])), x1=Math.max(...c.map(q=>q[0])), y0=Math.min(...c.map(q=>q[1])), y1=Math.max(...c.map(q=>q[1]));
+   el.style.left=x0.toFixed(1)+"px"; el.style.top=y0.toFixed(1)+"px"; el.style.width=(x1-x0).toFixed(1)+'px'; el.style.height=(y1-y0).toFixed(1)+'px'; } else { el.style.visibility='hidden'; } } }
   Object.values(doors).forEach(o=>{ const el=hooks.label(o.id); if(!el) return; if(!o.g.visible||tall){ el.style.transform=''; el.style.visibility=tall?'':'hidden'; return; }
    tmp.set(o.x,o.id==='@today'?archTop(o.id)+1.15:o.s.lh*.8,o.id==='@today'?GZ+.3:GZ-.5); tmp.project(cam);
    const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height;

@@ -66,6 +66,7 @@ body:not(.flat) .brand{display:none}
 #signin.shake{animation:shake .4s}
 @keyframes shake{20%{margin-left:-10px}40%{margin-left:9px}60%{margin-left:-6px}80%{margin-left:4px}}
 .demo{position:fixed;left:50%;top:10px;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(27,20,64,.78);color:#fff;font:600 13px/1.2 var(--sans)}
+@media (max-width:700px){.demo{top:112px;font-size:11px;padding:4px 10px;white-space:nowrap;z-index:50;pointer-events:none;opacity:.85}}
 /* ---- home ---- */
 .top{position:fixed;left:20px;right:20px;top:14px;display:flex;align-items:center;gap:14px}
 .hello{display:flex;flex-direction:column;line-height:1.05;text-shadow:0 1px 0 rgba(255,255,255,.75)}
@@ -106,7 +107,20 @@ body:not(.flat) .brand{display:none}
 .page{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#FBF6EC}
 .page .home{position:absolute;z-index:2;left:18px;top:16px}
 .adult #home .tag[data-door="@today"]{display:none!important}
-body:not(.flat) #home .halls .tag.wingtag{position:fixed;left:50%;top:auto;bottom:8vh;transform:translateX(-50%);opacity:1!important;z-index:5} #home .wingtag .gold{white-space:nowrap;font-size:1.15em;padding:.85em 2.2em}
+body:not(.flat) #home .halls .tag.wingtag{position:fixed;left:0;top:0;opacity:1!important;z-index:5;transform-origin:0 0}
+/* the doorway (HoS 2026-12-15): warm light from inside the door, and a carved marble step plaque with incised gold letters */
+#home .doorway{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;height:100%;cursor:pointer;border-radius:4px;-webkit-tap-highlight-color:transparent}
+#home .doorway .dglow{position:absolute;inset:0;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(255,226,140,.9),inset 0 0 28px rgba(255,214,120,.55);pointer-events:none}
+#home .doorway .dglow::after{content:'';position:absolute;top:-10%;bottom:-10%;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,246,210,.0) 20%,rgba(255,240,190,.75) 50%,rgba(255,246,210,0) 80%,transparent);animation:dsheen 3.4s ease-in-out infinite}
+#home .doorway:hover .dglow,#home .doorway:focus-visible .dglow{box-shadow:inset 0 0 0 3px #FFE08A,inset 0 0 44px rgba(255,226,150,.85)}
+@keyframes dsheen{0%,35%{left:-60%}75%,100%{left:115%}}
+#home .doorway .dplaque{position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;padding:.42em 1.5em .38em;font:700 clamp(13px,1.35vw,19px)/1 Georgia,'Times New Roman',serif;letter-spacing:.34em;text-transform:uppercase;
+ color:#B8862A;background:linear-gradient(180deg,#FBF8F1,#E9E2D3 55%,#DCD3C0);border-radius:3px;
+ box-shadow:inset 0 1px 0 #fff,inset 0 -2px 3px rgba(120,95,50,.25),0 0 0 1.5px #C9A24A,0 0 0 4px #F4EEDF,0 0 0 5.5px #B88E36,0 6px 14px rgba(40,30,10,.35);
+ text-shadow:0 1px 0 rgba(255,255,255,.95),0 -1px 0 rgba(90,60,10,.55);background-clip:padding-box}
+#home .doorway .dname{display:none}
+@media (prefers-reduced-motion:reduce){#home .doorway .dglow::after{animation:none;display:none}}
+body.flat #home .doorway{width:auto;height:auto;display:inline-block} body.flat #home .doorway .dglow{display:none} body.flat #home .doorway .dplaque{position:static;transform:none;display:inline-block;letter-spacing:.18em} body.flat #home .doorway .dname{display:inline}
 body.flat #home .wingtag{position:static}
 .page.room3d{overflow:hidden;background:#EADBC0 center/cover no-repeat;animation:roomin .45s ease-out}
 @keyframes roomin{from{opacity:0}to{opacity:1}}
@@ -141,7 +155,7 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
  #home .tag{position:relative;transform:none!important}
  #home .halls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #home .hall{width:100%}
- body:not(.flat) #home .halls .tag.wingtag{position:static!important;grid-column:1/-1} #home .wingtag .gold{width:100%}
+ body:not(.flat) #home .halls .tag.wingtag{position:fixed!important;transform-origin:0 0} #home .halls .tag.wingtag .doorway{width:100%;height:100%}
  .sign-today{max-width:none}
 }
 @media (max-width:700px){
@@ -1136,7 +1150,7 @@ let adult = null;
 function enterWing(a) {
  adult = a; boy = null; document.body.classList.add('adult'); $('#signin-ui').hidden = true; $('#home').hidden = false; $('#money').hidden = true;
  $('#hi').textContent = hello(); $('#who').textContent = String(a.name || '').trim().split(/\s+/)[0] || 'Welcome';
- const w = WINGS[a.kind]; $('.halls').innerHTML = `<div class="tag wingtag" data-door="@wing"><button type="button" class="gold" data-wing>Enter ${esc(w.name)}</button></div>`;
+ const w = WINGS[a.kind]; $('.halls').innerHTML = `<div class="tag wingtag" data-door="@wing"><button type="button" class="doorway" data-wing aria-label="Enter ${esc(w.name)}"><span class="dglow"></span><span class="dplaque">Enter<span class="dname"> ${esc(w.name)}</span></span></button></div>`;
  if (road) { road.wing(a.kind); if (road.mode === 'gate') road.enter(); else road.arrive(); }
 }
 function goWing() {
@@ -1327,7 +1341,7 @@ async function openRoom(h, p) {
  function open(i) { const r = cur().rooms[i]; if (!r) return;
   if (r[2] && r[2].length) { stack.push({name: r[0], rooms: r[2], from: i}); show(); if (ring3) ring3.setItems(items(), 0); return; }
   if (r[4] && TOOLS[r[4]]) { if (ring3 && ring3.front !== i) ring3.goTo(i); TOOLS[r[4]](r); return; }
-  pop(r[0] + ' is coming to 2.0'); }
+  if (ring3 && ring3.front !== i) ring3.goTo(i); name.textContent = r[0]; setTimeout(() => { if (name.textContent === r[0]) pop(r[0] + ' is coming to 2.0'); }, ring3 ? 650 : 0); }
  function up() { if (stack.length < 2) return; const L = stack.pop(); show(); if (ring3) ring3.setItems(items(), L.from || 0); }
  back.addEventListener('click', up);
  p.querySelector('.home').addEventListener('click', () => { closePage(); if (road) road.arrive(); }); p.querySelector('.home').focus({preventScroll:true});
@@ -1339,6 +1353,7 @@ async function openRoom(h, p) {
  p.querySelector('.rarrow.l').addEventListener('click', () => ring3 && ring3.turn(-1));
  p.querySelector('.rarrow.r').addEventListener('click', () => ring3 && ring3.turn(1));
  p.addEventListener('keydown', e => { if (!ring3) return; if (e.key === 'ArrowLeft') { e.preventDefault(); ring3.turn(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); ring3.turn(1); }
+  else if (e.key === 'Escape' && stack.length < 2 && !document.querySelector('.tool')) { e.preventDefault(); p.querySelector('.home').click(); }
   else if (e.key === 'Escape' || (e.key === 'Backspace' && stack.length > 1)) { e.preventDefault(); up(); } else if (e.key === 'Enter' && e.target.classList.contains('rcv')) open(ring3.front); });
 }
 function closePage() { if (ring3) { ring3.dispose(); ring3 = null; } const p = document.querySelector('.page'); if (p) p.remove(); if (road) road.start(); }
