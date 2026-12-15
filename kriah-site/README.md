@@ -1,4 +1,4 @@
-# Kriah practice site
+# The Kriyah Palace (Heichal HaKriah)
 
 The full Kriah site: the same checkup, daily practice, gap map and one-minute race as
 `docs/kriah/index.html`, plus sign-in, "my boys", and a rebbe's class view.
@@ -40,7 +40,7 @@ The last two need `firebase-tools` and `@firebase/rules-unit-testing` (npm) and 
 
 ## Setting it up (HoS clicks, about 10 minutes)
 1. Go to console.firebase.google.com, signed in with the school account. "Create a project".
-   Name: the program's name (for example "kriah-practice"). Google Analytics: off.
+   Name: "kriyah-palace" (the address becomes kriyah-palace.web.app; if taken, add a letter or two). Google Analytics: off.
 2. Build, Authentication, Get started. Turn on "Email/Password" and "Google".
 3. Build, Firestore Database, Create database. Location: us-east4. Start in production mode.
 4. Project settings (gear), "Your apps", the `</>` web button. Nickname "Kriah site". No hosting box.
