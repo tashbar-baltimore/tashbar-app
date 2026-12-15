@@ -40,3 +40,25 @@ The builder audited this, so it is not the independent review. The standard is `
 | num1-num2 | 4 | 3 | counters plain; socks and shtenders only at hook |
 
 **Bottom line:** the teaching meets the standard. The look is at the edge (appeal 3). Moving it to 4-5 needs real pictures in the middle of the screens. That is the next job, once the kit or the picture service is available.
+
+## Audit against `docs/LESSON-STAGE.md` and STANDARD.md (2026-12-15)
+How: all 22 lessons played to Done at 1366x768 by a script that logged every screen (words, pictures, hint button, right/wrong shown, money), plus the test at 390 with misses. Counts come from that run, not guesses.
+
+| Rule | Result |
+|---|---|
+| Order: skill, hook, review, teach (3), together (4, one "Who's right?"), practice 12 in 3 levels, big moment, "What went wrong?", mixed review 4, check 6 (pass 5, new set on a fail), Done | PASS, all 22 |
+| A miss explains why, then a fresh item | PASS (test plays misses at 390) |
+| Big moment: a wrong move shows its real result | PASS (`PV.resultOf`) |
+| Done: something he made + one thing to do at home | PASS, all 22 |
+| No screen only words (outside the check) | PASS: 0 of about 750 screens without a picture or a model |
+| One instruction of 8 words or fewer | PASS (test) |
+| Check: no hints, no right/wrong while he answers, no photo | PASS: 0 hint buttons, 0 feedback lines in the check |
+| Money only for a first-try right answer, none in the check | PASS (test counts every pay) |
+| Answers by acting on the picture | MOSTLY: ruler drag, tap rows, tap the gap, tap inches, clocks, coins, mats. Still typed: warm-ups, cm "how much longer", word problems |
+| Lesson 15-20 minutes | DECIDED 2026-12-14: no; the games give the repetition |
+| **Look: Khan Academy Kids, a big drawn scene he acts on** | **FAILS.** The middle of the screen is a small photo beside plain models, not a storybook scene. Waits on the world kit art (`docs/art-orders/G2-MATH-KIT.md`, G2M-1..30, still "to order") |
+| **No picture drawn in code** | **FAILS in part.** Plain helpers are fine (graphs, tallies, number lines, mats, shapes to count). Objects still drawn in code: clock face, ruler and ribbons, fraction cakes and trays, round counters, base-ten blocks. Kit rows G2M-22..30 order them; the code keeps only moving them and the numbers |
+| Independent review after today's changes | NOT DONE: the reviews in `docs/v2-gallery/reviews/g2-*.json` are from before the photos and acting screens |
+| 2.0 approver, HoS look | WAITING |
+
+Label until the kit art is in: "stage test; these lessons do not yet meet every look rule".
