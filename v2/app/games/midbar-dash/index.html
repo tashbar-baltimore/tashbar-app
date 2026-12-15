@@ -10,7 +10,8 @@
 <style>
 html,body{margin:0;height:100%;background:#1b1440;overflow:hidden}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
-.demo{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(27,20,64,.85);color:#fff;font:600 13px system-ui,sans-serif;padding:6px 14px;border-radius:99px;pointer-events:none}
+.demo{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(27,20,64,.85);color:#fff;font:600 13px system-ui,sans-serif;padding:6px 14px;border-radius:99px;pointer-events:none;transition:opacity .8s}
+.demo.gone{opacity:0}
 </style>
 </head>
 <body>
@@ -20,6 +21,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
 <script src="data.js"></script>
 <script>
 (function () {
+  setTimeout(function () { document.querySelector('.demo').classList.add('gone'); }, 5000);   /* it covers the game's top bar on a phone */
   var f = document.getElementById('g'), boy = { v: 1, pl: 1, rn: 'ari', r0: 'ari', lv: {} };
   function send(m, tr) { m.dash = 1; f.contentWindow.postMessage(m, '*', tr || []); }
   function say(m) {
