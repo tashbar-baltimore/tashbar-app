@@ -195,13 +195,13 @@ function miss(it, res) {
   const d = W.storm(true); W.storm(true, d - 1);
   if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* the same fact soon, then a new fact of the same level */
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
-  const steps = H.steps(it), w = $('#why'); w.hidden = false;
+  const steps = H.steps(it), w = $('#why'); w.hidden = false; if (matchMedia('(max-width:700px)').matches) W.band = 0.27;   /* on a phone the WHY card would hide the gap: lift the gap above it */
   const said = 'You built ' + it.sent + '. ';
   w.innerHTML = '<h3>' + esc(said + H.missSay(it, a, it.sent)) + '</h3><div class="sk-whypic">' + H.why(it, a) + '</div>' +
     '<p class="sk-rem"><b>Remember:</b> ' + esc(steps.slice(0, 2).join(' ')) + '</p>' + go('Build it right', 'gotit');
   S.speak(said + H.missSay(it, a, it.sent) + ' Remember: ' + steps.slice(0, 2).join(' '));
   const run = R; let gone = false;
-  $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; w.hidden = true; R.built++; P.bridges++; W.fix(a, () => { if (R === run) afterLand(); }); };
+  $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; w.hidden = true; W.band = BAND(); R.built++; P.bridges++; W.fix(a, () => { if (R === run) afterLand(); }); };
   save();
 }
 function howTo(it) {
@@ -219,6 +219,7 @@ function finale() {
   S.speak('You reached the market! ' + (R.crystals ? 'Your crystals light the lamps.' : 'The villagers cross your road!'));
   setTimeout(() => { if (R === run) finish(); }, 4200);
 }
+const BAND = () => matchMedia('(max-width:700px)').matches ? 0.46 : 0.5;   /* where the deck sits: the middle of the open band between the card and the keypad */
 let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
 function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
 function finish() {
@@ -257,7 +258,7 @@ addEventListener('keydown', e => {
 (async function () {
   W = await createSky($('#world'));
   W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime });
-  W.band = matchMedia('(max-width:700px)').matches ? 0.42 : 0.47;
+  W.band = BAND();
   stormTimer = setInterval(stormTick, 400);
   window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b }, armed, P, stage: S.state(), world: W.stats() }), send, start, map, title, key, answer: v => { if (!armed) return false; inp = ''; String(v).split('').forEach(key); send(); return true; } };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */

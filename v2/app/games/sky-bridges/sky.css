@@ -61,8 +61,8 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh}
 @media (max-width:700px){
   .sk-title h1{font-size:44px}.sk-bubble{font-size:19px}
   .sk-mappage{flex-direction:column;overflow:auto;max-height:100vh;padding:8px 0}.sk-mapcol{flex:none}
-  .sk-qt h2{font-size:34px}.sk-how{font-size:14px;padding:8px;min-height:56px}.sk-hear{width:56px;height:56px}
+  .sk-q{gap:6px;padding:6px 8px}.sk-qt h2{font-size:32px}.sk-slot{min-width:64px}.sk-how{font-size:13px;padding:6px;min-height:56px;max-width:84px}.sk-hear{width:56px;height:56px;font-size:24px}
   .sk-pad{grid-template-columns:repeat(6,1fr);width:100%}.sk-key{height:64px}.sk-panel{padding:8px 10px;gap:8px}
-  .sk-banner{font-size:18px}.sk-why{font-size:18px}.sk-why h3{font-size:20px}.sk-crys{top:58px;font-size:18px}
+  .sk-banner{font-size:18px}.sk-why{font-size:18px}.sk-why h3{font-size:20px}.sk-crys{top:auto;right:auto;left:10px;position:fixed;top:154px;font-size:18px}.sk-why{bottom:6px;padding:10px 14px}.sk-whypic svg{max-height:110px}
 }
 @media (prefers-reduced-motion:reduce){.sk-isl.here ellipse,.sk-banner.on{animation:none}}

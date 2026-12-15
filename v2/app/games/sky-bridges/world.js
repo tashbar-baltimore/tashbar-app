@@ -292,11 +292,11 @@ export async function createSky(canvas) {
   function frame(cx, width, up) {   /* fit `width` around cx; up = how far below the middle of the screen the deck sits (-0.5..0.5) */
     const vf = camera.fov * Math.PI / 180, hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect), d = (width / 2) / Math.tan(hf / 2) + 2;
     const lift = Math.tan(vf / 2) * d * up * 2;
-    cam.tp.set(cx, 3.2 + d * 0.16, d); cam.tl.set(cx, -lift + 0.2, 0); }
+    cam.tp.set(cx, 3.2 + d * 0.16, d); cam.tl.set(cx, lift + 0.2, 0); }
   function shot(kind) {
     shotKind = kind; const tall = camera.aspect < 0.8;
     if (kind === 'title') { cam.tp.set(-12, 6, 22); cam.tl.set(4, 0.5, -6); }
-    else if (kind === 'gap' && gap) frame(gap.x0 + gap.w / 2 - (tall ? 0 : 0.8), gap.w + (tall ? 5 : 11), band - 0.5);
+    else if (kind === 'gap' && gap) frame(gap.x0 + gap.w / 2 - (tall ? 0.4 : 0.8), gap.w + (tall ? 3.6 : 11), band - 0.5);
     else if (kind === 'cross') frame(boyX + 3, tall ? 10 : 16, band - 0.5);
     else if (kind === 'wide') frame(edge + 4, tall ? 22 : 34, 0.05);
     else if (kind === 'finale' && far) { cam.tp.set(far.position.x - 4, 7, 24); cam.tl.set(far.position.x + 1, 2.5, 0); }
@@ -408,7 +408,7 @@ export async function createSky(canvas) {
     shot, newGap, build, fix, cross,
     reset() { startRoad(); stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
     gap() { return gap && { w: gap.w, kind: gap.kind, whole: gap.whole, stub: gap.stub }; },
-    set band(v) { band = v; }, get band() { return band; },
+    set band(v) { band = v; if (shotKind === 'gap' || shotKind === 'cross') shot(shotKind); }, get band() { return band; },
     /* the storm: on/off, how far behind him (2 close .. 10 far) */
     storm(on, d) { stormOn = on; if (d != null) stormD = Math.max(1.6, Math.min(12, d)); return stormD; },
     surge() { stormD = 2.6; flashT = 0.25; darkT = 1.5; gust = 3; SND.thunder(); },
