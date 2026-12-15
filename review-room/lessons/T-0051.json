@@ -693,13 +693,13 @@
   "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 3,
-  "g8_fairContent": 5,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 4,
+  "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -756,6 +756,10 @@
     "ok": "yes"
    },
    {
+    "q": "How is the part about the two bulges built? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "What made the creek spill out of its banks?",
     "ok": "yes"
    },
@@ -804,15 +808,13 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Silly wrong choices that can be ruled out by sound alone: scene 12 'It does not pull at all' (the sentence says it pulls, too), scene 10 twin 'He swims because he is small', case Q1 'The new stone bridge stood in its way', tomorrow Q3 'Mendel built a sandcastle.' (it just repeats the question). Replace each with a real near-miss from the page (scene 12: 'It pulls the water the other way'; case Q1: 'The old wooden bridge fell into the creek'; tomorrow Q3: 'The big rocks washed away, too')."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Check Q2: 'It stays on the plate' is also true of the cubes, so it competes with the right answer; use 'It melts faster'.",
-   "Scene 7 wrong choice 'The full moon in the middle' is weak; use 'The Jewish months were set by the sun'.",
-   "Tomorrow Q1: 'He built it at noon, when the sun is high' is text-free; use 'It was a very warm day'."
+   "Last case and tomorrow: several answers (ice holds its shape, the sea had gone out, heat melts ice) can be guessed from what a boy already knows; swap in made-up facts so only the text answers.",
+   "Scene 7 wrong choice 'The Jewish months were set by the sun' is not in the text and breaks the choice pattern; the key also accepts 'That is why...' alone.",
+   "Kodesh touch for a rebbe: Jewish month length 29 or 30 days; Pesach and Sukkos on the fifteenth."
   ],
-  "notes": "Clear signal-word routine across time, cause and compare, with true moon facts; wrong choices are sometimes too easy. Rebbe: Rosh Chodesh, Jewish month length, Pesach and Sukkos on the 15th.",
+  "notes": "Clear Grade 4 signal-word lesson with real texts and twins; the independent proof leans on common knowledge.",
   "fixedAfterScoring": [
    "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin.",
    "15 Dec 2026 must-fix round: build-it limited to the bulges part, time-order asks added, decoys rewritten.",

@@ -797,7 +797,7 @@
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -811,10 +811,6 @@
    },
    {
     "q": "What kind of boy is Ezra?",
-    "ok": "yes"
-   },
-   {
-    "q": "What was the weather when the day began?",
     "ok": "yes"
    },
    {
@@ -878,6 +874,10 @@
     "ok": "yes"
    },
    {
+    "q": "What kind of boy is Tzvi Hirsch? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "How did Shimon feel about the work outside?",
     "ok": "yes"
    },
@@ -902,7 +902,7 @@
     "ok": "yes"
    },
    {
-    "q": "How did Yossi's family in the crowd react to the judge's nod?",
+    "q": "How did Yossi's little brother feel when the judge nodded?",
     "ok": "yes"
    },
    {
@@ -914,19 +914,20 @@
     "ok": "yes"
    },
    {
-    "q": "How did Meir feel when the walls were finally up?",
+    "q": "How did Meir feel when the last screw went in?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which one does the story say right out, with no figuring?",
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 6 and scene 8: wrong choices 'He has never needed to call for help' (scene 6) and 'It started to rain at lunch' (scene 8) are about things the text never says. Replace with lines from the page (scene 6: 'He hears three whistle blasts' is fine as one; use 'Reb Akiva holds up three fingers' for the other; scene 8: 'The bottom of the cloud was dark gray' is true but not the warning)."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Check Q3: the proof shows only the little brother clapping, but the question and answer say 'his family'. Ask about 'his little brother' or add the family line to the text; the third choice (kippah fell) is weak.",
-   "Tomorrow Q2: 'Proud' is not shown by a grin alone; ask 'happy' or add a line that shows pride.",
-   "Last case and tomorrow ask only figure-it-out questions; add one stated-outright question to tomorrow."
+   "Last case Q2: the key also accepts 'Yossi closed his eyes for a second' alone, which is a weak proof; ask for both sentences.",
+   "Scene 6 wrong choice 'Reb Akiva holds up three fingers for him' is a loose reading of 'a third finger'; tomorrow Q1 accepts \"I'm fine\" alone."
   ],
-  "notes": "Strong comparing-and-proving lesson with real inference traps. Rebbe: bracha on thunder, cap worn on Shabbos afternoon.",
+  "notes": "Strong Grade 4 ladder step (outright vs figured out); wrong choices now come from the page.",
   "fixedAfterScoring": [
    "\"He holds up two fingers\" replaced by \"Blow the whistle three times.\" (true, but for trouble).",
    "Cap page has a title naming the cap; \"Mr.\" no longer splits a sentence in the player.",

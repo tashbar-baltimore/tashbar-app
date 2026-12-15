@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 2 'The lesson of the story', RL.7.2. He tracks one theme through a whole library short story in three snapshots (start, test, end), proving each step, then states the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0014",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -362,7 +362,7 @@
     "q": "Zeidy explains his old decision at last. How does it fit the story's lesson?",
     "choices": [
      "He would rather wait than let it be wrong",
-     "He wanted to stop Shuey from rushing before Shabbos",
+     "He stopped it because the clock was broken for good",
      "He was too old to climb up and fix the pendulum"
     ],
     "answer": "He would rather wait than let it be wrong",
@@ -393,7 +393,7 @@
    "alt": "A small brass clock-winding key.",
    "text": "Mr. Tavares was quiet for a long time. \"My grandfather used to set his watch by this clock,\" he said finally. \"I forgot that.\" He turned to Zeidy. \"Mr. Adler, I can't keep your shop. But a clock like this needs someone to wind it every week. If someone will do that, it stays.\"\n\nZeidy did not answer. He looked at Shuey.\n\n\"Someone will,\" said Shuey.\n\nThe shop closed on March 31, and Zeidy moved his bench into the basement at home. There, little Chaya Leah brings him broken watches from all her friends. But every Friday afternoon, before Shabbos, Shuey climbs the ladder on Lombard Street with a brass key in his pocket. He winds the clock slowly, exactly forty turns. He never hurries.",
    "ask": {
-    "q": "Snapshot 3. Which theme fits the WHOLE story?",
+    "q": "Snapshot 3. Which theme fits the whole story? Then tap the best proof of it on this page.",
     "choices": [
      "Doing it right takes patience; shortcuts cost more.",
      "Old clocks are better than new ones.",
@@ -485,7 +485,7 @@
      "choices": [
       "He hurries his first letter and ruins the board",
       "Saba hands him a practice board instead of the sign he wanted",
-      "He hangs the sign over his bed"
+      "He rolls his eyes at Saba's advice"
      ],
      "answer": "He hurries his first letter and ruins the board",
      "proof": [
@@ -605,10 +605,24 @@
   "text": "Every morning Ari passed Mr. Feld at the corner, waiting with his guide dog for the light. Ari always said good morning, quickly, and kept walking. One rainy day the walk signal broke, and its beeping went silent. Mr. Feld stood at the curb, listening, while cars splashed past. Ari stopped. He did not grab his arm. He asked, \"Would you like to cross together?\" Mr. Feld smiled and took his elbow. Halfway across, he said, \"You are the boy who always says good morning. I wondered what your voice looked like.\" Now Ari leaves for school five minutes early. He says the best part of his morning is the walk to the corner.",
   "asks": [
    {
+    "q": "Snapshot 1, the seed. How does Ari treat Mr. Feld at the start?",
+    "choices": [
+     "He walks with him every morning",
+     "He says a quick hello and hurries on",
+     "He never says anything to him"
+    ],
+    "answer": "He says a quick hello and hurries on",
+    "proof": [
+     "Ari always said good morning, quickly, and kept walking."
+    ],
+    "slot": "when",
+    "label": "Seed?"
+   },
+   {
     "q": "Which detail shows that Ari has changed?",
     "choices": [
-     "He now plans his morning around walking with Mr. Feld",
      "He always says good morning to Mr. Feld and keeps on walking",
+     "He now plans his morning around walking with Mr. Feld",
      "The walk signal breaks on a rainy day"
     ],
     "answer": "He now plans his morning around walking with Mr. Feld",
@@ -619,19 +633,37 @@
     "label": "Change?"
    },
    {
+    "q": "Snapshot 2, the test. What tests Ari on the rainy day?",
+    "choices": [
+     "Cars splash past, so Ari wants to hurry on",
+     "The signal goes silent, and Mr. Feld cannot tell when to cross",
+     "Ari has to decide whether to grab Mr. Feld's arm"
+    ],
+    "answer": "The signal goes silent, and Mr. Feld cannot tell when to cross",
+    "proof": [
+     "its beeping went silent",
+     "Mr. Feld stood at the curb, listening"
+    ],
+    "slot": "what",
+    "label": "Test?"
+   },
+   {
     "q": "What theme does the story develop?",
     "choices": [
+     "Saying good morning quickly is enough to be a good neighbor.",
+     "A guide dog and a signal are what help a blind man cross.",
      "Stopping to really notice someone can turn a habit into a friendship.",
-     "Rainy days are dangerous.",
-     "Ari helps Mr. Feld cross the street on a rainy day when the signal breaks.",
-     "Saying good morning quickly is enough to be a good neighbor."
+     "Ari helps Mr. Feld cross the street on a rainy day when the signal breaks."
     ],
     "answer": "Stopping to really notice someone can turn a habit into a friendship.",
     "proof": [
+     "Ari always said good morning, quickly, and kept walking.",
      "the best part of his morning is the walk to the corner."
     ],
     "slot": "glass",
-    "label": "Theme?"
+    "label": "Theme?",
+    "proofAll": true,
+    "partNote": "That shows how he started. Now find how things ended."
    }
   ]
  },
@@ -681,7 +713,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 6, 10 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page.",
-   "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied."
+   "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied.",
+   "last case and tomorrow now cover seed, test and change plus theme; theme proofs tap two lines across the story or ask for the best proof; silly wrong choices replaced"
   ],
   "wrongAnswers": [],
   "proofCheck": [

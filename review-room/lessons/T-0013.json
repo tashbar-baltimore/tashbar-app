@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 2 'The lesson of the story' (main idea, summary and theme), RL.6.2. He reads a whole library short story, follows the character, the problem and the turning point, and proves the theme from details. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0013",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -147,7 +147,7 @@
     "choices": [
      "He seems well, yet he leaves just before the meal.",
      "He stopped coming to shul altogether, even for Minchah.",
-     "Avi saw him at the doctor."
+     "Avi thinks he no longer likes herring."
     ],
     "answer": "He seems well, yet he leaves just before the meal.",
     "proof": [
@@ -221,7 +221,7 @@
     "choices": [
      "That Mr. Weiss leaves so he can be home before night falls.",
      "When Havdalah will be, so he knows when Shabbos ends next week.",
-     "Whether he can stay up late."
+     "Why the sky turns gray so quickly in winter."
     ],
     "answer": "That Mr. Weiss leaves so he can be home before night falls.",
     "proof": [
@@ -254,8 +254,8 @@
     "q": "How does Natan support his idea when his father asks?",
     "choices": [
      "He lists each thing he saw, one by one.",
-     "He says the whole shul agrees.",
-     "He says he already asked Mr. Weiss, and Mr. Weiss agreed."
+     "He repeats what Avi said about the herring.",
+     "He says Mr. Weiss was sick the first week."
     ],
     "answer": "He lists each thing he saw, one by one.",
     "proof": [
@@ -289,7 +289,7 @@
     "choices": [
      "How to help Mr. Weiss without shaming him.",
      "How to prove to Abba that he is right about Mr. Weiss's eyes.",
-     "How to get out of eating herring."
+     "How to find out if Mr. Weiss's wife is unwell."
     ],
     "answer": "How to help Mr. Weiss without shaming him.",
     "proof": [
@@ -366,7 +366,7 @@
     "choices": [
      "He makes it a fair trade, so he can accept help with dignity.",
      "He tells Natan politely that he does not need anyone's help at all.",
-     "He asks Natan to carry him."
+     "He takes the cake to show he can carry it himself."
     ],
     "answer": "He makes it a fair trade, so he can accept help with dignity.",
     "proof": [
@@ -615,10 +615,13 @@
     ],
     "answer": "Owning up to a mistake earns people's trust.",
     "proof": [
-     "He handed him the car keys to hold, the way he only did with the big boys,"
+     "Instead he wrote a note, in his neatest handwriting,",
+     "He handed him the car keys to hold, the way he only did with the big boys"
     ],
     "slot": "glass",
-    "label": "Lesson?"
+    "label": "Lesson?",
+    "proofAll": true,
+    "partNote": "That shows what Moshe chose. Now find how Tatty answered."
    },
    {
     "q": "What was Moshe's choice?",
@@ -633,6 +636,23 @@
     ],
     "slot": "what",
     "label": "Choice?"
+   },
+   {
+    "q": "Pick the fair summary, with no opinions in it.",
+    "choices": [
+     "Moshe breaks Bubby's dish, writes a note owning up, and Tatty takes him to buy a new one.",
+     "Moshe is the most honest boy ever, and every boy should write a note like his.",
+     "Moshe is alone in the kitchen, and a blue dish breaks into three pieces."
+    ],
+    "answer": "Moshe breaks Bubby's dish, writes a note owning up, and Tatty takes him to buy a new one.",
+    "proof": [
+     "It broke into three pieces.",
+     "Instead he wrote a note",
+     "We are going to buy Bubby a dish."
+    ],
+    "proofAll": true,
+    "slot": "what",
+    "label": "Summary?"
    }
   ]
  },
@@ -682,7 +702,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, hook line cut to 40 words, balanced answer lengths.",
-   "14 Dec 2026 upgrade review: every must-fix and should-fix applied."
+   "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",
+   "weak proofs now show the theme/summary/turning point; silly wrong choices replaced; last case gets a turning-point question and tomorrow a fair-summary question"
   ],
   "wrongAnswers": [],
   "proofCheck": [

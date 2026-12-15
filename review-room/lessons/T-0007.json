@@ -4,7 +4,7 @@
  "NOTE": "Grade 6 step of the 'Prove it with the text' ladder (RL.x.1). He reads chapter 1 of the library mystery The Beacon and the Locked Archive as a reporter. Most questions are pick-and-prove: he picks the claim the text supports, then taps the exact words that prove it. Some claims are said outright, most are inferred.",
  "meta": {
   "jobId": "T-0007",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -648,7 +648,8 @@
        "It deserved a good polish. Y.S."
       ],
       [
-       "Nobody in the shul had the initials Y.S. except old Reb Yisroel Stern"
+       "Nobody in the shul had the initials Y.S. except old Reb Yisroel Stern",
+       "He had given the becher the year the shul opened."
       ]
      ],
      "slot": "who",
@@ -783,20 +784,20 @@
   "why": "Citing evidence is practiced best as short daily rounds: a claim, three sentences, pick the one that proves it, mixed said and inferred."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 4,
-  "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g10_interesting": 5,
+  "g11_connection": 5,
+  "g12_independentProof": 5,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 6,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -861,6 +862,10 @@
     "ok": "yes"
    },
    {
+    "q": "Who has been coming into the locked archive? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "What does the siddur show about its owner?",
     "ok": "yes"
    },
@@ -885,29 +890,38 @@
     "ok": "yes"
    },
    {
+    "q": "Which one does the story say right out?",
+    "ok": "yes"
+   },
+   {
     "q": "What does Reb Shimon care about most in his work?",
     "ok": "yes"
    },
    {
     "q": "How does Dovi feel about the four lines?",
     "ok": "yes"
+   },
+   {
+    "q": "What does the story say outright about Reb Shimon's day?",
+    "ok": "yes"
+   },
+   {
+    "q": "\"Reb Shimon cares more about being right than being fast.\" Is that said outright or figured out?",
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Last case (scene 17), case (scene 15) and tomorrow: every question is an inference. The 'I can' says he proves what the text says OUTRIGHT and what he infers, and tells which is which, but nothing in the check or tomorrow tests an outright claim or the telling-apart. Add one stated-outright question to tomorrow (or the check), e.g. 'Which is said outright: Reb Shimon cut the quill tip again, or Reb Shimon is careful?'",
-   "Scene 5 and scene 8: wrong choices 'Eli is afraid; Akiva is thrilled' (scene 5) and 'Mice have been running across the floor' (scene 8) are silly or never in the text. Use true-but-weaker lines from the page (scene 5: 'Eli wants to be careful; Akiva wants to hurry'; scene 8: 'The custodian swept the whole floor last week')."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 10 wrong choice 'It is as clean as the seat of the chair' is weak; the wrong choices in scene 5 twin ('Both just want the trip to be over') are easy to rule out by shape.",
-   "Scene 11 wrong choice 'wants the credit' is not in the text; the page gives other reasons.",
-   "Tomorrow Q2: 'That's all?' is thin proof for 'surprised'; add a second sentence."
+   "Build-it scene: the proof sentence 'It was the same kind.' needs the earlier peppermint page; consider adding the peppermint sentence as a second piece.",
+   "Scene 3 and scene 9 pages run about 165-190 words (Grade 6 about 160): split scene 9."
   ],
-  "notes": "Good newsroom mystery with a two-piece proof on most questions. Last case and tomorrow only test the inference half. Rebbe: Melava Malka, Minchah, Tefillas HaDerech.",
+  "notes": "Real teaching of outright vs inferred, with a tight mystery and a last case that covers both. The earlier gaps are closed.",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, shorter hook, Benny hints teach the move, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix applied.",
    "15 Dec 2026: fresh-review must-fixes applied: two-piece keys (proofAll) on the Eli/Akiva, Benny, drawer, wrapper and Y.S. questions; decoys now come from the texts; siddur page now says what Tefillas HaDerech is for (rebbe to check).",
-   "15 Dec 2026 (2nd review): outright question added to last case; outright and telling-apart questions added to tomorrow; wrong choices in scenes 5, 8, 10, 11 and the scene 5 twin from the page; tomorrow Q2 two proofs."
+   "15 Dec 2026 (2nd review): outright question added to last case; outright and telling-apart questions added to tomorrow; wrong choices in scenes 5, 8, 10, 11 and the scene 5 twin from the page; tomorrow Q2 two proofs.",
+   "15 Dec 2026 (lead): last-case \"who took it\" proof now also accepts \"He had given the becher the year the shul opened.\""
   ]
  }
 }

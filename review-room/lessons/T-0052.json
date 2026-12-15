@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0052",
   "version": 5,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "4",
   "unit": "Grade 4 · Reading Comprehension",
@@ -19,7 +19,10 @@
    "sourceFile": "src/U_G4_READ_COMP.html (lines 435-468; also src/CoreDataC459.html)",
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can fix a confusing part while I read: reread the part before, read on for a clue, or break a long word into parts.",

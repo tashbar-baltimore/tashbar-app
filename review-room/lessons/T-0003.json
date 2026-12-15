@@ -723,16 +723,16 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
+  "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -801,6 +801,10 @@
     "ok": "yes"
    },
    {
+    "q": "Why does the clock stop? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "Is Naftali's idea proved?",
     "ok": "yes"
    },
@@ -825,24 +829,16 @@
     "ok": "yes"
    },
    {
-    "q": "Is Naftali's idea proved?",
-    "ok": "yes"
-   },
-   {
     "q": "What else could explain the flat dough?",
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 3 (Watch me): the demo proves 'the clock is wrong, it is later than it says' from orange light and long shadows at a quarter past four, but scene 9 shows 'low and golden' sun at four fifteen as the normal time. The worked example contradicts the story. Change the watch text/claim so the proof is airtight (e.g. Avi says the clock is stopped; the proof is that the long hand did not move), or make the light match the later scene.",
-   "Scene 8 twin/choices: 'Something Zeidy dropped' (scene 8) and 'Dark, with the street lamps on' (scene 9) are about things the text never mentions. Use wrong choices taken from the page (e.g. 'Scratches in black paint' is already one; replace Zeidy with 'A gear from the clock')."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Last case Q2 third choice 'A rabbit took them, and the boots were there before' is a muddled choice; make it a clean wrong idea.",
-   "Scene 6 wrong choice 'Dovid says it keeps stopping' is weak; use a true line from the page.",
-   "Tomorrow Q1 choice 'No. Zeidy is the one who knows.' is easy to rule out by its reasoning (a person's name is not proof)."
+   "Scene 9 weather: wrong choice 'Gray, like the days it rained' names rain that this page never mentions; use a line from the page.",
+   "Last case Q2 third choice 'A rabbit took them, because Dovid said so' is clumsy; tomorrow Q2 'too much warm water' is not tested by the text."
   ],
-  "notes": "Good proof-by-two-pieces teaching and a fair guess-vs-know split. The watch-me example conflicts with a later scene. Rebbe: Shabbos/Havdalah in the story.",
+  "notes": "Clear Grade 3 'know vs think' lesson; every key is tied to the text, twins hold the move. Last case and tomorrow need the text to answer.",
   "fixedAfterScoring": [
    "Chaim knock-out wrong choice is now \"It stops in the morning, when nobody is out.\" (the text rules it out).",
    "Check Q1: Dovid says \"I bet a rabbit took them\", so he must reason, not spot \"maybe\".",
