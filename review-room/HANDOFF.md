@@ -57,6 +57,12 @@ Next, in order:
    --fix-labels, then republish the rooms (rooms.py, publish_files, rooms-mark.py).
 Waits on the user: sharing 7 rooms with the organization (prove-b, theme, chars, pov, struct, compare, words).
 
+## State 15 Dec 2026, 20:30 UTC (latest)
+- 47 of 48 lessons ready by the checks (check-all.js); 1 draft: T-0002 (Grade 1 phonics, Home room only, outside Grades 2-8).
+- All 9 rooms republished and marked (rooms.json). Board line A8 and the card say 47 of 48.
+- Next: shouldFix items from the gates (small, optional); move the player onto the 2.0 lesson engine (v2/app/stage/); the rebbe list (kodesh flags in gates/changes).
+- Waits on the HoS: share prove-b, theme, chars, pov, struct, compare, words with the organization. Waits on a rebbe: kodesh flags.
+
 ## State 15 Dec 2026 evening (2.0 builder prompt v2, docs/v2-all/PROMPT.md)
 - Claimed: claude/claim-v2-reading (job A8). Every step: save = sync master -> repo (build-kit/sync-to-repo.sh, never a bare tar),
   commit on claude/focused-cerf-9arl4f, merge into claude/v2-all, push. The board reads review-room/lessons/status.json.
