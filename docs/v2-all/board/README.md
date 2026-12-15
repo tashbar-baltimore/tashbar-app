@@ -1,12 +1,15 @@
 # The review board (HoS 2026-12-15)
 
-The HoS's one link to review 2.0, Grades 2-8: every lesson (pictures of every screen, what it contains, a "Ready to launch?" list) beside the game that is its second half. Nothing goes live from it; it is the board.
+The HoS's one link to review 2.0, Grades 2-8: every lesson (pictures of every screen, "I can", what it contains, READY TO LAUNCH?, and "Open it as a boy") beside the game that is its second half. Nothing goes live from it; it is the board.
 
-Link: https://claude.ai/artifact/DcTiLR3Q4MTYSSdrFqEwBm (private page on the HoS's account, slug 6621287b-9f21-49a4-8ec8-511f69859910).
+**It rebuilds itself.** Every 30 minutes the GitHub workflow `v2-board` (on main) looks at this branch, claude/v2-all. If anything changed, it builds the whole 2.0 app and the board from it and puts them on one fixed 2.0 look link (the 2.0 site's channel "board"; the 2.0 website itself is not changed). The link is in the summary of each `v2-board` run (Actions tab) and in docs/v2-all/README.md. Anyone can start it at once: Actions -> v2-board -> Run workflow.
 
-How it is made (pictures never go into the project):
-1. `V2_OUT=<dir>/tourbuild node v2/build.js`; copy `review-room/` into `<dir>/tourbuild/review-room` with its pictures in `review-room/pics/`.
-2. `node mathtour.js` (every screen of each Grade 2-3 Math lesson), `node rrtour.js` (reading lessons), `node tour.js` + `node tourlist.js` (other pages); game pictures in `<dir>/gameshots/games.json`.
-3. `python3 mkreview.py`, `python3 sprite.py`, `SP=1 python3 mkreview.py`; publish `review-out/index.html` and `review-out/p/*`.
-The scripts use the session's scratch folder path at the top; change `S` to yours.
-Which lesson goes beside which game: the SUBJECTS list in `mkreview.py` (from docs/games/CORE-PLAN.md section 3).
+**So a builder only has to:** push the work into claude/v2-all and list it in `board.json` (reading lessons in review-room/lessons/index.json appear by themselves). See docs/v2-all/PROMPT.md, "GET IT ON THE BOARD".
+
+`board.json`: subjects -> strands -> `lessons` (page paths in the 2.0 app; kind "M" = lessons on the lesson engine, photographed screen by screen; "U" = other pages, toured by a made-up boy; "R" = the reading Review Rooms, automatic) and `games` beside them (row, name, skills, status, and `page` = its 2.0 page once the game is in v2/).
+
+Build it yourself (same as the workflow): `npm install --no-save playwright@1.56.1; pip install pillow; bash docs/v2-all/board/build-board.sh <out dir> <work dir>`, then open `<out dir>/board/index.html` through a local web server. Pictures stay in those folders, never in the project.
+
+Scripts: build-board.sh (runs it all), prep-board.py (reading player + tour lists), mathtour.js (every screen of each engine lesson), rrtour.js (reading lessons), tour.js + tourlist.js (other pages), mkreview.py (the page data, from board.json), sprite.py (one picture file per lesson), review-page.html (the page).
+
+The first board (made by hand, private page on the HoS's account, with pictures of the 1.0 games): https://claude.ai/artifact/DcTiLR3Q4MTYSSdrFqEwBm.

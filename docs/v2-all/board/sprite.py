@@ -1,6 +1,6 @@
 import json,os,re,hashlib
 from PIL import Image
-S='/tmp/claude-0/s/920352494486/scratchpad';O=S+'/review-out';P=O+'/p';os.makedirs(P,exist_ok=True)
+S=os.environ.get('BOARD_WORK','/tmp/claude-0/s/920352494486/scratchpad');O=S+'/review-out';P=O+'/p';os.makedirs(P,exist_ok=True)
 D=json.load(open(O+'/data.json'));FW,FH=640,360
 def sp(shots):
     fs=[(x['f'] if isinstance(x,dict) else x) for x in shots]

@@ -24,6 +24,7 @@ h2{font:700 26px Georgia,serif;margin:28px 0 6px}
 .st{font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;background:#eef3ea;color:var(--green)}
 .st.wait{background:#f3efe4;color:var(--soft)}
 
+.open{font-size:13px;font-weight:700;color:#1d4f8f;margin-left:6px}
 .ican{font-weight:700;color:#1d4f8f;font-size:15px;margin:2px 0}
 .what p{margin:4px 0;font-size:15px}.ready{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
 .rv{font:800 13px system-ui;padding:2px 8px;border-radius:6px;background:#fbe9d2;color:#8a4b00}.rv.go{background:#d9f2e0;color:#1f6b3a}
@@ -44,14 +45,14 @@ details summary{cursor:pointer;color:var(--blue);font-weight:700;margin:4px 0}
 </main>
 <div id="v"><button class="x" onclick="shut()">✕ Close</button><div id="vi"></div><div class="cap" id="vc"></div><div class="nav"><button onclick="step(-1)">◀ Back</button><button onclick="step(1)">Next ▶</button></div></div>
 <script>
-const D=/*DATA*/null, FOOT=/*FOOT*/'';
+const LIVE=!/claude\.ai|claudeusercontent/.test(location.host),D=/*DATA*/null, FOOT=/*FOOT*/'';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SETS=[];let cur=null,ix=0;
 function strip(shots,label){if(!shots.length)return '<div class="none">No pictures yet.</div>';const k=SETS.push({label,shots})-1;
  return '<div class="strip">'+shots.map((s,i)=>`<div class="th" role="button" aria-label="${esc(label)} screen ${i+1}" style="${bg(s)}" onclick="openV(${k},${i})"></div>`).join('')+'</div>'}
 function bg(s){return `background-image:url(${s.sp});background-size:${s.n*100}% 100%;background-position:${s.n>1?s.i/(s.n-1)*100:0}% 0`}
 function ok(v){return /^yes/i.test(String(v))}
-function item(x){let h=`<div class="item"><b>${esc(x.t)}</b>`;const m=x.meta||{};
+function item(x){let h=`<div class="item"><b>${esc(x.t)}</b>${x.open&&LIVE?` <a class="open" href="${esc(x.open)}" target="_blank">Open it as a boy ↗</a>`:''}`;const m=x.meta||{};
  if(m.ican)h+=`<div class="ican">${esc(m.ican)}</div>`;
  h+=strip(x.shots,x.t);
  if(m.summary||m.builds||m.from1||m.unit){h+=`<details class="what"><summary>What this lesson contains</summary>${m.unit?`<p><b>Unit:</b> ${esc(m.unit)}</p>`:''}${m.summary?`<p>${esc(m.summary)}</p>`:''}${m.builds?`<p><b>Builds on:</b> ${esc(m.builds)}</p>`:''}${m.from1?`<p><b>From 1.0:</b> ${esc(m.from1)}</p>`:''}</details>`}
@@ -62,7 +63,7 @@ function many(list,head){if(!list.length)return '';if(list.length<=12)return lis
 function gameBox(g){const wait=/not started|paused|own track/.test(g.status);
  let h=`<div class="item"><b>${esc(g.name)}<span class="st ${wait?'wait':''}">${esc(g.status)}</span></b><small>${esc(g.skills)}</small>`;
  if(g.list)h+=many(g.list,'Its games');else h+=strip(g.shots,g.name);
- if(g.note)h+=`<div class="none">${esc(g.note)}</div>`;return h+'</div>'}
+ if(g.note)h+=`<div class="none">${esc(g.note)}</div>`;if(!g.list&&!(g.shots||[]).length&&!/not started/.test(g.status))h+=`<div class="none">Still a 1.0 game: its pictures are on the first board (claude.ai/artifact/DcTiLR3Q4MTYSSdrFqEwBm) until it moves into 2.0.</div>`;return h+'</div>'}
 let H='',N='';D.forEach((s,i)=>{N+=`<a href="#s${i}">${esc(s.subj)}</a>`;H+=`<h2 id="s${i}">${esc(s.subj)}</h2>`;
  s.strands.forEach(st=>{H+=`<section class="strand"><h3>${esc(st.name)}</h3>${st.note?`<p>${esc(st.note)}</p>`:'<p></p>'}<div class="cols">
  <div class="learn"><span class="tag">LEARN</span>${st.learn.length?many(st.learn,'Lessons'):'<div class="none">No 2.0 lesson here yet.</div>'}</div>

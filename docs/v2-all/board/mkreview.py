@@ -2,10 +2,12 @@
 # Builds the "Review 2.0 without playing" page: LEARN (lessons) beside PLAY (games), every screen as a picture.
 import json, os, re, sys, html
 from PIL import Image
-S = '/tmp/claude-0/s/920352494486/scratchpad'
-TB, TOUR, GS, OUT = S + '/tourbuild', S + '/tour3', S + '/gameshots', S + '/review-out'
+S = os.environ.get('BOARD_WORK', '/tmp/claude-0/s/920352494486/scratchpad')   # scratch folder (pictures, never the project)
+REPO = os.environ.get('BOARD_REPO', S + '/v2all')   # a checkout of claude/v2-all
+TB = os.environ.get('BOARD_TB', S + '/tourbuild')   # the built 2.0 site the tours ran on
+TOUR, GS, OUT = S + '/tour3', S + '/gameshots', S + '/review-out'
 os.makedirs(OUT + '/s', exist_ok=True)
-L = {x['u']: x['shots'] for x in json.load(open(TOUR + '/list.json'))}
+L = {x['u']: x['shots'] for x in json.load(open(TOUR + '/list.json'))} if os.path.exists(TOUR + '/list.json') else {}
 GAMES = json.load(open(GS + '/games.json')) if os.path.exists(GS + '/games.json') else []
 GBY = {g['row']: g for g in GAMES}
 
@@ -42,10 +44,10 @@ def prep(files, src):
     return out
 
 def lesson(u):
-    if u == '/reading/why.html':
+    if u == '/reading/why.html' and os.path.isdir(S + '/whynow'):
         W = S + '/whynow'
         return {'t': 'Grade 2 · Why? (The Bear on the Stairs)', 'u': u, 'shots': prep(sorted(os.listdir(W)), W), 'meta': {'ican': 'I can tell why something happened in a story, using "because".', 'summary': 'One book through the whole lesson. Try it, Watch me ("This one is MY turn"), Together, three practice pages that fade from guided to alone, Show what you know with a short write, then the Because! game. A friendly guide talks to him on every screen.'}, 'ready': [['Built', 'yes (sample page)'], ['On the 2.0 lesson engine', 'not yet (job A8b)'], ['Fresh reviewer', 'not yet'], ['Played as a boy', 'yes'], ['Its game (second half)', 'The Word Tower key words: not yet'], ['HoS yes', 'not yet']]}
-    return {'t': title(u), 'u': u, 'shots': prep(L.get(u, []), TOUR)}
+    return {'t': title(u), 'u': u, 'open': u, 'shots': prep(L.get(u, []), TOUR)}
 
 def pages(prefix, pat=None, excl=None):
     us = sorted(u for u in L if u.startswith(prefix) and (not pat or re.search(pat, u)) and not (excl and re.search(excl, u)))
@@ -68,7 +70,7 @@ KR = sorted(pages('/k-kriyah/play.html'), key=lambda u: [int(x) for x in re.find
 G2 = lambda *n: ['/g2-math/' + x + '.html' for x in n]
 G3 = lambda *n: ['/g3-math/' + x + '.html' for x in n]
 NS = 'not started yet'
-RR = S + '/v2all/review-room'
+RR = REPO + '/review-room'
 RRSHOT = S + '/rrshots'
 RI = {x['job']: x for x in json.load(open(RR + '/lessons/index.json'))}
 RS = {x['job']: x for x in json.load(open(RR + '/lessons/status.json'))['lessons']}
@@ -85,9 +87,10 @@ def mathmeta(u):
     if c: m['from1'] = c.group(1).strip()
     return m
 
-MS = json.load(open(S + '/mathshots/list.json'))
+MS = json.load(open(S + '/mathshots/list.json')) if os.path.exists(S + '/mathshots/list.json') else {}
 def mlesson(u, game):
     x = {'t': title(u), 'u': u, 'shots': prep(MS.get(u, []), S + '/mathshots') or prep(L.get(u, []), TOUR)}; x['meta'] = mathmeta(u)
+    x['open'] = u
     x['ready'] = [['Built', 'yes'], ['Passes the lesson checks', 'no checker for 2.0 Math yet'], ['Fresh reviewer', 'not yet'], ['Every screen shown here', 'yes' if x['shots'] else 'no'], ['Its game (second half)', game], ['HoS yes', 'not yet']]
     return x
 
@@ -99,7 +102,7 @@ def rlesson(job):
     except Exception: L = {}
     sk = L.get('skill', {}) if isinstance(L, dict) else {}
     fails = St.get('fails')
-    return {'t': 'Grade ' + str(I['grade']) + ' · ' + I['title'], 'u': key, 'shots': shots,
+    return {'t': 'Grade ' + str(I['grade']) + ' · ' + I['title'], 'u': key, 'open': key, 'shots': shots,
             'meta': {'ican': sk.get('iCan', ''), 'builds': '; '.join(sk.get('buildsOn', [])[:2]) if isinstance(sk.get('buildsOn'), list) else '', 'summary': I.get('summary', ''), 'from1': I.get('from1', ''), 'unit': I.get('unit', '')},
             'ready': [['Built', 'yes (version ' + str(I.get('version')) + ')'],
                       ['Passes the lesson checks', 'yes' if fails == 0 else ('no: ' + ', '.join(St.get('failRules', [])[:4])) if fails else 'not checked'],
@@ -151,7 +154,7 @@ SUBJECTS = [
  ]),
 ]
 
-BOARD = S + '/v2all/docs/v2-all/board/board.json'
+BOARD = REPO + '/docs/v2-all/board/board.json'
 def gdef(g):
     return {'row': g.get('row'), 'name': g.get('name'), 'skills': g.get('skills'), 'status': g.get('status'), 'note': g.get('note', ''), 'page': g.get('page', '')}
 if os.environ.get('DUMP'):
@@ -182,12 +185,15 @@ for subj, strands in SUBJECTS:
             games.append(g)
         ss.append({'name': name, 'note': note, 'learn': lessons, 'play': games})
     data.append({'subj': subj, 'strands': ss})
+for _s in data:
+    for _st in _s['strands']:
+        for _g in _st['play']: _g.setdefault('shots', []); _g['shots'] = _g['shots'] or []
 json.dump(data, open(OUT + '/data.json', 'w'))
 n = sum(len(l['shots']) for s in data for st in s['strands'] for l in st['learn']) + sum(len(x['shots']) for s in data for st in s['strands'] for g in st['play'] for x in (g.get('list') or [])) + sum(len(g['shots']) for s in data for st in s['strands'] for g in st['play'])
 print('pictures', n, 'files', len(os.listdir(OUT + '/s')))
 import datetime
-page = open(S + '/review-page.html', encoding='utf8').read()
-foot = 'Made ' + datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC') + ' from the one spot (branch claude/v2-all): every page toured by a made-up boy at Chromebook size. Status and restart prompts: docs/v2-all/STATUS.md.'
+page = open(os.environ.get('REVIEW_PAGE', S + '/review-page.html'), encoding='utf8').read()
+foot = 'Made ' + datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC') + ' from the one spot (branch claude/v2-all, ' + os.environ.get('BOARD_SHA', '')[:7] + '): every page toured by a made-up boy at Chromebook size. Rebuilt by itself every 30 minutes when the one spot changes. Status: docs/v2-all/STATUS.md.'
 data = json.load(open(OUT + '/data-sp.json')) if os.path.exists(OUT + '/data-sp.json') and os.environ.get('SP') else data
 page = page.replace('/*DATA*/null', json.dumps(data, ensure_ascii=False).replace('</', '<\\/')).replace("/*FOOT*/''", json.dumps(foot))
 open(OUT + '/index.html', 'w', encoding='utf8').write(page)
