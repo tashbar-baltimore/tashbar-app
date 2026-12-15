@@ -6,6 +6,11 @@
 - **Status:** DRAFT, not reviewed. Day one (2026-12-15) = 1.0's Midbar Dash 3D (branch `claude/stoic-cerf-jtr3ys`, last work 2026-12-03, the version the HoS called "a different world") running unchanged in 2.0. The rebuild to the new bar starts from here.
 - **Played as a boy (2026-12-15, 1366x768):** title (runner cards, Play, Worlds, Calm run), the World 1 story, 6 meet cards (Aleph...), a run through the oasis: walls with three lettered doors, light orbs, a door room on "What does it say?". No errors. Phone size: not yet.
 
+## Fresh review (G8)
+- **Review 1 (2026-12-15, a fresh reviewer that did not build it; 1366x768 and 390x844, Worlds 1-4):** LOOK 4 · CORRECTNESS 4 · EXCITEMENT 3 · FUN 3 · FEEL 4. **Not finished.** No page errors in 5 runs; every right answer checked was right.
+- Fixed the same day: the end at the camp always shows his tent and a glowing ghost of the next piece to build; "Today you freed" no longer repeats; the wrong-answer card names the door he ran to; the storm border is lighter (most on phones); the gazelle pop-up no longer lands on the door moment; My Camp on a phone shows every name and price.
+- Still to fix (in order): doors too small on a phone until the last second; English rule labels on World 4 doors; the "Find the door" card covers the gold sign up close; a boy who does nothing misses gate 1; a 3D My Camp view. Then a second fresh review.
+
 ## Comparable to a game you would buy (G0)
 Measured against (never copied): the endless-runner feel of the best phone runners (speed, lane swipes, near misses, a chase behind you), and the adventure-map progress of a good kids' adventure game (worlds that open, friends to rescue, a camp that grows).
 What it already matches: a real 3D world per place (oasis, canyon, rope bridge, dunes, springs, night camp), a chase (the sandstorm, the boulder), one big moment per level, finales, a camel ride.
