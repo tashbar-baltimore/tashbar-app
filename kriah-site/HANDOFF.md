@@ -86,7 +86,10 @@ alone and it tells him if he was right.
   word has its sound: Avatiach, Balonim, Gevinah, Deles, ...). Line: "Gimmel. Gevinah. g!". As he learns a letter the
   picture washes out and the plain letter shows (`.pegart.photo`). `tools/site-art.js` copies the abp files in.
   The catalog rows say where they are used and that the HoS allowed it. Nekudos keep the drawn pictures (no poster
-  for them yet): NEXT order a nekudos set in the same style from the HoS's image account.
+  for them yet). Ordered 2026-12-15: `kriah-site/orders/KRIAH-NEK-1.md` (9 pictures, abp-nek-*, thread 1a27ba18b7bd40ef).
+  When they come: check each against its prompt and the picture rules (the plain letter is the point, as in the poster:
+  write that exception in the catalog row, allowed by the HoS who ordered it), add to art/ with catalog rows, and in
+  tools/make-pegs.js use them for the nekudos the way POSTER does for letters.
 
 ## Next steps, in the HoS's order
 1. ~~Clear marking~~ (done) 2. ~~Gap report~~ (done) 4. ~~Game~~ (first version done)
