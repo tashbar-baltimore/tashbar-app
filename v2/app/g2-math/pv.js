@@ -238,6 +238,7 @@
       case 'build': return it.est ? 'You built ' + ans + '. The estimate is ' + it.n + '.' : 'You packed ' + ans + '. The order is ' + it.n + '.';
       case 'round': return it.v + ' is ' + Math.abs(it.v - ans) + ' from ' + ans + ', but ' + Math.abs(it.v - it.n) + ' from ' + it.n + '.';
       case 'deal': return ans && ans.length ? 'Your plates: ' + ans.join(', ') + '. ' + (ans.every(function (v) { return v === ans[0]; }) ? '' : 'Not fair yet.') : '';
+      case 'two': return typeof ans === 'number' ? (ans === it.n ? '' : 'You got ' + ans + '. Step 1 makes ' + it.r1 + '.') : 'The sign ' + ans + ' does not fit that step.';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
         return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
@@ -497,6 +498,24 @@
           finish(v === it.n, v, b, it.why); }; });
       };
       drawR(); return;
+    }
+    if (it.kind === 'two') {   /* two-step story plan: pick the sign for step 1 and solve it; the answer moves down into step 2; pick its sign and solve. it.a op1 it.b = it.r1; it.rev ? it.c op2 r1 : r1 op2 it.c = it.n */
+      var tst = 0, ops = ['+', '−', '×', '÷'];
+      var row = function (k, x, o, y, r) { return '<div class="trow' + (k === (tst < 2 ? 1 : 2) ? ' on' : '') + '"><span class="tlab">Step ' + k + '</span><span class="tn">' + x + '</span><span class="top' + (o === '?' ? ' q' : '') + '">' + o + '</span><span class="tn">' + y + '</span><span class="teq">=</span><span class="tn tans' + (r === '?' ? ' q' : '') + '">' + r + '</span></div>'; };
+      var drawT = function () {
+        var o1 = tst > 0 ? it.op1 : '?', r1 = tst > 1 ? it.r1 : '?', o2 = tst > 2 ? it.op2 : '?', carry = tst > 1 ? '<b class="carry">' + it.r1 + '</b>' : '<span class="blank">?</span>';
+        $('#tplan').innerHTML = row(1, it.a, o1, it.b, r1) + row(2, it.rev ? it.c : carry, o2, it.rev ? carry : it.c, '?');
+        $('#tops').innerHTML = tst === 0 || tst === 2 ? ops.map(function (o) { return '<button class="trade topb" data-op="' + o + '">' + o + '</button>'; }).join('') : '';
+        $('#w').innerHTML = '';
+        if (!quiet) $('#rl').innerHTML = ['Step 1: which sign?', 'Step 1: work it out.', 'Step 2 uses ' + it.r1 + '. Which sign?', 'Step 2: work it out.'][tst];
+        $$('#tops [data-op]').forEach(function (b) { b.onclick = function () { var want = tst === 0 ? it.op1 : it.op2;
+          if (b.dataset.op !== want) { finish(false, b.dataset.op, b, it.why); return; } STAGE.tone([[620, .05, .08, 'sine']]); tst++; drawT(); }; });
+        if (tst === 1 || tst === 3) PV.pad($('#w'), function (val, el) {
+          if (tst === 1) { if (val !== it.r1) { finish(false, val, el, it.why); return; } STAGE.tone([[700, .05, .08, 'sine']]); tst = 2; drawT(); return; }
+          finish(val === it.n, val, el, it.why); });
+      };
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="tstory">' + it.story + '</div><div class="tplan" id="tplan"></div><div class="runline" id="rl"></div><div class="topbs" id="tops"></div><div id="w"></div>');
+      drawT(); return;
     }
     if (it.kind === 'group') {   /* equal groups: tap the pile to fill bags of it.g; a full bag closes; count the bags */
       var left = it.n, bags = [0];

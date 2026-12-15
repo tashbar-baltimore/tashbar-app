@@ -173,3 +173,17 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .rdot{position:absolute;top:35px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#e0452b;box-shadow:0 2px 0 #9a2a14;pointer-events:none}
 .rdot span{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:22px;font-weight:900;color:#e0452b;background:#fff8e6;border-radius:8px;padding:0 6px}
 @media (max-width:600px){.rline{margin:26px 22px 6px}.rt{width:26px;margin-left:-13px}.rt.rend{width:54px;margin-left:-27px}.rt b{font-size:20px}}
+
+/* two-step plan (kind two) */
+.tstory{font-size:22px;line-height:1.4;background:#fff;border:2px solid #e3cf9e;border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.tplan{display:flex;flex-direction:column;gap:8px;align-items:center}
+.trow{display:flex;align-items:center;gap:8px;font-size:30px;font-weight:900;padding:6px 12px;border-radius:14px;opacity:.55}
+.trow.on{opacity:1;background:#fff3d6;box-shadow:0 0 0 3px #f0c75e}
+.tlab{font-size:15px;font-weight:800;color:#7a5a2a;width:56px}
+.tn,.top{min-width:44px;text-align:center}
+.top.q,.tans.q,.blank{color:#c9a24a}
+.carry{color:#2c6aad;background:#dbe9fa;border-radius:10px;padding:0 8px;animation:carryin .5s ease-out}
+@keyframes carryin{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.topbs{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.topb{font-size:34px;min-width:72px;padding:6px 0}
+@media (max-width:600px){.tstory{font-size:19px}.trow{font-size:24px;gap:5px;padding:5px 8px}.tlab{width:46px;font-size:13px}.tn,.top{min-width:34px}.topb{font-size:28px;min-width:62px}}
