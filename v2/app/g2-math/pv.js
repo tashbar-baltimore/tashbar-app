@@ -1,0 +1,904 @@
+/* v2/app/g2-math/pv.js: the place-value tools every Grade 2 place-value lesson shares (work mat, place chart, keypad, number words,
+   the "why" for a miss) and the lesson runner (screens, practice ladder, check with a second set). Lessons: pv1.js, ... */
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var PV = window.PV = {};
+  PV.$ = $; PV.$$ = $$;
+  PV.rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
+  PV.pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  PV.hto = function (n) { return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; };
+  var ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  var TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  PV.words = function (n) {
+    var h = Math.floor(n / 100), r = n % 100, w = [];
+    if (h) w.push(ONES[h] + ' hundred');
+    if (r) w.push(r < 20 ? ONES[r] : TENS[Math.floor(r / 10)] + (r % 10 ? '-' + ONES[r % 10] : ''));
+    return w.join(' ') || 'zero';
+  };
+  PV.NAME = [['box', 'boxes'], ['tray', 'trays'], ['one', 'ones']];
+  PV.PLACE = ['hundreds', 'tens', 'ones'];
+  PV.pl = function (k, i) { return k + ' ' + (k === 1 ? ['hundred', 'ten', 'one'][i] : PV.PLACE[i]); };
+  PV.nm = function (i, k) { return k + ' ' + PV.NAME[i][k === 1 ? 0 : 1]; };
+
+  /* pictures of pieces (clean interface, not illustration) */
+  PV.pieces = function (h, t, o, u) {
+    var g = function (cls, n, extra) { var s = ''; for (var i = 0; i < n; i++) s += '<i class="' + cls + '"></i>'; return n ? '<div class="grp ' + (extra || '') + '">' + s + '</div>' : ''; };
+    return '<div class="pcs" style="--u:' + (u || 9) + 'px">' + g('pc-h', h) + g('pc-t', t) + g('pc-o', o, 'o') + '</div>';
+  };
+
+  /* THE WORK MAT: tap a bin to put a piece on the mat, tap a piece to take it back. o: {bins:[1,1,1], counts:bool, trade:bool, hint:[h,t,o]|null, start:[h,t,o], check:'Check'} */
+  PV.mat = function (host, o, onCheck) {
+    var v = (o.start || [0, 0, 0]).slice(), bins = o.bins || [1, 1, 1], LIM = 19;
+    var draw = function () {
+      var col = function (i) {
+        var cls = ['pc-h', 'pc-t', 'pc-o'][i], s = '';
+        for (var k = 0; k < v[i]; k++) s += '<button data-rm="' + i + '" aria-label="take back one ' + PV.NAME[i][0] + '"><i class="' + cls + '"></i></button>';
+        var hint = o.hint && v[i] !== o.hint[i];
+        return '<div class="col' + (hint ? ' hint' : '') + '"><h3>' + PV.PLACE[i] + '</h3><div class="grp">' + s + '</div><div class="cnt">' + (o.counts ? v[i] : '') + '</div></div>';
+      };
+      var bin = function (i, lab, pic) { return bins[i] ? '<button class="bin" data-add="' + i + '"' + (v[i] >= LIM ? ' disabled' : '') + '>' + pic + '<span><b>' + lab + '</b><small>' + PV.NAME[i][0] + '</small></span></button>' : ''; };
+      host.innerHTML = '<div class="mat"' + (bins.some(function (x) { return x; }) ? '' : ' style="grid-template-columns:1fr"') + '><div class="bins">' + bin(0, '100', '<i class="pc-h"></i>') + bin(1, '10', '<i class="pc-t"></i>') + bin(2, '1', '<i class="pc-o" style="--u:9px"></i>') + '</div>' +
+        (bins[0] || v[0] ? '<div class="cols">' + col(0) : '<div class="cols" style="grid-template-columns:1.3fr 1fr">') + col(1) + col(2) + '</div></div>' +
+        '<div class="mat-act"><span>' + (o.trade && v[2] >= 10 ? '<button class="trade" data-tr="2">Trade 10 ones for a tray</button> ' : '') + (o.trade && v[1] >= 10 ? '<button class="trade" data-tr="1">Trade 10 trays for a box</button>' : '') + (o.brk && v[0] > 0 ? ' <button class="trade brk" data-bk="0">Break a box into 10 trays</button>' : '') + (o.brk && v[1] > 0 ? ' <button class="trade brk" data-bk="1">Break a tray into 10 ones</button>' : '') + '</span>' +
+        '<button class="st-go" id="matck">' + (o.check || 'Check') + '</button></div>';
+      $$('[data-add]', host).forEach(function (b) { b.onclick = function () { v[+b.dataset.add]++; STAGE.tone([[520 + 120 * b.dataset.add, .06, .08, 'sine']]); draw(); }; });
+      $$('[data-rm]', host).forEach(function (b) { b.onclick = function () { v[+b.dataset.rm]--; draw(); }; });
+      $$('[data-bk]', host).forEach(function (b) { b.onclick = function () { var i = +b.dataset.bk; v[i]--; v[i + 1] += 10; STAGE.tone([[940, .08], [700, .12]]); draw(); }; });
+      $$('[data-tr]', host).forEach(function (b) { b.onclick = function () { var i = +b.dataset.tr; v[i] -= 10; v[i - 1]++; STAGE.tone([[700, .08], [940, .12]]); draw(); }; });
+      $('#matck', host).onclick = function (e) { onCheck(v.slice(), e.currentTarget); };
+    };
+    draw(); return { get: function () { return v.slice(); }, set: function (n) { v = n.slice(); draw(); } };
+  };
+
+  /* THE PLACE CHART + KEYPAD: digits fill from the left; tap a place to fix it. */
+  PV.chart = function (host, places, onCheck, o) {
+    o = o || {}; var names = places === 2 ? ['tens', 'ones'] : PV.PLACE, d = [], cur = 0;
+    for (var i = 0; i < places; i++) d.push('');
+    var draw = function () {
+      host.innerHTML = '<div class="chartwrap"><div class="chart">' + names.map(function (n, i) { return '<div class="pl' + (i === cur ? ' cur' : '') + (o.lit === i ? ' lit' : '') + '" data-pl="' + i + '"><small>' + n + '</small><b>' + d[i] + '</b></div>'; }).join('') + '</div>' +
+        '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
+      $$('[data-pl]', host).forEach(function (p) { p.onclick = function () { cur = +p.dataset.pl; d[cur] = ''; draw(); }; });
+      $$('[data-k]', host).forEach(function (b) { b.onclick = function () {
+        var k = b.dataset.k;
+        if (k === 'del') { if (cur > 0 && d[cur] === '') cur--; d[cur] = ''; draw(); return; }
+        if (k === 'ck') { if (d.some(function (x) { return x === ''; })) { b.classList.remove('st-shake'); void b.offsetWidth; b.classList.add('st-shake'); PV.info('Fill every place. An empty place gets 0.'); return; } onCheck(+d.join(''), d.slice(), b); return; }
+        if (cur >= places) return; d[cur] = k; cur = Math.min(cur + 1, places); draw();
+      }; });
+    };
+    draw();
+    return { mark: function (i) { var p = $$('.pl', host)[i]; if (p) p.classList.add('bad'); } };
+  };
+
+
+  /* ONE NUMBER BOX + KEYPAD (for a missing part, a sum): up to 4 digits */
+  /* ACT ON THE PICTURE: answer kinds that replace the keypad outside the check. Each calls done(value, button).
+     rows: tap each row of an array to count the rows; addrows: tap each row to add it (4, 8, 12 ...);
+     clock5: tap the number the long hand points to, and the 5s count around the clock; scale: tap the graph's line at the top of the bar. */
+  var NS = 'http://www.w3.org/2000/svg', mk = function (t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; };
+  var actBox = function (w, first) { w.innerHTML = '<div class="actbox"><div class="runline" id="arl">' + first + '</div><button class="trade" id="actok" style="font-size:22px;padding:12px 26px">Check</button></div>'; return $('#arl'); };
+  PV.act = {
+    rows: function (it, w, done) { var n = 0, rl = actBox(w, 'Tap each row.');
+      $$('.tkrow').forEach(function (r) { r.classList.add('tapme'); r.onclick = function () { if (r.classList.contains('on')) return; r.classList.add('on'); n++; rl.innerHTML = n + (n === 1 ? ' row' : ' rows'); STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); }; });
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap a row first.'); return; } done(n, $('#actok')); }; },
+    addrows: function (it, w, done) { var t = 0, seq = [], rl = actBox(w, 'Tap each row to add it.');
+      $$('.tkrow').forEach(function (r) { r.classList.add('tapme'); r.onclick = function () { if (r.classList.contains('on')) return; r.classList.add('on'); t += r.querySelectorAll('.tk').length; seq.push(t); rl.innerHTML = seq.join(' → '); STAGE.tone([[520 + seq.length * 50, .05, .08, 'triangle']]); }; });
+      $('#actok').onclick = function () { if (!t) { PV.info('Tap a row first.'); return; } done(t, $('#actok')); }; },
+    clock5: function (it, w, done) { var svg = $('.clockwrap svg'), v = null, rl = actBox(w, 'Tap the number the long hand points to.'), arc = mk('path', { fill: 'none', stroke: '#f2a33a', 'stroke-width': 10, 'stroke-linecap': 'round', opacity: .8 });
+      svg.insertBefore(arc, svg.firstChild.nextSibling);
+      for (var i = 1; i <= 12; i++) (function (i) { var a = i * Math.PI / 6, c = mk('circle', { cx: 110 + 72 * Math.sin(a), cy: 110 - 72 * Math.cos(a), r: 17, fill: 'rgba(44,106,173,0)', 'data-cn': i, style: 'cursor:pointer' });
+        c.onclick = function () { v = i % 12 * 5; $$('[data-cn]').forEach(function (x) { x.setAttribute('fill', 'rgba(44,106,173,0)'); }); c.setAttribute('fill', 'rgba(44,106,173,.22)');
+          var e = i * Math.PI / 6; arc.setAttribute('d', i === 12 ? '' : 'M110 14 A96 96 0 ' + (i > 6 ? 1 : 0) + ' 1 ' + (110 + 96 * Math.sin(e)) + ' ' + (110 - 96 * Math.cos(e)));
+          var s5 = []; for (var k = 1; k <= i % 12; k++) s5.push(k * 5); rl.innerHTML = i === 12 ? 'On the 12: <b>0</b> minutes past' : s5.join(', ') + ' <b>minutes</b>'; STAGE.tone([[600, .05, .08, 'triangle']]); };
+        svg.appendChild(c); })(i);
+      $('#actok').onclick = function () { if (v == null) { PV.info('Tap a number on the clock.'); return; } done(v, $('#actok')); }; },
+    /* gap: how many more? a dashed line at the shorter bar's top; tap each part of the taller bar above it (it.gi taller, it.gj shorter) */
+    gap: function (it, w, done) { var svg = $('svg.bars'), vb = svg.viewBox.baseVal, B = vb.height - 34, x = 34 + it.gi * 70 + 12, hj = it.vj, n = 0, rl = actBox(w, 'Tap each part above the line.');
+      svg.appendChild(mk('line', { x1: 34, x2: vb.width - 6, y1: B - hj * 24, y2: B - hj * 24, stroke: '#e0452b', 'stroke-width': 3, 'stroke-dasharray': '7 5' }));
+      for (var v = 1; v <= it.vi; v++) (function (v) { var r = mk('rect', { x: x, y: B - v * 24 + 2, width: 46, height: 20, rx: 4, fill: 'rgba(255,255,255,0)', stroke: 'rgba(0,0,0,0)', 'data-gc': v, style: 'cursor:pointer' });
+        r.onclick = function () { if (r.dataset.on) return; r.dataset.on = 1; n++; r.setAttribute('fill', 'rgba(255,255,255,.55)'); r.setAttribute('stroke', '#3a2510');
+          var t = mk('text', { x: x + 23, y: B - v * 24 + 18, 'font-size': 15, 'font-weight': 800, 'text-anchor': 'middle', fill: '#3a2510' }); t.textContent = n; svg.appendChild(t);
+          rl.innerHTML = '<b>' + n + '</b> more'; STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); };
+        svg.appendChild(r); })(v);
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap a part of the taller bar.'); return; } done(n, $('#actok')); }; },
+    split: function (it, w, done) {   /* break apart: the array is cut after it.top rows; tap each part; the line shows the small facts, then the sum */
+      var rows = $$('.tkrow'), c = rows[0].querySelectorAll('.tk,.tkb').length, top = it.top, bot = rows.length - top, got = [], rl = actBox(w, 'Tap the top part. Then the bottom part.');
+      rows.forEach(function (r, i) { r.classList.add('tapme'); r.dataset.part = i < top ? 0 : 1; if (i === top) r.style.cssText += ';border-top:4px dashed #e0452b;padding-top:8px';
+        Array.prototype.forEach.call(r.querySelectorAll('.tk'), function (t) { t.style.backgroundColor = i < top ? '#2c6aad' : '#e0a030'; }); });
+      var say = function () { var h = got.map(function (g) { return g === 0 ? top + ' × ' + c + ' = <b>' + top * c + '</b>' : bot + ' × ' + c + ' = <b>' + bot * c + '</b>'; }).join(' &nbsp;+&nbsp; ');
+        if (got.length === 2) h += ' &nbsp;→&nbsp; <b>' + (top * c + bot * c) + '</b>'; rl.innerHTML = h; };
+      rows.forEach(function (r) { r.onclick = function () { var g = +r.dataset.part; if (got.indexOf(g) >= 0) return; got.push(g);
+        rows.forEach(function (x) { if (+x.dataset.part === g) x.classList.add('on'); }); STAGE.tone([[560 + got.length * 90, .05, .1, 'triangle']]); say(); }; });
+      $('#actok').onclick = function () { if (!got.length) { PV.info('Tap a part first.'); return; } done(got.reduce(function (t, g) { return t + (g === 0 ? top : bot) * c; }, 0), $('#actok')); }; },
+    minus: function (it, w, done) {   /* times 9 = times 10, less one group: the last row is the extra one; he taps it to take it away */
+      var rows = $$('.tkrow'), last = rows[rows.length - 1], c = last.querySelectorAll('.tk,.tkb').length, R10 = rows.length, off = false,
+        rl = actBox(w, R10 + ' × ' + c + ' = <b>' + R10 * c + '</b>. Tap the row to take away.');
+      last.classList.add('tapme'); last.style.cssText += ';border-top:4px dashed #e0452b;padding-top:8px';
+      last.onclick = function () { if (off) return; off = true; last.style.opacity = '.25'; last.style.textDecoration = 'line-through';
+        Array.prototype.forEach.call(last.querySelectorAll('.tk'), function (t) { t.style.backgroundColor = '#c9b48e'; });
+        rl.innerHTML = R10 + ' × ' + c + ' = ' + R10 * c + ' &nbsp;−&nbsp; ' + c + ' &nbsp;→&nbsp; <b>' + (R10 - 1) * c + '</b>'; STAGE.tone([[440, .05, .1, 'triangle'], [330, .05, .12, 'triangle']]); };
+      $('#actok').onclick = function () { done(off ? (R10 - 1) * c : R10 * c, $('#actok')); }; },
+    upto: function (it, w, done) {   /* divide as times backwards: count up by rows of it.k until the total is reached; the answer is how many rows */
+      var rows = $$('.tkrow'), k = it.k, n = 0, rl = actBox(w, 'Tap to add a row of ' + k + '. Stop at ' + it.total + '.');
+      rows.forEach(function (r) { r.style.opacity = '.3'; r.classList.add('tapme'); r.onclick = function () { if (n >= rows.length) return; var x = rows[n]; x.style.opacity = '1'; x.classList.add('on'); n++;
+        var seq = []; for (var i = 1; i <= n; i++) seq.push(i * k); rl.innerHTML = seq.join(' → ') + ' &nbsp; <b>' + n + (n === 1 ? ' row' : ' rows') + '</b>'; STAGE.tone([[480 + n * 50, .05, .08, 'triangle']]); }; });
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap to add a row.'); return; } done(n, $('#actok')); }; },
+    onerow: function (it, w, done) {   /* how many in each row: tap each counter in the top row */
+      var r0 = $$('.tkrow')[0], n = 0, rl = actBox(w, 'Tap each one in the top row.');
+      $$('.tkrow').forEach(function (r, i) { if (i) r.style.opacity = '.55'; });
+      Array.prototype.forEach.call(r0.querySelectorAll('.tk,.tkb'), function (t, i) { t.classList.add('tapme'); t.dataset.or = i; t.style.cursor = 'pointer';
+        t.onclick = function () { if (t.dataset.on) return; t.dataset.on = 1; n++; t.style.outline = '4px solid #2e7a3c'; t.style.outlineOffset = '2px';
+          rl.innerHTML = '<b>' + n + '</b> in the row'; STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); }; });
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap the top row.'); return; } done(n, $('#actok')); }; },
+    pieces: function (it, w, done) {   /* how many parts make the whole: tap each part */
+      var n = 0, rl = actBox(w, 'Tap each part.'), ps = $$('.partshow [data-pi]');
+      if (!ps.length) ps = $$('.partshow svg path, .partshow svg rect').filter(function (p) { return p.getAttribute('fill') && p.getAttribute('fill') !== 'none'; });
+      ps.forEach(function (p, i) { p.dataset.pc = i; p.style.cursor = 'pointer';
+        p.addEventListener('click', function () { if (p.dataset.on) return; p.dataset.on = 1; n++; p.setAttribute('fill', '#f2c14e');
+          rl.innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'part' : 'parts'); STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); }); });
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap a part.'); return; } done(n, $('#actok')); }; },
+    longer: function (it, w, done) {   /* how much longer: a line where the short ribbon ends; tap each inch of the long ribbon past it */
+      var svg = $$('svg.ruler')[0], U = it.cm ? 76 / 2.54 : 76, x = function (v) { return 40 + v * U; }, n = 0, rl = actBox(w, 'Tap each inch past the line.');
+      $$('svg.ruler').forEach(function (g) { g.appendChild(mk('line', { x1: x(it.b), x2: x(it.b), y1: 4, y2: 62, stroke: '#2c6aad', 'stroke-width': 4, 'stroke-dasharray': '7 5' })); });
+      for (var v = it.b + 1; v <= it.a; v++) (function (v) { var r = mk('rect', { x: x(v - 1) + 3, y: 16, width: U - 6, height: 36, rx: 5, fill: 'rgba(255,255,255,0)', stroke: 'rgba(0,0,0,0)', 'stroke-width': 2, 'data-lg': v, style: 'cursor:pointer' });
+        r.onclick = function () { if (r.dataset.on) return; r.dataset.on = 1; n++; r.setAttribute('fill', 'rgba(255,255,255,.6)'); r.setAttribute('stroke', '#3a2510');
+          var t = mk('text', { x: x(v - 1) + U / 2, y: 44, 'font-size': 24, 'font-weight': 800, 'text-anchor': 'middle', fill: '#3a2510' }); t.textContent = n; svg.appendChild(t);
+          rl.innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'inch' : 'inches') + ' longer'; STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); };
+        svg.appendChild(r); })(v);
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap the red past the blue line.'); return; } done(n, $('#actok')); }; },
+    scale: function (it, w, done) { var svg = $('svg.bars'), vb = svg.viewBox.baseVal, B = vb.height - 34, top = Math.round((B - 8) / 24), v = null, rl = actBox(w, 'Tap the line at the top of the bar.'),
+        ln = mk('line', { x1: 34, x2: vb.width - 6, stroke: '#e0452b', 'stroke-width': 3, 'stroke-dasharray': '7 5', opacity: 0 }), tx = mk('text', { x: vb.width - 8, 'font-size': 16, 'font-weight': 800, 'text-anchor': 'end', fill: '#e0452b' });
+      svg.appendChild(ln); svg.appendChild(tx);
+      for (var k = 0; k <= top; k++) (function (k) { var y = B - k * 24, r = mk('rect', { x: 0, y: y - 12, width: vb.width, height: 24, fill: 'rgba(0,0,0,0)', 'data-lv': k, style: 'cursor:pointer' });
+        r.onclick = function () { v = k; ln.setAttribute('y1', y); ln.setAttribute('y2', y); ln.setAttribute('opacity', 1); tx.setAttribute('y', y - 5); tx.textContent = k; rl.innerHTML = 'The line is at <b>' + k + '</b>.'; STAGE.tone([[500 + k * 30, .05, .08, 'triangle']]); };
+        svg.appendChild(r); })(k);
+      $('#actok').onclick = function () { if (v == null) { PV.info('Tap a line on the graph.'); return; } done(v, $('#actok')); }; }
+  };
+  PV.pad = function (host, onCheck) {
+    var d = '';
+    var draw = function () {
+      host.innerHTML = '<div class="chartwrap"><div class="padbox">' + (d || '&nbsp;') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') +
+        '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
+      $$('[data-k]', host).forEach(function (b) { b.onclick = function () { var k = b.dataset.k;
+        if (k === 'del') { d = d.slice(0, -1); draw(); return; }
+        if (k === 'ck') { if (!d) { PV.info('Type a number first.'); return; } onCheck(+d, b); return; }
+        if (d.length < 4) { d = (d === '0' ? '' : d) + k; draw(); } }; });
+    };
+    draw();
+  };
+
+  /* the "why" for a miss: name the place that slipped, in one short line */
+  PV.whyNum = function (n, got) {
+    if (n === got) return '';
+    var a = PV.hto(n), b = PV.hto(got);
+    for (var i = 0; i < 3; i++) if (a[i] !== b[i]) return 'Look at the ' + PV.PLACE[i] + '. There ' + (a[i] === 1 ? 'is <b>1</b>' : 'are <b>' + a[i] + '</b>') + '. The number is <b>' + n + '</b>.';
+    return 'The number is <b>' + n + '</b>.';
+  };
+  PV.whyMat = function (n, v) {
+    var a = PV.hto(n); for (var i = 0; i < 3; i++) if (v[i] !== a[i]) return 'You have ' + PV.nm(i, v[i]) + '. ' + n + ' needs <b>' + PV.nm(i, a[i]) + '</b>.';
+    return '';
+  };
+
+  PV.whyCmp = function (a, b) {
+    var x = PV.hto(a), y = PV.hto(b), sg = a > b ? '&gt;' : a < b ? '&lt;' : '=';
+    for (var i = 0; i < 3; i++) if (x[i] !== y[i]) return (i ? 'The ' + PV.PLACE.slice(0, i).join(' and ') + ' are the same. ' : '') + 'Look at the ' + PV.PLACE[i] + ': ' + Math.max(x[i], y[i]) + ' is more than ' + Math.min(x[i], y[i]) + '. So <b>' + a + ' ' + sg + ' ' + b + '</b>.';
+    return 'Every place is the same. <b>' + a + ' = ' + b + '</b>.';
+  };
+  PV.whyOf = function (it, ans) {
+    if (it.why) return it.why;
+    if (it.kind === 'sign') return PV.whyCmp(it.a, it.b);
+    if (it.kind === 'rank') return 'In order: ' + it.nums.slice().sort(function (x, y) { return x - y; }).join(' &lt; ') + '.';
+    if (it.kind === 'build') return PV.whyMat(it.n, PV.hto(ans));
+    if (it.kind === 'stretch') { var a = PV.hto(it.n); return it.n + ' = ' + [a[0] * 100, a[1] * 10, a[2]].filter(function (x) { return x; }).join(' + ') + '.'; }
+    return PV.whyNum(it.n, ans);
+  };
+  /* feedback line */
+  PV.fb = function (cls, html, speak) { var f = $('#fb'); if (!f) return; f.className = 'st-fb ' + cls; f.innerHTML = html; if (speak !== false) STAGE.speak(html); };
+  PV.info = function (html) { PV.fb('info', html); };
+
+  /* THE RUNNER: screens in order; a screen is {sec, label, run(next)} */
+  PV.run = function (L) {
+    var app = $('#app'), idx = 0, total = L.screens.length;
+    PV.log = { practiceMiss: 0, checkA: null, checkB: null, product: [] };
+    PV.show = function (sc, html) {
+      /* the guide who speaks: his picture beside every instruction (unless the screen already shows a guide) */
+      var gd = L.guide === undefined ? '/pics/core-f-cast-zaidy.webp' : L.guide;
+      /* a real-object photo from the lesson's story beside the instruction on mid-lesson screens that show no picture of their own */
+      var ph = L.photos || [];
+      if (ph.length && /^(learn|together|practice|build|mixed)$/.test(sc.sec) && html.indexOf('<img') < 0 && html.indexOf('st-cmd') >= 0) {
+        /* photos with a key word show only on a screen whose words name it (no challah beside "kugel"); the others take turns */
+        var words = (html.match(/<h1>([\s\S]*?)<\/h1>/) || ['', ''])[1] + ' ' + html.replace(/<[^>]+>/g, ' ');
+        var keyed = ph.filter(function (x) { return x[2]; }), p = null;
+        if (keyed.length) keyed.some(function (x) { return new RegExp('\\b' + x[2], 'i').test(words) && (p = x); });
+        else p = ph[(PV._ph = ((PV._ph || 0) + 1)) % ph.length];
+        if (p) html = html.replace(/(<div class="st-cmd">[\s\S]*?<\/h1>)/, '$1<img class="st-photo" src="' + p[0] + '" alt="' + p[1] + '">');
+      }
+      if (gd && html.indexOf('class="guide"') < 0) html = html.replace('<div class="st-cmd">', '<div class="st-cmd"><img class="st-guide" src="' + gd + '" alt="">');
+      /* a hint from PV.ask: open, or behind a Hint button (hints shrink across Together) */
+      var hn = PV._hint; PV._hint = null;
+      var hh = hn ? (hn.open ? '<p class="hintline">💡 ' + hn.text + '</p>' : '<p class="hintwrap"><button class="trade hintb" id="hintb">💡 Hint</button><span class="hintline" id="hintt" hidden>💡 ' + hn.text + '</span></p>') : '';
+      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + html + hh + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
+      STAGE.wire(); window.scrollTo(0, 0);
+      var hb = $('#hintb'); if (hb) hb.onclick = function () { hb.hidden = true; $('#hintt').hidden = false; STAGE.speak(hn.text); };
+      var h = $('.st-cmd h1'); if (h) setTimeout(function () { STAGE.speak(h.innerHTML); }, 200);
+    };
+    PV.next = function (label, cb) { var n = $('#nav'); n.innerHTML = '<button class="st-go" id="next">' + (label || 'Next') + '</button>'; $('#next').onclick = cb || go; };
+    var go = PV.go = function () { idx++; if (idx < total) start(); };
+    var start = function () { var sc = L.screens[idx]; window.__pv = { idx: idx, id: sc.id }; sc.run(sc); };
+    /* a lesson's own counter picture (num1: a real sock) in place of the round counters */
+    PV.tok = function (src) { document.body.style.setProperty('--tok', 'url(' + (src || L.token) + ')'); };
+    if (L.token) { document.body.classList.add('tok-pic'); PV.tok(); }
+    STAGE.mount({ grower: L.grower, key: L.id });
+    start();
+  };
+
+  /* what a boy's answer made, in words, for a wrong move in a big moment ('' when the kind has nothing to show) */
+  PV.resultOf = function (it, ans) {
+    var unit = it.cm ? ' cm' : ' inches';
+    switch (it.kind) {
+      case 'build': return it.est ? 'You built ' + ans + '. The estimate is ' + it.n + '.' : 'You packed ' + ans + '. The order is ' + it.n + '.';
+      case 'round': return it.v + ' is ' + Math.abs(it.v - ans) + ' from ' + ans + ', but ' + Math.abs(it.v - it.n) + ' from ' + it.n + '.';
+      case 'deal': return ans && ans.length ? 'Your plates: ' + ans.join(', ') + '. ' + (ans.every(function (v) { return v === ans[0]; }) ? '' : 'Not fair yet.') : '';
+      case 'two': return typeof ans === 'number' ? (ans === it.n ? '' : 'You got ' + ans + '. Step 1 makes ' + it.r1 + '.') : 'The sign ' + ans + ' does not fit that step.';
+      case 'hchart': return it.res || '';
+      case 'fline': return it.res || '';
+      case 'fbar': return it.res || '';
+      case 'trays': return it.res || '';
+      case 'fcmp': return typeof ans === 'string' ? it.a1 + '/' + it.b1 + ' ' + ans + ' ' + it.a2 + '/' + it.b2 + ' does not match the pans.' : '';
+      case 'fcut': return it.res || '';
+      case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
+      case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
+        return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
+      case 'findall': if (!ans || !ans.length) return '';
+        var val = function (x) { var m = String(x).match(/^(\d+) × (\d+)$/); return m ? +m[1] * +m[2] : null; };
+        var bad = ans.filter(function (x) { return it.find.indexOf(x) < 0; }).map(function (x) { var v = val(x); return v == null ? x + ' does not fit' : x + ' = ' + v; }),
+          miss = it.find.filter(function (f) { return ans.indexOf(f) < 0; });
+        return (bad.length ? bad.join(', ') + '. ' : '') + (miss.length ? 'You missed ' + miss.join(', ') + '.' : '');
+      case 'pay': return 'Your coins make ' + PV.csum(String(ans).split('')) + '¢. We need ' + it.n + '¢.';
+      case 'tset': case 'tread': return 'Your clock says ' + ans + '.';
+      case 'rmeas': if (window.__rdrag && window.__rdrag.o !== window.__rdrag.a) return 'The ruler\'s 0 was not at the start.'; /* falls through */
+      case 'rcut': return typeof ans === 'number' ? 'That makes ' + ans + unit + '. We need ' + it.n + unit + '.' : '';
+      case 'arr': var rc = String(ans).split('x'); return rc[0] + ' rows of ' + rc[1] + ' make ' + (rc[0] * rc[1]) + '. We need ' + it.r + ' rows of ' + it.c + '.';
+      case 'stretch': var t = (ans || []).reduce(function (a, x) { return a + (+x || 0); }, 0); return t ? 'Your slip adds up to ' + t + '. The order is ' + it.n + '.' : '';
+      case 'make': return 'You made ' + ans + '.';
+      case 'shade': return 'You shaded ' + ans + (ans === 1 ? ' part.' : ' parts.');
+      default: return '';
+    }
+  };
+  /* ONE ITEM, asked on screen. it: {kind, ...}; mode: 'learn' (feedback + pay), 'check' (quiet). done(right, it, answer) */
+  /* a number line from lo to the target with the hops made so far (+10 arcs high and orange, +1 arcs low and blue) and a red dot at "at" */
+  /* a fraction bar (tray) cut in d pieces with the first a shaded: plain pieces, no picture drawn */
+  PV.fbarH = function (d, a) { var h = ''; for (var k = 1; k <= d; k++) h += '<span class="fbp' + (k <= a ? ' on' : '') + '"></span>'; return h; };
+  PV.hopline = function (lo, to, at, hops) {
+    var hi = Math.max(to, at), W = 1000, x = function (v) { return 30 + (v - lo) / Math.max(1, hi - lo) * (W - 60); }, arcs = '', p = lo, marks = [lo, to];
+    hops.forEach(function (h) { var x1 = x(p), x2 = x(p + h), big = h >= 10; arcs += '<path d="M' + x1 + ' 70 Q' + (x1 + x2) / 2 + ' ' + (big ? 6 : 38) + ' ' + x2 + ' 70" fill="none" stroke="' + (big ? '#d9822b' : '#4a8fd8') + '" stroke-width="4"/><text x="' + (x1 + x2) / 2 + '" y="' + (big ? 26 : 50) + '" font-size="' + (big ? 20 : 15) + '" text-anchor="middle" font-weight="800">+' + h + '</text>'; p += h; if ((h > 1 || p % 10 === 0) && marks.indexOf(p) < 0) marks.push(p); });
+    if (marks.indexOf(at) < 0) marks.push(at);
+    return '<svg viewBox="0 0 ' + W + ' 110" class="hopline" role="img" aria-label="number line from ' + lo + ' to ' + to + '"><line x1="20" y1="70" x2="' + (W - 20) + '" y2="70" stroke="#3a2400" stroke-width="4"/>' + arcs +
+      marks.map(function (v) { return '<line x1="' + x(v) + '" y1="60" x2="' + x(v) + '" y2="80" stroke="#3a2400" stroke-width="4"/><text x="' + x(v) + '" y="104" font-size="' + (v === lo || v === to ? 24 : 18) + '" font-weight="800" text-anchor="middle" fill="' + (v === to ? '#2e7a3c' : '#3a2400') + '">' + v + '</text>'; }).join('') +
+      '<circle cx="' + x(at) + '" cy="70" r="11" fill="#e0452b"/></svg>';
+  };
+  /* coins: real coin photos (art/pics/g2m-coin-*.webp, Pixabay) with a small value tag; q 25, d 10, n 5, p 1 */
+  PV.CV = { q: 25, d: 10, n: 5, p: 1 }; PV.CN = { q: 'quarter', d: 'dime', n: 'nickel', p: 'penny' };
+  PV.coin = function (c, attr) { return '<button class="coin c-' + c + '" ' + (attr || '') + ' aria-label="' + PV.CN[c] + ', ' + PV.CV[c] + ' cents"><span>' + PV.CV[c] + '¢</span></button>'; };
+  PV.csum = function (cs) { return cs.reduce(function (t, c) { return t + PV.CV[c]; }, 0); };
+  PV.fewest = function (n) { var out = []; ['q', 'd', 'n', 'p'].forEach(function (c) { while (n >= PV.CV[c]) { out.push(c); n -= PV.CV[c]; } }); return out; };
+  /* the why for any add or take away within 1,000, column by column, with the boy's own digits */
+  PV.whyAdd = function (a, b) { var A = PV.hto(a), B = PV.hto(b), c = 0, out = [], nm = ['Hundreds', 'Tens', 'Ones'], i, t;
+    for (i = 2; i >= 0; i--) { t = A[i] + B[i] + c; if (A[i] || B[i] || c) out.push(nm[i] + ': ' + (c ? '1 + ' : '') + A[i] + ' + ' + B[i] + ' = ' + t + (t > 9 ? ', trade' : '')); c = t > 9 ? 1 : 0; }
+    return out.join('. ') + '. <b>' + (a + b) + '</b>.'; };
+  PV.whySub = function (a, b) { var A = PV.hto(a), B = PV.hto(b), out = [], nm = ['Hundreds', 'Tens', 'Ones'], i, j;
+    for (i = 2; i >= 0; i--) { if (A[i] < B[i]) { for (j = i - 1; j >= 0 && A[j] === 0; j--) ; if (j < 0) break; A[j]--; for (var k = j + 1; k < i; k++) A[k] = 9; A[i] += 10; out.push(nm[i] + ': not enough, break' + (i - j > 1 ? ' across the 0' : '')); }
+      if (A[i] || B[i] || i === 2) out.push(nm[i] + ': ' + A[i] + ' − ' + B[i] + ' = ' + (A[i] - B[i])); }
+    return out.join('. ') + '. <b>' + (a - b) + '</b>.'; };
+  /* a clock face (the math model for time, like the number line): hour hand moves with the minutes; ring = minute labels by 5s */
+  PV.clock = function (h, m, opt) { opt = opt || {}; var c = 110, out = '<svg viewBox="0 0 220 220" class="clock" role="img" aria-label="a clock"><circle cx="110" cy="110" r="104" fill="#fffdf5" stroke="#3a2400" stroke-width="6"/>', i, a;
+    for (i = 0; i < 60; i++) { a = i * Math.PI / 30; var r1 = i % 5 ? 94 : 88; out += '<line x1="' + (c + r1 * Math.sin(a)) + '" y1="' + (c - r1 * Math.cos(a)) + '" x2="' + (c + 99 * Math.sin(a)) + '" y2="' + (c - 99 * Math.cos(a)) + '" stroke="#3a2400" stroke-width="' + (i % 5 ? 1.5 : 3.5) + '"/>'; }
+    for (i = 1; i <= 12; i++) { a = i * Math.PI / 6; out += '<text x="' + (c + 72 * Math.sin(a)) + '" y="' + (c - 72 * Math.cos(a) + 8) + '" font-size="22" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text>';
+      if (opt.ring) out += '<text x="' + (c + 118 * Math.sin(a)) + '" y="' + (c - 118 * Math.cos(a) + 5) + '" font-size="13" font-weight="800" text-anchor="middle" fill="#2c6aad">' + (i === 12 ? '00' : ('0' + i * 5).slice(-2)) + '</text>'; }
+    var ha = ((h % 12) + m / 60) * Math.PI / 6, ma = m * Math.PI / 30;
+    out += '<line x1="110" y1="110" x2="' + (c + 50 * Math.sin(ha)) + '" y2="' + (c - 50 * Math.cos(ha)) + '" stroke="#d9822b" stroke-width="9" stroke-linecap="round"/>';
+    out += '<line x1="110" y1="110" x2="' + (c + 84 * Math.sin(ma)) + '" y2="' + (c - 84 * Math.cos(ma)) + '" stroke="#2c6aad" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="110" r="7" fill="#3a2400"/></svg>';
+    return opt.ring ? '<div class="clockwrap ring">' + out + '</div>' : '<div class="clockwrap">' + out + '</div>'; };
+  PV.tstr = function (h, m) { return h + ':' + ('0' + m).slice(-2); };
+  /* a ruler 0-12 inches with a ribbon strip lying on it (the math model for length); tap=true makes the numbers buttons */
+  PV.ruler = function (start, len, opt) { opt = opt || {}; var W = 1000, U = opt.cm ? 76 / 2.54 : 76, N = opt.cm ? 30 : 12, SUB = opt.cm ? 2 : 4, x = function (v) { return 40 + v * U; }, out = '<svg viewBox="0 0 ' + W + ' 150" class="ruler" role="img" aria-label="a ruler">';
+    if (len > 0) out += '<rect x="' + x(start) + '" y="14" width="' + (len * U) + '" height="40" rx="6" fill="' + (opt.color || '#c0392b') + '"/><rect x="' + x(start) + '" y="14" width="' + (len * U) + '" height="10" rx="5" fill="rgba(255,255,255,.25)"/>';
+    out += '<rect x="20" y="64" width="960" height="78" rx="10" fill="#f6d27a" stroke="#a67400" stroke-width="3"/>';
+    for (var i = 0; i <= N * SUB; i++) { var v = i / SUB, h = i % SUB ? (opt.cm ? 14 : (i % 2 ? 12 : 20)) : 32; out += '<line x1="' + x(v) + '" y1="64" x2="' + x(v) + '" y2="' + (64 + h) + '" stroke="#3a2400" stroke-width="' + (i % SUB ? 2 : 3) + '"/>'; }
+    var fs = opt.cm ? 17 : 26, hw = opt.cm ? 14 : 24;
+    for (i = 0; i <= N; i++) out += opt.tap ? '<g class="rnum" data-rn="' + i + '"><rect x="' + (x(i) - hw) + '" y="98" width="' + (2 * hw) + '" height="40" rx="8" fill="rgba(0,0,0,0)"/><text x="' + x(i) + '" y="128" font-size="' + fs + '" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text></g>'
+      : '<text x="' + x(i) + '" y="128" font-size="' + fs + '" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text>';
+    if (opt.cm) out += '<text x="965" y="90" font-size="18" font-weight="800" text-anchor="end" fill="#a67400">cm</text>';
+    return out + '</svg>'; };
+  /* a shape cut into parts (the math model for fractions): 'rect' strips or 'circle' slices; unequal cuts for "is it fair?" items */
+
+  /* shapes: corner points in a 100x100 box; several looks for each count so he counts, not guesses by looks */
+  PV.SHP = {
+    tri: [[50, 8], [94, 90], [6, 90]], tri2: [[10, 20], [92, 60], [20, 92]], tri3: [[8, 88], [92, 88], [80, 14]],
+    sq: [[12, 12], [88, 12], [88, 88], [12, 88]], rect: [[4, 28], [96, 28], [96, 74], [4, 74]], trap: [[30, 18], [70, 18], [96, 84], [4, 84]], kite: [[50, 6], [86, 40], [50, 96], [14, 40]],
+    pent: [[50, 6], [94, 38], [78, 92], [22, 92], [6, 38]], pent2: [[10, 10], [90, 10], [90, 60], [50, 92], [10, 60]],
+    hex: [[28, 8], [72, 8], [96, 50], [72, 92], [28, 92], [4, 50]], hex2: [[10, 10], [60, 10], [60, 45], [92, 45], [92, 90], [10, 90]]
+  };
+  PV.SN = { 3: 'triangle', 4: 'quadrilateral', 5: 'pentagon', 6: 'hexagon' };
+  PV.poly = function (pts, o) { o = o || {}; var m = o.marked || [], n = pts.length, h = '<svg class="poly" viewBox="-8 -8 116 116">';
+    h += '<polygon points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="' + (o.fill || '#fde7b0') + '" stroke="#3a2510" stroke-width="3" stroke-linejoin="round"/>';
+    if (o.tap === 'side') pts.forEach(function (p, i) { var q = pts[(i + 1) % n], on = m.indexOf(i) >= 0, mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      h += '<g data-tp="' + i + '" style="cursor:pointer"><line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="' + (on ? '#e0452b' : 'transparent') + '" stroke-width="' + (on ? 7 : 16) + '" stroke-linecap="round"/>' + PV.hit(p, q) +
+        (on ? '<circle cx="' + mx + '" cy="' + my + '" r="8" fill="#e0452b"/><text x="' + mx + '" y="' + (my + 4) + '" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">' + (m.indexOf(i) + 1) + '</text>' : '') + '</g>'; });
+    if (o.tap === 'corner') pts.forEach(function (p, i) { var on = m.indexOf(i) >= 0;
+      h += '<g data-tp="' + i + '" style="cursor:pointer"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="11" fill="' + (on ? '#2c6aad' : 'rgba(44,106,173,.12)') + '" stroke="#2c6aad" stroke-width="2"/>' +
+        (on ? '<text x="' + p[0] + '" y="' + (p[1] + 4) + '" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">' + (m.indexOf(i) + 1) + '</text>' : '') + '</g>'; });
+    return h + '</svg>'; };
+  PV.hit = function (p, q) { var dx = q[0] - p[0], dy = q[1] - p[1], L = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / L * 9, ny = dx / L * 9;
+    return '<polygon points="' + [[p[0] + nx, p[1] + ny], [q[0] + nx, q[1] + ny], [q[0] - nx, q[1] - ny], [p[0] - nx, p[1] - ny]].map(function (v) { return v.join(','); }).join(' ') + '" fill="rgba(0,0,0,0)"/>'; };
+  PV.xseg = function (a, b, c, d) { var o = function (p, q, r) { var v = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); return v > 0 ? 1 : v < 0 ? -1 : 0; };
+    return o(a, b, c) * o(a, b, d) < 0 && o(c, d, a) * o(c, d, b) < 0; };
+  PV.line3 = function (a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) === 0; };
+
+  /* graphs: picture graph (o.pic) or bar graph, scale 0..top; o.set makes cells tappable (data-bc="col,value"); o.vals may hold null for an empty bar */
+  PV.COLS = ['#e0452b', '#2c6aad', '#3c9a5f', '#e0a030', '#8a5cc2'];
+  PV.bars = function (cats, vals, o) { o = o || {}; var top = o.top || 10, cw = 70, ch = 24, L = 34, B = top * ch + 8, W = L + cats.length * cw + 10, h = '<svg class="bars" viewBox="0 0 ' + W + ' ' + (B + 34) + '">';
+    for (var v = 0; v <= top; v++) { var y = B - v * ch; h += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - 6) + '" y2="' + y + '" stroke="' + (v ? '#e6d8c0' : '#3a2510') + '" stroke-width="' + (v ? 1 : 2.5) + '"/>' + (o.pic ? '' : '<text x="' + (L - 6) + '" y="' + (y + 5) + '" font-size="13" text-anchor="end" fill="#5a4630" font-weight="700">' + v + '</text>'); }
+    if (!o.pic) h += '<line x1="' + L + '" y1="' + (B - top * ch) + '" x2="' + L + '" y2="' + B + '" stroke="#3a2510" stroke-width="2.5"/>';
+    cats.forEach(function (c, i) { var x = L + i * cw + 10, n = vals[i], col = PV.COLS[i % 5];
+      if (n != null) { if (o.pic) for (var k = 0; k < n; k++) h += '<rect x="' + (x + 12) + '" y="' + (B - (k + 1) * ch + 3) + '" width="26" height="18" rx="9" fill="' + col + '" stroke="#3a2510" stroke-width="1.5"/>';
+        else if (n > 0) h += '<rect x="' + (x + 2) + '" y="' + (B - n * ch) + '" width="' + (cw - 24) + '" height="' + (n * ch) + '" fill="' + col + '" stroke="#3a2510" stroke-width="1.5"/>'; }
+      if (o.set) for (var v2 = 1; v2 <= top; v2++) h += '<rect data-bc="' + i + ',' + v2 + '" x="' + x + '" y="' + (B - v2 * ch) + '" width="' + (cw - 20) + '" height="' + ch + '" fill="rgba(0,0,0,0)" style="cursor:pointer"/>';
+      h += '<text x="' + (x + 25) + '" y="' + (B + 22) + '" font-size="15" font-weight="800" text-anchor="middle" fill="#3a2510">' + c + '</text>'; });
+    return h + '</svg>'; };
+  PV.tally = function (n) { var h = '<svg class="tally" viewBox="0 0 ' + (Math.ceil(n / 5) * 46 + 4) + ' 40">';
+    for (var i = 0; i < n; i++) { var g = Math.floor(i / 5), k = i % 5, x = g * 46 + 6 + k * 8;
+      h += k < 4 ? '<line x1="' + x + '" y1="6" x2="' + x + '" y2="34" stroke="#3a2510" stroke-width="3" stroke-linecap="round"/>' : '<line x1="' + (g * 46 + 2) + '" y1="30" x2="' + (g * 46 + 36) + '" y2="10" stroke="#3a2510" stroke-width="3" stroke-linecap="round"/>'; }
+    return h + '</svg>'; };
+
+  /* counters: n round tokens; o.rows=2 shows them as pairs (two rows); o.r x o.c makes an array */
+  PV.toks = function (n, o) { var h = ''; o = o || {};
+    if (o.c) { for (var r = 0; r < o.r; r++) { h += '<div class="tkrow">'; for (var c = 0; c < o.c; c++) h += '<span class="tk"></span>'; h += '</div>'; } return '<div class="tkarr' + (o.c > 6 || o.r > 6 ? ' sm' : '') + '">' + h + '</div>'; }
+    if (o.rows === 2) { var top = Math.ceil(n / 2); h = '<div class="tkrow">'; for (var i = 0; i < top; i++) h += '<span class="tk"></span>'; h += '</div><div class="tkrow">'; for (var j = 0; j < n - top; j++) h += '<span class="tk"></span>'; return '<div class="tkarr">' + h + '</div></div>'; }
+    for (var k = 0; k < n; k++) h += '<span class="tk"></span>'; return '<div class="tkwrap">' + h + '</div>'; };
+  PV.part = function (shape, n, o) { o = o || {}; var sh = o.shaded || [], fill = function (i) { return sh.indexOf(i) >= 0 ? (o.color || '#e0a030') : '#fffdf5'; }, att = function (i) { return o.tap ? ' data-pt="' + i + '" style="cursor:pointer"' : ''; },
+      w = o.unequal ? (n === 2 ? [.68, .32] : n === 3 ? [.5, .3, .2] : [.4, .3, .18, .12]) : null, out, i, a0 = 0;
+    if (shape === 'rect') { out = '<svg viewBox="0 0 320 200" class="part" role="img" aria-label="a tray cut into ' + n + ' parts">'; var x = 10;
+      for (i = 0; i < n; i++) { var pw = 300 * (w ? w[i] : 1 / n); out += '<rect x="' + x + '" y="10" width="' + pw + '" height="180" fill="' + fill(i) + '" stroke="#3a2400" stroke-width="4"' + att(i) + '/>'; x += pw; }
+      return out + '</svg>'; }
+    out = '<svg viewBox="0 0 220 220" class="part" role="img" aria-label="a round cake cut into ' + n + ' parts">';
+    if (n === 1) return out + '<circle cx="110" cy="110" r="100" fill="' + fill(0) + '" stroke="#3a2400" stroke-width="4"' + att(0) + '/></svg>';
+    for (i = 0; i < n; i++) { var da = 2 * Math.PI * (w ? w[i] : 1 / n), a1 = a0 + da, big = da > Math.PI ? 1 : 0;
+      out += '<path d="M110 110 L' + (110 + 100 * Math.sin(a0)) + ' ' + (110 - 100 * Math.cos(a0)) + ' A100 100 0 ' + big + ' 1 ' + (110 + 100 * Math.sin(a1)) + ' ' + (110 - 100 * Math.cos(a1)) + ' Z" fill="' + fill(i) + '" stroke="#3a2400" stroke-width="4"' + att(i) + '/>'; a0 = a1; }
+    return out + '</svg>'; };
+  PV.FN = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'] };
+  PV.ask = function (sc, it, mode, done, extra) {
+    var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
+    var nh = PV.nextHint; PV.nextHint = null;   /* a Together screen can set PV.nextHint = [text, behindButton] before it asks */
+    if (nh && !it.hint) { it.hint = nh[0]; it.hintBtn = nh[1]; }
+    PV._hint = (!quiet && it.hint && typeof it.hint === 'string') ? { text: it.hint, open: !it.hintBtn } : null;
+    var head = (extra && extra.head) || '';
+    var finish = function (ok, ans, el, why) {
+      if (quiet) { done(ok, it, ans); return; }
+      if (ok) { STAGE.right(el); PV.fb('ok', PV.pick(['Right!', 'Yes!', 'You got it!', 'Exactly!']) + ' ' + (it.pay || '')); PV.lock(); PV.next('Next', function () { done(true, it, ans); }); }
+      else {
+        /* in the big moment, a wrong move first shows what it made (you packed 142; your coins make 30¢), then how to fix it */
+        var res = sc.sec === 'build' && it.why ? PV.resultOf(it, ans) : '';
+        STAGE.wrong(el); PV.fb('no', (res ? '<b>' + res + '</b><br>' : '') + why); PV.lock(); PV.next('Next', function () { done(false, it, ans); }); }
+    };
+    var body = '';
+    if (it.kind === 'build') {
+      PV.show(sc, head + STAGE.say(it.say || ('Build <em>' + it.n + '</em>.')) + '<div id="w"></div>');
+      PV.mat($('#w'), { counts: it.counts, hint: it.hint ? PV.hto(it.n) : null, bins: it.bins, trade: it.trade !== false, brk: it.brk, start: it.start }, function (v, el) {
+        var val = v[0] * 100 + v[1] * 10 + v[2];
+        if ((v[0] > 9 || v[1] > 9 || v[2] > 9) && val === it.n) { PV.info('Right amount! Now trade 10 for 1.'); return; }
+        finish(val === it.n, val, el, it.why || PV.whyMat(it.n, v));
+      });
+      return;
+    }
+    if (it.kind === 'count') {   /* count coins: tap each coin to count on (not in the check), then write the total */
+      var run = 0, seq = [];
+      PV.show(sc, head + STAGE.say(it.say || 'How much money? Count on.') + '<div class="coins">' + it.coins.map(function (c, i) { return PV.coin(c, 'data-cc="' + i + '"'); }).join('') + '</div>' +
+        '<div class="runline" id="rl">' + (quiet ? '' : 'Tap the biggest coin first.') + '</div><div id="w"></div>');
+      if (!quiet) $$('[data-cc]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('used')) return; b.classList.add('used'); run += PV.CV[it.coins[+b.dataset.cc]]; seq.push(run); $('#rl').innerHTML = seq.join(' → ') + '¢'; STAGE.tone([[520 + seq.length * 40, .05, .08, 'triangle']]); }; });
+      PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); });
+      return;
+    }
+    if (it.kind === 'pay') {   /* make an amount: tap coins from the bank into the tray; tap a coin in the tray to take it back */
+      var tray = [];
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="bank">' + ['q', 'd', 'n', 'p'].map(function (c) { return PV.coin(c, 'data-coin="' + c + '"'); }).join('') + '</div>' +
+        '<div class="tray" id="tr"></div><div class="runline" id="rl"></div><div style="text-align:right"><button class="trade" id="mkc" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawT = function () { $('#tr').innerHTML = tray.length ? tray.map(function (c, i) { return PV.coin(c, 'data-tc="' + i + '"'); }).join('') : '<em>Tap coins to put them here.</em>';
+        $('#rl').innerHTML = quiet || it.noTotal ? '' : it.from != null ? it.from + '¢ + ' + PV.csum(tray) + '¢ change = <b>' + (it.from + PV.csum(tray)) + '¢</b>' + (it.from + PV.csum(tray) === 100 ? ' = $1 ✔' : '') : 'In the tray: <b>' + PV.csum(tray) + '¢</b>';
+        $$('[data-tc]').forEach(function (b) { b.onclick = function () { tray = tray.filter(function (x, j) { return j !== +b.dataset.tc; }); drawT(); }; }); };
+      $$('[data-coin]').forEach(function (b) { b.onclick = function () { if (tray.length >= 12) return; tray.push(b.dataset.coin); STAGE.tone([[700, .04, .06, 'triangle']]); drawT(); }; });
+      $('#mkc').onclick = function () { var t = PV.csum(tray), ok = t === it.n && (!it.fewest || tray.length === PV.fewest(it.n).length);
+        if (!ok && t === it.n && it.fewest && !quiet) { PV.info('Right amount! Can you use fewer coins?'); return; }
+        finish(ok, tray.join(''), $('#mkc'), it.why || ('You made ' + t + '¢. We need ' + it.n + '¢.')); };
+      drawT(); return;
+    }
+    if (it.kind === 'tread') {   /* read the clock: tap the hour, then the minutes */
+      var hh = null, mm = null;
+      PV.show(sc, head + STAGE.say(it.say || 'What time is it?') + '<div class="ask2"><div>' + PV.clock(it.h, it.m, { ring: it.ring && !quiet }) + '</div><div>' +
+        '<div class="tdig" id="td">__:__</div><p class="tlab">Hour</p><div class="tkeys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (v) { return '<button class="key" data-th="' + v + '">' + v + '</button>'; }).join('') + '</div>' +
+        '<p class="tlab">Minutes</p><div class="tkeys">' + [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map(function (v) { return '<button class="key" data-tm="' + v + '">' + ('0' + v).slice(-2) + '</button>'; }).join('') + '</div>' +
+        '<div style="text-align:right;margin-top:8px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
+      var drawD = function () { $('#td').innerHTML = (hh == null ? '__' : hh) + ':' + (mm == null ? '__' : ('0' + mm).slice(-2)); };
+      $$('[data-th]').forEach(function (b) { b.onclick = function () { hh = +b.dataset.th; $$('[data-th]').forEach(function (x) { x.classList.toggle('on', x === b); }); drawD(); }; });
+      $$('[data-tm]').forEach(function (b) { b.onclick = function () { mm = +b.dataset.tm; $$('[data-tm]').forEach(function (x) { x.classList.toggle('on', x === b); }); drawD(); }; });
+      $('#tck').onclick = function () { if (hh == null || mm == null) { PV.info('Tap an hour and the minutes.'); return; } finish(hh === it.h && mm === it.m, PV.tstr(hh, mm), $('#tck'), it.why); };
+      return;
+    }
+    if (it.kind === 'tset') {   /* set the clock: move the hands to a time */
+      var ch = it.sh || 12, cm = it.sm || 0;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div id="ck"></div><div>' +
+        '<div class="tset"><b>Minute hand</b><button class="trade" data-mv="-5">− 5 min</button><button class="trade" data-mv="5">+ 5 min</button></div>' +
+        '<div class="tset"><b>Hour hand</b><button class="trade" data-hv="-1">− 1 hour</button><button class="trade" data-hv="1">+ 1 hour</button></div>' +
+        '<div style="text-align:right;margin-top:12px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
+      var drawC = function () { $('#ck').innerHTML = PV.clock(ch, cm, { ring: !quiet && !it.noRing }); };
+      $$('[data-mv]').forEach(function (b) { b.onclick = function () { cm += +b.dataset.mv; if (cm >= 60) { cm -= 60; ch = ch % 12 + 1; } if (cm < 0) { cm += 60; ch = ch === 1 ? 12 : ch - 1; } STAGE.tone([[600, .03, .05, 'sine']]); drawC(); }; });
+      $$('[data-hv]').forEach(function (b) { b.onclick = function () { ch = ((ch - 1 + +b.dataset.hv + 12) % 12) + 1; STAGE.tone([[450, .04, .06, 'sine']]); drawC(); }; });
+      $('#tck').onclick = function () { finish(ch === it.h && cm === it.m, PV.tstr(ch, cm), $('#tck'), it.why || ('The clock shows ' + PV.tstr(ch, cm) + '. We need ' + PV.tstr(it.h, it.m) + '.')); };
+      drawC(); return;
+    }
+    if (it.kind === 'rmeas' && !quiet && !it.nodrag) {   /* measure with a real move: slide the ruler so 0 lines up with the ribbon, then tap where it ends */
+      var ra = it.start || 0, rN = it.cm ? 30 : 12, rU = it.cm ? 76 / 2.54 : 76, ro = ra ? 0 : (ra + it.n + 2 <= rN ? 2 : 1), rmoved = false;
+      var rin = PV.ruler(0, 0, { tap: true, cm: it.cm }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+      var rx = function (v) { return 40 + v * rU; };
+      PV.show(sc, head + STAGE.say(it.say && !/how many|tap where|tap the number/i.test(it.say) ? it.say : (ra ? 'Not at 0! Slide the ruler to the start.' : 'Slide the ruler. Put 0 at the start.')) +
+        '<div id="rl2"><svg viewBox="0 0 1000 150" class="ruler rdrag" role="img" aria-label="a ribbon and a ruler you can slide">' +
+        '<rect x="' + rx(ra) + '" y="14" width="' + (it.n * rU) + '" height="40" rx="6" fill="' + (it.color || '#c0392b') + '"/><rect x="' + rx(ra) + '" y="14" width="' + (it.n * rU) + '" height="10" rx="5" fill="rgba(255,255,255,.25)"/>' +
+        '<line id="rstart" x1="' + rx(ra) + '" y1="6" x2="' + rx(ra) + '" y2="64" stroke="#3a2510" stroke-width="3" stroke-dasharray="6 5"/>' +
+        '<g id="rg" style="cursor:grab;touch-action:none">' + rin + '</g></svg></div>' +
+        '<div class="hopbtns"><button class="trade" data-rs="-1" aria-label="slide left">◀ Slide</button><span class="rhint" id="rst"></span><button class="trade" data-rs="1" aria-label="slide right">Slide ▶</button></div>' +
+        '<p class="rhint" style="text-align:center;margin:6px 0 0">Then tap the number where it ends.</p>');
+      var rg = $('#rg'), rsv = $('.rdrag');
+      var rdraw = function (px) { var dx = (px != null ? px : (ro - 0) * rU); rg.setAttribute('transform', 'translate(' + dx + ',0)');
+        var ok = ro === ra; window.__rdrag = { o: ro, a: ra }; $('#rst').innerHTML = ok ? '<b style="color:#2e7a3c">0 is at the start ✓</b>' : '0 is not at the start';
+        $('#rstart').setAttribute('stroke', ok ? '#2e7a3c' : '#3a2510'); };
+      var rset = function (v) { var was = ro === ra; ro = Math.max(-3, Math.min(rN - 1, v)); rdraw(); if (!was && ro === ra) STAGE.tone([[660, .05, .08, 'sine'], [880, .05, .1, 'sine']]); else STAGE.tone([[420 + ro * 20, .03, .05, 'sine']]); };
+      $$('[data-rs]').forEach(function (b) { b.onclick = function () { rset(ro + +b.dataset.rs); }; });
+      var rdown = null;
+      rg.addEventListener('pointerdown', function (e) { rdown = { x: e.clientX, o: ro, k: 1000 / rsv.getBoundingClientRect().width }; rmoved = false; });
+      rg.addEventListener('pointermove', function (e) { if (!rdown) return; var d = (e.clientX - rdown.x) * rdown.k; if (Math.abs(d) > 8 && !rmoved) { rmoved = true; try { rg.setPointerCapture(e.pointerId); } catch (er) {} } if (rmoved) rdraw(rdown.o * rU + d); });
+      var rup = function (e) { if (!rdown) return; var d = (e.clientX - rdown.x) * rdown.k, o0 = rdown.o; rdown = null; if (rmoved) { rset(o0 + Math.round(d / rU)); setTimeout(function () { rmoved = false; }, 0); } };
+      rg.addEventListener('pointerup', rup); rg.addEventListener('pointercancel', rup);
+      $$('[data-rn]').forEach(function (g) { g.onclick = function () { if (rmoved) { rmoved = false; return; } if (PV.$('#fb') && /ok|no/.test(PV.$('#fb').className)) return;
+        var v = +g.dataset.rn, real = ra + it.n - ro, okk = ro === ra && v === it.n;
+        finish(okk, v, g, ro !== ra ? '0 was not at the start of the ribbon. Slide the ruler first. ' + (it.why || '') : (v !== real ? 'Look where the ribbon ends. ' : '') + (it.why || '')); }; });
+      rdraw(); return;
+    }
+    if (it.kind === 'rmeas') {   /* measure: ribbon from 0 -> tap where it ends; ribbon not from 0 -> write how long */
+      var tapIt = !it.start; window.__rdrag = null;
+      PV.show(sc, head + STAGE.say(it.say || (tapIt ? 'Tap the number where it ends.' : 'How many ' + (it.cm ? 'centimeters' : 'inches') + ' long?')) + '<div id="rl2">' + PV.ruler(it.start, it.n, { tap: tapIt, cm: it.cm }) + '</div><div id="w"></div>');
+      if (tapIt) $$('[data-rn]').forEach(function (g) { g.onclick = function () { if (PV.$('#fb') && /ok|no/.test(PV.$('#fb').className)) return; var v = +g.dataset.rn; finish(v === it.n, v, g, it.why); }; });
+      else PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); });
+      return;
+    }
+    if (it.kind === 'rcut') {   /* cut a ribbon: stretch it to a length */
+      var L = it.from || 1;
+      PV.show(sc, head + STAGE.say(it.say) + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 ' + (it.cm ? 'cm' : 'inch') + '</button><button class="trade" data-rc="1">+ 1 ' + (it.cm ? 'cm' : 'inch') + '</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
+      var drawR = function () { $('#rl2').innerHTML = PV.ruler(0, L, { color: it.color, cm: it.cm }); };
+      $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(it.cm ? 30 : 12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
+      $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), it.why || ('This ribbon is ' + L + (it.cm ? ' cm' : ' inches') + '. We need ' + it.n + '.')); };
+      drawR(); return;
+    }
+    if (it.kind === 'deal') {   /* share equally: tap a plate to deal it the next one from the pile; fair when every plate has the same */
+      var pile = it.n, pl = []; for (var q = 0; q < it.k; q++) pl.push(0);
+      var tkimg = it.pic ? ' style="background:url(' + it.pic + ') center/90% no-repeat #fff8e6;border:2px solid #e3cf9e"' : '';
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="pile" id="pile"></div><div class="plates" id="pls"></div><div class="runline" id="rl">' + (quiet ? '' : 'Tap a plate to give it one.') + '</div>' +
+        '<div style="text-align:right"><button class="trade" id="dlk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var tk = function (m) { var h = ''; for (var i = 0; i < m; i++) h += '<span class="tk"' + tkimg + '></span>'; return h; };
+      var drawD = function () { $('#pile').innerHTML = pile ? tk(pile) : '<span class="pempty">All dealt!</span>';
+        $('#pls').innerHTML = pl.map(function (v, i) { return '<button class="plate" data-pl="' + i + '"><span class="pname">' + (it.who ? it.who[i] : 'Plate ' + (i + 1)) + '</span><span class="pin">' + tk(v) + '</span><b>' + v + '</b></button>'; }).join('');
+        $$('[data-pl]').forEach(function (b) { b.onclick = function () { if (!pile) { PV.info('The pile is empty.'); return; } pile--; pl[+b.dataset.pl]++; STAGE.tone([[480 + pl[+b.dataset.pl] * 40, .03, .05, 'sine']]); drawD(); }; }); };
+      $('#dlk').onclick = function () { if (pile) { PV.info('Deal them all out first.'); return; } var fair = pl.every(function (v) { return v === pl[0]; });
+        finish(fair && pl[0] === it.ans, pl.slice(), $('#dlk'), it.why); };
+      drawD(); return;
+    }
+    if (it.kind === 'round') {   /* rounding: put it.v on the line (tap its tick), then tap the nearer end; it.st = tick step (1 or 10), it.lo..it.lo+10*st; it.nop = the dot is already placed */
+      var rs = it.st || 1, rlo = it.lo, rhi = rlo + 10 * rs, placed = !!it.nop, rpos = function (v) { return (v - rlo) / (rhi - rlo) * 100; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="rline" id="rln"></div><div class="runline" id="rl"></div>');
+      var drawR = function () {
+        var h = '<div class="rbar"></div><div class="rhalf" style="left:' + rpos(rlo + 5 * rs) + '%"><span>halfway</span></div>';
+        for (var i = 0; i <= 10; i++) { var v = rlo + i * rs, end = i === 0 || i === 10;
+          h += '<button class="rt' + (end ? ' rend' + (placed ? ' tapme' : '') : '') + '" style="left:' + rpos(v) + '%" data-rt="' + v + '"' + (end ? ' data-re="' + v + '"' : '') + ' aria-label="' + v + '"><i></i>' + (end ? '<b>' + v + '</b>' : '') + '</button>'; }
+        if (placed) h += '<div class="rdot" style="left:' + rpos(it.v) + '%"><span>' + it.v + '</span></div>';
+        $('#rln').innerHTML = h;
+        if (!quiet) $('#rl').innerHTML = placed ? 'Which end is nearer? Tap it.' : 'Find ' + it.v + ' on the line. Tap it.';
+        $$('#rln [data-rt]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.rt;
+          if (!placed) { if (v === it.v) { placed = true; STAGE.tone([[660, .05, .08, 'sine']]); drawR(); } else if (!quiet) PV.info('That is ' + v + '. Find ' + it.v + '.'); else { placed = true; drawR(); } return; }
+          if (b.dataset.re === undefined) return;
+          finish(v === it.n, v, b, it.why); }; });
+      };
+      drawR(); return;
+    }
+    if (it.kind === 'two') {   /* two-step story plan: pick the sign for step 1 and solve it; the answer moves down into step 2; pick its sign and solve. it.a op1 it.b = it.r1; it.rev ? it.c op2 r1 : r1 op2 it.c = it.n */
+      var tst = 0, ops = ['+', '−', '×', '÷'];
+      var row = function (k, x, o, y, r) { return '<div class="trow' + (k === (tst < 2 ? 1 : 2) ? ' on' : '') + '"><span class="tlab">Step ' + k + '</span><span class="tn">' + x + '</span><span class="top' + (o === '?' ? ' q' : '') + '">' + o + '</span><span class="tn">' + y + '</span><span class="teq">=</span><span class="tn tans' + (r === '?' ? ' q' : '') + '">' + r + '</span></div>'; };
+      var drawT = function () {
+        var o1 = tst > 0 ? it.op1 : '?', r1 = tst > 1 ? it.r1 : '?', o2 = tst > 2 ? it.op2 : '?', carry = tst > 1 ? '<b class="carry">' + it.r1 + '</b>' : '<span class="blank">?</span>';
+        $('#tplan').innerHTML = row(1, it.a, o1, it.b, r1) + row(2, it.rev ? it.c : carry, o2, it.rev ? carry : it.c, '?');
+        $('#tops').innerHTML = tst === 0 || tst === 2 ? ops.map(function (o) { return '<button class="trade topb" data-op="' + o + '">' + o + '</button>'; }).join('') : '';
+        $('#w').innerHTML = '';
+        if (!quiet) $('#rl').innerHTML = ['Step 1: which sign?', 'Step 1: work it out.', 'Step 2 uses ' + it.r1 + '. Which sign?', 'Step 2: work it out.'][tst];
+        $$('#tops [data-op]').forEach(function (b) { b.onclick = function () { var want = tst === 0 ? it.op1 : it.op2;
+          if (b.dataset.op !== want) { finish(false, b.dataset.op, b, it.why); return; } STAGE.tone([[620, .05, .08, 'sine']]); tst++; drawT(); }; });
+        if (tst === 1 || tst === 3) PV.pad($('#w'), function (val, el) {
+          if (tst === 1) { if (val !== it.r1) { finish(false, val, el, it.why); return; } STAGE.tone([[700, .05, .08, 'sine']]); tst = 2; drawT(); return; }
+          finish(val === it.n, val, el, it.why); });
+      };
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="tstory">' + it.story + '</div><div class="tplan" id="tplan"></div><div class="runline" id="rl"></div><div class="topbs" id="tops"></div><div id="w"></div>');
+      drawT(); return;
+    }
+    if (it.kind === 'hchart') {   /* number chart 1..it.max (10 a row). mode 'color': tap every number in it.find, then Check (the stripes show). mode 'seq': it.shown are lit; tap the next it.need numbers, it.j apart */
+      var hmax = it.max || 50, hon = {}, hnext = 0, hlast = it.shown ? it.shown[it.shown.length - 1] : 0;
+      (it.shown || []).forEach(function (v) { hon[v] = 'shown'; });
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="hchart" id="hc"></div><div class="runline" id="rl"></div>' +
+        (it.mode === 'color' ? '<div style="text-align:right"><button class="trade" id="hck" style="font-size:22px;padding:12px 26px">Check</button></div>' : ''));
+      var drawHC = function () { var h = ''; for (var v = 1; v <= hmax; v++) h += '<button class="hcc' + (hon[v] ? ' ' + hon[v] : '') + '" data-hc="' + v + '">' + v + '</button>';
+        $('#hc').innerHTML = h;
+        if (!quiet) $('#rl').innerHTML = it.mode === 'color' ? 'Tap each one. Look for stripes!' : 'Tap the next number.';
+        $$('#hc [data-hc]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.hc;
+          if (it.mode === 'color') { if (hon[v] === 'shown') return; hon[v] = hon[v] ? '' : 'on'; STAGE.tone([[480 + (v % 10) * 30, .03, .05, 'sine']]); drawHC(); return; }
+          if (hon[v]) return; var want = hlast + it.j;
+          if (v !== want) { it.res = 'You tapped ' + v + '. ' + hlast + ' + ' + it.j + ' = ' + want + '.'; finish(false, v, b, it.why); return; }
+          hon[v] = 'on'; hlast = v; hnext++; STAGE.tone([[560 + hnext * 60, .05, .08, 'sine']]); drawHC();
+          if (hnext >= it.need) finish(true, v, $('#hc'), it.why); }; });
+      };
+      drawHC();
+      if (it.mode === 'color') $('#hck').onclick = function () { var got = Object.keys(hon).filter(function (k) { return hon[k] === 'on'; }).map(Number), miss = it.find.filter(function (v) { return got.indexOf(v) < 0; }), extra = got.filter(function (v) { return it.find.indexOf(v) < 0; });
+        if (!got.length && !quiet) { PV.info('Tap the numbers first.'); return; }
+        it.res = miss.length ? 'You missed ' + miss.slice(0, 3).join(', ') + '.' : extra.length ? extra[0] + ' does not fit the rule.' : '';
+        finish(!miss.length && !extra.length, got.length, $('#hck'), it.why); };
+      return;
+    }
+    if (it.kind === 'fline') {   /* fractions on a 0-1 line cut into it.d equal jumps. mode 'place': tap the mark for it.a/it.d (only 0 and 1 are labeled). mode 'shade': a dot sits at it.a/it.d; shade the jumps from 0 to it, then Check */
+      var fd = it.d * (it.wn || 1), fsh = {}, fpos = function (k) { return k / fd * 100; };   /* it.wn: the line runs 0..wn; marks count pieces of 1/it.d */
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fl" id="fl"></div><div class="runline" id="rl"></div>' +
+        (it.mode === 'shade' ? '<div style="text-align:right"><button class="trade" id="flk" style="font-size:22px;padding:12px 26px">Check</button></div>' : ''));
+      var drawF = function () { var h = '<div class="flbar"></div>', n = 0;
+        for (var k = 1; k <= fd; k++) { if (fsh[k]) n++; h += '<button class="flseg' + (fsh[k] ? ' on' : '') + '" style="left:' + fpos(k - 1) + '%;width:' + (100 / fd) + '%"' + (it.mode === 'shade' ? ' data-fs="' + k + '"' : ' tabindex="-1" disabled') + ' aria-label="jump ' + k + '"></button>'; }
+        for (var m = 0; m <= fd; m++) { var end = m % it.d === 0, lab = end ? '<b>' + (m / it.d) + '</b>' : '';   /* whole numbers are labeled; in place mode every mark after 0 can be tapped */
+          h += (m === 0 || it.mode !== 'place' && end ? '<span class="flm end" style="left:' + fpos(m) + '%"><i></i>' + lab + '</span>' : '<button class="flm' + (end ? ' end' : '') + '" style="left:' + fpos(m) + '%"' + (it.mode === 'place' ? ' data-fm="' + m + '"' : ' disabled') + ' aria-label="mark ' + m + '"><i></i>' + lab + '</button>'); }
+        if (it.mode === 'shade') h += '<div class="fldot" style="left:' + fpos(it.a) + '%"></div>';
+        if (it.home) h += '<span class="flend l">' + it.home[0] + '</span><span class="flend r">' + it.home[1] + '</span>';
+        $('#fl').innerHTML = h;
+        if (!quiet) $('#rl').innerHTML = it.mode === 'place' ? 'Count the jumps. Tap the mark.' : (n ? n + ' jumps: ' + n + '/' + it.d : 'Shade each jump from 0 to the dot.');
+        $$('#fl [data-fs]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.fs; fsh[k] = !fsh[k]; STAGE.tone([[500 + k * 40, .03, .05, 'sine']]); drawF(); }; });
+        $$('#fl [data-fm]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.fm; it.res = v === it.a ? '' : 'That mark is ' + v + '/' + it.d + '. We need ' + it.a + '/' + it.d + '.'; b.classList.add('pick'); finish(v === it.a, v, b, it.why); }; });
+      };
+      drawF();
+      if (it.mode === 'shade') $('#flk').onclick = function () { var got = Object.keys(fsh).filter(function (k) { return fsh[k]; }).map(Number), ok = got.length === it.a && got.every(function (k) { return k <= it.a; });
+        if (!got.length && !quiet) { PV.info('Tap the jumps first.'); return; }
+        it.res = ok ? '' : 'You shaded ' + got.length + '/' + it.d + '. The dot is at ' + it.a + '/' + it.d + '.';
+        finish(ok, got.length, $('#flk'), it.why); };
+      return;
+    }
+    if (it.kind === 'fbar') {   /* equal fractions: the top tray shows it.a/it.b; his tray is cut in it.d pieces; he shades until it covers the same, then Check (n = a*d/b) */
+      var fbs = {}, fbn = function () { return Object.keys(fbs).filter(function (k) { return fbs[k]; }).length; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fbars"><div class="fbrow"><span class="fbl">' + it.a + '/' + it.b + '</span><div class="fbar">' + PV.fbarH(it.b, it.a) + '</div></div>' +
+        '<div class="fbrow"><span class="fbl" id="fbl">?/' + it.d + '</span><div class="fbar mine" id="fbm"></div></div></div><div class="runline" id="rl"></div>' +
+        '<div style="text-align:right"><button class="trade" id="fbk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawB = function () { var h = ''; for (var k = 1; k <= it.d; k++) h += '<button class="fbp' + (fbs[k] ? ' on' : '') + '" data-fb="' + k + '" aria-label="piece ' + k + '"></button>';
+        $('#fbm').innerHTML = h; $('#fbl').textContent = (quiet ? '?' : fbn()) + '/' + it.d;
+        if (!quiet) $('#rl').innerHTML = 'Shade pieces until yours covers the same.';
+        $$('#fbm [data-fb]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.fb; fbs[k] = !fbs[k]; STAGE.tone([[480 + k * 35, .03, .05, 'sine']]); drawB(); }; }); };
+      drawB();
+      $('#fbk').onclick = function () { var g = fbn(); if (!g && !quiet) { PV.info('Tap pieces to shade them.'); return; }
+        it.res = g === it.n ? '' : 'You shaded ' + g + '/' + it.d + '. ' + it.a + '/' + it.b + ' covers ' + it.n + '/' + it.d + '.';
+        finish(g === it.n, g, $('#fbk'), it.why); };
+      return;
+    }
+    if (it.kind === 'trays') {   /* fractions past 1: it.w trays, each cut in it.b; he shades it.n pieces (it.n/it.b), then Check */
+      var trs = {}, trn = function () { return Object.keys(trs).filter(function (k) { return trs[k]; }).length; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fbars" id="trs"></div><div class="runline" id="rl"></div>' +
+        '<div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawTr = function () { var h = '';
+        for (var w = 0; w < it.w; w++) { h += '<div class="fbrow"><span class="fbl">' + (w + 1) + '</span><div class="fbar mine">';
+          for (var k = 1; k <= it.b; k++) { var id = w * it.b + k; h += '<button class="fbp' + (trs[id] ? ' on' : '') + '" data-tr="' + id + '" aria-label="tray ' + (w + 1) + ' piece ' + k + '"></button>'; }
+          h += '</div></div>'; }
+        $('#trs').innerHTML = h; var g = trn();
+        if (!quiet) $('#rl').innerHTML = g ? g + '/' + it.b + (g % it.b === 0 ? ' = ' + g / it.b + (g / it.b === 1 ? ' whole' : ' wholes') : '') : 'Tap pieces to shade them.';
+        $$('#trs [data-tr]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.tr; trs[k] = !trs[k]; STAGE.tone([[460 + (k % 12) * 30, .03, .05, 'sine']]); drawTr(); }; }); };
+      drawTr();
+      $('#trk').onclick = function () { var g = trn(); if (!g && !quiet) { PV.info('Tap pieces to shade them.'); return; }
+        it.res = g === it.n ? '' : 'You shaded ' + g + '/' + it.b + '. We need ' + it.n + '/' + it.b + '.';
+        finish(g === it.n, g, $('#trk'), it.why); };
+      return;
+    }
+    if (it.kind === 'fcmp') {   /* compare two fractions: shade it.a1/it.b1 and it.a2/it.b2 on two pans (it.pre: already shaded; it.bare: numbers only), then tap <, = or > */
+      var c1 = {}, c2 = {}, cn = function (o) { return Object.keys(o).filter(function (k) { return o[k]; }).length; };
+      if (it.pre) { for (var q = 1; q <= it.a1; q++) c1[q] = 1; for (q = 1; q <= it.a2; q++) c2[q] = 1; }
+      var want = it.a1 * it.b2 > it.a2 * it.b1 ? '>' : it.a1 * it.b2 < it.a2 * it.b1 ? '<' : '=';
+      PV.show(sc, head + STAGE.say(it.say) + (it.bare ? '' : '<div class="fbars" id="fcb"></div>') + '<div class="cmp fc"><b class="num">' + it.a1 + '/' + it.b1 + '</b><div class="signs">' +
+        ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><b class="num">' + it.a2 + '/' + it.b2 + '</b></div><div class="runline" id="rl"></div>');
+      var ready = function () { return it.pre || it.bare || (cn(c1) === it.a1 && cn(c2) === it.a2); };
+      var drawC = function () { if (it.bare) return; var row = function (o, b, a, t) { var h = '<div class="fbrow"><span class="fbl">' + a + '/' + b + '</span><div class="fbar mine">';
+          for (var k = 1; k <= b; k++) h += '<button class="fbp' + (o[k] ? ' on' : '') + '" data-c' + t + '="' + k + '"' + (it.pre ? ' disabled' : '') + ' aria-label="pan ' + t + ' piece ' + k + '"></button>'; return h + '</div></div>'; };
+        $('#fcb').innerHTML = row(c1, it.b1, it.a1, 1) + row(c2, it.b2, it.a2, 2);
+        if (!quiet) $('#rl').innerHTML = ready() ? 'Which pan has more? Tap the sign.' : 'Shade ' + it.a1 + '/' + it.b1 + ' and ' + it.a2 + '/' + it.b2 + '.';
+        [[c1, 1], [c2, 2]].forEach(function (z) { $$('#fcb [data-c' + z[1] + ']').forEach(function (b) { b.onclick = function () { var k = +b.getAttribute('data-c' + z[1]); z[0][k] = !z[0][k]; STAGE.tone([[480 + k * 35, .03, .05, 'sine']]); drawC(); }; }); }); };
+      drawC();
+      $$('[data-g]').forEach(function (b) { b.onclick = function () { if (!ready()) { if (!quiet) PV.info('Shade both pans first.'); else { var ok0 = b.dataset.g === want; finish(ok0, b.dataset.g, b, it.why); } return; }
+        var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, it.why); }; });
+      return;
+    }
+    if (it.kind === 'fcut') {   /* cut a strip into it.d equal parts (◀ ▶), then shade it.a of them, then Check */
+      var cp = 1, cs = {}, csn = function () { return Object.keys(cs).filter(function (k) { return cs[k] && +k <= cp; }).length; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fbars"><div class="fbrow"><span class="fbl" id="fcl">1</span><div class="fbar mine" id="fcs"></div></div></div>' +
+        '<div class="hopbtns"><button class="trade" data-cu="-1" aria-label="fewer pieces">◀ Fewer</button><button class="trade" data-cu="1" aria-label="more pieces">More ▶</button></div><div class="runline" id="rl"></div>' +
+        '<div style="text-align:right"><button class="trade" id="fck" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawCu = function () { var h = ''; for (var k = 1; k <= cp; k++) h += '<button class="fbp' + (cs[k] ? ' on' : '') + '" data-cs="' + k + '" aria-label="piece ' + k + '"></button>';
+        $('#fcs').innerHTML = h; $('#fcl').textContent = quiet ? '?' : (csn() ? csn() + '/' + cp : String(cp));
+        if (!quiet) $('#rl').innerHTML = cp === it.d ? (csn() ? csn() + ' of ' + cp + ' equal parts' : 'Now shade ' + it.a + '.') : (cp === 1 ? 'One whole piece' : cp + ' equal parts') + '. We need ' + it.d + '.';
+        $$('#fcs [data-cs]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.cs; cs[k] = !cs[k]; STAGE.tone([[480 + k * 35, .03, .05, 'sine']]); drawCu(); }; }); };
+      $$('[data-cu]').forEach(function (b) { b.onclick = function () { cp = Math.max(1, Math.min(12, cp + +b.dataset.cu)); cs = {}; STAGE.tone([[400 + cp * 30, .04, .06, 'sine']]); drawCu(); }; });
+      drawCu();
+      $('#fck').onclick = function () { var g = csn(); if (!g && cp === 1 && !quiet) { PV.info('Cut the strip first.'); return; }
+        var ok = cp === it.d && g === it.a; it.res = ok ? '' : 'You made ' + g + '/' + cp + '. We need ' + it.a + '/' + it.d + '.';
+        finish(ok, g + '/' + cp, $('#fck'), it.why); };
+      return;
+    }
+    if (it.kind === 'group') {   /* equal groups: tap the pile to fill bags of it.g; a full bag closes; count the bags */
+      var left = it.n, bags = [0];
+      var gimg = it.pic ? ' style="background:url(' + it.pic + ') center/90% no-repeat #fff8e6;border:2px solid #e3cf9e"' : '';
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="pile tapme" id="gpile"></div><div class="plates" id="gbags"></div><div class="runline" id="rl">' + (quiet ? '' : 'Tap the pile. ' + it.g + ' go in each bag.') + '</div>' +
+        '<div style="text-align:right"><button class="trade" id="grk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var gk = function (m) { var h = ''; for (var i = 0; i < m; i++) h += '<span class="tk"' + gimg + '></span>'; return h; };
+      var drawG = function () { $('#gpile').innerHTML = left ? gk(left) : '<span class="pempty">All packed!</span>';
+        $('#gbags').innerHTML = bags.filter(function (v, i) { return v || i === 0; }).map(function (v, i) { return '<div class="plate bag' + (v === it.g ? ' full' : '') + '"><span class="pname">Bag ' + (i + 1) + '</span><span class="pin">' + gk(v) + '</span></div>'; }).join(''); };
+      $('#gpile').onclick = function () { if (!left) return; left--; var b = bags.length - 1; bags[b]++; if (bags[b] === it.g && left) bags.push(0); STAGE.tone([[520 + bags[b] * 40, .03, .05, 'sine']]); drawG(); };
+      $('#grk').onclick = function () { var full = bags.filter(function (v) { return v === it.g; }).length;
+        if (left && !quiet && full === 0) { PV.info('Tap the pile to pack a bag.'); return; }
+        finish(!left && full === it.ans, full, $('#grk'), left ? 'Every one needs a bag. ' + (it.why || '') : it.why); };
+      drawG(); return;
+    }
+    if (it.kind === 'findall') {   /* tap every card that makes the target, then Check */
+      var fa = {};
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fagrid">' + it.cards.map(function (c, i) { return '<button class="facard" data-fa="' + i + '">' + c + '</button>'; }).join('') + '</div>' +
+        '<div style="text-align:right"><button class="trade" id="fak" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      $$('[data-fa]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.fa; fa[i] = !fa[i]; b.classList.toggle('on', !!fa[i]); STAGE.tone([[fa[i] ? 640 : 420, .04, .06, 'sine']]); }; });
+      $('#fak').onclick = function () { var got = it.cards.filter(function (c, i) { return fa[i]; }); if (!got.length) { PV.info('Tap a card first.'); return; }
+        var ok = got.length === it.find.length && it.find.every(function (f) { return got.indexOf(f) >= 0; });
+        finish(ok, got, $('#fak'), it.why); };
+      return;
+    }
+    if (it.kind === 'arr') {   /* build an array: tap a square; everything above and left fills in */
+      var ar = 0, ac = 0, M = it.max || 5;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="argrid" id="ag" style="grid-template-columns:repeat(' + M + ',1fr)"></div><p class="tcount" id="arc">Tap a square</p><div style="text-align:right"><button class="trade" id="ark" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawA = function () { var h = ''; for (var r = 1; r <= M; r++) for (var c = 1; c <= M; c++) h += '<button class="arc' + (r <= ar && c <= ac ? ' on' : '') + '" data-ac="' + r + ',' + c + '"></button>';
+        $('#ag').innerHTML = h; $('#arc').textContent = ar ? ar + (ar === 1 ? ' row' : ' rows') + ' of ' + ac : 'Tap a circle';
+        $$('[data-ac]').forEach(function (b) { b.onclick = function () { var p = b.dataset.ac.split(',').map(Number); ar = p[0]; ac = p[1]; STAGE.tone([[440 + ar * ac * 12, .04, .06, 'sine']]); drawA(); }; }); };
+      $('#ark').onclick = function () { finish(ar === it.r && ac === it.c, ar + 'x' + ac, $('#ark'), it.why); };
+      drawA(); return;
+    }
+    if (it.kind === 'pairs') {   /* tap two counters to pair them; when one or none is left, say odd or even */
+      var sel = -1, pd = [], np = 0, PC = ['#e0452b', '#2c6aad', '#3c9a5f', '#e0a030', '#8a5cc2', '#d4598f', '#2a9d9d', '#9a6a3a'];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="tkwrap" id="tw">' + Array.apply(null, Array(it.n)).map(function (_, i) { return '<button class="tk tkb" data-tk="' + i + '"></button>'; }).join('') + '</div><p class="tcount" id="pc">0 pairs</p><div class="hopbtns" id="oe" style="visibility:hidden"><button class="trade" data-oe="even">Even: no one left</button> <button class="trade" data-oe="odd">Odd: one left over</button></div>');
+      var left = function () { return it.n - pd.length; };
+      $$('[data-tk]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.tk; if (pd.indexOf(i) >= 0) return;
+        if (sel < 0) { sel = i; b.classList.add('sel'); STAGE.tone([[560, .04, .06, 'sine']]); return; }
+        if (sel === i) { sel = -1; b.classList.remove('sel'); return; }
+        var a = $('[data-tk="' + sel + '"]'), col = PC[np % PC.length]; [a, b].forEach(function (x) { x.classList.remove('sel'); x.classList.add('pr'); if (document.body.classList.contains('tok-pic')) { x.style.borderColor = col; x.style.boxShadow = 'inset 0 0 0 3px ' + col; } else x.style.backgroundColor = col; });
+        pd.push(sel, i); np++; sel = -1; STAGE.tone([[660, .05, .08, 'sine']]); $('#pc').textContent = np + (np === 1 ? ' pair' : ' pairs') + (left() === 1 ? ', 1 left' : '');
+        if (left() <= 1) $('#oe').style.visibility = 'visible'; }; });
+      $$('[data-oe]').forEach(function (b) { b.onclick = function () { if (left() > 1) return; var ok = b.dataset.oe === (it.n % 2 ? 'odd' : 'even'); b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.oe, b, it.why); }; });
+      return;
+    }
+    if (it.kind === 'bset') {   /* build a graph: tap the top of each bar to its number; Check */
+      var bv = it.cats.map(function () { return 0; }), bk = it.keep || [];
+      bk.forEach(function (i) { bv[i] = it.vals[i]; });
+      PV.show(sc, head + STAGE.say(it.say) + (it.data || '') + '<div class="partbox" id="bg"></div><div style="text-align:right"><button class="trade" id="bsk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawB = function () { $('#bg').innerHTML = PV.bars(it.cats, bv, { set: true, pic: it.pic, top: it.top });
+        $$('[data-bc]').forEach(function (g) { g.onclick = function () { var p = g.dataset.bc.split(',').map(Number); if (bk.indexOf(p[0]) >= 0) return; bv[p[0]] = bv[p[0]] === p[1] ? p[1] - 1 : p[1]; STAGE.tone([[480 + bv[p[0]] * 40, .04, .06, 'sine']]); drawB(); }; }); };
+      $('#bsk').onclick = function () { var ok = bv.every(function (v, i) { return v === it.vals[i]; }); finish(ok, bv.join(','), $('#bsk'), it.why); };
+      drawB(); return;
+    }
+    if (it.kind === 'shapes') {   /* tap the shape that fits */
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partrow">' + it.opts.map(function (o, i) { return '<button class="card" data-sh="' + i + '">' + PV.poly(PV.SHP[o], { fill: '#fffdf5' }) + '</button>'; }).join('') + '</div>');
+      $$('[data-sh]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.sh, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
+      return;
+    }
+    if (it.kind === 'trace') {   /* tap every side (or corner) to count it; Check */
+      var tm = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="tb"></div><p class="tcount" id="tc">0</p><div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">Done counting</button></div>');
+      var drawT = function () { $('#tb').innerHTML = PV.poly(it.pts, { tap: it.what, marked: tm }); $('#tc').textContent = tm.length + ' ' + it.what + (tm.length === 1 ? '' : 's');
+        $$('[data-tp]').forEach(function (g) { g.onclick = function () { var i = +g.dataset.tp; if (tm.indexOf(i) >= 0) tm = tm.filter(function (x) { return x !== i; }); else tm.push(i); STAGE.tone([[520 + tm.length * 60, .04, .06, 'sine']]); drawT(); }; }); };
+      $('#trk').onclick = function () { finish(tm.length === it.pts.length, tm.length, $('#trk'), it.why); };
+      drawT(); return;
+    }
+    if (it.kind === 'dots') {   /* tap dots to make the corners of a shape; Check */
+      var dp = [], W = 6, H = 4;
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="db"></div><p class="tcount" id="dc">0 corners</p><div class="hopbtns"><button class="trade" id="dtu">Undo</button> <button class="trade" id="dtk">Check</button></div>');
+      var drawD = function () { var h = '<svg class="dotgrid" viewBox="-10 -10 ' + (W * 40 + 0) + ' ' + (H * 40 + 0) + '">';
+        if (dp.length > 1) h += '<polygon points="' + dp.map(function (p) { return (p[0] * 40) + ',' + (p[1] * 40); }).join(' ') + '" fill="rgba(224,160,48,.35)" stroke="#3a2510" stroke-width="3" stroke-linejoin="round"/>';
+        for (var r = 0; r < H; r++) for (var c = 0; c < W; c++) { var k = -1; dp.forEach(function (p, j) { if (p[0] === c && p[1] === r) k = j; });
+          h += '<g data-dt="' + c + ',' + r + '" style="cursor:pointer"><circle cx="' + c * 40 + '" cy="' + r * 40 + '" r="16" fill="transparent"/><circle cx="' + c * 40 + '" cy="' + r * 40 + '" r="' + (k >= 0 ? 9 : 5) + '" fill="' + (k >= 0 ? '#e0452b' : '#6b5a48') + '"/></g>'; }
+        $('#db').innerHTML = h + '</svg>'; $('#dc').textContent = dp.length + (dp.length === 1 ? ' corner' : ' corners');
+        $$('[data-dt]').forEach(function (g) { g.onclick = function () { var p = g.dataset.dt.split(',').map(Number); if (dp.some(function (q) { return q[0] === p[0] && q[1] === p[1]; })) return; dp.push(p); STAGE.tone([[560, .04, .06, 'sine']]); drawD(); }; }); };
+      $('#dtu').onclick = function () { dp.pop(); drawD(); };
+      $('#dtk').onclick = function () { var bad = false; dp.forEach(function (p, i) { if (PV.line3(dp[(i + dp.length - 1) % dp.length], p, dp[(i + 1) % dp.length])) bad = true; });
+        var m = dp.length, cross = false; for (var i = 0; i < m; i++) for (var j = i + 2; j < m; j++) { if (i === 0 && j === m - 1) continue; if (PV.xseg(dp[i], dp[(i + 1) % m], dp[j], dp[(j + 1) % m])) cross = true; }
+        if (cross && !bad) { finish(false, m, $('#dtk'), 'The sides cross. Go around the edge. Try again.'); return; }
+        var ok = dp.length === it.n && !bad; finish(ok, dp.length, $('#dtk'), bad && dp.length >= 3 ? 'Three dots in a line make one side. Try again.' : it.why); };
+      drawD(); return;
+    }
+    if (it.kind === 'shade') {   /* tap parts to shade them; Check */
+      var on = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partbox" id="pb"></div><div style="text-align:right"><button class="trade" id="shk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawP = function () { $('#pb').innerHTML = PV.part(it.shape, it.n, { shaded: on, tap: true });
+        $$('[data-pt]').forEach(function (g) { g.onclick = function () { var i = +g.dataset.pt, j = on.indexOf(i); if (j >= 0) on = on.filter(function (x) { return x !== i; }); else on.push(i); STAGE.tone([[640, .04, .06, 'sine']]); drawP(); }; }); };
+      $('#shk').onclick = function () { finish(on.length === it.k, on.length, $('#shk'), it.why); };
+      drawP(); return;
+    }
+    if (it.kind === 'equal') {   /* tap the shape that is cut into equal parts */
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="partrow">' + it.opts.map(function (o, i) { return '<button class="card" data-eq="' + i + '">' + PV.part(o[0], o[1], { unequal: o[2] }) + '</button>'; }).join('') + '</div>');
+      $$('[data-eq]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.eq, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
+      return;
+    }
+    if (it.kind === 'three') {   /* add three numbers: tap the two that make a ten first, then the total */
+      var pk = [];
+      PV.show(sc, head + STAGE.say(it.say || 'Tap two that make a ten.') + '<div class="cards three">' + it.nums.map(function (v, i) { return '<button class="card" data-t3="' + i + '"><b class="num">' + v + '</b>' + PV.pieces(0, Math.floor(v / 10), v % 10, 4) + '</button>'; }).join('') + '</div><div id="w"></div>');
+      $$('[data-t3]').forEach(function (b) { b.onclick = function () {
+        if ($('#w').innerHTML || pk.indexOf(+b.dataset.t3) >= 0) return;
+        pk.push(+b.dataset.t3); b.classList.add('pick'); if (pk.length < 2) return;
+        var x = it.nums[pk[0]], y = it.nums[pk[1]];
+        if ((x + y) % 10) { finish(false, x + '+' + y, b, it.whyPair || ('Look at the ones: ' + (x % 10) + ' + ' + (y % 10) + ' is not 10. ' + it.why)); return; }
+        STAGE.tone([[660, .06, .08, 'sine'], [880, .06, .08, 'sine', .07]]);
+        var z = it.nums.filter(function (v, i) { return pk.indexOf(i) < 0; })[0];
+        $('#w').innerHTML = '<div class="num" style="text-align:center">' + x + ' + ' + y + ' = <b style="color:#2e7a3c">' + (x + y) + '</b> &nbsp; ' + (x + y) + ' + ' + z + ' = ?</div><div id="w2"></div>';
+        PV.pad($('#w2'), function (val, el) { finish(val === it.n, val, el, it.why); });
+      }; });
+      return;
+    }
+    if (it.kind === 'story') {   /* a word problem: read it, choose add or take away, then solve */
+      PV.show(sc, head + STAGE.say(it.say || 'Read it. Add or take away?') + '<div class="story">' + (it.pic ? '<img src="' + it.pic + '" alt="">' : '') + '<div>' + it.lines.map(function (l) { return '<p>' + (quiet ? l.replace(/<\/?b>/g, '') : l) + '</p>'; }).join('') + '</div></div>' +
+        '<div class="opbtns"><button class="pk" data-op="+">+ Add</button><button class="pk" data-op="-">− Take away</button></div><div id="w"></div>');
+      $$('[data-op]').forEach(function (b) { b.onclick = function () {
+        if ($('#w').innerHTML) return;
+        var ok = b.dataset.op === it.op; b.classList.add(ok ? 'pick' : 'nope');
+        if (!ok) { finish(false, b.dataset.op, b, it.whyOp || it.why); return; }
+        STAGE.tone([[660, .06, .08, 'sine']]);
+        $('#w').innerHTML = '<div class="num" style="text-align:center">' + it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ?</div><div id="w2"></div>';
+        PV.pad($('#w2'), function (val, el) { finish(val === it.n, val, el, it.why); });
+      }; });
+      return;
+    }
+    if (it.kind === 'pick') {   /* choose the reason: big text buttons */
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="picks">' + it.opts.map(function (o, i) { return '<button class="pk" data-c="' + i + '">' + o + '</button>'; }).join('') + '</div>');
+      $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
+      return;
+    }
+    if (it.kind === 'who' || it.kind === 'compare') {
+      var cards = it.kind === 'who' ? it.opts.map(function (o, i) { return '<button class="card" data-c="' + i + '">' + (o.pic ? '<img src="' + o.pic + '" alt="' + o.name + '">' : '') + '<small>' + o.name + ' says</small><b>' + o.say + '</b></button>'; })
+        : it.opts.map(function (n, i) { return '<button class="card" data-c="' + i + '"><b class="num">' + n + '</b></button>'; });
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="cards" style="margin-top:14px">' + cards.join('') + '</div>');
+      $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
+      return;
+    }
+    if (it.kind === 'sign') {   /* tap <, = or > between two numbers */
+      var pa = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.a).concat([6])) + '</div>' : '', pb = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.b).concat([6])) + '</div>' : '';
+      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp"><div>' + pa + '<b class="num">' + it.a + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + it.b + '</b></div></div>');
+      var want = it.a > it.b ? '>' : it.a < it.b ? '<' : '=';
+      $$('[data-g]').forEach(function (b) { b.onclick = function () { var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, PV.whyCmp(it.a, it.b)); }; });
+      return;
+    }
+    if (it.kind === 'rank') {   /* tap the numbers from smallest to biggest */
+      var got = [], sorted = it.nums.slice().sort(function (x, y) { return x - y; });
+      PV.show(sc, head + STAGE.say(it.say || 'Tap from <em>smallest</em> to <em>biggest</em>.') + '<div class="cards" id="rk">' + it.nums.map(function (n, i) { return '<button class="card" data-r="' + i + '"><b class="num">' + n + '</b><small class="rk"></small></button>'; }).join('') + '</div><div class="slipline" id="rl"></div>');
+      $$('[data-r]').forEach(function (b) { b.onclick = function () {
+        if (b.classList.contains('pick')) return; got.push(it.nums[+b.dataset.r]); b.classList.add('pick'); $('.rk', b).textContent = '#' + got.length;
+        $('#rl').innerHTML = got.map(function (n) { return '<span class="sl full" style="display:inline-grid;place-items:center">' + n + '</span>'; }).join('<b>&lt;</b>');
+        if (got.length === it.nums.length) { var ok = got.join() === sorted.join(); finish(ok, got, b, ok ? '' : 'Compare hundreds first, then tens. In order: <b>' + sorted.join(' &lt; ') + '</b>.'); }
+      }; });
+      return;
+    }
+    if (it.kind === 'make') {   /* make the biggest or smallest number from 3 digit cards */
+      var dg = it.digits.slice(), used = [], line = [];
+      PV.show(sc, head + STAGE.say(it.say) + '<div id="w"></div>');
+      var drawM = function () {
+        $('#w').innerHTML = '<div class="chartwrap"><div class="chart">' + PV.PLACE.map(function (p, i) { return '<div class="pl' + (i === line.length ? ' cur' : '') + '"><small>' + p + '</small><b>' + (line[i] == null ? '' : line[i]) + '</b></div>'; }).join('') + '</div>' +
+          '<div class="tiles">' + dg.map(function (d, i) { return '<button class="tile" data-i="' + i + '"' + (used.indexOf(i) >= 0 ? ' disabled' : '') + '>' + d + '</button>'; }).join('') + '<button class="tile" data-i="x" aria-label="start again">↺</button></div>' +
+          '<div class="st-nav" style="justify-content:center"><button class="st-go" id="mkck">Check</button></div></div>';
+        $$('[data-i]', $('#w')).forEach(function (b) { b.onclick = function () { if (b.dataset.i === 'x') { used = []; line = []; drawM(); return; } if (line.length >= 3) return; used.push(+b.dataset.i); line.push(dg[+b.dataset.i]); drawM(); }; });
+        $('#mkck').onclick = function (e) { if (line.length < 3) { PV.info('Use all three cards.'); return; } var v = +line.join(''); finish(v === it.n && line[0] !== 0, v, e.currentTarget, it.why); };
+      };
+      drawM(); return;
+    }
+    if (it.kind === 'hop') {   /* count up on a number line with +10 and +1 hops from it.from to it.to, then say how far */
+      var at = it.from, hops = [];
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="hl"></div><div class="hopbtns"><button class="trade" data-h="10">Hop +10</button><button class="trade" data-h="1">Hop +1</button><button class="trade brk" data-h="u">Undo</button></div><div id="w"></div>');
+      var drawH = function () {
+        $('#hl').innerHTML = PV.hopline(it.from, it.to, at, hops);
+        if (at === it.to && !$('#w').innerHTML) { if (!quiet) PV.info('You landed on ' + it.to + '! How far did you hop?'); PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('Add your hops: <b>' + it.n + '</b>.')); }); }
+        if (at > it.to && !quiet) PV.info('Too far! Undo a hop.');
+      };
+      $$('[data-h]').forEach(function (b) { b.onclick = function () { if (at === it.to) return; var h = b.dataset.h; if (h === 'u') { if (hops.length) at -= hops.pop(); } else { hops.push(+h); at += +h; STAGE.tone([[500 + hops.length * 30, .06, .08, 'sine']]); } drawH(); }; });
+      drawH(); return;
+    }
+    if (it.kind === 'pad') {
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + (it.show || '') + '</div><div id="w"></div></div>');
+      /* outside the check, answer by acting on the picture (tap the rows, the clock, the graph) instead of the keypad */
+      if (it.act && !quiet && PV.act[it.act]) { PV.act[it.act](it, $('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); }); return; }
+      PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); });
+      return;
+    }
+    if (it.kind === 'digits') {   /* tap the digit that is worth it.worth */
+      var ds = String(it.num).split('');
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="digits">' + ds.map(function (c, i) { return '<button class="dg" data-d="' + i + '">' + c + '</button>'; }).join('') + '</div>' +
+        '<div class="digits lab">' + PV.PLACE.slice(3 - ds.length).map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</div>');
+      $$('[data-d]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.d, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
+      return;
+    }
+    if (it.kind === 'stretch') {   /* fill the slip ___ + ___ + ___ from worth tiles */
+      var a3 = PV.hto(it.n), want = a3.map(function (d, i) { return d * [100, 10, 1][i]; }).filter(function (x) { return x; }), tiles = [];
+      a3.forEach(function (d) { if (!d) return; [d, d * 10, d * 100].forEach(function (x) { if (tiles.indexOf(x) < 0) tiles.push(x); }); });
+      tiles.sort(function () { return Math.random() - .5; });
+      var slot = want.map(function () { return null; });
+      PV.show(sc, head + STAGE.say(it.say || ('Stretch <em>' + it.n + '</em>.')) + (it.show || '<div class="num" style="text-align:center">' + it.n + '</div>') + '<div id="w"></div>');
+      var drawS = function () {
+        $('#w').innerHTML = '<div class="slipline">' + slot.map(function (x, i) { return '<button class="sl' + (x == null ? '' : ' full') + '" data-s="' + i + '">' + (x == null ? '?' : x) + '</button>'; }).join('<b>+</b>') + '</div>' +
+          '<div class="tiles">' + tiles.map(function (x) { return '<button class="tile" data-v="' + x + '"' + (slot.indexOf(x) >= 0 ? ' disabled' : '') + '>' + x + '</button>'; }).join('') + '</div>' +
+          '<div class="st-nav" style="justify-content:center"><button class="st-go" id="slck">Check</button></div>';
+        $$('[data-s]', $('#w')).forEach(function (b) { b.onclick = function () { slot[+b.dataset.s] = null; drawS(); }; });
+        $$('[data-v]', $('#w')).forEach(function (b) { b.onclick = function () { var k = slot.indexOf(null); if (k < 0) return; slot[k] = +b.dataset.v; STAGE.tone([[600, .05, .08, 'sine']]); drawS(); }; });
+        $('#slck').onclick = function (e) {
+          if (slot.indexOf(null) >= 0) { PV.info('Fill every part.'); return; }
+          var ok = slot.slice().sort(function (x, y) { return x - y; }).join() === want.slice().sort(function (x, y) { return x - y; }).join(), why = '';
+          if (!ok) { for (var i = 0; i < 3; i++) { var wi = a3[i] * [100, 10, 1][i]; if (wi && slot.indexOf(wi) < 0) { why = 'The ' + a3[i] + ' is in the ' + PV.PLACE[i] + '. It is worth <b>' + wi + '</b>.'; break; } }
+            why += ' ' + it.n + ' = ' + want.join(' + ') + '.'; }
+          finish(ok, slot.slice(), e.currentTarget, why);
+        };
+      };
+      drawS(); return;
+    }
+    /* chart answers: read, words, order, trade, more10, count10 */
+    var places = it.places || 3, show = it.show || '';
+    if (it.kind === 'read') show = '<div class="picbox">' + PV.pieces(it.v[0], it.v[1], it.v[2], it.u || 9) + '</div>';
+    PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + show + '</div><div id="w"></div></div>');
+    var ch = PV.chart($('#w'), places, function (val, d, el) {
+      var ok = val === it.n; if (!ok && !quiet) { var a = String(it.n).padStart(places, '0'); d.forEach(function (x, i) { if (x !== a[i]) ch.mark(i); }); }
+      finish(ok, val, el, it.why || PV.whyNum(it.n, val));
+    });
+  };
+  PV.lock = function () { $$('#w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
+
+  /* PRACTICE LADDER: levels [{name, n, gen()}]; a miss explains, then a fresh item at the same level (at most 2 fresh items a slot) */
+  PV.ladder = function (sc, levels, done) {
+    var li = 0, k = 0, fresh = 0, total = levels.reduce(function (s, l) { return s + l.n; }, 0), count = 0;
+    var one = function () {
+      if (li >= levels.length) { done(); return; }
+      var L = levels[li], it = L.gen(k), tries = 0;
+      while (tries++ < 8 && JSON.stringify(it) === JSON.stringify(window.__ai)) it = L.gen(k);   /* never the same item twice in a row */
+      var head = '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">' + L.name + '<span class="lvl">' + (count + 1) + ' of ' + total + '</span></p>';
+      PV.ask(sc, it, 'learn', function (ok) {
+        if (!ok) PV.log.practiceMiss++;
+        if (ok || fresh >= 2) { fresh = 0; k++; count++; if (k >= L.n) { li++; k = 0; } }
+        else fresh++;
+        one();
+      }, { head: head });
+    };
+    one();
+  };
+
+  /* CHECK: 6 items, no hints, no live feedback; pass at 5 of 6; a fail shows what slipped and gives set B. */
+  PV.check = function (sc, makeSet, done) {
+    var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
+      do { set = mk0(); t++; } while (t < 12 && set.some(function (x, i) { return i && J(x) === J(set[i - 1]); })); return set; };
+    var run = function (set, which) {
+      var i = 0, res = [];
+      var one = function () {
+        if (i >= set.length) { STAGE.quiet(false); after(res, which); return; }
+        var head = '<p style="margin:0 0 4px;font-weight:800;color:#3550a0">On your own · ' + (i + 1) + ' of ' + set.length + '</p>';
+        PV.ask(sc, set[i], 'check', function (ok, it, ans) { res.push({ ok: ok, it: it, ans: ans }); i++; one(); }, { head: head });
+      };
+      one();
+    };
+    var after = function (res, which) {
+      var right = res.filter(function (r) { return r.ok; }).length, pass = right >= res.length - 1;
+      PV.log['check' + which] = right;
+      var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.short || r.it.say).replace(/<[^>]+>/g, '') + ' → <b>' + (r.it.ansText != null ? r.it.ansText : r.it.n) + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
+      PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
+        (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>'));
+      if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]); PV.next('Finish', function () { done(which === 'A' ? 3 : 2); }); }
+      else if (which === 'A') PV.next('Try a new set', function () { run(makeSet(), 'B'); });
+      else PV.next('Finish', function () { done(1); });
+    };
+    run(makeSet(), 'A');
+  };
+})();

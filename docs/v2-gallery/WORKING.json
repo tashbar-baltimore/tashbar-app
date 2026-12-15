@@ -1,0 +1,33 @@
+{
+ "note": "Hand-kept rows for work the git board cannot see in detail (lesson by lesson). Update your row when you start, at each step, and when you finish. build-site.py shows them on the gallery home with the git activity.",
+ "rows": [
+  {
+   "area": "Extras (electives, trades, life skills)",
+   "what": "Deepen Woodshop 1-7 and Canteen Crew 2 to the full-lesson standard: 12-15 practice items in 3 levels, a 6-item check (pass 5 of 6, a new set after a miss), 4+ mixed review, 2 worked examples, pictures on every screen",
+   "who": "03 App (branch claude/charming-shannon-e36b4o)",
+   "status": "Working: reading sample on the new stage (\"Prove it\", Grades 2-4, comprehension rooms): plan the reading world kit, rebuild one lesson. Hammer scene sample waits for art order EX-WOOD-9..18.",
+   "since": "2026-12-14"
+  },
+  {
+   "area": "Extras (electives, trades, life skills)",
+   "what": "Canteen Crew lessons 1, 3-6 (new, built to the standard)",
+   "who": "03 App",
+   "status": "Next, after the deepening",
+   "since": "2026-12-14"
+  },
+  {
+   "area": "2.0 gallery",
+   "what": "Live pictures of every K Numbers round (Units 1-8); then the 2.0 comprehension Review Rooms and the Royal Road join the gallery",
+   "who": "03 App",
+   "status": "Working",
+   "since": "2026-12-14"
+  },
+  {
+   "area": "2.0 Grade 2 Math (from 1.0)",
+   "what": "Place Value unit (4 lessons) on the shared stage, then add/subtract within 100 and 1,000",
+   "who": "06 (branch claude/intelligent-lovelace-7ril24)",
+   "status": "Working: Lesson 1 sample built and played (both sizes); fresh review next, then Lesson 2",
+   "since": "2026-12-14"
+  }
+ ]
+}

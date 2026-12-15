@@ -1,0 +1,29 @@
+{"reviewer":"fresh","date":"2026-12-14","lessons":{
+"add4":{"scores":{"skill":5,"teaching_order":3,"correctness":2,"explanations":3,"ladder":4,"hands_on":4,"check":4,"reading":4,"appeal":4},"overall":3,
+"findings":[
+"add4.js:76 (we2 'Who's right?'): Dovid's answer is 6134 but the why says 'Dovid wrote 6, 13, 14 side by side', which would read 61314. 6134 is 6, 13, 4. The explanation does not match the answer shown. Fix: 'Dovid wrote 6, 13 and 4 side by side' (or change his answer to 61314) and say 14 ones is 1 tray and 4 ones.",
+"add4.js:108-109 (mixed): items 1 and 2 use the same a and b (diff a - b, then 'Eli has a cups, gives b away'). The second item is the first one again with the answer already known. Fix: draw a second pair for the story.",
+"add4.js:37 (hookb): a two-trade build (245 + 178) is asked in the hook before any teaching; the lesson has no I do yet. Fix: make the hook a look-only story or a no-trade add, and keep the two-trade build for we1.",
+"add4.js:23-25 (levels): Level 1 'add, trade ones' item 1 uses pair(0), which needs no trade (mislabeled); Level 3 'on paper' includes the in-your-head hund() item. Fix: use pair(1) for all of Level 1 or rename the levels.",
+"add4.js:100 (oops) is right on math. The distractor 'He took away.' is a decoy that is simply absent (CLAUDE.md rule). Fix: use 'He wrote 1 + 6 + 5 wrong' or 'He traded ones but not trays'.",
+"add4.js:68 (teach3): 'trade the ten', 'trade the hundred' mix words with tray/box used everywhere else. Fix: 'trade a tray', 'trade a box'.",
+"Verified right: pair() always gives sum 223-899 with the stated trade kind; why() right for no trade, ones only, ones and tens; hund() max 999; all fixed sums (423, 623, 700, 541, 726, 82, 520) correct."]},
+"sub2":{"scores":{"skill":5,"teaching_order":3,"correctness":1,"explanations":4,"ladder":4,"hands_on":4,"check":2,"reading":4,"appeal":4},"overall":2,
+"findings":[
+"sub2.js:110,112 (mixed): c = 200-689 and e = 100-399 are added with places:3. When c is 6xx and e is 3xx the sum can reach 1,088 (about 1 in 50 runs), which is over 999 and cannot be typed in 3 places. Fix: e = R(1,3)*100 ... and cap c at 5xx, or pick e so that c + e <= 999.",
+"sub2.js:24-25,83,29 (I.check, used in we4, Level 3 item 2 and the NO-HINT check item 5): the screen prints 'We said 645 - 281 = 364', and the answer to type (645) is written in that same line. The check item hands out its own answer. Fix: show only 'd + b = ?' with no 'We said' line, or hide the starting number.",
+"sub2.js:42 (hookb) says 'Break a box!' before the break was taught, and it is a pre-teach build. Fix: ask a look-only question here and keep the build for we1.",
+"sub2.js:28 (Level 1 'break a tray'): item 1 comes from pair(0), no break at all (mislabeled). Fix: pair(1) for all four.",
+"sub2.js:85-89,102 (big, oops): 500 - 235 and 600 - 245 have two zeros (break a box, then a tray, from a zero ones place), but only 403 - 158 (one zero in the tens place) is taught. Fix: add one line in teach2 that 500 is 5 boxes, 0 trays, 0 ones, or start the big moment with 427 - 75.",
+"sub2.js:98-99 (big2): three-number add (235 + 128 + 64) is not taught. Fix: 'How many went out in the first two orders?' (363) then add 64 on a second screen.",
+"sub2.js:103: distractor 'He added.' is a decoy that is simply absent. Fix: 'He broke a box he did not need to.'",
+"Verified right: pair() kinds 0-3 all give a - b >= 100, 3 digits, no negatives; kind 3 always has 0 tens and ones too few, and why() handles it (10 trays, then N ones, 9 tens, a-1 boxes); the ones-and-tens-both-break case is not generated for kinds 0-2 but the generic why() would be right; all fixed sums (352, 245, 381, 175, 364, 265, 137, 73, 427, 355) correct."]},
+"word2":{"scores":{"skill":5,"teaching_order":4,"correctness":4,"explanations":3,"ladder":4,"hands_on":3,"check":4,"reading":4,"appeal":3},"overall":4,
+"findings":[
+"word2.js:12-14 (calc): the why for every generated story is the same generic line ('Trade when you pass 9', 'Break when there are too few') and never shows the actual digits, so a boy who missed 537 - 289 learns nothing about where he slipped, and 'Break' is printed even when no break was needed. Fix: reuse why() from add4/sub2 in calc.",
+"word2.js:84-104 (big): 'make your own story' is 3 taps of a menu (3 starts x 2 ops x 3 amounts) and one keypad answer, twice. A wrong answer shows only the calc line; no wrong move shows a real result. Under the 2-minute, 5-step standard. Fix: let him pick a thing and name from a list, and add a build or number-line that shows his answer against the story (does it make sense?).",
+"word2.js:27 (Level 2 'two people'): the 4th item story('sep') has one person, mislabeled. Fix: story('cmp') or rename.",
+"word2.js:108 (oops): option 'He forgot to trade.' contradicts nothing, but 'He added wrong.' is false by the why itself. Fine as a distractor, but the Fix item why ('7 take 9? Break a box') should say '7 tens take 9 tens'.",
+"word2.js:11 (nums): verified: add a+b <= 899, subtract a-b >= 100, no zeros in ones, all positive; 'cmp' always has the first name bigger. mixed c+10 <= 799. All fixed sums (621, 36, 245, 363, 67, 264, 722, 350, 280, 71) correct.",
+"word2.js:60-69: teaching covers 'in all', 'how many more', 'make sense'. Join and separate stories (Level 1, check 1 and 2) rely on Unit 2 and have no teach screen here; acceptable as review, but add a line in the hook screen."]}
+}}
