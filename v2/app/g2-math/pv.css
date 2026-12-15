@@ -149,7 +149,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 
 /* the story's real-object photo beside the instruction (PV.run photos) */
 .st-photo{width:132px;height:92px;object-fit:cover;border-radius:14px;flex:none;box-shadow:0 3px 8px rgba(0,0,0,.22);border:3px solid #fff}
-@media (max-width:700px){.st-photo{width:76px;height:56px;border-radius:10px;border-width:2px}}
+@media (max-width:700px){.st-photo{width:64px;height:50px;border-radius:10px;border-width:2px}.st-cmd:has(.st-photo){gap:8px}.st-cmd:has(.st-photo) h1{font-size:23px;min-width:0;overflow-wrap:break-word}}
 .tkrow.tapme{cursor:pointer;border-radius:30px;transition:background .15s}.tkrow.tapme:hover{background:#fff1cc}.tkrow.on{background:#d9f2dc}.tkrow.on .tk{background:#2e7a3c}
 .actbox{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px}
 .tok-pic .tk{background:var(--tok) center/88% no-repeat #fff8e6;border:3px solid #e3cf9e;border-radius:14px}.tok-pic .tk,.tok-pic .tkb,.tok-pic .partshow .tk{width:62px;height:62px}@media (max-width:700px){.tok-pic .tk,.tok-pic .tkb,.tok-pic .partshow .tk{width:31px;height:31px;border-width:2px;border-radius:8px}.tok-pic .tkrow{gap:6px}.tok-pic .tkarr{gap:6px}}

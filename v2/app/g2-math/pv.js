@@ -235,7 +235,7 @@
   PV.resultOf = function (it, ans) {
     var unit = it.cm ? ' cm' : ' inches';
     switch (it.kind) {
-      case 'build': return 'You packed ' + ans + '. The order is ' + it.n + '.';
+      case 'build': return it.est ? 'You built ' + ans + '. The estimate is ' + it.n + '.' : 'You packed ' + ans + '. The order is ' + it.n + '.';
       case 'round': return it.v + ' is ' + Math.abs(it.v - ans) + ' from ' + ans + ', but ' + Math.abs(it.v - it.n) + ' from ' + it.n + '.';
       case 'deal': return ans && ans.length ? 'Your plates: ' + ans.join(', ') + '. ' + (ans.every(function (v) { return v === ans[0]; }) ? '' : 'Not fair yet.') : '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';

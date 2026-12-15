@@ -5,7 +5,7 @@
    nothing is wider than the screen; the Done screen shows what he made. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
-const LESSONS = [{ page: 'g3-math/times1', minPaid: 27, product: 4 }, { page: 'g3-math/times2', minPaid: 27, product: 4 }, { page: 'g3-math/times3', minPaid: 27, product: 4 }, { page: 'g3-math/times4', minPaid: 27, product: 4 }, { page: 'g3-math/div1', minPaid: 27, product: 4 }, { page: 'g3-math/div2', minPaid: 27, product: 4 }, { page: 'g3-math/times5', minPaid: 27, product: 4 }, { page: 'g3-math/est1', minPaid: 27, product: 4 }, { page: 'pv1', minPaid: 29, product: 3 }, { page: 'pv2', minPaid: 29, product: 5 }, { page: 'pv3', minPaid: 27, product: 2 }, { page: 'pv4', minPaid: 28, product: 4 }, { page: 'add1', minPaid: 29, product: 3 }, { page: 'sub1', minPaid: 29, product: 3 }, { page: 'add2', minPaid: 28, product: 3 }, { page: 'word1', minPaid: 27, product: 6 }, { page: 'add3', minPaid: 28, product: 3 }, { page: 'add4', minPaid: 28, product: 3 }, { page: 'sub2', minPaid: 28, product: 3 }, { page: 'word2', minPaid: 27, product: 2 }, { page: 'money1', minPaid: 28, product: 3 }, { page: 'money2', minPaid: 28, product: 3 }, { page: 'time1', minPaid: 28, product: 3 }, { page: 'len1', minPaid: 28, product: 3 }, { page: 'frac1', minPaid: 28, product: 3 }, { page: 'geo1', minPaid: 28, product: 4 }, { page: 'data1', minPaid: 28, product: 3 }, { page: 'num1', minPaid: 28, product: 3 }, { page: 'num2', minPaid: 28, product: 3 }, { page: 'len2', minPaid: 28, product: 3 }];
+const LESSONS = [{ page: 'g3-math/times1', minPaid: 27, product: 4 }, { page: 'g3-math/times2', minPaid: 27, product: 4 }, { page: 'g3-math/times3', minPaid: 27, product: 4 }, { page: 'g3-math/times4', minPaid: 27, product: 4 }, { page: 'g3-math/div1', minPaid: 27, product: 4 }, { page: 'g3-math/div2', minPaid: 27, product: 4 }, { page: 'g3-math/times5', minPaid: 27, product: 4 }, { page: 'g3-math/est1', minPaid: 27, product: 4 }, { page: 'g3-math/est2', minPaid: 27, product: 4 }, { page: 'pv1', minPaid: 29, product: 3 }, { page: 'pv2', minPaid: 29, product: 5 }, { page: 'pv3', minPaid: 27, product: 2 }, { page: 'pv4', minPaid: 28, product: 4 }, { page: 'add1', minPaid: 29, product: 3 }, { page: 'sub1', minPaid: 29, product: 3 }, { page: 'add2', minPaid: 28, product: 3 }, { page: 'word1', minPaid: 27, product: 6 }, { page: 'add3', minPaid: 28, product: 3 }, { page: 'add4', minPaid: 28, product: 3 }, { page: 'sub2', minPaid: 28, product: 3 }, { page: 'word2', minPaid: 27, product: 2 }, { page: 'money1', minPaid: 28, product: 3 }, { page: 'money2', minPaid: 28, product: 3 }, { page: 'time1', minPaid: 28, product: 3 }, { page: 'len1', minPaid: 28, product: 3 }, { page: 'frac1', minPaid: 28, product: 3 }, { page: 'geo1', minPaid: 28, product: 4 }, { page: 'data1', minPaid: 28, product: 3 }, { page: 'num1', minPaid: 28, product: 3 }, { page: 'num2', minPaid: 28, product: 3 }, { page: 'len2', minPaid: 28, product: 3 }];
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] };
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2g2pv-'));
@@ -29,7 +29,7 @@ module.exports = async function (browser) {
       const st = await pg.evaluate(() => ({ pv: window.__pv, ai: window.__ai, big: window.__big, next: !!document.querySelector('#next'), fb: (document.querySelector('#fb') || {}).className || '',
         h1: (document.querySelector('.st-cmd h1') || {}).textContent || '', head: (document.querySelector('main p') || {}).textContent || '', wide: document.documentElement.scrollWidth > innerWidth + 1 }));
       if (process.env.G2SHOTS && key0(st) !== last) await pg.screenshot({ path: `${process.env.G2SHOTS}/${page}-${w}-${String(step).padStart(3, '0')}-${st.pv.id}.png`, fullPage: true });
-      if (st.wide) wide = true;
+      if (st.wide && !wide) wide = st.pv.id;
       st.h1.split(/[.!?]/).forEach(s => { if (s.trim().split(/\s+/).filter(Boolean).length > 8) long.add(s.trim()); });
       if (st.pv && st.pv.done) break;
       const key = st.pv.id + st.h1 + st.next + st.fb + st.head; if (key === last) { if (++same > 8) { bad(`stuck at ${st.pv.id} (${w}px)`); break; } } else same = 0; last = key;
@@ -130,7 +130,7 @@ module.exports = async function (browser) {
       if (!r.end.done) { bad(`did not reach Done (${tag})`); continue; }
       out.oks.push(`G2 ${L.page} reaches Done (${tag}), ${r.end.stars} stars`);
       if (r.long.size) bad('instruction sentences over 8 words: ' + [...r.long].slice(0, 3).join(' | '));
-      if (r.wide) bad(`wider than the screen (${tag})`);
+      if (r.wide) bad(`wider than the screen at ${r.wide} (${tag})`);
       if (r.end.log.product.length !== L.product) bad(`the Done screen should show ${L.product} things he made, shows ${r.end.log.product.length}`);
       const s = r.end.s, expect = s.firstTry * 10 + Math.floor(s.bestStreak / 10) * 100;
       if (!miss && s.cents !== expect) bad(`money ${s.cents} cents, expected ${expect} from ${s.firstTry} first-try answers`);
