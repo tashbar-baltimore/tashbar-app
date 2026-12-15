@@ -243,3 +243,12 @@ Why: gate 2 reviews 5 and 6 still score the look 2. Their named flaws are the co
 - THE JAMMED LOCK (fun): at the 10th and 15th lock of a door a wrong key is stuck in the lock with its word ("Stuck in the lock: dusts"); he sees why it does not fit and picks the ending that does. Same right answer and pay; only the scene and plaque change.
 - The first 3 locks are calm wins (Yesterday, Right now, Yesterday); more sentence shapes, each fits only one tense; never the same shape twice running; no word back within 8 locks.
 - The sentence is a brass plaque above the door (3D hall only); a phone gets three big keys under the door.
+
+## 3.1: picture order 3 (2026-12-15): Reb Shimon and a real lantern
+Why: gate 2 review 8 (D5, look): Reb Shimon is never in the hall, and the lanterns are pale boxes with white bulbs. Until these arrive the hall uses the shared 3D guide model (`game-guide`) and the code-built lantern. Ordered by email to the image account.
+
+| # | File | What and where | Size | Used | Prompt |
+|---|---|---|---|---|---|
+| 8 | `game-tower-keeper-1` | Reb Shimon, the Keeper, standing calm by the door | 768 x 1536, transparent | full figure, three-quarter view facing right | "A warm painted storybook illustration of a kind elderly Jewish man, the keeper of an old tower: a full white beard, a black hat, a long modest dark coat, holding a large brass key ring at his side, standing calmly, full figure, three-quarter view facing right, soft warm light, on a transparent background. No text, no symbols." |
+| 9 | `game-tower-keeper-2` | Reb Shimon cheering (a streak, the door opens) | 768 x 1536, transparent | same man, same clothes, one hand raised in joy | "The same kind elderly Jewish man (full white beard, black hat, long modest dark coat, brass key ring), smiling broadly with one hand raised in joy, full figure, three-quarter view facing right, same painted storybook style and light, transparent background. No text, no symbols." |
+| 10 | `game-tower-lantern-1` | A brass wall lantern beside the door, its flame lit | 512 x 768, transparent | straight-on, hung on the wall | "A straight-on painting of an old ornate brass wall lantern with clear glass panes and a warm glowing candle flame inside, hanging from a short curved bracket, painted storybook style matching a warm sandstone hall, transparent background. No crosses or cross shapes in the frame or bracket, no text." |
