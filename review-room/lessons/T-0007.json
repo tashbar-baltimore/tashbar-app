@@ -4,7 +4,7 @@
  "NOTE": "Grade 6 step of the 'Prove it with the text' ladder (RL.x.1). He reads chapter 1 of the library mystery The Beacon and the Locked Archive as a reporter. Most questions are pick-and-prove: he picks the claim the text supports, then taps the exact words that prove it. Some claims are said outright, most are inferred.",
  "meta": {
   "jobId": "T-0007",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -195,8 +195,8 @@
     "q": "How do Eli and Akiva see the job differently?",
     "choices": [
      "Eli is thrilled; Akiva wants it done with great care",
-     "Eli is afraid; Akiva is thrilled",
-     "Both boys just want to finish the job as fast as they can"
+     "Eli wants to be careful; Akiva wants to hurry",
+     "Both boys are thrilled to open the room"
     ],
     "answer": "Eli is thrilled; Akiva wants it done with great care",
     "proof": [
@@ -216,8 +216,8 @@
      "q": "How do Moshe and Dani see the trip differently?",
      "choices": [
       "Moshe is thrilled; Dani wants it planned with care",
-      "Moshe is worried; Dani is thrilled",
-      "Both just want the trip to be over"
+      "Moshe wants to be careful; Dani wants to hurry",
+      "Moshe and Dani are both thrilled"
      ],
      "answer": "Moshe is thrilled; Dani wants it planned with care",
      "proof": [
@@ -315,8 +315,8 @@
     "q": "What has been going on in this room that nobody knew about?",
     "choices": [
      "Someone secretly keeps coming in the same way",
-     "The custodian sweeps the whole floor every week",
-     "Mice have been running across the floor"
+     "The custodian swept the whole floor last week",
+     "Someone walked the path once, long ago"
     ],
     "answer": "Someone secretly keeps coming in the same way",
     "proof": [
@@ -409,7 +409,7 @@
     "choices": [
      "It matches the candy Reb Feivel gave him",
      "It smells like the cold stone of the basement",
-     "It is as clean as the seat of the chair"
+     "Benny dropped it himself on the way in"
     ],
     "answer": "It matches the candy Reb Feivel gave him",
     "proof": [
@@ -457,7 +457,7 @@
    "ask": {
     "q": "Why does Benny keep his clue to himself?",
     "choices": [
-     "He wants to solve the whole case alone and get the credit",
+     "Rabbi Rosen told the boys to treat the papers with great care",
      "He is new and does not feel sure enough to speak up yet",
      "He thinks the wrapper is only trash"
     ],
@@ -657,6 +657,22 @@
      "kind": "inferred from two clues, independent",
      "proofAll": true,
      "partNote": "Good. Now find the other piece."
+    },
+    {
+     "q": "Which one does the story say right out?",
+     "choices": [
+      "Mr. Lowy said he did not touch the becher.",
+      "Reb Yisroel wanted the becher to look its best.",
+      "Reb Yisroel took the becher without asking."
+     ],
+     "answer": "Mr. Lowy said he did not touch the becher.",
+     "proof": [
+      "Mr. Lowy, who cleaned the shul, said he had not touched it."
+     ],
+     "slot": "out",
+     "label": "Said outright",
+     "icon": "glass",
+     "kind": "outright, independent"
     }
    ]
   },
@@ -701,12 +717,50 @@
     ],
     "answer": "Surprised there are so few",
     "proof": [
-     "That's all?"
+     [
+      "\"Four lines?\" said Dovi."
+     ],
+     [
+      "\"That's all?\""
+     ]
     ],
     "slot": "feel",
     "label": "How Dovi feels",
     "icon": "who",
-    "kind": "inferred: feeling"
+    "kind": "inferred: feeling",
+    "proofAll": true,
+    "partNote": "Good. Now find the other thing Dovi says."
+   },
+   {
+    "q": "What does the story say outright about Reb Shimon's day?",
+    "choices": [
+     "Only a few lines were done by evening.",
+     "He is the most careful sofer in town.",
+     "He never makes a single mistake."
+    ],
+    "answer": "Only a few lines were done by evening.",
+    "proof": [
+     "By six o'clock he had written only four lines."
+    ],
+    "slot": "out",
+    "label": "Said outright",
+    "icon": "glass"
+   },
+   {
+    "q": "\"Reb Shimon cares more about being right than being fast.\" Is that said outright or figured out?",
+    "choices": [
+     "Figured out, from how few lines he wrote with no mistakes",
+     "Said outright, when he says it is a good day",
+     "Said outright, when he cuts the quill again"
+    ],
+    "answer": "Figured out, from how few lines he wrote with no mistakes",
+    "proof": [
+     "By six o'clock he had written only four lines.",
+     "Four lines with no mistakes"
+    ],
+    "slot": "apart",
+    "label": "Outright or figured?",
+    "icon": "what"
    }
   ]
  },
@@ -852,7 +906,8 @@
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, shorter hook, Benny hints teach the move, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix applied.",
-   "15 Dec 2026: fresh-review must-fixes applied: two-piece keys (proofAll) on the Eli/Akiva, Benny, drawer, wrapper and Y.S. questions; decoys now come from the texts; siddur page now says what Tefillas HaDerech is for (rebbe to check)."
+   "15 Dec 2026: fresh-review must-fixes applied: two-piece keys (proofAll) on the Eli/Akiva, Benny, drawer, wrapper and Y.S. questions; decoys now come from the texts; siddur page now says what Tefillas HaDerech is for (rebbe to check).",
+   "15 Dec 2026 (2nd review): outright question added to last case; outright and telling-apart questions added to tomorrow; wrong choices in scenes 5, 8, 10, 11 and the scene 5 twin from the page; tomorrow Q2 two proofs."
   ]
  }
 }

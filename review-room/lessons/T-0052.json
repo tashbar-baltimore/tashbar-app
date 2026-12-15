@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4, 'Words and language' room. He reads a whole library letter, Dear Zeidy, from Camp, and fixes each confusing part with the right fix-up: reread (who is he? who is she?), read on (a puzzling line or phrase), or word parts. Each ask is pick and prove. Watch me uses 1.0's own lighthouse lines once; the new case uses 1.0's own bees lines.",
  "meta": {
   "jobId": "T-0052",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -505,7 +505,7 @@
    "alt": "A painted harbor with a wooden dock, small sailboats and a lighthouse far off.",
    "picAfter": true,
    "unseen": true,
-   "text": "Shimon's family went to the harbor. A tugboat, a small strong boat, pushed a huge ship to the dock. Shimon waved to the captain. He waved back from the deck. The ship was unloading its crates of oranges. Then the tugboat gave two loud toots and chugged away to help the next ship.",
+   "text": "Shimon's family went to the harbor. A tugboat, a small strong boat, pushed a huge ship to the dock. Shimon waved to the captain. He waved back from the deck. The ship was unloading its crates of oranges. Workers carried the crates off the ship and onto the dock. Then the tugboat gave two loud toots and chugged away to help the next ship.",
    "asks": [
     {
      "q": "What is a tugboat?",
@@ -548,7 +548,7 @@
      ],
      "answer": "Taking the crates off.",
      "proof": [
-      "The ship was unloading its crates of oranges."
+      "Workers carried the crates off the ship and onto the dock."
      ],
      "slot": "unload",
      "label": "unloading:",
@@ -570,7 +570,7 @@
   "pic": "forest-hiking-path-leaves",
   "alt": "A hiking path covered in fallen leaves, winding through a forest.",
   "picAfter": true,
-  "text": "Ezra and Abba drove to the park. After the storm, the trail was impassable. Fallen trees lay across the path, so no one could get through. Abba sighed. He turned the car around. At home, Abba said, “Ezra, please unbuckle your seat belt.”",
+  "text": "Ezra and Abba drove to the park. After the storm, the trail was impassable. Fallen trees lay across the path, so no one could get through. Abba sighed. He turned the car around. At home, Abba said, “Ezra, please unbuckle your seat belt.” Ezra pressed the button, and the belt came loose.",
   "asks": [
    {
     "q": "What does impassable mean?",
@@ -611,7 +611,7 @@
     ],
     "answer": "Open it so it is not fastened.",
     "proof": [
-     "At home, Abba said, “Ezra, please unbuckle your seat belt.”"
+     "Ezra pressed the button, and the belt came loose."
     ],
     "slot": "unb",
     "icon": "glass",
@@ -646,7 +646,7 @@
   "g11_connection": 4,
   "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -703,10 +703,6 @@
     "ok": "yes"
    },
    {
-    "q": "Stuck on by heart: which fix-up works? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "What is a veil?",
     "ok": "yes"
    },
@@ -732,7 +728,8 @@
    },
    {
     "q": "What does unloading mean here?",
-    "ok": "yes"
+    "ok": "no",
+    "note": "Proof sentence only repeats the word; nothing in the text shows crates coming off, and the wrong choices are plain opposites."
    },
    {
     "q": "What does impassable mean?",
@@ -741,21 +738,28 @@
    {
     "q": "Who turned the car around?",
     "ok": "yes"
+   },
+   {
+    "q": "What does unbuckle mean?",
+    "ok": "no",
+    "note": "Proof sentence only repeats the word; no clue shows what happened to the belt."
    }
   ],
   "mustFix": [
-   "Check (scene 16) Q3 'unloading' and tomorrow's 'impassable' are both solved from the clue sentence, so the third part of the 'I can' (break a long word into parts) is never tested alone. Make one check question and one tomorrow question work only by parts: e.g. check 'What does unloading mean?' with the clue left out of the page, or tomorrow 'What does unbuckle mean?' with the proof on un + buckle."
+   "Check scene (16), Q3 'What does unloading mean here?': add a clue sentence (e.g. 'Workers carried the crates down the ramp.') and use it as the proof.",
+   "nextDay Q3 'What does unbuckle mean?': add a clue sentence (e.g. 'Ezra pressed the button, and the belt came loose.') and use it as the proof; the wrong choices are opposites a boy can rule out with no reading."
   ],
   "shouldFix": [
-   "Case twin 'It was new, so nobody had flown it yet' and case Q2 choice 'Hard to believe, because he did not taste it' are easy to dismiss; use real mistakes.",
-   "Tomorrow Q2 relies on knowing Abba is Ezra's father; fine, but add 'his father' to a choice only if all boys know it.",
-   "Check Q2 choice 'The man who runs the ship' paraphrases 'captain' without teaching the word; fine for Grade 4."
+   "Scene 2 review: 'asleep in his bed' is contradicted at once.",
+   "Case honey Q: 'Not true: the honey was not really sweet' is nearly silly.",
+   "Scene 7 picture (challah) does not match a letter about camp chicken."
   ],
-  "notes": "Clear fix-up lesson with a steady routine. The word-parts skill is not tested in the last case or tomorrow.",
+  "notes": "Three clear fix-up moves taught in one letter, with who/it, read-on and word-part questions. Two end questions have no real clue to prove.",
   "fixedAfterScoring": [
    "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin.",
    "15 Dec 2026 must-fix round: two practice questions added before the case, proofs and decoys fixed.",
-   "15 Dec 2026 must-fix pass (v4): check unloading and tomorrow unbuckle now work only by breaking the word into parts; weak choices replaced."
+   "15 Dec 2026 must-fix pass (v4): check unloading and tomorrow unbuckle now work only by breaking the word into parts; weak choices replaced.",
+   "15 Dec 2026 (lead): unloading and unbuckle now each have a clue sentence in the text, and that sentence is the proof."
   ]
  }
 }

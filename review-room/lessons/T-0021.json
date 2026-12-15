@@ -790,20 +790,20 @@
   "why": "Setting and plot improve with many short scenes: a daily round of 'what does this place or weather make the character do?' with proof taps."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
-  "g6_flow": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
   "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 4,
-  "g11_connection": 4,
+  "g10_interesting": 5,
+  "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -812,87 +812,83 @@
     "ok": "yes"
    },
    {
-    "q": "Why does the waiting man explain himself before the volunteer even asks?",
+    "q": "Why does Elchonon give up the shortcut through the park?",
     "ok": "yes"
    },
    {
-    "q": "Why does Elchonon explain himself before the guard asks?",
+    "q": "Why does Dovid stop riding his bike?",
     "ok": "yes"
    },
    {
-    "q": "In such darkness, what lets anyone see the stranger's face for a moment?",
+    "q": "What does the smooth snow on the steps tell Elchonon?",
     "ok": "yes"
    },
    {
-    "q": "In the dark room, what lets them see the gabbai's face?",
+    "q": "What does the smooth snow tell the shammes?",
     "ok": "yes"
    },
    {
-    "q": "What makes tonight's date so important to him?",
+    "q": "Why has Reb Gershon stayed inside since the snow began?",
     "ok": "yes"
    },
    {
-    "q": "Why does the fifth night of Chanukah matter so much to Yisrael Meir?",
+    "q": "Why will the shed door not open?",
     "ok": "yes"
    },
    {
-    "q": "Why is he sure Yossi will come, even with no letters for years?",
+    "q": "What does Elchonon's work at the door show about him?",
     "ok": "yes"
    },
    {
-    "q": "Why is Ephraim sure Nachman will come?",
+    "q": "What does Yehuda's work on the ice show about him?",
     "ok": "yes"
    },
    {
-    "q": "According to the waiting man, how do the two places shape the people who live there?",
+    "q": "How did the snow change Reb Gershon's plans for Shabbos?",
     "ok": "yes"
    },
    {
-    "q": "According to Zeidy, how do the two places shape people?",
+    "q": "How did the storm change the class's plans?",
     "ok": "yes"
    },
    {
-    "q": "How has the weather changed, and why does it matter for what comes next?",
+    "q": "Why can't Elchonon simply walk home now?",
     "ok": "yes"
    },
    {
-    "q": "How does the weather matter for what comes next?",
+    "q": "Why will Shmuel miss his bus?",
     "ok": "yes"
    },
    {
-    "q": "Which detail shows Meir half-senses that something is off?",
+    "q": "Why does Elchonon choose to stay with Reb Gershon?",
     "ok": "yes"
    },
    {
-    "q": "Which detail shows Hershel half-senses that something is off?",
+    "q": "Why does Yosef choose to sit with Noam?",
     "ok": "yes"
    },
    {
-    "q": "What job does the bright light at the corner do in the plot?",
+    "q": "How does the snow change what Elchonon hears on the street?",
     "ok": "yes"
    },
    {
-    "q": "What job does the porch light do in the story?",
+    "q": "How does the snow change what the boys hear at camp?",
     "ok": "yes"
    },
    {
-    "q": "How does Bob react as he reads the note?",
+    "q": "How does Reb Gershon feel at the end, and why?",
     "ok": "yes"
    },
    {
-    "q": "How does Dovber react as he reads the letter?",
+    "q": "How does Yankel feel at the end, and why?",
     "ok": "yes"
    },
    {
-    "q": "What did the dark street and the flashlight together let Yossi do?",
+    "q": "How did the snowy Friday change Elchonon?",
     "ok": "yes"
    },
    {
-    "q": "What did the dark hall and the bright room together let Leibel do?",
-    "ok": "yes"
-   },
-   {
-    "q": "How did the dark street help Yossi? Say it with proof.",
+    "q": "How did camp change Dovid?",
     "ok": "yes"
    },
    {
@@ -936,7 +932,7 @@
     "ok": "yes"
    },
    {
-    "q": "What did the setting do to the twelve men?",
+    "q": "What did the setting do to the boys?",
     "ok": "yes"
    },
    {
@@ -944,17 +940,15 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 12 (page) Q 'How does Bob react as he reads the note?': there is no Bob in the story; the man is Meir. Change to 'How does Meir react as he reads the note?'.",
-   "Hints name people who are not in this story: scene 4 pickHint 'Think like a policeman on his beat' (say 'the volunteer'), scene 7 pickHint 'What does he believe about Jimmy himself?' (say 'about Yossi'), scene 10 pickHint 'In the dark Bob cannot see a face' and scene 11 pickHint 'What could Bob not do' (say 'Meir'). A weak reader will be confused by these names."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 8 choices 'Both places make men honest' and 'Baltimore makes men rich, and California makes them poor' are weak; use sensible misreadings (e.g. 'Baltimore makes men lazy, and California makes them kind').",
-   "Case (scene 17) picture shows the Shabbos table with kugel, which is the end of the story and not in the text; use a snowy street or dark kitchen, or show it after he answers.",
-   "Tomorrow has only two questions; add one on how the setting shapes the ending (the Blizzard Minyan) so the plot part of the 'I can' is tested.",
-   "Kodesh touches for a rebbe: carrying the pan on Friday before Shabbos (case), candlelight meal, Blizzard Minyan Kiddush and davening (tomorrow)."
+   "Scene 6: Reb Gershon has a phone (scene 10) yet 'calls for hours' only through the door; add that his phone line is down or his phone is upstairs.",
+   "Scene 7 wrong choice 'angry at Reb Gershon for locking the door' is nearly silly (he did not lock it).",
+   "Case (Blackout) Q3 wrong choices 'Drive the pan across town' and 'Cook the chicken himself' are weak; use tempting choices from the text.",
+   "Case picture shows two boys at a Shabbos table with kugel: it shows the ending; use a picture of a dark avenue in rain.",
+   "Check Q1 proof shows only the lights, not the dock; add 'could not see the end of the dock'."
   ],
-  "notes": "New original story reads well and every question fits its text. Only leftover names from the old story need fixing.",
+  "notes": "Original story (a familiar kind of kindness tale, but no known published story is retold; all names, streets and events are new). Times check out: candle lighting 4:22, candles at 4:20, call and work done before Shabbos; every question matches the text.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 6, 13 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, tonight's date said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",

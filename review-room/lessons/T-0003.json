@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. He reads chapters 1 to 3 of a real library chapter book as a detective. Most questions are pick-and-prove: he picks the answer (said in other words than the book), then taps the sentence in the book that prove it. A few are plain tap questions. The last case is a new text he has never seen, with no hints, and its picture shows only after he answers.",
  "meta": {
   "jobId": "T-0003",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -109,25 +109,25 @@
   {
    "type": "watch",
    "pic": "g3-clock-c1",
-   "alt": "An older man holding a stack of books stands by a library window. Five boys look out at the tower clock in the evening light.",
-   "text": "Shimon pointed up at the tower. “The clock says a quarter past four.” But the light outside was already turning orange, and the shadows were already long.",
-   "say": "Watch me prove something. Avi says: the clock is wrong, it is later than that.",
+   "alt": "An older man holding a stack of books stands by a library window. Five boys look out at the tower clock.",
+   "text": "Shimon pointed up at the tower. “The clock says a quarter past four.” The boys played ball for ten minutes. Then Shimon looked up again. The clock still said a quarter past four.",
+   "say": "Watch me prove something. Avi says: the clock has stopped.",
    "demo": [
     {
      "say": "First I find what the clock says.",
      "mark": "a quarter past four."
     },
     {
-     "say": "Is it really that early? I look for proof about the light.",
-     "mark": "the light outside was already turning orange"
+     "say": "Time went by. Did the clock change?",
+     "mark": "The boys played ball for ten minutes."
     },
     {
-     "say": "The shadows are long, too. That is more proof.",
-     "mark": "the shadows were already long."
+     "say": "Ten minutes later it says the same time.",
+     "mark": "The clock still said a quarter past four."
     },
     {
-     "say": "So I can prove it: the clock is wrong. It is later than it says.",
-     "mark": "the light outside was already turning orange|the shadows were already long."
+     "say": "So I can prove it: the clock has stopped.",
+     "mark": "The boys played ball for ten minutes.|The clock still said a quarter past four."
     }
    ]
   },
@@ -230,7 +230,7 @@
     "choices": [
      "It runs again after a small help.",
      "It stops at the same time every day.",
-     "Dovid says it keeps stopping."
+     "Someone is stopping it on purpose."
     ],
     "answer": "It runs again after a small help.",
     "proof": [
@@ -325,7 +325,7 @@
     "choices": [
      "Something from a bird",
      "Scratches in black paint",
-     "Something Zeidy dropped"
+     "A gear from the clock"
     ],
     "answer": "Something from a bird",
     "proof": [
@@ -364,8 +364,8 @@
     "q": "What was the weather like when the clock stopped this time?",
     "choices": [
      "Bright and sunny",
-     "Cloudy and cold",
-     "Dark, with the street lamps on"
+     "Dim, because the sun was low",
+     "Gray, like the days it rained"
     ],
     "answer": "Bright and sunny",
     "proof": [
@@ -644,7 +644,7 @@
      "choices": [
       "A person took them, not an animal.",
       "A rabbit took them.",
-      "A rabbit took them, and the boots were there before."
+      "A rabbit took them, because Dovid said so."
      ],
      "answer": "A person took them, not an animal.",
      "proof": [
@@ -677,7 +677,7 @@
     "q": "Is Naftali's idea proved?",
     "choices": [
      "Yes. He tested the yeast and it bubbled.",
-     "No. Zeidy is the one who knows.",
+     "No. The dough still did not rise.",
      "No. He only guessed it was fine."
     ],
     "answer": "Yes. He tested the yeast and it bubbled.",
@@ -847,7 +847,8 @@
    "Chaim knock-out wrong choice is now \"It stops in the morning, when nobody is out.\" (the text rules it out).",
    "Check Q1: Dovid says \"I bet a rabbit took them\", so he must reason, not spot \"maybe\".",
    "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
-   "15 Dec 2026: fresh-review must-fixes applied: gears and push questions need two proofs, feather and chaim choices come from the page, last case and tomorrow Q1/Q2 rebuilt (tomorrow Q1 is now a proved idea)."
+   "15 Dec 2026: fresh-review must-fixes applied: gears and push questions need two proofs, feather and chaim choices come from the page, last case and tomorrow Q1/Q2 rebuilt (tomorrow Q1 is now a proved idea).",
+   "15 Dec 2026 (2nd review): watch me rebuilt so it matches the story; scene 8/9 wrong choices from the page; shouldFix choices cleaned."
   ]
  }
 }

@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6. Strand 7 'Words and language', step 5. He reads the whole library article When Mountains Breathe Fire (The Beacon's volcano article), in its own words, and fills a word-feelings file: magma that waits, lava that oozes, volcanoes that give. New for Grade 6: a word's feeling (connotation) and how the strong words set the tone, and where the tone turns. Watch me shows 1.0's own lines once (the breeze whispered, the wind howled, the stairs groaned). Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0048",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -596,20 +596,19 @@
      "label": "tone:"
     },
     {
-     "q": "The garden part is happy and relieved. Which line keeps that tone?",
+     "q": "Zeidy’s thirsty garden drank the rain. Which word could take the place of drank and keep the happy tone?",
      "choices": [
-      "The rain gave the thirsty garden a drink.",
-      "The rain pounded the thirsty garden.",
-      "The rain drizzled, and the garden stayed dry."
+      "gulped",
+      "fought off",
+      "spilled"
      ],
-     "answer": "The rain gave the thirsty garden a drink.",
+     "answer": "gulped",
      "proof": [
-      "In the morning, the sun smiled on the wet tomatoes.",
       "The plants stood tall again."
      ],
      "slot": "swap",
      "icon": "who",
-     "label": "best line:"
+     "label": "in place of drank:"
     },
     {
      "q": "Where does the tone turn?",
@@ -715,12 +714,12 @@
   "g6_flow": 4,
   "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 3,
+  "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 4,
+  "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -818,7 +817,8 @@
    },
    {
     "q": "The garden part is happy and relieved. Which line keeps that tone?",
-    "ok": "yes"
+    "ok": "no",
+    "note": "The proof lines do not show why the answer is right, and the question hands over the tone, so a boy can answer without reading."
    },
    {
     "q": "Where does the tone turn?",
@@ -831,25 +831,26 @@
    {
     "q": "What tone do asleep and whispered set?",
     "ok": "yes"
+   },
+   {
+    "q": "Where does the tone turn from quiet to scary?",
+    "ok": "yes"
    }
   ],
   "mustFix": [
-   "nextDay: both items test word feeling and tone but not where the tone turns; add 'Something moved in the dark kitchen: where does the tone turn?' so tomorrow covers every part.",
-   "Tomorrow's picture (stairs into an attic with a flashlight) is not in the text (the boy goes down to the kitchen, no flashlight); use a fitting picture or change the text.",
-   "Silly choices to replace: 'It stayed inside the bottle' (scene 4), 'The clock was broken, just like Abba's car' (case), 'Calm and cozy' and 'Excited' (case Q2), 'It is scared of the little bird' (scene 5 twin)."
+   "Check scene (17), Q3 'The garden part is happy and relieved. Which line keeps that tone?': the question states the tone, and the two wrong choices ('pounded', 'stayed dry') are ruled out by that alone. Replace with: 'Zeidy writes drank instead of took in. Which word could replace drank and keep the tone?' with two tempting words from the text (e.g. 'gulped', 'soaked up', 'dripped on'), proof = 'Zeidy's thirsty garden drank the rain.' and 'The plants stood tall again.'"
   ],
   "shouldFix": [
-   "Scene 10 picture (olive harvest, sunny) shows the 'hope' before he answers: use picAfter.",
-   "Scene 11 choice 'No different: both about fire' is not tempting.",
-   "Tomorrow Q1: 'carefully, afraid of falling' overlaps 'slowly and quietly'.",
-   "Kodesh touches for a rebbe: Scene 3 sukkah storm only: no halacha, fine."
+   "Scene 11: say the real headline 'When Mountains Breathe Fire' in the question, matching the page title.",
+   "Case Q1 wrong choice 'It was the loudest sound' is not in the text."
   ],
-  "notes": "Best sequenced of the set: strong-word moves, tone, then a real turn on 'Yet'; science facts are right. Check covers all parts; tomorrow misses the turn.",
+  "notes": "Real Grade 6 step (feeling, tone, turn) with a good science text. One last-case question can be answered without reading.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5 (the bus coughed up the hill), 10 twins with two twins scenes, a build-the-because scene (how the tone turns), a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest in most questions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
    "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied.",
-   "15 Dec 2026 must-fix pass (v4): tomorrow covers the turn and matches its picture; silly choices replaced; hope picture shown after the answer."
+   "15 Dec 2026 must-fix pass (v4): tomorrow covers the turn and matches its picture; silly choices replaced; hope picture shown after the answer.",
+   "15 Dec 2026 (lead): last-case tone question is now a word swap for \"drank\" (gulped / fought off / spilled); proof is \"The plants stood tall again.\""
   ]
  }
 }

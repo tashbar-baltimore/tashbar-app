@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 5. Strand 7 'Words and language', step 4. He reads chapter 3 of the library book Shabbos at the Lighthouse (Erev Shabbos at Sea), in its own words, and fills a storm-words file: eat like kings, a house that hums like a guitar string, waves that march. New for Grade 5: personification and idioms, and he says what each picture adds (a picture, a sound, a feeling). Watch me shows 1.0's own color war sayings once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0047",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -230,7 +230,7 @@
    "type": "page",
    "pic": "t2c-dark-sea-black-sky",
    "alt": "Dark, rough water under a heavy black sky.",
-   "text": "Meanwhile, Reb Shimon set up the radio on a shelf where he could hear it, and turned the volume low. The Coast Guard would call at set times through the night.\n\nBy five o’clock, the wind was howling around the cottage, and the whole house hummed with it, like a giant guitar string.",
+   "text": "Before Shabbos, Reb Shimon set up the radio on a shelf where he could hear it, and turned the volume low. It stayed on only in case of danger at sea. The Coast Guard would call at set times through the night.\n\nBy five o’clock, the wind was howling around the cottage, and the whole house hummed with it, like a giant guitar string.",
    "ask": {
     "q": "The house hummed like a giant guitar string. What does that tell you?",
     "choices": [
@@ -648,14 +648,14 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 3,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -732,7 +732,7 @@
     "ok": "yes"
    },
    {
-    "q": "Dovid’s eyes were as wide as saucers. Which kind of picture words is that?",
+    "q": "Dovid’s eyes were as wide as saucers. What does that show?",
     "ok": "yes"
    },
    {
@@ -741,8 +741,7 @@
    },
    {
     "q": "What does drummed its fingers add?",
-    "ok": "no",
-    "note": "No clue in the text tells a boy whether the rain is soft or heavy, so 'a hard, heavy storm that shakes the glass' cannot be ruled out; the proof sentence is the phrase itself."
+    "ok": "yes"
    },
    {
     "q": "Moshe had butterflies in his stomach. What does it mean?",
@@ -751,25 +750,27 @@
    {
     "q": "The crowd roared like a lion. What does that add?",
     "ok": "yes"
+   },
+   {
+    "q": "The old bleachers groaned under their feet. Which kind of picture words is that?",
+    "ok": "yes"
    }
   ],
   "mustFix": [
-   "Scene 15 (check) Q4: add a clue to the text (e.g. 'a soft, steady rain') or ask what 'drummed' tells about the sound, with proof that rules out the heavy-storm choice.",
-   "Scene 15 does not ask what the simile 'as wide as saucers' means or adds; change Q2 to 'What does as wide as saucers show?' so simile meaning is tested.",
-   "Silly choices to replace: 'Real coins were falling from the sky', 'The rain had stopped' (scene 8), 'Someone spilled real jewels', 'The yard looks gray and dirty', 'A happy bounce' (scene 9 twin), 'He was ready to stop telling stories', 'He made the new boy feel cold and left out'.",
-   "nextDay: add personification (e.g. 'The stands shook, the crowd roared') so tomorrow covers all three kinds."
+   "Scene 6: Reb Shimon sets up the radio and the Coast Guard calls 'through the night', so the radio stays on through Shabbos and is shown as ordinary. Add one short line that he keeps it on only to save lives (pikuach nefesh), or say he will listen only if there is an emergency."
   ],
   "shouldFix": [
-   "Scene 5 choices 'too small' and 'too short' are contradicted by 'much too big'.",
-   "Scene 7 twin: 'line up neatly like a parade' cannot be ruled out by the proof.",
-   "Kodesh touches for a rebbe: Scenes 4 and 8-9: Shabbos at the lighthouse (candle lighting 18 minutes before sunset, a radio on during Shabbos for the Coast Guard, a beacon, matches, 'Gut Shabbos') and food (tuna, peanut butter). A rebbe must read it."
+   "Scene 4 text is long (about 110 words) for Grade 5; trim the supply lists.",
+   "Scene 6 wrong choice 'radio was playing loud music' puts music on a radio near Shabbos; use 'the boys were singing loudly'.",
+   "Next day Q1 wrong choice 'sick from the food he ate' is not in the text."
   ],
-  "notes": "Storm words fit the story well and the 'what it adds' step is real. The check's last question has no clue to prove it; some decoys are silly.",
+  "notes": "Strong, interesting story and three kinds of picture words with 'what it adds'. The radio line needs a pikuach nefesh note before a boy sees it.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4 (the classroom was an oven), 8 twins with two twins scenes, a build-the-because scene (what marched adds), hook cut to 30 words, a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest most of the time.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
    "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied.",
-   "15 Dec 2026 must-fix pass (v4): clue added to the check text; simile meaning tested in the check; personification added to tomorrow; silly and contradicted choices replaced."
+   "15 Dec 2026 must-fix pass (v4): clue added to the check text; simile meaning tested in the check; personification added to tomorrow; silly and contradicted choices replaced.",
+   "15 Dec 2026 (lead): Shabbos: the radio was set up before Shabbos and stays on only in case of danger at sea (rebbe to check)."
   ]
  }
 }
