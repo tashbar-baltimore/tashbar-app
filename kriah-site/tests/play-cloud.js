@@ -18,7 +18,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   await R.fill('#cn','Kitah Alef'); await R.click('#addc'); await R.waitForSelector('.code'); const code = (await R.textContent('.code')).trim();
   ok(/^[A-Z2-9]{6}$/.test(code), 'rebbe made a class: '+code);
   const P = await open(); await account(P, 'parent@example.com');
-  await P.fill('#bn','Moshe'); await P.click('#addb'); await P.waitForSelector('[data-go=check]'); await P.click('[data-go=check]');
+  await P.fill('#bn','Moshe'); await P.click('#addb'); await P.waitForSelector('[data-go=check]'); await P.click('[data-go=check]'); await P.click('#fgo');
   for (let n=0; n<12; n++) { if (await P.$('#tdone')) await P.click('#tdone'); else await P.click('[data-a=RIGHT]'); }
   await P.click('[data-go=home]'); await P.waitForTimeout(2500);
   await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]'); await P.waitForSelector('[data-go=check], [data-go=today]');
@@ -33,7 +33,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   // every practice is recorded; recordings carry no name (read here with the emulator's admin key)
   await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]'); await P.click('[data-go=check], [data-go=today]');
   await P.waitForSelector('[data-a=RIGHT], #tdone'); let sawDot = false;
-  for (let n=0; n<6; n++) { if (await P.$('#tdone')) { await P.click('#tdone'); continue; } if(!await P.$('[data-a=RIGHT]')) break; await P.waitForTimeout(700); sawDot = sawDot || !!(await P.$('.recdot')); await P.click(n===3?'[data-a=STUCK]':'[data-a=RIGHT]'); }
+  for (let n=0; n<6; n++) { if (await P.$('#fixdone')) { await P.click('#fixdone'); continue; } if (await P.$('#tdone')) { await P.click('#tdone'); continue; } if(!await P.$('[data-a=RIGHT]')) break; await P.waitForTimeout(700); sawDot = sawDot || !!(await P.$('.recdot')); await P.click(n===3?'[data-a=STUCK]':'[data-a=RIGHT]'); }
   ok(sawDot, 'a Recording sign shows while he practices');
   await P.waitForTimeout(3000);
   const res = await (await fetch('http://127.0.0.1:8085/v1/projects/demo-kriah/databases/(default)/documents/clips?pageSize=50', {headers:{Authorization:'Bearer owner'}})).json();

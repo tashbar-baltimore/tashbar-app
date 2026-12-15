@@ -23,11 +23,12 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     const code = await p.textContent('.code'); ok(/^[A-Z2-9]{6}$/.test(code), 'class code made: '+code);
     // parent adds a boy and starts
     await p.fill('#bn','Moshe'); await p.click('#addb'); await p.waitForSelector('[data-go=check]');
-    await p.click('[data-go=check]');
+    await p.click('[data-go=check]'); await p.click('#fgo');
     // twin boy: reads everything right except bet/kaf mixups
     let breaks = 0, sky = false;
     const answerAll = async () => { for (let n=0; n<400; n++) {
       if (await p.$('#mbgo')) { breaks++; await p.click('#mbgo'); continue; }
+      if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; }
       if (!sky) sky = await p.evaluate(()=>!document.getElementById('stage').hidden && !!document.querySelector('.kid .big') && !!document.querySelector('.adult [data-a=RIGHT]'));
       if (await p.$('#tdone')) { await p.click('#tdone'); continue; }
       if (!await p.$('[data-a=RIGHT]')) break;
@@ -83,12 +84,22 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await snap('5b-catch'); await p.click('.catch [data-go=home]'); ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'stopping the catch game leaves the sky');
     await p.click('[data-go=today]'); await p.waitForSelector('.big, .teach'); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
+    // a mistake in daily practice: fix it now (picture or beats, 3 steps), and it comes back once later
+    { let fixed = false, back = false, missId = null;
+      for (let n=0; n<60 && !(fixed && back); n++) {
+        if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; }
+        if (await p.$('#fixdone')) { fixed = (await p.$$('.fixsteps li')).length === 3; if (fixed) await snap('5c-fix'); await p.click('#fixdone'); continue; }
+        if (!await p.$('[data-a=RIGHT]')) break;
+        const why = (await p.textContent('.hud .top span')).trim(); if (missId && /^Again/.test(why)) back = true;
+        if (!missId && await p.$('[data-a=STUCK]')) { missId = 1; await p.click('[data-a=STUCK]'); } else await p.click('[data-a=RIGHT]'); }
+      ok(fixed, 'after a mistake the grown-up gets "Fix it now": show it, say it together, he says it alone');
+      ok(back, 'the missed one comes back once later in the same practice'); }
     // a strong reader: all right in the checkup, so he rises in rank at once
     await p.click('[data-go=home]').catch(()=>{}); await p.click('[data-go=boys]'); await p.waitForSelector('#bn');
     await p.fill('#bn','Dovid'); await p.click('#addb'); await p.waitForSelector('[data-go=check]');
     ok(/Guest of the King/.test(await p.textContent('.rank')), 'a new child starts as Guest of the King');
-    await p.click('[data-go=check]');
-    for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
+    await p.click('[data-go=check]'); await p.click('#fgo');
+    for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
     await p.waitForSelector('.reward'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader sees the new-rank crown');
     if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
     await snap('6-rank');

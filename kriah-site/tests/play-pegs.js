@@ -4,7 +4,7 @@ const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0];const f=u.starts
 (async()=>{await new Promise(r=>srv.listen(0,r));const b=await chromium.launch(),errs=[];
 for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await b.newPage({viewport:vp});p.on('pageerror',e=>errs.push(e.message));
 await p.route(/fonts\.(googleapis|gstatic)/,r=>r.continue());
-await p.goto('http://localhost:'+srv.address().port+'/');await p.waitForSelector('#bn');await p.fill('#bn','Moshe');await p.click('#addb');await p.click('[data-go=check]');
+await p.goto('http://localhost:'+srv.address().port+'/');await p.waitForSelector('#bn');await p.fill('#bn','Moshe');await p.click('#addb');await p.click('[data-go=check]');await p.click('#fgo');
 const run=async()=>{for(let n=0;n<300;n++){ if(await p.$('.pegcard')) return 'peg'; if(await p.$('#mbgo')){await p.click('#mbgo');continue;} if(await p.$('#tdone')){await p.click('#tdone');continue;} if(!await p.$('[data-a=RIGHT]'))return 'end';
  const big=await p.$('.big'),t=big?(await big.textContent()).trim():''; if((t==='ב'||t==='כ')&&await p.$('[data-a=TW]')){await p.click('[data-a=TW]');const c=await p.$('[data-c^="TWIN:"]');if(c)await c.click();} else await p.click('[data-a=RIGHT]');}};
 await run(); await p.evaluate(()=>{ const K=window.__kriah.K, B=window.KriahBrain, d0=Math.floor(Date.now()/864e5)-3;

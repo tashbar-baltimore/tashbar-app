@@ -65,9 +65,18 @@ alone and it tells him if he was right.
    The end: the royal gate's doors swing open onto the hall of light. The one-minute race runs in the sky too.
    Solo: "Catch the letter" (45 s; look-alikes fall, he taps only the one on the crown; uses the pair he mixes
    up most; a wrong tap shows which letter it was; not counted as reading). Library files are copied in for
-   publishing by `tools/site-art.js` (firebase predeploy; never committed). Next here: the HoS's layout pass;
-   more solo games once the rebbe's recordings exist; Midbar Dash art (PR #925) could give the solo games a
-   desert world later.
+   publishing by `tools/site-art.js` (firebase predeploy; never committed). Next here: the HoS's layout pass.
+   HoS 2026-12-15: Midbar Dash as a second world is SET ASIDE ("stay focused on our original plan", the 5 steps).
+3b. ~~**Fix it now**~~ (done): after a wrong tap in daily practice the grown-up gets 3 OG steps (show it, say it
+   together, he says it alone) with the peg picture (both pegs for a look-alike mix-up) or the word; the missed
+   one comes back once, 4 later. Not in the checkup (that only finds where he is). A 30-second "Before you start"
+   guide shows before the very first checkup.
+3c. ~~**Trace it**~~ (done for 20 letters): `public/tracer.js`, roads and outlines in `public/trace.js` made by
+   `tools/make-trace.js` from 2.0 Kindergarten Kriyah (`v2/app/k-kriyah/letters.js`, `games/feel.js`). The teach
+   screen has "Trace X" (3 times, saying the sound). Missing roads: ש, ת and the 5 sofis letters (they keep
+   "write it on the table"); add them to make-trace.js by hand (font units: 100 per em, y up).
+   NEXT, in the HoS's order: 4. palace rooms that open (by rank); 5. solo warm-ups: tracing, peg review,
+   building words (hear-it-tap-it waits for the recordings).
 5. **Palace look**: the 2.0 Royal Road art (shared `art/` library) for the entry and rooms by rank.
 6. **Solo warm-ups** (hear it, tap it; build it): need the rebbe's recordings.
 7. **Girls**: son/daughter, wording, girls' pictures (Keser library).
@@ -83,6 +92,7 @@ alone and it tells him if he was right.
 ```
 node kriah-site/tests/play-local.js [pictures folder]
 node kriah-site/tests/play-pegs.js   # peg teaching shows for a Veis/Chaf mix-up
+node kriah-site/tests/play-trace.js  # a finger along the road traces the letter; off the road does nothing
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/rules.test.js"
 (the same for tests/storage.test.js and tests/play-cloud.js; needs firebase-tools, @firebase/rules-unit-testing and Java)
 ```

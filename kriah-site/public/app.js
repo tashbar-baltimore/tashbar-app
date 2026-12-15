@@ -70,7 +70,19 @@ function home(){
   <div class="row"><button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${name()}'s report</button><button class="plain" data-go="reset">Start over for ${name()}</button></div></section>`;
 }
 let RUN = null;
+/* before the very first checkup: 30 seconds on how to sit with him */
+function firstTime(go){
+  app.innerHTML=`<section class="panel"><h2>Before you start (30 seconds)</h2><ol class="how big4">
+   <li><b>Sit next to ${name()}.</b> He looks at the sky at the top. You tap the buttons under it.</li>
+   <li><b>He reads each one aloud.</b> Under it you see what he should say.</li>
+   <li><b>Tap Right the moment he finishes.</b> Your tap also times him, so tap right away.</li>
+   <li><b>A slip? Tap what happened.</b> Say "Let's look again," never "No!"</li>
+   <li><b>Every 8,</b> he stands up and moves for a few seconds. Do it with him.</li></ol>
+   <p class="muted">The first time is a checkup: it finds where he is. Some will be hard for him. That is fine.</p>
+   <div class="row"><button class="gold" id="fgo">Start</button><button data-go="home">Not now</button></div></section>`;
+  document.getElementById('fgo').onclick=()=>{ K.S.introSeen=true; save(); go(); }; }
 async function startRun(kind){
+ if(kind==='check' && !K.S.introSeen && !K.S.checkupDone) return firstTime(()=>startRun(kind));
  const day = today();
  Voice.on = Store.mode==='cloud' && await Voice.enable();   // every practice is recorded (agreed at sign-in); none on a device-only copy
  if(kind==='check'){ const secs=K.checkup(); RUN={kind,day,secs,si:0,q:secs[0].items.map(id=>({id})),i:0,total:secs.reduce((n,s)=>n+s.items.length,0),n:0}; }
@@ -129,7 +141,7 @@ function show(){
  if(scrollY>0) scrollTo(0,0);   // the next one always lands where he is looking
  Stage.enter(bigEl, RUN.kind==='today' && !(K.S.items[it.id]&&K.S.items[it.id].h.length));   // brand new to him: it bursts out of the mountain
  const fly=(ok,ms)=>{ if(ok) Stage.right(bigEl, ms<=tgt); else Stage.wrong(bigEl); }; if(!isEar) Voice.start(it.id); else Voice.cancel();
- const answer=(ok,code)=>{ const ms=Math.round(performance.now()-t0); keepClip(it, ok?'RIGHT':(code||'WRONG')); K.record(it.id,ok,code,ms,RUN.day,RUN.kind); toast(RUN.G.after(it,ok,was)); save(); fly(ok,ms); RUN.i++; RUN.n++; next(); };
+ const answer=(ok,code)=>{ const ms=Math.round(performance.now()-t0); keepClip(it, ok?'RIGHT':(code||'WRONG')); K.record(it.id,ok,code,ms,RUN.day,RUN.kind); toast(RUN.G.after(it,ok,was)); save(); fly(ok,ms); RUN.i++; RUN.n++; if(ok) next(); else fixIt(it, code, next); };
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; const ms=performance.now();
   if(a==='RIGHT') return answer(true);
   if(a==='SLOW'){ const slowMs=Math.max(Math.round(performance.now()-t0), 2*(it.t||sp.t)*1000+1); keepClip(it,'SLOW'); K.record(it.id,true,null,slowMs,RUN.day,RUN.kind); toast(RUN.G.after(it,true,was)); save(); fly(true,slowMs); RUN.i++; RUN.n++; return next(); }
@@ -138,10 +150,39 @@ function show(){
                        : it.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o),label:'Read '+esc(N[k].n)+' as '+esc(N[t.o].n)})));
    if(!opts.length) return answer(false,a==='TW'?'LETTER':'NEKUDA');
    document.getElementById('ask').innerHTML=`<div class="ask"><b>Which look-alike did he mix up?</b><div class="row">${opts.slice(0,8).map(o=>`<button data-c="${o.code}">${o.label}</button>`).join('')}<button data-c="${a==='TW'?'LETTER':'NEKUDA'}">Something else</button></div></div>`;
-   document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ keepClip(it, x.dataset.c); K.record(it.id,false,x.dataset.c,Math.round(ms-t0),RUN.day,RUN.kind); RUN.G.after(it,false,was); save(); fly(false); RUN.i++; RUN.n++; next(); });
+   document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ keepClip(it, x.dataset.c); K.record(it.id,false,x.dataset.c,Math.round(ms-t0),RUN.day,RUN.kind); RUN.G.after(it,false,was); save(); fly(false); RUN.i++; RUN.n++; fixIt(it, x.dataset.c, next); });
    return; }
   answer(false,a); });
 }
+/* Fix it now (Orton-Gillingham correction: show it, say it together, he says it alone), right after a mistake.
+   The child sees the memory picture (or the word in its beats); the grown-up gets 3 short steps.
+   In today's practice the same one comes back once, a few later, so he shows he has it. */
+function fixIt(it, code, done){
+  if(!it || it.step==='ear' || !RUN || RUN.kind!=='today'){ return done(); }   // the checkup only finds where he is; fixing is for daily practice
+  const peg=c=>PEGS&&(PEGS.letters[c]?Object.assign({key:c},PEGS.letters[c]):PEGS.neks[c]?Object.assign({key:c},PEGS.neks[c]):null);
+  const tw=/^N?TWIN:/.test(code||'') ? code.replace(/^N?TWIN:/,'').split('|') : null;
+  let kid='', steps=[], title='Fix it now';
+  if(tw && peg(tw[0]) && peg(tw[1])){ const a=peg(tw[0]), b=peg(tw[1]), anc=pairOf(tw[0],tw[1]);
+    title=`He mixed up ${esc(a.name)} and ${esc(b.name)}`;
+    kid=`<div class="pegrow">${[[tw[0],a],[tw[1],b]].map(([c,p])=>`<div class="pegcard"><div class="pegpic">${p.svg}</div><p class="muted">${esc(p.name)}: <b>${esc(p.sound)}</b></p></div>`).join('')}</div>`;
+    steps=[`Point to each picture and say its line. ${anc?heb(anc):''}`, `Say both together: "${esc(a.name)}, ${esc(a.sound)}. ${esc(b.name)}, ${esc(b.sound)}."`, `Point to one, then the other. He says each sound alone.`]; }
+  else if(pegFor(it)){ const p=pegFor(it);
+    kid=`<div class="pegcard solo"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`;
+    steps=[`Show him the picture and read the line.`, `Say it together: "${esc(p.name)}, ${esc(p.sound)}."`, `Cover the picture with your hand. He says it alone.`]; }
+  else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=it.step==='line'||it.step==='phrase', mean=!!STEP[it.step].mean;
+    kid=`<div class="big ${line?'line':'word'} fixword">${esc(it.show)}</div>`;
+    steps = mean ? [`Tell him: "${esc(it.say)}."`, `Say it together once.`, `Ask again. He says it alone.`]
+      : line ? [`Read it to him once, slowly, pointing under each word.`, `Read it together.`, `He reads it alone. Your finger stays under the words.`]
+      : code==='GUESS' ? [`Cover the word. Uncover one beat at a time, right to left.`, `He says each beat as it appears: ${esc(beats.join(' … '))}.`, `Then the whole word, fast: "${esc(beats.join(''))}".`]
+      : code==='ORDER' ? [`Point under the first beat (on the right). He says only that one.`, `Move your finger left, beat by beat: ${esc(beats.join(' … '))}.`, `Then the whole word: "${esc(beats.join(''))}".`]
+      : [`Say each beat with him, your finger sliding under it: ${esc(beats.join(' … '))}.`, `Slide them together, don't stop: "${esc(beats.join(''))}".`, `He reads the whole word alone.`]; }
+  { RUN.again=RUN.again||{}; if(!RUN.again[it.id]){ RUN.again[it.id]=1; RUN.q.splice(Math.min(RUN.q.length, RUN.i+4), 0, {id:it.id, why:'Again: show you have it'}); RUN.total++; } }
+  app.innerHTML=`<section class="panel run fix"><div class="hud"><div class="top"><span>${title}</span><span>Not scored</span></div></div>
+    <div class="kid">${kid}</div>
+    <div class="adult"><ol class="how fixsteps">${steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <div class="row" style="justify-content:center"><button class="gold" id="fixdone">Done, next one</button></div></div></section>`;
+  if(scrollY>0) scrollTo(0,0);
+  document.getElementById('fixdone').onclick=()=>done(); }
 /* every 8 answers he gets up and moves (kids with gaps and ADHD do not sit still long), then the next one comes down */
 function next(){ if(RUN && RUN.n%8===0 && RUN.i<RUN.q.length){ const b=Stage.breakTime(RUN.n/8, ()=>{ if(RUN) show(); }); RUN.stop=b.stop; return; } show(); }
 /* Catch the letter: solo, because it trains telling two look-alikes apart by their shape; nobody needs to hear him.
@@ -319,6 +360,7 @@ function teachPeg(step, pct, sec){
   /* the note names the letter one way (Beis); say it the way the card does (Veis) */
   const DUO={Beis:'Veis',Veis:'Beis',Kaf:'Chaf',Chaf:'Kaf',Pei:'Fei',Fei:'Pei',Tuf:'Suf',Suf:'Tuf'};
   if(anchor) withPeg.forEach(([i,p])=>{ const o=DUO[p.name]; if(o) anchor=anchor.replace(new RegExp('\\b'+o+'\\b(?! sofis)','g'), p.name); });
+  const tr = withPeg.filter(([i])=>i.step==='let' && window.KriahTracer && KriahTracer.has(i.parts[0]));
   app.innerHTML=`<section class="panel teach flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>Learn first (not scored)</span></div>
    <h2 style="text-align:center;margin-top:10px">${two?`Two look-alikes: ${esc(withPeg[0][1].name)} and ${esc(withPeg[1][1].name)}`:`Meet ${esc(withPeg[0][1].name)}`}</h2>
    <div class="pegrow">${withPeg.map(([i,p])=>pegCard(i,p)).join('')}</div>
@@ -326,12 +368,14 @@ function teachPeg(step, pct, sec){
    <ol class="how ogsteps">
     <li><b>See and hear:</b> point to the picture and read the line to him.</li>
     <li><b>Say it together</b> 3 times: the name, the picture, the sound.${p0say(withPeg)}</li>
+    ${tr.length?`<li><b>Trace it:</b> he traces it with his finger on the screen 3 times, saying its sound each time. <span class="row trrow">${tr.map(([i,p])=>`<button data-trace="${esc(i.parts[0])}" data-trn="${esc(p.name)}">Trace ${esc(p.name)}</button>`).join('')}</span></li>`:''}
     <li><b>Write it from memory:</b> cover the screen. He writes it with his finger on the table, then you both look and check.</li>
     ${two?'<li><b>Which is which?</b> Point to one, he says its sound. Then the other. Mix them up 4 times.</li>':''}</ol>
    ${step.teach.cue?`<p class="muted"><b>What to look for:</b> ${heb(step.teach.cue)}</p>`:''}
    <div class="row" style="justify-content:center"><button class="gold" id="tdone">Done, go on</button></div></section>`;
   Voice.cancel(); Game.Sound.play('sfx-pop-2', .4);
   document.getElementById('tdone').onclick=()=>{ step.teach=null; show(); };
+  app.querySelectorAll('[data-trace]').forEach(b=>b.onclick=()=>KriahTracer.open(b.dataset.trace, esc(b.dataset.trn), n=>{ if(n>=3){ b.classList.add('traced'); b.textContent='Traced '+b.dataset.trn+' \u2713'; } }));
 }
 const p0say = ps => ps.length ? ' <span class="muted">('+ps.map(([i,p])=>esc(p.how)).join(' ')+')</span>' : '';
 
