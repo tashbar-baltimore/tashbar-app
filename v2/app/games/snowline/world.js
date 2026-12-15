@@ -57,6 +57,15 @@ export async function createWorld(canvas, opt) {
   const hemi = new THREE.HemisphereLight(0xdfeaff, 0xb9c8de, 1); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(30, 50, -40); scene.add(sun);
   scene.fog = new THREE.Fog(0xd0e0f0, 45, 300);
+  /* the far mountains: a painted panorama all round the horizon (art/pics/snow-pano-day|dusk|night, order SNOW2-PICS-1);
+     its bottom fades to haze, so it meets the slope's fog. Day, sunset or night by the slope's mood. */
+  const PANO = { day: '/pics/snow-pano-day.webp', dusk: '/pics/snow-pano-dusk.webp', night: '/pics/snow-pano-night.webp' }, panoT = {};
+  const panoMat = new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, depthWrite: false, transparent: true, opacity: 0 });
+  const pano = new THREE.Mesh(new THREE.CylinderGeometry(900, 900, 720, 64, 1, true), panoMat); pano.renderOrder = -1; scene.add(pano);
+  function panoFor(m) { return m.night ? 'night' : (m.blue || m === MOODS.c12) ? 'dusk' : 'day'; }
+  function setPano(k) { const done = t => { panoMat.map = t; panoMat.opacity = 1; panoMat.needsUpdate = true; };
+    if (panoT[k]) return done(panoT[k]);
+    texL.load(PANO[k], t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(2, 1); t.anisotropy = 4; panoT[k] = t; if (panoFor(M) === k) done(t); }); }
 
   /* ---------- the ground: chunks of valley that stream past ---------- */
   let M = MOODS.c1, Tr = 0;   /* Tr = how far he has skied (m) */
@@ -238,7 +247,7 @@ export async function createWorld(canvas, opt) {
     sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi;
     hemi.color.setHex(M.night ? 0x5a6fa8 : 0xdfeaff); hemi.groundColor.setHex(M.night ? 0x2a3350 : 0xb9c8de);
     sun.position.set(M.night ? -40 : 30, M.night ? 60 : 45, -60); skyU.sunDir.value.copy(sun.position).normalize();
-    stars.visible = !!M.stars; ice.visible = !!M.ice; fence.visible = !!M.fence;
+    stars.visible = !!M.stars; ice.visible = !!M.ice; fence.visible = !!M.fence; setPano(panoFor(M)); peaks.parts.forEach(p => { p.im.visible = false; });   /* the painted range replaces the code-built peaks */
     renderer.toneMappingExposure = M.night ? 1.25 : 1.0;
     peaks.parts.forEach(p => { p.im.material.color.set(0xffffff).lerp(new THREE.Color(M.hor), M.night ? 0.75 : 0.5); });
     placeChunks(true); seedProps(); drawProps();
@@ -297,7 +306,7 @@ export async function createWorld(canvas, opt) {
     const tall = camera.aspect < 0.8, back = tall ? 9.5 : 7.2, high = (st.tuck ? 2.6 : 3.3) + (tall ? 1.4 : 0);
     const cx = st.x * (tall ? 0.35 : 0.6);
     camera.position.set(cx, gy + high, back); camera.lookAt(st.x * 0.45, gy + 1.2, -16);
-    sky.position.copy(camera.position); stars.position.copy(camera.position);
+    sky.position.copy(camera.position); stars.position.copy(camera.position); pano.position.set(camera.position.x, camera.position.y + 140, camera.position.z);
     renderer.render(scene, camera);
     /* a slow machine: fewer pixels (judged on time, not frames) */
     if (dt > 0) { if (dt > 1 / 22) st.slowT += dt; else st.slowT = Math.max(0, st.slowT - dt * 0.5); if (st.slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); resize(); st.slowT = 0; } }
