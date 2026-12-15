@@ -231,6 +231,8 @@
     var unit = it.cm ? ' cm' : ' inches';
     switch (it.kind) {
       case 'build': return 'You packed ' + ans + '. The order is ' + it.n + '.';
+      case 'deal': return ans && ans.length ? 'Your plates: ' + ans.join(', ') + '. ' + (ans.every(function (v) { return v === ans[0]; }) ? '' : 'Not fair yet.') : '';
+      case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
       case 'findall': if (!ans || !ans.length) return '';
         var val = function (x) { var m = String(x).match(/^(\d+) × (\d+)$/); return m ? +m[1] * +m[2] : null; };
@@ -458,6 +460,33 @@
       $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(it.cm ? 30 : 12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
       $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), it.why || ('This ribbon is ' + L + (it.cm ? ' cm' : ' inches') + '. We need ' + it.n + '.')); };
       drawR(); return;
+    }
+    if (it.kind === 'deal') {   /* share equally: tap a plate to deal it the next one from the pile; fair when every plate has the same */
+      var pile = it.n, pl = []; for (var q = 0; q < it.k; q++) pl.push(0);
+      var tkimg = it.pic ? ' style="background:url(' + it.pic + ') center/90% no-repeat #fff8e6;border:2px solid #e3cf9e"' : '';
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="pile" id="pile"></div><div class="plates" id="pls"></div><div class="runline" id="rl">' + (quiet ? '' : 'Tap a plate to give it one.') + '</div>' +
+        '<div style="text-align:right"><button class="trade" id="dlk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var tk = function (m) { var h = ''; for (var i = 0; i < m; i++) h += '<span class="tk"' + tkimg + '></span>'; return h; };
+      var drawD = function () { $('#pile').innerHTML = pile ? tk(pile) : '<span class="pempty">All dealt!</span>';
+        $('#pls').innerHTML = pl.map(function (v, i) { return '<button class="plate" data-pl="' + i + '"><span class="pname">' + (it.who ? it.who[i] : 'Plate ' + (i + 1)) + '</span><span class="pin">' + tk(v) + '</span><b>' + v + '</b></button>'; }).join('');
+        $$('[data-pl]').forEach(function (b) { b.onclick = function () { if (!pile) { PV.info('The pile is empty.'); return; } pile--; pl[+b.dataset.pl]++; STAGE.tone([[480 + pl[+b.dataset.pl] * 40, .03, .05, 'sine']]); drawD(); }; }); };
+      $('#dlk').onclick = function () { if (pile) { PV.info('Deal them all out first.'); return; } var fair = pl.every(function (v) { return v === pl[0]; });
+        finish(fair && pl[0] === it.ans, pl.slice(), $('#dlk'), it.why); };
+      drawD(); return;
+    }
+    if (it.kind === 'group') {   /* equal groups: tap the pile to fill bags of it.g; a full bag closes; count the bags */
+      var left = it.n, bags = [0];
+      var gimg = it.pic ? ' style="background:url(' + it.pic + ') center/90% no-repeat #fff8e6;border:2px solid #e3cf9e"' : '';
+      PV.show(sc, head + STAGE.say(it.say) + '<div class="pile tapme" id="gpile"></div><div class="plates" id="gbags"></div><div class="runline" id="rl">' + (quiet ? '' : 'Tap the pile. ' + it.g + ' go in each bag.') + '</div>' +
+        '<div style="text-align:right"><button class="trade" id="grk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var gk = function (m) { var h = ''; for (var i = 0; i < m; i++) h += '<span class="tk"' + gimg + '></span>'; return h; };
+      var drawG = function () { $('#gpile').innerHTML = left ? gk(left) : '<span class="pempty">All packed!</span>';
+        $('#gbags').innerHTML = bags.filter(function (v, i) { return v || i === 0; }).map(function (v, i) { return '<div class="plate bag' + (v === it.g ? ' full' : '') + '"><span class="pname">Bag ' + (i + 1) + '</span><span class="pin">' + gk(v) + '</span></div>'; }).join(''); };
+      $('#gpile').onclick = function () { if (!left) return; left--; var b = bags.length - 1; bags[b]++; if (bags[b] === it.g && left) bags.push(0); STAGE.tone([[520 + bags[b] * 40, .03, .05, 'sine']]); drawG(); };
+      $('#grk').onclick = function () { var full = bags.filter(function (v) { return v === it.g; }).length;
+        if (left && !quiet && full === 0) { PV.info('Tap the pile to pack a bag.'); return; }
+        finish(!left && full === it.ans, full, $('#grk'), left ? 'Every one needs a bag. ' + (it.why || '') : it.why); };
+      drawG(); return;
     }
     if (it.kind === 'findall') {   /* tap every card that makes the target, then Check */
       var fa = {};
