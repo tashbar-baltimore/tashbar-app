@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 4 'Point of view and the author', step 2 (new for 2.0). He reads the library story Why Chaim Was Late (Shabbos Street Club). The boys each have a view about why Chaim is late; he makes his OWN guess, then sorts what the narrator shows from what each boy thinks, and fills a 'Whose view?' card. Pick-and-prove questions: pick the view (in other words), then tap the words that show it. A new short story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0024",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -148,11 +148,11 @@
    "ask": {
     "q": "What does the narrator tell us for sure?",
     "choices": [
-     "Chaim is always first, but today he is missing.",
+     "The boy who is usually early is missing today.",
      "Chaim forgot that the club meets every Tuesday at four.",
      "Chaim came first again this Tuesday, like always."
     ],
-    "answer": "Chaim is always first, but today he is missing.",
+    "answer": "The boy who is usually early is missing today.",
     "proof": [
      [
       "Every Tuesday, Chaim Weiss came first."
@@ -306,8 +306,8 @@
      "q": "The narrator gives clues. What do the clues show?",
      "choices": [
       "Ezra was fixing his bike",
-      "Ezra was cooking supper in the kitchen",
-      "Ezra came on time for supper"
+      "Ezra was helping to cook supper",
+      "Ezra had been late because he forgot"
      ],
      "answer": "Ezra was fixing his bike",
      "proof": [
@@ -316,7 +316,8 @@
      ],
      "hint": "Look at his hands and at what he is holding. What do they tell you?"
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -341,8 +342,8 @@
      "q": "What does Leibel say kept him?",
      "choices": [
       "He waited to help an animal",
-      "His car was stuck in the road",
-      "He was playing with his pet kitten"
+      "He was playing with the kitten",
+      "He was stuck under a car"
      ],
      "answer": "He waited to help an animal",
      "proof": [
@@ -421,7 +422,7 @@
      "choices": [
       "Helping was worth more than the game",
       "He wishes he had played instead",
-      "The team needed him more than anyone"
+      "He thinks the game was not important"
      ],
      "answer": "Helping was worth more than the game",
      "proof": [
@@ -475,8 +476,8 @@
    "say": "Your card is done! The boys had their views, the clues had the truth, and you had your own.",
    "stamp": "Sorted!",
    "button": "A new story ▶",
-   "pic": "dove-sitting-on-its-nest",
-   "alt": "A bird sits on its nest in a green bush."
+   "pic": "t2c-nest-two-blue-eggs",
+   "alt": "Two small blue eggs in a bird's nest."
   },
   {
    "type": "case",
@@ -583,7 +584,7 @@
      "choices": [
       "His brother found a way to have fun.",
       "His brother is just as sad about the rain.",
-      "His brother wants to go out."
+      "Yossi is sad because they cannot play outside."
      ],
      "answer": "His brother found a way to have fun.",
      "proof": [
@@ -599,7 +600,7 @@
      "choices": [
       "No. It had some fun in it: Ari found a game.",
       "Yes. They could not play outside, so it was ruined.",
-      "Yes. Ari wished he could go out, too."
+      "Yes. Yossi said so, so it must be true."
      ],
      "answer": "No. It had some fun in it: Ari found a game.",
      "proof": [
@@ -625,7 +626,7 @@
   "pic": "dove-sitting-on-its-nest",
   "alt": "A dove sitting on its nest in a green bush.",
   "picAfter": true,
-  "text": "A dove sat on her nest in the bush by the door. “Shoo!” said Mendy. “That bird is in the way.” Zeidy held his arm. “Walk around her,” he said softly. “She is keeping her eggs warm.”",
+  "text": "A dove sat on her nest in the bush by the door. “Shoo!” said Mendy. “That bird is in the way.” Zaidy held his arm. “Walk around her,” he said softly. “She is keeping her eggs warm.”",
   "asks": [
    {
     "q": "How does Mendy see the dove?",
@@ -661,8 +662,8 @@
     "q": "What does the narrator tell us for sure?",
     "choices": [
      "A bird had made her home near the entrance.",
-     "The dove wanted to bother Mendy.",
-     "The dove was about to fly away."
+     "Mendy was scared of the bird.",
+     "The dove was in the way of the door."
     ],
     "answer": "A bird had made her home near the entrance.",
     "proof": [
@@ -671,6 +672,21 @@
     "slot": "sure",
     "icon": "what",
     "label": "for sure:"
+   },
+   {
+    "q": "Now YOU: was Mendy right about the dove? Say your view from the clues.",
+    "choices": [
+     "No. She was not a bother. She was caring for her babies.",
+     "Yes. She sat by the door, so she was in the way.",
+     "Yes. Mendy said so, so it must be true."
+    ],
+    "answer": "No. She was not a bother. She was caring for her babies.",
+    "proof": [
+     "She is keeping her eggs warm."
+    ],
+    "slot": "mine",
+    "icon": "glass",
+    "label": "my view:"
    }
   ]
  },
@@ -827,7 +843,8 @@
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene (did Chaim forget?), hook cut to 20 words, wrong choices lengthened and kept to things on each page so the right choice is not the longest.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied.",
+   "15 Dec 2026 must-fix round: check/tomorrow/twin decoys rewritten, tomorrow asks my view, pictures fixed."
   ]
  }
 }

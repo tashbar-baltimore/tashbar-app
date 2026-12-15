@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7. Strand 7 'Words and language', step 6. He reads most of the library article The Day the Dam Broke (the Johnstown flood of 1889) and the whole library poem After the Water, in their own words, and fills a word-and-sound file: a wall of water, the river took, We again and again, it's you. New for Grade 7: hyperbole, and how word choice and repeated sounds (repeated words, repeated first sounds, a long piled-up list, a short line) shape meaning and tone. Watch me uses 1.0's own camp lines once. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0049",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -152,12 +152,13 @@
    "ask": {
     "q": "Why does the writer call it a wall of water, and not a lot of water?",
     "choices": [
-     "Tall and solid: nothing could stand against it.",
+     "Huge and unstoppable: it swept everything away.",
      "The water stood still in the narrow valley, like a wall.",
      "The water was only as high as one floor of a house."
     ],
-    "answer": "Tall and solid: nothing could stand against it.",
+    "answer": "Huge and unstoppable: it swept everything away.",
     "proof": [
+     "On the afternoon of May 31, 1889, a wall of water as tall as a three-story building rushed down a narrow valley in western Pennsylvania.",
      "it had destroyed most of the city of Johnstown."
     ],
     "pickHint": "Picture a wall coming at you. Then read what it did within an hour.",
@@ -190,25 +191,26 @@
     "q": "Their repairs were done with mud, rocks and straw. What do those words make you think of the dam?",
     "choices": [
      "Weak and careless: a danger waiting to happen.",
-     "Strong and well built: careful engineers fixed it.",
-     "Cozy and natural, a good home for the club’s fish."
+     "Safe enough: few people believed it would really break.",
+     "Old but fine: it held the lake for years."
     ],
     "answer": "Weak and careless: a danger waiting to happen.",
     "proof": [
-     "People in the valley worried about the dam for years."
+     "Their repairs were done cheaply, with mud, rocks and straw instead of careful engineering."
     ],
-    "pickHint": "Would you build a dam with straw? Read how the folks living below it felt.",
-    "hint": "Find how the people living below felt, year after year.",
+    "pickHint": "Would you build a dam with straw? Read how the repairs were done.",
+    "hint": "Find the sentence that tells how the repairs were done.",
     "twin": {
      "text": "The landlord fixed the leaking roof with tape and an old plastic bag. Every time it rained, the Katz boys put pots on the floor.",
      "q": "The roof was fixed with tape and a plastic bag. What do those words make you think?",
      "choices": [
       "The fix was cheap and would not hold.",
-      "The roof was strong and well made.",
-      "The landlord was a careful builder."
+      "The roof was fixed, so the rain was no problem now.",
+      "The landlord did his best, so it was fine."
      ],
      "answer": "The fix was cheap and would not hold.",
      "proof": [
+      "The landlord fixed the leaking roof with tape and an old plastic bag.",
       "Every time it rained, the Katz boys put pots on the floor."
      ],
      "hint": "Would tape keep out a storm? Read what the family did in the rain."
@@ -225,11 +227,13 @@
     "choices": [
      "Fast and in a panic: time was running out.",
      "Slowly and calmly: the rain had stopped by then.",
-     "Happily: they wanted to free the club’s fish."
+     "Carefully: they did not want to hurt the fish."
     ],
     "answer": "Fast and in a panic: time was running out.",
     "proof": [
-     "By the early afternoon, water was pouring over the top of the dam."
+     "By the early afternoon, water was pouring over the top of the dam.",
+     "The lake rose fast.",
+     "but the screens were clogged with branches."
     ],
     "pickHint": "Frantic people are scared and rushing. Read what was happening to the water.",
     "hint": "Find what the water was doing a few hours later.",
@@ -258,8 +262,8 @@
     "q": "Why does the writer pile up a long list of what the water carried?",
     "choices": [
      "The list piles up, the way the wreckage piled up.",
-     "Only a few small things were lost, like some wire.",
-     "The writer wants to show what the wire factory made."
+     "It shows the water was gentle, carrying only light things.",
+     "It shows the writer cares most about the wire factory."
     ],
     "answer": "The list piles up, the way the wreckage piled up.",
     "proof": [
@@ -319,9 +323,9 @@
   },
   {
    "type": "page",
-   "pic": "g7-essay-storm-branch",
-   "alt": "A man and a boy on a rowhouse porch look at a street full of fallen branches after a storm.",
-   "text": "After the Water\n\nThe river took the bridge at night,\nthe bakery, the school,\nthe bench where Zaidy sat each day\nbeside the shady pool.\n\nIt took the photographs, the chairs,\nthe seforim on the shelf.\nIt left the mud, and left the town\nto find its way itself.",
+   "pic": "brown-rushing-river",
+   "alt": "Fast brown water rushing and splashing.",
+   "text": "After the Water\n\nThe river took the bridge at night,\nthe bakery, the school,\nthe bench where Zeidy sat each day\nbeside the shady pool.\n\nIt took the photographs, the chairs,\nthe seforim on the shelf.\nIt left the mud, and left the town\nto find its way itself.",
    "ask": {
     "q": "Why does the poet say the river took the bridge, and not flooded it?",
     "choices": [
@@ -368,10 +372,17 @@
     ],
     "answer": "A steady beat of hard work, done together.",
     "proof": [
-     "A boy I'd never spoken to\nbegan to work with me."
+     [
+      "We scraped the floors.",
+      "We hauled the wood.",
+      "We sorted what was found."
+     ],
+     [
+      "A boy I'd never spoken to"
+     ]
     ],
-    "pickHint": "Who is We? Read who joined the poet that morning.",
-    "hint": "Find the lines about a boy he did not know before.",
+    "pickHint": "Tap one line that starts with We. Then tap who joined the poet.",
+    "hint": "Find one of the We lines. Then find the lines about a boy he did not know.",
     "slot": "we",
     "fill": "work, together",
     "twin": {
@@ -384,10 +395,21 @@
      ],
      "answer": "A steady beat of hard work, done as a team.",
      "proof": [
-      "The whole class came to help."
+      [
+       "We packed the boxes.",
+       "We loaded the truck.",
+       "We carried every chair up the stairs."
+      ],
+      [
+       "The whole class came to help."
+      ]
      ],
-     "hint": "Who is We? Read who came."
-    }
+     "hint": "Find one of the We lines. Then read who came.",
+     "proofAll": true,
+     "partNote": "Good. Now find who came to help."
+    },
+    "proofAll": true,
+    "partNote": "Good. Now find who joined the poet."
    }
   },
   {
@@ -438,12 +460,13 @@
     ],
     "answer": "Warm and thankful: the people mattered most.",
     "proof": [
-     "I'll know that what was strongest here\nwas never stone."
+     "I'll know that what was strongest here\nwas never stone.",
+     "It's you."
     ],
     "pickHint": "What did the town think was strong? What does the poet say was strongest?",
     "hint": "Tap what the poet says was strongest.",
     "twin": {
-     "text": "A fire took the old shul. For a year, the men davened in a tent. Last week they hung the new mezuzah. Zeidy smiled at the crowd and said one word: “Home.”",
+     "text": "A fire took the old shul. For a year, the men davened in a tent. Last week they hung the new curtain for the Aron. Zeidy smiled at the crowd and said one word: “Home.”",
      "q": "The story ends with one word: Home. What tone does it set?",
      "choices": [
       "Warm and thankful: they belong here again.",
@@ -452,8 +475,9 @@
      ],
      "answer": "Warm and thankful: they belong here again.",
      "proof": [
-      "Last week they hung the new mezuzah.",
-      "Zeidy smiled at the crowd and said one word:"
+      "Last week they hung the new curtain for the Aron.",
+      "Zeidy smiled at the crowd and said one word:",
+      "Home."
      ],
      "hint": "Read what had just happened, and how Zeidy looked when he said it."
     }
@@ -591,12 +615,13 @@
      "q": "The hall was a sea of smiles. What does that show?",
      "choices": [
       "Happy faces filled the hall.",
-      "The hall was flooded with water from the rain.",
+      "The hall was really full of water.",
       "Only a few boys were happy."
      ],
      "answer": "Happy faces filled the hall.",
      "proof": [
-      "Then the whole room sang,"
+      "At the siyum, the hall was a sea of smiles.",
+      "Then the whole room sang, louder and louder and louder"
      ],
      "slot": "sea",
      "icon": "what",
@@ -631,6 +656,21 @@
      "slot": "shook",
      "icon": "who",
      "label": "windows shook:"
+    },
+    {
+     "q": "The room sang louder and louder and louder. What tone does that give?",
+     "choices": [
+      "Joyful and excited, growing bigger",
+      "Angry and tense, as the room got loud",
+      "Calm and tired, as the room slowed down"
+     ],
+     "answer": "Joyful and excited, growing bigger",
+     "proof": [
+      "Then the whole room sang, louder and louder and louder"
+     ],
+     "slot": "tone",
+     "icon": "what",
+     "label": "tone:"
     }
    ]
   },
@@ -669,15 +709,21 @@
     "choices": [
      "A stretch, to show the ride felt endless.",
      "A true plan for next year.",
-     "A promise from the driver."
+     "A sigh of relief that they were nearly there."
     ],
     "answer": "A stretch, to show the ride felt endless.",
     "proof": [
-     "Shmuel sighed."
+     [
+      "waited, and waited, and waited."
+     ],
+     [
+      "“We’ll get there next year,”"
+     ]
     ],
     "slot": "year",
     "icon": "glass",
-    "label": "next year:"
+    "label": "next year:",
+    "proofAll": true
    }
   ]
  },
@@ -858,7 +904,8 @@
    "The right choice is often the longest in scenes 9, 10, 12 twins; shorten it or lengthen the wrong ones."
   ],
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 6 (Shimmy strutted), 11 twins with two twins scenes, a build-the-because scene (how the writer wants you to see the repairs), three hints that no longer quote their proofs, wrong choices about things on the page, right choices no longer the longest in most questions."
+   "15 Dec 2026: audit upgrade: review page from Grade 6 (Shimmy strutted), 11 twins with two twins scenes, a build-the-because scene (how the writer wants you to see the repairs), three hints that no longer quote their proofs, wrong choices about things on the page, right choices no longer the longest in most questions.",
+   "15 Dec 2026 Grade 7 must-fix pass: proof keys complete and exact, real wrong choices, tone question added to check, spelling and picture fixed, kodesh touches listed."
   ]
  }
 }
