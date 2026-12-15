@@ -522,6 +522,7 @@
       var g = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0.85 })); g.position.y = 2.85; g.scale.set(1.5, 1.5, 1);
       var pool = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0.5 })); pool.position.set(0, 2.4, -1.1); pool.scale.set(3.4, 3.4, 1);
       g.userData.glow = 1; pool.userData.glow = 2; var grp = new T3.Group(); grp.add(post); grp.add(cap); grp.add(g); grp.add(pool); grp.userData.side = sd; sc.add(grp);
+      if (S.model) { post.visible = cap.visible = false; setTimeout(function () { post.visible = cap.visible = true; }, 1500); }   /* review 9: no plain post that pops into a lantern: the post shows only if the lantern model does not come */
       if (S.model) S.model('game-lantern-2').then(function (o) { if (!o || H !== h) return; grp.remove(post); grp.remove(cap); o.scale.set(1.7, 1.25, 1.7); grp.add(o); g.position.y = 2.45; var fl = new T3.Sprite(new T3.SpriteMaterial({ map: flameT(T3), transparent: true, depthWrite: false })); fl.position.set(0, 2.42, 0.3); fl.scale.set(0.22, 0.42, 1); grp.add(fl); grp.userData.flame = fl; }, function () {});   /* the painted lantern from the library; the brass post stays if it cannot load */
       return grp; });
     /* review 8 (D5): Reb Shimon stands by the door (the shared guide model) and says a short line when something happens */
