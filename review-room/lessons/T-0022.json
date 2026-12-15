@@ -197,7 +197,7 @@
     "proof": [
      "he slipped the folder into his briefcase."
     ],
-    "hint": "The narrator tells the audience something the boys do not know. Find what Mr. Gross did with the folder.",
+    "hint": "What does the narrator say that the boys do not know?",
     "pickHint": "Who really has the blue folder?",
     "twin": {
      "text": "NARRATOR: The audience sees what the boys cannot. Before the game, the coach locked the trophy in his office to keep it safe.\n\nMOISHE: (upset) The trophy is gone! Somebody stole it!",
@@ -211,7 +211,7 @@
      "proof": [
       "Before the game, the coach locked the trophy in his office to keep it safe."
      ],
-     "hint": "The narrator tells the audience something the boys do not know. Who really has the trophy?"
+     "hint": "What does the narrator say that the boys do not know?"
     }
    }
   },
@@ -245,7 +245,7 @@
      "proof": [
       "He has been the rebbe's favorite since he got the lead last year and I got the choir."
      ],
-     "hint": "Read Mendel's reason. Is it about the solo today, or about something older?"
+     "hint": "Is Mendel's reason about the solo, or about who the rebbe likes best?"
     }
    }
   },
@@ -300,7 +300,7 @@
     "q": "Akiva asks one question. What decision does it lead Eli to?",
     "choices": [
      "He sees who has the pages and decides to say sorry to Benny.",
-     "He decides to search Benny's bag and the drawer under the window.",
+     "He decides to ask Mr. Gross to come back and search the room again.",
      "He decides to go home and give up."
     ],
     "answer": "He sees who has the pages and decides to say sorry to Benny.",
@@ -389,9 +389,9 @@
    ],
    "proofs": [
     {
-     "t": "We said Minchah together at four fifteen.",
+     "t": "And Benny left at four.",
      "ok": true,
-     "why": "Benny was at Minchah, and the folder was still there at four thirty."
+     "why": "Benny was gone by four, and the folder was still there at four thirty."
     },
     {
      "t": "Two minutes is enough to pick up a folder.",
@@ -657,7 +657,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, a hint that no longer quotes the proof, balanced answer lengths."
+   "15 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, a hint that no longer quotes the proof, balanced answer lengths.",
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
   ]
  }
 }

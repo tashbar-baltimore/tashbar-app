@@ -136,7 +136,7 @@
     ],
     "proofAll": true,
     "partNote": "That shows he helps. Now find what he does when someone else gets the thanks.",
-    "pickHint": "Look at what Shimon does each morning, and what he does when the men say thank you.",
+    "pickHint": "Look at what Shimon does each morning, and what he does when the men thank someone else.",
     "hint": "Actions show what a boy is like. Find what he does, then how he acts when he is not thanked.",
     "showWhy": "He sets out every siddur, but lets the gabbai get the thanks. He helps quietly.",
     "kind": "review: a trait from actions (Grade 4)"
@@ -308,11 +308,11 @@
      "text": "Menachem and Shloimy made the Purim shpiel together. Menachem thought up a funny new scene every day. Shloimy wrote each scene on a card and timed it with a watch.",
      "q": "What does each boy bring to the shpiel?",
      "choices": [
-      "Menachem brings ideas; Shloimy keeps them in order",
+      "Menachem brings ideas; Shloimy writes them down and times them",
       "Shloimy thinks up the scenes; Menachem times them",
       "Both boys only think up funny new scenes"
      ],
-     "answer": "Menachem brings ideas; Shloimy keeps them in order",
+     "answer": "Menachem brings ideas; Shloimy writes them down and times them",
      "proof": [
       "Menachem thought up a funny new scene every day.",
       "Shloimy wrote each scene on a card and timed it with a watch."
@@ -409,7 +409,7 @@
    "q": "What did Tzvi Hirsch learn from Binyamin? Say it with proof.",
    "answers": [
     {
-     "t": "That a careful partner can make his fast ideas work",
+     "t": "That being careful is not the same as being slow",
      "ok": true
     },
     {
@@ -541,7 +541,7 @@
      "label": "After",
      "icon": "glass",
      "twin": {
-      "text": "Baruch was afraid of the water, and Hillel could not ride a bike. All summer, Hillel stood next to Baruch in the shallow end of the pool. Every evening, Baruch held the back of Hillel's bike seat. By the end of the summer, Baruch swam across the pool. Hillel rode around the block all by himself.",
+      "text": "Baruch was afraid of the water. Hillel could not ride a bike. All summer, each boy helped the other. By the end, Baruch swam across the pool. Hillel rode around the block all by himself.",
       "q": "How did each boy change?",
       "choices": [
        "Each boy got past the thing he could not do",
@@ -701,7 +701,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 4, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths, Ari's help said as a conclusion."
+   "15 Dec 2026: audit upgrade: review page from Grade 4, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths, Ari's help said as a conclusion.",
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
   ]
  }
 }

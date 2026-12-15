@@ -227,7 +227,7 @@
     "choices": [
      "It solves one puzzle but sets up a new one: where to look.",
      "It ends the mystery, since the message has finally been read.",
-     "It shows the letter was a joke."
+     "It shows the boys read the code wrong."
     ],
     "answer": "It solves one puzzle but sets up a new one: where to look.",
     "proof": [
@@ -338,7 +338,7 @@
     "proof": [
      "a photograph of a group of boys in jackets, standing on these same steps."
     ],
-    "hint": "The story says what is NOT in the box. Then it lists what is. Find the last thing on the list.",
+    "hint": "Look at who is in the photograph, and where they stand.",
     "pickHint": "Not jewels, not money. Look at who is in the photograph, and where they stand.",
     "slot": "what",
     "fill": "3: the tin box",
@@ -346,11 +346,11 @@
      "text": "Yechiel dug up the old jar behind the shul. He hoped for silver coins. Inside there were no coins at all. There was only a list of the men who built the shul, signed in 1921.",
      "q": "What did Yechiel find instead of a treasure?",
      "choices": [
-      "A link to the people who started his shul",
+      "Names of the men who built his shul",
       "A jar full of old silver coins",
       "Nothing at all but an empty jar"
      ],
-     "answer": "A link to the people who started his shul",
+     "answer": "Names of the men who built his shul",
      "proof": [
       "There was only a list of the men who built the shul, signed in 1921."
      ],
@@ -497,7 +497,7 @@
      "slot": "what",
      "label": "Episode?",
      "twin": {
-      "text": "On Sunday, the bake sale was planned for the shul parking lot. On Monday, rain was forecast all week, and Eliyahu almost cancelled it. On Tuesday, their neighbor Reb Feld offered his big covered porch. The sale went on, and it sold out by noon.",
+      "text": "On Sunday, the bake sale was planned for the shul parking lot. On Monday, rain was forecast all week, and Eliyahu almost cancelled it. On Tuesday, his neighbor Reb Feld offered his big covered porch. The sale went on, and it sold out by noon.",
       "q": "Which event turns the plot around?",
       "choices": [
        "Someone gives them a dry place to hold it",
@@ -506,7 +506,7 @@
       ],
       "answer": "Someone gives them a dry place to hold it",
       "proof": [
-       "On Tuesday, their neighbor Reb Feld offered his big covered porch."
+       "On Tuesday, his neighbor Reb Feld offered his big covered porch."
       ],
       "hint": "Find the day something new happens that saves the plan."
      }
@@ -719,7 +719,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 5, 11 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths."
+   "15 Dec 2026: audit upgrade: review page from Grade 5, 11 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths.",
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
   ]
  }
 }

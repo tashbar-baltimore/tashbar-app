@@ -1,0 +1,147 @@
+{
+ "job": "T-0024",
+ "file": "lessons/T-0024.json",
+ "subject": "Reading",
+ "grade": "3",
+ "unit": "Grade 3 · Read Closely",
+ "kind": "Story Case",
+ "title": "Whose View? Mine, the narrator's, or theirs",
+ "from1": "New for 2.0 (1.0 has no Grade 3 point-of-view lesson)",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Grade 3 step of the “Point of view” ladder, new for 2.0. He reads the library story Why Chaim Was Late. Dovid thinks Chaim forgot, Avi says he never forgets, and he makes his OWN guess. Then the narrator's clues (muddy shoes, a nest) show what really happened. He fills a “Whose view?” card, proving each one with the story's words, then does a new story with help and one alone.",
+ "changes": [
+  "New lesson: 1.0 teaches no point of view before Grade 4.",
+  "He reads a whole library story, not a made-up line.",
+  "He makes his own guess before the answer comes, then checks it against the narrator's clues: his view, the characters' views, and the facts, kept apart.",
+  "Every question is pick and prove.",
+  "The last check is a story he has never seen, no hints, the picture shown after he answers. Tomorrow's check is another new story.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 2 page (Sam and Ben see the snow in two ways; snowy street picture shown after he answers).",
+  "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the new story).",
+  "v2: a build-the-because scene before the card is done: did Chaim forget? No, with “I saw this nest on the sidewalk.” as proof.",
+  "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; the hook cut to 20 words."
+ ],
+ "kept": [
+  "The story's words are unchanged (its paragraphs are split across pages)."
+ ],
+ "open": [
+  "The story has no pictures of its own. Pages use the Shabbos Street Club cast pictures and library photos; two new pictures are ordered (Chaim with the nest, the ladder).",
+  "RL.3.6 asks him to tell his own view. The app can't read a written opinion, so his own view is a free pick (no wrong answer) before the clues, and the card holds what the clues say. Should a short typed opinion be added later?",
+  "The story is tagged Grade 2 in the library (C23.ST.02). It is short and easy for Grade 3, so the work is in the thinking, not the reading. Check that is fine.",
+  "Watch me, new, last and tomorrow stories were written for this lesson. A teacher should check they are fair."
+ ],
+ "before": {
+  "teach": {
+   "text": "No lesson. Grade 3 reading in 1.0 does not teach telling his own view from the narrator's or a character's.",
+   "note": "1.0 has no lesson for this skill in Grade 3 (searched the 1.0 source, src/U_G3_READ_LIT.html and src/U_G3_READ_COMP.html, for point of view and narrator: no hits). No screenshot: there is nothing to show."
+  },
+  "practice": {
+   "text": "Nothing to practise.",
+   "note": "1.0 has no lesson for this skill in Grade 3 (searched the 1.0 source, src/U_G3_READ_LIT.html and src/U_G3_READ_COMP.html, for point of view and narrator: no hits). No screenshot: there is nothing to show."
+  },
+  "miss": {
+   "text": "Nothing.",
+   "note": "1.0 has no lesson for this skill in Grade 3 (searched the 1.0 source, src/U_G3_READ_LIT.html and src/U_G3_READ_COMP.html, for point of view and narrator: no hits). No screenshot: there is nothing to show."
+  },
+  "check": {
+   "text": "Not checked anywhere in Grade 3.",
+   "note": "1.0 has no lesson for this skill in Grade 3 (searched the 1.0 source, src/U_G3_READ_LIT.html and src/U_G3_READ_COMP.html, for point of view and narrator: no hits). No screenshot: there is nothing to show."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0024-after-teach.png",
+   "note": "Watch me, once: Shimmy says someone popped his tire on purpose; the narrator shows the nail. My view differs, and I prove it."
+  },
+  "practice": {
+   "note": "He picks Dovid's idea (he forgot), taps “Maybe he forgot,” and the card fills. “Maybe” shows it is only a guess."
+  },
+  "miss": {
+   "note": "He picked the wrong idea. The hint sends him back to Dovid's words."
+  },
+  "check": {
+   "img": "shots/T-0024-after-check.png",
+   "note": "Last story, alone: Yossi says the rainy day is ruined; the narrator shows his brother having fun. No hints."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 has no Grade 3 point-of-view lesson. v1 fills the gap with a real library story where every boy's view is different from the facts, and he makes his own guess first. Ready for review. A typed opinion is the main gap.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 3 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Not taught",
+     "Yes: his view vs. characters' views vs. the narrator's facts",
+     "Tell his own view from the narrator's or characters' (RL.3.6)"
+    ],
+    [
+     "Reading",
+     "None",
+     "About 340 words: a whole story plus 4 short new ones",
+     "A whole story"
+    ],
+    [
+     "Questions",
+     "None",
+     "12 pick-and-prove questions and his own guess",
+     "Each view proved from the words"
+    ],
+    [
+     "Proof he can do it alone",
+     "None",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "None",
+     "About 13 minutes",
+     "One Grade 3 lesson"
+    ],
+    [
+     "Pictures",
+     "None",
+     "Cast pictures and library photos, 2 ordered",
+     "Pictures that show the story"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "The reading is easy for Grade 3 (the story is a Grade 2 library text). The thinking is not: the wrong choices are the characters' own wrong guesses, so he must keep what a boy thinks apart from what the narrator shows."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 13 minutes by the checker. A little short; a stronger story (or a typed opinion) could add a few minutes."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 How They See It (T-0023), G3 this, G4 Who's Telling? (T-0025), G5 The Narrator's View (T-0026), G6 new (T-0027), G7 Whose View? (T-0028), G8 Dramatic Irony (T-0029)."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Story: Why Chaim Was Late, C23.ST.02 (Tashbar original).",
+     "Cast pictures: Tashbar art library (school-made).",
+     "Robin, dove, tree, bicycle and rain photos: art library (licences in art/CATALOG.md).",
+     "Watch me, new, last and tomorrow stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}

@@ -139,7 +139,7 @@
   {
    "type": "page",
    "pic": "t2c-dark-doorway-brick-night",
-   "alt": "A dark doorway in a brick wall at night, under one lamp.",
+   "alt": "A dark doorway in a brick wall at night, with no street lamp near it.",
    "text": "About midway down a certain block, the policeman suddenly slowed his walk. In the doorway of a darkened hardware store, a man leaned with his hands in his pockets. As the policeman walked up to him, the man spoke quickly.\n\n\"It's all right, officer,\" he said. \"I'm just waiting for a friend. It's an appointment made twenty years ago. Sounds a little funny to you, doesn't it? Well, I'll explain, if you'd like to make certain it's all straight. About that long ago, there used to be a restaurant where this store stands. Big Joe Brady's restaurant.\"\n\n\"Until five years ago,\" said the policeman. \"It was torn down then.\"",
    "ask": {
     "q": "Why does the waiting man explain himself before the officer even asks?",
@@ -167,7 +167,7 @@
       "It was past midnight, and the yeshiva hallway was dark.",
       "Elchonon was standing by the open fridge in his pajamas."
      ],
-     "hint": "Look at the hour and the place. How would this look to a guard?"
+     "hint": "Look at the hour and the place."
     }
    }
   },
@@ -237,7 +237,7 @@
      "choices": [
       "It marks his rebbe's gift that started his learning",
       "It is the night he first moved to Cleveland",
-      "It is the only night that he lights a menorah"
+      "It is the night he moved away from home"
      ],
      "answer": "It marks his rebbe's gift that started his learning",
      "proof": [
@@ -306,11 +306,11 @@
      "text": "“In the city, you rush from morning to night,” Zeidy said. “You never even look up. But on the farm, the cows teach you to wait. You learn to be patient with everything.”",
      "q": "According to Zeidy, how do the two places shape people?",
      "choices": [
-      "One place speeds a man up; the other slows him down",
+      "The city speeds a man up; the farm slows him down",
       "Both places teach a man to wait and be patient",
       "The farm hurries a man; the city teaches him to wait"
      ],
-     "answer": "One place speeds a man up; the other slows him down",
+     "answer": "The city speeds a man up; the farm slows him down",
      "proof": [
       "In the city, you rush from morning to night,",
       "But on the farm, the cows teach you to wait."
@@ -366,7 +366,7 @@
   {
    "type": "page",
    "pic": "t2c-dark-doorway-brick-night",
-   "alt": "A dark doorway in a brick wall at night, under one lamp.",
+   "alt": "A dark doorway in a brick wall at night, with no street lamp near it.",
    "text": "\"Is that you, Bob?\" he asked, doubtfully.\n\n\"Is that you, Jimmy Wells?\" cried the man in the door.\n\n\"Bless my heart!\" exclaimed the new arrival, grasping both the other's hands with his own. \"It's Bob, sure as fate. I was certain I'd find you here if you were still in existence. Well, well, well! Twenty years is a long time. The old restaurant's gone, Bob. I wish it had lasted, so we could have had another dinner there. How has the West treated you, old man?\"\n\n\"Bully. It has given me everything I asked it for. You've changed lots, Jimmy. I never thought you were so tall by two or three inches.\"\n\n\"Oh, I grew a bit after I was twenty.\"\n\n\"Doing well in New York, Jimmy?\"\n\n\"Fairly well. I have a position in one of the city departments. Come on, Bob. We'll go around to a place I know of and have a good long talk about old times.\"",
    "ask": {
     "q": "Which detail shows Bob half-senses that something is off?",
@@ -515,7 +515,7 @@
    "q": "How did the dark street help Jimmy do his job? Say it with proof.",
    "answers": [
     {
-     "t": "Jimmy saw Bob's face, but Bob never saw his",
+     "t": "Jimmy saw Bob's face by the match, but Bob did not know the policeman was Jimmy",
      "ok": true
     },
     {
@@ -562,8 +562,8 @@
      "q": "Which part of the setting creates the problem?",
      "choices": [
       "A storm cuts the power just before Shabbos.",
-      "The Golds live three blocks away from Mendy's house.",
-      "The cars are driving slowly."
+      "The Golds are away for Shabbos.",
+      "Mendy's family has no chicken to cook."
      ],
      "answer": "A storm cuts the power just before Shabbos.",
      "proof": [
@@ -805,7 +805,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 6, 13 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, tonight's date said as a conclusion."
+   "15 Dec 2026: audit upgrade: review page from Grade 6, 13 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, tonight's date said as a conclusion.",
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
   ]
  }
 }

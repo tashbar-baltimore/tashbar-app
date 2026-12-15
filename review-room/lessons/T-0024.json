@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 4 'Point of view and the author', step 2 (new for 2.0). He reads the library story Why Chaim Was Late (Shabbos Street Club). The boys each have a view about why Chaim is late; he makes his OWN guess, then sorts what the narrator shows from what each boy thinks, and fills a 'Whose view?' card. Pick-and-prove questions: pick the view (in other words), then tap the words that show it. A new short story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0024",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
   "unit": "Grade 3 · Read Closely",
   "pathPosition": "New for 2.0. Suggested place: Grade 3 reading, after T-0003 Prove It: Clock Tower and before READ.LIT.L04.04 Why They Act (T-0017).",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
@@ -71,7 +71,7 @@
    "pic": "core-f-cast-b23",
    "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway.",
    "title": "Where is Chaim?",
-   "say": "Chaim is never late to the Shabbos Street Club. Today he is. Every boy has his own idea why, and so will you. Read the story and keep it straight: what does each boy think, what do the clues show, and what do YOU think?",
+   "say": "Chaim is never late to the club. Today he is. Every boy has an idea why. What do YOU think?",
    "button": "Open the story"
   },
   {
@@ -94,6 +94,30 @@
    "button": "Show me",
    "pic": "old-binoculars-on-books",
    "alt": "Old binoculars resting on a stack of books by a window."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 2",
+   "pic": "snowy-street-winter",
+   "alt": "A quiet street covered in snow.",
+   "picAfter": true,
+   "text": "Snow fell all night. Sam ran to the window. “We can go sledding!” he said. Ben did not smile. “Now we can't go to the park,” he said.",
+   "ask": {
+    "q": "Sam and Ben see the snow in two ways. How does Ben see it?",
+    "choices": [
+     "As a thing that spoils his plans",
+     "As a fun day to go sledding",
+     "As a great day to go to the park and play"
+    ],
+    "answer": "As a thing that spoils his plans",
+    "proof": [
+     "“Now we can't go to the park,”"
+    ],
+    "pickHint": "Sam and Ben each say something. Which words are Ben's?",
+    "hint": "Find what Ben says. Is he glad or upset?",
+    "showWhy": "Sam wants to sled. Ben is upset, because now he can't go to the park.",
+    "kind": "review: two characters see the same thing in different ways (Grade 2)"
+   }
   },
   {
    "type": "watch",
@@ -125,15 +149,29 @@
     "q": "What does the narrator tell us for sure?",
     "choices": [
      "Chaim is always first, but today he is missing.",
-     "Chaim forgot about the club.",
-     "Chaim is sick at home."
+     "Chaim forgot that the club meets every Tuesday at four.",
+     "Chaim came first again this Tuesday, like always."
     ],
     "answer": "Chaim is always first, but today he is missing.",
     "proof": [
      "Chaim did not come."
     ],
     "pickHint": "The narrator tells what happened. Does he say WHY Chaim is not there?",
-    "hint": "Find the sentence that tells what Chaim did, or didn't do, today."
+    "hint": "Find the sentence that tells what Chaim did, or didn't do, today.",
+    "twin": {
+     "text": "Every morning, Shua came to shul first. He sat in the front row by the window. Today his seat by the window was empty.",
+     "q": "What does the narrator tell us for sure?",
+     "choices": [
+      "He is not there yet today",
+      "He overslept and missed his ride",
+      "He came early, like every day"
+     ],
+     "answer": "He is not there yet today",
+     "proof": [
+      "Today his seat by the window was empty."
+     ],
+     "hint": "The narrator tells only what we can see. Does he tell why? Find what is different today."
+    }
    }
   },
   {
@@ -145,8 +183,8 @@
     "q": "Dovid has an idea about why Chaim is missing. What is it?",
     "choices": [
      "Chaim did not remember the club.",
-     "Chaim is sick.",
-     "Chaim is helping someone."
+     "Chaim is never late, so he will come soon.",
+     "Dovid has no idea and asks where Chaim is."
     ],
     "answer": "Chaim did not remember the club.",
     "proof": [
@@ -155,7 +193,21 @@
     "pickHint": "Read what Dovid says. What does he guess?",
     "hint": "Find Dovid's words. “Maybe” tells you it is only his guess.",
     "slot": "dovid",
-    "fill": "He forgot"
+    "fill": "He forgot",
+    "twin": {
+     "text": "“Where is Pinny?” asked Rebbi. “Maybe he missed the bus,” said Shloimy. “He rides it every day.”",
+     "q": "Shloimy has an idea about why Pinny is missing. What is it?",
+     "choices": [
+      "Pinny's ride left without him",
+      "Rebbi thinks the bus left Pinny",
+      "Pinny never rides the bus to school"
+     ],
+     "answer": "Pinny's ride left without him",
+     "proof": [
+      "“Maybe he missed the bus,”"
+     ],
+     "hint": "Find the boy who answers Rebbi. A guess often starts with “maybe.”"
+    }
    }
   },
   {
@@ -167,8 +219,8 @@
     "q": "Does Avi agree with Dovid?",
     "choices": [
      "No. He says Chaim always remembers.",
-     "Yes. He thinks Chaim forgot too.",
-     "No. He thinks Chaim is lost."
+     "Yes. He thinks Chaim forgot about the club too.",
+     "He does not say, so we can't tell."
     ],
     "answer": "No. He says Chaim always remembers.",
     "proof": [
@@ -177,7 +229,22 @@
     "pickHint": "Dovid said maybe he forgot. What does Avi say about forgetting?",
     "hint": "Find Avi's words about forgetting.",
     "slot": "avi",
-    "fill": "He never forgets"
+    "fill": "He never forgets",
+    "twin": {
+     "text": "“The game is off,” said Gedalya. “It's going to rain.” Yanky looked up. “I don't think so,” he said. “The sky is clear and blue.”",
+     "q": "Does Yanky agree with Gedalya?",
+     "choices": [
+      "No. He thinks the rain will not come.",
+      "Yes. He thinks it will rain too.",
+      "Yes. He says the game is off."
+     ],
+     "answer": "No. He thinks the rain will not come.",
+     "proof": [
+      "“I don't think so,”",
+      "“The sky is clear and blue.”"
+     ],
+     "hint": "Find what Yanky says after he looks up. Is it the same as Gedalya's idea?"
+    }
    }
   },
   {
@@ -210,8 +277,8 @@
     "q": "The narrator gives clues. What do the clues show?",
     "choices": [
      "Chaim was busy with something outside.",
-     "Chaim had been asleep at home.",
-     "Chaim forgot and then remembered."
+     "Chaim had been at home asleep all afternoon.",
+     "Chaim forgot the club and then ran in late."
     ],
     "answer": "Chaim was busy with something outside.",
     "proof": [
@@ -221,7 +288,22 @@
     "pickHint": "Look at his shoes and his hands. Where has Chaim been?",
     "hint": "Find a clue about his shoes or about what is in his hands.",
     "slot": "me",
-    "fill": "Busy outside"
+    "fill": "Busy outside",
+    "twin": {
+     "text": "Ezra came in late for supper. His hands were black with grease. He was holding a bike chain.",
+     "q": "The narrator gives clues. What do the clues show?",
+     "choices": [
+      "Ezra was fixing his bike",
+      "Ezra was cooking supper in the kitchen",
+      "Ezra came on time for supper"
+     ],
+     "answer": "Ezra was fixing his bike",
+     "proof": [
+      "His hands were black with grease.",
+      "He was holding a bike chain."
+     ],
+     "hint": "Look at his hands and at what he is holding. What job makes hands look like that?"
+    }
    }
   },
   {
@@ -233,15 +315,30 @@
     "q": "What does Chaim say kept him?",
     "choices": [
      "He found a fallen nest with eggs in it.",
-     "He lost his way.",
-     "He had to help Mr. Klein build a fence."
+     "The wind blew him off his path to the club.",
+     "He had to wait for the eggs to hatch."
     ],
     "answer": "He found a fallen nest with eggs in it.",
     "proof": [
      "I saw this nest on the sidewalk."
     ],
     "pickHint": "Read what Chaim saw on the way.",
-    "hint": "Find what Chaim saw on the sidewalk."
+    "hint": "Find what Chaim saw on the sidewalk.",
+    "twin": {
+     "text": "“Sorry I'm late,” said Leibel. “A little kitten was stuck under a car. I stayed until it came out.”",
+     "q": "What does Leibel say kept him?",
+     "choices": [
+      "He waited to help an animal",
+      "His car was stuck in the road",
+      "He was playing with his pet kitten"
+     ],
+     "answer": "He waited to help an animal",
+     "proof": [
+      "A little kitten was stuck under a car.",
+      "I stayed until it came out."
+     ],
+     "hint": "Leibel says sorry first. Then he tells what he saw and what he did."
+    }
    },
    "picAfter": true
   },
@@ -255,14 +352,28 @@
     "choices": [
      "He asked a neighbor to help him.",
      "He gave up and left the nest.",
-     "He climbed the tree by himself."
+     "He climbed up the tree all by himself."
     ],
     "answer": "He asked a neighbor to help him.",
     "proof": [
      "So I knocked on Mr. Klein's door."
     ],
     "pickHint": "Chaim did not do it alone. Whose door did he go to?",
-    "hint": "Find what Chaim did after he could not reach."
+    "hint": "Find what Chaim did after he could not reach.",
+    "twin": {
+     "text": "Moshe's kite got stuck on the roof. He could not reach it. He ran to get his big brother Shimon. Shimon got it down with a broom.",
+     "q": "The kite was too high for Moshe. What did he do?",
+     "choices": [
+      "He went to find someone to help",
+      "He used a broom to get it himself",
+      "He climbed up onto the roof"
+     ],
+     "answer": "He went to find someone to help",
+     "proof": [
+      "He ran to get his big brother Shimon."
+     ],
+     "hint": "Find what Moshe did right after he could not reach. Who used the broom?"
+    }
    }
   },
   {
@@ -274,15 +385,29 @@
     "q": "Was Dovid's first idea right?",
     "choices": [
      "No. Chaim did not forget. He was helping.",
-     "Yes. Chaim forgot the club.",
-     "Yes. Chaim was sick."
+     "Yes. Chaim forgot and ran here in muddy shoes.",
+     "No. Dovid still does not know why he is late."
     ],
     "answer": "No. Chaim did not forget. He was helping.",
     "proof": [
      "that is why you are late,"
     ],
     "pickHint": "Dovid guessed “he forgot.” Now what does Dovid say is the reason?",
-    "hint": "Find what Dovid says now about why Chaim is late."
+    "hint": "Find what Dovid says now about why Chaim is late.",
+    "twin": {
+     "text": "“The bell is broken,” said Mati. Then Rebbi came in. “I turned the bell off for the test,” he said. Mati nodded.",
+     "q": "Was Mati's first idea right?",
+     "choices": [
+      "No. Someone shut it off on purpose.",
+      "Yes. The bell really was broken.",
+      "Yes. Rebbi broke it for the test."
+     ],
+     "answer": "No. Someone shut it off on purpose.",
+     "proof": [
+      "“I turned the bell off for the test,”"
+     ],
+     "hint": "Mati made a guess. Then someone tells what really happened. Find those words."
+    }
    }
   },
   {
@@ -294,8 +419,8 @@
     "q": "What is Chaim's own view of being late today?",
     "choices": [
      "Saving the eggs mattered more than being on time.",
-     "He feels bad and should have left the nest.",
-     "Being late is never a big deal."
+     "He is sorry and wishes he had left the nest there.",
+     "Being on time matters more than any eggs do."
     ],
     "answer": "Saving the eggs mattered more than being on time.",
     "proof": [
@@ -304,8 +429,61 @@
     "pickHint": "Is Chaim sorry or glad? Read what he says at the end.",
     "hint": "Find Chaim's words about being late.",
     "slot": "chaim",
-    "fill": "Worth it"
+    "fill": "Worth it",
+    "twin": {
+     "text": "Gavriel missed the start of the game. He was helping an old man next door carry his bags. “I'm glad I did it,” he said. “He needed me more than the team did.”",
+     "q": "What is Gavriel's own view of missing the start?",
+     "choices": [
+      "Helping was worth more than the game",
+      "He wishes he had played instead",
+      "The team needed him more than anyone"
+     ],
+     "answer": "Helping was worth more than the game",
+     "proof": [
+      "“I'm glad I did it,”",
+      "“He needed me more than the team did.”"
+     ],
+     "hint": "Is Gavriel sorry or glad? Read his own words at the end."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "t2c-nest-two-blue-eggs",
+   "alt": "Two small blue eggs in a bird's nest.",
+   "q": "Did Chaim forget the club? Say it with proof.",
+   "answers": [
+    {
+     "t": "No. He stopped to save a nest",
+     "ok": true
+    },
+    {
+     "t": "Yes. He forgot, like Dovid said",
+     "why": "Avi says Chaim never forgets. And Chaim tells what kept him."
+    },
+    {
+     "t": "No. He was sick at home",
+     "why": "His shoes were muddy. He had been outside, not at home."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "I saw this nest on the sidewalk.",
+     "ok": true,
+     "why": "Chaim tells what stopped him on the way."
+    },
+    {
+     "t": "“Maybe he forgot,” said Dovid.",
+     "why": "That is only Dovid's guess, and it was wrong."
+    },
+    {
+     "t": "Every Tuesday, Chaim Weiss came first.",
+     "why": "That tells what he does most weeks, not why he was late today."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -326,8 +504,8 @@
      "q": "How does Moishe see the robin?",
      "choices": [
       "As a bird that does nothing.",
-      "As a fast hunter.",
-      "As a lost bird."
+      "As a quick hunter that catches worms.",
+      "As a bird that watches the grass."
      ],
      "answer": "As a bird that does nothing.",
      "proof": [
@@ -337,14 +515,29 @@
      "hint": "Find what Moishe says the bird does all day.",
      "slot": "moishe",
      "icon": "who",
-     "label": "Moishe thinks:"
+     "label": "Moishe thinks:",
+     "twin": {
+      "text": "Every day, the cat lay in the sun by the window. “That cat is bored,” said Zevi. “It never does a thing.” But its ears were up. It was listening for mice in the wall.",
+      "q": "How does Zevi see the cat?",
+      "choices": [
+       "As a pet with nothing to do",
+       "As a cat that hunts for mice",
+       "As a cat that is too hot in the sun"
+      ],
+      "answer": "As a pet with nothing to do",
+      "proof": [
+       "“That cat is bored,”",
+       "“It never does a thing.”"
+      ],
+      "hint": "Find Zevi's own words. What does he say the cat does?"
+     }
     },
     {
      "q": "The narrator shows more than Moishe sees. What do you know?",
      "choices": [
       "The robin is busy hunting for food.",
-      "The robin is sick.",
-      "The robin really is lazy."
+      "The robin really is lazy, just like Moishe says.",
+      "The robin is sitting on the fence to rest."
      ],
      "answer": "The robin is busy hunting for food.",
      "proof": [
@@ -354,9 +547,27 @@
      "hint": "Find what the robin was watching.",
      "slot": "clues",
      "icon": "glass",
-     "label": "Clues say:"
+     "label": "Clues say:",
+     "twin": {
+      "text": "Ruvi's dog lay by the gate all day. “He is so lazy,” said Eli. But the dog's eyes never left the gate. When a stranger came near, he jumped up and barked.",
+      "q": "The narrator shows more than Eli sees. What do you know?",
+      "choices": [
+       "The dog is guarding the house",
+       "The dog really is lazy, like Eli says",
+       "The dog is too tired to get up"
+      ],
+      "answer": "The dog is guarding the house",
+      "proof": [
+       "But the dog's eyes never left the gate.",
+       "When a stranger came near, he jumped up and barked."
+      ],
+      "hint": "Skip what Eli says. Find what the dog does when someone comes."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -371,7 +582,7 @@
      "q": "How does Yossi see the rainy afternoon?",
      "choices": [
       "As a day that is ruined.",
-      "As a fun day.",
+      "As a fun day to stay inside and play.",
       "As a day to watch races."
      ],
      "answer": "As a day that is ruined.",
@@ -386,7 +597,7 @@
      "q": "What does the narrator show that Yossi does not say?",
      "choices": [
       "His brother found a way to have fun.",
-      "His brother is sad too.",
+      "His brother is just as sad about the rain.",
       "His brother wants to go out."
      ],
      "answer": "His brother found a way to have fun.",
@@ -434,7 +645,7 @@
     "q": "How does Zaidy see her?",
     "choices": [
      "As a mother bird with an important job.",
-     "As a bird in the way.",
+     "As a bird that is in the way of the door.",
      "As a bird that should fly off."
     ],
     "answer": "As a mother bird with an important job.",
@@ -479,6 +690,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene (did Chaim forget?), hook cut to 20 words, wrong choices lengthened and kept to things on each page so the right choice is not the longest."
+  ]
  }
 }

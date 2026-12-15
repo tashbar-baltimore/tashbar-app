@@ -1465,7 +1465,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "Why They Act: traits, reasons and what happens next",
-   "status": "built, in review",
+   "status": "done (reviewed, live in chars)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1473,7 +1473,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "Trait Detective: describe a character from what he does, says and thinks",
-   "status": "built, in review",
+   "status": "done (reviewed, live in chars)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1481,7 +1481,7 @@
    "kind": "upgrade",
    "grade": "5",
    "title": "Changed by Each Other: compare two characters and how they change each other",
-   "status": "in progress (lane-u4)",
+   "status": "done (reviewed, live in chars)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1489,7 +1489,7 @@
    "kind": "upgrade",
    "grade": "6",
    "title": "Plot File: The Letter in the Archive",
-   "status": "in progress (lane-u4)",
+   "status": "done (reviewed, live in chars)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1497,7 +1497,7 @@
    "kind": "upgrade",
    "grade": "7",
    "title": "Setting File: After Twenty Years",
-   "status": "in progress (lane-u4)",
+   "status": "done (reviewed, live in chars)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1505,7 +1505,7 @@
    "kind": "upgrade",
    "grade": "8",
    "title": "Line File: The Missing Proofs",
-   "status": "in progress (lane-u4)",
+   "status": "done (reviewed, live in chars)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1522,7 +1522,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "Whose View? Mine, the narrator's, or theirs",
-   "status": "queued",
+   "status": "in progress (lane-u5)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 5
   },
@@ -1531,7 +1531,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "Who's Telling? One rescue, two tellers",
-   "status": "queued",
+   "status": "in progress (lane-u5)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 5
   },
@@ -1540,7 +1540,7 @@
    "kind": "upgrade",
    "grade": "5",
    "title": "The Narrator's View: the captain tells the storm",
-   "status": "queued",
+   "status": "in progress (lane-u5)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 5
   },
@@ -1549,7 +1549,7 @@
    "kind": "upgrade",
    "grade": "6",
    "title": "Witness File: how the author builds Chaim's point of view",
-   "status": "queued",
+   "status": "in progress (lane-u5)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 5
   },
