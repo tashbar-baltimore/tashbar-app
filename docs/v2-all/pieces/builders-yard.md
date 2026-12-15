@@ -38,4 +38,5 @@ sent 2026-12-08 from another account) has not come back; the shared models stand
 - Played as a boy (2026-12-15): 1366x768 title, plan, B1 run with 2 misses (WHY card), end card, E2 and B4 orders; 390x844 C2 (four wagons, WHY card). Looked at every picture; fixed the wagon framing and the phone wide shot.
 
 ## Open questions
-- HOS QUESTION: The yard's 1.0 picture order (GAME-E5-1, sent 2026-12-08 from another account) never came back. Shall I send it again from your image account?
+- Art: GAME-E5-1 never came back, so it went again as GAME-E5-2 (2026-12-15, Gmail thread 1a27b39219afceb6), with a title painting added (`docs/art-orders/GAME-ART.md`). Until it arrives, the shared models stand in.
+- Taken over 2026-12-15 by session_0185JPkxckPduQExa89L85RN (the first builder moved to Snowline; quiet 5 hours).

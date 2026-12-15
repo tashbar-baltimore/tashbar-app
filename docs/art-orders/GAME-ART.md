@@ -75,3 +75,10 @@ Why: gate 2 of The Builders' Yard (the 30-second "Quarry Wagons" sample) failed 
 | 6 | `game-far-goldencity-1`, `-2` | the Golden City on its hill | 2 x 1024 x 256 | far layer behind the yard | style line of GAME-TEX-1, then "a far-away walled golden stone city on a low hill in warm afternoon haze, seen from the side: a long wall with square towers, a great gate, flat roofs and a few domes rising behind it, olive trees and cypresses on the slope below, on a plain flat white background (we cut it out); the two halves join left to right" | SENT |
 
 **Checklist on arrival:** as GAME-TEX-1 and GAME-E4-1 (matches its line; no text, symbols or faces where none were asked; figures match the other figures; WebP at most 1,100 px and 200 KB in `art/pics/`, original in `art/originals/`, catalog row). Then mark the line DONE here.
+
+## GAME-E5-2 (2026-12-15, the 2.0 Builders' Yard; SENT 2026-12-15 from the 03 school account to the HoS's image account, Gmail thread 1a27b39219afceb6): GAME-E5-1 again, plus a title painting
+Why: GAME-E5-1 (sent 2026-12-08 from another account) never came back. The 2.0 yard (`v2/app/games/yard/`) still shows 3D stand-in men, which the art bible forbids (rule 7). Items 1-6 are GAME-E5-1 items 1-6 word for word (same files, sizes, use and prompts); item 7 is new.
+| # | File | What | Size | Used as | Prompt | Status |
+|---|---|---|---|---|---|---|
+| 1-6 | as GAME-E5-1 | Reb Avraham, two workers, father and son, the mule, dressed stone face, the Golden City far layer | as GAME-E5-1 | as GAME-E5-1 | as GAME-E5-1 | SENT |
+| 7 | `game-e5-title` | the title painting | 1536 x 1024 | behind the title card, straight-on | "a warm stylized 3D animated-film painting of a busy stone yard at golden hour outside a walled golden stone city on a hill: a tall timber crane with a big wooden treadwheel lifting a pale limestone slab, two mule wagons stacked with stone slabs, beams and small blocks, a dispatch table with a rolled plan, scaffolding on a half-built city gate, olive trees, long soft shadows, dust glowing in the light; no people in the front, no text, no letters, no numbers, no logos, no symbols" | SENT |
