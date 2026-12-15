@@ -1612,7 +1612,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "Two Texts, One Owl: compare two texts on one topic",
-   "status": "in progress (lane-u7)",
+   "status": "done (reviewed, live in compare)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 7
   },
@@ -1621,7 +1621,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "Two Accounts, One Flight: firsthand and secondhand",
-   "status": "in progress (lane-u7)",
+   "status": "done (reviewed, live in compare)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 7
   },
@@ -1639,7 +1639,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "Literal or Not: words that mean what they say, and words that paint a picture",
-   "status": "in progress (lane-u7)",
+   "status": "done (reviewed); words room publish waits on batch 8",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 7
   },
@@ -1648,7 +1648,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "Similes and Metaphors: what picture words mean in a poem",
-   "status": "in progress (lane-u7)",
+   "status": "done (reviewed); words room publish waits on batch 8",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 7
   },
@@ -1657,7 +1657,7 @@
    "kind": "upgrade",
    "grade": "5",
    "title": "Figurative Language: what storm words mean and what they add",
-   "status": "queued",
+   "status": "in progress (lane-u8)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 8
   },
@@ -1666,7 +1666,7 @@
    "kind": "upgrade",
    "grade": "6",
    "title": "Word Feelings and Tone: how strong words set the mood",
-   "status": "queued",
+   "status": "in progress (lane-u8)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 8
   },
@@ -1675,7 +1675,7 @@
    "kind": "upgrade",
    "grade": "7",
    "title": "Word Choice and Sound: how words and sounds shape meaning and tone",
-   "status": "queued",
+   "status": "in progress (lane-u8)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 8
   },
@@ -1684,7 +1684,7 @@
    "kind": "upgrade",
    "grade": "8",
    "title": "Irony, Word Play and Allusion: words that do two jobs",
-   "status": "queued",
+   "status": "in progress (lane-u8)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 8
   }

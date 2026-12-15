@@ -108,7 +108,7 @@
    "type": "page",
    "title": "Quick review from Grade 2",
    "pic": "diamond-kite-in-sky",
-   "alt": "A striped kite with a long tail high in the sky.",
+   "alt": "A kite with a long tail high in the sky.",
    "picAfter": true,
    "text": "Story 1: Sam has a red kite. The wind takes it up a tree.\n\nStory 2: Sam has a red kite. The wind takes it into the pond.",
    "ask": {
@@ -176,11 +176,11 @@
      "text": "The puffin is a small sea bird with a bright orange beak. Puffins often nest in holes on rocky cliffs by the sea. They dig the holes with their feet.",
      "q": "Where do puffins often nest?",
      "choices": [
-      "In small tunnels in the rocks",
+      "In holes on the rocky cliffs",
       "Out on the sea, where they swim",
       "On top of the cliffs, in the open"
      ],
-     "answer": "In small tunnels in the rocks",
+     "answer": "In holes on the rocky cliffs",
      "proof": [
       "Puffins often nest in holes on rocky cliffs by the sea."
      ],
@@ -653,7 +653,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 2, 8 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, hint that quoted the proof rewritten, balanced answer lengths, wrong choices about things on the page."
+   "15 Dec 2026: audit upgrade: review page from Grade 2, 8 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, hint that quoted the proof rewritten, balanced answer lengths, wrong choices about things on the page.",
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
   ]
  }
 }

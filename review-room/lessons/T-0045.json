@@ -106,7 +106,7 @@
     "choices": [
      "very hungry",
      "full of cookies",
-     "sleepy at the table"
+     "so full he could not eat"
     ],
     "answer": "very hungry",
     "proof": [
@@ -230,7 +230,7 @@
     "q": "The paper was torn right down the middle. Do those words mean just what they say?",
     "choices": [
      "Yes. The map was really ripped in two.",
-     "No. It means the map was sad.",
+     "No. It means the paper was never whole.",
      "No. It means the map was in the middle of the street."
     ],
     "answer": "Yes. The map was really ripped in two.",
@@ -244,12 +244,12 @@
      "q": "It broke into three pieces. Do those words mean just what they say?",
      "choices": [
       "Yes. The glass really cracked apart.",
-      "No. It means Yitzy's heart broke.",
+      "No. It means the glass was never whole.",
       "No. It means the broom broke."
      ],
      "answer": "Yes. The glass really cracked apart.",
      "proof": [
-      "Ima swept them up with a broom."
+      "It broke into three pieces."
      ],
      "hint": "Can a glass really break? Read the next line."
     }
@@ -272,7 +272,7 @@
     "also": [
      "Avi"
     ],
-    "hint": "Read about each of the four boys. Who loves the thing that shows the way?",
+    "hint": "Read what each boy loves. Whose love helps people find their way?",
     "twin": {
      "text": "The class had three helpers. Moshe loved numbers. Eli loved plants. Gershon loved to draw.",
      "q": "Which boy should water the class garden?",
@@ -433,7 +433,7 @@
     },
     {
      "t": "No. It was smoke from a clock.",
-     "why": "Nothing was on fire. The puff came from the old drawer."
+     "why": "The text says dust puffed up, not smoke."
     }
    ],
    "proofs": [
@@ -567,6 +567,7 @@
      ],
      "answer": "It was easy.",
      "proof": [
+      "My math test was a breeze.",
       "I finished first!"
      ],
      "slot": "breeze",
@@ -661,7 +662,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, a hint that nearly named the answer rewritten, wrong choices about things on the page."
+   "15 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, a hint that nearly named the answer rewritten, wrong choices about things on the page.",
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
   ]
  }
 }

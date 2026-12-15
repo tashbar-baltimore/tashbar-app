@@ -150,7 +150,7 @@
    "alt": "An old black and white photo of the first airplane in the air over sand, with a man running beside it.",
    "text": "If I Could Fly\n\nIf I could fly like Orville flew,\nabove the sand, above the blue,\nI’d climb up high on wings of white\nand see my street from such a height!\n\nI’d see the rooftops, row by row,\nthe shul, the park, the cars below,\nthe bakery where Tzvi Hirsch stands,\nwith challah dough on both his hands.",
    "ask": {
-    "q": "From way up there, what would he spot first?",
+    "q": "Which place does the poem name first after “I’d see”?",
     "answer": "the rooftops",
     "also": [
      "rooftops"
@@ -224,7 +224,7 @@
     "pickHint": "Is anything compared? Does wind really push a plane?",
     "hint": "Tap the line about the wind. Look for like, as, or one thing called another.",
     "twin": {
-     "text": "The rain is falling on the roof.\nIt drums like fingers on a desk.\nThe gutter fills and starts to drip.",
+     "text": "The rain is falling on the roof.\nThe gutter fills and starts to drip.",
      "q": "The rain is falling on the roof. Is that a simile, a metaphor, or plain words?",
      "choices": [
       "Plain words: this really happens.",
@@ -262,7 +262,7 @@
      "q": "The poem says the tall pine stood guard. What does that show?",
      "choices": [
       "It protected the small one.",
-      "It was a soldier with a hat.",
+      "It was a soldier standing in the storm.",
       "It fell on the little tree."
      ],
      "answer": "It protected the small one.",
@@ -287,7 +287,8 @@
     ],
     "answer": "They are long and thin, and they sway.",
     "proof": [
-     "that swing like giant fishing line."
+     "that swing like giant fishing line.",
+     "cables, long and fine,"
     ],
     "pickHint": "Like is the clue: a simile. How does fishing line look, and how does it move?",
     "hint": "Tap the words with like.",
@@ -317,11 +318,11 @@
    "ask": {
     "q": "The flames dance in orange, red and gold. Can flames really dance?",
     "choices": [
-     "No. It shows they jump and sway.",
+     "No. It shows they leap up and move.",
      "Yes. The flames dance with the boys.",
      "No. It shows the fire went out."
     ],
-    "answer": "No. It shows they jump and sway.",
+    "answer": "No. It shows they leap up and move.",
     "proof": [
      "The flames leap up against the dark."
     ],
@@ -353,11 +354,11 @@
    "ask": {
     "q": "It floats above the sleepy trees. Can trees really be sleepy?",
     "choices": [
-     "No. They are still and quiet at night.",
+     "No. It is night, and the trees are quiet and still like they are asleep",
      "Yes. The trees fall asleep like the boys.",
      "No. The trees are on fire."
     ],
-    "answer": "No. They are still and quiet at night.",
+    "answer": "No. It is night, and the trees are quiet and still like they are asleep",
     "proof": [
      "It floats above the sleepy trees,",
      "and sleep, and dream of morning sun."
@@ -480,7 +481,7 @@
      "icon": "glass",
      "label": "as cold as ice:",
      "twin": {
-      "text": "The new puppy was a little heater. Its fur was as soft as silk. Reuven held it close.",
+      "text": "The new puppy's fur was as soft as silk. Reuven held it close.",
       "q": "Which kind of picture words is as soft as silk?",
       "choices": [
        "a simile",
@@ -489,7 +490,7 @@
       ],
       "answer": "a simile",
       "proof": [
-       "Its fur was as soft as silk."
+       "The new puppy's fur was as soft as silk."
       ],
       "hint": "Look for like or as in that line."
      }
@@ -641,7 +642,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, the golden-torch picture shown after he answers, wrong choices about things on the page."
+   "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, the golden-torch picture shown after he answers, wrong choices about things on the page.",
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
   ]
  }
 }

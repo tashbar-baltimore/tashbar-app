@@ -176,7 +176,7 @@
     "T-0038",
     "T-0039"
    ],
-   "version": "1797255292-a86b"
+   "version": "1797299626-418d"
   },
   {
    "id": "words",
@@ -897,14 +897,14 @@
   },
   "compare": {
    "art.js": "231bb149dd7228cf18fcfc7f832a88cb99520c532f2207ff84292d31c1f286d4",
-   "room.json": "c8746a8981eb9268f9c9c42db382c3157631c07b7b93e956bcbecbbefc900295",
-   "index.html": "963dcbc3fdf27ffb8357d6d9e94a7f933827553eb285a4130273b1b050e84c10",
+   "room.json": "4f40171792a4cbad02ece5d188b2946464df395e21b2abfc5182563b9f4244ba",
+   "index.html": "05d44fe30c1390c343f134ef95b6673b165c5f806e2d2e4f2f4d209ca31247b0",
    "lessons/T-0037.json": "d0ce41e73142477b3fc812166c6371b65ac62802442d5e609906c281f6afb1a0",
-   "lessons/plan.json": "8d622e1c2f0072259751c138340713deba9dd5623fd4a70165cbb9aeef60152f",
+   "lessons/plan.json": "7045ee005d08008a2015742cf7c14a934954080a4c87a6206cfd8c8074b71afe",
    "lessons/ladders.json": "4daf8ec649e02c6cbb17659cdaac5cbd1eec16e10c9933e7b97ba1f554ea986c",
-   "lessons/T-0039.json": "c7597eb55a6b123324a2ace0c391cab26f16e4286d6d0e8af7bc0a4f93523a0e",
-   "lessons/T-0038.json": "1f440aa21be89988bc6855385ae346f3b0c2657df508cab7e1b7773ef2986933",
-   "lessons/index.json": "4579db5f583fe6aa0fc9e1ef9b6adb40ac4356e7050c9e9356f7adbaddd9721b",
+   "lessons/T-0039.json": "fc83d5a6c22034767e3b7295781e4f5a26c158aac8a6bf7f612bf1f32e577acf",
+   "lessons/T-0038.json": "af9b7d520ab52e9605a8aafaed8cb70e9ec4624e8b713a87bc84a7c70458d177",
+   "lessons/index.json": "050d1212b83ff8a192fe225a3a5af786f63105f3d80e2dab9c77c959c09f383a",
    "shots/T-0039-after-check.png": "3dd3d10b217c790f4e319b2c3737418626124256257e9ced5ef21de6859104c7",
    "shots/T-0037-after-check.png": "57ecd0e7c53fff67a8dcf7eb29dc2b111d2726553cf8d7960972c63707a35c09",
    "shots/T-0037-after-teach.png": "53f97f135f90bac3dd544ecc8129e1519ad69154c7e631159576ba8e52f2f048",
@@ -916,6 +916,7 @@
    "pics/g1-sukkah-cover.webp": "27613be7f3ad53199b40e3700f0788684da0f43d56e360322482e717ef857d16",
    "pics/sunbeams-through-parting-clouds.webp": "be22e622e0e021956cf975bef995a644f751f99347dd4bd3243525d6e89c6986",
    "pics/t2c-glasses-on-old-books.webp": "f18e6103504ef13fa85c503719579535327b81d73f91a316916f92290ab68bb7",
+   "pics/american-robin.webp": "34af1e2e5b297a4b7be285c0cdaa105f61238e1e493ba189cae8860015a90eb8",
    "pics/pine-cone.webp": "afa7a9333988a35bb2c7e4c19a30f04a894921de56847addcfb0d407a163e3c1",
    "pics/round-wall-clock-white.webp": "37c1b5a1339ee3041d4eeba0c76dbee717432b83c7fa1df31edf10752c67680f",
    "pics/moon-phases.webp": "0da74cbe0a7490896fca337c41ecdac0b25393d8e8ce8893164baa119432498e",

@@ -294,7 +294,7 @@
      "Today, the Flyer hangs in a museum"
     ],
     "pickHint": "Orville wrote his diary that same day. What could only a later writer know?",
-    "hint": "Tap what the brothers did after the flights, or where the Flyer is today.",
+    "hint": "Look for facts a writer could only learn later. Tap one.",
     "slot": "second",
     "fill": "Numbers and what came after",
     "twin": {
@@ -390,7 +390,7 @@
     },
     {
      "t": "It lasted 12 seconds and covered 120 feet.",
-     "why": "That is a number from the records, in Account 2."
+     "why": "Account 2 gives the distance from the records. That is a fact, not a feeling."
     },
     {
      "t": "Today, the Flyer hangs in a museum in Washington, D.C.",
@@ -676,7 +676,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 3, 8 twins with two twins scenes, a build-the-because scene, balanced answer lengths, wrong choices about things on the page."
+   "15 Dec 2026: audit upgrade: review page from Grade 3, 8 twins with two twins scenes, a build-the-because scene, balanced answer lengths, wrong choices about things on the page.",
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
   ]
  }
 }

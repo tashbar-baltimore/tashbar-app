@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 5. Strand 7 'Words and language', step 4. He reads chapter 3 of the library book Shabbos at the Lighthouse (Erev Shabbos at Sea), in its own words, and fills a storm-words file: eat like kings, a house that hums like a guitar string, waves that march. New for Grade 5: personification and idioms, and he says what each picture adds (a picture, a sound, a feeling). Watch me shows 1.0's own color war sayings once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0047",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
   "unit": "Grade 5 · Reading Vocabulary",
   "pathPosition": "Grade 5 reading, READ.VOC.L06.06, after READ.VOC.L06.05 Thesaurus Smart.",
   "builder": "Claude Code session b1 (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "READ.VOC.L06.06",
    "title": "What the Saying Means",
@@ -69,7 +69,7 @@
    "pic": "core-c45-b5-cover",
    "alt": "A small lighthouse on iron legs stands in a stormy bay at night, its light shining.",
    "title": "Words that paint a storm",
-   "say": "Four boys keep Shabbos on a lighthouse with Reb Shimon. A storm is coming. The writer makes waves march and a house hum. Find what each picture means, and what it adds.",
+   "say": "Four boys keep Shabbos in a lighthouse with Reb Shimon. A storm comes. The writer makes waves march. What does each picture mean, and what does it add?",
    "button": "Open the book"
   },
   {
@@ -92,6 +92,30 @@
     }
    ],
    "button": "Show me"
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 4",
+   "pic": "empty-classroom-desks",
+   "alt": "An empty classroom with rows of desks and chairs facing the board.",
+   "picAfter": true,
+   "text": "By noon, the classroom was an oven. The windows were shut tight. The boys wiped their faces and gulped cold water.",
+   "ask": {
+    "q": "The classroom was an oven. What does that mean?",
+    "choices": [
+     "It was very hot in the room.",
+     "Someone was baking in the classroom.",
+     "The open windows kept the room cool."
+    ],
+    "answer": "It was very hot in the room.",
+    "proof": [
+     "The boys wiped their faces and gulped cold water."
+    ],
+    "pickHint": "Can a room really be an oven? What is it like inside an oven? Read what the boys did.",
+    "hint": "Find what the boys did to cool off.",
+    "showWhy": "The boys wiped their faces and drank cold water. The room was very hot, like the inside of an oven.",
+    "kind": "review: simile or metaphor (Grade 4)"
+   }
   },
   {
    "type": "watch",
@@ -128,7 +152,7 @@
     "choices": [
      "They have plenty of good food.",
      "They will wear crowns at the table.",
-     "They will eat very fast."
+     "They will have only crackers and tea."
     ],
     "answer": "They have plenty of good food.",
     "proof": [
@@ -139,7 +163,21 @@
     "pickHint": "How do kings eat? Fine food, and lots of it. Now read what is in the box.",
     "hint": "Tap what Binyamin says, or a fine food in the box.",
     "slot": "kings",
-    "fill": "lots of food"
+    "fill": "lots of food",
+    "twin": {
+     "text": "After the long hike, the boys reached the bunk. Chaim fell onto his bed and slept like a log. He did not move until the bugle woke him.",
+     "q": "Chaim slept like a log. What does that mean?",
+     "choices": [
+      "He slept deeply and stayed still.",
+      "He slept on a pile of wood.",
+      "He woke up many times in the night."
+     ],
+     "answer": "He slept deeply and stayed still.",
+     "proof": [
+      "He did not move until the bugle woke him."
+     ],
+     "hint": "Does a log on the ground ever move? Now read what Chaim did all night."
+    }
    }
   },
   {
@@ -150,17 +188,32 @@
    "ask": {
     "q": "His sleeves hung down like a scarecrow’s. What does that picture add?",
     "choices": [
-     "We can see the huge, floppy shirt, and it makes us smile.",
-     "It shows Dovid was afraid of birds.",
-     "It shows Dovid had to work on a farm."
+     "The shirt looks huge and floppy, and that is funny.",
+     "It shows the dry clothes were too small for Dovid.",
+     "It shows Dovid’s sleeves were too short for his arms."
     ],
-    "answer": "We can see the huge, floppy shirt, and it makes us smile.",
+    "answer": "The shirt looks huge and floppy, and that is funny.",
     "proof": [
      "The shirts were much too big.",
      "the other boys laughed"
     ],
     "pickHint": "Look at a scarecrow’s sleeves. How do they hang? Then read what the other boys did.",
-    "hint": "Tap why the sleeves hung down, or what the other boys did."
+    "hint": "Tap why the sleeves hung down, or what the other boys did.",
+    "twin": {
+     "text": "Yossi borrowed his big brother’s coat for the walk to shul. The coat hung on him like a tent. His little brother giggled at the sight.",
+     "q": "The coat hung on him like a tent. What does that picture add?",
+     "choices": [
+      "We see a coat far too big, and it is funny.",
+      "It shows Yossi was going camping that night.",
+      "It shows the coat fit Yossi just right."
+     ],
+     "answer": "We see a coat far too big, and it is funny.",
+     "proof": [
+      "Yossi borrowed his big brother’s coat for the walk to shul.",
+      "His little brother giggled at the sight."
+     ],
+     "hint": "How does a tent hang over its poles? Then read whose coat it was, and how his brother acted."
+    }
    }
   },
   {
@@ -171,18 +224,32 @@
    "ask": {
     "q": "The house hummed like a giant guitar string. What does that tell you?",
     "choices": [
-     "The strong wind made the whole house buzz with a low sound.",
-     "Someone played music in the house.",
-     "The house was calm and quiet."
+     "The strong wind made the whole house buzz.",
+     "The Coast Guard radio was playing loud music.",
+     "The house was calm and quiet inside."
     ],
-    "answer": "The strong wind made the whole house buzz with a low sound.",
+    "answer": "The strong wind made the whole house buzz.",
     "proof": [
      "the wind was howling around the cottage,"
     ],
     "pickHint": "Pluck a guitar string. What do you hear? Now read: what is shaking the house?",
     "hint": "Tap what the wind was doing.",
     "slot": "guitar",
-    "fill": "house buzzed"
+    "fill": "house buzzed",
+    "twin": {
+     "text": "All night the wind blew hard off the lake. The old cabin creaked like a rocking chair. Shimmy pulled his blanket up to his chin.",
+     "q": "The cabin creaked like a rocking chair. What does that tell you?",
+     "choices": [
+      "The storm outside made the old walls creak.",
+      "Someone was rocking in a chair all night.",
+      "The cabin was calm and still all night."
+     ],
+     "answer": "The storm outside made the old walls creak.",
+     "proof": [
+      "All night the wind blew hard off the lake."
+     ],
+     "hint": "A rocking chair creaks when something pushes it. Read what was pushing on the cabin."
+    }
    }
   },
   {
@@ -194,7 +261,7 @@
     "q": "Waves can’t really march. What does marched add to the storm?",
     "choices": [
      "The waves keep coming in lines, strong like an army.",
-     "The waves are small and gentle.",
+     "The waves are small and gentle against the iron legs.",
      "The waves stop and rest."
     ],
     "answer": "The waves keep coming in lines, strong like an army.",
@@ -205,7 +272,21 @@
     "pickHint": "Who marches? Soldiers, in long lines. The waves act like them: personification. Read what each wave does at the legs.",
     "hint": "Tap how the waves come, or what each wave does at the iron legs.",
     "slot": "march",
-    "fill": "strong lines"
+    "fill": "strong lines",
+    "twin": {
+     "text": "Dark clouds marched over the hills toward the bungalow colony. One after another, they filled the sky. Soon the first raindrops hit the porch.",
+     "q": "Clouds can’t really march. What does marched add?",
+     "choices": [
+      "The clouds come on and on, like an army.",
+      "The clouds are small and drift away.",
+      "The clouds stop and rest on the hills."
+     ],
+     "answer": "The clouds come on and on, like an army.",
+     "proof": [
+      "One after another, they filled the sky."
+     ],
+     "hint": "Who marches? Soldiers, in long lines. Read how the clouds come."
+    }
    }
   },
   {
@@ -216,16 +297,31 @@
    "ask": {
     "q": "The beam lit up the rain like falling silver. What does that add?",
     "choices": [
-     "In the light, the rain shines, so the storm looks lovely for a moment.",
+     "The rain shines in the light, so the storm looks lovely.",
      "Real coins were falling from the sky.",
-     "The rain had stopped."
+     "The rain had stopped, and the sky outside was clear again."
     ],
-    "answer": "In the light, the rain shines, so the storm looks lovely for a moment.",
+    "answer": "The rain shines in the light, so the storm looks lovely.",
     "proof": [
      "its white beam swept past the window and lit up the rain like falling silver."
     ],
     "pickHint": "Silver shines. What made the rain shine? Read where the light came from.",
-    "hint": "Tap the words that tell what lit up the rain."
+    "hint": "Look for the light from the top of the lighthouse. What did it do to the rain?",
+    "twin": {
+     "text": "The snow fell all night. In the morning the sun came out. The yard sparkled like a box of diamonds, and Eli ran to the window.",
+     "q": "The yard sparkled like a box of diamonds. What does that add?",
+     "choices": [
+      "The sunny snow looks bright and lovely.",
+      "Someone spilled real jewels in the yard.",
+      "The yard looks gray and dirty."
+     ],
+     "answer": "The sunny snow looks bright and lovely.",
+     "proof": [
+      "In the morning the sun came out.",
+      "and Eli ran to the window."
+     ],
+     "hint": "Diamonds shine. What made the snow shine? Read what came out after the night."
+    }
    }
   },
   {
@@ -236,17 +332,69 @@
    "ask": {
     "q": "The candle flames jumped. Can flames really jump? What does it show?",
     "choices": [
-     "No. The flames shot up when the house shook. It adds a sudden scare.",
-     "Yes. Flames hop like frogs.",
-     "No. The candles went out."
+     "No. The big jolt made them leap up. It adds a sudden scare.",
+     "Yes. The flames really hopped off the candles.",
+     "No. Both candles went dark when the giant wave hit the legs."
     ],
-    "answer": "No. The flames shot up when the house shook. It adds a sudden scare.",
+    "answer": "No. The big jolt made them leap up. It adds a sudden scare.",
     "proof": [
      "The whole house shook."
     ],
     "pickHint": "Fire has no legs. Read the line just before. What made the flames move?",
-    "hint": "Tap what happened just before the flames jumped."
+    "hint": "Tap what happened just before the flames jumped.",
+    "twin": {
+     "text": "Abba slammed the front door against the wind. On the shelf, the cups jumped. Baby Yanky began to cry.",
+     "q": "The cups jumped. Can cups really jump? What does it show?",
+     "choices": [
+      "No. A hard bang shook them. It adds a jolt.",
+      "Yes. The cups hopped off the shelf by themselves.",
+      "No. The cups stayed perfectly still."
+     ],
+     "answer": "No. A hard bang shook them. It adds a jolt.",
+     "proof": [
+      "Abba slammed the front door against the wind."
+     ],
+     "hint": "Cups have no legs. Read the line just before. What made them move?"
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "wave-hitting-stone-wall",
+   "alt": "A big wave splashes high against a stone wall at the edge of the sea.",
+   "q": "The writer says big waves marched toward the lighthouse. What does marched add? Say it with proof.",
+   "answers": [
+    {
+     "t": "The storm sends strong wave after strong wave",
+     "ok": true
+    },
+    {
+     "t": "The waves were small, and the boys were safe",
+     "why": "Each wave burst into spray almost as high as the gallery. That is not small."
+    },
+    {
+     "t": "Soldiers came to the lighthouse by boat",
+     "why": "No soldiers come. Marched makes the waves act like an army."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "when each one reached the iron legs, it broke into a burst of white spray that flew up almost as high as the gallery.",
+     "ok": true,
+     "why": "Every wave hits hard, one after another."
+    },
+    {
+     "t": "The bay had turned the color of slate.",
+     "why": "That tells the color of the water, not how hard the waves hit."
+    },
+    {
+     "t": "The boys stood at the south window and watched.",
+     "why": "That tells where the boys stood, not what the waves did."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -267,7 +415,7 @@
      "choices": [
       "He got the new boy to start talking.",
       "He cracked real ice on a lake.",
-      "He made the new boy feel cold."
+      "He made the new boy feel cold and left out."
      ],
      "answer": "He got the new boy to start talking.",
      "proof": [
@@ -277,7 +425,21 @@
      "hint": "Tap what the two boys did after the funny story.",
      "slot": "ice",
      "icon": "what",
-     "label": "break the ice:"
+     "label": "break the ice:",
+     "twin": {
+      "text": "The test was on Thursday. On Wednesday night, Nosson hit the books. He studied every page until bedtime.",
+      "q": "Nosson hit the books. What does that mean?",
+      "choices": [
+       "He worked hard at learning.",
+       "He banged his books on the desk.",
+       "He put his books away for the night."
+      ],
+      "answer": "He worked hard at learning.",
+      "proof": [
+       "He studied every page until bedtime."
+      ],
+      "hint": "Did he really hit anything? Read what Nosson did that night."
+     }
     },
     {
      "q": "Which kind of picture words is break the ice?",
@@ -294,9 +456,26 @@
      "hint": "Tap the saying.",
      "slot": "kind",
      "icon": "glass",
-     "label": "kind:"
+     "label": "kind:",
+     "twin": {
+      "text": "The math quiz had five easy questions. Avrumi finished in two minutes. “That was a piece of cake!” he said.",
+      "q": "Which kind of picture words is a piece of cake?",
+      "choices": [
+       "an idiom",
+       "a simile",
+       "personification"
+      ],
+      "answer": "an idiom",
+      "proof": [
+       "That was a piece of cake!"
+      ],
+      "hint": "Is there like or as? Does a thing act like a person? Or is it a saying with a hidden meaning?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -342,7 +521,7 @@
      "choices": [
       "the sound of rain tapping, again and again",
       "the sound of a band playing",
-      "a dry, quiet night"
+      "a dry, quiet night with no rain at all outside"
      ],
      "answer": "the sound of rain tapping, again and again",
      "proof": [
@@ -434,6 +613,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 4 (the classroom was an oven), 8 twins with two twins scenes, a build-the-because scene (what marched adds), hook cut to 30 words, a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest most of the time."
+  ]
  }
 }
