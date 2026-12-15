@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 3 step (new). He reads two short science texts about barn owls. He finds the most important point of each, a key detail only one of them gives, and what both tell. Then a pair about the moon with help, and a pair about beavers alone.",
  "meta": {
   "jobId": "T-0038",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -464,11 +464,11 @@
     {
      "q": "What do BOTH texts tell?",
      "choices": [
-      "The moon travels around the earth.",
+      "The moon circles the earth.",
       "Astronauts walked on the moon.",
       "Sunlight bounces off the moon."
      ],
-     "answer": "The moon travels around the earth.",
+     "answer": "The moon circles the earth.",
      "proof": [
       "goes around the earth"
      ],
@@ -510,11 +510,11 @@
     {
      "q": "What is Text 1 mostly about?",
      "choices": [
-      "A beaver's teeth and why it chews wood",
-      "How beavers build a dam",
-      "How beavers make a pond"
+      "A beaver's teeth and chewing",
+      "How beavers build a dam in a stream",
+      "How beavers make a pond from a stream"
      ],
-     "answer": "A beaver's teeth and why it chews wood",
+     "answer": "A beaver's teeth and chewing",
      "proof": [
       "front teeth never stop growing"
      ],
@@ -525,11 +525,11 @@
     {
      "q": "What is Text 2 mostly about?",
      "choices": [
-      "How beavers build dams and homes",
+      "How beavers build dams",
       "Why beaver teeth are orange",
       "Why beavers chew wood all day"
      ],
-     "answer": "How beavers build dams and homes",
+     "answer": "How beavers build dams",
      "proof": [
       "pile sticks and mud across a stream"
      ],
@@ -637,21 +637,133 @@
   "why": "Short pairs of science texts: pick each text's main point, then tap what both tell."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "What is not the same in the two stories?",
+    "ok": "no",
+    "note": "Each 'takes it' sentence alone does not show a difference; needs both."
+   },
+   {
+    "q": "Where do barn owls often live?",
+    "ok": "yes"
+   },
+   {
+    "q": "Where do puffins often nest?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Text 1 mostly about?",
+    "ok": "no",
+    "note": "'A barn owl eats mice and other small animals' covers food only, not homes."
+   },
+   {
+    "q": "What is this text mostly about?",
+    "ok": "yes"
+   },
+   {
+    "q": "Text 2 is about the same bird. What is it mostly about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is this text mostly about?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which key detail does only Text 2 give?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which key detail does only Text 2 give?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do BOTH texts tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do BOTH texts tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Text 1 mostly about?",
+    "ok": "no",
+    "note": "'no air and no water' covers part of the text only."
+   },
+   {
+    "q": "What is this text mostly about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Text 2 mostly about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is this text mostly about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do BOTH texts tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do BOTH texts tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Text 1 mostly about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Text 2 mostly about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do BOTH texts tell?",
+    "ok": "no",
+    "note": "'chew on wood' is only in Text 1 and 'cut down small trees' only in Text 2; each alone does not show both say it."
+   },
+   {
+    "q": "What is Text 1 mostly about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Text 2 mostly about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do BOTH texts tell?",
+    "ok": "no",
+    "note": "The answer says 'not flat leaves', which only Text 1 says; Text 2 does not."
+   }
+  ],
+  "mustFix": [
+   "Check and tomorrow never ask 'what only one text says', which is part of the I can. Add one question each.",
+   "Check Q1/Q2 and tomorrow Q1/Q2: the title ('Beaver Teeth', 'Beaver Builders', 'Green All Winter', 'Seeds in a Cone') gives the big point; a boy who did not read can match it. Use plain titles or put two topics under each.",
+   "Check Q3 key: use proofAll, one proof from each text (as scene 8 does).",
+   "Tomorrow Q3: reword the answer to 'Pine trees have needles.' so both texts say it.",
+   "Scene 2 review: use proofAll (both stories' sentences)."
+  ],
+  "shouldFix": [
+   "Scene 5: 'Barn owls: their homes and their food' omits the face details; consider 'Barn owls and how they live'.",
+   "Scene 7 decoy 'Barn owls hunt mice at night' is half in Text 2 ('catch a mouse in a dark barn'), a fair trap but check it."
+  ],
+  "notes": "Clean, well-sequenced comparison lesson with true content; the check and tomorrow skip the 'only one text says' part and the titles give the main idea away. No kodesh content.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 2, 8 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, hint that quoted the proof rewritten, balanced answer lengths, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."

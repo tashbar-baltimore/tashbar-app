@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 4 'Point of view and the author', RL.8.6. Rebuilt from 1.0 READ.LIT.L09.09 Dramatic Irony. He reads a whole short play and finds, scene by scene, what the audience knows that the characters do not, and how that gap builds suspense and humor. Then a new scene with help, and a last scene alone.",
  "meta": {
   "jobId": "T-0029",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -143,15 +143,15 @@
    "type": "page",
    "pic": "long-white-hallway-wood-floor",
    "alt": "A long, empty hallway with a wooden floor.",
-   "text": "SCENE 2. The hallway, a minute later.\n\nSHIMMY: (stunned) His last day. Thursday.\n\nBENNY: Thirty-one years, and he's leaving. Did you hear his voice? And he isn't even telling us.\n\nSHIMMY: Because he doesn't want a fuss. That's Rabbi Fein all over.\n\nBENNY: (deciding) Then we make a fuss. A real one. A farewell. Speeches, a cake, a card signed by the whole class.\n\nSHIMMY: Benny, we have two days. Where do we even get a cake? Who writes the speeches? Who keeps it a secret from Yudi? Yudi can't keep anything secret.\n\nBENNY: Then we don't waste one of them standing in this hallway.",
+   "text": "SCENE 2. The hallway, a minute later.\n\nSHIMMY: (stunned) His last day. Thursday.\n\nBENNY: Thirty-one years, and he's leaving. Did you hear his voice? And he isn't even telling us.\n\nSHIMMY: Because he doesn't want a fuss. That's Rabbi Fein all over.\n\nBENNY: (deciding) Then we make a fuss. A real one. A farewell. Speeches, a cake, a card signed by the whole class.\n\n(BENNY tucks a folded banner into a large paper bag.)\n\nSHIMMY: Benny, we have two days. Where do we even get a cake? Who writes the speeches? Who keeps it a secret from Yudi? Yudi can't keep anything secret.\n\nBENNY: Then we don't waste one of them standing in this hallway.",
    "ask": {
     "q": "What do the two boys now believe about their rebbe?",
     "choices": [
-     "He is leaving the yeshiva for good.",
+     "He will be gone after Thursday.",
      "He wants to give the class a cake on Thursday.",
      "He wants a big fuss made over his last day."
     ],
-    "answer": "He is leaving the yeshiva for good.",
+    "answer": "He will be gone after Thursday.",
     "proof": [
      "Thirty-one years, and he's leaving."
     ],
@@ -163,7 +163,7 @@
      "choices": [
       "It will be thrown away for good",
       "His mother will drive it to the junkyard herself.",
-      "It needs to be fixed by Sunday"
+      "It is going to Uncle Beryl’s son"
      ],
      "answer": "It will be thrown away for good",
      "proof": [
@@ -188,9 +188,14 @@
     ],
     "answer": "We know what they are hiding, and his excuse is silly.",
     "proof": [
-     "My back is very old."
+     [
+      "SHIMMY sits down on a large paper bag."
+     ],
+     [
+      "My back is very old."
+     ]
     ],
-    "hint": "We know what is in the bag. Rabbi Fein does not. Find Shimmy's excuse for sitting on it.",
+    "hint": "Tap both: what Shimmy sits on, and the excuse he gives. We know what is in the bag.",
     "pickHint": "The joke works only because of what we know from Scene 2.",
     "twin": {
      "text": "Avi hid a box of cookies under his blanket for his brother's birthday. Abba came in to say good night. \"Why is your bed so lumpy?\" he asked. \"I like a lumpy bed,\" Avi said. \"It is good for sleeping.\"",
@@ -202,10 +207,17 @@
      ],
      "answer": "We know what he is hiding, and his excuse is silly",
      "proof": [
-      "I like a lumpy bed,"
+      [
+       "Avi hid a box of cookies under his blanket for his brother's birthday."
+      ],
+      [
+       "I like a lumpy bed,"
+      ]
      ],
-     "hint": "We know what is under the blanket. Abba does not. Find Avi's excuse."
-    }
+     "hint": "Tap both: what Avi hid, and the excuse he gives. We know what is under the blanket.",
+     "proofAll": true
+    },
+    "proofAll": true
    }
   },
   {
@@ -218,8 +230,8 @@
     "q": "What does the audience know in this scene that Rabbi Fein does not?",
     "choices": [
      "The boys are planning a kind farewell, not a prank.",
-     "The menahel himself is the one planning a big prank.",
-     "Benny broke the ladder."
+     "The menahel will stop the boys before Thursday.",
+     "The boys are planning a prank after all."
     ],
     "answer": "The boys are planning a kind farewell, not a prank.",
     "proof": [
@@ -332,15 +344,15 @@
      "why": "He told no one. He wanted the new room to be a surprise."
     },
     {
-     "t": "The menahel told them Rabbi Fein would retire",
-     "why": "The menahel only signed their note about the cake."
+     "t": "Shimmy read it in a note on the board",
+     "why": "No note is in the play. They only heard the phone call."
     }
    ],
    "proofs": [
     {
-     "t": "The door closes softly.",
+     "t": "“Thursday is my last day in it.” Then the door closes softly, and Rabbi Fein does not notice.",
      "ok": true,
-     "why": "The door shuts before he says he is only changing rooms."
+     "why": "They heard the line about his last day, but the door closed before he said he was only changing rooms."
     },
     {
      "t": "Bigger windows.",
@@ -400,8 +412,8 @@
      "q": "What feeling does this gap build?",
      "choices": [
       "Suspense, then a smile: will Tatty find it?",
-      "Fear that Tatty is angry at Yaakov for shouting.",
-      "Sadness that Tatty is cold and has no coat."
+      "Humor only: Tatty knows about the gift already",
+      "Neither: nothing is hidden in the closet"
      ],
      "answer": "Suspense, then a smile: will Tatty find it?",
      "proof": [
@@ -415,8 +427,8 @@
       "q": "What feeling does this gap build?",
       "choices": [
        "Suspense: will Abba find the cake?",
-       "Sadness that Abba is so hungry",
-       "Anger at Rafi for baking"
+       "Humor: we laugh because Abba already knows",
+       "Neither: nothing is hidden in the oven"
       ],
       "answer": "Suspense: will Abba find the cake?",
       "proof": [
@@ -443,8 +455,8 @@
      "q": "What does the audience know that Zeidy does not?",
      "choices": [
       "Only a little of the liver is left.",
-      "Moshe made a new batch of liver for everyone.",
-      "Reb Shimon does not like liver."
+      "Zeidy has already tasted a spoonful and liked it.",
+      "Reb Shimon brought the liver for the meal."
      ],
      "answer": "Only a little of the liver is left.",
      "proof": [
@@ -457,8 +469,8 @@
      "q": "What does Zeidy believe?",
      "choices": [
       "A full bowl is waiting under the foil.",
-      "Moshe ate the liver before the guests came in.",
-      "The dish is empty."
+      "Zeidy knows Moshe dropped it.",
+      "Only a little is left, so there is not enough."
      ],
      "answer": "A full bowl is waiting under the foil.",
      "proof": [
@@ -468,18 +480,39 @@
      "label": "He believes?"
     },
     {
-     "q": "What does the gap create in the last moment?",
+     "q": "What does the audience feel as Zeidy lifts the foil?",
      "choices": [
-      "Suspense and humor, as we wait for him to see the tiny dish.",
-      "A surprise for the audience, who did not know about the liver.",
-      "Sadness that Zeidy is sick."
+      "Suspense: we worry about what Zeidy will find.",
+      "Humor: we laugh because Zeidy already knows.",
+      "Neither: nothing is hidden from Zeidy."
      ],
-     "answer": "Suspense and humor, as we wait for him to see the tiny dish.",
+     "answer": "Suspense: we worry about what Zeidy will find.",
      "proof": [
       "MOSHE, in the doorway, shuts his eyes."
      ],
      "slot": "effect",
      "label": "Gap makes?"
+    },
+    {
+     "q": "Why might the audience also smile at Zeidy’s words about his batch?",
+     "choices": [
+      "He is proud of a bowl that is nearly empty.",
+      "He is joking because he knows it spilled.",
+      "He wants Reb Shimon to feel sorry for him."
+     ],
+     "answer": "He is proud of a bowl that is nearly empty.",
+     "proofAll": true,
+     "proof": [
+      [
+       "The best batch I ever made."
+      ],
+      [
+       "Most of it lands on the floor."
+      ]
+     ],
+     "slot": "humor",
+     "icon": "effect",
+     "label": "Why smile?"
     }
    ]
   },
@@ -501,13 +534,13 @@
    {
     "q": "What did the boys know that Rabbi Gross did not?",
     "choices": [
-     "A fire drill was coming at ten.",
-     "The end of the story.",
-     "That he was sick."
+     "A drill was coming at ten.",
+     "The end of Rabbi Gross’s favorite story.",
+     "That Rabbi Gross was out sick."
     ],
-    "answer": "A fire drill was coming at ten.",
+    "answer": "A drill was coming at ten.",
     "proof": [
-     "The menahel had told everyone except Rabbi Gross,"
+     "The whole class knew the fire drill would be at ten o'clock."
     ],
     "slot": "know",
     "label": "We know?"
@@ -516,8 +549,8 @@
     "q": "What did Rabbi Gross wrongly believe?",
     "choices": [
      "That the boys were bored.",
-     "That it was Monday.",
-     "That the alarm was broken."
+     "That the boys liked the story best",
+     "That the menahel had cancelled the drill"
     ],
     "answer": "That the boys were bored.",
     "proof": [
@@ -568,24 +601,129 @@
   "why": "Spotting the gap gets faster with many short scenes: a daily round of 'who knows it: only us, or the character too?' and 'suspense or humor?'."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
+  "g10_interesting": 5,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "wrongAnswers": [
+   "Scene 12 (case) Q2 'What feeling does this gap build?': Tatty ends 'closed the closet slowly, smiling' and says 'All week?', so choice 'Humor only: Tatty knows about the gift already' is defensible; the key 'Suspense, then a smile' is not the only right answer. Same doubt for Q1 (does Tatty not know?)."
+  ],
+  "proofCheck": [
+   {
+    "q": "How does Ozer see the drive, compared with Tuvia?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the two boys now believe about their rebbe?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Chaim now believe about the blue car?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the audience laugh at this scene?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why would an audience laugh at this scene?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the audience know in this scene that Rabbi Fein does not?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the reader know that Mr. Katz does not?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the gap between what we know and what Rabbi Fein knows build suspense here?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the gap build suspense here?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is the ending funny instead of sad?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is the ending funny instead of sad?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the reader know that Tatty does not, when he opens the door?",
+    "ok": "no",
+    "note": "'in the hall closet behind the winter coats' is a clause that does not say a present was hidden; key the whole first sentence 'Yaakov hid the birthday present ... behind the winter coats.'"
+   },
+   {
+    "q": "What does the reader know that the uncle does not?",
+    "ok": "yes"
+   },
+   {
+    "q": "What feeling does this gap build?",
+    "ok": "yes"
+   },
+   {
+    "q": "What feeling does this gap build?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the audience know that Zeidy does not?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Zeidy believe?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the audience feel as Zeidy lifts the foil?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why might the audience also smile at Zeidy’s words about his batch?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did the boys know that Rabbi Gross did not?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did Rabbi Gross wrongly believe?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 12 (case): rewrite the ending so Tatty clearly does not know (e.g. he shrugs, gets a sweater, and Yaakov slumps in relief) or the case has two right readings.",
+   "Scene 12 Q1: change proof to the whole first sentence; choice 'Yaakov's little brother is hiding in the closet' is silly.",
+   "Scene 5 picture 'g7-lit-new-boy-seat' has the alt 'boys at their desks look toward the door' here but a different alt (boy keeping a chair for a shy new boy) in T-0027's done scene; one alt is false. Give this picture one true alt, and it does not match a scene of boys whispering by the back wall.",
+   "Scene 14 (check) Q1/Q2 choices 'Reb Shimon brought the liver' and 'Zeidy knows Moshe dropped it' are silly; replace with real mistakes.",
+   "nextDay: add a question on what the gap makes the audience feel (suspense or humor), so tomorrow covers every part."
+  ],
+  "shouldFix": [
+   "Scene 6 has no pickHint.",
+   "Scene 6 picture (letter writing) does not fit an office scene.",
+   "Scene 12 case: tefillin straps as a birthday present.",
+   "Kodesh touches for a rebbe: Scene 12: tefillin straps as a present; Scene 14: Shabbos preparation and chopped liver. A rebbe should glance."
+  ],
+  "notes": "Funniest and best-built plot in the set (Thursday play). The case has two readings and picture alts clash; fix those before a boy sees it.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, the office picture shown after he answers, the hidden gift said as a conclusion.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (loose stand-in pictures not changed)."
   ]
  }
 }

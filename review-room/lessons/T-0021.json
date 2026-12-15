@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 3 'Characters, setting and plot', RL.7.3. He reads a whole classic short story (O. Henry's After Twenty Years, adapted, public domain) and proves, page by page, how the dark, rainy street and the changed city shape what the characters do and how the plot turns. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0021",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -561,11 +561,11 @@
     {
      "q": "Which part of the setting creates the problem?",
      "choices": [
-      "A storm cuts the power just before Shabbos.",
+      "The power goes out before Shabbos.",
       "The Golds are away for Shabbos.",
       "Mendy's family has no chicken to cook."
      ],
-     "answer": "A storm cuts the power just before Shabbos.",
+     "answer": "The power goes out before Shabbos.",
      "proof": [
       "The storm knocked out the power on Friday afternoon,"
      ],
@@ -669,11 +669,11 @@
     {
      "q": "Why is the fog so dangerous for Zeidy?",
      "choices": [
-      "It hides the dock and the lights that would guide him in.",
-      "It makes the water too cold.",
-      "It breaks his engine."
+      "It hides the dock and the guiding lights.",
+      "It makes the water too cold to sail in.",
+      "It breaks his engine in the middle of the water."
      ],
-     "answer": "It hides the dock and the lights that would guide him in.",
+     "answer": "It hides the dock and the guiding lights.",
      "proof": [
       "The marina lights did nothing; the fog swallowed them."
      ],
@@ -683,11 +683,11 @@
     {
      "q": "How does the setting shape Reuven's plan?",
      "choices": [
-      "Since no one can see, he guides the boat with sound.",
+      "He guides the boat by sound.",
       "He swims out to find the boat.",
       "He waits inside until morning."
      ],
-     "answer": "Since no one can see, he guides the boat with sound.",
+     "answer": "He guides the boat by sound.",
      "proof": [
       "began to ring it, slowly, every ten seconds,"
      ],
@@ -728,11 +728,11 @@
    {
     "q": "What did the setting do to the twelve men?",
     "choices": [
-     "The snow trapped them in the shul overnight.",
-     "The snow kept them home from shul.",
+     "Snow trapped them in the shul overnight.",
+     "The snow kept them home from shul all night.",
      "The cold made them sick."
     ],
-    "answer": "The snow trapped them in the shul overnight.",
+    "answer": "Snow trapped them in the shul overnight.",
     "proof": [
      "could not get home through the drifts."
     ],
@@ -742,11 +742,11 @@
    {
     "q": "How did the place shape what they did?",
     "choices": [
-     "They turned the shul into a home for Shabbos.",
-     "They walked home anyway.",
-     "They left the shul empty."
+     "They made the shul their home.",
+     "They walked home through the drifts anyway.",
+     "They locked the shul and left it empty."
     ],
-    "answer": "They turned the shul into a home for Shabbos.",
+    "answer": "They made the shul their home.",
     "proof": [
      "slept on the benches in their coats."
     ],

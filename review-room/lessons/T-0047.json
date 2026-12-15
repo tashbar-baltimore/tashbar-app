@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 5. Strand 7 'Words and language', step 4. He reads chapter 3 of the library book Shabbos at the Lighthouse (Erev Shabbos at Sea), in its own words, and fills a storm-words file: eat like kings, a house that hums like a guitar string, waves that march. New for Grade 5: personification and idioms, and he says what each picture adds (a picture, a sound, a feeling). Watch me shows 1.0's own color war sayings once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0047",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -69,7 +69,7 @@
    "pic": "core-c45-b5-cover",
    "alt": "A small lighthouse on iron legs stands in a stormy bay at night, its light shining.",
    "title": "Words that paint a storm",
-   "say": "Four boys keep Shabbos in a lighthouse with Reb Shimon. A storm comes. The writer makes waves march. What does each picture mean, and what does it add?",
+   "say": "Four boys keep Shabbos in a lighthouse with Reb Shimon. A storm comes. What does each picture word mean, and what does it add?",
    "button": "Open the book"
   },
   {
@@ -84,7 +84,11 @@
     },
     {
      "slot": "glass",
-     "say": "Name it. Like or as: a simile. A thing that acts like a person: personification. A saying with a hidden meaning: an idiom."
+     "say": "Name it. Like or as: a simile. A thing that acts like a person: personification."
+    },
+    {
+     "slot": "glass",
+     "say": "A saying with a hidden meaning is an idiom."
     },
     {
      "slot": "who",
@@ -144,24 +148,29 @@
   },
   {
    "type": "page",
-   "pic": "roast-chicken-on-plate",
-   "alt": "A whole roast chicken on a white plate.",
+   "pic": "core-c45-b5-ch1",
+   "alt": "Reb Shimon points from a boat toward a lighthouse on iron legs while four boys look.",
    "text": "They unpacked the box. Two challos. One bottle of grape juice. One pan of roast chicken. One chocolate babka. Two candles. A box of matches. Paper plates and plastic forks.\n\nThen they looked in the lighthouse kitchen. Reb Shimon kept supplies there for long work days: crackers, a jar of peanut butter, cans of tuna, a bag of apples, tea bags and a big jug of drinking water.\n\n“We will not go hungry,” said Binyamin, sounding surprised.\n\n“No,” said Reb Shimon. “Thanks to a wise mother, we will eat like kings.”",
    "ask": {
     "q": "Reb Shimon says they will eat like kings. What does he mean?",
     "choices": [
      "They have plenty of good food.",
-     "They will wear crowns at the table.",
-     "They will have only crackers and tea."
+     "They will eat crackers, tuna and apples all night.",
+     "They will eat from fancy plates like kings."
     ],
     "answer": "They have plenty of good food.",
     "proof": [
-     "We will not go hungry,",
-     "One pan of roast chicken.",
-     "One chocolate babka."
+     [
+      "One pan of roast chicken.",
+      "One chocolate babka.",
+      "Two challos."
+     ],
+     [
+      "We will not go hungry,"
+     ]
     ],
     "pickHint": "How do kings eat? Fine food, and lots of it. Now read what is in the box.",
-    "hint": "Tap what Binyamin says, or a fine food in the box.",
+    "hint": "Tap one fine food in the box, and what Binyamin says.",
     "slot": "kings",
     "fill": "lots of food",
     "twin": {
@@ -177,7 +186,8 @@
       "He did not move until the bugle woke him."
      ],
      "hint": "Does a log on the ground ever move? Now read what Chaim did all night."
-    }
+    },
+    "proofAll": true
    }
   },
   {
@@ -204,7 +214,7 @@
      "q": "The coat hung on him like a tent. What does that picture add?",
      "choices": [
       "We see a coat far too big, and it is funny.",
-      "It shows Yossi was going camping that night.",
+      "It shows his little brother felt sad.",
       "It shows the coat fit Yossi just right."
      ],
      "answer": "We see a coat far too big, and it is funny.",
@@ -226,7 +236,7 @@
     "choices": [
      "The strong wind made the whole house buzz.",
      "The Coast Guard radio was playing loud music.",
-     "The house was calm and quiet inside."
+     "The low radio made the house hum softly."
     ],
     "answer": "The strong wind made the whole house buzz.",
     "proof": [
@@ -262,7 +272,7 @@
     "choices": [
      "The waves keep coming in lines, strong like an army.",
      "The waves are small and gentle against the iron legs.",
-     "The waves stop and rest."
+     "The waves line up neatly, like boys in a parade."
     ],
     "answer": "The waves keep coming in lines, strong like an army.",
     "proof": [
@@ -279,7 +289,7 @@
      "choices": [
       "The clouds come on and on, like an army.",
       "The clouds are small and drift away.",
-      "The clouds stop and rest on the hills."
+      "The clouds line up neatly, like a parade."
      ],
      "answer": "The clouds come on and on, like an army.",
      "proof": [
@@ -330,27 +340,28 @@
    "alt": "A small white lighthouse house stands high above the water on iron legs.",
    "text": "Reb Shimon took his hands away from his eyes. “Gut Shabbos, boys,” he said softly.\n\n“Gut Shabbos,” said the boys.\n\nAt that exact moment, something enormous hit the lighthouse from underneath. BOOM. The whole house shook. The candle flames jumped. A wave had slammed into the iron legs below them, bigger than any wave all day, so big that they felt it in their feet.",
    "ask": {
-    "q": "The candle flames jumped. Can flames really jump? What does it show?",
+    "q": "The candle flames jumped. What does jumped add?",
     "choices": [
-     "No. The big jolt made them leap up. It adds a sudden scare.",
-     "Yes. The flames really hopped off the candles.",
-     "No. Both candles went dark when the giant wave hit the legs."
+     "A sudden jolt from the shaking house.",
+     "A slow, gentle flicker in the still room.",
+     "A strong breeze blowing through the room."
     ],
-    "answer": "No. The big jolt made them leap up. It adds a sudden scare.",
+    "answer": "A sudden jolt from the shaking house.",
     "proof": [
-     "The whole house shook."
+     "The whole house shook.",
+     "A wave had slammed into the iron legs below them, bigger than any wave all day, so big that they felt it in their feet."
     ],
     "pickHint": "Fire has no legs. Read the line just before. What made the flames move?",
     "hint": "Tap what happened just before the flames jumped.",
     "twin": {
      "text": "Abba slammed the front door against the wind. On the shelf, the cups jumped. Baby Yanky began to cry.",
-     "q": "The cups jumped. Can cups really jump? What does it show?",
+     "q": "The cups jumped. What does jumped add?",
      "choices": [
-      "No. A hard bang shook them. It adds a jolt.",
-      "Yes. The cups hopped off the shelf by themselves.",
-      "No. The cups stayed perfectly still."
+      "A sudden jolt from the hard bang.",
+      "A slow, gentle shake from the wind.",
+      "A happy bounce, because Baby Yanky was playing."
      ],
-     "answer": "No. A hard bang shook them. It adds a jolt.",
+     "answer": "A sudden jolt from the hard bang.",
      "proof": [
       "Abba slammed the front door against the wind."
      ],
@@ -376,8 +387,8 @@
      "why": "Each wave burst into spray almost as high as the gallery. That is not small."
     },
     {
-     "t": "Soldiers came to the lighthouse by boat",
-     "why": "No soldiers come. Marched makes the waves act like an army."
+     "t": "The waves were few and far apart",
+     "why": "The waves marched in long rows. They came one after another, not far apart."
     }
    ],
    "proofs": [
@@ -458,8 +469,8 @@
      "icon": "glass",
      "label": "kind:",
      "twin": {
-      "text": "The math quiz had five easy questions. Avrumi finished in two minutes. “That was a piece of cake!” he said.",
-      "q": "Which kind of picture words is a piece of cake?",
+      "text": "The math quiz had five easy questions. Avrumi finished in two minutes. “That was a walk in the park!” he said.",
+      "q": "Which kind of picture words is a walk in the park?",
       "choices": [
        "an idiom",
        "a simile",
@@ -467,7 +478,7 @@
       ],
       "answer": "an idiom",
       "proof": [
-       "That was a piece of cake!"
+       "That was a walk in the park!"
       ],
       "hint": "Is there like or as? Does a thing act like a person? Or is it a saying with a hidden meaning?"
      }
@@ -484,22 +495,37 @@
    "pic": "read-flu-zeidy-chanukah-table",
    "alt": "A grandfather tells a story at a table while his sons and grandsons listen.",
    "picAfter": true,
-   "text": "When Zeidy told stories about the old shul, Dovid was all ears. Outside, the rain drummed its fingers on the window. Dovid did not move from his chair. He did not want to miss one word.",
+   "text": "Zeidy was ready to spill the beans about the old shul. He told Dovid the secret of the hidden room. Dovid’s eyes were as wide as saucers. Outside, the rain drummed its fingers on the window.",
    "asks": [
     {
-     "q": "Dovid was all ears. What does that mean?",
+     "q": "Zeidy was ready to spill the beans. What does that mean?",
      "choices": [
-      "He listened very closely.",
-      "He had very big ears.",
-      "He was too sleepy to hear."
+      "He was ready to tell a secret.",
+      "He was ready to keep the secret hidden.",
+      "He was ready to stop telling stories."
      ],
-     "answer": "He listened very closely.",
+     "answer": "He was ready to tell a secret.",
      "proof": [
-      "He did not want to miss one word."
+      "He told Dovid the secret of the hidden room."
      ],
-     "slot": "ears",
+     "slot": "beans",
      "icon": "what",
-     "label": "all ears:"
+     "label": "spill the beans:"
+    },
+    {
+     "q": "Dovid’s eyes were as wide as saucers. Which kind of picture words is that?",
+     "choices": [
+      "a simile",
+      "personification",
+      "an idiom"
+     ],
+     "answer": "a simile",
+     "proof": [
+      "Dovid’s eyes were as wide as saucers."
+     ],
+     "slot": "kind2",
+     "icon": "glass",
+     "label": "eyes:"
     },
     {
      "q": "The rain drummed its fingers on the window. Which kind of picture words is that?",
@@ -520,8 +546,8 @@
      "q": "What does drummed its fingers add?",
      "choices": [
       "the sound of rain tapping, again and again",
-      "the sound of a band playing",
-      "a dry, quiet night with no rain at all outside"
+      "a hard, heavy storm that shakes the glass",
+      "a soft mist that makes no sound at all"
      ],
      "answer": "the sound of rain tapping, again and again",
      "proof": [
@@ -546,13 +572,13 @@
   "pic": "baseball-glove-on-grass",
   "alt": "A baseball glove holding a ball, lying on the grass.",
   "picAfter": true,
-  "text": "Before the big game, Moshe had butterflies in his stomach. His hands shook as he put on his glove. The first ball flew right at him. He caught it, and the crowd roared like a lion.",
+  "text": "Before the big game, Moshe had butterflies in his stomach. His hands shook as he put on his glove. The first ball flew right at him. He caught it. The whole stand stood up and shook the benches. The crowd roared like a lion.",
   "asks": [
    {
     "q": "Moshe had butterflies in his stomach. What does it mean?",
     "choices": [
      "He felt nervous.",
-     "He ate a bug.",
+     "He felt sick from the food he ate.",
      "He felt hungry."
     ],
     "answer": "He felt nervous.",
@@ -567,12 +593,12 @@
     "q": "The crowd roared like a lion. What does that add?",
     "choices": [
      "The cheer was very loud.",
-     "A lion came to the game.",
-     "The crowd was quiet."
+     "Moshe dropped the ball, and the crowd groaned.",
+     "The crowd was nervous, and their hands shook."
     ],
     "answer": "The cheer was very loud.",
     "proof": [
-     "roared like a lion."
+     "The whole stand stood up and shook the benches."
     ],
     "slot": "roar",
     "icon": "glass",
@@ -599,24 +625,133 @@
   "why": "Figurative language comes back in every story. A short daily round: one line, name the kind, then what it means and what it adds, with the clue."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "The classroom was an oven. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Reb Shimon says they will eat like kings. What does he mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Chaim slept like a log. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "His sleeves hung down like a scarecrow’s. What does that picture add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The coat hung on him like a tent. What does that picture add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The house hummed like a giant guitar string. What does that tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "The cabin creaked like a rocking chair. What does that tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "Waves can’t really march. What does marched add to the storm?",
+    "ok": "yes"
+   },
+   {
+    "q": "Clouds can’t really march. What does marched add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The beam lit up the rain like falling silver. What does that add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The yard sparkled like a box of diamonds. What does that add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The candle flames jumped. What does jumped add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The cups jumped. What does jumped add?",
+    "ok": "yes"
+   },
+   {
+    "q": "Yehuda told a story to break the ice. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Nosson hit the books. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind of picture words is break the ice?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind of picture words is a walk in the park?",
+    "ok": "yes"
+   },
+   {
+    "q": "Zeidy was ready to spill the beans. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Dovid’s eyes were as wide as saucers. Which kind of picture words is that?",
+    "ok": "yes"
+   },
+   {
+    "q": "The rain drummed its fingers on the window. Which kind of picture words is that?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does drummed its fingers add?",
+    "ok": "no",
+    "note": "No clue in the text tells a boy whether the rain is soft or heavy, so 'a hard, heavy storm that shakes the glass' cannot be ruled out; the proof sentence is the phrase itself."
+   },
+   {
+    "q": "Moshe had butterflies in his stomach. What does it mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "The crowd roared like a lion. What does that add?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 15 (check) Q4: add a clue to the text (e.g. 'a soft, steady rain') or ask what 'drummed' tells about the sound, with proof that rules out the heavy-storm choice.",
+   "Scene 15 does not ask what the simile 'as wide as saucers' means or adds; change Q2 to 'What does as wide as saucers show?' so simile meaning is tested.",
+   "Silly choices to replace: 'Real coins were falling from the sky', 'The rain had stopped' (scene 8), 'Someone spilled real jewels', 'The yard looks gray and dirty', 'A happy bounce' (scene 9 twin), 'He was ready to stop telling stories', 'He made the new boy feel cold and left out'.",
+   "nextDay: add personification (e.g. 'The stands shook, the crowd roared') so tomorrow covers all three kinds."
+  ],
+  "shouldFix": [
+   "Scene 5 choices 'too small' and 'too short' are contradicted by 'much too big'.",
+   "Scene 7 twin: 'line up neatly like a parade' cannot be ruled out by the proof.",
+   "Kodesh touches for a rebbe: Scenes 4 and 8-9: Shabbos at the lighthouse (candle lighting 18 minutes before sunset, a radio on during Shabbos for the Coast Guard, a beacon, matches, 'Gut Shabbos') and food (tuna, peanut butter). A rebbe must read it."
+  ],
+  "notes": "Storm words fit the story well and the 'what it adds' step is real. The check's last question has no clue to prove it; some decoys are silly.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4 (the classroom was an oven), 8 twins with two twins scenes, a build-the-because scene (what marched adds), hook cut to 30 words, a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest most of the time.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
   ]
  }
 }

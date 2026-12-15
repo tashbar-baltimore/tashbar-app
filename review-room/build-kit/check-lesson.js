@@ -188,7 +188,9 @@ if (scoredNow) {
     proofOk = !no.length && !miss.length;
   }
 }
-const reviewed = scoredNow && gateKeys.length >= 9 && gateKeys.every(k => +SC_[k] >= 3) && !(G_.wrongAnswers || []).length && proofOk;
+const openMust = scoredNow ? (G_.mustFix || []).length : 0;
+if (openMust) add('WARN', 'must-fix', `The fresh review of version ${M_.version} left ${openMust} must-fix item(s) open. Fix them (new version), then a new fresh reviewer scores it.`);
+const reviewed = scoredNow && gateKeys.length >= 9 && gateKeys.every(k => +SC_[k] >= 3) && !(G_.wrongAnswers || []).length && proofOk && !openMust;
 const played = M_.playedVersion != null && String(M_.playedVersion) === String(M_.version) && !!M_.playedBy && !!M_.playedDate;
 const checksPass = !results.some(r => r.level === 'FAIL');
 const ready = checksPass && reviewed && played;

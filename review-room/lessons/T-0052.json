@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4, 'Words and language' room. He reads a whole library letter, Dear Zeidy, from Camp, and fixes each confusing part with the right fix-up: reread (who is he? who is she?), read on (a puzzling line or phrase), or word parts. Each ask is pick and prove. Watch me uses 1.0's own lighthouse lines once; the new case uses 1.0's own bees lines.",
  "meta": {
   "jobId": "T-0052",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -104,11 +104,11 @@
    "ask": {
     "q": "Was Shmuel really glued?",
     "choices": [
-     "No. He stayed there and kept watching.",
+     "No. He kept watching.",
      "Yes. Someone put glue on the glass.",
      "No. He was asleep in his bed."
     ],
-    "answer": "No. He stayed there and kept watching.",
+    "answer": "No. He kept watching.",
     "proof": [
      "He did not want to miss one snowflake."
     ],
@@ -189,11 +189,11 @@
    "ask": {
     "q": "At first Avrumi says he did not complain. Was that the whole truth?",
     "choices": [
-     "Not quite: he grumbled only in his thoughts.",
+     "Not quite: he grumbled inside.",
      "Yes: he never minded the cold at all.",
      "No: he complained out loud about the cold."
     ],
-    "answer": "Not quite: he grumbled only in his thoughts.",
+    "answer": "Not quite: he grumbled inside.",
     "proof": [
      "Well, I complained a little, but only inside my head."
     ],
@@ -206,8 +206,8 @@
      "q": "Did Yanky eat the cake?",
      "choices": [
       "Just a tiny taste.",
-      "Yes, all of it.",
-      "No, not one crumb."
+      "Yes, he ate the whole cake.",
+      "No, he did not eat the cake."
      ],
      "answer": "Just a tiny taste.",
      "proof": [
@@ -434,11 +434,11 @@
     {
      "q": "What is a tugboat?",
      "choices": [
-      "A little boat with lots of power.",
+      "A small boat with power.",
       "A huge ship full of oranges.",
       "The dock where ships stop."
      ],
-     "answer": "A little boat with lots of power.",
+     "answer": "A small boat with power.",
      "proof": [
       "A tugboat, a small strong boat, pushed a huge ship to the dock."
      ],
@@ -450,11 +450,11 @@
     {
      "q": "Who waved back from the deck?",
      "choices": [
-      "The man in charge of the ship.",
-      "Shimon, at the dock.",
-      "Shimon's family."
+      "The man who runs the ship.",
+      "Shimon, who stood at the dock.",
+      "Shimon's family, who were there."
      ],
-     "answer": "The man in charge of the ship.",
+     "answer": "The man who runs the ship.",
      "proof": [
       "Shimon waved to the captain."
      ],
@@ -466,11 +466,11 @@
     {
      "q": "What does unloading mean here?",
      "choices": [
-      "Taking things off.",
+      "Taking them off.",
       "Putting more on.",
-      "Selling them."
+      "Counting them."
      ],
-     "answer": "Taking things off.",
+     "answer": "Taking them off.",
      "proof": [
       "The ship was unloading crates of oranges."
      ],
@@ -500,8 +500,8 @@
     "q": "What does impassable mean?",
     "choices": [
      "Nobody can get by.",
-     "Easy to walk on.",
-     "Wet and muddy."
+     "Easy to get by on the path.",
+     "Wet from the storm."
     ],
     "answer": "Nobody can get by.",
     "proof": [
@@ -543,36 +543,119 @@
   "why": "Getting unstuck is used in every text. A short daily round: one stuck spot, pick the fix-up, prove it with the words that fix it."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
-  "scores": {
-   "g1": 4,
-   "g2": 4,
-   "g3": 4,
-   "g4": 4,
-   "g5": 3,
-   "g6": 4,
-   "g7": 3,
-   "g8": 5,
-   "g9": 4,
-   "g10": 5,
-   "g11": 4,
-   "g12": 3
-  },
-  "reviewer": "fresh reviewer, 14 Dec 2026",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 3,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Was Shmuel really glued?",
+    "ok": "yes"
+   },
+   {
+    "q": "Who laughed and said fine?",
+    "ok": "yes"
+   },
+   {
+    "q": "Who hung up the card?",
+    "ok": "yes"
+   },
+   {
+    "q": "At first Avrumi says he did not complain. Was that the whole truth?",
+    "ok": "yes"
+   },
+   {
+    "q": "Did Yanky eat the cake?",
+    "ok": "yes"
+   },
+   {
+    "q": "Reb Akiva made them learn the rules by heart. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does by heart mean here?",
+    "ok": "yes"
+   },
+   {
+    "q": "Avrumi says she will like that. Who will?",
+    "ok": "yes"
+   },
+   {
+    "q": "Who said it was the best present?",
+    "ok": "yes"
+   },
+   {
+    "q": "Stuck on by heart: which fix-up works? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "What is a veil?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is a kayak?",
+    "ok": "yes"
+   },
+   {
+    "q": "How sweet was the honey?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does unbreakable mean?",
+    "ok": "no",
+    "note": "'Dov's new kite was unbreakable.' does not show the meaning; the proof is 'It fell on the rocks and did not crack.'"
+   },
+   {
+    "q": "What is a tugboat?",
+    "ok": "yes"
+   },
+   {
+    "q": "Who waved back from the deck?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does unloading mean here?",
+    "ok": "no",
+    "note": "'The ship was unloading crates of oranges.' does not show the meaning; the clue is 'Shimon counted twelve crates on the dock.'"
+   },
+   {
+    "q": "What does impassable mean?",
+    "ok": "no",
+    "note": "key lists 'After the storm, the trail was impassable.' as a proof, but it does not show the meaning; only 'Fallen trees lay across the path, so no one could get through.' does"
+   },
+   {
+    "q": "Who turned the car around?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 10 (build it): the proof option 'Stay on the trail.' has the feedback 'That is about rest hour.' which is false (it is a trail rule). Change the feedback to 'That is a trail rule, not what by heart means.'",
+   "Scene 12 case Q2 'How sweet was the honey?': both wrong choices ('Not sweet at all', 'a tiny bit sweet, like water') are silly for honey described as unbelievably sweet. Replace with tempting readings, e.g. 'Sweet enough that he did not want any more' (he asked for more) and 'Hard to believe, because he did not taste it'.",
+   "Scene 12 twin 'What does unbreakable mean?': proof 'Dov's new kite was unbreakable.' does not prove it. Change the proof to 'It fell on the rocks and did not crack.'; wrong choice 'It was made of paper' is silly.",
+   "Scene 14 check Q3 'unloading': proof sentence does not show the meaning; change the proof to 'Shimon counted twelve crates on the dock.' (plus the unloading line), or ask for the word-part move directly (un + load).",
+   "nextDay Q1 'impassable': remove 'After the storm, the trail was impassable.' from the accepted proofs; keep only 'Fallen trees lay across the path, so no one could get through.' Q2 wrong choice 'A park worker' is text-free: use 'Ezra' only or 'The storm', a reading from the text.",
+   "Practice has only four questions (scenes 4-7) and the word-parts move taught in the tip and demo is first asked in the case (scene 12). Add at least two practice questions, one of them a word-parts question, before the case, so the last case is not the first time he does it."
+  ],
+  "shouldFix": [
+   "Scene 6 text is about 105 words; Grade 4 limit is about 90: trim it.",
+   "Scene 7 wrong choice 'Tzvi Hirsch, his bunkmate' cannot be 'she': too easy; use a girl or woman named in the letter, or ask about 'they'.",
+   "Scene 2 review is fine; scene 8 is a reading page with no task.",
+   "Scene 4, 7 and the case 'who' questions are the same task three times; vary one.",
+   "Kodesh touches for a rebbe: Mincha, Shabbos, mishna and chavrusa learning, siyum, Reb Akiva as counselor, Zeidy learning with him."
+  ],
+  "notes": "Warm letter, good three-move frame, and the read-on and reread questions teach well. Weak: several proof sentences do not prove, one false feedback line, word-parts barely practiced.",
   "fixedAfterScoring": [
    "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin."
   ]

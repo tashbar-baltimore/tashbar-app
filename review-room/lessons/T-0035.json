@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7 step of the 'How texts are built' ladder. He reads a whole library article, The Polio Pioneers (the 1954 vaccine trial), section by section, and explains how each major section adds to the whole and to its ideas: the opening scene and big question, the problems, the plan, the answer, and an ending that returns to the children. He picks, then proves it with the sentences.",
  "meta": {
   "jobId": "T-0035",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -217,10 +217,10 @@
     "q": "What does section 2 add to the article?",
     "choices": [
      "How polio spread from one town to the next",
-     "Two things that made a fair answer hard to get",
+     "Two problems that made a fair test hard",
      "The results of the trial, town by town"
     ],
-    "answer": "Two things that made a fair answer hard to get",
+    "answer": "Two problems that made a fair test hard",
     "proof": [
      [
       "Here was the problem.",
@@ -468,10 +468,10 @@
     "q": "The article could have ended with the cheering. Why does the author end with the Polio Pioneers instead?",
     "choices": [
      "To show how fast the news spread across America",
-     "To bring back the kids from the opening, and why each counted",
+     "To return to the kids from the opening",
      "To show how young most of the Pioneers were"
     ],
-    "answer": "To bring back the kids from the opening, and why each counted",
+    "answer": "To return to the kids from the opening",
     "proof": [
      "The Polio Pioneers had done something remarkable.",
      "Many of them received a shot that turned out to contain nothing at all, and they never complained, because the test needed them too.",
@@ -714,10 +714,10 @@
     "q": "What job does the second paragraph do?",
     "choices": [
      "It tells who found out about the dance.",
-     "It gives the reply to the opening question: the dance.",
+     "It answers the opening question.",
      "It tells where bees live."
     ],
-    "answer": "It gives the reply to the opening question: the dance.",
+    "answer": "It answers the opening question.",
     "proof": [
      "There, it does a dance.",
      "The direction of the run points the way to the flowers.",
@@ -730,11 +730,11 @@
    {
     "q": "Why does the article add the paragraph about the scientist?",
     "choices": [
-     "To tell what bees eat",
-     "To show the facts come from careful study",
+     "To tell what bees eat in the spring",
+     "To show the facts are well studied",
      "To ask a new question about bees"
     ],
-    "answer": "To show the facts come from careful study",
+    "answer": "To show the facts are well studied",
     "proof": [
      "A scientist named Karl von Frisch spent years watching bees to work this out."
     ],
@@ -760,32 +760,144 @@
  },
  "gates": {
   "g1_skill": 5,
-  "g2_learningNotInstructions": 4,
+  "g2_learningNotInstructions": 5,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
+  "g6_flow": 5,
   "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 5,
-  "g11_connection": 4,
+  "g11_connection": 5,
   "g12_independentProof": 3,
-  "scoredBy": "fresh reviewer",
-  "scoredVersion": 1,
-  "date": "",
-  "notes": "Strong, real article taught section by section with a good watch-me and a closed-circle ending. Weak spots: right choice is usually the longest and most 'structure-sounding', wrong choices often absurd (not real-but-weaker), twin distractors often about things the text never mentions.",
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
   "wrongAnswers": [],
-  "mustFix": [
-   "Sec 3 start: right choice says 'both groups in every town' but text says 'In many areas'; reword.",
-   "Sec 3 'next paragraph' and ending asks: both wrong choices absurd; make one true-but-weaker (e.g. 'To tell what a double-blind study is').",
-   "Sec 3 last paragraph: wrong 'Who paid for the vaccine itself' collides with 'March of Dimes paid the bills'; swap for a choice the text rules out.",
-   "Right choice is the longest in most asks (sec 1 end, 3 next, 3 last, ending, case 2, check Q1/Q3); balance lengths.",
-   "Twin wrong choices about things never mentioned (davening time, menahel's ride, why we eat in sukkah, food served, which cake won, pool rules, what beans need); use ruled-out or true-but-weaker ones.",
-   "Because: proof 'Here was the problem.' really does prove the problems part, and the right proof covers only the question; make the wrong proof tiles clearly wrong and the right proof cover the build.",
-   "Hints 'sentence that starts with But' and 'word Because' point at the proof; rewrite to teach the move.",
-   "nextDay Q2: right 'found this out' echoes proof 'work this out'."
+  "proofCheck": [
+   {
+    "q": "Why did the author put the last sentence at the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is the last sentence at the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "Section 1 ends with Salk's first try. What job does this paragraph do in the article?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the last sentence do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does section 2 add to the article?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does this text set up?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does section 2 end by bringing in Dr. Francis?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the text bring in Reb Shmuel?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the start of section 3 answer section 2?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the last sentence fix last year's problem?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the author stop here to ask a question and answer it?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the author add the last sentence?",
+    "ok": "yes"
+   },
+   {
+    "q": "Section 3 has explained the plan. What does this paragraph add?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the last two sentences add?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does section 4 link back to section 1?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the last sentence link back to the start?",
+    "ok": "yes"
+   },
+   {
+    "q": "The article could have ended with the cheering. Why does the author end with the Polio Pioneers instead?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the text end with Yossi, not the teacher?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is the whole article built? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Paragraph 1 tells Caesar's problem. What job does paragraph 2 do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the second sentence do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does paragraph 3 do in the article?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the first paragraph do?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the middle paragraph build on the first?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the last paragraph do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the second paragraph do?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the article add the paragraph about the scientist?",
+    "ok": "yes"
+   }
   ],
+  "mustFix": [
+   "Last article (check) Q1, Q2, Q3: most wrong choices are contradicted by the text a boy has just read ('tells which doctor was right', 'working together as partners' vs 'disagreed sharply'; 'shows that Salk won the argument'; 'names a winner: Salk alone'; 'asks a new question for the next article'). A boy can pass by elimination. Replace with true-but-weaker readings, e.g. Q1 'It tells how each vaccine was made', Q3 'It shows how many countries are free of polio'.",
+   "Case (scene 15) Q2 wrong choices 'It proves his code could never be broken' (contradicted) and 'It gives one more way to send secret letters' (not in text) are silly; use 'It repeats the danger from paragraph 1' and 'It tells how Caesar's officers read the letters'.",
+   "nextDay Q1 and Q2: 'tells where bees live' and 'tells what bees eat in the spring' are text-free; 'To ask a new question about bees' is silly. Use tempting readings, e.g. Q2 'To explain how the dance works' and 'To show that bees can win a Nobel Prize'. Add one question about the last paragraph's job (link back to the opening) so tomorrow covers how the sections build the whole."
+  ],
+  "shouldFix": [
+   "Scene 9 wrong choices 'each child needed only one shot' and 'work took only a few days' contradict the paragraph; the picture (a rebbe with a tzedakah box) does not match the March of Dimes; use a polio-era picture.",
+   "Scene 5 wrong choice 'results of the trial, town by town' is silly.",
+   "Scene 13 wrong choice 'Two scientists compared side by side' is weak; the right choice is the longest of three.",
+   "Check facts to confirm: '40,000 nurses and about 200,000 volunteers' (sources give about 64,000 school personnel and 220,000 volunteers); '80 to 90 percent' is stated as 'strongest results', fine.",
+   "Kodesh touches: sukkah, siyum and davening in twins; none in the article itself."
+  ],
+  "notes": "The best lesson of this batch: real, true history, every section's job taught, strong watch-me and links, answers need the text. Weak only in the check, case and tomorrow decoys.",
   "fixedAfterScoring": [
    "Section 3 start: right choice now says the groups lived side by side (the text says 'in many areas', not every town).",
    "Section 3 next paragraph and the ending: absurd wrong choices replaced; one is now true but weaker (the name of the test; how young the Pioneers were).",

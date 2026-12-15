@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 3 'Characters, setting and plot', step 1 (RL.2.3). He reads the whole library chapter book The Badge on the Ledge (3 chapters, 12 pages, its own pictures) and fills a character file: the big event, and how Shmuli, Dov and Shaul each respond. Most questions are pick-and-prove. A new short story with help, then a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0016",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -688,7 +688,7 @@
      "q": "How does Chaim feel when he has no drink?",
      "choices": [
       "Sad",
-      "Glad",
+      "Happy to share",
       "Proud"
      ],
      "answer": "Sad",
@@ -736,7 +736,7 @@
     "q": "How does Dani respond when the path breaks?",
     "choices": [
      "He quits",
-     "He fixes it",
+     "He stacks big ones first",
      "He makes a path"
     ],
     "answer": "He quits",
@@ -778,21 +778,157 @@
   "why": "How a character responds comes up in every story. A short daily round: one event, two boys, pick how each one responds and tap the proof."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 3,
+  "g4_clearWords": 2,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 2,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 4,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "notes": "Good teaching move (one trouble, three boys, two kinds of answers) and every question has a twin. Blocking: respond/event words in every line, three picture leaks, silly wrong choices and several proof taps that do not stand alone.",
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "How did the boys feel in the rain?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shmuli feel about his badge?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Pinny feel about his prize?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did Shmuli take the badge off?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did Yona give Hillel his kite?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the big event in the story?",
+    "ok": "no",
+    "note": "[8] 'It went over the edge of the bridge!' alone: 'It' is not named, so it does not show what fell."
+   },
+   {
+    "q": "What is the big event in the story?",
+    "ok": "no",
+    "note": "[8t] 'It went down the steps!' alone does not show the cup fell."
+   },
+   {
+    "q": "How does Dov respond to the trouble?",
+    "ok": "no",
+    "note": "[10] 'I can’t reach it,' alone shows he is stuck, not that he tries."
+   },
+   {
+    "q": "How does Ben respond to the trouble?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shmuli respond now?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Zalmy respond?",
+    "ok": "yes"
+   },
+   {
+    "q": "Shmuli gave up. How does Shaul respond?",
+    "ok": "no",
+    "note": "[12] 'He got out a pad.' alone does not show he thinks of a way."
+   },
+   {
+    "q": "How does Shloimy respond?",
+    "ok": "yes"
+   },
+   {
+    "q": "Dov could not reach the badge. How does he help now?",
+    "ok": "no",
+    "note": "[14] 'Dov tied it up tight.' alone: 'it' is not named, so it does not show the strainer."
+   },
+   {
+    "q": "Yitzy could not lift the box. How does he help?",
+    "ok": "yes"
+   },
+   {
+    "q": "Shmuli gave up before. What does he do now?",
+    "ok": "yes"
+   },
+   {
+    "q": "Mendel gave up before. What does he do now?",
+    "ok": "yes"
+   },
+   {
+    "q": "A frog lands on Dov's head! How does Dov respond?",
+    "ok": "yes"
+   },
+   {
+    "q": "A bird lands on Yoni's hat! How does Yoni respond?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shaul respond when the badge is lost? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Eli respond when the bag tore?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shua respond when the milk spills?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Ari respond?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Leibel respond?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Chaim feel when he has no drink?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Yosef respond?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Dani respond when the path breaks?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Avrumi respond?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Hard words in every question: 'respond' ('How does Dov respond?') and 'event' ('the big event') are not Grade 2 words; the 'I can' and the tip use them too. Say 'What does he do?' and 'the big thing that happens' (the trouble), and keep 'respond' only if the tip teaches it with a picture. Also 'tea strainer' (scenes 14, 15) and 'stamped' / 'grinned' (scenes 17, 21): use 'net', 'stomped', 'smiled big' or teach them first.",
+   "Pictures that give the answer before he answers (not picAfter): scene 5 (alt says Shmuli is 'beaming', the answer is 'proud'), scene 8 (alt shows the badge flying out of his hand: the answer), scene 14 (alt shows Dov tying the strainer: the answer). Add picAfter:true to 5, 8 and 14. Scene 12 alt (picAfter) shows the tea-strainer plan that is only named two pages later; show a plain notebook and a pencil.",
+   "Scene 7: the wrong choices 'It was too hot to wear' and 'Rabbi Gold asked for it' are silly or unsupported, the right choice copies the text ('Dov asked to see it'), and the question is not about how a character responds. Replace the question with one about the skill, e.g. 'Dov asks to see the badge. What does Shmuli do?' (He shows it to him / He hides it / He gives it away).",
+   "Scene 11 wrong choices 'He is calm and not sad' and 'He is glad he has his best badge' (and its twin 'He is glad his boat is gone') are silly: he just said it is gone. Make them real mistakes from the text: 'He tries to reach it again' (that was Dov) and 'He draws a plan' (that was Shaul). Scene 10 'He jumps down onto the ledge' / 'He says it is easy to reach' and scene 14 'He jumps down to the ledge' are the same problem: use 'He draws a plan' (Shaul) and 'He gives up' (Shmuli).",
+   "Scene 5: the right choice 'Proud and a little shy' is not provable: a red face could as well mean mad (that is exactly the wrong choice) and 'shy' is never said. Make the answer 'Proud', with the proof 'It was the best badge in the world.' (and 'The class began to clap.'), and keep 'Not sure he likes it' (ruled out by 'best badge') plus 'Sad that the class looks at him' as the wrong choices.",
+   "Proof sentences that do not show the answer alone: scene 8 'It went over the edge of the bridge!' (the word 'It' has no name; use 'The badge flew from his hand.'), scene 8 twin 'It went down the steps!', scene 10 'I can’t reach it,' (shows he is stuck, not that he tries), scene 12 'He got out a pad.', scene 14 'Dov tied it up tight.' ('it' is not named; use 'They got a stick and string. And a tea strainer!' plus 'Dov tied it up tight.' as proofAll). Drop them from the key or make a proofAll pair.",
+   "Scene 12 text/alt: scene 13 reuses the plan picture that shows a tea strainer before it is named; scene 11 alt shows 'Shaul with hand on chin, thinking', which gives away scene 12's answer. Change scene 11 alt to Shmuli alone on the bridge."
+  ],
+  "shouldFix": [
+   "Scene 23 (last story): Q1 asks how Chaim 'feels', not what he does; the 'I can' is about what each boy does and says. Make Q1 'What does Chaim do?' (He sits and looks down / He shares / He gives juice) and keep the proof tap.",
+   "Scenes 2 and 23: the wrong choice 'Scared of the big rain' / 'Proud' is about something the text never mentions; use 'Mad that it rained'.",
+   "Scene 6 has no question; fine as a bridge, but the practice list could use a first/then ask on it.",
+   "Tomorrow has no 'does' ask on Avrumi beyond a speech line; add 'Avrumi stacks big ones' as a doing sentence."
+  ],
   "fixedAfterScoring": [
    "15 Dec 2026 (v2): every book page cut to at most 20 words and 8 a sentence; the plan page and the frog page each split in two, same pictures.",
    "Quick review from Grade 1 (Shmuli and Eli laugh in the rain: how they feel), picture after he answers.",
