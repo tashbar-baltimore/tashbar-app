@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0015",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
   "unit": "Grade 8 · What a story means",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC68H3.html (lines 64-75, 133-140)",
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 6,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can say what a whole story means, show how its setting, plot and characters build that theme, test a reading against the text, and sum the story up fairly.",
@@ -671,14 +674,14 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 5,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page; suitcase and apple pictures shown after he answers.",
@@ -686,9 +689,7 @@
    "summary questions now tap start/middle/end lines; silly wrong choices replaced; last case gets a \"supported?\" question, tomorrow a summary and a turning-point question; scene 5 proof pair; answer positions varied",
    "15 Dec 2026 (lead): case theme question: \"Rushing a job makes trouble\" (also fair) replaced by an unsupported choice."
   ],
-  "wrongAnswers": [
-   "Which theme does the story develop? (case Q2, The Van List)"
-  ],
+  "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "A theme starts as a seed, gets tested, then grows. Which moment shows it fully grown?",
@@ -791,12 +792,10 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Case Q2 (Which theme does the story develop?): 'Rushing a job makes trouble.' is also a fair reading of the whole story (Moshe rushes the list and Shloimy is left behind), so the marked answer is not the only right one. Replace that choice with a clearly weaker or unsupported one, e.g. 'Rabbi Stern should never have picked Moshe.'"
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 8 summary: choice A is too long but still fair; make the length difference clearer."
+   "Page 5 twin: the long summary choice is much longer than the others; trim."
   ],
-  "notes": "Good Grade 8 step with luck test and summary. One ambiguous theme choice."
+  "notes": "Good G8 step: tests a reading against the text; wrong choices are real misreadings."
  }
 }

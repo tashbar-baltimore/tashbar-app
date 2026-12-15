@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0019",
   "version": 5,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "5",
   "unit": "5.3 Characters and change",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC456.html (LESSONS and TEACH) and src/U_G5_READ_LIT.html",
    "sourceVersion": "tashbar-app origin/main @ fe0ac77",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can compare two characters, show how they act on each other, and tell how each one changes, with proof from the story for both.",
@@ -739,12 +742,12 @@
   "g6_flow": 5,
   "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 3,
+  "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 5,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths, Ari's help said as a conclusion.",
@@ -831,9 +834,12 @@
     "ok": "yes"
    },
    {
+    "q": "What was Moshe like at the start?",
+    "ok": "yes"
+   },
+   {
     "q": "How did Zeidy change Moshe?",
-    "ok": "no",
-    "note": "\"He ties his shoes twice, slowly\" shows Moshe is slow now, not that Zeidy taught him"
+    "ok": "yes"
    },
    {
     "q": "How did Moshe help Zeidy?",
@@ -852,14 +858,10 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Last case (scene 15) has no 'before' question although the fix note says one was added: it asks only how each boy changed the other. Add 'How was Moshe different at the start?' (Hurried in everything / Slow and careful / Scared of watches), proof 'Moshe did everything in a hurry.'",
-   "Last case Q1: change the proof to 'Slowly, he said. Breathe.' plus 'The fourth time, Moshe did it slowly, and the screw went in.' so the proof shows Zeidy changing him.",
-   "Scene 5 picture shows folded triangles and Binyamin testing a tube, which come later and give away the answer. Use the plain cast card or tubes picture."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Tomorrow Q2 wrong choice 'Ezra made Yitzy plant everything on graph paper' is weak."
+   "Last case Q2 proof is stored as two nested lists; flatten the data format."
   ],
-  "notes": "Clear two-way change structure. Last case is missing its before question and one proof is weak."
+  "notes": "Before/after for both characters is proven in the last case and tomorrow."
  }
 }

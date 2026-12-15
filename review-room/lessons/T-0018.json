@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0018",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "4",
   "unit": "4.3 Story builders (characters, plot, theme)",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC455.html (LESSONS and TEACH) and src/U_G4_READ_LIT.html",
    "sourceVersion": "tashbar-app origin/main @ fe0ac77",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 6,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can describe a character in depth: what he does, says and thinks, what kind of person that shows, and I can prove it with the story's words.",
@@ -710,12 +713,12 @@
   "g6_flow": 5,
   "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 3,
+  "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, wrong choices about things on the page; notebook, empty-box and cup-tower pictures shown after he answers.",
@@ -826,12 +829,10 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 10 picture ('After recess ... the silver box is open and empty') shows the later event and gives away the answer to 'What is about to go wrong?'. Use a picture of the closed silver box on the desk or the boys running out to recess."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Tomorrow Q1 wrong choice 'Lazy: he lets others draw' is weak."
+   "Last case Q2 choice 'he is always angry' is weak; use 'he is bossy' style real mistake."
   ],
-  "notes": "Clear trait-versus-feeling teaching. One picture gives the answer away."
+  "notes": "Good trait-vs-feeling lesson with a tight unit of proof."
  }
 }

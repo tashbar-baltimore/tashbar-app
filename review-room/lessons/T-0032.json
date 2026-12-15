@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4 step of the 'How texts are built' ladder. He reads parts of five library articles about the desert and tells how each part is built: time order, cause and effect, compare, or problem and solution. He picks the plan, then proves it with the words that show it. One page has a clue word that would fool him (but), so he learns to check what the whole part does.",
  "meta": {
   "jobId": "T-0032",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -159,13 +159,19 @@
    "type": "page",
    "pic": "t2c-dry-wadi-desert",
    "alt": "A dry, sandy riverbed winds between bare desert hills.",
-   "text": "All that water rushes into low, dry riverbeds. In America, these riverbeds are called washes. In Israel and other lands of the Middle East, they are called wadis. Most of the year, a wash or a wadi is just a dry path of sand and rocks. People hike along it, and animals walk through it. But when a storm comes, water from miles around pours into the same low path. It turns into a fast, muddy river that can sweep away rocks, branches, and even cars.",
+   "text": "All that water rushes into low, dry riverbeds. In America, these riverbeds are called washes. In Israel and other lands of the Middle East, they are called wadis."
+  },
+  {
+   "type": "page",
+   "pic": "t2c-dry-wadi-desert",
+   "alt": "A dry, sandy riverbed winds between bare desert hills.",
+   "text": "Most of the year, a wash or a wadi is just a dry path of sand and rocks. People hike along it, and animals walk through it. But when a storm comes, water from miles around pours into the same low path. It turns into a fast, muddy river that can sweep away rocks, branches, and even cars.",
    "ask": {
     "q": "How is this part built?",
     "choices": [
      "Compare: how a wash is different from a wadi",
      "Cause and effect: storms make the dry wash flood",
-     "Time order: what a hiker does first, next and last on the path"
+     "Time order: first the dry path, then the storm, then the flood"
     ],
     "answer": "Cause and effect: storms make the dry wash flood",
     "proof": [
@@ -181,7 +187,7 @@
      "choices": [
       "Cause and effect: dry weather makes the frogs leave",
       "Problem and solution: how to keep the pond full",
-      "Time order: a frog's day from morning to night"
+      "Time order: the pond in spring, then in summer, then later"
      ],
      "answer": "Cause and effect: dry weather makes the frogs leave",
      "proof": [
@@ -201,7 +207,7 @@
     "q": "How is this part built?",
     "choices": [
      "Problem and solution: a danger, and how to avoid it",
-     "Time order: the story of one hiker's desert trip, start to end",
+     "Time order: what to do before, during and after a trip",
      "Compare: a calm riverbed and a rising river"
     ],
     "answer": "Problem and solution: a danger, and how to avoid it",
@@ -235,10 +241,10 @@
    "alt": "A painted map of Eretz Yisroel from above, with the sea on the left and desert hills in the south.",
    "text": "Look at a map of Israel. The whole bottom part, shaped a bit like a triangle, is the Negev desert. It covers more than half of the country's land. The Negev gets very little rain, and its summers are long and hot. Long ago, many people thought almost nothing could grow there. Today, the Negev is full of farms, thanks to clever ideas that help farmers use every drop of water.",
    "ask": {
-    "q": "Farming in the Negev starts like this. What plan is this part built on?",
+    "q": "What plan is this part built on?",
     "choices": [
-     "Compare: the Negev and the rest of the world",
-     "Time order: a farmer's day in the Negev from morning to night",
+     "Compare: the Negev and the rest of Israel",
+     "Time order: how the Negev went from long ago to today",
      "Problem and solution: a dry land that now has farms"
     ],
     "answer": "Problem and solution: a dry land that now has farms",
@@ -280,7 +286,7 @@
    "ask": {
     "q": "How is this paragraph built?",
     "choices": [
-     "Time order: the steps to build a sprinkler",
+     "Time order: first the sprinkler, then the drip hose",
      "Compare: two ways to water a field",
      "Cause and effect: why the fields need so much water"
     ],
@@ -364,6 +370,7 @@
     ],
     "answer": "Compare: two kinds of night skies",
     "proof": [
+     "Think about a cloudy night at home in Baltimore.",
      "Over the desert, the sky is usually clear, with no clouds at all."
     ],
     "pickHint": "First a night in Baltimore, then a night somewhere else. Where?",
@@ -381,10 +388,15 @@
      ],
      "answer": "Compare: what you hear after dark in two places",
      "proof": [
+      "In the city, the streets are loud all night with cars and buses.",
       "On the farm, the only sound at night is the crickets."
      ],
-     "hint": "Two places are set side by side. What is different about them?"
-    }
+     "hint": "Two places are set side by side. What is different about them?",
+     "proofAll": true,
+     "partNote": "Yes, that is one side. Now find the other side."
+    },
+    "proofAll": true,
+    "partNote": "Yes, that is one side. Now find the other side."
    }
   },
   {
@@ -393,13 +405,14 @@
    "alt": "A camel with one hump standing on the sand in the desert.",
    "text": "The camel's hump is not a water tank. Many people think it is, but that is a mistake. The hump is really a big lump of fat. When food is hard to find, the camel's body uses the fat for energy. As the fat gets used up, the hump grows smaller. It can even flop over to one side! When the camel eats well again, the hump fills back up. Keeping its fat in one spot also helps the rest of the camel's body stay cooler.",
    "ask": {
-    "q": "This paragraph has the word but. Is most of it built as a compare?",
+    "q": "What plan is most of it built on?",
     "choices": [
-     "Yes. It compares two camels.",
-     "No. Most of it explains how the hump changes size.",
-     "Yes. It compares a camel's hump and a water tank, side by side."
+     "Compare: a camel's hump and a water tank",
+     "Time order: a camel's hump from morning to night",
+     "Cause and effect: one change in the body leads to the next",
+     "Problem and solution: how to fix a flopped hump"
     ],
-    "answer": "No. Most of it explains how the hump changes size.",
+    "answer": "Cause and effect: one change in the body leads to the next",
     "proof": [
      "As the fat gets used up, the hump grows smaller."
     ],
@@ -408,13 +421,14 @@
     "kind": "clue-word trap: but, yet the part is cause and effect",
     "twin": {
      "text": "Many people think owls can turn their heads all the way around, but that is not true. An owl can turn its head most of the way. Its neck has extra bones that let it twist so far.",
-     "q": "This part has the word but. Is it built as a compare?",
+     "q": "What plan is most of this part built on?",
      "choices": [
-      "Yes. It compares owls and people.",
-      "No. Most of it explains how an owl turns its head.",
-      "Yes. It compares two kinds of owls."
+      "Compare: owls and people",
+      "Time order: how an owl's neck grows over the years",
+      "Cause and effect: the way its neck is built lets it turn far",
+      "Problem and solution: how to stop an owl from turning its head"
      ],
-     "answer": "No. Most of it explains how an owl turns its head.",
+     "answer": "Cause and effect: the way its neck is built lets it turn far",
      "proof": [
       "Its neck has extra bones that let it twist so far."
      ],
@@ -429,7 +443,7 @@
    "type": "because",
    "pic": "t2c-dry-wadi-desert",
    "alt": "A dry, sandy riverbed winds between bare desert hills.",
-   "q": "How is the part about desert floods built? Say it with proof.",
+   "q": "How is the part about why the dry riverbed floods built? Say it with proof.",
    "answers": [
     {
      "t": "Cause and effect: one thing leads to the next",
@@ -446,9 +460,9 @@
    ],
    "proofs": [
     {
-     "t": "When rain falls on it, the water cannot sink in.",
+     "t": "But when a storm comes, water from miles around pours into the same low path.",
      "ok": true,
-     "why": "Hard ground makes the water stay on top. One thing causes the next."
+     "why": "The storm makes the water pour into the path, so the dry path floods. One thing causes the next."
     },
     {
      "t": "In America, these riverbeds are called washes.",
@@ -481,11 +495,12 @@
      "choices": [
       "Problem and solution: soft sand, and the camel's foot",
       "Time order: a camel's walk across the sand from morning to night",
-      "Compare: two kinds of camels"
+      "Compare: a camel's foot and a snowshoe"
      ],
      "answer": "Problem and solution: soft sand, and the camel's foot",
      "proof": [
-      "your feet sink with every step."
+      "your feet sink with every step.",
+      "A camel can walk on sand all day and hardly sink at all."
      ],
      "pickHint": "Something is hard here. What is it, and what helps?",
      "hint": "First find what is hard about sand. Then find what the camel has for it.",
@@ -503,10 +518,15 @@
       ],
       "answer": "Problem and solution: slippery ice, and what fixes it",
       "proof": [
-       "Ice on the sidewalk makes people slip and fall."
+       "Ice on the sidewalk makes people slip and fall.",
+       "The salt melts the ice."
       ],
-      "hint": "First find what is hard. Then find what helps."
-     }
+      "hint": "First find what is hard. Then find what helps.",
+      "proofAll": true,
+      "partNote": "Yes, that is the problem. Now find the fix."
+     },
+     "proofAll": true,
+     "partNote": "Yes, that is the problem. Now find the fix."
     },
     {
      "q": "What is the solution, in the camel's body?",
@@ -557,9 +577,9 @@
     {
      "q": "How is this paragraph built?",
      "choices": [
-      "Time order: how a cactus grows, year by year",
+      "Cause and effect: the cactus has no leaves, so its stem makes food",
       "Compare: spines and leaves",
-      "Problem and solution: how to grow a cactus at home"
+      "Problem and solution: animals bite the cactus, and spines protect it"
      ],
      "answer": "Compare: spines and leaves",
      "proof": [
@@ -616,8 +636,8 @@
     "q": "How is this article built?",
     "choices": [
      "Time order: the steps from flour to oven",
-     "Compare: matzah and challah",
-     "Problem and solution: how to fix a burned matzah"
+     "Cause and effect: why the dough must be made so fast",
+     "Problem and solution: dough that puffs up, and holes that stop it"
     ],
     "answer": "Time order: the steps from flour to oven",
     "proof": [
@@ -630,15 +650,15 @@
     "icon": "when"
    },
    {
-    "q": "Why does the baker poke holes in the dough?",
+    "q": "One sentence says why the baker pokes holes. What plan is that sentence built on?",
     "choices": [
-     "So it bakes more slowly",
-     "So it stays flat in the oven",
-     "So it is easier to carry to the store"
+     "Cause and effect: the baker does this to stop something",
+     "Time order: the steps from flour to oven",
+     "Compare: dough with holes and dough without"
     ],
-    "answer": "So it stays flat in the oven",
+    "answer": "Cause and effect: the baker does this to stop something",
     "proof": [
-     "so it will not puff up."
+     "Then he pokes rows of little holes in it, so it will not puff up."
     ],
     "slot": "why",
     "label": "Why:",
@@ -752,7 +772,8 @@
   "notes": "Good desert content and a real step up from linking; true facts about drip irrigation and the Negev. Weak: half-proofs, one overlong text, and the last cases miss cause and effect.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, hints that teach the move instead of pointing at the proof.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "v3 15 Dec 2026: fresh-review must-fixes applied (two-part proofs, split text, build-it wording, cause and effect covered, wrong choices)."
   ]
  }
 }

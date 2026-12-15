@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 5 step of the 'How texts are built' ladder. He reads one day, the Great Baltimore Fire of 1904, told two ways from the library: a play in two scenes and a poem in six stanzas. For each scene or stanza he names its job (sets the scene, brings the problem, turns it around, ends with the big idea) and how it links to the part before it, and proves it with the lines. One trap uses the play's ending inside the poem.",
  "meta": {
   "jobId": "T-0033",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -195,9 +195,12 @@
     ],
     "answer": "They end on trouble: the hose won't go on.",
     "proof": [
-     "They try to screw it on.",
-     "They turn it.",
-     "They turn it again."
+     [
+      "They try to screw it on."
+     ],
+     [
+      "They turn it again."
+     ]
     ],
     "pickHint": "Read the very last lines. Is any water pumping yet? Do they get it on the first try?",
     "hint": "Count how many times the firemen try. Why would they need to try again?",
@@ -217,7 +220,9 @@
       "It shakes again."
      ],
      "hint": "Look at the last lines. Is everything going well up on the ladder?"
-    }
+    },
+    "proofAll": true,
+    "partNote": "Yes, that is one part. Now find the other part."
    }
   },
   {
@@ -231,7 +236,7 @@
     "choices": [
      "It shows the firemen fixing the trouble with rags.",
      "It explains why all that turning did not work.",
-     "It moves to a new fire in another city."
+     "It shows the captain asking for more engines again."
     ],
     "answer": "It explains why all that turning did not work.",
     "proof": [
@@ -314,7 +319,7 @@
     "choices": [
      "The Washington firemen got new hoses that night.",
      "The fix came later, and it helped everyone.",
-     "It says the problem was never fixed."
+     "The fix came that same night in Baltimore."
     ],
     "answer": "The fix came later, and it helped everyone.",
     "proof": [
@@ -393,7 +398,7 @@
    "ask": {
     "q": "On the train, they see the smoke from far away. How does the next stanza move on from there?",
     "choices": [
-     "It ends at the river where the fire stopped.",
+     "It repeats what the captain said about the city.",
      "It keeps them watching the smoke from the train.",
      "It brings them from far off into the city."
     ],
@@ -435,7 +440,7 @@
     "choices": [
      "It gives the big idea: helping in hard times turns strangers into family.",
      "It tells that every city fixed its hoses.",
-     "It brings a new problem: the river is rising fast and the hoses are gone."
+     "It repeats the trouble with the hoses all through the night."
     ],
     "answer": "It gives the big idea: helping in hard times turns strangers into family.",
     "proof": [
@@ -467,8 +472,8 @@
   },
   {
    "type": "because",
-   "pic": "t2c-two-hose-couplings",
-   "alt": "Two shiny metal hose ends, the same size, lying on a rolled-up orange fire hose.",
+   "pic": "t2c-old-black-street-hydrant",
+   "alt": "An old black iron fire hydrant on a cobblestone sidewalk, in front of a brown wall.",
    "q": "What job does the play's ending do? Say it with proof.",
    "answers": [
     {
@@ -476,12 +481,12 @@
      "ok": true
     },
     {
-     "t": "It brings a new problem",
-     "why": "No new problem comes. The ending fixes the old one: one size for every city."
+     "t": "It shows how much harm the problem caused",
+     "why": "That is the job of the middle of Scene 2. The ending looks back after the fire."
     },
     {
-     "t": "It sets the scene",
-     "why": "Scene 1 set the scene. The ending looks back after the fire."
+     "t": "It explains why the hoses did not fit",
+     "why": "Scene 2 gave that reason. The ending tells what changed afterward."
     }
    ],
    "proofs": [
@@ -519,9 +524,9 @@
     {
      "q": "What does stanza 2 add to stanza 1?",
      "choices": [
-      "Where the beach is",
+      "Which beach it is, and where it is",
       "How the name got wiped away",
-      "What the moon looks like"
+      "What the moon looks like up close"
      ],
      "answer": "How the name got wiped away",
      "proof": [
@@ -624,13 +629,13 @@
      "kind": "job of a stanza: sets the scene"
     },
     {
-     "q": "Which stanza turns the poem around, and how?",
+     "q": "Which stanza ends the hot day, and how?",
      "choices": [
-      "Stanza 2: the hot day comes to an end.",
-      "Stanza 4: the stars come out.",
-      "Stanza 1: the hawk flies away from the hot, still sand."
+      "Stanza 2: the sun sets.",
+      "Stanza 3: the cool winds wake the animals.",
+      "Stanza 4: the stars come out."
      ],
-     "answer": "Stanza 2: the hot day comes to an end.",
+     "answer": "Stanza 2: the sun sets.",
      "proof": [
       "Then slowly, slowly, sinks the sun.",
       "The long and burning day is done.",
@@ -682,10 +687,10 @@
     "q": "How does Scene 2 link to Scene 1?",
     "choices": [
      "It shows Dovi giving up on the race.",
-     "It starts a new story about Zeidy's garage.",
-     "It takes care of the trouble from Scene 1."
+     "It explains why Dovi's tire went flat.",
+     "It solves the trouble from Scene 1."
     ],
-    "answer": "It takes care of the trouble from Scene 1.",
+    "answer": "It solves the trouble from Scene 1.",
     "proof": [
      "Hand me the patch, Dovi.",
      "Now the pump.",
@@ -846,7 +851,8 @@
    "6. Because answer tile now a conclusion: 'It shows that something good came out of the disaster'.",
    "7. Review text now matches its picture: Abba screws each wall panel tight to the frame (picAfter kept).",
    "8. Blocks twin poem fixed: 'and down came every piece.'",
-   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied."
+   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
+   "v2 15 Dec 2026: fresh-review must-fixes applied (two-part proof, wrong choices, build-it picture, check Q2 wording)."
   ]
  }
 }

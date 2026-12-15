@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7 step of the 'How texts are built' ladder. He reads a whole library article, The Polio Pioneers (the 1954 vaccine trial), section by section, and explains how each major section adds to the whole and to its ideas: the opening scene and big question, the problems, the plan, the answer, and an ending that returns to the children. He picks, then proves it with the sentences.",
  "meta": {
   "jobId": "T-0035",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -218,7 +218,7 @@
     "choices": [
      "How polio spread from one town to the next",
      "Two problems that made a fair test hard",
-     "The results of the trial, town by town"
+     "Why Salk's first test was too small"
     ],
     "answer": "Two problems that made a fair test hard",
     "proof": [
@@ -380,25 +380,25 @@
   {
    "type": "page",
    "title": "Section 3, last paragraph",
-   "pic": "math-ops-class-pushka",
-   "alt": "A rebbe holds a tzedakah box while boys in a classroom drop coins into it.",
-   "text": "The work was enormous. About 20,000 doctors and public health workers, 40,000 nurses and about 200,000 volunteers took part. Teachers kept records, mothers drove children to clinics and the March of Dimes paid the bills with money collected one dime at a time. Each child needed three shots over several weeks, and blood samples were tested in laboratories across the country.",
+   "pic": "g7-lit-polio-line",
+   "alt": "A 1954 school hallway: boys in kippot wait in line; at the front a boy with a lollipop and a round button pin gets a shot from a doctor.",
+   "text": "The work was enormous. About 20,000 doctors and public health workers, 64,000 school staff and about 220,000 volunteers took part. Teachers kept records, mothers drove children to clinics and the March of Dimes paid the bills with money collected one dime at a time. Each child needed three shots over several weeks, and blood samples were tested in laboratories across the country.",
    "ask": {
     "q": "Section 3 has explained the plan. What does this paragraph add?",
     "choices": [
-     "That each child needed only one shot",
+     "Who paid for the trial, one dime at a time",
      "How huge the job was, with crowds of helpers",
-     "That the work took only a few days"
+     "That the helpers were mostly doctors"
     ],
     "answer": "How huge the job was, with crowds of helpers",
     "proof": [
      "The work was enormous.",
-     "About 20,000 doctors and public health workers, 40,000 nurses and about 200,000 volunteers took part.",
+     "About 20,000 doctors and public health workers, 64,000 school staff and about 220,000 volunteers took part.",
      "Teachers kept records, mothers drove children to clinics and the March of Dimes paid the bills with money collected one dime at a time."
     ],
     "pickHint": "Is this paragraph about one person or one bill? Look at all the numbers. What do they add up to?",
     "hint": "Count the groups of helpers the paragraph names. What does that tell you about the size of the job?",
-    "showWhy": "Thousands of doctors and nurses, two hundred thousand helpers, teachers and parents. The paragraph shows a whole country running the test together.",
+    "showWhy": "Thousands of doctors and school staff, over two hundred thousand helpers, teachers and parents. The paragraph shows a whole country running the test together.",
     "kind": "job of a paragraph: adds the size of the effort (traps: ruled out, misread)",
     "twin": {
      "text": "Our siyum took a lot of work. Ten boys learned every night for a month. Two fathers set up the tables, and the whole class brought food.",
@@ -512,12 +512,12 @@
      "ok": true
     },
     {
-     "t": "Time order only, one day after the next",
+     "t": "Time order only, one day after the next, from the first test to the last",
      "why": "It jumps back to Salk's earlier test, and stops to explain the placebo. The sections go by job, not only by date."
     },
     {
-     "t": "Two scientists compared side by side, point by point",
-     "why": "Francis does not compete with Salk. He tests Salk's vaccine."
+     "t": "A list of separate facts about polio, one fact in each section",
+     "why": "The sections do not just list facts. Each one does a job: problems, plan, work, result."
     }
    ],
    "proofs": [
@@ -589,8 +589,8 @@
     {
      "q": "What job does paragraph 3 do in the article?",
      "choices": [
-      "It proves his code could never be broken.",
-      "It gives one more way to send secret letters.",
+      "It repeats the danger from paragraph 1.",
+      "It tells how Caesar's officers read the letters.",
       "It shows how someone could break his code."
      ],
      "answer": "It shows how someone could break his code.",
@@ -638,8 +638,8 @@
     {
      "q": "What job does the first paragraph do?",
      "choices": [
-      "It tells which doctor was right, and why he won.",
-      "It shows the two doctors working together as partners.",
+      "It tells how each vaccine was made.",
+      "It shows what the two doctors had in common.",
       "It sets up an argument that the rest will explain."
      ],
      "answer": "It sets up an argument that the rest will explain.",
@@ -655,8 +655,8 @@
      "q": "How does the middle paragraph build on the first?",
      "choices": [
       "It lays the two plans side by side.",
-      "It tells the life story of each doctor.",
-      "It shows that Salk won the argument."
+      "It explains why the two doctors disagreed.",
+      "It tells how each vaccine was tested."
      ],
      "answer": "It lays the two plans side by side.",
      "proofAll": true,
@@ -679,8 +679,8 @@
     {
      "q": "What job does the last paragraph do?",
      "choices": [
-      "It asks a new question for the next article.",
-      "It names a winner: Salk alone was right all along.",
+      "It lists the countries that are free of polio.",
+      "It repeats that the two doctors disagreed sharply.",
       "It settles the argument and shows each man's gift."
      ],
      "answer": "It settles the argument and shows each man's gift.",
@@ -715,7 +715,7 @@
     "choices": [
      "It tells who found out about the dance.",
      "It answers the opening question.",
-     "It tells where bees live."
+     "It tells how a bee flies back to the hive."
     ],
     "answer": "It answers the opening question.",
     "proof": [
@@ -730,9 +730,9 @@
    {
     "q": "Why does the article add the paragraph about the scientist?",
     "choices": [
-     "To tell what bees eat in the spring",
+     "To explain how the dance works",
      "To show the facts are well studied",
-     "To ask a new question about bees"
+     "To show that bees can win a Nobel Prize"
     ],
     "answer": "To show the facts are well studied",
     "proof": [
@@ -741,6 +741,21 @@
     "slot": "p3",
     "label": "Paragraph 3:",
     "icon": "glass"
+   },
+   {
+    "q": "What job does the last paragraph do?",
+    "choices": [
+     "It brings the reader back to how bees share news.",
+     "It adds one more fact about the dance.",
+     "It tells how Karl von Frisch won his prize."
+    ],
+    "answer": "It brings the reader back to how bees share news.",
+    "proof": [
+     "So the next time a bee buzzes past, remember: it may be on its way to tell the others."
+    ],
+    "slot": "end",
+    "label": "Ending:",
+    "icon": "when"
    }
   ]
  },
@@ -906,7 +921,8 @@
    "Twin wrong choices about things the twin never mentions replaced with true-but-not-the-answer or ruled-out choices (11 twins).",
    "Because: answer is now 'built to answer one big question, step by step', which the question sentence proves; 'Here was the problem.' replaced by a detail tile.",
    "Hints that pointed at the proof ('starts with But', 'the word Because', 'first word of paragraph 3') rewritten to teach the move.",
-   "Tomorrow Q2: right choice reworded as a conclusion (the facts come from careful study)."
+   "Tomorrow Q2: right choice reworded as a conclusion (the facts come from careful study).",
+   "v3 15 Dec 2026: fresh-review must-fixes applied (check, case and tomorrow wrong choices, tomorrow ending question, picture, numbers)."
   ]
  }
 }

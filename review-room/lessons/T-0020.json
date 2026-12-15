@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0020",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "6",
   "unit": "Grade 6 · Characters, setting and plot",
@@ -17,7 +17,10 @@
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
    "seenHow": "1.0 has no lesson for this skill in this grade"
-  }
+  },
+  "playedVersion": 6,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can follow how a plot unfolds in episodes, and tell how the characters respond and change as it moves toward the end.",
@@ -730,14 +733,14 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 5,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5, 11 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths.",
@@ -833,8 +836,7 @@
    },
    {
     "q": "How is Shmuel different at the end?",
-    "ok": "no",
-    "note": "\"the paper had a new name\" does not show Shmuel went from giving up to leading"
+    "ok": "yes"
    },
    {
     "q": "How is Yehoshua different at the end?",
@@ -865,12 +867,10 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Case Q3 (How is Shmuel different at the end?): the proof shows only the new name. Make the proof two taps: 'told his mother the paper was ruined' and 'called every boy in his class' (as the fix note says)."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 8 wrong choice 'A map folded inside the envelope' is not in the text."
+   "Page 8 Q 'what is waiting in the box': 'Jewels and money' is ruled out by the question itself; use a subtler wrong choice."
   ],
-  "notes": "Good plot-episode lesson with a correct, one-way code. One proof must change."
+  "notes": "Good episode/response/change lesson; code is correct (shift of 3)."
  }
 }
