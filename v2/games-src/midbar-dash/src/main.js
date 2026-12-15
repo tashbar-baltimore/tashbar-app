@@ -154,17 +154,28 @@ function title() {
     (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-m3="calm"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
   say(S.focus ? T.titleCalm : T.title);
 }
+/* THE MISSION of each world (2.0): who or what he is saving there, said in a few words, and its skill */
+const WICON = { W4: '🏮', W5: '🏺', W6: '⛺' };
+function missionOf(wid) { const r = rescueOf(wid), done = wDone(wid);
+  if (r.who) return { text: done ? r.name + ' is free!' : 'Free ' + r.name + '!', pic: cheerImg(r.who), done };
+  const t = { W4: ['Find Zeidy’s lantern!', 'You found the lantern!'], W5: ['Bring water to the camp!', 'The camp has water!'], W6: ['Bring everyone home!', 'Everyone is home!'] }[wid] || ['', ''];
+  return { text: t[done ? 1 : 0], icon: WICON[wid] || '', done }; }
+const skillLine = (w) => String(w.goal || '').split(/(?<=[.!?])\s/)[0];
 function worlds(again) {
   if (!again && !S.stand) { const ops = D.worlds.map((w) => 'dash-open-' + w.id.toLowerCase()).filter((b) => D.art[b]); if (!ops.every((b) => pics(b))) whenAll(ops, 8000).then(() => { if (S.screen === 'worlds') worlds(true); }); }
-  const tiles = D.worlds.map((w) => { const L = w.levels, done = L.filter((l) => LE.done(S.p, l.id)).length, open = LE.open(S.p, L[0].id), ok = playable(L[0].id), u = cropUrl('dash-open-' + w.id.toLowerCase(), [0, 0, 1920, 1080]);
-    return '<button type="button" class="tlk tlk-tile m3-wt"' + (open && ok ? ' data-m3="world" data-id="' + w.id + '"' : ' disabled aria-disabled="true"') + '>' + (u ? '<i class="m3-wpic" style="background-image:url(' + u + ')"></i>' : '') + '<b>' + E(w.name) + '</b><span class="m3-row">' +
-      (!ok ? K.pill('lock', T.soon) : !open ? K.pill('lock', '🔒 Locked') : wDone(w.id) ? K.pill('rank', '🏆 Complete') : K.pill('prog', done + ' of ' + L.length + ' done')) + '</span></button>'; }).join('');
+  const now = D.worlds.find((w) => LE.open(S.p, w.levels[0].id) && playable(w.levels[0].id) && !wDone(w.id));
+  const tiles = D.worlds.map((w) => { const L = w.levels, done = L.filter((l) => LE.done(S.p, l.id)).length, open = LE.open(S.p, L[0].id), ok = playable(L[0].id), u = cropUrl('dash-open-' + w.id.toLowerCase(), [0, 0, 1920, 1080]), m = missionOf(w.id), isNow = now && now.id === w.id;
+    const badge = m.pic ? '<img class="m3-wbadge" src="' + m.pic + '" alt="">' : m.icon ? '<span class="m3-wbadge m3-wicon" aria-hidden="true">' + m.icon + '</span>' : '';
+    return '<button type="button" class="tlk tlk-tile m3-wt' + (isNow ? ' m3-now' : '') + (m.done ? ' m3-wdone' : '') + '"' + (open && ok ? ' data-m3="world" data-id="' + w.id + '"' : ' disabled aria-disabled="true"') + '><i class="m3-wpic"' + (u ? ' style="background-image:url(' + u + ')"' : '') + '>' + badge + '</i><b>' + E(w.name) + '</b>' +
+      '<span class="m3-mis">' + (m.done ? '✔️ ' : '🎯 ') + E(m.text) + '</span><span class="m3-goal">' + E(skillLine(w)) + '</span><span class="m3-row">' +
+      (!ok ? K.pill('lock', T.soon) : !open ? K.pill('lock', '🔒 Locked') : m.done ? K.pill('rank', '🏆 Complete') : K.pill(isNow ? 'now' : 'prog', (isNow ? '▶ ' : '') + done + ' of ' + L.length + ' done')) + '</span></button>'; }).join('');
+  if (!again && now) say('Your mission: ' + missionOf(now.id).text.replace('!', '') + '. ' + skillLine(now));
   screen('<div class="m3-scr m3-top">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><p class="m3-line">' + E(T.worlds) + '</p><div class="m3-row">' + K.pill('rank', '✨ ' + (S.p.lt || 0) + ' light') + '</div><div class="m3-grid">' + tiles + '</div></div>' + toolsHtml() + '</div>', 'worlds');
 }
 function levels(wid) {
   const w = worldObj(wid), tiles = w.levels.map((lv) => { const open = LE.open(S.p, lv.id) && playable(lv.id), st = LE.stars(S.p, lv.id);
     return '<button type="button" class="tlk tlk-tile"' + (open ? ' data-m3="lv" data-id="' + lv.id + '"' : ' disabled aria-disabled="true"') + '><b>' + E(lv.title) + '</b><span class="m3-row">' + (open ? K.pill('rank', starTxt(st)) : K.pill('lock', T.locked)) + (lv.boss ? K.pill('now', '🏰 Great Gate') : '') + '</span></button>'; }).join('');
-  screen('<div class="m3-scr m3-top">' + K.back('data-m3="worlds"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><p class="m3-line"><b>' + E(w.name) + '</b></p><p class="m3-line">' + E(T.levels) + '</p><div class="m3-grid">' + tiles + '</div></div>' + toolsHtml() + '</div>', 'levels');
+  screen('<div class="m3-scr m3-top">' + K.back('data-m3="worlds"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><p class="m3-line"><b>' + E(w.name) + '</b></p><p class="m3-mis m3-line">' + (missionOf(wid).done ? '✔️ ' : '🎯 ') + E(missionOf(wid).text) + ' <span class="m3-goal">' + E(skillLine(w)) + '</span></p><p class="m3-line">' + E(T.levels) + '</p><div class="m3-grid">' + tiles + '</div></div>' + toolsHtml() + '</div>', 'levels');
 }
 
 /* ---------------- the story, and meeting new sounds ---------------- */
