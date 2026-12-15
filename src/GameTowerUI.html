@@ -588,9 +588,9 @@
       /* the key flies from the tiles, tip first, and goes INTO the keyhole at a slant (so its bow faces the boy), then turns a clear quarter turn */
       var ks = h.r * 0.95, yaw = h.keyTex ? Math.PI - 0.5 : Math.PI / 2 + 1.0, dx = Math.cos(yaw), dz = -Math.sin(yaw), deep = k.ok ? 0.5 : 0.8, hz = h.r * 0.11;
       var to = h.keyTex ? { x: h.cx, y: h.cy + h.r * 0.05, z: hz + 0.05 } : { x: h.cx - dx * deep * ks, y: h.cy + h.r * 0.05, z: hz - dz * deep * ks },   /* review 8: the painted key's tip is its pivot: it goes into the hole and turns there */
-         p = Math.min(1, age / fly), e = 1 - Math.pow(1 - p, 3);
+         p = Math.max(0, Math.min(1, age / fly)), e = 1 - Math.pow(1 - p, 3);
       key.visible = true; key.rotation.order = 'YXZ';
-      key.position.set(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e + Math.sin(Math.PI * e) * h.r * 0.45, to.z + (1 - e) * 1.4);
+      key.position.set(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e + Math.sin(Math.PI * e) * h.r * 0.45 + (age < 0 ? (1 + age / 0.08) * h.r * 0.12 : 0), to.z + (1 - e) * 1.4);
       key.rotation.set(0, Math.PI + (yaw - Math.PI) * e, 0);
       if (k.ok) { if (age > fly) key.rotation[h.keyTex ? 'z' : 'x'] = Math.min(1, (age - fly) / 0.16) * Math.PI / 2 * (h.keyTex ? -1 : 1);   /* review 7: the painted key stays nearly face-on (never an edge-on sliver) and turns a quarter turn in the lock */ if (age > fly + 0.45) key.visible = false; }
       else { var back = age > fly + 0.45 ? Math.min(1, (age - fly - 0.45) / 0.45) : 0; if (age > fly) key.rotation.x = Math.sin((age - fly) * 38) * 0.35 * (1 - back);
@@ -664,13 +664,13 @@
     if (h.key) dropPlate(h, h.key);   /* a quick boy: the last key's plate goes before the new one comes */
     var fr = h.from; if (!fr && h.rack && h.rack.length) { var rk = h.rack.filter(function (q) { return q.userData.v === String((window.TLGAME.state() || {}).round && window.TLGAME.state().round.typed); })[0] || h.rack[h.focus] || null; if (rk) fr = { x: rk.position.x, y: rk.position.y }; }
     rackClear(h);   /* the keys leave the wall: the one he picked flies */
-    h.key = { t: t, ok: !!r.ok, plate: plate, from: fr, snap: snapTo };
-    if (r.ok) { var i = V.mode === 'place' ? Math.min(V.need - 1, V.turned - 1) : Math.max(0, (r.stones || 1) - 1); h.lit[i] = t + (V.reduce ? 0 : 0.3);
-      var a = Math.PI / 2 - i / 20 * Math.PI * 2; setTimeout(function () { if (H === h) hallBurst(h, h.cx + Math.cos(a) * h.r * 0.66, h.cy + Math.sin(a) * h.r * 0.66, 10); }, V.reduce ? 0 : 300);
+    h.key = { t: t + (V.reduce ? 0 : 0.08), ok: !!r.ok, plate: plate, from: fr, snap: snapTo };   /* review 9 (D2): the key lifts for 80 ms before it flies */
+    if (r.ok) { var i = V.mode === 'place' ? Math.min(V.need - 1, V.turned - 1) : Math.max(0, (r.stones || 1) - 1); h.lit[i] = t + (V.reduce ? 0 : 0.38);
+      var a = Math.PI / 2 - i / 20 * Math.PI * 2; setTimeout(function () { if (H === h) hallBurst(h, h.cx + Math.cos(a) * h.r * 0.66, h.cy + Math.sin(a) * h.r * 0.66, 10); }, V.reduce ? 0 : 380);
       var rate = 1 + Math.min(10, r.streak || 0) * 0.03, five = r.streak && r.streak % 5 === 0;
       setTimeout(function () { if (H !== h) return; try { if (api && api.sound) { api.sound('game-sfx-lever', { vol: 0.55 }); api.sound('game-sfx-crystal', { rate: rate, vol: 0.7 });
         if (five) { api.sound('game-sfx-sparkle', { vol: 0.6 }); api.sound('game-sfx-stone-1', { rate: 1.2, vol: 0.5 }); } } } catch (e) {}
-        if (five && !V.reduce && h.key) h.key.t += 0.09; }, V.reduce ? 0 : 300); }   /* review 8 (D2): the key lands with a turn and a chime; 5 in a row: a short hold and a 3-sound chord */   /* review 6 (D2): the impact sound lands with the key and climbs with his streak */
+        if (five && !V.reduce && h.key) h.key.t += 0.09; }, V.reduce ? 0 : 380); }   /* review 8 (D2): the key lands with a turn and a chime; 5 in a row: a short hold and a 3-sound chord */   /* review 6 (D2): the impact sound lands with the key and climbs with his streak */
     else { try { if (api && api.sound) api.sound('game-sfx-soft-miss'); } catch (e) {} }
   }
 
