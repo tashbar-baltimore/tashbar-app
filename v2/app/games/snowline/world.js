@@ -1,0 +1,331 @@
+/* v2/app/games/snowline/world.js: THE SLOPE of Snowline 2.0, in 3D (three.js, 2.0's own copy in v2/app/lib).
+   He is inside a real mountain: a trail down a snowy valley, banks of snowy pines and granite (the shared painted models in art/models),
+   far peaks in the haze, falling snow, his own ski tracks, the painted skier from behind (art/pics/snow-skier-*), and gates: two striped
+   poles and a painted board with the word. Each slope (chapter) is its own place (mood): morning, forest, ridge, frozen lake, glacier,
+   fence line, moguls, night bowl, icefall, high traverse, cornice, long descent.
+   The world never judges: the game tells it what happened (commit(lane, ok, rightLane)).
+   Pictures named here (so v2/build.js copies them): /pics/game-tex-snow.webp /pics/game-tex-ice.webp /pics/game-tex-granite.webp
+   /pics/game-tex-bark.webp /pics/game-tex-meadow.webp /pics/game-tex-brass.webp /pics/game-tex-planks.webp
+   /pics/snow-skier-back.webp /pics/snow-skier-left.webp /pics/snow-skier-right.webp
+   /models/game-pine-snow-2.glb /models/game-peak-snow-2.glb /models/game-rock-2.glb /models/game-lantern-2.glb */
+import * as THREE from '../../lib/three.module.min.js';
+import { GLTFLoader } from '../../lib/GLTFLoader.js';
+
+const MOODS = {   /* sky top, sky horizon, fog, sun colour, sun strength, hemi, trees (0-1), rocks, lanterns, bumps, ice, fence, banks, stars */
+  c1: { top: 0x3f7fd0, hor: 0xd6e6f7, fog: 0xd2e2f2, sun: 0xfff4e0, sunI: 2.3, hemi: 1.1, trees: 0.8, rocks: 0.25, lan: 0, bump: 0.3, banks: 1 },
+  c2: { top: 0x3a6fb8, hor: 0xcfe0ee, fog: 0xc7d8e6, sun: 0xfff1d6, sunI: 2.0, hemi: 1.0, trees: 1.0, rocks: 0.15, lan: 1, bump: 0.25, banks: 1.2 },
+  c3: { top: 0x2f63b5, hor: 0xdce8f5, fog: 0xd8e4f0, sun: 0xffffff, sunI: 2.6, hemi: 1.1, trees: 0.35, rocks: 0.8, lan: 0, bump: 0.5, banks: 1.6 },
+  c4: { top: 0x5b86c4, hor: 0xe3ecf5, fog: 0xdbe6f1, sun: 0xfff6e8, sunI: 2.1, hemi: 1.1, trees: 0.5, rocks: 0.2, lan: 0, bump: 0.1, banks: 0.25, ice: 1 },
+  c5: { top: 0x4a74b8, hor: 0xffe2c0, fog: 0xf1e2d0, sun: 0xffd9a8, sunI: 2.2, hemi: 1.0, trees: 0.15, rocks: 0.5, lan: 0, bump: 0.35, banks: 1.4, blue: 1 },
+  c6: { top: 0x46739f, hor: 0xd9e2ea, fog: 0xd0dae3, sun: 0xf6f2ea, sunI: 1.7, hemi: 1.05, trees: 0.55, rocks: 0.2, lan: 0, bump: 0.3, banks: 1, fence: 1 },
+  c7: { top: 0x3c78c8, hor: 0xd9e8f6, fog: 0xd4e3f1, sun: 0xfff4e0, sunI: 2.3, hemi: 1.1, trees: 0.6, rocks: 0.2, lan: 0, bump: 1.6, banks: 1 },
+  c8: { top: 0x0b1530, hor: 0x2b3f6b, fog: 0x1d2a49, sun: 0x9fb4ff, sunI: 0.55, hemi: 0.45, trees: 0.8, rocks: 0.2, lan: 1, bump: 0.3, banks: 1.2, stars: 1, night: 1 },
+  c9: { top: 0x3d4f8f, hor: 0xf0b8a0, fog: 0xc9b4b8, sun: 0xffc49a, sunI: 1.6, hemi: 0.85, trees: 0.2, rocks: 0.6, lan: 1, bump: 0.4, banks: 1.8, blue: 1 },
+  c10: { top: 0x2a5aa8, hor: 0xdfe9f5, fog: 0xdde7f2, sun: 0xffffff, sunI: 2.6, hemi: 1.1, trees: 0.3, rocks: 0.7, lan: 0, bump: 0.3, banks: 2.2, drop: 1 },
+  c11: { top: 0x3b6bb0, hor: 0xe6eef7, fog: 0xe0e9f3, sun: 0xfff8ec, sunI: 2.4, hemi: 1.1, trees: 0.4, rocks: 0.5, lan: 0, bump: 0.3, banks: 2.0 },
+  c12: { top: 0x34508f, hor: 0xffc99a, fog: 0xf0d2bd, sun: 0xffc184, sunI: 2.1, hemi: 0.95, trees: 0.9, rocks: 0.3, lan: 1, bump: 0.35, banks: 1.1 }
+};
+
+function noise(x, s) { return Math.sin(x * 0.21 + s * 0.043) * 0.5 + Math.sin(x * 0.07 - s * 0.031) * 0.8 + Math.sin(s * 0.11 + x * 0.5) * 0.18; }
+function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+
+export async function createWorld(canvas, opt) {
+  opt = opt || {};
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  let pr = Math.min(window.devicePixelRatio || 1, 1.5); renderer.setPixelRatio(pr);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 1400);
+  const texL = new THREE.TextureLoader();
+  function tex(u, rep) { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); if (rep) t.repeat.set(rep, rep); return t; }
+  const T = { snow: tex('/pics/game-tex-snow.webp'), ice: tex('/pics/game-tex-ice.webp'), granite: tex('/pics/game-tex-granite.webp') };
+
+  /* ---------- sky, sun, stars ---------- */
+  const skyU = { top: { value: new THREE.Color() }, hor: { value: new THREE.Color() }, glow: { value: new THREE.Color() }, sunDir: { value: new THREE.Vector3(0.3, 0.25, -1).normalize() } };
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1200, 32, 16), new THREE.ShaderMaterial({
+    uniforms: skyU, side: THREE.BackSide, depthWrite: false, fog: false,
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 hor; uniform vec3 glow; uniform vec3 sunDir; varying vec3 vP; void main(){ float h = max(vP.y, 0.0); vec3 c = mix(hor, top, pow(h, 0.55)); float s = max(dot(vP, sunDir), 0.0); c += glow * (pow(s, 60.0) * 0.9 + pow(s, 6.0) * 0.18); if (vP.y < 0.0) c = hor; gl_FragColor = vec4(c, 1.0); }'
+  }));
+  sky.renderOrder = -10; scene.add(sky);
+  const starG = new THREE.BufferGeometry(), sp = []; const r0 = rnd(7);
+  for (let i = 0; i < 900; i++) { const a = r0() * Math.PI * 2, y = 0.08 + r0() * 0.9, r = Math.sqrt(1 - y * y); sp.push(Math.cos(a) * r * 1100, y * 1100, Math.sin(a) * r * 1100); }
+  starG.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+  const stars = new THREE.Points(starG, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.85 }));
+  scene.add(stars);
+
+  const hemi = new THREE.HemisphereLight(0xdfeaff, 0xb9c8de, 1); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(30, 50, -40); scene.add(sun);
+  scene.fog = new THREE.Fog(0xd0e0f0, 45, 300);
+
+  /* ---------- the ground: chunks of valley that stream past ---------- */
+  let M = MOODS.c1, Tr = 0;   /* Tr = how far he has skied (m) */
+  function bankH(x) { const a = Math.abs(x), b = M.banks; let h = 0;
+    if (a > 5.5) h += Math.pow(Math.min((a - 5.5) / 30, 1.4), 1.6) * 16 * b;
+    if (M.drop && x > 7) h = -Math.pow(Math.min((x - 7) / 25, 1.6), 1.4) * 22;   /* the high traverse: the mountain drops away on the right */
+    if (M.ice && a > 9) h = Math.min(h, -0.35) * 0 - 0.35 + Math.max(0, a - 34) * 0.4;
+    return h; }
+  function H(x, s) { return bankH(x) + noise(x, s) * M.bump * (Math.abs(x) < 6 ? 0.55 : 1) + Math.sin(s * 0.012) * 0.0; }
+  const CL = 40, CN = 7, CW = 150, segX = 60, segZ = 20;
+  const snowMat = new THREE.MeshStandardMaterial({ map: T.snow, color: 0xffffff, roughness: 0.92, metalness: 0, vertexColors: true });
+  const chunks = [];
+  for (let c = 0; c < CN; c++) {
+    const g = new THREE.PlaneGeometry(CW, CL, segX, segZ); g.rotateX(-Math.PI / 2); g.translate(0, 0, -CL / 2);
+    g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
+    const m = new THREE.Mesh(g, snowMat); m.userData.s0 = -1e9; scene.add(m); chunks.push(m);
+  }
+  function buildChunk(m, s0) {
+    const g = m.geometry, p = g.attributes.position, uv = g.attributes.uv, col = g.attributes.color, base = m.userData.base || (m.userData.base = p.array.slice());
+    for (let i = 0; i < p.count; i++) {
+      const x = base[i * 3], lz = base[i * 3 + 2], s = s0 - lz, y = H(x, s);
+      p.setY(i, y); uv.setXY(i, s / 11, x / 7);   /* groomed lines run downhill, like a real piste */
+      const a = Math.abs(x); let k = 1 - Math.min(Math.max((y + 2) / 14, 0), 1) * 0.12;   /* hollows a touch bluer, the trail a touch whiter */
+      if (a < 5) k = 1.0;
+      const blue = M.blue ? 0.06 : 0;
+      col.setXYZ(i, k * (0.93 - blue), k * (0.96 - blue * 0.4), k * 1.0);
+    }
+    p.needsUpdate = true; uv.needsUpdate = true; col.needsUpdate = true; g.computeVertexNormals(); m.userData.s0 = s0;
+  }
+  function placeChunks(force) {
+    const first = Math.floor((Tr - 20) / CL) * CL;
+    const want = []; for (let c = 0; c < CN; c++) want.push(first + c * CL);
+    const free = chunks.filter(m => force || want.indexOf(m.userData.s0) < 0);
+    want.forEach(s0 => { if (!force && chunks.some(m => m.userData.s0 === s0)) return; const m = free.shift(); if (m) buildChunk(m, s0); });
+    chunks.forEach(m => { m.position.z = -(m.userData.s0 - Tr); });
+  }
+  /* frozen lake: a sheet of ice on each side of the trail */
+  const iceMat = new THREE.MeshStandardMaterial({ map: T.ice, color: 0xcfe6ff, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.95 });
+  T.ice.repeat.set(12, 30);
+  const ice = new THREE.Mesh(new THREE.PlaneGeometry(220, 320), iceMat); ice.rotation.x = -Math.PI / 2; ice.position.set(0, -0.25, -140); scene.add(ice);
+
+  /* ---------- the shared painted models, drawn as instances ---------- */
+  const gl = new GLTFLoader();
+  function loadGLB(u) { return new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null))); }
+  const [pineS, peakS, rockS, lanS] = await Promise.all(['/models/game-pine-snow-2.glb', '/models/game-peak-snow-2.glb', '/models/game-rock-2.glb', '/models/game-lantern-2.glb'].map(loadGLB));
+  function instanced(root, n, tweak) {
+    const parts = []; if (!root) return { set() {}, hide() {}, count: 0, parts };
+    root.updateMatrixWorld(true);
+    root.traverse(o => { if (o.isMesh) { const mat = o.material.clone(); if (tweak) tweak(mat); const im = new THREE.InstancedMesh(o.geometry, mat, n); im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(im); parts.push({ im, local: o.matrixWorld.clone() }); } });
+    const tmp = new THREE.Matrix4();
+    return { count: n, parts, set(i, m4) { parts.forEach(p => { tmp.multiplyMatrices(m4, p.local); p.im.setMatrixAt(i, tmp); }); }, done() { parts.forEach(p => { p.im.instanceMatrix.needsUpdate = true; }); },
+      hide(i) { tmp.makeScale(0, 0, 0); parts.forEach(p => p.im.setMatrixAt(i, tmp)); } };
+  }
+  const NP = 150, NR = 40, NL = 16;
+  const pines = instanced(pineS, NP), rocks = instanced(rockS, NR), lans = instanced(lanS, NL, m => { if (m.emissive && /core|glow/i.test(m.name || '')) m.emissiveIntensity = 2; });
+  const peaks = instanced(peakS, 14, m => { m.fog = false; });
+  /* each prop: a spot on the mountain (x, s), a size and a turn; when he passes it, it moves far ahead again */
+  const props = [];
+  function seedProps() {
+    props.length = 0; const r = rnd(1234 + (M.seed || 0));
+    for (let i = 0; i < NP; i++) { const side = r() < 0.5 ? -1 : 1; const x = side * (7.5 + Math.pow(r(), 0.8) * 46); props.push({ kind: 'pine', i, x, s: Tr - 15 + r() * 260, sc: 1.6 + r() * 2.4, rot: r() * 6.28, on: r() < M.trees * (Math.abs(x) < 14 ? 0.9 : 1) }); }
+    for (let i = 0; i < NR; i++) { const side = r() < 0.5 ? -1 : 1; props.push({ kind: 'rock', i, x: side * (6.6 + r() * 30), s: Tr - 15 + r() * 260, sc: 1 + r() * 2.8, rot: r() * 6.28, on: r() < M.rocks + 0.05 }); }
+    for (let i = 0; i < NL; i++) props.push({ kind: 'lan', i, x: (i % 2 ? 1 : -1) * 6.2, s: Tr + 8 + Math.floor(i / 2) * 32, sc: 1.25, rot: 0, on: !!M.lan || lanternsOn });
+  }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v3 = new THREE.Vector3(), sc3 = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  function drawProps() {
+    for (const p of props) {
+      if (p.s < Tr - 12) { p.s += p.kind === 'lan' ? 32 * NL / 2 : 270; }
+      const set = p.kind === 'pine' ? pines : p.kind === 'rock' ? rocks : lans;
+      if (!p.on || (p.kind === 'pine' && M.drop && p.x > 8) || (M.ice && p.kind !== 'lan' && Math.abs(p.x) > 9 && Math.abs(p.x) < 34)) { set.hide(p.i); continue; }
+      const z = -(p.s - Tr);
+      q.setFromAxisAngle(up, p.rot); v3.set(p.x, H(p.x, p.s) - (p.kind === 'rock' ? 0.25 * p.sc : 0.05), z); sc3.setScalar(p.sc);
+      m4.compose(v3, q, sc3); set.set(p.i, m4);
+    }
+    pines.done(); rocks.done(); lans.done();
+  }
+  function placePeaks() {
+    const r = rnd(99);
+    for (let i = 0; i < 14; i++) { const a = -1.25 + i / 13 * 2.5 + (r() - 0.5) * 0.12, d = 520 + r() * 260, s = 14 + r() * 22;
+      q.setFromAxisAngle(up, r() * 6.28); v3.set(Math.sin(a) * d, -30 - r() * 20, -Math.cos(a) * d); sc3.set(s * (1 + r() * 0.6), s * (0.9 + r() * 0.7), s); m4.compose(v3, q, sc3); peaks.set(i, m4); }
+    peaks.done();
+  }
+  placePeaks();
+
+  /* fence line (avalanche fence): posts and slats on both banks, made once, they stream like props */
+  const fenceMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2e, roughness: 0.9 });
+  const fence = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 1.5, 6), fenceMat, 30); fence.frustumCulled = false; scene.add(fence);
+
+  /* ---------- the skier (the painted boy from behind) and his shadow ---------- */
+  const skT = { back: texL.load('/pics/snow-skier-back.webp'), left: texL.load('/pics/snow-skier-left.webp'), right: texL.load('/pics/snow-skier-right.webp') };
+  Object.values(skT).forEach(t => { t.colorSpace = THREE.SRGBColorSpace; });
+  const skMat = new THREE.MeshBasicMaterial({ map: skT.back, transparent: true, alphaTest: 0.08, fog: false, depthWrite: false });
+  const skier = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), skMat); skier.renderOrder = 5; scene.add(skier);
+  function blobTex(a) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(40,55,90,' + a + ')'); g.addColorStop(1, 'rgba(40,55,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.4), new THREE.MeshBasicMaterial({ map: blobTex(0.55), transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
+
+  /* his ski tracks: two grooves behind him */
+  const TRK = 90, trk = []; const trkG = new THREE.BufferGeometry(); const trkP = new Float32Array(TRK * 2 * 2 * 3); trkG.setAttribute('position', new THREE.BufferAttribute(trkP, 3));
+  const trkIdx = []; for (let k = 0; k < 2; k++) for (let i = 0; i < TRK - 1; i++) { const a = (k * TRK + i) * 2; trkIdx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } trkG.setIndex(trkIdx);
+  const tracks = new THREE.Mesh(trkG, new THREE.MeshBasicMaterial({ color: 0x9fb2cf, transparent: true, opacity: 0.55, depthWrite: false })); tracks.frustumCulled = false; scene.add(tracks);
+
+  /* ---------- particles: falling snow, and spray from his skis ---------- */
+  function dotTex() { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const g = x.createRadialGradient(16, 16, 0, 16, 16, 15); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); }
+  const DT = dotTex();
+  const FN = 700, fallP = new Float32Array(FN * 3); const rf = rnd(5);
+  for (let i = 0; i < FN; i++) { fallP[i * 3] = (rf() - 0.5) * 60; fallP[i * 3 + 1] = rf() * 22; fallP[i * 3 + 2] = -rf() * 60 + 8; }
+  const fallG = new THREE.BufferGeometry(); fallG.setAttribute('position', new THREE.BufferAttribute(fallP, 3));
+  const fall = new THREE.Points(fallG, new THREE.PointsMaterial({ map: DT, size: 0.22, transparent: true, depthWrite: false, opacity: 0.9 })); fall.frustumCulled = false; scene.add(fall);
+  const SN = 260, sprP = new Float32Array(SN * 3), sprV = new Float32Array(SN * 3), sprL = new Float32Array(SN); let sprI = 0;
+  const sprG = new THREE.BufferGeometry(); sprG.setAttribute('position', new THREE.BufferAttribute(sprP, 3));
+  const spray = new THREE.Points(sprG, new THREE.PointsMaterial({ map: DT, size: 0.3, transparent: true, depthWrite: false, color: 0xf4f8ff })); spray.frustumCulled = false; scene.add(spray);
+  function puff(x, y, z, n, power, dir) { for (let k = 0; k < n; k++) { const i = sprI++ % SN; sprP[i * 3] = x + (Math.random() - 0.5) * 0.6; sprP[i * 3 + 1] = y + 0.1; sprP[i * 3 + 2] = z + (Math.random() - 0.5) * 0.6;
+    sprV[i * 3] = (Math.random() - 0.5) * 3 * power + (dir || 0) * 3; sprV[i * 3 + 1] = 1.5 + Math.random() * 3 * power; sprV[i * 3 + 2] = 2 + Math.random() * 3; sprL[i] = 0.6 + Math.random() * 0.6; } }
+
+  /* sparkles (gold) when a pole goes in */
+  const GN = 80, glP = new Float32Array(GN * 3), glV = new Float32Array(GN * 3), glL = new Float32Array(GN); let glI = 0;
+  const glG = new THREE.BufferGeometry(); glG.setAttribute('position', new THREE.BufferAttribute(glP, 3));
+  const glit = new THREE.Points(glG, new THREE.PointsMaterial({ map: DT, size: 0.35, transparent: true, depthWrite: false, color: 0xffd45a, blending: THREE.AdditiveBlending })); glit.frustumCulled = false; scene.add(glit);
+  function sparkle(x, y, z) { for (let k = 0; k < 40; k++) { const i = glI++ % GN; glP[i * 3] = x; glP[i * 3 + 1] = y; glP[i * 3 + 2] = z; const a = Math.random() * 6.28, b = Math.random() * 3;
+    glV[i * 3] = Math.cos(a) * b; glV[i * 3 + 1] = 2 + Math.random() * 4; glV[i * 3 + 2] = Math.sin(a) * b; glL[i] = 0.9 + Math.random() * 0.5; } }
+
+  /* ---------- the gates: two striped poles and a painted board with the word ---------- */
+  function stripeTex(c1) { const c = document.createElement('canvas'); c.width = 16; c.height = 128; const x = c.getContext('2d'); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#ffffff' : c1; x.fillRect(0, i * 16, 16, 16); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+  const poleGeo = new THREE.CylinderGeometry(0.07, 0.08, 3.4, 10); poleGeo.translate(0, 1.7, 0);
+  const poleMats = [new THREE.MeshStandardMaterial({ map: stripeTex('#d8342a'), roughness: 0.5 }), new THREE.MeshStandardMaterial({ map: stripeTex('#2457c5'), roughness: 0.5 })];
+  const BW = 3.5, BH = 1.3;
+  function boardTex(word, state) {
+    const c = document.createElement('canvas'); c.width = 768; c.height = 270; const x = c.getContext('2d');
+    const r = 38; x.beginPath(); x.moveTo(r, 8); x.arcTo(760, 8, 760, 262, r); x.arcTo(760, 262, 8, 262, r); x.arcTo(8, 262, 8, 8, r); x.arcTo(8, 8, 760, 8, r); x.closePath();
+    const g = x.createLinearGradient(0, 0, 0, 270);
+    if (state === 'right') { g.addColorStop(0, '#ffe07a'); g.addColorStop(1, '#e0a72a'); } else if (state === 'dim') { g.addColorStop(0, '#c9c2b4'); g.addColorStop(1, '#a9a194'); }
+    else { g.addColorStop(0, '#fff7e6'); g.addColorStop(1, '#efdcb8'); }
+    x.fillStyle = g; x.fill(); x.lineWidth = 14; x.strokeStyle = state === 'right' ? '#a86a00' : '#7a5230'; x.stroke();
+    x.globalAlpha = 0.08; x.fillStyle = '#5a3a1a'; for (let i = 0; i < 7; i++) x.fillRect(20, 40 + i * 32, 728, 3); x.globalAlpha = 1;
+    let fs = 170; x.font = '800 ' + fs + 'px Nunito, "Trebuchet MS", system-ui, sans-serif'; while (x.measureText(word).width > 680 && fs > 60) { fs -= 6; x.font = '800 ' + fs + 'px Nunito, "Trebuchet MS", system-ui, sans-serif'; }
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = state === 'dim' ? '#6d665b' : '#2b1d10'; x.fillText(word, 384, 142);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
+  let G = null;   /* the set of gates now on the slope */
+  const planted = [];
+  const flagGeo = new THREE.PlaneGeometry(0.7, 0.45); flagGeo.translate(0.35, 0, 0);
+  let goldPoles = false, lanternsOn = false;
+  function lanesFor(n) { return n === 2 ? [-2.6, 2.6] : n === 3 ? [-4.1, 0, 4.1] : [-5.4, -1.8, 1.8, 5.4]; }
+  function spawnGates(words) {
+    clearGates();
+    const xs = lanesFor(words.length), s = Tr + 48, grp = new THREE.Group(); scene.add(grp);
+    const gates = words.map((w, i) => {
+      const gg = new THREE.Group(); gg.position.x = xs[i];
+      const l = new THREE.Mesh(poleGeo, poleMats[i % 2]), r = new THREE.Mesh(poleGeo, poleMats[i % 2]); l.position.x = -BW / 2 + 0.05; r.position.x = BW / 2 - 0.05;
+      const bm = new THREE.MeshBasicMaterial({ map: boardTex(w), transparent: true, fog: false, toneMapped: false });
+      const board = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH), bm); board.position.y = 2.95;
+      gg.add(l, r, board); grp.add(gg);
+      return { w, x: xs[i], g: gg, board, bm };
+    });
+    G = { grp, gates, s, chosen: -1, ok: null, right: -1, passed: false, born: performance.now() };
+    if (M.night) gates.forEach(g => { g.bm.color.setScalar(0.25); });
+    return G;
+  }
+  function clearGates() { if (!G) return; scene.remove(G.grp); G.gates.forEach(g => { g.bm.map.dispose(); g.bm.dispose(); g.board.geometry.dispose(); }); G = null; }
+  function plantPole(x, s) {
+    const mat = new THREE.MeshStandardMaterial({ color: goldPoles ? 0xf2b630 : 0x2a62d6, roughness: 0.4, metalness: goldPoles ? 0.5 : 0.1 });
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 8), mat); p.geometry.translate(0, 1.1, 0);
+    const f = new THREE.Mesh(flagGeo, new THREE.MeshStandardMaterial({ color: goldPoles ? 0xffd54a : 0x3d7cff, side: THREE.DoubleSide, roughness: 0.6 })); f.position.y = 1.95; p.add(f);
+    const o = { m: p, x, s, t: 0 }; scene.add(p); planted.push(o); while (planted.length > 24) { const d = planted.shift(); scene.remove(d.m); }
+    return o;
+  }
+
+  /* ---------- the run: speed, steering, the camera ---------- */
+  const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false };
+  let onPass = null, onNear = null;
+  function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = camera.aspect < 0.8 ? 72 : camera.aspect < 1.2 ? 64 : 55; camera.updateProjectionMatrix(); }
+  addEventListener('resize', resize); resize();
+
+  function setMood(ch) {
+    M = MOODS[ch] || MOODS.c1; M.seed = parseInt(String(ch).slice(1), 10) || 1;
+    skyU.top.value.setHex(M.top); skyU.hor.value.setHex(M.hor); skyU.glow.value.setHex(M.sun);
+    scene.fog.color.setHex(M.fog); scene.fog.near = M.night ? 25 : 45; scene.fog.far = M.night ? 170 : 300;
+    sun.color.setHex(M.sun); sun.intensity = M.sunI; hemi.intensity = M.hemi;
+    hemi.color.setHex(M.night ? 0x5a6fa8 : 0xdfeaff); hemi.groundColor.setHex(M.night ? 0x2a3350 : 0xb9c8de);
+    sun.position.set(M.night ? -40 : 30, M.night ? 60 : 45, -60); skyU.sunDir.value.copy(sun.position).normalize();
+    stars.visible = !!M.stars; ice.visible = !!M.ice; fence.visible = !!M.fence;
+    renderer.toneMappingExposure = M.night ? 1.25 : 1.0;
+    peaks.parts.forEach(p => { p.im.material.color.set(0xffffff).lerp(new THREE.Color(M.hor), M.night ? 0.75 : 0.5); });
+    placeChunks(true); seedProps(); drawProps();
+  }
+  function updateFence() { if (!M.fence) return; for (let i = 0; i < 30; i++) { const side = i % 2 ? 1 : -1, s = Tr - 10 + (Math.floor(i / 2) * 7 + 1000 - (Tr % 7)) % 105; const x = side * 9;
+      q.setFromAxisAngle(up, 0); v3.set(x, H(x, s) + 0.75, -(s - Tr)); sc3.set(1, 1, 1); m4.compose(v3, q, sc3); fence.setMatrixAt(i, m4); } fence.instanceMatrix.needsUpdate = true; }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    let dt = Math.min((now - st.last) / 1000, 0.05); st.last = now; if (st.paused) dt = 0; st.t += dt;
+    /* speed: glide; slow to a gentle crawl if the gates are close and he has not chosen (never stops) */
+    let want = st.ride ? st.want * (st.tuck ? 1.3 : 1) : 4;
+    if (G && G.chosen < 0) { const d = G.s - Tr; if (d < 16) want = Math.min(want, 2.2 + (d - 9) * 0.8); if (d < 9.5) want = 0.7; }
+    st.speed += (want - st.speed) * Math.min(1, dt * 2.2); Tr += st.speed * dt;
+    /* steering */
+    const ax = (st.tx - st.x) * 9 - st.vx * 4.2; st.vx += ax * dt; st.x += st.vx * dt;
+    st.lean += ((Math.abs(st.vx) > 0.9 ? Math.sign(st.vx) : 0) - st.lean) * Math.min(1, dt * 8);
+    skMat.map = st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
+    const img = skMat.map.image, asp = img && img.width ? img.width / img.height : 0.6, hgt = st.tuck ? 1.45 : 1.75;
+    const gy = H(st.x, Tr); skier.scale.set(hgt * asp, hgt, 1); skier.position.set(st.x, gy + hgt / 2 - 0.05 + Math.sin(st.t * 7) * 0.015, 0);
+    shadow.position.set(st.x + 0.25, gy + 0.03, 0.2);
+    if (Math.abs(st.vx) > 1.2 && st.speed > 3 && Math.random() < 0.6) puff(st.x, gy, 0.5, 2, 0.6, -Math.sign(st.vx));
+    /* tracks */
+    if (!trk.length || Tr - trk[trk.length - 1].s > 0.6) { trk.push({ x: st.x, s: Tr }); if (trk.length > TRK) trk.shift(); }
+    for (let k = 0; k < 2; k++) for (let i = 0; i < TRK; i++) { const p = trk[Math.max(0, trk.length - TRK + i)] || { x: st.x, s: Tr }, off = k ? 0.16 : -0.16, z = -(p.s - Tr), y = H(p.x + off, p.s) + 0.03, a = ((k * TRK + i) * 2) * 3;
+      trkP[a] = p.x + off - 0.045; trkP[a + 1] = y; trkP[a + 2] = z; trkP[a + 3] = p.x + off + 0.045; trkP[a + 4] = y; trkP[a + 5] = z; }
+    trkG.attributes.position.needsUpdate = true;
+    placeChunks(false); drawProps(); updateFence();
+    ice.position.z = -140 + ((Tr * 1) % 10); T.ice.offset.y = 0;
+    /* gates */
+    if (G) {
+      const z = -(G.s - Tr), d = G.s - Tr; G.grp.position.z = z;
+      G.gates.forEach(g => { g.g.position.y = H(g.x, G.s); if (M.night && G.right < 0) { const b = Math.max(0.25, Math.min(1, 1.25 - d / 40)); g.bm.color.setScalar(b); } });
+      if (G.ok === false && G.right >= 0) { const g = G.gates[G.right]; const k = 1 + Math.sin(st.t * 10) * 0.06; g.board.scale.set(k, k, 1); }
+      if (onNear && !G.near && d < 36) { G.near = true; onNear(); }
+      if (!G.passed && G.chosen >= 0 && d < 0.4) {
+        G.passed = true; const g = G.gates[G.chosen];
+        if (G.ok) { plantPole(g.x + BW / 2 + 0.3, G.s - 0.2); puff(st.x, gy, 0, 26, 1.4, 0); sparkle(g.x, gy + 2.6, z); }
+        else { puff(st.x, gy, 0, 12, 0.6, 0); }
+        if (onPass) onPass(G.ok);
+      }
+      if (d < -14) clearGates();
+    }
+    planted.forEach(p => { p.m.position.set(p.x, H(p.x, p.s), -(p.s - Tr)); p.t += dt; const f = p.m.children[0]; if (f) f.rotation.y = Math.sin(p.t * 6 + p.x) * 0.35; if (p.t < 0.35) p.m.scale.y = Math.max(0.05, p.t / 0.35); else p.m.scale.y = 1; });
+    /* particles */
+    for (let i = 0; i < FN; i++) { fallP[i * 3 + 1] -= dt * (1.4 + (i % 7) * 0.12); fallP[i * 3] += Math.sin(st.t + i) * dt * 0.4; fallP[i * 3 + 2] += st.speed * dt * 0.9;
+      if (fallP[i * 3 + 1] < -1 || fallP[i * 3 + 2] > 10) { fallP[i * 3 + 1] = 6 + Math.random() * 16; fallP[i * 3 + 2] = -Math.random() * 60; fallP[i * 3] = st.x + (Math.random() - 0.5) * 60; } }
+    fallG.attributes.position.needsUpdate = true;
+    for (let i = 0; i < SN; i++) { if (sprL[i] <= 0) { sprP[i * 3 + 1] = -99; continue; } sprL[i] -= dt; sprV[i * 3 + 1] -= 9 * dt; sprP[i * 3] += sprV[i * 3] * dt; sprP[i * 3 + 1] += sprV[i * 3 + 1] * dt; sprP[i * 3 + 2] += (sprV[i * 3 + 2] + st.speed * 0.5) * dt; }
+    sprG.attributes.position.needsUpdate = true;
+    for (let i = 0; i < GN; i++) { if (glL[i] <= 0) { glP[i * 3 + 1] = -99; continue; } glL[i] -= dt; glV[i * 3 + 1] -= 6 * dt; glP[i * 3] += glV[i * 3] * dt; glP[i * 3 + 1] += glV[i * 3 + 1] * dt; glP[i * 3 + 2] += (glV[i * 3 + 2] + st.speed) * dt; }
+    glG.attributes.position.needsUpdate = true;
+    /* camera behind him, lower in a tuck; further back on a tall phone so every gate shows */
+    const tall = camera.aspect < 0.8, back = tall ? 9.5 : 7.2, high = (st.tuck ? 2.6 : 3.3) + (tall ? 1.4 : 0);
+    const cx = st.x * (tall ? 0.35 : 0.6);
+    camera.position.set(cx, gy + high, back); camera.lookAt(st.x * 0.45, gy + 1.2, -16);
+    sky.position.copy(camera.position); stars.position.copy(camera.position);
+    renderer.render(scene, camera);
+    /* a slow machine: fewer pixels (judged on time, not frames) */
+    if (dt > 0) { if (dt > 1 / 22) st.slowT += dt; else st.slowT = Math.max(0, st.slowT - dt * 0.5); if (st.slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); resize(); st.slowT = 0; } }
+    st.frames++;
+  }
+  setMood('c1'); requestAnimationFrame(frame);
+
+  return {
+    setMood, spawnGates,
+    ride(on) { st.ride = !!on; },
+    tuck(on) { st.tuck = !!on; },
+    pause(on) { st.paused = !!on; },
+    speed(v) { st.want = v; },
+    gold(on) { goldPoles = !!on; },
+    lanterns(on) { lanternsOn = !!on; props.forEach(p => { if (p.kind === 'lan') p.on = !!M.lan || lanternsOn; }); },
+    onPass(f) { onPass = f; }, onNear(f) { onNear = f; },
+    gatesUp() { return !!(G && G.chosen < 0); },
+    lanes() { return G ? G.gates.length : 0; },
+    /* he chose lane i; the game already asked the judge: ok, and the right lane */
+    commit(i, ok, right) {
+      if (!G || G.chosen >= 0) return false; G.chosen = i; G.ok = ok; st.tx = G.gates[i].x; st.ride = true;
+      if (!ok) { G.right = right; G.gates.forEach((g, k) => { g.bm.map.dispose(); g.bm.map = boardTex(g.w, k === right ? 'right' : 'dim'); g.bm.color.setScalar(1); g.bm.needsUpdate = true; }); }
+      else { const g = G.gates[i]; g.bm.map.dispose(); g.bm.map = boardTex(g.w, 'right'); g.bm.needsUpdate = true; }
+      return true;
+    },
+    /* where a gate is on the screen (for the tap, the sparks and the coin) */
+    screenOf(i) { if (!G || !G.gates[i]) return null; const g = G.gates[i]; const p = new THREE.Vector3(); g.board.getWorldPosition(p); p.project(camera);
+      const r = canvas.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height }; },
+    laneAt(cx) { if (!G) return -1; let best = -1, bd = 1e9; G.gates.forEach((g, i) => { const s = this.screenOf(i); const d = Math.abs(s.x - cx); if (d < bd) { bd = d; best = i; } }); return best; },
+    center() { st.tx = 0; },
+    stats() { return { frames: st.frames, pr, speed: st.speed, Tr, gates: G ? G.gates.map(g => g.w) : [], chosen: G ? G.chosen : -1 }; }
+  };
+}
