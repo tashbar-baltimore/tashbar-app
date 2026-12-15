@@ -243,6 +243,7 @@
       case 'fline': return it.res || '';
       case 'fbar': return it.res || '';
       case 'trays': return it.res || '';
+      case 'fcmp': return typeof ans === 'string' ? it.a1 + '/' + it.b1 + ' ' + ans + ' ' + it.a2 + '/' + it.b2 + ' does not match the pans.' : '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
         return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
@@ -597,6 +598,23 @@
       $('#trk').onclick = function () { var g = trn(); if (!g && !quiet) { PV.info('Tap pieces to shade them.'); return; }
         it.res = g === it.n ? '' : 'You shaded ' + g + '/' + it.b + '. We need ' + it.n + '/' + it.b + '.';
         finish(g === it.n, g, $('#trk'), it.why); };
+      return;
+    }
+    if (it.kind === 'fcmp') {   /* compare two fractions: shade it.a1/it.b1 and it.a2/it.b2 on two pans (it.pre: already shaded; it.bare: numbers only), then tap <, = or > */
+      var c1 = {}, c2 = {}, cn = function (o) { return Object.keys(o).filter(function (k) { return o[k]; }).length; };
+      if (it.pre) { for (var q = 1; q <= it.a1; q++) c1[q] = 1; for (q = 1; q <= it.a2; q++) c2[q] = 1; }
+      var want = it.a1 * it.b2 > it.a2 * it.b1 ? '>' : it.a1 * it.b2 < it.a2 * it.b1 ? '<' : '=';
+      PV.show(sc, head + STAGE.say(it.say) + (it.bare ? '' : '<div class="fbars" id="fcb"></div>') + '<div class="cmp fc"><b class="num">' + it.a1 + '/' + it.b1 + '</b><div class="signs">' +
+        ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><b class="num">' + it.a2 + '/' + it.b2 + '</b></div><div class="runline" id="rl"></div>');
+      var ready = function () { return it.pre || it.bare || (cn(c1) === it.a1 && cn(c2) === it.a2); };
+      var drawC = function () { if (it.bare) return; var row = function (o, b, a, t) { var h = '<div class="fbrow"><span class="fbl">' + a + '/' + b + '</span><div class="fbar mine">';
+          for (var k = 1; k <= b; k++) h += '<button class="fbp' + (o[k] ? ' on' : '') + '" data-c' + t + '="' + k + '"' + (it.pre ? ' disabled' : '') + ' aria-label="pan ' + t + ' piece ' + k + '"></button>'; return h + '</div></div>'; };
+        $('#fcb').innerHTML = row(c1, it.b1, it.a1, 1) + row(c2, it.b2, it.a2, 2);
+        if (!quiet) $('#rl').innerHTML = ready() ? 'Which pan has more? Tap the sign.' : 'Shade ' + it.a1 + '/' + it.b1 + ' and ' + it.a2 + '/' + it.b2 + '.';
+        [[c1, 1], [c2, 2]].forEach(function (z) { $$('#fcb [data-c' + z[1] + ']').forEach(function (b) { b.onclick = function () { var k = +b.getAttribute('data-c' + z[1]); z[0][k] = !z[0][k]; STAGE.tone([[480 + k * 35, .03, .05, 'sine']]); drawC(); }; }); }); };
+      drawC();
+      $$('[data-g]').forEach(function (b) { b.onclick = function () { if (!ready()) { if (!quiet) PV.info('Shade both pans first.'); else { var ok0 = b.dataset.g === want; finish(ok0, b.dataset.g, b, it.why); } return; }
+        var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, it.why); }; });
       return;
     }
     if (it.kind === 'group') {   /* equal groups: tap the pile to fill bags of it.g; a full bag closes; count the bags */

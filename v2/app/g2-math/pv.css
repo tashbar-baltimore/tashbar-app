@@ -227,3 +227,6 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .fbar.mine .fbp:hover{background:#ffe9b0}
 .fbar.mine .fbp.on:hover{background:#f0b429}
 @media (max-width:600px){.fbl{width:48px;font-size:22px}.fbar{height:54px}}
+/* fraction compare (kind fcmp): signs in a row */
+.cmp.fc .signs{flex-direction:row}.cmp.fc .sg{width:76px;height:66px;font-size:42px}
+@media (max-width:600px){.cmp.fc{gap:8px}.cmp.fc .sg{width:54px;height:54px;font-size:34px;border-radius:14px}}
