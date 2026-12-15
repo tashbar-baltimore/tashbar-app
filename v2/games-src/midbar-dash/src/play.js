@@ -177,7 +177,7 @@ export function begin(o) {
   camPos.set(0, 3.5, 7.6); roomT = null; momentsReset();
 }
 export function titleMode() { momentsReset(); R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); R.on = false; R.mode = 'title'; P.x = 0; P.z = 0; P.lane = 1; P.speed = 0; P.y = 0; R.ride = false; R.storm = 0; R.ended = false; camPos.set(1.6, 2.6, 6.5); }
-export function arrive(z, D) { R.camp = { z }; buildCamp(z, D); }
+export function arrive(z, D, built) { R.camp = { z }; buildCamp(z, D, built || []); }
 
 /* ---------------- the frame ---------------- */
 const laneOf = (x) => (x < -LANE / 2 ? 0 : x > LANE / 2 ? 2 : 1);

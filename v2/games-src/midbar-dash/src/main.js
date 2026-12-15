@@ -38,7 +38,7 @@ export const T = {
   fix: 'Fix-It Tent', fixGo: 'The Fix-It Tent. We practice the tricky ones, nice and slow.', fixDone: 'You fixed', fixMore: 'Some still need practice. Come back soon!', fixAsk: 'That was a hard one. The Fix-It Tent can help!',
   daily: 'Daily Gate', dailyGo: 'The Daily Gate! Every sound you know, mixed.',
   focusGo: 'Pick a door, then press Go.', end: 'Great run! You reached the camp.', worlds: 'Pick a world. Each one is a new place.', levels: 'Pick a level. Stars show what you know.',
-  soon: 'Coming soon', locked: 'Opens at two stars', freedSound: 'You freed', record: 'New record!', notYet: 'Meet them all for your first star.',
+  soon: 'Coming soon', campTitle: 'My Camp', campCan: 'You have enough light! Build the next piece.', campMore: 'Read on! {n} more light builds the next piece.', campAll: 'Your camp is complete! Your friends love it.', campBuilt: 'Built! It will stand in your camp.', campEnd: 'You can build', locked: 'Opens at two stars', freedSound: 'You freed', record: 'New record!', notYet: 'Meet them all for your first star.',
 };
 const WORDS = K.WORDS || {};
 const RUNNERS = ['yehuda', 'ari', 'mendel', 'tzvi'], NAMES = { yehuda: 'Yehuda', ari: 'Ari', mendel: 'Mendel', tzvi: 'Tzvi' };
@@ -87,6 +87,37 @@ function rescueOf(wid) { const i = +String(wid).slice(1) - 1, f = friends(); ret
 const CHEER = {};
 function cheerImg(id) { if (CHEER[id]) return CHEER[id]; const sh = D.sheets[id], c = sh && crop('dash-moves-' + id, [5 * sh.moves[0], 0, sh.moves[0], sh.moves[1]], 0); if (!c) return ''; try { return (CHEER[id] = c.toDataURL('image/png')); } catch (e) { return ''; } }
 const lightLeft = () => Math.max(0, (S.p.lt || 0) - (S.p.ls || 0));
+/* MY CAMP (2.0, HoS 2026-12-15: "upgrades ... purpose"): the light he earns by reading builds his own camp, one piece at a time.
+   Each piece he builds stands in the camp he runs into at the end of every run (scene.js buildCamp). Prices climb; nothing is ever lost. */
+const CAMP = [
+  { id: 'a', name: 'A cooking fire', cost: 10, set: 'camp', i: 3, x: 0.4, dz: -9, h: 0.6 },
+  { id: 'b', name: 'Water jars', cost: 20, set: 'camp', i: 0, x: -2.6, dz: -7, h: 0.9 },
+  { id: 'c', name: 'A basket of dates', cost: 30, set: 'camp', i: 1, x: 2.6, dz: -6.5, h: 0.45 },
+  { id: 'd', name: 'Rolled rugs', cost: 45, set: 'camp', i: 2, x: -1.8, dz: -11.5, h: 0.55 },
+  { id: 'e', name: 'A crate of fruit', cost: 60, set: 'camp', i: 4, x: 2.2, dz: -11.5, h: 0.55 },
+  { id: 'f', name: "Zeidy's stool", cost: 80, set: 'camp', i: 5, x: 3.4, dz: -8.6, h: 0.5 },
+  { id: 'g', name: 'A big tent', cost: 110, set: 'oasis', i: 2, x: 7.5, dz: -9, h: 3.2, flip: 1 },
+  { id: 'h', name: 'A date palm', cost: 150, set: 'oasis', i: 0, x: -5.8, dz: -2, h: 7.5 },
+  { id: 'i', name: 'Green bushes', cost: 190, set: 'oasis', i: 5, x: -4.2, dz: -14, h: 0.6 },
+  { id: 'j', name: 'A second palm', cost: 240, set: 'oasis', i: 0, x: 6.2, dz: -4, h: 7.0, flip: 1 },
+  { id: 'k', name: 'A tent for your friends', cost: 300, set: 'oasis', i: 2, x: -11, dz: -16, h: 3.2, flip: 1 },
+  { id: 'l', name: 'A little palm', cost: 370, set: 'oasis', i: 1, x: -9, dz: -11, h: 4.2 }];
+const campHas = (c) => (S.p.cb || '').indexOf(c.id) >= 0;
+function campBuilt() { return CAMP.filter(campHas); }
+function campNext() { return CAMP.find((c) => !campHas(c)) || null; }
+function campPic(c) { const s = D.props[c.set][c.i]; return cropUrl(s.pic, s.box); }
+function myCamp(justBuilt) {
+  const nx = campNext(), left = lightLeft(), n = campBuilt().length;
+  const tiles = CAMP.map((c) => { const has = campHas(c), isNext = nx && c.id === nx.id, img = campPic(c);
+    return '<div class="tlk tlk-tile m3-campt' + (has ? ' m3-has' : isNext ? '' : ' m3-lost') + (justBuilt === c.id ? ' m3-new' : '') + '">' + (img ? '<img alt="" src="' + img + '">' : '') + '<b>' + E(c.name) + '</b>' +
+      (has ? K.pill('now', '✓ Built') : K.pill(isNext ? 'rank' : 'lock', '✨ ' + c.cost)) + '</div>'; }).join('');
+  const line = !nx ? T.campAll : left >= nx.cost ? T.campCan : T.campMore.replace('{n}', nx.cost - left);
+  screen('<div class="m3-scr m3-top">' + K.back('data-m3="back"', 'tl', K.young(S.grade)) + '<div class="m3-card m3-wide"><h2 class="m3-h">⛺ ' + E(T.campTitle) + '</h2><p class="m3-line">' + E(line) + '</p>' +
+    '<div class="m3-row">' + K.pill('rank', '✨ ' + left + ' light to spend') + K.pill('prog', n + ' of ' + CAMP.length + ' built') + '</div><div class="m3-camp">' + tiles + '</div>' +
+    '<div class="m3-row">' + (nx && left >= nx.cost ? K.main('Build: ' + nx.name, 'data-m3="build"') : K.main('Play', 'data-m3="play"')) + '</div></div>' + toolsHtml() + '</div>', 'camp');
+  say(justBuilt ? T.campBuilt : line);
+}
+function campBuild() { const nx = campNext(); if (!nx || lightLeft() < nx.cost) return myCamp(); S.p.ls = (S.p.ls || 0) + nx.cost; S.p.cb = (S.p.cb || '') + nx.id; save(); AU.fanfare(); LOG.push({ k: 'build', id: nx.id }); myCamp(nx.id); }
 
 /* ---------------- boot ---------------- */
 function basicPics(rn) { return ['dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id)); }
@@ -117,7 +148,7 @@ function title() {
   screen('<div class="m3-scr m3-title"><h1 class="m3-logo" data-t="Midbar Dash">Midbar Dash</h1><div class="m3-card">' +
     '<p class="m3-line">' + E(S.focus ? T.titleCalm : T.title) + '</p><div class="m3-runners">' + tiles + '</div>' +
     '<div class="m3-row">' + K.pill('subj', w.name + ' · ' + lv.title) + K.pill('rank', starTxt(LE.stars(S.p, lid))) + K.pill('rank', '✨ ' + (S.p.lt || 0) + ' light') + (S.focus ? K.pill('now', 'Calm run is on') : '') + (ok ? '' : K.pill('lock', T.soon)) + '</div>' +
-    '<div class="m3-row">' + (ok ? K.main('Play', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') +
+    '<div class="m3-row">' + (ok ? K.main('Play', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + K.quiet('⛺ My Camp · ' + campBuilt().length + '/' + CAMP.length, 'data-m3="camp"') +
     (fi.n && ok ? K.quiet('🛠️ ' + T.fix + ' · ' + fi.n, 'data-m3="fix"') : '') + (di.ready && ok ? K.quiet((di.done ? '✓ ' : '🔥 ') + T.daily + (di.streak ? ' · ' + di.streak + (di.streak === 1 ? ' day' : ' days') : ''), 'data-m3="daily"') : '') +
     (S.staffFocus ? '' : K.quiet(S.focus ? 'Regular run' : 'Calm run', 'data-m3="calm"')) + '</div></div>' + toolsHtml() + '</div>', 'title');
   say(S.focus ? T.titleCalm : T.title);
@@ -287,13 +318,13 @@ function stormHit() { if (R.ride) { R.ride = false; R.storm = 0.35; pop('🐪 Th
 const FINALE = { W1: 'gate', W2: 'gate', W3: 'gate', W4: 'lantern', W5: 'water', W6: 'camp' };
 function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findHide(); tip('');
   const lv = D.level(RC.lid), won = lv && lv.boss && !RC.focus && RC.seals >= 1, kind = (won || TEST.finale) && !RC.place && !RC.fix && !RC.daily ? FINALE[RC.wid] : '';
-  if (!kind) return arrive(P.z - 46, D);
+  if (!kind) return arrive(P.z - 46, D, campBuilt());
   TEST.finale = false; R.walls.forEach((w) => { if (!w.cleared) { w.cleared = true; w.grp.visible = false; } });
   const r = rescueOf(RC.wid), rc = RC; LOG.push({ k: 'finale', kind, ev: 'start' }); AU.windOff(); R.storm = 0;
   finaleStart(kind, { great: +RC.wid.slice(1), friend: r.who, D, crowd: freed(), reduce: S.reduce,
     say: (k) => { const t = k === 'friend' ? T.freedFriend.replace('{f}', r.name || '') : T[k]; if (t) { banner(t, 1); say(t); } },
     join: () => { if (r.who) setFriends(freed().filter((id) => id !== r.who).concat(r.who)); } },
-  () => { LOG.push({ k: 'finale', kind, ev: 'end' }); if (RC !== rc) return; if (kind === 'camp') { R.ended = true; endRun(); } else arrive(P.z - 40, D); }); }
+  () => { LOG.push({ k: 'finale', kind, ev: 'end' }); if (RC !== rc) return; if (kind === 'camp') { R.ended = true; endRun(); } else arrive(P.z - 40, D, campBuilt()); }); }
 function endRun() {
   const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; AU.fanfare(); AU.windOff(); findHide(); tip('');
   if (rc.place) { rc.src.finish(); save(); const lid = LE.current(S.p); setTimeout(() => { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.placed) + '</p><div class="m3-row">' + K.pill('subj', worldObj(worldOf(lid)).name + ' · ' + D.level(lid).title) + '</div><div class="m3-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + '</div></div>' + toolsHtml() + '</div>', 'placed'); say(T.placed); }, 1500); RC = null; return; }
@@ -313,10 +344,11 @@ function endRun() {
       (!st && !fin.fix && !fin.daily ? '<p class="m3-line">' + E(mt < its.length ? 'You met ' + mt + ' of ' + its.length + ' here! ' + T.notYet : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>' : '') +
       '<div class="m3-row">' + (st ? K.pill('rank', starTxt(st)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(rc.lid).title) + K.pill('rank', '✨ +' + rc.pts + ' light') + K.pill('prog', '✨ ' + S.p.lt + ' in all') + (rec ? K.pill('now', T.record) : '') + (rc.best >= 2 ? K.pill('subj', 'Best streak ' + rc.best) : '') + '</div>' +
       (wdone ? '<p class="m3-line m3-unlock">🏆 ' + E(T.worldDone) + '</p><p class="m3-line m3-unlock">' + (r.who ? '<img class="m3-friend" alt="" src="' + cheerImg(r.who) + '">' : '') + E(r.who ? T.freedFriend.replace('{f}', r.name) : T.foundThing.replace('{t}', r.thing)) + '</p>' + (nextW ? '<p class="m3-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
+      (campNext() && lightLeft() >= campNext().cost ? '<p class="m3-line m3-unlock">⛺ ' + E(T.campEnd) + ': ' + E(campNext().name) + '!</p>' : '') +
       (freed().length && !wdone ? '<p class="m3-line">Your caravan: ' + freed().map((id) => E(NAMES[id])).join(', ') + '</p>' : '') +
       (learned.length ? '<p class="m3-line">Today you freed:</p><div class="m3-row">' + learned.map((i) => K.pill('now', D.items[i].kind === 'order' ? D.items[i].tiles[0] + ' …' : D.items[i].he)).join('') + '</div>' : '') +
       (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? '<p class="m3-line">' + E(T.fixAsk) + '</p>' : '') +
-      '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet('🛠️ ' + T.fix, 'data-m3="fix"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + K.quiet(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
+      '<div class="m3-row">' + K.main(WORDS.next || 'Next', 'data-m3="play"') + K.quiet('Play again', 'data-m3="again" data-id="' + rc.lid + '"') + K.quiet('⛺ My Camp', 'data-m3="camp"') + (!fin.fix && rc.n >= 6 && rc.okN < 0.6 * rc.n && LE.fixInfo(S.p).n ? K.quiet('🛠️ ' + T.fix, 'data-m3="fix"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + K.quiet(WORDS.close || 'Close', 'data-m3="close"') + '</div></div>' + toolsHtml() + '</div>', 'end');
     UI.querySelectorAll('.m3-row .tlk-pill').forEach((p) => { if (/[֐-׿]/.test(p.textContent)) { p.classList.add('he'); p.dir = 'rtl'; } });
     say(T.end); for (let k = 0; k < st; k++) setTimeout(() => { if (S.screen === 'end') AU.hit(k * 3); }, 380 + k * 420);
   }, 2300);
@@ -359,6 +391,8 @@ UI.addEventListener('click', (e) => { const b = e.target.closest && e.target.clo
   if (a === 'play') { VQ.clear(); return S.p.pl || S.stand ? startLevel(LE.current(S.p)) : placeIntro(); }
   if (a === 'place') return startPlace();
   if (a === 'worlds') return worlds();
+  if (a === 'camp') return myCamp();
+  if (a === 'build') return campBuild();
   if (a === 'world') return levels(b.getAttribute('data-id'));
   if (a === 'lv' || a === 'again') { const id = b.getAttribute('data-id'); if (!LE.open(S.p, id) || !playable(id)) return; S.p.cur = id; save(); VQ.clear(); return startLevel(id); }
   if (a === 'back') return title();

@@ -32,6 +32,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F2B978;font-family:sy
 .m3-pick{outline:4px solid #F59E0B;outline-offset:2px}
 .m3-lost img{filter:grayscale(1) brightness(.75) sepia(.5);opacity:.6}
 .m3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;width:100%}
+.m3-camp{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;width:100%;max-height:46vh;overflow:auto;padding:4px}
+.m3-camp .tlk.tlk-tile{flex-direction:column;gap:4px;min-height:0;padding:8px;cursor:default}
+.m3-camp img{width:100%;height:64px;object-fit:contain}
+.m3-camp .m3-has{box-shadow:0 0 0 3px #E8B33A inset}
+.m3-camp .m3-new{animation:m3CampNew 1.2s ease-out 2}
+@keyframes m3CampNew{0%{transform:scale(1);box-shadow:0 0 0 3px #E8B33A inset,0 0 0 rgba(255,200,60,0)}50%{transform:scale(1.08);box-shadow:0 0 0 3px #E8B33A inset,0 0 28px rgba(255,200,60,.95)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.m3-camp .m3-new{animation:none}}
 .m3-grid .tlk.tlk-tile{flex-direction:column;gap:6px;min-height:0;padding:10px}
 .m3-wpic{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background-size:cover;background-position:center}
 .m3-big{font-size:clamp(110px,22vw,190px);line-height:1.2;margin:0;color:#3B1F0A;text-shadow:0 0 24px rgba(255,210,120,.9),0 4px 0 rgba(255,255,255,.8)}
@@ -49,6 +56,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F2B978;font-family:sy
 #find small{display:block;font-weight:900;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#92400E}
 #find b{display:block;font-size:clamp(30px,4.5vw,46px);line-height:1.15;color:#3B1F0A}#find b.he{font-size:clamp(40px,6vw,62px)}
 #tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,251,240,.9);border-radius:999px;padding:6px 16px;font-weight:800;font-size:clamp(14px,1.9vw,18px);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){#tip{white-space:normal;text-align:center;left:10px;right:76px;transform:none;max-width:none;border-radius:16px;line-height:1.25}}
 #tools{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
 #go{position:fixed;left:50%;bottom:64px;transform:translateX(-50%)}
 #praise{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(38px,6vw,64px);color:#FFF7D6;text-shadow:0 3px 0 #B45309,0 0 24px rgba(255,180,40,.9);opacity:0;white-space:nowrap}
