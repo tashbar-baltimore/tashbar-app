@@ -153,8 +153,12 @@ async function page(pg) {
           return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 20); } });
       window.google.script.run = chain(null, null);
       const tap = sel => { const b = Q('#tlg ' + sel); if (!b) return false; b.click(); return true; };
-      const pickKey = (word) => { const R = TLGAME.state().round, i = R.choices.indexOf(String(word)); return tap('[data-tlg="c"][data-c="' + i + '"]'); };
-      const wrongOf = R => R.choices.filter(c => c !== String(R.item.a))[0];
+      const keysOf = R => R.world ? R.world.map(x => x.v) : (R.choices || []);   /* the 3D hall on a wide screen: his keys hang in the world (input 'world'); else the key tiles */
+      let tapped = false;   /* the first key in the 3D hall is tapped for real: a pointer event where the key is on screen, sent to whatever is there */
+      const realTap = (word) => { const at = window.TLTowerKeyAt && TLTowerKeyAt(word); if (!at) return false; const el = document.elementFromPoint(at.x, at.y); if (!el) return false;
+        el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: at.x, clientY: at.y, pointerType: 'mouse' })); return true; };
+      const pickKey = (word) => { const R = TLGAME.state().round; if (R.world) { if (!tapped) { tapped = true; const n0 = (R.answers || []).length; realTap(word); if ((R.answers || []).length === n0) { bad('a tap on a key in the 3D hall must answer the lock (the key at ' + JSON.stringify(window.TLTowerKeyAt && TLTowerKeyAt(word)) + ')'); return TLGAME.pick(String(word)); } return true; } return TLGAME.pick(String(word)); } const i = R.choices.indexOf(String(word)); return tap('[data-tlg="c"][data-c="' + i + '"]'); };
+      const wrongOf = R => keysOf(R).filter(c => c !== String(R.item.a))[0];
       const golds = () => document.querySelectorAll('#tlg .tlk-main').length;
       const fits = (sel, what) => { const e = Q(sel); if (!e) return bad(what + ' is missing'); const b = e.getBoundingClientRect(); if (b.left < -1 || b.right > innerWidth + 1 || b.top < -1 || b.bottom > innerHeight + 1) bad(what + ' does not fit the screen (' + Math.round(b.left) + ',' + Math.round(b.top) + ',' + Math.round(b.right) + ',' + Math.round(b.bottom) + ')'); };
       const waitFor = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 4000)) { if (fn()) return true; await sleep(40); } return false; };
@@ -169,7 +173,7 @@ async function page(pg) {
         if (!Q('#tlg canvas')) bad('the world (a canvas) is missing');
         /* 2. placement: L1 right twice, then T1 wrong twice -> his tower starts at T1 */
         tap('[data-tlg="go"]'); await waitFor(() => TLGAME.state() && TLGAME.state().round);
-        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(480); pickKey(R.item.lv === 'L1' ? R.item.a : wrongOf(R)); await sleep(R.item.lv === 'L1' ? 400 : 2400); }
+        for (let i = 0; i < 4; i++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); const R = TLGAME.state().round; if (!R) break; await sleep(650); pickKey(R.item.lv === 'L1' ? R.item.a : wrongOf(R)); await sleep(R.item.lv === 'L1' ? 400 : 2400); }
         if (!(await waitFor(() => Q('#tlg [data-tlg="play"]'), 6000))) bad('after placement the map with its Open button must show');
         const pl = out.saves.find(x => x.mode === 'place'); if (!pl || pl.answers.length !== 4) bad('placement must save its 4 answers (got ' + JSON.stringify(pl && pl.answers.length) + ')');
         /* 3. the map: the Tower, Reb Shimon's moment, the goal, the keys on his ring, one gold button, no bridge words */
@@ -181,9 +185,9 @@ async function page(pg) {
         if (golds() !== 1) bad('the map has exactly one gold button (got ' + golds() + ')');
         /* 4. a round: key tiles, How to do it, one miss (the right key and why), then 20 locks */
         tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
-        fits('#tlg .tlg-keys', 'the key tiles'); fits('#tlg .tlg-card', 'the lock card');
+        if (TLGAME.state().round.world) { if (!(TLGAME.targetPx() >= 48)) bad('the keys in the 3D hall must be at least 48 px tall (got ' + TLGAME.targetPx() + ')'); } else fits('#tlg .tlg-keys', 'the key tiles'); fits('#tlg .tlg-card', 'the lock card');
         { const kb = Q('#tlg .tlg-keys').getBoundingClientRect(), cb = Q('#tlg .tlg-card').getBoundingClientRect(); if (kb.left < cb.right - 1 && kb.top < cb.bottom - 1 && kb.bottom > cb.top + 1) bad('the key tiles cover the lock card'); }
-        if (document.querySelectorAll('#tlg [data-tlg="c"]').length !== 3 || Q('#tlg [data-tlg="k"]')) bad('a snap-word lock shows 3 key tiles and no number pad');
+        if ((TLGAME.state().round.world ? TLGAME.state().round.world.length : document.querySelectorAll('#tlg [data-tlg="c"]').length) !== 3 || Q('#tlg [data-tlg="k"]')) bad('a snap-word lock shows 3 keys (tiles, or keys in the 3D hall) and no number pad');
         if (golds() > 1) bad('the play screen has at most one gold button');
         if (document.documentElement.scrollWidth > innerWidth + 1) bad('the game makes the page scroll sideways');
         tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
@@ -198,7 +202,7 @@ async function page(pg) {
           await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && TLGAME.state().screen === 'play'); R = TLGAME.state().round; if (!R) break;
           if (last) out.gaps.push(performance.now() - last);
           if (JSON.stringify(R.item.d) === JSON.stringify(missed.d)) seenMiss++;
-          if (R.choices.indexOf(String(R.item.a)) < 0) bad('the right key is not on the ring for ' + JSON.stringify(R.item.d));
+          if (keysOf(R).indexOf(String(R.item.a)) < 0) bad('the right key is not on the ring for ' + JSON.stringify(R.item.d));
           pickKey(R.item.a); last = performance.now(); await sleep(60);
         }
         if (!seenMiss) bad('a missed lock must come back in the round');
