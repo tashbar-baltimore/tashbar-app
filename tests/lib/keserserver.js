@@ -54,7 +54,7 @@ module.exports = async function keserServer() {
     t(b.ok && b.result.girl.grade === 'K' && b.result.girl.crown === 'gold' && a.result.girl.place === K.START && b.result.girl.place === K.START, 'every girl starts at the same place; crown colour defaults to gold');
     for (const bad of [{ first: '', grade: '3' }, { first: 'Tova', grade: '12' }, { first: 'Tova', grade: '3', crown: 'green-money' }, { first: '<script>', grade: '3' }]) t(!(await call('addGirl', [ST, bad])).ok, 'a bad profile is refused: ' + JSON.stringify(bad));
     const list = await call('girls', [T2]); const lj = JSON.stringify(list);
-    t(list.ok && list.result.length === 2 && list.result.every(g => Object.keys(g).sort().join() === 'cls,crown,first,grade,house,id,isNew,last,place'), 'My girls: each girl has only id, first and last name, grade, class, crown, house, place, and whether she is new (never a code, never her gems)');
+    t(list.ok && list.result.length === 2 && list.result.every(g => Object.keys(g).sort().join() === 'cls,crown,first,grade,house,id,isNew,last,openAll,place'), 'My girls: each girl has only id, first and last name, grade, class, crown, house, place, whether she is new, and whether a teacher opened all her levels (never a code, never her gems)');
     t(lj.indexOf(a.result.code) < 0 && lj.indexOf(b.result.code) < 0 && !/codeKey/.test(lj), 'My girls never carries a code or its scramble');
     const all = JSON.stringify([...db.docs.values()]); t(secrets.every(s => all.indexOf(s) < 0), 'the database keeps no code and no token, only scrambles');
 
