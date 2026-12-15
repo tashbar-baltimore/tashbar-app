@@ -95,7 +95,8 @@ function map() {
 /* ---------- 3. a run: one road of 20 bridges ---------- */
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function pickRun(lv) {
-  const q = [], used = new Set(), pick = id => { const n = B.level(id).count; let i = 0; for (let t = 0; t < 40; t++) { i = Math.floor(Math.random() * n); if (!used.has(id + ':' + i)) break; } used.add(id + ':' + i); return { lv: id, i }; };
+  /* each level deals from its own shuffled deck: no fact twice in a run while a fact of that level is still unused (Doubles has 11) */
+  const q = [], deck = {}, pick = id => { const d = deck[id] = deck[id] && deck[id].length ? deck[id] : shuffle([...Array(B.level(id).count).keys()]); return { lv: id, i: d.pop() }; };
   const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
   for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
@@ -105,7 +106,7 @@ function pickRun(lv) {
 function start(id) {
   R = { lv: id, q: pickRun(id), k: 0, right: 0, again: [], streak: 0, best: 0, built: 0, crystals: 0, answers: [], surged: false };
   S.mount({ grower: { label: 'Bridges', slots: RUN }, key: 'sky' });
-  W.reset(); W.upgrades(gear()); W.storm(false, 7); W.dusk(0);
+  W.reset(); W.upgrades(gear()); W.storm(false, 8); W.dusk(0);
   ui.innerHTML = '<div class="sk-run"><div id="hud"></div><div class="sk-card" id="card"></div><div class="sk-banner" id="banner" hidden></div><div class="sk-panel" id="panel"></div><div class="sk-why" id="why" hidden></div></div>';
   hud();
   const L = B.level(id), lines = ['Today’s road: ' + L.name + '.', 'Build ' + RUN + ' bridges to reach the market!'];
@@ -153,8 +154,8 @@ function stormTick() { if (!R || !armed) return; const d = W.storm(true); W.stor
 /* ---------- the keypad: digits, back, Build ---------- */
 function panel() {
   const p = $('#panel');
-  p.innerHTML = '<div class="sk-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="sk-key" data-k="' + k + '" aria-label="' + (k === '⌫' ? 'Back' : k) + '">' + k + '</button>').join('') +
-    '</div>' + go('Build', 'send', true);
+  p.innerHTML = '<div class="sk-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, '⌫'].map(k => '<button class="sk-key" data-k="' + k + '" aria-label="' + (k === '⌫' ? 'Back' : k) + '">' + k + '</button>').join('') +
+    go('Build', 'send', true) + '</div>';
   p.querySelectorAll('.sk-key').forEach(b => b.onclick = () => key(b.dataset.k));
   $('#send').onclick = () => send();
 }

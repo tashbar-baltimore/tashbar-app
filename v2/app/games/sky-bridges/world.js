@@ -259,11 +259,11 @@ export async function createSky(canvas) {
   const storm = new THREE.Group(); scene.add(storm);
   /* the storm wall: painted cumulus darkened to slate, piled from the deck to high over his head; its front edge sits at storm.x */
   for (let i = 0; i < 14; i++) { const w = 10 + (i % 4) * 3, c = sprite('/pics/ycb-cloud-' + (1 + i % 4) + '.webp', w, w * 0.62, { color: i % 3 ? 0x3c4456 : 0x58617a, fog: false, opacity: 0.97 });
-    c.position.set(-w * 0.42 - (i % 3) * 3, -2 + Math.floor(i / 3) * 2.4, -1.5 - (i % 2) * 2.5); storm.add(c); }
+    c.position.set(-w * 0.18 - (i % 3) * 3, -2 + Math.floor(i / 3) * 2.4, -1.8 - (i % 2) * 2.5); storm.add(c); }
   const rainM = new THREE.LineBasicMaterial({ color: 0x9fb4cc, transparent: true, opacity: 0.5 });
   { const pts = []; const rr = rnd(9); for (let i = 0; i < 160; i++) { const x = -10 + rr() * 10, y = -7 + rr() * 12, z = -1 + rr() * 4; pts.push(x, y, z, x - 0.25, y - 1.1, z); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); const rain = new THREE.LineSegments(g, rainM); storm.add(rain); storm.userData.rain = rain; }
-  let stormD = 7, stormOn = false, flashT = 0, gust = 0;
+  let stormD = 8, stormOn = false, flashT = 0, gust = 0;
   const flash = new THREE.PointLight(0xdfe8ff, 0, 60); scene.add(flash);
 
   /* ---------- particles: dust, gold sparkle, crystal light ---------- */

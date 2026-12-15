@@ -18,7 +18,7 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
 - Art: 5 pictures from the 1.0 branch brought into art/ with their catalog rows (game-tex-cliffrock, game-tex-lacquer, game-cloudsea-1/2, game-falls-2).
 
 ## NEXT (in order)
-1. Look at the storm change and the phone (390x844) layout; fix what reads badly.
+1. (done 12-15) storm wall in view, phone layout, 64 px keys.
 2. half.js lines: g3-math/times1..times4 and div2 → sky-bridges; node v2/tests/half.js.
 3. Card docs/v2-all/pieces/sky-bridges.md, board.json entry, STATUS row B1; merge into claude/v2-all, build, push.
 4. Play as a boy (1366 and phone, two misses), a fresh reviewer (G8: look, correctness, excitement, fun, feel all 5).
