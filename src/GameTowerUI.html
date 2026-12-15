@@ -660,7 +660,7 @@
     if (h.jam && r.ok) jamSet(h, '');   /* his right key knocks the jammed one out */
     if (r.ok && r.streak && r.streak % 5 === 0) guideSay(h, 'five', true); else if (!r.ok) guideSay(h, /(two|three|many) /.test(String((N(r.item).d || [])[0])) ? 'missn' : 'miss'); else if (V.mode !== 'place' && (r.stones || 0) === (V.need || 20) - 1) guideSay(h, 'last', true);
     var nOp = r.item ? N(r.item) : null, snapTo = r.ok && nOp && nOp.op === 'end' ? keyWord(r) : '';   /* review 6 (D1): Snap on the ending: the key flies with the plain word and the ending snaps on in the lock */
-    try { var w = snapTo ? nOp.d[1] : keyWord(r); if (w) { plate = h.S.plate(w, { w: 1.7, h: 0.5, tex: 'plaster' }); plate.material.transparent = true; plate.scale.setScalar(h.r * 0.5); h.S.scene.add(plate); } } catch (e) { plate = null; }
+    try { var w = snapTo ? String(right(r.item)) : keyWord(r);   /* review 9: the key he tapped (-ed) flies with its own ending, and snaps on to make worked in the lock */ if (w) { plate = h.S.plate(w, { w: 1.7, h: 0.5, tex: 'plaster' }); plate.material.transparent = true; plate.scale.setScalar(h.r * 0.5); h.S.scene.add(plate); } } catch (e) { plate = null; }
     if (h.key) dropPlate(h, h.key);   /* a quick boy: the last key's plate goes before the new one comes */
     var fr = h.from; if (!fr && h.rack && h.rack.length) { var rk = h.rack.filter(function (q) { return q.userData.v === String((window.TLGAME.state() || {}).round && window.TLGAME.state().round.typed); })[0] || h.rack[h.focus] || null; if (rk) fr = { x: rk.position.x, y: rk.position.y }; }
     rackClear(h);   /* the keys leave the wall: the one he picked flies */
