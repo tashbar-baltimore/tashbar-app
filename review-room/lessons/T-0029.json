@@ -454,7 +454,7 @@
    "text": "SCENE. A kitchen, Friday afternoon. MOSHE is alone. He knocks a bowl of chopped liver off the counter. Most of it lands on the floor. He scrapes the little that is left into a small dish, wipes the floor, and covers the dish with foil.\n\n(Later. ZEIDY comes in with his friend REB SHIMON.)\n\nREB SHIMON: Your chopped liver! I have been dreaming about it all week.\n\nZEIDY: (proudly) The best batch I ever made. A big bowl, enough for everyone.\n\n(He lifts the foil. MOSHE, in the doorway, shuts his eyes.)",
    "asks": [
     {
-     "q": "What does the audience know that Zaidy does not?",
+     "q": "What does the audience know that Zeidy does not?",
      "choices": [
       "Only a little of the liver is left.",
       "Reb Shimon has been dreaming about the liver all week.",
@@ -468,7 +468,7 @@
      "label": "We know?"
     },
     {
-     "q": "What does Zaidy believe?",
+     "q": "What does Zeidy believe?",
      "choices": [
       "A full bowl is waiting under the foil.",
       "A small dish is waiting under the foil.",
@@ -482,13 +482,13 @@
      "label": "He believes?"
     },
     {
-     "q": "What does the audience feel as Zaidy lifts the foil?",
+     "q": "What does the audience feel as Zeidy lifts the foil?",
      "choices": [
-      "Suspense: we worry about what Zaidy will find.",
-      "Humor: we laugh because Zaidy already knows.",
-      "Neither: nothing is hidden from Zaidy."
+      "Suspense: we worry about what Zeidy will find.",
+      "Humor: we laugh because Zeidy already knows.",
+      "Neither: nothing is hidden from Zeidy."
      ],
-     "answer": "Suspense: we worry about what Zaidy will find.",
+     "answer": "Suspense: we worry about what Zeidy will find.",
      "proof": [
       "MOSHE, in the doorway, shuts his eyes."
      ],
@@ -496,7 +496,7 @@
      "label": "Gap makes?"
     },
     {
-     "q": "Why might the audience also smile at Zaidy’s words about his batch?",
+     "q": "Why might the audience also smile at Zeidy’s words about his batch?",
      "choices": [
       "He is proud of a bowl that is nearly empty.",
       "He is joking because he knows it spilled.",

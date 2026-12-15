@@ -626,7 +626,7 @@
   "pic": "dove-sitting-on-its-nest",
   "alt": "A dove sitting on its nest in a green bush.",
   "picAfter": true,
-  "text": "A dove sat on her nest in the bush by the door. “Shoo!” said Mendy. “That bird is in the way.” Zaidy held his arm. “Walk around her,” he said softly. “She is keeping her eggs warm.”",
+  "text": "A dove sat on her nest in the bush by the door. “Shoo!” said Mendy. “That bird is in the way.” Zeidy held his arm. “Walk around her,” he said softly. “She is keeping her eggs warm.”",
   "asks": [
    {
     "q": "How does Mendy see the dove?",
@@ -644,7 +644,7 @@
     "label": "Mendy thinks:"
    },
    {
-    "q": "How does Zaidy see her?",
+    "q": "How does Zeidy see her?",
     "choices": [
      "As a mother bird with an important job.",
      "As a bird that is in the way of the door.",
@@ -656,7 +656,7 @@
     ],
     "slot": "zaidy",
     "icon": "who",
-    "label": "Zaidy thinks:"
+    "label": "Zeidy thinks:"
    },
    {
     "q": "What does the narrator tell us for sure?",

@@ -1,7 +1,7 @@
 {
  "templateVersion": "4",
  "kind": "story-case",
- "NOTE": "2.0 lesson format v4 (Story Case), Grade 4, 'Words and language' room. He reads a whole library letter, Dear Zaidy, from Camp, and fixes each confusing part with the right fix-up: reread (who is he? who is she?), read on (a puzzling line or phrase), or word parts. Each ask is pick and prove. Watch me uses 1.0's own lighthouse lines once; the new case uses 1.0's own bees lines.",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 4, 'Words and language' room. He reads a whole library letter, Dear Zeidy, from Camp, and fixes each confusing part with the right fix-up: reread (who is he? who is she?), read on (a puzzling line or phrase), or word parts. Each ask is pick and prove. Watch me uses 1.0's own lighthouse lines once; the new case uses 1.0's own bees lines.",
  "meta": {
   "jobId": "T-0052",
   "version": 3,
@@ -36,7 +36,7 @@
   ]
  },
  "book": {
-  "title": "Dear Zaidy, from Camp",
+  "title": "Dear Zeidy, from Camp",
   "texts": [
    "C45.FL4.15"
   ],
@@ -69,7 +69,7 @@
    "type": "hook",
    "pic": "read-flu-letter-top-bunk",
    "alt": "A camp boy lies on his top bunk and writes a letter by flashlight.",
-   "title": "Dear Zaidy, from Camp",
+   "title": "Dear Zeidy, from Camp",
    "say": "Every reader gets stuck. Good readers know how to get unstuck. Read Avrumi's letter from camp and fix each confusing part.",
    "button": "Open the letter"
   },
@@ -147,12 +147,12 @@
    "type": "page",
    "pic": "wooden-bunk-beds-dorm-room",
    "alt": "A room with wooden bunk beds, made up neatly.",
-   "text": "Dear Zaidy,\n\nGreetings from Camp Pine Lake! I am writing this on my top bunk with a flashlight, because it is rest hour and my counselor says rest hour is for resting. Writing is resting, I told him. He laughed and said fine.",
+   "text": "Dear Zeidy,\n\nGreetings from Camp Pine Lake! I am writing this on my top bunk with a flashlight, because it is rest hour and my counselor says rest hour is for resting. Writing is resting, I told him. He laughed and said fine.",
    "ask": {
     "q": "Who laughed and said fine?",
     "choices": [
      "The man who looks after the boys.",
-     "Zaidy, who will read the letter.",
+     "Zeidy, who will read the letter.",
      "Avrumi, writing up on his top bunk."
     ],
     "answer": "The man who looks after the boys.",
@@ -264,7 +264,7 @@
     "q": "Avrumi says she will like that. Who will?",
     "choices": [
      "His grandmother.",
-     "Zaidy, reading the letter.",
+     "Zeidy, reading the letter.",
      "The camp cook, who made the chicken."
     ],
     "answer": "His grandmother.",
@@ -277,12 +277,12 @@
     "showWhy": "Bubby is named just before. She is Bubby. She will like that her chicken is the best.",
     "kind": "fix-up: reread (who is she?)",
     "twin": {
-     "text": "Moshe sent a drawing to Zaidy and Bubby. Bubby put it on her fridge. She said it was the best present.",
+     "text": "Moshe sent a drawing to Zeidy and Bubby. Bubby put it on her fridge. She said it was the best present.",
      "q": "Who said it was the best present?",
      "choices": [
       "His grandmother.",
       "Moshe.",
-      "Zaidy."
+      "Zeidy."
      ],
      "answer": "His grandmother.",
      "proof": [
@@ -421,11 +421,11 @@
   },
   {
    "type": "case",
-   "title": "New case: Zaidy's bees",
+   "title": "New case: Zeidy's bees",
    "pic": "honey-bee-pollen-flower",
    "alt": "A honey bee on a purple flower with a yellow center.",
    "unseen": true,
-   "text": "Zaidy keeps bees in the garden behind the shul. He wears a veil, a net over his face. Avi visited the hive. Zaidy handed Avi a jar. The honey was unbelievably sweet. Avi took one careful taste from a spoon. He licked his lips and smiled. \"Can I have some more?\" he asked. Zaidy laughed and filled the spoon again.",
+   "text": "Zeidy keeps bees in the garden behind the shul. He wears a veil, a net over his face. Avi visited the hive. Zeidy handed Avi a jar. The honey was unbelievably sweet. Avi took one careful taste from a spoon. He licked his lips and smiled. \"Can I have some more?\" he asked. Zeidy laughed and filled the spoon again.",
    "asks": [
     {
      "q": "What is a veil?",
@@ -611,7 +611,7 @@
   "orders": []
  },
  "credits": [
-  "Dear Zaidy, from Camp: Tashbar original letter (texts/C45/C45.FL4.15).",
+  "Dear Zeidy, from Camp: Tashbar original letter (texts/C45/C45.FL4.15).",
   "Pictures: art library (school-made pictures and Pixabay/Wikimedia photos; licences in art/CATALOG.md).",
   "Watch me: 1.0's own lighthouse lines; new case: 1.0's own bees lines; kayak from 1.0's hint. Review, twin, check and next-day texts: written for this lesson."
  ],
