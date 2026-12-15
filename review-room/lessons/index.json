@@ -3190,13 +3190,13 @@
     "grade": "7",
     "unit": "Grade 7 · Characters, setting and plot",
     "kind": "Story Case",
-    "title": "Setting File: The Promise at Berel's",
+    "title": "Setting File: Shabbos in the Snow",
     "from1": "New for 2.0: fills a gap (1.0 has no lesson for this skill in this grade)",
-    "version": "4",
+    "version": "5",
     "lessonStatus": "DRAFT, not reviewed",
     "gameStatus": "Proposed only (skill pack), not built",
     "ready": "2026-12-14",
-    "summary": "Story Case on how setting shapes the characters and the plot (RL.7.3). He reads a new original story, The Promise at Berel's: on a dark, rainy Baltimore night a man waits in a doorway for the friend he left twenty years ago. He proves how the dark, the flashlight, the rain and the bright corner light decide what happens. He fills Setting, Effect and Choice, then a new story with help (a blackout Shabbos) and one alone (a fog bell).",
+    "summary": "Story Case on how setting shapes the characters and the plot (RL.7.3). He reads a new original story, Shabbos in the Snow: on a snowy Friday in December, a boy carries a Shabbos box to an old man whose door is frozen shut. He proves how the snow, the ice, the quiet street and the early candle lighting decide what happens. He fills Setting, Effect and Choice, then a new story with help (a stormy Friday power cut) and one alone (a fog bell).",
     "changes": [
       "New lesson: 1.0's only Grade 7 lesson near this skill (Long Story Coach) teaches reading stamina, not setting and plot.",
       "A whole classic short story read page by page (11 pages, about 1,290 words).",
@@ -3211,7 +3211,8 @@
       "v2: hook cut to 40 words or fewer; wrong choices lengthened so the right choice is not the longest most of the time; tonight's date said as a conclusion.",
       "v2: the match-light proof's second part is now the face details the light shows (with keen eyes, and a little white scar); the play test could not tap 'square-jawed'.",
       "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-      "v4: fresh-review must-fixes applied: the secular classic was replaced by a new original story, The Promise at Berel's (frum Baltimore, boys and men; a man waits in a dark doorway for his old friend); every question, choice, proof, hint, twin and the because scene rewritten to it; time contradiction gone; suspicion proof now needs both sentences; silly decoys replaced; a setting-changes-choice question added to the last case; new pictures on order"
+      "v4: fresh-review must-fixes applied: the secular classic was replaced by a new original story, The Promise at Berel's (frum Baltimore, boys and men; a man waits in a dark doorway for his old friend); every question, choice, proof, hint, twin and the because scene rewritten to it; time contradiction gone; suspicion proof now needs both sentences; silly decoys replaced; a setting-changes-choice question added to the last case; new pictures on order",
+      "v5: fresh-review must-fixes applied: the story is replaced by a wholly original one (Shabbos in the Snow); every question, choice, proof, hint, twin, the because scene and tomorrow are new"
     ],
     "kept": [
       "Grade 7 place on the reading path."

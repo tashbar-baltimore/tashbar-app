@@ -1,10 +1,10 @@
 {
  "templateVersion": "4",
  "kind": "story-case",
- "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 3 'Characters, setting and plot', RL.7.3. He reads a whole new short story, The Promise at Berel's (a Tashbar original), and proves, page by page, how the dark, rainy street and the changed neighborhood shape what the characters do and how the plot turns. Then a new story with help, and a last story alone.",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 3 'Characters, setting and plot', RL.7.3. He reads a whole new short story, Shabbos in the Snow (a Tashbar original), and proves, page by page, how the snow, the ice and the early sunset shape what the characters do and how the plot turns. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0021",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -32,7 +32,7 @@
   ]
  },
  "book": {
-  "title": "The Promise at Berel's",
+  "title": "Shabbos in the Snow",
   "texts": [],
   "author": "Tashbar (original)",
   "art": "Tashbar art library pictures (no pictures were made for this story yet)"
@@ -58,10 +58,10 @@
  "scenes": [
   {
    "type": "hook",
-   "pic": "t2c-wet-cobbled-alley-night",
-   "alt": "A narrow old street of wet cobblestones between dark buildings at night.",
-   "title": "A Promise Made Twenty Years Ago",
-   "say": "Ten o'clock at night in Baltimore. Cold wind, empty streets. A man waits in a dark doorway to keep a twenty-year-old promise. Read how the dark, the rain and the lights decide what happens.",
+   "pic": "snowy-street-winter",
+   "alt": "A snowy street with houses and a car covered in snow.",
+   "title": "A Box, a Boy and a Snowy Friday",
+   "say": "It is Friday in December, and the snow keeps falling. Elchonon must carry one box across town before Shabbos. Read how the snow, the ice and the clock decide what happens.",
    "button": "Open the story"
   },
   {
@@ -74,7 +74,7 @@
     },
     {
      "slot": "what",
-     "say": "Ask what the setting does: what does the dark hide? What does the light show? Who is out, and who stays home?"
+     "say": "Ask what the setting does: what does the weather block or slow? What does the clock force? Who is out, and who stays home?"
     },
     {
      "slot": "who",
@@ -111,398 +111,404 @@
   },
   {
    "type": "watch",
-   "pic": "t2c-wet-stone-street-tower-night",
-   "alt": "A wet stone street at night, shining under a few lamps, with an old tower ahead.",
-   "text": "The patrol volunteer moved up the avenue with a steady step. It was barely a quarter to ten at night, but chilly gusts of wind with a taste of rain in them had almost emptied the streets.\n\nHe wore a bright yellow vest over his coat and carried a flashlight. Now and then he tried a door and turned to look down the quiet street. He was a tall, strong man, and everyone in the neighborhood knew him by his walk. Here and there you might see the lights of a small grocery, but most of the doors belonged to stores that had long since closed for the night.",
-   "say": "Watch me read the setting. The writer gives the hour, the weather and the street before anything happens.",
+   "pic": "core-c45-p-snow",
+   "alt": "A quiet snowy street of rowhouses where a father shovels snow.",
+   "text": "It was Friday in December, and the snow had started at lunchtime. By a quarter to three, the streets of Baltimore were white and almost empty. The buses had stopped, and most of the stores had closed early.\n\nCandle lighting was at 4:22. In winter, the sun does not wait.\n\nElchonon Katz held a heavy box from the shul's chesed committee: two challos, a pot of soup and a small kugel. It was for Reb Gershon, an old man who lived alone eight blocks away. Reb Gershon had davened at shul that morning. Then he had gone home. Elchonon was grumpy. The snow had spoiled his class's sledding trip.",
+   "say": "Watch me read the setting. The writer gives the day, the weather and the clock before anything happens.",
    "demo": [
     {
-     "say": "The time: a quarter to ten at night.",
-     "mark": "barely a quarter to ten at night,"
+     "say": "The time: a Friday in December, and candle lighting is early. The clock will push the whole story.",
+     "mark": "Candle lighting was at 4:22."
     },
     {
-     "say": "The weather: cold wind and the taste of rain. And look what that does: it empties the streets.",
-     "mark": "had almost emptied the streets."
+     "say": "The weather: snow. And look what it does: buses stop, stores close, the streets empty.",
+     "mark": "The buses had stopped, and most of the stores had closed early."
     },
     {
-     "say": "The shops are closed. So: dark, cold, and almost nobody around to see what happens next. Keep that in mind.",
-     "mark": "stores that had long since closed for the night."
+     "say": "Now a character. The setting already touches him: the snow spoiled his trip, so Elchonon is grumpy.",
+     "mark": "Elchonon was grumpy."
     }
    ],
    "fill": {
     "slot": "where",
-    "with": "dark, empty, windy street"
+    "with": "snowy Friday, short day"
    }
   },
   {
    "type": "page",
-   "pic": "t2c-dark-doorway-brick-night",
-   "alt": "A dark doorway in a brick wall at night, with no street lamp near it.",
-   "text": "About midway down a certain block, the volunteer suddenly slowed his walk. In the doorway of a darkened shoe store, a man leaned with his hands in his pockets and a suitcase at his feet. As the volunteer walked up to him, the man spoke quickly.\n\n\"It's all right,\" he said. \"I'm just waiting for a friend. It's an appointment made twenty years ago. Sounds a little funny to you, doesn't it? Well, I'll explain, if you'd like to make certain it's all straight. About that long ago, there used to be a pizza shop where this store stands. Berel's Pizza.\"\n\n\"Until five years ago,\" said the volunteer. \"It was torn down then.\"",
+   "pic": "bare-tree-in-snow",
+   "alt": "A big bare tree standing in a snowy field.",
+   "text": "Elchonon always cut through the park to reach Reb Gershon's street. Today the path had disappeared. The snow lay deep and smooth, and the benches were only white bumps. He took one step in and sank to his knees.\n\n\"No way,\" said Elchonon. He climbed out and went back to the avenue. A plow had made a narrow track there. It was a longer way, but at least he could walk on it.",
    "ask": {
-    "q": "Why does the waiting man explain himself before the volunteer even asks?",
+    "q": "Why does Elchonon give up the shortcut through the park?",
     "choices": [
-     "A man standing in a dark shop doorway at night looks suspicious.",
-     "He is so happy that he tells his story to everyone he meets.",
-     "He thinks the volunteer is the friend he is waiting for."
+     "The deep snow made the path too hard to walk.",
+     "He was afraid to walk alone in the park.",
+     "The plow had closed the whole park for the day."
     ],
-    "answer": "A man standing in a dark shop doorway at night looks suspicious.",
+    "answer": "The deep snow made the path too hard to walk.",
     "proof": [
-     "In the doorway of a darkened shoe store, a man leaned with his hands in his pockets and a suitcase at his feet.",
-     "As the volunteer walked up to him, the man spoke quickly."
+     "He took one step in and sank to his knees.",
+     "The snow lay deep and smooth, and the benches were only white bumps."
     ],
-    "hint": "Tap two sentences: where the man stands, and what he does when the volunteer walks up.",
-    "pickHint": "Think like a policeman on his beat. What would make him slow down?",
+    "pickHint": "Picture walking in snow up to your knees. What would that do to a short walk?",
+    "hint": "Tap what happened when Elchonon stepped into the park.",
     "twin": {
-     "text": "It was past midnight, and the yeshiva hallway was dark. The night guard heard a noise in the kitchen and opened the door. Elchonon was standing by the open fridge in his pajamas. “I'm just getting a cup of milk!” he said quickly, before the guard could even ask.",
-     "q": "Why does Elchonon explain himself before the guard asks?",
+     "text": "Dovid always rode his bike to shul. After the ice storm, the road was like glass. His bike slid sideways at the first corner. He got off and walked it home.",
+     "q": "Why does Dovid stop riding his bike?",
      "choices": [
-      "A boy at the fridge so late could look like trouble",
-      "He wants the guard to pour him the milk",
-      "He is afraid of the dark yeshiva hallway"
+      "The icy road made the bike slide.",
+      "He fell off and hurt his arm.",
+      "He wanted to walk with the other boys."
      ],
-     "answer": "A boy at the fridge so late could look like trouble",
+     "answer": "The icy road made the bike slide.",
      "proof": [
-      "It was past midnight, and the yeshiva hallway was dark.",
-      "Elchonon was standing by the open fridge in his pajamas."
+      "His bike slid sideways at the first corner.",
+      "After the ice storm, the road was like glass."
      ],
-     "hint": "Look at the hour and the place."
-    },
-    "proofAll": true,
-    "partNote": "That is where he stands. Now find the moment he speaks."
+     "hint": "Find what the ice did to his bike."
+    }
    }
   },
   {
    "type": "page",
-   "pic": "t2c-gold-pocket-watch-dark",
-   "alt": "An open gold pocket watch on a dark background.",
-   "text": "The man in the doorway clicked on a small flashlight to look at his watch. The light showed a pale, square-jawed face with keen eyes, and a little white scar near his right eyebrow.\n\n\"Twenty years ago tonight,\" said the man, \"I ate supper here at Berel's with Yossi Berman, my best friend and the finest fellow in the world. He and I grew up here in Baltimore, just like two brothers. I was eighteen and Yossi was twenty. The next morning, I was to leave for California to make my fortune. You couldn't have dragged Yossi out of Baltimore. He thought it was the only place on earth.",
+   "pic": "t2c-wooden-front-door-steps",
+   "alt": "A wooden front door at the top of a few stone steps.",
+   "text": "At 3:40, Elchonon turned onto Laurel Street. Reb Gershon lived in the narrow brick house with the green door.\n\nElchonon stopped at the bottom of the steps. The snow on every step was smooth and unbroken. There was no footprint, and no mark from a shovel. The mailbox was stuffed with snow. Elchonon frowned.",
    "ask": {
-    "q": "In such darkness, what lets anyone see the stranger's face for a moment?",
+    "q": "What does the smooth snow on the steps tell Elchonon?",
     "choices": [
-     "He makes his own light, just for a second.",
-     "A streetlamp shines on him.",
-     "The volunteer shines his flashlight at him."
+     "Reb Gershon has stayed inside since the snow began.",
+     "Reb Gershon shoveled the steps and went out.",
+     "Reb Gershon walked to shul right after lunch, in the snow."
     ],
-    "answer": "He makes his own light, just for a second.",
+    "answer": "Reb Gershon has stayed inside since the snow began.",
     "proof": [
-     "clicked on a small flashlight to look at his watch.",
-     "with keen eyes, and a little white scar near his right eyebrow."
+     "The snow on every step was smooth and unbroken.",
+     "There was no footprint, and no mark from a shovel."
     ],
-    "proofAll": true,
-    "partNote": "That is where the light comes from. Now find what the light shows.",
-    "hint": "Read the first two sentences. Where does the light come from, and what does it show?",
-    "pickHint": "There is no streetlamp in the story here. What small light does he make himself?",
+    "pickHint": "If a man walks out, the snow keeps his footprints. What does Elchonon find on the steps?",
+    "hint": "Tap the sentence that tells what the snow on the steps looks like.",
     "slot": "what",
-    "fill": "his flashlight shows his face",
+    "fill": "no one in or out",
     "twin": {
-     "text": "The power went out during the shul meeting. In the black room, nobody could tell who was talking. Then Reb Aharon struck a match and lit a candle he kept in his drawer. Its glow showed the gabbai's worried face at the head of the table.",
-     "q": "In the dark room, what lets them see the gabbai's face?",
+     "text": "Snow fell all night on the shul's back steps. At 6:30, the shammes looked out the window. The snow on the steps was smooth. There was no footprint and no boot mark.",
+     "q": "What does the smooth snow tell the shammes?",
      "choices": [
-      "A small flame that Reb Aharon makes",
-      "The power coming back on in the shul",
-      "The gabbai holding up a candle himself"
+      "No one has used the back door since the snow fell.",
+      "Someone cleaned the steps early in the morning.",
+      "The back door is locked for the whole week."
      ],
-     "answer": "A small flame that Reb Aharon makes",
+     "answer": "No one has used the back door since the snow fell.",
      "proof": [
-      "Then Reb Aharon struck a match and lit a candle he kept in his drawer.",
-      "Its glow showed the gabbai's worried face at the head of the table."
+      "The snow on the steps was smooth.",
+      "There was no footprint and no boot mark."
      ],
-     "proofAll": true,
-     "partNote": "That is where the light comes from. Now find what it shows.",
-     "hint": "Find where the light comes from, and then what it shows."
+     "hint": "Footprints show who walked. What does the shammes see?"
     }
    }
   },
   {
    "type": "page",
-   "pic": "t2c-old-street-lamp-dusk",
-   "alt": "A glowing old street lamp against a dusk sky.",
-   "text": "\"Well, we agreed that night that we would meet here again exactly twenty years from that date and time, no matter what our lives were like, or from what distance we might have to come. We figured that in twenty years each of us would have our future worked out and our fortunes made, whatever they were going to be.\"\n\n\"It sounds pretty interesting,\" said the volunteer. \"Rather a long time between meets, though, it seems to me. Haven't you heard from your friend since you left?\"",
+   "pic": "frozen-outdoor-tap-icicles",
+   "alt": "An outdoor water tap and pipe on a brick wall, covered in ice.",
+   "text": "Elchonon climbed the steps carefully. He knocked on the green door. No answer. He rang the bell and heard it buzz inside. Still no answer.\n\nHe put his ear to the wood. Far away, a thin voice was calling.\n\n\"Is somebody there? I cannot open it! The rain at noon turned to ice, and the ice froze the door shut. I have been calling for hours!\"",
    "ask": {
-    "q": "What makes tonight's date so important to him?",
+    "q": "Why has Reb Gershon stayed inside since the snow began?",
     "choices": [
-     "It is the night the friends promised to meet, long ago.",
-     "It is the night his fortune was finally made.",
-     "It is the date Berel's Pizza was torn down."
+     "Ice froze his door shut, so he could not get out.",
+     "He did not answer because he wanted no visitors.",
+     "The snow was too deep on his steps for him to walk."
     ],
-    "answer": "It is the night the friends promised to meet, long ago.",
+    "answer": "Ice froze his door shut, so he could not get out.",
     "proof": [
-     "exactly twenty years from that date and time,"
+     "The rain at noon turned to ice, and the ice froze the door shut."
     ],
-    "hint": "Find what the two friends agreed that night, and when they would meet.",
-    "pickHint": "The meeting was set by a promise. When was it set for?",
+    "pickHint": "He is calling from behind the door. What does he say is wrong with it?",
+    "hint": "Tap the words of the thin voice that tell why he cannot open the door.",
+    "picAfter": true,
     "twin": {
-     "text": "Every year on the fifth night of Chanukah, Yisrael Meir drove to his old yeshiva in Cleveland. On that night, fifty years before, his rebbe had given him his first gemara. He always stood by the same window and lit his menorah there.",
-     "q": "Why does the fifth night of Chanukah matter so much to Yisrael Meir?",
+     "text": "Eli pushed on the shed door, but it would not move. All week, rain had soaked the old wood. Then a cold night had frozen it solid.",
+     "q": "Why will the shed door not open?",
      "choices": [
-      "It marks his rebbe's gift that started his learning",
-      "It is the night he first moved to Cleveland",
-      "It is the night he moved away from home"
+      "Rain and a cold night froze the wood solid.",
+      "Someone nailed it shut after the rain.",
+      "The old wood fell apart in the rain."
      ],
-     "answer": "It marks his rebbe's gift that started his learning",
+     "answer": "Rain and a cold night froze the wood solid.",
      "proof": [
-      "On that night, fifty years before, his rebbe had given him his first gemara."
+      "Then a cold night had frozen it solid."
      ],
-     "hint": "Find what happened on that same night, long ago."
+     "hint": "Find what the cold night did to the wet wood."
     }
    }
   },
   {
    "type": "page",
-   "pic": "t2c-western-desert-mountains",
-   "alt": "A wide, dry land with mountains far away.",
-   "text": "\"Well, yes, for a time we wrote,\" said the other. \"But after a year or two we lost track of each other. You see, California is a pretty big place, and I kept hustling around it pretty lively. But I know Yossi will meet me here if he's alive, for he always was the truest, most dependable old fellow in the world. He'll never forget. I came three thousand miles to stand in this door tonight, and it's worth it if my old friend turns up.\"\n\nThe waiting man pulled out a handsome watch, its case set with small diamonds.\n\n\"Three minutes to ten,\" he announced. \"It was exactly ten o'clock when we parted at the pizza shop door.\"\n\n\"Did pretty well out West, didn't you?\" asked the volunteer.",
+   "pic": "snow-shovel-cleared-path",
+   "alt": "A snow shovel standing in a freshly cleared path between high snowbanks.",
+   "text": "Elchonon looked around. A snow shovel leaned on the porch rail, its blade stuck in the drift. He pulled it free. He slid the edge of the blade into the thin crack along the door and tapped, tapped, tapped. Chips of ice fell on the steps.\n\nIt took ten minutes. His fingers ached with cold, and he kept glancing at the gray sky. Then the door gave a crack and swung open. A warm breath of air rushed out.",
    "ask": {
-    "q": "Why is he sure Yossi will come, even with no letters for years?",
+    "q": "What does Elchonon's work at the door show about him?",
     "choices": [
-     "He trusts Yossi's loyalty more than any news.",
-     "Yossi wrote to him often, so he knows where Yossi lives.",
-     "They kept in touch for a year, so he knows Yossi's plans."
+     "He keeps helping when it is cold and time is short.",
+     "He wants to finish quickly so he can still go sledding today.",
+     "He is angry at Reb Gershon for locking the door."
     ],
-    "answer": "He trusts Yossi's loyalty more than any news.",
+    "answer": "He keeps helping when it is cold and time is short.",
     "proof": [
-     "for he always was the truest, most dependable old fellow in the world."
-    ],
-    "hint": "They lost track of each other. So what does he count on instead? Find how he describes Yossi.",
-    "pickHint": "There were no letters. What does he believe about Jimmy himself?",
-    "twin": {
-     "text": "Ephraim had not heard from his old chavrusa in three years. Still, he set out two cups of tea at eight o'clock. “Nachman said he'd come for the siyum,” he told his son. “Nachman has never broken his word in his life.”",
-     "q": "Why is Ephraim sure Nachman will come?",
-     "choices": [
-      "He counts on how faithful Nachman has always been",
-      "Nachman wrote to him last week about the siyum",
-      "His son told him that Nachman was on the way"
+     [
+      "It took ten minutes."
      ],
-     "answer": "He counts on how faithful Nachman has always been",
-     "proof": [
-      "Nachman has never broken his word in his life."
-     ],
-     "hint": "They have not talked in years. What does Ephraim count on instead?"
-    }
-   }
-  },
-  {
-   "type": "page",
-   "pic": "b-and-o-steam-locomotive",
-   "alt": "An old steam train engine with a tall smokestack, of the kind that carried men West long ago.",
-   "text": "\"You bet! I hope Yossi has done half as well. He was a kind of plodder, though, good fellow as he was. I've had to compete with some of the sharpest wits going to get my pile. A man gets in a groove in Baltimore. It takes California to put a razor edge on him.\"\n\nThe volunteer shifted his flashlight and took a step or two. \"I'll be on my way. Hope your friend comes around all right. Going to call time on him sharp?\"\n\n\"I should say not!\" said the other. \"I'll give him half an hour at least. If Yossi is alive on earth, he'll be here by that time. So long.\"\n\n\"Good night, sir,\" said the volunteer, passing on along his beat, trying doors as he went.",
-   "ask": {
-    "q": "According to the waiting man, how do the two places shape the people who live there?",
-    "choices": [
-     "The home town sets a man in his ways; the far place makes him sharp.",
-     "Both places make men honest.",
-     "Baltimore makes men rich, and California makes them poor."
-    ],
-    "answer": "The home town sets a man in his ways; the far place makes him sharp.",
-    "proof": [
-     "A man gets in a groove in Baltimore.",
-     "It takes California to put a razor edge on him."
+     [
+      "His fingers ached with cold, and he kept glancing at the gray sky."
+     ]
     ],
     "proofAll": true,
-    "partNote": "That is what he thinks New York does. Now find what he says the West does.",
-    "hint": "He calls Yossi a plodder. Find the two sentences where he compares Baltimore and California.",
-    "pickHint": "A 'groove' and a 'razor edge' are very different. Which place gives which?",
+    "partNote": "That shows how long he worked. Now find the sentence about the cold and the sky.",
+    "pickHint": "Look at what the cold and the sky are doing to him, and what he does anyway.",
+    "hint": "Tap how long he worked, and what the cold and the sky were like.",
     "twin": {
-     "text": "“In the city, you rush from morning to night,” Zeidy said. “You never even look up. But on the farm, the cows teach you to wait. You learn to be patient with everything.”",
-     "q": "According to Zeidy, how do the two places shape people?",
+     "text": "Yehuda lay on his stomach on the frozen pond and reached for the little boys' lost ball. It took a long time. His gloves were soaked, and his face was red with cold. At last he slid the ball back to them.",
+     "q": "What does Yehuda's work on the ice show about him?",
      "choices": [
-      "The city speeds a man up; the farm slows him down",
-      "Both places teach a man to wait and be patient",
-      "The farm hurries a man; the city teaches him to wait"
+      "He keeps helping even when it is cold and hard.",
+      "He wants to skate on the pond all day.",
+      "He is angry at the little boys."
      ],
-     "answer": "The city speeds a man up; the farm slows him down",
+     "answer": "He keeps helping even when it is cold and hard.",
      "proof": [
-      "In the city, you rush from morning to night,",
-      "But on the farm, the cows teach you to wait."
+      "It took a long time.",
+      "His gloves were soaked, and his face was red with cold."
      ],
-     "proofAll": true,
-     "partNote": "That is the city. Now find what the farm does.",
-     "hint": "Find what Zeidy says each place does to a person."
+     "hint": "Find how long he worked and how the cold felt to him."
     }
    }
   },
   {
    "type": "page",
-   "pic": "t2c-foggy-lamps-bench-night",
-   "alt": "Street lamps glow in thick fog at night beside an empty bench.",
-   "text": "There was now a fine, cold drizzle falling, and the wind had risen. The few people on the street hurried along, silent, with coat collars turned high and their hands in their pockets. And in the door of the shoe store, the man who had come three thousand miles to keep an appointment, uncertain almost to foolishness, with the friend of his youth, waited.\n\nAbout twenty minutes he waited, and then a tall man in a long overcoat, with the collar turned up to his ears and his hat pulled low, hurried across from the opposite side of the street. He went directly to the waiting man.",
+   "pic": "brown-cardboard-box",
+   "alt": "A plain brown cardboard box.",
+   "text": "Inside the hall it was warm and quiet. Reb Gershon stood there in a gray sweater, leaning on his cane. \"Elchonon Katz!\" he said. \"Baruch Hashem. Come in.\"\n\n\"I brought your Shabbos,\" said Elchonon.\n\nThe old man shook his head slowly. \"I was going to my son's house in Silver Spring today. But the roads closed, and my son cannot get here either. So now I will light candles and eat my soup alone.\" He smiled a small, tired smile.",
    "ask": {
-    "q": "How has the weather changed, and why does it matter for what comes next?",
+    "q": "How did the snow change Reb Gershon's plans for Shabbos?",
     "choices": [
-     "Cold rain makes everyone hide their faces in turned-up collars.",
-     "Cold rain sends people hurrying home, so nobody is left on the street.",
-     "Heavy rain makes the waiting man give up and leave."
+     "It kept him from his son's house, so he would be alone.",
+     "It made him cancel his Shabbos meals this week.",
+     "It brought his son to stay with him for the whole Shabbos."
     ],
-    "answer": "Cold rain makes everyone hide their faces in turned-up collars.",
+    "answer": "It kept him from his son's house, so he would be alone.",
     "proof": [
-     "with coat collars turned high",
-     "with the collar turned up to his ears"
+     "But the roads closed, and my son cannot get here either.",
+     "So now I will light candles and eat my soup alone."
     ],
-    "proofAll": true,
-    "partNote": "That is what the weather does to the people on the street. Now find the newcomer's collar.",
-    "hint": "Find the drizzle. Then look at how the people on the street, and the tall man, wear their coats.",
-    "pickHint": "In rain like this, what do people do with their coats? Who else does it?",
+    "pickHint": "He had a plan for today. Read what stopped it.",
+    "hint": "Tap what stopped him from going to his son, or what he will do instead.",
     "slot": "what",
-    "fill": "rain hides faces",
+    "fill": "snow keeps his son away",
     "twin": {
-     "text": "By evening, the snow was falling hard. Every man walking home from Maariv had a scarf wrapped up to his nose. So when a tall man in a scarf knocked on the door, Shimmy could not tell if it was his uncle or a stranger.",
-     "q": "How does the weather matter for what comes next?",
+     "text": "Chaim's class trip was set for Sunday. But the bus company canceled all trips because of the storm. So the boys stayed in their classroom and played board games.",
+     "q": "How did the storm change the class's plans?",
      "choices": [
-      "It makes men cover their faces, so the visitor is hard to know",
-      "The snow stops, so the street fills with people",
-      "The snow keeps every man home from Maariv"
+      "It canceled the trip, so they stayed in school.",
+      "It sent the class on a longer trip.",
+      "It made the teacher cancel the board games."
      ],
-     "answer": "It makes men cover their faces, so the visitor is hard to know",
+     "answer": "It canceled the trip, so they stayed in school.",
      "proof": [
-      "Every man walking home from Maariv had a scarf wrapped up to his nose.",
-      "Shimmy could not tell if it was his uncle or a stranger."
+      "But the bus company canceled all trips because of the storm.",
+      "So the boys stayed in their classroom and played board games."
      ],
-     "proofAll": true,
-     "partNote": "That is what the snow does to people. Now find why it matters at the door.",
-     "hint": "Find what the snow makes people wear. Then find the problem at the door."
+     "hint": "Find what the storm stopped, and what the boys did instead."
     }
    }
   },
   {
    "type": "page",
-   "pic": "t2c-dark-doorway-brick-night",
-   "alt": "A dark doorway in a brick wall at night, with no street lamp near it.",
-   "text": "\"Is that you, Meir?\" he asked, doubtfully.\n\n\"Is that you, Yossi Berman?\" cried the man in the door.\n\n\"Bless my heart!\" exclaimed the new arrival, grasping both the other's hands with his own. \"It's Meir, sure as can be. I was certain I'd find you here if you were still in existence. Well, well, well! Twenty years is a long time. The old pizza shop's gone, Meir. I wish it had lasted, so we could have had another supper there. How has California treated you, old man?\"\n\n\"Wonderful. It has given me everything I asked it for. You've changed lots, Yossi. I never thought you were so tall by two or three inches.\"\n\n\"Oh, I grew a bit after I was twenty.\"\n\n\"Doing well in Baltimore, Yossi?\"\n\n\"Fairly well. I have a position in a shul office. Come on, Meir. We'll go around to a place I know and have a good long talk about old times.\"",
+   "pic": "round-wall-clock-white",
+   "alt": "A round clock with a white face and black hands.",
+   "text": "Elchonon glanced at the round clock on the wall. It said 4:00. Candle lighting was in twenty-two minutes.\n\nHe thought about the long walk home. It was eight blocks in the drifts. The plow track on the avenue was already filling with new snow. It had taken him fifty minutes to get here. Through the window, the sky was turning gray, and every minute the gray got darker.\n\n\"I have to go,\" he said. But he did not move.",
    "ask": {
-    "q": "Which detail shows Meir half-senses that something is off?",
+    "q": "Why can't Elchonon simply walk home now?",
     "choices": [
-     "He notices 'Yossi' seems taller than he remembers.",
-     "He is shocked that the pizza shop is gone.",
-     "He is surprised that Yossi is so happy to see him."
+     "The deep snow and the early sunset leave too little time.",
+     "He is too tired from the door to walk all eight blocks home.",
+     "He must wait for the plow to clear the avenue."
     ],
-    "answer": "He notices 'Yossi' seems taller than he remembers.",
+    "answer": "The deep snow and the early sunset leave too little time.",
     "proof": [
-     "I never thought you were so tall by two or three inches."
+     "Candle lighting was in twenty-two minutes.",
+     "It had taken him fifty minutes to get here."
     ],
-    "hint": "Read what Meir says right after 'Wonderful.' Does something about Yossi surprise him?",
-    "pickHint": "In the dark Bob cannot see a face. What else can he notice about a man?",
+    "proofAll": true,
+    "partNote": "That is how little time is left. Now find how long the walk takes.",
+    "pickHint": "Compare the time left with the time the walk takes.",
+    "hint": "Tap how many minutes are left, and how long the walk took.",
     "twin": {
-     "text": "Hershel hugged the man who said he was his cousin from Antwerp. “It's been so long!” said the man. Hershel smiled, but then he paused. “Funny,” he said. “I remember you speaking Yiddish, not this perfect English.”",
-     "q": "Which detail shows Hershel half-senses that something is off?",
+     "text": "Shmuel's bus would leave at 5:00. It was 4:50. The bus stop was a fifteen-minute walk through the mud.",
+     "q": "Why will Shmuel miss his bus?",
      "choices": [
-      "He notices the man talks differently than he remembers",
-      "He will not hug the man at all",
-      "He says it has been too long to know him"
+      "The muddy walk takes longer than the time left.",
+      "He is too tired to walk to the stop.",
+      "The bus stop is closed because of the mud."
      ],
-     "answer": "He notices the man talks differently than he remembers",
+     "answer": "The muddy walk takes longer than the time left.",
      "proof": [
-      "I remember you speaking Yiddish, not this perfect English."
+      "It was 4:50.",
+      "The bus stop was a fifteen-minute walk through the mud."
      ],
-     "hint": "Find the moment Hershel pauses. What surprises him about the man?"
+     "hint": "Compare the minutes left with the minutes of walking."
     }
    }
   },
   {
    "type": "page",
-   "pic": "t2c-bright-lamp-brick-wall-night",
-   "alt": "A bright lamp lights an old brick wall and its windows at night.",
-   "text": "The two men started up the street, arm in arm. The man from California, his pride enlarged by success, was beginning to outline the history of his career. The other, sunk in his overcoat, listened with interest.\n\nAt the corner stood a kosher grocery, brilliant with electric lights. When they came into this glare, each of them turned at the same moment to look at the other's face.\n\nThe man from California stopped suddenly and pulled his arm free.\n\n\"You're not Yossi Berman,\" he said sharply. \"Twenty years is a long time, but not long enough to change a round face into a long, thin one.\"",
+   "pic": "t2c-black-rotary-phone",
+   "alt": "An old black desk telephone with a round dial.",
+   "text": "\"Go home, Elchonon,\" said Reb Gershon. \"I do not want you out in this.\"\n\nElchonon looked at Reb Gershon, standing alone in the quiet hall with his cane. Then he looked at the old black phone on the table.\n\n\"May I call my mother?\" he asked.\n\nHe dialed. \"Ima, it is Elchonon. I am at Reb Gershon's. The snow is too deep, and there is not enough time. Can I stay here with him?\"\n\nThere was a pause. Then Ima said, \"Yes. Give him a Gut Shabbos from all of us.\"",
    "ask": {
-    "q": "What job does the bright light at the corner do in the plot?",
+    "q": "Why does Elchonon choose to stay with Reb Gershon?",
     "choices": [
-     "It lets Meir see who the stranger really is.",
-     "It shows Meir that the corner store is still open late.",
-     "It reminds Meir of the old pizza shop."
+     "He cannot get home in time, and he will not leave him alone.",
+     "Reb Gershon begs him to stay and eat the Shabbos meal there.",
+     "His mother tells him to stay."
     ],
-    "answer": "It lets Meir see who the stranger really is.",
+    "answer": "He cannot get home in time, and he will not leave him alone.",
     "proof": [
-     "When they came into this glare, each of them turned at the same moment to look at the other's face."
+     "Elchonon looked at Reb Gershon, standing alone in the quiet hall with his cane.",
+     "The snow is too deep, and there is not enough time."
     ],
-    "hint": "Up to now the two men walked in the dark. Find what happens the moment they reach the lights.",
-    "pickHint": "What could Bob not do in the dark street that he can do here?",
+    "proofAll": true,
+    "partNote": "That shows why he cares. Now find why he cannot go home.",
+    "pickHint": "Who asked first, Reb Gershon or Elchonon? Then look at what Elchonon sees and what he tells his mother.",
+    "hint": "Tap what Elchonon sees in the hall, and what he tells his mother.",
+    "slot": "who",
+    "fill": "stays to keep him company",
     "twin": {
-     "text": "The two boys whispered on the dark porch, sure that no one could see them. Then Abba switched on the porch light. In its glare, Abba saw the cookie crumbs all over Yonasan's shirt.",
-     "q": "What job does the porch light do in the story?",
+     "text": "Noam sat alone at the end of the lunch table. He did not say a word. Yosef's own table was loud and had an empty seat. Yosef picked up his tray and walked over to Noam.",
+     "q": "Why does Yosef choose to sit with Noam?",
      "choices": [
-      "It shows the proof of what the boys did",
-      "It helps the boys find their way inside",
-      "It lets the boys see Abba coming"
+      "He sees Noam alone and wants to keep him company.",
+      "Noam asks him to come over.",
+      "His own table has no room left."
      ],
-     "answer": "It shows the proof of what the boys did",
+     "answer": "He sees Noam alone and wants to keep him company.",
      "proof": [
-      "In its glare, Abba saw the cookie crumbs all over Yonasan's shirt."
+      "Noam sat alone at the end of the lunch table.",
+      "Yosef picked up his tray and walked over to Noam."
      ],
-     "hint": "Up to now they were in the dark. Find what happens the moment the light comes on."
+     "hint": "Find where Noam sits, and what Yosef does about it."
     }
    }
   },
   {
    "type": "page",
    "pic": "t2c-wall-lantern-street-dusk",
-   "alt": "A glowing wall lantern on a city street at dusk.",
-   "text": "\"No, I'm not,\" said the tall man, and now he laughed. \"I'm Dovid Berman. Yossi is my father. Don't be angry. Here is a note he asked me to hand you. You may read it here at the window, under the light.\"\n\nThe man from California unfolded the little piece of paper handed him. His face was calm when he began to read, but his eyes were wet by the time he had finished. The note was rather short.",
+   "alt": "A lit lantern on a house wall, and a quiet street of houses at dusk.",
+   "text": "At 4:15, Elchonon stepped out onto the front steps to shake the snow off his boots. The snow had stopped. The street was so quiet that he could hear his own breathing. There were no cars and no buses.\n\nThen, from one of the houses, came a faint niggun. Another house joined in, and another. The Shabbos song floated over the white street from window to window.",
    "ask": {
-    "q": "How does Bob react as he reads the note?",
+    "q": "How does the snow change what Elchonon hears on the street?",
     "choices": [
-     "His proud calm turns into tears.",
-     "He grows angry that his friend hid from him.",
-     "He folds it up and puts it away, calm as before."
+     "It stops the traffic, so the neighbors' singing carries.",
+     "It covers every sound, so he hears nothing at all.",
+     "It makes the neighbors sing louder than they usually would."
     ],
-    "answer": "His proud calm turns into tears.",
+    "answer": "It stops the traffic, so the neighbors' singing carries.",
     "proof": [
-     "his eyes were wet by the time he had finished."
+     "The street was so quiet that he could hear his own breathing.",
+     "Then, from one of the houses, came a faint niggun."
     ],
-    "hint": "Find the sentence about his face: at the start of reading, and at the end.",
-    "pickHint": "Compare his face before and after he reads.",
+    "proofAll": true,
+    "partNote": "That shows how quiet it is. Now find what he hears in the quiet.",
+    "pickHint": "With no cars and buses, what is left to hear?",
+    "hint": "Tap how quiet the street is, and what he hears.",
     "twin": {
-     "text": "Dovber opened the letter from the yeshiva with a big smile. As he read, the smile slowly faded. By the last line, he set the letter down and stared out the window.",
-     "q": "How does Dovber react as he reads the letter?",
+     "text": "The first snow fell on the camp overnight. In the morning, the lake and the fields were silent. Even a woodpecker tapping far away sounded clear.",
+     "q": "How does the snow change what the boys hear at camp?",
      "choices": [
-      "His hope turns to disappointment",
-      "He smiles more with every line",
-      "He puts it down without reading it"
+      "It hushes the camp, so small sounds carry.",
+      "It covers every sound, so nothing is heard.",
+      "It makes the woodpecker tap louder."
      ],
-     "answer": "His hope turns to disappointment",
+     "answer": "It hushes the camp, so small sounds carry.",
      "proof": [
-      "As he read, the smile slowly faded.",
-      "By the last line, he set the letter down and stared out the window."
+      "In the morning, the lake and the fields were silent.",
+      "Even a woodpecker tapping far away sounded clear."
      ],
-     "hint": "Compare his face at the start of the letter with the end."
+     "hint": "Find how quiet the camp is, and what the boys can still hear."
     }
    }
   },
   {
    "type": "page",
-   "pic": "t2c-old-yellow-paper",
-   "alt": "A plain old sheet of paper, a little worn.",
-   "text": "\"Meir: I was at the appointed place on time. When you clicked on your flashlight to look at your watch, I saw that it was really you. I stood in the dark across the street, and I could not make my feet cross. You came back a success, and I am a plain man who fixes shul roofs. So I sent my son Dovid to bring you home. Supper is on the table. YOSSI.\"",
+   "pic": "shabbos-candles-glass",
+   "alt": "Shabbos candles burning in glass holders.",
+   "text": "At 4:20, Reb Gershon lit his Shabbos candles with a shaking hand. Elchonon stood beside him. When the flames steadied, the old man did not speak for a long moment.\n\n\"Forty years I have lived in this house,\" he said at last. \"In every storm, I stayed alone, and no one came. Today a boy came through the snow with a box and a shovel.\" He shook his head. \"I thought the storm took my Shabbos. It brought me one.\"",
    "ask": {
-    "q": "What did the dark street and the flashlight together let Yossi do?",
+    "q": "How does Reb Gershon feel at the end, and why?",
     "choices": [
-     "See Meir's face while Meir could not see him.",
-     "Hide from the volunteer until he was gone.",
-     "Read the time on Meir's watch."
+     "Glad: the storm that kept his son away brought Elchonon.",
+     "Sad: the storm ruined his plans for Shabbos.",
+     "Angry: Elchonon should have gone home to his own family."
     ],
-    "answer": "See Meir's face while Meir could not see him.",
+    "answer": "Glad: the storm that kept his son away brought Elchonon.",
     "proof": [
-     "When you clicked on your flashlight to look at your watch, I saw that it was really you."
+     "I thought the storm took my Shabbos. It brought me one."
     ],
-    "hint": "Yossi explains in his note. Which moment from the beginning of the story does he name?",
-    "pickHint": "Yossi stood across the street. What did he see by the flashlight?",
-    "slot": "who",
-    "fill": "Yossi sends his son",
+    "pickHint": "Compare what he thought the storm did with what he says it did.",
+    "hint": "Tap what he says the storm took, and what it brought.",
     "twin": {
-     "text": "Leibel stood in the dark hallway outside the dining room, where no one could see him. Inside, under the bright lamp, his brothers were hiding his birthday cake behind their backs. Leibel smiled and tiptoed back to bed.",
-     "q": "What did the dark hall and the bright room together let Leibel do?",
+     "text": "Yankel's team lost the final game in pouring rain. The boys walked slowly off the wet field. Then the coach handed out hot cocoa under his big umbrella, and Yankel laughed. \"Best loss ever,\" he said.",
+     "q": "How does Yankel feel at the end, and why?",
      "choices": [
-      "See the surprise without being seen himself",
-      "Hide his own present from his brothers",
-      "Eat a piece of the birthday cake"
+      "Cheerful: the cocoa and laughing cheered him up.",
+      "Upset: he is still angry about the loss.",
+      "Cold: the rain made him want to go home."
      ],
-     "answer": "See the surprise without being seen himself",
+     "answer": "Cheerful: the cocoa and laughing cheered him up.",
      "proof": [
-      "Leibel stood in the dark hallway outside the dining room, where no one could see him.",
-      "Inside, under the bright lamp, his brothers were hiding his birthday cake behind their backs."
+      "Then the coach handed out hot cocoa under his big umbrella, and Yankel laughed.",
+      "\"Best loss ever,\" he said."
      ],
-     "proofAll": true,
-     "partNote": "That is why no one sees him. Now find what he can see.",
-     "hint": "Find where Leibel stands and where his brothers are. Who can see whom?"
+     "hint": "Find what the coach did, and what Yankel says at the end."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "challah-on-shabbos-tray",
+   "alt": "A big braided challah on a silver challah tray.",
+   "text": "Later that night, the two of them sat at the table with the challos Elchonon had carried. Reb Gershon made Kiddush. Elchonon sang every zemer he knew, and Reb Gershon sang along in a rough, happy voice.\n\nElchonon thought about the sledding trip. He did not mind missing it at all.\n\n\"Gut Shabbos, Elchonon,\" said Reb Gershon. Outside, the snow began again, softly.",
+   "ask": {
+    "q": "How did the snowy Friday change Elchonon?",
+    "choices": [
+     "He stopped grumbling about the snow and was glad to be there.",
+     "He wished he had walked home through the deep snow instead.",
+     "He was still upset about the sledding trip."
+    ],
+    "answer": "He stopped grumbling about the snow and was glad to be there.",
+    "proof": [
+     "Elchonon thought about the sledding trip.",
+     "He did not mind missing it at all."
+    ],
+    "proofAll": true,
+    "partNote": "That is what he thought about. Now find how he felt about it.",
+    "pickHint": "At the start, he was grumpy about the snow. Is he still grumpy now?",
+    "hint": "Compare how he felt at the start of the story with how he feels now.",
+    "twin": {
+     "text": "Before camp, Dovid dreaded the long bus ride and the cold lake. By the last day, he had learned to swim and made three friends. On the ride home he asked, \"Can we go back next summer?\"",
+     "q": "How did camp change Dovid?",
+     "choices": [
+      "He went from dreading camp to wanting to return.",
+      "He still wished he had stayed home.",
+      "He was afraid of the lake all summer."
+     ],
+     "answer": "He went from dreading camp to wanting to return.",
+     "proof": [
+      "Before camp, Dovid dreaded the long bus ride and the cold lake.",
+      "On the ride home he asked, \"Can we go back next summer?\""
+     ],
+     "hint": "Compare how he felt before camp with his question at the end."
     }
    }
   },
@@ -511,36 +517,36 @@
   },
   {
    "type": "because",
-   "pic": "t2c-dark-doorway-brick-night",
-   "alt": "A dark doorway in a brick wall at night, under one lamp.",
-   "q": "How did the dark street help Yossi? Say it with proof.",
+   "pic": "t2c-wooden-front-door-steps",
+   "alt": "A wooden front door at the top of a few stone steps.",
+   "q": "Why did Elchonon spend Shabbos at Reb Gershon's house? Say it with proof.",
    "answers": [
     {
-     "t": "Yossi saw Meir's face by the flashlight, but Meir could not see Yossi",
+     "t": "The snow and the early sunset left no time to get home",
      "ok": true
     },
     {
-     "t": "The dark let Meir slip away before Yossi came",
-     "why": "Meir waited in the doorway. His flashlight showed his face."
+     "t": "Reb Gershon asked him to stay",
+     "why": "Reb Gershon told him to go home."
     },
     {
-     "t": "The rain kept Yossi from coming to the meeting",
-     "why": "Yossi came on time. He stood across the street."
+     "t": "His mother told him to stay",
+     "why": "Elchonon asked first. She only said yes."
     }
    ],
    "proofs": [
     {
-     "t": "When you clicked on your flashlight to look at your watch, I saw that it was really you.",
+     "t": "The snow is too deep, and there is not enough time.",
      "ok": true,
-     "why": "In the dark, the flashlight lit Meir's face for Yossi."
+     "why": "Elchonon says it himself: the snow and the clock stop him."
     },
     {
-     "t": "There was now a fine, cold drizzle falling, and the wind had risen.",
-     "why": "That is the weather, not how Yossi knew Meir."
+     "t": "Elchonon was grumpy.",
+     "why": "That tells his mood at the start, not why he stayed."
     },
     {
-     "t": "It was torn down then.",
-     "why": "That is about the old pizza shop, not how Yossi knew Meir."
+     "t": "A snow shovel leaned on the porch rail, its blade stuck in the drift.",
+     "why": "That tells how he opened the door, not why he stayed."
     }
    ]
   },
@@ -549,15 +555,15 @@
    "say": "The setting decided the story!",
    "stamp": "Proved!",
    "button": "A new story ▶",
-   "pic": "umbrella-raindrops-closeup",
-   "alt": "Raindrops on top of an open umbrella."
+   "pic": "shabbos-candles-glass",
+   "alt": "Shabbos candles burning in glass holders."
   },
   {
    "type": "case",
    "title": "New story: The Blackout Shabbos",
    "pic": "core-math-frac0405-today",
    "alt": "Two boys at a Shabbos table with candles and challah, each holding a piece of kugel.",
-   "text": "The storm knocked out the power on Friday afternoon, two hours before Shabbos. The fridge went quiet. The oven, with the chicken half cooked, went cold. Out on the avenue the traffic lights were dark, and the cars crept through the snow.\n\nMendy's father looked at the clock, then at the sky, then at the chicken. \"We can't finish it here,\" he said. \"But the Golds have a gas stove.\" So Mendy carried the pan three blocks on foot, with a dish towel over it, while the flakes came down.\n\nThat Shabbos, both families ate together by candlelight, because it was easier to keep one warm house than two cold ones. Mendy said it was the best Shabbos of the winter.",
+   "text": "The summer storm knocked out the power on Friday afternoon, two hours before Shabbos. The fridge went quiet. The oven, with the chicken half cooked, went cold. Out on the avenue the traffic lights were dark, and the cars crept through the rain.\n\nMendy's father looked at the clock, then at the sky, then at the chicken. \"We can't finish it here,\" he said. \"But the Golds have a gas stove.\" So Mendy carried the pan three blocks on foot, with a dish towel over it, while the rain came down.\n\nThat Shabbos, both families ate together by candlelight, because it was easier to keep one lit house than two dark ones. Mendy said it was the best Shabbos of the summer.",
    "asks": [
     {
      "q": "Which part of the setting creates the problem?",
@@ -568,7 +574,7 @@
      ],
      "answer": "The power goes out before Shabbos.",
      "proof": [
-      "The storm knocked out the power on Friday afternoon,"
+      "The summer storm knocked out the power on Friday afternoon,"
      ],
      "hint": "Find the first thing that goes wrong, and when it happens.",
      "pickHint": "What happened to the house two hours before Shabbos?",
@@ -593,11 +599,11 @@
     {
      "q": "What does the setting force Mendy to do?",
      "choices": [
-      "Carry the food on foot through the falling snow.",
-      "Drive the pan across town to the Golds in the snow.",
+      "Carry the food on foot through the rain.",
+      "Drive the pan across town to the Golds in the rain.",
       "Cook the chicken himself."
      ],
-     "answer": "Carry the food on foot through the falling snow.",
+     "answer": "Carry the food on foot through the rain.",
      "proof": [
       "carried the pan three blocks on foot,"
      ],
@@ -623,16 +629,16 @@
     {
      "q": "How does the setting shape the families' choice for Shabbos?",
      "choices": [
-      "The cold pushes them to share one warm house.",
+      "The dark pushes them to share one lit house.",
       "They each eat alone by candlelight, in their own homes.",
       "They eat the half-cooked chicken cold in the dark."
      ],
-     "answer": "The cold pushes them to share one warm house.",
+     "answer": "The dark pushes them to share one lit house.",
      "proof": [
-      "because it was easier to keep one warm house than two cold ones."
+      "because it was easier to keep one lit house than two dark ones."
      ],
      "hint": "Find the reason the story gives for where they ate.",
-     "pickHint": "Two cold houses, or one warm one?",
+     "pickHint": "Two dark houses, or one lit one?",
      "slot": "who",
      "label": "Choice?",
      "twin": {
@@ -729,28 +735,28 @@
   {
    "type": "done",
    "say": "You can show how a setting shapes the characters and the plot!",
-   "pic": "t2c-lantern-on-cobblestones",
-   "alt": "A small lantern glows on cobblestones at night."
+   "pic": "snowy-street-winter",
+   "alt": "A snowy street with houses and a car covered in snow."
   }
  ],
  "nextDay": {
   "title": "Tomorrow's story",
   "unseen": true,
-  "pic": "bare-tree-in-snow",
-  "alt": "A big bare tree standing in a snowy field.",
+  "pic": "t2c-western-desert-mountains",
+  "alt": "A wide, dry land with mountains far away.",
   "picAfter": true,
-  "text": "The blizzard started on Friday afternoon, and by candle lighting the roads were closed. Twelve men who had walked to shul for Kabbalas Shabbos could not get home through the drifts. The Rav opened the shul kitchen. Somebody found challah in the freezer, and somebody else found grape juice. They made Kiddush on the bimah and slept on the benches in their coats. In the morning the snow was too deep for anyone else to come. So those twelve men davened Shacharis together, alone in the big shul. For years afterward they called themselves the Blizzard Minyan.",
+  "text": "On the hottest Tuesday of the summer, the camp bus broke down on a long, empty highway. The air shimmered. There was no shade, only a field of dry grass, and the nearest town was ten miles away. Reb Dovid, the driver, told the boys to sit in the thin shadow of the bus. They shared the last jug of water, one small cup each. To pass the time, Binyomin started a song, and soon all thirty boys were singing. Two hours later, a tow truck found them still singing, hoarse and cheerful. \"Best day of camp,\" said Binyomin.",
   "asks": [
    {
-    "q": "What did the setting do to the twelve men?",
+    "q": "What did the setting do to the boys?",
     "choices": [
-     "Snow trapped them in the shul overnight.",
-     "The snow stopped them from walking to shul in the first place.",
-     "The Rav sent them home before the snow got worse."
+     "It left them stuck in the heat with little water and no shade.",
+     "It made them argue until the tow truck came.",
+     "It gave them a field to play ball in."
     ],
-    "answer": "Snow trapped them in the shul overnight.",
+    "answer": "It left them stuck in the heat with little water and no shade.",
     "proof": [
-     "could not get home through the drifts."
+     "There was no shade, only a field of dry grass, and the nearest town was ten miles away."
     ],
     "slot": "where",
     "label": "Setting?"
@@ -758,13 +764,13 @@
    {
     "q": "How did the place shape what they did?",
     "choices": [
-     "They made the shul their home.",
-     "They walked home through the drifts anyway.",
-     "They went to a neighbor's house for the night."
+     "With nowhere to go, they sang together to pass the time.",
+     "They walked ten miles to the nearest town.",
+     "They fixed the bus themselves."
     ],
-    "answer": "They made the shul their home.",
+    "answer": "With nowhere to go, they sang together to pass the time.",
     "proof": [
-     "slept on the benches in their coats."
+     "To pass the time, Binyomin started a song,"
     ],
     "slot": "who",
     "label": "Choice?"
@@ -772,33 +778,12 @@
   ]
  },
  "pictures": {
-  "note": "Every screen has a picture. From the school art library: night streets and doorways, a pocket watch, a steam engine (Baltimore's B&O), street lamps in fog, a bright lamp on a brick wall, a street lantern, a plain old sheet of paper (Yossi's note), a brass compass (tip), raindrops on an umbrella (solved), a lantern (done), the Shabbos table (new story) and the bell on the dock (last story). No photo shows the two men; the scenes with them are still on order (below).",
-  "orders": [
-   {
-    "id": "g7-promise-doorway",
-    "mustShow": "Baltimore about 9:45 on a windy night: a tall man in a yellow patrol vest with a flashlight slows beside a man leaning in the dark doorway of a closed shoe store, a suitcase at his feet; wet pavement, empty street (boys and men only, modest)",
-    "band": "M68"
-   },
-   {
-    "id": "g7-promise-flashlight",
-    "mustShow": "Close-up in a dark doorway: a man clicks on a small flashlight to read a pocket watch; the beam lights a square-jawed face with a small white scar near the right eyebrow",
-    "band": "M68"
-   },
-   {
-    "id": "g7-promise-glare",
-    "mustShow": "Night drizzle: two men in overcoats and black hats, arm in arm, stop under the bright windows of a corner kosher grocery and turn to look at each other's faces",
-    "band": "M68"
-   },
-   {
-    "id": "g7-promise-note",
-    "mustShow": "Under a lit shop window at night, a man in a fine coat reads a small folded note, his eyes wet; a tall young man in a long overcoat and hat waits beside him",
-    "band": "M68"
-   }
-  ]
+  "note": "Every screen has a picture from the school art library (snowy street, rowhouses, a bare tree in snow, a front door and steps, an icy tap, a snow shovel, a clock, an old phone, a street lantern, Shabbos candles, challah). No picture shows the story's two people, so none could give an answer away. No new pictures are needed.",
+  "orders": []
  },
  "credits": [
-  "Story: The Promise at Berel's (Tashbar original, written for this lesson; it replaces the old adapted classic).",
-  "Pictures: Tashbar art library, made for Tashbar Baltimore with an AI image tool, owned by the school; night street, lamp, rain and train photos: art library photos."
+  "Story: Shabbos in the Snow (Tashbar original, written for this lesson; all-new plot, people and setting).",
+  "Pictures: Tashbar art library photos and school-made pictures (licences in art/CATALOG.md)."
  ],
  "reviewGame": {
   "decision": "skill pack",
@@ -973,7 +958,8 @@
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 6, 13 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, tonight's date said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
-   "15 Dec 2026 must-fix round: the secular classic (After Twenty Years) was replaced by a new original frum story, The Promise at Berel's, with every question, choice, proof, hint, twin and the because scene rewritten; quarter-to-ten time fixed; suspicion proof needs both sentences; silly decoys replaced; a setting-changes-choice question added to the last case."
+   "15 Dec 2026 must-fix round: the secular classic (After Twenty Years) was replaced by a new original frum story, The Promise at Berel's, with every question, choice, proof, hint, twin and the because scene rewritten; quarter-to-ten time fixed; suspicion proof needs both sentences; silly decoys replaced; a setting-changes-choice question added to the last case.",
+   "15 Dec 2026 original-story rewrite (v5): the story was written again from scratch (a boy, a snowy Friday, a frozen door, an old man alone); all questions, twins, the because scene, tomorrow and pictures rewritten; no names or events from the old story remain."
   ]
  }
 }
