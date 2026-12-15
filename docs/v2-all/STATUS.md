@@ -12,18 +12,21 @@ Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main
 |---|---|---|---|---|
 | A1 | **Royal Road home** (boys, staff, parents) | MOVING, IN | `claude/sweet-euler-2m2yex` | keep landing in the one spot |
 | A2 | **The lesson engine** (Math engine = every lesson's engine, decision 4) | MOVING, IN | `claude/intelligent-lovelace-7ril24` (Grade 2: 22 lessons, Grade 3: 16, building measurement) | move the player into `v2/app/stage/` with a README; then each piece moves onto it |
-| A3 | **Kindergarten Kriyah** Units 1-10 | IN (live on the 2.0 site) | main | NOT YET IN: Unit 10 spoken lines (`v2-k-kriyah-unit10`), two new games Memory Match and Sound Hopscotch (`v2-k-kriyah-new-games`), clarity round 7 (`k-clarity-wip/review-kriyah`); then onto the engine |
-| A3b | **Kriyah Kingdom** (new kriyah game site, recordings, checkup, rebbe sheet) | MOVING, NOT in 2.0 | `claude/lucid-gates-yf8of1`, own site `kriah-site/` | HOS QUESTION: part of 2.0 (the one spot) or its own site? |
-| A4 | **Kindergarten Numbers** Units 1-15 + graduation | QUIET since 12-02, IN | PRs #253-#1233 (a stack of 16) | Units 9-15 were built on an OLDER Units 1-8: rebuild them on the live 1-8, then ONE pull request for the year |
-| A5 | **Kindergarten ABC** Units 1-3, Review A, calm sample | QUIET since 11-30, IN | PRs #252, #317, #595, #603, #610, #612, #809 | NOT YET IN: Unit 4 (`v2-k-abc-unit4`), `v2-k-abc-calm`; then one pull request |
-| A6 | **Kindergarten Shapes** (the year) | QUIET since 12-02, IN | PRs #257, #260, #293, #301 | one pull request with the graphics |
-| A7 | **Grade 1 Math** map, Units 1-2 | QUIET since 11-27, IN | PRs #578, #601, #623 | NOT YET IN: Unit 3 (`v2-g1-math-unit3`); Units 4-15 not built |
+| A3 | **Kindergarten Kriyah** Units 1-10 | LEFT FOR LATER (HoS 12-15); IN (live on the 2.0 site) | main | NOT YET IN: Unit 10 spoken lines (`v2-k-kriyah-unit10`), two new games Memory Match and Sound Hopscotch (`v2-k-kriyah-new-games`), clarity round 7 (`k-clarity-wip/review-kriyah`); then onto the engine |
+| A3b | **Kriyah Kingdom** (new kriyah game site, recordings, checkup, rebbe sheet) | MOVING, its own site (HoS 12-15: stays its own site for now) | `claude/lucid-gates-yf8of1`, `kriah-site/` | nothing for the one spot now |
+| A4 | **Kindergarten Numbers** Units 1-15 + graduation | LEFT FOR LATER (HoS 12-15: K-2 another time); was QUIET since 12-02, IN | PRs #253-#1233 (a stack of 16) | Units 9-15 were built on an OLDER Units 1-8: rebuild them on the live 1-8, then ONE pull request for the year |
+| A5 | **Kindergarten ABC** Units 1-3, Review A, calm sample | LEFT FOR LATER (HoS 12-15: K-2 another time); was QUIET since 11-30, IN | PRs #252, #317, #595, #603, #610, #612, #809 | NOT YET IN: Unit 4 (`v2-k-abc-unit4`), `v2-k-abc-calm`; then one pull request |
+| A6 | **Kindergarten Shapes** (the year) | LEFT FOR LATER (HoS 12-15: K-2 another time); was QUIET since 12-02, IN | PRs #257, #260, #293, #301 | one pull request with the graphics |
+| A7 | **Grade 1 Math** map, Units 1-2 | LEFT FOR LATER (HoS 12-15: K-2 another time); was QUIET since 11-27, IN | PRs #578, #601, #623 | NOT YET IN: Unit 3 (`v2-g1-math-unit3`); Units 4-15 not built |
 | A8 | **Reading Grades 2-8** (Review Rooms = the plan) | MOVING, IN | `claude/focused-cerf-9arl4f`, `claude/funny-thompson-f34ryz` (8 lessons ready, 9 rooms) | apply the HoS's 8 reading notes (`reviews/reading-hos-notes.md`); move onto the engine |
 | A8b | **Grade 2 "Why?" lesson** (the 6-step sample the HoS shaped) | sample page, NOT 2.0 code | `docs/curriculum-sampling/READING/` on `claude/inspiring-hawking-fi7rh0` | rebuild it on the engine inside the Review Rooms piece |
 | A9 | **Kodesh: Chumash daily + Chumash & Timeline Lab** | QUIET since 11-26, IN | PRs #542, #532 | onto the engine; its game half is The Star Chart (paused) |
 | A10 | **Math ladder sample, Block Builders workbook, Extras, Gallery** | IN | #438, #264, `gifted-darwin-v7advy`, `charming-shannon-e36b4o` | keep as reference pieces |
 
-## B. Games (the second half of each lesson; built on the 1.0 game core, server pays)
+## B. Games (the second half of each lesson)
+
+**HoS 12-15: every game moves into 2.0, into the one spot, next to its lessons. The 1.0 games stay as they are.** Job **B0 · Move the games into 2.0**: first Snowline, The Builders' Yard, The Case Files, The Switch Yard (each into `v2/app/games/<game>/`, on the 2.0 stage, preview money only), then The Sky Bridges, The Word Tower, The Harbour Pilot. Until a game is moved, its pictures are on the review page.
+
 
 | Job | Game | Skills (its rungs) | State | Next step |
 |---|---|---|---|---|
@@ -35,7 +38,7 @@ Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main
 | B6 | **The Case Files** | capitals, punctuation, usage | QUIET since 12-10, WAITS (people pictures) | same |
 | B7 | **The Switch Yard** | grammar | QUIET since 12-09, WAITS (art) | same |
 | B8 | **The Harbour Pilot** | number line, decimals | QUIET since 12-14 | sample, chapter 1 |
-| B9 | **Midbar Dash** (kriyah speed) | kriyah | WAITS on the HoS since 12-08 (#925, clashes with main) | the HoS's answer; then main merged in |
+| B9 | **Midbar Dash** (kriyah speed) | kriyah | GO ON (HoS 12-15); #925 clashes with main | merge main in, finish it, bring it into the one spot |
 | B10 | Game kit (look, voice, checks) | all games | QUIET since 12-08 (`work-game-G-KIT-3`) | only what a game asks for |
 | — | Paused by the HoS: The Star Chart, The Map Tower, The Sky Garden, The Kiddush Kitchen | | PAUSED | nothing |
 | — | Not started: Measurement game, Shapes and graphs game, Fluency game, Balance game | | OPEN | after B4-B8 |
@@ -51,11 +54,13 @@ Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main
 | C5 | Old docs pull requests (#491, #517, #535, #548) | QUIET since 11-26 | close as done |
 | C6 | Keser (#1193, #1333, #1415, #1422) | wait for a Keser approver | not ours: Mrs. Heinemann's |
 
-## D. How 2.0 goes live (unchanged rule, new approver)
+## D. Going live: not now (HoS 2026-12-15)
 
-A piece goes live from its OWN pull request to main once an approver (now including Rabbi Khaver) looks at its look link and says yes. Most 2.0 pull requests today are old stacks that no longer match the one spot. So for each piece: one fresh pull request made from its folders in the one spot, its look link to the HoS, his yes, and it is live. Order: A3 (K Kriyah extras), A4, A5, A6 (Kindergarten first: those boys use 2.0 already), then A2's Math, then A8 Reading.
+Nothing from 2.0 goes live for now. This one spot is the board where the HoS sees, for Grades 2-8, what each lesson and game looks like for a boy, what each lesson contains, and whether it is ready to launch. Launching comes later, piece by piece, each with his yes (he is a 2.0 approver).
 
-## HOS QUESTIONS
-1. Kriyah Kingdom: part of 2.0 (the one spot) or its own site?
-2. The games are built on the 1.0 game core (it pays and records on the server). Recommendation: keep them there, and let the 2.0 lesson player open the game level as its second half, the same way the handoff (B3) does in 1.0. No game gets rebuilt. Yes?
-3. Midbar Dash (#925), waiting since 12-08: go on with it?
+**Focus now: Grades 2-8** (A2 Math, A8 Reading, A8b, A9 Kodesh; the games B0-B9). K-1 pieces (A3-A7) wait for later.
+
+## Answered by the HoS (2026-12-15)
+1. Kriyah Kingdom stays its own site for now.
+2. The 2.0 lesson opens its game as the second half: yes. And the games themselves move into 2.0 (the 1.0 games stay).
+3. Midbar Dash goes on.

@@ -38,7 +38,7 @@ STEP 1 · BRING IN WHAT YOU HAVE (today, before any new work)
 STEP 2 · FROM NOW ON
 - Every working step lands in claude/v2-all (merge, build, look, push), at least every 20 minutes, with your card up to date. Nothing 2.0 lives only on a side branch, a pull request or a chat.
 - One shared core: lessons use the Math lesson engine (decision 4; rules docs/LESSON-STAGE.md) and the one look and button kit. Do not make your own copy of an engine, buttons, colors or the guide. If all lessons need a change, make it once in the core, write it in docs/v2-all/CHANGES.md, and look at every piece on /all/ before you push. If your piece still has its own engine, say so on its card; moving it onto the core is part of its work.
-- Going live is unchanged: a piece goes live only from its own pull request to main, after an approver's line (v2/README.md). Keep that pull request the same as your piece in claude/v2-all. Never merge claude/v2-all to main, never post an approval line yourself.
+- Nothing from 2.0 goes live for now (HoS 2026-12-15): this one spot is the board where he reviews every lesson and game for Grades 2-8 (README decisions 5-9: focus Grades 2-8; every game moves into 2.0 beside its lessons; K-2 later). Later, a piece goes live only from its own pull request to main, after an approver's line (v2/README.md). Keep that pull request the same as your piece in claude/v2-all. Never merge claude/v2-all to main, never post an approval line yourself.
 - Reviews: anyone reviewing a piece writes docs/v2-all/reviews/<piece>.md (what works, what to change, ready or not) and links it on the card.
 - All school rules still apply: CLAUDE.md, picture rules, no real student data, the checks decide "ready", save credits, never start over.
 ```
