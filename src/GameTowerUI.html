@@ -455,7 +455,7 @@
     t7: { wall: 'granite', wk: 6, floor: 'slate' }, t8: { wall: 'stone', wk: 7, floor: 'wood' }, t9: { wall: 'stone', wk: 7, floor: 'wood' } };
   function hallWant() { return !!(V && !V.flat && !V.no3d && window.TLStage && HALL3D[V.ch]); }   /* no3d: the 3D hall was slow here, so the canvas room takes over (it has its own slow check, down to the flat door) */
   function hallSync() { if (H && V && H.ch !== V.ch) hallDrop(); if (hallWant()) { if (!H) hallMake(); } else if (H) hallDrop(); }   /* a new room builds its own hall */
-  function hallDrop() { var h = H; H = null; hallLook(false); if (!h) return; if (h.bub && h.bub.parentNode) h.bub.parentNode.removeChild(h.bub); if (h.pick && h.pick.parentNode) h.pick.parentNode.removeChild(h.pick); clearTimeout(h.pickTo); if (h.vig && h.vig.parentNode) h.vig.parentNode.removeChild(h.vig); if (h.unplace) h.unplace(); if (h.host && h.rackPick) h.host.removeEventListener('pointerdown', h.rackPick); keysShow(true); try { if (h.S) h.S.destroy(); } catch (e) {} if (h.el && h.el.parentNode) h.el.parentNode.removeChild(h.el); if (C) C.style.visibility = ''; }
+  function hallDrop() { var h = H; H = null; hallLook(false); if (!h) return; if (h.bub && h.bub.parentNode) h.bub.parentNode.removeChild(h.bub); if (h.pick && h.pick.parentNode) h.pick.parentNode.removeChild(h.pick); if (h.flash && h.flash.parentNode) h.flash.parentNode.removeChild(h.flash); clearTimeout(h.pickTo); if (h.vig && h.vig.parentNode) h.vig.parentNode.removeChild(h.vig); if (h.unplace) h.unplace(); if (h.host && h.rackPick) h.host.removeEventListener('pointerdown', h.rackPick); keysShow(true); try { if (h.S) h.S.destroy(); } catch (e) {} if (h.el && h.el.parentNode) h.el.parentNode.removeChild(h.el); if (C) C.style.visibility = ''; }
   function hallMake() {
     if (!C || !C.parentNode) return;
     var host = C.parentNode, el = document.createElement('div'), h = { el: el, ch: V.ch, S: null, ready: false, key: null, lit: [], open: -1, miss: -1, sp: [] };
@@ -567,7 +567,7 @@
       light.position.set(h.cx, h.cy, -2.2); light.scale.set(r * 3.2, r * 3.2, 1);
       floor.position.y = h.cy - r * 1.18; skirt.position.set(0, floor.position.y + 0.22, -0.48);
       var lx = Math.min(r * (h.arch ? 2.15 : 1.75), h.th * h.ar * 0.7); h.lamps.forEach(function (g) { g.visible = lx > r * 1.3; g.position.set(h.cx + g.userData.side * lx, floor.position.y, 0.3); g.scale.setScalar(Math.max(0.45, r * 0.62)); });
-      key.scale.setScalar(r * (h.keyTex ? 1.3 : 0.95)); };
+      key.scale.setScalar(r * (h.keyTex ? (wide() ? 1.9 : 1.3) : 0.95)); };   /* review 11: the flying key is big enough on a Chromebook that the snap reads as an impact */
     /* review 5 (D1, the broccoli test): on a wide screen his keys hang in the hall itself, on the wall beside the door; he taps the key, and it flies into the lock (core world input) */
     h.rack = []; h.rackY = [0.36, 0.53, 0.7]; h.ray = new T3.Raycaster(); h.focus = -1;
     h.rackPick = function (ev) { if (!h.rack.length || !h.api) return; var b = h.el.getBoundingClientRect(), m = new T3.Vector2((ev.clientX - b.left) / b.width * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1);
@@ -592,10 +592,10 @@
     (h.rack || []).forEach(function (g, i) { var at = rackAt(h, i); g.position.x = at.x; g.position.y = at.y; g.rotation.z = V.reduce ? 0 : Math.sin(t * 1.6 + i * 1.3) * 0.04; var f = h.focus === i ? 1.12 : 1; g.scale.setScalar((g.userData.tex ? 1 : h.r * 0.5) * f); });   /* the keys hang still enough to read (D7); the focused one comes forward */
     var lv5 = Math.min(3, Math.floor((V.turned || 0) / 5)); if (h.lampLv == null) h.lampLv = lv5;   /* review 6 (D9): the hall brightens every 5 locks: both lamps flare up, a step at a time */
     if (lv5 > h.lampLv && !V.reduce) h.lamps.forEach(function (g) { hallBurst(h, g.position.x, g.position.y + 2.5 * g.scale.y, 12); }); h.lampLv = lv5;
-    h.lamps.forEach(function (g) { g.children.forEach(function (c) { if (c.userData.glow === 1) c.material.opacity = 0.45 + 0.15 * lv5; else if (c.userData.glow === 2) c.material.opacity = 0.18 + 0.12 * lv5; }); });
+    h.lamps.forEach(function (g) { g.children.forEach(function (c) { if (c.userData.glow === 1) { c.material.opacity = 0.45 + 0.15 * lv5; c.scale.setScalar(1.5 * (1 + 0.3 * lv5)); } else if (c.userData.glow === 2) { c.material.opacity = 0.18 + 0.12 * lv5; c.scale.setScalar(3.4 * (1 + 0.2 * lv5)); } }); });   /* review 11: each stage the lamps' light grows (seen in a still frame) */
     var tn = V.turned || 0, stg = h.open >= 0 ? 4 : tn >= 15 ? 3 : tn >= 10 ? 2 : tn >= 5 ? 1 : 0;   /* review 10 (D9): the hall changes in stages: a ring turns at 5, the second lock face at 10, the door glows from 15 */
     if (h.stg == null) { h.stg = stg; h.stT = -9; h.ringA = h.ringTo = -Math.min(3, stg) * Math.PI / 6; }
-    if (stg > h.stg) { var was = h.stg; h.stg = stg; if (stg < 4) { h.stT = t + 0.45; h.ringFrom = h.ringA; h.ringTo = -stg * Math.PI / 6;
+    if (stg > h.stg) { var was = h.stg; h.stg = stg; if (stg < 4) { h.stT = t + 0.45; h.ringFrom = h.ringA; h.ringTo = -stg * Math.PI / 6; if (!V.reduce) { h.kick = t + 0.45; h.kickN = 1.6; hallFlash(h); }
       setTimeout(function () { if (H !== h) return; try { if (h.api && h.api.sound) { h.api.sound('game-sfx-stone-1', { rate: 0.8, vol: 0.6 }); h.api.sound('game-sfx-lever', { rate: 0.9, vol: 0.5 }); } } catch (e) {} if (!V.reduce) hallBurst(h, h.cx, h.cy + h.r * 1.17, 14); guideSay(h, 'stage', true); if (stg <= 2 && V.mode !== 'place') setTimeout(function () { if (H === h) pickShow(h); }, 900); }, 450); } }
     var ra = h.stT > 0 && t > h.stT ? Math.min(1, (t - h.stT) / 0.6) : (h.stT > 0 ? 0 : 1); if (V.reduce) ra = 1;
     if (h.ringFrom != null) { var rb2 = ra < 1 ? 1 + 2.7 * Math.pow(ra - 1, 3) + 1.7 * Math.pow(ra - 1, 2) : 1; h.ringA = h.ringFrom + (h.ringTo - h.ringFrom) * rb2; }
@@ -637,6 +637,9 @@
     pos.needsUpdate = true; h.pts.material.opacity = alive ? 1 : 0;
     S.follow({ x: h.cx || 0, y: 0, z: 0 });
   }
+  function hallFlash(h) {   /* review 11: a stage change is a moment: a warm flash over the hall */
+    if (!h.flash && h.host) { var f = document.createElement('div'); f.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .5s ease-out;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(255,236,170,.75),rgba(255,200,90,.25) 60%,rgba(255,200,90,0))'; h.host.appendChild(f); h.flash = f; }
+    var fl = h.flash; if (!fl) return; setTimeout(function () { fl.style.transition = 'none'; fl.style.opacity = '1'; setTimeout(function () { fl.style.transition = 'opacity .9s ease-out'; fl.style.opacity = '0'; }, 60); }, 450); }
   function pickShow(h) {   /* review 10 (D9): one real choice: at lock 5 and lock 10 he picks which kind of lock comes next (it never stops the game) */
     if (!h || !T || !window.TLK) return; var p = h.pick;
     if (!p) { p = document.createElement('div'); p.className = 'tw-pick'; p.style.cssText = 'position:absolute;z-index:3;max-width:300px;background:#fffaf0;border:2px solid #9a6e26;border-radius:14px;padding:8px 10px;box-shadow:0 6px 16px rgba(60,30,0,.25);font:700 16px/1.25 system-ui,sans-serif;color:#2e1c08;text-align:center'; (h.host || h.el.parentNode).appendChild(p); h.pick = p;
@@ -649,7 +652,7 @@
   function doorOpen(api) {   /* once a round: the finale, or the round's end for a chapter test won */
     if (!V || V.open >= 0 || V.opening) return; var v = V; v.opening = true;
     setTimeout(function () { if (V !== v) return; v.opening = false; if (v.open >= 0) return; v.open = v.t;   /* the last key turns first */
-      if (H && H.ready) { H.open = H.S.time; hallBurst(H, H.cx, H.cy, 40); }
+      if (H && H.ready) { H.open = H.S.time; hallBurst(H, H.cx, H.cy, 40); if (!v.reduce) hallFlash(H); }   /* review 11: the finale flares */
       try { if (api && api.sound) api.sound('game-sfx-gate'); } catch (e) {} }, v.reduce ? 0 : 450);
   }
   function hallLook(on) { var d = document.getElementById('tlg'); if (d) d.classList.toggle('tw-hall', !!on); }
