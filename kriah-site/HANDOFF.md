@@ -81,6 +81,12 @@ alone and it tells him if he was right.
   explanations belong on the grown-up's screens only.
 - Changed this day: zip line -> zipper (Zayin), cough drop -> candy (Kaf/Chaf), pizza -> tzedakah box (Tzadik),
   tack in a tire -> a dot (Tuf/Suf); all lines shortened. Pegs still need a rebbe's check.
+- **Letter pictures = the school's Aleph-Beis poster** (HoS 2026-12-15: "use some of that for pegging ... nothing odd ...
+  very natural, very kid-friendly"): all 32 letters use `art/pics/abp-*` (each letter made of a real thing whose Hebrew
+  word has its sound: Avatiach, Balonim, Gevinah, Deles, ...). Line: "Gimmel. Gevinah. g!". As he learns a letter the
+  picture washes out and the plain letter shows (`.pegart.photo`). `tools/site-art.js` copies the abp files in.
+  The catalog rows say where they are used and that the HoS allowed it. Nekudos keep the drawn pictures (no poster
+  for them yet): NEXT order a nekudos set in the same style from the HoS's image account.
 
 ## Next steps, in the HoS's order
 1. ~~Clear marking~~ (done) 2. ~~Gap report~~ (done) 4. ~~Game~~ (first version done)

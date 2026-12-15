@@ -282,3 +282,9 @@ ul.flags li{margin:6px 0}
 .pchoice.wrongpick{opacity:.35}
 .pegq .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
 .pegq .big{font-size:clamp(70px,14vw,130px)}
+
+/* poster memory pictures: as he learns the letter, the picture washes out and the plain letter shows */
+.pegart.photo{border-radius:14px;overflow:hidden}
+.pegart.photo .veil{fill:#fffdf6;opacity:calc(1 - var(--fade,1));transition:opacity .6s}
+.pegart.photo .glyph.ghost{fill:#14213a;opacity:calc(1 - var(--fade,1));transition:opacity .6s}
+.pegcard .pegpic{width:fit-content;max-width:100%;margin:0 auto}

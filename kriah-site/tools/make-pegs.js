@@ -110,11 +110,32 @@ const NK = [
    ball(100,168,6,'#123')+ball(100,186,6,'#123')+`<polygon points="150,165 160,160 170,165 170,177 160,182 150,177" fill="#e74c3c"/>`],
 ];
 
+/* The school's Aleph-Beis poster (shared library, abp-*): each letter is made of a real thing whose Hebrew word has
+   that letter's sound. When a letter has one, it is the picture; the plain letter shows through as he learns it.
+   [file, the word as the boy says it] */
+const POSTER = {
+ 'א':['abp-01-aleph','Avatiach'],'בּ':['abp-02-beis','Balonim'],'ב':['abp-02b-veis','Kochav'],'ג':['abp-03-gimmel','Gevinah'],
+ 'ד':['abp-04-dalet','Deles'],'ה':['abp-05-hei','Havdalah'],'ו':['abp-06-vov','Vered'],'ז':['abp-07-zayin','Zayis'],
+ 'ח':['abp-08-ches','Challah'],'ט':['abp-09-tes','Tallis'],'י':['abp-10-yud','Yad'],'כּ':['abp-11-kaf','Kesser'],
+ 'כ':['abp-11b-chaf','Mechonis'],'ך':['abp-11c-chaf-sofit','Melech'],'ל':['abp-12-lamed','Lulav'],'מ':['abp-13-mem','Matzah'],
+ 'ם':['abp-13b-mem-sofit','Yam'],'נ':['abp-14-nun','Ner'],'ן':['abp-14b-nun-sofit','Balon'],'ס':['abp-15-samech','Sufganiyah'],
+ 'ע':['abp-16-ayin','Ugah'],'פּ':['abp-17-pei','Perach'],'פ':['abp-17a-fei','Sefer'],'ף':['abp-17b-fei-sofit','Tof'],
+ 'צ':['abp-18-tzadi','Tzitzis'],'ץ':['abp-18b-tzadi-sofit','Mitz'],'ק':['abp-19-kuf','Kof'],'ר':['abp-20-reish','Rimon'],
+ 'שׁ':['abp-21-shin','Shofar'],'שׂ':['abp-21b-sin','Smichah'],'תּ':['abp-22-tav','Torah'],'ת':['abp-22b-sav','Shabbos']};
+const photoOf = (base, file) =>
+  `<svg viewBox="0 0 200 200" class="pegart photo" role="img"><image href="art/${file}.webp" x="0" y="0" width="200" height="200"/><rect class="veil" width="200" height="200"/><path class="glyph ghost" d="${base}"/></svg>`;
 const svgOf = (base, back, front, extra='', vb='0 0 200 205') =>
   `<svg viewBox="${vb}" class="pegart" role="img"><g class="deco">${back}</g><path class="glyph" d="${base}"/>${extra}<g class="deco">${front}</g></svg>`;
 const out = {letters:{}, neks:{}};
-for (const [ch, b, name, sound, line, how, src, back, front] of L)
-  out.letters[ch] = {name, sound, line, how, src, svg: svgOf(glyph(b), back, front)};
+for (const [ch, b, name, sound, line, how, src, back, front] of L) {
+  const P = POSTER[ch];
+  if (!P) { out.letters[ch] = {name, sound, line, how, src, svg: svgOf(glyph(b), back, front)}; continue; }
+  const [file, word] = P, quiet = sound === 'quiet', end = / sofis$/.test(name), nm = end ? name.replace(' sofis',' at the end') : name;
+  out.letters[ch] = {name, sound, word, pic: file, src: 'the school Aleph-Beis poster (shared art library)',
+    line: `${nm}. ${word}. ${quiet ? 'Quiet!' : sound + '!'}`,
+    how: `Point to the picture. "${nm}. ${word}. ${quiet ? 'Quiet.' : sound + '!'}" He says it 3 times.`,
+    svg: photoOf(glyph(b, 150, 100, 150), file) };
+}
 const mem = glyph('מ');
 for (const [k, name, sound, line, how, src, art] of NK) {
   if (k === 'shuruk') { const v = glyph('ו'); out.neks[k] = {name, sound, line, how, src, svg: svgOf(v, '', ball(78,104,10,'#e74c3c'))}; continue; }
@@ -122,7 +143,8 @@ for (const [k, name, sound, line, how, src, art] of NK) {
 }
 /* look-alike pairs: one anchor each, taught side by side (report, "The look-alike pairs") */
 out.pairs = {
-  'ב|כ':'Beis has a corner at the bottom. Kaf is round.',
+  'בּ|כּ':'Beis has a corner at the bottom. Kaf is round.',
+  'ב|כ':'Veis has a corner at the bottom. Chaf is round.',
   'ד|ר':'Daled has a sharp corner. Reish is round.',
   'ו|ז':'Zayin has a hat on both sides. Vov does not.',
   'ה|ח':'Hei has a hole on top. Ches is closed.',
@@ -132,7 +154,7 @@ out.pairs = {
   'ט|מ':'Tes opens at the top. Mem opens at the bottom.',
   'ך|ן':'Chaf at the end has a roof. Nun at the end does not.',
   'ך|ר':'Chaf at the end goes down low. Reish stays up.',
-  'ע|צ':'Ayin has two eyes. Tzadik has a straight back.',
+  'ע|צ':'Tzadik has a straight back. Ayin does not.',
   'שׁ|שׂ':'Shin: dot on the right. Sin: dot on the left.',
   'kometz|pasach':'Kometz is a little T: aw. Pasach is a flat line: ah.',
   'tzeirei|segol':'Tzeirei has two eggs: ay. Segol has three: eh.',

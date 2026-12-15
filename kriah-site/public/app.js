@@ -172,8 +172,8 @@ function fixIt(it, code, done){
   let kid='', steps=[], title='Fix it now';
   if(tw && peg(tw[0]) && peg(tw[1])){ const a=peg(tw[0]), b=peg(tw[1]), anc=pairOf(tw[0],tw[1]);
     title=`He mixed up ${esc(a.name)} and ${esc(b.name)}`;
-    kid=`<div class="pegrow">${[[tw[0],a],[tw[1],b]].map(([c,p])=>`<div class="pegcard"><div class="pegpic">${p.svg}</div><p class="muted">${esc(p.name)}: <b>${esc(p.sound)}</b></p></div>`).join('')}</div>`;
-    steps=[`Point to each picture and say its line. ${anc?heb(anc):''}`, `Say both together: "${esc(a.name)}, ${esc(a.sound)}. ${esc(b.name)}, ${esc(b.sound)}."`, `Point to one, then the other. He says each sound alone.`]; }
+    kid=`<div class="pegrow">${[[tw[0],a],[tw[1],b]].map(([c,p])=>`<div class="pegcard"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div>`;
+    steps=[`Point to each picture. Say its line together. ${anc?heb(anc):''}`, `Say both together: "${esc(a.name)}, ${esc(a.sound)}. ${esc(b.name)}, ${esc(b.sound)}."`, `Point to one, then the other. He says each sound alone.`]; }
   else if(pegFor(it)){ const p=pegFor(it);
     kid=`<div class="pegcard solo"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`;
     steps=[`Show him the picture and read the line.`, `Say it together: "${esc(p.name)}, ${esc(p.sound)}."`, `Cover the picture with your hand. He says it alone.`]; }
@@ -507,7 +507,7 @@ function pegCard(it, p){ return `<div class="pegcard"><div class="pegpic" style=
   <p class="pegline">${heb(p.line)}</p><p class="muted">${esc(p.name)}: <b>${esc(p.sound)}</b></p></div>`; }
 /* a peg picture for the rebbe's group lesson (full picture: it is for teaching it the first time) */
 const lessonPeg = (x, nek) => { const p = PEGS && (nek ? PEGS.neks[x] : PEGS.letters[x]);
-  return p ? `<div class="pegcard mini"><div class="pegpic" style="--fade:1">${p.svg}</div><p class="muted">${esc(p.name)}: <b>${esc(p.sound)}</b></p></div>` : ''; };
+  return p ? `<div class="pegcard mini"><div class="pegpic" style="--fade:1">${p.svg}</div><p class="muted">${heb(p.line)}</p></div>` : ''; };
 const pairOf = (a,b) => PEGS && (PEGS.pairs[a+'|'+b] || PEGS.pairs[b+'|'+a]);
 function teachPeg(step, pct, sec){
   const items=(step.teach.both||[step.id]).map(id=>K.ITEM[id]), withPeg=items.map(i=>[i,pegFor(i)]).filter(x=>x[1]);
