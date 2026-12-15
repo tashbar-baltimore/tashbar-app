@@ -73,3 +73,6 @@ button.slow{border-color:var(--yel);color:var(--ink)}
 .help{margin-top:12px;font-size:15px}.help summary{cursor:pointer;font-weight:700;color:var(--soft);min-height:32px}.help li{margin:4px 0}
 .hx{font-family:'Noto Serif Hebrew',serif;font-size:1.15em;unicode-bidi:isolate}
 .recdot{align-self:center;font-size:13px;color:var(--soft);font-weight:700}.recdot::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#d33;margin-inline-end:6px;vertical-align:middle}
+.tbl{border-collapse:collapse;width:100%;font-size:15px}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:middle}.tbl td.hx{font-size:24px}
+.weeks{display:flex;gap:8px;align-items:flex-end;height:150px;margin-top:6px}.weeks div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}
+.weeks i{display:block;width:70%;background:var(--ok);border-radius:6px 6px 0 0;min-height:3px}.weeks small{color:var(--soft)}

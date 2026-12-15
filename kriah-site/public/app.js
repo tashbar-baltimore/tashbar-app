@@ -66,7 +66,7 @@ function home(){
   <li><b>Tap what really happened,</b> even when he fixes it himself a moment later. That is how it finds the gap.</li>
   <li><b>Stop on a win.</b> If he is tired, tap "Stop for now"; it is saved.</li>
   <li><b>Once a week,</b> open his gap map and tap "Send to his rebbe."</li></ol>
-  <div class="row"><button data-go="boys">Back to my boys</button><button class="plain" data-go="reset">Start over for ${name()}</button></div></section>`;
+  <div class="row"><button data-go="boys">Back to my boys</button><button data-go="grownups">For grown-ups: ${name()}'s report</button><button class="plain" data-go="reset">Start over for ${name()}</button></div></section>`;
 }
 let RUN = null;
 async function startRun(kind){
@@ -80,7 +80,7 @@ function nextSection(){ // checkup: move on, skipping a section whose foundation
  while(++RUN.si<RUN.secs.length){ const s=RUN.secs[RUN.si]; if(!s.need||K.sectionOk(s.need)){ RUN.q=s.items.map(id=>({id})); RUN.i=0; return true; } RUN.total-=s.items.length; }
  return false;
 }
-function finish(){ if(RUN.kind==='check'){ K.S.checkupDone=true; K.place(); } K.S.sessions=(K.S.sessions||0)+1; save(true); RUN=null; map(true); }
+function finish(){ if(RUN.kind==='check'){ K.S.checkupDone=true; K.place(); } K.S.sessions=(K.S.sessions||0)+1; window.KriahReport.snapshot(K, RUN.day); save(true); RUN=null; map(true); }
 function show(){
  if(RUN.i>=RUN.q.length){ if(RUN.kind==='check'&&nextSection()) return show(); return finish(); }
  const step=RUN.q[RUN.i], it=K.ITEM[step.id], pct=Math.round(100*RUN.n/RUN.total);
@@ -257,11 +257,24 @@ async function classPage(cid){ BID = null; K = null; RUN = null;
 }
 
 /* ---------------- recordings: only with the parent's permission ---------------- */
+/* the grown-ups' lock: a number written in words, which a young child will not read by accident */
+const ONES=['','one','two','three','four','five','six','seven','eight','nine'], TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function grownups(){
+  const n = 21 + Math.floor(Math.random()*79), words = TENS[Math.floor(n/10)] + (n%10 ? '-'+ONES[n%10] : '');
+  app.innerHTML = `<section class="panel"><h2>For grown-ups</h2><p>This report is for parents, rebbeim and tutors.</p>
+   <p>To open it, type this number in digits: <b>${words}</b></p>
+   <div class="row"><input class="in" id="gnum" inputmode="numeric" autocomplete="off" style="width:7em"><button class="gold" id="gopen">Open</button><button data-go="home">Back</button></div><p class="err" id="err"></p></section>`;
+  const go = () => { if(+document.getElementById('gnum').value === n){ app.innerHTML = window.KriahReport.render(K, {name:who||'him', rank:rankOf(K), today:today(), N}); window.scrollTo(0,0); }
+    else errBox('err')({message:'That is not the number. Try again.'}); };
+  document.getElementById('gopen').onclick = go; document.getElementById('gnum').onkeydown = e => { if(e.key==='Enter') go(); };
+}
+
 function keepClip(it, mark){
   Voice.stop().then(c=>{ if(c) return Store.addClip({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark}); })
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
+  if(v==='grownups') return grownups();
 
   if(v==='boys'){ Voice.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); boysPage().catch(fail); }
   else if(v==='signout'){ save(true); Store.signOut(); } });

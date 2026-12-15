@@ -38,6 +38,17 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     }
     await p.waitForSelector('.hole'); await snap('2-map');
     ok(/ב|כ/.test(await p.textContent('.hole h3')), 'found the bet/kaf mix-up');
+    // the grown-ups' report, behind the lock
+    await p.click('[data-go=home]'); await p.click('[data-go=grownups]'); await p.waitForSelector('#gnum');
+    const words = (await p.textContent('#app b')).trim(), W = {twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9};
+    const num = words.split('-').reduce((n,w)=>n+W[w],0);
+    await p.fill('#gnum', String(num+1)); await p.click('#gopen'); ok(/not the number/.test(await p.textContent('#err')), 'the lock refuses a wrong number');
+    await p.fill('#gnum', String(num)); await p.click('#gopen'); await p.waitForSelector('.report');
+    const rep = await p.textContent('.report');
+    ok(/His gap/.test(rep) && /Why it happens/.test(rep) && /Tonight/.test(rep), 'the report explains his gap');
+    ok(/His last mistakes/.test(rep) && /mixed up/.test(rep), 'the report shows what his mistakes looked like');
+    ok(/Week by week/.test(rep) && /Signs worth checking/.test(rep), 'the report has progress and signs worth checking');
+    await snap('8-report');
     await p.click('[data-go=home]'); await p.click('[data-go=boys]'); await p.waitForSelector('[data-join]');
     await p.fill('[data-code]', code.toLowerCase()); await p.click('[data-join]'); await p.waitForSelector('[data-leave]');
     ok(/is in Kitah Alef/.test(await p.textContent('#app')), 'joined the class with the code');
