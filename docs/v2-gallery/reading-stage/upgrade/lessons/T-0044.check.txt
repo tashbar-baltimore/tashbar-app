@@ -1,0 +1,4 @@
+T-0044.json: PASSES the machine checks (285 words, about 18 minutes)
+  PASS questions-need-reading: 1 of 21 questions match a story word: "What is a pup?" (pup).
+  PASS time: About 18 minutes (285 words at about 50 words a minute, 23 questions, teaching).
+  Next: a person reviews it in the Review Room. This check never clears a lesson.

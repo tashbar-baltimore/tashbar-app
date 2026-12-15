@@ -1,0 +1,142 @@
+{
+ "job": "T-0030",
+ "file": "lessons/T-0030.json",
+ "subject": "Reading",
+ "grade": "2",
+ "unit": "2.4 Read to Learn",
+ "kind": "Story Case",
+ "title": "Text tools: Birds at the Feeder",
+ "from1": "READ.COMP.L03.02 “Text Tools”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "ladder": "How texts are built · Grade 2",
+ "summary": "Grade 2 step of the “How texts are built” ladder. He reads a real library fact page, Birds at the Feeder, and uses its text tools: the headings to pick the right part, the bold words and the word box to learn a word, and the caption to learn about the picture. One fact (the bird's name) is only in the caption. Then a new page about owls with help, and a last page about bees alone.",
+ "changes": [
+  "Grade 2 texts cut to 20 words a screen and 8 a sentence; headings now ask a question so each sentence stands alone.",
+  "Added a Quick review from Grade 1 page (title).",
+  "Added 10 twins, a twins scene before the because scene, and another after the new case.",
+  "Added a because scene on what a beak is.",
+  "Five missing bird photos replaced by library stand-ins; four replacement pictures ordered; hawk now has its own picture.",
+  "Answer lengths balanced; hints rewritten.",
+  "Review fixes (15 Dec): Wrong-bird pictures removed (finch under 'A red cardinal.', robin on the blue jay page); both pages wait for the ordered photos; heading is now 'How Do Owls Hunt?'; the second grosbeak screen now asks where to hang a feeder; Beak is a bold word; weak wrong choices replaced; picAfter on every ask page."
+ ],
+ "kept": [
+  "Same skill and place on the path (after Main Topic).",
+  "The 1.0 big idea: text tools are like road signs.",
+  "The 1.0 Mistake Detective point: a heading names a part, a caption tells about a picture."
+ ],
+ "open": [
+  "Four bird photos ordered (lane-u03/ORDER-T-0030.md); finch, robin, small bird on snow and birdhouse stand in."
+ ],
+ "before": {
+  "teach": {
+   "text": "Hook: “Which one names the whole page?” Then Watch me on an emoji beaver scene: “Beavers. ▶ Building a Dam … ▶ A Safe Home … Word box: dam.” The boy is told where the bold word, heading and caption are.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "Match each tool to its job (heading: names a part). Sort facts under two headings (Building a Dam, A Safe Home), with cards like “sticks and mud”.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "After a miss, a one-line tip, e.g. “A heading names a part. A caption is the sentence next to a picture.”",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "Listen and pick: “Talons: sharp claws. What are talons?”; sort cards caption or heading; match questions to tools. He never reads a real page; the tools are described to him.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0030-after-teach.png",
+   "note": "Watch me, once: read the heading first (Winter Is Hard), then the bold word feeder and its meaning right there."
+  },
+  "practice": {
+   "note": "He picked “seeds from sunflowers” and tapped the proof. The heading told him this part is about food."
+  },
+  "miss": {
+   "note": "A wrong pick. The hint points to the heading: this part is about food."
+  },
+  "check": {
+   "img": "shots/T-0030-after-check.png",
+   "note": "Last page alone, on a page he has never seen: tap the heading, find the bold word's meaning, tap the caption. No hints; the picture shows after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 described the text tools on emoji scenes and had him match and sort cards about them. v1 puts him on a real fact page where he uses each tool to find a fact. It is a fair, simple Grade 2 lesson. Before 2.0: apply the player patch for the page marks, and a person should check the added headings and captions.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What the grade needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Partly: names the tools, sorts cards",
+     "Yes: uses each tool to find a fact on a real page",
+     "Know and use text features to find key facts (RI.2.5)"
+    ],
+    [
+     "Reading",
+     "Emoji scenes and card labels",
+     "About 320 words: a library fact page, a new page and a last page",
+     "A short real fact page"
+    ],
+    [
+     "Questions",
+     "About 9 matches and sorts",
+     "15, plus 2 tomorrow",
+     "Enough to learn and to prove it"
+    ],
+    [
+     "Tempting wrong answers",
+     "Few",
+     "Heading vs caption trap; bird name only in the caption",
+     "Tell a heading from a caption"
+    ],
+    [
+     "Proof he can do it alone",
+     "None: every item has help",
+     "3 questions on a new page, no hints, first try scored",
+     "An unseen page, and a next-day check"
+    ],
+    [
+     "Time",
+     "About 6–8 minutes",
+     "About 15 minutes",
+     "A real lesson"
+    ],
+    [
+     "Pictures",
+     "Emoji",
+     "Library photos and club pictures",
+     "Library first"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "For Grade 2 it is the right size: each question is one tool on one short page. The trap (heading or caption) and the caption-only fact make him really look."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 15 minutes at about 50 words a minute. Pages are 35 words or fewer."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Grade 2: use text tools to find facts (this lesson). Grade 3: how sentences and parts link (T-0031). Grade 4: the plan of a whole text (T-0032)."
+    ]
+   }
+  ]
+ }
+}

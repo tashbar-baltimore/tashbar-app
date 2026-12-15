@@ -1,0 +1,4 @@
+T-0016.json: PASSES the machine checks (289 words, about 18 minutes)
+  PASS questions-need-reading: 0 of 21 questions match a story word.
+  PASS time: About 18 minutes (289 words at about 50 words a minute, 23 questions, teaching).
+  Next: a person reviews it in the Review Room. This check never clears a lesson.

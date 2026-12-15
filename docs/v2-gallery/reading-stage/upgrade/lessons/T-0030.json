@@ -1,0 +1,618 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 2 step of the 'How texts are built' ladder. He reads a real library fact page about birds in winter and uses its text tools: headings to find the right part, bold words and the word box to learn a word, captions to learn about a picture. Page text uses three small marks the player draws: a line starting '# ' is a heading, a line starting '^ ' is a caption, *word* is a bold word.",
+ "meta": {
+  "jobId": "T-0030",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
+  "subject": "READ",
+  "grade": "2",
+  "unit": "2.4 Read to Learn",
+  "pathPosition": "After READ.COMP.L03.01 Main Topic; before READ.COMP.L03.03 Read to Learn",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "READ.COMP.L03.02",
+   "title": "Text Tools",
+   "sourceFile": "src/OneBiteDataRead2.html (line 39); screen list in src/RealPics.html",
+   "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-14",
+   "seenHow": "source only; no live playthrough"
+  }
+ },
+ "skill": {
+  "iCan": "I can use headings, bold words and captions to find facts fast on a fact page.",
+  "buildsOn": [
+   "Grade 2: READ.COMP.L03.01 Main Topic",
+   "Grade 2: Prove it with the text (T-0001)"
+  ],
+  "ladderStep": "How texts are built, Grade 2 (RI.2.5): know and use text features (headings, bold print, captions, a word box) to find key facts. Next: Grade 3 (T-0031) how the parts of a text connect: first, then, because; Grade 4 READ.COMP.L05.16 Pick the Organizer (T-0032).",
+  "notThisLesson": [
+   "tables of contents, indexes and electronic menus (later Grade 2 and Grade 3)",
+   "main topic of the whole page (READ.COMP.L03.01)",
+   "how and why questions (READ.COMP.L03.03 Read to Learn)"
+  ]
+ },
+ "book": {
+  "title": "Birds at the Feeder",
+  "texts": [
+   "W13.BIRD.01"
+  ],
+  "author": "Mr. Eli Toledano (Tashbar original, texts/W13/W13.BIRD.01)",
+  "art": "Tashbar art library: a library photo (evening grosbeak at a feeder) and Shabbos Street Club pictures, plus passage pictures for the new cases"
+ },
+ "caseCard": {
+  "title": "Text tools file",
+  "slots": [
+   {
+    "id": "head",
+    "label": "Heading:",
+    "icon": "where"
+   },
+   {
+    "id": "bold",
+    "label": "Bold word:",
+    "icon": "glass"
+   },
+   {
+    "id": "cap",
+    "label": "Caption:",
+    "icon": "what"
+   }
+  ]
+ },
+ "doneLabel": "Your text tools",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "core-w13-findit-today",
+   "alt": "Two boys in a library hold up a book with a picture of a red bird.",
+   "title": "Birds at the Feeder",
+   "say": "A fact page has tools, like road signs. Headings, bold words and captions help you find facts fast.",
+   "button": "Open the page"
+  },
+  {
+   "type": "tip",
+   "say": "Three text tools",
+   "rows": [
+    {
+     "slot": "where",
+     "say": "A heading is a short name for a part. Read the headings first, like road signs."
+    },
+    {
+     "slot": "glass",
+     "say": "A bold word is dark and thick. Its meaning is close by, or in the word box."
+    },
+    {
+     "slot": "what",
+     "say": "A caption is the sentence by a picture. It tells about the picture."
+    }
+   ],
+   "button": "Let's read",
+   "pic": "old-binoculars-on-books",
+   "alt": "Old brass binoculars resting on two closed books by a window."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 1",
+   "pic": "barn-owl",
+   "alt": "A barn owl with a round white face.",
+   "text": "Barn Owls\n\nAn owl has big eyes. An owl can fly. It hunts at night.",
+   "ask": {
+    "q": "What is this page about? Tap the title.",
+    "answer": "Barn Owls",
+    "hint": "The title is the short name at the top, by itself.",
+    "showWhy": "The title, Barn Owls, tells what the page is about.",
+    "kind": "review (Grade 1): title"
+   },
+   "picAfter": true
+  },
+  {
+   "type": "watch",
+   "pic": "small-bird-puffed-on-snow",
+   "alt": "A small yellow and black bird sits on the snow.",
+   "text": "# Winter Is Hard\n\nSnow is very deep. Birds find few bugs.\n\nA *feeder* is a tube of seeds.",
+   "say": "Watch me use the tools.",
+   "demo": [
+    {
+     "say": "First I read the heading. It is a short name for this part: Winter Is Hard. So this part tells why winter is hard.",
+     "mark": "Winter Is Hard"
+    },
+    {
+     "say": "This word is dark and thick: feeder. It is a bold word. Bold means: this word matters.",
+     "mark": "feeder"
+    },
+    {
+     "say": "The meaning is right here: a tube of seeds. I found it fast!",
+     "mark": "a tube of seeds."
+    },
+    {
+     "say": "So: the heading tells me what a part is about. The bold word tells me a word to learn.",
+     "mark": "Winter Is Hard"
+    }
+   ],
+   "fill": {
+    "slot": "head",
+    "with": "names a part"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-w13-findit-today",
+   "alt": "Two boys look at a book open to a picture of a red bird.",
+   "text": "Read the headings.\n\n# Why Is Winter Hard?\n\n# What Do Birds Eat?\n\n# How Do We Help?",
+   "ask": {
+    "q": "You want to know what cardinals eat. Which part do you read? Tap its heading.",
+    "answer": "What Do Birds Eat?",
+    "hint": "Read the headings like road signs. Which one is about food?",
+    "showWhy": "The heading names the part. This one is about food.",
+    "kind": "use a heading to pick the part",
+    "twin": {
+     "text": "Read the headings.\n\n# Where Do Ducks Swim?\n\n# What Do Ducks Eat?\n\n# Who Looks After Ducks?",
+     "q": "You want to know what a duck eats. Which part do you read? Tap its heading.",
+     "answer": "What Do Ducks Eat?",
+     "hint": "Read the headings like road signs. Which one is about food?"
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "text": "# What Do Birds Eat?\n\nCardinals love sunflower seeds. Their *beak* cracks the *shell*.\n\n^ A red cardinal.",
+   "ask": {
+    "q": "What does a cardinal love to eat?",
+    "choices": [
+     "bugs under the snow",
+     "seeds from sunflowers",
+     "the hard shell of a seed"
+    ],
+    "answer": "seeds from sunflowers",
+    "proof": [
+     "Cardinals love sunflower seeds."
+    ],
+    "pickHint": "The heading says this part is about food. Which food does it name?",
+    "hint": "Find the sentence that starts with Cardinals. Tap it.",
+    "showWhy": "The page says cardinals love sunflower seeds.",
+    "kind": "right there, found with the heading",
+    "twin": {
+     "text": "# What Do Ducks Eat?\n\nDucks love green plants. A duck has a flat bill.",
+     "q": "What does a duck love to eat?",
+     "choices": [
+      "green plants",
+      "a flat bill to eat with",
+      "small stones from a pond"
+     ],
+     "answer": "green plants",
+     "proof": [
+      "Ducks love green plants."
+     ],
+     "hint": "The heading says this part is about food. Which food does it name?"
+    }
+   },
+   "picAfter": true,
+   "order": "t2c-cardinal-on-snowy-branch (ORDER-T-0030.md T0030-1)",
+   "pic": "t2c-cardinal-on-branch",
+   "alt": "A red cardinal on a branch"
+  },
+  {
+   "type": "page",
+   "pic": "harris-hawk-on-post",
+   "alt": "A brown hawk standing on a wooden post.",
+   "text": "# Word Box\n\n*beak*: a bird's hard mouth.\n\n*shell*: a seed's hard coat.\n\n*hawk*: a big bird that hunts.",
+   "ask": {
+    "q": "Beak is a bold word. What is a beak?",
+    "choices": [
+     "the hard mouth of a bird",
+     "the hard coat of a seed",
+     "a big bird that hunts"
+    ],
+    "answer": "the hard mouth of a bird",
+    "proof": [
+     "a bird's hard mouth"
+    ],
+    "pickHint": "A bold word is in the word box. Find beak in the box.",
+    "hint": "Find the line that starts with beak. Tap what it means.",
+    "showWhy": "The word box says a beak is a bird's hard mouth.",
+    "slot": "bold",
+    "fill": "see the word box",
+    "kind": "bold word + word box",
+    "twin": {
+     "text": "# Word Box\n\n*nest*: a home of twigs.",
+     "q": "Nest is a bold word. What is a nest?",
+     "choices": [
+      "a place where birds live",
+      "a bird's hard mouth",
+      "a seed with a shell"
+     ],
+     "answer": "a place where birds live",
+     "proof": [
+      "a home of twigs"
+     ],
+     "hint": "A bold word is in the word box. Find nest in the box."
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "text": "Blue jays are loud. When a *hawk* is near, they call out. It warns the others.",
+   "ask": {
+    "q": "Why do blue jays call out when a hawk is near?",
+    "choices": [
+     "to tell birds to hide",
+     "to say hello to the hawk",
+     "to call the hawk over"
+    ],
+    "answer": "to tell birds to hide",
+    "proof": [
+     "It warns the others."
+    ],
+    "pickHint": "Hawk is a bold word. Check the word box. Is a hawk good news for little birds?",
+    "hint": "Read the sentence with the bold word hawk. Find why they call out.",
+    "showWhy": "A hawk hunts small birds. The call warns the others.",
+    "kind": "bold word helps the meaning",
+    "twin": {
+     "text": "Geese are loud. When a fox is near, they honk. It warns the other geese.",
+     "q": "Why do geese honk when a fox is near?",
+     "choices": [
+      "to tell the others to look out",
+      "to ask the fox to play",
+      "to ask for more bread"
+     ],
+     "answer": "to tell the others to look out",
+     "proof": [
+      "It warns the other geese."
+     ],
+     "hint": "Read what the honk does. Is a fox good news for geese?"
+    }
+   },
+   "picAfter": true,
+   "order": "t2c-blue-jay-on-branch (ORDER-T-0030.md T0030-2)",
+   "pic": "t2c-blue-jay-on-branch",
+   "alt": "A blue jay on a branch"
+  },
+  {
+   "type": "page",
+   "pic": "evening-grosbeak-feeder",
+   "alt": "A yellow and black bird with a big pale beak sits on the edge of a feeder.",
+   "text": "# How Do We Help?\n\nHang a feeder near a bush.\n\n^ An evening grosbeak at a feeder.",
+   "ask": {
+    "q": "Which sentence is the caption? Tap it.",
+    "answer": "An evening grosbeak at a feeder.",
+    "hint": "A heading names a part. The caption is the sentence by the picture. Look at the very bottom.",
+    "showWhy": "The caption is the line by the picture. It tells about the picture.",
+    "slot": "cap",
+    "fill": "tells about the picture",
+    "kind": "caption vs heading",
+    "twin": {
+     "text": "# Why Do Ducks Swim?\n\nDucks like water.\n\n^ A duck in a pond.",
+     "q": "Which sentence is the caption? Tap it.",
+     "answer": "A duck in a pond.",
+     "hint": "A heading names a part. The caption is the sentence by the picture. Look at the very bottom."
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "evening-grosbeak-feeder",
+   "alt": "A yellow and black bird with a big pale beak sits on the edge of a feeder.",
+   "text": "# How Do We Help?\n\nHang a feeder near a bush.\n\n^ An evening grosbeak at a feeder.",
+   "ask": {
+    "q": "Where should you hang a feeder?",
+    "choices": [
+     "Near a bush",
+     "Far from any tree",
+     "Inside the house"
+    ],
+    "answer": "Near a bush",
+    "proof": [
+     "Hang a feeder near a bush."
+    ],
+    "pickHint": "The heading is about helping. Read the first sentence under it.",
+    "hint": "Find the sentence that tells where to hang it.",
+    "showWhy": "The page says to hang the feeder near a bush, so birds can hide.",
+    "kind": "right there",
+    "twin": {
+     "text": "# How Do We Help?\n\nPut a bowl of water out. Keep it in the shade.",
+     "q": "Where should you keep the bowl?",
+     "choices": [
+      "In the shade",
+      "In the hot sun",
+      "Under the snow"
+     ],
+     "answer": "In the shade",
+     "proof": [
+      "Keep it in the shade."
+     ],
+     "hint": "Read the sentence under the heading. Find where."
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "small-bird-puffed-on-snow",
+   "alt": "A small yellow and black bird sits on the snow.",
+   "text": "# How Do We Help?\n\nBirds need water too. Keep your feeder clean. If you do, the birds come back.",
+   "ask": {
+    "q": "What will happen if you keep your feeder clean?",
+    "choices": [
+     "The birds will come again.",
+     "The birds will fly away for good.",
+     "The feeder will be empty."
+    ],
+    "answer": "The birds will come again.",
+    "proof": [
+     "If you do, the birds come back."
+    ],
+    "pickHint": "Look for the word If. What comes after it?",
+    "hint": "Read the last sentence. Find what the birds will do.",
+    "showWhy": "If you keep it clean, the birds come back.",
+    "kind": "right there",
+    "twin": {
+     "text": "Plants need light. Put the plant by a window. If you do, it grows.",
+     "q": "What will happen if you put the plant by a window?",
+     "choices": [
+      "The plant will grow well.",
+      "The plant will get too hot.",
+      "The plant will go to sleep."
+     ],
+     "answer": "The plant will grow well.",
+     "proof": [
+      "If you do, it grows."
+     ],
+     "hint": "Look for the word If. What comes after it?"
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "harris-hawk-on-post",
+   "alt": "A brown hawk standing on a wooden post.",
+   "q": "What is a beak? Say it with proof.",
+   "answers": [
+    {
+     "t": "The hard mouth of a bird",
+     "ok": true
+    },
+    {
+     "t": "The hard coat of a seed",
+     "why": "The word box says that is a shell, not a beak."
+    },
+    {
+     "t": "A big bird that hunts",
+     "why": "The word box says that is a hawk, not a beak."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "beak: a bird's hard mouth.",
+     "ok": true,
+     "why": "The word box tells what a beak is."
+    },
+    {
+     "t": "Cardinals love sunflower seeds.",
+     "why": "True, but it does not tell what a beak is."
+    },
+    {
+     "t": "shell: a seed's hard coat.",
+     "why": "That line tells what a shell is, not a beak."
+    }
+   ]
+  },
+  {
+   "type": "solved",
+   "say": "You used every tool!",
+   "stamp": "Found it!",
+   "button": "A new page ▶",
+   "pic": "red-wooden-birdhouse-on-post",
+   "alt": "A small red wooden birdhouse with a white roof, on a wooden post."
+  },
+  {
+   "type": "case",
+   "title": "New page: How Owls Hunt",
+   "pic": "core-c45-p-owls",
+   "alt": "A barn owl swoops down over the snow toward a small mouse at night.",
+   "unseen": true,
+   "text": "# How Do Owls Hunt?\n\nOwls hear mice. They grab with *talons*.\n\n^ An owl swoops.\n\n*talons*: sharp claws.",
+   "asks": [
+    {
+     "q": "Talons is a bold word. What are talons?",
+     "choices": [
+      "a bird's sharp, hooked claws",
+      "big eyes that see at night",
+      "soft feathers on a bird's wings"
+     ],
+     "answer": "a bird's sharp, hooked claws",
+     "proof": [
+      "sharp claws"
+     ],
+     "pickHint": "Find talons at the bottom. Its meaning is right next to it.",
+     "hint": "Find the line that starts with talons. Find what it means.",
+     "showWhy": "The word box says talons are sharp claws.",
+     "slot": "bold",
+     "label": "Bold word:",
+     "icon": "glass",
+     "kind": "bold word + word box",
+     "twin": {
+      "text": "Bees make honey in a *hive*. Many bees live there.\n\n*hive*: a home for bees.",
+      "q": "Hive is a bold word. What is a hive?",
+      "choices": [
+       "a place where bees live",
+       "a drop of honey",
+       "a bee's wing"
+      ],
+      "answer": "a place where bees live",
+      "proof": [
+       "a home for bees"
+      ],
+      "hint": "Find the line that starts with hive. Find what it means."
+     }
+    },
+    {
+     "q": "Tap the heading. It is the short name of the part.",
+     "answer": "How Do Owls Hunt?",
+     "hint": "The heading is the short name at the top, by itself.",
+     "showWhy": "The heading is the short name at the top.",
+     "slot": "head",
+     "label": "Heading:",
+     "icon": "where",
+     "kind": "heading",
+     "twin": {
+      "text": "# Why Do Frogs Jump?\n\nA frog has long legs. It leaps far.",
+      "q": "Tap the heading. It is the short name of the part.",
+      "answer": "Why Do Frogs Jump?",
+      "hint": "The heading is the short name at the top, by itself."
+     }
+    },
+    {
+     "q": "Which sentence is the caption? Tap it.",
+     "answer": "An owl swoops.",
+     "hint": "The caption tells about the picture. It is the short line under the facts.",
+     "showWhy": "The caption is the short line by the picture.",
+     "slot": "cap",
+     "label": "Caption:",
+     "icon": "what",
+     "kind": "caption",
+     "twin": {
+      "text": "# Why Do Frogs Jump?\n\nA frog has long legs.\n\n^ A frog on a log.",
+      "q": "Which sentence is the caption? Tap it.",
+      "answer": "A frog on a log.",
+      "hint": "The caption tells about the picture. It is the short line under the facts."
+     }
+    }
+   ]
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "check",
+   "title": "Last page. You do it alone!",
+   "pic": "core-c45-p-bees",
+   "alt": "Inside a snowy beehive, the bees huddle in a big ball on the honeycomb.",
+   "picAfter": true,
+   "unseen": true,
+   "text": "# What Do Bees Do?\n\nBees make a ball called a *cluster*.\n\n^ Bees keep warm.\n\n*cluster*: bees packed close.",
+   "asks": [
+    {
+     "q": "What is this page about? Tap the heading.",
+     "answer": "What Do Bees Do?",
+     "slot": "head",
+     "label": "Heading:",
+     "icon": "where",
+     "kind": "heading"
+    },
+    {
+     "q": "Look at the bold word. What does it mean?",
+     "choices": [
+      "a bee's house made of wax",
+      "many packed in tight",
+      "a sweet food bees make"
+     ],
+     "answer": "many packed in tight",
+     "proof": [
+      "bees packed close"
+     ],
+     "slot": "bold",
+     "label": "Bold word:",
+     "icon": "glass",
+     "kind": "bold word + word box"
+    },
+    {
+     "q": "Tap the caption. It tells about the picture.",
+     "answer": "Bees keep warm.",
+     "slot": "cap",
+     "label": "Caption:",
+     "icon": "what",
+     "kind": "caption"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can use text tools to find facts fast!",
+   "pic": "core-f-cast-b23",
+   "alt": "The four boys of the Shabbos Street Club and their grandfather in their clubhouse."
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's page",
+  "pic": "dandelion-seed-head",
+  "alt": "A white, fluffy dandelion seed head on its stem in the grass.",
+  "picAfter": true,
+  "unseen": true,
+  "text": "# How Do Seeds Travel?\n\nEach seed has a *parachute*.\n\n^ Dandelion seeds fly.\n\n*parachute*: a soft top that floats.",
+  "asks": [
+   {
+    "q": "What is a parachute on a seed?",
+    "choices": [
+     "a top that floats",
+     "a hard shell that keeps it safe",
+     "a root that holds it down"
+    ],
+    "answer": "a top that floats",
+    "proof": [
+     "a soft top that floats"
+    ],
+    "slot": "bold",
+    "label": "Bold word:",
+    "icon": "glass"
+   },
+   {
+    "q": "Tap the caption.",
+    "answer": "Dandelion seeds fly.",
+    "slot": "cap",
+    "label": "Caption:",
+    "icon": "what"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "Pages about the cardinal and the blue jay have no picture until the real photos arrive (ordered in ORDER-T-0030.md); a finch and a robin were removed because they were the wrong birds.",
+  "orders": [
+   "cardinal on snowy branch",
+   "blue jay on branch",
+   "cardinal at snowy birdbath",
+   "chickadee on feeder tray (see lane-u03/ORDER-T-0030.md)"
+  ]
+ },
+ "credits": [
+  "Birds at the Feeder, by Mr. Eli Toledano: Tashbar original text (texts/W13/W13.BIRD.01), cut to fit Grade 2 pages, with headings, captions and bold marks added from its own parts and word list.",
+  "Pictures: Tashbar art library (library photos with their own licenses, and pictures made for Tashbar Baltimore with an AI image tool, owned by the school)."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Text tools come back on every fact page in science and social studies. A short round (one page, three tools) fits the daily review, mixed with the Grade 3 step."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: outside-audit upgrade: Grade 2 texts cut to 20 tokens a screen and 8 a sentence (headings are questions); review page, 10 twins, because scene added; five missing photos swapped to library pictures and ordered."
+  ],
+  "fixedAfterReview": [
+   "Wrong-bird pictures removed (finch under 'A red cardinal.', robin on the blue jay page); both pages wait for the ordered photos; heading is now 'How Do Owls Hunt?'; the second grosbeak screen now asks where to hang a feeder; Beak is a bold word; weak wrong choices replaced; picAfter on every ask page.",
+   "Pages 5 and 7: real cardinal and blue jay photos from Pixabay (library rows t2c-cardinal-on-branch, t2c-blue-jay-on-branch)."
+  ]
+ }
+}

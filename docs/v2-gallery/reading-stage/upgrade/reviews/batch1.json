@@ -1,0 +1,317 @@
+{
+ "reviewer": "independent, not the author",
+ "date": "2026-12-15",
+ "lessons": {
+  "T-0009": {
+   "wrongAnswers": [],
+   "text": [
+    "Checked every answer key against the new text (main asks, 10 twins, because, review, case, check): all correct, none wrong.",
+    "Same story as the original (Shaul Can Draw). Word limits met (screens 16-20 words, sentences 8 or fewer). Hard words: hawk, claws, crack, scrape, thump (taught by the pictures).",
+    "The 'end' slot: the ask 'How does the story end?' sits on page c3p3 (Shaul kicks the ball over again) but the story ends on c3p4 (everyone smiling). The card then says 'End: He kicks it over!' which is not how the trouble was fixed.",
+    "c3p4 'I know a boy who lives there!' is a riddle (Shaul means himself) that a weak G2 reader will not get; it carries no meaning for the retell.",
+    "Rule 2 (check-lesson WARN): right choice reuses proof words in 'start', 'middle', 'end' and in twins hat/lion/ball."
+   ],
+   "pictures": [
+    "Contact sheet viewed. All g2-draw pictures are one consistent storybook style and match their page; boys only, modest, no text.",
+    "Picture shows the answer before he answers (no picAfter): c1p2 (ball over wall), c2p2 (hawk wings), c2p4 (Shaul gives ball back), c3p2 (Dov shows the kick), c3p3 (ball flying over the wall).",
+    "Review page uses a photo of a full-grown dog for 'pup'. Old brass-clasp book photo on the tip screen has no link to the lesson. Alt for c2p4 says the ball is passed through a gap; text says Shaul held it up."
+   ],
+   "hints": [
+    "pickHint for the end ask ('Did Shaul fall this time?') nearly gives the answer.",
+    "Other hints teach the move without quoting the proof. Wrong choices: some come from nowhere (Hop runs off, Dov gets a new ball from his Abba, Dov takes the ball home, Drawing a bird, Talking to new boys; twin: Dov laughs at Ari's books, Dov takes the bat home; check: Shmuli's paper is torn)."
+   ],
+   "lines": [
+    {
+     "lesson": "T-0009",
+     "now": "Dov gave a big yawn. 'Let's call him.'",
+     "better": "Dov looked at the wall. 'Let's call out to him.'"
+    },
+    {
+     "lesson": "T-0009",
+     "now": "'Don't worry,' said Shaul. 'I know a boy who lives there!'",
+     "better": "'I will get it,' said Shaul. 'I live there!'"
+    },
+    {
+     "lesson": "T-0009",
+     "now": "Which part of this page is a small detail?",
+     "better": "Which part can a retell skip?"
+    },
+    {
+     "lesson": "T-0009",
+     "now": "Hop runs off and gets lost. (wrong choice)",
+     "better": "Hop hides under the grass. (not in story either; prefer a thing the page does say, e.g. 'Dov gave a big kick.')"
+    }
+   ],
+   "scores": {
+    "rightAnswers": 4,
+    "clearSkill": 4,
+    "teachingBeforeAsking": 4,
+    "storyQuality": 3,
+    "pictures": 3,
+    "hints": 4,
+    "practiceAndTwins": 4,
+    "becauseScene": 4,
+    "words": 4
+   },
+   "mustFix": [
+    "Set picAfter:true on the ask pages whose picture shows the answer (c1p2, c2p2, c2p4, c3p2, c3p3).",
+    "Move the 'How does the story end?' ask (and the End slot) to the last page c3p4, or reword it 'What happens near the end?'; the card's End must be how the trouble is fixed.",
+    "Replace wrong choices that the story never mentions in the main asks (middle: new ball from Abba; end: Dov takes the ball home; c1p2: Hop lost, fight; c3p1: bird, new boys) with true-in-story or text-ruled-out ones.",
+    "Rewrite c3p4 line 'I know a boy who lives there!' so a G2 reader can follow it."
+   ],
+   "verdict": "Right answers, same story, limits met, scaffolding complete. Not ready: pictures give away several answers, the 'end' ask is on the wrong page, and several wrong choices are invented. Fix the four items, then ship."
+  },
+  "T-0037": {
+   "wrongAnswers": [],
+   "text": [
+    "No original to compare. All answer keys checked against the text: correct, none wrong.",
+    "Word limits met (screens up to 20 words, sentences 8 or fewer). Hard or odd words: frown, sukkah/challah (known), 'lifts the cloth up high', 'He watches raindrops go'.",
+    "The story is only 4 pages (p1, p3, p6, p8): enough to follow but thin; the poem has no plot of its own, so 'what does the poem tell that the story does not' (singing) cannot be checked against the whole story, only the shown pages.",
+    "Main 'SAME in story and poem' ask: proof lists only two POEM lines. 'Same' needs a story piece too (Then the rain came / Rain fell on Eli): rule 3 says use proofAll with one list per piece. The because scene has the same gap.",
+    "'How are the two endings different?' page states both endings in its own text, so the ask can be answered by skimming; wrong choice 'sun shining on the chairs' mentions chairs never in the text.",
+    "Twins: unmentioned wrong choices (Both say the kite is stuck; Ima loses her hat; his pen is lost; wants to give it back). Twin Moshe proof omits 'And my pen!'. Poem twin: right choice 'The boys sing' equals its proof.",
+    "Rule 2 WARNs on the nine asks listed by check-lesson."
+   ],
+   "pictures": [
+    "Contact sheet viewed. Storybook art (g1-sukkah-*) is consistent and match the pages; boys and men, modest, no text.",
+    "p3 (pouring rain) is shown on the 'what is the problem' ask and p8 (Eli laughing) on 'how does Eli feel about rain': both show the answer first. Set picAfter.",
+    "p3 text says 'We must wait' but the picture shows them running through the rain with a box; it also supports the wrong choice 'Abba says to run and play'.",
+    "Photos (B&W boy on bicycle, raindrops on a leaf, sunbeams over dark trees, mitten on black, challah) sit between storybook pages; sunbeam photo shows dark trees and clouds, not 'all gold'. Not mixed inside a single scene, but the poem looks like a different lesson."
+   ],
+   "hints": [
+    "Hints teach the move and do not quote proof. 'Find the lines about the rain' is a little close to the answer but acceptable.",
+    "Wrong choices: mostly believable (rainbow, Shmuli and Eli in both, Eli still upset). Weak: 'sun shining on the chairs', 'Both say the kite is stuck'."
+   ],
+   "lines": [
+    {
+     "lesson": "T-0037",
+     "now": "But Chaim lifts the cloth up high.",
+     "better": "But Chaim holds the cloth up high."
+    },
+    {
+     "lesson": "T-0037",
+     "now": "He watches raindrops go.",
+     "better": "He watches the raindrops fall."
+    },
+    {
+     "lesson": "T-0037",
+     "now": "Both end with the sun shining on the chairs.",
+     "better": "Both end with the sun coming out."
+    },
+    {
+     "lesson": "T-0037",
+     "now": "Look for the same problem or ending.",
+     "better": "Look for what happens in both."
+    }
+   ],
+   "scores": {
+    "rightAnswers": 4,
+    "clearSkill": 4,
+    "teachingBeforeAsking": 4,
+    "storyQuality": 3,
+    "pictures": 3,
+    "hints": 4,
+    "practiceAndTwins": 3,
+    "becauseScene": 4,
+    "words": 4
+   },
+   "mustFix": [
+    "Set picAfter:true on the story pages whose picture shows the answer (p3 problem, p8 Eli likes rain).",
+    "Make the story-and-poem 'same' ask (and because scene) a proofAll with a story piece and a poem piece, plus partNote.",
+    "Fix p3 picture/text conflict (picture shows running, text says wait; the picture props up a wrong choice): change the text to match or choose another picture.",
+    "Replace invented wrong choices (chairs; twin kite stuck, Ima's hat, pen lost, give it back) with ones the text rules out."
+   ],
+   "verdict": "Sound structure, right answers. Needs the pictures held back, the 'same' proof made two-part, and the p3 conflict resolved before ship."
+  },
+  "T-0044": {
+   "wrongAnswers": [],
+   "text": [
+    "Same story as the original. All keys checked against the new text: correct, none wrong.",
+    "Word limits met (screens 15-20 words, sentences 8 or fewer). Vocabulary is the lesson; extra hard words: campout, sunrise, ancient, blazing, drowsy, enormous, 'No matter what'.",
+    "'No matter what' ask: the page never mentions being sleepy, so 'even if we are sleepy' is not provable from the text. The only proof is 'At sunrise, we get up,' which does not give the meaning. He needs outside knowledge, not a clue.",
+    "Watch text 'It was blazing, but the stones felt cool.' has no subject (what was blazing?).",
+    "Check text 'His side was tidy' (whose side?) comes before 'Eli put away every toy'.",
+    "nextDay: 'It was crowded, but the street was empty.' is confusing; 'Very cold' wrong choice is not in the text. Check 'Very hungry / Very happy' and case 'Very sweet' are not in the text."
+   ],
+   "pictures": [
+    "Contact sheet viewed. g2-camp pictures are one consistent style, match their pages, boys only, modest, no text (a turtle named Pickle appears and is never in the text).",
+    "Show the answer before he answers: c2p1 (tent flopped), c3p3 (sun rising, for 'What is a sunrise?'), c3p4 (Eli asleep, for 'fast asleep'), c3p1 (Hop with Shmuli). Set picAfter.",
+    "Review page uses a photo of a grown dog for 'pup' (a baby dog). Market photo shows garlic and beets, not a watermelon. Check picture (boys reading in bed) does not show a tidy or messy room (an order is open). Photos and storybook art mix between scenes, not inside one."
+   ],
+   "hints": [
+    "Good: they send him to the word right after or before the target. pickHint for campout ('What will they sleep in?') nearly names tent.",
+    "Wrong choices mostly believable (A walk to see the sunrise, It went up, Eli sat inside it, A sky that is pink and gold). Weak: Very hungry, Very happy, Very sweet, Very cold."
+   ],
+   "lines": [
+    {
+     "lesson": "T-0044",
+     "now": "It was blazing, but the stones felt cool.",
+     "better": "The day was blazing, but the stones felt cool."
+    },
+    {
+     "lesson": "T-0044",
+     "now": "His side was tidy, but Shmuli's was messy.",
+     "better": "Eli's side was tidy, but Shmuli's was messy."
+    },
+    {
+     "lesson": "T-0044",
+     "now": "It was crowded, but the street was empty.",
+     "better": "The shop was crowded, but the street was empty."
+    },
+    {
+     "lesson": "T-0044",
+     "now": "'At sunrise, we get up,' said Dov. 'No matter what!'",
+     "better": "Add a clue line: 'Even if we are sleepy!' said Dov."
+    },
+    {
+     "lesson": "T-0044",
+     "now": "Eli was drowsy. He was so sleepy.",
+     "better": "Eli felt drowsy. His eyes kept closing."
+    }
+   ],
+   "scores": {
+    "rightAnswers": 4,
+    "clearSkill": 4,
+    "teachingBeforeAsking": 4,
+    "storyQuality": 4,
+    "pictures": 3,
+    "hints": 4,
+    "practiceAndTwins": 4,
+    "becauseScene": 4,
+    "words": 3
+   },
+   "mustFix": [
+    "Set picAfter:true on asks whose picture shows the answer (c2p1, c3p3, c3p4, c3p1).",
+    "Give 'No matter what' a real clue in the text (for example, 'even if we are sleepy') so the answer can be proved; the current proof does not show it.",
+    "Fix the subjectless/unclear lines: watch 'It was blazing', check 'His side', nextDay 'crowded, but the street was empty'.",
+    "Replace wrong choices that are not in the text in the check and case (hungry, happy, sweet)."
+   ],
+   "verdict": "Good clue-hunting teaching and correct keys. Fix the pictures that give answers, the unprovable 'No matter what', and the confusing lines before ship."
+  },
+  "T-0030": {
+   "wrongAnswers": [],
+   "text": [
+    "Same lesson as the original. Every key checked against the new text: correct, none wrong.",
+    "Limits met (about 20 tokens a screen, sentences 8 or fewer). Hard words taught by the page: cardinal, beak, shell, hawk, talons, hive, cluster, parachute, grosbeak, mallard.",
+    "Case page and heading 'How Owls Hunt?' is ungrammatical (question mark, no 'do').",
+    "Two screens in a row use the same grosbeak page: he taps the caption, then answers 'What kind of bird is in the picture?' with the same line, so the second teaches nothing new.",
+    "'Birds need water too' has no link to the next sentence or the ask. Tap-the-heading and tap-the-caption asks can be won by looks alone (marked # or ^): that is the skill but he does not have to read.",
+    "Rule 2 WARN: right choice reuses the proof's words in cardinal, beak, grosbeak, duck, talons asks. Wrong choices not in the text: bugs/tail feathers, 'ask for more seeds'."
+   ],
+   "pictures": [
+    "Contact sheet viewed. Bird by bird: barn-owl = a barn owl (correct); evening-grosbeak-feeder = an evening grosbeak (correct); harris-hawk-on-post = a hawk (correct); small-bird-puffed-on-snow = a small yellow-and-black bird (a great tit, no name claimed, ok); red-wooden-birdhouse = a birdhouse (ok); owl and bee illustrations match their pages.",
+    "WRONG: finch-on-berry-branch sits on the cardinal page under the caption 'A red cardinal.' The bird is a plain brown-grey finch, not red. A fact page whose caption lies breaks the lesson (he is taught to trust captions).",
+    "WRONG: american-robin is on the Blue Jays page; it is a robin, not a blue jay.",
+    "Illustrated owl and bees mix with photos in one lesson (not inside one scene). Boys: none shown; no text in pictures.",
+    "Open orders for the missing cardinal, blue jay, cardinal-at-birdbath and chickadee photos are still not filled."
+   ],
+   "hints": [
+    "Good: they teach the move (read headings like road signs; word box; caption is by the picture; find 'If'). 'Which one is about food?' nearly gives the heading. Does not quote proof.",
+    "Wrong choices mostly believable (shell, bugs, cardinal/blue jay for the grosbeak). Weak: tail feathers, 'ask for more seeds', 'drink all the water'."
+   ],
+   "lines": [
+    {
+     "lesson": "T-0030",
+     "now": "# How Owls Hunt?",
+     "better": "# How Do Owls Hunt?"
+    },
+    {
+     "lesson": "T-0030",
+     "now": "Birds need water too.",
+     "better": "Birds need clean water too."
+    },
+    {
+     "lesson": "T-0030",
+     "now": "^ A red cardinal. (under a finch photo)",
+     "better": "Use a real red cardinal photo, or change the caption to match the bird shown."
+    },
+    {
+     "lesson": "T-0030",
+     "now": "Tap the heading. It tells what this page is about.",
+     "better": "Tap the heading. It is the short name of the part."
+    },
+    {
+     "lesson": "T-0030",
+     "now": "Beak was a bold word.",
+     "better": "Beak is a bold word."
+    }
+   ],
+   "scores": {
+    "rightAnswers": 5,
+    "clearSkill": 4,
+    "teachingBeforeAsking": 4,
+    "storyQuality": 3,
+    "pictures": 2,
+    "hints": 4,
+    "practiceAndTwins": 3,
+    "becauseScene": 4,
+    "words": 3
+   },
+   "mustFix": [
+    "The cardinal page: a finch picture sits under the caption 'A red cardinal.' Swap in a real red cardinal photo or change the caption and the text to match.",
+    "The Blue Jays page shows a robin. Use a blue jay (or a bird the page does not name) and fix the alt.",
+    "Change the heading 'How Owls Hunt?' to 'How Do Owls Hunt?' (page and case title).",
+    "Remove or change the second grosbeak screen so it does not repeat the caption he just tapped."
+   ],
+   "verdict": "Answers right and the page rules are well taught, but two bird pictures are the wrong bird and one caption is false on a lesson about trusting captions. Not ready until fixed."
+  },
+  "T-0016": {
+   "wrongAnswers": [],
+   "text": [
+    "Same story as the original (The Badge on the Ledge), shortened. Every key checked against the new text: correct, none wrong.",
+    "Limits met (screens 16-20 words, sentences 8 or fewer). Hard words: respond (used in every question, never defined), ledge, strainer, sketch, stretched, scoop.",
+    "'What is the big event?' has the right choice 'The badge falls off the bridge' while 'Shmuli slips on a stone' is also a real cause on the same page; arguable, so a careful boy could pick either. 'Gone.' is a one-word proof for 'gives up'.",
+    "Check asks: wrong choices 'Proud' and 'Silly' and 'laughs' are not plausible. 'Sad' and 'He shares' can be guessed without reading."
+   ],
+   "pictures": [
+    "Contact sheet viewed. Badge pictures are one consistent storybook style and match pages; boys and men, modest, no text.",
+    "Show the answer before he answers (no picAfter): c1p2 (beaming), c2p1b (badge flying), c2p3b (Dov reaching), c2p4 (Shmuli hugging knees), c3p1 (Shaul sketching), c3p3 (scooping), c3p4 (frog, grin). The cover shows Shaul holding the strainer net toward the badge, spoiling the plan.",
+    "Case picture (boy scooping flour in a tidy kitchen) contradicts 'Rip! The bag tore'. Check picture (boys each with a juice box) does not match 'Chaim left his drink' and shows the sharing. Review: glove WITH a ball for 'Dov lost his ball'. Photos and storybook art are in different scenes."
+   ],
+   "hints": [
+    "Hints teach the move and do not quote the proof ('What does Dov do with his arm?'). Good first and second-miss steps with proofAll partNotes.",
+    "Wrong choices are mostly believable (He runs to get help, gives up too). Twins use invented ones (calls Abba, buys a spoon and napkin)."
+   ],
+   "lines": [
+    {
+     "lesson": "T-0016",
+     "now": "Each boy responds in his own way.",
+     "better": "Each boy does something different. That is how he responds."
+    },
+    {
+     "lesson": "T-0016",
+     "now": "How does Dov respond to the trouble?",
+     "better": "What does Dov do about the trouble?"
+    },
+    {
+     "lesson": "T-0016",
+     "now": "Shmuli sat down. He felt like crying.",
+     "better": "Shmuli sat down. He felt like crying. (keep; add 'respond' meaning in the tip: respond = what he does)"
+    },
+    {
+     "lesson": "T-0016",
+     "now": "Proud and a little shy",
+     "better": "Proud and a little shy (ok; add to the tip what 'shy' looks like)"
+    }
+   ],
+   "scores": {
+    "rightAnswers": 4,
+    "clearSkill": 4,
+    "teachingBeforeAsking": 4,
+    "storyQuality": 4,
+    "pictures": 2,
+    "hints": 4,
+    "practiceAndTwins": 4,
+    "becauseScene": 4,
+    "words": 3
+   },
+   "mustFix": [
+    "Set picAfter:true on every ask whose picture shows the response (c1p2, c2p1b, c2p3b, c2p4, c3p1, c3p3, c3p4); the cover also spoils the strainer plan.",
+    "Case and check pictures contradict their text (tidy flour kitchen for a torn bag; everyone drinking for 'Chaim has no drink'): swap them.",
+    "Define 'respond' in the tip in kid words (what he says or does).",
+    "Rewrite the check wrong choices so they are real: for Chaim, Sad / Angry at Yosef / Fine without a drink; for Yosef, He shares / He says no / He drinks his own."
+   ],
+   "verdict": "Strong structure and correct keys, good proofAll teaching. Pictures give away most answers and two story pictures contradict their text. Fix before ship."
+  }
+ }
+}

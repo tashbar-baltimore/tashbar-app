@@ -1,0 +1,8 @@
+T-0037.json: PASSES the machine checks (221 words, about 16 minutes)
+  WARN right-names-proof: "What is the same in both stories?": the right choice uses the proof's own words (yossi, mitten). Say it as a conclusion.
+  WARN right-names-proof: "What is the same in both stories?": the right choice uses the proof's own words (bak, challah). Say it as a conclusion.
+  WARN right-names-proof: "How are the two endings different?": the right choice uses the proof's own words (get, los). Say it as a conclusion.
+  WARN right-names-proof: "What is different?": the right choice uses the proof's own words (snowman, fort). Say it as a conclusion.
+  PASS questions-need-reading: 0 of 19 questions match a story word.
+  PASS time: About 16 minutes (221 words at about 50 words a minute, 21 questions, teaching).
+  Next: a person reviews it in the Review Room. This check never clears a lesson.
