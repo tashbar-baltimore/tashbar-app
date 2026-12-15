@@ -236,6 +236,7 @@
     var unit = it.cm ? ' cm' : ' inches';
     switch (it.kind) {
       case 'build': return 'You packed ' + ans + '. The order is ' + it.n + '.';
+      case 'round': return it.v + ' is ' + Math.abs(it.v - ans) + ' from ' + ans + ', but ' + Math.abs(it.v - it.n) + ' from ' + it.n + '.';
       case 'deal': return ans && ans.length ? 'Your plates: ' + ans.join(', ') + '. ' + (ans.every(function (v) { return v === ans[0]; }) ? '' : 'Not fair yet.') : '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
@@ -479,6 +480,23 @@
       $('#dlk').onclick = function () { if (pile) { PV.info('Deal them all out first.'); return; } var fair = pl.every(function (v) { return v === pl[0]; });
         finish(fair && pl[0] === it.ans, pl.slice(), $('#dlk'), it.why); };
       drawD(); return;
+    }
+    if (it.kind === 'round') {   /* rounding: put it.v on the line (tap its tick), then tap the nearer end; it.st = tick step (1 or 10), it.lo..it.lo+10*st; it.nop = the dot is already placed */
+      var rs = it.st || 1, rlo = it.lo, rhi = rlo + 10 * rs, placed = !!it.nop, rpos = function (v) { return (v - rlo) / (rhi - rlo) * 100; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="rline" id="rln"></div><div class="runline" id="rl"></div>');
+      var drawR = function () {
+        var h = '<div class="rbar"></div><div class="rhalf" style="left:' + rpos(rlo + 5 * rs) + '%"><span>halfway</span></div>';
+        for (var i = 0; i <= 10; i++) { var v = rlo + i * rs, end = i === 0 || i === 10;
+          h += '<button class="rt' + (end ? ' rend' + (placed ? ' tapme' : '') : '') + '" style="left:' + rpos(v) + '%" data-rt="' + v + '"' + (end ? ' data-re="' + v + '"' : '') + ' aria-label="' + v + '"><i></i>' + (end ? '<b>' + v + '</b>' : '') + '</button>'; }
+        if (placed) h += '<div class="rdot" style="left:' + rpos(it.v) + '%"><span>' + it.v + '</span></div>';
+        $('#rln').innerHTML = h;
+        if (!quiet) $('#rl').innerHTML = placed ? 'Which end is nearer? Tap it.' : 'Find ' + it.v + ' on the line. Tap it.';
+        $$('#rln [data-rt]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.rt;
+          if (!placed) { if (v === it.v) { placed = true; STAGE.tone([[660, .05, .08, 'sine']]); drawR(); } else if (!quiet) PV.info('That is ' + v + '. Find ' + it.v + '.'); else { placed = true; drawR(); } return; }
+          if (b.dataset.re === undefined) return;
+          finish(v === it.n, v, b, it.why); }; });
+      };
+      drawR(); return;
     }
     if (it.kind === 'group') {   /* equal groups: tap the pile to fill bags of it.g; a full bag closes; count the bags */
       var left = it.n, bags = [0];
