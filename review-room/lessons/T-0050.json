@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0050",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
   "unit": "Grade 8 · Reading Vocabulary",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataG7.html (CORE entry); allusion examples from READ.VOC.L08.05 Allusions (same file)",
    "sourceVersion": "tashbar-app local checkout @ b9251ae, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can explain verbal irony, word play and allusion in a text, and what each one adds to its meaning and tone, with proof.",
@@ -669,16 +672,16 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 3,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
-  "g8_fairContent": 3,
-  "g9_graphics": 3,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
-  "notes": "Fine Grade 8 lesson: irony, pun and allusion each taught with a worked example and a fair because screen, true facts, no Divine Name. Blocking: the last case misses word play, a few proof keys point at fragments or stage directions, and a few wrong choices are silly.",
+  "notes": "Clever speech and good irony, pun and allusion practice; the last case covers all three. The newsroom scene is off the skill.",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -695,8 +698,7 @@
    },
    {
     "q": "They listened to the other side, even when it was Eli at a late hour, arguing about a comma. Why add that?",
-    "ok": "no",
-    "note": "[5] 'We learned to listen to the other side,' does not show a friendly tease; the tease is 'arguing about a comma'."
+    "ok": "yes"
    },
    {
     "q": "Why does Rabbi Weiss mention the same question forty times?",
@@ -720,8 +722,7 @@
    },
    {
     "q": "Akiva ends with Mr. Gross's words: Good. Now do it better. What do they mean now?",
-    "ok": "no",
-    "note": "[8] 'as we go on to the next chapter:' alone does not show 'keep growing all your life'."
+    "ok": "yes"
    },
    {
     "q": "The counselor says it again on the last day. What does it mean now?",
@@ -729,8 +730,7 @@
    },
    {
     "q": "Eli groans that Akiva sounds like his math teacher. Akiva answers that his math teacher is a wise man. What is Akiva doing?",
-    "ok": "no",
-    "note": "[9] '(firm but friendly)' is a stage direction; it does not show Akiva turns the complaint into praise."
+    "ok": "yes"
    },
    {
     "q": "What is Dov doing when he says thank you?",
@@ -745,21 +745,12 @@
     "ok": "yes"
    },
    {
-    "q": "Gavriel says, It is what the dust tells me. Why does he choose tells?",
-    "ok": "yes"
-   },
-   {
-    "q": "Why does his brother say the crumbs say it, and not prove it?",
-    "ok": "yes"
-   },
-   {
     "q": "Why does Akiva end with Good. Now do it better? Say it with proof.",
     "ok": "yes"
    },
    {
     "q": "A Dovid and Golyas match. What does that tell you?",
-    "ok": "no",
-    "note": "[15.0] 'Our small team raced the tallest, fastest runners' alone does not show they beat them."
+    "ok": "yes"
    },
    {
     "q": "A real Avraham Avinu. What does that tell you about Shimmy?",
@@ -782,6 +773,10 @@
     "ok": "yes"
    },
    {
+    "q": "We are in a real jam. Why is that word play?",
+    "ok": "yes"
+   },
+   {
     "q": "Why does Yoni make a joke instead of just saying it is a bad start?",
     "ok": "yes"
    },
@@ -794,19 +789,12 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "NOTE: T-0050 is a Grade 8 lesson (meta.grade 8), not Grade 2, so it was judged by the Grade 8 limits (about 250 words a screen, 40-word app lines).",
-   "Last case (scene 17) asks irony, allusion and 'why a joke' but no word-play/pun question, though the 'I can' names word play (Tomorrow has the pun). Add to the check: a pun ask on the same text, e.g. change the text to include 'He said the bus was in a jam, and it was.' ('jam' = traffic and a mess) with 'Why is that word play?'. The last case alone must cover irony, word play and allusion.",
-   "Scene 9: the key proof '(firm but friendly)' is a stage direction, it does not show Akiva turns the complaint into praise. Make the key 'Your math teacher is a wise man.' (and keep '(firm but friendly)' only as a proofAll partner).",
-   "Scene 5: the key proof 'We learned to listen to the other side,' does not show a friendly tease. Make the key 'even when the other side was Eli, at a very late hour, arguing about a comma.' Scene 8: the key fragment 'as we go on to the next chapter:' alone does not show 'keep growing all your life'; use the because screen's sentence 'And to all of us, as we go on to the next chapter: do not just write the story.' Case scene 15 ask 1: 'Our small team raced the tallest, fastest runners in the league.' alone does not show they beat them; make 'and we won by one step.' the key (or a proofAll pair).",
-   "Silly wrong choices (a non-reader can eliminate them): scene 15 ask 2 'Math books can really feel sad...' and 'The book had a torn page.'; its twin 'Donuts can really get tired.' / 'The baker ran out of flour.'; scene 6 twin 'a bow and arrow in camp'; scene 17 ask 3 'He does not see that the bus broke down at all.' / 'He wants to make Rebbi angry.'; Tomorrow ask 2 'He loves ink.'. Replace with true-in-the-text mistakes (for the math joke: 'The math book had too many pages'; for the bus: 'He is truly happy about the trip').",
-   "Kodesh touches for a rebbe (rule 6.4): the allusions Dovid and Golyas (scene 3, case 15), Avraham Avinu (case twin), Hillel (check), the siyum and Rabbi Weiss (scene 5 twin), and the Chanukah party donut joke. A rebbe should say that each allusion is told the way it is taught."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scenes 10 and 11 (a rhetorical question; 'the dust tells me') test other moves than the three in the 'I can' (irony, word play, allusion). Keep one, and replace the other with an irony or pun question.",
-   "Scene 11 text ends with Benny holding 'something small' and the bell ringing: the thread is never closed in this lesson. Add one line ('He gave Akiva the second key in the last scene') or cut the Benny lines; they confuse.",
-   "Case scene 15 alt (boys cheer a runner at the finish ribbon) shows the win before he answers the allusion question; add picAfter.",
-   "Scene 5 alt (a boy with a magnifying glass over books) does not match the paragraph about listening and commas."
+   "Scenes 9-11 (Proved and Guessed) do not teach irony, word play or allusion; cut or tie to the skill.",
+   "'Both:' is the right answer in both issue/sweet questions; add a case where it is not.",
+   "The Dovid and Golyas allusion is the watch-me example and again in the case; use a new one.",
+   "Tomorrow's wrong choices ('Ink cannot splash.') are weak."
   ],
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7 (told him a million times), 10 twins with two twins scenes, a build-the-because scene (why Akiva ends with Good. Now do it better), hook cut to 40 words, wrong choices about things on the page, a second proof for The Last Edition, right choices no longer the longest in most questions.",
