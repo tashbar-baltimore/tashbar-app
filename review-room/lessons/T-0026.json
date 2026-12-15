@@ -618,24 +618,133 @@
   "why": "Short daily cards: one colored line from a teller, sort it to his spot, his news or his heart, then tap the words that show it. Mixed with the Grade 5 prove-it and theme cards."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 3,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 3,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 3,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene with the exact quote (why 9:30, not 9:15), hook cut to 30 words, two hints rewritten so they teach the move without quoting the proof.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Who is telling this, and how can you tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the captain tell about his choice to stay out late?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shaya tell about missing the bus?",
+    "ok": "yes"
+   },
+   {
+    "q": "Where was the captain when the light went dark, and what did he see?",
+    "ok": "yes"
+   },
+   {
+    "q": "Where was Zalman when the scoreboard went out, and what did he see?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did the captain feel in the dark?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did Mr. Gold feel when he stood up?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did the captain think while he waited?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did Moishe think while he waited?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the captain make the light coming back sound?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shmuel make finding his tefillin sound?",
+    "ok": "yes"
+   },
+   {
+    "q": "How can the captain's 9:30 and the log's 9:15 both be honest?",
+    "ok": "yes"
+   },
+   {
+    "q": "How can Rebbi's 2:00 and Ari's 2:20 both be honest?",
+    "ok": "yes"
+   },
+   {
+    "q": "The log says 9:15. Why does the captain say 9:30? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "\"I could see only rain and black water.\" What colors this line most?",
+    "ok": "yes"
+   },
+   {
+    "q": "\"I could see only the tops of hats.\" What colors this line most?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which words show Binyamin's heart, not a plain fact?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which words show the teller's heart, not a plain fact?",
+    "ok": "yes"
+   },
+   {
+    "q": "Where is Dovid, and how does that shape what he can tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "What doesn't Dovid know yet?",
+    "ok": "yes"
+   },
+   {
+    "q": "\"I was sure they were gone.\" Why does Dovid tell it this way?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did Cody think his father had a plan?",
+    "ok": "yes"
+   },
+   {
+    "q": "\"The waves were as big as mountains.\" What is this line?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 3 (watch me) never shows the move. Step 4 only says 'I'll fill in all three as he talks.' Add one worked line from the captain's story, e.g. 'We were out late. That's my fault.' - 'His heart: he says my fault, he blames himself. His spot: on his boat. His news: he did not know the storm would come early.' so a boy sees spot, news and heart found once with proof before he does it.",
+   "Scene 6: wrong choice 'Angry at the lighthouse keeper' is about something the captain never says. Replace with a real mistake from the text, e.g. 'Sure of himself, because he had gone out for thirty years'. Twin (Mr. Gold): 'Angry that he had to read from notes' is also text-free; use 'Proud, because he had given a hundred speeches'.",
+   "Check Q1 (Dovid's spot): wrong choices 'At home, by the radio' and 'On the boat, in the wave' are silly and the radio/home are not in the text; use 'In the lighthouse room with Reb Shimon' (tempting, he is with Reb Shimon) and 'On the boat, in the wave'. Q2: wrong choice 'That there is a storm' is silly; use 'Whether the boat has a light'. Also Q1 asks 'how does that shape what he can tell' but the answers only give where; ask 'Where is Dovid, so what can he NOT see?'",
+   "Scene 7 and twin: the right choice repeats the proof word for word ('the light was out for the night'; 'everyone had gone home without me'). Rule: say it as a conclusion, e.g. 'He thought nothing could be done until morning' with proof 'I figured the light was out for the night.'"
+  ],
+  "shouldFix": [
+   "Scenes 5 and 6 questions carry two asks in one ('Where was he, and what did he see?'); one ask per question for Grade 5.",
+   "Scene 9: both wrong choices ('made up a time to sound brave', 'Reb Shimon wrote the wrong day') are silly; add a tempting one: 'The captain's watch was fifteen minutes fast.' (not in text) is no good; use 'The captain was only guessing the time' keyed to 'I looked at my watch the second I saw it'.",
+   "Scene 4 picture shows an old man steering; the captain in the text is a big man in a yellow jacket. Check-scene picture of a smiling Dovid does not fit a frightened telling (it shows after the answer, but the face contradicts the page).",
+   "Scene 9 log: Reb Shimon writing a log entry on Friday night; have a rebbe check this is consistent with the book (pikuach nefesh).",
+   "Tomorrow Q1 wrong choice 'The Coast Guard told him' is text-free; Q2 'Colored by his joy' is silly."
+  ],
+  "notes": "Good ladder step and a fine 'two honest times' puzzle; the watch-me does not demonstrate the skill and three decoys come from outside the text."
  }
 }

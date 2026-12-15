@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3 step of the 'How texts are built' ladder. NEW lesson: 1.0 has no Grade 3 lesson on how the sentences and parts of a text link together. He reads a whole library article, Why Do Leaves Change Color?, and finds each link: a cause (because, so, that is why), an order (then, little by little, at last) or a compare (like).",
  "meta": {
   "jobId": "T-0031",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -521,7 +521,7 @@
     {
      "q": "What is the result of that spin?",
      "choices": [
-      "It breaks into two pieces.",
+      "It falls fast and hard.",
       "It drifts down gently.",
       "It grows roots in the air."
      ],

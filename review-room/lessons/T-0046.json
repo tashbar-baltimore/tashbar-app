@@ -626,24 +626,138 @@
   "why": "Similes and metaphors come back in every poem and story. A short daily round: one line, simile, metaphor or plain words, then what it means and the clue."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 3,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, the golden-torch picture shown after he answers, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Avi had a frog in his throat. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "The boy calls the sun a golden torch. What does that picture tell you?",
+    "ok": "no",
+    "note": "The proof is only the phrase the question quotes; it does not show bright or burning."
+   },
+   {
+    "q": "The poem calls the field a sponge. What does that picture tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "The wind is pushing hard. Is that a simile, a metaphor, or plain words?",
+    "ok": "yes"
+   },
+   {
+    "q": "The rain is falling on the roof. Is that a simile, a metaphor, or plain words?",
+    "ok": "yes"
+   },
+   {
+    "q": "The poem calls the next stone a friend. What does that show?",
+    "ok": "yes"
+   },
+   {
+    "q": "The poem says the tall pine stood guard. What does that show?",
+    "ok": "yes"
+   },
+   {
+    "q": "They swing like giant fishing line. What does that tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "Their line was as long as a train. What does that tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "The flames dance in orange, red and gold. Can flames really dance?",
+    "ok": "yes"
+   },
+   {
+    "q": "The papers danced. Can papers really dance?",
+    "ok": "yes"
+   },
+   {
+    "q": "It floats above the sleepy trees. Can trees really be sleepy?",
+    "ok": "no",
+    "note": "'sleepy trees' is the phrase itself and 'and sleep, and dream' is about the boys; neither shows the trees are quiet and still."
+   },
+   {
+    "q": "The poem calls the street tired. Can a street really be tired?",
+    "ok": "yes"
+   },
+   {
+    "q": "The poem calls the next stone a friend. What does that mean? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Dovid’s legs were jelly. What does that mean?",
+    "ok": "no",
+    "note": "'He sat down on a rock' shows tired, not 'wobbly'; the answer says more than the proof shows."
+   },
+   {
+    "q": "His bed was a cloud. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind of picture words is as cold as ice?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind of picture words is as soft as silk?",
+    "ok": "yes"
+   },
+   {
+    "q": "The street was a white blanket. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind is a white blanket?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind is as hot as fire?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind is his bike was a rocket?",
+    "ok": "yes"
+   },
+   {
+    "q": "As fast as a race car. What does it tell you?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 5 (golden torch): proof 'the sun, a golden torch.' only repeats the phrase. Add a proof sentence that shows bright and burning (e.g. add a line to the poem like 'It lights the sky and burns so bright') and key that; the right answer must come from the text, not from knowing what a torch is.",
+   "Scene 10: the right choice is far the longest, has no full stop, and contains 'like they are asleep' (a simile inside an answer about similes). Shorten to 'No. The trees are quiet at night.' and make both wrong choices equally full; 'The trees are on fire' is silly (nothing is burning in the text), replace with 'Yes. The trees are tired from the long day.' style.",
+   "Scene 10 proof: 'and sleep, and dream of morning sun.' is about the boys. Key 'It floats above the sleepy trees,' + a line that shows still trees (e.g. 'The night is still') after adding it, or drop the question.",
+   "Case Q1 (legs were jelly): 'tired and wobbly' - wobbly is not in the text, and 'turned into a snack' is silly. Make the answer 'tired and weak' with proof 'He sat down on a rock by the trail.' plus a line like 'His legs could not hold him up', and use a tempting wrong choice, e.g. 'hurt by a fall'.",
+   "Scene 14 twin (bed was a cloud): 'high in the sky' is silly; use 'It was a big pile of cotton' no (not in text) - instead 'It was too hot to sleep in.'",
+   "Last case and tomorrow never test plain words, but the I can says 'from plain words'. Add one plain sentence in the check (e.g. 'Zeidy blew on every spoonful.' - Which kind is it? plain words) and key it.",
+   "Scenes 7, 9, 10 teach friend, dance, sleepy as picture words, but the tip only defines simile, metaphor and plain words: 'the stones are friends' and 'flames dance' fit none. Either add a half-line to the tip ('Giving a thing a person's actions is picture words too') or use real metaphors."
+  ],
+  "shouldFix": [
+   "Scene 4 and its twin (which place first / what did he see first) are find-the-word and carry no skill; keep the one, drop the twin or ask for the simile.",
+   "Scene 5 picture (stone gate, mountain path) does not fit a poem about flying and the sun; the alt is true but the scene is off. 'real yellow sponge' adds yellow, not in the text.",
+   "Scene 7 wrong choice 'fall into the river' (river is not in the text; stream is).",
+   "Scenes 4-10 are long poems for Grade 4; check word counts per screen (about 90 at most)."
+  ],
+  "notes": "Good watch-me and strong twin chain; fix the circular and invented proofs and the missing plain-words check."
  }
 }

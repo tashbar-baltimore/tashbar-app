@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, the 'Prove it with the text' ladder (RL.x.1). He reads a whole library story as a case file. Each question is pick-and-prove: he decides what the text says outright, what he can infer, or whether one quote is enough, then taps the story words that prove it. The last case is a new text, alone, with no hints; its picture shows only after he answers.",
  "meta": {
   "jobId": "T-0005",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L08.14",
@@ -150,11 +150,11 @@
    "ask": {
     "q": "Is Dovi's fear said outright, or inferred?",
     "choices": [
-     "Inferred: the story shows it but never says it",
-     "Said outright: Dovi says he is scared",
-     "Neither: there is no sign he is afraid"
+     "Inferred: shown in the story, never said",
+     "Said outright: Dovi tells us he is scared",
+     "Neither: nothing shows that he is afraid"
     ],
-    "answer": "Inferred: the story shows it but never says it",
+    "answer": "Inferred: shown in the story, never said",
     "proof": [
      "his lip begin to shake",
      "put down his fork"
@@ -166,11 +166,11 @@
      "text": "The dentist picked up the drill. Moishy gripped the arms of the chair. His knuckles turned white.",
      "q": "Is Moishy's fear said outright, or inferred?",
      "choices": [
-      "Inferred: the story shows it but never says it",
+      "Inferred: shown in the story, never said",
       "Said outright: Moishy says he is scared",
-      "Neither: there is no sign he is afraid"
+      "Neither: nothing shows that he is afraid"
      ],
-     "answer": "Inferred: the story shows it but never says it",
+     "answer": "Inferred: shown in the story, never said",
      "proof": [
       "Moishy gripped the arms of the chair.",
       "His knuckles turned white."
@@ -442,11 +442,11 @@
    "ask": {
     "q": "Shmuel decides Dovi really is a pioneer. What proves Dovi was brave?",
     "choices": [
-     "Two facts together: he cried, and he still rolled up his sleeve",
-     "One fact: he cried in line",
-     "One fact: he got a button"
+     "Two facts: he cried, yet still rolled up his sleeve",
+     "One fact: he cried in line, so he was not brave",
+     "One fact: he got a button, so he was brave"
     ],
-    "answer": "Two facts together: he cried, and he still rolled up his sleeve",
+    "answer": "Two facts: he cried, yet still rolled up his sleeve",
     "proof": [
      "crying in line and still rolling up his sleeve"
     ],
@@ -565,7 +565,7 @@
      "q": "What can you infer about the old man?",
      "choices": [
       "The wallet is his",
-      "He is annoyed by the noise",
+      "He is angry at the driver",
       "He wants Ari's seat"
      ],
      "answer": "The wallet is his",
@@ -597,11 +597,11 @@
     {
      "q": "Is “his face went white” enough on its own to prove the wallet is his?",
      "choices": [
-      "No, but with his hand checking both pockets, it is enough",
+      "No. Add his hand checking both pockets.",
       "Yes: a white face always means a lost wallet",
-      "No, and nothing else points to him"
+      "No, and nothing else in the story points to him"
      ],
-     "answer": "No, but with his hand checking both pockets, it is enough",
+     "answer": "No. Add his hand checking both pockets.",
      "proof": [
       "his hand went to the pocket of his coat"
      ],
@@ -617,7 +617,7 @@
       "choices": [
        "No, but with how he hides his face, it is stronger",
        "Yes: holding a bat always means he hit it",
-       "No, and nothing else points to him"
+       "No, and nothing else in the story points to him"
       ],
       "answer": "No, but with how he hides his face, it is stronger",
       "proof": [
@@ -678,11 +678,11 @@
     {
      "q": "Claim: Yaakov planned ahead to welcome the newcomer. Which evidence is enough?",
      "choices": [
-      "He was the new boy once, and he kept the seat free for weeks",
-      "He smiled",
-      "He sits in the third row"
+      "Once new, he kept a seat free for weeks",
+      "He smiled at the new boy from his seat",
+      "He sits in the third row with a clear view"
      ],
-     "answer": "He was the new boy once, and he kept the seat free for weeks",
+     "answer": "Once new, he kept a seat free for weeks",
      "proof": [
       "the one he had kept free since Rosh Chodesh",
       "he had been the new boy"
@@ -712,11 +712,11 @@
    {
     "q": "What can you infer about what the pitcher means to Zeidy?",
     "choices": [
-     "It is precious because of his family's past",
-     "It is worth a lot of money",
-     "It is broken junk"
+     "It links him to his family's past",
+     "It is worth a lot of money to the junk man",
+     "It is just old junk, black with age"
     ],
-    "answer": "It is precious because of his family's past",
+    "answer": "It links him to his family's past",
     "proof": [
      "the only thing the family had carried out in 1938",
      "sat down hard on the bottom step"
@@ -730,8 +730,8 @@
     "q": "Which of these does the story state directly?",
     "choices": [
      "Eli nearly threw it away",
-     "Zeidy was angry at Eli",
-     "Abba knew it was there"
+     "Zeidy was angry that Eli took it",
+     "Abba knew it was in the attic"
     ],
     "answer": "Eli nearly threw it away",
     "proof": [

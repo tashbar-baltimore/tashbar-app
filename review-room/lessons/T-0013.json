@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 2 'The lesson of the story' (main idea, summary and theme), RL.6.2. He reads a whole library short story, follows the character, the problem and the turning point, and proves the theme from details. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0013",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -611,7 +611,7 @@
      "Owning up to a mistake earns people's trust.",
      "Dishes break easily.",
      "Moshe wants to drive a car.",
-     "Honesty."
+     "Bubby's blue dish."
     ],
     "answer": "Owning up to a mistake earns people's trust.",
     "proof": [

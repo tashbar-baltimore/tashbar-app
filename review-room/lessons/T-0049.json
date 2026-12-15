@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7. Strand 7 'Words and language', step 6. He reads most of the library article The Day the Dam Broke (the Johnstown flood of 1889) and the whole library poem After the Water, in their own words, and fills a word-and-sound file: a wall of water, the river took, We again and again, it's you. New for Grade 7: hyperbole, and how word choice and repeated sounds (repeated words, repeated first sounds, a long piled-up list, a short line) shape meaning and tone. Watch me uses 1.0's own camp lines once. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0049",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -292,7 +292,7 @@
     "q": "Families who had lost everything chose to stay. Why chose, and not had to?",
     "choices": [
      "Loyal and brave: they loved their town.",
-     "They had nowhere else to go, so they were stuck.",
+     "They stayed only to work in the steel mills.",
      "They waited for the steel mills to pay them."
     ],
     "answer": "Loyal and brave: they loved their town.",
@@ -516,7 +516,7 @@
      "choices": [
       "It felt very, very heavy to him.",
       "It really weighed two thousand pounds.",
-      "It was empty and light."
+      "He was just tired from the hill."
      ],
      "answer": "It felt very, very heavy to him.",
      "proof": [
@@ -652,11 +652,11 @@
    {
     "q": "Why does the writer say the bus crawled?",
     "choices": [
-     "It went very slowly.",
-     "It had legs.",
+     "It was very slow.",
+     "It was climbing a steep hill.",
      "It went very fast."
     ],
-    "answer": "It went very slowly.",
+    "answer": "It was very slow.",
     "proof": [
      "forty boys waited, and waited, and waited."
     ],

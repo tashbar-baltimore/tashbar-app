@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 2 'The lesson of the story', RL.8.2. He reads a whole library short story, follows how setting and plot push the character, finds the turning point, tests readings against the text (supported or not), writes nothing but picks a fair summary, and proves the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0015",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -363,7 +363,7 @@
      "Growing up means asking for help, then giving it.",
      "Buses are not safe for boys.",
      "Benny takes the same bus home on Wednesday and sits next to a younger boy.",
-     "Independence."
+     "Traveling alone."
     ],
     "answer": "Growing up means asking for help, then giving it.",
     "proof": [
@@ -481,7 +481,7 @@
       "Being in charge means caring for every person.",
       "Class trips are fun.",
       "Moshe counts every boy twice on the way home, even when his friends groan.",
-      "Responsibility."
+      "Class trip vans."
      ],
      "answer": "Being in charge means caring for every person.",
      "proof": [
@@ -497,7 +497,7 @@
        "Leading well means making sure everyone keeps up.",
        "Dov leads bentching for the first time.",
        "Bentching takes a long time.",
-       "Leadership."
+       "Bentching at the table."
       ],
       "answer": "Leading well means making sure everyone keeps up.",
       "proof": [
@@ -587,7 +587,7 @@
      "Slowing down for someone else can change what we care about.",
      "Vans never wait.",
      "Yitzy helps an old man find Aleinu, then walks home in the cold.",
-     "Prayer."
+     "Davening."
     ],
     "answer": "Slowing down for someone else can change what we care about.",
     "proof": [

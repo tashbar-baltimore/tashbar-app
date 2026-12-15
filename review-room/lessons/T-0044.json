@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 7 'Words and language', step 1. He reads a whole library book and fills a word file: what campout, sunrise and fast asleep mean, each proved with the clue words around it. Watch me shows a same-meaning clue and a but clue once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0044",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -107,7 +107,7 @@
     "q": "They all giggled. What does giggle mean?",
     "choices": [
      "laugh a little",
-     "cry a little",
+     "bake a little cake",
      "lift it up high"
     ],
     "answer": "laugh a little",
@@ -548,7 +548,7 @@
      "q": "What does huge mean?",
      "choices": [
       "very big",
-      "very quiet",
+      "a juicy melon",
       "very noisy"
      ],
      "answer": "very big",
@@ -567,7 +567,7 @@
       "choices": [
        "very small",
        "very big",
-       "very round"
+       "very flat"
       ],
       "answer": "very small",
       "proof": [
@@ -658,7 +658,7 @@
     "choices": [
      "very big",
      "empty",
-     "full of people"
+     "very crowded"
     ],
     "answer": "very big",
     "proof": [

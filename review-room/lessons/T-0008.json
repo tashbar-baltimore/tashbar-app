@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4, Grade 8 step of the 'Prove it with the text' ladder. He reads a real Beacon feature as the newspaper's fact-checker: for each claim he picks what the text shows (in his own words) and then taps the exact words that prove it, and he rejects facts that are true but prove nothing.",
  "meta": {
   "jobId": "T-0008",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L09.15",
@@ -339,11 +339,11 @@
    "ask": {
     "q": "Yoni says a gemach is tzedakah at its highest. Which source proves that best?",
     "choices": [
-     "The Rambam ranks a loan that stops a fall above other giving",
-     "The Torah forbids charging interest",
-     "The idea of lending is very old"
+     "The Rambam ranks a loan that stops a fall highest",
+     "The Torah forbids charging interest on a loan",
+     "The idea of lending goes back many hundreds of years"
     ],
-    "answer": "The Rambam ranks a loan that stops a fall above other giving",
+    "answer": "The Rambam ranks a loan that stops a fall highest",
     "proof": [
      "The Rambam writes that the highest level of tzedakah is helping a person before he falls, with a loan, or a job, or a partnership, so that he will not need to ask for help at all."
     ],
@@ -374,11 +374,11 @@
    "ask": {
     "q": "Why does Yoni end with the last line of the father's notebook? Pick what the ending suggests, then prove it.",
     "choices": [
-     "Trust that is given is paid back, and builds a good name",
-     "The old notebook is worth a lot of money",
-     "Mr. Abergel plans to close the gemach"
+     "Trust that is given is repaid, and builds a name",
+     "The old notebook is worth a great deal of money today",
+     "Mr. Abergel plans to close the gemach soon, for good"
     ],
-    "answer": "Trust that is given is paid back, and builds a good name",
+    "answer": "Trust that is given is repaid, and builds a name",
     "proof": [
      "“Paid in full.”",
      "You will have a good name, and people will trust you."
@@ -494,11 +494,11 @@
     {
      "q": "His brother has paid in full for four years. What does that story really show?",
      "choices": [
-      "Paying in full can work for one careful person",
-      "Most young men will pay in full",
-      "Cards never charge interest"
+      "It can work for one careful person",
+      "Most young men can pay in full every time",
+      "Cards never charge interest to anyone"
      ],
-     "answer": "Paying in full can work for one careful person",
+     "answer": "It can work for one careful person",
      "proof": [
       "My brother has done this for four years and has never paid a cent of interest."
      ],
@@ -556,11 +556,11 @@
     {
      "q": "Which detail is the strongest proof that a gemach would actually fix the problem?",
      "choices": [
-      "A shul that tried it saw the sharing end",
-      "Nineteen boys shared one sefer",
-      "Seforim cost a lot"
+      "A shul that tried it saw sharing end",
+      "Nineteen boys had to share one sefer there",
+      "Seforim cost a lot of money for a boy"
      ],
-     "answer": "A shul that tried it saw the sharing end",
+     "answer": "A shul that tried it saw sharing end",
      "proof": [
       "When the Ridge Avenue shul opened a seforim gemach three years ago, the line of boys sharing seforim there disappeared within one month."
      ],

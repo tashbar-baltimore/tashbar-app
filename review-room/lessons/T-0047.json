@@ -599,24 +599,136 @@
   "why": "Figurative language comes back in every story. A short daily round: one line, name the kind, then what it means and what it adds, with the clue."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 3,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 3,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4 (the classroom was an oven), 8 twins with two twins scenes, a build-the-because scene (what marched adds), hook cut to 30 words, a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest most of the time.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "The classroom was an oven. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Reb Shimon says they will eat like kings. What does he mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Chaim slept like a log. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "His sleeves hung down like a scarecrow’s. What does that picture add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The coat hung on him like a tent. What does that picture add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The house hummed like a giant guitar string. What does that tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "The cabin creaked like a rocking chair. What does that tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "Waves can’t really march. What does marched add to the storm?",
+    "ok": "yes"
+   },
+   {
+    "q": "Clouds can’t really march. What does marched add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The beam lit up the rain like falling silver. What does that add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The yard sparkled like a box of diamonds. What does that add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The candle flames jumped. Can flames really jump? What does it show?",
+    "ok": "yes"
+   },
+   {
+    "q": "The cups jumped. Can cups really jump? What does it show?",
+    "ok": "yes"
+   },
+   {
+    "q": "The writer says big waves marched toward the lighthouse. What does marched add? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Yehuda told a story to break the ice. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Nosson hit the books. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind of picture words is break the ice?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which kind of picture words is a piece of cake?",
+    "ok": "yes"
+   },
+   {
+    "q": "Dovid was all ears. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "The rain drummed its fingers on the window. Which kind of picture words is that?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does drummed its fingers add?",
+    "ok": "yes"
+   },
+   {
+    "q": "Moshe had butterflies in his stomach. What does it mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "The crowd roared like a lion. What does that add?",
+    "ok": "no",
+    "note": "The proof is only the phrase itself; nothing in the text shows the cheer was loud. A boy who did not read gets it right."
+   }
+  ],
+  "mustFix": [
+   "Tomorrow Q2 (roared like a lion): no sentence shows the cheer was loud, and 'A lion came to the game' / 'The crowd was quiet' are text-free. Add a line before it ('The whole stand stood up and shook the benches.'), key that line, and use a text-based wrong choice (e.g. 'Moshe dropped the ball, and the crowd groaned').",
+   "The check (last case) has idiom and personification only. The 'I can' names simile; add a simile (e.g. 'The rain was as loud as a drum') with a 'which kind' question, so all three kinds are proved alone.",
+   "Idioms repeated from Grade 3 (T-0045): 'piece of cake' (scene 13 twin) and 'all ears' (check scene 15). Replace with new Grade 5 idioms so this is a step up, not a repeat.",
+   "Scene 11 (because): wrong answer 'Soldiers came to the lighthouse by boat' is about something the text never mentions. Replace with a text-based one, e.g. 'The waves were few and far apart'.",
+   "Scene 15 Q3 (what does drummed its fingers add): wrong choice 'the sound of a band playing' is text-free and silly; make both wrong choices about rain, e.g. 'a hard, heavy storm that shakes the glass' (true of the earlier storm, not this night).",
+   "Scene 9 and its twin: the question asks two things at once ('Can flames really jump? What does it show?') and the right choice has three sentences. Split into one question: 'What made the flames jump, and what does the word add?' with short choices; 'a sudden scare' is not stated, say 'a sudden jolt'.",
+   "Tomorrow Q1: 'He ate a bug' is silly; use 'He felt sick from the food he ate.' (tempting for 'stomach')."
+  ],
+  "shouldFix": [
+   "Across the lesson both wrong choices are usually the opposite or the silly literal (scene 5, 7, 8 and twins). Grade 5 rule: one wrong choice should be real evidence weaker than the best. Rebuild at least scenes 5, 7 and 8.",
+   "Scene 4: proof 'We will not go hungry' shows enough food, not good food; the key should be the two food lines. Roast-chicken picture shows the answer early; use the lighthouse kitchen.",
+   "Scene 5 twin: 'Yossi was going camping' is text-free. The hook says 'the writer makes waves march', which gives away scene 7.",
+   "Scene 3 and 1: tip row 2 is 25+ words in one block; split."
+  ],
+  "notes": "Strongest of the set: real chapters, 'what it adds', good watch-me. Held back by the repeated G3 idioms, no simile in the check and the text-free tomorrow item."
  }
 }

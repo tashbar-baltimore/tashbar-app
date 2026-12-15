@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 2 'The lesson of the story', step 1. He reads a whole library chapter book (all 3 chapters) and fills a retell card: what starts it, the middle, how it ends, and the lesson. Most questions are pick-and-prove: he picks the part (said in other words than the book), then taps the book's words that show it. A new short story with help, then a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0009",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -384,7 +384,7 @@
      "q": "What is hard for Yehuda?",
      "choices": [
       "Singing a song",
-      "Clapping his hands",
+      "Clap along with Moshe",
       "Asking boys to sing"
      ],
      "answer": "Singing a song",

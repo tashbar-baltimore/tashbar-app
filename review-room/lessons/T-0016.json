@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 3 'Characters, setting and plot', step 1 (RL.2.3). He reads the whole library chapter book The Badge on the Ledge (3 chapters, 12 pages, its own pictures) and fills a character file: the big event, and how Shmuli, Dov and Shaul each respond. Most questions are pick-and-prove. A new short story with help, then a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0016",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -688,7 +688,7 @@
      "q": "How does Chaim feel when he has no drink?",
      "choices": [
       "Sad",
-      "Glad",
+      "Happy to share",
       "Proud"
      ],
      "answer": "Sad",
@@ -736,7 +736,7 @@
     "q": "How does Dani respond when the path breaks?",
     "choices": [
      "He quits",
-     "He fixes it",
+     "He stacks big ones first",
      "He makes a path"
     ],
     "answer": "He quits",

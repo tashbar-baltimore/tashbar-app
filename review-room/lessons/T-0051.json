@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4, 'Words and language' room. He reads a whole library article, The Pull of the Moon, and fills a signal-word file: time order, cause and effect, compare. Each ask is pick and prove: he says what the signal words show, then taps the sentence that proves it. Watch me uses 1.0's own shul pipe lines once.",
  "meta": {
   "jobId": "T-0051",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -104,11 +104,11 @@
    "ask": {
     "q": "Did the backpack really weigh a ton?",
     "choices": [
-     "No. It just felt very heavy to him.",
-     "Yes. It was as heavy as a car.",
+     "No. It only felt very heavy.",
+     "Yes. It was so heavy he groaned.",
      "No. It was empty and light."
     ],
-    "answer": "No. It just felt very heavy to him.",
+    "answer": "No. It only felt very heavy.",
     "proof": [
      "He dropped it by the door with a groan and rubbed his sore shoulders."
     ],
@@ -382,8 +382,8 @@
      "q": "How was Dovid's running different from Akiva's?",
      "choices": [
       "It was not as quick.",
-      "It was quicker.",
-      "It was the same speed."
+      "He won the ribbon.",
+      "He ran faster than Akiva."
      ],
      "answer": "It was not as quick.",
      "proof": [
@@ -483,7 +483,7 @@
      "q": "How was the new bridge different from the old one?",
      "choices": [
       "It stayed dry.",
-      "It was under the flood.",
+      "It was under water.",
       "It was made of wood."
      ],
      "answer": "It stayed dry.",

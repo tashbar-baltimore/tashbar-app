@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 4 'Point of view and the author', step 1 (new for 2.0). He reads the whole library book The Robot Rabbit (3 chapters, its own pictures) and fills a 'How they see it' card: Abba, Shmuli, Dov and Rabbi Gold each see the same show-and-tell trouble in a different way. Most questions are pick-and-prove: he picks the view (said in other words), then taps what the character says or does that shows it. A new short story with help, then a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0023",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -260,7 +260,7 @@
     "q": "Shmuli sees a big problem. How does Dov see it?",
     "choices": [
      "As a thing they can fix.",
-     "As a problem with no answer.",
+     "As a sad day for his rocket.",
      "As a time to fly his rocket."
     ],
     "answer": "As a thing they can fix.",
@@ -278,7 +278,7 @@
      "q": "Ezra is stuck. How does Gedalya see it?",
      "choices": [
       "As a thing he can fix.",
-      "As a problem with no answer.",
+      "As a broken pen to throw out.",
       "As a reason to keep his pencils."
      ],
      "answer": "As a thing he can fix.",
@@ -327,7 +327,7 @@
      "q": "Why do you think Yitzy makes one paw white?",
      "choices": [
       "To look like the real Mitzi.",
-      "Because he ran out of black.",
+      "Because one paw was a mistake.",
       "So the paw matches his pen."
      ],
      "answer": "To look like the real Mitzi.",
@@ -362,7 +362,7 @@
      "q": "How do the boys feel about their kite now?",
      "choices": [
       "Happy with it.",
-      "Worried it will not fly.",
+      "Tired of making the kite.",
       "Sad that the tail is long."
      ],
      "answer": "Happy with it.",
@@ -418,7 +418,7 @@
     "q": "How does the class take Robo-Hop at first?",
     "choices": [
      "They are very quiet.",
-     "They laugh out loud at it.",
+     "They are scared of the robot.",
      "They clap for Robo-Hop."
     ],
     "answer": "They are very quiet.",
@@ -433,7 +433,7 @@
      "q": "How do the boys take the shell at first?",
      "choices": [
       "They are very quiet.",
-      "They laugh out loud at it.",
+      "They are scared of the shell.",
       "They clap for the shell."
      ],
      "answer": "They are very quiet.",
@@ -624,7 +624,7 @@
      "q": "How does Yanky see all the snow?",
      "choices": [
       "As a fun day to play.",
-      "As a lot of hard work.",
+      "As a job for Abba to do.",
       "As a time to dig the steps."
      ],
      "answer": "As a fun day to play.",
@@ -642,7 +642,7 @@
       "q": "How does Gavi see the hot day?",
       "choices": [
        "As a fun day to play.",
-       "As a lot of hard work.",
+       "As a job for Abba to do.",
        "As a time to cut the grass."
       ],
       "answer": "As a fun day to play.",

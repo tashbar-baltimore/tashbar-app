@@ -568,24 +568,129 @@
   "why": "Spotting the gap gets faster with many short scenes: a daily round of 'who knows it: only us, or the character too?' and 'suspense or humor?'."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 3,
+  "g10_interesting": 5,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, the office picture shown after he answers, the hidden gift said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "How does Ozer see the drive, compared with Tuvia?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the two boys now believe about their rebbe?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Chaim now believe about the blue car?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the audience laugh at this scene?",
+    "ok": "no",
+    "note": "'My back is very old.' shows the excuse is silly, not that we know what they hide. Key the stage direction 'SHIMMY sits down on a large paper bag.' with it (tap both)."
+   },
+   {
+    "q": "Why would an audience laugh at this scene?",
+    "ok": "no",
+    "note": "'I like a lumpy bed,' shows only the excuse; the hiding is in the first sentence. Key both."
+   },
+   {
+    "q": "What does the audience know in this scene that Rabbi Fein does not?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the reader know that Mr. Katz does not?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the gap between what we know and what Rabbi Fein knows build suspense here?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the gap build suspense here?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is the ending funny instead of sad?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is the ending funny instead of sad?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why do the boys plan a farewell for a rebbe who is staying? Say it with proof.",
+    "ok": "no",
+    "note": "'The door closes softly.' alone shows nothing about hearing half the call. Key '(The door closes softly. RABBI FEIN does not notice.)' with 'Thursday is my last day in it.'"
+   },
+   {
+    "q": "What does the reader know that Tatty does not, when he opens the door?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the reader know that the uncle does not?",
+    "ok": "yes"
+   },
+   {
+    "q": "What feeling does this gap build?",
+    "ok": "yes"
+   },
+   {
+    "q": "What feeling does this gap build?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the audience know that Zeidy does not?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Zeidy believe?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the gap create in the last moment?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did the boys know that Rabbi Gross did not?",
+    "ok": "no",
+    "note": "The proof fragment says the menahel told everyone but does not name the fire drill; the first sentence 'The whole class knew the fire drill would be at ten o'clock.' does."
+   },
+   {
+    "q": "What did Rabbi Gross wrongly believe?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Case Q2 and twin, and check Q3 ('What feeling does this gap build?'): the wrong choices are sadness or anger, which no one would pick, and the right one is the only one that says 'suspense'. A boy who never read the scene gets it right from the tip. Make the question tell suspense from humor: choices 'Suspense: we worry the secret will be found' / 'Humor: we laugh because he already knows' / 'Neither: nothing is hidden', keyed to what the audience knows. Check Q3 also has 'Sadness that Zeidy is sick' (Zeidy is not sick in the text): replace.",
+   "Check Q1: wrong choices 'Moshe made a new batch of liver' and 'Reb Shimon does not like liver' are text-free (Reb Shimon is dreaming of it). Use 'Zeidy has already tasted it' / 'Reb Shimon brought the liver' style choices built from the scene. Q2 wrong choices 'Moshe ate the liver' / 'The dish is empty' are silly: use 'Zeidy knows Moshe dropped it'.",
+   "Scene 6 (office) wrong choices 'The menahel himself is planning a big prank' and 'Benny broke the ladder' are about things the text never says. Replace with 'Rabbi Fein is not really leaving' (careful: the audience does know that, so make it 'The menahel will stop the boys') and 'The boys are planning a prank after all'.",
+   "Scene 10 (because): see proof 'no'; also the wrong answer 'The menahel told them Rabbi Fein would retire' brings in 'retire', which the text never says; use 'Shimmy read it in a note on the board'.",
+   "Tomorrow Q1: key the first sentence 'The whole class knew the fire drill would be at ten o'clock.' Q2 wrong choices 'That it was Monday' and 'That the alarm was broken' are silly; use 'That the boys liked the story best' / 'That the menahel had cancelled the drill'."
+  ],
+  "shouldFix": [
+   "Scene 4 right choice 'He is leaving the yeshiva for good' repeats the proof 'he's leaving'; say it as a conclusion ('He is gone after Thursday'). Scene 4 twin wrong choice 'It needs to be fixed by Sunday' is text-free.",
+   "Scene 5: the audience 'knows what is in the bag' only by inference; add a stage direction or line in Scene 4 naming the banner so the claim is in the text.",
+   "Several pictures are loose stand-ins (the 'boy writes a letter' for the office scene, the new-boy chair for scene 5's twin); alts are true but the pictures do not show the scene.",
+   "Check: nothing tests 'humor' separately from 'suspense'; the last case is all suspense."
+  ],
+  "notes": "Funniest and best-structured lesson of the set (believe, hide, suspense, humor). The 'what feeling' questions are guessable and several decoys come from outside the text."
  }
 }

@@ -4,7 +4,7 @@
  "NOTE": "Strand 3 'Characters, setting and plot', Grade 4 step. He reads the whole first chapter of The Missing Esrog (Inside the Silver Box) and builds a character file on the boys: what each one does, says and thinks, what kind of boy that shows, and which clues are only a feeling. Each ask: pick, then tap the words that prove it. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0018",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -544,7 +544,7 @@
      "choices": [
       "Kind: he offers to teach Moshe",
       "Proud: he shows off that his tower stood",
-      "Shy: he says nothing"
+      "Shy: he hides behind his tower"
      ],
      "answer": "Kind: he offers to teach Moshe",
      "proof": [

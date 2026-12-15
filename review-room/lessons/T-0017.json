@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 3 'Characters, setting and plot', step 2 (RL.3.3). He reads chapters 4 to 6 of the library chapter book The Shabbos Street Club and the Clock Tower Mystery (the stakeout, the bird book, the argument; the book's own words in short parts, with its own pictures) and fills a character file: a trait, what each boy wants, what an action makes happen, and how Naftali changes. Most questions are pick-and-prove. A new short story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0017",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -572,8 +572,8 @@
      "q": "What is Boruch like?",
      "choices": [
       "Careful",
-      "In a rush",
-      "Grumpy"
+      "Fast: he pushes the tables",
+      "Grumpy: he rolls his eyes"
      ],
      "answer": "Careful",
      "proof": [
@@ -589,7 +589,7 @@
       "q": "What is Mendy like?",
       "choices": [
        "Patient",
-       "In a rush",
+       "In a rush to paint the car",
        "Sloppy"
       ],
       "answer": "Patient",

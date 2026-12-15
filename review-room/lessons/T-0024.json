@@ -676,24 +676,148 @@
   "why": "Telling a character's view from the facts and from your own view is used in every grade after this. A short daily round: a character says something, the narrator shows a clue; sort 'he thinks' from 'the story shows'."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene (did Chaim forget?), hook cut to 20 words, wrong choices lengthened and kept to things on each page so the right choice is not the longest.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Sam and Ben see the snow in two ways. How does Ben see it?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the narrator tell us for sure?",
+    "ok": "no",
+    "note": "Main question only: 'Chaim did not come.' shows he is missing but not that he is always first; key both 'Every Tuesday, Chaim Weiss came first.' and 'Chaim did not come.'"
+   },
+   {
+    "q": "What does the narrator tell us for sure?",
+    "ok": "yes"
+   },
+   {
+    "q": "Dovid has an idea about why Chaim is missing. What is it?",
+    "ok": "yes"
+   },
+   {
+    "q": "Shloimy has an idea about why Pinny is missing. What is it?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does Avi agree with Dovid?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does Yanky agree with Gedalya?",
+    "ok": "yes"
+   },
+   {
+    "q": "The narrator gives clues. What do the clues show?",
+    "ok": "yes"
+   },
+   {
+    "q": "The narrator gives clues. What do the clues show?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Chaim say kept him?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Leibel say kept him?",
+    "ok": "yes"
+   },
+   {
+    "q": "The branch was too high for Chaim. What did he do?",
+    "ok": "yes"
+   },
+   {
+    "q": "The kite was too high for Moshe. What did he do?",
+    "ok": "yes"
+   },
+   {
+    "q": "Was Dovid's first idea right?",
+    "ok": "no",
+    "note": "'that is why you are late' is a vague 'that'; alone it does not show Chaim did not forget. Key Chaim's own account."
+   },
+   {
+    "q": "Was Mati's first idea right?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Chaim's own view of being late today?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Gavriel's own view of missing the start?",
+    "ok": "yes"
+   },
+   {
+    "q": "Did Chaim forget the club? Say it with proof.",
+    "ok": "no",
+    "note": "'I saw this nest on the sidewalk.' shows what he saw, not that he stopped to save it or that he did not forget; key 'I held the ladder, and he put the nest back' or add Avi's line."
+   },
+   {
+    "q": "How does Moishe see the robin?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Zevi see the cat?",
+    "ok": "yes"
+   },
+   {
+    "q": "The narrator shows more than Moishe sees. What do you know?",
+    "ok": "yes"
+   },
+   {
+    "q": "The narrator shows more than Eli sees. What do you know?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Yossi see the rainy afternoon?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the narrator show that Yossi does not say?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Mendy see the dove?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Zaidy see her?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 3 (watch me): the demo says 'nobody did it on purpose' but a nail on the road does not prove that (someone could have put it there). Change to 'The clues fit a nail from the road better than a popper, so I think he rode over a nail.' Also remove 'The narrator lets us look closer.' from the story text (it is the app talking inside the story).",
+   "Scene 4 main question: proof 'Chaim did not come.' does not show 'always first'. Key both 'Every Tuesday, Chaim Weiss came first.' and 'Chaim did not come.'",
+   "Scene 11 main question: proof 'And that is why you are late,' is a bare 'that'. Reword the question 'Did Chaim forget the club?' and key Chaim's line 'On the way here, I saw this nest...' plus Avi's 'Chaim never forgets anything'.",
+   "Scene 14 (because): key a sentence that shows he stopped to save the nest ('I held the ladder, and he put the nest back high in the tree.'), not 'I saw this nest on the sidewalk.'",
+   "Scene 12 and its twin use 'own view' for what a CHARACTER thinks ('Chaim's own view'), but the lesson's 'my view' means the reader's. Rename to 'What does Chaim think about being late?' / 'What does Gavriel think about missing the start?'",
+   "The last case (check) and tomorrow never ask for the reader's own view, one of the three parts of the 'I can'. Add 'Now YOU: was Yossi's day really ruined? Say your view from the clues' with proof, and add a narrator-vs-character item to tomorrow."
+  ],
+  "shouldFix": [
+   "Scenes 4 (Chaim's lateness), 9, 10 and twins ask 'what did he do / what does he say': plain recall, not the skill. Keep one, replace the rest with who-thinks-what questions.",
+   "Scene 8 picture (Chaim hugging a book) does not show the nest the text names; scene 5 picture (boys cutting paper strips) is not this story. Alts are true but the pictures do not fit.",
+   "'Zaidy' in tomorrow vs 'Zeidy' elsewhere in the app; tomorrow Q1 'As a pretty bird' is text-free. Scene 7 'Now YOU' has no clues yet, so the boy can only guess; say 'guess' there and ask 'now what do the clues say?' later."
+  ],
+  "notes": "Clear tip and a good three-voice design; the proofs and the last case need tightening so the narrator, the character and the boy's own view are each proved."
  }
 }

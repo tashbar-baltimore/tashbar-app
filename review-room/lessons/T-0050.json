@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8. Strand 7 'Words and language', step 7 (top of the ladder). He reads the whole library speech The Last Edition (Akiva's graduation speech as editor of The Beacon) and the whole library scene Proved and Guessed, in their own words, and fills a two-jobs file: one issue at a time, the last edition, Good. Now do it better. New for Grade 8: verbal irony, puns and word play, callbacks and allusion, and the effect of each. Watch me uses 1.0's own lines once (What lovely weather, a Dovid and Golyas match, the baker's dough). Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0050",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -573,7 +573,7 @@
      "choices": [
       "He stayed very calm and patient.",
       "Rebbi’s first name is really Hillel.",
-      "He was in a hurry."
+      "He was happy the bus broke down."
      ],
      "answer": "He stayed very calm and patient.",
      "proof": [

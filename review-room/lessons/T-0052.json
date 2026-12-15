@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4, 'Words and language' room. He reads a whole library letter, Dear Zeidy, from Camp, and fixes each confusing part with the right fix-up: reread (who is he? who is she?), read on (a puzzling line or phrase), or word parts. Each ask is pick and prove. Watch me uses 1.0's own lighthouse lines once; the new case uses 1.0's own bees lines.",
  "meta": {
   "jobId": "T-0052",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -104,11 +104,11 @@
    "ask": {
     "q": "Was Shmuel really glued?",
     "choices": [
-     "No. He stayed there and kept watching.",
+     "No. He kept watching.",
      "Yes. Someone put glue on the glass.",
      "No. He was asleep in his bed."
     ],
-    "answer": "No. He stayed there and kept watching.",
+    "answer": "No. He kept watching.",
     "proof": [
      "He did not want to miss one snowflake."
     ],
@@ -189,11 +189,11 @@
    "ask": {
     "q": "At first Avrumi says he did not complain. Was that the whole truth?",
     "choices": [
-     "Not quite: he grumbled only in his thoughts.",
+     "Not quite: he grumbled inside.",
      "Yes: he never minded the cold at all.",
      "No: he complained out loud about the cold."
     ],
-    "answer": "Not quite: he grumbled only in his thoughts.",
+    "answer": "Not quite: he grumbled inside.",
     "proof": [
      "Well, I complained a little, but only inside my head."
     ],
@@ -206,8 +206,8 @@
      "q": "Did Yanky eat the cake?",
      "choices": [
       "Just a tiny taste.",
-      "Yes, all of it.",
-      "No, not one crumb."
+      "Yes, he ate the whole cake.",
+      "No, he did not eat the cake."
      ],
      "answer": "Just a tiny taste.",
      "proof": [
@@ -434,11 +434,11 @@
     {
      "q": "What is a tugboat?",
      "choices": [
-      "A little boat with lots of power.",
+      "A small boat with power.",
       "A huge ship full of oranges.",
       "The dock where ships stop."
      ],
-     "answer": "A little boat with lots of power.",
+     "answer": "A small boat with power.",
      "proof": [
       "A tugboat, a small strong boat, pushed a huge ship to the dock."
      ],
@@ -450,11 +450,11 @@
     {
      "q": "Who waved back from the deck?",
      "choices": [
-      "The man in charge of the ship.",
-      "Shimon, at the dock.",
-      "Shimon's family."
+      "The man who runs the ship.",
+      "Shimon, who stood at the dock.",
+      "Shimon's family, who were there."
      ],
-     "answer": "The man in charge of the ship.",
+     "answer": "The man who runs the ship.",
      "proof": [
       "Shimon waved to the captain."
      ],
@@ -466,11 +466,11 @@
     {
      "q": "What does unloading mean here?",
      "choices": [
-      "Taking things off.",
+      "Taking them off.",
       "Putting more on.",
-      "Selling them."
+      "Counting them."
      ],
-     "answer": "Taking things off.",
+     "answer": "Taking them off.",
      "proof": [
       "The ship was unloading crates of oranges."
      ],
@@ -500,8 +500,8 @@
     "q": "What does impassable mean?",
     "choices": [
      "Nobody can get by.",
-     "Easy to walk on.",
-     "Wet and muddy."
+     "Easy to get by on the path.",
+     "Wet from the storm."
     ],
     "answer": "Nobody can get by.",
     "proof": [

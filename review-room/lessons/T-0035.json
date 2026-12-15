@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7 step of the 'How texts are built' ladder. He reads a whole library article, The Polio Pioneers (the 1954 vaccine trial), section by section, and explains how each major section adds to the whole and to its ideas: the opening scene and big question, the problems, the plan, the answer, and an ending that returns to the children. He picks, then proves it with the sentences.",
  "meta": {
   "jobId": "T-0035",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -217,10 +217,10 @@
     "q": "What does section 2 add to the article?",
     "choices": [
      "How polio spread from one town to the next",
-     "Two things that made a fair answer hard to get",
+     "Two problems that made a fair test hard",
      "The results of the trial, town by town"
     ],
-    "answer": "Two things that made a fair answer hard to get",
+    "answer": "Two problems that made a fair test hard",
     "proof": [
      [
       "Here was the problem.",
@@ -468,10 +468,10 @@
     "q": "The article could have ended with the cheering. Why does the author end with the Polio Pioneers instead?",
     "choices": [
      "To show how fast the news spread across America",
-     "To bring back the kids from the opening, and why each counted",
+     "To return to the kids from the opening",
      "To show how young most of the Pioneers were"
     ],
-    "answer": "To bring back the kids from the opening, and why each counted",
+    "answer": "To return to the kids from the opening",
     "proof": [
      "The Polio Pioneers had done something remarkable.",
      "Many of them received a shot that turned out to contain nothing at all, and they never complained, because the test needed them too.",
@@ -714,10 +714,10 @@
     "q": "What job does the second paragraph do?",
     "choices": [
      "It tells who found out about the dance.",
-     "It gives the reply to the opening question: the dance.",
+     "It answers the opening question.",
      "It tells where bees live."
     ],
-    "answer": "It gives the reply to the opening question: the dance.",
+    "answer": "It answers the opening question.",
     "proof": [
      "There, it does a dance.",
      "The direction of the run points the way to the flowers.",
@@ -730,11 +730,11 @@
    {
     "q": "Why does the article add the paragraph about the scientist?",
     "choices": [
-     "To tell what bees eat",
-     "To show the facts come from careful study",
+     "To tell what bees eat in the spring",
+     "To show the facts are well studied",
      "To ask a new question about bees"
     ],
-    "answer": "To show the facts come from careful study",
+    "answer": "To show the facts are well studied",
     "proof": [
      "A scientist named Karl von Frisch spent years watching bees to work this out."
     ],

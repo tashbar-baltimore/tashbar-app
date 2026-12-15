@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 3 'Characters, setting and plot', RL.6.3. He reads a whole library short story in four episodes, follows how the plot moves from one episode to the next and how each boy responds, and proves each step with the story's words. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0020",
-  "version": 2,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -190,11 +190,11 @@
    "ask": {
     "q": "How does Benny's response to Eli's worry move the plot along?",
     "choices": [
-     "He offers a shortcut instead of trying every shift.",
+     "He offers a shortcut, not every shift.",
      "He agrees they will be there all night.",
      "He says they should give up."
     ],
-    "answer": "He offers a shortcut instead of trying every shift.",
+    "answer": "He offers a shortcut, not every shift.",
     "proof": [
      "But there's a faster way."
     ],
@@ -332,7 +332,7 @@
     "choices": [
      "Things that tie the boys to their school's first students.",
      "Jewels and money, wrapped in oilcloth inside a small tin box.",
-     "Nothing at all."
+     "A brass key and nothing else."
     ],
     "answer": "Things that tie the boys to their school's first students.",
     "proof": [
@@ -602,11 +602,11 @@
     {
      "q": "In which episode does Dov begin to change?",
      "choices": [
-      "He spends a night studying Pesach's games instead of playing.",
-      "He wins the final.",
-      "He sets up the board himself."
+      "He studies Pesach's games all night.",
+      "He wins the final match against Pesach.",
+      "He sets up the board himself for the club."
      ],
-     "answer": "He spends a night studying Pesach's games instead of playing.",
+     "answer": "He studies Pesach's games all night.",
      "proof": [
       "He sat behind Pesach and watched every game,"
      ],
@@ -647,11 +647,11 @@
    {
     "q": "Which response to a bad practice helped Eli most?",
     "choices": [
-     "He practiced at home in front of listeners.",
+     "He practiced at home for listeners.",
      "He gave the speech to his rebbe instead.",
      "He made the speech shorter."
     ],
-    "answer": "He practiced at home in front of listeners.",
+    "answer": "He practiced at home for listeners.",
     "proof": [
      "practiced in front of his little brothers,"
     ],
@@ -661,11 +661,11 @@
    {
     "q": "How did Eli change?",
     "choices": [
-     "From dreading the speech to wanting another turn.",
-     "From calm to nervous.",
-     "He did not change."
+     "From dreading the speech to wanting more.",
+     "From calm to nervous about his speech.",
+     "He did not change at all after his speech."
     ],
-    "answer": "From dreading the speech to wanting another turn.",
+    "answer": "From dreading the speech to wanting more.",
     "proof": [
      "Eli asked if he could give the speech again next year."
     ],

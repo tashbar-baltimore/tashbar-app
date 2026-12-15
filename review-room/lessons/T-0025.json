@@ -709,24 +709,147 @@
   "why": "Short daily cards: a few lines from a book, pick the teller (first or third), then tap what he could not know. Mixed with the Grade 4 prove-it cards."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 4,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene (could Tzvi Hirsch know how they knew?), hook cut to 30 words, wrong choices lengthened and kept to things on each page, three right choices said as conclusions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Yehuda thinks his kite is no good. What do the clues show?",
+    "ok": "yes"
+   },
+   {
+    "q": "Who is telling this part, and how can you tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "Who is telling this part, and how can you tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Tzvi Hirsch only say the ranger \"probably\" ran uphill?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the teller only say the man \"probably\" ran from the parking lot?",
+    "ok": "yes"
+   },
+   {
+    "q": "How sure is Tzvi Hirsch that Reb Akiva was cheering on the radio?",
+    "ok": "yes"
+   },
+   {
+    "q": "How sure is the teller that Mr. Feld is playing?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Tzvi Hirsch know what Avrumi feels?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the teller know what Heshy feels?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can't Tzvi Hirsch know, at the end of his chapter?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can't the teller know?",
+    "ok": "yes"
+   },
+   {
+    "q": "Chapter 9 starts. Who is telling it now?",
+    "ok": "yes"
+   },
+   {
+    "q": "Who is telling it now?",
+    "ok": "yes"
+   },
+   {
+    "q": "Now you know something Tzvi Hirsch didn't. How did the searchers know to look west?",
+    "ok": "yes"
+   },
+   {
+    "q": "Now you know something Pesach didn't. How did his tire get fixed?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can this outside teller do that Tzvi Hirsch could not?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can this outside teller do that a man in the shul could not?",
+    "ok": "yes"
+   },
+   {
+    "q": "Could Tzvi Hirsch tell you how the searchers knew to look west? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Who is telling this?",
+    "ok": "yes"
+   },
+   {
+    "q": "Who is telling this?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can't Dovid know from where he is?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can't the teller know from where he sits?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which telling is in first person?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Avrumi only \"hope\" Tzvi Hirsch will stay?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the outside teller let you know that Avrumi's telling can't?",
+    "ok": "yes"
+   },
+   {
+    "q": "Who is telling this?",
+    "ok": "yes"
+   },
+   {
+    "q": "Whose thoughts does this teller let you know?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 9 (and its proof key): the outside teller says 'we will follow someone else' and 'Go back with us now'. The tip says 'we' is a first-person clue, so a careful boy marks this first person. Reword: 'Go back to Monday afternoon, to the moment the rain began. Now follow someone else: Reb Akiva.' and change proof 1 to 'follow someone else: Reb Akiva' without 'we'.",
+   "Scene 11 picture (a ranger and a boy watching a drone screen at a trailhead) shows a later event (the drone search, the arrow case in scene 15) on a page about the camp dining room and the searchers' flashlights. Pictures may not show a later event: swap for the dining room or the flashlights on the slope, and write an alt true of it."
+  ],
+  "shouldFix": [
+   "Scene 10 picture (two boys crouched in rain) shows the lost boys, but the page is Nosson at the back of the line; use the line in the rain with Nosson pointing.",
+   "Tomorrow Q1: two wrong choices are the same idea ('Shmuly: first person' and 'Shmuly, writing the camp news: first person'). Make one of them a different mistake, e.g. 'Nosson: first person'.",
+   "Scenes 5 and 10 key two proof sentences that each show only half (first one shows what he saw, second the guess; Nosson's cap and 'That way. West.'). Say in the hint that he taps both.",
+   "Several pages run over 90 words (scenes 4, 7, 11): split them for Grade 4.",
+   "Check Q2: 'hoped' shows hope; add a line like 'I could not know what he was thinking' so the proof shows he cannot see inside."
+  ],
+  "notes": "Best built of the set: every question needs the text, hints teach the move, the outside-vs-inside contrast is real. Fix the 'we' clash and the later-event picture."
  }
 }

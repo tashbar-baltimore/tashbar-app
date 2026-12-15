@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 3 step (new). He reads two short science texts about barn owls. He finds the most important point of each, a key detail only one of them gives, and what both tell. Then a pair about the moon with help, and a pair about beavers alone.",
  "meta": {
   "jobId": "T-0038",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -464,11 +464,11 @@
     {
      "q": "What do BOTH texts tell?",
      "choices": [
-      "The moon travels around the earth.",
+      "The moon circles the earth.",
       "Astronauts walked on the moon.",
       "Sunlight bounces off the moon."
      ],
-     "answer": "The moon travels around the earth.",
+     "answer": "The moon circles the earth.",
      "proof": [
       "goes around the earth"
      ],
@@ -510,11 +510,11 @@
     {
      "q": "What is Text 1 mostly about?",
      "choices": [
-      "A beaver's teeth and why it chews wood",
-      "How beavers build a dam",
-      "How beavers make a pond"
+      "A beaver's teeth and chewing",
+      "How beavers build a dam in a stream",
+      "How beavers make a pond from a stream"
      ],
-     "answer": "A beaver's teeth and why it chews wood",
+     "answer": "A beaver's teeth and chewing",
      "proof": [
       "front teeth never stop growing"
      ],
@@ -525,11 +525,11 @@
     {
      "q": "What is Text 2 mostly about?",
      "choices": [
-      "How beavers build dams and homes",
+      "How beavers build dams",
       "Why beaver teeth are orange",
       "Why beavers chew wood all day"
      ],
-     "answer": "How beavers build dams and homes",
+     "answer": "How beavers build dams",
      "proof": [
       "pile sticks and mud across a stream"
      ],

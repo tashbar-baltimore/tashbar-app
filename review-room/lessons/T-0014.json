@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 2 'The lesson of the story', RL.7.2. He tracks one theme through a whole library short story in three snapshots (start, test, end), proving each step, then states the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0014",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -397,7 +397,7 @@
     "choices": [
      "Doing it right takes patience; shortcuts cost more.",
      "Old clocks are better than new ones.",
-     "Patience.",
+     "A clock shop.",
      "Shuey winds the clock every week, so it stays on Lombard Street."
     ],
     "answer": "Doing it right takes patience; shortcuts cost more.",
@@ -577,7 +577,7 @@
      "choices": [
       "Facing a fear slowly can turn it into something good.",
       "Attics are full of old things.",
-      "Courage.",
+      "A dark attic.",
       "Yehuda brings down the Pesach dishes and a very old sefer."
      ],
      "answer": "Facing a fear slowly can turn it into something good.",
@@ -624,7 +624,7 @@
      "Stopping to really notice someone can turn a habit into a friendship.",
      "Rainy days are dangerous.",
      "Ari helps Mr. Feld cross the street on a rainy day when the signal breaks.",
-     "Kindness."
+     "Guide dogs."
     ],
     "answer": "Stopping to really notice someone can turn a habit into a friendship.",
     "proof": [

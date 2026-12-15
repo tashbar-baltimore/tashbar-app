@@ -667,24 +667,156 @@
   "why": "Word feelings come back in every text. A short daily round: two words that mean almost the same (ooze or explode, walked or crept), which feeling each carries, and which fits the tone of a line."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 3,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 2,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5 (the bus coughed up the hill), 10 twins with two twins scenes, a build-the-because scene (how the tone turns), a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest in most questions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "The old bus coughed up the hill. What does coughed add?",
+    "ok": "yes"
+   },
+   {
+    "q": "Fizz exploded out of the bottle. Why exploded, and not came?",
+    "ok": "yes"
+   },
+   {
+    "q": "Flour exploded across the floor. Why exploded, and not spilled?",
+    "ok": "yes"
+   },
+   {
+    "q": "There it waits, sometimes for hundreds of years. What feeling does waits give?",
+    "ok": "yes"
+   },
+   {
+    "q": "The cat crouched. What feeling does crouched give?",
+    "ok": "yes"
+   },
+   {
+    "q": "These volcanoes ooze lava. How does ooze feel different from explode?",
+    "ok": "yes"
+   },
+   {
+    "q": "Honey trickled off the spoon. How does trickled feel different from splashed?",
+    "ok": "yes"
+   },
+   {
+    "q": "The blast flattened forests for miles. Why flattened, and not hurt?",
+    "ok": "yes"
+   },
+   {
+    "q": "The flood smashed the bridge. Why smashed, and not damaged?",
+    "ok": "yes"
+   },
+   {
+    "q": "Ash falls like gray snow on towns. What mood does gray snow give?",
+    "ok": "no",
+    "note": "'block the sun' shows gloomy only; nothing in the proof shows 'quiet' or 'soft'."
+   },
+   {
+    "q": "Smoke hung like a dirty blanket. What mood does that give?",
+    "ok": "yes"
+   },
+   {
+    "q": "Hot ash and gas raced down and buried the town. What tone do raced and buried set?",
+    "ok": "no",
+    "note": "First proof (loaves burned black) does not show fast; 'in a single day.' is a fragment that shows fast but not frightening. Key the whole sentence 'Hot ash and gas raced down its sides and buried ... in a single day.'"
+   },
+   {
+    "q": "What tone do raced and swallowed set?",
+    "ok": "yes"
+   },
+   {
+    "q": "Yet volcanoes also give. How does the tone change here?",
+    "ok": "yes"
+   },
+   {
+    "q": "The word Yet starts a turn. How does the tone change?",
+    "ok": "yes"
+   },
+   {
+    "q": "Mountains Breathe Fire, or The Earth Has a Pressure Valve. How does Benny’s headline feel different?",
+    "ok": "no",
+    "note": "Neither proof sentence mentions a valve or pressure being let out; it shows scientists warn people, not that the headline feels calmer."
+   },
+   {
+    "q": "How does Gavriel’s headline feel different from Ari’s?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the tone of the volcano article change? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer say the clock screamed, not rang?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer say the kettle shrieked, not whistled?",
+    "ok": "yes"
+   },
+   {
+    "q": "What tone do screamed, groaned and coughed set?",
+    "ok": "yes"
+   },
+   {
+    "q": "What tone do peeked and chirped set?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer say the garden drank the rain?",
+    "ok": "no",
+    "note": "'the clouds finally opened' does not show the ground soaked up the water; the line that shows it is 'Zeidy's thirsty garden drank the rain.'"
+   },
+   {
+    "q": "What tone do drank and smiled set?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line would make the rain feel scary instead?",
+    "ok": "no",
+    "note": "The proof is the original line, which proves nothing. A boy who did not read picks 'attacked' by the word alone."
+   },
+   {
+    "q": "Why crept, and not walked?",
+    "ok": "yes"
+   },
+   {
+    "q": "What tone do asleep and whispered set?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Check Q3 ('Which line would make the rain feel scary instead?'): a boy who never read the story gets it right, because only 'attacked' is a scary word. Rewrite so all three are word-swaps with different feelings (e.g. 'The rain pounded / drizzled / danced on the garden') and ask which one fits the happy tone of THIS story, keyed to 'the clouds finally opened' and 'thirsty'.",
+   "The last case and tomorrow never test where the tone turns, a named part of the 'I can'. Add a 'turn' sentence ('But then ...') to the check text and a question on it.",
+   "Tomorrow Q2: the words 'asleep and whispered' are in the question and the three tones are quiet / loud / busy, so no reading is needed. Add a word that pulls the other way (the stairs 'creaked', he 'crept') and make a wrong choice 'quiet and creepy' versus 'quiet and peaceful', keyed to the text. Q1 wrong choices ('ran down fast', 'fell down the stairs') are silly; use 'He moved carefully, afraid of falling'.",
+   "Scene 8 Q (gray snow): answer claims 'quiet' with no support. Change answer to 'Gloomy: the ash blocks the sun' and key 'ash clouds that block the sun'.",
+   "Scene 9 proof key: replace 'loaves of bread burned black...' and the fragment 'in a single day.' with the full sentence 'Hot ash and gas raced down its sides and buried the Roman town of Pompeii in a single day.'",
+   "Scene 11 Q (Benny's headline): key a sentence that shows a valve lets pressure out. Add one line in the text ('A volcano is a valve: it lets the pressure out.') and key it, or ask a different question.",
+   "Check Q1 (garden drank): key 'Zeidy's thirsty garden drank the rain.' and drop 'soaked up the water fast' ('fast' is not in the text) for 'The dry garden took in the water.'",
+   "Scenes 6 and twin: third choice 'They feel the same' is a lazy filler no one would pick; replace with a tempting one ('Ooze feels slow, but it is just as scary')."
+  ],
+  "shouldFix": [
+   "Scene 6 picture shows runny lava and the hook says 'Lava can ooze or explode': both give the answer to the ooze question early; show the picture after the answer.",
+   "Scene 7 answer says 'Every tree was knocked flat' but the text says 'flattened forests for miles'; say 'Whole forests were knocked flat'. Scene 8's second paragraph (lava temperatures) is never used; cut it.",
+   "Case tone twin (kettle): 'The kettle was hurt and crying' is silly."
+  ],
+  "notes": "Good topic and a clear 'what feeling / what tone' ladder step; the last case is the weak part (a trivial question, no turn)."
  }
 }

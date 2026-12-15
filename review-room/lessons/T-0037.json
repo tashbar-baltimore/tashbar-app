@@ -4,7 +4,7 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 2 step (new). He reads a little story and a poem that tell about the same thing, rain on the sukkah, and fills a side-by-side card: what is the same, what only the story tells, what only the poem tells. Then two short pairs of stories: one with help, one alone.",
  "meta": {
   "jobId": "T-0037",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -236,7 +236,7 @@
     "choices": [
      "He likes it now.",
      "He is upset that it fell on him.",
-     "He wants it to stop."
+     "He hopes the drip will stop."
     ],
     "answer": "He likes it now.",
     "proof": [
@@ -287,7 +287,7 @@
      "q": "How does Yehuda feel about the snow?",
      "choices": [
       "He is not happy.",
-      "He runs out in it.",
+      "He runs out like Moshe.",
       "He is glad it came."
      ],
      "answer": "He is not happy.",
@@ -329,7 +329,7 @@
      "q": "Why does Tuvia hold his coat over the book?",
      "choices": [
       "to keep the book dry",
-      "because he is cold",
+      "because his coat is wet",
       "to wipe off the wet book"
      ],
      "answer": "to keep the book dry",

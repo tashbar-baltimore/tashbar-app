@@ -4,7 +4,7 @@
  "NOTE": "Story Case, upper-grade form. Skill: prove an answer with the story's exact words (RL.5.1). He reads the opening of a real Grade 5 library chapter book. Some answers the story says outright; most it only shows. Each question is pick-and-prove: he picks the answer (said in other words than the story), then taps the exact story words that prove it. A tap on words that are only about the same thing, but do not prove the answer, is a miss.",
  "meta": {
   "jobId": "T-0004",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L06.06",
@@ -215,7 +215,7 @@
      "q": "How does Zeidy feel about the tower?",
      "choices": [
       "He is impressed by it.",
-      "He does not like it at all.",
+      "He is unhappy: he frowned at it.",
       "He wants to knock it down."
      ],
      "answer": "He is impressed by it.",
@@ -508,9 +508,9 @@
     {
      "q": "What is Avrumi's project on?",
      "choices": [
-      "The weather",
+      "His brother Yossi",
       "A volcano",
-      "Rivers"
+      "Note cards"
      ],
      "answer": "A volcano",
      "proof": [
@@ -524,11 +524,11 @@
     {
      "q": "How does Avrumi feel at the start?",
      "choices": [
-      "Bored with his project",
-      "Nervous in front of the class",
+      "Excited to show his poster",
+      "Nervous in front of class",
       "Angry at his brother"
      ],
-     "answer": "Nervous in front of the class",
+     "answer": "Nervous in front of class",
      "proof": [
       "His ears turned red",
       "dropped two",
@@ -578,7 +578,7 @@
     "choices": [
      "He does not like what Ima made",
      "He forgot his sandwich at home",
-     "He already ate it at recess"
+     "Shloimy took his sandwich"
     ],
     "answer": "He forgot his sandwich at home",
     "proof": [
