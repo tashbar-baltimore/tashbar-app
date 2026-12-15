@@ -187,3 +187,10 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .topbs{display:flex;gap:10px;justify-content:center;margin:10px 0}
 .topb{font-size:34px;min-width:72px;padding:6px 0}
 @media (max-width:600px){.tstory{font-size:19px}.trow{font-size:24px;gap:5px;padding:5px 8px}.tlab{width:46px;font-size:13px}.tn,.top{min-width:34px}.topb{font-size:28px;min-width:62px}}
+
+/* number chart (kind hchart) */
+.hchart{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:560px;margin:6px auto}
+.hcc{aspect-ratio:1;border:2px solid #e3cf9e;background:#fff;border-radius:8px;font:800 20px/1 inherit;font-family:inherit;font-weight:800;font-size:20px;color:#3a2400;cursor:pointer;padding:0}
+.hcc.on{background:#f0b429;border-color:#c98a0e;color:#2a1a00}
+.hcc.shown{background:#2c6aad;border-color:#1d4f86;color:#fff}
+@media (max-width:600px){.hchart{gap:3px}.hcc{font-size:15px;border-radius:6px}}

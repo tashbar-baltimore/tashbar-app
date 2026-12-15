@@ -239,6 +239,7 @@
       case 'round': return it.v + ' is ' + Math.abs(it.v - ans) + ' from ' + ans + ', but ' + Math.abs(it.v - it.n) + ' from ' + it.n + '.';
       case 'deal': return ans && ans.length ? 'Your plates: ' + ans.join(', ') + '. ' + (ans.every(function (v) { return v === ans[0]; }) ? '' : 'Not fair yet.') : '';
       case 'two': return typeof ans === 'number' ? (ans === it.n ? '' : 'You got ' + ans + '. Step 1 makes ' + it.r1 + '.') : 'The sign ' + ans + ' does not fit that step.';
+      case 'hchart': return it.res || '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
         return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
@@ -516,6 +517,28 @@
       };
       PV.show(sc, head + STAGE.say(it.say) + '<div class="tstory">' + it.story + '</div><div class="tplan" id="tplan"></div><div class="runline" id="rl"></div><div class="topbs" id="tops"></div><div id="w"></div>');
       drawT(); return;
+    }
+    if (it.kind === 'hchart') {   /* number chart 1..it.max (10 a row). mode 'color': tap every number in it.find, then Check (the stripes show). mode 'seq': it.shown are lit; tap the next it.need numbers, it.j apart */
+      var hmax = it.max || 50, hon = {}, hnext = 0, hlast = it.shown ? it.shown[it.shown.length - 1] : 0;
+      (it.shown || []).forEach(function (v) { hon[v] = 'shown'; });
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="hchart" id="hc"></div><div class="runline" id="rl"></div>' +
+        (it.mode === 'color' ? '<div style="text-align:right"><button class="trade" id="hck" style="font-size:22px;padding:12px 26px">Check</button></div>' : ''));
+      var drawHC = function () { var h = ''; for (var v = 1; v <= hmax; v++) h += '<button class="hcc' + (hon[v] ? ' ' + hon[v] : '') + '" data-hc="' + v + '">' + v + '</button>';
+        $('#hc').innerHTML = h;
+        if (!quiet) $('#rl').innerHTML = it.mode === 'color' ? 'Tap each one. Look for stripes!' : 'Tap the next number.';
+        $$('#hc [data-hc]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.hc;
+          if (it.mode === 'color') { if (hon[v] === 'shown') return; hon[v] = hon[v] ? '' : 'on'; STAGE.tone([[480 + (v % 10) * 30, .03, .05, 'sine']]); drawHC(); return; }
+          if (hon[v]) return; var want = hlast + it.j;
+          if (v !== want) { it.res = 'You tapped ' + v + '. ' + hlast + ' + ' + it.j + ' = ' + want + '.'; finish(false, v, b, it.why); return; }
+          hon[v] = 'on'; hlast = v; hnext++; STAGE.tone([[560 + hnext * 60, .05, .08, 'sine']]); drawHC();
+          if (hnext >= it.need) finish(true, v, $('#hc'), it.why); }; });
+      };
+      drawHC();
+      if (it.mode === 'color') $('#hck').onclick = function () { var got = Object.keys(hon).filter(function (k) { return hon[k] === 'on'; }).map(Number), miss = it.find.filter(function (v) { return got.indexOf(v) < 0; }), extra = got.filter(function (v) { return it.find.indexOf(v) < 0; });
+        if (!got.length && !quiet) { PV.info('Tap the numbers first.'); return; }
+        it.res = miss.length ? 'You missed ' + miss.slice(0, 3).join(', ') + '.' : extra.length ? extra[0] + ' does not fit the rule.' : '';
+        finish(!miss.length && !extra.length, got.length, $('#hck'), it.why); };
+      return;
     }
     if (it.kind === 'group') {   /* equal groups: tap the pile to fill bags of it.g; a full bag closes; count the bags */
       var left = it.n, bags = [0];
