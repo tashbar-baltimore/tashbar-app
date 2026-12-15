@@ -32,6 +32,33 @@ Each door uses only its own rung and the rungs before it (no later rung, not eve
 - **Context clues, LESSON** (section 3, row READ.VOC): READ.VOC.L04.01 Clue Hunter and READ.VOC.L08.02 Context Master (see above). 
 - **Vowel sounds:** READ.LV.L03.01, READ.LV.L03.02 are READ.LV, which section 3 sorts LESSON; no game takes them. READ.PHON.L03.02 Bossy R and READ.PHON.L03.01 Syllable Splitter are sound patterns: they belong to board row G-E2 (Snowline, plan #2, "sounds, blends, reading words fast"), whose kind of play is hearing a sound and carving through its letters. Snowline is still OPEN; its starter in `docs/games/STATUS.md` names READ.PHON. The Word Tower stays a meaning-and-spelling game.
 
+## 3.1: THE HANDOFF (each rung's lesson hands off to its door)
+How it works for every rung (row C-FLOW, live: `src/OneBite.html` halfSetup, `src/GameCoreUI.html` open with `from: 'lesson'`): after the lesson's Show me with 2 or more of 3 right, The Word Tower opens by itself. There is no story, no Tower map and no placement: the server opens the rung's door if he has not reached it (`gcFromLesson`), and the round starts on that door. Closing the game lands on the lesson's Done screen.
+What he sees in the first 5 seconds, every rung: the rung's room, its door shut, 20 dark studs, his key ring with 3 keys. Reb Shimon says the room's one-line ask. The first lock is the lesson's own skill, at the lesson's easiest level.
+| Rung | Lesson | First 5 seconds: scene and first items |
+|---|---|---|
+| READ.PHON.L02.04 | Ending Smart | The Gate Hall (3D brass vault door). Door L1. "Yesterday, Dovi dust__ the shelf." Keys -s, -ed, -ing. |
+| READ.FLU.L02.01 | Snap Words 2 | The Snap Stair. Door T1. "Look fast!" A snap word glows in the keyhole for 1.2 s. Keys: it and two look-alikes. |
+| READ.VOC.L02.01 | Word Sort | The Sorting Hall. Door W1, then W2. Three words on one ring; he hangs on the ring's label. |
+| READ.PHON.L03.03 | Tricky Spellings | The Scribe's Room. Door L2. Reb Shimon says the word, and its meaning shows. He cuts the missing tile (kn, n, gn). |
+| READ.VOC.L03.01 | Prefix Start | The Workshop. Door P1. A meaning and one half (happy); he picks un- or re-. |
+| READ.PHON.L04.01 | Word Parts | The Workshop. Door P2, then P3. The same split key, with prefixes and then suffixes. |
+| READ.VOC.L04.03 | Literal or Not | The Saying Room. Door N1. Three phrases on the ring; he picks the saying. |
+| READ.VOC.L05.01 | Same and Opposite | The Hall of Mirrors. Door S1. A TWIN or MIRROR sign; he picks what the mirror shows. |
+| READ.VOC.L06.01 | Root Power | The Clock Room. Door R1. A word with its root lit; he sets the root's meaning gear. |
+| READ.VOC.L06.02 | Figure It Out | The Lantern Room. Door F1. A comparison; he lights the two things being compared. |
+The check: `tests/lib/gametower.js` checks that `TLGAME.gameFor` names the tower for every rung above. The core's handoff test covers `from: 'lesson'` (row C-FLOW).
+
+## 3.1: THE BROCCOLI TEST (D1), passed
+Take the skill out and nothing is left. The key's blade is only half a word, and the lock turns only when his choice makes the right word in that sentence. The ending, the tile, the half, the mirror word and the root gear ARE the key teeth, so the answer is the move: a trivia question cannot be cut into a key. The three loops (D6): the turn of one key (a second); a door of 20 studs that light one by one (a round); and the Tower's rooms climbing floor by floor, each with a new kind of key (the chapters). The one real choice in each round (D5): which of 3 keys fits. The decoys are the near-misses a boy really makes (-ed for -s after "and so does"; wint/whent; the literal meaning of a saying), so a wrong key shows him why it jams. The first 20 seconds teach with no words (D4). Each lock lights its clue: the time word, the root, or the mirror's sign. A wrong key jams and shows why, and a right key flies in, turns and lights a stud. By the third lock he knows the rule.
+
+## 3.1: For reviewers
+**The mission:** climb the old Word Tower with Reb Shimon. Every door has 20 word-locks, and only the right word turns the key.
+**What it teaches:** the word-building and word-meaning rungs of Reading, Grades 2-8, in ladder order. The rungs are endings, snap words, word groups, tricky spellings, prefixes and suffixes, sayings, synonyms and antonyms, Greek and Latin roots, and similes and metaphors (table above).
+**Goals.** Start: open his first door (20 locks). Middle: light each room's lamp (a strong day) and reach the next room. End: the Lantern Room at the top of the Tower.
+**How to play:** read the sentence on the lock, then tap the key that makes it right. A right key flies in and turns, and a stud lights. A wrong key jams, and the game shows why. "How to do it" is always there.
+**How it is each lesson's second half:** after the lesson's Show me (2 of 3 right), the Tower opens straight onto that lesson's door (THE HANDOFF above). Closing it lands on the lesson's Done screen.
+
 ## 2.0: each room's new thing to DO (Part 1, items 7 and 9)
 Item 7's test (would trivia questions work in this move?): in every room below the answer is MADE from the skill itself (an ending snapped on, a tile cut into a word, two halves joined, a word flipped in a mirror, a root set into a word), so a trivia question would not fit any of them.
 | Room | The move (what his hands and head do) | Lock kind (op) |
