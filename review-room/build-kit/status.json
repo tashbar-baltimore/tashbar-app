@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15T04:04:08.175Z",
+ "checked": "2026-12-15T04:09:59.335Z",
  "checker": "build-kit/check-lesson.js",
  "ready": 0,
  "drafts": 48,
@@ -8,11 +8,9 @@
    "job": "T-0001",
    "title": "Who took the pink cupcake? Who, what, where, when",
    "room": "prove-a",
-   "version": 6,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 7,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -42,8 +40,10 @@
    "title": "The Case of the Tower Clock: prove it from the book",
    "room": "prove-a",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -75,8 +75,10 @@
    "title": "Prove it: Lost on the Ridge Trail",
    "room": "prove-a",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -86,8 +88,10 @@
    "title": "The Locked Archive: prove what the text says, and what it shows",
    "room": "prove-b",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -97,8 +101,10 @@
    "title": "The Fact-Checker: evidence that does not belong",
    "room": "prove-b",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -106,6 +112,17 @@
   {
    "job": "T-0009",
    "title": "Retell It: the whole story and its lesson",
+   "room": "theme",
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "no",
+   "played": "no",
+   "shown": "DRAFT, not reviewed"
+  },
+  {
+   "job": "T-0010",
+   "title": "Moral of the Story: the hard choice and what it teaches",
    "room": "theme",
    "version": 3,
    "fails": 1,
@@ -117,23 +134,14 @@
    "shown": "DRAFT, not reviewed"
   },
   {
-   "job": "T-0010",
-   "title": "Moral of the Story: the hard choice and what it teaches",
-   "room": "theme",
-   "version": 3,
-   "fails": 0,
-   "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
-  },
-  {
    "job": "T-0011",
    "title": "What Did Binyamin Learn? Theme from the lesson a character learns",
    "room": "theme",
    "version": 2,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -143,8 +151,10 @@
    "title": "Sum It Up: a summary that ends with the theme",
    "room": "theme",
    "version": 2,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -301,8 +311,10 @@
    "title": "The Narrator's View: the captain tells the storm",
    "room": "pov",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -312,8 +324,10 @@
    "title": "Witness File: how the author builds Chaim's point of view",
    "room": "pov",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -336,8 +350,10 @@
    "title": "Dramatic Irony: the play called Thursday",
    "room": "pov",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -414,7 +430,7 @@
    "version": 2,
    "fails": 0,
    "failRules": [],
-   "reviewed": "yes",
+   "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
@@ -449,8 +465,10 @@
    "title": "Two Texts, One Owl: compare two texts on one topic",
    "room": "compare",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -495,8 +513,10 @@
    "title": "Similes and Metaphors: what picture words mean in a poem",
    "room": "words",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -506,8 +526,10 @@
    "title": "Figurative Language: what storm words mean and what they add",
    "room": "words",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
