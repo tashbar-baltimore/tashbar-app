@@ -136,3 +136,9 @@ HoS: "This is what I was talking about the whole entire time ... We need to inte
 - Merging main into this branch conflicts in 9 files (review-room, LESSON-STAGE docs, CATALOG); not merged. Do it with care before any PR from this branch.
 - Now: scratchpad `st5` = stage player + their 45 passing lessons + main's pictures (port 8773, bot `playst5.js`; logs `s5cb.log`, `s5ph.log`). Next: read the logs, look at screens, report errors per lesson in issue 1475, then republish both pages with their lessons and mark "Meets the rules" those that pass every step.
 - 2026-12-15 STOP-THE-FAILS (HoS: "read docs/review-room/STOP-THE-FAILS.md ... and do it"): the Review Room session pushed rules 1-3 (5330c26d) 13 seconds before my own copy; mine was dropped unpushed (issue 1475 comment 7722084368). That branch and its lessons belong to the Review Room session; this session does not touch them. Rule 4: 7 of 9 rooms are not shared with the school; only their owner (account 02) can share them. The st5 stage check was stopped: its lesson copies are out of date.
+
+## 2026-12-15: ALL OF 2.0 IN ONE SPOT (HoS; binding)
+- Work now lands on `claude/v2-all` (not only `claude/charming-shannon-e36b4o`). Writing lessons live in `v2/app/writing/` (card `docs/v2-all/pieces/writing.md`), opened from /all/ → Writing. The Gallery card is `docs/v2-all/pieces/v2-gallery.md`.
+- `docs/v2-gallery/reading-stage/stage/` is the older test copy; change `v2/app/writing/` instead.
+- Checked in v2-all: `V2_OUT=<dir> node v2/build.js`, served, /all/ and both lessons at 1366x768 and phone: 0 missing files, 0 errors; bots (playw2/playr pointed at /writing/) reach the end with 0 errors at both sizes.
+- Next: G3 WRIT.PARA.L04.03 in `v2/app/writing/`; when the Math builder puts the lesson player in `v2/app/stage/` with its README, move the writing lessons onto it (decision 4).
