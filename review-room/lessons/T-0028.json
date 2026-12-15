@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0028",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "Grade 7 · Whose View?",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC68H1.html (UP['READ.LIT.L08.02'], unit C68.U75)",
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell how an author builds and contrasts the points of view of different characters, prove each view with their words, thoughts and actions, and tell what the reader knows that a character does not.",
@@ -574,20 +577,20 @@
   "why": "Contrasting two views gets stronger with many short two-character scenes: a daily round of 'whose view is this line?' and 'what do we know that he does not?'."
  },
  "gates": {
-  "g1_skill": 5,
+  "g1_skill": 4,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 5,
-  "g7_realTeaching": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 3,
-  "g10_interesting": 5,
-  "g11_connection": 5,
-  "g12_independentProof": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -665,8 +668,7 @@
    },
    {
     "q": "What does the reader know that the father does not?",
-    "ok": "no",
-    "note": "'The beans on top were perfect' alone does not show the whole pot is fine; the better proof is the last sentence about a cholent that did not need rescuing."
+    "ok": "yes"
    },
    {
     "q": "How does Ari see the snow?",
@@ -674,25 +676,20 @@
    },
    {
     "q": "Why does Meir see the same snow differently?",
-    "ok": "no",
-    "note": "'he had studied for two weeks' alone does not show a snow day would delay his bechina; the proof is 'If yeshiva closed, the bechina would move to after Pesach.'"
+    "ok": "yes"
+   },
+   {
+    "q": "What does the reader know that neither brother knows yet?",
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 14 (check) Q3: key marks only 'The beans on top were perfect.'; add the last sentence ('...a cholent that did not need rescuing') as the accepted proof; wrong choices 'The flame went out' and 'Mendy ate it all' are text-free: replace with 'Mendy knows the flame is too high' and 'The pot is burning on the bottom'.",
-   "nextDay Q2: proof 'he had studied for two weeks.' does not show the answer. Change proof to 'If yeshiva closed, the bechina would move to after Pesach.' Wrong choice 'He did not study for his bechina' is contradicted by the text (silly): replace with 'He wants school to stay open so Ari cannot rest'.",
-   "nextDay and last case (scene 12) have no 'gap' question (what the reader knows that neither brother does); only the check (scene 14) does. Add a gap ask to the tomorrow story (e.g. end with the reader seeing something neither boy knows) so tomorrow covers all three parts of the 'I can'.",
-   "Scene 4 ask: wrong choice 'As too much hard work for Zeidy' is about something the text never says; replace with a wrong view that is on the page, e.g. 'As a chance to show off his packing skills'. Twin: wrong choice 'a chance to help carry the heavy boxes' not in text: replace with 'As a reason to stay friends with the boy next door'.",
-   "Scene 7 picture (old-leather-suitcase-open, 'empty suitcase') shows nothing in the text; the ordered picture g7-zeidy-attic-bench is not in. Use the ordered picture or one of the attic bench; alt must match the scene."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 6 and its twin: 'He hurt his knee on the steep attic stairs' (Zeidy's knee, not Shuey's) and 'His father does not like birthday cake' are text-free; swap for choices drawn from the page.",
-   "Scene 5 twin: 'Shmuli put it in the wrong bag' is text-free.",
-   "Case scene 12: wrong choices 'good time to rest on the curb' and 'wants to get to the breakfast on time' are text-free/weak; case picture shows boys climbing into vans, but the story is a late bus (mismatch).",
-   "Scene 7: accept 'He had not told the boys why he was really selling.' as a second proof, since the question asks what NEITHER brother knows.",
-   "Kodesh touches for a rebbe: Havdalah, Pesach bench/dishes, siyum, davening, Gemara/sugya, Bava Metzia, bechina, 'a chesed that is announced is half spent'."
+   "Check Q1 and Q3: the right choice is also the longest; lengthen the wrong ones a little.",
+   "Check Q3 proof lists two sentences; the second alone proves it. Say in the key that either one with the narrator's line is accepted, so a boy who taps only 'beans on top were perfect' is not marked wrong for a half-proof without a hint.",
+   "Hook say is 37 words; trim to keep room under the limit."
   ],
-  "notes": "Strong paired-view lesson; flow and engagement are good. Weak points: tomorrow lacks the gap skill, two proofs do not prove alone, several text-free decoys.",
+  "notes": "Good Grade 7 step: two heads, proof by thought, word and action, then what the reader knows. Check and tomorrow cover all three parts.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 6, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page, right answers said as conclusions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",

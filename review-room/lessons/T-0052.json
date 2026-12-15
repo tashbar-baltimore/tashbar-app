@@ -624,16 +624,16 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
-  "g6_flow": 3,
-  "g7_realTeaching": 3,
-  "g8_fairContent": 3,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 3,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -674,6 +674,22 @@
     "ok": "yes"
    },
    {
+    "q": "What does uneven mean here?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does untied mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is a summit?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is a ledge?",
+    "ok": "yes"
+   },
+   {
     "q": "Stuck on by heart: which fix-up works? Say it with proof.",
     "ok": "yes"
    },
@@ -691,8 +707,7 @@
    },
    {
     "q": "What does unbreakable mean?",
-    "ok": "no",
-    "note": "'Dov's new kite was unbreakable.' does not show the meaning; the proof is 'It fell on the rocks and did not crack.'"
+    "ok": "yes"
    },
    {
     "q": "What is a tugboat?",
@@ -704,13 +719,11 @@
    },
    {
     "q": "What does unloading mean here?",
-    "ok": "no",
-    "note": "'The ship was unloading crates of oranges.' does not show the meaning; the clue is 'Shimon counted twelve crates on the dock.'"
+    "ok": "yes"
    },
    {
     "q": "What does impassable mean?",
-    "ok": "no",
-    "note": "key lists 'After the storm, the trail was impassable.' as a proof, but it does not show the meaning; only 'Fallen trees lay across the path, so no one could get through.' does"
+    "ok": "yes"
    },
    {
     "q": "Who turned the car around?",
@@ -718,21 +731,14 @@
    }
   ],
   "mustFix": [
-   "Scene 10 (build it): the proof option 'Stay on the trail.' has the feedback 'That is about rest hour.' which is false (it is a trail rule). Change the feedback to 'That is a trail rule, not what by heart means.'",
-   "Scene 12 case Q2 'How sweet was the honey?': both wrong choices ('Not sweet at all', 'a tiny bit sweet, like water') are silly for honey described as unbelievably sweet. Replace with tempting readings, e.g. 'Sweet enough that he did not want any more' (he asked for more) and 'Hard to believe, because he did not taste it'.",
-   "Scene 12 twin 'What does unbreakable mean?': proof 'Dov's new kite was unbreakable.' does not prove it. Change the proof to 'It fell on the rocks and did not crack.'; wrong choice 'It was made of paper' is silly.",
-   "Scene 14 check Q3 'unloading': proof sentence does not show the meaning; change the proof to 'Shimon counted twelve crates on the dock.' (plus the unloading line), or ask for the word-part move directly (un + load).",
-   "nextDay Q1 'impassable': remove 'After the storm, the trail was impassable.' from the accepted proofs; keep only 'Fallen trees lay across the path, so no one could get through.' Q2 wrong choice 'A park worker' is text-free: use 'Ezra' only or 'The storm', a reading from the text.",
-   "Practice has only four questions (scenes 4-7) and the word-parts move taught in the tip and demo is first asked in the case (scene 12). Add at least two practice questions, one of them a word-parts question, before the case, so the last case is not the first time he does it."
+   "Check (scene 16) Q3 'unloading' and tomorrow's 'impassable' are both solved from the clue sentence, so the third part of the 'I can' (break a long word into parts) is never tested alone. Make one check question and one tomorrow question work only by parts: e.g. check 'What does unloading mean?' with the clue left out of the page, or tomorrow 'What does unbuckle mean?' with the proof on un + buckle."
   ],
   "shouldFix": [
-   "Scene 6 text is about 105 words; Grade 4 limit is about 90: trim it.",
-   "Scene 7 wrong choice 'Tzvi Hirsch, his bunkmate' cannot be 'she': too easy; use a girl or woman named in the letter, or ask about 'they'.",
-   "Scene 2 review is fine; scene 8 is a reading page with no task.",
-   "Scene 4, 7 and the case 'who' questions are the same task three times; vary one.",
-   "Kodesh touches for a rebbe: Mincha, Shabbos, mishna and chavrusa learning, siyum, Reb Akiva as counselor, Zaidy learning with him."
+   "Case twin 'It was new, so nobody had flown it yet' and case Q2 choice 'Hard to believe, because he did not taste it' are easy to dismiss; use real mistakes.",
+   "Tomorrow Q2 relies on knowing Abba is Ezra's father; fine, but add 'his father' to a choice only if all boys know it.",
+   "Check Q2 choice 'The man who runs the ship' paraphrases 'captain' without teaching the word; fine for Grade 4."
   ],
-  "notes": "Warm letter, good three-move frame, and the read-on and reread questions teach well. Weak: several proof sentences do not prove, one false feedback line, word-parts barely practiced.",
+  "notes": "Clear fix-up lesson with a steady routine. The word-parts skill is not tested in the last case or tomorrow.",
   "fixedAfterScoring": [
    "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin.",
    "15 Dec 2026 must-fix round: two practice questions added before the case, proofs and decoys fixed."

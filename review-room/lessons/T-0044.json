@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0044",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "2",
   "unit": "Grade 2 · Reading Vocabulary",
@@ -20,7 +20,10 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "whyV2": "Outside audit upgrade: Grade 2 decodable text (at most 20 words a page, 8 a sentence), twins, because scene, review page."
+  "whyV2": "Outside audit upgrade: Grade 2 decodable text (at most 20 words a page, 8 a sentence), twins, because scene, review page.",
+  "playedVersion": 6,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can use clues in the sentence, and the sentences around it, to find what a word means, and prove it with the clue words.",
@@ -733,7 +736,7 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
+  "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 3,
   "g8_fairContent": 4,
@@ -742,9 +745,8 @@
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-15",
-  "notes": "Fun campout book and a clear clue tip. Two real problems: sound-word hints point to a sentence the answer key rejects, and the huge hint talks about lifting, which is not in the text.",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -785,13 +787,11 @@
    },
    {
     "q": "Hop was thumping. What was he doing?",
-    "ok": "no",
-    "note": "[14] Hint says find the sound words, but the key accepts only 'Hop was thumping his foot.' The sentence 'Thump, thump, thump!' is rejected."
+    "ok": "yes"
    },
    {
     "q": "Yaakov was pounding. What was he doing?",
-    "ok": "no",
-    "note": "[14 twin] Same: hint points to the sound words 'Bang, bang, bang!' but the key accepts only the pounding sentence."
+    "ok": "yes"
    },
    {
     "q": "What is a sunrise? Find the clue.",
@@ -846,16 +846,14 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 14 (thumping) and its twin (pounding): the hint says to find the sound words, but the key only accepts 'Hop was thumping his foot.' / 'Yaakov was pounding on the door.' Accept 'Thump, thump, thump!' and 'Bang, bang, bang!' as proof too (or change both hints to point at the accepted sentence).",
-   "Scene 22 question 'What does huge mean?': pickHint and hint say 'Why could he not lift the melon?' / 'what Avraham could not do with the melon'. The text never says he could not lift it. Change both to 'Find what is bigger than his head. What does that tell you?'."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scenes 2, 6, 16 (giggle, flashlight, sunrise, sunset, huge, silent) have words a boy can guess without the clue; use a harder word, or keep them as warm-ups and add one new word he cannot guess.",
-   "Scene 13: the proof 'At sunrise, we get up' shows the plan, not the meaning of the saying; add the sentence '\"No matter what!\"' as part of the proof.",
-   "Scene 24 drowsy: wrong choices 'neat and tidy' and 'full of toys' are weak; use 'cross and loud' or 'hungry'.",
-   "Tomorrow: 'very crowded' as a wrong choice for enormous is weak."
+   "Several target words can be guessed with no clue (giggle, flashlight, sunrise, sunset, huge, silent, tidy, enormous). Keep them as warm-ups and make at least one question per set a word he cannot guess without the clue sentence.",
+   "Scene 13: the proof 'At sunrise, we get up' shows the plan, not the saying; accept '\"No matter what!\"' together with it as the proof.",
+   "Weak wrong choices: scene 2 'be mad about the cake', check Q2 'full of toys', tomorrow Q2 'very crowded'; use real mix-ups from the text.",
+   "Scene 5 picture shows Dov and a campout invitation but not a tent sleepover; fine, but picAfter would be safer on scene 6 style pages with objects named in the question."
   ],
+  "notes": "Clear, kind Grade 2 clue lesson with good picture timing (pictures held back where they would answer). Many words are guessable alone.",
   "fixedAfterScoring": [
    "15 Dec 2026 (v2): every book page cut to at most 20 words and 8 a sentence, in simple words; long pages split (the packing, the tent flop, the tent ending); split pages repeat their picture.",
    "v2: each clue now sits on the same page as its word: campout (sleep in a tent outside, all night) and fast asleep (the thumps and the sun did not wake him).",

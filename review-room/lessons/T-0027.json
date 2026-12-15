@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0027",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "6",
   "unit": "Grade 6 · Point of view",
@@ -17,7 +17,10 @@
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
    "seenHow": "1.0 has no lesson for this skill in this grade"
-  }
+  },
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell how an author builds a narrator's point of view: the words he uses to judge, the facts he reports, and what he misses, and I can see when his view changes.",
@@ -607,14 +610,14 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 5,
+  "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -663,6 +666,10 @@
     "ok": "yes"
    },
    {
+    "q": "Was Reuven really stuck up? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "What is the narrator's view of Dov?",
     "ok": "yes"
    },
@@ -688,13 +695,11 @@
    },
    {
     "q": "What did the boys fail to understand about Mr. Klein?",
-    "ok": "no",
-    "note": "'he pulled Yossi back by his jacket' shows he rescued Yossi, not that his shouting was meant to keep them safe: key 'Sidewalk! Sidewalk!' together with the rescue."
+    "ok": "yes"
    },
    {
     "q": "How does the narrator's view of Mr. Klein change?",
-    "ok": "no",
-    "note": "'nobody calls him the Siren' only shows the name stopped; it does not show he now sees him as looking out for them. Key 'We play on the sidewalk now, and we wave when we pass his porch.'"
+    "ok": "yes"
    },
    {
     "q": "What did the narrator first decide about Eliezer?",
@@ -703,22 +708,19 @@
    {
     "q": "What did the narrator miss?",
     "ok": "yes"
+   },
+   {
+    "q": "How does the narrator's view of Eliezer change?",
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 14 (check) Q3: change proof so a boy must tap both 'Sidewalk! Sidewalk!' and 'he pulled Yossi back by his jacket'.",
-   "Scene 14 Q4: change proof to 'We play on the sidewalk now, and we wave when we pass his porch.'; choice 'He is more afraid of him' is silly: replace with 'He feels sorry for him because he sat alone'.",
-   "Scene 12 (case) Q1 choice 'Dov is great at keeping score on the fence' (Shimmy keeps score) and Q2 choice 'The game was on a Sunday' are silly: replace with real mistakes.",
-   "Scene 14 Q1 choice 'Mr. Klein' is silly (the text says 'us'); use 'Yossi, in first person'.",
-   "nextDay: add a question on how the narrator's view changed (the coffee on Sunday) so tomorrow covers all parts of the I can."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 6 choices 'The seat Chaim had saved' and 'The number 27 bus' are not tempting.",
-   "Scene 2 choice 'He was not at the race' is contradicted.",
-   "Scene 5 picture of the hospital hall shows the reveal before he reads it.",
-   "Kodesh touches for a rebbe: Lag Ba'Omer race, yeshiva and Rabbi Stern; nothing needing a rebbe beyond a quick glance (a boy skips yeshiva for the hospital: rebbe to confirm that tone is right)."
+   "Scene 6 Q and twin: both wrong choices are not facts from the start of the story (bus running, sports page), so he can drop them without thinking. Use real early facts, e.g. 'He never said good morning' or 'He sat in the last row'.",
+   "Tomorrow Q1 choice 'Eliezer was sick' and Q2 choice 'Eliezer was a baker's son' lean on the uncle's sick helper; fine, but a clearer careless-reader mistake would be 'Eliezer was just lazy'.",
+   "Case twin 'The case was on his desk before' is a weak choice; use 'Noach is Zev's best friend' style real doubts."
   ],
-  "notes": "Best story in the set: the Chaim and Reuven reveal makes 'judging words vs facts' real. The check proofs do not show the answers and tomorrow skips the change of view.",
+  "notes": "Good Grade 6 step: judging words vs facts vs what he missed, then the change. Last case covers all four parts.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5, 7 twins with two twins scenes, a build-the-because scene with the exact quote (was Reuven stuck up?), hook cut to 40 words, wrong choices lengthened and kept to things on each page, two right choices said as conclusions. The Grade 6 typed sentence waits on a player change.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
