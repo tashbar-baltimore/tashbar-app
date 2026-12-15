@@ -222,9 +222,9 @@
       "row": "G-E1G",
       "name": "The Sky Bridges",
       "skills": "MATH.OPS facts and mental math (+, -, x, /)",
-      "status": "live (newest look is on a branch, not yet live)",
-      "note": "Pictures from the newest look (not live yet).",
-      "page": ""
+      "status": "DRAFT, not reviewed: rebuilt in 2.0 (3D sky islands, 22 fact levels, the Great Gap)",
+      "note": "Part two of g3-math times1-4 and div2: passing SHOW ME opens The Sky Bridges on its own rung (games/half.js). The Grade 2 fact rungs wait on their 2.0 lessons. Card: docs/v2-all/pieces/sky-bridges.md",
+      "page": "/games/sky-bridges/index.html"
      }
     ]
    },
