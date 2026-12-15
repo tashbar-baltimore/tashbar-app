@@ -16,7 +16,7 @@ Brought together into `claude/v2-all` from 46 open pull requests and 9 branches 
 | Kodesh Chumash daily; Chumash & Timeline Lab | PRs 542, 532 | `/kodesh/`, `/lab/` | Waiting |
 | Block Builders workbook | PR 264 | `/workbook/` | Waiting since 11-23 |
 | Reading Review Rooms Gr 2–8 (2.0 reading lessons) | branches claude/focused-cerf-9arl4f, claude/funny-thompson-f34ryz, `review-room/`; rules `docs/review-room/` (main) | artifact 55XTAbw41hvGEY8Mds7ToP; audit Tpkjy2bVMueEozx7zBwtCy | Building; audit 12-15: 26 of 39 failed the checker |
-| 2.0 Gallery (every screen of 43 pieces, reviews, full-lesson standard) | branch claude/charming-shannon-e36b4o, `docs/v2-gallery/` | artifact N1BYc9jQsQUM2zBYyN3Tab | Built 12-14 |
+| 2.0 Gallery (every screen of 43 pieces, reviews, full-lesson standard) | branch claude/charming-shannon-e36b4o, `docs/v2-gallery/` | artifact N1BYc9jQsQUM2zBYyN3Tab | **Retired** 12-15 (HoS); /all/ replaces it |
 | Extras: Woodshop 1–7, Canteen Crew, the new lesson stage test | branch claude/gifted-darwin-v7advy, `docs/extras/` | artifact YJAqtTeGN8ykvh118UrNxw | Building |
 | Lesson stage rules ("every 2.0 piece follows LESSON-STAGE.md") | branch claude/lesson-stage-rules-2 (PR 1474) | — | Rules |
 | Reading Grade 2 six-step model + Grades 2–8 plan; CURR-W03 sampling | branch claude/inspiring-hawking-fi7rh0, `docs/curriculum-sampling/` | artifacts 2654RnfQtjF332hspQqCSR, SenDVR9wWjX9V1nPiWRBps | Not the plan (HoS 12-15: the Review Rooms are). His notes: reviews/reading-hos-notes.md |

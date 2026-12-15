@@ -142,3 +142,4 @@ HoS: "This is what I was talking about the whole entire time ... We need to inte
 - `docs/v2-gallery/reading-stage/stage/` is the older test copy; change `v2/app/writing/` instead.
 - Checked in v2-all: `V2_OUT=<dir> node v2/build.js`, served, /all/ and both lessons at 1366x768 and phone: 0 missing files, 0 errors; bots (playw2/playr pointed at /writing/) reach the end with 0 errors at both sizes.
 - Next: G3 WRIT.PARA.L04.03 in `v2/app/writing/`; when the Math builder puts the lesson player in `v2/app/stage/` with its README, move the writing lessons onto it (decision 4).
+- 2026-12-15: HoS retired the Gallery ("Yeah, you should retire it"). No more captures or republishes; removed from /all/; card says retired.
