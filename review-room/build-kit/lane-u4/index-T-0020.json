@@ -1,0 +1,139 @@
+{
+ "job": "T-0020",
+ "file": "lessons/T-0020.json",
+ "subject": "Reading",
+ "grade": "6",
+ "unit": "Grade 6 · Characters, setting and plot",
+ "kind": "Story Case",
+ "title": "Plot File: The Letter in the Archive",
+ "from1": "New for 2.0: fills a gap (1.0 has no lesson for this skill in this grade)",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Story Case on how a plot unfolds in episodes and how characters respond and change (RL.6.3). He reads a library short story, The Letter in the Archive: the Beacon boys find a coded letter from 1952, crack it, follow a penciled clue to the old stone steps, and find a key and a photograph of the school's first class. On each page he picks an answer and taps the words that prove it. He fills three slots, Episode, Response and Change, then follows a new story with help and proves it alone on an unseen one.",
+ "changes": [
+  "New lesson: 1.0 has nothing for RL.6.3 in Grade 6.",
+  "One whole library story read page by page (9 pages, about 760 words).",
+  "Watch me first: the guide finds where the first episode starts and fills the first slot.",
+  "Every question is pick and prove; three need every proof spot.",
+  "Each episode adds to the Plot File, so he sees the plot build step by step.",
+  "A miss gives a pointed hint for that page, never just ‘try again’.",
+  "New case (The Snow Day News) and a last story he does alone (Dov and the chess tournament), picture shown only after he answers.",
+  "Tomorrow's check is a new short story (Eli's speech at the siyum).",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 5 page (how two characters change each other: Gershon and Meir; books picture shown after he answers).",
+  "v2: every practice question (11) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the new case).",
+  "v2: a build-the-because scene before Plot followed: why the shamash hid the key behind a code, with his own letter as proof.",
+  "v2: hook cut to 40 words or fewer; wrong choices lengthened so the right choice is not the longest most of the time."
+ ],
+ "kept": [
+  "Grade 6 place on the reading path.",
+  "The Beacon newsroom boys the Grade 6–8 books already use."
+ ],
+ "open": [
+  "This is a NEW lesson: 1.0 has no lesson for this skill in this grade, so there is no 1.0 screen to compare.",
+  "The new case, last story and tomorrow's story were written for this lesson; a reviewer should read them for fairness and fit.",
+  "The story (C68.CODE.06) belongs to the Code breakers set; if a later 1.0 lesson uses it for code-breaking, the cipher is only background here.",
+  "No pictures were made for this story. The pages use close library art (the archive, the newsroom, the key on a red string, the 1951 class photo). Orders: g6-letter-envelope, g6-letter-third-step, g6-letter-tin-box.",
+  "The checker warns about two long sentences; both are the book's own.",
+  "Grade 6-8 typed sentence: waits on a player change."
+ ],
+ "before": {
+  "teach": {
+   "text": "1.0 has no Grade 6 lesson that teaches this skill (RL.6.3), so there is no teaching screen to compare. The nearest 1.0 lessons are Grade 5 'Changed by Each Other' and Grade 6 theme lessons.",
+   "note": "From the 1.0 source and the register. No screenshot."
+  },
+  "practice": {
+   "text": "No practice for this skill in this grade in 1.0.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "No 1.0 lesson, so no miss feedback to compare.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "No 1.0 lesson, so nothing he proves alone on a new text for this skill.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0020-after-teach.png",
+   "note": "Watch me: the guide lights up the boxes, then 'Gavriel found the envelope', then the neat letters that make no sense, and fills Episode: 1: a letter in code."
+  },
+  "practice": {
+   "note": "He picks how Gavriel responds to the coded page and taps both proofs: 'He did not say much, but he noticed everything' and 'Nobody writes gibberish that carefully.'"
+  },
+  "miss": {
+   "note": "A wrong pick or proof tap is marked and a hint points him back to Yoni's 'gibberish' and Gavriel's answer."
+  },
+  "check": {
+   "img": "shots/T-0020-after-check.png",
+   "note": "Last story, alone: Dov blames the board, studies Pesach's games, then asks to learn. He picks and proves the response, the turning episode and the change; the picture shows after."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 has no Grade 6 lesson for how a plot unfolds and how characters respond. v1 teaches the move once, has him read a whole library story in four episodes, prove every answer with the exact words, and use it on two new stories. It is a fair Grade 6 lesson. It needs three pictures before 2.0.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 6 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "No lesson for it in this grade",
+     "Yes, plot in episodes and how characters respond or change (RL.6.3)",
+     "plot in episodes and how characters respond or change (RL.6.3)"
+    ],
+    [
+     "Teaching",
+     "None",
+     "Watch me on page 1, then a tip",
+     "Show the move once"
+    ],
+    [
+     "Reading",
+     "None",
+     "A whole library story, about 760 words",
+     "Real grade-level text"
+    ],
+    [
+     "Proof",
+     "None",
+     "Every answer, tap the exact words",
+     "Cite text evidence (RL.6.1)"
+    ],
+    [
+     "Alone at the end",
+     "No",
+     "New case + unseen last story",
+     "Show it on a new text"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Each answer needs the right idea in other words and the exact proof; the checker found at most 2 questions that share a word with their proof sentence.",
+     "Several questions need every proof spot, so one lucky tap is not enough."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 18 minutes."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Characters, setting and plot, Grade 6 to 8: Grade 6 T-0020 plot in episodes, Grade 7 T-0021 setting shapes the story, Grade 8 T-0022 lines that move the story."
+    ]
+   }
+  ]
+ }
+}

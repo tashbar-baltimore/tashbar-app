@@ -1,0 +1,171 @@
+{
+ "job": "T-0007",
+ "file": "lessons/T-0007.json",
+ "subject": "Reading",
+ "grade": "6",
+ "unit": "6.1 Prove It",
+ "kind": "Story Case",
+ "title": "The Locked Archive: prove what the text says, and what it shows",
+ "from1": "READ.COMP.L07.01 “Show Me the Proof”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Grade 6 step of the “Prove it with the text” ladder. He reads chapter 1 of the library mystery The Beacon and the Locked Archive as a reporter on the school paper. For each claim he picks what the text supports, then taps the exact words that prove it. Some claims are said outright and most are inferred, and he learns to tell which is which. Then he works a new case and a last case alone, both on texts he has never seen.",
+ "changes": [
+  "One real text instead of five made-up snippets: chapter 1 of a Grade 6 library mystery (983 words), with its own library pictures.",
+  "A case file on the bar fills as he reads: the clue (the key), what the path in the dust shows, what is missing.",
+  "Teaching names the two kinds of proof plainly: said outright (the sentence) and inferred (the clue that shows it). One watch-me shows both on page 1.",
+  "Every practice question is about the story (jobs, feelings, motives, what a clue means), not about the method. He picks a claim, then taps the words that prove it in the real page.",
+  "Misses teach the move: the hint says where the proof lives (\"Find what Yoni whispers\"), and after two misses the proof lights up.",
+  "Independent proof: a new case (a worn siddur in the lost-and-found) and a last case alone (a silver becher that disappears for a day), both unseen. No hints, picture hidden until he answers, scored on the first try.",
+  "Tomorrow's check uses another unseen text (a sofer's four lines).",
+  "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 5 page (quote to prove it: where has Shaya been? glove picture shown after he answers).",
+  "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after the archive pages, and after the siddur case).",
+  "v2: a build-the-because scene before the chapter screen: who has been coming into the archive? proof: the wrapper is the same kind.",
+  "v2: hook cut to 36 words; Benny hints teach the move without quoting the proof; three right answers said as conclusions; wrong choices lengthened so the right one is not the longest most of the time."
+ ],
+ "kept": [
+  "Same skill and standard (RL.6.1: cite text evidence for what the text says and for inferences).",
+  "Same place on the path: the first Grade 6 reading lesson, right before the Archive chapter lessons.",
+  "The 1.0 idea that a claim needs the exact words, so anyone can check it."
+ ],
+ "open": [
+  "This lesson reads chapter 1, which is also the text of the very next lesson (READ.LIT.L07.30 Archive 1). Decide: L07.30 starts by rereading chapter 1 for a new purpose (the dust and the drawer as evidence), or this lesson uses a different text. Nothing past chapter 1 is used, and the mystery is not solved here.",
+  "Benny's peppermint clue (in chapter 1 itself) points toward Reb Feivel. The question asks only what Benny notices, not who the visitor is.",
+  "Four library sentences are long for Grade 6 (24–30 words). They are the book's own words and were kept.",
+  "Long pages lose their paragraph breaks in the player (dialogue runs together). The player should show paragraphs.",
+  "The archive picture is a plain plan drawn in code. A painted picture of the dusty room is on order (c68-archive-dust-path).",
+  "1.0 was read from its source only (src/U_G6_READ_COMP.html). No 1.0 screenshots.",
+  "Grade 6-8 typed sentence: waits on a player change."
+ ],
+ "before": {
+  "teach": {
+   "text": "Hook: a photo of Saba carving an aron kodesh. “Dovid claims the aron took huge effort. Shmuel asks, ‘Says who?’ What will win the argument?” Then a tiles screen: “Claim: what you say is true / Evidence: the exact sentence that proves it.”",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "Tap the one sentence that proves a two-part claim (“the bike ride was long AND hard”) from four made-up sentences; then sort three sentences under three claims about a new yeshiva building. All texts are one-line snippets written for the exercise.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "Fixed “how” lines per activity, e.g. “Long: look for how much time. Hard: look for what made it tough.” The same lines show whatever he picked.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "Write the claim, then the exact proof, about a three-sentence footbridge passage; graded by keyword lists (“save”, “ten minutes”). No inferred claims, and no unseen story.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0007-after-teach.png",
+   "note": "Watch me, once, on the real page 1: one claim said outright (a supply closet), one inferred (the chair fell over, so the boys were caught off guard). The key goes into the case file."
+  },
+  "practice": {
+   "note": "His first try: pick the job Rabbi Rosen gives, then tap the sentence that proves it."
+  },
+  "miss": {
+   "note": "He picked right, then tapped a word that is not proof. The hint says where the proof is: Akiva's words, or what he does with the key."
+  },
+  "check": {
+   "img": "shots/T-0007-after-check.png",
+   "note": "Last case alone, on a text he has never seen: no hints, picture hidden until he answers, scored on his first pick and tap."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the right idea (a claim needs the exact words), but only on made-up one-line snippets, only for claims the text says outright, and with a keyword-graded check. v1 puts the skill inside a real Grade 6 chapter, adds inferred claims, which is the half of RL.6.1 that 1.0 skipped, and ends with two unseen texts he does alone. It is at Grade 6 level. Before 2.0 it needs a decision about the overlap with the next lesson (L07.30).",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 6 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: cite the exact sentence",
+     "Yes, and adds evidence for inferences",
+     "Cite textual evidence for what the text says explicitly and for inferences (RL.6.1)"
+    ],
+    [
+     "Reading",
+     "Snippets of 1–3 sentences",
+     "About 1,130 words: a library chapter, a new case, a last case",
+     "Grade 6 texts of real length"
+    ],
+    [
+     "Questions",
+     "About 5, most said outright",
+     "14 (9 in the chapter, 2 new case, 2 last case, plus tomorrow); most inferred",
+     "Both kinds, and he says which"
+    ],
+    [
+     "Word matching",
+     "Claims reuse the text's words",
+     "0 of 12 match a word (lesson checker)",
+     "Proof must be found by understanding, not matching"
+    ],
+    [
+     "Teaching",
+     "Definitions on tiles",
+     "Plain rule for both kinds, then one worked example on the real page",
+     "Teach, show once, practice"
+    ],
+    [
+     "Misses",
+     "Fixed lines",
+     "Hints say where the proof is; after two misses it lights up",
+     "A miss teaches the move"
+    ],
+    [
+     "Independent proof",
+     "A written answer graded by keywords",
+     "Two unseen texts alone, first try, no hints; tomorrow a third",
+     "Unseen text; next-day check"
+    ],
+    [
+     "Time",
+     "About 6–8 minutes",
+     "About 18–22 minutes",
+     "A full lesson"
+    ],
+    [
+     "Pictures",
+     "One stock-style photo",
+     "School library pictures for the book and the cases",
+     "Library first"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. The wrong choices are tempting (Eli is afraid; Mr. Lowy moved the becher), and most answers must be inferred from clues: a worn siddur, a ribbon at Tefillas HaDerech, a note signed Y.S.",
+     "Picking from three is the easier half. The proof tap is the real test: he must find the words himself in a 100–140-word page."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 18–22 minutes: about 10 minutes of reading at Grade 6 speed, 14 questions, and the teaching. To make it longer, add a second watch-me on page 6 (the clean path)."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 T-0001 who/what/where/when → G3 T-0003 prove it with a sentence → G4 T-0006 tap the sentence that proves it → G5 T-0004 quote exact words, even for an inference → G6 T-0007 (this): cite evidence for said AND inferred, and tell which is which → G7 T-0005 several pieces; is it enough? → G8 T-0008 true but does not prove it."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Chapter text: The Beacon and the Locked Archive, chapter 1 (Tashbar original).",
+     "Pictures: Tashbar art library, made for Tashbar Baltimore, owned by the school."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "job": "T-0026",
+ "file": "lessons/T-0026.json",
+ "subject": "Reading",
+ "grade": 5,
+ "unit": "5.6 Whose story is it? (point of view)",
+ "kind": "Story Case",
+ "title": "The Narrator's View: the captain tells the storm",
+ "from1": "READ.LIT.L06.12 “The Narrator's View”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Grade 5 step of the point-of-view ladder. In Chapter 9 of Shabbos at the Lighthouse, Captain Turner tells the storm night from his boat. He fills the view file with 1.0's three colors (his spot, his news, his heart) and proves each with the captain's words. The last page asks how the captain's 9:30 and the log's 9:15 can both be honest. A new case, an unseen check and tomorrow's check.",
+ "changes": [
+  "He reads a real chapter where a speaker tells an event the boys saw from another spot, not a short made-up passage.",
+  "Every ask is pick-and-prove: choose how the view colors the line, then tap the speaker's words.",
+  "The traps are real: the captain mentions the forecast but blames himself; \"thirty years\" sounds calm but he was lost.",
+  "It ends on the book's own puzzle (9:30 or 9:15?), answered by his spot.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 4 page (a boy waits by the window for Zeidy: first person, and what he cannot know; picture shown after he answers).",
+  "v2: every practice question (8) has a twin, a new short text he does alone after two misses; two twins scenes (after the captain’s story, and after the Binyamin case).",
+  "v2: a build-the-because scene with the exact quote before the solved screen: why the captain says 9:30 when the log says 9:15.",
+  "v2: two hints rewritten to teach the move without quoting the proof; the hook cut to 30 words; the relief answer said as a conclusion."
+ ],
+ "kept": [
+  "The same skill and place on the path (Unit 5.6, after READ.FLU.L06.04).",
+  "1.0's frame: three things color a narrator's story, his spot, his news and his heart.",
+  "1.0's plain fact vs. colored line idea."
+ ],
+ "open": [
+  "Chapter 10 of the book compares four accounts of the night (strand 6, One Event, Many Accounts). This lesson's last page answers part of Chapter 10's puzzle early; check the two lessons together.",
+  "1.0 has a chapter lesson on Chapter 9 too (READ.LIT.L06.38 Lighthouse 9: The Captain's Story); decide which one the path keeps.",
+  "The new case, the check and tomorrow's case are short original passages (source: original) told by Binyamin, Dovid and Cody; a reviewer should check they fit the book.",
+  "The captain's story borrows storm pictures from Chapters 2, 5 and 6; a picture from the Miss Ellie's own deck would fit better (optional order)."
+ ],
+ "before": {
+  "teach": {
+   "text": "Three multiple-choice items on a short passage (Shloimy, on his roof, watches the 1904 fire): plain fact or colored by the narrator; what colors this line (where he is, what he knows, how he feels).",
+   "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+  },
+  "practice": {
+   "text": "Sort lines (plain fact or colored; spot, news or heart), match lines to what colors them, tap every feeling line, a mistake-detective sort, tap what he could tell from his roof.",
+   "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+  },
+  "miss": {
+   "text": "A hint line and a How-to line after a wrong choice; no proof step.",
+   "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+  },
+  "check": {
+   "text": "Three multiple-choice items on a cold passage (the crowd at the Jones Falls): colored or plain fact; what colors the line.",
+   "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0026-after-teach.png",
+   "note": "Watch me, once: the captain arrives and \"told it his way\". Whose view, and the three colors to watch for."
+  },
+  "practice": {
+   "note": "Chapter 9, page by page: pick how his spot, news or heart colors what he says, then tap his words."
+  },
+  "miss": {
+   "note": "A wrong pick or tap gives a hint aimed at the trap (the forecast; thirty years at sea)."
+  },
+  "check": {
+   "img": "shots/T-0026-after-check.png",
+   "note": "An unseen check: Dovid tells the big wave from the gallery. His spot, his news and his heart."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 had the right frame (spot, news, heart) but only sorts and choices on short lines. v1 has him read a real chapter told by a speaker who saw the night from another spot, and prove each color with his words. Checker PASS; played through with no errors.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 5 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: spot, news and heart color a narrator's story",
+     "Yes, the same frame, used on a real chapter",
+     "Describe how a narrator's or speaker's point of view influences how events are described (RL.5.6)."
+    ],
+    [
+     "Reading",
+     "One short passage; sorts and matches on single lines",
+     "About 630 words: a chapter, a new case and an unseen check",
+     "Grade 5 chapter books read whole"
+    ],
+    [
+     "Proof",
+     "None",
+     "He picks, then taps the speaker's words",
+     "Quote accurately (RL.5.1)"
+    ],
+    [
+     "Traps",
+     "Fact vs. feeling",
+     "Words that sound like one thing but show another (the forecast, thirty years); a time colored by his spot",
+     "See how a view shapes even a 'fact'"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. The choices are close; he must read what the captain says, not what sounds likely.",
+     "The last page is a real puzzle in the book: two honest times for one event."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 14 minutes by the checker (627 words, 13 questions). Right for one Grade 5 lesson."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G4 first vs. third person and what each can know (T-0025), G5 how a teller's spot, news and heart color the telling (this), G6 how an author builds a narrator's view (T-0027)."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Story: Shabbos at the Lighthouse, Chapter 9 (texts/C45/C45.B5.09), a Tashbar original.",
+     "The new case (Binyamin), the check (Dovid) and tomorrow's case (Cody) are short original passages written for this lesson.",
+     "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school)."
+    ]
+   }
+  ]
+ }
+}

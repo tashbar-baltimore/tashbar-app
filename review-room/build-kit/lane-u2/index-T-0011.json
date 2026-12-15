@@ -1,0 +1,135 @@
+{
+ "job": "T-0011",
+ "file": "lessons/T-0011.json",
+ "subject": "Reading",
+ "grade": 4,
+ "unit": "4.3 Story builders (characters, plot, theme)",
+ "kind": "Story Case",
+ "title": "What Did Binyamin Learn? Theme from the lesson a character learns",
+ "from1": "READ.LIT.L05.06 “What Did He Learn?”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-13",
+ "summary": "Grade 4 step of the theme ladder. He reads the whole of “Binyamin's Hardest Game” and fills a case card: how Binyamin starts, how he changes, and the lesson. Each ask: pick the answer, then tap the sentence that proves it. Then a case story (The Sukkah Lantern), an unseen check, and tomorrow's unseen check.",
+ "changes": [
+  "He reads a whole library story (about 550 words in the lesson), not one-line ‘Is it a theme?’ items.",
+  "Every ask is pick-and-prove: choose the lesson, then tap the sentence that shows it.",
+  "Wrong choices are the real traps: a topic (chess), an event, or a lesson too small.",
+  "An unseen check and a next-day check show whether he can do it alone.",
+  "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 3 page (the moral of a short story about a found wallet; bus picture shown after he answers).",
+  "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the Sukkah Lantern case).",
+  "v2: a build-the-because scene before Lesson found: what Binyamin learns from losing, with Zeidy's line as proof.",
+  "v2: right answers shortened and wrong choices lengthened (each still ruled out by the story), so the right choice is the longest in only 3 of 14 questions."
+ ],
+ "kept": [
+  "The same skill and place on the path (after motive, before Signal Words).",
+  "1.0's idea that the theme is the lesson the character learns, and theme vs. topic.",
+  "1.0's own story, The Sukkah Lantern, now the case; The Friday Tray as the worked example."
+ ],
+ "open": [
+  "Picture orders: core-c45-p-chess-2, core-c45-p-lantern.",
+  "The Sukkah Lantern picture shows a man helping; the story has a big brother.",
+  "Reviewer: check the shortened 1.0 stories still read well."
+ ],
+ "before": {
+  "teach": {
+   "text": "Multiple-choice items on Tzvi Hirsch's story (“What We Got Right”): “Is it a theme?” for single sentences, then sort theme or not a theme, put the theme steps in order.",
+   "note": "From the 1.0 source (src/CoreDataC455.html). No screenshot."
+  },
+  "practice": {
+   "text": "Type-the-word and sort items; tap every line that shows what Tzvi Hirsch learned.",
+   "note": "From the 1.0 source (src/CoreDataC455.html). No screenshot."
+  },
+  "miss": {
+   "text": "A short hint line after a wrong choice; no proof step.",
+   "note": "From the 1.0 source (src/CoreDataC455.html). No screenshot."
+  },
+  "check": {
+   "text": "Multiple choice on “The Sukkah Lantern”: “What is the theme?”",
+   "note": "From the 1.0 source (src/CoreDataC455.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0011-after-teach.png",
+   "note": "Watch me, once: The Friday Tray, the lesson found and proved, filling the case card."
+  },
+  "practice": {
+   "note": "Binyamin's Hardest Game, page by page: pick how he changes, then tap the proving sentence."
+  },
+  "miss": {
+   "note": "A wrong pick or wrong tap gives a hint aimed at the trap (topic, event, too small), and he tries again."
+  },
+  "check": {
+   "img": "shots/T-0011-after-check.png",
+   "note": "An unseen story (the spelling bee): pick the lesson and prove it, no help."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the right idea with one-line items, so a boy could label a theme without reading a story. v1 has him read a whole Grade 4 story and prove each answer with a sentence. Checker PASS; played through with no errors.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 4 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: theme as the lesson a character learns, theme vs. topic",
+     "Yes, the same skill, found in a whole story",
+     "Determine a theme from details in the text (RL.4.2)."
+    ],
+    [
+     "Reading",
+     "Short lesson stories; most items are one-line ‘Is it a theme?’ choices",
+     "About 550 words: a whole library story (Binyamin's Hardest Game), a case story and an unseen check",
+     "Grade 4 stories read whole, not in pieces"
+    ],
+    [
+     "Proof",
+     "None: he picks a label",
+     "He picks an answer, then taps the sentence that proves it; question words never appear in the proof",
+     "Use details from the text to explain"
+    ],
+    [
+     "Traps",
+     "Theme vs. topic sorting",
+     "Topic, event and too-small choices in every ask",
+     "Tell a theme from a topic or a plot event"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Every choice comes from the story, so he must read to tell the lesson from the topic or an event.",
+     "The case card frame is simple; the proof taps carry the level."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 14 minutes by the checker (553 words at 90 words a minute, plus 11 questions). Right for one Grade 4 lesson."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2–G3 what happened and why, G4 what did he learn (this), G5 summary ending with the theme (T-0012), then theme across texts in G6–G8."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Story: Binyamin's Hardest Game (texts/C45/C45.FL4.07), Tashbar original.",
+     "The Friday Tray and The Sukkah Lantern: Tashbar originals from the 1.0 lesson files, shortened.",
+     "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school). Chess pieces photo: Pixabay Content License (art library)."
+    ]
+   }
+  ]
+ }
+}

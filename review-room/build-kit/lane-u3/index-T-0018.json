@@ -1,0 +1,139 @@
+{
+ "job": "T-0018",
+ "file": "lessons/T-0018.json",
+ "subject": "Reading",
+ "grade": 4,
+ "unit": "4.3 Story builders (characters, plot, theme)",
+ "kind": "Story Case",
+ "title": "Trait Detective: describe a character from what he does, says and thinks",
+ "from1": "READ.LIT.L05.04 “Trait Detective”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Grade 4 step of the characters ladder. He reads the whole first chapter of The Missing Esrog (Inside the Silver Box) and builds a character file on Yehuda: what he does, his trait, and which clue is only a feeling. Each ask: pick, then tap the words that prove it. Then a case story (The Cup Tower), an unseen check (The Empty Seat) and tomorrow's unseen check (Avrumi's Map).",
+ "changes": [
+  "He reads a whole library chapter (about 570 words in the lesson), not one-line trait items about scenes he never read.",
+  "Every ask is pick-and-prove: choose the trait, then tap the words that show it. The trait step needs two proofs: what Yehuda does and what he thinks.",
+  "Wrong choices are the real traps: a feeling named as a trait (embarrassed), a trait with no proof, and the opposite trait.",
+  "An unseen check and a next-day check show whether he can do it alone.",
+  "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 3 page (what does Pinny’s action make happen? the shul shoe rack; picture shown after he answers).",
+  "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after the chapter, and after the Cup Tower).",
+  "v2: a build-the-because scene before the solved screen: what kind of boy Yehuda is, with “always wrote things down” as proof.",
+  "v2: hook cut to 30 words or fewer.",
+  "v2: wrong choices rewritten to be about things on the same page (the Yehuda trait ask no longer offers the next page’s hot ears), so the right choice is the longest in none of 15 questions; two right answers said as conclusions.",
+  "v2: the notebook, empty-box and cup-tower pictures show only after he answers (they show the answer)."
+ ],
+ "kept": [
+  "The same skill and place on the path (before motive, L05.05).",
+  "1.0's big idea: a trait is what he is like most of the time; a feeling comes and goes (1.0's own 'oops' about Tzvi Hirsch's red ears).",
+  "1.0's own examples, written out as stories: Dovid's wind alarm (worked example), Gavriel saves a seat (check), Avrumi checks his map twice (next day)."
+ ],
+ "open": [
+  "Picture orders: core-c45-b1-ch1-ears, read-lit-cup-tower-help.",
+  "Chapter 1 of The Missing Esrog is also read in later 1.0 book lessons; check the reuse with the B1 book lessons.",
+  "Reviewer: fairness check of the four short stories written for this lesson.",
+  "1.0's 'write it' step (Yehoshua's trait with proof) is not here: the player has no typed answers yet.",
+  "The 10 new twin texts were written for this upgrade and need a fairness check."
+ ],
+ "before": {
+  "teach": {
+   "text": "Tap-to-choose items on short Glen Avenue lines: “Tzvi Hirsch says, ‘I was wrong.’ Which trait?”, with a how-to line; a worked example (I Was Wrong, The Wind Alarm).",
+   "note": "From the 1.0 source (src/CoreDataC455.html, src/U_G4_READ_LIT.html). No screenshot."
+  },
+  "practice": {
+   "text": "Match each action to a trait, sort trait or feeling, pick the sentence that proves a trait, fill a clue chart, fix a wrong trait word.",
+   "note": "From the 1.0 source (src/CoreDataC455.html, src/U_G4_READ_LIT.html). No screenshot."
+  },
+  "miss": {
+   "text": "A short hint line after a wrong choice (“Ask: what kind of boy does that?”); no proof step.",
+   "note": "From the 1.0 source (src/CoreDataC455.html, src/U_G4_READ_LIT.html). No screenshot."
+  },
+  "check": {
+   "text": "Multiple choice on Akiva: which trait fits, which sentence proves he is determined, which word is only a feeling.",
+   "note": "From the 1.0 source (src/CoreDataC455.html, src/U_G4_READ_LIT.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0018-after-teach.png",
+   "note": "Watch me, once: The Wind Alarm. What Dovid thinks and does, the trait (thoughtful), and why ‘tired’ is only a feeling."
+  },
+  "practice": {
+   "note": "Inside the Silver Box, page by page: pick what the clue shows, then tap the words that prove it."
+  },
+  "miss": {
+   "note": "A wrong pick gives a hint aimed at the trap (a feeling, the opposite trait), and he tries again."
+  },
+  "check": {
+   "img": "shots/T-0018-after-check.png",
+   "note": "An unseen story (The Empty Seat): pick Gavriel's trait and tell a feeling from a trait, with proof, no help."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the right idea (trait vs. feeling) with one-line items, so a boy could label a trait without reading a story. v1 has him read a whole Grade 4 chapter and prove each trait with the words. Checker PASS; played through with no errors.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 4 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: traits from words and actions; trait vs. feeling",
+     "Yes, the same skill, in depth: does, says, thinks",
+     "Describe a character in depth, drawing on specific details (RL.4.3)."
+    ],
+    [
+     "Reading",
+     "Short lines about scenes from other books",
+     "About 570 words: a whole library chapter, a case story and an unseen check",
+     "Grade 4 chapters read whole"
+    ],
+    [
+     "Proof",
+     "He picks a sentence in some items",
+     "He picks, then taps the proof; the trait step needs an action and a thought",
+     "Specific details from the text"
+    ],
+    [
+     "Traps",
+     "Trait or feeling sorting",
+     "A feeling, the opposite trait, or no proof, in every ask",
+     "Tell a lasting trait from a passing feeling"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Every choice comes from the chapter, and two asks need an inference (‘Even Tzvi Hirsch closed his mouth’ means he usually talks).",
+     "The trait step needs two proofs: what he does and what he thinks."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 15 minutes by the checker (573 words, 14 questions). Right for one Grade 4 lesson."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G3 traits and motives (T-0017), G4 one character in depth (this), G5 two characters who change each other (T-0019)."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Chapter: The Missing Esrog, Chapter 1 (texts/C45/C45.FL4.01), Tashbar original.",
+     "Short stories written for this lesson from 1.0's own examples.",
+     "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school); classroom and magnifying glass photos, Pixabay Content License."
+    ]
+   }
+  ]
+ }
+}

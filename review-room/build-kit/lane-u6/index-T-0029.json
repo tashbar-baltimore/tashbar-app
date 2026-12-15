@@ -1,0 +1,144 @@
+{
+ "job": "T-0029",
+ "file": "lessons/T-0029.json",
+ "subject": "Reading",
+ "grade": "8",
+ "unit": "Grade 8 · Point of view and irony",
+ "kind": "Story Case",
+ "title": "Dramatic Irony: the play called Thursday",
+ "from1": "READ.LIT.L09.09 “Dramatic Irony”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Story Case on dramatic irony (RL.8.6). He reads a whole six-scene play, Thursday: two boys overhear half a phone call and plan a farewell for a rebbe who is only changing classrooms, while the rebbe thinks they are planning a prank. Scene by scene he picks what the audience knows, what a character believes, and whether the gap makes suspense or humor, and taps the lines and stage directions that prove it. Then a new scene with help and a last scene alone.",
+ "changes": [
+  "One whole play read scene by scene, with the irony built into it from both sides (the boys' mistake and the rebbe's).",
+  "Watch me first: the guide shows how a stage direction tells the audience what the characters miss, and fills 'We know'.",
+  "Every question is pick and prove, including stage directions as proof.",
+  "Each scene asks a different part of the skill: what we know, what he believes, and what the gap makes us feel (humor in Scene 3, suspense in Scene 5).",
+  "New case (the hall closet) and an unseen last scene (Zeidy's chopped liver), with the picture shown only after he answers. Tomorrow: the fire drill.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 7 page (two brothers see one long drive differently; road picture shown after he answers).",
+  "v2: every practice question (7) has a twin, a new short text he does alone after two misses; two twins scenes (after the play, and after the new case).",
+  "v2: a build-the-because scene before the solved screen: why the boys plan a farewell for a rebbe who is staying (they heard only half the call; 'The door closes softly.' as proof).",
+  "v2: hook cut to 40 words or fewer; wrong choices rewritten to be about things on the page and lengthened, and long right answers shortened, so the right choice is not the longest most of the time.",
+  "v2: the office page picture (a boy and his letter to the menahel) now shows only after he answers; the hidden gift and the spoiled liver said as conclusions."
+ ],
+ "kept": [
+  "Same skill and place on the path (Grade 8, unit 'Point of view and irony').",
+  "1.0's three steps: find what the audience is told, find what the character believes, spot the gap and ask what it makes you feel.",
+  "1.0's warning: dramatic irony is about knowing, not about strong feelings, and it is not a surprise ending."
+ ],
+ "open": [
+  "1.0 was looked at from its source only (src/CoreDataC68H2.html). No 1.0 screenshots were taken.",
+  "1.0 used The Missing Proofs (C68.MYS.01), which T-0022 is using. A new play was written so each text stays in one lesson.",
+  "The play, case, last scene and tomorrow's story were written for this lesson; a reviewer should read them.",
+  "No pictures were made for this play. Five are on order (g8-thursday-*). The banner in the pictures must stay blank, per the picture rules; its words are only in the text.",
+  "Grade 6-8 typed sentence: waits on a player change."
+ ],
+ "before": {
+  "teach": {
+   "text": "Three multiple-choice teaching questions (what dramatic irony is, why authors use it, how to spot it), then a 'watch' card with six steps on The Missing Proofs.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "Sorts and matches: who knows each fact, match each tool (irony, foreshadowing, flashback, suspense) to what it does, order the steps.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "A short 'how' hint on each card, such as 'Which speaker is wrong about something we were shown?'",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "One proof tap in the play, a sort, a match, a listening card and a fill-in.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0029-after-teach.png",
+   "note": "Watch me: the guide reads Scene 1, lights up the stage direction 'He does not see the door open a crack', the line the boys hear, and the line only the audience hears, then fills 'We know'."
+  },
+  "practice": {
+   "note": "He reads Scene 2, picks what the boys now believe about their rebbe, and taps Benny's line that proves it."
+  },
+  "miss": {
+   "note": "A wrong pick or tap gets a hint tied to the scene: 'They heard only half the call. Which half?'"
+  },
+  "check": {
+   "img": "shots/T-0029-after-check.png",
+   "note": "Last scene, alone: Moshe drops the chopped liver; Zeidy brags about the big bowl. He names what we know, what Zeidy believes, and what the gap creates."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the right three steps but mostly with sorts and matches about one play. v1 has him read a whole play built on two gaps, prove each answer with lines and stage directions, and tell suspense from humor. It is a fair Grade 8 lesson. It needs five pictures and a read of the new play before 2.0.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What this grade needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes, dramatic irony (RL.8.6)",
+     "Yes, the grade's skill",
+     "Tell how differences between what characters and the audience know create suspense or humor (RL.8.6)"
+    ],
+    [
+     "Teaching",
+     "Three quiz questions and a card",
+     "Watch me on Scene 1, then a tip",
+     "Show the move once"
+    ],
+    [
+     "Reading",
+     "One play, then sorts and matches",
+     "A 6-scene play, about 620 words",
+     "Real grade-level text"
+    ],
+    [
+     "Proof",
+     "One proof tap",
+     "Every answer, tap the exact words",
+     "Cite text evidence"
+    ],
+    [
+     "Alone at the end",
+     "Cards on the same play",
+     "New case + unseen last story",
+     "Show it on a new text"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Each answer needs the idea in other words and the exact line. The checker found 0 of 10 questions that can be answered by word-matching.",
+     "He must tell suspense from humor, not just spot the gap."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 14 minutes."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Top of the point-of-view ladder: Grade 6 T-0027 (one narrator), Grade 7 T-0028 (two views and what only the reader knows), Grade 8 this lesson (that gap as suspense and humor)."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Play, case, last scene and next-day story: written for this lesson (Tashbar originals).",
+     "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school), and library photos, used in place of pictures not yet made."
+    ]
+   }
+  ]
+ }
+}

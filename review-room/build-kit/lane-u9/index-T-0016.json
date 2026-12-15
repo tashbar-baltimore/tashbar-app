@@ -1,0 +1,150 @@
+{
+ "job": "T-0016",
+ "file": "lessons/T-0016.json",
+ "subject": "Reading",
+ "grade": "2",
+ "unit": "Grade 2 · Reading Literature",
+ "kind": "Story Case",
+ "title": "When Trouble Comes: how each boy responds",
+ "from1": "READ.LIT.L03.07 “Book: The Badge on the Ledge”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "summary": "Grade 2 step of the “Characters, setting and plot” ladder (RL.2.3). He rereads the whole book The Badge on the Ledge (14 short pages, its own pictures) and fills a character file: the big trouble, and how Shmuli, Dov and Shaul each respond. Most questions are pick and prove: choose the answer in other words, then tap the words that prove it. Then a new short story with help, and one he has never seen, alone.",
+ "changes": [
+  "The 1.0 lesson used this book to practise tch and dge and to put events in order. 2.0 uses the same book to teach the Grade 2 character skill: how each boy responds to a big event.",
+  "One job runs the lesson: fill the character file (Badge, Trouble, Shmuli, Shaul, End).",
+  "Three boys, one trouble, three different responses: Dov tries and fails, Shmuli gives up, Shaul makes a plan. Then Shmuli tries again.",
+  "Questions are pick and prove, with the wrong choices taken from the same story, so he must read.",
+  "The last check is a story he has never seen, no hints, picture after he answers. Tomorrow's check is another new story.",
+  "v2 (15 Dec 2026 audit upgrade): every page cut to Grade 2 decodable size (at most 20 words a page, 8 a sentence); Shaul's plan page and the frog page each split in two with the same picture.",
+  "v2: a Quick review from Grade 1 page (Shmuli and Eli laugh in the rain: how they feel), library picture g1-sukkah-p3 shown after he answers.",
+  "v2: every practice question (13) has a twin, a new short story in the same simple words (Yechiel's prize, Pinny's pink face, Ari's cup, Ben's ball, Zalmy's boat, Shloimy's plan, Mendel's shoe and more); two twins scenes.",
+  "v2: a build-the-because scene before the solved screen: Shaul makes a plan, with “He drew a quick plan.” as proof.",
+  "v2: wrong choices are now about things on their own page; hook cut to 19 words.",
+  "v2: Watch me (Moishe's tower), the new story (flour bag), the last story and tomorrow's story each cut to 20 words or fewer."
+ ],
+ "kept": [
+  "The same library book and its own pictures.",
+  "1.0's question “Why did Rabbi Gold give Shmuli a badge?”",
+  "1.0's look at Shmuli's face on the bridge (“He felt like he could cry”)."
+ ],
+ "open": [
+  "v2 not yet scored by a fresh reviewer.",
+  "The 1.0 lesson is a phonics book lesson (tch and dge). Is it right to place this character lesson right after it on the path, or should it be its own path place?",
+  "The new, last and tomorrow stories were written for this lesson. A teacher should check they are fair for Grade 2.",
+  "Some book pictures show a fourth boy (Eli) and grown-ups who are not in the words. The alt text describes only what the words need."
+ ],
+ "before": {
+  "teach": {
+   "text": "A challenge hook (your badge falls off a bridge, how would you get it back?), then blending dge in “badge” and picturing page 2.",
+   "note": "From the 1.0 source (src/U_G2_READ_BOOKS.html). No screenshot."
+  },
+  "practice": {
+   "text": "Tap the sentence that tells why the badge is off his shirt; look at Shmuli's face on the bridge and pick the sentence that matches it.",
+   "note": "From the 1.0 source (src/U_G2_READ_BOOKS.html). No screenshot."
+  },
+  "miss": {
+   "text": "A fixed hint line for each question (“Think of chapter 2. What did Dov say?”). It does not change with his answer.",
+   "note": "From the 1.0 source (src/U_G2_READ_BOOKS.html). No screenshot."
+  },
+  "check": {
+   "text": "Find the kitchen sentence, build a dictated tch/dge sentence, put four events in order. Nothing asks how a character responds.",
+   "note": "From the 1.0 source (src/U_G2_READ_BOOKS.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0016-after-teach.png",
+   "note": "Watch me, once: a block tower falls. Moishe puts his head down; Yaakov picks up a block. Two boys, one event, two responses."
+  },
+  "practice": {
+   "note": "He picks how Shmuli feels about his badge and taps both proofs (his red face, and “the best badge in the world”)."
+  },
+  "miss": {
+   "note": "He picked a wrong feeling. The hint sends him back to Shmuli's face and what he thinks of the badge."
+  },
+  "check": {
+   "img": "shots/T-0016-after-check.png",
+   "note": "Last story, alone: Chaim forgot his drink; how does each boy respond? No hints, the picture shown after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 has no Grade 2 lesson that teaches how characters respond to events; this book lesson practised phonics and order. v1 teaches RL.2.3 with the same real book: one trouble, three boys, three responses, each proved with the book's words, then a new story alone. Ready for review.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 2 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "No: tch/dge, picturing, order",
+     "Yes: how each character responds",
+     "Describe how characters respond to major events and challenges (RL.2.3)"
+    ],
+    [
+     "Reading",
+     "The whole book",
+     "About 369 words: the whole 12-page book plus 3 short new stories",
+     "A whole story, read again"
+    ],
+    [
+     "Questions",
+     "Taps, dictation, order",
+     "14 questions, most pick and prove",
+     "Each answer proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "None for this skill",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 12 minutes",
+     "About 17 minutes",
+     "One Grade 2 lesson"
+    ],
+    [
+     "Pictures",
+     "The book's pictures",
+     "The book's pictures plus library pictures",
+     "Pictures that show the story"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "Not for Grade 2. The three boys respond in three different ways, and the wrong choices are other boys' responses, so he must keep them apart. Shmuli changes (gives up, then scoops the badge himself), which sets up Grade 3."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 17 minutes by the checker (369 words at 50 words a minute, plus 16 questions). Right for one Grade 2 lesson."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 When Trouble Comes (this), G3 Why They Act (T-0017), G4 Trait Detective (T-0018), G5 Changed by Each Other (T-0019), G6 (new, T-0020), G7 (new, T-0021), G8 (new, T-0022)."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Book: The Badge on the Ledge, chapters 1–3 (Tashbar original; pictures made for Tashbar Baltimore with an AI image tool, owned by the school).",
+     "Other pictures: Tashbar art library (school-made).",
+     "Watch me, new, last and tomorrow stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}

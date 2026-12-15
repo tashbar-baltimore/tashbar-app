@@ -1,0 +1,148 @@
+{
+ "job": "T-0014",
+ "file": "lessons/T-0014.json",
+ "subject": "Reading",
+ "grade": "7",
+ "unit": "Grade 7 · Theme Tracker",
+ "kind": "Story Case",
+ "title": "Theme Tracker: follow the theme through The Clock on Lombard Street",
+ "from1": "READ.LIT.L08.01 “Theme Tracker”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-13",
+ "summary": "Story Case on how a theme develops over a story (RL.7.2). He reads key pages of The Clock on Lombard Street: Shuey learns why Zeidy stopped the big clock and is making its wheel by hand, is tempted by a ten-minute shortcut, slips, and sees what it cost. He tracks the theme from its seed to its end in three slots, Start, Test and Theme, proving each with the book's words, then tracks a theme in a new case and proves it alone on an unseen story.",
+ "changes": [
+  "A real book read in 9 pages (about 1,470 words) instead of one-line examples.",
+  "Watch me first: the guide finds the seed of the theme on page 1 (the two-dollar watch) and fills Start.",
+  "Pick-and-prove on every page; the problem, the clues and the final theme need all their proof spots.",
+  "He tracks the theme as it grows: seed, test (the shortcut), slip, a line that states it, Zeidy's choice, then the theme in his own words.",
+  "Pointed hints on a miss, tied to the page.",
+  "New case (Saba's carving) and an unseen last story (Yehuda and the attic), picture shown after he answers.",
+  "Tomorrow's check: Ari and Mr. Feld's guide dog.",
+  "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 6 page (what theme do the events build? Moshe and the chess contest; picture shown after he answers).",
+  "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after the story pages, and after the new story).",
+  "v2: a build-the-because scene before the solved screen: the theme of the clock story, with Zeidy’s rule about brass as proof.",
+  "v2: hook cut to 40 words or fewer; two long story sentences split.",
+  "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 15 questions; right answers said as conclusions, not the proof’s words.",
+  "v2: the picture of hands filing in a vise shows only after he answers (it shows Shuey’s choice)."
+ ],
+ "kept": [
+  "Same skill and place on the path (Grade 7, theme across a story).",
+  "1.0's three tips (look at what the character learns, what changes, what repeats) are now the questions he answers page by page."
+ ],
+ "open": [
+  "1.0 was looked at from its source only (src/SkillFlowData.js; RealPics.html shows its Wobbly Shtender questions). No 1.0 screenshots were taken.",
+  "The same book is also planned for READ.LIT.L08.12. Reviewers should decide whether L08.12 gets a different book or uses other chapters.",
+  "Some page pictures come from the Grade 3 Clock Tower book and a plain wall clock. New pictures are on order: g7-clock-street, g7-clock-file, g7-clock-dawn.",
+  "The new case, last story and tomorrow's story were written for this lesson; a reviewer should read them.",
+  "Grade 6-8 typed sentence: waits on a player change.",
+  "The 10 new twin texts were written for this upgrade and need a fairness check."
+ ],
+ "before": {
+  "teach": {
+   "text": "No full teaching lesson. Three short tips about theme, with no worked example.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "Short questions built on one-line examples, not a real passage (the Wobbly Shtender items about Naftali).",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "A short line restating the tip, then he tries again.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "More one-line items. He never follows a theme across a whole story and never shows proof.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0014-after-teach.png",
+   "note": "Watch me: the guide reads Shuey and the two-dollar watch, lights up ‘To him it is his watch.’, and fills Start: Zeidy does it right, with care."
+  },
+  "practice": {
+   "note": "He reads Zeidy's envelope page, picks the question the writer plants (why Zeidy stopped the clock and what the locked drawer holds), and taps the proof."
+  },
+  "miss": {
+   "note": "A wrong tap turns red and the hint sends him back: ‘Read the notebook lines and Zeidy's words about each tooth.’"
+  },
+  "check": {
+   "img": "shots/T-0014-after-check.png",
+   "note": "Last story, alone: Yehuda and the attic. He picks the detail that shows Yehuda has changed; the picture shows after."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 had only tips and one-line examples, so he never tracked a theme across a story. v1 has him read a real book, follow the theme from seed to end in three slots, prove each step, and do it again on two new stories. It is a fair Grade 7 lesson. It needs its own pictures and a decision about sharing the book with L08.12.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 7 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes, theme (RL.7.2)",
+     "Yes, the same skill",
+     "Find a theme and analyze how it develops over the text (RL.7.2)"
+    ],
+    [
+     "Teaching",
+     "Three tips, no example",
+     "Watch me on page 1, then a tip",
+     "Show the move once"
+    ],
+    [
+     "Reading",
+     "One-line examples",
+     "9 pages of a library book, about 1,470 words",
+     "Real grade-level text"
+    ],
+    [
+     "Proof",
+     "Never",
+     "Every answer, tap the exact words",
+     "Cite several pieces of evidence (RL.7.1)"
+    ],
+    [
+     "Alone at the end",
+     "No",
+     "New case + unseen last story",
+     "Show it on a new text"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. He has to see how the theme changes from page to page, not name one word, and the checker found 0 of 12 questions that share words with their proof sentence.",
+     "The slip page and the final theme need every proof spot."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 21 minutes."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "The lesson of the story, Grade 6 to 8: Grade 6 T-0013 Plot and Theme, Grade 7 this lesson, Grade 8 T-0015 What It Means to Me."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Book text: The Clock on Lombard Street (Tashbar library, C68.CLK.01).",
+     "Pictures: Tashbar art library, including two from The Shabbos Street Club and the Clock Tower Mystery (made for Tashbar Baltimore with an AI image tool, owned by the school).",
+     "New case, last story and next-day texts: written for this lesson."
+    ]
+   }
+  ]
+ }
+}

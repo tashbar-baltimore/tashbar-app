@@ -1,0 +1,134 @@
+{
+ "job": "T-0052",
+ "file": "lessons/T-0052.json",
+ "subject": "Reading",
+ "grade": "4",
+ "unit": "Grade 4 · Reading Comprehension",
+ "kind": "Story Case",
+ "title": "Clarify It: get unstuck in a letter from camp",
+ "from1": "READ.COMP.L05.19 “Clarify It”",
+ "version": 1,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "reviewer": "",
+ "summary": "Grade 4, Words and language room, beside T-0046. Builds on T-0044 Clue Spotter (clues around a word) and T-0045 Literal or Not (the review page). He reads Avrumi's whole letter from camp, Dear Zeidy, from Camp, and fixes each confusing part: reread (who is he? who is she?), read on (a puzzling line, by heart), or word parts (unbelievably, unloading). Each ask: pick the meaning, then tap the words that fix it.",
+ "changes": [
+  "He uses the fix-ups inside a whole real letter, not single lines.",
+  "Every question is pick and prove; each practice ask has a twin text he does again after two misses.",
+  "Opens with a Grade 3 review page (literal or not: glued to the window).",
+  "Watch me uses 1.0's own lighthouse lines once: one stuck spot for each fix-up.",
+  "Build-the-because scene: which fix-up unlocks by heart, with the proving sentence.",
+  "A new case with help (1.0's own bees lines), then a last case alone (the harbor), no hints, picture after he answers."
+ ],
+ "kept": [
+  "The same skill and path place (after READ.COMP.L05.18, before READ.COMP.L05.20).",
+  "1.0's three fix-ups: reread the part before, read on, look at the word parts.",
+  "1.0's lighthouse and bees lines (unsafe, veil, unbelievably) and its kayak example."
+ ],
+ "open": [
+  "The letter has no long word worth breaking apart, so word parts are taught in the watch, the case and the check, not in the letter itself.",
+  "Four of the letter's sentences are 19-26 words; they are left in its own words (checker WARN).",
+  "Review, twin, check and next-day texts were written for this lesson (the case extends 1.0's bees lines) and need a fairness check.",
+  "The player's pics folder grew by 5 library files; the 512-file limit is the lead's decision."
+ ],
+ "before": {
+  "teach": {
+   "text": "A riddle hook (a lighthouse photo: Moshe reads to his little brother and one word stops him. What can he do?), a chart of three fix-ups (read on, reread, word parts), build unsafe from its parts, and a Who's right? on which fix-up finds who he is.",
+   "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+  },
+  "practice": {
+   "text": "Read the lighthouse page out loud, tapping words that stop him; put the best fix-up on three stuck spots in the bees page (veil, He handed Avi a jar, unbelievably); then write three answers about veil, who handed the jar, and unbelievably.",
+   "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+  },
+  "miss": {
+   "text": "Fixed 'how' lines (for example: Veil: read on. The words right after it tell you.) and a why-question after each task.",
+   "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+  },
+  "check": {
+   "text": "No separate check on a new text: the lesson ends after the writing task on the bees page.",
+   "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0052-after-teach.png",
+   "note": "Watch me, once: who is he? reread (Reb Shalom); beacon? read on (a huge lamp); unsafe? word parts (un + safe)."
+  },
+  "practice": {
+   "note": "By heart: he picks what it means (know them so well you can say them alone), then reads on and taps the sentence where Avrumi says the rules to himself."
+  },
+  "miss": {
+   "note": "Wrong pick: 'Read on. What did Avrumi do with the rules after he learned them?' After two misses, a twin text comes back before the because scene."
+  },
+  "check": {
+   "img": "shots/T-0052-after-check.png",
+   "note": "Last case alone: the harbor. Tugboat (read on), who waved back (reread), unloading (word parts), no hints, the picture after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the three fix-ups well on two short pages, but the boy never met a stuck spot in a longer real text and had no check on a new one. v1 has him fix stuck spots in a whole letter, prove each fix, build the because, and then do it alone on a new text. DRAFT, not reviewed.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 4 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: three fix-ups",
+     "Yes, inside a whole letter",
+     "Use context and word parts to fix a confusing part (RF.4.4c, L.4.4)"
+    ],
+    [
+     "Reading",
+     "Two short pages",
+     "About 500 words: one letter plus new short texts",
+     "A whole Grade 4 text"
+    ],
+    [
+     "Questions",
+     "Read aloud, a card sort, a written answer",
+     "9 questions, all pick and prove, each practice ask with a twin",
+     "Each fix proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "None",
+     "A new text: no hints",
+     "A text he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 8 minutes",
+     "About 16 minutes",
+     "One Grade 4 lesson"
+    ],
+    [
+     "Pictures",
+     "One photo",
+     "The letter's own picture and library art on every screen",
+     "Pictures that show each page"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Beside T-0046 (Grade 4, Words and language); builds on T-0044's clues around a word."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Letter: Dear Zeidy, from Camp (Tashbar original, C45.FL4.15).",
+     "Pictures: the art library (licences in art/CATALOG.md).",
+     "Watch me and new case lines from 1.0. Other short texts written for this lesson."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,591 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 4 'Point of view and the author', RL.8.6. Rebuilt from 1.0 READ.LIT.L09.09 Dramatic Irony. He reads a whole short play and finds, scene by scene, what the audience knows that the characters do not, and how that gap builds suspense and humor. Then a new scene with help, and a last scene alone.",
+ "meta": {
+  "jobId": "T-0029",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
+  "subject": "READ",
+  "grade": "8",
+  "unit": "Grade 8 · Point of view and irony",
+  "pathPosition": "Grade 8 reading; 1.0 READ.LIT.L09.09 Dramatic Irony (unit 8.5)",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-15",
+  "from1": {
+   "lessonId": "READ.LIT.L09.09",
+   "title": "Dramatic Irony (When we know more than the character)",
+   "sourceFile": "src/CoreDataC68H2.html ('READ.LIT.L09.09': teach, practice, and the One Bite lesson)",
+   "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-14",
+   "seenHow": "source only; no live playthrough"
+  }
+ },
+ "skill": {
+  "iCan": "I can tell how the difference between what the audience knows and what the characters know creates suspense or humor, and prove it with the lines of the play.",
+  "buildsOn": [
+   "Strand 4 'Point of view and the author', Grade 7: T-0028 Whose View?",
+   "Strand 1 'Prove it with the text', Grade 8: T-0008"
+  ],
+  "ladderStep": "Ladder 'Point of view and the author' (Common Core RL.x.6), Grade 2 to Grade 8: G2 T-0023 (new); G3 T-0024 (new); G4 T-0025 Who's Telling?; G5 T-0026 The Narrator's View; G6 T-0027 (new) How the Author Builds a Narrator; G7 T-0028 Whose View?; G8 T-0029 Dramatic Irony. This lesson (RL.8.6): the author lets the audience know more than the characters; that gap is dramatic irony, and it builds suspense and humor.",
+  "notThisLesson": [
+   "a surprise ending, where the audience does not know either",
+   "verbal irony and puns (READ.VOC.L09.04)"
+  ]
+ },
+ "book": {
+  "title": "Thursday (a play in six scenes)",
+  "texts": [
+   "original"
+  ],
+  "source": "original",
+  "author": "Tashbar (original, written for this lesson)",
+  "art": "Tashbar art library pictures that fit the scenes loosely; new pictures are on order"
+ },
+ "caseCard": {
+  "title": "Irony File",
+  "slots": [
+   {
+    "id": "know",
+    "label": "We know:"
+   },
+   {
+    "id": "think",
+    "label": "He believes:"
+   },
+   {
+    "id": "effect",
+    "label": "The gap makes:"
+   }
+  ]
+ },
+ "doneLabel": "Your irony file",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "read-flu-chanukah-play-rehearsal",
+   "alt": "Boys rehearse a play on a dim stage while their rebbe watches.",
+   "title": "Thursday",
+   "say": "Two boys hear half of a phone call. Their rebbe sees half of what they do. You, the audience, see it all. That gap is called dramatic irony. Read the play and find what it does.",
+   "button": "Open the play"
+  },
+  {
+   "type": "tip",
+   "say": "How to spot dramatic irony",
+   "rows": [
+    {
+     "slot": "know",
+     "say": "Find what the audience is shown. In a play, look at the stage directions in brackets too: they tell you what the characters miss."
+    },
+    {
+     "slot": "think",
+     "say": "Find what the character believes. Prove it with his own lines."
+    },
+    {
+     "slot": "effect",
+     "say": "The gap between them is the irony. Ask what it makes you feel: worry about what will happen (suspense), or laughter (humor)."
+    }
+   ],
+   "button": "Let's read",
+   "pic": "t2c-theater-seats-curtain",
+   "alt": "Rows of red seats face a closed stage curtain lit from above."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 7",
+   "pic": "fork-in-road-signpost",
+   "picAfter": true,
+   "alt": "A road in a forest that splits in two, with a wooden signpost in the middle.",
+   "text": "Tuvia loved the long drive to his cousins. He counted cows and sang the whole way. His brother Ozer stared out the window and sighed. To Ozer, every mile was another hour away from his friends at home.",
+   "ask": {
+    "q": "How does Ozer see the drive, compared with Tuvia?",
+    "choices": [
+     "As something that keeps him from what he loves",
+     "As a fun trip full of cows to count and songs to sing",
+     "As a good time to sing along with his brother"
+    ],
+    "answer": "As something that keeps him from what he loves",
+    "proof": [
+     "To Ozer, every mile was another hour away from his friends at home."
+    ],
+    "pickHint": "Two brothers, one trip. Find the line from inside Ozer's head.",
+    "hint": "Look past what Tuvia does. What does each mile mean to Ozer?",
+    "showWhy": "Tuvia sings, but Ozer sighs. To Ozer, each mile takes him further from his friends.",
+    "kind": "review: contrast two characters' views (Grade 7)"
+   }
+  },
+  {
+   "type": "watch",
+   "pic": "empty-classroom-desks",
+   "alt": "An empty classroom with rows of desks facing the board.",
+   "text": "SCENE 1. Tuesday, after Mincha. An empty classroom. RABBI FEIN, gray-bearded, is on the phone by the window. He does not see the door open a crack. BENNY and SHIMMY peek in.\n\nRABBI FEIN: (into the phone) Thirty-one years in this room. Thirty-one years. Yes, the new building is lovely. Bigger windows. But this room... Thursday is my last day in it. I will miss it.\n\n(The door closes softly. RABBI FEIN does not notice.)\n\nRABBI FEIN: (still on the phone) No, I haven't told the boys. Let it be a surprise. On Friday they will walk into a brand-new classroom.",
+   "say": "Watch me read for dramatic irony. In a play, the audience sees what the characters cannot.",
+   "demo": [
+    {
+     "say": "A stage direction. It tells us something Rabbi Fein does not know: two boys are listening.",
+     "mark": "He does not see the door open a crack."
+    },
+    {
+     "say": "This is the line the boys hear. 'My last day.' What will two boys think when they hear that?",
+     "mark": "Thursday is my last day in it."
+    },
+    {
+     "say": "But the door closes, and only WE hear the rest: he is moving to a new room, not leaving. We know; the boys don't. That gap is dramatic irony.",
+     "mark": "On Friday they will walk into a brand-new classroom."
+    }
+   ],
+   "fill": {
+    "slot": "know",
+    "with": "he is only changing rooms"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "long-white-hallway-wood-floor",
+   "alt": "A long, empty hallway with a wooden floor.",
+   "text": "SCENE 2. The hallway, a minute later.\n\nSHIMMY: (stunned) His last day. Thursday.\n\nBENNY: Thirty-one years, and he's leaving. Did you hear his voice? And he isn't even telling us.\n\nSHIMMY: Because he doesn't want a fuss. That's Rabbi Fein all over.\n\nBENNY: (deciding) Then we make a fuss. A real one. A farewell. Speeches, a cake, a card signed by the whole class.\n\nSHIMMY: Benny, we have two days. Where do we even get a cake? Who writes the speeches? Who keeps it a secret from Yudi? Yudi can't keep anything secret.\n\nBENNY: Then we don't waste one of them standing in this hallway.",
+   "ask": {
+    "q": "What do the two boys now believe about their rebbe?",
+    "choices": [
+     "He is leaving the yeshiva for good.",
+     "He wants to give the class a cake on Thursday.",
+     "He wants a big fuss made over his last day."
+    ],
+    "answer": "He is leaving the yeshiva for good.",
+    "proof": [
+     "Thirty-one years, and he's leaving."
+    ],
+    "hint": "Listen to the boys' first lines. What do they think 'last day' means?",
+    "pickHint": "They heard only half the call. Which half?",
+    "twin": {
+     "text": "Chaim heard his mother on the phone. \"The old blue car has to go by Sunday,\" she said. Chaim ran to his brother Yossi. \"Our car is going to the junkyard!\" He did not hear the rest: \"Uncle Beryl is buying it for his son.\"",
+     "q": "What does Chaim now believe about the blue car?",
+     "choices": [
+      "It will be thrown away for good",
+      "His mother will drive it to the junkyard herself.",
+      "It needs to be fixed by Sunday"
+     ],
+     "answer": "It will be thrown away for good",
+     "proof": [
+      "Our car is going to the junkyard!"
+     ],
+     "hint": "Find what Chaim tells his brother. Remember, he heard only half."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g7-lit-new-boy-seat",
+   "alt": "A yeshiva classroom: boys at their desks look toward the door.",
+   "order": "g8-thursday-paper-bag",
+   "text": "SCENE 3. Wednesday. The classroom. The BOYS whisper in a knot by the back wall. When RABBI FEIN walks in, they spring apart. SHIMMY sits down on a large paper bag.\n\nRABBI FEIN: Good morning.\n\nBOYS: (too loudly) GOOD MORNING, REBBE!\n\nRABBI FEIN: (slowly) Shimmy. Why are you sitting on a bag?\n\nSHIMMY: It's a cushion. For my back. My back is very old.\n\n(RABBI FEIN looks at him for a long moment. Then he turns to the board. Behind him, BENNY drops a roll of tape. It rolls all the way to the front of the room and stops against RABBI FEIN's shoe.)",
+   "ask": {
+    "q": "Why does the audience laugh at this scene?",
+    "choices": [
+     "We know what they are hiding, and his excuse is silly.",
+     "Rabbi Fein is in a silly mood and makes a joke for the class.",
+     "Shimmy really does have a bad back, and it hurts."
+    ],
+    "answer": "We know what they are hiding, and his excuse is silly.",
+    "proof": [
+     "My back is very old."
+    ],
+    "hint": "We know what is in the bag. Rabbi Fein does not. Find Shimmy's excuse for sitting on it.",
+    "pickHint": "The joke works only because of what we know from Scene 2.",
+    "twin": {
+     "text": "Avi hid a box of cookies under his blanket for his brother's birthday. Abba came in to say good night. \"Why is your bed so lumpy?\" he asked. \"I like a lumpy bed,\" Avi said. \"It is good for sleeping.\"",
+     "q": "Why would an audience laugh at this scene?",
+     "choices": [
+      "We know what he is hiding, and his excuse is silly",
+      "Abba tells a funny joke at bedtime",
+      "Avi really does sleep best in a lumpy bed"
+     ],
+     "answer": "We know what he is hiding, and his excuse is silly",
+     "proof": [
+      "I like a lumpy bed,"
+     ],
+     "hint": "We know what is under the blanket. Abba does not. Find Avi's excuse."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "w48-formal-voice",
+   "alt": "A boy writes a careful letter and pictures himself handing it to the menahel.",
+   "order": "g8-thursday-office",
+   "text": "SCENE 4. Wednesday afternoon. The office. RABBI FEIN sits across from the MENAHEL.\n\nRABBI FEIN: They are whispering. They are hiding bags. Benny was carrying a ladder.\n\nMENAHEL: A ladder.\n\nRABBI FEIN: Thirty-one years, I know the signs. Tomorrow is my last day in that room, and they are planning something for it. A prank. Maybe a big one.\n\nMENAHEL: (hiding a smile; this morning he signed the boys' note asking to bring a cake) And what will you do?\n\nRABBI FEIN: I will come in early. Seven o'clock. I will catch them in the act.",
+   "ask": {
+    "q": "What does the audience know in this scene that Rabbi Fein does not?",
+    "choices": [
+     "The boys are planning a kind farewell, not a prank.",
+     "The menahel himself is the one planning a big prank.",
+     "Benny broke the ladder."
+    ],
+    "answer": "The boys are planning a kind farewell, not a prank.",
+    "proof": [
+     "this morning he signed the boys' note asking to bring a cake"
+    ],
+    "hint": "Read the stage direction in brackets next to the menahel. What did he sign this morning?",
+    "twin": {
+     "text": "Mr. Katz saw his son Ezra slip out early with a shovel. \"He's off to build snow forts again,\" he grumbled. But Ezra was clearing the snow off old Mr. Baum's front walk.",
+     "q": "What does the reader know that Mr. Katz does not?",
+     "choices": [
+      "Ezra is quietly helping a neighbor",
+      "Ezra is building snow forts with friends",
+      "Mr. Baum asked Mr. Katz to shovel"
+     ],
+     "answer": "Ezra is quietly helping a neighbor",
+     "proof": [
+      "But Ezra was clearing the snow off old Mr. Baum's front walk."
+     ],
+     "hint": "Read past what Mr. Katz says. Where did Ezra really go?"
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "round-wall-clock-white",
+   "alt": "A round wall clock with a white face.",
+   "order": "g8-thursday-ladder",
+   "text": "SCENE 5. Thursday, 7:02 in the morning. The classroom is dark. The door opens without a sound. RABBI FEIN steps in, holding his breath.\n\n(At the back of the room, BENNY is on top of the ladder, tying the last corner of a long paper banner. The audience can read it: WE WILL MISS YOU, REBBE. RABBI FEIN cannot; the room is too dark. SHIMMY holds the ladder. Neither boy has heard the door.)\n\nRABBI FEIN: (quietly, to himself) Aha.\n\n(He reaches for the light switch. BENNY turns, sees him, and freezes. The ladder wobbles.)\n\nSHIMMY: (whispering) Don't move, don't move, don't...",
+   "ask": {
+    "q": "How does the gap between what we know and what Rabbi Fein knows build suspense here?",
+    "choices": [
+     "We fear he will scold boys who are doing a kindness.",
+     "We cannot read the banner in the dark room either.",
+     "We think the boys really are pulling a big prank on him."
+    ],
+    "answer": "We fear he will scold boys who are doing a kindness.",
+    "proof": [
+     "The audience can read it: WE WILL MISS YOU, REBBE.",
+     "RABBI FEIN cannot; the room is too dark."
+    ],
+    "hint": "We can read the banner. Can he? Find the stage direction that tells you.",
+    "pickHint": "Suspense means we worry about what comes next. What are we worried he will do?",
+    "twin": {
+     "text": "Old Mr. Gold thought someone was sneaking into his yard at night. Tonight he waited behind the door with a flashlight. But it was only Nosson from next door, quietly watering Mr. Gold's dry plants. Footsteps came up the path. Mr. Gold lifted the flashlight.",
+     "q": "How does the gap build suspense here?",
+     "choices": [
+      "We worry he will treat a helper like a thief",
+      "We wonder if the dry plants will die",
+      "We think Nosson is really stealing plants"
+     ],
+     "answer": "We worry he will treat a helper like a thief",
+     "proof": [
+      "But it was only Nosson from next door, quietly watering Mr. Gold's dry plants."
+     ],
+     "hint": "Compare what Mr. Gold thinks with what we know. What could go wrong?"
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "round-chocolate-cake",
+   "alt": "A whole round cake on a plate.",
+   "order": "g8-thursday-banner",
+   "text": "(The lights come on. The rest of the class jumps up from behind the desks with a cake.)\n\nBOYS: SURPRISE!\n\nRABBI FEIN: (staring at the banner) Miss me? Where am I going?\n\nBENNY: (from the ladder) You're leaving. Thursday is your last day. You said so.\n\nRABBI FEIN: My last day in this ROOM. Tomorrow we move to the new building. Room 204. Bigger windows.\n\n(A long silence. SHIMMY slowly lowers the cake.)\n\nSHIMMY: So all the speeches...\n\nRABBI FEIN: (sitting down, laughing until he has to wipe his eyes) Keep them. Read them to me in thirty-one years. I'll still be here.",
+   "ask": {
+    "q": "Why is the ending funny instead of sad?",
+    "choices": [
+     "All their goodbyes were for a rebbe who is staying.",
+     "Shimmy drops the cake, and it lands on the floor.",
+     "Rabbi Fein tells the boys that he will retire after all."
+    ],
+    "answer": "All their goodbyes were for a rebbe who is staying.",
+    "proof": [
+     "My last day in this ROOM."
+    ],
+    "hint": "At last the boys learn what we heard in Scene 1. Find Rabbi Fein's line that clears it up.",
+    "pickHint": "When the gap closes, the boys find out what we knew all along. What was it?",
+    "twin": {
+     "text": "Yitzy's class threw him a goodbye party with balloons. \"We will miss you so much!\" the boys said. Yitzy laughed. \"I'm only going to camp for two weeks!\"",
+     "q": "Why is the ending funny instead of sad?",
+     "choices": [
+      "The big goodbye is for a short trip",
+      "Yitzy is moving far away for good",
+      "The balloons pop during the party"
+     ],
+     "answer": "The big goodbye is for a short trip",
+     "proof": [
+      "I'm only going to camp for two weeks!"
+     ],
+     "hint": "Find what Yitzy tells them. Does it match what they think?"
+    }
+   }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "long-white-hallway-wood-floor",
+   "alt": "A long, empty hallway with a wooden floor.",
+   "q": "Why do the boys plan a farewell for a rebbe who is staying? Say it with proof.",
+   "answers": [
+    {
+     "t": "They heard only the first half of his phone call",
+     "ok": true
+    },
+    {
+     "t": "Rabbi Fein told the class he was leaving",
+     "why": "He told no one. He wanted the new room to be a surprise."
+    },
+    {
+     "t": "The menahel told them Rabbi Fein would retire",
+     "why": "The menahel only signed their note about the cake."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "The door closes softly.",
+     "ok": true,
+     "why": "The door shuts before he says he is only changing rooms."
+    },
+    {
+     "t": "Bigger windows.",
+     "why": "That is about the new building, not what the boys heard."
+    },
+    {
+     "t": "Then we make a fuss.",
+     "why": "That shows their plan, not why they believe he is leaving."
+    }
+   ]
+  },
+  {
+   "type": "solved",
+   "say": "You found the irony in every scene!",
+   "stamp": "Caught it!",
+   "button": "A new scene ▶",
+   "pic": "w48-close-case",
+   "alt": "A boy finishes a short speech to his class, one hand open, while classmates listen."
+  },
+  {
+   "type": "case",
+   "title": "New scene: The Hall Closet",
+   "pic": "coats-on-hangers-rail",
+   "alt": "Winter coats hang close together on wooden hangers.",
+   "text": "Yaakov hid the birthday present, a new pair of tefillin straps, in the hall closet behind the winter coats. He told no one, not even his little brother.\n\nThat evening his father came home shivering. \"Freezing out there,\" he said. \"I'd better find my heavy coat.\" He opened the hall closet.\n\nFrom the kitchen, Yaakov heard the hinge creak, dropped his fork, and ran. He threw himself in front of the coats. \"Wait! Tatty! I'll get it for you! I'll get you everything, all week!\"\n\nHis father looked at him for a long moment. \"All week?\"\n\n\"All week.\"\n\nTatty closed the closet slowly, smiling, and went to find a sweater instead.",
+   "asks": [
+    {
+     "q": "What does the reader know that Tatty does not, when he opens the door?",
+     "choices": [
+      "A secret gift is hidden in that closet.",
+      "His heavy coat is missing from the closet.",
+      "Yaakov's little brother is hiding in the closet."
+     ],
+     "answer": "A secret gift is hidden in that closet.",
+     "proof": [
+      "in the hall closet behind the winter coats."
+     ],
+     "hint": "Go back to the first sentence. What did Yaakov do that no one saw?",
+     "pickHint": "What is behind the coats?",
+     "slot": "know",
+     "twin": {
+      "text": "Dani hid the model plane he built for his uncle under his bed. That night, his uncle came to say good night. \"I dropped my pen,\" he said, and bent down to look under the bed.",
+      "q": "What does the reader know that the uncle does not?",
+      "choices": [
+       "A surprise for him is right there",
+       "Dani took his uncle's pen",
+       "The bed is broken underneath"
+      ],
+      "answer": "A surprise for him is right there",
+      "proof": [
+       "Dani hid the model plane he built for his uncle under his bed."
+      ],
+      "hint": "Go back to the first sentence. What did Dani do that no one saw?"
+     }
+    },
+    {
+     "q": "What feeling does this gap build?",
+     "choices": [
+      "Suspense, then a smile: will Tatty find it?",
+      "Fear that Tatty is angry at Yaakov for shouting.",
+      "Sadness that Tatty is cold and has no coat."
+     ],
+     "answer": "Suspense, then a smile: will Tatty find it?",
+     "proof": [
+      "dropped his fork, and ran."
+     ],
+     "hint": "Look at how fast Yaakov moves. Why does he run?",
+     "pickHint": "We worry the secret will be found. What is that feeling called?",
+     "slot": "effect",
+     "twin": {
+      "text": "Rafi baked a cake for Abba's surprise party and hid it in the oven. Ten minutes before the party, Abba walked into the kitchen. \"I think I'll warm up some soup,\" he said, and reached for the oven door. Rafi jumped up from the table.",
+      "q": "What feeling does this gap build?",
+      "choices": [
+       "Suspense: will Abba find the cake?",
+       "Sadness that Abba is so hungry",
+       "Anger at Rafi for baking"
+      ],
+      "answer": "Suspense: will Abba find the cake?",
+      "proof": [
+       "Rafi jumped up from the table."
+      ],
+      "hint": "Look at what Rafi does. Why does he move so fast?"
+     }
+    }
+   ]
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "check",
+   "title": "Last scene. You do it alone!",
+   "unseen": true,
+   "pic": "shabbos-candles-glass",
+   "alt": "Shabbos candles burning in glass holders.",
+   "picAfter": true,
+   "text": "SCENE. A kitchen, Friday afternoon. MOSHE is alone. He knocks a bowl of chopped liver off the counter. Most of it lands on the floor. He scrapes the little that is left into a small dish, wipes the floor, and covers the dish with foil.\n\n(Later. ZEIDY comes in with his friend REB SHIMON.)\n\nREB SHIMON: Your chopped liver! I have been dreaming about it all week.\n\nZEIDY: (proudly) The best batch I ever made. A big bowl, enough for everyone.\n\n(He lifts the foil. MOSHE, in the doorway, shuts his eyes.)",
+   "asks": [
+    {
+     "q": "What does the audience know that Zeidy does not?",
+     "choices": [
+      "Only a little of the liver is left.",
+      "Moshe made a new batch of liver for everyone.",
+      "Reb Shimon does not like liver."
+     ],
+     "answer": "Only a little of the liver is left.",
+     "proof": [
+      "Most of it lands on the floor."
+     ],
+     "slot": "know",
+     "label": "We know?"
+    },
+    {
+     "q": "What does Zeidy believe?",
+     "choices": [
+      "A full bowl is waiting under the foil.",
+      "Moshe ate the liver before the guests came in.",
+      "The dish is empty."
+     ],
+     "answer": "A full bowl is waiting under the foil.",
+     "proof": [
+      "A big bowl, enough for everyone."
+     ],
+     "slot": "think",
+     "label": "He believes?"
+    },
+    {
+     "q": "What does the gap create in the last moment?",
+     "choices": [
+      "Suspense and humor, as we wait for him to see the tiny dish.",
+      "A surprise for the audience, who did not know about the liver.",
+      "Sadness that Zeidy is sick."
+     ],
+     "answer": "Suspense and humor, as we wait for him to see the tiny dish.",
+     "proof": [
+      "MOSHE, in the doorway, shuts his eyes."
+     ],
+     "slot": "effect",
+     "label": "Gap makes?"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can spot dramatic irony and tell how it builds suspense and humor!",
+   "pic": "read-flu-twelve-seconds-play",
+   "alt": "Boys act out a class play on a stage with a model airplane while boys and men in the audience watch."
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's scene",
+  "unseen": true,
+  "pic": "round-wall-clock-white",
+  "alt": "A round wall clock with a white face.",
+  "picAfter": true,
+  "text": "The whole class knew the fire drill would be at ten o'clock. The menahel had told everyone except Rabbi Gross, who was out sick on Monday. At 9:58 Rabbi Gross was in the middle of his favorite story, about his grandfather and the wolf. He had just reached the best part. The boys kept looking at the clock. Rabbi Gross thought they were bored, so he began to tell it faster and faster. At 9:59 he reached the wolf. At 10:00 the alarm rang.",
+  "asks": [
+   {
+    "q": "What did the boys know that Rabbi Gross did not?",
+    "choices": [
+     "A fire drill was coming at ten.",
+     "The end of the story.",
+     "That he was sick."
+    ],
+    "answer": "A fire drill was coming at ten.",
+    "proof": [
+     "The menahel had told everyone except Rabbi Gross,"
+    ],
+    "slot": "know",
+    "label": "We know?"
+   },
+   {
+    "q": "What did Rabbi Gross wrongly believe?",
+    "choices": [
+     "That the boys were bored.",
+     "That it was Monday.",
+     "That the alarm was broken."
+    ],
+    "answer": "That the boys were bored.",
+    "proof": [
+     "Rabbi Gross thought they were bored,"
+    ],
+    "slot": "think",
+    "label": "He believes?"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "Every screen has a picture. From the school art library: the play rehearsal, the empty classroom, the hallway, the classroom by the door, the letter to the menahel, the wall clock, a round cake for the surprise, a boy finishing a speech to his class (solved), the Shabbos candles, and a class play on stage for the done screen. New Pixabay photos (added to the library): theater seats facing a curtain (the tip: you are the audience) and winter coats on a rack (the hidden present case). None were made for this play, so they show the scenes loosely; the five scene pictures below are still on order.",
+  "orders": [
+   {
+    "id": "g8-thursday-phone",
+    "mustShow": "An old classroom after Mincha: a gray-bearded rebbe in a black hat talks on a phone by the window while two boys of 13 peek through a crack in the door behind him",
+    "band": "M68"
+   },
+   {
+    "id": "g8-thursday-paper-bag",
+    "mustShow": "A classroom: a boy of 13 sits stiffly on a big paper bag with a guilty grin; his rebbe looks at him; a roll of tape rolls toward the rebbe's shoe",
+    "band": "M68"
+   },
+   {
+    "id": "g8-thursday-office",
+    "mustShow": "A menahel (beard, kippah) hides a smile behind his hand as a worried gray-bearded rebbe talks across the desk",
+    "band": "M68"
+   },
+   {
+    "id": "g8-thursday-ladder",
+    "mustShow": "A dark classroom at dawn: a boy on a ladder ties a long blank paper banner (no words) while another holds the ladder; the door opens and a rebbe peeks in",
+    "band": "M68"
+   },
+   {
+    "id": "g8-thursday-banner",
+    "mustShow": "Lights on: a laughing gray-bearded rebbe sits and wipes his eyes; boys hold a cake under a blank paper banner (no words, per the picture rules)",
+    "band": "M68"
+   }
+  ]
+ },
+ "credits": [
+  "Play: Thursday, written for this lesson (Tashbar original). 1.0 taught this skill with C68.MYS.01, The Missing Proofs, which another 2.0 lesson (T-0022) is using, so a new play was written to keep each text in one lesson.",
+  "New case, last scene and next-day story: written for this lesson.",
+  "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school), and library photos."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Spotting the gap gets faster with many short scenes: a daily round of 'who knows it: only us, or the character too?' and 'suspense or humor?'."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 7, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, the office picture shown after he answers, the hidden gift said as a conclusion.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
+  ]
+ }
+}

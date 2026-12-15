@@ -1,0 +1,1368 @@
+{
+ "title": "English comprehension, Grades 2–8",
+ "total": 176,
+ "strands": [
+  {
+   "strand": "Prove it with the text",
+   "what": "Find answers, infer, and prove them with evidence.",
+   "grades": {
+    "2": [
+     {
+      "id": "READ.LIT.L03.03",
+      "title": "Book: The Blue Clues",
+      "goal": "Read a chapter book with ew, ue and ui by himself and put the clues in order",
+      "path": 161,
+      "job": "T-0055"
+     },
+     {
+      "id": "READ.COMP.L03.04",
+      "title": "Ask As You Read",
+      "goal": "Ask questions before and while you read, then read on to find the answers",
+      "path": 213,
+      "job": "T-0056"
+     },
+     {
+      "id": "READ.COMP.L03.05",
+      "title": "Who, What, Where, When",
+      "goal": "Find who, what, where and when in a story",
+      "path": 214,
+      "job": "T-0001"
+     }
+    ],
+    "3": [
+     {
+      "id": "READ.COMP.L04.01",
+      "title": "Five Questions",
+      "goal": "Answer who, what, where and when questions",
+      "path": 226,
+      "job": "T-0057"
+     },
+     {
+      "id": "READ.COMP.L04.02",
+      "title": "Prove It: Clock Tower",
+      "goal": "Read chapters 1 to 3 of the Clock Tower Mystery and prove what you know with a sentence",
+      "path": 227,
+      "job": "T-0003"
+     },
+     {
+      "id": "READ.LIT.L04.02",
+      "title": "Character Clues",
+      "goal": "Describe a character's traits and reasons",
+      "path": 231,
+      "job": "T-0058"
+     },
+     {
+      "id": "READ.LIT.L04.09",
+      "title": "Who Is Telling: Clock Tower",
+      "goal": "Read chapters 7 to 9 and tell who is telling and what each one knows",
+      "path": 233,
+      "job": "T-0059"
+     }
+    ],
+    "4": [
+     {
+      "id": "READ.COMP.L05.05",
+      "title": "Where Does the Answer Live?",
+      "goal": "Tell right-there answers from think-and-search answers",
+      "path": 238,
+      "job": "T-0060"
+     },
+     {
+      "id": "READ.COMP.L05.06",
+      "title": "Prove It!",
+      "goal": "Tap the sentence that proves an answer",
+      "path": 239,
+      "job": "T-0006"
+     },
+     {
+      "id": "READ.COMP.L05.07",
+      "title": "Quote It or Say It",
+      "goal": "Quote the text exactly or say it in your own words",
+      "path": 240,
+      "job": "T-0061"
+     },
+     {
+      "id": "READ.COMP.L05.08",
+      "title": "Inference Ladder",
+      "goal": "Clue plus what I know makes an inference",
+      "path": 241,
+      "job": "T-0062"
+     },
+     {
+      "id": "READ.LIT.L05.32",
+      "title": "Ridge Trail 3: Count the Seconds",
+      "goal": "Read Chapter 3 and explain the steps the boys took, and why",
+      "path": 271,
+      "job": "T-0063"
+     },
+     {
+      "id": "READ.COMP.L05.17",
+      "title": "Predict and Check",
+      "goal": "Predict with clues, then check what really happens",
+      "path": 272,
+      "job": "T-0064"
+     },
+     {
+      "id": "READ.COMP.L05.18",
+      "title": "Ask a Good Question",
+      "goal": "Ask thick and thin questions while you read",
+      "path": 273,
+      "job": "T-0065"
+     },
+     {
+      "id": "READ.LIT.L05.33",
+      "title": "Ridge Trail 4: What We Have",
+      "goal": "Read Chapter 4, predict what comes next with clues, then check",
+      "path": 280,
+      "job": "T-0066"
+     },
+     {
+      "id": "READ.LIT.L05.34",
+      "title": "Ridge Trail 5: The Longest Night",
+      "goal": "Read Chapter 5 and ask thin and thick questions as you read",
+      "path": 281,
+      "job": "T-0067"
+     },
+     {
+      "id": "READ.LIT.L05.36",
+      "title": "Ridge Trail 7: The Hum in the Sky",
+      "goal": "Read Chapter 7 and sum it up: not too long, not too short",
+      "path": 283,
+      "job": "T-0068"
+     },
+     {
+      "id": "READ.LIT.L05.37",
+      "title": "Ridge Trail 8: My Side of the Story",
+      "goal": "Read Chapter 8, told by Tzvi Hirsch, and see what a first-person teller can know",
+      "path": 290,
+      "job": "T-0069"
+     },
+     {
+      "id": "READ.COMP.L05.26",
+      "title": "Bridge Builders 4: Evidence",
+      "goal": "Read chapters 8 to 10 and use evidence to weigh two sources",
+      "path": 295,
+      "job": "T-0070"
+     },
+     {
+      "id": "READ.LIT.L05.09",
+      "title": "Bridge Builders 2: Play and Poem",
+      "goal": "Read chapters 4 to 6 and name the parts of a play and a poem",
+      "path": 300,
+      "job": "T-0071"
+     }
+    ],
+    "5": [
+     {
+      "id": "READ.COMP.L06.01",
+      "title": "Read Between the Lines",
+      "goal": "Make inferences from clues in the text",
+      "path": 316,
+      "job": "T-0072"
+     },
+     {
+      "id": "READ.COMP.L06.06",
+      "title": "Quote to Prove It",
+      "goal": "Quote the exact words that answer the question",
+      "path": 317,
+      "job": "T-0004"
+     },
+     {
+      "id": "READ.COMP.L06.07",
+      "title": "Two Clues, One Inference",
+      "goal": "Join clues from different places into one inference",
+      "path": 318,
+      "job": "T-0073"
+     },
+     {
+      "id": "READ.COMP.L06.08",
+      "title": "Strongest Evidence",
+      "goal": "Pick the quote that proves it best",
+      "path": 319,
+      "job": "T-0074"
+     },
+     {
+      "id": "READ.COMP.L06.09",
+      "title": "Draw a Conclusion",
+      "goal": "Build a conclusion from facts and prove it",
+      "path": 320,
+      "job": "T-0075"
+     },
+     {
+      "id": "READ.COMP.L06.12",
+      "title": "Explain It with the Text",
+      "goal": "Explain using the text's own details",
+      "path": 342,
+      "job": "T-0076"
+     },
+     {
+      "id": "READ.LIT.L06.31",
+      "title": "Lighthouse 2: The Bay's Own Schedule",
+      "goal": "Read Chapter 2 and link each idea to the one it leads to",
+      "path": 348,
+      "job": "T-0077"
+     },
+     {
+      "id": "READ.LIT.L06.32",
+      "title": "Lighthouse 3: Erev Shabbos at Sea",
+      "goal": "Read Chapter 3 and explain why, using the text's own details",
+      "path": 349,
+      "job": "T-0078"
+     },
+     {
+      "id": "READ.LIT.L06.10",
+      "title": "One Chapter, Whole Book",
+      "goal": "See how one chapter fits the whole book",
+      "path": 351,
+      "job": "T-0079"
+     },
+     {
+      "id": "READ.LIT.L06.33",
+      "title": "Lighthouse 4: A Lighthouse Shabbos",
+      "goal": "Read Chapter 4 and see what job it does in the whole book",
+      "path": 357,
+      "job": "T-0080"
+     },
+     {
+      "id": "READ.COMP.L06.17",
+      "title": "Which Source?",
+      "goal": "Pick the source that answers your question",
+      "path": 374,
+      "job": "T-0081"
+     },
+     {
+      "id": "READ.COMP.L06.04",
+      "title": "Point and Proof",
+      "goal": "Match an author's points to reasons",
+      "path": 389,
+      "job": "T-0082"
+     },
+     {
+      "id": "READ.COMP.L06.05",
+      "title": "Two Sources",
+      "goal": "Combine information from two texts",
+      "path": 390,
+      "job": "T-0083"
+     }
+    ],
+    "6": [
+     {
+      "id": "READ.COMP.L07.01",
+      "title": "Show Me the Proof",
+      "goal": "Cite text evidence for an answer",
+      "path": 391,
+      "job": "T-0007"
+     },
+     {
+      "id": "READ.LIT.L07.30",
+      "title": "Archive 1: The Key on the Red String",
+      "goal": "Read Chapter 1 and prove what the dust and the drawer show",
+      "path": 392,
+      "job": "T-0084"
+     },
+     {
+      "id": "READ.COMP.L07.05",
+      "title": "Said or Hinted?",
+      "goal": "Tell what a story says outright from what you must infer",
+      "path": 393,
+      "job": "T-0085"
+     },
+     {
+      "id": "READ.LIT.L07.31",
+      "title": "Archive 2: Proved and Guessed",
+      "goal": "Read Chapter 2 and sort what is proved from what is guessed",
+      "path": 394,
+      "job": "T-0086"
+     },
+     {
+      "id": "READ.COMP.L07.06",
+      "title": "Clue + What I Know",
+      "goal": "Make an inference and explain the clue and what you know",
+      "path": 395,
+      "job": "T-0087"
+     },
+     {
+      "id": "READ.LIT.L07.32",
+      "title": "Archive 3: The Light After Minchah",
+      "goal": "Read Chapter 3 and explain each inference the reporters make",
+      "path": 396,
+      "job": "T-0088"
+     },
+     {
+      "id": "READ.COMP.L07.07",
+      "title": "The Best Quote",
+      "goal": "Pick the quote that proves the whole answer best",
+      "path": 397,
+      "job": "T-0089"
+     },
+     {
+      "id": "READ.LIT.L07.33",
+      "title": "Archive 4: A Stakeout with Gemaras",
+      "goal": "Read Chapter 4 and prove the answer to the mystery",
+      "path": 398,
+      "job": "T-0090"
+     },
+     {
+      "id": "READ.COMP.L07.08",
+      "title": "Read It Again, Closer",
+      "goal": "Reread one paragraph to catch what a quick read missed",
+      "path": 399,
+      "job": "T-0091"
+     }
+    ],
+    "7": [
+     {
+      "id": "READ.COMP.L08.13",
+      "title": "Is It Sound?",
+      "goal": "Judge whether the reasoning holds up",
+      "path": 422,
+      "job": "T-0092"
+     },
+     {
+      "id": "READ.COMP.L08.14",
+      "title": "Enough Evidence?",
+      "goal": "Judge whether the evidence is relevant and enough",
+      "path": 423,
+      "job": "T-0005"
+     },
+     {
+      "id": "READ.COMP.L08.16",
+      "title": "Agree or Disagree?",
+      "goal": "Find where two texts agree and where they disagree",
+      "path": 425,
+      "job": "T-0093"
+     }
+    ],
+    "8": [
+     {
+      "id": "READ.COMP.L09.15",
+      "title": "Evidence That Does Not Belong",
+      "goal": "Spot evidence that is true but does not support the claim",
+      "path": 440,
+      "job": "T-0008"
+     },
+     {
+      "id": "READ.COMP.L09.03",
+      "title": "Fact Checker",
+      "goal": "Research reading: find and check facts across sources",
+      "path": 461,
+      "job": "T-0094"
+     },
+     {
+      "id": "READ.COMP.L09.16",
+      "title": "Same Facts, Different Reading",
+      "goal": "Two writers read the same facts differently: judge which reading fits",
+      "path": 462,
+      "job": "T-0095"
+     }
+    ]
+   }
+  },
+  {
+   "strand": "Main idea, summary and theme",
+   "what": "Say what a text is mostly about, retell it short, and find the lesson.",
+   "grades": {
+    "2": [
+     {
+      "id": "READ.LIT.L03.01",
+      "title": "Retell It",
+      "goal": "Retell beginning, middle, end and the lesson",
+      "path": 216,
+      "job": "T-0009"
+     },
+     {
+      "id": "READ.COMP.L03.01",
+      "title": "Main Topic",
+      "goal": "Name the main topic of a paragraph",
+      "path": 217,
+      "job": "T-0096"
+     }
+    ],
+    "3": [
+     {
+      "id": "READ.LIT.L04.01",
+      "title": "Moral of the Story",
+      "goal": "Find a story's central message",
+      "path": 234,
+      "job": "T-0010"
+     },
+     {
+      "id": "READ.LIT.L04.13",
+      "title": "The Big Lesson: Clock Tower",
+      "goal": "Read chapters 10 to 12 and find the big lesson of the whole book, with proof",
+      "path": 235,
+      "job": "T-0097"
+     }
+    ],
+    "4": [
+     {
+      "id": "READ.COMP.L05.01",
+      "title": "Big Idea",
+      "goal": "Main idea and supporting details",
+      "path": 237,
+      "job": "T-0098"
+     },
+     {
+      "id": "READ.COMP.L05.10",
+      "title": "Topic or Main Idea?",
+      "goal": "Tell the topic from the main idea",
+      "path": 247,
+      "job": "T-0099"
+     },
+     {
+      "id": "READ.COMP.L05.12",
+      "title": "Which Detail Doesn't Belong?",
+      "goal": "Spot the detail that does not support the main idea",
+      "path": 249,
+      "job": "T-0100"
+     },
+     {
+      "id": "READ.COMP.L05.13",
+      "title": "GIST: Sum It Up",
+      "goal": "Sum up a whole text in about 15 words",
+      "path": 250,
+      "job": "T-0101"
+     },
+     {
+      "id": "READ.LIT.L05.06",
+      "title": "What Did He Learn?",
+      "goal": "Find the theme in the lesson the character learns",
+      "path": 258,
+      "job": "T-0011"
+     },
+     {
+      "id": "READ.COMP.L05.20",
+      "title": "The Best Summary",
+      "goal": "Pick a summary that is not too long and not too short",
+      "path": 275,
+      "job": "T-0102"
+     },
+     {
+      "id": "READ.COMP.L05.21",
+      "title": "Reading Coach",
+      "goal": "Predict, question, clarify and summarize as you read",
+      "path": 276,
+      "job": "T-0103"
+     },
+     {
+      "id": "READ.LIT.L05.01",
+      "title": "Summarize the Story",
+      "goal": "Write a short summary of a story",
+      "path": 313,
+      "job": "T-0104"
+     }
+    ],
+    "5": [
+     {
+      "id": "READ.LIT.L06.02",
+      "title": "Theme or Topic?",
+      "goal": "Tell a story's theme from its topic",
+      "path": 325,
+      "job": "T-0105"
+     },
+     {
+      "id": "READ.LIT.L06.03",
+      "title": "Meeting the Challenge",
+      "goal": "How a character meets a challenge shows the theme",
+      "path": 326,
+      "job": "T-0106"
+     },
+     {
+      "id": "READ.LIT.L06.04",
+      "title": "Theme in a Poem",
+      "goal": "Find the theme in what the speaker thinks about",
+      "path": 327,
+      "job": "T-0107"
+     },
+     {
+      "id": "READ.LIT.L06.05",
+      "title": "Summary with a Theme",
+      "goal": "Summarize a story and end with its theme",
+      "path": 328,
+      "job": "T-0012"
+     },
+     {
+      "id": "READ.LIT.L06.06",
+      "title": "Keep Yourself Out",
+      "goal": "Summarize without your own opinion",
+      "path": 329,
+      "job": "T-0108"
+     },
+     {
+      "id": "READ.COMP.L06.10",
+      "title": "Sum Up an Article",
+      "goal": "Sum up an article with its big ideas and key details",
+      "path": 340,
+      "job": "T-0109"
+     },
+     {
+      "id": "READ.LIT.L06.30",
+      "title": "Lighthouse 1: The Light on Iron Legs",
+      "goal": "Read Chapter 1 and find two big ideas and the details that prove them",
+      "path": 347,
+      "job": "T-0110"
+     },
+     {
+      "id": "READ.LIT.L06.41",
+      "title": "Lighthouse 12: The Wall of Many Eyes",
+      "goal": "Read the last chapter and put the accounts and the theme together",
+      "path": 372,
+      "job": "T-0111"
+     },
+     {
+      "id": "READ.COMP.L06.03",
+      "title": "Two Big Ideas",
+      "goal": "Find two or more main ideas in one text",
+      "path": 387,
+      "job": "T-0112"
+     }
+    ],
+    "6": [
+     {
+      "id": "READ.COMP.L07.02",
+      "title": "Just the Facts",
+      "goal": "Write an objective summary",
+      "path": 401,
+      "job": "T-0113"
+     },
+     {
+      "id": "READ.LIT.L07.01",
+      "title": "Plot and Theme",
+      "goal": "Character, conflict and theme",
+      "path": 402,
+      "job": "T-0013"
+     }
+    ],
+    "7": [
+     {
+      "id": "READ.LIT.L08.01",
+      "title": "Theme Tracker",
+      "goal": "Follow how a theme develops through a text",
+      "path": 416,
+      "job": "T-0014"
+     },
+     {
+      "id": "READ.LIT.L08.12",
+      "title": "What the Whole Story Says",
+      "goal": "State a theme and prove it from the whole story",
+      "path": 431,
+      "job": "T-0114"
+     }
+    ],
+    "8": [
+     {
+      "id": "READ.LIT.L09.13",
+      "title": "What It Means to Me",
+      "goal": "Say what a story means to you, and prove it from the text",
+      "path": 453,
+      "job": "T-0015"
+     }
+    ]
+   }
+  },
+  {
+   "strand": "Characters, setting and plot",
+   "what": "Follow how characters, events and the problem connect and change.",
+   "grades": {
+    "2": [
+     {
+      "id": "READ.LIT.L03.02",
+      "title": "Book: Shaul Can Draw",
+      "goal": "Read a chapter book with aw, au and al by himself and prove what happened",
+      "path": 159,
+      "job": "T-0115"
+     },
+     {
+      "id": "READ.LIT.L03.09",
+      "title": "Book: The Robot Rabbit",
+      "goal": "Read a chapter book with open and closed syllables by himself and tell what the boys made",
+      "path": 163,
+      "job": "T-0116"
+     },
+     {
+      "id": "READ.LIT.L03.05",
+      "title": "Book: The Backyard Campout",
+      "goal": "Read a chapter book with silent e in long words by himself and tell the story in order",
+      "path": 167,
+      "job": "T-0117"
+     },
+     {
+      "id": "READ.LIT.L03.04",
+      "title": "Book: The Bear on the Stairs",
+      "goal": "Read a chapter book with air, are and ear by himself and tell who said what",
+      "path": 171,
+      "job": "T-0118"
+     },
+     {
+      "id": "READ.LIT.L03.06",
+      "title": "Book: The Turtle in the Puddle",
+      "goal": "Read a chapter book with -le words by himself and tell where Pickle goes",
+      "path": 173,
+      "job": "T-0119"
+     },
+     {
+      "id": "READ.LIT.L03.07",
+      "title": "Book: The Badge on the Ledge",
+      "goal": "Read a chapter book with tch and dge by himself and tell how the boys solved the problem",
+      "path": 175,
+      "job": "T-0016"
+     },
+     {
+      "id": "READ.LIT.L03.08",
+      "title": "Book: Shmuli's Story",
+      "goal": "Read the end-of-year chapter book by himself and tell how it ties the whole year together",
+      "path": 203,
+      "job": "T-0120"
+     }
+    ],
+    "3": [
+     {
+      "id": "READ.LIT.L04.04",
+      "title": "Why They Act: Clock Tower",
+      "goal": "Read chapters 4 to 6 and tell why a character feels and acts that way",
+      "path": 232,
+      "job": "T-0017"
+     }
+    ],
+    "4": [
+     {
+      "id": "READ.COMP.L05.09",
+      "title": "Feelings Detective",
+      "goal": "Figure out how a character feels without a feeling word",
+      "path": 242,
+      "job": "T-0121"
+     },
+     {
+      "id": "READ.LIT.L05.04",
+      "title": "Trait Detective",
+      "goal": "Find a character's trait from what he does and says",
+      "path": 256,
+      "job": "T-0018"
+     },
+     {
+      "id": "READ.LIT.L05.05",
+      "title": "Why Did He Do It?",
+      "goal": "Figure out why a character does what he does",
+      "path": 257,
+      "job": "T-0122"
+     },
+     {
+      "id": "READ.LIT.L05.31",
+      "title": "Ridge Trail 2: The Anvil Cloud",
+      "goal": "Read Chapter 2 and put the events in order, with the choice that led to each",
+      "path": 270,
+      "job": "T-0123"
+     }
+    ],
+    "5": [
+     {
+      "id": "READ.LIT.L06.07",
+      "title": "Where It Happens Matters",
+      "goal": "See how the setting shapes what happens",
+      "path": 334,
+      "job": "T-0124"
+     },
+     {
+      "id": "READ.LIT.L06.08",
+      "title": "Changed by Each Other",
+      "goal": "Show how two characters change each other",
+      "path": 335,
+      "job": "T-0019"
+     },
+     {
+      "id": "READ.LIT.L06.09",
+      "title": "The Turning Point",
+      "goal": "Find the turning point on the plot mountain",
+      "path": 336,
+      "job": "T-0125"
+     }
+    ],
+    "6": [
+     {
+      "id": "(new)",
+      "title": "NEW: How the plot unfolds and he changes",
+      "goal": "New for 2.0: fills a gap in 1.0",
+      "path": 9999,
+      "job": "T-0020"
+     }
+    ],
+    "7": [
+     {
+      "id": "READ.COMP.L08.19",
+      "title": "Long Story Coach",
+      "goal": "Read a long story on your own, page by page",
+      "path": 428,
+      "job": "T-0126"
+     },
+     {
+      "id": "(new)",
+      "title": "NEW: How the setting shapes the story",
+      "goal": "New for 2.0: fills a gap in 1.0",
+      "path": 9999,
+      "job": "T-0021"
+     }
+    ],
+    "8": [
+     {
+      "id": "(new)",
+      "title": "NEW: The line that changes everything",
+      "goal": "New for 2.0: fills a gap in 1.0",
+      "path": 9999,
+      "job": "T-0022"
+     }
+    ]
+   }
+  },
+  {
+   "strand": "Point of view and author",
+   "what": "Who is telling it, what they want, and why accounts differ.",
+   "grades": {
+    "2": [
+     {
+      "id": "(new)",
+      "title": "NEW: Two sides of one story",
+      "goal": "New for 2.0: fills a gap in 1.0",
+      "path": 9999,
+      "job": "T-0023"
+     }
+    ],
+    "3": [
+     {
+      "id": "(new)",
+      "title": "NEW: What I think, what he thinks",
+      "goal": "New for 2.0: fills a gap in 1.0",
+      "path": 9999,
+      "job": "T-0024"
+     }
+    ],
+    "4": [
+     {
+      "id": "READ.COMP.L05.11",
+      "title": "The Main Idea Nobody Says",
+      "goal": "Find a main idea the author never says",
+      "path": 248,
+      "job": "T-0127"
+     },
+     {
+      "id": "READ.LIT.L05.07",
+      "title": "What the Narrator Knows",
+      "goal": "Tell what an I narrator can and cannot know",
+      "path": 284,
+      "job": "T-0128"
+     },
+     {
+      "id": "READ.COMP.L05.22",
+      "title": "Firsthand or Secondhand?",
+      "goal": "Tell if the writer was there or heard it from others",
+      "path": 285,
+      "job": "T-0129"
+     },
+     {
+      "id": "READ.LIT.L05.38",
+      "title": "Ridge Trail 9: Meanwhile, at Camp",
+      "goal": "Read Chapter 9 and tell firsthand accounts from secondhand ones",
+      "path": 291,
+      "job": "T-0130"
+     },
+     {
+      "id": "READ.LIT.L05.02",
+      "title": "Who's Telling?",
+      "goal": "First-person and third-person narrators",
+      "path": 314,
+      "job": "T-0025"
+     }
+    ],
+    "5": [
+     {
+      "id": "READ.LIT.L06.35",
+      "title": "Lighthouse 6: Green Light on the Water",
+      "goal": "Read Chapter 6 and see how the author builds suspense",
+      "path": 359,
+      "job": "T-0131"
+     },
+     {
+      "id": "READ.LIT.L06.12",
+      "title": "The Narrator's View",
+      "goal": "See how a narrator's view colors the story",
+      "path": 361,
+      "job": "T-0026"
+     },
+     {
+      "id": "READ.LIT.L06.13",
+      "title": "Same Scene, Another Narrator",
+      "goal": "Tell how a scene changes with another narrator",
+      "path": 362,
+      "job": "T-0132"
+     },
+     {
+      "id": "READ.COMP.L06.15",
+      "title": "Why Accounts Differ",
+      "goal": "Explain why accounts differ: who wrote it, what he saw, and why",
+      "path": 364,
+      "job": "T-0133"
+     },
+     {
+      "id": "READ.LIT.L06.37",
+      "title": "Lighthouse 8: S.G.",
+      "goal": "Read Chapter 8 and see how the narrator's view colors his story",
+      "path": 368,
+      "job": "T-0134"
+     },
+     {
+      "id": "READ.LIT.L06.40",
+      "title": "Lighthouse 11: The 1904 Glow",
+      "goal": "Read Chapter 11 and explain why accounts differ",
+      "path": 371,
+      "job": "T-0135"
+     }
+    ],
+    "6": [
+     {
+      "id": "(new)",
+      "title": "NEW: How the author builds the narrator",
+      "goal": "New for 2.0: fills a gap in 1.0",
+      "path": 9999,
+      "job": "T-0027"
+     }
+    ],
+    "7": [
+     {
+      "id": "READ.LIT.L08.02",
+      "title": "Whose View?",
+      "goal": "Contrast characters' points of view",
+      "path": 417,
+      "job": "T-0028"
+     },
+     {
+      "id": "READ.COMP.L08.10",
+      "title": "Set His View Apart",
+      "goal": "See how an author sets his view apart from others' views",
+      "path": 418,
+      "job": "T-0136"
+     },
+     {
+      "id": "READ.LIT.L08.11",
+      "title": "Keep Them Reading",
+      "goal": "How an author builds suspense",
+      "path": 430,
+      "job": "T-0137"
+     }
+    ],
+    "8": [
+     {
+      "id": "READ.LIT.L09.01",
+      "title": "Why It Was Written",
+      "goal": "Author's purpose and point of view",
+      "path": 441,
+      "job": "T-0138"
+     },
+     {
+      "id": "READ.LIT.L09.09",
+      "title": "Dramatic Irony",
+      "goal": "When we know more than the character: spot it and say what it does",
+      "path": 442,
+      "job": "T-0029"
+     },
+     {
+      "id": "READ.COMP.L09.14",
+      "title": "Answer the Other Side",
+      "goal": "How an author states, concedes and refutes the other side",
+      "path": 443,
+      "job": "T-0139"
+     },
+     {
+      "id": "READ.LIT.L09.10",
+      "title": "Watson Tells It",
+      "goal": "How the narrator shapes a mystery: what he sees and what he misses",
+      "path": 444,
+      "job": "T-0140"
+     },
+     {
+      "id": "READ.COMP.L09.18",
+      "title": "News or Opinion?",
+      "goal": "Tell a news report from an opinion piece by its signs",
+      "path": 448,
+      "job": "T-0141"
+     }
+    ]
+   }
+  },
+  {
+   "strand": "How texts are built",
+   "what": "Structure and text features: chapters, headings, diagrams, cause and effect, maps and charts.",
+   "grades": {
+    "2": [
+     {
+      "id": "READ.COMP.L03.06",
+      "title": "Why and How",
+      "goal": "Answer why and how questions with the words of the story",
+      "path": 215,
+      "job": "T-0142"
+     },
+     {
+      "id": "READ.COMP.L03.02",
+      "title": "Text Tools",
+      "goal": "Use headings, captions and bold words",
+      "path": 218,
+      "job": "T-0030"
+     },
+     {
+      "id": "READ.COMP.L03.03",
+      "title": "Read to Learn",
+      "goal": "Read a short nonfiction page and answer how and why",
+      "path": 219,
+      "job": "T-0143"
+     }
+    ],
+    "3": [
+     {
+      "id": "(new)",
+      "title": "Parts That Build",
+      "goal": "Tell what each part adds and how they build",
+      "job": "T-0031"
+     }
+    ],
+    "4": [
+     {
+      "id": "READ.LIT.L05.03",
+      "title": "Story Map",
+      "goal": "Map the characters, setting, problem, events and solution",
+      "path": 255,
+      "job": "T-0144"
+     },
+     {
+      "id": "READ.COMP.L05.15",
+      "title": "How and Why",
+      "goal": "Explain a process step by step, and why",
+      "path": 263,
+      "job": "T-0145"
+     },
+     {
+      "id": "READ.COMP.L05.16",
+      "title": "Pick the Organizer",
+      "goal": "Pick the organizer that fits how a text is built",
+      "path": 264,
+      "job": "T-0032"
+     },
+     {
+      "id": "READ.LIT.L05.30",
+      "title": "Ridge Trail 1: Twenty Blue Marks",
+      "goal": "Read Chapter 1 and follow how one thing causes the next",
+      "path": 269,
+      "job": "T-0146"
+     },
+     {
+      "id": "READ.LIT.L05.35",
+      "title": "Ridge Trail 6: Signals",
+      "goal": "Read Chapter 6 and fix the parts that confuse you: reread, read on, word parts",
+      "path": 282,
+      "job": "T-0147"
+     },
+     {
+      "id": "READ.COMP.L05.24",
+      "title": "What the Diagram Adds",
+      "goal": "Tell what a diagram adds to the words",
+      "path": 293,
+      "job": "T-0148"
+     },
+     {
+      "id": "READ.COMP.L05.25",
+      "title": "Read the Map",
+      "goal": "Read a map inside a text: its key, compass and labels",
+      "path": 294,
+      "job": "T-0149"
+     },
+     {
+      "id": "READ.LIT.L05.40",
+      "title": "Bridge Builders 1: The Picture Adds",
+      "goal": "Read chapters 1 to 3 and tell what a diagram and a map add to the words",
+      "path": 299,
+      "job": "T-0150"
+     },
+     {
+      "id": "READ.COMP.L05.02",
+      "title": "What Happened Next",
+      "goal": "Sequence and cause and effect",
+      "path": 302,
+      "job": "T-0151"
+     },
+     {
+      "id": "READ.COMP.L05.04",
+      "title": "Read the Picture",
+      "goal": "Read charts, diagrams and timelines",
+      "path": 304,
+      "job": "T-0152"
+     }
+    ],
+    "5": [
+     {
+      "id": "READ.COMP.L06.11",
+      "title": "Link Map",
+      "goal": "Show how two ideas or events connect",
+      "path": 341,
+      "job": "T-0153"
+     },
+     {
+      "id": "READ.LIT.L06.11",
+      "title": "Stanzas and Scenes",
+      "goal": "See how stanzas or scenes fit together",
+      "path": 352,
+      "job": "T-0033"
+     },
+     {
+      "id": "READ.LIT.L06.34",
+      "title": "Lighthouse 5: The Dark Light",
+      "goal": "Read Chapter 5 and see how its scenes fit together",
+      "path": 358,
+      "job": "T-0154"
+     },
+     {
+      "id": "READ.COMP.L06.18",
+      "title": "Read the Table",
+      "goal": "Read a table or graph inside an article",
+      "path": 375,
+      "job": "T-0155"
+     },
+     {
+      "id": "READ.COMP.L06.02",
+      "title": "Feature Finder",
+      "goal": "Use nonfiction text features",
+      "path": 379,
+      "job": "T-0156"
+     }
+    ],
+    "6": [
+     {
+      "id": "READ.COMP.L07.03",
+      "title": "Author's Build",
+      "goal": "How one part fits the whole text",
+      "path": 411,
+      "job": "T-0034"
+     }
+    ],
+    "7": [
+     {
+      "id": "READ.COMP.L08.18",
+      "title": "Read the Chart",
+      "goal": "Read the chart that goes with the article",
+      "path": 427,
+      "job": "T-0157"
+     },
+     {
+      "id": "READ.LIT.L08.10",
+      "title": "How the Parts Fit",
+      "goal": "How setting, people and plot change each other",
+      "path": 429,
+      "job": "T-0035"
+     },
+     {
+      "id": "READ.COMP.L08.02",
+      "title": "Idea Links",
+      "goal": "How people, events and ideas affect each other",
+      "path": 432,
+      "job": "T-0158"
+     }
+    ],
+    "8": [
+     {
+      "id": "READ.COMP.L09.02",
+      "title": "Manual Reader",
+      "goal": "Read technical documents: manuals, plans and specs",
+      "path": 446,
+      "job": "T-0159"
+     },
+     {
+      "id": "READ.LIT.L09.02",
+      "title": "Long Book Builder",
+      "goal": "Structure across a longer work",
+      "path": 450,
+      "job": "T-0036"
+     }
+    ]
+   }
+  },
+  {
+   "strand": "Comparing texts and arguments",
+   "what": "Put texts side by side, weigh claims and reasons.",
+   "grades": {
+    "2": [
+     {
+      "id": "(new)",
+      "title": "Two Tellings",
+      "goal": "Compare two versions of one story",
+      "job": "T-0037"
+     }
+    ],
+    "3": [
+     {
+      "id": "(new)",
+      "title": "Two Texts, One Topic",
+      "goal": "Compare main points and details in two texts",
+      "job": "T-0038"
+     }
+    ],
+    "4": [
+     {
+      "id": "READ.COMP.L05.23",
+      "title": "Two Accounts, One Event",
+      "goal": "Compare a firsthand and a secondhand account of one event",
+      "path": 286,
+      "job": "T-0039"
+     },
+     {
+      "id": "READ.LIT.L05.39",
+      "title": "Ridge Trail 10: Two Sides of One Story",
+      "goal": "Read the last chapter and compare two accounts of one event",
+      "path": 292,
+      "job": "T-0160"
+     },
+     {
+      "id": "READ.LIT.L05.08",
+      "title": "Read It, Hear It",
+      "goal": "Compare a story on the page with the story read aloud",
+      "path": 296,
+      "job": "T-0161"
+     },
+     {
+      "id": "READ.LIT.L05.12",
+      "title": "Bridge Builders 3: Two Tales",
+      "goal": "Read chapter 7 and compare two tales that teach the same lesson",
+      "path": 301,
+      "job": "T-0162"
+     },
+     {
+      "id": "READ.COMP.L05.03",
+      "title": "Text Structures",
+      "goal": "Spot compare-contrast and problem-solution",
+      "path": 303,
+      "job": "T-0163"
+     }
+    ],
+    "5": [
+     {
+      "id": "READ.COMP.L06.13",
+      "title": "Built Two Ways",
+      "goal": "Compare how two texts on one topic are built",
+      "path": 350,
+      "job": "T-0164"
+     },
+     {
+      "id": "READ.LIT.L06.36",
+      "title": "Lighthouse 7: The Keeper's Log",
+      "goal": "Read Chapter 7 and compare how a log and a story are built",
+      "path": 360,
+      "job": "T-0165"
+     },
+     {
+      "id": "READ.COMP.L06.14",
+      "title": "One Event, Many Accounts",
+      "goal": "Compare several accounts of one event",
+      "path": 363,
+      "job": "T-0166"
+     },
+     {
+      "id": "READ.LIT.L06.38",
+      "title": "Lighthouse 9: The Captain's Story",
+      "goal": "Read Chapter 9 and compare the same night told by another narrator",
+      "path": 369,
+      "job": "T-0167"
+     },
+     {
+      "id": "READ.LIT.L06.39",
+      "title": "Lighthouse 10: Four Accounts",
+      "goal": "Read Chapter 10 and compare four accounts of one event",
+      "path": 370,
+      "job": "T-0168"
+     },
+     {
+      "id": "READ.LIT.L06.14",
+      "title": "Pictures and Sound",
+      "goal": "Tell what pictures and sound add to a story",
+      "path": 376,
+      "job": "T-0169"
+     },
+     {
+      "id": "READ.LIT.L06.01",
+      "title": "Compare Characters",
+      "goal": "Compare two characters or settings",
+      "path": 388,
+      "job": "T-0170"
+     }
+    ],
+    "6": [
+     {
+      "id": "READ.COMP.L07.04",
+      "title": "Claim Spotter",
+      "goal": "Trace an argument's claims and reasons",
+      "path": 412,
+      "job": "T-0171"
+     }
+    ],
+    "7": [
+     {
+      "id": "READ.COMP.L08.01",
+      "title": "Side by Side",
+      "goal": "Compare two texts on one topic",
+      "path": 413,
+      "job": "T-0172"
+     },
+     {
+      "id": "READ.LIT.L08.09",
+      "title": "Story and History",
+      "goal": "Compare a story and a history of the same events",
+      "path": 419,
+      "job": "T-0173"
+     },
+     {
+      "id": "READ.COMP.L08.11",
+      "title": "Read It, Hear It",
+      "goal": "Compare reading a text with hearing it read: what each one does",
+      "path": 420,
+      "job": "T-0174"
+     },
+     {
+      "id": "READ.COMP.L08.12",
+      "title": "Map the Argument",
+      "goal": "Trace an argument: claim, reasons and evidence",
+      "path": 421,
+      "job": "T-0175"
+     },
+     {
+      "id": "READ.COMP.L08.17",
+      "title": "Put It Together",
+      "goal": "Put several texts together to answer one question",
+      "path": 426,
+      "job": "T-0176"
+     }
+    ],
+    "8": [
+     {
+      "id": "READ.COMP.L09.01",
+      "title": "Argument Judge",
+      "goal": "Judge an argument's claims and evidence",
+      "path": 439,
+      "job": "T-0177"
+     },
+     {
+      "id": "READ.COMP.L09.17",
+      "title": "Print, Video or Chart?",
+      "goal": "Choose the form that tells it best: print, video or chart",
+      "path": 447,
+      "job": "T-0178"
+     },
+     {
+      "id": "READ.COMP.L09.19",
+      "title": "Check a Claim",
+      "goal": "Check a claim against two sources and give a fair verdict",
+      "path": 449,
+      "job": "T-0179"
+     },
+     {
+      "id": "READ.LIT.L09.11",
+      "title": "Old Pattern, New Story",
+      "goal": "See how a new story follows an old journey pattern: call, guide, tests, return",
+      "path": 451,
+      "job": "T-0180"
+     },
+     {
+      "id": "READ.LIT.L09.12",
+      "title": "Book and Film",
+      "goal": "Compare a book and its film: what each one changes, and why",
+      "path": 452,
+      "job": "T-0181"
+     }
+    ]
+   }
+  },
+  {
+   "strand": "Words and language",
+   "what": "Word meaning in context, figurative language, tone and mood.",
+   "grades": {
+    "2": [
+     {
+      "id": "READ.VOC.L03.04",
+      "title": "Clue Spotter",
+      "goal": "Word meaning and figurative language in a real text",
+      "job": "T-0044"
+     }
+    ],
+    "3": [
+     {
+      "id": "READ.VOC.L04.03",
+      "title": "Literal or Not",
+      "goal": "Word meaning and figurative language in a real text",
+      "job": "T-0045"
+     }
+    ],
+    "4": [
+     {
+      "id": "READ.VOC.L05.06",
+      "title": "As Brave as a Lion",
+      "goal": "Word meaning and figurative language in a real text",
+      "job": "T-0046"
+     },
+     {
+      "id": "READ.COMP.L05.14",
+      "title": "Signal Words",
+      "goal": "Use signal words to see how a text is built",
+      "path": 262,
+      "job": "T-0051"
+     },
+     {
+      "id": "READ.COMP.L05.19",
+      "title": "Clarify It",
+      "goal": "Fix a confusing part: reread, read on, or look at word parts",
+      "path": 274,
+      "job": "T-0052"
+     }
+    ],
+    "5": [
+     {
+      "id": "READ.VOC.L06.06",
+      "title": "What the Saying Means",
+      "goal": "Word meaning and figurative language in a real text",
+      "job": "T-0047"
+     },
+     {
+      "id": "READ.COMP.L06.16",
+      "title": "Skim and Scan",
+      "goal": "Find the answer fast with headings and key words",
+      "path": 373,
+      "job": "T-0053"
+     }
+    ],
+    "6": [
+     {
+      "id": "READ.VOC.L07.06",
+      "title": "The Wind Whispered",
+      "goal": "Word meaning and figurative language in a real text",
+      "job": "T-0048"
+     }
+    ],
+    "7": [
+     {
+      "id": "READ.VOC.L08.01",
+      "title": "Beyond Literal",
+      "goal": "Word meaning and figurative language in a real text",
+      "job": "T-0049"
+     },
+     {
+      "id": "READ.COMP.L08.15",
+      "title": "Spot the Trick",
+      "goal": "Spot loaded words and one-sided facts",
+      "path": 424,
+      "job": "T-0054"
+     }
+    ],
+    "8": [
+     {
+      "id": "READ.VOC.L09.04",
+      "title": "Irony and Puns",
+      "goal": "Word meaning and figurative language in a real text",
+      "job": "T-0050"
+     }
+    ]
+   }
+  }
+ ]
+}

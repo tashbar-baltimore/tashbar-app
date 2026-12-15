@@ -1,0 +1,148 @@
+{
+ "job": "T-0015",
+ "file": "lessons/T-0015.json",
+ "subject": "Reading",
+ "grade": "8",
+ "unit": "Grade 8 · What It Means to Me",
+ "kind": "Story Case",
+ "title": "What It Means to Me: prove what Benny's trip teaches",
+ "from1": "READ.LIT.L09.13 “What It Means to Me”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-13",
+ "summary": "Story Case on theme, plot and objective summary (RL.8.2). He reads The Long Way to the Chasuna, the Benny story 1.0 only quoted: Benny travels alone for the first time, the bus breaks down, asking for help fails, and helping a stranger opens the way. He fills Benny at start, Turning point and Theme, tells an objective summary from an opinion, tests a ‘luck’ reading against the text, then proves a reading of a new story alone.",
+ "changes": [
+  "The whole Benny story is read (8 pages, about 1,165 words); 1.0 only used lines from it.",
+  "Watch me first: the guide shows how ‘How hard can it be?’ sets up the plot and fills Benny at start.",
+  "Pick-and-prove on every page; setting and the final theme need all their proof spots.",
+  "He checks a reading that the text does not support (‘it was luck’) and proves why.",
+  "He picks the fair, objective summary over ones with opinions or too many details.",
+  "New case (the van list) and an unseen last story (Gedalya and the wallet), picture shown after he answers.",
+  "Tomorrow's check: Yitzy and Aleinu.",
+  "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 7 page (which moment shows the theme fully grown? Eli’s dvar Torah; picture shown after he answers).",
+  "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the story pages, and after the new story).",
+  "v2: a build-the-because scene before the solved screen: what Benny’s trip means, with Benny’s own words as proof.",
+  "v2: hook cut to 40 words or fewer.",
+  "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 14 questions; the luck answer said as a conclusion.",
+  "v2: the suitcase and cut-apple pictures show only after he answers (they show the answer)."
+ ],
+ "kept": [
+  "Same skill and place on the path (Grade 8, personal reading backed by the text).",
+  "1.0's good parts: the Benny story, ‘supported or not supported’ readings, and the steps meaning, proof, explanation, check."
+ ],
+ "open": [
+  "1.0 was looked at from its source only (src/CoreDataC68H3.html). No 1.0 screenshots were taken.",
+  "No pictures were made for this book. Pages use close library art (bus, train, suitcase). New pictures are on order: g8-chasuna-bus-rain, g8-chasuna-train, g8-chasuna-chuppah.",
+  "The page 1 picture shows a bus stop with two boys; it fits loosely. A reviewer may want it swapped.",
+  "The new case, last story and tomorrow's story were written for this lesson; a reviewer should read them.",
+  "Grade 6-8 typed sentence: waits on a player change.",
+  "The 9 new twin texts were written for this upgrade and need a fairness check.",
+  "Five long story sentences (26-35 words) are still over the Grade 8 aim (warning only)."
+ ],
+ "before": {
+  "teach": {
+   "text": "3 multiple-choice questions about readings of the Benny story, quoted in one or two lines. No teaching screen and no worked example.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "Sort, match, put-in-order and tap-all tasks (supported or not, verdicts, the steps of a proved reading). He sorts other people's readings but never reads the story or taps proof.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "One general hint per task, such as “Proof comes from the text.”",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "More sort and match items on short quotes. Nothing he reads and proves alone.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0015-after-teach.png",
+   "note": "Watch me: the guide reads Benny's plan, lights up ‘How hard can it be?’, and fills Benny at start: never on his own, ‘just a bus’."
+  },
+  "practice": {
+   "note": "He reads the breakdown page, picks how the setting and plot break Benny's plan, and taps ‘on the side of a highway, in the rain’ and ‘His connecting bus would leave without him.’"
+  },
+  "miss": {
+   "note": "A wrong tap turns red and the hint says: ‘Asking keeps failing. What does Benny do that is not asking?’"
+  },
+  "check": {
+   "img": "shots/T-0015-after-check.png",
+   "note": "Last story, alone: Gedalya and the wallet. He picks the fair, objective summary; the picture shows after."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 had good ideas (supported readings, proof steps) but he never read the story; he sorted short quotes. v1 has him read the whole Benny story, prove every answer, test a weak reading, write the theme in a slot, and do it again on two new stories. It is a fair Grade 8 lesson. It needs three pictures before 2.0.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 8 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes, theme and personal reading",
+     "Yes, theme, plot and objective summary",
+     "Theme and its link to characters, setting and plot; objective summary (RL.8.2)"
+    ],
+    [
+     "Teaching",
+     "3 multiple-choice items",
+     "Watch me on page 1, then a tip",
+     "Show the move once"
+    ],
+    [
+     "Reading",
+     "Quotes only",
+     "The whole story, about 1,165 words",
+     "Real grade-level text"
+    ],
+    [
+     "Proof",
+     "Sort others' readings",
+     "Every answer, tap the exact words",
+     "Cite the strongest evidence (RL.8.1)"
+    ],
+    [
+     "Alone at the end",
+     "No",
+     "New case + unseen last story",
+     "Show it on a new text"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. He must test a reading against the text and say why it fails, and the checker found 0 of 11 questions that share words with their proof sentence."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 18 minutes."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "The lesson of the story, Grade 6 to 8: Grade 6 T-0013 Plot and Theme, Grade 7 T-0014 Theme Tracker, Grade 8 this lesson."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Book text: The Long Way to the Chasuna (Tashbar library, C68.JRN.01).",
+     "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school), used in place of pictures not yet made for this book.",
+     "New case, last story and next-day texts: written for this lesson."
+    ]
+   }
+  ]
+ }
+}

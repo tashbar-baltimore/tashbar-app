@@ -1,0 +1,136 @@
+{
+ "job": "T-0025",
+ "file": "lessons/T-0025.json",
+ "subject": "Reading",
+ "grade": 4,
+ "unit": "4.6 Who's telling? (point of view)",
+ "kind": "Story Case",
+ "title": "Who's Telling? One rescue, two tellers",
+ "from1": "READ.LIT.L05.02 “Who's Telling?”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Grade 4 step of the point-of-view ladder. He reads the rescue in Lost on the Ridge Trail twice: Chapter 8 in Tzvi Hirsch's own words, Chapter 9 from outside. Each ask: pick the answer, then tap the words that prove it. The \"I\" teller ends his chapter on a question he cannot answer; the outside teller answers it. A new case, an unseen check and tomorrow's check.",
+ "changes": [
+  "He reads two real chapters (about 840 words in all), not single lines about a relay race.",
+  "Beyond the clue words: what a first-person teller can and cannot know, and what a third-person teller can show (other places, other people's thoughts).",
+  "Every ask is pick-and-prove, with traps (his own feeling vs. what he sees on Avrumi; I vs. he).",
+  "An unseen check with two tellings of one moment, and a next-day check.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (Yehuda thinks his kite will never fly; the clues show it does; kite picture shown after he answers).",
+  "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after Chapter 9, and after the drone-screen case).",
+  "v2: a build-the-because scene before the solved screen: could Tzvi Hirsch tell how the searchers knew to look west? No, with his own unanswered question as proof.",
+  "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; three right choices said as conclusions, not the proof words; the hook cut to 30 words."
+ ],
+ "kept": [
+  "The same skill and place on the path (Unit 4.6, before What the Narrator Knows).",
+  "1.0's rule: I, me, my means the teller is in the story; he, she, they means someone outside tells it.",
+  "1.0's two-tellings idea (one event told from inside and from outside)."
+ ],
+ "open": [
+  "Chapters 8 and 9 are also used by 1.0's Ridge Trail chapter lessons; Chapter 10 is left for the strand 6 lesson (two accounts).",
+  "The new case, the check and tomorrow's case are short original passages (source: original) about the book's characters; a reviewer should check they fit the book.",
+  "The Nosson page borrows the Chapter 3 storm picture; a Chapter 9 picture of Nosson pointing west would fit better (optional order).",
+  "1.0 had him write the race as Yonatan; the player has no typed answer yet."
+ ],
+ "before": {
+  "teach": {
+   "text": "Hook: two boys tell the same relay race (\"I crossed the line first!\" / \"Yonatan crossed the line first!\"). Learn: build a first-person line by ear (dictation), then tap the third-person words in a grid of pronouns.",
+   "note": "From the 1.0 source (src/U_G4_READ_LIT.html). No screenshot."
+  },
+  "practice": {
+   "text": "Fix three words so Yonatan tells it himself (He → I, His → My); write the race as Yonatan, starting with I; put four lines into a two-column chart (Yonatan tells it / a boy watching tells it).",
+   "note": "From the 1.0 source (src/U_G4_READ_LIT.html). No screenshot."
+  },
+  "miss": {
+   "text": "A hint line per wrong word (\"Yonatan is talking about himself.\") and a 'why' question after each task.",
+   "note": "From the 1.0 source (src/U_G4_READ_LIT.html). No screenshot."
+  },
+  "check": {
+   "text": "No separate check passage in this lesson's source. The unit's How-to box covers \"Is this first person or third person?\" by the clue words.",
+   "note": "From the 1.0 source (src/U_G4_READ_LIT.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0025-after-teach.png",
+   "note": "Watch me, once: Tzvi Hirsch's notebook. Find the I-words and his limit: only what he saw, heard and felt."
+  },
+  "practice": {
+   "note": "Chapter 8, page by page: pick the answer, then tap the words that prove what the I-teller can and cannot know."
+  },
+  "miss": {
+   "note": "A wrong pick or tap gives a hint aimed at the trap (his own feeling, not Avrumi's; I vs. he)."
+  },
+  "check": {
+   "img": "shots/T-0025-after-check.png",
+   "note": "An unseen check: the same moment told by Avrumi (I) and by an outside teller. Which can show the secret promise?"
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the clue words (I vs. he) on one-line examples. v1 has him read two real chapters that tell one rescue from inside and outside, and prove what each teller can know. Checker PASS; played through with no errors.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 4 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Partly: names first and third person by pronouns",
+     "Yes: first vs. third person, and what each lets the reader know",
+     "Compare first- and third-person narrations (RL.4.6)."
+    ],
+    [
+     "Reading",
+     "Seven short lines about a relay race",
+     "About 840 words: two chapters, a new case and an unseen check",
+     "Grade 4 chapter books read whole"
+    ],
+    [
+     "Proof",
+     "None: word fixes, a written line, a chart",
+     "He picks, then taps the story words that prove it",
+     "Refer to details in the text (RL.4.1)"
+    ],
+    [
+     "Traps",
+     "He vs. I words",
+     "His own feeling vs. what he sees; guessing vs. knowing; one place vs. two",
+     "Know what a narrator can and cannot know"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. The pronoun step is only the first ask; the rest ask how the teller knows something, and what he cannot know.",
+     "The best moment is real: Chapter 8 ends on a question (how did they know to look west?) that only the outside teller in Chapter 9 can answer."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 18 minutes by the checker (842 words, 15 questions). Right for one Grade 4 lesson."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G3 my view vs. the narrator's (T-0024), G4 first vs. third person and what each can know (this), G5 how a teller's spot, news and heart color the telling (T-0026)."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Story: Lost on the Ridge Trail, chapters 8 and 9 (texts/C45/C45.B2.08, C45.B2.09), a Tashbar original.",
+     "The new case (Dovid), the check (Avrumi) and tomorrow's case (Shmuly) are short original passages written for this lesson.",
+     "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school)."
+    ]
+   }
+  ]
+ }
+}

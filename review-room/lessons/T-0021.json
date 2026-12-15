@@ -1,0 +1,812 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 3 'Characters, setting and plot', RL.7.3. He reads a whole classic short story (O. Henry's After Twenty Years, adapted, public domain) and proves, page by page, how the dark, rainy street and the changed city shape what the characters do and how the plot turns. Then a new story with help, and a last story alone.",
+ "meta": {
+  "jobId": "T-0021",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
+  "subject": "READ",
+  "grade": "7",
+  "unit": "Grade 7 · Characters, setting and plot",
+  "pathPosition": "Grade 7 reading; new for 2.0 (1.0's only Grade 7 lesson near this skill, READ.COMP.L08.19 Long Story Coach, teaches reading stamina, not RL.7.3)",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-15",
+  "from1": {
+   "lessonId": "(none)",
+   "title": "New for 2.0: fills a gap",
+   "seenHow": "1.0 has no lesson for this skill in this grade"
+  }
+ },
+ "skill": {
+  "iCan": "I can explain how a story's setting shapes its characters and its plot, and prove it with the story's words.",
+  "buildsOn": [
+   "Strand 3 'Characters, setting and plot', Grade 6: T-0020 The Letter in the Archive",
+   "Strand 1 'Prove it with the text', Grade 7: T-0005 READ.COMP.L08.14"
+  ],
+  "ladderStep": "Ladder 'Characters, setting and plot' (Common Core RL.x.3), Grade 2 to Grade 8: G2 T-0016; G3 T-0017 Why They Act; G4 T-0018 Trait Detective; G5 T-0019 Changed by Each Other; G6 T-0020 The Letter in the Archive (plot in episodes); G7 (this lesson, RL.7.3): how setting shapes the characters and the plot; G8 T-0022 Lines That Move the Story.",
+  "notThisLesson": [
+   "how a plot unfolds in episodes (T-0020, Grade 6)",
+   "the twist ending as a point-of-view or irony skill (strand 4)"
+  ]
+ },
+ "book": {
+  "title": "After Twenty Years",
+  "texts": [
+   "C68.ST6.01"
+  ],
+  "author": "O. Henry (1906, public domain), adapted in the Tashbar library",
+  "art": "Tashbar art library pictures (no pictures were made for this story yet)"
+ },
+ "caseCard": {
+  "title": "Setting File",
+  "slots": [
+   {
+    "id": "where",
+    "label": "Setting:"
+   },
+   {
+    "id": "what",
+    "label": "Effect:"
+   },
+   {
+    "id": "who",
+    "label": "Choice:"
+   }
+  ]
+ },
+ "doneLabel": "Your setting file",
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "t2c-wet-cobbled-alley-night",
+   "alt": "A narrow old street of wet cobblestones between dark buildings at night.",
+   "title": "A Promise Made Twenty Years Ago",
+   "say": "Ten o'clock at night in old New York. Cold wind, empty streets. A man waits in a dark doorway to keep a twenty-year-old promise. Read how the dark, the rain and the lights decide what happens.",
+   "button": "Open the story"
+  },
+  {
+   "type": "tip",
+   "say": "How setting shapes a story",
+   "rows": [
+    {
+     "slot": "where",
+     "say": "Setting is the time and place: the hour, the weather, the street, what has changed there."
+    },
+    {
+     "slot": "what",
+     "say": "Ask what the setting does: what does the dark hide? What does the light show? Who is out, and who stays home?"
+    },
+    {
+     "slot": "who",
+     "say": "Then ask how it shapes a choice: what does a character do because of where and when he is?"
+    }
+   ],
+   "button": "Let's read",
+   "pic": "t2c-compass-rope-old-map",
+   "alt": "A brass compass and a coil of rope on old paper."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 6",
+   "pic": "t2c-spiral-notepad-pencils",
+   "picAfter": true,
+   "alt": "A small blank spiral notepad with three pencils beside it.",
+   "text": "At first, Yitzchok laughed when his team lost the spelling bee. The next week they lost again, and this time he went quiet. That night he made word cards and studied them every evening. At the next bee, his team came in first.",
+   "ask": {
+    "q": "In which episode does Yitzchok begin to change?",
+    "choices": [
+     "When he begins to study for the next bee",
+     "The first time his team loses the spelling bee",
+     "The day his team comes in first at the next bee"
+    ],
+    "answer": "When he begins to study for the next bee",
+    "proof": [
+     "That night he made word cards and studied them every evening."
+    ],
+    "pickHint": "A change starts when he first does something new. Which part is that?",
+    "hint": "Laughing and going quiet are reactions. Find the first new thing he does about it.",
+    "showWhy": "Making word cards is the first new thing he does. Winning came after, because of it.",
+    "kind": "review: plot episodes and how a character changes (Grade 6)"
+   }
+  },
+  {
+   "type": "watch",
+   "pic": "t2c-wet-stone-street-tower-night",
+   "alt": "A wet stone street at night, shining under a few lamps, with an old tower ahead.",
+   "text": "The policeman on the beat moved up the avenue with a firm step. It was barely ten o'clock at night, but chilly gusts of wind with a taste of rain in them had almost emptied the streets.\n\nHe tried doors as he went, twirling his club, now and then turning to cast his watchful eye down the quiet street. He was a tall, strong man, with a slight swagger, and he looked like a guardian of the peace. Here and there you might see the lights of a small lunch counter, but most of the doors belonged to shops that had long since closed for the night.",
+   "say": "Watch me read the setting. The writer gives the hour, the weather and the street before anything happens.",
+   "demo": [
+    {
+     "say": "The time: ten o'clock at night.",
+     "mark": "barely ten o'clock at night,"
+    },
+    {
+     "say": "The weather: cold wind and the taste of rain. And look what that does: it empties the streets.",
+     "mark": "had almost emptied the streets."
+    },
+    {
+     "say": "The shops are closed. So: dark, cold, and almost nobody around to see what happens next. Keep that in mind.",
+     "mark": "shops that had long since closed for the night."
+    }
+   ],
+   "fill": {
+    "slot": "where",
+    "with": "dark, empty, windy street"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-dark-doorway-brick-night",
+   "alt": "A dark doorway in a brick wall at night, with no street lamp near it.",
+   "text": "About midway down a certain block, the policeman suddenly slowed his walk. In the doorway of a darkened hardware store, a man leaned with his hands in his pockets. As the policeman walked up to him, the man spoke quickly.\n\n\"It's all right, officer,\" he said. \"I'm just waiting for a friend. It's an appointment made twenty years ago. Sounds a little funny to you, doesn't it? Well, I'll explain, if you'd like to make certain it's all straight. About that long ago, there used to be a restaurant where this store stands. Big Joe Brady's restaurant.\"\n\n\"Until five years ago,\" said the policeman. \"It was torn down then.\"",
+   "ask": {
+    "q": "Why does the waiting man explain himself before the officer even asks?",
+    "choices": [
+     "A man lingering in a dark shop door at night looks suspicious.",
+     "He wants the officer to tell him the way to Big Joe Brady's restaurant.",
+     "He knows the officer from long ago."
+    ],
+    "answer": "A man lingering in a dark shop door at night looks suspicious.",
+    "proof": [
+     "In the doorway of a darkened hardware store, a man leaned with his hands in his pockets."
+    ],
+    "hint": "Find where the man is standing, and what that place looks like at this hour.",
+    "pickHint": "Think like a policeman on his beat. What would make him slow down?",
+    "twin": {
+     "text": "It was past midnight, and the yeshiva hallway was dark. The night guard heard a noise in the kitchen and opened the door. Elchonon was standing by the open fridge in his pajamas. “I'm just getting a cup of milk!” he said quickly, before the guard could even ask.",
+     "q": "Why does Elchonon explain himself before the guard asks?",
+     "choices": [
+      "A boy at the fridge so late could look like trouble",
+      "He wants the guard to pour him the milk",
+      "He is afraid of the dark yeshiva hallway"
+     ],
+     "answer": "A boy at the fridge so late could look like trouble",
+     "proof": [
+      "It was past midnight, and the yeshiva hallway was dark.",
+      "Elchonon was standing by the open fridge in his pajamas."
+     ],
+     "hint": "Look at the hour and the place."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-gold-pocket-watch-dark",
+   "alt": "An open gold pocket watch on a dark background.",
+   "text": "The man in the doorway struck a match to look at his watch. The light showed a pale, square-jawed face with keen eyes, and a little white scar near his right eyebrow. His scarfpin was a large diamond, oddly set.\n\n\"Twenty years ago tonight,\" said the man, \"I ate supper here at Big Joe Brady's with Jimmy Wells, my best friend and the finest fellow in the world. He and I grew up here in New York, just like two brothers. I was eighteen and Jimmy was twenty. The next morning, I was to start for the West to make my fortune. You couldn't have dragged Jimmy out of New York. He thought it was the only place on earth.",
+   "ask": {
+    "q": "In such darkness, what lets anyone see the stranger's face for a moment?",
+    "choices": [
+     "He lights a match to check the time.",
+     "A streetlamp shines on him.",
+     "The officer shines a lantern at him."
+    ],
+    "answer": "He lights a match to check the time.",
+    "proof": [
+     "struck a match to look at his watch.",
+     "with keen eyes, and a little white scar near his right eyebrow."
+    ],
+    "proofAll": true,
+    "partNote": "That is where the light comes from. Now find what the light shows.",
+    "hint": "Read the first two sentences. Where does the light come from, and what does it show?",
+    "pickHint": "There is no streetlamp in the story here. What small light does he make himself?",
+    "slot": "what",
+    "fill": "a match shows his face",
+    "twin": {
+     "text": "The power went out during the shul meeting. In the black room, nobody could tell who was talking. Then Reb Aharon struck a match and lit a candle he kept in his drawer. Its glow showed the gabbai's worried face at the head of the table.",
+     "q": "In the dark room, what lets them see the gabbai's face?",
+     "choices": [
+      "A small flame that Reb Aharon makes",
+      "The power coming back on in the shul",
+      "The gabbai holding up a candle himself"
+     ],
+     "answer": "A small flame that Reb Aharon makes",
+     "proof": [
+      "Then Reb Aharon struck a match and lit a candle he kept in his drawer.",
+      "Its glow showed the gabbai's worried face at the head of the table."
+     ],
+     "proofAll": true,
+     "partNote": "That is where the light comes from. Now find what it shows.",
+     "hint": "Find where the light comes from, and then what it shows."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g7-hist-pushcart-street",
+   "alt": "A busy New York street long ago, with pushcarts and tall brick buildings.",
+   "text": "\"Well, we agreed that night that we would meet here again exactly twenty years from that date and time, no matter what our lives were like, or from what distance we might have to come. We figured that in twenty years each of us would have our future worked out and our fortunes made, whatever they were going to be.\"\n\n\"It sounds pretty interesting,\" said the policeman. \"Rather a long time between meets, though, it seems to me. Haven't you heard from your friend since you left?\"",
+   "ask": {
+    "q": "What makes tonight's date so important to him?",
+    "choices": [
+     "It is the night the friends promised to meet, long ago.",
+     "It is the night that Big Joe Brady's restaurant opens again.",
+     "It is his birthday."
+    ],
+    "answer": "It is the night the friends promised to meet, long ago.",
+    "proof": [
+     "exactly twenty years from that date and time,"
+    ],
+    "hint": "Find what the two friends agreed that night, and when they would meet.",
+    "pickHint": "The meeting was set by a promise. When was it set for?",
+    "twin": {
+     "text": "Every year on the fifth night of Chanukah, Yisrael Meir drove to his old yeshiva in Cleveland. On that night, fifty years before, his rebbe had given him his first gemara. He always stood by the same window and lit his menorah there.",
+     "q": "Why does the fifth night of Chanukah matter so much to Yisrael Meir?",
+     "choices": [
+      "It marks his rebbe's gift that started his learning",
+      "It is the night he first moved to Cleveland",
+      "It is the night he moved away from home"
+     ],
+     "answer": "It marks his rebbe's gift that started his learning",
+     "proof": [
+      "On that night, fifty years before, his rebbe had given him his first gemara."
+     ],
+     "hint": "Find what happened on that same night, long ago."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-western-desert-mountains",
+   "alt": "A wide, dry land with mountains far away.",
+   "text": "\"Well, yes, for a time we wrote,\" said the other. \"But after a year or two we lost track of each other. You see, the West is a pretty big place, and I kept hustling around over it pretty lively. But I know Jimmy will meet me here if he's alive, for he always was the truest, most dependable old fellow in the world. He'll never forget. I came a thousand miles to stand in this door tonight, and it's worth it if my old partner turns up.\"\n\nThe waiting man pulled out a handsome watch, the lids of it set with small diamonds.\n\n\"Three minutes to ten,\" he announced. \"It was exactly ten o'clock when we parted here at the restaurant door.\"\n\n\"Did pretty well out West, didn't you?\" asked the policeman.",
+   "ask": {
+    "q": "Why is he sure Jimmy will come, even with no letters for years?",
+    "choices": [
+     "He trusts Jimmy's loyalty more than any news.",
+     "Jimmy wrote to him often, so he knows where Jimmy lives.",
+     "The officer promised to find him."
+    ],
+    "answer": "He trusts Jimmy's loyalty more than any news.",
+    "proof": [
+     "he always was the truest, most dependable old fellow in the world."
+    ],
+    "hint": "They lost track of each other. So what does he count on instead? Find how he describes Jimmy.",
+    "pickHint": "There were no letters. What does he believe about Jimmy himself?",
+    "twin": {
+     "text": "Ephraim had not heard from his old chavrusa in three years. Still, he set out two cups of tea at eight o'clock. “Nachman said he'd come for the siyum,” he told his son. “Nachman has never broken his word in his life.”",
+     "q": "Why is Ephraim sure Nachman will come?",
+     "choices": [
+      "He counts on how faithful Nachman has always been",
+      "Nachman wrote to him last week about the siyum",
+      "His son told him that Nachman was on the way"
+     ],
+     "answer": "He counts on how faithful Nachman has always been",
+     "proof": [
+      "Nachman has never broken his word in his life."
+     ],
+     "hint": "They have not talked in years. What does Ephraim count on instead?"
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "b-and-o-steam-locomotive",
+   "alt": "An old steam train engine with a tall smokestack, of the kind that carried men West long ago.",
+   "text": "\"You bet! I hope Jimmy has done half as well. He was a kind of plodder, though, good fellow as he was. I've had to compete with some of the sharpest wits going to get my pile. A man gets in a groove in New York. It takes the West to put a razor edge on him.\"\n\nThe policeman twirled his club and took a step or two. \"I'll be on my way. Hope your friend comes around all right. Going to call time on him sharp?\"\n\n\"I should say not!\" said the other. \"I'll give him half an hour at least. If Jimmy is alive on earth, he'll be here by that time. So long, officer.\"\n\n\"Good night, sir,\" said the policeman, passing on along his beat, trying doors as he went.",
+   "ask": {
+    "q": "According to the waiting man, how do the two places shape the people who live there?",
+    "choices": [
+     "New York keeps a man in a rut; the West sharpens him.",
+     "Both places make men honest.",
+     "New York makes men rich, and the West makes them poor."
+    ],
+    "answer": "New York keeps a man in a rut; the West sharpens him.",
+    "proof": [
+     "A man gets in a groove in New York.",
+     "It takes the West to put a razor edge on him."
+    ],
+    "proofAll": true,
+    "partNote": "That is what he thinks New York does. Now find what he says the West does.",
+    "hint": "He calls Jimmy a plodder. Find the two sentences where he compares New York and the West.",
+    "pickHint": "A 'groove' and a 'razor edge' are very different. Which place gives which?",
+    "twin": {
+     "text": "“In the city, you rush from morning to night,” Zeidy said. “You never even look up. But on the farm, the cows teach you to wait. You learn to be patient with everything.”",
+     "q": "According to Zeidy, how do the two places shape people?",
+     "choices": [
+      "The city speeds a man up; the farm slows him down",
+      "Both places teach a man to wait and be patient",
+      "The farm hurries a man; the city teaches him to wait"
+     ],
+     "answer": "The city speeds a man up; the farm slows him down",
+     "proof": [
+      "In the city, you rush from morning to night,",
+      "But on the farm, the cows teach you to wait."
+     ],
+     "proofAll": true,
+     "partNote": "That is the city. Now find what the farm does.",
+     "hint": "Find what Zeidy says each place does to a person."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-foggy-lamps-bench-night",
+   "alt": "Street lamps glow in thick fog at night beside an empty bench.",
+   "text": "There was now a fine, cold drizzle falling, and the wind had risen. The few people on the street hurried along, silent, with coat collars turned high and their hands in their pockets. And in the door of the hardware store, the man who had come a thousand miles to keep an appointment, uncertain almost to foolishness, with the friend of his youth, waited.\n\nAbout twenty minutes he waited, and then a tall man in a long overcoat, with the collar turned up to his ears, hurried across from the opposite side of the street. He went directly to the waiting man.",
+   "ask": {
+    "q": "How has the weather changed, and why does it matter for what comes next?",
+    "choices": [
+     "Cold rain makes everyone hide their faces in turned-up collars.",
+     "The rain stops, the sun comes out, and the street fills with people.",
+     "The wind stops and the night grows warm."
+    ],
+    "answer": "Cold rain makes everyone hide their faces in turned-up collars.",
+    "proof": [
+     "with coat collars turned high",
+     "with the collar turned up to his ears,"
+    ],
+    "proofAll": true,
+    "partNote": "That is what the weather does to the people on the street. Now find the newcomer's collar.",
+    "hint": "Find the drizzle. Then look at how the people on the street, and the tall man, wear their coats.",
+    "pickHint": "In rain like this, what do people do with their coats? Who else does it?",
+    "slot": "what",
+    "fill": "rain hides faces",
+    "twin": {
+     "text": "By evening, the snow was falling hard. Every man walking home from Maariv had a scarf wrapped up to his nose. So when a tall man in a scarf knocked on the door, Shimmy could not tell if it was his uncle or a stranger.",
+     "q": "How does the weather matter for what comes next?",
+     "choices": [
+      "It makes men cover their faces, so the visitor is hard to know",
+      "The snow stops, so the street fills with people",
+      "The snow keeps every man home from Maariv"
+     ],
+     "answer": "It makes men cover their faces, so the visitor is hard to know",
+     "proof": [
+      "Every man walking home from Maariv had a scarf wrapped up to his nose.",
+      "Shimmy could not tell if it was his uncle or a stranger."
+     ],
+     "proofAll": true,
+     "partNote": "That is what the snow does to people. Now find why it matters at the door.",
+     "hint": "Find what the snow makes people wear. Then find the problem at the door."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-dark-doorway-brick-night",
+   "alt": "A dark doorway in a brick wall at night, with no street lamp near it.",
+   "text": "\"Is that you, Bob?\" he asked, doubtfully.\n\n\"Is that you, Jimmy Wells?\" cried the man in the door.\n\n\"Bless my heart!\" exclaimed the new arrival, grasping both the other's hands with his own. \"It's Bob, sure as fate. I was certain I'd find you here if you were still in existence. Well, well, well! Twenty years is a long time. The old restaurant's gone, Bob. I wish it had lasted, so we could have had another dinner there. How has the West treated you, old man?\"\n\n\"Bully. It has given me everything I asked it for. You've changed lots, Jimmy. I never thought you were so tall by two or three inches.\"\n\n\"Oh, I grew a bit after I was twenty.\"\n\n\"Doing well in New York, Jimmy?\"\n\n\"Fairly well. I have a position in one of the city departments. Come on, Bob. We'll go around to a place I know of and have a good long talk about old times.\"",
+   "ask": {
+    "q": "Which detail shows Bob half-senses that something is off?",
+    "choices": [
+     "He notices 'Jimmy' seems taller than he remembers.",
+     "He will not shake hands.",
+     "He asks Jimmy to prove that he has a job with the city."
+    ],
+    "answer": "He notices 'Jimmy' seems taller than he remembers.",
+    "proof": [
+     "I never thought you were so tall by two or three inches."
+    ],
+    "hint": "Read what Bob says right after 'Bully.' Does something about Jimmy surprise him?",
+    "pickHint": "In the dark Bob cannot see a face. What else can he notice about a man?",
+    "twin": {
+     "text": "Hershel hugged the man who said he was his cousin from Antwerp. “It's been so long!” said the man. Hershel smiled, but then he paused. “Funny,” he said. “I remember you speaking Yiddish, not this perfect English.”",
+     "q": "Which detail shows Hershel half-senses that something is off?",
+     "choices": [
+      "He notices the man talks differently than he remembers",
+      "He will not hug the man at all",
+      "He says it has been too long to know him"
+     ],
+     "answer": "He notices the man talks differently than he remembers",
+     "proof": [
+      "I remember you speaking Yiddish, not this perfect English."
+     ],
+     "hint": "Find the moment Hershel pauses. What surprises him about the man?"
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-bright-lamp-brick-wall-night",
+   "alt": "A bright lamp lights an old brick wall and its windows at night.",
+   "text": "The two men started up the street, arm in arm. The man from the West, his pride enlarged by success, was beginning to outline the history of his career. The other, sunk in his overcoat, listened with interest.\n\nAt the corner stood a drug store, brilliant with electric lights. When they came into this glare, each of them turned at the same moment to look at the other's face.\n\nThe man from the West stopped suddenly and pulled his arm free.\n\n\"You're not Jimmy Wells,\" he snapped. \"Twenty years is a long time, but not long enough to change a man's nose from a Roman to a pug.\"",
+   "ask": {
+    "q": "What job does the bright light at the corner do in the plot?",
+    "choices": [
+     "Its glare finally lets Bob see the stranger's real face.",
+     "It shows them the way to the police station around the corner.",
+     "It reminds Bob of the old restaurant."
+    ],
+    "answer": "Its glare finally lets Bob see the stranger's real face.",
+    "proof": [
+     "When they came into this glare, each of them turned at the same moment to look at the other's face."
+    ],
+    "hint": "Up to now the two men walked in the dark. Find what happens the moment they reach the lights.",
+    "pickHint": "What could Bob not do in the dark street that he can do here?",
+    "twin": {
+     "text": "The two boys whispered on the dark porch, sure that no one could see them. Then Abba switched on the porch light. In its glare, Abba saw the cookie crumbs all over Yonasan's shirt.",
+     "q": "What job does the porch light do in the story?",
+     "choices": [
+      "It shows the proof of what the boys did",
+      "It helps the boys find their way inside",
+      "It lets the boys see Abba coming"
+     ],
+     "answer": "It shows the proof of what the boys did",
+     "proof": [
+      "In its glare, Abba saw the cookie crumbs all over Yonasan's shirt."
+     ],
+     "hint": "Up to now they were in the dark. Find what happens the moment the light comes on."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-handcuffs-and-keys",
+   "alt": "A pair of black handcuffs with two small keys.",
+   "text": "\"It sometimes changes a good man into a bad one,\" said the tall man. \"You've been under arrest for ten minutes, 'Silky' Bob. Chicago thinks you may have dropped over our way, and wires us she wants to have a chat with you. Going quietly, are you? That's sensible. Now, before we go on to the station, here's a note I was asked to hand you. You may read it here at the window. It's from Patrolman Wells.\"\n\nThe man from the West unfolded the little piece of paper handed him. His hand was steady when he began to read, but it trembled a little by the time he had finished. The note was rather short.",
+   "ask": {
+    "q": "How does Bob react as he reads the note?",
+    "choices": [
+     "His calm gives way to shaking.",
+     "He laughs it off.",
+     "He tears it to pieces."
+    ],
+    "answer": "His calm gives way to shaking.",
+    "proof": [
+     "it trembled a little by the time he had finished."
+    ],
+    "hint": "Find the sentence about his hand: at the start of reading, and at the end.",
+    "pickHint": "Compare his hand before and after he reads.",
+    "twin": {
+     "text": "Dovber opened the letter from the yeshiva with a big smile. As he read, the smile slowly faded. By the last line, he set the letter down and stared out the window.",
+     "q": "How does Dovber react as he reads the letter?",
+     "choices": [
+      "His hope turns to disappointment",
+      "He smiles more with every line",
+      "He puts it down without reading it"
+     ],
+     "answer": "His hope turns to disappointment",
+     "proof": [
+      "As he read, the smile slowly faded.",
+      "By the last line, he set the letter down and stared out the window."
+     ],
+     "hint": "Compare his face at the start of the letter with the end."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-old-yellow-paper",
+   "alt": "A plain old sheet of paper, a little worn.",
+   "text": "\"Bob: I was at the appointed place on time. When you struck the match to look at your watch, I saw it was the face of the man wanted in Chicago. Somehow I couldn't do it myself, so I went around and got a plain-clothes man to do the job. JIMMY.\"",
+   "ask": {
+    "q": "What did the dark doorway and the match together let Jimmy do?",
+    "choices": [
+     "Recognize Bob while Bob could not recognize him.",
+     "Hide from the plain-clothes man until he was gone.",
+     "Read the time on Bob's watch."
+    ],
+    "answer": "Recognize Bob while Bob could not recognize him.",
+    "proof": [
+     "When you struck the match to look at your watch, I saw it was the face of the man wanted in Chicago."
+    ],
+    "hint": "Jimmy explains in his note. Which moment from the beginning of the story does he name?",
+    "pickHint": "Jimmy was the policeman on the beat. What did he see by the match light?",
+    "slot": "who",
+    "fill": "Jimmy sends another",
+    "twin": {
+     "text": "Leibel stood in the dark hallway outside the dining room, where no one could see him. Inside, under the bright lamp, his brothers were hiding his birthday cake behind their backs. Leibel smiled and tiptoed back to bed.",
+     "q": "What did the dark hall and the bright room together let Leibel do?",
+     "choices": [
+      "See the surprise without being seen himself",
+      "Hide his own present from his brothers",
+      "Eat a piece of the birthday cake"
+     ],
+     "answer": "See the surprise without being seen himself",
+     "proof": [
+      "Leibel stood in the dark hallway outside the dining room, where no one could see him.",
+      "Inside, under the bright lamp, his brothers were hiding his birthday cake behind their backs."
+     ],
+     "proofAll": true,
+     "partNote": "That is why no one sees him. Now find what he can see.",
+     "hint": "Find where Leibel stands and where his brothers are. Who can see whom?"
+    }
+   }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "t2c-dark-doorway-brick-night",
+   "alt": "A dark doorway in a brick wall at night, under one lamp.",
+   "q": "How did the dark street help Jimmy do his job? Say it with proof.",
+   "answers": [
+    {
+     "t": "Jimmy saw Bob's face by the match, but Bob did not know the policeman was Jimmy",
+     "ok": true
+    },
+    {
+     "t": "The dark let Bob hide from the police all night",
+     "why": "Bob was seen. Jimmy saw his face by the match."
+    },
+    {
+     "t": "The rain kept Jimmy from coming to the meeting",
+     "why": "Jimmy came on time. He was the policeman on the beat."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "When you struck the match to look at your watch, I saw it was the face of the man wanted in Chicago.",
+     "ok": true,
+     "why": "In the dark, the match lit Bob's face for Jimmy."
+    },
+    {
+     "t": "There was now a fine, cold drizzle falling, and the wind had risen.",
+     "why": "That is the weather, not how Jimmy knew Bob."
+    },
+    {
+     "t": "It was torn down then.",
+     "why": "That is about the old restaurant, not how Jimmy knew Bob."
+    }
+   ]
+  },
+  {
+   "type": "solved",
+   "say": "The setting decided the story!",
+   "stamp": "Proved!",
+   "button": "A new story ▶",
+   "pic": "t2c-hand-lit-match",
+   "alt": "A hand holds a lit match in the dark."
+  },
+  {
+   "type": "case",
+   "title": "New story: The Blackout Shabbos",
+   "pic": "core-math-frac0405-today",
+   "alt": "Two boys at a Shabbos table with candles and challah, each holding a piece of kugel.",
+   "text": "The storm knocked out the power on Friday afternoon, two hours before Shabbos. The fridge went quiet. The oven, with the chicken half cooked, went cold. Out on the avenue the traffic lights were dark, and the cars crept through the snow.\n\nMendy's father looked at the clock, then at the sky, then at the chicken. \"We can't finish it here,\" he said. \"But the Golds have a gas stove.\" So Mendy carried the pan three blocks on foot, with a dish towel over it, while the flakes came down.\n\nThat Shabbos, both families ate together by candlelight, because it was easier to keep one warm house than two cold ones. Mendy said it was the best Shabbos of the winter.",
+   "asks": [
+    {
+     "q": "Which part of the setting creates the problem?",
+     "choices": [
+      "A storm cuts the power just before Shabbos.",
+      "The Golds are away for Shabbos.",
+      "Mendy's family has no chicken to cook."
+     ],
+     "answer": "A storm cuts the power just before Shabbos.",
+     "proof": [
+      "The storm knocked out the power on Friday afternoon,"
+     ],
+     "hint": "Find the first thing that goes wrong, and when it happens.",
+     "pickHint": "What happened to the house two hours before Shabbos?",
+     "slot": "where",
+     "label": "Setting?",
+     "twin": {
+      "text": "The heat wave hit on the first day of camp. By noon, the water fountain by the ball field had run dry. Two hundred thirsty boys lined up at the kitchen door.",
+      "q": "Which part of the setting creates the problem?",
+      "choices": [
+       "Very hot weather that empties the fountain",
+       "Two hundred boys at the kitchen door",
+       "The ball field far from the kitchen"
+      ],
+      "answer": "Very hot weather that empties the fountain",
+      "proof": [
+       "The heat wave hit on the first day of camp.",
+       "By noon, the water fountain by the ball field had run dry."
+      ],
+      "hint": "Find the first thing that goes wrong, and what caused it."
+     }
+    },
+    {
+     "q": "What does the setting force Mendy to do?",
+     "choices": [
+      "Carry the food on foot through the falling snow.",
+      "Drive the pan across town to the Golds in the snow.",
+      "Cook the chicken himself."
+     ],
+     "answer": "Carry the food on foot through the falling snow.",
+     "proof": [
+      "carried the pan three blocks on foot,"
+     ],
+     "hint": "The roads are bad and the oven is cold. Find how the chicken gets to a working stove.",
+     "pickHint": "With the lights out and the cars crawling, how would you get it there?",
+     "slot": "what",
+     "label": "Effect?",
+     "twin": {
+      "text": "The flood closed the bridge into town on Erev Pesach. The matzah order was stuck on the other side of the river. So Fishel rowed his uncle's small boat across and brought the boxes back.",
+      "q": "What does the setting force Fishel to do?",
+      "choices": [
+       "Cross the water by boat to get the matzah",
+       "Drive over the bridge into town",
+       "Bake the matzah at home himself"
+      ],
+      "answer": "Cross the water by boat to get the matzah",
+      "proof": [
+       "So Fishel rowed his uncle's small boat across and brought the boxes back."
+      ],
+      "hint": "The bridge is closed. Find how the matzah gets home."
+     }
+    },
+    {
+     "q": "How does the setting shape the families' choice for Shabbos?",
+     "choices": [
+      "The cold pushes them to share one warm house.",
+      "They each eat alone in the dark.",
+      "They go to a restaurant."
+     ],
+     "answer": "The cold pushes them to share one warm house.",
+     "proof": [
+      "because it was easier to keep one warm house than two cold ones."
+     ],
+     "hint": "Find the reason the story gives for where they ate.",
+     "pickHint": "Two cold houses, or one warm one?",
+     "slot": "who",
+     "label": "Choice?",
+     "twin": {
+      "text": "The bungalow colony's shul had no roof yet, and it rained all Shabbos morning. So the men brought their siddurim into Reb Yaakov's big dining room. Thirty men davened there together, shoulder to shoulder.",
+      "q": "How does the setting shape where the men daven?",
+      "choices": [
+       "The rain sends them to daven in a home",
+       "They daven in the shul with no roof",
+       "They each daven alone in their bungalows"
+      ],
+      "answer": "The rain sends them to daven in a home",
+      "proof": [
+       "The bungalow colony's shul had no roof yet, and it rained all Shabbos morning.",
+       "So the men brought their siddurim into Reb Yaakov's big dining room."
+      ],
+      "proofAll": true,
+      "partNote": "That is the setting. Now find the choice it leads to.",
+      "hint": "Find the weather and the shul. Then find where the men go."
+     }
+    }
+   ]
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "check",
+   "title": "Last story. You do it alone!",
+   "unseen": true,
+   "pic": "core-c45-b5-ch12",
+   "alt": "At sunset on a dock by the water, boys and men pull the rope of a big brass bell.",
+   "picAfter": true,
+   "text": "The fog came in off the bay so thick that Reuven could not see the end of the dock. His grandfather's small boat was still out there, somewhere, with the engine trouble Zeidy had called about on the radio. The marina lights did nothing; the fog swallowed them.\n\nReuven ran to the shed and found the old brass bell. He began to ring it, slowly, every ten seconds, the way Zeidy had taught him. For half an hour nothing answered. Then, low and close, came the sound of oars. Zeidy's boat slid out of the gray and bumped the dock.\n\n\"I steered by your bell,\" he said. \"In fog, your ears are better than your eyes.\"",
+   "asks": [
+    {
+     "q": "Why is the fog so dangerous for Zeidy?",
+     "choices": [
+      "It hides the dock and the lights that would guide him in.",
+      "It makes the water too cold.",
+      "It breaks his engine."
+     ],
+     "answer": "It hides the dock and the lights that would guide him in.",
+     "proof": [
+      "The marina lights did nothing; the fog swallowed them."
+     ],
+     "slot": "where",
+     "label": "Setting?"
+    },
+    {
+     "q": "How does the setting shape Reuven's plan?",
+     "choices": [
+      "Since no one can see, he guides the boat with sound.",
+      "He swims out to find the boat.",
+      "He waits inside until morning."
+     ],
+     "answer": "Since no one can see, he guides the boat with sound.",
+     "proof": [
+      "began to ring it, slowly, every ten seconds,"
+     ],
+     "slot": "who",
+     "label": "Choice?"
+    },
+    {
+     "q": "How does the ending show the plan worked?",
+     "choices": [
+      "Zeidy found his way in by following the ringing.",
+      "The fog lifted all at once, and Zeidy saw the dock.",
+      "The radio called for help."
+     ],
+     "answer": "Zeidy found his way in by following the ringing.",
+     "proof": [
+      "I steered by your bell,"
+     ],
+     "slot": "what",
+     "label": "Effect?"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can show how a setting shapes the characters and the plot!",
+   "pic": "t2c-lantern-on-cobblestones",
+   "alt": "A small lantern glows on cobblestones at night."
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's story",
+  "unseen": true,
+  "pic": "bare-tree-in-snow",
+  "alt": "A big bare tree standing in a snowy field.",
+  "picAfter": true,
+  "text": "The blizzard started on Friday afternoon, and by candle lighting the roads were closed. Twelve men who had walked to shul for Kabbalas Shabbos could not get home through the drifts. The Rav opened the shul kitchen. Somebody found challah in the freezer, and somebody else found grape juice. They made Kiddush on the bimah and slept on the benches in their coats. In the morning the snow was too deep for anyone else to come. So those twelve men davened Shacharis together, alone in the big shul. For years afterward they called themselves the Blizzard Minyan.",
+  "asks": [
+   {
+    "q": "What did the setting do to the twelve men?",
+    "choices": [
+     "The snow trapped them in the shul overnight.",
+     "The snow kept them home from shul.",
+     "The cold made them sick."
+    ],
+    "answer": "The snow trapped them in the shul overnight.",
+    "proof": [
+     "could not get home through the drifts."
+    ],
+    "slot": "where",
+    "label": "Setting?"
+   },
+   {
+    "q": "How did the place shape what they did?",
+    "choices": [
+     "They turned the shul into a home for Shabbos.",
+     "They walked home anyway.",
+     "They left the shul empty."
+    ],
+    "answer": "They turned the shul into a home for Shabbos.",
+    "proof": [
+     "slept on the benches in their coats."
+    ],
+    "slot": "who",
+    "label": "Choice?"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "Every screen has a picture. From the school art library: the old New York street (page 5), the steam engine (page 7), the Shabbos table (new story) and the bell on the dock (last story). New Pixabay photos (to add to the library) show the night, the fog and the things in the story: wet streets at night, a dark doorway, a gold pocket watch, the wide West, street lamps in fog, a bright lamp on a brick wall, handcuffs, a plain old sheet of paper (Jimmy's note), a brass compass (tip), a lit match (solved; not on the match page, so it does not give away that question) and a lantern (done). No photo shows the two men; the scenes with them are still on order (below).",
+  "orders": [
+   {
+    "id": "g7-twenty-doorway",
+    "mustShow": "New York about 1906, ten o'clock on a windy night: a tall policeman with a club on his beat slows beside a man leaning in the dark doorway of a closed hardware store; empty street, wet cobbles",
+    "band": "M68"
+   },
+   {
+    "id": "g7-twenty-match",
+    "mustShow": "Close-up in a dark doorway: a man strikes a match to read a gold pocket watch; the flame lights a square-jawed face with a small white scar near the right eyebrow",
+    "band": "M68"
+   },
+   {
+    "id": "g7-twenty-glare",
+    "mustShow": "Night drizzle: two men in overcoats, arm in arm, stop under the bright lit windows of a corner drug store and turn to look at each other's faces",
+    "band": "M68"
+   },
+   {
+    "id": "g7-twenty-note",
+    "mustShow": "Under a lit shop window at night, a man in a fine coat reads a small folded note, his hand trembling; a tall man in a long overcoat waits beside him",
+    "band": "M68"
+   }
+  ]
+ },
+ "credits": [
+  "Story: After Twenty Years by O. Henry (1906, public domain), adapted and lightly shortened in the Tashbar library (C68.ST6.01).",
+  "Pictures: Tashbar art library, made for Tashbar Baltimore with an AI image tool, owned by the school; moon, snowy tree and steam engine: art library photos."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Setting and plot improve with many short scenes: a daily round of 'what does this place or weather make the character do?' with proof taps."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 6, 13 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, tonight's date said as a conclusion.",
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
+  ]
+ }
+}

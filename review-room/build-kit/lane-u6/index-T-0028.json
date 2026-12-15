@@ -1,0 +1,145 @@
+{
+ "job": "T-0028",
+ "file": "lessons/T-0028.json",
+ "subject": "Reading",
+ "grade": "7",
+ "unit": "Grade 7 · Whose View?",
+ "kind": "Story Case",
+ "title": "Whose View? Two brothers and Zeidy's house",
+ "from1": "READ.LIT.L08.02 “Whose View?”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Story Case on how an author builds and contrasts characters' points of view (RL.7.6). He reads a whole story told in turns: Nachum feels Zeidy's house sale as a loss, Shuey as good news, and a last part inside Zeidy's head tells the reader a secret neither boy knows. On each page he picks a view and taps the thoughts, words or actions that prove it. Then a new two-view story with help (the late bus) and a last story alone (the cholent on Erev Shabbos).",
+ "changes": [
+  "One whole story, told in turns by each character, so the contrast is built into the reading, not into a worksheet.",
+  "Watch me first: the guide shows how the name at the top tells whose head we are in, and proves Nachum's view.",
+  "Every question is pick and prove. One needs two proof spots (Nachum's thought and Bubby's lamp).",
+  "Adds the Grade 7 step 1.0 only touched in one question: what the reader knows that a character does not (Zeidy's secret).",
+  "A miss gives a pointed hint for that page.",
+  "New case and an unseen last story, with the picture shown only after he answers. Tomorrow's check: two brothers and a snow day.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 6 page (a narrator's view of Hillel changes; classroom picture shown after he answers).",
+  "v2: every practice question (7) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the new case).",
+  "v2: a build-the-because scene before the solved screen: how Nachum sees the sale, with 'every object up there was a door into another year' as proof.",
+  "v2: hook cut to 40 words or fewer; wrong choices rewritten to be about things on the page and lengthened so the right choice is not the longest most of the time.",
+  "v2: Zeidy's secret, Nachum's change and Pinchas's look said as conclusions, not in the proof's own words."
+ ],
+ "kept": [
+  "Same skill and place on the path (Grade 7, unit 'Whose View?').",
+  "1.0's good moves: the same moment felt differently by two characters; prove each view with the character's own words; ask what the reader knows that a character does not.",
+  "1.0's warning that silence and actions are clues too (Shuey's face falls; Nachum closes the car door slowly)."
+ ],
+ "open": [
+  "1.0 was looked at from its source only (src/CoreDataC68H1.html). No 1.0 screenshots were taken.",
+  "1.0 used The Button on Dovi's Jacket (C68.POL.06), which T-0005 already uses. A new story was written so each book stays in one lesson. A reviewer may prefer to bring the 1.0 story back.",
+  "The story, case, last story and tomorrow's story were written for this lesson; a reviewer should read them.",
+  "No pictures were made for this story. Three are on order: g7-zeidy-sale-sign, g7-zeidy-attic-bench, g7-zeidy-lamp-window.",
+  "Grade 6-8 typed sentence: waits on a player change."
+ ],
+ "before": {
+  "teach": {
+   "text": "A one-bite lesson: a 'watch' card with five steps about Mama's and Tatty's worries over the polio shot, read as a single scene.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "He reads The Button on Dovi's Jacket, then drags four view cards into a story map (Mama at first, Tatty at first...).",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "A 'Mistake Detective' card: silence is not 'not caring'. Short 'how' hints on each card.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "Sort, match, one proof tap and a fill-in, all on the same story he just read.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0028-after-teach.png",
+   "note": "Watch me: the guide reads Nachum's part, lights up the feeling only he can have, his memories of the house, and his thought about 'only a house', then fills 'One sees'."
+  },
+  "practice": {
+   "note": "He reads Shuey's part, picks how Shuey sees the sale compared with Nachum, and taps the proof."
+  },
+  "miss": {
+   "note": "A wrong pick or tap gets a hint tied to the page: 'Find what Shuey thinks the move will mean for him, week after week.'"
+  },
+  "check": {
+   "img": "shots/T-0028-after-check.png",
+   "note": "Last story, alone: Mendy loves the smell of the cholent while his father worries it is burning. He proves each view and what the reader knows that the father does not."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 had the right idea (two views of one moment, proved with words) but as cards about one scene. v1 has him read a whole story built in turns, prove each view page by page, and add the Grade 7 step: what the reader knows that the characters do not. It is a fair Grade 7 lesson. It needs three pictures and a read of the new story before 2.0.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What this grade needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes, two views (RL.7.6)",
+     "Yes, the grade's skill",
+     "Tell how an author develops and contrasts characters' points of view (RL.7.6)"
+    ],
+    [
+     "Teaching",
+     "A five-step card",
+     "Watch me on page 1, then a tip",
+     "Show the move once"
+    ],
+    [
+     "Reading",
+     "One story, read once, then cards",
+     "A 6-part story, about 600 words",
+     "Real grade-level text"
+    ],
+    [
+     "Proof",
+     "One proof tap",
+     "Every answer, tap the exact words",
+     "Cite text evidence"
+    ],
+    [
+     "Alone at the end",
+     "Cards on the same story",
+     "New case + unseen last story",
+     "Show it on a new text"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Each view has to be picked in other words and proved with the exact words. The checker found 0 of 10 questions that can be answered by word-matching.",
+     "The last story adds a third view: what only the reader knows."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 15 minutes."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Grade 6 T-0027 (one narrator's view), Grade 7 this lesson (two views side by side), Grade 8 T-0029 (the gap between the audience and the characters: dramatic irony)."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Story, case, last story and next-day story: written for this lesson (Tashbar originals).",
+     "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school), and library photos, used in place of pictures not yet made."
+    ]
+   }
+  ]
+ }
+}

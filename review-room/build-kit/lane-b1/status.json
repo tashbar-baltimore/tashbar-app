@@ -1,0 +1,10 @@
+{
+ "lane": "b1",
+ "jobs": {
+  "T-0047": "done",
+  "T-0048": "done",
+  "T-0049": "done",
+  "T-0050": "done"
+ },
+ "note": "All four built, checks PASS, shots in lane shots/ and shots/T-00xx-after-{teach,check}.png; index entries in lane, merged."
+}

@@ -1,0 +1,147 @@
+{
+ "job": "T-0031",
+ "file": "lessons/T-0031.json",
+ "subject": "Reading",
+ "grade": "3",
+ "unit": "3.4 Read to Learn",
+ "kind": "Story Case",
+ "title": "How the parts link: Why Do Leaves Change Color?",
+ "from1": "New for 2.0 (1.0 has no Grade 3 lesson for this)",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "ladder": "How texts are built · Grade 3",
+ "summary": "NEW Grade 3 step of the “How texts are built” ladder. He reads a whole library article, Why Do Leaves Change Color?, and finds how each part links to the next: a cause (so, that is why), an order (little by little, at last) or a compare (a leaf is like a little kitchen). He sees the article start with a question and end back at the kitchen. Then a new article on maple seeds with help, and one on bears alone.",
+ "changes": [
+  "New lesson: fills the Grade 3 gap between Text Tools (Grade 2) and Pick the Organizer (Grade 4).",
+  "A whole real article, in order, with its own words.",
+  "Three kinds of links, each found and proved: cause, order, compare.",
+  "A trap: red maples are NOT a hiding color; trapped sugar makes the red.",
+  "How the start and end link: the opening question, and the kitchen that comes back at the end.",
+  "New case with help (maple seeds), last case alone (bears), tomorrow a new text (cranes).",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 2 page (use headings to find where a pond turtle stays in winter; turtle picture shown after he answers).",
+  "v2: every practice question (10) has a twin, a new short text he does alone after two misses (hail, snow, a snowman, a cracked rock, a squirrel's nuts, a bean seed, a class garden, a baby bird, a dandelion seed, a duck); two twins scenes (after the article, and after the new case).",
+  "v2: a build-the-because scene before the solved screen: why leaves turn yellow and orange, with 'colors that were hiding in the leaf all summer long' as proof.",
+  "v2: hook and one pickHint cut to 20 words or fewer; hints that pointed at the proof line ('Tap it') now teach the move.",
+  "v2: wrong choices lengthened or rewritten about things on the page, and long right answers shortened, so the right choice is not the longest most of the time (also in tomorrow's check); summer green, the wall and the kitchen link said as conclusions."
+ ],
+ "kept": [
+  "The link words from 1.0's Grade 4 organizer lesson (because, so, first, then, like), started a year earlier."
+ ],
+ "open": [
+  "New lesson: there is no 1.0 lesson to compare.",
+  "Placement on the path is a first guess (after the Grade 3 main idea lessons). The curriculum team should set it.",
+  "The case, check and tomorrow texts were written for this lesson; a person should check them.",
+  "He proves by tapping, not by writing the link in his own words."
+ ],
+ "before": {
+  "teach": {
+   "text": "1.0 has no Grade 3 lesson that teaches how sentences and parts of a text link together (cause, order, compare). Grade 3 goes from main idea lessons straight to Grade 4 Pick the Organizer.",
+   "note": "New for 2.0: nothing to compare."
+  },
+  "practice": {
+   "text": "1.0 has no Grade 3 lesson that teaches how sentences and parts of a text link together (cause, order, compare). Grade 3 goes from main idea lessons straight to Grade 4 Pick the Organizer.",
+   "note": "New for 2.0: nothing to compare."
+  },
+  "miss": {
+   "text": "1.0 has no Grade 3 lesson that teaches how sentences and parts of a text link together (cause, order, compare). Grade 3 goes from main idea lessons straight to Grade 4 Pick the Organizer.",
+   "note": "New for 2.0: nothing to compare."
+  },
+  "check": {
+   "text": "1.0 has no Grade 3 lesson that teaches how sentences and parts of a text link together (cause, order, compare). Grade 3 goes from main idea lessons straight to Grade 4 Pick the Organizer.",
+   "note": "New for 2.0: nothing to compare."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0031-after-teach.png",
+   "note": "Watch me, once: “a leaf is like a little kitchen” is a compare; “chlorophyll is what makes a leaf look green” is a cause."
+  },
+  "practice": {
+   "note": "He picked how the article begins (with a question) and tapped the proof."
+  },
+  "miss": {
+   "note": "A wrong pick. The hint: look at the very last line. What kind of sentence is it?"
+  },
+  "check": {
+   "img": "shots/T-0031-after-check.png",
+   "note": "Last article alone (bears): a cause, a compare and the last step. No hints; the picture shows after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "New lesson. It teaches RI.3.8 on a real article, with three kinds of links and a fair trap. It is a fair Grade 3 lesson. Before 2.0: set its place on the path, and a person should check the new texts.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What the grade needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "No lesson",
+     "Yes: find and prove the link between sentences and parts",
+     "Describe the logical connection between sentences and paragraphs (RI.3.8)"
+    ],
+    [
+     "Reading",
+     "—",
+     "About 360 words: a whole library article, a new case and a last case",
+     "Grade 3 nonfiction"
+    ],
+    [
+     "Questions",
+     "—",
+     "13, plus 2 tomorrow",
+     "Enough to learn and to prove it"
+    ],
+    [
+     "Tempting wrong answers",
+     "—",
+     "Every pick has one (red was hiding? the green just went darker?)",
+     "Tell the real link from a near one"
+    ],
+    [
+     "Proof he can do it alone",
+     "—",
+     "3 questions on a new text, no hints, first try scored",
+     "An unseen text, and a next-day check"
+    ],
+    [
+     "Time",
+     "—",
+     "About 14 minutes",
+     "A real lesson"
+    ],
+    [
+     "Pictures",
+     "—",
+     "Library pictures (maple leaves, fall street, seeds, bear)",
+     "Library first"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. He must say what KIND of link it is and prove it; two pages need two proofs."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 14 minutes. If reviewers want more, add a second article page from the case text."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Grade 2: text tools (T-0030). Grade 3: links between parts (this lesson). Grade 4: the plan of a whole text (T-0032)."
+    ]
+   }
+  ]
+ }
+}

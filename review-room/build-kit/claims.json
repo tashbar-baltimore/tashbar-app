@@ -1,0 +1,418 @@
+{
+ "note": "Which library texts each lesson uses. Claim a text here before building, so lessons do not collide.",
+ "claims": {
+  "T-0001": {
+   "title": "The Bear on the Stairs",
+   "texts": [
+    "F.G2.03.1",
+    "F.G2.03.2",
+    "F.G2.03.3"
+   ],
+   "also": []
+  },
+  "T-0002": {
+   "title": null,
+   "texts": [],
+   "also": []
+  },
+  "T-0003": {
+   "title": "The Shabbos Street Club and the Clock Tower Mystery",
+   "texts": [
+    "C23.B2.01",
+    "C23.B2.02",
+    "C23.B2.03"
+   ],
+   "also": []
+  },
+  "T-0004": {
+   "title": "Shabbos at the Lighthouse",
+   "texts": [
+    "C45.B5.01",
+    "C45.B5.02"
+   ],
+   "also": [
+    "C45.B4.01 (The Map in Zeidy's Attic), new case"
+   ]
+  },
+  "T-0005": {
+   "title": "The Button on Dovi's Jacket",
+   "texts": [
+    "C68.POL.06"
+   ],
+   "also": []
+  },
+  "T-0006": {
+   "title": "Lost on the Ridge Trail",
+   "texts": [
+    "C45.B2.01",
+    "C45.B2.02"
+   ],
+   "also": []
+  },
+  "T-0007": {
+   "title": "The Beacon and the Locked Archive, chapter 1: The Key on the Red String",
+   "texts": [
+    "C68.W1.01"
+   ],
+   "also": []
+  },
+  "T-0008": {
+   "title": "The Gemach on Linden Street (The Beacon feature)",
+   "texts": [
+    "C68.MON.03",
+    "C68.MON.04 (Eli's column, part)"
+   ],
+   "also": []
+  },
+  "T-0009": {
+   "title": "Shaul Can Draw",
+   "texts": [
+    "F.G2.01.1",
+    "F.G2.01.2",
+    "F.G2.01.3"
+   ],
+   "also": []
+  },
+  "T-0010": {
+   "title": "The Turtle in the Puddle",
+   "texts": [
+    "F.G2.08.1",
+    "F.G2.08.2",
+    "F.G2.08.3"
+   ],
+   "also": []
+  },
+  "T-0011": {
+   "title": "Binyamin's Hardest Game",
+   "texts": [
+    "C45.FL4.07"
+   ],
+   "also": [
+    "The Friday Tray and The Sukkah Lantern: short Glen Avenue stories from the 1.0 lesson files (src/CoreDataC454.html, src/CoreDataC455.html), shortened to fit one page"
+   ]
+  },
+  "T-0012": {
+   "title": "The Siddur on the Bus",
+   "texts": [
+    "c45_siddur (src/CoreDataC454.html)"
+   ],
+   "also": [
+    "One Promised Hour, The Missing Key and The Flat Tire, Glen Avenue stories from the same 1.0 file, shortened to one page"
+   ]
+  },
+  "T-0013": {
+   "title": "The Long Way Home",
+   "texts": [
+    "C68.ST6.02"
+   ],
+   "also": []
+  },
+  "T-0014": {
+   "title": "The Clock on Lombard Street",
+   "texts": [
+    "C68.CLK.01"
+   ],
+   "also": []
+  },
+  "T-0015": {
+   "title": "The Long Way to the Chasuna",
+   "texts": [
+    "C68.JRN.01"
+   ],
+   "also": []
+  },
+  "T-0016": {
+   "title": "The Badge on the Ledge",
+   "texts": [
+    "F.G2.09.1",
+    "F.G2.09.2",
+    "F.G2.09.3"
+   ],
+   "also": []
+  },
+  "T-0017": {
+   "title": "The Shabbos Street Club and the Clock Tower Mystery",
+   "texts": [
+    "C23.B2.04",
+    "C23.B2.05",
+    "C23.B2.06"
+   ],
+   "also": []
+  },
+  "T-0018": {
+   "title": "The Missing Esrog, Chapter 1: Inside the Silver Box",
+   "texts": [
+    "C45.FL4.01"
+   ],
+   "also": [
+    "The Wind Alarm, The Cup Tower, The Empty Seat and Avrumi's Map: short stories written for this lesson from 1.0's own Trait Detective examples (Dovid's wind alarm, Gavriel saves a seat, Avrumi checks his map twice)"
+   ]
+  },
+  "T-0019": {
+   "title": "The New Partners (a play)",
+   "texts": [
+    "C45.FL5.08"
+   ],
+   "also": [
+    "Zeidy and Nachum, and Levi and Ari: 1.0's own Changed by Each Other examples, written out as short stories",
+    "The Watch and the Flashlight, and The Garden Plan: short stories written for this lesson"
+   ]
+  },
+  "T-0020": {
+   "title": "The Letter in the Archive",
+   "texts": [
+    "C68.CODE.06"
+   ],
+   "also": []
+  },
+  "T-0021": {
+   "title": "After Twenty Years",
+   "texts": [
+    "C68.ST6.01"
+   ],
+   "also": []
+  },
+  "T-0022": {
+   "title": "The Missing Proofs",
+   "texts": [
+    "C68.MYS.01"
+   ],
+   "also": []
+  },
+  "T-0023": {
+   "title": "The Robot Rabbit",
+   "texts": [
+    "F.G2.05.1",
+    "F.G2.05.2",
+    "F.G2.05.3"
+   ],
+   "also": []
+  },
+  "T-0024": {
+   "title": "Why Chaim Was Late",
+   "texts": [
+    "C23.ST.02"
+   ],
+   "also": []
+  },
+  "T-0025": {
+   "title": "Lost on the Ridge Trail",
+   "texts": [
+    "C45.B2.08",
+    "C45.B2.09"
+   ],
+   "also": []
+  },
+  "T-0026": {
+   "title": "Shabbos at the Lighthouse",
+   "texts": [
+    "C45.B5.09"
+   ],
+   "also": []
+  },
+  "T-0027": {
+   "title": "The Boy at the Back of the Bus",
+   "texts": [
+    "original"
+   ],
+   "also": []
+  },
+  "T-0028": {
+   "title": "Zeidy's House",
+   "texts": [
+    "original"
+   ],
+   "also": []
+  },
+  "T-0029": {
+   "title": "Thursday (a play in six scenes)",
+   "texts": [
+    "original"
+   ],
+   "also": []
+  },
+  "T-0030": {
+   "title": "Birds at the Feeder",
+   "texts": [
+    "W13.BIRD.01"
+   ],
+   "also": []
+  },
+  "T-0031": {
+   "title": "Why Do Leaves Change Color?",
+   "texts": [
+    "W13.LEAF.01"
+   ],
+   "also": []
+  },
+  "T-0032": {
+   "title": "Desert articles",
+   "texts": [
+    "C45.DES.01",
+    "C45.DES.02",
+    "C45.DES.03",
+    "C45.DES.04",
+    "C45.DES.05"
+   ],
+   "also": []
+  },
+  "T-0037": {
+   "title": "Rain on the Sukkah: a story and a poem",
+   "texts": [
+    "F.G1.08 Rain on the Sukkah (story)",
+    "F.PO.01 Rain on the Sukkah (poem)"
+   ],
+   "also": []
+  },
+  "T-0038": {
+   "title": "Two texts about barn owls",
+   "texts": [
+    "Barn Owls (original)",
+    "How an Owl Hunts in the Dark (original)"
+   ],
+   "also": []
+  },
+  "T-0039": {
+   "title": "December 17, 1903: Two Accounts",
+   "texts": [
+    "c45_avtwo1903 (src/CoreDataC4511.html)"
+   ],
+   "also": [
+    "The Glider Contest: Two Accounts (c45_avglide, same file), the 1.0 check passage"
+   ]
+  },
+  "T-0044": {
+   "title": "The Backyard Campout",
+   "texts": [
+    "F.G2.07.1",
+    "F.G2.07.2",
+    "F.G2.07.3"
+   ],
+   "also": []
+  },
+  "T-0045": {
+   "title": "The Shabbos Street Club and the Missing Map",
+   "texts": [
+    "C23.B1.01",
+    "C23.B1.02"
+   ],
+   "also": []
+  },
+  "T-0046": {
+   "title": "Three Grade 4 poems: If I Could Fly, Bridges, Campfire Night",
+   "texts": [
+    "C45.FL4.17",
+    "C45.FL4.19",
+    "C45.FL4.14"
+   ],
+   "also": []
+  },
+  "T-0047": {
+   "title": "Shabbos at the Lighthouse, chapter 3: Erev Shabbos at Sea",
+   "texts": [
+    "C45.B5.03"
+   ],
+   "also": [
+    "new case and check stories written for this lesson from 1.0's own sayings (cold feet, break the ice, actions speak louder than words)"
+   ]
+  },
+  "T-0048": {
+   "title": "When Mountains Breathe Fire (The Restless Earth article)",
+   "texts": [
+    "S.LAND6.02"
+   ],
+   "also": [
+    "new case and check texts written for this lesson from 1.0's own lines (the wind whispered, the wind howled, the stairs groaned)"
+   ]
+  },
+  "T-0049": {
+   "title": "After the Water (poem) and The Day the Dam Broke (article)",
+   "texts": [
+    "C68.DIS.06",
+    "C68.DIS.01"
+   ],
+   "also": [
+    "new case and check texts written for this lesson from 1.0's own lines (my backpack weighs a ton, I hiked a thousand miles, the wind tugged at our tent)"
+   ]
+  },
+  "T-0050": {
+   "title": "The Last Edition (speech) and Proved and Guessed (a scene)",
+   "texts": [
+    "C68.SP.01",
+    "C68.FL6.01"
+   ],
+   "also": [
+    "new case and check texts written for this lesson from 1.0's own lines (What lovely weather, the baker and the dough, the math book's problems, Great start to the trip, a Dovid and Golyas match, the patience of Hillel)"
+   ]
+  },
+  "T-0033": {
+   "title": "The Great Baltimore Fire: a play and a poem",
+   "texts": [
+    "C45.FL5.16",
+    "C45.FL5.18",
+    "C45.FL5.15",
+    "C45.FL4.05"
+   ],
+   "also": [
+    "C45.FL5.15 Footprints on the Moon (first three stanzas, new case)",
+    "C45.FL4.05 Desert Night (last case, alone)"
+   ]
+  },
+  "T-0034": {
+   "title": "The Ground Is Moving (The Beacon, The Restless Earth)",
+   "texts": [
+    "S.LAND6.03",
+    "C68.DIS.04",
+    "C68.POL.02"
+   ],
+   "also": [
+    "C68.DIS.04 Buildings That Bend (first paragraph, new case)",
+    "C68.POL.02 The Machine That Breathed (first two paragraphs, last case)"
+   ]
+  },
+  "T-0035": {
+   "title": "The Polio Pioneers: The Biggest Test in History",
+   "texts": [
+    "C68.POL.04",
+    "C68.POL.03",
+    "C68.CODE.01"
+   ],
+   "also": [
+    "C68.POL.03 Two Doctors, Two Answers: opening lines of its sections, last case alone",
+    "C68.CODE.01 Three Letters Down: opening lines of its sections, new case with help"
+   ]
+  },
+  "T-0036": {
+   "title": "Report: Why the Bridge Fell, and Two Cities and the 1918 Flu",
+   "texts": [
+    "C68.DIS.05",
+    "C68.DIS.02",
+    "C68.MON.01",
+    "C68.MON.02",
+    "C68.DIS.03"
+   ],
+   "also": [
+    "C68.MON.01 From Barter to Coins and C68.MON.02 How a Bank Lends: opening paragraphs, new case with help",
+    "C68.DIS.03 Hurricane Ready: parts of its sections, last case alone"
+   ]
+  },
+  "T-0051": {
+   "title": "The Pull of the Moon",
+   "texts": [
+    "S.SKY4.03"
+   ],
+   "also": [
+    "new case and check texts written for this lesson from 1.0's own signal-word lines (the shul pipe that froze)"
+   ]
+  },
+  "T-0052": {
+   "title": "Dear Zeidy, from Camp",
+   "texts": [
+    "C45.FL4.15"
+   ],
+   "also": [
+    "new case and check texts written for this lesson from 1.0's own fix-up lines (Zeidy's bees, the lighthouse keeper)"
+   ]
+  }
+ }
+}

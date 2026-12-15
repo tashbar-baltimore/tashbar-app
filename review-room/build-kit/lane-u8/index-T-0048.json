@@ -1,0 +1,153 @@
+{
+ "job": "T-0048",
+ "file": "lessons/T-0048.json",
+ "subject": "Reading",
+ "grade": "6",
+ "unit": "Grade 6 · Reading Vocabulary",
+ "kind": "Story Case",
+ "title": "Word Feelings and Tone: how strong words set the mood",
+ "from1": "READ.VOC.L07.06 “The Wind Whispered”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "summary": "Grade 6 step of the “Words and language” ladder. He reads the whole Beacon article When Mountains Breathe Fire and fills a word-feelings file: magma that waits, lava that oozes, volcanoes that give. New for Grade 6: the feeling a word carries (connotation), how strong words set the tone, and the word where the tone turns. Then a new story with help, and a last story alone.",
+ "changes": [
+  "He hears word feelings inside a whole real article, not single lines.",
+  "New for Grade 6: connotation (ooze or explode, flattened or hurt) and tone, built on Grade 5's personification.",
+  "He finds where the tone turns (Yet volcanoes also give: from danger to hope).",
+  "Every question is pick and prove.",
+  "Watch me uses 1.0's own lines (the breeze whispered, the wind howled, the stairs groaned), once.",
+  "The last check is a story he has never seen, no hints: what a word shows, the tone, and which word would flip it.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 5 page (the old bus coughed up the hill: what coughed adds; bus picture shown after he answers).",
+  "v2: every practice question (10) has a twin, a new short text he does alone after two misses (flour that exploded, a crouching cat, trickling honey, a smashed bridge, smoke like a dirty blanket, a fire that raced, a shul basement flood with Yet, two fire-drill headlines, a shrieking kettle, a sunny morning); two twins scenes (after the article, and after the alarm-clock case).",
+  "v2: a build-the-because scene before the solved screen: how the article's tone turns from danger to hope, with the same-fire line as proof.",
+  "v2: the flattened-forests hint no longer quotes its proof; wrong choices rewritten to be about things on the page (a cork rising, the ash cloud, the diggers, Abba's car, Zeidy's tea), one of them real but weaker; right choices no longer the longest in most questions."
+ ],
+ "kept": [
+  "The same skill and path place (after READ.VOC.L07.05 Thrifty or Stingy?).",
+  "1.0's big idea: the verb sets the mood (whispered feels calm, howled feels wild).",
+  "1.0's examples: the old stairs groaned, the alarm clock screamed, the old car coughed, the flowers drank the rain."
+ ],
+ "open": [
+  "1.0 drills naming personification (sort, Mistake Detective); v1 keeps that to Grade 5 and puts the time on word feeling and tone.",
+  "The article is a science text; a reviewer may want a story for RL.6.4. No unused Grade 6 story in the library fits (the Grade 6 stories have their own lessons).",
+  "Six of the article's sentences are longer than 22 words; they are left in its own words.",
+  "The article has no pictures of its own; library and new photos stand in.",
+  "The Mount St. Helens photo was saved from a 600-pixel copy (the full-size file could not be downloaded here).",
+  "The alarm clock, garden and stairs stories were written for this lesson and need a fairness check.",
+  "Grade 6-8 typed sentence: waits on a player change.",
+  "v2 twins were written for this lesson and need a fairness check."
+ ],
+ "before": {
+  "teach": {
+   "text": "A notice hook (The old stairs groaned under Zeidy's feet), a sort (personification or not), a match (The alarm clock screamed: the alarm rang loudly), a calm-or-wild sort, a Who's right? (Akiva laughed is not personification) and a teach-it-back.",
+   "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+  },
+  "practice": {
+   "text": "Mistake Detective sort, a fill-in (the breeze ___ through the sukkah), build a sentence from tiles (The tired old bus groaned up the hill), order the three spotting steps.",
+   "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+  },
+  "miss": {
+   "text": "A fixed how-to line for each item (for example: Gentle night, gentle human action).",
+   "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+  },
+  "check": {
+   "text": "No separate check: the last practice item (put the spotting steps in order) ends the lesson.",
+   "note": "From the 1.0 source (src/CoreDataG7.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0048-after-teach.png",
+   "note": "Watch me, once: the breeze whispered feels calm; the same wind howled feels wild; the stairs groaned feel old and heavy. One word sets the tone."
+  },
+  "practice": {
+   "note": "Yet volcanoes also give: he picks how the tone turns (from danger to hope) and taps the line that shows both sides of the fire."
+  },
+  "miss": {
+   "note": "He picked the wrong feeling for waits. The hint: someone who waits is getting ready for something. Read what the gas does while the magma waits."
+  },
+  "check": {
+   "img": "shots/T-0048-after-check.png",
+   "note": "Last story, alone: the thirsty garden drank the rain and the sun smiled. What drank shows, the tone, and which line would make the rain scary. No hints, the picture hidden until he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught that the verb sets the mood, with good examples, but in single lines and with no check he does alone. v1 has him hear word feelings and tone through a whole article, find where the tone turns, prove it, and then do it alone on a new story. Ready for review.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 6 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Partly: spotting personification, one calm-or-wild sort",
+     "Yes: word feeling and tone through a whole text",
+     "The impact of a word choice on meaning and tone (RL.6.4, L.6.5c)"
+    ],
+    [
+     "Reading",
+     "Single lines",
+     "About 800 words: a whole article plus 2 new stories",
+     "A whole Grade 6 text"
+    ],
+    [
+     "Questions",
+     "Sorts, a fill-in, tiles, an order",
+     "13 questions, all pick and prove",
+     "Each feeling proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "None",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 8 minutes",
+     "About 16 minutes",
+     "One Grade 6 lesson"
+    ],
+    [
+     "Pictures",
+     "Emoji and one scene",
+     "Library and new photos on every screen",
+     "Pictures that show each page"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Each question asks for a feeling, not a definition, and the last article page asks him to compare two headlines."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 16 minutes by the checker (804 words at 115 a minute, 15 questions)."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 Clue Spotter, G3 Literal or Not, G4 As Brave as a Lion, G5 What the Saying Means, G6 The Wind Whispered (this), G7 sound and word choice, G8 irony, puns and allusion."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Article: When Mountains Breathe Fire (Tashbar original).",
+     "Pictures: art library (Pixabay, school-made), USGS (CC0), Pixabay; licences in art/CATALOG.md.",
+     "Watch me lines from 1.0. New stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+[
+ {
+  "old_text": "body=`<div class=\"kbody one\"><div><h3 class=\"ktitle\">${esc(s.say)}</h3><div class=\"tips\">",
+  "new_text": "body=`<div class=\"kbody${art?' pictip':' one'}\">${art}<div><h3 class=\"ktitle\">${esc(s.say)}</h3><div class=\"tips\">"
+ },
+ {
+  "old_text": "body=`<div class=\"kbody one solved\"><div class=\"bigcase\"><div class=\"stamp\">",
+  "new_text": "body=`<div class=\"kbody ${art?'picend':'one'} solved\">${art}<div class=\"bigcase\"><div class=\"stamp\">"
+ },
+ {
+  "old_text": "body=`<div class=\"kbody one solved\"><div class=\"bigcase\"><span class=\"badge\">",
+  "new_text": "body=`<div class=\"kbody ${art?'picend':'one'} solved\">${art}<div class=\"bigcase\"><span class=\"badge\">"
+ },
+ {
+  "old_text": ".bigcase{position:relative;display:grid;gap:12px;max-width:640px;width:100%;margin-top:8px}",
+  "new_text": ".bigcase{position:relative;display:grid;gap:12px;max-width:640px;width:100%;margin-top:8px}\n.kbody.pictip .tip{font-size:22px}.kbody.pictip .tips{margin-top:14px}.kbody.picend{align-items:center;text-align:center}.kbody.picend .bigcase{justify-self:center}.kbody.picend .tip{text-align:start}.kbody.picend .art img,.kbody.pictip .art img{max-height:430px;width:auto;max-width:100%;margin:0 auto;object-fit:contain}"
+ },
+ {
+  "old_text": "let PLAN=null,LADDERS=[],INDEX=[],",
+  "new_text": "let ROOM=null;\nfunction jobHref(job){if(INDEX.find(x=>x.job===job))return '#'+job;const u=ROOM&&ROOM.links&&ROOM.links[job];return u?u+'#'+job:'#'+job}\nfunction jobReady(job){return !!(INDEX.find(x=>x.job===job)||(ROOM&&ROOM.links&&ROOM.links[job]))}\nlet PLAN=null,LADDERS=[],INDEX=[],",
+  "why": "room-per-skill links (2026-12-14)"
+ },
+ {
+  "old_text": "try{PLAN=await (await fetch('lessons/plan.json')).json()}catch(e){PLAN=null}",
+  "new_text": "try{PLAN=await (await fetch('lessons/plan.json')).json()}catch(e){PLAN=null}try{ROOM=await (await fetch('room.json')).json()}catch(e){ROOM=null}",
+  "why": "room-per-skill links (2026-12-14)"
+ },
+ {
+  "old_text": "${ld.steps.map(st=>{const it=INDEX.find(x=>x.job===st.job);return `<li>${it?`<a href=\"#${esc(st.job)}\">`:'<span>'}",
+  "new_text": "${ld.steps.map(st=>{const it=jobReady(st.job);return `<li>${it?`<a href=\"${esc(jobHref(st.job))}\">`:'<span>'}",
+  "why": "room-per-skill links (2026-12-14)"
+ },
+ {
+  "old_text": "    ${PLAN?planHTML():''}",
+  "new_text": "    ${ROOM&&ROOM.rooms?`<section class=\"ladder\"><h2 style=\"margin:0 0 4px\">${esc(ROOM.name||'Review rooms')}</h2><p class=\"note\" style=\"margin:0 0 12px\">Each skill has its own room. Open a room to play its lessons.</p><ol class=\"steps2\">${ROOM.rooms.map(r=>`<li>${r.url&&r.id!==ROOM.id?`<a href=\"${esc(r.url)}\">`:'<span>'}<b>${esc(r.name)}</b><span class=\"meta\">${r.id===ROOM.id?'you are here':r.url?'open the room':'coming soon'}</span>${r.url&&r.id!==ROOM.id?'</a>':'</span>'}</li>`).join('')}</ol></section>`:''}\n    ${PLAN?planHTML():''}",
+  "why": "room-per-skill links (2026-12-14)"
+ },
+ {
+  "old_text": "st.grades[g].filter(l=>l.job&&INDEX.find(x=>x.job===l.job)).length",
+  "new_text": "st.grades[g].filter(l=>l.job&&jobReady(l.job)).length",
+  "why": "room-per-skill links (2026-12-14)"
+ },
+ {
+  "old_text": "ls.map(l=>{const it=l.job&&INDEX.find(x=>x.job===l.job);return it?`<a class=\"pl ok\" href=\"#${esc(l.job)}\">",
+  "new_text": "ls.map(l=>{const it=l.job&&jobReady(l.job);return it?`<a class=\"pl ok\" href=\"${esc(jobHref(l.job))}\">",
+  "why": "room-per-skill links (2026-12-14)"
+ },
+ {
+  "old_text": "else if(s.type==='rule'){const added=P.step>0;say=s.lines.join(' ')+(added?' '+s.to:'');\n    body=`<div class=\"kbody one\"><div><p class=\"kick\">New this week</p>",
+  "new_text": "else if(s.type==='rule'){const added=P.step>0;say=s.lines.join(' ')+(added?' '+s.to:'');\n    const rp=added?s.picTo:s.pic,ra=rp?`<div class=\"art\"><img src=\"pics/${esc(rp)}.webp\" alt=\"${esc(added?(s.altTo||''):(s.alt||''))}\"></div>`:'';\n    body=`<div class=\"kbody ${ra?'picrule':'one'}\">${ra}<div><p class=\"kick\">New this week</p>",
+  "why": "T-0002 rule screen: show s.pic (picture of the start word, e.g. cap) before the quiet e is added, and s.picTo (if set) after; picture left, words right, capped height, stacks on phone (2026-12-14, w6)"
+ },
+ {
+  "old_text": ".kbody.one{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}",
+  "new_text": ".kbody.one{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}\n.kbody.picrule{align-items:center}.kbody.picrule .art img{max-height:320px;width:auto;max-width:100%;margin:0 auto;object-fit:contain}",
+  "why": "CSS for the rule picture (capped height) (2026-12-14, w6)"
+ },
+ {
+  "old_text": "const answeredAll=s.asks?(P.ask>=s.asks.length-1&&['right','show','checked'].includes(P.state)):true;",
+  "new_text": "const answeredAll=s.asks?(P.ask>=s.asks.length-1&&['right','show','checked'].includes(P.state)):s.ask?['right','show','checked'].includes(P.state):true;",
+  "why": "picAfter also hides the picture on a one-question screen until he answers (2026-12-14)"
+ }
+]

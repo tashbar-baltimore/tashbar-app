@@ -1,0 +1,138 @@
+{
+ "job": "T-0012",
+ "file": "lessons/T-0012.json",
+ "subject": "Reading",
+ "grade": 5,
+ "unit": "5.2 Theme and summary",
+ "kind": "Story Case",
+ "title": "Sum It Up: a summary that ends with the theme",
+ "from1": "READ.LIT.L06.05 “Summary with a Theme”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-13",
+ "summary": "Grade 5 step of the theme ladder. He reads the whole of “The Siddur on the Bus” and builds a summary on the case card (Somebody wanted, but; so, then; theme). Each ask: pick the best summary part, then tap the sentence that proves it. Two case stories, an unseen check, and tomorrow's unseen check.",
+ "changes": [
+  "He reads a whole story and two case stories (about 570 words), not tiles.",
+  "Every ask is pick-and-prove: choose the best summary or theme, then tap the proving sentence.",
+  "Wrong choices are the real traps: too-small details, wrong order, a topic in place of a theme.",
+  "An unseen check and a next-day check.",
+  "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 4 page (what did Shaul learn? spelling bee picture shown after he answers).",
+  "v2: every practice question (8) has a twin, a new short text he does alone after two misses; two twins scenes (after the siddur story, and after the two case stories).",
+  "v2: a build-the-because scene before Summed up: why getting the siddur back meant so much to Reb Mordechai, with “My parents gave me this” as proof.",
+  "v2: wrong summaries made as long as the right one (long lists of small details, or of events out of order), wrong themes lengthened, and two right answers shortened, so the right choice is the longest in only 2 of 13 questions. The Missing Key summary no longer repeats the proof's words."
+ ],
+ "kept": [
+  "The same skill and place on the path (after Theme in a Poem).",
+  "1.0's Somebody-Wanted-But-So-Then frame and its rule: leave out small details, end with the theme.",
+  "1.0's own stories: The Siddur on the Bus, One Promised Hour, The Missing Key, The Flat Tire."
+ ],
+ "open": [
+  "Picture orders: core-c45-p-siddur-bus, core-c45-p-siddur-shul.",
+  "The bus picture shows a wallet on the seat, not a siddur.",
+  "Should he also write his own summary sentence? The player has no typed answer yet.",
+  "Reviewer: check the shortened 1.0 stories still read well."
+ ],
+ "before": {
+  "teach": {
+   "text": "Multiple choice on “The Siddur on the Bus”: best start for a summary, which detail is too small, which sentence adds the theme.",
+   "note": "From the 1.0 source (src/CoreDataC454.html). No screenshot."
+  },
+  "practice": {
+   "text": "Type the last frame word, sort details (belongs or too small), match frame words, build the summary from tiles in order, tap every sentence that belongs.",
+   "note": "From the 1.0 source (src/CoreDataC454.html). No screenshot."
+  },
+  "miss": {
+   "text": "A short hint line after a wrong choice; no proof step.",
+   "note": "From the 1.0 source (src/CoreDataC454.html). No screenshot."
+  },
+  "check": {
+   "text": "Three multiple-choice items: what a summary tells, “The bus was number 27” is too small, a summary ends with the theme.",
+   "note": "From the 1.0 source (src/CoreDataC454.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0012-after-teach.png",
+   "note": "Watch me, once: One Promised Hour, summed up with the frame, ending with the theme."
+  },
+  "practice": {
+   "note": "The Siddur on the Bus, page by page: pick the summary part, then tap the proving sentence."
+  },
+  "miss": {
+   "note": "A wrong pick or wrong tap gives a hint aimed at the trap (too small, out of order, topic not theme)."
+  },
+  "check": {
+   "img": "shots/T-0012-after-check.png",
+   "note": "An unseen story (the doorbell): pick the best summary and the theme, and prove them."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 had the right frame but only tiles and sorts on one story. v1 has him read whole stories and prove each summary part and the theme with a sentence. Checker PASS; played through with no errors.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 5 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: Somebody-Wanted-But-So-Then, end with theme",
+     "Yes, the same frame, used on a whole story",
+     "Summarize a text and determine a theme (RL.5.2)."
+    ],
+    [
+     "Reading",
+     "One short story; drag, sort and order tiles",
+     "About 570 words: a whole story, two case stories and an unseen check",
+     "Grade 5 stories read whole"
+    ],
+    [
+     "Proof",
+     "None: tiles and sorts",
+     "He picks the best summary part or theme, then taps the sentence that proves it",
+     "Quote accurately when explaining (RL.5.1)"
+    ],
+    [
+     "Traps",
+     "Big vs. small details",
+     "Too-small details, wrong order and topic-not-theme choices",
+     "Leave out minor details; end with the theme"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. The choices are all true to the story, so he must judge what is big enough and what is the lesson.",
+     "The frame is familiar from 1.0; the proof taps carry the level."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 13 minutes by the checker (566 words at 100 words a minute, plus 10 questions). Right for one Grade 5 lesson."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G4 what did he learn (T-0011), G5 summary with a theme (this), then theme across texts in G6–G8."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Story: The Siddur on the Bus (whole). The Flat Tire: a Tashbar original from src/CoreDataC455.html, shortened.",
+     "Bicycle photo: Pixabay Content License (art library).",
+     "Story: The Siddur on the Bus, a Tashbar original from the 1.0 lesson file (src/CoreDataC454.html).",
+     "One Promised Hour and The Missing Key: Tashbar originals from the same file, shortened.",
+     "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school). Bus seats photo: Pixabay Content License (art library)."
+    ]
+   }
+  ]
+ }
+}

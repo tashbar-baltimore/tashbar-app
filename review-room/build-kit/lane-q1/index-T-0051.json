@@ -1,0 +1,134 @@
+{
+ "job": "T-0051",
+ "file": "lessons/T-0051.json",
+ "subject": "Reading",
+ "grade": "4",
+ "unit": "Grade 4 · Reading Comprehension",
+ "kind": "Story Case",
+ "title": "Signal Words: how the moon article is built",
+ "from1": "READ.COMP.L05.14 “Signal Words”",
+ "version": 1,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "reviewer": "",
+ "summary": "Grade 4, Words and language room, beside T-0046. Builds on T-0046 As Brave as a Lion (how words work in a text) and T-0045 Literal or Not (the review page). He reads the whole library article The Pull of the Moon and fills a signal-word file: time order (a week later, then), cause and effect (that is why, because) and compare (but, too). Each ask: what do the signals show, then tap the sentence that proves it.",
+ "changes": [
+  "He meets signal words inside a whole real article, not single lines.",
+  "Every question is pick and prove; each practice ask has a twin text he does again after two misses.",
+  "Opens with a Grade 3 review page (literal or not).",
+  "Watch me uses 1.0's own shul pipe lines once: one signal of each kind, then what the part is built on.",
+  "Build-the-because scene: how the tides part is built, with the proving sentence.",
+  "A new case (the flooded creek) with help, then a last case alone (ice cubes), no hints, picture after he answers."
+ ],
+ "kept": [
+  "The same skill and path place (after READ.LIT.L05.06, before READ.COMP.L05.15).",
+  "1.0's three kinds of signal words: time, cause and effect, compare.",
+  "1.0's shul pipe lines (Because of the cold, As a result, Later, Unlike)."
+ ],
+ "open": [
+  "Five of the article's sentences are 20-25 words; they are left in the article's own words (checker WARN).",
+  "Review, twin, case, check and next-day texts were written for this lesson and need a fairness check.",
+  "The checker estimates about 20 minutes, at the top of the Grade 4 range.",
+  "The player's pics folder grew by 9 library files (8 copied, full-moon converted from .jpg); the 512-file limit is the lead's decision."
+ ],
+ "before": {
+  "teach": {
+   "text": "A notice hook (a photo of the frozen shul pipe: which small words will tell us why?), a compare chart of signal words (time, cause, compare), tap every cause-and-effect signal in two sentences, and a Who's right? about the cause after 'because of'.",
+   "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+  },
+  "practice": {
+   "text": "Build the cause-and-effect chain of the pipe page (with an extra card), match three sentences to time, cause or compare, and put three events in order with the time signals.",
+   "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+  },
+  "miss": {
+   "text": "Fixed 'how' lines (for example: Find the signal word in each sentence. When? Why? Alike or different?) and a why-question after each task.",
+   "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+  },
+  "check": {
+   "text": "No separate check on a new text: the lesson ends after the order task.",
+   "note": "From the 1.0 source (src/U_G4_READ_COMP.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0051-after-teach.png",
+   "note": "Watch me, once: Because of and As a result (cause), Later (time), Unlike (compare); most signals are cause, so the part tells why the pipe cracked."
+  },
+  "practice": {
+   "note": "That is why: he picks what sets a month's length (the moon's trip through its shapes), then taps the sentence before the signal."
+  },
+  "miss": {
+   "note": "Wrong pick: 'That is why is a cause signal. The cause is told just before it.' After two misses, a twin text comes back before the because scene."
+  },
+  "check": {
+   "img": "shots/T-0051-after-check.png",
+   "note": "Last case alone: ice cubes melt; cause, compare and time signals, no hints, the picture after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the three kinds of signal words with one short pipe story and sorting tasks, with no check on a new text. v1 has him read a whole Grade 4 article, say what its signals show, prove it, build the because, and then do it alone on a new text. DRAFT, not reviewed.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 4 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: name a signal word's kind",
+     "Yes, inside a whole article, and what it shows",
+     "Use signal words to see how a text is built (RI.4.5)"
+    ],
+    [
+     "Reading",
+     "One 7-sentence story",
+     "About 700 words: one article plus new short texts",
+     "A whole Grade 4 text"
+    ],
+    [
+     "Questions",
+     "A chain, a match, an order",
+     "9 questions, all pick and prove, each with a twin",
+     "Each answer proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "None",
+     "A new text: no hints",
+     "A text he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 8 minutes",
+     "About 20 minutes",
+     "One Grade 4 lesson"
+    ],
+    [
+     "Pictures",
+     "One photo",
+     "Library photos on every screen",
+     "Pictures that show each page"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Beside T-0046 (Grade 4, Words and language). Leads to T-0032 Pick the Organizer, which names how a whole text is built."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Article: The Pull of the Moon (Tashbar original, S.SKY4.03).",
+     "Pictures: the art library (licences in art/CATALOG.md).",
+     "Watch me lines from 1.0. Other short texts written for this lesson."
+    ]
+   }
+  ]
+ }
+}

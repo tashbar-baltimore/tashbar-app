@@ -1,0 +1,150 @@
+{
+ "job": "T-0032",
+ "file": "lessons/T-0032.json",
+ "subject": "Reading",
+ "grade": "4",
+ "unit": "4.5 Read to Learn",
+ "kind": "Story Case",
+ "title": "Pick the plan: Desert blueprints",
+ "from1": "READ.COMP.L05.16 “Pick the Organizer”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "ladder": "How texts are built · Grade 4",
+ "summary": "Grade 4 step of the “How texts are built” ladder. He reads parts of five library articles about the desert (flash floods, Negev farms, desert nights, camels, cacti) and tells how each part is built: time order, cause and effect, compare, or problem and solution. He picks the plan, then taps the words that prove it. One page has the clue word but, yet it is not a compare, so he learns to check what the whole part does.",
+ "changes": [
+  "Real paragraphs from five library articles instead of one-line made-up texts (Two Spinning Storms).",
+  "All four plans from the Grade 4 standard, each proved with the words that show it.",
+  "Clue words are a hint, not the answer: a but-trap page, and a compare page with no clue word.",
+  "Washes and wadis: two names for one thing are not a compare.",
+  "Watch me, once: a cause-and-effect chain in the flash flood article.",
+  "New case with help (a camel's feet), last case alone (cactus spines, picture after he answers), tomorrow a new text (baking matzah).",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (how a sentence links to the one before: Gavriel's bean splits open because of the water; sprout picture shown after he answers).",
+  "v2: every practice question (9) has a twin, a new short text he does alone after two misses (a pond, bee safety, a steep hill, pen and pencil, the first airplanes, city and farm nights, owls, an icy sidewalk, a duck's feet); two twins scenes (after the articles, and after the new case).",
+  "v2: a build-the-because scene before the solved screen: how the desert flood part is built (cause and effect), with 'When rain falls on it, the water cannot sink in.' as proof.",
+  "v2: hook cut to 30 words; hints that quoted or pointed at the proof line now teach the move.",
+  "v2: long right answers shortened and said as conclusions, and wrong choices lengthened, so the right choice is not the longest most of the time (also in tomorrow's check)."
+ ],
+ "kept": [
+  "Same skill and place on the path (after Text Structures).",
+  "The 1.0 clue words for each plan: first/next/finally; because/so; both/but/different; problem/fix.",
+  "The 1.0 Mistake Detective point: one clue word can fool you."
+ ],
+ "open": [
+  "1.0 was read from its source only (src/CoreDataC457.html). No 1.0 screenshots.",
+  "1.0's lesson ends with the organizer (Venn diagram, timeline). v1 names the plan but does not have him draw or fill an organizer. Should a fill-the-organizer step be added?",
+  "The desert articles have no pictures of their own; library photos are used. One picture order (Negev drip hoses).",
+  "One sentence (Drip, drip, drip …) was cut from the Simcha Blass paragraph to fit the Grade 4 page limit.",
+  "The desert articles may have their own lessons elsewhere in Grade 4; check for reuse."
+ ],
+ "before": {
+  "teach": {
+   "text": "Hook: “You would not carry soup in a net.” Then clue words for four organizers, and two worked examples on one-line texts (Two Spinning Storms → Venn diagram; A Snow Day in Baltimore → problem-solution boxes).",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "Match organizers to clue words, fill problem-solution boxes for a two-sentence snow-day text, and pick which boy chose the right organizer.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "After a miss, a one-line tip, e.g. “Is it steps, two things compared, or a problem and its fix?”",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "Mistake Detective sort: titles like “How a Cloud Forms → Timeline” marked right or mistake. The texts are titles only; he never reads a whole paragraph.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0032-after-teach.png",
+   "note": "Watch me, once: hard ground → water cannot sink in → water runs off. A cause-and-effect chain."
+  },
+  "practice": {
+   "note": "He picked cause and effect for the wadi part and tapped the proof: the storm water pours in and turns the path into a river."
+  },
+  "miss": {
+   "note": "A wrong pick (compare: a wash and a wadi). The hint: two names for one thing are not two things to compare."
+  },
+  "check": {
+   "img": "shots/T-0032-after-check.png",
+   "note": "Last case alone, on cactus spines: pick the plan, tap the clue word, and one detail. No hints; the picture shows after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the clue words but only on titles and one-line texts. v1 has him read real paragraphs and prove each plan, with traps where a clue word would fool him. It is a fair Grade 4 lesson. Before 2.0: decide whether to add a fill-the-organizer step, and check reuse of the desert articles.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What the grade needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Partly: match clue words and titles",
+     "Yes: name the plan of a real paragraph and prove it",
+     "Describe the structure of a text or part of a text (RI.4.5)"
+    ],
+    [
+     "Reading",
+     "One-line texts and titles",
+     "About 735 words: 8 paragraphs from 4 articles, a new case and a last case",
+     "Grade 4 nonfiction"
+    ],
+    [
+     "Questions",
+     "About 8, many matches",
+     "14, plus 2 tomorrow",
+     "Enough to learn and to prove it"
+    ],
+    [
+     "Tempting wrong answers",
+     "Some",
+     "Every pick has one; a but-trap; a compare with no clue word",
+     "Look past single clue words"
+    ],
+    [
+     "Proof he can do it alone",
+     "Sort with help",
+     "3 questions on a new paragraph, no hints, first try scored",
+     "An unseen text, and a next-day check"
+    ],
+    [
+     "Time",
+     "About 6–8 minutes",
+     "About 17 minutes",
+     "A real lesson"
+    ],
+    [
+     "Pictures",
+     "Emoji",
+     "Library photos and the painted map",
+     "Library first"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Picking the plan is half; proving it with the words is the work, and two pages need more than one proof."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 17 minutes at about 90 words a minute; every page is under 90 words."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Grade 3: links between sentences (T-0031). Grade 4: the plan of a part or whole text (this lesson). Grade 5: how scenes and chapters fit together (T-0033)."
+    ]
+   }
+  ]
+ }
+}

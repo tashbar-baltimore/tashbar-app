@@ -1,0 +1,641 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "Story Case, upper-grade form. Skill: prove an answer with the story's exact words (RL.5.1). He reads the opening of a real Grade 5 library chapter book. Some answers the story says outright; most it only shows. Each question is pick-and-prove: he picks the answer (said in other words than the story), then taps the exact story words that prove it. A tap on words that are only about the same thing, but do not prove the answer, is a miss.",
+ "meta": {
+  "jobId": "T-0004",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
+  "from1": {
+   "lessonId": "READ.COMP.L06.06",
+   "title": "Quote to Prove It",
+   "sourceFile": "src/U_G5_READ_COMP.html (Round 2, replaces the Round 1 version in src/CoreDataC452.html)",
+   "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-13",
+   "seenHow": "source only; no live playthrough"
+  },
+  "subject": "READ",
+  "grade": "5",
+  "unit": "5.1 Prove It with the Text",
+  "pathPosition": "after READ.COMP.L06.01 Read Between the Lines",
+  "builder": "Claude Code session (Dec 13)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14"
+ },
+ "skill": {
+  "iCan": "I can prove my answer with the story's exact words, both when the story says it outright and when I have to work it out from clues.",
+  "buildsOn": [
+   "READ.COMP.L05.06 Prove It! (Grade 4: tap the sentence that proves it)",
+   "READ.COMP.L06.01 Read Between the Lines (Grade 5: inference from clues)"
+  ],
+  "ladder": {
+   "skill": "Prove it with the text (Common Core RL.x.1)",
+   "grade4": "READ.COMP.L05.06 Prove It!: tap the sentence that proves an answer",
+   "grade5": "READ.COMP.L06.06 Quote to Prove It (this lesson): the exact words that prove an answer, said outright or inferred",
+   "grade6": "READ.COMP.L07.01 Show Me the Proof: back up answers with the text"
+  },
+  "ladderStep": "Grade 5 step of 'Prove it with the text' (RL.5.1). Grade 4 (READ.COMP.L05.06) taps the one sentence that proves a stated answer. Grade 5 (this lesson) finds the exact words that prove an answer, both stated and inferred, and must not settle for words that are only on topic. Grade 6 (READ.COMP.L07.01 Show Me the Proof) backs up answers and explains how the proof shows it.",
+  "notThisLesson": [
+   "writing the quote with quotation marks in his own sentence (the 1.0 version did this; see open questions)",
+   "joining clues from different chapters (READ.COMP.L06.07)",
+   "theme"
+  ]
+ },
+ "book": {
+  "title": "Shabbos at the Lighthouse",
+  "texts": [
+   "C45.B5.01",
+   "C45.B5.02"
+  ],
+  "also": [
+   "C45.B4.01 (The Map in Zeidy's Attic), new case"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Tashbar art library (C45 picture orders, made for Tashbar Baltimore with an AI image tool, owned by the school)",
+  "note": "Book passages are short excerpts of chapters 1 and 2, lightly trimmed to fit a page. Wording is the book's."
+ },
+ "caseCard": {
+  "title": "Will they be home for Shabbos?",
+  "slots": [
+   {
+    "id": "who",
+    "label": "Ima's clue",
+    "icon": "who"
+   },
+   {
+    "id": "when",
+    "label": "The sky's clue",
+    "icon": "when"
+   },
+   {
+    "id": "glass",
+    "label": "So…",
+    "icon": "glass"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "core-c45-b5-cover",
+   "alt": "A small white lighthouse on iron legs stands in a stormy bay at night.",
+   "title": "Shabbos at the Lighthouse",
+   "say": "Four boys sail out to an old lighthouse for a morning of work. Some things the story tells you. Some it only shows. Prove each answer.",
+   "button": "Open the case"
+  },
+  {
+   "type": "tip",
+   "say": "Prove it with the story's words",
+   "rows": [
+    {
+     "slot": "glass",
+     "say": "Sometimes the story says the answer outright. Find those exact words."
+    },
+    {
+     "slot": "who",
+     "say": "Sometimes it only shows: what someone does, says, or how he looks. Add what you know, then find the clue words."
+    },
+    {
+     "slot": "what",
+     "say": "Your proof must answer the question, not just be about the same thing."
+    }
+   ],
+   "button": "Let's read",
+   "pic": "t2c-open-books-pencils",
+   "alt": "A stack of open books with pencils tucked between the pages."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 4",
+   "pic": "read-comp-lost-siddur",
+   "text": "Moshe left his siddur in shul. He looked under his seat. He looked on the shelf. At last the gabbai found it in the lost-and-found box.",
+   "ask": {
+    "q": "Where was Moshe's siddur?",
+    "choices": [
+     "With things people left behind",
+     "Under his seat in shul",
+     "On the shelf with the other siddurim"
+    ],
+    "answer": "With things people left behind",
+    "proof": [
+     "At last the gabbai found it in the lost-and-found box."
+    ],
+    "pickHint": "Looking is not finding. Which sentence tells where it was found?",
+    "hint": "He looked in two places first. Find the sentence where someone found it.",
+    "showWhy": "The gabbai found it in the lost-and-found box. The seat and shelf were only places he looked.",
+    "kind": "review: prove it with one sentence"
+   },
+   "alt": "In a shul lobby an older man with a white beard lifts a dark blue siddur out of a lost-and-found box for a happy boy.",
+   "picAfter": true
+  },
+  {
+   "type": "watch",
+   "pic": "core-c45-cast-tzvi",
+   "alt": "Tzvi Hirsch Gold, a boy in a kippah and a green apron, smiling with his hands on his hips.",
+   "text": "“Ima, it's a work trip,” said Tzvi Hirsch Gold.\n\n“We'll be home by one o'clock. Why do we need a whole box?”\n\nHis mother did not stop packing. Into a sturdy cardboard box from the bakery went two round challos, still warm. A bottle of grape juice. A foil pan of cold roast chicken. A box of matches, two Shabbos candles in little tin cups, and a stack of paper plates.\n\n“Just in case,” said Ima.",
+   "say": "Watch me find proof.",
+   "demo": [
+    {
+     "say": "Why does Ima pack a whole box? She never says. So I look for clues.",
+     "mark": "Why do we need a whole box?"
+    },
+    {
+     "say": "Clue: look at what goes in. Challos, grape juice, Shabbos candles.",
+     "mark": "two round challos|grape juice|two Shabbos candles"
+    },
+    {
+     "say": "What I know: that is what we need for Shabbos. Nobody packs Shabbos candles for a morning trip.",
+     "mark": "two Shabbos candles"
+    },
+    {
+     "say": "So Ima thinks they might still be out there when Shabbos comes. My proof is the story's exact words: two Shabbos candles. Not 'a whole box', which is only about the same thing.",
+     "mark": "two Shabbos candles|Just in case"
+    }
+   ],
+   "fill": {
+    "slot": "who",
+    "with": "Shabbos food"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-bay-pier-calm-morning",
+   "alt": "A long wooden pier reaching into a calm bay in the morning.",
+   "text": "Tzvi Hirsch rolled his eyes and said it with her, in a deep, slow voice, the way his great-uncle said it: “The bay keeps its own schedule.” “Exactly,” said Ima. “Just in case.” It was a Friday, the week after Purim. There was no school, and Tzvi Hirsch had been waiting for this day for a month.",
+   "ask": {
+    "q": "What does Tzvi Hirsch think of Ima's plan?",
+    "choices": [
+     "He thinks it is too much.",
+     "He is afraid of the storm.",
+     "He wants to bring even more."
+    ],
+    "answer": "He thinks it is too much.",
+    "proof": [
+     "rolled his eyes"
+    ],
+    "pickHint": "Look at what Tzvi Hirsch does while his mother packs. What does that show?",
+    "hint": "Find what he does with his eyes. That is the clue.",
+    "kind": "feeling from an action",
+    "twin": {
+     "text": "“Pack an umbrella,” said Abba. The sky was bright blue. Shmuli shrugged and pushed the umbrella back into the closet.",
+     "q": "What does Shmuli think of Abba's idea?",
+     "choices": [
+      "He thinks it is not needed.",
+      "He is afraid it will rain.",
+      "He wants to bring two umbrellas."
+     ],
+     "answer": "He thinks it is not needed.",
+     "proof": [
+      "Shmuli shrugged and pushed the umbrella back into the closet."
+     ],
+     "hint": "Look at what Shmuli does with his shoulders and hands. What does that show?"
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b5-ch1",
+   "alt": "An old man in a navy cap points from a workboat. Four boys look toward a lighthouse on legs in calm water.",
+   "text": "Reb Shimon was waiting for them at the dock. He was about seventy-five years old, with a white beard, a navy blue cap and the biggest, gentlest hands Tzvi Hirsch had ever seen. Tzvi Hirsch set the box from the bakery under a seat. Reb Shimon looked at it and raised one white eyebrow.\n\n“My mother says just in case,” said Tzvi Hirsch, a little embarrassed.\n\n“Your mother,” said Reb Shimon, “is a wise woman.”",
+   "ask": {
+    "q": "How does Reb Shimon feel about the box?",
+    "choices": [
+     "He thinks bringing it was smart.",
+     "He thinks it is a silly thing to bring.",
+     "He wants to eat it now."
+    ],
+    "answer": "He thinks bringing it was smart.",
+    "proof": [
+     "is a wise woman"
+    ],
+    "pickHint": "The eyebrow can fool you. Read what he says next.",
+    "hint": "Find what Reb Shimon says about Ima. What does wise mean?",
+    "kind": "feeling from words (trap: the eyebrow)",
+    "twin": {
+     "text": "Mendel showed Zeidy his tall tower of blocks. Zeidy frowned and leaned in close. “Now that,” said Zeidy, “is fine building.”",
+     "q": "How does Zeidy feel about the tower?",
+     "choices": [
+      "He is impressed by it.",
+      "He does not like it at all.",
+      "He wants to knock it down."
+     ],
+     "answer": "He is impressed by it.",
+     "proof": [
+      "is fine building"
+     ],
+     "hint": "A face can fool you. Read what Zeidy says after he looks."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-screwpile-lighthouse-legs",
+   "alt": "A small white lighthouse standing on iron legs above the water.",
+   "text": "Binyamin Yusupov sat very still in the middle of the boat, the way he sat in front of a chessboard, thinking several moves ahead. As they came closer, the boys could see that the whole house stood high above the water on iron legs.\n\n“Why is it on legs?” asked Dovid.\n\n“Good question,” said Reb Shimon.\n\n“They screwed each leg deep into the mud.”\n\n“A screwpile,” said Binyamin, who had read about it the night before.",
+   "ask": {
+    "q": "When did Binyamin find out how these legs work?",
+    "choices": [
+     "From Reb Shimon, on the boat",
+     "At home, ahead of time",
+     "In school, that week"
+    ],
+    "answer": "At home, ahead of time",
+    "proof": [
+     "read about it the night before"
+    ],
+    "pickHint": "Reb Shimon explains the legs, but did Binyamin already know? Read the last line.",
+    "hint": "Reb Shimon's words are about the legs, but they do not say when Binyamin learned. Find what Binyamin had done.",
+    "kind": "said outright (trap: words on the same topic)",
+    "twin": {
+     "text": "“This bird is a heron,” said the guide. “It eats fish.” “I know,” said Eli. He had seen one at the zoo last summer.",
+     "q": "When did Eli first learn about herons?",
+     "choices": [
+      "From the guide, on this walk",
+      "Before the walk, on another outing",
+      "From a book in school this week"
+     ],
+     "answer": "Before the walk, on another outing",
+     "proof": [
+      "He had seen one at the zoo last summer."
+     ],
+     "hint": "The guide talks about herons, but did Eli already know? Find what Eli had done before."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "t2c-barometer-dial-wood",
+   "alt": "A round barometer dial with a needle, set in carved wood.",
+   "text": "At eleven o'clock, Reb Shimon stopped working. He walked over to the barometer by the door and tapped its glass gently with one finger. The needle jumped, and settled lower. Reb Shimon looked at the little pencil mark he had made at eight o'clock that morning. The needle was far below it. Reb Shimon did not say anything for a moment. The boys stopped scraping. They had never seen him look so serious.",
+   "ask": {
+    "q": "How do the boys feel when Reb Shimon goes quiet?",
+    "choices": [
+     "Worried that something is wrong",
+     "Bored and ready to pack up and go home",
+     "Proud of their painting"
+    ],
+    "answer": "Worried that something is wrong",
+    "proof": [
+     "The boys stopped scraping",
+     "never seen him look so serious"
+    ],
+    "pickHint": "What do the boys do when they see his face? People stop working when…?",
+    "hint": "Find what the boys did with their scrapers, or how Reb Shimon looked to them.",
+    "slot": "when",
+    "fill": "Barometer fell",
+    "kind": "feeling from an action",
+    "twin": {
+     "text": "Rebbe read the note from the office. He put it down slowly and rubbed his forehead. The class stopped talking at once.",
+     "q": "How does the class feel when Rebbe reads the note?",
+     "choices": [
+      "Worried that the news is bad",
+      "Bored and ready for recess",
+      "Excited about a class trip"
+     ],
+     "answer": "Worried that the news is bad",
+     "proof": [
+      "The class stopped talking at once."
+     ],
+     "hint": "What does the class do when Rebbe puts the note down? Why would a class do that?"
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b5-ch2",
+   "alt": "Four boys and an old man in a small boat in big, foamy waves. The lighthouse is behind them.",
+   "text": "The waves were not just bumps anymore. They were hills of dark water. A wave broke over the side and soaked Binyamin to the knees. Dovid grabbed his toolbox before it could slide away. Nobody was whooping now. Reb Shimon's face was calm, but his big hands were tight on the wheel. He slowed the boat and watched the waves for a long minute. Then he picked up the radio microphone.",
+   "ask": {
+    "q": "What is Reb Shimon really feeling, under the quiet look?",
+    "choices": [
+     "Worried about getting the boys home safely",
+     "Happy to be out on the water",
+     "Angry at the boys for being slow"
+    ],
+    "answer": "Worried about getting the boys home safely",
+    "proof": [
+     "his big hands were tight on the wheel"
+    ],
+    "pickHint": "His face does not show it. What part of him does?",
+    "hint": "Find his hands. How are they holding the wheel?",
+    "kind": "hidden feeling (face says one thing, body another)",
+    "twin": {
+     "text": "Abba smiled at the doctor and nodded. “I'm sure it is nothing,” he said. But his foot tapped and tapped on the floor.",
+     "q": "What is Abba really feeling under his smile?",
+     "choices": [
+      "Nervous about what the doctor will say",
+      "Happy to have a day off from work",
+      "Angry at the doctor for being late"
+     ],
+     "answer": "Nervous about what the doctor will say",
+     "proof": [
+      "But his foot tapped and tapped on the floor."
+     ],
+     "hint": "His face does not show it. What part of him does?"
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b5-cover",
+   "alt": "A small white lighthouse on iron legs stands in a stormy bay at night.",
+   "text": "“Return to the lighthouse and stay put,” said the voice on the radio.\n\n“That structure has stood through more storms than any of us. It is the safest place you can be. We will check on you by radio through the night.”\n\nReb Shimon thanked them and turned the Shoshana around. They climbed up, wet and quiet, and stood on the gallery. Tzvi Hirsch looked toward Baltimore. He could not see it anymore.",
+   "ask": {
+    "q": "Where will the boys spend Shabbos?",
+    "choices": [
+     "Out in the bay, in the lighthouse",
+     "At home in Baltimore",
+     "On a Coast Guard ship that comes for them"
+    ],
+    "answer": "Out in the bay, in the lighthouse",
+    "proof": [
+     "check on you by radio through the night",
+     "stay put"
+    ],
+    "pickHint": "Nobody says the word Shabbos. But when does the Coast Guard say they will check on them?",
+    "hint": "Find what the Coast Guard will do through the night, or what it tells them to do.",
+    "slot": "glass",
+    "fill": "Shabbos out there",
+    "kind": "what will happen (prediction from clues)",
+    "twin": {
+     "text": "The bus driver shook his head. “The road is closed until morning,” he said. The rebbe handed out blankets, and the boys unrolled sleeping bags on the gym floor.",
+     "q": "Where will the boys sleep tonight?",
+     "choices": [
+      "Here in the gym, not in their own beds",
+      "At home in their own beds",
+      "On the bus, driving all night"
+     ],
+     "answer": "Here in the gym, not in their own beds",
+     "proof": [
+      "The road is closed until morning",
+      "unrolled sleeping bags"
+     ],
+     "hint": "Nobody says where they sleep. What does the driver say, and what do the boys spread out?"
+    }
+   }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "t2c-bay-pier-calm-morning",
+   "alt": "A long wooden pier reaching into a calm bay in the morning.",
+   "q": "Why did Ima pack Shabbos food for a work trip? Say it with proof.",
+   "answers": [
+    {
+     "t": "Ima thought they might be stuck out there for Shabbos",
+     "ok": true
+    },
+    {
+     "t": "Ima wanted the boys to have a picnic lunch on the boat",
+     "why": "Nobody needs Shabbos candles for a lunch."
+    },
+    {
+     "t": "Ima thought Reb Shimon would forget his own food",
+     "why": "The story never says that. The box is for Shabbos."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "A box of matches, two Shabbos candles in little tin cups, and a stack of paper plates.",
+     "ok": true,
+     "why": "Shabbos candles are only for Shabbos."
+    },
+    {
+     "t": "“We'll be home by one o'clock.”",
+     "why": "That is Tzvi Hirsch's plan, not Ima's worry."
+    },
+    {
+     "t": "Reb Shimon looked at it and raised one white eyebrow.",
+     "why": "That shows Reb Shimon's face, not why Ima packed."
+    }
+   ]
+  },
+  {
+   "type": "solved",
+   "say": "Case solved!",
+   "pic": "core-c45-b5-ch3",
+   "alt": "An old man lights two candles at a table as four boys watch. Rain beats on the windows."
+  },
+  {
+   "type": "case",
+   "title": "New case: The Map in Zeidy's Attic",
+   "pic": "core-c45-b4-cover",
+   "alt": "A boy and his grandfather kneel in a dusty attic over an old wooden box.",
+   "text": "Yehuda was eleven now, and he had learned that choosing a box was serious business. You only got one. Then the flashlight landed on something he had never noticed before. It was pushed far back under the slanted roof, behind the trunk. It was a flat wooden box. The lock on the front was orange with rust. On the bottom was a small iron key, held on by a strip of old tape that had turned yellow and stiff.",
+   "asks": [
+    {
+     "q": "Has anyone opened this box lately?",
+     "choices": [
+      "No, not for many years",
+      "Yes, just this morning",
+      "Yes, every Chanukah"
+     ],
+     "answer": "No, not for many years",
+     "proof": [
+      "orange with rust",
+      "turned yellow and stiff"
+     ],
+     "pickHint": "Look at the lock and the tape. What happens to metal and tape over a long time?",
+     "hint": "Find the color of the lock, or what happened to the tape.",
+     "slot": "old",
+     "label": "Opened lately?",
+     "icon": "when",
+     "kind": "inference from two clues",
+     "twin": {
+      "text": "The jar of buttons sat on the high shelf. A thick gray coat of dust covered its lid. A spider had spun a web from the jar to the wall.",
+      "q": "Has anyone used this jar lately?",
+      "choices": [
+       "No, not for a long time",
+       "Yes, just this morning",
+       "Yes, every Sunday"
+      ],
+      "answer": "No, not for a long time",
+      "proof": [
+       "A thick gray coat of dust covered its lid.",
+       "A spider had spun a web from the jar to the wall."
+      ],
+      "hint": "Look at the lid and the web. What builds up when nobody touches a thing?"
+     }
+    },
+    {
+     "q": "Why does Yehuda take so long to pick?",
+     "choices": [
+      "He wants to choose well, since he gets just one",
+      "He is scared of being up in the dark, dusty attic",
+      "He cannot find a box he likes"
+     ],
+     "answer": "He wants to choose well, since he gets just one",
+     "proof": [
+      "You only got one",
+      "serious business"
+     ],
+     "pickHint": "What rule does Yehuda know about the boxes?",
+     "hint": "Find how many boxes he gets.",
+     "slot": "why",
+     "label": "Why so slow?",
+     "icon": "who",
+     "kind": "said outright",
+     "twin": {
+      "text": "Rabbi Klein gave each boy one ticket for the prize table. Yaakov stood there for ten minutes. You could trade a ticket only once, and he wanted it to count.",
+      "q": "Why does Yaakov take so long at the prize table?",
+      "choices": [
+       "He wants to choose the best prize carefully",
+       "He does not like any of the prizes",
+       "He is waiting for his friend to come"
+      ],
+      "answer": "He wants to choose the best prize carefully",
+      "proof": [
+       "You could trade a ticket only once, and he wanted it to count."
+      ],
+      "hint": "What rule does Yaakov know about the tickets? Find it."
+     }
+    }
+   ]
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "check",
+   "title": "Last case. You do it alone!",
+   "pic": "core-c45-cast-avrumi",
+   "alt": "Avrumi Katz, a boy in a kippah and glasses, holding a green notebook.",
+   "picAfter": true,
+   "unseen": true,
+   "text": "Avrumi stood at the front of the room with his poster about volcanoes. He read the first line, stopped, and looked up at the ceiling. His ears turned red. He shuffled his cards, dropped two, and picked them up slowly. In the back row, his brother Yossi gave him a thumbs-up. Avrumi took a long breath and started again, louder this time.",
+   "asks": [
+    {
+     "q": "What is Avrumi's project on?",
+     "choices": [
+      "The weather",
+      "A volcano",
+      "Rivers"
+     ],
+     "answer": "A volcano",
+     "proof": [
+      "about volcanoes"
+     ],
+     "slot": "topic",
+     "label": "Project?",
+     "icon": "what",
+     "kind": "said outright"
+    },
+    {
+     "q": "How does Avrumi feel at the start?",
+     "choices": [
+      "Bored with his project",
+      "Nervous in front of the class",
+      "Angry at his brother"
+     ],
+     "answer": "Nervous in front of the class",
+     "proof": [
+      "His ears turned red",
+      "dropped two",
+      "looked up at the ceiling"
+     ],
+     "slot": "feel",
+     "label": "At the start?",
+     "icon": "who",
+     "kind": "feeling from actions"
+    },
+    {
+     "q": "What has changed for Avrumi by the end?",
+     "choices": [
+      "He gives up and sits down",
+      "He asks the teacher for help",
+      "He finds his courage and keeps going"
+     ],
+     "answer": "He finds his courage and keeps going",
+     "proof": [
+      "started again, louder this time",
+      "took a long breath"
+     ],
+     "slot": "end",
+     "label": "By the end?",
+     "icon": "glass",
+     "kind": "change from actions"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can prove it with the story's words!",
+   "pic": "core-c45-b5-ch4",
+   "alt": "Four boys and an old man sing at a table with challah while a storm rages outside."
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's case",
+  "pic": "core-c45-cast-yehuda",
+  "alt": "Yehuda Benaim, a boy in a kippah and a green sweater vest, holding a book and a pencil.",
+  "picAfter": true,
+  "unseen": true,
+  "text": "Yehuda opened his lunch bag and looked inside for a long time. Then he closed it and sighed. He pictured the kitchen counter at home, and the sandwich Ima had made, still sitting next to the sink. At the next table, Shloimy unwrapped a thick salami sandwich. Yehuda's stomach growled, loud enough for the whole table to hear. Shloimy looked over, broke his sandwich in two, and slid half across the table without a word.",
+  "asks": [
+   {
+    "q": "What is the problem with Yehuda's lunch?",
+    "choices": [
+     "He does not like what Ima made",
+     "He forgot his sandwich at home",
+     "He already ate it at recess"
+    ],
+    "answer": "He forgot his sandwich at home",
+    "proof": [
+     "still sitting next to the sink"
+    ],
+    "slot": "lunch",
+    "label": "The problem?",
+    "icon": "what"
+   },
+   {
+    "q": "What kind of friend is Shloimy?",
+    "choices": [
+     "Kind, without needing thanks",
+     "Selfish with his food",
+     "Loud and bossy"
+    ],
+    "answer": "Kind, without needing thanks",
+    "proof": [
+     "slid half across the table without a word",
+     "broke his sandwich in two"
+    ],
+    "slot": "friend",
+    "label": "Shloimy?",
+    "icon": "who"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "Every screen has a picture. From the school art library: the Lighthouse book's own chapter pictures (cover, chapters 1 to 4), the C45 cast cards and the Map in Zeidy's Attic cover. New Pixabay photos (added to the library): the open books with pencils (tip), the pier on the bay, a real lighthouse on iron legs, and a barometer dial. The book has one picture per chapter, so Tzvi Hirsch's cast card stands in on the packing page.",
+  "orders": []
+ },
+ "credits": [
+  "Book text and pictures: Shabbos at the Lighthouse and The Map in Zeidy's Attic, Tashbar originals; pictures made for Tashbar Baltimore with an AI image tool, owned by the school."
+ ],
+ "reviewGame": {
+  "decision": "proposed: skill pack",
+  "why": "Short daily 'show, don't tell' cards (a few lines, pick and prove) mixed with earlier Grade 5 skills."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": "",
+  "fixedAfterScoring": [
+   "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
+   "14 Dec 2026 upgrade review: every must-fix applied."
+  ]
+ }
+}

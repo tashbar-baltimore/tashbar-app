@@ -1,0 +1,175 @@
+{
+ "job": "T-0005",
+ "file": "lessons/T-0005.json",
+ "subject": "Reading",
+ "grade": "7",
+ "unit": "7.6 Trace and Judge",
+ "kind": "Story Case",
+ "title": "Enough evidence? Prove it from the text",
+ "from1": "READ.COMP.L08.14 “Enough Evidence?”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Grade 7 step of the “Prove it with the text” ladder. He reads a whole library story, The Button on Dovi's Jacket (spring 1954, the polio vaccine test), as a case file. For each question he decides what the story says outright, what he can only infer, or whether one quote is enough, then taps the words that prove it. Then he works a new case with help (a wallet on a bus) and a last case alone (a new boy's first day).",
+ "changes": [
+  "A real story instead of one-line examples: the whole of The Button on Dovi's Jacket (about 830 words) from the school library, with its library pictures.",
+  "The skill is taught as the Grade 7 step of one ladder (RL.7.1): prove what the text says outright, prove an inference with several clues, and decide when one quote is not enough.",
+  "Plain teaching first (three short rules), then one worked example: Mama is worried, proved with two clues after one clue is shown to fall short.",
+  "Every question is pick-and-prove: he picks an answer worded differently from the story, then taps the story words that prove it. A guess without proof is not enough to move on.",
+  "Wrong choices are tempting on purpose (for example: Avromi stopped coming to shul, which the story says is false).",
+  "Misses teach the move: the hint says where to look, never the answer. Two misses light up the proof.",
+  "A case card fills as he works: Said outright, Inferred, Took 2 clues.",
+  "A new case with help on a new text (the wallet on the 27 bus), then a last case alone on another new text, scored on his first try, with no hints and the picture hidden until he answers.",
+  "Tomorrow's check is a third new text (Zeidy's silver pitcher).",
+  "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 6 page (show me the proof: a hidden test paper; classroom picture shown after he answers).",
+  "v2: every practice question (12) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the bus case).",
+  "v2: a build-the-because scene before Case file closed: was Dovi brave? proof: he cried and still rolled up his sleeve.",
+  "v2: hook line cut to 40 words; wrong choices lengthened or right ones shortened so the right choice is longest in 6 of 18."
+ ],
+ "kept": [
+  "The 1.0 lesson's main question: is the evidence relevant, and is there enough of it?",
+  "The 1.0 idea that one case is not enough for a big claim, now asked about quotes in a story.",
+  "Same place on the path (unit Trace and Judge, after Is It Sound?)."
+ ],
+ "open": [
+  "1.0 was read from source only. No 1.0 screenshots were taken.",
+  "The 1.0 lesson is about arguments (RI.7.8). This version teaches the same test on a story (RL.7.1) to fit the Grade 2–8 ladder. Should the argument part get its own lesson, or join READ.COMP.L08.13/L08.15?",
+  "The same story is also used by READ.LIT.L08.09 Story and History, which comes earlier on the path. Boys may meet it a second time. Rereading for evidence is fair, but a fresh story would be better if one is written.",
+  "Two pages (late summer, the jacket and the button) have no picture yet. Two pictures are on order.",
+  "The library's vaccine-line picture shows boys of about 12; Dovi is 7. The kitchen picture shows Tatty in the doorway, where the story puts Shmuel. Close enough for a preview, but reviewers should say.",
+  "He proves each answer with one tap, even when two clues are needed. The hint and the choices name both clues, but the player cannot yet ask for two taps.",
+  "Grade 6-8 typed sentence: waits on a player change.",
+  "Five said-outright answers still share two words with their proof (check-lesson WARN right-names-proof); left as they were."
+ ],
+ "before": {
+  "teach": {
+   "text": "Hook: “Claim: Our team is the best. Proof: Our shirts are the brightest.” Yes or no. Then a tile card with the two tests (about the claim? enough?) and a ‘teach it back’ writing box.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "A review tap, then sort three one-line facts about a crossing guard into Not relevant / Not enough / Relevant and enough. Each item is one invented sentence, not a text he reads.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "The ‘How to do it’ box repeats the two tests and gives a different example. It does not point to anything in a text.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "Three one-line claims with a fact each (green lunchroom, my brother loves soccer, bike lights in three towns); he picks a label. No text to read and no quote to find.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0005-after-teach.png",
+   "note": "Watch me, once: one clue (she said it quietly) is shown to be not enough; a second clue proves Mama is worried. Inferred fills on his case card."
+  },
+  "practice": {
+   "note": "He picks which claim the page gives evidence for (the choices use other words than the story; one is false), then must tap the proof in the real page."
+  },
+  "miss": {
+   "note": "He tapped “That”, which proves nothing. The hint teaches the move: read what happened to Avromi and what Shmuel knows from it. It does not give the answer."
+  },
+  "check": {
+   "img": "shots/T-0005-after-check.png",
+   "note": "Last case alone on a new text: pick, then prove. No hints, no timer; the picture shows only after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 named the right test (relevant and enough) but never had him read a text: every item was one invented sentence. v1 has him prove claims from a whole Grade 7 story, separate what is said from what is inferred, and judge when one quote is not enough. It is at Grade 7 level. Before 2.0 it needs two pictures, a decision on reusing a story from an earlier lesson, and ideally a two-tap proof.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 7 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes, for arguments (RI.7.8)",
+     "Yes, on a story, as the Grade 7 step of the proof ladder",
+     "Cite several pieces of evidence for what the text says and for inferences (RL.7.1)"
+    ],
+    [
+     "Reading",
+     "One-line claims, about 15 words each",
+     "About 1,050 words: a whole library story and three short new texts",
+     "Grade 7 texts of several hundred words"
+    ],
+    [
+     "Questions",
+     "About 9 labels and taps",
+     "15 pick-and-prove questions (9 in the story, 3 in a new case, 3 alone)",
+     "Enough to learn and to prove it"
+    ],
+    [
+     "Said vs inferred",
+     "Not taught",
+     "Asked again and again, with proof each time",
+     "Tell what is stated from what is inferred"
+    ],
+    [
+     "Is one quote enough?",
+     "Taught with one-line examples",
+     "Asked on real lines (“He stood very still”, “his face went white”), then he finds the second clue",
+     "Use several pieces of evidence"
+    ],
+    [
+     "Matching words",
+     "Not checked",
+     "1 of 15 questions shares a word with its proof sentence (counted by the lesson checker)",
+     "Questions must need reading"
+    ],
+    [
+     "Proof he can do it alone",
+     "Three one-line items",
+     "Three questions on a new text, no hints, picture hidden until he answers",
+     "An unseen text; next-day check"
+    ],
+    [
+     "Time",
+     "About 9 minutes",
+     "About 19–25 minutes",
+     "A real lesson"
+    ],
+    [
+     "Pictures",
+     "Stock photos and emoji",
+     "School art library story pictures",
+     "Library first; order what is missing"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Every answer needs two steps: a judgment worded differently from the story, then the proof. The wrong choices are things a quick reader would pick (Avromi stopped coming to shul; a white face always means a lost wallet).",
+     "What stays easier than it should be: he taps one clue even when two are needed. A two-tap proof in the player would fix this."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 19 minutes by the checker's count (1,052 words at 120 words a minute, plus 17 questions and teaching). A careful reader will take 20–25. That is a full lesson."
+    ]
+   },
+   {
+    "h": "The ladder",
+    "items": [
+     "Grade 6 READ.COMP.L07.01 Show Me the Proof → Grade 7 this lesson (several clues; said vs inferred; enough?) → Grade 8 READ.COMP.L09.15 Evidence That Does Not Belong."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Story: The Button on Dovi's Jacket (texts/C68/C68.POL.06), Tashbar original.",
+     "Pictures: Tashbar art library (g7-lit-kitchen-note, g7-lit-polio-line, g7-lit-bus-wallet, g7-lit-new-boy-seat, g7-lit-attic-stairs), made for Tashbar Baltimore with an AI image tool, owned by the school.",
+     "The wallet, new-boy and attic texts were written for this lesson."
+    ]
+   }
+  ]
+ }
+}

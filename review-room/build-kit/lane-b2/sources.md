@@ -1,0 +1,2 @@
+- t2c-two-hose-couplings.webp | https://pixabay.com/photos/fire-fighters-fire-hose-hose-orange-5357699/ | Pixabay Content License | Waukesha
+- t2c-old-black-street-hydrant.webp | https://pixabay.com/photos/hydrant-water-fire-fighters-metal-1028242/ | Pixabay Content License | Peggy_Marco

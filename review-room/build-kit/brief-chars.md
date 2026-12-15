@@ -1,0 +1,45 @@
+# Brief: Strand 3 "Characters, setting and plot", Grades 2–8 (Common Core RL.x.3)
+
+The user wants FULL English comprehension, Grades 2–8. We build it as 7 skill strands, each a ladder with one anchor lesson per grade. Already done: strand 1 "Prove it with the text" (T-0001, T-0003..T-0008) and strand 2 "The lesson of the story" (T-0009..T-0015). Look at one or two of them first (lessons/T-0004.json, lessons/T-0012.json) and match their quality and shape.
+
+The ladder:
+- G2 T-0016, from READ.LIT.L03.07 "Book: The Badge on the Ledge": describe how characters respond to major events and challenges (RL.2.3). Use that library book (texts/F/F.G2.10.*? find the right file) and its own pictures.
+- G3 T-0017, from READ.LIT.L04.04 "Why They Act: Clock Tower" (chapters 4–6): describe a character's traits, motivations and feelings, and how his actions move the events (RL.3.3).
+- G4 T-0018, from READ.LIT.L05.04 "Trait Detective": describe a character, setting or event in depth, drawing on specific details: words, actions, thoughts (RL.4.3).
+- G5 T-0019, from READ.LIT.L06.08 "Changed by Each Other": compare and contrast two characters, settings or events, drawing on details of how they interact (RL.5.3).
+- G6 T-0020, NEW (1.0 has no Grade 6 lesson for this): how a plot unfolds in episodes and how the characters respond or change as it moves toward the end (RL.6.3).
+- G7 T-0021, NEW (1.0 has only "Long Story Coach", READ.COMP.L08.19, which is a reading-stamina lesson): how setting shapes the characters and the plot (RL.7.3).
+- G8 T-0022, NEW (1.0 has nothing): how particular lines of dialogue or incidents propel the action, reveal a character, or provoke a decision (RL.8.3).
+
+For a NEW lesson, set meta.from1 to {"lessonId":"(none)","title":"New for 2.0: fills a gap","seenHow":"1.0 has no lesson for this skill in this grade"}. Write the "before" entries saying so. The case card fits this strand as a "character file": slots like Trait / Proof / Change, or Setting / Effect / Choice.
+
+## Each lesson
+Everything as in the strand-1 builds:
+- story-case format (see lessons/T-0001.json, and lessons/T-0003.json for pick-and-prove asks: `{"q","choices":[3+],"answer","proof":[exact story words],"hint","pickHint"}`).
+- The checker must PASS: `node /tmp/claude-0/s/645241109619/scratchpad/kit/check-lesson.js <file>` plus its art-folder flag set to /home/user/review-room/pics (see its usage line).
+- A Playwright play-through on your own port, served from /home/user/review-room at 1366x768, with one wrong pick and one wrong proof tap. Zero console errors, zero 404s.
+- Four after-screenshots, saved to shots/<JOB>-after-{teach,practice,miss,check}.png. LOOK at them.
+- An index entry written to /tmp/claude-0/s/645241109619/scratchpad/entries/<JOB>.json, with the same fields as the T-0002 entry. The "before" part is from the 1.0 source only: grep src/*.html for the lesson's acts.
+- skill.buildsOn and skill.ladderStep name this ladder.
+- Read the repo at origin/main: `git -C /home/user/tashbar-baltimore/tashbar-app show origin/main:<path>`. The local checkout is 13 commits behind.
+
+## Texts and pictures
+- Use a complete short story or a complete short book from the library: texts/F (G2 little/chapter books), texts/C23 (including C23.ST.*), texts/C45, texts/C68.
+- Use its own pictures. Check art/CATALOG.md at origin/main. Copy each picture with `git show origin/main:art/pics/<name>.webp > /home/user/review-room/pics/<name>.webp` and verify it.
+- Before choosing a book, check which books other lessons already use: `grep -ho '"pic": *"[^"]*"' /home/user/review-room/lessons/*.json | sort -u`, and read lessons/*.json titles. Pick a DIFFERENT book where you can.
+- Don't spoil a mystery that has its own lessons. If nothing fits, you may write an original short story, mark it "source: original" and note it in "open". It still needs library pictures, or an "order" line per picture.
+
+- Grade 2 can be simpler. Do NOT use lone-letter sounds or anything needing recorded audio.
+
+## Rules
+Do NOT edit index.html, lessons/index.json, lessons/plan.json, lessons/ladders.json, or anyone else's lesson. Don't publish. Report player bugs, with the fix, instead of editing.
+
+## Player features you can use
+- "proofAll": true on a pick-and-prove ask means he must tap every proof span. Add "partNote" for the message after the first one.
+- In page text, "\n\n" makes a paragraph break. Keep the book's real paragraphs.
+- The "solved" scene takes "say", "stamp" and "button".
+- Lesson-level "doneLabel" is the label on the done screen, for example "Your character file".
+- Keep the case-bar slot answers short, so the top bar stays on one line.
+
+## Avoid clashing with builders running at the same time
+Before you settle on a book or story file, check /tmp/claude-0/s/645241109619/scratchpad/claims/. If a file named after that text ID (e.g. C45.B3) is there, pick another text. If not, claim it: `echo <JOB> > /tmp/claude-0/s/645241109619/scratchpad/claims/<TEXTID>`.

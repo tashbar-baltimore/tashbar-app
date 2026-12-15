@@ -1,0 +1,147 @@
+{
+ "job": "T-0013",
+ "file": "lessons/T-0013.json",
+ "subject": "Reading",
+ "grade": "6",
+ "unit": "Grade 6 · Character, conflict and theme",
+ "kind": "Story Case",
+ "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
+ "from1": "READ.LIT.L07.01 “Character, conflict and theme”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-13",
+ "summary": "Story Case on plot and theme (RL.6.2). He reads a library book, The Long Way Home: old Mr. Weiss stops coming to Shalosh Seudos, and Natan works out why (he cannot see well enough to walk home in the dark) and finds a way to help without shaming him. On each page he picks an answer and taps the words that prove it. He fills three slots, Mr. Weiss, Problem and Lesson, then finds the lesson of a new story and proves it alone on an unseen one.",
+ "changes": [
+  "One real book read page by page (9 pages, about 1,070 words), not two short made-up passages.",
+  "Watch me first: the guide shows how a steady habit that changes is a clue, and fills the first slot.",
+  "Every question is pick and prove: he picks the idea, then taps the exact words. Some need all the proof spots (character, problem, lesson).",
+  "Theme is built from the plot: character, problem, turning point, then the lesson, not guessed from a title.",
+  "A miss gives a pointed hint for that page, never just ‘try again’.",
+  "New case (The Window Seat) and a last story he does alone (Elchonon and the bike) with the picture shown only after he answers.",
+  "Tomorrow's check is a new short story (Moshe and the note in the kitchen).",
+  "v2 (14 Dec 2026 audit upgrade): a Quick review from Grade 5 page (pick the fair summary of a science fair story; volcano picture shown after he answers).",
+  "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after The Empty Chair, and after The Window Seat).",
+  "v2: a build-the-because scene before the solved screen: why Natan's plan worked, with “You will hold the cake, and I will hold your arm” as proof.",
+  "v2: hook line cut to 40 words or fewer.",
+  "v2: wrong choices lengthened (each a real but weaker answer, or ruled out by the story) and the turning-point answer said as a conclusion, so the right choice is the longest in only 4 of 15 questions."
+ ],
+ "kept": [
+  "Same skill and place on the path (Grade 6, character, conflict and theme).",
+  "1.0's good idea: find the lesson from what the character does, not from a rule stated in the story.",
+  "The hint style of 1.0 (‘Look at Thursday.’), now tied to the page he is on."
+ ],
+ "open": [
+  "1.0 was looked at from its source only (src/QuestPage.html). No 1.0 screenshots were taken.",
+  "No pictures were ever made for The Long Way Home. The pages use close library art (night sky, a siddur, a walk). New pictures are on order: g6-longway-seat, g6-longway-steps, g6-longway-walk.",
+  "The new case, last story and tomorrow's story were written for this lesson; a reviewer should read them.",
+  "The checker warns about some long sentences. They are all the book's own sentences and were left as written.",
+  "Grade 6-8 typed sentence: waits on a player change."
+ ],
+ "before": {
+  "teach": {
+   "text": "Two short passages (The Broken Shtender and a race story about Pinchas) with 3 multiple-choice questions. There is no teaching screen that shows how to find a theme.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "practice": {
+   "text": "6 multiple-choice questions on the same two passages. He picks a letter; he never shows where in the story the answer is.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "A one-line hint for each question, such as “Look at Thursday.”, then he tries again.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "3 more multiple-choice questions on the passages he already read. Nothing new and nothing he proves alone.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0013-after-teach.png",
+   "note": "Watch me: the guide reads page 1, lights up ‘Natan noticed’, explains that a steady habit that changes is a clue, and fills the Mr. Weiss slot."
+  },
+  "practice": {
+   "note": "He reads a page of the book, picks why Natan does not believe Mr. Weiss is simply sick, and taps the words that prove it (‘He looked fine’, ‘went straight out the side door’)."
+  },
+  "miss": {
+   "note": "A wrong proof tap is marked in red and a hint points him back: ‘Look at how Mr. Weiss walks home and what the sky is doing.’"
+  },
+  "check": {
+   "img": "shots/T-0013-after-check.png",
+   "note": "Last story, alone: Elchonon gives up his ball game to teach a little boy to ride. He picks what the story teaches about life; the picture shows only after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 asked theme questions about two very short passages with multiple-choice only and no teaching. v1 teaches the move once, has him read a real 9-page book, prove every answer with the exact words, build the theme from the plot, and use it on two new stories. It is a fair Grade 6 lesson. It needs three pictures before 2.0.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 6 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes, theme (RL.6.2)",
+     "Yes, the same skill",
+     "Find a theme and how it is shown through details; summarize without opinion (RL.6.2)"
+    ],
+    [
+     "Teaching",
+     "None; questions start at once",
+     "Watch me on page 1, then a tip",
+     "Show the move once"
+    ],
+    [
+     "Reading",
+     "Two short passages",
+     "A 9-page library book, about 1,070 words",
+     "Real grade-level text"
+    ],
+    [
+     "Proof",
+     "Never",
+     "Every answer, tap the exact words",
+     "Cite text evidence (RL.6.1)"
+    ],
+    [
+     "Alone at the end",
+     "No",
+     "New case + unseen last story",
+     "Show it on a new text"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Each answer needs both the right idea in other words and the exact proof, and the checker found 0 of 12 questions that share words with their proof sentence.",
+     "The theme question needs all the proof spots, so one lucky tap is not enough."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 18 minutes."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "The lesson of the story, Grade 6 to 8: Grade 6 this lesson (plot and theme), Grade 7 T-0014 Theme Tracker, Grade 8 T-0015 What It Means to Me."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Book text: The Long Way Home (Tashbar library, C68.ST6.02).",
+     "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school), used in place of pictures not yet made for this book.",
+     "New case, last story and next-day texts: written for this lesson."
+    ]
+   }
+  ]
+ }
+}

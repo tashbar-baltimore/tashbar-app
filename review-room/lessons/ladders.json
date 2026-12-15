@@ -1,0 +1,338 @@
+[
+ {
+  "skill": "Prove it with the text",
+  "why": "One skill, taught step by step from Grade 2 to Grade 8 (Common Core Reading Literature, standard 1 in every grade). Each step adds one thing, and every lesson ends with a check on a text the boy has never seen.",
+  "steps": [
+   {
+    "grade": "2",
+    "job": "T-0001",
+    "from1": "READ.COMP.L03.05 Who, What, Where, When",
+    "adds": "Answer who, what, where and when, even when the question uses other words or the answer is on another page."
+   },
+   {
+    "grade": "3",
+    "job": "T-0003",
+    "from1": "READ.COMP.L04.02 Prove It: Clock Tower",
+    "adds": "Answer, then point to the exact place in the story that proves it."
+   },
+   {
+    "grade": "4",
+    "job": "T-0006",
+    "from1": "READ.COMP.L05.06 Prove It!",
+    "adds": "Use details and examples to prove what the story says, and what it only shows."
+   },
+   {
+    "grade": "5",
+    "job": "T-0004",
+    "from1": "READ.COMP.L06.06 Quote to Prove It",
+    "adds": "Quote the exact words, for what is said and for what he figures out."
+   },
+   {
+    "grade": "6",
+    "job": "T-0007",
+    "from1": "READ.COMP.L07.01 Show Me the Proof",
+    "adds": "Cite evidence, and tell what is proved from what is only guessed."
+   },
+   {
+    "grade": "7",
+    "job": "T-0005",
+    "from1": "READ.COMP.L08.14 Enough Evidence?",
+    "adds": "Cite several pieces of evidence and judge whether one is enough."
+   },
+   {
+    "grade": "8",
+    "job": "T-0008",
+    "from1": "READ.COMP.L09.15 Evidence That Does Not Belong",
+    "adds": "Pick the strongest evidence and reject quotes that are true but don't prove the point."
+   }
+  ]
+ },
+ {
+  "skill": "The lesson of the story",
+  "why": "Main idea, summary and theme, step by step from Grade 2 to Grade 8 (Common Core Reading Literature, standard 2). He reads a whole story, retells it short and finds what it teaches, with proof.",
+  "steps": [
+   {
+    "grade": "2",
+    "job": "T-0009",
+    "from1": "READ.LIT.L03.01 Retell It",
+    "adds": "Retell the beginning, middle and end, and say the lesson."
+   },
+   {
+    "grade": "3",
+    "job": "T-0010",
+    "from1": "READ.LIT.L04.01 Moral of the Story",
+    "adds": "Find the message and show which details teach it."
+   },
+   {
+    "grade": "4",
+    "job": "T-0011",
+    "from1": "READ.LIT.L05.06 What Did He Learn?",
+    "adds": "Find the theme from details, and sum up the story."
+   },
+   {
+    "grade": "5",
+    "job": "T-0012",
+    "from1": "READ.LIT.L06.05 Summary with a Theme",
+    "adds": "See the theme in how a character meets a challenge; summarize and end with it."
+   },
+   {
+    "grade": "6",
+    "job": "T-0013",
+    "from1": "READ.LIT.L07.01 Plot and Theme",
+    "adds": "Show how particular details carry the theme; summarize without opinions."
+   },
+   {
+    "grade": "7",
+    "job": "T-0014",
+    "from1": "READ.LIT.L08.01 Theme Tracker",
+    "adds": "Track how a theme grows over the whole story."
+   },
+   {
+    "grade": "8",
+    "job": "T-0015",
+    "from1": "READ.LIT.L09.13 What It Means to Me",
+    "adds": "Tie the theme to characters, setting and plot, with a summary that keeps his opinion out."
+   }
+  ]
+ },
+ {
+  "skill": "Characters, setting and plot",
+  "why": "How characters, places and events work on each other, step by step from Grade 2 to Grade 8 (Common Core Reading Literature, standard 3). Three grades had no 1.0 lesson, so those are new.",
+  "steps": [
+   {
+    "grade": "2",
+    "job": "T-0016",
+    "from1": "READ.LIT.L03.07 Book: The Badge on the Ledge",
+    "adds": "How characters respond to a big event or challenge."
+   },
+   {
+    "grade": "3",
+    "job": "T-0017",
+    "from1": "READ.LIT.L04.04 Why They Act: Clock Tower",
+    "adds": "His traits, reasons and feelings, and how what he does moves the story."
+   },
+   {
+    "grade": "4",
+    "job": "T-0018",
+    "from1": "READ.LIT.L05.04 Trait Detective",
+    "adds": "Describe a character, place or event in depth from his words, actions and thoughts."
+   },
+   {
+    "grade": "5",
+    "job": "T-0019",
+    "from1": "READ.LIT.L06.08 Changed by Each Other",
+    "adds": "Compare two characters, places or events, from how they act on each other."
+   },
+   {
+    "grade": "6",
+    "job": "T-0020",
+    "from1": "new (1.0 has none)",
+    "adds": "How the plot unfolds step by step and how the characters change along the way."
+   },
+   {
+    "grade": "7",
+    "job": "T-0021",
+    "from1": "new (1.0 has none)",
+    "adds": "How the setting shapes the characters and the plot."
+   },
+   {
+    "grade": "8",
+    "job": "T-0022",
+    "from1": "new (1.0 has none)",
+    "adds": "How one line or one event pushes the action, shows a character or forces a decision."
+   }
+  ]
+ },
+ {
+  "skill": "Point of view and the author",
+  "why": "Who is telling it, what he can see, and how the author uses that, step by step from Grade 2 to Grade 8 (Common Core Reading Literature, standard 6). Three grades had no 1.0 lesson, so those are new.",
+  "steps": [
+   {
+    "grade": "2",
+    "job": "T-0023",
+    "from1": "new (1.0 has none)",
+    "adds": "Two characters see the same event differently."
+   },
+   {
+    "grade": "3",
+    "job": "T-0024",
+    "from1": "new (1.0 has none)",
+    "adds": "Tell his own view from the narrator's or a character's."
+   },
+   {
+    "grade": "4",
+    "job": "T-0025",
+    "from1": "READ.LIT.L05.02 Who's Telling?",
+    "adds": "First person or third person, and what each lets the reader know."
+   },
+   {
+    "grade": "5",
+    "job": "T-0026",
+    "from1": "READ.LIT.L06.12 The Narrator's View",
+    "adds": "How the narrator's view colors the way events are told."
+   },
+   {
+    "grade": "6",
+    "job": "T-0027",
+    "from1": "new (1.0 has none)",
+    "adds": "How the author builds the narrator's point of view."
+   },
+   {
+    "grade": "7",
+    "job": "T-0028",
+    "from1": "READ.LIT.L08.02 Whose View?",
+    "adds": "How the author sets characters' views against each other."
+   },
+   {
+    "grade": "8",
+    "job": "T-0029",
+    "from1": "READ.LIT.L09.09 Dramatic Irony",
+    "adds": "When the reader knows more than the character: suspense and humor."
+   }
+  ]
+ },
+ {
+  "skill": "How texts are built",
+  "why": "How a text is put together, and what each part does for the whole (Common Core standard 5, Literature and Informational).",
+  "steps": [
+   {
+    "grade": "2",
+    "job": "T-0030",
+    "from1": "READ.COMP.L03.02 Text Tools",
+    "adds": "Use headings, captions and bold words to find facts fast."
+   },
+   {
+    "grade": "3",
+    "job": "T-0031",
+    "from1": "New for 2.0",
+    "adds": "Tell what each part of a text adds, and how the parts build on each other."
+   },
+   {
+    "grade": "4",
+    "job": "T-0032",
+    "from1": "READ.COMP.L05.16 Pick the Organizer",
+    "adds": "Name how a whole text is built: time order, compare, cause and effect, problem and solution."
+   },
+   {
+    "grade": "5",
+    "job": "T-0033",
+    "from1": "READ.LIT.L06.11 Stanzas and Scenes",
+    "adds": "Show how chapters, scenes or stanzas fit together."
+   },
+   {
+    "grade": "6",
+    "job": "T-0034",
+    "from1": "READ.COMP.L07.03 Author's Build",
+    "adds": "Explain how one sentence, paragraph or chapter fits the whole."
+   },
+   {
+    "grade": "7",
+    "job": "T-0035",
+    "from1": "READ.LIT.L08.10 How the Parts Fit",
+    "adds": "Explain how the major sections add to the whole and to the ideas."
+   },
+   {
+    "grade": "8",
+    "job": "T-0036",
+    "from1": "READ.LIT.L09.02 Long Book Builder",
+    "adds": "Compare how texts are built, and how that shapes meaning."
+   }
+  ]
+ },
+ {
+  "skill": "Comparing texts and arguments",
+  "why": "Put two texts side by side, and weigh claims and reasons (Common Core standards 6, 8 and 9).",
+  "steps": [
+   {
+    "grade": "2",
+    "job": "T-0037",
+    "from1": "New for 2.0",
+    "adds": "Compare two versions of one story, or two texts on one topic."
+   },
+   {
+    "grade": "3",
+    "job": "T-0038",
+    "from1": "New for 2.0",
+    "adds": "Compare the main points and key details of two texts on one topic."
+   },
+   {
+    "grade": "4",
+    "job": "T-0039",
+    "from1": "READ.COMP.L05.23 Two Accounts, One Event",
+    "adds": "Compare a firsthand and a secondhand account of one event."
+   },
+   {
+    "grade": "5",
+    "job": "T-0040",
+    "from1": "READ.COMP.L06.14 One Event, Many Accounts",
+    "adds": "Compare several accounts of one event and their points of view."
+   },
+   {
+    "grade": "6",
+    "job": "T-0041",
+    "from1": "READ.COMP.L07.04 Claim Spotter",
+    "adds": "Trace an argument, and tell claims that are backed from claims that are not."
+   },
+   {
+    "grade": "7",
+    "job": "T-0042",
+    "from1": "READ.COMP.L08.01 Side by Side",
+    "adds": "Show how two authors shape the same topic differently."
+   },
+   {
+    "grade": "8",
+    "job": "T-0043",
+    "from1": "READ.COMP.L09.19 Check a Claim",
+    "adds": "Judge whether the reasoning is sound and the evidence is enough."
+   }
+  ]
+ },
+ {
+  "skill": "Words and language",
+  "why": "What words mean in the text: clues, figurative language and tone (Common Core standard 4, and Language 4 and 5).",
+  "steps": [
+   {
+    "grade": "2",
+    "job": "T-0044",
+    "from1": "READ.VOC.L03.04 Clue Spotter",
+    "adds": "Use clues in the sentence to find what a word means."
+   },
+   {
+    "grade": "3",
+    "job": "T-0045",
+    "from1": "READ.VOC.L04.03 Literal or Not",
+    "adds": "Tell a word's plain meaning from its picture meaning."
+   },
+   {
+    "grade": "4",
+    "job": "T-0046",
+    "from1": "READ.VOC.L05.06 As Brave as a Lion",
+    "adds": "Explain similes, metaphors and idioms in a story."
+   },
+   {
+    "grade": "5",
+    "job": "T-0047",
+    "from1": "READ.VOC.L06.06 What the Saying Means",
+    "adds": "Explain figurative language and what it adds."
+   },
+   {
+    "grade": "6",
+    "job": "T-0048",
+    "from1": "READ.VOC.L07.06 The Wind Whispered",
+    "adds": "Explain how one word's feeling changes the tone."
+   },
+   {
+    "grade": "7",
+    "job": "T-0049",
+    "from1": "READ.VOC.L08.01 Beyond Literal",
+    "adds": "Show how word choice and sound shape meaning and tone."
+   },
+   {
+    "grade": "8",
+    "job": "T-0050",
+    "from1": "READ.VOC.L09.04 Irony and Puns",
+    "adds": "Explain word play, irony and allusion, and their effect."
+   }
+  ]
+ }
+]

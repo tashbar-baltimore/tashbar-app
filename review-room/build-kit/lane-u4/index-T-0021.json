@@ -1,0 +1,140 @@
+{
+ "job": "T-0021",
+ "file": "lessons/T-0021.json",
+ "subject": "Reading",
+ "grade": "7",
+ "unit": "Grade 7 · Characters, setting and plot",
+ "kind": "Story Case",
+ "title": "Setting File: After Twenty Years",
+ "from1": "New for 2.0: fills a gap (1.0 has no lesson for this skill in this grade)",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Story Case on how setting shapes the characters and the plot (RL.7.3). He reads O. Henry's After Twenty Years (adapted, public domain, in the library): on a dark, rainy New York night a man waits in a doorway for the friend he left twenty years ago. He proves how the dark, the match, the rain and the bright corner light decide what happens. He fills Setting, Effect and Choice, then a new story with help (a blackout Shabbos) and one alone (a fog bell).",
+ "changes": [
+  "New lesson: 1.0's only Grade 7 lesson near this skill (Long Story Coach) teaches reading stamina, not setting and plot.",
+  "A whole classic short story read page by page (11 pages, about 1,290 words).",
+  "Watch me first: the guide reads the hour, the weather and the empty street and fills Setting.",
+  "Every question is pick and prove; three need every proof spot.",
+  "Questions ask what the setting does: what the dark hides, what the match and the glare show, what the rain makes people do.",
+  "New case (The Blackout Shabbos) and a last story alone (Reuven and the fog bell), picture shown only after he answers.",
+  "Tomorrow's check: the Blizzard Minyan.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 6 page (where a character begins to change: Yitzchok's word cards; notepad picture shown after he answers).",
+  "v2: every practice question (13) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the new case).",
+  "v2: a build-the-because scene before The setting decided the story: how the dark street let Jimmy know Bob, with Jimmy's note as proof.",
+  "v2: hook cut to 40 words or fewer; wrong choices lengthened so the right choice is not the longest most of the time; tonight's date said as a conclusion.",
+  "v2: the match-light proof's second part is now the face details the light shows (with keen eyes, and a little white scar); the play test could not tap 'square-jawed'."
+ ],
+ "kept": [
+  "Grade 7 place on the reading path.",
+  "A real public-domain classic already in the library (C68.ST6.01)."
+ ],
+ "open": [
+  "This is a NEW lesson: 1.0 has no lesson for this skill in this grade, so there is no 1.0 screen to compare.",
+  "The new case, last story and tomorrow's story were written for this lesson; a reviewer should read them for fairness and fit.",
+  "The story is a crime story with a twist (a wanted man is arrested). It is in the school library, but a reviewer should confirm it fits Grade 7.",
+  "C68.ST6.01 is labeled Grade 6 in the library; it is used here for Grade 7 because the setting work is harder. If a Grade 6 lesson later uses it, pick one.",
+  "No pictures were made for this story. The pages use loose library art (moon at night, an old New York street, a steam engine, rain at dusk, a note on a table). Orders: g7-twenty-doorway, g7-twenty-match, g7-twenty-glare, g7-twenty-note.",
+  "The checker warns about some long sentences; they are O. Henry's own.",
+  "Grade 6-8 typed sentence: waits on a player change."
+ ],
+ "before": {
+  "teach": {
+   "text": "1.0 has no Grade 7 lesson that teaches this skill (RL.7.3), so there is no teaching screen to compare. 1.0 READ.COMP.L08.19 'Long Story Coach' is a reading-stamina lesson.",
+   "note": "From the 1.0 source and the register. No screenshot."
+  },
+  "practice": {
+   "text": "No practice for this skill in this grade in 1.0.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "No 1.0 lesson, so no miss feedback to compare.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "No 1.0 lesson, so nothing he proves alone on a new text for this skill.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0021-after-teach.png",
+   "note": "Watch me: the guide lights up 'barely ten o'clock at night', 'had almost emptied the streets' and the closed shops, and fills Setting: dark, empty, windy street."
+  },
+  "practice": {
+   "note": "He picks why the waiting man explains himself before the officer asks, and taps the proof: the man leaning in the doorway of a darkened hardware store."
+  },
+  "miss": {
+   "note": "A wrong pick or proof tap is marked and a hint sends him to where the man is standing and what that place is like at this hour."
+  },
+  "check": {
+   "img": "shots/T-0021-after-check.png",
+   "note": "Last story, alone: fog swallows the marina lights and Reuven guides his grandfather in with a bell. He picks and proves the setting, the plan and the effect; the picture shows after."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 has no Grade 7 lesson for how setting shapes characters and plot. v1 teaches the move once, has him read a whole classic story, prove every answer with the exact words, and use it on two new stories. It is a fair Grade 7 lesson. It needs four pictures before 2.0, and a reviewer should confirm the story fits.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 7 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "No lesson for it in this grade",
+     "Yes, how setting shapes the characters and the plot (RL.7.3)",
+     "how setting shapes the characters and the plot (RL.7.3)"
+    ],
+    [
+     "Teaching",
+     "None",
+     "Watch me on page 1, then a tip",
+     "Show the move once"
+    ],
+    [
+     "Reading",
+     "None",
+     "A whole classic short story, about 1,290 words",
+     "Real grade-level text"
+    ],
+    [
+     "Proof",
+     "None",
+     "Every answer, tap the exact words",
+     "Cite text evidence (RL.7.1)"
+    ],
+    [
+     "Alone at the end",
+     "No",
+     "New case + unseen last story",
+     "Show it on a new text"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Each answer needs the right idea in other words and the exact proof; the checker found at most 2 questions that share a word with their proof sentence.",
+     "Several questions need every proof spot, so one lucky tap is not enough."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 22 minutes."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Characters, setting and plot, Grade 6 to 8: Grade 6 T-0020 plot in episodes, Grade 7 T-0021 setting shapes the story, Grade 8 T-0022 lines that move the story."
+    ]
+   }
+  ]
+ }
+}

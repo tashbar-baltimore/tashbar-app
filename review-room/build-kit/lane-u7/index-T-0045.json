@@ -1,0 +1,149 @@
+{
+ "job": "T-0045",
+ "file": "lessons/T-0045.json",
+ "subject": "Reading",
+ "grade": "3",
+ "unit": "Grade 3 · Reading Vocabulary",
+ "kind": "Story Case",
+ "title": "Literal or Not: words that mean what they say, and words that paint a picture",
+ "from1": "READ.VOC.L04.03 “Literal or Not”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "summary": "Grade 3 step of the “Words and language” ladder. He reads chapters 1 and 2 of The Missing Map and sorts literal words from nonliteral ones: clocks that “say” tick, dust like a cloud, a new “case”, a heart that “jumps”. Each is pick and prove. Then 1.0's idioms in a new story with help, and a last story alone.",
+ "changes": [
+  "He meets picture words inside a whole real book, not a list of idioms.",
+  "One job runs the lesson: fill Naftali's word file (like a cloud, new case, heart jump).",
+  "He also meets words that DO mean just what they say (the torn map), so he learns to check, not to guess.",
+  "Every question is pick and prove: the clue in the story proves the meaning.",
+  "Watch me uses 1.0's own piece of cake example, once.",
+  "The last check is a story he has never seen, no hints.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 2 page (a clue around a new word: famished; cookie picture shown after he answers).",
+  "v2: every practice question (9) has a twin, a new short text he does alone after two misses (the howling wind, like the wind, a broken glass, the garden helper, a baseball bat, a face lit up, a flashlight, feeling blue, keep an eye on); two twins scenes (after the book, and after the new case).",
+  "v2: a build-the-because scene before the solved screen: was there a real cloud in the workshop, with the dust sentence as proof.",
+  "v2: hook cut to 20 words or fewer; the dust question gets wrong choices about things on the page and a right choice that is not the longest; the heart-jump hint no longer names the feeling."
+ ],
+ "kept": [
+  "The same skill and path place (230).",
+  "1.0's method: read it word for word; if it doesn't fit, find what it really means.",
+  "1.0's idioms: a piece of cake, under the weather, lend a hand, in hot water."
+ ],
+ "open": [
+  "The Missing Map has no pictures yet. v1 uses stand-in library pictures; two picture orders are in the lesson.",
+  "1.0 also teaches wise sayings (the early bird catches the worm). v1 leaves them to Grade 4 (READ.VOC.L05.07).",
+  "1.0's Register title for this ladder step was Clue Hunter (READ.VOC.L04.01); the 1.0 data for Clue Hunter teaches word roots, so v1 is built from Literal or Not (READ.VOC.L04.03), which is the real Grade 3 literal and nonliteral lesson.",
+  "The new, last and tomorrow stories were written for this lesson and need a fairness check."
+ ],
+ "before": {
+  "teach": {
+   "text": "A worked example: the test was a piece of cake, read word for word, does not fit, so it means very easy. An oops: Zeidy is under the weather.",
+   "note": "From the 1.0 source (src/CoreDataG6.html). No screenshot."
+  },
+  "practice": {
+   "text": "Match idioms to meanings, a Mistake Detective sort, finish the saying (the early bird), sort idioms from wise sayings, build a saying. All lists, no story.",
+   "note": "From the 1.0 source (src/CoreDataG6.html). No screenshot."
+  },
+  "miss": {
+   "text": "A fixed hint line for each item.",
+   "note": "From the 1.0 source (src/CoreDataG6.html). No screenshot."
+  },
+  "check": {
+   "text": "Fill the gap with the idiom that fits (lend a hand). One sentence.",
+   "note": "From the 1.0 source (src/CoreDataG6.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0045-after-teach.png",
+   "note": "Watch me, once: a piece of cake does not fit word for word; the clue (he got every word right) shows it means very easy."
+  },
+  "practice": {
+   "note": "The clocks all said tick, tick, tick: he picks that they only ticked at once (clocks can't talk) and taps the line as proof."
+  },
+  "miss": {
+   "note": "He picked that the clocks talked to Naftali. The hint: read it word for word; do clocks have mouths? Then listen to the sound they made."
+  },
+  "check": {
+   "img": "shots/T-0045-after-check.png",
+   "note": "Last story, alone: in hot water and a breeze, never seen, no hints, the picture hidden until he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught idioms as lists to match and sort, with no reading. v1 has him meet literal and nonliteral words in a whole chapter book, check each one word for word, and prove the meaning with the story. Ready for review. The book needs its own pictures.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 3 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: idioms and sayings",
+     "Yes, in a whole book",
+     "Distinguish literal and nonliteral language in context (RL.3.4, L.3.5a)"
+    ],
+    [
+     "Reading",
+     "Single lines",
+     "About 720 words: two chapters plus 3 new stories",
+     "Whole Grade 3 chapters"
+    ],
+    [
+     "Questions",
+     "Matches, sorts, a cloze",
+     "11 questions, 9 of them pick and prove",
+     "Each meaning proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "A cloze with 3 choices",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 12 minutes",
+     "About 18 minutes",
+     "One Grade 3 lesson"
+    ],
+    [
+     "Pictures",
+     "Emoji tiles",
+     "Library stand-ins (two orders)",
+     "The book's own pictures"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. He has to decide literal or not before he can find the meaning, and one item (the torn map) is literal on purpose."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 18 minutes by the checker (720 words at 70 a minute, 13 questions)."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 Clue Spotter, G3 Literal or Not (this), G4 As Brave as a Lion, G5 to G8 figurative language, word choice and tone."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Book: The Shabbos Street Club and the Missing Map, chapters 1-2 (Tashbar original).",
+     "Pictures: art library stand-ins (licences in art/CATALOG.md).",
+     "Watch me example and idioms from 1.0. Stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}

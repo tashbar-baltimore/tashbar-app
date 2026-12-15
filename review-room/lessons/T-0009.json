@@ -1,0 +1,771 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 2 'The lesson of the story', step 1. He reads a whole library chapter book (all 3 chapters) and fills a retell card: what starts it, the middle, how it ends, and the lesson. Most questions are pick-and-prove: he picks the part (said in other words than the book), then taps the book's words that show it. A new short story with help, then a last story alone. No recorded sounds are needed.",
+ "meta": {
+  "jobId": "T-0009",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
+  "subject": "READ",
+  "grade": "2",
+  "unit": "Grade 2 · Unit 1 Story Detectives",
+  "pathPosition": "Grade 2 reading, path position 216, right after READ.COMP.L03.05 Who, What, Where, When (T-0001).",
+  "builder": "Claude Code session (Dec 13)",
+  "reviewer": "",
+  "lastChanged": "2026-12-15",
+  "from1": {
+   "lessonId": "READ.LIT.L03.01",
+   "title": "Retell It",
+   "sourceFile": "src/U_G2_READ_LIT.html (also src/OneBiteDataRead2.html, src/CoreDataC231.html)",
+   "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
+   "seenHow": "source only; no live playthrough"
+  },
+  "whyV2": "Outside audit upgrade: Grade 2 decodable text (at most 20 words a page, 8 a sentence), twins, because scene, review page."
+ },
+ "skill": {
+  "iCan": "I can retell a whole story in order, the beginning, the middle and the end, skip the small details, and say the lesson it teaches.",
+  "buildsOn": [
+   "T-0001 READ.COMP.L03.05 Who, What, Where, When",
+   "READ.LIT.L03.02 Book: Shaul Can Draw (he read this book earlier in Grade 2)"
+  ],
+  "ladderStep": "Ladder 'The lesson of the story' (main idea, summary and theme; Common Core RL.x.2), Grades 2 to 8. Grade 2 (this lesson, RL.2.2): retell beginning, middle and end, and the lesson. Next, Grade 3: T-0010 READ.LIT.L04.01 Moral of the Story (find the moral and show how the details carry it). Then G4 T-0011 What Did He Learn?, G5 T-0012 Summary with a Theme, G6 T-0013 Plot and Theme, G7 T-0014 Theme Tracker, G8 T-0015 What It Means to Me.",
+  "notThisLesson": [
+   "writing the retell himself (the 1.0 lesson ends with a written retell; see open)",
+   "telling the moral of a story with a hard choice (T-0010, Grade 3)"
+  ]
+ },
+ "book": {
+  "title": "Shaul Can Draw",
+  "texts": [
+   "F.G2.01.1",
+   "F.G2.01.2",
+   "F.G2.01.3"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Tashbar art library, g2-draw-* (made for Tashbar Baltimore with an AI image tool, owned by the school)"
+ },
+ "caseCard": {
+  "title": "My retell card",
+  "slots": [
+   {
+    "id": "first",
+    "icon": "when",
+    "label": "First:"
+   },
+   {
+    "id": "then",
+    "icon": "what",
+    "label": "Then:"
+   },
+   {
+    "id": "end",
+    "icon": "glass",
+    "label": "At the end:"
+   },
+   {
+    "id": "lesson",
+    "icon": "who",
+    "label": "Lesson:"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "g2-draw-cover",
+   "alt": "Shmuli and Dov sit by a tall brick wall with a ball. A boy looks over the wall from the other side.",
+   "title": "Tell it to the class!",
+   "say": "Rebbe asks each boy to retell a story. Tell how it starts, the middle, the end, and the lesson.",
+   "button": "Open the book"
+  },
+  {
+   "type": "tip",
+   "say": "How to retell a story",
+   "rows": [
+    {
+     "slot": "when",
+     "say": "First: who is in it, and what goes wrong."
+    },
+    {
+     "slot": "what",
+     "say": "Then: what happens in the middle."
+    },
+    {
+     "slot": "glass",
+     "say": "At the end: how the trouble is fixed."
+    },
+    {
+     "slot": "who",
+     "say": "The lesson: a good thing we learn to do. Skip the small details."
+    }
+   ],
+   "button": "Show me",
+   "pic": "t2c-stepping-stones-across-water",
+   "alt": "A path of flat stepping stones across shallow water."
+  },
+  {
+   "type": "page",
+   "pic": "g1-pita-p7",
+   "alt": "Shmuli sits in a mud puddle, covered in mud and smiling, while Pita the donkey eats a fig.",
+   "text": "Pita sat in the mud. Shmuli held out a fig. Pita got up. Then Shmuli fell in the mud!",
+   "ask": {
+    "q": "What happened first?",
+    "choices": [
+     "Pita was sitting in the mud.",
+     "Shmuli fell down in the mud.",
+     "Pita got up out of the mud."
+    ],
+    "answer": "Pita was sitting in the mud.",
+    "proof": [
+     "Pita sat in the mud."
+    ],
+    "pickHint": "First is what happens before all the rest. Look at the start.",
+    "hint": "Find the very first thing that happens.",
+    "showWhy": "Pita was in the mud first. Then came the fig. Shmuli fell last.",
+    "kind": "review (Grade 1): what happened first"
+   },
+   "title": "Quick review from Grade 1",
+   "picAfter": true
+  },
+  {
+   "type": "watch",
+   "pic": "bean-sprout-pushing-up-from-soil",
+   "alt": "A young bean sprout pushing up out of dark soil.",
+   "text": "Moishy planted a bean. He forgot to water it. It bent over! He watered it every day. It grew big!",
+   "say": "Watch me retell a little story, on my fingers.",
+   "demo": [
+    {
+     "say": "First: Moishy planted a bean. That is how it starts.",
+     "mark": "Moishy planted a bean."
+    },
+    {
+     "say": "Then: he forgot to water it, and it bent over. That is the trouble in the middle.",
+     "mark": "He forgot to water it.|It bent over!"
+    },
+    {
+     "say": "At the end: he watered it every day, and it grew. The trouble is fixed.",
+     "mark": "He watered it every day.|It grew big!"
+    },
+    {
+     "say": "The lesson: take care of what you are given, every day. Now it is your turn, with a whole book!",
+     "mark": "He watered it every day."
+    }
+   ],
+   "fill": {
+    "slot": "demo",
+    "with": "Moishy's plant"
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c1p1",
+   "alt": "Shmuli and Dov play ball on a sunny lawn by a tall brick wall. Hop sits on the grass.",
+   "text": "Shmuli and Dov played ball. Hop sat in the grass. Dov gave the ball a big kick. Up it went!"
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c1p2",
+   "alt": "The ball sails over the tall brick wall. Shmuli holds his head.",
+   "text": "The ball went over the tall wall. Thump! “Oh no,” said Shmuli. “That was my best ball.”",
+   "ask": {
+    "q": "What goes wrong at the start of the story?",
+    "choices": [
+     "The ball is lost on the other side.",
+     "Shmuli's best ball pops with a loud thump.",
+     "Shmuli gets hit hard by the ball."
+    ],
+    "answer": "The ball is lost on the other side.",
+    "proof": [
+     "The ball went over the tall wall."
+    ],
+    "pickHint": "Thump is just a sound. Read on: where did the ball go?",
+    "hint": "What goes wrong is the trouble. Find where the ball ended up.",
+    "showWhy": "The ball went over the wall. It did not pop or hit Shmuli. That is the trouble.",
+    "slot": "first",
+    "fill": "Ball over the wall",
+    "twin": {
+     "text": "Zev and Tuvia flew a kite. They ran and ran. Then the kite got stuck in a tree!",
+     "q": "What goes wrong at the start of the story?",
+     "choices": [
+      "They can't get the kite down.",
+      "Zev and Tuvia run and run.",
+      "The kite will not go up at all."
+     ],
+     "answer": "They can't get the kite down.",
+     "proof": [
+      "Then the kite got stuck in a tree!"
+     ],
+     "hint": "What goes wrong is the trouble. Running is not trouble. What happens to the kite?"
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c1p3",
+   "alt": "The two boys stand by the tall brick wall. Shmuli thinks. Dov yawns.",
+   "text": "“Who lives there?” asked Dov. “I do not know,” said Shmuli. “A boy, I think.”",
+   "ask": {
+    "q": "Shmuli is not sure. Who does he guess is next door?",
+    "answer": "A boy",
+    "hint": "Find what Shmuli says after “I do not know.”",
+    "showWhy": "Shmuli says, “A boy, I think.” I think means a guess.",
+    "twin": {
+     "text": "“Who left this hat?” asked Moshe. “I am not sure,” said Yaakov. “Zeidy, I think.”",
+     "q": "Yaakov is not sure. Who does he guess left the hat?",
+     "answer": "Zeidy",
+     "hint": "Find what Yaakov says after “I am not sure.”"
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c1p4",
+   "alt": "The boys press their ears to the tall wall, listening.",
+   "text": "The boys stood by the wall. It was too tall to get over.",
+   "ask": {
+    "q": "Can Shmuli and Dov fetch the ball themselves?",
+    "choices": [
+     "No. The wall is too high.",
+     "Yes. They just go over the wall.",
+     "Yes. They stand on top of the wall."
+    ],
+    "answer": "No. The wall is too high.",
+    "proof": [
+     "It was too tall to get over."
+    ],
+    "pickHint": "Look at what the page says about the wall.",
+    "hint": "Find the words that show the boys are stuck.",
+    "showWhy": "The wall was too tall to get over. They stood by it, not on it.",
+    "twin": {
+     "text": "Gavi's cat ran up a big tree. Gavi stood under it. The tree was too tall to climb.",
+     "q": "Can Gavi get his cat down by himself?",
+     "choices": [
+      "No. The tree is too high.",
+      "Yes. He runs up the tree.",
+      "Yes. He grabs it from below."
+     ],
+     "answer": "No. The tree is too high.",
+     "proof": [
+      "The tree was too tall to climb."
+     ],
+     "hint": "Look at what the text says about the tree. Who ran up it?"
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c1p4",
+   "alt": "The boys press their ears to the tall wall, listening.",
+   "text": "Then a sound came from the wall. Scrape, scrape, scrape. “What is that?” said Dov."
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c2p1",
+   "alt": "Shmuli peeks through a crack in the wall. On the other side a boy draws with chalk.",
+   "text": "Shmuli found a crack in the wall. He looked in. He saw a boy with chalk."
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c2p2",
+   "alt": "A boy kneels on a stone path, drawing a big chalk hawk with wide wings. Hop looks on.",
+   "text": "He drew a big hawk on the path. It had long wings and sharp claws. It looked so real!",
+   "ask": {
+    "q": "A retell skips small details. Which part of this page is a small detail?",
+    "choices": [
+     "What the bird he drew looks like",
+     "That the boy next door can draw very well",
+     "That he drew a hawk on the path."
+    ],
+    "answer": "What the bird he drew looks like",
+    "proof": [
+     "It had long wings and sharp claws."
+    ],
+    "pickHint": "A big part changes what happens next. Which part does not change the story?",
+    "hint": "A small detail does not change what happens. Which words could you skip?",
+    "showWhy": "Wings and claws are fun to see. But they do not change what happens. A retell skips them.",
+    "twin": {
+     "text": "Yossi lost his cap. It was blue with a white star. Ari found it on a bench.",
+     "q": "Which part of this story is a small detail?",
+     "choices": [
+      "What the cap looks like",
+      "That Yossi lost his cap",
+      "That Ari found the cap"
+     ],
+     "answer": "What the cap looks like",
+     "proof": [
+      "It was blue with a white star."
+     ],
+     "hint": "A small detail does not change what happens. Which part could you skip?"
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c2p3b",
+   "alt": "Shmuli calls through a narrow crack in the wall. On the other side, a boy jumps in surprise.",
+   "text": "“Hello!” called Shmuli. The boy jumped. “I am Shaul,” he said. “We just got here.”",
+   "ask": {
+    "q": "What is the new boy's name?",
+    "answer": "Shaul",
+    "hint": "Find what the boy says about himself.",
+    "showWhy": "The boy says, “I am Shaul.”",
+    "twin": {
+     "text": "“Hi!” said Mendy. The new boy smiled. “I am Kalman,” he said.",
+     "q": "What is the new boy's name?",
+     "answer": "Kalman",
+     "hint": "Find what the new boy says about himself."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c2p4",
+   "alt": "Shaul passes the soccer ball back through a gap at the bottom of the wall.",
+   "text": "Shaul gave the ball back. “Thank you!” said Shmuli. “You can draw so well!” Shaul's face turned pink.",
+   "ask": {
+    "q": "What happens in the middle of the story?",
+    "choices": [
+     "Shaul hands it over. Shmuli likes his art.",
+     "Shaul keeps the ball, so Shmuli is very sad.",
+     "Shmuli's face turns pink as he draws."
+    ],
+    "answer": "Shaul hands it over. Shmuli likes his art.",
+    "proof": [
+     "Shaul gave the ball back.",
+     "You can draw so well!"
+    ],
+    "proofAll": true,
+    "partNote": "Good. Now find what Shmuli says about Shaul.",
+    "pickHint": "Who has the ball now? What does Shmuli say to him?",
+    "hint": "The middle has two parts: what Shaul did, and what Shmuli said.",
+    "showWhy": "Shaul gave the ball back. Shmuli said he can draw so well.",
+    "slot": "then",
+    "fill": "Shaul gives it back",
+    "twin": {
+     "text": "Ezra's hat fell in the pond. Sruli got it out. “Thank you!” said Ezra. “You are kind!”",
+     "q": "What happens in the middle of the story?",
+     "choices": [
+      "Sruli saves it, and Ezra is glad.",
+      "Sruli thanks Ezra for the hat.",
+      "Sruli drops his own hat in the pond."
+     ],
+     "answer": "Sruli saves it, and Ezra is glad.",
+     "proof": [
+      "Sruli got it out.",
+      "Thank you!"
+     ],
+     "proofAll": true,
+     "partNote": "Good. Now find what Ezra says.",
+     "hint": "The middle has two parts: what Sruli did, and what Ezra said."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c3p1",
+   "alt": "On Shmuli's lawn, Shmuli invites Shaul to play. Shaul looks down.",
+   "text": "“Come play with us,” said Shmuli. Shaul looked down. “I can draw,” he said. “But I can't kick at all.”",
+   "ask": {
+    "q": "What is hard for Shaul?",
+    "choices": [
+     "Kicking a ball",
+     "Drawing a hawk",
+     "Asking boys to play ball"
+    ],
+    "answer": "Kicking a ball",
+    "proof": [
+     "But I can't kick at all."
+    ],
+    "pickHint": "Shaul tells what he can do, and what he can't. Read his words.",
+    "hint": "Find what Shaul says he can't do.",
+    "showWhy": "Shaul can draw. But he says he can't kick at all.",
+    "twin": {
+     "text": "“Let's sing!” said Moshe. Yehuda shook his head. “I can clap,” he said. “But I can't sing well.”",
+     "q": "What is hard for Yehuda?",
+     "choices": [
+      "Singing a song",
+      "Clapping his hands",
+      "Asking boys to sing"
+     ],
+     "answer": "Singing a song",
+     "proof": [
+      "But I can't sing well."
+     ],
+     "hint": "Yehuda tells what he can do, and what he can't. Find the can't."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c3p2",
+   "alt": "Dov bends and points at the soccer ball to show Shaul how to kick.",
+   "text": "“We will help you,” said Dov. “Look at the ball. Then kick it hard!” Shaul came to the lawn.",
+   "ask": {
+    "q": "How do Shmuli and Dov help him?",
+    "choices": [
+     "They show him how to kick.",
+     "They kick the ball for him.",
+     "They go over to Shaul's lawn."
+    ],
+    "answer": "They show him how to kick.",
+    "proof": [
+     "Look at the ball.",
+     "Then kick it hard!"
+    ],
+    "pickHint": "Listen to Dov. Does he kick, or does he tell Shaul what to do?",
+    "hint": "Find what Dov tells Shaul to do.",
+    "showWhy": "Dov tells him to look at the ball, then kick. That shows him how.",
+    "twin": {
+     "text": "“I can't ride a bike,” said Leib. “We will help,” said Avi. “Hold on. Then push hard!”",
+     "q": "How does Avi help Leib?",
+     "choices": [
+      "He shows him how to ride.",
+      "He pushes the bike for him.",
+      "He runs off to get help."
+     ],
+     "answer": "He shows him how to ride.",
+     "proof": [
+      "Hold on.",
+      "Then push hard!"
+     ],
+     "hint": "Find what Avi tells Leib to do."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c3p3",
+   "alt": "Shaul gives the ball a huge kick, and it flies up over the wall.",
+   "text": "Shaul gave the ball a big kick. Up, up, up! It sailed over the wall. Thump!",
+   "ask": {
+    "q": "How does the story end?",
+    "choices": [
+     "He kicks so well, it goes up and over!",
+     "The ball hits the wall and falls down.",
+     "Shaul's kick is weak, and the ball stops."
+    ],
+    "answer": "He kicks so well, it goes up and over!",
+    "proof": [
+     "Shaul gave the ball a big kick.",
+     "Up, up, up!",
+     "It sailed over the wall."
+    ],
+    "pickHint": "Did the ball hit the wall this time? Read what the ball did.",
+    "hint": "Find the words that show how Shaul's kick went.",
+    "showWhy": "It was a big kick. The ball went up and over the wall. Shaul can kick now!",
+    "slot": "end",
+    "fill": "He kicks it over!",
+    "twin": {
+     "text": "Chezky got on his bike. He held on. Then he pushed hard. Zoom! Off he went!",
+     "q": "How does the story end?",
+     "choices": [
+      "Chezky rides off on his bike!",
+      "Chezky falls off the bike.",
+      "Chezky just holds on and sits."
+     ],
+     "answer": "Chezky rides off on his bike!",
+     "proof": [
+      "Zoom!",
+      "Off he went!"
+     ],
+     "hint": "Read the last part. Does off mean he fell, or he went?"
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "g2-draw-c3p4",
+   "alt": "Shmuli and Dov lie laughing on the lawn while Shaul grins.",
+   "text": "“You helped me kick!” said Shaul. Shmuli and Dov smiled. “Don’t worry! I know a boy who lives there!”",
+   "ask": {
+    "q": "What lesson do Shmuli and Dov teach us?",
+    "choices": [
+     "Help a new boy join in.",
+     "Never kick a ball too hard.",
+     "Throw a ball over a wall."
+    ],
+    "answer": "Help a new boy join in.",
+    "proof": [
+     "“You helped me kick!”",
+     "Shmuli and Dov smiled."
+    ],
+    "pickHint": "Think about the whole book. What did Shmuli and Dov do for Shaul?",
+    "hint": "A happy end shows the good choice worked. Find what Shaul says to them.",
+    "showWhy": "They helped Shaul play. At the end all three are happy. So help a new boy join in.",
+    "slot": "lesson",
+    "fill": "Help a new friend",
+    "twin": {
+     "text": "Gedalya was new. He sat by himself. Chaim said, “Come sit with us!” Now they are friends.",
+     "q": "What lesson does Chaim teach us?",
+     "choices": [
+      "Ask a new boy to join you.",
+      "It is best to sit by yourself.",
+      "A new boy must find friends himself."
+     ],
+     "answer": "Ask a new boy to join you.",
+     "proof": [
+      "Come sit with us!",
+      "Now they are friends."
+     ],
+     "hint": "What did Chaim do for the new boy? How did it end?"
+    }
+   }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "g2-draw-c2p2",
+   "alt": "A boy kneels on a stone path, drawing a big chalk hawk with wide wings. Hop looks on.",
+   "q": "What is the lesson of Shaul Can Draw? Say it with proof.",
+   "answers": [
+    {
+     "t": "Help a new boy join in",
+     "ok": true
+    },
+    {
+     "t": "Never kick a ball too hard",
+     "why": "Nothing in the story says a big kick is bad."
+    },
+    {
+     "t": "Drawing is better than ball",
+     "why": "Shaul can draw, but the story is about helping him play."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "“We will help you,” said Dov.",
+     "ok": true,
+     "why": "Dov and Shmuli help the new boy play."
+    },
+    {
+     "t": "It had long wings and sharp claws.",
+     "why": "That is a small detail about the hawk."
+    },
+    {
+     "t": "The ball went over the tall wall.",
+     "why": "That is the trouble at the start, not the lesson."
+    }
+   ]
+  },
+  {
+   "type": "solved",
+   "say": "Your retell card is done!",
+   "stamp": "Retold!",
+   "pic": "t2c-sidewalk-chalk-sticks",
+   "alt": "Thick sticks of colored chalk lying on a gray sidewalk."
+  },
+  {
+   "type": "case",
+   "title": "New story: Dovid Reads",
+   "pic": "core-w13-readaloud-today",
+   "alt": "Boys sit on a couch. A small boy reads his page out loud, pointing, while his friend listens.",
+   "text": "Dovid read too fast. He mixed up the words. “Go slow,” said Naftali. Dovid did. Every word was right!",
+   "asks": [
+    {
+     "q": "What goes wrong at the start?",
+     "choices": [
+      "He goes so fast, he gets it wrong.",
+      "Naftali reads too fast and mixes up words.",
+      "Dovid reads too slow."
+     ],
+     "answer": "He goes so fast, he gets it wrong.",
+     "proof": [
+      "Dovid read too fast.",
+      "He mixed up the words."
+     ],
+     "pickHint": "What did Dovid do the first time he read?",
+     "hint": "Find the words that tell how he read the first time.",
+     "slot": "first",
+     "icon": "when",
+     "label": "First:",
+     "showWhy": "Dovid read too fast, so he mixed up the words. That is the trouble.",
+     "twin": {
+      "text": "Ari ran to the bus. He ran too fast. He fell down!",
+      "q": "What goes wrong at the start?",
+      "choices": [
+       "He rushes, so he trips.",
+       "The bus goes too fast.",
+       "Ari runs too slow."
+      ],
+      "answer": "He rushes, so he trips.",
+      "proof": [
+       "He ran too fast.",
+       "He fell down!"
+      ],
+      "hint": "Find how Ari ran, and what happened."
+     }
+    },
+    {
+     "q": "What is the lesson of this story?",
+     "choices": [
+      "Slow down and try again.",
+      "Always read as fast as you can.",
+      "Let a friend read it for you."
+     ],
+     "answer": "Slow down and try again.",
+     "proof": [
+      "“Go slow,” said Naftali.",
+      "Dovid did.",
+      "Every word was right!"
+     ],
+     "pickHint": "What did Dovid do the second time? How did it end?",
+     "hint": "Find the words that show how it ended.",
+     "slot": "lesson",
+     "icon": "who",
+     "label": "Lesson:",
+     "showWhy": "Dovid went slow and read again. Every word was right. So slow down and try again.",
+     "twin": {
+      "text": "Moshe made a tower. It fell. “Make the bottom big,” said Zeidy. Moshe did. Now it stands!",
+      "q": "What is the lesson of this story?",
+      "choices": [
+       "Listen to good help, and try again.",
+       "Never make a tall tower.",
+       "Let Zeidy make it for you."
+      ],
+      "answer": "Listen to good help, and try again.",
+      "proof": [
+       "Moshe did.",
+       "Now it stands!"
+      ],
+      "hint": "What did Moshe do after Zeidy spoke? How did it end?"
+     }
+    }
+   ]
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "check",
+   "title": "Last story. You do it alone!",
+   "unseen": true,
+   "pic": "core-f-l0301-today",
+   "alt": "A boy cuts a blank paper card in half while a pet rabbit watches from a basket.",
+   "picAfter": true,
+   "text": "Dov had no paper for a card. Shmuli cut his paper in half. “Now we both have one!” he said.",
+   "asks": [
+    {
+     "q": "What is the trouble in this story?",
+     "choices": [
+      "Dov can't make a card.",
+      "Shmuli cuts Dov's paper in half.",
+      "Shmuli has no paper for a card."
+     ],
+     "answer": "Dov can't make a card.",
+     "proof": [
+      "Dov had no paper for a card."
+     ],
+     "slot": "first",
+     "icon": "when",
+     "label": "Trouble:"
+    },
+    {
+     "q": "What does this story teach us?",
+     "choices": [
+      "Share with a friend.",
+      "Cut every paper in half.",
+      "Always keep paper for a card."
+     ],
+     "answer": "Share with a friend.",
+     "proof": [
+      "Shmuli cut his paper in half.",
+      "Now we both have one!"
+     ],
+     "slot": "lesson",
+     "icon": "who",
+     "label": "Lesson:"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can retell a whole story, with the lesson!",
+   "pic": "g2-badge-c1p3",
+   "alt": "Shmuli, Dov and Shaul, with backpacks, walk together over an old stone bridge, smiling."
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's story",
+  "unseen": true,
+  "pic": "core-w13-findit-today",
+  "alt": "Two boys find a picture of a red bird in a library book.",
+  "picAfter": true,
+  "text": "What bird was it? Chaim looked in three books. Nothing! “One more,” he said. There it was: a cardinal!",
+  "asks": [
+   {
+    "q": "What goes wrong in the middle?",
+    "choices": [
+     "He can't find the bird's name.",
+     "He finds it in the first book.",
+     "He stops after three books."
+    ],
+    "answer": "He can't find the bird's name.",
+    "proof": [
+     "Chaim looked in three books.",
+     "Nothing!"
+    ],
+    "slot": "then",
+    "icon": "what",
+    "label": "Then:"
+   },
+   {
+    "q": "What is the lesson?",
+    "choices": [
+     "Don't give up. Try one more time.",
+     "Stop when you can't find it.",
+     "Only look in one book."
+    ],
+    "answer": "Don't give up. Try one more time.",
+    "proof": [
+     "One more,",
+     "There it was:"
+    ],
+    "slot": "lesson",
+    "icon": "who",
+    "label": "Lesson:"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "Every screen has a picture. From the school art library: the book's own pictures (g2-draw-*), a bean sprout photo for Watch me, Shabbos Street Club pictures for the new story and the last story, and, for the last screen, Shmuli, Dov and Shaul walking together (from the next book in the series, g2-badge). New Pixabay photos: stepping stones for the tip and sidewalk chalk (Shaul's chalk) for the solved screen. Nothing to order. v2: the Quick review page uses g1-pita-p7 (Pita in the mud, from the Grade 1 library book); split pages repeat their chapter picture.",
+  "orders": []
+ },
+ "credits": [
+  "Book text and pictures: Shaul Can Draw, chapters 1-3 (Tashbar original; pictures made for Tashbar Baltimore with an AI image tool, owned by the school).",
+  "Bean sprout photo: art library (bean-sprout-pushing-up-from-soil; licence in art/CATALOG.md).",
+  "New-story, last-story and tomorrow pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school).",
+  "Watch me story: from the 1.0 lesson (Moishy's plant). New, last and tomorrow stories: written for this lesson."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Retelling in order is used in every reading lesson. A short daily round: a 5-sentence story, put First / Then / At the end in order, skip the detail, pick the lesson."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026 (v2): every book page cut to at most 20 words and 8 a sentence; page 4 (the wall) split into two pages, same picture.",
+   "v2: Quick review from Grade 1 (Pita in the mud: what happened first), picture after he answers.",
+   "v2: twins on all 12 practice asks; two twins scenes; a because scene (the lesson + Dov's we will help you).",
+   "v2: wrong choices now about things on their own page; right choice no longer the longest in most asks; hook cut to 19 words.",
+   "v2: new, last and tomorrow stories cut to at most 20 words.",
+   "15 Dec 2026 Grade 2 review: every must-fix applied."
+  ]
+ }
+}
