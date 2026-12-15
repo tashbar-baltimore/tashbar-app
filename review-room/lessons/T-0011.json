@@ -4,7 +4,7 @@
  "NOTE": "Strand 2 'The lesson of the story', Grade 4 step. He reads a whole library story, Binyamin's Hardest Game, page by page. On each page he picks what is happening inside Binyamin (said in other words than the story) and taps the words that prove it. The lesson card fills: what he is like at the start, how he changes, and the lesson. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0011",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -99,8 +99,8 @@
     "q": "Which moral fits this story?",
     "choices": [
      "Be honest, even when nobody is watching.",
-     "Always ride the bus to school.",
-     "Look under the seats when you ride a bus."
+     "Be kind to people on the bus.",
+     "Thank people again and again when they help."
     ],
     "answer": "Be honest, even when nobody is watching.",
     "proof": [
@@ -710,20 +710,20 @@
   "why": "Finding a theme gets better with many short stories: a quick round of 'lesson, topic or event?' and 'which detail proves it?' on new short stories."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 4,
+  "g10_interesting": 5,
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -780,6 +780,10 @@
     "ok": "yes"
    },
    {
+    "q": "What does Binyamin learn from losing? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "What goes wrong for Ezra?",
     "ok": "yes"
    },
@@ -800,10 +804,6 @@
     "ok": "yes"
    },
    {
-    "q": "What lesson does the story teach everyone?",
-    "ok": "yes"
-   },
-   {
     "q": "What does Yaakov learn from missing the word?",
     "ok": "yes"
    },
@@ -814,26 +814,21 @@
    {
     "q": "What does Moshe learn?",
     "ok": "yes"
-   },
-   {
-    "q": "What lesson does this story teach everyone?",
-    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 6 (and its twin) and last-case Q2: wrong choices 'Bored and ready for bed', 'Proud that he played so well', 'Sleepy after a long day', and 'Practice is only for people who have already lost once' are silly or ruled out by sound alone. Use feelings the page could support (scene 6: 'Angry at Zeidy for playing so hard'; twin: 'Annoyed at the rebbe'), and for last-case Q2 use a real near-miss like 'Studying is only worth it if you win' ."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Tomorrow Q1: 'Shoveling is only a job for grown-ups' is Moshe's own wrong idea, a good trap; keep it. Proof 'Shoveling is for grown-ups' alone shows the old idea, not the change: pair it with the smiling line (already two-piece).",
-   "Scene 3 watch: the fill label 'Friday Tray' is not a lesson; say the lesson in the slot.",
-   "Scene 9 has four choices, scene 4 has three; fine, but keep one count in a lesson."
+   "'How does Binyamin feel when the game ends?': a hot face could also be read as angry; consider 'Angry at Zeidy for cheating' as the wrong choice.",
+   "The Sukkah Lantern page is about 115 words (Grade 4 about 90); trim or split.",
+   "Several right choices are the longest choice; balance the wrong ones."
   ],
-  "notes": "Clear problem-change-lesson ladder with a real worked example and unseen cases. Rebbe: Motzei Shabbos chess, Friday challah baking.",
+  "notes": "Good Grade 4 step: problem, change, lesson, with a whole story over six pages. The last case and tomorrow prove it alone.",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",
    "15 Dec 2026: fresh-review must-fixes applied: lesson choices are near-miss lessons with two-piece keys; Zeidy's line now on the lesson page; last case and tomorrow are new stories where the boy changes, and ask what he learns before the lesson.",
-   "15 Dec 2026 (2nd review): silly wrong choices in scene 6, its twin and last case Q2 replaced; one choice count (3) across the lesson; watch-me slot says the lesson."
+   "15 Dec 2026 (2nd review): silly wrong choices in scene 6, its twin and last case Q2 replaced; one choice count (3) across the lesson; watch-me slot says the lesson.",
+   "15 Dec 2026 (lead): review moral question has near-miss wrong choices (kindness on the bus, thanking again and again)."
   ]
  }
 }

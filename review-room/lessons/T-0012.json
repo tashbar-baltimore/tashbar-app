@@ -770,14 +770,14 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -814,47 +814,7 @@
     "ok": "yes"
    },
    {
-    "q": "What is the theme of the whole story?",
-    "ok": "yes"
-   },
-   {
-    "q": "Which is the best summary of this story?",
-    "ok": "yes"
-   },
-   {
-    "q": "Which is the best summary of this story?",
-    "ok": "yes"
-   },
-   {
-    "q": "What theme should end the summary?",
-    "ok": "yes"
-   },
-   {
-    "q": "What theme should end the summary?",
-    "ok": "yes"
-   },
-   {
-    "q": "Which is the best summary of this story?",
-    "ok": "yes"
-   },
-   {
-    "q": "Which is the best summary of this story?",
-    "ok": "yes"
-   },
-   {
-    "q": "What theme should end the summary?",
-    "ok": "yes"
-   },
-   {
-    "q": "What theme should end the summary?",
-    "ok": "yes"
-   },
-   {
-    "q": "Which is the best summary of this story?",
-    "ok": "yes"
-   },
-   {
-    "q": "What theme should end the summary?",
+    "q": "Why did getting the siddur back mean so much to Reb Mordechai? Say it with proof.",
     "ok": "yes"
    },
    {
@@ -866,15 +826,13 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 6 and scene 7: wrong choices 'He hands the siddur to the bus driver' (never in the text) and 'Doing the right thing always takes a long time' / twin 'Strong boys should carry things for everyone they meet' (silly, ruled out by sound). Replace with page-based near-misses (scene 6: 'He asks Dovid to find the owner for him'; scene 7: 'A detective needs a notebook to solve a case')."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Tomorrow theme choice 'A new boy should always get the best seat' is easy to rule out; use 'Being first gets you what you want'.",
-   "Scene 3 watch: 'Theme last' line is a lesson but the demo never names the story's 'then'; fine for Grade 5.",
-   "Scene 5: 'he cannot read the faded writing' contradicts the text (he reads it); good trap but keep the page line in the hint."
+   "Case 'Missing Key' text is about 150 words (Grade 5 about 120): trim one detail.",
+   "Tomorrow Q2: 'Being first on the bus...' and 'Being first gets you what you want' are near copies; replace one.",
+   "Because-style summary choices are long; fine for Grade 5."
   ],
-  "notes": "Clear want-but-so-then summary routine with well-built long summary choices. Rebbe: candle-lighting and Shabbos mentioned as time pressure only.",
+  "notes": "Good Grade 5 step: summary parts plus theme, each proved; wrong summaries are real near-misses.",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",

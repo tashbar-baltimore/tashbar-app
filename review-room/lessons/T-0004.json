@@ -4,7 +4,7 @@
  "NOTE": "Story Case, upper-grade form. Skill: prove an answer with the story's exact words (RL.5.1). He reads the opening of a real Grade 5 library chapter book. Some answers the story says outright; most it only shows. Each question is pick-and-prove: he picks the answer (said in other words than the story), then taps the exact story words that prove it. A tap on words that are only about the same thing, but do not prove the answer, is a miss.",
  "meta": {
   "jobId": "T-0004",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L06.06",
@@ -160,12 +160,12 @@
    "type": "page",
    "pic": "t2c-bay-pier-calm-morning",
    "alt": "A long wooden pier reaching into a calm bay in the morning.",
-   "text": "Tzvi Hirsch rolled his eyes and said it with her, in a deep, slow voice, the way his great-uncle said it: “The bay keeps its own schedule.” “Exactly,” said Ima. “Just in case.” It was a Friday, the week after Purim. There was no school, and Tzvi Hirsch had been waiting for this day for a month.",
+   "text": "Tzvi Hirsch rolled his eyes. He said it with her, in a deep, slow voice, the way his great-uncle said it: “The bay keeps its own schedule.” “Exactly,” said Ima. “Just in case.” It was a Friday, the week after Purim. There was no school. And Tzvi Hirsch had been waiting for this day for a month.",
    "ask": {
     "q": "What does Tzvi Hirsch think of Ima's plan?",
     "choices": [
      "He thinks it is too much.",
-     "He is afraid of the storm.",
+     "He thinks Ima is right to pack so much.",
      "He wants to bring even more."
     ],
     "answer": "He thinks it is too much.",
@@ -195,13 +195,13 @@
    "type": "page",
    "pic": "core-c45-b5-ch1",
    "alt": "An old man in a navy cap points from a workboat. Four boys look toward a lighthouse on legs in calm water.",
-   "text": "Reb Shimon was waiting for them at the dock. He was about seventy-five years old, with a white beard, a navy blue cap and the biggest, gentlest hands Tzvi Hirsch had ever seen. Tzvi Hirsch set the box from the bakery under a seat. Reb Shimon looked at it and raised one white eyebrow.\n\n“My mother says just in case,” said Tzvi Hirsch, a little embarrassed.\n\n“Your mother,” said Reb Shimon, “is a wise woman.”",
+   "text": "Reb Shimon was waiting for them at the dock. He was about seventy-five years old. He had a white beard, a navy blue cap and the biggest, gentlest hands Tzvi Hirsch had ever seen. Tzvi Hirsch set the box from the bakery under a seat. Reb Shimon looked at it and raised one white eyebrow.\n\n“My mother says just in case,” said Tzvi Hirsch, a little embarrassed.\n\n“Your mother,” said Reb Shimon, “is a wise woman.”",
    "ask": {
     "q": "How does Reb Shimon feel about the box?",
     "choices": [
      "He thinks bringing it was smart.",
      "He thinks it is a silly thing to bring.",
-     "He wants to eat it now."
+     "He is angry that the box is in the way."
     ],
     "answer": "He thinks bringing it was smart.",
     "proof": [
@@ -230,13 +230,13 @@
    "type": "page",
    "pic": "t2c-screwpile-lighthouse-legs",
    "alt": "A small white lighthouse standing on iron legs above the water.",
-   "text": "Binyamin Yusupov sat very still in the middle of the boat, the way he sat in front of a chessboard, thinking several moves ahead. As they came closer, the boys could see that the whole house stood high above the water on iron legs.\n\n“Why is it on legs?” asked Dovid.\n\n“Good question,” said Reb Shimon.\n\n“They screwed each leg deep into the mud.”\n\n“A screwpile,” said Binyamin, who had read about it the night before.",
+   "text": "Binyamin Yusupov sat very still in the middle of the boat. He sat the way he sat at a chessboard, thinking several moves ahead. As they came closer, the boys could see that the whole house stood high above the water on iron legs.\n\n“Why is it on legs?” asked Dovid.\n\n“Good question,” said Reb Shimon.\n\n“They screwed each leg deep into the mud.”\n\n“A screwpile,” said Binyamin, who had read about it the night before.",
    "ask": {
     "q": "When did Binyamin find out how these legs work?",
     "choices": [
      "From Reb Shimon, on the boat",
      "At home, ahead of time",
-     "In school, that week"
+     "From Dovid, who asked the question"
     ],
     "answer": "At home, ahead of time",
     "proof": [
@@ -251,7 +251,7 @@
      "choices": [
       "From the guide, on this walk",
       "Before the walk, on another outing",
-      "From a book in school this week"
+      "At the zoo, this very morning"
      ],
      "answer": "Before the walk, on another outing",
      "proof": [
@@ -271,7 +271,7 @@
     "choices": [
      "Worried that something is wrong",
      "Bored and ready to pack up and go home",
-     "Proud of their painting"
+     "Pleased that the work is nearly done"
     ],
     "answer": "Worried that something is wrong",
     "proof": [
@@ -309,7 +309,7 @@
     "choices": [
      "Worried about getting the boys home safely",
      "Happy to be out on the water",
-     "Angry at the boys for being slow"
+     "Calm, because the storm is small"
     ],
     "answer": "Worried about getting the boys home safely",
     "proof": [
@@ -324,7 +324,7 @@
      "choices": [
       "Nervous about what the doctor will say",
       "Happy to have a day off from work",
-      "Angry at the doctor for being late"
+      "Calm, because the visit is small"
      ],
      "answer": "Nervous about what the doctor will say",
      "proof": [
@@ -461,11 +461,11 @@
     {
      "q": "Why does Yehuda take so long to pick?",
      "choices": [
-      "He wants to choose well, since he gets just one",
-      "He is scared of being up in the dark, dusty attic",
-      "He cannot find a box he likes"
+      "He wants to choose well, since he gets one box",
+      "He is slow because the attic is dark and the flashlight is weak",
+      "He is waiting to be told which box to take"
      ],
-     "answer": "He wants to choose well, since he gets just one",
+     "answer": "He wants to choose well, since he gets one box",
      "proof": [
       "You only got one",
       "serious business"
@@ -542,8 +542,8 @@
     {
      "q": "What has changed for Avrumi by the end?",
      "choices": [
-      "He gives up and sits down",
-      "He asks the teacher for help",
+      "He is stuck, still picking up his dropped cards",
+      "He feels brave only because his brother cheered",
       "He finds his courage and keeps going"
      ],
      "answer": "He finds his courage and keeps going",
@@ -592,8 +592,8 @@
     "q": "What kind of friend is Shloimy?",
     "choices": [
      "Kind, without needing thanks",
-     "Selfish with his food",
-     "Loud and bossy"
+     "Kind, but only because he is full already",
+     "Kind, but only because Yehuda's stomach growled"
     ],
     "answer": "Kind, without needing thanks",
     "proof": [
@@ -635,7 +635,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
-   "14 Dec 2026 upgrade review: every must-fix applied."
+   "14 Dec 2026 upgrade review: every must-fix applied.",
+   "wrong choices made real mistakes from the text (scenes 4-8, case, last case, tomorrow); one long sentence split"
   ],
   "wrongAnswers": [],
   "proofCheck": [

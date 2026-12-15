@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0046",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "4",
   "unit": "Grade 4 · Reading Vocabulary",
@@ -19,7 +19,10 @@
    "sourceFile": "src/U_G4_READ_VOC.html (also src/CoreDataG8.html)",
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell a simile (like or as) from a metaphor (says one thing is another) and from plain words, and explain what each one means with proof from the text.",

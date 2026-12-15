@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0045",
   "version": 5,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "3",
   "unit": "Grade 3 · Reading Vocabulary",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataG6.html (listed in the Register; teaching from the 1.0 bridge data)",
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell words that mean just what they say (literal) from words that paint a picture (nonliteral), and prove what they really mean with the story's words.",

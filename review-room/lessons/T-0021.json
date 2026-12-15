@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0021",
   "version": 5,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "7",
   "unit": "Grade 7 · Characters, setting and plot",
@@ -17,7 +17,10 @@
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
    "seenHow": "1.0 has no lesson for this skill in this grade"
-  }
+  },
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can explain how a story's setting shapes its characters and its plot, and prove it with the story's words.",

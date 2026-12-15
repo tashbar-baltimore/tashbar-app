@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 2 'The lesson of the story', step 2. He reads a whole library chapter book and fills a moral card: the hard part, the choice, and the moral. He proves each one with the book's words. Watch me shows it once on a short story. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0010",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -510,7 +510,7 @@
      "choices": [
       "Hide what he did, or tell Zeidy",
       "Write to Zeidy, or tell him face to face",
-      "Buy a new mug or not"
+      "Throw the pieces away, or glue them"
      ],
      "answer": "Hide what he did, or tell Zeidy",
      "proof": [
@@ -527,7 +527,7 @@
       "choices": [
        "Keep it quiet, or tell Abba",
        "Wipe the papers, or leave them wet",
-       "Drink more juice, or stop"
+       "Wait for Abba, or call him"
       ],
       "answer": "Keep it quiet, or tell Abba",
       "proof": [
@@ -704,20 +704,20 @@
   "why": "Finding the moral comes back in every story he reads. A short daily round: a 6-sentence story, tap the hard choice, pick the moral that fits everyone (not a fact)."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 5,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 4,
+  "g9_graphics": 3,
   "g10_interesting": 4,
-  "g11_connection": 4,
+  "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 6,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -774,15 +774,15 @@
     "ok": "yes"
    },
    {
+    "q": "Why did Eli let Pickle go? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "What hard choice does Naftali face?",
     "ok": "yes"
    },
    {
     "q": "What hard choice does Moshe face?",
-    "ok": "yes"
-   },
-   {
-    "q": "What is the moral?",
     "ok": "yes"
    },
    {
@@ -806,21 +806,20 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scenes 10, 12, 15 (and tomorrow Q2): wrong choices 'They wish he would leave' (10), 'He lost the pebbles' (12), 'Look for him under the table again' (15) and 'Keep your snack dry when it rains' (tomorrow) are silly or can be ruled out by the sound of them with no reading. Replace each with a true-but-wrong line from the page (10: 'They are surprised he eats so little'; 12: 'Hop hid Pickle in his box'; 15: 'Put him in the park pond and take the tub home'; tomorrow: 'Always carry a spare bag')."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 6 asks a typed 'What wiggled' that needs no thinking; it is a warm-up, so keep it to one.",
-   "Tomorrow Q1 wrong choice 'His own bag of peanuts is soaked' contradicts the text (Eli's is soaked); keep it if the line is meant as a careless-reader trap.",
-   "Scene 3 demo fill slot reads 'Meir's kite'; make it the moral."
+   "Scene 'What wiggled under the water?': picture alt shows the turtle, so the picture hands over the typed answer; use a picture of the ripples only.",
+   "Eli-is-upset wrong choice mentions Hop's box, which comes on the next page; use a clue from this page.",
+   "Last case and tomorrow have two questions each; a third (what he does) would prove the move alone."
   ],
-  "notes": "Gentle clear Grade 3 moral lesson with two-piece proofs; several wrong choices are too silly to tempt. No Shabbos or halacha touch.",
+  "notes": "Clear Grade 3 moral ladder from hard choice to ending, with two-piece proofs. Only one picture gives away a warm-up answer.",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, shorter hook line and moral hint, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",
    "15 Dec 2026: because-scene picture swapped so it no longer shows the answer; page 12 picture shows after he answers.",
    "15 Dec 2026: fresh-review must-fixes applied: wrong morals and reasons now come from the story; two-piece keys for the turtle, kitten, moral and check questions; Eli's wish to keep Pickle now shown on the goodbye page.",
-   "15 Dec 2026 (2nd review): silly wrong choices in scenes 10, 12, 15 and tomorrow replaced with lines from the page; watch-me slot now shows the moral."
+   "15 Dec 2026 (2nd review): silly wrong choices in scenes 10, 12, 15 and tomorrow replaced with lines from the page; watch-me slot now shows the moral.",
+   "15 Dec 2026 (lead): case and twin wrong choices now come from the page (pieces, waiting for Abba)."
   ]
  }
 }

@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, the 'Prove it with the text' ladder (RL.x.1). He reads a whole library story as a case file. Each question is pick-and-prove: he decides what the text says outright, what he can infer, or whether one quote is enough, then taps the story words that prove it. The last case is a new text, alone, with no hints; its picture shows only after he answers.",
  "meta": {
   "jobId": "T-0005",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L08.14",
@@ -133,7 +133,7 @@
      "mark": "Mama said quietly."
     },
     {
-     "say": "Clue two: she picks out the word test and adds: on the children. Two clues point the same way. Now the claim is proved.",
+     "say": "Clue two: she picks out the word test and adds: on the children. Two clues point the same way. Now the claim is much stronger: two clues point the same way.",
      "mark": "Mama said quietly.|They want to test it on the children."
     }
    ],
@@ -259,34 +259,34 @@
    "alt": "A dark doorway with light coming from the room beyond.",
    "text": "Neither of them noticed Shmuel in the doorway. He stood very still. He had never seen his parents afraid before.",
    "ask": {
-    "q": "One line: “He stood very still.” Is that enough to prove Shmuel is frightened?",
+    "q": "Which second line, together with “He stood very still,” proves Shmuel is frightened?",
     "choices": [
-     "No. Stillness alone could mean many things",
-     "Yes: standing still like that always means a boy is afraid",
-     "No: nothing here shows any feeling"
+     "He sees, for the first time, that his parents are afraid",
+     "Nobody noticed him standing in the doorway",
+     "He is waiting in the doorway to be asked inside"
     ],
-    "answer": "No. Stillness alone could mean many things",
+    "answer": "He sees, for the first time, that his parents are afraid",
     "proof": [
      "He had never seen his parents afraid before"
     ],
-    "hint": "Find the line that tells what he is seeing for the first time.",
-    "pickHint": "Could a boy stand still for a reason that is not fear?",
+    "hint": "One line alone does not prove it. Find the line that adds a second clue about what he sees.",
+    "pickHint": "Stillness could mean many things. Which line gives a clue that points to fear?",
     "slot": "enough",
     "fill": "Shmuel is scared (2 lines)",
     "kind": "is one quote enough",
     "twin": {
      "text": "Chaim sat alone at the edge of the field. The other boys were picking teams. Nobody had called his name in three days.",
-     "q": "One line: “Chaim sat alone at the edge of the field.” Is that enough to prove he feels left out?",
+     "q": "Which second line, together with “Chaim sat alone at the edge of the field,” proves he feels left out?",
      "choices": [
-      "No. He could sit alone for another reason",
-      "Yes: sitting alone always means a boy is sad",
-      "No: nothing here shows any feeling"
+      "Nobody has chosen him for three days",
+      "The other boys are busy picking teams",
+      "He likes to watch the game from the edge"
      ],
-     "answer": "No. He could sit alone for another reason",
+     "answer": "Nobody has chosen him for three days",
      "proof": [
       "Nobody had called his name in three days."
      ],
-     "hint": "Could a boy sit alone for a happy reason? Find a line that gives a stronger clue."
+     "hint": "Sitting alone could have a happy reason. Find the line that gives a stronger clue."
     }
    }
   },
@@ -299,7 +299,7 @@
     "q": "What can you infer about why Mama signs?",
     "choices": [
      "It is worth the risk, for everyone's sake",
-     "Tatty makes her sign",
+     "Tatty's argument finally won her over",
      "She has stopped worrying now that doctors will watch"
     ],
     "answer": "It is worth the risk, for everyone's sake",
@@ -335,7 +335,7 @@
     "choices": [
      "He is trying to make Dovi brave",
      "He thinks the shot is nothing to worry about",
-     "He wants a button for himself"
+     "He wants to show he knows more than Dovi about shots"
     ],
     "answer": "He is trying to make Dovi brave",
     "proof": [
@@ -372,7 +372,7 @@
     "choices": [
      "No, but his smile is strong evidence of it",
      "Yes: it says Dovi was not afraid anymore",
-     "No, and nothing hints at it"
+     "No, and his smile only shows he likes lollipops"
     ],
     "answer": "No, but his smile is strong evidence of it",
     "proof": [
@@ -387,7 +387,7 @@
      "choices": [
       "No, but how he sounds at the end is strong evidence",
       "Yes: it says Mordy was calm now",
-      "No, and nothing hints at it"
+      "No, and his loud voice only shows he reads well"
      ],
      "answer": "No, but how he sounds at the end is strong evidence",
      "proof": [
@@ -444,7 +444,7 @@
     "choices": [
      "Two facts: he cried, yet still rolled up his sleeve",
      "One fact: he cried in line, so he was not brave",
-     "One fact: he got a button, so he was brave"
+     "One fact: Shmuel called him a pioneer, so he was brave"
     ],
     "answer": "Two facts: he cried, yet still rolled up his sleeve",
     "proof": [
@@ -741,6 +741,22 @@
     "icon": "what",
     "label": "Said outright",
     "kind": "said outright"
+   },
+   {
+    "q": "Is “sat down hard on the bottom step” enough on its own to prove the pitcher matters to Zeidy?",
+    "choices": [
+     "No. Add where the pitcher came from.",
+     "Yes: sitting down hard always means a man loves something",
+     "No, and nothing else in the story points to Zeidy"
+    ],
+    "answer": "No. Add where the pitcher came from.",
+    "proof": [
+     "It was the only thing the family had carried out in 1938."
+    ],
+    "slot": "enough",
+    "icon": "who",
+    "label": "Took 2 clues",
+    "kind": "is one quote enough"
    }
   ]
  },
@@ -786,7 +802,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 6, 12 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
-   "14 Dec 2026 upgrade review: every must-fix applied."
+   "14 Dec 2026 upgrade review: every must-fix applied.",
+   "scene 7 and its twin now tap the second clue; tomorrow has a third \"is one quote enough\" question; last case Q3 and silly choices (scenes 8, 9, 10, 12) replaced with real misreadings"
   ],
   "wrongAnswers": [],
   "proofCheck": [
