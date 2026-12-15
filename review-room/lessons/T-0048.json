@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6. Strand 7 'Words and language', step 5. He reads the whole library article When Mountains Breathe Fire (The Beacon's volcano article), in its own words, and fills a word-feelings file: magma that waits, lava that oozes, volcanoes that give. New for Grade 6: a word's feeling (connotation) and how the strong words set the tone, and where the tone turns. Watch me shows 1.0's own lines once (the breeze whispered, the wind howled, the stairs groaned). Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0048",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -153,7 +153,7 @@
     "choices": [
      "It burst out fast and wild, all at once.",
      "It dripped out slowly, a little at a time.",
-     "It stayed inside the bottle, under the cap."
+     "It spread out gently, like water poured from a cup."
     ],
     "answer": "It burst out fast and wild, all at once.",
     "proof": [
@@ -168,7 +168,7 @@
      "choices": [
       "It flew out fast and landed everywhere at once.",
       "It leaked out slowly, a little at a time.",
-      "It stayed neatly inside the torn bag."
+      "It slid out gently and settled in a small pile."
      ],
      "answer": "It flew out fast and landed everywhere at once.",
      "proof": [
@@ -206,7 +206,7 @@
      "choices": [
       "Quiet danger: it is getting ready to jump.",
       "It is tired and wants to nap in the grass.",
-      "It is scared of the little bird."
+      "It is cold and wants to curl up in the grass."
      ],
      "answer": "Quiet danger: it is getting ready to jump.",
      "proof": [
@@ -394,7 +394,8 @@
      ],
      "hint": "Before Yet, things are ruined. Read what happens after it."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -406,7 +407,7 @@
     "choices": [
      "Calmer: a valve lets pressure out safely.",
      "Scarier: the earth sounds ready to blow at any time.",
-     "No different: both headlines are about fire."
+     "Just as scary: pressure builds until it bursts."
     ],
     "answer": "Calmer: a valve lets pressure out safely.",
     "proof": [
@@ -492,7 +493,7 @@
      "q": "Why does the writer say the clock screamed, not rang?",
      "choices": [
       "It was harsh and unwelcome, and Yoni did not want to get up.",
-      "The clock was broken, just like Abba’s old car outside.",
+      "It was the loudest sound, louder than the rain outside.",
       "It rang softly, so Yoni could sleep a little more."
      ],
      "answer": "It was harsh and unwelcome, and Yoni did not want to get up.",
@@ -523,8 +524,8 @@
      "q": "What tone do screamed, groaned and coughed set?",
      "choices": [
       "Grumpy and gloomy: the day starts badly.",
-      "Calm and cozy: Yoni is warm under his blanket.",
-      "Excited: Yoni can’t wait for his long day."
+      "Gloomy but peaceful: Yoni is snug in his bed.",
+      "Angry and wild: a storm is wrecking the house."
      ],
      "answer": "Grumpy and gloomy: the day starts badly.",
      "proof": [
@@ -641,14 +642,14 @@
   "pic": "g7-lit-attic-stairs",
   "alt": "A boy with a flashlight climbs old wooden stairs into a dusty attic.",
   "picAfter": true,
-  "text": "The old stairs creaked as Shimon crept down for a drink. The house was asleep. Outside, the wind whispered at the door. Shimon froze. Something moved in the dark kitchen.",
+  "text": "The old stairs creaked as Shimon crept up to the attic with his flashlight. The house was asleep. Outside, the wind whispered at the door. Shimon froze. Something moved in the dark attic.",
   "asks": [
    {
     "q": "Why crept, and not walked?",
     "choices": [
      "He moved slowly and quietly.",
-     "He moved carefully, afraid of falling.",
-     "He hurried down because he was thirsty."
+     "He moved fast, in a hurry to get there.",
+     "He moved heavily and made the stairs creak."
     ],
     "answer": "He moved slowly and quietly.",
     "proof": [
@@ -667,12 +668,28 @@
     ],
     "answer": "quiet and creepy: Shimon is not alone",
     "proof": [
-     "Something moved in the dark kitchen.",
+     "Something moved in the dark attic.",
      "Shimon froze."
     ],
     "slot": "tone",
     "icon": "glass",
     "label": "tone:"
+   },
+   {
+    "q": "Where does the tone turn from quiet to scary?",
+    "choices": [
+     "Right where he stops still: quiet turns to fear.",
+     "At the creaking stairs: calm turns to anger.",
+     "At the wind: scary turns to calm."
+    ],
+    "answer": "Right where he stops still: quiet turns to fear.",
+    "proof": [
+     "Shimon froze.",
+     "Something moved in the dark attic."
+    ],
+    "slot": "turn",
+    "icon": "what",
+    "label": "the turn:"
    }
   ]
  },
@@ -831,7 +848,8 @@
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5 (the bus coughed up the hill), 10 twins with two twins scenes, a build-the-because scene (how the tone turns), a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest in most questions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied.",
+   "15 Dec 2026 must-fix pass (v4): tomorrow covers the turn and matches its picture; silly choices replaced; hope picture shown after the answer."
   ]
  }
 }
