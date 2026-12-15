@@ -124,7 +124,7 @@
     "q": "What does Pinny's action make happen?",
     "choices": [
      "The men find their shoes quickly",
-     "The shoe rack is still a mess after Maariv",
+     "The men leave the shoes in a mess",
      "The men line up the shoes themselves"
     ],
     "answer": "The men find their shoes quickly",
@@ -199,7 +199,8 @@
      ],
      "hint": "Look at how Abba carries it. What does careful carrying tell you about how he feels?"
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -318,7 +319,7 @@
     "choices": [
      "Careful: he keeps track of details",
      "Forgetful: he loses track of small things",
-     "Tidy: he keeps a small blue notebook in his pocket"
+     "Tidy: he keeps his desk neat"
     ],
     "answer": "Careful: he keeps track of details",
     "proof": [
@@ -456,7 +457,8 @@
      "t": "He leaned so far forward that his chair tipped, and Avrumi had to grab it before it fell.",
      "why": "That is Dovid."
     }
-   ]
+   ],
+   "picAfter": true
   },
   {
    "type": "solved",
@@ -515,7 +517,7 @@
      ],
      "answer": "Determined: he does not give up",
      "proof": [
-      "slower this time"
+      "Shmuel started again from the bottom, slower this time."
      ],
      "pickHint": "A trait is what he is like most of the time. One choice is only a feeling.",
      "hint": "Find the words that show he tries again, more carefully.",
@@ -586,11 +588,11 @@
     {
      "q": "What kind of boy is Gavriel?",
      "choices": [
-      "Kind and welcoming to a new boy",
+      "Kind: he welcomes a new boy",
       "Bossy: he tells everyone where to sit",
       "Embarrassed: his face turns red"
      ],
-     "answer": "Kind and welcoming to a new boy",
+     "answer": "Kind: he welcomes a new boy",
      "proof": [
       "I saved you a seat.",
       "kept his hand on that chair"
@@ -713,7 +715,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "14 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, wrong choices about things on the page; notebook, empty-box and cup-tower pictures shown after he answers."
+   "14 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, wrong choices about things on the page; notebook, empty-box and cup-tower pictures shown after he answers.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }

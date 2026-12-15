@@ -1,0 +1,135 @@
+{
+ "job": "T-0019",
+ "file": "lessons/T-0019.json",
+ "subject": "Reading",
+ "grade": 5,
+ "unit": "5.3 Characters and change",
+ "kind": "Story Case",
+ "title": "Changed by Each Other: compare two characters and how they change each other",
+ "from1": "READ.LIT.L06.08 “Changed by Each Other”",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Grade 5 step of the characters ladder. He reads the whole play The New Partners and fills a partner file: how Tzvi Hirsch and Binyamin are different, what each brings when they work together, and how each changes the other. Each ask: pick, then tap the words that prove it, for both boys. Then a case story (Levi and Ari), an unseen check (The Watch and the Flashlight) and tomorrow's unseen check (The Garden Plan).",
+ "changes": [
+  "He reads a whole library play (about 590 words in the lesson), not two-line scenes.",
+  "Every ask is pick-and-prove. The compare and change asks need proof for BOTH characters.",
+  "Wrong choices are the real traps: the two boys swapped, ‘they just swapped ways’, ‘neither changed’, and ‘what they are like’ in place of a change.",
+  "An unseen check and a next-day check show whether he can do it alone.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 4 page (a trait from actions: Shimon sets out the siddurim; shul picture shown after he answers).",
+  "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the play, and after the new story).",
+  "v2: a build-the-because scene before Partner file done: what Tzvi Hirsch learned, with “That careful is not slow.” as proof.",
+  "v2: wrong choices lengthened so the right choice is not the longest most of the time; Ari's help said as a conclusion."
+ ],
+ "kept": [
+  "The same skill and place on the path (after Compare Characters, L06.01).",
+  "1.0's frame: before + what the other did + after, done for both characters, and its ‘oops’ (‘one is fast, one is slow’ is not a change).",
+  "1.0's own examples: Zeidy and Nachum (worked example, with 1.0's picture) and Levi and Ari (case), written out as stories."
+ ],
+ "open": [
+  "Picture orders: read-lit-sad-noodle, read-lit-chavrusa-levi-ari.",
+  "The New Partners is also a 1.0 fluency passage (READ.FLU.L06.18); check the reuse.",
+  "Reviewer: fairness check of the stories written for this lesson.",
+  "Comparing two settings or two events (also RL.5.3) is left for another lesson."
+ ],
+ "before": {
+  "teach": {
+   "text": "Multiple choice on Tzvi Hirsch and Binyamin as chavrusos: ‘What is Tzvi Hirsch like at the start?’, ‘How does Binyamin change him?’, with a worked example (Fast and Slow).",
+   "note": "From the 1.0 source (src/CoreDataC456.html, src/U_G5_READ_LIT.html). No screenshot."
+  },
+  "practice": {
+   "text": "Sort ‘what one did’ or ‘how the other changed’, put a change in time order, tap the sentence that shows both changes, fill a before / did / after map.",
+   "note": "From the 1.0 source (src/CoreDataC456.html, src/U_G5_READ_LIT.html). No screenshot."
+  },
+  "miss": {
+   "text": "A short hint line after a wrong choice; no proof step.",
+   "note": "From the 1.0 source (src/CoreDataC456.html, src/U_G5_READ_LIT.html). No screenshot."
+  },
+  "check": {
+   "text": "Multiple choice and a story map on short made-up pairs (Dovi and Yossi, Ari and Levi).",
+   "note": "From the 1.0 source (src/CoreDataC456.html, src/U_G5_READ_LIT.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0019-after-teach.png",
+   "note": "Watch me, once: Zeidy and Nachum. Before, what one did, and after, for both of them."
+  },
+  "practice": {
+   "note": "The New Partners, page by page: pick how they differ or change, then tap the words, for both boys."
+  },
+  "miss": {
+   "note": "A wrong pick gives a hint aimed at the trap (the boys swapped, no change), and he tries again."
+  },
+  "check": {
+   "img": "shots/T-0019-after-check.png",
+   "note": "An unseen story (The Watch and the Flashlight): how each one changed the other, with proof, no help."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the right frame (before, what the other did, after) on two-line scenes. v1 has him read a whole Grade 5 play and prove the change for both characters. Checker PASS; played through with no errors.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 5 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: how two characters change each other",
+     "Yes: compare, how they interact, how each changes",
+     "Compare two characters, drawing on details of how they interact (RL.5.3)."
+    ],
+    [
+     "Reading",
+     "Two- and three-line scenes",
+     "About 590 words: a whole library play, a case story and an unseen check",
+     "Grade 5 stories and plays read whole"
+    ],
+    [
+     "Proof",
+     "He picks a sentence in some items",
+     "He picks, then taps proof for both boys",
+     "Specific details from the text"
+    ],
+    [
+     "Traps",
+     "Did vs. changed sorting",
+     "Swapped boys, ‘neither changed’, traits named as changes",
+     "Tell a change from a trait"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. The change asks need two proofs, one for each boy, and the last ask turns on what EACH learned (not that they swapped)."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 14 minutes by the checker (592 words, 13 questions). Right for one Grade 5 lesson."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G4 one character in depth (T-0018), G5 two characters who change each other (this), G6 a whole plot in episodes (T-0020)."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Play: The New Partners (texts/C45/C45.FL5.08), Tashbar original.",
+     "Zeidy and Nachum, Levi and Ari: from 1.0's own examples. Other stories written for this lesson.",
+     "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school); rulers photo CC0."
+    ]
+   }
+  ]
+ }
+}

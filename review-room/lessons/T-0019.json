@@ -4,7 +4,7 @@
  "NOTE": "Strand 3 'Characters, setting and plot', Grade 5 step. He reads the whole play The New Partners and fills a partner file: how the two boys are different, what each brings when they work together, and how each changes the other. Each ask: pick, then tap the words that prove it. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0019",
-  "version": 1,
+  "version": 2,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "5",
@@ -12,7 +12,7 @@
   "pathPosition": "READ.LIT.L06.08's place: after READ.LIT.L06.01 Compare Characters",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "READ.LIT.L06.08",
    "title": "Changed by Each Other",
@@ -116,6 +116,33 @@
    "alt": "Two white puzzle pieces side by side on a red cloth."
   },
   {
+   "type": "page",
+   "title": "Quick review from Grade 4",
+   "pic": "old-shul-interior-wooden-benches",
+   "alt": "Inside an old shul: rows of wooden benches, white pillars and a balcony all around.",
+   "picAfter": true,
+   "text": "Every morning, Shimon came to shul early. He put a siddur at every seat. When the men thanked the gabbai for it, Shimon just smiled and said nothing.",
+   "ask": {
+    "q": "What kind of boy is Shimon?",
+    "choices": [
+     "Helpful, and he does not need thanks",
+     "Proud, and he wants everyone to thank him for it",
+     "Lazy, and he gets to shul late"
+    ],
+    "answer": "Helpful, and he does not need thanks",
+    "proof": [
+     "He put a siddur at every seat.",
+     "Shimon just smiled and said nothing."
+    ],
+    "proofAll": true,
+    "partNote": "That shows he helps. Now find what he does when someone else gets the thanks.",
+    "pickHint": "Look at what Shimon does each morning, and what he does when the men say thank you.",
+    "hint": "Actions show what a boy is like. Find what he does, then how he acts when he is not thanked.",
+    "showWhy": "He sets out every siddur, but lets the gabbai get the thanks. He helps quietly.",
+    "kind": "review: a trait from actions (Grade 4)"
+   }
+  },
+  {
    "type": "watch",
    "pic": "core-c45-b4-ch1-photo",
    "alt": "On Chanukah night a grandfather in a cap stands by a lit menorah holding an old photograph; his grandson watches from the doorway.",
@@ -154,14 +181,28 @@
     "choices": [
      "That being careful is just a fancy way of being slow",
      "That Binyamin is the best partner he could get",
-     "That Binyamin is too fast and messy"
+     "That Binyamin rushes too much and makes a mess of things"
     ],
     "answer": "That being careful is just a fancy way of being slow",
     "proof": [
      "Careful is slow wearing a nice hat."
     ],
     "pickHint": "Read Tzvi Hirsch's joke about the hat. What is he saying careful really is?",
-    "hint": "Find Tzvi Hirsch's last line."
+    "hint": "Find Tzvi Hirsch's last line.",
+    "twin": {
+     "text": "The rebbe put Gedalya in Shaya's group for the Chumash project. Shaya groaned. “Gedalya? He reads one pasuk all morning!” he whispered.",
+     "q": "What does Shaya think of Gedalya?",
+     "choices": [
+      "That Gedalya is much too slow to help",
+      "That Gedalya will finish the project for the group",
+      "That the Chumash project is too easy for them"
+     ],
+     "answer": "That Gedalya is much too slow to help",
+     "proof": [
+      "He reads one pasuk all morning!"
+     ],
+     "hint": "Read what Shaya whispers. What is he saying about how Gedalya works?"
+    }
    }
   },
   {
@@ -173,7 +214,7 @@
     "q": "How are the two partners different?",
     "choices": [
      "Tzvi Hirsch wants to rush ahead; Binyamin wants to test first",
-     "Both boys want to glue right away",
+     "Both boys want to roll the paper and glue it right away",
      "Binyamin has the quick plan; Tzvi Hirsch wants to test"
     ],
     "answer": "Tzvi Hirsch wants to rush ahead; Binyamin wants to test first",
@@ -186,7 +227,24 @@
     "proofAll": true,
     "partNote": "That shows Tzvi Hirsch. Now find Binyamin's words.",
     "slot": "diff",
-    "fill": "Rush vs. test first"
+    "fill": "Rush vs. test first",
+    "twin": {
+     "text": "Saba and Eli set up the new bookcase. Eli tore open the box and grabbed the screws. Saba sat down with the paper of steps. “First we read how it goes together,” he said.",
+     "q": "How are Saba and Eli different?",
+     "choices": [
+      "Eli jumps right in; Saba wants to know the steps first",
+      "Both of them want to read the paper of steps first",
+      "Saba grabs the screws first; Eli wants to read the steps"
+     ],
+     "answer": "Eli jumps right in; Saba wants to know the steps first",
+     "proof": [
+      "Eli tore open the box and grabbed the screws.",
+      "First we read how it goes together"
+     ],
+     "proofAll": true,
+     "partNote": "That shows Eli. Now find what Saba wants.",
+     "hint": "Look at what each one does first: one with the box, one with the paper."
+    }
    }
   },
   {
@@ -199,14 +257,28 @@
     "choices": [
      "Binyamin's quick test shows the tube is weak",
      "Mr. Halpern tells him to test",
-     "He gets tired of rolling paper"
+     "He gets tired of rolling all that paper into tubes"
     ],
     "answer": "Binyamin's quick test shows the tube is weak",
     "proof": [
      "It bends in the middle and folds like a sad noodle."
     ],
     "pickHint": "What happens to the tube? Then read what Tzvi Hirsch says.",
-    "hint": "Find what the tube does in the test."
+    "hint": "Find what the tube does in the test.",
+    "twin": {
+     "text": "Yaakov said he did not need a map for the hike. “I know every trail,” he said. After an hour, the path came to the same big rock for the third time. Yaakov stopped. “Okay,” he said slowly. “Where is that map?”",
+     "q": "What makes Yaakov change his mind about the map?",
+     "choices": [
+      "He sees they keep coming back to the same place",
+      "He wants to find the big rock on the map",
+      "He is sure that he knows every trail"
+     ],
+     "answer": "He sees they keep coming back to the same place",
+     "proof": [
+      "After an hour, the path came to the same big rock for the third time."
+     ],
+     "hint": "What happens on the path just before he stops? Why would that change his mind?"
+    }
    }
   },
   {
@@ -231,7 +303,24 @@
     "proofAll": true,
     "partNote": "Good. Now find what the other partner does.",
     "slot": "together",
-    "fill": "Ideas + careful tests"
+    "fill": "Ideas + careful tests",
+    "twin": {
+     "text": "Menachem and Shloimy made the Purim shpiel together. Menachem thought up a funny new scene every day. Shloimy wrote each scene on a card and timed it with a watch.",
+     "q": "What does each boy bring to the shpiel?",
+     "choices": [
+      "Menachem brings ideas; Shloimy keeps them in order",
+      "Shloimy thinks up the scenes; Menachem times them",
+      "Both boys only think up funny new scenes"
+     ],
+     "answer": "Menachem brings ideas; Shloimy keeps them in order",
+     "proof": [
+      "Menachem thought up a funny new scene every day.",
+      "Shloimy wrote each scene on a card and timed it with a watch."
+     ],
+     "proofAll": true,
+     "partNote": "Good. Now find what the other boy does.",
+     "hint": "Read one sentence about each boy. What job does each one do?"
+    }
    }
   },
   {
@@ -243,7 +332,7 @@
     "q": "How is Tzvi Hirsch different now from the start of the play?",
     "choices": [
      "Now he says Binyamin's careful way works",
-     "He still thinks Binyamin is too slow",
+     "He still thinks Binyamin is the slowest boy in Baltimore",
      "He wants to work alone next time"
     ],
     "answer": "Now he says Binyamin's careful way works",
@@ -251,7 +340,21 @@
      "Your slow way works!"
     ],
     "pickHint": "At the start he made fun of careful. What does he say about it now?",
-    "hint": "Find what Tzvi Hirsch says about Binyamin's way."
+    "hint": "Find what Tzvi Hirsch says about Binyamin's way.",
+    "twin": {
+     "text": "At first, Akiva laughed at his brother's slow, neat handwriting. “Who has time for that?” he said. Then his own messy notes got him a wrong answer on a test. Now he says, “Show me how you make your letters so clear.”",
+     "q": "How has Akiva changed?",
+     "choices": [
+      "Now he wants to learn his brother's careful way",
+      "He still laughs at his brother's slow writing",
+      "Now he thinks that tests are a waste of time"
+     ],
+     "answer": "Now he wants to learn his brother's careful way",
+     "proof": [
+      "Show me how you make your letters so clear."
+     ],
+     "hint": "Compare what Akiva says at first with what he says at the end."
+    }
    }
   },
   {
@@ -263,7 +366,7 @@
     "q": "How did the partners change each other?",
     "choices": [
      "Each one learned that the other's way has value",
-     "Tzvi Hirsch became slow, and Binyamin became fast",
+     "Tzvi Hirsch became slow, and Binyamin became fast and messy",
      "Neither boy changed at all"
     ],
     "answer": "Each one learned that the other's way has value",
@@ -276,8 +379,63 @@
     "proofAll": true,
     "partNote": "That is what Tzvi Hirsch learned. Now find what Binyamin learned.",
     "slot": "change",
-    "fill": "Each sees the other's strength"
+    "fill": "Each sees the other's strength",
+    "twin": {
+     "text": "Pinchas loved to talk, and Mendy loved to listen. They shared a desk all year. By the end, Pinchas had learned to stop and hear others out. And Mendy had learned to say what he thought, even in front of the class.",
+     "q": "How did the two boys change each other?",
+     "choices": [
+      "Each one picked up some of the other's strength",
+      "Pinchas stopped talking, and Mendy stopped listening",
+      "Neither boy was different at the end of the year"
+     ],
+     "answer": "Each one picked up some of the other's strength",
+     "proof": [
+      "Pinchas had learned to stop and hear others out.",
+      "Mendy had learned to say what he thought, even in front of the class."
+     ],
+     "proofAll": true,
+     "partNote": "That is one boy. Now find the change in the other.",
+     "hint": "Read the end. What did EACH boy learn to do?"
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "read-flu-science-fair-tower",
+   "alt": "At the science fair, Tzvi Hirsch and Binyamin stand by their tall tower of folded paper.",
+   "q": "What did Tzvi Hirsch learn from Binyamin? Say it with proof.",
+   "answers": [
+    {
+     "t": "That a careful partner can make his fast ideas work",
+     "ok": true
+    },
+    {
+     "t": "That he should stop having new ideas",
+     "why": "He kept having ideas, like the triangles."
+    },
+    {
+     "t": "That Binyamin is the slowest boy in Baltimore",
+     "why": "That is what he said at the start, before he changed."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "That careful is not slow.",
+     "ok": true,
+     "why": "He says it himself at the science fair."
+    },
+    {
+     "t": "Careful is slow wearing a nice hat.",
+     "why": "That is his joke at the start, before he changed."
+    },
+    {
+     "t": "Triangles! What if we fold the paper into triangles?",
+     "why": "That is his own idea, not what he learned."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -312,16 +470,33 @@
      "partNote": "Now find the other boy.",
      "slot": "diff",
      "label": "Before",
-     "icon": "who"
+     "icon": "who",
+     "twin": {
+      "text": "Yisroel always finished his work early and then sat bored. Nosson worked hard but never finished on time. The teacher sat them together for the science unit.",
+      "q": "How were Yisroel and Nosson different at the start?",
+      "choices": [
+       "Yisroel was fast but had nothing to do; Nosson tried but ran out of time",
+       "Nosson was fast but had nothing to do; Yisroel ran out of time",
+       "Both boys finished early and then sat bored"
+      ],
+      "answer": "Yisroel was fast but had nothing to do; Nosson tried but ran out of time",
+      "proof": [
+       "Yisroel always finished his work early and then sat bored.",
+       "Nosson worked hard but never finished on time."
+      ],
+      "proofAll": true,
+      "partNote": "Now find the other boy.",
+      "hint": "Read one sentence about each boy. What was each one like?"
+     }
     },
     {
      "q": "What did Ari do for Levi?",
      "choices": [
-      "He went over the hard part with him again, slowly",
-      "He told the rebbe that Levi gave up",
+      "He patiently reviewed the tough part with him",
+      "He told the rebbe that Levi closed his book and gave up",
       "He did Levi's work for him"
      ],
-     "answer": "He went over the hard part with him again, slowly",
+     "answer": "He patiently reviewed the tough part with him",
      "proof": [
       "went over the hard part again, slowly"
      ],
@@ -329,7 +504,22 @@
      "hint": "Find what Ari did every day.",
      "slot": "did",
      "label": "What one did",
-     "icon": "what"
+     "icon": "what",
+     "twin": {
+      "text": "Every afternoon, Shmuel Leib waited for his little cousin at the corner. He held his hand across the busy street. Then he walked him all the way to his door.",
+      "q": "What did Shmuel Leib do for his cousin?",
+      "choices": [
+       "He kept him safe on the way home",
+       "He let him cross the busy street alone",
+       "He waited at the corner, then went home alone"
+      ],
+      "answer": "He kept him safe on the way home",
+      "proof": [
+       "He held his hand across the busy street.",
+       "Then he walked him all the way to his door."
+      ],
+      "hint": "Read what he does after his cousin comes. Why would he do that?"
+     }
     },
     {
      "q": "How did each boy change?",
@@ -349,9 +539,29 @@
      "partNote": "Now find the change in the other boy.",
      "slot": "change",
      "label": "After",
-     "icon": "glass"
+     "icon": "glass",
+     "twin": {
+      "text": "Baruch was afraid of the water, and Hillel could not ride a bike. All summer, Hillel stood next to Baruch in the shallow end of the pool. Every evening, Baruch held the back of Hillel's bike seat. By the end of the summer, Baruch swam across the pool. Hillel rode around the block all by himself.",
+      "q": "How did each boy change?",
+      "choices": [
+       "Each boy got past the thing he could not do",
+       "Only Baruch got better; Hillel still could not ride",
+       "Hillel learned to swim, and Baruch learned to ride"
+      ],
+      "answer": "Each boy got past the thing he could not do",
+      "proof": [
+       "Baruch swam across the pool.",
+       "Hillel rode around the block all by himself."
+      ],
+      "proofAll": true,
+      "partNote": "Now find the change in the other boy.",
+      "hint": "Read the end of the summer. What can EACH boy do now?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -366,7 +576,7 @@
      "q": "How did Zeidy change Moshe?",
      "choices": [
       "Zeidy taught him to slow down, and now he does things carefully",
-      "Zeidy made him hurry even more",
+      "Zeidy made him hurry even more, so he dropped the screw",
       "Zeidy gave Moshe a new phone"
      ],
      "answer": "Zeidy taught him to slow down, and now he does things carefully",
@@ -382,11 +592,11 @@
     {
      "q": "How did Moshe change Zeidy?",
      "choices": [
-      "He showed him a flashlight, and now Zeidy sees inside every watch",
-      "He taught Zeidy to fix watches",
+      "He gave him a light, so Zeidy can see his work again",
+      "He taught Zeidy how to fix watches with a tiny screw",
       "He made Zeidy hurry"
      ],
-     "answer": "He showed him a flashlight, and now Zeidy sees inside every watch",
+     "answer": "He gave him a light, so Zeidy can see his work again",
      "proof": [
       "Now Zeidy shines it into every watch."
      ],
@@ -417,7 +627,7 @@
     "q": "How did Ezra change Yitzy?",
     "choices": [
      "Ezra taught him to space his seeds, and now his rows are neat",
-     "Ezra made him stop planting",
+     "Ezra made him stop planting seeds wherever his hand landed",
      "Ezra planted the pumpkin for him"
     ],
     "answer": "Ezra taught him to space his seeds, and now his rows are neat",
@@ -489,6 +699,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 4, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths, Ari's help said as a conclusion."
+  ]
  }
 }

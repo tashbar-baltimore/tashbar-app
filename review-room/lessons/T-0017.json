@@ -289,14 +289,14 @@
   },
   {
    "type": "page",
-   "pic": "g3-clock-c6",
-   "alt": "In the clubhouse workshop, beside a poster drawing of the clock tower, the boys argue.",
+   "pic": "g3-clock-c3",
+   "alt": "Evening in the club's garage clubhouse, with jars of gears, a lamp and an old couch. The boys sit and talk.",
    "text": "Naftali had brought a big sheet of paper and spread it out on the workbench. On it he had drawn the clock tower, the clock face, and a crow sitting on the long hand.\n\n“Here’s my plan,” he said. “If a crow is sitting on the hand, we have to keep it away. We put spikes on the hand.”",
    "ask": {
     "q": "What does Naftali want?",
     "choices": [
      "To stop the crow so the clock works",
-     "To draw a picture of the clock tower and its face",
+     "To paint the clock face a new color",
      "To sit a crow on the long hand"
     ],
     "answer": "To stop the crow so the clock works",
@@ -310,7 +310,7 @@
      "q": "What does Chaim want?",
      "choices": [
       "To save the lettuce from the rabbits",
-      "To draw a map of the whole garden",
+      "To plant more lettuce in the garden",
       "To feed the rabbits some lettuce"
      ],
      "answer": "To save the lettuce from the rabbits",
@@ -324,14 +324,14 @@
   },
   {
    "type": "page",
-   "pic": "g3-clock-c6",
-   "alt": "In the clubhouse, Naftali points angrily while Avi storms out carrying his jacket and Shimon watches.",
+   "pic": "g3-clock-c3",
+   "alt": "Evening in the club's garage clubhouse, with jars of gears, a lamp and an old couch. The boys sit and talk.",
    "text": "“Spikes?” said Avi. He frowned. “That would hurt it.”\n\n“Not hurt it,” said Naftali. “Just keep it off.”\n\n“It would hurt its feet,” said Avi. “My Saba says you don’t chase away a guest. Even a bird.”\n\n“It’s not a guest,” said Naftali. “It’s breaking the clock!”",
    "ask": {
     "q": "Why is Avi against the spikes?",
     "choices": [
      "He does not want the bird hurt.",
-     "He thinks spikes cost too much.",
+     "He thinks the bird is a guest at the club.",
      "He wants the clock to keep stopping."
     ],
     "answer": "He does not want the bird hurt.",
@@ -351,7 +351,7 @@
      "choices": [
       "He does not want the cat to get sick.",
       "He wants to use the hose himself.",
-      "He thinks the porch is too cold."
+      "He is afraid Rafi will get wet."
      ],
      "answer": "He does not want the cat to get sick.",
      "proof": [
@@ -364,8 +364,8 @@
   },
   {
    "type": "page",
-   "pic": "g3-clock-c6",
-   "alt": "In the clubhouse, Naftali points angrily while Avi storms out carrying his jacket and Shimon watches from an armchair, beside a drawing of the clock tower.",
+   "pic": "g3-clock-c3",
+   "alt": "Evening in the club's garage clubhouse, with jars of gears, a lamp and an old couch. The boys sit and talk.",
    "text": "Their voices got louder. Avi said Naftali only cared about machines. Naftali said Avi only cared about jokes. Chaim tried to say something, but nobody listened. Dovid hid behind the couch with a bag of pretzels. Shimon sat very still and watched.",
    "ask": {
     "q": "How does Dovid feel about the fight?",
@@ -407,7 +407,7 @@
     "choices": [
      "He walks out, and the club splits up.",
      "Naftali solves the case by himself.",
-     "Avi grabs his map to solve it by himself."
+     "Avi and Naftali make up that night."
     ],
     "answer": "He walks out, and the club splits up.",
     "proof": [
@@ -507,7 +507,8 @@
      ],
      "answer": "He owns his mistake and lets the new boy in.",
      "proof": [
-      "The next day, he walked over to him at recess."
+      "“I was wrong,” Yossi said.",
+      "“Come play with us.”"
      ],
      "hint": "Compare what Yossi did before with what he does the next day."
     }
@@ -538,9 +539,9 @@
    ],
    "proofs": [
     {
-     "t": "He unfolded it and tore it in half, right through the spikes.",
+     "t": "“You were right,” he said.",
      "ok": true,
-     "why": "He gives up his own plan."
+     "why": "He says out loud that he was wrong."
     },
     {
      "t": "Naftali had brought a big sheet of paper and spread it out on the workbench.",
@@ -761,7 +762,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "14 Dec 2026: audit upgrade: review page from Grade 2, 12 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, balanced answer lengths, wrong choices about things on the page; pictures that show the answer or the next page shown after he answers."
+   "14 Dec 2026: audit upgrade: review page from Grade 2, 12 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, balanced answer lengths, wrong choices about things on the page; pictures that show the answer or the next page shown after he answers.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }
