@@ -96,6 +96,10 @@ alone and it tells him if he was right.
   that changes kriah-site/. The FIRST run must be started once by hand after the pull request with the workflow merges
   (Actions -> kriyah -> Run workflow), because auto-publish runs from the old main for that merge.
   Google sign-in may need one click (the workflow says so in its log); email sign-in works without it.
+- 2026-12-15 first run: database `kriyah` MADE. Bucket REFUSED (the deploy account may not create buckets; the Firebase
+  Storage API is off). So the site goes live with NO recording until the HoS clicks: Firebase console -> Build -> Storage ->
+  Get started (Production mode); then the bucket menu -> Add bucket -> tashbar-learning-live-kriyah, us-east4. Then rerun
+  the kriyah workflow: it links the bucket, puts in its rules and turns recording on (config.js gets `bucket`).
 - store.js now uses the modular Firebase SDK (compat cannot pick a named database); index.html loads it with import().
 - A rebbe: check the review sheet and the pegs, record the script, confirm the school's sounds
   (how Cholam and Kometz are said).

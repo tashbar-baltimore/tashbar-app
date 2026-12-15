@@ -86,7 +86,7 @@ function firstTime(go){
 async function startRun(kind){
  if(kind==='check' && !K.S.introSeen && !K.S.checkupDone) return firstTime(()=>startRun(kind));
  const day = today();
- Voice.on = Store.mode==='cloud' && await Voice.enable();   // every practice is recorded (agreed at sign-in); none on a device-only copy
+ Voice.on = Store.mode==='cloud' && Store.records && await Voice.enable();   // every practice is recorded (agreed at sign-in); none on a device-only copy
  if(kind==='check'){ const secs=K.checkup(); RUN={kind,day,secs,si:0,q:secs[0].items.map(id=>({id})),i:0,total:secs.reduce((n,s)=>n+s.items.length,0),n:0}; }
  else { const q=K.plan(day); RUN={kind,day,q,i:0,total:q.length,n:0}; }
  RUN.G = Game.Session(K, day, RUN.total);

@@ -48,20 +48,32 @@ jobs:
           if gcloud firestore databases describe --database="$DB" --project="$PROJECT" >/dev/null 2>&1; then echo "The $DB database is already there."
           else gcloud firestore databases create --database="$DB" --location="$LOCATION" --type=firestore-native --project="$PROJECT" --quiet && echo "Made the $DB database."; fi
 
-      - name: Make the recordings bucket and link it to Firebase (if not done yet)
+      - name: Make the recordings bucket and link it to Firebase (if allowed; the site works without it, with no recording)
+        id: bucket
         env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
         run: |
+          ok=1
           if gcloud storage buckets describe "gs://$BUCKET" --project="$PROJECT" >/dev/null 2>&1; then echo "The bucket is already there."
-          else gcloud storage buckets create "gs://$BUCKET" --project="$PROJECT" --location="$LOCATION" --uniform-bucket-level-access --public-access-prevention && echo "Made the bucket."; fi
-          c=$(curl -s -o /tmp/r.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT" -H 'Content-Type: application/json' -d '{}' \
-            "https://firebasestorage.googleapis.com/v1beta/projects/$PROJECT/buckets/$BUCKET:addFirebase")
-          case "$c" in 200) echo "The bucket is linked to Firebase.";; 409) echo "The bucket was already linked.";; *) echo "Could not link the bucket ($c)"; head -c 400 /tmp/r.json; exit 1;; esac
+          elif gcloud storage buckets create "gs://$BUCKET" --project="$PROJECT" --location="$LOCATION" --uniform-bucket-level-access --public-access-prevention; then echo "Made the bucket."
+          else ok=0; fi
+          if [ $ok = 1 ]; then
+            c=$(curl -s -o /tmp/r.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT" -H 'Content-Type: application/json' -d '{}' \
+              "https://firebasestorage.googleapis.com/v1beta/projects/$PROJECT/buckets/$BUCKET:addFirebase")
+            case "$c" in 200) echo "The bucket is linked to Firebase.";; 409) echo "The bucket was already linked.";; *) ok=0; echo "Could not link the bucket ($c)"; head -c 300 /tmp/r.json; echo;; esac
+          fi
+          echo "ready=$ok" >> "$GITHUB_OUTPUT"
+          [ $ok = 1 ] || echo "::warning::No recordings bucket yet, so the site goes live WITHOUT recording. HoS clicks: console.firebase.google.com -> tashbar-learning-live -> Build -> Storage -> Get started (Production mode) -> Done. Then, in Storage, the bucket menu -> Add bucket -> name $BUCKET, location $LOCATION -> Create. Then run this workflow again."
 
       - name: Put in the privacy rules (only for the kriyah database and bucket)
         run: |
           cd kriah-site
-          printf '{"firestore":[{"database":"%s","rules":"firestore.rules","indexes":"firestore.indexes.json"}],"storage":[{"bucket":"%s","rules":"storage.rules"}]}' "$DB" "$BUCKET" > firebase.kriyah.json
-          npx -y firebase-tools@13 deploy --config firebase.kriyah.json --only firestore,storage --project "$PROJECT" --non-interactive
+          only=firestore
+          if [ '${{ steps.bucket.outputs.ready }}' = 1 ]; then only=firestore,storage
+            printf '{"firestore":[{"database":"%s","rules":"firestore.rules","indexes":"firestore.indexes.json"}],"storage":[{"bucket":"%s","rules":"storage.rules"}]}' "$DB" "$BUCKET" > firebase.kriyah.json
+          else
+            printf '{"firestore":[{"database":"%s","rules":"firestore.rules","indexes":"firestore.indexes.json"}]}' "$DB" > firebase.kriyah.json
+          fi
+          npx -y firebase-tools@13 deploy --config firebase.kriyah.json --only "$only" --project "$PROJECT" --non-interactive
 
       - name: Turn on email sign-in and allow the site's address
         env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
@@ -97,11 +109,13 @@ jobs:
           fi
           [ -n "$id" ] || { echo "Could not make the web app."; exit 1; }
           curl -s "${h[@]}" "$api/$id/config" > /tmp/webcfg.json
-          python3 - "$DB" "$BUCKET" "$SITE" <<'PY'
+          b="$BUCKET"; [ '${{ steps.bucket.outputs.ready }}' = 1 ] || b=""
+          python3 - "$DB" "$b" "$SITE" <<'PY'
           import json, sys
           c = json.load(open('/tmp/webcfg.json')); db, bucket, site = sys.argv[1:4]
           keep = {k: c[k] for k in ('apiKey', 'appId', 'projectId', 'messagingSenderId') if k in c}
-          keep.update({'authDomain': c.get('authDomain') or c['projectId'] + '.firebaseapp.com', 'storageBucket': bucket, 'database': db, 'bucket': bucket})
+          keep.update({'authDomain': c.get('authDomain') or c['projectId'] + '.firebaseapp.com', 'database': db})
+          if bucket: keep.update({'storageBucket': bucket, 'bucket': bucket})   # no bucket yet: the site records nothing
           assert keep.get('apiKey') and keep.get('appId'), 'web app settings are missing'
           open('kriah-site/public/config.js', 'w').write('/* Firebase settings for Kriyah Kingdom (written by the kriyah workflow). Not secret: every Firebase web page shows them. */\n'
                                                        'window.KRIAH_FIREBASE = ' + json.dumps(keep) + ';\n')
