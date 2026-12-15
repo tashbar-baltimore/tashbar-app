@@ -1,4 +1,4 @@
-# The Kriyah Palace (Heichal HaKriah)
+# Kriyah Kingdom
 
 The full Kriah site: the same checkup, daily practice, gap map and one-minute race as
 `docs/kriah/index.html`, plus sign-in, "my boys", and a rebbe's class view.
@@ -14,6 +14,13 @@ It is its own site (not 1.0, not 2.0). Plan and stages: `docs/kriah/SCALE-PLAN.m
 - "Make a class" gives a 6-letter code for the parents.
 - The class page groups the boys by their top problem (all the Bet/Kaf boys together, and so on),
   with each boy's step and progress, a Print button, and "Practice with him".
+
+## Royal ranks
+A child earns a rank by finishing a whole part of the ladder, and never loses it:
+Guest of the King (start), Gatekeeper (hearing, letters, nekudos), Palace Guard (beats),
+Royal Scribe (words), Minister (the reading rules), Sar HaKriyah (siddur phrases and lines).
+The rank shows on his page, the family list, the class page and the rebbe summary, with a crown
+screen the day he rises. Ranks follow real skill only (`rankOf` in `public/app.js`).
 
 ## Privacy (firestore.rules)
 - A boy is saved by first name or nickname only; nothing else about him is asked.
@@ -40,7 +47,7 @@ The last two need `firebase-tools` and `@firebase/rules-unit-testing` (npm) and 
 
 ## Setting it up (HoS clicks, about 10 minutes)
 1. Go to console.firebase.google.com, signed in with the school account. "Create a project".
-   Name: "kriyah-palace" (the address becomes kriyah-palace.web.app; if taken, add a letter or two). Google Analytics: off.
+   Name: "kriyah-kingdom" (the address becomes kriyah-kingdom.web.app; if taken, add a letter or two). Google Analytics: off.
 2. Build, Authentication, Get started. Turn on "Email/Password" and "Google".
 3. Build, Firestore Database, Create database. Location: us-east4. Start in production mode.
 4. Project settings (gear), "Your apps", the `</>` web button. Nickname "Kriah site". No hosting box.

@@ -7,6 +7,20 @@ const Store = window.KriahStore;
 const today = () => { const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); };
 let who = '', BID = null, K = null, saveT = null, BOY = null;
 
+/* ---- royal ranks: earned by finishing whole parts of the ladder, never lost ---- */
+const RANKS = [
+  {name:'Guest of the King', steps:[]},
+  {name:'Gatekeeper',    steps:['ear','let','nek'],              why:'knows every letter and nekudah'},
+  {name:'Palace Guard',  steps:['beat','two','closed'],          why:'puts sounds together'},
+  {name:'Royal Scribe',  steps:['sheva','long','siddur'],        why:'reads whole words'},
+  {name:'Minister',      steps:['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'], why:'knows the reading rules'},
+  {name:'Sar HaKriyah',  steps:['phrase','line'],                why:'reads the siddur smoothly'}];
+function rankOf(K){ let r = 0; for(let i=1;i<RANKS.length;i++){ if(RANKS[i].steps.every(s=>K.stepDone(s))) r=i; else break; }
+  r = Math.max(r, K.S.rank||0);   // a rank once earned stays
+  const nx = RANKS[r+1], left = nx ? RANKS.slice(1,r+2).flatMap(x=>x.steps).filter(s=>!K.stepDone(s)).length : 0;
+  return {i:r, name:RANKS[r].name, next:nx?nx.name:null, left}; }
+const crown = n => `<span class="rank" title="Rank">&#9819; ${esc(n)}</span>`;
+
 /* ---- saving: practice is saved a moment after each tap, and at once at the end ---- */
 function summaryOf(K){
   const H = K.holes(), st = id => K.status(id), tried = K.BANK.filter(i=>K.S.items[i.id]&&K.S.items[i.id].h.length);
@@ -15,7 +29,7 @@ function summaryOf(K){
     step: cur ? cur.name : 'All steps done', stepId: cur ? cur.id : null,
     g: tried.filter(i=>['FAST','KEPT'].includes(st(i.id))).length, y: tried.filter(i=>st(i.id)==='RIGHT').length,
     r: tried.filter(i=>st(i.id)==='LEARNING').length, sessions: K.S.sessions||0, best: K.S.best||0,
-    checkup: !!K.S.checkupDone, day: today() };
+    checkup: !!K.S.checkupDone, day: today(), rank: rankOf(K).name };
 }
 function save(now){
   if(!BID || !K) return; clearTimeout(saveT);
@@ -34,6 +48,7 @@ const name = () => esc(who || 'him');
 function home(){
  const H = K.holes(), done = K.S.checkupDone;
  app.innerHTML = `<section class="panel">
+  ${(()=>{ const R=rankOf(K); return `<p style="margin:0 0 8px">${crown(R.name)}${R.next&&done?` <span class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.left===1?'step':'steps'} to go</span>`:''}</p>`; })()}
   <h2>${done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${done?'About 10 minutes. It mixes review, his top problem, and a little new.':'About 10 minutes. It is also his first practice: it only decides where to start.'}</p>
   <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="race">One-minute race</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
@@ -114,7 +129,7 @@ function race(){
 }
 function summary(){
  const H=K.holes(), st=id=>K.status(id), lines=[];
- lines.push('Kriah practice: '+(who||'my son')+' ('+new Date().toLocaleDateString()+')');
+ lines.push('Kriyah Kingdom: '+(who||'my son')+' ('+new Date().toLocaleDateString()+')'); lines.push('Rank: '+rankOf(K).name);
  lines.push('Practice sessions: '+(K.S.sessions||0)+(K.S.best?'. Best one-minute race: '+K.S.best:''));
  lines.push(''); lines.push(H.length?'What it found:':'What it found: no clear gap yet.');
  H.slice(0,3).forEach((h,n)=>{ lines.push((n+1)+'. '+h.t+(h.where?' ('+h.where+')':'')+': '+h.ev); if(h.cue) lines.push('   What to look for: '+h.cue); lines.push('   What it means: '+h.means); });
@@ -127,13 +142,14 @@ function summary(){
  return lines.join('\n');
 }
 function map(justDone){
+ const R=rankOf(K), rose = justDone && R.i > (K.S.rank||0); if(R.i > (K.S.rank||0)){ K.S.rank=R.i; save(true); }
  const H=K.holes(), st=id=>K.status(id), cls=s=>s==='FAST'||s==='KEPT'?'g':s==='RIGHT'?'y':s==='LEARNING'?'r':'';
  const lab={NEW:'not yet',LEARNING:'not yet right',RIGHT:'right, slow',FAST:'right, quick',KEPT:'kept'};
  const tiles=step=>K.BANK.filter(i=>i.step===step).map(i=>`<div class="tile ${cls(st(i.id))}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${esc(lab[st(i.id)])}</small></div>`).join('');
  const bars=STEPS.map(sp=>{ const xs=K.BANK.filter(i=>i.step===sp.id&&K.S.items[i.id]&&K.S.items[i.id].h.length); if(!xs.length) return `<div><span>${esc(sp.name)}</span><span class="muted">not tried yet</span><span></span></div>`;
   const c=k=>xs.filter(i=>k.includes(st(i.id))).length/xs.length*100; const g=c(['FAST','KEPT']),y=c(['RIGHT']),r=c(['LEARNING']);
   return `<div><span>${esc(sp.name)}</span><span class="track"><i style="width:${g}%;background:var(--ok)"></i><i style="width:${y}%;background:var(--yel)"></i><i style="width:${r}%;background:var(--no)"></i></span><span class="muted">${xs.length} tried</span></div>`; }).join('');
- app.innerHTML=`<section class="panel"><h2>${justDone?'Saved. ':''}${name()}'s gap map</h2>
+ app.innerHTML=`${rose?`<section class="panel newrank"><div class="bigcrown">&#9819;</div><h2>${name()} is now ${esc(/^[AEIOU]/.test(R.name)?'an':'a')} ${esc(R.name)}!</h2><p>${name()} ${esc(RANKS[R.i].why)}. That is a real step up in the Kriyah Kingdom.</p></section>`:''}<section class="panel"><h2>${justDone?'Saved. ':''}${name()}'s gap map</h2>
   ${H.length?`<p class="muted">The top one is what to work on now. The daily practice works on it by itself.</p>${H.slice(0,3).map((h,n)=>`<div class="hole ${n?'second':''}"><h3>${n?'Also: ':''}${esc(h.t)}${h.where?' — <span dir="auto">'+esc(h.where)+'</span>':''}</h3><p class="muted">${esc(h.ev)}</p>
    <dl>${h.cue?`<dt>What to look for</dt><dd><b>${esc(h.cue)}</b></dd>`:''}<dt>What it means</dt><dd>${esc(h.means)}</dd><dt>The fix</dt><dd>${esc(h.fix)}</dd><dt>Tonight (2 min)</dt><dd>${esc(h.tonight)}</dd></dl></div>`).join('')}`
    :`<p>${Object.keys(K.S.items).length?'No clear gap from his answers so far. Keep the daily practice going; the map sharpens with every day.':'No answers yet. Start with the checkup.'}</p>`}
@@ -162,8 +178,8 @@ function drawAcct(){ const u = Store.user();
     : u ? `<span>${esc(u.name)}</span><button data-go="signout">Sign out</button>` : ''; }
 
 function signIn(){ BID = null; K = null;
-  app.innerHTML = `<section class="panel"><h2>Kriah practice for your son</h2>
-   <p>Sit with him 10 minutes a day. He reads aloud, you tap. It finds exactly where his reading breaks, and fixes it step by step.</p>
+  app.innerHTML = `<section class="panel"><h2>Welcome to the Kriyah Kingdom</h2>
+   <p>Every child here is royalty. Sit with him 10 minutes a day. He reads aloud, you tap. It finds exactly where his reading breaks, and fixes it step by step.</p>
    <p class="muted">Sign in so his practice is saved, on any phone or computer.</p>
    <div class="row"><button class="gold" id="g">Sign in with Google</button></div>
    <h3>Or with email</h3>
@@ -181,7 +197,7 @@ function signIn(){ BID = null; K = null;
 async function boysPage(){ BID = null; K = null; RUN = null;
   const [boys, classes] = await Promise.all([Store.boys(), Store.classes()]);
   app.innerHTML = `<section class="panel"><h2>${boys.length ? 'Who is reading today?' : 'Add your son'}</h2>
-   <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b><br><span class="muted">${b.summary ? esc(b.summary.top[0] ? 'Working on: '+b.summary.top[0].t : 'Now learning: '+b.summary.step) : 'Start with the checkup'}</span></div>
+   <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${b.summary&&b.summary.rank?crown(b.summary.rank):''}<br><span class="muted">${b.summary ? esc(b.summary.top[0] ? 'Working on: '+b.summary.top[0].t : 'Now learning: '+b.summary.step) : 'Start with the checkup'}</span></div>
      ${dots(b.summary)}<button class="gold" data-boy="${esc(b.id)}">Start</button></div>`).join('')}</div>
    <h3>${boys.length?'Add another boy':'His first name'}</h3>
    <div class="row"><input class="in" id="bn" placeholder="First name or nickname" maxlength="30" autocomplete="off"><button id="addb" class="${boys.length?'':'gold'}">Add</button></div><p class="err" id="err"></p>
@@ -214,7 +230,7 @@ async function classPage(cid){ BID = null; K = null; RUN = null;
   app.innerHTML = `<section class="panel"><h2>${esc(c.name)}</h2><p class="muted">${boys.length} ${boys.length===1?'boy':'boys'}. Code for parents: <span class="code">${esc(c.code)}</span></p>
    <p>Boys with the same problem are together, so you can work with each group at once.</p>
    ${keys.map(k=>`<div class="group"><h3>${esc(k.split(':').slice(1).join(':'))} (${groups[k].length})</h3><div class="boys">${groups[k].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>{ const s=b.summary;
-     return `<div class="boy"><div class="grow"><b>${esc(b.name)}</b><br><span class="muted">${s?'Step: '+esc(s.step)+(s.top[0]&&s.top[0].where?' · <bdi>'+esc(s.top[0].where)+'</bdi>':'')+' · '+s.sessions+(s.sessions===1?' practice':' practices')+(s.best?' · race best '+s.best:''):'not started'}</span></div>${dots(s)}<button class="noprint" data-cboy="${esc(b.id)}">Practice with him</button></div>`; }).join('')}</div></div>`).join('') || '<p class="muted">No boys yet. Give the parents the code.</p>'}
+     return `<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${s&&s.rank?crown(s.rank):''}<br><span class="muted">${s?'Step: '+esc(s.step)+(s.top[0]&&s.top[0].where?' · <bdi>'+esc(s.top[0].where)+'</bdi>':'')+' · '+s.sessions+(s.sessions===1?' practice':' practices')+(s.best?' · race best '+s.best:''):'not started'}</span></div>${dots(s)}<button class="noprint" data-cboy="${esc(b.id)}">Practice with him</button></div>`; }).join('')}</div></div>`).join('') || '<p class="muted">No boys yet. Give the parents the code.</p>'}
    <div class="row noprint"><button class="gold" data-go="boys">Back</button><button onclick="print()">Print</button></div></section>`;
   const byId = Object.fromEntries(boys.map(b=>[b.id,b]));
   app.querySelectorAll('[data-cboy]').forEach(x=>x.onclick=()=>openBoy(byId[x.dataset.cboy]));
@@ -226,5 +242,5 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
 function fail(e){ app.innerHTML = `<section class="panel"><h2>Something did not load</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="gold" onclick="location.reload()">Try again</button></div></section>`; }
 
 Store.onUser(u => { drawAcct(); if(!u) signIn(); else if(!BID) boysPage().catch(fail); });
-window.__kriah = {get K(){return K;}, Brain, Store, summaryOf: ()=>K&&summaryOf(K)};
+window.__kriah = {get K(){return K;}, RANKS, rankOf: ()=>K&&rankOf(K), Brain, Store, summaryOf: ()=>K&&summaryOf(K)};
 })();
