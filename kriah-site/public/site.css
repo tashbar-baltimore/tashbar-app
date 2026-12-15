@@ -92,3 +92,12 @@ button.slow{border-color:var(--yel);color:var(--ink)}
 .won{list-style:none;padding:0;margin:10px auto;display:inline-block;text-align:start;font-size:18px}.won li{margin:6px 0}
 .jewels .tile.jw{background:linear-gradient(160deg,#d8f6ff,#9fe3f2);color:#063b46;box-shadow:0 0 0 2px #5cc8dd inset}
 .reward .row{justify-content:center}
+
+/* memory pegs */
+.pegrow{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:8px}
+.pegcard{flex:0 1 300px;text-align:center}.pegpic{background:light-dark(#fffdf6,#14253d);border-radius:20px;padding:8px;border:2px solid var(--line)}
+.pegart{width:100%;max-width:260px;height:auto;display:block;margin:auto}.pegart .glyph{fill:var(--ink)}.pegart .deco{opacity:var(--fade,1);transition:opacity .6s}
+.pegline{font-size:clamp(20px,3.5vw,24px);font-weight:800;margin:10px 0 0}
+.anchor{background:#fff3c4;color:#4a3500;border-radius:14px;padding:12px 16px;font-weight:700;text-align:center;font-size:18px}
+.ogsteps li{margin:6px 0}
+button.tile{font:inherit;cursor:pointer;border:0;min-height:0}

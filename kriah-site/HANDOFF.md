@@ -50,10 +50,13 @@ alone and it tells him if he was right.
 
 ## Next steps, in the HoS's order
 1. ~~Clear marking~~ (done) 2. ~~Gap report~~ (done) 4. ~~Game~~ (first version done)
-3. **Teach each letter and nekudah with its peg** (next): picture built into the letter's shape, faded
-   over days; see it, say it, hear it, write it from memory; look-alike pairs taught apart. Pegs from the
-   research report; pictures from `art/` and Pixabay (key is in the environment as `PIXABAY_API_KEY`;
-   every picture gets an `art/` catalog row and follows `docs/HANDOFF-PICS.md`); a rebbe checks the pegs.
+3. ~~**Teach with pegs**~~ (first version done): `public/pegs.js` is made by `tools/make-pegs.js` (letter
+   outlines from Noto Serif Hebrew, OFL; pictures drawn in code, so no catalog rows). When the plan teaches
+   a new letter/nekudah or a look-alike pair, the grown-up gets "Meet X" / "Two look-alikes" with the
+   picture, the line, the tell-apart note and 4 OG steps (see and hear, say 3 times, write from memory,
+   which is which). The picture fades as he learns it (NEW 100%, RIGHT 45%, FAST/KEPT 15%). Peg cards
+   also open from the treasure room. Next here: Pixabay/`art/` pictures for richer art (each with a
+   catalog row, `docs/HANDOFF-PICS.md`), and a peg hint on a wrong answer in practice. A rebbe checks the pegs.
 5. **Palace look**: the 2.0 Royal Road art (shared `art/` library) for the entry and rooms by rank.
 6. **Solo warm-ups** (hear it, tap it; build it): need the rebbe's recordings.
 7. **Girls**: son/daughter, wording, girls' pictures (Keser library).
@@ -68,6 +71,7 @@ alone and it tells him if he was right.
 ## Checks
 ```
 node kriah-site/tests/play-local.js [pictures folder]
+node kriah-site/tests/play-pegs.js   # peg teaching shows for a Veis/Chaf mix-up
 cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/rules.test.js"
 (the same for tests/storage.test.js and tests/play-cloud.js; needs firebase-tools, @firebase/rules-unit-testing and Java)
 ```

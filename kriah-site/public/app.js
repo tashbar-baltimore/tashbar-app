@@ -87,6 +87,7 @@ function show(){
  if(RUN.i>=RUN.q.length){ if(RUN.kind==='check'&&nextSection()) return show(); return finish(); }
  const step=RUN.q[RUN.i], it=K.ITEM[step.id], pct=Math.round(100*RUN.n/RUN.total);
  const sec = RUN.kind==='check'?RUN.secs[RUN.si].name:(step.why||'');
+ if(step.teach && (step.teach.both||[step.id]).some(id=>pegFor(K.ITEM[id]))){ return teachPeg(step, pct, sec); }
  if(step.teach){ const both=(step.teach.both||[step.id]).map(id=>K.ITEM[id]);
   app.innerHTML=`<section class="panel teach flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>Teach first (not scored)</span></div>
    <div class="big ${both.length>2||STEP[both[0].step].mean||!['let','nek','beat'].includes(both[0].step)?'word':''} ${both[0].step==='line'||both[0].step==='phrase'?'line':''}">${both.map(i=>esc(i.show)).join('&nbsp;&nbsp;&nbsp;')}</div>
@@ -272,6 +273,39 @@ function grownups(){
   document.getElementById('gopen').onclick = go; document.getElementById('gnum').onkeydown = e => { if(e.key==='Enter') go(); };
 }
 
+/* ---------------- memory pegs: see it, hear it, say it, write it (pegs.js) ---------------- */
+const PEGS = window.KriahPegs;
+function pegFor(it){ if(!it||!PEGS) return null;
+  if(it.step==='let') return PEGS.letters[it.parts[0]] ? Object.assign({key:it.parts[0]}, PEGS.letters[it.parts[0]]) : null;
+  if(it.step==='nek') return PEGS.neks[it.neks[0]] ? Object.assign({key:it.neks[0]}, PEGS.neks[it.neks[0]]) : null;
+  return null; }
+/* the picture fades as he learns it, until only the letter is left */
+const fadeOf = id => ({NEW:1, LEARNING:1, RIGHT:.45, FAST:.15, KEPT:.15})[K.status(id)] ?? 1;
+function pegCard(it, p){ return `<div class="pegcard"><div class="pegpic" style="--fade:${fadeOf(it.id)}">${p.svg}</div>
+  <p class="pegline">${heb(p.line)}</p><p class="muted">${esc(p.name)}: <b>${esc(p.sound)}</b></p></div>`; }
+const pairOf = (a,b) => PEGS && (PEGS.pairs[a+'|'+b] || PEGS.pairs[b+'|'+a]);
+function teachPeg(step, pct, sec){
+  const items=(step.teach.both||[step.id]).map(id=>K.ITEM[id]), withPeg=items.map(i=>[i,pegFor(i)]).filter(x=>x[1]);
+  const two = withPeg.length===2; let anchor = two && pairOf(withPeg[0][1].key, withPeg[1][1].key);
+  /* the note names the letter one way (Beis); say it the way the card does (Veis) */
+  const DUO={Beis:'Veis',Veis:'Beis',Kaf:'Chaf',Chaf:'Kaf',Pei:'Fei',Fei:'Pei',Tuf:'Suf',Suf:'Tuf'};
+  if(anchor) withPeg.forEach(([i,p])=>{ const o=DUO[p.name]; if(o) anchor=anchor.replace(new RegExp('\\b'+o+'\\b(?! sofis)','g'), p.name); });
+  app.innerHTML=`<section class="panel teach flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>Learn first (not scored)</span></div>
+   <h2 style="text-align:center;margin-top:10px">${two?`Two look-alikes: ${esc(withPeg[0][1].name)} and ${esc(withPeg[1][1].name)}`:`Meet ${esc(withPeg[0][1].name)}`}</h2>
+   <div class="pegrow">${withPeg.map(([i,p])=>pegCard(i,p)).join('')}</div>
+   ${anchor?`<p class="anchor">${heb(anchor)}</p>`:''}
+   <ol class="how ogsteps">
+    <li><b>See and hear:</b> point to the picture and read the line to him.</li>
+    <li><b>Say it together</b> 3 times: the name, the picture, the sound.${p0say(withPeg)}</li>
+    <li><b>Write it from memory:</b> cover the screen. He writes it with his finger on the table, then you both look and check.</li>
+    ${two?'<li><b>Which is which?</b> Point to one, he says its sound. Then the other. Mix them up 4 times.</li>':''}</ol>
+   ${step.teach.cue?`<p class="muted"><b>What to look for:</b> ${heb(step.teach.cue)}</p>`:''}
+   <div class="row" style="justify-content:center"><button class="gold" id="tdone">Done, go on</button></div></section>`;
+  Voice.cancel(); Game.Sound.play('sfx-pop-2', .4);
+  document.getElementById('tdone').onclick=()=>{ step.teach=null; show(); };
+}
+const p0say = ps => ps.length ? ' <span class="muted">('+ps.map(([i,p])=>esc(p.how)).join(' ')+')</span>' : '';
+
 /* ---------------- the game ---------------- */
 function questLine(){ const g=RUN&&RUN.G&&RUN.G.g; if(!g) return '';
   const pct=Math.min(100,Math.round(100*g.right/g.goal));
@@ -303,8 +337,12 @@ function treasurePage(){
   Game.Sound.play('sfx-chest', .6);
   app.innerHTML = `<section class="panel"><h2>${name()}'s treasure room</h2>
    <p class="muted">Every letter and nekudah he reads right and quick becomes a crown jewel. ${T.have} of ${T.all.length} shine.${T.words?` Plus ${T.words} jewels from beats and words.`:''}</p>
-   <div class="tiles jewels">${T.all.map(i=>`<div class="tile ${solid(i.id)?'jw':''}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670; jewel':'not yet'}</small></div>`).join('')}</div>
+   <p class="muted">Tap one to see its picture.</p>
+   <div class="tiles jewels">${T.all.map(i=>`<button class="tile ${solid(i.id)?'jw':''}" data-peg="${esc(i.id)}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670; jewel':'not yet'}</small></button>`).join('')}</div>
    <div class="row"><button class="gold" data-go="home">Back</button></div></section>`;
+  app.querySelectorAll('[data-peg]').forEach(b=>b.onclick=()=>{ const it=K.ITEM[b.dataset.peg], p=pegFor(it); if(!p) return;
+    app.innerHTML=`<section class="panel"><div class="pegrow">${pegCard(it,Object.assign({},p))}</div><p class="muted" style="text-align:center">${esc(p.how)}</p>
+     <div class="row" style="justify-content:center"><button class="gold" data-go="treasure">Back to the treasure room</button></div></section>`; });
 }
 
 function keepClip(it, mark){
