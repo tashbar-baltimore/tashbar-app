@@ -274,14 +274,14 @@
     "choices": [
      "What the bird he drew looks like",
      "That the boy next door can draw very well",
-     "That there is a boy behind the wall"
+     "That he drew a hawk on the path."
     ],
     "answer": "What the bird he drew looks like",
     "proof": [
      "It had long wings and sharp claws."
     ],
     "pickHint": "A big part changes what happens next. Which part does not change the story?",
-    "hint": "Find the words that only tell how the hawk looks.",
+    "hint": "A small detail does not change what happens. Which words could you skip?",
     "showWhy": "Wings and claws are fun to see. But they do not change what happens. A retell skips them.",
     "twin": {
      "text": "Yossi lost his cap. It was blue with a white star. Ari found it on a bench.",
@@ -421,7 +421,7 @@
      "choices": [
       "He shows him how to ride.",
       "He pushes the bike for him.",
-      "He can't ride a bike."
+      "He runs off to get help."
      ],
      "answer": "He shows him how to ride.",
      "proof": [
@@ -470,27 +470,28 @@
      ],
      "hint": "Read the last part. Does off mean he fell, or he went?"
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
    "pic": "g2-draw-c3p4",
    "alt": "Shmuli and Dov lie laughing on the lawn while Shaul grins.",
-   "text": "Shmuli and Dov fell on the lawn, smiling. “Don't worry,” said Shaul. “I know a boy who lives there!”",
+   "text": "“You helped me kick!” said Shaul. Shmuli and Dov smiled. “Don’t worry! I know a boy who lives there!”",
    "ask": {
     "q": "What lesson do Shmuli and Dov teach us?",
     "choices": [
      "Help a new boy join in.",
      "Never kick a ball too hard.",
-     "Don't worry when a ball is lost."
+     "Throw a ball over a wall."
     ],
     "answer": "Help a new boy join in.",
     "proof": [
-     "Shmuli and Dov fell on the lawn, smiling.",
-     "I know a boy who lives there!"
+     "“You helped me kick!”",
+     "Shmuli and Dov smiled."
     ],
     "pickHint": "Think about the whole book. What did Shmuli and Dov do for Shaul?",
-    "hint": "A happy end shows the good choice worked. Find the words that show all three are happy.",
+    "hint": "A happy end shows the good choice worked. Find what Shaul says to them.",
     "showWhy": "They helped Shaul play. At the end all three are happy. So help a new boy join in.",
     "slot": "lesson",
     "fill": "Help a new friend",
@@ -516,8 +517,8 @@
   },
   {
    "type": "because",
-   "pic": "g2-draw-c3p2",
-   "alt": "Dov bends and points at the soccer ball to show Shaul how to kick.",
+   "pic": "g2-draw-c2p2",
+   "alt": "A boy kneels on a stone path, drawing a big chalk hawk with wide wings. Hop looks on.",
    "q": "What is the lesson of Shaul Can Draw? Say it with proof.",
    "answers": [
     {
@@ -526,11 +527,11 @@
     },
     {
      "t": "Never kick a ball too hard",
-     "why": "The big kick at the end made all three boys smile."
+     "why": "Nothing in the story says a big kick is bad."
     },
     {
      "t": "Drawing is better than ball",
-     "why": "Shaul can draw. But he wanted to play ball too."
+     "why": "Shaul can draw, but the story is about helping him play."
     }
    ],
    "proofs": [
@@ -763,7 +764,8 @@
    "v2: Quick review from Grade 1 (Pita in the mud: what happened first), picture after he answers.",
    "v2: twins on all 12 practice asks; two twins scenes; a because scene (the lesson + Dov's we will help you).",
    "v2: wrong choices now about things on their own page; right choice no longer the longest in most asks; hook cut to 19 words.",
-   "v2: new, last and tomorrow stories cut to at most 20 words."
+   "v2: new, last and tomorrow stories cut to at most 20 words.",
+   "15 Dec 2026 Grade 2 review: every must-fix applied."
   ]
  }
 }

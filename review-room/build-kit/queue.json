@@ -1399,7 +1399,7 @@
    "kind": "upgrade",
    "grade": "2",
    "title": "Retell It: the whole story and its lesson",
-   "status": "in progress (lane-u9, Grade 2 rewrite)",
+   "status": "done (Grade 2 rewrite, reviewed, live)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 9
   },
@@ -1456,7 +1456,7 @@
    "kind": "upgrade",
    "grade": "2",
    "title": "When Trouble Comes: how each boy responds",
-   "status": "in progress (lane-u9, Grade 2 rewrite)",
+   "status": "done (Grade 2 rewrite, reviewed, live)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 9
   },
@@ -1513,7 +1513,7 @@
    "kind": "upgrade",
    "grade": "2",
    "title": "How They See It: one event, different eyes",
-   "status": "in progress (lane-u9, Grade 2 rewrite)",
+   "status": "done (Grade 2 rewrite, reviewed, live)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 9
   },
@@ -1576,7 +1576,7 @@
    "kind": "upgrade",
    "grade": "2",
    "title": "Text tools: Birds at the Feeder",
-   "status": "queued",
+   "status": "in progress (lane-u10, Grade 2 rewrite)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 10
   },
@@ -1603,7 +1603,7 @@
    "kind": "upgrade",
    "grade": "2",
    "title": "Two Rain Stories: a story and a poem, side by side",
-   "status": "queued",
+   "status": "in progress (lane-u10, Grade 2 rewrite)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 10
   },
@@ -1630,7 +1630,7 @@
    "kind": "upgrade",
    "grade": "2",
    "title": "Clue Spotter: find what a word means from the clues around it",
-   "status": "queued",
+   "status": "in progress (lane-u10, Grade 2 rewrite)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 10
   },

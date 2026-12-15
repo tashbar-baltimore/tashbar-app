@@ -193,25 +193,26 @@
     ],
     "pickHint": "Read what Abba says. Is he happy with the plan?",
     "hint": "Find Abba's words. What does he say about pets?",
-    "showWhy": "Abba says no pets in class. Hop has to stay home. It was Shmuli's smile that went away.",
+    "showWhy": "Abba says no pets in class. Hop has to stay home. Shmuli's smile went away.",
     "slot": "abba",
     "fill": "No pets in class",
     "twin": {
      "text": "Moshe wanted to bring his ball to shul. “No balls in shul,” said Zeidy. “It stays here.”",
      "q": "How does Zeidy see Moshe's plan?",
      "choices": [
-      "Moshe has to leave it home.",
-      "Moshe can play ball in shul.",
-      "Zeidy wants a ball too."
+      "A ball does not belong in shul.",
+      "A ball is fun to bring to shul.",
+      "Zeidy is glad to see the ball."
      ],
-     "answer": "Moshe has to leave it home.",
+     "answer": "A ball does not belong in shul.",
      "proof": [
       "No balls in shul,",
       "It stays here."
      ],
      "hint": "Find Zeidy's words. Is he happy with the plan?"
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -287,7 +288,8 @@
      ],
      "hint": "Find Gedalya's idea. What does he say Ezra can use?"
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -344,26 +346,26 @@
    "ask": {
     "q": "How do the boys feel about their robot now?",
     "choices": [
-     "Happy and proud of it.",
+     "Happy with it.",
      "Worried that it will not hop.",
      "Sad that it is not real."
     ],
-    "answer": "Happy and proud of it.",
+    "answer": "Happy with it.",
     "proof": [
      "The boys began to grin."
     ],
     "pickHint": "Look at their faces at the end of the page.",
     "hint": "Find the words that tell what the boys' faces did.",
-    "showWhy": "The boys began to grin. A grin is a big smile. They are happy and proud.",
+    "showWhy": "The boys began to grin. A grin is a big smile. They are happy with it.",
     "twin": {
      "text": "Ari and Chaim made a kite. They put a long tail on it. The boys began to smile.",
      "q": "How do the boys feel about their kite now?",
      "choices": [
-      "Happy and proud of it.",
+      "Happy with it.",
       "Worried it will not fly.",
       "Sad that the tail is long."
      ],
-     "answer": "Happy and proud of it.",
+     "answer": "Happy with it.",
      "proof": [
       "The boys began to smile."
      ],
@@ -374,10 +376,10 @@
   {
    "type": "page",
    "pic": "g2-robot-c2p4",
-   "alt": "The boys set Robo-Hop in the basket. Behind it the real Hop hides.",
-   "text": "“He needs a name,” said Shmuli. “Robo-Hop!” said Dov. Hop hid behind the basket. No one saw him.",
+   "alt": "The boys set up Robo-Hop by the basket. The real Hop creeps in to hide.",
+   "text": "“He needs a name,” said Shmuli. “Robo-Hop!” said Dov. Hop hid in the basket. No one saw him.",
    "ask": {
-    "q": "Who knows that the real Hop is by the basket?",
+    "q": "Who knows that the real Hop is in the basket?",
     "choices": [
      "No one. Only we know.",
      "Dov knows. He hid Hop there.",
@@ -404,13 +406,14 @@
      ],
      "hint": "Find the words that tell who saw Mitzi."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
    "pic": "g2-robot-c3p1",
    "alt": "In class Shmuli proudly holds up the basket with Robo-Hop. Dov and the boys watch. Rabbi Gold looks on.",
-   "text": "Shmuli held up the basket. “This is Robo-Hop,” he said. “He is a robot rabbit.” The class was silent.",
+   "text": "Shmuli held up the basket. “This is Robo-Hop,” he said. “He is a robot rabbit.” No one made a sound.",
    "ask": {
     "q": "How does the class take Robo-Hop at first?",
     "choices": [
@@ -420,11 +423,11 @@
     ],
     "answer": "They are very quiet.",
     "proof": [
-     "The class was silent."
+     "No one made a sound."
     ],
     "pickHint": "Are the boys loud or quiet? Look at the last sentence.",
     "hint": "Find the words that tell what the class did. Silent means no sound at all.",
-    "showWhy": "The class was silent. That means no sound at all. They did not laugh or clap yet.",
+    "showWhy": "No one made a sound. They did not laugh or clap yet.",
     "twin": {
      "text": "Rebbe held up a big shell. “This is from the sea,” he said. The boys did not make a sound.",
      "q": "How do the boys take the shell at first?",
@@ -480,7 +483,8 @@
      "partNote": "Good! That shows one of them. Now find the other one.",
      "hint": "Find two things: what Tzvi says, and what Zeidy's eyes do."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -516,7 +520,8 @@
      ],
      "hint": "Find who came out, and who said hello."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -559,7 +564,8 @@
      "partNote": "Yes! Rebbe says two things. Find the other one.",
      "hint": "Find what Rebbe says about today, and about next time."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "twins"
@@ -594,7 +600,7 @@
      "why": "Shmuli said that. He is the one who is stuck."
     },
     {
-     "t": "“No pets in class.”",
+     "t": "No pets in class.",
      "why": "Abba said that. It shows how Abba sees it."
     }
    ]
@@ -699,7 +705,7 @@
      "choices": [
       "He thinks nothing will happen.",
       "He thinks it will hatch soon.",
-      "He hears it tap."
+      "He thinks the egg is gone."
      ],
      "answer": "He thinks nothing will happen.",
      "proof": [
@@ -808,7 +814,8 @@
    "Quick review from Grade 1 (Hop's empty mat: who is talking), picture after he answers.",
    "Twins on all 14 practice asks; two twins scenes; a because scene (Dov sees a way to fix it + Let's make a robot).",
    "Wrong choices now about things on their own page; right choice no longer the longest in most asks; hook cut to 20 words.",
-   "New, last and tomorrow stories cut to at most 20 words."
+   "New, last and tomorrow stories cut to at most 20 words.",
+   "15 Dec 2026 Grade 2 review: every must-fix applied."
   ]
  }
 }

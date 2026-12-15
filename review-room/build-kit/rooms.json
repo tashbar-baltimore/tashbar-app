@@ -76,7 +76,7 @@
     "T-0014",
     "T-0015"
    ],
-   "version": "1797296029-9cce"
+   "version": "1797301399-89ef"
   },
   {
    "id": "chars",
@@ -102,7 +102,7 @@
     "T-0021",
     "T-0022"
    ],
-   "version": "1797297485-1a4b"
+   "version": "1797301401-c894"
   },
   {
    "id": "pov",
@@ -128,7 +128,7 @@
     "T-0028",
     "T-0029"
    ],
-   "version": "1797298962-4fbe"
+   "version": "1797301402-b046"
   },
   {
    "id": "struct",
@@ -394,16 +394,16 @@
    "art.js": "231bb149dd7228cf18fcfc7f832a88cb99520c532f2207ff84292d31c1f286d4",
    "room.json": "d0ddf64d7272b03a25d0a641b99a1e84e4c4a50f3c337ffaead9004eee4b5152",
    "index.html": "05d44fe30c1390c343f134ef95b6673b165c5f806e2d2e4f2f4d209ca31247b0",
-   "lessons/T-0009.json": "d95c18e30247c15b743a03592efa96a8d15221363094e75aecd879c37589d571",
+   "lessons/T-0009.json": "29d78c1d2318c496d103f7acede32899b1a5fdd8db2c86b077ccbc77701dea5f",
    "lessons/T-0013.json": "eaeb5516587cf0add5469e4c1de173a90f139e292eb1970c89c3eaa82054d9c1",
    "lessons/plan.json": "7045ee005d08008a2015742cf7c14a934954080a4c87a6206cfd8c8074b71afe",
    "lessons/T-0014.json": "5ed221d1e619c4979cbb0bc26400661aedb26f27c4ad20d9c396a2ff82ff9666",
    "lessons/T-0015.json": "eaabf8c5db06d4dc2a4253a597d5c5e22a89c9b0c628e238ae1514ee63249420",
    "lessons/ladders.json": "4daf8ec649e02c6cbb17659cdaac5cbd1eec16e10c9933e7b97ba1f554ea986c",
    "lessons/T-0011.json": "689641c3ab9f8b8d60c371d52c59741737ad0db6cff3964bde54b423c0a6d785",
-   "lessons/T-0010.json": "7e84bb2ff1925b1490033de68a452a73dfe7496f9491886e9fe96bd06bafc119",
+   "lessons/T-0010.json": "7f1d5cdf16196c42b415c284847a9008eff9cf0d1489bc4cc5db9a75ac627096",
    "lessons/T-0012.json": "3ebfe58fb20ee9589143a102042c27ae8a624f00b69e1e688bf1fea1268540c3",
-   "lessons/index.json": "88c9b5b86dbc971891b53de8879196db6fd45b7d679345b2d1c55b4df26136b3",
+   "lessons/index.json": "7297b63471511d0bebe16142d044d9b026bf664e3fb5c477c83e74ed14b51cd3",
    "shots/T-0010-after-check.png": "0d3c57252018a4e56121394dcbf3fc1de21ed3bfc9da087c3408b65998cc0884",
    "shots/T-0012-after-check.png": "db795231bc4950a01f4f99bf63ccc3430b173778d823475e986e401745bc5c23",
    "shots/T-0011-after-check.png": "084fe4efe9672ed628d79f3e92bb24b113c095ed39abc8fe172c19f1f774228e",
@@ -431,6 +431,7 @@
    "pics/g3-clock-c10b.webp": "6525a89073cb66c29d159cf05bdb8519e14e43b2a1391b05cd072516a96812bd",
    "pics/g2-turtle-c1p2.webp": "73d177c6e0ec5381d70b6d8d95a9162771178c2fef7d0a8d9d17498077ade26f",
    "pics/t2c-bus-seats-rainy-window.webp": "3a378c9965b5c4faa932fb38fdeb50dc6c890d3efa4e5cf9071e5f76ce07bd71",
+   "pics/g1-pita-p7.webp": "fa981f1cf949f03c5ae3756fb2fc83fd9214840598407acee03adf11d9bb7e13",
    "pics/t2c-ornate-key-dark-cloth.webp": "9be1e5efe580d0981a215ec6a83f5b9abcfe52bc06782f26e3bb8eabf011c5f6",
    "pics/core-c45-p-bakery.webp": "777713e79624f4880f6297379da03acb4210fb314cd561efb80ba477d5667e04",
    "pics/writ-para-vans-before-mincha.webp": "6f25ed5ed68fb85faaa8669a78a7cb1e1acdff177eeb95988fdd142894cd406d",
@@ -537,12 +538,12 @@
    "lessons/plan.json": "7045ee005d08008a2015742cf7c14a934954080a4c87a6206cfd8c8074b71afe",
    "lessons/T-0018.json": "8ada915820e00eff413236454cf316ec47ecf2a1895e727299488dcac4c4b0a9",
    "lessons/ladders.json": "4daf8ec649e02c6cbb17659cdaac5cbd1eec16e10c9933e7b97ba1f554ea986c",
-   "lessons/T-0016.json": "c7ac73dc23f0440128013390e2929a5c537ccaf08efff765002899b670706ce3",
+   "lessons/T-0016.json": "a26cd8cc0bedc888a6c9fb0ffda38dbfa7fd3e3fb59e257dd2716271de75ff7b",
    "lessons/T-0020.json": "f397bb5ebf53eb29961cd8cb95de0915d564e06a8bbcf23d9567d56146a133ff",
    "lessons/T-0017.json": "6c2243bd8d7f221f122b5a51df4052d9bd03de9dc63c12f1c6231d4d58cba547",
    "lessons/T-0021.json": "72d3cdb607db4ea1ea061f19548328bb3b22d532bbb6cbc2a6082fe70c281d96",
    "lessons/T-0019.json": "c12d26c1ff9fdc2398527d9fa165d885dd0e4cb777a511a406a50648f58796e7",
-   "lessons/index.json": "21e544e9bd00ad6809cd22c571d604bf85f945de56b5021c238f5ab01a134b21",
+   "lessons/index.json": "3d4345ee3148018876894b67955a093705241d3f9ec6c0ae827a5703126dc381",
    "shots/T-0021-after-teach.png": "b674f29e942a75583dfd5c15f4a390ead4abd6744350f013a6272512c4a1ae9e",
    "shots/T-0019-after-check.png": "2d1b310935605acf47832f79e3b3bd32edba9d6ea482abd69031ef3cc394f216",
    "shots/T-0019-after-teach.png": "99cc03e67545344619608584c3a24600c2679114a1cade876c1c60c0f2523692",
@@ -604,6 +605,7 @@
    "pics/core-math-alg0401-today.webp": "73df83aa81f2b5966147de0ff978d4e8372258c95bfd7d53a81900a27c316625",
    "pics/t2c-gold-pocket-watch-dark.webp": "036ebe8161a6f8012bdd55059e651fbbcc1fd2fbe58f3516ef158674a99c6747",
    "pics/core-c45-p-snow.webp": "8e6918806888bf8c8ce72be77e28b8aab97d7da4ce70af43e61468e9e3a128f8",
+   "pics/g1-sukkah-p3.webp": "7895c60619db4c9557f3f5ee3533bd37cd4bf0dc5d33fb7f5ed00db5c61132c7",
    "pics/t2c-fingerprint-on-glass.webp": "f02f70c5e06290f60fb540a07fe05598247d5fade66232cdfe3f899baf0cfb16",
    "pics/core-f-flu0301-today.webp": "33e2d947516affdd1ba26f5d51b8a1631a4dd1115006bd97009b71eff7fa864a",
    "pics/g3-clock-c1.webp": "62b76450b0afec0444367b1834032d50c1a51f52c96e1717a0bfb86316763890",
@@ -664,9 +666,9 @@
    "lessons/T-0028.json": "f10f06ee56f1b60caa9c9268e134f464a7bc09671bbac874e0c286b2c702ae74",
    "lessons/T-0027.json": "443ecc2d168b7872a3df425c525a444b7caa8be431d9fb953727e8467eba1f34",
    "lessons/ladders.json": "4daf8ec649e02c6cbb17659cdaac5cbd1eec16e10c9933e7b97ba1f554ea986c",
-   "lessons/T-0023.json": "e075494223e2d52d5550463db9ecdf0b65e018e16545212bc7eb2c31fd7d703c",
+   "lessons/T-0023.json": "ca8c1996550f60b9387d662d733b9ee2ae6a0d8ab16a43938895649e103c9148",
    "lessons/T-0029.json": "cb0bdda3cdee98dcbff5e7a6df266acbe758fa763e030f027e08e3fe539bcdc3",
-   "lessons/index.json": "0cea05dc7ff28879e1959a901cf2ec92903d1f9a79320658bddcb4180456c129",
+   "lessons/index.json": "aa1a27312b2e078ceaf14fdd321fc24bf4f5ea2583e59c6321d21fe7a3e23a79",
    "lessons/T-0024.json": "480430dadd0d61fffbad4c457b4d9e642a26c1d34a46edf79ce8fef9f165f8fe",
    "lessons/T-0025.json": "286af5aceb9ab7b78099c2e80cde14b53445e537e639e77877e49dcf101be220",
    "shots/T-0023-after-teach.png": "af679ba6bbcf6538617628f0065f05b006b6c16f467a361a4d85bb8894a452e3",
@@ -753,6 +755,7 @@
    "pics/core-c45-b2-cover.webp": "42d92733c10785ee26ad4aafc3bc72dbdfa0c194f56cdc576d5fe4f6f3c7acde",
    "pics/t2c-glass-apple-juice.webp": "887fc09708c357df948ae0180eca56e68f727052ba0c7c1d2a0c3d0689a8eaec",
    "pics/fork-in-road-signpost.webp": "7eb2157ac7f9d81f6070491df3a15d5e8fdf10a80d0db7b05956525baad98141",
+   "pics/g1-hop-p3.webp": "1d59c201df9f946e3b625e688197d2e696819bf07cb77273b4a5e759193a82e2",
    "pics/diamond-kite-in-sky.webp": "9fdae199cee555767d50248a4346b94179cc9b4578b6f9bb4d84411db7e5902d",
    "pics/t2c-theater-seats-curtain.webp": "a6582ae21418166e485dc9581419eeb77be424c0f08653dac8215897a8889ac7",
    "pics/core-f-g2u1-opener.webp": "9b22eee51bd7f177b2449ec22fb9c7e11ce8333c5514f670fd520872c8598121",
