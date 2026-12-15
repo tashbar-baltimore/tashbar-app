@@ -144,6 +144,8 @@ function orb(x, y, z) {
   const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(1.1, 0.8, 0.35), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); h.scale.set(1.9, 1.9, 1); h.renderOrder = 1; s.add(h);
   R.orbs.push({ s, x, y, z, got: false, ph: rnd() * 6 });
 }
+/* a straight line of light down one lane (the hawk's trail) */
+export function orbLine(x, z0, n = 7, step = 3) { for (let k = 0; k < n; k++) orb(x, 1.25, z0 - k * step); }
 /* a ribbon of light that weaves across the lanes */
 export function orbRibbon(z0, n = 9) { const ph = rnd() * 6.28, dir = rnd() < 0.5 ? -1 : 1; for (let k = 0; k < n; k++) orb(dir * Math.sin(ph + k * 0.55) * LANE * 1.05, 1.25, z0 - k * 2.4); }
 function rockGeo() { const g = new THREE.IcosahedronGeometry(0.8, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 0.8 + rnd() * 0.35; p.setXYZ(i, p.getX(i) * k * 1.2, Math.max(-0.3, p.getY(i) * k * 0.8), p.getZ(i) * k); } g.computeVertexNormals(); g.translate(0, 0.35, 0); return g; }
@@ -179,6 +181,8 @@ export function begin(o) {
 export function titleMode() { momentsReset(); R.walls.forEach(dropWall); R.walls = []; clearList(R.orbs); clearList(R.rocks); clearList(R.chests); R.on = false; R.mode = 'title'; P.x = 0; P.z = 0; P.lane = 1; P.speed = 0; P.y = 0; R.ride = false; R.storm = 0; R.ended = false; camPos.set(1.6, 2.6, 6.5); }
 export function arrive(z, D, built) { R.camp = { z }; buildCamp(z, D, built || []); }
 
+/* the end view over his camp: [camX, camY, camZ from the camp, lookX, lookY, lookZ from the camp]; wide, then portrait */
+const CAMV = [[-3.5, 4.8, 4, 5.5, 0, -11], [0, 12, 12, -1, -3.5, 1]];   /* test hook: MD3.R.endCam = [...] tries another */
 /* ---------------- the frame ---------------- */
 const laneOf = (x) => (x < -LANE / 2 ? 0 : x > LANE / 2 ? 2 : 1);
 export function curWall() { return R.walls.find((w) => !w.cleared && w.z < P.z + 1); }
@@ -321,7 +325,11 @@ export function draw(dt, rdt) {
   /* the camera: behind and above; leans into lane changes; swoops low on a streak; ducks through a doorway */
   const swoopWant = R.on && R.streak >= 3 && !reduce ? 1 : 0; R.swoop = lerp(R.swoop, swoopWant, 1 - Math.exp(-rdt * 1.6));
   const port = camera.aspect < 0.9; let want;
-  if (R.mode === 'end') { const k = smooth(0, 3, R.endT); want = tmp.set(P.x + lerp(0, 2.2, k), lerp(3.4, 1.9, k) + P.y, P.z + lerp(7.5, 5.4, k)); camLook.set(P.x - k * 0.4, lerp(1.3, 1.6, k) + P.y, P.z - 10); }
+  if (R.mode === 'end') { const k = smooth(0, 3, R.endT);
+    /* in his camp (2.0): the camera rises back over the camp so every piece he built shows, framed left of the end card (port: above it) */
+    if (R.camp) { const cz = R.camp.z, gy = P.y, E = R.endCam || CAMV[port ? 1 : 0];
+      want = tmp.set(lerp(P.x, E[0], k), gy + lerp(3.4, E[1], k), lerp(P.z + 7.5, cz + E[2], k)); camLook.set(lerp(P.x, E[3], k), gy + lerp(1.3, E[4], k), lerp(P.z - 10, cz + E[5], k)); }
+    else { want = tmp.set(P.x + lerp(0, 2.2, k), lerp(3.4, 1.9, k) + P.y, P.z + lerp(7.5, 5.4, k)); camLook.set(P.x - k * 0.4, lerp(1.3, 1.6, k) + P.y, P.z - 10); } }
   else if (R.mode === 'title') { const a = reduce ? 0.4 : 0.4 + Math.sin(t * 0.15) * 0.35; want = tmp.set(P.x + Math.sin(a) * 4.6, 1.15 + (port ? 0.5 : 0), P.z + Math.cos(a) * 4.6); camLook.set(P.x - 0.3, port ? -1.3 : -0.55, P.z - 2); }
   else { const base = dropAt(P.z), ry = Math.max(-6, P.y - base), slope = onSlope() ? 1 : 0; R.leapCam = lerp(R.leapCam || 0, P.air && R.leapCam > 0.05 && !reduce ? 1 : 0, 1 - Math.exp(-rdt * (P.air ? 3 : 1.5)));
     want = tmp.set(P.x * 0.82 + P.lean * -0.25 + R.leapCam * 4.2, lerp(3.5, 1.85, R.swoop) + (riding ? 1.3 : 0) + (P.y - groundY(P.x, P.z, t)) * 0.25 * (1 - R.leapCam) + base + ry * 0.6 + (port ? 0.9 : 0) + slope * 1.6 + R.leapCam * 0.4, P.z + lerp(7.6, 5.6, R.swoop) + (riding ? 1.5 : 0) + (port ? -2.1 : 0) + (COLLAPSE.on ? 2.4 : 0) + slope * 1.4 - R.leapCam * 3.5); if (COLLAPSE.on) want.y += 0.8;

@@ -18,10 +18,13 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
 - Art: 5 pictures from the 1.0 branch brought into art/ with their catalog rows (game-tex-cliffrock, game-tex-lacquer, game-cloudsea-1/2, game-falls-2).
 
 ## NEXT (in order)
-1. (done 12-15) storm wall in view, phone layout, 64 px keys.
-2. half.js lines: g3-math/times1..times4 and div2 → sky-bridges; node v2/tests/half.js.
-3. Card docs/v2-all/pieces/sky-bridges.md, board.json entry, STATUS row B1; merge into claude/v2-all, build, push.
-4. Play as a boy (1366 and phone, two misses), a fresh reviewer (G8: look, correctness, excitement, fun, feel all 5).
+1. Review 1 failed (card docs/v2-all/pieces/sky-bridges.md, "Review 1"); its correctness and feedback points are fixed. Next, the big ones:
+   a second move so turns differ (e.g. every 5th bridge a two-fact span, a timed rush across the storm, a choose-the-beam bridge),
+   juice (hit-stop and a camera kick on a landing, the boy reacting to a fall, music), and the look (rope-and-plank beams with sag,
+   varied islands, better people when the art arrives).
+2. G6: 5-minute random tapping, CPU 4x.
+3. Review 2 by a fresh reviewer; then the HoS look.
+4. Waiting on others: the Grade 2 fact lessons in 2.0 (v2/tests/half.js fails until they exist, on purpose).
 
 ## How to check
 - node v2/tests/sky-bridges.js (NOBROWSER=1 for the bank only).

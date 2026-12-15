@@ -4,8 +4,8 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8 step of the 'How texts are built' ladder. He reads two library texts about disasters, built in very different ways: a report that gives the ending first and digs for the cause (Report: Why the Bridge Fell), and an article that sets two cities side by side and ends with a caution (Two Cities and the 1918 Flu). He explains how each build shapes what the text means, picks, then proves it with the sentences.",
  "meta": {
   "jobId": "T-0036",
-  "version": 1,
-  "status": "DRAFT, not reviewed",
+  "version": 2,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
   "unit": "8.x Read to Learn: how texts are built",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC68H3.html (line 278, rebuilt as a One Bite lesson); packs/ReadMore.html (line 2026)",
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 2,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can compare how two texts are built, and explain how each build shapes what the text means, and prove it with the text.",
@@ -187,9 +190,7 @@
     "answer": "To give the evidence behind the cause the summary named",
     "proof": [
      "To save money, its designer chose a deck that was very narrow and very shallow, with solid steel girders along its sides only eight feet deep.",
-     "Most long suspension bridges of that time had much deeper, open frameworks of steel, called trusses, under the road.",
-     "Some engineers questioned the design before it was built, but their concerns were set aside.",
-     "The thin deck looked graceful, and it cost far less to build."
+     "Most long suspension bridges of that time had much deeper, open frameworks of steel, called trusses, under the road."
     ],
     "pickHint": "The summary said the deck was too thin. Does this section back that up, or praise it? Compare it with other bridges.",
     "hint": "Find what the designer chose, and how most other big bridges were built back then.",
@@ -262,7 +263,7 @@
     "q": "How does section 4 build on section 2?",
     "choices": [
      "It shows how section 2's cheap design brought it down.",
-     "It names a new cause: the traffic on it was too heavy.",
+     "It shows that the extra cables caused the twisting.",
      "It tells how fast the wind blew that day."
     ],
     "answer": "It shows how section 2's cheap design brought it down.",
@@ -343,12 +344,11 @@
     "choices": [
      "It gives away the ending, just like the report does.",
      "It sets up two places to compare, and saves the results.",
-     "It explains how doctors fought the flu with a vaccine."
+     "It tells how many people died in each of the two cities."
     ],
     "answer": "It sets up two places to compare, and saves the results.",
     "proof": [
-     "The choices made by two American cities, Philadelphia and St. Louis, have been studied ever since.",
-     "What cities could do was decide how people would gather."
+     "The choices made by two American cities, Philadelphia and St. Louis, have been studied ever since."
     ],
     "pickHint": "Does this opening tell you how each city did? Or only that two cities made choices?",
     "hint": "Find the sentence that names the two places. Does it say how things turned out for them?",
@@ -389,9 +389,13 @@
     ],
     "answer": "So you watch one choice grow into harm",
     "proof": [
-     "Some doctors warned that a crowd of hundreds of thousands of people, packed shoulder to shoulder, would spread the disease.",
-     "City leaders went ahead.",
-     "Within three days, every hospital bed in the city was full."
+     [
+      "Some doctors warned that a crowd of hundreds of thousands of people, packed shoulder to shoulder, would spread the disease.",
+      "City leaders went ahead."
+     ],
+     [
+      "Within three days, every hospital bed in the city was full."
+     ]
     ],
     "pickHint": "Look at what came first: a warning. Then what did leaders do, and what came within days?",
     "hint": "Find the warning, the leaders' choice, and the first thing that happened after.",
@@ -411,7 +415,9 @@
       "By noon he was shivering, and by night he had a fever."
      ],
      "hint": "What did Dovi choose? What came after, step by step?"
-    }
+    },
+    "proofAll": true,
+    "partNote": "Yes, that is the choice. Now find what came of it."
    }
   },
   {
@@ -423,9 +429,9 @@
    "ask": {
     "q": "Why does the author put St. Louis right after Philadelphia?",
     "choices": [
-     "To show that St. Louis escaped the flu completely",
+     "To show that St. Louis did everything right",
      "To set the two cities side by side",
-     "To start a new topic about business owners"
+     "To show that Philadelphia's leaders were foolish"
     ],
     "answer": "To set the two cities side by side",
     "proof": [
@@ -664,6 +670,40 @@
       "proofAll": true,
       "partNote": "That is one part. Find the other."
      }
+    },
+    {
+     "q": "Why does the first text put you inside the problem?",
+     "choices": [
+      "So the problem feels like your own.",
+      "So you learn what the word barter means.",
+      "So you can picture how money sits in a bank."
+     ],
+     "answer": "So the problem feels like your own.",
+     "proof": [
+      "Imagine you have a basket of apples and you need a pair of shoes.",
+      "If the shoemaker wanted wool instead, you were stuck."
+     ],
+     "pickHint": "Who is the you in the opening? What happens to a reader who has to stand in his shoes?",
+     "hint": "Think about what it does to you when the problem is yours, not someone else's.",
+     "showWhy": "The author says you, not some people. So you feel stuck with your apples, and you see why barter was a problem.",
+     "slot": "t3",
+     "label": "Why inside:",
+     "icon": "what",
+     "kind": "how an opening build shapes the meaning",
+     "twin": {
+      "text": "Picture yourself at the back of a long line at the bakery on Friday morning. Everyone ahead of you is ordering for ten people. The challah is almost gone.",
+      "q": "Why does the author put you in the line?",
+      "choices": [
+       "So you feel the worry as your own",
+       "So you learn how a bakery is run",
+       "So you see why challah costs so much"
+      ],
+      "answer": "So you feel the worry as your own",
+      "proof": [
+       "Picture yourself at the back of a long line at the bakery on Friday morning."
+      ],
+      "hint": "Who is you? Why would an author make you stand there?"
+     }
     }
    ]
   },
@@ -677,7 +717,7 @@
    "alt": "A giant swirl of white clouds over the blue ocean, seen from space.",
    "picAfter": true,
    "unseen": true,
-   "text": "HURRICANE READY: A FAMILY GUIDE. Prepared by a coastal town's emergency office for the families it serves. Read this guide before hurricane season begins on June 1, and keep it where everyone in your home can find it.\n\nPART 2: THE WATER IS THE GREATEST DANGER. In most hurricanes, more people are hurt by water than by wind. Never walk or drive through flood water. Just six inches of moving water can knock a grown man off his feet. Turn around; do not drown.\n\nPART 3: MAKE A KIT. Pack a kit now, before any storm appears, and keep it in a waterproof bin. It should hold:\n1. Water: one gallon for each person for each day, for at least three days.\n2. Food that will not spoil: canned and packaged food, with a manual can opener. Families who keep kosher should pack kosher food, since a shelter may not have any.",
+   "text": "HURRICANE READY: A FAMILY GUIDE. Prepared by a coastal town's emergency office for the families it serves. Read this guide before hurricane season begins on June 1, and keep it where everyone in your home can find it.\n\nPART 1: THE WATER IS THE GREATEST DANGER. In most hurricanes, more people are hurt by water than by wind. Never walk or drive through flood water. Just six inches of moving water can knock a grown man off his feet. Turn around; do not drown.\n\nPART 2: MAKE A KIT. Pack a kit now, before any storm appears, and keep it in a waterproof bin. It should hold:\n1. Water: one gallon for each person for each day, for at least three days.\n2. Food that will not spoil: canned and packaged food, with a manual can opener. Families who keep kosher should pack kosher food, since a shelter may not have any.",
    "asks": [
     {
      "q": "How is this guide built?",
@@ -688,8 +728,8 @@
      ],
      "answer": "In labeled chunks, each telling a family what to do",
      "proof": [
-      "PART 2: THE WATER IS THE GREATEST DANGER.",
-      "PART 3: MAKE A KIT."
+      "PART 1: THE WATER IS THE GREATEST DANGER.",
+      "PART 2: MAKE A KIT."
      ],
      "slot": "g1",
      "label": "Its build:",
@@ -697,7 +737,7 @@
      "kind": "name a build"
     },
     {
-     "q": "What does Part 2 add to the guide?",
+     "q": "What does Part 1 add to the guide?",
      "choices": [
       "It names the worst danger and what to avoid.",
       "It says wind hurts more people than water.",
@@ -709,7 +749,7 @@
       "Never walk or drive through flood water."
      ],
      "slot": "g2",
-     "label": "Part 2:",
+     "label": "Part 1:",
      "icon": "what",
      "kind": "job of a section"
     },
@@ -802,16 +842,30 @@
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
+  "g6_flow": 5,
   "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 4,
+  "g9_graphics": 3,
   "g10_interesting": 4,
   "g11_connection": 5,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 1,
+  "scoredVersion": 2,
   "date": "2026-12-15",
+  "fixedAfterScoring": [
+   "Sections 6/7: 'Share every failure openly...' and 'A failure that is hidden teaches no one.' now count as proof.",
+   "Sections 6/7: absurd wrong choices replaced (one true but weaker: the collapse was filmed; one a misreading of rule 3).",
+   "Choice lengths balanced in sections 4-7, all of Two Cities, the new case and the last case.",
+   "Because split in two: one for the report (proof: the ending in section 1) and one for Two Cities (proof: 'St. Louis acted differently.').",
+   "Tomorrow Q2 now asks what the story gives that the news report does not, and its proof includes 'Then, far below, he heard voices.'",
+   "Hints that pointed at the proof rewritten to teach the move (St. Louis, the ending, sections 6/7, both new-case asks).",
+   "Section 2: 'The thin deck looked graceful, and it cost far less to build.' now counts as proof.",
+   "Twin wrong choices about things the twin never mentions replaced (9 twins).",
+   "Brooklyn Bridge photo removed: section 1 shows the twisted ribbon, section 3 the sea waves; pictures note rewritten screen by screen.",
+   "Long source sentences: kept in the authors' words (splitting would change their style); listed in open.",
+   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
+   "v2 15 Dec 2026: fresh-review must-fixes applied (proof keys, wrong choices, case covers how the build shapes meaning, check numbering)."
+  ],
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -819,9 +873,12 @@
     "ok": "yes"
    },
    {
+    "q": "What job does the middle section do?",
+    "ok": "yes"
+   },
+   {
     "q": "Why does section 2 tell so much about how the bridge was made?",
-    "ok": "no",
-    "note": "The key accepts any one of four sentences, but 'The thin deck looked graceful, and it cost far less to build.' and 'Some engineers questioned the design...' alone do not show it is evidence for the cause. Keep the deck-choice and truss-comparison sentences only."
+    "ok": "yes"
    },
    {
     "q": "Why does the text describe the walls?",
@@ -861,8 +918,7 @@
    },
    {
     "q": "Why does the author tell Philadelphia's part step by step, in order?",
-    "ok": "no",
-    "note": "The key accepts any one of three sentences; 'City leaders went ahead.' alone does not show one choice growing into harm. Make it proofAll: the warning/choice sentence plus 'Within three days, every hospital bed in the city was full.'"
+    "ok": "yes"
    },
    {
     "q": "Why tell it in order, step by step?",
@@ -885,14 +941,6 @@
     "ok": "yes"
    },
    {
-    "q": "How is the report built, and why? Say it with proof.",
-    "ok": "yes"
-   },
-   {
-    "q": "How is Two Cities built, and why? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "How does From Barter to Coins begin?",
     "ok": "yes"
    },
@@ -909,11 +957,19 @@
     "ok": "yes"
    },
    {
+    "q": "Why does the first text put you inside the problem?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the author put you in the line?",
+    "ok": "yes"
+   },
+   {
     "q": "How is this guide built?",
     "ok": "yes"
    },
    {
-    "q": "What does Part 2 add to the guide?",
+    "q": "What does Part 1 add to the guide?",
     "ok": "yes"
    },
    {
@@ -929,31 +985,14 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Case (scene 16): both asks only name an opening build (inside a problem; question then corrects a mistake). The 'I can' also needs how each build shapes the meaning. Add one ask: 'Why does the first text put you inside the problem?' (so the problem feels like yours) with the proof sentence.",
-   "Scene 4 and scene 9 proof keys: see proof checks. Remove the sentences that do not prove the answer alone, or set proofAll.",
-   "Scene 8: wrong choice 'explains how doctors fought the flu with a vaccine' is contradicted by the text ('There were no flu vaccines in 1918'); replace with 'It tells how many died in each city'. Scene 8 proof list also accepts 'What cities could do was decide how people would gather.' which does not show the results are saved; keep the two-cities sentence only."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 10 wrong choices 'St. Louis escaped the flu completely' (the text says it did not) and 'a new topic about business owners' are easy to rule out; use 'To show St. Louis did everything right' and 'To show Philadelphia's leaders were foolish'.",
-   "Check text starts at 'PART 2' with no Part 1: make it clear it is an excerpt, or number it from 1.",
-   "Scene 6 wrong choice 'the traffic on it was too heavy' is text-free.",
-   "Scene 5 picture (open sea waves) and scene 10 (empty theater seats) are loose fits; alt text is true.",
-   "Kodesh touches for a rebbe: sefer Torah cover, gabbai and Shabbos in the review, sukkah in a twin, the kosher-food line in the hurricane guide, 'houses of worship' closed in 1918 (check wording)."
+   "Hook and tip pictures: a red suspension bridge (not the Tacoma bridge) and a twisted ribbon stand in; add 'a different bridge' to the alt or order the real pictures.",
+   "Check Q1 is the longest-choice answer; shorten it."
   ],
-  "notes": "Ambitious, true and well built: two real texts, real compare of builds and endings, strong traps. Weak: the new-text case never asks how the build shapes the meaning, and two proof keys accept half-proofs.",
-  "fixedAfterScoring": [
-   "Sections 6/7: 'Share every failure openly...' and 'A failure that is hidden teaches no one.' now count as proof.",
-   "Sections 6/7: absurd wrong choices replaced (one true but weaker: the collapse was filmed; one a misreading of rule 3).",
-   "Choice lengths balanced in sections 4-7, all of Two Cities, the new case and the last case.",
-   "Because split in two: one for the report (proof: the ending in section 1) and one for Two Cities (proof: 'St. Louis acted differently.').",
-   "Tomorrow Q2 now asks what the story gives that the news report does not, and its proof includes 'Then, far below, he heard voices.'",
-   "Hints that pointed at the proof rewritten to teach the move (St. Louis, the ending, sections 6/7, both new-case asks).",
-   "Section 2: 'The thin deck looked graceful, and it cost far less to build.' now counts as proof.",
-   "Twin wrong choices about things the twin never mentions replaced (9 twins).",
-   "Brooklyn Bridge photo removed: section 1 shows the twisted ribbon, section 3 the sea waves; pictures note rewritten screen by screen.",
-   "Long source sentences: kept in the authors' words (splitting would change their style); listed in open.",
-   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied."
+  "notes": [
+   "Two texts are compared on opening, middle and ending, with the meaning question each time; the last case uses a third build.",
+   "Facts about Tacoma and 1918 are all in the text."
   ]
  }
 }

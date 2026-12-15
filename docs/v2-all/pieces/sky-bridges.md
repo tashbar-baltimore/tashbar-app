@@ -3,7 +3,7 @@
 - **What the HoS asked, in his words (2026-12-15):** "our best games must be rebuilt in 2.0 now. Stop patching the 1.0 Sky Bridges ... rebuild The Sky Bridges in 2.0 (v2/app/games/), starting from your newest work." And for every game: "a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... comparable to something that you would buy"; "part two of every core skill".
 - **Code:** `v2/app/games/sky-bridges/` (`index.html`, `game.js` the game, `world.js` the 3D sky, `bank.js` the levels and THE JUDGE, `help.js` the lessons' words and pictures, `sky.css`, `HANDOFF.md`). Uses 2.0's three.js and GLTFLoader in `v2/app/lib/` and the shared models, textures and painted clouds in `art/`.
 - **Open it:** `/games/sky-bridges/` in the 2.0 app; `?lv=<level>` or `?skill=<rung>`. **The handoff:** passing SHOW ME in g3-math times1, times2, times3, times4 and div2 opens it over the lesson on the first level of that rung he has not built (`&from=lesson`: one bridge line, the road, then "Back to the lesson").
-- **Status:** DRAFT, not reviewed. Plays a whole road at 1366x768 (20 bridges, 2 misses, the spires, the storm surge, the Great Gap, the finale, the end card) and facts at 390x844. No fresh reviewer yet; G6 (5-minute random tapping, CPU 4x) not yet run.
+- **Status:** DRAFT, review 1 FAILED (2026-12-15). Plays a whole road at 1366x768 (20 bridges, 2 misses, the spires, the storm surge, the Great Gap, the finale, the end card) and facts at 390x844. No fresh reviewer yet; G6 (5-minute random tapping, CPU 4x) not yet run.
 - **Shared core it uses:** the lesson stage `v2/app/stage/` (preview money, streak, sparks, stars, voice, the gold button).
 
 ## The game
@@ -48,6 +48,16 @@ have not come back; the storm is the library's painted clouds darkened, the vill
 - `node v2/tests/sky-bridges.js`: bank (22 levels in order, all 938 facts: key, judge, help, steps never say the answer); a whole A2 road at 1366x768 with 2 misses to the end card and the market; 4 facts of M4 at 390x844 with a miss.
 - `node v2/tests/half.js`: the map check FAILS on purpose, and says why: the six Grade 2 fact rungs have no 2.0 lesson yet. That is a real gap (the lessons), not a game fault; the check is not loosened.
 - Played as a boy (2026-12-15): 1366x768 A2 (title, the road, a short beam, a long beam, the WHY card, the storm surge, the spires, the Great Gap, the finale, the end card); 390x844 M4 (times beams in groups, long and short misses). Looked at every picture; fixed the boy's spot after crossing, the phone card, the WHY card hiding the gap on a phone.
+
+## Review 1 (fresh reviewer, 2026-12-15): FAIL
+Look 2, correctness 3, excitement 2, fun 2, feel 3; G1 3, G4 3, G3 2. Fixed the same day: zero answers (a wrong number for a 0 fact now
+lays red planks), "How to do it" no longer gives the answer (times 0, 1 and 10 rules reworded; the worked example never shares a number
+with the card), after a miss he types the right answer himself before the beam goes in, the WHY card no longer hides his beam at
+1366x768, the storm now costs something (it blows a crystal away when it reaches him), the bar counts first-time rights and the streak
+counts only first tries, the finale plays 7.5 s with the end card low, the take-away card colours the known part blue, the phone card fits.
+Still open (the big ones): the look (block-figure people, box planks, repeated islands), no music, every turn is the same "type a number"
+move (excitement, fun). The gap's width is chosen before the answer is judged (the page never holds the key), so it does not show the
+answer's size; the beam's planks do. The answer key is still in the page (SKYBANK.judge), as in every 2.0 game so far (G7: a server judge).
 
 ## Open questions
 - None for the HoS. Waiting on: the Grade 2 fact lessons in 2.0 (lesson builders), the 1.0 art orders 10-12.

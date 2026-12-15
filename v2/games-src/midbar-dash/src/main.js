@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { initScene, resize, setQuality, setWorld, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
 import { P, R, steer, begin, titleMode, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
 import { AU } from './audio.js';
-import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart } from './moments.js';
+import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart, herdStart, hawkStart, eventsInfo } from './moments.js';
 import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl } from './art.js';
 
 const D = window.MD_DATA, LE = window.MD_LEARN, K = window.TLK;
@@ -30,6 +30,7 @@ export const T = {
   leap: 'Waterfall leap! Land on the ledge that matches the sign!', leapDone: 'You crossed the falls!', splash: 'Splash! Swim out and climb back.',
   night: 'Night falls! Read by your lantern light.', nightDone: 'You made it through the dark!',
   gateOpen: 'The Great Gate opens!', lanternGot: 'You found Zeidy’s lantern!', jarsFull: 'The water jars are full!', allHome: 'Everyone is home! Zeidy is so proud.',
+  herd: 'Look! Gazelles!', hawk: 'Follow the hawk to the light!',
   ride: 'Camel ride! Four right in a row!', rideMiss: 'The camel stops to rest. Read on!', chestRead: 'Grab the chest that says', chestRight: 'The right chest! +5 light', chestWrong: 'Empty! Look again next time.',
   quick: 'Quick read! +1', gold: 'Gold Rush!', boss: 'The Great Gate!', warm: 'Warm-up!', run: 'Here we go!',
   missionNew: 'Free {n} new sounds and reach the next camp!', missionGo: 'Run to the next camp! Stay ahead of the storm!', missionBoss: 'The Great Gate! Free {f}!',
@@ -120,7 +121,7 @@ function myCamp(justBuilt) {
 function campBuild() { const nx = campNext(); if (!nx || lightLeft() < nx.cost) return myCamp(); S.p.ls = (S.p.ls || 0) + nx.cost; S.p.cb = (S.p.cb || '') + nx.id; save(); AU.fanfare(); LOG.push({ k: 'build', id: nx.id }); myCamp(nx.id); }
 
 /* ---------------- boot ---------------- */
-function basicPics(rn) { return ['dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id)); }
+function basicPics(rn) { return ['dash-gazelle-run', 'dash-hawk-fly', 'dash-plaques', 'dash-door-rooms', 'dash-camel-run', 'dash-ride-' + rn, 'dash-zeidy', 'dash-stars'].concat(RUNNERS.map((id) => 'dash-run-' + id), RUNNERS.map((id) => 'dash-moves-' + id)); }
 function worldPics(wid) { const th = THEMES[wid], keys = { dunes: ['oasis'], springs: ['bridge', 'oasis'], camp: ['camp', 'oasis'] }[th.props] || [th.props], out = [th.sky, th.far, th.mid, th.dunes, th.path, 'dash-open-' + wid.toLowerCase()];
   keys.forEach((k) => (D.props[k] || []).forEach((p) => out.push(p.pic))); D.props.oasis.slice(0, 3).forEach((p) => out.push(p.pic)); D.props.camp.slice(0, 2).forEach((p) => out.push(p.pic)); if (+wid.slice(1) <= 3) out.push('dash-great-gate-' + wid.slice(1));
   return out.filter((x, i, a) => x && a.indexOf(x) === i && D.art[x]); }
@@ -303,7 +304,11 @@ function afterGate(ok, second) {
   if (RC.esc && RC.esc.kind === 'chase') chaseGate(true);
   if (RC.esc && RC.esc.done >= RC.esc.need) { const es = RC.esc; RC.esc = null; RC.escDone = true; momentEnd(es); gap = es.kind === 'chase' ? 84 : 70; }
   if (RC.chestDue && !RC.esc) { RC.chestDue = false; if (chestRead(P.z - 30)) gap = 82; }
-  else if (!RC.focus && !RC.place && !RC.esc && rnd() < 0.7) orbRibbon(P.z - 16);
+  else if (!RC.focus && !RC.place && !RC.esc && !(RC.n === 1 && !RC.herd && !RC.fix && !RC.daily) && rnd() < 0.7) orbRibbon(P.z - 16);   /* the gazelles' stretch stays clear */
+  /* THE EARLY WORLD EVENTS (2.0): gazelles cross the path after his first gate, a hawk leads him to light after his second */
+  const wild = !RC.focus && !RC.place && !RC.fix && !RC.esc && !RC.daily;
+  if (wild && RC.n === 1 && !RC.herd && (RC.herd = herdStart())) { setTimeout(() => { if (RC && !RC.ended) { pop('🦌 ' + T.herd); say(T.herd); } }, 1400); LOG.push({ k: 'herd' }); }
+  else if (wild && RC.n === 2 && !RC.hawk) { const ln = (P.lane + 1 + Math.floor(rnd() * 2)) % 3; if ((RC.hawk = hawkStart(ln))) { setTimeout(() => { if (RC && !RC.ended) pop('🦅 ' + T.hawk); }, 1100); say(T.hawk); LOG.push({ k: 'hawk', lane: ln }); hud(); nextGate(gap + 18); return; } }
   if (!RC.focus && !RC.place && !RC.fix && !RC.esc && !S.reduce && rnd() < 0.55 && gap < 80) rock(P.z - 36, Math.floor(rnd() * 3));
   hud(); nextGate(gap);
 }
@@ -455,7 +460,7 @@ function autopilot() {
 addEventListener('resize', () => { if (renderer) resize(); });
 
 /* ---------------- for the tests and the preview (made-up boys only) ---------------- */
-window.MD3 = { S, R, P, T, V, get RC() { return RC; }, D, LE, title, worlds, levels, startLevel, startFix, startDaily, startPlace, meetNext: () => S.meetNext && S.meetNext(),
+window.MD3 = { S, R, P, T, V, events: () => eventsInfo(), get RC() { return RC; }, D, LE, title, worlds, levels, startLevel, startFix, startDaily, startPlace, meetNext: () => S.meetNext && S.meetNext(),
   auto(on, plan) { TEST.auto = on; TEST.autoPlan = plan || ''; }, fixed(on, steps) { TEST.fixed = !!on; TEST.steps = steps || 1; }, quality: (q) => setQuality(q),
   ride() { R.ride = true; if (RC) { RC.combo = 4; hud(); } }, storm(v) { R.storm = v; }, escape() { if (RC) { RC.n = Math.max(RC.n, Math.floor(RC.total * 0.45)); RC.total = Math.max(RC.total, 8); } },
   moment(k) { TEST.moment = k || ''; }, finale() { TEST.finale = true; if (RC && !RC.arriving) { RC.src.next = () => null; finishRun(); } },

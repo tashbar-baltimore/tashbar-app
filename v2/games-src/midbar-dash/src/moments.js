@@ -5,11 +5,11 @@
 // lantern on a rock (W4), the water jars filled at the spring (W5), and the great camp cheering (W6). What an answer MEANS stays in main.js.
 import * as THREE from 'three';
 import { LANE, LANES, lerp, smooth, rnd, tex, T, scene, doorLight, spawn, goldBurst, sandPuff, groundY, faceCam, FX, dropAt, groundRefresh, theme, buildCamp } from './scene.js';
-import { P, R, WT, shake, doorCanvas, cheerSprite } from './play.js';
+import { P, R, WT, shake, doorCanvas, cheerSprite, orbLine } from './play.js';
 import { joined } from './art.js';
 import { AU } from './audio.js';
 
-const M = { objs: [], boulder: null, gap: 0, fin: null, lamp: null };
+const M = { objs: [], boulder: null, gap: 0, fin: null, lamp: null, herd: [], hawk: null };
 const keep = (m) => { scene.add(m); M.objs.push(m); return m; };
 const rockMat = () => T.rockM || (T.rockM = new THREE.MeshStandardMaterial({ color: 0xb87a4e, roughness: 0.95, flatShading: true }));
 function lumpy(r, d, k = 0.22) { const g = new THREE.IcosahedronGeometry(r, d), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + k * (Math.sin(x * 2.1 + y * 1.3) * Math.sin(z * 1.7 - x) + 0.4 * Math.sin(y * 4.1 + z * 3.3)); p.setXYZ(i, x * n, y * n, z * n); } g.computeVertexNormals(); return g; }
@@ -17,7 +17,7 @@ function glowSprite(col, s) { const g = new THREE.Sprite(new THREE.SpriteMateria
 
 /* a new run: everything from the last run's moments goes */
 export function momentsReset() {
-  M.objs.forEach((m) => { scene.remove(m); m.traverse((o) => { if (o.geometry && o.geometry !== T.planeGeo) o.geometry.dispose(); }); }); M.objs = []; M.boulder = null; M.fin = null;
+  M.objs.forEach((m) => { scene.remove(m); m.traverse((o) => { if (o.geometry && o.geometry !== T.planeGeo) o.geometry.dispose(); }); }); M.objs = []; M.boulder = null; M.fin = null; M.herd = []; M.hawk = null;
   const bent = FX.slide || FX.leaps.length; FX.slide = null; FX.leaps.length = 0; if (bent) groundRefresh(1e9, -1e9);
   Object.assign(R, { cut: null, look: 0, nightWant: 0, night: 0, carry: null, fade: 0, sliding: false, fin: null, finPose: '', friendsClose: 0, leapCam: 0 });
   AU.loop('rumble', 0); AU.loop('hiss', 0); AU.loop('roar', 0); R.friends.forEach((f) => { f.m.visible = true; });
@@ -84,6 +84,34 @@ export const waterY = (z) => -8.3 + dropAt(z);
 export function nightStart() { R.nightWant = 1; }
 export function nightEnd() { R.nightWant = 0; }
 
+
+/* ---------------- THE EARLY WORLD EVENTS (2.0: something new in the first 20 seconds) ---------------- */
+/* an animal sheet (6 frames in a row) on a flat card standing in the world */
+function animal(base, h) { const j = joined(base); if (!j) return null; const t = tex(j); t.repeat.set(1 / 6, 1);
+  const m = new THREE.Mesh(T.planeGeo, new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.3, side: THREE.DoubleSide, color: theme.prop || 0xffffff }));
+  m.scale.set(h * (j.width / 6) / j.height, h, 1); keep(m); return m; }
+/* a herd of gazelles bounds across the path ahead of him, left to right, and is gone */
+export function herdStart() { const z = P.z - 44, n = 3; let ok = false;
+  for (let k = 0; k < n; k++) { const hh = 3.0 - k * 0.25, m = animal('dash-gazelle-run', hh); if (!m) break; ok = true;
+    M.herd.push({ m, x: -21 - k * 2.6 - rnd() * 1.2, z: z - k * 3 + rnd(), f: rnd() * 6, ph: rnd() * 6.28, h: hh }); }
+  return ok; }
+/* a hawk swoops in over his head, flies ahead and drops a line of light into one lane: follow it */
+export function hawkStart(lane) { const m = animal('dash-hawk-fly', 2.6); if (!m) return false; const x = LANES[lane];
+  M.hawk = { m, x, t: 0, f: 0, sx: P.x * 0.4, trail: false }; m.position.set(P.x, P.y + 6.5, P.z + 5); AU.whoosh && AU.whoosh(); return true; }
+export function eventsInfo() { return { herd: M.herd.map((g) => [g.m.position.x, g.m.position.y, g.m.position.z, g.m.visible]), hawk: M.hawk && M.hawk.m.position.toArray() }; }
+function eventsTick(dt) {
+  M.herd = M.herd.filter((g) => { g.x += dt * 9; g.f += dt * 13; const path = groundY(0, g.z, 0), ground = groundY(g.x, g.z, 0); g.m.visible = ground - path < 4;   /* never up a cliff */
+    g.m.position.set(g.x, ground + g.h * 0.5 + Math.abs(Math.sin(g.ph + g.x * 0.55)) * 0.45, g.z); g.m.material.map.offset.x = (Math.floor(g.f) % 6) / 6;
+    if (rnd() < dt * 6) sandPuff(new THREE.Vector3(g.x - 0.4, ground + 0.15, g.z), 2, 0.9);
+    if (Math.abs(g.x) < 12 && rnd() < dt * 5) AU.hoof(Math.floor(g.f));
+    if (g.x > 18) { g.m.visible = false; return false; } return true; });
+  const h = M.hawk; if (!h) return; h.t += dt; h.f += dt * 10; h.m.material.map.offset.x = (Math.floor(h.f) % 6) / 6; const base = dropAt(P.z);
+  let tx, ty, tz;
+  if (h.t < 1.6) { const k = smooth(0, 1.6, h.t); tx = lerp(h.sx, h.x, k); ty = base + lerp(6.5, 3.4, k); tz = P.z - lerp(-5, 13, k); }
+  else if (h.t < 4.2) { tx = h.x; ty = base + 3.2 + Math.sin(h.t * 3) * 0.25; tz = P.z - 13; if (!h.trail) { h.trail = true; orbLine(h.x, P.z - 26, 6, 2.6); } }
+  else { const k = smooth(4.2, 6, h.t); tx = h.x; ty = base + lerp(3.2, 14, k); tz = P.z - lerp(13, 40, k); if (h.t > 6) { h.m.visible = false; M.hawk = null; return; } }
+  h.m.position.set(tx, ty, tz);
+}
 /* ---------------- every frame ---------------- */
 export function momentsTick(dt) {
   const b = M.boulder;
@@ -96,6 +124,7 @@ export function momentsTick(dt) {
   if (FX.leaps.length) { let near = 1e9; FX.leaps.forEach((L) => { near = Math.min(near, Math.abs(P.z - (L.edge + L.front) / 2)); }); AU.loop('roar', 0.22 * smooth(60, 10, near)); }
   R.night = lerp(R.night || 0, R.nightWant || 0, 1 - Math.exp(-dt * 1.6));
   if (M.fin) finTick(dt);
+  if (M.herd.length || M.hawk) eventsTick(dt);
 }
 /* the cut-scene owns him (the cave, a finale): true = play.js leaves his running alone this frame */
 export function owns(dt) { if (R.cut && R.cut.k === 'cave') { caveTick(dt); return true; } if (M.fin && M.fin.ph !== 'done') { finMove(dt); return true; } return false; }

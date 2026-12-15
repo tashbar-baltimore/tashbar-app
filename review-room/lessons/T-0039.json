@@ -4,8 +4,8 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 4 step. He reads two accounts of December 17, 1903, the first airplane flight: a diary page told the way Orville Wright might have told it, and a history book. He sorts what only the firsthand account tells, what only the secondhand account tells, and what both tell, and meets the trap: different does not mean wrong. Then the glider contest with help, and a siyum alone.",
  "meta": {
   "jobId": "T-0039",
-  "version": 2,
-  "status": "DRAFT, not reviewed",
+  "version": 4,
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "4",
   "unit": "4.6 Reading to learn",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC4511.html (passages c45_avtwo1903, c45_avglide; TEACH and NL lesson); src/U_G4_READ_COMP.html",
    "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "doneLabel": "Your two-accounts card",
  "skill": {
@@ -127,9 +130,9 @@
    "ask": {
     "q": "What is Text 2 mostly about?",
     "choices": [
-     "The home a robin puts together",
      "What robins like to eat",
-     "How robins pull worms from the grass"
+     "How robins pull worms from the grass",
+     "The home a robin puts together"
     ],
     "answer": "The home a robin puts together",
     "proof": [
@@ -175,9 +178,9 @@
    "ask": {
     "q": "Is Account 1 told firsthand or secondhand?",
     "choices": [
+     "Secondhand: Wilbur told it to the writer.",
      "Firsthand: it is told by someone who was there.",
-     "Secondhand: it is told by someone who heard about it.",
-     "Secondhand: Wilbur told it to the writer."
+     "Secondhand: it is told by someone who heard about it."
     ],
     "answer": "Firsthand: it is told by someone who was there.",
     "proof": [
@@ -189,9 +192,9 @@
      "text": "I held the rope tight while our sukkah walls went up. Tatty hammered the last board into place. My arms ached, but I did not let go.",
      "q": "Is this account told firsthand or secondhand?",
      "choices": [
-      "Firsthand: the writer was there.",
       "Secondhand: Tatty told the writer about it.",
-      "Secondhand: it was written long after, by someone else."
+      "Secondhand: it was written long after, by someone else.",
+      "Firsthand: the writer was there."
      ],
      "answer": "Firsthand: the writer was there.",
      "proof": [
@@ -210,9 +213,9 @@
    "ask": {
     "q": "What does Account 1 focus on?",
     "choices": [
+     "How Wilbur ran beside the wing",
      "How it felt to fly the plane",
-     "How long the flight lasted, in seconds",
-     "How Wilbur ran beside the wing"
+     "How long the flight lasted, in seconds"
     ],
     "answer": "How it felt to fly the plane",
     "proof": [
@@ -227,9 +230,9 @@
      "text": "Account 1, by Gavriel: The ice on the pond was so smooth that my skates flew. Wind stung my cheeks, and I laughed out loud. When I fell, the cold went right through my pants.",
      "q": "What does Account 1 focus on?",
      "choices": [
-      "What skating felt like to him",
       "Why he fell on the ice",
-      "How cold the wind was, in degrees"
+      "How cold the wind was, in degrees",
+      "What skating felt like to him"
      ],
      "answer": "What skating felt like to him",
      "proof": [
@@ -244,36 +247,50 @@
    "type": "page",
    "pic": "wright-flyer-1903-kitty-hawk",
    "alt": "An old black and white photo of an early airplane lifting off over sand.",
-   "text": "Account 2: From a history book, written long after.\n\nOn December 17, 1903, near Kitty Hawk, North Carolina, Orville Wright made the first flight in an airplane with an engine. It lasted 12 seconds and covered 120 feet. The wind that day blew at more than 20 miles an hour. The brothers took turns and made four flights.",
+   "text": "Account 1 said: \"Twelve seconds later, I came down on the sand.\"\n\nAccount 2: From a history book, written long after.\n\nOn December 17, 1903, near Kitty Hawk, North Carolina, Orville Wright made the first flight in an airplane with an engine. It lasted 12 seconds and covered 120 feet. The wind that day blew at more than 20 miles an hour. The brothers took turns and made four flights.",
    "ask": {
     "q": "Which fact is in BOTH accounts?",
     "choices": [
+     "The wind blew at more than 20 miles an hour.",
      "The first flight lasted twelve seconds.",
-     "The brothers made four flights.",
-     "The wind blew at more than 20 miles an hour."
+     "The brothers made four flights."
     ],
     "answer": "The first flight lasted twelve seconds.",
     "proof": [
-     "It lasted 12 seconds"
+     [
+      "Twelve seconds later, I came down on the sand."
+     ],
+     [
+      "It lasted 12 seconds"
+     ]
     ],
     "pickHint": "Check each fact in Account 1 too. Twelve can be written 12.",
-    "hint": "Find how long the flight lasted in Account 2.",
+    "hint": "Find how long the flight lasted in each account.",
     "slot": "both",
     "fill": "12-second flight",
     "twin": {
      "text": "Account 1, by Refoel: Our bus left at eight. After three long hours, we saw the ocean at last!\n\nAccount 2, from the school letter: The Grade 4 trip to the beach left at 8:00. The ride took 3 hours.",
      "q": "Which fact is in BOTH accounts?",
      "choices": [
-      "They rode for three hours.",
       "Refoel was glad to see the ocean.",
-      "The trip was for the Grade 4 boys."
+      "The trip was for the Grade 4 boys.",
+      "They rode for three hours."
      ],
      "answer": "They rode for three hours.",
      "proof": [
-      "The ride took 3 hours."
+      [
+       "After three long hours"
+      ],
+      [
+       "The ride took 3 hours."
+      ]
      ],
-     "hint": "Check each fact in both accounts. A number can be written as a word."
-    }
+     "hint": "Check each fact in both accounts. A number can be written as a word.",
+     "proofAll": true,
+     "partNote": "Good. Now find it in the other account."
+    },
+    "proofAll": true,
+    "partNote": "Good. Now find the same fact in the other account."
    }
   },
   {
@@ -284,9 +301,9 @@
    "ask": {
     "q": "What does only Account 2 tell?",
     "choices": [
+     "That Orville's heart was pounding",
      "What came after, even today",
-     "How cold Orville's hands were",
-     "That Orville's heart was pounding"
+     "How cold Orville's hands were"
     ],
     "answer": "What came after, even today",
     "proof": [
@@ -301,9 +318,9 @@
      "text": "Account 1, by Ari: I pulled the challah from the oven. It smelled so good that my brother ran in.\n\nAccount 2, from the bake sale flyer: Grade 4 baked 30 challahs for the sale. They raised $240 for the food pantry.",
      "q": "What does only Account 2 tell?",
      "choices": [
-      "What the sale earned",
       "How good the challah smelled",
-      "That his brother ran into the kitchen"
+      "That his brother ran into the kitchen",
+      "What the sale earned"
      ],
      "answer": "What the sale earned",
      "proof": [
@@ -321,9 +338,9 @@
    "ask": {
     "q": "Is Eli right?",
     "choices": [
+     "Yes. Account 1 is wrong because it has almost no numbers.",
      "No. Each tells what its writer could know.",
-     "Yes. Two true accounts must tell the same facts.",
-     "Yes. Account 1 is wrong because it has almost no numbers."
+     "Yes. Two true accounts must tell the same facts."
     ],
     "answer": "No. Each tells what its writer could know.",
     "proof": [
@@ -340,9 +357,9 @@
      "text": "Account 1, by Yossi: The storm woke me up. Thunder shook my window, and I hid under my blanket.\n\nAccount 2, from the news: The storm brought 2 inches of rain. Winds reached 40 miles an hour.\n\nChaim says: “Account 2 never tells about thunder. So Account 2 must be wrong.”",
      "q": "Is Chaim right?",
      "choices": [
-      "No. They tell different parts of one storm.",
       "Yes. Both accounts must tell about the thunder.",
-      "Yes. The news left out the most important part."
+      "Yes. The news left out the most important part.",
+      "No. They tell different parts of one storm."
      ],
      "answer": "No. They tell different parts of one storm.",
      "proof": [
@@ -416,9 +433,9 @@
     {
      "q": "Which account tells that Binyamin's hands were shaking?",
      "choices": [
+      "Both accounts",
       "Only the firsthand account",
-      "Only the secondhand account",
-      "Both accounts"
+      "Only the secondhand account"
      ],
      "answer": "Only the firsthand account",
      "proof": [
@@ -433,9 +450,9 @@
       "text": "Account 1, by Meir: Our team won the spelling bee! My knees shook when I spelled the last word.\n\nAccount 2, from the school news: The Grade 4 team won the spelling bee on Thursday. They spelled 25 words in a row.",
       "q": "Which account tells that Meir's knees shook?",
       "choices": [
-       "Only the firsthand account",
        "Only the secondhand account",
-       "Both accounts"
+       "Both accounts",
+       "Only the firsthand account"
       ],
       "answer": "Only the firsthand account",
       "proof": [
@@ -447,9 +464,9 @@
     {
      "q": "Which account tells how far the gliders flew, in feet?",
      "choices": [
+      "Both accounts",
       "Only the secondhand account",
-      "Only the firsthand account",
-      "Both accounts"
+      "Only the firsthand account"
      ],
      "answer": "Only the secondhand account",
      "proof": [
@@ -464,9 +481,9 @@
       "text": "Account 1, by Zevi: We picked apples all morning. My basket got so heavy that I had to drag it.\n\nAccount 2, from the class letter: Our class picked 300 apples at Hill Farm. The apples went into pies for Shabbos.",
       "q": "Which account tells how many apples they picked?",
       "choices": [
-       "Only the secondhand account",
        "Only the firsthand account",
-       "Both accounts"
+       "Both accounts",
+       "Only the secondhand account"
       ],
       "answer": "Only the secondhand account",
       "proof": [
@@ -478,9 +495,9 @@
     {
      "q": "Which fact is in BOTH accounts?",
      "choices": [
+      "Dovid's glider flew 64 feet.",
       "Dovid won the contest.",
-      "Binyamin's hands were shaking.",
-      "Dovid's glider flew 64 feet."
+      "Binyamin's hands were shaking."
      ],
      "answer": "Dovid won the contest.",
      "proof": [
@@ -498,9 +515,9 @@
       "text": "Account 1, by Dov: The lights went out during supper. We ate by candlelight, and it felt like an adventure.\n\nAccount 2, from the news: On Sunday, the power went out on 30 streets. It came back after two hours.",
       "q": "Which fact is in BOTH accounts?",
       "choices": [
-       "There was no electricity for a while.",
        "Dov's family ate by candlelight.",
-       "The power was out for two hours."
+       "The power was out for two hours.",
+       "There was no electricity for a while."
       ],
       "answer": "There was no electricity for a while.",
       "proof": [
@@ -515,6 +532,37 @@
       "partNote": "Yes, Account 1 tells it. Now find it in Account 2.",
       "hint": "Check each fact in Account 1 AND in Account 2."
      }
+    },
+    {
+     "q": "What does Account 1 mostly tell about?",
+     "choices": [
+      "How far each glider flew, in feet, and why",
+      "What the contest felt like to Binyamin",
+      "Who won the contest, and how he won"
+     ],
+     "answer": "What the contest felt like to Binyamin",
+     "proof": [
+      "When Mr. Halpern called my name, my hands were shaking."
+     ],
+     "pickHint": "Is Account 1 mostly numbers, or what Binyamin felt and saw?",
+     "hint": "Find what Binyamin tells about his own hands and his own glider.",
+     "slot": "focus",
+     "label": "Focus",
+     "icon": "when",
+     "twin": {
+      "text": "Account 1, by Eli: When our turn came, my stomach flipped. I held the rope with both hands.\n\nAccount 2, from the camp news: Our camp's tug-of-war had 12 teams. The red team won in 3 pulls.",
+      "q": "What does Account 1 mostly tell about?",
+      "choices": [
+       "How many teams played",
+       "How Eli felt when his turn came",
+       "Which team won"
+      ],
+      "answer": "How Eli felt when his turn came",
+      "proof": [
+       "When our turn came, my stomach flipped."
+      ],
+      "hint": "Is Account 1 mostly numbers, or what Eli felt?"
+     }
     }
    ]
   },
@@ -528,14 +576,14 @@
    "alt": "Two boys watch a siyum from a high balcony.",
    "picAfter": true,
    "unseen": true,
-   "text": "Account 1: By Avrumi Katz, who was there.\n\nLast night our class finished Masechta Berachos. When Rebbe read the last line, my voice shook. Then everyone jumped up to dance. I danced so long that my feet hurt, but I didn't care.\n\nAccount 2: From the yeshiva newsletter.\n\nOn Monday night, the fifth grade made a siyum on Masechta Berachos. More than 40 fathers came. The boys sang and danced until nine o'clock.",
+   "text": "Account 1: By Avrumi Katz, who was there.\n\nLast night our class finished Masechta Berachos. When Rebbe read the last line, my voice shook. Then everyone jumped up to dance. We danced until the clock struck nine. My feet hurt, but I didn't care.\n\nAccount 2: From the yeshiva newsletter.\n\nOn Monday night, the fifth grade made a siyum on Masechta Berachos. More than 40 fathers came. The boys sang and danced until nine o'clock.",
    "asks": [
     {
      "q": "Which account shares the writer's own feelings?",
      "choices": [
+      "Both accounts",
       "Only the firsthand account",
-      "Only the secondhand account",
-      "Both accounts"
+      "Only the secondhand account"
      ],
      "answer": "Only the firsthand account",
      "proof": [
@@ -548,9 +596,9 @@
     {
      "q": "Which account tells how many fathers came?",
      "choices": [
-      "Only the secondhand account",
       "Only the firsthand account",
-      "Both accounts"
+      "Both accounts",
+      "Only the secondhand account"
      ],
      "answer": "Only the secondhand account",
      "proof": [
@@ -563,14 +611,58 @@
     {
      "q": "Which fact is in BOTH accounts?",
      "choices": [
+      "Avrumi's voice shook.",
       "The boys danced after the siyum.",
-      "More than 40 fathers came.",
-      "Avrumi's voice shook."
+      "More than 40 fathers came."
      ],
      "answer": "The boys danced after the siyum.",
      "proof": [
-      "everyone jumped up to dance",
-      "sang and danced"
+      [
+       "everyone jumped up to dance"
+      ],
+      [
+       "sang and danced"
+      ]
+     ],
+     "slot": "both",
+     "label": "Both",
+     "icon": "glass",
+     "proofAll": true,
+     "partNote": "Good. Now find it in the other account."
+    },
+    {
+     "q": "What does Account 1 mostly tell about?",
+     "choices": [
+      "How many fathers came to the siyum",
+      "Which masechta the class finished",
+      "How the siyum felt to Avrumi"
+     ],
+     "answer": "How the siyum felt to Avrumi",
+     "proof": [
+      "my voice shook",
+      "My feet hurt, but I didn't care."
+     ],
+     "slot": "focus",
+     "label": "Focus",
+     "icon": "when"
+    },
+    {
+     "q": "What do both accounts say about when the dancing ended?",
+     "choices": [
+      "It ended as soon as Rebbe read the last line.",
+      "It ended at nine o'clock.",
+      "It ended when the fathers went home."
+     ],
+     "answer": "It ended at nine o'clock.",
+     "proofAll": true,
+     "partNote": "Yes, Account 1 tells it. Now find it in Account 2.",
+     "proof": [
+      [
+       "We danced until the clock struck nine."
+      ],
+      [
+       "The boys sang and danced until nine o'clock."
+      ]
      ],
      "slot": "both",
      "label": "Both",
@@ -596,9 +688,9 @@
    {
     "q": "Which account tells how cold it was?",
     "choices": [
-     "Only the firsthand account",
      "Only the secondhand account",
-     "Both accounts"
+     "Both accounts",
+     "Only the firsthand account"
     ],
     "answer": "Only the firsthand account",
     "proof": [
@@ -611,9 +703,9 @@
    {
     "q": "Which account tells how long it took?",
     "choices": [
+     "Both accounts",
      "Only the secondhand account",
-     "Only the firsthand account",
-     "Both accounts"
+     "Only the firsthand account"
     ],
     "answer": "Only the secondhand account",
     "proof": [
@@ -626,17 +718,40 @@
    {
     "q": "Which fact is in BOTH accounts?",
     "choices": [
-     "Everyone went out of the building.",
      "Nosson dropped his pencil.",
-     "It was faster than last time."
+     "It was faster than last time.",
+     "Everyone went out of the building."
     ],
     "answer": "Everyone went out of the building.",
     "proof": [
-     "walked outside"
+     [
+      "We lined up fast and walked outside"
+     ],
+     [
+      "All the boys walked outside"
+     ]
     ],
     "slot": "both",
     "label": "Both",
-    "icon": "glass"
+    "icon": "glass",
+    "proofAll": true,
+    "partNote": "Good. Now find it in the other account."
+   },
+   {
+    "q": "What does Account 2 mostly tell about?",
+    "choices": [
+     "How loud the bell was and how fast they lined up",
+     "How cold the boys felt when they stood outside",
+     "The time and speed of the drill"
+    ],
+    "answer": "The time and speed of the drill",
+    "proof": [
+     "the school held a fire drill.",
+     "All the boys walked outside in 2 minutes and 40 seconds, faster than last time."
+    ],
+    "slot": "focus",
+    "label": "Focus",
+    "icon": "when"
    }
   ]
  },
@@ -662,22 +777,24 @@
  "gates": {
   "g1_skill": 5,
   "g2_learningNotInstructions": 4,
-  "g3_understandsRightAway": 5,
-  "g4_clearWords": 5,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
-  "g7_realTeaching": 3,
-  "g8_fairContent": 5,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 5,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 8 twins with two twins scenes, a build-the-because scene, balanced answer lengths, wrong choices about things on the page.",
-   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
+   "v3 15 Dec 2026: fresh-review must-fixes applied (focus questions in case, last case and tomorrow; two-account question; answer positions varied).",
+   "15 Dec 2026 (lead): \"in BOTH accounts\" questions (scene 6 and twin, check Q3, tomorrow Q3) now need one proof from each account; scene 6 shows the Account 1 line."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -726,10 +843,6 @@
     "ok": "yes"
    },
    {
-    "q": "What can only Account 1 tell you? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "Which account tells that Binyamin's hands were shaking?",
     "ok": "yes"
    },
@@ -754,6 +867,14 @@
     "ok": "yes"
    },
    {
+    "q": "What does Account 1 mostly tell about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Account 1 mostly tell about?",
+    "ok": "yes"
+   },
+   {
     "q": "Which account shares the writer's own feelings?",
     "ok": "yes"
    },
@@ -763,6 +884,14 @@
    },
    {
     "q": "Which fact is in BOTH accounts?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Account 1 mostly tell about?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do both accounts say about when the dancing ended?",
     "ok": "yes"
    },
    {
@@ -776,18 +905,20 @@
    {
     "q": "Which fact is in BOTH accounts?",
     "ok": "yes"
+   },
+   {
+    "q": "What does Account 2 mostly tell about?",
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "The 'I can' says 'what each one focuses on', but the case (scene 12), the last case (scene 14) and tomorrow never ask a 'focus' question (the case card even has a 'Focus' slot). Add one question to each: 'What does Account 1 mostly tell about?' with real, tempting choices (what he felt / the numbers / what came after).",
-   "Last case and tomorrow are fixed three-way 'Only firsthand / Only secondhand / Both' questions in the same order, so a boy can find the answer by matching one word in a single account without comparing; add a question that needs both accounts (a fact written two ways, like 'twelve' and '12') in the last case."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "'Only firsthand/secondhand' questions: the one proof sentence shows the fact is in one account, not that it is missing from the other; add a note or a second tap for 'it is not in Account 2'.",
-   "Right choice is first in almost every question; vary position.",
-   "Account 1 of the Wright flight is an imagined diary; it is honestly labelled, keep that label on screen.",
-   "Kodesh touches for a rebbe: siyum on Berachos and dancing, sukkah walls (twin); no Shabbos melacha."
+   "The glider-contest picture order is still open (paper airplane stands in).",
+   "Check Q1 proof 'my feet hurt' should match the text case 'My feet hurt'."
   ],
-  "notes": "Accurate facts, honest labelling of the made-up diary, and a good 'different is not wrong' step. The independent proof leaves out the focus part of the skill. Pictures judged from alt text only."
+  "notes": [
+   "Every BOTH question now needs one proof tap from each account, and each proof is in the text shown.",
+   "Firsthand/secondhand/both and 'different is not wrong' are taught fairly."
+  ]
  }
 }

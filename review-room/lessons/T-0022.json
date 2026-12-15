@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0022",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
   "unit": "Grade 8 · Characters, setting and plot",
@@ -17,7 +17,10 @@
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
    "seenHow": "1.0 has no lesson for this skill in this grade"
-  }
+  },
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can explain how a line of dialogue or an incident moves the action, reveals a character, or leads someone to a decision, and prove it with the words.",
@@ -656,20 +659,20 @@
   "why": "Reading dialogue for its job improves with many short scenes: a daily round of 'propel, reveal or decide?' with proof taps."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 4,
-  "g10_interesting": 5,
-  "g11_connection": 4,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, a hint that no longer quotes the proof, balanced answer lengths.",
@@ -731,11 +734,6 @@
     "ok": "yes"
    },
    {
-    "q": "Why was Eli wrong to blame Benny? Say it with proof.",
-    "ok": "no",
-    "note": "The proof 'And Benny left at four.' alone does not show Benny was gone before the folder went missing; it needs 'The folder was on the table at four thirty.'"
-   },
-   {
     "q": "Which line moves the action toward a solution?",
     "ok": "yes"
    },
@@ -772,6 +770,10 @@
     "ok": "yes"
    },
    {
+    "q": "Which line moves the action forward after Zev's news?",
+    "ok": "yes"
+   },
+   {
     "q": "What does Tatty's first line reveal about him?",
     "ok": "yes"
    },
@@ -780,15 +782,14 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 11 (build-the-because): the key proof 'And Benny left at four.' does not by itself show the answer; require the pair 'The folder was on the table at four thirty' + 'Benny left at four', or reword the because to 'Benny left before ...' and let the second tile carry the time.",
-   "Silly or text-free wrong choices: scene 4 'He is Benny's closest friend'; scene 5 'It explains how a printer works'; scene 6 'He saw Benny carry the blue folder out' and 'He found the folder in Benny's bag' (the play says neither); scene 8 'go home and give up'; last case Q1 'Yosef shrugs', Q2 'He wants the ball for himself', Q3 'buy a new ball for Yosef'; tomorrow Q1 'He did not know Zev was learning' (the line says he did). Replace with tempting misreadings of the lines."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Tomorrow tests 'reveals' and 'decision' but not 'moves the action'; add the third job.",
-   "The Shabbaton case has Dani rushing back for his tefillin on a Shabbaton; a boy may ask why: say 'for Sunday morning' or use a siddur.",
-   "Kodesh touches for a rebbe: Minchah, tefillin, Shabbaton, siyum on a masechta; nothing treats a melacha as ordinary."
+   "Scene 11: the proof tile 'Benny left at four, and the folder was still on the table at four thirty' joins two lines; quote the two real lines.",
+   "Pictures show the newsroom only loosely (orders open); the briefcase picture on scene 5 comes before the narrator speech that reveals it."
   ],
-  "notes": "Clever whodunit-style play where each line really has a job; the three jobs are well taught and the last case covers all three. Decoys are the weak spot. Pictures judged from alt text only."
+  "notes": [
+   "Three jobs of a line are taught, tried, twinned and proved alone; the last scene and tomorrow cover all three.",
+   "All answers are the only right one."
+  ]
  }
 }
