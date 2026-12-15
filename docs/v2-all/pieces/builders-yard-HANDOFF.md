@@ -5,9 +5,9 @@
 - Fixed: a wall that would not build (read-only position), the opening's pieces row, the plan's crowded labels, repeat orders in a run, endless re-asks.
 
 ## NEXT (exact next step first)
-1. Look at the phone (390x844) and the other jobs (C2 order, B4 has, E2 part, J4 hop) and fix what looks wrong (probe: scratch `probe.js`, drive `window.__yard`).
-2. Write `v2/tests/yard.js` like `v2/tests/snowline.js` (bank, run with 2 misses, phone).
-3. A fresh reviewer (G0-G8, 9 points); fix what it finds.
+1. A fresh reviewer (G0-G8, 9 points) on this version; fix what it finds. (Phone and jobs C2, B4, E2 looked at 2026-12-15; J4 hop and B3 which not yet looked at.)
+2. G6: 5-minute random tapping, CPU 4x. Neither `v2/tests/yard.js` nor `snowline.js` is in a test runner yet: run them by hand.
+3. Look at J4 and B3 as a boy.
 4. Chapters 2-4 of the design (trading, fractions, area): new levels, each beside its 2.0 lesson.
 5. Art: GAME-E5-1 never came back (HOS QUESTION in the card).
 

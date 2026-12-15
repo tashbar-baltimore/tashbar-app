@@ -34,8 +34,8 @@ sent 2026-12-08 from another account) has not come back; the shared models stand
 - **Not covered yet (no game level anywhere):** the rest of the yard's design: trading (carrying and borrowing) in multi-digit add and subtract, fractions, area and volume (CORE-PLAN section 3). They are chapters 2-4, still to build.
 
 ## Checks
-- `node v2/tests/yard.js` (to write): bank in order, every key right, judge, help; page at 1366x768 and 390x844.
-- Played as a boy (2026-12-15): 1366x768 title, plan, a 24-order run of B1 with 2 misses (WHY card), end card; phone and other jobs in progress.
+- `node v2/tests/yard.js`: bank in order, 1,782 items checked (key, judge, help, choices); B1 run at 1366x768 with 2 misses to the end card, C2 at 390x844. 0 FAIL (2026-12-15).
+- Played as a boy (2026-12-15): 1366x768 title, plan, B1 run with 2 misses (WHY card), end card, E2 and B4 orders; 390x844 C2 (four wagons, WHY card). Looked at every picture; fixed the wagon framing and the phone wide shot.
 
 ## Open questions
 - HOS QUESTION: The yard's 1.0 picture order (GAME-E5-1, sent 2026-12-08 from another account) never came back. Shall I send it again from your image account?
