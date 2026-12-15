@@ -234,7 +234,7 @@
     var out = [];
     if (T && sum.mode === 'play') {
       var c = T.tw, done = sum.stones >= sum.need;
-      if (c === 'first' && done) out.push(Math.min(T.firstKey, sum.need) + ' of ' + sum.need + ' locks on the first try!');
+      if (c === 'first' && done) out.push(Math.max(0, sum.need - Object.keys(T.dark).length) + ' of ' + sum.need + ' locks on the first try!');   /* review 8: the locks of the door less the ones he missed (a missed lock comes back twice) */
       if (c === 'lamp') out.push(T.lamp ? 'The lamp is lit!' : 'Best run: ' + T.best + '. Five in a row lights the lamp.');
       if (c === 'gear') out.push(T.gear ? 'The big gear turns! ' + T.best + ' keys in a row.' : 'Best run: ' + T.best + '. Eight in a row turns the gear.');
       if (c === 'dark') out.push(!darkLeft() ? 'Every lamp is lit' + (T.fixed ? ': you won back ' + T.fixed + (T.fixed === 1 ? ' lock' : ' locks') + '!' : '!') : darkLeft() + (darkLeft() === 1 ? ' lamp is' : ' lamps are') + ' still dark. Win them back next round.');
@@ -567,8 +567,8 @@
   function hallFrame(h, dt, t) {
     var S = h.S, k = h.key, key = h.keyM;
     if (h.cz0 == null) h.cz0 = S.camera.position.z;   /* review 5: no sway while he chooses (D7); a streak pushes the camera in for a moment */
-    var ka = h.kick >= 0 && t >= h.kick ? (t - h.kick) / 0.6 : 1, kz = ka < 1 && !V.reduce ? Math.sin(ka * Math.PI) * 0.35 * (h.kickN || 1) : 0; var oa = h.open >= 0 && !V.reduce ? Math.min(1, (t - h.open) / 2.8) : 0, oe = oa * oa * (3 - 2 * oa);   /* review 8: the door swings and the camera walks through it toward the lit stair */
-    S.camera.position.x = h.cx * oe * 0.85; S.camera.position.z = h.cz0 - kz - oe * h.cz0 * 0.6; S.camera.lookAt(h.cx * oe, 2.2 + (h.cy - 2.2) * oe, 0);
+    var ka = h.kick >= 0 && t >= h.kick ? (t - h.kick) / 0.6 : 1, kz = ka < 1 && !V.reduce ? Math.sin(ka * Math.PI) * 0.35 * (h.kickN || 1) : 0; var oa = h.open >= 0 && !V.reduce ? Math.min(1, (t - h.open) / 1.8) : 0, oe = oa * oa * (3 - 2 * oa);   /* review 8: the door swings and the camera walks through it toward the lit stair */
+    S.camera.position.x = h.cx * oe * 0.85; S.camera.position.z = h.cz0 - kz - oe * h.cz0 * 0.32; S.camera.lookAt(h.cx * oe, 2.2 + (h.cy - 2.2) * oe, 0);
     h.tum.forEach(function (m, i) { var on = h.lit[i], v = on ? Math.max(0, Math.min(1, (t - on) * 5)) : 0; m.material.emissiveIntensity = v * 1.4; h.halo[i].material.opacity = v * (h.studOn ? 0.3 : 0.9); if (h.studOn) h.studOn[i].material.opacity = v; });
     if (h.board) { var bt = hallScreen(h, V.w * 0.79, V.h * 0.53), bh = hallScreen(h, 0, V.h * 0.2).y - hallScreen(h, 0, V.h * 0.86).y; h.board.visible = wide() && !!(h.rack && h.rack.length); h.board.position.set(bt.x, bt.y, 0.3); h.board.scale.set(bh * 0.5, bh * 0.5, 1); }
     var wd = wide(); if (!h.vig && h.host) { var vg = document.createElement('div'); vg.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:1'; h.host.appendChild(vg); h.vig = vg; }
