@@ -8,7 +8,7 @@
       the boys' screens lock to only those lessons (TeacherMode.js session store + ClassMode.html on the boy page).
    Sheets: MS_Messages, MS_Classes, MS_TeacherLessons (created on first use). */
 var CR = { MSG: 'MS_Messages', CLS: 'MS_Classes', LES: 'MS_TeacherLessons', REP: 'MS_Replies',
-  H: { MS_Messages: ['id', 'at', 'from_sid', 'from_name', 'to_staff', 'to_name', 'text', 'read_at'],
+  H: { MS_Messages: ['id', 'at', 'from_sid', 'from_name', 'to_staff', 'to_name', 'text', 'read_at', 'from_parent'],   /* from_parent: the parent's id when a parent wrote it (2.0 two-way parent messages, HoS 2026-12-14) */
        MS_Replies: ['id', 'at', 'msg_id', 'student_id', 'student_name', 'by_id', 'by_name', 'text', 'his_note'],
        MS_Classes: ['id', 'staff_id', 'staff_name', 'name', 'subject', 'sids', 'created', 'active'],
        MS_TeacherLessons: ['id', 'staff_id', 'staff_name', 'subject', 'title', 'json', 'created', 'active'] },
@@ -57,7 +57,7 @@ function crSend(token, staffId, text) {
 function crInbox(token) {
   var me = crMe_(token), rep = crRepliesByMsg_();
   return crRows_(CR.MSG).filter(function (r) { return String(r[4]) === me.id; })
-    .map(function (r) { var x = rep[String(r[0])]; return { id: String(r[0]), at: String(r[1]), from: String(r[3]), sid: String(r[2]), text: String(r[6]), read: !!r[7], reply: x ? { text: x.text, at: x.at } : null }; })
+    .map(function (r) { var x = rep[String(r[0])]; return { id: String(r[0]), at: String(r[1]), from: String(r[3]), sid: String(r[2]), text: String(r[6]), read: !!r[7], parent: !!r[8] || / \(parent of /.test(String(r[3])), reply: x ? { text: x.text, at: x.at } : null }; })
     .reverse().slice(0, 200);
 }
 
@@ -76,7 +76,7 @@ function crReply(token, msgId, text) {
     if (crRepliesByMsg_()[msgId]) throw new Error('You already answered this note.');
     var now = new Date();
     crTab_(CR.REP).appendRow([Utilities.getUuid(), now.toISOString(), msgId, sid, String(m[3]), me.id, me.name, text, String(m[6]).slice(0, 300)]);
-    sgdTab_(SGD.NOTE, SGD.NOTE_H).appendRow([now, Utilities.getUuid(), sid, me.id, me.name, 'reply', text, true, false, '']);
+    if (!m[8] && !/ \(parent of /.test(String(m[3]))) sgdTab_(SGD.NOTE, SGD.NOTE_H).appendRow([now, Utilities.getUuid(), sid, me.id, me.name, 'reply', text, true, false, '']);   /* a parent's message: the answer goes back to the parent (ppLoad msgs), not to the boy */
     return { ok: true, reply: { text: text, at: now.toISOString() } };
   });
 }
