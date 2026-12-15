@@ -12,7 +12,7 @@
     each: function () { var p = rc(2, 5); return { kind: 'pad', act: 'onerow', n: p[1], say: 'How many in <em>each row</em>?', show: A(p[0], p[1]), short: 'in each row', why: 'Count one row: <b>' + p[1] + '</b>.' }; },
     total: function (lo, hi) { var p = rc(lo || 2, hi || 4), n = p[0] * p[1]; return { kind: 'pad', act: 'addrows', n: n, say: 'Add the rows. How many in all?', show: A(p[0], p[1]), short: p[0] + ' rows of ' + p[1],
       why: rep(p[1], p[0]) + ' = <b>' + n + '</b>.' }; },
-    match: function () { var p = rc(2, 5), r = p[0], c = p[1], right = rep(c, r), opts = [right, r + ' + ' + c, rep(c, r === 2 ? 3 : r - 1)];
+    match: function () { var p = rc(2, 5), r = p[0], c = p[1], right = rep(c, r), opts = [right, rep(c, r + 1), r > 2 ? rep(c, r - 1) : r + ' + ' + c];
       opts = opts.sort(function () { return Math.random() - .5; }); return { kind: 'pick', say: 'Which adding matches the rows?', show: A(r, c), opts: opts, right: opts.indexOf(right), n: right, short: r + ' rows of ' + c,
       why: r + ' rows of ' + c + ': <b>' + right + '</b>.' }; },
     build: function (lo) { var p = rc(lo || 2, 5); return { kind: 'arr', r: p[0], c: p[1], ansText: p[0] + ' rows of ' + p[1], say: 'Make <em>' + p[0] + ' rows of ' + p[1] + '</em>.', short: 'make ' + p[0] + ' rows of ' + p[1],
@@ -33,8 +33,8 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Rows of shtenders', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Just look. Which has more counters?', show: '<div class="partrow">' + PV.toks(0, { r: 2, c: 3 }) + '<span style="width:30px"></span>' + PV.toks(0, { r: 3, c: 3 }) + '</div>', opts: ['the left one', 'the right one'], right: 1, n: 'the right one',
-      why: 'Same rows of 3. The right one has one more row.', pay: 'One more row means more!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Just look. Which has more counters?', show: '<div class="partrow">' + PV.toks(0, { r: 3, c: 3 }) + '<span style="width:30px"></span>' + PV.toks(0, { r: 2, c: 3 }) + '</div>', opts: ['the left one', 'the right one'], right: 0, n: 'the left one',
+      why: 'Same rows of 3. The left one has one more row.', pay: 'One more row means more!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 15, say: 'Warm-up! What is 5 + 5 + 5?', show: '<div class="num" style="text-align:center">5 + 5 + 5 = <span style="color:#e0452b">?</span></div>', why: '5, 10, <b>15</b>.', pay: '15!' }, 'learn', PV.go);
