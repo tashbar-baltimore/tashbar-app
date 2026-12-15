@@ -1,0 +1,111 @@
+/* v2/app/g2-words/ws-unit.js: the Word Study unit maker. One spelling unit from Mrs. Khaver's book = one data object (wsN.js).
+   Same screens in every unit (docs/v2-all/khaver-core/PLAN.md section 9; STANDARD.md order):
+   hook, hookb, two warm-ups (last unit's words), 3 "watch me" sound-box teach screens, 4 together screens (sort, Who's right?, spell, rhyme),
+   practice ladder (hear it, spell it, use it), the proofread note (find 6, fix 6), What went wrong?, mixed review (review + heart words), spelling test, done.
+   cfg: { id, skill, groups:[{bin, tap, words}], SENT:{w:'... ___ ...'}, CLUE:{w:'meaning'}, RHY:[[target,[rhymes],[not]]],
+          warm:[[w,sentence],[w,sentence]], review:[[w,sentence],..], heart:[[w,sentence],..], hook:{pic,alt,title,lines[]}, hookb:{...pick item},
+          teach:[{title,parts,notes,end}] x3, who:{...}, we3:{w,hint}, par:{text,fix:[[bad,good]] x6,pic,alt,who}, oops:{...}, done:{say,pic,alt,home}, grower } */
+(function () {
+  var shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
+  /* say a word sound by sound: letter teams stay together; the silent-e rule and x = /ks/ are named */
+  var sounds = function (w) {
+    var t = w.match(/tch|ck|ll|ss|ff|sh|ch|th|ng|wh|ph|[a-z]/g), s = t.join(' · ');
+    if (/[aeiou][^aeiou]e$/.test(w)) s = t.slice(0, -1).join(' · ') + ' + silent e (it makes ' + w.match(/([aeiou])[^aeiou]e$/)[1] + ' say its name)';
+    if (/x/.test(w)) s += ' · x says /ks/';
+    return s;
+  };
+  window.WSU = function (C) {
+    var P = PV.pick, G = C.groups, ALL = [].concat.apply([], G.map(function (g) { return g.words; }));
+    var gOf = function (w) { for (var i = 0; i < G.length; i++) if (G[i].words.indexOf(w) >= 0) return i; return -1; };
+    var SENT = C.SENT, CLUE = C.CLUE;
+    var hearOf = function (w) { var s = SENT[w]; return s ? w + '. ' + s.replace('___', w) + ' ' + w + '.' : w + '.'; };
+    var spellWhy = function (w) { return 'Say it slowly: ' + sounds(w) + '. It is spelled <b>' + w + '</b>.'; };
+    var spellHear = function (w, say) { return { kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }; };
+    var spellSent = function (w) { return { kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: SENT[w].replace('___', 'blank'), why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }; };
+    var spellClue = function (w) { return { kind: 'spell', n: w, say: 'Read the clue. Spell the word.', clue: CLUE[w], hear: CLUE[w], why: CLUE[w] + ': <b>' + w + '</b>.', short: 'Clue: ' + CLUE[w], pay: w + '!' }; };
+    var spellList = function (pair, say) { return { kind: 'spell', n: pair[0], say: say || 'Spell it.', hear: pair[0] + '. ' + pair[1] + ' ' + pair[0] + '.', why: spellWhy(pair[0]), short: 'Spell "' + pair[0] + '"' }; };
+    /* her Word Sort: n cards spread over the groups */
+    var sortItem = function (n, say) {
+      var per = Math.ceil(n / G.length), ws = [];
+      G.forEach(function (g) { ws = ws.concat(shuffle(g.words).slice(0, per)); });
+      ws = shuffle(ws).slice(0, n);
+      return { kind: 'sort', say: say || C.sortSay || 'Sort the words.', bins: G.map(function (g) { return g.bin; }), cards: ws.map(function (w) { return [w, gOf(w)]; }),
+        why: G.map(function (g) { var f = ws.filter(function (w) { return g.words.indexOf(w) >= 0; }); return f.length ? g.tap + ': <b>' + f.join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.',
+        short: 'Sort ' + ws.join(', '), ansText: G.map(function (g) { return g.tap; }).join(' | ') }; };
+    /* her "compare vowel sounds" / "find the pattern": tap every word of one group */
+    var sameGroup = function (gi) { gi = gi == null ? Math.floor(Math.random() * G.length) : gi;
+      var find = shuffle(G[gi].words).slice(0, 2), other = shuffle(ALL.filter(function (w) { return gOf(w) !== gi; })).slice(0, 2);
+      return { kind: 'findall', say: 'Tap every word with ' + G[gi].tap + '.', cards: shuffle(find.concat(other)), find: find, why: G[gi].tap + ': <b>' + find.join(', ') + '</b>.', short: G[gi].tap + ' words', ansText: find.join(', ') }; };
+    /* her Rhyme Time */
+    var rhyme = function (k) { var r = C.RHY[k == null ? Math.floor(Math.random() * C.RHY.length) : k];
+      return { kind: 'findall', say: 'Tap the words that rhyme with ' + r[0] + '.', show: '<p class="spsent">Rhymes with <b>' + r[0] + '</b></p>', cards: shuffle(r[1].concat(r[2])), find: r[1].slice(), why: r[1].join(' and ') + ' end like <b>' + r[0] + '</b>.', short: 'Rhymes with ' + r[0], ansText: r[1].join(', ') }; };
+    var gi = function (k) { return k % G.length; };
+    var LEVELS = [
+      { name: 'Level 1: hear it', n: 4, gen: function (k) { return [sortItem(4), sameGroup(gi(1)), rhyme(), sameGroup(gi(0))][k]; } },
+      { name: 'Level 2: spell it', n: 4, gen: function (k) { return spellHear(k < G.length ? P(G[k].words) : P(ALL)); } },
+      { name: 'Level 3: use it', n: 4, gen: function (k) { return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
+    ];
+    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), rhyme(), spellHear(w[3], 'Spell it.')]; };
+
+    var S = [];
+    S.push({ id: 'hook', sec: 'warm', label: C.hook.label, run: function (sc) {
+      PV.show(sc, STAGE.say(C.hook.title) + '<div class="scene"><img src="' + C.hook.pic + '" alt="' + C.hook.alt + '"><div class="side">' + C.hook.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>');
+      PV.next('Let\'s see');
+    } });
+    S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, C.hookb, 'learn', PV.go); } });
+    C.warm.forEach(function (p, i) { S.push({ id: 'review' + (i + 1), sec: 'warm', label: 'Warm-up', run: function (sc) {
+      PV.ask(sc, { kind: 'spell', n: p[0], say: 'Warm-up from last week! Spell it.', hear: p[0] + '. ' + p[1] + ' ' + p[0] + '.', why: spellWhy(p[0]), short: 'Spell "' + p[0] + '"', pay: 'You remember ' + p[0] + '!' }, 'learn', PV.go); } }); });
+    var boxes = function (sc, t) {
+      var k = 0;
+      PV.show(sc, STAGE.say(t.title) + '<div class="spboxes" id="tb">' + t.parts.map(function () { return '<span class="spbox"></span>'; }).join('') + '</div><ul class="steps">' + t.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>');
+      var more = function () { var bx = PV.$$('#tb .spbox'); if (bx[k]) { bx[k].textContent = t.parts[k]; bx[k].classList.add('on'); } k++;
+        var li = PV.$$('.steps li')[k - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
+        if (k < t.notes.length) PV.next('Show me', more); else { PV.fb('ok', t.end, false); PV.next(); } };
+      PV.next('Show me', more);
+    };
+    C.teach.forEach(function (t, i) { S.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Learn: ' + t.label, run: function (sc) { boxes(sc, t); } }); });
+    S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [C.sortHint, false]; PV.ask(sc, sortItem(4), 'learn', PV.go); } });
+    S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = [C.who.hint, true]; PV.ask(sc, C.who, 'learn', PV.go); } });
+    S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [C.we3.hint, true]; PV.ask(sc, spellHear(C.we3.w), 'learn', PV.go); } });
+    S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rhymes end the same.', true]; PV.ask(sc, rhyme(1), 'learn', PV.go); } });
+    S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
+    var PAR = C.par.fix, n = PAR.length;
+    S.push({ id: 'big', sec: 'build', label: 'Fix the note', run: function (sc) {
+      var toks = C.par.text.split(/\s+/), cards = [], tail = [];
+      toks.forEach(function (t) { var m = t.match(/^(["“]?)([A-Za-z'’]+)([.,!?"”]*)$/); if (!m) { tail[tail.length - 1] += t + ' '; return; }
+        if (m[1] && tail.length) tail[tail.length - 1] += m[1]; cards.push(m[2]); tail.push((m[3] || '') + ' '); });
+      PV.ask(sc, { kind: 'findall', inline: true, tail: tail, say: C.par.who + '\'s note has ' + n + ' mistakes. Tap them.', show: '<div class="story"><img src="' + C.par.pic + '" alt="' + C.par.alt + '"><div><p>Read ' + C.par.who + '\'s note. Tap each word he spelled wrong.</p></div></div>',
+        cards: cards, find: PAR.map(function (p) { return p[0]; }), why: 'The ' + n + ' mistakes: <b>' + PAR.map(function (p) { return p[0]; }).join(', ') + '</b>.', pay: 'You found all ' + n + '!' }, 'learn', PV.go);
+    } });
+    S.push({ id: 'big2', sec: 'build', label: 'Fix the note', run: function (sc) {
+      var i = 0, one = function () { if (i >= n) { PV.go(); return; } var p = PAR[i];
+        PV.ask(sc, { kind: 'spell', n: p[1], say: 'Fix it. Spell it the right way.', show: '<p class="spsent">' + C.par.who + ' wrote <s style="color:#e0452b">' + p[0] + '</s></p>', hear: hearOf(p[1]), why: spellWhy(p[1]), pay: p[0] + ' → ' + p[1] },
+          'learn', function () { PV.log.product.push({ from: p[0], to: p[1] }); i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Fix ' + (i + 1) + ' of ' + n + '</p>' }); };
+      one();
+    } });
+    S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
+      var o = C.oops;
+      PV.ask(sc, { kind: 'pick', say: o.say, show: '<div class="story"><img src="' + o.pic + '" alt="' + o.alt + '"><div><p>' + o.wrote + '</p></div></div>', opts: o.opts, right: o.right, n: o.n, why: o.why, pay: o.pay }, 'learn', function () {
+        PV.ask(sc, { kind: 'spell', n: o.w, say: 'Fix it.', show: '<p class="spsent">' + SENT[o.w] + '</p>', hear: hearOf(o.w), why: spellWhy(o.w), pay: o.w + '!' }, 'learn', PV.go);
+      });
+    } });
+    S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
+      var items = C.review.map(function (p) { return spellList(p); }).concat([spellList(P(C.heart), 'A word to know by heart.'), sameGroup()]);
+      var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2c6aad">Mixed review · ' + (i + 1) + ' of ' + items.length + '</p>' }); };
+      one();
+    } });
+    var stars = 1;
+    S.push({ id: 'check', sec: 'check', label: 'Spelling test', run: function (sc) {
+      PV.show(sc, STAGE.say('Now your <em>spelling test</em>. No hints.') + '<p style="font-size:22px">6 questions. Get 5 right to pass. Tap 🔊 to hear again.</p>');
+      PV.next('Start', function () { PV.check(sc, checkSet, function (st) { stars = st; PV.go(); }); });
+    } });
+    S.push({ id: 'done', sec: 'done', label: 'Done', run: function (sc) {
+      PV.show(sc, STAGE.say(C.done.say) + '<div class="donepic"><img src="' + C.done.pic + '" alt="' + C.done.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
+        '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>The words you fixed in ' + C.par.who + '\'s note</b></p><div class="product">' +
+        PV.log.product.map(function (o) { return '<div class="slip"><s>' + o.from + '</s><b>' + o.to + '</b></div>'; }).join('') + '</div>' +
+        '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
+      window.__pv.done = true;
+    } });
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S }); });
+  };
+})();

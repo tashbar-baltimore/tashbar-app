@@ -153,7 +153,11 @@
     "note": "Core curriculum (docs/v2-all/SYSTEM.md). The lesson teaches the spelling rule; Snowline practises it.",
     "kind": "M",
     "lessons": [
-     "/g2-words/ws1.html"
+     "/g2-words/ws1.html",
+     "/g2-words/ws2.html",
+     "/g2-words/ws3.html",
+     "/g2-words/ws4.html",
+     "/g2-words/ws5.html"
     ],
     "games": [
      {

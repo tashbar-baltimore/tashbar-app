@@ -1,0 +1,296 @@
+/* v2/app/g2-words/ws5.js: Grade 2 Word Study, Unit 5 (Short i and long i).
+   SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 5: her word list, review and heart words, word sort, rhymes, meanings, sentences, proofread paragraph and spelling test.
+   Changes from the book: boys' names in sentences. Builds on: Unit 4: short a and long a (silent e). Engine: ws-unit.js. */
+WSU({
+"id": "g2-ws5",
+"skill": "I can spell short i, and long i with a silent e.",
+"builds": "Unit 4: short a and long a (silent e)",
+"groups": [
+{
+"bin": "short i (as in big)",
+"tap": "short i",
+"words": [
+"did",
+"fin",
+"pick",
+"tip",
+"mix"
+]
+},
+{
+"bin": "long i, i_e (as in time)",
+"tap": "long i",
+"words": [
+"line",
+"pipe",
+"five",
+"side",
+"hike"
+]
+}
+],
+"SENT": {
+"pick": "Yossi likes to ___ flowers.",
+"line": "Ben and Dov stand in ___ for the bus.",
+"tip": "Dip the ___ of the stick in the mud.",
+"side": "Plants grow well on this ___ of the hill.",
+"did": "I ___ my homework yesterday.",
+"fin": "A fish swims with its ___.",
+"pipe": "Water runs through the ___.",
+"mix": "I ___ the paint colors.",
+"five": "I have ___ fingers on one hand.",
+"hike": "We went on a long ___."
+},
+"CLUE": {
+"hike": "a long walk",
+"five": "the number after four",
+"pipe": "a metal or plastic tube",
+"mix": "to stir together",
+"fin": "part of a fish"
+},
+"RHY": [
+[
+"bike",
+[
+"hike",
+"like"
+],
+[
+"pick",
+"fin"
+]
+],
+[
+"pin",
+[
+"fin",
+"win"
+],
+[
+"line",
+"five"
+]
+],
+[
+"ride",
+[
+"side",
+"wide"
+],
+[
+"did",
+"tip"
+]
+],
+[
+"lick",
+[
+"pick",
+"kick"
+],
+[
+"hike",
+"side"
+]
+],
+[
+"dive",
+[
+"five",
+"hive"
+],
+[
+"fin",
+"mix"
+]
+]
+],
+"warm": [
+[
+"bake",
+"We bake challah."
+],
+[
+"back",
+"Come back soon."
+]
+],
+"review": [
+[
+"cape",
+"The king wears a cape."
+],
+[
+"made",
+"Who made this mess?"
+]
+],
+"heart": [
+[
+"all",
+"We all sang."
+],
+[
+"any",
+"Do you have any milk?"
+],
+[
+"says",
+"Abba says it is time."
+]
+],
+"sortSay": "Short i or long i?",
+"sortHint": "Silent e at the end? Then i says its name.",
+"hook": {
+"label": "The paint studio",
+"title": "Eli likes to <em>mix</em> paint.",
+"pic": "/pics/g1-art-studio-bg.webp",
+"alt": "A sunny art studio with an easel, brushes and paint jars",
+"lines": [
+"He dips the <b>tip</b> of his brush.",
+"He paints a long <b>line</b>.",
+"Say <b>tip</b>, then <b>line</b>. Hear the i change?"
+]
+},
+"hookb": {
+"kind": "pick",
+"say": "Which word says the name of i?",
+"show": "<p class=\"spsent\">i says its name: /ī/ as in <b>time</b></p>",
+"opts": [
+"fin",
+"five"
+],
+"right": 1,
+"n": "five",
+"why": "f · <b>i</b> · v · e. The silent e makes i say its name. <b>five</b>.",
+"pay": "five has long i!"
+},
+"teach": [
+{
+"label": "short i",
+"title": "Watch me spell <em>fin</em>.",
+"parts": [
+"f",
+"i",
+"n"
+],
+"notes": [
+"/f/. Write <b>f</b>.",
+"Short i, like big. Write <b>i</b>.",
+"/n/. Write <b>n</b>."
+],
+"end": "Short i: fin."
+},
+{
+"label": "silent e",
+"title": "Now <em>line</em>.",
+"parts": [
+"l",
+"i",
+"n",
+"e"
+],
+"notes": [
+"/l/. Write <b>l</b>.",
+"i says its name: /ī/. Write <b>i</b>.",
+"/n/. Write <b>n</b>.",
+"Add a silent <b>e</b>. It makes i say its name."
+],
+"end": "Silent e: i says its name. line."
+},
+{
+"label": "ck",
+"title": "A rule for <em>pick</em>.",
+"parts": [
+"p",
+"i",
+"ck"
+],
+"notes": [
+"/p/. Write <b>p</b>.",
+"Short i. Write <b>i</b>.",
+"Short vowel, then /k/ at the end? Write <b>ck</b>."
+],
+"end": "Short vowel, then /k/: ck. pick."
+}
+],
+"who": {
+"kind": "who",
+"say": "How do you spell \"pick\"? Who's right?",
+"show": "<p class=\"spsent\">Yossi likes to ___ flowers.</p>",
+"opts": [
+{
+"name": "Dovid",
+"pic": "/pics/core-f-cast-dovid.webp",
+"say": "pik"
+},
+{
+"name": "Avi",
+"pic": "/pics/core-f-cast-avi.webp",
+"say": "pick"
+}
+],
+"right": 1,
+"why": "Short i, then /k/ at the end: write <b>ck</b>. <b>pick</b>.",
+"pay": "Avi used the ck rule!",
+"hint": "Short vowel, then /k/ at the end."
+},
+"we3": {
+"w": "hike",
+"hint": "Long i: add a silent e."
+},
+"par": {
+"who": "Eli",
+"pic": "/pics/g1-art-studio-bg.webp",
+"alt": "An art studio",
+"text": "I like to paint. First, I picke my colors. Then I mixe them to make new colors. I use the tipe of my brush to make dots. Then I use the flat sid of my brush. I make a thick lin. Last, I show Abba what I dide.",
+"fix": [
+[
+"picke",
+"pick"
+],
+[
+"mixe",
+"mix"
+],
+[
+"tipe",
+"tip"
+],
+[
+"sid",
+"side"
+],
+[
+"lin",
+"line"
+],
+[
+"dide",
+"did"
+]
+]
+},
+"oops": {
+"say": "Dovid spelled five as fiv. Why?",
+"pic": "/pics/core-f-cast-dovid.webp",
+"alt": "Dovid",
+"wrote": "I have <b>fiv</b> fingers on one hand.",
+"opts": [
+"He forgot the silent e. Five has long i.",
+"Five needs two v's.",
+"He wrote short a."
+],
+"right": 0,
+"n": "silent e",
+"why": "Five says /ī/. Long i needs a silent e: <b>five</b>.",
+"pay": "five has a silent e!",
+"w": "five"
+},
+"done": {
+"say": "I can spell short i and long i!",
+"pic": "/pics/core-c45-p-spell.webp",
+"alt": "A spelling bee on a stage",
+"home": "ask someone to read you the 10 words. Spell each one."
+}
+});

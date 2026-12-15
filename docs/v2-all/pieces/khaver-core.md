@@ -2,8 +2,8 @@
 
 - **What the HoS asked, in his words:** "I want all of her stuff integrated ... let the best program win ... it's gonna have to have the color, the graphics, the energy, excitement ... digitalize it ... the students can answer it in their own Chromebook ... this is going to be the core curriculum ... the games ... will be complementing these core skills."
 - **Code (folders):** `v2/app/g2-words/` (Word Study Grade 2), word kinds in `v2/app/stage/pv.js`. Plan: `docs/v2-all/khaver-core/PLAN.md`.
-- **Open it:** `/all/` → "Core curriculum: Word Study, Grade 2" → Unit 1.
-- **Status:** building. Word Study Grade 2 Unit 1 (`ws1`) plays to Done at 1366x768 and 390 with misses, 0 fails (`G2ONLY=g2-words/ws1 node` with `v2/tests/g2-math-pv.js`). DRAFT, not reviewed. Next: Units 2-5, then the HoS sample.
+- **Open it:** `/program/` (the Core Program review page) → Word Study and Spelling → Grade 2; or `/all/` → "Core curriculum: Word Study, Grade 2".
+- **Status:** building. Word Study Grade 2 Units 1-5 (`ws1`-`ws5`) play to Done at 1366x768 (3 stars) and 390 with misses (2 stars), 0 fails (`G2ONLY=g2-words/ws1,...,g2-words/ws5` with `v2/tests/g2-math-pv.js`). One unit maker for all 30 units: `ws-unit.js`; each unit is a data file `wsN.js` from her book (boys' names in sentences; Unit 4 "ham" → "jam", kosher rule). DRAFT, not reviewed. Next: the HoS looks at Units 1-5 on `/program/`; then Units 6-30, then her Grade 4 and 5 books.
 - **Shared core it uses:** the lesson engine `v2/app/stage/` (decision 4) and the games B1-B8.
 - **Its own pull request to main:** none.
 - **Open questions:**
