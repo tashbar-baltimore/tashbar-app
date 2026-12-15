@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 7 'Words and language', step 1. He reads a whole library book and fills a word file: what campout, sunrise and fast asleep mean, each proved with the clue words around it. Watch me shows a same-meaning clue and a but clue once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0044",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -355,7 +355,12 @@
     ],
     "answer": "banging his foot down",
     "proof": [
-     "Hop was thumping his foot."
+     [
+      "Thump, thump, thump!"
+     ],
+     [
+      "Hop was thumping his foot."
+     ]
     ],
     "pickHint": "Listen to the sound words. What part of Hop made them?",
     "hint": "Find the sound words. Then find what Hop used to make them.",
@@ -370,10 +375,19 @@
      ],
      "answer": "hitting the door hard",
      "proof": [
-      "Yaakov was pounding on the door."
+      [
+       "Bang, bang, bang!"
+      ],
+      [
+       "Yaakov was pounding on the door."
+      ]
      ],
-     "hint": "Find the sound words. Then find what Yaakov hit."
-    }
+     "hint": "Find the sound words. Then find what Yaakov hit.",
+     "proofAll": true,
+     "partNote": "Good. Now find what Yaakov hit."
+    },
+    "proofAll": true,
+    "partNote": "Good. Now find what Hop used."
    },
    "picAfter": true
   },
@@ -575,8 +589,8 @@
      "proof": [
       "It was bigger than his head!"
      ],
-     "pickHint": "Read the next sentence. Why could he not lift the melon?",
-     "hint": "Find what Avraham could not do with the melon.",
+     "pickHint": "Read the next sentence. Was the melon big or small?",
+     "hint": "Read the next sentence. How big was the melon?",
      "showWhy": "The melon was bigger than his head. So it was very big. Huge means very big.",
      "slot": "huge",
      "icon": "glass",
@@ -719,7 +733,7 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 4,
+  "g5_noConfusion": 3,
   "g6_flow": 4,
   "g7_realTeaching": 3,
   "g8_fairContent": 4,
@@ -728,9 +742,9 @@
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
-  "notes": "Good clue moves (restate, but, sound words, saying) and clear flow. Some words are known already; one proof does not show its answer.",
+  "notes": "Fun campout book and a clear clue tip. Two real problems: sound-word hints point to a sentence the answer key rejects, and the huge hint talks about lifting, which is not in the text.",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -771,11 +785,13 @@
    },
    {
     "q": "Hop was thumping. What was he doing?",
-    "ok": "yes"
+    "ok": "no",
+    "note": "[14] Hint says find the sound words, but the key accepts only 'Hop was thumping his foot.' The sentence 'Thump, thump, thump!' is rejected."
    },
    {
     "q": "Yaakov was pounding. What was he doing?",
-    "ok": "yes"
+    "ok": "no",
+    "note": "[14 twin] Same: hint points to the sound words 'Bang, bang, bang!' but the key accepts only the pounding sentence."
    },
    {
     "q": "What is a sunrise? Find the clue.",
@@ -807,8 +823,7 @@
    },
    {
     "q": "What does huge mean?",
-    "ok": "no",
-    "note": "[22] 'He could not lift it!' alone shows heavy, not very big."
+    "ok": "yes"
    },
    {
     "q": "What does teeny mean?",
@@ -832,12 +847,14 @@
    }
   ],
   "mustFix": [
-   "Scene 22 Q 'What does huge mean?': proof 'He could not lift it!' does not show 'very big'. Change the text to '... a huge melon. It was bigger than his head!' with that as the proof."
+   "Scene 14 (thumping) and its twin (pounding): the hint says to find the sound words, but the key only accepts 'Hop was thumping his foot.' / 'Yaakov was pounding on the door.' Accept 'Thump, thump, thump!' and 'Bang, bang, bang!' as proof too (or change both hints to point at the accepted sentence).",
+   "Scene 22 question 'What does huge mean?': pickHint and hint say 'Why could he not lift the melon?' / 'what Avraham could not do with the melon'. The text never says he could not lift it. Change both to 'Find what is bigger than his head. What does that tell you?'."
   ],
   "shouldFix": [
-   "Scenes 6, 16 and 2 ask words a Grade 2 boy already knows (flashlight, sunrise, giggle); use words he needs the clue for.",
-   "Scene 20 because picture shows Eli asleep, which gives the answer; show it after.",
-   "Last case 'full of toys' is a weak wrong choice."
+   "Scenes 2, 6, 16 (giggle, flashlight, sunrise, sunset, huge, silent) have words a boy can guess without the clue; use a harder word, or keep them as warm-ups and add one new word he cannot guess.",
+   "Scene 13: the proof 'At sunrise, we get up' shows the plan, not the meaning of the saying; add the sentence '\"No matter what!\"' as part of the proof.",
+   "Scene 24 drowsy: wrong choices 'neat and tidy' and 'full of toys' are weak; use 'cross and loud' or 'hungry'.",
+   "Tomorrow: 'very crowded' as a wrong choice for enormous is weak."
   ],
   "fixedAfterScoring": [
    "15 Dec 2026 (v2): every book page cut to at most 20 words and 8 a sentence, in simple words; long pages split (the packing, the tent flop, the tent ending); split pages repeat their picture.",
@@ -848,7 +865,8 @@
    "v2: Watch me cut to 19 words (ancient, blazing); hook cut to 20 words.",
    "v2: wrong choices now about things on their own page; right choices said as conclusions, never copied from the proof; the new story, last story and tomorrow cut to 20 words.",
    "15 Dec 2026 must-fix pass: real wrong choices, proof keys fixed, alts true, hard words swapped, tip adds sound words and sayings; kodesh touches listed.",
-   "15 Dec 2026 (lead): \"huge\" now proved by \"It was bigger than his head!\"."
+   "15 Dec 2026 (lead): \"huge\" now proved by \"It was bigger than his head!\".",
+   "15 Dec 2026 (lead): thumping and pounding take both sentences (sound + what made it); huge hints point at \"bigger than his head\"."
   ]
  }
 }

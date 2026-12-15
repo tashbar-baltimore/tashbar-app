@@ -1,10 +1,10 @@
 {
  "templateVersion": "4",
  "kind": "story-case",
- "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 3 'Characters, setting and plot', RL.7.3. He reads a whole classic short story (O. Henry's After Twenty Years, adapted, public domain) and proves, page by page, how the dark, rainy street and the changed city shape what the characters do and how the plot turns. Then a new story with help, and a last story alone.",
+ "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 3 'Characters, setting and plot', RL.7.3. He reads a whole new short story, The Promise at Berel's (a Tashbar original), and proves, page by page, how the dark, rainy street and the changed neighborhood shape what the characters do and how the plot turns. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0021",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -32,11 +32,9 @@
   ]
  },
  "book": {
-  "title": "After Twenty Years",
-  "texts": [
-   "C68.ST6.01"
-  ],
-  "author": "O. Henry (1906, public domain), adapted in the Tashbar library",
+  "title": "The Promise at Berel's",
+  "texts": [],
+  "author": "Tashbar (original)",
   "art": "Tashbar art library pictures (no pictures were made for this story yet)"
  },
  "caseCard": {
@@ -63,7 +61,7 @@
    "pic": "t2c-wet-cobbled-alley-night",
    "alt": "A narrow old street of wet cobblestones between dark buildings at night.",
    "title": "A Promise Made Twenty Years Ago",
-   "say": "Ten o'clock at night in old New York. Cold wind, empty streets. A man waits in a dark doorway to keep a twenty-year-old promise. Read how the dark, the rain and the lights decide what happens.",
+   "say": "Ten o'clock at night in Baltimore. Cold wind, empty streets. A man waits in a dark doorway to keep a twenty-year-old promise. Read how the dark, the rain and the lights decide what happens.",
    "button": "Open the story"
   },
   {
@@ -115,12 +113,12 @@
    "type": "watch",
    "pic": "t2c-wet-stone-street-tower-night",
    "alt": "A wet stone street at night, shining under a few lamps, with an old tower ahead.",
-   "text": "The policeman on the beat moved up the avenue with a firm step. It was barely ten o'clock at night, but chilly gusts of wind with a taste of rain in them had almost emptied the streets.\n\nHe tried doors as he went, twirling his club, now and then turning to cast his watchful eye down the quiet street. He was a tall, strong man, with a slight swagger, and he looked like a guardian of the peace. Here and there you might see the lights of a small lunch counter, but most of the doors belonged to shops that had long since closed for the night.",
+   "text": "The patrol volunteer moved up the avenue with a steady step. It was barely a quarter to ten at night, but chilly gusts of wind with a taste of rain in them had almost emptied the streets.\n\nHe wore a bright yellow vest over his coat and carried a flashlight. Now and then he tried a door and turned to look down the quiet street. He was a tall, strong man, and everyone in the neighborhood knew him by his walk. Here and there you might see the lights of a small grocery, but most of the doors belonged to stores that had long since closed for the night.",
    "say": "Watch me read the setting. The writer gives the hour, the weather and the street before anything happens.",
    "demo": [
     {
-     "say": "The time: ten o'clock at night.",
-     "mark": "barely ten o'clock at night,"
+     "say": "The time: a quarter to ten at night.",
+     "mark": "barely a quarter to ten at night,"
     },
     {
      "say": "The weather: cold wind and the taste of rain. And look what that does: it empties the streets.",
@@ -128,7 +126,7 @@
     },
     {
      "say": "The shops are closed. So: dark, cold, and almost nobody around to see what happens next. Keep that in mind.",
-     "mark": "shops that had long since closed for the night."
+     "mark": "stores that had long since closed for the night."
     }
    ],
    "fill": {
@@ -140,19 +138,20 @@
    "type": "page",
    "pic": "t2c-dark-doorway-brick-night",
    "alt": "A dark doorway in a brick wall at night, with no street lamp near it.",
-   "text": "About midway down a certain block, the policeman suddenly slowed his walk. In the doorway of a darkened hardware store, a man leaned with his hands in his pockets. As the policeman walked up to him, the man spoke quickly.\n\n\"It's all right, officer,\" he said. \"I'm just waiting for a friend. It's an appointment made twenty years ago. Sounds a little funny to you, doesn't it? Well, I'll explain, if you'd like to make certain it's all straight. About that long ago, there used to be a restaurant where this store stands. Big Joe Brady's restaurant.\"\n\n\"Until five years ago,\" said the policeman. \"It was torn down then.\"",
+   "text": "About midway down a certain block, the volunteer suddenly slowed his walk. In the doorway of a darkened shoe store, a man leaned with his hands in his pockets and a suitcase at his feet. As the volunteer walked up to him, the man spoke quickly.\n\n\"It's all right,\" he said. \"I'm just waiting for a friend. It's an appointment made twenty years ago. Sounds a little funny to you, doesn't it? Well, I'll explain, if you'd like to make certain it's all straight. About that long ago, there used to be a pizza shop where this store stands. Berel's Pizza.\"\n\n\"Until five years ago,\" said the volunteer. \"It was torn down then.\"",
    "ask": {
-    "q": "Why does the waiting man explain himself before the officer even asks?",
+    "q": "Why does the waiting man explain himself before the volunteer even asks?",
     "choices": [
-     "A man lingering in a dark shop door at night looks suspicious.",
-     "He wants the officer to tell him the way to Big Joe Brady's restaurant.",
-     "He knows the officer from long ago."
+     "A man standing in a dark shop doorway at night looks suspicious.",
+     "He is so happy that he tells his story to everyone he meets.",
+     "He thinks the volunteer is the friend he is waiting for."
     ],
-    "answer": "A man lingering in a dark shop door at night looks suspicious.",
+    "answer": "A man standing in a dark shop doorway at night looks suspicious.",
     "proof": [
-     "In the doorway of a darkened hardware store, a man leaned with his hands in his pockets."
+     "In the doorway of a darkened shoe store, a man leaned with his hands in his pockets and a suitcase at his feet.",
+     "As the volunteer walked up to him, the man spoke quickly."
     ],
-    "hint": "Find where the man is standing, and what that place looks like at this hour.",
+    "hint": "Tap two sentences: where the man stands, and what he does when the volunteer walks up.",
     "pickHint": "Think like a policeman on his beat. What would make him slow down?",
     "twin": {
      "text": "It was past midnight, and the yeshiva hallway was dark. The night guard heard a noise in the kitchen and opened the door. Elchonon was standing by the open fridge in his pajamas. “I'm just getting a cup of milk!” he said quickly, before the guard could even ask.",
@@ -168,32 +167,34 @@
       "Elchonon was standing by the open fridge in his pajamas."
      ],
      "hint": "Look at the hour and the place."
-    }
+    },
+    "proofAll": true,
+    "partNote": "That is where he stands. Now find the moment he speaks."
    }
   },
   {
    "type": "page",
    "pic": "t2c-gold-pocket-watch-dark",
    "alt": "An open gold pocket watch on a dark background.",
-   "text": "The man in the doorway struck a match to look at his watch. The light showed a pale, square-jawed face with keen eyes, and a little white scar near his right eyebrow. His scarfpin was a large diamond, oddly set.\n\n\"Twenty years ago tonight,\" said the man, \"I ate supper here at Big Joe Brady's with Jimmy Wells, my best friend and the finest fellow in the world. He and I grew up here in New York, just like two brothers. I was eighteen and Jimmy was twenty. The next morning, I was to start for the West to make my fortune. You couldn't have dragged Jimmy out of New York. He thought it was the only place on earth.",
+   "text": "The man in the doorway clicked on a small flashlight to look at his watch. The light showed a pale, square-jawed face with keen eyes, and a little white scar near his right eyebrow.\n\n\"Twenty years ago tonight,\" said the man, \"I ate supper here at Berel's with Yossi Berman, my best friend and the finest fellow in the world. He and I grew up here in Baltimore, just like two brothers. I was eighteen and Yossi was twenty. The next morning, I was to leave for California to make my fortune. You couldn't have dragged Yossi out of Baltimore. He thought it was the only place on earth.",
    "ask": {
     "q": "In such darkness, what lets anyone see the stranger's face for a moment?",
     "choices": [
-     "He lights a match to check the time.",
+     "He makes his own light, just for a second.",
      "A streetlamp shines on him.",
-     "The officer shines a lantern at him."
+     "The volunteer shines his flashlight at him."
     ],
-    "answer": "He lights a match to check the time.",
+    "answer": "He makes his own light, just for a second.",
     "proof": [
-     "struck a match to look at his watch.",
-     "with keen eyes, and a little white scar near his right eyebrow."
+     "clicked on a small flashlight to look at his watch.",
+     "The light showed a pale, square-jawed face with keen eyes, and a little white scar near his right eyebrow."
     ],
     "proofAll": true,
     "partNote": "That is where the light comes from. Now find what the light shows.",
     "hint": "Read the first two sentences. Where does the light come from, and what does it show?",
     "pickHint": "There is no streetlamp in the story here. What small light does he make himself?",
     "slot": "what",
-    "fill": "a match shows his face",
+    "fill": "his flashlight shows his face",
     "twin": {
      "text": "The power went out during the shul meeting. In the black room, nobody could tell who was talking. Then Reb Aharon struck a match and lit a candle he kept in his drawer. Its glow showed the gabbai's worried face at the head of the table.",
      "q": "In the dark room, what lets them see the gabbai's face?",
@@ -215,15 +216,15 @@
   },
   {
    "type": "page",
-   "pic": "g7-hist-pushcart-street",
-   "alt": "A busy New York street long ago, with pushcarts and tall brick buildings.",
-   "text": "\"Well, we agreed that night that we would meet here again exactly twenty years from that date and time, no matter what our lives were like, or from what distance we might have to come. We figured that in twenty years each of us would have our future worked out and our fortunes made, whatever they were going to be.\"\n\n\"It sounds pretty interesting,\" said the policeman. \"Rather a long time between meets, though, it seems to me. Haven't you heard from your friend since you left?\"",
+   "pic": "t2c-old-street-lamp-dusk",
+   "alt": "A glowing old street lamp against a dusk sky.",
+   "text": "\"Well, we agreed that night that we would meet here again exactly twenty years from that date and time, no matter what our lives were like, or from what distance we might have to come. We figured that in twenty years each of us would have our future worked out and our fortunes made, whatever they were going to be.\"\n\n\"It sounds pretty interesting,\" said the volunteer. \"Rather a long time between meets, though, it seems to me. Haven't you heard from your friend since you left?\"",
    "ask": {
     "q": "What makes tonight's date so important to him?",
     "choices": [
      "It is the night the friends promised to meet, long ago.",
-     "It is the night that Big Joe Brady's restaurant opens again.",
-     "It is his birthday."
+     "It is the night his fortune was finally made.",
+     "It is the date Berel's Pizza was torn down."
     ],
     "answer": "It is the night the friends promised to meet, long ago.",
     "proof": [
@@ -251,19 +252,19 @@
    "type": "page",
    "pic": "t2c-western-desert-mountains",
    "alt": "A wide, dry land with mountains far away.",
-   "text": "\"Well, yes, for a time we wrote,\" said the other. \"But after a year or two we lost track of each other. You see, the West is a pretty big place, and I kept hustling around over it pretty lively. But I know Jimmy will meet me here if he's alive, for he always was the truest, most dependable old fellow in the world. He'll never forget. I came a thousand miles to stand in this door tonight, and it's worth it if my old partner turns up.\"\n\nThe waiting man pulled out a handsome watch, the lids of it set with small diamonds.\n\n\"Three minutes to ten,\" he announced. \"It was exactly ten o'clock when we parted here at the restaurant door.\"\n\n\"Did pretty well out West, didn't you?\" asked the policeman.",
+   "text": "\"Well, yes, for a time we wrote,\" said the other. \"But after a year or two we lost track of each other. You see, California is a pretty big place, and I kept hustling around it pretty lively. But I know Yossi will meet me here if he's alive, for he always was the truest, most dependable old fellow in the world. He'll never forget. I came three thousand miles to stand in this door tonight, and it's worth it if my old friend turns up.\"\n\nThe waiting man pulled out a handsome watch, its case set with small diamonds.\n\n\"Three minutes to ten,\" he announced. \"It was exactly ten o'clock when we parted at the pizza shop door.\"\n\n\"Did pretty well out West, didn't you?\" asked the volunteer.",
    "ask": {
-    "q": "Why is he sure Jimmy will come, even with no letters for years?",
+    "q": "Why is he sure Yossi will come, even with no letters for years?",
     "choices": [
-     "He trusts Jimmy's loyalty more than any news.",
-     "Jimmy wrote to him often, so he knows where Jimmy lives.",
-     "The officer promised to find him."
+     "He trusts Yossi's loyalty more than any news.",
+     "Yossi wrote to him often, so he knows where Yossi lives.",
+     "They kept in touch for a year, so he knows Yossi's plans."
     ],
-    "answer": "He trusts Jimmy's loyalty more than any news.",
+    "answer": "He trusts Yossi's loyalty more than any news.",
     "proof": [
-     "he always was the truest, most dependable old fellow in the world."
+     "for he always was the truest, most dependable old fellow in the world."
     ],
-    "hint": "They lost track of each other. So what does he count on instead? Find how he describes Jimmy.",
+    "hint": "They lost track of each other. So what does he count on instead? Find how he describes Yossi.",
     "pickHint": "There were no letters. What does he believe about Jimmy himself?",
     "twin": {
      "text": "Ephraim had not heard from his old chavrusa in three years. Still, he set out two cups of tea at eight o'clock. “Nachman said he'd come for the siyum,” he told his son. “Nachman has never broken his word in his life.”",
@@ -285,26 +286,26 @@
    "type": "page",
    "pic": "b-and-o-steam-locomotive",
    "alt": "An old steam train engine with a tall smokestack, of the kind that carried men West long ago.",
-   "text": "\"You bet! I hope Jimmy has done half as well. He was a kind of plodder, though, good fellow as he was. I've had to compete with some of the sharpest wits going to get my pile. A man gets in a groove in New York. It takes the West to put a razor edge on him.\"\n\nThe policeman twirled his club and took a step or two. \"I'll be on my way. Hope your friend comes around all right. Going to call time on him sharp?\"\n\n\"I should say not!\" said the other. \"I'll give him half an hour at least. If Jimmy is alive on earth, he'll be here by that time. So long, officer.\"\n\n\"Good night, sir,\" said the policeman, passing on along his beat, trying doors as he went.",
+   "text": "\"You bet! I hope Yossi has done half as well. He was a kind of plodder, though, good fellow as he was. I've had to compete with some of the sharpest wits going to get my pile. A man gets in a groove in Baltimore. It takes California to put a razor edge on him.\"\n\nThe volunteer shifted his flashlight and took a step or two. \"I'll be on my way. Hope your friend comes around all right. Going to call time on him sharp?\"\n\n\"I should say not!\" said the other. \"I'll give him half an hour at least. If Yossi is alive on earth, he'll be here by that time. So long.\"\n\n\"Good night, sir,\" said the volunteer, passing on along his beat, trying doors as he went.",
    "ask": {
     "q": "According to the waiting man, how do the two places shape the people who live there?",
     "choices": [
-     "New York keeps a man in a rut; the West sharpens him.",
+     "The home town sets a man in his ways; the far place makes him sharp.",
      "Both places make men honest.",
-     "New York makes men rich, and the West makes them poor."
+     "Baltimore makes men rich, and California makes them poor."
     ],
-    "answer": "New York keeps a man in a rut; the West sharpens him.",
+    "answer": "The home town sets a man in his ways; the far place makes him sharp.",
     "proof": [
-     "A man gets in a groove in New York.",
-     "It takes the West to put a razor edge on him."
+     "A man gets in a groove in Baltimore.",
+     "It takes California to put a razor edge on him."
     ],
     "proofAll": true,
     "partNote": "That is what he thinks New York does. Now find what he says the West does.",
-    "hint": "He calls Jimmy a plodder. Find the two sentences where he compares New York and the West.",
+    "hint": "He calls Yossi a plodder. Find the two sentences where he compares Baltimore and California.",
     "pickHint": "A 'groove' and a 'razor edge' are very different. Which place gives which?",
     "twin": {
-     "text": "“In the city, you rush from morning to night,” Zeidy said. “You never even look up. But on the farm, the cows teach you to wait. You learn to be patient with everything.”",
-     "q": "According to Zeidy, how do the two places shape people?",
+     "text": "“In the city, you rush from morning to night,” Zaidy said. “You never even look up. But on the farm, the cows teach you to wait. You learn to be patient with everything.”",
+     "q": "According to Zaidy, how do the two places shape people?",
      "choices": [
       "The city speeds a man up; the farm slows him down",
       "Both places teach a man to wait and be patient",
@@ -317,7 +318,7 @@
      ],
      "proofAll": true,
      "partNote": "That is the city. Now find what the farm does.",
-     "hint": "Find what Zeidy says each place does to a person."
+     "hint": "Find what Zaidy says each place does to a person."
     }
    }
   },
@@ -325,18 +326,18 @@
    "type": "page",
    "pic": "t2c-foggy-lamps-bench-night",
    "alt": "Street lamps glow in thick fog at night beside an empty bench.",
-   "text": "There was now a fine, cold drizzle falling, and the wind had risen. The few people on the street hurried along, silent, with coat collars turned high and their hands in their pockets. And in the door of the hardware store, the man who had come a thousand miles to keep an appointment, uncertain almost to foolishness, with the friend of his youth, waited.\n\nAbout twenty minutes he waited, and then a tall man in a long overcoat, with the collar turned up to his ears, hurried across from the opposite side of the street. He went directly to the waiting man.",
+   "text": "There was now a fine, cold drizzle falling, and the wind had risen. The few people on the street hurried along, silent, with coat collars turned high and their hands in their pockets. And in the door of the shoe store, the man who had come three thousand miles to keep an appointment, uncertain almost to foolishness, with the friend of his youth, waited.\n\nAbout twenty minutes he waited, and then a tall man in a long overcoat, with the collar turned up to his ears and his hat pulled low, hurried across from the opposite side of the street. He went directly to the waiting man.",
    "ask": {
     "q": "How has the weather changed, and why does it matter for what comes next?",
     "choices": [
      "Cold rain makes everyone hide their faces in turned-up collars.",
-     "The rain stops, the sun comes out, and the street fills with people.",
-     "The wind stops and the night grows warm."
+     "Cold rain sends people hurrying home, so nobody is left on the street.",
+     "Heavy rain makes the waiting man give up and leave."
     ],
     "answer": "Cold rain makes everyone hide their faces in turned-up collars.",
     "proof": [
      "with coat collars turned high",
-     "with the collar turned up to his ears,"
+     "with the collar turned up to his ears"
     ],
     "proofAll": true,
     "partNote": "That is what the weather does to the people on the street. Now find the newcomer's collar.",
@@ -367,19 +368,19 @@
    "type": "page",
    "pic": "t2c-dark-doorway-brick-night",
    "alt": "A dark doorway in a brick wall at night, with no street lamp near it.",
-   "text": "\"Is that you, Bob?\" he asked, doubtfully.\n\n\"Is that you, Jimmy Wells?\" cried the man in the door.\n\n\"Bless my heart!\" exclaimed the new arrival, grasping both the other's hands with his own. \"It's Bob, sure as fate. I was certain I'd find you here if you were still in existence. Well, well, well! Twenty years is a long time. The old restaurant's gone, Bob. I wish it had lasted, so we could have had another dinner there. How has the West treated you, old man?\"\n\n\"Bully. It has given me everything I asked it for. You've changed lots, Jimmy. I never thought you were so tall by two or three inches.\"\n\n\"Oh, I grew a bit after I was twenty.\"\n\n\"Doing well in New York, Jimmy?\"\n\n\"Fairly well. I have a position in one of the city departments. Come on, Bob. We'll go around to a place I know of and have a good long talk about old times.\"",
+   "text": "\"Is that you, Meir?\" he asked, doubtfully.\n\n\"Is that you, Yossi Berman?\" cried the man in the door.\n\n\"Bless my heart!\" exclaimed the new arrival, grasping both the other's hands with his own. \"It's Meir, sure as can be. I was certain I'd find you here if you were still in existence. Well, well, well! Twenty years is a long time. The old pizza shop's gone, Meir. I wish it had lasted, so we could have had another supper there. How has California treated you, old man?\"\n\n\"Wonderful. It has given me everything I asked it for. You've changed lots, Yossi. I never thought you were so tall by two or three inches.\"\n\n\"Oh, I grew a bit after I was twenty.\"\n\n\"Doing well in Baltimore, Yossi?\"\n\n\"Fairly well. I have a position in a shul office. Come on, Meir. We'll go around to a place I know and have a good long talk about old times.\"",
    "ask": {
-    "q": "Which detail shows Bob half-senses that something is off?",
+    "q": "Which detail shows Meir half-senses that something is off?",
     "choices": [
-     "He notices 'Jimmy' seems taller than he remembers.",
-     "He will not shake hands.",
-     "He asks Jimmy to prove that he has a job with the city."
+     "He notices 'Yossi' seems taller than he remembers.",
+     "He is shocked that the pizza shop is gone.",
+     "He is surprised that Yossi is so happy to see him."
     ],
-    "answer": "He notices 'Jimmy' seems taller than he remembers.",
+    "answer": "He notices 'Yossi' seems taller than he remembers.",
     "proof": [
      "I never thought you were so tall by two or three inches."
     ],
-    "hint": "Read what Bob says right after 'Bully.' Does something about Jimmy surprise him?",
+    "hint": "Read what Meir says right after 'Wonderful.' Does something about Yossi surprise him?",
     "pickHint": "In the dark Bob cannot see a face. What else can he notice about a man?",
     "twin": {
      "text": "Hershel hugged the man who said he was his cousin from Antwerp. “It's been so long!” said the man. Hershel smiled, but then he paused. “Funny,” he said. “I remember you speaking Yiddish, not this perfect English.”",
@@ -401,15 +402,15 @@
    "type": "page",
    "pic": "t2c-bright-lamp-brick-wall-night",
    "alt": "A bright lamp lights an old brick wall and its windows at night.",
-   "text": "The two men started up the street, arm in arm. The man from the West, his pride enlarged by success, was beginning to outline the history of his career. The other, sunk in his overcoat, listened with interest.\n\nAt the corner stood a drug store, brilliant with electric lights. When they came into this glare, each of them turned at the same moment to look at the other's face.\n\nThe man from the West stopped suddenly and pulled his arm free.\n\n\"You're not Jimmy Wells,\" he snapped. \"Twenty years is a long time, but not long enough to change a man's nose from a Roman to a pug.\"",
+   "text": "The two men started up the street, arm in arm. The man from California, his pride enlarged by success, was beginning to outline the history of his career. The other, sunk in his overcoat, listened with interest.\n\nAt the corner stood a kosher grocery, brilliant with electric lights. When they came into this glare, each of them turned at the same moment to look at the other's face.\n\nThe man from California stopped suddenly and pulled his arm free.\n\n\"You're not Yossi Berman,\" he said sharply. \"Twenty years is a long time, but not long enough to change a round face into a long, thin one.\"",
    "ask": {
     "q": "What job does the bright light at the corner do in the plot?",
     "choices": [
-     "Its glare finally lets Bob see the stranger's real face.",
-     "It shows them the way to the police station around the corner.",
-     "It reminds Bob of the old restaurant."
+     "It lets Meir see who the stranger really is.",
+     "It shows Meir that the corner store is still open late.",
+     "It reminds Meir of the old pizza shop."
     ],
-    "answer": "Its glare finally lets Bob see the stranger's real face.",
+    "answer": "It lets Meir see who the stranger really is.",
     "proof": [
      "When they came into this glare, each of them turned at the same moment to look at the other's face."
     ],
@@ -433,22 +434,22 @@
   },
   {
    "type": "page",
-   "pic": "t2c-handcuffs-and-keys",
-   "alt": "A pair of black handcuffs with two small keys.",
-   "text": "\"It sometimes changes a good man into a bad one,\" said the tall man. \"You've been under arrest for ten minutes, 'Silky' Bob. Chicago thinks you may have dropped over our way, and wires us she wants to have a chat with you. Going quietly, are you? That's sensible. Now, before we go on to the station, here's a note I was asked to hand you. You may read it here at the window. It's from Patrolman Wells.\"\n\nThe man from the West unfolded the little piece of paper handed him. His hand was steady when he began to read, but it trembled a little by the time he had finished. The note was rather short.",
+   "pic": "t2c-wall-lantern-street-dusk",
+   "alt": "A glowing wall lantern on a city street at dusk.",
+   "text": "\"No, I'm not,\" said the tall man, and now he laughed. \"I'm Dovid Berman. Yossi is my father. Don't be angry. Here is a note he asked me to hand you. You may read it here at the window, under the light.\"\n\nThe man from California unfolded the little piece of paper handed him. His face was calm when he began to read, but his eyes were wet by the time he had finished. The note was rather short.",
    "ask": {
     "q": "How does Bob react as he reads the note?",
     "choices": [
-     "His calm gives way to shaking.",
-     "He laughs it off.",
-     "He tears it to pieces."
+     "His proud calm turns into tears.",
+     "He grows angry that his friend hid from him.",
+     "He folds it up and puts it away, calm as before."
     ],
-    "answer": "His calm gives way to shaking.",
+    "answer": "His proud calm turns into tears.",
     "proof": [
-     "it trembled a little by the time he had finished."
+     "his eyes were wet by the time he had finished."
     ],
-    "hint": "Find the sentence about his hand: at the start of reading, and at the end.",
-    "pickHint": "Compare his hand before and after he reads.",
+    "hint": "Find the sentence about his face: at the start of reading, and at the end.",
+    "pickHint": "Compare his face before and after he reads.",
     "twin": {
      "text": "Dovber opened the letter from the yeshiva with a big smile. As he read, the smile slowly faded. By the last line, he set the letter down and stared out the window.",
      "q": "How does Dovber react as he reads the letter?",
@@ -470,22 +471,22 @@
    "type": "page",
    "pic": "t2c-old-yellow-paper",
    "alt": "A plain old sheet of paper, a little worn.",
-   "text": "\"Bob: I was at the appointed place on time. When you struck the match to look at your watch, I saw it was the face of the man wanted in Chicago. Somehow I couldn't do it myself, so I went around and got a plain-clothes man to do the job. JIMMY.\"",
+   "text": "\"Meir: I was at the appointed place on time. When you clicked on your flashlight to look at your watch, I saw that it was really you. I stood in the dark across the street, and I could not make my feet cross. You came back a success, and I am a plain man who fixes shul roofs. So I sent my son Dovid to bring you home. Supper is on the table. YOSSI.\"",
    "ask": {
-    "q": "What did the dark doorway and the match together let Jimmy do?",
+    "q": "What did the dark street and the flashlight together let Yossi do?",
     "choices": [
-     "Recognize Bob while Bob could not recognize him.",
-     "Hide from the plain-clothes man until he was gone.",
-     "Read the time on Bob's watch."
+     "See Meir's face while Meir could not see him.",
+     "Hide from the volunteer until he was gone.",
+     "Read the time on Meir's watch."
     ],
-    "answer": "Recognize Bob while Bob could not recognize him.",
+    "answer": "See Meir's face while Meir could not see him.",
     "proof": [
-     "When you struck the match to look at your watch, I saw it was the face of the man wanted in Chicago."
+     "When you clicked on your flashlight to look at your watch, I saw that it was really you."
     ],
-    "hint": "Jimmy explains in his note. Which moment from the beginning of the story does he name?",
-    "pickHint": "Jimmy was the policeman on the beat. What did he see by the match light?",
+    "hint": "Yossi explains in his note. Which moment from the beginning of the story does he name?",
+    "pickHint": "Yossi stood across the street. What did he see by the flashlight?",
     "slot": "who",
-    "fill": "Jimmy sends another",
+    "fill": "Yossi sends his son",
     "twin": {
      "text": "Leibel stood in the dark hallway outside the dining room, where no one could see him. Inside, under the bright lamp, his brothers were hiding his birthday cake behind their backs. Leibel smiled and tiptoed back to bed.",
      "q": "What did the dark hall and the bright room together let Leibel do?",
@@ -512,34 +513,34 @@
    "type": "because",
    "pic": "t2c-dark-doorway-brick-night",
    "alt": "A dark doorway in a brick wall at night, under one lamp.",
-   "q": "How did the dark street help Jimmy do his job? Say it with proof.",
+   "q": "How did the dark street help Yossi? Say it with proof.",
    "answers": [
     {
-     "t": "Jimmy saw Bob's face by the match, but Bob did not know the policeman was Jimmy",
+     "t": "Yossi saw Meir's face by the flashlight, but Meir could not see Yossi",
      "ok": true
     },
     {
-     "t": "The dark let Bob hide from the police all night",
-     "why": "Bob was seen. Jimmy saw his face by the match."
+     "t": "The dark let Meir slip away before Yossi came",
+     "why": "Meir waited in the doorway. His flashlight showed his face."
     },
     {
-     "t": "The rain kept Jimmy from coming to the meeting",
-     "why": "Jimmy came on time. He was the policeman on the beat."
+     "t": "The rain kept Yossi from coming to the meeting",
+     "why": "Yossi came on time. He stood across the street."
     }
    ],
    "proofs": [
     {
-     "t": "When you struck the match to look at your watch, I saw it was the face of the man wanted in Chicago.",
+     "t": "When you clicked on your flashlight to look at your watch, I saw that it was really you.",
      "ok": true,
-     "why": "In the dark, the match lit Bob's face for Jimmy."
+     "why": "In the dark, the flashlight lit Meir's face for Yossi."
     },
     {
      "t": "There was now a fine, cold drizzle falling, and the wind had risen.",
-     "why": "That is the weather, not how Jimmy knew Bob."
+     "why": "That is the weather, not how Yossi knew Meir."
     },
     {
      "t": "It was torn down then.",
-     "why": "That is about the old restaurant, not how Jimmy knew Bob."
+     "why": "That is about the old pizza shop, not how Yossi knew Meir."
     }
    ]
   },
@@ -548,8 +549,8 @@
    "say": "The setting decided the story!",
    "stamp": "Proved!",
    "button": "A new story ▶",
-   "pic": "t2c-hand-lit-match",
-   "alt": "A hand holds a lit match in the dark."
+   "pic": "umbrella-raindrops-closeup",
+   "alt": "Raindrops on top of an open umbrella."
   },
   {
    "type": "case",
@@ -562,7 +563,7 @@
      "q": "Which part of the setting creates the problem?",
      "choices": [
       "The power goes out before Shabbos.",
-      "The Golds are away for Shabbos.",
+      "The Golds' stove is three blocks away.",
       "Mendy's family has no chicken to cook."
      ],
      "answer": "The power goes out before Shabbos.",
@@ -623,8 +624,8 @@
      "q": "How does the setting shape the families' choice for Shabbos?",
      "choices": [
       "The cold pushes them to share one warm house.",
-      "They each eat alone in the dark.",
-      "They go to a restaurant."
+      "They each eat alone by candlelight, in their own homes.",
+      "They eat the half-cooked chicken cold in the dark."
      ],
      "answer": "The cold pushes them to share one warm house.",
      "proof": [
@@ -664,14 +665,14 @@
    "pic": "core-c45-b5-ch12",
    "alt": "At sunset on a dock by the water, boys and men pull the rope of a big brass bell.",
    "picAfter": true,
-   "text": "The fog came in off the bay so thick that Reuven could not see the end of the dock. His grandfather's small boat was still out there, somewhere, with the engine trouble Zeidy had called about on the radio. The marina lights did nothing; the fog swallowed them.\n\nReuven ran to the shed and found the old brass bell. He began to ring it, slowly, every ten seconds, the way Zeidy had taught him. For half an hour nothing answered. Then, low and close, came the sound of oars. Zeidy's boat slid out of the gray and bumped the dock.\n\n\"I steered by your bell,\" he said. \"In fog, your ears are better than your eyes.\"",
+   "text": "The fog came in off the bay so thick that Reuven could not see the end of the dock. His grandfather's small boat was still out there, somewhere, with the engine trouble Zaidy had called about on the radio. The marina lights did nothing; the fog swallowed them.\n\nReuven ran to the shed and found the old brass bell. He began to ring it, slowly, every ten seconds, the way Zaidy had taught him. For half an hour nothing answered. Then, low and close, came the sound of oars. Zaidy's boat slid out of the gray and bumped the dock.\n\n\"I steered by your bell,\" he said. \"In fog, your ears are better than your eyes.\"",
    "asks": [
     {
-     "q": "Why is the fog so dangerous for Zeidy?",
+     "q": "Why is the fog so dangerous for Zaidy?",
      "choices": [
       "It hides the dock and the guiding lights.",
-      "It makes the water too cold to sail in.",
-      "It breaks his engine in the middle of the water."
+      "Zaidy's engine has trouble out on the water.",
+      "It keeps Reuven from finding the bell."
      ],
      "answer": "It hides the dock and the guiding lights.",
      "proof": [
@@ -684,7 +685,7 @@
      "q": "How does the setting shape Reuven's plan?",
      "choices": [
       "He guides the boat by sound.",
-      "He swims out to find the boat.",
+      "He turns up the marina lights.",
       "He waits inside until morning."
      ],
      "answer": "He guides the boat by sound.",
@@ -697,16 +698,31 @@
     {
      "q": "How does the ending show the plan worked?",
      "choices": [
-      "Zeidy found his way in by following the ringing.",
-      "The fog lifted all at once, and Zeidy saw the dock.",
+      "Zaidy found his way in by following the ringing.",
+      "The fog lifted all at once, and Zaidy saw the dock.",
       "The radio called for help."
      ],
-     "answer": "Zeidy found his way in by following the ringing.",
+     "answer": "Zaidy found his way in by following the ringing.",
      "proof": [
       "I steered by your bell,"
      ],
      "slot": "what",
      "label": "Effect?"
+    },
+    {
+     "q": "Why does Reuven ring a bell instead of using the marina lights?",
+     "choices": [
+      "A bell can be heard where a light cannot be seen.",
+      "Zaidy had taught him to ring it, so he did.",
+      "The marina lights were too dim to see from the shed."
+     ],
+     "answer": "A bell can be heard where a light cannot be seen.",
+     "proof": [
+      "The marina lights did nothing; the fog swallowed them.",
+      "In fog, your ears are better than your eyes."
+     ],
+     "slot": "who",
+     "label": "Choice?"
     }
    ]
   },
@@ -729,8 +745,8 @@
     "q": "What did the setting do to the twelve men?",
     "choices": [
      "Snow trapped them in the shul overnight.",
-     "The snow kept them home from shul all night.",
-     "The cold made them sick."
+     "The snow stopped them from walking to shul in the first place.",
+     "The Rav sent them home before the snow got worse."
     ],
     "answer": "Snow trapped them in the shul overnight.",
     "proof": [
@@ -744,7 +760,7 @@
     "choices": [
      "They made the shul their home.",
      "They walked home through the drifts anyway.",
-     "They locked the shul and left it empty."
+     "They went to a neighbor's house for the night."
     ],
     "answer": "They made the shul their home.",
     "proof": [
@@ -756,33 +772,33 @@
   ]
  },
  "pictures": {
-  "note": "Every screen has a picture. From the school art library: the old New York street (page 5), the steam engine (page 7), the Shabbos table (new story) and the bell on the dock (last story). New Pixabay photos (to add to the library) show the night, the fog and the things in the story: wet streets at night, a dark doorway, a gold pocket watch, the wide West, street lamps in fog, a bright lamp on a brick wall, handcuffs, a plain old sheet of paper (Jimmy's note), a brass compass (tip), a lit match (solved; not on the match page, so it does not give away that question) and a lantern (done). No photo shows the two men; the scenes with them are still on order (below).",
+  "note": "Every screen has a picture. From the school art library: night streets and doorways, a pocket watch, a steam engine (Baltimore's B&O), street lamps in fog, a bright lamp on a brick wall, a street lantern, a plain old sheet of paper (Yossi's note), a brass compass (tip), raindrops on an umbrella (solved), a lantern (done), the Shabbos table (new story) and the bell on the dock (last story). No photo shows the two men; the scenes with them are still on order (below).",
   "orders": [
    {
-    "id": "g7-twenty-doorway",
-    "mustShow": "New York about 1906, ten o'clock on a windy night: a tall policeman with a club on his beat slows beside a man leaning in the dark doorway of a closed hardware store; empty street, wet cobbles",
+    "id": "g7-promise-doorway",
+    "mustShow": "Baltimore about 9:45 on a windy night: a tall man in a yellow patrol vest with a flashlight slows beside a man leaning in the dark doorway of a closed shoe store, a suitcase at his feet; wet pavement, empty street (boys and men only, modest)",
     "band": "M68"
    },
    {
-    "id": "g7-twenty-match",
-    "mustShow": "Close-up in a dark doorway: a man strikes a match to read a gold pocket watch; the flame lights a square-jawed face with a small white scar near the right eyebrow",
+    "id": "g7-promise-flashlight",
+    "mustShow": "Close-up in a dark doorway: a man clicks on a small flashlight to read a pocket watch; the beam lights a square-jawed face with a small white scar near the right eyebrow",
     "band": "M68"
    },
    {
-    "id": "g7-twenty-glare",
-    "mustShow": "Night drizzle: two men in overcoats, arm in arm, stop under the bright lit windows of a corner drug store and turn to look at each other's faces",
+    "id": "g7-promise-glare",
+    "mustShow": "Night drizzle: two men in overcoats and black hats, arm in arm, stop under the bright windows of a corner kosher grocery and turn to look at each other's faces",
     "band": "M68"
    },
    {
-    "id": "g7-twenty-note",
-    "mustShow": "Under a lit shop window at night, a man in a fine coat reads a small folded note, his hand trembling; a tall man in a long overcoat waits beside him",
+    "id": "g7-promise-note",
+    "mustShow": "Under a lit shop window at night, a man in a fine coat reads a small folded note, his eyes wet; a tall young man in a long overcoat and hat waits beside him",
     "band": "M68"
    }
   ]
  },
  "credits": [
-  "Story: After Twenty Years by O. Henry (1906, public domain), adapted and lightly shortened in the Tashbar library (C68.ST6.01).",
-  "Pictures: Tashbar art library, made for Tashbar Baltimore with an AI image tool, owned by the school; moon, snowy tree and steam engine: art library photos."
+  "Story: The Promise at Berel's (Tashbar original, written for this lesson; it replaces the old adapted classic).",
+  "Pictures: Tashbar art library, made for Tashbar Baltimore with an AI image tool, owned by the school; night street, lamp, rain and train photos: art library photos."
  ],
  "reviewGame": {
   "decision": "skill pack",
@@ -806,7 +822,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 6, 13 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, tonight's date said as a conclusion.",
-   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
+   "15 Dec 2026 must-fix round: the secular classic (After Twenty Years) was replaced by a new original frum story, The Promise at Berel's, with every question, choice, proof, hint, twin and the because scene rewritten; quarter-to-ten time fixed; suspicion proof needs both sentences; silly decoys replaced; a setting-changes-choice question added to the last case."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -852,7 +869,7 @@
     "ok": "yes"
    },
    {
-    "q": "According to Zeidy, how do the two places shape people?",
+    "q": "According to Zaidy, how do the two places shape people?",
     "ok": "yes"
    },
    {
@@ -924,7 +941,7 @@
     "ok": "yes"
    },
    {
-    "q": "Why is the fog so dangerous for Zeidy?",
+    "q": "Why is the fog so dangerous for Zaidy?",
     "ok": "yes"
    },
    {

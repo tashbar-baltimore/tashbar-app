@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0001",
   "version": 8,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.COMP.L03.05",
    "title": "Who, What, Where, When",
@@ -22,7 +22,10 @@
   "lastChanged": "2026-12-14",
   "whyV3": "v2 was turned down by the user on first play: tasks about the method (“tap the word holding”), no pictures, no excitement, too much text on one screen.",
   "whyV4": "v3 (drawn pictures, 114 words) was judged too simple and too quick by the user: most questions could be answered by matching a word.",
-  "whyV6": "Outside audit Part C: a new Unit 1 decodable mystery (no air/are/ear words, at most 20 words a page and 8 a sentence) replaces the Bear book."
+  "whyV6": "Outside audit Part C: a new Unit 1 decodable mystery (no air/are/ear words, at most 20 words a page and 8 a sentence) replaces the Bear book.",
+  "playedVersion": 8,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can find who, what, where and when in a story, even when it says he or it."
@@ -599,31 +602,28 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 7,
+  "scoredVersion": 8,
   "date": "2026-12-15",
-  "notes": "Clear he/it/who/what/where/when moves and a fun mystery; last case now covers all four parts. Only blocker: the build-it proof tile does not show who holds the cupcake.",
+  "notes": "Clear he/it/who/what/where/when moves in a fun mystery; build-it proof now names Abba with the plate. Practice is tap-the-answer with proof, so the one choice screen is the build-it.",
   "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "Who took the pink cupcake? Say it with proof.",
-    "ok": "no",
-    "note": "[16] Right proof tile 'On it was the pink cupcake!' alone does not name Abba (or who holds the plate)."
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 16 (build it): change the right proof tile to 'Abba came in. He had a plate in his hand. On it was the pink cupcake!' (or add 'Abba came in.' as a second required tile) so the proof alone shows Abba has the cupcake."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 13: 'He is sick' could be read as Abba; add 'Zeidy is sick in bed' wording to the text.",
-   "Scenes 3-5: many answers are typed one-word finds; fine as warm-ups but keep at most two.",
-   "Last case pictures are shown after answering; good."
+   "Tomorrow's case tests only what and where; add a who or when ask so it covers more of the I can.",
+   "Hook picture shows Hop peeking before the clue pages; fine, but a plain plate would keep the mystery.",
+   "Tip example for what is thin; add one real sentence example."
   ],
   "fixedAfterScoring": [
    "Case and check texts at most 20 words.",

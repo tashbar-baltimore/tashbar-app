@@ -8,7 +8,7 @@
   "title": "Who took the pink cupcake? Who, what, where, when",
   "from1": "READ.COMP.L03.05 “Who, What, Where, When”",
   "version": 8,
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (Witness Notes), not built",
   "ready": "",
   "summary": "He reads a new short Grade 2 mystery, The Pink Cupcake, as a detective. Every page is decodable for Unit 1 (at most 20 words a page, 8 a sentence). He answers who, what, where and when, and proves each answer from the page, often by working out who “he” or “it” is.",
@@ -1426,7 +1426,7 @@
   "title": "Retell It: the whole story and its lesson",
   "from1": "READ.LIT.L03.01 “Retell It”",
   "version": 5,
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-15",
   "summary": "Grade 2 step of the “Lesson of the story” ladder. He rereads the whole book Shaul Can Draw (13 short pages, its own pictures) and fills a retell card: First, Then, At the end, Lesson. Each question is pick and prove: choose the answer in other words, then tap the words that prove it. Then he retells a new short story with help, and one he has never seen, alone.",
@@ -3183,13 +3183,13 @@
   "grade": "7",
   "unit": "Grade 7 · Characters, setting and plot",
   "kind": "Story Case",
-  "title": "Setting File: After Twenty Years",
+  "title": "Setting File: The Promise at Berel's",
   "from1": "New for 2.0: fills a gap (1.0 has no lesson for this skill in this grade)",
-  "version": 3,
+  "version": "4",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
-  "summary": "Story Case on how setting shapes the characters and the plot (RL.7.3). He reads O. Henry's After Twenty Years (adapted, public domain, in the library): on a dark, rainy New York night a man waits in a doorway for the friend he left twenty years ago. He proves how the dark, the match, the rain and the bright corner light decide what happens. He fills Setting, Effect and Choice, then a new story with help (a blackout Shabbos) and one alone (a fog bell).",
+  "summary": "Story Case on how setting shapes the characters and the plot (RL.7.3). He reads a new original story, The Promise at Berel's: on a dark, rainy Baltimore night a man waits in a doorway for the friend he left twenty years ago. He proves how the dark, the flashlight, the rain and the bright corner light decide what happens. He fills Setting, Effect and Choice, then a new story with help (a blackout Shabbos) and one alone (a fog bell).",
   "changes": [
    "New lesson: 1.0's only Grade 7 lesson near this skill (Long Story Coach) teaches reading stamina, not setting and plot.",
    "A whole classic short story read page by page (11 pages, about 1,290 words).",
@@ -3203,20 +3203,20 @@
    "v2: a build-the-because scene before The setting decided the story: how the dark street let Jimmy know Bob, with Jimmy's note as proof.",
    "v2: hook cut to 40 words or fewer; wrong choices lengthened so the right choice is not the longest most of the time; tonight's date said as a conclusion.",
    "v2: the match-light proof's second part is now the face details the light shows (with keen eyes, and a little white scar); the play test could not tap 'square-jawed'.",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v4: fresh-review must-fixes applied: the secular classic was replaced by a new original story, The Promise at Berel's (frum Baltimore, boys and men; a man waits in a dark doorway for his old friend); every question, choice, proof, hint, twin and the because scene rewritten to it; time contradiction gone; suspicion proof now needs both sentences; silly decoys replaced; a setting-changes-choice question added to the last case; new pictures on order"
   ],
   "kept": [
-   "Grade 7 place on the reading path.",
-   "A real public-domain classic already in the library (C68.ST6.01)."
+   "Grade 7 place on the reading path."
   ],
   "open": [
    "This is a NEW lesson: 1.0 has no lesson for this skill in this grade, so there is no 1.0 screen to compare.",
    "The new case, last story and tomorrow's story were written for this lesson; a reviewer should read them for fairness and fit.",
-   "The story is a crime story with a twist (a wanted man is arrested). It is in the school library, but a reviewer should confirm it fits Grade 7.",
    "C68.ST6.01 is labeled Grade 6 in the library; it is used here for Grade 7 because the setting work is harder. If a Grade 6 lesson later uses it, pick one.",
    "No pictures were made for this story. The pages use loose library art (moon at night, an old New York street, a steam engine, rain at dusk, a note on a table). Orders: g7-twenty-doorway, g7-twenty-match, g7-twenty-glare, g7-twenty-note.",
    "The checker warns about some long sentences; they are O. Henry's own.",
-   "Grade 6-8 typed sentence: waits on a player change."
+   "Grade 6-8 typed sentence: waits on a player change.",
+   "The story is brand new (a Tashbar original written 15 Dec 2026): a fresh reviewer should read it for fairness and fit. Four pictures of the two men are on order (g7-promise-doorway, -flashlight, -glare, -note)."
   ],
   "before": {
    "teach": {
@@ -3466,7 +3466,7 @@
   "title": "How They See It: one event, different eyes",
   "from1": "New for 2.0 (1.0 has no Grade 2 point-of-view lesson)",
   "version": 5,
-  "lessonStatus": "DRAFT, not reviewed",
+  "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-15",
   "summary": "Grade 2 step of the “Point of view” ladder, new for 2.0. He reads the whole library book The Robot Rabbit (13 short pages, its own pictures). Abba, Shmuli, Dov and Rabbi Gold each see the show-and-tell trouble in a different way, and he fills a “How they see it” card. Each question is pick and prove: choose the view in other words, then tap what the character says or does that shows it. Then a new snow-day story with help, and a hatching-egg story alone.",
@@ -5912,7 +5912,7 @@
   "kind": "Story Case",
   "title": "Clue Spotter: find what a word means from the clues around it",
   "from1": "READ.VOC.L03.04 “Clue Spotter”",
-  "version": 5,
+  "version": 6,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -5933,7 +5933,8 @@
    "v2: pictures that showed an answer (the flashlight, the flopped tent, the sunrise, Eli asleep) now show after he answers.",
    "v2: Watch me (ancient, blazing), the market story, the last story and tomorrow's story each cut to 20 words or fewer; hook cut to 20 words; wrong choices about things on their own page; right choices never copied from the proof.",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v5: second-review must-fix: \"huge\" now proved by \"It was bigger than his head!\"."
+   "v5: second-review must-fix: \"huge\" now proved by \"It was bigger than his head!\".",
+   "v6: third-review must-fix: thumping/pounding proofs take the sound words and the sentence; huge hints fixed."
   ],
   "kept": [
    "The same skill and path place (210).",

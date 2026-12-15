@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0009",
   "version": 5,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "2",
   "unit": "Grade 2 · Unit 1 Story Detectives",
@@ -20,7 +20,10 @@
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
   },
-  "whyV2": "Outside audit upgrade: Grade 2 decodable text (at most 20 words a page, 8 a sentence), twins, because scene, review page."
+  "whyV2": "Outside audit upgrade: Grade 2 decodable text (at most 20 words a page, 8 a sentence), twins, because scene, review page.",
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can retell a whole story in order, the beginning, the middle and the end, skip the small details, and say the lesson it teaches.",
@@ -792,18 +795,18 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 4,
+  "g5_noConfusion": 3,
   "g6_flow": 4,
   "g7_realTeaching": 4,
-  "g8_fairContent": 3,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
-  "notes": "Good retell flow with trouble, middle, end, lesson and detail-skipping. One wrong proof tile uses a fact (claws, hawk) not in the text.",
+  "notes": "Good retell flow with real text and a solid last case. The tip says the end fixes the trouble, but this book's first trouble (the ball) is fixed in the middle.",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -923,13 +926,13 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 18 (build it): wrong proof tile 'It had long wings and sharp claws.' is not in the text (the book says 'long wings and a sharp beak') and its reason says 'hawk'. Change to 'It had long wings and a sharp beak.' and 'a small detail about the bird'."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 18: right proof 'We will help you' shows helping but not 'new boy'; consider a tile 'Now Shaul plays with them.'",
-   "Last case has no 'middle' ask (tomorrow does); consider adding one.",
-   "Scene 12/15: 'the middle'/'the end' are asked of single pages; say 'in this part'."
+   "Scene 1 vs the book: tip says End = how the trouble is fixed, but the ball trouble is solved in scene 12 and the end fixes a new one (Shaul cannot kick). Say End = how the story finishes.",
+   "Scene 16 and the because scene: wrong lesson choices 'Throw a ball over a wall' and 'Never kick a ball too hard' are weak; use mix-ups from the text, e.g. 'Draw a bird on a path'.",
+   "Scene 14: 'They tell him he can not play' contradicts Dov's line at once; use a tempting wrong choice such as 'They tell him to wait a day'.",
+   "Scene 10 wrong choice 'the boy next door can draw well' is not on the page; Scene 15 choices start with He with no name.",
+   "Scene 7 wrong choices (go over / stand on the wall) are weak."
   ],
   "fixedAfterScoring": [
    "15 Dec 2026 (v2): every book page cut to at most 20 words and 8 a sentence; page 4 (the wall) split into two pages, same picture.",

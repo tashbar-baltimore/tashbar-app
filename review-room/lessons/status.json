@@ -1,21 +1,19 @@
 {
- "checked": "2026-12-15T04:32:31.561Z",
+ "checked": "2026-12-15T04:39:25.814Z",
  "checker": "build-kit/check-lesson.js",
- "ready": 5,
- "drafts": 43,
+ "ready": 8,
+ "drafts": 40,
  "lessons": [
   {
    "job": "T-0001",
    "title": "Who took the pink cupcake? Who, what, where, when",
    "room": "prove-a",
-   "version": 7,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "version": 8,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0002",
@@ -117,12 +115,12 @@
    "job": "T-0009",
    "title": "Retell It: the whole story and its lesson",
    "room": "theme",
-   "version": 4,
+   "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0010",
@@ -261,13 +259,11 @@
   },
   {
    "job": "T-0021",
-   "title": "Setting File: After Twenty Years",
+   "title": "Setting File: The Promise at Berel's",
    "room": "chars",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -289,12 +285,12 @@
    "job": "T-0023",
    "title": "How They See It: one event, different eyes",
    "room": "pov",
-   "version": 4,
+   "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0024",
@@ -488,11 +484,9 @@
    "job": "T-0044",
    "title": "Clue Spotter: find what a word means from the clues around it",
    "room": "words",
-   "version": 4,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 6,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -572,10 +566,8 @@
    "title": "Signal Words: how the moon article is built",
    "room": "words",
    "version": 3,
-   "fails": 1,
-   "failRules": [
-    "audit-twins"
-   ],
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -584,11 +576,9 @@
    "job": "T-0052",
    "title": "Clarify It: get unstuck in a letter from camp",
    "room": "words",
-   "version": 2,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
