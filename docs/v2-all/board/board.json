@@ -1,0 +1,685 @@
+[
+ {
+  "subject": "Reading, Grades 2-8",
+  "strands": [
+   {
+    "name": "Prove it with the text, Grades 2–4",
+    "note": "Reading Review Room (the plan for 2.0 reading). Second half: a key-word round in The Word Tower, or the game named on the lesson.",
+    "kind": "R",
+    "lessons": "auto: review-room/lessons",
+    "games": [
+     {
+      "row": "G-E1W",
+      "name": "The Word Tower",
+      "skills": "READ.VOC, sight words, word parts, key words",
+      "status": "live (newest look on a branch)",
+      "note": "Some pictures are the live look, some the newer look.",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Prove it with the text, Grades 5–8",
+    "note": "Reading Review Room (the plan for 2.0 reading). Second half: a key-word round in The Word Tower, or the game named on the lesson.",
+    "kind": "R",
+    "lessons": "auto: review-room/lessons",
+    "games": [
+     {
+      "row": "G-E1W",
+      "name": "The Word Tower",
+      "skills": "READ.VOC, sight words, word parts, key words",
+      "status": "live (newest look on a branch)",
+      "note": "Some pictures are the live look, some the newer look.",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Main idea, summary and theme",
+    "note": "Reading Review Room (the plan for 2.0 reading). Second half: a key-word round in The Word Tower, or the game named on the lesson.",
+    "kind": "R",
+    "lessons": "auto: review-room/lessons",
+    "games": [
+     {
+      "row": "G-E1W",
+      "name": "The Word Tower",
+      "skills": "READ.VOC, sight words, word parts, key words",
+      "status": "live (newest look on a branch)",
+      "note": "Some pictures are the live look, some the newer look.",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Characters, setting and plot",
+    "note": "Reading Review Room (the plan for 2.0 reading). Second half: a key-word round in The Word Tower, or the game named on the lesson.",
+    "kind": "R",
+    "lessons": "auto: review-room/lessons",
+    "games": [
+     {
+      "row": "G-E1W",
+      "name": "The Word Tower",
+      "skills": "READ.VOC, sight words, word parts, key words",
+      "status": "live (newest look on a branch)",
+      "note": "Some pictures are the live look, some the newer look.",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Point of view and author",
+    "note": "Reading Review Room (the plan for 2.0 reading). Second half: a key-word round in The Word Tower, or the game named on the lesson.",
+    "kind": "R",
+    "lessons": "auto: review-room/lessons",
+    "games": [
+     {
+      "row": "G-E1W",
+      "name": "The Word Tower",
+      "skills": "READ.VOC, sight words, word parts, key words",
+      "status": "live (newest look on a branch)",
+      "note": "Some pictures are the live look, some the newer look.",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "How texts are built",
+    "note": "Reading Review Room (the plan for 2.0 reading). Second half: a key-word round in The Word Tower, or the game named on the lesson.",
+    "kind": "R",
+    "lessons": "auto: review-room/lessons",
+    "games": [
+     {
+      "row": "G-E1W",
+      "name": "The Word Tower",
+      "skills": "READ.VOC, sight words, word parts, key words",
+      "status": "live (newest look on a branch)",
+      "note": "Some pictures are the live look, some the newer look.",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Comparing texts and arguments",
+    "note": "Reading Review Room (the plan for 2.0 reading). Second half: a key-word round in The Word Tower, or the game named on the lesson.",
+    "kind": "R",
+    "lessons": "auto: review-room/lessons",
+    "games": [
+     {
+      "row": "G-E1W",
+      "name": "The Word Tower",
+      "skills": "READ.VOC, sight words, word parts, key words",
+      "status": "live (newest look on a branch)",
+      "note": "Some pictures are the live look, some the newer look.",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Words and language",
+    "note": "Reading Review Room (the plan for 2.0 reading). Second half: a key-word round in The Word Tower, or the game named on the lesson.",
+    "kind": "R",
+    "lessons": "auto: review-room/lessons",
+    "games": [
+     {
+      "row": "G-E1W",
+      "name": "The Word Tower",
+      "skills": "READ.VOC, sight words, word parts, key words",
+      "status": "live (newest look on a branch)",
+      "note": "Some pictures are the live look, some the newer look.",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "The Grade 2 \"Why?\" lesson (the 6-step sample you shaped)",
+    "note": "To be rebuilt on the 2.0 lesson engine in the Review Rooms (job A8b).",
+    "kind": "U",
+    "lessons": [
+     "/reading/why.html"
+    ],
+    "games": [
+     {
+      "row": "G-E1W",
+      "name": "The Word Tower",
+      "skills": "READ.VOC, sight words, word parts, key words",
+      "status": "live (newest look on a branch)",
+      "note": "Some pictures are the live look, some the newer look.",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Phonics",
+    "note": "No Grades 2-8 phonics lessons in 2.0 yet.",
+    "kind": "U",
+    "lessons": [],
+    "games": [
+     {
+      "row": "G-E2",
+      "name": "Snowline",
+      "skills": "READ.PA, READ.PHON",
+      "status": "in progress (gate 1 passed)",
+      "note": "",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Grammar",
+    "note": "No 2.0 grammar lessons yet.",
+    "kind": "U",
+    "lessons": [],
+    "games": [
+     {
+      "row": "G-E3",
+      "name": "The Switch Yard",
+      "skills": "LANG.GRAM",
+      "status": "in progress (gate 1 passed; 30-second sample built)",
+      "note": "",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Capitals, punctuation, usage",
+    "note": "No 2.0 lessons yet; the writing lessons will feed it their sentences.",
+    "kind": "U",
+    "lessons": [],
+    "games": [
+     {
+      "row": "G-E4",
+      "name": "The Case Files",
+      "skills": "LANG.MECH, LANG.USE, LANG.SENT",
+      "status": "in progress (gate 1 passed)",
+      "note": "",
+      "page": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "subject": "Math, Grades 2-3",
+  "strands": [
+   {
+    "name": "Facts: add, subtract, times, divide",
+    "note": "Learn the fact strategy in the lesson; make it fast in the game.",
+    "kind": "M",
+    "lessons": [
+     "/g2-math/add1.html",
+     "/g2-math/add2.html",
+     "/g2-math/add3.html",
+     "/g2-math/sub1.html",
+     "/g3-math/times1.html",
+     "/g3-math/times2.html",
+     "/g3-math/times3.html",
+     "/g3-math/times4.html",
+     "/g3-math/div1.html",
+     "/g3-math/div2.html"
+    ],
+    "games": [
+     {
+      "row": "G-E1G",
+      "name": "The Sky Bridges",
+      "skills": "MATH.OPS facts and mental math (+, -, x, /)",
+      "status": "live (newest look is on a branch, not yet live)",
+      "note": "Pictures from the newest look (not live yet).",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Place value and big numbers",
+    "note": "",
+    "kind": "M",
+    "lessons": [
+     "/g2-math/pv1.html",
+     "/g2-math/pv2.html",
+     "/g2-math/pv3.html",
+     "/g2-math/pv4.html",
+     "/g2-math/add4.html",
+     "/g2-math/sub2.html",
+     "/g2-math/num1.html",
+     "/g2-math/num2.html",
+     "/g3-math/times5.html"
+    ],
+    "games": [
+     {
+      "row": "G-E5",
+      "name": "The Builders' Yard",
+      "skills": "MATH.PV place value, multi-digit add and subtract, MATH.FRAC, area",
+      "status": "in progress (gate 1 passed; sample built)",
+      "note": "",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Fractions",
+    "note": "",
+    "kind": "M",
+    "lessons": [
+     "/g2-math/frac1.html",
+     "/g3-math/frac3e.html",
+     "/g3-math/frac3a.html",
+     "/g3-math/frac3b.html",
+     "/g3-math/frac3c.html",
+     "/g3-math/frac3d.html"
+    ],
+    "games": [
+     {
+      "row": "G-E5",
+      "name": "The Builders' Yard",
+      "skills": "MATH.PV place value, multi-digit add and subtract, MATH.FRAC, area",
+      "status": "in progress (gate 1 passed; sample built)",
+      "note": "",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Number line, rounding, patterns",
+    "note": "",
+    "kind": "M",
+    "lessons": [
+     "/g3-math/est1.html",
+     "/g3-math/est2.html",
+     "/g3-math/pat1.html"
+    ],
+    "games": [
+     {
+      "row": "G-E1X",
+      "name": "The Harbour Pilot",
+      "skills": "MATH.NUM decimals, place value x10/100/1000, fraction to decimal",
+      "status": "in progress (gate 1 passed; working look on the kit)",
+      "note": "",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Measurement: length, money, time",
+    "note": "",
+    "kind": "M",
+    "lessons": [
+     "/g2-math/len1.html",
+     "/g2-math/len2.html",
+     "/g2-math/money1.html",
+     "/g2-math/money2.html",
+     "/g2-math/time1.html"
+    ],
+    "games": [
+     {
+      "row": "C-MEAS",
+      "name": "Measurement game",
+      "skills": "MATH.MEAS",
+      "status": "not started yet",
+      "note": "No game yet.",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Shapes and graphs",
+    "note": "",
+    "kind": "M",
+    "lessons": [
+     "/g2-math/geo1.html",
+     "/g2-math/data1.html"
+    ],
+    "games": [
+     {
+      "row": "C-GEO",
+      "name": "Shapes and graphs game",
+      "skills": "MATH.GEO, MATH.STAT",
+      "status": "not started yet",
+      "note": "No game yet.",
+      "page": ""
+     }
+    ]
+   },
+   {
+    "name": "Word problems",
+    "note": "Thinking lessons: the lesson is the whole job.",
+    "kind": "M",
+    "lessons": [
+     "/g2-math/word1.html",
+     "/g2-math/word2.html",
+     "/g3-math/word3.html"
+    ],
+    "games": []
+   }
+  ]
+ },
+ {
+  "subject": "Kodesh",
+  "strands": [
+   {
+    "name": "Chumash: shorashim, milim, prefixes, trop, pasuk, timeline",
+    "note": "Built before the lesson engine; moves onto it (job A9).",
+    "kind": "U",
+    "lessons": [
+     "/kodesh/index.html",
+     "/kodesh/milim/index.html",
+     "/kodesh/pasuk/index.html",
+     "/kodesh/prefixes/index.html",
+     "/kodesh/shorashim/index.html",
+     "/kodesh/stop-signs/index.html",
+     "/kodesh/timeline/index.html",
+     "/lab/index.html"
+    ],
+    "games": [
+     {
+      "row": "G-K2",
+      "name": "The Star Chart",
+      "skills": "LK Hebrew reading: first words, hook letters (Kodesh)",
+      "status": "paused (core skills first)",
+      "note": "",
+      "page": ""
+     },
+     {
+      "row": "G-K3",
+      "name": "Midbar Dash",
+      "skills": "LK.KRI kriyah",
+      "status": "none to show",
+      "note": "No pictures yet: the game is on pull request #925.",
+      "page": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "subject": "Other games (paused by the HoS)",
+  "strands": [
+   {
+    "name": "Science and social studies",
+    "note": "",
+    "kind": "U",
+    "lessons": [],
+    "games": [
+     {
+      "row": "G-E6",
+      "name": "The Map Tower",
+      "skills": "SS maps: directions, symbols, map keys (social studies)",
+      "status": "paused (core skills first)",
+      "note": "",
+      "page": ""
+     },
+     {
+      "row": "G-E7",
+      "name": "The Sky Garden",
+      "skills": "SCI.SKY, LAND, PLANT, MATT (science)",
+      "status": "paused (core skills first)",
+      "note": "",
+      "page": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "subject": "Left for later: Kindergarten and Grade 1 (HoS: K-2 another time)",
+  "strands": [
+   {
+    "name": "Kindergarten Numbers",
+    "note": "",
+    "kind": "U",
+    "lessons": [
+     "/k-numbers/beads.html",
+     "/k-numbers/down.html",
+     "/k-numbers/fingers.html",
+     "/k-numbers/giveme.html",
+     "/k-numbers/grad-chant.html",
+     "/k-numbers/grad-mixed.html",
+     "/k-numbers/jump.html",
+     "/k-numbers/match.html",
+     "/k-numbers/mistake.html",
+     "/k-numbers/mixup.html",
+     "/k-numbers/next.html",
+     "/k-numbers/peek.html",
+     "/k-numbers/skip.html",
+     "/k-numbers/tenframe.html",
+     "/k-numbers/trace.html",
+     "/k-numbers/twice.html",
+     "/k-numbers/check1.html",
+     "/k-numbers/grad-parade1.html",
+     "/k-numbers/opener1.html",
+     "/k-numbers/check2.html",
+     "/k-numbers/grad-parade2.html",
+     "/k-numbers/opener2.html",
+     "/k-numbers/check3.html",
+     "/k-numbers/count3.html",
+     "/k-numbers/opener3.html",
+     "/k-numbers/review3.html",
+     "/k-numbers/check4.html",
+     "/k-numbers/match4.html",
+     "/k-numbers/mistake4.html",
+     "/k-numbers/opener4.html",
+     "/k-numbers/review4.html",
+     "/k-numbers/trace4.html",
+     "/k-numbers/zero4.html",
+     "/k-numbers/check5.html",
+     "/k-numbers/frame5.html",
+     "/k-numbers/hands5.html",
+     "/k-numbers/mistake5.html",
+     "/k-numbers/opener5.html",
+     "/k-numbers/review5.html",
+     "/k-numbers/check6.html",
+     "/k-numbers/mistake6.html",
+     "/k-numbers/opener6.html",
+     "/k-numbers/race6.html",
+     "/k-numbers/review6.html",
+     "/k-numbers/steps6.html",
+     "/k-numbers/where6.html",
+     "/k-numbers/build7.html",
+     "/k-numbers/check7.html",
+     "/k-numbers/mistake7.html",
+     "/k-numbers/more7.html",
+     "/k-numbers/opener7.html",
+     "/k-numbers/pairs7.html",
+     "/k-numbers/review7.html",
+     "/k-numbers/seesaw7.html",
+     "/k-numbers/bond8.html",
+     "/k-numbers/check8.html",
+     "/k-numbers/hide8.html",
+     "/k-numbers/mistake8.html",
+     "/k-numbers/opener8.html",
+     "/k-numbers/review8.html",
+     "/k-numbers/shake8.html",
+     "/k-numbers/check9.html",
+     "/k-numbers/hide9.html",
+     "/k-numbers/mistake9.html",
+     "/k-numbers/opener9.html",
+     "/k-numbers/review9.html",
+     "/k-numbers/shake9.html",
+     "/k-numbers/split9.html",
+     "/k-numbers/check10.html",
+     "/k-numbers/cherry10.html",
+     "/k-numbers/fill10.html",
+     "/k-numbers/mistake10.html",
+     "/k-numbers/opener10.html",
+     "/k-numbers/pairs10.html",
+     "/k-numbers/review10.html",
+     "/k-numbers/check11.html",
+     "/k-numbers/facts11.html",
+     "/k-numbers/join11.html",
+     "/k-numbers/mistake11.html",
+     "/k-numbers/opener11.html",
+     "/k-numbers/review11.html",
+     "/k-numbers/signs11.html",
+     "/k-numbers/takeaway11.html",
+     "/k-numbers/check12.html",
+     "/k-numbers/hop12.html",
+     "/k-numbers/mistake12.html",
+     "/k-numbers/opener12.html",
+     "/k-numbers/review12.html",
+     "/k-numbers/story12.html",
+     "/k-numbers/tenadd12.html",
+     "/k-numbers/build13.html",
+     "/k-numbers/bundle13.html",
+     "/k-numbers/check13.html",
+     "/k-numbers/mistake13.html",
+     "/k-numbers/opener13.html",
+     "/k-numbers/race13.html",
+     "/k-numbers/review13.html",
+     "/k-numbers/trace13.html",
+     "/k-numbers/chart14.html",
+     "/k-numbers/check14.html",
+     "/k-numbers/hop14.html",
+     "/k-numbers/mistake14.html",
+     "/k-numbers/opener14.html",
+     "/k-numbers/review14.html",
+     "/k-numbers/tens14.html",
+     "/k-numbers/meet45.html",
+     "/k-numbers/meet123.html"
+    ],
+    "games": []
+   },
+   {
+    "name": "Kindergarten Shapes",
+    "note": "",
+    "kind": "U",
+    "lessons": [
+     "/k-shapes/big-and-small.html",
+     "/k-shapes/build-shapes.html",
+     "/k-shapes/copy-and-sing.html",
+     "/k-shapes/count-corners.html",
+     "/k-shapes/find-circles.html",
+     "/k-shapes/find-hexagons.html",
+     "/k-shapes/find-rectangles.html",
+     "/k-shapes/find-squares.html",
+     "/k-shapes/find-triangles.html",
+     "/k-shapes/fix-shape.html",
+     "/k-shapes/fix-the-pattern.html",
+     "/k-shapes/flat-or-solid.html",
+     "/k-shapes/graduation.html",
+     "/k-shapes/heavy-and-light.html",
+     "/k-shapes/line-them-up.html",
+     "/k-shapes/mystery-shape.html",
+     "/k-shapes/pattern-train.html",
+     "/k-shapes/shape-party-1.html",
+     "/k-shapes/shape-party-2.html",
+     "/k-shapes/shape-party-3.html",
+     "/k-shapes/shape-sorter.html",
+     "/k-shapes/solid-shapes.html",
+     "/k-shapes/sort-colors.html",
+     "/k-shapes/what-comes-next.html",
+     "/k-shapes/where-is-it.html"
+    ],
+    "games": []
+   },
+   {
+    "name": "Kindergarten ABC",
+    "note": "",
+    "kind": "U",
+    "lessons": [
+     "/k-abc/index.html",
+     "/k-abc/learn.html",
+     "/k-abc/meet-s.html",
+     "/k-abc/play.html"
+    ],
+    "games": []
+   },
+   {
+    "name": "Kindergarten Kriyah",
+    "note": "",
+    "kind": "U",
+    "lessons": [
+     "/k-kriyah/play.html?g=u1g0",
+     "/k-kriyah/play.html?g=u1g1",
+     "/k-kriyah/play.html?g=u1g2",
+     "/k-kriyah/play.html?g=u1g3",
+     "/k-kriyah/play.html?g=u1g4",
+     "/k-kriyah/play.html?g=u1g5",
+     "/k-kriyah/play.html?g=u1g6",
+     "/k-kriyah/play.html?g=u2g0",
+     "/k-kriyah/play.html?g=u2g1",
+     "/k-kriyah/play.html?g=u2g2",
+     "/k-kriyah/play.html?g=u2g3",
+     "/k-kriyah/play.html?g=u2g4",
+     "/k-kriyah/play.html?g=u2g5",
+     "/k-kriyah/play.html?g=u2g6",
+     "/k-kriyah/play.html?g=u2g7",
+     "/k-kriyah/play.html?g=u3g0",
+     "/k-kriyah/play.html?g=u3g1",
+     "/k-kriyah/play.html?g=u3g2",
+     "/k-kriyah/play.html?g=u3g3",
+     "/k-kriyah/play.html?g=u3g4",
+     "/k-kriyah/play.html?g=u3g5",
+     "/k-kriyah/play.html?g=u3g6",
+     "/k-kriyah/play.html?g=u3g7",
+     "/k-kriyah/play.html?g=u4g0",
+     "/k-kriyah/play.html?g=u4g1",
+     "/k-kriyah/play.html?g=u4g2",
+     "/k-kriyah/play.html?g=u4g3",
+     "/k-kriyah/play.html?g=u4g4",
+     "/k-kriyah/play.html?g=u4g5",
+     "/k-kriyah/play.html?g=u4g6",
+     "/k-kriyah/play.html?g=u4g7",
+     "/k-kriyah/play.html?g=u5g0",
+     "/k-kriyah/play.html?g=u5g1",
+     "/k-kriyah/play.html?g=u5g2",
+     "/k-kriyah/play.html?g=u5g3",
+     "/k-kriyah/play.html?g=u5g4",
+     "/k-kriyah/play.html?g=u5g5",
+     "/k-kriyah/play.html?g=u5g6",
+     "/k-kriyah/play.html?g=u5g7",
+     "/k-kriyah/play.html?g=u6g0",
+     "/k-kriyah/play.html?g=u6g1",
+     "/k-kriyah/play.html?g=u6g2",
+     "/k-kriyah/play.html?g=u6g3",
+     "/k-kriyah/play.html?g=u6g4",
+     "/k-kriyah/play.html?g=u6g5",
+     "/k-kriyah/play.html?g=u6g6",
+     "/k-kriyah/play.html?g=u6g7",
+     "/k-kriyah/play.html?g=u7g0",
+     "/k-kriyah/play.html?g=u7g1",
+     "/k-kriyah/play.html?g=u7g2",
+     "/k-kriyah/play.html?g=u7g3",
+     "/k-kriyah/play.html?g=u7g4",
+     "/k-kriyah/play.html?g=u7g5",
+     "/k-kriyah/play.html?g=u7g6",
+     "/k-kriyah/play.html?g=u7g7",
+     "/k-kriyah/play.html?g=u8g0",
+     "/k-kriyah/play.html?g=u8g1",
+     "/k-kriyah/play.html?g=u8g2",
+     "/k-kriyah/play.html?g=u8g3",
+     "/k-kriyah/play.html?g=u8g4",
+     "/k-kriyah/play.html?g=u8g5",
+     "/k-kriyah/play.html?g=u8g6",
+     "/k-kriyah/play.html?g=u8g7",
+     "/k-kriyah/play.html?g=u9g0",
+     "/k-kriyah/play.html?g=u9g1",
+     "/k-kriyah/play.html?g=u9g2",
+     "/k-kriyah/play.html?g=u9g3",
+     "/k-kriyah/play.html?g=u9g4",
+     "/k-kriyah/play.html?g=u9g5",
+     "/k-kriyah/play.html?g=u9g6",
+     "/k-kriyah/play.html?g=u9g7",
+     "/k-kriyah/play.html?g=u10g0",
+     "/k-kriyah/play.html?g=u10g1",
+     "/k-kriyah/play.html?g=u10g2",
+     "/k-kriyah/play.html?g=u10g3",
+     "/k-kriyah/play.html?g=u10g4",
+     "/k-kriyah/play.html?g=u10g5",
+     "/k-kriyah/play.html?g=u10g6",
+     "/k-kriyah/play.html?g=u10g7",
+     "/k-kriyah/play.html?g=u10g8"
+    ],
+    "games": []
+   },
+   {
+    "name": "Grade 1 Math",
+    "note": "",
+    "kind": "U",
+    "lessons": [
+     "/g1-math/index.html",
+     "/g1-math/unit1.html",
+     "/g1-math/unit2.html"
+    ],
+    "games": []
+   }
+  ]
+ }
+]

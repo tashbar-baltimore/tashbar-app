@@ -151,6 +151,23 @@ SUBJECTS = [
  ]),
 ]
 
+BOARD = S + '/v2all/docs/v2-all/board/board.json'
+def gdef(g):
+    return {'row': g.get('row'), 'name': g.get('name'), 'skills': g.get('skills'), 'status': g.get('status'), 'note': g.get('note', ''), 'page': g.get('page', '')}
+if os.environ.get('DUMP'):
+    out = []
+    for subj, strands in SUBJECTS:
+        out.append({'subject': subj, 'strands': [{'name': n, 'note': note, 'kind': k, 'lessons': (learn if k != 'R' else 'auto: review-room/lessons'), 'games': [gdef(g) for g in play]} for n, note, k, learn, play in strands]})
+    json.dump(out, open(BOARD, 'w'), indent=1, ensure_ascii=False); print('dumped'); sys.exit(0)
+if os.path.exists(BOARD):
+    B = json.load(open(BOARD)); NEW = []
+    for sb in B:
+        if sb['subject'].startswith('Reading'):
+            extra = [(st['name'], st['note'], st['kind'], st['lessons'], [game(g['row'], g['name'], g['skills'], g['status']) if g['row'] in GBY else g for g in st['games']]) for st in sb['strands'] if st['kind'] != 'R']
+            NEW.append((sb['subject'], [(n, note, 'R', jobs, [game('G-E1W', 'The Word Tower', 'vocabulary; the key words of every reading lesson', 'live in 1.0; moving into 2.0')]) for n, note, jobs in reading] + extra))
+        else:
+            NEW.append((sb['subject'], [(st['name'], st['note'], st['kind'], st['lessons'], [game(g['row'], g['name'], g['skills'], g['status']) if g['row'] in GBY else dict(g, shots=[]) for g in st['games']]) for st in sb['strands']]))
+    SUBJECTS = NEW
 data = []
 for subj, strands in SUBJECTS:
     ss = []

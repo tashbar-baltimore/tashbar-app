@@ -13,6 +13,8 @@
 8. **Midbar Dash goes on** (kriyah speed game, PR #925). **Kriyah Kingdom stays its own site for now** (`kriah-site/`); maybe brought to 2.0 later.
 9. **Everything in one spot** (HoS): lessons and games side by side, so anyone can audit whether they are up to standard, and link a game to its lesson, with everything next to each other.
 
+**The builder prompt (Grades 2-8, lessons and games):** `docs/v2-all/PROMPT.md` (newest; wins over BUILDER-PROMPT.md and RESTART-PROMPTS.md where they differ).
+
 **The review board (the HoS's one link):** https://claude.ai/artifact/DcTiLR3Q4MTYSSdrFqEwBm — every Grades 2-8 lesson and game, pictures of every screen, what each lesson contains, Ready to launch? How to rebuild it: `docs/v2-all/board/README.md`.
 
 ## The one spot has three parts
