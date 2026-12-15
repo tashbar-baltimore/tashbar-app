@@ -242,6 +242,7 @@
       case 'hchart': return it.res || '';
       case 'fline': return it.res || '';
       case 'fbar': return it.res || '';
+      case 'trays': return it.res || '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
         return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
@@ -545,24 +546,24 @@
       return;
     }
     if (it.kind === 'fline') {   /* fractions on a 0-1 line cut into it.d equal jumps. mode 'place': tap the mark for it.a/it.d (only 0 and 1 are labeled). mode 'shade': a dot sits at it.a/it.d; shade the jumps from 0 to it, then Check */
-      var fd = it.d, fsh = {}, fpos = function (k) { return k / fd * 100; };
+      var fd = it.d * (it.wn || 1), fsh = {}, fpos = function (k) { return k / fd * 100; };   /* it.wn: the line runs 0..wn; marks count pieces of 1/it.d */
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fl" id="fl"></div><div class="runline" id="rl"></div>' +
         (it.mode === 'shade' ? '<div style="text-align:right"><button class="trade" id="flk" style="font-size:22px;padding:12px 26px">Check</button></div>' : ''));
       var drawF = function () { var h = '<div class="flbar"></div>', n = 0;
         for (var k = 1; k <= fd; k++) { if (fsh[k]) n++; h += '<button class="flseg' + (fsh[k] ? ' on' : '') + '" style="left:' + fpos(k - 1) + '%;width:' + (100 / fd) + '%"' + (it.mode === 'shade' ? ' data-fs="' + k + '"' : ' tabindex="-1" disabled') + ' aria-label="jump ' + k + '"></button>'; }
-        for (var m = 0; m <= fd; m++) { var end = m === 0 || m === fd;
-          h += (end ? '<span class="flm end" style="left:' + fpos(m) + '%"><i></i><b>' + (m / fd) + '</b></span>' : '<button class="flm" style="left:' + fpos(m) + '%"' + (it.mode === 'place' ? ' data-fm="' + m + '"' : ' disabled') + ' aria-label="mark ' + m + '"><i></i></button>'); }
+        for (var m = 0; m <= fd; m++) { var end = m % it.d === 0, lab = end ? '<b>' + (m / it.d) + '</b>' : '';   /* whole numbers are labeled; in place mode every mark after 0 can be tapped */
+          h += (m === 0 || it.mode !== 'place' && end ? '<span class="flm end" style="left:' + fpos(m) + '%"><i></i>' + lab + '</span>' : '<button class="flm' + (end ? ' end' : '') + '" style="left:' + fpos(m) + '%"' + (it.mode === 'place' ? ' data-fm="' + m + '"' : ' disabled') + ' aria-label="mark ' + m + '"><i></i>' + lab + '</button>'); }
         if (it.mode === 'shade') h += '<div class="fldot" style="left:' + fpos(it.a) + '%"></div>';
         if (it.home) h += '<span class="flend l">' + it.home[0] + '</span><span class="flend r">' + it.home[1] + '</span>';
         $('#fl').innerHTML = h;
-        if (!quiet) $('#rl').innerHTML = it.mode === 'place' ? 'Count the jumps. Tap the mark.' : (n ? n + ' of ' + fd + ' jumps: ' + n + '/' + fd : 'Shade each jump from 0 to the dot.');
+        if (!quiet) $('#rl').innerHTML = it.mode === 'place' ? 'Count the jumps. Tap the mark.' : (n ? n + ' jumps: ' + n + '/' + it.d : 'Shade each jump from 0 to the dot.');
         $$('#fl [data-fs]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.fs; fsh[k] = !fsh[k]; STAGE.tone([[500 + k * 40, .03, .05, 'sine']]); drawF(); }; });
-        $$('#fl [data-fm]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.fm; it.res = v === it.a ? '' : 'That mark is ' + v + '/' + fd + '. We need ' + it.a + '/' + fd + '.'; b.classList.add('pick'); finish(v === it.a, v, b, it.why); }; });
+        $$('#fl [data-fm]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.fm; it.res = v === it.a ? '' : 'That mark is ' + v + '/' + it.d + '. We need ' + it.a + '/' + it.d + '.'; b.classList.add('pick'); finish(v === it.a, v, b, it.why); }; });
       };
       drawF();
       if (it.mode === 'shade') $('#flk').onclick = function () { var got = Object.keys(fsh).filter(function (k) { return fsh[k]; }).map(Number), ok = got.length === it.a && got.every(function (k) { return k <= it.a; });
         if (!got.length && !quiet) { PV.info('Tap the jumps first.'); return; }
-        it.res = ok ? '' : 'You shaded ' + got.length + '/' + fd + '. The dot is at ' + it.a + '/' + fd + '.';
+        it.res = ok ? '' : 'You shaded ' + got.length + '/' + it.d + '. The dot is at ' + it.a + '/' + it.d + '.';
         finish(ok, got.length, $('#flk'), it.why); };
       return;
     }
@@ -579,6 +580,23 @@
       $('#fbk').onclick = function () { var g = fbn(); if (!g && !quiet) { PV.info('Tap pieces to shade them.'); return; }
         it.res = g === it.n ? '' : 'You shaded ' + g + '/' + it.d + '. ' + it.a + '/' + it.b + ' covers ' + it.n + '/' + it.d + '.';
         finish(g === it.n, g, $('#fbk'), it.why); };
+      return;
+    }
+    if (it.kind === 'trays') {   /* fractions past 1: it.w trays, each cut in it.b; he shades it.n pieces (it.n/it.b), then Check */
+      var trs = {}, trn = function () { return Object.keys(trs).filter(function (k) { return trs[k]; }).length; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fbars" id="trs"></div><div class="runline" id="rl"></div>' +
+        '<div style="text-align:right"><button class="trade" id="trk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawTr = function () { var h = '';
+        for (var w = 0; w < it.w; w++) { h += '<div class="fbrow"><span class="fbl">' + (w + 1) + '</span><div class="fbar mine">';
+          for (var k = 1; k <= it.b; k++) { var id = w * it.b + k; h += '<button class="fbp' + (trs[id] ? ' on' : '') + '" data-tr="' + id + '" aria-label="tray ' + (w + 1) + ' piece ' + k + '"></button>'; }
+          h += '</div></div>'; }
+        $('#trs').innerHTML = h; var g = trn();
+        if (!quiet) $('#rl').innerHTML = g ? g + '/' + it.b + (g % it.b === 0 ? ' = ' + g / it.b + (g / it.b === 1 ? ' whole' : ' wholes') : '') : 'Tap pieces to shade them.';
+        $$('#trs [data-tr]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.tr; trs[k] = !trs[k]; STAGE.tone([[460 + (k % 12) * 30, .03, .05, 'sine']]); drawTr(); }; }); };
+      drawTr();
+      $('#trk').onclick = function () { var g = trn(); if (!g && !quiet) { PV.info('Tap pieces to shade them.'); return; }
+        it.res = g === it.n ? '' : 'You shaded ' + g + '/' + it.b + '. We need ' + it.n + '/' + it.b + '.';
+        finish(g === it.n, g, $('#trk'), it.why); };
       return;
     }
     if (it.kind === 'group') {   /* equal groups: tap the pile to fill bags of it.g; a full bag closes; count the bags */
