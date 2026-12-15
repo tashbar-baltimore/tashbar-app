@@ -1,0 +1,34 @@
+# 2.0 Math, Grades 3-8: plan (the person working on 2.0, 2026-12-15: "just go from 2 to 8")
+
+Every lesson follows the permanent template `docs/v2-g2-math/LESSON-TEMPLATE.md` on the shared engine (`v2/app/g2-math/pv.js` + `pv.css`, `v2/app/stage/`). Rules: `docs/LESSON-STAGE.md`, `docs/v2-gallery/STANDARD.md`. Content comes from the 1.0 Round 2 unit files (`src/U_G<n>_MATH_*.html`): the same skills, examples and story pictures, rebuilt as full 2.0 lessons.
+
+Files: `v2/app/g<n>-math/<id>.html` + `<id>.js` (the html loads `../g2-math/pv.css` and `../g2-math/pv.js`). Test: one row per lesson in `LESSONS` in `v2/tests/g2-math-pv.js` with `page: 'g<n>-math/<id>'`.
+
+## Order of work
+Grade 3, then 4, 5, 6, 7, 8. Inside a grade, the unit order of the 1.0 skill map. One lesson at a time: build, test at 1366 and 390, look, HANDOFF, commit, push.
+
+## Grade 3 (1.0: U_G3_MATH_*; every lesson has its library picture `core-math-<unit>04NN-today`)
+| # | 2.0 id | I can ... | 1.0 | Status |
+|---|---|---|---|---|
+| 1 | times1 | multiply by 0, 1, 2, 5 and 10 | OPS.L04.04 | built, passes 1366 + 390 |
+| 2 | times2 | multiply by 3, 4 and 6 from facts I know | OPS.L04.05 | building |
+| 3 | times3 | multiply by 7, 8 and 9 with quick ways | OPS.L04.06 | |
+| 4 | times4 | find every times fact to 10 x 10 (break apart, turn around) | OPS.L04.01 | |
+| 5 | div1 | divide by sharing equally or making equal groups | OPS.L04.07 | |
+| 6 | div2 | divide by asking a times question backwards | OPS.L04.02 | |
+| 7 | times5 | multiply by tens (small fact, then the tens) | OPS.L04.08 | |
+| 8 | est1 | round to the nearest 10 or 100 | PV.L04.01 | |
+| 9 | est2 | estimate first: is the answer about right? | OPS.L04.03 | |
+| 10 | word3 | solve two-step stories | OPS.L04.09 | |
+| 11 | pat1 | find the rule in a number pattern | ALG.L04.01 | |
+| 12-16 | frac3a-e | fractions: parts of a whole, on a number line, equal fractions, whole numbers as fractions, compare | FRAC.L04.01-05 | |
+| 17-21 | meas3a-e | area by counting, area by multiplying, perimeter, elapsed time, liters and grams | MEAS.L04.01-05 | |
+| 22 | geo3 | name four-sided shapes | GEO.L04.01 | |
+| 23 | data3 | read and build scaled graphs | STAT.L04.01 | |
+
+## Grades 4-8
+Planned from the 1.0 units when Grade 3 is done (Grade 4: `U_G4_MATH_*` exist; Grades 5-8 from the 1.0 math map).
+
+## What waits on what
+- Kit art (scenes he acts on, objects as cut-outs): ordered once per grade world, like `docs/art-orders/G2-MATH-KIT.md`. Lessons run on the library pictures until it comes.
+- 2.0 approver and the HoS look before anything goes live.

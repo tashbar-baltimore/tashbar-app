@@ -311,7 +311,7 @@
 
   /* counters: n round tokens; o.rows=2 shows them as pairs (two rows); o.r x o.c makes an array */
   PV.toks = function (n, o) { var h = ''; o = o || {};
-    if (o.c) { for (var r = 0; r < o.r; r++) { h += '<div class="tkrow">'; for (var c = 0; c < o.c; c++) h += '<span class="tk"></span>'; h += '</div>'; } return '<div class="tkarr">' + h + '</div>'; }
+    if (o.c) { for (var r = 0; r < o.r; r++) { h += '<div class="tkrow">'; for (var c = 0; c < o.c; c++) h += '<span class="tk"></span>'; h += '</div>'; } return '<div class="tkarr' + (o.c > 6 || o.r > 6 ? ' sm' : '') + '">' + h + '</div>'; }
     if (o.rows === 2) { var top = Math.ceil(n / 2); h = '<div class="tkrow">'; for (var i = 0; i < top; i++) h += '<span class="tk"></span>'; h += '</div><div class="tkrow">'; for (var j = 0; j < n - top; j++) h += '<span class="tk"></span>'; return '<div class="tkarr">' + h + '</div></div>'; }
     for (var k = 0; k < n; k++) h += '<span class="tk"></span>'; return '<div class="tkwrap">' + h + '</div>'; };
   PV.part = function (shape, n, o) { o = o || {}; var sh = o.shaded || [], fill = function (i) { return sh.indexOf(i) >= 0 ? (o.color || '#e0a030') : '#fffdf5'; }, att = function (i) { return o.tap ? ' data-pt="' + i + '" style="cursor:pointer"' : ''; },

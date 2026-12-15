@@ -155,3 +155,4 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .tok-pic .tk{background:var(--tok) center/88% no-repeat #fff8e6;border:3px solid #e3cf9e;border-radius:14px}.tok-pic .tk,.tok-pic .tkb,.tok-pic .partshow .tk{width:62px;height:62px}@media (max-width:700px){.tok-pic .tk,.tok-pic .tkb,.tok-pic .partshow .tk{width:31px;height:31px;border-width:2px;border-radius:8px}.tok-pic .tkrow{gap:6px}.tok-pic .tkarr{gap:6px}}
 .tok-pic .tkrow.on .tk{background-color:#d9f2dc;border-color:#2e7a3c}.tok-pic .tk.pr{border-color:#3a2510}
 .rhint{font-weight:700;font-size:20px;color:#5a3d1a;align-self:center}@media (max-width:700px){.rhint{font-size:16px}}.rdrag #rg{cursor:grab}
+.tkarr.sm,.tkarr.sm .tkrow{gap:6px}.tkarr.sm .tk{width:28px;height:28px}@media (max-width:700px){.tkarr.sm,.tkarr.sm .tkrow{gap:4px}.tkarr.sm .tk,.tok-pic .tkarr.sm .tk{width:22px;height:22px}}

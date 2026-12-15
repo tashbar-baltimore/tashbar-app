@@ -5,7 +5,7 @@
    nothing is wider than the screen; the Done screen shows what he made. Returns { fails, oks }. */
 const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
 const R = path.join(__dirname, '..', '..');
-const LESSONS = [{ page: 'pv1', minPaid: 29, product: 3 }, { page: 'pv2', minPaid: 29, product: 5 }, { page: 'pv3', minPaid: 27, product: 2 }, { page: 'pv4', minPaid: 28, product: 4 }, { page: 'add1', minPaid: 29, product: 3 }, { page: 'sub1', minPaid: 29, product: 3 }, { page: 'add2', minPaid: 28, product: 3 }, { page: 'word1', minPaid: 27, product: 6 }, { page: 'add3', minPaid: 28, product: 3 }, { page: 'add4', minPaid: 28, product: 3 }, { page: 'sub2', minPaid: 28, product: 3 }, { page: 'word2', minPaid: 27, product: 2 }, { page: 'money1', minPaid: 28, product: 3 }, { page: 'money2', minPaid: 28, product: 3 }, { page: 'time1', minPaid: 28, product: 3 }, { page: 'len1', minPaid: 28, product: 3 }, { page: 'frac1', minPaid: 28, product: 3 }, { page: 'geo1', minPaid: 28, product: 4 }, { page: 'data1', minPaid: 28, product: 3 }, { page: 'num1', minPaid: 28, product: 3 }, { page: 'num2', minPaid: 28, product: 3 }, { page: 'len2', minPaid: 28, product: 3 }];
+const LESSONS = [{ page: 'g3-math/times1', minPaid: 27, product: 4 }, { page: 'pv1', minPaid: 29, product: 3 }, { page: 'pv2', minPaid: 29, product: 5 }, { page: 'pv3', minPaid: 27, product: 2 }, { page: 'pv4', minPaid: 28, product: 4 }, { page: 'add1', minPaid: 29, product: 3 }, { page: 'sub1', minPaid: 29, product: 3 }, { page: 'add2', minPaid: 28, product: 3 }, { page: 'word1', minPaid: 27, product: 6 }, { page: 'add3', minPaid: 28, product: 3 }, { page: 'add4', minPaid: 28, product: 3 }, { page: 'sub2', minPaid: 28, product: 3 }, { page: 'word2', minPaid: 27, product: 2 }, { page: 'money1', minPaid: 28, product: 3 }, { page: 'money2', minPaid: 28, product: 3 }, { page: 'time1', minPaid: 28, product: 3 }, { page: 'len1', minPaid: 28, product: 3 }, { page: 'frac1', minPaid: 28, product: 3 }, { page: 'geo1', minPaid: 28, product: 4 }, { page: 'data1', minPaid: 28, product: 3 }, { page: 'num1', minPaid: 28, product: 3 }, { page: 'num2', minPaid: 28, product: 3 }, { page: 'len2', minPaid: 28, product: 3 }];
 module.exports = async function (browser) {
   const out = { fails: [], oks: [] };
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2g2pv-'));
@@ -20,7 +20,7 @@ module.exports = async function (browser) {
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
-    await pg.goto(`http://v2.test/g2-math/${page}.html`); await pg.waitForTimeout(300);
+    await pg.goto(`http://v2.test/${page.includes("/") ? page : "g2-math/" + page}.html`); await pg.waitForTimeout(300);
     let last = '', same = 0, checkMiss = 0, practiceMissed = false, bigMissed = false, wide = false, lastAi = null;
     const next = async () => { await pg.click('#next'); await pg.waitForTimeout(60); };
     const key0 = st => st.pv.id + st.h1 + st.next + st.fb + st.head;

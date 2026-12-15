@@ -128,3 +128,8 @@ Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Cl
 - Audit against the new rules (`docs/LESSON-STAGE.md` on branch `claude/lesson-stage-rules-2`, updated 2026-12-14): results in `SELF-AUDIT.md` (bottom). Teaching order, check, money, words: pass in all 22. Fails: the Khan Academy Kids look and "no objects drawn in code" (clock, ruler and ribbons, fraction cakes, counters, base-ten blocks), both waiting on the world kit art. Fresh independent review not yet done.
 - Kit order grew: G2M-22..30 (clock face and hands, wooden ruler, ribbons, round cake, cake tray, cookie counter, shtender, base-ten blocks). The whole order (G2M-1..30) is still "to order": it goes to the HoS's image account by email.
 - The permanent template: `docs/v2-g2-math/LESSON-TEMPLATE.md` (files, the fixed screen order, skeleton, the menu of acting answers, pictures, the before-anyone-sees-it steps). Every new math lesson, any grade, starts from it.
+
+## 2026-12-15: Grades 3-8 started ("just go from 2 to 8")
+- Plan and status table: `docs/v2-math/PLAN-G3-8.md` (Grade 3 = 23 lessons from 1.0 `src/U_G3_MATH_*`; then Grades 4-8). Every lesson from `LESSON-TEMPLATE.md`.
+- Shared engine changes: the test opens `page: 'g3-math/<id>'` lessons; arrays wider or taller than 6 draw smaller (`.tkarr.sm`) so 10 x 10 fits a phone.
+- Grade 3 Lesson 1 `v2/app/g3-math/times1` (0, 1, 2, 5, 10; pushka dimes and nickels; big moment: build 3 bake-sale trays as arrays) passes at 1366 and 390. NEXT: times2 (3, 4, 6 from known facts; 1.0 OPS.L04.05).
