@@ -649,13 +649,13 @@
   "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 4,
-  "g8_fairContent": 3,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -756,15 +756,13 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 6: Reb Shimon sets up the radio and the Coast Guard calls 'through the night', so the radio stays on through Shabbos and is shown as ordinary. Add one short line that he keeps it on only to save lives (pikuach nefesh), or say he will listen only if there is an emergency."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 4 text is long (about 110 words) for Grade 5; trim the supply lists.",
-   "Scene 6 wrong choice 'radio was playing loud music' puts music on a radio near Shabbos; use 'the boys were singing loudly'.",
-   "Next day Q1 wrong choice 'sick from the food he ate' is not in the text."
+   "Tomorrow Q2: the proof (stand stood up, bleachers groaned) shows excitement more than loudness; quote the roar line or add a loud clue.",
+   "Tomorrow Q1: hungry is a weak wrong choice.",
+   "Rebbe to check the radio on Shabbos line."
   ],
-  "notes": "Strong, interesting story and three kinds of picture words with 'what it adds'. The radio line needs a pikuach nefesh note before a boy sees it.",
+  "notes": "Strong storm text; every question needs the page and the twins re-test the move.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4 (the classroom was an oven), 8 twins with two twins scenes, a build-the-because scene (what marched adds), hook cut to 30 words, a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest most of the time.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",

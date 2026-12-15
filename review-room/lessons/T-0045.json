@@ -706,14 +706,14 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 4,
+  "g9_graphics": 3,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -798,7 +798,7 @@
     "ok": "yes"
    },
    {
-    "q": "Ima put the glue on the top shelf. Do those words mean just what they say?",
+    "q": "Ima put the glue on the top shelf. What do those words tell you?",
     "ok": "yes"
    },
    {
@@ -814,20 +814,17 @@
     "ok": "yes"
    },
    {
-    "q": "Rabbi Feld told a story in class. Do those words mean just what they say?",
+    "q": "Rabbi Feld told a story in class. What do those words tell you?",
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Check scene (24), Q2 'Ima put the glue on the top shelf...': the only 'Yes' among two 'No' answers, so a boy can pick the odd one out without reading. Reword the three choices without Yes/No, e.g. 'The glue was really up high.' / 'Ima was hiding the glue from Chaim.' / 'The glue was easy to reach.'",
-   "nextDay Q3 'Rabbi Feld told a story in class...': same lone-'Yes' shape, and the two wrong choices ('made up a joke', 'read from a sefer') are about things the text never mentions. Replace with choices from the text, e.g. 'Rabbi Feld really spoke a story to the class.' / 'Dovid told the story to Shimon.' / 'Shimon told the story to Rabbi Feld.'"
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 7 and its twin (broke into three pieces) use the same lone-'Yes' shape; vary it so the answer is sometimes 'No'.",
-   "Scene 5: 'Yes. A real cloud came out of the drawer.' is nearly silly; use 'No. It was steam from the clocks.'-style choices from the text.",
-   "Scene 2 review: 'asleep in his bed' is contradicted at once; make it a tempting wrong choice."
+   "Scene 7 twin and scene 4 first question: the only Yes among two No choices; vary so the right answer is sometimes No.",
+   "Scene 22 lend a hand: wave hello is silly; use a tempting choice.",
+   "Pictures are library stand-ins; the Baltimore map for a torn map is loose."
   ],
-  "notes": "Good mystery and a clear sort; the end tests (last case, tomorrow) let a boy guess by answer shape. Fix those two and it is solid.",
+  "notes": "Clear sort of literal from picture words; proofs and choices now come from the text. Solid for Grade 3.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, a hint that nearly named the answer rewritten, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
