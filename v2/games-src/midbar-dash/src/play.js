@@ -144,6 +144,8 @@ function orb(x, y, z) {
   const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(1.1, 0.8, 0.35), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); h.scale.set(1.9, 1.9, 1); h.renderOrder = 1; s.add(h);
   R.orbs.push({ s, x, y, z, got: false, ph: rnd() * 6 });
 }
+/* a straight line of light down one lane (the hawk's trail) */
+export function orbLine(x, z0, n = 7, step = 3) { for (let k = 0; k < n; k++) orb(x, 1.25, z0 - k * step); }
 /* a ribbon of light that weaves across the lanes */
 export function orbRibbon(z0, n = 9) { const ph = rnd() * 6.28, dir = rnd() < 0.5 ? -1 : 1; for (let k = 0; k < n; k++) orb(dir * Math.sin(ph + k * 0.55) * LANE * 1.05, 1.25, z0 - k * 2.4); }
 function rockGeo() { const g = new THREE.IcosahedronGeometry(0.8, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 0.8 + rnd() * 0.35; p.setXYZ(i, p.getX(i) * k * 1.2, Math.max(-0.3, p.getY(i) * k * 0.8), p.getZ(i) * k); } g.computeVertexNormals(); g.translate(0, 0.35, 0); return g; }
