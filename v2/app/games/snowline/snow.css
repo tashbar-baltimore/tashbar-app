@@ -72,3 +72,4 @@ body.st{background:#cfe0f2;overflow:hidden;height:100vh}
   .sl-why{font-size:19px}.sl-why h3{font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){.sl-hint,.sl-stop.here circle{animation:none}}
+.sl-lab{paint-order:stroke;stroke:#f4f8fd;stroke-width:7px;stroke-linejoin:round}
