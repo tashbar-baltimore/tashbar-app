@@ -1,0 +1,31 @@
+# Piece: Snowline 2.0 (phonics game, Grades 2-3 sound rungs; row G-E2)
+
+- **What the HoS asked, in his words (2026-12-15):** "It should be rebuilt with a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... It should be immersive. It should be real. It should be comparable to something that you would buy." "Games need to be made to be part two of every core skill and complement and review and reinforce."
+- **Code:** `v2/app/games/snowline/` (`index.html`, `game.js` the game, `world.js` the 3D slope, `bank.js` the levels and THE JUDGE, `help.js` the lesson's words, `snow.css`). 2.0's own copies of three.js, `GLTFLoader.js`, `BufferGeometryUtils.js` in `v2/app/lib/`. Test: `node v2/tests/snowline.js`. Work branch: `claude/v2-snowline`; handoff `docs/v2-all/pieces/snowline-HANDOFF.md`. The 1.0 game (`src/GameSnow*.js|html`, branch `claude/work-game-G-E2-1`) stays exactly as it is.
+- **Open it:** `/games/snowline/` in the 2.0 app (board: Reading → Phonics → games).
+- **Status:** DRAFT, not reviewed. Plays start to finish at 1366x768 (story, a run of 20 gates with misses, the end card, the mountain map). No fresh reviewer yet; gates G6 (5-minute random tapping, CPU 4x) and G8 (all 5s) not yet run.
+- **Shared core it uses:** the lesson stage `v2/app/stage/stage.js`/`stage.css` (money as PREVIEW, streak, sparks, coin, stars, the voice, the gold button). The world is the game's own (each game is its own place).
+
+## Comparable to a game you would buy (G0)
+Feel and polish we measure it against (never copied: no characters, art, levels or look): the downhill flow of a good snowboarding or skiing game for kids (speed you feel, carving, spray, a tuck), the slope-by-slope map and kept gear of a good kids' adventure game, the "one more run" of an endless runner. What ours matches today: a real 3D valley with snowy pines, granite, far peaks in haze, falling snow, his own tracks, a painted boy carving left and right with spray; 12 slopes, each its own place and light (morning, forest, ridge, frozen lake, glacier gold, fence line, moguls, night bowl with lanterns, icefall dusk, high traverse with a drop, cornice, sunset descent); a tuck for speed after 5 clean gates; a race run (boss) per slope; gear he keeps and that changes the game (lanterns, racing wax, gold poles, the patrol horn, the season's cup); Pinewood Hollow's windows light up as he marks slopes. Not yet matched: recorded sounds and voice (code-made sounds and the browser voice stand in), a moving 3D skier (the painted cut-out turns with three poses), animated sleds climbing his line in 3D.
+
+## Part two of every core skill (G00): coverage
+One level per sound rung, in ladder order (68 levels, 1,475 items; 1.0's reviewed answer keys, unchanged).
+- **Complements:** the prompt, the WHY after a miss and "How to do it" are the lesson's own words and steps (`help.js`; 1.0's line-edited text).
+- **Reviews:** 4 of every 20 gates come from slopes he already marked, the weakest (most missed) more often.
+- **Reinforces:** a miss shows the right gate in gold, the sounds under its letters and the lesson's "Remember" step, and that gate comes back 3 and 8 gates later.
+
+| Slope | Levels | Core skills (rungs) | Its 2.0 lesson |
+|---|---|---|---|
+| 1 First Tracks | A1-A4 | READ.PA.L02.01-02, READ.PHON.L02.22 ... | none in 2.0 yet |
+| 2-8 | B1-H4 | the Grade 2 sound rungs, READ.PA and READ.PHON L02 | none in 2.0 yet |
+| 9-12 | I1-L7 | the Grade 3 sound rungs, READ.PHON L03 | none in 2.0 yet |
+(Full list: `SNOWBANK.levels` in `bank.js`: each level names its rung in `skill`.) **No 2.0 phonics lessons exist yet**, so every rung's part one is missing: the lessons are not ready until they are built.
+
+## Checks
+- `node v2/tests/snowline.js`: every level in order, every item's key among its gates, no two gates the same, every item has a prompt, a WHY and a How to do it; then the page played at 1366x768 and 390x844.
+- Played as a boy (1366x768, 2026-12-15): see `snowline-HANDOFF.md`.
+
+## Open questions
+- HOS QUESTION: Snowline's levels are the Grade 2-3 sound rungs. Should a Grade 4-8 boy who is weak in phonics (the placement says so) also get Snowline, or only Grades 2-3?
+- Picture order to send (from the HoS image account): a painted far-mountain panorama (day, dusk, night) to replace the low-poly far peaks; Pinewood Hollow village at dusk for the map. Sound order 1 (45 sounds) from 1.0 still pending.

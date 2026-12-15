@@ -1,0 +1,33 @@
+# HANDOFF: Snowline 2.0 (job "snowline", 2.0 prompt item 1)
+
+Owner: https://claude.ai/code/session_01JPKZXHA4JbUQbAHYejfM1E · claim `claude/claim-v2-snowline` · work branch `claude/v2-snowline` (merged into `claude/v2-all` after every step). Card: `docs/v2-all/pieces/snowline.md`.
+
+## Done (2026-12-15)
+- Rebuilt in 2.0 (not a copy): `v2/app/games/snowline/`. Kept from 1.0 only the ladder, the idea, the reviewed answer keys (`bank.js` = 1.0 GS_RAW unchanged, 68 levels, 1,475 items), the line-edited help words (`help.js`) and the art (skier x3, Reb Nosson, the sled: brought into `art/` with their reviewed catalog rows).
+- `world.js`: three.js 3D valley streaming past (chunks with banks, groomed lines running downhill), the shared painted models as instances (game-pine-snow-2, game-rock-2, game-lantern-2, far game-peak-snow-2 in haze), sky shader, sun, stars at night, falling snow, ski spray, gold sparkle, his two-groove tracks, the painted skier (back / left / right by his carve) with a soft shadow, gates = two striped poles + a painted board with the word, planted blue (or gold) flag poles. 12 moods (one per slope). A slow machine lowers its pixels by time.
+- `game.js`: opening (Reb Nosson, sled, two spoken lines), the mountain map (12 slopes on a zig-zag trail, Pinewood Hollow's windows light as levels are marked, gear list), a run of 20 gates (16 of the level + 4 review, weakest first), the voice leads, gates rise and he may choose once they are near (tap the gate's lane, arrow keys, 1-3), THE JUDGE (`SNOWBANK.judge`) decides, right = pole + spray + sparkle + 10c PREVIEW from the stage, miss = gold right gate, WHY card (sounds under the letters + the lesson's "Remember" step), the gate comes back 3 and 8 later (pays no twice). Tuck after 5 clean (4 with wax). Race run per slope (10 gates, faster, 9 to win) gives gear he keeps: lanterns, racing wax, gold poles, patrol horn, the season's cup. Progress in localStorage `snowline2`.
+- `v2/tests/snowline.js`: the bank (order, keys, help) + the page at 1366x768 (20 gates, 2 misses) and 390x844 (4 gates).
+- 2.0's own copies of `GLTFLoader.js` and `BufferGeometryUtils.js` in `v2/app/lib/` (two example paths in a comment renamed so `v2/build.js` does not read them as art).
+
+## NEXT (exact next step first)
+1. Look at the phone size (390x844) and every slope's mood (`window.__snow.start('C1')` etc.); fix what looks wrong.
+2. G6: 5-minute random tapping, CPU slowed 4x, 10 runs clean.
+3. A fresh reviewer (a helper that did not write it) with G0-G8 and the 9 points; fix to all 5s (G8).
+4. Picture order (HoS image account, numbered list like `docs/core-growth/F-picture-orders.md`): far-mountain panorama day/dusk/night (replace the low-poly peaks), Pinewood Hollow at dusk for the map and the end card. Recorded sounds: 1.0's order 1 (`docs/games/orders/G-E2-sounds.md` on `claude/work-game-G-E2-1`).
+5. Placement: start a boy at his own rung (src/Placement.js) instead of A1 when 2.0 is wired to the school server; the judge then moves to the server (src/GameCore.js style) so money is real.
+6. The handoff (2.0 lesson opens its game level by itself): when the 2.0 phonics lessons exist, `index.html?lv=<id>` should open that level's run directly (not built yet).
+
+## Decided (and why)
+- Gates are tapped in their lane (the whole column), not tiles under the world: 1.0's reviewers found the words twice (plates and tiles); the skill IS the move.
+- He may choose only once the boards are near enough to read (onNear at 36 m); if he waits, he glides slowly toward them (never stops, never a timer).
+- No tiles hold the key: the page gets items without keys; only `SNOWBANK.judge` knows (2.0 checks every answer itself).
+- Pass a level = 17 of 20 first-try; stars 3 at 19+, 2 at 17+.
+
+## Open problems
+- Far peaks are the low-poly model (faceted); waits on the panorama picture.
+- The browser voice says made-up words and single sounds imperfectly until the recorded sounds come.
+- No 2.0 phonics lessons exist: every rung's part one is missing.
+
+## How to run the checks
+- `node v2/tests/snowline.js` (bank always; the page when Playwright is there).
+- `V2_OUT=/tmp/x node v2/build.js; cd /tmp/x; python3 -m http.server 8765` then open http://localhost:8765/games/snowline/ (debug: `window.__snow`).

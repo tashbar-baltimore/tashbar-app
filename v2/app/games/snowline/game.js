@@ -162,7 +162,7 @@ function start(id, race) {
 function hud() { $('#hud').innerHTML = S.hud() + '<div class="sl-tag" id="tag"></div>'; S.wire(); }
 function card(html) { const c = $('#card'); if (c) c.innerHTML = html; }
 
-let cur = null, armed = false;
+let cur = null, armed = false, seq = 0;
 function next() {
   if (!R) return;
   $('#why').hidden = true;
@@ -172,7 +172,7 @@ function next() {
   else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
   else if (R.again.length) { it = R.again.shift().it; again = true; }
   else return finish();
-  it.again = again; cur = it; armed = false; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
+  it.again = again; cur = it; armed = false; seq++; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
   const p = HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
   card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.review ? 'Review: ' + lvName : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
     '<button class="sl-hear" id="hear" aria-label="Hear it again">🔊</button><button class="sl-how" id="how">How to do it</button></div>');
@@ -267,7 +267,7 @@ $('#world').addEventListener('pointerdown', e => { if (!armed) return; const l =
   W = await createWorld($('#world'));
   W.onPass(ok => passed(ok));
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; if (!P.lv.__taught) hint(); });
-  window.__snow = { W, B, state: () => ({ R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__snow = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('sl-ready');
   title();
 })();

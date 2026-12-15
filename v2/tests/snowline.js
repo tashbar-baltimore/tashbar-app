@@ -1,0 +1,83 @@
+/* 2.0 TEST: Snowline 2.0 (v2/app/games/snowline/), the phonics game, played as a made-up boy.
+   1. The bank: 68 levels in ladder order (A1..L7), 400+ items, every item's key is one of its gates, no two gates alike, 2-3 gates,
+      every item has a prompt, a WHY and a "How to do it" (the lesson's words).
+   2. The page: builds v2/, plays the opening and one run of 20 gates at 1366x768 with 2 misses on purpose and the first 4 gates at
+      390x844. Checks: no page errors; the judge decides (the page never holds the key); a miss shows the WHY card and the gate comes
+      back; the run ends on the end card; one pay (preview) per first-try right gate; nothing wider than the screen.
+   Run alone: node v2/tests/snowline.js  (or require it with a Playwright browser, like the other v2/tests). Returns { fails, oks }. */
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const R = path.join(__dirname, '..', '..');
+module.exports = async function (browser) {
+  const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'snowline');
+  /* ---------- 1. the bank ---------- */
+  const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
+  run('bank.js'); run('help.js'); const B = win.SNOWBANK, H = win.SNOWHELP;
+  const ids = B.levels.map(l => l.id).join(' ');
+  if (B.levels.length !== 68) out.fails.push('Snowline bank: ' + B.levels.length + ' levels, want 68');
+  let n = 0, bad = [];
+  B.levels.forEach((l, k) => {
+    if (l.n !== k) bad.push(l.id + ' out of order');
+    l.items.forEach((d, i) => { n++; const it = B.item(l.id, i), a = B.judge(l.id, i, '').right;
+      if (it.gates.indexOf(a) < 0) bad.push(l.id + '#' + i + ' key not on a gate');
+      if (new Set(it.gates).size !== it.gates.length || it.gates.length < 2 || it.gates.length > 3) bad.push(l.id + '#' + i + ' gates ' + it.gates.join('/'));
+      if (!B.judge(l.id, i, a).ok || B.judge(l.id, i, it.gates.find(g => g !== a)).ok) bad.push(l.id + '#' + i + ' judge');
+      const p = H.prompt(it), h = H.howTo(it); if (!p.say || !p.html || !H.why(it, a) || !H.missSay(it, a) || !h.steps.length) bad.push(l.id + '#' + i + ' help');
+      if ('right' in it || 'key' in it) bad.push(l.id + '#' + i + ' the screen item holds the key'); });
+  });
+  if (n < 400) out.fails.push('Snowline bank: only ' + n + ' items (want 400+)');
+  if (bad.length) out.fails.push('Snowline bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Snowline bank: 68 levels in order, ' + n + ' items, every key on a gate, help for every item');
+  if (!browser) return out;
+  /* ---------- 2. the page ---------- */
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2snow-'));
+  try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
+  catch (e) { out.fails.push('Snowline: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary' };
+  async function play(w, h, gates, miss) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); return r.fulfill({ status: 404, body: '' }); }
+      return r.abort(); });
+    const tag = w + 'x' + h;
+    try {
+      await pg.goto('http://v2.test/games/snowline/index.html'); await pg.waitForFunction(() => window.__snow && document.querySelector('#go'), null, { timeout: 30000 });
+      await pg.click('#go'); await pg.evaluate(() => window.__snow.W.speed(40));
+      let missed = 0, rightN = 0, sawWhy = false, sawAgain = false, keyOnPage = false;
+      for (let g = 0; g < gates; g++) {
+        await pg.waitForFunction(() => { const s = window.__snow.state(); return !s.R || (s.armed && window.__snow.W.gatesUp()); }, null, { timeout: 60000 });
+        const s = await pg.evaluate(() => { const s = window.__snow.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test(document.querySelector('.sl-qt small') ? document.querySelector('.sl-qt small').textContent : '') }; });
+        if (!s.R) break;
+        if (s.again) sawAgain = true;
+        keyOnPage = keyOnPage || await pg.evaluate(() => JSON.stringify(window.__snow.state().cur).indexOf('right') >= 0);
+        const words = await pg.evaluate(() => window.__snow.W.stats().gates), right = B.judge(s.cur.lv, s.cur.i, '').right;
+        let lane = words.indexOf(right); const m = miss.indexOf(g) >= 0; if (m) { lane = (lane + 1) % words.length; missed++; } else rightN++;
+        const seq0 = await pg.evaluate(() => window.__snow.state().seq);
+        await pg.keyboard.press(String(lane + 1));
+        if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#skion'); }
+        else await pg.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, seq0, { timeout: 30000 });
+      }
+      const wide = await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+      if (wide) out.fails.push('Snowline ' + tag + ': wider than the screen');
+      if (keyOnPage) out.fails.push('Snowline ' + tag + ': the item on the page holds its key');
+      if (miss.length && !sawWhy) out.fails.push('Snowline ' + tag + ': no WHY card with "Remember" after a miss');
+      if (gates >= 20) {
+        await pg.waitForSelector('.sl-endcard', { timeout: 120000 }).catch(() => {});
+        if (!await pg.$('.sl-endcard')) out.fails.push('Snowline ' + tag + ': the run did not reach its end card');
+        if (miss.length && !sawAgain) out.fails.push('Snowline ' + tag + ': a missed gate never came back');
+        const st = await pg.evaluate(() => window.__snow.state().stage);
+        if (st.firstTry !== 20 - missed) out.fails.push('Snowline ' + tag + ': paid ' + st.firstTry + ' first-try gates, want ' + (20 - missed));
+      }
+      if (errs.length) out.fails.push('Snowline ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+      else out.oks.push('Snowline ' + tag + ': played ' + gates + ' gates (' + missed + ' missed on purpose), no errors');
+    } catch (e) { out.fails.push('Snowline ' + tag + ': ' + String(e).slice(0, 200)); }
+    await ctx.close();
+  }
+  await play(1366, 768, 20, [2, 9]);
+  await play(390, 844, 4, [1]);
+  return out;
+};
+if (require.main === module) (async () => {
+  const { chromium } = require('playwright'); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const r = await module.exports(b); await b.close(); r.oks.forEach(x => console.log('ok   ' + x)); r.fails.forEach(x => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0);
+})();

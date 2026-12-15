@@ -228,7 +228,7 @@ export async function createWorld(canvas, opt) {
   const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false };
   let onPass = null, onNear = null;
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
-    camera.fov = camera.aspect < 0.8 ? 72 : camera.aspect < 1.2 ? 64 : 55; camera.updateProjectionMatrix(); }
+    camera.fov = camera.aspect < 0.8 ? 70 : camera.aspect < 1.2 ? 60 : 50; camera.updateProjectionMatrix(); }
   addEventListener('resize', resize); resize();
 
   function setMood(ch) {
