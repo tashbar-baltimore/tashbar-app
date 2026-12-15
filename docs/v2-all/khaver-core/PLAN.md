@@ -4,6 +4,34 @@ Written 2026-12-15 from every email the Khaver Family sent the HoS (2026-11-09 t
 
 **What the HoS asked, in his words (2026-12-15):** "how do we integrate her stuff and let the best program win ... I want all of her stuff integrated ... with her rules, but it's gonna have to have the color, the graphics, the energy, excitement ... using all the art that we have ... take what she made and digitalize it and make it that the students can answer it in their own Chromebook. And this is going to be the core curriculum ... And then we're going to make games. The games ... will be complementing these core skills." Also: "everything should always go into the 2.0 folder"; "use your best judgment really to make decisions on this one."
 
+**HoS, 2026-12-15 (later):** "we don't need to just do Mrs. Khaver's ... We're here to create a full program taking from the best of each ... the lessons have to be very, very highly academic to fill gaps, to teach kids things where they otherwise would not have learned." He also sent a review of Lexia (praised for its structured phonics and its progress tracking; students find its drills repetitive and frustrating).
+
+## 0. A full program from the best of each (this wins over anything below)
+Mrs. Khaver's books are the **spine** where they exist (what the boys use in school, so school and app match). The program is wider than her books: every core skill, Grades 1-8, taught to mastery. From each program we take what it does best and leave what it does badly:
+
+| From | We take | We leave |
+|---|---|---|
+| Mrs. Khaver's books | her skill order, word lists, stories, sentences, Sheet A / Sheet B, pencil pages, her content rules | worksheet busywork (word search, color the stones) |
+| Lexia (Core5, PowerUp) | a strict order of phonics and word skills; finding each boy's gaps and sending him back to the exact missing skill; a teacher's view of where each boy is stuck | the same drill over and over (the complaint in the review): our practice changes form every few items and the games carry the repetition |
+| Khan Academy (and Khan Kids) | mastery before moving on; short clear "Watch me" teaching; a big picture he acts on; few words | |
+| Singapore / East Asian math (her research paper) | the bar model, concrete → picture → rule, the order and pace in section 5 | |
+| Saxon, interleaving research | mixed review of older skills in every lesson | tedium for fast boys (they go deeper instead) |
+| Old back-to-basics books (her math email) | clear worked examples, written fluency (times tables, long division) | |
+| Classic spelling tests | the dictation test: hear the word, the sentence, the word; spell it | |
+
+**Highly academic, to fill gaps.** Every lesson teaches a real rule a boy may never have been taught (for example "short vowel, then l at the end: ll", "x says /ks/"), not only practice of what he knows. A placement check per subject finds his first missing rung, and a miss in a check sends him to that rung.
+
+## 0b. Is her material enough? (read from her files, 2026-12-15)
+| Subject | Her material, ready to bring in | What we build, in her style |
+|---|---|---|
+| Spelling / word study | Grade 1 (120 pp), Grade 2 (150 pp, **30 weekly units**), Grade 4 (120 pp), Words Book 5 (168 pp); Grade 3 still to come | Grades 6-8 (roots, Greek and Latin parts, harder prefixes and suffixes) |
+| Phonics / early reading | Sun Fun (84 stories), My Short Vowel Book | long-vowel and vowel-team readers |
+| Math | K counting (3 lessons), Block Builders (add and subtract, Grades 1-3) | everything else, Grades 1-8, in the order of her research paper |
+| Grammar | publisher skill order Grades 1-6 (no content of hers) | every sentence; Grades 7-8 |
+| Writing | publisher genre list (Grade 3) | all of it |
+| Science | the Niflaos plan (288 lesson titles, 1 lesson) | the lessons |
+Every lesson is marked **"from her book"** or **"built in her style"** so she can review what was added.
+
 ## 1. The idea in one line
 Her books are the **core lessons** (what the boys already use in school, now on the Chromebook). Our 2.0 stage gives them the **look and energy**. Our games are the **second half** of each skill. One skill = her lesson + its game level.
 
@@ -91,7 +119,7 @@ The Grade 2 and Grade 3 math lessons already in the one spot (`docs/v2-all/piece
 | K0 | Save her files in a private Drive folder; ask her for the Grade 3 spelling book (smaller) and whether she wrote the Short Vowel Book; answer her open "What should I do next?" (2026-11-23) | nothing |
 | K1 | Her rules (section 4) into `docs/v2-all/PROMPT.md` and `docs/LESSON-STAGE.md` | nothing |
 | K2 | Math: check the Grade 2-3 lessons against section 5; move Block Builders onto the stage (Sheet A = ladder, Sheet B = second set, pencil pages kept) | nothing |
-| K3 | Word Study rung 2 first (Grade 2 spelling, the first grade in the 2.0 focus), one lesson per week of her book, on the stage, with a sample for the HoS before the rest | K1 |
+| K3 | Word Study rung 2 first (Grade 2 spelling, the first grade in the 2.0 focus), one lesson per week of her book (30 units), on the stage, with a sample for the HoS before the rest. **Started 2026-12-15: Unit 1 built (`v2/app/g2-words/ws1`), plays to Done at 1366 and 390 with 0 fails; DRAFT, not reviewed.** | – |
 | K4 | Grammar ladder Grades 2-6 on the stage, our own sentences | K1 |
 | K5 | Word Study rungs 4 and 5, then 3 when the file comes | K3 sample OK |
 | K6 | K-2: Sun Fun, Short Vowel Book, Word Study rung 1, Number Sense Builders (HoS 12-15: K-2 later, so after K3-K5 unless he says otherwise) | HoS |
@@ -99,3 +127,19 @@ The Grade 2 and Grade 3 math lessons already in the one spot (`docs/v2-all/piece
 | K8 | Her 12 cell pictures into `art/` with catalog rows | nothing |
 
 Each job lands in `claude/v2-all` with a button on `/all/` and its own card, like every piece.
+
+## 9. Word Study, Grade 2: how each of her units becomes a lesson
+Her units all have the same parts; each becomes a lesson step (the model is `v2/app/g2-words/ws1.js`):
+| Her page | Lesson step | Kind |
+|---|---|---|
+| the word list | teach (I do): sound boxes fill one sound per tap, with the rule of the week | `boxes` (in the lesson) |
+| Word Sort | together and practice level 1 | `sort` |
+| Compare Vowel Sounds, Find the Pattern | practice level 1 | `findall` |
+| Rhyme Time | practice level 1, check | `findall` |
+| her spelling test (fold-back page) | practice level 2 and the check: hear the word, a sentence, the word; spell it | `spell` with `hear` |
+| Word Meaning | practice level 3 | `spell` with `clue` |
+| Sentences to Complete | practice level 3 | `spell` with `sent` |
+| Proofread | the big moment: tap the mistakes inside her paragraph, then fix each one | `findall` `inline`, then `spell` |
+| review words, high-frequency words | review and mixed review | `spell` |
+| Writing | a stylus pencil page (to add, as in Block Builders) | – |
+Her 30 Grade 2 units, in order: short a and i; short e, o, u; two-letter blends; short and long a; short i and i_e; short o and o_e; short u and u_e; soft c and g; digraphs ch, tch, sh, ph, th, ng, wh; three-letter blends; long a (ai, ay, ea, eigh, ey); long i (i, y, igh, ie); long o (o, oa, ow, oe); long e (e, ee, ea, ie, y, ey); long u (u_e, ew, ue, u); silent letters (wr, kn, gn, mb, sc); r-controlled er, ir, ur, or; or, ore, oar, ar; eer, ere, ear; are, air, ear, ere; ou, ow; oy, oi; variant vowels (oo, ew, ue, ui); a, aw, au, augh, al, ough; ea, ou, y as short vowels; closed and open syllables; VCe syllables; consonant + le; vowel team syllables; r-controlled syllables.

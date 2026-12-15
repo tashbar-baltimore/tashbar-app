@@ -24,6 +24,7 @@
 
 - Tap or type: `pad` (keypad), `pick` (choices; the right one may be the longest in at most a third of a lesson's choice questions), `who` (two boys, who is right), `sign` (<, =, >), `findall` (tap every card that fits), `rank`, `story`.
 - Build with your hands: `build` and `make` (the place-value mat), `count`, `group`, `deal` (share one at a time), `arr` (arrays, tap each row), `pairs` (odd and even), `dots`, `hop` (number line jumps), `round` (put the number on the line, tap the nearer end), `two` (a two-step plan), `hchart` (number chart patterns), `pay` (coins), `trace`, `shapes`, `shade`, `rcut`, `rmeas` (drag the ruler to 0, tap the end), `stretch`, `read`, `bset`, `tset`, `tread`, `digits`, `equal`, `compare`, `three`.
+- Word study: `spell` (letter tiles into sound boxes; `n` the word, `hear` what the guide reads, `sent` a sentence with ___, `clue` a meaning), `sort` (`bins`, `cards: [[word, bin]]`), `findall` with `inline: true` (tap words inside a text).
 - Fractions: `fcut` (cut a strip into equal parts, shade), `fline` (place or shade on a number line), `fbar` (equal fractions), `trays` (whole numbers as fractions), `fcmp` (compare two fractions).
 
 A new kind is added here once, with its test step in `v2/tests/g2-math-pv.js`, so every lesson can use it.

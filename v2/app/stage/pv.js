@@ -261,6 +261,8 @@
       case 'arr': var rc = String(ans).split('x'); return rc[0] + ' rows of ' + rc[1] + ' make ' + (rc[0] * rc[1]) + '. We need ' + it.r + ' rows of ' + it.c + '.';
       case 'stretch': var t = (ans || []).reduce(function (a, x) { return a + (+x || 0); }, 0); return t ? 'Your slip adds up to ' + t + '. The order is ' + it.n + '.' : '';
       case 'make': return 'You made ' + ans + '.';
+      case 'spell': return typeof ans === 'string' ? 'You spelled <b>' + ans + '</b>.' : '';
+      case 'sort': return '';
       case 'shade': return 'You shaded ' + ans + (ans === 1 ? ' part.' : ' parts.');
       default: return '';
     }
@@ -366,6 +368,13 @@
     for (i = 0; i < n; i++) { var da = 2 * Math.PI * (w ? w[i] : 1 / n), a1 = a0 + da, big = da > Math.PI ? 1 : 0;
       out += '<path d="M110 110 L' + (110 + 100 * Math.sin(a0)) + ' ' + (110 - 100 * Math.cos(a0)) + ' A100 100 0 ' + big + ' 1 ' + (110 + 100 * Math.sin(a1)) + ' ' + (110 - 100 * Math.cos(a1)) + ' Z" fill="' + fill(i) + '" stroke="#3a2400" stroke-width="4"' + att(i) + '/>'; a0 = a1; }
     return out + '</svg>'; };
+  /* letter tiles for a spelling item: the word's letters + 3 decoys (other short vowels first), shuffled */
+  PV.tilesFor = function (w) {
+    var t = w.split(''), V = 'aeiou'.split('').filter(function (v) { return w.indexOf(v) < 0; }), C = 'bdgmnprst'.split('').filter(function (c) { return w.indexOf(c) < 0; });
+    t.push(V[Math.floor(Math.random() * V.length)]); t.push(V.filter(function (v) { return t.indexOf(v) < 0; })[0] || 'e'); t.push(C[Math.floor(Math.random() * C.length)]);
+    for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = t[i]; t[i] = t[j]; t[j] = x; }
+    return t;
+  };
   PV.FN = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'] };
   PV.ask = function (sc, it, mode, done, extra) {
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
@@ -667,7 +676,9 @@
     }
     if (it.kind === 'findall') {   /* tap every card that makes the target, then Check */
       var fa = {};
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fagrid">' + it.cards.map(function (c, i) { return '<button class="facard" data-fa="' + i + '">' + c + '</button>'; }).join('') + '</div>' +
+      /* it.inline: the cards are the words of a text, tapped right where they stand (proofreading); it.tail[i] = what follows card i (punctuation, space) */
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.inline ? '<p class="fainl">' + it.cards.map(function (c, i) { return '<button class="fainw" data-fa="' + i + '">' + c + '</button>' + ((it.tail || [])[i] || ' '); }).join('') + '</p>'
+        : '<div class="fagrid">' + it.cards.map(function (c, i) { return '<button class="facard" data-fa="' + i + '">' + c + '</button>'; }).join('') + '</div>') +
         '<div style="text-align:right"><button class="trade" id="fak" style="font-size:22px;padding:12px 26px">Check</button></div>');
       $$('[data-fa]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.fa; fa[i] = !fa[i]; b.classList.toggle('on', !!fa[i]); STAGE.tone([[fa[i] ? 640 : 420, .04, .06, 'sine']]); }; });
       $('#fak').onclick = function () { var got = it.cards.filter(function (c, i) { return fa[i]; }); if (!got.length) { PV.info('Tap a card first.'); return; }
@@ -776,6 +787,40 @@
       }; });
       return;
     }
+    if (it.kind === 'spell') {   /* WORD STUDY: hear a word (or read a clue) and spell it. Tap a letter tile to put it in the next empty box; tap a box to take its letter back; Check.
+         it.n = the word; it.tiles = the letter tiles (default: the word's letters + 3 decoys, shuffled); it.hear = what the guide reads ("sat. Dan sat down. sat."); it.sent = a sentence with ___ (optional); it.clue = a meaning clue (optional) */
+      var wd = String(it.n), tl = it.tiles || PV.tilesFor(wd), sx = [], hear = it.hear || wd;
+      it.tiles = tl;
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.sent ? '<p class="spsent">' + it.sent.replace('___', '<span class="spgap">' + wd.replace(/./g, '_ ') + '</span>') + '</p>' : '') +
+        (it.clue ? '<p class="spsent"><b>Clue:</b> ' + it.clue + '</p>' : '') + '<div id="spw"></div>');
+      var drawSp = function () {
+        $('#spw').innerHTML = '<div class="sphear"><button class="trade" id="sph">🔊 Hear it</button></div><div class="spboxes">' + wd.split('').map(function (c, i) { return '<button class="spbox' + (sx[i] != null ? ' on' : '') + '" data-sx="' + i + '" aria-label="box ' + (i + 1) + '">' + (sx[i] != null ? tl[sx[i]] : '') + '</button>'; }).join('') + '</div>' +
+          '<div class="sptiles">' + tl.map(function (t, i) { return '<button class="sptile" data-st="' + i + '"' + (sx.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
+          '<div style="text-align:right"><button class="trade" id="spk" style="font-size:22px;padding:12px 26px">Check</button></div>';
+        $('#sph').onclick = function () { STAGE.speak(hear); };
+        $$('[data-st]', $('#spw')).forEach(function (b) { b.onclick = function () { var e = -1; for (var i = 0; i < wd.length; i++) if (sx[i] == null) { e = i; break; } if (e < 0) return; sx[e] = +b.dataset.st; STAGE.tone([[560 + 40 * e, .05, .08, 'sine']]); drawSp(); }; });
+        $$('[data-sx]', $('#spw')).forEach(function (b) { b.onclick = function () { var i = +b.dataset.sx; if (sx[i] == null) return; sx[i] = null; drawSp(); }; });
+        $('#spk').onclick = function (e) { var got = ''; for (var i = 0; i < wd.length; i++) { if (sx[i] == null) { PV.info('Fill every box.'); return; } got += tl[sx[i]]; }
+          finish(got === wd, got, e.currentTarget, it.why); };
+      };
+      drawSp(); setTimeout(function () { STAGE.speak(hear); }, 450); return;
+    }
+    if (it.kind === 'sort') {   /* WORD STUDY: sort word cards into piles. Tap a card, then its pile (tap a card in a pile to take it back); Check when every card is in a pile.
+         it.bins = pile names; it.cards = [[word, pile index], ...]. No right or wrong shows until Check. */
+      var place = it.cards.map(function () { return -1; }), selS = -1;
+      var drawSo = function () {
+        $('#sow').innerHTML = '<div class="socards">' + it.cards.map(function (c, i) { return place[i] < 0 ? '<button class="card socard' + (selS === i ? ' pick' : '') + '" data-so="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</div>' +
+          '<div class="sobins">' + it.bins.map(function (b, j) { return '<div class="sobin" data-sb="' + j + '" role="button" tabindex="0"><b>' + b + '</b><span>' + it.cards.map(function (c, i) { return place[i] === j ? '<button class="sochip" data-sr="' + i + '">' + c[0] + '</button>' : ''; }).join('') + '</span></div>'; }).join('') + '</div>' +
+          '<div style="text-align:right"><button class="trade" id="sok" style="font-size:22px;padding:12px 26px">Check</button></div>';
+        $$('[data-so]').forEach(function (b) { b.onclick = function () { selS = +b.dataset.so; STAGE.tone([[600, .04, .06, 'sine']]); drawSo(); }; });
+        $$('[data-sr]').forEach(function (b) { b.onclick = function (e) { if (selS >= 0) return; e.stopPropagation(); place[+b.dataset.sr] = -1; drawSo(); };   /* with a card picked, a tap anywhere on the pile places it */ });
+        $$('[data-sb]').forEach(function (b) { b.onclick = function () { if (selS < 0) { PV.info('Tap a card first.'); return; } place[selS] = +b.dataset.sb; selS = -1; STAGE.tone([[700, .05, .08, 'triangle']]); drawSo(); }; });
+        $('#sok').onclick = function (e) { if (place.indexOf(-1) >= 0) { PV.info('Put every card in a pile.'); return; }
+          var ok = it.cards.every(function (c, i) { return place[i] === c[1]; });
+          finish(ok, place.slice(), e.currentTarget, it.why); };
+      };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="sortw" id="sow"></div>'); drawSo(); return;
+    }
     if (it.kind === 'pick') {   /* choose the reason: big text buttons */
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="picks">' + it.opts.map(function (o, i) { return '<button class="pk" data-c="' + i + '">' + o + '</button>'; }).join('') + '</div>');
       $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
@@ -873,7 +918,7 @@
       finish(ok, val, el, it.why || PV.whyNum(it.n, val));
     });
   };
-  PV.lock = function () { $$('#w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
+  PV.lock = function () { $$('#spw button, .sortw button, .fainl button, #w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
 
   /* PRACTICE LADDER: levels [{name, n, gen()}]; a miss explains, then a fresh item at the same level (at most 2 fresh items a slot) */
   PV.ladder = function (sc, levels, done) {
