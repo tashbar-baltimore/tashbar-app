@@ -4,10 +4,10 @@
 
 > **GAMES SPRINT (HoS 2026-12-02): for the next one to two weeks every builder session runs `docs/games/PROMPTS.md` instead of this prompt.** A session in the middle of a lesson batch finishes that batch (reviewed, seen, pull request open) and then switches.
 
-## Master prompt (version 5.3, HoS 2026-12-03)
+## Master prompt (version 5.4, 2026-12-14: every lesson is the first half of its rung's lesson + game day)
 
 ```
-TASHBAR LEARNING: THE MASTER PROMPT, version 5.3 (HoS 2026-12-03)
+TASHBAR LEARNING: THE MASTER PROMPT, version 5.4 (2026-12-14; 5.3 HoS 2026-12-03)
 Paste this whole prompt, unchanged, into a fresh Claude session with tashbar-baltimore/tashbar-app selected. Run 6 to 8 accounts at a time, started a little apart.
 ART: picture orders go by email to the HoS's image account: (the HoS's own copy has the address here; never write it in the repository, which is public). Finished pictures come back to the Google Drive folder "Tashbar Art Inbox" (https://drive.google.com/drive/folders/1LnxEEeQjSyH_akldye9PqOqn3DpsOq6W); no account owns it.
 NEWEST VERSION WINS: at every wake-up, read docs/lesson-redesign/PROMPTS.md on a fresh origin/main. If its master prompt is newer than this one, follow it instead (the ART line above still holds).
@@ -43,6 +43,12 @@ The order (flow:'explicit'):
  c. WE DO: the next Try it. The same kind of problem with help showing, one step at a time.
  d. YOU DO: the last Try its, one of them the BIG MOMENT. He solves a whole real problem with the real tool for this skill (blocks, bar model, number line, map, timeline, a note he edits, a graph he makes). Help hidden until he asks.
  e. CHECK: Show me (the 3 check questions), then DONE with his SKILL line.
+THE SECOND HALF IS THE GAME (version 5.4; the school, 2026-12-14: "I need them to be looked at as the second part of every lesson plan, of every lesson, of every skill, of every step of the skill ladder ... So the kids work every day to do half of that lesson and then to finish off and do this game."). Plan: docs/games/CORE-PLAN.md; the game side: docs/games/PROMPTS.md version 3.0.
+ - Every core lesson (Math, Reading, Language and Writing) is the FIRST HALF of one day: review, I do, we do, the BIG MOMENT, then Show me. The rung's game level opens by itself after Show me and is the YOU DO; the game's round finishes the lesson, then DONE. One line on his list.
+ - So write the first half to set up the game: the worked example and the we do use the same kind of item, words and model the game will use, so he walks into the game knowing exactly what to do. Your YOU DO Try its stay (the quality gate still counts them): they play when the rung has no live game yet, for a re-teach after a weak Show me, and on devices that cannot run the game. Make them good.
+ - Find the rung's game in docs/games/CORE-PLAN.md section 3 (and GC_GAMES in src/GameCore.js). If its design page says the game is the real tool for the BIG MOMENT (for example The Builders' Yard's blocks), the BIG MOMENT moves to the game; otherwise it stays in your lesson.
+ - LESSON rungs (READ.COMP, READ.LIT, READ.LV, WRIT.*): no game can do the thinking, so the second half drills the lesson's building blocks. Add game2 to the lesson: {words:[6-12 key words from the passage, each with its meaning as used here]} for The Word Tower, and, in writing lessons, {sentences:[4-8 sentences from the lesson, each with the one fix it needs]} for The Case Files. Check every meaning and fix yourself.
+ - Never build a drill inside a lesson to stand in for a game; name a rung that needs a game level in docs/games/COVERAGE.md section 6.
 Grades 6-8 (HoS: "keep it a little bit fun, different, spontaneous for 6 to 8"): in up to half the lessons of a unit you may open with a puzzle or a real case he tries FIRST, before the teaching (flow 'discover', 'case' or 'mission'). It still has a review:true Try it and the I do / we do / you do inside it.
 Inside that order:
 - Math: objects or a model first, then a picture, then numbers. Reading and spelling: one new pattern, then mixed with ones he knows.

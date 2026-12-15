@@ -40,7 +40,29 @@ in our Drive library, so that we can put them into the app appropriately." Order
    L06.18 Learn 1+Try 3 (chess hook kept: its words are about chess), L06.19 hook+Try 1, L06.20 hook, L06.22 Try 2 (trench hook from #1417 kept).
 5. read-lit-chanukah-bubby re-ordered 2026-12-10 (same thread): menorah EMPTY, Refael with empty box, Yaakov with the bag in his coat.
    When it comes: READ.LIT.L05.03 hook (U_G4_READ_LIT.html), 1100x620.
+6. 2026-12-10 20:23 check: Code Aleph Order 25 cast refs (7 of 8) filed in code-aleph art/pics + web (1d03974).
+   Still to come: ca-cast-book6-uri-ages. game-*/garden-tex-* uploads of 19:32 belong to game builders: left alone.
+7. 2026-12-11 02:23: ordered 4 G4 READ.COMP openings (QUEUE PL-G4RC-1..4: L05.05, .06, .08, .09; L05.07 skipped: a picture gives away the riddle).
+   When they come: replace the hook's scene m with the photo, keep the scene's t as cap (L05.09's quote line matters).
+   (That gap count was wrong: it missed hooks whose photo comes from a helper such as CH(n) in U_G4_READ_LIT. See item 9.)
+8. 2026-12-11 14:23: G4 READ.COMP L05.05/.06/.08/.09 and READ.LIT.L05.03 (chanukah-bubby, re-made) placed.
+   L05.05 and L05.09 hook t now carries the line the old scene showed (a caption does not show on the opening).
+   Code Aleph: ca-b3-cover, ca-b4-cover (ORDER-03) and ca-cast-book6-uri-ages filed; they go live with the next publish.
    The -alt versions stay in Drive. game-tower-* files in the inbox belong to a game builder (no order in QUEUE): left alone.
+9. 2026-12-11 20:23: re-counted hooks with no photo (counting helper calls like CH(n) as photos). G4 READ.LIT and G7 WRIT.PARA have none
+   missing (L05.05 waits on read-lit-soup-neighbor, ordered 11-30). G2 READ.PHON hooks are word tasks with kpic picture words: no order.
+   Ordered 11 openings (QUEUE PL-WR-1..11): G3 WRIT.ESSAY L04.01-.06 and G2 WRIT.PARA L03.04, .05, .06, .15, .16. Email sent 20:40 UTC.
+   When they come: add m:{type:'photo',...,w:1100,h:825} to the hook (G3 WRIT.ESSAY is JSON style; G2 WRIT.PARA is JS style); keep the hook t.
+   Remaining small gaps (1-5 each) are mostly math units; order only where a picture helps the question.
+10. 2026-12-11 22:23: all 11 PL-WR pictures came back (20:40), passed the picture rules, placed in their hooks (1100x825).
+   WRIT.ESSAY.L04.04: the scene held the jumbled tortoise facts, so they moved into hook t ("Yehoshua's page: ...").
+11. 2026-12-12: paused the 2-hour check over Shabbos (04:23 to 23:40 UTC), then turned it back on.
+   Ordered 5 more openings (QUEUE PL-WR-12..16): READ.VOC L04.04, .05, .07; LANG.GRAM.L05.03; MATH.MEAS.L04.05. Email sent 23:45 UTC.
+   When they come: L05.03 and MEAS L04.05 have a scene m; move its t into the hook t before replacing m with the photo.
+   These QUEUE rows are on the work branch only; they go in with the pull request that places the pictures.
+   Skipped (the m is the task itself, or Ima is in the scene): LANG.GRAM.L05.02, LANG.MECH L04.03/.05, math area/rect models.
+12. 2026-12-13 02:23: PL-WR-12..16 came back (00:41), passed the picture rules, placed. LANG.GRAM.L05.03 and MATH.MEAS.L04.05 scene lines moved into hook t.
+   No orders are open now. Remaining gaps: lessons whose hook m is the task itself (math models, tiles, Cleveland Ohio); leave those.
 
 ## Decisions
 - A picture that breaks a rule in a small way is retouched (crosses, holly, a fold seam); the Drive original stays untouched. The HoS is told.

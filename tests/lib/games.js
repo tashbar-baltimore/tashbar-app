@@ -48,16 +48,25 @@ function server() {
     ids.forEach(id => { ['ogg', 'mp3'].forEach(x => { if (!fs.existsSync(path.join(root, 'art', 'sounds', id + '.' + x))) f('sound ' + id + '.' + x + ' is named by the game core but missing from art/sounds'); }); if (cat.indexOf(id) < 0) f('sound ' + id + ' has no catalog row'); });
     if (ids.length >= 20) oks.push('games: the core\'s ' + ids.length + ' kit sounds are all in the art library');
   }
+  { /* C-FLOW: the game is the lesson's second half, so the lesson player's "hide everything but the lesson" rule must leave the game overlay (#tlg) showing */
+    const ob = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'OneBite.html'), 'utf8'), m = /body\.ob-on > ([^{]+)\{[^}]*display:\s*none/.exec(ob);
+    if (m && !/:not\(\[id="tlg"\]\)/.test(m[1])) f('C-FLOW: OneBite.html hides every page part but the lesson (body.ob-on > ...) and that hides the game that opens after Show me; add :not([id="tlg"]) (an attribute: #tlg would outrank the shows allowed on the Done screen)');
+  }
+  { /* the finale stays in view (G-E1X review 26 #2): after a world's finale the save shows as a small pill in the top bar, never a panel over the middle of the world */
+    const core = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'GameCoreUI.html'), 'utf8'), i = core.indexOf('function endRound()'), seg = i < 0 ? '' : core.slice(i, core.indexOf('var payload', i)), fin = seg.slice(seg.indexOf('after(function () {'));
+    if (!seg || fin.length === seg.length) f('the game core has no endRound finale branch to check');
+    else if (/tlg-panel/.test(fin)) f('after a finale the core paints a "Saving" panel over the world; show the save as a small top-bar pill instead');
+    else oks.push('games: after a finale the save is a top-bar pill, the world\'s moment stays in view'); }
   const ev = s => JSON.parse(vm.runInContext('JSON.stringify(' + s + ')', rt.ctx));
   const res = (fn, ...a) => { try { return rt.call(fn, a); } catch (e) { return { error: String(e && e.message || e) }; } };
   const TABLES = ev('TABLES'), bk = store.books[BOOK] = { tabs: {}, order: [] };
   TABLES.forEach(n => { bk.tabs['TL ' + n] = { rows: [['Record ID', 'Record JSON', 'Updated at (UTC)', 'Updated by']] }; bk.order.push('TL ' + n); });
   res('msBootstrap');
   const H = (s, c) => vm.runInContext('msHash_(' + JSON.stringify(s) + ',' + JSON.stringify(c) + ')', rt.ctx);
-  const boys = [['TESTGC01', 'Made-up Boy A', '7511', 'grade 4'], ['TESTGC02', 'Made-up Boy B', '7512', 'grade 1'], ['TESTGC03', 'Made-up Boy C', '7513', 'grade 5']];
+  const boys = [['TESTGC01', 'Made-up Boy A', '7511', 'grade 4'], ['TESTGC02', 'Made-up Boy B', '7512', 'grade 1'], ['TESTGC03', 'Made-up Boy C', '7513', 'grade 5'], ['TESTGC04', 'Made-up Boy D', '7514', 'grade 3']];
   const roster = bk.tabs.MS_Roster.rows; boys.forEach((b, i) => { const row = roster[0].map(() => ''); row[0] = b[0]; row[1] = b[1]; row[5] = 'gcsalt' + i; row[6] = H('gcsalt' + i, b[2]); row[7] = true; row[8] = b[3]; roster.push(row); });
   vm.runInContext("CacheService.getScriptCache().put('ms_tok_gc-staff', JSON.stringify({role:'staff',sid:null,pid:null,staff:null,who:{id:'GCT',name:'Made-up Rebbe',role:'head'}}), 600)", rt.ctx);
-  const A = res('msSignInFast', '7511'), B = res('msSignInFast', '7512'), C = res('msSignInFast', '7513');
+  const A = res('msSignInFast', '7511'), B = res('msSignInFast', '7512'), C = res('msSignInFast', '7513'), D = res('msSignInFast', '7514');
   if (!A || !A.token || !B || !B.token) return { fails: fails.concat('games (server): the made-up boys could not sign in'), oks };
   const SID = 'TESTGC01', setDay = d => vm.runInContext('gcDay_ = function () { return ' + JSON.stringify(d) + '; }', rt.ctx);
   const gcCents = () => ev("moneyRowsFor_('" + SID + "')").filter(r => /^gc:/.test(r.key)).reduce((a, r) => a + r.cents, 0);
@@ -85,6 +94,23 @@ function server() {
   const k1 = res('gcMine', B.token, 'TESTGC02', 'sky'); if (!k1 || k1.ok !== false || k1.why !== 'k1') f('a Grade 1 boy must be refused (got ' + JSON.stringify(k1).slice(0, 120) + ')');
   const m0 = res('gcMine', A.token, SID, 'sky');
   if (!m0 || !m0.ok || m0.cur !== 'A1' || m0.placed || m0.levels.length !== 20 || m0.target !== 3000) f('a new Grade 4 boy: cur A1, not placed, 20 bridges, 3 s target (got ' + JSON.stringify(m0 && { cur: m0.cur, placed: m0.placed, n: m0.levels && m0.levels.length, t: m0.target, e: m0.error }) + ')');
+  /* 2a. FROM A LESSON (row C-FLOW): passing a lesson opens its rung's level for a boy who has none to play yet: the levels before it
+     become placed (never mastered, never paid), he counts as placed (no story, no trail), and he lands on that rung */
+  { const sk = ev("(function(){ var L = GC_GAMES.sky.levels; for (var i = 1; i < L.length; i++) if (L[i].skill !== L[0].skill) return [L[i].skill, L[i].id, i]; return null; })()");
+    const d0 = res('gcMine', D.token, 'TESTGC04', 'sky'), fl = sk && res('gcFromLesson', D.token, 'TESTGC04', 'sky', sk[0]);
+    if (!d0 || d0.placed) f('C-FLOW: the made-up Grade 3 boy starts unplaced');
+    else if (!fl || !fl.ok || !fl.placed || fl.cur !== sk[1]) f('C-FLOW: passing the lesson for ' + (sk && sk[0]) + ' must open its first level ' + (sk && sk[1]) + ' (got ' + JSON.stringify(fl && { ok: fl.ok, placed: fl.placed, cur: fl.cur }) + ')');
+    else {
+      const before = fl.levels.slice(0, sk[2]);
+      if (!before.every(l => l.state === 'placed')) f('C-FLOW: the levels before the rung become placed (got ' + before.map(l => l.id + ':' + l.state).join(' ') + ')');
+      if ((fl.masteredSkills || []).length) f('C-FLOW: opening a rung from a lesson never masters a lesson');
+      if (ev("moneyRowsFor_('TESTGC04')").some(r => /^gc:/.test(r.key))) f('C-FLOW: opening a rung from a lesson never pays');
+      const again = res('gcFromLesson', D.token, 'TESTGC04', 'sky', 'READ.FLU.L05.03');
+      if (!again || again.cur !== sk[1]) f('C-FLOW: a lesson no level teaches changes nothing (got cur ' + (again && again.cur) + ')');
+    }
+    const k1f = res('gcFromLesson', B.token, 'TESTGC02', 'sky', sk && sk[0]); if (!k1f || k1f.ok !== false) f('C-FLOW: a K-1 boy is refused (his own games path)');
+    let other = null; try { other = res('gcFromLesson', D.token, 'TESTGC01', 'sky', sk && sk[0]); } catch (e) { other = 'refused'; }
+    if (other !== 'refused' && other && other.ok) f('C-FLOW: a boy may only open his own levels'); }
   /* 2b. the staff preview (Curriculum Preview, Games): every level open, staff only, nothing saved */
   const pv = res('gcPreview', 'gc-staff', 'sky', 7), pk = res('gcPreview', A.token, 'sky', 5);
   if (!pv || !pv.ok || !pv.preview || !pv.placed || pv.levels.some(l => l.state !== 'open') || pv.cents || (pv.today && pv.today.cents) || pv.target !== ev('gcTarget_(GC_GAMES.sky, 7)')) f('the staff preview opens every level for the grade asked (got ' + JSON.stringify(pv && { ok: pv.ok, e: pv.error, s: (pv.levels || []).map(l => l.state).slice(0, 3), t: pv.target }) + ')');
@@ -208,6 +234,14 @@ function server() {
     if (sr.length !== 12 || sr.filter(r => r[2] === 'TEST.ODD.L01.01').length !== 6 || sr.filter(r => r[2] === 'TEST.LEVEL.L01.01').length !== 6) f('skillOf decides the evidence skill, and nothing from it falls back to the level\'s skill (got ' + JSON.stringify(sr.map(r => r[2])) + ')'); }
   vm.runInContext('delete GC_GAMES.sotest;', rt.ctx);
 
+  /* 9c. a goal per level: target(grade, levelId) lets a level played by moving tiles or a line have a longer goal than a typed one */
+  vm.runInContext('GC_GAMES.lttest = { name: "Level goal test", levels: [1, 2].map(function (k) { return { id: "Q" + k, ch: "c1", skill: "TEST.LEVEL.L01.01", items: function () { var o = []; for (var i = 1; i <= 20; i++) o.push([i]); return o; } }; }), chapters: [{ id: "c1", name: "C" }], answer: function (lv, d) { return d[0]; }, target: function (g, lv) { return lv === "Q2" ? 7000 : 3000; }, masters: {} };', rt.ctx);
+  { const lt = lv => { const a = []; for (let i = 1; i <= 12; i++) a.push({ lv, d: [i], g: String(i), ms: 5000 }); const s0 = res('gcStart', A.token, SID, 'lttest'); tick(600000); return res('gcSave', A.token, SID, 'lttest', { id: s0 && s0.id, mode: 'play', lv, answers: a }); };
+    const q1 = lt('Q1'), q2 = lt('Q2'), mv = res('gcMine', A.token, SID, 'lttest'), tq = mv && mv.levels ? mv.levels.map(l => l.target) : [];
+    if (!q1 || q1.qualified || !q2 || !q2.qualified || (q2.note || {}).target !== 7000) f('a level goal from target(grade, levelId): 5 s answers are too slow for a 3 s level and strong on a 7 s level (got ' + JSON.stringify([q1 && q1.qualified, q2 && q2.qualified, q2 && q2.note]) + ')');
+    if (tq.join(',') !== '3000,7000' || !mv || mv.target !== 3000) f('the game view gives each level its goal and keeps the game goal for chapter tests (got ' + JSON.stringify([tq, mv && mv.target]) + ')'); }
+  vm.runInContext('delete GC_GAMES.lttest;', rt.ctx);
+
   /* 10. every How to do it box and every picture of why says only true things, and the steps end on the answer */
   tipsTrue().forEach(f);
 
@@ -275,6 +309,8 @@ async function page(pg) {
         tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps'));
         const steps = document.querySelectorAll('#tlg .tlg-steps li').length; if (steps < 2 || !Q('#tlg .tlg-ex')) bad('How to do it must give 2-3 steps and a worked example (got ' + steps + ' steps)');
         tap('[data-tlg="unhow"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
+        tap('[data-tlg="how"]'); await waitFor(() => Q('#tlg .tlg-steps')); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'), 1500))) bad('Escape in How to do it must go back to his question, not close the game');
         let R = TLGAME.state().round; typeAns(Number(R.item.a) + 1);
         if (!(await waitFor(() => Q('#tlg .tlg-why svg, #tlg .tlg-why div'), 1500))) bad('a miss must show the right answer and a picture of why');
         else { const big = (Q('#tlg #tlg-in') || {}).textContent, typed = (Q('#tlg .tlg-typed s') || {}).textContent; if (big !== String(R.item.a) || !typed) bad('a miss shows the RIGHT answer big and his answer small and crossed out (big "' + big + '", typed "' + typed + '")'); }
@@ -319,6 +355,82 @@ async function page(pg) {
               let g4 = 0; while (TLGAME.state() && TLGAME.state().round && g4++ < 60) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R4 = TLGAME.state().round; if (!R4) break;
                 lvs.push(R4.item.lv); typeAns(g4 <= 2 ? '99' : R4.item.a); await sleep(g4 <= 2 ? 2300 : 300); } }
             if (lvs.some(x => x !== 'A6' && x !== 'A4') || lvs.indexOf('A4') < 0) bad('reviewOk: only the levels it allows mix in, and the easy items after two misses come from them (got ' + lvs.join(',') + ')');
+            TLGAME.close(); await sleep(100);
+            /* levelFor (G-E1X): a game names the earlier level of the next item (every third gate); a level he has not finished is ignored */
+            TLGAME.register({ id: 'levelfortest', name: 'Level test', answer: (lv, d) => d[0] + d[1], levelFor: (cur, st) => st === 0 ? 'A9' : st % 3 === 2 ? 'A4' : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('levelfortest', { from: 'test' }); const lf = [], lfp = [];
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+              for (let g7 = 0; g7 < 9; g7++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock); const R7 = TLGAME.state().round; if (!R7) break; lf.push([R7.stones || 0, R7.item.lv]); await sleep(60); { const pl = Q('#tlg .tlg-tbl'), nm = ((TLGAME.state().view.levels || []).find(l => l.id === R7.item.lv) || {}).name; if (pl && nm && pl.textContent.trim() !== nm) lfp.push(R7.item.lv + ':' + pl.textContent.trim()); } typeAns(R7.item.a); await sleep(300); } }
+            if (lf.length < 9 || lf.some(([st, lv]) => (st % 3 === 2 && lv !== 'A4') || lv === 'A9')) bad('levelFor: the level the game names comes next when he has finished it, never one he has not (got ' + lf.map(x => x.join(':')).join(' ') + ')');
+            if (lfp.length) bad('skill pill: names the skill of the question on screen, not the round\'s (review 15, G-E1X; got ' + lfp.join(' ') + ')');
+            TLGAME.close(); await sleep(100);
+            /* pad rows (review 14, G-E1X): the point and the minus sit on the 0 row and Check fills the last row; no key is ever alone on a row */
+            for (const pdx of [{ dot: true }, { neg: true, dot: true }]) {
+              TLGAME.register({ id: 'padrowtest', name: 'Pad test', answer: (lv, d) => d[0] + d[1], pad: pdx, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+              TLGAME.open('padrowtest', { from: 'test' });
+              if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg .tlg-pad'));
+                const pr = Q('#tlg .tlg-pad').getBoundingClientRect(), bs = [...document.querySelectorAll('#tlg .tlg-pad [data-tlg="k"]')].map(b => ({ k: b.getAttribute('data-k'), r: b.getBoundingClientRect() })), rows = {};
+                bs.forEach(b => { const y = Math.round(b.r.top / 8); (rows[y] = rows[y] || []).push(b); });
+                const lone = Object.values(rows).filter(r => r.length === 1 && r[0].r.width < pr.width * 0.55), dot = bs.find(b => b.k === 'dot'), zero = bs.find(b => b.k === '0'), ok = bs.find(b => b.k === 'ok');
+                if (lone.length) bad('pad ' + JSON.stringify(pdx) + ': a key sits alone on its row (' + lone.map(r => r[0].k).join(',') + ')');
+                if (!dot || !zero || Math.abs(dot.r.top - zero.r.top) > 4) bad('pad ' + JSON.stringify(pdx) + ': the point key sits on the 0 row');
+                if (!ok || ok.r.width < (pdx.neg ? 0.6 : 0.85) * (pr.width - 30)) bad('pad ' + JSON.stringify(pdx) + ': Check fills its own row (' + (ok ? Math.round(ok.r.width) : 0) + ' of ' + Math.round(pr.width) + ' px)'); }
+              TLGAME.close(); await sleep(100); }
+            /* the miss line (review 14, G-E1X): a long why wraps inside the card, the card does not widen, and "You typed" has room under the blank */
+            TLGAME.register({ id: 'whytest', name: 'Why test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), why: it => 'Start at ' + it.d[0] + ' and count on ' + it.d[1] + ' more, one at a time, on the number line. So the answer is ' + it.a + ', not what you typed.', howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('whytest', { from: 'test' });
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && Q('#tlg-card'));
+              const w0 = Q('#tlg-card').getBoundingClientRect().width; typeAns('999'); await waitFor(() => Q('#tlg .tlg-why') && Q('#tlg .tlg-typed')); await sleep(400);
+              const cw = Q('#tlg-card').getBoundingClientRect(), wy = Q('#tlg .tlg-why').getBoundingClientRect(), ty = Q('#tlg .tlg-typed').getBoundingClientRect(), bi = Q('#tlg-in').getBoundingClientRect();
+              if (cw.width > w0 + 4 || wy.right > cw.right + 1 || wy.left < cw.left - 1) bad('miss line: a long why wraps inside the card and never widens it (card ' + Math.round(w0) + ' -> ' + Math.round(cw.width) + ' px)');
+              if (ty.top < bi.bottom + 6) bad('miss line: "You typed" has room under the blank (' + Math.round(ty.top - bi.bottom) + ' px)');
+              const tf = parseFloat(getComputedStyle(Q('#tlg .tlg-typed')).fontSize), fc = getComputedStyle(Q('#tlg-in')).color;   /* review 16 #12 (G-E1X): a miss never looks like a right answer: his answer is big enough to read, the right one in plain ink (green read as "you got it") */
+              if (tf < 20) bad('miss line: "You typed" is big enough to read at a glance, 20 px or more (got ' + tf + ' px)');
+              if (fc === 'rgb(31, 138, 76)') bad('miss line: the right answer is in plain ink, not the green of a right answer'); }
+            TLGAME.close(); await sleep(100);
+            /* the miss card (review 15, G-E1X): the card keeps one width from a short question to a usual one, and the worked answer (the why's last line) is big, bold and dark */
+            TLGAME.register({ id: 'cardtest', name: 'Card test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), why: it => '<div>Count on from ' + it.d[0] + '.</div><div>So ' + it.d[0] + ' + ' + it.d[1] + ' = ' + it.a + '.</div>', howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('cardtest', { from: 'test' });
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && Q('#tlg-card') && Q('#tlg .tlg-q'));
+              const cq = Q('#tlg .tlg-q'), ws = [];
+              for (const tx of ['1 + 2', '2.75 × 1,000 =']) { cq.textContent = tx; await sleep(40); ws.push(Math.round(Q('#tlg-card').getBoundingClientRect().width)); }
+              if (Math.abs(ws[0] - ws[1]) > 2) bad('miss card: the card keeps one width from a short question to a usual one (' + ws.join(' -> ') + ' px)');
+              typeAns('999'); await waitFor(() => Q('#tlg .tlg-why > div:last-child')); await sleep(300);
+              const lw = Q('#tlg .tlg-why > div:last-child'), cs = getComputedStyle(lw), rgb = (cs.color.match(/[\d.]+/g) || [255, 255, 255]).map(Number), lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+              if (parseFloat(cs.fontSize) < 19 || Number(cs.fontWeight) < 700 || lum > 0.25) bad('miss card: the worked answer is big, bold and dark (' + cs.fontSize + ', weight ' + cs.fontWeight + ', ' + cs.color + ')'); }
+            TLGAME.close(); await sleep(100);
+            /* the blank keeps its words (review 14, G-E1X): in a long question that wraps, the blank never starts or ends a line alone; the word before and the word after stay on its line */
+            TLGAME.register({ id: 'gluetest', name: 'Glue test', answer: (lv, d) => d[0] + d[1], show: it => ({ html: 'Twelve dollars plus fifty nine cents is twelve dollars and {in} hundredths of a dollar', say: '', long: true }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('gluetest', { from: 'test' });
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg-in'));
+              const gq = Q('#tlg .tlg-q'), gl = [];
+              for (const wd of [200, 240, 280, 320, 360]) { gq.style.width = wd + 'px'; gq.style.maxWidth = wd + 'px'; await sleep(30);
+                const bi = Q('#tlg-in').getBoundingClientRect(), wr = w => { const tw = document.createTreeWalker(gq, NodeFilter.SHOW_TEXT); let nd; while ((nd = tw.nextNode())) { const ix = nd.data.indexOf(w); if (ix >= 0) { const rg = document.createRange(); rg.setStart(nd, ix); rg.setEnd(nd, ix + w.length); return rg.getBoundingClientRect(); } } return null; },
+                  ra = wr('and '), rb = wr(' hundredths') || wr('hundredths'),
+                lh = (parseFloat(getComputedStyle(gq).lineHeight) || 40) * 0.5;   /* an empty blank is only its 5 px line: compare against half a line */
+                if (!ra || !rb || Math.abs(ra.bottom - bi.bottom) > lh || Math.abs(rb.bottom - bi.bottom) > lh) gl.push(wd); }
+              if (gl.length) bad('blank: in a long question the blank keeps the word before and after it on its line (alone at ' + gl.join(',') + ' px)'); }
+            TLGAME.close(); await sleep(100);
+            /* review 22 (G-E1X): after a sign the blank keeps the number before the sign too (a phone line started with "= ___ hundredths") */
+            TLGAME.register({ id: 'gluetest2', name: 'Glue test 2', answer: (lv, d) => d[0] + d[1], show: it => ({ html: 'Write it in hundredths: 12.34 = {in} hundredths of a dollar', say: '', long: true }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('gluetest2', { from: 'test' });
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play' && Q('#tlg-in'));
+              const gq = Q('#tlg .tlg-q'), gl = [];
+              for (const wd of [200, 240, 280, 320, 360]) { gq.style.width = wd + 'px'; gq.style.maxWidth = wd + 'px'; await sleep(30);
+                const bi = Q('#tlg-in').getBoundingClientRect(), wr = w => { const tw = document.createTreeWalker(gq, NodeFilter.SHOW_TEXT); let nd; while ((nd = tw.nextNode())) { const ix = nd.data.indexOf(w); if (ix >= 0) { const rg = document.createRange(); rg.setStart(nd, ix); rg.setEnd(nd, ix + w.length); return rg.getBoundingClientRect(); } } return null; },
+                  ra = wr('12.34'), lh = (parseFloat(getComputedStyle(gq).lineHeight) || 40) * 0.5;
+                if (!ra || Math.abs(ra.bottom - bi.bottom) > lh) gl.push(wd); }
+              if (gl.length) bad('blank: after a sign the blank keeps the number before the sign on its line (split at ' + gl.join(',') + ' px)'); }
+            TLGAME.close(); await sleep(100);
+            /* a still top bar (review 14, G-E1X): from item to item the card does not move, and on a wide screen the progress pill keeps its place when the streak pill comes and the story line changes */
+            TLGAME.register({ id: 'toptest', name: 'Top test', answer: (lv, d) => d[0] + d[1], show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }),
+              world: { hud: Rr => window.TLK.pill('now', ['Short', 'A much longer story line for this lock', 'Mid length line'][(Rr.stones || 0) % 3]) } });
+            TLGAME.open('toptest', { from: 'test' }); const tp = [];
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]'); await waitFor(() => TLGAME.state().screen === 'play');
+              for (let g8 = 0; g8 < 6; g8++) { await waitFor(() => TLGAME.state().round && !TLGAME.state().round.lock && Q('#tlg-card')); await sleep(80); const R8 = TLGAME.state().round; if (!R8) break;
+                const cr = Q('#tlg-card').getBoundingClientRect(), pr8 = Q('#tlg .tlg-top .tlk-prog').getBoundingClientRect(); tp.push([Math.round(cr.top), Math.round(pr8.left + pr8.width / 2), R8.streak || 0]); typeAns(R8.item.a); await sleep(300); } }
+            const wide8 = innerWidth > 600, tops8 = tp.map(x => x[0]), mids8 = tp.map(x => x[1]);
+            if (tp.length < 6 || Math.max(...tops8) - Math.min(...tops8) > 2 || (wide8 && Math.max(...mids8) - Math.min(...mids8) > 2)) bad('top bar: the card and the progress pill keep their places from item to item (card tops ' + tops8.join(',') + '; progress centres ' + mids8.join(',') + ')');
             TLGAME.close(); await sleep(100);
             /* follow (G-E3): after a right answer, the item the game names comes next, marked follow; after a miss, no follow */
             TLGAME.register({ id: 'followtest', name: 'Follow test', answer: (lv, d) => d[0] + d[1], follow: it => it.d[0] === 3 ? [4, 4] : [3, 3], pace: ms => 'Storyclock ' + typeof ms, ramp: (lv, st, items) => st < 2 ? items.filter(d => d[0] === 3 || d[0] === 4) : null, show: it => ({ text: it.d[0] + ' + ' + it.d[1], say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
@@ -436,8 +548,8 @@ async function page(pg) {
           const BA = d => (d[0] % 2) ? String((d[0] % 10) * 10 + (d[1] % 10)) : 'a, b, c, d';
           TLGAME.register({ id: 'buildtest', name: 'Build test', answer: (lv, d) => BA(d), inputFor: it => (it.d[0] % 2) ? 'build' : 'order',
             build: () => [{ name: 'Beams', place: 'tens', value: 10 }, { name: 'Blocks', place: 'ones', value: 1 }], order: () => ['c', 'a', 'd', 'b'],
-            show: it => ({ html: 'Load {in}', say: 'build' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: { pick: p => oPicks.push(p) } });
-          let oPicks = [], oPickDone = false;
+            show: it => ({ html: 'Load {in}', say: 'build' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: { pick: (p, api) => { oPicks.push(p); oApi = api; } } });
+          let oPicks = [], oPickDone = false, oApi = null, oApiDone = false;
           TLGAME.open('buildtest', { from: 'test' });
           if (!(await waitFor(() => Q('#tlg [data-tlg="play"]')))) bad('build: the map did not open');
           else {
@@ -467,6 +579,15 @@ async function page(pg) {
                 oSeen = true;
                 if (document.querySelectorAll('#tlg .tlg-pad [data-tlg="o"]').length !== 5) { bad('order: four tiles and Undo'); break; }
                 if (TLGAME.isWorld() || !TLGAME.isLive()) bad('order: a game with no world input and no liveGate is not a world game and takes answers at once');
+                if (oPickDone && !oApiDone && oApi) {   /* api.order (G-E7): the scene places a tile as a tap does; Undo with 'del'; a bad index is refused; the last one answers */
+                  oApiDone = true; const n0 = oPicks.length;
+                  if (!oApi.order(1) || !oApi.order(2) || !oApi.order('del')) bad('api.order: placing tiles and Undo from the scene');
+                  if (TLGAME.state().round.typed !== 'a') bad('api.order: Undo from the scene takes the last tile back (got ' + TLGAME.state().round.typed + ')');
+                  if (oApi.order(1) || oApi.order(9)) bad('api.order: a tile already placed, or one that does not exist, is refused');
+                  oApi.order(3); oApi.order(0); oApi.order(2);
+                  if (oPicks.length - n0 !== 6) bad('api.order: the scene hears world.pick for every step it plays (got ' + (oPicks.length - n0) + ')');
+                  if (!(await waitFor(() => TLGAME.state().round && TLGAME.state().round.lock, 1000))) bad('api.order: the last tile answers');
+                  await sleep(300); continue; }
                 oPicks = [];
                 key('2'); tap('[data-o="2"]'); tap('[data-o="del"]');
                 if (TLGAME.state().round.typed !== 'a') bad('order: Undo takes the last tap back (got ' + TLGAME.state().round.typed + ')');
@@ -481,6 +602,7 @@ async function page(pg) {
             }
             if (!bSeen || !oSeen) bad('build: one round must use both build and order');
             if (oSeen && !oPickDone) bad('order: the world pick hook was never checked');
+            if (oPickDone && !oApiDone) bad('api.order: never checked (one round needs two order items)');
             if (!(await waitFor(() => TLGAME.state() && TLGAME.state().screen === 'end', 6000))) bad('build: right loads and right orders must end the round');
           }
           TLGAME.close(); await sleep(100);
@@ -586,7 +708,7 @@ async function page(pg) {
           const HA = d => HK(d) === 0 ? String(((d[0] * 7 + d[1]) % 100) / 100) : HK(d) === 1 ? String((d[0] + d[1]) % 21 - 10) : HK(d) === 2 ? (((d[0] + d[1]) % 2) ? '5640' : '5.64') : String((d[0] * 11 + d[1]) % 60 + 3);
           const HOLD = { on: 0, done: 0 };   /* a world may ask the core to hold the next item while its move plays (up to 1.6 s) */
           TLGAME.register({ id: 'harbourtest', name: 'Harbour test', answer: (lv, d) => HA(d), inputFor: it => ['fill', 'step', 'slide', 'cents'][HK(it.d)],
-            fill: () => ({ min: 0, max: 1, step: 0.01, marks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => ({ at: t / 10, label: t === 10 ? '1' : '0.' + t })) }),
+            fill: () => ({ min: 0, max: 1, step: 0.01, marks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(t => ({ at: t / 10, label: t === 10 ? '1' : '0.' + t })), zoomBare: true }),
             step: () => ({ min: -15, max: 15, step: 1, start: 0, big: 5, marks: [-15, -10, -5, 0, 5, 10, 15].map(t => ({ at: t, label: String(t) })) }),
             slide: () => ({ digits: '564', at: 0 }), cents: () => ({ pre: '$7 and', coins: [{ name: 'dime', value: 10 }, { name: 'penny', value: 1 }] }),
             show: it => ({ html: 'Set it {in}', say: 'harbour' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: { answer: r => (r.ok && HOLD.on ? 900 : undefined) } });
@@ -602,6 +724,7 @@ async function page(pg) {
               if (kind === 'fill' || kind === 'step') {
                 const L = R6.line; if (!L || !Q('#tlg .tlg-lsvg') || document.querySelectorAll('#tlg .tlg-line [data-tlg="ln"]').length !== 5) { bad(kind + ': the line, four step keys and Check'); break; }
                 { const q0 = Q('#tlg .tlg-q'); if (q0 && q0.scrollWidth > q0.clientWidth + 2) bad(kind + ': the question runs off its card (' + q0.scrollWidth + ' > ' + q0.clientWidth + ')'); }
+                { const sv = Q('#tlg .tlg-lsvg'), kx = sv.getBoundingClientRect().width / sv.viewBox.baseVal.width, tiny = [...sv.querySelectorAll('text')].map(e => Math.round(Number(e.getAttribute('font-size')) * kx * 10) / 10).filter(px => px < 11.5); if (tiny.length && !seen['tiny' + kind]) { seen['tiny' + kind] = 1; bad(kind + ': the line\'s numbers must be at least 12 px at ' + innerWidth + ' px (got ' + tiny.join(', ') + ')'); } }
                 if (kind === 'fill' && !missed.tap) { missed.tap = 1;   /* a tap on the gauge sets the mark there; a tap on the zoom sets hundredths */
                   const tapAt = (vx, vy) => { const sv = Q('#tlg .tlg-lsvg'), rc = sv.getBoundingClientRect(), vb = sv.viewBox.baseVal; sv.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: rc.left + vx / vb.width * rc.width, clientY: rc.top + vy / vb.height * rc.height })); Q('#tlg').dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); };
                   tapAt(44, 150); if (TLGAME.state().round.typed !== '0.5') bad('fill: a tap halfway up the gauge sets 0.5 (got ' + TLGAME.state().round.typed + ')');
@@ -614,14 +737,27 @@ async function page(pg) {
                 if (kind === 'fill') { const sv = Q('#tlg .tlg-lsvg'), zt = [...sv.querySelectorAll('path')].filter(e => /H194$/.test(e.getAttribute('d') || '')).length;
                   if (sv.getAttribute('viewBox') !== '0 0 252 300' || zt !== 11) bad('fill: hundredths get a zoom on the tenth he is in, its 11 lines wide apart (viewBox ' + sv.getAttribute('viewBox') + ', lines ' + zt + ')');
                   const mt = [...sv.querySelectorAll('path')].filter(e => /H62$/.test(e.getAttribute('d') || '')).length; if (mt !== 11) bad('fill: with the zoom, the tube shows only its 11 tenth lines, not 101 hairlines (got ' + mt + ')');
+                  { const zl = sv.querySelector('.tlg-zlink'), zb = sv.querySelector('.tlg-zband'), tube = sv.querySelector('rect'), ty = +tube.getAttribute('y'), tb = ty + +tube.getAttribute('height'), ends = [...sv.querySelectorAll('text')].filter(e => e.getAttribute('x') === '76').map(e => +e.getAttribute('y') - 8);   /* review 15 (G-E1X) */
+                    if (!zb || !zl || !/^M66 /.test(zl.getAttribute('d') || '')) bad('fill: the part of the tube the zoom shows is marked on the tube, and the zoom\'s link starts at the tube\'s edge (band ' + !!zb + ', link ' + (zl && zl.getAttribute('d')) + ')');
+                    { const rs = [...sv.querySelectorAll('rect')].map(e => e.getBoundingClientRect()), pd = Q('#tlg .tlg-pad').getBoundingClientRect(), mid = (Math.min(...rs.map(r => r.left)) + Math.max(...rs.map(r => r.right))) / 2, pm = (pd.left + pd.right) / 2;
+                      if (Math.abs(mid - pm) > 12) bad('fill: the gauge and its zoom sit centred in the panel (their middle ' + Math.round(mid) + ' px, the panel\'s ' + Math.round(pm) + ' px)'); }
+                    if (!ends.length || ends.some(y => y <= ty + 6 || y >= tb - 6)) bad('fill: every gauge number sits by its own line inside the tube, not by a corner (tube ' + ty + '-' + tb + ', lines at ' + ends.join(',') + ')'); }
                   const fsz = [...sv.querySelectorAll('text')].map(e => Number(e.getAttribute('font-size'))); if (!fsz.length || Math.min(...fsz) < 20) bad('fill: the gauge numbers are drawn at 20 or more (26 when there are 5 or fewer), so a phone shows them at about 13 px (got ' + fsz.join(',') + ')'); }
+                if (kind === 'fill' && [...Q('#tlg .tlg-lsvg').querySelectorAll('text')].some(e => e.getAttribute('x') === '198')) bad('fill: with zoomBare the zoom has no numbers while he works (its ends would print the tenth he must find)');
                 if (!missed[kind]) { missed[kind] = 1; key(want < L.n ? 'ArrowUp' : 'ArrowDown'); key('Enter');
                   if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^You set/.test(Q('#tlg .tlg-typed').textContent)) bad(kind + ': a miss says "You set"');
-                  if (kind === 'fill') { const zs = Q('#tlg .tlg-lsvg'), zd = zs ? [...zs.querySelectorAll('path')].filter(e => /^M140 /.test(e.getAttribute('d') || '') && e.getAttribute('stroke-dasharray')).length : 0; if (zd !== 1) bad('fill: after a miss the zoom shows the tenth the answer is in, with the right mark dashed in it (got ' + zd + ')'); }
+                  if (kind === 'fill') { const zs = Q('#tlg .tlg-lsvg'), zd = zs ? [...zs.querySelectorAll('path')].filter(e => /^M140 /.test(e.getAttribute('d') || '') && e.getAttribute('stroke-dasharray')).length : 0; if (zd !== 1) bad('fill: after a miss the zoom shows the tenth the answer is in, with the right mark dashed in it (got ' + zd + ')');
+                    const hm = zs ? [...zs.querySelectorAll('path')].filter(e => /^M144 /.test(e.getAttribute('d') || '')).length : 0; if (hm !== 1) bad('fill: after a miss one step off, his own mark stays in the zoom beside the right one (both tenths when they differ) (got ' + hm + ')');
+                    if (!(zs && [...zs.querySelectorAll('text')].some(e => e.getAttribute('x') === '198'))) bad('fill: with zoomBare the zoom numbers come back after a miss, to explain'); }
                   await sleep(2400); continue; }
                 if (g6 % 2) key('Enter'); else tap('[data-tlg="ln"][data-ln="ok"]');
               } else if (kind === 'slide') {
                 if (!Q('#tlg .tlg-arm') || document.querySelectorAll('#tlg .tlg-arm .tlg-col').length !== 8) { bad('slide: the arm has 8 places, ten-thousands to thousandths'); break; }
+                { const pl = [...document.querySelectorAll('#tlg .tlg-arm .tlg-col small')]; if (pl.map(e => e.getAttribute('aria-label')).join(',') !== 'ten thousands,thousands,hundreds,tens,ones,tenths,hundredths,thousandths' || pl.map(e => (e.querySelector('.tlg-pls') || {}).textContent).join(',') !== '10000,1000,100,10,1,0.1,0.01,0.001') bad('slide: each place has its full name, and on a phone its value (10 and 0.1, never T and t)'); }
+                { /* the panel (review 14, G-E1X): big arrows on Check's row; every place name ends on the same line, so the header reads as one row */
+                  const ab = [...document.querySelectorAll('#tlg [data-tlg="sl"]')].map(b => b.getBoundingClientRect()), lb = [...document.querySelectorAll('#tlg .tlg-arm .tlg-col small')].map(e => { const sp = [...e.children].find(c => getComputedStyle(c).display !== 'none'); const rs = sp ? sp.getClientRects() : []; return rs.length ? rs[rs.length - 1].bottom : 0; });
+                  if (ab.length !== 3 || ab.some(r => Math.abs((r.top + r.height / 2) - (ab[1].top + ab[1].height / 2)) > 4) || ab.some(r => r.height < 52) || ab[0].width < 72 || ab[2].width < 72) bad('slide: the arrows are big (72 x 52 px or more) and sit on Check\'s row (got ' + ab.map(r => Math.round(r.width) + 'x' + Math.round(r.height) + '@' + Math.round(r.top)).join(' ') + ')');
+                  if (Math.max(...lb) - Math.min(...lb) > 2) bad('slide: every place name ends on the same line (bottoms ' + lb.map(Math.round).join(',') + ')'); }
                 if (!missed.slide) { missed.slide = 1; key('ArrowRight'); key('ArrowRight'); key('ArrowRight');
                   if (TLGAME.state().round.typed !== '0.564' || !Q('#tlg .tlg-col.one .tlg-tile.z')) bad('slide: 564 slid 3 places right is 0.564, with a 0 tile in the ones (got ' + TLGAME.state().round.typed + ')');
                   key('Enter'); if (!(await waitFor(() => Q('#tlg .tlg-typed'), 1500)) || !/^Your load spells/.test(Q('#tlg .tlg-typed').textContent)) bad('slide: a miss says "Your load spells"'); await sleep(2400); continue; }
@@ -649,6 +785,90 @@ async function page(pg) {
           }
           TLGAME.close(); await sleep(100);
         }
+        /* the place names read easily and line up; the number line's marker stands on its line (review 15 #23, G-E1X) */
+        TLGAME.register({ id: 'pvltest', name: 'Place test', answer: () => '5640', inputFor: () => 'slide', slide: () => ({ digits: '564', at: 0 }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('pvltest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-col small'))) { await sleep(100); const ls = [...document.querySelectorAll('#tlg .tlg-col small')], fz = ls.map(e => parseFloat(getComputedStyle(e).fontSize)), bt = ls.map(e => Math.round(e.getBoundingClientRect().bottom));
+            const wide = ls.filter(e => { const r = document.createRange(); r.selectNodeContents(e.querySelector(innerWidth < 600 ? '.tlg-pls' : '.tlg-plf') || e); return r.getBoundingClientRect().width > e.getBoundingClientRect().width + 0.5; }).map(e => { const r = document.createRange(); r.selectNodeContents(e.querySelector(innerWidth < 600 ? '.tlg-pls' : '.tlg-plf') || e); return e.getAttribute('aria-label') + ' ' + r.getBoundingClientRect().width.toFixed(1) + '/' + e.getBoundingClientRect().width.toFixed(1) + ' px'; });
+            if (Math.min(...fz) < (innerWidth < 600 ? 12 : 13) || new Set(bt).size !== 1 || wide.length) bad('the place names are ' + (innerWidth < 600 ? 12 : 13) + ' px or more, line up along one line, and each fits its own column (sizes ' + [...new Set(fz)].join(',') + ', bottoms ' + [...new Set(bt)].join(',') + ', too wide: ' + wide.join('|') + ')'); }
+          else bad('place test: the slide did not open'); }
+        TLGAME.close(); await sleep(100);
+        TLGAME.register({ id: 'mrktest', name: 'Marker test', answer: () => '3', inputFor: () => 'step', step: () => ({ min: -10, max: 10, step: 1, start: 0, big: 5, marks: [{ at: -10, label: '-10' }, { at: 0, label: '0' }, { at: 10, label: '10' }] }), show: () => ({ html: 'Go to {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('mrktest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-lsvg'))) { await sleep(100); const sv = Q('#tlg .tlg-lsvg'), tip = [...sv.querySelectorAll('path')].filter(e => e.getAttribute('fill') === '#e0533d').map(e => Math.max(...(e.getAttribute('d').match(/-?[\d.]+/g) || []).filter((v, i) => i % 2).map(Number)));
+            if (!tip.length || Math.abs(tip[0] - 58) > 2) bad('the number line\'s marker stands on its line, a point from the marker down to it (tip at ' + (tip[0] == null ? 'none' : tip[0]) + ', line at 58)'); }
+          else bad('marker test: the line did not open'); }
+        TLGAME.close(); await sleep(100);
+        /* Read it to me is a drawn speaker, not an emoji (review 15 #21, G-E1X): the same on every screen and system */
+        TLGAME.register({ id: 'saytest', name: 'Say test', answer: () => '2', show: () => ({ text: '1 + 1', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('saytest', { from: 'test' });
+        { const sy = () => Q('#tlg [data-tlg="say"]'), drawn = () => !!(sy() && sy().querySelector('svg') && !/\p{Extended_Pictographic}/u.test(sy().textContent));
+          if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { if (!drawn()) bad('the map\'s Read it to me is a drawn speaker, not an emoji (' + (sy() ? JSON.stringify(sy().textContent) : 'no button') + ')'); tap('[data-tlg="play"]');
+            if (await waitFor(() => Q('#tlg .tlg-q'))) { if (!drawn()) bad('the play screen\'s Read it to me is a drawn speaker, not an emoji (' + (sy() ? JSON.stringify(sy().textContent) : 'no button') + ')'); } } }
+        TLGAME.close(); await sleep(100);
+        /* the place-value strip fits its panel (review 15, G-E1X): on a phone the eight places and the point stay inside the panel, never past its edges */
+        TLGAME.register({ id: 'striptest', name: 'Strip test', answer: () => '5640', inputFor: () => 'slide', slide: () => ({ digits: '564', at: 0 }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('striptest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-arm') && Q('#tlg .tlg-pad'))) { await sleep(100); const ar = Q('#tlg .tlg-arm').getBoundingClientRect(), pr2 = Q('#tlg .tlg-pad').getBoundingClientRect();
+            if (ar.left < pr2.left - 0.5 || ar.right > pr2.right + 0.5) bad('slide: the place-value strip fits inside its panel (strip ' + Math.round(ar.left) + '-' + Math.round(ar.right) + ', panel ' + Math.round(pr2.left) + '-' + Math.round(pr2.right) + ' px)'); }
+          else bad('strip test: the slide panel did not open'); }
+        TLGAME.close(); await sleep(100);
+        /* a short question that just misses the card shrinks a little instead of dropping to the small wrapped font (gamecheck B4 failed at 390 on CI,
+           where the fallback font is wider: Sky's '100 \u00f7 10 = ___' needed more than the card's 303 px); a question that fits at the smallest size (40 px phone, 48 px wide) never wraps */
+        for (const wt of ['100 \u00f7 10', '1000 \u00f7 10', '1000 \u00f7 1.5', '1000 \u00f7 100', '10000 \u00f7 100', '10000 \u00f7 1000', '100000 \u00f7 1000']) {
+          TLGAME.register({ id: 'widetest', name: 'Wide test', answer: () => '10', show: () => ({ text: wt, say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+          TLGAME.open('widetest', { from: 'test' });
+          if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+            if (await waitFor(() => Q('#tlg .tlg-q'))) { await sleep(100); const q = Q('#tlg .tlg-q'), lo = innerWidth < 600 ? 40 : 48, fs = parseFloat(getComputedStyle(q).fontSize);
+              const m = document.createElement('div'); m.className = 'tlg-q'; m.style.cssText = 'position:absolute;visibility:hidden;font-size:' + lo + 'px'; m.innerHTML = q.innerHTML; q.parentNode.appendChild(m); const need = m.scrollWidth; m.remove(); const cs = getComputedStyle(q.parentNode), maxW = Math.floor(parseFloat(cs.maxWidth) - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+              if (q.scrollWidth > q.clientWidth + 2) bad('wide test: "' + wt + '" runs off its card');
+              else if (q.classList.contains('long') && need <= maxW) bad('wide test: "' + wt + '" fits at ' + lo + ' px (' + need + ' of ' + maxW + ' px) but dropped to the small wrapped font (' + fs + ' px)');
+              else if (!q.classList.contains('long') && fs < lo - 0.5) bad('wide test: "' + wt + '" shrank below ' + lo + ' px (' + fs + ' px)'); }
+            else bad('wide test: the question did not open'); }
+          TLGAME.close(); await sleep(100); }
+        /* the same questions in a wide font (DejaVu Sans, GitHub's fallback): a short question that cannot fit at the smallest size wraps at that size, never the small font (gamecheck B4) */
+        { const ff = document.createElement('style'); ff.textContent = '#tlg{font-family:"DejaVu Sans",sans-serif!important}'; document.head.appendChild(ff);
+          for (const wt of ['100 \u00f7 10', '1000 \u00f7 1.5', '100000 \u00f7 1000', { html: '0.3 = {in} hundredths' }]) {   /* review 18 #5 (G-E1X): a short question with a blank that cannot fit on a line even when wrapped ran off the card on a phone */
+            TLGAME.register({ id: 'widetest', name: 'Wide test', answer: () => '10', show: () => (typeof wt === 'string' ? { text: wt, say: '' } : { html: wt.html, say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+            TLGAME.open('widetest', { from: 'test' });
+            if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+              if (await waitFor(() => Q('#tlg .tlg-q'))) { await sleep(100); const q = Q('#tlg .tlg-q'), lo = innerWidth < 600 ? 40 : 48, fs = parseFloat(getComputedStyle(q).fontSize);
+                const rg = document.createRange(); rg.selectNodeContents(q); const tr = rg.getBoundingClientRect(), cr = Q('#tlg .tlg-card').getBoundingClientRect(), nm = typeof wt === 'string' ? wt : wt.html;
+                if (q.scrollWidth > q.clientWidth + 2 || tr.left < cr.left - 1 || tr.right > cr.right + 1) bad('wide font: "' + nm + '" runs off its card (text ' + Math.round(tr.left) + '-' + Math.round(tr.right) + ', card ' + Math.round(cr.left) + '-' + Math.round(cr.right) + ' px)');
+                else if (typeof wt === 'string' && fs < lo - 0.5) bad('wide font: "' + wt + '" dropped below ' + lo + ' px (' + fs + ' px); a short question wraps at ' + lo + ' px instead'); }
+              else bad('wide font: the question did not open'); }
+            TLGAME.close(); await sleep(100); }
+          ff.remove(); }
+        /* the finale fade is quick (review 18 #10, G-E1X): when the goal is reached the card and the controls step aside in 150 ms or less, so no frame shows a see-through card and a muddy Check over the world's moment */
+        TLGAME.register({ id: 'fintest', name: 'Fin test', answer: () => '10', show: () => ({ text: '5 + 5', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('fintest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-q') && Q('#tlg .tlg-ui'))) { const u = Q('#tlg .tlg-ui'); u.classList.add('tlg-fin'); const ms = e => { const d = getComputedStyle(e).transitionDuration.split(',')[0]; return /ms$/.test(d) ? parseFloat(d) : parseFloat(d) * 1000; };
+            [['#tlg-card', 'the card fades'], ['#tlg .tlg-pad', 'the controls fade']].forEach(([sel, nm]) => { const e = Q(sel); if (e && ms(e) > 150) bad('finale: ' + nm + ' in ' + ms(e) + ' ms (150 ms or less, so no frame shows it half see-through)'); });
+            await sleep(200); const c = Q('#tlg-card'); if (c && parseFloat(getComputedStyle(c).opacity) > 0.02) bad('finale: the card is still showing 200 ms after the goal (opacity ' + getComputedStyle(c).opacity + ')'); u.classList.remove('tlg-fin'); }
+          else bad('finale test: the question did not open'); }
+        TLGAME.close(); await sleep(100);
+        /* the step keys breathe (review 15 #18, G-E1X): on a phone the four step keys of a gauge sit in one row inside the panel, each with room around its words */
+        TLGAME.register({ id: 'lkeytest', name: 'Key test', answer: () => '0.37', inputFor: () => 'fill', fill: () => ({ min: 0, max: 1, step: 0.01, marks: [{ at: 0, label: '0' }, { at: 1, label: '1' }] }), show: () => ({ html: 'Set it {in}', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('lkeytest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-lkeys') && Q('#tlg .tlg-pad'))) { await sleep(100); const pd = Q('#tlg .tlg-pad').getBoundingClientRect(), ks = [...document.querySelectorAll('#tlg .tlg-lkeys [data-tlg="ln"]')].filter(k => k.getAttribute('data-ln') !== 'ok');
+            const tops = ks.map(k => Math.round(k.getBoundingClientRect().top)), room = ks.map(k => { const r = document.createRange(); r.selectNodeContents(k); const t = r.getBoundingClientRect(), b = k.getBoundingClientRect(); return Math.round(Math.min(t.left - b.left, b.right - t.right)); });
+            if (ks.length !== 4 || new Set(tops).size !== 1 || ks.some(k => k.getBoundingClientRect().left < pd.left || k.getBoundingClientRect().right > pd.right)) bad('lines: the four step keys sit in one row inside the panel (tops ' + tops.join(',') + ')');
+            if (Math.min(...room) < 8) bad('lines: each step key has room around its words, 8 px or more each side (got ' + room.join(',') + ' px at ' + innerWidth + ' px)'); }
+          else bad('key test: the gauge panel did not open'); }
+        TLGAME.close(); await sleep(100);
+        /* on a phone the number pad leaves room for the world (review 15 #19, G-E1X: the panel took most of the screen): keys 48 to 58 px tall, the pad at most 45% of the screen */
+        TLGAME.register({ id: 'padhtest', name: 'Pad height test', answer: () => '2', show: () => ({ text: '1 + 1', say: '' }), howTo: () => ({ steps: ['a', 'b'], example: 'c' }), world: {} });
+        TLGAME.open('padhtest', { from: 'test' });
+        if (await waitFor(() => Q('#tlg [data-tlg="play"]'))) { tap('[data-tlg="play"]');
+          if (await waitFor(() => Q('#tlg .tlg-pad [data-tlg="k"][data-k="1"]'))) { await sleep(100); const kh = Q('#tlg .tlg-pad [data-tlg="k"][data-k="1"]').getBoundingClientRect().height, ph = Q('#tlg .tlg-pad').getBoundingClientRect().height;
+            if (innerWidth < 600 && (kh < 48 || kh > 58 || ph > innerHeight * 0.45)) bad('a phone\'s number pad leaves room for the world: keys 48-58 px, the pad at most 45% of the screen (keys ' + Math.round(kh) + ' px, pad ' + Math.round(ph) + ' of ' + innerHeight + ' px)'); }
+          else bad('pad height test: the number pad did not open'); }
+        TLGAME.close(); await sleep(100);
         /* 3c. THE SKY BRIDGES GROWS (G-E1G): the trail map and Reb Ezra's chapter moment on the map; the River Gorge (3 in a row lifts the
            stones high and dry) and the High Falls (a gust at stone 6: 5 in a row ties the anchor ropes) react to his answers and report on the
            end card; "Next time" ends a visit */
@@ -727,6 +947,16 @@ async function page(pg) {
         { const rv = { levels: [{ id: 'A1', skill: 'MATH.OPS.L03.03', state: 'mastered' }, { id: 'A2', skill: 'MATH.OPS.L03.03', state: 'working' }, { id: 'M1', skill: 'MATH.OPS.L04.04', state: 'new' }, { id: 'M4', skill: 'MATH.OPS.L04.05', state: 'new' }] };
           if (TLGAME.rungLevel(rv, 'MATH.OPS.L03.03') !== 'A2' || TLGAME.rungLevel(rv, 'MATH.OPS.L04.04') !== '' || TLGAME.rungLevel({ levels: [rv.levels[0]] }, 'MATH.OPS.L03.03') !== 'A1')
             bad('from a lesson the game opens that rung\'s level he may play: the one he works on, else one he finished; never one he has not reached'); }
+        /* C-FLOW: the game IS the lesson's second half: TLGAME.half names it, the lesson drops its YOU DO Try its, and no quiet door follows */
+        if (TLGAME.half('MATH.OPS.L03.03') !== 'sky' || TLGAME.half('READ.FLU.L05.03') !== '') bad('C-FLOW: TLGAME.half names the game that is a lesson\'s second half (got ' + TLGAME.half('MATH.OPS.L03.03') + ')');
+        if (!window.OB || !OB.halfSetup) bad('C-FLOW: the lesson player (OneBite.html) must offer OB.halfSetup'); else { const mk = () => ({ id: 'MATH.OPS.L03.03', ob: { bite: { band: 'E45' }, flow: [{ k: 'hook' }, { k: 'try', i: 0, help: [] }, { k: 'learn', i: 0 }, { k: 'learn', i: 1 }, { k: 'try', i: 1, help: [] }, { k: 'try', i: 2, help: [2] }, { k: 'try', i: 3, help: [] }, { k: 'check' }] } });
+          const p1 = mk(); OB.halfSetup(p1); const sh = p1.ob.flow.map(x => x.k + (x.i != null ? x.i : '')).join(' ');
+          if (p1.ob.half !== 'sky' || sh !== 'hook try0 learn0 learn1 try1 learn2 check') bad('C-FLOW: with a game, the lesson plays review, I do, we do and Show me; the YOU DO Try its are skipped and their help cards stay (got ' + sh + ')');
+          const p2 = mk(); p2.ob.retry = true; OB.halfSetup(p2); if (p2.ob.flow.length !== 8 || p2.ob.half !== 'sky') bad('C-FLOW: the re-teach plays every Try it, then the game');
+          const p3 = mk(); p3.ob.bite.band = 'K1'; OB.halfSetup(p3); if (p3.ob.half || p3.ob.flow.length !== 8) bad('C-FLOW: a K-1 lesson keeps its own YOU DO');
+          const p4 = mk(); p4.id = 'READ.FLU.L05.03'; OB.halfSetup(p4); if (p4.ob.half || p4.ob.flow.length !== 8) bad('C-FLOW: a lesson no game covers keeps its own YOU DO'); }
+        foot.innerHTML = ''; A.res = { id: 'MATH.OPS.L03.03', outcome: 'mastered', half: 'sky' }; await sleep(900);
+        if (foot.querySelector('[data-tlgdoor]')) bad('C-FLOW: after the game played as the second half, the Done screen has no extra game door');
         foot.innerHTML = ''; A.res = { id: 'READ.FLU.L05.03', outcome: 'mastered' }; await sleep(900);
         if (foot.querySelector('[data-tlgdoor]')) bad('a lesson no game covers must not offer a practice game');
         if (TLGAME.gameFor('MATH.OPS.L04.04') !== 'sky' || TLGAME.gameFor('READ.FLU.L05.03') !== '') bad('the core names the game that practises a lesson (TLGAME.gameFor; master prompt 1.4)');

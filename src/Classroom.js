@@ -8,7 +8,7 @@
       the boys' screens lock to only those lessons (TeacherMode.js session store + ClassMode.html on the boy page).
    Sheets: MS_Messages, MS_Classes, MS_TeacherLessons (created on first use). */
 var CR = { MSG: 'MS_Messages', CLS: 'MS_Classes', LES: 'MS_TeacherLessons', REP: 'MS_Replies',
-  H: { MS_Messages: ['id', 'at', 'from_sid', 'from_name', 'to_staff', 'to_name', 'text', 'read_at'],
+  H: { MS_Messages: ['id', 'at', 'from_sid', 'from_name', 'to_staff', 'to_name', 'text', 'read_at', 'from_parent'],   /* from_parent: the parent's id when a parent wrote it (2.0 two-way parent messages, HoS 2026-12-14) */
        MS_Replies: ['id', 'at', 'msg_id', 'student_id', 'student_name', 'by_id', 'by_name', 'text', 'his_note'],
        MS_Classes: ['id', 'staff_id', 'staff_name', 'name', 'subject', 'sids', 'created', 'active'],
        MS_TeacherLessons: ['id', 'staff_id', 'staff_name', 'subject', 'title', 'json', 'created', 'active'] },
@@ -57,7 +57,7 @@ function crSend(token, staffId, text) {
 function crInbox(token) {
   var me = crMe_(token), rep = crRepliesByMsg_();
   return crRows_(CR.MSG).filter(function (r) { return String(r[4]) === me.id; })
-    .map(function (r) { var x = rep[String(r[0])]; return { id: String(r[0]), at: String(r[1]), from: String(r[3]), sid: String(r[2]), text: String(r[6]), read: !!r[7], reply: x ? { text: x.text, at: x.at } : null }; })
+    .map(function (r) { var x = rep[String(r[0])]; return { id: String(r[0]), at: String(r[1]), from: String(r[3]), sid: String(r[2]), text: String(r[6]), read: !!r[7], parent: !!r[8] || / \(parent of /.test(String(r[3])), reply: x ? { text: x.text, at: x.at } : null }; })
     .reverse().slice(0, 200);
 }
 
@@ -76,7 +76,7 @@ function crReply(token, msgId, text) {
     if (crRepliesByMsg_()[msgId]) throw new Error('You already answered this note.');
     var now = new Date();
     crTab_(CR.REP).appendRow([Utilities.getUuid(), now.toISOString(), msgId, sid, String(m[3]), me.id, me.name, text, String(m[6]).slice(0, 300)]);
-    sgdTab_(SGD.NOTE, SGD.NOTE_H).appendRow([now, Utilities.getUuid(), sid, me.id, me.name, 'reply', text, true, false, '']);
+    if (!m[8] && !/ \(parent of /.test(String(m[3]))) sgdTab_(SGD.NOTE, SGD.NOTE_H).appendRow([now, Utilities.getUuid(), sid, me.id, me.name, 'reply', text, true, false, '']);   /* a parent's message: the answer goes back to the parent (ppLoad msgs), not to the boy */
     return { ok: true, reply: { text: text, at: now.toISOString() } };
   });
 }
@@ -166,6 +166,15 @@ function crDeleteLesson(token, id) {
   });
 }
 /* the boy page needs the questions of a teacher lesson in his running class */
+/* a boy opens a teacher's own lesson that was given to him (Give Work) or that his running class uses */
+function crPickLesson(token, id) {
+  var sess = msSession_(token); if (!sess || !sess.sid) throw new Error('Please sign in again.');
+  id = String(id || ''); if (!/^TCH\./.test(id)) throw new Error('That lesson is not on your list.');
+  var mine = false; try { mine = !!sgdPicks_()[sess.sid + '|' + id]; } catch (e) {}
+  if (!mine) mine = tmRead_().some(function (x) { return x.sids.indexOf(sess.sid) >= 0 && (x.skills || [x.skill]).indexOf(id) >= 0; });
+  if (!mine) throw new Error('That lesson is not on your list.');
+  return crLessonBody_(id);
+}
 function crLessonBody_(id) {
   var l = crAllLessons_().filter(function (x) { return 'TCH.' + x.id === id; })[0];
   return l ? { id: 'TCH.' + l.id, title: l.title, subject: l.subject, intro: l.intro, qs: l.qs, by: l.staff } : null;
@@ -192,6 +201,7 @@ function crStartClass(token, classId, skills, minutes) {
   var mine = {}; crAllLessons_().forEach(function (l) { if (l.staffId === me.id) mine['TCH.' + l.id] = l.title; });
   var built = {}; plBuilt_().forEach(function (x) { built[x] = 1; });
   var names = {}; crCatalog_().forEach(function (x) { names[x[0]] = x[1]; });
+  if (typeof ycRows_ === 'function') ycRows_().forEach(function (x) { if (x.kind === 'sht' && x.j.ready) names['SHEET.' + x.key] = x.j.title; });   /* worksheets too (HoS 2026-12-14) */
   skills = (Array.isArray(skills) ? skills : []).map(String).filter(function (x, i, a) { return a.indexOf(x) === i && (mine[x] || built[x] || names[x]); }).slice(0, 12);
   if (!skills.length) throw new Error('Pick at least one lesson.');
   if (!(minutes >= TM.MIN && minutes <= TM.MAX)) throw new Error('Pick how long: ' + TM.MIN + ' to ' + TM.MAX + ' minutes.');

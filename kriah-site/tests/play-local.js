@@ -1,0 +1,119 @@
+// Plays the site in "this device only" mode as a made-up parent and rebbe.
+// Run: node kriah-site/tests/play-local.js [screenshot folder]
+const {chromium} = require('playwright'); const path = require('path'), http = require('http'), fs = require('fs');
+const root = path.join(__dirname, '..', 'public'), shots = process.argv[2];
+const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css'};
+const art = path.join(__dirname, '..', '..', 'art', 'sounds');
+const srv = http.createServer((q,r)=>{ const u=q.url.split('?')[0]; const f = u.startsWith('/sfx/') ? path.join(art, path.basename(u)) : u.startsWith('/art/') ? path.join(art, '../pics', path.basename(u)) : path.join(root, u==='/'?'index.html':u);
+  if(u.startsWith('/art/')){ if(!fs.existsSync(f)){ r.writeHead(404); return r.end(); } r.writeHead(200,{'content-type':'image/webp'}); return fs.createReadStream(f).pipe(r); }
+  if(u.startsWith('/sfx/')){ if(!fs.existsSync(f)){ r.writeHead(404); return r.end(); } r.writeHead(200,{'content-type':'audio/mpeg'}); return fs.createReadStream(f).pipe(r); }
+  if(!f.startsWith(root)||!fs.existsSync(f)){ r.writeHead(404); return r.end(); } r.writeHead(200,{'content-type':types[path.extname(f)]||'text/plain'}); fs.createReadStream(f).pipe(r); });
+const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
+(async()=>{
+  await new Promise(r=>srv.listen(0,r)); const url='http://localhost:'+srv.address().port+'/';
+  const b = await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}), errs = [];
+  for (const vp of [{width:1366,height:768},{width:390,height:844}]) {
+    const p = await b.newPage({viewport:vp}); p.on('pageerror', e=>errs.push(e.message));
+    await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort());
+    await p.goto(url); await p.waitForSelector('#bn');
+    const snap = async n => shots && p.screenshot({path:path.join(shots, vp.width+'-'+n+'.png'), fullPage:true});
+    await snap('1-start');
+    // rebbe makes a class
+    await p.fill('#cn','Kitah Alef'); await p.click('#addc'); await p.waitForSelector('.code');
+    const code = await p.textContent('.code'); ok(/^[A-Z2-9]{6}$/.test(code), 'class code made: '+code);
+    // parent adds a boy and starts
+    await p.fill('#bn','Moshe'); await p.click('#addb'); await p.waitForSelector('[data-go=check]');
+    await p.click('[data-go=check]'); await p.click('#fgo');
+    // twin boy: reads everything right except bet/kaf mixups
+    let breaks = 0, sky = false;
+    const answerAll = async () => { for (let n=0; n<400; n++) {
+      if (await p.$('#mbgo')) { breaks++; await p.click('#mbgo'); continue; }
+      if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; }
+      if (!sky) sky = await p.evaluate(()=>!document.getElementById('stage').hidden && !!document.querySelector('.kid .big') && !!document.querySelector('.adult [data-a=RIGHT]'));
+      if (await p.$('#tdone')) { await p.click('#tdone'); continue; }
+      if (!await p.$('[data-a=RIGHT]')) break;
+      const big = await p.$('.big'), t = big ? (await big.textContent()).trim() : '';
+      if ((t==='ב'||t==='כ') && await p.$('[data-a=TW]')) { await p.click('[data-a=TW]'); const c=await p.$('[data-c^="TWIN:"]'); if(c) await c.click(); }
+      else await p.click('[data-a=RIGHT]');
+    } };
+    await answerAll();
+    ok(sky, 'practice happens in the sky: the letter floats above, the grown-up taps below');
+    ok(breaks >= 3, 'every 8 answers he gets up and moves ('+breaks+' breaks)');
+    ok(!!await p.$('.gate'), 'at the end the royal gate opens');
+    await p.waitForSelector('.reward');
+    ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'the sky goes away on the reward screen'); const rw = await p.textContent('.reward');
+    ok(/right today/.test(rw) && (await p.$$('.stars .on')).length >= 1, 'the checkup ends on a reward screen with stars');
+    ok(/crown jewel/.test(rw), 'he wins crown jewels for what became solid');
+    await snap('2a-reward');
+    // two more practices (as if on later days)
+    for (let d=1; d<=2; d++) {
+      await p.evaluate(d=>{ const D=Date; window.Date=class extends D{ constructor(...a){ super(...(a.length?a:[D.now()+d*864e5])); } static now(){ return D.now()+d*864e5; } }; }, d);
+      await p.click('[data-go=home]'); await p.click('[data-go=today]'); await answerAll();
+    }
+    await p.click('[data-go=map]'); await p.waitForSelector('.hole'); await snap('2-map');
+    ok(/ב|כ/.test(await p.textContent('.hole h3')), 'found the bet/kaf mix-up');
+    // the grown-ups' report, behind the lock
+    await p.click('[data-go=home]'); await p.click('[data-go=grownups]'); await p.waitForSelector('#gnum');
+    const words = (await p.textContent('#app b')).trim(), W = {twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9};
+    const num = words.split('-').reduce((n,w)=>n+W[w],0);
+    await p.fill('#gnum', String(num+1)); await p.click('#gopen'); ok(/not the number/.test(await p.textContent('#err')), 'the lock refuses a wrong number');
+    await p.fill('#gnum', String(num)); await p.click('#gopen'); await p.waitForSelector('.report');
+    const rep = await p.textContent('.report');
+    ok(/His gap/.test(rep) && /Why it happens/.test(rep) && /Tonight/.test(rep), 'the report explains his gap');
+    ok(/His last mistakes/.test(rep) && /mixed up/.test(rep), 'the report shows what his mistakes looked like');
+    ok(/Week by week/.test(rep) && /Signs worth checking/.test(rep), 'the report has progress and signs worth checking');
+    await snap('8-report');
+    await p.click('[data-go=home]'); await p.click('[data-go=boys]'); await p.waitForSelector('[data-join]');
+    await p.fill('[data-code]', code.toLowerCase()); await p.click('[data-join]'); await p.waitForSelector('[data-leave]');
+    ok(/is in Kitah Alef/.test(await p.textContent('#app')), 'joined the class with the code');
+    await snap('3-boys');
+    await p.click('[data-class]'); await p.waitForSelector('.group');
+    const cls = await p.textContent('#app'); ok(/Moshe/.test(cls) && /\(1\)/.test(cls), 'class page shows him in his group');
+    await snap('4-class');
+    // a reload keeps everything
+    await p.reload(); await p.waitForSelector('[data-boy]'); await p.click('[data-boy]'); await p.waitForSelector('[data-go=today]');
+    ok(true, 'after reload he is ready for today');
+    ok(/Today's quest/.test(await p.textContent('.gamebar')), 'his page shows today\'s quest and jewels');
+    await p.click('[data-go=palace]'); await p.click('[data-room=treasury]'); await p.waitForSelector('.jewels'); ok((await p.$$('.jewels .jw')).length > 10, 'the palace Treasury shows his jewels');
+    await snap('5a-treasure'); await p.click('[data-go=palace]'); await p.click('[data-go=home]');
+    // solo: catch the letter (look-alikes; he plays alone, nothing is counted as reading)
+    await p.click('[data-go=catch]'); await p.waitForSelector('.crownbox'); const want = (await p.textContent('.crownbox .want')).trim();
+    ok(/[בכ]/.test(want), 'the catch game uses the look-alike pair he mixes up ('+want+')');
+    let caught = false; for (let k=0; k<40 && !caught; k++) { for (const o of await p.$$('.orb')) { if ((await o.textContent()).trim()===want) { await o.evaluate(el=>el.click()); caught = true; break; } } if (!caught) await p.waitForTimeout(250); }
+    await p.waitForTimeout(1100); ok(caught && (await p.textContent('#chest b')).trim()==='1', 'catching the right letter puts it in the chest');
+    await snap('5b-catch'); await p.click('.catch [data-go=home]'); ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'stopping the catch game leaves the sky');
+    await p.click('[data-go=today]'); await p.waitForSelector('.big, .teach'); await snap('5-today');
+    const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
+    // a mistake in daily practice: fix it now (picture or beats, 3 steps), and it comes back once later
+    { let fixed = false, back = false, missId = null;
+      for (let n=0; n<60 && !(fixed && back); n++) {
+        if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; }
+        if (await p.$('#fixdone')) { fixed = (await p.$$('.fixsteps li')).length === 3; if (fixed) await snap('5c-fix'); await p.click('#fixdone'); continue; }
+        if (!await p.$('[data-a=RIGHT]')) break;
+        const why = (await p.textContent('.hud .top span')).trim(); if (missId && /^Again/.test(why)) back = true;
+        if (!missId && await p.$('[data-a=STUCK]')) { missId = 1; await p.click('[data-a=STUCK]'); } else await p.click('[data-a=RIGHT]'); }
+      ok(fixed, 'after a mistake the grown-up gets "Fix it now": show it, say it together, he says it alone');
+      ok(back, 'the missed one comes back once later in the same practice'); }
+    // a strong reader: all right in the checkup, so he rises in rank at once
+    await p.click('[data-go=home]').catch(()=>{}); await p.click('[data-go=boys]'); await p.waitForSelector('#bn');
+    await p.fill('#bn','Dovid'); await p.click('#addb'); await p.waitForSelector('[data-go=check]');
+    ok(/King's Guest/.test(await p.textContent('.rank')) && /1 of 6/.test(await p.textContent('.rank')), 'a new child starts as King\'s Guest, rank 1 of 6');
+    await p.click('[data-go=check]'); await p.click('#fgo');
+    for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
+    await p.waitForSelector('.reward'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader sees the new-rank crown');
+    if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
+    await snap('6-rank');
+    // the palace: a Captain of the Guard has 4 rooms open, 2 locked; a locked one says how far; an open one opens
+    await p.click('[data-go=palace]'); await p.waitForSelector('.rooms');
+    ok((await p.$$('.room.open')).length===4 && (await p.$$('.room.locked')).length===2, 'the palace: each rank opens a room (4 open, 2 locked for a Captain of the Guard)');
+    await p.click('.room.locked'); ok(/opens when .* steps? to go/.test(await p.textContent('#toast')), 'a locked room says how many steps until it opens');
+    await p.click('[data-room=study]'); await p.waitForSelector('.road'); ok((await p.$$('.road li.done')).length>=8 && (await p.$$('.road li.now')).length===1, 'the Study Hall shows his road: done stones lit, one "now"');
+    await snap('6b-study'); await p.click('[data-go=palace]');
+    await p.click('[data-go=home]'); await p.click('[data-go=boys]'); await p.waitForSelector('.rank');
+    ok((await p.$$('.rank')).length >= 2, 'ranks show on the family list');
+    ok(!(await p.$('.recdot')), 'a device-only copy records nothing');
+    await p.evaluate(()=>localStorage.clear()); await p.close();
+  }
+  ok(errs.length===0, 'no page errors '+errs.join(' | '));
+  await b.close(); srv.close();
+})();

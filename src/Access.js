@@ -262,7 +262,13 @@ function ppLoad(token) {
     var bal = null; try { if (typeof moneyBalance_ === 'function') bal = moneyBalance_(r.id); } catch (e) {}
     return { id: r.id, name: r.name, first: String(r.name).split(' ')[0], streak: (st.streak && st.streak.n) || 0, week: week, month: row.mm, ever: row.mt, subjects: subj, practice7: { skills: active, tries: tries, right: right }, balance: bal, notes: ppNotesOf_(r.id), teachers: ppTeachers_(r.id) };
   }).sort(function (a, b) { return a.name.localeCompare(b.name); });
-  return { parent: { id: p.id, name: p.name, title: p.title }, kids: kids, repeats: AC.REPEATS, today: acToday_() };
+  return { parent: { id: p.id, name: p.name, title: p.title }, kids: kids, repeats: AC.REPEATS, today: acToday_(), msgs: ppMsgs_(p) };
+}
+/* two-way messages (HoS 2026-12-14): the parent's own messages to teachers, each with the teacher's answer */
+function ppMsgs_(p) {
+  var rep = {}; try { rep = crRepliesByMsg_(); } catch (e) { return []; }
+  return crRows_(CR.MSG).filter(function (r) { return String(r[8]) === p.id; }).map(function (r) { var x = rep[String(r[0])];
+    return { id: String(r[0]), at: r[1] ? new Date(r[1]).getTime() : 0, sid: String(r[2]), to: String(r[5]), text: String(r[6]), read: !!r[7], reply: x ? { text: x.text, by: x.by, at: x.at } : null }; }).reverse().slice(0, 50);
 }
 function ppTeachers_(sid) {
   var mem = acMembers_(), school = acSchoolOf_(sid, mem), sc = acScopeRows_();
@@ -296,7 +302,7 @@ function ppMessageTeacher(token, sid, staffId, text) {
   var kid = msRoster_().filter(function (r) { return r.id === String(sid); })[0];
   var c = CacheService.getScriptCache(), k = 'pp_msg_' + p.id + '_' + acToday_(), n = Number(c.get(k) || 0); if (n >= 20) throw new Error('Please send more messages tomorrow.');
   return sgLock_(function () {
-    crTab_(CR.MSG).appendRow(['M' + Date.now().toString(36), new Date(), String(sid), (p.title || p.name) + ' (parent of ' + (kid ? kid.name : sid) + ')', t.id, t.name, text, '']);
+    crTab_(CR.MSG).appendRow(['M' + Date.now().toString(36), new Date(), String(sid), (p.title || p.name) + ' (parent of ' + (kid ? kid.name : sid) + ')', t.id, t.name, text, '', p.id]);
     try { c.put(k, String(n + 1), 86400); } catch (e) {}
     return { ok: true };
   });

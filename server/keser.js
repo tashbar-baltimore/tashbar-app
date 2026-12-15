@@ -39,6 +39,7 @@
      staff:  staffSignIn(code) · girls(token) · addGirl(token, profile) · editGirl(token, id, profile)
              newCode(token, id) · girlCard(token, id) · addStaff(token, name) (lead only) · signOut(token)
              okGirl(token, id) · removeGirl(token, id): a new girl who signed up herself is OKed (she stays) or removed (her sign-in stops)
+             openLevels(token, id, on): one switch that opens every level in every lab for her (M. Heinemann 2026-12-15); me() and girls() show it (openAll)
      board:  houses(): the three houses' points only, with no sign-in and no names, for the classroom board (M. Heinemann 2026-11-30)
      gems:   myGems(token): her gems, her house and the three houses' points (keser/GEMS.md, M. Heinemann 2026-11-30: "every 1000 gems should
              get a house point ... gems like I did in the app originally ... finishing a section or getting a streak or doing it well").
@@ -107,7 +108,7 @@ function profile(p, base) {
   if (p.crown !== undefined || !base) { const c = clean(p.crown, 12).toLowerCase() || 'gold'; if (CROWNS.indexOf(c) < 0) no('Pick a crown colour.'); o.crown = c; }
   return o;
 }
-const girlOut = (id, g) => ({ id, first: g.first, last: g.last || '', grade: g.grade, cls: g.cls || '', crown: g.crown || 'gold', house: g.house || '', place: g.place || START, isNew: g.pending === true });   /* never her gems: staff screens show no rewards */
+const girlOut = (id, g) => ({ id, first: g.first, last: g.last || '', grade: g.grade, cls: g.cls || '', crown: g.crown || 'gold', house: g.house || '', place: g.place || START, isNew: g.pending === true, openAll: g.openAll === true });   /* never her gems: staff screens show no rewards */
 /* her name as it is looked up: case, spaces and accents do not matter ("Tova Made-up", "tova made-up") */
 const nameNorm = s => clean(s, 30).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ');
 const loginKey = (pep, first, last, code) => codeKey(pep, 'girlname', nameNorm(first) + '|' + nameNorm(last) + '|' + code);
@@ -426,6 +427,10 @@ const STAFF = {
     await ref.set({ off: true, pending: false }, { merge: true });   /* her sign-in stops at once (off), her records stay for the school */
     if (g.codeKey) { await db.collection('girllogins').doc(g.codeKey).delete().catch(() => {}); await db.collection('girlcodes').doc(g.codeKey).delete().catch(() => {}); }
     await endSessions(db, 'girl', ref.id).catch(() => {}); return { removed: true }; },
+  /* M. Heinemann 2026-12-15: "if i want a girl to have something unlocked i can unlock it for her with out her having to go through different steps"
+     ("unlock on the staff page. only one switch"): one switch on her card opens every level in every lab for her, on any computer. */
+  async openLevels(db, ip, token, id, on) { const s = await session(db, token, 'staff'); const ref = await girlRef(db, id);
+    await ref.set({ openAll: on === true, openBy: s.id, openAt: now() }, { merge: true }); return girlOut(ref.id, (await ref.get()).data()); },
   async girlCard(db, ip, token, id) { await session(db, token, 'staff'); const ref = await girlRef(db, id); const g = (await ref.get()).data();
     const rows = []; (await db.collection('steps').where('girl', '==', ref.id).get()).forEach(d => rows.push(d.data()));
     return Object.assign({ girl: girlOut(ref.id, g) }, summary(rows)); },

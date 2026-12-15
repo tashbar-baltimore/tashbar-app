@@ -134,9 +134,9 @@ async function page(pg) {
               const S = TLGAME.state(), Rr = S.round; if (!Rr) break; m.items++;
               if ((S.say || '').trim()) m.say++;
               /* B4: the target's size */
-              const q = Q('#tlg .tlg-q'), tiles = [...document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"]')];
+              const q = Q('#tlg .tlg-q'), tiles = [...document.querySelectorAll('#tlg .tlg-keys [data-tlg="c"], #tlg [data-tlg="o"]:not([data-o="del"])')];   /* choice tiles, or an order item's tiles */
               const fsz = e => e ? parseFloat(getComputedStyle(e).fontSize) : 0;
-              const world = !!(TLGAME.isWorld && TLGAME.isWorld()), target = world ? Number(TLGAME.targetPx && TLGAME.targetPx()) || 0 : tiles.length ? Math.min(...tiles.map(fsz)) : fsz(q); m.px = Math.min(m.px, target);   /* a world-input game (input: 'world') reports the size of the star or lamp he answers */
+              const world = !!(TLGAME.isWorld && TLGAME.isWorld()), target = world ? Number(TLGAME.targetPx && TLGAME.targetPx()) || 0 : tiles.length ? Math.min(...tiles.map(fsz)) : fsz(q); if (target < m.px && q && !world && !tiles.length) m.pxq = JSON.stringify(q.textContent).slice(0, 60) + ' (' + q.scrollWidth + '/' + q.clientWidth + ' px, card ' + Math.round((q.parentNode || q).getBoundingClientRect().width) + ', long ' + q.classList.contains('long') + ', font ' + getComputedStyle(q).fontFamily.slice(0, 30) + ')'; m.px = Math.min(m.px, target);   /* a world-input game (input: 'world') reports the size of the star or lamp he answers */
               await sleep(wide ? 300 : 120);
               const miss = n === 1, right = String(Rr.item.a);
               let mut = 0; const mo = new MutationObserver(() => { if (!mut) mut = performance.now(); }); mo.observe(Q('#tlg'), { subtree: true, childList: true, attributes: true, characterData: true });
@@ -153,6 +153,9 @@ async function page(pg) {
                 if (miss) { if (val() === Number(right) && !sl(1)) sl(-1); }   /* the miss: Check the slide where it starts (never the answer); only if it starts on the answer, one place off */
                 else for (let guard = 0; guard < 10 && TLGAME.state().round && val() !== Number(right); guard++) if (!sl(val() < Number(right) ? 1 : -1)) break;
                 const okb = Q('#tlg [data-tlg="sl"][data-sl="ok"]'); if (okb) okb.click(); }
+              else if (Rr.order) {   /* an order item (G-E5): tap the tiles in the right order; the miss taps them as they are laid out (never already right), or reversed */
+                const want = right.split(', ').map(t => Rr.order.indexOf(t)), laid = Rr.order.map((t, i) => i), seq = !miss ? want : laid.join() !== want.join() ? laid : laid.slice().reverse();
+                for (const i of seq) { const k = Q('#tlg [data-tlg="o"][data-o="' + i + '"]'); if (k) k.click(); } }
               else if (world) TLGAME.pick(miss ? right + ' (not this one)' : right);
               else if (Rr.choices) { let i = Rr.choices.indexOf(right); if (miss) i = Rr.choices.findIndex(c => String(c) !== right); const k = Q('#tlg [data-tlg="c"][data-c="' + i + '"]'); if (k) k.click(); }
               else { const ans = miss ? (isNaN(Number(right)) ? right + 'x' : String(Number(right) + 1)) : right; for (const ch of ans) { const k = Q('#tlg [data-tlg="k"][data-k="' + ch + '"]'); if (k) k.click(); } const okb = Q('#tlg [data-tlg="k"][data-k="ok"]'); if (okb) okb.click(); }
@@ -173,7 +176,7 @@ async function page(pg) {
           if (60 / (1.5 + m.dead) < pace) bad('B1 a quick boy reaches only ' + (60 / (1.5 + m.dead)).toFixed(1) + ' answers a minute (needs ' + pace + ')');
           if (m.fb > 100) bad('B3 the screen answered ' + Math.round(m.fb) + ' ms after his answer (at most 100 ms)');
           if (m.miss && m.missHold < 1.8) bad('B3 a miss shows its why for only ' + m.missHold.toFixed(1) + ' s (2 s)');
-          if (m.px < PX) bad('B4 the thing he answers is ' + m.px + ' px (at least ' + PX + ' px at this size)');
+          if (m.px < PX) bad('B4 the thing he answers is ' + m.px + ' px (at least ' + PX + ' px at this size)' + (m.pxq ? ': ' + m.pxq : ''));
           if (m.say < m.items) bad('B5 ' + (m.items - m.say) + ' of ' + m.items + ' items had nothing for read-aloud to say');
           const junk = /\bTODO\b|\bundefined\b|\bNaN\b|\[object |\bnull\b/.exec(m.txt); if (junk) bad('B6 the screen shows "' + junk[0] + '"');
         } catch (e) { bad('B6 the check could not play it: ' + String(e).slice(0, 160)); }
