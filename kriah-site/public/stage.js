@@ -50,7 +50,7 @@ const MOVES = [
 
 const Stage = {
   on(){ mount(); document.body.classList.add('inrun'); root.hidden=false; chest.hidden=false; },
-  off(){ document.body.classList.remove('inrun'); if(root){ root.hidden=true; chest.hidden=true; } document.querySelectorAll('.stageover').forEach(x=>x.remove()); },
+  off(){ document.body.classList.remove('inrun','inpalace'); if(root){ root.hidden=true; chest.hidden=true; } document.querySelectorAll('.stageover').forEach(x=>x.remove()); },
   setCount(n){ mount(); count=n; chestN.textContent=n; },
   /* the item arrives: from the heavens, or (new to him) bursting up out of the mountain */
   enter(bigEl, fresh){

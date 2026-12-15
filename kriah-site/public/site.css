@@ -193,3 +193,41 @@ body.inrun #app>.panel.run{background:transparent;box-shadow:none;padding:0}
 @media(prefers-reduced-motion:no-preference){.tr-ring{animation:ringp 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ringp{50%{transform:scale(1.25)}}}
 .tracesvg.glow .tr-shape{fill:#ffe9a8;filter:drop-shadow(0 0 3px #ffd34d)}
 .trrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.trrow button.traced{border-color:#2e9e5b;color:#1d7a43}
+/* the palace and its rooms */
+body.inpalace #chest{display:none}
+.palace .phead{background:#0b1e3dcc;color:#fff;border-radius:18px;padding:10px 16px;margin:8px 0 14px}
+.palace .phead h2{margin:0}.palace .phead p{margin:4px 0 0;color:#dbe6ff}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-bottom:16px}
+.room{position:relative;padding:0;border:0;border-radius:22px 22px 14px 14px;overflow:hidden;aspect-ratio:3/4.4;background:#1b2440;color:#fff;cursor:pointer;
+ box-shadow:0 0 0 3px #ffd34d,0 12px 28px #0005;text-align:left}
+.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.room .rname,.room small{position:relative;display:block;padding:0 12px;text-shadow:0 2px 6px #000c}
+.room .rname{margin-top:auto;font-weight:800;font-size:19px;padding-top:60%}
+.room small{font-size:13px;line-height:1.25;padding-bottom:12px;color:#fff6dc}
+.room::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#0b1e3de6)}
+.room.locked{box-shadow:0 0 0 3px #7d889c,0 12px 28px #0005}
+.room.locked img{filter:grayscale(1) brightness(.45) blur(1px)}
+.room .lock{position:absolute;top:10px;right:12px;font-style:normal;font-size:26px}
+@media(prefers-reduced-motion:no-preference){.room.open{animation:roomglow 3s ease-in-out infinite}@keyframes roomglow{50%{box-shadow:0 0 0 3px #ffd34d,0 0 26px 6px #ffd34d99,0 12px 28px #0005}}
+ .room:active{transform:scale(.97)}.roomview .roomcard{animation:pop2 .45s ease-out}}
+.roomview{position:relative;min-height:calc(100vh - 100px)}
+.roombg{position:fixed;inset:0;z-index:-1;display:flex;justify-content:center;background:#1b2440}
+.roombg img{height:100%;width:auto;flex:none}.roombg.one img{width:100%;object-fit:cover}
+body.inpalace main{z-index:1}
+.roomview .roomcard{background:#fffdf6f0;color:#1b2440;border-radius:24px;padding:18px;margin-top:22vh;box-shadow:0 20px 50px #0006}
+.roomcard h2{margin-top:0}
+.pegshelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:10px 0}
+.pegmini{display:flex;flex-direction:column;align-items:center;padding:6px;border-radius:16px;background:#fff;border:2px solid #e8dcb4}
+.pegmini .pegpic{width:80px;height:80px;display:block}.pegmini .pegpic svg{width:100%;height:100%}
+.trophies{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0}
+.trophy{background:linear-gradient(#fff8e1,#ffe9a8);border-radius:18px;padding:12px;text-align:center;box-shadow:0 6px 14px #0002}
+.trophy .tic{font-size:28px;display:block}.trophy b{font-size:34px;display:block;color:#8a5a00}.trophy small{color:#4d5a70}
+.road{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.road li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:14px;background:#eef1f6;color:#7d889c;font-weight:700}
+.road li span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#d9e0ec;flex:none}
+.road li.done{background:linear-gradient(90deg,#fff1bf,#ffe08a);color:#5a3d00}.road li.done span{background:#f5b700;color:#fff}
+.road li.now{background:#fff;color:#1b2440;box-shadow:0 0 0 3px #ffd34d}.road li.now span{background:#2e9e5b;color:#fff}
+.seals{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:10px 0}
+.seal{text-align:center;color:#7d889c}.seal i{display:grid;place-items:center;margin:auto;width:70px;height:70px;border-radius:50%;background:#e3e8f0;font-style:normal;font-size:30px}
+.seal.on{color:#5a3d00}.seal.on i{background:radial-gradient(circle at 35% 30%,#fff3b0,#f5b700 70%,#b47e00);color:#fff;box-shadow:0 0 18px #ffd34d}
+.pegover{display:grid;place-items:center;background:#0b1e3dcc}

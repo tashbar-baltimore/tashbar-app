@@ -75,8 +75,13 @@ alone and it tells him if he was right.
    `tools/make-trace.js` from 2.0 Kindergarten Kriyah (`v2/app/k-kriyah/letters.js`, `games/feel.js`). The teach
    screen has "Trace X" (3 times, saying the sound). Missing roads: ש, ת and the 5 sofis letters (they keep
    "write it on the table"); add them to make-trace.js by hand (font units: 100 per em, y up).
-   NEXT, in the HoS's order: 4. palace rooms that open (by rank); 5. solo warm-ups: tracing, peg review,
-   building words (hear-it-tap-it waits for the recordings).
+4c. ~~**Palace rooms**~~ (done): `palace()` / `room()` in app.js. Six rooms from the 2.0 Kingdom art, one per
+   rank: Treasury (Guest: jewels), Library (Gatekeeper: memory pictures, tap to see full and trace), Trophy Hall
+   (Palace Guard: his own records), Study Hall (Royal Scribe: the road to Kriyah master), Hall of Light (Minister:
+   reading rules as gold seals), Summit (Sar HaKriyah: the crown). A locked room says how many steps to go.
+   The old treasure page is gone (one door: the palace).
+   NEXT, in the HoS's order: 5. solo warm-ups (never counted as reading): tracing, peg review, building words;
+   hear-it-tap-it waits for the recordings. Then the publishing step once the HoS makes the Firebase project.
 5. **Palace look**: the 2.0 Royal Road art (shared `art/` library) for the entry and rooms by rank.
 6. **Solo warm-ups** (hear it, tap it; build it): need the rebbe's recordings.
 7. **Girls**: son/daughter, wording, girls' pictures (Keser library).

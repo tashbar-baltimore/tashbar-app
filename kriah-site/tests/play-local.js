@@ -74,8 +74,8 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.reload(); await p.waitForSelector('[data-boy]'); await p.click('[data-boy]'); await p.waitForSelector('[data-go=today]');
     ok(true, 'after reload he is ready for today');
     ok(/Today's quest/.test(await p.textContent('.gamebar')), 'his page shows today\'s quest and jewels');
-    await p.click('[data-go=treasure]'); await p.waitForSelector('.jewels'); ok((await p.$$('.jewels .jw')).length > 10, 'the treasure room shows his jewels');
-    await snap('5a-treasure'); await p.click('[data-go=home]');
+    await p.click('[data-go=palace]'); await p.click('[data-room=treasury]'); await p.waitForSelector('.jewels'); ok((await p.$$('.jewels .jw')).length > 10, 'the palace Treasury shows his jewels');
+    await snap('5a-treasure'); await p.click('[data-go=palace]'); await p.click('[data-go=home]');
     // solo: catch the letter (look-alikes; he plays alone, nothing is counted as reading)
     await p.click('[data-go=catch]'); await p.waitForSelector('.crownbox'); const want = (await p.textContent('.crownbox .want')).trim();
     ok(/[בכ]/.test(want), 'the catch game uses the look-alike pair he mixes up ('+want+')');
@@ -103,6 +103,12 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.waitForSelector('.reward'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader sees the new-rank crown');
     if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
     await snap('6-rank');
+    // the palace: a Royal Scribe has 4 rooms open, 2 locked; a locked one says how far; an open one opens
+    await p.click('[data-go=palace]'); await p.waitForSelector('.rooms');
+    ok((await p.$$('.room.open')).length===4 && (await p.$$('.room.locked')).length===2, 'the palace: each rank opens a room (4 open, 2 locked for a Royal Scribe)');
+    await p.click('.room.locked'); ok(/opens when .* steps? to go/.test(await p.textContent('#toast')), 'a locked room says how many steps until it opens');
+    await p.click('[data-room=study]'); await p.waitForSelector('.road'); ok((await p.$$('.road li.done')).length>=8 && (await p.$$('.road li.now')).length===1, 'the Study Hall shows his road: done stones lit, one "now"');
+    await snap('6b-study'); await p.click('[data-go=palace]');
     await p.click('[data-go=home]'); await p.click('[data-go=boys]'); await p.waitForSelector('.rank');
     ok((await p.$$('.rank')).length >= 2, 'ranks show on the family list');
     ok(!(await p.$('.recdot')), 'a device-only copy records nothing');

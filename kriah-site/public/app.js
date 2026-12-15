@@ -53,7 +53,7 @@ function home(){
   <h2>${done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${done?'About 10 minutes. It mixes review, his top problem, and a little new.':'About 10 minutes. It is also his first practice: it only decides where to start.'}</p>
   ${done?homeGame():''}
-  <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="treasure">Treasure room</button><button data-go="race">One-minute race</button><button data-go="catch">Catch the letter (he can play alone)</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
+  <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="palace">The palace</button><button data-go="race">One-minute race</button><button data-go="catch">Catch the letter (he can play alone)</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
  <section class="panel"><h3 style="margin-top:0">How it works</h3><ol class="how">
@@ -204,7 +204,7 @@ function catchPage(){
       <h2>You caught ${r.hit} <bdi dir="rtl" class="hx">${esc(pair[0])}</bdi>!</h2>
       <ul class="won"><li>${r.miss?`${r.miss} times you tapped <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>. Look again: ${esc(P.cue)}`:`You never tapped <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>. Sharp eyes!`}</li>
       <li>&#9733; ${nb?`A new best: <b>${r.hit}</b>!`:`Your best: ${best}`}</li></ul>
-      <div class="row"><button class="gold" data-go="catch">Play again</button><button data-go="home">Back to the palace</button></div></section>`; });
+      <div class="row"><button class="gold" data-go="catch">Play again</button><button data-go="home">Back</button></div></section>`; });
   RUN={race:true, stop:g.stop}; }
 function race(){
  const ids=K.raceItems(); if(ids.length<5){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>The race uses things he already reads right. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
@@ -403,20 +403,60 @@ function reward(r){
     ${r.jewels.length?`<li>&#9670; <b>${r.jewels.length} new crown ${r.jewels.length===1?'jewel':'jewels'}:</b> ${r.jewels.slice(0,12).map(id=>`<bdi dir="rtl" class="hx">${esc(K.ITEM[id].show)}</bdi>`).join(' &nbsp; ')}${r.jewels.length>12?` and ${r.jewels.length-12} more`:''}</li>`:''}
     ${r.streak>1?`<li>&#128293; ${r.streak} days in a row</li>`:''}</ul>
    <p>${crown(R.name)}</p>${nx}
-   <div class="row"><button class="gold" data-go="home">Back to the palace</button><button data-go="treasure">Treasure room</button><button data-go="map">Gap map</button></div></section>`;
+   <div class="row"><button class="gold" data-go="home">Done</button><button data-go="palace">The palace</button><button data-go="map">Gap map</button></div></section>`;
 }
-function treasurePage(){
+/* The palace: each new rank opens a new room (2.0 Kingdom art). His own progress only, never other children. */
+const ROOMS = [
+  {id:'treasury', rank:0, name:'The Treasury',  pic:'ycw-k-vault',     what:'His crown jewels'},
+  {id:'library',  rank:1, name:'The Library',   pic:'ycw-k-library',   what:'Memory pictures. Trace a letter'},
+  {id:'trophies', rank:2, name:'The Trophy Hall', pic:'ycw-k-trophies', what:'His best records'},
+  {id:'study',    rank:3, name:'The Study Hall', pic:'ycw-k-hall',     what:'The road to Kriyah master'},
+  {id:'light',    rank:4, name:'The Hall of Light', pic:'ycw-k-gate-hall', one:true, what:'The reading rules he knows'},
+  {id:'summit',   rank:5, name:'The Summit',    pic:'ycw-k-summit',    what:'The crown of Sar HaKriyah'}];
+const roomPic = (r, part) => r.one ? `art/${r.pic}.webp` : `art/${r.pic}-${part||2}.webp`;
+function palace(){
+  const R=rankOf(K); Stage.on(); document.body.classList.add('inpalace'); if(scrollY>0) scrollTo(0,0);
+  app.innerHTML=`<section class="palace"><div class="phead"><h2>${name()}'s palace</h2><p>${crown(R.name)} Each new rank opens a new room.</p></div>
+   <div class="rooms">${ROOMS.map(r=>{ const open=R.i>=r.rank;
+     return `<button class="room ${open?'open':'locked'}" data-room="${r.id}"><img src="${roomPic(r)}" alt="" loading="lazy"><span class="rname">${esc(r.name)}</span>
+       <small>${open?esc(r.what):'Opens for a '+esc(RANKS[r.rank].name)}</small>${open?'':'<i class="lock" aria-hidden="true">&#128274;</i>'}</button>`; }).join('')}</div>
+   <div class="row" style="justify-content:center"><button class="gold" data-go="home">Back</button></div></section>`;
+  app.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{ const r=ROOMS.find(x=>x.id===b.dataset.room);
+    if(R.i<r.rank){ Game.Sound.play('sfx-pop-1'); const left=RANKS.slice(R.i+1, r.rank+1).reduce((n,x)=>n+x.steps.filter(s=>!K.stepDone(s)).length,0);
+      return toast({kind:'run', text:`${r.name} opens when ${who||'he'} is a ${RANKS[r.rank].name}: ${left} ${left===1?'step':'steps'} to go.`}); }
+    room(r); }); }
+function room(r){
+  Stage.on(); document.body.classList.add('inpalace'); Game.Sound.play('sfx-chest', .6); if(scrollY>0) scrollTo(0,0);
+  const bg = r.one ? `<img src="${roomPic(r)}" alt="">` : [1,2,3].map(n=>`<img src="${roomPic(r,n)}" alt="">`).join('');
+  let body='';
+  if(r.id==='treasury') body=treasureTiles();
+  else if(r.id==='library'){ const met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&K.S.items[i.id]&&K.S.items[i.id].h.length&&pegFor(i));
+    body=`<p>Every letter and nekudah ${name()} has met, with its memory picture. Tap one to see it big${window.KriahTracer?' and trace it':''}.</p>
+     <div class="pegshelf">${met.map(i=>`<button class="pegmini" data-peg="${esc(i.id)}"><span class="pegpic" style="--fade:${fadeOf(i.id)}">${pegFor(i).svg}</span><small>${esc(pegFor(i).name)}</small></button>`).join('')||'<p class="muted">The shelf fills up as he meets letters in practice.</p>'}</div>`; }
+  else if(r.id==='trophies'){ const days=(K.S.days||[]).map(d=>d.day).sort((a,b)=>a-b); let best=0,run=0; days.forEach((d,i)=>{ run=(i&&d===days[i-1]+1)?run+1:1; best=Math.max(best,run); });
+    const cat={}; (K.S.catches||[]).forEach(c=>{ cat[c.pair]=Math.max(cat[c.pair]||0,c.hit); });
+    const T=[['&#9733;','Most in a row, right', K.S.bestRun||0],['&#9201;','One-minute race, best', K.S.best||0],['&#128293;','Days in a row, best', best],['&#127919;','Most right in one day', Math.max(0,...(K.S.days||[]).map(d=>d.right))],
+      ...Object.entries(cat).map(([p,h])=>['&#10024;',`Caught <bdi dir="rtl" class="hx">${esc(p.split('|')[0])}</bdi>, best`, h])];
+    body=`<p>${name()}'s own records. Beat them!</p><div class="trophies">${T.map(([ic,l,v])=>`<div class="trophy"><span class="tic">${ic}</span><b>${v}</b><small>${l}</small></div>`).join('')}</div>`; }
+  else if(r.id==='study'){ const xs=STEPS.filter(s=>s.id!=='ear'); let cur=false;
+    body=`<p>The road to Kriyah master. Every stone he finishes lights up.</p><ol class="road">${xs.map(s=>{ const d=K.stepDone(s.id), now=!d&&!cur; if(now) cur=true;
+      return `<li class="${d?'done':now?'now':''}"><span>${d?'&#10004;':now?'&#9654;':''}</span>${esc(s.name)}</li>`; }).join('')}</ol>`; }
+  else if(r.id==='light'){ const xs=STEPS.filter(s=>RANKS[4].steps.includes(s.id));
+    body=`<p>The reading rules. Each one he knows is a gold seal.</p><div class="seals">${xs.map(s=>`<div class="seal ${K.stepDone(s.id)?'on':''}"><i>&#10022;</i><small>${esc(s.name)}</small></div>`).join('')}</div>`; }
+  else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Sar HaKriyah</h3><p>He reads the siddur smoothly. The whole kingdom is proud of him.</p>`; }
+  app.innerHTML=`<section class="roomview"><div class="roombg ${r.one?'one':''}">${bg}</div><div class="roomcard"><h2>${esc(r.name)}</h2>${body}
+    <div class="row"><button class="gold" data-go="palace">Back to the palace</button></div></div></section>`;
+  app.querySelectorAll('[data-peg]').forEach(b=>b.onclick=()=>{ const it=K.ITEM[b.dataset.peg]; if(!it) return; const p=pegFor(it); if(!p) return;
+    const can=it.step==='let'&&window.KriahTracer&&KriahTracer.has(it.parts[0]);
+    const o=document.createElement('div'); o.className='stageover pegover'; o.innerHTML=`<div class="tracecard">${pegCard(it,Object.assign({},p))}<p class="muted">${esc(p.how)}</p>
+      <div class="row" style="justify-content:center">${can?`<button class="gold" id="ptr">Trace ${esc(p.name)}</button>`:''}<button id="pcl">Close</button></div></div>`;
+    document.body.appendChild(o); o.querySelectorAll('.pegpic').forEach(x=>x.style.setProperty('--fade',1)); o.querySelector('#pcl').onclick=()=>o.remove();
+    if(can) o.querySelector('#ptr').onclick=()=>{ o.remove(); KriahTracer.open(it.parts[0], esc(p.name)); }; });
+}
+function treasureTiles(){
   const T=Game.treasure(K), J=K.S.jewels||{}, solid=id=>Game.SOLID.includes(K.status(id))||J[id];
-  Game.Sound.play('sfx-chest', .6);
-  app.innerHTML = `<section class="panel"><h2>${name()}'s treasure room</h2>
-   <p class="muted">Every letter and nekudah he reads right and quick becomes a crown jewel. ${T.have} of ${T.all.length} shine.${T.words?` Plus ${T.words} jewels from beats and words.`:''}</p>
-   <p class="muted">Tap one to see its picture.</p>
-   <div class="tiles jewels">${T.all.map(i=>`<button class="tile ${solid(i.id)?'jw':''}" data-peg="${esc(i.id)}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670; jewel':'not yet'}</small></button>`).join('')}</div>
-   <div class="row"><button class="gold" data-go="home">Back</button></div></section>`;
-  app.querySelectorAll('[data-peg]').forEach(b=>b.onclick=()=>{ const it=K.ITEM[b.dataset.peg], p=pegFor(it); if(!p) return;
-    app.innerHTML=`<section class="panel"><div class="pegrow">${pegCard(it,Object.assign({},p))}</div><p class="muted" style="text-align:center">${esc(p.how)}</p>
-     <div class="row" style="justify-content:center"><button class="gold" data-go="treasure">Back to the treasure room</button></div></section>`; });
-}
+  return `<p>Every letter and nekudah he reads right and quick becomes a crown jewel. ${T.have} of ${T.all.length} shine.${T.words?` Plus ${T.words} jewels from beats and words.`:''}</p>
+   <div class="tiles jewels">${T.all.map(i=>`<button class="tile ${solid(i.id)?'jw':''}" data-peg="${esc(i.id)}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670; jewel':'not yet'}</small></button>`).join('')}</div>`; }
 
 function keepClip(it, mark){
   Voice.stop().then(c=>{ if(c) return Store.addClip({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark}); })
@@ -425,7 +465,8 @@ function keepClip(it, mark){
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
   if(!['sound','today','check','race','catch'].includes(v)) Stage.off();
   if(v==='grownups') return grownups();
-  if(v==='treasure') return treasurePage();
+  if(v==='treasure') return room(ROOMS[0]);
+  if(v==='palace') return palace();
   if(v==='sound'){ const m=Game.Sound.toggle(); g.textContent = m?'Sound: off':'Sound: on'; return; }
 
   if(v==='boys'){ Voice.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); boysPage().catch(fail); }
