@@ -120,3 +120,10 @@ HoS: "This is what I was talking about the whole entire time ... We need to inte
 - Next: the RACE lesson (WRIT.PARA.L07.09) the same way; republish the reading lessons when the Review Room upgrades land (issue 1475).
 - 2026-12-14 late: rules PR 1474 merged. W-0002 (Grade 6, "Ask the Rebbe", RACE answer, from WRIT.PARA.L07.09) built with new scenes (story, proof, race, racewrite, keywords; checkset now takes tap items). Storybook art only: g7-lit-new-boy-seat, g7-essay-matzah-walk, g7-lit-bus-wallet, Beacon newsroom. Independent review `stage/reviews/W-0002.json` (overall 4, no wrong keys) and its fixes applied; bot 0 errors at Chromebook and phone. On the Grades 5-8 page (version 1797289923-3825). Open: the check is recognition only (building is checked in the big moment); Beacon boys have no face crops, so Who's right shows names only.
 - Next: G3 WRIT.PARA.L04.03 the same way; republish the reading lessons when the Review Room upgrades land (issue 1475).
+
+## 2026-12-15: HoS "yes do your recommendation": this session fixes the 45 reading lessons
+- Checker on the Review Room's newest commit (0cc16462): 2 of 48 pass. Both preview pages now say "Stage test" and mark each lesson "Not yet" or "Meets the rules" (`ok` in list.json).
+- Claimed in issue 1475 (comment 7720845625): the upgrade queue moves to this session, batch by batch; the other builder keeps building new lessons.
+- Workspace: scratchpad `rru` = copy of review-room at 0cc16462 (+ pics linked from art/pics), server on 8768. Task file: `review-room/build-kit/UPGRADE-TASK.md`.
+- Batch 1 (worst, all Grade 2): T-0037, T-0044, T-0030, T-0016, T-0009, one helper (lane-u03). Then: independent review, my checker + stage bot, copy to `docs/v2-gallery/reading-stage/upgrade/lessons/`, republish, mark ok.
+- Next batches (claim in issue 1475 first): T-0021, T-0023, T-0001, T-0002, T-0031, T-0032; then the rest, most FAILs first.
