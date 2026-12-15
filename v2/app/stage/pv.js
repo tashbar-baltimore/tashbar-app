@@ -245,6 +245,7 @@
       case 'trays': return it.res || '';
       case 'fcmp': return typeof ans === 'string' ? it.a1 + '/' + it.b1 + ' ' + ans + ' ' + it.a2 + '/' + it.b2 + ' does not match the pans.' : '';
       case 'fcut': return it.res || '';
+      case 'atile': return it.res || '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
         return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
@@ -632,6 +633,22 @@
       $('#fck').onclick = function () { var g = csn(); if (!g && cp === 1 && !quiet) { PV.info('Cut the strip first.'); return; }
         var ok = cp === it.d && g === it.a; it.res = ok ? '' : 'You made ' + g + '/' + cp + '. We need ' + it.a + '/' + it.d + '.';
         finish(ok, g + '/' + cp, $('#fck'), it.why); };
+      return;
+    }
+    if (it.kind === 'atile') {   /* area: the floor is the cells in it.cells ("r,c") inside a it.rows x it.cols grid; he taps each floor square to lay a mat, then Check (n = number of floor squares) */
+      var at = {}, atn = function () { return Object.keys(at).filter(function (k) { return at[k]; }).length; }, inF = {}; it.cells.forEach(function (c) { inF[c] = 1; });
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="agrid" id="ag" style="width:max-content"></div><div class="runline" id="rl"></div>' +
+        '<div style="text-align:right"><button class="trade" id="agk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var agw = $('#ag').parentNode.clientWidth || window.innerWidth - 120; var agc = Math.min(60, Math.floor(Math.min(520, agw - 8) / it.cols)); $('#ag').style.gridTemplateColumns = 'repeat(' + it.cols + ',' + agc + 'px)'; $('#ag').style.gridAutoRows = agc + 'px';   /* fits the card on any screen */
+      var drawA = function () { var h = '';
+        for (var r = 0; r < it.rows; r++) for (var c = 0; c < it.cols; c++) { var k = r + ',' + c; h += inF[k] ? '<button class="ac fl' + (at[k] ? ' on' : '') + '" data-at="' + k + '" aria-label="square ' + (r + 1) + ', ' + (c + 1) + '"></button>' : '<span class="ac out"></span>'; }
+        $('#ag').innerHTML = h; var g = atn();
+        if (!quiet) $('#rl').innerHTML = g ? g + (g === 1 ? ' square' : ' squares') + ' covered' + (g < it.n ? '' : '. All covered!') : 'Tap each square to lay a mat.';
+        $$('#ag [data-at]').forEach(function (b) { b.onclick = function () { var k = b.dataset.at; at[k] = !at[k]; STAGE.tone([[460 + atn() * 25, .03, .05, 'sine']]); drawA(); }; }); };
+      drawA();
+      $('#agk').onclick = function () { var g = atn(); if (!g && !quiet) { PV.info('Tap the squares first.'); return; }
+        it.res = g === it.n ? '' : 'You covered ' + g + ' squares. The floor has ' + it.n + '.';
+        finish(g === it.n, g, $('#agk'), it.why); };
       return;
     }
     if (it.kind === 'group') {   /* equal groups: tap the pile to fill bags of it.g; a full bag closes; count the bags */
