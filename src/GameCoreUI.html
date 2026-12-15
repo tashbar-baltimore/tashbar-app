@@ -635,7 +635,7 @@
     var lines = [];
     if (boss) lines.push(res.bossWon ? 'Every ' + w('level') + ' in this chapter is yours.' : 'You got ' + oks.length + ' of ' + R.answers.length + '. Pass with 9 out of 10 right, at ' + goal + ' seconds a ' + w('item') + '.');
     else if (mastered) lines.push('You mastered ' + (lv ? lv.name : 'this ' + w('level')) + '. ' + w('higher'));
-    else if (res.built) lines.push(w('Level') + ' ' + w('built') + '! The next ' + w('level') + ' is open. Come back another day to make this one strong for good.');
+    else if (res.built) lines.push('The next ' + w('level') + ' is open. Come back another day to make this one strong for good.');   /* the title already says it was built: never the same words twice */
     else if (res.qualified) lines.push('A strong round! Strong rounds on this ' + w('level') + ': ' + ((lv && lv.days) || 1) + ' of 2 days.');
     else if (nt.n != null && nt.n < nt.need) lines.push('Good practice! Play another round on ' + (lv ? lv.name : 'this ' + w('level')) + ' to count it.');
     else if (nt.acc != null && nt.acc < 90) lines.push('You got ' + nt.acc + ' out of 100 right. Aim for 9 out of 10.');
