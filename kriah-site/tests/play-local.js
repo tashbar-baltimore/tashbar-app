@@ -50,6 +50,17 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     ok(true, 'after reload he is ready for today');
     await p.click('[data-go=today]'); await p.waitForSelector('.big, .teach'); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
+    // a strong reader: all right in the checkup, so he rises in rank at once
+    await p.click('[data-go=home]').catch(()=>{}); await p.click('[data-go=boys]'); await p.waitForSelector('#bn');
+    await p.fill('#bn','Dovid'); await p.click('#addb'); await p.waitForSelector('[data-go=check]');
+    ok(/Guest of the King/.test(await p.textContent('.rank')), 'a new child starts as Guest of the King');
+    await p.click('[data-go=check]');
+    for (let n=0; n<400; n++) { if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
+    await p.waitForSelector('h2'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader sees the new-rank crown');
+    if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
+    await snap('6-rank');
+    await p.click('[data-go=home]'); await p.click('[data-go=boys]'); await p.waitForSelector('.rank');
+    ok((await p.$$('.rank')).length >= 2, 'ranks show on the family list');
     await p.evaluate(()=>localStorage.clear()); await p.close();
   }
   ok(errs.length===0, 'no page errors '+errs.join(' | '));
