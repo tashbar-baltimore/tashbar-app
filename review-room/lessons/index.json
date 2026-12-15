@@ -2153,8 +2153,7 @@
    "v2: a build-the-because scene before the solved screen: the theme of the clock story, with Zeidy’s rule about brass as proof.",
    "v2: hook cut to 40 words or fewer; two long story sentences split.",
    "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 15 questions; right answers said as conclusions, not the proof’s words.",
-   "v2: the picture of hands filing in a vise shows only after he answers (it shows Shuey’s choice).",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (wrong choices that were true elsewhere, proofs that did not prove, pictures that showed the answer)."
+   "v2: the picture of hands filing in a vise shows only after he answers (it shows Shuey’s choice)."
   ],
   "kept": [
    "Same skill and place on the path (Grade 7, theme across a story).",
@@ -2302,8 +2301,7 @@
    "v2: a build-the-because scene before the solved screen: what Benny’s trip means, with Benny’s own words as proof.",
    "v2: hook cut to 40 words or fewer.",
    "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 14 questions; the luck answer said as a conclusion.",
-   "v2: the suitcase and cut-apple pictures show only after he answers (they show the answer).",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (wrong choices that were true elsewhere, proofs that did not prove, pictures that showed the answer)."
+   "v2: the suitcase and cut-apple pictures show only after he answers (they show the answer)."
   ],
   "kept": [
    "Same skill and place on the path (Grade 8, personal reading backed by the text).",
@@ -2593,8 +2591,7 @@
    "v2: a build-the-because scene before the solved screen: what Naftali is like at the end, with him tearing up the spikes as proof.",
    "v2: hook cut to 20 words or fewer.",
    "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 16 questions; two right answers said as conclusions.",
-   "v2: the truck, argument, walk-out, torn-paper and new-story pictures show only after he answers (they show the answer or the next page).",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (wrong choices that were true elsewhere, proofs that did not prove, pictures that showed the answer)."
+   "v2: the truck, argument, walk-out, torn-paper and new-story pictures show only after he answers (they show the answer or the next page)."
   ],
   "kept": [
    "The same chapters (4 to 6) and the book's own pictures.",
@@ -2745,8 +2742,7 @@
    "v2: a build-the-because scene before the solved screen: what kind of boy Yehuda is, with “always wrote things down” as proof.",
    "v2: hook cut to 30 words or fewer.",
    "v2: wrong choices rewritten to be about things on the same page (the Yehuda trait ask no longer offers the next page’s hot ears), so the right choice is the longest in none of 15 questions; two right answers said as conclusions.",
-   "v2: the notebook, empty-box and cup-tower pictures show only after he answers (they show the answer).",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (wrong choices that were true elsewhere, proofs that did not prove, pictures that showed the answer)."
+   "v2: the notebook, empty-box and cup-tower pictures show only after he answers (they show the answer)."
   ],
   "kept": [
    "The same skill and place on the path (before motive, L05.05).",
@@ -2870,7 +2866,7 @@
   "kind": "Story Case",
   "title": "Changed by Each Other: compare two characters and how they change each other",
   "from1": "READ.LIT.L06.08 “Changed by Each Other”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -2879,7 +2875,11 @@
    "He reads a whole library play (about 590 words in the lesson), not two-line scenes.",
    "Every ask is pick-and-prove. The compare and change asks need proof for BOTH characters.",
    "Wrong choices are the real traps: the two boys swapped, ‘they just swapped ways’, ‘neither changed’, and ‘what they are like’ in place of a change.",
-   "An unseen check and a next-day check show whether he can do it alone."
+   "An unseen check and a next-day check show whether he can do it alone.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 4 page (a trait from actions: Shimon sets out the siddurim; shul picture shown after he answers).",
+   "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the play, and after the new story).",
+   "v2: a build-the-because scene before Partner file done: what Tzvi Hirsch learned, with “That careful is not slow.” as proof.",
+   "v2: wrong choices lengthened so the right choice is not the longest most of the time; Ari's help said as a conclusion."
   ],
   "kept": [
    "The same skill and place on the path (after Compare Characters, L06.01).",
@@ -3001,7 +3001,7 @@
   "kind": "Story Case",
   "title": "Plot File: The Letter in the Archive",
   "from1": "New for 2.0: fills a gap (1.0 has no lesson for this skill in this grade)",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3014,7 +3014,11 @@
    "Each episode adds to the Plot File, so he sees the plot build step by step.",
    "A miss gives a pointed hint for that page, never just ‘try again’.",
    "New case (The Snow Day News) and a last story he does alone (Dov and the chess tournament), picture shown only after he answers.",
-   "Tomorrow's check is a new short story (Eli's speech at the siyum)."
+   "Tomorrow's check is a new short story (Eli's speech at the siyum).",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 5 page (how two characters change each other: Gershon and Meir; books picture shown after he answers).",
+   "v2: every practice question (11) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the new case).",
+   "v2: a build-the-because scene before Plot followed: why the shamash hid the key behind a code, with his own letter as proof.",
+   "v2: hook cut to 40 words or fewer; wrong choices lengthened so the right choice is not the longest most of the time."
   ],
   "kept": [
    "Grade 6 place on the reading path.",
@@ -3025,7 +3029,8 @@
    "The new case, last story and tomorrow's story were written for this lesson; a reviewer should read them for fairness and fit.",
    "The story (C68.CODE.06) belongs to the Code breakers set; if a later 1.0 lesson uses it for code-breaking, the cipher is only background here.",
    "No pictures were made for this story. The pages use close library art (the archive, the newsroom, the key on a red string, the 1951 class photo). Orders: g6-letter-envelope, g6-letter-third-step, g6-letter-tin-box.",
-   "The checker warns about two long sentences; both are the book's own."
+   "The checker warns about two long sentences; both are the book's own.",
+   "Grade 6-8 typed sentence: waits on a player change."
   ],
   "before": {
    "teach": {
@@ -3135,7 +3140,7 @@
   "kind": "Story Case",
   "title": "Setting File: After Twenty Years",
   "from1": "New for 2.0: fills a gap (1.0 has no lesson for this skill in this grade)",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3147,7 +3152,12 @@
    "Every question is pick and prove; three need every proof spot.",
    "Questions ask what the setting does: what the dark hides, what the match and the glare show, what the rain makes people do.",
    "New case (The Blackout Shabbos) and a last story alone (Reuven and the fog bell), picture shown only after he answers.",
-   "Tomorrow's check: the Blizzard Minyan."
+   "Tomorrow's check: the Blizzard Minyan.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 6 page (where a character begins to change: Yitzchok's word cards; notepad picture shown after he answers).",
+   "v2: every practice question (13) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the new case).",
+   "v2: a build-the-because scene before The setting decided the story: how the dark street let Jimmy know Bob, with Jimmy's note as proof.",
+   "v2: hook cut to 40 words or fewer; wrong choices lengthened so the right choice is not the longest most of the time; tonight's date said as a conclusion.",
+   "v2: the match-light proof's second part is now the face details the light shows (with keen eyes, and a little white scar); the play test could not tap 'square-jawed'."
   ],
   "kept": [
    "Grade 7 place on the reading path.",
@@ -3159,7 +3169,8 @@
    "The story is a crime story with a twist (a wanted man is arrested). It is in the school library, but a reviewer should confirm it fits Grade 7.",
    "C68.ST6.01 is labeled Grade 6 in the library; it is used here for Grade 7 because the setting work is harder. If a Grade 6 lesson later uses it, pick one.",
    "No pictures were made for this story. The pages use loose library art (moon at night, an old New York street, a steam engine, rain at dusk, a note on a table). Orders: g7-twenty-doorway, g7-twenty-match, g7-twenty-glare, g7-twenty-note.",
-   "The checker warns about some long sentences; they are O. Henry's own."
+   "The checker warns about some long sentences; they are O. Henry's own.",
+   "Grade 6-8 typed sentence: waits on a player change."
   ],
   "before": {
    "teach": {
@@ -3269,7 +3280,7 @@
   "kind": "Story Case",
   "title": "Line File: The Missing Proofs",
   "from1": "New for 2.0: fills a gap (1.0 has no lesson for this skill in this grade)",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3281,7 +3292,11 @@
    "Every question is pick and prove; three need every proof spot.",
    "The three jobs of a line (propel, reveal, decide) are taught once and used on every page.",
    "New scene (The Last Van) and a last scene alone (the ball on the shed roof), picture shown only after he answers.",
-   "Tomorrow's check: a short scene between Zev and his father."
+   "Tomorrow's check: a short scene between Zev and his father.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 7 page (how setting shapes the plot: the bus on a dark country road; road picture shown after he answers).",
+   "v2: every practice question (9) has a twin, a new short scene he does alone after two misses; two twins scenes (after the play, and after the new scene).",
+   "v2: a build-the-because scene before Every line has a job: why Eli was wrong to blame Benny, with Yoni's Minchah line as proof.",
+   "v2: hook cut to 40 words or fewer; the hint on Eli's last line no longer quotes it; wrong choices lengthened so the right choice is not the longest most of the time."
   ],
   "kept": [
    "Grade 8 place on the reading path.",
@@ -3292,7 +3307,8 @@
    "The new case, last story and tomorrow's story were written for this lesson; a reviewer should read them for fairness and fit.",
    "The play also has dramatic irony (the audience knows Mr. Gross took the folder). Strand 4's Grade 8 lesson (T-0029) may use it for that; here the narrator's line is read only for what it does to the action.",
    "The play is short (567 words), so the lesson's reading is 808 words, just over the Grade 8 minimum.",
-   "No pictures were made for this play. The pages use close library art of the Beacon newsroom. Orders: g8-proofs-empty-table, g8-proofs-briefcase, g8-proofs-apology."
+   "No pictures were made for this play. The pages use close library art of the Beacon newsroom. Orders: g8-proofs-empty-table, g8-proofs-briefcase, g8-proofs-apology.",
+   "Grade 6-8 typed sentence: waits on a player change."
   ],
   "before": {
    "teach": {

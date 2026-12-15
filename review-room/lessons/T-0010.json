@@ -303,7 +303,8 @@
      ],
      "hint": "Read what Chaim found at the rack, and what he cried out."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -426,8 +427,8 @@
   },
   {
    "type": "because",
-   "pic": "g2-turtle-c3p3",
-   "alt": "Shmuli kneels at a glass door and points at Pickle, who looks out at a pond.",
+   "pic": "g2-turtle-c2p3",
+   "alt": "Eli holds out a piece of apple. Pickle takes a bite, and the boys smile.",
    "q": "Why did Eli let Pickle go? Say it with proof.",
    "answers": [
     {
@@ -663,7 +664,8 @@
   "date": "",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, shorter hook line and moral hint, balanced answer lengths.",
-   "14 Dec 2026 upgrade review: every must-fix and should-fix applied."
+   "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",
+   "15 Dec 2026: because-scene picture swapped so it no longer shows the answer; page 12 picture shows after he answers."
   ]
  }
 }

@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 3 'Characters, setting and plot', RL.6.3. He reads a whole library short story in four episodes, follows how the plot moves from one episode to the next and how each boy responds, and proves each step with the story's words. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0020",
-  "version": 1,
+  "version": 2,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "6",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 6 reading; new for 2.0 (1.0 has no Grade 6 lesson for RL.6.3)",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
@@ -64,7 +64,7 @@
    "pic": "core-c45-b4-ch4-archive",
    "alt": "In a room of old boxes and shelves, a man in white gloves opens an old water-stained book while boys lean in to look.",
    "title": "The Envelope in the Program",
-   "say": "Five boys from the school paper are searching an old archive. Inside a dinner program from 1952 they find a letter in code. A story like this moves in episodes: one part sets up the next. Follow each episode, watch how each boy responds, and see how they have changed by the end.",
+   "say": "Five boys from the school paper search an old archive. In a dinner program from 1952 they find a letter in code. Follow each episode, how each boy responds, and how they change.",
    "button": "Open the story"
   },
   {
@@ -87,6 +87,33 @@
    "button": "Let's read",
    "pic": "t2c-stepping-stones-reeds",
    "alt": "A path of flat stepping stones across water between tall reeds."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 5",
+   "pic": "t2c-open-books-pencils",
+   "picAfter": true,
+   "alt": "A stack of open books with pencils tucked between the pages.",
+   "text": "Gershon could add fast, but he hated word problems. His friend Meir read slowly, but he loved puzzles. They did homework together all winter. By spring, Gershon read word problems out loud for fun. And Meir finished his math first.",
+   "ask": {
+    "q": "How did the two friends change each other?",
+    "choices": [
+     "Each one got better at what the other was good at",
+     "Gershon stopped being fast at adding",
+     "Only Meir got better; Gershon stayed the same all winter"
+    ],
+    "answer": "Each one got better at what the other was good at",
+    "proof": [
+     "By spring, Gershon read word problems out loud for fun.",
+     "And Meir finished his math first."
+    ],
+    "proofAll": true,
+    "partNote": "That is Gershon's change. Now find Meir's.",
+    "pickHint": "Look at what each boy was like at the start, then in the spring.",
+    "hint": "Find the spring for EACH boy. What can he do now that he could not do before?",
+    "showWhy": "Gershon came to like word problems, and Meir got fast at math. Each picked up the other's strength.",
+    "kind": "review: how two characters change each other (Grade 5)"
+   }
   },
   {
    "type": "watch",
@@ -122,7 +149,7 @@
     "q": "How does Gavriel respond to the strange page, and what does it show about him?",
     "choices": [
      "He studies it closely and spots a clue the others miss.",
-     "He laughs and throws it back in the box.",
+     "He agrees with Yoni that it is gibberish and puts it back in the box.",
      "He hands it straight to Mr. Gross."
     ],
     "answer": "He studies it closely and spots a clue the others miss.",
@@ -135,7 +162,24 @@
     "hint": "Yoni calls it gibberish. Find what Gavriel says back, and the sentence that tells what he is like.",
     "pickHint": "Gavriel does not throw it away. He looks hard at the letters.",
     "slot": "who",
-    "fill": "Gavriel notices"
+    "fill": "Gavriel notices",
+    "twin": {
+     "text": "A strange noise came from the shul basement. “It's just the pipes,” said Rafi, and kept walking. Chezky stopped on the stairs. He was a boy who never let a question go. “Pipes don't knock three times and stop,” he said, and he went down to look.",
+     "q": "How does Chezky respond to the noise, and what does it show about him?",
+     "choices": [
+      "He stops to work it out, because he is curious",
+      "He agrees it is only the pipes and keeps walking",
+      "He is scared and runs back up the stairs"
+     ],
+     "answer": "He stops to work it out, because he is curious",
+     "proof": [
+      "He was a boy who never let a question go.",
+      "Pipes don't knock three times and stop"
+     ],
+     "proofAll": true,
+     "partNote": "That tells what Chezky is like. Now find the clue he notices.",
+     "hint": "Rafi walks on. Find the line that tells what Chezky is like, and the clue he hears."
+    }
    }
   },
   {
@@ -155,7 +199,22 @@
      "But there's a faster way."
     ],
     "hint": "Eli worries that 25 shifts will take all night. Find the moment Benny says there is another way.",
-    "pickHint": "Benny does not give up. What does he say they can do instead?"
+    "pickHint": "Benny does not give up. What does he say they can do instead?",
+    "twin": {
+     "text": "The boys had to carry two hundred chairs into the sukkah. “This will take us till Yom Tov!” groaned Tuvia. Zalman looked down the long hallway. “Let's make a line and pass them hand to hand,” he said. In twenty minutes, every chair was in place.",
+     "q": "How does Zalman's answer to Tuvia's worry move the story along?",
+     "choices": [
+      "He finds a quicker way, so the job gets done",
+      "He agrees that it will take them until Yom Tov",
+      "He tells the boys to bring fewer chairs to the sukkah"
+     ],
+     "answer": "He finds a quicker way, so the job gets done",
+     "proof": [
+      "Let's make a line and pass them hand to hand",
+      "In twenty minutes, every chair was in place."
+     ],
+     "hint": "Tuvia thinks it will take forever. What does Zalman say they can do instead, and what happens?"
+    }
    }
   },
   {
@@ -167,7 +226,7 @@
     "q": "Once the message is decoded, what does it do to the plot?",
     "choices": [
      "It solves one puzzle but sets up a new one: where to look.",
-     "It ends the mystery for good.",
+     "It ends the mystery, since the message has finally been read.",
      "It shows the letter was a joke."
     ],
     "answer": "It solves one puzzle but sets up a new one: where to look.",
@@ -177,7 +236,21 @@
     "hint": "Read the message Yoni reads aloud. Does it give them an answer, or send them somewhere?",
     "pickHint": "A key under a step still has to be found. Is the mystery over?",
     "slot": "what",
-    "fill": "2: a hidden key"
+    "fill": "2: a hidden key",
+    "twin": {
+     "text": "Mordechai finally opened the old lock with Saba's numbers. Inside the trunk was only a folded note. It said, “Look behind the clock in the dining room.”",
+     "q": "What does the note do to the story?",
+     "choices": [
+      "It ends one search but starts another",
+      "It ends the hunt, since the trunk is open at last",
+      "It shows the trunk held nothing worth finding"
+     ],
+     "answer": "It ends one search but starts another",
+     "proof": [
+      "Look behind the clock in the dining room."
+     ],
+     "hint": "Read what the note says. Does it give an answer, or send him somewhere new?"
+    }
    }
   },
   {
@@ -189,7 +262,7 @@
     "q": "When all the boys talk at once, how does Akiva respond?",
     "choices": [
      "He calms them and turns them to the facts they have.",
-     "He tells them to start pulling up stairs.",
+     "He tells them to start pulling up the stairs right away to look.",
      "He leaves to find another clue alone."
     ],
     "answer": "He calms them and turns them to the facts they have.",
@@ -197,7 +270,22 @@
      "what do we actually know?"
     ],
     "hint": "Akiva holds up his hand. Find the question he asks them.",
-    "pickHint": "Akiva acts the way he does in editorial meetings. Does he rush, or slow them down?"
+    "pickHint": "Akiva acts the way he does in editorial meetings. Does he rush, or slow them down?",
+    "twin": {
+     "text": "When the lights went out, the boys in the bunk all yelled at once. “Who did that?” “Is it a storm?” Their counselor, Reb Doniel, raised his flashlight. “Quiet a moment,” he said. “Is it only our bunk, or the whole camp? Look out the window first.”",
+     "q": "How does Reb Doniel respond to the yelling?",
+     "choices": [
+      "He settles them and has them check what is true",
+      "He yells along with the boys about the storm",
+      "He blames one of the boys for the lights"
+     ],
+     "answer": "He settles them and has them check what is true",
+     "proof": [
+      "Is it only our bunk, or the whole camp?",
+      "Look out the window first."
+     ],
+     "hint": "Find the question he asks once they are quiet. Is he guessing, or checking?"
+    }
    }
   },
   {
@@ -210,14 +298,28 @@
     "choices": [
      "A penciled name on the back of the program, in the same neat letters.",
      "A map folded inside the envelope.",
-     "Mr. Gross remembers where the step is."
+     "Yoni's Zeidy once told him exactly where the shamash hid the key long ago."
     ],
     "answer": "A penciled name on the back of the program, in the same neat letters.",
     "proof": [
      "MR. GOLDBERG, SHAMASH."
     ],
     "hint": "Gavriel turns the program over. What did someone add at the bottom, and who was that man?",
-    "pickHint": "The clue is written on something they already have in their hands."
+    "pickHint": "The clue is written on something they already have in their hands.",
+    "twin": {
+     "text": "The boys could not find the missing gemara anywhere. Then Shaul saw a slip of paper sticking out of the lost-and-found box. On it, in Rebbi's handwriting, were the words “Taken to the bais medrash to be fixed.” The boys raced down the hall.",
+     "q": "Which clue sends the boys to the bais medrash?",
+     "choices": [
+      "A note from Rebbi telling where the gemara went",
+      "The gemara is lying in the lost-and-found box",
+      "The boys hear Rebbi calling from down the hall"
+     ],
+     "answer": "A note from Rebbi telling where the gemara went",
+     "proof": [
+      "Taken to the bais medrash to be fixed."
+     ],
+     "hint": "Shaul sees something in the box. What is written on it, and who wrote it?"
+    }
    }
   },
   {
@@ -229,7 +331,7 @@
     "q": "What is waiting inside the box instead of a treasure?",
     "choices": [
      "Things that tie the boys to their school's first students.",
-     "Jewels and old coins.",
+     "Jewels and money, wrapped in oilcloth inside a small tin box.",
      "Nothing at all."
     ],
     "answer": "Things that tie the boys to their school's first students.",
@@ -239,7 +341,21 @@
     "hint": "The story says what is NOT in the box. Then it lists what is. Find the last thing on the list.",
     "pickHint": "Not jewels, not money. Look at who is in the photograph, and where they stand.",
     "slot": "what",
-    "fill": "3: the tin box"
+    "fill": "3: the tin box",
+    "twin": {
+     "text": "Yechiel dug up the old jar behind the shul. He hoped for silver coins. Inside there were no coins at all. There was only a list of the men who built the shul, signed in 1921.",
+     "q": "What did Yechiel find instead of a treasure?",
+     "choices": [
+      "A link to the people who started his shul",
+      "A jar full of old silver coins",
+      "Nothing at all but an empty jar"
+     ],
+     "answer": "A link to the people who started his shul",
+     "proof": [
+      "There was only a list of the men who built the shul, signed in 1921."
+     ],
+     "hint": "The story first says what is NOT inside. Then find what is."
+    }
    }
   },
   {
@@ -259,7 +375,21 @@
      "Learn well, and take care of this place."
     ],
     "hint": "Read the end of the shamash's letter, just before he signs his name.",
-    "pickHint": "He calls the finders clever. What does he ask clever students to do?"
+    "pickHint": "He calls the finders clever. What does he ask clever students to do?",
+    "twin": {
+     "text": "Inside the old siddur was a note. “To the boy who davens from this siddur: I used it for fifty years. Daven slowly, and think about every word. Moshe Aharon Klein.”",
+     "q": "What did Moshe Aharon Klein hope for the boy who finds his note?",
+     "choices": [
+      "That he would daven with care",
+      "That he would use it for fifty years, as Klein did",
+      "That he would daven fast and finish on time"
+     ],
+     "answer": "That he would daven with care",
+     "proof": [
+      "Daven slowly, and think about every word."
+     ],
+     "hint": "Read what the note asks the boy to do, just before the name."
+    }
    }
   },
   {
@@ -272,7 +402,7 @@
     "choices": [
      "The race to crack a puzzle becomes quiet respect for the boys before them.",
      "They are angry the box held no money.",
-     "They argue about who gets to keep the key."
+     "They argue about which boy gets to keep the brass key and the old photograph."
     ],
     "answer": "The race to crack a puzzle becomes quiet respect for the boys before them.",
     "proof": [
@@ -281,8 +411,60 @@
     "hint": "Earlier, everybody spoke at once. Find what they do now, on the steps.",
     "pickHint": "Compare: at the third step they were shouting. What are they doing now?",
     "slot": "glass",
-    "fill": "noisy hunt to quiet respect"
+    "fill": "noisy hunt to quiet respect",
+    "twin": {
+     "text": "All morning, the brothers fought over who would get Zeidy's old watch. Then Bubby showed them the letter that came with it. It told how Zeidy had worn it through hard years in Europe. The boys sat close together and read the letter twice, in silence.",
+     "q": "How have the brothers changed by the end?",
+     "choices": [
+      "Their fight turns into quiet respect for Zeidy",
+      "They keep fighting over who gets the watch",
+      "They both decide that they do not want the watch"
+     ],
+     "answer": "Their fight turns into quiet respect for Zeidy",
+     "proof": [
+      "The boys sat close together and read the letter twice, in silence."
+     ],
+     "hint": "At first they fought. Find what they do after they learn about Zeidy."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "t2c-ornate-key-dark-cloth",
+   "alt": "An old ornate key on a chain, lying on a dark worn surface.",
+   "q": "Why did the shamash hide his key behind a code? Say it with proof.",
+   "answers": [
+    {
+     "t": "He wanted it found by boys clever enough to learn well",
+     "ok": true
+    },
+    {
+     "t": "He wanted the old aron to stay hidden forever",
+     "why": "He wrote to whoever finds it. He wanted it found."
+    },
+    {
+     "t": "He wanted to play a joke on the school",
+     "why": "His letter is serious: learn well, and take care of this place."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "If you have found this, you are clever enough to be good students.",
+     "ok": true,
+     "why": "Only a clever boy could crack the code, and that is who he wanted."
+    },
+    {
+     "t": "Nobody writes gibberish that carefully.",
+     "why": "That shows it is a code, not why the shamash made one."
+    },
+    {
+     "t": "The letter was written in plain English this time.",
+     "why": "That tells how the letter is written, not why he hid the key."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -303,7 +485,7 @@
      "q": "Which episode turns the plot around?",
      "choices": [
       "Ari comes home with a notebook full of interviews.",
-      "The class votes to make a paper.",
+      "The class votes on Monday to make a newspaper for the whole school.",
       "School opens again."
      ],
      "answer": "Ari comes home with a notebook full of interviews.",
@@ -313,7 +495,21 @@
      "hint": "Find the day something new arrives that Shmuel did not expect.",
      "pickHint": "Which event comes after 'ruined' and changes what happens next?",
      "slot": "what",
-     "label": "Episode?"
+     "label": "Episode?",
+     "twin": {
+      "text": "On Sunday, the bake sale was planned for the shul parking lot. On Monday, rain was forecast all week, and Eliyahu almost cancelled it. On Tuesday, their neighbor Reb Feld offered his big covered porch. The sale went on, and it sold out by noon.",
+      "q": "Which event turns the plot around?",
+      "choices": [
+       "Someone gives them a dry place to hold it",
+       "The sale is planned for the shul parking lot",
+       "Rain is forecast for the whole week"
+      ],
+      "answer": "Someone gives them a dry place to hold it",
+      "proof": [
+       "On Tuesday, their neighbor Reb Feld offered his big covered porch."
+      ],
+      "hint": "Find the day something new happens that saves the plan."
+     }
     },
     {
      "q": "How does Shmuel respond to Ari's notebook?",
@@ -329,13 +525,27 @@
      "hint": "Find what Shmuel does after he reads the notebook twice.",
      "pickHint": "Does he wait, or act?",
      "slot": "who",
-     "label": "Response?"
+     "label": "Response?",
+     "twin": {
+      "text": "Tzadok's little brother handed him a drawing for the Chanukah card contest. It was better than anything Tzadok had made. Tzadok looked at it for a long time. Then he took it to the school office and signed his brother up.",
+      "q": "How does Tzadok respond to his brother's drawing?",
+      "choices": [
+       "He helps his brother enter the contest",
+       "He enters the drawing under his own name",
+       "He says his own card is better"
+      ],
+      "answer": "He helps his brother enter the contest",
+      "proof": [
+       "Then he took it to the school office and signed his brother up."
+      ],
+      "hint": "Find what Tzadok does after he looks at the drawing for a long time."
+     }
     },
     {
      "q": "How is Shmuel different at the end?",
      "choices": [
       "He goes from giving up to leading a new plan.",
-      "He goes from kind to unkind.",
+      "He goes from leading the paper to giving up on it for good.",
       "He does not change."
      ],
      "answer": "He goes from giving up to leading a new plan.",
@@ -345,9 +555,26 @@
      "hint": "On Tuesday the paper was 'ruined'. What happened to it by the end?",
      "pickHint": "Compare Tuesday with the last line.",
      "slot": "glass",
-     "label": "Change?"
+     "label": "Change?",
+     "twin": {
+      "text": "When Yehoshua's team lost the first game, he said he would never play again. His coach asked him to just come and watch. By the end of the season, Yehoshua was the first one on the field every day, and he cheered the loudest at every game.",
+      "q": "How is Yehoshua different at the end?",
+      "choices": [
+       "He goes from wanting to quit to giving it his all",
+       "He goes from loving the team to never playing again",
+       "He does not change at all during the season"
+      ],
+      "answer": "He goes from wanting to quit to giving it his all",
+      "proof": [
+       "By the end of the season, Yehoshua was the first one on the field every day, and he cheered the loudest at every game."
+      ],
+      "hint": "Compare what he said after the first game with what he does by the end."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -362,7 +589,7 @@
      "q": "How does Dov first respond to losing?",
      "choices": [
       "He blames something other than his own play.",
-      "He thanks Pesach for a good game.",
+      "He thanks Pesach for a good game and shakes his hand.",
       "He quits chess for the summer."
      ],
      "answer": "He blames something other than his own play.",
@@ -390,7 +617,7 @@
      "q": "How is Dov different by the end?",
      "choices": [
       "He goes from making excuses to asking to learn.",
-      "He becomes a weaker player.",
+      "He goes from asking Pesach to learn to making excuses.",
       "He stops talking to Pesach."
      ],
      "answer": "He goes from making excuses to asking to learn.",
@@ -490,6 +717,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 5, 11 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths."
+  ]
  }
 }

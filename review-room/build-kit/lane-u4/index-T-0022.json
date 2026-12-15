@@ -1,0 +1,138 @@
+{
+ "job": "T-0022",
+ "file": "lessons/T-0022.json",
+ "subject": "Reading",
+ "grade": "8",
+ "unit": "Grade 8 · Characters, setting and plot",
+ "kind": "Story Case",
+ "title": "Line File: The Missing Proofs",
+ "from1": "New for 2.0: fills a gap (1.0 has no lesson for this skill in this grade)",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "Story Case on how lines of dialogue and incidents propel the action, reveal a character, or provoke a decision (RL.8.3). He reads a short library play, The Missing Proofs: the Beacon's last pages vanish the night before printing, Eli blames Benny, and one question from Akiva turns the scene. On each page he picks what a line does and taps the words. He fills Line, Job and Reveals, then reads a new scene with help (the last van) and one alone (the ball on the roof).",
+ "changes": [
+  "New lesson: 1.0 has nothing for RL.8.3 in Grade 8.",
+  "A whole library play read page by page (6 pages, about 570 words), with the stage directions used as clues.",
+  "Watch me first: the guide shows a line that propels the action ('The table is empty.') and fills Line.",
+  "Every question is pick and prove; three need every proof spot.",
+  "The three jobs of a line (propel, reveal, decide) are taught once and used on every page.",
+  "New scene (The Last Van) and a last scene alone (the ball on the shed roof), picture shown only after he answers.",
+  "Tomorrow's check: a short scene between Zev and his father.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 7 page (how setting shapes the plot: the bus on a dark country road; road picture shown after he answers).",
+  "v2: every practice question (9) has a twin, a new short scene he does alone after two misses; two twins scenes (after the play, and after the new scene).",
+  "v2: a build-the-because scene before Every line has a job: why Eli was wrong to blame Benny, with Yoni's Minchah line as proof.",
+  "v2: hook cut to 40 words or fewer; the hint on Eli's last line no longer quotes it; wrong choices lengthened so the right choice is not the longest most of the time."
+ ],
+ "kept": [
+  "Grade 8 place on the reading path.",
+  "The Beacon newsroom boys the Grade 6–8 books already use."
+ ],
+ "open": [
+  "This is a NEW lesson: 1.0 has no lesson for this skill in this grade, so there is no 1.0 screen to compare.",
+  "The new case, last story and tomorrow's story were written for this lesson; a reviewer should read them for fairness and fit.",
+  "The play also has dramatic irony (the audience knows Mr. Gross took the folder). Strand 4's Grade 8 lesson (T-0029) may use it for that; here the narrator's line is read only for what it does to the action.",
+  "The play is short (567 words), so the lesson's reading is 808 words, just over the Grade 8 minimum.",
+  "No pictures were made for this play. The pages use close library art of the Beacon newsroom. Orders: g8-proofs-empty-table, g8-proofs-briefcase, g8-proofs-apology.",
+  "Grade 6-8 typed sentence: waits on a player change."
+ ],
+ "before": {
+  "teach": {
+   "text": "1.0 has no Grade 8 lesson that teaches this skill (RL.8.3), so there is no teaching screen to compare. 1.0's Grade 8 literature lessons cover theme, structure and point of view, not this.",
+   "note": "From the 1.0 source and the register. No screenshot."
+  },
+  "practice": {
+   "text": "No practice for this skill in this grade in 1.0.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "No 1.0 lesson, so no miss feedback to compare.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "No 1.0 lesson, so nothing he proves alone on a new text for this skill.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0022-after-teach.png",
+   "note": "Watch me: the guide lights up the printer deadline, Gavriel's facts, and Yoni's 'The table is empty.', and fills Line with it."
+  },
+  "practice": {
+   "note": "He picks what Eli's first accusation reveals and taps both of Eli's lines as proof."
+  },
+  "miss": {
+   "note": "A wrong pick or proof tap is marked and a hint sends him to the stage directions: (suspicious), (sharply)."
+  },
+  "check": {
+   "img": "shots/T-0022-after-check.png",
+   "note": "Last scene, alone: Yosef owns up to kicking the ball onto the roof. He picks and proves the line that starts the action, what 'I saw me' reveals, and the decision it leads to; the picture shows after."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 has no Grade 8 lesson for how dialogue and incidents drive a story. v1 teaches the three jobs of a line once, has him read a whole play, prove every answer with the exact words, and use it on two new scenes. It is a fair Grade 8 lesson. It needs three pictures before 2.0.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 8 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "No lesson for it in this grade",
+     "Yes, lines and incidents that propel the action, reveal a character or provoke a decision (RL.8.3)",
+     "lines and incidents that propel the action, reveal a character or provoke a decision (RL.8.3)"
+    ],
+    [
+     "Teaching",
+     "None",
+     "Watch me on page 1, then a tip",
+     "Show the move once"
+    ],
+    [
+     "Reading",
+     "None",
+     "A whole library play, about 570 words",
+     "Real grade-level text"
+    ],
+    [
+     "Proof",
+     "None",
+     "Every answer, tap the exact words",
+     "Cite text evidence (RL.8.1)"
+    ],
+    [
+     "Alone at the end",
+     "No",
+     "New case + unseen last story",
+     "Show it on a new text"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Each answer needs the right idea in other words and the exact proof; the checker found at most 2 questions that share a word with their proof sentence.",
+     "Several questions need every proof spot, so one lucky tap is not enough."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 15 minutes."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Characters, setting and plot, Grade 6 to 8: Grade 6 T-0020 plot in episodes, Grade 7 T-0021 setting shapes the story, Grade 8 T-0022 lines that move the story."
+    ]
+   }
+  ]
+ }
+}

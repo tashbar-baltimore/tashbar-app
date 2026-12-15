@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 3 'Characters, setting and plot', RL.8.3. He reads a whole short play from the library and proves how particular lines of dialogue and incidents push the action forward, reveal a character, or provoke a decision. Then a new scene with help, and a last scene alone.",
  "meta": {
   "jobId": "T-0022",
-  "version": 1,
+  "version": 2,
   "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "8",
@@ -12,7 +12,7 @@
   "pathPosition": "Grade 8 reading; new for 2.0 (1.0 has no Grade 8 lesson for RL.8.3)",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
@@ -63,7 +63,7 @@
    "pic": "w48-beacon-cast",
    "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera and notebooks.",
    "title": "Twelve Pages, Gone",
-   "say": "Thursday night. Tomorrow the printer comes for the last issue of the year, and the blue folder with all twelve pages is gone. In a play, almost everything happens through what people say. Some lines push the action forward. Some show who a person really is. Some make a character decide. Read the whole play and prove which line does which job.",
+   "say": "Tomorrow the printer comes for the year's last issue, and the blue folder with the twelve pages is gone. A line can push the action, show who a person is, or make someone decide. Prove each line's job.",
    "button": "Open the play"
   },
   {
@@ -86,6 +86,33 @@
    "button": "Let's read",
    "pic": "t2c-red-stage-curtain",
    "alt": "A closed red stage curtain."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 7",
+   "pic": "t2c-long-road-gray-sky",
+   "picAfter": true,
+   "alt": "A long, empty road runs through wide fields under a gray, cloudy sky.",
+   "text": "The bus broke down on a dark country road, miles from any town. There was no phone signal in the hills. So the boys walked to the only lit farmhouse they could see, and knocked.",
+   "ask": {
+    "q": "How does the setting shape what the boys do?",
+    "choices": [
+     "Stuck far from help, they go to the one lit house",
+     "They call home and ask for a ride from the bus",
+     "They wait on the dark road until morning comes"
+    ],
+    "answer": "Stuck far from help, they go to the one lit house",
+    "proof": [
+     "There was no phone signal in the hills.",
+     "So the boys walked to the only lit farmhouse they could see, and knocked."
+    ],
+    "proofAll": true,
+    "partNote": "That is the setting. Now find what the boys do because of it.",
+    "pickHint": "Look at where the bus stops, and what is missing there.",
+    "hint": "First find what the place is missing. Then find what the boys do about it.",
+    "showWhy": "No town and no signal: the only help is the lit farmhouse, so they go there.",
+    "kind": "review: how setting shapes the plot (Grade 7)"
+   }
   },
   {
    "type": "watch",
@@ -121,7 +148,7 @@
     "q": "What does Eli's first accusation reveal about him?",
     "choices": [
      "He jumps to blame a person before he has any facts.",
-     "He is a careful detective who checks every clue.",
+     "He is a careful detective who checks every clue before he speaks.",
      "He is Benny's closest friend."
     ],
     "answer": "He jumps to blame a person before he has any facts.",
@@ -134,7 +161,24 @@
     "hint": "Eli speaks twice on this page. Find both lines. Does he give any proof?",
     "pickHint": "Look at the brackets: (suspicious), (sharply). Is Eli checking facts or pointing a finger?",
     "slot": "who",
-    "fill": "Eli blames fast"
+    "fill": "Eli blames fast",
+    "twin": {
+     "text": "TULI: (angrily) Somebody broke the shtender. Ruvi was the last one in the bais medrash, so it was Ruvi.\n\nRUVI: (stunned) I only came back for my hat.\n\nTULI: (loudly) That is exactly what someone who broke it would say.",
+     "q": "What does Tuli's blame reveal about him?",
+     "choices": [
+      "He decides who did it before he checks anything",
+      "He saw Ruvi break the shtender with his own eyes",
+      "He is careful to hear Ruvi's side first"
+     ],
+     "answer": "He decides who did it before he checks anything",
+     "proof": [
+      "Ruvi was the last one in the bais medrash, so it was Ruvi.",
+      "That is exactly what someone who broke it would say."
+     ],
+     "proofAll": true,
+     "partNote": "That is Tuli's first line. Find what he says after Ruvi answers.",
+     "hint": "Tuli speaks twice. Does either line give real proof?"
+    }
    }
   },
   {
@@ -146,7 +190,7 @@
     "q": "Why is this narrator's speech so important to the rest of the play?",
     "choices": [
      "We learn the adviser took the folder, so every accusation is unfair.",
-     "It tells us that Benny took the pages.",
+     "It tells us that Benny took the pages while he returned the stapler.",
      "It explains how a printer works."
     ],
     "answer": "We learn the adviser took the folder, so every accusation is unfair.",
@@ -154,7 +198,21 @@
      "he slipped the folder into his briefcase."
     ],
     "hint": "The narrator tells the audience something the boys do not know. Find what Mr. Gross did with the folder.",
-    "pickHint": "Who really has the blue folder?"
+    "pickHint": "Who really has the blue folder?",
+    "twin": {
+     "text": "NARRATOR: The audience sees what the boys cannot. Before the game, the coach locked the trophy in his office to keep it safe.\n\nMOISHE: (upset) The trophy is gone! Somebody stole it!",
+     "q": "Why does the narrator's line matter for the rest of the scene?",
+     "choices": [
+      "We know nothing was stolen, so the alarm is a mistake",
+      "It tells us which boy stole the trophy",
+      "It explains why the boys lost the game"
+     ],
+     "answer": "We know nothing was stolen, so the alarm is a mistake",
+     "proof": [
+      "Before the game, the coach locked the trophy in his office to keep it safe."
+     ],
+     "hint": "The narrator tells the audience something the boys do not know. Who really has the trophy?"
+    }
    }
   },
   {
@@ -166,7 +224,7 @@
     "q": "What does Eli's 'proof' really reveal about him?",
     "choices": [
      "He is jealous about whose story gets the front page.",
-     "He saw Benny carry the folder out.",
+     "He saw Benny carry the blue folder out of the office this afternoon.",
      "He found the folder in Benny's bag."
     ],
     "answer": "He is jealous about whose story gets the front page.",
@@ -174,7 +232,21 @@
      "Benny said last week that he wished his story were on the front page instead of mine."
     ],
     "hint": "Eli says 'Then explain this.' Read what he offers as his reason. Is it about the folder, or about something else?",
-    "pickHint": "Eli's reason is about last week, not about today."
+    "pickHint": "Eli's reason is about last week, not about today.",
+    "twin": {
+     "text": "MENDEL: (bitterly) Of course Shua got the solo. He has been the rebbe's favorite since he got the lead last year and I got the choir.\n\nSHUA: (quietly) I practiced every night for a month.",
+     "q": "What does Mendel's complaint really reveal about him?",
+     "choices": [
+      "He is hurt and envious about being passed over",
+      "He heard the rebbe say that Shua is his favorite",
+      "He thinks Shua practiced harder than he did"
+     ],
+     "answer": "He is hurt and envious about being passed over",
+     "proof": [
+      "He has been the rebbe's favorite since he got the lead last year and I got the choir."
+     ],
+     "hint": "Read Mendel's reason. Is it about the solo today, or about something older?"
+    }
    }
   },
   {
@@ -186,7 +258,7 @@
     "q": "How does Yoni's short answer change the direction of the scene?",
     "choices": [
      "It gives Benny an alibi, so the blame has to move elsewhere.",
-     "It proves that Eli took the folder.",
+     "It proves that Eli took the folder when the others went to Minchah.",
      "It ends the search for good."
     ],
     "answer": "It gives Benny an alibi, so the blame has to move elsewhere.",
@@ -199,7 +271,24 @@
     "hint": "Gavriel says the folder was there at four thirty. Find when Benny left, and how Yoni knows.",
     "pickHint": "If Benny was gone before four thirty, could he have taken it?",
     "slot": "glass",
-    "fill": "propels the action"
+    "fill": "propels the action",
+    "twin": {
+     "text": "AHARON: (sure) It was Gedalya who left the gate open. The goats got out at noon.\n\nBERL: (shaking his head) Gedalya was with me at the dentist from eleven to one.",
+     "q": "How does Berl's answer change the direction of the scene?",
+     "choices": [
+      "Gedalya could not have done it, so they must look elsewhere",
+      "It proves that Berl is the one who left the gate open",
+      "It shows that the goats got out at eleven"
+     ],
+     "answer": "Gedalya could not have done it, so they must look elsewhere",
+     "proof": [
+      "The goats got out at noon.",
+      "Gedalya was with me at the dentist from eleven to one."
+     ],
+     "proofAll": true,
+     "partNote": "That is when the goats got out. Now find where Gedalya was then.",
+     "hint": "Compare when the trouble happened with where Gedalya was at that time."
+    }
    }
   },
   {
@@ -210,11 +299,11 @@
    "ask": {
     "q": "Akiva asks one question. What decision does it lead Eli to?",
     "choices": [
-     "He sees who really took the pages and decides to apologize to Benny.",
-     "He decides to search Benny's bag.",
+     "He sees who has the pages and decides to say sorry to Benny.",
+     "He decides to search Benny's bag and the drawer under the window.",
      "He decides to go home and give up."
     ],
-    "answer": "He sees who really took the pages and decides to apologize to Benny.",
+    "answer": "He sees who has the pages and decides to say sorry to Benny.",
     "proof": [
      "Who else has a key to this room?",
      "Benny, I owe you an apology."
@@ -222,7 +311,24 @@
     "proofAll": true,
     "partNote": "That is the question. Now find what Eli decides once he hears the answer.",
     "hint": "Find Akiva's question about the room. Then follow Eli's next line to the end.",
-    "pickHint": "Once Mr. Gross is named, what does Eli say to Benny?"
+    "pickHint": "Once Mr. Gross is named, what does Eli say to Benny?",
+    "twin": {
+     "text": "SAUL: (gently) Did you ask your brother before you borrowed his bike?\n\nYAKOV: (pausing) No. I just took it. (He stands up.) I'm going to tell him now and say I'm sorry.",
+     "q": "What decision does Saul's question lead Yakov to?",
+     "choices": [
+      "To own up to his brother and apologize",
+      "To borrow the bike again tomorrow",
+      "To ask Saul to talk to his brother for him"
+     ],
+     "answer": "To own up to his brother and apologize",
+     "proof": [
+      "Did you ask your brother before you borrowed his bike?",
+      "I'm going to tell him now and say I'm sorry."
+     ],
+     "proofAll": true,
+     "partNote": "That is the question. Now find what Yakov decides.",
+     "hint": "Find the question. Then follow Yakov's answer to the end."
+    }
    }
   },
   {
@@ -235,15 +341,67 @@
     "choices": [
      "He goes from blaming Benny to honoring him.",
      "He still suspects Benny a little.",
-     "He wants the front page for his own story."
+     "He wants the front page for his own story after all."
     ],
     "answer": "He goes from blaming Benny to honoring him.",
     "proof": [
      "Next year, I am putting your story on the front page myself."
     ],
-    "hint": "At the start, Eli was upset about the front page. Find what he says about it at the very end.",
-    "pickHint": "Whose story does Eli want on the front page now?"
+    "hint": "At the start, Eli was jealous of Benny's story. Find his very last line, and whose story he means.",
+    "pickHint": "Whose story does Eli want to see first in the paper now?",
+    "twin": {
+     "text": "NARRATOR: All week Nachum made fun of the new boy's accent. On Shabbos, Gershon leined the haftorah without one mistake.\n\nNACHUM: (to the whole shul) Nobody in this town reads it better than Gershon.",
+     "q": "What does Nachum's last line show about how he has changed?",
+     "choices": [
+      "He goes from mocking Gershon to praising him",
+      "He still makes fun of how Gershon talks",
+      "He wants to lein the haftorah himself"
+     ],
+     "answer": "He goes from mocking Gershon to praising him",
+     "proof": [
+      "Nobody in this town reads it better than Gershon."
+     ],
+     "hint": "Compare what Nachum did all week with what he says at the end."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "w48-beacon-cast",
+   "alt": "Five older boys stand together in their school newsroom with a clipboard, a camera, a notebook and a book.",
+   "q": "Why was Eli wrong to blame Benny? Say it with proof.",
+   "answers": [
+    {
+     "t": "Benny was gone before the folder went missing",
+     "ok": true
+    },
+    {
+     "t": "Benny never wanted his story on the front page",
+     "why": "He did wish for it. Wishing is not stealing."
+    },
+    {
+     "t": "Eli saw Mr. Gross take the folder",
+     "why": "Only the audience saw that. Eli did not."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "We said Minchah together at four fifteen.",
+     "ok": true,
+     "why": "Benny was at Minchah, and the folder was still there at four thirty."
+    },
+    {
+     "t": "Two minutes is enough to pick up a folder.",
+     "why": "That is Eli's guess, not a fact."
+    },
+    {
+     "t": "I came in to return the stapler.",
+     "why": "That is why Benny came in, not where he was later."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -264,7 +422,7 @@
      "q": "Which line moves the action toward a solution?",
      "choices": [
       "Avrohom remembers where Dani went.",
-      "Motty says to just go.",
+      "Motty says to just go before they lose their spot.",
       "Dani says thank you."
      ],
      "answer": "Avrohom remembers where Dani went.",
@@ -274,13 +432,27 @@
      "hint": "Before this line nobody knows where the missing boy is. Find the line that tells them.",
      "pickHint": "Which line gives them a new fact they can act on?",
      "slot": "what",
-     "label": "Line?"
+     "label": "Line?",
+     "twin": {
+      "text": "LEIBY: (panicking) The shul key is lost, and Maariv starts in ten minutes!\n\nYECHIEL: (calmly) Abba keeps a spare under the flowerpot by the side door.\n\nLEIBY: (running) I'll get it!",
+      "q": "Which line moves the action toward a solution?",
+      "choices": [
+       "Yechiel tells where a spare key is kept",
+       "Leiby says that the shul key is lost",
+       "Leiby says Maariv starts in ten minutes"
+      ],
+      "answer": "Yechiel tells where a spare key is kept",
+      "proof": [
+       "Abba keeps a spare under the flowerpot by the side door."
+      ],
+      "hint": "Before this, nobody knows how to get in. Find the line that gives them a way."
+     }
     },
     {
      "q": "What does Shloime's firm answer reveal about him?",
      "choices": [
       "He puts every boy ahead of the schedule.",
-      "He is afraid of the driver.",
+      "He is afraid of the driver who keeps honking.",
       "He forgot to count."
      ],
      "answer": "He puts every boy ahead of the schedule.",
@@ -290,7 +462,22 @@
      "hint": "Motty wants to go. Find what Shloime says back, and how he says it.",
      "pickHint": "Look at the bracket: (firmly). What does he refuse to do?",
      "slot": "who",
-     "label": "Reveals?"
+     "label": "Reveals?",
+     "twin": {
+      "text": "ELIEZER: (laughing) Let's send the new boy to the wrong room, as a joke.\n\nBEREL: (firmly) No. I remember my first day here. I'll walk him there myself.",
+      "q": "What does Berel's answer reveal about him?",
+      "choices": [
+       "He is kind to a newcomer because he knows how it feels",
+       "He is too shy to go along with the joke",
+       "He forgot which room the class is in"
+      ],
+      "answer": "He is kind to a newcomer because he knows how it feels",
+      "proof": [
+       "I remember my first day here.",
+       "I'll walk him there myself."
+      ],
+      "hint": "Eliezer wants a joke. Find what Berel says back, and the reason he gives."
+     }
     },
     {
      "q": "What decision does Avrohom's line provoke?",
@@ -306,9 +493,26 @@
      "hint": "Find what Shloime does right after he hears where Dani went.",
      "pickHint": "Who does Shloime speak to next, and what does he ask?",
      "slot": "glass",
-     "label": "Decision?"
+     "label": "Decision?",
+     "twin": {
+      "text": "SIMCHA: (worried) Zeidy's lights are still off, and it's getting cold.\n\nABBA: (grabbing his coat) Then we go over now and check the boiler.",
+      "q": "What decision does Simcha's line provoke?",
+      "choices": [
+       "Abba heads out to check on Zeidy's house",
+       "Simcha turns on Zeidy's lights himself",
+       "Abba waits until morning to call Zeidy"
+      ],
+      "answer": "Abba heads out to check on Zeidy's house",
+      "proof": [
+       "Then we go over now and check the boiler."
+      ],
+      "hint": "Find what Abba does right after he hears about Zeidy's house."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -451,6 +655,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, a hint that no longer quotes the proof, balanced answer lengths."
+  ]
  }
 }
