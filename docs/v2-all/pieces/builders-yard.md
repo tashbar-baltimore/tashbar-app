@@ -1,0 +1,41 @@
+# Piece: The Builders' Yard 2.0 (place value game; row G-E5)
+
+- **What the HoS asked, in his words (2026-12-15):** "It should be rebuilt with a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... comparable to something that you would buy." "Games need to be made to be part two of every core skill and complement and review and reinforce."
+- **Code:** `v2/app/games/yard/` (`index.html`, `game.js` the game, `world.js` the 3D yard, `bank.js` the levels and THE JUDGE, `help.js` the lesson's words and pictures, `yard.css`). Uses 2.0's three.js and GLTFLoader in `v2/app/lib/` and the shared models and textures in `art/`.
+- **Open it:** `/games/yard/` in the 2.0 app; a lesson hands off with `?lv=<level>` or `?skill=<rung>`.
+- **Status:** DRAFT, not reviewed. Plays start to finish at 1366x768 (story, the plan of the new quarter, a run of 20 orders with 2 misses, the WHY card, the end card). No fresh reviewer yet; G6 (5-minute random tapping, CPU 4x) not yet run.
+- **Shared core it uses:** the lesson stage `v2/app/stage/` (preview money, streak, sparks, stars, voice, the gold button).
+
+## The game
+Families move into a new quarter of the Golden City before Pesach. He runs the stone yard: each order comes to the dispatch table, he
+loads the wagon with slabs (100), beams (10) and blocks (1), and sends it. 2.0's judge checks the load. Right: the crane lifts the load
+and lays a stone in the new city gate (20 stones a run). Wrong: his own load stays on the wagon with the wrong places glowing, the WHY
+card shows the right load drawn in pieces, and "Remember" gives the lesson's step. 13 sites on the plan (houses, the well, the bakery,
+the market, the new Beis Midrash); gear he keeps for the yard (an awning, lanterns, a second treadwheel, golden capstones) when he
+finishes each skill; after all 13, The Gate Raising (10 orders from every site, 9 to win).
+
+## Comparable to a game you would buy (G0)
+Measured against (never copied): the build-and-deliver loop of a good kids' building game, a crane you watch lift your own load, a
+city that visibly grows from your work, kept upgrades. Today: a real 3D yard (cobbles, timber crane with a treadwheel, wagons, the
+city wall and dome, golden-hour sky), the pieces as real 3D slabs, beams and blocks. Not yet: the art ordered for 1.0 (GAME-E5-1,
+sent 2026-12-08 from another account) has not come back; the shared models stand in.
+
+## Part two of every core skill (G00): coverage
+| Skill (rung) | Levels | Its 2.0 lesson |
+|---|---|---|
+| MATH.PV.L03.02 build and read 3-digit numbers | B1 build, B2 a zero holds the place, B3 which place, B4 find the place | `g2-math/pv1` |
+| MATH.PV.L03.03 expanded form | E1 stretch it, E2 the missing part, E3 squeeze it back | `g2-math/pv2` |
+| MATH.PV.L03.01 compare and order | C1 compare two loads, C2 line up four loads | `g2-math/pv3` |
+| MATH.PV.L03.04 10 and 100 more or less | J1, J2, J3 across a 9 or a 0, J4 which jump was it? | `g2-math/pv4` |
+13 levels, 16,606 items (1.0's answer keys, unchanged).
+- **Complements:** the order, the WHY and "How to do it" are the lesson's own words and base-ten pictures (`help.js`, from 1.0).
+- **Reviews:** 4 of every 20 orders come from sites he already built, the most missed more often.
+- **Reinforces:** a miss shows his own load with the wrong places lit, the right load in pieces, and the step; the same order comes back 2 orders later, then a new order of the same job 7 later (at most two). No order repeats in a run.
+- **Not covered yet (no game level anywhere):** the rest of the yard's design: trading (carrying and borrowing) in multi-digit add and subtract, fractions, area and volume (CORE-PLAN section 3). They are chapters 2-4, still to build.
+
+## Checks
+- `node v2/tests/yard.js`: bank in order, 1,782 items checked (key, judge, help, choices); B1 run at 1366x768 with 2 misses to the end card, C2 at 390x844. 0 FAIL (2026-12-15).
+- Played as a boy (2026-12-15): 1366x768 title, plan, B1 run with 2 misses (WHY card), end card, E2 and B4 orders; 390x844 C2 (four wagons, WHY card). Looked at every picture; fixed the wagon framing and the phone wide shot.
+
+## Open questions
+- HOS QUESTION: The yard's 1.0 picture order (GAME-E5-1, sent 2026-12-08 from another account) never came back. Shall I send it again from your image account?

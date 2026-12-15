@@ -1,0 +1,283 @@
+/* v2/app/games/yard/game.js: THE BUILDERS' YARD 2.0, the game (HoS 2026-12-15: every game rebuilt in 2.0 "with a whole nother level of
+   excitement, of function, of graphics, of upgrades, of purpose ... immersive ... real").
+   Story: families are moving into the Golden City's new quarter before Pesach. The yard is his: every site's order comes to him, he makes up
+   the load (stone slabs = hundreds, beams = tens, blocks = ones) or writes the slip, and the crane lifts exactly what he sent onto the Stone
+   Gate, one stone per right load. The quarter grows on his plan, site by site.
+   THE SKILL IS THE MOVE: he builds the number with his own hands, writes it with its 0s, compares and lines up real loads.
+   PART TWO OF EVERY CORE SKILL (G00): one level per step of the four Grade 2 place-value rungs, in ladder order. A run COMPLEMENTS the
+   lesson (the same steps: How to do it and the WHY are the lesson's words), REVIEWS (4 of 20 orders from levels he already passed, the most
+   missed first), REINFORCES (a miss lights the wrong places on his own load, draws the right load place by place, and the order comes back
+   3 and 8 orders later). Money: the lesson stage shows the server's rates as PREVIEW only. Right or wrong: only YARDBANK.judge says. */
+import { createYard } from './world.js';
+
+const B = window.YARDBANK, H = window.YARDHELP, S = window.STAGE, esc = H.esc, dig = H.dig;
+const KEY = 'yard2', RUN = 20, REVIEW = 4, PASS = 17, RACE = 10, RACE_PASS = 9;
+const SITES = { B1: 'the first house', B2: 'the second house', B3: 'the third house', B4: 'the fourth house', E1: 'the well', E2: 'the well house roof', E3: 'the bakery oven',
+  C1: 'the market hall', C2: 'the market roof', J1: 'the street of houses', J2: 'the scaffold tower', J3: 'the stonecutter’s bench', J4: 'the new Beis Midrash' };
+const GEAR = [   /* things he keeps: a rung mastered upgrades his yard, and they change the game */
+  { id: 'awning', rung: 'MATH.PV.L03.02', name: 'A striped awning', what: 'Shade over your dispatch table.' },
+  { id: 'lanterns', rung: 'MATH.PV.L03.03', name: 'Yard lanterns', what: 'Lanterns light the gate and the yard.' },
+  { id: 'fast', rung: 'MATH.PV.L03.01', name: 'A second treadwheel', what: 'Your crane lifts faster.' },
+  { id: 'gold', rung: 'MATH.PV.L03.04', name: 'Golden capstones', what: 'The gate’s top stones shine gold.' }
+];
+
+let P = load();
+function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.lv) return p; } catch (e) {} return { lv: {}, miss: {}, race: false, loads: 0, seen: false }; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+const passed = id => !!(P.lv[id] && P.lv[id].pass);
+function has(g) { const x = GEAR.find(x => x.id === g); return !!(x && (B.masters[x.rung] || []).every(passed)); }
+function gear() { const u = {}; GEAR.forEach(g => u[g.id] = has(g.id)); return u; }
+function nextLevel() { return B.levels.find(l => !passed(l.id)) || B.levels[B.levels.length - 1]; }
+const allDone = () => B.levels.every(l => passed(l.id));
+
+/* sounds of the yard (made in code; recorded ones can replace them) */
+const SFX = (function () {
+  function A() { if (S.mute) return null; try { S.ac = S.ac || new (window.AudioContext || window.webkitAudioContext)(); if (S.ac.state === 'suspended') S.ac.resume(); return S.ac; } catch (e) { return null; } }
+  function thud(f, dur, vol) { const a = A(); if (!a) return; const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    const s = a.createBufferSource(); s.buffer = b; const fl = a.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = f; const g = a.createGain(); g.gain.value = vol; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(); }
+  return { stone() { thud(380, 0.35, 0.6); }, block() { thud(1400, 0.08, 0.35); }, chisel() { S.tone([[2093, .05, .08, 'square'], [2637, .05, .06, 'square']]); }, creak() { S.tone([[110, .5, .06, 'sawtooth'], [98, .4, .05, 'sawtooth']]); } };
+})();
+
+const $ = s => document.querySelector(s), ui = $('#ui');
+let W = null, R = null, cur = null, armed = false, seq = 0, inp = null;
+S.mount({ grower: { label: 'Gate stones', slots: RUN }, key: 'yard' });
+function go(label, id, dis) { return '<button class="st-go" id="' + (id || 'go') + '"' + (dis ? ' disabled' : '') + '>' + esc(label) + '</button>'; }
+function bubble(lines) { return '<div class="yd-bubble">' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>'; }
+
+/* ---------- 1. the opening ---------- */
+function title() {
+  W.shot('title'); W.clearWagons(); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear());
+  const first = !P.seen;
+  const lines = first ? ['Families are moving into the new quarter before Pesach.', 'Every house needs stone. The yard is yours: load each order just right.'] : ['Welcome back to your yard!', 'The sites are waiting for their loads.'];
+  ui.innerHTML = '<div class="yd-title"><h1>The Builders’ Yard</h1><p class="yd-sub">Build every load just right.</p>' + bubble(lines) +
+    '<div class="yd-pieces">' + [[1, 0, 0, 'a slab = 100'], [0, 1, 0, 'a beam = 10'], [0, 0, 1, 'a block = 1']].map(x => '<figure>' + pic(x[0], x[1], x[2]) + '<figcaption>' + x[3] + '</figcaption></figure>').join('') + '</div>' + go(first ? 'Start' : 'To the plan') + '</div>';
+  S.speak(lines.join(' '));
+  $('#go').onclick = () => { P.seen = true; save(); first ? start(nextLevel().id) : plan(); };
+}
+function pic(h, t, o) { return H.loadSvg(h * 100 + t * 10 + o).replace(/<text[^>]*>[^<]*<\/text>/g, '').replace('width="', 'class="yd-mini" width="'); }
+
+/* ---------- 2. the plan of the new quarter ---------- */
+function label(t, x, y) { const w = t.split(' '); let a = t, b = ''; if (t.length > 14) { const m = Math.ceil(w.length / 2); a = w.slice(0, m).join(' '); b = w.slice(m).join(' '); }
+  return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="15" font-weight="800" fill="#4a3318">' + esc(a) + (b ? '<tspan x="' + x + '" dy="17">' + esc(b) + '</tspan>' : '') + '</text>'; }
+function plan() {
+  W.shot('wide'); W.clearWagons(); W.gateTo(Math.min(18, P.loads)); W.upgrades(gear()); S.speak('');
+  const nx = nextLevel(), race = allDone() && !P.race;
+  const pts = B.levels.map((l, i) => ({ x: 90 + (i % 5) * 160, y: 110 + Math.floor(i / 5) * 190 }));
+  let svg = '<svg class="yd-plan" viewBox="0 0 820 560" role="img" aria-label="The plan of the new quarter"><rect x="0" y="0" width="820" height="560" rx="26" fill="#f6ead0"/>' +
+    '<path d="M 20 205 H 800 M 20 395 H 800" stroke="#d8c39a" stroke-width="34" stroke-linecap="round"/>';
+  B.levels.forEach((l, i) => {
+    const p = pts[i], done = passed(l.id), here = l.id === nx.id && !race, st = P.lv[l.id] || {};
+    svg += '<g class="yd-site' + (here ? ' here' : '') + '" data-lv="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(SITES[l.id]) + '">' +
+      '<rect x="' + (p.x - 62) + '" y="' + (p.y - 62) + '" width="124" height="112" rx="16" fill="' + (done ? '#fff7df' : '#efe3c8') + '" stroke="' + (here ? '#e0452b' : '#b89a66') + '" stroke-width="' + (here ? 6 : 3) + '" stroke-dasharray="' + (done ? '0' : '8 6') + '"/>' +
+      '<g opacity="' + (done ? 1 : 0.32) + '"><path d="M' + (p.x - 34) + ' ' + (p.y + 12) + ' V' + (p.y - 16) + ' L' + p.x + ' ' + (p.y - 44) + ' L' + (p.x + 34) + ' ' + (p.y - 16) + ' V' + (p.y + 12) + ' Z" fill="' + (done ? '#e9c98a' : 'none') + '" stroke="#7a4f2c" stroke-width="4" stroke-dasharray="' + (done ? '0' : '7 5') + '"/>' + (done ? '<rect x="' + (p.x - 8) + '" y="' + (p.y - 8) + '" width="16" height="20" fill="#7a4f2c"/><rect x="' + (p.x + 12) + '" y="' + (p.y - 16) + '" width="12" height="11" fill="#ffd54a"/>' : '') + '</g>' +
+      label(SITES[l.id], p.x, p.y + 30) +
+      (st.stars ? '<text x="' + p.x + '" y="' + (p.y - 44) + '" text-anchor="middle" font-size="18" fill="#e0a200">' + '★'.repeat(st.stars) + '</text>' : '') + '</g>';
+  });
+  svg += '</svg>';
+  const gearL = GEAR.map(g => '<li class="' + (has(g.id) ? 'on' : '') + '"><b>' + esc(g.name) + '</b><span>' + esc(has(g.id) ? g.what : 'Finish ' + (B.masters[g.rung] || []).join(', ')) + '</span></li>').join('');
+  ui.innerHTML = '<div class="yd-planpage"><div class="yd-plancol">' + svg + '</div><div class="yd-side">' +
+    bubble([race ? 'Every site is built. Now raise the gate!' : 'Next order: ' + SITES[nx.id] + '.']) +
+    '<div class="yd-next"><small>' + esc(race ? 'The big day' : nx.id) + '</small><b>' + esc(race ? 'The Gate Raising' : nx.name.split(': ')[1] || nx.name) + '</b><span>' + P.loads + ' loads sent</span></div>' +
+    go(race ? 'Raise the gate!' : 'Start the order') + '<h3>Your yard</h3><ul class="yd-gear">' + gearL + '</ul></div></div>';
+  S.speak(race ? 'Every site is built. Now raise the gate!' : 'Next order: ' + SITES[nx.id] + '.');
+  $('#go').onclick = () => race ? start(null, true) : start(nx.id);
+  ui.querySelectorAll('.yd-site').forEach(g => { g.onclick = g.onkeydown = e => { if (e.type === 'keydown' && e.key !== 'Enter') return; const id = g.dataset.lv, L = B.level(id); if (passed(id) || L.n === 0 || passed(B.levels[L.n - 1].id) || id === nx.id) start(id); }; });
+}
+
+/* ---------- 3. a run ---------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pickRun(lv, race) {
+  const q = [], used = new Set(), pick = id => { const n = B.level(id).count; let i = 0; for (let t = 0; t < 30; t++) { i = Math.floor(Math.random() * n); if (!used.has(id + ':' + i)) break; } used.add(id + ':' + i); return { lv: id, i }; };   /* never the same order twice in a run */
+  if (race) { const ids = B.levels.map(l => l.id); for (let k = 0; k < RACE; k++) q.push(pick(ids[(k * 5) % ids.length])); return shuffle(q); }
+  const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
+  for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
+  for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
+    for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(3 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
+  return q.slice(0, RUN);
+}
+function start(id, race) {
+  R = { lv: id, race: !!race, q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [] };
+  S.mount({ grower: { label: race ? 'The Gate Raising' : 'Gate stones', slots: race ? RACE : RUN }, key: 'yard' });
+  W.gateTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
+  ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-why" id="why" hidden></div></div>';
+  hud();
+  const L = id && B.level(id), lines = race ? ['The Gate Raising! Orders from every site.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to raise the gate.'] : ['Today’s orders are for ' + SITES[id] + '.', L.name.split(': ')[1] ? 'The job: ' + L.name.split(': ')[1] + '.' : ''];
+  $('#card').innerHTML = '<div class="yd-intro">' + bubble(lines.filter(Boolean)) + '</div>';
+  S.speak(lines.join(' ')); W.talk();
+  const run = R; setTimeout(() => { if (R === run) next(); }, 3200);
+}
+function hud() { $('#hud').innerHTML = S.hud(); S.wire(); }
+
+function next() {
+  if (!R || !$('#why')) return;
+  $('#why').hidden = true;
+  let it = null, again = false;
+  const due = R.again.findIndex(a => a.at <= R.k);
+  if (due >= 0) { it = R.again.splice(due, 1)[0].it; again = true; }
+  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
+  else if (R.again.length) { it = R.again.shift().it; again = true; }
+  else return finish();
+  it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true;
+  const sh = H.show(it), op = it.op, d = it.d;
+  const tag = again ? 'Again: ' + (sh.tag || '') : it.review ? 'Review: ' + (sh.tag || '') : sh.tag || '';
+  $('#card').innerHTML = '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', op === 'part' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' ? '<span class="yd-slot" id="slot">?</span>' : '') + '</h2></div>' +
+    '<button class="yd-hear" id="hear" aria-label="Hear it again">🔊</button><button class="yd-how" id="how">How to do it</button></div>';
+  $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
+  S.speak(sh.say); W.talk();
+  /* the wagons for this order */
+  if (op === 'build') W.wagonsIn([0]);
+  else if (op === 'place' || op === 'join') W.wagonsIn([0]);
+  else if (op === 'jump') W.wagonsIn([d[0]], [d[0]]);
+  else if (op === 'part') W.wagonsIn([d[0]], [d[0]]);
+  else if (op === 'which' || op === 'stretch') W.wagonsIn([d[0]], [op === 'which' ? null : d[0]]);
+  else if (op === 'has') W.wagonsIn([d[2], d[3], d[4]], [d[2], d[3], d[4]]);
+  else if (op === 'cmp') W.wagonsIn([d[0], d[1]], [d[0], d[1]]);
+  else if (op === 'hop') W.wagonsIn([d[0], d[1]], [d[0], d[1]]);
+  else if (op === 'order') W.wagonsIn(d.slice(), d.slice());
+  W.shot(op === 'order' || op === 'has' ? 'wide' : 'wagon');
+  panel(it);
+  armed = true;
+}
+
+/* ---------- the panel: what his hands do for each kind of order ---------- */
+function panel(it) {
+  const op = it.op, p = $('#panel');
+  inp = { op, v: '', h: 0, t: 0, o: 0, picks: [] };
+  if (op === 'build') {
+    p.innerHTML = '<div class="yd-pegs">' + [['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']].map(r =>
+      '<div class="yd-peg" data-k="' + r[2] + '"><b>' + r[0] + '</b><button class="yd-pm" data-k="' + r[2] + '" data-d="-1" aria-label="One less ' + r[0] + '">−</button><span class="yd-tally" id="tal-' + r[2] + '"></span><button class="yd-pm" data-k="' + r[2] + '" data-d="1" aria-label="One more ' + r[0] + '">+</button></div>').join('') + '</div>' + go('Send the load', 'send', true);
+    p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { const k = b.dataset.k; inp[k] = Math.max(0, Math.min(9, inp[k] + (+b.dataset.d))); SFX.block(); tally(); });
+    tally();
+  } else if (op === 'place' || op === 'join' || op === 'jump' || op === 'part') {
+    p.innerHTML = '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
+    p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
+  } else if (op === 'order') {
+    p.innerHTML = '<div class="yd-tiles">' + it.d.map((n, i) => '<button class="yd-tile" data-i="' + i + '">' + n + '</button>').join('') + '</div>' + go('Send them in this order', 'send', true);
+    p.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => orderTap(+b.dataset.i));
+  } else {
+    const ch = H.choices(it);
+    p.innerHTML = '<div class="yd-tiles' + (op === 'cmp' ? ' yd-signs' : '') + '">' + ch.map(c => '<button class="yd-tile" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
+    p.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => send(b.dataset.c, b));
+  }
+  const s = $('#send'); if (s) s.onclick = () => sendNow();
+}
+function tally() {
+  ['h', 't', 'o'].forEach(k => { const n = inp[k]; $('#tal-' + k).innerHTML = n ? '<i class="yd-ico yd-' + k + '"></i>'.repeat(n) : '<em>none</em>'; });
+  W.setLoad(0, inp.h * 100 + inp.t * 10 + inp.o); const s = $('#send'); if (s) s.disabled = !(inp.h + inp.t + inp.o);
+}
+function key(k) {
+  if (!armed) return;
+  if (k === '⌫') inp.v = inp.v.slice(0, -1); else if (inp.v.length < 4) inp.v += k;
+  const sl = $('#slot'); if (sl) sl.textContent = inp.v || '?'; SFX.chisel();
+  const s = $('#send'); if (s) s.disabled = !inp.v;
+}
+function orderTap(i) {
+  if (!armed) return; const at = inp.picks.indexOf(i);
+  if (at >= 0) inp.picks.splice(at); else inp.picks.push(i);
+  document.querySelectorAll('.yd-tile').forEach(b => { const k = inp.picks.indexOf(+b.dataset.i); b.classList.toggle('on', k >= 0); b.dataset.n = k >= 0 ? k + 1 : ''; });
+  cur.d.forEach((n, j) => { const k = inp.picks.indexOf(j); W.relabel(j, (k >= 0 ? (k + 1) + ': ' : '') + n, k >= 0); });
+  $('#send').disabled = inp.picks.length !== 4;
+}
+function sendNow() {
+  if (!inp) return; const op = inp.op;
+  if (op === 'build') return send(String(inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
+  if (op === 'order') return send(inp.picks.map(i => cur.d[i]).join(', '), $('#send'));
+  return send(String(Number(inp.v)), $('#send'));
+}
+/* he sent it: THE JUDGE decides */
+function send(val, el) {
+  if (!armed || !cur) return; armed = false;
+  const it = cur, v = B.judge(it.lv, it.i, val), op = it.op;
+  it.sent = val; it.right = v.right;
+  document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
+  if (el && el.classList) el.classList.add(v.ok ? 'ok' : 'no');
+  if (v.ok) right(it, el); else miss(it, el);
+}
+function proofLane(it) { const op = it.op, d = it.d;
+  if (op === 'has') return [d[2], d[3], d[4]].map(String).indexOf(it.right);
+  if (op === 'cmp') return d[0] >= d[1] ? 0 : 1;
+  if (op === 'order') return d.indexOf(Math.max.apply(null, d));
+  if (op === 'hop') return 1; return 0; }
+function right(it, el) {
+  const op = it.op;
+  if (!it.again) { R.right++; R.answers.push(1); }
+  R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
+  if (op === 'place' || op === 'join' || op === 'jump' || op === 'part') W.setLoad(0, Number(it.right));   /* the proof: the load of his slip */
+  S.right(spot(proofLane(it))); W.cheer(); setTimeout(hud, 460);
+  const lane = proofLane(it), run = R; SFX.creak();
+  setTimeout(() => { if (R !== run) return; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; W.lay(R.race && R.right >= RACE_PASS); SFX.stone(); setTimeout(() => { if (R === run) { W.shot('wagon'); next(); } }, 650); }); }, 500);
+  save();
+}
+function miss(it, el) {
+  const op = it.op, a = it.right;
+  if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
+  R.streak = 0; S.wrong(el); setTimeout(hud, 160);
+  if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* at most two more: the same order soon, then a new order of the same job */
+    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
+  /* his own load, the wrong places lit */
+  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'part') {
+    const mine = Number(it.sent) || 0, md = dig(mine), rd = dig(Number(a)); if (mine < 1000) W.setLoad(0, mine, [md[0] !== rd[0], md[1] !== rd[1], md[2] !== rd[2]]);
+  }
+  const h = H.howTo(it), w = $('#why'); w.hidden = false;
+  const said = (op === 'build' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : '';
+  w.innerHTML = '<div class="yd-whyrow"><div class="yd-whytext"><h3>' + esc(said) + esc(H.missSay(it, a)) + '</h3><div class="yd-whypic">' + H.why(it, a) + '</div>' +
+    '<p class="yd-rem"><b>Remember:</b> ' + esc(h.steps[0] || '') + '</p></div></div>' + go('Got it', 'gotit');
+  S.speak(said + H.missSay(it, a) + ' ' + (h.steps[0] || ''));
+  const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; next(); };
+  $('#gotit').onclick = on;
+  save();
+}
+function howTo(it) {
+  const h = H.howTo(it), w = $('#why'); w.hidden = false;
+  w.innerHTML = '<h3>How to do it</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="yd-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
+  S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; };
+}
+function spot(i) { const d = document.createElement('div'), sp = W.screenOf(Math.max(0, i)) || { x: innerWidth / 2, y: innerHeight / 2 }; d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
+
+/* ---------- 4. the end of a run ---------- */
+function finish() {
+  const r = R; R = null; cur = null; armed = false;
+  const n = r.race ? RACE : RUN, ok = r.right; let html, say, win;
+  if (r.race) {
+    win = ok >= RACE_PASS; if (win) P.race = true;
+    html = '<h2>' + (win ? 'The gate is raised!' : 'Almost raised!') + '</h2>' + S.finish(win ? 3 : ok >= 7 ? 2 : 1) + '<p class="yd-res">' + ok + ' of ' + n + ' right' + (win ? '. The families walk through the new gate into their quarter!' : '. You need ' + RACE_PASS + '. Try again.') + '</p>';
+    say = win ? 'The gate is raised! The families walk into their new quarter.' : 'Almost! Try the gate raising again.';
+  } else {
+    const stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {};
+    const before = GEAR.filter(g => has(g.id)).map(g => g.id);
+    P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
+    if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
+    const got = GEAR.filter(g => has(g.id) && before.indexOf(g.id) < 0);
+    win = pass;
+    html = '<h2>' + (pass ? 'Site built!' : 'Good work!') + '</h2>' + S.finish(stars) +
+      '<p class="yd-res">' + ok + ' of ' + n + ' loads right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
+      '<p class="yd-res2">' + (pass ? esc(SITES[r.lv].replace(/^./, c => c.toUpperCase())) + ' is built.' : 'Get ' + PASS + ' of ' + n + ' to build ' + esc(SITES[r.lv]) + '. Try again!') + '</p>' +
+      got.map(g => '<div class="yd-newgear"><small>New for your yard</small><b>' + esc(g.name) + '</b><span>' + esc(g.what) + '</span></div>').join('');
+    say = pass ? 'Site built! ' + got.map(g => 'New for your yard: ' + g.name + '.').join(' ') : 'Good work! Get ' + PASS + ' right to build it. Try again!';
+  }
+  save(); W.upgrades(gear()); W.shot('gate');
+  ui.innerHTML = '<div class="yd-end"><div class="yd-endcard">' + html + '<div class="yd-endbtns">' + go(win ? 'Next' : 'Try again') + '<button class="yd-plain" id="toplan">The plan</button></div></div></div>';
+  S.speak(say);
+  $('#go').onclick = () => { if (!win) return r.race ? start(null, true) : start(r.lv); return allDone() && !P.race ? plan() : start(nextLevel().id); };
+  $('#toplan').onclick = plan;
+}
+
+/* ---------- input: tap a wagon (has, order), keys ---------- */
+$('#world').addEventListener('pointerdown', e => {
+  if (!armed || !cur) return; const i = W.wagonAt(e.clientX); if (i < 0) return;
+  if (cur.op === 'has') send(String(cur.d[2 + i]), null);
+  else if (cur.op === 'order') orderTap(i);
+});
+addEventListener('keydown', e => {
+  if (!armed || !inp) return;
+  if (/^[0-9]$/.test(e.key) && $('.yd-pad')) { key(e.key); e.preventDefault(); }
+  else if (e.key === 'Backspace' && $('.yd-pad')) { key('⌫'); e.preventDefault(); }
+  else if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) sendNow(); }
+});
+
+(async function () {
+  W = await createYard($('#world'));
+  window.__yard = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, d: cur.d }, armed, P, stage: S.state() }), send, start, plan, title, sendNow, key, orderTap, inp: () => inp };
+  const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson */
+  if (want) { P.seen = true; save(); start(want.id); } else title();
+})();
