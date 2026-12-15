@@ -117,6 +117,11 @@
         Array.prototype.forEach.call(last.querySelectorAll('.tk'), function (t) { t.style.backgroundColor = '#c9b48e'; });
         rl.innerHTML = R10 + ' × ' + c + ' = ' + R10 * c + ' &nbsp;−&nbsp; ' + c + ' &nbsp;→&nbsp; <b>' + (R10 - 1) * c + '</b>'; STAGE.tone([[440, .05, .1, 'triangle'], [330, .05, .12, 'triangle']]); };
       $('#actok').onclick = function () { done(off ? (R10 - 1) * c : R10 * c, $('#actok')); }; },
+    upto: function (it, w, done) {   /* divide as times backwards: count up by rows of it.k until the total is reached; the answer is how many rows */
+      var rows = $$('.tkrow'), k = it.k, n = 0, rl = actBox(w, 'Tap to add a row of ' + k + '. Stop at ' + it.total + '.');
+      rows.forEach(function (r) { r.style.opacity = '.3'; r.classList.add('tapme'); r.onclick = function () { if (n >= rows.length) return; var x = rows[n]; x.style.opacity = '1'; x.classList.add('on'); n++;
+        var seq = []; for (var i = 1; i <= n; i++) seq.push(i * k); rl.innerHTML = seq.join(' → ') + ' &nbsp; <b>' + n + (n === 1 ? ' row' : ' rows') + '</b>'; STAGE.tone([[480 + n * 50, .05, .08, 'triangle']]); }; });
+      $('#actok').onclick = function () { if (!n) { PV.info('Tap to add a row.'); return; } done(n, $('#actok')); }; },
     onerow: function (it, w, done) {   /* how many in each row: tap each counter in the top row */
       var r0 = $$('.tkrow')[0], n = 0, rl = actBox(w, 'Tap each one in the top row.');
       $$('.tkrow').forEach(function (r, i) { if (i) r.style.opacity = '.55'; });
@@ -233,7 +238,8 @@
       case 'build': return 'You packed ' + ans + '. The order is ' + it.n + '.';
       case 'deal': return ans && ans.length ? 'Your plates: ' + ans.join(', ') + '. ' + (ans.every(function (v) { return v === ans[0]; }) ? '' : 'Not fair yet.') : '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
-      case 'pad': return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
+      case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
+        return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
       case 'findall': if (!ans || !ans.length) return '';
         var val = function (x) { var m = String(x).match(/^(\d+) × (\d+)$/); return m ? +m[1] * +m[2] : null; };
         var bad = ans.filter(function (x) { return it.find.indexOf(x) < 0; }).map(function (x) { var v = val(x); return v == null ? x + ' does not fit' : x + ' = ' + v; }),
