@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2.0 Core Program · review</title>
+<style>
+:root{--ink:#1f2a2e;--soft:#6b6352;--line:#e4dac4;--paper:#fbf6ea;--gold:#f2b01e;--blue:#1d4f8f;--green:#2e7d4f;--red:#a33b20}
+*{box-sizing:border-box}body{margin:0;font:17px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{font-size:21px;margin:0;flex:1 1 auto}header nav{display:flex;gap:6px;flex-wrap:wrap}
+header nav a{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px 12px;color:var(--blue);font-weight:700;text-decoration:none;font-size:15px}
+main{max-width:1100px;margin:0 auto;padding:16px 18px 80px}
+h2{font-size:24px;margin:30px 0 6px}h3{font-size:19px;margin:18px 0 6px}
+.lead{background:#fff4cc;border:2px solid var(--gold);border-radius:12px;padding:10px 14px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.part{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit}
+.part b{font-size:18px;color:var(--blue)}.part p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+.bar{height:10px;border-radius:9px;background:#eee6d2;overflow:hidden;margin:8px 0 2px}.bar i{display:block;height:100%;background:var(--green)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0}
+ul.chk{list-style:none;padding:0;margin:0}ul.chk li{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #f1ead8}
+ul.chk li:first-child{border-top:0}
+.st{font:800 12px system-ui;letter-spacing:.04em;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.st.done{background:#d9f2e0;color:#1f6b3a}.st.building{background:#fff1c7;color:#7a5800}.st.todo{background:#f1ece2;color:var(--soft)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{font:700 15px system-ui;border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--blue)}
+.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.meta{font-size:15px;color:var(--soft);margin:2px 0}
+ol.sk{margin:4px 0 0;padding-left:26px}ol.sk li{padding:4px 0;border-top:1px solid #f4eedf}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row .nm{flex:1 1 260px}
+.b{font:700 14px system-ui;border-radius:9px;padding:5px 11px;border:1px solid var(--line);background:#fff;color:var(--blue);cursor:pointer;text-decoration:none}
+.b.go{background:var(--gold);border-color:#d99a10;color:#2a1f00}
+.mine{font:800 12px system-ui;border-radius:6px;padding:2px 8px}.mine.ok{background:#d9f2e0;color:#1f6b3a}.mine.fix{background:#fbe0d6;color:var(--red)}
+#pv{position:fixed;inset:0;background:rgba(15,18,20,.92);display:none;z-index:20;padding:10px;gap:10px}
+#pv.on{display:flex}#pv iframe{flex:1 1 auto;border:0;border-radius:10px;background:#fff;min-width:0}
+#side{flex:0 0 330px;background:#fff;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+#side h4{margin:0;font-size:18px}#side textarea,#notes textarea{width:100%;min-height:140px;font:16px system-ui;border:1px solid var(--line);border-radius:8px;padding:8px}
+#side .row button{flex:1}
+#np{position:fixed;inset:0;background:rgba(15,18,20,.6);display:none;z-index:25;align-items:center;justify-content:center}
+#np.on{display:flex}#notes{background:#fff;border-radius:14px;padding:16px;width:min(760px,94vw);max-height:90vh;overflow:auto}
+#notes pre{white-space:pre-wrap;background:var(--paper);border-radius:8px;padding:10px;font:15px/1.4 system-ui}
+@media(max-width:800px){#pv{flex-direction:column}#side{flex:0 0 auto;max-height:42vh}}
+</style></head><body>
+<header><h1>2.0 Core Program · review</h1><nav><a href="#launch">Ready to launch?</a><a href="#map">1 Skill map</a><a href="#route">2 Placement</a><a href="#lessons">3 Lessons</a><a href="#games">4 Games</a><a href="/board/">The board</a></nav>
+<button class="b go" id="mynotes">My notes (0)</button></header>
+<main>
+<p class="lead"><b>How to use this page.</b> Press <b>Open</b> on any lesson or game: it opens as a boy sees it, with a box beside it. Press <b>Approve</b> or <b>Needs changes</b> and write what to change. Your notes stay on this computer until you press <b>My notes</b> → <b>Copy</b> (paste into Claude) or <b>Email</b>. Nothing here is live for the boys. The plan behind it: <code>docs/v2-all/SYSTEM.md</code>.</p>
+<div class="parts" id="parts"></div>
+<h2 id="launch">Ready to launch 2.0? (the whole program, all at once)</h2>
+<p class="meta">2.0 launches when every line is green. Status is set by the builders; it is honest, not hopeful.</p>
+<div id="checklist"></div>
+<h2 id="map">1 · Skill map: every skill, every grade, in order</h2>
+<p class="meta">Each skill builds on the one before. A skill with a lesson has an Open button; the rest still need building.</p>
+<div class="tabs" id="subtabs"></div><div id="subject"></div>
+<h2 id="route">2 · Placement and routing</h2>
+<div class="card"><p><b>Not built yet.</b> What it will do (methods from Lexia and Khan Academy):</p><ul>
+<li>A short placement check in each subject finds each boy's first missing skill and starts him there.</li>
+<li>When he misses a lesson's check, he goes back to the exact skill he is missing, not the whole unit.</li>
+<li>A game that sees a skill slipping sends him to that lesson's short "teach again".</li>
+<li>His teacher sees who is stuck, on which skill, and which lesson to reteach.</li></ul>
+<p class="meta">Built after two subjects have full skill maps (SYSTEM.md, section 4).</p></div>
+<h2 id="lessons">3 · Lessons to review</h2>
+<p class="meta">Every built lesson, by subject and grade. Open each one, play it, approve or write what to change.</p>
+<div id="lessonlist"></div>
+<h2 id="games">4 · Games (practice, review and speed)</h2>
+<div id="gamelist"></div>
+</main>
+<div id="pv"><iframe id="pvf" title="preview"></iframe><div id="side">
+<div class="row"><button class="b" id="pvx">✕ Close</button><a class="b" id="pvnew" target="_blank">Open in a new tab</a></div>
+<h4 id="pvt"></h4><p class="meta" id="pvm"></p>
+<div class="row"><button class="b" id="pvok">✓ Approve</button><button class="b" id="pvfix">✎ Needs changes</button></div>
+<textarea id="pvn" placeholder="What to change (for example: screen 3, the picture is too small)"></textarea>
+<div class="row"><button class="b" id="pvprev">← Previous</button><button class="b go" id="pvnext">Next →</button></div>
+<p class="meta">Saved as you type.</p></div></div>
+<div id="np"><div id="notes"><div class="row"><h3 style="flex:1">My notes</h3><button class="b" id="npx">✕ Close</button></div>
+<pre id="npt"></pre><div class="row"><button class="b go" id="npc">Copy (paste into Claude)</button><a class="b" id="npe">Email them</a><button class="b" id="npclr">Clear all notes</button></div></div></div>
+<script src="data.js"></script>
+<script>
+const P=window.PROGRAM,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='v2program-notes';let N=JSON.parse(localStorage.getItem(KEY)||'{}');
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(N));$('#mynotes').textContent='My notes ('+Object.keys(N).length+')';};
+const ST={done:'DONE',building:'BUILDING',todo:'NOT YET'};
+// all reviewable items (lessons with pages, and games with pages), in page order
+const ITEMS=[];
+P.subjects.forEach(s=>Object.entries(s.grades).forEach(([g,list])=>list.forEach((k,i)=>{if(k.lesson&&k.lesson!=='/board/')ITEMS.push({id:'L:'+k.lesson,title:s.name+' · Grade '+g+' · '+(i+1)+'. '+k.skill,url:k.lesson,meta:k.source})})));
+P.games.forEach(g=>{if(g.page)ITEMS.push({id:'G:'+g.row,title:'Game · '+g.name,url:g.page,meta:g.skills+' · '+g.status})});
+const mine=id=>N[id]?`<span class="mine ${N[id].v==='ok'?'ok':'fix'}">${N[id].v==='ok'?'YOU APPROVED':'YOU ASKED FOR CHANGES'}</span>`:'';
+const openBtn=id=>`<button class="b go" data-open="${esc(id)}">Open</button>`;
+function parts(){const by={};P.checklist.forEach(c=>{const p=c.part;(by[p]=by[p]||[]).push(c)});
+ const D={'1. Skill map':'Every skill, every grade, in order','2. Placement and routing':'Start him at his gap; send him back to it','3. Lessons':'Teach each new skill to mastery','4. Games':'Practice, review and speed','Launch':'Everything together, for every boy'};
+ const anchor={'1. Skill map':'#map','2. Placement and routing':'#route','3. Lessons':'#lessons','4. Games':'#games','Launch':'#launch'};
+ $('#parts').innerHTML=Object.entries(by).map(([p,l])=>{const d=l.filter(c=>c.status==='done').length,b=l.filter(c=>c.status==='building').length;
+  return `<a class="part" href="${anchor[p]}"><b>${esc(p)}</b><p>${D[p]||''}</p><div class="bar"><i style="width:${Math.round(100*(d+b/2)/l.length)}%"></i></div><p>${d} of ${l.length} done · ${b} building</p></a>`}).join('');
+ $('#checklist').innerHTML=Object.entries(by).map(([p,l])=>`<div class="card"><h3>${esc(p)}</h3><ul class="chk">${l.map(c=>`<li><span class="st ${c.status}">${ST[c.status]}</span>${esc(c.item)}</li>`).join('')}</ul></div>`).join('');}
+function subject(i){const s=P.subjects[i];[...$('#subtabs').children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ const n=Object.values(s.grades).flat(),built=n.filter(k=>k.lesson).length;
+ $('#subject').innerHTML=`<div class="card"><p class="meta"><b>How it is taught:</b> ${esc(s.method)}</p><p class="meta"><b>Its game:</b> ${esc(s.game)}</p><p class="meta"><b>${built} of ${n.length}</b> skills listed have a lesson.</p></div>`+
+ Object.entries(s.grades).map(([g,l])=>`<div class="card"><h3>Grade ${esc(g)} <span class="meta">(${l.filter(k=>k.lesson).length} of ${l.length} built)</span></h3><ol class="sk">${l.map(k=>`<li><div class="row"><span class="nm">${esc(k.skill)}</span>${k.lesson?(k.lesson==='/board/'?`<span class="st building">${esc(k.status||'BUILT')}</span><a class="b" href="/board/">See it on the board</a>`:`<span class="st done">LESSON BUILT</span>${mine('L:'+k.lesson)}${openBtn('L:'+k.lesson)}`):'<span class="st todo">NOT BUILT</span>'}</div></li>`).join('')}</ol><p class="meta">Source: ${esc([...new Set(l.map(k=>k.source))].join('; '))}</p></div>`).join('');}
+function lessons(){let h='',last='';ITEMS.filter(x=>x.id[0]==='L').forEach(x=>{const sec=x.title.split(' · ').slice(0,2).join(' · ');if(sec!==last){h+=(last?'</div>':'')+`<div class="card"><h3>${esc(sec)}</h3>`;last=sec}
+ h+=`<div class="row" style="padding:5px 0;border-top:1px solid #f4eedf"><span class="nm">${esc(x.title.split(' · ').slice(2).join(' · '))}</span>${mine(x.id)}${openBtn(x.id)}</div>`});
+ h+=(last?'</div>':'')+`<div class="card"><h3>Reading comprehension (the Review Rooms)</h3><p>48 reading lessons, Grades 2–8, with pictures of every screen. <a class="b" href="/board/">Open them on the board</a></p></div>`;$('#lessonlist').innerHTML=h;}
+function games(){$('#gamelist').innerHTML='<div class="card">'+P.games.map(g=>`<div class="row" style="padding:6px 0;border-top:1px solid #f4eedf"><span class="nm"><b>${esc(g.name)}</b><br><span class="meta">${esc(g.skills)} · ${esc(g.status)}</span></span>${g.page?mine('G:'+g.row)+openBtn('G:'+g.row):'<span class="st todo">NOT IN 2.0 YET</span>'}</div>`).join('')+'</div>';}
+let cur=-1;function open(id){cur=ITEMS.findIndex(x=>x.id===id);show()}
+function show(){const x=ITEMS[cur];$('#pv').classList.add('on');$('#pvf').src=x.url;$('#pvnew').href=x.url;$('#pvt').textContent=x.title;$('#pvm').textContent=x.meta;
+ const n=N[x.id]||{};$('#pvn').value=n.t||'';$('#pvok').classList.toggle('go',n.v==='ok');$('#pvfix').classList.toggle('go',n.v==='fix');}
+function mark(v){const x=ITEMS[cur];N[x.id]={v:v||(N[x.id]||{}).v||'fix',t:$('#pvn').value,title:x.title};if(!N[x.id].t&&!v)delete N[x.id];save();show()}
+$('#pvok').onclick=()=>mark('ok');$('#pvfix').onclick=()=>mark('fix');$('#pvn').oninput=()=>{const x=ITEMS[cur];N[x.id]={v:(N[x.id]||{}).v||'fix',t:$('#pvn').value,title:x.title};save()};
+$('#pvnext').onclick=()=>{cur=(cur+1)%ITEMS.length;show()};$('#pvprev').onclick=()=>{cur=(cur+ITEMS.length-1)%ITEMS.length;show()};
+$('#pvx').onclick=()=>{$('#pv').classList.remove('on');$('#pvf').src='about:blank';render()};
+function text(){return '2.0 REVIEW NOTES (Core Program page)\n\n'+Object.values(N).map(n=>`${n.v==='ok'?'APPROVE':'NEEDS CHANGES'}: ${n.title}${n.t?'\n  '+n.t.replace(/\n/g,'\n  '):''}`).join('\n\n')}
+$('#mynotes').onclick=()=>{$('#npt').textContent=Object.keys(N).length?text():'No notes yet. Open a lesson and press Approve or Needs changes.';$('#npe').href='mailto:?subject='+encodeURIComponent('2.0 REVIEW NOTES')+'&body='+encodeURIComponent(text());$('#np').classList.add('on')};
+$('#npx').onclick=()=>$('#np').classList.remove('on');$('#npc').onclick=()=>{navigator.clipboard.writeText(text());$('#npc').textContent='Copied ✓'};
+$('#npclr').onclick=()=>{if(confirm('Clear all your notes on this computer?')){N={};save();$('#np').classList.remove('on');render()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)});
+$('#subtabs').innerHTML=P.subjects.map((s,i)=>`<button>${esc(s.name)}</button>`).join('');[...$('#subtabs').children].forEach((b,i)=>b.onclick=()=>subject(i));
+let si=0;function render(){parts();subject(si);lessons();games();save()}
+$('#subtabs').addEventListener('click',e=>{const i=[...$('#subtabs').children].indexOf(e.target);if(i>=0)si=i});render();
+</script></body></html>

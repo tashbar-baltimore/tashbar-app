@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""Builds v2/app/program/data.js (the Core Program review page) from program.json,
+the reading Review Rooms index and the board's game list. Run: python3 docs/v2-all/program/mk.py"""
+import json, os
+R = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(R, '..', '..', '..'))
+d = json.load(open(os.path.join(R, 'program.json')))
+rr = json.load(open(os.path.join(REPO, 'review-room/lessons/index.json')))
+for s in d['subjects']:
+    if s['grades'] == 'auto:review-room':
+        g = {}
+        for x in rr:
+            if str(x.get('subject', '')).lower().startswith('read'):
+                g.setdefault(str(x['grade']), []).append({'skill': x['title'], 'lesson': '/board/', 'source': 'Reading Review Room ' + x['job'], 'status': x.get('lessonStatus', '')})
+        s['grades'] = dict(sorted(g.items()))
+games, seen = [], set()
+for subj in json.load(open(os.path.join(R, '..', 'board', 'board.json'))):
+    for t in subj['strands']:
+        for gm in t.get('games', []):
+            if gm['row'] not in seen:
+                seen.add(gm['row']); games.append({'row': gm['row'], 'name': gm['name'], 'skills': gm.get('skills', ''), 'status': gm.get('status', ''), 'page': gm.get('page', ''), 'subject': subj['subject']})
+d['games'] = games
+open(os.path.join(REPO, 'v2/app/program/data.js'), 'w').write('window.PROGRAM=' + json.dumps(d, ensure_ascii=False) + ';\n')
+print('data.js:', sum(len(v) for s in d['subjects'] for v in s['grades'].values()), 'skills,', len(games), 'games')

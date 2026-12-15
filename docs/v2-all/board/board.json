@@ -149,10 +149,12 @@
     ]
    },
    {
-    "name": "Phonics",
-    "note": "No Grades 2-8 phonics lessons in 2.0 yet.",
-    "kind": "U",
-    "lessons": [],
+    "name": "Phonics and spelling (Word Study, from Mrs. Khaver's books)",
+    "note": "Core curriculum (docs/v2-all/SYSTEM.md). The lesson teaches the spelling rule; Snowline practises it.",
+    "kind": "M",
+    "lessons": [
+     "/g2-words/ws1.html"
+    ],
     "games": [
      {
       "row": "G-E2",
