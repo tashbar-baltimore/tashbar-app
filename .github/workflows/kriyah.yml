@@ -48,28 +48,47 @@ jobs:
           if gcloud firestore databases describe --database="$DB" --project="$PROJECT" >/dev/null 2>&1; then echo "The $DB database is already there."
           else gcloud firestore databases create --database="$DB" --location="$LOCATION" --type=firestore-native --project="$PROJECT" --quiet && echo "Made the $DB database."; fi
 
-      - name: Make the recordings bucket and link it to Firebase (if allowed; the site works without it, with no recording)
+      - name: Switch on the services it needs (storage for recordings, sign-in), if allowed
+        run: |
+          for api in firebasestorage.googleapis.com identitytoolkit.googleapis.com; do
+            gcloud services enable "$api" --project="$PROJECT" --quiet && echo "On: $api" || echo "::notice::Could not switch on $api (not allowed for the publishing account)."
+          done
+
+      - name: Make the recordings storage and link it to Firebase (if allowed; the site works without it, with no recording)
         id: bucket
         env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
         run: |
-          ok=1
-          if gcloud storage buckets describe "gs://$BUCKET" --project="$PROJECT" >/dev/null 2>&1; then echo "The bucket is already there."
-          elif gcloud storage buckets create "gs://$BUCKET" --project="$PROJECT" --location="$LOCATION" --uniform-bucket-level-access --public-access-prevention; then echo "Made the bucket."
-          else ok=0; fi
-          if [ $ok = 1 ]; then
-            c=$(curl -s -o /tmp/r.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT" -H 'Content-Type: application/json' -d '{}' \
-              "https://firebasestorage.googleapis.com/v1beta/projects/$PROJECT/buckets/$BUCKET:addFirebase")
-            case "$c" in 200) echo "The bucket is linked to Firebase.";; 409) echo "The bucket was already linked.";; *) ok=0; echo "Could not link the bucket ($c)"; head -c 300 /tmp/r.json; echo;; esac
+          h=(-H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT" -H 'Content-Type: application/json')
+          fsapi="https://firebasestorage.googleapis.com"
+          link(){ c=$(curl -s -o /tmp/r.json -w '%{http_code}' -X POST "${h[@]}" -d '{}' "$fsapi/v1beta/projects/$PROJECT/buckets/$1:addFirebase")
+            case "$c" in 200) echo "Linked $1 to Firebase."; return 0;; 409) echo "$1 was already linked."; return 0;; *) echo "Could not link $1 ($c)"; head -c 300 /tmp/r.json; echo; return 1;; esac; }
+          name=""
+          # 1. its own bucket (best: kept apart from everything else)
+          if gcloud storage buckets describe "gs://$BUCKET" --project="$PROJECT" >/dev/null 2>&1 \
+             || gcloud storage buckets create "gs://$BUCKET" --project="$PROJECT" --location="$LOCATION" --uniform-bucket-level-access --public-access-prevention; then
+            link "$BUCKET" && name="$BUCKET"; fi
+          # 2. if the publishing account may not make buckets: the project's Firebase storage (what "Get started" in Storage makes).
+          #    Kriyah keeps its recordings under clips/ there; nothing else in the school uses Firebase storage rules.
+          if [ -z "$name" ]; then
+            d=$(curl -s "${h[@]}" "$fsapi/v1alpha/projects/$PROJECT/defaultBucket" | python3 -c "import json,sys; print(json.load(sys.stdin).get('bucket',{}).get('name','').split('/')[-1])" 2>/dev/null)
+            if [ -z "$d" ]; then
+              c=$(curl -s -o /tmp/d.json -w '%{http_code}' -X POST "${h[@]}" -d "{\"location\":\"$LOCATION\"}" "$fsapi/v1alpha/projects/$PROJECT/defaultBucket")
+              [ "$c" = 200 ] && d=$(python3 -c "import json; print(json.load(open('/tmp/d.json')).get('bucket',{}).get('name','').split('/')[-1])") \
+                || { echo "Could not make the Firebase storage ($c)"; head -c 300 /tmp/d.json; echo; }
+            fi
+            [ -n "$d" ] && { echo "Using the project's Firebase storage: $d"; name="$d"; }
           fi
-          echo "ready=$ok" >> "$GITHUB_OUTPUT"
-          [ $ok = 1 ] || echo "::warning::No recordings bucket yet, so the site goes live WITHOUT recording. HoS clicks: console.firebase.google.com -> tashbar-learning-live -> Build -> Storage -> Get started (Production mode) -> Done. Then, in Storage, the bucket menu -> Add bucket -> name $BUCKET, location $LOCATION -> Create. Then run this workflow again."
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          if [ -n "$name" ]; then echo "ready=1" >> "$GITHUB_OUTPUT"; echo "Recordings will be saved in $name."
+          else echo "ready=0" >> "$GITHUB_OUTPUT"
+            echo "::warning::No recordings storage yet, so the site goes live WITHOUT recording. HoS clicks: console.firebase.google.com -> tashbar-learning-live -> Build -> Storage -> Get started (Production mode) -> Done. Then run this workflow again."; fi
 
       - name: Put in the privacy rules (only for the kriyah database and bucket)
         run: |
           cd kriah-site
           only=firestore
           if [ '${{ steps.bucket.outputs.ready }}' = 1 ]; then only=firestore,storage
-            printf '{"firestore":[{"database":"%s","rules":"firestore.rules","indexes":"firestore.indexes.json"}],"storage":[{"bucket":"%s","rules":"storage.rules"}]}' "$DB" "$BUCKET" > firebase.kriyah.json
+            printf '{"firestore":[{"database":"%s","rules":"firestore.rules","indexes":"firestore.indexes.json"}],"storage":[{"bucket":"%s","rules":"storage.rules"}]}' "$DB" "${{ steps.bucket.outputs.name }}" > firebase.kriyah.json
           else
             printf '{"firestore":[{"database":"%s","rules":"firestore.rules","indexes":"firestore.indexes.json"}]}' "$DB" > firebase.kriyah.json
           fi
@@ -109,7 +128,7 @@ jobs:
           fi
           [ -n "$id" ] || { echo "Could not make the web app."; exit 1; }
           curl -s "${h[@]}" "$api/$id/config" > /tmp/webcfg.json
-          b="$BUCKET"; [ '${{ steps.bucket.outputs.ready }}' = 1 ] || b=""
+          b='${{ steps.bucket.outputs.name }}'
           python3 - "$DB" "$b" "$SITE" <<'PY'
           import json, sys
           c = json.load(open('/tmp/webcfg.json')); db, bucket, site = sys.argv[1:4]
