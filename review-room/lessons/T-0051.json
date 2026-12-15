@@ -693,17 +693,15 @@
   "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 3,
-  "g8_fairContent": 4,
+  "g8_fairContent": 5,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
-  "wrongAnswers": [
-   "What happened after the tide was low?"
-  ],
+  "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "Did the backpack really weigh a ton?",
@@ -758,10 +756,6 @@
     "ok": "yes"
    },
    {
-    "q": "How is the part about the two bulges built? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "What made the creek spill out of its banks?",
     "ok": "yes"
    },
@@ -806,20 +800,19 @@
     "ok": "yes"
    },
    {
-    "q": "What happened after the tide was low?",
+    "q": "What happened after Mendel built his sandcastle?",
     "ok": "yes"
    }
   ],
   "mustFix": [
-   "nextDay Q3 'What happened after the tide was low?': choice 2 'Mendel built a sandcastle' can be defended too (he built it because the tide was low), so the marked answer is not the only right one. Ask 'What happened later?' or change choice 2 to 'The tide was low at noon'."
+   "Silly wrong choices that can be ruled out by sound alone: scene 12 'It does not pull at all' (the sentence says it pulls, too), scene 10 twin 'He swims because he is small', case Q1 'The new stone bridge stood in its way', tomorrow Q3 'Mendel built a sandcastle.' (it just repeats the question). Replace each with a real near-miss from the page (scene 12: 'It pulls the water the other way'; case Q1: 'The old wooden bridge fell into the creek'; tomorrow Q3: 'The big rocks washed away, too')."
   ],
   "shouldFix": [
-   "Scene 7 twin choice 'Heavy snow, so there was no school' invents 'no school' (not in the text); use a sensible wrong guess from the text.",
-   "Scene 12 choice 'It does not pull at all' and scene 10 twin 'He swims because he is small' are easy to dismiss; make them real mistakes.",
-   "Check Q2 choice 'It stays on the plate' is also true of the cubes in the text; replace with something the text rules out.",
-   "Kodesh touch for a rebbe: scene 7 (Jewish months of 29 or 30 days, Pesach and Sukkos on the fifteenth)."
+   "Check Q2: 'It stays on the plate' is also true of the cubes, so it competes with the right answer; use 'It melts faster'.",
+   "Scene 7 wrong choice 'The full moon in the middle' is weak; use 'The Jewish months were set by the sun'.",
+   "Tomorrow Q1: 'He built it at noon, when the sun is high' is text-free; use 'It was a very warm day'."
   ],
-  "notes": "Good Grade 4 lesson on three text structures. One tomorrow question has a second defensible choice.",
+  "notes": "Clear signal-word routine across time, cause and compare, with true moon facts; wrong choices are sometimes too easy. Rebbe: Rosh Chodesh, Jewish month length, Pesach and Sukkos on the 15th.",
   "fixedAfterScoring": [
    "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin.",
    "15 Dec 2026 must-fix round: build-it limited to the bulges part, time-order asks added, decoys rewritten.",

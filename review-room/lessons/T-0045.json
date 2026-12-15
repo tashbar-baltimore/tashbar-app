@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 7 'Words and language', step 2. He reads two whole chapters of a library book and sorts literal words from nonliteral ones: clocks that 'say' tick, dust like a cloud, a new 'case', a heart that 'jumps'. He proves each meaning with the story's words. Watch me shows 1.0's piece of cake once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0045",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -152,7 +152,7 @@
     "q": "The clocks all said tick, tick, tick. Could clocks really talk?",
     "choices": [
      "No. It means they all ticked at once.",
-     "Yes. The clocks talked to Naftali.",
+     "Yes. The clocks said tick, tick, tick as words.",
      "No. It means only one clock ticked alone."
     ],
     "answer": "No. It means they all ticked at once.",
@@ -167,7 +167,7 @@
      "choices": [
       "No. It blew with a loud, wild sound.",
       "Yes. The wind called out to Yehuda.",
-      "No. The night was calm and still."
+      "No. It means the wind was weak and quiet."
      ],
      "answer": "No. It blew with a loud, wild sound.",
      "proof": [
@@ -224,8 +224,8 @@
   {
    "type": "page",
    "pic": "baltimore-map-with-key",
-   "alt": "An old colored map of streets by the water (a stand-in for Zeidy’s torn map).",
-   "text": "It was a map! There was a street with tiny houses. There was a river with a bridge. There was a big tree with a red X under it. But the paper was torn right down the middle. Half of the map was missing.\n\n“Zeidy, look!” Naftali called. “A map with an X!”",
+   "alt": "An old colored map of streets by the water.",
+   "text": "It was a map! It had a river with a bridge. It had a big tree with a red X under it. But the paper was torn right down the middle. Half of the map was missing.\n\n“Zeidy, look!” Naftali called. “A map with an X!”",
    "ask": {
     "q": "The paper was torn right down the middle. Do those words mean just what they say?",
     "choices": [
@@ -265,19 +265,34 @@
    "type": "page",
    "pic": "core-f-cast-b23",
    "alt": "Four boys in a garage clubhouse with a map and jars of gears, their grandfather in the doorway.",
-   "text": "That afternoon, the Shabbos Street Club met in the Rosens’ garage. The club had four boys. Naftali was the builder. Avi Benhamou loved maps and jokes. Chaim Weiss read every book in the shul library. Dovid Katz was the youngest, and he was always hungry.\n\nNaftali put the map on the table. The boys leaned in close.",
+   "text": "That afternoon, the Shabbos Street Club met in the Rosens’ garage. Naftali was the builder. Avi Benhamou loved maps and jokes. Chaim Weiss was a bookworm. He read every book in the shul library. Dovid Katz was the youngest. He was always hungry.\n\nNaftali put the map on the table. The boys leaned in close.",
    "ask": {
-    "q": "Which boy is the club’s expert on directions and routes?",
-    "answer": "Avi Benhamou",
-    "also": [
-     "Avi"
+    "q": "Chaim was a bookworm. What does that mean?",
+    "choices": [
+     "Books were his favorite thing.",
+     "He read very slowly.",
+     "He worked in the shul."
     ],
-    "hint": "Read what each boy loves. Whose love helps people find their way?",
+    "answer": "Books were his favorite thing.",
+    "proof": [
+     "He read every book in the shul library."
+    ],
+    "pickHint": "Is Chaim really a worm? Read the next sentence. What does he do with books?",
+    "hint": "Tap the sentence that tells what Chaim does with books.",
     "twin": {
-     "text": "The class had three helpers. Moshe loved numbers. Eli loved plants. Gershon loved to draw.",
-     "q": "Which boy should water the class garden?",
-     "answer": "Eli",
-     "hint": "Read about each helper. Which one loves something a garden has?"
+     "text": "Mendy was a night owl. He stayed up late every night, reading. He went to sleep after midnight.",
+     "q": "Mendy was a night owl. What does that mean?",
+     "choices": [
+      "He is awake when others sleep.",
+      "He wakes up very early.",
+      "He has feathers and big eyes."
+     ],
+     "answer": "He is awake when others sleep.",
+     "proof": [
+      "He went to sleep after midnight.",
+      "He stayed up late every night, reading."
+     ],
+     "hint": "Is Mendy really an owl? Read when he goes to sleep."
     }
    }
   },
@@ -303,7 +318,36 @@
    "type": "page",
    "pic": "chocolate-chip-cookies",
    "alt": "A white bowl full of chocolate chip cookies.",
-   "text": "Mr. Benhamou looked at it. He shook his head. “No,” he said. “But this paper is very old. Ask somebody who has lived on Shabbos Street a long time.”\n\nDovid looked at the cookies by the counter. Mr. Benhamou smiled and gave each boy one."
+   "text": "Mr. Benhamou looked at it. He shook his head. “No,” he said. “But this paper is very old. Ask somebody who has lived on Shabbos Street a long time.”\n\nDovid looked at the cookies by the counter. His mouth was watering. He could not look away. Mr. Benhamou smiled and gave each boy one.",
+   "ask": {
+    "q": "Dovid’s mouth was watering. What does that mean?",
+    "choices": [
+     "He really wanted a cookie.",
+     "He was thirsty for water.",
+     "He felt sick."
+    ],
+    "answer": "He really wanted a cookie.",
+    "proof": [
+     "He could not look away.",
+     "Dovid looked at the cookies by the counter."
+    ],
+    "pickHint": "Is water really in his mouth? Read the next sentence. What can he not stop doing?",
+    "hint": "Tap what Dovid could not stop doing.",
+    "twin": {
+     "text": "Yossi was dying to see the new puppy. He ran to the door and waited.",
+     "q": "Yossi was dying to see the puppy. What does that mean?",
+     "choices": [
+      "He wanted to see it very much.",
+      "He was tired from running to the door.",
+      "He was afraid of the puppy."
+     ],
+     "answer": "He wanted to see it very much.",
+     "proof": [
+      "He ran to the door and waited."
+     ],
+     "hint": "Is Yossi really dying? Read what he did."
+    }
+   }
   },
   {
    "type": "page",
@@ -320,7 +364,7 @@
     "q": "Naftali felt his heart jump. What does that mean?",
     "choices": [
      "He felt a sudden thrill.",
-     "His heart hopped out of his body.",
+     "He felt worried because the map was torn.",
      "He felt scared about the map."
     ],
     "answer": "He felt a sudden thrill.",
@@ -357,7 +401,36 @@
    "type": "page",
    "pic": "t2c-rain-on-window",
    "alt": "Raindrops on a window, with a pale sky behind.",
-   "text": "“Who was your best friend?” asked Avi.\n\nZeidy looked out the window at the rain. “His name was Shmuel,” he said quietly. “His family moved away. I have not seen him in sixty years.”\n\nThe boys were quiet. Then Chaim said, “If Shmuel kept his half, maybe he still has it.”"
+   "text": "“Who was your best friend?” asked Avi.\n\nZeidy looked out the window at the rain. He was lost in thought. “His name was Shmuel,” he said quietly. “His family moved away. I have not seen him in sixty years.”\n\nThe boys were quiet. Then Chaim said, “If Shmuel kept his half, maybe he still has it.”",
+   "ask": {
+    "q": "Zeidy was lost in thought. What does that mean?",
+    "choices": [
+     "He was thinking about his old friend.",
+     "He could not find his way home.",
+     "He was angry at the boys."
+    ],
+    "answer": "He was thinking about his old friend.",
+    "proof": [
+     "“His name was Shmuel,” he said quietly.",
+     "I have not seen him in sixty years."
+    ],
+    "pickHint": "Can a person be lost in thought, like on a road? Read what he says next.",
+    "hint": "Tap what Zeidy says about Shmuel.",
+    "twin": {
+     "text": "Mendy sat on the bus. His head was in the clouds. He did not hear Abba call his name.",
+     "q": "His head was in the clouds. What does that mean?",
+     "choices": [
+      "He was not paying attention.",
+      "His head was really up high.",
+      "He was looking at the clouds."
+     ],
+     "answer": "He was not paying attention.",
+     "proof": [
+      "He did not hear Abba call his name."
+     ],
+     "hint": "Is his head really in the sky? Think about what Mendy is doing, or not doing."
+    }
+   }
   },
   {
    "type": "page",
@@ -499,7 +572,7 @@
      "choices": [
       "He was in trouble.",
       "He was washing the vase.",
-      "He was upset about the math test."
+      "He was hurt by the broken pieces."
      ],
      "answer": "He was in trouble.",
      "proof": [
@@ -528,7 +601,7 @@
      "q": "The math test was a breeze. What does that mean?",
      "choices": [
       "It was easy.",
-      "It was windy.",
+      "He rushed, so he made mistakes.",
       "It was very hard."
      ],
      "answer": "It was easy.",
@@ -551,16 +624,16 @@
  "nextDay": {
   "title": "Tomorrow's story",
   "unseen": true,
-  "pic": "core-c45-u41-opener",
-  "alt": "A group of boys working together as detectives in a classroom office.",
+  "pic": "empty-classroom-desks",
+  "alt": "An empty classroom with rows of desks and chairs facing the board.",
   "picAfter": true,
-  "text": "Dovid was all ears when Rabbi Feld told a story. He did not miss one word. Shimon said, “That story was over my head. I did not get it.”",
+  "text": "Dovid was all ears when Rabbi Feld told a story in class. He did not miss one word. Shimon said, “That story was over my head. I did not get it.”",
   "asks": [
    {
     "q": "Dovid was all ears. What does that mean?",
     "choices": [
      "He listened closely.",
-     "He had very big ears.",
+     "He heard every noise in the room.",
      "He stopped listening to Rabbi Feld."
     ],
     "answer": "He listened closely.",
@@ -575,7 +648,7 @@
     "q": "The story was over his head. What does that mean?",
     "choices": [
      "It was too hard to understand.",
-     "It flew above him.",
+     "It was so long that he got bored.",
      "Shimon did not want to listen."
     ],
     "answer": "It was too hard to understand.",
@@ -585,6 +658,22 @@
     "slot": "head",
     "icon": "glass",
     "label": "over my head:"
+   },
+   {
+    "q": "Rabbi Feld told a story in class. Do those words mean just what they say?",
+    "choices": [
+     "Yes. He really told a story out loud.",
+     "No. It means he made up a joke.",
+     "No. It means he read from a sefer."
+    ],
+    "answer": "Yes. He really told a story out loud.",
+    "proof": [
+     "He did not miss one word.",
+     "Dovid was all ears when Rabbi Feld told a story in class."
+    ],
+    "slot": "told",
+    "icon": "who",
+    "label": "told a story:"
    }
   ]
  },
@@ -717,7 +806,8 @@
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, a hint that nearly named the answer rewritten, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied.",
+   "15 Dec 2026 must-fix pass (v4): off-skill questions replaced; questions added on scenes 9, 13 and 17; tomorrow tests the sort; silly choices and weak check choices replaced; scene 7 text cut and alt fixed; tomorrow picture fixed."
   ]
  }
 }
