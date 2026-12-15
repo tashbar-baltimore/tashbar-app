@@ -15,7 +15,7 @@ Owner: https://claude.ai/code/session_01JPKZXHA4JbUQbAHYejfM1E · claim `claude/
 3. A fresh reviewer (a helper that did not write it) with G0-G8 and the 9 points; fix to all 5s (G8).
 4. Picture order (HoS image account, numbered list like `docs/core-growth/F-picture-orders.md`): far-mountain panorama day/dusk/night (replace the low-poly peaks), Pinewood Hollow at dusk for the map and the end card. Recorded sounds: 1.0's order 1 (`docs/games/orders/G-E2-sounds.md` on `claude/work-game-G-E2-1`).
 5. Placement: start a boy at his own rung (src/Placement.js) instead of A1 when 2.0 is wired to the school server; the judge then moves to the server (src/GameCore.js style) so money is real.
-6. The handoff (2.0 lesson opens its game level by itself): when the 2.0 phonics lessons exist, `index.html?lv=<id>` should open that level's run directly (not built yet).
+6. The handoff: `/games/snowline/?lv=<level id>` or `?skill=<rung id>` opens that level's run directly (built 2026-12-15); the 2.0 lesson player must link to it when a phonics lesson is done.
 
 ## Decided (and why)
 - Gates are tapped in their lane (the whole column), not tiles under the world: 1.0's reviewers found the words twice (plates and tiles); the skill IS the move.

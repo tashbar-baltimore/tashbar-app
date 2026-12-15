@@ -269,5 +269,7 @@ $('#world').addEventListener('pointerdown', e => { if (!armed) return; const l =
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; if (!P.lv.__taught) hint(); });
   window.__snow = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('sl-ready');
-  title();
+  /* the handoff: a 2.0 lesson opens its rung's level by itself (?lv=<level id> or ?skill=<rung id>) */
+  const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));
+  if (want) { P.seen = true; save(); start(want.id); } else title();
 })();
