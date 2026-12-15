@@ -271,9 +271,9 @@ export async function createWorld(canvas, opt) {
     /* gates */
     if (G) {
       const z = -(G.s - Tr), d = G.s - Tr; G.grp.position.z = z;
-      G.gates.forEach(g => { g.g.position.y = H(g.x, G.s); if (M.night && G.right < 0) { const b = Math.max(0.25, Math.min(1, 1.25 - d / 40)); g.bm.color.setScalar(b); } });
+      G.gates.forEach(g => { g.g.position.y = H(g.x, G.s); if (M.night && G.right < 0) { const b = Math.max(0.25, Math.min(1, 2.2 - d / 30));   /* the lantern run: each board glows in as he comes near, readable when he may choose */ g.bm.color.setScalar(b); } });
       if (G.ok === false && G.right >= 0) { const g = G.gates[G.right]; const k = 1 + Math.sin(st.t * 10) * 0.06; g.board.scale.set(k, k, 1); }
-      if (onNear && !G.near && d < 36) { G.near = true; onNear(); }
+      if (onNear && !G.near && d < (camera.aspect < 0.8 ? 24 : 36)) { G.near = true; onNear(); }
       if (!G.passed && G.chosen >= 0 && d < 0.4) {
         G.passed = true; const g = G.gates[G.chosen];
         if (G.ok) { plantPole(g.x + BW / 2 + 0.3, G.s - 0.2); puff(st.x, gy, 0, 26, 1.4, 0); sparkle(g.x, gy + 2.6, z); }

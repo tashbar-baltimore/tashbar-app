@@ -104,8 +104,8 @@ function map() {
     svg += '<g class="sl-stop' + (here ? ' here' : '') + (open ? '' : ' shut') + '" data-ch="' + c.id + '" tabindex="0" role="button" aria-label="' + esc(c.name) + '">' +
       '<circle cx="' + p.x + '" cy="' + p.y + '" r="30" fill="' + (raced ? '#f2b630' : n ? '#2a62d6' : '#ffffff') + '" stroke="' + (here ? '#e0452b' : '#5b6f8f') + '" stroke-width="' + (here ? 7 : 4) + '"/>' +
       '<text x="' + p.x + '" y="' + (p.y + 10) + '" text-anchor="middle" font-size="28" font-weight="800" fill="' + (raced || n ? '#fff' : '#2b3550') + '">' + (i + 1) + '</text>' +
-      '<text x="' + (p.x + (i % 2 ? -46 : 46)) + '" y="' + (p.y - 4) + '" text-anchor="' + (i % 2 ? 'end' : 'start') + '" font-size="26" font-weight="800" fill="#1f2a44">' + esc(c.name) + '</text>' +
-      '<text x="' + (p.x + (i % 2 ? -46 : 46)) + '" y="' + (p.y + 24) + '" text-anchor="' + (i % 2 ? 'end' : 'start') + '" font-size="19" fill="#41506e">' + n + ' of ' + lv.length + ' marked' + (raced ? ' · race won' : '') + '</text></g>';
+      '<text class="sl-lab" x="' + (p.x + (i % 2 ? -46 : 46)) + '" y="' + (p.y - 4) + '" text-anchor="' + (i % 2 ? 'end' : 'start') + '" font-size="26" font-weight="800" fill="#1f2a44">' + esc(c.name) + '</text>' +
+      '<text class="sl-lab" x="' + (p.x + (i % 2 ? -46 : 46)) + '" y="' + (p.y + 24) + '" text-anchor="' + (i % 2 ? 'end' : 'start') + '" font-size="19" fill="#41506e">' + n + ' of ' + lv.length + ' marked' + (raced ? ' · race won' : '') + '</text></g>';
   });
   const vill = Math.min(24, done);
   svg += '<g transform="translate(300 940)">';
@@ -157,14 +157,14 @@ function start(id, race) {
   const lines = race ? ['Race run! Every sound of this slope, fast.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to win the race.'] : SLOPE[ch];
   card('<div class="sl-intro">' + guide(lines, 'small') + '</div>');
   S.speak(lines.join(' '));
-  setTimeout(next, 3800);
+  const run = R; setTimeout(() => { if (R === run) next(); }, 3800);
 }
 function hud() { $('#hud').innerHTML = S.hud() + '<div class="sl-tag" id="tag"></div>'; S.wire(); }
 function card(html) { const c = $('#card'); if (c) c.innerHTML = html; }
 
 let cur = null, armed = false, seq = 0;
 function next() {
-  if (!R) return;
+  if (!R || !$('#why')) return;
   $('#why').hidden = true;
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
@@ -209,7 +209,7 @@ function passed(ok) {
     const need = has('wax') ? 4 : 5;
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row'); if (has('lanterns')) SFX.bells(); }
     if (R.streak === 10 && has('horn')) SFX.horn();
-    tag(); setTimeout(next, 650);
+    const run = R; tag(); setTimeout(() => { if (R === run) next(); }, 650);
   } else {
     if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; } R.asked += it.again ? 0 : 1;
     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160);
@@ -218,7 +218,7 @@ function passed(ok) {
     w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>' + HP.why(it, it.right) +
       '<p class="sl-rem"><b>Remember:</b> ' + esc(h.steps[h.steps.length - 1] || '') + '</p></div></div>' + go('Ski on', 'skion');
     S.speak(HP.missSay(it, it.right) + ' ' + (h.steps[h.steps.length - 1] || ''));
-    let gone = false; const on = () => { if (gone) return; gone = true; next(); };
+    const run = R; let gone = false; const on = () => { if (gone || R !== run) return; gone = true; next(); };
     $('#skion').onclick = on; setTimeout(on, 5200);
     tag();
   }
