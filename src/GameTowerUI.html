@@ -620,6 +620,7 @@
     if (!wide()) return hallScreen(h, V.w * [0.2, 0.5, 0.8][i], V.h * 0.8);   /* a phone: the keys in a row under the door */
     return h.board ? hallScreen(h, V.w * 0.79, V.h * (0.2 + 0.66 * [0.225, 0.46, 0.7][i])) : hallScreen(h, V.w * 0.84, V.h * h.rackY[i]); }
   function rackPx(h) { if (!h || !h.rack || !h.rack.length) return 0; if (h.rack[0].userData.px) return h.rack[0].userData.px; return Math.round(0.62 * h.r * 0.5 / (2 * h.th) * Math.max(320, h.el.clientHeight)); }   /* the word plate's height in px (B4) */
+  var JOB = null, JOIN = null;   /* the card watcher for the joined word */
   function hallAnswer(r, api) {
     var h = H; if (!h || !h.ready) return; var t = h.S.time, plate = null;
     try { if (api && api.sound) api.sound('game-sfx-click', { vol: 0.5 }); } catch (e) {}   /* review 8 (D2): a click on the tap itself */
@@ -698,9 +699,10 @@
             setTimeout(function () { if (H === h5) hallBurst(h5, h5.cx, h5.cy, big ? 40 : 18); }, 300); }
         } else V.miss = V.t;
         if (r.item && N(r.item).op === 'end') { var jw = r.ok ? keyWord(r) : N(r.item).d[1] + String(right(r.item)).replace('-', ''), jR = (window.TLGAME.state() || {}).round;   /* review 5 (D1): the ending snaps onto the word: the sentence shows one word (opens), not open -s */
-          var joinCard = function () { var st = window.TLGAME.state(); if (!st || st.round !== jR || jR.item !== r.item) return; var g = document.querySelector('#tlg .tlg-q .tlg-glue'), s = g && g.querySelector('.tlg-in'); if (!s) return;
-            var after = '', nd = s.nextSibling; for (; nd; nd = nd.nextSibling) after += nd.textContent; g.textContent = ''; var b = document.createElement('span'); b.className = s.className; b.textContent = jw; g.appendChild(b); g.appendChild(document.createTextNode(after)); };
-          if (jw) { setTimeout(joinCard, 0); setTimeout(joinCard, V.reduce ? 60 : 320); if (!r.ok) setTimeout(joinCard, 700); } }   /* review 7: a miss shows the right word joined (filling), not fill -ing */   /* again when the key lands: the core may redraw the card meanwhile */
+          var joinCard = function () { var st = window.TLGAME.state(); if (!st || st.round !== jR || jR.item !== r.item) return; var g = document.querySelector('#tlg .tlg-q .tlg-glue'), s = g && g.querySelector('.tlg-in'); if (!s || (s.textContent === jw && g.firstChild === s)) return;
+            var after = '', nd = s.nextSibling; for (; nd; nd = nd.nextSibling) after += nd.textContent; g.textContent = ''; var b = document.createElement('span'); b.className = s.className; if (s.id) b.id = s.id; b.textContent = jw; g.appendChild(b); g.appendChild(document.createTextNode(after)); };
+          if (jw) { JOIN = joinCard; var tg = document.getElementById('tlg'); if (!JOB && tg && window.MutationObserver) { JOB = new MutationObserver(function () { if (JOIN) JOIN(); }); JOB.observe(tg, { childList: true, subtree: true }); }   /* review 8: every time the core redraws the card, the word is joined at once (never a flash of sort -ed) */
+            setTimeout(joinCard, 0); setTimeout(joinCard, V.reduce ? 60 : 320); if (!r.ok) setTimeout(joinCard, 700); } }   /* review 7: a miss shows the right word joined (filling), not fill -ing */   /* again when the key lands: the core may redraw the card meanwhile */
         twistAnswer(r); hallAnswer(r, api);
         return r.ok && H && H.ready && !V.reduce ? 520 : 0;   /* review 6: the core waits for the key to fly in and turn (0.46 s) before the next lock comes */
       },
@@ -713,7 +715,7 @@
         if (s.mode !== 'place' && (s.stones >= s.need || s.bossWon)) doorOpen(api);
         var n = s.mastered || s.bossWon ? 46 : s.newBest ? 30 : 18; burst(DX(), DY() - DR() * 0.6, n, ['#ffd65a', '#fff3c4', '#7cc4f2', '#ffffff']);
       },
-      destroy: function () { hallDrop(); if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; T = null; }
+      destroy: function () { if (JOB) JOB.disconnect(); JOB = null; JOIN = null; hallDrop(); if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; T = null; }
     }
   });
 
