@@ -691,6 +691,10 @@
       say: 'One night the great clock of the Word Tower stopped, and every door locked itself. Reb Shimon the Keeper has a ring of keys. Only a sharp reader knows which key fits. Read each lock, pick the right key, and wake the Tower room by room.' },
     answer: function (lv, d) { var n = N({ lv: lv, op: opOf(lv), d: d }), k = AT[n.op]; return k == null ? '' : String(n.d[k]); },
     choices: choices,
+    again: function (it) {   /* review 9: a missed sentence comes back once as itself, then as a NEW sentence with the same ending (not the same sentence 3 times) */
+      var l = lvObj(it.lv), n = N(it); if (!l || !l.items || (n.op !== 'end' && n.op !== 'endw')) return null;
+      var want = String(n.d[2]), base = String(n.d[1]), cand = l.items.filter(function (d) { var m = N({ lv: it.lv, op: l.op, d: d }); return m.op === n.op && String(m.d[2]) === want && String(m.d[1]) !== base; });
+      if (!cand.length) return null; var d = cand[Math.floor(Math.random() * cand.length)]; return { lv: it.lv, d: d, a: it.a, op: it.op }; },
     ramp: function (lv, stones, items) {   /* review 6: the same word never comes back within 5 locks ("too" 3 times in 8); the lock he missed still comes back (the core's miss list) */
       var wordOf = function (l, d) { var n = N({ lv: l, op: opOf(l), d: d }), k = AT[n.op]; return String(n.op === 'end' || n.op === 'endw' ? n.d[1] : k == null ? '' : n.d[k]).toLowerCase(); };   /* an ending lock's word is its plain word (jump), not the ending */
       var R = (window.TLGAME.state() || {}).round, ans = (R && R.answers) || [], recent = ans.slice(-8).map(function (x) { return wordOf(x.lv, x.d); });

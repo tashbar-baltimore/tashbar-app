@@ -566,7 +566,7 @@
     } else {
       R.streak = 0; if (card) card.classList.add('no'); sfx('wrong');
       R.recent = (R.recent || []).concat([R.answers.length]).filter(function (x) { return x > R.answers.length - 5; }); if (R.recent.length >= 2) { R.ease = 3; R.recent = []; }
-      var n = R.answers.length; if (R.mode !== 'place') R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it });   /* a miss comes back 3 and 8 answers later */
+      var n = R.answers.length; if (R.mode !== 'place') { var gA = GAMES[S.id], it8 = it; if (gA && typeof gA.again === 'function') { try { it8 = gA.again(it) || it; } catch (e) { it8 = it; } } R.due.push({ at: n + 3, item: it }, { at: n + 8, item: it8 }); }   /* a miss comes back 3 and 8 answers later; optional again(item): the second time, the game may ask the same thing in new words */
       world('answer', { ok: false, item: it, ms: ms, streak: 0, stones: R.stones, need: R.need, n: R.answers.length });
       var g = GAMES[S.id], pic = ''; try { pic = g.why ? g.why(it, R.typed) : '';   /* his own answer too, so the picture can name his mistake */ } catch (e) { pic = ''; }
       drawPlay('<div class="tlg-typed">' + esc(w('picked') || (R.build ? 'You built' : R.line ? 'You set' : R.slide ? 'Your load spells' : R.coins ? 'You laid out' : R.choices || R.spot || R.order || R.world ? 'You picked' : 'You typed')) + ' <s>' + esc(R.shown || R.typed) + '</s></div><div class="tlg-why">' + pic + '</div>', true);
