@@ -91,7 +91,7 @@
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var items = [
-      { kind: 'pick', say: 'Is 37 odd or even?', show: '<div class="num" style="text-align:center">3<span style="color:#e0452b">7</span></div>', opts: ['even', 'odd'], right: 1, n: 'odd', why: 'It ends in 7. 7 is odd: <b>odd</b>.' },
+      { kind: 'pick', say: 'Is 37 odd or even?', show: '<div class="num" style="text-align:center">3<span style="color:#e0452b">7</span></div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: 1, n: 'odd', why: 'It ends in 7. 7 is odd: <b>odd</b>.' },
       { kind: 'count', coins: ['q', 'q', 'd', 'n', 'p'], n: 66, say: 'How much money?', why: '25, 50, 60, 65, 66. <b>66¢</b>.' },
       I.five(),
       { kind: 'pad', n: 352, say: 'What is 300 + 50 + 2?', show: '<div class="num" style="text-align:center">300 + 50 + 2 = <span style="color:#e0452b">?</span></div>', why: '3 hundreds, 5 tens, 2 ones: <b>352</b>.' }

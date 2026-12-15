@@ -77,7 +77,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 3:04. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali">' + PV.clock(3, 20) + '</div>',
-      opts: ['The long hand on 4 means 20 minutes.', 'The hour is 4.', 'He read the hands upside down.'], right: 0, n: '4 means 20',
+      opts: ['Long hand on 4 means 20 minutes.', 'The short hand says the hour is 4.', 'He read the clock hands upside down.'], right: 0, n: '4 means 20',
       why: 'On the 4, count by 5s: 5, 10, 15, 20. It is 3:20.', pay: 'Count by 5s for the long hand!' }, 'learn', function () {
       var it = I.read([3, 20], false); it.say = 'Fix it. What time is it?'; it.pay = '3:20!'; PV.ask(sc, it, 'learn', PV.go);
     });

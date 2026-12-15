@@ -86,7 +86,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali gave 25¢ change for 85¢. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><div class="coins">' + PV.coin('q', 'tabindex="-1"') + '</div></div>',
-      opts: ['He gave too much. 85 to 100 is 15.', 'He gave too little.', 'He should give a dollar.'], right: 0, n: 'too much',
+      opts: ['Too much. 85 to 100 is 15¢.', 'Too little. He needs to give more.', 'He should give back the whole dollar.'], right: 0, n: 'too much',
       why: 'Count up: 85 to 90 is 5. 90 to 100 is 10. Change is 15¢, not 25¢.', pay: 'Count up before you give!' }, 'learn', function () {
       var it = I.give(85); it.say = 'Fix it. Give change for 85¢.'; it.pay = '15¢: a dime and a nickel.'; PV.ask(sc, it, 'learn', PV.go);
     });

@@ -77,7 +77,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says it is 8 inches. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><div style="flex:1">' + PV.ruler(1, 7, {}) + '</div></div>',
-      opts: ['It starts at 1, not 0.', 'He counted the lines.', 'The ruler is wrong.'], right: 0, n: 'starts at 1',
+      opts: ['It starts at 1, not 0.', 'He counted all the little lines.', 'The ruler itself is too short.'], right: 0, n: 'starts at 1',
       why: 'It ends at 8 but starts at 1. 8 − 1 = 7 inches.', pay: 'Always look at the start!' }, 'learn', function () {
       PV.ask(sc, { kind: 'rmeas', start: 1, n: 7, say: 'Fix it. How many inches long?', why: '8 − 1 = <b>7 inches</b>.', pay: '7 inches!' }, 'learn', PV.go);
     });

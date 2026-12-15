@@ -85,7 +85,7 @@
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali hopped 47 to 80. He says 30. What went wrong?',
       show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><div style="flex:1">' + PV.hopline(47, 80, 80, [10, 10, 10, 1, 1, 1]) + '</div></div>',
-      opts: ['He forgot the 3 small hops.', 'He hopped too far.', 'He should take away.'], right: 0, n: 'forgot the small hops',
+      opts: ['He forgot the 3 small hops.', 'He hopped past 80 by mistake.', 'He should add 47 and 80 together.'], right: 0, n: 'forgot the small hops',
       why: 'Count every hop: 10 + 10 + 10 + 1 + 1 + 1 = 33.', pay: 'Count every hop!' }, 'learn', function () {
       var it = I.miss([47, 80]); it.say = 'Fix it. 47 and what make 80?'; it.pay = '33!'; PV.ask(sc, it, 'learn', PV.go);
     });

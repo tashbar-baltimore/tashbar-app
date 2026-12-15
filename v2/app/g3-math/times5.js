@@ -17,7 +17,7 @@
     same: function () { var a = R(2, 6), b = R(2, 6); while (b === a) b = R(2, 6); var diff = R(0, 1), c = diff ? b + 1 : b, L = a + ' × ' + c * 10, Rr = c + ' × ' + a * 10, x = a * c * 10, y = c * a * 10;
       if (diff) { Rr = b + ' × ' + a * 10; y = b * a * 10; }
       var right = x === y ? 2 : x > y ? 0 : 1;
-      return { kind: 'pick', say: 'Which is more?', show: '<div class="num" style="text-align:center">' + L + ' &nbsp; or &nbsp; ' + Rr + '</div>', opts: [L, Rr, 'The same'], right: right, n: ['left', 'right', 'same'][right], short: L + ' vs ' + Rr,
+      return { kind: 'pick', say: 'Which is more?', show: '<div class="num" style="text-align:center">' + L + ' &nbsp; or &nbsp; ' + Rr + '</div>', opts: [L + ' is more', Rr + ' is more', 'Both the same'], right: right, n: ['left', 'right', 'same'][right], short: L + ' vs ' + Rr,
         why: L + ' = ' + x + '. ' + Rr + ' = ' + y + '. <b>' + (right === 2 ? 'The same' : right === 0 ? L : Rr) + '</b>.' }; },
     makes: function (N) { N = N || PV.pick([120, 180, 240]); var t = N / 10, find = [];
       for (var a = 2; a <= 9; a++) if (t % a === 0 && t / a <= 9 && t / a >= 2) find.push(a + ' × ' + t / a * 10);
@@ -41,7 +41,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The supply room', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: '3 × 40 or 4 × 30?', show: '<div class="num" style="text-align:center">3 × 40 &nbsp; or &nbsp; 4 × 30</div>', opts: ['3 × 40', '4 × 30', 'The same'], right: 2, n: 'the same',
+    PV.ask(sc, { kind: 'pick', say: '3 × 40 or 4 × 30?', show: '<div class="num" style="text-align:center">3 × 40 &nbsp; or &nbsp; 4 × 30</div>', opts: ['3 × 40 is more', '4 × 30 is more', 'Both the same'], right: 2, n: 'the same',
       why: 'Both are 12 tens: <b>120</b>.', pay: 'The same! 12 tens.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -92,7 +92,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 6 × 50 = 3,000. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">6 × 50 = 3,000 ?</div></div>',
-      opts: ['6 × 5 = 30, so 30 tens: 300.', 'He forgot a zero.', '6 × 50 is 56.'], right: 0, n: '30 tens',
+      opts: ['6 × 5 tens is 30 tens: 300.', 'He should have added 6 + 50.', 'He forgot to carry the 3 over.'], right: 0, n: '30 tens',
       why: 'The 0 in 30 is part of the small fact. 30 tens = 300.', pay: 'Count the tens once!' }, 'learn', function () {
       var it = I.mat(6, 5); it.say = 'Fix it. Pack 6 × 50 on the mat.'; PV.ask(sc, it, 'learn', PV.go);
     });

@@ -86,7 +86,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 7 × 6 = 32. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">5 × 6 + 2 = 32 ?</div></div>',
-      opts: ['He added 2, not 2 rows of 6.', 'He should add 7.', '5 × 6 is 35.'], right: 0, n: 'add 2 rows of 6',
+      opts: ['He added 2, not 2 rows of 6.', 'He should have added 7 more.', 'He got 5 × 6 wrong. It is 35.'], right: 0, n: 'add 2 rows of 6',
       why: 'The rest is 2 rows of 6: 12. 30 + 12 = 42.', pay: 'Add the whole rows!' }, 'learn', function () {
       var it = I.apart(7, 6); it.say = 'Fix it. 7 × 6: tap both parts.'; PV.ask(sc, it, 'learn', PV.go);
     });
@@ -96,7 +96,7 @@
       { kind: 'pad', n: 63, say: 'What is 9 × 7?', show: '<div class="num" style="text-align:center">9 × 7 = <span style="color:#e0452b">?</span></div>', why: '70 − 7 = <b>63</b>.' },
       { kind: 'pad', n: 36, say: 'What is 6 × 6?', show: '<div class="num" style="text-align:center">6 × 6 = <span style="color:#e0452b">?</span></div>', why: '3 × 6 = 18, doubled: <b>36</b>.' },
       { kind: 'count', coins: ['q', 'q', 'q', 'd', 'n'], n: 90, say: 'How much money?', why: '25, 50, 75, 85, 90. <b>90¢</b>.' },
-      { kind: 'pick', say: 'Is 64 odd or even?', show: '<div class="num" style="text-align:center">6<span style="color:#e0452b">4</span></div>', opts: ['even', 'odd'], right: 0, n: 'even', why: 'It ends in 4: <b>even</b>.' }
+      { kind: 'pick', say: 'Is 64 odd or even?', show: '<div class="num" style="text-align:center">6<span style="color:#e0452b">4</span></div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: 0, n: 'even', why: 'It ends in 4: <b>even</b>.' }
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
     one();

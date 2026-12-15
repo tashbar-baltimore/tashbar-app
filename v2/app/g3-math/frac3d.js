@@ -82,7 +82,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 1/8 > 1/4. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">1/8 > 1/4 ?</div></div>',
-      opts: ['Eighths are smaller pieces. 1/8 < 1/4.', '8 is bigger, so he is right.', 'They are the same.'], right: 0, n: 'smaller',
+      opts: ['Eighths are smaller pieces. 1/8 < 1/4.', 'Nothing. 8 is more than 4, so he is right.', 'Nothing. They are the same size.'], right: 0, n: 'smaller',
       why: 'Cut in 8, each piece is smaller. 1/8 < 1/4.', pay: '1/8 < 1/4!' }, 'learn', function () {
       var it = mk(1, 8, 1, 4); it.say = 'Fix it. Shade both pans.'; PV.ask(sc, it, 'learn', PV.go);
     });

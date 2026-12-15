@@ -17,7 +17,8 @@
       return { kind: 'pad', n: n, say: 'What is ' + a + ' × ' + b + '?', show: '<div class="num" style="text-align:center">' + a + ' × ' + b + ' = <span style="color:#e0452b">?</span></div>', short: a + ' × ' + b,
         why: k === 3 ? 'Double ' + o + ' is ' + 2 * o + ', plus ' + o + ': <b>' + n + '</b>.' : k === 4 ? 'Double ' + o + ' is ' + 2 * o + ', double again: <b>' + n + '</b>.' : '3 × ' + o + ' is ' + 3 * o + ', doubled: <b>' + n + '</b>.' }; },
     help: function () { var c = R(4, 9), k = PV.pick([3, 4, 6]), right = k === 3 ? '2 × ' + c + ', plus one ' + c : k === 4 ? 'Double ' + c + ', then double' : '3 × ' + c + ', then double',
-        o = [right, k + ' + ' + c, k === 6 ? '5 + ' + c : '10 × ' + c].sort(function () { return Math.random() - .5; });
+        wr = k === 3 ? ['Double ' + c + ', then double', '3 + ' + c + ', then add ' + c] : k === 4 ? ['Double ' + c + ', then add 4', '2 × ' + c + ', plus one ' + c] : ['Double ' + c + ', then double', '5 × ' + c + ', take away ' + c],
+        o = [right, wr[0], wr[1]].sort(function () { return Math.random() - .5; });
       return { kind: 'pick', say: k + ' × ' + c + '. Which way helps?', show: A(k, c), opts: o, right: o.indexOf(right), n: right, short: 'a way for ' + k + ' × ' + c,
         why: right + ': <b>' + k * c + '</b>.' }; },
     build: function (r, c) { return { kind: 'arr', r: r, c: c, max: 10, n: r * c, ansText: r + ' × ' + c, say: 'Build ' + r + ' × ' + c + '.', short: 'build ' + r + ' × ' + c, why: r + ' rows of ' + c + ': <b>' + r * c + '</b>.' }; }
@@ -84,7 +85,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 6 × 7 = 13. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">6 × 7 = 13 ?</div></div>',
-      opts: ['He added. 6 groups of 7 is more.', 'He forgot to carry.', '6 × 7 is 67.'], right: 0, n: 'he added',
+      opts: ['He added 6 + 7. Times is groups.', 'He forgot to carry the ten over.', 'He put 6 and 7 side by side.'], right: 0, n: 'he added',
       why: '6 + 7 is 13. But 6 × 7 means 6 groups of 7.', pay: 'Times means groups!' }, 'learn', function () {
       var it = I.six(7); it.say = 'Fix it. 6 × 7: tap each part.'; PV.ask(sc, it, 'learn', PV.go);
     });

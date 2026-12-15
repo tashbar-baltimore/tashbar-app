@@ -47,7 +47,8 @@ module.exports = async function (browser) {
       const takeTo = async tgt => { for (let g = 0; g < 60; g++) { const cur = await pg.evaluate(() => [0, 1, 2].map(i => document.querySelectorAll(`[data-rm="${i}"]`).length));
           if (cur[2] < tgt[2] && cur[1] > 0 && await pg.$('[data-bk="1"]')) { await pg.click('[data-bk="1"]'); continue; }
           if (cur[1] < tgt[1] && cur[0] > 0 && await pg.$('[data-bk="0"]')) { await pg.click('[data-bk="0"]'); continue; }
-          const i = [0, 1, 2].find(k => cur[k] > tgt[k]); if (i == null) break; await pg.click(`[data-rm="${i}"]`); }
+          const i = [0, 1, 2].find(k => cur[k] > tgt[k]); if (i == null) break;
+          try { await pg.click(`[data-rm="${i}"]`, { timeout: 8000 }); } catch (e) { const why = await pg.evaluate(k => { const b = [...document.querySelectorAll(`[data-rm="${k}"]`)].pop(); if (!b) return 'gone'; const r = b.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return 'box ' + [r.x, r.y, r.width, r.height].map(Math.round).join(',') + ' covered by ' + (t ? t.tagName + '.' + t.className : 'nothing'); }, i); out.fails.push('2.0 G2 Math ' + page + ': cannot tap a piece on the mat at ' + id + ': ' + why); return; } }
         await pg.click('#matck'); await pg.waitForTimeout(60); };
       const less1 = a => { a = a.slice(); if (a[2]) a[2]--; else a[1]--; return a; };
       if (id === 'big' && st.big && st.big.cut && await pg.$('[data-cut]')) { lastAi = null;
@@ -144,7 +145,8 @@ module.exports = async function (browser) {
       if (r.long.size) bad('instruction sentences over 8 words: ' + [...r.long].slice(0, 3).join(' | '));
       if (r.wide) bad(`wider than the screen at ${r.wide} (${tag})`);
       if (r.end.log.product.length !== L.product) bad(`the Done screen should show ${L.product} things he made, shows ${r.end.log.product.length}`);
-      const s = r.end.s, expect = s.firstTry * 10 + Math.floor(s.bestStreak / 10) * 100;
+      const s = r.end.s, expect = s.firstTry * 10 + s.bonuses * 100;
+      if (!miss && s.misses.length) bad('a wrong tap in the all-right run at ' + s.misses.join(', '));
       if (!miss && s.cents !== expect) bad(`money ${s.cents} cents, expected ${expect} from ${s.firstTry} first-try answers`);
       if (!miss && r.end.log.checkA !== 6) bad('all-right run should pass the check 6 of 6');
       if (!miss && s.firstTry < L.minPaid) bad(`only ${s.firstTry} first-try answers paid; expected ${L.minPaid}`);

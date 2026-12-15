@@ -103,7 +103,7 @@
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali wrote 34 + 52 = 86. What went wrong?',
       show: '<div class="story"><img src="' + PIC.naftali + '" alt="Naftali"><div><p>Shmuli has 34 sefarim.</p><p>Moshe has 52.</p><p>How many <b>more</b> does Moshe have?</p></div></div>',
-      opts: ['"How many more" compares. Take away.', 'He added wrong.', 'He should count by tens.'], right: 0, n: 'should take away',
+      opts: ['"How many more" means take away.', 'He added wrong. 34 + 52 is 96.', 'He should count by tens, not ones.'], right: 0, n: 'should take away',
       why: '34 + 52 is right, but the story compares: 52 − 34.', pay: 'Compare? Take away!' }, 'learn', function () {
       PV.ask(sc, { kind: 'story', say: 'Fix it.', lines: ['Shmuli has 34 sefarim.', 'Moshe has 52.', 'How many <b>more</b> does Moshe have?'], op: '-', a: 52, b: 34, n: 18,
         whyOp: WHY.cmp + ' 52 − 34 = 18.', why: '34 to 40 is 6. 40 to 52 is 12. <b>18</b>.', pay: '18 more!' }, 'learn', PV.go);
