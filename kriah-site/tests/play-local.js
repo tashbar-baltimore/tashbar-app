@@ -4,7 +4,8 @@ const {chromium} = require('playwright'); const path = require('path'), http = r
 const root = path.join(__dirname, '..', 'public'), shots = process.argv[2];
 const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css'};
 const art = path.join(__dirname, '..', '..', 'art', 'sounds');
-const srv = http.createServer((q,r)=>{ const u=q.url.split('?')[0]; const f = u.startsWith('/sfx/') ? path.join(art, path.basename(u)) : path.join(root, u==='/'?'index.html':u);
+const srv = http.createServer((q,r)=>{ const u=q.url.split('?')[0]; const f = u.startsWith('/sfx/') ? path.join(art, path.basename(u)) : u.startsWith('/art/') ? path.join(art, '../pics', path.basename(u)) : path.join(root, u==='/'?'index.html':u);
+  if(u.startsWith('/art/')){ if(!fs.existsSync(f)){ r.writeHead(404); return r.end(); } r.writeHead(200,{'content-type':'image/webp'}); return fs.createReadStream(f).pipe(r); }
   if(u.startsWith('/sfx/')){ if(!fs.existsSync(f)){ r.writeHead(404); return r.end(); } r.writeHead(200,{'content-type':'audio/mpeg'}); return fs.createReadStream(f).pipe(r); }
   if(!f.startsWith(root)||!fs.existsSync(f)){ r.writeHead(404); return r.end(); } r.writeHead(200,{'content-type':types[path.extname(f)]||'text/plain'}); fs.createReadStream(f).pipe(r); });
 const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
@@ -24,7 +25,10 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.fill('#bn','Moshe'); await p.click('#addb'); await p.waitForSelector('[data-go=check]');
     await p.click('[data-go=check]');
     // twin boy: reads everything right except bet/kaf mixups
+    let breaks = 0, sky = false;
     const answerAll = async () => { for (let n=0; n<400; n++) {
+      if (await p.$('#mbgo')) { breaks++; await p.click('#mbgo'); continue; }
+      if (!sky) sky = await p.evaluate(()=>!document.getElementById('stage').hidden && !!document.querySelector('.kid .big') && !!document.querySelector('.adult [data-a=RIGHT]'));
       if (await p.$('#tdone')) { await p.click('#tdone'); continue; }
       if (!await p.$('[data-a=RIGHT]')) break;
       const big = await p.$('.big'), t = big ? (await big.textContent()).trim() : '';
@@ -32,7 +36,11 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       else await p.click('[data-a=RIGHT]');
     } };
     await answerAll();
-    await p.waitForSelector('.reward'); const rw = await p.textContent('.reward');
+    ok(sky, 'practice happens in the sky: the letter floats above, the grown-up taps below');
+    ok(breaks >= 3, 'every 8 answers he gets up and moves ('+breaks+' breaks)');
+    ok(!!await p.$('.gate'), 'at the end the royal gate opens');
+    await p.waitForSelector('.reward');
+    ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'the sky goes away on the reward screen'); const rw = await p.textContent('.reward');
     ok(/right today/.test(rw) && (await p.$$('.stars .on')).length >= 1, 'the checkup ends on a reward screen with stars');
     ok(/crown jewel/.test(rw), 'he wins crown jewels for what became solid');
     await snap('2a-reward');
@@ -67,6 +75,12 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     ok(/Today's quest/.test(await p.textContent('.gamebar')), 'his page shows today\'s quest and jewels');
     await p.click('[data-go=treasure]'); await p.waitForSelector('.jewels'); ok((await p.$$('.jewels .jw')).length > 10, 'the treasure room shows his jewels');
     await snap('5a-treasure'); await p.click('[data-go=home]');
+    // solo: catch the letter (look-alikes; he plays alone, nothing is counted as reading)
+    await p.click('[data-go=catch]'); await p.waitForSelector('.crownbox'); const want = (await p.textContent('.crownbox .want')).trim();
+    ok(/[בכ]/.test(want), 'the catch game uses the look-alike pair he mixes up ('+want+')');
+    let caught = false; for (let k=0; k<40 && !caught; k++) { for (const o of await p.$$('.orb')) { if ((await o.textContent()).trim()===want) { await o.evaluate(el=>el.click()); caught = true; break; } } if (!caught) await p.waitForTimeout(250); }
+    await p.waitForTimeout(1100); ok(caught && (await p.textContent('#chest b')).trim()==='1', 'catching the right letter puts it in the chest');
+    await snap('5b-catch'); await p.click('.catch [data-go=home]'); ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'stopping the catch game leaves the sky');
     await p.click('[data-go=today]'); await p.waitForSelector('.big, .teach'); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
     // a strong reader: all right in the checkup, so he rises in rank at once
@@ -74,7 +88,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.fill('#bn','Dovid'); await p.click('#addb'); await p.waitForSelector('[data-go=check]');
     ok(/Guest of the King/.test(await p.textContent('.rank')), 'a new child starts as Guest of the King');
     await p.click('[data-go=check]');
-    for (let n=0; n<400; n++) { if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
+    for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
     await p.waitForSelector('.reward'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader sees the new-rank crown');
     if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
     await snap('6-rank');

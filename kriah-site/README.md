@@ -22,7 +22,8 @@ the Treasure room shows them. A daily quest set from his own recent days (always
 practice). At the end: up to 3 stars (finished, beat the goal, a new best run in a row), the jewels he
 won, days in a row, and progress to the next rank. Rewards follow real progress only.
 Sounds are the shared art library's own files (`art/sounds/*.mp3`, Kenney.nl CC0 and others, see
-`art/CATALOG.md`), served at `/sfx/`; publishing copies them in. They are never copied into this folder.
+`art/CATALOG.md`), served at `/sfx/`, and pictures are the 2.0 Kingdom art (`art/pics/ycw-*`), served at `/art/`.
+`tools/site-art.js` copies them in before publishing (firebase predeploy); the copies are never committed.
 
 ## Recording
 Signing in means agreeing that practice is recorded (said on the sign-in screen). A recording carries

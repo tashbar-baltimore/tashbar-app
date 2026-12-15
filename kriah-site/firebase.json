@@ -3,6 +3,7 @@
   "storage": { "rules": "storage.rules" },
   "hosting": {
     "public": "public",
+    "predeploy": ["node \"$PROJECT_DIR\"/tools/site-art.js"],
     "ignore": ["**/.*"],
     "headers": [
       { "source": "**", "headers": [

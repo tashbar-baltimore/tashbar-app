@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const {Brain, STEPS, STEP, HOLES, N, twinsOf, ntwinsOf, key} = window.KriahBrain;
-const Store = window.KriahStore, Voice = window.KriahVoice, Game = window.KriahGame;
+const Store = window.KriahStore, Voice = window.KriahVoice, Game = window.KriahGame, Stage = window.KriahStage;
 const today = () => { const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); };
 let who = '', BID = null, K = null, saveT = null, BOY = null;
 
@@ -53,7 +53,7 @@ function home(){
   <h2>${done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${done?'About 10 minutes. It mixes review, his top problem, and a little new.':'About 10 minutes. It is also his first practice: it only decides where to start.'}</p>
   ${done?homeGame():''}
-  <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="treasure">Treasure room</button><button data-go="race">One-minute race</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
+  <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="treasure">Treasure room</button><button data-go="race">One-minute race</button><button data-go="catch">Catch the letter (he can play alone)</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
  <section class="panel"><h3 style="margin-top:0">How it works</h3><ol class="how">
@@ -82,11 +82,12 @@ function nextSection(){ // checkup: move on, skipping a section whose foundation
  while(++RUN.si<RUN.secs.length){ const s=RUN.secs[RUN.si]; if(!s.need||K.sectionOk(s.need)){ RUN.q=s.items.map(id=>({id})); RUN.i=0; return true; } RUN.total-=s.items.length; }
  return false;
 }
-function finish(){ if(RUN.kind==='check'){ K.S.checkupDone=true; K.place(); } K.S.sessions=(K.S.sessions||0)+1; window.KriahReport.snapshot(K, RUN.day); const RES = RUN.G ? RUN.G.finish() : null; save(true); RUN=null; reward(RES); }
+function finish(){ if(RUN.kind==='check'){ K.S.checkupDone=true; K.place(); } K.S.sessions=(K.S.sessions||0)+1; window.KriahReport.snapshot(K, RUN.day); const RES = RUN.G ? RUN.G.finish() : null; save(true); RUN=null; app.innerHTML=""; Stage.gate(()=>{ Stage.off(); reward(RES); }); }
 function show(){
  if(RUN.i>=RUN.q.length){ if(RUN.kind==='check'&&nextSection()) return show(); return finish(); }
  const step=RUN.q[RUN.i], it=K.ITEM[step.id], pct=Math.round(100*RUN.n/RUN.total);
  const sec = RUN.kind==='check'?RUN.secs[RUN.si].name:(step.why||'');
+ Stage.on(); Stage.setCount(RUN.G&&RUN.G.g?RUN.G.g.right:0);
  if(step.teach && (step.teach.both||[step.id]).some(id=>pegFor(K.ITEM[id]))){ return teachPeg(step, pct, sec); }
  if(step.teach){ const both=(step.teach.both||[step.id]).map(id=>K.ITEM[id]);
   app.innerHTML=`<section class="panel teach flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>Teach first (not scored)</span></div>
@@ -113,40 +114,68 @@ function show(){
      L('ORDER','Sounds in the wrong order','The right sounds, mixed up or backwards.'),
      L('BLEND','Sounded it out, could not put it together','He said each beat but not the whole word.'),
      L('STUCK','Stuck, or did not try','He could not start.')];
- app.innerHTML=`<section class="panel flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>${RUN.n+1} of ${RUN.total}</span></div>${questLine()}
-  ${isEar?`<p class="say">${esc(it.ear)}</p><p class="should">He should say: <b>${esc(it.say)}</b></p>`
-   :`<div class="big ${isLine||it.step==='phrase'?'line':isWord?'word':''}">${esc(it.show)}</div><p class="should">${isMean?(it.step==='m4'?'Ask: what are the 3 root letters, and what is it about? He should say: ':'Ask: what does it mean? He should say: '):isLine?'Read the whole line: ':'He should say: '}<b>${esc(it.say)}</b></p>`}
+ app.innerHTML=`<section class="panel run"><div class="hud"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>${RUN.n+1} of ${RUN.total}</span></div>${questLine()}</div>
+  <div class="kid">${isEar?`<p class="say">${esc(it.ear)}</p>`:`<div class="big ${isLine||it.step==='phrase'?'line':isWord?'word':''}">${esc(it.show)}</div>`}</div>
+  <div class="adult">${isEar?`<p class="should">He should say: <b>${esc(it.say)}</b></p>`
+   :`<p class="should">${isMean?(it.step==='m4'?'Ask: what are the 3 root letters, and what is it about? He should say: ':'Ask: what does it mean? He should say: '):isLine?'Read the whole line: ':'He should say: '}<b>${esc(it.say)}</b></p>`}
   <div class="answers"><button class="ok" data-a="RIGHT">${isLine?'Smooth, no mistakes':'Right'}</button>${isEar?'':`<button class="slow" data-a="SLOW">Right, but slow<small>He had to stop and think.</small></button>`}${slips.filter(Boolean).map(([c,l,x])=>`<button class="no" data-a="${c}">${esc(l)}<small>${heb(x)}</small></button>`).join('')}</div>
   <details class="help"><summary>What do these mean?</summary><ul>
    <li><b>Right:</b> he ${isEar?'said':'read'} it correctly and without stopping. Tap as soon as he finishes; your tap also times him.</li>
    ${isEar?'':'<li><b>Right, but slow:</b> correct, but he had to work it out. It counts as right, and it comes back until it is quick.</li>'}
    ${slips.filter(Boolean).map(([c,l,x])=>`<li><b>${esc(l)}:</b> ${heb(x)}</li>`).join('')}
    <li>Tap what really happened, even if he fixes it a moment later. That is how it finds his gap.</li></ul></details>
-  <div id="ask"></div><div class="row"><button class="plain" data-go="home">Stop for now (saved)</button>${Voice.on&&!isEar?'<span class="recdot" title="This practice is recorded, with no name">Recording</span>':''}</div></section>`;
- const t0=performance.now(), was=K.status(it.id); if(!isEar) Voice.start(it.id); else Voice.cancel();
- const answer=(ok,code)=>{ keepClip(it, ok?'RIGHT':(code||'WRONG')); K.record(it.id,ok,code,Math.round(performance.now()-t0),RUN.day,RUN.kind); toast(RUN.G.after(it,ok,was)); save(); RUN.i++; RUN.n++; show(); };
+  <div id="ask"></div><div class="row"><button class="plain" data-go="home">Stop for now (saved)</button>${Voice.on&&!isEar?'<span class="recdot" title="This practice is recorded, with no name">Recording</span>':''}</div></div></section>`;
+ const t0=performance.now(), was=K.status(it.id), bigEl=app.querySelector('.kid .big, .kid .say'), tgt=(it.t||sp.t)*1000;
+ if(scrollY>0) scrollTo(0,0);   // the next one always lands where he is looking
+ Stage.enter(bigEl, RUN.kind==='today' && !(K.S.items[it.id]&&K.S.items[it.id].h.length));   // brand new to him: it bursts out of the mountain
+ const fly=(ok,ms)=>{ if(ok) Stage.right(bigEl, ms<=tgt); else Stage.wrong(bigEl); }; if(!isEar) Voice.start(it.id); else Voice.cancel();
+ const answer=(ok,code)=>{ const ms=Math.round(performance.now()-t0); keepClip(it, ok?'RIGHT':(code||'WRONG')); K.record(it.id,ok,code,ms,RUN.day,RUN.kind); toast(RUN.G.after(it,ok,was)); save(); fly(ok,ms); RUN.i++; RUN.n++; next(); };
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; const ms=performance.now();
   if(a==='RIGHT') return answer(true);
-  if(a==='SLOW'){ const slowMs=Math.max(Math.round(performance.now()-t0), 2*(it.t||sp.t)*1000+1); keepClip(it,'SLOW'); K.record(it.id,true,null,slowMs,RUN.day,RUN.kind); toast(RUN.G.after(it,true,was)); save(); RUN.i++; RUN.n++; return show(); }
+  if(a==='SLOW'){ const slowMs=Math.max(Math.round(performance.now()-t0), 2*(it.t||sp.t)*1000+1); keepClip(it,'SLOW'); K.record(it.id,true,null,slowMs,RUN.day,RUN.kind); toast(RUN.G.after(it,true,was)); save(); fly(true,slowMs); RUN.i++; RUN.n++; return next(); }
   if(a==='TW'||a==='NTW'){ // which look-alike? one more tap tells the brain exactly which pair
    const opts = a==='TW' ? it.parts.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o),label:'Read '+esc(p)+' as '+esc(t.o)})))
                        : it.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o),label:'Read '+esc(N[k].n)+' as '+esc(N[t.o].n)})));
    if(!opts.length) return answer(false,a==='TW'?'LETTER':'NEKUDA');
    document.getElementById('ask').innerHTML=`<div class="ask"><b>Which look-alike did he mix up?</b><div class="row">${opts.slice(0,8).map(o=>`<button data-c="${o.code}">${o.label}</button>`).join('')}<button data-c="${a==='TW'?'LETTER':'NEKUDA'}">Something else</button></div></div>`;
-   document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ keepClip(it, x.dataset.c); K.record(it.id,false,x.dataset.c,Math.round(ms-t0),RUN.day,RUN.kind); RUN.G.after(it,false,was); save(); RUN.i++; RUN.n++; show(); });
+   document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ keepClip(it, x.dataset.c); K.record(it.id,false,x.dataset.c,Math.round(ms-t0),RUN.day,RUN.kind); RUN.G.after(it,false,was); save(); fly(false); RUN.i++; RUN.n++; next(); });
    return; }
   answer(false,a); });
 }
+/* every 8 answers he gets up and moves (kids with gaps and ADHD do not sit still long), then the next one comes down */
+function next(){ if(RUN && RUN.n%8===0 && RUN.i<RUN.q.length){ const b=Stage.breakTime(RUN.n/8, ()=>{ if(RUN) show(); }); RUN.stop=b.stop; return; } show(); }
+/* Catch the letter: solo, because it trains telling two look-alikes apart by their shape; nobody needs to hear him.
+   It takes the pair he mixes up most (from his practice), else a pair of letters he has met. It is not counted as reading. */
+function catchPair(){
+  const cnt={}; Object.values(K.S.items||{}).forEach(s=>(s.h||[]).forEach(x=>{ if(x.code&&x.code.startsWith('TWIN:')){ const k=x.code.slice(5); cnt[k]=(cnt[k]||0)+1; } }));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]; let pr=top?top[0].split('|'):null;
+  if(!pr){ const met=K.BANK.filter(i=>i.step==='let'&&K.S.items[i.id]&&K.S.items[i.id].h.length).map(i=>i.show);
+    for(const c of met){ const o=twinsOf(c).find(x=>met.includes(x.o)); if(o){ pr=[c,o.o]; break; } } }
+  pr=pr||['ב','כ']; const tw=twinsOf(pr[0]).find(x=>x.o===pr[1]);
+  return {pair:pr, cue:tw?tw.cue:''}; }
+function catchPage(){
+  const P=catchPair(), round=(K.S.catches||[]).length, pair=round%2?[P.pair[1],P.pair[0]]:P.pair;
+  const g=Stage.catchGame(app, pair, P.cue, r=>{
+    const day=today(), best=Math.max(0,...(K.S.catches||[]).filter(c=>c.pair===pair.join('|')).map(c=>c.hit)), nb=r.hit>best;
+    K.S.catches=(K.S.catches||[]).concat([{day,pair:pair.join('|'),hit:r.hit,miss:r.miss,lost:r.lost}]).slice(-40); save();
+    const stars=r.hit>=12&&r.miss<=1?3:r.hit>=8&&r.miss<=3?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
+    app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(n=>`<span class="${n<=stars?'on':''}">&#9733;</span>`).join('')}</div>
+      <h2>You caught ${r.hit} <bdi dir="rtl" class="hx">${esc(pair[0])}</bdi>!</h2>
+      <ul class="won"><li>${r.miss?`${r.miss} times you tapped <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>. Look again: ${esc(P.cue)}`:`You never tapped <bdi dir="rtl" class="hx">${esc(pair[1])}</bdi>. Sharp eyes!`}</li>
+      <li>&#9733; ${nb?`A new best: <b>${r.hit}</b>!`:`Your best: ${best}`}</li></ul>
+      <div class="row"><button class="gold" data-go="catch">Play again</button><button data-go="home">Back to the palace</button></div></section>`; });
+  RUN={race:true, stop:g.stop}; }
 function race(){
  const ids=K.raceItems(); if(ids.length<5){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>The race uses things he already reads right. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
- let i=0,right=0,left=60,t0=performance.now(),tick; const day=today();
+ let i=0,right=0,left=60,t0=performance.now(),tick; const day=today(); Stage.on(); Stage.setCount(0);
  const draw=()=>{ const it=K.ITEM[ids[i%ids.length]];
-  app.innerHTML=`<section class="panel"><div class="timer">${left}</div><div class="top"><span>One-minute race</span><span>${right} right</span></div>
-   <div class="big ${it.step==='line'||it.step==='phrase'?'line':['let','nek','beat'].includes(it.step)?'':'word'}">${esc(it.show)}</div><p class="should">${esc(it.say)}</p>
-   <div class="answers"><button class="ok" id="r1">Right</button><button class="no" id="r0">Wrong</button></div></section>`;
+  app.innerHTML=`<section class="panel run"><div class="hud"><div class="top"><span>One-minute race</span><span>${right} right</span></div><div class="timer">${left}</div></div>
+   <div class="kid"><div class="big ${it.step==='line'||it.step==='phrase'?'line':['let','nek','beat'].includes(it.step)?'':'word'}">${esc(it.show)}</div></div>
+   <div class="adult"><p class="should">He should say: <b>${esc(it.say)}</b></p><div class="answers"><button class="ok" id="r1">Right</button><button class="no" id="r0">Wrong</button></div></div></section>`;
+  Stage.enter(app.querySelector('.kid .big'), false);
   t0=performance.now(); document.getElementById('r1').onclick=()=>go(true,it); document.getElementById('r0').onclick=()=>go(false,it); };
- const go=(ok,it)=>{ K.record(it.id,ok,ok?null:'WRONG',Math.round(performance.now()-t0),day,'race'); if(ok) right++; i++; draw(); };
- const end=()=>{ clearInterval(tick); const best=K.S.best||0, nb=right>best; K.S.races=(K.S.races||[]).concat([{day,right}]).slice(-30); if(nb) K.S.best=right; save();
+ const go=(ok,it)=>{ const ms=Math.round(performance.now()-t0), el=app.querySelector('.kid .big'); K.record(it.id,ok,ok?null:'WRONG',ms,day,'race'); if(ok){ right++; Stage.right(el, true); Game.Sound.play('sfx-coin-1'); } else Stage.wrong(el); i++; draw(); };
+ const end=()=>{ clearInterval(tick); Stage.off(); const best=K.S.best||0, nb=right>best; K.S.races=(K.S.races||[]).concat([{day,right}]).slice(-30); if(nb) K.S.best=right; save();
   app.innerHTML=`<section class="panel"><h2>${right} right in one minute${nb?' — a new best!':''}</h2><p class="muted">Best so far: ${Math.max(best,right)}. Last races: ${K.S.races.slice(-7).map(r=>r.right).join(', ')}</p><div class="row"><button class="gold" data-go="home">Done</button><button data-go="race">Race again</button></div></section>`; };
  tick=setInterval(()=>{ left--; const el=app.querySelector('.timer'); if(el) el.textContent=left; if(left<=0) end(); },1000); RUN={race:true,stop:()=>clearInterval(tick)}; draw();
 }
@@ -182,9 +211,9 @@ function map(justDone){
  <section class="panel"><h3 style="margin-top:0">Letters</h3><div class="tiles">${tiles('let')}</div><h3>Nekudos</h3><div class="tiles">${tiles('nek')}</div>
   <p class="muted" style="margin-top:12px">Green: right and quick. Yellow: right, slow. Red: not right yet. Grey: not tried yet.</p></section>`;
 }
-app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel();
+app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel(); Stage.off();
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
- if(v==='home') home(); else if(v==='check'||v==='today') startRun(v==='check'?'check':'today'); else if(v==='map') map(); else if(v==='race') race();
+ if(v==='home') home(); else if(v==='check'||v==='today') startRun(v==='check'?'check':'today'); else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage();
  else if(v==='send'){ map(); const t=summary(), box=document.getElementById('sendbox');
   box.innerHTML='<div class="ask" style="background:transparent;border:2px solid var(--line)"><b>Copy this into an email to his rebbe.</b><textarea id="sumtext" readonly style="width:100%;min-height:220px;margin-top:8px;font:15px/1.45 Nunito,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea><div class="row"><button id="copysum" class="gold">Copy</button></div></div>';
   document.getElementById('sumtext').value=t; box.scrollIntoView({block:'start'});
@@ -350,6 +379,7 @@ function keepClip(it, mark){
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
+  if(!['sound','today','check','race','catch'].includes(v)) Stage.off();
   if(v==='grownups') return grownups();
   if(v==='treasure') return treasurePage();
   if(v==='sound'){ const m=Game.Sound.toggle(); g.textContent = m?'Sound: off':'Sound: on'; return; }

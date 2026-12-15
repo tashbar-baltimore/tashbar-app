@@ -57,6 +57,17 @@ alone and it tells him if he was right.
    which is which). The picture fades as he learns it (NEW 100%, RIGHT 45%, FAST/KEPT 15%). Peg cards
    also open from the treasure room. Next here: Pixabay/`art/` pictures for richer art (each with a
    catalog row, `docs/HANDOFF-PICS.md`), and a peg hint on a wrong answer in practice. A rebbe checks the pegs.
+4b. ~~**Game stage**~~ (first version done, HoS 2026-12-15: "very exciting, very sharp ... letters fall out of
+   the heavens or float ... kids with gaps, ADHD, who don't want to sit down"): `public/stage.js`. Practice
+   happens in the sky (2.0 Kingdom art `ycw-*` from the shared library): each item comes down from the heavens,
+   a brand-new one bursts up out of the mountain, it floats while he reads, flies gold into the treasure chest
+   when right, floats back up when not (no buzzer). Every 8: a 12-second "Royal stretch" (stand, jump, march).
+   The end: the royal gate's doors swing open onto the hall of light. The one-minute race runs in the sky too.
+   Solo: "Catch the letter" (45 s; look-alikes fall, he taps only the one on the crown; uses the pair he mixes
+   up most; a wrong tap shows which letter it was; not counted as reading). Library files are copied in for
+   publishing by `tools/site-art.js` (firebase predeploy; never committed). Next here: the HoS's layout pass;
+   more solo games once the rebbe's recordings exist; Midbar Dash art (PR #925) could give the solo games a
+   desert world later.
 5. **Palace look**: the 2.0 Royal Road art (shared `art/` library) for the entry and rooms by rank.
 6. **Solo warm-ups** (hear it, tap it; build it): need the rebbe's recordings.
 7. **Girls**: son/daughter, wording, girls' pictures (Keser library).
