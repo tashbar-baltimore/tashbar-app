@@ -21,10 +21,10 @@ indent=1, ensure_ascii=False), replacing what is there:
 - proofCheck: a list with one entry for EVERY question that has choices (practice, twins, case, check, next day):
   {"q": <the question text exactly>, "ok": "yes" or "no", "note": <short, only if no>}.
   Ask: "Does the proof sentence alone show the answer is right?" Read ONLY the proof sentence(s) in "proof".
-- mustFix: every problem that must be fixed before a boy sees it (wrong answer, a "no" proof check, a silly or
+- mustFix: ONLY real blockers (the checker treats any open mustFix as "not reviewed"): every problem that must be fixed before a boy sees it (wrong answer, a "no" proof check, a silly or
   text-free wrong choice, a fact not in the text, a picture that gives the answer away, a confusing line).
   Each item names the scene index and the exact change you suggest.
-- shouldFix: smaller things. notes: two lines at most.
+- shouldFix: smaller things (wording polish, a nicer picture, an extra question that would help). A second review of a fixed version uses the same bar as the first: do not move the goalposts with new taste items as mustFix. notes: two lines at most.
 - Keep "fixedAfterScoring" as it is.
 Then run `node /home/user/review-room/build-kit/check-lesson.js lessons/T-xxxx.json` and include its FAIL lines.
 Do not touch anything except the "gates" object. Do not commit, publish, or mark anything approved or ready.
