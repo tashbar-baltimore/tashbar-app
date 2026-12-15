@@ -188,7 +188,7 @@
     "q": "There it waits, sometimes for hundreds of years. What feeling does waits give?",
     "choices": [
      "Quiet danger: it is getting ready to burst.",
-     "It is slowly rising, the way a cork rises.",
+     "It feels dull, as if nothing will ever happen.",
      "It rests safely, and the pressure goes away."
     ],
     "answer": "Quiet danger: it is getting ready to burst.",
@@ -268,10 +268,11 @@
     ],
     "answer": "Every tree was knocked flat. It shows huge power.",
     "proof": [
-     "blew off the whole top of the mountain."
+     "blew off the whole top of the mountain.",
+     "The blast flattened forests for miles,"
     ],
     "pickHint": "Flat means nothing is left standing. Read what the blast did to the mountain itself.",
-    "hint": "Find how much of the mountain the blast tore away.",
+    "hint": "Think of grass after a heavy roller.",
     "twin": {
      "text": "The flood smashed the wooden bridge into sticks. By morning, only two posts stood in the river. Trucks had to drive the long way around.",
      "q": "The flood smashed the bridge. Why smashed, and not damaged?",
@@ -304,7 +305,7 @@
     "proof": [
      "block the sun"
     ],
-    "pickHint": "Snow is soft and quiet. But this snow is gray. Read what the ash does to the sky.",
+    "pickHint": "Think of snow falling on a town. Now think of the color gray. Read what the ash does to the sky.",
     "hint": "Tap what the ash clouds do to the sun.",
     "twin": {
      "text": "Smoke from the fire drifted over the town. It hung like a dirty blanket over the roofs. No one could see the stars that night.",
@@ -409,7 +410,8 @@
     ],
     "answer": "Calmer: a valve lets pressure out safely.",
     "proof": [
-     "Many lives have been saved by their warnings."
+     "Many lives have been saved by their warnings.",
+     "to warn people before an eruption"
     ],
     "pickHint": "Breathe fire sounds like a dragon. A valve is a safe part of a machine. Read how scientists keep people safe.",
     "hint": "Tap the line that shows people can be kept safe.",
@@ -484,11 +486,11 @@
     {
      "q": "Why does the writer say the clock screamed, not rang?",
      "choices": [
-      "It was loud and harsh, and Yoni wanted to sleep.",
+      "It was harsh and unwelcome, and Yoni did not want to get up.",
       "The clock was broken, just like Abba’s old car outside.",
       "It rang softly, so Yoni could sleep a little more."
      ],
-     "answer": "It was loud and harsh, and Yoni wanted to sleep.",
+     "answer": "It was harsh and unwelcome, and Yoni did not want to get up.",
      "proof": [
       "Yoni rolled over and groaned."
      ],
@@ -681,7 +683,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 5 (the bus coughed up the hill), 10 twins with two twins scenes, a build-the-because scene (how the tone turns), a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest in most questions."
+   "15 Dec 2026: audit upgrade: review page from Grade 5 (the bus coughed up the hill), 10 twins with two twins scenes, a build-the-because scene (how the tone turns), a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest in most questions.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }

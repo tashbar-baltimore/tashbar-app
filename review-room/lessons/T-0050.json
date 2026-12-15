@@ -196,7 +196,7 @@
     "proof": [
      "We learned to listen to the other side,"
     ],
-    "pickHint": "Is a comma a big thing? Would a friend tease a friend at graduation? Read what they learned to do.",
+    "pickHint": "Is a comma a big thing? Is he cross, or smiling? Read what they learned to do.",
     "hint": "Tap what they learned to do.",
     "twin": {
      "text": "At the siyum, Rabbi Weiss thanked every boy. “And thank you, Chaim,” he said, “for asking the same question forty times. We all learned it better because of you.” Chaim laughed louder than anyone.",
@@ -330,11 +330,11 @@
    "ask": {
     "q": "Eli groans that Akiva sounds like his math teacher. Akiva answers that his math teacher is a wise man. What is Akiva doing?",
     "choices": [
-     "Turning the complaint into praise, with a smile.",
+     "Turning the complaint into praise, in a friendly way.",
      "Getting angry at Eli for groaning about the rule.",
      "Saying the rule is silly, like a math class."
     ],
-    "answer": "Turning the complaint into praise, with a smile.",
+    "answer": "Turning the complaint into praise, in a friendly way.",
     "proof": [
      "(firm but friendly)"
     ],
@@ -366,7 +366,7 @@
     "choices": [
      "Nobody borrows that much. He is sure it was stolen.",
      "He agrees with Akiva that the files were only borrowed.",
-     "He wants Akiva to write it on the left side."
+     "He wants Akiva to name the boy who borrowed the drawer."
     ],
     "answer": "Nobody borrows that much. He is sure it was stolen.",
     "proof": [
@@ -407,7 +407,7 @@
     "proof": [
      "It is not a fact."
     ],
-    "pickHint": "Dust can't talk. What can a clue do? Read what Gavriel says right after.",
+    "pickHint": "Dust can't talk. What does Gavriel say right after?",
     "hint": "Tap what Gavriel says right after.",
     "twin": {
      "text": "The cookie jar was empty. Yitzy had crumbs on his shirt. “The crumbs say it was you,” said his brother. “But I did not see you take any.”",
@@ -586,11 +586,11 @@
     {
      "q": "Why does Yoni make a joke instead of just saying it is a bad start?",
      "choices": [
-      "A dry joke keeps everyone calm and smiling.",
+      "A dry joke lets him stay cheerful about a bad start.",
       "He does not see that the bus broke down at all.",
       "He wants to make Rebbi angry."
      ],
-     "answer": "A dry joke keeps everyone calm and smiling.",
+     "answer": "A dry joke lets him stay cheerful about a bad start.",
      "proof": [
       "Yoni smiled at the long line of cars."
      ],
@@ -683,7 +683,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 7 (told him a million times), 10 twins with two twins scenes, a build-the-because scene (why Akiva ends with Good. Now do it better), hook cut to 40 words, wrong choices about things on the page, a second proof for The Last Edition, right choices no longer the longest in most questions."
+   "15 Dec 2026: audit upgrade: review page from Grade 7 (told him a million times), 10 twins with two twins scenes, a build-the-because scene (why Akiva ends with Good. Now do it better), hook cut to 40 words, wrong choices about things on the page, a second proof for The Last Edition, right choices no longer the longest in most questions.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }

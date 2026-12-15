@@ -204,7 +204,7 @@
     "T-0051",
     "T-0052"
    ],
-   "version": "1797279812-c82e"
+   "version": "1797300381-e356"
   }
  ],
  "legacy": {
@@ -951,18 +951,18 @@
    "art.js": "231bb149dd7228cf18fcfc7f832a88cb99520c532f2207ff84292d31c1f286d4",
    "room.json": "784cb02d681b555e38e2a514f1642fa6680a8c440c3f512eef15335f976f6b23",
    "index.html": "05d44fe30c1390c343f134ef95b6673b165c5f806e2d2e4f2f4d209ca31247b0",
-   "lessons/T-0050.json": "89bc8bd96cda537eaf333ad2461f94351ebf44cee5e286fe0f090e896d603d91",
+   "lessons/T-0050.json": "a1268729d8ccf71c855e935d1a934d293d3069b4d7411cee5d120df5e8b25755",
    "lessons/plan.json": "7045ee005d08008a2015742cf7c14a934954080a4c87a6206cfd8c8074b71afe",
-   "lessons/T-0046.json": "08691fd8de2cf9fa1eed7685b5a3ed87432062f352d381df54f3b3bdee8df78d",
-   "lessons/T-0045.json": "3848ca3d3ecb6c60ba12a1b5828a386e677f983269c14814843c126bc444a06d",
+   "lessons/T-0046.json": "ffa168e5f78f7050b2efc80f1655bb68f29cf211d0524dff9611bec3514bf5f9",
+   "lessons/T-0045.json": "eaab994545eb69c3efcd21d3ad91ba8457c3804810dfabbe99eef9d764e74001",
    "lessons/ladders.json": "4daf8ec649e02c6cbb17659cdaac5cbd1eec16e10c9933e7b97ba1f554ea986c",
    "lessons/T-0052.json": "4e39329ad68106235549fc9daccbce0817616e2d9f90546ef27f9f362c07de31",
-   "lessons/T-0048.json": "5ee1597316eeca2796b9ec97d112d5ebebdf060678299b8a3fbcf3bba8592f93",
+   "lessons/T-0048.json": "7221378fe8e85b6412313ba1924e3a3cd3dbaf3258d7dcb2a42165b74877cb4c",
    "lessons/T-0044.json": "25257dceb38cad5f36515408cd4aea1ab28ba114e9e952cbb89ba23f962aab0d",
-   "lessons/index.json": "f98c4120f5321fe18553395d0d5947c38c9a319b50c15359aacff2ae39d8a877",
+   "lessons/index.json": "049902dac511e1e2c45db9dc4c5ae4686d715b0a74ce68a2d99b567194afb1f6",
    "lessons/T-0051.json": "dfd07310194f37fe75e0f300f6ac5fd931edf8dddeb0169e4fd5ca42a9ff5010",
-   "lessons/T-0049.json": "907cdb0073970e3cca236b86c52356f3a268eb87dc3bf52b47b878e43cc8e25e",
-   "lessons/T-0047.json": "4e8552cec5b5f87bd1f61e68f7ea177c926d76442890835d1669112fa4eaef7d",
+   "lessons/T-0049.json": "06698976ba5ecb305b1fb5981880a37a638a006c19bc4e0f641e60ef7def9a0f",
+   "lessons/T-0047.json": "6daa59f69f74a129b7b3d528f8001dc573a333955d862f7f04d6c103e7ac379f",
    "shots/T-0051-after-check.png": "b63489282f5d3daaf2ce5f6fbeb8e4e2ca390d5ca8d115c958aab28c1cf52fc1",
    "shots/T-0051-after-teach.png": "6ce4fcbb80ac84e3563abf5669625f8fb4e9245055f120b9412b09f29c2b54f3",
    "shots/T-0045-after-check.png": "de162eafc0b38652b45493ebe667cc05a51b542eecc0014503b8afc853b0082c",
@@ -1102,6 +1102,7 @@
    "pics/microphone-on-stand-warm-light.webp": "7bbd60696726e45f15951e8195a8a77cc76effdfb886ba87eddd6fb4646a87de",
    "pics/t2c-old-yellow-paper.webp": "a2c0fb187db0c34cead2d449c3d5c7ef3e38f7e1440f3b0258010b7e215f005f",
    "pics/t2c-screwpile-lighthouse-legs.webp": "991f67523feabf107bc6a11e901bf82dccb97a163f6fa367a592526eab346072",
+   "pics/snowy-street-winter.webp": "1f8e2407bbf12c0ecc28ad301eaeaae725bb4dfeef1967ea8c878fddbe4496e4",
    "pics/wpara-avos-ubanim.webp": "05c245960aa486246773a23119e2f44549d8299ecf796b9149ab7752c05aa337",
    "pics/challah-on-shabbos-tray.webp": "0d3eca875443dbef8fb97540dcc617f95967aac816e6013c1cbafde45a0a2d01",
    "pics/g2-camp-c3p1.webp": "5d63171e2d1c924c48b70b529715767455562ba9e63fe8ce751672c0b373385a",

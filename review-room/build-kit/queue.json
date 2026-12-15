@@ -1399,7 +1399,7 @@
    "kind": "upgrade",
    "grade": "2",
    "title": "Retell It: the whole story and its lesson",
-   "status": "queued",
+   "status": "in progress (lane-u9, Grade 2 rewrite)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 9
   },
@@ -1456,7 +1456,7 @@
    "kind": "upgrade",
    "grade": "2",
    "title": "When Trouble Comes: how each boy responds",
-   "status": "queued",
+   "status": "in progress (lane-u9, Grade 2 rewrite)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 9
   },
@@ -1513,7 +1513,7 @@
    "kind": "upgrade",
    "grade": "2",
    "title": "How They See It: one event, different eyes",
-   "status": "queued",
+   "status": "in progress (lane-u9, Grade 2 rewrite)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 9
   },
@@ -1639,7 +1639,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "Literal or Not: words that mean what they say, and words that paint a picture",
-   "status": "done (reviewed); words room publish waits on batch 8",
+   "status": "done (reviewed, live in words)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 7
   },
@@ -1648,7 +1648,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "Similes and Metaphors: what picture words mean in a poem",
-   "status": "done (reviewed); words room publish waits on batch 8",
+   "status": "done (reviewed, live in words)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 7
   },
@@ -1657,7 +1657,7 @@
    "kind": "upgrade",
    "grade": "5",
    "title": "Figurative Language: what storm words mean and what they add",
-   "status": "in progress (lane-u8)",
+   "status": "done (reviewed, live in words)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 8
   },
@@ -1666,7 +1666,7 @@
    "kind": "upgrade",
    "grade": "6",
    "title": "Word Feelings and Tone: how strong words set the mood",
-   "status": "in progress (lane-u8)",
+   "status": "done (reviewed, live in words)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 8
   },
@@ -1675,7 +1675,7 @@
    "kind": "upgrade",
    "grade": "7",
    "title": "Word Choice and Sound: how words and sounds shape meaning and tone",
-   "status": "in progress (lane-u8)",
+   "status": "done (reviewed, live in words)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 8
   },
@@ -1684,7 +1684,7 @@
    "kind": "upgrade",
    "grade": "8",
    "title": "Irony, Word Play and Allusion: words that do two jobs",
-   "status": "in progress (lane-u8)",
+   "status": "done (reviewed, live in words)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 8
   }

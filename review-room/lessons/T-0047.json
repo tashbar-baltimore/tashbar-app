@@ -269,7 +269,7 @@
      "Big waves marched in long rows toward the lighthouse,",
      "it broke into a burst of white spray that flew up almost as high as the gallery."
     ],
-    "pickHint": "Who marches? Soldiers, in long lines. The waves act like them: personification. Read what each wave does at the legs.",
+    "pickHint": "Marching is step after step, never stopping. Read how the waves come, and what each one does at the legs.",
     "hint": "Tap how the waves come, or what each wave does at the iron legs.",
     "slot": "march",
     "fill": "strong lines",
@@ -285,7 +285,7 @@
      "proof": [
       "One after another, they filled the sky."
      ],
-     "hint": "Who marches? Soldiers, in long lines. Read how the clouds come."
+     "hint": "Marching is step after step, never stopping. Read how the clouds come."
     }
    }
   },
@@ -615,7 +615,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 4 (the classroom was an oven), 8 twins with two twins scenes, a build-the-because scene (what marched adds), hook cut to 30 words, a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest most of the time."
+   "15 Dec 2026: audit upgrade: review page from Grade 4 (the classroom was an oven), 8 twins with two twins scenes, a build-the-because scene (what marched adds), hook cut to 30 words, a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest most of the time.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }
