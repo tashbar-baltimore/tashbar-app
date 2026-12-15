@@ -105,6 +105,17 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       ok(await p.evaluate(id=>{ const h=window.__kriah.K.S.items[id].h; return h[h.length-1].mode==='page' && !h[h.length-1].ok; }, id), 'the slipped word comes back in practice');
       await p.click('.reward [data-go=home]');
     } else ok(/Not yet/.test(await p.textContent('.panel h2')), 'a page waits until he reads enough');
+    // solo: which picture? (peg review; a warm-up, never counted as reading)
+    const before2 = await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.items));
+    await p.click('[data-go=pegs]'); await p.waitForSelector('.pegq, .panel h2');
+    if (await p.$('.pegq')) {
+      ok((await p.$$('.pchoice')).length===3, 'he sees a letter and 3 memory pictures');
+      let sawLook=false; for (let k=0;k<3 && !(await p.$('.pchoice.right'));k++){ await p.click(`.pchoice:not([disabled]) >> nth=0`); await p.waitForTimeout(150); if(/Look again/.test(await p.textContent('.bhint'))) sawLook=true; }
+      ok(!!(await p.$('.pchoice.right')), 'tapping its picture lights it up'+(sawLook?', and a wrong one says which letter it is':''));
+      await snap('5e-pegs'); await p.waitForTimeout(1800);
+      ok(await p.evaluate(b=>JSON.stringify(window.__kriah.K.S.items)===b, before2), 'the picture game never counts as reading');
+      await p.click('.pegq [data-go=home]');
+    } else ok(/Not yet/.test(await p.textContent('.panel h2')), 'which picture? waits until he has met 3 letters');
     await p.click('[data-go=today]'); await p.waitForSelector('.big, .teach'); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
     // a mistake in daily practice: fix it now (picture or beats, 3 steps), and it comes back once later

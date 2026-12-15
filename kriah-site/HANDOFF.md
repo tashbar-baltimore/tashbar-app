@@ -68,7 +68,11 @@ alone and it tells him if he was right.
   Right words are not counted (no timing). Code Aleph books and the Kriyah comics come later.
 - Live since 2026-12-15 ~17:40 UTC with accounts, Google sign-in and recording (HoS gave github-deploy the
   Firebase Admin role, clicked Storage "Get started" and turned on Google).
-- NEXT: tracing roads for ש, ת and the sofis letters; peg review alone (part 5); then the HoS's layout pass.
+- **Tracing for all 27 letters**: roads for ש, ת, ך, ם, ן, ף, ץ drawn by hand in `tools/make-trace.js` (HAND), each
+  checked over its outline; the tracing box grows down for letters below the line.
+- **Which picture?** (solo peg review, part 5): a letter he has met shows big; he taps its memory picture from three
+  (look-alikes first); a wrong tap says which letter that picture is. Never counts as reading.
+- NEXT: hear-it-tap-it waits for the rebbe's recordings; then the HoS's layout pass; girls' wording and pictures.
 
 ## Next steps, in the HoS's order
 1. ~~Clear marking~~ (done) 2. ~~Gap report~~ (done) 4. ~~Game~~ (first version done)
