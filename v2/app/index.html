@@ -651,7 +651,7 @@ const FOOD = [[/pizza/i, 'pizza'], [/pretzel/i, 'pretzel'], [/apple/i, 'apple'],
  [/chip/i, 'chips'], [/sandwich/i, 'sandwich'], [/falafel|pita/i, 'falafel'], [/muffin/i, 'muffin'], [/donut|doughnut/i, 'donut'], [/milk/i, 'milk']];   /* picture order 10: one painted set:
  /pics/cn-food-pizza.webp /pics/cn-food-pretzel.webp /pics/cn-food-apple.webp /pics/cn-food-water.webp /pics/cn-food-icepop.webp /pics/cn-food-granola.webp /pics/cn-food-cookie.webp /pics/cn-food-bagel.webp /pics/cn-food-juice.webp /pics/cn-food-chips.webp /pics/cn-food-sandwich.webp /pics/cn-food-falafel.webp /pics/cn-food-muffin.webp /pics/cn-food-donut.webp /pics/cn-food-milk.webp /pics/cn-food-plate.webp */
 const foodPic = m => { if (m.pic && /^(https:|data:image)/.test(m.pic)) return m.pic; const f = FOOD.find(x => x[0].test(m.name)); return '/pics/cn-food-' + (f ? f[1] : 'plate') + '.webp'; };
-const usd = n => '$' + (Number(n) || 0).toFixed(2);
+const usd = n => (Number(n) < 0 ? '-$' : '$') + Math.abs(Number(n) || 0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});   /* $1,250.00 */
 const onum = id => { const d = String(id || '').replace(/\D/g, ''); return d ? d.slice(-3).padStart(3, '0') : String(id || '').slice(-3).toUpperCase(); };   /* a short order number, as on a real ticket */
 const stamp = () => new Date().toLocaleString([], {weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
 /* the shop sign over the counter */
@@ -1163,8 +1163,8 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 
 /* ---------- a boy's money rooms and Talk to my Rebbe (HoS 2026-12-14 audit: empty rooms). Same 1.0 server: stInfo, stBuy (Store.js),
    crStaffList, crSend (Classroom.js), sgMyDesk, sgShoutSeen (StaffNotes.js). The server sets every amount; nothing here pays money. ---------- */
-const d$ = c => '$' + (c / 100).toFixed(2), w$ = c => '$' + Math.round(c / 100).toLocaleString();
-const setMoney = v => { if (typeof v !== 'number') return; boy.money = v; const m = $('#money'); m.hidden = false; m.querySelector('span').textContent = '$' + v.toFixed(2); };
+const d$ = c => usd(c / 100), w$ = c => '$' + Math.round(c / 100).toLocaleString();
+const setMoney = v => { if (typeof v !== 'number') return; boy.money = v; const m = $('#money'); m.hidden = false; m.querySelector('span').textContent = usd(v); };
 const DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 async function kidRoom(title, lead, draw, onClick, o = {}) {
  const t = toolCard(title, lead, o), body = t.querySelector('.tbody'); t.querySelector('.tcard').classList.add('wide');
@@ -1288,7 +1288,7 @@ function hello() { const h = new Date().getHours(); return h < 12 ? 'Good mornin
 function enter(b) {
  boy = b; document.body.classList.toggle('locked', !!b.cls); $('#signin-ui').hidden = true; $('#home').hidden = false;
  $('#hi').textContent = hello(); $('#who').textContent = String(b.name || '').trim().split(/\s+/)[0] || 'Welcome';
- const m = $('#money'); if (typeof b.money === 'number') { m.hidden = false; m.querySelector('span').textContent = '$' + b.money.toFixed(2); } else m.hidden = true;
+ const m = $('#money'); if (typeof b.money === 'number') { m.hidden = false; m.querySelector('span').textContent = usd(b.money); } else m.hidden = true;
  $('#t-name').textContent = b.today ? b.today.name : 'Coming to 2.0';
  $('#t-sub').textContent = b.today ? b.today.sub : 'Your lessons move in as they are approved.';
  loadLessons().then(() => { if (boy === b) setToday(); });
