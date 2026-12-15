@@ -28,7 +28,7 @@
       say: 'Slip: ' + txt(s) + '. Round ' + v + ' first.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
     reas: function () { var s = slip(1), off = R(0, 1), ans = off ? s.exact + PV.pick([-1, 1]) * PV.pick([200, 300, 400]) : s.exact; if (ans <= 0) { ans = s.exact; off = 0; }
       return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Reasonable?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
-        opts: ['Reasonable: close to the estimate', 'Not reasonable: count again'], right: off, n: off ? 'not reasonable' : 'reasonable', short: 'reas ' + txt(s),
+        opts: ['Reasonable: it is close', 'Not reasonable: too far'], right: off, n: off ? 'not reasonable' : 'reasonable', short: 'reas ' + txt(s),
         why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'far from it: <b>count again</b>.' : 'close: <b>reasonable</b>.') }; },
     again: function () { var cards = [], find = [];
       for (var i = 0; i < 6; i++) { var s = slip(1, i % 2 ? '−' : '+'), off = i % 3 === 0 || i === 4, ans = off ? s.exact + (s.exact > 400 ? -1 : 1) * PV.pick([200, 300]) : s.exact, c = txt(s) + ' = ' + ans;
@@ -103,7 +103,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Chaim estimated 538 − 207 as 400. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.chaim + '" alt="Chaim" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">538 − 207 ≈ 400 ?</div></div>',
-      opts: ['538 rounds to 500, not 600.', 'He should add.', '207 rounds to 300.'], right: 0, n: '500',
+      opts: ['538 rounds to 500, not 600.', 'He should add, not take away.', '207 rounds to 300, not 200.'], right: 0, n: '500',
       why: 'The tens digit of 538 is 3: round down to 500. 500 − 200 = 300.', pay: 'Round down to 500!' }, 'learn', function () {
       var it = I.build({ a: 538, b: 207, op: '−', ra: 500, rb: 200, est: 300, unit: 'hundred' }); it.say = 'Fix it. Build the estimate.'; PV.ask(sc, it, 'learn', PV.go);
     });
