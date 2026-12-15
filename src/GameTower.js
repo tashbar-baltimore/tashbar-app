@@ -400,9 +400,13 @@ var GT_BUILD = (function () {
     var out = [];
     GT_VERBS.forEach(function (x, i) {
       var p = x.split('|'), v = p[0], o = p[1], n = GT_NAMES[i % GT_NAMES.length], m = GT_NAMES[(i + 3) % GT_NAMES.length];
-      out.push(['end', 'Yesterday, ' + n + ' ' + v + '_ ' + o + '.', v, '-ed', '-s', '-ing']);
-      out.push(['end', 'Right now, ' + m + ' is ' + v + '_ ' + o + '.', v, '-ing', '-s', '-ed']);
-      out.push(['end', n + ' ' + v + '_ ' + o + ', and so does ' + m + '.', v, '-s', '-ed', '-ing']);
+      /* review 8: more sentence shapes, each one only one tense can fit (never "Every day, Eli walked", which is also right) */
+      var ed = ['Yesterday, ' + n + ' ' + v + '_ ' + o + '.', 'Last week, ' + n + ' ' + v + '_ ' + o + '.', n + ' ' + v + '_ ' + o + ' an hour ago.'][i % 3];
+      var ing = ['Right now, ' + m + ' is ' + v + '_ ' + o + '.', 'Look! ' + m + ' is ' + v + '_ ' + o + '.', n + ' and ' + m + ' are ' + v + '_ ' + o + ' now.'][(i + 1) % 3];
+      var es = [n + ' ' + v + '_ ' + o + ', and so does ' + m + '.', n + ' ' + v + '_ ' + o + '. He does it every day.'][i % 2];
+      out.push(['end', ed, v, '-ed', '-s', '-ing']);
+      out.push(['end', ing, v, '-ing', '-s', '-ed']);
+      out.push(['end', es, v, '-s', '-ed', '-ing']);
       var e = E[i % 3]; out.push(['endw', v + e.slice(1), v, e].concat(E.filter(function (y) { return y !== e; })));
     });
     GT_NOUNS.forEach(function (w, i) { out.push(['end', (i % 2 ? 'I see three ' : 'There are two ') + w + '_ here.', w, '-s', '-ed', '-ing']); });

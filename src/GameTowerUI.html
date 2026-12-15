@@ -651,9 +651,18 @@
     choices: choices,
     ramp: function (lv, stones, items) {   /* review 6: the same word never comes back within 5 locks ("too" 3 times in 8); the lock he missed still comes back (the core's miss list) */
       var wordOf = function (l, d) { var n = N({ lv: l, op: opOf(l), d: d }), k = AT[n.op]; return String(n.op === 'end' || n.op === 'endw' ? n.d[1] : k == null ? '' : n.d[k]).toLowerCase(); };   /* an ending lock's word is its plain word (jump), not the ending */
-      var R = (window.TLGAME.state() || {}).round, recent = ((R && R.answers) || []).slice(-5).map(function (x) { return wordOf(x.lv, x.d); });
+      var R = (window.TLGAME.state() || {}).round, ans = (R && R.answers) || [], recent = ans.slice(-8).map(function (x) { return wordOf(x.lv, x.d); });
       var fresh = items.filter(function (d) { return recent.indexOf(wordOf(lv, d)) < 0; });
-      return fresh.length >= 4 ? fresh : null; },
+      if (fresh.length < 4) fresh = items;
+      /* review 8: a sentence's shape is its kind and right ending plus its first word; never the same shape twice running, never one ending 3 times running */
+      var shape = function (l, d) { var n = N({ lv: l, op: opOf(l), d: d }); return n.op + (n.op === 'end' ? n.d[2] + String(n.d[0]).split(' ')[0] : ''); };
+      var endOf = function (l, d) { var n = N({ lv: l, op: opOf(l), d: d }); return n.op === 'end' || n.op === 'endw' ? n.d[2] : ''; };
+      var keep = function (list, f) { var k = list.filter(f); return k.length >= 2 ? k : list; };
+      if (ans.length) { var la = ans[ans.length - 1]; fresh = keep(fresh, function (d) { return shape(lv, d) !== shape(la.lv, la.d); }); }
+      if (ans.length >= 2) { var e1 = endOf(ans[ans.length - 1].lv, ans[ans.length - 1].d), e2 = endOf(ans[ans.length - 2].lv, ans[ans.length - 2].d); if (e1 && e1 === e2) fresh = keep(fresh, function (d) { return endOf(lv, d) !== e1; }); }
+      /* review 8: the first 3 locks are calm wins: Yesterday, then Right now, then Yesterday */
+      if (ans.length < 3) { var w0 = ['Yesterday,', 'Right', 'Yesterday,'][ans.length]; fresh = keep(fresh, function (d) { var n = N({ lv: lv, op: opOf(lv), d: d }); return n.op === 'end' && String(n.d[0]).split(' ')[0] === w0; }); }
+      return fresh; },
     show: show,
     missSay: missSay,
     howTo: howTo,
