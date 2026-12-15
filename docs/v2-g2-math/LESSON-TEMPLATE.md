@@ -50,4 +50,6 @@ Every 2.0 math lesson is built this way, on the shared engine `v2/app/g2-math/pv
 1. `G2ONLY=<id>` with `v2/tests/g2-math-pv.js`: Done at 1366 and at 390 with misses, no page errors, nothing too wide.
 2. Look at the screens at 1366x768 and 390 (pictures stay out of the project).
 3. Go down STANDARD.md and LESSON-STAGE.md section 0 line by line; say with the link what it still fails.
-4. HANDOFF.md, commit, push. No pull request unless asked; nothing goes live until the HoS has seen it.
+4. `MATH_ONLY=<page> node v2/tests/math-status.js`: writes its line in docs/v2-math/STATUS.md. Only this script can call a lesson "PREVIEW READY" (test kit 0 FAILs, a fresh reviewer's line in REVIEWS.json on the same version, the right answer not the longest choice in more than a third of the questions; docs/v2-math/REVIEW-HOW.md). Never write "ready" by hand; the look page shows the label from STATUS.json.
+5. A tap kind never gives the same task twice in a row on a retry (vary it, e.g. `nextOf`), or the boy sees the same screen again.
+6. HANDOFF.md, commit, push. No pull request unless asked; nothing goes live until the HoS has seen it.
