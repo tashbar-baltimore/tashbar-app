@@ -1,5 +1,5 @@
 /* 2.0 TEST: Snowline 2.0 (v2/app/games/snowline/), the phonics game, played as a made-up boy.
-   1. The bank: 68 levels in ladder order (A1..L7), 400+ items, every item's key is one of its gates, no two gates alike, 2-3 gates,
+   1. The bank (and its WHY): 68 levels in ladder order (A1..L7), 400+ items, every item's key is one of its gates, no two gates alike, 2-3 gates,
       every item has a prompt, a WHY and a "How to do it" (the lesson's words).
    2. The page: builds v2/, plays the opening and one run of 20 gates at 1366x768 with 2 misses on purpose and the first 4 gates at
       390x844. Checks: no page errors; the judge decides (the page never holds the key); a miss shows the WHY card and the gate comes
@@ -24,6 +24,11 @@ module.exports = async function (browser) {
       const p = H.prompt(it), h = H.howTo(it); if (!p.say || !p.html || !H.why(it, a) || !H.missSay(it, a) || !h.steps.length) bad.push(l.id + '#' + i + ' help');
       if ('right' in it || 'key' in it) bad.push(l.id + '#' + i + ' the screen item holds the key'); });
   });
+  /* the WHY teaches the lesson's rule: chop's sound line matches its key; L3 keeps the y after a vowel; a sound line only where it is sure */
+  B.levels.forEach(l => l.items.forEach((d, i) => { const it = B.item(l.id, i), a = B.judge(l.id, i, '').right;
+    if (it.kind === 'chop' && /·/.test(H.why(it, a)) && H.sounds(it.word).filter(x => x !== '(e)').length !== Number(a)) bad.push(l.id + '#' + i + ' chop sound line does not match ' + a);
+    if (/^(read|spell)$/.test(it.kind) && /·/.test(H.why(it, a)) && !H.safe(a, l.id)) bad.push(l.id + '#' + i + ' sound line on a word the splitter is not sure of'); }));
+  if (!/Keep the y/.test(H.howTo(B.item('L3', 0)).steps.join(' '))) bad.push('L3 How to do it never says to keep the y after a vowel');
   if (n < 400) out.fails.push('Snowline bank: only ' + n + ' items (want 400+)');
   if (bad.length) out.fails.push('Snowline bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Snowline bank: 68 levels in order, ' + n + ' items, every key on a gate, help for every item');
   if (!browser) return out;
@@ -32,7 +37,7 @@ module.exports = async function (browser) {
   try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
   catch (e) { out.fails.push('Snowline: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
   const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary' };
-  async function play(w, h, gates, miss) {
+  async function play(w, h, gates, miss, wait) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
@@ -53,6 +58,10 @@ module.exports = async function (browser) {
         const words = await pg.evaluate(() => window.__snow.W.stats().gates), right = B.judge(s.cur.lv, s.cur.i, '').right;
         let lane = words.indexOf(right); const m = !s.again && miss.indexOf(g) >= 0; if (m) { lane = (lane + 1) % words.length; missed++; } else rightN++;
         const seq0 = await pg.evaluate(() => window.__snow.state().seq);
+        if (wait && g === 0) {   /* he does not choose for 40 s: the skier waits in front of the gates, they never go away */
+          await pg.waitForTimeout(40000);
+          if (!await pg.evaluate(() => window.__snow.W.gatesUp())) out.fails.push('Snowline ' + tag + ': the gates went away while he waited (the run would freeze)');
+        }
         await pg.keyboard.press(String(lane + 1));
         if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#skion'); }
         else await pg.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, seq0, { timeout: 30000 });
@@ -74,7 +83,7 @@ module.exports = async function (browser) {
     await ctx.close();
   }
   await play(1366, 768, 40, [2, 9]);
-  await play(390, 844, 4, [1]);
+  await play(390, 844, 4, [1], true);
   return out;
 };
 if (require.main === module) (async () => {

@@ -10,11 +10,10 @@ Owner: https://claude.ai/code/session_01JPKZXHA4JbUQbAHYejfM1E · claim `claude/
 - 2.0's own copies of `GLTFLoader.js` and `BufferGeometryUtils.js` in `v2/app/lib/` (two example paths in a comment renamed so `v2/build.js` does not read them as art).
 
 ## NEXT (exact next step first)
-1. Look at the phone size (390x844) and every slope's mood (`window.__snow.start('C1')` etc.); fix what looks wrong.
+1. Review 1 is in and its fixes 1-8 are done (`docs/v2-all/reviews/snowline.md`). NEXT: excitement and feel (points 3-4): things to steer around between gates (snow mounds, flags; steering is the move, a bump costs speed, not money), one chapter challenge per slope (look in `MOODS` in world.js), steady speed when he chooses early, gate words bigger on a phone.
 2. G6: 5-minute random tapping, CPU slowed 4x, 10 runs clean.
-3. A fresh reviewer (a helper that did not write it) with G0-G8 and the 9 points; fix to all 5s (G8).
-4. Picture order SNOW2-PICS-1 SENT 2026-12-15: when the pictures arrive, check them against the order, add to art/ (original, webp, catalog row) and put the panorama behind the slope (replace the far peaks). Recorded sounds: 1.0 order 1 (`docs/games/orders/G-E2-sounds.md` on `claude/work-game-G-E2-1`).
-3b. Fresh reviewer started 2026-12-15 (G0-G8 scores); its table and fixes go in `docs/v2-all/reviews/snowline.md`.
+3. A second fresh reviewer on the fixed version; fix to all 5s (G8).
+4. Picture order SNOW2-PICS-1 SENT 2026-12-15: when the pictures arrive, check them against the order, add to art/ (original, webp, catalog row) and put the panorama behind the slope (replace the far peaks). Recorded sounds: 1.0 order 1 (`docs/games/orders/G-E2-sounds.md` on `claude/work-game-G-E2-1`); clips let a boy with no device voice play the ~1,200 heard items.
 5. Placement: start a boy at his own rung (src/Placement.js) instead of A1 when 2.0 is wired to the school server; the judge then moves to the server (src/GameCore.js style) so money is real.
 6. The handoff: `/games/snowline/?lv=<level id>` or `?skill=<rung id>` opens that level's run directly (built 2026-12-15); the 2.0 lesson player must link to it when a phonics lesson is done.
 

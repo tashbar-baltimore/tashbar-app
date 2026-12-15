@@ -225,7 +225,7 @@ export async function createWorld(canvas, opt) {
   }
 
   /* ---------- the run: speed, steering, the camera ---------- */
-  const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false };
+  const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false, stumble: 0 };
   let onPass = null, onNear = null;
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = camera.aspect < 0.8 ? 70 : camera.aspect < 1.2 ? 60 : 50; camera.updateProjectionMatrix(); }
@@ -259,6 +259,7 @@ export async function createWorld(canvas, opt) {
     skMat.map = st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
     const img = skMat.map.image, asp = img && img.width ? img.width / img.height : 0.6, hgt = st.tuck ? 1.45 : 1.75;
     const gy = H(st.x, Tr); skier.scale.set(hgt * asp, hgt, 1); skier.position.set(st.x, gy + hgt / 2 - 0.05 + Math.sin(st.t * 7) * 0.015, 0);
+    if (st.stumble > 0) { st.stumble = Math.max(0, st.stumble - dt * 0.9); const k = st.stumble; skier.rotation.z = Math.sin(k * 14) * 0.5 * k; skier.position.y -= 0.35 * Math.sin(k * Math.PI); } else skier.rotation.z = 0;
     shadow.position.set(st.x + 0.25, gy + 0.03, 0.2);
     if (Math.abs(st.vx) > 1.2 && st.speed > 3 && Math.random() < 0.6) puff(st.x, gy, 0.5, 2, 0.6, -Math.sign(st.vx));
     /* tracks */
@@ -271,13 +272,13 @@ export async function createWorld(canvas, opt) {
     /* gates */
     if (G) {
       const z = -(G.s - Tr), d = G.s - Tr; G.grp.position.z = z;
-      G.gates.forEach(g => { g.g.position.y = H(g.x, G.s); if (M.night && G.right < 0) { const b = Math.max(0.25, Math.min(1, 2.2 - d / 30));   /* the lantern run: each board glows in as he comes near, readable when he may choose */ g.bm.color.setScalar(b); } });
+      G.gates.forEach(g => { g.g.position.y = H(g.x, G.s); g.g.visible = d > -3;   /* gone before the camera reaches it */ if (M.night && G.right < 0) { const b = Math.max(0.25, Math.min(1, 2.2 - d / 30));   /* the lantern run: each board glows in as he comes near, readable when he may choose */ g.bm.color.setScalar(b); } });
       if (G.ok === false && G.right >= 0) { const g = G.gates[G.right]; const k = 1 + Math.sin(st.t * 10) * 0.06; g.board.scale.set(k, k, 1); }
       if (onNear && !G.near && d < (camera.aspect < 0.8 ? 24 : 36)) { G.near = true; onNear(); }
       if (!G.passed && G.chosen >= 0 && d < 0.4) {
         G.passed = true; const g = G.gates[G.chosen];
         if (G.ok) { plantPole(g.x + BW / 2 + 0.3, G.s - 0.2); puff(st.x, gy, 0, 26, 1.4, 0); sparkle(g.x, gy + 2.6, z); }
-        else { puff(st.x, gy, 0, 12, 0.6, 0); }
+        else { puff(st.x, gy, 0, 40, 1.6, 0); st.stumble = 1; }   /* a miss: a real tumble in a burst of snow */
         if (onPass) onPass(G.ok);
       }
       if (d < -14) clearGates();
@@ -307,7 +308,7 @@ export async function createWorld(canvas, opt) {
     setMood, spawnGates,
     ride(on) { st.ride = !!on; },
     tuck(on) { st.tuck = !!on; },
-    pause(on) { st.paused = !!on; },
+    pause(on) { st.paused = !!on; }, isPaused() { return st.paused; },
     speed(v) { st.want = v; },
     gold(on) { goldPoles = !!on; },
     lanterns(on) { lanternsOn = !!on; props.forEach(p => { if (p.kind === 'lan') p.on = !!M.lan || lanternsOn; }); },
