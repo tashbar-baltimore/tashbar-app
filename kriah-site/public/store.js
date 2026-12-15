@@ -61,66 +61,69 @@ function LocalStore(){
   };
 }
 
-/* ---------- cloud mode (Firebase compat SDK) ---------- */
-function CloudStore(firebase, config){
-  const app = firebase.initializeApp(config), auth = firebase.auth(), fs = firebase.firestore(), st = firebase.storage();
-  const FV = firebase.firestore.FieldValue;
-  if(config.emulator){ auth.useEmulator('http://127.0.0.1:9099'); fs.useEmulator('127.0.0.1', 8085); st.useEmulator('127.0.0.1', 9199); } // tests only
-  let me = null, readyP = new Promise(res=>{ const off=auth.onAuthStateChanged(u=>{ setMe(u); off(); res(me); }); });
+/* ---------- cloud mode (Firebase modular SDK, loaded by index.html into window.KriahFB) ----------
+   Its own database ("kriyah") and its own recordings bucket inside the school's Firebase project. */
+function CloudStore(F, config){
+  const app = F.initializeApp(config, 'kriyah'), auth = F.getAuth(app);
+  const fs = config.database ? F.getFirestore(app, config.database) : F.getFirestore(app);
+  const st = config.bucket ? F.getStorage(app, 'gs://' + config.bucket) : F.getStorage(app);
+  const TS = () => F.serverTimestamp();
+  if(config.emulator){ F.connectAuthEmulator(auth, 'http://127.0.0.1:9099', {disableWarnings:true}); F.connectFirestoreEmulator(fs, '127.0.0.1', 8085); F.connectStorageEmulator(st, '127.0.0.1', 9199); } // tests only
+  let me = null, readyP = new Promise(res=>{ const off=F.onAuthStateChanged(auth, u=>{ setMe(u); off(); res(me); }); });
   function setMe(u){ me = u ? {uid:u.uid, name:u.displayName||u.email||'Signed in', email:u.email} : null; }
-  auth.onAuthStateChanged(setMe);
+  F.onAuthStateChanged(auth, setMe);
   const need = () => { if(!me) throw new Error('Please sign in first.'); return me.uid; };
-  const boyRef = bid => fs.collection('boys').doc(bid);
-  const stateRef = bid => boyRef(bid).collection('state').doc('main');
+  const col = n => F.collection(fs, n);
+  const boyRef = bid => F.doc(fs, 'boys', bid);
+  const stateRef = bid => F.doc(fs, 'boys', bid, 'state', 'main');
   const row = d => Object.assign({id:d.id}, d.data());
   const nice = e => { const m={ 'auth/invalid-credential':'That email and password do not match.', 'auth/wrong-password':'That email and password do not match.',
       'auth/user-not-found':'No account with that email yet. Tap "Make an account".', 'auth/email-already-in-use':'That email already has an account. Tap "Sign in".',
       'auth/weak-password':'Use a password of at least 8 letters and numbers.', 'auth/invalid-email':'Check the email address.',
-      'auth/popup-closed-by-user':'The Google window was closed.', 'permission-denied':'This account is not allowed to do that.' };
+      'auth/popup-closed-by-user':'The Google window was closed.', 'auth/operation-not-allowed':'That way of signing in is not turned on yet. Use email and password.', 'permission-denied':'This account is not allowed to do that.' };
     return new Error(m[e && e.code] || (e && e.message) || 'Something went wrong. Try again.'); };
   const wrap = f => async (...a) => { try{ return await f(...a); }catch(e){ throw nice(e); } };
+  const list = async q => (await F.getDocs(q)).docs.map(row);
   return {
     mode:'cloud',
     ready(){ return readyP; }, user(){ return me; },
-    onUser(cb){ auth.onAuthStateChanged(u=>{ setMe(u); cb(me); }); },
-    signIn: wrap(async (email,pw)=>{ await auth.signInWithEmailAndPassword(email.trim(), pw); }),
-    signUp: wrap(async (email,pw)=>{ if(String(pw).length<8) throw {code:'auth/weak-password'}; await auth.createUserWithEmailAndPassword(email.trim(), pw); }),
-    google: wrap(async ()=>{ await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }),
-    resetPassword: wrap(async email=>{ await auth.sendPasswordResetEmail(email.trim()); }),
-    signOut: wrap(async ()=>{ await auth.signOut(); }),
-    boys: wrap(async ()=>{ const uid=need(); const q=await fs.collection('boys').where('guardians','array-contains',uid).get();
-      return q.docs.map(row).sort((a,b)=>a.name.localeCompare(b.name)); }),
+    onUser(cb){ F.onAuthStateChanged(auth, u=>{ setMe(u); cb(me); }); },
+    signIn: wrap(async (email,pw)=>{ await F.signInWithEmailAndPassword(auth, email.trim(), pw); }),
+    signUp: wrap(async (email,pw)=>{ if(String(pw).length<8) throw {code:'auth/weak-password'}; await F.createUserWithEmailAndPassword(auth, email.trim(), pw); }),
+    google: wrap(async ()=>{ await F.signInWithPopup(auth, new F.GoogleAuthProvider()); }),
+    resetPassword: wrap(async email=>{ await F.sendPasswordResetEmail(auth, email.trim()); }),
+    signOut: wrap(async ()=>{ await F.signOut(auth); }),
+    boys: wrap(async ()=>{ const uid=need(); return (await list(F.query(col('boys'), F.where('guardians','array-contains',uid)))).sort((a,b)=>a.name.localeCompare(b.name)); }),
     addBoy: wrap(async name=>{ const uid=need(); name=cleanName(name); if(!name) throw new Error('Type his first name.');
-      const ref=fs.collection('boys').doc(); const b={name, guardians:[uid], classId:null, classCode:null, className:null, summary:null, created:FV.serverTimestamp()};
-      await ref.set(b); return Object.assign({id:ref.id}, b); }),
-    removeBoy: wrap(async bid=>{ need(); await stateRef(bid).delete(); await boyRef(bid).delete(); }),
-    getState: wrap(async bid=>{ need(); const d=await stateRef(bid).get(); return unpack(d.exists ? d.data().S : null); }),
-    putState: wrap(async (bid,S)=>{ need(); await stateRef(bid).set({S:pack(S), updated:FV.serverTimestamp()}); }),
-    putSummary: wrap(async (bid,sum)=>{ need(); await boyRef(bid).update({summary:sum}); }),
+      const ref=F.doc(col('boys')); const b={name, guardians:[uid], classId:null, classCode:null, className:null, summary:null, created:TS()};
+      await F.setDoc(ref, b); return Object.assign({id:ref.id}, b); }),
+    removeBoy: wrap(async bid=>{ need(); await F.deleteDoc(stateRef(bid)); await F.deleteDoc(boyRef(bid)); }),
+    getState: wrap(async bid=>{ need(); const d=await F.getDoc(stateRef(bid)); return unpack(d.exists() ? d.data().S : null); }),
+    putState: wrap(async (bid,S)=>{ need(); await F.setDoc(stateRef(bid), {S:pack(S), updated:TS()}); }),
+    putSummary: wrap(async (bid,sum)=>{ need(); await F.updateDoc(boyRef(bid), {summary:sum}); }),
     joinClass: wrap(async (bid,code)=>{ need(); code=cleanCode(code);
-      const c=await fs.collection('joinCodes').doc(code||'-').get(); if(!c.exists) throw new Error('That class code was not found. Check it with his rebbe.');
-      const className=c.data().className||'his class'; await boyRef(bid).update({classId:c.data().classId, classCode:code, className}); return className; }),
-    leaveClass: wrap(async bid=>{ need(); await boyRef(bid).update({classId:null, classCode:null, className:null}); }),
-    classes: wrap(async ()=>{ const uid=need(); const q=await fs.collection('classes').where('rebbes','array-contains',uid).get();
-      return q.docs.map(row).sort((a,b)=>a.name.localeCompare(b.name)); }),
+      const c=await F.getDoc(F.doc(fs, 'joinCodes', code||'-')); if(!c.exists()) throw new Error('That class code was not found. Check it with his rebbe.');
+      const className=c.data().className||'his class'; await F.updateDoc(boyRef(bid), {classId:c.data().classId, classCode:code, className}); return className; }),
+    leaveClass: wrap(async bid=>{ need(); await F.updateDoc(boyRef(bid), {classId:null, classCode:null, className:null}); }),
+    classes: wrap(async ()=>{ const uid=need(); return (await list(F.query(col('classes'), F.where('rebbes','array-contains',uid)))).sort((a,b)=>a.name.localeCompare(b.name)); }),
     addClass: wrap(async name=>{ const uid=need(); name=cleanName(name); if(!name) throw new Error('Type a name for the class.');
-      const ref=fs.collection('classes').doc();
-      for(let tries=0; tries<5; tries++){ const code=newCode(), cref=fs.collection('joinCodes').doc(code);
-        try{ await fs.runTransaction(async t=>{ const ex=await t.get(cref); if(ex.exists) throw {retry:true};
-            t.set(ref,{name, code, rebbes:[uid], created:FV.serverTimestamp()}); t.set(cref,{classId:ref.id, className:name, owner:uid}); });
+      const ref=F.doc(col('classes'));
+      for(let tries=0; tries<5; tries++){ const code=newCode(), cref=F.doc(fs, 'joinCodes', code);
+        try{ await F.runTransaction(fs, async t=>{ const ex=await t.get(cref); if(ex.exists()) throw {retry:true};
+            t.set(ref,{name, code, rebbes:[uid], created:TS()}); t.set(cref,{classId:ref.id, className:name, owner:uid}); });
           return {id:ref.id, name, code, rebbes:[uid]};
         }catch(e){ if(!(e&&e.retry)) throw e; } }
       throw new Error('Try again.'); }),
-    classBoys: wrap(async cid=>{ need(); const q=await fs.collection('boys').where('classId','==',cid).get(); return q.docs.map(row); }),
+    classBoys: wrap(async cid=>{ need(); return list(F.query(col('boys'), F.where('classId','==',cid))); }),
     /* recordings: everyone who signs in agrees. Saved with NO child or account on them:
        only the item, what he should say, and the adult's mark. Nobody can read them back from the app. */
-    addClip: wrap(async c=>{ need(); const ref=fs.collection('clips').doc(), path='clips/'+ref.id+(c.type==='audio/mp4'?'.m4a':'.webm');
-      await st.ref(path).put(c.blob, {contentType:c.type});
-      await ref.set({item:c.item, say:c.say, step:c.step, mark:c.mark||null, ms:c.ms|0, type:c.type, path, at:FV.serverTimestamp()}); })
+    addClip: wrap(async c=>{ need(); const ref=F.doc(col('clips')), path='clips/'+ref.id+(c.type==='audio/mp4'?'.m4a':'.webm');
+      await F.uploadBytes(F.ref(st, path), c.blob, {contentType:c.type});
+      await F.setDoc(ref, {item:c.item, say:c.say, step:c.step, mark:c.mark||null, ms:c.ms|0, type:c.type, path, at:TS()}); })
   };
 }
 
 const cfg = root.KRIAH_FIREBASE;
-root.KriahStore = (cfg && root.firebase) ? CloudStore(root.firebase, cfg) : (typeof localStorage!=='undefined' ? LocalStore() : null);
+root.KriahStore = (cfg && root.KriahFB) ? CloudStore(root.KriahFB, cfg) : (typeof localStorage!=='undefined' ? LocalStore() : null);
 root.KriahStoreTools = {pack, unpack, newCode, cleanCode, cleanName};
 })(typeof self !== 'undefined' ? self : this);

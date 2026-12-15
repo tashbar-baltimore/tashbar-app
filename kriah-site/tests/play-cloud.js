@@ -1,9 +1,9 @@
 // Plays the signed-in site against the Firebase emulators (auth + Firestore):
-//   npx firebase emulators:exec --only firestore,auth --project demo-kriah "node tests/play-cloud.js"
+//   npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
 // Parent and rebbe are two separate made-up accounts in two browsers.
 const {chromium} = require('playwright'); const path = require('path'), http = require('http'), fs = require('fs');
 const root = path.join(__dirname, '..', 'public'), types = {'.html':'text/html','.js':'text/javascript','.css':'text/css'};
-const cfg = 'window.KRIAH_FIREBASE={apiKey:"demo-key",authDomain:"demo-kriah.firebaseapp.com",projectId:"demo-kriah",storageBucket:"demo-kriah.appspot.com",emulator:true};';
+const cfg = 'window.KRIAH_FIREBASE={apiKey:"demo-key",authDomain:"demo-kriah.firebaseapp.com",projectId:"demo-kriah",storageBucket:"demo-kriah.appspot.com",database:"kriyah",bucket:"demo-kriah-kriyah",emulator:true};';
 const srv = http.createServer((q,r)=>{ const u=q.url.split('?')[0]; if(u==='/config.js'){ r.writeHead(200,{'content-type':'text/javascript'}); return r.end(cfg); }
   const f=path.join(root, u==='/'?'index.html':u); if(!f.startsWith(root)||!fs.existsSync(f)){ r.writeHead(404); return r.end(); }
   r.writeHead(200,{'content-type':types[path.extname(f)]||'text/plain'}); fs.createReadStream(f).pipe(r); });
@@ -36,7 +36,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   for (let n=0; n<6; n++) { if (await P.$('#fixdone')) { await P.click('#fixdone'); continue; } if (await P.$('#tdone')) { await P.click('#tdone'); continue; } if(!await P.$('[data-a=RIGHT]')) break; await P.waitForTimeout(700); sawDot = sawDot || !!(await P.$('.recdot')); await P.click(n===3?'[data-a=STUCK]':'[data-a=RIGHT]'); }
   ok(sawDot, 'a Recording sign shows while he practices');
   await P.waitForTimeout(3000);
-  const res = await (await fetch('http://127.0.0.1:8085/v1/projects/demo-kriah/databases/(default)/documents/clips?pageSize=50', {headers:{Authorization:'Bearer owner'}})).json();
+  const res = await (await fetch('http://127.0.0.1:8085/v1/projects/demo-kriah/databases/kriyah/documents/clips?pageSize=50', {headers:{Authorization:'Bearer owner'}})).json();
   const docs = res.documents || []; ok(docs.length >= 2, docs.length+' recordings saved on the server');
   const keys = [...new Set(docs.flatMap(d=>Object.keys(d.fields)))].sort().join(',');
   ok(keys === 'at,item,mark,ms,path,say,step,type', 'recordings carry no name, account or class ('+keys+')');

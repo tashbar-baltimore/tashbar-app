@@ -1,0 +1,119 @@
+name: kriyah
+# KRIYAH KINGDOM (kriah-site/): its OWN website https://kriyah-kingdom.web.app, inside the school's Firebase project,
+# with its OWN database ("kriyah") and its OWN recordings bucket. It never touches 1.0's database, 2.0 or Keser.
+# (HoS 2026-12-15: "School's Firebase ... I set it all up through an automatic GitHub step; no clicks for you.")
+#   1. setup  (safe to run again; it only makes what is missing):
+#      - the Firestore database "kriyah" (us-east4) and the recordings bucket, linked to Firebase;
+#      - their privacy rules (kriah-site/firestore.rules and storage.rules), for these two only;
+#      - email sign-in turned on, and the site's address allowed to sign in;
+#      - a Firebase web app "Kriyah Kingdom" (its settings are not secret: every web page shows them).
+#   2. publish: builds kriah-site/public (art from the shared library, config.js from the web app) and puts it live.
+# Started by auto-publish after a pull request that changes kriah-site/ is merged, or by hand: Actions -> kriyah -> Run workflow.
+on:
+  workflow_dispatch:
+concurrency: { group: kriyah, cancel-in-progress: false }
+permissions:
+  contents: read
+  id-token: write
+env:
+  PROJECT: tashbar-learning-live
+  SITE: kriyah-kingdom
+  DB: kriyah
+  BUCKET: tashbar-learning-live-kriyah
+  LOCATION: us-east4
+  WIF_PROVIDER: projects/594290752127/locations/global/workloadIdentityPools/github/providers/tashbar-app
+  DEPLOY_SA: github-deploy@tashbar-learning-live.iam.gserviceaccount.com
+jobs:
+  kriyah:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Sign in to Google (keyless, short-lived)
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DEPLOY_SA }}
+          token_format: access_token
+          access_token_lifetime: 1800s
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Make the database "kriyah" (if it is not there yet)
+        run: |
+          if gcloud firestore databases describe --database="$DB" --project="$PROJECT" >/dev/null 2>&1; then echo "The $DB database is already there."
+          else gcloud firestore databases create --database="$DB" --location="$LOCATION" --type=firestore-native --project="$PROJECT" --quiet && echo "Made the $DB database."; fi
+
+      - name: Make the recordings bucket and link it to Firebase (if not done yet)
+        env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
+        run: |
+          if gcloud storage buckets describe "gs://$BUCKET" --project="$PROJECT" >/dev/null 2>&1; then echo "The bucket is already there."
+          else gcloud storage buckets create "gs://$BUCKET" --project="$PROJECT" --location="$LOCATION" --uniform-bucket-level-access --public-access-prevention && echo "Made the bucket."; fi
+          c=$(curl -s -o /tmp/r.json -w '%{http_code}' -X POST -H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT" -H 'Content-Type: application/json' -d '{}' \
+            "https://firebasestorage.googleapis.com/v1beta/projects/$PROJECT/buckets/$BUCKET:addFirebase")
+          case "$c" in 200) echo "The bucket is linked to Firebase.";; 409) echo "The bucket was already linked.";; *) echo "Could not link the bucket ($c)"; head -c 400 /tmp/r.json; exit 1;; esac
+
+      - name: Put in the privacy rules (only for the kriyah database and bucket)
+        run: |
+          cd kriah-site
+          printf '{"firestore":[{"database":"%s","rules":"firestore.rules","indexes":"firestore.indexes.json"}],"storage":[{"bucket":"%s","rules":"storage.rules"}]}' "$DB" "$BUCKET" > firebase.kriyah.json
+          npx -y firebase-tools@13 deploy --config firebase.kriyah.json --only firestore,storage --project "$PROJECT" --non-interactive
+
+      - name: Turn on email sign-in and allow the site's address
+        env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
+        run: |
+          api="https://identitytoolkit.googleapis.com/admin/v2/projects/$PROJECT/config"; h=(-H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT")
+          c=$(curl -s -o /tmp/cfg.json -w '%{http_code}' "${h[@]}" "$api")
+          if [ "$c" != 200 ]; then
+            echo "::warning::Sign-in is not set up in Firebase yet ($c). HoS: console.firebase.google.com -> tashbar-learning-live -> Authentication -> Get started -> Email/Password -> Enable -> Save. Then run this again."
+            exit 0; fi
+          body=$(python3 - "$SITE" <<'PY'
+          import json, sys
+          c = json.load(open('/tmp/cfg.json')); site = sys.argv[1]
+          doms = c.get('authorizedDomains', [])
+          for d in (site + '.web.app', site + '.firebaseapp.com'):
+              if d not in doms: doms.append(d)
+          print(json.dumps({'signIn': {'email': {'enabled': True, 'passwordRequired': True}}, 'authorizedDomains': doms}))
+          PY
+          )
+          c=$(curl -s -o /tmp/r.json -w '%{http_code}' -X PATCH "${h[@]}" -H 'Content-Type: application/json' -d "$body" "$api?updateMask=signIn.email.enabled,signIn.email.passwordRequired,authorizedDomains")
+          [ "$c" = 200 ] && echo "Email sign-in is on and $SITE.web.app may sign in." || { echo "Could not change sign-in ($c)"; head -c 400 /tmp/r.json; exit 1; }
+          gc=$(curl -s -o /dev/null -w '%{http_code}' "${h[@]}" "https://identitytoolkit.googleapis.com/admin/v2/projects/$PROJECT/defaultSupportedIdpConfigs/google.com")
+          [ "$gc" = 200 ] && echo "Google sign-in is on." || echo "::notice::Google sign-in is not on yet: Authentication -> Sign-in method -> Add new provider -> Google -> Enable -> Save. Email sign-in works without it."
+
+      - name: Find or make the web app "Kriyah Kingdom" and write its settings
+        env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
+        run: |
+          api="https://firebase.googleapis.com/v1beta1/projects/$PROJECT/webApps"; h=(-H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT")
+          find(){ curl -s "${h[@]}" "$api?pageSize=100" | python3 -c "import json,sys; print(next((a['appId'] for a in json.load(sys.stdin).get('apps',[]) if a.get('displayName')=='Kriyah Kingdom'),''))"; }
+          id=$(find)
+          if [ -z "$id" ]; then
+            curl -s -X POST "${h[@]}" -H 'Content-Type: application/json' -d '{"displayName":"Kriyah Kingdom"}' "$api" > /tmp/op.json; cat /tmp/op.json | head -c 300; echo
+            for i in $(seq 1 12); do sleep 5; id=$(find); [ -n "$id" ] && break; done
+          fi
+          [ -n "$id" ] || { echo "Could not make the web app."; exit 1; }
+          curl -s "${h[@]}" "$api/$id/config" > /tmp/webcfg.json
+          python3 - "$DB" "$BUCKET" "$SITE" <<'PY'
+          import json, sys
+          c = json.load(open('/tmp/webcfg.json')); db, bucket, site = sys.argv[1:4]
+          keep = {k: c[k] for k in ('apiKey', 'appId', 'projectId', 'messagingSenderId') if k in c}
+          keep.update({'authDomain': c.get('authDomain') or c['projectId'] + '.firebaseapp.com', 'storageBucket': bucket, 'database': db, 'bucket': bucket})
+          assert keep.get('apiKey') and keep.get('appId'), 'web app settings are missing'
+          open('kriah-site/public/config.js', 'w').write('/* Firebase settings for Kriyah Kingdom (written by the kriyah workflow). Not secret: every Firebase web page shows them. */\n'
+                                                       'window.KRIAH_FIREBASE = ' + json.dumps(keep) + ';\n')
+          print('config.js written for app', keep['appId'])
+          PY
+
+      - name: Build the site (pictures and sounds from the shared art library)
+        run: node kriah-site/tools/site-art.js
+
+      - name: Put it live on https://kriyah-kingdom.web.app
+        env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
+        run: |
+          umask 077; printf '%s' "$TOKEN" > "$RUNNER_TEMP/fbtok"
+          PUBLISH_DIR=kriah-site/public python3 .github/scripts/publish-v2.py "$PROJECT" "$SITE" "$RUNNER_TEMP/fbtok" live "Kriyah Kingdom (${GITHUB_SHA::7})"
+          rm -f "$RUNNER_TEMP/fbtok"

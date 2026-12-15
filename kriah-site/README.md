@@ -62,19 +62,17 @@ screen the day he rises. Ranks follow real skill only (`rankOf` in `public/app.j
 node kriah-site/tests/play-local.js [folder for pictures]
 node kriah-site/tests/play-pegs.js
 cd kriah-site && npx firebase emulators:exec --only firestore --project demo-kriah "node tests/rules.test.js"
-cd kriah-site && npx firebase emulators:exec --only firestore,auth --project demo-kriah "node tests/play-cloud.js"
+cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --project demo-kriah "node tests/play-cloud.js"
 ```
 The last two need `firebase-tools` and `@firebase/rules-unit-testing` (npm) and Java.
 
-## Setting it up (HoS clicks, about 10 minutes)
-1. Go to console.firebase.google.com, signed in with the school account. "Create a project".
-   Name: "kriyah-kingdom" (the address becomes kriyah-kingdom.web.app; if taken, add a letter or two). Google Analytics: off.
-2. Build, Authentication, Get started. Turn on "Email/Password" and "Google".
-3. Build, Firestore Database, Create database. Location: us-east4. Start in production mode.
-4. Project settings (gear), "Your apps", the `</>` web button. Nickname "Kriah site". No hosting box.
-   Copy the `firebaseConfig` block it shows and send it to Claude (it is not secret).
-5. Claude puts it in `public/config.js`. Publishing the site and the rules from GitHub needs one
-   more step (a key added in GitHub settings); Claude writes those clicks when the project exists.
+## Where it lives (HoS 2026-12-15: "School's Firebase")
+Inside the school's Firebase project `tashbar-learning-live`, kept apart from 1.0, 2.0 and Keser:
+its own site https://kriyah-kingdom.web.app, its own Firestore database `kriyah`, its own recordings
+bucket `tashbar-learning-live-kriyah`. The GitHub workflow `.github/workflows/kriyah.yml` makes what is
+missing (safe to run again), puts in the privacy rules for those two only, turns on email sign-in,
+makes the web app, writes `public/config.js` and publishes. No clicks, except perhaps one for
+Google sign-in (Authentication, Sign-in method, Google, Enable); the workflow log says if so.
 
 ## Still to come
 - "Hear it" buttons with the rebbe's recordings (`docs/kriah/RECORDING-SCRIPT.html`, cut with

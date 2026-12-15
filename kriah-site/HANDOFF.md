@@ -81,14 +81,20 @@ alone and it tells him if he was right.
    reading rules as gold seals), Summit (Prince of the Kingdom: the crown). A locked room says how many steps to go.
    The old treasure page is gone (one door: the palace).
    NEXT, in the HoS's order: 5. solo warm-ups (never counted as reading): tracing, peg review, building words;
-   hear-it-tap-it waits for the recordings. Then the publishing step once the HoS makes the Firebase project.
+   hear-it-tap-it waits for the recordings.
 5. **Palace look**: the 2.0 Royal Road art (shared `art/` library) for the entry and rooms by rank.
 6. **Solo warm-ups** (hear it, tap it; build it): need the rebbe's recordings.
 7. **Girls**: son/daughter, wording, girls' pictures (Keser library).
 8. **Listener**: when recordings exist, test and train (`docs/kriah/LISTENER-PLAN.md`).
 
 ## Waiting on the HoS
-- Firebase project "kriyah-kingdom" (clicks in `kriah-site/README.md`), then the publishing step.
+- Nothing for hosting. HoS chose 2026-12-15 "School's Firebase": inside tashbar-learning-live, its own site
+  kriyah-kingdom.web.app, its own database `kriyah` and bucket `tashbar-learning-live-kriyah`.
+  `.github/workflows/kriyah.yml` makes all of it (safe to rerun) and publishes; auto-publish starts it after a merge
+  that changes kriah-site/. The FIRST run must be started once by hand after the pull request with the workflow merges
+  (Actions -> kriyah -> Run workflow), because auto-publish runs from the old main for that merge.
+  Google sign-in may need one click (the workflow says so in its log); email sign-in works without it.
+- store.js now uses the modular Firebase SDK (compat cannot pick a named database); index.html loads it with import().
 - A rebbe: check the review sheet and the pegs, record the script, confirm the school's sounds
   (how Cholam and Kometz are said).
 - Privacy wording on the sign-in screen checked by whoever handles the school's notices.

@@ -19,11 +19,16 @@
 // otherwise everything is saved on this device.
 (function(){
   var fb = 'https://www.gstatic.com/firebasejs/10.14.1/', list = [];
-  if (window.KRIAH_FIREBASE) ['app','auth','firestore','storage'].forEach(function(n){ list.push(fb + 'firebase-' + n + '-compat.js'); });
   list.push('brain.js', 'store.js', 'voice.js', 'report.js', 'game.js', 'pegs.js', 'trace.js', 'tracer.js', 'stage.js', 'app.js');
-  (function next(){ if (!list.length) return; var s = document.createElement('script'); s.src = list.shift(); s.onload = next;
-    s.onerror = function(){ document.getElementById('app').innerHTML = '<section class="panel"><h2>Could not load</h2><p>Check the internet connection, then reload the page.</p></section>'; };
-    document.body.appendChild(s); })();
+  function fail(){ document.getElementById('app').innerHTML = '<section class="panel"><h2>Could not load</h2><p>Check the internet connection, then reload the page.</p></section>'; }
+  // Firebase (modular): every part it uses, gathered into one window.KriahFB before store.js runs
+  var start = !window.KRIAH_FIREBASE ? Promise.resolve() :
+    Promise.all(['app','auth','firestore','storage'].map(function(n){ return import(fb + 'firebase-' + n + '.js'); }))
+      .then(function(m){ window.KriahFB = Object.assign.apply(Object, [{}].concat(m)); });
+  start.then(function(){ next(); }, fail);
+  function next(){ if (!list.length) return; var s = document.createElement('script'); s.src = list.shift(); s.onload = next;
+    s.onerror = fail;
+    document.body.appendChild(s); }
 })();
 </script>
 </body>
