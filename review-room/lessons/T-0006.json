@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4 step of the 'Prove it with the text' ladder. He reads the first two chapters of a real library chapter book and proves each answer by tapping the exact words. Most questions are pick-and-prove: he picks the answer (said in other words than the story), then taps the words that make it true.",
  "meta": {
   "jobId": "T-0006",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -237,7 +237,7 @@
     "q": "How can a hiker tell he is still on the right path?",
     "choices": [
      "He can still spot the trail's paint.",
-     "He has never needed to call for help.",
+     "Reb Akiva holds up three fingers for him.",
      "He hears three whistle blasts."
     ],
     "answer": "He can still spot the trail's paint.",
@@ -312,7 +312,7 @@
     "choices": [
      "The big cloud changed shape.",
      "The clouds were small and round.",
-     "It started to rain at lunch."
+     "The bottom of the cloud was dark gray."
     ],
     "answer": "The big cloud changed shape.",
     "proof": [
@@ -479,7 +479,7 @@
     "choices": [
      "Yes: he rushes before he stops to think.",
      "No: he usually stops and looks first.",
-     "No: he never cares about his things."
+     "No: he does not care much about his things."
     ],
     "answer": "Yes: he rushes before he stops to think.",
     "proof": [
@@ -675,18 +675,18 @@
      "kind": "inference + proof (trap: did not know it)"
     },
     {
-     "q": "How did Yossi's family in the crowd react to the judge's nod?",
+     "q": "How did Yossi's little brother feel when the judge nodded?",
      "choices": [
-      "They were thrilled for him.",
-      "They were embarrassed by his brother's clapping.",
-      "They were surprised his kippah fell."
+      "He was thrilled for Yossi.",
+      "He was embarrassed that his kippah fell off.",
+      "He was jumping up to see the judge better."
      ],
-     "answer": "They were thrilled for him.",
+     "answer": "He was thrilled for Yossi.",
      "proof": [
       "In the third row, Yossi's little brother jumped up and clapped so hard that his kippah fell off."
      ],
      "slot": "fam",
-     "label": "His family:",
+     "label": "His brother:",
      "icon": "who",
      "kind": "inference (brother = family) + proof"
     },
@@ -740,19 +740,34 @@
     "icon": "what"
    },
    {
-    "q": "How did Meir feel when the walls were finally up?",
+    "q": "How did Meir feel when the last screw went in?",
     "choices": [
-     "Proud and happy",
-     "Tired and ready for bed",
-     "Worried it would fall"
+     "Happy that the job was done",
+     "Tired, because his arms were shaking",
+     "Annoyed that it took so long"
     ],
-    "answer": "Proud and happy",
+    "answer": "Happy that the job was done",
     "proof": [
      "Then he grinned up at the stars through the bare roof."
     ],
     "slot": "feel",
     "label": "Meir felt:",
     "icon": "who"
+   },
+   {
+    "q": "Which one does the story say right out, with no figuring?",
+    "choices": [
+     "The work was going on very late.",
+     "Meir did not want to let his father down.",
+     "Meir was too stubborn to ask for a rest."
+    ],
+    "answer": "The work was going on very late.",
+    "proof": [
+     "It was after nine at night, but the sukkah was still only two walls."
+    ],
+    "slot": "out",
+    "label": "Said out loud:",
+    "icon": "glass"
    }
   ]
  },
@@ -916,7 +931,8 @@
    "\"He holds up two fingers\" replaced by \"Blow the whistle three times.\" (true, but for trouble).",
    "Cap page has a title naming the cap; \"Mr.\" no longer splits a sentence in the player.",
    "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
-   "15 Dec 2026: fresh-review must-fixes applied: weather and trail choices rebuilt from the text, review text counts the fish, Reb Akiva needs face + action, cap key trimmed, last case choices from the text plus a said-or-figured-out question."
+   "15 Dec 2026: fresh-review must-fixes applied: weather and trail choices rebuilt from the text, review text counts the fish, Reb Akiva needs face + action, cap key trimmed, last case choices from the text plus a said-or-figured-out question.",
+   "15 Dec 2026 (2nd review): scene 6/8 wrong choices from the page; last case Q3 matches its proof; tomorrow Q2 'happy'; tomorrow Q3 added (said outright vs figured out)."
   ]
  }
 }

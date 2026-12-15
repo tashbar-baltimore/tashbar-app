@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 7 'Words and language', step 2. He reads two whole chapters of a library book and sorts literal words from nonliteral ones: clocks that 'say' tick, dust like a cloud, a new 'case', a heart that 'jumps'. He proves each meaning with the story's words. Watch me shows 1.0's piece of cake once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0045",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -583,13 +583,13 @@
      "label": "in hot water:"
     },
     {
-     "q": "Ima put the glue on the top shelf. Do those words mean just what they say?",
+     "q": "Ima put the glue on the top shelf. What do those words tell you?",
      "choices": [
-      "Yes. The glue was really up high.",
-      "No. It means Ima was hiding the glue.",
-      "No. It means the glue was easy to reach."
+      "The glue was really up high.",
+      "Ima was keeping a secret.",
+      "The glue was easy to get."
      ],
-     "answer": "Yes. The glue was really up high.",
+     "answer": "The glue was really up high.",
      "proof": [
       "Chaim had to stand on a chair to reach it."
      ],
@@ -660,13 +660,13 @@
     "label": "over my head:"
    },
    {
-    "q": "Rabbi Feld told a story in class. Do those words mean just what they say?",
+    "q": "Rabbi Feld told a story in class. What do those words tell you?",
     "choices": [
-     "Yes. He really told a story out loud.",
-     "No. It means he made up a joke.",
-     "No. It means he read from a sefer."
+     "He really told a story out loud.",
+     "Shimon told the story to the class.",
+     "The story went over the boys’ heads."
     ],
-    "answer": "Yes. He really told a story out loud.",
+    "answer": "He really told a story out loud.",
     "proof": [
      "He did not miss one word.",
      "Dovid was all ears when Rabbi Feld told a story in class."
@@ -701,19 +701,19 @@
  },
  "gates": {
   "g1_skill": 4,
-  "g2_learningNotInstructions": 3,
+  "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 3,
+  "g6_flow": 4,
   "g7_realTeaching": 3,
   "g8_fairContent": 4,
-  "g9_graphics": 3,
+  "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -746,11 +746,35 @@
     "ok": "yes"
    },
    {
+    "q": "Chaim was a bookworm. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Mendy was a night owl. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Dovid’s mouth was watering. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Yossi was dying to see the puppy. What does that mean?",
+    "ok": "yes"
+   },
+   {
     "q": "Naftali felt his heart jump. What does that mean?",
     "ok": "yes"
    },
    {
     "q": "His face lit up. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Zeidy was lost in thought. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "His head was in the clouds. What does that mean?",
     "ok": "yes"
    },
    {
@@ -788,26 +812,28 @@
    {
     "q": "The story was over his head. What does that mean?",
     "ok": "yes"
+   },
+   {
+    "q": "Rabbi Feld told a story in class. Do those words mean just what they say?",
+    "ok": "yes"
    }
   ],
   "mustFix": [
-   "Scenes 9 and 'twin' of scene 9: 'Which boy is the club's expert on directions' and 'Which boy should water the garden' do not practice literal vs picture words; replace with a skill question (e.g. 'Avi loved maps and jokes. Which words are picture words?').",
-   "Only about 4 real practice questions in 26 scenes; 14 scenes are story pages with nothing to do. Add a question to scenes 10, 12 or 17 (e.g. 'Zeidy looked out at the rain. Did anything look at the rain with eyes? Literal or not?').",
-   "nextDay: both items are picture-words; add one 'just what they say' item so tomorrow tests the sort, not only the meaning.",
-   "Scene 7 picture alt calls a harbor map 'a stand-in for Zeidy's torn map' and shows no X or tear; Scene 4 and 5 and nextDay silly choices ('The clocks talked to Naftali', 'The night was calm and still', 'It flew above him', 'His heart hopped out of his body'): make real mistakes.",
-   "nextDay picture 'detectives in a classroom office' does not match the text (Dovid listening to Rabbi Feld): use a fitting picture."
+   "Check scene (24), Q2 'Ima put the glue on the top shelf...': the only 'Yes' among two 'No' answers, so a boy can pick the odd one out without reading. Reword the three choices without Yes/No, e.g. 'The glue was really up high.' / 'Ima was hiding the glue from Chaim.' / 'The glue was easy to reach.'",
+   "nextDay Q3 'Rabbi Feld told a story in class...': same lone-'Yes' shape, and the two wrong choices ('made up a joke', 'read from a sefer') are about things the text never mentions. Replace with choices from the text, e.g. 'Rabbi Feld really spoke a story to the class.' / 'Dovid told the story to Shimon.' / 'Shimon told the story to Rabbi Feld.'"
   ],
   "shouldFix": [
-   "Check Q1 choice 'He was upset about the math test' and Q3 'It was windy' are weak.",
-   "Scene 7 text is about 70 words (limit about 60).",
-   "Kodesh touches for a rebbe: Seforim, shul, Rabbi Feld: nothing needing a rebbe."
+   "Scene 7 and its twin (broke into three pieces) use the same lone-'Yes' shape; vary it so the answer is sometimes 'No'.",
+   "Scene 5: 'Yes. A real cloud came out of the drawer.' is nearly silly; use 'No. It was steam from the clocks.'-style choices from the text.",
+   "Scene 2 review: 'asleep in his bed' is contradicted at once; make it a tempting wrong choice."
   ],
-  "notes": "Charming story with a clear 'is it literal' move. Too much reading for too little thinking, and two off-skill questions.",
+  "notes": "Good mystery and a clear sort; the end tests (last case, tomorrow) let a boy guess by answer shape. Fix those two and it is solid.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, a hint that nearly named the answer rewritten, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
    "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied.",
-   "15 Dec 2026 must-fix pass (v4): off-skill questions replaced; questions added on scenes 9, 13 and 17; tomorrow tests the sort; silly choices and weak check choices replaced; scene 7 text cut and alt fixed; tomorrow picture fixed."
+   "15 Dec 2026 must-fix pass (v4): off-skill questions replaced; questions added on scenes 9, 13 and 17; tomorrow tests the sort; silly choices and weak check choices replaced; scene 7 text cut and alt fixed; tomorrow picture fixed.",
+   "15 Dec 2026 (lead): the literal-or-not questions no longer have a lone \"Yes\"; every choice is a real reading from the text."
   ]
  }
 }

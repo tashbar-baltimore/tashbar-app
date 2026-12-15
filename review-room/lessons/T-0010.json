@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 2 'The lesson of the story', step 2. He reads a whole library chapter book and fills a moral card: the hard part, the choice, and the moral. He proves each one with the book's words. Watch me shows it once on a short story. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0010",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -143,7 +143,7 @@
    ],
    "fill": {
     "slot": "demo",
-    "with": "Meir's kite"
+    "with": "Be kind when a friend errs"
    }
   },
   {
@@ -250,7 +250,7 @@
     "choices": [
      "They love having him.",
      "They are scared he will bite.",
-     "They wish he would leave."
+     "They are surprised he eats so little."
     ],
     "answer": "They love having him.",
     "proof": [
@@ -291,7 +291,7 @@
     "choices": [
      "His pet is missing.",
      "The tub has no water left.",
-     "He lost the pebbles."
+     "He thinks Hop hid Pickle in his box."
     ],
     "answer": "His pet is missing.",
     "proof": [
@@ -376,7 +376,7 @@
     "choices": [
      "Let him go back where he belongs",
      "Keep him in the tub one more day",
-     "Look for him under the table again"
+     "Keep searching in Eli's boots and Hop's box"
     ],
     "answer": "Let him go back where he belongs",
     "proof": [
@@ -671,7 +671,7 @@
     "choices": [
      "Help a friend in need, even when it costs you.",
      "Bring a big snack, in case a friend needs one.",
-     "Keep your snack dry when it rains."
+     "Always carry a spare bag."
     ],
     "answer": "Help a friend in need, even when it costs you.",
     "proof": [
@@ -819,7 +819,8 @@
    "14 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, shorter hook line and moral hint, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",
    "15 Dec 2026: because-scene picture swapped so it no longer shows the answer; page 12 picture shows after he answers.",
-   "15 Dec 2026: fresh-review must-fixes applied: wrong morals and reasons now come from the story; two-piece keys for the turtle, kitten, moral and check questions; Eli's wish to keep Pickle now shown on the goodbye page."
+   "15 Dec 2026: fresh-review must-fixes applied: wrong morals and reasons now come from the story; two-piece keys for the turtle, kitten, moral and check questions; Eli's wish to keep Pickle now shown on the goodbye page.",
+   "15 Dec 2026 (2nd review): silly wrong choices in scenes 10, 12, 15 and tomorrow replaced with lines from the page; watch-me slot now shows the moral."
   ]
  }
 }

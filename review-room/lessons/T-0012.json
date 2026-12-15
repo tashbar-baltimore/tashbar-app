@@ -4,7 +4,7 @@
  "NOTE": "Strand 2 'The lesson of the story', Grade 5 step. He reads a whole short story, The Siddur on the Bus, and fills a summary card as he goes: what Yehuda wanted and what stood in the way, what he did and how it ended, and the theme. He also cuts a detail that is too small. Then he picks the best summary of a new story (not too long, not too short, no opinions) and ends it with its theme, with help, and does it once more alone.",
  "meta": {
   "jobId": "T-0012",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -217,7 +217,7 @@
      "There is no address"
     ],
     "pickHint": "Why does he look for a name? And what does Dovid point out?",
-    "hint": "Find what Dovid says about finding the owner.",
+    "hint": "Yehuda can read the writing. Find what Dovid says about finding the owner.",
     "slot": "what",
     "fill": "Return it, but no address",
     "twin": {
@@ -244,7 +244,7 @@
    "ask": {
     "q": "How does Yehuda meet the challenge?",
     "choices": [
-     "He hands the siddur to the bus driver",
+     "He asks Dovid to find the owner for him",
      "He gives up, just as Dovid said he would have to",
      "He hunts for a clue and follows it"
     ],
@@ -298,7 +298,7 @@
      "A small kindness can mean a great deal to someone.",
      "Old things matter more to people than new ones, even when they are worn.",
      "A good detective can solve every case by himself.",
-     "Doing the right thing always takes a long time."
+     "A detective needs a notebook to solve a case."
     ],
     "answer": "A small kindness can mean a great deal to someone.",
     "proof": [
@@ -319,7 +319,7 @@
      "q": "What is the theme of the whole story?",
      "choices": [
       "A little help can mean a lot to someone.",
-      "Strong boys should carry things for everyone they meet on the street.",
+      "News travels fast on a street.",
       "People remember you best when you act fast.",
       "Old people always need help from boys on the street."
      ],
@@ -718,7 +718,7 @@
     "choices": [
      "Giving up something small can help you make a friend.",
      "Being first on the bus means you get to choose the best seat.",
-     "A new boy should always get the best seat.",
+     "Being first gets you what you want.",
      "Friends are made by sharing food with them."
     ],
     "answer": "Giving up something small can help you make a friend.",
@@ -878,7 +878,8 @@
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",
-   "15 Dec 2026: fresh-review must-fixes applied: every summary and theme question rebuilt with full-sentence wrong choices of the same length and a proof for each part (proofAll); the doorbell story moved to a weekday (Tuesday); siddur-cover choice, scene 5 and 7 choices and scene 6 key fixed."
+   "15 Dec 2026: fresh-review must-fixes applied: every summary and theme question rebuilt with full-sentence wrong choices of the same length and a proof for each part (proofAll); the doorbell story moved to a weekday (Tuesday); siddur-cover choice, scene 5 and 7 choices and scene 6 key fixed.",
+   "15 Dec 2026 (2nd review): scene 6/7 and twin wrong choices and tomorrow theme choice replaced with page-based near-misses; scene 5 hint notes he can read the faded writing."
   ]
  }
 }
