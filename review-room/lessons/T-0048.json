@@ -707,20 +707,20 @@
   "why": "Word feelings come back in every text. A short daily round: two words that mean almost the same (ooze or explode, walked or crept), which feeling each carries, and which fits the tone of a line."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
-  "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g11_connection": 5,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -817,9 +817,8 @@
     "ok": "yes"
    },
    {
-    "q": "Zeidy’s thirsty garden drank the rain. Which word could take the place of drank and keep the happy tone?",
-    "ok": "no",
-    "note": "proof does not show gulped fits; wrong choices are silly"
+    "q": "The garden was very thirsty. Which word could take the place of drank?",
+    "ok": "yes"
    },
    {
     "q": "Where does the tone turn?",
@@ -838,14 +837,12 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "check scene (17), Q3 (word to replace drank): the proof 'The plants stood tall again.' does not show gulped is right, and 'fought off' and 'spilled' are silly, so a boy can pick by elimination. Change the proof to 'Zeidy’s thirsty garden drank the rain.' and make both wrong choices tempting real words (e.g. 'sipped' and 'splashed')."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 7 twin: The bridge was fixed by morning is contradicted at once.",
+   "Check Q3 (swap for drank): 'stayed dry in' is a weak wrong choice; a tempting real word would be better.",
    "Case Q1 choice 2 is weaker than the others."
   ],
-  "notes": "Good tone teaching and a clear turn; the one word-swap question in the check is guessable.",
+  "notes": "Clear tone teaching, a real turn, and the swap question now rests on 'very thirsty' plus the long hot week.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5 (the bus coughed up the hill), 10 twins with two twins scenes, a build-the-because scene (how the tone turns), a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest in most questions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
