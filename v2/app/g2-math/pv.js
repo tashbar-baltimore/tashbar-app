@@ -231,6 +231,12 @@
     var unit = it.cm ? ' cm' : ' inches';
     switch (it.kind) {
       case 'build': return 'You packed ' + ans + '. The order is ' + it.n + '.';
+      case 'pad': return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
+      case 'findall': if (!ans || !ans.length) return '';
+        var val = function (x) { var m = String(x).match(/^(\d+) × (\d+)$/); return m ? +m[1] * +m[2] : null; };
+        var bad = ans.filter(function (x) { return it.find.indexOf(x) < 0; }).map(function (x) { var v = val(x); return v == null ? x + ' does not fit' : x + ' = ' + v; }),
+          miss = it.find.filter(function (f) { return ans.indexOf(f) < 0; });
+        return (bad.length ? bad.join(', ') + '. ' : '') + (miss.length ? 'You missed ' + miss.join(', ') + '.' : '');
       case 'pay': return 'Your coins make ' + PV.csum(String(ans).split('')) + '¢. We need ' + it.n + '¢.';
       case 'tset': case 'tread': return 'Your clock says ' + ans + '.';
       case 'rmeas': if (window.__rdrag && window.__rdrag.o !== window.__rdrag.a) return 'The ruler\'s 0 was not at the start.'; /* falls through */
@@ -452,6 +458,16 @@
       $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(it.cm ? 30 : 12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
       $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), it.why || ('This ribbon is ' + L + (it.cm ? ' cm' : ' inches') + '. We need ' + it.n + '.')); };
       drawR(); return;
+    }
+    if (it.kind === 'findall') {   /* tap every card that makes the target, then Check */
+      var fa = {};
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fagrid">' + it.cards.map(function (c, i) { return '<button class="facard" data-fa="' + i + '">' + c + '</button>'; }).join('') + '</div>' +
+        '<div style="text-align:right"><button class="trade" id="fak" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      $$('[data-fa]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.fa; fa[i] = !fa[i]; b.classList.toggle('on', !!fa[i]); STAGE.tone([[fa[i] ? 640 : 420, .04, .06, 'sine']]); }; });
+      $('#fak').onclick = function () { var got = it.cards.filter(function (c, i) { return fa[i]; }); if (!got.length) { PV.info('Tap a card first.'); return; }
+        var ok = got.length === it.find.length && it.find.every(function (f) { return got.indexOf(f) >= 0; });
+        finish(ok, got, $('#fak'), it.why); };
+      return;
     }
     if (it.kind === 'arr') {   /* build an array: tap a square; everything above and left fills in */
       var ar = 0, ac = 0, M = it.max || 5;

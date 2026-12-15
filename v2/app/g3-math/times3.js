@@ -74,7 +74,7 @@
   var SH = [[9, 6, 'Gemara shiur'], [8, 4, 'Mishnayos shiur'], [7, 5, 'Chumash shiur']], si = 0;
   S.push({ id: 'big', sec: 'build', label: 'Set up the shtenders', run: function bigRun(sc) {
     var t = SH[si]; window.__big = { ask: true }; STAGE.item();
-    var it = I.build(t[0], t[1]); it.say = t[2] + ': ' + t[0] + ' rows of ' + t[1] + '.'; it.pay = t[0] + ' × ' + t[1] + ' = ' + t[0] * t[1] + ' shtenders!';
+    var it = (t[0] === 9 ? I.nine : t[0] === 8 ? I.eight : I.seven)(t[1]); it.say = t[2] + ': ' + t[0] + ' rows of ' + t[1] + '. Quick way!'; it.pay = t[0] + ' × ' + t[1] + ' = ' + t[0] * t[1] + ' shtenders!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: t[2], slip: t[0] + ' × ' + t[1] + ' = ' + t[0] * t[1] }); si++; if (si < SH.length) bigRun(sc); else PV.go(); },
       { head: '<div class="guide"><img src="' + PIC.rows + '" alt="Boys look down long rows of wooden shtenders in a beis medrash" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Three shiurim today. Set up each room.</p></div>' });
   } });

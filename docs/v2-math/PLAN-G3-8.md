@@ -13,7 +13,7 @@ Grade 3, then 4, 5, 6, 7, 8. Inside a grade, the unit order of the 1.0 skill map
 | 1 | times1 | multiply by 0, 1, 2, 5 and 10 | OPS.L04.04 | built, passes 1366 + 390 |
 | 2 | times2 | multiply by 3, 4 and 6 from facts I know | OPS.L04.05 | built, passes 1366 + 390 |
 | 3 | times3 | multiply by 7, 8 and 9 with quick ways | OPS.L04.06 | built, passes 1366 + 390 |
-| 4 | times4 | find every times fact to 10 x 10 (break apart, turn around) | OPS.L04.01 | |
+| 4 | times4 | find every times fact to 10 x 10 (break apart, turn around) | OPS.L04.01 | built, passes 1366 + 390 |
 | 5 | div1 | divide by sharing equally or making equal groups | OPS.L04.07 | |
 | 6 | div2 | divide by asking a times question backwards | OPS.L04.02 | |
 | 7 | times5 | multiply by tens (small fact, then the tens) | OPS.L04.08 | |
