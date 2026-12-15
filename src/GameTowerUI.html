@@ -562,12 +562,12 @@
     h.lamps.forEach(function (g, i) { var fl = g.userData.flame; if (fl) { var f = V.reduce ? 1 : 1 + Math.sin(t * 9 + i * 2) * 0.025 + Math.sin(t * 5.3 + i) * 0.02; fl.scale.set(0.22 * f, 0.42 * (2 - f), 1); } });
     if (k) { var age = t - k.t, fly = V.reduce ? 0.01 : 0.3, from = k.from || hallScreen(h, V.w * (wide() ? 0.86 : 0.5), wide() ? V.h * 0.55 : V.h * 0.86);
       /* the key flies from the tiles, tip first, and goes INTO the keyhole at a slant (so its bow faces the boy), then turns a clear quarter turn */
-      var ks = h.r * 0.95, yaw = Math.PI / 2 + 1.0, dx = Math.cos(yaw), dz = -Math.sin(yaw), deep = k.ok ? 0.5 : 0.8, hz = h.r * 0.11;
+      var ks = h.r * 0.95, yaw = h.keyTex ? Math.PI - 0.5 : Math.PI / 2 + 1.0, dx = Math.cos(yaw), dz = -Math.sin(yaw), deep = k.ok ? 0.5 : 0.8, hz = h.r * 0.11;
       var to = { x: h.cx - dx * deep * ks, y: h.cy + h.r * 0.05, z: hz - dz * deep * ks }, p = Math.min(1, age / fly), e = 1 - Math.pow(1 - p, 3);
       key.visible = true; key.rotation.order = 'YXZ';
       key.position.set(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e + Math.sin(Math.PI * e) * h.r * 0.45, to.z + (1 - e) * 1.4);
       key.rotation.set(0, Math.PI + (yaw - Math.PI) * e, 0);
-      if (k.ok) { if (age > fly) key.rotation.x = Math.min(1, (age - fly) / 0.16) * Math.PI / 2; if (age > fly + 0.45) key.visible = false; }
+      if (k.ok) { if (age > fly) key.rotation[h.keyTex ? 'z' : 'x'] = Math.min(1, (age - fly) / 0.16) * Math.PI / 2 * (h.keyTex ? -1 : 1);   /* review 7: the painted key stays nearly face-on (never an edge-on sliver) and turns a quarter turn in the lock */ if (age > fly + 0.45) key.visible = false; }
       else { var back = age > fly + 0.45 ? Math.min(1, (age - fly - 0.45) / 0.45) : 0; if (age > fly) key.rotation.x = Math.sin((age - fly) * 38) * 0.35 * (1 - back);
         key.position.x += back * h.r * 0.9; key.position.y -= back * h.r * 0.5; key.position.z += back * 0.6; if (age > fly + 0.95) key.visible = false; }
       if (k.plate) { if (age < fly || !k.ok) { k.plate.position.copy(key.position); k.plate.position.y -= h.r * 0.3; k.plate.position.z += 0.3; } else k.plate.position.set(h.cx, h.cy - h.r * 0.36, h.r * 0.2 + 0.3);   /* in the lock: the word sits under the keyhole, inside the studs */ var pv = key.visible && h.open < 0; k.plate.visible = pv; k.plate.material.opacity = pv ? 1 : 0; }
