@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0030",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "2",
   "unit": "2.4 Read to Learn",
@@ -20,7 +20,10 @@
    "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-14",
    "seenHow": "source only; no live playthrough"
   },
-  "whyV2": "Outside audit upgrade: Grade 2 decodable text (at most 20 words a page, 8 a sentence), twins, because scene, review page."
+  "whyV2": "Outside audit upgrade: Grade 2 decodable text (at most 20 words a page, 8 a sentence), twins, because scene, review page.",
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can use headings, bold words and captions to find facts fast on a fact page.",
@@ -607,36 +610,33 @@
  },
  "gates": {
   "g1_skill": 4,
-  "g2_learningNotInstructions": 3,
+  "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
-  "g4_clearWords": 3,
-  "g5_noConfusion": 3,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
-  "g8_fairContent": 2,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 3,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
-  "notes": "The tools (heading, bold word, caption, word box) are taught on real pages and the word-box questions have fair wrong choices. Blocking: one why-question the page does not answer, caption/heading taps that can be done by looks, and no 'use a heading to find a fact' in the last case.",
-  "wrongAnswers": [
-   "Scene 8 'Why do blue jays yell when a hawk is near?' (answer 'to warn the others'): the page never says why they yell, and the wrong choice 'to tell the hawk to go' fits the text just as well. The answer is a guess, not a fact from the page."
-  ],
+  "notes": "Clear, short text-feature lesson, each tool taught then used on a page. Last case plus tomorrow cover heading, bold word and caption.",
+  "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "What is this page all about?",
-    "ok": "no",
-    "note": "[2] 'She lays blue eggs.' and 'She sits on them.' alone do not show the page is about a bird and her eggs ('them' is not named)."
+    "ok": "yes"
    },
    {
     "q": "What does a cardinal love to eat?",
     "ok": "yes"
    },
    {
-    "q": "What does a heron eat?",
+    "q": "What do the birds with long legs eat?",
     "ok": "yes"
    },
    {
@@ -649,8 +649,7 @@
    },
    {
     "q": "Why do blue jays yell when a hawk is near?",
-    "ok": "no",
-    "note": "[8] The two proofs together show a hawk hunts and jays yell, but not why; 'warn the others' is not in the text."
+    "ok": "yes"
    },
    {
     "q": "Why does the dog bark when a fox is near?",
@@ -685,26 +684,23 @@
     "ok": "yes"
    },
    {
-    "q": "Look at the bold word. What does it mean?",
+    "q": "How do the bees sit in the picture?",
     "ok": "yes"
    },
    {
     "q": "What is a parachute on a seed?",
     "ok": "yes"
+   },
+   {
+    "q": "What does the caption tell you that the other lines do not?",
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 8 (and the because screen 14, which asks the same 'why'): the text says only that a hawk hunts small birds and that jays yell when it is near. 'Warn the others' is not in the text and 'tell the hawk to go' is not ruled out. Change the page so it says it ('Blue jays yell to warn the others when a hawk is near.') or ask something the text shows, e.g. 'What do blue jays do when a hawk is near?' (They yell / They hide / They eat nuts).",
-   "Scenes 9 and 16 (caption and heading asks), scene 18 asks 1 and 3, Tomorrow ask 2: 'Tap the heading' and 'Tap the caption' can be answered by looks alone (the heading is the big line at the top, the caption is the line with the picture mark). A boy who read nothing gets them right. Rewrite so he must read to choose: 'Which line tells him what the bird in the picture is?' with two other real lines, or 'Which part tells you about the owl's claws? Tap its heading.' with three real headings.",
-   "Last case (scene 16 + 18) and Tomorrow never ask him to USE a heading to find a fact fast (only scene 4 does). Add to the check: 'You want to know how bees keep warm. Which part do you read? Tap the heading' with 3 headings, and a fact question that needs the caption.",
-   "Scene 2 (review): the proofs 'She lays blue eggs.' and 'She sits on them.' do not alone show the page is about a bird and her eggs ('them' has no name). Make the proof the whole four lines or 'A robin makes a nest.' only plus 'She lays blue eggs.' as proofAll.",
-   "Hard words that the unit has not taught, in text he reads: 'grosbeak' (scenes 9, 10), 'mallard' (scene 10 twin), 'heron' (scene 5 twin), 'chickadee' (alt), 'sunflower' (scene 5). Use 'bird with a big beak', 'duck', 'long-legged bird' or name them in the word box with the bold-word move."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 8 wrong choice 'to call the hawk to come' is silly; in its twin 'to scare the hens' is silly. Use 'to tell the hawk where the nest is' (a sensible mistake).",
-   "Scene 5 and 12: both questions can be answered by reading the sentence and never need the heading; add 'Which heading tells you where to look?' as a first step so the tool is used.",
-   "Scene 14 wrong choice 'To ask for more nuts' is silly (nuts are food, not a warning); use 'To call the other blue jays to eat'.",
-   "Scene 12 alt shows a stone bird bath, text says a dish; make the alt a dish of water."
+   "Scene 16: the owl picture's alt nearly states the caption; show the picture after he answers.",
+   "Scenes 8 and 12 test plain comprehension, not the text tools; swap in a heading or word-box question.",
+   "Scene 8 wrong choices ('tell the hawk where the nest is') are not in the text; use things on the page."
   ],
   "fixedAfterScoring": [
    "15 Dec 2026 (v2): every page cut to at most 20 words and 8 a sentence, in simple words; long pages split (cardinal food / beak, word box, hawk and blue jays, the feeder jobs); headings now Winter Is Hard, Food for Birds, Keep Birds Safe, Word Box.",

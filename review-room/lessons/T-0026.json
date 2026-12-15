@@ -4,7 +4,7 @@
  "NOTE": "Story Case, upper-grade form. Skill: how a narrator's or speaker's point of view influences how events are described (RL.5.6). He reads Chapter 9 of a real Grade 5 library book: the boys watched the storm night from the lighthouse; now Captain Turner tells the same night from his boat. 1.0's frame is kept: three things color a teller's account, his spot (where he is), his news (what he knows) and his heart (how he feels). Every ask is pick-and-prove. The chapter ends on a real puzzle: the captain says the light came back at 9:30, the keeper's log says 9:15. The lesson's last page asks how both can be honest.",
  "meta": {
   "jobId": "T-0026",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.LIT.L06.12",
@@ -106,17 +106,17 @@
    "pic": "empty-armchair-by-window",
    "alt": "An empty armchair next to a window.",
    "picAfter": true,
-   "text": "I sat in the chair by the window and waited for Zeidy's car. From there, I could not see the corner. Was he stuck in traffic? I had no way to know.",
+   "text": "I sat in the chair by the window and waited for Zaidy's car. From there, I could not see the corner. Was he stuck in traffic? I had no way to know.",
    "ask": {
     "q": "Who is telling this, and how can you tell?",
     "choices": [
      "The boy who is waiting: first person",
      "An outside teller who sees the road: third person",
-     "Zeidy, driving home in traffic: first person"
+     "Zaidy, driving home in traffic: first person"
     ],
     "answer": "The boy who is waiting: first person",
     "proof": [
-     "I sat in the chair by the window and waited for Zeidy's car.",
+     "I sat in the chair by the window and waited for Zaidy's car.",
      "I had no way to know."
     ],
     "pickHint": "Look at the words the teller uses for himself.",
@@ -197,7 +197,7 @@
     "choices": [
      "On his boat, out on the bay",
      "In the lighthouse, watching the lamp go out",
-     "Below deck, so he never looked"
+     "On the shore, where he always looks for the light"
     ],
     "answer": "On his boat, out on the bay",
     "proof": [
@@ -274,7 +274,7 @@
     "choices": [
      "That nothing could be done until morning",
      "That his engine would start again soon",
-     "That Cody was not scared at all"
+     "That the Coast Guard would reach them soon"
     ],
     "answer": "That nothing could be done until morning",
     "proof": [
@@ -459,13 +459,13 @@
      }
     },
     {
-     "q": "Which words show Binyamin's heart, not a plain fact?",
+     "q": "How does Binyamin feel?",
      "choices": [
-      "Scared, but thinking",
-      "He was bored at the window",
-      "He was sure the boat was safe"
+      "Scared, but making himself think",
+      "Calm, because he is sure the boat is safe",
+      "Only surprised that nobody told him about the boat"
      ],
-     "answer": "Scared, but thinking",
+     "answer": "Scared, but making himself think",
      "proof": [
       "My heart was pounding so hard I could hear it"
      ],
@@ -477,13 +477,13 @@
      "kind": "heart",
      "twin": {
       "text": "The lights went out in the cave. My knees were shaking. But I told myself to stay still and count to ten, the way my counselor taught us.",
-      "q": "Which words show the teller's heart, not a plain fact?",
+      "q": "How does the teller feel?",
       "choices": [
-       "Afraid, but staying calm",
-       "Bored in the dark cave",
-       "Sure the lights would come right back"
+       "Afraid, but making himself stay calm",
+       "Calm, because the lights will come back soon",
+       "Only puzzled about why the lights went out"
       ],
-      "answer": "Afraid, but staying calm",
+      "answer": "Afraid, but making himself stay calm",
       "proof": [
        "My knees were shaking.",
        "But I told myself to stay still and count to ten, the way my counselor taught us."
@@ -503,19 +503,18 @@
    "alt": "Boys at a lighthouse window in the storm point at a tiny green boat light far out on the dark water.",
    "picAfter": true,
    "unseen": true,
-   "text": "From the gallery, I watched the searchlight find the little boat. Then a wave as tall as a house rose up out of the dark, and the green light went out. Nobody knew yet if the men were safe. I was sure they were gone. I could not breathe. Reb Shimon put his hand on my shoulder and did not say a word.",
+   "text": "From the gallery, far above the bay, I watched the searchlight find the little boat. Then a wave as tall as a house rose up out of the dark, and the green light went out. Nobody knew yet if the men were safe. I was sure they were gone. I could not breathe. Reb Shimon put his hand on my shoulder and did not say a word.",
    "asks": [
     {
      "q": "Where is Dovid, so what can he NOT see?",
      "choices": [
       "Far away on the gallery, so he cannot see the men up close",
-      "In the lighthouse room with Reb Shimon, so he sees everything",
-      "On the boat, so he sees the wave up close"
+      "On the boat, so he sees the men up close",
+      "Close by on the shore, so he sees the wave up close"
      ],
      "answer": "Far away on the gallery, so he cannot see the men up close",
      "proof": [
-      "From the gallery",
-      "I watched the searchlight find the little boat"
+      "From the gallery, far above the bay, I watched the searchlight find the little boat."
      ],
      "slot": "spot",
      "label": "His spot",
@@ -526,12 +525,12 @@
      "q": "What doesn't Dovid know yet?",
      "choices": [
       "Whether the men are safe",
-      "Where the boat is",
-      "Whether the boat has a light"
+      "Whether the searchlight found the boat",
+      "Whether a big wave hit the boat"
      ],
      "answer": "Whether the men are safe",
      "proof": [
-      "Nobody knew yet if the men were safe"
+      "Nobody knew yet if the men were safe."
      ],
      "slot": "news",
      "label": "His news",
@@ -602,6 +601,23 @@
     "slot": "heart",
     "label": "His heart",
     "icon": "who"
+   },
+   {
+    "q": "Where is Cody when he sees the waves, and what can he not see?",
+    "choices": [
+     "Up on deck, so he cannot see below where his father works",
+     "Down by the engine, so he sees what his father does",
+     "In the lighthouse, so he sees the boat from far away"
+    ],
+    "answer": "Up on deck, so he cannot see below where his father works",
+    "proof": [
+     "I held the rail with both hands.",
+     "Dad was down by the engine a long time."
+    ],
+    "proofAll": true,
+    "slot": "spot",
+    "label": "His spot",
+    "icon": "where"
    }
   ]
  },
@@ -732,14 +748,15 @@
   "shouldFix": [
    "Scene 5 twin/scene 5 main: 'Below deck, so he never looked' is silly.",
    "Scene 7 choice 'That Cody was not scared at all' contradicts Cody's words.",
-   "Spelling Zeidy vs Zaidy across lessons.",
+   "Spelling Zaidy vs Zaidy across lessons.",
    "Kodesh touches for a rebbe: Havdalah (scene 3), tefillin (scene 8 twin), bar mitzvah (scene 6 twin), and a boat rescue at Shabbos: a rebbe should read it."
   ],
   "notes": "Clear three-part frame (spot, news, heart) and a good 9:15/9:30 puzzle. The check's first question has a proof that does not prove, and tomorrow skips 'spot'.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene with the exact quote (why 9:30, not 9:15), hook cut to 30 words, two hints rewritten so they teach the move without quoting the proof.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (rebbe check of the log entry still open)."
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (rebbe check of the log entry still open).",
+   "15 Dec 2026 must-fix round: distance added to last case, decoys rewritten, tomorrow covers spot."
   ]
  }
 }

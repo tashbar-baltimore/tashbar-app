@@ -1,16 +1,18 @@
 {
- "checked": "2026-12-15T04:09:59.335Z",
+ "checked": "2026-12-15T04:32:31.561Z",
  "checker": "build-kit/check-lesson.js",
- "ready": 0,
- "drafts": 48,
+ "ready": 5,
+ "drafts": 43,
  "lessons": [
   {
    "job": "T-0001",
    "title": "Who took the pink cupcake? Who, what, where, when",
    "room": "prove-a",
    "version": 7,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -64,8 +66,10 @@
    "title": "Enough evidence? Prove it from the text",
    "room": "prove-b",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -163,7 +167,7 @@
    "job": "T-0013",
    "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
    "room": "theme",
-   "version": 4,
+   "version": 5,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -175,28 +179,6 @@
    "title": "Theme Tracker: follow the theme through The Clock on Lombard Street",
    "room": "theme",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
-  },
-  {
-   "job": "T-0015",
-   "title": "What It Means to Me: prove what Benny's trip teaches",
-   "room": "theme",
-   "version": 4,
-   "fails": 0,
-   "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
-  },
-  {
-   "job": "T-0016",
-   "title": "When Trouble Comes: how each boy responds",
-   "room": "chars",
-   "version": 3,
    "fails": 1,
    "failRules": [
     "proof-check"
@@ -206,10 +188,34 @@
    "shown": "DRAFT, not reviewed"
   },
   {
+   "job": "T-0015",
+   "title": "What It Means to Me: prove what Benny's trip teaches",
+   "room": "theme",
+   "version": 4,
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
+   "reviewed": "no",
+   "played": "no",
+   "shown": "DRAFT, not reviewed"
+  },
+  {
+   "job": "T-0016",
+   "title": "When Trouble Comes: how each boy responds",
+   "room": "chars",
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
+  },
+  {
    "job": "T-0017",
    "title": "Why They Act: traits, reasons and what happens next",
    "room": "chars",
-   "version": 3,
+   "version": 4,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -220,7 +226,7 @@
    "job": "T-0018",
    "title": "Trait Detective: describe a character from what he does, says and thinks",
    "room": "chars",
-   "version": 3,
+   "version": 4,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -232,8 +238,10 @@
    "title": "Changed by Each Other: compare two characters and how they change each other",
    "room": "chars",
    "version": 3,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -243,8 +251,10 @@
    "title": "Plot File: The Letter in the Archive",
    "room": "chars",
    "version": 4,
-   "fails": 0,
-   "failRules": [],
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -253,28 +263,6 @@
    "job": "T-0021",
    "title": "Setting File: After Twenty Years",
    "room": "chars",
-   "version": 3,
-   "fails": 0,
-   "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
-  },
-  {
-   "job": "T-0022",
-   "title": "Line File: The Missing Proofs",
-   "room": "chars",
-   "version": 3,
-   "fails": 0,
-   "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
-  },
-  {
-   "job": "T-0023",
-   "title": "How They See It: one event, different eyes",
-   "room": "pov",
    "version": 3,
    "fails": 1,
    "failRules": [
@@ -285,10 +273,34 @@
    "shown": "DRAFT, not reviewed"
   },
   {
+   "job": "T-0022",
+   "title": "Line File: The Missing Proofs",
+   "room": "chars",
+   "version": 3,
+   "fails": 1,
+   "failRules": [
+    "proof-check"
+   ],
+   "reviewed": "no",
+   "played": "no",
+   "shown": "DRAFT, not reviewed"
+  },
+  {
+   "job": "T-0023",
+   "title": "How They See It: one event, different eyes",
+   "room": "pov",
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "no",
+   "played": "no",
+   "shown": "DRAFT, not reviewed"
+  },
+  {
    "job": "T-0024",
    "title": "Whose View? Mine, the narrator's, or theirs",
    "room": "pov",
-   "version": 3,
+   "version": 4,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -299,7 +311,7 @@
    "job": "T-0025",
    "title": "Who's Telling? One rescue, two tellers",
    "room": "pov",
-   "version": 3,
+   "version": 4,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -310,11 +322,9 @@
    "job": "T-0026",
    "title": "The Narrator's View: the captain tells the storm",
    "room": "pov",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -323,11 +333,9 @@
    "job": "T-0027",
    "title": "Witness File: how the author builds Chaim's point of view",
    "room": "pov",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -336,11 +344,9 @@
    "job": "T-0028",
    "title": "Whose View? Two brothers and Zeidy's house",
    "room": "pov",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -349,11 +355,9 @@
    "job": "T-0029",
    "title": "Dramatic Irony: the play called Thursday",
    "room": "pov",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -362,14 +366,12 @@
    "job": "T-0030",
    "title": "Text tools: Birds at the Feeder",
    "room": "struct",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0031",
@@ -451,14 +453,12 @@
    "job": "T-0037",
    "title": "Two Rain Stories: a story and a poem, side by side",
    "room": "compare",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0038",
@@ -488,7 +488,7 @@
    "job": "T-0044",
    "title": "Clue Spotter: find what a word means from the clues around it",
    "room": "words",
-   "version": 3,
+   "version": 4,
    "fails": 1,
    "failRules": [
     "proof-check"
@@ -549,35 +549,33 @@
    "job": "T-0049",
    "title": "Word Choice and Sound: how words and sounds shape meaning and tone",
    "room": "words",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0050",
    "title": "Irony, Word Play and Allusion: words that do two jobs",
    "room": "words",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0051",
    "title": "Signal Words: how the moon article is built",
    "room": "words",
-   "version": 2,
-   "fails": 0,
-   "failRules": [],
+   "version": 3,
+   "fails": 1,
+   "failRules": [
+    "audit-twins"
+   ],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"

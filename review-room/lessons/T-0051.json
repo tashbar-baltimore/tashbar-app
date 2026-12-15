@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4, 'Words and language' room. He reads a whole library article, The Pull of the Moon, and fills a signal-word file: time order, cause and effect, compare. Each ask is pick and prove: he says what the signal words show, then taps the sentence that proves it. Watch me uses 1.0's own shul pipe lines once.",
  "meta": {
   "jobId": "T-0051",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -106,7 +106,7 @@
     "choices": [
      "No. It only felt very heavy.",
      "Yes. It was so heavy he groaned.",
-     "No. It was empty and light."
+     "No. It was light, and he only pretended to groan."
     ],
     "answer": "No. It only felt very heavy.",
     "proof": [
@@ -303,7 +303,7 @@
      "choices": [
       "The clay set and could not change.",
       "The clay stayed wet and soft.",
-      "Leib made it yesterday."
+      "He pressed it so hard that it went very deep."
      ],
      "answer": "The clay set and could not change.",
      "proof": [
@@ -322,8 +322,8 @@
     "q": "What does but show in the first sentence?",
     "choices": [
      "Even something little can tug on something huge.",
-     "The moon is bigger than the Earth.",
-     "The moon pulls only because it is small."
+     "The moon is too small to move anything.",
+     "The Earth pulls on the moon."
     ],
     "answer": "Even something little can tug on something huge.",
     "proof": [
@@ -400,19 +400,19 @@
    "type": "because",
    "pic": "earth-and-moon-in-space",
    "alt": "The Earth and the small moon far away in black space.",
-   "q": "How is the tides part built? Say it with proof.",
+   "q": "How is the part about the two bulges built? Say it with proof.",
    "answers": [
     {
-     "t": "Cause and effect: the pull of the moon makes the tides",
+     "t": "Cause and effect: the moon's pull makes two bulges and the tides",
      "ok": true
     },
     {
      "t": "Time order: the shapes of the moon, week by week",
-     "why": "That is the first part of the article, not the tides part."
+     "why": "That is the first part of the article, not the part about the two bulges."
     },
     {
-     "t": "Compare: the moon is bigger than the sun",
-     "why": "The text never says that. It says the sun pulls more weakly."
+     "t": "Compare: the sun and the moon are alike",
+     "why": "That is the sun sentence, not the part about the two bulges. This part tells what makes the tides."
     }
    ],
    "proofs": [
@@ -444,7 +444,7 @@
    "pic": "read-lit-flooded-creek",
    "alt": "Two boys with backpacks stop by a fast brown creek in the woods.",
    "unseen": true,
-   "text": "For three days, rain poured down on the hills. As a result, the creek behind the shul rose over its banks. The old wooden bridge was under water. Unlike the old bridge, the new stone bridge stood high above the creek. So the boys could still walk to cheder.",
+   "text": "For three days, rain poured down on the hills. As a result, the creek behind the shul rose over its banks. After that, the old wooden bridge was under water. Unlike the old bridge, the new stone bridge stood high above the creek. So the boys could still walk to cheder.",
    "asks": [
     {
      "q": "What made the creek spill out of its banks?",
@@ -468,11 +468,11 @@
       "text": "The wind blew hard all night. As a result, the sukkah walls fell flat. Abba fixed them in the morning.",
       "q": "What knocked the sukkah down?",
       "choices": [
-       "Strong wind in the night.",
+       "A hard gust once it was dark.",
        "Abba in the morning.",
-       "Rain that fell in the morning."
+       "The sukkah falling flat."
       ],
-      "answer": "Strong wind in the night.",
+      "answer": "A hard gust once it was dark.",
       "proof": [
        "The wind blew hard all night."
       ],
@@ -510,6 +510,39 @@
        "Unlike the old one, his new bike flies down the hill."
       ],
       "hint": "Find the sentence with the compare signal."
+     }
+    },
+    {
+     "q": "What happened after the creek rose over its banks?",
+     "choices": [
+      "The old crossing was covered by the creek.",
+      "The rain started to pour on the hills.",
+      "The new stone bridge went under water."
+     ],
+     "answer": "The old crossing was covered by the creek.",
+     "proof": [
+      "After that, the old wooden bridge was under water."
+     ],
+     "pickHint": "After that shows what came next. Find it.",
+     "hint": "Find the time signal After that. What comes next?",
+     "showWhy": "After that shows the order: first the creek rose, then the old bridge was under water.",
+     "slot": "order",
+     "icon": "when",
+     "label": "After that:",
+     "kind": "signal: time order",
+     "twin": {
+      "text": "Shaya mixed the dough. After that, he let it rest under a cloth. Then he braided the challah.",
+      "q": "What did Shaya do after he mixed the dough?",
+      "choices": [
+       "He covered it and waited.",
+       "He braided the challah.",
+       "He mixed the dough again."
+      ],
+      "answer": "He covered it and waited.",
+      "proof": [
+       "After that, he let it rest under a cloth."
+      ],
+      "hint": "Find the time signal After that. What comes next?"
      }
     }
    ]
@@ -597,7 +630,7 @@
     "choices": [
      "The sea had gone out.",
      "The sea had come in.",
-     "The rocks kept it safe."
+     "He built it at noon, when the sun is high."
     ],
     "answer": "The sea had gone out.",
     "proof": [
@@ -612,7 +645,7 @@
     "choices": [
      "They stayed in place.",
      "They washed away too.",
-     "They were built at noon."
+     "They moved a little when the sea came back."
     ],
     "answer": "They stayed in place.",
     "proof": [
@@ -621,6 +654,21 @@
     "slot": "rocks",
     "icon": "what",
     "label": "Unlike:"
+   },
+   {
+    "q": "What happened after the tide was low?",
+    "choices": [
+     "The water returned to the shore.",
+     "Mendel built a sandcastle.",
+     "The big rocks washed away."
+    ],
+    "answer": "The water returned to the shore.",
+    "proof": [
+     "Later, the sea came back in."
+    ],
+    "slot": "after",
+    "icon": "when",
+    "label": "Later:"
    }
   ]
  },
@@ -765,7 +813,8 @@
   ],
   "notes": "Clear, gentle signal-word lesson with real science text and good twins. Weak: build-it question is ambiguous, tomorrow misses time order, some decoys are silly.",
   "fixedAfterScoring": [
-   "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin."
+   "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin.",
+   "15 Dec 2026 must-fix round: build-it limited to the bulges part, time-order asks added, decoys rewritten."
   ]
  }
 }

@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 7 'Words and language', step 1. He reads a whole library book and fills a word file: what campout, sunrise and fast asleep mean, each proved with the clue words around it. Watch me shows a same-meaning clue and a but clue once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0044",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -516,7 +516,7 @@
    "title": "New story: Erev Shabbos at the market",
    "pic": "farmers-market-vegetable-stand",
    "alt": "Fresh garlic, beets, carrots and other vegetables in wooden crates at a market stand.",
-   "text": "The market was noisy. But the shul was silent. Avraham got a huge melon. He could not lift it!",
+   "text": "The market was noisy. But the shul was silent. Avraham got a huge melon. It was bigger than his head!",
    "asks": [
     {
      "q": "What does silent mean?",
@@ -573,11 +573,11 @@
      ],
      "answer": "very big",
      "proof": [
-      "He could not lift it!"
+      "It was bigger than his head!"
      ],
      "pickHint": "Read the next sentence. Why could he not lift the melon?",
      "hint": "Find what Avraham could not do with the melon.",
-     "showWhy": "He could not lift the melon. So it was very big. Huge means very big.",
+     "showWhy": "The melon was bigger than his head. So it was very big. Huge means very big.",
      "slot": "huge",
      "icon": "glass",
      "label": "huge:",
@@ -718,19 +718,19 @@
   "g1_skill": 4,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
-  "g4_clearWords": 3,
-  "g5_noConfusion": 3,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 3,
   "g8_fairContent": 4,
-  "g9_graphics": 3,
+  "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
-  "notes": "Good clear skill: same-word clues, 'but' flips, sound words and idioms, with fair twins. Blocking: a few silly or unsaid wrong choices, a set of proof taps that need a partner sentence, and one alt that contradicts the text.",
+  "notes": "Good clue moves (restate, but, sound words, saying) and clear flow. Some words are known already; one proof does not show its answer.",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -739,13 +739,19 @@
    },
    {
     "q": "What is a campout? Find the clue.",
-    "ok": "no",
-    "note": "[5] 'We will stay all night!' alone does not show a sleepover outdoors."
+    "ok": "yes"
    },
    {
     "q": "What is a cookout? Find the clue.",
-    "ok": "no",
-    "note": "[5t] 'We will make hot dogs on a grill.' alone does not show the meal is eaten outdoors."
+    "ok": "yes"
+   },
+   {
+    "q": "What is a flashlight? Find the clue.",
+    "ok": "yes"
+   },
+   {
+    "q": "What is a lantern?",
+    "ok": "yes"
    },
    {
     "q": "The tent went flop. What happened to it?",
@@ -765,13 +771,11 @@
    },
    {
     "q": "Hop was thumping. What was he doing?",
-    "ok": "no",
-    "note": "[14] 'Thump, thump, thump!' alone does not say it was his foot."
+    "ok": "yes"
    },
    {
     "q": "Yaakov was pounding. What was he doing?",
-    "ok": "no",
-    "note": "[14t] 'Bang, bang, bang!' alone does not say he hit the door."
+    "ok": "yes"
    },
    {
     "q": "What is a sunrise? Find the clue.",
@@ -803,7 +807,8 @@
    },
    {
     "q": "What does huge mean?",
-    "ok": "yes"
+    "ok": "no",
+    "note": "[22] 'He could not lift it!' alone shows heavy, not very big."
    },
    {
     "q": "What does teeny mean?",
@@ -811,8 +816,7 @@
    },
    {
     "q": "What does tidy mean?",
-    "ok": "no",
-    "note": "[24.0] 'But Shmuli's was messy.' alone does not show what tidy means without 'His side was tidy.'"
+    "ok": "yes"
    },
    {
     "q": "What does drowsy mean?",
@@ -820,8 +824,7 @@
    },
    {
     "q": "What does crowded mean?",
-    "ok": "no",
-    "note": "[nd0] 'But the street was empty.' alone does not show crowded means full of people."
+    "ok": "yes"
    },
    {
     "q": "What does enormous mean?",
@@ -829,18 +832,12 @@
    }
   ],
   "mustFix": [
-   "Scene 2 (review): both wrong choices are silly ('bake a little cake', 'lift it up high' only share a word with the page). Use real mistakes: 'be mad about the cake' and 'shout a little'; keep the sound clue 'Ha, ha!' as the proof.",
-   "Scene 22 ask 2 'What does huge mean?': 'a juicy melon' is about something the text never says (juicy) and 'very noisy' is silly. Use 'very small' (the opposite, a sensible mix-up) and 'very long'. Keep the proof 'He could not lift it!'.",
-   "Proof taps that do not show the answer alone: scene 5 'We will stay all night!' (alone does not show it is outdoors; the right proof is 'We will sleep in a tent outside.'), scene 5 twin ('We will make hot dogs on a grill.' alone does not show it is eaten outside; make both proofAll), scene 14 'Thump, thump, thump!' (does not say foot; use 'Hop was thumping his foot.') and its twin 'Bang, bang, bang!', scene 24 ask 1 'But Shmuli's was messy.' (without 'His side was tidy.' it does not show tidy), Tomorrow ask 1 'But the street was empty.' (does not show crowded alone; needs 'The bakery was crowded.' as a pair).",
-   "Scene 14 alt says 'Hop pats his arm' but the text says Hop thumps his foot. The alt must be true of the text: 'Shmuli sits up in the dark tent while Hop thumps his back foot.' (and it should be picAfter because it shows the answer).",
-   "Hard words in text he reads that the unit has not taught and are not the target word: 'crept' (scene 15) and 'campsite' (scene 8). Replace 'crept' with 'went out slow' and 'campsite' with 'the campout'."
+   "Scene 22 Q 'What does huge mean?': proof 'He could not lift it!' does not show 'very big'. Change the text to '... a huge melon. It was bigger than his head!' with that as the proof."
   ],
   "shouldFix": [
-   "Scene 13 alt (Dov and Shmuli shake hands on waking at sunrise) gives away the answer to 'No matter what'. Add picAfter or show the tent at night only.",
-   "Scene 13 'No matter what' is an idiom, not a word clue like the others; fine, but the tip says nothing about idioms. Add a tip row: 'A saying can have a clue too.'",
-   "Scene 6 asks 'What did Shmuli get ready?', a find-the-word with no vocabulary; replace with a word he must figure out (for example 'flashlight').",
-   "The tip never mentions sound words (flop, thump, bang) used in scenes 9 and 14; add 'A sound word is a clue.'",
-   "Kodesh touches for a rebbe: the Kosel stones (watch screen), Erev Shabbos market and shul (case)."
+   "Scenes 6, 16 and 2 ask words a Grade 2 boy already knows (flashlight, sunrise, giggle); use words he needs the clue for.",
+   "Scene 20 because picture shows Eli asleep, which gives the answer; show it after.",
+   "Last case 'full of toys' is a weak wrong choice."
   ],
   "fixedAfterScoring": [
    "15 Dec 2026 (v2): every book page cut to at most 20 words and 8 a sentence, in simple words; long pages split (the packing, the tent flop, the tent ending); split pages repeat their picture.",
@@ -850,7 +847,8 @@
    "v2: a because scene (what fast asleep means, with 'The sun did not wake him!').",
    "v2: Watch me cut to 19 words (ancient, blazing); hook cut to 20 words.",
    "v2: wrong choices now about things on their own page; right choices said as conclusions, never copied from the proof; the new story, last story and tomorrow cut to 20 words.",
-   "15 Dec 2026 must-fix pass: real wrong choices, proof keys fixed, alts true, hard words swapped, tip adds sound words and sayings; kodesh touches listed."
+   "15 Dec 2026 must-fix pass: real wrong choices, proof keys fixed, alts true, hard words swapped, tip adds sound words and sayings; kodesh touches listed.",
+   "15 Dec 2026 (lead): \"huge\" now proved by \"It was bigger than his head!\"."
   ]
  }
 }

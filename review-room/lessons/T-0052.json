@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4, 'Words and language' room. He reads a whole library letter, Dear Zeidy, from Camp, and fixes each confusing part with the right fix-up: reread (who is he? who is she?), read on (a puzzling line or phrase), or word parts. Each ask is pick and prove. Watch me uses 1.0's own lighthouse lines once; the new case uses 1.0's own bees lines.",
  "meta": {
   "jobId": "T-0052",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -265,7 +265,7 @@
     "choices": [
      "His grandmother.",
      "Zeidy, reading the letter.",
-     "Tzvi Hirsch, his bunkmate."
+     "The camp cook, who made the chicken."
     ],
     "answer": "His grandmother.",
     "proof": [
@@ -297,6 +297,82 @@
    "pic": "wpara-avos-ubanim",
    "alt": "Fathers and sons learn together in pairs in a beis medrash; a father and son smile over an open sefer.",
    "text": "I miss you. I miss learning with you on Sunday mornings. I am trying to learn a little every night with my chavrusa, Binyamin. We are learning the same mishna you taught me, and I am the one who explains it! It is harder to explain than to listen.\n\nWrite back soon. And please send more of Bubby's mandelbroit. A lot more.\n\nYour grandson,\nAvrumi"
+  },
+  {
+   "type": "page",
+   "pic": "core-c45-b2-ch1",
+   "alt": "A counselor and a line of camp boys with backpacks on a trail by a creek.",
+   "text": "The next morning, the hike began. The trail was uneven. Avrumi stepped slowly over roots and rocks. \"Watch your feet,\" said Reb Akiva. \"Every step is different.\"",
+   "ask": {
+    "q": "What does uneven mean here?",
+    "choices": [
+     "Not flat or smooth.",
+     "Flat, with nothing in the way.",
+     "Very long and straight."
+    ],
+    "answer": "Not flat or smooth.",
+    "proof": [
+     "Avrumi stepped slowly over roots and rocks."
+    ],
+    "pickHint": "Break the word into parts: un + even. What does un mean? Then see what the trail is like.",
+    "hint": "Un means not. Even means flat. Then tap what shows the trail is not flat.",
+    "showWhy": "Un means not, and even means flat. Roots and rocks make the trail not flat.",
+    "slot": "parts",
+    "fill": "un + even = not flat",
+    "kind": "fix-up: word parts",
+    "twin": {
+     "text": "Dov's shoes were untied. He stopped on the path and tied them.",
+     "q": "What does untied mean?",
+     "choices": [
+      "Not tied.",
+      "Tied very tight.",
+      "Brand new."
+     ],
+     "answer": "Not tied.",
+     "proof": [
+      "He stopped on the path and tied them."
+     ],
+     "hint": "Break the word into parts: un + tied. Un means not."
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g1-mirror-lake-bg",
+   "alt": "A still lake with a small wooden dock, green hills and white clouds.",
+   "text": "The boys reached the summit, the very top of the hill. From there, they could see the whole camp, small as toy houses. The lake shone like a silver coin.",
+   "ask": {
+    "q": "What is a summit?",
+    "choices": [
+     "The top of a hill.",
+     "A small house at camp.",
+     "A lake that shines."
+    ],
+    "answer": "The top of a hill.",
+    "proof": [
+     "The boys reached the summit, the very top of the hill."
+    ],
+    "pickHint": "A new word? Read on. Look at the words right after it.",
+    "hint": "Read on. Tap the words right after summit that tell you.",
+    "showWhy": "Right after summit: the very top of the hill. A summit is the top.",
+    "slot": "readon",
+    "fill": "summit = top",
+    "kind": "fix-up: read on (new word)",
+    "twin": {
+     "text": "Mendel stood on the ledge, a flat shelf of rock on the cliff. He looked down at the river.",
+     "q": "What is a ledge?",
+     "choices": [
+      "A flat shelf of rock.",
+      "A deep, fast river.",
+      "A tall tree."
+     ],
+     "answer": "A flat shelf of rock.",
+     "proof": [
+      "Mendel stood on the ledge, a flat shelf of rock on the cliff."
+     ],
+     "hint": "Read on. Look at the words right after the new word."
+    }
+   }
   },
   {
    "type": "twins"
@@ -332,7 +408,7 @@
     },
     {
      "t": "Stay on the trail.",
-     "why": "That is about rest hour."
+     "why": "That is a trail rule, not what by heart means."
     }
    ]
   },
@@ -388,8 +464,8 @@
      "q": "How sweet was the honey?",
      "choices": [
       "More than he could imagine.",
-      "Not sweet at all.",
-      "Only a tiny bit sweet, like water."
+      "Sweet enough that he did not want any more.",
+      "Hard to believe, because he did not taste it."
      ],
      "answer": "More than he could imagine.",
      "proof": [
@@ -408,11 +484,11 @@
       "choices": [
        "It cannot be broken.",
        "It breaks very easily.",
-       "It was made of paper."
+       "It was new, so nobody had flown it yet."
       ],
       "answer": "It cannot be broken.",
       "proof": [
-       "Dov's new kite was unbreakable."
+       "It fell on the rocks and did not crack."
       ],
       "hint": "Break the long word into parts: un, break, able."
      }
@@ -472,12 +548,14 @@
      ],
      "answer": "Taking them off.",
      "proof": [
+      "Shimon counted twelve crates on the dock.",
       "The ship was unloading crates of oranges."
      ],
      "slot": "unload",
      "label": "unloading:",
      "icon": "glass",
-     "kind": "fix-up: word parts"
+     "kind": "fix-up: word parts",
+     "proofAll": true
     }
    ]
   },
@@ -505,8 +583,7 @@
     ],
     "answer": "Nobody can get by.",
     "proof": [
-     "Fallen trees lay across the path, so no one could get through.",
-     "After the storm, the trail was impassable."
+     "Fallen trees lay across the path, so no one could get through."
     ],
     "slot": "imp",
     "icon": "glass",
@@ -517,7 +594,7 @@
     "choices": [
      "Ezra's father.",
      "Ezra.",
-     "A park worker."
+     "Ezra and his father, together."
     ],
     "answer": "Ezra's father.",
     "proof": [
@@ -657,7 +734,8 @@
   ],
   "notes": "Warm letter, good three-move frame, and the read-on and reread questions teach well. Weak: several proof sentences do not prove, one false feedback line, word-parts barely practiced.",
   "fixedAfterScoring": [
-   "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin."
+   "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin.",
+   "15 Dec 2026 must-fix round: two practice questions added before the case, proofs and decoys fixed."
   ]
  }
 }

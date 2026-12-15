@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 4 'Point of view and the author', RL.8.6. Rebuilt from 1.0 READ.LIT.L09.09 Dramatic Irony. He reads a whole short play and finds, scene by scene, what the audience knows that the characters do not, and how that gap builds suspense and humor. Then a new scene with help, and a last scene alone.",
  "meta": {
   "jobId": "T-0029",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -175,8 +175,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-lit-new-boy-seat",
-   "alt": "A yeshiva classroom: boys at their desks look toward the door.",
+   "pic": "empty-classroom-desks",
+   "alt": "A quiet classroom with rows of empty desks and a blackboard.",
    "order": "g8-thursday-paper-bag",
    "text": "SCENE 3. Wednesday. The classroom. The BOYS whisper in a knot by the back wall. When RABBI FEIN walks in, they spring apart. SHIMMY sits down on a large paper bag.\n\nRABBI FEIN: Good morning.\n\nBOYS: (too loudly) GOOD MORNING, REBBE!\n\nRABBI FEIN: (slowly) Shimmy. Why are you sitting on a bag?\n\nSHIMMY: It's a cushion. For my back. My back is very old.\n\n(RABBI FEIN looks at him for a long moment. Then he turns to the board. Behind him, BENNY drops a roll of tape. It rolls all the way to the front of the room and stops against RABBI FEIN's shoe.)",
    "ask": {
@@ -222,8 +222,8 @@
   },
   {
    "type": "page",
-   "pic": "w48-formal-voice",
-   "alt": "A boy writes a careful letter and pictures himself handing it to the menahel.",
+   "pic": "empty-classroom-desks",
+   "alt": "A quiet classroom with rows of empty desks and a blackboard.",
    "order": "g8-thursday-office",
    "text": "SCENE 4. Wednesday afternoon. The office. RABBI FEIN sits across from the MENAHEL.\n\nRABBI FEIN: They are whispering. They are hiding bags. Benny was carrying a ladder.\n\nMENAHEL: A ladder.\n\nRABBI FEIN: Thirty-one years, I know the signs. Tomorrow is my last day in that room, and they are planning something for it. A prank. Maybe a big one.\n\nMENAHEL: (hiding a smile; this morning he signed the boys' note asking to bring a cake) And what will you do?\n\nRABBI FEIN: I will come in early. Seven o'clock. I will catch them in the act.",
    "ask": {
@@ -251,7 +251,8 @@
       "But Ezra was clearing the snow off old Mr. Baum's front walk."
      ],
      "hint": "Read past what Mr. Katz says. Where did Ezra really go?"
-    }
+    },
+    "pickHint": "The stage direction in brackets tells a secret. What did the menahel sign this morning?"
    },
    "picAfter": true
   },
@@ -377,18 +378,18 @@
    "title": "New scene: The Hall Closet",
    "pic": "coats-on-hangers-rail",
    "alt": "Winter coats hang close together on wooden hangers.",
-   "text": "Yaakov hid the birthday present, a new pair of tefillin straps, in the hall closet behind the winter coats. He told no one, not even his little brother.\n\nThat evening his father came home shivering. \"Freezing out there,\" he said. \"I'd better find my heavy coat.\" He opened the hall closet.\n\nFrom the kitchen, Yaakov heard the hinge creak, dropped his fork, and ran. He threw himself in front of the coats. \"Wait! Tatty! I'll get it for you! I'll get you everything, all week!\"\n\nHis father looked at him for a long moment. \"All week?\"\n\n\"All week.\"\n\nTatty closed the closet slowly, smiling, and went to find a sweater instead.",
+   "text": "Yaakov hid the birthday present, a new pair of tefillin straps, in the hall closet behind the winter coats. He told no one, not even his little brother.\n\nThat evening his father came home shivering. \"Freezing out there,\" he said. \"I'd better find my heavy coat.\" He opened the hall closet.\n\nFrom the kitchen, Yaakov heard the hinge creak, dropped his fork, and ran. He threw himself in front of the coats. \"Wait! Tatty! I'll get it for you!\"\n\nTatty blinked. \"Get what? It is only a coat.\" He shrugged. \"Never mind. I'll find a sweater.\"\n\nHe walked off down the hall, humming. Yaakov slumped against the coats and let out a long breath.",
    "asks": [
     {
      "q": "What does the reader know that Tatty does not, when he opens the door?",
      "choices": [
       "A secret gift is hidden in that closet.",
       "His heavy coat is missing from the closet.",
-      "Yaakov's little brother is hiding in the closet."
+      "Yaakov forgot something of his own in the closet."
      ],
      "answer": "A secret gift is hidden in that closet.",
      "proof": [
-      "in the hall closet behind the winter coats."
+      "Yaakov hid the birthday present, a new pair of tefillin straps, in the hall closet behind the winter coats."
      ],
      "hint": "Go back to the first sentence. What did Yaakov do that no one saw?",
      "pickHint": "What is behind the coats?",
@@ -411,13 +412,14 @@
     {
      "q": "What feeling does this gap build?",
      "choices": [
-      "Suspense, then a smile: will Tatty find it?",
+      "Suspense, then relief: will Tatty find it?",
       "Humor only: Tatty knows about the gift already",
       "Neither: nothing is hidden in the closet"
      ],
-     "answer": "Suspense, then a smile: will Tatty find it?",
+     "answer": "Suspense, then relief: will Tatty find it?",
      "proof": [
-      "dropped his fork, and ran."
+      "dropped his fork, and ran.",
+      "Yaakov slumped against the coats and let out a long breath."
      ],
      "hint": "Look at how fast Yaakov moves. Why does he run?",
      "pickHint": "We worry the secret will be found. What is that feeling called?",
@@ -452,11 +454,11 @@
    "text": "SCENE. A kitchen, Friday afternoon. MOSHE is alone. He knocks a bowl of chopped liver off the counter. Most of it lands on the floor. He scrapes the little that is left into a small dish, wipes the floor, and covers the dish with foil.\n\n(Later. ZEIDY comes in with his friend REB SHIMON.)\n\nREB SHIMON: Your chopped liver! I have been dreaming about it all week.\n\nZEIDY: (proudly) The best batch I ever made. A big bowl, enough for everyone.\n\n(He lifts the foil. MOSHE, in the doorway, shuts his eyes.)",
    "asks": [
     {
-     "q": "What does the audience know that Zeidy does not?",
+     "q": "What does the audience know that Zaidy does not?",
      "choices": [
       "Only a little of the liver is left.",
-      "Zeidy has already tasted a spoonful and liked it.",
-      "Reb Shimon brought the liver for the meal."
+      "Reb Shimon has been dreaming about the liver all week.",
+      "Moshe covered the small dish with foil."
      ],
      "answer": "Only a little of the liver is left.",
      "proof": [
@@ -466,10 +468,10 @@
      "label": "We know?"
     },
     {
-     "q": "What does Zeidy believe?",
+     "q": "What does Zaidy believe?",
      "choices": [
       "A full bowl is waiting under the foil.",
-      "Zeidy knows Moshe dropped it.",
+      "A small dish is waiting under the foil.",
       "Only a little is left, so there is not enough."
      ],
      "answer": "A full bowl is waiting under the foil.",
@@ -480,13 +482,13 @@
      "label": "He believes?"
     },
     {
-     "q": "What does the audience feel as Zeidy lifts the foil?",
+     "q": "What does the audience feel as Zaidy lifts the foil?",
      "choices": [
-      "Suspense: we worry about what Zeidy will find.",
-      "Humor: we laugh because Zeidy already knows.",
-      "Neither: nothing is hidden from Zeidy."
+      "Suspense: we worry about what Zaidy will find.",
+      "Humor: we laugh because Zaidy already knows.",
+      "Neither: nothing is hidden from Zaidy."
      ],
-     "answer": "Suspense: we worry about what Zeidy will find.",
+     "answer": "Suspense: we worry about what Zaidy will find.",
      "proof": [
       "MOSHE, in the doorway, shuts his eyes."
      ],
@@ -494,7 +496,7 @@
      "label": "Gap makes?"
     },
     {
-     "q": "Why might the audience also smile at Zeidy’s words about his batch?",
+     "q": "Why might the audience also smile at Zaidy’s words about his batch?",
      "choices": [
       "He is proud of a bowl that is nearly empty.",
       "He is joking because he knows it spilled.",
@@ -558,6 +560,21 @@
     ],
     "slot": "think",
     "label": "He believes?"
+   },
+   {
+    "q": "What does the gap make the audience feel?",
+    "choices": [
+     "Suspense, then humor, as we wait for the alarm to cut him off.",
+     "Sadness, because the boys are tired of the story.",
+     "Nothing, because Rabbi Gross knows about the drill."
+    ],
+    "answer": "Suspense, then humor, as we wait for the alarm to cut him off.",
+    "proof": [
+     "Rabbi Gross thought they were bored, so he began to tell it faster and faster.",
+     "At 10:00 the alarm rang."
+    ],
+    "slot": "effect",
+    "label": "Gap makes?"
    }
   ]
  },
@@ -682,19 +699,19 @@
     "ok": "yes"
    },
    {
-    "q": "What does the audience know that Zeidy does not?",
+    "q": "What does the audience know that Zaidy does not?",
     "ok": "yes"
    },
    {
-    "q": "What does Zeidy believe?",
+    "q": "What does Zaidy believe?",
     "ok": "yes"
    },
    {
-    "q": "What does the audience feel as Zeidy lifts the foil?",
+    "q": "What does the audience feel as Zaidy lifts the foil?",
     "ok": "yes"
    },
    {
-    "q": "Why might the audience also smile at Zeidy’s words about his batch?",
+    "q": "Why might the audience also smile at Zaidy’s words about his batch?",
     "ok": "yes"
    },
    {
@@ -710,7 +727,7 @@
    "Scene 12 (case): rewrite the ending so Tatty clearly does not know (e.g. he shrugs, gets a sweater, and Yaakov slumps in relief) or the case has two right readings.",
    "Scene 12 Q1: change proof to the whole first sentence; choice 'Yaakov's little brother is hiding in the closet' is silly.",
    "Scene 5 picture 'g7-lit-new-boy-seat' has the alt 'boys at their desks look toward the door' here but a different alt (boy keeping a chair for a shy new boy) in T-0027's done scene; one alt is false. Give this picture one true alt, and it does not match a scene of boys whispering by the back wall.",
-   "Scene 14 (check) Q1/Q2 choices 'Reb Shimon brought the liver' and 'Zeidy knows Moshe dropped it' are silly; replace with real mistakes.",
+   "Scene 14 (check) Q1/Q2 choices 'Reb Shimon brought the liver' and 'Zaidy knows Moshe dropped it' are silly; replace with real mistakes.",
    "nextDay: add a question on what the gap makes the audience feel (suspense or humor), so tomorrow covers every part."
   ],
   "shouldFix": [
@@ -723,7 +740,8 @@
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, the office picture shown after he answers, the hidden gift said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (loose stand-in pictures not changed)."
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (loose stand-in pictures not changed).",
+   "15 Dec 2026 must-fix round: case ending rewritten, decoys and proofs fixed, tomorrow covers the feeling."
   ]
  }
 }

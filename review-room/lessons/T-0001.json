@@ -4,7 +4,7 @@
  "NOTE": "DRAFT of the new Unit 1 mystery for T-0001 (audit 2026-12-14, Part C). Not playable until its pictures (order G2-CUP, docs/art-orders/G2-CUPCAKE.md) arrive. Every word is in the Grade 2 Unit 1 decoding (Grade 1 patterns plus open/closed syllables, ro-bot words and silent e in long words) or is a common sight word; no air/are/ear, aw/au/al, ew/ue/ui, -le, -dge or -tch words. At most 20 words a page and 8 words a sentence.",
  "meta": {
   "jobId": "T-0001",
-  "version": 7,
+  "version": 8,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L03.05",
@@ -406,7 +406,7 @@
    ],
    "proofs": [
     {
-     "t": "On it was the pink cupcake!",
+     "t": "Abba came in. He had a plate in his hand. On it was the pink cupcake!",
      "ok": true,
      "why": "The plate was in Abba's hand. The pink cupcake was on it."
     },
@@ -596,40 +596,34 @@
   "g1_skill": 4,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
-  "g4_clearWords": 3,
-  "g5_noConfusion": 3,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 3,
   "g8_fairContent": 4,
-  "g9_graphics": 3,
+  "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 2,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 6,
+  "scoredVersion": 7,
   "date": "2026-12-15",
-  "notes": "Mystery is fun and the he/it/who/what moves are taught well in most pages (4, 6, 9, 11, 12, 14). Pictures are not yet made, judged from alts. Blocking: the last case does not cover the whole 'I can' and the build-it proof tile does not prove it alone.",
+  "notes": "Clear he/it/who/what/where/when moves and a fun mystery; last case now covers all four parts. Only blocker: the build-it proof tile does not show who holds the cupcake.",
   "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "Who took the pink cupcake? Say it with proof.",
     "ok": "no",
-    "note": "[16b] Right proof tile 'It is for Zeidy,' said Abba names Zeidy, not who holds the cupcake; does not alone show Abba took it. Use 'On it was the pink cupcake!'."
+    "note": "[16] Right proof tile 'On it was the pink cupcake!' alone does not name Abba (or who holds the plate)."
    }
   ],
   "mustFix": [
-   "Scene 20 (last case): it asks only who and when. The 'I can' has four parts (who, what, where, when) plus he/it. Add a what and a where ask on this text (for example 'What did Zev let go up?' and 'Where did Dov and Zev run?'), so the last case alone covers every part. Move one ask to Tomorrow if it gets too long.",
-   "Scene 16 (build it): the only proof tile, '“It is for Zeidy,” said Abba.', does not by itself show that Abba took the cupcake (it names Zeidy, not who holds it). Change the right proof tile to 'On it was the pink cupcake!' (with 'Abba came in. He had a plate in his hand.' kept in the key as a second proof) so one sentence shows Abba has it.",
-   "Scenes 5, 7 and 13 are plain find-the-word questions ('When... At lunch', 'Where was Shmuli?... on the rug', 'Who is the cupcake for?... Zeidy'): a boy who matches the word right after the question word gets them without reading for he/it. The rule allows at most 2 per lesson. Rewrite 7 and 13 so the answer sits behind he/it (for example: 'Shmuli sat down. He sat on the rug.' ask 'Where did Shmuli sit?' with the place in the second sentence, or ask 'Who is sick?' so the answer comes through 'He').",
-   "Scene 8 alt says Shmuli talks to Eli 'on the sofa', but the text of scene 7 says Shmuli sat on the rug and scene 9 puts Hop on the sofa. Change alt to 'on the rug'.",
-   "Scenes 0 and 1: 'detective' is a long word that is not in the Grade 2 Unit 1 decoding. Reword the hook to 'A good reader finds who, what, where and when.' (or keep 'detective' only as the unit name with Read to me and a picture).",
-   "Scene 1 (tip) teaches who, where and when but has no row for 'what' (the 'I can' names it). Add: 'What is a thing. It points back to a thing.' (the 'It points back to a thing' sentence is attached to the Who row now and confuses.)"
+   "Scene 16 (build it): change the right proof tile to 'Abba came in. He had a plate in his hand. On it was the pink cupcake!' (or add 'Abba came in.' as a second required tile) so the proof alone shows Abba has the cupcake."
   ],
   "shouldFix": [
-   "Tomorrow (nextDay): its picture shows a toy boat on a table with juice and fruit, not a boat in a tub; it sets no true scene for the text. Use a picture of a boy and a box boat by a tub.",
-   "Scene 10 (suspects): Abba's reply says 'Why would he take one?' before the proof is read; fine as a guess, but add a line that says guesses are checked on the next pages.",
-   "Scene 12 asks 'Who had the pink cupcake?' with the hint 'Who came in, and what was on the plate?', which already says the plate; hint should only say 'He and it point back. Read the sentence before.'",
-   "Scene 14 twin: the 'Rex sat on the mat at six' text has no he/it to track; it only repeats the find-the-word move."
+   "Scene 13: 'He is sick' could be read as Abba; add 'Zeidy is sick in bed' wording to the text.",
+   "Scenes 3-5: many answers are typed one-word finds; fine as warm-ups but keep at most two.",
+   "Last case pictures are shown after answering; good."
   ],
   "fixedAfterScoring": [
    "Case and check texts at most 20 words.",
@@ -639,7 +633,8 @@
    "Shmuli hint fixed; tip says he = name, it = thing.",
    "Because tile reason rules it out by the text.",
    "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
-   "15 Dec 2026 must-fix pass: last case covers who/what/where/when; build-it proof fixed; scenes 7 and 13 need he; tip has what; alts true."
+   "15 Dec 2026 must-fix pass: last case covers who/what/where/when; build-it proof fixed; scenes 7 and 13 need he; tip has what; alts true.",
+   "15 Dec 2026 (lead): build-it proof tile now names Abba with the plate."
   ]
  }
 }

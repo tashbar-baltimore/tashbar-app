@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 4 'Point of view and the author', RL.6.6. NEW: 1.0 has no Grade 6 lesson for this skill. He reads a whole first-person story and sees how the author builds the narrator's point of view: his judging words, the facts he reports but misreads, and how his view changes. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0027",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -100,7 +100,7 @@
     "choices": [
      "His spot in the crowd blocks his view",
      "He was too busy cheering to watch the race at all",
-     "He was not at the race when it ended"
+     "He did not care who won, so he did not look"
     ],
     "answer": "His spot in the crowd blocks his view",
     "proof": [
@@ -206,7 +206,8 @@
      ],
      "hint": "First find the narrator's idea about Meir. Then find what Meir does after the bee that does not fit it."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -218,8 +219,8 @@
     "q": "Which fact from the start of the story does Chaim now read in a new way?",
     "choices": [
      "The bag Reuven held so tight.",
-     "The seat Chaim had saved.",
-     "The number 27 bus."
+     "The way Reuven ran to catch the bus.",
+     "That Reuven read the sports page."
     ],
     "answer": "The bag Reuven held so tight.",
     "proof": [
@@ -374,7 +375,7 @@
      "choices": [
       "Dov is a bad referee.",
       "Dov is fair to his own cousin.",
-      "Dov is great at keeping score on the fence."
+      "Dov is a fair referee who makes small mistakes"
      ],
      "answer": "Dov is a bad referee.",
      "proof": [
@@ -404,7 +405,7 @@
      "choices": [
       "Someone else says he could not have seen the play.",
       "Dov gave Yanky's team an extra turn just for asking nicely.",
-      "The game was on a Sunday."
+      "The narrator told the whole bench that Dov needs glasses."
      ],
      "answer": "Someone else says he could not have seen the play.",
      "proof": [
@@ -447,7 +448,7 @@
      "q": "Who is telling this story?",
      "choices": [
       "One of the boys, in first person",
-      "Mr. Klein",
+      "Yossi, in first person",
       "A narrator outside the story who knows everyone's thoughts"
      ],
      "answer": "One of the boys, in first person",
@@ -481,21 +482,23 @@
      ],
      "answer": "He shouted to keep them safe from cars.",
      "proof": [
+      "Sidewalk! Sidewalk!",
       "he pulled Yossi back by his jacket."
      ],
      "slot": "miss",
-     "label": "Missed?"
+     "label": "Missed?",
+     "proofAll": true
     },
     {
      "q": "How does the narrator's view of Mr. Klein change?",
      "choices": [
       "He now sees Mr. Klein as someone looking out for them.",
-      "He is more afraid of him.",
+      "He feels sorry for him because he sat alone.",
       "He still thinks Mr. Klein is a nuisance, but is less loud about it."
      ],
      "answer": "He now sees Mr. Klein as someone looking out for them.",
      "proof": [
-      "nobody calls him the Siren."
+      "We play on the sidewalk now, and we wave when we pass his porch."
      ],
      "slot": "change",
      "label": "View now?"
@@ -544,6 +547,22 @@
     ],
     "slot": "miss",
     "label": "Missed?"
+   },
+   {
+    "q": "How does the narrator's view of Eliezer change?",
+    "choices": [
+     "He now respects Eliezer and wants to be kind to him.",
+     "He still thinks Eliezer finds their learning boring.",
+     "He is angry that Eliezer yawned all through seder."
+    ],
+    "answer": "He now respects Eliezer and wants to be kind to him.",
+    "proof": [
+     "Eliezer was behind the counter in a white apron, flour up to his elbows, sliding trays out of the oven.",
+     "On Sunday I brought him a coffee before seder."
+    ],
+    "proofAll": true,
+    "slot": "change",
+    "label": "View now?"
    }
   ]
  },
@@ -703,7 +722,8 @@
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5, 7 twins with two twins scenes, a build-the-because scene with the exact quote (was Reuven stuck up?), hook cut to 40 words, wrong choices lengthened and kept to things on each page, two right choices said as conclusions. The Grade 6 typed sentence waits on a player change.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (scene 5 not split)."
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (scene 5 not split).",
+   "15 Dec 2026 must-fix round: check proofs, decoys, tomorrow view-change question, picture after answer."
   ]
  }
 }

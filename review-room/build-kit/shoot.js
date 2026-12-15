@@ -42,7 +42,7 @@ while(steps++<700){
     for(const a of asks){const G=a.proofAll?[].concat(a.proof).map(g=>[].concat(g)):[[].concat(a.proof||a.answer||[]).flat(9)];
       for(const g of G){const pos=g.flatMap(x=>String(x).split('|')).map(findP).filter(k=>k>=0);if(!pos.length||pos.some(k=>marked[k]))continue;target=pos[0];break}
       if(target>=0)break}
-    const wantMiss=(asks.some(a=>a.twin)&&missN<2)?2:1;
+    const wantMiss=2; // STOP-THE-FAILS 1c: always miss at least two answers on purpose
     if(wrongProof<wantMiss&&s.type!=='check'&&!(asks[0]||{}).solo){missN++;const bad=wn.findIndex((w,k)=>w.length>3&&!marked[k]&&k!==target&&Math.abs(k-target)>6);
       if(bad>=0){wrongProof++;await ws[bad].click();await p.waitForTimeout(150);if(s.type==='page'&&!s.title)await moment('miss');continue}}
     await ws[target>=0?target:0].click();await p.waitForTimeout(150);continue}
