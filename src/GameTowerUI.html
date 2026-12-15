@@ -15,7 +15,10 @@
   (function () {   /* the Snap Stair's flash: the word shows for 1.2 seconds, then the keyhole goes dark (the move itself, so it runs with reduce motion too) */
     var st = document.createElement('style');
     st.textContent = '@keyframes twfl{0%,80%{opacity:1}100%{opacity:0}}.tw-flash{display:inline-block;font-size:2em;font-weight:800;letter-spacing:.03em;animation:twfl 1.5s forwards}' +
-      '#tlg.tw-showkeys .tlg-wkeys{position:static;width:auto;height:auto;overflow:visible}';   /* the 3D hall dropped mid-lock: his keys show as the key tiles, so he is never stuck (D8) */
+      '#tlg.tw-showkeys .tlg-wkeys{position:static;width:auto;height:auto;overflow:visible}' +
+      /* review 8: in the 3D hall the lock's sentence is a brass plaque hung above the door, not a white quiz card (dark ink on light brass, D7) */
+      '#tlg.tw-hall .tlg-card{background:linear-gradient(180deg,#fbeec4 0%,#efd690 55%,#ddb966 100%);border:3px solid #9a6e26;box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(120,80,20,.35),0 10px 26px rgba(60,30,0,.35);border-radius:16px}' +
+      '#tlg.tw-hall .tlg-card .tlg-q{color:#2e1c08}#tlg.tw-hall .tlg-card .tlg-tag{color:#5e3a08}#tlg.tw-hall .tlg-card .tlg-q .tlg-in{border-color:#8a5a12;color:#1d3f7a}#tlg.tw-hall .tlg-card .tlg-q .tlg-in.fix{color:#1c4d22;border-color:#1f6a3a}';   /* the 3D hall dropped mid-lock: his keys show as the key tiles, so he is never stuck (D8) */
     document.head.appendChild(st);
   })();
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -440,7 +443,7 @@
     t7: { wall: 'granite', wk: 6, floor: 'slate' }, t8: { wall: 'stone', wk: 7, floor: 'wood' }, t9: { wall: 'stone', wk: 7, floor: 'wood' } };
   function hallWant() { return !!(V && !V.flat && !V.no3d && window.TLStage && HALL3D[V.ch]); }   /* no3d: the 3D hall was slow here, so the canvas room takes over (it has its own slow check, down to the flat door) */
   function hallSync() { if (H && V && H.ch !== V.ch) hallDrop(); if (hallWant()) { if (!H) hallMake(); } else if (H) hallDrop(); }   /* a new room builds its own hall */
-  function hallDrop() { var h = H; H = null; if (!h) return; if (h.unplace) h.unplace(); if (h.host && h.rackPick) h.host.removeEventListener('pointerdown', h.rackPick); keysShow(true); try { if (h.S) h.S.destroy(); } catch (e) {} if (h.el && h.el.parentNode) h.el.parentNode.removeChild(h.el); if (C) C.style.visibility = ''; }
+  function hallDrop() { var h = H; H = null; hallLook(false); if (!h) return; if (h.unplace) h.unplace(); if (h.host && h.rackPick) h.host.removeEventListener('pointerdown', h.rackPick); keysShow(true); try { if (h.S) h.S.destroy(); } catch (e) {} if (h.el && h.el.parentNode) h.el.parentNode.removeChild(h.el); if (C) C.style.visibility = ''; }
   function hallMake() {
     if (!C || !C.parentNode) return;
     var host = C.parentNode, el = document.createElement('div'), h = { el: el, ch: V.ch, S: null, ready: false, key: null, lit: [], open: -1, miss: -1, sp: [] };
@@ -449,7 +452,7 @@
     window.TLStage.make(el, { mood: 'day', shine: true, reduce: V.reduce, onSlow: function () { if (V) V.no3d = true; hallDrop(); } }).then(function (S) {
       if (H !== h) { try { S.destroy(); } catch (e) {} return; }
       if (S.flat) { S.destroy(); hallDrop(); return; }
-      h.S = S; hallBuild(h); (V.lit || []).forEach(function (on, i) { if (on) h.lit[i] = 0.001; }); h.ready = true; (function () { var R = (window.TLGAME.state() || {}).round; if (R && R.input === 'world' && !R.lock) rackItem(h, WAPI); })();   /* locks turned while the hall was still building stay lit; the lock on screen gets its keys on the wall */ if (C) C.style.visibility = 'hidden'; S.start();
+      h.S = S; hallBuild(h); (V.lit || []).forEach(function (on, i) { if (on) h.lit[i] = 0.001; }); h.ready = true; hallLook(true); (function () { var R = (window.TLGAME.state() || {}).round; if (R && R.input === 'world' && !R.lock) rackItem(h, WAPI); })();   /* locks turned while the hall was still building stay lit; the lock on screen gets its keys on the wall */ if (C) C.style.visibility = 'hidden'; S.start();
     }, function () { hallDrop(); });
   }
   function flameT(T3) {   /* a small candle flame, painted once */
@@ -560,6 +563,7 @@
     var lv5 = Math.min(3, Math.floor((V.turned || 0) / 5)); if (h.lampLv == null) h.lampLv = lv5;   /* review 6 (D9): the hall brightens every 5 locks: both lamps flare up, a step at a time */
     if (lv5 > h.lampLv && !V.reduce) h.lamps.forEach(function (g) { hallBurst(h, g.position.x, g.position.y + 2.5 * g.scale.y, 12); }); h.lampLv = lv5;
     h.lamps.forEach(function (g) { g.children.forEach(function (c) { if (c.userData.glow === 1) c.material.opacity = 0.45 + 0.15 * lv5; else if (c.userData.glow === 2) c.material.opacity = 0.18 + 0.12 * lv5; }); });
+    h.lamps.forEach(function (g) { g.visible = wd; });   /* review 8: on a phone the lanterns sat on the arch's pillars */
     h.lamps.forEach(function (g, i) { var fl = g.userData.flame; if (fl) { var f = V.reduce ? 1 : 1 + Math.sin(t * 9 + i * 2) * 0.025 + Math.sin(t * 5.3 + i) * 0.02; fl.scale.set(0.22 * f, 0.42 * (2 - f), 1); } });
     if (k) { var age = t - k.t, fly = V.reduce ? 0.01 : 0.3, from = k.from || hallScreen(h, V.w * (wide() ? 0.86 : 0.5), wide() ? V.h * 0.55 : V.h * 0.86);
       /* the key flies from the tiles, tip first, and goes INTO the keyhole at a slant (so its bow faces the boy), then turns a clear quarter turn */
@@ -593,6 +597,7 @@
       if (H && H.ready) { H.open = H.S.time; hallBurst(H, H.cx, H.cy, 40); }
       try { if (api && api.sound) api.sound('game-sfx-gate'); } catch (e) {} }, v.reduce ? 0 : 450);
   }
+  function hallLook(on) { var d = document.getElementById('tlg'); if (d) d.classList.toggle('tw-hall', !!on); }
   function keysShow(on) { var d = document.getElementById('tlg'); if (d) d.classList.toggle('tw-showkeys', !!on); }
   function rackClear(h) { (h.rack || []).forEach(function (k) { h.S.scene.remove(k); var pl = k.userData.plate; if (pl) { pl.geometry.dispose(); if (pl.material.map) pl.material.map.dispose(); pl.material.dispose(); } }); h.rack = []; h.focus = -1; }
   function rackItem(h, api) {   /* the 3 keys of this lock hang on the wall, each with its word */
@@ -601,10 +606,10 @@
     var pxW = 2 * h.th / Math.max(320, h.el.clientHeight);   /* world units per screen px */
     R.world.forEach(function (tg, i) { var g = new T3.Group(), pl = S.plate(tg.name, { w: 1.9, h: 0.62, tex: 'plaster' }), hit;
       if (h.keyTex && !wide()) {   /* review 7: a phone gets real keys too: three keys hang in a row under the door, bow up, the word plate under each */
-        var nw = Math.min(112, (V.w - 40) / 3 - 8), kh = 96 * pxW, kp2 = new T3.Mesh(new T3.PlaneGeometry(kh, kh / 2), new T3.MeshBasicMaterial({ map: h.keyTex, transparent: true, alphaTest: 0.4, toneMapped: false }));
+        var nw = Math.min(112, (V.w - 40) / 3 - 8), kh = 150 * pxW, kp2 = new T3.Mesh(new T3.PlaneGeometry(kh, kh / 2), new T3.MeshBasicMaterial({ map: h.keyTex, transparent: true, alphaTest: 0.4, toneMapped: false }));
         kp2.rotation.z = -Math.PI / 2; kp2.position.set(0, 0.5 * kh, 0); g.add(kp2);
         var ps2 = nw * pxW / 1.9; pl.scale.setScalar(ps2); pl.position.set(0, -0.31 * ps2, 0.04); g.userData.tap = 0; g.userData.tex = true;
-        hit = new T3.Mesh(new T3.PlaneGeometry(nw * pxW, kh + 0.62 * ps2), new T3.MeshBasicMaterial({ visible: false })); hit.position.set(0, 0.5 * kh - 0.31 * ps2, 0.08); g.userData.px = Math.round(Math.min(nw, 96 + 0.62 * ps2 / pxW));
+        hit = new T3.Mesh(new T3.PlaneGeometry(nw * pxW, kh + 0.62 * ps2), new T3.MeshBasicMaterial({ visible: false })); hit.position.set(0, 0.5 * kh - 0.31 * ps2, 0.08); g.userData.px = Math.round(Math.min(nw, 150 + 0.62 * ps2 / pxW));
       } else if (h.keyTex) {   /* the painted key (picture order 2), 290 px wide: its bow hangs on the hook, the word sits on its shaft */
         var kw = 290 * pxW, kp = new T3.Mesh(new T3.PlaneGeometry(kw, kw / 2), new T3.MeshBasicMaterial({ map: h.keyTex, transparent: true, alphaTest: 0.4, toneMapped: false })); kp.position.set(0.33 * kw, 0, 0); g.add(kp);
         var ps = 150 * pxW / 1.9; pl.scale.setScalar(ps); pl.position.set(0.38 * kw, 0, 0.04); g.userData.tap = 0.38 * kw; g.userData.px = Math.round(0.62 * ps / pxW); g.userData.tex = true;
@@ -617,7 +622,7 @@
       g.userData.v = tg.v; g.userData.i = i; var at = rackAt(h, i); g.position.set(at.x, at.y, 0.6); g.scale.setScalar(g.userData.tex ? 1 : h.r * 0.5); g.traverse(function (o) { o.castShadow = false; if (!wide() && o.material) { o.material.depthTest = false; o.renderOrder = 20; } }); S.scene.add(g); h.rack.push(g);   /* a phone: the keys hang in front of the floor */ }); keysShow(false);
   }
   function rackAt(h, i) {   /* where key i hangs: on the painted board's hooks (they sit 22%, 46% and 70% down the board), else the plain spots */
-    if (!wide()) return hallScreen(h, V.w * [0.2, 0.5, 0.8][i], V.h * 0.8);   /* a phone: the keys in a row under the door */
+    if (!wide()) return hallScreen(h, V.w * [0.2, 0.5, 0.8][i], V.h * 0.86);   /* a phone: the keys in a row under the door */
     return h.board ? hallScreen(h, V.w * 0.79, V.h * (0.2 + 0.66 * [0.225, 0.46, 0.7][i])) : hallScreen(h, V.w * 0.84, V.h * h.rackY[i]); }
   function rackPx(h) { if (!h || !h.rack || !h.rack.length) return 0; if (h.rack[0].userData.px) return h.rack[0].userData.px; return Math.round(0.62 * h.r * 0.5 / (2 * h.th) * Math.max(320, h.el.clientHeight)); }   /* the word plate's height in px (B4) */
   var JOB = null, JOIN = null;   /* the card watcher for the joined word */
