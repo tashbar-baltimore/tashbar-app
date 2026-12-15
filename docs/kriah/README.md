@@ -9,3 +9,9 @@ HoS 2026-12-14: "Don't put anything yet into 2.0 ... make it a very practical jo
 - Saved only in that browser, per first name. No server, no audio, no art.
 
 Checked: a made-up boy who mixes ב/כ and Kometz/Pasach is found after the checkup and drilled each day; a boy who reads well but does not know meanings is found and placed at the reading rules; a boy with no problem gets no alarm (script: a Playwright run in the session scratchpad, not kept). Later ideas, not started: `PLAN-LATER.md`; the first brain and its 90 made-up boys: `BRAIN.md`, `*-v0.js`.
+
+## Recordings (HoS 2026-12-15: "We'll record our own with a rebbe")
+- `RECORDING-SCRIPT.html`: what the rebbe reads: 382 lines in 26 short parts (sounds that are the same are read once), with how to record on a phone. Made by `python3 docs/kriah/make_script.py` from `RECORDINGS.csv`.
+- `CLIPS.csv`: which clip (p01-01.mp3 ...) each item plays.
+- `cut_recordings.py PARTS_FOLDER OUT_FOLDER`: cuts each part at the pauses into clips, evens the loudness, and refuses a part whose count of sounds does not match its lines (tested on made-up recordings).
+- Next: when the clips are in, the page gets a "Hear it" button (published together with the clips).
