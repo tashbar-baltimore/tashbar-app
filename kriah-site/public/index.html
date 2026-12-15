@@ -16,11 +16,12 @@
 <script src="config.js"></script>
 <script>
 // Firebase is loaded only when config.js has its settings; otherwise everything is saved on this device.
-if (window.KRIAH_FIREBASE) ['firebase-app','firebase-auth','firebase-firestore'].forEach(n =>
+if (window.KRIAH_FIREBASE) ['firebase-app','firebase-auth','firebase-firestore','firebase-storage'].forEach(n =>
   document.write('<script src="https://www.gstatic.com/firebasejs/10.14.1/' + n + '-compat.js"><\/script>'));
 </script>
 <script src="brain.js"></script>
 <script src="store.js"></script>
+<script src="voice.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

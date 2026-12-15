@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const {Brain, STEPS, STEP, HOLES, N, twinsOf, ntwinsOf, key} = window.KriahBrain;
-const Store = window.KriahStore;
+const Store = window.KriahStore, Voice = window.KriahVoice;
 const today = () => { const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); };
 let who = '', BID = null, K = null, saveT = null, BOY = null;
 
@@ -65,11 +65,13 @@ function home(){
   <li><b>Tap what really happened,</b> even when he fixes it himself a moment later. That is how it finds the gap.</li>
   <li><b>Stop on a win.</b> If he is tired, tap "Stop for now"; it is saved.</li>
   <li><b>Once a week,</b> open his gap map and tap "Send to his rebbe."</li></ol>
+  ${voicePanel()}
   <div class="row"><button data-go="boys">Back to my boys</button><button class="plain" data-go="reset">Start over for ${name()}</button></div></section>`;
 }
 let RUN = null;
-function startRun(kind){
+async function startRun(kind){
  const day = today();
+ if(BOY && BOY.voice && BOY.voice.rec){ Voice.on = await Voice.enable(); } else Voice.on = false;
  if(kind==='check'){ const secs=K.checkup(); RUN={kind,day,secs,si:0,q:secs[0].items.map(id=>({id})),i:0,total:secs.reduce((n,s)=>n+s.items.length,0),n:0}; }
  else { const q=K.plan(day); RUN={kind,day,q,i:0,total:q.length,n:0}; }
  show();
@@ -88,7 +90,7 @@ function show(){
    <div class="big ${both.length>2||STEP[both[0].step].mean||!['let','nek','beat'].includes(both[0].step)?'word':''} ${both[0].step==='line'||both[0].step==='phrase'?'line':''}">${both.map(i=>esc(i.show)).join('&nbsp;&nbsp;&nbsp;')}</div>
    <p class="should">${both.map(i=>'<b dir="rtl">'+esc(i.show)+'</b> = '+esc(i.say)).join(' &nbsp;·&nbsp; ')}</p>
    <p class="say">${esc(step.teach.cue||'')}</p><div class="row" style="justify-content:center"><button class="gold" id="tdone">Done, go on</button></div></section>`;
-  document.getElementById('tdone').onclick=()=>{ step.teach=null; show(); }; return; }
+  Voice.cancel(); document.getElementById('tdone').onclick=()=>{ step.teach=null; show(); }; return; }
  const sp=STEP[it.step], isMean=!!sp.mean, isLine=it.step==='line', isWord=!['let','nek','beat','ear'].includes(it.step), isEar=it.step==='ear';
  const slips = isMean?(it.step==='m4'?[['ROOT','Wrong root letters'],['MEANING','Found the root, not the meaning'],['STUCK','Did not know']]:[['READSLIP','Read the word wrong'],['MEANING','Read it right, did not know the meaning'],['STUCK','Did not know']])
   : isLine?[['SLIP','1 or 2 slips'],['MANY','More slips, or stuck']]
@@ -101,8 +103,8 @@ function show(){
    :`<div class="big ${isLine||it.step==='phrase'?'line':isWord?'word':''}">${esc(it.show)}</div><p class="should">${isMean?(it.step==='m4'?'Ask: what are the 3 root letters, and what is it about? He should say: ':'Ask: what does it mean? He should say: '):isLine?'Read the whole line: ':'He should say: '}<b>${esc(it.say)}</b></p>`}
   <div class="answers"><button class="ok" data-a="RIGHT">${isLine?'Smooth, no slips':'Right'}</button>${slips.map(([c,t])=>`<button class="no" data-a="${c}">${esc(t)}</button>`).join('')}</div>
   <div id="ask"></div><div class="row"><button class="plain" data-go="home">Stop for now (saved)</button></div></section>`;
- const t0=performance.now();
- const answer=(ok,code)=>{ K.record(it.id,ok,code,Math.round(performance.now()-t0),RUN.day,RUN.kind); save(); RUN.i++; RUN.n++; show(); };
+ const t0=performance.now(); if(!isEar) Voice.start(it.id); else Voice.cancel();
+ const answer=(ok,code)=>{ keepClip(it, ok?'RIGHT':(code||'WRONG')); K.record(it.id,ok,code,Math.round(performance.now()-t0),RUN.day,RUN.kind); save(); RUN.i++; RUN.n++; show(); };
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; const ms=performance.now();
   if(a==='RIGHT') return answer(true);
   if(a==='TW'||a==='NTW'){ // which look-alike? one more tap tells the brain exactly which pair
@@ -110,7 +112,7 @@ function show(){
                        : it.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o),label:esc(N[k].n)+' read as '+esc(N[t.o].n)})));
    if(!opts.length) return answer(false,a==='TW'?'LETTER':'NEKUDA');
    document.getElementById('ask').innerHTML=`<div class="ask"><b>Which one?</b><div class="row">${opts.slice(0,8).map(o=>`<button data-c="${o.code}">${o.label}</button>`).join('')}<button data-c="${a==='TW'?'LETTER':'NEKUDA'}">Something else</button></div></div>`;
-   document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ K.record(it.id,false,x.dataset.c,Math.round(ms-t0),RUN.day,RUN.kind); save(); RUN.i++; RUN.n++; show(); });
+   document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ keepClip(it, x.dataset.c); K.record(it.id,false,x.dataset.c,Math.round(ms-t0),RUN.day,RUN.kind); save(); RUN.i++; RUN.n++; show(); });
    return; }
   answer(false,a); });
 }
@@ -159,7 +161,7 @@ function map(justDone){
  <section class="panel"><h3 style="margin-top:0">Letters</h3><div class="tiles">${tiles('let')}</div><h3>Nekudos</h3><div class="tiles">${tiles('nek')}</div>
   <p class="muted" style="margin-top:12px">Green: right and quick. Yellow: right, slow. Red: not right yet. Grey: not tried yet.</p></section>`;
 }
-app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go;
+app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel();
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
  if(v==='home') home(); else if(v==='check'||v==='today') startRun(v==='check'?'check':'today'); else if(v==='map') map(); else if(v==='race') race();
  else if(v==='send'){ map(); const t=summary(), box=document.getElementById('sendbox');
@@ -236,8 +238,61 @@ async function classPage(cid){ BID = null; K = null; RUN = null;
   app.querySelectorAll('[data-cboy]').forEach(x=>x.onclick=()=>openBoy(byId[x.dataset.cboy]));
 }
 
+/* ---------------- recordings: only with the parent's permission ---------------- */
+const isParent = () => Store.mode==='local' || !!(BOY && (BOY.guardians||[]).includes((Store.user()||{}).uid));
+function keepClip(it, mark){ const bid=BID, day=RUN&&RUN.day;
+  Voice.stop().then(c=>{ if(c && bid) return Store.addClip(bid, {blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark, markBy:'live', day}); })
+    .catch(e=>{ const el=document.getElementById('saved'); if(el) el.textContent='A recording was not saved: '+(e&&e.message||e); }); }
+function voicePanel(){
+  if(!Voice.supported()) return '';
+  const v = BOY && BOY.voice || {};
+  return `<h3>Recording ${name()} reading</h3>` + (v.rec
+    ? `<p class="muted">On. Each word he reads in practice is recorded for a few seconds.${v.train?' You also allowed using them, with no name, to build the tool that hears children read.':''}</p>
+       <div class="row"><button data-go="listen">Hear ${name()} read</button>${isParent()?'<button data-go="voice">Change</button>':''}</div>`
+    : `<p class="muted">${isParent()?`Off. When it is on, you and his rebbe can hear how he reads.`:'Off. Only his parent can turn it on.'}</p>${isParent()?'<div class="row"><button data-go="voice">Turn on recording</button></div>':''}`);
+}
+function voicePage(){
+  const v = BOY.voice || {};
+  app.innerHTML = `<section class="panel"><h2>Record ${name()} reading aloud?</h2><ol class="how">
+    <li>In practice, each word he reads is recorded for a few seconds. Nothing else is recorded.</li>
+    <li>Only you can hear it, and his rebbe if you joined his class.</li>
+    <li>You can turn it off, and erase every recording, at any time.</li></ol>
+   <p><label><input type="checkbox" id="vrec" ${v.rec?'checked':''}> <b>Yes, record ${name()} reading.</b></label></p>
+   <p><label><input type="checkbox" id="vtrain" ${v.train?'checked':''}> Also let the school use his recordings, with no name, to build a tool that can hear children read. (You can say no and still record.)</label></p>
+   <div class="row"><button class="gold" id="vsave">Save</button><button data-go="home">Back</button></div>
+   <h3>Erase</h3><div class="row"><button class="plain" id="verase">Erase all ${name()}'s recordings</button></div><p class="err" id="err"></p></section>`;
+  const rec = document.getElementById('vrec'), tr = document.getElementById('vtrain');
+  tr.onchange = () => { if(tr.checked) rec.checked = true; }; rec.onchange = () => { if(!rec.checked) tr.checked = false; };
+  document.getElementById('vsave').onclick = async () => { try{
+      if(rec.checked && !(await Voice.enable())) throw new Error('This device did not allow the microphone. Allow it in the browser settings, then try again.');
+      if(!rec.checked) Voice.off();
+      const nv = await Store.setVoice(BID, {rec:rec.checked, train:tr.checked}); BOY.voice = nv && nv.voice || nv; home();
+    }catch(e){ errBox('err')(e); } };
+  document.getElementById('verase').onclick = e => { const b=e.target; if(!b.dataset.sure){ b.dataset.sure='1'; b.textContent='Tap again to erase every recording of '+who; return; }
+    Store.eraseClips(BID).then(()=>{ b.textContent='Erased.'; }, errBox('err')); };
+}
+const MARKS = {RIGHT:'Right', WRONG:'Not right', STUCK:'Stuck', BLEND:'Could not blend', GUESS:'Guessed', ORDER:'Wrong order', SLIP:'Slips', MANY:'Many slips', READSLIP:'Read it wrong', MEANING:'Meaning', ROOT:'Root', LETTER:'Letter slip', NEKUDA:'Nekudah slip'};
+const markName = m => !m ? 'not marked yet' : MARKS[m] || (/^N?TWIN:/.test(m) ? 'Look-alike '+m.split(':')[1].replace('|',' / ') : m);
+async function listenPage(){
+  app.innerHTML = '<section class="panel"><p>Loading...</p></section>';
+  const xs = await Store.clips(BID);
+  xs.sort((a,b)=>(!!a.mark)-(!!b.mark));
+  app.innerHTML = `<section class="panel"><h2>Hear ${name()} read</h2>
+   <p class="muted">${xs.length?'His last readings. Tap Play, listen, and tap Right or Not right if the mark is wrong.':'No recordings yet. They are made during practice.'}</p>
+   <div class="boys">${xs.map(c=>{ const it=K.ITEM[c.item]||{show:'',say:c.say};
+     return `<div class="boy" data-clip="${esc(c.id)}"><button data-play="${esc(c.id)}">&#9654; Play</button><div class="grow"><b dir="rtl" style="font-family:'Noto Serif Hebrew',serif;font-size:26px">${esc(it.show)}</b>
+       <span class="muted">should be: ${esc(c.say||it.say)}</span><br><span class="muted">Mark: <b data-mk>${esc(markName(c.mark))}</b></span></div>
+       <button class="ok" style="font-size:16px;min-height:44px" data-mark="RIGHT">Right</button><button class="no" data-mark="WRONG">Not right</button></div>`; }).join('')}</div>
+   <div class="row"><button class="gold" data-go="home">Back</button></div><p class="err" id="err"></p></section>`;
+  const byId = Object.fromEntries(xs.map(c=>[c.id,c])); let audio = null;
+  app.querySelectorAll('[data-play]').forEach(b=>b.onclick=async()=>{ try{ if(audio) audio.pause(); audio = new Audio(await Store.clipUrl(byId[b.dataset.play])); await audio.play(); }catch(e){ errBox('err')({message:'This recording would not play on this device.'}); } });
+  app.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{ const row=b.closest('[data-clip]'), cid=row.dataset.clip;
+    Store.markClip(BID, cid, b.dataset.mark).then(()=>{ row.querySelector('[data-mk]').textContent=markName(b.dataset.mark); }, errBox('err')); });
+}
+
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
-  if(v==='boys'){ if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); boysPage().catch(fail); }
+  if(v==='voice') return voicePage(); if(v==='listen') return listenPage().catch(fail);
+  if(v==='boys'){ Voice.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); boysPage().catch(fail); }
   else if(v==='signout'){ save(true); Store.signOut(); } });
 function fail(e){ app.innerHTML = `<section class="panel"><h2>Something did not load</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="gold" onclick="location.reload()">Try again</button></div></section>`; }
 
