@@ -37,8 +37,22 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','classId','classCode','className','summary'])
           && okClass(request.resource.data))
         || (isRebbeOf(resource.data.classId)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['summary']));
-      allow delete: if isGuardian(resource.data);
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['summary']))
+        // a tutor or the other parent joins with a share code his parent made (one adult adds only himself)
+        || (signedIn() && !(uid() in resource.data.guardians)
+          && resource.data.guardians.size() < 6
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['guardians','shareCode'])
+          && request.resource.data.guardians == resource.data.guardians.concat([uid()])
+          && request.resource.data.shareCode is string
+          && exists(/databases/$(db)/documents/shareCodes/$(request.resource.data.shareCode))
+          && get(/databases/$(db)/documents/shareCodes/$(request.resource.data.shareCode)).data.boyId == bid
+          && get(/databases/$(db)/documents/shareCodes/$(request.resource.data.shareCode)).data.until > request.time)
+        // an adult who joined can step away (only himself; the parent who added him stays)
+        || (isGuardian(resource.data) && uid() != resource.data.guardians[0]
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['guardians'])
+          && request.resource.data.guardians == resource.data.guardians.removeAll([uid()]));
+      // only the parent who added him can erase him
+      allow delete: if signedIn() && resource.data.guardians[0] == uid();
 
       match /state/{doc} {
         allow read, write: if doc == 'main'
@@ -66,6 +80,20 @@ service cloud.firestore {
         && request.resource.data.item is string && request.resource.data.item.size() < 80
         && request.resource.data.path is string && request.resource.data.path.matches('clips/' + cid + '[.](webm|m4a)');
       allow read, update, delete: if false;
+    }
+
+    // Share codes: a parent lets a tutor or the other parent see and practice with his boy. Good for 7 days.
+    match /shareCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.owner == uid()
+        && request.resource.data.keys().hasOnly(['boyId','boyName','owner','until'])
+        && isGuardian(boy(request.resource.data.boyId))
+        && request.resource.data.boyName == boy(request.resource.data.boyId).name
+        && request.resource.data.until is timestamp
+        && request.resource.data.until < request.time + duration.value(8, 'd');
+      allow delete: if signedIn() && resource.data.owner == uid();
+      allow update: if false;
     }
 
     match /joinCodes/{code} {

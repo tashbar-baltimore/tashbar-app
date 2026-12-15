@@ -43,6 +43,23 @@ let failed = 0; const t = async (name, p) => { try { await p; console.log('ok  '
   await t('nobody can read recordings from the app', assertFails(P.doc('clips/k1abcdefgh').get()));
   await t('nobody can list recordings', assertFails(R.collection('clips').get()));
   await t('nobody can change a recording', assertFails(P.doc('clips/k1abcdefgh').update({mark:'WRONG'})));
+  // share codes: a tutor or the other parent joins the same boy
+  const {Timestamp} = require('firebase/firestore');
+  const soon = Timestamp.fromMillis(Date.now()+7*864e5), T = as('tutor');
+  await t('parent makes a share code for his boy', assertSucceeds(P.doc('shareCodes/SHARE1').set({boyId:'b1', boyName:'Moshe', owner:'parent', until:soon})));
+  await t('a share code cannot last more than a week', assertFails(P.doc('shareCodes/SHARE2').set({boyId:'b1', boyName:'Moshe', owner:'parent', until:Timestamp.fromMillis(Date.now()+30*864e5)})));
+  await t('a stranger cannot make a share code for someone else\'s boy', assertFails(X.doc('shareCodes/SHARE3').set({boyId:'b1', boyName:'Moshe', owner:'stranger', until:soon})));
+  await t('share codes cannot be listed', assertFails(X.collection('shareCodes').get()));
+  await t('a tutor cannot join without a code', assertFails(T.doc('boys/b1').update({guardians:['parent','tutor']})));
+  await t('a tutor cannot join with a wrong code', assertFails(T.doc('boys/b1').update({guardians:['parent','tutor'], shareCode:'NOPE00'})));
+  await t('a tutor cannot add someone else', assertFails(T.doc('boys/b1').update({guardians:['parent','stranger'], shareCode:'SHARE1'})));
+  await t('a tutor joins with the code', assertSucceeds(T.doc('boys/b1').update({guardians:['parent','tutor'], shareCode:'SHARE1'})));
+  await t('the tutor sees him and his practice', assertSucceeds(T.doc('boys/b1/state/main').get()));
+  await t('the tutor cannot erase him', assertFails(T.doc('boys/b1').delete()));
+  await t('the tutor cannot remove the parent', assertFails(T.doc('boys/b1').update({guardians:['tutor']})));
+  await t('the tutor can step away', assertSucceeds(T.doc('boys/b1').update({guardians:['parent']})));
+  await t('then he no longer sees him', assertFails(T.doc('boys/b1').get()));
+  await t('the parent deletes the share code', assertSucceeds(P.doc('shareCodes/SHARE1').delete()));
   await t('parent leaves the class', assertSucceeds(P.doc('boys/b1').update({classId:null, classCode:null, className:null})));
   await t('rebbe no longer sees him', assertFails(R.doc('boys/b1').get()));
   await t('parent removes his boy', assertSucceeds(P.doc('boys/b1/state/main').delete().then(()=>P.doc('boys/b1').delete())));

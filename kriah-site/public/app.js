@@ -27,7 +27,9 @@ const crown = n => { const i=Math.max(0,RANKS.findIndex(r=>r.name===n));
 function summaryOf(K){
   const H = K.holes(), st = id => K.status(id), tried = K.BANK.filter(i=>K.S.items[i.id]&&K.S.items[i.id].h.length);
   const cur = STEPS.find(sp=>!K.stepDone(sp.id));
-  return { top: H.slice(0,3).map(h=>({type:h.type, t:h.t, where:h.where||''})),
+  // the top gaps, with what the rebbe's group lesson needs (lesson.js): the look-alike pair, the piece, the rule
+  const keep = h => Object.fromEntries(Object.entries({type:h.type, t:h.t, where:h.where||'', a:h.a, b:h.b, nek:h.nek, cue:h.cue, item:h.item, step:h.step}).filter(([,v])=>v!==undefined&&v!==null));
+  return { top: H.slice(0,3).map(keep),
     step: cur ? cur.name : 'All steps done', stepId: cur ? cur.id : null,
     g: tried.filter(i=>['FAST','KEPT'].includes(st(i.id))).length, y: tried.filter(i=>st(i.id)==='RIGHT').length,
     r: tried.filter(i=>st(i.id)==='LEARNING').length, sessions: K.S.sessions||0, best: K.S.best||0,
@@ -301,7 +303,12 @@ async function boysPage(){ BID = null; K = null; RUN = null;
    ${boys.length ? `<section class="panel"><h3 style="margin-top:0">His rebbe</h3><p class="muted">If his rebbe uses this too, type the class code he gives you. Then his rebbe can see his gap map and practice with him.</p>
    <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> <span class="muted">${b.classId?'is in '+esc(b.className||'a class'):'no class yet'}</span></div>
      ${b.classId?`<button data-leave="${esc(b.id)}">Leave the class</button>`:`<input class="in" style="width:9em" placeholder="Class code" data-code="${esc(b.id)}"><button data-join="${esc(b.id)}">Join</button>`}
-     <button class="plain" data-rm="${esc(b.id)}">Remove</button></div>`).join('')}</div><p class="err" id="err2"></p></section>`:''}
+     ${Store.mine(b)?`<button class="plain" data-rm="${esc(b.id)}">Remove</button>`:`<button class="plain" data-step="${esc(b.id)}">Stop seeing him</button>`}</div>`).join('')}</div><p class="err" id="err2"></p></section>`:''}
+   ${Store.canShare ? `<section class="panel"><h3 style="margin-top:0">A tutor or the other parent</h3>
+   ${boys.filter(b=>Store.mine(b)).length ? `<p class="muted">Give them a code, so they can practice with him and see the same plan. It works for 7 days.</p>
+   <div class="boys">${boys.filter(b=>Store.mine(b)).map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> <span class="code" data-shown="${esc(b.id)}" hidden></span></div><button data-share="${esc(b.id)}">Make a code</button></div>`).join('')}</div>` : ''}
+   <p class="muted">Got a code from a parent? Type it here.</p>
+   <div class="row"><input class="in" id="sc" placeholder="Code" maxlength="8" autocomplete="off" style="width:9em"><button id="joinb">Join</button></div><p class="err" id="err4"></p></section>` : ''}
    <section class="panel"><h3 style="margin-top:0">For rebbeim: my classes</h3>
    ${classes.length?`<div class="boys">${classes.map(c=>`<div class="boy"><div class="grow"><b>${esc(c.name)}</b><br><span class="muted">Code for parents: </span><span class="code">${esc(c.code)}</span></div><button data-class="${esc(c.id)}">Open the class</button></div>`).join('')}</div>`
     :'<p class="muted">Make a class, then give its code to the parents. Each boy joins when his parent types the code.</p>'}
@@ -314,6 +321,12 @@ async function boysPage(){ BID = null; K = null; RUN = null;
   document.getElementById('addc').onclick = () => Store.addClass(document.getElementById('cn').value).then(boysPage, errBox('err3'));
   app.querySelectorAll('[data-join]').forEach(x=>x.onclick=()=>{ const c=app.querySelector(`[data-code="${x.dataset.join}"]`).value; Store.joinClass(x.dataset.join,c).then(boysPage, errBox('err2')); });
   app.querySelectorAll('[data-leave]').forEach(x=>x.onclick=()=>Store.leaveClass(x.dataset.leave).then(boysPage, errBox('err2')));
+  app.querySelectorAll('[data-share]').forEach(x=>x.onclick=()=>Store.shareBoy(x.dataset.share, byId[x.dataset.share].name).then(code=>{
+    const el=app.querySelector(`[data-shown="${x.dataset.share}"]`); el.textContent=code; el.hidden=false; x.textContent='Make a new code'; }, errBox('err4')));
+  const jb=document.getElementById('joinb'); if(jb){ jb.onclick=()=>Store.joinBoy(document.getElementById('sc').value).then(boysPage, errBox('err4'));
+    document.getElementById('sc').onkeydown=e=>{ if(e.key==='Enter') jb.click(); }; }
+  app.querySelectorAll('[data-step]').forEach(x=>x.onclick=()=>{ if(x.dataset.sure) return Store.leaveBoy(x.dataset.step).then(boysPage, errBox('err2'));
+    x.dataset.sure='1'; x.textContent='Tap again: you will no longer see '+byId[x.dataset.step].name; });
   app.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{ if(x.dataset.sure) return Store.removeBoy(x.dataset.rm).then(boysPage, errBox('err2'));
     x.dataset.sure='1'; x.textContent='Tap again to erase '+byId[x.dataset.rm].name+' and all his practice'; });
 }
@@ -324,9 +337,10 @@ async function classPage(cid){ BID = null; K = null; RUN = null;
   boys.forEach(b=>{ const s=b.summary, k = !s||!s.checkup ? 'zz:Checkup not done yet' : s.top[0] ? s.top[0].type+':'+s.top[0].t : 'zy:No clear gap: keep going'; (groups[k]=groups[k]||[]).push(b); });
   const keys = Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length || a.localeCompare(b));
   app.innerHTML = `<section class="panel"><h2>${esc(c.name)}</h2><p class="muted">${boys.length} ${boys.length===1?'boy':'boys'}. Code for parents: <span class="code">${esc(c.code)}</span></p>
-   <p>Boys with the same problem are together, so you can work with each group at once.</p>
-   ${keys.map(k=>`<div class="group"><h3>${esc(k.split(':').slice(1).join(':'))} (${groups[k].length})</h3><div class="boys">${groups[k].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>{ const s=b.summary;
-     return `<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${s&&s.rank?crown(s.rank):''}<br><span class="muted">${s?'Step: '+esc(s.step)+(s.top[0]&&s.top[0].where?' · <bdi>'+esc(s.top[0].where)+'</bdi>':'')+' · '+s.sessions+(s.sessions===1?' practice':' practices')+(s.best?' · race best '+s.best:''):'not started'}</span></div>${dots(s)}<button class="noprint" data-cboy="${esc(b.id)}">Practice with him</button></div>`; }).join('')}</div></div>`).join('') || '<p class="muted">No boys yet. Give the parents the code.</p>'}
+   <p>Boys with the same problem are together. Each group has a ready 5-minute lesson: open it, teach the group, done.</p>
+   ${keys.map((k,gi)=>{ const g=groups[k], h=!/^z[yz]:/.test(k)&&g[0].summary&&g[0].summary.top[0];
+     return `<div class="group"><h3>${esc(k.split(':').slice(1).join(':'))} (${g.length})</h3>${h&&window.KriahLesson?`<details class="lessonbox" ${gi===0?'open':''}><summary>The 5-minute lesson for ${g.length===1?'him':'these '+g.length+' boys'}</summary>${window.KriahLesson.render(h, g.map(b=>b.name).sort(), lessonPeg)}</details>`:''}<div class="boys">${groups[k].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>{ const s=b.summary;
+     return `<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${s&&s.rank?crown(s.rank):''}<br><span class="muted">${s?'Step: '+esc(s.step)+(s.top[0]&&s.top[0].where?' · <bdi>'+esc(s.top[0].where)+'</bdi>':'')+' · '+s.sessions+(s.sessions===1?' practice':' practices')+(s.best?' · race best '+s.best:''):'not started'}</span></div>${dots(s)}<button class="noprint" data-cboy="${esc(b.id)}">Practice with him</button></div>`; }).join('')}</div></div>`; }).join('') || '<p class="muted">No boys yet. Give the parents the code.</p>'}
    <div class="row noprint"><button class="gold" data-go="boys">Back</button><button onclick="print()">Print</button></div></section>`;
   const byId = Object.fromEntries(boys.map(b=>[b.id,b]));
   app.querySelectorAll('[data-cboy]').forEach(x=>x.onclick=()=>openBoy(byId[x.dataset.cboy]));
@@ -355,6 +369,9 @@ function pegFor(it){ if(!it||!PEGS) return null;
 const fadeOf = id => ({NEW:1, LEARNING:1, RIGHT:.45, FAST:.15, KEPT:.15})[K.status(id)] ?? 1;
 function pegCard(it, p){ return `<div class="pegcard"><div class="pegpic" style="--fade:${fadeOf(it.id)}">${p.svg}</div>
   <p class="pegline">${heb(p.line)}</p><p class="muted">${esc(p.name)}: <b>${esc(p.sound)}</b></p></div>`; }
+/* a peg picture for the rebbe's group lesson (full picture: it is for teaching it the first time) */
+const lessonPeg = (x, nek) => { const p = PEGS && (nek ? PEGS.neks[x] : PEGS.letters[x]);
+  return p ? `<div class="pegcard mini"><div class="pegpic" style="--fade:1">${p.svg}</div><p class="muted">${esc(p.name)}: <b>${esc(p.sound)}</b></p></div>` : ''; };
 const pairOf = (a,b) => PEGS && (PEGS.pairs[a+'|'+b] || PEGS.pairs[b+'|'+a]);
 function teachPeg(step, pct, sec){
   const items=(step.teach.both||[step.id]).map(id=>K.ITEM[id]), withPeg=items.map(i=>[i,pegFor(i)]).filter(x=>x[1]);
