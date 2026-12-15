@@ -40,6 +40,7 @@ function reviewOk(rv, version) {
     let r; try { r = await mod(b); } catch (e) { r = { fails: ['test crashed: ' + String(e.message).slice(0, 120)], oks: [], picks: [] }; }
     const picks = r.picks || [], longest = picks.filter(q => { const L = q.opts.map(o => String(o.name ? o.say : o).length); return L[q.right] === Math.max(...L) && L.filter(x => x === L[q.right]).length === 1; }).length;
     const longOk = !picks.length || longest <= picks.length / 3;
+    if (process.env.SHOW_LONGEST) picks.forEach(q => { const L = q.opts.map(o => String(o.name ? o.say : o).length); if (L[q.right] === Math.max(...L)) console.log('  LONGEST', q.id, '|', q.say, '|', q.opts.map((o, i) => (i === q.right ? '*' : '') + (o.name ? o.say : o)).join(' / ')); });
     const why = reviewOk(reviews[p], version), played = r.fails.length === 0;
     const ready = played && !why && longOk;
     lessons[p] = { version, engine, fails: r.fails.length, failList: r.fails.slice(0, 5), played: played ? { by: 'v2/tests/g2-math-pv.js', sizes: '1366x768 all right; 390x844 with misses', date: new Date().toISOString().slice(0, 10) } : null,

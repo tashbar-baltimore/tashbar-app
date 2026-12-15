@@ -9,11 +9,11 @@
 (function () {
   var S = window.STAGE = {
     rates: { right: 10, streak: 100, best: 300, preview: true },   /* the server's published rates (GameCore: gameRight, gameStreak, gameBest) */
-    slots: 40, label: 'Your tray', key: 'st', filled: 0, cents: 0, streak: 0, bestStreak: 0, firstTry: 0, items: 0,
+    slots: 40, label: 'Your tray', key: 'st', filled: 0, cents: 0, streak: 0, bestStreak: 0, firstTry: 0, items: 0, bonuses: 0, misses: [],
     paid: false, miss: false, mute: false, silent: false, ac: null, last: null, fresh: false,
     mount: function (o) {
       o = o || {}; if (o.grower) { S.slots = o.grower.slots || 40; S.label = o.grower.label || S.label; }
-      S.key = o.key || location.pathname; S.filled = S.cents = S.streak = S.bestStreak = S.firstTry = S.items = 0;
+      S.key = o.key || location.pathname; S.filled = S.cents = S.streak = S.bestStreak = S.firstTry = S.items = S.bonuses = 0; S.misses = [];
       document.body.classList.add('st');
       document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('button,[data-tap]'); if (b) S.last = b; }, true);
       if (window.speechSynthesis) { try { speechSynthesis.getVoices(); } catch (e) {} }
@@ -78,11 +78,11 @@
       S.paid = true; S.firstTry++; S.streak++; if (S.streak > S.bestStreak) S.bestStreak = S.streak; S.cents += S.rates.right;
       if (S.filled < S.slots) { S.filled++; S.fresh = true; }
       S.coin(el); setTimeout(function () { S.tone([[1568, .08, .12, 'sine'], [2093, .14, .12, 'sine']]); }, 250);
-      if (S.streak % 10 === 0) { S.cents += S.rates.streak; var n = S.streak; setTimeout(function () { S.banner('<b>' + n + ' in a row!</b> +$' + (S.rates.streak / 100).toFixed(2)); S.tone([[523, .1], [659, .1], [784, .1], [1047, .3]]); }, 400); }
+      if (S.streak % 10 === 0) { S.cents += S.rates.streak; S.bonuses++; var n = S.streak; setTimeout(function () { S.banner('<b>' + n + ' in a row!</b> +$' + (S.rates.streak / 100).toFixed(2)); S.tone([[523, .1], [659, .1], [784, .1], [1047, .3]]); }, 400); }
       setTimeout(S.redraw, 420);
     },
     wrong: function (el) {
-      el = el || S.last; if (S.silent) return; S.miss = true;
+      el = el || S.last; if (S.silent) return; S.miss = true; S.misses.push(((window.__pv && window.__pv.id) || '') + '#' + S.items);
       if (el && el.classList) { el.classList.remove('st-shake'); void el.offsetWidth; el.classList.add('st-shake'); }
       S.tone([[180, .18, .2, 'sawtooth'], [140, .22, .15, 'sawtooth']]);
       if (S.streak) { S.streak = 0; setTimeout(S.redraw, 100); }
@@ -94,6 +94,6 @@
       return '<div class="st-stars">' + [1, 2, 3].map(function (i) { return '<span class="' + (i <= stars ? 'on' : '') + '" style="animation-delay:' + i * 0.25 + 's">★</span>'; }).join('') + '</div>' +
         '<p style="text-align:center;font-size:22px;margin:4px 0 14px"><b>$' + (S.cents / 100).toFixed(2) + '</b> earned' + (S.rates.preview ? ' (preview)' : '') + ' · <b>' + S.filled + '</b> on the ' + S.label + (nb ? ' · <span class="st-nb">New best!</span>' : '') + '</p>';
     },
-    state: function () { return { filled: S.filled, cents: S.cents, streak: S.streak, bestStreak: S.bestStreak, firstTry: S.firstTry, items: S.items, spoken: S.lastSpoken }; }
+    state: function () { return { filled: S.filled, cents: S.cents, streak: S.streak, bestStreak: S.bestStreak, firstTry: S.firstTry, items: S.items, bonuses: S.bonuses, misses: S.misses.slice(), spoken: S.lastSpoken }; }
   };
 })();

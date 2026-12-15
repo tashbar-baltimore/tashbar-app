@@ -144,7 +144,8 @@ module.exports = async function (browser) {
       if (r.long.size) bad('instruction sentences over 8 words: ' + [...r.long].slice(0, 3).join(' | '));
       if (r.wide) bad(`wider than the screen at ${r.wide} (${tag})`);
       if (r.end.log.product.length !== L.product) bad(`the Done screen should show ${L.product} things he made, shows ${r.end.log.product.length}`);
-      const s = r.end.s, expect = s.firstTry * 10 + Math.floor(s.bestStreak / 10) * 100;
+      const s = r.end.s, expect = s.firstTry * 10 + s.bonuses * 100;
+      if (!miss && s.misses.length) bad('a wrong tap in the all-right run at ' + s.misses.join(', '));
       if (!miss && s.cents !== expect) bad(`money ${s.cents} cents, expected ${expect} from ${s.firstTry} first-try answers`);
       if (!miss && r.end.log.checkA !== 6) bad('all-right run should pass the check 6 of 6');
       if (!miss && s.firstTry < L.minPaid) bad(`only ${s.firstTry} first-try answers paid; expected ${L.minPaid}`);
