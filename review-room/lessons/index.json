@@ -2008,7 +2008,7 @@
   "kind": "Story Case",
   "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
   "from1": "READ.LIT.L07.01 “Character, conflict and theme”",
-  "version": "4",
+  "version": 5,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
@@ -2027,7 +2027,8 @@
    "v2: hook line cut to 40 words or fewer.",
    "v2: wrong choices lengthened (each a real but weaker answer, or ruled out by the story) and the turning-point answer said as a conclusion, so the right choice is the longest in only 4 of 15 questions.",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v4: theme wrong choices rewritten as full theme sentences built from the story, not topic labels"
+   "v4: theme wrong choices rewritten as full theme sentences built from the story, not topic labels",
+   "v5: Shabbos fix: the wrong choice about driving Mr. Weiss home is gone (now a seat by the door). Carrying the cake on Shabbos is listed for a rebbe (eruv)."
   ],
   "kept": [
    "Same skill and place on the path (Grade 6, character, conflict and theme).",
@@ -2610,7 +2611,7 @@
   "kind": "Story Case",
   "title": "Why They Act: traits, reasons and what happens next",
   "from1": "READ.LIT.L04.04 “Why They Act: Clock Tower”",
-  "version": 3,
+  "version": 4,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -2627,7 +2628,8 @@
    "v2: hook cut to 20 words or fewer.",
    "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 16 questions; two right answers said as conclusions.",
    "v2: the truck, argument, walk-out, torn-paper and new-story pictures show only after he answers (they show the answer or the next page).",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v4: Shabbos fix: the urn story is now a Sunday siyum breakfast (no Kiddush urn plugged in on Shabbos)."
   ],
   "kept": [
    "The same chapters (4 to 6) and the book's own pictures.",
@@ -2763,7 +2765,7 @@
   "kind": "Story Case",
   "title": "Trait Detective: describe a character from what he does, says and thinks",
   "from1": "READ.LIT.L05.04 “Trait Detective”",
-  "version": 3,
+  "version": 4,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -2779,7 +2781,8 @@
    "v2: hook cut to 30 words or fewer.",
    "v2: wrong choices rewritten to be about things on the same page (the Yehuda trait ask no longer offers the next page’s hot ears), so the right choice is the longest in none of 15 questions; two right answers said as conclusions.",
    "v2: the notebook, empty-box and cup-tower pictures show only after he answers (they show the answer).",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v4: Yom Tov fix: Dovid builds the alarm two days before Sukkos, not on the night of Yom Tov."
   ],
   "kept": [
    "The same skill and place on the path (before motive, L05.05).",
@@ -4472,13 +4475,14 @@
   "kind": "Story Case",
   "title": "Text tools: Birds at the Feeder",
   "from1": "READ.COMP.L03.02 “Text Tools”",
-  "version": 3,
+  "version": "4",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "ladder": "How texts are built · Grade 2",
   "summary": "Grade 2 step of the “How texts are built” ladder. He reads a real library fact page, Birds at the Feeder, and uses its text tools: the headings to pick the right part, the bold words and the word box to learn a word, and the caption to learn about the picture. One fact (the bird's name) is only in the caption. Then a new page about owls with help, and a last page about bees alone.",
   "changes": [
+   "v4: fresh-review must-fixes applied: scene 8 now says small birds hide when the jays yell, so he can work out why (same for the fox twin and the because screen); heading, caption and bold asks need reading; last check asks him to use a heading to find a fact and a caption fact; hard words (grosbeak, mallard, heron, chickadee, sunflower) swapped; scene 2 proofs need two parts; weak wrong choices replaced; scene 12 alt says dish",
    "One real fact page instead of emoji scenes: Birds at the Feeder from the library, with real headings, bold words, a word box and captions drawn on the page.",
    "He uses the tools to answer real questions: which part to read for a fact, what a bold word means, what the picture shows.",
    "A heading-or-caption trap: the page has both, and he must tap the caption.",
@@ -5513,12 +5517,13 @@
   "kind": "Story Case",
   "title": "Two Rain Stories: a story and a poem, side by side",
   "from1": "New for 2.0 (1.0 has no Grade 2 lesson for this)",
-  "version": 3,
+  "version": "4",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Grade 2 step of the comparing ladder (RL.2.9). He reads a little library story and a library poem that both tell about rain on the sukkah, and fills a side-by-side card: what is the same, what only the story tells, what only the poem tells. Then the two endings side by side, a pair of mitten stories with help, a challah pair alone, and tomorrow's snow pair.",
   "changes": [
+   "v4: fresh-review must-fixes applied: poem lines cut to 8 words or fewer and 20 words a screen (wail/sail and fish gone); last case now has the same helper in both so big/flat is the only difference; build-it proof is a story line plus a poem line; two-part proofs use proofAll; weak wrong choices replaced; scene 2 no longer says bunny; pictures fixed (scene 5, 7 picAfter, 14); tomorrow proof shows Gavi plays. KODESH for a rebbe: eating in the sukkah while it drips (scene 7), waiting for the rain, Sukkos setting",
    "New lesson: 1.0 has no Grade 2 lesson that puts two versions of a story side by side.",
    "He reads two whole library texts (about 300 words in all), the story with its own pictures.",
    "Every compare ask is pick-and-prove; the endings and the mitten pair need a tap in BOTH texts.",
@@ -5898,12 +5903,13 @@
   "kind": "Story Case",
   "title": "Clue Spotter: find what a word means from the clues around it",
   "from1": "READ.VOC.L03.04 “Clue Spotter”",
-  "version": 3,
+  "version": "4",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
   "summary": "Grade 2 step of the “Words and language” ladder. He reads the whole book The Backyard Campout and fills Shmuli's word file: campout, sunrise, fast asleep. Each one is pick and prove: he picks the meaning, then taps the clue words. Then a new story with help, and one he has never seen, alone.",
   "changes": [
+   "v4: fresh-review must-fixes applied: review and 'huge' wrong choices are real mistakes; proof taps that did not show the answer alone fixed (proofAll pairs, 'Hop was thumping his foot.'); scene 14 alt true and picAfter (scene 13 too); 'crept' and 'campsite' swapped; tip adds sound words and sayings; scene 6 now asks what a flashlight is. KODESH for a rebbe: Kosel stones (watch screen), Erev Shabbos market and shul (case), left as is",
    "He finds word meanings inside a whole real book, not one-line sentences.",
    "One job runs the lesson: fill the word file (campout, sunrise, fast asleep).",
    "Every meaning question is pick and prove: he taps the clue that proves it.",

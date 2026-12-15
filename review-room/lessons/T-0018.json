@@ -4,7 +4,7 @@
  "NOTE": "Strand 3 'Characters, setting and plot', Grade 4 step. He reads the whole first chapter of The Missing Esrog (Inside the Silver Box) and builds a character file on the boys: what each one does, says and thinks, what kind of boy that shows, and which clues are only a feeling. Each ask: pick, then tap the words that prove it. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0018",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -141,7 +141,7 @@
    "type": "watch",
    "pic": "core-c45-p-gadget",
    "alt": "In a basement workshop, a boy in a kippah holds up a homemade gadget with a little fan while his friends lean in, smiling.",
-   "text": "On Erev Sukkos, the radio said a big wind was coming. Most of the boys forgot about it by supper. Not Dovid.\n\n\"The rebbe's sukkah has thin walls,\" he thought. \"If the wind comes at night, nobody will know.\"\n\nThat night he went down to the basement. He built an alarm out of a toy fan, a buzzer and a battery. When the fan spins fast, the buzzer goes off.\n\nThe next morning he was yawning. \"Now we can hold the walls before they fall,\" he said.",
+   "text": "Two days before Sukkos, the radio said a big wind was coming. Most of the boys forgot about it by supper. Not Dovid.\n\n\"The rebbe's sukkah has thin walls,\" he thought. \"If the wind comes at night, nobody will know.\"\n\nThat night he went down to the basement. He built an alarm out of a toy fan, a buzzer and a battery. When the fan spins fast, the buzzer goes off.\n\nThe next morning he was yawning. \"Now we can hold the walls before they fall,\" he said.",
    "say": "Watch me describe a character.",
    "demo": [
     {
