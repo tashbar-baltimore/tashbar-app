@@ -1,0 +1,54 @@
+# Kriah practice site
+
+The full Kriah site: the same checkup, daily practice, gap map and one-minute race as
+`docs/kriah/index.html`, plus sign-in, "my boys", and a rebbe's class view.
+It is its own site (not 1.0, not 2.0). Plan and stages: `docs/kriah/SCALE-PLAN.md`.
+
+## What a parent sees
+1. Sign in (Google, or email and password).
+2. Add his son by first name or nickname. Tap Start. The first time is the checkup.
+3. Every day: Today's practice (10 minutes), the race, the gap map, "Send to his rebbe".
+4. Optional: type the class code from his rebbe. Then the rebbe sees him too.
+
+## What a rebbe sees
+- "Make a class" gives a 6-letter code for the parents.
+- The class page groups the boys by their top problem (all the Bet/Kaf boys together, and so on),
+  with each boy's step and progress, a Print button, and "Practice with him".
+
+## Privacy (firestore.rules)
+- A boy is saved by first name or nickname only; nothing else about him is asked.
+- Only the parent who added him sees him. A rebbe sees him only after the parent types that class's
+  code, and only until the parent taps "Leave the class". A rebbe may practice with him and update his
+  progress, but cannot rename, remove or take him over. Codes cannot be listed or guessed in bulk.
+
+## Files
+- `public/brain.js`: the brain and the word list (the same code as the one-page tool).
+- `public/store.js`: saving. With `config.js` filled in: Firebase sign-in and database.
+  Without it: saved on this device only (that is also how the tests run).
+- `public/app.js`, `index.html`, `site.css`: the screens.
+- `firestore.rules`: who may see and change what. `firebase.json`: hosting settings.
+- `tests/`: `play-local.js` (a made-up parent and rebbe, computer and phone size),
+  `rules.test.js` (27 privacy checks), `play-cloud.js` (the signed-in site end to end).
+
+## Running the checks
+```
+node kriah-site/tests/play-local.js [folder for pictures]
+cd kriah-site && npx firebase emulators:exec --only firestore --project demo-kriah "node tests/rules.test.js"
+cd kriah-site && npx firebase emulators:exec --only firestore,auth --project demo-kriah "node tests/play-cloud.js"
+```
+The last two need `firebase-tools` and `@firebase/rules-unit-testing` (npm) and Java.
+
+## Setting it up (HoS clicks, about 10 minutes)
+1. Go to console.firebase.google.com, signed in with the school account. "Create a project".
+   Name: the program's name (for example "kriah-practice"). Google Analytics: off.
+2. Build, Authentication, Get started. Turn on "Email/Password" and "Google".
+3. Build, Firestore Database, Create database. Location: us-east4. Start in production mode.
+4. Project settings (gear), "Your apps", the `</>` web button. Nickname "Kriah site". No hosting box.
+   Copy the `firebaseConfig` block it shows and send it to Claude (it is not secret).
+5. Claude puts it in `public/config.js`. Publishing the site and the rules from GitHub needs one
+   more step (a key added in GitHub settings); Claude writes those clicks when the project exists.
+
+## Still to come
+- "Hear it" buttons with the rebbe's recordings (`docs/kriah/RECORDING-SCRIPT.html`, cut with
+  `docs/kriah/cut_recordings.py`).
+- A second parent on the same boy (a share code), and a school view (all classes) when schools join.

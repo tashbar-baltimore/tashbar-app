@@ -181,13 +181,13 @@ function signIn(){ BID = null; K = null;
 async function boysPage(){ BID = null; K = null; RUN = null;
   const [boys, classes] = await Promise.all([Store.boys(), Store.classes()]);
   app.innerHTML = `<section class="panel"><h2>${boys.length ? 'Who is reading today?' : 'Add your son'}</h2>
-   <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b><br><span class="muted">${b.summary ? esc(b.summary.top[0] ? 'Working on: '+b.summary.top[0].t : b.summary.step) : 'Start with the checkup'}</span></div>
+   <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b><br><span class="muted">${b.summary ? esc(b.summary.top[0] ? 'Working on: '+b.summary.top[0].t : 'Now learning: '+b.summary.step) : 'Start with the checkup'}</span></div>
      ${dots(b.summary)}<button class="gold" data-boy="${esc(b.id)}">Start</button></div>`).join('')}</div>
    <h3>${boys.length?'Add another boy':'His first name'}</h3>
-   <div class="row"><input class="in" id="bn" placeholder="First name or nickname" maxlength="30" autocomplete="off"><button id="addb">Add</button></div><p class="err" id="err"></p>
+   <div class="row"><input class="in" id="bn" placeholder="First name or nickname" maxlength="30" autocomplete="off"><button id="addb" class="${boys.length?'':'gold'}">Add</button></div><p class="err" id="err"></p>
    <p class="note">First name or a nickname only. No last name is needed.</p></section>
    ${boys.length ? `<section class="panel"><h3 style="margin-top:0">His rebbe</h3><p class="muted">If his rebbe uses this too, type the class code he gives you. Then his rebbe can see his gap map and practice with him.</p>
-   <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> <span class="muted" data-cname="${esc(b.classId||'')}">${b.classId?'is in a class':'no class yet'}</span></div>
+   <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> <span class="muted">${b.classId?'is in '+esc(b.className||'a class'):'no class yet'}</span></div>
      ${b.classId?`<button data-leave="${esc(b.id)}">Leave the class</button>`:`<input class="in" style="width:9em" placeholder="Class code" data-code="${esc(b.id)}"><button data-join="${esc(b.id)}">Join</button>`}
      <button class="plain" data-rm="${esc(b.id)}">Remove</button></div>`).join('')}</div><p class="err" id="err2"></p></section>`:''}
    <section class="panel"><h3 style="margin-top:0">For rebbeim: my classes</h3>
@@ -195,8 +195,8 @@ async function boysPage(){ BID = null; K = null; RUN = null;
     :'<p class="muted">Make a class, then give its code to the parents. Each boy joins when his parent types the code.</p>'}
    <div class="row"><input class="in" id="cn" placeholder="Class name, e.g. Kitah Alef" maxlength="30" autocomplete="off"><button id="addc">Make a class</button></div><p class="err" id="err3"></p></section>`;
   const byId = Object.fromEntries(boys.map(b=>[b.id,b]));
-  app.querySelectorAll('[data-cname]').forEach(async el=>{ const cid=el.dataset.cname; if(cid){ const n=await Store.className(cid); if(n) el.textContent='is in '+n; } });
   app.querySelectorAll('[data-boy]').forEach(x=>x.onclick=()=>openBoy(byId[x.dataset.boy]));
+  app.querySelectorAll('[data-class]').forEach(x=>x.onclick=()=>classPage(x.dataset.class).catch(fail));
   document.getElementById('addb').onclick = () => Store.addBoy(document.getElementById('bn').value).then(b=>openBoy(b), errBox('err'));
   document.getElementById('bn').onkeydown = e => { if(e.key==='Enter') document.getElementById('addb').click(); };
   document.getElementById('addc').onclick = () => Store.addClass(document.getElementById('cn').value).then(boysPage, errBox('err3'));
@@ -211,10 +211,10 @@ async function classPage(cid){ BID = null; K = null; RUN = null;
   const boys = await Store.classBoys(cid), groups = {};
   boys.forEach(b=>{ const s=b.summary, k = !s||!s.checkup ? 'zz:Checkup not done yet' : s.top[0] ? s.top[0].type+':'+s.top[0].t : 'zy:No clear gap: keep going'; (groups[k]=groups[k]||[]).push(b); });
   const keys = Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length || a.localeCompare(b));
-  app.innerHTML = `<section class="panel"><h2>${esc(c.name)}</h2><p class="muted">${boys.length} boys. Code for parents: <span class="code">${esc(c.code)}</span></p>
+  app.innerHTML = `<section class="panel"><h2>${esc(c.name)}</h2><p class="muted">${boys.length} ${boys.length===1?'boy':'boys'}. Code for parents: <span class="code">${esc(c.code)}</span></p>
    <p>Boys with the same problem are together, so you can work with each group at once.</p>
    ${keys.map(k=>`<div class="group"><h3>${esc(k.split(':').slice(1).join(':'))} (${groups[k].length})</h3><div class="boys">${groups[k].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>{ const s=b.summary;
-     return `<div class="boy"><div class="grow"><b>${esc(b.name)}</b><br><span class="muted">${s?esc('Step: '+s.step+(s.top[0]&&s.top[0].where?' · '+s.top[0].where:'')+' · '+s.sessions+' practices'+(s.best?' · race best '+s.best:'')):'not started'}</span></div>${dots(s)}<button class="noprint" data-cboy="${esc(b.id)}">Practice with him</button></div>`; }).join('')}</div></div>`).join('') || '<p class="muted">No boys yet. Give the parents the code.</p>'}
+     return `<div class="boy"><div class="grow"><b>${esc(b.name)}</b><br><span class="muted">${s?'Step: '+esc(s.step)+(s.top[0]&&s.top[0].where?' · <bdi>'+esc(s.top[0].where)+'</bdi>':'')+' · '+s.sessions+(s.sessions===1?' practice':' practices')+(s.best?' · race best '+s.best:''):'not started'}</span></div>${dots(s)}<button class="noprint" data-cboy="${esc(b.id)}">Practice with him</button></div>`; }).join('')}</div></div>`).join('') || '<p class="muted">No boys yet. Give the parents the code.</p>'}
    <div class="row noprint"><button class="gold" data-go="boys">Back</button><button onclick="print()">Print</button></div></section>`;
   const byId = Object.fromEntries(boys.map(b=>[b.id,b]));
   app.querySelectorAll('[data-cboy]').forEach(x=>x.onclick=()=>openBoy(byId[x.dataset.cboy]));

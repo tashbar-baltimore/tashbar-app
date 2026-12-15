@@ -17,10 +17,11 @@ service cloud.firestore {
     function okName(n) { return n is string && n.size() >= 1 && n.size() <= 30; }
     // a class link is either empty, or matches a real class code
     function okClass(d) {
-      return (d.classId == null && d.classCode == null)
+      return (d.classId == null && d.classCode == null && d.get('className', null) == null)
         || (d.classCode is string
             && exists(/databases/$(db)/documents/joinCodes/$(d.classCode))
-            && get(/databases/$(db)/documents/joinCodes/$(d.classCode)).data.classId == d.classId);
+            && get(/databases/$(db)/documents/joinCodes/$(d.classCode)).data.classId == d.classId
+            && d.get('className', null) == get(/databases/$(db)/documents/joinCodes/$(d.classCode)).data.className);
     }
 
     match /boys/{bid} {
@@ -29,11 +30,11 @@ service cloud.firestore {
         && request.resource.data.guardians == [uid()]
         && okName(request.resource.data.name)
         && request.resource.data.classId == null && request.resource.data.classCode == null
-        && request.resource.data.keys().hasOnly(['name','guardians','classId','classCode','summary','created']);
+        && request.resource.data.keys().hasOnly(['name','guardians','classId','classCode','className','summary','created']);
       allow update: if (isGuardian(resource.data)
           && request.resource.data.guardians == resource.data.guardians
           && okName(request.resource.data.name)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','classId','classCode','summary'])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','classId','classCode','className','summary'])
           && okClass(request.resource.data))
         || (isRebbeOf(resource.data.classId)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['summary']));

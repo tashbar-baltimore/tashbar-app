@@ -11,19 +11,21 @@ const newCode = () => Array.from({length:6},()=>CODE_ABC[Math.floor(Math.random(
 const cleanName = n => String(n||'').replace(/\s+/g,' ').trim().slice(0,30);
 const cleanCode = c => String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 
-/* history is packed small for saving: {ok,ms,code,day,mode} -> [ok,ms,code,day,mode], last 20 only */
+/* history is packed small for saving (the server takes no lists inside lists):
+   {ok,ms,code,day,mode} -> "ok,ms,code,day,mode" joined by ";", last 20 only */
 const HKEEP = 20;
 function pack(S){
   const out = Object.assign({}, S, {items:{}});
   Object.keys(S.items||{}).forEach(id=>{ const s=S.items[id];
-    out.items[id] = Object.assign({}, s, {h:(s.h||[]).slice(-HKEEP).map(h=>[h.ok?1:0,h.ms|0,h.code||null,h.day,h.mode||null])}); });
-  return out;
+    out.items[id] = Object.assign({}, s, {h:(s.h||[]).slice(-HKEEP).map(h=>[h.ok?1:0,h.ms|0,h.code||'',h.day,h.mode||''].join(',')).join(';')}); });
+  return JSON.parse(JSON.stringify(out));   // drops "undefined", which the server refuses
 }
 function unpack(P){
   if(!P) return {};
   const S = Object.assign({}, P, {items:{}});
   Object.keys(P.items||{}).forEach(id=>{ const s=P.items[id];
-    S.items[id] = Object.assign({}, s, {h:(s.h||[]).map(h=>Array.isArray(h)?{ok:!!h[0],ms:h[1],code:h[2],day:h[3],mode:h[4]}:h)}); });
+    S.items[id] = Object.assign({}, s, {h:typeof s.h==='string' ? (s.h?s.h.split(';'):[]).map(x=>{ const [ok,ms,code,day,mode]=x.split(',');
+      return {ok:ok==='1', ms:+ms, code:code||null, day:+day, mode:mode||null}; }) : (s.h||[])}); });
   return S;
 }
 
@@ -47,9 +49,8 @@ function LocalStore(){
     async putState(bid,S){ db.states[bid]=pack(S); put(); },
     async putSummary(bid,sum){ if(db.boys[bid]){ db.boys[bid].summary=sum; put(); } },
     async joinClass(bid,code){ code=cleanCode(code); const c=db.codes[code]; if(!c||!db.classes[c.classId]) throw new Error('That class code was not found. Check it with his rebbe.');
-      Object.assign(db.boys[bid],{classId:c.classId,classCode:code}); put(); return db.classes[c.classId].name; },
-    async leaveClass(bid){ Object.assign(db.boys[bid],{classId:null,classCode:null}); put(); },
-    async className(cid){ return db.classes[cid] ? db.classes[cid].name : ''; },
+      Object.assign(db.boys[bid],{classId:c.classId,classCode:code,className:db.classes[c.classId].name}); put(); return db.classes[c.classId].name; },
+    async leaveClass(bid){ Object.assign(db.boys[bid],{classId:null,classCode:null,className:null}); put(); },
     async classes(){ return Object.values(db.classes).sort((a,b)=>a.name.localeCompare(b.name)); },
     async addClass(name){ name=cleanName(name); if(!name) throw new Error('Type a name for the class.');
       let code; do code=newCode(); while(db.codes[code]);
@@ -62,6 +63,7 @@ function LocalStore(){
 function CloudStore(firebase, config){
   const app = firebase.initializeApp(config), auth = firebase.auth(), fs = firebase.firestore();
   const FV = firebase.firestore.FieldValue;
+  if(config.emulator){ auth.useEmulator('http://127.0.0.1:9099'); fs.useEmulator('127.0.0.1', 8085); } // tests only
   let me = null, readyP = new Promise(res=>{ const off=auth.onAuthStateChanged(u=>{ setMe(u); off(); res(me); }); });
   function setMe(u){ me = u ? {uid:u.uid, name:u.displayName||u.email||'Signed in', email:u.email} : null; }
   auth.onAuthStateChanged(setMe);
@@ -87,7 +89,7 @@ function CloudStore(firebase, config){
     boys: wrap(async ()=>{ const uid=need(); const q=await fs.collection('boys').where('guardians','array-contains',uid).get();
       return q.docs.map(row).sort((a,b)=>a.name.localeCompare(b.name)); }),
     addBoy: wrap(async name=>{ const uid=need(); name=cleanName(name); if(!name) throw new Error('Type his first name.');
-      const ref=fs.collection('boys').doc(); const b={name, guardians:[uid], classId:null, classCode:null, summary:null, created:FV.serverTimestamp()};
+      const ref=fs.collection('boys').doc(); const b={name, guardians:[uid], classId:null, classCode:null, className:null, summary:null, created:FV.serverTimestamp()};
       await ref.set(b); return Object.assign({id:ref.id}, b); }),
     removeBoy: wrap(async bid=>{ need(); await stateRef(bid).delete(); await boyRef(bid).delete(); }),
     getState: wrap(async bid=>{ need(); const d=await stateRef(bid).get(); return unpack(d.exists ? d.data().S : null); }),
@@ -95,9 +97,8 @@ function CloudStore(firebase, config){
     putSummary: wrap(async (bid,sum)=>{ need(); await boyRef(bid).update({summary:sum}); }),
     joinClass: wrap(async (bid,code)=>{ need(); code=cleanCode(code);
       const c=await fs.collection('joinCodes').doc(code||'-').get(); if(!c.exists) throw new Error('That class code was not found. Check it with his rebbe.');
-      await boyRef(bid).update({classId:c.data().classId, classCode:code}); return c.data().className || 'his class'; }),
-    leaveClass: wrap(async bid=>{ need(); await boyRef(bid).update({classId:null, classCode:null}); }),
-    className: async cid=>{ try{ const d=await fs.collection('classes').doc(cid).get(); return d.exists?d.data().name:''; }catch(e){ return ''; } },
+      const className=c.data().className||'his class'; await boyRef(bid).update({classId:c.data().classId, classCode:code, className}); return className; }),
+    leaveClass: wrap(async bid=>{ need(); await boyRef(bid).update({classId:null, classCode:null, className:null}); }),
     classes: wrap(async ()=>{ const uid=need(); const q=await fs.collection('classes').where('rebbes','array-contains',uid).get();
       return q.docs.map(row).sort((a,b)=>a.name.localeCompare(b.name)); }),
     addClass: wrap(async name=>{ const uid=need(); name=cleanName(name); if(!name) throw new Error('Type a name for the class.');
