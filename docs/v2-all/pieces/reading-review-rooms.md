@@ -9,3 +9,4 @@
 - **Open questions:**
   - Rebbe checks listed in each lesson's gates (kodesh touches), e.g. T-0026 Friday-night log entry, T-0032 matzah text.
   - 7 rooms are shared with the owner only; the server cannot change sharing: share prove-b, theme, chars, pov, struct, compare, words with the organization.
+- **Reviews:** `docs/v2-all/reviews/reading-review-rooms.md` (outside audit, 15 Dec). Its points 1-4 are being fixed now (honest labels done; wrong choices, proofs, lengths rebuilt; fresh reviews with a proof check under way). Point 5: the Grade 2 rewrites hold 20 words a screen. Point 7: T-0002 is now in the Home room only, outside the skill rooms.
