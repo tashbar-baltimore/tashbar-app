@@ -26,7 +26,11 @@ Grade 3, then 4, 5, 6, 7, 8. Inside a grade, the unit order of the 1.0 skill map
 | 13 | frac3b | equal fractions cover the same amount | FRAC.L04.03 | built, passes 1366 + 390 |
 | 14 | frac3c | whole numbers as fractions | FRAC.L04.04 | built, passes 1366 + 390 |
 | 15 | frac3d | compare fractions with the same top or bottom | FRAC.L04.05 | built, passes 1366 + 390 |
-| 17-21 | meas3a-e | area by counting, area by multiplying, perimeter, elapsed time, liters and grams | MEAS.L04.01-05 | |
+| 17 | meas3a | area by counting squares (sukkah mats; kind atile) | MEAS.L04.01 | built |
+| 18 | meas3b | area by multiplying rows | MEAS.L04.02 | |
+| 19 | meas3c | perimeter | MEAS.L04.03 | |
+| 20 | meas3d | elapsed time | MEAS.L04.04 | |
+| 21 | meas3e | liters and grams | MEAS.L04.05 | |
 | 22 | geo3 | name four-sided shapes | GEO.L04.01 | |
 | 23 | data3 | read and build scaled graphs | STAT.L04.01 | |
 
