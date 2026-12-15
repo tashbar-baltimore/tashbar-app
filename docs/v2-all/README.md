@@ -13,6 +13,8 @@
 8. **Midbar Dash goes on** (kriyah speed game, PR #925). **Kriyah Kingdom stays its own site for now** (`kriah-site/`); maybe brought to 2.0 later.
 9. **Everything in one spot** (HoS): lessons and games side by side, so anyone can audit whether they are up to standard, and link a game to its lesson, with everything next to each other.
 
+**The review board (the HoS's one link):** https://claude.ai/artifact/DcTiLR3Q4MTYSSdrFqEwBm — every Grades 2-8 lesson and game, pictures of every screen, what each lesson contains, Ready to launch? How to rebuild it: `docs/v2-all/board/README.md`.
+
 ## The one spot has three parts
 1. **The code: branch `claude/v2-all`.** Every piece of 2.0, built or being built, merged together into one app under `v2/` (plus the 2.0 reading Review Rooms in `review-room/`, the gallery tools in `docs/v2-gallery/`, the Extras in `docs/extras/`). Every builder brings his newest work in here, always. Nothing 2.0 lives only on a side branch, a pull request, or a chat.
 2. **The review page: `/all/`** in that app (`v2/app/all/index.html`). One page that opens every piece. Build it with `V2_OUT=<folder> node v2/build.js`, then open `<folder>/all/index.html` through a local web server (`python3 -m http.server`). Its look link is on pull request #1479 (`claude/v2-all-look`, a mirror of `v2/` and `art/`; a review copy, never approved).
