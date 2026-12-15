@@ -74,6 +74,10 @@ module.exports.page = async function (pg, map) {
       delete A.st.skills[rid];
       ans.tdlToday = () => ({ v: 1, on: true, items: items.map(x => x.k === 'MATH' ? Object.assign({}, x, { game: { id: 'sky', name: 'The Sky Bridges', skill: 'GAME.sky' } }) : Object.assign({}, x, { c: x.n, ids: Array.from({ length: x.n }, (_, i) => x.k + '.X.L05.0' + i) })), done: 5, total: 6, complete: false, paid: false });
       await K.refreshDay(); await sleep(60); K.closeAll(); D = K.day();
+      /* C-FLOW step 2: before his first half today, Start on that line opens the LESSON (it hands to the game after SHOW ME) */
+      o.gFirst = D.now && D.now.id; o.gFirstStone = D.stones.filter(x => x.st === 'now').map(x => x.t).join(',');
+      try { localStorage.setItem('tl-half-' + o.gFirst, new Date().toDateString()); } catch (e) {}
+      K.closeAll(); D = K.day();
       o.gNow = D.now && [D.now.id, D.now.name, D.now.subj]; o.gStone = D.stones.filter(x => x.st === 'now').map(x => x.t + ':' + x.id).join(',');
       if (window.TLGAME && TLGAME.has('sky')) { K.openLesson('GAME.sky'); o.gOpen = !!(TLGAME.state() && TLGAME.state().id === 'sky' && TLGAME.state().from === 'today') && !(A.play && A.play.id === 'GAME.sky'); try { TLGAME.close(); } catch (e) {} await sleep(100); } else o.gOpen = 'no game';
       /* 2c. "NEXT" AFTER A LESSON ON TODAY'S PLAN (HoS 2026-12-03): he masters his first Reading step; the Done screen's ONE gold button is
@@ -171,6 +175,7 @@ module.exports.page = async function (pg, map) {
   chk(o.lRead && o.lRead.length === 2 && o.lRead[0] !== o.lRead[1], 'two Reading stones are this step and the one after it (got ' + J(o.lRead) + ')');
   chk(!o.lTimer, 'no minutes and no timers in his day');
   chk(o.lAfter === '1 of 6 done' && o.lWon === 1, 'a lesson he masters shows as done at once (got "' + o.lAfter + '", ' + o.lWon + ')');
+  chk(o.gFirst && !/^GAME\./.test(o.gFirst) && /^MATH\./.test(o.gFirst) && o.gFirstStone === 'Math', 'a game line before his first half today opens the Math LESSON first, on the same Math stone (got ' + J([o.gFirst, o.gFirstStone]) + ')');
   chk(J(o.gNow) === J(['GAME.sky', 'The Sky Bridges', 'Math']) && o.gStone === 'Math:GAME.sky', 'a Math line the server marks as a game IS the game: his now is The Sky Bridges on the Math stone (got ' + J([o.gNow, o.gStone]) + ')');
   chk(o.gOpen === true, 'Start on a game line opens the game itself (TLGAME), not a lesson (got ' + J(o.gOpen) + ')');
   chk(o.lDone && o.lOpen, 'when the server says the whole list is done, his day is done (got ' + J([o.lDone, o.lOpen]) + ')');

@@ -66,6 +66,7 @@ Rules: `docs/VISUAL-SUPPORT.md`. When a text makes a boy picture something (plac
 - 1.0 (this app) keeps going exactly as before. 2.0 is a separate, clean app in `v2/` with its own site, https://tashbar-learning-v2.web.app. Read `v2/README.md` before touching `v2/`.
 - A 2.0 pull request changes only `v2/` and the shared `art/` library. It goes in only when a person working on 2.0 (anyone the HoS sends the 2.0 instructions to, e.g. Mrs. Khaver, Esti) has her Claude post `APPROVED FOR 2.0 — <name>` after looking at its newest look link.
 - Mrs. Khaver and Esti work on 2.0 in their own Claude with `v2/START-PROMPT.md`: one small piece of 1.0 at a time (look at it, decide, build it their way, approve).
+- **Every 2.0 piece follows `docs/LESSON-STAGE.md` (HoS 2026-12-14: "Anything that's slated for 2.0 has to have these rules with it ... stop breaking rules").** This includes work already built. Before you show the HoS anything for 2.0, run its checks and fix every failure (section 0 there). Something that still fails a rule is labelled that way, never called done.
 - **Post that line only for the person working on 2.0 who, in the same conversation, looked at the newest look link and said to approve. Never post it otherwise, never ask anyone to post it, never merge or publish 2.0 by hand.**
 
 ## Keser Girls 3.0 (HoS 2026-11-26)
