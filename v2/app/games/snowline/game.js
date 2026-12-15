@@ -67,7 +67,7 @@ const SFX = (function () {
 const $ = s => document.querySelector(s);
 const ui = $('#ui');
 let W = null, R = null;   /* the world, and the run now */
-S.mount({ grower: { label: 'Safe line', slots: RUN }, key: 'snowline' });
+S.mount({ grower: { label: 'Trail', slots: RUN }, key: 'snowline' });
 
 function guide(lines, cls) {
   return '<div class="sl-guide ' + (cls || '') + '"><img src="/pics/snow-nosson.webp" alt="Reb Nosson, the patrol chief"><div class="sl-bubble">' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div></div>';
@@ -150,7 +150,7 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.fl
 function start(id, race) {
   const lv = race ? null : B.level(id), ch = race ? id : lv.ch;
   R = { lv: race ? null : id, ch, race: !!race, q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [], tuck: false };
-  S.mount({ grower: { label: race ? 'Race run' : 'Safe line', slots: race ? RACE : RUN }, key: 'snowline' });
+  S.mount({ grower: { label: race ? 'Race trail' : 'Trail', slots: race ? RACE : RUN }, key: 'snowline' });
   W.setMood(ch); W.lanterns(has('lanterns')); W.gold(has('gold')); W.speed(race ? 15.5 : 13); W.ride(true); W.tuck(false); SFX.wind(true, 0.04);
   ui.innerHTML = '<div class="sl-run"><div id="hud"></div><div class="sl-card" id="card"></div><div class="sl-why" id="why" hidden></div><div class="sl-hint" id="hint" hidden></div></div>';
   hud();
@@ -213,7 +213,10 @@ function passed(ok) {
   } else {
     if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; } R.asked += it.again ? 0 : 1;
     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160);
-    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, it.i) });
+    if (!it.again) {   /* at most two more tries: the same gate soon, then a new gate with the same rule */
+      const L = B.level(it.lv), others = L.items.map((x, i) => i).filter(i => i !== it.i), j = others.length ? others[Math.floor(Math.random() * others.length)] : it.i;
+      R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) });
+    }
     const h = HP.howTo(it), w = $('#why'); w.hidden = false;
     w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>' + HP.why(it, it.right) +
       '<p class="sl-rem"><b>Remember:</b> ' + esc(h.steps[h.steps.length - 1] || '') + '</p></div></div>' + go('Ski on', 'skion');
@@ -246,7 +249,7 @@ function finish() {
     win = pass;
     html = '<h2>' + (pass ? 'Slope marked!' : 'Good run!') + '</h2>' + S.finish(stars) +
       '<p class="sl-res">' + ok + ' of ' + n + ' gates right on the first try' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
-      '<p class="sl-res2">' + (pass ? esc(L.name) + ': done. The sleds can follow your line.' : 'Get ' + PASS + ' of ' + n + ' to mark it. Ski it again!') + '</p>';
+      '<p class="sl-res2">' + (pass ? 'You marked this slope. The sleds can follow your line.' : 'Get ' + PASS + ' of ' + n + ' to mark it. Ski it again!') + '</p>';
     say = pass ? 'Slope marked! The sleds can follow your line.' : 'Good run! Get ' + PASS + ' right to mark it. Ski it again!';
   }
   save();
@@ -266,7 +269,9 @@ $('#world').addEventListener('pointerdown', e => { if (!armed) return; const l =
 (async function () {
   W = await createWorld($('#world'));
   W.onPass(ok => passed(ok));
-  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; if (!P.lv.__taught) hint(); });
+  W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; if (!P.lv.__taught) hint();
+    const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { S.speak(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */
+    setTimeout(nudge, 12000); });
   window.__snow = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('sl-ready');
   /* the handoff: a 2.0 lesson opens its rung's level by itself (?lv=<level id> or ?skill=<rung id>) */

@@ -249,10 +249,11 @@ export async function createWorld(canvas, opt) {
   function frame(now) {
     requestAnimationFrame(frame);
     let dt = Math.min((now - st.last) / 1000, 0.05); st.last = now; if (st.paused) dt = 0; st.t += dt;
-    /* speed: glide; slow to a gentle crawl if the gates are close and he has not chosen (never stops) */
+    /* speed: glide; if the gates are close and he has not chosen, slow and stop in front of them and wait */
     let want = st.ride ? st.want * (st.tuck ? 1.3 : 1) : 4;
-    if (G && G.chosen < 0) { const d = G.s - Tr; if (d < 16) want = Math.min(want, 2.2 + (d - 9) * 0.8); if (d < 9.5) want = 0.7; }
+    if (G && G.chosen < 0) { const d = G.s - Tr; if (d < 16) want = Math.min(want, 2.2 + (d - 9) * 0.8); if (d < 9.5) want = 0; }
     st.speed += (want - st.speed) * Math.min(1, dt * 2.2); Tr += st.speed * dt;
+    if (G && G.chosen < 0 && G.s - Tr < 8) { if (st.speed > 1) puff(st.x, H(st.x, Tr), 0, 14, 0.8, 0); Tr = G.s - 8; st.speed = 0; }   /* a snow-spray stop; never past a gate he has not chosen */
     /* steering */
     const ax = (st.tx - st.x) * 9 - st.vx * 4.2; st.vx += ax * dt; st.x += st.vx * dt;
     st.lean += ((Math.abs(st.vx) > 0.9 ? Math.sign(st.vx) : 0) - st.lean) * Math.min(1, dt * 8);
@@ -281,7 +282,7 @@ export async function createWorld(canvas, opt) {
         else { puff(st.x, gy, 0, 40, 1.6, 0); st.stumble = 1; }   /* a miss: a real tumble in a burst of snow */
         if (onPass) onPass(G.ok);
       }
-      if (d < -14) clearGates();
+      if (d < -14 && G.passed) clearGates();
     }
     planted.forEach(p => { p.m.position.set(p.x, H(p.x, p.s), -(p.s - Tr)); p.t += dt; const f = p.m.children[0]; if (f) f.rotation.y = Math.sin(p.t * 6 + p.x) * 0.35; if (p.t < 0.35) p.m.scale.y = Math.max(0.05, p.t / 0.35); else p.m.scale.y = 1; });
     /* particles */
