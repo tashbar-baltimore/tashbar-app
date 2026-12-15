@@ -456,11 +456,16 @@ export function propsTick(t) {
   if (T.sunGlow) { const sp = camera.position.clone().addScaledVector(T.sunDir, 520); T.sunGlow.position.copy(sp); T.sunGlow.scale.set(150, 150, 1); }
 }
 /* the camp at the end of a run: tents and palms around a ring of lanterns */
-export function buildCamp(z, D, built) {
+export function buildCamp(z, D, built, next) {
   const put = (pic, box, x, zz, h, flip) => { const c = crop(pic, box); if (!c) return; const m = billboard(tex(c), h, c.width / c.height, { color: theme.prop }); m.position.set(x, H(x, zz) - 0.1, zz); if (flip) m.scale.x *= -1; m.camp = 1; extra.push(m); };
   /* My Camp (2.0): the boy's own camp, the pieces he built with his light (main.js CAMP); the lantern path always; the full camp only at the World 6 finale */
-  if (built) { const O = D.props.oasis; put(O[2].pic, O[2].box, -7.5, z - 6, 2.6);
+  if (built) { const O = D.props.oasis; put(O[2].pic, O[2].box, -3.2, z - 17, 2.6);   /* his first tent, always, where the end camera sees it */
     built.forEach((b) => { const s = D.props[b.set][b.i]; put(s.pic, s.box, b.x, z + b.dz, b.h, b.flip); });
+    /* the NEXT piece he can build stands there as a faint glowing ghost: something to come back for */
+    if (next) { const s = D.props[next.set][next.i]; put(s.pic, s.box, next.x, z + next.dz, next.h, next.flip); const g = extra[extra.length - 1];
+      if (g && g.camp) { g.material.transparent = true; g.material.opacity = 0.45; g.material.color = new THREE.Color(1.6, 1.3, 0.8); g.castShadow = false; }
+      const ring = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(2.0, 1.4, 0.5), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false }));
+      ring.position.set(next.x, groundY(next.x, z + next.dz, 0) + 0.3, z + next.dz); ring.scale.set(2.6, 1.2, 1); scene.add(ring); extra.push(ring); }
     for (let k = 0; k < 8; k++) { const zz = z + 10 - k * 4; [-4.6, 4.6].forEach((x) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(2.2, 1.5, 0.7), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); s.position.set(x, groundY(x, zz, 0) + 1.6, zz); s.scale.set(2, 2, 1); scene.add(s); extra.push(s); }); }
     return; }
   const O = D.props.oasis; put(O[2].pic, O[2].box, -7.5, z - 6, 3.4); put(O[2].pic, O[2].box, 8, z - 9, 3.0, 1); put(O[2].pic, O[2].box, -11, z - 16, 3.2, 1); put(O[0].pic, O[0].box, -5.6, z - 2, 7.5); put(O[0].pic, O[0].box, 6, z - 4, 7.0, 1); put(O[1].pic, O[1].box, -9, z - 11, 4.2);

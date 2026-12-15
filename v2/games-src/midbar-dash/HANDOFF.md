@@ -16,7 +16,10 @@ DONE (2026-12-15, step 3): A MISSION PER WORLD (main.js missionOf, skillLine; in
 
 DONE (2026-12-15, step 4): ORDER 9 written: docs/art-orders/MIDBAR-DASH-9.md (13 pictures: a 16-frame run, turning views and 16 moves for each boy, Zeidy's 4 poses; re-sends Order 8, which never arrived). NOT SENT: this session had no way to reach the HoS's image account (address not in the repo, not in the 04@ mailbox; orders 1-8 went from 00@). Whoever can, sends it and marks it SENT. Meanwhile, with the pictures there: he banks into lane changes (play.js draw, lean frames rotate with P.lean).
 
-NEXT (exact): 5. A fresh reviewer scores it (G8: all 5s).
+REVIEW 1 (2026-12-15, a fresh reviewer, played 1366x768 and 390x844, W1-W4): LOOK 4, CORRECTNESS 4, EXCITEMENT 3, FUN 3, FEEL 4. Not finished (G8 needs all 5s).
+FIXED after review 1: with nothing built, the end showed empty road: his first tent now always stands where the end camera looks, and the NEXT piece he can build stands as a glowing ghost (scene.js buildCamp next); "Today you freed" no longer repeats a sound (deduped by what he sees); the wrong-answer card says "You ran to <the door he picked>." and the guide reads its line; the storm border is lighter (75%, phone 45%); the gazelle pop-up waits 2.3 s, clear of the door moment; My Camp tiles on a phone show their names and prices (grid rows max-content).
+
+NEXT (exact), the rest of review 1, in order: (a) phone: the camera closes in on the wall ~2 s before it so each door is 90px+ wide; (b) World 4 "Which group?" doors carry English rule labels a weak reader cannot read: an icon plus the spoken rule; (c) the "Find the door" card moves aside once the wall is close so it never covers the gold sign; (d) gate 1 of a run: a boy who does nothing runs into the middle door and misses: give the first gate a "Go" wait or the gentle lane hint; (e) a 3D view on My Camp (camera over his camp) instead of only the grid; (f) a SECOND fresh reviewer (new helper) scores it; all 5s before it is called finished.
 
 PLAY SCRIPT: drive the game inside the host page (/games/midbar-dash/), not play.html alone (alone it has no pictures); Playwright frame.evaluate on the play.html frame; MD3.finale() jumps to the camp. Serve the built site with an Access-Control-Allow-Origin header or the Hebrew font is blocked.
 

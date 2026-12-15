@@ -304,7 +304,7 @@ function answer(G, ok, helped, pick, w) {
     if (!RC.focus && !RC.fix && !RC.place && RC.combo >= 3 && !RC.esc && rnd() < 0.35) RC.chestDue = true;
     praise(RC.combo); }
   else { R.streak = 0; RC.combo = 0; if (RC.missed.indexOf(G.item) < 0 && RC.missed.length < 4) RC.missed.push(G.item);
-    if (res && res.card && !RC.place) setTimeout(() => { if (RC && !RC.ended) howTo(res.card, G); }, 1150); }
+    if (res && res.card && !RC.place) setTimeout(() => { if (RC && !RC.ended) howTo(res.card, G, (G.choices || []).find((c) => c.id === pick)); }, 1150); }
   save(); hud(); if (ok) { tip(''); findHide(); afterGate(ok, false); }
 }
 /* the way on after a gate is passed: the escape's count, then the next gate, with light, rocks or a chest between */
@@ -318,7 +318,7 @@ function afterGate(ok, second) {
   else if (!RC.focus && !RC.place && !RC.esc && !(RC.n === 1 && !RC.herd && !RC.fix && !RC.daily) && rnd() < 0.7) orbRibbon(P.z - 16);   /* the gazelles' stretch stays clear */
   /* THE EARLY WORLD EVENTS (2.0): gazelles cross the path after his first gate, a hawk leads him to light after his second */
   const wild = !RC.focus && !RC.place && !RC.fix && !RC.esc && !RC.daily;
-  if (wild && RC.n === 1 && !RC.herd && (RC.herd = herdStart())) { setTimeout(() => { if (RC && !RC.ended) { pop('🦌 ' + T.herd); say(T.herd); } }, 1400); LOG.push({ k: 'herd' }); }
+  if (wild && RC.n === 1 && !RC.herd && (RC.herd = herdStart())) { setTimeout(() => { if (RC && !RC.ended) { pop('🦌 ' + T.herd); say(T.herd); } }, 2300); LOG.push({ k: 'herd' }); }
   else if (wild && RC.n === 2 && !RC.hawk) { const ln = (P.lane + 1 + Math.floor(rnd() * 2)) % 3; if ((RC.hawk = hawkStart(ln))) { setTimeout(() => { if (RC && !RC.ended) pop('🦅 ' + T.hawk); }, 1100); say(T.hawk); LOG.push({ k: 'hawk', lane: ln }); hud(); nextGate(gap + 18); return; } }
   if (!RC.focus && !RC.place && !RC.fix && !RC.esc && !S.reduce && rnd() < 0.55 && gap < 80) rock(P.z - 36, Math.floor(rnd() * 3));
   hud(); nextGate(gap);
@@ -334,13 +334,13 @@ function stormHit() { if (R.ride) { R.ride = false; R.storm = 0.35; pop('🐪 Th
 const FINALE = { W1: 'gate', W2: 'gate', W3: 'gate', W4: 'lantern', W5: 'water', W6: 'camp' };
 function finishRun() { if (!RC || RC.arriving) return; RC.arriving = true; findHide(); tip('');
   const lv = D.level(RC.lid), won = lv && lv.boss && !RC.focus && RC.seals >= 1, kind = (won || TEST.finale) && !RC.place && !RC.fix && !RC.daily ? FINALE[RC.wid] : '';
-  if (!kind) return arrive(P.z - 46, D, campBuilt());
+  if (!kind) return arrive(P.z - 46, D, campBuilt(), campNext());
   TEST.finale = false; R.walls.forEach((w) => { if (!w.cleared) { w.cleared = true; w.grp.visible = false; } });
   const r = rescueOf(RC.wid), rc = RC; LOG.push({ k: 'finale', kind, ev: 'start' }); AU.windOff(); R.storm = 0;
   finaleStart(kind, { great: +RC.wid.slice(1), friend: r.who, D, crowd: freed(), reduce: S.reduce,
     say: (k) => { const t = k === 'friend' ? T.freedFriend.replace('{f}', r.name || '') : T[k]; if (t) { banner(t, 1); say(t); } },
     join: () => { if (r.who) setFriends(freed().filter((id) => id !== r.who).concat(r.who)); } },
-  () => { LOG.push({ k: 'finale', kind, ev: 'end' }); if (RC !== rc) return; if (kind === 'camp') { R.ended = true; endRun(); } else arrive(P.z - 40, D, campBuilt()); }); }
+  () => { LOG.push({ k: 'finale', kind, ev: 'end' }); if (RC !== rc) return; if (kind === 'camp') { R.ended = true; endRun(); } else arrive(P.z - 40, D, campBuilt(), campNext()); }); }
 function endRun() {
   const rc = RC; if (!rc) return; R.mode = 'end'; R.on = false; R.endT = 0; R.gold = 0.9; AU.fanfare(); AU.windOff(); findHide(); tip('');
   if (rc.place) { rc.src.finish(); save(); const lid = LE.current(S.p); setTimeout(() => { screen('<div class="m3-scr"><div class="m3-card"><p class="m3-line">' + E(T.placed) + '</p><div class="m3-row">' + K.pill('subj', worldObj(worldOf(lid)).name + ' · ' + D.level(lid).title) + '</div><div class="m3-row">' + (playable(lid) ? K.main(WORDS.start || 'Start', 'data-m3="play"') : '') + K.quiet('🌍 Worlds', 'data-m3="worlds"') + '</div></div>' + toolsHtml() + '</div>', 'placed'); say(T.placed); }, 1500); RC = null; return; }
@@ -349,7 +349,7 @@ function endRun() {
   const lvB = D.level(rc.lid), wc0 = S.p.wc || '', wdone = !!(lvB && lvB.boss && (rc.focus ? fin.stars >= 2 : rc.seals >= 1)); if (wdone && wc0.indexOf(lvB.world) < 0) S.p.wc = wc0 + lvB.world;
   const newT = D.trails.filter((t) => t.at > lt0 && t.at <= S.p.lt).pop(); if (newT) S.p.tr = newT.id;
   save(); post({ t: 'done', lv: rc.lid, stars: fin.stars, w: rc.wid }); RC = null;
-  const st = fin.stars || 0, learned = rc.learned.filter((i, k, a) => a.indexOf(i) === k).slice(0, 6), r = rescueOf(lvB.world), nextW = wdone ? D.worlds[D.worlds.map((w) => w.id).indexOf(lvB.world) + 1] : null;
+  const st = fin.stars || 0, learnedShow = (i) => D.items[i].kind === 'order' ? D.items[i].tiles[0] + ' …' : D.items[i].he, learned = rc.learned.filter((i, k, a) => a.indexOf(i) === k && a.findIndex((j) => learnedShow(j) === learnedShow(i)) === k).slice(0, 6), r = rescueOf(lvB.world), nextW = wdone ? D.worlds[D.worlds.map((w) => w.id).indexOf(lvB.world) + 1] : null;
   if (wdone && r.who) setFriends(freed());
   const sg = cropUrl('dash-stars', [0, 0, 512, 512]), so = sg && cropUrl('dash-stars', [512, 0, 512, 512]);
   const stars = st ? '<div class="m3-stars" aria-label="' + st + ' stars">' + [0, 1, 2].map((k) => '<i class="' + (k < st ? '' : 'off') + '" style="animation-delay:' + (0.3 + k * 0.4) + 's' + (sg ? ';background-image:url(' + (k < st ? sg : so) + ')' : '') + '">' + (sg ? '' : '⭐') + '</i>').join('') + '</div>' : '';
@@ -388,11 +388,11 @@ function flyRead(h) { const el = document.createElement('div'); el.className = '
   const to = document.getElementById('m3-light'), r = to && to.getBoundingClientRect(); requestAnimationFrame(() => { el.style.transform = r ? 'translate(' + (r.left + r.width / 2 - innerWidth / 2) + 'px,' + (r.top - innerHeight * 0.45) + 'px) scale(.4)' : ''; el.style.opacity = '0.2'; }); setTimeout(() => el.remove(), 800); }
 function builtShow(t) { let b = document.getElementById('built'); if (!b) { b = document.createElement('div'); b.id = 'built'; b.className = 'he'; b.dir = 'rtl'; UI.appendChild(b); } b.textContent = t; setTimeout(() => { if (RC && RC.cur && RC.cur.answered) b.remove(); }, 1800); }
 /* "How to do it": the run waits; the sound big with what to notice glowing, one short line; Try again */
-function howTo(c, G) { LOG.push({ k: 'howto', item: c.item }); const old = document.getElementById('howto'); if (old) old.remove(); R.paused = true; const d = document.createElement('div'); d.id = 'howto'; d.className = 'm3-card m3-tablet'; d.setAttribute('role', 'dialog');
+function howTo(c, G, picked) { LOG.push({ k: 'howto', item: c.item }); const old = document.getElementById('howto'); if (old) old.remove(); R.paused = true; const d = document.createElement('div'); d.id = 'howto'; d.className = 'm3-card m3-tablet'; d.setAttribute('role', 'dialog');
   const bare = String(c.he || '').replace(/[֑-ׇ]/g, ''), ord = String(c.he || '').indexOf(' · ') > 0 ? c.he.split(' · ') : null, para = bare.replace(/[^א-ת]/g, '').length > 9;
   d.innerHTML = K.pill('now', 'How to do it') + (ord ? '<ol class="m3-order he" dir="rtl">' + ord.map((x) => '<li>' + E(x) + '</li>').join('') + '</ol>' : para ? '<p class="m3-hhe he" dir="rtl">' + E(c.he) + '</p>' : '<canvas width="' + (bare.length > 3 ? 384 : 220) + '" height="200"></canvas>') +
-    '<small>' + E(T.again) + '</small><p class="m3-line"><b>' + E(c.line) + '</b></p>' + K.main(WORDS.tryAgain || 'Try again', 'data-m3="howto"');
-  UI.appendChild(d); const cvs = d.querySelector('canvas'); if (cvs) spotDraw(cvs, c); if (c.clip) AU.clip(c.clip); try { d.querySelector('.tlk-main').focus({ preventScroll: true }); } catch (e) { /* fine */ } }
+    (picked && (picked.he || picked.label) ? '<p class="m3-line m3-picked">You ran to ' + (picked.he ? he(picked.he) : E(picked.label)) + '.</p>' : '') + '<small>' + E(T.again) + '</small><p class="m3-line"><b>' + E(c.line) + '</b></p>' + K.main(WORDS.tryAgain || 'Try again', 'data-m3="howto"');
+  UI.appendChild(d); const cvs = d.querySelector('canvas'); if (cvs) spotDraw(cvs, c); if (c.clip) AU.clip(c.clip); else say(c.line); try { d.querySelector('.tlk-main').focus({ preventScroll: true }); } catch (e) { /* fine */ } }
 function spotDraw(c, card) { const x = c.getContext('2d'), W = c.width, H = c.height; let fs = Math.round(H * 0.62); x.textAlign = 'center'; x.direction = 'rtl'; x.font = '700 ' + fs + 'px MD3Heb, serif';
   const w0 = x.measureText(card.he).width; if (w0 > W * 0.92) { fs = Math.max(12, Math.floor(fs * W * 0.92 / w0)); x.font = '700 ' + fs + 'px MD3Heb, serif'; }
   const m = x.measureText(card.he), l = W / 2 - m.actualBoundingBoxLeft, r = W / 2 + m.actualBoundingBoxRight, base = H * 0.72, top = base - m.actualBoundingBoxAscent, bot = base + m.actualBoundingBoxDescent;
