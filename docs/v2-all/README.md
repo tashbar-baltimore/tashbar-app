@@ -4,7 +4,7 @@
 
 ## Decisions (HoS 2026-12-15)
 1. **Reading:** the newest Review Rooms session is the plan for 2.0 reading (Grades 2-8, `review-room/`, rules `docs/review-room/`). The six-step Reading model (`docs/curriculum-sampling/READING`) is not built further; what the HoS taught there is in `docs/v2-all/reviews/reading-hos-notes.md` for the Review Rooms to use.
-2. **K Kriyah Unit 8:** one version only. The shul version (PR 598, with Unit 9 on top, PR 616) stays; the kitchen version (PR 611) is closed and its branch deleted.
+2. **K Kriyah Unit 8:** one version only: the shul version, the one live in 2.0 (Units 1-10). The kitchen version (PR 611) is closed.
 3. **Rabbi Khaver is a 2.0 approver** (with Mrs. Khaver and Esti).
 4. **The Math lesson engine is THE lesson engine for every 2.0 lesson:** the stage `v2/app/stage/stage.js` and the Math lesson player (`v2/app/g2-math/pv.js`, `pv.css`). The Math builder moves the player into `v2/app/stage/` as the shared core; every other lesson piece moves onto it.
 
