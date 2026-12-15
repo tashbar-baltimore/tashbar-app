@@ -238,3 +238,9 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .ac.fl:hover{background:#ffe9b0}
 .ac.fl.on{background:#c9a24a;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.25) 0 6px,transparent 6px 12px)}
 .ac.out{background:transparent;border-color:transparent}
+
+/* build a rectangle (kind rbuild) */
+.rbset{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.rbset div{display:flex;align-items:center;gap:8px;font-size:20px}
+.rbset span{min-width:34px;text-align:center;font-size:28px;font-weight:900}
+.rbset .trade{padding:8px 14px;font-size:20px}

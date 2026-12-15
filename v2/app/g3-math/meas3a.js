@@ -88,8 +88,8 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says this floor is 14. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali" style="width:84px;height:84px;border-radius:50%;object-fit:cover"></div>' + grid(rect(3, 4), false),
-      opts: ['He counted around the edge. Count the squares: 12.', 'He forgot one row.', 'The area is 7.'], right: 0, n: 'edge',
-      why: '14 is the way around. The squares inside are 12.', pay: 'Area is inside: 12!' }, 'learn', function () {
+      opts: ['He counted the way around: 14.', 'He forgot to count one whole row.', 'He counted the corners two times.'], right: 0, n: 'edge',
+      why: '14 is the way around the edge. The squares inside are 3 rows of 4: 12.', pay: 'Area is inside: 12!' }, 'learn', function () {
       var it = I.cover(rect(3, 4)); it.say = 'Fix it. Lay the mats.'; PV.ask(sc, it, 'learn', PV.go);
     });
   } });

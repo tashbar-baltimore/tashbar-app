@@ -1,1 +1,935 @@
-{}
+{
+ "g3-math/times1": {
+  "version": "f70a03013580",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 4,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 4,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "hookb / dimes (count coins, k x 10)",
+    "yes": true
+   },
+   {
+    "q": "review1 count by 5s",
+    "yes": true
+   },
+   {
+    "q": "review2 / rows (addrows, r x c)",
+    "yes": true
+   },
+   {
+    "q": "we1 / build (arr r x c)",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 0 x 8",
+    "yes": true
+   },
+   {
+    "q": "nickels (count coins, k x 5)",
+    "yes": true
+   },
+   {
+    "q": "fact (pad a x b; 0/1/2/10/5 rule lines)",
+    "yes": true
+   },
+   {
+    "q": "big trays (arr)",
+    "yes": true
+   },
+   {
+    "q": "oops pick + fix 0 x 6",
+    "yes": true
+   },
+   {
+    "q": "mixed: odd/even, coins 66c, 300+50+2",
+    "yes": true
+   }
+  ],
+  "mustFix": [],
+  "notes": "All generators checked (fact rule branch picks 0, then 1, then 2, then 10, then 5; every pair in range gets a true line). Weak spots, not blockers: the x5 fact why is only 'Count by 5s: <b>35</b>' and the x2 one 'Times 2 is a double: <b>14</b>' - showing the count (5, 10 ... 35) or 7 + 7 would make the proof stronger. Bake-sale picture (boys with plates) is reused as 'trays'; fine."
+ },
+ "g3-math/times2": {
+  "version": "f4f914b1d74f",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "three (split: double + one more)",
+    "yes": true
+   },
+   {
+    "q": "four (split: double, double again)",
+    "yes": true
+   },
+   {
+    "q": "six (split: 3 x c, then double)",
+    "yes": true
+   },
+   {
+    "q": "fact (k = 3, 4 or 6, incl. 6 x 4, 4 x 3, 6 x 6)",
+    "yes": true
+   },
+   {
+    "q": "help (which way helps, pick)",
+    "yes": true
+   },
+   {
+    "q": "build (arr)",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 4 x 6",
+    "yes": true
+   },
+   {
+    "q": "oops 6 x 7 = 13",
+    "yes": true
+   },
+   {
+    "q": "mixed: 9 x 5, 7 dimes, 47 + 36",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "big (Set the tables) head says 'Twenty guests are coming.' but the tables are 24 rolls, 36 cups and 36 chairs: drop the number ('Guests are coming. Set each table.') or make the tables fit 20 guests."
+  ],
+  "notes": "fact() picks the strategy from the factors correctly for every pair the generators make (e.g. 4 x 3 -> 'Double 4 is 8, plus 4: 12'; 6 x 4 -> 'Double 6 is 12, double again: 24'). help(): right answer is never the longest choice."
+ },
+ "g3-math/times3": {
+  "version": "ca557a6cc066",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 3,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 4,
+   "7 right answers": 1,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 1,
+  "proofCheck": [
+   {
+    "q": "nine (minus: 10 rows less one)",
+    "yes": true
+   },
+   {
+    "q": "eight (split: 4 x c, double)",
+    "yes": true
+   },
+   {
+    "q": "seven (split: 5 rows + 2 rows)",
+    "yes": true
+   },
+   {
+    "q": "fact (7/8/9 x c, either order, incl. 7 x 9, 8 x 9)",
+    "yes": true
+   },
+   {
+    "q": "way (which quick way works)",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 9 x 8",
+    "yes": true
+   },
+   {
+    "q": "oops 9 x 6 = 51",
+    "yes": true
+   },
+   {
+    "q": "mixed: 6 x 4, 0 x 9, 7 x 4, 400 - 155",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "WRONG ANSWER - way(): when k = 9 and c = 9 (c = R(3,9)) the right choice '10 × 9 − 9' and the decoy '10 × 9 − 9' are the same text; the boy can tap the copy and is marked wrong (and both equal 81). Fix: make the 9s decoy '10 × c − 10' or '9 × 10 − c' only when c !== 9, or draw c from 3..8 for k = 9.",
+   "way(): giveaway - for k = 7 the right choice '5 × c + 2 × c' is always the longest, and for k = 8 'Double 4 × c' is always the longest (decoys 'k + c', '4 + c + 4'). Right is the longest in 2 of 3 kinds. Make decoys the same length (e.g. k = 7: '5 × c + 2', '4 × c + 2 × c'; k = 8: 'Double 3 × c', 'Double 4 + c').",
+   "done: home line 'show your family the 9s trick on your fingers' - the finger trick is never taught here; the lesson teaches 10 rows less one row. Say 'show your family the 9s trick: times 10, take one away.'",
+   "Score 4 = 3: way() decoys are easy to throw out by length (see above)."
+  ],
+  "notes": "fact() picks the strategy from whichever factor is 7, 8 or 9, so every generated pair has a true why line."
+ },
+ "g3-math/times4": {
+  "version": "c36296f4ce52",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 3,
+   "7 right answers": 5,
+   "8 pictures": 3,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "apart (split: 5 rows + the rest)",
+    "yes": true
+   },
+   {
+    "q": "turn (turn it around)",
+    "yes": true
+   },
+   {
+    "q": "fact (any a x b, 3..9) - practice Level 2/3 and 4 of 6 check questions",
+    "yes": false
+   },
+   {
+    "q": "easy (findall: facts with an easy rule)",
+    "yes": true
+   },
+   {
+    "q": "makes (findall: every fact that makes N; 12, 16, 18, 24, 30, 36, 48)",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 7 x 8",
+    "yes": true
+   },
+   {
+    "q": "oops 7 x 6 = 32",
+    "yes": true
+   },
+   {
+    "q": "mixed: 9 x 7, 6 x 6, coins 90c, 64 odd/even",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "fact() why line does not show the answer: 'Break it apart into easy facts: <b>42</b>.' and 'Times 10, less one group: <b>63</b>.' give only the number. This is the main question kind (4 of 6 check questions). Write the real split, e.g. for 9: '10 × 7 = 70, less 7: 63'; otherwise (big factor b >= 6) '5 × 7 = 35, 1 × 7 = 7. Together: 42'; and for a 5 use 'Count by 5s: 5, 10 ... 35' (fact() can give 5 × 7, which needs no breaking apart).",
+   "Score 8 = 3: the only picture (two boys at a shelf of chumashim) is used for 'Rebbe's facts chart' at hook, big and done; nothing shows a chart. Fine to keep, but the hook text should match the picture (e.g. 'Rebbe's chart hangs by the seforim shelf') or a chart picture be ordered."
+  ],
+  "notes": "makes(N) checked for every N used (12, 16, 18, 24, 30, 36, 48): find = all ways with both factors 2..10 (at most 4), decoys never equal N. easy(): no card can be both easy and hard."
+ },
+ "g3-math/div1": {
+  "version": "d40590350c31",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "share (deal: n among k boys)",
+    "yes": true
+   },
+   {
+    "q": "bags (group: n, g in a bag)",
+    "yes": true
+   },
+   {
+    "q": "kind (pick: sharing or groups)",
+    "yes": true
+   },
+   {
+    "q": "fact (pad n ÷ k)",
+    "yes": true
+   },
+   {
+    "q": "fair (findall: every fair way to share N; 12, 18, 24, 36)",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 15 ÷ 3",
+    "yes": true
+   },
+   {
+    "q": "big2 3 boys or 6 boys",
+    "yes": true
+   },
+   {
+    "q": "oops 15 shared 6, 5, 4",
+    "yes": true
+   },
+   {
+    "q": "mixed: 7 x 8, 9 x 9, 91 - 29",
+    "yes": true
+   }
+  ],
+  "mustFix": [],
+  "notes": "fair(N) checked for 12, 18, 24, 36: every decoy is truly unfair ((floor(N/k)+1) x k is never N), shares over 12 are kept out; when 4 fair ways exist only 3 are shown and the 4th is not on a card, so nothing fair is ever marked wrong. Story (Lag Ba'omer trip, 18 cookies for 3 or 6 boys) is set up in the hook and answered in big2 - good."
+ },
+ "g3-math/div2": {
+  "version": "331774ae5d61",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 3,
+   "7 right answers": 1,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 1,
+  "proofCheck": [
+   {
+    "q": "up (upto: count up by k to n)",
+    "yes": true
+   },
+   {
+    "q": "torn (k × ▢ = n)",
+    "yes": false
+   },
+   {
+    "q": "fact (n ÷ k with 'Think: k × ? = n')",
+    "yes": true
+   },
+   {
+    "q": "bare (n ÷ k)",
+    "yes": true
+   },
+   {
+    "q": "inside (pick the times fact)",
+    "yes": true
+   },
+   {
+    "q": "prove (findall: facts that prove n ÷ k = q)",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 24 ÷ 6",
+    "yes": true
+   },
+   {
+    "q": "oops 36 ÷ 9 = 27",
+    "yes": true
+   },
+   {
+    "q": "mixed: 8 x 9, 15 in bags of 5, 250 + 250",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "WRONG ANSWER - prove(k, q) in practice Level 3 is prove(R(3,6), R(3,4)); when k = q (3,3 or 4,4: 1 in 4 times) the two cards 'k × q = n' and 'q × k = n' are the same text (e.g. '4 × 4 = 16' twice). Both are in find, so a boy who taps the fact once is marked wrong. Fix: when k === q, push only one times card (find = [k × k, k + k + ...]) or draw q != k.",
+   "torn(): why 'k times what makes n? <b>q</b>.' does not show the answer is right. Write 'k × q = n. So the missing number is <b>q</b>.' (two check questions use it).",
+   "oops: right choice 'He took away. Ask 9 × ? = 36.' is far longer than 'He should add 9.' and '36 ÷ 9 is 9.' - a giveaway; make the decoys the same length (e.g. 'He should count up by 3s.', '36 ÷ 9 is 9, not 27.')."
+  ],
+  "notes": "Every up/torn/fact/bare/inside value checked: q = n / k always whole, decoys in inside() never equal the right fact. Seder story and pictures are warm and fitting; 'matzah crackers' for we1 is fine."
+ },
+ "g3-math/times5": {
+  "version": "f366b02690e5",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 3,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "mat (build k × t0 on the mat)",
+    "yes": true
+   },
+   {
+    "q": "small (pad with small fact shown)",
+    "yes": true
+   },
+   {
+    "q": "bare (pad k × t0)",
+    "yes": true
+   },
+   {
+    "q": "same (pick: which is more)",
+    "yes": true
+   },
+   {
+    "q": "makes (findall: ways to make 120, 180, 240)",
+    "yes": true
+   },
+   {
+    "q": "hookb 3 × 40 or 4 × 30",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 8 × 50",
+    "yes": true
+   },
+   {
+    "q": "oops 6 × 50 = 3,000",
+    "yes": true
+   },
+   {
+    "q": "mixed: 56 ÷ 7, 6 × 9, 300 + 150 + 2",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "same(): the answer is never the right-hand side. When diff is on, the left side always has the bigger factor (c = b + 1 on the left), so the right answer is always 'L is more' or 'Both the same' - a boy learns 'never pick the second'. Randomly swap L and Rr (and recompute right) so each of the three choices can be right. (Score 4 = 3 for this pattern.)"
+  ],
+  "notes": "All math checked: mat/small/bare give k × t × 10; same() comparisons true; makes(N) shows 3 of the 4 true ways and decoys never make N (the 4th true way is never on a card). teach3 / we2 / oops all hit the 'ends in 0' trap - good."
+ },
+ "g3-math/est1": {
+  "version": "f6e7a0ee257a",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 4,
+   "7 right answers": 5,
+   "8 pictures": 5,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "ten (round to nearest ten on the line, incl. check values 11..39 / 61..94 that can land on 15, 25, 35, 65, 75, 85 or a whole ten)",
+    "yes": true
+   },
+   {
+    "q": "half (x5 rounds up)",
+    "yes": true
+   },
+   {
+    "q": "hund (round to nearest hundred; tens digit rule)",
+    "yes": true
+   },
+   {
+    "q": "rounds (findall: every number that rounds to T)",
+    "yes": true
+   },
+   {
+    "q": "review2 place of the 3 in 438",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 25",
+    "yes": true
+   },
+   {
+    "q": "oops 43 -> 50",
+    "yes": true
+   },
+   {
+    "q": "mixed: 7 x 40, 56 ÷ 8 (yes); 7 x 7 and 300 + 40 + 5 (why only restates the answer)",
+    "yes": true
+   }
+  ],
+  "mustFix": [],
+  "notes": "All rounding checked, including the edges: ten(R(11,39)) can give 15/25/35 (why shows 5 from each end and the answer is the upper ten, true) or 20/30 (answer is the left end, true); hund() moves an exact x50 to x51 so no hundred halfway case is asked. rounds(T) decoys T-6, T+5, T-8, T+7 never round to T. Small polish: mixed 7 × 7 why is just '7 × 7 = 49' and 300 + 40 + 5 why is just '345' - say '5 × 7 = 35, plus 2 × 7 = 14' and '3 hundreds, 4 tens, 5 ones'."
+ },
+ "g3-math/est2": {
+  "version": "0cbc55ed23f4",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 3,
+   "7 right answers": 4,
+   "8 pictures": 3,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "build (estimate on the mat: round each, then add/take away)",
+    "yes": true
+   },
+   {
+    "q": "pad (about how much)",
+    "yes": true
+   },
+   {
+    "q": "one (round the first number of a slip)",
+    "yes": true
+   },
+   {
+    "q": "reas (pick: reasonable or not)",
+    "yes": false
+   },
+   {
+    "q": "again (findall: which slips to count again)",
+    "yes": false
+   },
+   {
+    "q": "hookb 296 + 412 = 1,008",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 47 + 38",
+    "yes": true
+   },
+   {
+    "q": "oops 538 − 207 ≈ 400",
+    "yes": true
+   },
+   {
+    "q": "mixed: 342 to hundred, 8 × 30, 42 ÷ 6, 9 × 6",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "reas() and again(): 'reasonable' and 'not reasonable' overlap. A true sum can be up to 98 from the estimate (e.g. 349 + 449 = 798, estimate 700: 'reasonable'), but a wrong one can be only 102 from it (349 + 449 = 598: 'not reasonable', why says 598 is 'far from' 700). In a simulation about 5% of the off slips are within 150 of the estimate, as close as true ones. The key is not wrong math, but the boy cannot tell from the estimate, and the why line contradicts itself across questions. Fix: make off answers at least 300 from the ESTIMATE (not the exact), e.g. ans = est ± (300..400) checked against exact, or keep true slips to |exact − est| <= 50.",
+   "again(): why is only 'Estimate each one. Far from the estimate: count again.' - list each off slip with its estimate (e.g. '296 + 412 = 1,008: about 700, count again').",
+   "Score 8 = 3: the only picture (a boy sizing up a jar of marbles) does not fit Dovid's sum or Rabbi Toledano's tzedakah slips; hook, big and done all reuse it. Order or reuse a picture of slips / a tzedakah box being counted."
+  ],
+  "notes": "slip() checked: no exact halfway numbers, estimates 1..900, take-away never below 0. Every build/pad/one answer equals the rounded sum. Score 7 = 4 only for the reasonable/not-reasonable overlap above."
+ },
+ "g3-math/word3": {
+  "version": "efbafd155d40",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 5,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "two / chairs (× then +)",
+    "yes": true
+   },
+   {
+    "q": "two / juice and cookies (× then −)",
+    "yes": true
+   },
+   {
+    "q": "two / shelves and stickers (+ then ÷)",
+    "yes": true
+   },
+   {
+    "q": "two / pages (×, then total − learned)",
+    "yes": true
+   },
+   {
+    "q": "stepq (pick step 1)",
+    "yes": true
+   },
+   {
+    "q": "hookb more or fewer than 15",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right (seforim on shelves)",
+    "yes": true
+   },
+   {
+    "q": "oops 40 − 6 = 34 pages",
+    "yes": true
+   },
+   {
+    "q": "mixed: round 46, 7 × 40, 45 ÷ 5, 9 × 8",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "oops: right choice 'He skipped step 1: 6 × 5 = 30.' is much longer than 'He should add 40 + 6.' and '40 − 6 is 36.' - a giveaway. Make the decoys as long (e.g. 'He should add: 40 + 6 = 46.', 'He should divide: 40 ÷ 5 = 8.')."
+  ],
+  "notes": "Every story maker checked at its range ends: all left-overs and shares are whole and above 0 (juice min 12 − 7 = 5, shelves/stickers a = k × q − b > 0, pages left >= 10). stepq decoys are never the same text as step 1. Small polish: review1 why '6 × 4 = <b>24</b>' only restates - say '3 × 4 = 12, doubled'. 'Yaakov ... 4 boys share them' - say 'Yaakov and 3 friends share them' so the 4 is clear."
+ },
+ "g3-math/pat1": {
+  "version": "9666fbfc9d51",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "color (hchart: color every 2s/5s/10s/9s number)",
+    "yes": true
+   },
+   {
+    "q": "seq (hchart: tap the next numbers)",
+    "yes": true
+   },
+   {
+    "q": "rule (pick the rule)",
+    "yes": true
+   },
+   {
+    "q": "miss (missing number)",
+    "yes": true
+   },
+   {
+    "q": "nine (is it in the 9s?)",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 2, 6, 10",
+    "yes": true
+   },
+   {
+    "q": "oops 9s list with 37",
+    "yes": true
+   },
+   {
+    "q": "mixed: round 74, 6 × 30, 63 ÷ 9, about 412 + 296",
+    "yes": true
+   }
+  ],
+  "mustFix": [],
+  "notes": "seq() never runs past its chart (largest last value 45 on a 50 chart); nine() 'no' numbers are never multiples of 9 and 'yes' numbers are 18..81, where the digit-sum rule holds; rule() decoys +(j+2) and +(j−1) never equal +j. Warm Erev Shabbos pushka story, set up in the hook and finished in the big moment."
+ },
+ "g3-math/frac3e": {
+  "version": "4de59995e7ef",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 4,
+   "8 pictures": 5,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "cut (fcut: cut in d, shade a)",
+    "yes": true
+   },
+   {
+    "q": "fair (pick: equal parts or not)",
+    "yes": true
+   },
+   {
+    "q": "name (pick: what fraction is shaded)",
+    "yes": true
+   },
+   {
+    "q": "hookb Avi's cut [3,1,1,1]",
+    "yes": true
+   },
+   {
+    "q": "review1 how many fourths",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 2/5",
+    "yes": true
+   },
+   {
+    "q": "oops Dovid's 1/3 on unequal parts",
+    "yes": true
+   },
+   {
+    "q": "mixed: 7 × 9, 4 × 60, round 83, 56 ÷ 7",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "big2: say 'What is left on Zaidy's plate?' over name(), which shows a SHADED strip. Everywhere else in the lesson shaded means eaten or served (teach3 'Dovi ate 3 pieces', big 'Serve 3' = shade 3), so a boy who learned the lesson thinks the UNshaded part is what is left - and (d−a)/d is not a choice. Say 'The shaded pieces are left on Zaidy's plate. What fraction is left?' (Score 7 = 4 for this.)",
+   "oops: right choice 'The parts are not equal.' is the longest of three short choices ('It should be 3/1.', 'Nothing is wrong.'); make one decoy as long, e.g. 'He should count the white parts.'"
+  ],
+  "notes": "name(): choices a/d, d/a, a/(d−a) are never the same text as the answer (a < d); fair(): an 'unequal' strip is forced to have at least two sizes. Warm Rosh Hashanah honey-cake story with a matching picture."
+ },
+ "g3-math/frac3a": {
+  "version": "fd4c718dbc05",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 5,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "place (fline: tap the mark for a/d)",
+    "yes": true
+   },
+   {
+    "q": "shade (fline: shade jumps from 0 to the dot)",
+    "yes": true
+   },
+   {
+    "q": "jumps (pick: marks vs jumps)",
+    "yes": true
+   },
+   {
+    "q": "hookb middle stop 1/2",
+    "yes": true
+   },
+   {
+    "q": "review1 1 of 4 parts; review2 round 26",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 2/3 vs 2/4",
+    "yes": true
+   },
+   {
+    "q": "oops 4/7 for 4/6",
+    "yes": true
+   },
+   {
+    "q": "mixed: 8 × 40, 48 ÷ 6, round 251, missing 27",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "oops: right choice 'He counted 7 marks. There are 6 jumps.' is twice as long as 'The dot is at 7/4.' and 'He should count from 1.' - a giveaway. Make decoys as long, e.g. 'He counted from 1, so he got one too many.', 'He read the top and bottom upside down.'"
+  ],
+  "notes": "Every place/shade value checked (a always 1..d−1, shade(2) gives 1/2). The shade screen's say line 'What fraction is the dot?' does not say to shade; the line under it does ('Shade each jump from 0 to the dot.') - fine, could say 'Shade the jumps to the dot.' Bus route from home (0) to yeshiva (1) is a clear, fitting model with a matching picture."
+ },
+ "g3-math/frac3b": {
+  "version": "9b91b3410ce5",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 4,
+   "7 right answers": 5,
+   "8 pictures": 5,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "cover (fbar: shade the same as a/b)",
+    "yes": true
+   },
+   {
+    "q": "name (a/b = ?/d)",
+    "yes": true
+   },
+   {
+    "q": "same (pick: same share or not)",
+    "yes": true
+   },
+   {
+    "q": "hookb 1/2 vs 2/4",
+    "yes": true
+   },
+   {
+    "q": "review1 3/4 on the line; review2 4 × 3",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 1/2 -> 3/6",
+    "yes": true
+   },
+   {
+    "q": "oops 1/2 = 2/3",
+    "yes": true
+   },
+   {
+    "q": "mixed: 5/6 on the line, 9 × 6, 72 ÷ 8, about 389 + 214",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "oops why line '1 + 1 and 2 + 1 is plus. Times both by 2: 2/4.' is hard for a weak reader to follow. Write: 'He added 1 to the top and the bottom. Cutting is times: 1 × 2 = 2 and 2 × 2 = 4. 1/2 = 2/4.'",
+   "oops: right choice 'He added 1. Cut means times: 2/4.' is the longest by far, and decoy '2/3 is the same as 1/2.' is not a reason. Use same-length reasons, e.g. 'He cut each half in 3: 3/6.', 'He should take 1 away: 0/1.'"
+  ],
+  "notes": "All 10 PAIRS checked: d is always a multiple of b, so cover/name answers are whole; same() 'no' cases are off by one on top and can never be equivalent. Chanukah party pizza with a matching picture."
+ },
+ "g3-math/frac3c": {
+  "version": "8964371a0184",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 4,
+   "7 right answers": 5,
+   "8 pictures": 4,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "tray (trays: shade n/b across trays)",
+    "yes": true
+   },
+   {
+    "q": "line (fline past 1: tap b×k / b)",
+    "yes": true
+   },
+   {
+    "q": "wholes (how many wholes is b×k / b)",
+    "yes": true
+   },
+   {
+    "q": "name (k = ?/b)",
+    "yes": true
+   },
+   {
+    "q": "one (pick: is t/b one whole)",
+    "yes": true
+   },
+   {
+    "q": "hookb 8/4",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 6/3",
+    "yes": true
+   },
+   {
+    "q": "oops 4/4 = 4",
+    "yes": true
+   },
+   {
+    "q": "mixed: 2/3 = 4/6, 7 × 6, 3/8 on the line, 5 × 30",
+    "yes": true
+   }
+  ],
+  "mustFix": [
+   "oops: right choice '4/4 is 4 pieces of one challah: 1.' is three times as long as '4/4 is 0.' and '4/4 is 8.' - a giveaway. Make the decoys real reasons of the same length, e.g. 'He should count the trays: 4/4 is 4.', 'He added top and bottom: 4/4 is 8.'",
+   "teach3 'Wholes sit on the number line, too' shows only the text '0  3/3  6/3  9/3', not a line. Draw the line (the fline with wn: 3 the lesson already uses) so the boy sees the jumps reach 1, 2, 3. Also 'And 3/1 = 3: three whole pieces.' is a new idea with no picture - drop it or show it."
+  ],
+  "notes": "All values checked: tray/line/wholes/name answers are b × k / b = k; one() decoys b ± 1 are never one whole. wholes() with b = 5 or 8 says 'pieces' (NM has no fifths/eighths) - true but add 5: 'fifths', 8: 'eighths'. Erev Shabbos challah story with a matching picture."
+ },
+ "g3-math/frac3d": {
+  "version": "7cd680350342",
+  "by": "fresh reviewer session (Claude subagent)",
+  "wroteIt": false,
+  "date": "2026-12-15",
+  "scores": {
+   "1 skill stated": 5,
+   "2 builds on": 5,
+   "3 proven order": 5,
+   "4 every tap thinks": 4,
+   "5 words a weak reader gets": 4,
+   "6 How to do it": 5,
+   "7 right answers": 5,
+   "8 pictures": 5,
+   "9 frum, warm, kosher": 5
+  },
+  "wrongAnswers": 0,
+  "proofCheck": [
+   {
+    "q": "fcmp same bottom (bottom(), shade / pre / bare)",
+    "yes": true
+   },
+   {
+    "q": "fcmp same top (top(), shade / pre / bare)",
+    "yes": true
+   },
+   {
+    "q": "hookb 1/3 or 1/6",
+    "yes": true
+   },
+   {
+    "q": "review1 6/3 on trays; review2 58 vs 85 sign",
+    "yes": true
+   },
+   {
+    "q": "we2 who's right 1/3 vs 1/6",
+    "yes": true
+   },
+   {
+    "q": "big kugel questions (2/3 vs 2/8, 3/6 vs 5/6, 1/2 vs 1/4) and big2 3/4 vs 3/8",
+    "yes": true
+   },
+   {
+    "q": "oops 1/8 > 1/4",
+    "yes": true
+   },
+   {
+    "q": "mixed: 3/4 = 6/8, 12/4, 8 × 7, 54 ÷ 9",
+    "yes": true
+   }
+  ],
+  "mustFix": [],
+  "notes": "Every mk() call is same-top or same-bottom, so its why line (written for those two cases) is always true; the sign is computed by cross-multiplying. bottom()/top() never draw two equal fractions, so '=' is never the answer - fine for this skill, but a boy never meets '='. Oops choices are of even length (no giveaway). Polish: big say lines 'Chaim: 2/3 or Avi: 2/8?' could add 'Who gets more?' for the weakest reader (the head line does say it)."
+ }
+}

@@ -114,6 +114,7 @@ module.exports = async function (browser) {
       if (ai.kind === 'fcmp') { if (!ai.pre && !ai.bare) { for (let k = 1; k <= ai.a1; k++) await pg.click(`[data-c1="${k}"]`); for (let k = 1; k <= ai.a2; k++) await pg.click(`[data-c2="${k}"]`); }
         await pg.click(`[data-g="${wrong ? (ai.n === '=' ? '<' : '=') : ai.n}"]`); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'fcut') { for (let k = 1; k < ai.d; k++) await pg.click('[data-cu="1"]'); const m = wrong ? (ai.a > 1 ? ai.a - 1 : 2) : ai.a; for (let k = 1; k <= m; k++) await pg.click(`[data-cs="${k}"]`); await pg.click('#fck'); await pg.waitForTimeout(60); continue; }
+      if (ai.kind === 'rbuild') { const L = wrong ? ai.L + 1 : ai.L; for (let i = 1; i < L; i++) await pg.click('[data-rb="L+"]'); for (let i = 1; i < ai.W; i++) await pg.click('[data-rb="W+"]'); await pg.click('#rbk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'atile') { const cs = ai.cells.slice(0, wrong ? ai.n - 1 : ai.n); for (const k of cs) await pg.click(`[data-at="${k}"]`); await pg.click('#agk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'group') { for (let i = 0; i < ai.n - (wrong ? ai.g : 0); i++) await pg.click('#gpile'); await pg.click('#grk'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'arr') { const r = wrong ? (ai.r < 5 ? ai.r + 1 : ai.r - 1) : ai.r; await pg.click(`[data-ac="${r},${ai.c}"]`); await pg.click('#ark'); await pg.waitForTimeout(60); continue; }

@@ -92,7 +92,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 34 pages are left. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="tstory" style="margin:0">40 pages. 6 a day for 5 days. He wrote 40 − 6 = 34.</div></div>',
-      opts: ['He skipped step 1: 6 × 5 = 30.', 'He should add 40 + 6.', '40 − 6 is 36.'], right: 0, n: 'step 1',
+      opts: ['He skipped step 1: 6 × 5 = 30.', 'He should add them: 40 + 6 = 46.', 'He should divide them: 40 ÷ 5 = 8.'], right: 0, n: 'step 1',
       why: 'Step 1: 6 × 5 = 30 pages learned. Then 40 − 30 = 10.', pay: 'Step 1 first!' }, 'learn', function () {
       var it = two(function () { return T.pages(40, 5, 6); }); it.say = 'Fix it. Plan both steps.'; PV.ask(sc, it, 'learn', PV.go);
     });

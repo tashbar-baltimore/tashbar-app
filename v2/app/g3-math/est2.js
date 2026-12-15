@@ -19,6 +19,9 @@
   };
   var txt = function (s) { return s.a + ' ' + s.op + ' ' + s.b; };
   var why = function (s) { return s.a + ' → ' + s.ra + '. ' + s.b + ' → ' + s.rb + '. ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = <b>' + s.est + '</b>.'; };
+  var farOf = function (s) {   /* a wrong total at least 300 away from the estimate, so "reasonable" and "not reasonable" never overlap */
+    for (var t = 0; t < 20; t++) { var a = s.exact + PV.pick([-1, 1]) * PV.pick([300, 400, 500]); if (a > 0 && Math.abs(a - s.est) >= 300) return a; }
+    return s.exact + 500; };
   var I = {
     build: function (s) { s = s || slip(R(0, 1)); return { kind: 'build', n: s.est, est: true, bins: [1, 1, 0], say: 'Estimate ' + txt(s) + '. Build it.', short: 'est ' + txt(s),
       show: '<div class="num" style="text-align:center;font-size:20px;color:#7a5a2a">Round each to the nearest ' + s.unit + '.</div>', why: why(s) }; },
@@ -26,15 +29,16 @@
       show: '<div class="num" style="text-align:center">' + txt(s) + ' ≈ <span style="color:#e0452b">?</span></div>', why: why(s) }; },
     one: function (s) { s = s || slip(1); var v = s.a, lo = Math.floor(v / 100) * 100; return { kind: 'round', v: v, lo: s.h ? lo : Math.floor(v / 10) * 10, st: s.h ? 10 : 1, n: s.ra, nop: true,
       say: 'Slip: ' + txt(s) + '. Round ' + v + ' first.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
-    reas: function () { var s = slip(1), off = R(0, 1), ans = off ? s.exact + PV.pick([-1, 1]) * PV.pick([200, 300, 400]) : s.exact; if (ans <= 0) { ans = s.exact; off = 0; }
+    reas: function () { var s = slip(1), off = R(0, 1), ans = off ? farOf(s) : s.exact; if (ans <= 0) { ans = s.exact; off = 0; }
       return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Reasonable?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
         opts: ['Reasonable: it is close', 'Not reasonable: too far'], right: off, n: off ? 'not reasonable' : 'reasonable', short: 'reas ' + txt(s),
         why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'far from it: <b>count again</b>.' : 'close: <b>reasonable</b>.') }; },
-    again: function () { var cards = [], find = [];
-      for (var i = 0; i < 6; i++) { var s = slip(1, i % 2 ? '−' : '+'), off = i % 3 === 0 || i === 4, ans = off ? s.exact + (s.exact > 400 ? -1 : 1) * PV.pick([200, 300]) : s.exact, c = txt(s) + ' = ' + ans;
-        cards.push(c); if (off) find.push(c); }
+    again: function () { var cards = [], find = [], ests = [];
+      for (var i = 0; i < 6; i++) { var s = slip(1, i % 2 ? '−' : '+'), off = i % 3 === 0 || i === 4, ans = off ? farOf(s) : s.exact, c = txt(s) + ' = ' + ans;
+        if (ans <= 0) { ans = s.exact; off = false; c = txt(s) + ' = ' + ans; }
+        cards.push(c); if (off) { find.push(c); ests.push(c + ': about ' + s.est); } }
       return { kind: 'findall', cards: cards.sort(function () { return Math.random() - .5; }), find: find, say: 'Which slips must be counted again?', short: 'count again',
-        why: 'Estimate each one. Far from the estimate: <b>count again</b>.' }; }
+        why: 'Far from the estimate: ' + ests.map(function (e) { return '<b>' + e + '</b>'; }).join('; ') + '. Count those again.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: round, then build', n: 4, gen: function (k) { return [function () { return I.one(); }, function () { return I.build(slip(0, '+')); }, function () { return I.one(slip(1)); }, function () { return I.build(slip(1, '+')); }][k](); } },

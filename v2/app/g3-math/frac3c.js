@@ -7,6 +7,12 @@
   var PIC = { scene: '/pics/core-math-frac0404-today.webp', naftali: '/pics/core-f-cast-naftali.webp', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
   var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 6: 'sixths' }, turn = 0;
   var shown = function (w, b, full) { var h = '<div class="fbars">'; for (var i = 0; i < w; i++) h += '<div class="fbrow"><span class="fbl">' + (i + 1) + '</span><div class="fbar mine">' + PV.fbarH(b, i < full ? b : 0) + '</div></div>'; return h + '</div>'; };
+  var wline = function () {   /* a drawn 0-3 line in thirds: 3/3, 6/3, 9/3 on top, 1, 2, 3 below */
+    var h = '<div style="position:relative;height:96px;max-width:520px;margin:10px auto 0"><div style="position:absolute;left:4%;right:4%;top:44px;height:4px;background:#3a2a14;border-radius:2px"></div>';
+    for (var i = 0; i <= 9; i++) { var x = 4 + i * 92 / 9, w = i % 3 === 0;
+      h += '<div style="position:absolute;left:' + x + '%;top:' + (w ? 30 : 36) + 'px;width:3px;height:' + (w ? 32 : 20) + 'px;margin-left:-1px;background:' + (w ? '#1f6b30' : '#3a2a14') + '"></div>';
+      if (w) h += '<div style="position:absolute;left:' + x + '%;top:2px;transform:translateX(-50%);font-weight:800;color:#2b4f8c">' + i + '/3</div><div style="position:absolute;left:' + x + '%;top:66px;transform:translateX(-50%);font-size:22px;font-weight:900;color:#1f6b30">' + i / 3 + '</div>'; }
+    return h + '</div>'; };
   var I = {
     tray: function (b, k) { b = b || PV.pick([2, 3, 4, 6]); k = k || R(1, 3); var n = b * k; return { kind: 'trays', b: b, w: k + 1, n: n, say: 'Shade ' + n + '/' + b + '.', short: 'tray ' + n + '/' + b,
       why: n + ' ' + NM[b] + ' fill ' + k + (k === 1 ? ' tray' : ' trays') + ': <b>' + n + '/' + b + ' = ' + k + '</b>.' }; },
@@ -60,8 +66,8 @@
       ['4 fourths fill the first tray.', '4 more fill the second.', '8 fourths in all: 8/4.', '8 ÷ 4 = 2. 8/4 = 2.'], '8/4 = 2 wholes.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: on the line', run: function (sc) {
-    worked(sc, 'Wholes sit on the <em>number line</em>, too.', '<div class="num" style="text-align:center">0 &nbsp; 3/3 &nbsp; 6/3 &nbsp; 9/3</div>',
-      ['3 jumps of 1/3 reach 1.', '6 jumps reach 2. 6/3 = 2.', '9 jumps reach 3. 9/3 = 3.', 'And 3/1 = 3: three whole pieces.'], 'Wholes have many names.');
+    worked(sc, 'Wholes sit on the <em>number line</em>, too.', wline(),
+      ['3 jumps of 1/3 reach 1.', '6 jumps reach 2. 6/3 = 2.', '9 jumps reach 3. 9/3 = 3.'], 'Wholes have many names.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Fill one tray. Then the next.', false]; var it = I.tray(4, 2); it.pay = '8/4 = 2 challahs!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['How many thirds make 1?', true];
@@ -86,7 +92,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says 4/4 is 4 challahs. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">4/4 = 4 ?</div></div>',
-      opts: ['4/4 is 4 pieces of one challah: 1.', '4/4 is 0.', '4/4 is 8.'], right: 0, n: '1 whole',
+      opts: ['4/4 is 4 pieces of one challah: 1.', 'He is right. 4 pieces make 4 challahs.', 'He added the top and bottom: 8.'], right: 0, n: '1 whole',
       why: '4 fourths make one challah. 4/4 = 1.', pay: '4/4 = 1!' }, 'learn', function () {
       var it = I.tray(4, 1); it.say = 'Fix it. Shade 4/4.'; PV.ask(sc, it, 'learn', PV.go);
     });

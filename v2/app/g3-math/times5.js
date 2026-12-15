@@ -16,6 +16,7 @@
       why: k + ' × ' + t + ' = ' + k * t + '. So ' + k * t + ' tens: <b>' + n + '</b>.' }; },
     same: function () { var a = R(2, 6), b = R(2, 6); while (b === a) b = R(2, 6); var diff = R(0, 1), c = diff ? b + 1 : b, L = a + ' × ' + c * 10, Rr = c + ' × ' + a * 10, x = a * c * 10, y = c * a * 10;
       if (diff) { Rr = b + ' × ' + a * 10; y = b * a * 10; }
+      if (R(0, 1)) { var tL = L; L = Rr; Rr = tL; var tx = x; x = y; y = tx; }   /* either side can be the bigger one */
       var right = x === y ? 2 : x > y ? 0 : 1;
       return { kind: 'pick', say: 'Which is more?', show: '<div class="num" style="text-align:center">' + L + ' &nbsp; or &nbsp; ' + Rr + '</div>', opts: [L + ' is more', Rr + ' is more', 'Both the same'], right: right, n: ['left', 'right', 'same'][right], short: L + ' vs ' + Rr,
         why: L + ' = ' + x + '. ' + Rr + ' = ' + y + '. <b>' + (right === 2 ? 'The same' : right === 0 ? L : Rr) + '</b>.' }; },

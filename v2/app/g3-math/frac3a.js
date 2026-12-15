@@ -86,7 +86,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 4/7 for this dot. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"></div>' + mini(6, 4),
-      opts: ['He counted 7 marks. There are 6 jumps.', 'The dot is at 7/4.', 'He should count from 1.'], right: 0, n: '6 jumps',
+      opts: ['He counted 7 marks. There are 6 jumps.', 'He is right. The line has 7 marks.', 'He read the top and bottom upside down.'], right: 0, n: '6 jumps',
       why: 'Count the 6 jumps, not the 7 marks: 4/6.', pay: 'Jumps, not marks!' }, 'learn', function () {
       var it = I.shade(6, 4); it.say = 'Fix it. Shade the jumps to the dot.'; PV.ask(sc, it, 'learn', PV.go);
     });

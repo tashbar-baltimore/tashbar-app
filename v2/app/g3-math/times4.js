@@ -7,13 +7,19 @@
   var PIC = { scene: '/pics/core-math-ops0401-today.webp', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp', naftali: '/pics/core-f-cast-naftali.webp' };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   var shuf = function (a) { return a.sort(function () { return Math.random() - .5; }); };
+  var splitWhy = function (a, b) { var n = a * b, o = a === 9 ? b : a, t = Math.max(a, b), m = Math.min(a, b);   /* the "How to do it" line shows the real split */
+    if (a === 9 || b === 9) return '10 × ' + o + ' = ' + 10 * o + '. Take away ' + o + ': <b>' + n + '</b>.';
+    if (m === 3) return '2 × ' + t + ' = ' + 2 * t + '. One more ' + t + ': <b>' + n + '</b>.';
+    if (m === 4) return '2 × ' + t + ' = ' + 2 * t + '. Double it: <b>' + n + '</b>.';
+    if (m === 5) return '10 × ' + t + ' = ' + 10 * t + '. Half of it: <b>' + n + '</b>.';
+    return '5 × ' + t + ' = ' + 5 * t + ', ' + (m - 5) + ' × ' + t + ' = ' + (m - 5) * t + '. Together: <b>' + n + '</b>.'; };
   var I = {
     apart: function (r, c) { r = r || R(6, 9); c = c || R(3, 8); return { kind: 'pad', act: 'split', top: 5, n: r * c, say: r + ' × ' + c + '. Break it apart: 5 rows, then the rest.', show: A(r, c), short: r + ' × ' + c,
       why: '5 × ' + c + ' = ' + 5 * c + '. ' + (r - 5) + ' × ' + c + ' = ' + (r - 5) * c + '. Together: <b>' + r * c + '</b>.' }; },
     turn: function () { var a = R(6, 9), b = R(3, 9); while (b === a) b = R(3, 9); return { kind: 'pad', n: a * b, say: a + ' × ' + b + ' = ' + a * b + '. So ' + b + ' × ' + a + ' = ?',
       show: '<div class="num" style="text-align:center">' + b + ' × ' + a + ' = <span style="color:#e0452b">?</span></div>', short: 'turn ' + a + ' × ' + b, why: 'Turn it around: the answer stays <b>' + a * b + '</b>.' }; },
     fact: function () { var a = R(3, 9), b = R(3, 9); return { kind: 'pad', n: a * b, say: 'What is ' + a + ' × ' + b + '?', show: '<div class="num" style="text-align:center">' + a + ' × ' + b + ' = <span style="color:#e0452b">?</span></div>', short: a + ' × ' + b,
-      why: a === 9 || b === 9 ? 'Times 10, less one group: <b>' + a * b + '</b>.' : 'Break it apart into easy facts: <b>' + a * b + '</b>.' }; },
+      why: splitWhy(a, b) }; },
     easy: function () { var e = shuf([[0, R(3, 9)], [1, R(3, 9)], [2, R(3, 9)], [5, R(3, 9)], [10, R(3, 9)]]).slice(0, 3).map(function (p) { return R(0, 1) ? p[0] + ' × ' + p[1] : p[1] + ' × ' + p[0]; }),
         h = shuf([[7, 6], [8, 7], [6, 9], [7, 7], [8, 3]]).slice(0, 3).map(function (p) { return p[0] + ' × ' + p[1]; }), cards = shuf(e.concat(h));
       return { kind: 'findall', cards: cards, find: e, say: 'Tap every fact with an easy rule.', short: 'easy rules', why: 'Easy rules: times 0, 1, 2, 5 and 10. <b>' + e.join(', ') + '</b>.' }; },
@@ -33,7 +39,7 @@
   S.push({ id: 'hook', sec: 'warm', label: 'Rebbe\'s chart', run: function (sc) {
     PV.show(sc, STAGE.say('Rebbe has a <em>facts chart</em>. Can we fill it all?') +
       '<div class="scene"><img src="' + PIC.scene + '" alt="Two boys point at chumashim standing in neat rows on a long bookshelf"><div class="side">' +
-      '<p>Many boys find 7 × 8 hard.</p><p>You know easy facts.</p><p>They can build every hard one.</p></div></div>');
+      '<p>The chumashim stand in rows, like a chart.</p><p>Many boys find 7 × 8 hard.</p><p>Easy facts build every hard one.</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Rebbe\'s chart', run: function (sc) {

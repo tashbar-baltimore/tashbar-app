@@ -79,12 +79,12 @@
       { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Zaidy cuts honey cake" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Three tables want honey cake. Cut fair, then serve.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Serve the cakes', run: function (sc) {
-    var it = I.name(); it.say = 'What is left on Zaidy\'s plate?'; it.pay = 'Right: ' + it.n + '!';
+    var it = I.name(); it.say = 'Zaidy served the shaded pieces. What fraction?'; it.pay = 'Right: ' + it.n + '!';
     PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Zaidy\'s plate', slip: it.n }); PV.go(); });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says this is 1/3. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"></div>' + strip([2, 1, 1], 1),
-      opts: ['The parts are not equal.', 'It should be 3/1.', 'Nothing is wrong.'], right: 0, n: 'not equal',
+      opts: ['The parts are not equal.', 'He should count the white parts.', 'Nothing is wrong. It is 1/3.'], right: 0, n: 'not equal',
       why: 'The big piece is twice as big. Thirds need 3 equal parts.', pay: 'Equal parts first!' }, 'learn', function () {
       var it = I.cut(3, 1); it.say = 'Fix it. Cut in 3. Shade 1.'; PV.ask(sc, it, 'learn', PV.go);
     });

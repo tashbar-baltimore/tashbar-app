@@ -85,8 +85,8 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Shmuli says 1/2 = 2/3. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.shmuli + '" alt="Shmuli" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">1/2 = 2/3 ?</div></div>',
-      opts: ['He added 1. Cut means times: 2/4.', '2/3 is the same as 1/2.', 'He should take away 1.'], right: 0, n: 'times',
-      why: '1 + 1 and 2 + 1 is plus. Times both by 2: 2/4.', pay: 'Times, not plus!' }, 'learn', function () {
+      opts: ['He added 1. Cut means times: 2/4.', 'He cut each half in 3 pieces: 3/6.', 'He should take 1 away: 0/1.'], right: 0, n: 'times',
+      why: 'He added 1 to the top and the bottom. Cutting is times: 1 × 2 = 2 and 2 × 2 = 4. 1/2 = 2/4.', pay: 'Times, not plus!' }, 'learn', function () {
       var it = I.cover([1, 2, 6]); it.say = 'Fix it. Shade the same as 1/2.'; PV.ask(sc, it, 'learn', PV.go);
     });
   } });

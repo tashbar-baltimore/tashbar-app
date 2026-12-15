@@ -17,8 +17,10 @@
       return { kind: 'pad', n: n, say: 'What is ' + a + ' × ' + b + '?', show: '<div class="num" style="text-align:center">' + a + ' × ' + b + ' = <span style="color:#e0452b">?</span></div>', short: a + ' × ' + b,
         why: k === 9 ? '10 × ' + o + ' is ' + 10 * o + ', less ' + o + ': <b>' + n + '</b>.' : k === 8 ? '4 × ' + o + ' is ' + 4 * o + ', doubled: <b>' + n + '</b>.' : '5 × ' + o + ' is ' + 5 * o + ', plus 2 × ' + o + ' is ' + 2 * o + ': <b>' + n + '</b>.' }; },
     way: function () { var c = R(3, 9), k = PV.pick([7, 8, 9]), right = k === 9 ? '10 × ' + c + ' − ' + c : k === 8 ? 'Double 4 × ' + c : '5 × ' + c + ' + 2 × ' + c,
-        o = [right, k + ' + ' + c, k === 9 ? '10 × ' + c + ' − 9' : k === 8 ? '4 + ' + c + ' + 4' : '5 × ' + c + ' + 2'].sort(function () { return Math.random() - .5; });
-      return { kind: 'pick', say: k + ' × ' + c + '. Which quick way works?', show: A(k, c), opts: o, right: o.indexOf(right), n: right, short: 'a way for ' + k + ' × ' + c, why: right + ' = <b>' + k * c + '</b>.' }; },
+        wr = k === 9 ? ['10 × ' + c + ' − 1', '9 × ' + c + ' − ' + c] : k === 8 ? ['Double 3 × ' + c, 'Double 4 + ' + c] : ['4 × ' + c + ' + 2 × ' + c, '5 × ' + c + ' + 7 × ' + c],
+        o = [right, wr[0], wr[1]].sort(function () { return Math.random() - .5; }),
+        w = k === 9 ? '10 × ' + c + ' = ' + 10 * c + '. Take away ' + c + ': <b>' + 9 * c + '</b>.' : k === 8 ? '4 × ' + c + ' = ' + 4 * c + '. Double it: <b>' + 8 * c + '</b>.' : '5 × ' + c + ' = ' + 5 * c + ', 2 × ' + c + ' = ' + 2 * c + '. Together: <b>' + 7 * c + '</b>.';
+      return { kind: 'pick', say: k + ' × ' + c + '. Which quick way works?', show: A(k, c), opts: o, right: o.indexOf(right), n: right, short: 'a way for ' + k + ' × ' + c, why: w }; },
     build: function (r, c) { return { kind: 'arr', r: r, c: c, max: 10, n: r * c, ansText: r + ' × ' + c, say: 'Build ' + r + ' × ' + c + '.', short: 'build ' + r + ' × ' + c, why: r + ' rows of ' + c + ': <b>' + r * c + '</b>.' }; }
   };
   var LEVELS = [
@@ -109,7 +111,7 @@
       '<div class="donepic"><img src="' + PIC.rows + '" alt="Boys look down long rows of wooden shtenders in a beis medrash"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your shiurim</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> show your family the 9s trick on your fingers.</div>');
+      '<div class="home">🏠 <b>At home:</b> show your family the 9s trick: times 10, then take one group away.</div>');
     window.__pv.done = true;
   } });
   window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs'], ['/pics/g2m-classroom-desk-rows.webp', 'Rows of desks in a classroom']], id: 'g3-times3', skill: 'I can multiply by 7, 8 and 9 with quick ways.', grower: { label: 'Shtenders set', slots: 40 }, screens: S }); });

@@ -11,13 +11,13 @@
     up: function (k, q, what) { k = k || R(3, 9); q = q || R(3, 7); var n = k * q; return { kind: 'pad', act: 'upto', k: k, total: n, n: q, say: n + ' ' + (what || 'cups') + ', ' + k + ' at each table. How many tables?', show: A(Math.min(10, q + 2), k), short: n + ' ÷ ' + k,
       why: k + ' × ' + q + ' = ' + n + '. So ' + n + ' ÷ ' + k + ' = <b>' + q + '</b>.' }; },
     torn: function () { var k = R(3, 9), q = R(3, 9), n = k * q; return { kind: 'pad', n: q, say: 'The label is torn. What is missing?', show: '<div class="num" style="text-align:center">' + k + ' × <span style="color:#e0452b">▢</span> = ' + n + '</div>', short: k + ' × ? = ' + n,
-      why: k + ' times what makes ' + n + '? <b>' + q + '</b>.' }; },
+      why: k + ' × ' + q + ' = ' + n + '. The missing number is <b>' + q + '</b>.' }; },
     fact: function () { var k = R(3, 9), q = R(3, 9), n = k * q; return { kind: 'pad', n: q, say: 'What is ' + n + ' ÷ ' + k + '?', show: '<div class="num" style="text-align:center">' + n + ' ÷ ' + k + ' = <span style="color:#e0452b">?</span><br><span style="font-size:20px;color:#7a5a2a">Think: ' + k + ' × ? = ' + n + '</span></div>', short: n + ' ÷ ' + k,
       why: k + ' × ' + q + ' = ' + n + '. <b>' + q + '</b>.' }; },
     bare: function () { var k = R(3, 9), q = R(3, 9), n = k * q; return { kind: 'pad', n: q, say: 'What is ' + n + ' ÷ ' + k + '?', show: '<div class="num" style="text-align:center">' + n + ' ÷ ' + k + ' = <span style="color:#e0452b">?</span></div>', short: n + ' ÷ ' + k, why: k + ' × ' + q + ' = ' + n + '. <b>' + q + '</b>.' }; },
     inside: function () { var k = R(3, 9), q = R(3, 9), n = k * q, right = k + ' × ' + q + ' = ' + n, o = shuf([right, k + ' + ' + q + ' = ' + (k + q), k + ' × ' + (q + 1) + ' = ' + k * (q + 1)]);
       return { kind: 'pick', say: n + ' ÷ ' + k + '. Which times fact is inside?', show: '<div class="num" style="text-align:center">' + n + ' ÷ ' + k + '</div>', opts: o, right: o.indexOf(right), n: right, short: 'fact in ' + n + ' ÷ ' + k, why: right + '. So ' + n + ' ÷ ' + k + ' = <b>' + q + '</b>.' }; },
-    prove: function (k, q) { var n = k * q, find = [k + ' × ' + q + ' = ' + n, q + ' × ' + k + ' = ' + n], add = []; for (var i = 0; i < q; i++) add.push(k); find.push(add.join(' + ') + ' = ' + n);
+    prove: function (k, q) { var n = k * q, find = k === q ? [k + ' × ' + q + ' = ' + n] : [k + ' × ' + q + ' = ' + n, q + ' × ' + k + ' = ' + n], add = []; for (var i = 0; i < q; i++) add.push(k); find.push(add.join(' + ') + ' = ' + n);
       var cards = shuf(find.concat([k + ' + ' + q + ' = ' + (k + q), n + ' − ' + k + ' = ' + (n - k), k + ' × ' + (q - 1) + ' = ' + k * (q - 1)]));
       return { kind: 'findall', cards: cards, find: find, say: 'Which facts prove ' + n + ' ÷ ' + k + ' = ' + q + '?', short: 'prove ' + n + ' ÷ ' + k, why: q + ' groups of ' + k + ' make ' + n + ': <b>' + find.join('; ') + '</b>.' }; }
   };
@@ -86,7 +86,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 36 ÷ 9 = 27. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">36 − 9 = 27 ?</div></div>',
-      opts: ['He took away. Ask 9 × ? = 36.', 'He should add 9.', '36 ÷ 9 is 9.'], right: 0, n: 'ask a times question',
+      opts: ['He took away. Ask 9 × ? = 36.', 'He should count up by 3s here.', 'He should add 9 and 36 together.'], right: 0, n: 'ask a times question',
       why: '9 × 4 = 36. So 36 ÷ 9 = 4.', pay: 'Divide asks times!' }, 'learn', function () {
       var it = I.up(9, 4, 'spoons'); it.say = 'Fix it. Count up by 9s to 36.'; PV.ask(sc, it, 'learn', PV.go);
     });

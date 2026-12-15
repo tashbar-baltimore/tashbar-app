@@ -246,6 +246,7 @@
       case 'fcmp': return typeof ans === 'string' ? it.a1 + '/' + it.b1 + ' ' + ans + ' ' + it.a2 + '/' + it.b2 + ' does not match the pans.' : '';
       case 'fcut': return it.res || '';
       case 'atile': return it.res || '';
+      case 'rbuild': return it.res || '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
         return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
@@ -633,6 +634,27 @@
       $('#fck').onclick = function () { var g = csn(); if (!g && cp === 1 && !quiet) { PV.info('Cut the strip first.'); return; }
         var ok = cp === it.d && g === it.a; it.res = ok ? '' : 'You made ' + g + '/' + cp + '. We need ' + it.a + '/' + it.d + '.';
         finish(ok, g + '/' + cp, $('#fck'), it.why); };
+      return;
+    }
+    if (it.kind === 'rbuild') {   /* build a rectangle it.L squares long and it.W rows with the arrows; the squares draw as he goes; Check (n = 'LxW') */
+      var rl = 1, rw = 1, MX = it.max || 10;
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') +
+        '<div class="rbset"><div><b>Long</b><button class="trade" data-rb="L-" aria-label="shorter">◀</button><span id="rbl">1</span><button class="trade" data-rb="L+" aria-label="longer">▶</button></div>' +
+        '<div><b>Rows</b><button class="trade" data-rb="W-" aria-label="fewer rows">◀</button><span id="rbw">1</span><button class="trade" data-rb="W+" aria-label="more rows">▶</button></div></div>' +
+        '<div class="agrid" id="ag" style="width:max-content"></div><div class="runline" id="rl"></div>' +
+        '<div style="text-align:right"><button class="trade" id="rbk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var rbw0 = $('#ag').parentNode.clientWidth || window.innerWidth - 120, rbc = Math.min(44, Math.floor(Math.min(480, rbw0 - 8) / MX));
+      var drawR = function () { var h = ''; for (var r = 0; r < rw; r++) for (var c = 0; c < rl; c++) h += '<span class="ac fl on"></span>';
+        $('#ag').style.gridTemplateColumns = 'repeat(' + rl + ',' + rbc + 'px)'; $('#ag').style.gridAutoRows = rbc + 'px'; $('#ag').innerHTML = h;
+        $('#rbl').textContent = rl; $('#rbw').textContent = rw;
+        if (!quiet) $('#rl').innerHTML = rw + (rw === 1 ? ' row' : ' rows') + ' of ' + rl; };
+      $$('[data-rb]').forEach(function (b) { b.onclick = function () { var d = b.dataset.rb;
+        if (d === 'L+' && rl < MX) rl++; if (d === 'L-' && rl > 1) rl--; if (d === 'W+' && rw < MX) rw++; if (d === 'W-' && rw > 1) rw--;
+        STAGE.tone([[400 + (rl + rw) * 20, .03, .05, 'sine']]); drawR(); }; });
+      drawR();
+      $('#rbk').onclick = function () { var ok = rl === it.L && rw === it.W;
+        it.res = ok ? '' : 'You built ' + rw + ' rows of ' + rl + '. It should be ' + it.W + ' rows of ' + it.L + '.';
+        finish(ok, rl + 'x' + rw, $('#rbk'), it.why); };
       return;
     }
     if (it.kind === 'atile') {   /* area: the floor is the cells in it.cells ("r,c") inside a it.rows x it.cols grid; he taps each floor square to lay a mat, then Check (n = number of floor squares) */
