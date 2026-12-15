@@ -7,7 +7,7 @@ Version 2, 2026-12-15. Every rule is written inside the prompt, so no builder ca
 
 THE HEAD OF SCHOOL, IN HIS WORDS
 "We can't fall back on the bad habits. We can't fall back onto the old nonsense. We can't fall back into not keeping the rules. We can't fall back into the repetition and the dry boards and the empty lessons."
-"What needs to be learned is learned through a lesson, and then everything else is played through a game."
+"What needs to be learned is learned through a lesson, and then everything else is played through a game." "Games need to be made to be part two of every core skill and complement and review and reinforce."
 "Real games ... that kids really want to play." "Be very critical." "Breathtaking, flawless graphics."
 On rebuilding the games (2026-12-15): "It should be rebuilt with a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... It should be immersive. It should be real. It should be comparable to something that you would buy, something that is available out there. No more this whole like stick figure nonsense and very simple features and very plain graphics."
 
@@ -48,6 +48,11 @@ L10 VISUAL SUPPORT: when a text makes him picture something (places, order, step
 
 === THE RULES FOR EVERY GAME (docs/games/PROMPTS.md v3.1 and TASTE.md, in short) ===
 G0 COMPARABLE TO A GAME YOU WOULD BUY. Before you build, name two or three real games for sale that a boy his age loves (for feel, depth and polish, never to copy their characters, art, levels or look) and write in your card what yours matches them on. Immersive: he is inside a real place (depth, light, motion, sound all around), not looking at a flat screen. Real function: things he controls, builds, upgrades and keeps (tools, vehicles, rooms, a world that grows with his skill and stays between sessions). Purpose: a mission he cares about and a reason to come back tomorrow. Upgrades: new abilities, places and challenges open as he climbs the ladder. No stick figures, no flat shapes, no plain backgrounds, no "very simple features". If a boy would not pick it from a store shelf, it is not done.
+G00 THE GAME IS PART TWO OF EVERY CORE SKILL (HoS 2026-12-15: "Games need to be made to be part two of every core skill and complement and review and reinforce"). Every core skill on the ladder has its lesson (part one) and its game level (part two); no core skill is left without its part two. The game level:
+  - COMPLEMENTS the lesson: the same skill, used for real in the game world (the lesson teaches trading tens; the game makes him trade to build), with the lesson's own words, steps and key words, never a different method.
+  - REVIEWS: earlier skills come back mixed in, spaced out over days, so nothing learned is forgotten.
+  - REINFORCES: he practises until the skill is solid; a mistake shows the lesson's own step for that move (a short "remember" from the lesson's guide), and a weak skill comes back more often until it is strong.
+  Each game keeps a coverage list in docs/v2-all/pieces/<game>.md: every core skill it owns, its lesson, and its level; the board shows them side by side. A lesson whose game half is missing is not ready.
 G1 A REAL GAME, NOT A QUIZ OVER A BACKGROUND. Its own mechanic, its own place, its own story with a plot. Never an arcade copy, never silly, never "answer to shoot". The skill IS the move: he trades blocks to build, steers by the number line, fixes the sentence to switch the track.
 G2 THE GAME IS CURRICULUM, NOT A TREAT. Levels follow the ladder in order, none skipped; 400 real problems, not 40; accuracy 75-95% in every third of a session.
 G3 EXCITEMENT: something new every 15 seconds; the challenge ramps; a boss or big finish; he wants another round. The broccoli test: would a boy choose this over free time? If not, it is not done.
