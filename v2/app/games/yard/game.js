@@ -146,17 +146,26 @@ function panel(it) {
   const op = it.op, p = $('#panel');
   inp = { op, v: '', h: 0, t: 0, o: 0, picks: [] };
   if (op === 'jump') { const g = dig(it.d[0]); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
-  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump') {
+  if (op === 'part') { const g = dig(it.d[0]); g[it.d[1]] = 0; inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = inp.known = g[0] * 100 + g[1] * 10 + g[2]; }
+  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'part') {
     p.innerHTML = '<div class="yd-pegs">' + [['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']].map(r =>
       '<div class="yd-peg" data-k="' + r[2] + '"><b>' + r[0] + '</b><button class="yd-pm" data-k="' + r[2] + '" data-d="-1" aria-label="One less ' + r[0] + '">−</button><span class="yd-tally" id="tal-' + r[2] + '"></span><button class="yd-pm" data-k="' + r[2] + '" data-d="1" aria-label="One more ' + r[0] + '">+</button></div>').join('') + '</div>' + go('Send the load', 'send', true);
     p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { if (armed) change(b.dataset.k, +b.dataset.d); });
     tally();
-  } else if (op === 'part') {
+  } else if (op === 'part-keypad') {
     p.innerHTML = '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
   } else if (op === 'order') {
-    p.innerHTML = '<div class="yd-tiles">' + it.d.map((n, i) => '<button class="yd-tile" data-i="' + i + '">' + n + '</button>').join('') + '</div>' + go('Send them in this order', 'send', true);
-    p.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => orderTap(+b.dataset.i));
+    p.innerHTML = '<div class="yd-tapw">Tap the wagons, smallest first.</div>' + go('Send them in this order', 'send', true);
+  } else if (op === 'has') {
+    p.innerHTML = '<div class="yd-tapw">Tap the right wagon.</div>';
+  } else if (op === 'cmp') {
+    p.innerHTML = '<div class="yd-tapw">Tap the bigger load.</div><button class="yd-tile" id="same">The same</button>';
+    $('#same').onclick = () => send('=', $('#same'));
+  } else if (op === 'which') {
+    const ico = { hundreds: 'h', tens: 't', ones: 'o' }, nm = { hundreds: 'slabs', tens: 'beams', ones: 'blocks' };
+    p.innerHTML = '<div class="yd-tiles yd-pieces">' + H.choices(it).map(c => '<button class="yd-tile" data-c="' + esc(c) + '"><i class="yd-ico yd-' + ico[c] + '"></i><span>' + esc(c) + '<small>' + nm[c] + '</small></span></button>').join('') + '</div>';
+    p.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => send(b.dataset.c, b));
   } else {
     const ch = H.choices(it);
     p.innerHTML = '<div class="yd-tiles' + (op === 'cmp' ? ' yd-signs' : '') + '">' + ch.map(c => '<button class="yd-tile" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
@@ -195,6 +204,7 @@ function orderTap(i) {
 function sendNow() {
   if (!inp) return; const op = inp.op;
   if (op === 'build' || op === 'place' || op === 'join' || op === 'jump') return send(String(inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
+  if (op === 'part') return send(String(inp.h * 100 + inp.t * 10 + inp.o - inp.known), $('#send'));
   if (op === 'order') return send(inp.picks.map(i => cur.d[i]).join(', '), $('#send'));
   return send(String(Number(inp.v)), $('#send'));
 }
@@ -216,7 +226,7 @@ function right(it, el) {
   const op = it.op;
   if (!it.again) { R.right++; R.answers.push(1); }
   R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
-  if (op === 'place' || op === 'join' || op === 'jump' || op === 'part') W.setLoad(0, Number(it.right)); if (op === 'jump') W.relabel(0, String(it.right));   /* the proof: the load of his slip */
+  if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right));   /* the proof: the load of his slip */
   S.right(spot(proofLane(it))); W.cheer(); setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
   setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; W.lay(R.race && R.right >= RACE_PASS); SFX.stone(); setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 1100); }, 650); }); }, 500);
@@ -230,7 +240,7 @@ function miss(it, el) {
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
   /* his own load, the wrong places lit */
   if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'part') {
-    const mine = Number(it.sent) || 0, md = dig(mine), rd = dig(Number(a)); if (mine < 1000) W.setLoad(0, mine, [md[0] !== rd[0], md[1] !== rd[1], md[2] !== rd[2]]);
+    const mine = (Number(it.sent) || 0) + (op === 'part' ? inp.known || 0 : 0), md = dig(mine), rd = dig(op === 'part' ? Number(it.d[0]) : Number(a)); if (mine < 1000) W.setLoad(0, mine, [md[0] !== rd[0], md[1] !== rd[1], md[2] !== rd[2]]);
   }
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : '';
@@ -289,12 +299,15 @@ function finish() {
 $('#world').addEventListener('pointerdown', e => {
   if (!armed || !cur) return; const i = W.wagonAt(e.clientX); if (i < 0) return;
   if (cur.op === 'has') send(String(cur.d[2 + i]), null);
+  else if (cur.op === 'cmp') send(i === 0 ? (cur.d[0] === cur.d[1] ? '<' : '>') : '<', null);
   else if (cur.op === 'order') orderTap(i);
 });
 addEventListener('keydown', e => {
   if (!armed || !inp) return;
   if (/^[0-9]$/.test(e.key) && $('.yd-pad')) { key(e.key); e.preventDefault(); }
   else if (e.key === 'Backspace' && $('.yd-pad')) { key('⌫'); e.preventDefault(); }
+  else if (/^[1-4]$/.test(e.key) && (cur.op === 'has' || cur.op === 'order' || cur.op === 'cmp') && +e.key <= W.count()) { const i = +e.key - 1;
+    if (cur.op === 'has') send(String(cur.d[2 + i]), null); else if (cur.op === 'order') orderTap(i); else send(i === 0 ? (cur.d[0] === cur.d[1] ? '<' : '>') : '<', null); }
   else if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) sendNow(); }
 });
 

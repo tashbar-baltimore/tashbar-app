@@ -72,7 +72,7 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Yard ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
-  /* 3. Building is the move (2026-12-15): J3 played with the real +/- buttons, across a 9 or a 0 the pieces trade in front of him */
+  /* 3. The skill is the move (2026-12-15): J3 and E2 played with the real +/- buttons (across a 9 or a 0 the pieces trade in front of him), C1 by choosing the bigger wagon */
   async function taps(lv, n) {
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
@@ -85,11 +85,14 @@ module.exports = async function (browser) {
       await pg.goto('http://v2.test/games/yard/index.html?lv=' + lv);
       for (let k = 0; k < n; k++) {
         await pg.waitForFunction(() => window.__yard && window.__yard.state().armed, null, { timeout: 90000 });
-        const it = await pg.evaluate(() => window.__yard.state().cur), d = it.d[1], key = Math.abs(d) === 1 ? 'o' : Math.abs(d) === 10 ? 't' : 'h';
-        await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (d > 0 ? 1 : -1) + '"]');
+        const it = await pg.evaluate(() => window.__yard.state().cur), seq0 = await pg.evaluate(() => window.__yard.state().seq);
+        if (it.op === 'jump') { const d = it.d[1], key = Math.abs(d) === 1 ? 'o' : Math.abs(d) === 10 ? 't' : 'h';
+          await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (d > 0 ? 1 : -1) + '"]'); }
+        else if (it.op === 'part') { const g = String(it.d[0]).split('').map(Number)[it.d[1]], key = ['h', 't', 'o'][it.d[1]];   /* he loads the missing part */
+          for (let j = 0; j < g; j++) await pg.click('.yd-pm[data-k="' + key + '"][data-d="1"]'); }
+        else if (it.op === 'cmp') { if (it.d[0] === it.d[1]) await pg.click('#same'); else await pg.keyboard.press(it.d[0] > it.d[1] ? '1' : '2'); }   /* the bigger wagon */
         if (await pg.evaluate(() => { const t = document.querySelector('#trade'); return !!(t && !t.hidden && /ten|one/i.test(t.textContent)); })) trades++;
-        const seq0 = await pg.evaluate(() => window.__yard.state().seq);
-        await pg.click('#send');
+        if (it.op !== 'cmp') await pg.click('#send');
         await pg.waitForFunction(q => !!document.querySelector('#gotit') || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
         if (await pg.$('#gotit')) { out.fails.push('Yard taps ' + lv + ': loading ' + it.d.join(' ') + ' with the buttons was judged wrong'); break; }
         ok++;
@@ -100,7 +103,7 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Yard taps ' + lv + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
-  await taps('J3', 3);
+  await taps('J3', 3); await taps('E2', 2); await taps('C1', 3);
   await play(1366, 768, 'B1', 30, [2, 9]);
   await play(390, 844, 'C2', 4, [1]);
   return out;
