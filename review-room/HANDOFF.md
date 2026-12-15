@@ -40,3 +40,19 @@ Instructions: `review-room/build-kit/HANDOFF-PROMPT.md` (the HoS's handoff, bind
 - In progress: Grade 2 rewrites T-0009, T-0016, T-0023 (lane-u9). Next: T-0030, T-0037, T-0044 (same task, lane-u10). Then T-0040-43 from the other builder, then the build queue from T-0053.
 - T-0002 (Grade 1 phonics sample) is in no room: skipped.
 - Open: Grades 6-8 typed sentence waits on a player change; rebbe review of T-0003; HOS QUESTION on T-0006 (Ridge Trail opening).
+
+## State 15 Dec 2026, STOP-THE-FAILS (docs/review-room/STOP-THE-FAILS.md on main)
+Done: check-lesson.js has the new rules (status, empty-clicks, proof-check, audit-longest at 1/3).
+build-kit/check-all.js writes status.json; build-kit/play-record.js records the laptop and phone plays;
+the player, the Home room and merge-index.py show only the computed status. All 9 rooms were republished
+with honest labels (0 ready, 48 drafts). A nightly scheduled task runs check-all.
+Wrong choices were fixed in 29 lessons (FIX-TASK.md).
+How: FIX-TASK.md (builder), REVIEW-TASK.md (fresh reviewer, writes gates + proofCheck).
+Next, in order:
+1. Words and Point of view lessons (T-0024..29 minus 28, T-0045..48): reviewed; their must-fixes are being
+   applied, then a NEW fresh reviewer re-scores the new version.
+2. Grade 2 lessons, plus T-0049 and T-0050: in fresh review.
+3. Review every other lesson the same way.
+4. When check-all shows 0 FAIL and reviewed yes, run `node build-kit/play-record.js T-...`, then check-all
+   --fix-labels, then republish the rooms (rooms.py, publish_files, rooms-mark.py).
+Waits on the user: sharing 7 rooms with the organization (prove-b, theme, chars, pov, struct, compare, words).
