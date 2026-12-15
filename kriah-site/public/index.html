@@ -20,7 +20,7 @@
 (function(){
   var fb = 'https://www.gstatic.com/firebasejs/10.14.1/', list = [];
   if (window.KRIAH_FIREBASE) ['app','auth','firestore','storage'].forEach(function(n){ list.push(fb + 'firebase-' + n + '-compat.js'); });
-  list.push('brain.js', 'store.js', 'voice.js', 'report.js', 'app.js');
+  list.push('brain.js', 'store.js', 'voice.js', 'report.js', 'game.js', 'app.js');
   (function next(){ if (!list.length) return; var s = document.createElement('script'); s.src = list.shift(); s.onload = next;
     s.onerror = function(){ document.getElementById('app').innerHTML = '<section class="panel"><h2>Could not load</h2><p>Check the internet connection, then reload the page.</p></section>'; };
     document.body.appendChild(s); })();

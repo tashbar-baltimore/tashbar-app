@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 const {Brain, STEPS, STEP, HOLES, N, twinsOf, ntwinsOf, key} = window.KriahBrain;
-const Store = window.KriahStore, Voice = window.KriahVoice;
+const Store = window.KriahStore, Voice = window.KriahVoice, Game = window.KriahGame;
 const today = () => { const d=new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); };
 let who = '', BID = null, K = null, saveT = null, BOY = null;
 
@@ -52,7 +52,8 @@ function home(){
   ${(()=>{ const R=rankOf(K); return `<p style="margin:0 0 8px">${crown(R.name)}${R.next&&done?` <span class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.left===1?'step':'steps'} to go</span>`:''}</p>`; })()}
   <h2>${done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${done?'About 10 minutes. It mixes review, his top problem, and a little new.':'About 10 minutes. It is also his first practice: it only decides where to start.'}</p>
-  <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="race">One-minute race</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
+  ${done?homeGame():''}
+  <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="treasure">Treasure room</button><button data-go="race">One-minute race</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
  <section class="panel"><h3 style="margin-top:0">How it works</h3><ol class="how">
@@ -74,13 +75,14 @@ async function startRun(kind){
  Voice.on = Store.mode==='cloud' && await Voice.enable();   // every practice is recorded (agreed at sign-in); none on a device-only copy
  if(kind==='check'){ const secs=K.checkup(); RUN={kind,day,secs,si:0,q:secs[0].items.map(id=>({id})),i:0,total:secs.reduce((n,s)=>n+s.items.length,0),n:0}; }
  else { const q=K.plan(day); RUN={kind,day,q,i:0,total:q.length,n:0}; }
+ RUN.G = Game.Session(K, day, RUN.total);
  show();
 }
 function nextSection(){ // checkup: move on, skipping a section whose foundation was mostly wrong
  while(++RUN.si<RUN.secs.length){ const s=RUN.secs[RUN.si]; if(!s.need||K.sectionOk(s.need)){ RUN.q=s.items.map(id=>({id})); RUN.i=0; return true; } RUN.total-=s.items.length; }
  return false;
 }
-function finish(){ if(RUN.kind==='check'){ K.S.checkupDone=true; K.place(); } K.S.sessions=(K.S.sessions||0)+1; window.KriahReport.snapshot(K, RUN.day); save(true); RUN=null; map(true); }
+function finish(){ if(RUN.kind==='check'){ K.S.checkupDone=true; K.place(); } K.S.sessions=(K.S.sessions||0)+1; window.KriahReport.snapshot(K, RUN.day); const RES = RUN.G ? RUN.G.finish() : null; save(true); RUN=null; reward(RES); }
 function show(){
  if(RUN.i>=RUN.q.length){ if(RUN.kind==='check'&&nextSection()) return show(); return finish(); }
  const step=RUN.q[RUN.i], it=K.ITEM[step.id], pct=Math.round(100*RUN.n/RUN.total);
@@ -93,8 +95,9 @@ function show(){
   Voice.cancel(); document.getElementById('tdone').onclick=()=>{ step.teach=null; show(); }; return; }
  const sp=STEP[it.step], isMean=!!sp.mean, isLine=it.step==='line', isWord=!['let','nek','beat','ear'].includes(it.step), isEar=it.step==='ear';
  // what went wrong, in plain words, with an example from this very item
- const tw = it.parts ? [...new Set(it.parts.flatMap(p=>twinsOf(p).map(x=>p+' / '+x.o)))].slice(0,2).join(', ') : '';
- const ntw = it.neks ? [...new Set(it.neks.flatMap(k=>ntwinsOf(k).map(x=>N[k].n+' / '+N[x.o].n)))].slice(0,2).join(', ') : '';
+ const pairs = xs => [...new Map(xs.map(([a,b])=>[[a,b].sort().join('|'),a+' / '+b])).values()].slice(0,2).join(', ');
+ const tw = it.parts ? pairs(it.parts.flatMap(p=>twinsOf(p).map(x=>[p,x.o]))) : '';
+ const ntw = it.neks ? pairs(it.neks.flatMap(k=>ntwinsOf(k).map(x=>[N[k].n,N[x.o].n]))) : '';
  const first = it.parts && it.parts[0] || '';
  const L = (c,label,ex) => [c,label,ex];
  const slips = isMean?(it.step==='m4'?[L('ROOT','Picked the wrong root letters','He found other letters than the 3 root letters.'),L('MEANING','Found the root, not what it means','The letters were right; the meaning was missing.'),L('STUCK',"Didn't know",'He could not answer.')]
@@ -109,7 +112,7 @@ function show(){
      L('ORDER','Sounds in the wrong order','The right sounds, mixed up or backwards.'),
      L('BLEND','Sounded it out, could not put it together','He said each beat but not the whole word.'),
      L('STUCK','Stuck, or did not try','He could not start.')];
- app.innerHTML=`<section class="panel flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>${RUN.n+1} of ${RUN.total}</span></div>
+ app.innerHTML=`<section class="panel flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>${RUN.n+1} of ${RUN.total}</span></div>${questLine()}
   ${isEar?`<p class="say">${esc(it.ear)}</p><p class="should">He should say: <b>${esc(it.say)}</b></p>`
    :`<div class="big ${isLine||it.step==='phrase'?'line':isWord?'word':''}">${esc(it.show)}</div><p class="should">${isMean?(it.step==='m4'?'Ask: what are the 3 root letters, and what is it about? He should say: ':'Ask: what does it mean? He should say: '):isLine?'Read the whole line: ':'He should say: '}<b>${esc(it.say)}</b></p>`}
   <div class="answers"><button class="ok" data-a="RIGHT">${isLine?'Smooth, no mistakes':'Right'}</button>${isEar?'':`<button class="slow" data-a="SLOW">Right, but slow<small>He had to stop and think.</small></button>`}${slips.filter(Boolean).map(([c,l,x])=>`<button class="no" data-a="${c}">${esc(l)}<small>${heb(x)}</small></button>`).join('')}</div>
@@ -119,17 +122,17 @@ function show(){
    ${slips.filter(Boolean).map(([c,l,x])=>`<li><b>${esc(l)}:</b> ${heb(x)}</li>`).join('')}
    <li>Tap what really happened, even if he fixes it a moment later. That is how it finds his gap.</li></ul></details>
   <div id="ask"></div><div class="row"><button class="plain" data-go="home">Stop for now (saved)</button>${Voice.on&&!isEar?'<span class="recdot" title="This practice is recorded, with no name">Recording</span>':''}</div></section>`;
- const t0=performance.now(); if(!isEar) Voice.start(it.id); else Voice.cancel();
- const answer=(ok,code)=>{ keepClip(it, ok?'RIGHT':(code||'WRONG')); K.record(it.id,ok,code,Math.round(performance.now()-t0),RUN.day,RUN.kind); save(); RUN.i++; RUN.n++; show(); };
+ const t0=performance.now(), was=K.status(it.id); if(!isEar) Voice.start(it.id); else Voice.cancel();
+ const answer=(ok,code)=>{ keepClip(it, ok?'RIGHT':(code||'WRONG')); K.record(it.id,ok,code,Math.round(performance.now()-t0),RUN.day,RUN.kind); toast(RUN.G.after(it,ok,was)); save(); RUN.i++; RUN.n++; show(); };
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; const ms=performance.now();
   if(a==='RIGHT') return answer(true);
-  if(a==='SLOW'){ const slowMs=Math.max(Math.round(performance.now()-t0), 2*(it.t||sp.t)*1000+1); keepClip(it,'SLOW'); K.record(it.id,true,null,slowMs,RUN.day,RUN.kind); save(); RUN.i++; RUN.n++; return show(); }
+  if(a==='SLOW'){ const slowMs=Math.max(Math.round(performance.now()-t0), 2*(it.t||sp.t)*1000+1); keepClip(it,'SLOW'); K.record(it.id,true,null,slowMs,RUN.day,RUN.kind); toast(RUN.G.after(it,true,was)); save(); RUN.i++; RUN.n++; return show(); }
   if(a==='TW'||a==='NTW'){ // which look-alike? one more tap tells the brain exactly which pair
    const opts = a==='TW' ? it.parts.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o),label:'Read '+esc(p)+' as '+esc(t.o)})))
                        : it.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o),label:'Read '+esc(N[k].n)+' as '+esc(N[t.o].n)})));
    if(!opts.length) return answer(false,a==='TW'?'LETTER':'NEKUDA');
    document.getElementById('ask').innerHTML=`<div class="ask"><b>Which look-alike did he mix up?</b><div class="row">${opts.slice(0,8).map(o=>`<button data-c="${o.code}">${o.label}</button>`).join('')}<button data-c="${a==='TW'?'LETTER':'NEKUDA'}">Something else</button></div></div>`;
-   document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ keepClip(it, x.dataset.c); K.record(it.id,false,x.dataset.c,Math.round(ms-t0),RUN.day,RUN.kind); save(); RUN.i++; RUN.n++; show(); });
+   document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ keepClip(it, x.dataset.c); K.record(it.id,false,x.dataset.c,Math.round(ms-t0),RUN.day,RUN.kind); RUN.G.after(it,false,was); save(); RUN.i++; RUN.n++; show(); });
    return; }
   answer(false,a); });
 }
@@ -269,12 +272,49 @@ function grownups(){
   document.getElementById('gopen').onclick = go; document.getElementById('gnum').onkeydown = e => { if(e.key==='Enter') go(); };
 }
 
+/* ---------------- the game ---------------- */
+function questLine(){ const g=RUN&&RUN.G&&RUN.G.g; if(!g) return '';
+  const pct=Math.min(100,Math.round(100*g.right/g.goal));
+  return `<div class="quest"><span>Quest: <b>${g.right}</b> / ${g.goal} right</span><span class="qbar"><i style="width:${pct}%"></i></span>${g.run>=2?`<span class="run">${g.run} in a row</span>`:''}${g.jewels.length?`<span class="gem">&#9670; ${g.jewels.length}</span>`:''}</div>`; }
+let toastT=null;
+function toast(m){ if(!m) return; let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.setAttribute('aria-live','polite'); document.body.appendChild(el); }
+  el.className='toast '+m.kind; el.innerHTML=(m.kind==='jewel'?'<span class="tg">&#9670;</span> ':'')+esc(m.text)+(m.show?` <bdi dir="rtl" class="hx">${esc(m.show)}</bdi>`:'');
+  el.style.display='block'; clearTimeout(toastT); toastT=setTimeout(()=>{ el.style.display='none'; }, 1800); }
+function homeGame(){ const T=Game.treasure(K), streak=Game.dayStreak(K.S, today()), goal=Game.goalFor(K.S);
+  return `<div class="gamebar"><span>&#127919; Today's quest: <b>${goal} right</b></span><span>&#9670; <b>${T.total}</b> crown ${T.total===1?'jewel':'jewels'}</span>${streak?`<span>&#128293; <b>${streak}</b> ${streak===1?'day':'days in a row'}</span>`:''}
+   <button class="plain snd" data-go="sound">${Game.Sound.muted?'Sound: off':'Sound: on'}</button></div>`; }
+function reward(r){
+  const R=rankOf(K), rose = R.i > (K.S.rank||0); if(rose){ K.S.rank=R.i; save(true); }
+  if(!r){ return map(true); }
+  Game.Sound.play(rose?'sfx-fanfare-2':r.stars===3?'sfx-fanfare-1':'sfx-star-'+r.stars);
+  const nx = R.next ? `<p class="muted">Next rank: <b>${esc(R.next)}</b>, ${R.left} ${R.left===1?'step':'steps'} to go.</p>` : '';
+  app.innerHTML = `${rose?`<section class="panel newrank"><div class="bigcrown">&#9819;</div><h2>${name()} is now ${/^[AEIOU]/.test(R.name)?'an':'a'} ${esc(R.name)}!</h2><p>${name()} ${esc(RANKS[R.i].why)}. That is a real step up in the Kriyah Kingdom.</p></section>`:''}
+   <section class="panel reward"><div class="stars">${[1,2,3].map(n=>`<span class="${n<=r.stars?'on':''}">&#9733;</span>`).join('')}</div>
+   <h2>${r.right>=r.goal?'Quest complete!':'Well done!'}</h2>
+   <ul class="won"><li>&#10004; ${r.right} right today${r.right>=r.goal?` (goal: ${r.goal})`:`. Today's goal was ${r.goal}; next time!`}</li>
+    <li>&#9733; ${r.newBest?`New best: <b>${r.bestRun} in a row!</b>`:`Best run today: ${r.bestRun} in a row`}</li>
+    ${r.jewels.length?`<li>&#9670; <b>${r.jewels.length} new crown ${r.jewels.length===1?'jewel':'jewels'}:</b> ${r.jewels.slice(0,12).map(id=>`<bdi dir="rtl" class="hx">${esc(K.ITEM[id].show)}</bdi>`).join(' &nbsp; ')}${r.jewels.length>12?` and ${r.jewels.length-12} more`:''}</li>`:''}
+    ${r.streak>1?`<li>&#128293; ${r.streak} days in a row</li>`:''}</ul>
+   <p>${crown(R.name)}</p>${nx}
+   <div class="row"><button class="gold" data-go="home">Back to the palace</button><button data-go="treasure">Treasure room</button><button data-go="map">Gap map</button></div></section>`;
+}
+function treasurePage(){
+  const T=Game.treasure(K), J=K.S.jewels||{}, solid=id=>Game.SOLID.includes(K.status(id))||J[id];
+  Game.Sound.play('sfx-chest', .6);
+  app.innerHTML = `<section class="panel"><h2>${name()}'s treasure room</h2>
+   <p class="muted">Every letter and nekudah he reads right and quick becomes a crown jewel. ${T.have} of ${T.all.length} shine.${T.words?` Plus ${T.words} jewels from beats and words.`:''}</p>
+   <div class="tiles jewels">${T.all.map(i=>`<div class="tile ${solid(i.id)?'jw':''}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670; jewel':'not yet'}</small></div>`).join('')}</div>
+   <div class="row"><button class="gold" data-go="home">Back</button></div></section>`;
+}
+
 function keepClip(it, mark){
   Voice.stop().then(c=>{ if(c) return Store.addClip({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark}); })
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
   if(v==='grownups') return grownups();
+  if(v==='treasure') return treasurePage();
+  if(v==='sound'){ const m=Game.Sound.toggle(); g.textContent = m?'Sound: off':'Sound: on'; return; }
 
   if(v==='boys'){ Voice.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); boysPage().catch(fail); }
   else if(v==='signout'){ save(true); Store.signOut(); } });

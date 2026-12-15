@@ -3,7 +3,9 @@
 const {chromium} = require('playwright'); const path = require('path'), http = require('http'), fs = require('fs');
 const root = path.join(__dirname, '..', 'public'), shots = process.argv[2];
 const types = {'.html':'text/html','.js':'text/javascript','.css':'text/css'};
-const srv = http.createServer((q,r)=>{ const f=path.join(root, q.url==='/'?'index.html':q.url.split('?')[0]);
+const art = path.join(__dirname, '..', '..', 'art', 'sounds');
+const srv = http.createServer((q,r)=>{ const u=q.url.split('?')[0]; const f = u.startsWith('/sfx/') ? path.join(art, path.basename(u)) : path.join(root, u==='/'?'index.html':u);
+  if(u.startsWith('/sfx/')){ if(!fs.existsSync(f)){ r.writeHead(404); return r.end(); } r.writeHead(200,{'content-type':'audio/mpeg'}); return fs.createReadStream(f).pipe(r); }
   if(!f.startsWith(root)||!fs.existsSync(f)){ r.writeHead(404); return r.end(); } r.writeHead(200,{'content-type':types[path.extname(f)]||'text/plain'}); fs.createReadStream(f).pipe(r); });
 const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } else console.log('ok  ', m); };
 (async()=>{
@@ -30,13 +32,16 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       else await p.click('[data-a=RIGHT]');
     } };
     await answerAll();
-    await p.waitForSelector('h2'); ok(/gap map/.test(await p.textContent('#app')), 'checkup ends on his gap map');
+    await p.waitForSelector('.reward'); const rw = await p.textContent('.reward');
+    ok(/right today/.test(rw) && (await p.$$('.stars .on')).length >= 1, 'the checkup ends on a reward screen with stars');
+    ok(/crown jewel/.test(rw), 'he wins crown jewels for what became solid');
+    await snap('2a-reward');
     // two more practices (as if on later days)
     for (let d=1; d<=2; d++) {
       await p.evaluate(d=>{ const D=Date; window.Date=class extends D{ constructor(...a){ super(...(a.length?a:[D.now()+d*864e5])); } static now(){ return D.now()+d*864e5; } }; }, d);
       await p.click('[data-go=home]'); await p.click('[data-go=today]'); await answerAll();
     }
-    await p.waitForSelector('.hole'); await snap('2-map');
+    await p.click('[data-go=map]'); await p.waitForSelector('.hole'); await snap('2-map');
     ok(/ב|כ/.test(await p.textContent('.hole h3')), 'found the bet/kaf mix-up');
     // the grown-ups' report, behind the lock
     await p.click('[data-go=home]'); await p.click('[data-go=grownups]'); await p.waitForSelector('#gnum');
@@ -59,6 +64,9 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     // a reload keeps everything
     await p.reload(); await p.waitForSelector('[data-boy]'); await p.click('[data-boy]'); await p.waitForSelector('[data-go=today]');
     ok(true, 'after reload he is ready for today');
+    ok(/Today's quest/.test(await p.textContent('.gamebar')), 'his page shows today\'s quest and jewels');
+    await p.click('[data-go=treasure]'); await p.waitForSelector('.jewels'); ok((await p.$$('.jewels .jw')).length > 10, 'the treasure room shows his jewels');
+    await snap('5a-treasure'); await p.click('[data-go=home]');
     await p.click('[data-go=today]'); await p.waitForSelector('.big, .teach'); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
     // a strong reader: all right in the checkup, so he rises in rank at once
@@ -67,7 +75,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     ok(/Guest of the King/.test(await p.textContent('.rank')), 'a new child starts as Guest of the King');
     await p.click('[data-go=check]');
     for (let n=0; n<400; n++) { if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
-    await p.waitForSelector('h2'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader sees the new-rank crown');
+    await p.waitForSelector('.reward'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader sees the new-rank crown');
     if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
     await snap('6-rank');
     await p.click('[data-go=home]'); await p.click('[data-go=boys]'); await p.waitForSelector('.rank');

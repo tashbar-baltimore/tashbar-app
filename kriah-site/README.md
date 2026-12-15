@@ -15,6 +15,25 @@ It is its own site (not 1.0, not 2.0). Plan and stages: `docs/kriah/SCALE-PLAN.m
 - The class page groups the boys by their top problem (all the Bet/Kaf boys together, and so on),
   with each boy's step and progress, a Print button, and "Practice with him".
 
+## The game (public/game.js)
+While he reads: a chime for each right answer, "5 in a row" and "10 in a row", and no buzzer for a wrong
+answer. Crown jewels: one for each letter, nekudah or word that first becomes solid (right and quick);
+the Treasure room shows them. A daily quest set from his own recent days (always reachable in today's
+practice). At the end: up to 3 stars (finished, beat the goal, a new best run in a row), the jewels he
+won, days in a row, and progress to the next rank. Rewards follow real progress only.
+Sounds are the shared art library's own files (`art/sounds/*.mp3`, Kenney.nl CC0 and others, see
+`art/CATALOG.md`), served at `/sfx/`; publishing copies them in. They are never copied into this folder.
+
+## Recording
+Signing in means agreeing that practice is recorded (said on the sign-in screen). A recording carries
+no child, account or class: only the item, what he should say and the adult's mark (`clips/`), to build
+the listener (`docs/kriah/LISTENER-PLAN.md`). Nobody can read recordings from the app.
+
+## The grown-ups' report (public/report.js)
+Behind a lock (type a number written in words). Where he is, his gap (what we saw, what it looks like,
+why, what the app does, tonight), his last mistakes, week by week, and signs worth checking (patterns
+only, never a diagnosis).
+
 ## Royal ranks
 A child earns a rank by finishing a whole part of the ladder, and never loses it:
 Guest of the King (start), Gatekeeper (hearing, letters, nekudos), Palace Guard (beats),

@@ -31,7 +31,9 @@ function snapshot(K, day){
 function misses(K, N, n){
   const out = [];
   K.BANK.forEach(i=>{ const s=K.S.items[i.id]; if(!s) return; s.h.forEach(h=>{ if(!h.ok) out.push({i, h}); }); });
-  return out.sort((a,b)=>b.h.day-a.h.day).slice(0,n).map(({i,h})=>({show:i.show, say:i.say, what:markText(h.code,N), day:h.day}));
+  // one row per word and mistake, with how many times
+  const g = {}; out.forEach(({i,h})=>{ const k=i.id+'|'+h.code; (g[k]=g[k]||{show:i.show, say:i.say, what:markText(h.code,N), day:h.day, n:0}).n++; g[k].day=Math.max(g[k].day,h.day); });
+  return Object.values(g).sort((a,b)=>b.day-a.day||b.n-a.n).slice(0,n);
 }
 
 /* patterns an evaluator looks for. Each comes with what we saw. */
@@ -79,8 +81,8 @@ function render(K, o){
    ${H.slice(1,3).map(h=>`<p style="margin-top:10px"><b>Also:</b> ${esc(h.t)}${h.where?' (<span dir="auto">'+heb(h.where)+'</span>)':''}. <span class="muted">${heb(h.ev)}</span></p>`).join('')}`
    :`<p class="muted">${K.S.checkupDone?'His answers so far show no clear gap. Keep the daily practice going; the report sharpens every day.':'Do the checkup first. It takes about 10 minutes.'}</p>`}
 
-  ${ms.length?`<h3>His last mistakes</h3><table class="tbl"><tr><th>He saw</th><th>Should say</th><th>What happened</th><th>When</th></tr>
-   ${ms.map(m=>`<tr><td class="hx" dir="rtl">${esc(m.show)}</td><td>${esc(m.say)}</td><td>${heb(m.what)}</td><td>${esc(dateOf(m.day))}</td></tr>`).join('')}</table>`:''}
+  ${ms.length?`<h3>His last mistakes</h3><table class="tbl"><tr><th>He saw</th><th>Should say</th><th>What happened</th><th>How often</th><th>Last time</th></tr>
+   ${ms.map(m=>`<tr><td class="hx" dir="rtl">${esc(m.show)}</td><td>${esc(m.say)}</td><td>${heb(m.what)}</td><td>${m.n===1?'once':m.n+' times'}</td><td>${esc(dateOf(m.day))}</td></tr>`).join('')}</table>`:''}
 
   ${wk.length?`<h3>Week by week</h3><p class="muted">How many letters, sounds and words are solid (right and quick).</p>
    <div class="weeks">${wk.map(k=>`<div><i style="height:${Math.round(100*W[k].solid/max)}%"></i><b>${W[k].solid}</b><small>${esc(dateOf(k*7-4))}</small></div>`).join('')}</div>`:''}
