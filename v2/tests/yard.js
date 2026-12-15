@@ -72,6 +72,35 @@ module.exports = async function (browser) {
     } catch (e) { out.fails.push('Yard ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
+  /* 3. Building is the move (2026-12-15): J3 played with the real +/- buttons, across a 9 or a 0 the pieces trade in front of him */
+  async function taps(lv, n) {
+    const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    let trades = 0, ok = 0;
+    try {
+      await pg.goto('http://v2.test/games/yard/index.html?lv=' + lv);
+      for (let k = 0; k < n; k++) {
+        await pg.waitForFunction(() => window.__yard && window.__yard.state().armed, null, { timeout: 90000 });
+        const it = await pg.evaluate(() => window.__yard.state().cur), d = it.d[1], key = Math.abs(d) === 1 ? 'o' : Math.abs(d) === 10 ? 't' : 'h';
+        await pg.click('.yd-pm[data-k="' + key + '"][data-d="' + (d > 0 ? 1 : -1) + '"]');
+        if (await pg.evaluate(() => { const t = document.querySelector('#trade'); return !!(t && !t.hidden && /ten|one/i.test(t.textContent)); })) trades++;
+        const seq0 = await pg.evaluate(() => window.__yard.state().seq);
+        await pg.click('#send');
+        await pg.waitForFunction(q => !!document.querySelector('#gotit') || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
+        if (await pg.$('#gotit')) { out.fails.push('Yard taps ' + lv + ': loading ' + it.d.join(' ') + ' with the buttons was judged wrong'); break; }
+        ok++;
+      }
+      if (lv === 'J3' && !trades) out.fails.push('Yard taps J3: no trade was shown across a 9 or a 0');
+      if (errs.length) out.fails.push('Yard taps ' + lv + ': page errors: ' + errs.slice(0, 3).join(' | '));
+      else out.oks.push('Yard taps ' + lv + ': ' + ok + ' loads built with the buttons, ' + trades + ' trades shown, no errors');
+    } catch (e) { out.fails.push('Yard taps ' + lv + ': ' + String(e).slice(0, 200)); }
+    await ctx.close();
+  }
+  await taps('J3', 3);
   await play(1366, 768, 'B1', 30, [2, 9]);
   await play(390, 844, 'C2', 4, [1]);
   return out;

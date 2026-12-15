@@ -99,7 +99,7 @@ function start(id, race) {
   R = { lv: id, race: !!race, q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [] };
   S.mount({ grower: { label: race ? 'The Gate Raising' : 'Gate stones', slots: race ? RACE : RUN }, key: 'yard' });
   W.gateTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
-  ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-why" id="why" hidden></div></div>';
+  ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-trade" id="trade" hidden></div><div class="yd-why" id="why" hidden></div></div>';
   hud();
   const L = id && B.level(id), lines = race ? ['The Gate Raising! Orders from every site.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to raise the gate.'] : ['Today’s orders are for ' + SITES[id] + '.', L.name.split(': ')[1] ? 'The job: ' + L.name.split(': ')[1] + '.' : ''];
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now build with it!'); }   /* the bridge from the lesson, once */
@@ -111,7 +111,7 @@ function hud() { $('#hud').innerHTML = S.hud(); S.wire(); }
 
 function next() {
   if (!R || !$('#why')) return;
-  $('#why').hidden = true;
+  $('#why').hidden = true; $('#panel').style.visibility = $('#card').style.visibility = '';
   let it = null, again = false;
   const due = R.again.findIndex(a => a.at <= R.k);
   if (due >= 0) { it = R.again.splice(due, 1)[0].it; again = true; }
@@ -121,8 +121,9 @@ function next() {
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true;
   const sh = H.show(it), op = it.op, d = it.d;
   const tag = again ? 'Again: ' + (sh.tag || '') : it.review ? 'Review: ' + (sh.tag || '') : sh.tag || '';
-  $('#card').innerHTML = '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', op === 'part' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' ? '<span class="yd-slot" id="slot">?</span>' : '') + '</h2></div>' +
+  $('#card').innerHTML = '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', op === 'part' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
     '<button class="yd-hear" id="hear" aria-label="Hear it again">🔊</button><button class="yd-how" id="how">How to do it</button></div>';
+  $('#card').classList.toggle('yd-muted', !!S.mute);
   $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
   S.speak(sh.say); W.talk();
   /* the wagons for this order */
@@ -144,12 +145,13 @@ function next() {
 function panel(it) {
   const op = it.op, p = $('#panel');
   inp = { op, v: '', h: 0, t: 0, o: 0, picks: [] };
-  if (op === 'build') {
+  if (op === 'jump') { const g = dig(it.d[0]); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
+  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump') {
     p.innerHTML = '<div class="yd-pegs">' + [['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']].map(r =>
       '<div class="yd-peg" data-k="' + r[2] + '"><b>' + r[0] + '</b><button class="yd-pm" data-k="' + r[2] + '" data-d="-1" aria-label="One less ' + r[0] + '">−</button><span class="yd-tally" id="tal-' + r[2] + '"></span><button class="yd-pm" data-k="' + r[2] + '" data-d="1" aria-label="One more ' + r[0] + '">+</button></div>').join('') + '</div>' + go('Send the load', 'send', true);
-    p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { const k = b.dataset.k; inp[k] = Math.max(0, Math.min(9, inp[k] + (+b.dataset.d))); SFX.block(); tally(); });
+    p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { if (armed) change(b.dataset.k, +b.dataset.d); });
     tally();
-  } else if (op === 'place' || op === 'join' || op === 'jump' || op === 'part') {
+  } else if (op === 'part') {
     p.innerHTML = '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
   } else if (op === 'order') {
@@ -162,9 +164,20 @@ function panel(it) {
   }
   const s = $('#send'); if (s) s.onclick = () => sendNow();
 }
+/* one piece on or off the wagon. Past 9 or below 0 the pieces trade, in front of him: that trade is the skill */
+const UP = { o: 't', t: 'h' }, DOWN = { t: 'o', h: 't' }, NAME = { h: 'slab', t: 'beam', o: 'block' };
+function change(k, d) {
+  if (d > 0 && inp[k] === 9) {
+    if (!UP[k] || inp[UP[k]] === 9) return; inp[k] = 0; inp[UP[k]]++; tradeSay('Ten ' + NAME[k] + 's make one ' + NAME[UP[k]] + '!');
+  } else if (d < 0 && inp[k] === 0) {
+    const up = UP[k]; if (!up || !inp[up]) return; inp[up]--; inp[k] = 9; tradeSay('One ' + NAME[up] + ' breaks into ten ' + NAME[k] + 's!');
+  } else inp[k] += d;
+  SFX.block(); tally();
+}
+function tradeSay(t) { S.speak(t); const c = $('#trade'); if (c) { c.textContent = t; c.hidden = false; clearTimeout(c._t); c._t = setTimeout(() => { c.hidden = true; }, 2200); } }
 function tally() {
-  ['h', 't', 'o'].forEach(k => { const n = inp[k]; $('#tal-' + k).innerHTML = n ? '<i class="yd-ico yd-' + k + '"></i>'.repeat(n) : '<em>none</em>'; });
-  W.setLoad(0, inp.h * 100 + inp.t * 10 + inp.o); const s = $('#send'); if (s) s.disabled = !(inp.h + inp.t + inp.o);
+  ['h', 't', 'o'].forEach(k => { const n = inp[k]; $('#tal-' + k).innerHTML = n ? ('<i class="yd-ico yd-' + k + '"></i>').repeat(n) : '<em>none</em>'; });
+  const n = inp.h * 100 + inp.t * 10 + inp.o; W.setLoad(0, n); const s = $('#send'); if (s) s.disabled = inp.start !== undefined ? n === inp.start : !n;
 }
 function key(k) {
   if (!armed) return;
@@ -181,7 +194,7 @@ function orderTap(i) {
 }
 function sendNow() {
   if (!inp) return; const op = inp.op;
-  if (op === 'build') return send(String(inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
+  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump') return send(String(inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
   if (op === 'order') return send(inp.picks.map(i => cur.d[i]).join(', '), $('#send'));
   return send(String(Number(inp.v)), $('#send'));
 }
@@ -203,10 +216,10 @@ function right(it, el) {
   const op = it.op;
   if (!it.again) { R.right++; R.answers.push(1); }
   R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
-  if (op === 'place' || op === 'join' || op === 'jump' || op === 'part') W.setLoad(0, Number(it.right));   /* the proof: the load of his slip */
+  if (op === 'place' || op === 'join' || op === 'jump' || op === 'part') W.setLoad(0, Number(it.right)); if (op === 'jump') W.relabel(0, String(it.right));   /* the proof: the load of his slip */
   S.right(spot(proofLane(it))); W.cheer(); setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
-  setTimeout(() => { if (R !== run) return; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; W.lay(R.race && R.right >= RACE_PASS); SFX.stone(); setTimeout(() => { if (R === run) { W.shot('wagon'); next(); } }, 650); }); }, 500);
+  setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; W.lay(R.race && R.right >= RACE_PASS); SFX.stone(); setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 1100); }, 650); }); }, 500);
   save();
 }
 function miss(it, el) {
@@ -219,7 +232,7 @@ function miss(it, el) {
   if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'part') {
     const mine = Number(it.sent) || 0, md = dig(mine), rd = dig(Number(a)); if (mine < 1000) W.setLoad(0, mine, [md[0] !== rd[0], md[1] !== rd[1], md[2] !== rd[2]]);
   }
-  const h = H.howTo(it), w = $('#why'); w.hidden = false;
+  const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : '';
   w.innerHTML = '<div class="yd-whyrow"><div class="yd-whytext"><h3>' + esc(said) + esc(H.missSay(it, a)) + '</h3><div class="yd-whypic">' + H.why(it, a) + '</div>' +
     '<p class="yd-rem"><b>Remember:</b> ' + esc(h.steps[0] || '') + '</p></div></div>' + go('Got it', 'gotit');
@@ -229,9 +242,9 @@ function miss(it, el) {
   save();
 }
 function howTo(it) {
-  const h = H.howTo(it), w = $('#why'); w.hidden = false;
+  const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
   w.innerHTML = '<h3>How to do it</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="yd-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
-  S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; };
+  S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; $('#panel').style.visibility = ''; };
 }
 function spot(i) { const d = document.createElement('div'), sp = W.screenOf(Math.max(0, i)) || { x: innerWidth / 2, y: innerHeight / 2 }; d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
 

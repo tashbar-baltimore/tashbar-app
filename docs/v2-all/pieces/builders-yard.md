@@ -3,7 +3,8 @@
 - **What the HoS asked, in his words (2026-12-15):** "It should be rebuilt with a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... comparable to something that you would buy." "Games need to be made to be part two of every core skill and complement and review and reinforce."
 - **Code:** `v2/app/games/yard/` (`index.html`, `game.js` the game, `world.js` the 3D yard, `bank.js` the levels and THE JUDGE, `help.js` the lesson's words and pictures, `yard.css`). Uses 2.0's three.js and GLTFLoader in `v2/app/lib/` and the shared models and textures in `art/`.
 - **Open it:** `/games/yard/` in the 2.0 app; a lesson hands off with `?lv=<level>` or `?skill=<rung>`. **The handoff is in (2026-12-15):** passing SHOW ME in g2-math pv1-pv4 opens the yard over the lesson on the first level of that rung he has not built (`&from=lesson`: one bridge line, then the orders; the end card's gold button is "Back to the lesson"). Card: `docs/v2-all/pieces/handoff.md`.
-- **Status:** DRAFT, not reviewed. Plays start to finish at 1366x768 (story, the plan of the new quarter, a run of 20 orders with 2 misses, the WHY card, the end card). No fresh reviewer yet; G6 (5-minute random tapping, CPU 4x) not yet run.
+- **Status:** DRAFT, not reviewed (the checks decide). Fresh review 2026-12-15 (`docs/v2-all/reviews/builders-yard.md`): G0 2, G1 3, G2 4, G3 2, G4 3, G5 2, G6 4, G7 4, G8 2; no wrong items. Not ready: every score must be 5.
+- **Since the review (2026-12-15):** building is the move in 6 of 13 levels, not 1: B1, B2, E3 and J1-J3 are answered by loading the wagon (slabs, beams, blocks). In J1-J3 the wagon starts with the first number; across a 9 or a 0 the pieces trade in front of him ("Ten blocks make one beam!", "One beam breaks into ten blocks!"), which is the skill. Also fixed: the WHY and How-to cards hide the panel under them; the old order hides while the camera is at the gate and the next waits for the camera; a spoken order shows its words when the sound is off; the tally under each button showed stray characters; the lifted wagon's sign shows his load. "How to do it" for these levels speaks of loading, not writing.
 - **Shared core it uses:** the lesson stage `v2/app/stage/` (preview money, streak, sparks, stars, voice, the gold button).
 
 ## The game
@@ -34,7 +35,7 @@ sent 2026-12-08 from another account) has not come back; the shared models stand
 - **Not covered yet (no game level anywhere):** the rest of the yard's design: trading (carrying and borrowing) in multi-digit add and subtract, fractions, area and volume (CORE-PLAN section 3). They are chapters 2-4, still to build.
 
 ## Checks
-- `node v2/tests/yard.js`: bank in order, 1,782 items checked (key, judge, help, choices); B1 run at 1366x768 with 2 misses to the end card, C2 at 390x844. 0 FAIL (2026-12-15).
+- `node v2/tests/yard.js`: J3 played with the real buttons (3 loads, 3 trades shown); bank in order, 1,782 items checked (key, judge, help, choices); B1 run at 1366x768 with 2 misses to the end card, C2 at 390x844. 0 FAIL (2026-12-15).
 - Played as a boy (2026-12-15): 1366x768 title, plan, B1 run with 2 misses (WHY card), end card, E2 and B4 orders; 390x844 C2 (four wagons, WHY card). Looked at every picture; fixed the wagon framing and the phone wide shot.
 
 ## Open questions

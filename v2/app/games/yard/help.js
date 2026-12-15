@@ -54,16 +54,16 @@
   function show(it) {
     var op = opOf(it.lv), d = it.d, n = Number(d[0]);
     if (op === 'build') {
-      if (d[1]) return { html: '<span class="tly-ear" aria-label="Listen to the order">Listen!</span> {in}', say: 'Build ' + words(n) + '.', tag: 'Spoken order: build what you hear' };
+      if (d[1]) return { html: '<span class="tly-ear" aria-label="Listen to the order">Listen!</span><small class="yd-quiet">' + words(n) + '</small> {in}', say: 'Build ' + words(n) + '.', tag: 'Spoken order: build what you hear' };
       return { html: 'Build <b>' + n + '</b> {in}', say: 'Build ' + words(n) + '.', tag: 'Order' };
     }
-    if (op === 'place') return { html: placeWords(d, !!d[3]) + ' = {in}', say: 'Write the number for ' + placeWords(d, !!d[3]) + '.', tag: 'Write the slip', long: true };
+    if (op === 'place') return { html: placeWords(d, !!d[3]) + ' = {in}', say: 'Load ' + placeWords(d, !!d[3]) + '.', tag: 'Load the wagon', long: true };
     if (op === 'which') return { html: 'In <b>' + lit(n, d[1]) + '</b>, the bright ' + String(n).charAt(d[1]) + ' is in which place?{in}', say: 'In ' + words(n) + ', which place is the ' + String(n).charAt(d[1]) + ' in?', tag: 'Which place?', long: true };
     if (op === 'has') return { html: 'Which load has <b>' + d[1] + '</b> in the <b>' + PLACE[d[0]] + '</b>?{in}', say: 'Which load has ' + d[1] + ' in the ' + PLACE[d[0]] + ' place?', tag: 'Find the place', long: true };
     if (op === 'stretch') return { html: 'Stretch <b>' + n + '</b> into its parts.{in}', say: 'Stretch ' + words(n) + ' into hundreds, tens and ones.', tag: 'Stretch it', long: true };
     if (op === 'part') { var ps = String(n).split('').map(function (c, i) { return i === d[1] ? '{in}' : String(Number(c) * WORTH[i]); }).filter(function (x) { return x !== '0'; });
       return { html: '<b>' + n + '</b> = ' + ps.join(' + '), say: words(n) + ' is ' + ps.map(function (x) { return x === '{in}' ? 'what' : words(x); }).join(' plus ') + '?', tag: 'The missing part', long: true }; }
-    if (op === 'join') { var js = [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }); return { html: js.join(' + ') + ' = {in}', say: js.map(words).join(' plus ') + ' makes what number?', tag: 'Squeeze it back' }; }
+    if (op === 'join') { var js = [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }); return { html: js.join(' + ') + ' = {in}', say: 'Load ' + js.map(words).join(' plus ') + '.', tag: 'Squeeze it back: load it' }; }
     if (op === 'cmp') return { html: '<b>' + d[0] + '</b> {in} <b>' + d[1] + '</b>', say: 'Is ' + words(d[0]) + ' less than, more than, or the same as ' + words(d[1]) + '?', tag: 'Compare the loads' };
     if (op === 'order') return { html: 'Line up the loads, smallest first.{in}', say: 'Tap the loads from smallest to biggest.', tag: 'Line them up', long: true };
     if (op === 'jump') { var k = Number(d[1]); return { html: '<b>' + n + '</b> ' + (k > 0 ? '+' : '−') + ' ' + Math.abs(k) + ' = {in}', say: words(n) + (k > 0 ? ' plus ' : ' minus ') + words(Math.abs(k)) + '?', tag: Math.abs(k) + (k > 0 ? ' more' : ' less') }; }
@@ -86,16 +86,16 @@
 
   /* ---------- How to do it: 2-3 steps for THIS kind, and a worked example on other numbers ---------- */
   var HOW = {
-    build: [['Find the hundreds digit. Tap that many slabs.', 'Then the tens digit: that many beams.', 'Then the ones digit: that many blocks. Press Check.'], 'Build 352: 3 slabs, 5 beams, 2 blocks.'],
-    place: [['Write the hundreds first.', 'Then the tens. No tens? Write 0 to hold the place.', 'Then the ones. Press Check.'], '2 hundreds and 9 ones: 2, then 0 tens, then 9. That is 209.'],
+    build: [['Find the hundreds digit. Load that many slabs.', 'Then the tens digit: that many beams.', 'Then the ones digit: that many blocks. Send the load.'], 'Build 352: 3 slabs, 5 beams, 2 blocks.'],
+    place: [['Hundreds first: load that many slabs.', 'Then the tens: that many beams. No tens? No beams.', 'Then the ones: that many blocks. Send the load.'], '2 hundreds and 9 ones: 2, then 0 tens, then 9. That is 209.'],
     which: [['Count the places from the right: ones, tens, hundreds.', 'Find the bright digit. Say its place.'], 'In 736, the 3 is in the tens place.'],
     has: [['Look at the place it asks for in each load.', 'Find the load with that digit there. Tap it.'], 'Which has 0 tens? 350, 305, 530: 305 has 0 tens.'],
     stretch: [['Each digit is worth something.', 'Hundreds digit: add two 0s. Tens digit: add one 0. Ones: just the digit.', 'A 0 digit adds nothing. Leave it out.'], '628 = 600 + 20 + 8. And 507 = 500 + 7.'],
     part: [['Look at the digit in the missing place.', 'Write what it is worth there. A 0 digit is worth 0.'], '573 = 500 + ? + 3. The 7 is in the tens, so ? is 70.'],
-    join: [['Hundreds: write that digit first.', 'Then the tens digit. No tens? Write 0.', 'Then the ones digit. Press Check.'], '300 + 40 + 8 = 348. And 500 + 6 = 506.'],
+    join: [['300 means 3 slabs. Load the hundreds first.', 'Then the tens: 40 means 4 beams.', 'Then the ones: 8 means 8 blocks. Send the load.'], '300 + 40 + 8 = 348. And 500 + 6 = 506.'],
     cmp: [['Look at the hundreds first. The bigger hundreds wins.', 'Same hundreds? Look at the tens. Then the ones.', 'The open side of < or > faces the bigger number.'], '418 > 392, because 4 hundreds is more than 3 hundreds.'],
     order: [['Find the load with the fewest hundreds. Tap it first.', 'Same hundreds? Look at the tens, then the ones.', 'Keep going to the biggest.'], '527, 275, 572, 257: first 257, then 275, 527, 572.'],
-    jump: [['Find the place that moves: 1, 10 or 100.', 'Change only that digit, up or down by one.', 'A 9 going up becomes 0, and the next place goes up.', 'A 0 going down becomes 9, and the next place goes down.'], '463 + 10 = 473. 295 + 10 = 305. 205 − 10 = 195.'],
+    jump: [['Which piece moves? A block is 1, a beam 10, a slab 100.', 'More: put one on. Less: take one off.', 'Ten blocks make one beam.', 'One beam breaks into ten blocks.'], '463 + 10 = 473. 295 + 10 = 305. 205 − 10 = 195.'],
     hop: [['Find the digit that changed.', 'Its place tells the size: 1, 10 or 100.', 'Bigger number at the end? It was a plus. Smaller? A minus.'], '624 to 524: the hundreds went down. That was -100.']
   };
   function howTo(it) { var h = HOW[opOf(it.lv)] || HOW.build; return { steps: h[0], example: h[1] }; }
