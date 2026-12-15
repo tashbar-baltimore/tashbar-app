@@ -82,3 +82,4 @@ in our Drive library, so that we can put them into the app appropriately." Order
 ## Open
 - 130 "dash-*" game pictures and 26 "01-aleph"-style letter pictures in Drive are not in the app; find which game or lesson they were made for before placing them.
 - 2026-12-13 23:32 UTC: the image account sent Midbar Dash order 8's first part by email (4 Ari action strips, 4 Zeidy poses, transparent PNGs) and holds the other boys' strips until someone checks Ari in the game. That check belongs to the Midbar Dash builder (#925), not the picture lead; the HoS was told. Checks 22:23 and 00:23: no Code Aleph (ca-) files yet for Orders 29/31.
+- 2026-12-15 14:23 UTC: no Code Aleph files for Orders 29/31 since 12-13 (checked every 2 hours). Sent one short status email on the orders thread asking for a date and whether anything blocks them. Next: wait for their answer; file pictures when they land.
