@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 3 'Characters, setting and plot', step 2 (RL.3.3). He reads chapters 4 to 6 of the library chapter book The Shabbos Street Club and the Clock Tower Mystery (the stakeout, the bird book, the argument; the book's own words in short parts, with its own pictures) and fills a character file: a trait, what each boy wants, what an action makes happen, and how Naftali changes. Most questions are pick-and-prove. A new short story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0017",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -688,9 +688,9 @@
   "title": "Tomorrow's story",
   "unseen": true,
   "pic": "core-math-meas0405-today",
-  "alt": "In a shul kitchen, a boy fills a hot-water urn while another weighs a bag of pretzels.",
+  "alt": "In a shul kitchen on a weekday morning, a boy fills a hot-water urn while another weighs a bag of pretzels.",
   "picAfter": true,
-  "text": "Gavriel was in charge of the Kiddush urn. He filled it, but he was busy talking and forgot to plug it in. After davening, the water was cold. Gavriel’s ears went red. “It’s my fault,” he said. He ran to boil water in pots, and Kiddush was only a little late.",
+  "text": "Gavriel was in charge of the hot-water urn for the Sunday siyum breakfast. He filled it, but he was busy talking and forgot to plug it in. After davening, the water was cold. Gavriel’s ears went red. “It’s my fault,” he said. He ran to boil water in pots, and the breakfast was only a little late.",
   "asks": [
    {
     "q": "How does Gavriel feel when the water is cold?",
@@ -712,7 +712,7 @@
     "choices": [
      "He owns up and fixes it",
      "He blames others",
-     "He lets Kiddush be very late"
+     "He lets the breakfast be very late"
     ],
     "answer": "He owns up and fixes it",
     "proof": [

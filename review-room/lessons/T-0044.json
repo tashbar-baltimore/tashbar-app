@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 7 'Words and language', step 1. He reads a whole library book and fills a word file: what campout, sunrise and fast asleep mean, each proved with the clue words around it. Watch me shows a same-meaning clue and a but clue once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0044",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -90,6 +90,14 @@
     {
      "slot": "who",
      "say": "Guess what it means. Put your guess in the sentence. Does it fit?"
+    },
+    {
+     "slot": "what",
+     "say": "A sound word is a clue. Thump, bang and flop tell what happened."
+    },
+    {
+     "slot": "who",
+     "say": "A saying can have a clue too, like “no matter what.”"
     }
    ],
    "button": "Show me",
@@ -107,8 +115,8 @@
     "q": "They all giggled. What does giggle mean?",
     "choices": [
      "laugh a little",
-     "bake a little cake",
-     "lift it up high"
+     "be mad about the cake",
+     "shout a little"
     ],
     "answer": "laugh a little",
     "proof": [
@@ -165,8 +173,7 @@
     ],
     "answer": "a sleepover outdoors",
     "proof": [
-     "We will sleep in a tent outside.",
-     "We will stay all night!”"
+     "We will sleep in a tent outside."
     ],
     "pickHint": "Read what Dov says next. Where will they sleep? For how long?",
     "hint": "Find what Dov says they will do. That is the clue.",
@@ -183,10 +190,16 @@
      ],
      "answer": "a meal made and eaten outdoors",
      "proof": [
-      "We will make hot dogs on a grill.",
-      "We will eat outside.”"
+      [
+       "We will make hot dogs on a grill."
+      ],
+      [
+       "We will eat outside.”"
+      ]
      ],
-     "hint": "Find what Ari says they will do. That is the clue."
+     "hint": "Find what Ari says they will do. That is the clue.",
+     "proofAll": true,
+     "partNote": "Good. Now find where they will eat."
     }
    }
   },
@@ -194,28 +207,35 @@
    "type": "page",
    "pic": "g2-camp-c1p3",
    "alt": "In a cozy living room, Shmuli kneels by a blue backpack and packs a flashlight and a green sleeping bag; Eli hugs his checked blanket and asks to come too; Hop peeks from the couch.",
-   "text": "Shmuli ran in to pack. He got his flashlight. He got his sleeping bag.",
+   "text": "Shmuli ran in to pack. He got his bag. He got a flashlight. It lights up the dark.",
    "picAfter": true,
    "ask": {
-    "q": "What did Shmuli get ready for the night?",
-    "answer": "his flashlight",
-    "also": [
-     "his sleeping bag",
-     "flashlight",
-     "sleeping bag"
+    "q": "What is a flashlight? Find the clue.",
+    "choices": [
+     "a small lamp you carry",
+     "a bag that he packs",
+     "a trip in the dark"
     ],
-    "hint": "Find what he got when he ran in.",
-    "showWhy": "He got his flashlight and his sleeping bag.",
+    "answer": "a small lamp you carry",
+    "proof": [
+     "It lights up the dark."
+    ],
+    "pickHint": "Read the sentence right after the word flashlight. What does it do?",
+    "hint": "Find what the flashlight does. That is the clue.",
+    "showWhy": "It lights up the dark. So a flashlight is a small lamp you carry.",
     "twin": {
-     "text": "Moshe got set for the trip. He got his hat. He got his snack.",
-     "q": "What did Moshe get for the trip?",
-     "answer": "his hat",
-     "also": [
-      "his snack",
-      "hat",
-      "snack"
+     "text": "Moshe got a lantern. It lit up the porch.",
+     "q": "What is a lantern?",
+     "choices": [
+      "a lamp you can carry",
+      "a bag for a trip",
+      "a seat on the porch"
      ],
-     "hint": "Find what he got when he got set."
+     "answer": "a lamp you can carry",
+     "proof": [
+      "It lit up the porch."
+     ],
+     "hint": "Find what the lantern did. That is the clue."
     }
    }
   },
@@ -229,7 +249,7 @@
    "type": "page",
    "pic": "g2-camp-c1p4",
    "alt": "At the kitchen table, Abba winks and hands the boys a box of homemade cupcakes; Shmuli and Dov cheer and Eli holds Hop.",
-   "text": "“Yes,” said Dov. “Bring Hop!” Abba gave them cupcakes. “For the campsite,” he said with a wink."
+   "text": "“Yes,” said Dov. “Bring Hop!” Abba gave them cupcakes. “For the campout,” he said with a wink."
   },
   {
    "type": "page",
@@ -318,12 +338,13 @@
      ],
      "hint": "Find Gedalya's plan. Then think: will anything stop it?"
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
    "pic": "g2-camp-c3p1",
-   "alt": "Shmuli, sleepy in a striped shirt, rubs his eyes in the tent as Hop pats his arm and a lantern glows.",
+   "alt": "Shmuli sits up in the dark tent while Hop thumps his back foot.",
    "text": "It was still dark. Thump, thump, thump! Hop was thumping his foot. Shmuli sat up.",
    "ask": {
     "q": "Hop was thumping. What was he doing?",
@@ -334,7 +355,6 @@
     ],
     "answer": "banging his foot down",
     "proof": [
-     "Thump, thump, thump!",
      "Hop was thumping his foot."
     ],
     "pickHint": "Listen to the sound words. What part of Hop made them?",
@@ -350,18 +370,18 @@
      ],
      "answer": "hitting the door hard",
      "proof": [
-      "Bang, bang, bang!",
       "Yaakov was pounding on the door."
      ],
      "hint": "Find the sound words. Then find what Yaakov hit."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
    "pic": "g2-camp-c3p2",
    "alt": "Dov and Shmuli tiptoe out of the tent at sunrise toward a hillside village, with Hop peeking out of the tent.",
-   "text": "“Dov! Wake up!” said Shmuli. “It is time!” The boys crept out. The sky was pink and gold."
+   "text": "“Dov! Wake up!” said Shmuli. “It is time!” The boys went out slow. The sky was pink and gold."
   },
   {
    "type": "page",
@@ -475,7 +495,7 @@
      "why": "Even the sun did not wake him. That is a deep sleep."
     },
     {
-     "t": "The boys crept out.",
+     "t": "The boys went out slow.",
      "why": "That tells what Shmuli and Dov did."
     },
     {
@@ -548,8 +568,8 @@
      "q": "What does huge mean?",
      "choices": [
       "very big",
-      "a juicy melon",
-      "very noisy"
+      "very small",
+      "very long"
      ],
      "answer": "very big",
      "proof": [
@@ -599,12 +619,17 @@
      ],
      "answer": "neat, with no mess",
      "proof": [
-      "Eli put away his toys.",
-      "But Shmuli's was messy."
+      [
+       "His side was tidy."
+      ],
+      [
+       "But Shmuli's was messy."
+      ]
      ],
      "slot": "tidy",
      "icon": "what",
-     "label": "tidy:"
+     "label": "tidy:",
+     "proofAll": true
     },
     {
      "q": "What does drowsy mean?",
@@ -647,11 +672,17 @@
     ],
     "answer": "full of people",
     "proof": [
-     "But the street was empty."
+     [
+      "The bakery was crowded."
+     ],
+     [
+      "But the street was empty."
+     ]
     ],
     "slot": "crowded",
     "icon": "what",
-    "label": "crowded:"
+    "label": "crowded:",
+    "proofAll": true
    },
    {
     "q": "What does enormous mean?",
@@ -818,7 +849,8 @@
    "v2: twins on all 9 practice asks (cookout, Moshe's trip, crash, Gedalya's puzzle, Yaakov's pounding, sunset, Baby Moshe, chilly cellar, teeny shell); two twins scenes.",
    "v2: a because scene (what fast asleep means, with 'The sun did not wake him!').",
    "v2: Watch me cut to 19 words (ancient, blazing); hook cut to 20 words.",
-   "v2: wrong choices now about things on their own page; right choices said as conclusions, never copied from the proof; the new story, last story and tomorrow cut to 20 words."
+   "v2: wrong choices now about things on their own page; right choices said as conclusions, never copied from the proof; the new story, last story and tomorrow cut to 20 words.",
+   "15 Dec 2026 must-fix pass: real wrong choices, proof keys fixed, alts true, hard words swapped, tip adds sound words and sayings; kodesh touches listed."
   ]
  }
 }

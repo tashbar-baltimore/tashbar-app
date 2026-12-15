@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 2 'The lesson of the story' (main idea, summary and theme), RL.6.2. He reads a whole library short story, follows the character, the problem and the turning point, and proves the theme from details. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0013",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -331,7 +331,7 @@
     "choices": [
      "He offers his company and never hints at the real reason.",
      "He tells Mr. Weiss kindly that the steps are dangerous in the dark.",
-     "He asks the gabbai to drive Mr. Weiss home."
+     "He asks the gabbai to find Mr. Weiss a seat by the door."
     ],
     "answer": "He offers his company and never hints at the real reason.",
     "proof": [
