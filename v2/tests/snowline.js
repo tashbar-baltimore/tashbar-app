@@ -51,7 +51,7 @@ module.exports = async function (browser) {
         if (s.again) sawAgain = true;
         keyOnPage = keyOnPage || await pg.evaluate(() => JSON.stringify(window.__snow.state().cur).indexOf('right') >= 0);
         const words = await pg.evaluate(() => window.__snow.W.stats().gates), right = B.judge(s.cur.lv, s.cur.i, '').right;
-        let lane = words.indexOf(right); const m = miss.indexOf(g) >= 0; if (m) { lane = (lane + 1) % words.length; missed++; } else rightN++;
+        let lane = words.indexOf(right); const m = !s.again && miss.indexOf(g) >= 0; if (m) { lane = (lane + 1) % words.length; missed++; } else rightN++;
         const seq0 = await pg.evaluate(() => window.__snow.state().seq);
         await pg.keyboard.press(String(lane + 1));
         if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#skion'); }
@@ -61,7 +61,7 @@ module.exports = async function (browser) {
       if (wide) out.fails.push('Snowline ' + tag + ': wider than the screen');
       if (keyOnPage) out.fails.push('Snowline ' + tag + ': the item on the page holds its key');
       if (miss.length && !sawWhy) out.fails.push('Snowline ' + tag + ': no WHY card with "Remember" after a miss');
-      if (gates >= 20) {
+      if (gates >= 40) {
         await pg.waitForSelector('.sl-endcard', { timeout: 120000 }).catch(() => {});
         if (!await pg.$('.sl-endcard')) out.fails.push('Snowline ' + tag + ': the run did not reach its end card');
         if (miss.length && !sawAgain) out.fails.push('Snowline ' + tag + ': a missed gate never came back');
@@ -69,11 +69,11 @@ module.exports = async function (browser) {
         if (st.firstTry !== 20 - missed) out.fails.push('Snowline ' + tag + ': paid ' + st.firstTry + ' first-try gates, want ' + (20 - missed));
       }
       if (errs.length) out.fails.push('Snowline ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
-      else out.oks.push('Snowline ' + tag + ': played ' + gates + ' gates (' + missed + ' missed on purpose), no errors');
+      else out.oks.push('Snowline ' + tag + ': played ' + (rightN + missed) + ' gates (' + missed + ' missed on purpose), no errors');
     } catch (e) { out.fails.push('Snowline ' + tag + ': ' + String(e).slice(0, 200)); }
     await ctx.close();
   }
-  await play(1366, 768, 20, [2, 9]);
+  await play(1366, 768, 40, [2, 9]);
   await play(390, 844, 4, [1]);
   return out;
 };
