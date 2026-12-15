@@ -48,10 +48,13 @@ module.exports = async function canteenDay() {
       const ord = await run(srv, 'cnOrderPlace', boyTok, [{ id: 'M002', qty: 1 }], 'crewtest0003'); if (err(ord)) fails.push('canteen crew: a made-up boy could not order: ' + err(ord));
       const own = await run(srv, 'cnOrderPlace', crewTok, [{ id: 'M002', qty: 1 }], 'crewtest0000');
       const notCrew = await run(srv, 'cnCrewOrders', boy4); if (!notCrew.error) fails.push('canteen crew: a boy not on the crew must not see the orders');
-      const sat = new Date().getDay() === 6;   /* no canteen on Shabbos: the hours have no Shabbos */
+      /* the canteen keeps New York time (cnTz_), so read the clock there, not on the test machine; an hours window ends before its end
+         minute, so at 23:59 the all-day window (00:00-23:59) is closed and at 00:00 the 00:00-00:01 window is open: skip those two minutes */
+      const ny = (() => { const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; }); return { sat: p.weekday === 'Sat', hm: p.hour + ':' + p.minute }; })();
+      const sat = ny.sat;   /* no canteen on Shabbos: the hours have no Shabbos */
       const L = await run(srv, 'cnCrewOrders', crewTok);
       if (L.error) fails.push('canteen crew: the crew could not see the orders: ' + L.error);
-      else if (!sat) {
+      else if (!sat && ny.hm !== '23:59') {
         const o = (L.result.orders || []).find(x => x.name === boys[3][1]);
         if (!L.result.open || !o) fails.push('canteen crew: during canteen hours the crew sees the open orders (got ' + JSON.stringify(L.result).slice(0, 200) + ')');
         else {
@@ -62,7 +65,7 @@ module.exports = async function canteenDay() {
         }
       }
       await run(srv, 'cnHoursSave', tok, [{ days: [0, 1, 2, 3, 4, 5], from: '00:00', to: '00:01' }]);
-      const shut = await run(srv, 'cnCrewOrders', crewTok); if (!sat && new Date().getHours() !== 0 && (shut.error || shut.result.open || shut.result.orders)) fails.push('canteen crew: outside canteen hours the crew sees no orders');
+      const shut = await run(srv, 'cnCrewOrders', crewTok); if (!sat && ny.hm !== '00:00' && (shut.error || shut.result.open || shut.result.orders)) fails.push('canteen crew: outside canteen hours the crew sees no orders');
       const late = await run(srv, 'cnCrewOrderSet', crewTok, 'Ocrewtest0000', 'ready'); if (!late.error) fails.push('canteen crew: outside canteen hours an order cannot move');
     } }
   return { fails, ms };
