@@ -640,21 +640,136 @@
   "why": "Summing up gets better with many short stories: pick the best summary, cut the small detail, end with the theme."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 2,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
+  "wrongAnswers": [
+   "Scene 4 and 'Yehuda's summary must be short. Which detail can he leave out?': 'That it was on a bus' can be left out just as well as the cover, so the marked answer is not the only right one."
+  ],
+  "proofCheck": [
+   {
+    "q": "What did Shaul learn?",
+    "ok": "yes"
+   },
+   {
+    "q": "Yehuda's summary must be short. Which detail can he leave out?",
+    "ok": "no",
+    "note": "'leather cover was cracked' does not show the detail can be cut; 'on a bus' is cuttable too."
+   },
+   {
+    "q": "Pesach's summary must be short. Which detail can he leave out?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Yehuda want, and what stands in his way?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Shimmy want, and what stands in his way?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Yehuda meet the challenge?",
+    "ok": "no",
+    "note": "'took him to the early minyan' does not show he followed a clue."
+   },
+   {
+    "q": "How does Shimmy meet the challenge?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the theme of the whole story?",
+    "ok": "no",
+    "note": "'hands began to shake' alone does not show 'a great deal'."
+   },
+   {
+    "q": "What is the theme of the whole story?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which is the best summary of this story?",
+    "ok": "no",
+    "note": "One sentence cannot prove a whole summary; ask for a proof for each part (wanted, but, so)."
+   },
+   {
+    "q": "Which is the best summary of this story?",
+    "ok": "no",
+    "note": "One sentence cannot prove a whole summary; ask for a proof for each part (wanted, but, so)."
+   },
+   {
+    "q": "What theme should end the summary?",
+    "ok": "no",
+    "note": "Each proof sentence alone shows only part of staying calm solving the problem."
+   },
+   {
+    "q": "What theme should end the summary?",
+    "ok": "no",
+    "note": "'Soon the string was free.' alone does not show patience."
+   },
+   {
+    "q": "Which is the best summary of this story?",
+    "ok": "no",
+    "note": "One sentence cannot prove a whole summary; ask for a proof for each part (wanted, but, so)."
+   },
+   {
+    "q": "Which is the best summary of this story?",
+    "ok": "no",
+    "note": "One sentence cannot prove a whole summary; ask for a proof for each part (wanted, but, so)."
+   },
+   {
+    "q": "What theme should end the summary?",
+    "ok": "no",
+    "note": "'glued on the patch himself' alone does not show the theme; needs the patch kit too."
+   },
+   {
+    "q": "What theme should end the summary?",
+    "ok": "no",
+    "note": "Each sentence alone shows only part of the theme."
+   },
+   {
+    "q": "Which is the best summary of this story?",
+    "ok": "no",
+    "note": "One sentence cannot prove a whole summary; ask for a proof for each part (wanted, but, so)."
+   },
+   {
+    "q": "What theme should end the summary?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which is the best summary of this story?",
+    "ok": "no",
+    "note": "One sentence cannot prove a whole summary; ask for a proof for each part (wanted, but, so)."
+   },
+   {
+    "q": "What theme should end the summary?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 4: 'That it was on a bus' is as cuttable as the cover; and the cracked cover and worn pages hint the siddur is old (used later). Change choice 3 to a detail later needed, e.g. 'That there is no address in it'.",
+   "Case Q (Dovid's doorbell, check): guests come on Shabbos and Bubby sees the light blink, which means someone pressed an electric button on Shabbos as an ordinary event. Move it to a weekday and fix the summary choice. Rebbe to check.",
+   "Summary questions (case, flat tire, check, tomorrow and twins): the right choice is the longest and the only full sentence; the wrong ones are a one-liner, a list of details, or a judgment. Write wrong choices as full summaries that each miss a part (the wanted, the but, the ending, the theme) and balance the lengths. Key must be proofAll for each part.",
+   "Theme questions (scene 7, case, flat tire, check, tomorrow and twins): wrong choices are topics or events ('Batteries only go in one way', 'Dovid flips the battery') or silly absolutes; replace with near-miss themes.",
+   "Scene 6: remove 'took him to the early minyan' as a lone proof."
+  ],
+  "shouldFix": [
+   "Scene 5 wrong choices ('Dovid tells him no', 'ink is faded') are silly.",
+   "Scene 7 'Buses and siddurim.' is a topic decoy only.",
+   "Check Q2 key 'carried it to the basement...' is the only proof, fine."
+  ],
+  "notes": "Good tip and watch-me, clear Somebody-Wanted-But-So frame; choices can be won by their shape and one story breaks Shabbos. Rebbe: siddur, bar mitzvah inscription, minyan, Shabbos, candle-lighting, doorbell.",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied."

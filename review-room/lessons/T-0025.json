@@ -713,23 +713,18 @@
   "g1_skill": 4,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
-  "g4_clearWords": 4,
-  "g5_noConfusion": 3,
+  "g4_clearWords": 3,
+  "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 3,
+  "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 4,
+  "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 3,
   "date": "2026-12-15",
-  "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene (could Tzvi Hirsch know how they knew?), hook cut to 30 words, wrong choices lengthened and kept to things on each page, three right choices said as conclusions.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: both must-fixes and the quick should-fixes applied (long pages not split)."
-  ],
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -801,10 +796,6 @@
     "ok": "yes"
    },
    {
-    "q": "Could Tzvi Hirsch tell you how the searchers knew to look west? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "Who is telling this?",
     "ok": "yes"
    },
@@ -842,16 +833,21 @@
    }
   ],
   "mustFix": [
-   "Scene 9 (and its proof key): the outside teller says 'we will follow someone else' and 'Go back with us now'. The tip says 'we' is a first-person clue, so a careful boy marks this first person. Reword: 'Go back to Monday afternoon, to the moment the rain began. Now follow someone else: Reb Akiva.' and change proof 1 to 'follow someone else: Reb Akiva' without 'we'.",
-   "Scene 11 picture (a ranger and a boy watching a drone screen at a trailhead) shows a later event (the drone search, the arrow case in scene 15) on a page about the camp dining room and the searchers' flashlights. Pictures may not show a later event: swap for the dining room or the flashlights on the slope, and write an alt true of it."
+   "Scene 17 (check) Q3 choice 'He told Tzvi Hirsch to stay' and Q2 choices 'Tzvi Hirsch told him he would leave' / 'He was not on the rock': not in the text, nonsense or contradicted at once. Replace with real mistakes (e.g. 'He was too far away to hear Tzvi Hirsch', 'The outside teller wrote it, so he is not first person').",
+   "nextDay: both questions test the outside teller only. Add one question that tests a first-person limit (e.g. 'Could Nosson, if he told it with I, say what Shmuly dreamed?') so tomorrow covers 'can and cannot know' for both tellers.",
+   "nextDay Q2 choice 'Nobody's' is silly; replace with 'Only Nosson's'.",
+   "Scene 4 text is about 100 words; Grade 4 limit is about 90. Cut one sentence."
   ],
   "shouldFix": [
-   "Scene 10 picture (two boys crouched in rain) shows the lost boys, but the page is Nosson at the back of the line; use the line in the rain with Nosson pointing.",
-   "Tomorrow Q1: two wrong choices are the same idea ('Shmuly: first person' and 'Shmuly, writing the camp news: first person'). Make one of them a different mistake, e.g. 'Nosson: first person'.",
-   "Scenes 5 and 10 key two proof sentences that each show only half (first one shows what he saw, second the guess; Nosson's cap and 'That way. West.'). Say in the hint that he taps both.",
-   "Several pages run over 90 words (scenes 4, 7, 11): split them for Grade 4.",
-   "Check Q2: 'hoped' shows hope; add a line like 'I could not know what he was thinking' so the proof shows he cannot see inside."
+   "Scene 4 and scene 9 wrong choices 'Avrumi ... first person' / 'Tzvi Hirsch in his notebook' are fine, but 'Both of them' in check Q1 is not tempting: change it.",
+   "Scene 11 proof ('Back at camp', 'Up on the mountain') are fragments: tap whole sentences.",
+   "Kodesh touches for a rebbe: Scene 11: the camp says Tehillim together (rebbe to glance at it)."
   ],
-  "notes": "Best built of the set: every question needs the text, hints teach the move, the outside-vs-inside contrast is real. Fix the 'we' clash and the later-event picture."
+  "notes": "Good ladder step (first/third person plus what each can know) with real text and tidy twins. Last case decoys are weak and tomorrow does not test the first-person limit.",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene (could Tzvi Hirsch know how they knew?), hook cut to 30 words, wrong choices lengthened and kept to things on each page, three right choices said as conclusions.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: both must-fixes and the quick should-fixes applied (long pages not split)."
+  ]
  }
 }

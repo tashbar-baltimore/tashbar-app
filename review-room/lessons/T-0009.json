@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 2 'The lesson of the story', step 1. He reads a whole library chapter book (all 3 chapters) and fills a retell card: what starts it, the middle, how it ends, and the lesson. Most questions are pick-and-prove: he picks the part (said in other words than the book), then taps the book's words that show it. A new short story with help, then a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0009",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -75,7 +75,7 @@
    "pic": "g2-draw-cover",
    "alt": "Shmuli and Dov sit by a tall brick wall with a ball. A boy looks over the wall from the other side.",
    "title": "Tell it to the class!",
-   "say": "Rebbe asks each boy to retell a story. Tell how it starts, the middle, the end, and the lesson.",
+   "say": "Rebbe says: tell the story again. Tell how it starts, the middle, the end, and the lesson.",
    "button": "Open the book"
   },
   {
@@ -96,7 +96,11 @@
     },
     {
      "slot": "who",
-     "say": "The lesson: a good thing we learn to do. Skip the small details."
+     "say": "The lesson: a good thing we learn to do."
+    },
+    {
+     "slot": "where",
+     "say": "A detail is a small part, like the color of a cap. Skip it."
     }
    ],
    "button": "Show me",
@@ -171,8 +175,8 @@
     "q": "What goes wrong at the start of the story?",
     "choices": [
      "The ball is lost on the other side.",
-     "Shmuli's best ball pops with a loud thump.",
-     "Shmuli gets hit hard by the ball."
+     "The ball hits the tall wall and drops back.",
+     "Shmuli says it was his best ball."
     ],
     "answer": "The ball is lost on the other side.",
     "proof": [
@@ -180,7 +184,7 @@
     ],
     "pickHint": "Thump is just a sound. Read on: where did the ball go?",
     "hint": "What goes wrong is the trouble. Find where the ball ended up.",
-    "showWhy": "The ball went over the wall. It did not pop or hit Shmuli. That is the trouble.",
+    "showWhy": "The ball went over the wall. It did not drop back. “My best ball” is a feeling, not the trouble.",
     "slot": "first",
     "fill": "Ball over the wall",
     "twin": {
@@ -197,30 +201,19 @@
      ],
      "hint": "What goes wrong is the trouble. Running is not trouble. What happens to the kite?"
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
    "pic": "g2-draw-c1p3",
    "alt": "The two boys stand by the tall brick wall. Shmuli thinks. Dov yawns.",
-   "text": "“Who lives there?” asked Dov. “I do not know,” said Shmuli. “A boy, I think.”",
-   "ask": {
-    "q": "Shmuli is not sure. Who does he guess is next door?",
-    "answer": "A boy",
-    "hint": "Find what Shmuli says after “I do not know.”",
-    "showWhy": "Shmuli says, “A boy, I think.” I think means a guess.",
-    "twin": {
-     "text": "“Who left this hat?” asked Moshe. “I am not sure,” said Yaakov. “Zeidy, I think.”",
-     "q": "Yaakov is not sure. Who does he guess left the hat?",
-     "answer": "Zeidy",
-     "hint": "Find what Yaakov says after “I am not sure.”"
-    }
-   }
+   "text": "“Who lives there?” asked Dov. “I do not know,” said Shmuli. “A boy, I think.”"
   },
   {
    "type": "page",
-   "pic": "g2-draw-c1p4",
-   "alt": "The boys press their ears to the tall wall, listening.",
+   "pic": "g2-draw-c1p3",
+   "alt": "The two boys stand by the tall brick wall. Shmuli thinks. Dov yawns.",
    "text": "The boys stood by the wall. It was too tall to get over.",
    "ask": {
     "q": "Can Shmuli and Dov fetch the ball themselves?",
@@ -267,25 +260,25 @@
   {
    "type": "page",
    "pic": "g2-draw-c2p2",
-   "alt": "A boy kneels on a stone path, drawing a big chalk hawk with wide wings. Hop looks on.",
-   "text": "He drew a big hawk on the path. It had long wings and sharp claws. It looked so real!",
+   "alt": "A boy kneels on a stone path, drawing a big chalk bird with wide wings. Hop looks on.",
+   "text": "He drew a big bird on the path. It had long wings and a sharp beak. It looked so real!",
    "ask": {
-    "q": "A retell skips small details. Which part of this page is a small detail?",
+    "q": "Which part of this page is a small part you can skip?",
     "choices": [
      "What the bird he drew looks like",
-     "That the boy next door can draw very well",
-     "That he drew a hawk on the path."
+     "That the boy next door can draw well",
+     "That he drew a bird on the path"
     ],
     "answer": "What the bird he drew looks like",
     "proof": [
-     "It had long wings and sharp claws."
+     "It had long wings and a sharp beak."
     ],
     "pickHint": "A big part changes what happens next. Which part does not change the story?",
     "hint": "A small detail does not change what happens. Which words could you skip?",
-    "showWhy": "Wings and claws are fun to see. But they do not change what happens. A retell skips them.",
+    "showWhy": "Wings and a beak are fun to see. But they do not change what happens. You can skip them.",
     "twin": {
      "text": "Yossi lost his cap. It was blue with a white star. Ari found it on a bench.",
-     "q": "Which part of this story is a small detail?",
+     "q": "Which part of this story is a small part you can skip?",
      "choices": [
       "What the cap looks like",
       "That Yossi lost his cap",
@@ -303,19 +296,7 @@
    "type": "page",
    "pic": "g2-draw-c2p3b",
    "alt": "Shmuli calls through a narrow crack in the wall. On the other side, a boy jumps in surprise.",
-   "text": "“Hello!” called Shmuli. The boy jumped. “I am Shaul,” he said. “We just got here.”",
-   "ask": {
-    "q": "What is the new boy's name?",
-    "answer": "Shaul",
-    "hint": "Find what the boy says about himself.",
-    "showWhy": "The boy says, “I am Shaul.”",
-    "twin": {
-     "text": "“Hi!” said Mendy. The new boy smiled. “I am Kalman,” he said.",
-     "q": "What is the new boy's name?",
-     "answer": "Kalman",
-     "hint": "Find what the new boy says about himself."
-    }
-   }
+   "text": "“Hello!” called Shmuli. The boy jumped. “I am Shaul,” he said. “We just got here.”"
   },
   {
    "type": "page",
@@ -358,19 +339,20 @@
      "partNote": "Good. Now find what Ezra says.",
      "hint": "The middle has two parts: what Sruli did, and what Ezra said."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
    "pic": "g2-draw-c3p1",
-   "alt": "On Shmuli's lawn, Shmuli invites Shaul to play. Shaul looks down.",
+   "alt": "Shmuli talks through the crack in the wall. Shaul looks down on the other side.",
    "text": "“Come play with us,” said Shmuli. Shaul looked down. “I can draw,” he said. “But I can't kick at all.”",
    "ask": {
     "q": "What is hard for Shaul?",
     "choices": [
      "Kicking a ball",
-     "Drawing a hawk",
-     "Asking boys to play ball"
+     "Drawing a bird",
+     "Telling Shmuli his name"
     ],
     "answer": "Kicking a ball",
     "proof": [
@@ -405,7 +387,7 @@
     "choices": [
      "They show him how to kick.",
      "They kick the ball for him.",
-     "They go over to Shaul's lawn."
+     "They tell him he can not play."
     ],
     "answer": "They show him how to kick.",
     "proof": [
@@ -430,31 +412,31 @@
      ],
      "hint": "Find what Avi tells Leib to do."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
    "pic": "g2-draw-c3p3",
-   "alt": "Shaul gives the ball a huge kick, and it flies up over the wall.",
-   "text": "Shaul gave the ball a big kick. Up, up, up! It sailed over the wall. Thump!",
+   "alt": "Shaul gives the ball a big kick. It flies up high. Shmuli and Dov watch.",
+   "text": "Shaul gave the ball a big kick. Up, up, up it went! Dov ran and got it.",
    "ask": {
-    "q": "How does the story end?",
+    "q": "What happens at the end of the story?",
     "choices": [
-     "He kicks so well, it goes up and over!",
-     "The ball hits the wall and falls down.",
-     "Shaul's kick is weak, and the ball stops."
+     "He does it right, and the ball flies high.",
+     "His try is too soft, and the ball stops.",
+     "Dov does it for him, and the ball goes up."
     ],
-    "answer": "He kicks so well, it goes up and over!",
+    "answer": "He does it right, and the ball flies high.",
     "proof": [
      "Shaul gave the ball a big kick.",
-     "Up, up, up!",
-     "It sailed over the wall."
+     "Up, up, up it went!"
     ],
-    "pickHint": "Did the ball hit the wall this time? Read what the ball did.",
-    "hint": "Find the words that show how Shaul's kick went.",
-    "showWhy": "It was a big kick. The ball went up and over the wall. Shaul can kick now!",
+    "pickHint": "Who kicked this time? Did the ball stop, or go up?",
+    "hint": "The end has two parts: how Shaul kicked, and where the ball went.",
+    "showWhy": "It was a big kick. The ball went up, up, up. Shaul can kick now!",
     "slot": "end",
-    "fill": "He kicks it over!",
+    "fill": "He kicks it up!",
     "twin": {
      "text": "Chezky got on his bike. He held on. Then he pushed hard. Zoom! Off he went!",
      "q": "How does the story end?",
@@ -465,11 +447,12 @@
      ],
      "answer": "Chezky rides off on his bike!",
      "proof": [
-      "Zoom!",
       "Off he went!"
      ],
      "hint": "Read the last part. Does off mean he fell, or he went?"
-    }
+    },
+    "proofAll": true,
+    "partNote": "Good. Now find where the ball went."
    },
    "picAfter": true
   },
@@ -477,7 +460,7 @@
    "type": "page",
    "pic": "g2-draw-c3p4",
    "alt": "Shmuli and Dov lie laughing on the lawn while Shaul grins.",
-   "text": "“You helped me kick!” said Shaul. Shmuli and Dov smiled. “Don’t worry! I know a boy who lives there!”",
+   "text": "“You helped me kick!” said Shaul. They all smiled. Now Shaul plays with them.",
    "ask": {
     "q": "What lesson do Shmuli and Dov teach us?",
     "choices": [
@@ -488,11 +471,11 @@
     "answer": "Help a new boy join in.",
     "proof": [
      "“You helped me kick!”",
-     "Shmuli and Dov smiled."
+     "Now Shaul plays with them."
     ],
     "pickHint": "Think about the whole book. What did Shmuli and Dov do for Shaul?",
-    "hint": "A happy end shows the good choice worked. Find what Shaul says to them.",
-    "showWhy": "They helped Shaul play. At the end all three are happy. So help a new boy join in.",
+    "hint": "A happy end shows the good choice worked. Find what Shaul says, and what he does now.",
+    "showWhy": "They helped Shaul play. At the end all three play together. So help a new boy join in.",
     "slot": "lesson",
     "fill": "Help a new friend",
     "twin": {
@@ -508,8 +491,12 @@
       "Come sit with us!",
       "Now they are friends."
      ],
-     "hint": "What did Chaim do for the new boy? How did it end?"
-    }
+     "hint": "What did Chaim do for the new boy? How did it end?",
+     "proofAll": true,
+     "partNote": "Good. Now find how it ended."
+    },
+    "proofAll": true,
+    "partNote": "Good. Now find what Shaul does now."
    }
   },
   {
@@ -518,7 +505,7 @@
   {
    "type": "because",
    "pic": "g2-draw-c2p2",
-   "alt": "A boy kneels on a stone path, drawing a big chalk hawk with wide wings. Hop looks on.",
+   "alt": "A boy kneels on a stone path, drawing a big chalk bird with wide wings. Hop looks on.",
    "q": "What is the lesson of Shaul Can Draw? Say it with proof.",
    "answers": [
     {
@@ -595,8 +582,12 @@
        "He ran too fast.",
        "He fell down!"
       ],
-      "hint": "Find how Ari ran, and what happened."
-     }
+      "hint": "Find how Ari ran, and what happened.",
+      "proofAll": true,
+      "partNote": "Good. Now find what happened."
+     },
+     "proofAll": true,
+     "partNote": "Good. Now find what went wrong when he read fast."
     },
     {
      "q": "What is the lesson of this story?",
@@ -608,7 +599,6 @@
      "answer": "Slow down and try again.",
      "proof": [
       "“Go slow,” said Naftali.",
-      "Dovid did.",
       "Every word was right!"
      ],
      "pickHint": "What did Dovid do the second time? How did it end?",
@@ -627,11 +617,15 @@
       ],
       "answer": "Listen to good help, and try again.",
       "proof": [
-       "Moshe did.",
+       "“Make the bottom big,” said Zeidy.",
        "Now it stands!"
       ],
-      "hint": "What did Moshe do after Zeidy spoke? How did it end?"
-     }
+      "hint": "What did Moshe do after Zeidy spoke? How did it end?",
+      "proofAll": true,
+      "partNote": "Good. Now find how it ended."
+     },
+     "proofAll": true,
+     "partNote": "Good. Now find how it ended."
     }
    ]
   },
@@ -643,37 +637,68 @@
    "title": "Last story. You do it alone!",
    "unseen": true,
    "pic": "core-f-l0301-today",
-   "alt": "A boy cuts a blank paper card in half while a pet rabbit watches from a basket.",
+   "alt": "A boy cuts a blank paper in half while a pet rabbit watches from a basket.",
    "picAfter": true,
-   "text": "Dov had no paper for a card. Shmuli cut his paper in half. “Now we both have one!” he said.",
+   "text": "Dov had no paper. Shmuli had a red paper. He cut it in half. “Now we both have one!”",
    "asks": [
     {
      "q": "What is the trouble in this story?",
      "choices": [
-      "Dov can't make a card.",
+      "Dov has no paper to use.",
       "Shmuli cuts Dov's paper in half.",
-      "Shmuli has no paper for a card."
+      "Shmuli has no paper to use."
      ],
-     "answer": "Dov can't make a card.",
+     "answer": "Dov has no paper to use.",
      "proof": [
-      "Dov had no paper for a card."
+      "Dov had no paper."
      ],
      "slot": "first",
      "icon": "when",
      "label": "Trouble:"
     },
     {
+     "q": "How does the story end?",
+     "choices": [
+      "Both boys have paper to use.",
+      "Dov gets all of the red paper.",
+      "Shmuli keeps all of the paper."
+     ],
+     "answer": "Both boys have paper to use.",
+     "proof": [
+      "“Now we both have one!”"
+     ],
+     "slot": "end",
+     "icon": "what",
+     "label": "End:"
+    },
+    {
+     "q": "Which part is a small part you can skip?",
+     "choices": [
+      "That the paper was red",
+      "That Dov had no paper",
+      "That Shmuli cut it in half"
+     ],
+     "answer": "That the paper was red",
+     "proof": [
+      "Shmuli had a red paper."
+     ],
+     "slot": "detail",
+     "icon": "glass",
+     "label": "Skip:"
+    },
+    {
      "q": "What does this story teach us?",
      "choices": [
       "Share with a friend.",
       "Cut every paper in half.",
-      "Always keep paper for a card."
+      "Always keep your red paper."
      ],
      "answer": "Share with a friend.",
      "proof": [
-      "Shmuli cut his paper in half.",
-      "Now we both have one!"
+      "He cut it in half.",
+      "“Now we both have one!”"
      ],
+     "proofAll": true,
      "slot": "lesson",
      "icon": "who",
      "label": "Lesson:"
@@ -693,7 +718,7 @@
   "pic": "core-w13-findit-today",
   "alt": "Two boys find a picture of a red bird in a library book.",
   "picAfter": true,
-  "text": "What bird was it? Chaim looked in three books. Nothing! “One more,” he said. There it was: a cardinal!",
+  "text": "Chaim looked up a bird. He looked in three books. Nothing! He looked in one more. There it was!",
   "asks": [
    {
     "q": "What goes wrong in the middle?",
@@ -704,12 +729,30 @@
     ],
     "answer": "He can't find the bird's name.",
     "proof": [
-     "Chaim looked in three books.",
+     "He looked in three books.",
      "Nothing!"
     ],
+    "proofAll": true,
     "slot": "then",
     "icon": "what",
     "label": "Then:"
+   },
+   {
+    "q": "How does the story end?",
+    "choices": [
+     "He finds the bird in the last book.",
+     "He finds nothing and stops looking.",
+     "He finds the bird in the first book."
+    ],
+    "answer": "He finds the bird in the last book.",
+    "proof": [
+     "He looked in one more.",
+     "There it was!"
+    ],
+    "proofAll": true,
+    "slot": "end",
+    "icon": "when",
+    "label": "End:"
    },
    {
     "q": "What is the lesson?",
@@ -720,9 +763,10 @@
     ],
     "answer": "Don't give up. Try one more time.",
     "proof": [
-     "One more,",
-     "There it was:"
+     "He looked in three books.",
+     "He looked in one more."
     ],
+    "proofAll": true,
     "slot": "lesson",
     "icon": "who",
     "label": "Lesson:"
@@ -900,7 +944,8 @@
    "v2: twins on all 12 practice asks; two twins scenes; a because scene (the lesson + Dov's we will help you).",
    "v2: wrong choices now about things on their own page; right choice no longer the longest in most asks; hook cut to 19 words.",
    "v2: new, last and tomorrow stories cut to at most 20 words.",
-   "15 Dec 2026 Grade 2 review: every must-fix applied."
+   "15 Dec 2026 Grade 2 review: every must-fix applied.",
+   "15 Dec 2026 must-fix pass: ending rewritten, proofAll on two-part proofs, text-based wrong choices, last case covers order and small part, hard words swapped."
   ]
  }
 }

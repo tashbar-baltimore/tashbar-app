@@ -4,7 +4,7 @@
  "NOTE": "DRAFT of the new Unit 1 mystery for T-0001 (audit 2026-12-14, Part C). Not playable until its pictures (order G2-CUP, docs/art-orders/G2-CUPCAKE.md) arrive. Every word is in the Grade 2 Unit 1 decoding (Grade 1 patterns plus open/closed syllables, ro-bot words and silent e in long words) or is a common sight word; no air/are/ear, aw/au/al, ew/ue/ui, -le, -dge or -tch words. At most 20 words a page and 8 words a sentence.",
  "meta": {
   "jobId": "T-0001",
-  "version": 6,
+  "version": 7,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L03.05",
@@ -57,16 +57,20 @@
    "order": "G2-CUP",
    "alt": "Abba, Eli and Shmuli smile at a plate of pink and green cupcakes. A white bunny peeks up.",
    "title": "The Pink Cupcake",
-   "say": "A cupcake is missing. Who took it? A good detective finds who, what, where and when.",
+   "say": "A cupcake is missing. Who took it? A good reader finds who, what, where and when.",
    "button": "Open the case"
   },
   {
    "type": "tip",
-   "say": "How a detective reads",
+   "say": "How a good reader reads",
    "rows": [
     {
      "slot": "who",
-     "say": "Who is a person. He points back to a name. It points back to a thing."
+     "say": "Who is a person. He points back to a name."
+    },
+    {
+     "slot": "what",
+     "say": "What is a thing. It points back to a thing."
     },
     {
      "slot": "where",
@@ -198,18 +202,18 @@
    "pic": "g2-cup-p4",
    "order": "G2-CUP",
    "alt": "Shmuli sits on a round rug, reading a book. Eli peeks in at the door.",
-   "text": "Eli went into the den. Shmuli sat on the rug. He was reading a book.",
+   "text": "Eli went into the den. Shmuli sat down. He sat on the rug. He read a book.",
    "ask": {
-    "q": "Where was Shmuli?",
+    "q": "Where did Shmuli sit?",
     "answer": "on the rug",
-    "hint": "Where is a place. Find the words that tell where Shmuli sat.",
-    "showWhy": "Shmuli sat on the rug. That is a place.",
-    "kind": "where",
+    "hint": "He points back to a name. Look for the place where he sat.",
+    "showWhy": "Shmuli sat down. He sat on the rug. He is Shmuli.",
+    "kind": "where + he, two sentences",
     "twin": {
-     "text": "Sam had a hat. He sat on the deck with his dog.",
+     "text": "Sam had a dog. He sat down. He sat on the deck.",
      "q": "Where did Sam sit?",
      "answer": "on the deck",
-     "hint": "Where is a place. Find the place words."
+     "hint": "He points back to a name. Look for the place where he sat."
     }
    },
    "picAfter": true
@@ -218,7 +222,7 @@
    "type": "page",
    "pic": "g2-cup-p5",
    "order": "G2-CUP",
-   "alt": "Shmuli shrugs and talks to Eli on the sofa.",
+   "alt": "Shmuli shrugs and talks to Eli on the rug.",
    "text": "“Did you take a cupcake?” asked Eli. “Not me,” said Shmuli. “I only like the green ones.”",
    "ask": {
     "q": "What kind of cupcake does Shmuli like?",
@@ -343,17 +347,17 @@
    "alt": "Abba holds the pink cupcake and points down the hall. Eli and Shmuli smile.",
    "text": "“It is for Zeidy,” said Abba. “He is sick in bed. Pink is his best!”",
    "ask": {
-    "q": "Who is the pink cupcake for?",
+    "q": "Who is sick in bed?",
     "answer": "Zeidy",
     "also": [],
-    "hint": "Who is it for? Look at what Abba says.",
-    "showWhy": "Abba says, “It is for Zeidy.” He is sick, and pink is his best.",
-    "kind": "who, other words",
+    "hint": "He points back to a name. Who is Abba talking about?",
+    "showWhy": "Abba says the cupcake is for Zeidy. Then he says, “He is sick.” He is Zeidy.",
+    "kind": "who + he, other words",
     "twin": {
      "text": "“This hot dish is for Gad,” said Ima. “He is sick.”",
-     "q": "Who is the hot dish for?",
+     "q": "Who is sick?",
      "answer": "Gad",
-     "hint": "Who is it for? Look at what Ima says."
+     "hint": "He points back to a name. Who is Ima talking about?"
     }
    }
   },
@@ -402,17 +406,17 @@
    ],
    "proofs": [
     {
-     "t": "“It is for Zeidy,” said Abba.",
+     "t": "On it was the pink cupcake!",
      "ok": true,
-     "why": "Abba says the cupcake is for Zeidy."
+     "why": "The plate was in Abba's hand. The pink cupcake was on it."
     },
     {
      "t": "He had pink on his nose!",
      "why": "That tells about Hop’s nose. It does not say who has the cupcake."
     },
     {
-     "t": "He was reading a book.",
-     "why": "That is about Shmuli, not the cupcake."
+     "t": "“It is for Zeidy,” said Abba.",
+     "why": "That tells who it is for. It does not say who has it."
     }
    ]
   },
@@ -487,6 +491,28 @@
      "kind": "who + he"
     },
     {
+     "q": "What did Zev let go up?",
+     "answer": "a kite",
+     "also": [
+      "kite"
+     ],
+     "slot": "what",
+     "icon": "what",
+     "label": "What?",
+     "kind": "what + it"
+    },
+    {
+     "q": "Where did Dov and Zev run?",
+     "answer": "to the pond",
+     "also": [
+      "pond"
+     ],
+     "slot": "where",
+     "icon": "where",
+     "label": "Where?",
+     "kind": "where, other words"
+    },
+    {
      "q": "When did Zev fly his kite?",
      "answer": "Sunday",
      "slot": "when",
@@ -509,8 +535,8 @@
  "nextDay": {
   "title": "Tomorrow's case",
   "unseen": true,
-  "pic": "core-f-l0304b-today",
-  "alt": "A boy with glasses at a sunny table with juice, a bowl of fruit, a blue cup and a toy boat.",
+  "pic": "brown-cardboard-box",
+  "alt": "A plain brown cardboard box.",
   "picAfter": true,
   "text": "Eli made a boat from a box. He set it in the tub. It did not sink!",
   "asks": [
@@ -612,7 +638,8 @@
    "Hints no longer give a word of the answer; tip examples are not answers.",
    "Shmuli hint fixed; tip says he = name, it = thing.",
    "Because tile reason rules it out by the text.",
-   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied."
+   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
+   "15 Dec 2026 must-fix pass: last case covers who/what/where/when; build-it proof fixed; scenes 7 and 13 need he; tip has what; alts true."
   ]
  }
 }

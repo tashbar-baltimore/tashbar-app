@@ -745,26 +745,154 @@
   "g1_skill": 4,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
-  "g4_clearWords": 4,
+  "g4_clearWords": 3,
   "g5_noConfusion": 3,
   "g6_flow": 4,
-  "g7_realTeaching": 4,
+  "g7_realTeaching": 3,
   "g8_fairContent": 3,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 4,
-  "scoredBy": "fresh reviewer (re-check)",
-  "scoredVersion": 2,
-  "date": "2026-12-14",
-  "notes": {
-   "g5_noConfusion": "Cloud picture moved off the rules page; Reb Akiva named in the page title; breeze question reworded. Still: rules page text starts 'He held up a second finger' with no rule one; the cap page starts 'It was not just any cap' with no cap introduced; 'Mr. Bloom' text unchanged so the 'Mr.' sentence split likely remains.",
-   "g8_fairContent": "Wrong choice 'He holds up two fingers' is still there (silly). 'Kept the rain off his head' and 'his brother helped him practice' are not in the story."
-  },
-  "wrongAnswers": [],
-  "mustFix": [
-   "Rules page: introduce rule one or say 'He held up one finger' first"
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "wrongAnswers": [
+   "Scene 5 'What was the weather when the day began?': answer 'Calm and clear' says 'calm', but the text never mentions wind or calm."
   ],
+  "proofCheck": [
+   {
+    "q": "Was Leib right?",
+    "ok": "no",
+    "note": "The text never says there were four fish at first, so 'All four fish were swimming' does not show nothing happened."
+   },
+   {
+    "q": "What kind of boy is Avrumi?",
+    "ok": "yes"
+   },
+   {
+    "q": "What kind of boy is Ezra?",
+    "ok": "yes"
+   },
+   {
+    "q": "What was the weather when the day began?",
+    "ok": "no",
+    "note": "'Small clouds.' alone does not show 'calm and clear'; calm is never in the text."
+   },
+   {
+    "q": "What was the weather when the day began?",
+    "ok": "yes"
+   },
+   {
+    "q": "How can a hiker tell he is still on the right path?",
+    "ok": "no",
+    "note": "'Follow the blue marks.' is a rule, not proof that seeing paint means he is on the path."
+   },
+   {
+    "q": "How can a swimmer tell he is still safe?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Avrumi's map show about him?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the snacks show about Pinny?",
+    "ok": "yes"
+   },
+   {
+    "q": "What warned Avrumi that a storm was on its way?",
+    "ok": "yes"
+   },
+   {
+    "q": "What warned Gedalya that the ice was not safe?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did Reb Akiva feel when the cool breeze came?",
+    "ok": "no",
+    "note": "'He stopped smiling.', 'Packs on', 'We are not going to Eagle Rock' and the whistle line each alone do not show worry; the pair (face changed + sending them back) does."
+   },
+   {
+    "q": "How did Abba feel about the letter?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did Tzvi Hirsch say the bracha so loudly?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did Meir hum in the dark?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why might the cap matter so much to Tzvi Hirsch?",
+    "ok": "no",
+    "note": "'It was red, with a gold letter G ...' says nothing about family."
+   },
+   {
+    "q": "Why does the spoon matter to Leib?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does this fit what you already know about Tzvi Hirsch?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does this fit what you know about Yehuda?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did Shimon feel about the work outside?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did Mendy feel about helping Zeidy?",
+    "ok": "yes"
+   },
+   {
+    "q": "What made Shimon carry his shovel to the neighbor's house?",
+    "ok": "yes"
+   },
+   {
+    "q": "What made Ari pick up the box?",
+    "ok": "yes"
+   },
+   {
+    "q": "Did Yossi get ready for the contest?",
+    "ok": "yes"
+   },
+   {
+    "q": "Was the word an easy one for Yossi?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did Yossi's family in the crowd react to the judge's nod?",
+    "ok": "yes"
+   },
+   {
+    "q": "Was the job hard work for Meir?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did Meir feel when the walls were finally up?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 5: answer 'Calm and clear' is not in the text (no wind mentioned). Change to 'Clear, with a few small clouds'. Wrong choices 'Gray and rainy' and 'Windy and cold' are never in the text: use sky words from the story.",
+   "Scene 2 review: add 'Abba counted: four fish, the same as this morning.' to the text, or move the proof to a sentence that shows the fish are all there.",
+   "Scene 9: make proofAll: ('face changed'/'stopped smiling') + ('Packs on'/'not going to Eagle Rock'). Remove the whistle sentence and single-sentence keys. Wrong choice 'Glad to go back early' is silly.",
+   "Scene 6: wrong choice 'Blow the whistle three times.' is an instruction, not a way to tell the path; replace with a real misreading. Key proof 'Follow the blue marks.' alone does not show he is not lost.",
+   "Scene 11: remove the 'red cap with a gold G' sentence from the key.",
+   "Last case Q1 'his brother helped him practice' and 'too nervous to practice', Q3 'nervous he would miss', Q2 'He did not know it at all': invented or silly. Use choices built from the text.",
+   "Last case and tomorrow never ask him to tell 'the text says it' from 'I figure it out', which is the core of the I can. Add one question that asks which one a line is, and why."
+  ],
+  "shouldFix": [
+   "Scene 8 text is about 110 words (Grade 4 about 90).",
+   "Twin for scene 6 and many twins give the trait outright (too easy)."
+  ],
+  "notes": "Good compare-and-prove flow, but one answer rests on a word the text lacks, several keys accept single sentences that do not prove, and the last case does not test outright vs inferred. Rebbe: bracha on thunder, Shabbos afternoon, sukkah, cholent, davening.",
   "fixedAfterScoring": [
    "\"He holds up two fingers\" replaced by \"Blow the whistle three times.\" (true, but for trouble).",
    "Cap page has a title naming the cap; \"Mr.\" no longer splits a sentence in the player.",

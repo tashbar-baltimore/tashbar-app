@@ -693,23 +693,18 @@
   "g1_skill": 4,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
-  "g4_clearWords": 3,
-  "g5_noConfusion": 3,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 3,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 2,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 3,
   "date": "2026-12-15",
-  "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 5 (the bus coughed up the hill), 10 twins with two twins scenes, a build-the-because scene (how the tone turns), a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest in most questions.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
-  ],
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -750,8 +745,7 @@
    },
    {
     "q": "Ash falls like gray snow on towns. What mood does gray snow give?",
-    "ok": "no",
-    "note": "'block the sun' shows gloomy only; nothing in the proof shows 'quiet' or 'soft'."
+    "ok": "yes"
    },
    {
     "q": "Smoke hung like a dirty blanket. What mood does that give?",
@@ -759,8 +753,7 @@
    },
    {
     "q": "Hot ash and gas raced down and buried the town. What tone do raced and buried set?",
-    "ok": "no",
-    "note": "First proof (loaves burned black) does not show fast; 'in a single day.' is a fragment that shows fast but not frightening. Key the whole sentence 'Hot ash and gas raced down its sides and buried ... in a single day.'"
+    "ok": "yes"
    },
    {
     "q": "What tone do raced and swallowed set?",
@@ -776,15 +769,10 @@
    },
    {
     "q": "Mountains Breathe Fire, or The Earth Has a Pressure Valve. How does Benny’s headline feel different?",
-    "ok": "no",
-    "note": "Neither proof sentence mentions a valve or pressure being let out; it shows scientists warn people, not that the headline feels calmer."
-   },
-   {
-    "q": "How does Gavriel’s headline feel different from Ari’s?",
     "ok": "yes"
    },
    {
-    "q": "How does the tone of the volcano article change? Say it with proof.",
+    "q": "How does Gavriel’s headline feel different from Ari’s?",
     "ok": "yes"
    },
    {
@@ -805,17 +793,19 @@
    },
    {
     "q": "Why does the writer say the garden drank the rain?",
-    "ok": "no",
-    "note": "'the clouds finally opened' does not show the ground soaked up the water; the line that shows it is 'Zeidy's thirsty garden drank the rain.'"
+    "ok": "yes"
    },
    {
     "q": "What tone do drank and smiled set?",
     "ok": "yes"
    },
    {
-    "q": "Which line would make the rain feel scary instead?",
-    "ok": "no",
-    "note": "The proof is the original line, which proves nothing. A boy who did not read picks 'attacked' by the word alone."
+    "q": "The garden part is happy and relieved. Which line keeps that tone?",
+    "ok": "yes"
+   },
+   {
+    "q": "Where does the tone turn?",
+    "ok": "yes"
    },
    {
     "q": "Why crept, and not walked?",
@@ -827,20 +817,21 @@
    }
   ],
   "mustFix": [
-   "Check Q3 ('Which line would make the rain feel scary instead?'): a boy who never read the story gets it right, because only 'attacked' is a scary word. Rewrite so all three are word-swaps with different feelings (e.g. 'The rain pounded / drizzled / danced on the garden') and ask which one fits the happy tone of THIS story, keyed to 'the clouds finally opened' and 'thirsty'.",
-   "The last case and tomorrow never test where the tone turns, a named part of the 'I can'. Add a 'turn' sentence ('But then ...') to the check text and a question on it.",
-   "Tomorrow Q2: the words 'asleep and whispered' are in the question and the three tones are quiet / loud / busy, so no reading is needed. Add a word that pulls the other way (the stairs 'creaked', he 'crept') and make a wrong choice 'quiet and creepy' versus 'quiet and peaceful', keyed to the text. Q1 wrong choices ('ran down fast', 'fell down the stairs') are silly; use 'He moved carefully, afraid of falling'.",
-   "Scene 8 Q (gray snow): answer claims 'quiet' with no support. Change answer to 'Gloomy: the ash blocks the sun' and key 'ash clouds that block the sun'.",
-   "Scene 9 proof key: replace 'loaves of bread burned black...' and the fragment 'in a single day.' with the full sentence 'Hot ash and gas raced down its sides and buried the Roman town of Pompeii in a single day.'",
-   "Scene 11 Q (Benny's headline): key a sentence that shows a valve lets pressure out. Add one line in the text ('A volcano is a valve: it lets the pressure out.') and key it, or ask a different question.",
-   "Check Q1 (garden drank): key 'Zeidy's thirsty garden drank the rain.' and drop 'soaked up the water fast' ('fast' is not in the text) for 'The dry garden took in the water.'",
-   "Scenes 6 and twin: third choice 'They feel the same' is a lazy filler no one would pick; replace with a tempting one ('Ooze feels slow, but it is just as scary')."
+   "nextDay: both items test word feeling and tone but not where the tone turns; add 'Something moved in the dark kitchen: where does the tone turn?' so tomorrow covers every part.",
+   "Tomorrow's picture (stairs into an attic with a flashlight) is not in the text (the boy goes down to the kitchen, no flashlight); use a fitting picture or change the text.",
+   "Silly choices to replace: 'It stayed inside the bottle' (scene 4), 'The clock was broken, just like Abba's car' (case), 'Calm and cozy' and 'Excited' (case Q2), 'It is scared of the little bird' (scene 5 twin)."
   ],
   "shouldFix": [
-   "Scene 6 picture shows runny lava and the hook says 'Lava can ooze or explode': both give the answer to the ooze question early; show the picture after the answer.",
-   "Scene 7 answer says 'Every tree was knocked flat' but the text says 'flattened forests for miles'; say 'Whole forests were knocked flat'. Scene 8's second paragraph (lava temperatures) is never used; cut it.",
-   "Case tone twin (kettle): 'The kettle was hurt and crying' is silly."
+   "Scene 10 picture (olive harvest, sunny) shows the 'hope' before he answers: use picAfter.",
+   "Scene 11 choice 'No different: both about fire' is not tempting.",
+   "Tomorrow Q1: 'carefully, afraid of falling' overlaps 'slowly and quietly'.",
+   "Kodesh touches for a rebbe: Scene 3 sukkah storm only: no halacha, fine."
   ],
-  "notes": "Good topic and a clear 'what feeling / what tone' ladder step; the last case is the weak part (a trivial question, no turn)."
+  "notes": "Best sequenced of the set: strong-word moves, tone, then a real turn on 'Yet'; science facts are right. Check covers all parts; tomorrow misses the turn.",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 5 (the bus coughed up the hill), 10 twins with two twins scenes, a build-the-because scene (how the tone turns), a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest in most questions.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
+  ]
  }
 }
