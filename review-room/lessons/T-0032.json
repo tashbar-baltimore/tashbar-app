@@ -202,13 +202,14 @@
     "choices": [
      "Problem and solution: a danger, and how to avoid it",
      "Time order: the story of one hiker's desert trip, start to end",
-     "Compare: American rules and Israeli rules"
+     "Compare: a calm riverbed and a rising river"
     ],
     "answer": "Problem and solution: a danger, and how to avoid it",
     "proof": [
-     "There are smart rules for staying safe."
+     "There are smart rules for staying safe.",
+     "Even water that looks shallow can knock a grown man off his feet or carry a car away."
     ],
-    "pickHint": "The danger is the flash flood. What does this part give for it?",
+    "pickHint": "What could go wrong near water? What does this part give for it?",
     "hint": "Every line after the first gives a rule. What are all the rules for?",
     "kind": "structure: problem and solution",
     "twin": {
@@ -234,7 +235,7 @@
    "alt": "A painted map of Eretz Yisroel from above, with the sea on the left and desert hills in the south.",
    "text": "Look at a map of Israel. The whole bottom part, shaped a bit like a triangle, is the Negev desert. It covers more than half of the country's land. The Negev gets very little rain, and its summers are long and hot. Long ago, many people thought almost nothing could grow there. Today, the Negev is full of farms, thanks to clever ideas that help farmers use every drop of water.",
    "ask": {
-    "q": "Farming in the Negev starts like this. What plan is the article built on?",
+    "q": "Farming in the Negev starts like this. What plan is this part built on?",
     "choices": [
      "Compare: the Negev and the rest of the world",
      "Time order: a farmer's day in the Negev from morning to night",
@@ -281,13 +282,12 @@
     "choices": [
      "Time order: the steps to build a sprinkler",
      "Compare: two ways to water a field",
-     "Cause and effect: why the Negev is so hot"
+     "Cause and effect: why the fields need so much water"
     ],
     "answer": "Compare: two ways to water a field",
     "proof": [
      "Drip irrigation is different."
     ],
-    "pickHint": "Two ways of watering are side by side here. Which clue word shows it?",
     "hint": "Look for a clue word that shows two things set side by side.",
     "kind": "structure: compare (clue: different)",
     "twin": {
@@ -321,11 +321,12 @@
     "answer": "Time order: how a small find grew over the years",
     "proof": [
      "Many years ago,",
+     "In the 1960s,",
      "Years later,",
      "Today,"
     ],
     "proofAll": true,
-    "partNote": "That is one time clue. Find the others.",
+    "partNote": "There are four time clues. Find them all.",
     "pickHint": "Look at how the sentences start. Do they tell when?",
     "hint": "Look at the start of each sentence. Tap every clue that tells when.",
     "kind": "structure: time order (three clues)",
@@ -392,7 +393,7 @@
    "alt": "A camel with one hump standing on the sand in the desert.",
    "text": "The camel's hump is not a water tank. Many people think it is, but that is a mistake. The hump is really a big lump of fat. When food is hard to find, the camel's body uses the fat for energy. As the fat gets used up, the hump grows smaller. It can even flop over to one side! When the camel eats well again, the hump fills back up. Keeping its fat in one spot also helps the rest of the camel's body stay cooler.",
    "ask": {
-    "q": "This paragraph has the word but. Is it built as a compare?",
+    "q": "This paragraph has the word but. Is most of it built as a compare?",
     "choices": [
      "Yes. It compares two camels.",
      "No. Most of it explains how the hump changes size.",
@@ -680,7 +681,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, hints that teach the move instead of pointing at the proof."
+   "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, hints that teach the move instead of pointing at the proof.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }

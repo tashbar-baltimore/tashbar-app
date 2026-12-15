@@ -97,7 +97,7 @@
    "pic": "t2c-turtle-head-in-pond",
    "picAfter": true,
    "alt": "A turtle pokes its head out of calm gray pond water.",
-   "text": "# What Turtles Eat\n\nIn summer, a pond turtle swims in the sun. It eats bugs and plants.\n\n# Turtles in Winter\n\nWhen the pond gets cold, the turtle digs into the mud. It rests there until spring.",
+   "text": "# What Turtles Eat\n\nIn summer, a turtle swims in the pond. It eats bugs and plants.\n\n# Turtles in Winter\n\nIn winter, the turtle digs into the mud. It rests there until spring.",
    "ask": {
     "q": "Where does the turtle stay in winter? Use the headings.",
     "choices": [
@@ -107,11 +107,11 @@
     ],
     "answer": "Down in the mud",
     "proof": [
-     "When the pond gets cold, the turtle digs into the mud."
+     "In winter, the turtle digs into the mud."
     ],
     "pickHint": "Find the heading about winter first. Then read under it.",
     "hint": "Skip the part about food. Read the part whose heading says winter.",
-    "showWhy": "Under Turtles in Winter, it says the turtle digs into the mud and rests.",
+    "showWhy": "Under Turtles in Winter, it says the turtle digs into the mud.",
     "kind": "review: use headings to find a fact fast (Grade 2)"
    }
   },
@@ -160,7 +160,7 @@
     "proof": [
      "Why does this happen?"
     ],
-    "pickHint": "Look at the very last line. What kind of sentence is it?",
+    "pickHint": "Look at the very last line. How does it end?",
     "hint": "Think about what the rest of the article does. What does the opening set up?",
     "kind": "how the opening links to the rest",
     "twin": {
@@ -392,9 +392,11 @@
      ],
      "answer": "The start, where the garden is called a farm",
      "proof": [
+      "At the start, Rebbi said it was like a tiny farm.",
       "At the end of summer, our tiny farm gave a big basket of food."
      ],
-     "hint": "Where did you first read about a farm?"
+     "hint": "Where did you first read about a farm?",
+     "proofAll": true
     }
    }
   },
@@ -417,7 +419,7 @@
     },
     {
      "t": "The sun turns them yellow",
-     "why": "The sun helps the leaf make green, not yellow."
+     "why": "The page says the colors were hiding all summer."
     }
    ],
    "proofs": [
@@ -690,7 +692,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, balanced answer lengths, hints that teach the move instead of pointing at the proof."
+   "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, balanced answer lengths, hints that teach the move instead of pointing at the proof.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }

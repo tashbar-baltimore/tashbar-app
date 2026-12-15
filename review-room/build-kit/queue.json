@@ -1522,7 +1522,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "Whose View? Mine, the narrator's, or theirs",
-   "status": "in progress (lane-u5)",
+   "status": "done (reviewed, live in pov)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 5
   },
@@ -1531,7 +1531,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "Who's Telling? One rescue, two tellers",
-   "status": "in progress (lane-u5)",
+   "status": "done (reviewed, live in pov)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 5
   },
@@ -1540,7 +1540,7 @@
    "kind": "upgrade",
    "grade": "5",
    "title": "The Narrator's View: the captain tells the storm",
-   "status": "in progress (lane-u5)",
+   "status": "done (reviewed, live in pov)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 5
   },
@@ -1549,7 +1549,7 @@
    "kind": "upgrade",
    "grade": "6",
    "title": "Witness File: how the author builds Chaim's point of view",
-   "status": "in progress (lane-u5)",
+   "status": "done (reviewed, live in pov)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 5
   },
@@ -1558,7 +1558,7 @@
    "kind": "upgrade",
    "grade": "7",
    "title": "Whose View? Two brothers and Zeidy's house",
-   "status": "queued",
+   "status": "done (reviewed, live in pov)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 6
   },
@@ -1567,7 +1567,7 @@
    "kind": "upgrade",
    "grade": "8",
    "title": "Dramatic Irony: the play called Thursday",
-   "status": "queued",
+   "status": "done (reviewed, live in pov)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 6
   },
@@ -1585,7 +1585,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "How the parts link: Why Do Leaves Change Color?",
-   "status": "queued",
+   "status": "done (reviewed, live in struct)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 6
   },
@@ -1594,7 +1594,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "Pick the plan: Desert blueprints",
-   "status": "queued",
+   "status": "done (reviewed, live in struct)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 6
   },
@@ -1612,7 +1612,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "Two Texts, One Owl: compare two texts on one topic",
-   "status": "queued",
+   "status": "in progress (lane-u7)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 7
   },
@@ -1621,7 +1621,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "Two Accounts, One Flight: firsthand and secondhand",
-   "status": "queued",
+   "status": "in progress (lane-u7)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 7
   },
@@ -1639,7 +1639,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "Literal or Not: words that mean what they say, and words that paint a picture",
-   "status": "queued",
+   "status": "in progress (lane-u7)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 7
   },
@@ -1648,7 +1648,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "Similes and Metaphors: what picture words mean in a poem",
-   "status": "queued",
+   "status": "in progress (lane-u7)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 7
   },

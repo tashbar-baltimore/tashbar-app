@@ -1,0 +1,125 @@
+{
+ "job": "T-0038",
+ "file": "lessons/T-0038.json",
+ "subject": "Reading",
+ "grade": 3,
+ "unit": "Grade 3 · Reading to learn",
+ "kind": "Story Case",
+ "title": "Two Texts, One Owl: compare two texts on one topic",
+ "from1": "New for 2.0 (1.0 has no Grade 3 lesson for this)",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "summary": "Grade 3 step of the comparing ladder (RI.3.9). He reads two short science texts about barn owls, finds the most important point of each, a key detail only one gives, and what both tell, and proves each with the words. Then a moon pair with help, a beaver pair alone, and tomorrow's pine-tree pair.",
+ "changes": [
+  "New lesson: 1.0 has no Grade 3 lesson that compares two texts on one topic.",
+  "Two short nonfiction texts (about 420 words in all, with the pairs).",
+  "Main-point choices include a too-small fact and the other text's point as traps.",
+  "An unseen check and a next-day check.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 2 page (two versions of a kite story: what is not the same; kite picture shown after he answers).",
+  "v2: every practice question (8) has a twin, a new short text he does alone after two misses (puffins, squirrels, bats, tadpoles, camels, ants, falling leaves, whales); two twins scenes (after the owl texts, and after the moon case).",
+  "v2: a build-the-because scene before the solved screen: what Text 2 adds (the owl hunts by sound), with \"It uses its ears.\" as proof.",
+  "v2: hook cut to 20 words or fewer; a hint that quoted the proof now teaches the move; wrong choices rewritten to be about things on the page and lengthened so the right choice is not the longest most of the time."
+ ],
+ "kept": [
+  "The Grade 3 main-idea language from 1.0 (most important point, key details).",
+  "Library pictures, including the owl drawing made for a C45 passage and not used before."
+ ],
+ "open": [
+  "All texts were written for this lesson (source: original); the library has no Grade 3 pair on one topic. Reviewer: check facts and fairness.",
+  "Picture order core-g3-owl-ears (an owl face gathering sound).",
+  "Two pages use a moon-and-trees photo and an owl drawing as loose fits."
+ ],
+ "before": {
+  "teach": {
+   "text": "1.0 has no Grade 3 lesson that compares two texts on one topic.",
+   "note": "1.0 has no lesson for this skill in this grade."
+  },
+  "practice": {
+   "text": "No 1.0 lesson.",
+   "note": "1.0 has no lesson for this skill in this grade."
+  },
+  "miss": {
+   "text": "No 1.0 lesson.",
+   "note": "1.0 has no lesson for this skill in this grade."
+  },
+  "check": {
+   "text": "No 1.0 lesson.",
+   "note": "1.0 has no lesson for this skill in this grade."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0038-after-teach.png",
+   "note": "Watch me, once: two little bee texts, the main point of each, and what both tell."
+  },
+  "practice": {
+   "note": "Text 1, then Text 2: pick the main point or key detail, then tap the proving words."
+  },
+  "miss": {
+   "note": "A wrong pick gives a hint aimed at the trap: too small, or the other text's point."
+  },
+  "check": {
+   "img": "shots/T-0038-after-check.png",
+   "note": "An unseen beaver pair: the main point of each, and what both tell."
+  }
+ },
+ "audit": {
+  "verdict": "New lesson for a gap in 1.0. He compares the main points and key details of two short science texts and proves each with the words. Checker PASS; played through with no errors.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 3 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Not taught in Grade 3",
+     "Main point of each text, a detail only one gives, what both tell",
+     "Compare the most important points and key details in two texts on the same topic (RI.3.9)"
+    ],
+    [
+     "Reading",
+     "None",
+     "About 420 words of nonfiction",
+     "Grade 3 nonfiction read whole"
+    ],
+    [
+     "Proof",
+     "None",
+     "Pick, then tap; the both-tell ask needs a tap in each text",
+     "Refer to the text (RI.3.1)"
+    ],
+    [
+     "Traps",
+     "None",
+     "A too-small fact as the main point; one text's fact as both",
+     "Big point vs. small detail"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "The texts are short, but every main-point ask has a too-small fact and the other text's point as traps."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 15 minutes by the checker (416 words, 14 questions, teaching)."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 two versions (T-0037), G3 two texts on one topic (this), G4 firsthand and secondhand (T-0039)."
+    ]
+   }
+  ]
+ }
+}

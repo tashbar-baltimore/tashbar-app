@@ -4,15 +4,15 @@
  "NOTE": "Strand 6 'Comparing texts and arguments', Grade 3 step (new). He reads two short science texts about barn owls. He finds the most important point of each, a key detail only one of them gives, and what both tell. Then a pair about the moon with help, and a pair about beavers alone.",
  "meta": {
   "jobId": "T-0038",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
   "unit": "Grade 3 · Reading to learn",
   "pathPosition": "Grade 3 reading, after the Grade 3 main-idea lessons. New lesson: 1.0 has no Grade 3 lesson that compares two texts on one topic.",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
@@ -80,7 +80,7 @@
    "pic": "barn-owl",
    "alt": "A barn owl with a round white face.",
    "title": "Two Texts, One Owl",
-   "say": "Two writers wrote about the barn owl. Each one tells something the other leaves out. Read both, and put them together to learn more.",
+   "say": "Two writers wrote about the barn owl. Each tells something the other leaves out. Read both to learn more.",
    "button": "Open Text 1"
   },
   {
@@ -103,6 +103,31 @@
    "button": "Show me",
    "pic": "t2c-two-puzzle-pieces",
    "alt": "Two white puzzle pieces side by side on a red cloth."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 2",
+   "pic": "diamond-kite-in-sky",
+   "alt": "A striped kite with a long tail high in the sky.",
+   "picAfter": true,
+   "text": "Story 1: Sam has a red kite. The wind takes it up a tree.\n\nStory 2: Sam has a red kite. The wind takes it into the pond.",
+   "ask": {
+    "q": "What is not the same in the two stories?",
+    "choices": [
+     "Where the kite ends up",
+     "The color of Sam's kite",
+     "Who has the kite"
+    ],
+    "answer": "Where the kite ends up",
+    "proof": [
+     "The wind takes it up a tree.",
+     "The wind takes it into the pond."
+    ],
+    "pickHint": "Check each choice in both stories. Is it the same or not?",
+    "hint": "Read both stories. Find the part that changes.",
+    "showWhy": "In Story 1 the kite goes up a tree. In Story 2 it goes into the pond.",
+    "kind": "review: same and different in two versions of a story (Grade 2)"
+   }
   },
   {
    "type": "watch",
@@ -137,16 +162,30 @@
    "ask": {
     "q": "Where do barn owls often live?",
     "choices": [
-     "In old barns and hollow trees",
-     "Under the ground",
-     "Near the sea"
+     "In old buildings and holes in trees",
+     "Only in barns, as their name says",
+     "Out in the open, where they hunt at night"
     ],
-    "answer": "In old barns and hollow trees",
+    "answer": "In old buildings and holes in trees",
     "proof": [
      "often live in old barns, church towers and hollow trees"
     ],
-    "pickHint": "Their name is a clue.",
-    "hint": "Find the sentence that tells where they live."
+    "pickHint": "Read the whole list of places, not just the first one.",
+    "hint": "Find the sentence that tells where they live.",
+    "twin": {
+     "text": "The puffin is a small sea bird with a bright orange beak. Puffins often nest in holes on rocky cliffs by the sea. They dig the holes with their feet.",
+     "q": "Where do puffins often nest?",
+     "choices": [
+      "In small tunnels in the rocks",
+      "Out on the sea, where they swim",
+      "On top of the cliffs, in the open"
+     ],
+     "answer": "In small tunnels in the rocks",
+     "proof": [
+      "Puffins often nest in holes on rocky cliffs by the sea."
+     ],
+     "hint": "Find the sentence that tells where they nest. Read all of it."
+    }
    }
   },
   {
@@ -157,18 +196,33 @@
    "ask": {
     "q": "What is Text 1 mostly about?",
     "choices": [
-     "What barn owls are like: where they live and what they eat",
-     "How to build a barn",
-     "Why owls cough"
+     "Barn owls: their homes and their food",
+     "Pellets: the balls of fur and bones owls cough up",
+     "Farmers, who are glad the owls eat the mice"
     ],
-    "answer": "What barn owls are like: where they live and what they eat",
+    "answer": "Barn owls: their homes and their food",
     "proof": [
      "A barn owl eats mice and other small animals"
     ],
-    "pickHint": "One choice is too small: only one fact. One is not in the text at all. Which one covers both pages?",
-    "hint": "Find the sentence that tells what a barn owl eats.",
+    "pickHint": "Two choices are just one small fact. Which one covers both pages of Text 1?",
+    "hint": "Look at what each part of Text 1 tells. Pick the choice that covers all of it.",
     "slot": "t1",
-    "fill": "What owls are like"
+    "fill": "What owls are like",
+    "twin": {
+     "text": "Squirrels bury nuts in the fall. In winter, they dig them up to eat. Some nuts they forget. Those nuts can grow into new trees!",
+     "q": "What is this text mostly about?",
+     "choices": [
+      "How squirrels keep food for the cold months",
+      "The trees that grow from forgotten nuts",
+      "Why squirrels forget where the nuts are"
+     ],
+     "answer": "How squirrels keep food for the cold months",
+     "proof": [
+      "Squirrels bury nuts in the fall.",
+      "In winter, they dig them up to eat."
+     ],
+     "hint": "Which choice fits every sentence, not just one?"
+    }
    }
   },
   {
@@ -179,18 +233,32 @@
    "ask": {
     "q": "Text 2 is about the same bird. What is it mostly about?",
     "choices": [
-     "How a barn owl finds a mouse in the dark",
-     "Where barn owls live",
-     "What a pellet is"
+     "How an owl hunts by sound",
+     "Why the owl's face is shaped like a dish",
+     "How a barn owl sees well in a dark barn"
     ],
-    "answer": "How a barn owl finds a mouse in the dark",
+    "answer": "How an owl hunts by sound",
     "proof": [
      "It uses its ears"
     ],
     "pickHint": "Read the title of Text 2 again. Then read the answer to its question, How?",
     "hint": "Find how the owl catches a mouse it cannot see.",
     "slot": "t2",
-    "fill": "How owls hunt in the dark"
+    "fill": "How owls hunt in the dark",
+    "twin": {
+     "text": "How a Bat Finds Bugs\n\nA bat flies at night. It makes high squeaks. The squeaks bounce off a bug and come back to the bat's ears. Now the bat knows where the bug is.",
+     "q": "What is this text mostly about?",
+     "choices": [
+      "How a bat finds food by sound",
+      "How a bat sees bugs in the dark",
+      "Why bats fly only at night"
+     ],
+     "answer": "How a bat finds food by sound",
+     "proof": [
+      "The squeaks bounce off a bug and come back to the bat's ears."
+     ],
+     "hint": "Read the title. Then find how the bat answers it."
+    }
    }
   },
   {
@@ -201,16 +269,31 @@
    "ask": {
     "q": "Which key detail does only Text 2 give?",
     "choices": [
-     "The owl's ears are at two different heights.",
-     "Barn owls live in barns.",
-     "Barn owls eat mice."
+     "Its ears are not lined up.",
+     "Barn owls hunt mice at night.",
+     "A barn owl has a white, heart-shaped face."
     ],
-    "answer": "The owl's ears are at two different heights.",
+    "answer": "Its ears are not lined up.",
     "proof": [
-     "One is a little higher than the other"
+     "An owl's two ears are not at the same height.",
+     "One is a little higher than the other."
     ],
     "pickHint": "Two of these were in Text 1. Which one is new?",
-    "hint": "Find the sentence about the owl's two ears."
+    "hint": "Find what Text 2 says about the owl's ears. Was that in Text 1?",
+    "twin": {
+     "text": "Text 1: Frogs lay eggs in ponds. The eggs hatch into tadpoles.\n\nText 2: Tadpoles live in ponds. They grow legs, and their tails shrink. Then they hop out as frogs.",
+     "q": "Which key detail does only Text 2 give?",
+     "choices": [
+      "A tadpole's tail gets smaller.",
+      "Frogs lay their eggs in ponds.",
+      "Eggs hatch into tadpoles in the pond."
+     ],
+     "answer": "A tadpole's tail gets smaller.",
+     "proof": [
+      "They grow legs, and their tails shrink."
+     ],
+     "hint": "Check each choice. Is it in Text 1 too? Pick the one that is not."
+    }
    }
   },
   {
@@ -222,21 +305,80 @@
     "q": "What do BOTH texts tell?",
     "choices": [
      "Barn owls hunt in the dark.",
-     "Owls cough up pellets.",
-     "An owl's ears are at two heights."
+     "A barn owl's face is shaped like a heart.",
+     "A barn owl's face works like a dish."
     ],
     "answer": "Barn owls hunt in the dark.",
     "proof": [
      "hunts at night",
      "catch a mouse in a dark barn"
     ],
-    "pickHint": "Pellets are only in Text 1. Ears are only in Text 2. What is in both?",
+    "pickHint": "Check each choice in Text 1, then in Text 2. Which one is in both?",
     "hint": "Tap it in Text 1, then in Text 2.",
     "proofAll": true,
     "partNote": "Yes, Text 1 says it. Now find it in Text 2.",
     "slot": "both",
-    "fill": "Owls hunt in the dark"
+    "fill": "Owls hunt in the dark",
+    "twin": {
+     "text": "Text 1: Camels live in hot, dry places. They can walk for days without a drink.\n\nText 2: A camel's hump holds fat, not water. The fat helps a camel go a long time without food or water.",
+     "q": "What do BOTH texts tell?",
+     "choices": [
+      "They do not need much water.",
+      "A camel's hump is full of water.",
+      "Camels live in hot, dry places."
+     ],
+     "answer": "They do not need much water.",
+     "proof": [
+      [
+       "They can walk for days without a drink."
+      ],
+      [
+       "The fat helps a camel go a long time without food or water."
+      ]
+     ],
+     "proofAll": true,
+     "partNote": "Yes, Text 1 says it. Now find it in Text 2.",
+     "hint": "Find it in Text 1. Then look for the same idea in Text 2."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "t2c-barn-owl-heart-face",
+   "alt": "A barn owl's white, heart-shaped face with two dark eyes, up close.",
+   "q": "What does Text 2 add that Text 1 leaves out? Say it with proof.",
+   "answers": [
+    {
+     "t": "How the owl hunts by sound",
+     "ok": true
+    },
+    {
+     "t": "Where barn owls live",
+     "why": "Text 1 tells that. Text 2 does not."
+    },
+    {
+     "t": "That owls see well in the dark",
+     "why": "Text 2 says the owl catches a mouse it cannot see."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "It uses its ears.",
+     "ok": true,
+     "why": "Text 2 says the owl finds the mouse with its ears."
+    },
+    {
+     "t": "This ball is called a pellet.",
+     "why": "That is from Text 1, about what owls eat."
+    },
+    {
+     "t": "That is how they got their name.",
+     "why": "That is from Text 1, about where owls live."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -256,27 +398,43 @@
     {
      "q": "What is Text 1 mostly about?",
      "choices": [
-      "What the moon is like, and that people walked on it",
+      "Facts about the moon and a visit there",
       "How the moon gets its light",
-      "Why the sky is blue"
+      "The astronauts who walked on it in 1969"
      ],
-     "answer": "What the moon is like, and that people walked on it",
+     "answer": "Facts about the moon and a visit there",
      "proof": [
       "no air and no water",
       "astronauts walked on it"
      ],
-     "pickHint": "One choice is Text 2's point. One is in neither text.",
+     "pickHint": "One choice is Text 2's point. One is only one fact.",
      "hint": "Find what the moon does not have, or who walked on it.",
      "slot": "t1",
      "label": "Text 1",
-     "icon": "who"
+     "icon": "who",
+     "twin": {
+      "text": "Ants live in big groups. Some ants dig rooms under the ground. Others go out to find food and carry it home.",
+      "q": "What is this text mostly about?",
+      "choices": [
+       "Ants and the jobs they each do",
+       "The rooms ants dig under the ground",
+       "What ants like to eat best"
+      ],
+      "answer": "Ants and the jobs they each do",
+      "proof": [
+       "Ants live in big groups.",
+       "Some ants dig rooms under the ground.",
+       "Others go out to find food and carry it home."
+      ],
+      "hint": "Which choice fits all three sentences, not just one?"
+     }
     },
     {
      "q": "What is Text 2 mostly about?",
      "choices": [
       "Why the moon shines and seems to change shape",
-      "Astronauts on the moon",
-      "What the moon is made of"
+      "How the moon makes its own bright light",
+      "The trip the moon takes around the earth each month"
      ],
      "answer": "Why the moon shines and seems to change shape",
      "proof": [
@@ -286,7 +444,22 @@
      "hint": "Find where the moon's light comes from.",
      "slot": "t2",
      "label": "Text 2",
-     "icon": "what"
+     "icon": "what",
+     "twin": {
+      "text": "Why Leaves Fall\n\nIn the fall, days get short and cold. Trees stop feeding their leaves. The leaves dry up and drop off.",
+      "q": "What is this text mostly about?",
+      "choices": [
+       "Why trees go bare when it gets cold",
+       "How short and cold the fall days get",
+       "How trees feed their leaves all year"
+      ],
+      "answer": "Why trees go bare when it gets cold",
+      "proof": [
+       "Trees stop feeding their leaves.",
+       "The leaves dry up and drop off."
+      ],
+      "hint": "Read the title. Which choice answers its question?"
+     }
     },
     {
      "q": "What do BOTH texts tell?",
@@ -303,9 +476,27 @@
      "hint": "Find the words about the moon and the earth in both texts.",
      "slot": "both",
      "label": "Both tell",
-     "icon": "glass"
+     "icon": "glass",
+     "twin": {
+      "text": "Text 1: Whales are huge animals that live in the sea. They come up to breathe air.\n\nText 2: A whale breathes through a hole on top of its head. It must swim up to the top of the water to get air.",
+      "q": "What do BOTH texts tell?",
+      "choices": [
+       "A whale cannot stay under the water all the time.",
+       "Whales are the biggest fish in the sea.",
+       "A whale has a hole on top of its head."
+      ],
+      "answer": "A whale cannot stay under the water all the time.",
+      "proof": [
+       "They come up to breathe air.",
+       "It must swim up to the top of the water to get air."
+      ],
+      "hint": "Find a fact in Text 1. Then look for it in Text 2."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -321,7 +512,7 @@
      "choices": [
       "A beaver's teeth and why it chews wood",
       "How beavers build a dam",
-      "Why beavers have flat tails"
+      "How beavers make a pond"
      ],
      "answer": "A beaver's teeth and why it chews wood",
      "proof": [
@@ -336,7 +527,7 @@
      "choices": [
       "How beavers build dams and homes",
       "Why beaver teeth are orange",
-      "What beavers eat"
+      "Why beavers chew wood all day"
      ],
      "answer": "How beavers build dams and homes",
      "proof": [
@@ -384,7 +575,7 @@
     "choices": [
      "How pine trees stay green in winter",
      "How pine seeds travel",
-     "Why leaves fall"
+     "How cones open when they dry"
     ],
     "answer": "How pine trees stay green in winter",
     "proof": [
@@ -399,7 +590,7 @@
     "choices": [
      "How pine cones hold and spread seeds",
      "Why needles are waxy",
-     "How to plant a tree"
+     "Why pine trees stay green"
     ],
     "answer": "How pine cones hold and spread seeds",
     "proof": [
@@ -460,6 +651,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 2, 8 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, hint that quoted the proof rewritten, balanced answer lengths, wrong choices about things on the page."
+  ]
  }
 }

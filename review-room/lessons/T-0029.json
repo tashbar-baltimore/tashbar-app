@@ -148,21 +148,21 @@
     "q": "What do the two boys now believe about their rebbe?",
     "choices": [
      "He is leaving the yeshiva for good.",
-     "He is moving to a new classroom.",
+     "He wants to give the class a cake on Thursday.",
      "He wants a big fuss made over his last day."
     ],
     "answer": "He is leaving the yeshiva for good.",
     "proof": [
      "Thirty-one years, and he's leaving."
     ],
-    "hint": "Listen to Benny's first line. What does he think 'my last day' means?",
+    "hint": "Listen to the boys' first lines. What do they think 'last day' means?",
     "pickHint": "They heard only half the call. Which half?",
     "twin": {
      "text": "Chaim heard his mother on the phone. \"The old blue car has to go by Sunday,\" she said. Chaim ran to his brother Yossi. \"Our car is going to the junkyard!\" He did not hear the rest: \"Uncle Beryl is buying it for his son.\"",
      "q": "What does Chaim now believe about the blue car?",
      "choices": [
       "It will be thrown away for good",
-      "Uncle Beryl's son will drive it",
+      "His mother will drive it to the junkyard herself.",
       "It needs to be fixed by Sunday"
      ],
      "answer": "It will be thrown away for good",
@@ -226,7 +226,6 @@
      "this morning he signed the boys' note asking to bring a cake"
     ],
     "hint": "Read the stage direction in brackets next to the menahel. What did he sign this morning?",
-    "pickHint": "Rabbi Fein says 'prank.' What do we know the bags and the ladder are really for?",
     "twin": {
      "text": "Mr. Katz saw his son Ezra slip out early with a shovel. \"He's off to build snow forts again,\" he grumbled. But Ezra was clearing the snow off old Mr. Baum's front walk.",
      "q": "What does the reader know that Mr. Katz does not?",
@@ -585,7 +584,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 7, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, the office picture shown after he answers, the hidden gift said as a conclusion."
+   "15 Dec 2026: audit upgrade: review page from Grade 7, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, the office picture shown after he answers, the hidden gift said as a conclusion.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }

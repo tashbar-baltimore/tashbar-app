@@ -191,7 +191,7 @@
      "every object up there was a door into another year.",
      "A broken lamp that had once stood by Bubby's chair."
     ],
-    "hint": "We are inside Nachum's head again. What does each old thing in the attic mean to him? Whose chair did the lamp stand by?",
+    "hint": "We are inside Nachum's head again. What does each old thing in the attic mean to him?",
     "pickHint": "Shuey sees a broken lamp. What does Nachum see?",
     "twin": {
      "text": "Aunt Rivka was clearing out her old kitchen. Shmuli found a chipped blue cup and dropped it into the trash bag. His cousin Tzvi pulled it right back out. To Tzvi, that cup was every Shabbos morning of cocoa at Aunt Rivka's table.",
@@ -332,7 +332,7 @@
     },
     {
      "t": "As a chance to help Zeidy pack the attic",
-     "why": "That is what Shuey wants. Nachum snaps when Shuey packs."
+     "why": "That is what Shuey wants. Nachum snaps when Shuey wants to give the lamp away."
     }
    ],
    "proofs": [
@@ -574,7 +574,8 @@
   "scoredVersion": "",
   "date": "",
   "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 6, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page, right answers said as conclusions."
+   "15 Dec 2026: audit upgrade: review page from Grade 6, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page, right answers said as conclusions.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
   ]
  }
 }
