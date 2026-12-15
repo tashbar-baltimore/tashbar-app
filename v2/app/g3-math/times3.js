@@ -84,7 +84,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says 9 × 6 = 51. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">60 − 9 = 51 ?</div></div>',
-      opts: ['He took away 9. Take away one 6.', 'He needed 10 × 9.', '9 × 6 is 96.'], right: 0, n: 'take away one 6',
+      opts: ['He took away 9. Take away one 6.', 'He started from 10 × 9 instead.', 'He put 9 and 6 side by side.'], right: 0, n: 'take away one 6',
       why: 'One row is 6, not 9. 60 − 6 = 54.', pay: 'Take away one row!' }, 'learn', function () {
       var it = I.nine(6); it.say = 'Fix it. 9 × 6: take one row away.'; PV.ask(sc, it, 'learn', PV.go);
     });

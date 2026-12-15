@@ -89,7 +89,7 @@
     var n = R(21, 98);
     var items = [
       { kind: 'pad', act: 'addrows', n: 12, say: 'Add the rows. How many in all?', show: '<div class="partshow">' + PV.toks(0, { r: 3, c: 4 }) + '</div>', why: '4 + 4 + 4 = <b>12</b>.' },
-      { kind: 'pick', say: 'Is <em>' + n + '</em> odd or even?', show: '<div class="num" style="text-align:center">' + Math.floor(n / 10) + '<span style="color:#e0452b">' + (n % 10) + '</span></div>', opts: ['even', 'odd'], right: n % 2, n: n % 2 ? 'odd' : 'even', why: 'Look at the ones: ' + (n % 10) + '. <b>' + (n % 2 ? 'Odd' : 'Even') + '</b>.' },
+      { kind: 'pick', say: 'Is <em>' + n + '</em> odd or even?', show: '<div class="num" style="text-align:center">' + Math.floor(n / 10) + '<span style="color:#e0452b">' + (n % 10) + '</span></div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: n % 2, n: n % 2 ? 'odd' : 'even', why: 'Look at the ones: ' + (n % 10) + '. <b>' + (n % 2 ? 'Odd' : 'Even') + '</b>.' },
       { kind: 'rmeas', start: 0, n: 9, say: 'Tap where the ribbon ends.', why: 'It ends at 9: <b>9 inches</b>.' },
       I.longer()
     ];

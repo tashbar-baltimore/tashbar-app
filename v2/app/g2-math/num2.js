@@ -40,7 +40,7 @@
     PV.ask(sc, { kind: 'pad', n: 15, say: 'Warm-up! What is 5 + 5 + 5?', show: '<div class="num" style="text-align:center">5 + 5 + 5 = <span style="color:#e0452b">?</span></div>', why: '5, 10, <b>15</b>.', pay: '15!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Warm-up! Is 12 odd or even?', show: '<div class="num" style="text-align:center">1<span style="color:#e0452b">2</span></div>', opts: ['even', 'odd'], right: 0, n: 'even', why: 'The ones digit is 2: <b>even</b>.', pay: 'Even!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Warm-up! Is 12 odd or even?', show: '<div class="num" style="text-align:center">1<span style="color:#e0452b">2</span></div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: 0, n: 'even', why: 'The ones digit is 2: <b>even</b>.', pay: 'Even!' }, 'learn', PV.go);
   } });
   var worked = function (sc, title, body, notes, end) {
     var k = 0;
@@ -91,7 +91,7 @@
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var n = R(21, 98);
     var items = [
-      { kind: 'pick', say: 'Is <em>' + n + '</em> odd or even?', show: '<div class="num" style="text-align:center">' + Math.floor(n / 10) + '<span style="color:#e0452b">' + (n % 10) + '</span></div>', opts: ['even', 'odd'], right: n % 2, n: n % 2 ? 'odd' : 'even', why: 'Look at the ones: ' + (n % 10) + '. <b>' + (n % 2 ? 'Odd' : 'Even') + '</b>.' },
+      { kind: 'pick', say: 'Is <em>' + n + '</em> odd or even?', show: '<div class="num" style="text-align:center">' + Math.floor(n / 10) + '<span style="color:#e0452b">' + (n % 10) + '</span></div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: n % 2, n: n % 2 ? 'odd' : 'even', why: 'Look at the ones: ' + (n % 10) + '. <b>' + (n % 2 ? 'Odd' : 'Even') + '</b>.' },
       { kind: 'pad', act: 'scale', n: 7, say: 'How many boys voted Zoo?', show: '<div class="partshow">' + PV.bars(['Zoo', 'Farm', 'Park', 'Boats'], [7, 4, 5, 2]) + '</div>', why: 'Top of the Zoo bar: <b>7</b>.' },
       { kind: 'pick', say: 'What part is shaded?', show: '<div class="partshow">' + PV.part('circle', 2, { shaded: [0] }) + '</div>', opts: ['one half', 'one third', 'one fourth'], right: 0, n: 'one half', why: '2 equal parts, 1 shaded: <b>one half</b>.' },
       I.total(2, 4)
