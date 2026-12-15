@@ -644,9 +644,9 @@
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -728,8 +728,7 @@
    },
    {
     "q": "What does unloading mean here?",
-    "ok": "no",
-    "note": "Proof sentence only repeats the word; nothing in the text shows crates coming off, and the wrong choices are plain opposites."
+    "ok": "yes"
    },
    {
     "q": "What does impassable mean?",
@@ -741,20 +740,15 @@
    },
    {
     "q": "What does unbuckle mean?",
-    "ok": "no",
-    "note": "Proof sentence only repeats the word; no clue shows what happened to the belt."
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Check scene (16), Q3 'What does unloading mean here?': add a clue sentence (e.g. 'Workers carried the crates down the ramp.') and use it as the proof.",
-   "nextDay Q3 'What does unbuckle mean?': add a clue sentence (e.g. 'Ezra pressed the button, and the belt came loose.') and use it as the proof; the wrong choices are opposites a boy can rule out with no reading."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 2 review: 'asleep in his bed' is contradicted at once.",
-   "Case honey Q: 'Not true: the honey was not really sweet' is nearly silly.",
-   "Scene 7 picture (challah) does not match a letter about camp chicken."
+   "Scene 9 twin: Brand new is a silly choice; case kayak: A lake in the woods is silly.",
+   "Scenes 6 and 7 are near the 90-word Grade 4 limit."
   ],
-  "notes": "Three clear fix-up moves taught in one letter, with who/it, read-on and word-part questions. Two end questions have no real clue to prove.",
+  "notes": "Three fix-up moves taught on a real letter, each used on new text; proofs are real clue sentences.",
   "fixedAfterScoring": [
    "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin.",
    "15 Dec 2026 must-fix round: two practice questions added before the case, proofs and decoys fixed.",
