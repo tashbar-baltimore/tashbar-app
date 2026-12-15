@@ -1,0 +1,6 @@
+# Changes to the shared 2.0 core (one line each, newest last)
+
+Every change to `v2/app/stage/` (the lesson core) or the one look and button kit goes here, with what it changes for every piece.
+
+- 2026-12-15 · Math builder · The lesson player moved from `v2/app/g2-math/pv.js`, `pv.css` to `v2/app/stage/pv.js`, `pv.css` (HoS decision 4). How to use it: `v2/app/stage/README.md`. Lessons load `../stage/pv.js` and `../stage/pv.css`. No change to how any lesson looks or plays.
+- 2026-12-15 · Math builder · `stage.js` state adds `bonuses` (how many $1 streak bonuses were paid) and `misses` (each wrong tap: screen, item number, question), for the tests. Nothing a boy sees changes.
