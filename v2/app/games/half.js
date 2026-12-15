@@ -1,0 +1,42 @@
+/* v2/app/games/half.js: THE HANDOFF (2.0 job 2; HoS 2026-12-15: "What needs to be learned is learned through a lesson, and then
+   everything else is played through a game." "Games need to be made to be part two of every core skill").
+   Each 2.0 lesson names the game level that is its part two. When he passes SHOW ME, the lesson's one gold button opens that game on his
+   rung, over the lesson (no menu, no map, no story). The game's "Back to the lesson" (postMessage 'half-done') closes it and the lesson
+   shows its Done screen. A weak SHOW ME (both check sets missed) gets the lesson's own re-teach, not the game.
+   HALF.map is the one list: add a line here when a lesson or a game level is built. Test: node v2/tests/half.js. */
+(function () {
+  var MAP = {
+    /* Grade 2 Math, place value -> The Builders' Yard (v2/app/games/yard, levels by rung in its bank.js) */
+    'g2-math/pv1': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.02', does: 'build and read 3-digit loads' },
+    'g2-math/pv2': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.03', does: 'stretch and squeeze loads (expanded form)' },
+    'g2-math/pv3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.01', does: 'compare and line up loads' },
+    'g2-math/pv4': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.04', does: 'jump 10 or 100 more or less' }
+  };
+  function here() { var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/); return m ? m[1] : ''; }
+  var open = null;
+  window.HALF = {
+    map: MAP,
+    of: function (k) { return window.__noHalf ? null : MAP[k || here()] || null; },   /* __noHalf: only the lesson tests that play to Done */
+    url: function (h) { return '/games/' + h.game + '/index.html?skill=' + encodeURIComponent(h.skill) + '&from=lesson'; },
+    /* opens the game over the lesson; onClose runs when he comes back. Returns false (and runs onClose) when the lesson has no game yet. */
+    open: function (k, onClose) {
+      var h = this.of(k);
+      if (!h || open) { if (!h && onClose) onClose(); return !!h; }
+      var d = document.createElement('div');
+      d.className = 'half-game';
+      d.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#0d1a33';
+      d.innerHTML = '<iframe src="' + this.url(h) + '" title="' + h.name + '" allow="autoplay" style="border:0;width:100%;height:100%;display:block"></iframe>';
+      document.body.appendChild(d);
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+      var f = d.firstChild;
+      open = function (e) {
+        if (e.source !== f.contentWindow || e.data !== 'half-done') return;
+        window.removeEventListener('message', open); open = null; d.remove();
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (x) {}
+        if (onClose) onClose();
+      };
+      window.addEventListener('message', open);
+      return true;
+    }
+  };
+})();

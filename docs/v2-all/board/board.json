@@ -249,7 +249,7 @@
       "name": "The Builders' Yard",
       "skills": "MATH.PV place value, multi-digit add and subtract, MATH.FRAC, area",
       "status": "DRAFT, not reviewed: rebuilt in 2.0 (3D yard, 13 place-value levels)",
-      "note": "Part two of g2-math pv1-pv4. Card: docs/v2-all/pieces/builders-yard.md",
+      "note": "Part two of g2-math pv1-pv4: passing SHOW ME in each lesson opens the yard on its own skill (the handoff, games/half.js). Card: docs/v2-all/pieces/builders-yard.md",
       "page": "/games/yard/index.html"
      }
     ]
@@ -272,7 +272,7 @@
       "name": "The Builders' Yard",
       "skills": "MATH.PV place value, multi-digit add and subtract, MATH.FRAC, area",
       "status": "DRAFT, not reviewed: rebuilt in 2.0 (3D yard, 13 place-value levels)",
-      "note": "Part two of g2-math pv1-pv4. Card: docs/v2-all/pieces/builders-yard.md",
+      "note": "Part two of g2-math pv1-pv4: passing SHOW ME in each lesson opens the yard on its own skill (the handoff, games/half.js). Card: docs/v2-all/pieces/builders-yard.md",
       "page": "/games/yard/index.html"
      }
     ]

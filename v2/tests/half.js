@@ -1,0 +1,84 @@
+/* v2/tests/half.js: THE HANDOFF (v2/app/games/half.js). Every line of HALF.map names a real lesson and a real game level for its rung;
+   every rung of a mapped game has its lesson (part one); a passed SHOW ME turns the lesson's gold button into "On to <game>"; a missed one
+   does not; the game opens over the lesson on the first level of his rung, plays to its end card, and "Back to the lesson" closes it and
+   hands control back to the lesson. Run alone: node v2/tests/half.js. Returns { fails, oks }. */
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const R = path.join(__dirname, '..', '..'), APP = path.join(R, 'v2', 'app');
+module.exports = async function (browser) {
+  const out = { fails: [], oks: [] };
+  const win = { location: { pathname: '/' } }; new Function('window', 'location', fs.readFileSync(path.join(APP, 'games', 'half.js'), 'utf8'))(win, win.location);
+  const MAP = win.HALF.map, banks = {};
+  const bank = g => { if (banks[g]) return banks[g]; const w = {}; const f = path.join(APP, 'games', g, 'bank.js');
+    if (!fs.existsSync(f)) return null; new Function('window', fs.readFileSync(f, 'utf8'))(w); return (banks[g] = Object.values(w).find(v => v && v.levels)); };
+  const bad = [];
+  Object.keys(MAP).forEach(k => { const h = MAP[k], B = bank(h.game);
+    if (!fs.existsSync(path.join(APP, k + '.html'))) bad.push(k + ': no lesson page');
+    else if (!/games\/half\.js/.test(fs.readFileSync(path.join(APP, k + '.html'), 'utf8'))) bad.push(k + ': the lesson page does not load games/half.js');
+    if (!B) bad.push(k + ': no game ' + h.game); else if (!B.levels.some(l => l.skill === h.skill)) bad.push(k + ': ' + h.game + ' has no level for ' + h.skill); });
+  Object.keys(banks).forEach(g => { const have = new Set(Object.values(MAP).filter(h => h.game === g).map(h => h.skill));
+    banks[g].levels.forEach(l => { if (!have.has(l.skill)) bad.push(g + ' ' + l.id + ': its rung ' + l.skill + ' has no lesson in HALF.map'); }); });
+  if (bad.length) out.fails.push('Handoff map: ' + bad.slice(0, 6).join('; ')); else out.oks.push('Handoff map: ' + Object.keys(MAP).length + ' lessons, each with its game level; every rung of ' + Object.keys(banks).join(', ') + ' has its lesson');
+  if (!browser) return out;
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2half-'));
+  try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
+  catch (e) { out.fails.push('Handoff: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp3': 'audio/mpeg' };
+  const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+  pg.on('pageerror', e => errs.push(e.message));
+  await ctx.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+  await ctx.route('**/*', r => { const u = new URL(r.request().url());
+    if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+    return r.abort(); });
+  const tag = 'g2-math/pv1';
+  try {
+    await pg.goto('http://v2.test/' + tag + '.html'); await pg.waitForFunction(() => window.PV && window.HALF && document.querySelector('#next'), null, { timeout: 30000 });
+    /* SHOW ME with every answer right, then with every answer wrong (both sets): only the first may open the game */
+    const label = await pg.evaluate(right => new Promise(res => {
+      const set = () => [1, 2, 3, 4, 5, 6].map(n => ({ say: 'q' + n, n: n }));
+      PV.ask = (sc, it, k, cb) => cb(right, it, it.n);
+      PV.check({ id: 'check' }, set, () => {});
+      const go = () => { const b = document.querySelector('#next'); if (/new set/i.test(b.textContent)) { b.click(); setTimeout(go, 50); } else res(b.textContent); };
+      setTimeout(go, 50);
+    }), true);
+    if (!/^On to The Builders/.test(label)) out.fails.push('Handoff ' + tag + ': a passed SHOW ME shows "' + label + '", not the game');
+    const label2 = await pg.evaluate(() => new Promise(res => {
+      const set = () => [1, 2, 3, 4, 5, 6].map(n => ({ say: 'q' + n, n: n }));
+      PV.ask = (sc, it, k, cb) => cb(false, it, it.n);
+      PV.check({ id: 'check' }, set, () => {});
+      const go = () => { const b = document.querySelector('#next'); if (/new set/i.test(b.textContent)) { b.click(); setTimeout(go, 50); } else res(b.textContent); };
+      setTimeout(go, 50);
+    }));
+    if (label2 !== 'Finish') out.fails.push('Handoff ' + tag + ': a missed SHOW ME shows "' + label2 + '"; it must re-teach, not open the game');
+    /* the real door: pass, tap the gold button, the yard opens over the lesson */
+    await pg.evaluate(() => { window.__back = 0; const set = () => [1, 2, 3, 4, 5, 6].map(n => ({ say: 'q' + n, n: n })); PV.ask = (sc, it, k, cb) => cb(true, it, it.n); PV.check({ id: 'check' }, set, () => { window.__back++; }); });
+    await pg.waitForFunction(() => /^On to/.test((document.querySelector('#next') || {}).textContent || ''));
+    await pg.click('#next');
+    await pg.waitForSelector('.half-game iframe', { timeout: 10000 });
+    const fr = await (await pg.$('.half-game iframe')).contentFrame();
+    await fr.waitForFunction(() => window.__yard && window.__yard.state().R, null, { timeout: 90000 });
+    const lv = await fr.evaluate(() => window.__yard.state().R.lv || window.__yard.state().cur.lv);
+    if (lv !== 'B1') out.fails.push('Handoff ' + tag + ': the yard opened on ' + lv + ', want B1 (the first level of MATH.PV.L03.02)');
+    const w = {}; new Function('window', fs.readFileSync(path.join(APP, 'games', 'yard', 'bank.js'), 'utf8'))(w); const B = w.YARDBANK;
+    for (let k = 0; k < 40; k++) {
+      await fr.waitForFunction(() => { const s = window.__yard.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
+      const s = await fr.evaluate(() => window.__yard.state()); if (!s.R) break;
+      const seq0 = s.seq; await fr.evaluate(v => window.__yard.send(v), B.judge(s.cur.lv, s.cur.i, '__').right);
+      await fr.waitForFunction(q => !window.__yard.state().R || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
+    }
+    await fr.waitForSelector('.yd-endcard', { timeout: 60000 });
+    const gold = await fr.textContent('#go');
+    if (gold !== 'Back to the lesson') out.fails.push('Handoff ' + tag + ': the end card\'s gold button says "' + gold + '"');
+    await fr.click('#go');
+    await pg.waitForFunction(() => !document.querySelector('.half-game') && window.__back === 1, null, { timeout: 10000 }).catch(() => {});
+    if (await pg.$('.half-game')) out.fails.push('Handoff ' + tag + ': "Back to the lesson" did not close the game');
+    else if (await pg.evaluate(() => window.__back) !== 1) out.fails.push('Handoff ' + tag + ': the lesson did not go on to Done after the game');
+    if (errs.length) out.fails.push('Handoff ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+    else out.oks.push('Handoff ' + tag + ': passed SHOW ME → "' + label + '" → the yard on B1 → 20 orders → "Back to the lesson" → Done; a missed SHOW ME re-teaches');
+  } catch (e) { out.fails.push('Handoff ' + tag + ': ' + String(e).slice(0, 240)); }
+  await ctx.close();
+  return out;
+};
+if (require.main === module) (async () => {
+  const { chromium } = require('playwright'); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const r = await module.exports(b); await b.close(); r.oks.forEach(x => console.log('ok   ' + x)); r.fails.forEach(x => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0);
+})();

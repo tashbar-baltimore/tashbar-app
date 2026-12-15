@@ -13,7 +13,7 @@ Owner: https://claude.ai/code/session_01JPKZXHA4JbUQbAHYejfM1E · claim `claude/
 1. Review 1 is in and its fixes 1-8 are done (`docs/v2-all/reviews/snowline.md`). NEXT: excitement and feel (points 3-4): things to steer around between gates (snow mounds, flags; steering is the move, a bump costs speed, not money), one chapter challenge per slope (look in `MOODS` in world.js), steady speed when he chooses early, gate words bigger on a phone.
 2. G6: 5-minute random tapping, CPU slowed 4x, 10 runs clean.
 3. A second fresh reviewer on the fixed version; fix to all 5s (G8).
-4. Picture order SNOW2-PICS-1 SENT 2026-12-15: when the pictures arrive, check them against the order, add to art/ (original, webp, catalog row) and put the panorama behind the slope (replace the far peaks). Recorded sounds: 1.0 order 1 (`docs/games/orders/G-E2-sounds.md` on `claude/work-game-G-E2-1`); clips let a boy with no device voice play the ~1,200 heard items.
+4. Picture order SNOW2-PICS-1 RECEIVED and in (2026-12-15): the sky panorama (day/dusk/night) replaces the low-poly far peaks on every slope; the valley picture sits behind the mountain map and the end card. Recorded sounds: 1.0 order 1 (`docs/games/orders/G-E2-sounds.md` on `claude/work-game-G-E2-1`); clips let a boy with no device voice play the ~1,200 heard items.
 5. Placement: start a boy at his own rung (src/Placement.js) instead of A1 when 2.0 is wired to the school server; the judge then moves to the server (src/GameCore.js style) so money is real.
 6. The handoff: `/games/snowline/?lv=<level id>` or `?skill=<rung id>` opens that level's run directly (built 2026-12-15); the 2.0 lesson player must link to it when a phonics lesson is done.
 
@@ -24,7 +24,6 @@ Owner: https://claude.ai/code/session_01JPKZXHA4JbUQbAHYejfM1E · claim `claude/
 - Pass a level = 17 of 20 first-try; stars 3 at 19+, 2 at 17+.
 
 ## Open problems
-- Far peaks are the low-poly model (faceted); waits on the panorama picture.
 - The browser voice says made-up words and single sounds imperfectly until the recorded sounds come.
 - No 2.0 phonics lessons exist: every rung's part one is missing.
 
