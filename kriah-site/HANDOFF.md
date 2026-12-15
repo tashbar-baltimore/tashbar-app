@@ -33,7 +33,7 @@ alone and it tells him if he was right.
   "Right, but slow" and "What do these mean?".
 - **Game**: chime per right answer, 5 and 10 in a row, no buzzer for wrong, crown jewels for what becomes
   solid, Treasure room, daily quest from his own days, 3 stars at the end, days in a row, royal ranks
-  (Guest of the King, Gatekeeper, Palace Guard, Royal Scribe, Minister, Sar HaKriyah) with a crown screen.
+  (King's Guest, Gatekeeper, Palace Guard, Captain of the Guard, Royal Advisor, Prince of the Kingdom) with a crown screen.
   Sounds come from `art/sounds` (served at `/sfx/`).
 - **Recording**: always on for signed-in users (said on the sign-in screen); no name on a recording; kept
   as long as needed to build the listener; the app can add but never read them (`storage.rules`).
@@ -77,8 +77,8 @@ alone and it tells him if he was right.
    "write it on the table"); add them to make-trace.js by hand (font units: 100 per em, y up).
 4c. ~~**Palace rooms**~~ (done): `palace()` / `room()` in app.js. Six rooms from the 2.0 Kingdom art, one per
    rank: Treasury (Guest: jewels), Library (Gatekeeper: memory pictures, tap to see full and trace), Trophy Hall
-   (Palace Guard: his own records), Study Hall (Royal Scribe: the road to Kriyah master), Hall of Light (Minister:
-   reading rules as gold seals), Summit (Sar HaKriyah: the crown). A locked room says how many steps to go.
+   (Palace Guard: his own records), Study Hall (Captain of the Guard: the road to Kriyah master), Hall of Light (Royal Advisor:
+   reading rules as gold seals), Summit (Prince of the Kingdom: the crown). A locked room says how many steps to go.
    The old treasure page is gone (one door: the palace).
    NEXT, in the HoS's order: 5. solo warm-ups (never counted as reading): tracing, peg review, building words;
    hear-it-tap-it waits for the recordings. Then the publishing step once the HoS makes the Firebase project.

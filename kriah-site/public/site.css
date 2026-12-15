@@ -231,3 +231,4 @@ body.inpalace main{z-index:1}
 .seal{text-align:center;color:#7d889c}.seal i{display:grid;place-items:center;margin:auto;width:70px;height:70px;border-radius:50%;background:#e3e8f0;font-style:normal;font-size:30px}
 .seal.on{color:#5a3d00}.seal.on i{background:radial-gradient(circle at 35% 30%,#fff3b0,#f5b700 70%,#b47e00);color:#fff;box-shadow:0 0 18px #ffd34d}
 .pegover{display:grid;place-items:center;background:#0b1e3dcc}
+.rank .pips{display:inline-flex;gap:3px;margin:0 4px;vertical-align:middle}.rank .pips i{width:7px;height:7px;border-radius:50%;background:#0002}.rank .pips i.on{background:#b47e00}.rank small{font-weight:700;opacity:.75;font-size:.8em}

@@ -37,8 +37,8 @@ only, never a diagnosis).
 
 ## Royal ranks
 A child earns a rank by finishing a whole part of the ladder, and never loses it:
-Guest of the King (start), Gatekeeper (hearing, letters, nekudos), Palace Guard (beats),
-Royal Scribe (words), Minister (the reading rules), Sar HaKriyah (siddur phrases and lines).
+King's Guest (start), Gatekeeper (hearing, letters, nekudos), Palace Guard (beats),
+Captain of the Guard (words), Royal Advisor (the reading rules), Prince of the Kingdom (siddur phrases and lines).
 The rank shows on his page, the family list, the class page and the rebbe summary, with a crown
 screen the day he rises. Ranks follow real skill only (`rankOf` in `public/app.js`).
 

@@ -9,17 +9,19 @@ let who = '', BID = null, K = null, saveT = null, BOY = null;
 
 /* ---- royal ranks: earned by finishing whole parts of the ladder, never lost ---- */
 const RANKS = [
-  {name:'Guest of the King', steps:[]},
+  {name:"King's Guest", steps:[]},
   {name:'Gatekeeper',    steps:['ear','let','nek'],              why:'knows every letter and nekudah'},
   {name:'Palace Guard',  steps:['beat','two','closed'],          why:'puts sounds together'},
-  {name:'Royal Scribe',  steps:['sheva','long','siddur'],        why:'reads whole words'},
-  {name:'Minister',      steps:['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'], why:'knows the reading rules'},
-  {name:'Sar HaKriyah',  steps:['phrase','line'],                why:'reads the siddur smoothly'}];
+  {name:'Captain of the Guard', steps:['sheva','long','siddur'],        why:'reads whole words'},
+  {name:'Royal Advisor', steps:['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'], why:'knows the reading rules'},
+  {name:'Prince of the Kingdom', steps:['phrase','line'],                why:'reads the siddur smoothly'}];
 function rankOf(K){ let r = 0; for(let i=1;i<RANKS.length;i++){ if(RANKS[i].steps.every(s=>K.stepDone(s))) r=i; else break; }
   r = Math.max(r, K.S.rank||0);   // a rank once earned stays
   const nx = RANKS[r+1], left = nx ? RANKS.slice(1,r+2).flatMap(x=>x.steps).filter(s=>!K.stepDone(s)).length : 0;
   return {i:r, name:RANKS[r].name, next:nx?nx.name:null, left}; }
-const crown = n => `<span class="rank" title="Rank">&#9819; ${esc(n)}</span>`;
+/* the rank badge always shows where he is on the ladder, so a child sees which rank is higher */
+const crown = n => { const i=Math.max(0,RANKS.findIndex(r=>r.name===n));
+  return `<span class="rank" title="Rank ${i+1} of ${RANKS.length}">&#9819; ${esc(n)} <span class="pips" aria-label="rank ${i+1} of ${RANKS.length}">${RANKS.map((r,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span><small>${i+1} of ${RANKS.length}</small></span>`; };
 
 /* ---- saving: practice is saved a moment after each tap, and at once at the end ---- */
 function summaryOf(K){
@@ -412,7 +414,7 @@ const ROOMS = [
   {id:'trophies', rank:2, name:'The Trophy Hall', pic:'ycw-k-trophies', what:'His best records'},
   {id:'study',    rank:3, name:'The Study Hall', pic:'ycw-k-hall',     what:'The road to Kriyah master'},
   {id:'light',    rank:4, name:'The Hall of Light', pic:'ycw-k-gate-hall', one:true, what:'The reading rules he knows'},
-  {id:'summit',   rank:5, name:'The Summit',    pic:'ycw-k-summit',    what:'The crown of Sar HaKriyah'}];
+  {id:'summit',   rank:5, name:'The Summit',    pic:'ycw-k-summit',    what:'The crown of the Prince'}];
 const roomPic = (r, part) => r.one ? `art/${r.pic}.webp` : `art/${r.pic}-${part||2}.webp`;
 function palace(){
   const R=rankOf(K); Stage.on(); document.body.classList.add('inpalace'); if(scrollY>0) scrollTo(0,0);
@@ -443,7 +445,7 @@ function room(r){
       return `<li class="${d?'done':now?'now':''}"><span>${d?'&#10004;':now?'&#9654;':''}</span>${esc(s.name)}</li>`; }).join('')}</ol>`; }
   else if(r.id==='light'){ const xs=STEPS.filter(s=>RANKS[4].steps.includes(s.id));
     body=`<p>The reading rules. Each one he knows is a gold seal.</p><div class="seals">${xs.map(s=>`<div class="seal ${K.stepDone(s.id)?'on':''}"><i>&#10022;</i><small>${esc(s.name)}</small></div>`).join('')}</div>`; }
-  else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Sar HaKriyah</h3><p>He reads the siddur smoothly. The whole kingdom is proud of him.</p>`; }
+  else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>He reads the siddur smoothly. The whole kingdom is proud of him.</p>`; }
   app.innerHTML=`<section class="roomview"><div class="roombg ${r.one?'one':''}">${bg}</div><div class="roomcard"><h2>${esc(r.name)}</h2>${body}
     <div class="row"><button class="gold" data-go="palace">Back to the palace</button></div></div></section>`;
   app.querySelectorAll('[data-peg]').forEach(b=>b.onclick=()=>{ const it=K.ITEM[b.dataset.peg]; if(!it) return; const p=pegFor(it); if(!p) return;

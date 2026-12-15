@@ -97,15 +97,15 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     // a strong reader: all right in the checkup, so he rises in rank at once
     await p.click('[data-go=home]').catch(()=>{}); await p.click('[data-go=boys]'); await p.waitForSelector('#bn');
     await p.fill('#bn','Dovid'); await p.click('#addb'); await p.waitForSelector('[data-go=check]');
-    ok(/Guest of the King/.test(await p.textContent('.rank')), 'a new child starts as Guest of the King');
+    ok(/King's Guest/.test(await p.textContent('.rank')) && /1 of 6/.test(await p.textContent('.rank')), 'a new child starts as King\'s Guest, rank 1 of 6');
     await p.click('[data-go=check]'); await p.click('#fgo');
     for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
     await p.waitForSelector('.reward'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader sees the new-rank crown');
     if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
     await snap('6-rank');
-    // the palace: a Royal Scribe has 4 rooms open, 2 locked; a locked one says how far; an open one opens
+    // the palace: a Captain of the Guard has 4 rooms open, 2 locked; a locked one says how far; an open one opens
     await p.click('[data-go=palace]'); await p.waitForSelector('.rooms');
-    ok((await p.$$('.room.open')).length===4 && (await p.$$('.room.locked')).length===2, 'the palace: each rank opens a room (4 open, 2 locked for a Royal Scribe)');
+    ok((await p.$$('.room.open')).length===4 && (await p.$$('.room.locked')).length===2, 'the palace: each rank opens a room (4 open, 2 locked for a Captain of the Guard)');
     await p.click('.room.locked'); ok(/opens when .* steps? to go/.test(await p.textContent('#toast')), 'a locked room says how many steps until it opens');
     await p.click('[data-room=study]'); await p.waitForSelector('.road'); ok((await p.$$('.road li.done')).length>=8 && (await p.$$('.road li.now')).length===1, 'the Study Hall shows his road: done stones lit, one "now"');
     await snap('6b-study'); await p.click('[data-go=palace]');
