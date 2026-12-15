@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 7 'Words and language', step 2. He reads two whole chapters of a library book and sorts literal words from nonliteral ones: clocks that 'say' tick, dust like a cloud, a new 'case', a heart that 'jumps'. He proves each meaning with the story's words. Watch me shows 1.0's piece of cake once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0045",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
   "unit": "Grade 3 · Reading Vocabulary",
   "pathPosition": "Grade 3 reading, path position 230, READ.VOC.L04.03, after READ.VOC.L04.02 Dictionary Detective.",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "READ.VOC.L04.03",
    "title": "Literal or Not",
@@ -70,7 +70,7 @@
    "pic": "core-f-cast-b23",
    "alt": "Four boys in a garage clubhouse with a map and jars of gears, their grandfather in the doorway.",
    "title": "Do the words mean just what they say?",
-   "say": "Some words mean just what they say. Some words paint a picture instead. Read The Missing Map, chapters 1 and 2, and sort out which is which.",
+   "say": "Some words mean just what they say. Some paint a picture. Read The Missing Map and sort them out.",
    "button": "Open the book"
   },
   {
@@ -93,6 +93,30 @@
    "button": "Show me",
    "pic": "t2c-paintbrushes-in-jar",
    "alt": "Many paintbrushes standing in a paint-splashed glass jar."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 2",
+   "pic": "chocolate-chip-cookies",
+   "alt": "A white bowl full of chocolate chip cookies.",
+   "picAfter": true,
+   "text": "Sam was so famished. He ate six cookies and two rolls.",
+   "ask": {
+    "q": "What does famished mean?",
+    "choices": [
+     "very hungry",
+     "full of cookies",
+     "sleepy at the table"
+    ],
+    "answer": "very hungry",
+    "proof": [
+     "He ate six cookies and two rolls."
+    ],
+    "pickHint": "Read the next sentence. Why would he eat so much?",
+    "hint": "Find what Sam did. That is the clue.",
+    "showWhy": "He ate a lot, so famished means very hungry.",
+    "kind": "review: use a clue around a new word (Grade 2)"
+   }
   },
   {
    "type": "watch",
@@ -136,7 +160,22 @@
      "Tick, tick, tick, they all said together."
     ],
     "pickHint": "Read it word for word. Do clocks have mouths? Then listen to the sound they made.",
-    "hint": "Tap the line with the clocks’ sound."
+    "hint": "Tap the line with the clocks’ sound.",
+    "twin": {
+     "text": "The wind howled all night. Yehuda pulled his blanket up high. Outside, the trees bent and shook.",
+     "q": "The wind howled. Could the wind really cry out?",
+     "choices": [
+      "No. It blew with a loud, wild sound.",
+      "Yes. The wind called out to Yehuda.",
+      "No. The night was calm and still."
+     ],
+     "answer": "No. It blew with a loud, wild sound.",
+     "proof": [
+      "The wind howled all night.",
+      "Outside, the trees bent and shook."
+     ],
+     "hint": "Can wind have a voice? Look at what the trees did."
+    }
    }
   },
   {
@@ -147,18 +186,33 @@
    "ask": {
     "q": "Dust puffed up like a little cloud. Was there a real cloud in the workshop?",
     "choices": [
-     "No. The dust looked like a small cloud.",
-     "Yes. It began to rain inside.",
-     "No. It was smoke from a fire."
+     "No. It was only dust from the drawer.",
+     "Yes. A real cloud came out of the drawer.",
+     "No. Naftali's sneeze made the cloud."
     ],
-    "answer": "No. The dust looked like a small cloud.",
+    "answer": "No. It was only dust from the drawer.",
     "proof": [
      "dust puffed up like a little cloud."
     ],
     "pickHint": "Like is a clue: it compares. What puffed up out of the old drawer?",
     "hint": "Tap the words that tell what puffed up.",
     "slot": "cloud",
-    "fill": "just dust"
+    "fill": "just dust",
+    "twin": {
+     "text": "Shmuel ran across the field. He was so fast that he moved like the wind. He reached the fence first.",
+     "q": "He moved like the wind. Did he turn into wind?",
+     "choices": [
+      "No. He ran very fast.",
+      "Yes. He blew across the field.",
+      "No. He walked slowly to the fence."
+     ],
+     "answer": "No. He ran very fast.",
+     "proof": [
+      "He was so fast that he moved like the wind.",
+      "He reached the fence first."
+     ],
+     "hint": "Like is a clue: it compares. How is he the same as the wind?"
+    }
    }
   },
   {
@@ -184,7 +238,21 @@
      "Half of the map was missing."
     ],
     "pickHint": "Can paper really tear? Read the very next line.",
-    "hint": "Tap the line that shows the map is really in two pieces."
+    "hint": "Tap the line that shows the map is really in two pieces.",
+    "twin": {
+     "text": "Yitzy dropped his glass on the floor. It broke into three pieces. Ima swept them up with a broom.",
+     "q": "It broke into three pieces. Do those words mean just what they say?",
+     "choices": [
+      "Yes. The glass really cracked apart.",
+      "No. It means Yitzy's heart broke.",
+      "No. It means the broom broke."
+     ],
+     "answer": "Yes. The glass really cracked apart.",
+     "proof": [
+      "Ima swept them up with a broom."
+     ],
+     "hint": "Can a glass really break? Read the next line."
+    }
    }
   },
   {
@@ -204,7 +272,13 @@
     "also": [
      "Avi"
     ],
-    "hint": "Read about each of the four boys. Who loves the thing that shows the way?"
+    "hint": "Read about each of the four boys. Who loves the thing that shows the way?",
+    "twin": {
+     "text": "The class had three helpers. Moshe loved numbers. Eli loved plants. Gershon loved to draw.",
+     "q": "Which boy should water the class garden?",
+     "answer": "Eli",
+     "hint": "Read about each helper. Which one loves something a garden has?"
+    }
    }
   },
   {
@@ -232,7 +306,21 @@
     "pickHint": "A word can mean more than one thing. Read the lines just before it.",
     "hint": "Tap the words that tell what the boys have found.",
     "slot": "case",
-    "fill": "a mystery"
+    "fill": "a mystery",
+    "twin": {
+     "text": "Yaakov picked up the bat. He swung hard and hit the ball over the fence. His team cheered.",
+     "q": "Yaakov picked up the bat. What kind of bat?",
+     "choices": [
+      "A stick to hit a ball",
+      "A small animal that flies",
+      "A tool to dig by the fence"
+     ],
+     "answer": "A stick to hit a ball",
+     "proof": [
+      "He swung hard and hit the ball over the fence."
+     ],
+     "hint": "A word can mean more than one thing. Read what he did with it."
+    }
    }
   },
   {
@@ -269,10 +357,24 @@
     "proof": [
      "My Zeidy’s name is Yaakov Rosen!"
     ],
-    "pickHint": "A heart can’t really jump. Read what Naftali calls out next. Is he bored, or excited?",
+    "pickHint": "A heart can’t really jump. Read what Naftali calls out next. How does he sound?",
     "hint": "Tap what Naftali calls out right after.",
     "slot": "heart",
-    "fill": "excited!"
+    "fill": "excited!",
+    "twin": {
+     "text": "When the mail came, Binyomin saw his name on a big box. His face lit up. “My new sefer is here!” he called.",
+     "q": "His face lit up. What does that mean?",
+     "choices": [
+      "He looked very happy.",
+      "His face shone like a lamp.",
+      "He was scared of the big box."
+     ],
+     "answer": "He looked very happy.",
+     "proof": [
+      "“My new sefer is here!” he called."
+     ],
+     "hint": "A face can’t really light up. Read what he calls out. How does he sound?"
+    }
    }
   },
   {
@@ -299,8 +401,56 @@
      "brass key",
      "key"
     ],
-    "hint": "Read what Zeidy took out."
+    "hint": "Read what Zeidy took out.",
+    "twin": {
+     "text": "Mr. Gold opened his desk. He took out a small silver flashlight. “Take this to the dark attic,” he said.",
+     "q": "What did Mr. Gold give for the attic?",
+     "answer": "a small silver flashlight",
+     "also": [
+      "silver flashlight",
+      "flashlight"
+     ],
+     "hint": "Read what Mr. Gold took out."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "card-filing-cabinet",
+   "alt": "A long wooden cabinet with many small drawers, each drawer with a metal handle and a paper name tag.",
+   "q": "Was there a real cloud in Zeidy’s workshop? Say it with proof.",
+   "answers": [
+    {
+     "t": "No. The cloud was only dust.",
+     "ok": true
+    },
+    {
+     "t": "Yes. A rain cloud came inside.",
+     "why": "It was rainy outside, but the cloud came out of the old drawer."
+    },
+    {
+     "t": "No. It was smoke from a clock.",
+     "why": "Nothing was on fire. The puff came from the old drawer."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "The drawer flew open, and dust puffed up like a little cloud.",
+     "ok": true,
+     "why": "It tells what puffed up: dust. Like a cloud is a picture."
+    },
+    {
+     "t": "It was a rainy Sunday on Shabbos Street.",
+     "why": "That is the weather outside, not in the workshop."
+    },
+    {
+     "t": "Tick, tick, tick, they all said together.",
+     "why": "That is about the clocks, not the cloud."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -331,7 +481,22 @@
      "hint": "Tap the next sentence. Where is Zeidy, and why?",
      "slot": "weather",
      "icon": "what",
-     "label": "under the weather:"
+     "label": "under the weather:",
+     "twin": {
+      "text": "Pinny was feeling blue after his friend moved away. He sat alone at recess. He did not want to play.",
+      "q": "Pinny was feeling blue. What does that mean?",
+      "choices": [
+       "He felt sad.",
+       "His face turned blue.",
+       "He was cold at recess."
+      ],
+      "answer": "He felt sad.",
+      "proof": [
+       "He sat alone at recess.",
+       "He did not want to play."
+      ],
+      "hint": "Is Pinny really blue? Read on. What does he do?"
+     }
     },
     {
      "q": "What does lend a hand mean?",
@@ -348,9 +513,26 @@
      "hint": "Tap what Naftali did for Zeidy.",
      "slot": "lend",
      "icon": "glass",
-     "label": "lend a hand:"
+     "label": "lend a hand:",
+     "twin": {
+      "text": "Abba went to the store. He asked Levi to keep an eye on the baby. Levi stayed next to the crib and watched him.",
+      "q": "What does keep an eye on mean?",
+      "choices": [
+       "take care of",
+       "put your eye on it",
+       "stay away from"
+      ],
+      "answer": "take care of",
+      "proof": [
+       "Levi stayed next to the crib and watched him."
+      ],
+      "hint": "Did Levi really put his eye on the baby? What did he do?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -477,6 +659,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, a hint that nearly named the answer rewritten, wrong choices about things on the page."
+  ]
  }
 }

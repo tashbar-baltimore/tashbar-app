@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4. Strand 7 'Words and language', step 3. He reads three whole library poems and fills a picture-words file: the sun as a golden torch, cables like fishing line, flames that dance. He tells simile from metaphor from plain words and proves what each means with the poem's words. Watch me shows 1.0's Erev Shabbos lines once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0046",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
   "unit": "Grade 4 · Reading Vocabulary",
   "pathPosition": "Grade 4 reading, path position 309, READ.VOC.L05.06, after READ.VOC.L05.05 Dictionary Pro.",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "READ.VOC.L05.06",
    "title": "As Brave as a Lion",
@@ -71,7 +71,7 @@
    "pic": "bonfire-by-lake",
    "alt": "A big bonfire burning at night beside a lake.",
    "title": "Picture words: like, as, is",
-   "say": "Poets paint pictures with words. A simile compares two things with like or as. A metaphor says one thing IS another. Read three poems and find what their picture words mean.",
+   "say": "Poets paint pictures with words. A simile compares with like or as. A metaphor says one thing IS another. Read three poems and find what the picture words mean.",
    "button": "Open the poems"
   },
   {
@@ -94,6 +94,30 @@
    "button": "Show me",
    "pic": "t2c-brush-painting-colors",
    "alt": "A paintbrush spreading pink, purple and orange paint on paper."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 3",
+   "pic": "empty-classroom-desks",
+   "alt": "An empty classroom with rows of desks and chairs facing the board.",
+   "picAfter": true,
+   "text": "In class, Avi had a frog in his throat. He coughed and could not talk. He drank some water.",
+   "ask": {
+    "q": "Avi had a frog in his throat. What does that mean?",
+    "choices": [
+     "His voice was rough.",
+     "A real frog was in his mouth.",
+     "He did not want to talk."
+    ],
+    "answer": "His voice was rough.",
+    "proof": [
+     "He coughed and could not talk."
+    ],
+    "pickHint": "Could a real frog fit in there? Read the next sentence.",
+    "hint": "Find what Avi could not do.",
+    "showWhy": "He coughed and could not talk. A frog in his throat means his voice was rough.",
+    "kind": "review: literal or nonliteral words (Grade 3)"
+   }
   },
   {
    "type": "watch",
@@ -131,7 +155,16 @@
     "also": [
      "rooftops"
     ],
-    "hint": "Read the line that starts I’d see."
+    "hint": "Read the line that starts I’d see.",
+    "twin": {
+     "text": "Up on the hill, Yechiel stood still.\nHe saw the lake first, flat and blue,\nthen tents and trees, and a canoe.",
+     "q": "From the hill, what did Yechiel see first?",
+     "answer": "the lake",
+     "also": [
+      "lake"
+     ],
+     "hint": "Read the line that tells what he saw. Which thing comes first?"
+    }
    }
   },
   {
@@ -153,8 +186,24 @@
     "pickHint": "What does a torch do? It burns and gives light. The poem says the sun IS one.",
     "hint": "Tap the words that call the sun something else.",
     "slot": "torch",
-    "fill": "bright, burning"
-   }
+    "fill": "bright, burning",
+    "twin": {
+     "text": "Rain fell all night on the camp.\nIn the morning, the field was a sponge.\nOur boots sank in with every step.",
+     "q": "The poem calls the field a sponge. What does that picture tell you?",
+     "choices": [
+      "It was soaked and soft.",
+      "It was a real yellow sponge.",
+      "It was dry and hard."
+     ],
+     "answer": "It was soaked and soft.",
+     "proof": [
+      "In the morning, the field was a sponge.",
+      "Our boots sank in with every step."
+     ],
+     "hint": "What does a sponge do with water? Read what the boots did."
+    }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -173,7 +222,21 @@
      "The wind is pushing hard."
     ],
     "pickHint": "Is anything compared? Does wind really push a plane?",
-    "hint": "Tap the line about the wind. Look for like, as, or one thing called another."
+    "hint": "Tap the line about the wind. Look for like, as, or one thing called another.",
+    "twin": {
+     "text": "The rain is falling on the roof.\nIt drums like fingers on a desk.\nThe gutter fills and starts to drip.",
+     "q": "The rain is falling on the roof. Is that a simile, a metaphor, or plain words?",
+     "choices": [
+      "Plain words: this really happens.",
+      "A simile: it uses like.",
+      "A metaphor: it calls the rain something else."
+     ],
+     "answer": "Plain words: this really happens.",
+     "proof": [
+      "The rain is falling on the roof."
+     ],
+     "hint": "Read just that line. Is anything compared, or does it really happen?"
+    }
    }
   },
   {
@@ -193,7 +256,21 @@
      "Each stone leans hard against its friend, so none can fall from end to end."
     ],
     "pickHint": "What do friends do for each other? Read what the stones do.",
-    "hint": "Tap the lines about the stone and its friend."
+    "hint": "Tap the lines about the stone and its friend.",
+    "twin": {
+     "text": "In the storm, the tall pine stood guard over the little tree.\nIts thick branches took the wind,\nso the little tree stayed safe.",
+     "q": "The poem says the tall pine stood guard. What does that show?",
+     "choices": [
+      "It protected the small one.",
+      "It was a soldier with a hat.",
+      "It fell on the little tree."
+     ],
+     "answer": "It protected the small one.",
+     "proof": [
+      "Its thick branches took the wind, so the little tree stayed safe."
+     ],
+     "hint": "What does a guard do? Read what the pine’s branches did."
+    }
    }
   },
   {
@@ -215,7 +292,21 @@
     "pickHint": "Like is the clue: a simile. How does fishing line look, and how does it move?",
     "hint": "Tap the words with like.",
     "slot": "fishing",
-    "fill": "thin, swaying"
+    "fill": "thin, swaying",
+    "twin": {
+     "text": "Up the hill the bikers climbed,\nin a line as long as a train.\nTwenty bikes, then twenty more,\nwound up the path in the rain.",
+     "q": "Their line was as long as a train. What does that tell you?",
+     "choices": [
+      "Many bikes rode one behind another.",
+      "They rode on a real train.",
+      "Only two bikes went up the hill."
+     ],
+     "answer": "Many bikes rode one behind another.",
+     "proof": [
+      "Twenty bikes, then twenty more, wound up the path in the rain."
+     ],
+     "hint": "As is the clue: a simile. How do train cars look on a track?"
+    }
    }
   },
   {
@@ -227,7 +318,7 @@
     "q": "The flames dance in orange, red and gold. Can flames really dance?",
     "choices": [
      "No. It shows they jump and sway.",
-     "Yes. Flames dance at a wedding.",
+     "Yes. The flames dance with the boys.",
      "No. It shows the fire went out."
     ],
     "answer": "No. It shows they jump and sway.",
@@ -237,7 +328,21 @@
     "pickHint": "Fire has no feet. Read the line just before dance. What do the flames do?",
     "hint": "Tap the line that shows how the flames move.",
     "slot": "dance",
-    "fill": "leap and sway"
+    "fill": "leap and sway",
+    "twin": {
+     "text": "The wind came in through the open door.\nThe papers danced across the floor.\nThey spun and slid from wall to wall.",
+     "q": "The papers danced. Can papers really dance?",
+     "choices": [
+      "No. They blew and spun around.",
+      "Yes. The papers danced with the wind.",
+      "No. They stayed flat on the desk."
+     ],
+     "answer": "No. They blew and spun around.",
+     "proof": [
+      "They spun and slid from wall to wall."
+     ],
+     "hint": "Papers have no feet. Read the next line. What do the papers do?"
+    }
    }
   },
   {
@@ -248,18 +353,70 @@
    "ask": {
     "q": "It floats above the sleepy trees. Can trees really be sleepy?",
     "choices": [
-     "No. The trees are still and quiet at night.",
-     "Yes. Trees sleep in beds.",
+     "No. They are still and quiet at night.",
+     "Yes. The trees fall asleep like the boys.",
      "No. The trees are on fire."
     ],
-    "answer": "No. The trees are still and quiet at night.",
+    "answer": "No. They are still and quiet at night.",
     "proof": [
      "It floats above the sleepy trees,",
      "and sleep, and dream of morning sun."
     ],
     "pickHint": "What time is it in the poem? What is everyone about to do?",
-    "hint": "Tap the sleepy trees, or what the boys do at the end."
+    "hint": "Tap the sleepy trees, or what the boys do at the end.",
+    "twin": {
+     "text": "The snow came down on Shabbos night.\nThe tired street lay still and white.\nNo car went by, no boy, no sound.",
+     "q": "The poem calls the street tired. Can a street really be tired?",
+     "choices": [
+      "No. It was quiet, with nothing moving.",
+      "Yes. The street went to bed early.",
+      "No. It was busy with cars and boys."
+     ],
+     "answer": "No. It was quiet, with nothing moving.",
+     "proof": [
+      "No car went by, no boy, no sound."
+     ],
+     "hint": "Streets cannot sleep. Read what is going on in the street."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "read-flu-three-bridges",
+   "alt": "A boy walks a log across a stream with his arms out; behind him are an old stone arch bridge and a long bridge hung from towers.",
+   "q": "The poem calls the next stone a friend. What does that mean? Say it with proof.",
+   "answers": [
+    {
+     "t": "The stones keep each other from falling",
+     "ok": true
+    },
+    {
+     "t": "The stones talk and play together",
+     "why": "Stones cannot talk. Friend is a picture word."
+    },
+    {
+     "t": "The stones fall into the stream",
+     "why": "The poem says none can fall."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "Each stone leans hard against its friend, so none can fall from end to end.",
+     "ok": true,
+     "why": "Each stone leans on the next, so the arch stays up."
+    },
+    {
+     "t": "A stone bridge bends in one round arch.",
+     "why": "That tells the shape, not what the stones do for each other."
+    },
+    {
+     "t": "Dovid walks it, arms out wide, and hops down on the other side.",
+     "why": "That is the log bridge, not the stones."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -290,7 +447,21 @@
      "hint": "Tap what Dovid did right after the hike.",
      "slot": "jelly",
      "icon": "what",
-     "label": "legs were jelly:"
+     "label": "legs were jelly:",
+     "twin": {
+      "text": "After the long day, Eitan’s bed was a cloud. He sank into it and fell asleep at once.",
+      "q": "His bed was a cloud. What does that mean?",
+      "choices": [
+       "soft and comfy",
+       "high in the sky",
+       "hard and bumpy"
+      ],
+      "answer": "soft and comfy",
+      "proof": [
+       "He sank into it and fell asleep at once."
+      ],
+      "hint": "How would a cloud feel? Read what Eitan did."
+     }
     },
     {
      "q": "Which kind of picture words is as cold as ice?",
@@ -307,9 +478,26 @@
      "hint": "Tap the words that compare his hands to something.",
      "slot": "kind",
      "icon": "glass",
-     "label": "as cold as ice:"
+     "label": "as cold as ice:",
+     "twin": {
+      "text": "The new puppy was a little heater. Its fur was as soft as silk. Reuven held it close.",
+      "q": "Which kind of picture words is as soft as silk?",
+      "choices": [
+       "a simile",
+       "a metaphor",
+       "plain words"
+      ],
+      "answer": "a simile",
+      "proof": [
+       "Its fur was as soft as silk."
+      ],
+      "hint": "Look for like or as in that line."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -451,6 +639,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, the golden-torch picture shown after he answers, wrong choices about things on the page."
+  ]
  }
 }

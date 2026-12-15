@@ -1,0 +1,126 @@
+{
+ "job": "T-0039",
+ "file": "lessons/T-0039.json",
+ "subject": "Reading",
+ "grade": 4,
+ "unit": "4.6 Reading to learn",
+ "kind": "Story Case",
+ "title": "Two Accounts, One Flight: firsthand and secondhand",
+ "from1": "READ.COMP.L05.23 “Two Accounts, One Event”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "summary": "Grade 4 step of the comparing ladder (RI.4.6). He reads 1.0's two accounts of December 17, 1903, page by page: the diary told the way Orville Wright might have told it, and a history book. He fills a card: only firsthand, only secondhand, both, and focus, and meets the trap that different means wrong. Then 1.0's glider contest with help, a siyum pair alone, and tomorrow's fire drill pair.",
+ "changes": [
+  "Each account gets its own pages with the real 1903 photo; he reads both whole.",
+  "Every ask is pick-and-prove; the both-accounts asks need a tap in each account.",
+  "1.0's trap (different is not wrong) is now an ask he must answer and prove.",
+  "A new unseen check (the siyum) and a next-day check; 1.0's check passage (the glider) is the case with help.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (two robin texts: what Text 2 is mostly about; robin picture shown after he answers).",
+  "v2: every practice question (8) has a twin, a new short pair of accounts he does alone after two misses (sukkah, skating, beach trip, bake sale, storm, spelling bee, apple picking, power cut); two twins scenes (after the flight, and after the glider case).",
+  "v2: a build-the-because scene before the solved screen: what only Account 1 can tell, with \"Cold air rushed past my face.\" as proof.",
+  "v2: wrong choices rewritten to be about things on the page (Wilbur told it, four flights, seconds, Wilbur at the wing); right choices shortened so they are not the longest most of the time."
+ ],
+ "kept": [
+  "The same skill and place on the path (after Firsthand or Secondhand?).",
+  "1.0's own passages: December 17, 1903 and The Glider Contest, with the note that the diary's words are imagined and its facts real.",
+  "1.0's three bins: only firsthand, only secondhand, both."
+ ],
+ "open": [
+  "The glider passage was shortened to fit one screen.",
+  "Picture order core-c45-p-glider-contest.",
+  "The siyum and fire drill pairs were written for this lesson (source: original)."
+ ],
+ "before": {
+  "teach": {
+   "text": "Three multiple-choice items on the 1903 passage: which account tells his pounding heart, the wind speed, the 12-second flight (only first, only second, both).",
+   "note": "From the 1.0 source (src/CoreDataC4511.html). No screenshot."
+  },
+  "practice": {
+   "text": "Sort facts into three bins, a Mistake Detective sort (different is not wrong), match facts to accounts, tap details only in the diary, sort focus, order the day's events.",
+   "note": "From the 1.0 source (src/CoreDataC4511.html). No screenshot."
+  },
+  "miss": {
+   "text": "A short hint line after a wrong answer; no proof step.",
+   "note": "From the 1.0 source (src/CoreDataC4511.html). No screenshot."
+  },
+  "check": {
+   "text": "Three multiple-choice items on the glider contest: shaking hands, feet flown, who won.",
+   "note": "From the 1.0 source (src/CoreDataC4511.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0039-after-teach.png",
+   "note": "Watch me, once: two accounts of a snow day, only firsthand, only secondhand, both, and focus."
+  },
+  "practice": {
+   "note": "The diary, then the history book: pick, then tap the proving words in the account."
+  },
+  "miss": {
+   "note": "A wrong pick or tap gives a hint: who could know this, and is it in both?"
+  },
+  "check": {
+   "img": "shots/T-0039-after-check.png",
+   "note": "An unseen pair about a siyum: only firsthand, only secondhand, both."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 had the right passages and bins, but the boy sorted facts without reading the accounts as texts. v1 has him read both whole and prove each answer in the account. Checker PASS; played through with no errors.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 4 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: only first, only second, both, focus",
+     "Yes, the same, with each answer proved",
+     "Compare a firsthand and secondhand account of the same event; focus and information (RI.4.6)"
+    ],
+    [
+     "Reading",
+     "One passage, read in pieces through sorts",
+     "About 520 words: both accounts whole, the glider pair, a new unseen pair",
+     "Grade 4 nonfiction read whole"
+    ],
+    [
+     "Proof",
+     "None",
+     "Pick, then tap; both-accounts asks need a tap in each",
+     "Refer to details (RI.4.1)"
+    ],
+    [
+     "Traps",
+     "Different is not wrong (one sort)",
+     "The same trap as an ask he must prove; facts that are in one account offered as both",
+     "Different focus is not error"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. The both-accounts asks need him to find one fact said two ways (twelve and 12)."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 14 minutes by the checker (517 words, 14 questions, teaching)."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G3 two texts on one topic (T-0038), G4 two accounts (this), G5 many accounts and points of view (T-0040)."
+    ]
+   }
+  ]
+ }
+}

@@ -4141,8 +4141,7 @@
    "v2: every practice question (7) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the new case).",
    "v2: a build-the-because scene before the solved screen: how Nachum sees the sale, with 'every object up there was a door into another year' as proof.",
    "v2: hook cut to 40 words or fewer; wrong choices rewritten to be about things on the page and lengthened so the right choice is not the longest most of the time.",
-   "v2: Zeidy's secret, Nachum's change and Pinchas's look said as conclusions, not in the proof's own words.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (Grade 2 review sentences, a decoy that spoiled the reveal, hints that gave the answer, missing proofs) and most should-fixes."
+   "v2: Zeidy's secret, Nachum's change and Pinchas's look said as conclusions, not in the proof's own words."
   ],
   "kept": [
    "Same skill and place on the path (Grade 7, unit 'Whose View?').",
@@ -4286,8 +4285,7 @@
    "v2: every practice question (7) has a twin, a new short text he does alone after two misses; two twins scenes (after the play, and after the new case).",
    "v2: a build-the-because scene before the solved screen: why the boys plan a farewell for a rebbe who is staying (they heard only half the call; 'The door closes softly.' as proof).",
    "v2: hook cut to 40 words or fewer; wrong choices rewritten to be about things on the page and lengthened, and long right answers shortened, so the right choice is not the longest most of the time.",
-   "v2: the office page picture (a boy and his letter to the menahel) now shows only after he answers; the hidden gift and the spoiled liver said as conclusions.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (Grade 2 review sentences, a decoy that spoiled the reveal, hints that gave the answer, missing proofs) and most should-fixes."
+   "v2: the office page picture (a boy and his letter to the menahel) now shows only after he answers; the hidden gift and the spoiled liver said as conclusions."
   ],
   "kept": [
    "Same skill and place on the path (Grade 8, unit 'Point of view and irony').",
@@ -4579,8 +4577,7 @@
    "v2: every practice question (10) has a twin, a new short text he does alone after two misses (hail, snow, a snowman, a cracked rock, a squirrel's nuts, a bean seed, a class garden, a baby bird, a dandelion seed, a duck); two twins scenes (after the article, and after the new case).",
    "v2: a build-the-because scene before the solved screen: why leaves turn yellow and orange, with 'colors that were hiding in the leaf all summer long' as proof.",
    "v2: hook and one pickHint cut to 20 words or fewer; hints that pointed at the proof line ('Tap it') now teach the move.",
-   "v2: wrong choices lengthened or rewritten about things on the page, and long right answers shortened, so the right choice is not the longest most of the time (also in tomorrow's check); summer green, the wall and the kitchen link said as conclusions.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (Grade 2 review sentences, a decoy that spoiled the reveal, hints that gave the answer, missing proofs) and most should-fixes."
+   "v2: wrong choices lengthened or rewritten about things on the page, and long right answers shortened, so the right choice is not the longest most of the time (also in tomorrow's check); summer green, the wall and the kitchen link said as conclusions."
   ],
   "kept": [
    "The link words from 1.0's Grade 4 organizer lesson (because, so, first, then, like), started a year earlier."
@@ -4727,8 +4724,7 @@
    "v2: every practice question (9) has a twin, a new short text he does alone after two misses (a pond, bee safety, a steep hill, pen and pencil, the first airplanes, city and farm nights, owls, an icy sidewalk, a duck's feet); two twins scenes (after the articles, and after the new case).",
    "v2: a build-the-because scene before the solved screen: how the desert flood part is built (cause and effect), with 'When rain falls on it, the water cannot sink in.' as proof.",
    "v2: hook cut to 30 words; hints that quoted or pointed at the proof line now teach the move.",
-   "v2: long right answers shortened and said as conclusions, and wrong choices lengthened, so the right choice is not the longest most of the time (also in tomorrow's check).",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (Grade 2 review sentences, a decoy that spoiled the reveal, hints that gave the answer, missing proofs) and most should-fixes."
+   "v2: long right answers shortened and said as conclusions, and wrong choices lengthened, so the right choice is not the longest most of the time (also in tomorrow's check)."
   ],
   "kept": [
    "Same skill and place on the path (after Text Structures).",
@@ -5570,16 +5566,20 @@
   "kind": "Story Case",
   "title": "Two Texts, One Owl: compare two texts on one topic",
   "from1": "New for 2.0 (1.0 has no Grade 3 lesson for this)",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-14",
+  "ready": "2026-12-15",
   "summary": "Grade 3 step of the comparing ladder (RI.3.9). He reads two short science texts about barn owls, finds the most important point of each, a key detail only one gives, and what both tell, and proves each with the words. Then a moon pair with help, a beaver pair alone, and tomorrow's pine-tree pair.",
   "changes": [
    "New lesson: 1.0 has no Grade 3 lesson that compares two texts on one topic.",
    "Two short nonfiction texts (about 420 words in all, with the pairs).",
    "Main-point choices include a too-small fact and the other text's point as traps.",
-   "An unseen check and a next-day check."
+   "An unseen check and a next-day check.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 2 page (two versions of a kite story: what is not the same; kite picture shown after he answers).",
+   "v2: every practice question (8) has a twin, a new short text he does alone after two misses (puffins, squirrels, bats, tadpoles, camels, ants, falling leaves, whales); two twins scenes (after the owl texts, and after the moon case).",
+   "v2: a build-the-because scene before the solved screen: what Text 2 adds (the owl hunts by sound), with \"It uses its ears.\" as proof.",
+   "v2: hook cut to 20 words or fewer; a hint that quoted the proof now teaches the move; wrong choices rewritten to be about things on the page and lengthened so the right choice is not the longest most of the time."
   ],
   "kept": [
    "The Grade 3 main-idea language from 1.0 (most important point, key details).",
@@ -5691,16 +5691,20 @@
   "kind": "Story Case",
   "title": "Two Accounts, One Flight: firsthand and secondhand",
   "from1": "READ.COMP.L05.23 “Two Accounts, One Event”",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-14",
+  "ready": "2026-12-15",
   "summary": "Grade 4 step of the comparing ladder (RI.4.6). He reads 1.0's two accounts of December 17, 1903, page by page: the diary told the way Orville Wright might have told it, and a history book. He fills a card: only firsthand, only secondhand, both, and focus, and meets the trap that different means wrong. Then 1.0's glider contest with help, a siyum pair alone, and tomorrow's fire drill pair.",
   "changes": [
    "Each account gets its own pages with the real 1903 photo; he reads both whole.",
    "Every ask is pick-and-prove; the both-accounts asks need a tap in each account.",
    "1.0's trap (different is not wrong) is now an ask he must answer and prove.",
-   "A new unseen check (the siyum) and a next-day check; 1.0's check passage (the glider) is the case with help."
+   "A new unseen check (the siyum) and a next-day check; 1.0's check passage (the glider) is the case with help.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (two robin texts: what Text 2 is mostly about; robin picture shown after he answers).",
+   "v2: every practice question (8) has a twin, a new short pair of accounts he does alone after two misses (sukkah, skating, beach trip, bake sale, storm, spelling bee, apple picking, power cut); two twins scenes (after the flight, and after the glider case).",
+   "v2: a build-the-because scene before the solved screen: what only Account 1 can tell, with \"Cold air rushed past my face.\" as proof.",
+   "v2: wrong choices rewritten to be about things on the page (Wilbur told it, four flights, seconds, Wilbur at the wing); right choices shortened so they are not the longest most of the time."
   ],
   "kept": [
    "The same skill and place on the path (after Firsthand or Secondhand?).",
@@ -5959,10 +5963,10 @@
   "kind": "Story Case",
   "title": "Literal or Not: words that mean what they say, and words that paint a picture",
   "from1": "READ.VOC.L04.03 “Literal or Not”",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-14",
+  "ready": "2026-12-15",
   "summary": "Grade 3 step of the “Words and language” ladder. He reads chapters 1 and 2 of The Missing Map and sorts literal words from nonliteral ones: clocks that “say” tick, dust like a cloud, a new “case”, a heart that “jumps”. Each is pick and prove. Then 1.0's idioms in a new story with help, and a last story alone.",
   "changes": [
    "He meets picture words inside a whole real book, not a list of idioms.",
@@ -5970,7 +5974,11 @@
    "He also meets words that DO mean just what they say (the torn map), so he learns to check, not to guess.",
    "Every question is pick and prove: the clue in the story proves the meaning.",
    "Watch me uses 1.0's own piece of cake example, once.",
-   "The last check is a story he has never seen, no hints."
+   "The last check is a story he has never seen, no hints.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 2 page (a clue around a new word: famished; cookie picture shown after he answers).",
+   "v2: every practice question (9) has a twin, a new short text he does alone after two misses (the howling wind, like the wind, a broken glass, the garden helper, a baseball bat, a face lit up, a flashlight, feeling blue, keep an eye on); two twins scenes (after the book, and after the new case).",
+   "v2: a build-the-because scene before the solved screen: was there a real cloud in the workshop, with the dust sentence as proof.",
+   "v2: hook cut to 20 words or fewer; the dust question gets wrong choices about things on the page and a right choice that is not the longest; the heart-jump hint no longer names the feeling."
   ],
   "kept": [
    "The same skill and path place (230).",
@@ -6104,10 +6112,10 @@
   "kind": "Story Case",
   "title": "Similes and Metaphors: what picture words mean in a poem",
   "from1": "READ.VOC.L05.06 “As Brave as a Lion”",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-14",
+  "ready": "2026-12-15",
   "summary": "Grade 4 step of the “Words and language” ladder. He reads three whole library poems (If I Could Fly, Bridges, Campfire Night) and fills a picture-words file: the sun as a golden torch, cables like fishing line, flames that dance. He tells simile from metaphor from plain words and proves what each means. Then a new story with help, and a last story alone.",
   "changes": [
    "He finds similes and metaphors inside real poems, not a list of lines.",
@@ -6115,7 +6123,11 @@
    "He also meets plain words (the wind is pushing hard), so he checks before he calls something a picture.",
    "Every question is pick and prove.",
    "Watch me uses 1.0's own Erev Shabbos lines, once.",
-   "The last check is a story he has never seen, no hints: what it means and which kind."
+   "The last check is a story he has never seen, no hints: what it means and which kind.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (a frog in his throat: literal or not; classroom picture shown after he answers).",
+   "v2: every practice question (9) has a twin, a new short poem or story he does alone after two misses (the hill, a sponge field, rain on the roof, the guarding pine, a line of bikes, dancing papers, a tired street, a cloud bed, soft as silk); two twins scenes (after the poems, and after the hike case).",
+   "v2: a build-the-because scene before the solved screen: what the stone friend means, with \"Each stone leans hard against its friend, so none can fall from end to end.\" as proof.",
+   "v2: hook cut to 30 words or fewer; the golden-torch picture shows after he answers; wrong choices about the campfire and the sleepy trees rewritten to be about things in the poem."
   ],
   "kept": [
    "The same skill and path place (309).",

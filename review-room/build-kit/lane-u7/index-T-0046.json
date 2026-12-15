@@ -1,0 +1,149 @@
+{
+ "job": "T-0046",
+ "file": "lessons/T-0046.json",
+ "subject": "Reading",
+ "grade": "4",
+ "unit": "Grade 4 · Reading Vocabulary",
+ "kind": "Story Case",
+ "title": "Similes and Metaphors: what picture words mean in a poem",
+ "from1": "READ.VOC.L05.06 “As Brave as a Lion”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "summary": "Grade 4 step of the “Words and language” ladder. He reads three whole library poems (If I Could Fly, Bridges, Campfire Night) and fills a picture-words file: the sun as a golden torch, cables like fishing line, flames that dance. He tells simile from metaphor from plain words and proves what each means. Then a new story with help, and a last story alone.",
+ "changes": [
+  "He finds similes and metaphors inside real poems, not a list of lines.",
+  "One job runs the lesson: fill the picture-words file (golden torch, fishing line, flames dance).",
+  "He also meets plain words (the wind is pushing hard), so he checks before he calls something a picture.",
+  "Every question is pick and prove.",
+  "Watch me uses 1.0's own Erev Shabbos lines, once.",
+  "The last check is a story he has never seen, no hints: what it means and which kind.",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (a frog in his throat: literal or not; classroom picture shown after he answers).",
+  "v2: every practice question (9) has a twin, a new short poem or story he does alone after two misses (the hill, a sponge field, rain on the roof, the guarding pine, a line of bikes, dancing papers, a tired street, a cloud bed, soft as silk); two twins scenes (after the poems, and after the hike case).",
+  "v2: a build-the-because scene before the solved screen: what the stone friend means, with \"Each stone leans hard against its friend, so none can fall from end to end.\" as proof.",
+  "v2: hook cut to 30 words or fewer; the golden-torch picture shows after he answers; wrong choices about the campfire and the sleepy trees rewritten to be about things in the poem."
+ ],
+ "kept": [
+  "The same skill and path place (309).",
+  "1.0's rule: like or as is a simile; is or was with no like is a metaphor; nothing compared is a plain fact.",
+  "1.0's examples: ran like the wind, as soft as a pillow, the kitchen was a beehive, legs were jelly, as cold as ice."
+ ],
+ "open": [
+  "The poems have no pictures of their own; two picture orders are in the lesson.",
+  "1.0's edit step (turn plain words into metaphors) is writing, left out of v1.",
+  "Flames that dance and sleepy trees are personification; v1 calls them metaphors, as 1.0 does. A reviewer may want the word personification in Grade 5.",
+  "The hike, snow and bike stories were written for this lesson and need a fairness check."
+ ],
+ "before": {
+  "teach": {
+   "text": "A riddle hook (Avrumi ran like the wind), a storymap that takes apart as soft as a pillow, and a metaphor card (the kitchen was a beehive).",
+   "note": "From the 1.0 source (src/U_G4_READ_VOC.html). No screenshot."
+  },
+  "practice": {
+   "text": "Sort lines into simile, metaphor or plain fact; turn five plain words into metaphors; join two lines with like.",
+   "note": "From the 1.0 source (src/U_G4_READ_VOC.html). No screenshot."
+  },
+  "miss": {
+   "text": "A fixed hint line for each item.",
+   "note": "From the 1.0 source (src/U_G4_READ_VOC.html). No screenshot."
+  },
+  "check": {
+   "text": "No separate check: the last practice item (combine with like) ends the lesson.",
+   "note": "From the 1.0 source (src/U_G4_READ_VOC.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0046-after-teach.png",
+   "note": "Watch me, once: ran like the wind and as soft as a pillow are similes; the kitchen was a beehive is a metaphor, and the clue (everyone rushed) shows it means very busy."
+  },
+  "practice": {
+   "note": "The sun, a golden torch: he picks bright and burning and taps the words that call the sun a torch."
+  },
+  "miss": {
+   "note": "He picked real gold. The hint: what does a torch do? The poem says the sun IS one."
+  },
+  "check": {
+   "img": "shots/T-0046-after-check.png",
+   "note": "Last story, alone: a white blanket and as hot as fire, never seen, no hints, the picture hidden until he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the right rule with good examples, but only in single lines, and it had no check he does alone. v1 has him find similes and metaphors in three whole poems, prove what they mean, and then do it alone on a new story. Ready for review.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 4 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: simile, metaphor, plain fact",
+     "Yes, in three whole poems",
+     "Explain similes and metaphors in context (L.4.5a, RL.4.4)"
+    ],
+    [
+     "Reading",
+     "Single lines",
+     "About 513 words: three poems plus 3 new stories",
+     "Whole Grade 4 texts"
+    ],
+    [
+     "Questions",
+     "A sort, an edit, a combine",
+     "12 questions, 10 of them pick and prove",
+     "Each meaning proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "None",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 8 minutes",
+     "About 14 minutes",
+     "One Grade 4 lesson"
+    ],
+    [
+     "Pictures",
+     "Two photos",
+     "Library photos (two orders)",
+     "Pictures that show each poem"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "Not for the skill. The poems are short, so the reading is light for Grade 4; a fourth poem (Desert Night) could be added."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 14 minutes by the checker (513 words at 90 a minute, 14 questions)."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 Clue Spotter, G3 Literal or Not, G4 As Brave as a Lion (this), G5 figurative language in a story, G6 word choice and tone, G7 sound and word choice, G8 analogies, irony and puns."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Poems: If I Could Fly, Bridges, Campfire Night (Tashbar originals).",
+     "Pictures: art library (NASA public domain, Pixabay, school-made; licences in art/CATALOG.md).",
+     "Watch me lines and two case lines from 1.0. Stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}
