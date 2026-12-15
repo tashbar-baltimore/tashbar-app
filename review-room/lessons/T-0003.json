@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC23H1.html",
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can prove what I know about a story by pointing to the words in the book, and I can tell a fact the book shows from a guess.",

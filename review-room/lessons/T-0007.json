@@ -19,7 +19,10 @@
    "sourceFile": "src/U_G6_READ_COMP.html",
    "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 6,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can prove what a text says outright and what I infer from it, by citing the exact words that show it.",

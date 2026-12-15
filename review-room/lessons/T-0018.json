@@ -4,7 +4,7 @@
  "NOTE": "Strand 3 'Characters, setting and plot', Grade 4 step. He reads the whole first chapter of The Missing Esrog (Inside the Silver Box) and builds a character file on the boys: what each one does, says and thinks, what kind of boy that shows, and which clues are only a feeling. Each ask: pick, then tap the words that prove it. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0018",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -141,11 +141,11 @@
    "type": "watch",
    "pic": "core-c45-p-gadget",
    "alt": "In a basement workshop, a boy in a kippah holds up a homemade gadget with a little fan while his friends lean in, smiling.",
-   "text": "Two days before Sukkos, the radio said a big wind was coming. Most of the boys forgot about it by supper. Not Dovid.\n\n\"The rebbe's sukkah has thin walls,\" he thought. \"If the wind comes at night, nobody will know.\"\n\nThat night he went down to the basement. He built an alarm out of a toy fan, a buzzer and a battery. When the fan spins fast, the buzzer goes off.\n\nThe next morning he was yawning. \"Now we can hold the walls before they fall,\" he said.",
+   "text": "Two days before Sukkos, the radio said a big wind was coming. Most of the boys forgot about it by supper. Not Eli.\n\n\"The rebbe's sukkah has thin walls,\" he thought. \"If the wind comes at night, nobody will know.\"\n\nThat night he went down to the basement. He built an alarm out of a toy fan, a buzzer and a battery. When the fan spins fast, the buzzer goes off.\n\nThe next morning he was yawning. \"Now we can hold the walls before they fall,\" he said.",
    "say": "Watch me describe a character.",
    "demo": [
     {
-     "say": "First, what does Dovid THINK? He worries about the rebbe's sukkah.",
+     "say": "First, what does Eli THINK? He worries about the rebbe's sukkah.",
      "mark": "The rebbe's sukkah has thin walls"
     },
     {
@@ -175,7 +175,7 @@
     "q": "How does Rabbi Feldman feel about what is in the box?",
     "choices": [
      "He thinks it is precious and must not be hurt",
-     "He thinks it is heavy and wants to put it down",
+     "He is afraid he will drop it and break it",
      "He thinks it is hot, like a cup of tea"
     ],
     "answer": "He thinks it is precious and must not be hurt",
@@ -212,7 +212,7 @@
     "choices": [
      "He usually talks a lot",
      "He is usually the quietest boy",
-     "He is scared of the rebbe"
+     "He is quiet only because the whole class is quiet"
     ],
     "answer": "He usually talks a lot",
     "proof": [
@@ -226,7 +226,7 @@
      "choices": [
       "He is usually busy and noisy",
       "He never taps his pencil",
-      "He is scared of the menahel"
+      "He is quiet only because the whole room is quiet"
      ],
      "answer": "He is usually busy and noisy",
      "proof": [
@@ -319,7 +319,7 @@
     "choices": [
      "Careful: he keeps track of details",
      "Forgetful: he loses track of small things",
-     "Tidy: he keeps his desk neat"
+     "Quiet: he writes instead of talking"
     ],
     "answer": "Careful: he keeps track of details",
     "proof": [
@@ -360,7 +360,7 @@
     "choices": [
      "How he feels right now: embarrassed",
      "His trait: he is a shy boy all the time",
-     "He is angry at the rebbe"
+     "He is hurt that the rebbe made fun of him"
     ],
     "answer": "How he feels right now: embarrassed",
     "proof": [
@@ -376,7 +376,7 @@
      "choices": [
       "How he feels then: embarrassed",
       "His trait: he is shy all the time",
-      "He is angry at his rebbe"
+      "He is hurt that his rebbe read his answer"
      ],
      "answer": "How he feels then: embarrassed",
      "proof": [
@@ -396,7 +396,7 @@
     "choices": [
      "The esrog will be gone when the boys come back",
      "The boys will grab their jackets and not come back after recess",
-     "Recess will be cancelled"
+     "The rebbe will take the esrog with him at recess"
     ],
     "answer": "The esrog will be gone when the boys come back",
     "proof": [
@@ -658,19 +658,22 @@
    {
     "q": "His stomach fluttered. Is that a trait or a feeling?",
     "choices": [
+     "A trait: he is nervous every day",
      "A feeling, just for that night",
-     "A trait he has every day",
-     "A trait: he is nervous every single day"
+     "A trait: he is careful, like his map"
     ],
     "answer": "A feeling, just for that night",
     "proof": [
-     "his stomach fluttered"
+     "his stomach fluttered",
+     "On the night itself"
     ],
     "pickHint": "",
     "hint": "",
     "slot": "feel",
     "label": "Feeling",
-    "icon": "when"
+    "icon": "when",
+    "proofAll": true,
+    "partNote": "That is the feeling. Now find the words that say when it happened."
    }
   ]
  },
@@ -716,7 +719,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, wrong choices about things on the page; notebook, empty-box and cup-tower pictures shown after he answers.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "silly wrong choices replaced (scenes 4,5,8,9,10); last case and tomorrow trait/feeling choices no longer rule themselves out by shape; trait-or-feeling proof now includes \"On the night itself\"; last case asks what a character says; watch-me boy renamed Eli. Watch-me is already a weekday before Sukkos; esrog/tzitzis left for the rebbe"
   ],
   "wrongAnswers": [],
   "proofCheck": [

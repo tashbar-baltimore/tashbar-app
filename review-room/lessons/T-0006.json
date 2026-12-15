@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC451.html (lines 68, 241, 329)",
    "sourceVersion": "tashbar-app origin/main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can prove my answer with details and examples from the text, both when the story says it outright and when I have to figure it out from clues.",
