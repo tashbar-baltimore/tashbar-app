@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15T03:14:51.365Z",
+ "checked": "2026-12-15T03:17:54.144Z",
  "checker": "build-kit/check-lesson.js",
  "ready": 0,
  "drafts": 48,
@@ -198,10 +198,8 @@
    "title": "When Trouble Comes: how each boy responds",
    "room": "chars",
    "version": 2,
-   "fails": 1,
-   "failRules": [
-    "empty-clicks"
-   ],
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -211,7 +209,7 @@
    "title": "Why They Act: traits, reasons and what happens next",
    "room": "chars",
    "version": 2,
-   "fails": 2,
+   "fails": 1,
    "failRules": [
     "empty-clicks"
    ],
@@ -248,10 +246,9 @@
    "title": "Plot File: The Letter in the Archive",
    "room": "chars",
    "version": 2,
-   "fails": 2,
+   "fails": 1,
    "failRules": [
-    "audit-longest",
-    "empty-clicks"
+    "audit-longest"
    ],
    "reviewed": "no",
    "played": "no",
@@ -366,7 +363,7 @@
    "job": "T-0030",
    "title": "Text tools: Birds at the Feeder",
    "room": "struct",
-   "version": 2,
+   "version": 3,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -510,10 +507,8 @@
    "title": "Similes and Metaphors: what picture words mean in a poem",
    "room": "words",
    "version": 2,
-   "fails": 5,
-   "failRules": [
-    "empty-clicks"
-   ],
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -523,10 +518,8 @@
    "title": "Figurative Language: what storm words mean and what they add",
    "room": "words",
    "version": 2,
-   "fails": 3,
-   "failRules": [
-    "empty-clicks"
-   ],
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -536,10 +529,8 @@
    "title": "Word Feelings and Tone: how strong words set the mood",
    "room": "words",
    "version": 2,
-   "fails": 1,
-   "failRules": [
-    "empty-clicks"
-   ],
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"

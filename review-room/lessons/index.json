@@ -4437,7 +4437,7 @@
   "kind": "Story Case",
   "title": "Text tools: Birds at the Feeder",
   "from1": "READ.COMP.L03.02 “Text Tools”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -4457,7 +4457,8 @@
    "v2: a build-the-because scene before the solved screen: why blue jays yell when a hawk is near, with proof.",
    "v2: owl caption is now 'An owl spots a mouse.' so the picture's alt no longer names the caption; the word box page uses the evening grosbeak photo (big beak); the hawk photo is no longer used.",
    "v2: the second caption ask now asks what only the caption tells (the bird's name); wrong choices are about things on their own page; right choices said as conclusions; hook cut to 17 words.",
-   "v2: new page (owls), last page (bees) and tomorrow's page (seeds) each cut to 20 words or fewer."
+   "v2: new page (owls), last page (bees) and tomorrow's page (seeds) each cut to 20 words or fewer.",
+   "v3: fresh review must-fixes applied (cardinal food, talons, hawk hint and why, bat twin heading, because proof now both sentences)."
   ],
   "kept": [
    "Same skill and place on the path (after Main Topic).",

@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2 step of the 'How texts are built' ladder. He reads a real library fact page about birds in winter and uses its text tools: headings to find the right part, bold words and the word box to learn a word, captions to learn about a picture. Page text uses three small marks the player draws: a line starting '# ' is a heading, a line starting '^ ' is a caption, *word* is a bold word.",
  "meta": {
   "jobId": "T-0030",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -176,17 +176,17 @@
    "ask": {
     "q": "What does a cardinal love to eat?",
     "choices": [
-     "the seeds of a flower",
+     "one kind of seed",
      "nuts, just like the blue jays",
      "bugs, just like the wrens"
     ],
-    "answer": "the seeds of a flower",
+    "answer": "one kind of seed",
     "proof": [
      "Cardinals love sunflower seeds."
     ],
     "pickHint": "The heading says this part is about food. Each bird has its own food.",
     "hint": "Find the line that names the cardinal's food.",
-    "showWhy": "Cardinals love sunflower seeds. A sunflower is a flower. Nuts are for blue jays.",
+    "showWhy": "Cardinals love sunflower seeds. Nuts are for blue jays. Bugs are for wrens.",
     "kind": "right there, found with the heading",
     "twin": {
      "text": "# Pond Food\n\nDucks eat plants. Herons eat fish. Frogs eat bugs.",
@@ -258,7 +258,7 @@
     "choices": [
      "to warn the others",
      "to call the hawk to come",
-     "to scare the small birds"
+     "to tell the hawk to go"
     ],
     "answer": "to warn the others",
     "proof": [
@@ -272,8 +272,8 @@
     "proofAll": true,
     "partNote": "Good. Now find what the blue jays do.",
     "pickHint": "Hawk is a bold word. What does a hawk do to little birds?",
-    "hint": "Use the bold word. Is a hawk good news for little birds?",
-    "showWhy": "A hawk hunts small birds. The jays yell so the others can hide.",
+    "hint": "Read what a hawk does. Then read when the jays yell.",
+    "showWhy": "A hawk hunts small birds. The jays yell to warn the others.",
     "kind": "bold word helps the meaning",
     "twin": {
      "text": "A fox hunts hens. The dog barks when a fox is near.",
@@ -421,9 +421,9 @@
    ],
    "proofs": [
     {
-     "t": "Blue jays yell when a hawk is near.",
+     "t": "A hawk hunts small birds. Blue jays yell when a hawk is near.",
      "ok": true,
-     "why": "They yell just when the bird hunter comes."
+     "why": "A hawk hunts small birds, and the jays yell just when it comes."
     },
     {
      "t": "Blue jays love nuts.",
@@ -454,17 +454,17 @@
     {
      "q": "Talons is a bold word. What are talons?",
      "choices": [
-      "its pointy nails",
+      "the parts it grabs with",
       "the mice that owls grab",
       "a kind of owl that hunts"
      ],
-     "answer": "its pointy nails",
+     "answer": "the parts it grabs with",
      "proof": [
       "an owl's sharp claws"
      ],
      "pickHint": "Find the bold word in the word box. Its meaning is right next to it.",
      "hint": "Find the line that starts with the bold word. Read what it means.",
-     "showWhy": "The word box says talons are an owl's sharp claws. Claws are pointy nails.",
+     "showWhy": "The word box says talons are an owl's sharp claws. Owls grab with them.",
      "slot": "bold",
      "label": "Bold word:",
      "icon": "glass",
@@ -494,9 +494,9 @@
      "icon": "where",
      "kind": "heading",
      "twin": {
-      "text": "# How Bats See\n\nBats fly at night. They use their ears to find bugs.",
+      "text": "# How Bats Hunt\n\nBats fly at night. They use their ears to find bugs.",
       "q": "Tap the heading. It tells what this page is about.",
-      "answer": "How Bats See",
+      "answer": "How Bats Hunt",
       "hint": "The heading is the short name at the top, by itself."
      }
     },

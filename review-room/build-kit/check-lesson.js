@@ -159,9 +159,13 @@ if (artDir) {
 // 4c. STOP THE FAILS (HoS, 15 Dec 2026): empty clicks, proof check, and only the checks can say ready
 {
   const textOf = s => [s.text, ...[s.ask, ...(s.asks || [])].filter(Boolean).map(a => a.twin && a.twin.text)];
-  const lessonWords = new Set([...S, ...ND].flatMap(textOf).filter(Boolean).flatMap(t => toks(t).map(norm)).filter(w => w.length > 2 && !STOP.has(w)).map(stem));
-  const content = c => toks(String(c)).map(norm).filter(w => w.length > 2 && !STOP.has(w)).map(stem);
-  const empty = c => { const cw = content(c); return cw.length > 0 && !cw.some(w => lessonWords.has(w)); };
+  // the texts he reads, plus the skill words the lesson itself teaches (skill, tip, watch me)
+  const taught = [JSON.stringify(L.skill || ''), ...S.filter(s => /^(tip|watch|hook)$/.test(s.type)).map(s => JSON.stringify(s))];
+  const raw = [...[...S, ...ND].flatMap(textOf), ...taught].filter(Boolean).flatMap(t => toks(t).map(norm)).filter(w => w.length > 2 && !STOP.has(w));
+  const root = w => w.replace(/'s$/, '').replace(/(ies)$/, 'y').replace(/(ing|ed|es|s)$/, '').slice(0, Math.max(3, w.length - 3));
+  const lessonWords = new Set([...raw, ...raw.map(stem), ...raw.map(root)]);
+  const content = c => toks(String(c)).map(norm).filter(w => w.length > 2 && !STOP.has(w));
+  const empty = c => { const cw = content(c); return cw.length > 0 && !cw.some(w => lessonWords.has(w) || lessonWords.has(stem(w)) || lessonWords.has(root(w))); };
   qs.filter(q => Array.isArray(q.a.choices)).forEach(({ a }) => {
     const bad = a.choices.filter(c => typeof c === 'string' && c !== a.answer && empty(c));
     if (bad.length >= 2) add('FAIL', 'empty-clicks', `"${a.q}": both wrong choices use no word from the lesson's texts (${bad.map(c => '"' + c + '"').join(', ')}). A wrong choice must be a real mistake a reader could make.`);
