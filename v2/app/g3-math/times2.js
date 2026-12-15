@@ -17,7 +17,7 @@
       return { kind: 'pad', n: n, say: 'What is ' + a + ' × ' + b + '?', show: '<div class="num" style="text-align:center">' + a + ' × ' + b + ' = <span style="color:#e0452b">?</span></div>', short: a + ' × ' + b,
         why: k === 3 ? 'Double ' + o + ' is ' + 2 * o + ', plus ' + o + ': <b>' + n + '</b>.' : k === 4 ? 'Double ' + o + ' is ' + 2 * o + ', double again: <b>' + n + '</b>.' : '3 × ' + o + ' is ' + 3 * o + ', doubled: <b>' + n + '</b>.' }; },
     help: function () { var c = R(4, 9), k = PV.pick([3, 4, 6]), right = k === 3 ? '2 × ' + c + ', plus one ' + c : k === 4 ? 'Double ' + c + ', then double' : '3 × ' + c + ', then double',
-        wr = k === 3 ? ['Double ' + c + ', then double', '3 + ' + c + ', then add ' + c] : k === 4 ? ['Double ' + c + ', then add 4', '2 × ' + c + ', plus one ' + c] : ['Double ' + c + ', then double', '5 × ' + c + ', take away ' + c],
+        wr = k === 3 ? ['Double ' + c + ', then double', '3 + ' + c + ', then add ' + c] : k === 4 ? ['Double ' + c + ', then add 4 more', '2 × ' + c + ', plus one ' + c] : ['Double ' + c + ', then double', '5 × ' + c + ', take away ' + c],
         o = [right, wr[0], wr[1]].sort(function () { return Math.random() - .5; });
       return { kind: 'pick', say: k + ' × ' + c + '. Which way helps?', show: A(k, c), opts: o, right: o.indexOf(right), n: right, short: 'a way for ' + k + ' × ' + c,
         why: right + ': <b>' + k * c + '</b>.' }; },
