@@ -87,7 +87,7 @@ function plan() {
 /* ---------- 3. a run ---------- */
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function pickRun(lv, race) {
-  const q = [], pick = id => ({ lv: id, i: Math.floor(Math.random() * B.level(id).count) });
+  const q = [], used = new Set(), pick = id => { const n = B.level(id).count; let i = 0; for (let t = 0; t < 30; t++) { i = Math.floor(Math.random() * n); if (!used.has(id + ':' + i)) break; } used.add(id + ':' + i); return { lv: id, i }; };   /* never the same order twice in a run */
   if (race) { const ids = B.levels.map(l => l.id); for (let k = 0; k < RACE; k++) q.push(pick(ids[(k * 5) % ids.length])); return shuffle(q); }
   const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
   for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
@@ -212,7 +212,8 @@ function miss(it, el) {
   const op = it.op, a = it.right;
   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
   R.streak = 0; S.wrong(el); setTimeout(hud, 160);
-  R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, it.i) });
+  if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* at most two more: the same order soon, then a new order of the same job */
+    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
   /* his own load, the wrong places lit */
   if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'part') {
     const mine = Number(it.sent) || 0, md = dig(mine), rd = dig(Number(a)); if (mine < 1000) W.setLoad(0, mine, [md[0] !== rd[0], md[1] !== rd[1], md[2] !== rd[2]]);
