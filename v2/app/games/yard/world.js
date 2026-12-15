@@ -66,6 +66,15 @@ export async function createYard(canvas) {
   const boyP = parts(boy), foreP = parts(foreman);
 
   /* ---------- the Stone Gate: two piers that rise one stone per right load, then the lintel ---------- */
+  /* the new quarter beyond the gate: one house rises for every 4 stones he lays (his work builds the city) */
+  const quarter = [];
+  { const wallQ = mat('goldstone', 2, 2), roofQ = mat('plaster', 1, 1), doorQ = mat('planks', 1, 1);
+    [[-6.5, -12.5, 3.0, 3.0], [6.8, -13, 2.8, 3.4], [-10, -15.5, 3.6, 2.8], [10.5, -16, 3.2, 3.2], [3.6, -17.5, 3.8, 3.6]].forEach(([x, z, w, h]) => {
+      const g = new THREE.Group(), b = box(w, h, w * 0.9, wallQ); b.position.y = h / 2; g.add(b);
+      const roof = box(w + 0.35, 0.35, w * 0.9 + 0.35, roofQ); roof.position.y = h + 0.17; g.add(roof);
+      const door = box(0.9, 1.6, 0.06, doorQ); door.position.set(0, 0.8, w * 0.45 + 0.04); g.add(door);
+      g.position.set(x, 0, z); g.scale.y = 0.001; g.visible = false; scene.add(g); quarter.push({ g, on: false, s: 0, x, z }); }); }
+  function quarterTo(n) { quarter.forEach((q, i) => { const was = q.on; q.on = i < n; if (q.on) { q.g.visible = true; if (!was) dust(q.x, 0.3, q.z, 40); } }); }
   const gateG = new THREE.Group(); gateG.position.set(0, 0, -9); scene.add(gateG);
   const stoneM = mat('goldstone', 1, 1), stoneTop = new THREE.MeshStandardMaterial({ map: tex('goldstone', 1), color: 0xffe9a8, roughness: 0.6, metalness: 0.15, emissive: 0x332200 });
   const footing = box(9, 0.4, 2.6, mat('sandstone', 4, 1)); footing.position.y = 0.2; gateG.add(footing);
@@ -216,6 +225,8 @@ export async function createYard(canvas) {
   function loop(now) {
     requestAnimationFrame(loop);
     const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;   /* raw: wagons and camera keep real time on a slow machine */
+    /* the new quarter's houses rise (or sink at a new run) */
+    quarter.forEach(q => { const want = q.on ? 1 : 0; if (Math.abs(q.s - want) > 0.002) { q.s += (want - q.s) * Math.min(1, raw * 1.6); q.g.scale.y = Math.max(0.001, q.s); if (!q.on && q.s < 0.01) q.g.visible = false; } });
     /* wagons roll to their places */
     wagons.forEach(w => { const dx = w.tx - w.x; w.x += dx * Math.min(1, raw * 2.4); w.g.position.x = w.x; (w.g.userData.wheels || []).forEach(wh => { wh.rotation.y += 0; wh.rotation.z = -w.x / 0.5; }); });
     /* the crane */
@@ -253,7 +264,7 @@ export async function createYard(canvas) {
 
   const proj = new THREE.Vector3();
   return {
-    shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons,
+    shot, wagonsIn, setLoad, relabel, liftTo, gateTo, clearWagons, quarterTo, houses() { return quarter.filter(q => q.on).length; },
     stones() { return laid.length; },
     lay(gold) { const i = laid.length; if (i >= slots.length) return; const m = setStone(i, gold); const s = slots[i]; sparkle(s.x, s.y + 0.4, -9 + 1); return m; },
     cheer() { cheer = 1.4; }, talk() { talk = 2.2; },

@@ -98,7 +98,7 @@ function pickRun(lv, race) {
 function start(id, race) {
   R = { lv: id, race: !!race, q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [] };
   S.mount({ grower: { label: race ? 'The Gate Raising' : 'Gate stones', slots: race ? RACE : RUN }, key: 'yard' });
-  W.gateTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
+  W.gateTo(0); W.quarterTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
   ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-trade" id="trade" hidden></div><div class="yd-why" id="why" hidden></div></div>';
   hud();
   const L = id && B.level(id), lines = race ? ['The Gate Raising! Orders from every site.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to raise the gate.'] : ['Today’s orders are for ' + SITES[id] + '.', L.name.split(': ')[1] ? 'The job: ' + L.name.split(': ')[1] + '.' : ''];
@@ -107,6 +107,7 @@ function start(id, race) {
   S.speak(lines.join(' ')); W.talk();
   const run = R; setTimeout(() => { if (R === run) next(); }, 3200);
 }
+const RUSH_MS = 25000;   /* a rush order: beat the bell (25 seconds) for a gold stone; late is still right */
 function hud() { $('#hud').innerHTML = S.hud(); S.wire(); }
 
 function next() {
@@ -119,13 +120,14 @@ function next() {
   else if (R.again.length) { it = R.again.shift().it; again = true; }
   else return finish();
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true;
+  it.rush = !again && !R.race && !it.review && R.k > 0 && R.k % 5 === 0; it.t0 = performance.now();
   const sh = H.show(it), op = it.op, d = it.d;
   const tag = again ? 'Again: ' + (sh.tag || '') : it.review ? 'Review: ' + (sh.tag || '') : sh.tag || '';
-  $('#card').innerHTML = '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', op === 'part' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
+  $('#card').innerHTML = (it.rush ? '<div class="yd-rush"><b>Rush order!</b><span><i style="animation-duration:' + RUSH_MS + 'ms"></i></span></div>' : '') + '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', op === 'part' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
     '<button class="yd-hear" id="hear" aria-label="Hear it again">🔊</button><button class="yd-how" id="how">How to do it</button></div>';
   $('#card').classList.toggle('yd-muted', !!S.mute);
   $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
-  S.speak(sh.say); W.talk();
+  S.speak((it.rush ? 'Rush order! ' : '') + sh.say); W.talk(); if (it.rush) SFX.creak();
   /* the wagons for this order */
   if (op === 'build') W.wagonsIn([0]);
   else if (op === 'place' || op === 'join') W.wagonsIn([0]);
@@ -229,7 +231,8 @@ function right(it, el) {
   if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right));   /* the proof: the load of his slip */
   S.right(spot(proofLane(it))); W.cheer(); setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
-  setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; W.lay(R.race && R.right >= RACE_PASS); SFX.stone(); setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 1100); }, 650); }); }, 500);
+  setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; const gold = it.rush && performance.now() - it.t0 < RUSH_MS; W.lay((R.race && R.right >= RACE_PASS) || gold); SFX.stone();
+      let hold = 650; if (!R.race) { const n = W.stones(); W.quarterTo(Math.floor(n / 4)); if (gold || n % 4 === 0 || n === 10) hold = 2400; if (gold) S.speak('Just in time! A gold stone!'); else if (n === 10) S.speak('Halfway! Look, the new houses are going up.'); else if (n % 4 === 0) S.speak('A new house is up!'); } setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 1100); }, hold); }); }, 500);
   save();
 }
 function miss(it, el) {
