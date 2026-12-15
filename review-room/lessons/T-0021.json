@@ -187,7 +187,7 @@
     "answer": "He makes his own light, just for a second.",
     "proof": [
      "clicked on a small flashlight to look at his watch.",
-     "The light showed a pale, square-jawed face with keen eyes, and a little white scar near his right eyebrow."
+     "with keen eyes, and a little white scar near his right eyebrow."
     ],
     "proofAll": true,
     "partNote": "That is where the light comes from. Now find what the light shows.",
@@ -304,8 +304,8 @@
     "hint": "He calls Yossi a plodder. Find the two sentences where he compares Baltimore and California.",
     "pickHint": "A 'groove' and a 'razor edge' are very different. Which place gives which?",
     "twin": {
-     "text": "“In the city, you rush from morning to night,” Zaidy said. “You never even look up. But on the farm, the cows teach you to wait. You learn to be patient with everything.”",
-     "q": "According to Zaidy, how do the two places shape people?",
+     "text": "“In the city, you rush from morning to night,” Zeidy said. “You never even look up. But on the farm, the cows teach you to wait. You learn to be patient with everything.”",
+     "q": "According to Zeidy, how do the two places shape people?",
      "choices": [
       "The city speeds a man up; the farm slows him down",
       "Both places teach a man to wait and be patient",
@@ -318,7 +318,7 @@
      ],
      "proofAll": true,
      "partNote": "That is the city. Now find what the farm does.",
-     "hint": "Find what Zaidy says each place does to a person."
+     "hint": "Find what Zeidy says each place does to a person."
     }
    }
   },
@@ -665,13 +665,13 @@
    "pic": "core-c45-b5-ch12",
    "alt": "At sunset on a dock by the water, boys and men pull the rope of a big brass bell.",
    "picAfter": true,
-   "text": "The fog came in off the bay so thick that Reuven could not see the end of the dock. His grandfather's small boat was still out there, somewhere, with the engine trouble Zaidy had called about on the radio. The marina lights did nothing; the fog swallowed them.\n\nReuven ran to the shed and found the old brass bell. He began to ring it, slowly, every ten seconds, the way Zaidy had taught him. For half an hour nothing answered. Then, low and close, came the sound of oars. Zaidy's boat slid out of the gray and bumped the dock.\n\n\"I steered by your bell,\" he said. \"In fog, your ears are better than your eyes.\"",
+   "text": "The fog came in off the bay so thick that Reuven could not see the end of the dock. His grandfather's small boat was still out there, somewhere, with the engine trouble Zeidy had called about on the radio. The marina lights did nothing; the fog swallowed them.\n\nReuven ran to the shed and found the old brass bell. He began to ring it, slowly, every ten seconds, the way Zeidy had taught him. For half an hour nothing answered. Then, low and close, came the sound of oars. Zeidy's boat slid out of the gray and bumped the dock.\n\n\"I steered by your bell,\" he said. \"In fog, your ears are better than your eyes.\"",
    "asks": [
     {
-     "q": "Why is the fog so dangerous for Zaidy?",
+     "q": "Why is the fog so dangerous for Zeidy?",
      "choices": [
       "It hides the dock and the guiding lights.",
-      "Zaidy's engine has trouble out on the water.",
+      "Zeidy's engine has trouble out on the water.",
       "It keeps Reuven from finding the bell."
      ],
      "answer": "It hides the dock and the guiding lights.",
@@ -698,11 +698,11 @@
     {
      "q": "How does the ending show the plan worked?",
      "choices": [
-      "Zaidy found his way in by following the ringing.",
-      "The fog lifted all at once, and Zaidy saw the dock.",
+      "Zeidy found his way in by following the ringing.",
+      "The fog lifted all at once, and Zeidy saw the dock.",
       "The radio called for help."
      ],
-     "answer": "Zaidy found his way in by following the ringing.",
+     "answer": "Zeidy found his way in by following the ringing.",
      "proof": [
       "I steered by your bell,"
      ],
@@ -713,7 +713,7 @@
      "q": "Why does Reuven ring a bell instead of using the marina lights?",
      "choices": [
       "A bell can be heard where a light cannot be seen.",
-      "Zaidy had taught him to ring it, so he did.",
+      "Zeidy had taught him to ring it, so he did.",
       "The marina lights were too dim to see from the shed."
      ],
      "answer": "A bell can be heard where a light cannot be seen.",

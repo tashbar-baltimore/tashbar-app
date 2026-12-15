@@ -3212,11 +3212,10 @@
   "open": [
    "This is a NEW lesson: 1.0 has no lesson for this skill in this grade, so there is no 1.0 screen to compare.",
    "The new case, last story and tomorrow's story were written for this lesson; a reviewer should read them for fairness and fit.",
-   "C68.ST6.01 is labeled Grade 6 in the library; it is used here for Grade 7 because the setting work is harder. If a Grade 6 lesson later uses it, pick one.",
-   "No pictures were made for this story. The pages use loose library art (moon at night, an old New York street, a steam engine, rain at dusk, a note on a table). Orders: g7-twenty-doorway, g7-twenty-match, g7-twenty-glare, g7-twenty-note.",
-   "The checker warns about some long sentences; they are O. Henry's own.",
    "Grade 6-8 typed sentence: waits on a player change.",
-   "The story is brand new (a Tashbar original written 15 Dec 2026): a fresh reviewer should read it for fairness and fit. Four pictures of the two men are on order (g7-promise-doorway, -flashlight, -glare, -note)."
+   "The story is brand new (a Tashbar original written 15 Dec 2026): a fresh reviewer should read it for fairness and fit. Four pictures of the two men are on order (g7-promise-doorway, -flashlight, -glare, -note).",
+   "No pictures were made for this story. The pages use loose library art (night street, doorway, pocket watch, street lamp, a steam engine, raindrops, a note on a table). Orders: g7-promise-doorway, g7-promise-flashlight, g7-promise-glare, g7-promise-note.",
+   "The checker warns about some long sentences in the story; the story is for Grade 7 (limit 24 words)."
   ],
   "before": {
    "teach": {

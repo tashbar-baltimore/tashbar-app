@@ -532,18 +532,18 @@
      "icon": "who",
      "kind": "first person",
      "twin": {
-      "text": "I held the flashlight while Zaidy fixed the sink. My arm got tired, but I did not drop it. Zaidy winked at me when the drip stopped.",
+      "text": "I held the flashlight while Zeidy fixed the sink. My arm got tired, but I did not drop it. Zeidy winked at me when the drip stopped.",
       "q": "Who is telling this?",
       "choices": [
        "The boy with the flashlight: first person",
        "An outside teller: third person",
-       "Zaidy, who fixed the sink: first person"
+       "Zeidy, who fixed the sink: first person"
       ],
       "answer": "The boy with the flashlight: first person",
       "proof": [
-       "I held the flashlight while Zaidy fixed the sink.",
+       "I held the flashlight while Zeidy fixed the sink.",
        "My arm got tired, but I did not drop it.",
-       "Zaidy winked at me when the drip stopped."
+       "Zeidy winked at me when the drip stopped."
       ],
       "hint": "Find the words the teller uses about himself. Then ask who is holding the light."
      }

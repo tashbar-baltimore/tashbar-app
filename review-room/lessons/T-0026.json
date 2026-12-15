@@ -106,17 +106,17 @@
    "pic": "empty-armchair-by-window",
    "alt": "An empty armchair next to a window.",
    "picAfter": true,
-   "text": "I sat in the chair by the window and waited for Zaidy's car. From there, I could not see the corner. Was he stuck in traffic? I had no way to know.",
+   "text": "I sat in the chair by the window and waited for Zeidy's car. From there, I could not see the corner. Was he stuck in traffic? I had no way to know.",
    "ask": {
     "q": "Who is telling this, and how can you tell?",
     "choices": [
      "The boy who is waiting: first person",
      "An outside teller who sees the road: third person",
-     "Zaidy, driving home in traffic: first person"
+     "Zeidy, driving home in traffic: first person"
     ],
     "answer": "The boy who is waiting: first person",
     "proof": [
-     "I sat in the chair by the window and waited for Zaidy's car.",
+     "I sat in the chair by the window and waited for Zeidy's car.",
      "I had no way to know."
     ],
     "pickHint": "Look at the words the teller uses for himself.",
