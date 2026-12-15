@@ -211,7 +211,7 @@ async function page(pg) {
         const play = out.saves.find(x => x.mode === 'play');
         if (!play || play.answers.length !== 21) bad('the round sends 21 answers (1 miss, 20 right) to the server (got ' + JSON.stringify(play && play.answers.length) + ')');
         const end = (Q('#tlg .tlg-panel') || {}).innerText || ''; out.end = end.replace(/\s+/g, ' ').slice(0, 260);
-        if (!/\$2\.00/.test(end) || !/★/.test(end) || !/Next time:/.test(end) || !/Door/.test(end) || /bridge|stone/i.test(end)) bad('the end card shows the stars, the server\'s money, the door words and "Next time" (got "' + out.end + '")');
+        if (!/\$2\.00/.test(end) || !/★/.test(end) || !/Tomorrow:/.test(end) || !/Door/.test(end) || /bridge|stone/i.test(end)) bad('the end card shows the stars, the server\'s money, the door words and "Tomorrow" (got "' + out.end + '")');
         if (golds() !== 1) bad('the end card has exactly one gold button');
         tap('[data-tlg="close"]'); await sleep(100); if (Q('#tlg')) bad('Close must close the game');
         /* 5. every kind of lock draws, with its tag, and its How to do it and why work (one lock of every door) */
@@ -245,7 +245,7 @@ async function page(pg) {
     r.bad.forEach(m => fails.push(at + m));
     const g = r.gaps.slice().sort((a, b) => a - b), med = g.length ? g[Math.floor(g.length / 2)] : 0;
     if (g.length && med > 1000) fails.push(at + 'the game takes ' + Math.round(med) + ' ms between locks; with 4 seconds of reading that is under 12 answers a minute');
-    if (!r.bad.length) oks.push(at + 'story, placement, the Tower map with Reb Shimon, a round of key tiles (miss and why, How to do it, the lock comes back), 20 locks open the door, Next time; every kind of lock; the flat door; ' + Math.round(med) + ' ms between locks');
+    if (!r.bad.length) oks.push(at + 'story, placement, the Tower map with Reb Shimon, a round of key tiles (miss and why, How to do it, the lock comes back), 20 locks open the door, Tomorrow; every kind of lock; the flat door; ' + Math.round(med) + ' ms between locks');
   }
   return { fails, oks };
 }
