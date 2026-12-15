@@ -627,15 +627,13 @@
   "g7_realTeaching": 3,
   "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 4,
+  "g10_interesting": 5,
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
-  "wrongAnswers": [
-   "What does the audience know that Zeidy does not?"
-  ],
+  "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "How does Ozer see the drive, compared with Tuvia?",
@@ -679,10 +677,6 @@
    },
    {
     "q": "Why is the ending funny instead of sad?",
-    "ok": "yes"
-   },
-   {
-    "q": "Why do the boys plan a farewell for a rebbe who is staying? Say it with proof.",
     "ok": "yes"
    },
    {
@@ -731,14 +725,15 @@
    }
   ],
   "mustFix": [
-   "Scene 14 (check) Q1 'What does the audience know that Zeidy does not?': choice 3 'Moshe covered the small dish with foil' is also true (Zeidy never saw who covered it), so the marked answer is not the only right one. Change choice 3 to a sensible wrong guess the text rules out, e.g. 'Moshe told Zeidy the liver spilled'."
+   "Effect questions (case 'What feeling does this gap build?', its twin, last case Q3, tomorrow Q3): the wrong choices 'Humor only/Humor: we laugh because X already knows' and 'Neither: nothing is hidden...' repeat the same shape every time and can be ruled out without reading (the first contradicts the gap, the second denies it). Replace with real near-misses, e.g. 'Sadness: we feel sorry for Yaakov' or 'Surprise: we did not know about the gift'.",
+   "Scene 8 and scene 6: wrong choices 'Shimmy drops the cake, and it lands on the floor' and 'Rabbi Fein tells the boys that he will retire after all' (scene 8), 'The menahel will stop the boys before Thursday' (scene 6) and tomorrow Q1 'That Rabbi Gross was out sick' are not in the play or are silly. Use true-but-weaker lines from the page."
   ],
   "shouldFix": [
-   "Tomorrow Q1/Q3 are prose, not a play; fine for an unseen case, but one line of stage-direction style would match the I can.",
-   "Tomorrow Q3 choice 'Sadness, because the boys are tired' is easy to dismiss; make it a real mistake (e.g. 'Worry only, because the boys might get in trouble').",
-   "Check Q4 choice 2 'He is joking because he knows it spilled' contradicts the text (he is proud); fine, but weaker than a real guess."
+   "Check Q3 asks for suspense and Q4 for humor on the same moment; make sure the proof for each is different (Q3 uses Moshe shutting his eyes; fine).",
+   "Scene 4 wrong choice 'He wants to give the class a cake' is a weak trap.",
+   "A Friday-afternoon kitchen scene is ordinary food prep; no melacha shown."
   ],
-  "notes": "Strong Grade 8 step: irony, then suspense or humor, proved with lines. One last-case question has a second true choice.",
+  "notes": "Strong, funny Grade 8 irony play with a real stage-direction move; effect questions rely on guessable wrong choices. Rebbe: Mincha, tefillin gift, Friday kitchen.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, the office picture shown after he answers, the hidden gift said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
