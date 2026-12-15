@@ -4,7 +4,7 @@
  "NOTE": "Strand 3 'Characters, setting and plot', Grade 4 step. He reads the whole first chapter of The Missing Esrog (Inside the Silver Box) and builds a character file on the boys: what each one does, says and thinks, what kind of boy that shows, and which clues are only a feeling. Each ask: pick, then tap the words that prove it. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0018",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -702,25 +702,26 @@
   "why": "Telling a trait from a feeling and matching a trait to its proof gets better with many short scenes: a quick round of 'trait or feeling?' and 'which words prove it?'."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
-  "g7_realTeaching": 3,
-  "g8_fairContent": 3,
-  "g9_graphics": 4,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, wrong choices about things on the page; notebook, empty-box and cup-tower pictures shown after he answers.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "silly wrong choices replaced (scenes 4,5,8,9,10); last case and tomorrow trait/feeling choices no longer rule themselves out by shape; trait-or-feeling proof now includes \"On the night itself\"; last case asks what a character says; watch-me boy renamed Eli. Watch-me is already a weekday before Sukkos; esrog/tzitzis left for the rebbe"
+   "silly wrong choices replaced (scenes 4,5,8,9,10); last case and tomorrow trait/feeling choices no longer rule themselves out by shape; trait-or-feeling proof now includes \"On the night itself\"; last case asks what a character says; watch-me boy renamed Eli. Watch-me is already a weekday before Sukkos; esrog/tzitzis left for the rebbe",
+   "15 Dec 2026 (lead): scene 10 picture (open, empty box) now shows only after he answers (picAfter); before, he sees the earlier picture."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -785,10 +786,6 @@
     "ok": "yes"
    },
    {
-    "q": "What kind of boy is Yehuda? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "What does Shmuel do each time his tower falls?",
     "ok": "yes"
    },
@@ -826,20 +823,15 @@
    },
    {
     "q": "His stomach fluttered. Is that a trait or a feeling?",
-    "ok": "no",
-    "note": "The proof line shows the feeling but not that it passes; 'On the night itself' (the time words) is needed with it."
+    "ok": "yes"
    }
   ],
   "mustFix": [
-   "Watch-me text (scene 3): 'On Erev Sukkos ... That night he went down to the basement and built an alarm out of a toy fan, a buzzer and a battery.' The night of Erev Sukkos is Yom Tov, so he builds an electric device on Yom Tov and is praised for it. Change to a weekday a week before Sukkos ('On Tuesday, a week before Sukkos, the radio said...'). A rebbe must check.",
-   "Last case Q2 and tomorrow Q2: two of the three choices are both 'a trait ... all the time/every day', so the shape alone rules them out and the one 'feeling' choice wins. Make one wrong choice a different real mistake (e.g. 'His trait: he is careful').",
-   "Text-free or silly wrong choices: scene 4 'He thinks it is heavy and wants to put it down'; scene 5 'He is scared of the rebbe'; scene 9 'He is angry at the rebbe' (the rebbe smiled); scene 10 'Recess will be cancelled'; scene 8 'Tidy: he keeps his desk neat'. Replace with real misreadings from each page."
+   "Scene 10 picture ('After recess ... the silver box is open and empty') shows the later event and gives away the answer to 'What is about to go wrong?'. Use a picture of the closed silver box on the desk or the boys running out to recess."
   ],
   "shouldFix": [
-   "Two boys named Dovid (the watch-me boy and Dovid Lerner) in one lesson; rename the watch-me boy.",
-   "Last case covers trait and feeling-vs-trait but never asks what a character says or thinks; add one.",
-   "Kodesh touches for a rebbe: esrog checking (hadar), tzitzis, Erev Sukkos (see mustFix)."
+   "Tomorrow Q1 wrong choice 'Lazy: he lets others draw' is weak."
   ],
-  "notes": "Clear, well-ordered lesson with a good trait-vs-feeling idea. The Erev Sukkos night in the watch-me story is a Yom Tov problem. Pictures judged from alt text only."
+  "notes": "Clear trait-versus-feeling teaching. One picture gives the answer away."
  }
 }

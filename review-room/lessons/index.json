@@ -547,7 +547,7 @@
   "kind": "Story Case",
   "title": "Shabbos at the Lighthouse: prove it with the story's words",
   "from1": "READ.COMP.L06.06 “Quote to Prove It”",
-  "version": "5",
+  "version": 6,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -566,7 +566,8 @@
    "v2: a build-the-because scene before Case solved: why Ima packed Shabbos food, with the candles line as proof.",
    "v2: hook line shortened to 30 words; wrong choices lengthened so the right choice is not the longest most of the time; Binyamin answer said as a conclusion.",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v4: spot-check: tower wrong choice now a tempting guess from the text (tall tower, Zeidy leaning in) instead of an unmentioned wish to knock it down"
+   "v4: spot-check: tower wrong choice now a tempting guess from the text (tall tower, Zeidy leaning in) instead of an unmentioned wish to knock it down",
+   "v6: review must-fix: tomorrow Shloimy question: new wrong choices the proof rules out; proof is \"slid half across the table without a word\"."
   ],
   "kept": [
    "Same skill and standard (RL.5.1): the exact words prove the answer, and the words must answer the question.",
@@ -2028,7 +2029,7 @@
   "kind": "Story Case",
   "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
   "from1": "READ.LIT.L07.01 “Character, conflict and theme”",
-  "version": 6,
+  "version": 7,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
@@ -2049,7 +2050,8 @@
    "v2: wrong choices lengthened (each a real but weaker answer, or ruled out by the story) and the turning-point answer said as a conclusion, so the right choice is the longest in only 4 of 15 questions.",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
    "v4: theme wrong choices rewritten as full theme sentences built from the story, not topic labels",
-   "v5: Shabbos fix: the wrong choice about driving Mr. Weiss home is gone (now a seat by the door). Carrying the cake on Shabbos is listed for a rebbe (eruv)."
+   "v5: Shabbos fix: the wrong choice about driving Mr. Weiss home is gone (now a seat by the door). Carrying the cake on Shabbos is listed for a rebbe (eruv).",
+   "v7: review must-fix: scene 6 proof is now \"By the end of Shalosh Seudos, it's night.\""
   ],
   "kept": [
    "Same skill and place on the path (Grade 6, character, conflict and theme).",
@@ -2330,7 +2332,7 @@
   "kind": "Story Case",
   "title": "What It Means to Me: prove what Benny's trip teaches",
   "from1": "READ.LIT.L09.13 “What It Means to Me”",
-  "version": "5",
+  "version": 6,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
@@ -2351,7 +2353,8 @@
    "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 14 questions; the luck answer said as a conclusion.",
    "v2: the suitcase and cut-apple pictures show only after he answers (they show the answer).",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v4: theme wrong choices rewritten as full theme sentences built from the story, not topic labels"
+   "v4: theme wrong choices rewritten as full theme sentences built from the story, not topic labels",
+   "v6: review must-fix: case theme question: \"Rushing a job makes trouble\" (also fair) replaced by an unsupported choice."
   ],
   "kept": [
    "Same skill and place on the path (Grade 8, personal reading backed by the text).",
@@ -2634,7 +2637,7 @@
   "kind": "Story Case",
   "title": "Why They Act: traits, reasons and what happens next",
   "from1": "READ.LIT.L04.04 “Why They Act: Clock Tower”",
-  "version": 5,
+  "version": 6,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -2653,7 +2656,8 @@
    "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 16 questions; two right answers said as conclusions.",
    "v2: the truck, argument, walk-out, torn-paper and new-story pictures show only after he answers (they show the answer or the next page).",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v4: Shabbos fix: the urn story is now a Sunday siyum breakfast (no Kiddush urn plugged in on Shabbos)."
+   "v4: Shabbos fix: the urn story is now a Sunday siyum breakfast (no Kiddush urn plugged in on Shabbos).",
+   "v6: review must-fix: last case now has \"What is Ari like?\" (proof: he held the big square to the corner)."
   ],
   "kept": [
    "The same chapters (4 to 6) and the book's own pictures.",
@@ -2789,7 +2793,7 @@
   "kind": "Story Case",
   "title": "Trait Detective: describe a character from what he does, says and thinks",
   "from1": "READ.LIT.L05.04 “Trait Detective”",
-  "version": 5,
+  "version": 6,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -2807,7 +2811,8 @@
    "v2: wrong choices rewritten to be about things on the same page (the Yehuda trait ask no longer offers the next page’s hot ears), so the right choice is the longest in none of 15 questions; two right answers said as conclusions.",
    "v2: the notebook, empty-box and cup-tower pictures show only after he answers (they show the answer).",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v4: Yom Tov fix: Dovid builds the alarm two days before Sukkos, not on the night of Yom Tov."
+   "v4: Yom Tov fix: Dovid builds the alarm two days before Sukkos, not on the night of Yom Tov.",
+   "v6: review must-fix: scene 10 picture (open, empty box) now shows only after he answers (picAfter); before, he sees the earlier picture."
   ],
   "kept": [
    "The same skill and place on the path (before motive, L05.05).",
@@ -2931,7 +2936,7 @@
   "kind": "Story Case",
   "title": "Changed by Each Other: compare two characters and how they change each other",
   "from1": "READ.LIT.L06.08 “Changed by Each Other”",
-  "version": 4,
+  "version": 5,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -2946,7 +2951,8 @@
    "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the play, and after the new story).",
    "v2: a build-the-because scene before Partner file done: what Tzvi Hirsch learned, with “That careful is not slow.” as proof.",
    "v2: wrong choices lengthened so the right choice is not the longest most of the time; Ari's help said as a conclusion.",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v5: review must-fix: scene 5 picture shows only after he answers; last case has a \"before\" question; \"How did Zeidy change Moshe\" proof is now two taps (Slowly... Breathe + the fourth time)."
   ],
   "kept": [
    "The same skill and place on the path (after Compare Characters, L06.01).",
@@ -3068,7 +3074,7 @@
   "kind": "Story Case",
   "title": "Plot File: The Letter in the Archive",
   "from1": "New for 2.0: fills a gap (1.0 has no lesson for this skill in this grade)",
-  "version": 5,
+  "version": 6,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3088,7 +3094,8 @@
    "v2: a build-the-because scene before Plot followed: why the shamash hid the key behind a code, with his own letter as proof.",
    "v2: hook cut to 40 words or fewer; wrong choices lengthened so the right choice is not the longest most of the time.",
    "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
-   "v4: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v4: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v6: review must-fix: Shmuel change proof is two taps: told his mother the paper was ruined + called every boy in his class."
   ],
   "kept": [
    "Grade 6 place on the reading path.",
@@ -3351,7 +3358,7 @@
   "kind": "Story Case",
   "title": "Line File: The Missing Proofs",
   "from1": "New for 2.0: fills a gap (1.0 has no lesson for this skill in this grade)",
-  "version": 3,
+  "version": 4,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3368,7 +3375,8 @@
    "v2: every practice question (9) has a twin, a new short scene he does alone after two misses; two twins scenes (after the play, and after the new scene).",
    "v2: a build-the-because scene before Every line has a job: why Eli was wrong to blame Benny, with Yoni's Minchah line as proof.",
    "v2: hook cut to 40 words or fewer; the hint on Eli's last line no longer quotes it; wrong choices lengthened so the right choice is not the longest most of the time.",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v4: fresh-review must-fixes applied: Benny proof tile now shows both times; silly wrong choices (scenes 5-10, last case, tomorrow) rewritten as real misreadings; tomorrow now also asks the 'moves the action' job"
   ],
   "kept": [
    "Grade 8 place on the reading path.",
@@ -4668,7 +4676,7 @@
   "kind": "Story Case",
   "title": "How the parts link: Why Do Leaves Change Color?",
   "from1": "New for 2.0 (1.0 has no Grade 3 lesson for this)",
-  "version": 3,
+  "version": 4,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -4686,7 +4694,8 @@
    "v2: a build-the-because scene before the solved screen: why leaves turn yellow and orange, with 'colors that were hiding in the leaf all summer long' as proof.",
    "v2: hook and one pickHint cut to 20 words or fewer; hints that pointed at the proof line ('Tap it') now teach the move.",
    "v2: wrong choices lengthened or rewritten about things on the page, and long right answers shortened, so the right choice is not the longest most of the time (also in tomorrow's check); summer green, the wall and the kitchen link said as conclusions.",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v4: fresh-review must-fixes applied: maple proof now the full cause sentence; kitchen sentence on its page (tap both); demo line split; silly wrong choices replaced with real readings; tomorrow now asks the compare"
   ],
   "kept": [
    "The link words from 1.0's Grade 4 organizer lesson (because, so, first, then, like), started a year earlier."

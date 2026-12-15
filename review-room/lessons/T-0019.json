@@ -4,7 +4,7 @@
  "NOTE": "Strand 3 'Characters, setting and plot', Grade 5 step. He reads the whole play The New Partners and fills a partner file: how the two boys are different, what each brings when they work together, and how each changes the other. Each ask: pick, then tap the words that prove it. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0019",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -245,7 +245,8 @@
      "partNote": "That shows Eli. Now find what Saba wants.",
      "hint": "Look at what each one does first: one with the box, one with the paper."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -573,6 +574,21 @@
    "text": "Moshe did everything in a hurry. He ate in a hurry and davened in a hurry. He even tied his shoes in a hurry, so they always came undone.\n\nHis Zeidy fixed watches. One afternoon Zeidy handed him a tiny screw. \"Put it in,\" he said. Moshe rushed and dropped it three times. Zeidy waited. \"Slowly,\" he said. \"Breathe.\" The fourth time, Moshe did it slowly, and the screw went in.\n\nZeidy's eyes were not so good anymore. So Moshe showed him the flashlight on his own old phone. Now Zeidy shines it into every watch. And Moshe? He ties his shoes twice, slowly, and they stay tied.",
    "asks": [
     {
+     "q": "What was Moshe like at the start?",
+     "choices": [
+      "Always rushing",
+      "Slow and careful",
+      "Good at fixing watches"
+     ],
+     "answer": "Always rushing",
+     "proof": [
+      "He even tied his shoes in a hurry, so they always came undone."
+     ],
+     "slot": "b",
+     "label": "Moshe before",
+     "icon": "who"
+    },
+    {
      "q": "How did Zeidy change Moshe?",
      "choices": [
       "Zeidy taught him how to tie his shoes",
@@ -581,13 +597,20 @@
      ],
      "answer": "Zeidy taught him to slow down and be careful",
      "proof": [
-      "He ties his shoes twice, slowly"
+      [
+       "Slowly,\" he said. \"Breathe."
+      ],
+      [
+       "The fourth time, Moshe did it slowly, and the screw went in."
+      ]
      ],
      "pickHint": "",
      "hint": "",
      "slot": "m",
      "label": "Moshe after",
-     "icon": "who"
+     "icon": "who",
+     "proofAll": true,
+     "partNote": "Good. Now find what Moshe did next."
     },
     {
      "q": "How did Moshe help Zeidy?",
@@ -708,25 +731,26 @@
   "why": "Before / what one did / after is a pattern that grows with many short pairs: a quick round of 'trait or change?' and 'which line shows the after?'."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 4,
+  "g9_graphics": 3,
   "g10_interesting": 4,
-  "g11_connection": 4,
+  "g11_connection": 5,
   "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths, Ari's help said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
-   "tomorrow Q1 proof now shows cause and change; last case and tomorrow get a \"before\" question; silly wrong choices replaced; answer positions varied"
+   "tomorrow Q1 proof now shows cause and change; last case and tomorrow get a \"before\" question; silly wrong choices replaced; answer positions varied",
+   "15 Dec 2026 (lead): scene 5 picture shows only after he answers; last case has a \"before\" question; \"How did Zeidy change Moshe\" proof is now two taps (Slowly... Breathe + the fourth time)."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -783,10 +807,6 @@
     "ok": "yes"
    },
    {
-    "q": "What did Tzvi Hirsch learn from Binyamin? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "How were the two boys different at the start?",
     "ok": "yes"
    },
@@ -812,16 +832,20 @@
    },
    {
     "q": "How did Zeidy change Moshe?",
+    "ok": "no",
+    "note": "\"He ties his shoes twice, slowly\" shows Moshe is slow now, not that Zeidy taught him"
+   },
+   {
+    "q": "How did Moshe help Zeidy?",
     "ok": "yes"
    },
    {
-    "q": "How did Moshe change Zeidy?",
+    "q": "How were Ezra and Yitzy different at the start?",
     "ok": "yes"
    },
    {
     "q": "How did Ezra change Yitzy?",
-    "ok": "no",
-    "note": "'Yitzy's rows were neat and full' shows the result, not that Ezra caused it; the proof must include 'Ezra showed Yitzy how to leave space between the seeds'."
+    "ok": "yes"
    },
    {
     "q": "How did Yitzy change Ezra?",
@@ -829,15 +853,13 @@
    }
   ],
   "mustFix": [
-   "Tomorrow Q1 (Ezra changing Yitzy): change the proof key to 'Ezra showed Yitzy how to leave space between the seeds' plus the neat rows, so the proof shows the cause and the change.",
-   "Last case and tomorrow ask only how each changed the other; neither asks how the two were different at the start (the 'compare two characters' half of the 'I can'). Add a 'before' question to both, as the class case already does.",
-   "Silly or text-free wrong choices: last case Q2 'He taught Zeidy how to fix watches with a tiny screw' and 'He made Zeidy hurry'; Q1 'Zeidy gave Moshe a new phone'; tomorrow Q2 'Yitzy taught Ezra to draw plans' and 'Ezra stopped making plans'; Q1 'Ezra planted the pumpkin for him'; scene 7 'They both stop trying new ideas'; scene 6 'Mr. Halpern tells him to test'. Replace with real misreadings of each text."
+   "Last case (scene 15) has no 'before' question although the fix note says one was added: it asks only how each boy changed the other. Add 'How was Moshe different at the start?' (Hurried in everything / Slow and careful / Scared of watches), proof 'Moshe did everything in a hurry.'",
+   "Last case Q1: change the proof to 'Slowly, he said. Breathe.' plus 'The fourth time, Moshe did it slowly, and the screw went in.' so the proof shows Zeidy changing him.",
+   "Scene 5 picture shows folded triangles and Binyamin testing a tube, which come later and give away the answer. Use the plain cast card or tubes picture."
   ],
   "shouldFix": [
-   "In the last case 'Moshe changed Zeidy' is a stretch: Zeidy gets help, he does not change; use a case where both really change.",
-   "The right choice is first and the longest in most questions; vary position and length.",
-   "No kodesh or Shabbos problem (Motzei Shabbos story-asking, Chanukah, chavrusos are fine)."
+   "Tomorrow Q2 wrong choice 'Ezra made Yitzy plant everything on graph paper' is weak."
   ],
-  "notes": "Clear before/together/after frame and a good before-after worked example. Last case and tomorrow miss the 'compare' half and have a causal-proof gap. Pictures judged from alt text only."
+  "notes": "Clear two-way change structure. Last case is missing its before question and one proof is weak."
  }
 }

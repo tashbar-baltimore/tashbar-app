@@ -19,7 +19,10 @@
    "sourceFile": "src/U_G4_READ_COMP.html (lines 292-320; also src/CoreDataC457.html)",
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can use signal words like then, because and but to tell how a part of a text is built: time order, cause and effect, or compare.",
