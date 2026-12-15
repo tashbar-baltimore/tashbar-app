@@ -317,7 +317,7 @@ const groups=a=>a.proofAll?[].concat(a.proof).map(p=>[].concat(p)):[[].concat(a.
 function sentHas(text,k,list){const ids=sentIdx(text);return [...spans(text,list)].some(j=>ids[j]===k)}
 function mix(a,k){const h=t=>{let x=2166136261;for(const ch of String(k)+'|'+t){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return x>>>0};return [...a].sort((p,q)=>h(p)-h(q))}
 const firstSent=t=>{const m=String(t).match(/^.*?[.!?](\s|$)/);return m?m[0].trim():String(t)};
-const restSents=t=>String(t).slice(firstSent(t).length).trim().match(/[^.!?]+[.!?]+/g)||[];
+const restSents=t=>String(t).slice(firstSent(t).length).trim().match(/[^.!?]+[.!?]+["”’]*/g)||[];
 
 /* sound + voice */
 let AC=null,muted=false;
