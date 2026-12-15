@@ -20,7 +20,7 @@ const MAP = [['/vendor/', R + '/web/vendor/'], ['/pics/', R + '/art/pics/'], ['/
       return (...a) => setTimeout(() => { out.push('call ' + k);
         if (k === 'gcMine' || k === 'gcFromLesson') return okf && okf(JSON.parse(JSON.stringify(V)));
         if (k === 'gcStart') return okf && okf({ ok: true, id: 'rs' + Math.random().toString(36).slice(2, 10) });
-        if (k === 'gcSave') { const n = a[3].answers.filter(x => x.ok !== false).length; return okf && okf({ ok: true, paid: [{ why: 'right answer', cents: 100 }], cents: 100, qualified: true, newBest: false, best: 3000, mastered: [], built: a[3].lv, cur: 'L1', levels: V.levels, today: V.today, boss: {}, masteredSkills: [], balance: 20 }); }
+        if (k === 'gcSave') { const n = a[3].answers.filter(x => x.ok !== false).length; return okf && okf({ ok: true, today: { cents: 100, cap: 2500 }, paid: [{ why: 'right answer', cents: 100 }], cents: 100, qualified: true, newBest: false, best: 3000, mastered: [], built: a[3].lv, cur: 'L1', levels: V.levels, today: V.today, boss: {}, masteredSkills: [], balance: 20 }); }
         return orig.withSuccessHandler(okf).withFailureHandler(nof)[k](...a); }, 60); } });
     window.google.script.run = chain(null, null); if (window.TLStage && !window.__nos) { window.__nos = 1; const mk = TLStage.make; TLStage.make = (el, o) => mk(el, Object.assign({}, o, { onSlow: () => out.push('slow (ignored for the sample)') })); }
     SRV.token = 't'; A.st = loadStudent({ id: 'TEST-GT9', name: 'Made-up Boy' }); A.st.grade = 2; A.st.skills = {}; A.st.balance = 12; A.view = 'hub';

@@ -71,7 +71,7 @@
   function show0(n) {
     var d = n.d, op = n.op, p;
     if (op === 'end') { p = d[0].split('_'); var sp = p[0].lastIndexOf(' ') + 1; return { html: esc(p[0].slice(0, sp)) + '<span style="white-space:nowrap">' + esc(p[0].slice(sp)) + '{in}</span>' + esc(p[1]), long: true, tag: 'Snap on the ending', say: d[0].replace('_', ', blank,') }; }
-    if (op === 'endw') return { html: '<b>' + esc(d[0]) + '</b> = ' + esc(d[1]) + ' + {in}', long: true, tag: 'Word sum: pull off the ending', say: d[0] + ' is ' + d[1] + ' plus what?' };
+    if (op === 'endw') return { html: esc(d[1]) + ' + {in} makes <b>' + esc(d[0]) + '</b>', long: true, tag: 'Which ending makes the word?', say: d[1] + ' plus what ending makes ' + d[0] + '?' };   /* review 11: he pushes the ending in, so the lock asks for it (no pull off, no = sign) */
     if (op === 'flash') return { html: '<span class="tw-flash">' + esc(d[0]) + '</span><br>Which one did you see? {in}', long: true, tag: 'Catch it in a flash', say: 'Look fast! Which one did you see?' };
     if (op === 'spell') { p = d[4].split('_'); return { html: esc(p[0]) + '{in}' + esc(p[1]), long: true, tag: 'Spelling lock: which key is spelled right?', say: 'Spell the word ' + d[0] + '. ' + fill(d[4], d[0]) }; }
     if (op === 'name') return { html: '<b>' + esc(d[0].split(', ').join(' · ')) + '</b><br>They are all {in}', long: true, tag: 'Hang the label on the ring', say: d[0] + '. What group are they all in?' };
@@ -120,7 +120,7 @@
   function why(it) {
     var n = N(it), d = n.d, op = n.op;
     if (op === 'end') return '<div><b>' + esc(d[2]) + '</b> means ' + esc(evOf(d)) + '.</div><div>' + esc(endFill(d, d[2])) + '</div>';
-    if (op === 'endw') return '<div>' + esc(d[0]) + ' = <b>' + esc(d[1]) + '</b> + <b>' + esc(d[2]) + '</b>.</div><div>' + esc(d[2]) + ' means ' + esc(EM[d[2]]) + '.</div>';
+    if (op === 'endw') { var tl = String(d[0]).slice(String(d[1]).length); return '<div><b>' + esc(d[0]) + '</b> ends in <b>' + esc(tl) + '</b>, so the ending is <b>' + esc(d[2]) + '</b>.</div><div>' + esc(d[1]) + ' + ' + esc(d[2]) + ' makes ' + esc(d[0]) + '.</div>'; }   /* review 11: look at the end of the word (not what the ending means) */
     if (op === 'flash') return '<div>The word was <b>' + esc(d[0]) + '</b>, spelled ' + esc(spell(d[0])) + '.</div><div>Look closely: ' + grey([d[1], d[2], d[3]], d[1]) + '</div>';
     if (op === 'spell') return '<div><b>' + esc(d[0]) + '</b> is spelled ' + esc(spell(d[0])) + '.</div><div>' + esc(fill(d[4], d[0])) + '</div>';
     if (op === 'name') return '<div>' + esc(d[0]) + ': all <b>' + esc(d[1]) + '</b>.</div>';
@@ -230,7 +230,7 @@
     var cur = lvObj(sum.cur || S.view.cur); if (!cur) return 'Tomorrow: keep every key bright.';
     var ch = (S.view.chapters || []).filter(function (c) { return c.id === cur.ch; })[0];
     var all = sum.stars && sum.stars.length && sum.stars.every(Boolean);
-    if (cur.id === sum.lv) return all ? 'Strong door! One more strong round on another day makes ' + cur.name + ' yours for good.' : 'Tomorrow: ' + cur.name + ' again, to make this door strong.';
+    if (cur.id === sum.lv) return all ? 'Strong door! One more strong round on another day makes ' + cur.name + ' yours for good.' : 'Tomorrow: ' + cur.name + ' again.';
     return 'Tomorrow: ' + cur.name + (ch ? ', in ' + ch.name : '') + '.';
   }
   function endLines(sum) {
@@ -643,8 +643,8 @@
       p.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tw]'); if (!b || !T || H !== h) return; T.pref = b.getAttribute('data-tw'); T.prefTo = (V.turned || 0) + 5; p.style.display = 'none';
         try { if (h.api && h.api.sound) h.api.sound('game-sfx-click', { vol: 0.5 }); } catch (x) {} if (h.bub) { h.bub.textContent = 'Reb Shimon: ' + (T.pref === 'end' ? 'Sentence locks it is!' : 'Word sums it is!'); h.bubT = h.S.time + 1.6; } }); }
     p.innerHTML = '<div style="margin-bottom:6px">Which locks next?</div>' + TLK.quiet('Sentence locks', 'data-tw="end"') + ' ' + TLK.quiet('Word sums', 'data-tw="endw"');
-    var wd = wide(); p.style.display = 'block'; p.style.left = wd ? '1.5%' : '50%'; p.style.top = wd ? '14%' : '48%'; p.style.transform = wd ? '' : 'translateX(-50%)';
-    clearTimeout(h.pickTo); h.pickTo = setTimeout(function () { if (h.pick) h.pick.style.display = 'none'; }, 7000); }
+    var wd = wide(); p.style.display = 'block'; p.style.left = wd ? '1.5%' : '50%'; p.style.top = wd ? '14%' : 'auto'; p.style.bottom = wd ? 'auto' : '27%'; p.style.transform = wd ? '' : 'translateX(-50%)';
+    clearTimeout(h.pickTo); h.pickTo = setTimeout(function () { if (h.pick) h.pick.style.display = 'none'; }, 5000); }
   function hallBurst(h, x, y, n) { for (var i = 0; i < n && h.sp.length < 60; i++) { var a = Math.random() * Math.PI * 2, s = 0.6 + Math.random() * 1.6; h.sp.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s + 0.6, life: V.reduce ? 0.4 : 0.7 + Math.random() * 0.5 }); } }
   function doorOpen(api) {   /* once a round: the finale, or the round's end for a chapter test won */
     if (!V || V.open >= 0 || V.opening) return; var v = V; v.opening = true;
@@ -683,7 +683,7 @@
   function baseSet(h, it) {   /* review 10 (D2): the plain word waits in the lock (plant); his key brings the ending and they snap into one word (planted) */
     if (h.basePl) { h.S.scene.remove(h.basePl); h.basePl.geometry.dispose(); if (h.basePl.material.map) h.basePl.material.map.dispose(); h.basePl.material.dispose(); h.basePl = null; }
     var n = it && N(it); if (!n || (n.op !== 'end' && n.op !== 'endw') || !n.d[1]) return;
-    try { var pl = h.S.plate(String(n.d[1]), { w: 1.7, h: 0.5, tex: 'plaster', fill: '#f6ead0', edge: '#9a6e26' }); pl.material.transparent = true; pl.material.opacity = 0.92; pl.scale.setScalar(h.r * 0.5); pl.position.set(h.cx, h.cy - h.r * 0.36, h.r * 0.2 + 0.28); h.S.scene.add(pl); h.basePl = pl; } catch (e) {} }
+    try { var pl = h.S.plate(String(n.d[1]), { w: 1.7, h: 0.5, tex: 'plaster', fill: '#f6ead0', edge: '#9a6e26' }); pl.material.transparent = true; pl.material.opacity = 0.92; pl.scale.setScalar(h.r * (wide() ? 0.5 : 0.8)); pl.position.set(h.cx, h.cy - h.r * 0.36, h.r * 0.2 + 0.28); h.S.scene.add(pl); h.basePl = pl; } catch (e) {} }
   function jamSet(h, w) {   /* the jammed key: the wrong word sits in the lock and rattles until his key knocks it out */
     if (h.jam) { var o = h.jam; h.jam = null; if (!V.reduce) hallBurst(h, h.cx + h.r * 0.2, h.cy - h.r * 0.36, 14); h.S.scene.remove(o); }
     if (!w) return; try { var pl = h.S.plate(w, { w: 1.7, h: 0.5, tex: 'plaster', fill: '#f6ead0', edge: '#9a6e26' }); pl.material.transparent = true; pl.material.color && pl.material.color.set('#ffc9b8'); pl.scale.setScalar(h.r * 0.5); pl.position.set(h.cx, h.cy - h.r * 0.36, h.r * 0.2 + 0.3); h.S.scene.add(pl); h.jam = pl; h.jamT = h.S.time; } catch (e) {} }
@@ -696,10 +696,11 @@
   var JOB = null, JOIN = null;   /* the card watcher for the joined word */
   function hallAnswer(r, api) {
     var h = H; if (!h || !h.ready) return; var t = h.S.time, plate = null;
+    if (h.pick) h.pick.style.display = 'none';   /* review 11: the choice closes as soon as he answers a lock */
     try { if (api && api.sound) api.sound('game-sfx-click', { vol: 0.5 }); } catch (e) {}   /* review 8 (D2): a click on the tap itself */
     if (h.jam && r.ok) jamSet(h, '');   /* his right key knocks the jammed one out */
     if (r.ok && r.streak && r.streak % 5 === 0) guideSay(h, 'five', true); else if (!r.ok && wide()) guideSay(h, N(r.item).op !== 'end' ? 'misw' : /(two|three|many) /.test(String((N(r.item).d || [])[0])) ? 'missn' : 'miss'); else if (V.mode !== 'place' && (r.stones || 0) === (V.need || 20) - 1) guideSay(h, 'last', true);
-    var nOp = r.item ? N(r.item) : null, snapTo = r.ok && nOp && nOp.op === 'end' ? keyWord(r) : '';   /* review 6 (D1): Snap on the ending: the key flies with the plain word and the ending snaps on in the lock */
+    var nOp = r.item ? N(r.item) : null, snapTo = r.ok && nOp && nOp.op === 'end' ? keyWord(r) : r.ok && nOp && nOp.op === 'endw' ? String(nOp.d[0]) : '';   /* review 11: a word sum snaps into the whole word too (walk + -ed: walked) */   /* review 6 (D1): Snap on the ending: the key flies with the plain word and the ending snaps on in the lock */
     try { var w = snapTo ? String(right(r.item)) : keyWord(r);   /* review 9: the key he tapped (-ed) flies with its own ending, and snaps on to make worked in the lock */ if (w) { plate = h.S.plate(w, { w: 1.7, h: 0.5, tex: 'plaster', fill: '#f6ead0', edge: '#9a6e26' }); plate.material.transparent = true; plate.scale.setScalar(h.r * 0.5); h.S.scene.add(plate); } } catch (e) { plate = null; }
     if (h.key) dropPlate(h, h.key);   /* a quick boy: the last key's plate goes before the new one comes */
     var fr = h.from; if (!fr && h.rack && h.rack.length) { var rk = h.rack.filter(function (q) { return q.userData.v === String((window.TLGAME.state() || {}).round && window.TLGAME.state().round.typed); })[0] || h.rack[h.focus] || null; if (rk) fr = { x: rk.position.x, y: rk.position.y }; }
