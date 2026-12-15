@@ -242,7 +242,7 @@ async function classPage(cid){ BID = null; K = null; RUN = null;
 const isParent = () => Store.mode==='local' || !!(BOY && (BOY.guardians||[]).includes((Store.user()||{}).uid));
 function keepClip(it, mark){ const bid=BID, day=RUN&&RUN.day;
   Voice.stop().then(c=>{ if(c && bid) return Store.addClip(bid, {blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark, markBy:'live', day}); })
-    .catch(e=>{ const el=document.getElementById('saved'); if(el) el.textContent='A recording was not saved: '+(e&&e.message||e); }); }
+    .catch(e=>{ console.warn('recording not saved', e); const el=document.getElementById('saved'); if(el) el.textContent='A recording was not saved: '+(e&&e.message||e); }); }
 function voicePanel(){
   if(!Voice.supported()) return '';
   const v = BOY && BOY.voice || {};
