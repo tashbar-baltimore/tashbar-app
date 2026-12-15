@@ -109,6 +109,14 @@
       rows.forEach(function (r) { r.onclick = function () { var g = +r.dataset.part; if (got.indexOf(g) >= 0) return; got.push(g);
         rows.forEach(function (x) { if (+x.dataset.part === g) x.classList.add('on'); }); STAGE.tone([[560 + got.length * 90, .05, .1, 'triangle']]); say(); }; });
       $('#actok').onclick = function () { if (!got.length) { PV.info('Tap a part first.'); return; } done(got.reduce(function (t, g) { return t + (g === 0 ? top : bot) * c; }, 0), $('#actok')); }; },
+    minus: function (it, w, done) {   /* times 9 = times 10, less one group: the last row is the extra one; he taps it to take it away */
+      var rows = $$('.tkrow'), last = rows[rows.length - 1], c = last.querySelectorAll('.tk,.tkb').length, R10 = rows.length, off = false,
+        rl = actBox(w, R10 + ' × ' + c + ' = <b>' + R10 * c + '</b>. Tap the row to take away.');
+      last.classList.add('tapme'); last.style.cssText += ';border-top:4px dashed #e0452b;padding-top:8px';
+      last.onclick = function () { if (off) return; off = true; last.style.opacity = '.25'; last.style.textDecoration = 'line-through';
+        Array.prototype.forEach.call(last.querySelectorAll('.tk'), function (t) { t.style.backgroundColor = '#c9b48e'; });
+        rl.innerHTML = R10 + ' × ' + c + ' = ' + R10 * c + ' &nbsp;−&nbsp; ' + c + ' &nbsp;→&nbsp; <b>' + (R10 - 1) * c + '</b>'; STAGE.tone([[440, .05, .1, 'triangle'], [330, .05, .12, 'triangle']]); };
+      $('#actok').onclick = function () { done(off ? (R10 - 1) * c : R10 * c, $('#actok')); }; },
     onerow: function (it, w, done) {   /* how many in each row: tap each counter in the top row */
       var r0 = $$('.tkrow')[0], n = 0, rl = actBox(w, 'Tap each one in the top row.');
       $$('.tkrow').forEach(function (r, i) { if (i) r.style.opacity = '.55'; });
