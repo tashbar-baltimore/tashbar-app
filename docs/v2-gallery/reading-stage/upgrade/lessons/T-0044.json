@@ -177,7 +177,7 @@
      "hint": "Read what Ari asks right after the word picnic. What will they sit on?"
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -205,7 +205,7 @@
      "hint": "Read what he got in his room. Tap one thing."
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -295,7 +295,7 @@
      "hint": "Read what Ari adds after Shabbos. What does he say?"
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -665,7 +665,8 @@
    "15 Dec 2026: outside-audit upgrade: Grade 2 texts cut to 20 words a screen and 8 a sentence; review page, 9 twins, because scene added; two missing pictures swapped to library pictures."
   ],
   "fixedAfterReview": [
-   "Picture held back (picAfter) on every ask page; No matter what now has a clue in the text ('Even if we are sleepy!'); subject added to the blazing, tidy and crowded lines; wrong choices not in the text replaced (hungry, happy, sweet, cold); drowsy line shows his eyes closing."
+   "Picture held back (picAfter) on every ask page; No matter what now has a clue in the text ('Even if we are sleepy!'); subject added to the blazing, tidy and crowded lines; wrong choices not in the text replaced (hungry, happy, sweet, cold); drowsy line shows his eyes closing.",
+   "2026-12-15: picAfter cut back to the pages the review named (a Grade 2 reader needs the picture while he reads)."
   ]
  }
 }

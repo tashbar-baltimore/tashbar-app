@@ -225,7 +225,7 @@
      "hint": "Look at what the page says about the tree."
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -348,7 +348,7 @@
      "hint": "Ari tells what he can do, and what he can't. Read his words."
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -463,7 +463,7 @@
      "hint": "Think about the whole story. What did Dov do? Was everyone happy at the end?"
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "twins"
@@ -715,7 +715,8 @@
    "15 Dec 2026: outside-audit upgrade: Grade 2 texts cut to 20 words a screen and 8 a sentence; review page, 10 twins, because scene added; two missing pictures swapped to library pictures; answer lengths balanced."
   ],
   "fixedAfterReview": [
-   "Picture held back (picAfter) on every ask page; the end ask now says 'What happens near the end?' and no longer fills the End slot; invented wrong choices replaced by things the story says or rules out; the riddle line is now 'I will get it. I live there!'; 'small detail' ask reworded; review picture is a puppy."
+   "Picture held back (picAfter) on every ask page; the end ask now says 'What happens near the end?' and no longer fills the End slot; invented wrong choices replaced by things the story says or rules out; the riddle line is now 'I will get it. I live there!'; 'small detail' ask reworded; review picture is a puppy.",
+   "2026-12-15: picAfter cut back to the pages the review named (a Grade 2 reader needs the picture while he reads)."
   ]
  }
 }

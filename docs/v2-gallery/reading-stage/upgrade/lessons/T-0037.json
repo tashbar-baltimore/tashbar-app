@@ -190,7 +190,7 @@
    "pic": "g1-sukkah-p6",
    "alt": "Shmuli and Eli run out of the house and point up at a rainbow over the sukkah.",
    "text": "They waited and waited. At last, no rain! A rainbow!",
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -318,7 +318,7 @@
      "hint": "Read what Moshe says. What will the rain do?"
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -362,7 +362,7 @@
      "hint": "Two of these are in the story. Which one is only in the poem?"
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -667,7 +667,8 @@
    "15 Dec 2026: outside-audit upgrade: Grade 2 texts cut to 20 words a screen and 8 a sentence; review page, 9 twins, because scene added; tip picture swapped to a library picture."
   ],
   "fixedAfterReview": [
-   "Picture held back (picAfter) on every ask page; page 'Then the rain came' now says Run! so the picture and text agree; the SAME ask is now two-part (story piece and poem piece) on its own page, and so is the because proof; invented wrong choices replaced; line edits (holds the cloth, raindrops fall, what is in both)."
+   "Picture held back (picAfter) on every ask page; page 'Then the rain came' now says Run! so the picture and text agree; the SAME ask is now two-part (story piece and poem piece) on its own page, and so is the because proof; invented wrong choices replaced; line edits (holds the cloth, raindrops fall, what is in both).",
+   "2026-12-15: picAfter cut back to the pages the review named (a Grade 2 reader needs the picture while he reads)."
   ]
  }
 }

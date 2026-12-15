@@ -155,7 +155,7 @@
      "hint": "Read the headings like road signs. Which one is about food?"
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -190,7 +190,7 @@
      "hint": "The heading says this part is about food. Which food does it name?"
     }
    },
-   "picAfter": true,
+   "picAfter": false,
    "order": "t2c-cardinal-on-snowy-branch (ORDER-T-0030.md T0030-1)",
    "pic": "t2c-cardinal-on-branch",
    "alt": "A red cardinal on a branch"
@@ -232,7 +232,7 @@
      "hint": "A bold word is in the word box. Find nest in the box."
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -267,7 +267,7 @@
      "hint": "Read what the honk does. Is a fox good news for geese?"
     }
    },
-   "picAfter": true,
+   "picAfter": false,
    "order": "t2c-blue-jay-on-branch (ORDER-T-0030.md T0030-2)",
    "pic": "t2c-blue-jay-on-branch",
    "alt": "A blue jay on a branch"
@@ -292,7 +292,7 @@
      "hint": "A heading names a part. The caption is the sentence by the picture. Look at the very bottom."
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -329,7 +329,7 @@
      "hint": "Read the sentence under the heading. Find where."
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "page",
@@ -366,7 +366,7 @@
      "hint": "Look for the word If. What comes after it?"
     }
    },
-   "picAfter": true
+   "picAfter": false
   },
   {
    "type": "twins"
@@ -612,7 +612,8 @@
   ],
   "fixedAfterReview": [
    "Wrong-bird pictures removed (finch under 'A red cardinal.', robin on the blue jay page); both pages wait for the ordered photos; heading is now 'How Do Owls Hunt?'; the second grosbeak screen now asks where to hang a feeder; Beak is a bold word; weak wrong choices replaced; picAfter on every ask page.",
-   "Pages 5 and 7: real cardinal and blue jay photos from Pixabay (library rows t2c-cardinal-on-branch, t2c-blue-jay-on-branch)."
+   "Pages 5 and 7: real cardinal and blue jay photos from Pixabay (library rows t2c-cardinal-on-branch, t2c-blue-jay-on-branch).",
+   "2026-12-15: picAfter cut back to the pages the review named (a Grade 2 reader needs the picture while he reads)."
   ]
  }
 }
