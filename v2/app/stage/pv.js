@@ -912,7 +912,10 @@
       var slips = res.filter(function (r) { return !r.ok; }).map(function (r) { return '<li>' + (r.it.short || r.it.say).replace(/<[^>]+>/g, '') + ' → <b>' + (r.it.ansText != null ? r.it.ansText : r.it.n) + '</b><br><small>' + PV.whyOf(r.it, r.ans) + '</small></li>'; }).join('');
       PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
         (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>'));
-      if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]); PV.next('Finish', function () { done(which === 'A' ? 3 : 2); }); }
+      if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]);
+        var half = window.HALF && window.HALF.of(), fin = function () { done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */
+        if (half) PV.next('On to ' + half.name, function () { PV.log.half = half.game; window.HALF.open(null, fin); });
+        else PV.next('Finish', fin); }
       else if (which === 'A') PV.next('Try a new set', function () { run(makeSet(), 'B'); });
       else PV.next('Finish', function () { done(1); });
     };

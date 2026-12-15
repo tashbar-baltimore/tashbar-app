@@ -102,6 +102,7 @@ function start(id, race) {
   ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-why" id="why" hidden></div></div>';
   hud();
   const L = id && B.level(id), lines = race ? ['The Gate Raising! Orders from every site.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to raise the gate.'] : ['Today’s orders are for ' + SITES[id] + '.', L.name.split(': ')[1] ? 'The job: ' + L.name.split(': ')[1] + '.' : ''];
+  if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now build with it!'); }   /* the bridge from the lesson, once */
   $('#card').innerHTML = '<div class="yd-intro">' + bubble(lines.filter(Boolean)) + '</div>';
   S.speak(lines.join(' ')); W.talk();
   const run = R; setTimeout(() => { if (R === run) next(); }, 3200);
@@ -235,6 +236,8 @@ function howTo(it) {
 function spot(i) { const d = document.createElement('div'), sp = W.screenOf(Math.max(0, i)) || { x: innerWidth / 2, y: innerHeight / 2 }; d.style.cssText = 'position:fixed;width:2px;height:2px;left:' + sp.x + 'px;top:' + sp.y + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); return d; }
 
 /* ---------- 4. the end of a run ---------- */
+let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
+function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
 function finish() {
   const r = R; R = null; cur = null; armed = false;
   const n = r.race ? RACE : RUN, ok = r.right; let html, say, win;
@@ -256,6 +259,13 @@ function finish() {
     say = pass ? 'Site built! ' + got.map(g => 'New for your yard: ' + g.name + '.').join(' ') : 'Good work! Get ' + PASS + ' right to build it. Try again!';
   }
   save(); W.upgrades(gear()); W.shot('gate');
+  if (FROM) {   /* from a lesson: the gold button takes him back to it; he may play on first */
+    ui.innerHTML = '<div class="yd-end"><div class="yd-endcard">' + html + '<div class="yd-endbtns">' + go('Back to the lesson') + '<button class="yd-plain" id="toplan">' + (win ? 'Play on' : 'Try again') + '</button></div></div></div>';
+    S.speak(say);
+    $('#go').onclick = backToLesson;
+    $('#toplan').onclick = () => { if (!win) return r.race ? start(null, true) : start(r.lv); const nx = B.levels.find(l => l.skill === B.level(r.lv).skill && !(P.lv[l.id] || {}).pass); start((nx || nextLevel()).id); };
+    return;
+  }
   ui.innerHTML = '<div class="yd-end"><div class="yd-endcard">' + html + '<div class="yd-endbtns">' + go(win ? 'Next' : 'Try again') + '<button class="yd-plain" id="toplan">The plan</button></div></div></div>';
   S.speak(say);
   $('#go').onclick = () => { if (!win) return r.race ? start(null, true) : start(r.lv); return allDone() && !P.race ? plan() : start(nextLevel().id); };
@@ -278,6 +288,8 @@ addEventListener('keydown', e => {
 (async function () {
   W = await createYard($('#world'));
   window.__yard = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, d: cur.d }, armed, P, stage: S.state() }), send, start, plan, title, sendNow, key, orderTap, inp: () => inp };
-  const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson */
+  const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
+  FROM = q.get('from') === 'lesson' && window.parent !== window;
+  const want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];   /* the first level of his rung he has not built yet */
   if (want) { P.seen = true; save(); start(want.id); } else title();
 })();

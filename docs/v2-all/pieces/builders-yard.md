@@ -2,7 +2,7 @@
 
 - **What the HoS asked, in his words (2026-12-15):** "It should be rebuilt with a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... comparable to something that you would buy." "Games need to be made to be part two of every core skill and complement and review and reinforce."
 - **Code:** `v2/app/games/yard/` (`index.html`, `game.js` the game, `world.js` the 3D yard, `bank.js` the levels and THE JUDGE, `help.js` the lesson's words and pictures, `yard.css`). Uses 2.0's three.js and GLTFLoader in `v2/app/lib/` and the shared models and textures in `art/`.
-- **Open it:** `/games/yard/` in the 2.0 app; a lesson hands off with `?lv=<level>` or `?skill=<rung>`.
+- **Open it:** `/games/yard/` in the 2.0 app; a lesson hands off with `?lv=<level>` or `?skill=<rung>`. **The handoff is in (2026-12-15):** passing SHOW ME in g2-math pv1-pv4 opens the yard over the lesson on the first level of that rung he has not built (`&from=lesson`: one bridge line, then the orders; the end card's gold button is "Back to the lesson"). Card: `docs/v2-all/pieces/handoff.md`.
 - **Status:** DRAFT, not reviewed. Plays start to finish at 1366x768 (story, the plan of the new quarter, a run of 20 orders with 2 misses, the WHY card, the end card). No fresh reviewer yet; G6 (5-minute random tapping, CPU 4x) not yet run.
 - **Shared core it uses:** the lesson stage `v2/app/stage/` (preview money, streak, sparks, stars, voice, the gold button).
 
