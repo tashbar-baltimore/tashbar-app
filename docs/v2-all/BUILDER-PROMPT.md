@@ -5,6 +5,12 @@ ALL OF 2.0 IN ONE SPOT — Head of School, 15 December 2026. This rule wins over
 
 The HoS: "From now on all work that takes place to transfer 1.0 to 2.0 ... in one spot for review in its totality and in its code ... a change that happens can happen to all of them, and it can all be seen at once and understood at once."
 
+DECISIONS (HoS 2026-12-15)
+1. Reading: the newest Review Rooms session is the plan for 2.0 reading, Grades 2-8 (review-room/, rules docs/review-room/). The Review Rooms also apply the HoS's notes in docs/v2-all/reviews/reading-hos-notes.md (one story per lesson, a friendly guide that talks to him on every screen, the question in its own card, a big instruction bubble that points, a clear "my turn / your turn" Watch me, no abstract steps, an empty writing box).
+2. K Kriyah Unit 8: only the shul version (PR 598, Unit 9 on top in PR 616). The kitchen version is closed.
+3. Rabbi Khaver is a 2.0 approver, with Mrs. Khaver and Esti.
+4. The Math lesson engine is THE lesson engine for every 2.0 lesson: v2/app/stage/stage.js and the Math lesson player (v2/app/g2-math/pv.js, pv.css). The Math builder moves the player into v2/app/stage/ as the shared core and writes how to use it in v2/app/stage/README.md. Every other lesson piece (K Kriyah, K Numbers, K ABC, K Shapes, Grade 1 Math, the Reading Review Rooms, the Extras) moves onto it, one piece at a time, and its card says how far it is.
+
 THE ONE SPOT
 - Code: the branch claude/v2-all in tashbar-baltimore/tashbar-app. Every piece of 2.0 lives there together.
 - Review page: /all/ in that app (v2/app/all/index.html). It opens every piece.
@@ -30,7 +36,7 @@ STEP 1 · BRING IN WHAT YOU HAVE (today, before any new work)
 
 STEP 2 · FROM NOW ON
 - Every working step lands in claude/v2-all (merge, build, look, push), at least every 20 minutes, with your card up to date. Nothing 2.0 lives only on a side branch, a pull request or a chat.
-- One shared core: lessons use the one lesson stage (v2/app/stage, rules docs/LESSON-STAGE.md) and the one look and button kit. Do not make your own copy of an engine, buttons, colors or the guide. If all lessons need a change, make it once in the core, write it in docs/v2-all/CHANGES.md, and look at every piece on /all/ before you push. If your piece still has its own engine, say so on its card; moving it onto the core is part of its work.
+- One shared core: lessons use the Math lesson engine (decision 4; rules docs/LESSON-STAGE.md) and the one look and button kit. Do not make your own copy of an engine, buttons, colors or the guide. If all lessons need a change, make it once in the core, write it in docs/v2-all/CHANGES.md, and look at every piece on /all/ before you push. If your piece still has its own engine, say so on its card; moving it onto the core is part of its work.
 - Going live is unchanged: a piece goes live only from its own pull request to main, after an approver's line (v2/README.md). Keep that pull request the same as your piece in claude/v2-all. Never merge claude/v2-all to main, never post an approval line yourself.
 - Reviews: anyone reviewing a piece writes docs/v2-all/reviews/<piece>.md (what works, what to change, ready or not) and links it on the card.
 - All school rules still apply: CLAUDE.md, picture rules, no real student data, the checks decide "ready", save credits, never start over.
