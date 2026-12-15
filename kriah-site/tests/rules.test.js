@@ -34,22 +34,15 @@ let failed = 0; const t = async (name, p) => { try { await p; console.log('ok  '
   await t('rebbe cannot add himself as a parent', assertFails(R.doc('boys/b1').update({guardians:['parent','rebbe']})));
   await t('rebbe cannot delete the boy', assertFails(R.doc('boys/b1').delete()));
   await t('stranger cannot read the class', assertFails(X.doc('classes/c1').get()));
-  // recordings
-  const clip = {item:'let:ב', say:'Beis', step:'let', mark:'RIGHT', markBy:'live', ms:900, day:1, type:'audio/webm', path:'voice/b1/k1.webm'};
-  await t('no recording before the parent allows it', assertFails(P.doc('boys/b1/clips/k1').set(clip)));
-  await t('rebbe cannot turn recording on', assertFails(R.doc('boys/b1').update({voice:{rec:true, train:false, by:'rebbe'}})));
-  await t('cannot allow training without recording', assertFails(P.doc('boys/b1').update({voice:{rec:false, train:true, by:'parent'}})));
-  await t('parent turns recording on', assertSucceeds(P.doc('boys/b1').update({voice:{rec:true, train:false, by:'parent'}})));
-  await t('a recording is saved', assertSucceeds(P.doc('boys/b1/clips/k1').set(clip)));
-  await t('a recording must point at its own sound file', assertFails(P.doc('boys/b1/clips/k2').set(Object.assign({}, clip, {path:'voice/b9/k2.webm'}))));
-  await t('stranger cannot hear his recordings', assertFails(X.doc('boys/b1/clips/k1').get()));
-  await t('his rebbe can list them', assertSucceeds(R.collection('boys/b1/clips').get()));
-  await t('his rebbe can mark one', assertSucceeds(R.doc('boys/b1/clips/k1').update({mark:'WRONG', markBy:'rebbe'})));
-  await t('a mark cannot pretend to be someone else', assertFails(R.doc('boys/b1/clips/k1').update({mark:'RIGHT', markBy:'parent'})));
-  await t('a mark cannot change what was said', assertFails(R.doc('boys/b1/clips/k1').update({say:'Kaf', markBy:'rebbe'})));
-  await t('parent turns recording off', assertSucceeds(P.doc('boys/b1').update({voice:{rec:false, train:false, by:'parent'}})));
-  await t('no new recordings once off', assertFails(P.doc('boys/b1/clips/k3').set(Object.assign({}, clip, {path:'voice/b1/k3.webm'}))));
-  await t('parent erases a recording', assertSucceeds(P.doc('boys/b1/clips/k1').delete()));
+  // recordings: no name on them, add-only
+  const clip = {item:'let:ב', say:'Beis', step:'let', mark:'RIGHT', ms:900, type:'audio/webm', path:'clips/k1abcdefgh.webm'};
+  await t('a signed-in user saves a recording', assertSucceeds(P.doc('clips/k1abcdefgh').set(clip)));
+  await t('signed-out cannot', assertFails(anon.doc('clips/k2abcdefgh').set(Object.assign({}, clip, {path:'clips/k2abcdefgh.webm'}))));
+  await t('a recording cannot carry a child or account', assertFails(P.doc('clips/k3abcdefgh').set(Object.assign({}, clip, {path:'clips/k3abcdefgh.webm', boy:'b1'}))));
+  await t('a recording must point at its own sound file', assertFails(P.doc('clips/k4abcdefgh').set(Object.assign({}, clip, {path:'clips/other.webm'}))));
+  await t('nobody can read recordings from the app', assertFails(P.doc('clips/k1abcdefgh').get()));
+  await t('nobody can list recordings', assertFails(R.collection('clips').get()));
+  await t('nobody can change a recording', assertFails(P.doc('clips/k1abcdefgh').update({mark:'WRONG'})));
   await t('parent leaves the class', assertSucceeds(P.doc('boys/b1').update({classId:null, classCode:null, className:null})));
   await t('rebbe no longer sees him', assertFails(R.doc('boys/b1').get()));
   await t('parent removes his boy', assertSucceeds(P.doc('boys/b1/state/main').delete().then(()=>P.doc('boys/b1').delete())));

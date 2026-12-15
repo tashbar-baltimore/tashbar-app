@@ -1,20 +1,15 @@
 rules_version = '2';
-// Recordings of a child reading: only his parent and (if he joined a class) his rebbe,
-// and new recordings only while his parent allows recording.
+// Recordings of children reading. Everyone who signs in agrees to be recorded.
+// A file is named only by a random id: no child, account or class.
+// The app may add a short sound file; nobody can read, list or change them from the app.
 service firebase.storage {
   match /b/{bucket}/o {
-    match /voice/{bid}/{file} {
-      function boy() { return firestore.get(/databases/(default)/documents/boys/$(bid)).data; }
-      function allowed() {
-        return request.auth != null && firestore.exists(/databases/(default)/documents/boys/$(bid))
-          && (request.auth.uid in boy().guardians
-              || (boy().classId is string
-                  && request.auth.uid in firestore.get(/databases/(default)/documents/classes/$(boy().classId)).data.rebbes));
-      }
-      allow read, delete: if allowed();
-      allow create: if allowed() && 'voice' in boy() && boy().voice != null && boy().voice.rec == true
+    match /clips/{file} {
+      allow create: if request.auth != null
+        && file.matches('[A-Za-z0-9]{10,40}[.](webm|m4a)')
         && request.resource.size < 400 * 1024
         && request.resource.contentType.matches('audio/(webm|mp4)');
+      allow read, update, delete: if false;
     }
     match /{other=**} { allow read, write: if false; }
   }

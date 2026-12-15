@@ -30,19 +30,17 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   await R.reload(); await R.waitForSelector('[data-class]'); await R.click('[data-class]'); await R.waitForSelector('.group');
   ok(/Moshe/.test(await R.textContent('#app')), 'rebbe sees him in his class');
   await R.click('[data-cboy]'); await R.waitForSelector('[data-go=check]'); ok(true, 'rebbe can practice with him');
-  // recording, saved on the server, heard by his rebbe
-  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]'); await P.waitForSelector('[data-go=voice]');
-  await P.click('[data-go=voice]'); await P.check('#vrec'); await P.click('#vsave'); await P.waitForSelector('[data-go=listen]');
-  await P.click('[data-go=check], [data-go=today]'); await P.waitForSelector('[data-a=RIGHT], #tdone');
-  for (let n=0; n<6; n++) { if (await P.$('#tdone')) { await P.click('#tdone'); continue; } if(!await P.$('[data-a=RIGHT]')) break; await P.waitForTimeout(700); await P.click('[data-a=RIGHT]'); }
-  await P.waitForTimeout(3000); await P.click('[data-go=home]'); await P.click('[data-go=listen]'); await P.waitForSelector('h2');
-  console.log('     saved-note:', await P.textContent('#saved'), '|', (await P.textContent('#app')).slice(0,200));
-  const pc = (await P.$$('[data-clip]')).length; ok(pc >= 2, pc+' recordings saved on the server');
-  await R.click('[data-go=boys]'); await R.waitForSelector('[data-class]'); await R.click('[data-class]'); await R.waitForSelector('[data-cboy]'); await R.click('[data-cboy]');
-  await R.waitForSelector('[data-go=listen]'); ok(!(await R.$('[data-go=voice]')), 'only the parent can change recording');
-  await R.click('[data-go=listen]'); await R.waitForSelector('h2'); ok((await R.$$('[data-clip]')).length === pc, 'his rebbe hears the same recordings');
-  await R.click('[data-play]'); await R.waitForTimeout(800);
-  await R.click('[data-clip] [data-mark=WRONG]'); await R.waitForFunction(()=>/Not right/.test(document.querySelector('[data-mk]').textContent)); ok(true, 'his rebbe marks one');
+  // every practice is recorded; recordings carry no name (read here with the emulator's admin key)
+  await P.reload(); await P.waitForSelector('[data-boy]'); await P.click('[data-boy]'); await P.click('[data-go=check], [data-go=today]');
+  await P.waitForSelector('[data-a=RIGHT], #tdone'); let sawDot = false;
+  for (let n=0; n<6; n++) { if (await P.$('#tdone')) { await P.click('#tdone'); continue; } if(!await P.$('[data-a=RIGHT]')) break; await P.waitForTimeout(700); sawDot = sawDot || !!(await P.$('.recdot')); await P.click(n===3?'[data-a=STUCK]':'[data-a=RIGHT]'); }
+  ok(sawDot, 'a Recording sign shows while he practices');
+  await P.waitForTimeout(3000);
+  const res = await (await fetch('http://127.0.0.1:8085/v1/projects/demo-kriah/databases/(default)/documents/clips?pageSize=50', {headers:{Authorization:'Bearer owner'}})).json();
+  const docs = res.documents || []; ok(docs.length >= 2, docs.length+' recordings saved on the server');
+  const keys = [...new Set(docs.flatMap(d=>Object.keys(d.fields)))].sort().join(',');
+  ok(keys === 'at,item,mark,ms,path,say,step,type', 'recordings carry no name, account or class ('+keys+')');
+  ok(docs.some(d=>d.fields.mark.stringValue==='STUCK'), 'the adult\'s tap is saved with the recording');
   const X = await open(); await account(X, 'other@example.com'); ok(!/Moshe/.test(await X.textContent('#app')), 'another parent does not see him');
   await X.click('[data-go=signout]'); await X.waitForSelector('#su'); ok(true, 'sign out goes back to sign in');
   ok(errs.length===0, 'no page errors '+errs.join(' | '));

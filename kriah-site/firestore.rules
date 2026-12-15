@@ -24,14 +24,6 @@ service cloud.firestore {
             && d.get('className', null) == get(/databases/$(db)/documents/joinCodes/$(d.classCode)).data.className);
     }
 
-    // recording permission: set only by a parent, about himself
-    function okVoice(d) {
-      return !('voice' in d) || d.voice == null
-        || (d.voice.keys().hasOnly(['rec','train','by','at']) && d.voice.rec is bool && d.voice.train is bool
-            && (d.voice.rec || !d.voice.train) && d.voice.by == uid());
-    }
-    function canRecord(b) { return 'voice' in b && b.voice != null && b.voice.rec == true; }
-
     match /boys/{bid} {
       allow read: if isGuardian(resource.data) || isRebbeOf(resource.data.classId);
       allow create: if signedIn()
@@ -42,23 +34,11 @@ service cloud.firestore {
       allow update: if (isGuardian(resource.data)
           && request.resource.data.guardians == resource.data.guardians
           && okName(request.resource.data.name)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','classId','classCode','className','summary','voice'])
-          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['voice']) || okVoice(request.resource.data))
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','classId','classCode','className','summary'])
           && okClass(request.resource.data))
         || (isRebbeOf(resource.data.classId)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['summary']));
       allow delete: if isGuardian(resource.data);
-
-      // one short recording of one item; only while the parent allows recording
-      match /clips/{cid} {
-        allow read, delete: if isGuardian(boy(bid)) || isRebbeOf(boy(bid).classId);
-        allow create: if (isGuardian(boy(bid)) || isRebbeOf(boy(bid).classId)) && canRecord(boy(bid))
-          && request.resource.data.keys().hasOnly(['item','say','step','mark','markBy','ms','day','type','path','at'])
-          && request.resource.data.path is string && request.resource.data.path.matches('voice/' + bid + '/' + cid + '[.](webm|m4a)');
-        allow update: if (isGuardian(boy(bid)) || isRebbeOf(boy(bid).classId))
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mark','markBy'])
-          && request.resource.data.markBy == uid();
-      }
 
       match /state/{doc} {
         allow read, write: if doc == 'main'
@@ -75,6 +55,17 @@ service cloud.firestore {
       allow update: if signedIn() && uid() in resource.data.rebbes
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']);
       allow delete: if signedIn() && uid() in resource.data.rebbes;
+    }
+
+    // Recordings: everyone who signs in agrees to be recorded. A recording carries NO child,
+    // account or class: only the item, what he should say and the adult's mark.
+    // The app can add one; nobody can read, change or list them from the app (only the school's own tools).
+    match /clips/{cid} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['item','say','step','mark','ms','type','path','at'])
+        && request.resource.data.item is string && request.resource.data.item.size() < 80
+        && request.resource.data.path is string && request.resource.data.path.matches('clips/' + cid + '[.](webm|m4a)');
+      allow read, update, delete: if false;
     }
 
     match /joinCodes/{code} {

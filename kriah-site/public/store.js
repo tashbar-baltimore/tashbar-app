@@ -37,7 +37,6 @@ function LocalStore(){
   const put = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){} };
   const me = {uid:'local', name:'This device', local:true};
   const id = () => Math.random().toString(36).slice(2,12);
-  const readClips = bid => { try{ return JSON.parse(localStorage.getItem('kriahsite:clips:'+bid)) || []; }catch(e){ return []; } };
   return {
     mode:'local',
     async ready(){ return me; }, user(){ return me; }, onUser(cb){ cb(me); },
@@ -45,7 +44,7 @@ function LocalStore(){
     async boys(){ return Object.values(db.boys).sort((a,b)=>a.name.localeCompare(b.name)); },
     async addBoy(name){ name=cleanName(name); if(!name) throw new Error('Type his first name.');
       const b={id:id(), name, classId:null, classCode:null, summary:null}; db.boys[b.id]=b; put(); return b; },
-    async removeBoy(bid){ delete db.boys[bid]; delete db.states[bid]; put(); localStorage.removeItem('kriahsite:clips:'+bid); },
+    async removeBoy(bid){ delete db.boys[bid]; delete db.states[bid]; put(); },
     async getState(bid){ return unpack(db.states[bid]); },
     async putState(bid,S){ db.states[bid]=pack(S); put(); },
     async putSummary(bid,sum){ if(db.boys[bid]){ db.boys[bid].summary=sum; put(); } },
@@ -57,15 +56,8 @@ function LocalStore(){
       let code; do code=newCode(); while(db.codes[code]);
       const c={id:id(), name, code, rebbes:['local']}; db.classes[c.id]=c; db.codes[code]={classId:c.id}; put(); return c; },
     async classBoys(cid){ return Object.values(db.boys).filter(b=>b.classId===cid); },
-    /* recordings (only with the parent's permission) */
-    async setVoice(bid,v){ db.boys[bid].voice={rec:!!v.rec, train:!!(v.rec&&v.train), at:Date.now()}; put(); return db.boys[bid]; },
-    async addClip(bid,c){ const k='kriahsite:clips:'+bid, data=await new Promise(r=>{ const f=new FileReader(); f.onload=()=>r(f.result); f.readAsDataURL(c.blob); });
-      let xs=readClips(bid); xs.push({id:id(), item:c.item, say:c.say, step:c.step, mark:c.mark||null, markBy:c.markBy||null, ms:c.ms, day:c.day, type:c.type, data, at:Date.now()});
-      for(const n of [60,20,5]){ xs=xs.slice(-n); try{ localStorage.setItem(k, JSON.stringify(xs)); break; }catch(e){} } },
-    async clips(bid){ return readClips(bid).slice().reverse(); },
-    async clipUrl(c){ return c.data; },
-    async markClip(bid,cid,mark){ const xs=readClips(bid), c=xs.find(x=>x.id===cid); if(c){ c.mark=mark; c.markBy='local'; localStorage.setItem('kriahsite:clips:'+bid, JSON.stringify(xs)); } },
-    async eraseClips(bid){ localStorage.removeItem('kriahsite:clips:'+bid); }
+    /* recordings are kept only on the server (never on this device) */
+    async addClip(){ }
   };
 }
 
@@ -101,7 +93,7 @@ function CloudStore(firebase, config){
     addBoy: wrap(async name=>{ const uid=need(); name=cleanName(name); if(!name) throw new Error('Type his first name.');
       const ref=fs.collection('boys').doc(); const b={name, guardians:[uid], classId:null, classCode:null, className:null, summary:null, created:FV.serverTimestamp()};
       await ref.set(b); return Object.assign({id:ref.id}, b); }),
-    removeBoy: wrap(async bid=>{ need(); await self.KriahStore.eraseClips(bid); await stateRef(bid).delete(); await boyRef(bid).delete(); }),
+    removeBoy: wrap(async bid=>{ need(); await stateRef(bid).delete(); await boyRef(bid).delete(); }),
     getState: wrap(async bid=>{ need(); const d=await stateRef(bid).get(); return unpack(d.exists ? d.data().S : null); }),
     putState: wrap(async (bid,S)=>{ need(); await stateRef(bid).set({S:pack(S), updated:FV.serverTimestamp()}); }),
     putSummary: wrap(async (bid,sum)=>{ need(); await boyRef(bid).update({summary:sum}); }),
@@ -120,16 +112,11 @@ function CloudStore(firebase, config){
         }catch(e){ if(!(e&&e.retry)) throw e; } }
       throw new Error('Try again.'); }),
     classBoys: wrap(async cid=>{ need(); const q=await fs.collection('boys').where('classId','==',cid).get(); return q.docs.map(row); }),
-    /* recordings (only with the parent's permission): sound in Storage voice/<boy>/<clip>, details in boys/<boy>/clips */
-    setVoice: wrap(async (bid,v)=>{ const voice={rec:!!v.rec, train:!!(v.rec&&v.train), by:need(), at:FV.serverTimestamp()}; await boyRef(bid).update({voice}); return voice; }),
-    addClip: wrap(async (bid,c)=>{ need(); const ref=boyRef(bid).collection('clips').doc(), path='voice/'+bid+'/'+ref.id+(c.type==='audio/mp4'?'.m4a':'.webm');
+    /* recordings: everyone who signs in agrees. Saved with NO child or account on them:
+       only the item, what he should say, and the adult's mark. Nobody can read them back from the app. */
+    addClip: wrap(async c=>{ need(); const ref=fs.collection('clips').doc(), path='clips/'+ref.id+(c.type==='audio/mp4'?'.m4a':'.webm');
       await st.ref(path).put(c.blob, {contentType:c.type});
-      await ref.set({item:c.item, say:c.say, step:c.step, mark:c.mark||null, markBy:c.markBy||null, ms:c.ms|0, day:c.day, type:c.type, path, at:FV.serverTimestamp()}); }),
-    clips: wrap(async bid=>{ need(); const q=await boyRef(bid).collection('clips').orderBy('at','desc').limit(40).get(); return q.docs.map(row); }),
-    clipUrl: wrap(async c=>st.ref(c.path).getDownloadURL()),
-    markClip: wrap(async (bid,cid,mark)=>{ await boyRef(bid).collection('clips').doc(cid).update({mark, markBy:need()}); }),
-    eraseClips: wrap(async bid=>{ need(); for(;;){ const q=await boyRef(bid).collection('clips').limit(100).get(); if(q.empty) break;
-      for(const d of q.docs){ await st.ref(d.data().path).delete().catch(()=>{}); await d.ref.delete(); } } })
+      await ref.set({item:c.item, say:c.say, step:c.step, mark:c.mark||null, ms:c.ms|0, type:c.type, path, at:FV.serverTimestamp()}); })
   };
 }
 

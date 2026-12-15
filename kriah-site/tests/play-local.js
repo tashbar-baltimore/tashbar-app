@@ -61,20 +61,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await snap('6-rank');
     await p.click('[data-go=home]'); await p.click('[data-go=boys]'); await p.waitForSelector('.rank');
     ok((await p.$$('.rank')).length >= 2, 'ranks show on the family list');
-    // recording: parent turns it on, practice records each word, then he can hear and mark them
-    await p.click('[data-boy]'); await p.waitForSelector('[data-go=voice]'); await p.click('[data-go=voice]');
-    await p.check('#vtrain'); ok(await p.isChecked('#vrec'), 'allowing training also turns on recording');
-    await p.click('#vsave'); await p.waitForSelector('[data-go=listen]'); ok(true, 'recording is on');
-    await p.click('[data-go=today]'); await p.waitForSelector('[data-a=RIGHT], #tdone');
-    for (let n=0; n<6; n++) { if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if(!await p.$('[data-a=RIGHT]')) break; await p.waitForTimeout(700); await p.click(n===2?'[data-a=STUCK]':'[data-a=RIGHT]'); }
-    await p.waitForTimeout(800); await p.click('[data-go=home]'); await p.click('[data-go=listen]'); await p.waitForSelector('h2');
-    const nclips = (await p.$$('[data-clip]')).length; ok(nclips >= 2, nclips+' recordings saved with their marks');
-    ok(/Stuck/.test(await p.textContent('#app')), 'the adult\'s tap is saved as the mark');
-    await snap('7-listen');
-    await p.click('[data-play]'); await p.waitForTimeout(500);
-    await p.click('[data-clip] [data-mark=WRONG]'); await p.waitForFunction(()=>/Not right/.test(document.querySelector('[data-mk]').textContent)); ok(true, 'a recording can be re-marked');
-    await p.click('[data-go=home]'); await p.click('[data-go=voice]'); await p.click('#verase'); await p.click('#verase'); await p.waitForFunction(()=>/Erased/.test(document.body.textContent));
-    await p.click('[data-go=home]'); await p.click('[data-go=listen]'); await p.waitForSelector('h2'); ok((await p.$$('[data-clip]')).length===0, 'erase removes every recording');
+    ok(!(await p.$('.recdot')), 'a device-only copy records nothing');
     await p.evaluate(()=>localStorage.clear()); await p.close();
   }
   ok(errs.length===0, 'no page errors '+errs.join(' | '));

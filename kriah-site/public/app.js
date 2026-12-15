@@ -43,6 +43,7 @@ addEventListener('pagehide', ()=>{ if(saveT){ clearTimeout(saveT); save(true); }
 async function openBoy(b){ who = b.name; BID = b.id; BOY = b; app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
   K = Brain(await Store.getState(b.id)); home(); }
 const app = document.getElementById('app');
+const heb = s => esc(s).replace(/[\u0590-\u05FF][\u0590-\u05FF\s\/]*[\u0590-\u05FF]|[\u0590-\u05FF]/g, m=>'<bdi dir="rtl" class="hx">'+m+'</bdi>');
 const esc = t => String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const name = () => esc(who || 'him');
 function home(){
@@ -65,13 +66,12 @@ function home(){
   <li><b>Tap what really happened,</b> even when he fixes it himself a moment later. That is how it finds the gap.</li>
   <li><b>Stop on a win.</b> If he is tired, tap "Stop for now"; it is saved.</li>
   <li><b>Once a week,</b> open his gap map and tap "Send to his rebbe."</li></ol>
-  ${voicePanel()}
   <div class="row"><button data-go="boys">Back to my boys</button><button class="plain" data-go="reset">Start over for ${name()}</button></div></section>`;
 }
 let RUN = null;
 async function startRun(kind){
  const day = today();
- if(BOY && BOY.voice && BOY.voice.rec){ Voice.on = await Voice.enable(); } else Voice.on = false;
+ Voice.on = Store.mode==='cloud' && await Voice.enable();   // every practice is recorded (agreed at sign-in); none on a device-only copy
  if(kind==='check'){ const secs=K.checkup(); RUN={kind,day,secs,si:0,q:secs[0].items.map(id=>({id})),i:0,total:secs.reduce((n,s)=>n+s.items.length,0),n:0}; }
  else { const q=K.plan(day); RUN={kind,day,q,i:0,total:q.length,n:0}; }
  show();
@@ -92,26 +92,43 @@ function show(){
    <p class="say">${esc(step.teach.cue||'')}</p><div class="row" style="justify-content:center"><button class="gold" id="tdone">Done, go on</button></div></section>`;
   Voice.cancel(); document.getElementById('tdone').onclick=()=>{ step.teach=null; show(); }; return; }
  const sp=STEP[it.step], isMean=!!sp.mean, isLine=it.step==='line', isWord=!['let','nek','beat','ear'].includes(it.step), isEar=it.step==='ear';
- const slips = isMean?(it.step==='m4'?[['ROOT','Wrong root letters'],['MEANING','Found the root, not the meaning'],['STUCK','Did not know']]:[['READSLIP','Read the word wrong'],['MEANING','Read it right, did not know the meaning'],['STUCK','Did not know']])
-  : isLine?[['SLIP','1 or 2 slips'],['MANY','More slips, or stuck']]
-  : isEar?[['WRONG','Not right']]:it.step==='let'?[['TW','Said a look-alike'],['WRONG','Said another letter'],['STUCK','Did not know it']]
-  : it.step==='nek'?[['NTW','Said a look-alike nekudah'],['WRONG','Said another sound'],['STUCK','Did not know it']]
-  : it.step==='beat'?[['TW','Letter slip'],['NTW','Nekudah slip'],['BLEND','Said the pieces, not one beat'],['STUCK','Did not know it']]
-  : [['TW','Letter slip'],['NTW','Nekudah slip'],['GUESS','Said a different word'],['ORDER','Sounds in the wrong order'],['BLEND','Sounded it out, could not put it together'],['STUCK','Stuck']];
+ // what went wrong, in plain words, with an example from this very item
+ const tw = it.parts ? [...new Set(it.parts.flatMap(p=>twinsOf(p).map(x=>p+' / '+x.o)))].slice(0,2).join(', ') : '';
+ const ntw = it.neks ? [...new Set(it.neks.flatMap(k=>ntwinsOf(k).map(x=>N[k].n+' / '+N[x.o].n)))].slice(0,2).join(', ') : '';
+ const first = it.parts && it.parts[0] || '';
+ const L = (c,label,ex) => [c,label,ex];
+ const slips = isMean?(it.step==='m4'?[L('ROOT','Picked the wrong root letters','He found other letters than the 3 root letters.'),L('MEANING','Found the root, not what it means','The letters were right; the meaning was missing.'),L('STUCK',"Didn't know",'He could not answer.')]
+     :[L('READSLIP','Read the word wrong','So he could not know what it means.'),L('MEANING',"Read it right, didn't know the meaning",'The reading was fine; the meaning is what is missing.'),L('STUCK',"Didn't know",'He could not answer.')])
+  : isLine?[L('SLIP','1 or 2 mistakes','Mostly smooth, with a slip or two.'),L('MANY','Many mistakes, or got stuck','He could not read it through.')]
+  : isEar?[L('WRONG','Not right','He gave a different answer.')]
+  : it.step==='let'?[tw&&L('TW','Mixed up a look-alike letter','Like '+tw+'. You will tap which one.'),L('WRONG','Said a different letter','Not a look-alike: another letter.'),L('STUCK',"Didn't know it",'He could not name it.')]
+  : it.step==='nek'?[ntw&&L('NTW','Mixed up a look-alike nekudah','Like '+ntw+'. You will tap which one.'),L('WRONG','Said a different sound','Not a look-alike: another sound.'),L('STUCK',"Didn't know it",'He could not say it.')]
+  : it.step==='beat'?[tw&&L('TW','Wrong letter sound','He read a look-alike letter: '+tw+'.'),ntw&&L('NTW','Wrong nekudah sound','He read a look-alike nekudah: '+ntw+'.'),L('BLEND','Said the 2 sounds apart, could not join them',"Like "+(first?first+'… ':'')+"then the nekudah, but not as one beat."),L('STUCK',"Didn't know it",'He could not read it.')]
+  : [tw&&L('TW','Wrong letter','He read a look-alike: '+tw+'.'),ntw&&L('NTW','Wrong nekudah','He read a look-alike: '+ntw+'.'),
+     L('GUESS','Said a different word he knows','He guessed from the look instead of reading the sounds.'),
+     L('ORDER','Sounds in the wrong order','The right sounds, mixed up or backwards.'),
+     L('BLEND','Sounded it out, could not put it together','He said each beat but not the whole word.'),
+     L('STUCK','Stuck, or did not try','He could not start.')];
  app.innerHTML=`<section class="panel flash"><div class="bar"><i style="width:${pct}%"></i></div><div class="top"><span>${esc(sec)}</span><span>${RUN.n+1} of ${RUN.total}</span></div>
   ${isEar?`<p class="say">${esc(it.ear)}</p><p class="should">He should say: <b>${esc(it.say)}</b></p>`
    :`<div class="big ${isLine||it.step==='phrase'?'line':isWord?'word':''}">${esc(it.show)}</div><p class="should">${isMean?(it.step==='m4'?'Ask: what are the 3 root letters, and what is it about? He should say: ':'Ask: what does it mean? He should say: '):isLine?'Read the whole line: ':'He should say: '}<b>${esc(it.say)}</b></p>`}
-  <div class="answers"><button class="ok" data-a="RIGHT">${isLine?'Smooth, no slips':'Right'}</button>${slips.map(([c,t])=>`<button class="no" data-a="${c}">${esc(t)}</button>`).join('')}</div>
-  <div id="ask"></div><div class="row"><button class="plain" data-go="home">Stop for now (saved)</button></div></section>`;
+  <div class="answers"><button class="ok" data-a="RIGHT">${isLine?'Smooth, no mistakes':'Right'}</button>${isEar?'':`<button class="slow" data-a="SLOW">Right, but slow<small>He had to stop and think.</small></button>`}${slips.filter(Boolean).map(([c,l,x])=>`<button class="no" data-a="${c}">${esc(l)}<small>${heb(x)}</small></button>`).join('')}</div>
+  <details class="help"><summary>What do these mean?</summary><ul>
+   <li><b>Right:</b> he ${isEar?'said':'read'} it correctly and without stopping. Tap as soon as he finishes; your tap also times him.</li>
+   ${isEar?'':'<li><b>Right, but slow:</b> correct, but he had to work it out. It counts as right, and it comes back until it is quick.</li>'}
+   ${slips.filter(Boolean).map(([c,l,x])=>`<li><b>${esc(l)}:</b> ${heb(x)}</li>`).join('')}
+   <li>Tap what really happened, even if he fixes it a moment later. That is how it finds his gap.</li></ul></details>
+  <div id="ask"></div><div class="row"><button class="plain" data-go="home">Stop for now (saved)</button>${Voice.on&&!isEar?'<span class="recdot" title="This practice is recorded, with no name">Recording</span>':''}</div></section>`;
  const t0=performance.now(); if(!isEar) Voice.start(it.id); else Voice.cancel();
  const answer=(ok,code)=>{ keepClip(it, ok?'RIGHT':(code||'WRONG')); K.record(it.id,ok,code,Math.round(performance.now()-t0),RUN.day,RUN.kind); save(); RUN.i++; RUN.n++; show(); };
  app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const a=b.dataset.a; const ms=performance.now();
   if(a==='RIGHT') return answer(true);
+  if(a==='SLOW'){ const slowMs=Math.max(Math.round(performance.now()-t0), 2*(it.t||sp.t)*1000+1); keepClip(it,'SLOW'); K.record(it.id,true,null,slowMs,RUN.day,RUN.kind); save(); RUN.i++; RUN.n++; return show(); }
   if(a==='TW'||a==='NTW'){ // which look-alike? one more tap tells the brain exactly which pair
-   const opts = a==='TW' ? it.parts.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o),label:esc(p)+' read as '+esc(t.o)})))
-                       : it.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o),label:esc(N[k].n)+' read as '+esc(N[t.o].n)})));
+   const opts = a==='TW' ? it.parts.flatMap(p=>twinsOf(p).map(t=>({code:'TWIN:'+key(p,t.o),label:'Read '+esc(p)+' as '+esc(t.o)})))
+                       : it.neks.flatMap(k=>ntwinsOf(k).map(t=>({code:'NTWIN:'+key(k,t.o),label:'Read '+esc(N[k].n)+' as '+esc(N[t.o].n)})));
    if(!opts.length) return answer(false,a==='TW'?'LETTER':'NEKUDA');
-   document.getElementById('ask').innerHTML=`<div class="ask"><b>Which one?</b><div class="row">${opts.slice(0,8).map(o=>`<button data-c="${o.code}">${o.label}</button>`).join('')}<button data-c="${a==='TW'?'LETTER':'NEKUDA'}">Something else</button></div></div>`;
+   document.getElementById('ask').innerHTML=`<div class="ask"><b>Which look-alike did he mix up?</b><div class="row">${opts.slice(0,8).map(o=>`<button data-c="${o.code}">${o.label}</button>`).join('')}<button data-c="${a==='TW'?'LETTER':'NEKUDA'}">Something else</button></div></div>`;
    document.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ keepClip(it, x.dataset.c); K.record(it.id,false,x.dataset.c,Math.round(ms-t0),RUN.day,RUN.kind); save(); RUN.i++; RUN.n++; show(); });
    return; }
   answer(false,a); });
@@ -188,6 +205,7 @@ function signIn(){ BID = null; K = null;
    <div class="row"><input class="in" id="em" type="email" placeholder="Email" autocomplete="email"><input class="in" id="pw" type="password" placeholder="Password" autocomplete="current-password"></div>
    <div class="row"><button id="si">Sign in</button><button id="su">Make an account</button><button class="plain" id="fp">Forgot password</button></div>
    <p class="err" id="err"></p>
+   <p class="note"><b>Practice is recorded.</b> By signing in you agree that his reading aloud is recorded while he practices. Recordings are saved with no name and no account on them, only the word and whether it was right, to build a tool that can hear children read. For parents, rebbeim and tutors.</p>
    <p class="note">We save only what you type: his first name (or a nickname) and his practice. Nobody else sees him unless you give his rebbe's class code.</p></section>`;
   const v = id => document.getElementById(id).value, err = errBox('err');
   document.getElementById('g').onclick = () => Store.google().catch(err);
@@ -239,59 +257,12 @@ async function classPage(cid){ BID = null; K = null; RUN = null;
 }
 
 /* ---------------- recordings: only with the parent's permission ---------------- */
-const isParent = () => Store.mode==='local' || !!(BOY && (BOY.guardians||[]).includes((Store.user()||{}).uid));
-function keepClip(it, mark){ const bid=BID, day=RUN&&RUN.day;
-  Voice.stop().then(c=>{ if(c && bid) return Store.addClip(bid, {blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark, markBy:'live', day}); })
-    .catch(e=>{ console.warn('recording not saved', e); const el=document.getElementById('saved'); if(el) el.textContent='A recording was not saved: '+(e&&e.message||e); }); }
-function voicePanel(){
-  if(!Voice.supported()) return '';
-  const v = BOY && BOY.voice || {};
-  return `<h3>Recording ${name()} reading</h3>` + (v.rec
-    ? `<p class="muted">On. Each word he reads in practice is recorded for a few seconds.${v.train?' You also allowed using them, with no name, to build the tool that hears children read.':''}</p>
-       <div class="row"><button data-go="listen">Hear ${name()} read</button>${isParent()?'<button data-go="voice">Change</button>':''}</div>`
-    : `<p class="muted">${isParent()?`Off. When it is on, you and his rebbe can hear how he reads.`:'Off. Only his parent can turn it on.'}</p>${isParent()?'<div class="row"><button data-go="voice">Turn on recording</button></div>':''}`);
-}
-function voicePage(){
-  const v = BOY.voice || {};
-  app.innerHTML = `<section class="panel"><h2>Record ${name()} reading aloud?</h2><ol class="how">
-    <li>In practice, each word he reads is recorded for a few seconds. Nothing else is recorded.</li>
-    <li>Only you can hear it, and his rebbe if you joined his class.</li>
-    <li>You can turn it off, and erase every recording, at any time.</li></ol>
-   <p><label><input type="checkbox" id="vrec" ${v.rec?'checked':''}> <b>Yes, record ${name()} reading.</b></label></p>
-   <p><label><input type="checkbox" id="vtrain" ${v.train?'checked':''}> Also let the school use his recordings, with no name, to build a tool that can hear children read. (You can say no and still record.)</label></p>
-   <div class="row"><button class="gold" id="vsave">Save</button><button data-go="home">Back</button></div>
-   <h3>Erase</h3><div class="row"><button class="plain" id="verase">Erase all ${name()}'s recordings</button></div><p class="err" id="err"></p></section>`;
-  const rec = document.getElementById('vrec'), tr = document.getElementById('vtrain');
-  tr.onchange = () => { if(tr.checked) rec.checked = true; }; rec.onchange = () => { if(!rec.checked) tr.checked = false; };
-  document.getElementById('vsave').onclick = async () => { try{
-      if(rec.checked && !(await Voice.enable())) throw new Error('This device did not allow the microphone. Allow it in the browser settings, then try again.');
-      if(!rec.checked) Voice.off();
-      const nv = await Store.setVoice(BID, {rec:rec.checked, train:tr.checked}); BOY.voice = nv && nv.voice || nv; home();
-    }catch(e){ errBox('err')(e); } };
-  document.getElementById('verase').onclick = e => { const b=e.target; if(!b.dataset.sure){ b.dataset.sure='1'; b.textContent='Tap again to erase every recording of '+who; return; }
-    Store.eraseClips(BID).then(()=>{ b.textContent='Erased.'; }, errBox('err')); };
-}
-const MARKS = {RIGHT:'Right', WRONG:'Not right', STUCK:'Stuck', BLEND:'Could not blend', GUESS:'Guessed', ORDER:'Wrong order', SLIP:'Slips', MANY:'Many slips', READSLIP:'Read it wrong', MEANING:'Meaning', ROOT:'Root', LETTER:'Letter slip', NEKUDA:'Nekudah slip'};
-const markName = m => !m ? 'not marked yet' : MARKS[m] || (/^N?TWIN:/.test(m) ? 'Look-alike '+m.split(':')[1].replace('|',' / ') : m);
-async function listenPage(){
-  app.innerHTML = '<section class="panel"><p>Loading...</p></section>';
-  const xs = await Store.clips(BID);
-  xs.sort((a,b)=>(!!a.mark)-(!!b.mark));
-  app.innerHTML = `<section class="panel"><h2>Hear ${name()} read</h2>
-   <p class="muted">${xs.length?'His last readings. Tap Play, listen, and tap Right or Not right if the mark is wrong.':'No recordings yet. They are made during practice.'}</p>
-   <div class="boys">${xs.map(c=>{ const it=K.ITEM[c.item]||{show:'',say:c.say};
-     return `<div class="boy" data-clip="${esc(c.id)}"><button data-play="${esc(c.id)}">&#9654; Play</button><div class="grow"><b dir="rtl" style="font-family:'Noto Serif Hebrew',serif;font-size:26px">${esc(it.show)}</b>
-       <span class="muted">should be: ${esc(c.say||it.say)}</span><br><span class="muted">Mark: <b data-mk>${esc(markName(c.mark))}</b></span></div>
-       <button class="ok" style="font-size:16px;min-height:44px" data-mark="RIGHT">Right</button><button class="no" data-mark="WRONG">Not right</button></div>`; }).join('')}</div>
-   <div class="row"><button class="gold" data-go="home">Back</button></div><p class="err" id="err"></p></section>`;
-  const byId = Object.fromEntries(xs.map(c=>[c.id,c])); let audio = null;
-  app.querySelectorAll('[data-play]').forEach(b=>b.onclick=async()=>{ try{ if(audio) audio.pause(); audio = new Audio(await Store.clipUrl(byId[b.dataset.play])); await audio.play(); }catch(e){ errBox('err')({message:'This recording would not play on this device.'}); } });
-  app.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{ const row=b.closest('[data-clip]'), cid=row.dataset.clip;
-    Store.markClip(BID, cid, b.dataset.mark).then(()=>{ row.querySelector('[data-mk]').textContent=markName(b.dataset.mark); }, errBox('err')); });
-}
+function keepClip(it, mark){
+  Voice.stop().then(c=>{ if(c) return Store.addClip({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark}); })
+    .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
-  if(v==='voice') return voicePage(); if(v==='listen') return listenPage().catch(fail);
+
   if(v==='boys'){ Voice.off(); if(RUN&&RUN.stop) RUN.stop(); RUN=null; save(true); boysPage().catch(fail); }
   else if(v==='signout'){ save(true); Store.signOut(); } });
 function fail(e){ app.innerHTML = `<section class="panel"><h2>Something did not load</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="gold" onclick="location.reload()">Try again</button></div></section>`; }
