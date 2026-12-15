@@ -555,8 +555,8 @@
     var ka = h.kick >= 0 && t >= h.kick ? (t - h.kick) / 0.6 : 1, kz = ka < 1 && !V.reduce ? Math.sin(ka * Math.PI) * 0.35 * (h.kickN || 1) : 0; S.camera.position.x = 0; S.camera.position.z = h.cz0 - kz; S.camera.lookAt(0, 2.2, 0);
     h.tum.forEach(function (m, i) { var on = h.lit[i], v = on ? Math.max(0, Math.min(1, (t - on) * 5)) : 0; m.material.emissiveIntensity = v * 1.4; h.halo[i].material.opacity = v * (h.studOn ? 0.3 : 0.9); if (h.studOn) h.studOn[i].material.opacity = v; });
     if (h.board) { var bt = hallScreen(h, V.w * 0.79, V.h * 0.53), bh = hallScreen(h, 0, V.h * 0.2).y - hallScreen(h, 0, V.h * 0.86).y; h.board.visible = wide() && !!(h.rack && h.rack.length); h.board.position.set(bt.x, bt.y, 0.3); h.board.scale.set(bh * 0.5, bh * 0.5, 1); }
-    var wd = wide(); if (h.wd !== wd) { h.wd = wd; keysShow(!wd); }   /* review 7: turned narrow mid-lock: the 3D keys go, the key tiles come */
-    (h.rack || []).forEach(function (g, i) { g.visible = wd; var at = rackAt(h, i); g.position.x = at.x; g.position.y = at.y; g.rotation.z = V.reduce ? 0 : Math.sin(t * 1.6 + i * 1.3) * 0.04; var f = h.focus === i ? 1.12 : 1; g.scale.setScalar((g.userData.tex ? 1 : h.r * 0.5) * f); });   /* the keys hang still enough to read (D7); the focused one comes forward */
+    var wd = wide(); if (h.wd == null) h.wd = wd; if (h.wd !== wd) { h.wd = wd; if (h.api && h.rack && h.rack.length) rackItem(h, h.api); }   /* review 7: the screen turned mid-lock: his keys hang again where this screen puts them */
+    (h.rack || []).forEach(function (g, i) { var at = rackAt(h, i); g.position.x = at.x; g.position.y = at.y; g.rotation.z = V.reduce ? 0 : Math.sin(t * 1.6 + i * 1.3) * 0.04; var f = h.focus === i ? 1.12 : 1; g.scale.setScalar((g.userData.tex ? 1 : h.r * 0.5) * f); });   /* the keys hang still enough to read (D7); the focused one comes forward */
     var lv5 = Math.min(3, Math.floor((V.turned || 0) / 5)); if (h.lampLv == null) h.lampLv = lv5;   /* review 6 (D9): the hall brightens every 5 locks: both lamps flare up, a step at a time */
     if (lv5 > h.lampLv && !V.reduce) h.lamps.forEach(function (g) { hallBurst(h, g.position.x, g.position.y + 2.5 * g.scale.y, 12); }); h.lampLv = lv5;
     h.lamps.forEach(function (g) { g.children.forEach(function (c) { if (c.userData.glow === 1) c.material.opacity = 0.45 + 0.15 * lv5; else if (c.userData.glow === 2) c.material.opacity = 0.18 + 0.12 * lv5; }); });
@@ -599,7 +599,12 @@
     var S = h.S, T3 = S.THREE;
     var pxW = 2 * h.th / Math.max(320, h.el.clientHeight);   /* world units per screen px */
     R.world.forEach(function (tg, i) { var g = new T3.Group(), pl = S.plate(tg.name, { w: 1.9, h: 0.62, tex: 'plaster' }), hit;
-      if (h.keyTex) {   /* the painted key (picture order 2), 290 px wide: its bow hangs on the hook, the word sits on its shaft */
+      if (h.keyTex && !wide()) {   /* review 7: a phone gets real keys too: three keys hang in a row under the door, bow up, the word plate under each */
+        var nw = Math.min(112, (V.w - 40) / 3 - 8), kh = 96 * pxW, kp2 = new T3.Mesh(new T3.PlaneGeometry(kh, kh / 2), new T3.MeshBasicMaterial({ map: h.keyTex, transparent: true, alphaTest: 0.4, toneMapped: false }));
+        kp2.rotation.z = -Math.PI / 2; kp2.position.set(0, 0.5 * kh, 0); g.add(kp2);
+        var ps2 = nw * pxW / 1.9; pl.scale.setScalar(ps2); pl.position.set(0, -0.31 * ps2, 0.04); g.userData.tap = 0; g.userData.tex = true;
+        hit = new T3.Mesh(new T3.PlaneGeometry(nw * pxW, kh + 0.62 * ps2), new T3.MeshBasicMaterial({ visible: false })); hit.position.set(0, 0.5 * kh - 0.31 * ps2, 0.08); g.userData.px = Math.round(Math.min(nw, 96 + 0.62 * ps2 / pxW));
+      } else if (h.keyTex) {   /* the painted key (picture order 2), 290 px wide: its bow hangs on the hook, the word sits on its shaft */
         var kw = 290 * pxW, kp = new T3.Mesh(new T3.PlaneGeometry(kw, kw / 2), new T3.MeshBasicMaterial({ map: h.keyTex, transparent: true, alphaTest: 0.4, toneMapped: false })); kp.position.set(0.33 * kw, 0, 0); g.add(kp);
         var ps = 150 * pxW / 1.9; pl.scale.setScalar(ps); pl.position.set(0.38 * kw, 0, 0.04); g.userData.tap = 0.38 * kw; g.userData.px = Math.round(0.62 * ps / pxW); g.userData.tex = true;
         hit = new T3.Mesh(new T3.PlaneGeometry(kw * 1.05, 80 * pxW), new T3.MeshBasicMaterial({ visible: false })); hit.position.set(0.33 * kw, 0, 0.08);
@@ -608,9 +613,10 @@
         hit = new T3.Mesh(new T3.PlaneGeometry(2.1, 1.3), new T3.MeshBasicMaterial({ visible: false })); hit.position.set(0, 0.1, 0.2);
       }
       g.add(pl); g.userData.plate = pl; hit.userData.key = g; g.add(hit); g.userData.hit = hit;
-      g.userData.v = tg.v; g.userData.i = i; var at = rackAt(h, i); g.position.set(at.x, at.y, 0.6); g.scale.setScalar(g.userData.tex ? 1 : h.r * 0.5); g.traverse(function (o) { o.castShadow = false; }); S.scene.add(g); h.rack.push(g); }); keysShow(false);
+      g.userData.v = tg.v; g.userData.i = i; var at = rackAt(h, i); g.position.set(at.x, at.y, 0.6); g.scale.setScalar(g.userData.tex ? 1 : h.r * 0.5); g.traverse(function (o) { o.castShadow = false; if (!wide() && o.material) { o.material.depthTest = false; o.renderOrder = 20; } }); S.scene.add(g); h.rack.push(g);   /* a phone: the keys hang in front of the floor */ }); keysShow(false);
   }
   function rackAt(h, i) {   /* where key i hangs: on the painted board's hooks (they sit 22%, 46% and 70% down the board), else the plain spots */
+    if (!wide()) return hallScreen(h, V.w * [0.2, 0.5, 0.8][i], V.h * 0.8);   /* a phone: the keys in a row under the door */
     return h.board ? hallScreen(h, V.w * 0.79, V.h * (0.2 + 0.66 * [0.225, 0.46, 0.7][i])) : hallScreen(h, V.w * 0.84, V.h * h.rackY[i]); }
   function rackPx(h) { if (!h || !h.rack || !h.rack.length) return 0; if (h.rack[0].userData.px) return h.rack[0].userData.px; return Math.round(0.62 * h.r * 0.5 / (2 * h.th) * Math.max(320, h.el.clientHeight)); }   /* the word plate's height in px (B4) */
   function hallAnswer(r, api) {
@@ -635,7 +641,7 @@
     name: 'The Word Tower',
     subj: 'Reading', icon: '🗝️', covers: /^(READ\.PHON\.L0(2\.04|3\.03|4\.01)|READ\.FLU\.L02\.01|READ\.VOC\.L0(2\.01|3\.01|4\.03|5\.01|6\.0[12]))$/, blurb: 'Words: the right word is the key that opens the lock',
     input: 'choices',
-    inputFor: function () { return V && H && H.ready && !V.flat && wide() ? 'world' : 'choices'; },   /* review 5: in the 3D hall on a wide screen he taps the key itself; the phone, the flat door and a lock that came up while the hall was still building keep the key tiles */   /* review 5: in the 3D hall on a wide screen he taps the key itself; the phone and the flat door keep the key tiles */
+    inputFor: function () { return V && H && H.ready && !V.flat && (wide() || H.keyTex) ? 'world' : 'choices'; },   /* review 5: in the 3D hall on a wide screen he taps the key itself; the phone, the flat door and a lock that came up while the hall was still building keep the key tiles */   /* review 5: in the 3D hall on a wide screen he taps the key itself; the phone and the flat door keep the key tiles */
     targets: function (it) { return choices(it); },
     words: { level: 'door', Level: 'Door', levels: 'doors', unit: 'lock', units: 'locks', Units: 'Locks', item: 'word', trail: 'tower', build: 'Open', builds: 'opens', built: 'opened',
       crossed: 'Door open!', higher: 'The Tower wakes up!', rule: 'Each right key turns a lock. 20 locks open the door.' },
