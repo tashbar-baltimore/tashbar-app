@@ -297,7 +297,7 @@ function finish() {
 
 /* ---------- input: tap a wagon (has, order), keys ---------- */
 $('#world').addEventListener('pointerdown', e => {
-  if (!armed || !cur) return; const i = W.wagonAt(e.clientX); if (i < 0) return;
+  if (!armed || !cur) return; const i = W.wagonAt(e.clientX, e.clientY); if (i < 0) return;
   if (cur.op === 'has') send(String(cur.d[2 + i]), null);
   else if (cur.op === 'cmp') send(i === 0 ? (cur.d[0] === cur.d[1] ? '<' : '>') : '<', null);
   else if (cur.op === 'order') orderTap(i);

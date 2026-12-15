@@ -161,12 +161,15 @@ export async function createYard(canvas) {
   let wagons = [];   /* { g, n, load, x, tx, board } */
   function clearWagons() { wagons.forEach(w => scene.remove(w.g)); wagons = []; }
   const LANE = { 1: [0], 2: [-2.7, 2.7], 3: [-4.6, 0, 4.6], 4: [-5.7, -1.9, 1.9, 5.7] };
+  /* a tall screen (phone): two or more wagons stand in two rows, close to the camera, with big boards */
+  const TALL = { 2: [[0, -2.5], [0, 2.3]], 3: [[-1.75, -2.5], [1.75, -2.5], [0, 2.3]], 4: [[-1.75, -2.5], [1.75, -2.5], [-1.75, 2.3], [1.75, 2.3]] };
+  const tallNow = () => camera.aspect < 0.8;
   /* bring wagons in: nums = their loads (null = empty, he builds it); labels = boards (or none) */
   function wagonsIn(nums, labels) {
-    clearWagons(); const xs = LANE[nums.length] || LANE[1], len = nums.length >= 3 ? 3.4 : 4.6;
-    nums.forEach((n, i) => { const g = makeWagon(len), w = { g, n: null, load: null, x: xs[i] - 26, tx: xs[i], z: nums.length > 1 ? -0.4 : 0.6 };
+    clearWagons(); const tl = tallNow() && TALL[nums.length], xs = LANE[nums.length] || LANE[1], len = tl ? 3.0 : nums.length >= 3 ? 3.4 : 4.6;
+    nums.forEach((n, i) => { const g = makeWagon(len), w = { g, n: null, load: null, x: (tl ? tl[i][0] : xs[i]) - 26, tx: tl ? tl[i][0] : xs[i], z: tl ? tl[i][1] : nums.length > 1 ? -0.4 : 0.6 };
       g.position.set(w.x, 0, w.z); wagons.push(w); setLoad(i, n, null, len < 4 ? 0.72 : 1);
-      if (labels && labels[i] != null) { w.board = board(String(labels[i])); w.board.position.set(0, 2.85, 0); g.add(w.board); } });
+      if (labels && labels[i] != null) { w.board = board(String(labels[i])); w.board.position.set(0, 2.85, 0); if (tl) { w.board.scale.set(2.4, 1.05, 1); w.board.position.y = 2.7; } g.add(w.board); } });
     dust(-6, 0.2, 2.5, 20);
   }
   function setLoad(i, n, mark, scale) {
@@ -174,7 +177,7 @@ export async function createYard(canvas) {
     if (n == null || n === 0) { w.load = null; return; }
     const L = makeLoad(n, mark), s = scale || w.scale || 1; w.scale = s; L.scale.setScalar(s); const room = w.g.userData.len - 0.5; if (L.userData.w * s > room) L.scale.x = room / L.userData.w; cg.add(L); w.load = L;
   }
-  function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; w.g.remove(w.board); w.board = board(text, hot); w.board.position.set(0, 2.85, 0); w.g.add(w.board); }
+  function relabel(i, text, hot) { const w = wagons[i]; if (!w || !w.board) return; const sc = w.board.scale.clone(), y = w.board.position.y; w.g.remove(w.board); w.board = board(text, hot); w.board.scale.copy(sc); w.board.position.set(0, y, 0); w.g.add(w.board); }
 
   /* ---------- particles: dust and gold sparkle ---------- */
   function dotTex(rgb) { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const g = x.createRadialGradient(16, 16, 0, 16, 16, 15); g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); }
@@ -190,7 +193,8 @@ export async function createYard(canvas) {
   const cam = { pos: new THREE.Vector3(0, 4.2, 10), look: new THREE.Vector3(0, 1.6, -2), tp: new THREE.Vector3(0, 4.2, 10), tl: new THREE.Vector3(0, 1.6, -2) };
   function shot(kind) {
     const tall = camera.aspect < 0.8;
-    if (kind === 'wagon') { cam.tp.set(0.3, tall ? 5.6 : 4.4, tall ? 13 : 10.2); cam.tl.set(0.3, tall ? 0.8 : 1.1, -0.8); }
+    if ((kind === 'wagon' || kind === 'wide') && tall && wagons.length > 1) { cam.tp.set(0, 13.5, 11.5); cam.tl.set(0, 0.3, 0.3); }
+    else if (kind === 'wagon') { cam.tp.set(0.3, tall ? 5.6 : 4.4, tall ? 13 : 10.2); cam.tl.set(0.3, tall ? 0.8 : 1.1, -0.8); }
     else if (kind === 'wide') { cam.tp.set(0, tall ? 11 : 6.2, tall ? 27 : 14.5); cam.tl.set(0, tall ? 1.6 : 2.2, -4); }
     else if (kind === 'gate') { cam.tp.set(-1.5, 4.8, 5.5); cam.tl.set(0, 3.2, -9); }
     else if (kind === 'title') { cam.tp.set(-9, 5.5, 14); cam.tl.set(0, 3, -7); }
@@ -256,7 +260,7 @@ export async function createYard(canvas) {
     upgrades(u) { awning.visible = !!u.awning; lanterns.forEach(l => l.visible = !!u.lanterns); hoistSpeed = u.fast ? 1.6 : 1; capM.color.set(u.gold ? 0xffd66b : 0xffe9a8); },
     /* where a wagon is on the screen (taps, sparks, coins) */
     screenOf(i) { const w = wagons[i]; if (!w) return null; w.g.getWorldPosition(proj); proj.y += 1.6; proj.project(camera); const r = canvas.getBoundingClientRect(); return { x: r.left + (proj.x + 1) / 2 * r.width, y: r.top + (1 - proj.y) / 2 * r.height }; },
-    wagonAt(cx) { let best = -1, bd = 1e9; wagons.forEach((w, i) => { const s = this.screenOf(i); const d = Math.abs(s.x - cx); if (d < bd) { bd = d; best = i; } }); return best; },
+    wagonAt(cx, cy) { let best = -1, bd = 1e9; wagons.forEach((w, i) => { const s = this.screenOf(i); const d = Math.abs(s.x - cx) + (cy == null ? 0 : Math.abs(s.y - cy)); if (d < bd) { bd = d; best = i; } }); return best; },
     count() { return wagons.length; },
     busy() { return !!lift; },
     stats() { return { pr, stones: laid.length, wagons: wagons.map(w => w.n) }; }
