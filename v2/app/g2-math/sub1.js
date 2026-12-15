@@ -90,7 +90,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 81 − 46 = 45. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><b class="num">81 − 46 = 45</b></div>',
-      opts: ['He did 6 − 1, not 1 − 6.', 'He added.', 'He added the tens.'], right: 0, n: 'flipped the ones',
+      opts: ['He did 6 − 1, not 1 − 6.', 'He added the two numbers.', 'He forgot to take away the tens.'], right: 0, n: 'flipped the ones',
       why: '1 take 6 is not enough. Break a tray: 11 − 6 = 5, tens 7 − 4 = 3.', pay: 'Never flip! Break a tray.' }, 'learn', function () {
       PV.ask(sc, { kind: 'diff', n: 35, places: 2, say: 'Fix it. What is 81 − 46?', show: expr(81, 46), why: why(81, 46), pay: '35!' }, 'learn', PV.go);
     });
