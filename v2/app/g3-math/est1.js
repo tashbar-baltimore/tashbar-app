@@ -87,7 +87,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Shmuli rounded 43 to 50. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.shmuli + '" alt="Shmuli" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">43 → 50 ?</div></div>',
-      opts: ['3 is 0 to 4. It rounds down to 40.', 'He should round to 100.', '43 rounds to 45.'], right: 0, n: 'round down',
+      opts: ['The 3 is 0 to 4, so round down: 40.', 'He should round to the hundred: 100.', 'He should round to the five: 45.'], right: 0, n: 'round down',
       why: '43 is 3 from 40 and 7 from 50. It rounds to 40.', pay: 'Round down!' }, 'learn', function () {
       var it = I.ten(43); it.say = 'Fix it. Round 43 on the line.'; PV.ask(sc, it, 'learn', PV.go);
     });
