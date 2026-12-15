@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3 step of the 'How texts are built' ladder. NEW lesson: 1.0 has no Grade 3 lesson on how the sentences and parts of a text link together. He reads a whole library article, Why Do Leaves Change Color?, and finds each link: a cause (because, so, that is why), an order (then, little by little, at last) or a compare (like).",
  "meta": {
   "jobId": "T-0031",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
   "unit": "3.4 Read to Learn",
   "pathPosition": "After READ.COMP.L04.xx main idea lessons; before Grade 4 READ.COMP.L05.02 What Happened Next and READ.COMP.L05.16 Pick the Organizer",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
@@ -67,7 +67,7 @@
    "pic": "core-w13-question-today",
    "alt": "Four boys rake fall leaves on their street; one holds up a red leaf and wonders.",
    "title": "Why Do Leaves Change Color?",
-   "say": "Every fall the trees on our street turn red and gold. Why? This article answers in a chain. Each part links to the next one. Find the links, and you will see how the article is built.",
+   "say": "Every fall, the leaves turn red and gold. Why? This article answers in a chain of links. Find each link!",
    "button": "Open the article"
   },
   {
@@ -90,6 +90,30 @@
    "button": "Let's read",
    "pic": "t2c-silver-chain-links",
    "alt": "A silver metal chain, its links joined one to the next."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 2",
+   "pic": "t2c-turtle-head-in-pond",
+   "picAfter": true,
+   "alt": "A turtle pokes its head out of calm gray pond water.",
+   "text": "# What Turtles Eat\n\nIn summer, a pond turtle swims in the sun. It eats bugs and plants.\n\n# Turtles in Winter\n\nWhen the pond gets cold, the turtle digs into the mud. It rests there until spring.",
+   "ask": {
+    "q": "Where does the turtle stay in winter? Use the headings.",
+    "choices": [
+     "Down in the mud",
+     "Swimming in the warm summer sun",
+     "Next to the bugs and plants it eats"
+    ],
+    "answer": "Down in the mud",
+    "proof": [
+     "When the pond gets cold, the turtle digs into the mud."
+    ],
+    "pickHint": "Find the heading about winter first. Then read under it.",
+    "hint": "Skip the part about food. Read the part whose heading says winter.",
+    "showWhy": "Under Turtles in Winter, it says the turtle digs into the mud and rests.",
+    "kind": "review: use headings to find a fact fast (Grade 2)"
+   }
   },
   {
    "type": "watch",
@@ -128,17 +152,31 @@
    "ask": {
     "q": "How does the author begin the article?",
     "choices": [
-     "With steps for raking leaves",
+     "With steps for raking up the leaves on the ground",
      "With a question the rest of the article answers",
-     "With a list of trees that grow on the street"
+     "With a list of all the trees on our street"
     ],
     "answer": "With a question the rest of the article answers",
     "proof": [
      "Why does this happen?"
     ],
     "pickHint": "Look at the very last line. What kind of sentence is it?",
-    "hint": "Find the sentence that ends with a question mark. Tap it.",
-    "kind": "how the opening links to the rest"
+    "hint": "Think about what the rest of the article does. What does the opening set up?",
+    "kind": "how the opening links to the rest",
+    "twin": {
+     "text": "Some days, little balls of ice fall from the sky. They bounce on cars and on the grass. What makes hail?",
+     "q": "How does the author begin this article?",
+     "choices": [
+      "With a question the article will answer",
+      "With steps to keep cars safe from ice",
+      "With a story about a boy in the rain"
+     ],
+     "answer": "With a question the article will answer",
+     "proof": [
+      "What makes hail?"
+     ],
+     "hint": "Look at the last line. What does the writer want you to wonder?"
+    }
    }
   },
   {
@@ -149,19 +187,33 @@
    "ask": {
     "q": "Why can't we see yellow or orange in a summer leaf?",
     "choices": [
-     "The green hides the other colors.",
      "A summer leaf has no other colors yet.",
+     "So much chlorophyll hides them.",
      "The sun is too bright to see them."
     ],
-    "answer": "The green hides the other colors.",
+    "answer": "So much chlorophyll hides them.",
     "proof": [
      "so the green covers up every other color."
     ],
     "pickHint": "Find the link word so. What comes after it is the effect.",
-    "hint": "Find the word so in the second sentence. Tap what comes after it.",
+    "hint": "The part before so is the cause. The part after so tells what we see.",
     "slot": "cause",
     "fill": "chlorophyll",
-    "kind": "cause and effect (link word: so)"
+    "kind": "cause and effect (link word: so)",
+    "twin": {
+     "text": "Snow fell all night long. By morning, the snow was deep, so the grass was hidden under a white blanket.",
+     "q": "Why can't we see the grass in the morning?",
+     "choices": [
+      "A thick white layer covers it",
+      "The grass died in the night",
+      "It is too dark to see it"
+     ],
+     "answer": "A thick white layer covers it",
+     "proof": [
+      "By morning, the snow was deep, so the grass was hidden under a white blanket."
+     ],
+     "hint": "Find the link word so. The part before it is the cause."
+    }
    }
   },
   {
@@ -173,18 +225,32 @@
     "q": "What happens to the green, once the tree stops making chlorophyll?",
     "choices": [
      "It turns red overnight.",
-     "It gets darker and stronger.",
+     "It gets ready to rest for the winter.",
      "It slowly goes away."
     ],
     "answer": "It slowly goes away.",
     "proof": [
      "Little by little, the green fades away."
     ],
-    "pickHint": "Look for order words. Little by little tells how fast it happens.",
-    "hint": "Find the line that starts Little by little. Tap it.",
+    "pickHint": "Does the green go fast or slow? Look for order words.",
+    "hint": "Look for order words that tell how fast the change happens.",
     "slot": "order",
     "fill": "green fades",
-    "kind": "sequence (link words: little by little)"
+    "kind": "sequence (link words: little by little)",
+    "twin": {
+     "text": "In spring, the sun shines on the snowman. First, its carrot nose falls off. Then, bit by bit, the snowman melts into a puddle.",
+     "q": "What happens to the snowman once the sun shines?",
+     "choices": [
+      "It slowly turns into water",
+      "It melts all at once",
+      "It grows a new carrot nose"
+     ],
+     "answer": "It slowly turns into water",
+     "proof": [
+      "Then, bit by bit, the snowman melts into a puddle."
+     ],
+     "hint": "Look for order words that tell how fast it happens."
+    }
    }
   },
   {
@@ -195,7 +261,7 @@
    "ask": {
     "q": "How does this part link to the summer part?",
     "choices": [
-     "It tells about a different kind of tree.",
+     "It tells about a different kind of tree that grows here.",
      "It shows what was under the green all along.",
      "It says the summer part was wrong."
     ],
@@ -205,10 +271,25 @@
      "The green was just covering them up."
     ],
     "proofAll": true,
-    "partNote": "Yes, that is one. Find the sentence that points back to the green.",
+    "partNote": "Yes, that is one. Find the other sentence that points back to summer.",
     "pickHint": "Remember summer: the green covered up every other color. What do we see now?",
-    "hint": "Two sentences point back to summer: one about yellow and orange, one about the green.",
-    "kind": "link back to an earlier part"
+    "hint": "Two sentences point back to summer. Think about what was covered up then.",
+    "kind": "link back to an earlier part",
+    "twin": {
+     "text": "The rock by the river looked plain and gray. Then Shaul cracked it open. Inside, it was full of purple crystals! They were there all along, under the gray.",
+     "q": "How does the end link back to the start?",
+     "choices": [
+      "It shows what was inside the plain rock",
+      "It tells about a different rock",
+      "It says the river washed the rock"
+     ],
+     "answer": "It shows what was inside the plain rock",
+     "proof": [
+      "Inside, it was full of purple crystals!",
+      "They were there all along, under the gray."
+     ],
+     "hint": "The start says the rock looked plain. What did the end find?"
+    }
    }
   },
   {
@@ -221,15 +302,30 @@
     "choices": [
      "Red was hiding under the green all summer.",
      "Cold nights paint the leaves red.",
-     "Sugar stuck in the leaf makes a new red color."
+     "The leaf turns stuck sugar into red."
     ],
-    "answer": "Sugar stuck in the leaf makes a new red color.",
+    "answer": "The leaf turns stuck sugar into red.",
     "proof": [
      "Sugar gets trapped in their leaves"
     ],
-    "pickHint": "That is why points back to the reason. Read the sentence just before it. Is red one of the hiding colors?",
-    "hint": "The words That is why point back. Tap the reason in the sentence before.",
-    "kind": "cause and effect (link words: that is why); trap: red was hiding"
+    "pickHint": "That is why points back to a reason. Read the sentence just before it.",
+    "hint": "Red was not hiding. Find what the maple leaf uses to make it.",
+    "kind": "cause and effect (link words: that is why); trap: red was hiding",
+    "twin": {
+     "text": "In the fall, a squirrel buries lots of nuts. In winter, it forgets some of them. In spring, those nuts sprout. That is why little oak trees pop up all over the yard.",
+     "q": "Why do little oak trees pop up all over the yard?",
+     "choices": [
+      "Nuts the squirrel forgot start to grow",
+      "The squirrel plants trees on purpose",
+      "The squirrel eats every nut it buries"
+     ],
+     "answer": "Nuts the squirrel forgot start to grow",
+     "proof": [
+      "In winter, it forgets some of them.",
+      "In spring, those nuts sprout."
+     ],
+     "hint": "That is why points back. Read the sentences just before it."
+    }
    }
   },
   {
@@ -240,17 +336,31 @@
    "ask": {
     "q": "What happens right after the thin wall grows?",
     "choices": [
-     "Water can't reach the leaf.",
-     "New green leaves grow.",
-     "The leaf makes more sugar."
+     "The leaf gets nothing to drink.",
+     "The leaf falls to the ground at once.",
+     "The branch gives the leaf more water."
     ],
-    "answer": "Water can't reach the leaf.",
+    "answer": "The leaf gets nothing to drink.",
     "proof": [
      "The leaf cannot get water anymore."
     ],
     "pickHint": "At last starts the last step. What comes next, right after the wall?",
-    "hint": "Read the second sentence. Tap it.",
-    "kind": "sequence (link words: at last)"
+    "hint": "Steps come in order. Find the step that comes before the leaf dries up.",
+    "kind": "sequence (link words: at last)",
+    "twin": {
+     "text": "First, Shimi plants a bean seed in a cup. Next, he waters it every day. After a week, a tiny green shoot pokes out of the dirt.",
+     "q": "What happens right after Shimi plants the seed?",
+     "choices": [
+      "He gives it a drink each day",
+      "A green shoot comes up",
+      "He picks a cup for the seed"
+     ],
+     "answer": "He gives it a drink each day",
+     "proof": [
+      "Next, he waters it every day."
+     ],
+     "hint": "Find the order words. Which one comes right after First?"
+    }
    }
   },
   {
@@ -261,18 +371,70 @@
    "ask": {
     "q": "The article ends with a kitchen. What does that link back to?",
     "choices": [
-     "The part about sugar in maple leaves",
-     "The start, where a leaf is like a little kitchen",
-     "The question at the very beginning"
+     "The part about the sugar trapped in maple leaves",
+     "The first part, where a leaf is like a little kitchen",
+     "The question about leaves at the very beginning of it"
     ],
-    "answer": "The start, where a leaf is like a little kitchen",
+    "answer": "The first part, where a leaf is like a little kitchen",
     "proof": [
      "the kitchen will start cooking again."
     ],
-    "pickHint": "Where did you read about a kitchen before? Think back to the start.",
-    "hint": "Find the kitchen in the last sentence. Tap those words.",
-    "kind": "compare carried to the end"
+    "pickHint": "Where else in the article did you read about a kitchen?",
+    "hint": "The last sentence uses a word from much earlier. Which part used it first?",
+    "kind": "compare carried to the end",
+    "twin": {
+     "text": "Our class planted a garden. At the start, Rebbi said it was like a tiny farm. We grew beans and peas. At the end of summer, our tiny farm gave a big basket of food.",
+     "q": "The article ends with a tiny farm. What does that link back to?",
+     "choices": [
+      "The start, where the garden is called a farm",
+      "The beans and peas the class grew",
+      "The big basket of food at the end"
+     ],
+     "answer": "The start, where the garden is called a farm",
+     "proof": [
+      "At the end of summer, our tiny farm gave a big basket of food."
+     ],
+     "hint": "Where did you first read about a farm?"
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "t2c-yellow-orange-beech-leaves",
+   "alt": "A branch of leaves, some still green and many turned yellow and orange.",
+   "q": "Why do leaves turn yellow and orange in the fall? Say it with proof.",
+   "answers": [
+    {
+     "t": "They had those colors all along, under the green",
+     "ok": true
+    },
+    {
+     "t": "Cold nights paint new colors on them",
+     "why": "The colors were in the leaf all summer."
+    },
+    {
+     "t": "The sun turns them yellow",
+     "why": "The sun helps the leaf make green, not yellow."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "Now we can see colors that were hiding in the leaf all summer long.",
+     "ok": true,
+     "why": "The colors were hiding, and now we see them."
+    },
+    {
+     "t": "Then they float down to the ground.",
+     "why": "That tells what happens after the colors change."
+    },
+    {
+     "t": "That is why some maple trees turn bright red.",
+     "why": "That is about red, not yellow and orange."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -302,11 +464,25 @@
       "A maple tree cannot walk,"
      ],
      "pickHint": "Find the link word so in the first sentence. What comes before it is the cause.",
-     "hint": "Tap the words before so in the first sentence.",
+     "hint": "The part before so is the cause. What is the tree's problem?",
      "slot": "cause",
      "label": "Cause:",
      "icon": "what",
-     "kind": "cause (link word: so)"
+     "kind": "cause (link word: so)",
+     "twin": {
+      "text": "A baby bird cannot fly yet, so its father brings it food. He drops worms right into its open beak.",
+      "q": "What problem does the father solve?",
+      "choices": [
+       "The baby can't go out to get food",
+       "The worms are too big to eat",
+       "The baby's beak is shut tight"
+      ],
+      "answer": "The baby can't go out to get food",
+      "proof": [
+       "A baby bird cannot fly yet,"
+      ],
+      "hint": "The part before so is the cause. What is the baby's problem?"
+     }
     },
     {
      "q": "The author helps you picture it. What is it like?",
@@ -320,11 +496,25 @@
       "spins like a tiny helicopter"
      ],
      "pickHint": "Look for the word like.",
-     "hint": "Find like in the second part. Tap the words around it.",
+     "hint": "The word like starts a compare. What does the seed look like as it falls?",
      "slot": "like",
      "label": "Compare:",
      "icon": "glass",
-     "kind": "compare (link word: like)"
+     "kind": "compare (link word: like)",
+     "twin": {
+      "text": "A dandelion seed has soft white hairs. When it lets go, it floats like a tiny parachute.",
+      "q": "The author helps you picture it. What is it like?",
+      "choices": [
+       "a small parachute drifting down",
+       "a bird flying far away",
+       "a ball bouncing on the grass"
+      ],
+      "answer": "a small parachute drifting down",
+      "proof": [
+       "it floats like a tiny parachute."
+      ],
+      "hint": "The word like starts a compare. What does the author compare the seed to?"
+     }
     },
     {
      "q": "What is the result of that spin?",
@@ -338,13 +528,31 @@
       "it falls slowly."
      ],
      "pickHint": "Find Because. The effect comes right after the comma.",
-     "hint": "Tap what comes after Because it spins.",
+     "hint": "The spin is the cause. What does it change about the fall?",
      "slot": "eff",
      "label": "Effect:",
      "icon": "when",
-     "kind": "cause and effect (link word: because)"
+     "kind": "cause and effect (link word: because)",
+     "twin": {
+      "text": "Because a duck's feathers are oily, water rolls right off. The duck stays dry in the rain.",
+      "q": "What is the result of the oily feathers?",
+      "choices": [
+       "It does not get soaked",
+       "The duck gets very wet",
+       "The feathers fall out"
+      ],
+      "answer": "It does not get soaked",
+      "proof": [
+       "water rolls right off.",
+       "The duck stays dry in the rain."
+      ],
+      "hint": "Because gives the cause. Find what happens because of it."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -358,7 +566,7 @@
     {
      "q": "Find a cause. Why does the bear get so big?",
      "choices": [
-      "It sleeps all day in the summer.",
+      "It sleeps all day long in its den in the summer.",
       "Its fur keeps the cold out.",
       "It eats a huge amount before winter."
      ],
@@ -375,7 +583,7 @@
      "q": "Find the compare. What does the author say it is like?",
      "choices": [
       "a kitchen shelf stocked with food",
-      "a warm, thick blanket",
+      "a warm, thick blanket over the bear",
       "a deep, dark cave"
      ],
      "answer": "a kitchen shelf stocked with food",
@@ -390,7 +598,7 @@
     {
      "q": "How does the bear look when winter is over?",
      "choices": [
-      "Fat and full",
+      "Fat and full from all the fish",
       "Skinny and ready to eat",
       "Sleepy and slow"
      ],
@@ -424,7 +632,7 @@
     "q": "Why do the cranes leave the north?",
     "choices": [
      "The frozen fields have no food for them.",
-     "They want to see their friends.",
+     "They want to see their friends in the warm south.",
      "The days are too long and hot."
     ],
     "answer": "The frozen fields have no food for them.",
@@ -439,7 +647,7 @@
     "q": "What do the cranes do first?",
     "choices": [
      "They fly south alone.",
-     "They rest in warm fields.",
+     "They rest in the warm fields down south.",
      "They meet in large groups."
     ],
     "answer": "They meet in large groups.",
@@ -480,6 +688,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, balanced answer lengths, hints that teach the move instead of pointing at the proof."
+  ]
  }
 }
