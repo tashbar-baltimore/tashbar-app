@@ -93,7 +93,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 48 + 36 = 714. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><b class="num">48 + 36 = 714</b></div>',
-      opts: ['He did not trade the 14 ones.', 'He added the tens wrong.', 'He took away.'], right: 0, n: 'no trade',
+      opts: ['He did not trade the 14 ones.', 'He forgot to add the 4 and the 3.', 'He should have taken away instead.'], right: 0, n: 'no trade',
       why: '8 + 6 = 14 ones. 14 ones must trade: 1 ten and 4 ones.', pay: '14 ones trade for a ten and 4 ones.' }, 'learn', function () {
       PV.ask(sc, { kind: 'sum', n: 84, places: 2, say: 'Fix it. What is 48 + 36?', show: expr(48, 36), why: why(48, 36), pay: '84!' }, 'learn', PV.go);
     });
