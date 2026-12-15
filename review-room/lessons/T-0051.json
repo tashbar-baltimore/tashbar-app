@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4, 'Words and language' room. He reads a whole library article, The Pull of the Moon, and fills a signal-word file: time order, cause and effect, compare. Each ask is pick and prove: he says what the signal words show, then taps the sentence that proves it. Watch me uses 1.0's own shul pipe lines once.",
  "meta": {
   "jobId": "T-0051",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -656,7 +656,7 @@
     "label": "Unlike:"
    },
    {
-    "q": "What happened after the tide was low?",
+    "q": "What happened after Mendel built his sandcastle?",
     "choices": [
      "The water returned to the shore.",
      "Mendel built a sandcastle.",
@@ -690,7 +690,7 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
+  "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 3,
   "g8_fairContent": 4,
@@ -699,10 +699,10 @@
   "g11_connection": 4,
   "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 3,
   "date": "2026-12-15",
   "wrongAnswers": [
-   "How is the tides part built? Say it with proof. (the tides part also holds compare signals 'too, but more weakly' and is also asked as a compare question in scene 12, so cause-and-effect is not the only right answer)"
+   "What happened after the tide was low?"
   ],
   "proofCheck": [
    {
@@ -758,7 +758,7 @@
     "ok": "yes"
    },
    {
-    "q": "How is the tides part built? Say it with proof.",
+    "q": "How is the part about the two bulges built? Say it with proof.",
     "ok": "yes"
    },
    {
@@ -775,6 +775,14 @@
    },
    {
     "q": "How was the new bike different from the old one?",
+    "ok": "yes"
+   },
+   {
+    "q": "What happened after the creek rose over its banks?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did Shaya do after he mixed the dough?",
     "ok": "yes"
    },
    {
@@ -796,25 +804,26 @@
    {
     "q": "What happened to the rocks, next to the castle?",
     "ok": "yes"
+   },
+   {
+    "q": "What happened after the tide was low?",
+    "ok": "yes"
    }
   ],
   "mustFix": [
-   "Scene 14 (build it): answer 'Cause and effect' is not the only right one, because scene 12 (same tides part) teaches 'too, but more weakly' as compare. Ask about one marked sentence instead (e.g. 'What does Because show in this sentence?') or limit the question to 'the part about the two bulges'. Wrong choice 'Compare: the moon is bigger than the sun' is a text-free decoy (its own 'why' says the text never says it): replace with 'Compare: the sun and moon are alike' tied to a real sentence.",
-   "nextDay has no time-order question (the 'I can' names time order, cause and effect, compare). The text has 'At noon ... Later, the sea came back in.' Add: 'What happened after the tide was low?' with a time-signal proof. The scene 16 case also has no time-order ask (only the check does).",
-   "Scene 10 ask: wrong choices 'The moon is bigger than the Earth' and 'The moon pulls only because it is small' are silly/contradict the text; replace with tempting ones from the page (e.g. 'The moon pulls more than the sun does'? not in text: use 'The moon is too small to move anything' and 'The Earth pulls the moon').",
-   "nextDay Q1/Q2 wrong choices 'The rocks kept it safe' and 'They were built at noon' are silly; make them tempting readings of the three sentences."
+   "nextDay Q3 'What happened after the tide was low?': choice 2 'Mendel built a sandcastle' can be defended too (he built it because the tide was low), so the marked answer is not the only right one. Ask 'What happened later?' or change choice 2 to 'The tide was low at noon'."
   ],
   "shouldFix": [
-   "Scene 2 review: 'It was empty and light' is text-free.",
-   "Scenes 5, 8, 11 are reading pages with no task; consider moving one question there or merging screens so he is not just clicking Next.",
-   "Scene 9 twin wrong choice 'Leib made it yesterday' and scene 16 twin 'Rain that fell in the morning' are text-free.",
-   "Scene 7 wrong choice 'The full moon in the middle' is on the page (good), but 'The dates when Pesach and Sukkos begin' is only the effect: fine.",
-   "Kodesh touches for a rebbe: Jewish month length 29/30 days, Rosh Chodesh/new moon, Pesach and Sukkos on the 15th with a full moon, sukkah, challah, cheder, shul."
+   "Scene 7 twin choice 'Heavy snow, so there was no school' invents 'no school' (not in the text); use a sensible wrong guess from the text.",
+   "Scene 12 choice 'It does not pull at all' and scene 10 twin 'He swims because he is small' are easy to dismiss; make them real mistakes.",
+   "Check Q2 choice 'It stays on the plate' is also true of the cubes in the text; replace with something the text rules out.",
+   "Kodesh touch for a rebbe: scene 7 (Jewish months of 29 or 30 days, Pesach and Sukkos on the fifteenth)."
   ],
-  "notes": "Clear, gentle signal-word lesson with real science text and good twins. Weak: build-it question is ambiguous, tomorrow misses time order, some decoys are silly.",
+  "notes": "Good Grade 4 lesson on three text structures. One tomorrow question has a second defensible choice.",
   "fixedAfterScoring": [
    "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin.",
-   "15 Dec 2026 must-fix round: build-it limited to the bulges part, time-order asks added, decoys rewritten."
+   "15 Dec 2026 must-fix round: build-it limited to the bulges part, time-order asks added, decoys rewritten.",
+   "15 Dec 2026 (lead): tomorrow time-order question asks what happened after the sandcastle, so only one answer fits."
   ]
  }
 }

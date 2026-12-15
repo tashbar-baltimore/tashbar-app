@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0026",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.LIT.L06.12",
    "title": "The Narrator's View",
@@ -19,7 +19,10 @@
   "pathPosition": "READ.LIT.L06.12, after READ.FLU.L06.04",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15"
+  "lastChanged": "2026-12-15",
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can explain how where a teller is, what he knows and how he feels color the way he tells what happened, and prove it with his words.",
@@ -638,14 +641,14 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
-  "g8_fairContent": 4,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 3,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -702,6 +705,10 @@
     "ok": "yes"
    },
    {
+    "q": "The log says 9:15. Why does the captain say 9:30? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "\"I could see only rain and black water.\" What colors this line most?",
     "ok": "yes"
    },
@@ -710,17 +717,16 @@
     "ok": "yes"
    },
    {
-    "q": "Which words show Binyamin's heart, not a plain fact?",
+    "q": "How does Binyamin feel?",
     "ok": "yes"
    },
    {
-    "q": "Which words show the teller's heart, not a plain fact?",
+    "q": "How does the teller feel?",
     "ok": "yes"
    },
    {
     "q": "Where is Dovid, so what can he NOT see?",
-    "ok": "no",
-    "note": "'From the gallery' and 'watched the searchlight' do not say he is far away; nothing in the text says far."
+    "ok": "yes"
    },
    {
     "q": "What doesn't Dovid know yet?",
@@ -737,21 +743,18 @@
    {
     "q": "\"The waves were as big as mountains.\" What is this line?",
     "ok": "yes"
+   },
+   {
+    "q": "Where is Cody when he sees the waves, and what can he not see?",
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 15 (check) Q1: add distance to the text (e.g. 'From the gallery, far above the bay') so the proof shows he cannot see the men up close; also choice 2 'In the lighthouse room with Reb Shimon' is partly true (Reb Shimon is beside him), change it to 'On the boat'.",
-   "Scene 13 (case) Q2 asks 'Which words show Binyamin's heart' but the choices are descriptions, and 'He was bored at the window' is silly. Change the question to 'How does Binyamin feel?' and make the wrong choices tempting ('Calm, because he is sure the boat is safe').",
-   "nextDay: Cody's story tests news and heart but not his spot; add a question on spot ('Where is Cody when he sees the waves, and what can he not see?') so tomorrow covers all three parts.",
-   "Scene 15 Q2 choices 'Where the boat is' / 'Whether the boat has a light' are not tempting (the text answers both). Use something the text really leaves out."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 5 twin/scene 5 main: 'Below deck, so he never looked' is silly.",
-   "Scene 7 choice 'That Cody was not scared at all' contradicts Cody's words.",
-   "Spelling Zaidy vs Zaidy across lessons.",
-   "Kodesh touches for a rebbe: Havdalah (scene 3), tefillin (scene 8 twin), bar mitzvah (scene 6 twin), and a boat rescue at Shabbos: a rebbe should read it."
+   "Rebbe check still open: the log line '9:15 p.m. Backup lamp lit' falls on Friday night. Add one short line (e.g. in scene 9 text or the because 'why') that lighting it was to save lives, so it is not shown as ordinary Shabbos work.",
+   "Check Q2 choice 3 'Whether a big wave hit the boat' is partly unsure from the text (the green light went out after the wave); change to something the text clearly leaves out."
   ],
-  "notes": "Clear three-part frame (spot, news, heart) and a good 9:15/9:30 puzzle. The check's first question has a proof that does not prove, and tomorrow skips 'spot'.",
+  "notes": "Good Grade 5 step: spot, news, heart each proved with his words. Last case and tomorrow cover all three. Shabbos lamp line needs a rebbe.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene with the exact quote (why 9:30, not 9:15), hook cut to 30 words, two hints rewritten so they teach the move without quoting the proof.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
