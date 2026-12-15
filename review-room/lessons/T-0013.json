@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0013",
   "version": 8,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "6",
   "unit": "Grade 6 · Character, conflict and theme",
@@ -19,7 +19,10 @@
    "sourceFile": "src/QuestPage.html (passages 'broken' and 'longway')",
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 8,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell how a story's details, its problem and its turning point show its theme, and I can sum up the story without adding my own opinion.",
@@ -698,7 +701,7 @@
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 7,
+  "scoredVersion": 8,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, hook line cut to 40 words, balanced answer lengths.",
@@ -814,15 +817,14 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   {
-    "scene": "nextDay",
-    "fix": "Tomorrow Q1 replace silly choice 'Moshe wants to drive a car' with a real misreading (e.g. 'Tatty is angry that Moshe broke the dish'); Q2 replace text-free 'To clean the kitchen' with a text-based one (e.g. 'To sweep up the pieces and say nothing')."
-   }
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Last case: 'Little boys fall a lot' and 'A boy has a bike' are weak topic/too-short choices; fine as the topic-vs-theme contrast but could be fuller."
+   "Check Q1 and tomorrow Q1: the wrong choices 'Sports are less important than bikes' / 'Dishes break easily' are weak; make them true-but-not-the-lesson lines from the story.",
+   "The three ordered story pictures (empty chair scene, steps, walk) are still stand-ins."
   ],
-  "notes": "Strong teaching of theme vs topic and fair summary; tomorrow has two silly wrong choices."
+  "notes": [
+   "Clear review, hook, tip, worked example and a fair unseen case; the theme, summary and turning-point questions need the text.",
+   "Wrong choices are mostly real misreadings now."
+  ]
  }
 }

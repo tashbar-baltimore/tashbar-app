@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-15T20:15:01.765Z",
+ "checked": "2026-12-15T20:29:09.443Z",
  "checker": "build-kit/check-lesson.js",
- "ready": 38,
- "drafts": 10,
+ "ready": 47,
+ "drafts": 1,
  "lessons": [
   {
    "job": "T-0001",
@@ -152,9 +152,9 @@
    "version": 8,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0014",
@@ -251,9 +251,9 @@
    "version": 4,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0023",
@@ -350,9 +350,9 @@
    "version": 4,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0032",
@@ -361,9 +361,9 @@
    "version": 3,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0033",
@@ -372,9 +372,9 @@
    "version": 2,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0034",
@@ -383,9 +383,9 @@
    "version": 2,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0035",
@@ -394,22 +394,20 @@
    "version": 3,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0036",
    "title": "Long Book Builder: Two Disasters, Two Builds",
    "room": "struct",
-   "version": 1,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "version": 2,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0037",
@@ -437,12 +435,12 @@
    "job": "T-0039",
    "title": "Two Accounts, One Flight: firsthand and secondhand",
    "room": "compare",
-   "version": 2,
+   "version": 4,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0044",

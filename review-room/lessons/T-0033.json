@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0033",
   "version": 2,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "5",
   "unit": "5.x Literature: how stories, plays and poems are built",
@@ -19,7 +19,10 @@
    "sourceFile": "src/U_G5_READ_LIT.html (line 300)",
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 2,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell the job of each scene in a play or stanza in a poem, show how each part links to the one before it, and prove it with the lines.",
@@ -736,17 +739,29 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
-  "g6_flow": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
   "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 3,
-  "g10_interesting": 5,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 1,
+  "scoredVersion": 2,
   "date": "2026-12-15",
+  "fixedAfterScoring": [
+   "1. Play-ending page (hose ends picture): picAfter true.",
+   "2. Wrong choices rewritten to be true-in-the-text-but-not-the-answer or ruled out by the text: stanza 1-2 and stanza 3-4 asks, and the twins (challah, ladder x3, bus, shofar, lake, blocks).",
+   "3. Scene 1 ending: right choice now 'They end on trouble: the hose won't go on.' (no 'job').",
+   "4. Moon stanza 3: wrong choice now 'It tells how wind and water wiped the name away.'; added the proof line 'just where a boot first stepped on it,'.",
+   "5. Desert Night: ask 3 answer now 'In the cool dark, life starts stirring again.'; ask 2 proof adds the sunset sky lines.",
+   "6. Because answer tile now a conclusion: 'It shows that something good came out of the disaster'.",
+   "7. Review text now matches its picture: Abba screws each wall panel tight to the frame (picAfter kept).",
+   "8. Blocks twin poem fixed: 'and down came every piece.'",
+   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
+   "v2 15 Dec 2026: fresh-review must-fixes applied (two-part proof, wrong choices, build-it picture, check Q2 wording)."
+  ],
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -754,9 +769,20 @@
     "ok": "yes"
    },
    {
+    "q": "How is this little text built?",
+    "ok": "yes"
+   },
+   {
     "q": "Scene 1 ends here. What job do its last lines do?",
-    "ok": "no",
-    "note": "Scene 4: the key accepts any one of 'They try to screw it on.' / 'They turn it.' / 'They turn it again.' but 'They turn it.' alone does not show the scene ends on trouble. Require 'They turn it again.' with 'They try to screw it on.' (proofAll) or the clue the boy can tap alone."
+    "ok": "yes"
+   },
+   {
+    "q": "Scene 1 ends here. What job do its last lines do?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the start of Scene 2 link to the end of Scene 1?",
+    "ok": "yes"
    },
    {
     "q": "How does the start of Scene 2 link to the end of Scene 1?",
@@ -783,6 +809,10 @@
     "ok": "yes"
    },
    {
+    "q": "What does stanza 2 add to stanza 1?",
+    "ok": "yes"
+   },
+   {
     "q": "On the train, they see the smoke from far away. How does the next stanza move on from there?",
     "ok": "yes"
    },
@@ -799,7 +829,11 @@
     "ok": "yes"
    },
    {
-    "q": "What job does the play's ending do? Say it with proof.",
+    "q": "What does stanza 2 add to stanza 1?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does stanza 2 add to stanza 1?",
     "ok": "yes"
    },
    {
@@ -815,7 +849,7 @@
     "ok": "yes"
    },
    {
-    "q": "Which stanza turns the poem around, and how?",
+    "q": "Which stanza ends the hot day, and how?",
     "ok": "yes"
    },
    {
@@ -831,28 +865,14 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 4 proof: flat proof list lets 'They turn it.' alone count; make it proofAll (both 'try to screw it on' and 'turn it again') so the proof really shows the hose will not go on.",
-   "Silly wrong choices that nobody could believe after reading: scene 5 'It moves to a new fire in another city', scene 7 'It says the problem was never fixed' (the last sentence says the opposite), scene 10 'a new problem: the river is rising fast and the hoses are gone' (text-free), scene 9 'It ends at the river where the fire stopped' (not on that page). Replace with a reading that is on the page (e.g. for scene 7, 'The fix came that same night in Baltimore')."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 12 (build it): the picture of two matching hose ends gives the answer before he answers; use picAfter or a neutral picture. The question is also guessable ('something good' for an ending); use a choice that needs the text, like the scene 7 version.",
-   "Scene 14 check Q2 'Which stanza turns the poem around': stanza 3 can also be read as the turn; say 'Which stanza ends the hot day?'.",
-   "Tomorrow is the only play after the practice; Q1 wrong choice 'a new story about Zeidy's garage' is silly.",
-   "Kodesh touches for a rebbe: shofar and Rosh Hashanah davening in a twin, sukkah and Yom Tov in the review and twins, Motzei Shabbos in tomorrow's play, challah."
+   "Scene 6: proof lists five sentences; mark which two are best so the key is easy to check.",
+   "Last poem Q1: 'gives the big idea' is a weak wrong choice; use 'it ends the poem with a lesson about the sun' style true-but-weaker line."
   ],
-  "notes": "Strong local topic with true history and a clean step up (jobs of parts, links, big idea). The scene and stanza questions teach well; the weak spots are a few silly decoys and one key that accepts a non-proof.",
-  "fixedAfterScoring": [
-   "1. Play-ending page (hose ends picture): picAfter true.",
-   "2. Wrong choices rewritten to be true-in-the-text-but-not-the-answer or ruled out by the text: stanza 1-2 and stanza 3-4 asks, and the twins (challah, ladder x3, bus, shofar, lake, blocks).",
-   "3. Scene 1 ending: right choice now 'They end on trouble: the hose won't go on.' (no 'job').",
-   "4. Moon stanza 3: wrong choice now 'It tells how wind and water wiped the name away.'; added the proof line 'just where a boot first stepped on it,'.",
-   "5. Desert Night: ask 3 answer now 'In the cool dark, life starts stirring again.'; ask 2 proof adds the sunset sky lines.",
-   "6. Because answer tile now a conclusion: 'It shows that something good came out of the disaster'.",
-   "7. Review text now matches its picture: Abba screws each wall panel tight to the frame (picAfter kept).",
-   "8. Blocks twin poem fixed: 'and down came every piece.'",
-   "14 Dec 2026: twins/answer-length upgrade for the audit checks; fresh review of the new twins, every must-fix applied.",
-   "v2 15 Dec 2026: fresh-review must-fixes applied (two-part proof, wrong choices, build-it picture, check Q2 wording)."
+  "notes": [
+   "Play and poem are taught side by side with link-to-the-part-before questions; the fire story is true and told simply.",
+   "Pictures sit on the right moment and picAfter hides the answers."
   ]
  }
 }
