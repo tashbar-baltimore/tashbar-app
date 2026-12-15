@@ -24,7 +24,7 @@ One level per sound rung, in ladder order (68 levels, 1,475 items; 1.0's reviewe
 
 ## Checks
 - `node v2/tests/snowline.js`: every level in order, every item's key among its gates, no two gates the same, every item has a prompt, a WHY and a How to do it; then the page played at 1366x768 and 390x844.
-- Played as a boy (1366x768, 2026-12-15): see `snowline-HANDOFF.md`.
+- Played as a boy (2026-12-15): 1366x768 full run with 2 misses, slopes 1, 3, 4, 8, 9, 12, the map; phone 390x844 opening, map and gates. Looked at every picture; fixed night boards, phone gate distance, map labels, stale timers. `node v2/tests/snowline.js`: 0 FAIL (bank, 24-gate run, phone).
 
 ## Open questions
 - HOS QUESTION: Snowline's levels are the Grade 2-3 sound rungs. Should a Grade 4-8 boy who is weak in phonics (the placement says so) also get Snowline, or only Grades 2-3?
