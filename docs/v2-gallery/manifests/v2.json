@@ -1,0 +1,1730 @@
+[
+ {
+  "id": "pr248",
+  "shots": [
+   {
+    "i": 1,
+    "title": "V2 k1 path, V2 signin, V2 k1 game, V2 review page",
+    "kick": "4 pictures, top to bottom: V2 k1 path \u00b7 V2 signin \u00b7 V2 k1 game \u00b7 V2 review page",
+    "a": "pr248/01.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr258",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Path",
+    "kick": "3 pictures, top to bottom: new \u00b7 no3d \u00b7 unit2",
+    "a": "pr258/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Gallery",
+    "kick": "1 picture, top to bottom: Gallery",
+    "a": "pr258/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Unit 1, game 0",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr258/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Unit 1, game 1",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr258/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Unit 1, game 2",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr258/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Unit 1, game 3",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr258/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Unit 1, game 4",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr258/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Unit 1, game 5",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr258/08.jpg"
+   },
+   {
+    "i": 9,
+    "title": "Unit 1, game 6",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr258/09.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr261",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Remember",
+    "kick": "2 pictures, top to bottom: ask \u00b7 wrong",
+    "a": "pr261/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Unit 2, game 0",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr261/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Unit 2, game 1",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr261/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Unit 2, game 2",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr261/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Unit 2, game 3",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr261/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Unit 2, game 4",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr261/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Unit 2, game 5",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr261/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Unit 2, game 6",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr261/08.jpg"
+   },
+   {
+    "i": 9,
+    "title": "Unit 2, game 7",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr261/09.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr268",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Unit 3, game 0",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr268/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Unit 3, game 1",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr268/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Unit 3, game 2",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr268/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Unit 3, game 3",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr268/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Unit 3, game 4",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr268/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Unit 3, game 5",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr268/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Unit 3, game 6",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr268/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Unit 3, game 7",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr268/08.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr276",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Unit 4, game 0",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr276/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Unit 4, game 1",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr276/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Unit 4, game 2",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr276/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Unit 4, game 3",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr276/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Unit 4, game 4",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr276/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Unit 4, game 5",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr276/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Unit 4, game 6",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr276/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Unit 4, game 7",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr276/08.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr318",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Unit 5, game 0",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr318/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Unit 5, game 1",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr318/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Unit 5, game 2",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr318/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Unit 5, game 3",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr318/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Unit 5, game 4",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr318/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Unit 5, game 5",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr318/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Unit 5, game 6",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr318/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Unit 5, game 7",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr318/08.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr336",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Unit 6, game 0",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr336/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Unit 6, game 1",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr336/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Unit 6, game 2",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr336/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Unit 6, game 3",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr336/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Unit 6, game 4",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr336/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Unit 6, game 5",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr336/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Unit 6, game 6",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr336/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Unit 6, game 7",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr336/08.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr372",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Unit 7, game 0",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr372/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Unit 7, game 1",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr372/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Unit 7, game 2",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr372/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Unit 7, game 3",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr372/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Unit 7, game 4",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr372/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Unit 7, game 5",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr372/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Unit 7, game 6",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr372/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Unit 7, game 7",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr372/08.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr611",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Unit 8, game 0",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr611/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Unit 8, game 1",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr611/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Unit 8, game 2",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr611/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Unit 8, game 3",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr611/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Unit 8, game 4",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr611/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Unit 8, game 5",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr611/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Unit 8, game 6",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr611/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Unit 8, game 7",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr611/08.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr616",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Unit 9, game 0",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr616/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Unit 9, game 1",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr616/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Unit 9, game 2",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr616/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Unit 9, game 3",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr616/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Unit 9, game 4",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr616/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Unit 9, game 5",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr616/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Unit 9, game 6",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr616/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Unit 9, game 7",
+    "kick": "4 pictures, top to bottom: start \u00b7 middle \u00b7 wrong \u00b7 end",
+    "a": "pr616/08.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr619",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Home with, Home without",
+    "kick": "2 pictures, top to bottom: Home with \u00b7 Home without",
+    "a": "pr619/01.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr253",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Hand pictures",
+    "kick": "1 picture, top to bottom: Hand pictures",
+    "a": "pr253/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Peek",
+    "kick": "13 pictures, top to bottom: start \u00b7 chant clap \u00b7 demo drag \u00b7 round1 peek \u00b7 round1 middle \u00b7 wrong look again \u00b7 wrong fix basket \u00b7 fixed right \u00b7 orange round \u00b7 bonus peek \u00b7 bonus right \u00b7 end \u00b7 pear round",
+    "a": "pr253/02.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr365",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Opener, Down, Down wrong, Jump",
+    "kick": "4 pictures, top to bottom: Opener \u00b7 Down \u00b7 Down wrong \u00b7 Jump",
+    "a": "pr365/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Mistake, Next, Check",
+    "kick": "3 pictures, top to bottom: Mistake \u00b7 Next \u00b7 Check",
+    "a": "pr365/02.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr366",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Opener",
+    "kick": "2 pictures, top to bottom: round1 \u00b7 right",
+    "a": "pr366/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Findit",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 wrong \u00b7 right",
+    "a": "pr366/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Giveme",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 wrong \u00b7 right",
+    "a": "pr366/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Mixup",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 wrong \u00b7 right",
+    "a": "pr366/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Touch",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 wrong \u00b7 right",
+    "a": "pr366/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Touch teach practice, Touch teach practice ph, Touch teach silent, Touch teach silent ph",
+    "kick": "4 pictures, top to bottom: Touch teach practice \u00b7 Touch teach practice ph \u00b7 Touch teach silent \u00b7 Touch teach silent ph",
+    "a": "pr366/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Touch teach six, Touch teach six ph",
+    "kick": "2 pictures, top to bottom: Touch teach six \u00b7 Touch teach six ph",
+    "a": "pr366/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Check",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 wrong \u00b7 right",
+    "a": "pr366/08.jpg"
+   },
+   {
+    "i": 9,
+    "title": "Review",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 wrong \u00b7 right",
+    "a": "pr366/09.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr368",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Opener, Frame, Match, Match easy",
+    "kick": "4 pictures, top to bottom: Opener \u00b7 Frame \u00b7 Match \u00b7 Match easy",
+    "a": "pr368/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Mistake, Mistake easy, Trace, Zero",
+    "kick": "4 pictures, top to bottom: Mistake \u00b7 Mistake easy \u00b7 Trace \u00b7 Zero",
+    "a": "pr368/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Zero written0, Check place, Check read, Review next",
+    "kick": "4 pictures, top to bottom: Zero written0 \u00b7 Check place \u00b7 Check read \u00b7 Review next",
+    "a": "pr368/03.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr373",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Opener, Bead push, Fill the frame, Mistake",
+    "kick": "4 pictures, top to bottom: Opener \u00b7 Bead push \u00b7 Fill the frame \u00b7 Mistake",
+    "a": "pr373/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Trace, Trace redemo, Two hands, Check",
+    "kick": "4 pictures, top to bottom: Trace \u00b7 Trace redemo \u00b7 Two hands \u00b7 Check",
+    "a": "pr373/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Review, Review give",
+    "kick": "2 pictures, top to bottom: Review \u00b7 Review give",
+    "a": "pr373/03.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr582",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Opener",
+    "kick": "4 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 right",
+    "a": "pr582/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Mistake",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr582/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Race",
+    "kick": "4 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 right",
+    "a": "pr582/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Steps",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr582/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Where",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr582/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Check",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr582/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Review",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr582/07.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr600",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Opener",
+    "kick": "4 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 right",
+    "a": "pr600/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Build",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr600/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Mistake",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr600/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "More",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr600/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Pairs",
+    "kick": "4 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 right",
+    "a": "pr600/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Seesaw",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr600/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Check",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr600/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Review",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr600/08.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr602",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Opener",
+    "kick": "4 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 right",
+    "a": "pr602/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Bond",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr602/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Hide",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr602/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Mistake",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr602/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Shake",
+    "kick": "4 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 right",
+    "a": "pr602/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Check",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr602/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Review",
+    "kick": "5 pictures, top to bottom: start \u00b7 demo \u00b7 round \u00b7 slip help \u00b7 right",
+    "a": "pr602/07.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr252",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Meet s (part 1)",
+    "kick": "15 pictures, top to bottom: start \u00b7 a drawing \u00b7 b snake \u00b7 c tap snake \u00b7 letter \u00b7 mouth \u00b7 a wiggle \u00b7 b wiggled \u00b7 a your turn \u00b7 b tracing \u00b7 c traced \u00b7 a listen \u00b7 b listen wrong \u00b7 a find \u00b7 b wrong ghost",
+    "a": "pr252/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Meet s (part 2)",
+    "kick": "2 pictures, top to bottom: c right \u00b7 end",
+    "a": "pr252/02.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr809",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Meet 390 02 round1, Meet 390 04 round3, Meet 390 08 end, Meet 1366 02 round1",
+    "kick": "4 pictures, top to bottom: Meet 390 02 round1 \u00b7 Meet 390 04 round3 \u00b7 Meet 390 08 end \u00b7 Meet 1366 02 round1",
+    "a": "pr809/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Meet 1366 04 round2, Meet 1366 09 end, Find 390 02 round1, Find 390 04 round3",
+    "kick": "4 pictures, top to bottom: Meet 1366 04 round2 \u00b7 Meet 1366 09 end \u00b7 Find 390 02 round1 \u00b7 Find 390 04 round3",
+    "a": "pr809/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Find 1366 02 round1, Find 1366 04 round2, Hear 390 02 round1, Hear 390 04 round3",
+    "kick": "4 pictures, top to bottom: Find 1366 02 round1 \u00b7 Find 1366 04 round2 \u00b7 Hear 390 02 round1 \u00b7 Hear 390 04 round3",
+    "a": "pr809/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Hear 1366 02 round1, Hear 1366 04 round2, Read 390 02 round0, Read 390 04 round2",
+    "kick": "4 pictures, top to bottom: Hear 1366 02 round1 \u00b7 Hear 1366 04 round2 \u00b7 Read 390 02 round0 \u00b7 Read 390 04 round2",
+    "a": "pr809/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Read 1366 02 round0, Read 1366 04 round1, Write 390 02 round0, Write 390 04 round2",
+    "kick": "4 pictures, top to bottom: Read 1366 02 round0 \u00b7 Read 1366 04 round1 \u00b7 Write 390 02 round0 \u00b7 Write 390 04 round2",
+    "a": "pr809/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Write 1366 02 round0, Write 1366 04 round2, Find 390 07 end, Find 1366 08 end",
+    "kick": "4 pictures, top to bottom: Write 1366 02 round0 \u00b7 Write 1366 04 round2 \u00b7 Find 390 07 end \u00b7 Find 1366 08 end",
+    "a": "pr809/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Hear 390 09 end, Hear 1366 10 end, Read 390 09 end, Read 1366 10 end",
+    "kick": "4 pictures, top to bottom: Hear 390 09 end \u00b7 Hear 1366 10 end \u00b7 Read 390 09 end \u00b7 Read 1366 10 end",
+    "a": "pr809/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Write 390 08 end, Write 1366 08 end",
+    "kick": "2 pictures, top to bottom: Write 390 08 end \u00b7 Write 1366 08 end",
+    "a": "pr809/08.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr595",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Opener",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 round2 \u00b7 fix \u00b7 end",
+    "a": "pr595/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Paths",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr595/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Look menu, Abc u1 opener after, Abc u1 opener before",
+    "kick": "3 pictures, top to bottom: Look menu \u00b7 Abc u1 opener after \u00b7 Abc u1 opener before",
+    "a": "pr595/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Clap",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr595/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Fixit",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr595/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Rhyme",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr595/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Sort",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr595/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Train",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr595/08.jpg"
+   },
+   {
+    "i": 9,
+    "title": "Look a",
+    "kick": "6 pictures, top to bottom: start \u00b7 your turn \u00b7 tracing \u00b7 cheer \u00b7 end \u00b7 tap friend",
+    "a": "pr595/09.jpg"
+   },
+   {
+    "i": 10,
+    "title": "Look s",
+    "kick": "6 pictures, top to bottom: start \u00b7 your turn \u00b7 tracing \u00b7 cheer \u00b7 end \u00b7 tap friend",
+    "a": "pr595/10.jpg"
+   },
+   {
+    "i": 11,
+    "title": "Abc u1 clap after, Abc u1 clap before, Abc u1 fixit after, Abc u1 fixit before",
+    "kick": "4 pictures, top to bottom: Abc u1 clap after \u00b7 Abc u1 clap before \u00b7 Abc u1 fixit after \u00b7 Abc u1 fixit before",
+    "a": "pr595/11.jpg"
+   },
+   {
+    "i": 12,
+    "title": "Abc u1 rhyme after, Abc u1 rhyme before, Abc u1 sort after, Abc u1 sort before",
+    "kick": "4 pictures, top to bottom: Abc u1 rhyme after \u00b7 Abc u1 rhyme before \u00b7 Abc u1 sort after \u00b7 Abc u1 sort before",
+    "a": "pr595/12.jpg"
+   },
+   {
+    "i": 13,
+    "title": "Check",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr595/13.jpg"
+   },
+   {
+    "i": 14,
+    "title": "Review",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr595/14.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr603",
+  "shots": [
+   {
+    "i": 1,
+    "title": "A meet",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 round2 \u00b7 fix \u00b7 end",
+    "a": "pr603/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Opener",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr603/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "P meet",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 round2 \u00b7 fix \u00b7 end",
+    "a": "pr603/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "S meet",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 round2 \u00b7 fix \u00b7 end",
+    "a": "pr603/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Story",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr603/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "T meet",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 round2 \u00b7 fix \u00b7 end",
+    "a": "pr603/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Abc u2 opener after, Abc u2 opener before, Abc u2 s meet after, Abc u2 s meet before",
+    "kick": "4 pictures, top to bottom: Abc u2 opener after \u00b7 Abc u2 opener before \u00b7 Abc u2 s meet after \u00b7 Abc u2 s meet before",
+    "a": "pr603/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "A hunt",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr603/08.jpg"
+   },
+   {
+    "i": 9,
+    "title": "A trace",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr603/09.jpg"
+   },
+   {
+    "i": 10,
+    "title": "Fixit",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr603/10.jpg"
+   },
+   {
+    "i": 11,
+    "title": "P hunt",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr603/11.jpg"
+   },
+   {
+    "i": 12,
+    "title": "P trace",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr603/12.jpg"
+   },
+   {
+    "i": 13,
+    "title": "S hunt",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr603/13.jpg"
+   },
+   {
+    "i": 14,
+    "title": "S trace",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr603/14.jpg"
+   },
+   {
+    "i": 15,
+    "title": "Slide",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 round2 \u00b7 fix \u00b7 end",
+    "a": "pr603/15.jpg"
+   },
+   {
+    "i": 16,
+    "title": "Slide2",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr603/16.jpg"
+   },
+   {
+    "i": 17,
+    "title": "T hunt",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr603/17.jpg"
+   },
+   {
+    "i": 18,
+    "title": "T trace",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr603/18.jpg"
+   },
+   {
+    "i": 19,
+    "title": "Abc u2 s hunt after, Abc u2 s hunt before",
+    "kick": "2 pictures, top to bottom: Abc u2 s hunt after \u00b7 Abc u2 s hunt before",
+    "a": "pr603/19.jpg"
+   },
+   {
+    "i": 20,
+    "title": "Check",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr603/20.jpg"
+   },
+   {
+    "i": 21,
+    "title": "Review",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr603/21.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr610",
+  "shots": [
+   {
+    "i": 1,
+    "title": "D meet",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 round2 \u00b7 fix \u00b7 end",
+    "a": "pr610/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "I meet",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 round2 \u00b7 fix \u00b7 end",
+    "a": "pr610/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "M meet",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 round2 \u00b7 fix \u00b7 end",
+    "a": "pr610/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "N meet",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 round2 \u00b7 fix \u00b7 end",
+    "a": "pr610/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Opener",
+    "kick": "5 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end \u00b7 fix \u00b7 end",
+    "a": "pr610/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Abc u3 i meet after, Abc u3 i meet before, Abc u3 n meet after, Abc u3 n meet before",
+    "kick": "4 pictures, top to bottom: Abc u3 i meet after \u00b7 Abc u3 i meet before \u00b7 Abc u3 n meet after \u00b7 Abc u3 n meet before",
+    "a": "pr610/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Boxes",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr610/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "D hunt",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr610/08.jpg"
+   },
+   {
+    "i": 9,
+    "title": "D trace",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr610/09.jpg"
+   },
+   {
+    "i": 10,
+    "title": "Fixit",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr610/10.jpg"
+   },
+   {
+    "i": 11,
+    "title": "I hunt",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr610/11.jpg"
+   },
+   {
+    "i": 12,
+    "title": "I trace",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr610/12.jpg"
+   },
+   {
+    "i": 13,
+    "title": "M hunt",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr610/13.jpg"
+   },
+   {
+    "i": 14,
+    "title": "M trace",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr610/14.jpg"
+   },
+   {
+    "i": 15,
+    "title": "N hunt",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr610/15.jpg"
+   },
+   {
+    "i": 16,
+    "title": "N trace",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr610/16.jpg"
+   },
+   {
+    "i": 17,
+    "title": "Slide",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 round2 \u00b7 fix \u00b7 end",
+    "a": "pr610/17.jpg"
+   },
+   {
+    "i": 18,
+    "title": "Slide2",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr610/18.jpg"
+   },
+   {
+    "i": 19,
+    "title": "Abc u3 boxes after, Abc u3 boxes before, Abc u3 d hunt after, Abc u3 d hunt before",
+    "kick": "4 pictures, top to bottom: Abc u3 boxes after \u00b7 Abc u3 boxes before \u00b7 Abc u3 d hunt after \u00b7 Abc u3 d hunt before",
+    "a": "pr610/19.jpg"
+   },
+   {
+    "i": 20,
+    "title": "Abc u3 fixit after, Abc u3 fixit before, Abc u3 i hunt after, Abc u3 i hunt before",
+    "kick": "4 pictures, top to bottom: Abc u3 fixit after \u00b7 Abc u3 fixit before \u00b7 Abc u3 i hunt after \u00b7 Abc u3 i hunt before",
+    "a": "pr610/20.jpg"
+   },
+   {
+    "i": 21,
+    "title": "Abc u3 i trace after, Abc u3 i trace before, Abc u3 i trace before fulllook, Abc u3 m hunt after",
+    "kick": "4 pictures, top to bottom: Abc u3 i trace after \u00b7 Abc u3 i trace before \u00b7 Abc u3 i trace before fulllook \u00b7 Abc u3 m hunt after",
+    "a": "pr610/21.jpg"
+   },
+   {
+    "i": 22,
+    "title": "Abc u3 m hunt before, Abc u3 n hunt after, Abc u3 n hunt before, Abc u3 n hunt before fulllook",
+    "kick": "4 pictures, top to bottom: Abc u3 m hunt before \u00b7 Abc u3 n hunt after \u00b7 Abc u3 n hunt before \u00b7 Abc u3 n hunt before fulllook",
+    "a": "pr610/22.jpg"
+   },
+   {
+    "i": 23,
+    "title": "Abc u3 slide after, Abc u3 slide before",
+    "kick": "2 pictures, top to bottom: Abc u3 slide after \u00b7 Abc u3 slide before",
+    "a": "pr610/23.jpg"
+   },
+   {
+    "i": 24,
+    "title": "Check",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr610/24.jpg"
+   },
+   {
+    "i": 25,
+    "title": "Review",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr610/25.jpg"
+   },
+   {
+    "i": 26,
+    "title": "Abc u3 check after, Abc u3 check before, Abc u3 review after, Abc u3 review before",
+    "kick": "4 pictures, top to bottom: Abc u3 check after \u00b7 Abc u3 check before \u00b7 Abc u3 review after \u00b7 Abc u3 review before",
+    "a": "pr610/26.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr612",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Opener",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr612/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Abc ra bingo after, Abc ra bingo before, Abc ra bridge after, Abc ra bridge before",
+    "kick": "4 pictures, top to bottom: Abc ra bingo after \u00b7 Abc ra bingo before \u00b7 Abc ra bridge after \u00b7 Abc ra bridge before",
+    "a": "pr612/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Bingo",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr612/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Bridge",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr612/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Catch",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr612/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Chalk",
+    "kick": "3 pictures, top to bottom: round1 \u00b7 round2 \u00b7 end",
+    "a": "pr612/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Check",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr612/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Speed",
+    "kick": "4 pictures, top to bottom: round1 \u00b7 fix \u00b7 round2 \u00b7 end",
+    "a": "pr612/08.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr257",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Find triangles (part 1)",
+    "kick": "15 pictures, top to bottom: start \u00b7 count sides \u00b7 your turn tap corners \u00b7 tapped two corners \u00b7 clap chant \u00b7 upside down \u00b7 watch me \u00b7 find the triangles \u00b7 dragging \u00b7 wrong square corners counted \u00b7 right mendy cheers \u00b7 bonus round \u00b7 find the mistake dovid \u00b7 mistake wrong corners counted \u00b7 show dovid tap corners",
+    "a": "pr257/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Find triangles (part 2)",
+    "kick": "1 picture, top to bottom: end stars",
+    "a": "pr257/02.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr293",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Find circles",
+    "kick": "14 pictures, top to bottom: start \u00b7 lesson \u00b7 your turn \u00b7 tapped circle \u00b7 clap chant \u00b7 turned \u00b7 watch me \u00b7 find \u00b7 dragging \u00b7 wrong explained \u00b7 right mendy cheers \u00b7 bonus round \u00b7 find the mistake \u00b7 end stars",
+    "a": "pr293/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Find rectangles",
+    "kick": "15 pictures, top to bottom: start \u00b7 lesson \u00b7 your turn \u00b7 tapped corners \u00b7 clap chant \u00b7 turned \u00b7 watch me \u00b7 find \u00b7 dragging \u00b7 wrong explained \u00b7 right mendy cheers \u00b7 bonus round \u00b7 find the mistake \u00b7 show the corners \u00b7 end stars",
+    "a": "pr293/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Find squares",
+    "kick": "15 pictures, top to bottom: start \u00b7 lesson \u00b7 your turn \u00b7 tapped corners \u00b7 clap chant \u00b7 turned \u00b7 watch me \u00b7 find \u00b7 dragging \u00b7 wrong explained \u00b7 right mendy cheers \u00b7 bonus round \u00b7 find the mistake \u00b7 show the corners \u00b7 end stars",
+    "a": "pr293/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Find triangles",
+    "kick": "9 pictures, top to bottom: lesson \u00b7 your turn \u00b7 tapped corners \u00b7 turned \u00b7 find \u00b7 wrong explained \u00b7 find the mistake \u00b7 show the corners \u00b7 end stars",
+    "a": "pr293/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Shape sorter",
+    "kick": "12 pictures, top to bottom: start \u00b7 review triangle \u00b7 review rectangle \u00b7 watch me \u00b7 find \u00b7 dragging \u00b7 wrong explained \u00b7 right mendy cheers \u00b7 bonus round \u00b7 find the mistake \u00b7 show the corners \u00b7 end stars",
+    "a": "pr293/05.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr301",
+  "shots": [
+   {
+    "i": 1,
+    "title": "After, After mistake wrong answer help, Before, After",
+    "kick": "4 pictures, top to bottom: After \u00b7 After mistake wrong answer help \u00b7 Before \u00b7 After",
+    "a": "pr301/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "After lesson tap corners, After wrong move, Before, Before lesson",
+    "kick": "4 pictures, top to bottom: After lesson tap corners \u00b7 After wrong move \u00b7 Before \u00b7 Before lesson",
+    "a": "pr301/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Before round, After, After lesson, After mistake",
+    "kick": "4 pictures, top to bottom: Before round \u00b7 After \u00b7 After lesson \u00b7 After mistake",
+    "a": "pr301/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "After wrong move, Before, Before lesson, Before mistake",
+    "kick": "4 pictures, top to bottom: After wrong move \u00b7 Before \u00b7 Before lesson \u00b7 Before mistake",
+    "a": "pr301/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "After, Before, After, After lesson tap corners",
+    "kick": "4 pictures, top to bottom: After \u00b7 Before \u00b7 After \u00b7 After lesson tap corners",
+    "a": "pr301/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "After wrong move, Before, After, After lesson tap corners",
+    "kick": "4 pictures, top to bottom: After wrong move \u00b7 Before \u00b7 After \u00b7 After lesson tap corners",
+    "a": "pr301/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "After round, After wrong move, Before, After",
+    "kick": "4 pictures, top to bottom: After round \u00b7 After wrong move \u00b7 Before \u00b7 After",
+    "a": "pr301/08.jpg"
+   },
+   {
+    "i": 9,
+    "title": "After lesson tap corners, After wrong move, After wrong move shows how, Before",
+    "kick": "4 pictures, top to bottom: After lesson tap corners \u00b7 After wrong move \u00b7 After wrong move shows how \u00b7 Before",
+    "a": "pr301/09.jpg"
+   },
+   {
+    "i": 10,
+    "title": "Before lesson, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before lesson \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/10.jpg"
+   },
+   {
+    "i": 11,
+    "title": "After mistake wrong answer help, Before, After, Before",
+    "kick": "4 pictures, top to bottom: After mistake wrong answer help \u00b7 Before \u00b7 After \u00b7 Before",
+    "a": "pr301/11.jpg"
+   },
+   {
+    "i": 12,
+    "title": "After, After mistake wrong answer help, Before, After",
+    "kick": "4 pictures, top to bottom: After \u00b7 After mistake wrong answer help \u00b7 Before \u00b7 After",
+    "a": "pr301/12.jpg"
+   },
+   {
+    "i": 13,
+    "title": "After mistake wrong answer help, After tower round, Before, After",
+    "kick": "4 pictures, top to bottom: After mistake wrong answer help \u00b7 After tower round \u00b7 Before \u00b7 After",
+    "a": "pr301/13.jpg"
+   },
+   {
+    "i": 14,
+    "title": "Before, After lesson, After, After mistake wrong answer help",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After lesson \u00b7 After \u00b7 After mistake wrong answer help",
+    "a": "pr301/14.jpg"
+   },
+   {
+    "i": 15,
+    "title": "Before, After, After mistake wrong answer help, Before",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 After mistake wrong answer help \u00b7 Before",
+    "a": "pr301/15.jpg"
+   },
+   {
+    "i": 16,
+    "title": "After, After mistake wrong answer help, Before, After",
+    "kick": "4 pictures, top to bottom: After \u00b7 After mistake wrong answer help \u00b7 Before \u00b7 After",
+    "a": "pr301/16.jpg"
+   },
+   {
+    "i": 17,
+    "title": "After mistake wrong answer help, Before, After, After lesson",
+    "kick": "4 pictures, top to bottom: After mistake wrong answer help \u00b7 Before \u00b7 After \u00b7 After lesson",
+    "a": "pr301/17.jpg"
+   },
+   {
+    "i": 18,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/18.jpg"
+   },
+   {
+    "i": 19,
+    "title": "After mistake wrong answer help, Before, After, Before",
+    "kick": "4 pictures, top to bottom: After mistake wrong answer help \u00b7 Before \u00b7 After \u00b7 Before",
+    "a": "pr301/19.jpg"
+   },
+   {
+    "i": 20,
+    "title": "After, After mistake wrong answer help, Before, After",
+    "kick": "4 pictures, top to bottom: After \u00b7 After mistake wrong answer help \u00b7 Before \u00b7 After",
+    "a": "pr301/20.jpg"
+   },
+   {
+    "i": 21,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/21.jpg"
+   },
+   {
+    "i": 22,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/22.jpg"
+   },
+   {
+    "i": 23,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/23.jpg"
+   },
+   {
+    "i": 24,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/24.jpg"
+   },
+   {
+    "i": 25,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/25.jpg"
+   },
+   {
+    "i": 26,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/26.jpg"
+   },
+   {
+    "i": 27,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/27.jpg"
+   },
+   {
+    "i": 28,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/28.jpg"
+   },
+   {
+    "i": 29,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/29.jpg"
+   },
+   {
+    "i": 30,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/30.jpg"
+   },
+   {
+    "i": 31,
+    "title": "Before, After, Before, After",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After",
+    "a": "pr301/31.jpg"
+   },
+   {
+    "i": 32,
+    "title": "Before, After, Before, After end",
+    "kick": "4 pictures, top to bottom: Before \u00b7 After \u00b7 Before \u00b7 After end",
+    "a": "pr301/32.jpg"
+   },
+   {
+    "i": 33,
+    "title": "After",
+    "kick": "1 picture, top to bottom: After",
+    "a": "pr301/33.jpg"
+   },
+   {
+    "i": 34,
+    "title": "After certificate",
+    "kick": "2 pictures, top to bottom: screen \u00b7 screen",
+    "a": "pr301/34.jpg"
+   },
+   {
+    "i": 35,
+    "title": "After mistake wrong answer help, Before, After, Before",
+    "kick": "4 pictures, top to bottom: After mistake wrong answer help \u00b7 Before \u00b7 After \u00b7 Before",
+    "a": "pr301/35.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr601",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Chromebook 03 opener hello, Chromebook 04 opener by tens, Chromebook 05 opener now you, Chromebook 06 opener pattern",
+    "kick": "4 pictures, top to bottom: Chromebook 03 opener hello \u00b7 Chromebook 04 opener by tens \u00b7 Chromebook 05 opener now you \u00b7 Chromebook 06 opener pattern",
+    "a": "pr601/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Chromebook 07 opener write what comes next, Chromebook 08 opener how 113 is written, Chromebook 09 opener end, Chromebook 01 hill new boy",
+    "kick": "4 pictures, top to bottom: Chromebook 07 opener write what comes next \u00b7 Chromebook 08 opener how 113 is written \u00b7 Chromebook 09 opener end \u00b7 Chromebook 01 hill new boy",
+    "a": "pr601/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Chromebook 02 hill after 3 games, Chromebook 10 hop watch me, Chromebook 11 hop your turn, Chromebook 12 hop gentle fix",
+    "kick": "4 pictures, top to bottom: Chromebook 02 hill after 3 games \u00b7 Chromebook 10 hop watch me \u00b7 Chromebook 11 hop your turn \u00b7 Chromebook 12 hop gentle fix",
+    "a": "pr601/03.jpg"
+   },
+   {
+    "i": 4,
+    "title": "Chromebook 13 hop how to do it, Chromebook 14 hop right, Chromebook 15 hop across 100, Chromebook 17 wall after demo",
+    "kick": "4 pictures, top to bottom: Chromebook 13 hop how to do it \u00b7 Chromebook 14 hop right \u00b7 Chromebook 15 hop across 100 \u00b7 Chromebook 17 wall after demo",
+    "a": "pr601/04.jpg"
+   },
+   {
+    "i": 5,
+    "title": "Chromebook 18 wall dragging, Chromebook 19 wall gentle fix, Chromebook 21 crates watch me, Chromebook 22 crates write 39",
+    "kick": "4 pictures, top to bottom: Chromebook 18 wall dragging \u00b7 Chromebook 19 wall gentle fix \u00b7 Chromebook 21 crates watch me \u00b7 Chromebook 22 crates write 39",
+    "a": "pr601/05.jpg"
+   },
+   {
+    "i": 6,
+    "title": "Chromebook 23 crates gentle fix, Chromebook 24 crates write 115, Chromebook 25 crates hear and write, Chromebook 27 mistake find 0",
+    "kick": "4 pictures, top to bottom: Chromebook 23 crates gentle fix \u00b7 Chromebook 24 crates write 115 \u00b7 Chromebook 25 crates hear and write \u00b7 Chromebook 27 mistake find 0",
+    "a": "pr601/06.jpg"
+   },
+   {
+    "i": 7,
+    "title": "Chromebook 28 mistake write, Chromebook 29 mistake fixed, Chromebook 30 mistake find 2, Phone 22 crates write 37",
+    "kick": "4 pictures, top to bottom: Chromebook 28 mistake write \u00b7 Chromebook 29 mistake fixed \u00b7 Chromebook 30 mistake find 2 \u00b7 Phone 22 crates write 37",
+    "a": "pr601/07.jpg"
+   },
+   {
+    "i": 8,
+    "title": "Phone 24 crates write 112, Chromebook 16 hop end stars, Chromebook 20 wall end, Chromebook 26 crates end",
+    "kick": "4 pictures, top to bottom: Phone 24 crates write 112 \u00b7 Chromebook 16 hop end stars \u00b7 Chromebook 20 wall end \u00b7 Chromebook 26 crates end",
+    "a": "pr601/08.jpg"
+   },
+   {
+    "i": 9,
+    "title": "Chromebook 31 mistake end, Chromebook 32 check wall, Chromebook 33 check hear and write, Chromebook 34 check wall",
+    "kick": "4 pictures, top to bottom: Chromebook 31 mistake end \u00b7 Chromebook 32 check wall \u00b7 Chromebook 33 check hear and write \u00b7 Chromebook 34 check wall",
+    "a": "pr601/09.jpg"
+   },
+   {
+    "i": 10,
+    "title": "Chromebook 35 check hear and write, Chromebook 36 check mastered, Chromebook 37 review teen number, Phone 32 check hear and write",
+    "kick": "4 pictures, top to bottom: Chromebook 35 check hear and write \u00b7 Chromebook 36 check mastered \u00b7 Chromebook 37 review teen number \u00b7 Phone 32 check hear and write",
+    "a": "pr601/10.jpg"
+   },
+   {
+    "i": 11,
+    "title": "Phone 33 check wall",
+    "kick": "1 picture, top to bottom: Phone 33 check wall",
+    "a": "pr601/11.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr438",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Fr1 (part 1)",
+    "kick": "15 pictures, top to bottom: start \u00b7 unequal cut \u00b7 left over \u00b7 halves match \u00b7 fourths count \u00b7 chant \u00b7 watch me lay on \u00b7 watch me count different shapes \u00b7 watch me cut \u00b7 hand shows the tap \u00b7 his check lay on \u00b7 his turn equal or not \u00b7 his check tap to count \u00b7 how to do it \u00b7 his cut line",
+    "a": "pr438/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Fr1 (part 2)",
+    "kick": "7 pictures, top to bottom: wrong cut counted \u00b7 mistake detective 1 \u00b7 fix moishes kugel \u00b7 mistake detective 2 \u00b7 cut fourths \u00b7 stars \u00b7 paper page",
+    "a": "pr438/02.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr542",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Kodesh 3 milim meet, Kodesh 0 front, Kodesh 1 six items, Kodesh 2 milim today",
+    "kick": "4 pictures, top to bottom: Kodesh 3 milim meet \u00b7 Kodesh 0 front \u00b7 Kodesh 1 six items \u00b7 Kodesh 2 milim today",
+    "a": "pr542/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Kodesh 4 milim practice, Kodesh 6 timeline, Kodesh 7 pasuk, Kodesh 5 after one done",
+    "kick": "4 pictures, top to bottom: Kodesh 4 milim practice \u00b7 Kodesh 6 timeline \u00b7 Kodesh 7 pasuk \u00b7 Kodesh 5 after one done",
+    "a": "pr542/02.jpg"
+   }
+  ],
+  "from": "builder screens"
+ },
+ {
+  "id": "pr264",
+  "shots": [
+   {
+    "i": 1,
+    "title": "Boy home, Boy borrowing, Boy next example, Boy one example",
+    "kick": "4 pictures, top to bottom: Boy home \u00b7 Boy borrowing \u00b7 Boy next example \u00b7 Boy one example",
+    "a": "pr264/01.jpg"
+   },
+   {
+    "i": 2,
+    "title": "Boy right next, Boy wrong answer, Teacher show answers, Teacher whole page",
+    "kick": "4 pictures, top to bottom: Boy right next \u00b7 Boy wrong answer \u00b7 Teacher show answers \u00b7 Teacher whole page",
+    "a": "pr264/02.jpg"
+   },
+   {
+    "i": 3,
+    "title": "Boy job done",
+    "kick": "1 picture, top to bottom: Boy job done",
+    "a": "pr264/03.jpg"
+   }
+  ],
+  "from": "builder screens"
+ }
+]

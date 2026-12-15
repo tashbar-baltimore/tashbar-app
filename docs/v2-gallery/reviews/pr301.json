@@ -1,0 +1,44 @@
+{
+ "id": "pr301",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "tool",
+ "scores": {
+  "skill": "n/a",
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": "n/a",
+  "together": "n/a",
+  "practice": "n/a",
+  "big": "n/a",
+  "mistakes": "n/a",
+  "mixed": "n/a",
+  "check": "n/a",
+  "walkaway": "n/a",
+  "pictures": 4,
+  "words": "n/a"
+ },
+ "overall": 4,
+ "minutes": "n/a (art and look change on the 24 games)",
+ "missing": [
+  "Does not add practice, levels or a check; the games are still 8-12 rounds each (see PR 293)",
+  "No catalog check seen in this review for every one of the 77 art files; the builder must confirm each has a catalog row"
+ ],
+ "change": [
+  "Adds 10 'world' picture sets (bakery, beach, farm, garden, jungle, party, sky, snow, space, toyland) as backgrounds and ground pictures, plus 'treasures' real things (cupcakes, tractor tire, train cars); real things teach 'a circle in the world'",
+  "Beach, jungle, space, snow: confirm no person/animal that breaks the boys-and-men and modest rules; Mendy is changed to a gentle look, check he matches other pictures of him"
+ ],
+ "upgrade": [
+  "Use the real things as the questions themselves ('which of these is a circle?') so every screen teaches",
+  "Let a boy collect a treasure per game and see them on his shelf at home"
+ ],
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Game it",
+  "why": "Naming real shapes in real things is recognition practice, so a game in real worlds is the right form."
+ },
+ "appeal": {
+  "score": 5,
+  "why": "Painted garden, bakery and beach worlds with a real-looking boy and textured shapes (sunflower, wood, polka dots) are far more inviting than the plain toy room."
+ }
+}

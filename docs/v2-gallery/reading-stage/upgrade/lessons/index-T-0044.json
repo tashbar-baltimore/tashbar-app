@@ -1,0 +1,144 @@
+{
+ "job": "T-0044",
+ "file": "lessons/T-0044.json",
+ "subject": "Reading",
+ "grade": "2",
+ "unit": "Grade 2 · Reading Vocabulary",
+ "kind": "Story Case",
+ "title": "Clue Spotter: find what a word means from the clues around it",
+ "from1": "READ.VOC.L03.04 “Clue Spotter”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "summary": "Grade 2 step of the “Words and language” ladder. He reads the whole book The Backyard Campout and fills Shmuli's word file: campout, sunrise, fast asleep. Each one is pick and prove: he picks the meaning, then taps the clue words. Then a new story with help, and one he has never seen, alone.",
+ "changes": [
+  "Grade 2 texts cut to 20 words a screen and 8 a sentence (same campout story, same words taught).",
+  "Added a Quick review from Grade 1 page.",
+  "Added 9 twins, a twins scene before the because scene, and another after the new case.",
+  "Added a because scene on fast asleep.",
+  "Missing Kosel and tidy-bedroom photos swapped to library pictures; tidy-bedroom picture ordered.",
+  "Answer lengths balanced; hints rewritten.",
+  "Review fixes (15 Dec): Picture held back (picAfter) on every ask page; No matter what now has a clue in the text ('Even if we are sleepy!'); subject added to the blazing, tidy and crowded lines; wrong choices not in the text replaced (hungry, happy, sweet, cold); drowsy line shows his eyes closing."
+ ],
+ "kept": [
+  "The same skill and path place (210).",
+  "1.0's two kinds of clue: same meaning, and but for the opposite.",
+  "1.0's letter (ancient: very, very old) and its words silent, huge, tidy and drowsy.",
+  "Read the whole sentence, find the clue, guess, check."
+ ],
+ "open": [
+  "Closer tidy-bedroom picture ordered (lane-u03/ORDER-T-0044.md); g1-reads-cover stands in."
+ ],
+ "before": {
+  "teach": {
+   "text": "A letter from Yerushalayim hook (the Kosel stones are ancient), then hands together for same-meaning clues and hands apart for but clues, a sort, and a who-is-right on blazing.",
+   "note": "From the 1.0 source (src/CoreDataG6.html). No screenshot."
+  },
+  "practice": {
+   "text": "A clue file for silent (noisy, but silent) and a clue chain for drowsy. All single made-up sentences.",
+   "note": "From the 1.0 source (src/CoreDataG6.html). No screenshot."
+  },
+  "miss": {
+   "text": "A fixed hint line for each item. It does not change with his answer.",
+   "note": "From the 1.0 source (src/CoreDataG6.html). No screenshot."
+  },
+  "check": {
+   "text": "Write a same-meaning clue for huge. No reading passage.",
+   "note": "From the 1.0 source (src/CoreDataG6.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0044-after-teach.png",
+   "note": "Watch me, once: ancient means very old (same-meaning clue), blazing means very hot (but flips it)."
+  },
+  "practice": {
+   "note": "He picks what campout means, taps With a tent? as the clue, and campout fills the word file."
+  },
+  "miss": {
+   "note": "He picked a trip to the store. The hint sends him to what Shmuli asks right after the word."
+  },
+  "check": {
+   "img": "shots/T-0044-after-check.png",
+   "note": "Last story, alone: tidy and drowsy, never seen, no hints, the picture hidden until he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught the right two clue kinds but only in single made-up sentences, and it ended with writing the app can't check. v1 has him find word meanings in a whole book and prove each one with the clue words, then do it alone on a new story. Ready for review.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 2 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: same-meaning and but clues",
+     "Yes, in a whole book",
+     "Use sentence-level context as a clue to a word's meaning (L.2.4a)"
+    ],
+    [
+     "Reading",
+     "Single sentences",
+     "About 349 words: a whole book plus 3 new stories",
+     "A whole Grade 2 book"
+    ],
+    [
+     "Questions",
+     "Sorts, a clue file, a chain, a written clue",
+     "11 questions, 9 of them pick and prove",
+     "Each meaning proved by the clue"
+    ],
+    [
+     "Proof he can do it alone",
+     "A written clue, not checked",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 7 minutes",
+     "About 15 minutes",
+     "One Grade 2 lesson"
+    ],
+    [
+     "Pictures",
+     "Emoji and a scene card",
+     "The book's own pictures plus library pictures",
+     "Pictures that show the story"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Grade 2 context clues are short, but here he must find the clue himself in a real book, and one word (fast asleep) has a meaning that looks wrong at first."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 15 minutes by the checker. 1.0 was about 7."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 Clue Spotter (this), G3 Literal or Not, G4 As Brave as a Lion (similes and metaphors), G5 to G8 figurative language, word choice and tone."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Book: The Backyard Campout, chapters 1-3 (Tashbar original; pictures made for Tashbar Baltimore with an AI image tool, owned by the school).",
+     "Other pictures: art library (licences in art/CATALOG.md).",
+     "Watch me letter from 1.0. New, last and tomorrow stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}

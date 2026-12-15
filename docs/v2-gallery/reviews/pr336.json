@@ -1,0 +1,48 @@
+{
+ "id": "pr336",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 4,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 3,
+  "walkaway": "n/a",
+  "pictures": 4,
+  "words": 4,
+  "replay": 3
+ },
+ "overall": 4,
+ "minutes": "about 24 for the whole path (8 games)",
+ "missing": [
+  "practice: Sound Match about 6 cards (Beis, Samech, Pei; Ayin has no picture) plus Fei at the end; Look-Alike Detective 14 cards (Kaf/Pei, Pei/Fei); Find the Mistake 6; each game alone under 15 rounds",
+  "check: pass 8 of 11 (2 stars), no fresh set on a miss"
+ ],
+ "change": [
+  "Letter sounds are the computer voice ('buh', 'vuh') with a small on-screen note 'The letter sounds are the computer voice for now'; audio/sounds.json is empty, so the sound half of the skill is taught by a robot until the rebbe's recording is in.",
+  "Mastery check: 'Show what you know' passes at 6 of 9 (2 stars, 67%) and 3 stars needs 8 of 9; the standard is 5 of 6. A missed question comes back once but is not counted, and a fail gives the same questions, not a new set; each question is a 3-way tap (a guess is right 1 time in 3).",
+  "Ayin is only 'quiet, like Alef' and has no picture or sound task, so the boy can pass without telling Ayin from Alef except by looking; Alef is never shown beside Ayin on purpose, so he never learns to tell them apart.",
+  "Kaf/Pei look-alike is taught with 'Pei has a little tongue inside' but the arrow can only point at Pei's tongue (not Kaf), and the boy hears the same words each time: a real teaching gap for the one pair that is easiest to confuse.",
+  "Avi on Zeidy's farm (man only) is a clean story with no picture-rule problem."
+ ],
+ "upgrade": [
+  "Add a Pei/Fei dot-pop game: tap the dot to turn Pei into Fei and hear 'p' then 'f'.",
+  "Record sounds so the 's', 'p', 'f' in the story are a real voice."
+ ],
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Both",
+  "why": "A new letter needs one short teaching story (what it is called, what it sounds like, how it differs from its look-alike) and then fast play to build recognition; the piece does exactly that, so the form matches."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "A painted farm with horse, tree and butterfly pictures is lovely; the look-alike sorting is the same shape as before."
+ }
+}

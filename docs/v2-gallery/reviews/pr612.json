@@ -1,0 +1,42 @@
+{
+ "id": "pr612",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "teach": 3,
+  "practice": 4,
+  "mistakes": 4,
+  "check": 5,
+  "pictures": 4,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 18 for 7 games",
+ "missing": [
+  "teach: it is a review week, so only the sound parade opener (8 letters); no new idea",
+  "practice: chalk 4 letters, rhyme catch 5, bridge 5, bingo about 8-9 calls; each under 8 (K) except bingo, whole week about 35"
+ ],
+ "change": [
+  "Counts: opener 8 letters, bingo calls (weak sounds first), chalk 4, rhyme catch 5, bridge 5, speed slide (4 words + hear-and-tap), check 8 (4 sounds, 2 words, 1 first sound, 1 rhyme)",
+  "A missed sound is saved in the browser; after the check each missed sound gets a big button to open that letter's meet game again. Real remediation",
+  "Rhyme catch has falling pictures he must tap before they land: that is time pressure for a Kindergarten boy; the fix says 'Not the same end'",
+  "Bonus speed slide is open to every boy until stars are saved in 2.0",
+  "Gallery screens for bingo and word bridge show no tiles or words on the stage; confirm the game shows them (screens may have been taken before the round loaded)"
+ ],
+ "upgrade": [
+  "Lock the speed slide behind 3 stars as planned once 2.0 saves progress",
+  "Show him a 'letters I know' shelf that fills in during the week"
+ ],
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Game it",
+  "why": "This is review of skills already taught, so games are the right form, with a remedial button back to the meet game for missed sounds."
+ },
+ "appeal": {
+  "score": 3,
+  "why": "Several shots (bingo, bridge) show an almost empty meadow with no letters or word stones visible, which looks flat and unclear in the gallery; the fun may be there when played but the screens do not show it."
+ }
+}

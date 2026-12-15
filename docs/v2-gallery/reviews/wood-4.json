@@ -1,0 +1,45 @@
+{
+ "id": "wood-4",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "lesson",
+ "scores": {
+  "skill": 4,
+  "hook": 4,
+  "review": 4,
+  "teach": 4,
+  "together": 4,
+  "practice": 2,
+  "big": 4,
+  "mistakes": 4,
+  "mixed": 1,
+  "check": 2,
+  "walkaway": 3,
+  "pictures": 3,
+  "words": 4
+ },
+ "overall": 3,
+ "minutes": "about 8",
+ "missing": [
+  "practice: about 4 tasks (find grain, order grits, sand x2, why), needs 15+ in 3+ levels",
+  "check: 3 items, needs 6+ pass 5 of 6",
+  "mixed review: none, needs 4+",
+  "pictures: several screens (4,6,7,8) show no picture or only the sanding widget, not a real picture of boards"
+ ],
+ "change": [
+  "Check item 2 'You just finished with 80 grit. Which paper is next?' repeats the lesson fact; fine as a check but the 60 grit option rests on grit numbers he has only met three of"
+ ],
+ "upgrade": [
+  "Add a real close-up photo of splinters and scratches at each grit so he sees why each step is needed",
+  "More boards with different grain directions (curved, end grain) for practice"
+ ],
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "Grain and grit order are ideas to teach, and sanding many boards is a natural game. Form matches, with too little repeat play."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "Drag-to-sand with a side-light flashlight is tactile and satisfying; some screens have no real picture."
+ }
+}

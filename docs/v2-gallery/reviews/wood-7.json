@@ -1,0 +1,45 @@
+{
+ "id": "wood-7",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "lesson",
+ "scores": {
+  "skill": 4,
+  "hook": 4,
+  "review": 4,
+  "teach": 4,
+  "together": 4,
+  "practice": 2,
+  "big": 4,
+  "mistakes": 4,
+  "mixed": 2,
+  "check": 2,
+  "walkaway": 4,
+  "pictures": 4,
+  "words": 4
+ },
+ "overall": 3,
+ "minutes": "about 9",
+ "missing": [
+  "practice: about 4 tasks (parts, lean test, build steps 5-8, why), needs 15+ in 3+ levels",
+  "check: 3 questions, all recall (first step, lip's job, read a cut list); needs 6+ incl. a build or a cut-list calculation, pass 5 of 6",
+  "mixed review: build steps revisit earlier skills (partial), but no 4-item set near the end",
+  "big moment: 8-step build, steps 1-4 together then 5-8 alone: meets 5+ steps"
+ ],
+ "change": [
+  "Check does not prove the skill 'follow a plan and cut list to build'; it only asks what a plan is for. Add a new plan he must turn into a cut list"
+ ],
+ "upgrade": [
+  "A finished stand he can see holding a sefer, with his own measurements, as the walk-away product",
+  "Let him choose the lean and fail it (sefer falls) before the braces step"
+ ],
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Teach it",
+  "why": "Following a plan and cut list is a planning skill that needs teaching and a real project, not a drill. The form matches but the check only asks recall."
+ },
+ "appeal": {
+  "score": 3,
+  "why": "The build-step list is clear but screens are mostly text and small widgets; the finished stand is not shown until the end."
+ }
+}

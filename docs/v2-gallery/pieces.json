@@ -1,0 +1,432 @@
+[
+ {
+  "group": "Extras: Woodshop Basics",
+  "id": "wood-1",
+  "title": "Lesson 1: Safety First",
+  "source": "Rebuilt from 1.0 (Woodshop elective)",
+  "note": "",
+  "pr": null,
+  "look": "https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw",
+  "state": "ready"
+ },
+ {
+  "group": "Extras: Woodshop Basics",
+  "id": "wood-2",
+  "title": "Lesson 2: Measure Twice",
+  "source": "Rebuilt from 1.0 (Woodshop elective)",
+  "note": "",
+  "pr": null,
+  "look": "https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw",
+  "state": "ready"
+ },
+ {
+  "group": "Extras: Woodshop Basics",
+  "id": "wood-3",
+  "title": "Lesson 3: Mark It Square",
+  "source": "Rebuilt from 1.0 (Woodshop elective)",
+  "note": "",
+  "pr": null,
+  "look": "https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw",
+  "state": "ready"
+ },
+ {
+  "group": "Extras: Woodshop Basics",
+  "id": "wood-4",
+  "title": "Lesson 4: Sand With the Grain",
+  "source": "Rebuilt from 1.0 (Woodshop elective)",
+  "note": "",
+  "pr": null,
+  "look": "https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw",
+  "state": "ready"
+ },
+ {
+  "group": "Extras: Woodshop Basics",
+  "id": "wood-5",
+  "title": "Lesson 5: Hammer a Nail",
+  "source": "Rebuilt from 1.0 (Woodshop elective)",
+  "note": "",
+  "pr": null,
+  "look": "https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw",
+  "state": "ready"
+ },
+ {
+  "group": "Extras: Woodshop Basics",
+  "id": "wood-6",
+  "title": "Lesson 6: Pilot Holes and Screws",
+  "source": "Rebuilt from 1.0 (Woodshop elective)",
+  "note": "",
+  "pr": null,
+  "look": "https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw",
+  "state": "ready"
+ },
+ {
+  "group": "Extras: Woodshop Basics",
+  "id": "wood-7",
+  "title": "Lesson 7: Build a Book Stand",
+  "source": "Rebuilt from 1.0 (Woodshop elective)",
+  "note": "",
+  "pr": null,
+  "look": "https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw",
+  "state": "ready"
+ },
+ {
+  "group": "Extras: Canteen Crew",
+  "id": "crew-2",
+  "title": "Lesson 2: Running the Kiosk",
+  "source": "Rebuilt from 1.0 (Canteen Crew)",
+  "note": "",
+  "pr": null,
+  "look": "https://claude.ai/artifact/YJAqtTeGN8ykvh118UrNxw",
+  "state": "ready"
+ },
+ {
+  "group": "Sign-in and K-1",
+  "id": "pr248",
+  "title": "Sign-in and the K-1 games, with the side-by-side review page",
+  "source": "Moved from 1.0",
+  "note": "2.0 piece 1",
+  "pr": 248,
+  "look": "https://tashbar-learning-v2--pr-248-2jesd53t.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Kriyah",
+  "id": "pr258",
+  "title": "Unit 1: Alef, Beis, Veis",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 258,
+  "look": "https://tashbar-learning-v2--pr-258-d9aehf46.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Kriyah",
+  "id": "pr261",
+  "title": "Unit 2: Gimmel, Daled, Hei",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 261,
+  "look": "https://tashbar-learning-v2--pr-261-wzb65f7l.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Kriyah",
+  "id": "pr268",
+  "title": "Unit 3: Vov, Zayin, Ches",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 268,
+  "look": "https://tashbar-learning-v2--pr-268-7zlxll3f.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Kriyah",
+  "id": "pr276",
+  "title": "Unit 4: Tes, Yud, Kaf, Chaf",
+  "source": "New for 2.0",
+  "note": "Marked draft",
+  "pr": 276,
+  "look": "https://tashbar-learning-v2--pr-276-0bobevou.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Kriyah",
+  "id": "pr318",
+  "title": "Unit 5: Lamed, Mem, Nun",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 318,
+  "look": "https://tashbar-learning-v2--pr-318-w8ugo9mt.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Kriyah",
+  "id": "pr336",
+  "title": "Unit 6: Samech, Ayin, Pei, Fei",
+  "source": "New for 2.0",
+  "note": "Marked draft",
+  "pr": 336,
+  "look": "https://tashbar-learning-v2--pr-336-pcezs3bp.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Kriyah",
+  "id": "pr372",
+  "title": "Unit 7: Tzadik, Kuf, Reish",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 372,
+  "look": "https://tashbar-learning-v2--pr-372-5bh2fl0g.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Kriyah",
+  "id": "pr611",
+  "title": "Unit 8: Shin, Sin, Tav, Sav (kitchen)",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 611,
+  "look": "https://tashbar-learning-v2--pr-611-98aijjpk.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Kriyah",
+  "id": "pr616",
+  "title": "Unit 9: the final letters",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 616,
+  "look": "https://tashbar-learning-v2--pr-616-apl2c38c.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Kriyah",
+  "id": "pr619",
+  "title": "Front-page button to K Kriyah",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 619,
+  "look": "https://tashbar-learning-v2--pr-619-itgpbpyl.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Numbers",
+  "id": "pr253",
+  "title": "Year map, map page and Unit 1",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 253,
+  "look": "https://tashbar-learning-v2--pr-253-s0et1eww.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Numbers",
+  "id": "pr365",
+  "title": "Unit 2: counting out loud to 10",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 365,
+  "look": "https://tashbar-learning-v2--pr-365-4ijn36wf.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Numbers",
+  "id": "pr366",
+  "title": "Unit 3: counting things",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 366,
+  "look": "https://tashbar-learning-v2--pr-366-dcx5oj9w.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Numbers",
+  "id": "pr368",
+  "title": "Unit 4: numbers 0-5",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 368,
+  "look": "https://tashbar-learning-v2--pr-368-s6qqwzzx.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Numbers",
+  "id": "pr373",
+  "title": "Unit 5: numbers 6-10",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 373,
+  "look": "https://tashbar-learning-v2--pr-373-70n9403a.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Numbers",
+  "id": "pr582",
+  "title": "Unit 6: the number path in a 3D garden",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 582,
+  "look": "https://tashbar-learning-v2--pr-582-1t5k1r79.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Numbers",
+  "id": "pr600",
+  "title": "Unit 7: more, less, the same",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 600,
+  "look": "https://tashbar-learning-v2--pr-600-mf11nolz.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Numbers",
+  "id": "pr602",
+  "title": "Unit 8: parts of 5",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 602,
+  "look": "https://tashbar-learning-v2--pr-602-971bdnsc.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K ABC",
+  "id": "pr252",
+  "title": "Year map and first game, Meet the snake sound",
+  "source": "New for 2.0",
+  "note": "First look sample",
+  "pr": 252,
+  "look": "https://tashbar-learning-v2--pr-252-192jbwyt.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K ABC",
+  "id": "pr809",
+  "title": "The calm way: sample letter p",
+  "source": "New for 2.0",
+  "note": "Newest ABC look",
+  "pr": 809,
+  "look": "https://tashbar-learning-v2--pr-809-uvthzjhs.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K ABC",
+  "id": "pr595",
+  "title": "Unit 1: Ears On",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 595,
+  "look": "https://tashbar-learning-v2--pr-595-d2xh2bgz.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K ABC",
+  "id": "pr603",
+  "title": "Unit 2: s a t p",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 603,
+  "look": "https://tashbar-learning-v2--pr-603-fwwtdj5g.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K ABC",
+  "id": "pr610",
+  "title": "Unit 3: i n m d",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 610,
+  "look": "https://tashbar-learning-v2--pr-610-zoqaqio6.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K ABC",
+  "id": "pr612",
+  "title": "Review week A",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 612,
+  "look": "https://tashbar-learning-v2--pr-612-alzgciqb.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Shapes",
+  "id": "pr260",
+  "title": "The year plan",
+  "source": "New for 2.0",
+  "note": "Plan only",
+  "pr": 260,
+  "look": "https://tashbar-learning-v2--pr-260-0pqj2y6c.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Shapes",
+  "id": "pr257",
+  "title": "Sample game: Find the triangles",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 257,
+  "look": "https://tashbar-learning-v2--pr-257-ap77mkqg.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Shapes",
+  "id": "pr293",
+  "title": "The whole year: Units 1-12 and graduation",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 293,
+  "look": "https://tashbar-learning-v2--pr-293-0jdl8d7v.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "K Shapes",
+  "id": "pr301",
+  "title": "Real pictures from every world",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 301,
+  "look": "https://tashbar-learning-v2--pr-301-f0y9dyy0.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "Grade 1 Math",
+  "id": "pr578",
+  "title": "The year map",
+  "source": "New for 2.0",
+  "note": "Plan",
+  "pr": 578,
+  "look": "https://tashbar-learning-v2--pr-578-mzthonc5.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "Grade 1 Math",
+  "id": "pr601",
+  "title": "Unit 1: counting to 120 on Orchard Hill",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 601,
+  "look": "https://tashbar-learning-v2--pr-601-t43atkre.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "Math K-8",
+  "id": "pr438",
+  "title": "The Math Ladder and sample lesson Equal parts",
+  "source": "New for 2.0",
+  "note": "",
+  "pr": 438,
+  "look": "https://tashbar-learning-v2--pr-438-wkkc556s.web.app/compare/",
+  "state": "ready"
+ },
+ {
+  "group": "Kodesh",
+  "id": "pr542",
+  "title": "Chumash: six daily items, from Grade 2",
+  "source": "Moved from 1.0",
+  "note": "On the side for now (HoS 2026-12-14).",
+  "pr": 542,
+  "look": "https://tashbar-learning-v2--pr-542-yls4stb7.web.app/compare/",
+  "state": "side"
+ },
+ {
+  "group": "Kodesh",
+  "id": "pr532",
+  "title": "Chumash and Timeline Lab as its own page",
+  "source": "Moved from 1.0",
+  "note": "On the side for now (HoS 2026-12-14).",
+  "pr": 532,
+  "look": "https://tashbar-learning-v2--pr-532-ux5zwji7.web.app/compare/",
+  "state": "side"
+ },
+ {
+  "group": "Block Builders",
+  "id": "pr264",
+  "title": "Workbook: one example at a time",
+  "source": "Moved from 1.0",
+  "note": "",
+  "pr": 264,
+  "look": "https://tashbar-learning-v2--pr-264-z5pco5fq.web.app/compare/",
+  "state": "ready"
+ }
+]

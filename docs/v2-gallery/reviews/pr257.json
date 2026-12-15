@@ -1,0 +1,48 @@
+{
+ "id": "pr257",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "game",
+ "scores": {
+  "skill": 4,
+  "hook": 3,
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 2,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 2,
+  "walkaway": "n/a",
+  "pictures": 3,
+  "words": 4,
+  "replay": 3
+ },
+ "overall": 3,
+ "minutes": "about 4",
+ "missing": [
+  "practice: 8 pieces on the rug (4 are triangles), plus 3 bonus pieces for quick boys, plus 1 find-the-mistake; needs 15+ rounds in all",
+  "levels: 1 level (the bonus is a short extra), needs 3+",
+  "check: no separate mastery round; the find-the-mistake is one yes/no item",
+  "replay: stars only; the rug is the same 8 pieces every time"
+ ],
+ "change": [
+  "Teaching moment is good (count 3 corners together, turn it, shrink it) but it is one shape, one example; a second worked example on a tall thin triangle is needed",
+  "Wrong pieces get a clear reason (corners lit and counted); after 2 misses the rule is retaught. Good",
+  "Looks only; every piece is 3D toy shapes in one room, so 'pictures' is 3 until real-object pictures (PR 301) are in"
+ ],
+ "upgrade": [
+  "Make it 3 levels: plain triangles, turned/squished ones, then look-alikes (curvy, 4-sided)",
+  "Shuffle the 8 pieces and sizes on every play so a second play is new"
+ ],
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "Knowing a triangle by its rule is a new idea, taught briefly (count corners, turn it), then finding triangles is a game; the form fits."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "A glossy toy room, a smiling Mendy, big shapes and a green play button; clean and inviting, though the room is the same bare beige throughout."
+ }
+}

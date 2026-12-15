@@ -1,0 +1,121 @@
+{
+ "job": "T-0037",
+ "file": "lessons/T-0037.json",
+ "subject": "Reading",
+ "grade": 2,
+ "unit": "Grade 2 · Story Detectives",
+ "kind": "Story Case",
+ "title": "Two Rain Stories: a story and a poem, side by side",
+ "from1": "New for 2.0 (1.0 has no Grade 2 lesson for this)",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "summary": "Grade 2 step of the comparing ladder (RL.2.9). He reads a little library story and a library poem that both tell about rain on the sukkah, and fills a side-by-side card: what is the same, what only the story tells, what only the poem tells. Then the two endings side by side, a pair of mitten stories with help, a challah pair alone, and tomorrow's snow pair.",
+ "changes": [
+  "Grade 2 texts cut to 20 words a screen and 8 a sentence (same stories, same characters).",
+  "Added a Quick review from Grade 1 page.",
+  "Added 9 twins and a twins scene before the because scene, and another after the new case.",
+  "Added a because scene: what is the same in the story and the poem.",
+  "Tip picture swapped to a library picture; answer lengths balanced; hints rewritten.",
+  "Review fixes (15 Dec): Picture held back (picAfter) on every ask page; page 'Then the rain came' now says Run! so the picture and text agree; the SAME ask is now two-part (story piece and poem piece) on its own page, and so is the because proof; invented wrong choices replaced; line edits (holds the cloth, raindrops fall, what is in both)."
+ ],
+ "kept": [
+  "The library's own texts and pictures: Rain on the Sukkah (F.G1.08) and the poem Rain on the Sukkah (F.PO.01).",
+  "The Grade 2 proof habit from T-0001 and T-0009."
+ ],
+ "open": [
+  "Poem pages use library backdrops; order core-f-po01-sun for the singing boys still open."
+ ],
+ "before": {
+  "teach": {
+   "text": "1.0 has no Grade 2 lesson that compares two versions of a story.",
+   "note": "1.0 has no lesson for this skill in this grade."
+  },
+  "practice": {
+   "text": "No 1.0 lesson.",
+   "note": "1.0 has no lesson for this skill in this grade."
+  },
+  "miss": {
+   "text": "No 1.0 lesson.",
+   "note": "1.0 has no lesson for this skill in this grade."
+  },
+  "check": {
+   "text": "No 1.0 lesson.",
+   "note": "1.0 has no lesson for this skill in this grade."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0037-after-teach.png",
+   "note": "Watch me, once: two little kite stories, side by side."
+  },
+  "practice": {
+   "note": "The story, then the poem: pick what is the same or different, then tap the words."
+  },
+  "miss": {
+   "note": "A wrong pick or wrong tap gives a hint: is it in BOTH, or only one?"
+  },
+  "check": {
+   "img": "shots/T-0037-after-check.png",
+   "note": "Two unseen challah stories: what is the same, what is different."
+  }
+ },
+ "audit": {
+  "verdict": "New lesson for a gap in 1.0. He reads two whole library texts about one event and proves each same and different with their words. Checker PASS; played through with no errors.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 2 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Not taught in Grade 2",
+     "Same and different in two tellings of one event",
+     "Compare two versions of the same story (RL.2.9)"
+    ],
+    [
+     "Reading",
+     "None",
+     "About 300 words: a little book, a poem and three short pairs",
+     "Grade 2 texts read whole"
+    ],
+    [
+     "Proof",
+     "None",
+     "Pick, then tap the words; some asks need a tap in both texts",
+     "Ask and answer with key details (RL.2.1)"
+    ],
+    [
+     "Traps",
+     "None",
+     "A detail from only one text offered as the same; a story detail offered as poem-only",
+     "Keep the two texts apart"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "The story is easy on purpose (Grade 1 book). The work is holding two texts in mind; each compare choice is true of one text, so he must check both."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 14 minutes by the checker (292 words, 14 questions, teaching)."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 two versions (this), G3 two texts on one topic (T-0038), G4 firsthand and secondhand (T-0039), up to judging arguments in G8."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "pr365",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 3,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 3,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 4,
+  "walkaway": "n/a",
+  "pictures": 3,
+  "words": 4,
+  "replay": 3
+ },
+ "overall": 3,
+ "minutes": "about 14 (6 stops, 2-3 minutes each)",
+ "missing": [
+  "practice: jump 5 + next 6 + down 5 + skip 4 = 20 rounds in 4 games, 3 levels (1-5, 1-10, past ten only as a bonus): short on new forms, three games are the same 'drag a stone into the gap' (next, down, check)",
+  "pictures: every screen is code-drawn stones, a drum, a ball and a car; no real pictures that teach (needs real art, e.g. Tatty's car, a shul door)",
+  "walkaway: no thing to do at home (e.g. 'show Tatty a number on your fingers'); K games end on stars only"
+ ],
+ "change": [
+  "Skill says 'counting out loud' but a boy never says anything: the voice counts and he taps (jump.html drum, opener2.html). Nothing checks he says the words; at minimum add a 'say it with me' pause or a mic-free self-check",
+  "Counting past ten is only a bonus (bonus: from 6 to 15), so a boy can pass the unit never counting 11-20; the check (6 rounds, passes at 5 of 6) is 1-10 only",
+  "Tatty's car to shul appears only in Countdown (down.html) and the opener; the hook is not carried through",
+  "fit: a counting-out-loud skill is played by tapping a drum; no step makes him say the words"
+ ],
+ "upgrade": [
+  "Make Count and Jump a real moving game (jump to the beat, ball hops with a drum he plays) and put Tatty's car in every stop",
+  "Let him count the stones to a fresh goal each play so it replays"
+ ],
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Game it",
+  "why": "Number-word order is mostly practice of words many boys half-know, so a game suits; but the skill says 'out loud' and the game never has him say anything."
+ },
+ "appeal": {
+  "score": 3,
+  "why": "Clean and calm, but every screen is the same row of dot stones with a ball; the drum and car are the only fun items and there is no character or story picture."
+ }
+}

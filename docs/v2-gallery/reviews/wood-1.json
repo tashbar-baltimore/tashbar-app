@@ -1,0 +1,47 @@
+{
+ "id": "wood-1",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "lesson",
+ "scores": {
+  "skill": 4,
+  "hook": 4,
+  "review": 3,
+  "teach": 4,
+  "together": 3,
+  "practice": 2,
+  "big": 4,
+  "mistakes": 4,
+  "mixed": 1,
+  "check": 2,
+  "walkaway": 4,
+  "pictures": 4,
+  "words": 4
+ },
+ "overall": 3,
+ "minutes": "about 8",
+ "missing": [
+  "practice: about 5 separate tasks (find 6 safe things, 6-problem bench hunt, drill-job gear x3) in 1-2 levels, needs 15+ in 3+ levels",
+  "check: 4 items, needs 6+ with pass 5 of 6",
+  "mixed review: none (only 1 warm-up item), needs 4+ near the end",
+  "together: 3 gear jobs but hints do not visibly fade",
+  "walkaway: no product on screen, only a home task"
+ ],
+ "change": [
+  "Who's Right? screen gives both boys a verdict that sounds right; make sure the screen decides clearly that Baruch is right and Shmuel is not (a boy reading 'Shmuel is right: one cut is fine' as a result is a safety risk)",
+  "Warm-up asks about carrying a kitchen knife: fine, but Review should pull from an earlier lesson; this is lesson 1 so it is a home-skill pull (acceptable)"
+ ],
+ "upgrade": [
+  "Add a second and third bench hunt (shop, garage, kitchen) and a mixed round of 'safe or fix it' items so practice reaches 15+",
+  "Let him fail the drill START once and see the real result (cut cord, flying board) as a short animation"
+ ],
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Teach it",
+  "why": "Safety habits are a method and a reason (why glasses, why clamp), so they need teaching, then a spot-the-hazard game for drill. The form matches: teach, then bench hunts."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "Real photos of a boy, a bench and Rabbi Gold with big tap cards make the start-the-drill screen inviting; a few screens are text-heavy."
+ }
+}

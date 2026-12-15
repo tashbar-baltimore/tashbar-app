@@ -1,0 +1,48 @@
+{
+ "id": "crew-2",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "lesson",
+ "scores": {
+  "skill": 4,
+  "hook": 4,
+  "review": 4,
+  "teach": 4,
+  "together": 4,
+  "practice": 2,
+  "big": 4,
+  "mistakes": 4,
+  "mixed": 1,
+  "check": 2,
+  "walkaway": 3,
+  "pictures": 2,
+  "words": 4
+ },
+ "overall": 3,
+ "minutes": "about 8",
+ "missing": [
+  "practice: about 4 tasks (cart to $1.50, serve Avi, serve Moshe, what went wrong) plus 1 warm-up, needs 15+ in 3+ levels",
+  "check: 3 items (serve Yehuda, what comes next, Left after), needs 6+ pass 5 of 6",
+  "mixed review: none; needs 4+ (e.g. honest-service items from lesson 1 mixed in)",
+  "pictures: 11 of 13 screens contain no picture (only the kiosk widget); the snack photos appear only on the Learn screen",
+  "walkaway: no product; a home play-store task only"
+ ],
+ "change": [
+  "Teach 'Watch me' is seven steps shown at once in one screen; with only one worked boy before he serves, 2 worked examples with why are missing",
+  "'Who's right' (slow screen: wait for Buy) is right but only one idea is taught about money",
+  "fit mismatch: a drill skill is given only 3 near-identical repeats; turn the repeats into a timed game round"
+ ],
+ "upgrade": [
+  "Run a real line of 6 boys with different carts and balances, including one who cannot afford his cart",
+  "Show the kiosk's receipt and the staff 'Void last sale' result so a wrong move has a visible consequence"
+ ],
+ "ready": "Needs work",
+ "fit": {
+  "verdict": "Both",
+  "why": "The seven-step sale is a procedure to teach once, then serving boys is ideal for a game. A mismatch: only three serves, so the drill is too short for the form."
+ },
+ "appeal": {
+  "score": 3,
+  "why": "The kiosk widget is neat and looks real, but 11 of 13 screens are widget and words with few pictures."
+ }
+}

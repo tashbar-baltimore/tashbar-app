@@ -1,0 +1,47 @@
+{
+ "id": "pr600",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 4,
+  "big": "n/a",
+  "mistakes": 5,
+  "mixed": "n/a",
+  "check": 4,
+  "walkaway": "n/a",
+  "pictures": 5,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 20 (8 stops in a 3D orchard)",
+ "missing": [
+  "practice: pairs 6 + more 6 + build 6 + seesaw 6 = 24 rounds in 4 games in 3 levels (groups, written numbers, one more/less)",
+  "walkaway: no thing to do at home (e.g. 'show Tatty a number on your fingers'); K games end on stars only",
+  "dependency: this pull request waits for Unit 6 (582); it reuses its spinner and unit6.css, so it cannot go live before it"
+ ],
+ "change": [
+  "Find the mistake (mistake7.html) has three kinds (spread-out, one more, numbers) and every slip lines the apples up: very good teaching",
+  "Check (check7.html) has 6 items, two of each kind, passes at 5 of 6 with no help until a slip",
+  "The notes rename Tzvi, Moshe, Chaim to Dovid, Shmuel, Ari; fine"
+ ],
+ "upgrade": [
+  "Let him 'win' a game by balancing the see-saw with real apples he chose",
+  "A take-home: 'Who has more, your left or right hand of toys?'"
+ ],
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Both",
+  "why": "Comparing more, less and the same is a new idea (pair them up, see the leftover), taught first and then played; the form fits."
+ },
+ "appeal": {
+  "score": 4,
+  "why": "A 3D orchard with painted boys, an apple tree and blankets; inviting, though the green field is empty and flat."
+ }
+}

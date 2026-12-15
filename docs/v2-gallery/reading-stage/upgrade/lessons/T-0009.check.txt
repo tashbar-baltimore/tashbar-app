@@ -1,0 +1,10 @@
+T-0009.json: PASSES the machine checks (287 words, about 19 minutes)
+  WARN right-names-proof: "What goes wrong at the start of the story?": the right choice uses the proof's own words (ball, wall). Say it as a conclusion.
+  WARN right-names-proof: "What happens in the middle of the story?": the right choice uses the proof's own words (shaul, ball). Say it as a conclusion.
+  WARN right-names-proof: "What happens near the end?": the right choice uses the proof's own words (ball, wall). Say it as a conclusion.
+  WARN right-names-proof: "Can Ari get his hat himself?": the right choice uses the proof's own words (tre, tall). Say it as a conclusion.
+  WARN right-names-proof: "Which part can a retell skip?": the right choice uses the proof's own words (tail, paw). Say it as a conclusion.
+  WARN right-names-proof: "What happens near the end?": the right choice uses the proof's own words (ball, fenc). Say it as a conclusion.
+  PASS questions-need-reading: 0 of 23 questions match a story word.
+  PASS time: About 19 minutes (287 words at about 50 words a minute, 25 questions, teaching).
+  Next: a person reviews it in the Review Room. This check never clears a lesson.

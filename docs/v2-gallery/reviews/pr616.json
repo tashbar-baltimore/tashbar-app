@@ -1,0 +1,48 @@
+{
+ "id": "pr616",
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-14",
+ "kind": "unit of games",
+ "scores": {
+  "skill": 4,
+  "hook": "n/a",
+  "review": "n/a",
+  "teach": 4,
+  "together": "n/a",
+  "practice": 4,
+  "big": "n/a",
+  "mistakes": 4,
+  "mixed": "n/a",
+  "check": 3,
+  "walkaway": "n/a",
+  "pictures": 4,
+  "words": 4,
+  "replay": 4
+ },
+ "overall": 4,
+ "minutes": "about 24 for the whole path (8 games)",
+ "missing": [
+  "practice: Partner Match 10 placements (5, then 5 mixed), End of the Word 8 words (1 demo), Spot the Difference 4 rounds each with a find and a card, Find the Mistake 6, mastery 9, bonus 5 finals; each game alone under 15 rounds",
+  "check: pass about 6 of 9, no fresh set on a miss"
+ ],
+ "change": [
+  "Letter sounds are the computer voice ('buh', 'vuh') with a small on-screen note 'The letter sounds are the computer voice for now'; audio/sounds.json is empty, so the sound half of the skill is taught by a robot until the rebbe's recording is in.",
+  "Mastery check: 'Show what you know' passes at 6 of 9 (2 stars, 67%) and 3 stars needs 8 of 9; the standard is 5 of 6. A missed question comes back once but is not counted, and a fail gives the same questions, not a new set; each question is a 3-way tap (a guess is right 1 time in 3).",
+  "Real strength: three new kinds of game (Partner Match, End of the Word, Spot the Difference) make the final letters a hook ('Shabbos clothes') the boys will remember; real words (שלום, מים, גן) and no nekudos are correct for K.",
+  "The rule 'a final letter goes only at the end' is taught by a star placed at the left end of the board; a boy who cannot read yet may confuse 'end' direction (Hebrew reads right to left). The first screen should show the word being read right to left with a pointing hand.",
+  "No tracing of the finals (decision 8), so Feel the Shape is skipped for this unit."
+ ],
+ "upgrade": [
+  "Let him dress a letter in Shabbos clothes by dragging it to the end of a word and watching the word light up.",
+  "Add a 'build a Shabbos table' sticker for each pair matched, to bring him back."
+ ],
+ "ready": "Ready for final review",
+ "fit": {
+  "verdict": "Both",
+  "why": "The final-letter rule ('only at the end, in Shabbos clothes') is a real idea that needs a story, and the three new games practise it as play; the form matches."
+ },
+ "appeal": {
+  "score": 5,
+  "why": "The painted kitchen, glowing pads, gold links and Shabbos-clothes letters are the most inviting screens in the set: a new kind of game for each activity."
+ }
+}

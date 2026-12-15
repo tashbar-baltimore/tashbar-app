@@ -1,0 +1,13 @@
+T-0030.json: PASSES the machine checks (200 words, about 17 minutes)
+  WARN right-names-proof: "What does a cardinal love to eat?": the right choice uses the proof's own words (seed, sunflower). Say it as a conclusion.
+  WARN right-names-proof: "Beak is a bold word. What is a beak?": the right choice uses the proof's own words (hard, mouth, bird). Say it as a conclusion.
+  WARN right-names-proof: "Where should you hang a feeder?": the right choice uses the proof's own words (near, bush). Say it as a conclusion.
+  WARN questions-need-reading: "Where should you hang a feeder?": the right choice is copied word for word from the story. Say it in other words.
+  WARN right-names-proof: "What will happen if you keep your feeder clean?": the right choice uses the proof's own words (bird, com). Say it as a conclusion.
+  WARN right-names-proof: "Talons is a bold word. What are talons?": the right choice uses the proof's own words (sharp, claw). Say it as a conclusion.
+  WARN right-names-proof: "What does a duck love to eat?": the right choice uses the proof's own words (green, plant). Say it as a conclusion.
+  WARN questions-need-reading: "What does a duck love to eat?": the right choice is copied word for word from the story. Say it in other words.
+  WARN questions-need-reading: "Where should you keep the bowl?": the right choice is copied word for word from the story. Say it in other words.
+  PASS questions-need-reading: 4 of 24 questions match a story word: "Beak is a bold word. What is a beak?" (beak); "Talons is a bold word. What are talons?" (talon); "Nest is a bold word. What is a nest?" (nest); "Hive is a bold word. What is a hive?" (hiv).
+  PASS time: About 17 minutes (200 words at about 50 words a minute, 26 questions, teaching).
+  Next: a person reviews it in the Review Room. This check never clears a lesson.

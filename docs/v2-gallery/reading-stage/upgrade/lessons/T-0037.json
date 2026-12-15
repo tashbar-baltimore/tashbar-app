@@ -1,0 +1,674 @@
+{
+ "templateVersion": "4",
+ "kind": "story-case",
+ "NOTE": "Strand 6 'Comparing texts and arguments', Grade 2 step (new). He reads a little story and a poem that tell about the same thing, rain on the sukkah, and fills a side-by-side card: what is the same, what only the story tells, what only the poem tells. Then two short pairs of stories: one with help, one alone.",
+ "meta": {
+  "jobId": "T-0037",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
+  "subject": "READ",
+  "grade": "2",
+  "unit": "Grade 2 · Story Detectives",
+  "pathPosition": "Grade 2 reading, after READ.LIT.L03.01 Retell It (T-0009). New lesson: 1.0 has no Grade 2 lesson that compares two versions of a story.",
+  "builder": "Claude Code session (Dec 14)",
+  "reviewer": "",
+  "lastChanged": "2026-12-14",
+  "from1": {
+   "lessonId": "(none)",
+   "title": "New for 2.0: fills a gap",
+   "seenHow": "1.0 has no lesson for this skill in this grade"
+  }
+ },
+ "doneLabel": "Your side-by-side card",
+ "skill": {
+  "iCan": "I can put two stories about the same thing side by side and tell what is the same and what is different, and prove it with the words.",
+  "buildsOn": [
+   "G2 T-0009 READ.LIT.L03.01 Retell It (beginning, middle, end)",
+   "G2 T-0001 Who, What, Where, When (prove it with the text)"
+  ],
+  "ladder": {
+   "skill": "Comparing texts and arguments (Common Core RL/RI.x.9, RI.x.6, RI.x.8)",
+   "steps": [
+    "G2 T-0037 New: two versions of one story, side by side (RL.2.9)",
+    "G3 T-0038 New: the most important points and key details of two texts on one topic (RI.3.9)",
+    "G4 T-0039 READ.COMP.L05.23 Two Accounts, One Event: firsthand and secondhand (RI.4.6)",
+    "G5 T-0040 READ.COMP.L06.14 One Event, Many Accounts (RI.5.6)",
+    "G6 T-0041 READ.COMP.L07.04 Claim Spotter (RI.6.8)",
+    "G7 T-0042 READ.COMP.L08.01 Side by Side (RI.7.9)",
+    "G8 T-0043 READ.COMP.L09.19 Check a Claim (RI.8.8)"
+   ]
+  },
+  "ladderStep": "Grade 2 step of 'Comparing texts' (RL.2.9). Grade 2 (this lesson) compares two tellings of one small event: who is in each, what happens, how each ends. Grade 3 (T-0038) compares the most important points and key details of two nonfiction texts on one topic.",
+  "notThisLesson": [
+   "stories from different cultures (a later Grade 2 lesson)",
+   "rhyme and rhythm in a poem (RL.2.4)"
+  ]
+ },
+ "book": {
+  "title": "Rain on the Sukkah: a story and a poem",
+  "texts": [
+   "F.G1.08 Rain on the Sukkah (story)",
+   "F.PO.01 Rain on the Sukkah (poem)"
+  ],
+  "author": "Tashbar (original)",
+  "art": "Tashbar art library, g1-sukkah-* (made for Tashbar Baltimore with an AI image tool, owned by the school)",
+  "note": "Both texts are read whole, in their own words. The little story is a Grade 1 book, so a Grade 2 boy reads it easily and can spend his effort on comparing."
+ },
+ "caseCard": {
+  "title": "Side by side",
+  "slots": [
+   {
+    "id": "same",
+    "label": "Same",
+    "icon": "glass"
+   },
+   {
+    "id": "story",
+    "label": "Story only",
+    "icon": "who"
+   },
+   {
+    "id": "poem",
+    "label": "Poem only",
+    "icon": "what"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "pic": "g1-sukkah-cover",
+   "alt": "Shmuli and Eli share an umbrella in the rain outside a decorated sukkah with a paper chain.",
+   "title": "Two Rain Stories",
+   "say": "Two writers told about rain. One wrote a story. One wrote a poem. What is the same?",
+   "button": "Open the story"
+  },
+  {
+   "type": "tip",
+   "say": "How to put two stories side by side",
+   "rows": [
+    {
+     "slot": "glass",
+     "say": "Same: what is in both? Look for what happens in both."
+    },
+    {
+     "slot": "who",
+     "say": "Different: what does one tell that the other does not?"
+    },
+    {
+     "slot": "what",
+     "say": "Prove it: tap the words in the story, then the poem."
+    }
+   ],
+   "button": "Show me",
+   "pic": "magnifying-glass-wooden-handle",
+   "alt": "A magnifying glass with a wooden handle."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 1",
+   "pic": "boy-on-bicycle",
+   "alt": "An old black and white photo of a smiling boy in a cap sitting on a bicycle.",
+   "text": "Dov has a bike. Ari has a bike.",
+   "ask": {
+    "q": "What is the same for Dov and Ari?",
+    "answer": "bike",
+    "hint": "Same means alike. Look at what each boy has.",
+    "showWhy": "Dov has a bike. Ari has a bike. The same is the bike.",
+    "kind": "review (Grade 1): same"
+   },
+   "picAfter": true
+  },
+  {
+   "type": "watch",
+   "pic": "diamond-kite-in-sky",
+   "alt": "A diamond-shaped kite flying high in a blue sky.",
+   "text": "Story 1: A kite is stuck. Abba gets it.\n\nStory 2: A kite is stuck. Zeidy gets it.",
+   "say": "Watch me put two little stories side by side.",
+   "demo": [
+    {
+     "say": "Same: in both, a kite is stuck.",
+     "mark": "A kite is stuck."
+    },
+    {
+     "say": "Different: in Story 1, Abba gets it. In Story 2, Zeidy does.",
+     "mark": "Abba gets it.|Zeidy gets it."
+    },
+    {
+     "say": "Now you try, with two rain stories!",
+     "mark": "Abba gets it.|Zeidy gets it."
+    }
+   ]
+  },
+  {
+   "type": "page",
+   "pic": "g1-sukkah-p1",
+   "alt": "Shmuli and Eli hold up a long green and red paper chain at a kitchen table.",
+   "text": "It is Sukkos. Shmuli and Eli made a chain. It is green and red.",
+   "title": "The story"
+  },
+  {
+   "type": "page",
+   "pic": "g1-sukkah-p3",
+   "alt": "Shmuli, Eli and Abba run through the pouring rain with a box of decorations over their heads.",
+   "text": "Then the rain came. Drip, drip, drip! “Run!” said Abba. Eli did not like it.",
+   "ask": {
+    "q": "What is the problem in the story?",
+    "choices": [
+     "Rain comes, and they must run.",
+     "Eli does not like the chain.",
+     "Abba and Eli will not go out."
+    ],
+    "answer": "Rain comes, and they must run.",
+    "proof": [
+     "Then the rain came.",
+     "Run!"
+    ],
+    "pickHint": "A problem is what goes wrong. What comes down from the sky?",
+    "hint": "Find what came, and what Abba says to do.",
+    "showWhy": "The rain came, and Abba said to run. That is the problem.",
+    "twin": {
+     "text": "Ari had a ball. Then the rain came. “Go in!” said Ima.",
+     "q": "What is the problem here?",
+     "choices": [
+      "It rains, so they must go in.",
+      "Ari does not like his ball.",
+      "Ima wants to play."
+     ],
+     "answer": "It rains, so they must go in.",
+     "proof": [
+      "Then the rain came.",
+      "Go in!"
+     ],
+     "hint": "A problem is what goes wrong. Find what stops the fun."
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "g1-sukkah-p6",
+   "alt": "Shmuli and Eli run out of the house and point up at a rainbow over the sukkah.",
+   "text": "They waited and waited. At last, no rain! A rainbow!",
+   "picAfter": false
+  },
+  {
+   "type": "page",
+   "pic": "g1-sukkah-p8",
+   "alt": "Eli laughs with his hands out as a drop of rain splashes on his kippah in the sukkah.",
+   "text": "They sat in the sukkah. They had a big meal. Drip! Rain fell on Eli. “I like rain!” he said.",
+   "ask": {
+    "q": "At the very end, how does Eli feel about rain?",
+    "choices": [
+     "He likes it now.",
+     "He is still upset.",
+     "He wants to go inside."
+    ],
+    "answer": "He likes it now.",
+    "proof": [
+     "I like rain!"
+    ],
+    "pickHint": "Before, Eli did not like it. What does he say now?",
+    "hint": "Find what Eli says at the very end.",
+    "showWhy": "Eli says, “I like rain!” So now he likes it.",
+    "slot": "story",
+    "fill": "Eli likes the rain",
+    "twin": {
+     "text": "Dov did not like the cold. Then he got a warm cap. “I love it!” he said.",
+     "q": "At the end, how does Dov feel about the cap?",
+     "choices": [
+      "He likes it.",
+      "He is still upset.",
+      "He is cold in the cap."
+     ],
+     "answer": "He likes it.",
+     "proof": [
+      "I love it!"
+     ],
+     "hint": "Before, he was upset. Find what he says at the end."
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "page",
+   "pic": "g1-sukkah-yard-bg",
+   "alt": "An autumn backyard with a wooden sukkah frame, reed walls and an open roof.",
+   "text": "Tap, tap, tap on the sukkah roof. Rain comes dancing down. Naftali looks up. Avi starts to frown.",
+   "title": "The poem"
+  },
+  {
+   "type": "page",
+   "pic": "g1-sukkah-p3",
+   "alt": "Shmuli, Eli and Abba run through the pouring rain with a box of decorations over their heads.",
+   "title": "Same?",
+   "text": "The story: Then the rain came.\n\nThe poem: Rain comes dancing down.",
+   "picAfter": true,
+   "ask": {
+    "q": "What is the SAME in the story and the poem?",
+    "choices": [
+     "Rain falls in both.",
+     "Shmuli and Eli are in both.",
+     "Both have a rainbow."
+    ],
+    "answer": "Rain falls in both.",
+    "proof": [
+     "Then the rain came",
+     "Rain comes dancing down"
+    ],
+    "proofAll": true,
+    "partNote": "Yes! Now find the rain in the other one.",
+    "pickHint": "Think about the story and the poem. What came down from the sky in each?",
+    "hint": "Find the rain in the story, then in the poem.",
+    "showWhy": "Both tell about rain coming down.",
+    "slot": "same",
+    "fill": "Rain on the sukkah",
+    "twin": {
+     "text": "Story: Ari got a red kite. Poem: Red kite, red kite, up so high!",
+     "q": "What is the SAME in the story and the poem?",
+     "choices": [
+      "Both are about a kite.",
+      "Ari is in both.",
+      "Both say the kite fell down."
+     ],
+     "answer": "Both are about a kite.",
+     "proof": [
+      "Ari got a red kite",
+      "Red kite, red kite, up so high"
+     ],
+     "proofAll": true,
+     "partNote": "Yes! Now find the kite in the other one.",
+     "hint": "Look at the story, then the poem. What is in both?"
+    }
+   }
+  },
+  {
+   "type": "page",
+   "pic": "g1-sukkah-yard-bg",
+   "alt": "An autumn backyard with a wooden sukkah frame, reed walls and an open roof.",
+   "text": "“Our sukkah will be wet,” says Avi. “The challah and the cake!” But Chaim holds the cloth up high.",
+   "ask": {
+    "q": "What is Avi worried about?",
+    "choices": [
+     "The food will get wet.",
+     "Chaim will drop the cloth.",
+     "The sukkah will fall down."
+    ],
+    "answer": "The food will get wet.",
+    "proof": [
+     "Our sukkah will be wet",
+     "The challah and the cake"
+    ],
+    "pickHint": "Read what Avi says. What will the rain do?",
+    "hint": "Find what Avi says about the food.",
+    "showWhy": "Avi says the sukkah will be wet. He fears for the challah and cake.",
+    "twin": {
+     "text": "“My book will get wet,” says Moshe. “And my pen!” But Ima holds up a hat.",
+     "q": "What is Moshe worried about?",
+     "choices": [
+      "His things will get wet.",
+      "Ima's hat will get wet.",
+      "His pen is lost."
+     ],
+     "answer": "His things will get wet.",
+     "proof": [
+      "My book will get wet",
+      "And my pen!"
+     ],
+     "hint": "Read what Moshe says. What will the rain do?"
+    }
+   },
+   "picAfter": false
+  },
+  {
+   "type": "page",
+   "pic": "raindrops-on-branch",
+   "alt": "Drops of rain hang on a green leafy branch.",
+   "text": "Drip, drip, drip from the leafy top. Dovid holds his soup bowl tight. He watches the raindrops fall."
+  },
+  {
+   "type": "page",
+   "pic": "sunbeams-through-parting-clouds",
+   "alt": "Sunbeams shine down through parting clouds above dark trees.",
+   "text": "Then the sun comes out, all gold. The Shabbos Street Club sings again. Sunshine everywhere!",
+   "ask": {
+    "q": "What does the poem tell that the story does not?",
+    "choices": [
+     "The boys sing in the sun.",
+     "Eli says he likes the rain.",
+     "They see a rainbow after rain."
+    ],
+    "answer": "The boys sing in the sun.",
+    "proof": [
+     "The Shabbos Street Club sings again"
+    ],
+    "pickHint": "Two of these are from the story. Which one is only in the poem?",
+    "hint": "Find who sings at the end of the poem.",
+    "showWhy": "Only the poem tells how the club sings in the sun.",
+    "slot": "poem",
+    "fill": "The club sings in the sun",
+    "twin": {
+     "text": "Story: Ari has a kite. It flew up high. Poem: Ari has a kite. The boys sing.",
+     "q": "What does the poem tell that the story does not?",
+     "choices": [
+      "The boys make music.",
+      "Ari has a kite.",
+      "The kite flew up high."
+     ],
+     "answer": "The boys make music.",
+     "proof": [
+      "The boys sing"
+     ],
+     "hint": "Two of these are in the story. Which one is only in the poem?"
+    }
+   },
+   "picAfter": false
+  },
+  {
+   "type": "page",
+   "pic": "g1-sukkah-p8",
+   "alt": "Eli laughs with his hands out as a drop of rain splashes on his kippah in the sukkah.",
+   "text": "The story ends: Rain fell on Eli.\n\nThe poem ends: The sun comes out.",
+   "ask": {
+    "q": "How are the two endings different?",
+    "choices": [
+     "In one it rains, in one it is sunny.",
+     "Both end with the sun coming out.",
+     "Both end with rain falling on the roof."
+    ],
+    "answer": "In one it rains, in one it is sunny.",
+    "proof": [
+     "Rain fell on Eli",
+     "The sun comes out"
+    ],
+    "pickHint": "Read the last part of each one. Is it rain, or sun?",
+    "hint": "Find how the story ends, then how the poem ends.",
+    "proofAll": true,
+    "partNote": "Yes! Now find how the other one ends.",
+    "showWhy": "The story ends with rain. The poem ends with sun.",
+    "twin": {
+     "text": "The story ends: Ari gets his cap. The poem ends: Ari loses his cap.",
+     "q": "How are the two endings different?",
+     "choices": [
+      "In one he gets it, in one he loses it.",
+      "Both end with Ari getting the cap.",
+      "Both end with Ari losing the cap."
+     ],
+     "answer": "In one he gets it, in one he loses it.",
+     "proof": [
+      "Ari gets his cap",
+      "Ari loses his cap"
+     ],
+     "proofAll": true,
+     "partNote": "Yes! Now find how the other one ends.",
+     "hint": "Read the end of each one. Say how each ends."
+    }
+   },
+   "picAfter": true
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "g1-sukkah-p3",
+   "alt": "Shmuli, Eli and Abba run through the pouring rain with a box of decorations over their heads.",
+   "q": "What is the same in the story and the poem? Say it with proof.",
+   "answers": [
+    {
+     "t": "Rain falls on the sukkah in both",
+     "ok": true
+    },
+    {
+     "t": "Both end with the sun",
+     "why": "The story ends with rain. Only the poem ends with sun."
+    },
+    {
+     "t": "Both have a rainbow",
+     "why": "Only the story has a rainbow."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "Story: Then the rain came. Poem: Rain comes dancing down.",
+     "ok": true,
+     "why": "Both the story and the poem tell about rain."
+    },
+    {
+     "t": "“I like rain!” he said.",
+     "why": "True, but that is only in the story."
+    },
+    {
+     "t": "Then the sun comes out, all gold.",
+     "why": "That is the poem's ending. It does not show what is the same."
+    }
+   ],
+   "proofAll": true,
+   "partNote": "Yes! Now find the rain in the other one."
+  },
+  {
+   "type": "solved",
+   "say": "Two rain stories, side by side!",
+   "stamp": "Compared!",
+   "button": "Two new stories ▶",
+   "pic": "g1-sukkah-p7",
+   "alt": "Abba, Shmuli, Eli and Zeidy eat soup and challah together in the sukkah."
+  },
+  {
+   "type": "case",
+   "title": "New: two stories of a lost mitten",
+   "pic": "kabc-pic-mitten",
+   "alt": "A red knitted winter mitten.",
+   "text": "Story 1: Yossi lost a mitten. A dog found it!\n\nStory 2: Yossi lost a mitten. His sister found it.",
+   "asks": [
+    {
+     "q": "What is the same in both stories?",
+     "choices": [
+      "Yossi loses a mitten.",
+      "A dog finds it.",
+      "His sister finds it."
+     ],
+     "answer": "Yossi loses a mitten.",
+     "proof": [
+      "Yossi lost a mitten"
+     ],
+     "pickHint": "Which one happens in Story 1 AND in Story 2?",
+     "hint": "Find what happens to Yossi in both stories.",
+     "showWhy": "In both, Yossi lost a mitten.",
+     "slot": "same",
+     "label": "Same",
+     "icon": "glass",
+     "twin": {
+      "text": "Story 1: Dov lost a hat. A boy found it. Story 2: Dov lost a hat. A dog found it.",
+      "q": "What is the same in both stories?",
+      "choices": [
+       "Dov loses a hat.",
+       "A boy finds it.",
+       "A dog finds it."
+      ],
+      "answer": "Dov loses a hat.",
+      "proof": [
+       "Dov lost a hat"
+      ],
+      "hint": "Which thing happens in Story 1 AND in Story 2?"
+     }
+    },
+    {
+     "q": "What is different?",
+     "choices": [
+      "A dog finds it, or his sister does.",
+      "In both, a dog finds the mitten.",
+      "In both, nobody finds the mitten."
+     ],
+     "answer": "A dog finds it, or his sister does.",
+     "proof": [
+      "A dog found it",
+      "His sister found it"
+     ],
+     "pickHint": "Who finds the mitten in each one?",
+     "hint": "Find who finds it in Story 1, then in Story 2.",
+     "proofAll": true,
+     "partNote": "Good. Now find who finds it in the other story.",
+     "showWhy": "In Story 1 a dog finds it. In Story 2 his sister does.",
+     "slot": "diff",
+     "label": "Different",
+     "icon": "what",
+     "twin": {
+      "text": "Story 1: Dov made a cake. It was big. Story 2: Dov made a cake. It was small.",
+      "q": "What is different?",
+      "choices": [
+       "In Story 1 it is big. In Story 2 it is small.",
+       "In both, the cake is big.",
+       "In both, nobody makes a cake."
+      ],
+      "answer": "In Story 1 it is big. In Story 2 it is small.",
+      "proof": [
+       "It was big",
+       "It was small"
+      ],
+      "proofAll": true,
+      "partNote": "Good. Now find how the other cake is.",
+      "hint": "Find how the cake is in Story 1, then in Story 2."
+     }
+    }
+   ]
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "check",
+   "title": "Two more stories. You do it alone!",
+   "pic": "challah-on-shabbos-tray",
+   "alt": "A big braided challah on a silver challah tray.",
+   "picAfter": true,
+   "unseen": true,
+   "text": "Story 1: Avi baked challah with Ima. It was big.\n\nStory 2: Avi baked challah with Zeidy. It was flat!",
+   "asks": [
+    {
+     "q": "What is the same in both stories?",
+     "choices": [
+      "Avi bakes challah.",
+      "The challah is flat.",
+      "Avi bakes with Ima."
+     ],
+     "answer": "Avi bakes challah.",
+     "proof": [
+      "Avi baked challah with Ima",
+      "Avi baked challah with Zeidy"
+     ],
+     "slot": "same",
+     "label": "Same",
+     "icon": "glass"
+    },
+    {
+     "q": "What is different?",
+     "choices": [
+      "In Story 1 it is big. In Story 2 it is flat.",
+      "In both, the challah is flat.",
+      "In both, Avi bakes with Zeidy."
+     ],
+     "answer": "In Story 1 it is big. In Story 2 it is flat.",
+     "proof": [
+      "It was big",
+      "It was flat"
+     ],
+     "slot": "diff",
+     "label": "Different",
+     "icon": "what"
+    }
+   ]
+  },
+  {
+   "type": "done",
+   "say": "You can put two stories side by side!",
+   "pic": "core-f-cast-b23",
+   "alt": "The four boys of the Shabbos Street Club and their grandfather in their clubhouse."
+  }
+ ],
+ "nextDay": {
+  "title": "Tomorrow's two stories",
+  "unseen": true,
+  "pic": "snowy-street-winter",
+  "alt": "A snowy street with houses and a car covered in snow.",
+  "picAfter": true,
+  "text": "Story 1: It snowed! Eli made a snowman.\n\nStory 2: It snowed! Eli made a fort.",
+  "asks": [
+   {
+    "q": "What is the same in both stories?",
+    "choices": [
+     "Eli plays in the snow.",
+     "He makes a snowman.",
+     "He makes a fort."
+    ],
+    "answer": "Eli plays in the snow.",
+    "proof": [
+     "It snowed!"
+    ],
+    "slot": "same",
+    "label": "Same",
+    "icon": "glass"
+   },
+   {
+    "q": "What is different?",
+    "choices": [
+     "In Story 1 he makes a snowman. In Story 2 a fort.",
+     "In both, he makes a fort.",
+     "In both, he stays inside."
+    ],
+    "answer": "In Story 1 he makes a snowman. In Story 2 a fort.",
+    "proof": [
+     "Eli made a snowman",
+     "Eli made a fort"
+    ],
+    "slot": "diff",
+    "label": "Different",
+    "icon": "what"
+   }
+  ]
+ },
+ "pictures": {
+  "note": "Every screen has a picture. From the school art library: the story pages use the book's own pictures (g1-sukkah-*), including the sukkah meal on the solved screen. The poem has no pictures of its own, so its pages use the empty sukkah backdrop, rain drops on a leafy branch and sunbeams through clouds; the done screen shows the poem's four boys, the Shabbos Street Club. The kite, mitten and challah pictures are library art. New Pixabay photo (added to the library): red and green apples (tip). The order below for the poem's boys singing in the sukkah stays open.",
+  "orders": [
+   {
+    "id": "core-f-po01-sun",
+    "mustShow": "Four boys (Naftali, Avi, Chaim, Dovid; kippot) singing at a table in a sukkah as the sun comes out after rain; leafy schach dripping",
+    "band": "B23"
+   }
+  ]
+ },
+ "credits": [
+  "Story: Rain on the Sukkah (F.G1.08) and poem: Rain on the Sukkah (F.PO.01), Tashbar originals from the library.",
+  "The kite, mitten, challah and snow pairs: written for this lesson (source: original).",
+  "Pictures: Tashbar art library (g1-sukkah-*, kabc-pic-*: made for Tashbar Baltimore with an AI image tool, owned by the school). Kite and snowy street photos: Pixabay Content License. Challah photo: Aviv Hod, CC BY 3.0, via Wikimedia Commons."
+ ],
+ "reviewGame": {
+  "decision": "skill pack",
+  "why": "Comparing grows with many short pairs: tap what is the same, then what is different, in two little stories."
+ },
+ "gates": {
+  "g1_skill": null,
+  "g2_learningNotInstructions": null,
+  "g3_understandsRightAway": null,
+  "g4_clearWords": null,
+  "g5_noConfusion": null,
+  "g6_flow": null,
+  "g7_realTeaching": null,
+  "g8_fairContent": null,
+  "g9_graphics": null,
+  "g10_interesting": null,
+  "g11_connection": null,
+  "g12_independentProof": null,
+  "scoredBy": "",
+  "scoredVersion": "",
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: outside-audit upgrade: Grade 2 texts cut to 20 words a screen and 8 a sentence; review page, 9 twins, because scene added; tip picture swapped to a library picture.",
+   "15 Dec 2026: outside-audit upgrade: Grade 2 texts cut to 20 words a screen and 8 a sentence; review page, 9 twins, because scene added; tip picture swapped to a library picture."
+  ],
+  "fixedAfterReview": [
+   "Picture held back (picAfter) on every ask page; page 'Then the rain came' now says Run! so the picture and text agree; the SAME ask is now two-part (story piece and poem piece) on its own page, and so is the because proof; invented wrong choices replaced; line edits (holds the cloth, raindrops fall, what is in both).",
+   "2026-12-15: picAfter cut back to the pages the review named (a Grade 2 reader needs the picture while he reads)."
+  ]
+ }
+}
