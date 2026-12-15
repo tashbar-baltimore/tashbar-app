@@ -17,6 +17,633 @@
    "rightIsLongest": 2,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/times1": {
+   "version": "c9ff5a41dcfb",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 2,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/times2": {
+   "version": "2390e6668b91",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 4,
+   "rightIsLongest": 4,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/times3": {
+   "version": "23ba64c32b46",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 4,
+   "rightIsLongest": 2,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/times4": {
+   "version": "c2fc53c53629",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 2,
+   "rightIsLongest": 2,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/div1": {
+   "version": "d40590350c31",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 7,
+   "rightIsLongest": 5,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/div2": {
+   "version": "331774ae5d61",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 5,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/times5": {
+   "version": "cf4b4b73fbc6",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 6,
+   "rightIsLongest": 3,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/est1": {
+   "version": "6fb93bd68ece",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 2,
+   "rightIsLongest": 1,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/est2": {
+   "version": "8c4e74bb702c",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 7,
+   "rightIsLongest": 3,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/word3": {
+   "version": "efbafd155d40",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 6,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/pat1": {
+   "version": "9666fbfc9d51",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 8,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/frac3a": {
+   "version": "fd4c718dbc05",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 6,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/frac3b": {
+   "version": "9b91b3410ce5",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 7,
+   "rightIsLongest": 2,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/frac3c": {
+   "version": "8964371a0184",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 6,
+   "rightIsLongest": 3,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/frac3d": {
+   "version": "81b71fe6db51",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 2,
+   "rightIsLongest": 1,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "pv1": {
+   "version": "0d901de6dc7c",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 0,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "pv2": {
+   "version": "c95095d4889b",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 0,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "pv3": {
+   "version": "ec4ca4ebff4f",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 0,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "pv4": {
+   "version": "86a4fb38e1b2",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 5,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "add1": {
+   "version": "e20b74840a18",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 2,
+   "rightIsLongest": 1,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "sub1": {
+   "version": "93d219491be4",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 1,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "add2": {
+   "version": "62175ee2fa9e",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 1,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "word1": {
+   "version": "7c792cf56183",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 1,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "add3": {
+   "version": "d14a2fd311aa",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 3,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "add4": {
+   "version": "2c1ac00bb28d",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 2,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "sub2": {
+   "version": "3eef7e61d742",
+   "engine": "c87c8d517e48",
+   "fails": 1,
+   "failList": [
+    "2.0 G2 Math sub2: money 490 cents, expected 390 from 29 first-try answers"
+   ],
+   "played": null,
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "word2": {
+   "version": "27ac5daa1b0c",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 1,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "money1": {
+   "version": "3af0741a8147",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 0,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "money2": {
+   "version": "ee9ec5d171e1",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 1,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "time1": {
+   "version": "b59391285367",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 1,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "len1": {
+   "version": "bd64a4d63926",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 1,
+   "rightIsLongest": 1,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "frac1": {
+   "version": "6ddaad3d0b8d",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 11,
+   "rightIsLongest": 2,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "geo1": {
+   "version": "33ed1976be58",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 9,
+   "rightIsLongest": 2,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "data1": {
+   "version": "9159b9d9fe0b",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 8,
+   "rightIsLongest": 2,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "num1": {
+   "version": "87e17b984879",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 12,
+   "rightIsLongest": 7,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "num2": {
+   "version": "7226b4340be3",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 11,
+   "rightIsLongest": 6,
+   "longestOk": false,
+   "shown": "DRAFT, not reviewed"
+  },
+  "len2": {
+   "version": "aad250e30370",
+   "engine": "c87c8d517e48",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 9,
+   "rightIsLongest": 1,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
   }
  }
 }
