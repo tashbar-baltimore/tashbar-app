@@ -74,6 +74,14 @@ alone and it tells him if he was right.
   (look-alikes first); a wrong tap says which letter that picture is. Never counts as reading.
 - NEXT: hear-it-tap-it waits for the rebbe's recordings; then the HoS's layout pass; girls' wording and pictures.
 
+## Words the boy sees (HoS 2026-12-15: "everything should make sense for kids ... the pegs should be normal. It shouldn't be so wordy.")
+- Every memory picture is a normal, everyday thing a frum boy knows, and its line is "Name. Thing. sound!"
+  (3-5 words). No odd stories. Look-alike clues are one short line ("Dot: b. No dot: v.").
+- Game hints are 2-4 words ("Start on the right.", "Look again."). No explanations on the boy's screens;
+  explanations belong on the grown-up's screens only.
+- Changed this day: zip line -> zipper (Zayin), cough drop -> candy (Kaf/Chaf), pizza -> tzedakah box (Tzadik),
+  tack in a tire -> a dot (Tuf/Suf); all lines shortened. Pegs still need a rebbe's check.
+
 ## Next steps, in the HoS's order
 1. ~~Clear marking~~ (done) 2. ~~Gap report~~ (done) 4. ~~Game~~ (first version done)
 3. ~~**Teach with pegs**~~ (first version done): `public/pegs.js` is made by `tools/make-pegs.js` (letter
