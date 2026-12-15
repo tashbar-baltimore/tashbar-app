@@ -1,0 +1,17 @@
+global.window=global;const fs=require('fs');eval(fs.readFileSync('s4/g2u1.js','utf8'));
+const L=LESSONS.find(l=>l.id==='r2-u1-why'),t=s=>String(s||'').replace(/<br>/g,' ').replace(/<[^>]+>/g,'');let o=[];const P=(...a)=>o.push(...a);
+const page=x=>x?['   PAGE: '+x.join(' ')]:[];
+const opts=x=>x.opts.map(([a,b])=>`     ${b===true?'[RIGHT]':'[wrong]'} ${a}${b===true?'':'  -> if tapped: '+t(b)}`);
+P('READING · GRADE 2 · UNIT 1 · LESSON 4: WHY DID IT HAPPEN?  (version 9, 2026-12-10)','Book: The Bear on the Stairs (our own Grade 2 chapter book). Every screen shows the painted picture for that page.','Skill: '+L.skill,'');
+P('SCREEN 1 · TODAY','   Heading: Today we’re learning to '+L.today,'   GUIDE SAYS: '+t(L.hello),'   '+t(L.why),'   At the end, you will make this: '+t(L.frame),'');
+const item=(lab,x)=>{P(lab);if(x.talk)P('   GUIDE SAYS: '+t(x.talk));P('   QUESTION: '+t(x.q));P(...page(x.text));if(x.remind)P('   REMINDER LINE: '+L.steps1.join(' '));
+ if(x.k==='choice')P('   INSTRUCTION: Tap the answer that is right.',...opts(x));if(x.k==='write')P('   INSTRUCTION: Write it in the box. Then tap “Check my answer”.','   Box starts with: '+x.frame,'   Checklist: '+x.checks.map(c=>c[0]).join(' / '),'   Model answer shown after: '+x.model);
+ if(x.why)P('   WHEN RIGHT: '+t(x.why));if(x.walk)P('   "SHOW ME ON THIS PAGE" HELP: '+x.walk.join(' | '));P('');};
+item('SCREEN 2 · LET’S START (warm-up)',L.start.warm);item('SCREEN 3 · LET’S START (just try it)',L.start.tryit);
+const W=L.watch;P('SCREENS 4-6 · WATCH ME (teacher does it, boy watches)','   TOP BOX: 👀 This one is MY turn. Just watch me! Then it’s your turn.','   QUESTION: '+W.title,...page(W.text));
+W.steps.forEach((s,i)=>s.say&&P(`   Screen ${i+1}: lights up "${W.text[s.hl[0]]}" and says: ${t(s.say)}`));P('   Last screen says: '+t(W.result),'   Button: Your turn! I will help','');
+const G=(lab,T)=>{P(lab,'   QUESTION: '+T.ask,...page(T.text),'   Already lit up for him: "'+T.lit.map(i=>T.text[i]).join(' ')+'"');T.steps.forEach((s,i)=>{P(`   Step ${i+1}:`);if(s.talk)P('     GUIDE SAYS: '+t(s.talk));P('     INSTRUCTION: '+t(s.q));if(s.k==='tap')P('     Right line(s): '+s.ok.map(i=>T.text[i]).join(' / '),'     If wrong: '+s.nomsg);else P(...opts(s));P('     When right: '+t(s.a));});P('');};
+G('SCREENS 7-8 · TOGETHER',L.together);G('SCREENS 9-10 · ON YOUR OWN 1 (still guided)',L.own[0]);item('SCREEN 11 · ON YOUR OWN 2 (reminder on screen)',L.own[1]);item('SCREEN 12 · ON YOUR OWN 3 (alone)',L.own[2]);
+P('SHOW WHAT YOU KNOW (3 in a row on the first try; a miss shows the right answer and a new question)');L.show.forEach((x,i)=>item(`   Show ${i+1}`,x));
+P('DONE: ⭐ You got it! Then the game "'+L.game.name+'": '+L.game.intro);L.game.cards.forEach(c=>P('   '+c.q+'  RIGHT: '+c.o[0]+'  (also: '+c.o.slice(1).join(', ')+')'));
+fs.writeFileSync('READING-G2-Why-lesson-v9.txt',o.join('\n'));

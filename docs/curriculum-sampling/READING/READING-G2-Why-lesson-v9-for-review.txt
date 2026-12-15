@@ -1,0 +1,164 @@
+FOR CHATGPT, DOT AND ANY REVIEWER: WE WANT YOUR OPINION
+========================================================
+This is ONE model lesson (Grade 2 Reading, "Why?") that every Reading lesson from Grade 2 to Grade 8 will copy. Claude built it. The Head of School wants different opinions before more lessons are built this way.
+
+The playable lesson is the file "READING G2 Unit 1 playable (light).html" in this same folder. Download it and open it in a browser, then pick Lesson 4. The full script is below.
+
+WHAT THE HEAD OF SCHOOL ASKED FOR, IN ORDER (each version fixed the note before it):
+1. The 6 steps: Today, Let's start, Watch me, Together, On your own, Show what you know. Then a game.
+2. "It still gets a little confusing in the middle." Fixed: one book through the whole lesson, and the steps fade (guided, then a reminder, then alone).
+3. "The Watch me is very complicated and wordy." Fixed: one short line per screen.
+4. "It's still busy. All the thought should go to the skill, not to figuring out the page." Fixed: removed banners, labels and pills.
+5. "Even the How to do it isn't child friendly." Fixed: kid words.
+6. "Not direct and clear. There are assumptions and high level questions." Fixed: concrete steps.
+7. "The instruction has to be much more explicit, emphasized, bigger, in a bubble, pointing the way. Watch me: why'd you fill in the answer for me?" Fixed: a QUESTION card, a gold instruction bubble that points down, and "This one is MY turn. Just watch me!"
+8. "The page should be talking to him, like a friendly conversation. Making him find the word is too academic. Everything should be teaching." Fixed: a guide bubble on every screen. The page lights up what happened, and the boy's work is finding WHY.
+
+WHAT WE WANT FROM YOU (answer any, be blunt):
+A. Read it as a 7-year-old boy who reads a little below grade level. Where would he get stuck or lose interest? Name the exact screen.
+B. Is any line still too academic, too long, or unclear about what to do? Rewrite it.
+C. Does the conversation voice feel natural and warm, or too much? Is anything babyish?
+D. Is the skill really being taught (he learns HOW to find a "why"), or is he just guessing from the choices?
+E. Is the climb right (watch, together, guided, reminder, alone, show, write)? Too long? Too short?
+F. Anything you would do completely differently?
+Put your notes in a new file in this folder named "WHY lesson notes - <your name>.txt".
+
+READING · GRADE 2 · UNIT 1 · LESSON 4: WHY DID IT HAPPEN?  (version 9, 2026-12-10)
+Book: The Bear on the Stairs (our own Grade 2 chapter book). Every screen shows the painted picture for that page.
+Skill: Answer a “why” question with “because”
+
+SCREEN 1 · TODAY
+   Heading: Today we’re learning to find out WHY things happen in a story
+   GUIDE SAYS: Hi! Today you are a WHY detective. 🔎 Here is a secret: the book always tells you why. It hides the answer close by. I will show you where to look!
+   You will read The Bear on the Stairs, one page at a time.
+   At the end, you will make this: Why? Because ___.
+
+SCREEN 2 · LET’S START (warm-up)
+   GUIDE SAYS: Let’s warm up! 🙂 When someone asks you why, there is one special word you use to answer.
+   QUESTION: Which word starts a “why” answer?
+   INSTRUCTION: Tap the answer that is right.
+     [RIGHT] because
+     [wrong] where  -> if tapped: “Where” is for a place.
+     [wrong] who  -> if tapped: “Who” is for a person.
+   WHEN RIGHT: “Why?” “Because …” You will use it all day!
+
+SCREEN 3 · LET’S START (just try it)
+   GUIDE SAYS: Here is the first page of our story. Just try it! If it is hard, that’s OK. That’s how we learn.
+   QUESTION: Why couldn’t Eli sleep?
+   PAGE: It was late. Eli was in bed. But he could not sleep. Tomorrow was his birthday!
+   INSTRUCTION: Tap the answer that is right.
+     [RIGHT] because tomorrow was his birthday
+     [wrong] because he was hungry  -> if tapped: Hmm, the page does not say that. Read the last line.
+     [wrong] because the bed was too small  -> if tapped: Hmm, the page does not say that.
+   WHEN RIGHT: Tomorrow was his birthday! Who could sleep? 🎉
+
+SCREENS 4-6 · WATCH ME (teacher does it, boy watches)
+   TOP BOX: 👀 This one is MY turn. Just watch me! Then it’s your turn.
+   QUESTION: Why was Eli scared?
+   PAGE: Creak. Creak. Something was on the stairs. Eli sat up in bed. He was scared.
+   Screen 1: lights up "He was scared." and says: Look! It says He was scared. Hmm… but WHY was he scared? 🤔
+   Screen 2: lights up "Something was on the stairs." and says: The answer is close by. I read the line just before… Something was on the stairs! That is why!
+   Last screen says: So my answer is: He was scared because something was on the stairs. 😮
+   Button: Your turn! I will help
+
+SCREENS 7-8 · TOGETHER
+   QUESTION: Why did Eli grab Shmuli’s arm?
+   PAGE: Shmuli put on his glasses. The boys peeked out the door. A big brown shape came up the stairs! Eli grabbed Shmuli’s arm.
+   Already lit up for him: "Eli grabbed Shmuli’s arm."
+   Step 1:
+     GUIDE SAYS: 🤝 Now we do one together. Look: Eli grabbed Shmuli’s arm. I lit it up. Why would he do that? The reason is close by!
+     INSTRUCTION: Read the line just before it. Tap the line that tells why.
+     Right line(s): A big brown shape came up the stairs!
+     If wrong: Try the line right before “Eli grabbed Shmuli’s arm.”
+     When right: A big brown shape came up the stairs! That’s scary!
+   Step 2:
+     GUIDE SAYS: You found it! 👏 A big brown shape was coming. No wonder he grabbed Shmuli!
+     INSTRUCTION: Now tap the answer that starts with “because”.
+     [RIGHT] Because a big brown shape came up the stairs.
+     [wrong] Because he could not see.  -> if tapped: Hmm. Read the line you tapped.
+     [wrong] Because it was his birthday.  -> if tapped: That is why he could not sleep. Read the line you tapped.
+     When right: Because a big brown shape came up the stairs.
+
+SCREENS 9-10 · ON YOUR OWN 1 (still guided)
+   QUESTION: Why did Eli think it was a bear?
+   PAGE: The shape had brown fur. It had a big round head. It was so big! “It’s a bear!” said Eli.
+   Already lit up for him: "“It’s a bear!” said Eli."
+   Step 1:
+     GUIDE SAYS: Now you try. I will still help a little. 🙂 Eli says, “It’s a bear!” 🐻 Why does he think so? The clues are right before.
+     INSTRUCTION: Tap a line that tells why.
+     Right line(s): The shape had brown fur. / It had a big round head. / It was so big!
+     If wrong: Try a line before Eli talks.
+     When right: Brown fur, a big round head, so big… that sounds like a bear!
+   Step 2:
+     GUIDE SAYS: Great detective work! 🔎
+     INSTRUCTION: Now tap the answer that starts with “because”.
+     [RIGHT] Because it had brown fur and a big round head.
+     [wrong] Because it growled at him.  -> if tapped: Did it growl? The page does not say that.
+     [wrong] Because Abba told him.  -> if tapped: The page does not say that.
+     When right: Because it had brown fur and a big round head.
+
+SCREEN 11 · ON YOUR OWN 2 (reminder on screen)
+   GUIDE SAYS: You are getting good at this! Shmuli grabs the pear. 🍐 Why? Read what he says next.
+   QUESTION: Why did Shmuli grab the pear?
+   PAGE: Shmuli grabbed the pear. “If it is a bear,” he said, “I will give it a pear.”
+   REMINDER LINE: Remember: the why is close by. Read just before or just after. Then say “because”.
+   INSTRUCTION: Tap the answer that is right.
+     [RIGHT] because he would give it to the bear
+     [wrong] because he was hungry  -> if tapped: Hmm. Read what Shmuli said.
+     [wrong] because Eli asked for it  -> if tapped: The page does not say that.
+   WHEN RIGHT: He wants to give it to the bear! Smart thinking, Shmuli.
+   "SHOW ME ON THIS PAGE" HELP: Shmuli grabbed the pear. Why? | Read the line just after: “I will give it a pear.” | Answer: because he would give it to the bear.
+
+SCREEN 12 · ON YOUR OWN 3 (alone)
+   GUIDE SAYS: This one is all by yourself. You can do it! 💪 Eli hides behind a chair. Why?
+   QUESTION: Why did Eli hide behind a chair?
+   PAGE: “Who is there?” called Shmuli. The bear did not speak. It just came up, step by step. Eli hid behind a chair.
+   INSTRUCTION: Tap the answer that is right.
+     [RIGHT] because the bear kept coming up
+     [wrong] because Shmuli called out  -> if tapped: Shmuli asked who was there. Now read what the bear did.
+     [wrong] because he was playing a game  -> if tapped: The page does not say that.
+   WHEN RIGHT: Step by step, it kept coming! I would hide too.
+   "SHOW ME ON THIS PAGE" HELP: Eli hid behind a chair. Why? | Read the line just before: “It just came up, step by step.” | Answer: because the bear kept coming up.
+
+SHOW WHAT YOU KNOW (3 in a row on the first try; a miss shows the right answer and a new question)
+   Show 1
+   GUIDE SAYS: Show me what you know! Get 3 right in a row. ⭐ Look, it was Abba all along!
+   QUESTION: Why did Abba hide the bear?
+   PAGE: “Shh!” said Abba. “This bear is a surprise. It is for tomorrow! I had to hide it.”
+   INSTRUCTION: Tap the answer that is right.
+     [RIGHT] because it was a surprise
+     [wrong] because Eli was scared of it  -> if tapped: Hmm. Read what Abba said.
+     [wrong] because it was broken  -> if tapped: The page does not say that.
+   WHEN RIGHT: A birthday surprise! 🎁
+   "SHOW ME ON THIS PAGE" HELP: Abba hid the bear. Why? | Read just before it: “This bear is a surprise.” | Answer: because it was a surprise.
+
+   Show 2
+   GUIDE SAYS: Everyone is smiling now. 😄 Why?
+   QUESTION: Why did Shmuli grin?
+   PAGE: Then they saw Hop. Hop sat on the bear like a hat. Shmuli began to grin.
+   INSTRUCTION: Tap the answer that is right.
+     [RIGHT] because Hop sat on the bear like a hat
+     [wrong] because Abba was mad  -> if tapped: Was Abba mad? Read it again.
+     [wrong] because he got a gift  -> if tapped: The page does not say that.
+   WHEN RIGHT: A bunny hat on a bear! That is funny. 🐰
+   "SHOW ME ON THIS PAGE" HELP: Shmuli began to grin. Why? | Read the line just before: “Hop sat on the bear like a hat.” | Answer: because Hop sat on the bear like a hat.
+
+   Show 3
+   GUIDE SAYS: Last one! This time you write the answer. ✏️ Start with the words in the box.
+   QUESTION: Why did Eli name him Pear Bear?
+   PAGE: Shmuli gave the pear to the bear. Eli hugged the bear. “His name is Pear Bear!” said Eli.
+   INSTRUCTION: Write it in the box. Then tap “Check my answer”.
+   Box starts with: Eli named him Pear Bear because ___.
+   Checklist: I used “because”. / I told about the pear.
+   Model answer shown after: Eli named him Pear Bear because Shmuli gave the bear a pear.
+   WHEN RIGHT: You wrote a real “why” answer. Wow!
+
+DONE: ⭐ You got it! Then the game "Because!": Quick! Match each why to its because. All from The Bear on the Stairs.
+   Why couldn’t Eli sleep?  RIGHT: because tomorrow was his birthday  (also: because he was hungry, because it was noisy)
+   Why was Eli scared?  RIGHT: because something was on the stairs  (also: because it was cold, because Shmuli yelled)
+   Why did Eli shake Shmuli?  RIGHT: to wake him up  (also: because Shmuli was cold, because it was morning)
+   Why did Eli hide?  RIGHT: because the bear kept coming up  (also: because he was playing, because Abba called him)
+   Why did Shmuli grab the pear?  RIGHT: to give it to the bear  (also: because he was hungry, because Eli wanted it)
+   Why did Abba hide the bear?  RIGHT: because it was a surprise  (also: because it was broken, because it was Shmuli’s)
+   Why did Shmuli grin?  RIGHT: because Hop sat on the bear like a hat  (also: because Abba sang, because he found a toy)
+   A why answer starts with …  RIGHT: because  (also: who, where)

@@ -1,0 +1,41 @@
+/* Sweep 3 (HoS 2026-12-09: "cut all unnecessary lines but don't leave the student without clear instructions").
+   Today: one short "why". The make-it question says exactly what to tap or write. */
+const WHY={
+ 'g2-retell':'If you can tell it in order, you understood it.',
+ 'g2-adj':'Describing words help the reader see what you see.',
+ 'g2-time':'A clock tells you when to daven, eat and play.',
+ 'g3-main':'Find the big point, and you remember the whole thing.',
+ 'g3-cause':'Knowing why things happen helps you understand what you read.',
+ 'g3-mult':'Equal groups? Multiplying is the fast way to count them.',
+ 'g4-trait':'Authors show what a person is like. You prove it.',
+ 'g4-mainhidden':'Sometimes no sentence says the big point. You say it.',
+ 'g4-simile':'Writers compare things to make you feel it. Know what they mean.',
+ 'g4-frac':'Different numbers can be the same amount. See why.',
+ 'g5-theme':'Good stories teach a lesson for life. Find it.',
+ 'g5-quote':'The author’s exact words are proof no one can argue with.',
+ 'g6-cre':'A strong argument shows why, with facts.',
+ 'g6-context':'The words around a hard word tell you what it means.',
+ 'g7-summary':'A fair summary tells the main points, with no opinion.',
+ 'g7-rate':'The price for one tells you the real better buy.',
+ 'g8-argue':'Don’t be fooled: check that the proof fits and is enough.',
+ 'g8-formal':'Serious readers take formal writing seriously.'};
+const MAKEQ={
+ 'g2-retell':'Tap the pieces to tell the tent story in order.',
+ 'g2-adj':'Write one sentence about the tent. Use two describing words.',
+ 'g2-time':'Tap the pieces to build the time on this clock.',
+ 'g3-main':'Tap the pieces: what is it mostly about, and one detail.',
+ 'g3-cause':'Write why the bridge broke. Use “because”.',
+ 'g3-mult':'Tap the pieces to build the number sentence.',
+ 'g4-trait':'Tap the pieces: what is Eli like, and what proves it?',
+ 'g4-mainhidden':'Write the main idea in your own sentence.',
+ 'g4-simile':'Tap the pieces: what is compared, and what it means.',
+ 'g4-frac':'Tap the pieces to build the proof.',
+ 'g5-theme':'Write what the story teaches, and how you know.',
+ 'g5-quote':'Why did the horse win? Write it with the exact words.',
+ 'g6-cre':'Should your class get 10 more minutes of recess? Write a claim, a reason and evidence.',
+ 'g6-context':'Tap the pieces: the word, what it means, and the hint.',
+ 'g7-summary':'Write a fair summary in 1 or 2 sentences.',
+ 'g7-rate':'Tap the pieces: price per ounce for each, then the better buy.',
+ 'g8-argue':'Write: is the evidence strong enough? Say why.',
+ 'g8-formal':'Write it formally to the menahel.'};
+LESSONS.forEach(L=>{if(WHY[L.id])L.why=WHY[L.id];const m=L.show.find(x=>x.make||x.k==='write');if(m&&MAKEQ[L.id])m.q=MAKEQ[L.id];});
