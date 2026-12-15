@@ -12,4 +12,6 @@ Build it yourself (same as the workflow): `npm install --no-save playwright@1.56
 
 Scripts: build-board.sh (runs it all), prep-board.py (reading player + tour lists), mathtour.js (every screen of each engine lesson), rrtour.js (reading lessons), tour.js + tourlist.js (other pages), mkreview.py (the page data, from board.json), sprite.py (one picture file per lesson), review-page.html (the page).
 
+The live board (rebuilt every half hour): https://tashbar-learning-v2--board-att1d7su.web.app/board/
+
 The first board (made by hand, private page on the HoS's account, with pictures of the 1.0 games): https://claude.ai/artifact/DcTiLR3Q4MTYSSdrFqEwBm.

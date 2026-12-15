@@ -15,7 +15,7 @@
 
 **The builder prompt (Grades 2-8, lessons and games):** `docs/v2-all/PROMPT.md` (newest; wins over BUILDER-PROMPT.md and RESTART-PROMPTS.md where they differ).
 
-**The review board (the HoS's one link):** https://claude.ai/artifact/DcTiLR3Q4MTYSSdrFqEwBm — every Grades 2-8 lesson and game, pictures of every screen, what each lesson contains, Ready to launch? How to rebuild it: `docs/v2-all/board/README.md`.
+**The review board (the HoS's one link):** https://tashbar-learning-v2--board-att1d7su.web.app/board/ (rebuilt by GitHub every half hour from claude/v2-all; the first hand-made board, with the 1.0 game pictures, stays at https://claude.ai/artifact/DcTiLR3Q4MTYSSdrFqEwBm) — every Grades 2-8 lesson and game, pictures of every screen, what each lesson contains, Ready to launch? How to rebuild it: `docs/v2-all/board/README.md`.
 
 ## The one spot has three parts
 1. **The code: branch `claude/v2-all`.** Every piece of 2.0, built or being built, merged together into one app under `v2/` (plus the 2.0 reading Review Rooms in `review-room/`, the gallery tools in `docs/v2-gallery/`, the Extras in `docs/extras/`). Every builder brings his newest work in here, always. Nothing 2.0 lives only on a side branch, a pull request, or a chat.

@@ -16,7 +16,7 @@ Tashbar Learning 2.0 teaches every skill of Grades 2-8 in two halves: what needs
 
 THE ONE SPOT AND THE BOARD
 - All 2.0 work lives in the branch claude/v2-all: v2/ (app), review-room/ (reading), art/ (shared pictures), docs/v2-all/ (README decisions, STATUS jobs, pieces/ cards, board/). Read once, only the lines you need: docs/v2-all/README.md, docs/v2-all/STATUS.md, docs/LESSON-STAGE.md, docs/games/CORE-PLAN.md section 3 (which game owns which rungs).
-- The review board is built from claude/v2-all by docs/v2-all/board/build-board.sh (any builder can run it; GitHub also rebuilds it every half hour once the v2-board workflow is in). Your work reaches the board ONLY by being in claude/v2-all and listed in docs/v2-all/board/board.json. If it is not in the one spot, the HoS does not see it, and it does not count as done.
+- The review board is built from claude/v2-all by docs/v2-all/board/build-board.sh (any builder can run it; GitHub rebuilds it every half hour by itself). Your work reaches the board ONLY by being in claude/v2-all and listed in docs/v2-all/board/board.json. The board: https://tashbar-learning-v2--board-att1d7su.web.app/board/ . If it is not in the one spot, the HoS does not see it, and it does not count as done.
 - For every lesson the board shows READY TO LAUNCH? = built · passes the checks · fresh reviewer · played as a boy · its game · the HoS's yes. Only checks and records can turn these to yes (see STOP THE FAILS). Never type "ready" by hand.
 
 WHAT TO WORK ON (top = most needed)
