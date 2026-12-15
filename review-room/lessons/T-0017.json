@@ -746,24 +746,151 @@
   "why": "Trait, reason and what happens next is the core of every character question from Grade 3 on. A short daily round: a 5-sentence story, pick the trait, the reason, or what his action makes happen, and tap the proof."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 5,
+  "g11_connection": 5,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 2, 12 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, balanced answer lengths, wrong choices about things on the page; pictures that show the answer or the next page shown after he answers.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "The wind hits the tent. How does Max act?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Avi jump up on the bench?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Eli stand on his chair?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Avi feel now?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Moshe feel?",
+    "ok": "yes"
+   },
+   {
+    "q": "Everyone looked at the clock. What is Shimon like?",
+    "ok": "yes"
+   },
+   {
+    "q": "Everyone watched the ball. What is Yoni like?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Naftali want?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Chaim want?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is Avi against the spikes?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is Meir against the hose?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Dovid feel about the fight?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Ari feel about the fight?",
+    "ok": "yes"
+   },
+   {
+    "q": "Avi is angry. What does his anger make happen?",
+    "ok": "yes"
+   },
+   {
+    "q": "Tzvi is angry. What does his anger make happen?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why can't Naftali sleep?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why can’t Dov sleep?",
+    "ok": "yes"
+   },
+   {
+    "q": "How has Naftali changed?",
+    "ok": "yes"
+   },
+   {
+    "q": "How has Yossi changed?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Naftali like at the end? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Boruch like?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Mendy like?",
+    "ok": "yes"
+   },
+   {
+    "q": "What happens because Boruch measures?",
+    "ok": "yes"
+   },
+   {
+    "q": "What happens because Rebbi counts?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Yehuda rush?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Ari's check make happen?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Gavriel feel when the water is cold?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Gavriel like?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Tomorrow's case (nextDay): Gavriel forgets to plug in the Kiddush urn, then 'ran to boil water in pots' after davening. If this is Shabbos or Yom Tov (Kiddush after davening), plugging in and boiling water are melachos treated as ordinary. Rewrite the story with a non-Shabbos event (a class siyum, a Sunday breakfast) or remove the water/urn; a rebbe must check.",
+   "Last case has only 'why' (stated word for word: 'wanted the sukkah up before dark') and 'what happens'; there is NO question on what the character is like, so it does not cover the 'I can'. Replace Q1 with 'What is Ari like?' (careful) and keep Q2; add the 'why' as a harder question about Yehuda's reason. Tomorrow has feeling + trait but no 'what happens because', add it.",
+   "Text-free or silly wrong choices: scene 10 'To paint the clock face a new color' and 'To sit a crow on the long hand'; scene 11 'He thinks the bird is a guest at the club' and 'He wants the clock to keep stopping'; scene 14 'He is excited about the spikes' / 'scared of the crow on his drawing'; scene 7 'Scared of the truck'. Replace with real misreadings from the page."
+  ],
+  "shouldFix": [
+   "Scene 9 bird-book quote (creatures of habit, perch, warm itself) is too hard for Grade 3 at about 40 words; shorten or explain.",
+   "Several screens have no question (4, 6, 15); fine for reading but the batch of asks is uneven.",
+   "Last case Q1 is answerable by matching 'dark' in the text; ask a why that needs a short inference.",
+   "Kodesh touches for a rebbe: sukkah built before Yom Tov (fine), Kiddush/urn (see mustFix), Saba's 'you don't chase away a guest'."
+  ],
+  "notes": "Solid trait/reason/action model with a clear watch-me and good twins. Two problems: tomorrow's Kiddush story, and the last case never asks what the character is like. Pictures judged from alt text only."
  }
 }

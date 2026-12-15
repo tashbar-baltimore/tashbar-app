@@ -664,24 +664,147 @@
   "why": "Theme tracking gets stronger with many short stories: a daily round of 'start, test or end?' and 'which theme fits all three?'."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 5,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
+  "g10_interesting": 5,
+  "g11_connection": 5,
+  "g12_independentProof": 2,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 4,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 6, 10 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "What theme do the events of this story build?",
+    "ok": "yes"
+   },
+   {
+    "q": "What question does the writer plant here to keep you reading?",
+    "ok": "yes"
+   },
+   {
+    "q": "What question does the writer plant here to keep you reading?",
+    "ok": "yes"
+   },
+   {
+    "q": "Here comes Snapshot 2, the test. What tempts Shuey?",
+    "ok": "yes"
+   },
+   {
+    "q": "What tempts Dov?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the wheel and the notebook show about Zeidy?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the notebook and his mornings show about Reb Shlomo?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shuey's choice move the theme forward?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Yaakov's choice show the lesson of doing it right?",
+    "ok": "yes"
+   },
+   {
+    "q": "Shuey slips. How does this scene test the theme?",
+    "ok": "yes"
+   },
+   {
+    "q": "Naftali slips. How does this test the lesson about patience?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line says the theme almost out loud?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which line says the lesson almost out loud?",
+    "ok": "yes"
+   },
+   {
+    "q": "Zeidy explains his old decision at last. How does it fit the story's lesson?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the baker's choice fit the lesson of doing it right?",
+    "ok": "yes"
+   },
+   {
+    "q": "Snapshot 3. Which theme fits the WHOLE story?",
+    "ok": "no",
+    "note": "'He never hurries' / 'winds slowly' alone does not show 'shortcuts cost more'; the test (Kenny's box, the short tooth) is needed too."
+   },
+   {
+    "q": "Which theme fits the whole story?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the theme of the clock story? Say it with the best proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Snapshot 2, the test?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Snapshot 2, the test?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which theme does the whole story build?",
+    "ok": "no",
+    "note": "'It took him two weeks to finish the sign' shows only time spent, not the theme."
+   },
+   {
+    "q": "Which theme does the whole story build?",
+    "ok": "no",
+    "note": "'It took him two weeks to finish the sign' shows only time spent, not the theme."
+   },
+   {
+    "q": "Which detail shows that Yehuda has changed?",
+    "ok": "yes"
+   },
+   {
+    "q": "What theme does the story develop?",
+    "ok": "no",
+    "note": "The proof is one detail (one step at a time / best part of his morning); it does not by itself show the whole theme."
+   },
+   {
+    "q": "Which detail shows that Ari has changed?",
+    "ok": "yes"
+   },
+   {
+    "q": "What theme does the story develop?",
+    "ok": "no",
+    "note": "The proof is one detail (one step at a time / best part of his morning); it does not by itself show the whole theme."
+   }
+  ],
+  "mustFix": [
+   "Last case and tomorrow cover only Snapshot 3 (change) and the theme; neither asks for Snapshot 1 (the seed) or Snapshot 2 (the test), so they do not prove the whole 'I can track ... seed, test, end'. Add a seed question and a test question to both (the class case already has a test question to copy).",
+   "Theme questions (last case Q2, tomorrow Q2, class-case Q2, scene 11): the single-detail proof does not by itself show the theme. Make proof two taps across the story (seed + end) or reword the question as 'Which detail is the best proof of the theme?'.",
+   "Silly or text-free wrong choices: last case Q1 'He finds the box of Pesach dishes'; Q2 'Attics are full of old things'; tomorrow Q2 'Rainy days are dangerous'; class case Q1 'He hangs the sign over his bed'. Replace with real misreadings. Scene 10 'He wanted to stop Shuey from rushing before Shabbos' is not in the text; replace with a text-based guess."
+  ],
+  "shouldFix": [
+   "Right choice is first and usually the longest in the case, last case and tomorrow; vary position and length.",
+   "Some blocks run 170-190 words (scenes 5, 6, 8); fine for Grade 7 but long for one screen.",
+   "Kodesh touches for a rebbe: Erev Shabbos stopping work at candle lighting (handled well), work on Motzei Shabbos, Shalosh Seudos, winding the clock before Shabbos."
+  ],
+  "notes": "Strong story and a real watch-me; the Shabbos beat is handled correctly. The independent proof is the gap: only change and theme are tested. Pictures judged from alt text only."
  }
 }

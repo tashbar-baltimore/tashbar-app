@@ -685,24 +685,135 @@
   "why": "Before / what one did / after is a pattern that grows with many short pairs: a quick round of 'trait or change?' and 'which line shows the after?'."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths, Ari's help said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "What kind of boy is Shimon?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Tzvi Hirsch think of Binyamin at the start?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Shaya think of Gedalya?",
+    "ok": "yes"
+   },
+   {
+    "q": "How are the two partners different?",
+    "ok": "yes"
+   },
+   {
+    "q": "How are Saba and Eli different?",
+    "ok": "yes"
+   },
+   {
+    "q": "What makes Tzvi Hirsch start to change his mind?",
+    "ok": "yes"
+   },
+   {
+    "q": "What makes Yaakov change his mind about the map?",
+    "ok": "yes"
+   },
+   {
+    "q": "When they work together, what does each partner bring?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does each boy bring to the shpiel?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is Tzvi Hirsch different now from the start of the play?",
+    "ok": "yes"
+   },
+   {
+    "q": "How has Akiva changed?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did the partners change each other?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did the two boys change each other?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did Tzvi Hirsch learn from Binyamin? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "How were the two boys different at the start?",
+    "ok": "yes"
+   },
+   {
+    "q": "How were Yisroel and Nosson different at the start?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did Ari do for Levi?",
+    "ok": "yes"
+   },
+   {
+    "q": "What did Shmuel Leib do for his cousin?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did each boy change?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did each boy change?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did Zeidy change Moshe?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did Moshe change Zeidy?",
+    "ok": "yes"
+   },
+   {
+    "q": "How did Ezra change Yitzy?",
+    "ok": "no",
+    "note": "'Yitzy's rows were neat and full' shows the result, not that Ezra caused it; the proof must include 'Ezra showed Yitzy how to leave space between the seeds'."
+   },
+   {
+    "q": "How did Yitzy change Ezra?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Tomorrow Q1 (Ezra changing Yitzy): change the proof key to 'Ezra showed Yitzy how to leave space between the seeds' plus the neat rows, so the proof shows the cause and the change.",
+   "Last case and tomorrow ask only how each changed the other; neither asks how the two were different at the start (the 'compare two characters' half of the 'I can'). Add a 'before' question to both, as the class case already does.",
+   "Silly or text-free wrong choices: last case Q2 'He taught Zeidy how to fix watches with a tiny screw' and 'He made Zeidy hurry'; Q1 'Zeidy gave Moshe a new phone'; tomorrow Q2 'Yitzy taught Ezra to draw plans' and 'Ezra stopped making plans'; Q1 'Ezra planted the pumpkin for him'; scene 7 'They both stop trying new ideas'; scene 6 'Mr. Halpern tells him to test'. Replace with real misreadings of each text."
+  ],
+  "shouldFix": [
+   "In the last case 'Moshe changed Zeidy' is a stretch: Zeidy gets help, he does not change; use a case where both really change.",
+   "The right choice is first and the longest in most questions; vary position and length.",
+   "No kodesh or Shabbos problem (Motzei Shabbos story-asking, Chanukah, chavrusos are fine)."
+  ],
+  "notes": "Clear before/together/after frame and a good before-after worked example. Last case and tomorrow miss the 'compare' half and have a causal-proof gap. Pictures judged from alt text only."
  }
 }

@@ -627,24 +627,138 @@
   "why": "Testing readings against a text is a habit: a daily round of 'supported or not?' and 'pick the fair summary' on short new stories."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
+  "g10_interesting": 5,
+  "g11_connection": 5,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 4,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page; suitcase and apple pictures shown after he answers.",
    "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "A theme starts as a seed, gets tested, then grows. Which moment shows it fully grown?",
+    "ok": "yes"
+   },
+   {
+    "q": "How do the setting and the plot break Benny's plan?",
+    "ok": "yes"
+   },
+   {
+    "q": "How do the setting and the plot break Yossi's plan?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Mr. Ashkenazi push Benny to do, instead of sitting still?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the boy push Avrumi to do, instead of sitting still?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which event is the turning point of the plot?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which event is the turning point of the plot?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the moment with the baby connect to the theme?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shmuel's snowy morning connect to the theme?",
+    "ok": "yes"
+   },
+   {
+    "q": "Pick the fair, objective summary of the whole story so far.",
+    "ok": "no",
+    "note": "The single proof line covers only one event, not the whole summary; a summary has no one proof sentence."
+   },
+   {
+    "q": "Pick the fair, objective summary.",
+    "ok": "no",
+    "note": "The single proof line covers only one event, not the whole summary; a summary has no one proof sentence."
+   },
+   {
+    "q": "A reader says, 'This story is about luck.' Is that reading supported?",
+    "ok": "yes"
+   },
+   {
+    "q": "A reader says, 'Chaim won by luck.' Is that reading supported?",
+    "ok": "yes"
+   },
+   {
+    "q": "The ending circles back. Which theme does the whole story prove?",
+    "ok": "yes"
+   },
+   {
+    "q": "The ending circles back. Which theme does the whole story prove?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Benny's trip mean? Say it with the best proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "A reader says, 'Moshe just had bad luck.' Is that supported?",
+    "ok": "yes"
+   },
+   {
+    "q": "A reader says, 'Yanky just had bad luck.' Is that supported?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which theme does the story develop?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which theme does the story develop?",
+    "ok": "yes"
+   },
+   {
+    "q": "Pick the fair, objective summary.",
+    "ok": "no",
+    "note": "The single proof line covers only one event, not the whole summary; a summary has no one proof sentence."
+   },
+   {
+    "q": "Which theme does the text support?",
+    "ok": "yes"
+   },
+   {
+    "q": "A reader says, 'Yitzy was unlucky to miss his van.' Is that reading supported?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which theme does the story develop?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Last case has summary + theme but no 'is this reading supported?' question; tomorrow has 'supported?' + theme but no summary and no question on how setting, plot or the turning point build the theme. Neither covers the whole 'I can' (theme, how setting/plot/characters build it, test a reading, fair summary). Add the missing kinds to both.",
+   "Summary questions (scene 8, last case, class case if any): proof is one sentence, which cannot show a whole summary. Replace the proof tap with 'Which event is NOT in the summary?' or tap the beginning, middle and end lines, or drop the proof for summary questions and say so.",
+   "Silly or text-free wrong choices: scene 7 'The baby belongs to Mr. Ashkenazi'; scene 10 'Buses are not safe for boys'; case Q2 'Class trips are fun'; tomorrow Q2 'Vans never wait'; last case Q2 'Wallets get lost on buses'; summary decoys 'Benny goes to Cleveland' / 'A boy rides a bus'. Replace with real misreadings (a summary with an opinion, a theme that is only one part).",
+   "Right choice is first in nearly every question and the longest in the summary and theme questions; vary position and make wrong choices as full."
+  ],
+  "shouldFix": [
+   "Scene 5: proof 'You will ask.' needs 'You will not walk it' beside it to show 'take charge'.",
+   "Ladder step vs Grade 7 is thin (theme + a reading test); the 'test a reading against the text' is the real new step: make it half the last case.",
+   "Kodesh touches for a rebbe: tefillin bag, davening Minchah on a train, chuppah on a weekday night; nothing treated as an ordinary melacha."
+  ],
+  "notes": "Warm story with a real turning point and a good 'luck' reading test. Independent proof is lopsided across last case and tomorrow. Pictures judged from alt text only."
  }
 }
