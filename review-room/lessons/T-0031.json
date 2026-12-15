@@ -676,21 +676,145 @@
   "why": "Finding the link between two sentences comes up in every science and social studies article. A short daily round (two sentences: cause, order or compare?) keeps it sharp, mixed with the Grade 4 organizer step."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 3,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Where does the turtle stay in winter? Use the headings.",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the author begin the article?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the author begin this article?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why can't we see yellow or orange in a summer leaf?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why can't we see the grass in the morning?",
+    "ok": "yes"
+   },
+   {
+    "q": "What happens to the green, once the tree stops making chlorophyll?",
+    "ok": "yes"
+   },
+   {
+    "q": "What happens to the snowman once the sun shines?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does this part link to the summer part?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the end link back to the start?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why do some maple trees turn bright red?",
+    "ok": "no",
+    "note": "'Sugar gets trapped in their leaves' does not by itself show the leaf makes red from it; the proof needs 'the leaf uses it to make a new red color.'"
+   },
+   {
+    "q": "Why do little oak trees pop up all over the yard?",
+    "ok": "yes"
+   },
+   {
+    "q": "What happens right after the thin wall grows?",
+    "ok": "yes"
+   },
+   {
+    "q": "What happens right after Shimi plants the seed?",
+    "ok": "yes"
+   },
+   {
+    "q": "The article ends with a kitchen. What does that link back to?",
+    "ok": "no",
+    "note": "'the kitchen will start cooking again.' only shows the word kitchen; the sentence that proves the link ('A leaf is like a little kitchen.') is not on this page. Show it, or tap both."
+   },
+   {
+    "q": "The article ends with a tiny farm. What does that link back to?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why do leaves turn yellow and orange in the fall? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "What problem do the wings solve?",
+    "ok": "yes"
+   },
+   {
+    "q": "What problem does the father solve?",
+    "ok": "yes"
+   },
+   {
+    "q": "The author helps you picture it. What is it like?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the result of that spin?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the result of the oily feathers?",
+    "ok": "yes"
+   },
+   {
+    "q": "Find a cause. Why does the bear get so big?",
+    "ok": "yes"
+   },
+   {
+    "q": "Find the compare. What does the author say it is like?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the bear look when winter is over?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why do the cranes leave the north?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the cranes do first?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 8 ask: change the proof to 'Sugar gets trapped in their leaves, and the leaf uses it to make a new red color.' (or both sentences); the hint 'Red was not hiding' gives the answer away: change to 'Find what the maple leaf uses to make the red.'",
+   "Scene 10 ask: the first-part kitchen sentence is on scene 3, not on this page, so he can only answer from memory and the proof cannot show it. Put the kitchen sentence on this page (e.g. 'Remember: a leaf is like a little kitchen.') or move the ask to a screen that shows both.",
+   "Scene 3 demo line 1 is about 33 words; Grade 3 app lines must be 20 words or fewer. Split into short lines ('Like is a compare word.' / 'A leaf is compared to a kitchen.').",
+   "Silly or text-free wrong choices: scene 4 ('steps for raking', 'list of all the trees') and twin ('steps to keep cars safe', 'story about a boy in the rain'); scene 7 ('a different kind of tree', 'the summer part was wrong'); scene 5 'The sun is too bright'; scene 14 Q1 ('seeds too heavy', 'birds take them away'). Replace each with a reading drawn from the page.",
+   "nextDay has no compare question although the text says 'like a team on a trip' and the 'I can' includes compare. Add 'What is the V of cranes like?' with proof 'like a team on a trip'. Its wrong choices 'see their friends in the warm south' and 'days too long and hot' are text-free."
+  ],
+  "shouldFix": [
+   "Scene 6 and 7 pictures (leaf turning color, yellow-orange leaves) show the answer before he answers; use picAfter or a neutral picture.",
+   "Scene 16 Q3 (bear after winter) asks how it looks, not the 'At last' order link; ask 'What comes right before the bear walks out?'",
+   "Scene 4 asks how an article opens; that is not one of the three link kinds in the 'I can'.",
+   "Scene 6 wrong choice 'It turns red overnight' is text-free.",
+   "No kodesh touches (Rebbi in one twin only)."
+  ],
+  "notes": "Clear science chain, good variety of link words and good twins. Weak: two proofs that do not prove, many silly decoys, and tomorrow skips compare.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, balanced answer lengths, hints that teach the move instead of pointing at the proof.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."

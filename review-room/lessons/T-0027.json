@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 4 'Point of view and the author', RL.6.6. NEW: 1.0 has no Grade 6 lesson for this skill. He reads a whole first-person story and sees how the author builds the narrator's point of view: his judging words, the facts he reports but misreads, and how his view changes. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0027",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -114,8 +114,8 @@
   },
   {
    "type": "watch",
-   "pic": "g7-lit-bus-wallet",
-   "alt": "Inside a city bus: a boy with a backpack stands near the driver; an old man sits in a seat.",
+   "pic": "city-bus-seats-inside",
+   "alt": "Seats and yellow poles inside an empty city bus.",
    "text": "I want to say up front that I am a fair person. Everybody in my class will tell you so. So believe me when I say this. Reuven Adler was the most stuck-up boy ever to ride the number 27 bus.\n\nHe moved to our block in Cheshvan. Every morning he got on two stops after me. He walked straight past the seat I had saved and sat in the very last row. He never said good morning. He never asked about the Orioles. He just stared out the window with his bag pressed against his chest, as if we wanted to steal it.",
    "say": "Watch me read a narrator. Chaim tells this story himself, so we see Reuven only through Chaim's eyes.",
    "demo": [
@@ -218,8 +218,8 @@
     "q": "Which fact from the start of the story does Chaim now read in a new way?",
     "choices": [
      "The bag Reuven held so tight.",
-     "The nurse who smiled at him in the hall.",
-     "The cart the nurse pushed down the hall."
+     "The seat Chaim had saved.",
+     "The number 27 bus."
     ],
     "answer": "The bag Reuven held so tight.",
     "proof": [
@@ -232,7 +232,7 @@
      "q": "Which fact from the start does the narrator now read in a new way?",
      "choices": [
       "The ink on Gershon's hands",
-      "The minyan they both go to",
+      "That Gershon came to minyan all week",
       "The old men at the home"
      ],
      "answer": "The ink on Gershon's hands",
@@ -245,8 +245,8 @@
   },
   {
    "type": "page",
-   "pic": "g7-lit-new-boy-seat",
-   "alt": "A boy keeps his hand on the empty chair beside him and smiles at a shy new boy.",
+   "pic": "t2c-bus-seats-rainy-window",
+   "alt": "Rows of empty red bus seats beside a foggy window.",
    "text": "The next morning I got on the bus and walked to the last row. I sat down next to Reuven. He looked at me the way you look at a dog that might bite.\n\n\"Good morning,\" I said.\n\n\"Good morning,\" he said, carefully.\n\nI wanted to tell him I knew. I wanted to tell him I was sorry for a hundred things he had never heard me say. Instead I said, \"Did your father hear the Orioles lost again?\"\n\nReuven stared at me. Then, for the first time since Cheshvan, he laughed. \"He said it was the best news he'd had all week,\" he said. \"He's a Yankees fan.\"",
    "ask": {
     "q": "How does the author show that Chaim's view of Reuven has changed?",
@@ -378,7 +378,8 @@
      ],
      "answer": "Dov is a bad referee.",
      "proof": [
-      "Everyone knows Dov Weiss cannot referee."
+      "Everyone knows Dov Weiss cannot referee.",
+      "Afterward I told the whole bench that Dov needs glasses."
      ],
      "hint": "Read the first sentence. How does the narrator judge Dov?",
      "pickHint": "Does the narrator like the way Dov runs the game?",
@@ -457,11 +458,26 @@
      "label": "Who tells it?"
     },
     {
+     "q": "Which words are the boys' judgment of Mr. Klein, not a plain fact?",
+     "choices": [
+      "A name that makes him sound like a loud alarm",
+      "A truck came around the corner, much too fast",
+      "Mr. Klein’s hands were shaking"
+     ],
+     "answer": "A name that makes him sound like a loud alarm",
+     "proof": [
+      "We named him the Siren."
+     ],
+     "slot": "judge",
+     "icon": "glass",
+     "label": "judging:"
+    },
+    {
      "q": "What did the boys fail to understand about Mr. Klein?",
      "choices": [
       "He shouted to keep them safe from cars.",
-      "He wanted the ball for himself.",
-      "He did not like the noise of ball games by his house."
+      "He wanted them to stop playing ball near his house.",
+      "He was angry at Yossi for running after the ball."
      ],
      "answer": "He shouted to keep them safe from cars.",
      "proof": [
@@ -475,7 +491,7 @@
      "choices": [
       "He now sees Mr. Klein as someone looking out for them.",
       "He is more afraid of him.",
-      "He thinks Mr. Klein should move off the block for shouting."
+      "He still thinks Mr. Klein is a nuisance, but is less loud about it."
      ],
      "answer": "He now sees Mr. Klein as someone looking out for them.",
      "proof": [
@@ -506,7 +522,7 @@
     "choices": [
      "That Eliezer found their learning boring.",
      "That Eliezer was sick.",
-     "That Eliezer wanted a new chavrusa for first seder."
+     "That Eliezer did not like the narrator."
     ],
     "answer": "That Eliezer found their learning boring.",
     "proof": [
@@ -519,7 +535,7 @@
     "q": "What did the narrator miss?",
     "choices": [
      "Eliezer was tired from working at the bakery before dawn.",
-     "Eliezer did not like coffee.",
+     "Eliezer did not need the coffee.",
      "Eliezer was a baker's son."
     ],
     "answer": "Eliezer was tired from working at the bakery before dawn.",
@@ -583,7 +599,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5, 7 twins with two twins scenes, a build-the-because scene with the exact quote (was Reuven stuck up?), hook cut to 40 words, wrong choices lengthened and kept to things on each page, two right choices said as conclusions. The Grade 6 typed sentence waits on a player change.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (scene 5 not split)."
   ],
   "wrongAnswers": [],
   "proofCheck": [

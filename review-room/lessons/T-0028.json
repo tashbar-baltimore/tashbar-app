@@ -558,21 +558,125 @@
   "why": "Contrasting two views gets stronger with many short two-character scenes: a daily round of 'whose view is this line?' and 'what do we know that he does not?'."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 5,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
+  "g10_interesting": 5,
+  "g11_connection": 5,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "How does the narrator's view of Hillel change?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shuey see Zeidy's sale, compared with Nachum?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Yanky see the move, compared with Gedalya?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Nachum snap at his brother over the lamp?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Tzvi pull the cup out of the trash?",
+    "ok": "yes"
+   },
+   {
+    "q": "In this part, why is Shuey hurt?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is Moshe hurt?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the reader learn here that neither brother knows?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the reader learn that the boys do not know?",
+    "ok": "yes"
+   },
+   {
+    "q": "By the end, how has Nachum's view of the sale changed?",
+    "ok": "yes"
+   },
+   {
+    "q": "By the end, how has Eli's view of the school changed?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Nachum see Zeidy's sale? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Yehuda see the wait?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shimon see the rain?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which detail shows that Pinchas truly sees the wait as a gift?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which detail shows that Dovid truly enjoys the wait?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Mendy feel about the cholent?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is his father's view of the same pot?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the reader know that the father does not?",
+    "ok": "no",
+    "note": "'The beans on top were perfect' alone does not show the whole pot is fine; the better proof is the last sentence about a cholent that did not need rescuing."
+   },
+   {
+    "q": "How does Ari see the snow?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Meir see the same snow differently?",
+    "ok": "no",
+    "note": "'he had studied for two weeks' alone does not show a snow day would delay his bechina; the proof is 'If yeshiva closed, the bechina would move to after Pesach.'"
+   }
+  ],
+  "mustFix": [
+   "Scene 14 (check) Q3: key marks only 'The beans on top were perfect.'; add the last sentence ('...a cholent that did not need rescuing') as the accepted proof; wrong choices 'The flame went out' and 'Mendy ate it all' are text-free: replace with 'Mendy knows the flame is too high' and 'The pot is burning on the bottom'.",
+   "nextDay Q2: proof 'he had studied for two weeks.' does not show the answer. Change proof to 'If yeshiva closed, the bechina would move to after Pesach.' Wrong choice 'He did not study for his bechina' is contradicted by the text (silly): replace with 'He wants school to stay open so Ari cannot rest'.",
+   "nextDay and last case (scene 12) have no 'gap' question (what the reader knows that neither brother does); only the check (scene 14) does. Add a gap ask to the tomorrow story (e.g. end with the reader seeing something neither boy knows) so tomorrow covers all three parts of the 'I can'.",
+   "Scene 4 ask: wrong choice 'As too much hard work for Zeidy' is about something the text never says; replace with a wrong view that is on the page, e.g. 'As a chance to show off his packing skills'. Twin: wrong choice 'a chance to help carry the heavy boxes' not in text: replace with 'As a reason to stay friends with the boy next door'.",
+   "Scene 7 picture (old-leather-suitcase-open, 'empty suitcase') shows nothing in the text; the ordered picture g7-zeidy-attic-bench is not in. Use the ordered picture or one of the attic bench; alt must match the scene."
+  ],
+  "shouldFix": [
+   "Scene 6 and its twin: 'He hurt his knee on the steep attic stairs' (Zeidy's knee, not Shuey's) and 'His father does not like birthday cake' are text-free; swap for choices drawn from the page.",
+   "Scene 5 twin: 'Shmuli put it in the wrong bag' is text-free.",
+   "Case scene 12: wrong choices 'good time to rest on the curb' and 'wants to get to the breakfast on time' are text-free/weak; case picture shows boys climbing into vans, but the story is a late bus (mismatch).",
+   "Scene 7: accept 'He had not told the boys why he was really selling.' as a second proof, since the question asks what NEITHER brother knows.",
+   "Kodesh touches for a rebbe: Havdalah, Pesach bench/dishes, siyum, davening, Gemara/sugya, Bava Metzia, bechina, 'a chesed that is announced is half spent'."
+  ],
+  "notes": "Strong paired-view lesson; flow and engagement are good. Weak points: tomorrow lacks the gap skill, two proofs do not prove alone, several text-free decoys.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 6, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page, right answers said as conclusions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."

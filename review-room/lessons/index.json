@@ -543,7 +543,7 @@
   "kind": "Story Case",
   "title": "Shabbos at the Lighthouse: prove it with the story's words",
   "from1": "READ.COMP.L06.06 “Quote to Prove It”",
-  "version": 3,
+  "version": "4",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -560,7 +560,8 @@
    "v2: every practice question (8) has a twin, a new short text he does alone after two misses; two twins scenes (after the book pages, and after the new case).",
    "v2: a build-the-because scene before Case solved: why Ima packed Shabbos food, with the candles line as proof.",
    "v2: hook line shortened to 30 words; wrong choices lengthened so the right choice is not the longest most of the time; Binyamin answer said as a conclusion.",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v4: spot-check: tower wrong choice now a tempting guess from the text (tall tower, Zeidy leaning in) instead of an unmentioned wish to knock it down"
   ],
   "kept": [
    "Same skill and standard (RL.5.1): the exact words prove the answer, and the words must answer the question.",
@@ -714,7 +715,7 @@
   "kind": "Story Case",
   "title": "Enough evidence? Prove it from the text",
   "from1": "READ.COMP.L08.14 “Enough Evidence?”",
-  "version": 3,
+  "version": "4",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -733,7 +734,8 @@
    "v2: every practice question (12) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the bus case).",
    "v2: a build-the-because scene before Case file closed: was Dovi brave? proof: he cried and still rolled up his sleeve.",
    "v2: hook line cut to 40 words; wrong choices lengthened or right ones shortened so the right choice is longest in 6 of 18.",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v4: spot-check: old-man wrong choice built from the scene (white face guessed as sick), and the text now says Abba never opened the trunk so \"Abba knew it was in the attic\" is clearly false"
   ],
   "kept": [
    "The 1.0 lesson's main question: is the evidence relevant, and is there enough of it?",
@@ -2004,7 +2006,7 @@
   "kind": "Story Case",
   "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
   "from1": "READ.LIT.L07.01 “Character, conflict and theme”",
-  "version": 3,
+  "version": "4",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
@@ -2022,7 +2024,8 @@
    "v2: a build-the-because scene before the solved screen: why Natan's plan worked, with “You will hold the cake, and I will hold your arm” as proof.",
    "v2: hook line cut to 40 words or fewer.",
    "v2: wrong choices lengthened (each a real but weaker answer, or ruled out by the story) and the turning-point answer said as a conclusion, so the right choice is the longest in only 4 of 15 questions.",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v4: theme wrong choices rewritten as full theme sentences built from the story, not topic labels"
   ],
   "kept": [
    "Same skill and place on the path (Grade 6, character, conflict and theme).",
@@ -2152,7 +2155,7 @@
   "kind": "Story Case",
   "title": "Theme Tracker: follow the theme through The Clock on Lombard Street",
   "from1": "READ.LIT.L08.01 “Theme Tracker”",
-  "version": 3,
+  "version": "4",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
@@ -2171,7 +2174,8 @@
    "v2: hook cut to 40 words or fewer; two long story sentences split.",
    "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 15 questions; right answers said as conclusions, not the proof’s words.",
    "v2: the picture of hands filing in a vise shows only after he answers (it shows Shuey’s choice).",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v4: theme wrong choices rewritten as full theme sentences built from the story, not topic labels"
   ],
   "kept": [
    "Same skill and place on the path (Grade 7, theme across a story).",
@@ -2301,7 +2305,7 @@
   "kind": "Story Case",
   "title": "What It Means to Me: prove what Benny's trip teaches",
   "from1": "READ.LIT.L09.13 “What It Means to Me”",
-  "version": 3,
+  "version": "4",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-13",
@@ -2320,7 +2324,8 @@
    "v2: hook cut to 40 words or fewer.",
    "v2: wrong choices rewritten to be about things on the same page, so the right choice is the longest in none of 14 questions; the luck answer said as a conclusion.",
    "v2: the suitcase and cut-apple pictures show only after he answers (they show the answer).",
-   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)"
+   "v3: wrong choices made real mistakes; lengths balanced (STOP-THE-FAILS)",
+   "v4: theme wrong choices rewritten as full theme sentences built from the story, not topic labels"
   ],
   "kept": [
    "Same skill and place on the path (Grade 8, personal reading backed by the text).",
@@ -3890,7 +3895,7 @@
   "kind": "Story Case",
   "title": "The Narrator's View: the captain tells the storm",
   "from1": "READ.LIT.L06.12 “The Narrator's View”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3903,7 +3908,8 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 4 page (a boy waits by the window for Zeidy: first person, and what he cannot know; picture shown after he answers).",
    "v2: every practice question (8) has a twin, a new short text he does alone after two misses; two twins scenes (after the captain’s story, and after the Binyamin case).",
    "v2: a build-the-because scene with the exact quote before the solved screen: why the captain says 9:30 when the log says 9:15.",
-   "v2: two hints rewritten to teach the move without quoting the proof; the hook cut to 30 words; the relief answer said as a conclusion."
+   "v2: two hints rewritten to teach the move without quoting the proof; the hook cut to 30 words; the relief answer said as a conclusion.",
+   "v3: fresh-review must-fixes applied: watch-me now shows spot, news and heart found once with proof; silly and text-free wrong choices replaced (dark, check, tomorrow); right choices no longer repeat the proof; one ask per question; picture swapped for the storm page and the check"
   ],
   "kept": [
    "The same skill and place on the path (Unit 5.6, after READ.FLU.L06.04).",
@@ -4026,7 +4032,7 @@
   "kind": "Story Case",
   "title": "Witness File: how the author builds Chaim's point of view",
   "from1": "New for 2.0 (1.0 has no Grade 6 lesson for RL.6.6)",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -4042,7 +4048,8 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 5 page (a boy at the back of the crowd cannot see who won the race: his spot colors what he can tell; picture shown after he answers).",
    "v2: every practice question (7) has a twin, a new short text he does alone after two misses; two twins scenes (after the bus story, and after Out at Second).",
    "v2: a build-the-because scene with the exact quote before the solved screen: was Reuven really stuck up? No, with the nurse’s line about his father as proof.",
-   "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; two right choices said as conclusions; the hook cut to 40 words."
+   "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; two right choices said as conclusions; the hook cut to 40 words.",
+   "v3: fresh-review must-fixes applied: bag question and twin now have real early facts as wrong choices; bus pictures fit the text (no welcome scene shown early); check now asks for the narrator's judgment versus fact; silly wrong choices in the check and tomorrow replaced; second proof accepted for Dov"
   ],
   "kept": [
    "The 2.0 point-of-view ladder: Grade 5 narrator's view, Grade 6 (this lesson), Grade 7 two views, Grade 8 dramatic irony.",
@@ -4316,7 +4323,7 @@
   "kind": "Story Case",
   "title": "Dramatic Irony: the play called Thursday",
   "from1": "READ.LIT.L09.09 “Dramatic Irony”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -4331,7 +4338,8 @@
    "v2: every practice question (7) has a twin, a new short text he does alone after two misses; two twins scenes (after the play, and after the new case).",
    "v2: a build-the-because scene before the solved screen: why the boys plan a farewell for a rebbe who is staying (they heard only half the call; 'The door closes softly.' as proof).",
    "v2: hook cut to 40 words or fewer; wrong choices rewritten to be about things on the page and lengthened, and long right answers shortened, so the right choice is not the longest most of the time.",
-   "v2: the office page picture (a boy and his letter to the menahel) now shows only after he answers; the hidden gift and the spoiled liver said as conclusions."
+   "v2: the office page picture (a boy and his letter to the menahel) now shows only after he answers; the hidden gift and the spoiled liver said as conclusions.",
+   "v3: fresh-review must-fixes applied: laugh questions key the hidden thing and the excuse (banner line added), because proof now shows they heard only half the call, suspense versus humor choices in the case, twin and check (plus a humor item), silly and text-free wrong choices replaced, tomorrow key is the fire-drill sentence"
   ],
   "kept": [
    "Same skill and place on the path (Grade 8, unit 'Point of view and irony').",

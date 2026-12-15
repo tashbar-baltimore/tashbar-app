@@ -638,36 +638,132 @@
   "why": "Signal words come back in every article. A short daily round: one short text, what do its signals show, and the sentence that proves it."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
-  "scores": {
-   "g1": 4,
-   "g2": 4,
-   "g3": 4,
-   "g4": 4,
-   "g5": 3,
-   "g6": 4,
-   "g7": 4,
-   "g8": 5,
-   "g9": 3,
-   "g10": 5,
-   "g11": 4,
-   "g12": 3
-  },
-  "reviewer": "fresh reviewer, 14 Dec 2026",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
+  "wrongAnswers": [
+   "How is the tides part built? Say it with proof. (the tides part also holds compare signals 'too, but more weakly' and is also asked as a compare question in scene 12, so cause-and-effect is not the only right answer)"
+  ],
+  "proofCheck": [
+   {
+    "q": "Did the backpack really weigh a ton?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the signal words in this part show?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the signal words in this text show?",
+    "ok": "yes"
+   },
+   {
+    "q": "First the moon looks almost dark. What do we see next?",
+    "ok": "yes"
+   },
+   {
+    "q": "The oven is hot. What happens after that?",
+    "ok": "yes"
+   },
+   {
+    "q": "What sets how long a Jewish month is?",
+    "ok": "yes"
+   },
+   {
+    "q": "What made the bus late?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why can people still see the astronauts' tracks?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is Leib's handprint still there?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does but show in the first sentence?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does but show here?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is the sun's pull on the sea different from the moon's?",
+    "ok": "yes"
+   },
+   {
+    "q": "How was Dovid's running different from Akiva's?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is the tides part built? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "What made the creek spill out of its banks?",
+    "ok": "yes"
+   },
+   {
+    "q": "What knocked the sukkah down?",
+    "ok": "yes"
+   },
+   {
+    "q": "How was the new bridge different from the old one?",
+    "ok": "yes"
+   },
+   {
+    "q": "How was the new bike different from the old one?",
+    "ok": "yes"
+   },
+   {
+    "q": "What made the cubes turn back into water?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is ice not like water?",
+    "ok": "yes"
+   },
+   {
+    "q": "What do the signals Then and Two hours later show?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why could Mendel build on that sand?",
+    "ok": "yes"
+   },
+   {
+    "q": "What happened to the rocks, next to the castle?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 14 (build it): answer 'Cause and effect' is not the only right one, because scene 12 (same tides part) teaches 'too, but more weakly' as compare. Ask about one marked sentence instead (e.g. 'What does Because show in this sentence?') or limit the question to 'the part about the two bulges'. Wrong choice 'Compare: the moon is bigger than the sun' is a text-free decoy (its own 'why' says the text never says it): replace with 'Compare: the sun and moon are alike' tied to a real sentence.",
+   "nextDay has no time-order question (the 'I can' names time order, cause and effect, compare). The text has 'At noon ... Later, the sea came back in.' Add: 'What happened after the tide was low?' with a time-signal proof. The scene 16 case also has no time-order ask (only the check does).",
+   "Scene 10 ask: wrong choices 'The moon is bigger than the Earth' and 'The moon pulls only because it is small' are silly/contradict the text; replace with tempting ones from the page (e.g. 'The moon pulls more than the sun does'? not in text: use 'The moon is too small to move anything' and 'The Earth pulls the moon').",
+   "nextDay Q1/Q2 wrong choices 'The rocks kept it safe' and 'They were built at noon' are silly; make them tempting readings of the three sentences."
+  ],
+  "shouldFix": [
+   "Scene 2 review: 'It was empty and light' is text-free.",
+   "Scenes 5, 8, 11 are reading pages with no task; consider moving one question there or merging screens so he is not just clicking Next.",
+   "Scene 9 twin wrong choice 'Leib made it yesterday' and scene 16 twin 'Rain that fell in the morning' are text-free.",
+   "Scene 7 wrong choice 'The full moon in the middle' is on the page (good), but 'The dates when Pesach and Sukkos begin' is only the effect: fine.",
+   "Kodesh touches for a rebbe: Jewish month length 29/30 days, Rosh Chodesh/new moon, Pesach and Sukkos on the 15th with a full moon, sukkah, challah, cheder, shul."
+  ],
+  "notes": "Clear, gentle signal-word lesson with real science text and good twins. Weak: build-it question is ambiguous, tomorrow misses time order, some decoys are silly.",
   "fixedAfterScoring": [
    "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin."
   ]

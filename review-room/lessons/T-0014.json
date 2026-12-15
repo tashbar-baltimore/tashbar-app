@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 7, strand 2 'The lesson of the story', RL.7.2. He tracks one theme through a whole library short story in three snapshots (start, test, end), proving each step, then states the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0014",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "7",
@@ -397,7 +397,7 @@
     "choices": [
      "Doing it right takes patience; shortcuts cost more.",
      "Old clocks are better than new ones.",
-     "A clock shop.",
+     "A shop must close when the world moves too fast for it.",
      "Shuey winds the clock every week, so it stays on Lombard Street."
     ],
     "answer": "Doing it right takes patience; shortcuts cost more.",
@@ -418,7 +418,7 @@
       "Skill comes from slow, steady practice",
       "Moshe plays at every family simcha now",
       "The violin is hard to learn",
-      "Practice."
+      "Playing songs on the first day is the fastest way to learn."
      ],
      "answer": "Skill comes from slow, steady practice",
      "proof": [
@@ -518,7 +518,7 @@
       "Careful work, step by step, is worth the wait.",
       "Wood is hard to carve.",
       "Akiva is proud of the sign that still hangs over his bed.",
-      "Saba."
+      "A boy should always do exactly what his grandfather says, even when he is angry."
      ],
      "answer": "Careful work, step by step, is worth the wait.",
      "proof": [
@@ -534,7 +534,7 @@
        "Going slowly at the start builds real skill",
        "Shmuli reads a perek by Pesach",
        "Mishnah is hard to read",
-       "Reading."
+       "Reading a whole Mishnah on the first day is the best way to start."
       ],
       "answer": "Going slowly at the start builds real skill",
       "proof": [
@@ -577,7 +577,7 @@
      "choices": [
       "Facing a fear slowly can turn it into something good.",
       "Attics are full of old things.",
-      "A dark attic.",
+      "Some places are too scary to visit alone.",
       "Yehuda brings down the Pesach dishes and a very old sefer."
      ],
      "answer": "Facing a fear slowly can turn it into something good.",
@@ -624,7 +624,7 @@
      "Stopping to really notice someone can turn a habit into a friendship.",
      "Rainy days are dangerous.",
      "Ari helps Mr. Feld cross the street on a rainy day when the signal breaks.",
-     "Guide dogs."
+     "Saying good morning quickly is enough to be a good neighbor."
     ],
     "answer": "Stopping to really notice someone can turn a habit into a friendship.",
     "proof": [

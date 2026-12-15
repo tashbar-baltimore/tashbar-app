@@ -4,7 +4,7 @@
  "NOTE": "Story Case, upper-grade form. Skill: prove an answer with the story's exact words (RL.5.1). He reads the opening of a real Grade 5 library chapter book. Some answers the story says outright; most it only shows. Each question is pick-and-prove: he picks the answer (said in other words than the story), then taps the exact story words that prove it. A tap on words that are only about the same thing, but do not prove the answer, is a miss.",
  "meta": {
   "jobId": "T-0004",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.COMP.L06.06",
@@ -19,7 +19,7 @@
   "pathPosition": "after READ.COMP.L06.01 Read Between the Lines",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-14"
+  "lastChanged": "2026-12-15"
  },
  "skill": {
   "iCan": "I can prove my answer with the story's exact words, both when the story says it outright and when I have to work it out from clues.",
@@ -216,7 +216,7 @@
      "choices": [
       "He is impressed by it.",
       "He is unhappy: he frowned at it.",
-      "He wants to knock it down."
+      "He is worried it will fall over."
      ],
      "answer": "He is impressed by it.",
      "proof": [
