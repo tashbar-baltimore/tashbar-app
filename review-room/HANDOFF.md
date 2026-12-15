@@ -33,3 +33,10 @@ Instructions: `review-room/build-kit/HANDOFF-PROMPT.md` (the HoS's handoff, bind
 - T-0033-36 (How texts are built, Grades 5-8) built, reviewed by a fresh reviewer, fixed, published to the struct room (version 1797278260-0cd4). Their 11 new photos: art PR #1473. Next for this session: the next unbuilt strand of plan.json (T-0040-43 belong to the other builder).
 - Build queue: build-kit/queue.json (131 unbuilt plan rows, job ids T-0051 to T-0181, written into plan.json). Each batch: two lessons by one builder with build-kit/BUILDER-TASK.md, a fresh reviewer, fixes, publish to the room. Started: T-0051/52 (words, lane-q1).
 - check-lesson.js now FAILs on the outside-audit rules (audit-* checks; Grade 2 page 20 words and sentence 8; story limits G5 120 to G8 250). Only T-0034 and T-0035 pass all of them. queue.json "upgrade" lists the 44 built lessons to bring up to the rules; they go before new builds.
+
+## State 15 Dec 2026 (upgrade to the audit rules)
+- Done, reviewed by a fresh reviewer, fixed, live in their rooms: every built lesson of Grades 3-8 (T-0003-08, T-0010-15, T-0017-22, T-0024-29, T-0031-36, T-0038-39, T-0045-52) plus T-0001 (Grade 2). Status per lesson: build-kit/queue.json "upgrade".
+- Method per batch: build-kit/UPGRADE-TASK.md (one builder, 4 lessons), then a fresh sonnet reviewer on the additions, then the lead applies every must-fix, runs check-lesson and shoot.js, and republishes the room (rooms.py, publish_files, rooms-mark.py).
+- In progress: Grade 2 rewrites T-0009, T-0016, T-0023 (lane-u9). Next: T-0030, T-0037, T-0044 (same task, lane-u10). Then T-0040-43 from the other builder, then the build queue from T-0053.
+- T-0002 (Grade 1 phonics sample) is in no room: skipped.
+- Open: Grades 6-8 typed sentence waits on a player change; rebbe review of T-0003; HOS QUESTION on T-0006 (Ridge Trail opening).
