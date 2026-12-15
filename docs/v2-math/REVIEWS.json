@@ -1,6 +1,6 @@
 {
  "g3-math/times1": {
-  "version": "f70a03013580",
+  "version": "8ef102041c72",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -59,7 +59,8 @@
    }
   ],
   "mustFix": [],
-  "notes": "All generators checked (fact rule branch picks 0, then 1, then 2, then 10, then 5; every pair in range gets a true line). Weak spots, not blockers: the x5 fact why is only 'Count by 5s: <b>35</b>' and the x2 one 'Times 2 is a double: <b>14</b>' - showing the count (5, 10 ... 35) or 7 + 7 would make the proof stronger. Bake-sale picture (boys with plates) is reused as 'trays'; fine."
+  "notes": "All generators checked (fact rule branch picks 0, then 1, then 2, then 10, then 5; every pair in range gets a true line). Weak spots, not blockers: the x5 fact why is only 'Count by 5s: <b>35</b>' and the x2 one 'Times 2 is a double: <b>14</b>' - showing the count (5, 10 ... 35) or 7 + 7 would make the proof stronger. Bake-sale picture (boys with plates) is reused as 'trays'; fine.",
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "g3-math/times2": {
   "version": "f4f914b1d74f",
@@ -418,7 +419,7 @@
   "notes": "All math checked: mat/small/bare give k × t × 10; same() comparisons true; makes(N) shows 3 of the 4 true ways and decoys never make N (the 4th true way is never on a card). teach3 / we2 / oops all hit the 'ends in 0' trap - good."
  },
  "g3-math/est1": {
-  "version": "f6e7a0ee257a",
+  "version": "bd58b69ddd51",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -469,7 +470,8 @@
    }
   ],
   "mustFix": [],
-  "notes": "All rounding checked, including the edges: ten(R(11,39)) can give 15/25/35 (why shows 5 from each end and the answer is the upper ten, true) or 20/30 (answer is the left end, true); hund() moves an exact x50 to x51 so no hundred halfway case is asked. rounds(T) decoys T-6, T+5, T-8, T+7 never round to T. Small polish: mixed 7 × 7 why is just '7 × 7 = 49' and 300 + 40 + 5 why is just '345' - say '5 × 7 = 35, plus 2 × 7 = 14' and '3 hundreds, 4 tens, 5 ones'."
+  "notes": "All rounding checked, including the edges: ten(R(11,39)) can give 15/25/35 (why shows 5 from each end and the answer is the upper ten, true) or 20/30 (answer is the left end, true); hund() moves an exact x50 to x51 so no hundred halfway case is asked. rounds(T) decoys T-6, T+5, T-8, T+7 never round to T. Small polish: mixed 7 × 7 why is just '7 × 7 = 49' and 300 + 40 + 5 why is just '345' - say '5 × 7 = 35, plus 2 × 7 = 14' and '3 hundreds, 4 tens, 5 ones'.",
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "g3-math/est2": {
   "version": "0cbc55ed23f4",
@@ -594,7 +596,7 @@
   "notes": "Every story maker checked at its range ends: all left-overs and shares are whole and above 0 (juice min 12 − 7 = 5, shelves/stickers a = k × q − b > 0, pages left >= 10). stepq decoys are never the same text as step 1. Small polish: review1 why '6 × 4 = <b>24</b>' only restates - say '3 × 4 = 12, doubled'. 'Yaakov ... 4 boys share them' - say 'Yaakov and 3 friends share them' so the 4 is clear."
  },
  "g3-math/pat1": {
-  "version": "9666fbfc9d51",
+  "version": "f1e5020f31ad",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -645,7 +647,8 @@
    }
   ],
   "mustFix": [],
-  "notes": "seq() never runs past its chart (largest last value 45 on a 50 chart); nine() 'no' numbers are never multiples of 9 and 'yes' numbers are 18..81, where the digit-sum rule holds; rule() decoys +(j+2) and +(j−1) never equal +j. Warm Erev Shabbos pushka story, set up in the hook and finished in the big moment."
+  "notes": "seq() never runs past its chart (largest last value 45 on a 50 chart); nine() 'no' numbers are never multiples of 9 and 'yes' numbers are 18..81, where the digit-sum rule holds; rule() decoys +(j+2) and +(j−1) never equal +j. Warm Erev Shabbos pushka story, set up in the hook and finished in the big moment.",
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "g3-math/frac3e": {
   "version": "4de59995e7ef",
@@ -879,7 +882,7 @@
   "notes": "All values checked: tray/line/wholes/name answers are b × k / b = k; one() decoys b ± 1 are never one whole. wholes() with b = 5 or 8 says 'pieces' (NM has no fifths/eighths) - true but add 5: 'fifths', 8: 'eighths'. Erev Shabbos challah story with a matching picture."
  },
  "g3-math/frac3d": {
-  "version": "7cd680350342",
+  "version": "99f1679a80f5",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -930,10 +933,11 @@
    }
   ],
   "mustFix": [],
-  "notes": "Every mk() call is same-top or same-bottom, so its why line (written for those two cases) is always true; the sign is computed by cross-multiplying. bottom()/top() never draw two equal fractions, so '=' is never the answer - fine for this skill, but a boy never meets '='. Oops choices are of even length (no giveaway). Polish: big say lines 'Chaim: 2/3 or Avi: 2/8?' could add 'Who gets more?' for the weakest reader (the head line does say it)."
+  "notes": "Every mk() call is same-top or same-bottom, so its why line (written for those two cases) is always true; the sign is computed by cross-multiplying. bottom()/top() never draw two equal fractions, so '=' is never the answer - fine for this skill, but a boy never meets '='. Oops choices are of even length (no giveaway). Polish: big say lines 'Chaim: 2/3 or Avi: 2/8?' could add 'Who gets more?' for the weakest reader (the head line does say it).",
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "pv1": {
-  "version": "0d901de6dc7c",
+  "version": "a996f8f52930",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -992,10 +996,11 @@
    }
   ],
   "mustFix": [],
-  "notes": "Right answer longest in 1 of 2 choice items (we3 who: '507' vs '57'), inherent to the skill. hook2 is 10 plain taps (no thinking). Some feedback lines run 9-11 words (oops: 'He put 4 in the tens, but there are no trays.')."
+  "notes": "Right answer longest in 1 of 2 choice items (we3 who: '507' vs '57'), inherent to the skill. hook2 is 10 plain taps (no thinking). Some feedback lines run 9-11 words (oops: 'He put 4 in the tens, but there are no trays.').",
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "pv2": {
-  "version": "c95095d4889b",
+  "version": "c8d8949ace06",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -1046,7 +1051,8 @@
    }
   ],
   "mustFix": [],
-  "notes": "Only choice item is we3 who ('406' vs '46'): right is longer, inherent. tradeSum maker is never used. In the check, a stretch miss shows only 'n = 300 + 50 + 2' (whyOf), not why."
+  "notes": "Only choice item is we3 who ('406' vs '46'): right is longer, inherent. tradeSum maker is never used. In the check, a stretch miss shows only 'n = 300 + 50 + 2' (whyOf), not why.",
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "pv3": {
   "version": "ec4ca4ebff4f",
@@ -1104,7 +1110,7 @@
   ]
  },
  "pv4": {
-  "version": "86a4fb38e1b2",
+  "version": "069f1d5d7768",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -1151,7 +1157,8 @@
    }
   ],
   "mustFix": [],
-  "notes": "'What happened?' why says 'The tens changed by 1: 10 less' without saying up or down; better: 'The tens went down from 5 to 4: 10 less.' In 'What happened?' the right answer ties for longest half the time ('100 more'/'100 less'); oops right answer is the longest."
+  "notes": "'What happened?' why says 'The tens changed by 1: 10 less' without saying up or down; better: 'The tens went down from 5 to 4: 10 less.' In 'What happened?' the right answer ties for longest half the time ('100 more'/'100 less'); oops right answer is the longest.",
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "add1": {
   "version": "3e5932cede59",
@@ -1550,7 +1557,7 @@
   "notes": "6=3: the mixed add question has no How to do it. big: the three orders come from three unrelated amounts (503, then 265, then 137) - the first result 268 is not carried; fine, but the chain reads oddly."
  },
  "word2": {
-  "version": "61e22ead4933",
+  "version": "0c096b142892",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -1588,7 +1595,8 @@
     "yes": true
    }
   ],
-  "mustFix": []
+  "mustFix": [],
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "money1": {
   "version": "3af0741a8147",
@@ -1647,7 +1655,7 @@
   "notes": "6=3: the mixed add question has no How to do it. PIC.dimes is declared but never used."
  },
  "money2": {
-  "version": "e2649497d533",
+  "version": "9486076b8283",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -1698,10 +1706,11 @@
    }
   ],
   "mustFix": [],
-  "notes": "oops: the right choice 'Too much. 85 to 100 is 15¢.' contains the answer to the Fix-it that follows. Hook picture shows a boy counting dimes, not a store."
+  "notes": "oops: the right choice 'Too much. 85 to 100 is 15¢.' contains the answer to the Fix-it that follows. Hook picture shows a boy counting dimes, not a store.",
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "time1": {
-  "version": "b0e2898a4c9f",
+  "version": "52c47abadcff",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -1747,10 +1756,11 @@
     "yes": true
    }
   ],
-  "mustFix": []
+  "mustFix": [],
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "len1": {
-  "version": "d8e21e82c1a1",
+  "version": "9ee1e198e819",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -1805,7 +1815,8 @@
    }
   ],
   "mustFix": [],
-  "notes": "Hook scene is Zaidy packing rugelach boxes (ribbon photos shown elsewhere)."
+  "notes": "Hook scene is Zaidy packing rugelach boxes (ribbon photos shown elsewhere).",
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "len2": {
   "version": "2f884a5e051f",
@@ -1997,7 +2008,7 @@
   ]
  },
  "data1": {
-  "version": "9159b9d9fe0b",
+  "version": "df1266479bde",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -2052,7 +2063,8 @@
    }
   ],
   "mustFix": [],
-  "notes": "who: the cards '7, I counted the lines' / '6, I read the number' say the method; fine for a together screen."
+  "notes": "who: the cards '7, I counted the lines' / '6, I read the number' say the method; fine for a together screen.",
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  },
  "num1": {
   "version": "32e80b5b3937",
@@ -2119,7 +2131,7 @@
   "notes": "oops: the right choice 'One is left over, so it is odd.' is the longest and states the answer."
  },
  "num2": {
-  "version": "d5a6629e8fda",
+  "version": "7594e4968bd0",
   "by": "fresh reviewer session (Claude subagent)",
   "wroteIt": false,
   "date": "2026-12-15",
@@ -2173,6 +2185,7 @@
     "yes": true
    }
   ],
-  "mustFix": []
+  "mustFix": [],
+  "note_version": "Re-pinned 2026-12-15: the reviewer read exactly this .js and .html; the old number came from STATUS.json written before the core move changed only the script path in the .html."
  }
 }

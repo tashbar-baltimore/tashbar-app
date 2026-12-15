@@ -246,6 +246,7 @@
       case 'fcmp': return typeof ans === 'string' ? it.a1 + '/' + it.b1 + ' ' + ans + ' ' + it.a2 + '/' + it.b2 + ' does not match the pans.' : '';
       case 'fcut': return it.res || '';
       case 'atile': return it.res || '';
+      case 'pwalk': return it.res || '';
       case 'rbuild': return it.res || '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
@@ -655,6 +656,28 @@
       $('#rbk').onclick = function () { var ok = rl === it.L && rw === it.W;
         it.res = ok ? '' : 'You built ' + rw + ' rows of ' + rl + '. It should be ' + it.W + ' rows of ' + it.L + '.';
         finish(ok, rl + 'x' + rw, $('#rbk'), it.why); };
+      return;
+    }
+    if (it.kind === 'pwalk') {   /* perimeter: it.pts = corners [[x,y],...] in units (clockwise); he taps each side to add its length; Check (n = the sum of all sides) */
+      var pts = it.pts, ns = pts.length, on = {}, ord = [], mxX = 0, mxY = 0; pts.forEach(function (q) { mxX = Math.max(mxX, q[0]); mxY = Math.max(mxY, q[1]); });
+      var sl = function (i) { var a = pts[i], b = pts[(i + 1) % ns]; return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]); };
+      var u = Math.min(40, Math.floor(260 / Math.max(mxX, mxY))), pad = 34, W = mxX * u + 2 * pad, H = mxY * u + 2 * pad, unit = it.unit || 'ft';
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div style="text-align:center"><svg id="pw" viewBox="0 0 ' + W + ' ' + H + '" style="width:' + W + 'px;max-width:100%;height:auto" role="img" aria-label="a shape with ' + ns + ' sides"></svg></div><div class="runline" id="rl"></div>' +
+        '<div style="text-align:right"><button class="trade" id="pwk" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawP = function () { var h = '<polygon points="' + pts.map(function (q) { return (pad + q[0] * u) + ',' + (pad + q[1] * u); }).join(' ') + '" fill="#e8f3df" stroke="none"/>';
+        for (var i = 0; i < ns; i++) { var a = pts[i], b = pts[(i + 1) % ns], x1 = pad + a[0] * u, y1 = pad + a[1] * u, x2 = pad + b[0] * u, y2 = pad + b[1] * u, mx = (x1 + x2) / 2, my = (y1 + y2) / 2,
+            cx = pad + mxX * u / 2, cy = pad + mxY * u / 2, dx = mx === cx ? 0 : (mx > cx ? 1 : -1), dy = my === cy ? 0 : (my > cy ? 1 : -1), hz = a[1] === b[1];
+          h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (on[i] ? '#1f9d55' : '#7a5a2a') + '" stroke-width="' + (on[i] ? 8 : 5) + '" stroke-linecap="round"/>' +
+            '<line data-ps="' + i + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="transparent" stroke-width="30" style="cursor:pointer"><title>side ' + (i + 1) + '</title></line>' +
+            '<text x="' + (hz ? mx : mx + dx * 20) + '" y="' + (hz ? my + (dy || -1) * 18 + 6 : my + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + (on[i] ? '#1f6b30' : '#3a2a14') + '">' + sl(i) + '</text>'; }
+        $('#pw').innerHTML = h; var t = ord.reduce(function (s0, i) { return s0 + sl(i); }, 0);
+        if (!quiet) $('#rl').innerHTML = ord.length ? ord.map(sl).join(' + ') + ' = ' + t + ' ' + unit + (ord.length === ns ? '. All the way around!' : '') : 'Tap each side to walk around.';
+        $$('#pw [data-ps]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.ps; if (on[i]) { on[i] = false; ord.splice(ord.indexOf(i), 1); } else { on[i] = true; ord.push(i); }
+          STAGE.tone([[420 + ord.length * 50, .04, .06, 'sine']]); drawP(); }; }); };
+      drawP();
+      $('#pwk').onclick = function () { var t = ord.reduce(function (s0, i) { return s0 + sl(i); }, 0); if (!ord.length && !quiet) { PV.info('Tap the sides first.'); return; }
+        it.res = t === it.n && ord.length === ns ? '' : 'You added ' + ord.length + (ord.length === 1 ? ' side' : ' sides') + ': ' + t + '. The shape has ' + ns + ' sides.';
+        finish(t === it.n && ord.length === ns, t, $('#pwk'), it.why); };
       return;
     }
     if (it.kind === 'atile') {   /* area: the floor is the cells in it.cells ("r,c") inside a it.rows x it.cols grid; he taps each floor square to lay a mat, then Check (n = number of floor squares) */

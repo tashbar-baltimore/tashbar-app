@@ -1,9 +1,9 @@
 {
- "engine": "baf008a66bcf",
+ "engine": "10a9b8d8cdff",
  "lessons": {
   "g3-math/frac3e": {
-   "version": "ed7f7ba0f4a3",
-   "engine": "baf008a66bcf",
+   "version": "95e0a6c2a011",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -14,13 +14,13 @@
    "reviewed": false,
    "reviewNote": "review is for an older version",
    "picks": 13,
-   "rightIsLongest": 2,
+   "rightIsLongest": 4,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "g3-math/times1": {
-   "version": "f70a03013580",
-   "engine": "c46aa5f845b3",
+   "version": "8ef102041c72",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -29,7 +29,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 2,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -37,7 +37,7 @@
   },
   "g3-math/times2": {
    "version": "5f5f86a84e1d",
-   "engine": "baf008a66bcf",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -54,7 +54,7 @@
   },
   "g3-math/times3": {
    "version": "f1e9c593f55f",
-   "engine": "baf008a66bcf",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -71,7 +71,7 @@
   },
   "g3-math/times4": {
    "version": "28a131664905",
-   "engine": "baf008a66bcf",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -87,8 +87,8 @@
    "shown": "DRAFT, not reviewed"
   },
   "g3-math/div1": {
-   "version": "d40590350c31",
-   "engine": "c46aa5f845b3",
+   "version": "0d9f1017dd4d",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -97,15 +97,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 7,
-   "rightIsLongest": 1,
-   "longestOk": true,
+   "rightIsLongest": 4,
+   "longestOk": false,
    "shown": "DRAFT, not reviewed"
   },
   "g3-math/div2": {
    "version": "543d1975966c",
-   "engine": "baf008a66bcf",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -122,7 +122,7 @@
   },
   "g3-math/times5": {
    "version": "8317d8d1ad50",
-   "engine": "baf008a66bcf",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -138,8 +138,8 @@
    "shown": "DRAFT, not reviewed"
   },
   "g3-math/est1": {
-   "version": "f6e7a0ee257a",
-   "engine": "c46aa5f845b3",
+   "version": "bd58b69ddd51",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -148,7 +148,7 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 2,
    "rightIsLongest": 0,
    "longestOk": true,
@@ -156,7 +156,7 @@
   },
   "g3-math/est2": {
    "version": "a56a911d5b87",
-   "engine": "baf008a66bcf",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -173,7 +173,7 @@
   },
   "g3-math/word3": {
    "version": "e673e97a6270",
-   "engine": "baf008a66bcf",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -189,8 +189,8 @@
    "shown": "DRAFT, not reviewed"
   },
   "g3-math/pat1": {
-   "version": "9666fbfc9d51",
-   "engine": "c87c8d517e48",
+   "version": "f1e5020f31ad",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -199,15 +199,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 8,
-   "rightIsLongest": 1,
+   "rightIsLongest": 2,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "g3-math/frac3a": {
    "version": "c114ba3e1f37",
-   "engine": "baf008a66bcf",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -223,8 +223,8 @@
    "shown": "DRAFT, not reviewed"
   },
   "g3-math/frac3b": {
-   "version": "143460fc6115",
-   "engine": "baf008a66bcf",
+   "version": "bb96fd38da5e",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -235,13 +235,13 @@
    "reviewed": false,
    "reviewNote": "review is for an older version",
    "picks": 7,
-   "rightIsLongest": 3,
-   "longestOk": false,
+   "rightIsLongest": 2,
+   "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "g3-math/frac3c": {
    "version": "2cdbf29a710a",
-   "engine": "baf008a66bcf",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -252,13 +252,13 @@
    "reviewed": false,
    "reviewNote": "review is for an older version",
    "picks": 6,
-   "rightIsLongest": 2,
+   "rightIsLongest": 1,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "g3-math/frac3d": {
-   "version": "7cd680350342",
-   "engine": "c46aa5f845b3",
+   "version": "99f1679a80f5",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -267,15 +267,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 2,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "pv1": {
-   "version": "0d901de6dc7c",
-   "engine": "c87c8d517e48",
+   "version": "a996f8f52930",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -284,32 +284,31 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "pv2": {
-   "version": "c95095d4889b",
-   "engine": "c87c8d517e48",
-   "fails": 0,
-   "failList": [],
-   "played": {
-    "by": "v2/tests/g2-math-pv.js",
-    "sizes": "1366x768 all right; 390x844 with misses",
-    "date": "2026-12-15"
-   },
+   "version": "c8d8949ace06",
+   "engine": "10a9b8d8cdff",
+   "fails": 2,
+   "failList": [
+    "2.0 G2 Math pv2: no new question at practice (390px)",
+    "2.0 G2 Math pv2: did not reach Done (390px with misses)"
+   ],
+   "played": null,
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "pv3": {
-   "version": "ec4ca4ebff4f",
-   "engine": "c87c8d517e48",
+   "version": "700493073638",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -318,15 +317,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 0,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "pv4": {
-   "version": "86a4fb38e1b2",
-   "engine": "c87c8d517e48",
+   "version": "069f1d5d7768",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -335,15 +334,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 5,
    "rightIsLongest": 1,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "add1": {
-   "version": "3e5932cede59",
-   "engine": "c46aa5f845b3",
+   "version": "4ffe41ba052c",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -352,15 +351,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 2,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "sub1": {
-   "version": "6c8c8f30694e",
-   "engine": "c46aa5f845b3",
+   "version": "0a216c80a040",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -369,15 +368,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "add2": {
-   "version": "8d9723a69c1e",
-   "engine": "c46aa5f845b3",
+   "version": "af3d5d805f20",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -386,15 +385,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "word1": {
-   "version": "c7cc902b7056",
-   "engine": "c46aa5f845b3",
+   "version": "25c5fa3f89e6",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -403,15 +402,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "add3": {
-   "version": "d14a2fd311aa",
-   "engine": "c87c8d517e48",
+   "version": "9b294a6dac85",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -420,15 +419,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 3,
    "rightIsLongest": 1,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "add4": {
-   "version": "2c1ac00bb28d",
-   "engine": "c87c8d517e48",
+   "version": "fdd360209a68",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -437,15 +436,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 2,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "sub2": {
-   "version": "3eef7e61d742",
-   "engine": "c46aa5f845b3",
+   "version": "cc4d936c5b96",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -454,15 +453,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "word2": {
-   "version": "61e22ead4933",
-   "engine": "c46aa5f845b3",
+   "version": "0c096b142892",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -471,15 +470,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "money1": {
-   "version": "3af0741a8147",
-   "engine": "c87c8d517e48",
+   "version": "82c254dfa655",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -488,15 +487,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "money2": {
-   "version": "e2649497d533",
-   "engine": "c46aa5f845b3",
+   "version": "9486076b8283",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -505,15 +504,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "time1": {
-   "version": "b0e2898a4c9f",
-   "engine": "c46aa5f845b3",
+   "version": "52c47abadcff",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -522,15 +521,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "len1": {
-   "version": "d8e21e82c1a1",
-   "engine": "c46aa5f845b3",
+   "version": "9ee1e198e819",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -539,15 +538,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 1,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "frac1": {
-   "version": "6ddaad3d0b8d",
-   "engine": "c87c8d517e48",
+   "version": "da47b9808670",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -556,15 +555,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 11,
    "rightIsLongest": 2,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "geo1": {
-   "version": "33ed1976be58",
-   "engine": "c87c8d517e48",
+   "version": "bf37284779bc",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -573,15 +572,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 9,
-   "rightIsLongest": 2,
+   "rightIsLongest": 3,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "data1": {
-   "version": "9159b9d9fe0b",
-   "engine": "c87c8d517e48",
+   "version": "df1266479bde",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -590,15 +589,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 8,
    "rightIsLongest": 2,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "num1": {
-   "version": "32e80b5b3937",
-   "engine": "c46aa5f845b3",
+   "version": "4f15e65b241c",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -607,15 +606,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 12,
    "rightIsLongest": 1,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "num2": {
-   "version": "d5a6629e8fda",
-   "engine": "c46aa5f845b3",
+   "version": "7594e4968bd0",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -624,15 +623,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
+   "reviewNote": "review is for an older version",
    "picks": 11,
    "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "len2": {
-   "version": "2f884a5e051f",
-   "engine": "c46aa5f845b3",
+   "version": "1e8f5772b852",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -641,15 +640,15 @@
     "date": "2026-12-15"
    },
    "reviewed": false,
-   "reviewNote": "engine changed since its last run: run math-status again",
-   "picks": 9,
+   "reviewNote": "review is for an older version",
+   "picks": 8,
    "rightIsLongest": 1,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   },
   "g3-math/meas3a": {
    "version": "a3cf1f6abaa7",
-   "engine": "baf008a66bcf",
+   "engine": "10a9b8d8cdff",
    "fails": 0,
    "failList": [],
    "played": {
@@ -661,6 +660,23 @@
    "reviewNote": "no outside review",
    "picks": 12,
    "rightIsLongest": 3,
+   "longestOk": true,
+   "shown": "DRAFT, not reviewed"
+  },
+  "g3-math/meas3b": {
+   "version": "328230129156",
+   "engine": "10a9b8d8cdff",
+   "fails": 0,
+   "failList": [],
+   "played": {
+    "by": "v2/tests/g2-math-pv.js",
+    "sizes": "1366x768 all right; 390x844 with misses",
+    "date": "2026-12-15"
+   },
+   "reviewed": false,
+   "reviewNote": "no outside review",
+   "picks": 6,
+   "rightIsLongest": 0,
    "longestOk": true,
    "shown": "DRAFT, not reviewed"
   }

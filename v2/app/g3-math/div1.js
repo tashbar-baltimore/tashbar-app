@@ -91,7 +91,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid shared 15 cookies: 6, 5, 4. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">6 · 5 · 4</div></div>',
-      opts: ['Not equal. Each gets 5.', 'He needs more cookies.', 'Each gets 15.'], right: 0, n: 'not equal',
+      opts: ['Not equal. Each gets 5.', 'He needs more cookies to share.', 'Each boy should get 15.'], right: 0, n: 'not equal',
       why: 'Sharing means the same for each: 5, 5, 5.', pay: 'Fair means equal!' }, 'learn', function () {
       var it = I.share(3, 5); it.say = 'Fix it. Deal 15 to 3 boys.'; PV.ask(sc, it, 'learn', PV.go);
     });
