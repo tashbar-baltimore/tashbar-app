@@ -692,33 +692,131 @@
   "why": "Asking why a sentence is there is the habit behind every close reading. A short daily round (one paragraph, one marked sentence, pick its job, tap the proof) keeps it sharp, mixed with the Grade 5 and Grade 7 steps."
  },
  "gates": {
-  "g1_skill": 5,
+  "g1_skill": 4,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
+  "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 4,
-  "g8_fairContent": 5,
+  "g8_fairContent": 3,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 3,
-  "scoredBy": "fresh reviewer",
+  "scoredBy": "fresh reviewer (did not write it)",
   "scoredVersion": 1,
-  "date": "",
-  "notes": "Marked answers check against the texts; none wrong. Real teaching of sentence and paragraph jobs, with a good house frame and callbacks to the opening. Weak spots: the because 'why' cites Japan, which the article never mentions; several right answers are the longest choice or repeat their proof; the 'home' ask needs the opening, not shown on that page.",
-  "wrongAnswers": [],
-  "mustFix": [
-   "Because scene: wrong answer 'compares two countries' says 'California and Japan are examples'. Japan is not in the article. Use 'California and Eretz Yisroel'.",
-   "Focus paragraph (last sentence) ask: right choice repeats proof words (wall, Yoni's photo). Say 'It connects the science to the start of the article'. Wrong choice 'how scientists measure' is never mentioned; swap for a weaker real one (e.g. 'what the waves do').",
-   "Because: right tile 'the rest answers it' repeats proof 'The answer is'. Rephrase.",
-   "Dead Sea ask: proof does not show 'where Yoni's photo came from'; add a short reminder in the choice or hint, since this page does not mention Yoni. Right choice is the longest choice, as is the ending ask: shorten or lengthen wrong ones to match.",
-   "Rule 1: wrong choices never in the text: 'safety rules for a beach' (tsunami), 'new article about the ocean', and several twin choices (cake shop, Japan-style absent items). Make one wrong per ask true-but-weaker.",
-   "GPS ask: two-piece proof (question plus result) is a flat list; use proofAll with a list per piece, plus partNote, or drop the question sentence.",
-   "Plans-section hint 'sentence with a number' nearly names the proof; reword. Review page picture shows a father, text says Shimon.",
-   "Rule 10: 'open' lacks 'Grade 6-8 typed sentence: waits on a player change'. Review comes after hook and tip; rule 8 says open with it."
+  "date": "2026-12-15",
+  "wrongAnswers": [
+   "Last article (check) Q1 'What job does the first paragraph do?': 'It explains how the diaphragm pulls air in.' is also true of paragraph 1 ('A muscle under your lungs, called the diaphragm, pulled down, and air rushed in'), so the marked answer is not the only right one."
   ],
+  "proofCheck": [
+   {
+    "q": "How does stanza 2 link to stanza 1?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Scene 2 link to Scene 1?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did the author add fingernails, grass and a snail to this paragraph?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did the author add the piano?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the second sentence of this section do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the first sentence do?",
+    "ok": "yes"
+   },
+   {
+    "q": "California already gave an example. Why does the author add Eretz Yisroel?",
+    "ok": "no",
+    "note": "The proof sentences show a second example, not why it was added; 'close to home' is not in the text (and Eretz Yisroel is not close to home for a Baltimore reader). The purpose the text supports is the link to the uncle in Yerushalayim from the opening."
+   },
+   {
+    "q": "Why does the author add the lake behind the yeshiva?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the last sentence of this paragraph do for the whole article?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the last sentence do?",
+    "ok": "yes"
+   },
+   {
+    "q": "The paragraph before this one explained what an earthquake is. Why does the author put this paragraph right after it?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the second sentence do?",
+    "ok": "yes"
+   },
+   {
+    "q": "If the author took this paragraph out, what would the article be missing?",
+    "ok": "yes"
+   },
+   {
+    "q": "If the author took out the last sentence, what would be missing?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the article's very last paragraph do?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is the whole article built? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "What job do the first two sentences do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the last sentence do for the whole article?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the first paragraph do?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does paragraph 2 build on paragraph 1?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the last sentence of paragraph 2 do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the first line do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What job does the last paragraph do?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Check Q1: rewrite the wrong choice 'It explains how the diaphragm pulls air in' so it is false of paragraph 1 (e.g. 'It explains why polio patients need help'), or ask 'Why does the author start with the reader's own breath?' with the proof 'You did not have to think about it.' so that the mark is the only right one.",
+   "Scene 6 ask: 'close to home' is unsupported. Change the right choice to 'To link the article back to Yoni's uncle in Yerushalayim' with proof 'Yoni Kaplan's uncle in Yerushalayim ...' plus 'Eretz Yisroel has one too.' (proofAll), and drop the claim that readers 'care about' it.",
+   "Scene 10: the ending line 'has moved a little every year since the time of Dovid HaMelech' is a historical/kodesh claim the lesson never supports; soften to 'for thousands of years' or send to a rebbe before it is live."
+  ],
+  "shouldFix": [
+   "Case picture 'united-nations-headquarters' is a real institution's building for an article on earthquake-proof buildings; use a neutral city or bridge picture.",
+   "Tomorrow and the check ask only about openings and endings; add one question about a middle paragraph or sentence (why it is placed where it is).",
+   "Scene 4 twin wrong choice 'a piano is as big as a whale' is silly; scene 14 Q1 'stay in an open field' is a rule the text does not give.",
+   "Kodesh touches for a rebbe: Dovid HaMelech, Yerushalayim and Eretz Yisroel, Motzei Shabbos, shul, Shabbos candles, the Yarden valley."
+  ],
+  "notes": "Excellent, true and engaging earthquake article with a real step up (why a part is where it is) and good traps. Fix the one ambiguous check answer and the unsupported 'close to home'.",
   "fixedAfterScoring": [
    "1. Because 'why' no longer cites Japan: California and Eretz Yisroel are two examples of one kind of edge.",
    "2. Right choices reworded as conclusions: last-sentence ask ('It takes you back to the start of the article.') and the because tile ('It opens by asking, and every part after that explains').",

@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 4 'Point of view and the author', step 2 (new for 2.0). He reads the library story Why Chaim Was Late (Shabbos Street Club). The boys each have a view about why Chaim is late; he makes his OWN guess, then sorts what the narrator shows from what each boy thinks, and fills a 'Whose view?' card. Pick-and-prove questions: pick the view (in other words), then tap the words that show it. A new short story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0024",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -123,7 +123,7 @@
    "type": "watch",
    "pic": "bicycle-chain-back-wheel",
    "alt": "The back wheel of a bicycle, with the chain and a pedal.",
-   "text": "Shimmy's bike had a flat tire. “Somebody popped it on purpose!” he said. The narrator lets us look closer. A sharp nail was stuck in the tire. The road by Shimmy's house was full of nails from the new fence.",
+   "text": "Shimmy's bike had a flat tire. “Somebody popped it on purpose!” he said. A sharp nail was stuck in the tire. The road by Shimmy's house was full of nails from the new fence.",
    "say": "Watch me. Shimmy has a view. Do the clues agree with him?",
    "demo": [
     {
@@ -135,7 +135,7 @@
      "mark": "A sharp nail was stuck in the tire.|The road by Shimmy's house was full of nails"
     },
     {
-     "say": "My view, from the clues: nobody did it on purpose. He rode over a nail. My view is different from Shimmy's, and I can prove mine.",
+     "say": "My view: he rode over a nail from the road. That fits the clues better than a popper.",
      "mark": "A sharp nail was stuck in the tire."
     }
    ]
@@ -154,10 +154,15 @@
     ],
     "answer": "Chaim is always first, but today he is missing.",
     "proof": [
-     "Chaim did not come."
+     [
+      "Every Tuesday, Chaim Weiss came first."
+     ],
+     [
+      "Chaim did not come."
+     ]
     ],
     "pickHint": "The narrator tells what happened. Does he say WHY Chaim is not there?",
-    "hint": "Find the sentence that tells what Chaim did, or didn't do, today.",
+    "hint": "Find the line about every Tuesday and the line about today.",
     "twin": {
      "text": "Every morning, Shua came to shul first. He sat in the front row by the window. Today his seat by the window was empty.",
      "q": "What does the narrator tell us for sure?",
@@ -168,16 +173,23 @@
      ],
      "answer": "He is not there yet today",
      "proof": [
-      "Today his seat by the window was empty."
+      [
+       "Every morning, Shua came to shul first."
+      ],
+      [
+       "Today his seat by the window was empty."
+      ]
      ],
-     "hint": "The narrator tells only what we can see. Does he tell why? Find what is different today."
-    }
+     "hint": "The narrator tells only what we can see. Find what is usual, and what is different today.",
+     "proofAll": true
+    },
+    "proofAll": true
    }
   },
   {
    "type": "page",
-   "pic": "core-f-g2u1-opener",
-   "alt": "Four boys in kippahs cut long paper strips at a workbench while their grandfather watches.",
+   "pic": "core-f-cast-b23",
+   "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway.",
    "text": "“Where is Chaim?” asked Naftali. “He is never late.”\n\n“Maybe he forgot,” said Dovid.",
    "ask": {
     "q": "Dovid has an idea about why Chaim is missing. What is it?",
@@ -252,7 +264,7 @@
    "pic": "core-f-cast-b23",
    "alt": "Four boys in a garage clubhouse with a map and jars of gears. Their grandfather stands in the doorway.",
    "text": "Naftali says Chaim is never late. Dovid thinks he forgot. Avi says he never forgets.",
-   "q": "Now YOU: why do you think Chaim is late? This is your own view.",
+   "q": "Now YOU: why do you think Chaim is late? Take a guess. There are no clues yet.",
    "choices": [
     {
      "id": "who",
@@ -270,8 +282,8 @@
   },
   {
    "type": "page",
-   "pic": "core-f-cast-chaim",
-   "alt": "Chaim, a tall boy with glasses and a kippah, hugs a book.",
+   "pic": "muddy-leather-work-boots",
+   "alt": "A pair of old boots covered in mud.",
    "text": "At four thirty, Chaim ran into the garage. His shoes were muddy. His face was red. He was holding a small bird's nest in his hands.",
    "ask": {
     "q": "The narrator gives clues. What do the clues show?",
@@ -346,41 +358,13 @@
    "type": "page",
    "pic": "tree-root-cracked-sidewalk",
    "alt": "A tree beside a sidewalk.",
-   "text": "“How did you put it back?” asked Naftali.\n\n“I could not reach the branch,” said Chaim. “So I knocked on Mr. Klein's door. He brought his ladder. I held the ladder, and he put the nest back high in the tree.”",
-   "ask": {
-    "q": "The branch was too high for Chaim. What did he do?",
-    "choices": [
-     "He asked a neighbor to help him.",
-     "He gave up and left the nest.",
-     "He climbed up the tree all by himself."
-    ],
-    "answer": "He asked a neighbor to help him.",
-    "proof": [
-     "So I knocked on Mr. Klein's door."
-    ],
-    "pickHint": "Chaim did not do it alone. Whose door did he go to?",
-    "hint": "Find what Chaim did after he could not reach.",
-    "twin": {
-     "text": "Moshe's kite got stuck on the roof. He could not reach it. He ran to get his big brother Shimon. Shimon got it down with a broom.",
-     "q": "The kite was too high for Moshe. What did he do?",
-     "choices": [
-      "He went to find someone to help",
-      "He used a broom to get it himself",
-      "He climbed up onto the roof"
-     ],
-     "answer": "He went to find someone to help",
-     "proof": [
-      "He ran to get his big brother Shimon."
-     ],
-     "hint": "Find what Moshe did right after he could not reach. Who used the broom?"
-    }
-   }
+   "text": "“How did you put it back?” asked Naftali.\n\n“I could not reach the branch,” said Chaim. “So I knocked on Mr. Klein's door. He brought his ladder. I held the ladder, and he put the nest back high in the tree.”"
   },
   {
    "type": "page",
-   "pic": "muddy-leather-work-boots",
-   "alt": "A pair of old boots covered in mud.",
-   "text": "“That is why your shoes are muddy,” said Avi.\n\n“And that is why you are late,” said Dovid.",
+   "pic": "core-f-cast-chaim",
+   "alt": "Chaim, a tall boy with glasses and a kippah, hugs a book.",
+   "text": "“That is why your shoes are muddy,” said Avi.\n\n“And that is why you are late,” said Dovid. “You did not forget. You stopped to save the nest.”",
    "ask": {
     "q": "Was Dovid's first idea right?",
     "choices": [
@@ -390,10 +374,11 @@
     ],
     "answer": "No. Chaim did not forget. He was helping.",
     "proof": [
-     "that is why you are late,"
+     "You did not forget.",
+     "You stopped to save the nest."
     ],
-    "pickHint": "Dovid guessed “he forgot.” Now what does Dovid say is the reason?",
-    "hint": "Find what Dovid says now about why Chaim is late.",
+    "pickHint": "Dovid guessed “he forgot.” What does Dovid say now?",
+    "hint": "Find what Dovid says now about Chaim and the nest.",
     "twin": {
      "text": "“The bell is broken,” said Mati. Then Rebbi came in. “I turned the bell off for the test,” he said. Mati nodded.",
      "q": "Was Mati's first idea right?",
@@ -416,7 +401,7 @@
    "alt": "Chaim, a tall boy with glasses and a kippah, hugs a book.",
    "text": "Chaim smiled. “Yes,” he said. “Being late was worth it. Now the eggs are safe.”",
    "ask": {
-    "q": "What is Chaim's own view of being late today?",
+    "q": "What does Chaim think about being late today?",
     "choices": [
      "Saving the eggs mattered more than being on time.",
      "He is sorry and wishes he had left the nest there.",
@@ -432,7 +417,7 @@
     "fill": "Worth it",
     "twin": {
      "text": "Gavriel missed the start of the game. He was helping an old man next door carry his bags. “I'm glad I did it,” he said. “He needed me more than the team did.”",
-     "q": "What is Gavriel's own view of missing the start?",
+     "q": "What does Gavriel think about missing the start?",
      "choices": [
       "Helping was worth more than the game",
       "He wishes he had played instead",
@@ -471,9 +456,9 @@
    ],
    "proofs": [
     {
-     "t": "I saw this nest on the sidewalk.",
+     "t": "I held the ladder, and he put the nest back high in the tree.",
      "ok": true,
-     "why": "Chaim tells what stopped him on the way."
+     "why": "Chaim tells how he saved the nest. That is why he was late, not because he forgot."
     },
     {
      "t": "“Maybe he forgot,” said Dovid.",
@@ -608,6 +593,22 @@
      "slot": "clues",
      "icon": "glass",
      "label": "Clues say:"
+    },
+    {
+     "q": "Now YOU: was Yossi's day really ruined? Say your view from the clues.",
+     "choices": [
+      "No. It had some fun in it: Ari found a game.",
+      "Yes. They could not play outside, so it was ruined.",
+      "Yes. Ari wished he could go out, too."
+     ],
+     "answer": "No. It had some fun in it: Ari found a game.",
+     "proof": [
+      "Ari had a new game.",
+      "He cheered for the fast one."
+     ],
+     "slot": "mine",
+     "icon": "glass",
+     "label": "my view:"
     }
    ]
   },
@@ -624,14 +625,14 @@
   "pic": "dove-sitting-on-its-nest",
   "alt": "A dove sitting on its nest in a green bush.",
   "picAfter": true,
-  "text": "A dove sat on her nest in the bush by the door. “Shoo!” said Mendy. “That bird is in the way.” Zaidy held his arm. “Walk around her,” he said softly. “She is keeping her eggs warm.”",
+  "text": "A dove sat on her nest in the bush by the door. “Shoo!” said Mendy. “That bird is in the way.” Zeidy held his arm. “Walk around her,” he said softly. “She is keeping her eggs warm.”",
   "asks": [
    {
     "q": "How does Mendy see the dove?",
     "choices": [
      "As a bother.",
      "As a mother keeping eggs safe.",
-     "As a pretty bird."
+     "As a bird that is afraid of him."
     ],
     "answer": "As a bother.",
     "proof": [
@@ -655,6 +656,21 @@
     "slot": "zaidy",
     "icon": "who",
     "label": "Zaidy thinks:"
+   },
+   {
+    "q": "What does the narrator tell us for sure?",
+    "choices": [
+     "A bird had made her home near the entrance.",
+     "The dove wanted to bother Mendy.",
+     "The dove was about to fly away."
+    ],
+    "answer": "A bird had made her home near the entrance.",
+    "proof": [
+     "A dove sat on her nest in the bush by the door."
+    ],
+    "slot": "sure",
+    "icon": "what",
+    "label": "for sure:"
    }
   ]
  },
@@ -676,24 +692,149 @@
   "why": "Telling a character's view from the facts and from your own view is used in every grade after this. A short daily round: a character says something, the narrator shows a clue; sort 'he thinks' from 'the story shows'."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene (did Chaim forget?), hook cut to 20 words, wrong choices lengthened and kept to things on each page so the right choice is not the longest.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
-  ]
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Sam and Ben see the snow in two ways. How does Ben see it?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the narrator tell us for sure?",
+    "ok": "no",
+    "note": "Main question only: 'Chaim did not come.' shows he is missing but not that he is always first; key both 'Every Tuesday, Chaim Weiss came first.' and 'Chaim did not come.'"
+   },
+   {
+    "q": "What does the narrator tell us for sure?",
+    "ok": "yes"
+   },
+   {
+    "q": "Dovid has an idea about why Chaim is missing. What is it?",
+    "ok": "yes"
+   },
+   {
+    "q": "Shloimy has an idea about why Pinny is missing. What is it?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does Avi agree with Dovid?",
+    "ok": "yes"
+   },
+   {
+    "q": "Does Yanky agree with Gedalya?",
+    "ok": "yes"
+   },
+   {
+    "q": "The narrator gives clues. What do the clues show?",
+    "ok": "yes"
+   },
+   {
+    "q": "The narrator gives clues. What do the clues show?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Chaim say kept him?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Leibel say kept him?",
+    "ok": "yes"
+   },
+   {
+    "q": "The branch was too high for Chaim. What did he do?",
+    "ok": "yes"
+   },
+   {
+    "q": "The kite was too high for Moshe. What did he do?",
+    "ok": "yes"
+   },
+   {
+    "q": "Was Dovid's first idea right?",
+    "ok": "no",
+    "note": "'that is why you are late' is a vague 'that'; alone it does not show Chaim did not forget. Key Chaim's own account."
+   },
+   {
+    "q": "Was Mati's first idea right?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Chaim's own view of being late today?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Gavriel's own view of missing the start?",
+    "ok": "yes"
+   },
+   {
+    "q": "Did Chaim forget the club? Say it with proof.",
+    "ok": "no",
+    "note": "'I saw this nest on the sidewalk.' shows what he saw, not that he stopped to save it or that he did not forget; key 'I held the ladder, and he put the nest back' or add Avi's line."
+   },
+   {
+    "q": "How does Moishe see the robin?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Zevi see the cat?",
+    "ok": "yes"
+   },
+   {
+    "q": "The narrator shows more than Moishe sees. What do you know?",
+    "ok": "yes"
+   },
+   {
+    "q": "The narrator shows more than Eli sees. What do you know?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Yossi see the rainy afternoon?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the narrator show that Yossi does not say?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Mendy see the dove?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Zaidy see her?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 3 (watch me): the demo says 'nobody did it on purpose' but a nail on the road does not prove that (someone could have put it there). Change to 'The clues fit a nail from the road better than a popper, so I think he rode over a nail.' Also remove 'The narrator lets us look closer.' from the story text (it is the app talking inside the story).",
+   "Scene 4 main question: proof 'Chaim did not come.' does not show 'always first'. Key both 'Every Tuesday, Chaim Weiss came first.' and 'Chaim did not come.'",
+   "Scene 11 main question: proof 'And that is why you are late,' is a bare 'that'. Reword the question 'Did Chaim forget the club?' and key Chaim's line 'On the way here, I saw this nest...' plus Avi's 'Chaim never forgets anything'.",
+   "Scene 14 (because): key a sentence that shows he stopped to save the nest ('I held the ladder, and he put the nest back high in the tree.'), not 'I saw this nest on the sidewalk.'",
+   "Scene 12 and its twin use 'own view' for what a CHARACTER thinks ('Chaim's own view'), but the lesson's 'my view' means the reader's. Rename to 'What does Chaim think about being late?' / 'What does Gavriel think about missing the start?'",
+   "The last case (check) and tomorrow never ask for the reader's own view, one of the three parts of the 'I can'. Add 'Now YOU: was Yossi's day really ruined? Say your view from the clues' with proof, and add a narrator-vs-character item to tomorrow."
+  ],
+  "shouldFix": [
+   "Scenes 4 (Chaim's lateness), 9, 10 and twins ask 'what did he do / what does he say': plain recall, not the skill. Keep one, replace the rest with who-thinks-what questions.",
+   "Scene 8 picture (Chaim hugging a book) does not show the nest the text names; scene 5 picture (boys cutting paper strips) is not this story. Alts are true but the pictures do not fit.",
+   "'Zaidy' in tomorrow vs 'Zeidy' elsewhere in the app; tomorrow Q1 'As a pretty bird' is text-free. Scene 7 'Now YOU' has no clues yet, so the boy can only guess; say 'guess' there and ask 'now what do the clues say?' later."
+  ],
+  "notes": "Clear tip and a good three-voice design; the proofs and the last case need tightening so the narrator, the character and the boy's own view are each proved."
  }
 }

@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 4 'Point of view and the author', step 1 (new for 2.0). He reads the whole library book The Robot Rabbit (3 chapters, its own pictures) and fills a 'How they see it' card: Abba, Shmuli, Dov and Rabbi Gold each see the same show-and-tell trouble in a different way. Most questions are pick-and-prove: he picks the view (said in other words), then taps what the character says or does that shows it. A new short story with help, then a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0023",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
@@ -260,7 +260,7 @@
     "q": "Shmuli sees a big problem. How does Dov see it?",
     "choices": [
      "As a thing they can fix.",
-     "As a problem with no answer.",
+     "As a sad day for his rocket.",
      "As a time to fly his rocket."
     ],
     "answer": "As a thing they can fix.",
@@ -278,7 +278,7 @@
      "q": "Ezra is stuck. How does Gedalya see it?",
      "choices": [
       "As a thing he can fix.",
-      "As a problem with no answer.",
+      "As a broken pen to throw out.",
       "As a reason to keep his pencils."
      ],
      "answer": "As a thing he can fix.",
@@ -327,7 +327,7 @@
      "q": "Why do you think Yitzy makes one paw white?",
      "choices": [
       "To look like the real Mitzi.",
-      "Because he ran out of black.",
+      "Because one paw was a mistake.",
       "So the paw matches his pen."
      ],
      "answer": "To look like the real Mitzi.",
@@ -362,7 +362,7 @@
      "q": "How do the boys feel about their kite now?",
      "choices": [
       "Happy with it.",
-      "Worried it will not fly.",
+      "Tired of making the kite.",
       "Sad that the tail is long."
      ],
      "answer": "Happy with it.",
@@ -418,7 +418,7 @@
     "q": "How does the class take Robo-Hop at first?",
     "choices": [
      "They are very quiet.",
-     "They laugh out loud at it.",
+     "They are scared of the robot.",
      "They clap for Robo-Hop."
     ],
     "answer": "They are very quiet.",
@@ -433,7 +433,7 @@
      "q": "How do the boys take the shell at first?",
      "choices": [
       "They are very quiet.",
-      "They laugh out loud at it.",
+      "They are scared of the shell.",
       "They clap for the shell."
      ],
      "answer": "They are very quiet.",
@@ -624,7 +624,7 @@
      "q": "How does Yanky see all the snow?",
      "choices": [
       "As a fun day to play.",
-      "As a lot of hard work.",
+      "As a job for Abba to do.",
       "As a time to dig the steps."
      ],
      "answer": "As a fun day to play.",
@@ -642,7 +642,7 @@
       "q": "How does Gavi see the hot day?",
       "choices": [
        "As a fun day to play.",
-       "As a lot of hard work.",
+       "As a job for Abba to do.",
        "As a time to cut the grass."
       ],
       "answer": "As a fun day to play.",
@@ -794,21 +794,168 @@
   "why": "Seeing an event from two sides comes back in every story. A short daily round: a 4-sentence story with two characters, match each one to how he sees it, then tap his words."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 3,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "notes": "Strong story and a clear idea (same thing, different eyes, four people), with good wrong choices on pages 5, 7, 14, 16 and the cases. Blocking: four early picture leaks, a few decoys about things the text never says, proof taps that do not stand alone, and no 'does' in the last case.",
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "How does Shmuli feel about show and tell?",
+    "ok": "no",
+    "note": "[4] 'Hop!' alone is one word and does not show he has something to bring."
+   },
+   {
+    "q": "How does Gavi feel about bringing a leaf?",
+    "ok": "no",
+    "note": "[4t] 'A big red leaf!' alone does not show he has one to bring."
+   },
+   {
+    "q": "How does Abba see Shmuli's plan?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Zeidy see Moshe's plan?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Shmuli see the trouble now?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Ezra see the trouble?",
+    "ok": "yes"
+   },
+   {
+    "q": "Shmuli sees a big problem. How does Dov see it?",
+    "ok": "yes"
+   },
+   {
+    "q": "Ezra is stuck. How does Gedalya see it?",
+    "ok": "no",
+    "note": "[7t] 'I have two!' alone does not show he sees it as a thing he can fix."
+   },
+   {
+    "q": "Why do you think the boys make one ear brown?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why do you think Yitzy makes one paw white?",
+    "ok": "yes"
+   },
+   {
+    "q": "How do the boys feel about their robot now?",
+    "ok": "yes"
+   },
+   {
+    "q": "How do the boys feel about their kite now?",
+    "ok": "yes"
+   },
+   {
+    "q": "Who knows that the real Hop is in the basket?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which boy knows where Mitzi is?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the class take Robo-Hop at first?",
+    "ok": "yes"
+   },
+   {
+    "q": "How do the boys take the shell at first?",
+    "ok": "yes"
+   },
+   {
+    "q": "The basket shakes. How do Dov and Rabbi Gold see it?",
+    "ok": "yes"
+   },
+   {
+    "q": "The lamp goes on. How do Tzvi and Zeidy see it?",
+    "ok": "yes"
+   },
+   {
+    "q": "Was Dov right about why the basket shook?",
+    "ok": "yes"
+   },
+   {
+    "q": "Was Levi right that his robot can talk?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Rabbi Gold see it at the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Rebbe see it at the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Dov see Shmuli's trouble? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Yanky see all the snow?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Gavi see the hot day?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Abba see the same snow?",
+    "ok": "no",
+    "note": "[20.1] 'Abba sighed.' alone does not show he sees the snow as work."
+   },
+   {
+    "q": "How does Zeidy see the rain?",
+    "ok": "no",
+    "note": "[20.1t] 'Zeidy frowned.' alone does not show he sees the rain as work."
+   },
+   {
+    "q": "How does Moshe see the egg?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Ari see it?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Dovid see the dark?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Zaidy see the dark?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 10 question 'Why do you think the boys make one ear brown?': the wrong choice 'Because they ran out of white cups' is about something the text never mentions (there are no white cups), and 'So it matches the pink nose' is silly. Replace with text-based mistakes: 'So it looks like Dov's rocket' and 'So the robot looks different from Hop' (both ruled out by 'just like Hop's ear').",
+   "Scene 11 wrong choice 'Sad that it is not real' and scene 12 wrong choices 'Dov knows. He hid Hop there.' / 'Shmuli knows. He saw Hop hide.' are about things the text never says or rules out silly. Scene 12: use 'Dov knows, he made the robot' (a real mix-up: Dov is named in the page) and 'Shmuli knows, it is his rabbit'. Scene 11: use 'Sad that Dov made the plan' only if in text, else drop the question (it is not about how different people see the same thing).",
+   "Pictures that give the answer before he answers (not picAfter): scene 4 (alt: Shmuli 'lights up': the answer is excited), scene 6 (alt: Shmuli 'looking glum': the answer is stuck), scene 11 (alt: the boys and Hop grin: the answer is happy), scene 20 case (alt: a father shovels the steps while a boy watches: gives Abba's view of the snow). Add picAfter:true to 4, 6, 11 and 20, or change the alts to neutral scenes.",
+   "Proof taps that do not show the answer alone: scene 4 'Hop!' (one word; proofAll with 'Shmuli had just the thing.' or drop it), scene 4 twin 'A big red leaf!', scene 7 twin 'I have two!' (does not show he offers a fix), scene 20 ask 2 'Abba sighed.' and its twin 'Zeidy frowned.' (a sigh or frown alone does not show he sees it as hard work; make 'I must dig out the steps.' the key and 'Abba sighed.' a proofAll partner).",
+   "Last case (scene 22) and Tomorrow ask only what each one SAYS. The 'I can' says 'from what each one says and does'. Add one 'does' ask to the last case, e.g. 'What does Ari do?' (He listens to the egg) -> 'How does that show he sees it?', or change the text so Moshe 'turned away' and ask how that shows his view.",
+   "Hard words for Grade 2 in lines the boy reads: 'excited', 'worried' (scene 4 choices), 'belong' (scene 5 choice 'A rabbit does not belong at school'), 'surprised' (scene 14), 'problem' (scene 7 question), 'silent' (scene 13 hint), 'visit' (scene 16). Use 'glad', 'scared', 'does not go in school', 'shocked' only if taught, 'trouble', 'no sound', 'come for a day'."
+  ],
+  "shouldFix": [
+   "Scenes 8-13 (build the robot, the grin, who knows Hop is hiding, the quiet class) test what happened rather than how different people see it; only scenes 5, 7, 14, 16 and the cases practise the skill. Move scenes 11 and 13 questions to 'How does Dov see the quiet class?' style asks.",
+   "Scene 15 wrong choice 'No. Shmuli shook the basket' is not in the text (he pressed the button); use 'No. Dov shook it'.",
+   "Scene 2 review is a plain find-the-name tap; fine as a warm-up but it is the only find-the-word, so keep it.",
+   "Scene 9 alt shows the finished robot with brown ears and a pink nose before the text says it; use the can and cups only."
+  ],
   "fixedAfterScoring": [
    "15 Dec 2026 (v2): every book page cut to at most 20 words and 8 a sentence; the robot-body page split in two, same picture.",
    "Quick review from Grade 1 (Hop's empty mat: who is talking), picture after he answers.",

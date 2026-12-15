@@ -4,7 +4,7 @@
  "NOTE": "Strand 3 'Characters, setting and plot', Grade 5 step. He reads the whole play The New Partners and fills a partner file: how the two boys are different, what each brings when they work together, and how each changes the other. Each ask: pick, then tap the words that prove it. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0019",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -213,11 +213,11 @@
    "ask": {
     "q": "How are the two partners different?",
     "choices": [
-     "Tzvi Hirsch wants to rush ahead; Binyamin wants to test first",
+     "Tzvi Hirsch rushes; Binyamin wants to test first",
      "Both boys want to roll the paper and glue it right away",
      "Binyamin has the quick plan; Tzvi Hirsch wants to test"
     ],
-    "answer": "Tzvi Hirsch wants to rush ahead; Binyamin wants to test first",
+    "answer": "Tzvi Hirsch rushes; Binyamin wants to test first",
     "proof": [
      "glue them, done. Let's go!",
      "Before we glue anything, let's test one tube."
@@ -289,11 +289,11 @@
    "ask": {
     "q": "When they work together, what does each partner bring?",
     "choices": [
-     "Tzvi Hirsch brings new ideas; Binyamin tests them and keeps records",
+     "Tzvi Hirsch brings ideas; Binyamin tests and records",
      "Binyamin brings the ideas; Tzvi Hirsch writes them down",
      "They both stop trying new ideas"
     ],
-    "answer": "Tzvi Hirsch brings new ideas; Binyamin tests them and keeps records",
+    "answer": "Tzvi Hirsch brings ideas; Binyamin tests and records",
     "proof": [
      "tries a new idea every ten minutes",
      "writes every result in neat columns"
@@ -455,11 +455,11 @@
     {
      "q": "How were the two boys different at the start?",
      "choices": [
-      "Ari was quiet; Levi talked but gave up fast",
+      "Ari was quiet; Levi talked, then quit",
       "Both boys gave up fast",
       "Levi was quiet; Ari talked all the time"
      ],
-     "answer": "Ari was quiet; Levi talked but gave up fast",
+     "answer": "Ari was quiet; Levi talked, then quit",
      "proof": [
       "he never said them out loud",
       "he closed his book and gave up"
@@ -575,11 +575,11 @@
     {
      "q": "How did Zeidy change Moshe?",
      "choices": [
-      "Zeidy taught him to slow down, and now he does things carefully",
+      "Zeidy taught him to slow down and be careful",
       "Zeidy made him hurry even more, so he dropped the screw",
       "Zeidy gave Moshe a new phone"
      ],
-     "answer": "Zeidy taught him to slow down, and now he does things carefully",
+     "answer": "Zeidy taught him to slow down and be careful",
      "proof": [
       "He ties his shoes twice, slowly"
      ],

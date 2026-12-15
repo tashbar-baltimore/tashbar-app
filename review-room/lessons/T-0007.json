@@ -4,7 +4,7 @@
  "NOTE": "Grade 6 step of the 'Prove it with the text' ladder (RL.x.1). He reads chapter 1 of the library mystery The Beacon and the Locked Archive as a reporter. Most questions are pick-and-prove: he picks the claim the text supports, then taps the exact words that prove it. Some claims are said outright, most are inferred.",
  "meta": {
   "jobId": "T-0007",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -292,11 +292,11 @@
    "ask": {
     "q": "What has been going on in this room that nobody knew about?",
     "choices": [
-     "A secret visitor keeps coming in, always the same way",
+     "Someone secretly keeps coming in the same way",
      "The custodian sweeps the whole floor every week",
      "Mice have been running across the floor"
     ],
-    "answer": "A secret visitor keeps coming in, always the same way",
+    "answer": "Someone secretly keeps coming in the same way",
     "proof": [
      "as if someone had walked it many times"
     ],
@@ -491,11 +491,11 @@
     {
      "q": "What does the siddur show about its owner?",
      "choices": [
-      "He bought it a week ago",
-      "He has davened from it for years",
-      "He hardly ever opened it"
+      "He bought it only a week ago",
+      "He has used it for years",
+      "He hardly ever opened it at all"
      ],
-     "answer": "He has davened from it for years",
+     "answer": "He has used it for years",
      "proof": [
       "Its corners were soft and rounded",
       "the pages for Minchah were gray at the edges"
@@ -571,11 +571,11 @@
     {
      "q": "Why did the becher disappear for a day?",
      "choices": [
-      "Someone took it to sell",
-      "Someone took it away to clean and shine it",
+      "Someone took it to sell it for money",
+      "Someone took it to make it shine",
       "Mr. Lowy moved it to dust the shelf"
      ],
-     "answer": "Someone took it away to clean and shine it",
+     "answer": "Someone took it to make it shine",
      "proof": [
       "It deserved a good polish.",
       "shining brighter than the cups beside it"
@@ -588,11 +588,11 @@
     {
      "q": "Who most likely took it?",
      "choices": [
-      "Mr. Lowy",
+      "Mr. Lowy, who cleans the shul",
       "A stranger from outside the shul",
-      "The man who gave it to the shul long ago"
+      "The man who gave it to the shul"
      ],
-     "answer": "The man who gave it to the shul long ago",
+     "answer": "The man who gave it to the shul",
      "proof": [
       "Nobody in the shul had the initials Y.S. except old Reb Yisroel Stern.",
       "He had given the becher the year the shul opened."

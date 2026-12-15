@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 2 'The lesson of the story', step 2. He reads a whole library chapter book and fills a moral card: the hard part, the choice, and the moral. He proves each one with the book's words. Watch me shows it once on a short story. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0010",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -237,7 +237,7 @@
     "q": "How do Shmuli and Eli feel about their new pet?",
     "choices": [
      "They love having him.",
-     "They are scared of him.",
+     "They are scared he will bite.",
      "They wish he would leave."
     ],
     "answer": "They love having him.",
@@ -337,7 +337,7 @@
      "choices": [
       "To be with her mom again",
       "A bird to chase outside",
-      "A sunny spot to sleep in"
+      "A way to cross the street"
      ],
      "answer": "To be with her mom again",
      "proof": [
@@ -394,7 +394,7 @@
     "choices": [
      "Do what is best for someone, even when you want something else.",
      "Turtles make good pets.",
-     "Never jump in puddles."
+     "Turtles hide in their shells."
     ],
     "answer": "Do what is best for someone, even when you want something else.",
     "proof": [
@@ -509,7 +509,7 @@
      "q": "What is the moral?",
      "choices": [
       "Tell the truth, even when nobody saw.",
-      "Be careful with things that belong to others.",
+      "Be careful with a favorite mug.",
       "Letters are better than talking."
      ],
      "answer": "Tell the truth, even when nobody saw.",
@@ -528,7 +528,7 @@
       "choices": [
        "Return what is lost, even when nobody sees.",
        "Always look at the floor in shul.",
-       "Money is easy to find."
+       "Five dollars is a lot to find."
       ],
       "answer": "Return what is lost, even when nobody sees.",
       "proof": [

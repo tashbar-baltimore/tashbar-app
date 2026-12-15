@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 2 'The lesson of the story' (main idea, summary and theme), RL.6.2. He reads a whole library short story, follows the character, the problem and the turning point, and proves the theme from details. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0013",
-  "version": 2,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -401,7 +401,7 @@
      "Real kindness helps a person and protects his dignity.",
      "Old men should not walk home in the dark.",
      "Natan walks Mr. Weiss home every week.",
-     "Kindness."
+     "Helping works best when you tell a person plainly what is wrong with him."
     ],
     "answer": "Real kindness helps a person and protects his dignity.",
     "proof": [
@@ -421,7 +421,7 @@
       "The best help lets a person keep his pride.",
       "Old seforim are kept in attics.",
       "The boys bring Reb Zalman a sefer every week.",
-      "Learning."
+      "The best way to help an old man is to do his work for him."
      ],
      "answer": "The best help lets a person keep his pride.",
      "proof": [
@@ -518,7 +518,7 @@
       "Making room for someone new can matter more than our own comfort.",
       "Window seats are the best seats.",
       "Shimmy is fast on the stairs.",
-      "Friendship."
+      "Being first to a good seat is worth protecting every morning."
      ],
      "answer": "Making room for someone new can matter more than our own comfort.",
      "proof": [
@@ -534,7 +534,7 @@
        "Reaching out to someone alone can grow a whole friendship.",
        "Lunch is the best part of the day.",
        "Ari moves his tray.",
-       "Friendship."
+       "Sitting with the same friends every day is the safest way to eat lunch."
       ],
       "answer": "Reaching out to someone alone can grow a whole friendship.",
       "proof": [
@@ -611,7 +611,7 @@
      "Owning up to a mistake earns people's trust.",
      "Dishes break easily.",
      "Moshe wants to drive a car.",
-     "Honesty."
+     "Hiding a mistake is the safest way to keep people happy."
     ],
     "answer": "Owning up to a mistake earns people's trust.",
     "proof": [

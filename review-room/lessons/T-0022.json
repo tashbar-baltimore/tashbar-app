@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 3 'Characters, setting and plot', RL.8.3. He reads a whole short play from the library and proves how particular lines of dialogue and incidents push the action forward, reveal a character, or provoke a decision. Then a new scene with help, and a last scene alone.",
  "meta": {
   "jobId": "T-0022",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -97,11 +97,11 @@
    "ask": {
     "q": "How does the setting shape what the boys do?",
     "choices": [
-     "Stuck far from help, they go to the one lit house",
+     "Far from help, they go to the one lit house",
      "They call home and ask for a ride from the bus",
      "They wait on the dark road until morning comes"
     ],
-    "answer": "Stuck far from help, they go to the one lit house",
+    "answer": "Far from help, they go to the one lit house",
     "proof": [
      "There was no phone signal in the hills.",
      "So the boys walked to the only lit farmhouse they could see, and knocked."
@@ -540,11 +540,11 @@
     {
      "q": "What does Yosef's short reply, after Kalman's surprise, reveal about him?",
      "choices": [
-      "He is honest even when no one is watching.",
-      "He is proud of his kick.",
+      "He is honest, even if no one sees.",
+      "He is proud of how far he kicked it.",
       "He wants the ball for himself."
      ],
-     "answer": "He is honest even when no one is watching.",
+     "answer": "He is honest, even if no one sees.",
      "proof": [
       "I saw me."
      ],
@@ -554,11 +554,11 @@
     {
      "q": "What decision does Yosef's honesty lead Kalman to?",
      "choices": [
-      "To work with Yosef to get the ball back.",
+      "To get the ball back together.",
       "To report Yosef to the rebbe.",
-      "To buy a new ball."
+      "To buy a new ball for Yosef."
      ],
-     "answer": "To work with Yosef to get the ball back.",
+     "answer": "To get the ball back together.",
      "proof": [
       "We'll get it together."
      ],
@@ -585,11 +585,11 @@
    {
     "q": "What does Tatty's first line reveal about him?",
     "choices": [
-     "He noticed Zev's quiet effort all along.",
+     "He noticed Zev's quiet effort.",
      "He did not know Zev was learning.",
      "He was angry that Zev stayed up."
     ],
-    "answer": "He noticed Zev's quiet effort all along.",
+    "answer": "He noticed Zev's quiet effort.",
     "proof": [
      "I heard you learning every night at eleven,"
     ],
@@ -599,11 +599,11 @@
    {
     "q": "What decision does the talk lead to?",
     "choices": [
-     "To hold a celebration for Zev's learning.",
+     "To celebrate Zev's learning.",
      "To make Zev go to sleep earlier.",
      "To start a new masechta tonight."
     ],
-    "answer": "To hold a celebration for Zev's learning.",
+    "answer": "To celebrate Zev's learning.",
     "proof": [
      "Tomorrow, we make you a siyum."
     ],

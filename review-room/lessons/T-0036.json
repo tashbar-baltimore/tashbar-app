@@ -797,7 +797,7 @@
   "why": "Comparing two builds is the top step of this ladder. A short daily round (two short texts on one topic, name each build, tap the proof, pick what the build does to the meaning) keeps it sharp, mixed with the Grade 6 and Grade 7 steps."
  },
  "gates": {
-  "g1_skill": 5,
+  "g1_skill": 4,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
@@ -807,25 +807,141 @@
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
-  "g11_connection": 4,
+  "g11_connection": 5,
   "g12_independentProof": 3,
-  "scoredBy": "fresh reviewer",
+  "scoredBy": "fresh reviewer (did not write it)",
   "scoredVersion": 1,
-  "date": "",
-  "notes": "Good compare design (openings, middles, endings, purpose) on real texts; accurate history. Weak spots: proof lists miss true sentences, right choice usually longest, several wrongs absurd, because proof covers only one of the two texts.",
+  "date": "2026-12-15",
   "wrongAnswers": [],
-  "mustFix": [
-   "Sections 6/7 ask: proof lists only two conclusion sentences; 'Share every failure openly, so that others can learn from it.', 'A failure that is hidden teaches no one.' and the list rules also prove it; accept them.",
-   "Sections 6/7 wrongs ('exciting adventure', 'blame and punish') absurd; add one true-but-weaker choice.",
-   "Right choice is the longest in most asks (sec 2, 4/5, 6/7, opening, Philadelphia, St. Louis, ending, because); balance.",
-   "Because: the right proof tile proves only the report's build; add a tile for Two Cities (e.g. 'St. Louis acted differently.') or use proofAll.",
-   "nextDay Q2: proof omits 'Then, far below, he heard voices.'; also the news report already says he was found, which muddies 'keep you wondering'.",
-   "Hints 'Find the sentence that names the two places' and 'about what one comparison can and cannot do' point at the proof; rewrite as the move.",
-   "Sec 2 proof omits 'The thin deck looked graceful, and it cost far less to build.'",
-   "Twin wrongs about unmentioned things (where tent was bought, plumber, how to buy a puppy, rules for heaters).",
-   "Hook/watch pictures use Brooklyn Bridge and a red bridge for Tacoma; pictures note does not match the screens it lists (sections 6/7, because, done).",
-   "Several source sentences 26-31 words (checker WARN)."
+  "proofCheck": [
+   {
+    "q": "What job does the middle section do?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does section 2 tell so much about how the bridge was made?",
+    "ok": "no",
+    "note": "The key accepts any one of four sentences, but 'The thin deck looked graceful, and it cost far less to build.' and 'Some engineers questioned the design...' alone do not show it is evidence for the cause. Keep the deck-choice and truss-comparison sentences only."
+   },
+   {
+    "q": "Why does the text describe the walls?",
+    "ok": "yes"
+   },
+   {
+    "q": "Section 1 already gave the ending. What does section 3 add?",
+    "ok": "yes"
+   },
+   {
+    "q": "The first sentence gives the ending. What do the next sentences add?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does section 4 build on section 2?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the second sentence build on the first?",
+    "ok": "yes"
+   },
+   {
+    "q": "Look at how the report ends: a list of rules, then a conclusion. What is the whole report built to do?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is this report built to do?",
+    "ok": "yes"
+   },
+   {
+    "q": "Compare this opening with the report's Section 1. How is it built differently?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does this opening set up?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the author tell Philadelphia's part step by step, in order?",
+    "ok": "no",
+    "note": "The key accepts any one of three sentences; 'City leaders went ahead.' alone does not show one choice growing into harm. Make it proofAll: the warning/choice sentence plus 'Within three days, every hospital bed in the city was full.'"
+   },
+   {
+    "q": "Why tell it in order, step by step?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the author put St. Louis right after Philadelphia?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why put the second team right after the first?",
+    "ok": "yes"
+   },
+   {
+    "q": "The report ends with sure rules. How does this text's ending shape its meaning differently?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the last sentence add?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is the report built, and why? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "How is Two Cities built, and why? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "How does From Barter to Coins begin?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does this text begin?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is How a Bank Lends built differently?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is this text built?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is this guide built?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Part 2 add to the guide?",
+    "ok": "yes"
+   },
+   {
+    "q": "The bridge report ends with lessons from the past. How is this guide's purpose different?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which text tells you the ending in its first sentence?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the story give you that the news report does not?",
+    "ok": "yes"
+   }
   ],
+  "mustFix": [
+   "Case (scene 16): both asks only name an opening build (inside a problem; question then corrects a mistake). The 'I can' also needs how each build shapes the meaning. Add one ask: 'Why does the first text put you inside the problem?' (so the problem feels like yours) with the proof sentence.",
+   "Scene 4 and scene 9 proof keys: see proof checks. Remove the sentences that do not prove the answer alone, or set proofAll.",
+   "Scene 8: wrong choice 'explains how doctors fought the flu with a vaccine' is contradicted by the text ('There were no flu vaccines in 1918'); replace with 'It tells how many died in each city'. Scene 8 proof list also accepts 'What cities could do was decide how people would gather.' which does not show the results are saved; keep the two-cities sentence only."
+  ],
+  "shouldFix": [
+   "Scene 10 wrong choices 'St. Louis escaped the flu completely' (the text says it did not) and 'a new topic about business owners' are easy to rule out; use 'To show St. Louis did everything right' and 'To show Philadelphia's leaders were foolish'.",
+   "Check text starts at 'PART 2' with no Part 1: make it clear it is an excerpt, or number it from 1.",
+   "Scene 6 wrong choice 'the traffic on it was too heavy' is text-free.",
+   "Scene 5 picture (open sea waves) and scene 10 (empty theater seats) are loose fits; alt text is true.",
+   "Kodesh touches for a rebbe: sefer Torah cover, gabbai and Shabbos in the review, sukkah in a twin, the kosher-food line in the hurricane guide, 'houses of worship' closed in 1918 (check wording)."
+  ],
+  "notes": "Ambitious, true and well built: two real texts, real compare of builds and endings, strong traps. Weak: the new-text case never asks how the build shapes the meaning, and two proof keys accept half-proofs.",
   "fixedAfterScoring": [
    "Sections 6/7: 'Share every failure openly...' and 'A failure that is hidden teaches no one.' now count as proof.",
    "Sections 6/7: absurd wrong choices replaced (one true but weaker: the collapse was filmed; one a misreading of rule 3).",

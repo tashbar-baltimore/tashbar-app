@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4 step of the 'Prove it with the text' ladder. He reads the first two chapters of a real library chapter book and proves each answer by tapping the exact words. Most questions are pick-and-prove: he picks the answer (said in other words than the story), then taps the words that make it true.",
  "meta": {
   "jobId": "T-0006",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -483,7 +483,7 @@
      "q": "Does this fit what you know about Yehuda?",
      "choices": [
       "Yes: he checks things with care.",
-      "No: he usually rushes out fast.",
+      "No: he counts his change only once.",
       "No: he never looks at money."
      ],
      "answer": "Yes: he checks things with care.",
@@ -700,7 +700,7 @@
     "q": "Was the job hard work for Meir?",
     "choices": [
      "Yes, but he kept going.",
-     "No, it was easy for him.",
+     "No, he said he was fine.",
      "Yes, so he stopped to rest."
     ],
     "answer": "Yes, but he kept going.",

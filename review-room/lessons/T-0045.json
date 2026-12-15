@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 7 'Words and language', step 2. He reads two whole chapters of a library book and sorts literal words from nonliteral ones: clocks that 'say' tick, dust like a cloud, a new 'case', a heart that 'jumps'. He proves each meaning with the story's words. Watch me shows 1.0's piece of cake once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0045",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -79,11 +79,11 @@
    "rows": [
     {
      "slot": "what",
-     "say": "Read it word for word. Does that make sense in the story? Then it is literal."
+     "say": "Read it word for word. Does it make sense in the story? Then they are real words (literal)."
     },
     {
      "slot": "glass",
-     "say": "If not, the words paint a picture: nonliteral. Look for a clue around them."
+     "say": "If not, they are picture words (nonliteral). Look for a clue around them."
     },
     {
      "slot": "who",
@@ -130,30 +130,30 @@
      "mark": "It was a piece of cake!"
     },
     {
-     "say": "So it is nonliteral: a picture. I look for a clue in the story.",
-     "mark": "He studied all week."
-    },
-    {
-     "say": "He got every word right. So a piece of cake means very easy.",
+     "say": "So it is picture words (nonliteral). I look for a clue in the story.",
      "mark": "He got every word right."
     },
     {
-     "say": "He studied all week means just what it says: literal. A piece of cake paints a picture: nonliteral.",
-     "mark": "He studied all week.|It was a piece of cake!"
+     "say": "He got every word right, so the test was easy. A piece of cake means very easy.",
+     "mark": "He got every word right."
+    },
+    {
+     "say": "Yosef had a spelling test means just what it says: real words. A piece of cake paints a picture.",
+     "mark": "Yosef had a spelling test.|It was a piece of cake!"
     }
    ]
   },
   {
    "type": "page",
-   "pic": "core-w13-g3u4-opener",
-   "alt": "Four boys watch their grandfather open an old clock full of brass gears in his workshop.",
+   "pic": "t2c-wall-of-round-clocks",
+   "alt": "A wall covered with round clocks.",
    "text": "It was a rainy Sunday on Shabbos Street. Naftali Rosen sat in his Zeidy’s workshop. The workshop was full of clocks. Big clocks, small clocks, and clocks with no hands at all. Tick, tick, tick, they all said together.\n\n“Zeidy, may I help you fix a clock?” Naftali asked.",
    "ask": {
     "q": "The clocks all said tick, tick, tick. Could clocks really talk?",
     "choices": [
      "No. It means they all ticked at once.",
      "Yes. The clocks talked to Naftali.",
-     "No. The clocks were broken and quiet."
+     "No. It means only one clock ticked alone."
     ],
     "answer": "No. It means they all ticked at once.",
     "proof": [
@@ -231,7 +231,7 @@
     "choices": [
      "Yes. The map was really ripped in two.",
      "No. It means the paper was never whole.",
-     "No. It means the map was in the middle of the street."
+     "No. It means the map was not finished."
     ],
     "answer": "Yes. The map was really ripped in two.",
     "proof": [
@@ -245,13 +245,13 @@
      "choices": [
       "Yes. The glass really cracked apart.",
       "No. It means the glass was never whole.",
-      "No. It means the broom broke."
+      "No. It means the glass was only cracked."
      ],
      "answer": "Yes. The glass really cracked apart.",
      "proof": [
-      "It broke into three pieces."
+      "Ima swept them up with a broom."
      ],
-     "hint": "Can a glass really break? Read the next line."
+     "hint": "Can a glass really break? Read what Ima did after."
     }
    }
   },
@@ -291,42 +291,12 @@
    "type": "page",
    "pic": "core-f-cast-naftali",
    "alt": "Naftali, a red-haired boy in a kippah, smiling with a notebook and pencil.",
-   "text": "Chaim tapped the torn edge. “Then the other half shows where the tree is,” he said. “We have to find it.”\n\nThe boys looked at each other. A real map. A real X. A real mystery.\n\n“The Shabbos Street Club,” said Naftali, “has a new case.”",
-   "ask": {
-    "q": "Naftali says the club has a new case. What kind of case?",
-    "choices": [
-     "A mystery to solve",
-     "A box to carry things in",
-     "A glass case for clocks"
-    ],
-    "answer": "A mystery to solve",
-    "proof": [
-     "A real mystery."
-    ],
-    "pickHint": "A word can mean more than one thing. Read the lines just before it.",
-    "hint": "Tap the words that tell what the boys have found.",
-    "slot": "case",
-    "fill": "a mystery",
-    "twin": {
-     "text": "Yaakov picked up the bat. He swung hard and hit the ball over the fence. His team cheered.",
-     "q": "Yaakov picked up the bat. What kind of bat?",
-     "choices": [
-      "A stick to hit a ball",
-      "A small animal that flies",
-      "A tool to dig by the fence"
-     ],
-     "answer": "A stick to hit a ball",
-     "proof": [
-      "He swung hard and hit the ball over the fence."
-     ],
-     "hint": "A word can mean more than one thing. Read what he did with it."
-    }
-   }
+   "text": "Chaim tapped the torn edge. “Then the other half shows where the tree is,” he said. “We have to find it.”\n\nThe boys looked at each other. A real map. A real X. A real mystery.\n\n“The Shabbos Street Club,” said Naftali, “has a new case.”"
   },
   {
    "type": "page",
-   "pic": "core-w13-g2u6-opener",
-   "alt": "Four boys hand the grocer a letter while one holds a bird feeder.",
+   "pic": "t2c-red-and-green-apples-bowl",
+   "alt": "A bowl of red and green apples.",
    "text": "On Monday after school, the club made a plan. “First, we ask,” said Chaim. “Somebody tore this map. Somebody might have the other half.”\n\nThey walked to the corner grocery. Mr. Benhamou, Avi’s father, was stacking apples.\n\n“Abba, have you ever seen this map?” Avi asked."
   },
   {
@@ -345,20 +315,20 @@
    "type": "page",
    "pic": "magnifying-glass-wooden-handle",
    "alt": "A magnifying glass with a wooden handle.",
-   "text": "Rabbi Feld held the map up to the window. “Look here,” he said. In the corner, in tiny letters, were two letters: Y. R.\n\n“Y. R.,” said Chaim slowly. “Who has the letters Y. R.?”\n\nNaftali felt his heart jump. “My Zeidy’s name is Yaakov Rosen!” he said.",
+   "text": "Rabbi Feld held the map up to the window. “Look here,” he said. In the corner, in tiny letters, were two letters: Y. R.\n\n“Y. R.,” said Chaim slowly. “Who has the letters Y. R.?”\n\nNaftali felt his heart jump. He grinned and bounced on his toes. “My Zeidy’s name is Yaakov Rosen!” he said.",
    "ask": {
     "q": "Naftali felt his heart jump. What does that mean?",
     "choices": [
      "He felt a sudden thrill.",
      "His heart hopped out of his body.",
-     "He was tired from walking."
+     "He felt scared about the map."
     ],
     "answer": "He felt a sudden thrill.",
     "proof": [
-     "My Zeidy’s name is Yaakov Rosen!"
+     "He grinned and bounced on his toes."
     ],
-    "pickHint": "A heart can’t really jump. Read what Naftali calls out next. How does he sound?",
-    "hint": "Tap what Naftali calls out right after.",
+    "pickHint": "A heart can’t really jump. Read what Naftali does next. How does he look?",
+    "hint": "Tap what Naftali does with his face and feet.",
     "slot": "heart",
     "fill": "excited!",
     "twin": {
@@ -393,26 +363,7 @@
    "type": "page",
    "pic": "core-f-cast-zaidy",
    "alt": "Zeidy, a smiling grandfather with a white beard, a black hat and a work apron.",
-   "text": "Zeidy smiled his small smile again. He reached into his pocket and took out a tiny brass key.\n\n“Then you will need this,” he said.",
-   "ask": {
-    "q": "What did Zeidy give the boys for the next step?",
-    "answer": "a tiny brass key",
-    "also": [
-     "brass key",
-     "key"
-    ],
-    "hint": "Read what Zeidy took out.",
-    "twin": {
-     "text": "Mr. Gold opened his desk. He took out a small silver flashlight. “Take this to the dark attic,” he said.",
-     "q": "What did Mr. Gold give for the attic?",
-     "answer": "a small silver flashlight",
-     "also": [
-      "silver flashlight",
-      "flashlight"
-     ],
-     "hint": "Read what Mr. Gold took out."
-    }
-   }
+   "text": "Zeidy smiled his small smile again. He reached into his pocket and took out a tiny brass key.\n\n“Then you will need this,” he said."
   },
   {
    "type": "twins"
@@ -432,8 +383,8 @@
      "why": "It was rainy outside, but the cloud came out of the old drawer."
     },
     {
-     "t": "No. It was smoke from a clock.",
-     "why": "The text says dust puffed up, not smoke."
+     "t": "No. It was only the rain at the window.",
+     "why": "There was rain outside, but the dust puffed out of the old drawer."
     }
    ],
    "proofs": [
@@ -541,14 +492,14 @@
    "pic": "empty-classroom-desks",
    "alt": "An empty classroom with rows of desks and chairs facing the board.",
    "picAfter": true,
-   "text": "Chaim’s little brother was in hot water. He broke Ima’s vase and hid the pieces. Later, Chaim said, “My math test was a breeze. I finished first!”",
+   "text": "Chaim’s little brother was in hot water. He broke Ima’s vase and hid the pieces. Ima put the glue on the top shelf. Chaim had to stand on a chair to reach it. Later, Chaim said, “My math test was a breeze. I finished first, and I got every answer right.”",
    "asks": [
     {
      "q": "His brother was in hot water. What does that mean?",
      "choices": [
       "He was in trouble.",
-      "He was taking a bath.",
-      "He was drinking tea."
+      "He was washing the vase.",
+      "He was upset about the math test."
      ],
      "answer": "He was in trouble.",
      "proof": [
@@ -559,6 +510,21 @@
      "label": "in hot water:"
     },
     {
+     "q": "Ima put the glue on the top shelf. Do those words mean just what they say?",
+     "choices": [
+      "Yes. The glue was really up high.",
+      "No. It means Ima was hiding the glue.",
+      "No. It means the glue was easy to reach."
+     ],
+     "answer": "Yes. The glue was really up high.",
+     "proof": [
+      "Chaim had to stand on a chair to reach it."
+     ],
+     "slot": "shelf",
+     "icon": "what",
+     "label": "top shelf:"
+    },
+    {
      "q": "The math test was a breeze. What does that mean?",
      "choices": [
       "It was easy.",
@@ -567,8 +533,7 @@
      ],
      "answer": "It was easy.",
      "proof": [
-      "My math test was a breeze.",
-      "I finished first!"
+      "I finished first, and I got every answer right."
      ],
      "slot": "breeze",
      "icon": "glass",
@@ -596,7 +561,7 @@
     "choices": [
      "He listened closely.",
      "He had very big ears.",
-     "He covered his ears."
+     "He stopped listening to Rabbi Feld."
     ],
     "answer": "He listened closely.",
     "proof": [
@@ -611,7 +576,7 @@
     "choices": [
      "It was too hard to understand.",
      "It flew above him.",
-     "It was too short."
+     "Shimon did not want to listen."
     ],
     "answer": "It was too hard to understand.",
     "proof": [
@@ -646,24 +611,130 @@
   "why": "Picture phrases turn up in every book. A short daily round: one line from a story, literal or not, then pick what it really means and tap the clue."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 3,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 3,
+  "g5_noConfusion": 3,
+  "g6_flow": 3,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 3,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, a hint that nearly named the answer rewritten, wrong choices about things on the page.",
-   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
-  ]
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "What does famished mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "The clocks all said tick, tick, tick. Could clocks really talk?",
+    "ok": "yes"
+   },
+   {
+    "q": "The wind howled. Could the wind really cry out?",
+    "ok": "yes"
+   },
+   {
+    "q": "Dust puffed up like a little cloud. Was there a real cloud in the workshop?",
+    "ok": "yes"
+   },
+   {
+    "q": "He moved like the wind. Did he turn into wind?",
+    "ok": "yes"
+   },
+   {
+    "q": "The paper was torn right down the middle. Do those words mean just what they say?",
+    "ok": "yes"
+   },
+   {
+    "q": "It broke into three pieces. Do those words mean just what they say?",
+    "ok": "no",
+    "note": "The proof is the same sentence the question quotes; it does not show the words are literal. Ima sweeping up pieces does."
+   },
+   {
+    "q": "Naftali says the club has a new case. What kind of case?",
+    "ok": "yes"
+   },
+   {
+    "q": "Yaakov picked up the bat. What kind of bat?",
+    "ok": "yes"
+   },
+   {
+    "q": "Naftali felt his heart jump. What does that mean?",
+    "ok": "no",
+    "note": "The proof line is only a shout with an exclamation mark; it does not show a feeling by itself."
+   },
+   {
+    "q": "His face lit up. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Was there a real cloud in Zeidy’s workshop? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Zeidy was under the weather. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Pinny was feeling blue. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does lend a hand mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does keep an eye on mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "His brother was in hot water. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "The math test was a breeze. What does that mean?",
+    "ok": "no",
+    "note": "The first proof sentence is the idiom itself (circular); only 'I finished first!' shows it was easy."
+   },
+   {
+    "q": "Dovid was all ears. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "The story was over his head. What does that mean?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 7 twin (glass): proof 'It broke into three pieces.' is the quoted phrase itself. Change the proof to 'Ima swept them up with a broom.' and drop 'It means the broom broke' (silly).",
+   "Scene 7: wrong choice 'It means the map was in the middle of the street' is silly and about nothing in the text. Replace with a tempting one, e.g. 'No. It means the map was not finished.'",
+   "Scene 15: the proof 'My Zeidy's name is Yaakov Rosen!' alone does not show a thrill. Add 'Naftali felt his heart jump.' neighbours: make the key 'Naftali felt his heart jump.'+'My Zeidy's name is Yaakov Rosen!' and have the hint point to what he shouts and how it ends (!).",
+   "Scene 20 (because): wrong answer 'It was smoke from a clock' is about smoke the text never mentions. Replace with a text-based one, e.g. 'No. It was only the rain at the window.' (rain is in the text) with a fitting why.",
+   "Scene 24 check, question 2: first key sentence 'My math test was a breeze.' is the idiom itself. Key only 'I finished first!' and change the text so one more sentence shows it was easy (e.g. 'I finished first, and I got every answer right.').",
+   "Last case (scenes 22-24) and tomorrow: every item is a nonliteral phrase. The 'I can' says tell literal from nonliteral, so add one literal item (e.g. 'Ima put the vase on the top shelf. Does that mean just what it says?') to the check or tomorrow.",
+   "Scene 3 (watch me): step 2 marks 'He studied all week' as the clue for 'piece of cake', and step 4 then uses the same sentence as the literal example. It does not prove 'very easy'. Mark 'He got every word right.' in step 2 and use a different literal sentence in step 4.",
+   "Scene 12: alt text ('boys hand the grocer a letter while one holds a bird feeder') does not match the page (a map, apples). Write an alt that is true of the picture, or swap the picture."
+  ],
+  "shouldFix": [
+   "Scene 4 decoy 'The clocks were broken and quiet' is about something the text never says; use 'No. It means the clocks were all very loud.' style (text-based).",
+   "Scenes 11 (case) and its bat twin teach multiple-meaning words, a different skill from literal/nonliteral and not named in the I can; move to a different lesson or tie it back. The bat twin's 'A tool to dig by the fence' is silly.",
+   "Scenes 6, 8, 10, 12-14, 16, 17 are story pages with no question: a lot of reading for little skill. Thin the story or add a literal/nonliteral ask on two of them.",
+   "Scene 9 and 18 (and twins) are find-it questions with no skill; keep at most one.",
+   "'literal' and 'nonliteral' are heavy words for Grade 3; use 'real words' and 'picture words' in the tip and questions.",
+   "Tomorrow: 'It was too short' (story) and 'He covered his ears' are not about the text; use choices from the page. Scene 4 picture shows four boys but the page has only Naftali."
+  ],
+  "notes": "Real, story-based and the twins are good, but every question is a phrase-meaning item. Fix the circular proofs and the literal side before it ships."
  }
 }

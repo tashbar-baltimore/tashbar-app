@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. He reads chapters 1 to 3 of a real library chapter book as a detective. Most questions are pick-and-prove: he picks the answer (said in other words than the book), then taps the sentence in the book that prove it. A few are plain tap questions. The last case is a new text he has never seen, with no hints, and its picture shows only after he answers.",
  "meta": {
   "jobId": "T-0003",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -178,11 +178,11 @@
    "ask": {
     "q": "Chaim says, “That's not an accident. That's a clue.” Why is he right?",
     "choices": [
-     "It stopped at the same time two days in a row.",
+     "It stopped at the same time twice.",
      "Reb Shloime pushed the hand, and it started.",
      "It stopped at a different time each day."
     ],
-    "answer": "It stopped at the same time two days in a row.",
+    "answer": "It stopped at the same time twice.",
     "proofAll": true,
     "proof": [
      [
@@ -228,11 +228,11 @@
    "ask": {
     "q": "Why is Naftali sure the clock is not just broken?",
     "choices": [
-     "It runs fine again after a small help.",
+     "It runs again after a small help.",
      "It stops at the same time every day.",
      "Reb Shloime fixed the gears."
     ],
-    "answer": "It runs fine again after a small help.",
+    "answer": "It runs again after a small help.",
     "proof": [
      "A push should not fix it.",
      "a push starts it again,",
@@ -267,11 +267,11 @@
    "ask": {
     "q": "Do the boys KNOW the gears are fine, or only THINK so?",
     "choices": [
-     "They know. Someone who knows clocks looked.",
+     "They know. A clock expert looked.",
      "They only think so. It is a guess.",
      "They know. The gears are old."
     ],
-    "answer": "They know. Someone who knows clocks looked.",
+    "answer": "They know. A clock expert looked.",
     "proof": [
      "There is nothing wrong in here,",
      "looking at every gear.",
@@ -306,11 +306,11 @@
    "ask": {
     "q": "What clue did Shimon find by the little round window?",
     "choices": [
-     "Something a bird left behind",
+     "Something from a bird",
      "Something Zeidy left behind",
      "A piece of a broken gear"
     ],
-    "answer": "Something a bird left behind",
+    "answer": "Something from a bird",
     "proof": [
      "There, on the sill, lay a feather.",
      "It was long and shiny and black."
@@ -425,8 +425,8 @@
     "q": "What is the same about every day the clock stopped?",
     "choices": [
      "It stops only on sunny days.",
-     "It stops on Shabbos.",
-     "It stops when it rains."
+     "It stops every time it is a Shabbos.",
+     "It stops on the days when it rains."
     ],
     "answer": "It stops only on sunny days.",
     "proofAll": true,
