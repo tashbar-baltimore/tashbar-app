@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 2 'The lesson of the story' (main idea, summary and theme), RL.6.2. He reads a whole library short story, follows the character, the problem and the turning point, and proves the theme from details. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0013",
-  "version": 7,
+  "version": 8,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -610,7 +610,7 @@
     "choices": [
      "Owning up to a mistake earns people's trust.",
      "Dishes break easily.",
-     "Moshe wants to drive a car.",
+     "Only the big boys get to hold the keys.",
      "Hiding a mistake is the safest way to keep people happy."
     ],
     "answer": "Owning up to a mistake earns people's trust.",
@@ -628,7 +628,7 @@
     "choices": [
      "To tell the truth when he could have hidden it.",
      "To buy Bubby a new dish before anyone found out.",
-     "To clean the kitchen."
+     "To sweep up the pieces and say nothing."
     ],
     "answer": "To tell the truth when he could have hidden it.",
     "proof": [
@@ -691,20 +691,21 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 5,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 6,
+  "scoredVersion": 7,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 5, 10 twins with two twins scenes, a build-the-because scene, hook line cut to 40 words, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied.",
    "weak proofs now show the theme/summary/turning point; silly wrong choices replaced; last case gets a turning-point question and tomorrow a fair-summary question",
-   "15 Dec 2026 (lead): scene 6 proof is now \"By the end of Shalosh Seudos, it's night.\""
+   "15 Dec 2026 (lead): scene 6 proof is now \"By the end of Shalosh Seudos, it's night.\"",
+   "15 Dec 2026 (lead): tomorrow Q1 and Q2: the two silly wrong choices are now real misreadings from the story."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -730,8 +731,7 @@
    },
    {
     "q": "Natan asks his father about January evenings. What is he working out?",
-    "ok": "no",
-    "note": "The proof (sky turned from blue to gray to black) does not show Natan is working out that Mr. Weiss leaves before night falls"
+    "ok": "yes"
    },
    {
     "q": "Gedalya asks about an elevator. What is he working out?",
@@ -815,11 +815,14 @@
    }
   ],
   "mustFix": [
-   "Scene 6 (Natan asks about January evenings): change the proof to the father's line 'By the end of Shalosh Seudos, it's night.' (plus 'Early' if wanted); the current proof sentence does not show what Natan is working out."
+   {
+    "scene": "nextDay",
+    "fix": "Tomorrow Q1 replace silly choice 'Moshe wants to drive a car' with a real misreading (e.g. 'Tatty is angry that Moshe broke the dish'); Q2 replace text-free 'To clean the kitchen' with a text-based one (e.g. 'To sweep up the pieces and say nothing')."
+   }
   ],
   "shouldFix": [
-   "Scene 11 and last case Q1 theme proofs are weak but acceptable for a theme."
+   "Last case: 'Little boys fall a lot' and 'A boy has a bike' are weak topic/too-short choices; fine as the topic-vs-theme contrast but could be fuller."
   ],
-  "notes": "Good story with real inference. One proof sentence must change."
+  "notes": "Strong teaching of theme vs topic and fair summary; tomorrow has two silly wrong choices."
  }
 }

@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-15T20:00:48.013Z",
+ "checked": "2026-12-15T20:15:01.765Z",
  "checker": "build-kit/check-lesson.js",
- "ready": 22,
- "drafts": 26,
+ "ready": 38,
+ "drafts": 10,
  "lessons": [
   {
    "job": "T-0001",
@@ -43,19 +43,19 @@
    "fails": 0,
    "failRules": [],
    "reviewed": "yes",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0004",
    "title": "Shabbos at the Lighthouse: prove it with the story's words",
    "room": "prove-b",
-   "version": 5,
+   "version": 6,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0005",
@@ -64,9 +64,9 @@
    "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0006",
@@ -76,8 +76,8 @@
    "fails": 0,
    "failRules": [],
    "reviewed": "yes",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0007",
@@ -87,8 +87,8 @@
    "fails": 0,
    "failRules": [],
    "reviewed": "yes",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0008",
@@ -120,8 +120,8 @@
    "fails": 0,
    "failRules": [],
    "reviewed": "yes",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0011",
@@ -131,8 +131,8 @@
    "fails": 0,
    "failRules": [],
    "reviewed": "yes",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0012",
@@ -142,14 +142,14 @@
    "fails": 0,
    "failRules": [],
    "reviewed": "yes",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0013",
    "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
    "room": "theme",
-   "version": 6,
+   "version": 8,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -163,20 +163,20 @@
    "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0015",
    "title": "What It Means to Me: prove what Benny's trip teaches",
    "room": "theme",
-   "version": 5,
+   "version": 6,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0016",
@@ -193,49 +193,45 @@
    "job": "T-0017",
    "title": "Why They Act: traits, reasons and what happens next",
    "room": "chars",
-   "version": 4,
+   "version": 6,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0018",
    "title": "Trait Detective: describe a character from what he does, says and thinks",
    "room": "chars",
-   "version": 4,
+   "version": 6,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0019",
    "title": "Changed by Each Other: compare two characters and how they change each other",
    "room": "chars",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "version": 5,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0020",
    "title": "Plot File: The Letter in the Archive",
    "room": "chars",
-   "version": 4,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "version": 6,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0021",
@@ -252,11 +248,9 @@
    "job": "T-0022",
    "title": "Line File: The Missing Proofs",
    "room": "chars",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -335,8 +329,8 @@
    "fails": 0,
    "failRules": [],
    "reviewed": "yes",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0030",
@@ -353,11 +347,9 @@
    "job": "T-0031",
    "title": "How the parts link: Why Do Leaves Change Color?",
    "room": "struct",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -366,11 +358,9 @@
    "job": "T-0032",
    "title": "Pick the plan: Desert blueprints",
    "room": "struct",
-   "version": 2,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -379,11 +369,9 @@
    "job": "T-0033",
    "title": "Stanzas and Scenes: The Great Fire, built two ways",
    "room": "struct",
-   "version": 1,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 2,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -392,11 +380,9 @@
    "job": "T-0034",
    "title": "Author's Build: The Ground Is Moving",
    "room": "struct",
-   "version": 1,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 2,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -405,7 +391,7 @@
    "job": "T-0035",
    "title": "How the Parts Fit: The Polio Pioneers",
    "room": "struct",
-   "version": 2,
+   "version": 3,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -543,8 +529,8 @@
    "fails": 0,
    "failRules": [],
    "reviewed": "yes",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0052",

@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0004",
   "version": 6,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.COMP.L06.06",
    "title": "Quote to Prove It",
@@ -19,7 +19,10 @@
   "pathPosition": "after READ.COMP.L06.01 Read Between the Lines",
   "builder": "Claude Code session (Dec 13)",
   "reviewer": "",
-  "lastChanged": "2026-12-15"
+  "lastChanged": "2026-12-15",
+  "playedVersion": 6,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can prove my answer with the story's exact words, both when the story says it outright and when I have to work it out from clues.",
@@ -628,9 +631,9 @@
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 5,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene, shorter hook, balanced answer lengths.",
@@ -726,17 +729,13 @@
    },
    {
     "q": "What kind of friend is Shloimy?",
-    "ok": "no",
-    "note": "\"without a word\" does not show he does not need thanks; the wrong choices claim motives the text does not rule out"
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Tomorrow Q2 (What kind of friend is Shloimy?): 'Kind, but only because Yehuda's stomach growled' is not ruled out (Shloimy looks over right after the growl), and the proof does not show 'without needing thanks'. Replace the two wrong choices with ones the text rules out, e.g. 'Kind, but he makes Yehuda ask first' and 'Kind, but he wants something back', and keep the proof 'slid half across the table without a word'."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 9 wrong choice 'a Coast Guard ship' is not in the text.",
-   "Last case Q1 wrong choices (his brother, note cards) are weak."
+   "Last case Q1 (Avrumi's project) is a find-the-word question; add a harder one if room."
   ],
-  "notes": "Strong flow and unseen cases. Only tomorrow Q2 is not airtight."
+  "notes": "Solid G5 quote-proof lesson; wrong choices now rule themselves out by text."
  }
 }

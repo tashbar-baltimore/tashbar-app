@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6 step of the 'How texts are built' ladder. He reads a whole library article from The Beacon (The Ground Is Moving) and explains why the author put each sentence and paragraph where it is: the opening question, a comparison to help you picture, a sentence that plans a section, links back to the opening, and an ending that closes the circle. He picks, then proves it with the sentences.",
  "meta": {
   "jobId": "T-0034",
-  "version": 1,
+  "version": 2,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -196,7 +196,7 @@
      "q": "Why did the author add the piano?",
      "choices": [
       "To help you picture how heavy the heart is",
-      "To say a piano is as big as a whale",
+      "To show that the heart is as big as a piano",
       "To give the exact weight"
      ],
      "answer": "To help you picture how heavy the heart is",
@@ -249,22 +249,22 @@
    "type": "page",
    "pic": "dead-sea-salt-shore",
    "alt": "The Dead Sea: still turquoise water, with thick white salt on the rocks along the shore and tan hills behind.",
-   "text": "Some plates slide past each other. The San Andreas Fault in California is a boundary like this. Eretz Yisroel has one too. The long valley of the Yarden and the Dead Sea lies along a boundary where two plates are slowly sliding past each other.",
+   "text": "Some plates slide past each other. The San Andreas Fault in California is a boundary like this. Eretz Yisroel has one too. The long valley of the Yarden and the Dead Sea lies along a boundary where two plates are slowly sliding past each other. Yoni's uncle, who sent the photo, lives in Yerushalayim, not far from it.",
    "ask": {
     "q": "California already gave an example. Why does the author add Eretz Yisroel?",
     "choices": [
      "To give an example of plates pushing up mountains",
-     "To show this kind of edge is close to home",
+     "To tie the example back to the man who started the story",
      "To show the San Andreas Fault runs through it"
     ],
-    "answer": "To show this kind of edge is close to home",
+    "answer": "To tie the example back to the man who started the story",
     "proof": [
      "Eretz Yisroel has one too.",
-     "The long valley of the Yarden and the Dead Sea lies along a boundary where two plates are slowly sliding past each other."
+     "Yoni's uncle, who sent the photo, lives in Yerushalayim, not far from it."
     ],
-    "pickHint": "One example is enough to explain an idea. So why a second one? Think about where the boys who read The Beacon have family and visit.",
-    "hint": "Is the second place the same edge as California's, or another one? Tap where the article moves to a place the readers know.",
-    "showWhy": "California is far away. Then the author adds an edge in Eretz Yisroel, a place the readers care about. Later the article comes back to it.",
+    "pickHint": "One example is enough to explain an idea. So why a second one? Think about whose photo started the article.",
+    "hint": "Is the second place the same edge as California's, or another one? Tap the sentence that names someone from the start of the article.",
+    "showWhy": "California is far away. The author then adds an edge in Eretz Yisroel, near Yoni's uncle, who sent the photo. That links back to the opening.",
     "kind": "job of a sentence: link to the opening (traps: misread, wrong kind of edge)",
     "twin": {
      "text": "Many birds fly south in the winter. Geese from Canada fly all the way to Mexico. Some even rest at the lake behind our yeshiva.",
@@ -279,7 +279,9 @@
       "Some even rest at the lake behind our yeshiva."
      ],
      "hint": "Find the sentence about a place the reader knows. Why would an author put it there?"
-    }
+    },
+    "proofAll": true,
+    "partNote": "Yes, that is one piece. Now find the sentence that points back to the story's start."
    }
   },
   {
@@ -405,7 +407,7 @@
    "type": "page",
    "pic": "sci-land-quake-drill-desks",
    "alt": "Three boys in a classroom crouch under wooden desks, each holding a desk leg, while their rebbe kneels by the door.",
-   "text": "Earthquakes cannot be stopped, but people can stay safe. If the ground starts shaking while you are indoors, drop to your hands and knees, take cover under a sturdy table, and hold on until the shaking stops. Stay away from windows. If you are outside, move to an open spot, away from buildings, walls, trees and power lines.\n\nYoni wrote his article that night. He called it \"Our Moving Ground.\" The last line said: \"The ground under Yerushalayim has moved a little every year since the time of Dovid HaMelech, and it is moving still.\"",
+   "text": "Earthquakes cannot be stopped, but people can stay safe. If the ground starts shaking while you are indoors, drop to your hands and knees, take cover under a sturdy table, and hold on until the shaking stops. Stay away from windows. If you are outside, move to an open spot, away from buildings, walls, trees and power lines.\n\nYoni wrote his article that night. He called it \"Our Moving Ground.\" The last line said: \"The ground under Yerushalayim has moved a little every year for thousands of years, and it is moving still.\"",
    "ask": {
     "q": "What job does the article's very last paragraph do?",
     "choices": [
@@ -416,7 +418,7 @@
     "answer": "It returns to Yoni and his answer.",
     "proof": [
      "Yoni wrote his article that night.",
-     "The last line said: \"The ground under Yerushalayim has moved a little every year since the time of Dovid HaMelech, and it is moving still.\""
+     "The last line said: \"The ground under Yerushalayim has moved a little every year for thousands of years, and it is moving still.\""
     ],
     "pickHint": "Careful: the safety rules come just before it. Whose name was in the first paragraph of the article? Who comes back now?",
     "hint": "Find who is back at the end, and what his last line says about the ground today.",
@@ -489,8 +491,8 @@
   {
    "type": "case",
    "title": "New article: Buildings That Bend",
-   "pic": "united-nations-headquarters",
-   "alt": "Tall buildings by a river in a big city.",
+   "pic": "t2c-red-suspension-bridge-bay",
+   "alt": "A tall red suspension bridge across a bay, with cables hanging between its towers.",
    "unseen": true,
    "text": "Earthquakes do not kill people. Buildings do. That saying, common among engineers, sounds harsh, but it points to an important truth. When the ground shakes, a person standing in an open field may fall down, but he is rarely badly hurt. The danger comes when walls crack, floors fall and roofs come down. So for more than a hundred years, engineers have worked on one question: how can a building survive the shaking?",
    "asks": [
@@ -498,7 +500,7 @@
      "q": "What job do the first two sentences do?",
      "choices": [
       "They surprise you, then the paragraph explains.",
-      "They give a rule: stay in an open field.",
+      "They show that people in open fields are always safe.",
       "They tell what engineers have worked on for a hundred years."
      ],
      "answer": "They surprise you, then the paragraph explains.",
@@ -581,7 +583,7 @@
      "choices": [
       "It shows how easy breathing is for you.",
       "It explains what polio did to patients.",
-      "It explains how the diaphragm pulls air in."
+      "It explains why polio patients need help."
      ],
      "answer": "It shows how easy breathing is for you.",
      "proof": [
@@ -658,6 +660,21 @@
     "slot": "open",
     "label": "First line:",
     "icon": "where"
+   },
+   {
+    "q": "What job does the second paragraph do?",
+    "choices": [
+     "It lays out the replies to the first line.",
+     "It tells the history of bakers and their sticks.",
+     "It sends the reader back to the first line."
+    ],
+    "answer": "It lays out the replies to the first line.",
+    "proof": [
+     "Ask a baker, and he will give you a few answers."
+    ],
+    "slot": "mid",
+    "label": "Middle:",
+    "icon": "what"
    },
    {
     "q": "What job does the last paragraph do?",
@@ -826,7 +843,8 @@
    "6. GPS proof: proofAll with two groups (the question, the result) and a partNote.",
    "7. Plans-section hint teaches the move (count the paragraphs that start the same way, then look back for the warning) without naming the sentence.",
    "8. Review picture now a snow shovel in a cleared path (no father); picAfter kept.",
-   "9. index-T-0034 open: 'Grade 6-8 typed sentence: waits on a player change.'"
+   "9. index-T-0034 open: 'Grade 6-8 typed sentence: waits on a player change.'",
+   "v2 15 Dec 2026: fresh-review must-fixes applied (check Q1, Eretz Yisroel link, ending claim softened, picture, middle question)."
   ]
  }
 }
