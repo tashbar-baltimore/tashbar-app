@@ -4,7 +4,7 @@
  "NOTE": "Strand 3 'Characters, setting and plot', Grade 5 step. He reads the whole play The New Partners and fills a partner file: how the two boys are different, what each brings when they work together, and how each changes the other. Each ask: pick, then tap the words that prove it. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0019",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -125,9 +125,9 @@
    "ask": {
     "q": "What kind of boy is Shimon?",
     "choices": [
-     "Helpful, and he does not need thanks",
      "Proud, and he wants everyone to thank him for it",
-     "Lazy, and he gets to shul late"
+     "Lazy, and he gets to shul late",
+     "Helpful, and he does not need thanks"
     ],
     "answer": "Helpful, and he does not need thanks",
     "proof": [
@@ -179,9 +179,9 @@
    "ask": {
     "q": "What does Tzvi Hirsch think of Binyamin at the start?",
     "choices": [
+     "That Binyamin rushes too much and makes a mess of things",
      "That being careful is just a fancy way of being slow",
-     "That Binyamin is the best partner he could get",
-     "That Binyamin rushes too much and makes a mess of things"
+     "That Binyamin is the best partner he could get"
     ],
     "answer": "That being careful is just a fancy way of being slow",
     "proof": [
@@ -213,9 +213,9 @@
    "ask": {
     "q": "How are the two partners different?",
     "choices": [
-     "Tzvi Hirsch rushes; Binyamin wants to test first",
      "Both boys want to roll the paper and glue it right away",
-     "Binyamin has the quick plan; Tzvi Hirsch wants to test"
+     "Binyamin has the quick plan; Tzvi Hirsch wants to test",
+     "Tzvi Hirsch rushes; Binyamin wants to test first"
     ],
     "answer": "Tzvi Hirsch rushes; Binyamin wants to test first",
     "proof": [
@@ -232,9 +232,9 @@
      "text": "Saba and Eli set up the new bookcase. Eli tore open the box and grabbed the screws. Saba sat down with the paper of steps. “First we read how it goes together,” he said.",
      "q": "How are Saba and Eli different?",
      "choices": [
+      "Saba grabs the screws first; Eli wants to read the steps",
       "Eli jumps right in; Saba wants to know the steps first",
-      "Both of them want to read the paper of steps first",
-      "Saba grabs the screws first; Eli wants to read the steps"
+      "Both of them want to read the paper of steps first"
      ],
      "answer": "Eli jumps right in; Saba wants to know the steps first",
      "proof": [
@@ -256,7 +256,7 @@
     "q": "What makes Tzvi Hirsch start to change his mind?",
     "choices": [
      "Binyamin's quick test shows the tube is weak",
-     "Mr. Halpern tells him to test",
+     "Binyamin promises the test will be quick, so he gives in",
      "He gets tired of rolling all that paper into tubes"
     ],
     "answer": "Binyamin's quick test shows the tube is weak",
@@ -269,9 +269,9 @@
      "text": "Yaakov said he did not need a map for the hike. “I know every trail,” he said. After an hour, the path came to the same big rock for the third time. Yaakov stopped. “Okay,” he said slowly. “Where is that map?”",
      "q": "What makes Yaakov change his mind about the map?",
      "choices": [
-      "He sees they keep coming back to the same place",
       "He wants to find the big rock on the map",
-      "He is sure that he knows every trail"
+      "He is sure that he knows every trail",
+      "He sees they keep coming back to the same place"
      ],
      "answer": "He sees they keep coming back to the same place",
      "proof": [
@@ -289,9 +289,9 @@
    "ask": {
     "q": "When they work together, what does each partner bring?",
     "choices": [
+     "They both write results, and neither has new ideas",
      "Tzvi Hirsch brings ideas; Binyamin tests and records",
-     "Binyamin brings the ideas; Tzvi Hirsch writes them down",
-     "They both stop trying new ideas"
+     "Binyamin brings the ideas; Tzvi Hirsch writes them down"
     ],
     "answer": "Tzvi Hirsch brings ideas; Binyamin tests and records",
     "proof": [
@@ -331,9 +331,9 @@
    "ask": {
     "q": "How is Tzvi Hirsch different now from the start of the play?",
     "choices": [
-     "Now he says Binyamin's careful way works",
      "He still thinks Binyamin is the slowest boy in Baltimore",
-     "He wants to work alone next time"
+     "He wants to work alone next time",
+     "Now he says Binyamin's careful way works"
     ],
     "answer": "Now he says Binyamin's careful way works",
     "proof": [
@@ -345,9 +345,9 @@
      "text": "At first, Akiva laughed at his brother's slow, neat handwriting. “Who has time for that?” he said. Then his own messy notes got him a wrong answer on a test. Now he says, “Show me how you make your letters so clear.”",
      "q": "How has Akiva changed?",
      "choices": [
+      "Now he thinks that tests are a waste of time",
       "Now he wants to learn his brother's careful way",
-      "He still laughs at his brother's slow writing",
-      "Now he thinks that tests are a waste of time"
+      "He still laughs at his brother's slow writing"
      ],
      "answer": "Now he wants to learn his brother's careful way",
      "proof": [
@@ -384,9 +384,9 @@
      "text": "Pinchas loved to talk, and Mendy loved to listen. They shared a desk all year. By the end, Pinchas had learned to stop and hear others out. And Mendy had learned to say what he thought, even in front of the class.",
      "q": "How did the two boys change each other?",
      "choices": [
-      "Each one picked up some of the other's strength",
       "Pinchas stopped talking, and Mendy stopped listening",
-      "Neither boy was different at the end of the year"
+      "Neither boy was different at the end of the year",
+      "Each one picked up some of the other's strength"
      ],
      "answer": "Each one picked up some of the other's strength",
      "proof": [
@@ -455,9 +455,9 @@
     {
      "q": "How were the two boys different at the start?",
      "choices": [
+      "Levi was quiet; Ari talked all the time",
       "Ari was quiet; Levi talked, then quit",
-      "Both boys gave up fast",
-      "Levi was quiet; Ari talked all the time"
+      "Both boys gave up fast"
      ],
      "answer": "Ari was quiet; Levi talked, then quit",
      "proof": [
@@ -492,9 +492,9 @@
     {
      "q": "What did Ari do for Levi?",
      "choices": [
-      "He patiently reviewed the tough part with him",
       "He told the rebbe that Levi closed his book and gave up",
-      "He did Levi's work for him"
+      "He did Levi's work for him",
+      "He patiently reviewed the tough part with him"
      ],
      "answer": "He patiently reviewed the tough part with him",
      "proof": [
@@ -509,9 +509,9 @@
       "text": "Every afternoon, Shmuel Leib waited for his little cousin at the corner. He held his hand across the busy street. Then he walked him all the way to his door.",
       "q": "What did Shmuel Leib do for his cousin?",
       "choices": [
+       "He waited at the corner, then went home alone",
        "He kept him safe on the way home",
-       "He let him cross the busy street alone",
-       "He waited at the corner, then went home alone"
+       "He let him cross the busy street alone"
       ],
       "answer": "He kept him safe on the way home",
       "proof": [
@@ -544,9 +544,9 @@
       "text": "Baruch was afraid of the water. Hillel could not ride a bike. All summer, each boy helped the other. By the end, Baruch swam across the pool. Hillel rode around the block all by himself.",
       "q": "How did each boy change?",
       "choices": [
-       "Each boy got past the thing he could not do",
        "Only Baruch got better; Hillel still could not ride",
-       "Hillel learned to swim, and Baruch learned to ride"
+       "Hillel learned to swim, and Baruch learned to ride",
+       "Each boy got past the thing he could not do"
       ],
       "answer": "Each boy got past the thing he could not do",
       "proof": [
@@ -575,9 +575,9 @@
     {
      "q": "How did Zeidy change Moshe?",
      "choices": [
+      "Zeidy taught him how to tie his shoes",
       "Zeidy taught him to slow down and be careful",
-      "Zeidy made him hurry even more, so he dropped the screw",
-      "Zeidy gave Moshe a new phone"
+      "Zeidy made him hurry even more, so he dropped the screw"
      ],
      "answer": "Zeidy taught him to slow down and be careful",
      "proof": [
@@ -590,11 +590,11 @@
      "icon": "who"
     },
     {
-     "q": "How did Moshe change Zeidy?",
+     "q": "How did Moshe help Zeidy?",
      "choices": [
       "He gave him a light, so Zeidy can see his work again",
-      "He taught Zeidy how to fix watches with a tiny screw",
-      "He made Zeidy hurry"
+      "He asked Zeidy to slow down, as Zeidy once asked him",
+      "He started fixing the watches in Zeidy's place"
      ],
      "answer": "He gave him a light, so Zeidy can see his work again",
      "proof": [
@@ -624,30 +624,53 @@
   "text": "Ezra liked plans. Before he planted anything, he drew the whole garden on graph paper. His little brother Yitzy liked to plant seeds wherever his hand landed.\n\nOne spring they shared a corner of the yard. Ezra showed Yitzy how to leave space between the seeds, so each plant had room. Yitzy dropped one extra pumpkin seed by the fence, \"just to see.\"\n\nThat fall, Yitzy's rows were neat and full. And the biggest pumpkin on the street grew by the fence. Now Ezra leaves one empty square on every plan, marked \"just to see.\"",
   "asks": [
    {
+    "q": "How were Ezra and Yitzy different at the start?",
+    "choices": [
+     "Both boys planned the garden on graph paper",
+     "Ezra planned every plant; Yitzy planted seeds anywhere",
+     "Yitzy drew the plan, and Ezra planted wherever"
+    ],
+    "answer": "Ezra planned every plant; Yitzy planted seeds anywhere",
+    "proof": [
+     "Before he planted anything, he drew the whole garden on graph paper.",
+     "His little brother Yitzy liked to plant seeds wherever his hand landed."
+    ],
+    "proofAll": true,
+    "partNote": "That shows Ezra. Now find Yitzy.",
+    "slot": "b",
+    "label": "Before",
+    "icon": "what",
+    "pickHint": "",
+    "hint": ""
+   },
+   {
     "q": "How did Ezra change Yitzy?",
     "choices": [
-     "Ezra taught him to space his seeds, and now his rows are neat",
+     "Ezra made Yitzy plant everything on graph paper",
      "Ezra made him stop planting seeds wherever his hand landed",
-     "Ezra planted the pumpkin for him"
+     "Ezra taught him to space his seeds, so his rows are neat"
     ],
-    "answer": "Ezra taught him to space his seeds, and now his rows are neat",
+    "answer": "Ezra taught him to space his seeds, so his rows are neat",
     "proof": [
+     "Ezra showed Yitzy how to leave space between the seeds",
      "Yitzy's rows were neat and full"
     ],
     "pickHint": "",
     "hint": "",
     "slot": "y",
     "label": "Yitzy after",
-    "icon": "who"
+    "icon": "who",
+    "proofAll": true,
+    "partNote": "That is what Ezra did. Now find the result."
    },
    {
     "q": "How did Yitzy change Ezra?",
     "choices": [
-     "Yitzy's surprise pumpkin taught Ezra to leave room for trying things",
-     "Yitzy taught Ezra to draw plans",
-     "Ezra stopped making plans"
+     "Yitzy taught Ezra to plant seeds wherever his hand lands",
+     "Yitzy showed him to leave room for trying things",
+     "Yitzy's pumpkin grew so big that Ezra stopped planning"
     ],
-    "answer": "Yitzy's surprise pumpkin taught Ezra to leave room for trying things",
+    "answer": "Yitzy showed him to leave room for trying things",
     "proof": [
      "Ezra leaves one empty square on every plan"
     ],
@@ -702,7 +725,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths, Ari's help said as a conclusion.",
-   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
+   "tomorrow Q1 proof now shows cause and change; last case and tomorrow get a \"before\" question; silly wrong choices replaced; answer positions varied"
   ],
   "wrongAnswers": [],
   "proofCheck": [
