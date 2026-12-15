@@ -4,22 +4,23 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 7 'Words and language', step 1. He reads a whole library book and fills a word file: what campout, sunrise and fast asleep mean, each proved with the clue words around it. Watch me shows a same-meaning clue and a but clue once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0044",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
   "unit": "Grade 2 · Reading Vocabulary",
   "pathPosition": "Grade 2 reading, path position 210, READ.VOC.L03.04, after READ.VOC.L03.03 Two Words, One Word.",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "READ.VOC.L03.04",
    "title": "Clue Spotter",
    "sourceFile": "src/CoreDataG6.html (listed in src/CoreDataG.js)",
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "whyV2": "Outside audit upgrade: Grade 2 decodable text (at most 20 words a page, 8 a sentence), twins, because scene, review page."
  },
  "skill": {
   "iCan": "I can use clues in the sentence, and the sentences around it, to find what a word means, and prove it with the clue words.",
@@ -71,7 +72,7 @@
    "pic": "g2-camp-cover",
    "alt": "Shmuli, Eli and Dov lie in a glowing orange tent at dusk holding cupcakes, with a lantern hanging above, fireflies in the garden and Hop at the tent door.",
    "title": "Stuck on a word? Hunt for the clue!",
-   "say": "Good readers never skip a hard word. The words around it hide a clue. Read The Backyard Campout and fill Shmuli's word file.",
+   "say": "Stuck on a hard word? The words around it hide a clue. Read the book and fill Shmuli's word file.",
    "button": "Open the book"
   },
   {
@@ -96,63 +97,105 @@
    "alt": "Many jigsaw puzzle pieces spread out on a table."
   },
   {
+   "type": "page",
+   "title": "Quick review from Grade 1",
+   "pic": "g1-cake-p8",
+   "alt": "Zeidy holds up a plate with a piece of the flat cake while he, Shmuli and Abba laugh, with Hop sitting in a flour sack.",
+   "picAfter": true,
+   "text": "Zeidy held up the flat cake. “Ha, ha!” They all giggled.",
+   "ask": {
+    "q": "They all giggled. What does giggle mean?",
+    "choices": [
+     "laugh a little",
+     "cry a little",
+     "lift it up high"
+    ],
+    "answer": "laugh a little",
+    "proof": [
+     "“Ha, ha!”"
+    ],
+    "pickHint": "Look for a sound in the text. What sound do they make?",
+    "hint": "Find the sound word. What do you do when you make that sound?",
+    "showWhy": "Ha, ha is the sound of a laugh. So giggle means laugh a little.",
+    "kind": "review (Grade 1): a clue in the sentence"
+   }
+  },
+  {
    "type": "watch",
    "pic": "t2c-kosel-stones-sunlit",
    "alt": "Huge old stones of the Kosel in bright sun, with small plants growing between them.",
-   "text": "A letter came for Chaim from Yerushalayim. “I touched the Kosel today,” wrote his cousin. “Its stones are ancient, very, very old. The sun was blazing, but the stones felt cool.”",
+   "text": "The Kosel stones are ancient. They are very, very old. The sun was blazing. But the stones felt cool.",
    "say": "Watch me find what two hard words mean.",
    "demo": [
     {
-     "say": "Ancient? I do not skip it. I read the whole sentence.",
-     "mark": "Its stones are ancient,"
+     "say": "Ancient? I do not skip it. I read the next sentence.",
+     "mark": "The Kosel stones are ancient."
     },
     {
      "say": "Clue! Very, very old says the same thing again. So ancient means very old.",
-     "mark": "very, very old."
+     "mark": "They are very, very old."
     },
     {
      "say": "Blazing? Look: but. But flips it to the opposite. The stones felt cool.",
-     "mark": "but the stones felt cool."
+     "mark": "But the stones felt cool."
     },
     {
      "say": "So blazing is the opposite of cool: very hot. Check it: the sun was very hot. It fits!",
-     "mark": "The sun was blazing,"
+     "mark": "The sun was blazing."
     }
    ]
   },
   {
    "type": "page",
    "pic": "g2-camp-c1p1",
-   "text": "On Sunday, Dov came over with a big smile. “I have a plan for you,” he said. “A campout in my backyard!”",
-   "alt": "At Shmuli's front door on a sunny afternoon, Dov with a backpack and rolled sleeping mat tells Shmuli about his campout plan; Shmuli listens, excited, while Hop peeks from a flower pot."
+   "alt": "At Shmuli's front door on a sunny afternoon, Dov with a backpack and rolled sleeping mat tells Shmuli about his campout plan; Shmuli listens, excited, while Hop peeks from a flower pot.",
+   "text": "On Sunday, Dov came over. He had a big smile. “I have a plan,” said Dov."
   },
   {
    "type": "page",
    "pic": "g2-camp-c1p2",
-   "text": "“A real campout?” said Shmuli. “With a tent?” “Yes,” said Dov. “And we will get up to see the sunrise!”",
    "alt": "In a green backyard at sunset, Dov points happily toward the sun while Shmuli, amazed, asks about a real campout; a little turtle sits on a stone nearby.",
+   "text": "“Come to a campout!” said Dov. “We will sleep in a tent outside. We will stay all night!”",
    "ask": {
     "q": "What is a campout? Find the clue.",
     "choices": [
-     "A night of sleeping in a tent outside",
-     "A big party in the shul",
-     "A trip to the store"
+     "a sleepover outdoors",
+     "a plan to stay up all night",
+     "a tent for a backyard"
     ],
-    "answer": "A night of sleeping in a tent outside",
+    "answer": "a sleepover outdoors",
     "proof": [
-     "With a tent?"
+     "We will sleep in a tent outside.",
+     "We will stay all night!”"
     ],
-    "pickHint": "Read what Shmuli asks right after the word campout. What will they sleep in?",
-    "hint": "Tap the words Shmuli asks next. They are the clue.",
+    "pickHint": "Read what Dov says next. Where will they sleep? For how long?",
+    "hint": "Find what Dov says they will do. That is the clue.",
+    "showWhy": "Dov says they will sleep in a tent outside, all night. That is a campout.",
     "slot": "camp",
-    "fill": "tent night"
+    "fill": "tent night",
+    "twin": {
+     "text": "“Come to a cookout!” said Ari. “We will make hot dogs on a grill. We will eat outside.”",
+     "q": "What is a cookout? Find the clue.",
+     "choices": [
+      "a meal made and eaten outdoors",
+      "a grill for hot dogs",
+      "a nap outside"
+     ],
+     "answer": "a meal made and eaten outdoors",
+     "proof": [
+      "We will make hot dogs on a grill.",
+      "We will eat outside.”"
+     ],
+     "hint": "Find what Ari says they will do. That is the clue."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-camp-c1p3",
-   "text": "Shmuli ran inside to pack. He got his flashlight and his sleeping bag. Eli got his blanket. “Can I come too?” he asked.",
    "alt": "In a cozy living room, Shmuli kneels by a blue backpack and packs a flashlight and a green sleeping bag; Eli hugs his checked blanket and asks to come too; Hop peeks from the couch.",
+   "text": "Shmuli ran in to pack. He got his flashlight. He got his sleeping bag.",
+   "picAfter": true,
    "ask": {
     "q": "What did Shmuli get ready for the night?",
     "answer": "his flashlight",
@@ -161,137 +204,285 @@
      "flashlight",
      "sleeping bag"
     ],
-    "hint": "Read what he got when he ran inside."
+    "hint": "Find what he got when he ran in.",
+    "showWhy": "He got his flashlight and his sleeping bag.",
+    "twin": {
+     "text": "Moshe got set for the trip. He got his hat. He got his snack.",
+     "q": "What did Moshe get for the trip?",
+     "answer": "his hat",
+     "also": [
+      "his snack",
+      "hat",
+      "snack"
+     ],
+     "hint": "Find what he got when he got set."
+    }
    }
   },
   {
    "type": "page",
+   "pic": "g2-camp-c1p3",
+   "alt": "In a cozy living room, Shmuli kneels by a blue backpack and packs a flashlight and a green sleeping bag; Eli hugs his checked blanket and asks to come too; Hop peeks from the couch.",
+   "text": "Eli hugged his blanket. “Can I come too?” he asked."
+  },
+  {
+   "type": "page",
    "pic": "g2-camp-c1p4",
-   "text": "“Yes,” said Dov. “Bring Hop!” Abba gave them a box of homemade cupcakes. “For the campsite,” he said with a wink.",
-   "alt": "At the kitchen table, Abba winks and hands the boys a box of homemade cupcakes; Shmuli and Dov cheer and Eli holds Hop."
+   "alt": "At the kitchen table, Abba winks and hands the boys a box of homemade cupcakes; Shmuli and Dov cheer and Eli holds Hop.",
+   "text": "“Yes,” said Dov. “Bring Hop!” Abba gave them cupcakes. “For the campsite,” he said with a wink."
   },
   {
    "type": "page",
    "pic": "g2-camp-c2p1",
-   "text": "The boys set up the tent. Up it went. Then flop! Down it came. Eli was stuck inside. “Help!” he called.",
    "alt": "Eli is stuck giggling under a flopped tent while Dov and Shmuli hold up the poles in the backyard.",
+   "text": "The boys set up the tent. Up it went. Then flop! Down it came.",
+   "picAfter": true,
    "ask": {
     "q": "The tent went flop. What happened to it?",
     "choices": [
      "It fell down.",
-     "It flew away.",
-     "It got wet."
+     "It went up high.",
+     "The boys set it up."
     ],
     "answer": "It fell down.",
     "proof": [
      "Down it came."
     ],
-    "pickHint": "Read the words right after flop.",
-    "hint": "Tap the words right after flop. They tell what flop means."
+    "pickHint": "Flop is a sound word. Read what the tent did right after it.",
+    "hint": "Read what happens right after flop.",
+    "showWhy": "Up it went. Then flop! Down it came. So the tent fell down.",
+    "twin": {
+     "text": "Ari stacked the blocks. Up they went. Then crash! Down they fell.",
+     "q": "The blocks went crash. What happened to them?",
+     "choices": [
+      "They hit the floor.",
+      "They went up high.",
+      "Ari stacked them up."
+     ],
+     "answer": "They hit the floor.",
+     "proof": [
+      "Down they fell."
+     ],
+     "hint": "Crash is a sound word. Read what happened right after it."
+    }
    }
   },
   {
    "type": "page",
+   "pic": "g2-camp-c2p1",
+   "alt": "Eli is stuck giggling under a flopped tent while Dov and Shmuli hold up the poles in the backyard.",
+   "text": "Eli was stuck inside. “Help!” he called. They set it up again."
+  },
+  {
+   "type": "page",
    "pic": "g2-camp-c2p2",
-   "text": "They set it up again. Flop! Down it came again. This time Hop was stuck inside. Dov’s Abba came out to help.",
-   "alt": "The tent has flopped again with Hop hidden under it, as Dov's Abba hurries over smiling to help, while Dov, Shmuli and Pickle watch."
+   "alt": "The tent has flopped again with Hop hidden under it, as Dov's Abba hurries over smiling to help, while Dov, Shmuli and Pickle watch.",
+   "text": "Flop! Down it came again. Now Hop was stuck inside. Dov's Abba came out to help."
   },
   {
    "type": "page",
    "pic": "g2-camp-c2p3",
-   "text": "At last the tent stood up. The boys went inside. They ate cupcakes inside the tent. Hop ate the bits that fell.",
-   "alt": "Inside the glowing tent at dusk, Dov, Eli and Shmuli sit on a plaid blanket laughing and eating cupcakes by flashlight; Hop nibbles the crumbs; a little turtle sits on the blanket."
+   "alt": "Dov, Eli and Shmuli laugh and eat cupcakes inside the glowing tent, with Hop beside them.",
+   "text": "At last the tent stood up. The boys went inside. They ate cupcakes. Hop ate the bits that fell."
   },
   {
    "type": "page",
    "pic": "g2-camp-c2p4",
-   "text": "“At sunrise, we get up,” said Dov. “No matter what!” “No matter what!” said Shmuli. Eli was fast asleep.",
    "alt": "At night in the tent, Dov and Shmuli shake hands on waking at sunrise while Eli sleeps under a plaid quilt, with Hop, Pickle and a glowing flashlight beside him.",
+   "text": "“At sunrise, we get up,” said Dov. “No matter what!” “No matter what!” said Shmuli. Eli was fast asleep.",
    "ask": {
-    "q": "Dov says, No matter what! What does he mean?",
+    "q": "Dov says, “No matter what!” What does he mean?",
     "choices": [
-     "We will get up, even if we are sleepy.",
-     "We do not care about the sun.",
-     "We will stay up all night."
+     "We will get up, for sure.",
+     "We will get up if Eli does.",
+     "We do not care about sunrise."
     ],
-    "answer": "We will get up, even if we are sleepy.",
+    "answer": "We will get up, for sure.",
     "proof": [
-     "At sunrise, we get up,"
+     "“At sunrise, we get up,” said Dov."
     ],
-    "pickHint": "What does Dov say they will do at sunrise?",
-    "hint": "Tap what Dov says they will do. No matter what goes with it."
+    "pickHint": "What does Dov say they will do? No matter what goes with that.",
+    "hint": "Find Dov's plan. Then think: will anything stop it?",
+    "showWhy": "Dov's plan is to get up at sunrise. No matter what means nothing will stop them.",
+    "twin": {
+     "text": "“We will finish the puzzle,” said Gedalya. “No matter what!”",
+     "q": "Gedalya says, “No matter what!” What does he mean?",
+     "choices": [
+      "We will finish it, for sure.",
+      "We will finish it if it is easy.",
+      "We do not care about the puzzle."
+     ],
+     "answer": "We will finish it, for sure.",
+     "proof": [
+      "“We will finish the puzzle,” said Gedalya."
+     ],
+     "hint": "Find Gedalya's plan. Then think: will anything stop it?"
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-camp-c3p1",
-   "text": "It was still dark. Thump, thump, thump. Hop was thumping his foot on Shmuli’s sleeping bag. Shmuli sat up.",
    "alt": "Shmuli, sleepy in a striped shirt, rubs his eyes in the tent as Hop pats his arm and a lantern glows.",
+   "text": "It was still dark. Thump, thump, thump! Hop was thumping his foot. Shmuli sat up.",
    "ask": {
     "q": "Hop was thumping. What was he doing?",
     "choices": [
-     "Hitting his foot down hard",
-     "Eating a cupcake",
-     "Sleeping quietly"
+     "banging his foot down",
+     "sitting up in the dark",
+     "sleeping in the dark"
     ],
-    "answer": "Hitting his foot down hard",
+    "answer": "banging his foot down",
     "proof": [
-     "Thump, thump, thump.",
-     "his foot"
+     "Thump, thump, thump!",
+     "Hop was thumping his foot."
     ],
     "pickHint": "Listen to the sound words. What part of Hop made them?",
-    "hint": "Tap the sound words, or what Hop was using."
+    "hint": "Find the sound words. Then find what Hop used to make them.",
+    "showWhy": "Thump is a loud sound. Hop made it with his foot. So he banged his foot down.",
+    "twin": {
+     "text": "It was late. Bang, bang, bang! Yaakov was pounding on the door.",
+     "q": "Yaakov was pounding. What was he doing?",
+     "choices": [
+      "hitting the door hard",
+      "sitting by the door",
+      "sleeping late"
+     ],
+     "answer": "hitting the door hard",
+     "proof": [
+      "Bang, bang, bang!",
+      "Yaakov was pounding on the door."
+     ],
+     "hint": "Find the sound words. Then find what Yaakov hit."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-camp-c3p2",
-   "text": "“Dov! Wake up!” he said. “It is time!” The boys crept outside. The sky was pink and gold.",
-   "alt": "Dov and Shmuli tiptoe out of the tent at sunrise toward a hillside village, with Hop peeking out of the tent."
+   "alt": "Dov and Shmuli tiptoe out of the tent at sunrise toward a hillside village, with Hop peeking out of the tent.",
+   "text": "“Dov! Wake up!” said Shmuli. “It is time!” The boys crept out. The sky was pink and gold."
   },
   {
    "type": "page",
    "pic": "g2-camp-c3p3",
-   "text": "The sun came up over the rooftops. It was the best sunrise ever. The boys sat and did not say a thing.",
    "alt": "Shmuli and Dov sit on a hill and watch the sun rise over red-roofed houses while Hop peeks from behind a rock.",
+   "text": "The sun came up over the rooftops. It was the best sunrise ever. The boys sat still.",
+   "picAfter": true,
    "ask": {
     "q": "What is a sunrise? Find the clue.",
     "choices": [
-     "The time the sun comes up",
-     "The time the sun goes down",
-     "A pink and gold tent"
+     "the time the sun comes up",
+     "the time the sun goes down",
+     "the sky over the rooftops"
     ],
-    "answer": "The time the sun comes up",
+    "answer": "the time the sun comes up",
     "proof": [
      "The sun came up over the rooftops."
     ],
     "pickHint": "Read the sentence just before the word sunrise.",
-    "hint": "Tap the sentence right before sunrise. It tells what happened.",
+    "hint": "Find what the sun did, right before the word sunrise.",
+    "showWhy": "The sun came up. That was the sunrise. So a sunrise is when the sun comes up.",
     "slot": "sun",
-    "fill": "sun comes up"
+    "fill": "sun comes up",
+    "twin": {
+     "text": "The sun went down behind the hill. It was a big, red sunset.",
+     "q": "What is a sunset? Find the clue.",
+     "choices": [
+      "the time the sun goes down",
+      "the time the sun comes up",
+      "the top of the hill"
+     ],
+     "answer": "the time the sun goes down",
+     "proof": [
+      "The sun went down behind the hill."
+     ],
+     "hint": "Find what the sun did, right before the word sunset."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-camp-c3p4",
-   "text": "Then they saw the tent shake. Zzz. Zzz. Eli was still asleep, with Hop on his chest. Shmuli smiled. “We will tell him all about it.”",
    "alt": "Dov and Shmuli look fondly at Eli, who sleeps in the tent cuddling Hop under a quilt, with a lantern glowing above him.",
+   "text": "Eli was still fast asleep. Hop's thumps did not wake him. The sun did not wake him!",
+   "picAfter": true,
    "ask": {
-    "q": "Eli was fast asleep. Does that mean he fell asleep quickly, or slept very deeply?",
+    "q": "Eli was fast asleep. What does fast asleep mean here?",
     "choices": [
-     "He slept very deeply.",
-     "He fell asleep quickly.",
-     "He was running in his sleep."
+     "in a deep sleep",
+     "falling asleep in a rush",
+     "waking up at a thump"
     ],
-    "answer": "He slept very deeply.",
+    "answer": "in a deep sleep",
     "proof": [
-     "Eli was still asleep, with Hop on his chest."
+     "Hop's thumps did not wake him.",
+     "The sun did not wake him!"
     ],
-    "pickHint": "Read on. Hop thumped, the boys went out, and the sun came up. Did Eli wake up?",
-    "hint": "Tap the words that show Eli is still sleeping, even now.",
+    "pickHint": "Fast can mean quick. But read on. Did Eli wake up?",
+    "hint": "Find what the thumps did, and what the sun did.",
+    "showWhy": "The thumps and the sun did not wake Eli. So fast asleep means in a deep sleep.",
     "slot": "fast",
-    "fill": "sleeps deeply"
+    "fill": "deep sleep",
+    "twin": {
+     "text": "Baby Moshe was fast asleep. The dog barked. The bell rang. Moshe did not wake up!",
+     "q": "Moshe was fast asleep. What does fast asleep mean here?",
+     "choices": [
+      "in a deep sleep",
+      "falling asleep in a rush",
+      "waking up at a bark"
+     ],
+     "answer": "in a deep sleep",
+     "proof": [
+      "Moshe did not wake up!"
+     ],
+     "hint": "Fast can mean quick. But read on. Did Moshe wake up?"
+    }
    }
+  },
+  {
+   "type": "page",
+   "pic": "g2-camp-c3p4",
+   "alt": "Dov and Shmuli look fondly at Eli, who sleeps in the tent cuddling Hop under a quilt, with a lantern glowing above him.",
+   "text": "Shmuli smiled at Dov. “We will tell him all about it!”"
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "g2-camp-c3p4",
+   "alt": "Dov and Shmuli look fondly at Eli, who sleeps in the tent cuddling Hop under a quilt, with a lantern glowing above him.",
+   "q": "What does fast asleep mean? Say it with proof.",
+   "answers": [
+    {
+     "t": "In a deep sleep",
+     "ok": true
+    },
+    {
+     "t": "Falling asleep in a rush",
+     "why": "Fast can mean quick. But read on: nothing woke Eli."
+    },
+    {
+     "t": "Awake and ready for sunrise",
+     "why": "Eli did not wake up for the sunrise."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "The sun did not wake him!",
+     "ok": true,
+     "why": "Even the sun did not wake him. That is a deep sleep."
+    },
+    {
+     "t": "The boys crept out.",
+     "why": "That tells what Shmuli and Dov did."
+    },
+    {
+     "t": "Thump, thump, thump!",
+     "why": "That is Hop's sound, not how Eli slept."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -305,43 +496,90 @@
    "title": "New story: Erev Shabbos at the market",
    "pic": "farmers-market-vegetable-stand",
    "alt": "Fresh garlic, beets, carrots and other vegetables in wooden crates at a market stand.",
-   "text": "On Friday, Avraham went to the market. It was noisy, but the shul was silent. Avraham picked a huge watermelon. It was so big he could hardly lift it. Abba laughed.",
+   "text": "The market was noisy. But the shul was silent. Avraham got a huge melon. He could not lift it!",
    "asks": [
     {
      "q": "What does silent mean?",
      "choices": [
-      "Very quiet",
-      "Very loud",
-      "Very big"
+      "very quiet",
+      "noisy, like the market",
+      "big, like the melon"
      ],
-     "answer": "Very quiet",
+     "answer": "very quiet",
      "proof": [
-      "noisy, but the shul was silent."
+      [
+       "The market was noisy."
+      ],
+      [
+       "But the shul was silent."
+      ]
      ],
-     "pickHint": "Find but. It flips it. What is the opposite of noisy?",
-     "hint": "Tap the words with but. They hold the clue.",
+     "proofAll": true,
+     "partNote": "Good. Now find the word that flips it.",
+     "pickHint": "Find the word but. It flips to the opposite. What is the opposite of noisy?",
+     "hint": "Find the word that flips it. Then find what it flips.",
+     "showWhy": "The market was noisy. But flips it. So the shul was the opposite: very quiet.",
      "slot": "silent",
      "icon": "what",
-     "label": "silent:"
+     "label": "silent:",
+     "twin": {
+      "text": "The day was hot. But the cellar was chilly.",
+      "q": "What does chilly mean?",
+      "choices": [
+       "a bit cold",
+       "hot, like the day",
+       "dark, like a cellar"
+      ],
+      "answer": "a bit cold",
+      "proof": [
+       [
+        "The day was hot."
+       ],
+       [
+        "But the cellar was chilly."
+       ]
+      ],
+      "proofAll": true,
+      "partNote": "Good. Now find the word that flips it.",
+      "hint": "Find the word that flips it. Then find what it flips."
+     }
     },
     {
      "q": "What does huge mean?",
      "choices": [
-      "Very big",
-      "Very small",
-      "Very sweet"
+      "very big",
+      "very quiet",
+      "very noisy"
      ],
-     "answer": "Very big",
+     "answer": "very big",
      "proof": [
-      "It was so big he could hardly lift it."
+      "He could not lift it!"
      ],
-     "pickHint": "Read the words right after watermelon.",
-     "hint": "Tap the words that say the same thing in other words.",
+     "pickHint": "Read the next sentence. Why could he not lift the melon?",
+     "hint": "Find what Avraham could not do with the melon.",
+     "showWhy": "He could not lift the melon. So it was very big. Huge means very big.",
      "slot": "huge",
      "icon": "glass",
-     "label": "huge:"
+     "label": "huge:",
+     "twin": {
+      "text": "Zev found a teeny shell. It fit on his fingertip!",
+      "q": "What does teeny mean?",
+      "choices": [
+       "very small",
+       "very big",
+       "very round"
+      ],
+      "answer": "very small",
+      "proof": [
+       "It fit on his fingertip!"
+      ],
+      "hint": "Find where the shell fit. Is that a big spot?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -350,19 +588,19 @@
    "pic": "t2c-tidy-bedroom-desk",
    "alt": "A neat bedroom: a made bed, a desk and a bookshelf, with nothing on the floor.",
    "picAfter": true,
-   "text": "Eli made his bed and put away every toy. His side was tidy, but Shmuli's side was messy. That night, Eli was drowsy. He was so sleepy that he yawned at supper.",
+   "text": "Eli put away his toys. His side was tidy. But Shmuli's was messy. Eli was drowsy. He yawned and yawned.",
    "asks": [
     {
      "q": "What does tidy mean?",
      "choices": [
-      "Neat and clean",
-      "Messy",
-      "Sleepy"
+      "neat, with no mess",
+      "messy, like Shmuli's",
+      "sleepy, like Eli"
      ],
-     "answer": "Neat and clean",
+     "answer": "neat, with no mess",
      "proof": [
-      "tidy, but Shmuli’s side was messy.",
-      "put away every toy."
+      "Eli put away his toys.",
+      "But Shmuli's was messy."
      ],
      "slot": "tidy",
      "icon": "what",
@@ -371,13 +609,13 @@
     {
      "q": "What does drowsy mean?",
      "choices": [
-      "Very sleepy",
-      "Very hungry",
-      "Very happy"
+      "sleepy",
+      "neat and tidy",
+      "full of toys"
      ],
-     "answer": "Very sleepy",
+     "answer": "sleepy",
      "proof": [
-      "He was so sleepy that he yawned at supper."
+      "He yawned and yawned."
      ],
      "slot": "drowsy",
      "icon": "glass",
@@ -398,18 +636,18 @@
   "pic": "bakery-bread-shelves",
   "alt": "Wooden bakery shelves full of fresh loaves and rolls.",
   "picAfter": true,
-  "text": "The bakery was crowded, but the street was empty. Dovi waited in line a long time. At last he got his challah. It was enormous. It was as long as his arm.",
+  "text": "The bakery was crowded. But the street was empty. His challah was enormous. It was as long as his arm!",
   "asks": [
    {
     "q": "What does crowded mean?",
     "choices": [
-     "Full of people",
-     "Empty",
-     "Very cold"
+     "full of people",
+     "empty, like the street",
+     "long, like his arm"
     ],
-    "answer": "Full of people",
+    "answer": "full of people",
     "proof": [
-     "crowded, but the street was empty."
+     "But the street was empty."
     ],
     "slot": "crowded",
     "icon": "what",
@@ -418,13 +656,13 @@
    {
     "q": "What does enormous mean?",
     "choices": [
-     "Very big",
-     "Very small",
-     "Very soft"
+     "very big",
+     "empty",
+     "full of people"
     ],
-    "answer": "Very big",
+    "answer": "very big",
     "proof": [
-     "It was as long as his arm."
+     "It was as long as his arm!"
     ],
     "slot": "enormous",
     "icon": "glass",
@@ -433,7 +671,7 @@
   ]
  },
  "pictures": {
-  "note": "Every screen has a picture. From the school art library: the book's own pictures (g2-camp-*, also on the done screen), Shmuli's cast card on the solved screen, puzzle pieces on the tip, and the market stand for the new story. New Pixabay photos (added to the library): the Kosel stones in the sun for Watch me, and a tidy bedroom for the last story (shown after he answers). Nothing to order.",
+  "note": "Every screen has a picture. From the school art library: the book's own pictures (g2-camp-*, also on the done screen), Shmuli's cast card on the solved screen, puzzle pieces on the tip, and the market stand for the new story. New Pixabay photos (added to the library): the Kosel stones in the sun for Watch me, and a tidy bedroom for the last story (shown after he answers). Nothing to order. v2: the Quick review page uses g1-cake-p8 (library, Grade 1 book), shown after he answers; split pages repeat their chapter picture; pictures that show an answer (the flashlight, the flopped tent, the sunrise, Eli asleep) now show after he answers.",
   "orders": []
  },
  "credits": [
@@ -460,6 +698,15 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026 (v2): every book page cut to at most 20 words and 8 a sentence, in simple words; long pages split (the packing, the tent flop, the tent ending); split pages repeat their picture.",
+   "v2: each clue now sits on the same page as its word: campout (sleep in a tent outside, all night) and fast asleep (the thumps and the sun did not wake him).",
+   "v2: Quick review from Grade 1 (Zeidy's flat cake: what giggle means, from Ha, ha!), picture after he answers.",
+   "v2: twins on all 9 practice asks (cookout, Moshe's trip, crash, Gedalya's puzzle, Yaakov's pounding, sunset, Baby Moshe, chilly cellar, teeny shell); two twins scenes.",
+   "v2: a because scene (what fast asleep means, with 'The sun did not wake him!').",
+   "v2: Watch me cut to 19 words (ancient, blazing); hook cut to 20 words.",
+   "v2: wrong choices now about things on their own page; right choices said as conclusions, never copied from the proof; the new story, last story and tomorrow cut to 20 words."
+  ]
  }
 }

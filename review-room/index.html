@@ -222,7 +222,7 @@ button.tile.e{cursor:pointer;min-height:44px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
-let ROOM=null;
+let ROOM=null,STATUS=null; // STATUS: lessons/status.json from build-kit/check-all.js. Only the checks can say ready (STOP-THE-FAILS rule 1).
 function jobHref(job){if(INDEX.find(x=>x.job===job))return '#'+job;const u=ROOM&&ROOM.links&&ROOM.links[job];return u?u+'#'+job:'#'+job}
 function jobReady(job){return !!(INDEX.find(x=>x.job===job)||(ROOM&&ROOM.links&&ROOM.links[job]))}
 let PLAN=null,LADDERS=[],INDEX=[],LESSON={},cur=null,tab='play',P=null,db=null,user=null,me=null,reviews=[],unsub=null;
@@ -234,7 +234,7 @@ function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSy
 /* ---------- routing ---------- */
 async function route(){
   const h=decodeURIComponent(location.hash.slice(1));
-  if(!INDEX.length){try{INDEX=await (await fetch('lessons/index.json')).json();try{LADDERS=await (await fetch('lessons/ladders.json')).json()}catch(e){LADDERS=[]}try{PLAN=await (await fetch('lessons/plan.json')).json()}catch(e){PLAN=null}try{ROOM=await (await fetch('room.json')).json()}catch(e){ROOM=null}}catch(e){$('#view').innerHTML='<main class="wrap"><p>The lesson list did not load. Reload the page.</p></main>';return}}
+  if(!INDEX.length){try{INDEX=await (await fetch('lessons/index.json')).json();try{LADDERS=await (await fetch('lessons/ladders.json')).json()}catch(e){LADDERS=[]}try{PLAN=await (await fetch('lessons/plan.json')).json()}catch(e){PLAN=null}try{ROOM=await (await fetch('room.json')).json()}catch(e){ROOM=null}try{STATUS=await (await fetch('lessons/status.json')).json()}catch(e){STATUS=null}INDEX.forEach(x=>{const r=STATUS&&STATUS.lessons.find(l=>l.job===x.job);x.lessonStatus=r&&r.shown==='PREVIEW READY'&&String(r.version)===String(x.version)?'PREVIEW READY':'DRAFT, not reviewed'})}catch(e){$('#view').innerHTML='<main class="wrap"><p>The lesson list did not load. Reload the page.</p></main>';return}}
   const item=INDEX.find(x=>x.job.toLowerCase()===h.toLowerCase().replace(/-(play|audit|compare|changes|review)$/,''));
   if(!item){cur=null;home();return}
   const m=h.match(/-(play|audit|compare|changes|review)$/);tab=m?m[1]:'play';
@@ -272,6 +272,7 @@ function home(){
         <span class="go">Open</span>
       </a>`).join('')}</div>
     <p class="note" style="margin-top:24px">The rules every lesson must pass are in the school's “2.0 Entry Standard” (Drive folder “Tashbar 1.0 → 2.0 Transfer”).</p>
+    ${STATUS&&(!ROOM||ROOM.id==='home')?`<section class="ladder"><h2 style="margin:0 0 4px">Every lesson's status</h2><p class="note" style="margin:0 0 12px">From the checker run on ${esc(String(STATUS.checked).slice(0,10))}: ${STATUS.ready} ready, ${STATUS.drafts} drafts. Ready means 0 checker fails, a fresh review of this version, and a full play at laptop and phone size.</p><ol class="steps2">${STATUS.lessons.map(l=>`<li><span><b>${esc(l.job)}</b> ${esc(l.title)}<span class="meta">v${esc(String(l.version))} · ${l.fails} checker fail${l.fails===1?'':'s'}${l.fails?' ('+esc(l.failRules.join(', '))+')':''} · reviewed: ${l.reviewed} · played: ${l.played} · <b>${esc(l.shown)}</b></span></span></li>`).join('')}</ol></section>`:''}
   </main>`;
 }
 

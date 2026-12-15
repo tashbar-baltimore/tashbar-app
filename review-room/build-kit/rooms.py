@@ -45,7 +45,7 @@ for r in cfg['rooms']:
     live = set(r.get('live', [])) if r['id'] != 'home' else {e['job'] for e in index if room_of(e['job']) == 'home'}
     mine = [e for e in index if room_of(e['job']) == r['id'] and e['job'] in live]
     json.dump(mine, open(d + '/lessons/index.json', 'w'), indent=1, ensure_ascii=False)
-    for f in ('ladders.json', 'plan.json'): shutil.copy(f'{M}/lessons/{f}', d + '/lessons')
+    for f in ('ladders.json', 'plan.json', 'status.json'): shutil.copy(f'{M}/lessons/{f}', d + '/lessons')
     json.dump({'id': r['id'], 'name': 'Tashbar Review Rooms', 'links': links,
                'rooms': [{k: x[k] for k in ('id', 'name', 'strand', 'grades', 'url')} for x in cfg['rooms']]},
               open(d + '/room.json', 'w'), indent=1, ensure_ascii=False)

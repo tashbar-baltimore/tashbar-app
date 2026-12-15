@@ -152,9 +152,44 @@ if (artDir) {
   // the right choice must not be the longest most of the time
   const ch = qs.filter(q => q.a.choices && !q.twin);
   const longest = ch.filter(({ a }) => a.choices.every(c => c === a.answer || c.length < a.answer.length));
-  if (ch.length >= 4 && longest.length > ch.length / 2) add('FAIL', 'audit-longest', `The right choice is the longest in ${longest.length} of ${ch.length} questions. Balance the lengths.`);
+  if (ch.length >= 4 && longest.length > ch.length / 3) add('FAIL', 'audit-longest', `The right choice is the longest in ${longest.length} of ${ch.length} questions (at most a third may). Balance the lengths.`);
   if (!/DRAFT|review/i.test(String(L.meta.status || ''))) add('WARN', 'audit-status', `Status is "${L.meta.status}". New and changed lessons are "DRAFT, not reviewed" until a fresh reviewer scores them.`);
 }
+
+// 4c. STOP THE FAILS (HoS, 15 Dec 2026): empty clicks, proof check, and only the checks can say ready
+{
+  const textOf = s => [s.text, ...[s.ask, ...(s.asks || [])].filter(Boolean).map(a => a.twin && a.twin.text)];
+  const lessonWords = new Set([...S, ...ND].flatMap(textOf).filter(Boolean).flatMap(t => toks(t).map(norm)).filter(w => w.length > 2 && !STOP.has(w)).map(stem));
+  const content = c => toks(String(c)).map(norm).filter(w => w.length > 2 && !STOP.has(w)).map(stem);
+  const empty = c => { const cw = content(c); return cw.length > 0 && !cw.some(w => lessonWords.has(w)); };
+  qs.filter(q => Array.isArray(q.a.choices)).forEach(({ a }) => {
+    const bad = a.choices.filter(c => typeof c === 'string' && c !== a.answer && empty(c));
+    if (bad.length >= 2) add('FAIL', 'empty-clicks', `"${a.q}": both wrong choices use no word from the lesson's texts (${bad.map(c => '"' + c + '"').join(', ')}). A wrong choice must be a real mistake a reader could make.`);
+    else if (bad.length === 1) add('WARN', 'empty-clicks', `"${a.q}": the wrong choice "${bad[0]}" uses no word from the lesson's texts.`);
+  });
+}
+const M_ = L.meta || {}, G_ = L.gates || {}, SC_ = G_.scores || G_;
+const gateKeys = Object.keys(SC_).filter(k => /^g\d+/.test(k));
+const scoredNow = G_.scoredVersion != null && String(G_.scoredVersion) === String(M_.version);
+const choiceQs = qs.filter(q => Array.isArray(q.a.choices));
+const pcList = Array.isArray(G_.proofCheck) ? G_.proofCheck : G_.proofCheck ? Object.entries(G_.proofCheck).map(([q, ok]) => ({ q, ok })) : null;
+const isYes = v => /^yes$/i.test(String(typeof v === 'object' && v ? v.ok : v).trim());
+let proofOk = false;
+if (scoredNow) {
+  if (!pcList) add('FAIL', 'proof-check', 'Reviewed, but gates.proofCheck is missing: the reviewer answers for each question "Does the proof sentence alone show the answer is right?" (yes or no).');
+  else {
+    const no = pcList.filter(x => !isYes(x)), have = new Set(pcList.map(x => x.q)), miss = choiceQs.filter(q => !have.has(q.a.q));
+    if (no.length) add('FAIL', 'proof-check', `${no.length} question(s) got "no" on the proof check: ${no.slice(0, 3).map(x => '"' + x.q + '"').join(', ')}. Fix them, then score again.`);
+    if (miss.length) add('FAIL', 'proof-check', `${miss.length} pick-and-prove question(s) have no proof-check answer: ${miss.slice(0, 3).map(q => '"' + q.a.q + '"').join(', ')}.`);
+    proofOk = !no.length && !miss.length;
+  }
+}
+const reviewed = scoredNow && gateKeys.length >= 9 && gateKeys.every(k => +SC_[k] >= 3) && !(G_.wrongAnswers || []).length && proofOk;
+const played = M_.playedVersion != null && String(M_.playedVersion) === String(M_.version) && !!M_.playedBy && !!M_.playedDate;
+const checksPass = !results.some(r => r.level === 'FAIL');
+const ready = checksPass && reviewed && played;
+const shown = ready ? 'PREVIEW READY' : 'DRAFT, not reviewed';
+if (/ready/i.test(String(M_.status || '')) && !ready) add('FAIL', 'status', `meta.status says "${M_.status}" but ${[!checksPass && 'the checks fail', !reviewed && 'no fresh review of version ' + M_.version + ' (all gates 3+, no wrong answers, proof check all yes)', !played && 'no play record for version ' + M_.version + ' (playedVersion, playedBy, playedDate)'].filter(Boolean).join('; ')}. Only the checks can say ready: set it to "DRAFT, not reviewed".`);
 
 // 5. Time
 const minutes = g ? Math.round(reading / g.wpm + qs.length * 0.4 + 3) : 0;
@@ -165,9 +200,9 @@ const all = JSON.stringify(S) + JSON.stringify(ND);
 if (/[A-Z][a-z]+ [A-Z][a-z]+ (Elementary|School)\b|@|https?:\/\//.test(all.replace(/"(pic|alt|order|source)":"[^"]*"/g, ''))) add('WARN', 'safety', 'Lesson text has an email, link or school name. Check it.');
 
 const fails = results.filter(r => r.level === 'FAIL').length;
-if (args.includes('--json')) console.log(JSON.stringify({ file, pass: !fails, reading, minutes, results }, null, 1));
+if (args.includes('--json')) console.log(JSON.stringify({ file, pass: !fails, reading, minutes, status: { version: M_.version, checksPass, reviewed, scoredNow, proofOk, played, shown }, results }, null, 1));
 else {
-  console.log(`${path.basename(file)}: ${fails ? 'NOT READY' : 'PASSES the machine checks'} (${reading} words, about ${minutes} minutes)`);
+  console.log(`${path.basename(file)}: ${fails ? 'NOT READY' : 'PASSES the machine checks'} (${reading} words, about ${minutes} minutes). Shown as: ${shown}`);
   results.forEach(r => console.log(`  ${r.level.padEnd(4)} ${r.rule}: ${r.msg}`));
   if (!fails) console.log('  Next: a person reviews it in the Review Room. This check never clears a lesson.');
 }
