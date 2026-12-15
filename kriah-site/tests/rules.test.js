@@ -60,6 +60,24 @@ let failed = 0; const t = async (name, p) => { try { await p; console.log('ok  '
   await t('the tutor can step away', assertSucceeds(T.doc('boys/b1').update({guardians:['parent']})));
   await t('then he no longer sees him', assertFails(T.doc('boys/b1').get()));
   await t('the parent deletes the share code', assertSucceeds(P.doc('shareCodes/SHARE1').delete()));
+  // schools: a principal sees the classes linked to his school, and their boys; nothing else
+  const H = as('head');
+  await t('a principal makes a school and its code', assertSucceeds(H.runTransaction(async tr=>{ tr.set(H.doc('schools/s1'), {name:'Tashbar', heads:['head'], code:'SCHOOL'}); tr.set(H.doc('schoolCodes/SCHOOL'), {schoolId:'s1', schoolName:'Tashbar', owner:'head'}); })));
+  await t('nobody can take over a school with a fake code', assertFails(X.runTransaction(async tr=>{ tr.set(X.doc('schoolCodes/FAKE00'), {schoolId:'s1', schoolName:'Tashbar', owner:'stranger'}); })));
+  await t('school codes cannot be listed', assertFails(X.collection('schoolCodes').get()));
+  await t('the principal cannot see a class before it is linked', assertFails(H.doc('classes/c1').get()));
+  await t('the principal cannot see its boys before it is linked', assertFails(H.collection('boys').where('classId','==','c1').get()));
+  await t('a rebbe cannot link with a wrong code', assertFails(R.doc('classes/c1').update({schoolId:'s1', schoolCode:'WRONG0', schoolName:'Tashbar'})));
+  await t('a rebbe cannot fake the school name', assertFails(R.doc('classes/c1').update({schoolId:'s1', schoolCode:'SCHOOL', schoolName:'Other'})));
+  await t('a stranger cannot link a class', assertFails(X.doc('classes/c1').update({schoolId:'s1', schoolCode:'SCHOOL', schoolName:'Tashbar'})));
+  await t('the rebbe links his class to the school', assertSucceeds(R.doc('classes/c1').update({schoolId:'s1', schoolCode:'SCHOOL', schoolName:'Tashbar'})));
+  await t('the principal sees the linked class', assertSucceeds(H.collection('classes').where('schoolId','==','s1').get()));
+  await t('the principal sees its boys', assertSucceeds(H.collection('boys').where('classId','==','c1').get()));
+  await t('the principal cannot read a boy\'s practice', assertFails(H.doc('boys/b1/state/main').get()));
+  await t('the principal cannot change a boy', assertFails(H.doc('boys/b1').update({summary:null})));
+  await t('a stranger cannot read the school', assertFails(X.doc('schools/s1').get()));
+  await t('the rebbe unlinks his class', assertSucceeds(R.doc('classes/c1').update({schoolId:null, schoolCode:null, schoolName:null})));
+  await t('then the principal no longer sees it', assertFails(H.doc('classes/c1').get()));
   await t('parent leaves the class', assertSucceeds(P.doc('boys/b1').update({classId:null, classCode:null, className:null})));
   await t('rebbe no longer sees him', assertFails(R.doc('boys/b1').get()));
   await t('parent removes his boy', assertSucceeds(P.doc('boys/b1/state/main').delete().then(()=>P.doc('boys/b1').delete())));

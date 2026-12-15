@@ -24,6 +24,8 @@ const crown = n => { const i=Math.max(0,RANKS.findIndex(r=>r.name===n));
   return `<span class="rank" title="Rank ${i+1} of ${RANKS.length}">&#9819; ${esc(n)} <span class="pips" aria-label="rank ${i+1} of ${RANKS.length}">${RANKS.map((r,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span><small>${i+1} of ${RANKS.length}</small></span>`; };
 
 /* ---- saving: practice is saved a moment after each tap, and at once at the end ---- */
+function moveOf(K){ const W=K.S.weeks||{}, ks=Object.keys(W).map(Number).sort((a,b)=>a-b); if(ks.length<2) return 'new';
+  const last=ks[ks.length-1], from=ks.find(k=>k>=last-3); return (W[last].steps>W[from].steps || W[last].solid-W[from].solid>=5) ? 'moving' : 'steady'; }
 function summaryOf(K){
   const H = K.holes(), st = id => K.status(id), tried = K.BANK.filter(i=>K.S.items[i.id]&&K.S.items[i.id].h.length);
   const cur = STEPS.find(sp=>!K.stepDone(sp.id));
@@ -33,7 +35,9 @@ function summaryOf(K){
     step: cur ? cur.name : 'All steps done', stepId: cur ? cur.id : null,
     g: tried.filter(i=>['FAST','KEPT'].includes(st(i.id))).length, y: tried.filter(i=>st(i.id)==='RIGHT').length,
     r: tried.filter(i=>st(i.id)==='LEARNING').length, sessions: K.S.sessions||0, best: K.S.best||0,
-    checkup: !!K.S.checkupDone, day: today(), rank: rankOf(K).name };
+    checkup: !!K.S.checkupDone, day: today(), rank: rankOf(K).name,
+    // for the principal's page: signs worth checking, and whether he is moving (from the weekly snapshots)
+    signs: window.KriahReport ? window.KriahReport.signs(K, today()).map(x=>x.t) : [], move: moveOf(K) };
 }
 function save(now){
   if(!BID || !K) return; clearTimeout(saveT);
@@ -293,7 +297,7 @@ function signIn(){ BID = null; K = null;
 }
 
 async function boysPage(){ BID = null; K = null; RUN = null;
-  const [boys, classes] = await Promise.all([Store.boys(), Store.classes()]);
+  const [boys, classes, schools] = await Promise.all([Store.boys(), Store.classes(), Store.schools()]);
   app.innerHTML = `<section class="panel"><h2>${boys.length ? 'Who is reading today?' : 'Add your son'}</h2>
    <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${b.summary&&b.summary.rank?crown(b.summary.rank):''}<br><span class="muted">${b.summary ? esc(b.summary.top[0] ? 'Working on: '+b.summary.top[0].t : 'Now learning: '+b.summary.step) : 'Start with the checkup'}</span></div>
      ${dots(b.summary)}<button class="gold" data-boy="${esc(b.id)}">Start</button></div>`).join('')}</div>
@@ -312,13 +316,19 @@ async function boysPage(){ BID = null; K = null; RUN = null;
    <section class="panel"><h3 style="margin-top:0">For rebbeim: my classes</h3>
    ${classes.length?`<div class="boys">${classes.map(c=>`<div class="boy"><div class="grow"><b>${esc(c.name)}</b><br><span class="muted">Code for parents: </span><span class="code">${esc(c.code)}</span></div><button data-class="${esc(c.id)}">Open the class</button></div>`).join('')}</div>`
     :'<p class="muted">Make a class, then give its code to the parents. Each boy joins when his parent types the code.</p>'}
-   <div class="row"><input class="in" id="cn" placeholder="Class name, e.g. Kitah Alef" maxlength="30" autocomplete="off"><button id="addc">Make a class</button></div><p class="err" id="err3"></p></section>`;
+   <div class="row"><input class="in" id="cn" placeholder="Class name, e.g. Kitah Alef" maxlength="30" autocomplete="off"><button id="addc">Make a class</button></div><p class="err" id="err3"></p></section>
+   ${Store.canSchool ? `<section class="panel"><h3 style="margin-top:0">For principals: my school</h3>
+   ${schools.length?`<div class="boys">${schools.map(x=>`<div class="boy"><div class="grow"><b>${esc(x.name)}</b><br><span class="muted">Code for rebbeim: </span><span class="code">${esc(x.code)}</span></div><button data-school="${esc(x.id)}">Open the school</button></div>`).join('')}</div>`
+    :'<p class="muted">Make your school, then give its code to your rebbeim. Each rebbe adds his class with the code, and you see every class on one page.</p>'}
+   ${schools.length?'':`<div class="row"><input class="in" id="sn" placeholder="School name" maxlength="30" autocomplete="off"><button id="adds">Make a school</button></div>`}<p class="err" id="err5"></p></section>` : ''}`;
   const byId = Object.fromEntries(boys.map(b=>[b.id,b]));
   app.querySelectorAll('[data-boy]').forEach(x=>x.onclick=()=>openBoy(byId[x.dataset.boy]));
   app.querySelectorAll('[data-class]').forEach(x=>x.onclick=()=>classPage(x.dataset.class).catch(fail));
   document.getElementById('addb').onclick = () => Store.addBoy(document.getElementById('bn').value).then(b=>openBoy(b), errBox('err'));
   document.getElementById('bn').onkeydown = e => { if(e.key==='Enter') document.getElementById('addb').click(); };
   document.getElementById('addc').onclick = () => Store.addClass(document.getElementById('cn').value).then(boysPage, errBox('err3'));
+  app.querySelectorAll('[data-school]').forEach(x=>x.onclick=()=>schoolPage(x.dataset.school).catch(fail));
+  const ads=document.getElementById('adds'); if(ads) ads.onclick = () => Store.addSchool(document.getElementById('sn').value).then(boysPage, errBox('err5'));
   app.querySelectorAll('[data-join]').forEach(x=>x.onclick=()=>{ const c=app.querySelector(`[data-code="${x.dataset.join}"]`).value; Store.joinClass(x.dataset.join,c).then(boysPage, errBox('err2')); });
   app.querySelectorAll('[data-leave]').forEach(x=>x.onclick=()=>Store.leaveClass(x.dataset.leave).then(boysPage, errBox('err2')));
   app.querySelectorAll('[data-share]').forEach(x=>x.onclick=()=>Store.shareBoy(x.dataset.share, byId[x.dataset.share].name).then(code=>{
@@ -341,9 +351,38 @@ async function classPage(cid){ BID = null; K = null; RUN = null;
    ${keys.map((k,gi)=>{ const g=groups[k], h=!/^z[yz]:/.test(k)&&g[0].summary&&g[0].summary.top[0];
      return `<div class="group"><h3>${esc(k.split(':').slice(1).join(':'))} (${g.length})</h3>${h&&window.KriahLesson?`<details class="lessonbox" ${gi===0?'open':''}><summary>The 5-minute lesson for ${g.length===1?'him':'these '+g.length+' boys'}</summary>${window.KriahLesson.render(h, g.map(b=>b.name).sort(), lessonPeg)}</details>`:''}<div class="boys">${groups[k].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>{ const s=b.summary;
      return `<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${s&&s.rank?crown(s.rank):''}<br><span class="muted">${s?'Step: '+esc(s.step)+(s.top[0]&&s.top[0].where?' · <bdi>'+esc(s.top[0].where)+'</bdi>':'')+' · '+s.sessions+(s.sessions===1?' practice':' practices')+(s.best?' · race best '+s.best:''):'not started'}</span></div>${dots(s)}<button class="noprint" data-cboy="${esc(b.id)}">Practice with him</button></div>`; }).join('')}</div></div>`; }).join('') || '<p class="muted">No boys yet. Give the parents the code.</p>'}
+   ${Store.canSchool?`<div class="noprint schoolline">${c.schoolId?`<p class="muted">Your principal sees this class: <b>${esc(c.schoolName||'your school')}</b>. <button class="plain" id="unl">Take it out of the school</button></p>`
+     :`<p class="muted">Does your principal use this? Type the school code he gives you.</p><div class="row"><input class="in" id="schc" placeholder="School code" maxlength="8" autocomplete="off" style="width:9em"><button id="lnk">Add to the school</button></div>`}<p class="err" id="err6"></p></div>`:''}
    <div class="row noprint"><button class="gold" data-go="boys">Back</button><button onclick="print()">Print</button></div></section>`;
   const byId = Object.fromEntries(boys.map(b=>[b.id,b]));
   app.querySelectorAll('[data-cboy]').forEach(x=>x.onclick=()=>openBoy(byId[x.dataset.cboy]));
+  const lnk=document.getElementById('lnk'); if(lnk) lnk.onclick=()=>Store.linkClass(cid, document.getElementById('schc').value).then(()=>classPage(cid), errBox('err6'));
+  const unl=document.getElementById('unl'); if(unl) unl.onclick=()=>{ if(unl.dataset.sure) return Store.unlinkClass(cid).then(()=>classPage(cid), errBox('err6'));
+    unl.dataset.sure='1'; unl.textContent='Tap again: the principal will no longer see this class'; };
+}
+
+/* the principal's page: every class on one page. He sees how each class is moving and which boys show a sign worth checking; nothing to change. */
+async function schoolPage(sid){ BID = null; K = null; RUN = null;
+  const sc = (await Store.schools()).find(x=>x.id===sid); if(!sc) return boysPage();
+  const classes = (await Store.schoolClasses(sid)).sort((a,b)=>a.name.localeCompare(b.name));
+  const all = await Promise.all(classes.map(c=>Store.classBoys(c.id)));
+  const kind = b => { const s=b.summary; return !s||!s.checkup ? 'new' : s.move==='steady' ? 'stuck' : s.move==='moving' ? 'moving' : 'new'; };
+  let tot={boys:0,moving:0,stuck:0,new:0}, flagged=[];
+  const rows = classes.map((c,i)=>{ const bs=all[i], n={moving:0,stuck:0,new:0};
+    bs.forEach(b=>{ n[kind(b)]++; const sg=(b.summary&&b.summary.signs)||[]; if(sg.length) flagged.push({c:c.name, b:b.name, sg}); });
+    tot.boys+=bs.length; tot.moving+=n.moving; tot.stuck+=n.stuck; tot.new+=n.new;
+    const steps={}; bs.forEach(b=>{ if(b.summary&&b.summary.checkup){ const k=b.summary.step; steps[k]=(steps[k]||0)+1; } });
+    const tops={}; bs.forEach(b=>{ const t=b.summary&&b.summary.top&&b.summary.top[0]; if(t) tops[t.t]=(tops[t.t]||0)+1; });
+    const top=Object.entries(tops).sort((a,b)=>b[1]-a[1])[0];
+    return `<tr><td><b>${esc(c.name)}</b></td><td>${bs.length}</td><td class="ok">${n.moving}</td><td class="${n.stuck?'warn':''}">${n.stuck}</td><td>${n.new}</td>
+      <td>${top?esc(top[0])+' <span class="muted">('+top[1]+')</span>':'<span class="muted">none yet</span>'}</td></tr>`; }).join('');
+  app.innerHTML = `<section class="panel"><h2>${esc(sc.name)}</h2>
+   <p class="muted">${classes.length} ${classes.length===1?'class':'classes'}, ${tot.boys} ${tot.boys===1?'boy':'boys'}. Code for rebbeim: <span class="code">${esc(sc.code)}</span></p>
+   ${classes.length?`<div class="sumrow"><div><b>${tot.moving}</b><span>moving up</span></div><div class="${tot.stuck?'warn':''}"><b>${tot.stuck}</b><span>no new step in 3 weeks</span></div><div><b>${tot.new}</b><span>just started</span></div><div class="${flagged.length?'warn':''}"><b>${flagged.length}</b><span>signs worth checking</span></div></div>
+   <div class="tablewrap"><table class="school"><thead><tr><th>Class</th><th>Boys</th><th>Moving up</th><th>No new step in 3 weeks</th><th>Just started</th><th>Most common gap</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <h3>Signs worth checking</h3>${flagged.length?`<p class="muted">These are signs, not a diagnosis. Talk with his rebbe and parents about a full evaluation.</p><ul class="flags">${flagged.map(f=>`<li><b>${esc(f.b)}</b> <span class="muted">(${esc(f.c)})</span>: ${f.sg.map(esc).join('; ')}</li>`).join('')}</ul>`:'<p class="muted">None right now.</p>'}`
+   :'<p>No classes yet. Give your rebbeim the code above. Each rebbe opens his class and types it under "Does your principal use this?"</p>'}
+   <div class="row noprint"><button class="gold" data-go="boys">Back</button>${classes.length?'<button onclick="print()">Print</button>':''}</div></section>`;
 }
 
 /* ---------------- recordings: only with the parent's permission ---------------- */

@@ -58,6 +58,24 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   ok(!!(await X.$('[data-step]')) && !(await X.$('[data-rm]')), 'the tutor sees him, can practice, and cannot erase him');
   await X.click('[data-step]'); await X.click('[data-step]'); await X.waitForFunction(()=>!/Moshe/.test(document.getElementById('app').textContent));
   ok(true, 'the tutor can step away');
+  // the principal: makes the school, a rebbe adds his class with its code, the principal sees every class on one page
+  const H = await open(); await account(H, 'head@example.com'); await H.fill('#sn','Our School'); await H.click('#adds'); await H.waitForSelector('[data-school]');
+  const scode = (await H.$$eval('.code', es=>es.map(e=>e.textContent.trim()))).pop();
+  ok(/^[A-Z2-9]{6}$/.test(scode), 'the principal made a school: '+scode);
+  await R.click('[data-go=boys]'); await R.waitForSelector('[data-class]'); await R.click('[data-class]'); await R.waitForSelector('#schc');
+  await R.fill('#schc','WRONG4'); await R.click('#lnk'); await R.waitForFunction(()=>/not found/.test(document.getElementById('err6').textContent)); ok(true, 'a wrong school code is refused kindly');
+  await R.fill('#schc', scode); await R.click('#lnk'); await R.waitForSelector('#unl'); ok(/Our School/.test(await R.textContent('.schoolline')), 'the rebbe added his class to the school');
+  await P.evaluate(async()=>{ const b=(await KriahStore.boys())[0];
+    await KriahStore.putSummary(b.id, {top:[{type:'EAR',t:'Hearing sounds',where:'with no page'}], step:'Letters', stepId:'let', g:5, y:2, r:3, sessions:9, best:4, checkup:true, day:1, rank:"King's Guest", signs:['Hearing sounds, even with no page'], move:'steady'}); });
+  await H.click('[data-school]'); await H.waitForSelector('table.school');
+  const sp = await H.textContent('#app');
+  ok(/Kitah Alef/.test(sp) && /Moshe/.test(sp) && /Hearing sounds, even with no page/.test(sp), 'the principal sees the class and the boy with a sign worth checking');
+  ok((await H.textContent('table.school td.warn')).trim()==='1', 'the principal sees one boy with no new step in 3 weeks');
+  if(process.env.SHOT){ await H.screenshot({path:process.env.SHOT+'/school-1366.png', fullPage:true}); await H.setViewportSize({width:390,height:844}); await H.screenshot({path:process.env.SHOT+'/school-390.png', fullPage:true}); await H.setViewportSize({width:1366,height:768}); }
+  ok(!(await H.$('[data-cboy]')) && !(await H.$('[data-boy]')), 'the principal sees, but has no practice buttons');
+  await R.click('#unl'); await R.click('#unl'); await R.waitForSelector('#schc');
+  await H.click('[data-go=boys]'); await H.waitForSelector('[data-school]'); await H.click('[data-school]'); await H.waitForFunction(()=>/No classes yet/.test(document.getElementById('app').textContent));
+  ok(true, 'when the rebbe takes his class out, the principal no longer sees it');
   await X.click('[data-go=signout]'); await X.waitForSelector('#su'); ok(true, 'sign out goes back to sign in');
   ok(errs.length===0, 'no page errors '+errs.join(' | '));
   await b.close(); srv.close();

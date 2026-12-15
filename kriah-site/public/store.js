@@ -56,6 +56,8 @@ function LocalStore(){
       let code; do code=newCode(); while(db.codes[code]);
       const c={id:id(), name, code, rebbes:['local']}; db.classes[c.id]=c; db.codes[code]={classId:c.id}; put(); return c; },
     async classBoys(cid){ return Object.values(db.boys).filter(b=>b.classId===cid); },
+    /* schools need accounts too */
+    canSchool: false, async schools(){ return []; },
     /* sharing a boy with a tutor needs accounts, so a device-only copy cannot */
     canShare: false, mine(){ return true; },
     async shareBoy(){ throw new Error('Sharing needs an account. This copy saves on this device only.'); },
@@ -120,6 +122,22 @@ function CloudStore(F, config){
         }catch(e){ if(!(e&&e.retry)) throw e; } }
       throw new Error('Try again.'); }),
     classBoys: wrap(async cid=>{ need(); return list(F.query(col('boys'), F.where('classId','==',cid))); }),
+    /* a school: the principal makes it; its code lets rebbeim link their classes (he then sees them and their boys' summaries) */
+    canSchool: true,
+    schools: wrap(async ()=>{ const uid=need(); return (await list(F.query(col('schools'), F.where('heads','array-contains',uid)))).sort((a,b)=>a.name.localeCompare(b.name)); }),
+    addSchool: wrap(async name=>{ const uid=need(); name=cleanName(name); if(!name) throw new Error('Type the school\'s name.');
+      const ref=F.doc(col('schools'));
+      for(let tries=0; tries<5; tries++){ const code=newCode(), cref=F.doc(fs, 'schoolCodes', code);
+        try{ await F.runTransaction(fs, async t=>{ const ex=await t.get(cref); if(ex.exists()) throw {retry:true};
+            t.set(ref,{name, code, heads:[uid], created:TS()}); t.set(cref,{schoolId:ref.id, schoolName:name, owner:uid}); });
+          return {id:ref.id, name, code, heads:[uid]};
+        }catch(e){ if(!(e&&e.retry)) throw e; } }
+      throw new Error('Try again.'); }),
+    schoolClasses: wrap(async sid=>{ need(); return list(F.query(col('classes'), F.where('schoolId','==',sid))); }),
+    linkClass: wrap(async (cid,code)=>{ need(); code=cleanCode(code);
+      const c=await F.getDoc(F.doc(fs, 'schoolCodes', code||'-')); if(!c.exists()) throw new Error('That school code was not found. Check it with the principal.');
+      await F.updateDoc(F.doc(fs,'classes',cid), {schoolId:c.data().schoolId, schoolCode:code, schoolName:c.data().schoolName}); return c.data().schoolName; }),
+    unlinkClass: wrap(async cid=>{ need(); await F.updateDoc(F.doc(fs,'classes',cid), {schoolId:null, schoolCode:null, schoolName:null}); }),
     /* a tutor or the other parent: the parent who added him makes a code (good for 7 days); the other adult types it */
     canShare: true, mine: b => !!me && !!b.guardians && b.guardians[0] === me.uid,
     shareBoy: wrap(async (bid, name)=>{ const uid=need();
