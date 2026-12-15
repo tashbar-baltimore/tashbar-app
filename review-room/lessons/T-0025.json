@@ -4,7 +4,7 @@
  "NOTE": "Story Case, upper-grade form. Skill: first-person and third-person narration, and what each lets the reader know (RL.4.6). He reads two chapters of a real Grade 4 library book that tell one rescue two ways: Chapter 8 in Tzvi Hirsch's own words (\"I\"), Chapter 9 by an outside teller who follows Reb Akiva, the searchers and the camp. Every ask is pick-and-prove: he picks the answer, then taps the story words that prove it. The big idea is not just the pronouns: an \"I\" teller can only tell what he saw, heard and felt, so Chapter 8 ends on a question that only Chapter 9 can answer.",
  "meta": {
   "jobId": "T-0025",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.LIT.L05.02",
@@ -158,7 +158,7 @@
    "type": "page",
    "pic": "core-c45-b2-ch8",
    "alt": "A big brown search dog licks a laughing boy lying on a rock. Another boy kneels nearby, and a ranger in a green hat runs out of the trees.",
-   "text": "The first thing I remember is the dog. She came flying out of the bushes like a brown rocket and ran straight across our stone arrow. She knocked me right over. I was lying flat on my back on the rock, and she was standing on my chest, licking my whole face, my nose, my ears, everything. I have never been so happy to be licked in my life. I was laughing and crying at the same time, and I did not even care that Avrumi could see me crying.",
+   "text": "The first thing I remember is the dog. She came flying out of the bushes like a brown rocket and ran straight across our stone arrow. She knocked me right over. I was lying flat on my back on the rock, and she was standing on my chest, licking my whole face, my nose, my ears, everything. I was laughing and crying at the same time, and I did not even care that Avrumi could see me crying.",
    "ask": {
     "q": "Who is telling this part, and how can you tell?",
     "choices": [
@@ -169,8 +169,7 @@
     "answer": "Tzvi Hirsch, inside the story: first person",
     "proof": [
      "She knocked me right over",
-     "I was laughing and crying at the same time",
-     "I have never been so happy to be licked in my life"
+     "I was laughing and crying at the same time"
     ],
     "pickHint": "Who is the dog licking? Who says \"me\"?",
     "hint": "Tap two places where the teller says I or me about himself.",
@@ -434,8 +433,8 @@
     ],
     "answer": "Tell what happened in two places at the same time",
     "proof": [
-     "Back at camp",
-     "Up on the mountain"
+     "Back at camp, nobody felt like eating supper.",
+     "Up on the mountain, the searchers spread out across the west slope."
     ],
     "proofAll": true,
     "partNote": "That's one place. Now find the other place, at the same time.",
@@ -452,8 +451,8 @@
      ],
      "answer": "Show two places at the same time",
      "proof": [
-      "In the shul",
-      "stuck in traffic on the bridge"
+      "In the shul, the men waited for the chazzan.",
+      "At that same moment, the chazzan was stuck in traffic on the bridge."
      ],
      "proofAll": true,
      "partNote": "That's one place. Now find the other place, at the same time.",
@@ -602,7 +601,7 @@
      "choices": [
       "The one Avrumi wrote",
       "The one the outside teller tells",
-      "Both of them"
+      "Both, because both tell about Tzvi Hirsch"
      ],
      "answer": "The one Avrumi wrote",
      "proof": [
@@ -618,8 +617,8 @@
      "q": "Why does Avrumi only \"hope\" Tzvi Hirsch will stay?",
      "choices": [
       "He can't see inside Tzvi Hirsch",
-      "Tzvi Hirsch told him he would leave",
-      "He was not on the rock"
+      "Tzvi Hirsch had already run off once before",
+      "He did not care if Tzvi Hirsch ran off"
      ],
      "answer": "He can't see inside Tzvi Hirsch",
      "proof": [
@@ -635,7 +634,7 @@
      "choices": [
       "Tzvi Hirsch's secret promise",
       "Where the last stone went",
-      "He told Tzvi Hirsch to stay"
+      "That Avrumi's arms ached"
      ],
      "answer": "Tzvi Hirsch's secret promise",
      "proof": [
@@ -685,7 +684,7 @@
     "choices": [
      "Shmuly's and Nosson's",
      "Only Shmuly's thoughts",
-     "Nobody's"
+     "Only Nosson's"
     ],
     "answer": "Shmuly's and Nosson's",
     "proof": [
@@ -696,6 +695,23 @@
     "slot": "heads",
     "label": "Whose heads?",
     "icon": "where"
+   },
+   {
+    "q": "Could Nosson, if he told this with I, say what Shmuly wished?",
+    "choices": [
+     "No. He could only tell his own thoughts.",
+     "Yes. He sat in the same room, so he would know.",
+     "Yes. He could see Shmuly chewing his pencil."
+    ],
+    "answer": "No. He could only tell his own thoughts.",
+    "proof": [
+     "Across the dining room, Nosson sat quietly with his cereal.",
+     "He wished he had been awake for it."
+    ],
+    "proofAll": true,
+    "slot": "limit",
+    "label": "I can't know:",
+    "icon": "what"
    }
   ]
  },
@@ -847,7 +863,8 @@
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene (could Tzvi Hirsch know how they knew?), hook cut to 30 words, wrong choices lengthened and kept to things on each page, three right choices said as conclusions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: both must-fixes and the quick should-fixes applied (long pages not split)."
+   "15 Dec 2026 fresh-review fixes: both must-fixes and the quick should-fixes applied (long pages not split).",
+   "15 Dec 2026 must-fix round: check/tomorrow decoys, first-person limit question added, scene 4 shortened, proofs are whole sentences."
   ]
  }
 }
