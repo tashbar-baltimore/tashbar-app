@@ -1,0 +1,123 @@
+{
+ "job": "T-0042",
+ "file": "lessons/T-0042.json",
+ "subject": "Reading",
+ "grade": "7",
+ "unit": "Grade 7 · Comparing texts",
+ "kind": "Story Case",
+ "title": "Side by Side: two authors, one blue crab",
+ "from1": "READ.COMP.L08.01 “Side by Side”",
+ "version": 1,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "",
+ "summary": "Grade 7 step of the “Comparing texts and arguments” ladder (after T-0041). He puts two real articles about the Chesapeake blue crab side by side, “The Blue Crab” and “A Waterman's Year”: what each author puts in front, what each one's strong words show, how each shapes the same fact (limits on the catch), and what each leaves you with at the end. Then oysters with help, and a lighthouse alone.",
+ "changes": [
+  "He reads both articles in their own words, a part a page, instead of 1.0's short quotes and a two-column sort.",
+  "Every question is pick and prove; when the answer is about both authors he proves it from both texts.",
+  "Four moves, one a page: focus, strong words, one fact shaped two ways, and how each one ends (new: endings show what each author cares about most).",
+  "Wrong choices are tempting on purpose: the article's mascot opening, true details that are not the focus, 'both warn about danger', and a waterman who wants to quit.",
+  "1.0's Mistake Detective ('same topic, same message') becomes the because screen, proved with the exact words.",
+  "The new case pairs the oyster article with the waterman's oyster season. The last case is a lighthouse, told by a history book and a keeper, alone; tomorrow's case is Fort McHenry, told by a history book and a soldier."
+ ],
+ "kept": [
+  "The same skill and path place (READ.COMP.L08.01).",
+  "1.0's texts: The Blue Crab and A Waterman's Year (C68.BAY.02, C68.BAY.04).",
+  "1.0's four steps: shared facts, focus, words, and one fact shaped two ways (limits)."
+ ],
+ "open": [
+  "The review, bees, twins, lighthouse and Fort McHenry texts were written for this lesson and need a fairness check; the keeper and the soldier are made up and say so.",
+  "Pictures: the library has no photo of a blue crab or of a waterman hauling crab pots, and this session had no Pixabay key. The crab and waterman pages use a satellite photo of the bay and a coiled rope. Order or find: a blue crab swimming; a waterman hauling a crab pot.",
+  "The check picture and tomorrow's picture show only after he answers. The HoS wants no empty picture boxes (a scene picture first, the answer picture as a reveal); that waits on a player and checker change by the Review Room owner.",
+  "Grade 6-8 typed sentence: waits on a player change.",
+  "Fresh reviewer scored it, then a second fresh reviewer re-checked the fixes (no wrong answers; one 3, fair content); every must-fix done, listed in the lesson's gates. Waits on a person playing it in the Review Room."
+ ],
+ "before": {
+  "teach": {
+   "text": "A four-step worked example on the crab article and the waterman piece (shared facts, focus, words, one fact shaped two ways), then teach it back.",
+   "note": "From the 1.0 source (src/CoreDataC68H1.html). No screenshot."
+  },
+  "practice": {
+   "text": "A two-column story map with cards to place, and a find-the-proof on the crab-pot page.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "miss": {
+   "text": "A miss shows the right card.",
+   "note": "From the 1.0 source. No screenshot."
+  },
+  "check": {
+   "text": "Short tap questions on the same two texts.",
+   "note": "From the 1.0 source. No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0042-after-teach.png",
+   "note": "Watch me, once, on a science book and a beekeeper's diary: shared facts, focus, words, one fact shaped two ways."
+  },
+  "practice": {
+   "img": "shots/T-0042-after-practice.png",
+   "note": "What does the waterman author follow? The traps are true details: bait, and the day's limit."
+  },
+  "miss": {
+   "img": "shots/T-0042-after-miss.png",
+   "note": "A miss teaches the move: who is doing things in most sentences?"
+  },
+  "check": {
+   "img": "shots/T-0042-after-check.png",
+   "note": "A lighthouse told by a history book and a keeper, alone: focus, feeling and a shared fact, each proved from the text. No hints, scored on the first try."
+  }
+ },
+ "audit": {
+  "verdict": "Builder's notes: 1.0 had the right texts and steps, but he placed cards in columns. v1 has him read both authors, prove every answer from both texts, and see how focus, words, a shared fact and endings shape two pictures of one topic, then do it alone on two new texts. Not yet reviewed.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 7 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: two authors, one topic",
+     "Yes, plus endings and proof from both texts",
+     "Analyze how two authors writing about the same topic shape their presentations (RI.7.9)"
+    ],
+    [
+     "Reading",
+     "Short quotes",
+     "About 820 words: two articles, a pair on oysters, two new pairs",
+     "Whole Grade 7 texts"
+    ],
+    [
+     "Questions",
+     "Card sorts and a find-the-proof",
+     "Eight pick-and-prove questions, five more alone",
+     "Each answer proved from both texts"
+    ],
+    [
+     "Proof he can do it alone",
+     "Taps on the same texts",
+     "Three questions on two unseen texts, then tomorrow",
+     "An unseen pair, and again the next day"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Grade 6 (T-0041): trace one argument. Grade 7 (this): two authors side by side. Grade 8 (T-0043): judge whether a claim's reasoning and evidence hold up."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "The Blue Crab, A Waterman's Year and Oyster Reefs: Tashbar library texts C68.BAY.02, C68.BAY.04, C68.BAY.03.",
+     "Pictures: Tashbar art library."
+    ]
+   }
+  ]
+ }
+}

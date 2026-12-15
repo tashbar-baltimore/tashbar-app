@@ -1,0 +1,124 @@
+{
+ "job": "T-0040",
+ "file": "lessons/T-0040.json",
+ "subject": "Reading",
+ "grade": "5",
+ "unit": "Grade 5 · Reading to learn",
+ "kind": "Story Case",
+ "title": "One Event, Many Accounts: three accounts of the Great Fire",
+ "from1": "READ.COMP.L06.14 “One Event, Many Accounts”",
+ "version": 1,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "",
+ "summary": "Grade 5 step of the “Comparing texts and arguments” ladder (after T-0039). He reads three accounts of the Great Baltimore Fire of 1904, a fireman's, a newspaper-style report and a shopkeeper's letter, in 1.0's own words. He finds the facts they share, what each writer cares about most, and how each writer's point of view shapes what he tells, then judges which account to trust for which fact. Then a memory and a history with help, and three new accounts alone.",
+ "changes": [
+  "He reads the three accounts whole, one a page, with a picture on every page. In 1.0 they sat in one long passage and he sorted labels about them.",
+  "Every question is pick and prove: he picks the answer, said in other words, then taps the sentence that proves it.",
+  "New for Grade 5: point of view. He explains why each writer tells what he tells (his job, where he stood, who he writes to), not only what each one focuses on.",
+  "Wrong choices are tempting on purpose: a true detail that is not the focus (the fireman's frozen gloves), numbers that seem to mean he was there, and the idea that a firsthand writer saw everything.",
+  "Two pages compare lines side by side: a shared fact (help came by train) and the same good news at two sizes (no deaths in the city; our family is safe).",
+  "He judges which account to trust for which fact: for how much burned, the report, not the fireman.",
+  "Twins: after a shown answer he gets a short new text with the same move. A because screen: he builds why the fireman tells about hoses, with the fireman's exact words.",
+  "The new case is 1.0's own check passage (a memory and a history), shortened. The last case is three new accounts of a hachnasas Sefer Torah, no hints, scored on the first try; tomorrow's case is three accounts of a bus that broke down."
+ ],
+ "kept": [
+  "The same skill and path place (READ.COMP.L06.14, after Two Sources, before Why Accounts Differ).",
+  "1.0's passages: Three Accounts of the Great Fire and A Memory and a History, in its words.",
+  "1.0's big idea: accounts of one event share some facts and tell them from different points of view; different is not wrong."
+ ],
+ "open": [
+  "1.0 also has him put the fire's events in order from all three accounts; this version leaves that out to keep one skill.",
+  "The Sefer Torah and bus accounts were written for this lesson and need a fairness check. The Sefer Torah, chuppah and Mincha lines are routine kodesh, for a rebbe's normal review.",
+  "The check picture and tomorrow's picture show only after he answers. The HoS wants no empty picture boxes (a scene picture first, the answer picture as a reveal); that waits on a player and checker change by the Review Room owner.",
+  "Fresh reviewer scored it (two 3s: no confusion, fair content); all must-fix items fixed and listed in the lesson's gates. Waits on a person playing it in the Review Room."
+ ],
+ "before": {
+  "teach": {
+   "text": "Three multiple-choice items about the fire passage (what kind of account is Account 1; what Account 2 focuses on; where the train fact appears), a worked example on the fireman and the report, and a Who's right? (the accounts differ, so one is wrong?).",
+   "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+  },
+  "practice": {
+   "text": "Sort accounts into firsthand or secondhand; match each account to its focus; sort facts into one account or more; a Mistake Detective sort; tap every firefighting detail; put the events in order. He sorts labels about the accounts more than he reads them.",
+   "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+  },
+  "miss": {
+   "text": "A fixed hint and a How to do it line for each item (for example: Was the writer there himself?).",
+   "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+  },
+  "check": {
+   "text": "Three two- or three-choice questions on the memory and history passage: firsthand or secondhand, what Account B focuses on, and where the Jones Falls fact appears.",
+   "note": "From the 1.0 source (src/CoreDataC4512.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0040-after-teach.png",
+   "note": "Watch me, once, on three accounts of one power cut: a shared fact, then each writer's point of view, then which account to trust for what."
+  },
+  "practice": {
+   "img": "shots/T-0040-after-practice.png",
+   "note": "What does the fireman care about most? He picks, then taps a sentence about the hose and the water. The tempting wrong pick is his frozen gloves: true, but not his focus."
+  },
+  "miss": {
+   "img": "shots/T-0040-after-miss.png",
+   "note": "A miss teaches the move: point of view comes from his job; tap a sentence about his job that day."
+  },
+  "check": {
+   "img": "shots/T-0040-after-check.png",
+   "note": "Three new accounts of a hachnasas Sefer Torah, alone: no hints, no timer, scored on the first try."
+  }
+ },
+ "audit": {
+  "verdict": "Builder's notes: 1.0 had the right passages and the right big idea, but he sorted labels about the accounts and the check used two-choice questions. v1 has him read the three accounts whole, prove every answer, explain point of view, and judge which account to trust, then do it alone on three new accounts. Not yet reviewed.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 5 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: several accounts, shared facts, focus",
+     "Yes, plus how point of view shapes each account",
+     "Analyze multiple accounts of the same event, noting similarities and differences in point of view (RI.5.6)"
+    ],
+    [
+     "Reading",
+     "One long passage",
+     "About 600 words: three accounts, a memory and a history, three new accounts",
+     "A whole Grade 5 text"
+    ],
+    [
+     "Questions",
+     "Sorts, matches and two-choice picks",
+     "Ten pick-and-prove questions, five more alone",
+     "Each answer proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "Three two-choice questions",
+     "Three pick-and-prove questions on new accounts, then tomorrow",
+     "An unseen text, and again the next day"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Grade 4 (T-0039): two accounts, firsthand and secondhand, and the focus of each. Grade 5 (this): three accounts and each writer's point of view. Grade 6 (T-0041): arguments, and which claims are backed."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Three Accounts of the Great Fire and A Memory and a History: Tashbar originals from the 1.0 lesson file; every writer made up, the fire real.",
+     "Pictures: Tashbar art library."
+    ]
+   }
+  ]
+ }
+}
