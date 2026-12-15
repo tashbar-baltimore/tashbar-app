@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bundle It — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, Unit 13 (MAP.md "Bundle it": he bundles 10 sticks, then adds loose ones; ten ones make one ten), at the bakery counter with pencils.
+     Some pencils lie on the table (11-19). He taps them one at a time; each goes into the cup, and we count: one, two ... ten. At ten a red ribbon ties them: ONE TEN!
+     Then: how many are loose? He shows it on two hands and taps the check. "Ten and four, fourteen!"
+     A slip: we count the loose pencils together, then another try. -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit5.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit10.css"><link rel="stylesheet" href="hands-side.css">
+<style>#hh[hidden], #check[hidden]{ display:none; } .cnt{ font:900 clamp(34px,6vh,52px)/1 system-ui, sans-serif; color:#5A4A3A; min-width:70px; text-align:center; }
+@media (max-width:760px), (max-aspect-ratio:4/5){ .ui{ flex-wrap:wrap; width:min(100%,370px); } }</style>
+</head>
+<body>
+<div id="world"></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel">
+    <div class="goal" id="cnt"></div>
+    <div id="hh" hidden></div>
+    <button id="check" class="bigbtn btn3d b-sun" aria-label="Check" hidden><svg viewBox="0 0 48 48"><path d="M10 25l9 9 19-20" stroke="#2B2350" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { mount } from './teen13.js';
+const $ = id => document.getElementById(id);
+let K, H, R, done;
+const band = () => [innerWidth < 760 ? 80 : 92, $('panel').getBoundingClientRect().top - 8];
+function cnt(k) { $('cnt').innerHTML = k ? U5.num(k) : '<b class="cnt">0</b>'; }
+function hooks() {
+  if (R.step === 'bundle') { GAME.right = () => [{ tap: '.tspot[data-id="' + K.loose()[0].userData.id + '"]' }]; GAME.wrong = null; return; }
+  const k = R.n - 10; GAME.right = () => H.moves(k, '#hh').concat([{ tap: '#check' }]); GAME.wrong = () => H.moves(k + 1, '#hh').concat([{ tap: '#check' }]);
+}
+function open() { GAME.phase = 'answer'; FR.lock(false); H.lock(false); hooks(); }
+async function tap(id) {
+  if (GAME.phase !== 'answer' || R.step !== 'bundle' || !id.startsWith('pc')) return; GAME.phase = 'busy';
+  await K.bundleOne(id); const b = K.bundledCount(); cnt(b); await FR.say(FR.Word(b) + (b === 10 ? '!' : ''), { noRepeat: true });
+  if (b < 10) { open(); return; }
+  K.pencilSpots(false); FR.lock(true); await FR.say('Ten! Tie them up. One ten!'); R.step = 'show'; $('hh').hidden = $('check').hidden = false; H.set(0); requestAnimationFrame(() => K.fit());
+  open(); await FR.say('How many are loose? Show me.', { repeat: 'Count the pencils on the table. Show me.' });
+}
+async function check() {
+  NK.unlock(); if (GAME.phase !== 'answer' || R.step !== 'show') return; GAME.phase = 'busy'; FR.lock(true); H.lock(true); const k = R.n - 10;
+  if (H.count() === k) { $('cnt').innerHTML = '<span style="display:flex;height:100%;gap:2px">' + U5.num(1) + U5.num(k) + '</span>'; await FR.yes($('check'), 'Ten and ' + FR.word(k) + ', ' + FR.word(R.n) + '!'); const d = done; done = null; d(R.misses === 0); return; }
+  FR.oops($('check')); R.misses++; await FR.say("Let's look. Count the loose pencils.");
+  const l = K.loose(); await K.bumpAll(l, i => FR.say(FR.Word(i + 1) + (i === l.length - 1 ? '.' : ','), { noRepeat: true })); H.set(0); await FR.say('Show me again.'); open();
+}
+const PLAN = [13, 16, 11, 18, 14, 17];
+function play(F, i) {
+  return new Promise(async res => {
+    const n = PLAN[i]; R = { n, step: 'bundle', misses: 0 }; done = res; GAME.phase = 'busy'; F.lock(true); H.set(0); H.lock(true); $('hh').hidden = $('check').hidden = true; requestAnimationFrame(() => K.fit());
+    K.setPencils(n); cnt(0);
+    if (i >= 2) {   /* from round 3 the ten is made for him: he only finds the loose ones */
+      await F.say(F.pick(['Watch. Ten go in the cup.', 'Ten go in the cup. Watch.'])); while (K.bundledCount() < 10) { await K.bundleOne(K.loose()[0].userData.id); const b = K.bundledCount(); cnt(b); await F.say(F.Word(b) + (b === 10 ? '!' : ','), { noRepeat: true }); }
+      R.step = 'show'; $('hh').hidden = $('check').hidden = false; requestAnimationFrame(() => K.fit()); open();
+      await F.say('One ten! How many are loose? Show me.', { repeat: 'Count the pencils on the table. Show me.' }); return; }
+    await F.say(i === 0 ? 'Pencils! Put ten in the cup.' : F.pick(['More pencils! Make a ten.', 'Put ten in the cup.'])); K.pencilSpots(true); open();
+    await F.say('Tap one pencil at a time. Count!', { repeat: 'Tap a pencil. It goes in the cup.' });
+  });
+}
+FR.game({
+  id: 'u13-bundle', title: 'Bundle It', rounds: 6,
+  hero: '<div class="hero6"><img src="art/dovid-happy.png" alt=""></div>',
+  init() { K = mount($('world'), { kids: ['mendy', 'dovid'], band }); H = U5.hands(0, true); $('hh').appendChild(H.el); K.onTap = id => tap(id); $('check').addEventListener('click', check); },
+  demo: async F => {
+    R = { n: 12, step: 'demo' }; K.setPencils(12); cnt(0); await F.say('Twelve pencils. Watch me make a ten.');
+    for (let j = 0; j < 10; j++) { const p = K.loose()[0]; if (j < 2) { K.pencilSpots(true); await F.handTo(document.querySelector('.tspot[data-id="' + p.userData.id + '"]')); await F.handTap(); }
+      await K.bundleOne(p.userData.id); cnt(j + 1); }
+    K.pencilSpots(false); F.handHide(); await F.say('Ten in the cup. One ten!'); await F.say('Two are loose. Ten and two, twelve!');
+  },
+  round: (F, i) => play(F, i),
+  endSay: s => s >= 2 ? 'Ten ones make one ten! Great bundling!' : 'Good work! Let\'s play once more.'
+});
+</script>
+</body>
+</html>

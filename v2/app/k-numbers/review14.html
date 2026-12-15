@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Review Time — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, Unit 14 REVIEW, at the bakery with two muffin tins (Unit 13): Units 11-13.
+     Facts within 5 (Unit 11), adding and taking away within 10 by counting on (Unit 12), and teen numbers: ten and how many? (Unit 13).
+     He shows each answer on two hands and checks. A slip: "Let's look." The help counts the ones after the full ten,
+     or starts at the big number and counts on, or counts what is left. -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit5.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit10.css"><link rel="stylesheet" href="hands-side.css">
+<style>.fact[hidden], .pdots[hidden]{ display:none; }
+.fact{ display:flex; align-items:center; gap:6px; background:#fff; border-radius:20px; padding:6px 12px; } .fact .n{ height:clamp(52px,8vh,68px); display:flex; } .fact .n svg{ height:100%; width:auto; }
+.fact b{ font:900 clamp(30px,5vh,44px)/1 system-ui, sans-serif; color:#5A4A3A; } .fact b.plus{ color:#22B45E; } .fact b.minus{ color:#FF6A3D; } .fact .q{ color:#8A7A6A; }
+.pdots{ display:flex; gap:6px; } .pdots i{ width:24px; height:24px; border-radius:50%; background:#3B7BD8; } .pdots i.b{ background:#22B45E; } .pdots i.x{ background:#ccc; outline:3px solid #FF6A3D; }
+@media (max-width:760px), (max-aspect-ratio:4/5){ .ui{ flex-wrap:wrap; width:min(100%,370px); } .fact{ width:100%; justify-content:center; } }</style>
+</head>
+<body>
+<div id="world"></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel">
+    <div class="fact" id="fact"></div>
+    <div class="pdots" id="pic" hidden></div>
+    <div id="hh"></div>
+    <button id="check" class="bigbtn btn3d b-sun" aria-label="Check"><svg viewBox="0 0 48 48"><path d="M10 25l9 9 19-20" stroke="#2B2350" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { mount } from './teen13.js';
+const $ = id => document.getElementById(id);
+let K, H, R, done;
+const band = () => [innerWidth < 760 ? 80 : 92, $('panel').getBoundingClientRect().top - 8];
+const ans = () => R.kind === 'teen' ? R.n - 10 : R.op === '+' ? R.a + R.b : R.a - R.b;
+const big = n => '<span class="n">' + (n > 9 ? U5.num(Math.floor(n / 10)) + U5.num(n % 10) : U5.num(n)) + '</span>';
+function hooks() { const k = ans(); GAME.right = () => H.moves(k, '#hh').concat([{ tap: '#check' }]); GAME.wrong = () => H.moves(k + 1, '#hh').concat([{ tap: '#check' }]); }
+function open() { GAME.phase = 'answer'; FR.lock(false); H.lock(false); hooks(); }
+const fit = () => requestAnimationFrame(() => K.fit && K.fit());
+async function check() {
+  NK.unlock(); if (GAME.phase !== 'answer') return; GAME.phase = 'busy'; FR.lock(true); H.lock(true); const k = ans();
+  if (H.count() === k) { const line = R.kind === 'teen' ? 'Yes! ' + FR.Word(R.n) + ' is ten and ' + FR.word(k) + '.' : 'Yes! It is ' + FR.word(k) + '.';
+    await FR.yes($('check'), line); const d = done; done = null; d(R.misses === 0); return; }
+  FR.oops($('check')); R.misses++;
+  if (R.kind === 'teen') { await FR.say("Let's look. The full tin is ten."); await K.glowTen(); await FR.say('Count the blue ones.', { noRepeat: true });
+    const ones = K.oneCakes(); await K.bumpAll(ones, i => FR.say(FR.Word(i + 1) + (i === ones.length - 1 ? '.' : ','), { noRepeat: true })); }
+  else if (R.op === '+' && R.a > 2) { await FR.say("Let's look. Start at " + FR.word(R.a) + '. Count on.');
+    const more = K.oneCakes(); await K.bumpAll(more, j => FR.say(FR.Word(R.a + j + 1) + (j === more.length - 1 ? '.' : ','), { noRepeat: true })); }
+  else { await FR.say("Let's look at the dots."); $('pic').hidden = false; $('pic').innerHTML = R.op === '+' ? '<i></i>'.repeat(R.a) + '<i class="b"></i>'.repeat(R.b) : '<i></i>'.repeat(R.a - R.b) + '<i class="x"></i>'.repeat(R.b); fit();
+    const left = [...$('pic').querySelectorAll('i:not(.x)')]; for (let j = 0; j < left.length; j++) { left[j].style.outline = '4px solid #FFC93D'; await FR.say(FR.Word(j + 1) + (j === left.length - 1 ? '.' : ','), { noRepeat: true }); } }
+  H.set(0); await FR.say('Show me again.'); open();
+}
+/* Unit 13, 11, 12, 13, 11, 12 */
+const PLAN = [{ kind: 'teen', n: 14 }, { kind: 'fact', a: 3, op: '+', b: 2 }, { kind: 'fact', a: 6, op: '+', b: 3 }, { kind: 'teen', n: 17 }, { kind: 'fact', a: 5, op: '-', b: 1 }, { kind: 'fact', a: 8, op: '-', b: 3 }];
+function play(F, i) {
+  return new Promise(async res => {
+    R = Object.assign({ misses: 0 }, PLAN[i]); done = res; GAME.phase = 'busy'; F.lock(true); H.set(0); H.lock(true); $('pic').hidden = true;
+    if (R.kind === 'teen') { K.show(10, R.n - 10); $('fact').innerHTML = big(R.n) + '<b>=</b>' + big(10) + '<b class="plus">+</b><b class="q">?</b>'; fit();
+      await F.say('This is ' + F.word(R.n) + '.'); open(); await F.say('Ten and how many? Show me.', { repeat: 'Count the blue cupcakes. Show me.' }); }
+    else { if (R.op === '+') K.show(R.a, R.b); else K.show(R.a, 0);   /* adding: the first number pink, the more blue */
+      $('fact').innerHTML = big(R.a) + '<b class="' + (R.op === '+' ? 'plus">+' : 'minus">−') + '</b>' + big(R.b) + '<b>=</b><b class="q">?</b>'; fit();
+      open(); await F.say(F.Word(R.a) + (R.op === '+' ? ' plus ' : ' minus ') + F.word(R.b) + '? Show me.', { repeat: 'Show me on your fingers.' }); }
+  });
+}
+FR.game({
+  id: 'u14-review', title: 'Review Time', rounds: 6,
+  hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""><img src="art/shmuli-happy.png" alt=""></div>',
+  init() { K = mount($('world'), { kids: ['mendy', 'shmuli'], band }); H = U5.hands(0, true); $('hh').appendChild(H.el); $('check').addEventListener('click', check); if (K.narrow && K.narrow()) K.showKids(false); },
+  demo: async F => {
+    R = { kind: 'demo' }; K.show(10, 2); $('fact').innerHTML = big(12) + '<b>=</b>' + big(10) + '<b class="plus">+</b><b class="q">?</b>'; fit();
+    await F.say('Review time! Watch me. This is twelve.'); await K.glowTen(); await F.say('A full tin is ten. Count the blue:');
+    const ones = K.oneCakes(); await K.bumpAll(ones, i => F.say(F.Word(i + 1) + (i === ones.length - 1 ? '.' : ','), { noRepeat: true }));
+    await F.handTo(H.el, .3, .6); await F.handTap(); H.set(1); NK.sound.pop(); await F.handTap(); H.set(2); NK.sound.pop(); await F.handTo($('check')); await F.handTap(); F.handHide();
+    await F.say('Twelve is ten and two!'); H.set(0);
+  },
+  round: (F, i) => play(F, i),
+  endSay: s => s >= 2 ? 'You remember so much!' : 'Good work! Let\'s play once more.'
+});
+</script>
+</body>
+</html>

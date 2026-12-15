@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Year’s Chant — Kindergarten Numbers</title>
+<!-- Kindergarten Numbers, GRADUATION: the year's chant (MAP.md: "He finishes the year's chant, all the way to 100"), at the two-tin bakery.
+     We count cupcakes to ten and on to twenty, then the call-and-answer chant by tens to one hundred (stand up and clap).
+     His turns: what comes after nineteen (cards), and sixteen is ten and how many (hands). -->
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="unit5.css"><link rel="stylesheet" href="unit6.css"><link rel="stylesheet" href="unit10.css"><link rel="stylesheet" href="hands-side.css"><link rel="stylesheet" href="grad.css">
+</head>
+<body>
+<div id="world"></div>
+<div id="game" class="locked"><div class="stage s6" id="stage">
+  <div class="ui" id="panel">
+    <div class="fact" id="fact" hidden></div>
+    <div id="cards" hidden></div>
+    <div id="hh" hidden></div>
+    <button id="check" class="bigbtn btn3d b-sun" aria-label="Check" hidden><svg viewBox="0 0 48 48"><path d="M10 25l9 9 19-20" stroke="#2B2350" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button id="go" class="bigbtn btn3d b-green" aria-label="Go on" hidden><svg viewBox="0 0 48 48"><path d="M8 24h28M26 12l12 12-12 12" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div></div>
+<script src="kit.js"></script><script src="frame.js"></script><script src="unit5.js"></script>
+<script type="module">
+import { start } from './grad.js';
+const fill = async (F, K) => { K.show(0, 0); await F.say('You learned so much this year!'); await F.say('Now count with me, to twenty!', { noRepeat: true });
+  for (let k = 1; k <= 10; k++) { K.show(k, 0); await F.say(F.Word(k) + (k === 10 ? '! A full ten.' : ','), { noRepeat: true }); }
+  for (let k = 11; k <= 20; k++) { await K.addOne(); await F.say(F.Word(k) + (k === 20 ? '!' : ','), { noRepeat: true }); } };
+start({
+  id: 'u15-chant', title: "The Year’s Chant", stars: () => 3,   /* a celebration: three stars for joining in (UNIT15-NOTES) */
+  hero: '<div class="hero6"><img src="art/mendy-happy.png" alt=""><img src="art/avi-happy.png" alt=""></div>',
+  demo: async (F, { K, H }) => {
+    K.show(4, 0); await F.say('Graduation time! Watch me. Count the cupcakes.');
+    await K.bumpAll(K.tenCakes(), i => F.say(F.Word(i + 1) + (i === 3 ? '.' : ','), { noRepeat: true }));
+    document.getElementById('hh').hidden = document.getElementById('check').hidden = false;
+    await F.handTo(H.el, .3, .6); for (let k = 1; k <= 4; k++) { await F.handTap(); H.set(k); NK.sound.pop(); }
+    await F.handTo(document.getElementById('check')); await F.handTap(); F.handHide(); await F.say('Four!'); H.set(0);
+  },
+  plan: [
+    { kind: 'slide', run: (F, { K }) => fill(F, K) },
+    { kind: 'slide', run: async (F, { K, fact, big }) => { K.show(0, 0); await F.say('Now keep counting by ones!'); await F.say('All the way to one hundred.', { noRepeat: true });
+      for (let d = 20; d < 100; d += 10) { fact(big(d + 1)); await F.say([1, 2, 3, 4, 5].map(j => F.word(d + j)).join(', ') + ',', { noRepeat: true });
+        fact(big(d + 6)); await F.say([6, 7, 8, 9, 10].map(j => F.word(d + j)).join(', ') + (d === 90 ? '!' : ','), { noRepeat: true }); }
+      fact(null); await F.say('One hundred! You did it!'); } },
+    { kind: 'slide', run: async (F, { K }) => { K.show(10, 10); await F.say('Now count by tens, to one hundred!'); await F.chant('Ten, twenty, thirty, forty, fifty...', true, 'sixty, seventy, eighty, ninety, one hundred!'); } },
+    { kind: 'after', n: 19 },
+    { kind: 'teen', n: 16 }
+  ],
+  endSay: () => "What a year! Let's show what you know."
+});
+</script>
+</body>
+</html>
