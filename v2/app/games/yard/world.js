@@ -61,7 +61,7 @@ export async function createYard(canvas) {
   for (let i = 0; i < 9; i++) { const a = -1.1 + i * 0.28, d = 330 + r() * 80; const pk = place(peakS, Math.sin(a) * d, -10, -Math.cos(a) * d, 9 + r() * 7, r() * 6); if (pk) pk.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color.lerp(new THREE.Color(0xf0d8c0), 0.45); m.castShadow = false; } }); }
 
   /* the boy (his yard) by the wagon, the site foreman by the gate who calls the orders */
-  const boy = place(boyS, -3.3, 0, 1.6, 1.0, 0.5), foreman = place(guideS, 4.6, 0, -6.5, 1.05, -0.5);
+  const boy = place(boyS, -1.4, 0, -1.7, 1.0, 0.25), foreman = place(guideS, 4.6, 0, -6.5, 1.05, -0.5);
   const parts = o => { const p = {}; if (o) o.traverse(m => { if (m.name) p[m.name] = m; }); return p; };
   const boyP = parts(boy), foreP = parts(foreman);
 
@@ -190,8 +190,8 @@ export async function createYard(canvas) {
   const cam = { pos: new THREE.Vector3(0, 4.2, 10), look: new THREE.Vector3(0, 1.6, -2), tp: new THREE.Vector3(0, 4.2, 10), tl: new THREE.Vector3(0, 1.6, -2) };
   function shot(kind) {
     const tall = camera.aspect < 0.8;
-    if (kind === 'wagon') { cam.tp.set(0.3, tall ? 4.6 : 3.3, tall ? 10.5 : 7.4); cam.tl.set(0.3, tall ? 0.6 : 1.25, -1.2); }
-    else if (kind === 'wide') { cam.tp.set(0, tall ? 9 : 6.2, tall ? 21 : 14.5); cam.tl.set(0, 2.2, -4); }
+    if (kind === 'wagon') { cam.tp.set(0.3, tall ? 5.6 : 4.4, tall ? 13 : 10.2); cam.tl.set(0.3, tall ? 0.8 : 1.1, -0.8); }
+    else if (kind === 'wide') { cam.tp.set(0, tall ? 11 : 6.2, tall ? 27 : 14.5); cam.tl.set(0, tall ? 1.6 : 2.2, -4); }
     else if (kind === 'gate') { cam.tp.set(-1.5, 4.8, 5.5); cam.tl.set(0, 3.2, -9); }
     else if (kind === 'title') { cam.tp.set(-9, 5.5, 14); cam.tl.set(0, 3, -7); }
   }
@@ -211,9 +211,9 @@ export async function createYard(canvas) {
 
   function loop(now) {
     requestAnimationFrame(loop);
-    const dt = Math.min((now - last) / 1000, 0.05); last = now; t += dt;
+    const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;   /* raw: wagons and camera keep real time on a slow machine */
     /* wagons roll to their places */
-    wagons.forEach(w => { const dx = w.tx - w.x; w.x += dx * Math.min(1, dt * 2.4); w.g.position.x = w.x; (w.g.userData.wheels || []).forEach(wh => { wh.rotation.y += 0; wh.rotation.z = -w.x / 0.5; }); });
+    wagons.forEach(w => { const dx = w.tx - w.x; w.x += dx * Math.min(1, raw * 2.4); w.g.position.x = w.x; (w.g.userData.wheels || []).forEach(wh => { wh.rotation.y += 0; wh.rotation.z = -w.x / 0.5; }); });
     /* the crane */
     if (lift) {
       const L = lift, w = L.w, wp = new THREE.Vector3(); w.g.getWorldPosition(wp);
@@ -238,7 +238,7 @@ export async function createYard(canvas) {
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt);
     stepPool(DU, dt, 0.4); stepPool(GL, dt, 5);
     /* camera eases to its shot */
-    cam.pos.lerp(cam.tp, Math.min(1, dt * 2)); cam.look.lerp(cam.tl, Math.min(1, dt * 2.4));
+    cam.pos.lerp(cam.tp, Math.min(1, raw * 2)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.4));
     camera.position.copy(cam.pos); camera.lookAt(cam.look); sky.position.copy(camera.position);
     renderer.render(scene, camera);
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);

@@ -1,0 +1,82 @@
+/* 2.0 TEST: The Builders' Yard 2.0 (v2/app/games/yard/), the place-value game, played as a made-up boy.
+   1. The bank: 13 levels in ladder order (B1..J4), every item's key is judged right and a wrong load wrong, every item has its order,
+      a WHY, a "How to do it", and choices that hold the key; the item on the page never holds its key.
+   2. The page: builds v2/, plays a run of B1 at 1366x768 with 2 misses on purpose and the first 4 orders of C2 at 390x844.
+      Checks: no page errors; a miss shows the WHY card with "Remember"; the run ends on its end card; one pay (preview) per first-try
+      right order; no order twice in a run (re-asks aside); nothing wider than the screen.
+   Run alone: node v2/tests/yard.js. Returns { fails, oks }. */
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const R = path.join(__dirname, '..', '..');
+module.exports = async function (browser) {
+  const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'yard');
+  const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
+  run('bank.js'); run('help.js'); const B = win.YARDBANK, H = win.YARDHELP;
+  const want = 'B1 B2 B3 B4 E1 E2 E3 C1 C2 J1 J2 J3 J4';
+  if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Yard bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
+  let n = 0; const bad = [];
+  B.levels.forEach((l, k) => {
+    const L = B.level(l.id); if (l.n !== k) bad.push(l.id + ' out of order');
+    const step = Math.max(1, Math.floor(L.count / 120));   /* every level, about 120 items each */
+    for (let i = 0; i < L.count; i += step) { n++;
+      const it = B.item(l.id, i), a = B.judge(l.id, i, '__').right;
+      if (!B.judge(l.id, i, a).ok) bad.push(l.id + '#' + i + ' the key is judged wrong');
+      if (B.judge(l.id, i, a + '1').ok) bad.push(l.id + '#' + i + ' a wrong load is judged right');
+      if ('right' in it || 'key' in it) bad.push(l.id + '#' + i + ' the page item holds its key');
+      const sh = H.show(it), h = H.howTo(it); if (!sh || !sh.html || !sh.say || !H.why(it, a) || !H.missSay(it, a) || !h.steps.length) bad.push(l.id + '#' + i + ' help');
+      if (/which|has|stretch|cmp|hop/.test(it.op)) { const ch = H.choices(it).map(String); if (ch.indexOf(String(a)) < 0) bad.push(l.id + '#' + i + ' the key is not among the choices'); }
+    }
+  });
+  if (bad.length) out.fails.push('Yard bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Yard bank: 13 levels in order, ' + n + ' items checked, keys, judge, help and choices right');
+  if (!browser) return out;
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2yard-'));
+  try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
+  catch (e) { out.fails.push('Yard: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary' };
+  async function play(w, h, lv, orders, miss) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    const tag = w + 'x' + h + ' ' + lv;
+    try {
+      await pg.goto('http://v2.test/games/yard/index.html?lv=' + lv); await pg.waitForFunction(() => window.__yard, null, { timeout: 60000 });
+      let missed = 0, sent = 0, sawWhy = false, keyOnPage = false; const seen = {}; let twice = false;
+      for (let k = 0; k < orders; k++) {
+        await pg.waitForFunction(() => { const s = window.__yard.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
+        const s = await pg.evaluate(() => { const s = window.__yard.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test((document.querySelector('.yd-qt small') || {}).textContent || '') }; });
+        if (!s.R) break;
+        keyOnPage = keyOnPage || JSON.stringify(s.cur).indexOf('right') >= 0;
+        const id = s.cur.lv + ':' + s.cur.i; if (!s.again && seen[id]) twice = true; seen[id] = 1;
+        const right = B.judge(s.cur.lv, s.cur.i, '__').right, m = !s.again && miss.indexOf(k) >= 0;
+        const v = m ? (s.cur.op === 'order' ? right.split(', ').reverse().join(', ') : String(Number(right) + 10)) : right;
+        if (m) missed++; sent++;
+        const seq0 = await pg.evaluate(() => window.__yard.state().seq);
+        await pg.evaluate(v => window.__yard.send(v), v);
+        if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#gotit'); }
+        else await pg.waitForFunction(q => !window.__yard.state().R || window.__yard.state().seq !== q, seq0, { timeout: 60000 });
+      }
+      if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) out.fails.push('Yard ' + tag + ': wider than the screen');
+      if (keyOnPage) out.fails.push('Yard ' + tag + ': the item on the page holds its key');
+      if (twice) out.fails.push('Yard ' + tag + ': the same order came twice in one run');
+      if (miss.length && !sawWhy) out.fails.push('Yard ' + tag + ': no WHY card with "Remember" after a miss');
+      if (orders >= 30) {
+        await pg.waitForSelector('.yd-endcard', { timeout: 60000 }).catch(() => {});
+        if (!await pg.$('.yd-endcard')) out.fails.push('Yard ' + tag + ': the run did not reach its end card');
+        const st = await pg.evaluate(() => window.__yard.state().stage);
+        if (st.firstTry !== 20 - missed) out.fails.push('Yard ' + tag + ': paid ' + st.firstTry + ' first-try orders, want ' + (20 - missed));
+      }
+      if (errs.length) out.fails.push('Yard ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+      else out.oks.push('Yard ' + tag + ': sent ' + sent + ' loads (' + missed + ' missed on purpose), no errors');
+    } catch (e) { out.fails.push('Yard ' + tag + ': ' + String(e).slice(0, 200)); }
+    await ctx.close();
+  }
+  await play(1366, 768, 'B1', 30, [2, 9]);
+  await play(390, 844, 'C2', 4, [1]);
+  return out;
+};
+if (require.main === module) (async () => {
+  const { chromium } = require('playwright'); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const r = await module.exports(b); await b.close(); r.oks.forEach(x => console.log('ok   ' + x)); r.fails.forEach(x => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0);
+})();
