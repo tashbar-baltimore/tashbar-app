@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-15T05:07:15.366Z",
+ "checked": "2026-12-15T20:00:48.013Z",
  "checker": "build-kit/check-lesson.js",
- "ready": 16,
- "drafts": 32,
+ "ready": 22,
+ "drafts": 26,
  "lessons": [
   {
    "job": "T-0001",
@@ -39,10 +39,10 @@
    "job": "T-0003",
    "title": "The Case of the Tower Clock: prove it from the book",
    "room": "prove-a",
-   "version": 4,
+   "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
+   "reviewed": "yes",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
@@ -50,7 +50,7 @@
    "job": "T-0004",
    "title": "Shabbos at the Lighthouse: prove it with the story's words",
    "room": "prove-b",
-   "version": 4,
+   "version": 5,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -61,11 +61,9 @@
    "job": "T-0005",
    "title": "Enough evidence? Prove it from the text",
    "room": "prove-b",
-   "version": 4,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 5,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -74,10 +72,10 @@
    "job": "T-0006",
    "title": "Prove it: Lost on the Ridge Trail",
    "room": "prove-a",
-   "version": 4,
+   "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
+   "reviewed": "yes",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
@@ -85,10 +83,10 @@
    "job": "T-0007",
    "title": "The Locked Archive: prove what the text says, and what it shows",
    "room": "prove-b",
-   "version": 4,
+   "version": 6,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
+   "reviewed": "yes",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
@@ -118,10 +116,10 @@
    "job": "T-0010",
    "title": "Moral of the Story: the hard choice and what it teaches",
    "room": "theme",
-   "version": 4,
+   "version": 6,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
+   "reviewed": "yes",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
@@ -129,10 +127,10 @@
    "job": "T-0011",
    "title": "What Did Binyamin Learn? Theme from the lesson a character learns",
    "room": "theme",
-   "version": 3,
+   "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
+   "reviewed": "yes",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
@@ -140,10 +138,10 @@
    "job": "T-0012",
    "title": "Sum It Up: a summary that ends with the theme",
    "room": "theme",
-   "version": 3,
+   "version": 4,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
+   "reviewed": "yes",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
@@ -151,7 +149,7 @@
    "job": "T-0013",
    "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
    "room": "theme",
-   "version": 5,
+   "version": 6,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -162,11 +160,9 @@
    "job": "T-0014",
    "title": "Theme Tracker: follow the theme through The Clock on Lombard Street",
    "room": "theme",
-   "version": 4,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 5,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -175,11 +171,9 @@
    "job": "T-0015",
    "title": "What It Means to Me: prove what Benny's trip teaches",
    "room": "theme",
-   "version": 4,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 5,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -245,14 +239,14 @@
   },
   {
    "job": "T-0021",
-   "title": "Setting File: The Promise at Berel's",
+   "title": "Setting File: Shabbos in the Snow",
    "room": "chars",
-   "version": 4,
+   "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0022",
@@ -337,10 +331,10 @@
    "job": "T-0029",
    "title": "Dramatic Irony: the play called Thursday",
    "room": "pov",
-   "version": 5,
+   "version": 6,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
+   "reviewed": "yes",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
@@ -479,12 +473,12 @@
    "job": "T-0045",
    "title": "Literal or Not: words that mean what they say, and words that paint a picture",
    "room": "words",
-   "version": 4,
+   "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0046",
@@ -493,31 +487,31 @@
    "version": 4,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0047",
    "title": "Figurative Language: what storm words mean and what they add",
    "room": "words",
-   "version": 4,
+   "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0048",
    "title": "Word Feelings and Tone: how strong words set the mood",
    "room": "words",
-   "version": 3,
+   "version": 6,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0049",
@@ -545,10 +539,10 @@
    "job": "T-0051",
    "title": "Signal Words: how the moon article is built",
    "room": "words",
-   "version": 4,
+   "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
+   "reviewed": "yes",
    "played": "no",
    "shown": "DRAFT, not reviewed"
   },
@@ -556,12 +550,12 @@
    "job": "T-0052",
    "title": "Clarify It: get unstuck in a letter from camp",
    "room": "words",
-   "version": 3,
+   "version": 5,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   }
  ]
 }

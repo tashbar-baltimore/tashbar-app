@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 2 'The lesson of the story', RL.8.2. He reads a whole library short story, follows how setting and plot push the character, finds the turning point, tests readings against the text (supported or not), writes nothing but picks a fair summary, and proves the theme. A new story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0015",
-  "version": 4,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -145,9 +145,9 @@
    "ask": {
     "q": "How do the setting and the plot break Benny's plan?",
     "choices": [
-     "A breakdown far from town makes him miss his connection",
      "He loses the index card with his schedule on it",
-     "The new bus will come within a few hours, so he only has to wait"
+     "The new bus will come within a few hours, so he only has to wait",
+     "A breakdown far from town makes him miss his connection"
     ],
     "answer": "A breakdown far from town makes him miss his connection",
     "proof": [
@@ -162,9 +162,9 @@
      "text": "Yossi's flight to his cousin's bar mitzvah was set for Sunday. On Sunday morning, a snowstorm closed the airport. The next open seat was on Wednesday, the day after the bar mitzvah.",
      "q": "How do the setting and the plot break Yossi's plan?",
      "choices": [
+      "He finds an open seat on the same day",
       "Bad weather pushes his trip past the simcha",
-      "The bar mitzvah is moved from Sunday to Wednesday",
-      "He finds an open seat on the same day"
+      "The bar mitzvah is moved from Sunday to Wednesday"
      ],
      "answer": "Bad weather pushes his trip past the simcha",
      "proof": [
@@ -197,9 +197,9 @@
      "text": "Avrumi's bike chain broke two miles from home, and he sat on the curb to wait. A boy from his class rode by and stopped. \"Don't just sit there,\" he said. \"Knock on a door and ask to use the phone.\"",
      "q": "What does the boy push Avrumi to do, instead of sitting still?",
      "choices": [
-      "Take a step and get help himself",
       "Wait on the curb until someone stops",
-      "Ride the broken bike the two miles home"
+      "Ride the broken bike the two miles home",
+      "Take a step and get help himself"
      ],
      "answer": "Take a step and get help himself",
      "proof": [
@@ -217,9 +217,9 @@
    "ask": {
     "q": "Which event is the turning point of the plot?",
     "choices": [
+     "Benny wants to sit down and wait for the new bus.",
      "Benny helps a stranger, and her husband notices.",
-     "Benny asks the driver if anyone is going toward the town.",
-     "Benny wants to sit down and wait for the new bus."
+     "Benny asks the driver if anyone is going toward the town."
     ],
     "answer": "Benny helps a stranger, and her husband notices.",
     "proof": [
@@ -254,9 +254,9 @@
    "ask": {
     "q": "How does the moment with the baby connect to the theme?",
     "choices": [
-     "Benny, who needed help, is now quietly giving it.",
      "Benny is too tired from the long, rainy day to move at all.",
-     "The baby belongs to Mr. Ashkenazi."
+     "Benny is afraid of waking the baby, so he is just being careful.",
+     "Benny, who needed help, is now quietly giving it."
     ],
     "answer": "Benny, who needed help, is now quietly giving it.",
     "proof": [
@@ -269,9 +269,9 @@
      "text": "Last winter, the older boys shoveled Shmuel's walk after he broke his arm. This winter, his arm is fine. On the first snowy morning, he shovels the walk of the old man next door before anyone asks.",
      "q": "How does Shmuel's snowy morning connect to the theme?",
      "choices": [
+      "The older boys ask him to help the old man",
       "He was helped once, and now he helps others",
-      "His arm is fine, so he can shovel his own walk",
-      "The older boys ask him to help the old man"
+      "His arm is fine, so he can shovel his own walk"
      ],
      "answer": "He was helped once, and now he helps others",
      "proof": [
@@ -287,17 +287,18 @@
    "alt": "A small red train rolls through green fields past two big trees.",
    "text": "The train was crowded and slow. Benny davened Minchah standing between two cars, with the fields going by in the dusk. At nine o'clock exactly, the train pulled into Cleveland. His father was waiting on the platform in his suit, holding Benny's suit on a hanger.\n\n\"Change in the car,\" his father said. \"We have twenty-five minutes.\"\n\nBenny walked into the hall just as the music began. He stood next to his brother under the chuppah, in a suit that he had put on in the back seat of a car, with his hair still damp from the rain. Ezra looked over at him and grinned. Benny grinned back.",
    "ask": {
-    "q": "Pick the fair, objective summary of the whole story so far.",
+    "q": "Pick the fair, objective summary of this page.",
     "choices": [
-     "After the bus breaks down, Benny gets a ride to a train and reaches the chuppah just in time.",
-     "Benny is amazing, and the bus company should be ashamed.",
-     "Benny goes to Cleveland.",
-     "Benny takes a bus, sits by the window, eats pretzels, the bus breaks, he calls his mother, meets a man, asks the driver, lifts a suitcase, rides in a van and a train, and changes in a car."
+     "Benny davens Minchah between two cars, rides the slow train, meets his father, puts on a suit, and sees his brother grin.",
+     "Benny is amazing, and the train company should be proud of him.",
+     "Benny's father is upset that Benny arrives so late.",
+     "Benny's train reaches Cleveland, he changes in a car, and he stands at the chuppah just in time."
     ],
-    "answer": "After the bus breaks down, Benny gets a ride to a train and reaches the chuppah just in time.",
+    "answer": "Benny's train reaches Cleveland, he changes in a car, and he stands at the chuppah just in time.",
     "proof": [
-     "Benny walked into the hall just as the music began.",
-     "The train was crowded and slow."
+     "At nine o'clock exactly, the train pulled into Cleveland.",
+     "Change in the car",
+     "Benny walked into the hall just as the music began."
     ],
     "hint": "A summary keeps the big events, leaves out small ones, and adds no opinions.",
     "pickHint": "One choice has an opinion, one is too short, one is too long.",
@@ -305,17 +306,22 @@
      "text": "Ari forgot his lunch on the day of the class trip. He told his rebbe at the bus. His rebbe called Ari's father, who brought the lunch to the zoo by noon. Ari ate it on a bench by the seals.",
      "q": "Pick the fair, objective summary.",
      "choices": [
+      "Ari's rebbe is upset that Ari forgot his lunch.",
+      "Ari forgets lunch, tells his rebbe, his rebbe calls, his father drives, and Ari eats by the seals.",
       "Ari leaves his food at home, and his dad brings it to the trip.",
-      "Ari is careless, and his father is very kind.",
-      "Ari goes to the zoo.",
-      "Ari forgets lunch, tells his rebbe, his rebbe calls, his father drives, and Ari eats by the seals."
+      "Ari is careless, and his father is very kind."
      ],
      "answer": "Ari leaves his food at home, and his dad brings it to the trip.",
      "proof": [
+      "Ari forgot his lunch on the day of the class trip.",
       "His rebbe called Ari's father, who brought the lunch to the zoo by noon."
      ],
-     "hint": "A summary keeps the big events, leaves out small ones, and adds no opinions."
-    }
+     "hint": "A summary keeps the big events, leaves out small ones, and adds no opinions.",
+     "proofAll": true,
+     "partNote": "That is the start. Now find how it ended."
+    },
+    "proofAll": true,
+    "partNote": "Good. A summary needs the start, the middle and the end of the page. Keep tapping."
    }
   },
   {
@@ -326,9 +332,9 @@
    "ask": {
     "q": "A reader says, 'This story is about luck.' Is that reading supported?",
     "choices": [
+     "Yes. The bus broke down, and after that everything just fell into place.",
      "No. Benny names what he did, not luck.",
-     "Yes. Everything just happened to work out.",
-     "Yes. The bus broke down, and after that everything just fell into place."
+     "Yes. Everything just happened to work out."
     ],
     "answer": "No. Benny names what he did, not luck.",
     "proof": [
@@ -360,10 +366,10 @@
    "ask": {
     "q": "The ending circles back. Which theme does the whole story prove?",
     "choices": [
-     "Growing up means asking for help, then giving it.",
-     "Buses are not safe for boys.",
+     "Good planning is what gets a boy anywhere.",
      "Benny takes the same bus home on Wednesday and sits next to a younger boy.",
-     "A boy should never ask strangers for help."
+     "A boy should never ask strangers for help.",
+     "Growing up means asking for help, then giving it."
     ],
     "answer": "Growing up means asking for help, then giving it.",
     "proof": [
@@ -380,10 +386,10 @@
      "text": "When Meir was new in yeshiva, an older boy showed him where everything was. Two years later, Meir saw a new boy lost in the hall. He walked over and showed him around, just as he had been shown.",
      "q": "The ending circles back. Which theme does the whole story prove?",
      "choices": [
-      "Kindness you receive is meant to be passed on.",
-      "Meir walks a new boy around the yeshiva.",
       "New boys get lost in big buildings.",
-      "New boys should find their own way without help."
+      "New boys should find their own way without help.",
+      "Kindness you receive is meant to be passed on.",
+      "Meir walks a new boy around the yeshiva."
      ],
      "answer": "Kindness you receive is meant to be passed on.",
      "proof": [
@@ -464,9 +470,9 @@
       "text": "Yanky was in charge of the shul's candle sale. He wrote the orders on scraps of paper and lost three of them. The next year he kept every order in one notebook and checked it twice.",
       "q": "A reader says, 'Yanky just had bad luck.' Is that supported?",
       "choices": [
-       "No. His careless way caused it, and he fixed it.",
        "Yes. Three of the orders simply got lost.",
-       "Yes. Being in charge of a whole sale is a hard job for a boy."
+       "Yes. Being in charge of a whole sale is a hard job for a boy.",
+       "No. His careless way caused it, and he fixed it."
       ],
       "answer": "No. His careless way caused it, and he fixed it.",
       "proof": [
@@ -478,10 +484,10 @@
     {
      "q": "Which theme does the story develop?",
      "choices": [
-      "Being in charge means caring for every person.",
-      "Class trips are fun.",
+      "Big jobs should go only to grown-ups.",
       "Moshe counts every boy twice on the way home, even when his friends groan.",
-      "Having fun with friends matters more than finishing a job."
+      "Having fun with friends matters more than finishing a job.",
+      "Being in charge means caring for every person."
      ],
      "answer": "Being in charge means caring for every person.",
      "proof": [
@@ -494,10 +500,10 @@
       "text": "Dov got to lead bentching at the Shabbos table for the first time. He went fast, and his little brother Yehuda could not keep up. The next week, Dov went slowly and pointed to each line for Yehuda.",
       "q": "Which theme does the story develop?",
       "choices": [
-       "Leading well means making sure everyone keeps up.",
-       "Dov leads bentching for the first time.",
        "Bentching takes a long time.",
-       "Leading means going fast so the family finishes sooner."
+       "Leading means going fast so the family finishes sooner.",
+       "Leading well means making sure everyone keeps up.",
+       "Dov leads bentching for the first time."
       ],
       "answer": "Leading well means making sure everyone keeps up.",
       "proof": [
@@ -523,10 +529,10 @@
     {
      "q": "Pick the fair, objective summary.",
      "choices": [
+      "Gedalya sees a wallet, thinks about a bike, thinks about feelings, picks it up, talks to the driver, and walks to yeshiva.",
       "Gedalya finds a full wallet on a bus, gives it to the driver, and its owner thanks him the next day.",
       "Gedalya is the most honest boy in Baltimore.",
-      "A boy rides a bus.",
-      "Gedalya sees a wallet, thinks about a bike, thinks about feelings, picks it up, talks to the driver, and walks to yeshiva."
+      "A boy rides a bus."
      ],
      "answer": "Gedalya finds a full wallet on a bus, gives it to the driver, and its owner thanks him the next day.",
      "proof": [
@@ -539,7 +545,7 @@
      "q": "Which theme does the text support?",
      "choices": [
       "Doing right when no one is watching helps a person grow inside.",
-      "Wallets get lost on buses.",
+      "Wanting something badly makes it hard to do right.",
       "Gedalya gives back the wallet so he can get a reward from its owner.",
       "Honesty pays you money."
      ],
@@ -584,10 +590,10 @@
    {
     "q": "Which theme does the story develop?",
     "choices": [
-     "Slowing down for someone else can change what we care about.",
-     "Vans never wait.",
      "Yitzy helps an old man find Aleinu, then walks home in the cold.",
-     "Catching your ride is more important than staying to help someone."
+     "Catching your ride is more important than staying to help someone.",
+     "Slowing down for someone else can change what we care about.",
+     "Missing a ride always means a long, cold walk home."
     ],
     "answer": "Slowing down for someone else can change what we care about.",
     "proof": [
@@ -595,6 +601,38 @@
     ],
     "slot": "glass",
     "label": "Theme?"
+   },
+   {
+    "q": "Pick the fair, objective summary.",
+    "choices": [
+     "Yitzy is kind, and all boys should miss their vans to help old men.",
+     "Yitzy stays to help an old man find Aleinu, misses his van, and later asks for a later one.",
+     "Yitzy leaves right after Mincha, davens fast, runs out, and the van drives away."
+    ],
+    "answer": "Yitzy stays to help an old man find Aleinu, misses his van, and later asks for a later one.",
+    "proof": [
+     "Yitzy's van left right after Mincha",
+     "Then he sat down, found the page",
+     "The next day he asked the driver for a later van"
+    ],
+    "proofAll": true,
+    "partNote": "Good. A summary needs the start, the middle and the end. Keep tapping.",
+    "slot": "what",
+    "label": "Summary?"
+   },
+   {
+    "q": "Which event is the turning point of the plot?",
+    "choices": [
+     "He runs out every day before Aleinu.",
+     "He looks at the door, then sits down to help the old man.",
+     "The next day he asks the driver for a later van."
+    ],
+    "answer": "He looks at the door, then sits down to help the old man.",
+    "proof": [
+     "Then he sat down, found the page, and said Aleinu slowly beside him"
+    ],
+    "slot": "glass",
+    "label": "Turning point?"
    }
   ]
  },
@@ -627,7 +665,7 @@
   "why": "Testing readings against a text is a habit: a daily round of 'supported or not?' and 'pick the fair summary' on short new stories."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
@@ -636,17 +674,21 @@
   "g7_realTeaching": 3,
   "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 5,
+  "g10_interesting": 4,
   "g11_connection": 5,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 7, 9 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, wrong choices about things on the page; suitcase and apple pictures shown after he answers.",
-   "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied."
+   "15 Dec 2026 upgrade review: both must-fixes and most should-fixes applied.",
+   "summary questions now tap start/middle/end lines; silly wrong choices replaced; last case gets a \"supported?\" question, tomorrow a summary and a turning-point question; scene 5 proof pair; answer positions varied",
+   "15 Dec 2026 (lead): case theme question: \"Rushing a job makes trouble\" (also fair) replaced by an unsupported choice."
   ],
-  "wrongAnswers": [],
+  "wrongAnswers": [
+   "Which theme does the story develop? (case Q2, The Van List)"
+  ],
   "proofCheck": [
    {
     "q": "A theme starts as a seed, gets tested, then grows. Which moment shows it fully grown?",
@@ -685,14 +727,12 @@
     "ok": "yes"
    },
    {
-    "q": "Pick the fair, objective summary of the whole story so far.",
-    "ok": "no",
-    "note": "The single proof line covers only one event, not the whole summary; a summary has no one proof sentence."
+    "q": "Pick the fair, objective summary of this page.",
+    "ok": "yes"
    },
    {
     "q": "Pick the fair, objective summary.",
-    "ok": "no",
-    "note": "The single proof line covers only one event, not the whole summary; a summary has no one proof sentence."
+    "ok": "yes"
    },
    {
     "q": "A reader says, 'This story is about luck.' Is that reading supported?",
@@ -708,10 +748,6 @@
    },
    {
     "q": "The ending circles back. Which theme does the whole story prove?",
-    "ok": "yes"
-   },
-   {
-    "q": "What does Benny's trip mean? Say it with the best proof.",
     "ok": "yes"
    },
    {
@@ -732,8 +768,7 @@
    },
    {
     "q": "Pick the fair, objective summary.",
-    "ok": "no",
-    "note": "The single proof line covers only one event, not the whole summary; a summary has no one proof sentence."
+    "ok": "yes"
    },
    {
     "q": "Which theme does the text support?",
@@ -746,19 +781,22 @@
    {
     "q": "Which theme does the story develop?",
     "ok": "yes"
+   },
+   {
+    "q": "Pick the fair, objective summary.",
+    "ok": "yes"
+   },
+   {
+    "q": "Which event is the turning point of the plot?",
+    "ok": "yes"
    }
   ],
   "mustFix": [
-   "Last case has summary + theme but no 'is this reading supported?' question; tomorrow has 'supported?' + theme but no summary and no question on how setting, plot or the turning point build the theme. Neither covers the whole 'I can' (theme, how setting/plot/characters build it, test a reading, fair summary). Add the missing kinds to both.",
-   "Summary questions (scene 8, last case, class case if any): proof is one sentence, which cannot show a whole summary. Replace the proof tap with 'Which event is NOT in the summary?' or tap the beginning, middle and end lines, or drop the proof for summary questions and say so.",
-   "Silly or text-free wrong choices: scene 7 'The baby belongs to Mr. Ashkenazi'; scene 10 'Buses are not safe for boys'; case Q2 'Class trips are fun'; tomorrow Q2 'Vans never wait'; last case Q2 'Wallets get lost on buses'; summary decoys 'Benny goes to Cleveland' / 'A boy rides a bus'. Replace with real misreadings (a summary with an opinion, a theme that is only one part).",
-   "Right choice is first in nearly every question and the longest in the summary and theme questions; vary position and make wrong choices as full."
+   "Case Q2 (Which theme does the story develop?): 'Rushing a job makes trouble.' is also a fair reading of the whole story (Moshe rushes the list and Shloimy is left behind), so the marked answer is not the only right one. Replace that choice with a clearly weaker or unsupported one, e.g. 'Rabbi Stern should never have picked Moshe.'"
   ],
   "shouldFix": [
-   "Scene 5: proof 'You will ask.' needs 'You will not walk it' beside it to show 'take charge'.",
-   "Ladder step vs Grade 7 is thin (theme + a reading test); the 'test a reading against the text' is the real new step: make it half the last case.",
-   "Kodesh touches for a rebbe: tefillin bag, davening Minchah on a train, chuppah on a weekday night; nothing treated as an ordinary melacha."
+   "Scene 8 summary: choice A is too long but still fair; make the length difference clearer."
   ],
-  "notes": "Warm story with a real turning point and a good 'luck' reading test. Independent proof is lopsided across last case and tomorrow. Pictures judged from alt text only."
+  "notes": "Good Grade 8 step with luck test and summary. One ambiguous theme choice."
  }
 }

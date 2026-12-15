@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4, 'Words and language' room. He reads a whole library article, The Pull of the Moon, and fills a signal-word file: time order, cause and effect, compare. Each ask is pick and prove: he says what the signal words show, then taps the sentence that proves it. Watch me uses 1.0's own shul pipe lines once.",
  "meta": {
   "jobId": "T-0051",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -19,7 +19,10 @@
    "sourceFile": "src/U_G4_READ_COMP.html (lines 292-320; also src/CoreDataC457.html)",
    "sourceVersion": "tashbar-app local checkout, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can use signal words like then, because and but to tell how a part of a text is built: time order, cause and effect, or compare.",
@@ -241,7 +244,7 @@
     "choices": [
      "The time the moon needs to grow and shrink once.",
      "The dates when Pesach and Sukkos begin each year.",
-     "The full moon in the middle."
+     "The Jewish months were set by the sun."
     ],
     "answer": "The time the moon needs to grow and shrink once.",
     "proof": [
@@ -339,7 +342,7 @@
      "choices": [
       "Even a tiny boy can do a big thing.",
       "His brother is older than Mendel.",
-      "He swims because he is small."
+      "He swims because he learned at camp."
      ],
      "answer": "Even a tiny boy can do a big thing.",
      "proof": [
@@ -365,7 +368,7 @@
     "choices": [
      "It is not as strong.",
      "It is much stronger.",
-     "It does not pull at all."
+     "It pulls the water the other way."
     ],
     "answer": "It is not as strong.",
     "proof": [
@@ -450,8 +453,8 @@
      "q": "What made the creek spill out of its banks?",
      "choices": [
       "A long, heavy storm.",
-      "The old wooden bridge blocked the water.",
-      "The new stone bridge stood in its way."
+      "The old wooden bridge was under water.",
+      "The new stone bridge stood high above it."
      ],
      "answer": "A long, heavy storm.",
      "proof": [
@@ -580,7 +583,7 @@
      "choices": [
       "It holds its form.",
       "It spreads out flat.",
-      "It stays on the plate."
+      "It melts faster."
      ],
      "answer": "It holds its form.",
      "proof": [
@@ -630,7 +633,7 @@
     "choices": [
      "The sea had gone out.",
      "The sea had come in.",
-     "He built it at noon, when the sun is high."
+     "It was a very warm day."
     ],
     "answer": "The sea had gone out.",
     "proof": [
@@ -659,8 +662,8 @@
     "q": "What happened after Mendel built his sandcastle?",
     "choices": [
      "The water returned to the shore.",
-     "Mendel built a sandcastle.",
-     "The big rocks washed away."
+     "The tide stayed low all day.",
+     "Mendel's castle stayed standing."
     ],
     "answer": "The water returned to the shore.",
     "proof": [
@@ -693,13 +696,13 @@
   "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 3,
-  "g8_fairContent": 5,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 4,
+  "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -756,6 +759,10 @@
     "ok": "yes"
    },
    {
+    "q": "How is the part about the two bulges built? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "What made the creek spill out of its banks?",
     "ok": "yes"
    },
@@ -804,19 +811,18 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Silly wrong choices that can be ruled out by sound alone: scene 12 'It does not pull at all' (the sentence says it pulls, too), scene 10 twin 'He swims because he is small', case Q1 'The new stone bridge stood in its way', tomorrow Q3 'Mendel built a sandcastle.' (it just repeats the question). Replace each with a real near-miss from the page (scene 12: 'It pulls the water the other way'; case Q1: 'The old wooden bridge fell into the creek'; tomorrow Q3: 'The big rocks washed away, too')."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Check Q2: 'It stays on the plate' is also true of the cubes, so it competes with the right answer; use 'It melts faster'.",
-   "Scene 7 wrong choice 'The full moon in the middle' is weak; use 'The Jewish months were set by the sun'.",
-   "Tomorrow Q1: 'He built it at noon, when the sun is high' is text-free; use 'It was a very warm day'."
+   "Last case and tomorrow: several answers (ice holds its shape, the sea had gone out, heat melts ice) can be guessed from what a boy already knows; swap in made-up facts so only the text answers.",
+   "Scene 7 wrong choice 'The Jewish months were set by the sun' is not in the text and breaks the choice pattern; the key also accepts 'That is why...' alone.",
+   "Kodesh touch for a rebbe: Jewish month length 29 or 30 days; Pesach and Sukkos on the fifteenth."
   ],
-  "notes": "Clear signal-word routine across time, cause and compare, with true moon facts; wrong choices are sometimes too easy. Rebbe: Rosh Chodesh, Jewish month length, Pesach and Sukkos on the 15th.",
+  "notes": "Clear Grade 4 signal-word lesson with real texts and twins; the independent proof leans on common knowledge.",
   "fixedAfterScoring": [
    "Every must-fix applied: plausible wrong choices from the text, picAfter on the crescent page, clearer proofs and pronouns, new word for the word-parts twin.",
    "15 Dec 2026 must-fix round: build-it limited to the bulges part, time-order asks added, decoys rewritten.",
-   "15 Dec 2026 (lead): tomorrow time-order question asks what happened after the sandcastle, so only one answer fits."
+   "15 Dec 2026 (lead): tomorrow time-order question asks what happened after the sandcastle, so only one answer fits.",
+   "15 Dec 2026 (2nd review): silly wrong choices replaced with real near-misses from the page (scenes 7, 10 twin, 12, case Q1, last case Q2, tomorrow Q1 and Q3)."
   ]
  }
 }

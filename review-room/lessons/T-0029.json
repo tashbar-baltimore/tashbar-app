@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 4 'Point of view and the author', RL.8.6. Rebuilt from 1.0 READ.LIT.L09.09 Dramatic Irony. He reads a whole short play and finds, scene by scene, what the audience knows that the characters do not, and how that gap builds suspense and humor. Then a new scene with help, and a last scene alone.",
  "meta": {
   "jobId": "T-0029",
-  "version": 5,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -19,7 +19,10 @@
    "sourceFile": "src/CoreDataC68H2.html ('READ.LIT.L09.09': teach, practice, and the One Bite lesson)",
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-14",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 6,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell how the difference between what the audience knows and what the characters know creates suspense or humor, and prove it with the lines of the play.",
@@ -148,7 +151,7 @@
     "q": "What do the two boys now believe about their rebbe?",
     "choices": [
      "He will be gone after Thursday.",
-     "He wants to give the class a cake on Thursday.",
+     "He is only moving to a new room.",
      "He wants a big fuss made over his last day."
     ],
     "answer": "He will be gone after Thursday.",
@@ -230,8 +233,8 @@
     "q": "What does the audience know in this scene that Rabbi Fein does not?",
     "choices": [
      "The boys are planning a kind farewell, not a prank.",
-     "The menahel will stop the boys before Thursday.",
-     "The boys are planning a prank after all."
+     "The boys have been whispering and hiding bags.",
+     "Benny has been carrying a ladder around school."
     ],
     "answer": "The boys are planning a kind farewell, not a prank.",
     "proof": [
@@ -302,8 +305,8 @@
     "q": "Why is the ending funny instead of sad?",
     "choices": [
      "All their goodbyes were for a rebbe who is staying.",
-     "Shimmy drops the cake, and it lands on the floor.",
-     "Rabbi Fein tells the boys that he will retire after all."
+     "Rabbi Fein laughs until he has to wipe his eyes.",
+     "Shimmy slowly lowers the cake in the long silence."
     ],
     "answer": "All their goodbyes were for a rebbe who is staying.",
     "proof": [
@@ -413,8 +416,8 @@
      "q": "What feeling does this gap build?",
      "choices": [
       "Suspense, then relief: will Tatty find it?",
-      "Humor only: Tatty knows about the gift already",
-      "Neither: nothing is hidden in the closet"
+      "Surprise: we did not know about the gift",
+      "Sadness: we feel sorry for Yaakov"
      ],
      "answer": "Suspense, then relief: will Tatty find it?",
      "proof": [
@@ -429,8 +432,8 @@
       "q": "What feeling does this gap build?",
       "choices": [
        "Suspense: will Abba find the cake?",
-       "Humor: we laugh because Abba already knows",
-       "Neither: nothing is hidden in the oven"
+       "Humor: Abba's plan to warm up soup makes us laugh",
+       "Worry: we fear the cake will burn in the oven"
       ],
       "answer": "Suspense: will Abba find the cake?",
       "proof": [
@@ -485,8 +488,8 @@
      "q": "What does the audience feel as Zeidy lifts the foil?",
      "choices": [
       "Suspense: we worry about what Zeidy will find.",
-      "Humor: we laugh because Zeidy already knows.",
-      "Neither: nothing is hidden from Zeidy."
+      "Relief: we know Moshe has fixed the problem.",
+      "Sadness: we feel sorry that the liver is wasted."
      ],
      "answer": "Suspense: we worry about what Zeidy will find.",
      "proof": [
@@ -538,7 +541,7 @@
     "choices": [
      "A drill was coming at ten.",
      "The end of Rabbi Gross’s favorite story.",
-     "That Rabbi Gross was out sick."
+     "That Rabbi Gross's story is about a wolf."
     ],
     "answer": "A drill was coming at ten.",
     "proof": [
@@ -565,8 +568,8 @@
     "q": "What does the gap make the audience feel?",
     "choices": [
      "Suspense, then humor, as we wait for the alarm to cut him off.",
-     "Sadness, because the boys are tired of the story.",
-     "Nothing, because Rabbi Gross knows about the drill."
+     "Sympathy: we feel sorry for the boys, stuck in a long story",
+     "Worry: we fear something dangerous is about to happen to the class"
     ],
     "answer": "Suspense, then humor, as we wait for the alarm to cut him off.",
     "proof": [
@@ -624,14 +627,14 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
-  "g9_graphics": 4,
-  "g10_interesting": 5,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 5,
+  "scoredVersion": 6,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -676,7 +679,7 @@
     "ok": "yes"
    },
    {
-    "q": "Why is the ending funny instead of sad?",
+    "q": "Why do the boys plan a farewell for a rebbe who is staying? Say it with proof.",
     "ok": "yes"
    },
    {
@@ -685,10 +688,6 @@
    },
    {
     "q": "What does the reader know that the uncle does not?",
-    "ok": "yes"
-   },
-   {
-    "q": "What feeling does this gap build?",
     "ok": "yes"
    },
    {
@@ -724,22 +723,20 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Effect questions (case 'What feeling does this gap build?', its twin, last case Q3, tomorrow Q3): the wrong choices 'Humor only/Humor: we laugh because X already knows' and 'Neither: nothing is hidden...' repeat the same shape every time and can be ruled out without reading (the first contradicts the gap, the second denies it). Replace with real near-misses, e.g. 'Sadness: we feel sorry for Yaakov' or 'Surprise: we did not know about the gift'.",
-   "Scene 8 and scene 6: wrong choices 'Shimmy drops the cake, and it lands on the floor' and 'Rabbi Fein tells the boys that he will retire after all' (scene 8), 'The menahel will stop the boys before Thursday' (scene 6) and tomorrow Q1 'That Rabbi Gross was out sick' are not in the play or are silly. Use true-but-weaker lines from the page."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Check Q3 asks for suspense and Q4 for humor on the same moment; make sure the proof for each is different (Q3 uses Moshe shutting his eyes; fine).",
-   "Scene 4 wrong choice 'He wants to give the class a cake' is a weak trap.",
-   "A Friday-afternoon kitchen scene is ordinary food prep; no melacha shown."
+   "Pictures: the same empty-classroom picture serves scenes 3, 5 and 6 (loose stand-ins); orders are noted.",
+   "Build-it wrong tile 'Shimmy read it in a note on the board' is not in the play.",
+   "Tomorrow Q2 'the menahel had cancelled the drill' is not in the text."
   ],
-  "notes": "Strong, funny Grade 8 irony play with a real stage-direction move; effect questions rely on guessable wrong choices. Rebbe: Mincha, tefillin gift, Friday kitchen.",
+  "notes": "Strong Grade 8 irony lesson; the gap between audience and character is proved line by line, twins and last case hold the skill.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, the office picture shown after he answers, the hidden gift said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
    "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (loose stand-in pictures not changed).",
    "15 Dec 2026 must-fix round: case ending rewritten, decoys and proofs fixed, tomorrow covers the feeling.",
-   "15 Dec 2026 (lead): check Q1 third choice is now a guess the text rules out (Moshe never tells Zeidy)."
+   "15 Dec 2026 (lead): check Q1 third choice is now a guess the text rules out (Moshe never tells Zeidy).",
+   "15 Dec 2026 (2nd review): all effect-question wrong choices rewritten as real readings of their scene (case, twin, last case Q3, tomorrow Q3); scene 4/6/8 and tomorrow Q1 wrong choices from the play."
   ]
  }
 }

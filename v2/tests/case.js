@@ -1,0 +1,102 @@
+/* 2.0 TEST: The Case Files 2.0 (v2/app/games/case/), the capitals, punctuation and usage game, played as a made-up boy.
+   1. The bank: 21 levels in ladder order (M1..Z1), all 536 documents: the key is judged right and a wrong answer wrong, the page item
+      never holds its key, pick and fix tiles hold the key, type blocks can build it, order parts are the letter's parts, every document
+      has its reason and every level its "How to do it".
+   2. The page: builds v2/ and plays it with real taps (the word, the stamp, the letter blocks, the seal), never a shortcut:
+      a run of M1 at 1366x768 to its end card with 2 misses on purpose; at 390x844 the first documents of Q1 (talking marks), X1 (letter
+      blocks) and F1 (sealing a letter), each with a miss. Checks: no page errors; a miss shows the WHY card with "Remember"; one pay
+      (preview) per first-try right document; no document twice in a run (re-asks aside); every tap target at least 64px tall; nothing
+      wider than the screen.
+   Run alone: node v2/tests/case.js. Returns { fails, oks }. */
+const path = require('path'), fs = require('fs'), os = require('os'), cp = require('child_process');
+const R = path.join(__dirname, '..', '..');
+module.exports = async function (browser) {
+  const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'case');
+  const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
+  run('bank.js'); run('help.js'); const B = win.CASEBANK, H = win.CASEHELP;
+  const want = 'M1 M2 M3 S1 A1 A2 C1 Q1 U1 U2 K1 K2 T1 T2 X1 E1 F1 W1 W2 P1 Z1';
+  if (B.levels.map(l => l.id).join(' ') !== want) out.fails.push('Case bank: levels are ' + B.levels.map(l => l.id).join(' ') + ', want ' + want);
+  let n = 0; const bad = [];
+  B.levels.forEach((l, k) => {
+    if (l.n !== k) bad.push(l.id + ' out of order');
+    if (!H.howTo(l.id).steps.length || !H.STORY[l.ch] || !H.CLUE[l.ch]) bad.push(l.id + ' help');
+    for (let i = 0; i < l.count; i++) { n++;
+      const it = B.item(l.id, i), a = B.judge(l.id, i, '__').right, rv = B.reveal(l.id, i);
+      if (a == null || !B.judge(l.id, i, a).ok) { bad.push(l.id + '#' + i + ' the key is judged wrong'); continue; }
+      if (B.judge(l.id, i, a + 'x').ok) bad.push(l.id + '#' + i + ' a wrong answer is judged right');
+      if ('right' in it || 'key' in it || 'fixed' in it) bad.push(l.id + '#' + i + ' the page item holds its key');
+      if (!rv.why || rv.why.length < 8 || !H.ask(it)) bad.push(l.id + '#' + i + ' no reason or ask');
+      if ((it.kind === 'pick' || it.kind === 'fix') && it.tiles.indexOf(a) < 0) bad.push(l.id + '#' + i + ' the key is not a tile');
+      if ((it.kind === 'pick' || it.kind === 'fix') && new Set(it.tiles).size !== it.tiles.length) bad.push(l.id + '#' + i + ' two tiles the same');
+      if (it.kind === 'type') { const pool = it.blocks.slice(); if (!a.split('').every(c => { const j = pool.indexOf(c); if (j < 0) return false; pool.splice(j, 1); return true; })) bad.push(l.id + '#' + i + ' the blocks cannot build the key'); }
+      if (it.kind === 'order' && it.parts.slice().sort().join('|') !== a.split(' | ').sort().join('|')) bad.push(l.id + '#' + i + ' the parts are not the letter');
+      if (it.kind === 'spot' && a !== 'ok' && !(Number(a) < it.text.split(' ').length)) bad.push(l.id + '#' + i + ' spot key off the page');
+    }
+  });
+  if (bad.length) out.fails.push('Case bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Case bank: 21 levels in order, all ' + n + ' documents: keys, judge, tiles, blocks, parts and reasons right');
+  if (!browser) return out;
+  const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2case-'));
+  try { cp.execFileSync(process.execPath, [path.join(R, 'v2', 'build.js')], { env: Object.assign({}, process.env, { V2_OUT: dist }), stdio: 'pipe' }); }
+  catch (e) { out.fails.push('Case: build failed: ' + String(e.stderr || e).slice(0, 200)); return out; }
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.glb': 'model/gltf-binary' };
+  /* his hands: tap what a boy taps for the answer v (or a wrong one) */
+  async function act(pg, cur, m) {
+    const it = B.item(cur.lv, cur.i), a = B.judge(cur.lv, cur.i, '__').right;
+    if (it.kind === 'spot') { const v = m ? (a === 'ok' ? '0' : 'ok') : a; return v === 'ok' ? pg.click('.cf-clean') : pg.click('.cf-w[data-i="' + v + '"]'); }
+    if (it.kind === 'pick' || it.kind === 'fix') { const v = m ? it.tiles.find(t => t !== a) : a; return pg.click('.cf-stamp[data-a="' + v.replace(/"/g, '\\"') + '"]'); }
+    if (it.kind === 'type') { const used = new Set(); const w = m ? a.split('').reverse().join('') + (a.length < 2 ? 'x' : '') : a;
+      for (const c of w) { let j = it.blocks.findIndex((b, k) => b === c && !used.has(k)); if (j < 0) j = it.blocks.findIndex((b, k) => !used.has(k)); used.add(j); await pg.click('.cf-blk[data-i="' + j + '"]'); }
+      if (m && w === a) await pg.click('.cf-back'); return pg.click('#send'); }
+    if (it.kind === 'multi') { const ix = a.split(',').map(Number), tap = m ? ix.slice(0, -1).concat(ix.length > 1 ? [] : [ix[0] === 0 ? 1 : 0]) : ix; for (const i of tap) await pg.click('.cf-w[data-i="' + i + '"]'); return pg.click('#send'); }
+    if (it.kind === 'order') { const ps = a.split(' | '); if (m) ps.reverse(); for (const p of ps) await pg.click('.cf-part[data-i="' + it.parts.indexOf(p) + '"]'); return pg.click('#send'); }
+  }
+  async function play(w, h, lv, docs, miss) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; });
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    const tag = w + 'x' + h + ' ' + lv;
+    try {
+      await pg.goto('http://v2.test/games/case/index.html?lv=' + lv); await pg.waitForFunction(() => window.__case, null, { timeout: 60000 });
+      let missed = 0, sent = 0, sawWhy = false, keyOnPage = false, small = ''; const seen = {}; let twice = false;
+      for (let k = 0; k < docs; k++) {
+        await pg.waitForFunction(() => { const s = window.__case.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
+        const s = await pg.evaluate(() => { const s = window.__case.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test((document.querySelector('.cf-dochead small') || {}).textContent || ''), seq: s.seq }; });
+        if (!s.R) break;
+        keyOnPage = keyOnPage || /"right"|"fixed"/.test(JSON.stringify(await pg.evaluate(() => window.__case.state().cur)));
+        const id = s.cur.lv + ':' + s.cur.i; if (!s.again && seen[id]) twice = true; seen[id] = 1;
+        small = small || await pg.evaluate(() => { const b = [...document.querySelectorAll('.cf-doc button:not(:disabled), .cf-hear, .cf-how')].find(b => b.getBoundingClientRect().height < 63.5); return b ? b.className + ' ' + Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
+        const m = !s.again && miss.indexOf(k) >= 0; if (m) missed++; sent++;
+        await act(pg, s.cur, m);
+        if (m) { await pg.waitForSelector('#gotit', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#gotit'); }
+        else await pg.waitForFunction(q => !window.__case.state().R || window.__case.state().seq !== q, s.seq, { timeout: 60000 });
+        if (await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) { out.fails.push('Case ' + tag + ': wider than the screen at document ' + (k + 1)); break; }
+      }
+      if (keyOnPage) out.fails.push('Case ' + tag + ': the item on the page holds its key');
+      if (twice) out.fails.push('Case ' + tag + ': the same document came twice in one run');
+      if (small) out.fails.push('Case ' + tag + ': a tap target under 64px: ' + small);
+      if (miss.length && !sawWhy) out.fails.push('Case ' + tag + ': no WHY card with "Remember" after a miss');
+      if (docs >= 30) {
+        await pg.waitForSelector('.cf-endcard', { timeout: 60000 }).catch(() => {});
+        if (!await pg.$('.cf-endcard')) out.fails.push('Case ' + tag + ': the run did not reach its end card');
+        const st = await pg.evaluate(() => window.__case.state().stage);
+        if (st.firstTry !== 20 - missed) out.fails.push('Case ' + tag + ': paid ' + st.firstTry + ' first-try documents, want ' + (20 - missed));
+        if (process.env.CASE_SHOTS) await pg.screenshot({ path: path.join(process.env.CASE_SHOTS, 'end-' + w + '.png') });
+      }
+      if (errs.length) out.fails.push('Case ' + tag + ': page errors: ' + errs.slice(0, 3).join(' | '));
+      else out.oks.push('Case ' + tag + ': read ' + sent + ' documents by tapping (' + missed + ' missed on purpose), no errors');
+    } catch (e) { out.fails.push('Case ' + tag + ': ' + String(e).slice(0, 200)); }
+    await ctx.close();
+  }
+  await play(1366, 768, 'M1', 30, [2, 9]);
+  await play(390, 844, 'Q1', 5, [1]);
+  await play(390, 844, 'X1', 4, [0]);
+  await play(390, 844, 'F1', 6, [0]);
+  return out;
+};
+if (require.main === module) (async () => {
+  const { chromium } = require('playwright'); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const r = await module.exports(b); await b.close(); r.oks.forEach(x => console.log('ok   ' + x)); r.fails.forEach(x => console.log('FAIL ' + x)); process.exit(r.fails.length ? 1 : 0);
+})();

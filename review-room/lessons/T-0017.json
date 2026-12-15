@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 3. Strand 3 'Characters, setting and plot', step 2 (RL.3.3). He reads chapters 4 to 6 of the library chapter book The Shabbos Street Club and the Clock Tower Mystery (the stakeout, the bird book, the argument; the book's own words in short parts, with its own pictures) and fills a character file: a trait, what each boy wants, what an action makes happen, and how Naftali changes. Most questions are pick-and-prove. A new short story with help, then a last story alone.",
  "meta": {
   "jobId": "T-0017",
-  "version": 4,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "3",
@@ -210,7 +210,7 @@
     "choices": [
      "Upset that they missed it",
      "Glad the moving truck is gone at last",
-     "Scared of the truck"
+     "Guilty, as if it were his fault"
     ],
     "answer": "Upset that they missed it",
     "proof": [
@@ -274,7 +274,7 @@
    "type": "page",
    "pic": "g3-clock-c5",
    "alt": "On a rainy afternoon in the shul library, boys lean over a big open bird guide while Rabbi Feld smiles beside them.",
-   "text": "“In cold weather, a crow will often choose a sunny perch where it can warm itself. Crows are creatures of habit. A crow may come back to the same perch at the same time every day.”\n\nNobody said anything. The rain drummed on the window.\n\n“The same perch,” whispered Avi. “At the same time every day.”",
+   "text": "“In cold weather, a crow picks a sunny perch to warm itself. A crow may come back to the same perch at the same time every day.”\n\nNobody said anything. The rain drummed on the window.\n\n“The same perch,” whispered Avi. “At the same time every day.”",
    "ask": {
     "q": "Chaim reads from the bird book. Which boy is first to say the clue out loud?",
     "answer": "Avi",
@@ -296,8 +296,8 @@
     "q": "What does Naftali want?",
     "choices": [
      "To stop the crow so the clock works",
-     "To paint the clock face a new color",
-     "To sit a crow on the long hand"
+     "To hurt the crow so it never comes back",
+     "To show off his big drawing"
     ],
     "answer": "To stop the crow so the clock works",
     "proof": [
@@ -331,8 +331,8 @@
     "q": "Why is Avi against the spikes?",
     "choices": [
      "He does not want the bird hurt.",
-     "He thinks the bird is a guest at the club.",
-     "He wants the clock to keep stopping."
+     "He thinks the crow is not why the clock stops.",
+     "He is angry that Naftali is bossing the club."
     ],
     "answer": "He does not want the bird hurt.",
     "proof": [
@@ -443,8 +443,8 @@
     "q": "Why can't Naftali sleep?",
     "choices": [
      "He feels bad about the fight.",
-     "He is excited about the spikes.",
-     "He is scared of the crow on his drawing."
+     "He is still angry at Avi.",
+     "He keeps wondering what a crow would want."
     ],
     "answer": "He feels bad about the fight.",
     "proof": [
@@ -674,6 +674,21 @@
      "slot": "then",
      "icon": "when",
      "label": "So then:"
+    },
+    {
+     "q": "What is Ari like?",
+     "choices": [
+      "Careful. He checks the work.",
+      "Lazy. He wants to stop early.",
+      "Bossy. He wants to build it alone."
+     ],
+     "answer": "Careful. He checks the work.",
+     "proof": [
+      "He held the big square to the corner."
+     ],
+     "slot": "who",
+     "label": "Ari is:",
+     "icon": "who"
     }
    ]
   },
@@ -724,6 +739,21 @@
     "slot": "trait",
     "icon": "what",
     "label": "He is:"
+   },
+   {
+    "q": "What happens because Gavriel owns up and acts fast?",
+    "choices": [
+     "The breakfast is cancelled",
+     "The boys still get their breakfast soon",
+     "Nobody finds out about the urn"
+    ],
+    "answer": "The boys still get their breakfast soon",
+    "proof": [
+     "the breakfast was only a little late"
+    ],
+    "slot": "then",
+    "icon": "when",
+    "label": "So then:"
    }
   ]
  },
@@ -746,24 +776,26 @@
   "why": "Trait, reason and what happens next is the core of every character question from Grade 3 on. A short daily round: a 5-sentence story, pick the trait, the reason, or what his action makes happen, and tap the proof."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
-  "g6_flow": 4,
-  "g7_realTeaching": 3,
-  "g8_fairContent": 3,
-  "g9_graphics": 4,
-  "g10_interesting": 5,
+  "g6_flow": 5,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 2, 12 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, balanced answer lengths, wrong choices about things on the page; pictures that show the answer or the next page shown after he answers.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "silly wrong choices replaced with real misreadings (scenes 7, 10, 11, 14); bird-book quote shortened; last case now asks what Ari is like and why Yehuda gives in; tomorrow gets a \"what happens because\" question. Tomorrow is already a Sunday siyum (no Shabbos melacha); left for the rebbe",
+   "15 Dec 2026 (lead): last case now has \"What is Ari like?\" (proof: he held the big square to the corner)."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -844,10 +876,6 @@
     "ok": "yes"
    },
    {
-    "q": "What is Naftali like at the end? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "What is Boruch like?",
     "ok": "yes"
    },
@@ -878,19 +906,19 @@
    {
     "q": "What is Gavriel like?",
     "ok": "yes"
+   },
+   {
+    "q": "What happens because Gavriel owns up and acts fast?",
+    "ok": "yes"
    }
   ],
   "mustFix": [
-   "Tomorrow's case (nextDay): Gavriel forgets to plug in the Kiddush urn, then 'ran to boil water in pots' after davening. If this is Shabbos or Yom Tov (Kiddush after davening), plugging in and boiling water are melachos treated as ordinary. Rewrite the story with a non-Shabbos event (a class siyum, a Sunday breakfast) or remove the water/urn; a rebbe must check.",
-   "Last case has only 'why' (stated word for word: 'wanted the sukkah up before dark') and 'what happens'; there is NO question on what the character is like, so it does not cover the 'I can'. Replace Q1 with 'What is Ari like?' (careful) and keep Q2; add the 'why' as a harder question about Yehuda's reason. Tomorrow has feeling + trait but no 'what happens because', add it.",
-   "Text-free or silly wrong choices: scene 10 'To paint the clock face a new color' and 'To sit a crow on the long hand'; scene 11 'He thinks the bird is a guest at the club' and 'He wants the clock to keep stopping'; scene 14 'He is excited about the spikes' / 'scared of the crow on his drawing'; scene 7 'Scared of the truck'. Replace with real misreadings from the page."
+   "Last case (scene 22) has no 'What is Ari like?' question although the fix note says it was added: the 'I can' has trait, reason and result, and the last case asks only reason and result. Add: 'What is Ari like?' Careful / In a rush / Grumpy, proof 'It looks crooked' or 'He held the big square to the corner'."
   ],
   "shouldFix": [
-   "Scene 9 bird-book quote (creatures of habit, perch, warm itself) is too hard for Grade 3 at about 40 words; shorten or explain.",
-   "Several screens have no question (4, 6, 15); fine for reading but the batch of asks is uneven.",
-   "Last case Q1 is answerable by matching 'dark' in the text; ask a why that needs a short inference.",
-   "Kodesh touches for a rebbe: sukkah built before Yom Tov (fine), Kiddush/urn (see mustFix), Saba's 'you don't chase away a guest'."
+   "Scene 14: 'He keeps wondering what a crow would want' is also in the text; consider a clearer wrong choice.",
+   "The one park-bench picture is reused where the truck has gone (scenes 7-8)."
   ],
-  "notes": "Solid trait/reason/action model with a clear watch-me and good twins. Two problems: tomorrow's Kiddush story, and the last case never asks what the character is like. Pictures judged from alt text only."
+  "notes": "Good Grade 3 scaffold. Last case misses the trait part."
  }
 }

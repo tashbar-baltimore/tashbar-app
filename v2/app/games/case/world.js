@@ -1,0 +1,197 @@
+/* v2/app/games/case/world.js: THE CASE FILES 2.0, Lanternford in 3D (three.js, 2.0's own copy in v2/app/lib).
+   Dusk, two weeks before Pesach. A cobbled street between plaster, brick and tiled houses with lit windows; twenty lanterns down the street,
+   dark until he cracks a document: each right answer lights the next one and he walks on to it with Reb Tzvi. At the end of the street stands
+   the chapter's place (the market stalls, the post office, the Herald's print house, Town Hall with its clock tower, the print shop, the
+   records house) and, in chapter 7, the river and the Lantern Bridge. No words in the world. The world never judges: the game tells it.
+   Pictures named here (so v2/build.js copies them): /pics/game-tex-cobble.webp /pics/game-tex-plaster.webp /pics/game-tex-brick.webp
+   /pics/game-tex-rooftile.webp /pics/game-tex-slate.webp /pics/game-tex-planks.webp /pics/game-tex-granite.webp /pics/game-tex-water.webp
+   /pics/game-tex-sandstone.webp /pics/game-tex-brass.webp /pics/game-tex-meadow.webp /pics/game-sky-dusk-1.webp
+   /models/game-lantern-2.glb /models/game-house-2.glb /models/game-shul-2.glb /models/game-guide.glb /models/game-boy.glb /models/game-pine-2.glb
+   /models/game-boat-2.glb */
+import * as THREE from '../../lib/three.module.min.js';
+import { GLTFLoader } from '../../lib/GLTFLoader.js';
+
+function rnd(seed) { let t = seed >>> 0; return function () { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
+
+export async function createTown(canvas) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  let pr = Math.min(window.devicePixelRatio || 1, 1.5); renderer.setPixelRatio(pr);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(48, 1, 0.1, 1200);
+  const TL = new THREE.TextureLoader(), maxA = renderer.capabilities.getMaxAnisotropy();
+  function tex(name, rx, ry) { const t = TL.load('/pics/game-tex-' + name + '.webp'); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, maxA); t.repeat.set(rx || 1, ry || rx || 1); return t; }
+  const mat = (name, rx, ry, o) => new THREE.MeshStandardMaterial(Object.assign({ map: tex(name, rx, ry), roughness: 0.9, metalness: 0 }, o || {}));
+  function box(w, h, d, m, cast) { const x = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); x.castShadow = cast !== false; x.receiveShadow = true; return x; }
+
+  /* ---------- sky and light: dusk ---------- */
+  const skyT = TL.load('/pics/game-sky-dusk-1.webp'); skyT.colorSpace = THREE.SRGBColorSpace;
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), new THREE.MeshBasicMaterial({ map: skyT, side: THREE.BackSide, fog: false, depthWrite: false }));
+  scene.add(sky);
+  scene.fog = new THREE.Fog(0x3b3556, 40, 190);
+  const hemi = new THREE.HemisphereLight(0x8d90c8, 0x4a3828, 1.25); scene.add(hemi);
+  const moon = new THREE.DirectionalLight(0xffc89a, 1.25); moon.position.set(-20, 26, -40); moon.castShadow = true;
+  moon.shadow.mapSize.set(1024, 1024); Object.assign(moon.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 }); moon.shadow.bias = -0.0006; scene.add(moon); scene.add(moon.target);
+
+  /* ---------- the street: runs from z = 8 toward -z ---------- */
+  const LEN = 96, STEP = 4.2;          /* lantern k stands at z = -k * STEP */
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 260), mat('meadow', 50)); ground.rotation.x = -Math.PI / 2; ground.position.set(0, -0.02, -60); ground.receiveShadow = true; scene.add(ground);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(7, LEN + 20), mat('cobble', 3, 40)); road.rotation.x = -Math.PI / 2; road.position.set(0, 0.01, -LEN / 2 + 8); road.receiveShadow = true; scene.add(road);
+  const walkM = mat('granite', 1, 40);
+  [-1, 1].forEach(s => { const w = box(2.2, 0.16, LEN + 20, walkM, false); w.position.set(s * 4.6, 0.08, -LEN / 2 + 8); scene.add(w); });
+
+  /* houses on both sides: boxes with plaster or brick, tiled or slate roofs, lit windows */
+  const walls = [mat('plaster', 2, 1.4), mat('brick', 2, 1.5), mat('plaster', 2, 1.4, { color: 0xf0d9b8 }), mat('sandstone', 2, 1.4)];
+  const roofs = [mat('rooftile', 3, 2), mat('slate', 3, 2)];
+  const winOn = new THREE.MeshStandardMaterial({ color: 0xffd58a, emissive: 0xffb54a, emissiveIntensity: 1.3, roughness: 0.6 });
+  const doorM = mat('planks', 1, 2), frameM = new THREE.MeshStandardMaterial({ color: 0x3b2a1c, roughness: 0.8 });
+  const rr = rnd(7), houses = new THREE.Group(); scene.add(houses);
+  function roof(w, d, m) { const g = new THREE.Group(), h = w * 0.42; const sh = new THREE.Shape(); sh.moveTo(-w / 2 - 0.3, 0); sh.lineTo(0, h); sh.lineTo(w / 2 + 0.3, 0); sh.lineTo(-w / 2 - 0.3, 0);
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: d + 0.6, bevelEnabled: false }); geo.translate(0, 0, -(d + 0.6) / 2); const r = new THREE.Mesh(geo, m); r.castShadow = true; g.add(r); return g; }
+  function house(x, z, side, w, h, d) {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; houses.add(g);
+    const wm = walls[Math.floor(rr() * walls.length)], body = box(w, h, d, wm); body.position.y = h / 2; g.add(body);
+    const rf = roof(w, d, roofs[Math.floor(rr() * roofs.length)]); rf.position.y = h; g.add(rf);
+    const ch = box(0.5, 1.4, 0.5, walls[1]); ch.position.set(w * 0.25, h + w * 0.3, -d * 0.2); g.add(ch);
+    const door = box(1.0, 1.9, 0.12, doorM); door.position.set(-w * 0.22, 0.95, d / 2 + 0.05); g.add(door);
+    for (let fl = 0; fl < Math.floor(h / 2.6); fl++) for (let k = 0; k < 2; k++) {
+      if (fl === 0 && k === 0) continue;
+      const lit = rr() < 0.75, wn = box(0.8, 1.0, 0.08, lit ? winOn : frameM, false); wn.position.set((k ? 1 : -1) * w * 0.24, 1.5 + fl * 2.5, d / 2 + 0.05); g.add(wn);
+      const sill = box(1.0, 0.1, 0.18, frameM, false); sill.position.set(wn.position.x, wn.position.y - 0.56, d / 2 + 0.08); g.add(sill);
+    }
+    return g;
+  }
+  for (const side of [-1, 1]) { let z = 6; while (z > -LEN + 6) { const w = 4.2 + rr() * 2.2, h = 4.4 + rr() * 3.2, d = 5 + rr() * 2; house(side * (6.2 + d / 2), z - w / 2, side, w, h, d); z -= w + 0.25 + rr() * 0.6; } }
+
+  /* ---------- the shared models ---------- */
+  const gl = new GLTFLoader(), load = u => new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null)));
+  const [lanS, guideS, boyS, shulS, pineS, boatS, house2S] = await Promise.all(['/models/game-lantern-2.glb', '/models/game-guide.glb', '/models/game-boy.glb', '/models/game-shul-2.glb', '/models/game-pine-2.glb', '/models/game-boat-2.glb', '/models/game-house-2.glb'].map(load));
+  function place(src, x, y, z, s, ry, parent) { if (!src) return null; const o = src.clone(true); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry || 0; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); (parent || scene).add(o); return o; }
+  const parts = o => { const p = {}; if (o) o.traverse(m => { if (m.name) p[m.name] = m; }); return p; };
+
+  /* ---------- twenty lanterns: dark until he finds a clue ---------- */
+  const N = 20, lanterns = [];
+  const glowT = (function () { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 31); g.addColorStop(0, 'rgba(255,230,160,1)'); g.addColorStop(0.35, 'rgba(255,190,90,.55)'); g.addColorStop(1, 'rgba(255,160,60,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  const postM = mat('planks', 1, 3), brassM = mat('brass', 1, 1, { metalness: 0.6, roughness: 0.4 });
+  for (let k = 0; k < N; k++) {
+    const side = k % 2 ? 1 : -1, x = side * 3.9, z = -k * STEP - 2;
+    let o = place(lanS, x, 0, z, 1.5, side < 0 ? 0 : Math.PI), headY = 3.2;
+    if (!o) { o = new THREE.Group(); o.position.set(x, 0, z); const p = box(0.14, 3, 0.14, postM); p.position.y = 1.5; o.add(p); const hd = box(0.45, 0.55, 0.45, brassM); hd.position.y = 3.2; o.add(hd); scene.add(o); }
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 8), new THREE.MeshStandardMaterial({ color: 0x4a4030, emissive: 0xffb347, emissiveIntensity: 0 }));
+    core.position.set(x, headY, z); scene.add(core);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); halo.scale.set(2.6, 2.6, 1); halo.position.copy(core.position); scene.add(halo);
+    if (o) o.traverse(m => { if (m.isMesh && m.material && m.material.emissive) { m.material = m.material.clone(); m.material.emissiveIntensity = 0; m.userData.glow = true; } });
+    lanterns.push({ o, core, halo, x, z, on: 0, want: 0, flick: 0 });
+  }
+  /* a few real lights ride with the newest lit lanterns (twenty point lights would be too slow) */
+  const LIGHTS = [0, 1, 2, 3].map(() => { const l = new THREE.PointLight(0xffb45a, 0, 11, 1.6); scene.add(l); return l; });
+
+  /* ---------- the chapter's place at the end of the street ---------- */
+  const endZ = -N * STEP - 10, placeG = new THREE.Group(); placeG.position.set(0, 0, endZ); scene.add(placeG);
+  const sandM = mat('sandstone', 3, 2), slateM = roofs[1], tileM = roofs[0], plasterM = walls[0], brickM = walls[1], plankM = mat('planks', 2, 1);
+  function hall(w, h, d, wm, rm) { const g = new THREE.Group(); const b = box(w, h, d, wm); b.position.y = h / 2; g.add(b); const r = roof(w, d, rm); r.rotation.y = Math.PI / 2; r.position.y = h; r.scale.set(d / w, 1, w / d); g.add(r);
+    const dr = box(1.6, 2.6, 0.15, doorM); dr.position.set(0, 1.3, d / 2 + 0.06); g.add(dr);
+    for (let k = -1; k <= 1; k += 2) for (let f = 0; f < 2; f++) { const wn = box(1, 1.3, 0.1, winOn, false); wn.position.set(k * w * 0.3, 2 + f * 2.6, d / 2 + 0.06); if (wn.position.y < h - 0.8) g.add(wn); } return g; }
+  function stall(x, z, col) { const g = new THREE.Group(); g.position.set(x, 0, z); const top = box(2.4, 0.12, 1.2, plankM); top.position.y = 1; g.add(top);
+    [[-1.1, -0.5], [-1.1, 0.5], [1.1, -0.5], [1.1, 0.5]].forEach(p => { const l = box(0.1, 2.4, 0.1, plankM); l.position.set(p[0], 1.2, p[1]); g.add(l); });
+    const c = document.createElement('canvas'); c.width = 256; c.height = 32; const cx = c.getContext('2d'); for (let i = 0; i < 8; i++) { cx.fillStyle = i % 2 ? '#f4ead2' : col; cx.fillRect(i * 32, 0, 32, 32); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const aw = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.5), new THREE.MeshStandardMaterial({ map: t, side: THREE.DoubleSide })); aw.position.set(0, 2.4, 0.2); aw.rotation.x = -1.15; g.add(aw);
+    const crateM = mat('planks', 1, 1); for (let i = 0; i < 3; i++) { const cr = box(0.5, 0.4, 0.5, crateM); cr.position.set(-0.7 + i * 0.7, 1.26, 0); g.add(cr); } return g; }
+  /* the Lantern Bridge over the river (chapter 7) */
+  const river = new THREE.Group(); river.position.set(0, 0, endZ + 2); scene.add(river);
+  const waterT = tex('water', 12, 3), water = new THREE.Mesh(new THREE.PlaneGeometry(200, 16), new THREE.MeshStandardMaterial({ map: waterT, color: 0x5a6fa0, roughness: 0.25, metalness: 0.2 }));
+  water.rotation.x = -Math.PI / 2; water.position.set(0, -0.6, -6); river.add(water);
+  const bridge = new THREE.Group(); river.add(bridge);
+  { const arch = new THREE.Mesh(new THREE.TorusGeometry(8, 0.9, 10, 40, Math.PI), sandM); arch.rotation.y = Math.PI / 2; arch.scale.set(1, 0.26, 1); arch.position.set(0, -0.6, -6); arch.castShadow = true; bridge.add(arch);
+    const deck = box(5, 0.4, 17, mat('cobble', 2, 6)); deck.position.set(0, 0.9, -6); bridge.add(deck);
+    [-1, 1].forEach(s => { const rail = box(0.3, 0.8, 17, sandM); rail.position.set(s * 2.6, 1.5, -6); bridge.add(rail); }); }
+  const bridgeLamps = [];
+  for (let i = 0; i < 6; i++) { const s = i % 2 ? 1 : -1, z = -1 - Math.floor(i / 2) * 5; const c = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), new THREE.MeshStandardMaterial({ color: 0x4a4030, emissive: 0xffb347, emissiveIntensity: 0 })); c.position.set(s * 2.6, 2.7, z); river.add(c);
+    const p = box(0.12, 1.2, 0.12, brassM); p.position.set(s * 2.6, 2.1, z); river.add(p); bridgeLamps.push(c); }
+  const boat = place(boatS, -9, -0.6, -4, 1.2, 0.6, river);
+  const PLACES = {
+    c1: () => { [[-3.5, 0, '#b8442f'], [0, -1.6, '#2f6ea8'], [3.5, 0, '#3f8a4a']].forEach(s => placeG.add(stall(s[0], s[1], s[2]))); },
+    c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); const bx = box(0.7, 1.2, 0.5, new THREE.MeshStandardMaterial({ color: 0xb02a22, roughness: 0.5 })); bx.position.set(3.2, 0.6, -0.4); placeG.add(bx); },
+    c3: () => { const h = hall(10, 7.5, 7, plasterM, tileM); h.position.z = -4; placeG.add(h); const press = box(1.4, 1.6, 1, brassM); press.position.set(-3.2, 0.8, 0); placeG.add(press); },
+    c4: () => { const h = hall(14, 7, 8, sandM, slateM); h.position.z = -6; placeG.add(h); const tw = box(3, 13, 3, sandM); tw.position.set(0, 6.5, -6); placeG.add(tw);
+      const face = new THREE.Mesh(new THREE.CircleGeometry(1.1, 32), new THREE.MeshStandardMaterial({ color: 0xfff1cf, emissive: 0xffd88a, emissiveIntensity: 0.7 })); face.position.set(0, 10.5, -4.48); placeG.add(face);
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(2.3, 2.6, 4), slateM); cap.rotation.y = Math.PI / 4; cap.position.set(0, 14.3, -6); placeG.add(cap); },
+    c5: () => { const h = hall(11, 6, 7, brickM, tileM); h.position.z = -4; placeG.add(h); for (let i = 0; i < 4; i++) { const st = box(0.9, 0.18 * (i + 1), 0.7, new THREE.MeshStandardMaterial({ color: 0xf3ead6 })); st.position.set(-3 + i * 1.1, 0.09 * (i + 1), 0.2); placeG.add(st); } },
+    c6: () => { if (shulS) place(shulS, 0, 0, -6, 2.2, 0, placeG); else { const h = hall(12, 6, 8, sandM, slateM); h.position.z = -6; placeG.add(h); } },
+    c7: () => {}
+  };
+  let chapter = null;
+  function setChapter(ch) {
+    if (chapter === ch) return; chapter = ch;
+    while (placeG.children.length) placeG.remove(placeG.children[0]);
+    (PLACES[ch] || PLACES.c1)();
+    river.visible = ch === 'c7'; placeG.position.z = ch === 'c7' ? endZ - 18 : endZ;
+  }
+  /* pines behind the houses, and two by the river */
+  const pr2 = rnd(19); for (let i = 0; i < 26; i++) { const s = i % 2 ? 1 : -1; place(pineS, s * (16 + pr2() * 14), 0, 4 - pr2() * 110, 2.4 + pr2() * 1.6, pr2() * 6); }
+  if (house2S) { place(house2S, -14, 0, endZ - 22, 1.6, 0.4); place(house2S, 14, 0, endZ - 24, 1.6, -0.5); }
+
+  /* ---------- Reb Tzvi and the boy walk the street together ---------- */
+  const guide = place(guideS, 1.3, 0, 3, 1.05, Math.PI), boy = place(boyS, -0.4, 0, 3.4, 0.92, Math.PI);
+  const gP = parts(guide), bP = parts(boy);
+  const walk = { z: 4, tz: 4 };
+
+  /* ---------- sparks: gold when a lantern lights ---------- */
+  const SP = (function () { const n = 120, p = new Float32Array(n * 3), v = new Float32Array(n * 3), l = new Float32Array(n), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+    const pts = new THREE.Points(g, new THREE.PointsMaterial({ map: glowT, size: 0.35, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); pts.frustumCulled = false; scene.add(pts); return { p, v, l, g, n, i: 0 }; })();
+  function sparkle(x, y, z) { for (let j = 0; j < 40; j++) { const i = SP.i++ % SP.n; SP.p[i * 3] = x; SP.p[i * 3 + 1] = y; SP.p[i * 3 + 2] = z; SP.v[i * 3] = (Math.random() - 0.5) * 3; SP.v[i * 3 + 1] = Math.random() * 3.5; SP.v[i * 3 + 2] = (Math.random() - 0.5) * 3; SP.l[i] = 0.6 + Math.random() * 0.6; } }
+
+  /* ---------- the camera ---------- */
+  const cam = { pos: new THREE.Vector3(0, 3.2, 12), look: new THREE.Vector3(0, 2, -10), tp: new THREE.Vector3(0, 3.2, 12), tl: new THREE.Vector3(0, 2, -10) };
+  let mode = 'title';
+  function shot(kind) { mode = kind; }
+  function aim() {
+    const tall = camera.aspect < 0.8, z = walk.z;
+    if (mode === 'title') { cam.tp.set(-2.2, 4.4, z + 9); cam.tl.set(0.6, 2.6, z - 14); }
+    else if (mode === 'walk') { cam.tp.set(0.4, tall ? 3.6 : 2.7, z + (tall ? 7.5 : 5.2)); cam.tl.set(0, tall ? 1.6 : 2.1, z - 9); }
+    else if (mode === 'end') { cam.tp.set(0, 5.5, endZ + 26); cam.tl.set(0, 3.5, endZ - 4); }
+    else if (mode === 'map') { cam.tp.set(10, 22, z + 6); cam.tl.set(0, 0, z - 30); }
+  }
+  function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = camera.aspect < 0.8 ? 64 : 48; camera.updateProjectionMatrix(); }
+  addEventListener('resize', resize); resize();
+
+  let t = 0, last = performance.now(), slowT = 0, cheer = 0, talk = 0, sway = 0, lit = 0;
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
+    /* lanterns glow up, a miss makes the newest one flicker */
+    lanterns.forEach((L, k) => { L.on += (L.want - L.on) * Math.min(1, raw * 3); let f = L.on;
+      if (L.flick > 0) { L.flick -= dt; f *= 0.45 + 0.55 * Math.abs(Math.sin(t * 31 + k)); }
+      L.core.material.emissiveIntensity = f * 2.6; L.halo.material.opacity = f * 0.9; L.halo.scale.setScalar(2.2 + f * 0.6 + Math.sin(t * 3 + k) * 0.08); });
+    const on = lanterns.filter(L => L.want > 0); LIGHTS.forEach((l, i) => { const L = on[on.length - 1 - i]; if (L) { l.position.set(L.x, 3.1, L.z); l.intensity = 9 * L.on; } else l.intensity = 0; });
+    bridgeLamps.forEach((c, i) => { c.material.emissiveIntensity += ((chapter === 'c7' && lit >= N ? 2.4 : chapter === 'c7' ? 0.15 : 0) - c.material.emissiveIntensity) * Math.min(1, raw * 2); });
+    waterT.offset.x += dt * 0.01;
+    /* the two walk to the lantern */
+    walk.z += (walk.tz - walk.z) * Math.min(1, raw * 1.6); const moving = Math.abs(walk.tz - walk.z) > 0.05;
+    if (guide) { guide.position.z = walk.z - 1.2; guide.position.y = moving ? Math.abs(Math.sin(t * 7)) * 0.05 : 0; }
+    if (boy) { boy.position.z = walk.z - 0.8; boy.position.y = cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.2 : moving ? Math.abs(Math.sin(t * 8 + 1)) * 0.06 : 0; }
+    if (bP.armL && bP.armR) { const c = cheer > 0; bP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; bP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
+    if (gP.armR) gP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
+    cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt); sway = Math.max(0, sway - dt);
+    for (let i = 0; i < SP.n; i++) { if (SP.l[i] <= 0) { SP.p[i * 3 + 1] = -99; continue; } SP.l[i] -= dt; SP.v[i * 3 + 1] -= 4 * dt; SP.p[i * 3] += SP.v[i * 3] * dt; SP.p[i * 3 + 1] += SP.v[i * 3 + 1] * dt; SP.p[i * 3 + 2] += SP.v[i * 3 + 2] * dt; } SP.g.attributes.position.needsUpdate = true;
+    aim(); cam.pos.lerp(cam.tp, Math.min(1, raw * 1.8)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.2));
+    camera.position.copy(cam.pos); if (sway > 0) camera.position.x += Math.sin(t * 22) * 0.08 * sway; camera.lookAt(cam.look);
+    sky.position.copy(camera.position); moon.position.set(camera.position.x - 20, 26, camera.position.z - 40); moon.target.position.set(camera.position.x, 0, camera.position.z - 10);
+    renderer.render(scene, camera);
+    if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
+    if (slowT > 2.5 && pr > 0.6) { pr = Math.max(0.6, pr - 0.3); renderer.setPixelRatio(pr); if (pr <= 0.9) renderer.shadowMap.enabled = false; resize(); slowT = 0; }
+  }
+  requestAnimationFrame(loop);
+  setChapter('c1');
+
+  return {
+    shot, setChapter,
+    /* n lanterns lit; he and Reb Tzvi stand by the newest one */
+    light(n, sparks) { n = Math.max(0, Math.min(N, n)); const before = lit; lit = n; lanterns.forEach((L, k) => L.want = k < n ? 1 : 0); walk.tz = n ? lanterns[n - 1].z + 2.5 : 4;
+      if (sparks && n > before) { const L = lanterns[n - 1]; sparkle(L.x, 3.2, L.z); } },
+    lit() { return lit; },
+    flicker() { const L = lanterns[Math.max(0, lit - 1)]; if (L) L.flick = 1.1; sway = 0.6; },
+    cheer() { cheer = 1.4; }, talk() { talk = 2.2; },
+    stats() { return { pr, lit, chapter }; }
+  };
+}

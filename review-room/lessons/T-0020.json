@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 3 'Characters, setting and plot', RL.6.3. He reads a whole library short story in four episodes, follows how the plot moves from one episode to the next and how each boy responds, and proves each step with the story's words. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0020",
-  "version": 4,
+  "version": 6,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -98,9 +98,9 @@
    "ask": {
     "q": "How did the two friends change each other?",
     "choices": [
-     "Each one got better at what the other was good at",
      "Gershon stopped being fast at adding",
-     "Only Meir got better; Gershon stayed the same all winter"
+     "Only Meir got better; Gershon stayed the same all winter",
+     "Each one got better at what the other was good at"
     ],
     "answer": "Each one got better at what the other was good at",
     "proof": [
@@ -148,9 +148,9 @@
    "ask": {
     "q": "How does Gavriel respond to the strange page, and what does it show about him?",
     "choices": [
+     "He hands it straight to Mr. Gross.",
      "He studies it closely and spots a clue the others miss.",
-     "He agrees with Yoni that it is gibberish and puts it back in the box.",
-     "He hands it straight to Mr. Gross."
+     "He agrees with Yoni that it is gibberish and puts it back in the box."
     ],
     "answer": "He studies it closely and spots a clue the others miss.",
     "proof": [
@@ -190,9 +190,9 @@
    "ask": {
     "q": "How does Benny's response to Eli's worry move the plot along?",
     "choices": [
-     "He offers a shortcut, not every shift.",
      "He agrees they will be there all night.",
-     "He says they should give up."
+     "He says they should give up.",
+     "He offers a shortcut, not every shift."
     ],
     "answer": "He offers a shortcut, not every shift.",
     "proof": [
@@ -204,9 +204,9 @@
      "text": "The boys had to carry two hundred chairs into the sukkah. “This will take us till Yom Tov!” groaned Tuvia. Zalman looked down the long hallway. “Let's make a line and pass them hand to hand,” he said. In twenty minutes, every chair was in place.",
      "q": "How does Zalman's answer to Tuvia's worry move the story along?",
      "choices": [
+      "He tells the boys to bring fewer chairs to the sukkah",
       "He finds a quicker way, so the job gets done",
-      "He agrees that it will take them until Yom Tov",
-      "He tells the boys to bring fewer chairs to the sukkah"
+      "He agrees that it will take them until Yom Tov"
      ],
      "answer": "He finds a quicker way, so the job gets done",
      "proof": [
@@ -221,7 +221,7 @@
    "type": "page",
    "pic": "writ-res-g6-outline-board",
    "alt": "Two boys in the newsroom pin note cards on a corkboard.",
-   "text": "\"The,\" said Akiva at once.\n\nBenny wrote it out. \"So W is T. That's a shift of three. K is H, also three. H is E, three again.\" He looked up, and for once even Eli was quiet. \"It's three letters down. Just like Caesar.\"\n\nWorking together, they moved every letter three places back up the alphabet. Yoni read the result aloud, slowly.\n\n\"The key is under the third step.\"",
+   "text": "\"The,\" said Akiva at once.\n\nBenny wrote it out. \"So W is T. That's a shift of three. K is H, also three. H is E, three again.\" He looked up, and for once even Eli was quiet. \"Every letter is three back. Just like Caesar.\"\n\nWorking together, they moved every letter three places back, toward A. Yoni read the result aloud, slowly.\n\n\"The key is under the third step.\"",
    "ask": {
     "q": "Once the message is decoded, what does it do to the plot?",
     "choices": [
@@ -241,9 +241,9 @@
      "text": "Mordechai finally opened the old lock with Saba's numbers. Inside the trunk was only a folded note. It said, “Look behind the clock in the dining room.”",
      "q": "What does the note do to the story?",
      "choices": [
-      "It ends one search but starts another",
       "It ends the hunt, since the trunk is open at last",
-      "It shows the trunk held nothing worth finding"
+      "It shows the trunk held nothing worth finding",
+      "It ends one search but starts another"
      ],
      "answer": "It ends one search but starts another",
      "proof": [
@@ -261,9 +261,9 @@
    "ask": {
     "q": "When all the boys talk at once, how does Akiva respond?",
     "choices": [
+     "He leaves to find another clue alone.",
      "He calms them and turns them to the facts they have.",
-     "He tells them to start pulling up the stairs right away to look.",
-     "He leaves to find another clue alone."
+     "He tells them to start pulling up the stairs right away to look."
     ],
     "answer": "He calms them and turns them to the facts they have.",
     "proof": [
@@ -296,9 +296,9 @@
    "ask": {
     "q": "Which clue turns the hunt toward the old building?",
     "choices": [
-     "A penciled name on the back of the program, in the same neat letters.",
      "A map folded inside the envelope.",
-     "Yoni's Zeidy once told him exactly where the shamash hid the key long ago."
+     "Yoni remembers his Zeidy talking about the shamash.",
+     "A penciled name on the back of the program, in the same neat letters."
     ],
     "answer": "A penciled name on the back of the program, in the same neat letters.",
     "proof": [
@@ -310,9 +310,9 @@
      "text": "The boys could not find the missing gemara anywhere. Then Shaul saw a slip of paper sticking out of the lost-and-found box. On it, in Rebbi's handwriting, were the words “Taken to the bais medrash to be fixed.” The boys raced down the hall.",
      "q": "Which clue sends the boys to the bais medrash?",
      "choices": [
+      "The boys hear Rebbi calling from down the hall",
       "A note from Rebbi telling where the gemara went",
-      "The gemara is lying in the lost-and-found box",
-      "The boys hear Rebbi calling from down the hall"
+      "The gemara is lying in the lost-and-found box"
      ],
      "answer": "A note from Rebbi telling where the gemara went",
      "proof": [
@@ -346,9 +346,9 @@
      "text": "Yechiel dug up the old jar behind the shul. He hoped for silver coins. Inside there were no coins at all. There was only a list of the men who built the shul, signed in 1921.",
      "q": "What did Yechiel find instead of a treasure?",
      "choices": [
-      "Names of the men who built his shul",
       "A jar full of old silver coins",
-      "Nothing at all but an empty jar"
+      "Nothing at all but an empty jar",
+      "Names of the men who built his shul"
      ],
      "answer": "Names of the men who built his shul",
      "proof": [
@@ -366,9 +366,9 @@
    "ask": {
     "q": "What did the shamash hope for the boys who would one day solve his puzzle?",
     "choices": [
+     "That they would keep the key a secret forever.",
      "That they would study well and look after the school.",
-     "That they would sell the old aron.",
-     "That they would keep the key a secret forever."
+     "That they would be famous for solving his puzzle."
     ],
     "answer": "That they would study well and look after the school.",
     "proof": [
@@ -400,9 +400,9 @@
    "ask": {
     "q": "How have the boys changed from the noisy hunt to the end of the story?",
     "choices": [
-     "The race to crack a puzzle becomes quiet respect for the boys before them.",
      "They are angry the box held no money.",
-     "They argue about which boy gets to keep the brass key and the old photograph."
+     "They argue about which boy gets to keep the brass key and the old photograph.",
+     "The race to crack a puzzle becomes quiet respect for the boys before them."
     ],
     "answer": "The race to crack a puzzle becomes quiet respect for the boys before them.",
     "proof": [
@@ -416,9 +416,9 @@
      "text": "All morning, the brothers fought over who would get Zeidy's old watch. Then Bubby showed them the letter that came with it. It told how Zeidy had worn it through hard years in Europe. The boys sat close together and read the letter twice, in silence.",
      "q": "How have the brothers changed by the end?",
      "choices": [
+      "They both decide that they do not want the watch",
       "Their fight turns into quiet respect for Zeidy",
-      "They keep fighting over who gets the watch",
-      "They both decide that they do not want the watch"
+      "They keep fighting over who gets the watch"
      ],
      "answer": "Their fight turns into quiet respect for Zeidy",
      "proof": [
@@ -500,9 +500,9 @@
       "text": "On Sunday, the bake sale was planned for the shul parking lot. On Monday, rain was forecast all week, and Eliyahu almost cancelled it. On Tuesday, his neighbor Reb Feld offered his big covered porch. The sale went on, and it sold out by noon.",
       "q": "Which event turns the plot around?",
       "choices": [
-       "Someone gives them a dry place to hold it",
        "The sale is planned for the shul parking lot",
-       "Rain is forecast for the whole week"
+       "Rain is forecast for the whole week",
+       "Someone gives them a dry place to hold it"
       ],
       "answer": "Someone gives them a dry place to hold it",
       "proof": [
@@ -514,9 +514,9 @@
     {
      "q": "How does Shmuel respond to Ari's notebook?",
      "choices": [
+      "He waits for school to open.",
       "He gets the whole class gathering stories.",
-      "He tells Ari to stop.",
-      "He waits for school to open."
+      "He says the paper is still ruined."
      ],
      "answer": "He gets the whole class gathering stories.",
      "proof": [
@@ -544,15 +544,20 @@
     {
      "q": "How is Shmuel different at the end?",
      "choices": [
-      "He goes from giving up to leading a new plan.",
       "He goes from leading the paper to giving up on it for good.",
-      "He does not change."
+      "He does not change.",
+      "He goes from giving up to leading a new plan."
      ],
      "answer": "He goes from giving up to leading a new plan.",
      "proof": [
-      "the paper had a new name: The Snow Day News."
+      [
+       "told his mother the paper was ruined."
+      ],
+      [
+       "Then he picked up the phone and called every boy in his class."
+      ]
      ],
-     "hint": "On Tuesday the paper was 'ruined'. What happened to it by the end?",
+     "hint": "Find how Shmuel feels on Tuesday. Then find what he does after he reads Ari's notebook.",
      "pickHint": "Compare Tuesday with the last line.",
      "slot": "glass",
      "label": "Change?",
@@ -560,16 +565,18 @@
       "text": "When Yehoshua's team lost the first game, he said he would never play again. His coach asked him to just come and watch. By the end of the season, Yehoshua was the first one on the field every day, and he cheered the loudest at every game.",
       "q": "How is Yehoshua different at the end?",
       "choices": [
+       "He does not change at all during the season",
        "He goes from wanting to quit to giving it his all",
-       "He goes from loving the team to never playing again",
-       "He does not change at all during the season"
+       "He goes from loving the team to never playing again"
       ],
       "answer": "He goes from wanting to quit to giving it his all",
       "proof": [
        "By the end of the season, Yehoshua was the first one on the field every day, and he cheered the loudest at every game."
       ],
       "hint": "Compare what he said after the first game with what he does by the end."
-     }
+     },
+     "proofAll": true,
+     "partNote": "Good. That is Shmuel before. Now find Shmuel after."
     }
    ]
   },
@@ -602,9 +609,9 @@
     {
      "q": "In which episode does Dov begin to change?",
      "choices": [
-      "He studies Pesach's games all night.",
       "He wins the final match against Pesach.",
-      "He sets up the board himself for the club."
+      "He sets up the board himself for the club.",
+      "He studies Pesach's games all night."
      ],
      "answer": "He studies Pesach's games all night.",
      "proof": [
@@ -616,9 +623,9 @@
     {
      "q": "How is Dov different by the end?",
      "choices": [
+      "He stops talking to Pesach.",
       "He goes from making excuses to asking to learn.",
-      "He goes from asking Pesach to learn to making excuses.",
-      "He stops talking to Pesach."
+      "He goes from asking Pesach to learn to making excuses."
      ],
      "answer": "He goes from making excuses to asking to learn.",
      "proof": [
@@ -645,15 +652,15 @@
   "text": "Eli had to give a speech at the siyum, and he was terrified. At the first practice he read so fast that nobody understood a word. His rebbe told him to slow down and look up after every sentence. At the second practice he looked up once and lost his place. So he went home and practiced in front of his little brothers, who giggled at the hard words. At the siyum, Eli's hands shook when he stood up. But he looked up after every sentence, and when he finished, the Rosh Yeshiva nodded at him from the front row. That night, Eli asked if he could give the speech again next year.",
   "asks": [
    {
-    "q": "Which response to a bad practice helped Eli most?",
+    "q": "What did Eli do after the second practice?",
     "choices": [
-     "He practiced at home for listeners.",
-     "He gave the speech to his rebbe instead.",
-     "He made the speech shorter."
+     "He read it faster, to get it over with.",
+     "He practiced in front of his little brothers.",
+     "He looked up after every sentence, as his rebbe said."
     ],
-    "answer": "He practiced at home for listeners.",
+    "answer": "He practiced in front of his little brothers.",
     "proof": [
-     "practiced in front of his little brothers,"
+     "So he went home and practiced in front of his little brothers"
     ],
     "slot": "who",
     "label": "Response?"
@@ -671,6 +678,20 @@
     ],
     "slot": "glass",
     "label": "Change?"
+   },
+   {
+    "q": "Which episode shows the practice finally working?",
+    "choices": [
+     "At the first practice, he reads so fast that nobody understands.",
+     "At the siyum, he looks up after every sentence and the Rosh Yeshiva nods.",
+     "At the second practice, he looks up once and loses his place."
+    ],
+    "answer": "At the siyum, he looks up after every sentence and the Rosh Yeshiva nods.",
+    "proof": [
+     "But he looked up after every sentence, and when he finished, the Rosh Yeshiva nodded at him"
+    ],
+    "slot": "what",
+    "label": "Episode?"
    }
   ]
  },
@@ -703,24 +724,26 @@
   "why": "Following a plot improves with many short stories: a daily round of 'put the episodes in order' and 'how did he respond?' with proof taps."
  },
  "gates": {
-  "g1_skill": 4,
+  "g1_skill": 5,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
-  "g6_flow": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 5,
   "g7_realTeaching": 3,
-  "g8_fairContent": 3,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 5,
+  "g10_interesting": 4,
   "g11_connection": 5,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5, 11 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths.",
-   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
+   "code direction made one way (back three); last case Q2/Q3 and tomorrow Q1 rewritten with true-to-text choices; tomorrow gets an episode question; Shmuel change proof taps start and end; silly wrong choices replaced; answer positions varied. Aron/shamash/key text left for the rebbe",
+   "15 Dec 2026 (lead): Shmuel change proof is two taps: told his mother the paper was ruined + called every boy in his class."
   ],
   "wrongAnswers": [],
   "proofCheck": [
@@ -793,10 +816,6 @@
     "ok": "yes"
    },
    {
-    "q": "Why did the shamash hide his key behind a code? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "Which episode turns the plot around?",
     "ok": "yes"
    },
@@ -815,7 +834,7 @@
    {
     "q": "How is Shmuel different at the end?",
     "ok": "no",
-    "note": "'the paper had a new name: The Snow Day News' shows the result only; it does not by itself show he went from giving up to leading."
+    "note": "\"the paper had a new name\" does not show Shmuel went from giving up to leading"
    },
    {
     "q": "How is Yehoshua different at the end?",
@@ -834,26 +853,24 @@
     "ok": "yes"
    },
    {
-    "q": "Which response to a bad practice helped Eli most?",
-    "ok": "no",
-    "note": "The proof shows one thing he did, but the text shows two helpful responses (the rebbe's 'look up after every sentence' also worked at the siyum), so it is not the only right answer."
+    "q": "What did Eli do after the second practice?",
+    "ok": "yes"
    },
    {
     "q": "How did Eli change?",
     "ok": "yes"
+   },
+   {
+    "q": "Which episode shows the practice finally working?",
+    "ok": "yes"
    }
   ],
   "mustFix": [
-   "Tomorrow Q1 'Which response ... helped Eli most?': the text shows both practicing for listeners and the rebbe's 'look up after every sentence' (which he uses at the siyum). The key is not the only right answer, and the wrong choices ('gave the speech to his rebbe', 'made it shorter') are text-free. Rewrite as 'What did Eli do after the second practice?' with real choices.",
-   "Last case Q2: right choice says 'studies Pesach's games all night', but the text says he 'watched every game' and wrote moves; 'all night' is not in the text. Change to 'He studies Pesach's games and writes down the moves'; wrong choices 'He sets up the board himself for the club' and 'wins the final' are not true to the text or silly.",
-   "Scene 5-6 code: Benny says 'three letters down', then the boys 'moved every letter three places back up the alphabet'. Make it one direction ('back three letters') so a boy is not confused.",
-   "Silly or text-free wrong choices: scene 10 'That they would sell the old aron' (an aron is holy, and a rebbe should see it); scene 8 'Yoni's Zeidy once told him exactly where the shamash hid the key' (invented, and it would solve the plot); case Q2 'He tells Ari to stop'; last case Q3 'goes from asking Pesach to learn to making excuses' (a mirror of the key). Replace with real misreadings."
+   "Case Q3 (How is Shmuel different at the end?): the proof shows only the new name. Make the proof two taps: 'told his mother the paper was ruined' and 'called every boy in his class' (as the fix note says)."
   ],
   "shouldFix": [
-   "Tomorrow has no episode question, so only response and change are tested; add one.",
-   "Right choice is first and longest in most questions; vary position and length.",
-   "Kodesh touches for a rebbe: the key to the old aron in the bais medrash, shamash, siyum and speech; no Shabbos melacha."
+   "Scene 8 wrong choice 'A map folded inside the envelope' is not in the text."
   ],
-  "notes": "Fun mystery with a clean episode structure and a strong last case. A fact error in the last case ('all night'), a debatable key in tomorrow, and a direction slip in the cipher. Pictures judged from alt text only."
+  "notes": "Good plot-episode lesson with a correct, one-way code. One proof must change."
  }
 }

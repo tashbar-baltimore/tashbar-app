@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0046",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "4",
   "unit": "Grade 4 · Reading Vocabulary",
@@ -19,7 +19,10 @@
    "sourceFile": "src/U_G4_READ_VOC.html (also src/CoreDataG8.html)",
    "sourceVersion": "tashbar-app main @ fe0ac77, 2026-12-13",
    "seenHow": "source only; no live playthrough"
-  }
+  },
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell a simile (like or as) from a metaphor (says one thing is another) and from plain words, and explain what each one means with proof from the text.",
@@ -681,23 +684,29 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
+  "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
-  "wrongAnswers": [
-   "Scene 6 main 'The wind is pushing hard': keyed 'plain words' but the lesson's own tip row 4 says a thing that acts like a person is picture words; a bright boy can argue personification. Replace with an unmistakably plain line."
-  ],
+  "wrongAnswers": [],
   "proofCheck": [
    {
     "q": "Avi had a frog in his throat. What does that mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "If I could fly like Orville flew. Which kind of picture words is that?",
+    "ok": "yes"
+   },
+   {
+    "q": "He ran down like a deer. What does that tell you?",
     "ok": "yes"
    },
    {
@@ -709,9 +718,8 @@
     "ok": "yes"
    },
    {
-    "q": "The wind is pushing hard. Is that a simile, a metaphor, or plain words?",
-    "ok": "no",
-    "note": "'The wind is pushing hard.' alone does not show plain words; the wind 'pushes' is personification by the lesson's own tip, so the key is arguable."
+    "q": "I hear the neighbors start to shout! Is that a simile, a metaphor, or plain words?",
+    "ok": "yes"
    },
    {
     "q": "The rain is falling on the roof. Is that a simile, a metaphor, or plain words?",
@@ -767,15 +775,14 @@
    },
    {
     "q": "The street was a white blanket. What does that mean?",
-    "ok": "no",
-    "note": "'All day the snow fell on Shabbos Street.' shows snow fell, not that it covered everything; key 'By night, the street was a white blanket' with it, or add 'The cars were gone under it'."
+    "ok": "yes"
    },
    {
     "q": "Which kind is a white blanket?",
     "ok": "yes"
    },
    {
-    "q": "Which kind is as hot as fire?",
+    "q": "The soup was as hot as fire. What does it tell you?",
     "ok": "yes"
    },
    {
@@ -787,23 +794,21 @@
     "ok": "yes"
    },
    {
+    "q": "Tzvi’s bike was a rocket. What does that tell you?",
+    "ok": "yes"
+   },
+   {
     "q": "As fast as a race car. What does it tell you?",
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 6: replace the wind line with a clearly plain line (e.g. 'The wind blew the leaves off the road').",
-   "Scene 4 (warm-up) 'Which place does the poem name first after I'd see?' is off-skill and arguable: the poem names 'my street' earlier. Replace with a picture-words question.",
-   "Scene 16 (check) Q1: add 'The cars were gone under it' (or key the second sentence too) so the proof shows the meaning; the check also never asks what a simile means (as hot as fire) or what plain words mean. Make one of the 'Which kind' items 'What does as hot as fire tell you?'",
-   "nextDay: add a question on what the metaphor 'a rocket' tells you; both questions test only naming (Q1) and a simile meaning (Q2).",
-   "Silly choices to replace: 'He rode in a real car', 'He rode slowly' (nextDay), 'It is small and cold', 'They are short and stiff', 'No. It shows the fire went out', 'Yes. The street went to bed early'."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 13 solved picture alt (boy reading a notebook) has nothing to do with bridges.",
-   "Hook 'Read three poems' fine.",
-   "Kodesh touches for a rebbe: Snow on Shabbos night and Erev Shabbos bakery: light touch, fine."
+   "Twin of scene 10 (tired street): hint says 'Streets cannot sleep'; change to 'tired'.",
+   "Twin of scene 14 (bed was a cloud): wrong choice 'It was too hot to sleep in.' does not match the other two in form; 'high in the sky' is nearly silly.",
+   "Next day Q2 wrong choice 'loud and shook a lot' is not in the text; use something from the text."
   ],
-  "notes": "Good poems and a real sort of simile, metaphor and plain. One keyed answer is arguable and the check never tests what a simile means.",
+  "notes": "Clear ladder step from Grade 3 (literal) to named similes, metaphors and personification, with poems he reads. Last case and tomorrow cover sort and meaning.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, the golden-torch picture shown after he answers, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
