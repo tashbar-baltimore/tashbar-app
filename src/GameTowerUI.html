@@ -32,7 +32,8 @@
   var PM = { 'un-': 'not, or undo', 're-': 'again', 'dis-': 'not, or the opposite', 'mis-': 'wrong or badly', 'pre-': 'before', 'non-': 'not or without', 'over-': 'too much',
     '-ful': 'full of', '-less': 'without', '-er': 'a person who', '-ly': 'in a ... way', '-able': 'can be', '-ness': 'being, or how it feels', 'no part': 'the plain word, with nothing added' };
   var EM = { '-s': 'now, or more than one', '-ed': 'it already happened', '-ing': 'it is happening right now' };
-  var EV = { '-s': 'one person does it, now', '-ed': 'it already happened', '-ing': 'it is happening right now' };   /* in a sentence the word is a doing word: -s is one person, never more than one */
+  var EV = { '-s': 'one person does it, now', '-ed': 'it already happened', '-ing': 'it is happening right now' };   /* a doing word in a sentence: -s is one person, now */
+  function evOf(d) { return d[2] === '-s' && /\b(two|three|many) [a-z]+_/.test(d[0]) ? 'more than one' : EV[d[2]]; }   /* the naming-word locks (There are two hat_ here.): -s means more than one (GT_NOUNS, src/GameTower.js) */
   function joined(d) { if (d[2] === 'no part') return d[1]; var p = d[2].replace('-', ''); return d[5] === 'suf' ? d[1] + p : p + d[1]; }
   function partOf(d, p) { if (p === 'no part') return d[1]; return d[5] === 'suf' ? d[1] + ' + ' + p : p + ' + ' + d[1]; }
   function fill(s, w) { return s.replace('_', w); }
@@ -47,7 +48,7 @@
   function spell(w) { return String(w).split('').join('-'); }
   function simile(p) { return / like /.test(' ' + p + ' ') || /\bas \w+ as\b/.test(p); }
   function reviewItem(it) { var R = (window.TLGAME.state() || {}).round; return !!(R && R.lv && it.lv !== R.lv); }
-  function review(it) { var R = (window.TLGAME.state() || {}).round, l = lvObj(it.lv); return R && R.mode === 'play' && R.lv && it.lv !== R.lv && l ? 'Review lock (' + l.name + '): ' : ''; }
+  function review(it) { var R = (window.TLGAME.state() || {}).round, l = lvObj(it.lv); return R && R.mode === 'play' && R.lv && it.lv !== R.lv && l ? 'Review: ' : ''; }
 
   /* ---------- the lock on the card ---------- */
   function show(it) { var o = show0(N(it)); if (o.tag) o.tag = review(it) + o.tag; return o; }
@@ -102,7 +103,7 @@
   function grey(ws, ok) { return ws.map(function (w) { return w === ok ? '<b style="color:#1f8a4c">' + esc(w) + '</b>' : '<span style="color:#8a94a6">' + esc(w) + '</span>'; }).join(' · '); }
   function why(it) {
     var n = N(it), d = n.d, op = n.op;
-    if (op === 'end') return '<div><b>' + esc(d[2]) + '</b> means ' + esc(EV[d[2]]) + '.</div><div>' + esc(endFill(d, d[2])) + '</div>';
+    if (op === 'end') return '<div><b>' + esc(d[2]) + '</b> means ' + esc(evOf(d)) + '.</div><div>' + esc(endFill(d, d[2])) + '</div>';
     if (op === 'endw') return '<div>' + esc(d[0]) + ' = <b>' + esc(d[1]) + '</b> + <b>' + esc(d[2]) + '</b>.</div><div>' + esc(d[2]) + ' means ' + esc(EM[d[2]]) + '.</div>';
     if (op === 'flash') return '<div>The word was <b>' + esc(d[0]) + '</b>, spelled ' + esc(spell(d[0])) + '.</div><div>Look closely: ' + grey([d[1], d[2], d[3]], d[1]) + '</div>';
     if (op === 'spell') return '<div><b>' + esc(d[0]) + '</b> is spelled ' + esc(spell(d[0])) + '.</div><div>' + esc(fill(d[4], d[0])) + '</div>';
@@ -129,7 +130,7 @@
     var n0 = N(it), l = lvObj(it.lv); if (!l) return '';
     var others = l.items.map(function (d) { return N({ lv: it.lv, op: l.op, d: d }); }).filter(function (m) { return m.op === n0.op && JSON.stringify(m.d) !== JSON.stringify(n0.d) && String(m.d[AT[m.op]]) !== String(n0.d[AT[n0.op]]); });
     var n = others[rnd(others.length)] || n0, d = n.d, op = n.op;
-    if (op === 'end') return d[0] + ' The ending is ' + d[2] + ' (' + EV[d[2]] + '): ' + endFill(d, d[2]);
+    if (op === 'end') return d[0] + ' The ending is ' + d[2] + ' (' + evOf(d) + '): ' + endFill(d, d[2]);
     if (op === 'part') return 'Make a word that means ' + d[0] + '. ' + d[2] + ' means ' + (PM[d[2]] || '') + ', so ' + partOf(d, d[2]) + ' = ' + joined(d) + '.';
     if (op === 'twin') return d[1] === 'same' ? 'Twin mirror: ' + d[0] + '. ' + d[2] + ' means the same, so it fits. ' + d[3] + ' is the opposite, so it does not.' : 'Mirror: ' + d[0] + '. ' + d[2] + ' is the opposite, so it fits. ' + d[3] + ' means almost the same, so it does not.';
     if (op === 'root') return 'In ' + d[0] + ', the root is ' + d[1] + '. It means ' + d[2] + '.';
@@ -467,6 +468,10 @@
     var skirt = S.box(80, 0.42, 0.5, 'stone', 3); skirt.material.color.set('#8a6e52'); skirt.castShadow = false; skirt.receiveShadow = false; sc.add(skirt); h.skirt = skirt;
     var frame = new T3.Group(); for (var vi = 0; vi < 18; vi++) { var va = vi / 18 * Math.PI * 2, vb = S.mesh(new T3.BoxGeometry(0.3, 0.36, 0.34), 'granite', 1, 1, { tint: ['#b8a68e', '#a8967e', '#c2b098'][vi % 3] });
       vb.position.set(Math.cos(va) * 1.24, Math.sin(va) * 1.24, 0); vb.rotation.z = va; frame.add(vb); } sc.add(frame); h.frame = frame;   /* a carved arch: 18 stone blocks round the door */
+    var vault = new T3.Group(), vtint = ['#b8a68e', '#a8967e', '#c2b098'];   /* review 5: a great stone vault frames the door (depth, no empty wall) */
+    for (var qi = 0; qi <= 14; qi++) { var qa = qi / 14 * Math.PI, qb = S.mesh(new T3.BoxGeometry(0.62, 0.7, 0.6), 'granite', 1, 1, { tint: vtint[qi % 3] }); qb.position.set(Math.cos(qa) * 2.35, Math.sin(qa) * 2.35, 0); qb.rotation.z = qa - Math.PI / 2; vault.add(qb); }
+    h.pil = [-1, 1].map(function (sd) { var pb = S.mesh(new T3.BoxGeometry(0.7, 1, 0.66), 'granite', 1, 2, { tint: '#b0a088' }); pb.position.x = sd * 2.35; vault.add(pb); return pb; });
+    vault.traverse(function (o) { o.castShadow = false; o.receiveShadow = true; }); sc.add(vault); h.vault = vault;
     [-1, 1].forEach(function (sd) { var sw = S.box(14, 30, 0.5, R3.wall, R3.wk); sw.material.color.set(R3.wt || RM.wall[1]); sw.rotation.y = sd * Math.PI / 2; sw.position.set(sd * 8.5, 12, 6); sw.castShadow = false; sc.add(sw); });   /* the hall's side walls */
     var tun = S.mesh(new T3.CylinderGeometry(1.08, 1.08, 7, 40, 1, true), 'stone', 3, 2, { side: T3.BackSide, noShadow: true, tint: '#8a7258' }); tun.rotation.x = Math.PI / 2; sc.add(tun); h.tun = tun;
     var steps = new T3.Group(); for (var si = 0; si < 6; si++) { var st = S.box(1.5, 0.18, 0.7, 'stone', 2); st.material.color.set('#f4d6a8'); st.position.set(0, -0.9 + si * 0.18, -si * 0.7); steps.add(st); } sc.add(steps); h.steps = steps;
@@ -514,6 +519,8 @@
       rim.position.set(h.cx, h.cy, 0.02); rim.scale.set(r, r, r);
       if (h.wallR !== r) { if (wallM.geometry) wallM.geometry.dispose(); wallM.geometry = h.wallGeo(r); h.wallR = r; } wallM.position.set(h.cx, h.cy, -1.2);
       frame.position.set(h.cx, h.cy, -0.08); frame.scale.set(r, r, r);
+      vault.position.set(h.cx, h.cy, -0.5); vault.scale.set(r, r, r); vault.visible = wide();   /* the pillars stand on the floor: their height from the floor to the door's middle */
+      h.pil.forEach(function (pb) { var hy = 1.18 + 0.01; pb.scale.y = hy; pb.position.y = -hy / 2; });
       tun.position.set(h.cx, h.cy, -4.6); tun.scale.set(r, 1, r); endM.position.set(h.cx, h.cy, -8); endM.scale.set(r, r, 1);
       steps.position.set(h.cx, h.cy, -1.6); steps.scale.set(r, r, r); pl.position.set(h.cx, h.cy + r * 0.4, -3.2);
       if (S.sun) { S.sun.shadow.bias = -0.002; S.sun.shadow.normalBias = 0.03; var shc = S.sun.shadow.camera; shc.left = -9; shc.right = 9; shc.top = 9; shc.bottom = -9; shc.updateProjectionMatrix(); S.sun.target.position.set(h.cx, h.cy, 0); }
@@ -528,9 +535,10 @@
   function hallScreen(h, sx, sy) { return { x: (sx / V.w * 2 - 1) * h.th * h.ar, y: 2.2 + (1 - sy / V.h * 2) * h.th }; }
   function hallFrame(h, dt, t) {
     var S = h.S, k = h.key, key = h.keyM;
-    var lean = V.reduce ? 0 : Math.sin(t * 0.35) * 0.06; S.camera.position.x = lean; S.camera.lookAt(lean * 0.4, 2.2, 0);
+    if (h.cz0 == null) h.cz0 = S.camera.position.z;   /* review 5: no sway while he chooses (D7); a streak pushes the camera in for a moment */
+    var ka = h.kick >= 0 && t >= h.kick ? (t - h.kick) / 0.6 : 1, kz = ka < 1 && !V.reduce ? Math.sin(ka * Math.PI) * 0.35 * (h.kickN || 1) : 0; S.camera.position.x = 0; S.camera.position.z = h.cz0 - kz; S.camera.lookAt(0, 2.2, 0);
     h.tum.forEach(function (m, i) { var on = h.lit[i], v = on ? Math.max(0, Math.min(1, (t - on) * 5)) : 0; m.material.emissiveIntensity = v * 1.4; h.halo[i].material.opacity = v * (h.studOn ? 0.3 : 0.9); if (h.studOn) h.studOn[i].material.opacity = v; });
-    h.lamps.forEach(function (g, i) { var fl = g.userData.flame; if (fl) { var f = V.reduce ? 1 : 1 + Math.sin(t * 13 + i * 2) * 0.06 + Math.sin(t * 7.3 + i) * 0.05; fl.scale.set(0.22 * f, 0.42 * (2 - f), 1); } });
+    h.lamps.forEach(function (g, i) { var fl = g.userData.flame; if (fl) { var f = V.reduce ? 1 : 1 + Math.sin(t * 9 + i * 2) * 0.025 + Math.sin(t * 5.3 + i) * 0.02; fl.scale.set(0.22 * f, 0.42 * (2 - f), 1); } });
     if (k) { var age = t - k.t, fly = V.reduce ? 0.01 : 0.3, from = hallScreen(h, V.w * (wide() ? 0.86 : 0.5), wide() ? V.h * 0.55 : V.h * 0.86);
       /* the key flies from the tiles, tip first, and goes INTO the keyhole at a slant (so its bow faces the boy), then turns a clear quarter turn */
       var ks = h.r * 0.95, yaw = Math.PI / 2 + 1.0, dx = Math.cos(yaw), dz = -Math.sin(yaw), deep = k.ok ? 0.5 : 0.8, hz = h.r * 0.11;
@@ -606,15 +614,18 @@
           V.lit[i] = V.t + (V.reduce ? 0 : 0.3);
           var a = -Math.PI / 2 + i / V.need * Math.PI * 2; burst(DX() + Math.cos(a) * DR() * 0.66, DY() + Math.sin(a) * DR() * 0.66, 10, ['#ffd65a', '#fff3c4', '#f2b544']);
           if (r.streak && r.streak % 10 === 0) burst(DX(), DY() - DR(), 24, ['#ffd65a', '#ffffff', room().glow]);
+          if (r.streak && r.streak % 5 === 0 && H && H.ready && !V.reduce) { var h5 = H, big = r.streak % 10 === 0; h5.kick = h5.S.time + 0.3; h5.kickN = big ? 1.6 : 1;   /* review 5: in 3D a streak gets its moment, when the key lands */
+            setTimeout(function () { if (H === h5) hallBurst(h5, h5.cx, h5.cy, big ? 40 : 18); }, 300); }
         } else V.miss = V.t;
         twistAnswer(r); hallAnswer(r, api);
       },
       finale: function (o, api) {   /* the 20th lock turns: the door swings open before the end card */
-        if (!V) return 0; doorOpen(api); return V.reduce ? 900 : 2000;
+        if (!V || o.mode === 'place') return 0;   /* review 5: finding his door is not a door opened (it showed "Locks 0 of 0" and swung the door) */
+        doorOpen(api); return V.reduce ? 900 : 2000;
       },
       roundEnd: function (s, api) {
         if (!V) return;
-        if (s.stones >= s.need || s.bossWon) doorOpen(api);
+        if (s.mode !== 'place' && (s.stones >= s.need || s.bossWon)) doorOpen(api);
         var n = s.mastered || s.bossWon ? 46 : s.newBest ? 30 : 18; burst(DX(), DY() - DR() * 0.6, n, ['#ffd65a', '#fff3c4', '#7cc4f2', '#ffffff']);
       },
       destroy: function () { hallDrop(); if (V && V.raf) cancelAnimationFrame(V.raf); window.removeEventListener('resize', size); if (C) C.remove(); C = null; X = null; V = null; T = null; }
