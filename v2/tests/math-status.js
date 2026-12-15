@@ -14,7 +14,7 @@ const OUTJ = path.join(R, 'docs', 'v2-math', 'STATUS.json'), OUTM = path.join(R,
 const sha = files => { const h = crypto.createHash('sha256'); files.forEach(f => h.update(fs.readFileSync(f))); return h.digest('hex').slice(0, 12); };
 const pages = [...fs.readFileSync(TEST, 'utf8').matchAll(/\{ page: '([^']+)', minPaid/g)].map(m => m[1]);
 const fileOf = p => path.join(R, 'v2', 'app', p.includes('/') ? p : 'g2-math/' + p);
-const engine = sha(['v2/app/g2-math/pv.js', 'v2/app/g2-math/pv.css', 'v2/app/stage/stage.js', 'v2/app/stage/stage.css'].map(f => path.join(R, f)));
+const engine = sha(['v2/app/stage/pv.js', 'v2/app/stage/pv.css', 'v2/app/stage/stage.js', 'v2/app/stage/stage.css'].map(f => path.join(R, f)));
 
 function reviewOk(rv, version) {
   if (!rv) return 'no outside review';

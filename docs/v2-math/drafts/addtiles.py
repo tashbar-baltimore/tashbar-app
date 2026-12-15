@@ -1,5 +1,5 @@
 root = '/home/user/tashbar-app/'
-p = root + 'v2/app/g2-math/pv.js'; s = open(p).read()
+p = root + 'v2/app/stage/pv.js'; s = open(p).read()
 anchor = "    if (it.kind === 'group') {"
 kind = r"""    if (it.kind === 'atile') {   /* area: the floor is the cells in it.cells ("r,c") inside a it.rows x it.cols grid; he taps each floor square to lay a mat, then Check (n = number of floor squares) */
       var at = {}, atn = function () { return Object.keys(at).filter(function (k) { return at[k]; }).length; }, inF = {}; it.cells.forEach(function (c) { inF[c] = 1; });
@@ -22,7 +22,7 @@ s = s.replace(anchor, kind + anchor, 1)
 s = s.replace("      case 'group':", "      case 'atile': return it.res || '';\n      case 'group':", 1)
 open(p, 'w').write(s)
 
-c = root + 'v2/app/g2-math/pv.css'
+c = root + 'v2/app/stage/pv.css'
 open(c, 'a').write("""
 /* area grid (kind atile) */
 .agrid{display:grid;gap:0;margin:10px auto;border:0}

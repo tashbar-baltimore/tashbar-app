@@ -1,4 +1,4 @@
-/* v2/app/g2-math/pv.js: the place-value tools every Grade 2 place-value lesson shares (work mat, place chart, keypad, number words,
+/* v2/app/stage/pv.js: THE 2.0 lesson player (HoS 2026-12-15, decision 4; how to use it: v2/app/stage/README.md). Began as the Grade 2 place-value tools (work mat, place chart, keypad, number words,
    the "why" for a miss) and the lesson runner (screens, practice ladder, check with a second set). Lessons: pv1.js, ... */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };

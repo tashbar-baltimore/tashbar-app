@@ -6,7 +6,7 @@
 
 ## Where it lives
 - `v2/app/stage/` : THE STAGE, shared by every 2.0 lesson (port of the FX test in `docs/extras/review-room/index.html`): grower, money jar (preview until wired to the server), streak, sounds, sparks, coin, stars, New best, a voice that reads every instruction, a colour per part.
-- `v2/app/g2-math/pv.js` + `pv.css` : the place-value tools (work mat with boxes of 100, trays of 10 and single rugelach; place chart and keypad; the "why" for a miss) and the lesson runner (screens, practice ladder with a fresh item after a miss, a check of 6 with set B).
+- `v2/app/stage/pv.js` + `pv.css` : the place-value tools (work mat with boxes of 100, trays of 10 and single rugelach; place chart and keypad; the "why" for a miss) and the lesson runner (screens, practice ladder with a fresh item after a miss, a check of 6 with set B).
 - `v2/app/g2-math/pv1.html` + `pv1.js` : Lesson 1. Test: `v2/tests/g2-math-pv1.js`.
 
 ## The world: Zaidy's bakery (Shabbos Street Club)
