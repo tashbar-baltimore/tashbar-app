@@ -190,9 +190,9 @@
       "row": "G-E4",
       "name": "The Case Files",
       "skills": "LANG.MECH, LANG.USE, LANG.SENT",
-      "status": "in progress (gate 1 passed)",
-      "note": "",
-      "page": ""
+      "status": "DRAFT, not reviewed: rebuilt in 2.0 (3D Lanternford, 21 levels, 536 documents)",
+      "note": "Part two of the Writing and Language rungs, Grade 2 to 8 (capitals, end marks, spelling, apostrophes, commas, talking marks, usage). Card: docs/v2-all/pieces/case-files.md",
+      "page": "/games/case/index.html"
      }
     ]
    }

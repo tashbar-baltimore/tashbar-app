@@ -1,0 +1,261 @@
+/* v2/app/games/case/game.js: THE CASE FILES 2.0, the game (HoS 2026-12-15: every game rebuilt in 2.0, real, immersive).
+   Story: Lanternford, two weeks before Pesach. The tzedakah box is gone from the shul. He is the boy who helps Reb Tzvi, editor of the
+   Lanternford Herald, read every sign, note, letter and page in town: one wrong mark can send the whole town the wrong way. Every document he
+   cracks lights the next lantern down the street; a chapter's test pins its clue to the case board; in chapter 7 the last clue, a missing
+   comma, closes the case (no thief: Reb Ephraim the gabbai moved the box to keep it safe).
+   THE SKILL IS THE MOVE: he taps the very word that is wrong, stamps the mark, builds the word with letter blocks, seals the letter.
+   PART TWO OF EVERY CORE SKILL (G00): one level per Writing and Language rung, Grade 2 to 8, in ladder order. A run COMPLEMENTS the lesson
+   (How to do it and the examples are the lesson's words), REVIEWS (4 of 20 documents from levels he already passed, the most missed first),
+   REINFORCES (a miss shows his document next to the fixed one, the one word lit, and the reason; that document comes back 2 later and a new
+   one of the same rule 7 later). Money: the stage shows the server's rates as PREVIEW only. Right or wrong: only CASEBANK.judge says. */
+import { createTown } from './world.js';
+
+const B = window.CASEBANK, H = window.CASEHELP, S = window.STAGE, esc = H.esc;
+const KEY = 'case2', RUN = 20, REVIEW = 4, PASS = 17, BOSS = 10, BOSS_PASS = 9;
+
+let P = load();
+function load() { try { const p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.lv) return p; } catch (e) {} return { lv: {}, miss: {}, boss: {}, docs: 0, seen: false }; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+const passed = id => !!(P.lv[id] && P.lv[id].pass);
+const chLevels = ch => B.levels.filter(l => l.ch === ch);
+const chReady = ch => chLevels(ch).every(l => passed(l.id));      /* every level passed: the chapter test is open */
+const chDone = ch => !!P.boss[ch];                                 /* the chapter test won: its clue is pinned */
+function nextStep() {   /* the next thing on the case: a level, or a chapter test */
+  for (const c of B.chapters) { const l = chLevels(c.id).find(l => !passed(l.id)); if (l) return { lv: l.id, ch: c.id }; if (!chDone(c.id)) return { boss: c.id, ch: c.id }; }
+  return { done: true, ch: 'c7' };
+}
+
+/* sounds of the town (made in code) */
+const SFX = (function () {
+  function A() { if (S.mute) return null; try { S.ac = S.ac || new (window.AudioContext || window.webkitAudioContext)(); if (S.ac.state === 'suspended') S.ac.resume(); return S.ac; } catch (e) { return null; } }
+  function thud(f, dur, vol) { const a = A(); if (!a) return; const b = a.createBuffer(1, a.sampleRate * dur, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    const s = a.createBufferSource(); s.buffer = b; const fl = a.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = f; const g = a.createGain(); g.gain.value = vol; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(); }
+  return { stamp() { thud(520, 0.18, 0.7); }, tap() { thud(2400, 0.04, 0.25); }, paper() { thud(5000, 0.12, 0.12); }, lamp() { S.tone([[880, .08, .07], [1320, .14, .06]]); } };
+})();
+
+const $ = s => document.querySelector(s), ui = $('#ui');
+let W = null, R = null, cur = null, armed = false, seq = 0, inp = null;
+S.mount({ grower: { label: 'Lanterns lit', slots: RUN }, key: 'case' });
+function go(label, id, dis) { return '<button class="st-go" id="' + (id || 'go') + '"' + (dis ? ' disabled' : '') + '>' + esc(label) + '</button>'; }
+function bubble(lines) { return '<div class="cf-bubble"><b class="cf-who">Reb Tzvi</b>' + lines.map(l => '<p>' + esc(l) + '</p>').join('') + '</div>'; }
+const stop = s => /[.?!]$/.test(s) ? s : s + '.';
+const chName = ch => (B.chapters.find(c => c.id === ch) || {}).name || '';
+
+/* ---------- 1. the opening ---------- */
+function title() {
+  W.setChapter('c1'); W.light(Math.min(20, P.docs)); W.shot('title');
+  const first = !P.seen;
+  const lines = first ? ['Two weeks before Pesach, the tzedakah box is gone from the shul!', 'I am Reb Tzvi of the Herald. Help me read every note in town. One wrong mark can fool everyone.']
+    : ['Welcome back, detective!', 'The case is waiting.'];
+  ui.innerHTML = '<div class="cf-title"><h1>The Case Files</h1><p class="cf-sub">Find the mistake. Crack the case.</p>' + bubble(lines) + go(first ? 'Start the case' : 'To the case board') + '</div>';
+  S.speak(lines.join(' ')); W.talk();
+  $('#go').onclick = () => { P.seen = true; save(); if (first) { const n = nextStep(); start(n.lv); } else board(); };
+}
+
+/* ---------- 2. the case board: seven places in town, their clues ---------- */
+function board() {
+  const nx = nextStep(); W.setChapter(nx.ch); W.light(0); W.shot('end'); S.speak('');
+  const cards = B.chapters.map((c, i) => {
+    const ls = chLevels(c.id), done = chDone(c.id), open = i === 0 || chDone(B.chapters[i - 1].id) || ls.some(l => passed(l.id)), here = nx.ch === c.id;
+    const pins = ls.map(l => { const st = P.lv[l.id] || {}; const can = passed(l.id) || l.id === nx.lv || (open && ls.indexOf(l) === 0) || (ls.indexOf(l) > 0 && passed(ls[ls.indexOf(l) - 1].id));
+      return '<button class="cf-lvl' + (passed(l.id) ? ' ok' : '') + (l.id === nx.lv ? ' here' : '') + '" data-lv="' + l.id + '"' + (can ? '' : ' disabled') + '><span>' + esc(l.name) + '</span><i>' + (st.stars ? '★'.repeat(st.stars) : '') + '</i></button>'; }).join('');
+    return '<div class="cf-place' + (done ? ' done' : '') + (here ? ' here' : '') + (open ? '' : ' shut') + '"><h3><small>' + (i + 1) + '</small>' + esc(c.name) + '</h3>' +
+      (done ? '<p class="cf-clue">📌 ' + esc(H.CLUE[c.id]) + '</p>' : '') + (open ? '<div class="cf-lvls">' + pins + '</div>' : '<p class="cf-lock">Crack ' + esc(B.chapters[i - 1].name) + ' first.</p>') +
+      (open && chReady(c.id) && !done ? '<button class="cf-bossbtn" data-boss="' + c.id + '">Crack the clue!</button>' : '') + '</div>';
+  }).join('');
+  const say = nx.done ? 'Case closed! You can play any place again.' : nx.boss ? 'Every note at ' + chName(nx.ch) + ' is read. Now crack the clue!' : 'Next: ' + chName(nx.ch) + '. ' + stop(B.level(nx.lv).name);
+  ui.innerHTML = '<div class="cf-boardpage"><div class="cf-boardtop">' + bubble([say]) + go(nx.done ? 'Play again' : nx.boss ? 'Crack the clue!' : 'Go') + '</div><div class="cf-board">' + cards + '</div></div>';
+  S.speak(say);
+  $('#go').onclick = () => nx.done ? start('Z1') : nx.boss ? start(null, nx.boss) : start(nx.lv);
+  ui.querySelectorAll('.cf-lvl').forEach(b => b.onclick = () => start(b.dataset.lv));
+  ui.querySelectorAll('.cf-bossbtn').forEach(b => b.onclick = () => start(null, b.dataset.boss));
+}
+
+/* ---------- 3. a run of documents ---------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pickRun(lv, boss) {
+  const q = [], used = new Set(), pick = id => { const n = B.level(id).count; let i = 0; for (let t = 0; t < 40; t++) { i = Math.floor(Math.random() * n); if (!used.has(id + ':' + i)) break; } used.add(id + ':' + i); return { lv: id, i }; };   /* never the same document twice in a run */
+  if (boss) { const ids = chLevels(boss).map(l => l.id); for (let k = 0; k < BOSS; k++) q.push(pick(ids[k % ids.length])); return shuffle(q); }
+  const L = B.level(lv), prev = B.levels.slice(0, L.n).filter(l => passed(l.id)), nRev = prev.length ? REVIEW : 0;
+  for (let k = 0; k < RUN - nRev; k++) q.push(pick(lv));
+  for (let k = 0; k < nRev; k++) { const w = prev.map(l => ({ l, w: 1 + (P.miss[l.id] || 0) * 3 })), tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, pk = w[0].l;
+    for (const x of w) { r -= x.w; if (r <= 0) { pk = x.l; break; } } q.splice(3 + k * 4, 0, Object.assign(pick(pk.id), { review: true })); }
+  return q.slice(0, RUN);
+}
+function start(id, boss) {
+  const ch = boss || B.level(id).ch, n = boss ? BOSS : RUN; armed = false; cur = null; inp = null;
+  R = { lv: id, boss: boss || null, ch, q: pickRun(id, boss), k: 0, right: 0, again: [], streak: 0, best: 0, t0: Date.now() };
+  S.mount({ grower: { label: boss ? 'Crack the clue' : 'Lanterns lit', slots: n }, key: 'case' });
+  W.setChapter(ch); W.light(0); W.shot('walk');
+  ui.innerHTML = '<div class="cf-run"><div id="hud"></div><div class="cf-desk" id="desk"></div><div class="cf-why" id="why" hidden></div></div>';
+  hud();
+  const st = H.STORY[ch], lines = boss ? [st[0] + ': crack the clue!', 'Notes from every lesson here. Get ' + BOSS_PASS + ' of ' + BOSS + ' right.'] : [st[0] + '. ' + st[1], 'Today: ' + stop(B.level(id).name)];
+  if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now use it on the case!'); }
+  $('#desk').innerHTML = '<div class="cf-intro">' + bubble(lines) + '</div>';
+  S.speak(lines.join(' ')); W.talk();
+  const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
+}
+function hud() { const h = $('#hud'); if (h) { h.innerHTML = S.hud(); S.wire(); } }
+
+function next() {
+  if (!R || !$('#why')) return;
+  $('#why').hidden = true;
+  let it = null, again = false;
+  const due = R.again.findIndex(a => a.at <= R.k);
+  if (due >= 0) { it = R.again.splice(due, 1)[0].it; again = true; }
+  else if (R.k < R.q.length) { const x = R.q[R.k]; it = B.item(x.lv, x.i); it.review = x.review; R.k++; }
+  else if (R.again.length) { it = R.again.shift().it; again = true; }
+  else return finish();
+  it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true; SFX.paper();
+  const L = B.level(it.lv), tag = again ? 'Again' : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
+  inp = { kind: it.kind, picks: [], v: [] };
+  $('#desk').innerHTML = '<div class="cf-doc"><div class="cf-dochead"><small>' + esc(tag) + '</small><span class="cf-ask">' + esc(ask) + '</span>' +
+    '<button class="cf-hear" id="hear" aria-label="Hear it again">🔊</button><button class="cf-how" id="how">How to do it</button></div>' +
+    '<div class="cf-paper' + (it.kind === 'order' ? ' cf-letter' : '') + '" id="paper">' + paper(it) + '</div><div class="cf-tools" id="tools">' + tools(it) + '</div></div>';
+  wire(it);
+  $('#hear').onclick = () => S.speak(H.sayDoc(it) + '. ' + ask); $('#how').onclick = () => howTo(it);
+  S.speak(H.sayDoc(it) + '. ' + ask); W.talk();
+  armed = true;
+}
+/* the document on his desk: every word is a button where his tap is the answer */
+function words(s) { return String(s).split(' '); }
+function paper(it) {
+  if (it.kind === 'order') return '<p class="cf-ttl">' + esc(it.text) + '</p><ol class="cf-seal" id="seal"></ol>';
+  const tap = it.kind === 'spot' || it.kind === 'multi';
+  let html = words(it.text).map((w, i) => {
+    const glow = (it.kind === 'fix' || it.kind === 'type') && i === it.glow;
+    return tap ? '<button class="cf-w" data-i="' + i + '">' + esc(w) + '</button>' : '<span class="cf-w' + (glow ? ' glow' : '') + '" data-i="' + i + '">' + (glow && it.kind === 'type' ? '<em id="built">' + esc(w) + '</em>' : esc(w)) + '</span>';
+  }).join(' ');
+  return '<p class="cf-text">' + html.replace(/_{2,}/g, '<span class="cf-gap" id="gap">?</span>') + '</p>';
+}
+function tools(it) {
+  const k = it.kind;
+  if (k === 'spot') return '<button class="cf-stamp cf-clean" data-a="ok">Clean ✓</button>';
+  if (k === 'pick' || k === 'fix') return it.tiles.map(t => '<button class="cf-stamp" data-a="' + esc(t) + '">' + esc(t) + '</button>').join('');
+  if (k === 'type') return '<div class="cf-blocks">' + it.blocks.map((c, i) => '<button class="cf-blk" data-i="' + i + '">' + esc(c) + '</button>').join('') + '<button class="cf-blk cf-back" data-i="-1" aria-label="Take back a letter">⌫</button></div>' + go('Send it', 'send', true);
+  if (k === 'multi') return '<span class="cf-count" id="count">0 of ' + it.need + '</span>' + go('Send it', 'send', true);
+  if (k === 'order') return '<div class="cf-parts">' + it.parts.map((p, i) => '<button class="cf-part" data-i="' + i + '">' + esc(p) + '</button>').join('') + '</div>' + go('Seal it', 'send', true);
+  return '';
+}
+function wire(it) {
+  const k = it.kind;
+  if (it.mark) markWords(it.mark);
+  if (k === 'spot') document.querySelectorAll('.cf-w').forEach(b => b.onclick = () => send(b.dataset.i, b));
+  document.querySelectorAll('.cf-stamp').forEach(b => b.onclick = () => send(b.dataset.a, b));
+  if (k === 'multi') document.querySelectorAll('.cf-w').forEach(b => b.onclick = () => { if (!armed) return; const i = +b.dataset.i, at = inp.picks.indexOf(i); if (at >= 0) inp.picks.splice(at, 1); else inp.picks.push(i);
+    b.classList.toggle('on', at < 0); SFX.tap(); $('#count').textContent = inp.picks.length + ' of ' + it.need; $('#send').disabled = !inp.picks.length; });
+  if (k === 'type') document.querySelectorAll('.cf-blk').forEach(b => b.onclick = () => block(+b.dataset.i));
+  if (k === 'order') document.querySelectorAll('.cf-part').forEach(b => b.onclick = () => part(+b.dataset.i));
+  const s = $('#send'); if (s) s.onclick = sendNow;
+}
+function markWords(m) { const ws = m.split(' '), els = [...document.querySelectorAll('.cf-w')];
+  for (let i = 0; i + ws.length <= els.length; i++) if (ws.every((w, j) => els[i + j].textContent.replace(/[.,!?]$/, '') === w)) { for (let j = 0; j < ws.length; j++) els[i + j].classList.add('mark'); return; } }
+function block(i) {
+  if (!armed) return; const it = cur;
+  if (i < 0) { const j = inp.v.pop(); if (j != null) document.querySelector('.cf-blk[data-i="' + j + '"]').disabled = false; }
+  else { if (inp.v.length >= it.len + 3) return; inp.v.push(i); document.querySelector('.cf-blk[data-i="' + i + '"]').disabled = true; }
+  SFX.tap(); const w = inp.v.map(j => it.blocks[j]).join(''); $('#built').textContent = w || '…'; $('#built').classList.toggle('new', !!w); $('#send').disabled = !w;
+}
+function part(i) {
+  if (!armed) return; const at = inp.picks.indexOf(i); if (at >= 0) inp.picks.splice(at); else inp.picks.push(i); SFX.tap();
+  document.querySelectorAll('.cf-part').forEach(b => { const k = inp.picks.indexOf(+b.dataset.i); b.classList.toggle('on', k >= 0); b.dataset.n = k >= 0 ? k + 1 : ''; });
+  $('#seal').innerHTML = inp.picks.map(j => '<li>' + esc(cur.parts[j]) + '</li>').join(''); $('#send').disabled = inp.picks.length !== cur.parts.length;
+}
+function sendNow() {
+  if (!inp || !armed) return; const k = inp.kind;
+  if (k === 'type') return send(inp.v.map(j => cur.blocks[j]).join(''), $('#send'));
+  if (k === 'multi') return send(inp.picks.slice().sort((a, b) => a - b).join(','), $('#send'));
+  if (k === 'order') return send(inp.picks.map(j => cur.parts[j]).join(' | '), $('#send'));
+}
+/* he sent it: THE JUDGE decides */
+function send(val, el) {
+  if (!armed || !cur) return; armed = false;
+  const it = cur, v = B.judge(it.lv, it.i, val);
+  it.sent = val;
+  document.querySelectorAll('#desk button:not(#hear):not(#how)').forEach(b => b.disabled = true);
+  if (el && el.classList) el.classList.add(v.ok ? 'ok' : 'no');
+  SFX.stamp();
+  if (v.ok) right(it, el); else miss(it, el);
+}
+function right(it, el) {
+  if (!it.again) R.right++;
+  R.streak++; R.best = Math.max(R.best, R.streak); P.docs++;
+  const rv = B.reveal(it.lv, it.i);
+  if (rv.at != null && rv.at >= 0 && typeof rv.fixed === 'string') { const w = document.querySelector('.cf-w[data-i="' + rv.at + '"]'); if (w) { w.textContent = words(rv.fixed)[rv.at]; w.classList.add('fixed'); } }
+  if (it.kind === 'pick') { const g = $('#gap'); if (g) { g.textContent = rv.right; g.classList.add('fixed'); } }
+  S.right(el || $('#paper')); SFX.lamp(); W.light(Math.min(R.boss ? BOSS : RUN, W.lit() + 1), true); W.cheer(); setTimeout(hud, 460);
+  const run = R; setTimeout(() => { if (R === run) next(); }, 1100);
+  save();
+}
+function miss(it, el) {
+  if (!it.again) { P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
+  R.streak = 0; S.wrong(el); W.flicker(); setTimeout(hud, 160);
+  if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* at most two more: the same document soon, then a new one of the same rule */
+    R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
+  const rv = B.reveal(it.lv, it.i), h = H.howTo(it.lv), w = $('#why'); w.hidden = false;
+  let pic = '';
+  if (rv.kind === 'order') pic = '<ol class="cf-sealed">' + rv.fixed.map(p => '<li>' + esc(p) + '</li>').join('') + '</ol>';
+  else if (rv.kind === 'pick') pic = '<p class="cf-line">' + esc(rv.shown).replace(/_{2,}/, '<b class="lit">' + esc(rv.right) + '</b>') + (/_{2,}/.test(rv.shown) ? '' : ' → <b class="lit">' + esc(rv.right) + '</b>') + '</p>';
+  else if (rv.shown === rv.fixed) pic = '<p class="cf-line"><small>The note: no mistake</small>' + esc(rv.shown) + '</p>';
+  else { const a = words(rv.shown), b = words(rv.fixed); pic = '<p class="cf-line"><small>The note</small>' + a.map((x, i) => x !== b[i] ? '<s>' + esc(x) + '</s>' : esc(x)).join(' ') + '</p>' +
+    '<p class="cf-line"><small>Fixed</small>' + b.map((x, i) => x !== a[i] ? '<b class="lit">' + esc(x) + '</b>' : esc(x)).join(' ') + '</p>'; }
+  const head = rv.kind === 'spot' && rv.right === 'ok' ? 'This one was clean!' : 'Not quite.';
+  w.innerHTML = '<h3>' + head + '</h3>' + pic + '<p class="cf-because">' + esc(rv.why) + '</p><p class="cf-rem"><b>Remember:</b> ' + esc(h.steps.join(' ')) + '</p>' + go('Got it', 'gotit');
+  S.speak(head + ' ' + rv.why.replace(/[“”"]/g, ''));
+  const run = R; let gone = false; $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; next(); };
+  save();
+}
+function howTo(it) {
+  const h = H.howTo(it.lv), w = $('#why'); w.hidden = false;
+  w.innerHTML = '<h3>How to do it</h3><ol>' + h.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' + (h.example ? '<p class="cf-ex">' + esc(h.example) + '</p>' : '') + go('Got it', 'gotit');
+  S.speak(h.steps.join(' ')); $('#gotit').onclick = () => { w.hidden = true; };
+}
+
+/* ---------- 4. the end of a run ---------- */
+let FROM = false;   /* true: opened by a lesson (games/half.js); 'on' after the bridge line */
+function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} window.parent.postMessage('half-done', location.origin); }
+function finish() {
+  const r = R; R = null; cur = null; armed = false;
+  const ok = r.right; let html, say, win;
+  if (r.boss) {
+    win = ok >= BOSS_PASS; if (win) P.boss[r.ch] = true;
+    const closed = win && r.ch === 'c7';
+    html = '<h2>' + (closed ? 'Case closed!' : win ? 'Clue found!' : 'Almost!') + '</h2>' + S.finish(win ? 3 : ok >= 7 ? 2 : 1) + '<p class="cf-res">' + ok + ' of ' + BOSS + ' right.</p>' +
+      (win ? '<div class="cf-pin"><small>Pinned to the case board</small><b>📌 ' + esc(H.CLUE[r.ch]) + '</b></div>' : '<p class="cf-res2">You need ' + BOSS_PASS + '. Try again!</p>') +
+      (closed ? '<p class="cf-res2">There was no thief. Reb Ephraim the gabbai moved the box to keep it safe, and one missing comma fooled the whole town. The box is back, full, in time for Pesach!</p>' : '');
+    say = closed ? 'Case closed! There was no thief. Reb Ephraim moved the box to keep it safe. One missing comma fooled the whole town!' : win ? 'Clue found! ' + H.CLUE[r.ch] : 'Almost! Try again.';
+  } else {
+    const stars = ok >= 19 ? 3 : ok >= PASS ? 2 : 1, pass = ok >= PASS, old = P.lv[r.lv] || {};
+    P.lv[r.lv] = { pass: old.pass || pass, best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, stars) };
+    if (pass && P.miss[r.lv]) P.miss[r.lv] = Math.max(0, P.miss[r.lv] - 2);
+    win = pass; const opens = pass && chReady(r.ch) && !chDone(r.ch);
+    html = '<h2>' + (pass ? 'Notes read!' : 'Good work!') + '</h2>' + S.finish(stars) + '<p class="cf-res">' + ok + ' of ' + RUN + ' right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
+      '<p class="cf-res2">' + (pass ? esc(B.level(r.lv).name) + ': done.' + (opens ? ' The clue at ' + esc(chName(r.ch)) + ' is ready to crack!' : '') : 'Get ' + PASS + ' of ' + RUN + ' to pass. Try again!') + '</p>';
+    say = pass ? 'Notes read!' + (opens ? ' Now crack the clue!' : '') : 'Good work! Get ' + PASS + ' right to pass. Try again!';
+  }
+  save(); W.light(r.boss ? (win ? 20 : W.lit()) : W.lit()); W.shot('end');
+  const again = () => r.boss ? start(null, r.boss) : start(r.lv);
+  if (FROM) {
+    ui.innerHTML = '<div class="cf-end"><div class="cf-endcard">' + html + '<div class="cf-endbtns">' + go('Back to the lesson') + '<button class="cf-plain" id="toboard">' + (win ? 'Play on' : 'Try again') + '</button></div></div></div>';
+    S.speak(say); $('#go').onclick = backToLesson; $('#toboard').onclick = () => { if (!win) return again(); const n = nextStep(); n.done ? board() : n.boss ? start(null, n.boss) : start(n.lv); };
+    return;
+  }
+  ui.innerHTML = '<div class="cf-end"><div class="cf-endcard">' + html + '<div class="cf-endbtns">' + go(win ? 'Next' : 'Try again') + '<button class="cf-plain" id="toboard">Case board</button></div></div></div>';
+  S.speak(say);
+  $('#go').onclick = () => { if (!win) return again(); const n = nextStep(); n.done ? board() : n.boss ? start(null, n.boss) : start(n.lv); };
+  $('#toboard').onclick = board;
+}
+
+addEventListener('keydown', e => {
+  if (!armed || !inp) return;
+  if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) sendNow(); }
+});
+
+(async function () {
+  W = await createTown($('#world'));
+  window.__case = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, kind: cur.kind }, armed, P, stage: S.state() }), send, sendNow, start, board, title, block, part, inp: () => inp };
+  const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
+  FROM = q.get('from') === 'lesson' && window.parent !== window;
+  const want = B.level(q.get('lv') || '') || rung.find(l => !(P.lv[l.id] || {}).pass) || rung[0];
+  if (want) { P.seen = true; save(); start(want.id); } else title();
+})();

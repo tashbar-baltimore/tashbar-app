@@ -1,0 +1,58 @@
+# Piece: The Case Files 2.0 (capitals, punctuation and usage game; row G-E4)
+
+- **What the HoS asked, in his words (2026-12-15):** "It should be rebuilt with a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... comparable to something that you would buy." "Games need to be made to be part two of every core skill and complement and review and reinforce."
+- **Code:** `v2/app/games/case/` (`index.html`, `game.js` the game, `world.js` the 3D town, `bank.js` the 536 documents and THE JUDGE, `help.js` the lesson's words, `case.css`). Uses 2.0's three.js and GLTFLoader in `v2/app/lib/` and the shared models and textures in `art/`.
+- **Open it:** `/games/case/` in the 2.0 app; `?lv=<level>` or `?skill=<rung>` opens a level (ready for the handoff, `games/half.js`, once the writing lessons are in 2.0).
+- **Status:** DRAFT, not reviewed. Plays start to finish at 1366x768 and 390x844. No fresh reviewer yet; G6 (5-minute random tapping, CPU 4x) not yet run.
+- **Shared core it uses:** the lesson stage `v2/app/stage/` (preview money, streak, sparks, stars, voice, the gold button).
+
+## The game
+Lanternford, two weeks before Pesach: the tzedakah box is gone from the shul. He helps Reb Tzvi, editor of the Lanternford Herald, read
+every sign, note, letter and front page in town, because one wrong mark can send the whole town the wrong way. Each document lies on his
+desk over a 3D dusk street; he taps the very word with the mistake (or stamps Clean), stamps the right mark or word, builds a misspelt
+word with letter blocks, taps every word a rule needs (title capitals, the first and last spoken word), or seals a letter part by part.
+2.0's judge checks it. Right: the word is fixed on the page and the next of 20 lanterns lights down the street; he and Reb Tzvi walk on
+to it. Wrong: the lantern flickers, the WHY card shows his note next to the fixed one with the word lit, the reason, and "Remember" with
+the lesson's steps. Seven places in town (Market Street, the Post Office, the Herald, Town Hall, the Print Shop, the Records Room, the
+Lantern Bridge), each with its own building at the street's end. When every level of a place is read, "Crack the clue!" (10 mixed
+documents, 9 to win) pins that place's clue to the case board. The seventh clue closes the case: there was no thief; Reb Ephraim the
+gabbai moved the box to keep it safe, and one missing comma fooled the town.
+
+## Comparable to a game you would buy (G0)
+Measured against (never copied): the case board and chapter clues of a good kids' detective story game; the "find the mistake on the
+document" desk of a paperwork puzzle game; the town that lights up as you work of a cosy lamp-lighting game. Today: a real 3D street
+(cobbles, plaster, brick and tiled houses with lit windows, twenty lanterns, the chapter's building, the river and bridge), Reb Tzvi and
+the boy on the shared painted models, documents on paper with ink stamps and letter blocks. Not yet: 1.0's people pictures
+(GAME-E4-1) never came back; the shared models stand in.
+
+## Part two of every core skill (G00): coverage
+| Skill (rung) | Levels | Kinds of document |
+|---|---|---|
+| LANG.MECH.L02.01 end marks | M1 | stamp the mark, find the mistake |
+| LANG.MECH.L02.02 capitals: names, days, months | M2 | find it, build it |
+| LANG.MECH.L02.03 spelling | M3 | find it, build it |
+| LANG.SENT.L03.01 whole thought (evidence only) | S1 | stamp whole / not yet / run-on |
+| LANG.MECH.L03.01 apostrophes | A1, A2 | find, fix, build, stamp |
+| LANG.MECH.L04.01 capitals, end marks, lists | C1 | find, fix, build |
+| LANG.MECH.L04.02 talking marks | Q1 | find, tap first and last spoken word, stamp |
+| LANG.USE.L05.01 to/too/two, their/there/they're, its/it's | U1, U2 | stamp, find, fix, build |
+| LANG.MECH.L05.01 commas after openers, in joined sentences | K1, K2 | find, fix |
+| LANG.MECH.L06.01 title capitals, commas with yes/no/names | T1, T2 | tap every word, find, fix |
+| LANG.MECH.L06.02 spelling with endings | X1 | build, find, fix |
+| LANG.MECH.L07.01 commas, brackets, dashes | E1 | find, fix, stamp |
+| LANG.USE.L07.01 formal or friendly | F1 | find, fix, stamp, seal the letter |
+| LANG.USE.L08.01 cut wasted words, one strong word | W1, W2 | stamp |
+| LANG.MECH.L09.01 dashes and dots | P1 | stamp, find |
+| LANG.USE.L09.01 editor's eye | Z1 | find, fix, build |
+21 levels, 536 documents (1.0's bank, unchanged; the key is worked out from the note and its fixed copy, never typed by hand).
+- **Complements:** "How to do it", the examples and the reasons are the lessons' own words (from 1.0).
+- **Reviews:** 4 of every 20 documents come from levels he already passed, the most missed more often.
+- **Reinforces:** a miss shows his note beside the fixed one with the word lit and the reason; the same document comes back 2 later, then a new one of the same rule 7 later (at most two). No document repeats in a run.
+- **Not covered yet:** the 2.0 writing lessons are not built, so no lesson hands off to it yet (the handoff takes `?skill=<rung>`).
+
+## Checks
+- `node v2/tests/case.js`: bank in order, all 536 documents (key, judge, tiles, blocks, letter parts, reasons, no key on the page); played with real taps: M1 at 1366x768 with 2 misses to the end card (pay counted only for first-try rights), Q1, X1 and F1 at 390x844 with a miss each; every tap target 64px or taller; nothing wider than the screen. 0 FAIL (2026-12-15).
+- Played as a boy (2026-12-15): 1366x768 and 390x844 title, case board, M3 (letter blocks), Q1 (talking marks), T1, W2 (one strong word), F1, X1, the WHY card. Fixed: double "?." in Reb Tzvi's line; a clean note's WHY card now shows one line; the intro no longer takes taps.
+
+## Open questions
+- HOS QUESTION: The Case Files' 1.0 people pictures (GAME-E4-1: Reb Tzvi and the townsmen) never came back. Shall I send that order again from your image account?
