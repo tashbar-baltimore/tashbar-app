@@ -95,7 +95,8 @@ const me = () => (window.KGIRL && KGIRL.me && KGIRL.me() && KGIRL.me().id) || 'g
 const G = { lv: 1, n: 0, top: 1, learned: [] }, GKEY = () => 'dk-level.' + me();
 try { const o = JSON.parse(localStorage.getItem(GKEY()) || 'null'); if (o && o.lv >= 1 && o.lv <= LEVELS.length) { G.lv = o.lv; G.n = Math.min(o.n || 0, PER - 1); G.top = Math.max(o.top || 1, o.lv); G.learned = Array.isArray(o.learned) ? o.learned : []; } } catch (e) {}
 const gsave = () => { try { localStorage.setItem(GKEY(), JSON.stringify(G)); } catch (e) {} };
-const lvOpen = v => v === 1 || v <= G.top;
+/* M. Heinemann 2026-12-15: her teacher's one switch (staff page) opens every level for her */
+const lvOpen = v => !!(window.KGIRL && KGIRL.openAll) || v === 1 || v <= G.top;
 function drawLevel() { const L = LEVELS[G.lv - 1], last = G.lv === LEVELS.length;
   $('lvName').textContent = 'Level ' + G.lv + ' · ' + L.name; $('lvWhat').innerHTML = heWhy(L.what);
   $('lvBar').style.width = (last ? 100 : G.n / PER * 100) + '%';
@@ -221,5 +222,6 @@ $('lvPick').innerHTML = LEVELS.map((l, i) => '<button data-lv="' + (i + 1) + '">
 document.querySelectorAll('#lvPick button').forEach(b => b.onclick = () => { const v = +b.dataset.lv; if (!lvOpen(v)) return; if (v !== G.lv) { G.lv = v; G.n = 0; gsave(); } drawLevel(); next(); });
 $('learnBtn').onclick = learn;
 drawLevel(); next();
+addEventListener('keser-open', () => drawLevel());
 window.KDIK = { state: S, level: G, levels: LEVELS, past, future, present, nouns: NOUNS, split, next, show, lvOpen, draw: drawLevel, roots: ROOTS };
 })();

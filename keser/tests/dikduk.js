@@ -81,6 +81,12 @@ module.exports = async (browser) => {
       await pg.waitForFunction(() => window.KWORLD, null, { timeout: 15000 }); await pg.evaluate(() => KWORLD.go(KWORLD.places.indexOf('dikduk')));
       await pg.waitForTimeout(900); await pg.screenshot({ path: path.join(shots, 'keser-dikduk-' + tag + '-8-world.png') }); await pg.evaluate(() => KWORLD.enter());
       if (!(await pg.waitForURL(/dikduk\/$/, { timeout: 8000 }).then(() => true, () => false))) say('Enter at דקדוק in her world does not open the Dikduk Lab');
+      /* her teacher's one switch (M. Heinemann 2026-12-15): with it on, every level shows open in Dikduk and Gematria */
+      await pg.evaluate(() => { localStorage.clear(); sessionStorage.setItem('keser.me', JSON.stringify({ id: 'made-up', first: 'Tova', openAll: true })); });
+      for (const [page, sel] of [['dikduk/', '#lvPick button'], ['gematria/', '#lvPick button']]) { await pg.goto(url + page); await pg.waitForSelector(sel);
+        const lk = await pg.evaluate(s => [...document.querySelectorAll(s)].map(b => b.disabled ? 'L' : 'o').join(''), sel);
+        if (/L/.test(lk)) say(page + ': with the teacher\'s switch on, every level should be open (got ' + lk + ')'); }
+      await pg.evaluate(() => sessionStorage.removeItem('keser.me'));
       if (errs.length) say('page errors: ' + errs.slice(0, 3).join(' | '));
       await ctx.close();
     }

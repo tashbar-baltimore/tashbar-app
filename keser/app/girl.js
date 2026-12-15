@@ -114,6 +114,8 @@
   window.KGIRL = {
     get on() { return !!S.token; },
     me: function () { return S.me; },
+    /* M. Heinemann 2026-12-15 ("unlock on the staff page. only one switch"): her teacher opened every level in every lab for her */
+    get openAll() { return !!(S.me && S.me.openAll === true); },
     /* her gems, her house and the three houses' points (the server counts every gem: keser/GEMS.md) */
     gems: function () { return S.token ? post('myGems', [S.token]) : Promise.reject(new Error('Please sign in.')); },
     /* her Crown & Trophy Room: level, days in a row, badges and trophies (the server decides all of it) */
@@ -132,4 +134,7 @@
     done: function (lesson) { if (!S.token) { ranOut([{ sid: sid(), lesson: lessonId(lesson), step: 'end', done: true }]); return; } S.q.push({ sid: sid(), lesson: lessonId(lesson), step: 'end', done: true }); later(); },
     lessonId: lessonId, _queue: function () { return S.q; }
   };
+  /* her teacher may turn the one switch on or off at any time (M. Heinemann 2026-12-15): each page asks once for her record, so she sees it without signing in again */
+  if (S.token) post('me', [S.token]).then(function (m) { if (!m || !S.token) return; var was = !!(S.me && S.me.openAll); S.me = m; keep();
+    if (!!m.openAll !== was) { try { dispatchEvent(new CustomEvent('keser-open', { detail: { open: !!m.openAll } })); } catch (e) {} } }, function () {});
 })();
