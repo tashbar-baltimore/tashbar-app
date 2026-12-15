@@ -1415,18 +1415,24 @@
   "kind": "Story Case",
   "title": "Retell It: the whole story and its lesson",
   "from1": "READ.LIT.L03.01 “Retell It”",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-13",
-  "summary": "Grade 2 step of the “Lesson of the story” ladder. He rereads the whole book Shaul Can Draw (12 pages, its own pictures) and fills a retell card: First, Then, At the end, Lesson. Each question is pick and prove: choose the answer in other words, then tap the words that prove it. Then he retells a new short story with help, and one he has never seen, alone.",
+  "ready": "2026-12-15",
+  "summary": "Grade 2 step of the “Lesson of the story” ladder. He rereads the whole book Shaul Can Draw (13 short pages, its own pictures) and fills a retell card: First, Then, At the end, Lesson. Each question is pick and prove: choose the answer in other words, then tap the words that prove it. Then he retells a new short story with help, and one he has never seen, alone.",
   "changes": [
    "He retells a whole real book from the library, not one-line made-up stories.",
    "One job runs the lesson: fill the retell card (First, Then, At the end, Lesson).",
    "Every question is pick and prove, so he can't pass by matching words.",
    "Wrong choices are small details from the same page (Hop the rabbit), so he learns to skip what doesn't matter.",
    "Watch me uses 1.0's own Moishy's bean plant, once.",
-   "The last check is a story he has never seen, with no hints, the picture shown after he answers. Tomorrow's check is another new story."
+   "The last check is a story he has never seen, with no hints, the picture shown after he answers. Tomorrow's check is another new story.",
+   "v2 (15 Dec 2026 audit upgrade): every page cut to Grade 2 decodable size (at most 20 words a page, 8 a sentence); the wall page split into two pages with the same picture; the yawn, Hop's paw and “August” cut.",
+   "v2: a Quick review from Grade 1 page (Pita in the mud: what happened first), library picture g1-pita-p7 shown after he answers.",
+   "v2: every practice question (12) has a twin, a new short story in the same simple words (kite in a tree, Gavi's cat, Yossi's cap, Ezra's hat, Leib's bike, Gedalya the new boy and more); two twins scenes.",
+   "v2: a build-the-because scene before the solved screen: the lesson (help a new boy join in) with Dov's “We will help you” as proof.",
+   "v2: wrong choices are now about things on their own page; the right choice is never the longest; hook cut to 19 words.",
+   "v2: Watch me (Moishy's bean), the new story, the last story and tomorrow's story each cut to 20 words or fewer."
   ],
   "kept": [
    "The same skill and path place (216, right after Who, What, Where, When).",
@@ -1435,10 +1441,11 @@
    "Skip the small details (1.0's lesson sort)."
   ],
   "open": [
+   "v2 not yet scored by a fresh reviewer.",
+   "The finish screen says “Last case: 2 of 2”. “Case” is odd for a story lesson (player label, reported).",
    "1.0 ends with a written retell (Shalom's puzzle). v1 leaves writing out. Should a short typed or spoken retell come back?",
    "The new, last and tomorrow stories were written for this lesson. A teacher should check they are fair for Grade 2.",
-   "Shaul Can Draw is also used by READ.LIT.L03.02. Here he rereads it on purpose; check that is fine.",
-   "The finish screen says “Last case: 2 of 2”. “Case” is odd for a story lesson (player label, reported)."
+   "Shaul Can Draw is also used by READ.LIT.L03.02. Here he rereads it on purpose; check that is fine."
   ],
   "before": {
    "teach": {
@@ -2431,17 +2438,23 @@
   "kind": "Story Case",
   "title": "When Trouble Comes: how each boy responds",
   "from1": "READ.LIT.L03.07 “Book: The Badge on the Ledge”",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-14",
-  "summary": "Grade 2 step of the “Characters, setting and plot” ladder (RL.2.3). He rereads the whole book The Badge on the Ledge (12 pages, its own pictures) and fills a character file: the big trouble, and how Shmuli, Dov and Shaul each respond. Most questions are pick and prove: choose the answer in other words, then tap the words that prove it. Then a new short story with help, and one he has never seen, alone.",
+  "ready": "2026-12-15",
+  "summary": "Grade 2 step of the “Characters, setting and plot” ladder (RL.2.3). He rereads the whole book The Badge on the Ledge (14 short pages, its own pictures) and fills a character file: the big trouble, and how Shmuli, Dov and Shaul each respond. Most questions are pick and prove: choose the answer in other words, then tap the words that prove it. Then a new short story with help, and one he has never seen, alone.",
   "changes": [
    "The 1.0 lesson used this book to practise tch and dge and to put events in order. 2.0 uses the same book to teach the Grade 2 character skill: how each boy responds to a big event.",
    "One job runs the lesson: fill the character file (Badge, Trouble, Shmuli, Shaul, End).",
    "Three boys, one trouble, three different responses: Dov tries and fails, Shmuli gives up, Shaul makes a plan. Then Shmuli tries again.",
    "Questions are pick and prove, with the wrong choices taken from the same story, so he must read.",
-   "The last check is a story he has never seen, no hints, picture after he answers. Tomorrow's check is another new story."
+   "The last check is a story he has never seen, no hints, picture after he answers. Tomorrow's check is another new story.",
+   "v2 (15 Dec 2026 audit upgrade): every page cut to Grade 2 decodable size (at most 20 words a page, 8 a sentence); Shaul's plan page and the frog page each split in two with the same picture.",
+   "v2: a Quick review from Grade 1 page (Shmuli and Eli laugh in the rain: how they feel), library picture g1-sukkah-p3 shown after he answers.",
+   "v2: every practice question (13) has a twin, a new short story in the same simple words (Yechiel's prize, Pinny's pink face, Ari's cup, Ben's ball, Zalmy's boat, Shloimy's plan, Mendel's shoe and more); two twins scenes.",
+   "v2: a build-the-because scene before the solved screen: Shaul makes a plan, with “He drew a quick plan.” as proof.",
+   "v2: wrong choices are now about things on their own page; hook cut to 19 words.",
+   "v2: Watch me (Moishe's tower), the new story (flour bag), the last story and tomorrow's story each cut to 20 words or fewer."
   ],
   "kept": [
    "The same library book and its own pictures.",
@@ -2449,10 +2462,10 @@
    "1.0's look at Shmuli's face on the bridge (“He felt like he could cry”)."
   ],
   "open": [
+   "v2 not yet scored by a fresh reviewer.",
    "The 1.0 lesson is a phonics book lesson (tch and dge). Is it right to place this character lesson right after it on the path, or should it be its own path place?",
    "The new, last and tomorrow stories were written for this lesson. A teacher should check they are fair for Grade 2.",
-   "Some book pictures show a fourth boy (Eli) and grown-ups who are not in the words. The alt text describes only what the words need.",
-   "One book sentence has 11 words (Grade 2 aim: 10). It is the book's own sentence, kept as is."
+   "Some book pictures show a fourth boy (Eli) and grown-ups who are not in the words. The alt text describes only what the words need."
   ],
   "before": {
    "teach": {
@@ -3418,24 +3431,31 @@
   "kind": "Story Case",
   "title": "How They See It: one event, different eyes",
   "from1": "New for 2.0 (1.0 has no Grade 2 point-of-view lesson)",
-  "version": 1,
-  "lessonStatus": "PREVIEW READY",
+  "version": 2,
+  "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
-  "ready": "2026-12-14",
-  "summary": "Grade 2 step of the “Point of view” ladder, new for 2.0. He reads the whole library book The Robot Rabbit (12 pages, its own pictures). Abba, Shmuli, Dov and Rabbi Gold each see the show-and-tell trouble in a different way, and he fills a “How they see it” card. Each question is pick and prove: choose the view in other words, then tap what the character says or does that shows it. Then a new snow-day story with help, and a hatching-egg story alone.",
+  "ready": "2026-12-15",
+  "summary": "Grade 2 step of the “Point of view” ladder, new for 2.0. He reads the whole library book The Robot Rabbit (13 short pages, its own pictures). Abba, Shmuli, Dov and Rabbi Gold each see the show-and-tell trouble in a different way, and he fills a “How they see it” card. Each question is pick and prove: choose the view in other words, then tap what the character says or does that shows it. Then a new snow-day story with help, and a hatching-egg story alone.",
   "changes": [
    "New lesson: 1.0 teaches no point of view before Grade 4.",
    "He reads a whole real book from the library, with its own pictures.",
    "One job runs the lesson: fill the card with how each person sees it.",
    "He learns to read a view from two places: what a character says, and what his face or body does.",
    "One page shows something no character knows (Hop hiding), an early taste of reader vs. character.",
-   "The last check is a story he has never seen, no hints, the picture shown after he answers. Tomorrow's check is another new story."
+   "The last check is a story he has never seen, no hints, the picture shown after he answers. Tomorrow's check is another new story.",
+   "v2 (15 Dec 2026 audit upgrade): every page cut to Grade 2 decodable size (at most 20 words a page, 8 a sentence); the robot-body page split in two with the same picture.",
+   "v2: a Quick review from Grade 1 page (Hop's empty mat: who is talking), library picture g1-hop-p3 shown after he answers.",
+   "v2: every practice question (14) has a twin, a new short story in the same simple words (Gavi's leaf, Zeidy and the ball, Ezra's pen, Mitzi the cat, the shell, the lamp, Levi's robot, the dog at school and more); two twins scenes.",
+   "v2: a build-the-because scene before the solved screen: Dov sees a way to fix it, with “Let's make a robot,” as proof.",
+   "v2: wrong choices are now about things on their own page; the right choice is the longest in only 3 of 15 asks; hook cut to 20 words.",
+   "v2: Watch me (the rain), the new story (snow day), the last story (the egg) and tomorrow's story (the dark) each cut to 20 words or fewer; “Motzei Shabbos” cut from tomorrow's story to fit."
   ],
   "kept": [
    "The Robot Rabbit book and its pictures, unchanged.",
    "The Grade 2 path: this sits right after Retell It (T-0009)."
   ],
   "open": [
+   "v2 not yet scored by a fresh reviewer.",
    "The read-aloud half of RL.2.6 (reading each character's lines in a different voice) is left out: it needs audio. Should a voice step come later?",
    "The watch-me, new, last and tomorrow stories were written for this lesson. A teacher should check they are fair for Grade 2.",
    "The Robot Rabbit is a Grade 2 library book that 1.0 may also use as a reading book (F.G2.05). Check that rereading it here is fine.",
@@ -6276,8 +6296,7 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 4 page (the classroom was an oven: what it means; classroom picture shown after he answers).",
    "v2: every practice question (8) has a twin, a new short story he does alone after two misses (slept like a log, a coat like a tent, a cabin that creaks, marching clouds, snow like diamonds, cups that jump, hit the books, a piece of cake); two twins scenes (after the chapter, and after the new-boy case).",
    "v2: a build-the-because scene before the solved screen: what marched adds, with the burst of white spray as proof.",
-   "v2: hook cut to 30 words or fewer; the falling-silver hint no longer quotes its proof; wrong choices rewritten to be about things on the page (crackers and tea, the radio, sleeves too short); right choices no longer the longest in most questions.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (hints that named the answer, an answer that claimed more than its proof, a wrong choice that could be true) and most should-fixes."
+   "v2: hook cut to 30 words or fewer; the falling-silver hint no longer quotes its proof; wrong choices rewritten to be about things on the page (crackers and tea, the radio, sleeves too short); right choices no longer the longest in most questions."
   ],
   "kept": [
    "The same skill and path place (after READ.VOC.L06.05 Thesaurus Smart).",
@@ -6428,8 +6447,7 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 5 page (the old bus coughed up the hill: what coughed adds; bus picture shown after he answers).",
    "v2: every practice question (10) has a twin, a new short text he does alone after two misses (flour that exploded, a crouching cat, trickling honey, a smashed bridge, smoke like a dirty blanket, a fire that raced, a shul basement flood with Yet, two fire-drill headlines, a shrieking kettle, a sunny morning); two twins scenes (after the article, and after the alarm-clock case).",
    "v2: a build-the-because scene before the solved screen: how the article's tone turns from danger to hope, with the same-fire line as proof.",
-   "v2: the flattened-forests hint no longer quotes its proof; wrong choices rewritten to be about things on the page (a cork rising, the ash cloud, the diggers, Abba's car, Zeidy's tea), one of them real but weaker; right choices no longer the longest in most questions.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (hints that named the answer, an answer that claimed more than its proof, a wrong choice that could be true) and most should-fixes."
+   "v2: the flattened-forests hint no longer quotes its proof; wrong choices rewritten to be about things on the page (a cork rising, the ash cloud, the diggers, Abba's car, Zeidy's tea), one of them real but weaker; right choices no longer the longest in most questions."
   ],
   "kept": [
    "The same skill and path place (after READ.VOC.L07.05 Thrifty or Stingy?).",
@@ -6582,8 +6600,7 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 6 page (Shimmy strutted into class: what feeling the word gives; classroom picture shown after he answers).",
    "v2: every practice question (11) has a twin, a new short text he does alone after two misses (a white wall of snow, a roof fixed with tape, running frantically for a bus, a coat drive list, choosing to come to a siyum, a wind that takes a hat, We packed and We loaded, a Lag BaOmer drum beat, a one-word ending, waiting forever, tick tock); two twins scenes (after the poem, and after the long-climb case).",
    "v2: a build-the-because scene before the solved screen: how the writer wants you to see the club's repairs, with the mud, rocks and straw line as proof.",
-   "v2: three hints (mud and straw, frantically, We) no longer quote their proofs; wrong choices rewritten to be about things on the page (a three-story wall, the club's fish, the wire factory, the steel mills, the river rising ten feet), one of them real but weaker; right choices no longer the longest in most questions.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (hints that named the answer, an answer that claimed more than its proof, a wrong choice that could be true) and most should-fixes."
+   "v2: three hints (mud and straw, frantically, We) no longer quote their proofs; wrong choices rewritten to be about things on the page (a three-story wall, the club's fish, the wire factory, the steel mills, the river rising ten feet), one of them real but weaker; right choices no longer the longest in most questions."
   ],
   "kept": [
    "The same skill and path place (the first Grade 7 vocabulary lesson).",
@@ -6735,8 +6752,7 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 7 page (told him a million times: what the stretch tells you; snowy street picture shown after he answers).",
    "v2: every practice question (10) has a twin, a new short text he does alone after two misses (a sweet success, a forty-times tease, the Final Bow play, Zeidy's clocks and habits, Leave it better than you found it, a grandfather compliment, a whole pizza on the bus, crumbs that say it, a real Avraham Avinu, the donut hole pun); two twins scenes (after the Beacon scene, and after the sports-page case).",
    "v2: a build-the-because scene before the solved screen: why Akiva ends with Good. Now do it better, with the next-chapter line as proof.",
-   "v2: hook cut to 40 words; wrong choices rewritten to be about things on the page (spelling mistakes, the parents, the left side of the board, thick dust, the wrong team headline), one of them real but weaker; a second proof for The Last Edition (new boys next year); right choices no longer the longest in most questions.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix applied (hints that named the answer, an answer that claimed more than its proof, a wrong choice that could be true) and most should-fixes."
+   "v2: hook cut to 40 words; wrong choices rewritten to be about things on the page (spelling mistakes, the parents, the left side of the board, thick dust, the wrong team headline), one of them real but weaker; a second proof for The Last Edition (new boys next year); right choices no longer the longest in most questions."
   ],
   "kept": [
    "The same skill and path place (after READ.VOC.L09.03 Clue Strategies).",

@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 4 'Point of view and the author', step 1 (new for 2.0). He reads the whole library book The Robot Rabbit (3 chapters, its own pictures) and fills a 'How they see it' card: Abba, Shmuli, Dov and Rabbi Gold each see the same show-and-tell trouble in a different way. Most questions are pick-and-prove: he picks the view (said in other words), then taps what the character says or does that shows it. A new short story with help, then a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0023",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
   "unit": "Grade 2 · Story Detectives",
   "pathPosition": "New for 2.0. Suggested place: Grade 2 reading, after READ.LIT.L03.01 Retell It (T-0009), before the Grade 2 character lessons.",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
@@ -73,7 +73,7 @@
    "pic": "g2-robot-cover",
    "alt": "In a bright classroom Shmuli holds a basket with a homemade tin-can robot rabbit. The real rabbit Hop peeks out beside it. Dov and the class grin.",
    "title": "Same thing, different eyes",
-   "say": "Shmuli wants to bring his rabbit Hop to show and tell. Abba, Shmuli, Dov and Rabbi Gold all see it in a different way. Read The Robot Rabbit and fill the card: how does each one see it?",
+   "say": "Shmuli wants to bring Hop to show and tell. Four people see it four ways. How does each see it?",
    "button": "Open the book"
   },
   {
@@ -98,10 +98,25 @@
    "alt": "A pair of eyeglasses on a wooden table."
   },
   {
+   "type": "page",
+   "title": "Quick review from Grade 1",
+   "pic": "g1-hop-p3",
+   "alt": "Shmuli looks puzzled at an empty round mat while Abba, in his hat and coat, looks on.",
+   "text": "Hop's mat was empty. “Where is Hop?” said Shmuli. “I will help you look,” said Abba.",
+   "ask": {
+    "q": "Who says he will help look for Hop?",
+    "answer": "Abba",
+    "hint": "Two people talk. Find the name right after the words about helping.",
+    "showWhy": "“I will help you look,” said Abba. So Abba says it.",
+    "kind": "review (Grade 1): who is talking"
+   },
+   "picAfter": true
+  },
+  {
    "type": "watch",
    "pic": "raindrops-on-branch",
    "alt": "Drops of rain hang on a green leafy branch.",
-   "text": "It began to rain. “Oh no,” said Avi. “No ball game today.” Naftali ran to the window. He gave a big smile. “Good!” he said. “Now my plant gets a drink.”",
+   "text": "It began to rain. “Oh no,” said Avi. “No ball game.” Naftali smiled. “Good! My plant gets a drink.”",
    "say": "Watch me. Two boys see the same rain. Do they see it the same way?",
    "demo": [
     {
@@ -110,11 +125,11 @@
     },
     {
      "say": "Avi says “Oh no” and “No ball game.” Avi sees the rain as bad news.",
-     "mark": "“Oh no,” said Avi.|No ball game today."
+     "mark": "“Oh no,” said Avi.|No ball game."
     },
     {
-     "say": "Naftali smiles and says “Good!” His plant gets a drink. Naftali sees the rain as good news.",
-     "mark": "He gave a big smile.|Now my plant gets a drink."
+     "say": "Naftali smiles. His plant gets a drink. Naftali sees the rain as good news.",
+     "mark": "Naftali smiled.|My plant gets a drink."
     },
     {
      "say": "Same rain, two ways to see it. Now you try, with a whole book!",
@@ -126,64 +141,113 @@
    "type": "page",
    "pic": "g2-robot-c1p1",
    "alt": "In a warm classroom Rabbi Gold tells the boys about show and tell. Shmuli lights up, thinking of his rabbit Hop.",
-   "text": "At school, Rabbi Gold had big news. “Bring something fun for show and tell!” Shmuli had just the thing to bring. Hop!",
+   "text": "Rabbi Gold had big news. “Bring something fun for show and tell!” Shmuli had just the thing. Hop!",
    "ask": {
     "q": "How does Shmuli feel about show and tell?",
     "choices": [
      "He is excited. He knows what to bring.",
      "He is worried. He has nothing to bring.",
-     "He does not want to go."
+     "He thinks show and tell is not fun."
     ],
     "answer": "He is excited. He knows what to bring.",
     "proof": [
-     "Shmuli had just the thing to bring."
+     "Shmuli had just the thing.",
+     "Hop!"
     ],
     "pickHint": "Read the end of the page. Does Shmuli have something to bring?",
-    "hint": "Find the words that show Shmuli already has a plan."
+    "hint": "Find the words that show Shmuli already has a plan.",
+    "showWhy": "Shmuli had just the thing: Hop! He knows what to bring, so he is excited.",
+    "twin": {
+     "text": "Rebbe said, “Bring a leaf to class!” Gavi had just the one. A big red leaf!",
+     "q": "How does Gavi feel about bringing a leaf?",
+     "choices": [
+      "He is glad. He has one to bring.",
+      "He is worried. He has no leaf.",
+      "He thinks leaves are not fun."
+     ],
+     "answer": "He is glad. He has one to bring.",
+     "proof": [
+      "Gavi had just the one.",
+      "A big red leaf!"
+     ],
+     "hint": "Find the words that show Gavi already has a leaf."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-robot-c1p2",
    "alt": "At the kitchen table Abba kindly shakes his head. Shmuli is sad. Hop looks up from a chair.",
-   "text": "“Oh, no,” said Abba. “No pets in class. Hop has to stay home.” Shmuli's smile went away. Hop looked sad too.",
+   "text": "“Oh, no,” said Abba. “No pets in class. Hop has to stay home.” Shmuli's smile went away.",
    "ask": {
     "q": "How does Abba see Shmuli's plan?",
     "choices": [
      "A rabbit does not belong at school.",
-     "Hop would love show and tell.",
-     "Shmuli should bring a toy rocket."
+     "Hop would love to come to class.",
+     "Shmuli's plan makes Abba smile a lot."
     ],
     "answer": "A rabbit does not belong at school.",
     "proof": [
-     "No pets in class."
+     "No pets in class.",
+     "Hop has to stay home."
     ],
     "pickHint": "Read what Abba says. Is he happy with the plan?",
     "hint": "Find Abba's words. What does he say about pets?",
+    "showWhy": "Abba says no pets in class. Hop has to stay home. It was Shmuli's smile that went away.",
     "slot": "abba",
-    "fill": "No pets in class"
+    "fill": "No pets in class",
+    "twin": {
+     "text": "Moshe wanted to bring his ball to shul. “No balls in shul,” said Zeidy. “It stays here.”",
+     "q": "How does Zeidy see Moshe's plan?",
+     "choices": [
+      "Moshe has to leave it home.",
+      "Moshe can play ball in shul.",
+      "Zeidy wants a ball too."
+     ],
+     "answer": "Moshe has to leave it home.",
+     "proof": [
+      "No balls in shul,",
+      "It stays here."
+     ],
+     "hint": "Find Zeidy's words. Is he happy with the plan?"
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-robot-c1p3",
    "alt": "In his backyard Dov tapes a cardboard-box rocket. Shmuli walks over looking glum.",
-   "text": "Shmuli went to see Dov. Dov was making a rocket from a box. “I can't bring Hop,” said Shmuli. “What can I do?”",
+   "text": "Dov was making a box rocket. Shmuli came by. “I can't bring Hop,” said Shmuli. “What can I do?”",
    "ask": {
     "q": "How does Shmuli see the trouble now?",
     "choices": [
-     "He feels stuck. He does not know what to do.",
-     "He thinks Abba is right and is happy.",
-     "He thinks the rocket is better than Hop."
+     "He is stuck. He has no plan.",
+     "He wants to make a rocket like Dov.",
+     "He is happy that Hop can't come."
     ],
-    "answer": "He feels stuck. He does not know what to do.",
+    "answer": "He is stuck. He has no plan.",
     "proof": [
      "What can I do?"
     ],
     "pickHint": "Shmuli asks Dov a question. What does his question show?",
-    "hint": "Find the question Shmuli asks. It shows he has no plan.",
+    "hint": "Find the question Shmuli asks. It shows how he feels.",
+    "showWhy": "Shmuli asks what he can do. He does not know. He is stuck.",
     "slot": "shmuli",
-    "fill": "Sad and stuck"
+    "fill": "Sad and stuck",
+    "twin": {
+     "text": "Ezra had a test. His pen broke. “My pen broke,” said Ezra. “What can I do?”",
+     "q": "How does Ezra see the trouble?",
+     "choices": [
+      "He is stuck. He has no plan.",
+      "He has a new pen to use.",
+      "He is happy to have a test."
+     ],
+     "answer": "He is stuck. He has no plan.",
+     "proof": [
+      "What can I do?"
+     ],
+     "hint": "Find the question Ezra asks. What does it show?"
+    }
    }
   },
   {
@@ -194,162 +258,279 @@
    "ask": {
     "q": "Shmuli sees a big problem. How does Dov see it?",
     "choices": [
-     "As something they can fix together.",
+     "As a thing they can fix.",
      "As a problem with no answer.",
-     "As a reason to give up on show and tell."
+     "As a time to fly his rocket."
     ],
-    "answer": "As something they can fix together.",
+    "answer": "As a thing they can fix.",
     "proof": [
-     "“Let's make a robot,”"
+     "“Let's make a robot,” he said.",
+     "A robot rabbit!"
     ],
-    "pickHint": "Is Dov sad like Shmuli? What does he want to do?",
+    "pickHint": "Is Dov stuck like Shmuli? What does he want to do?",
     "hint": "Find Dov's idea. What does he say they should make?",
+    "showWhy": "Dov has an idea right away: a robot rabbit. He sees a way to fix it.",
     "slot": "dov",
-    "fill": "We can fix it!"
+    "fill": "We can fix it!",
+    "twin": {
+     "text": "Ezra's pen broke. Gedalya looked in his bag. “Use my pencil,” he said. “I have two!”",
+     "q": "Ezra is stuck. How does Gedalya see it?",
+     "choices": [
+      "As a thing he can fix.",
+      "As a problem with no answer.",
+      "As a reason to keep his pencils."
+     ],
+     "answer": "As a thing he can fix.",
+     "proof": [
+      "“Use my pencil,” he said.",
+      "I have two!"
+     ],
+     "hint": "Find Gedalya's idea. What does he say Ezra can use?"
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-robot-c2p1",
    "alt": "At a table with a basket, two paper cups, a tin can and tape, Dov sketches a plan while Shmuli and Hop watch.",
-   "text": "They got a basket and two paper cups. They got a tin can and some tape. Dov made a plan on paper."
+   "text": "They got a basket and two cups. They got a can and tape. Dov drew a plan."
   },
   {
    "type": "page",
    "pic": "g2-robot-c2p2",
    "alt": "The boys build Robo-Hop: a tin-can body, paper-cup ears, one of them brown, and a pink nose. Hop watches.",
-   "text": "The tin can was the body. The cups were the long rabbit ears. One cup was brown, just like Hop's ear. They made a pink nose.",
+   "text": "The can was the body. The cups were long rabbit ears."
+  },
+  {
+   "type": "page",
+   "pic": "g2-robot-c2p2",
+   "alt": "The boys build Robo-Hop: a tin-can body, paper-cup ears, one of them brown, and a pink nose. Hop watches.",
+   "text": "One cup was brown, just like Hop's ear. They made a pink nose.",
    "ask": {
     "q": "Why do you think the boys make one ear brown?",
     "choices": [
-     "So the robot looks like the real Hop.",
+     "To look like the real Hop.",
      "Because they ran out of white cups.",
-     "So Rabbi Gold can tell the ears apart."
+     "So it matches the pink nose."
     ],
-    "answer": "So the robot looks like the real Hop.",
+    "answer": "To look like the real Hop.",
     "proof": [
-     "just like Hop's ear."
+     "One cup was brown, just like Hop's ear."
     ],
     "pickHint": "Who is the robot made to look like?",
-    "hint": "Find the words that say what the brown cup is like."
+    "hint": "Find the words that say what the brown cup is like.",
+    "showWhy": "Hop has a brown ear. So a brown cup makes the robot look like Hop.",
+    "twin": {
+     "text": "Yitzy drew his cat Mitzi. He made one paw white. Mitzi has a white paw too.",
+     "q": "Why do you think Yitzy makes one paw white?",
+     "choices": [
+      "To look like the real Mitzi.",
+      "Because he ran out of black.",
+      "So the paw matches his pen."
+     ],
+     "answer": "To look like the real Mitzi.",
+     "proof": [
+      "Mitzi has a white paw too."
+     ],
+     "hint": "Find what the real cat looks like."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-robot-c2p3",
    "alt": "Dov sticks a big red button on Robo-Hop's back. Shmuli and Hop grin.",
-   "text": "Dov put a red button on his back. “Press it, and he will hop,” he said. The boys began to grin.",
+   "text": "Dov put a button on his back. “Press it, and he will hop,” he said. The boys began to grin.",
    "ask": {
     "q": "How do the boys feel about their robot now?",
     "choices": [
      "Happy and proud of it.",
-     "Sad that it is not real.",
-     "Scared that it will break."
+     "Worried that it will not hop.",
+     "Sad that it is not real."
     ],
     "answer": "Happy and proud of it.",
     "proof": [
      "The boys began to grin."
     ],
     "pickHint": "Look at their faces at the end of the page.",
-    "hint": "Find the words that tell what the boys' faces did."
+    "hint": "Find the words that tell what the boys' faces did.",
+    "showWhy": "The boys began to grin. A grin is a big smile. They are happy and proud.",
+    "twin": {
+     "text": "Ari and Chaim made a kite. They put a long tail on it. The boys began to smile.",
+     "q": "How do the boys feel about their kite now?",
+     "choices": [
+      "Happy and proud of it.",
+      "Worried it will not fly.",
+      "Sad that the tail is long."
+     ],
+     "answer": "Happy and proud of it.",
+     "proof": [
+      "The boys began to smile."
+     ],
+     "hint": "Find the words that tell what the boys' faces did."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-robot-c2p4",
    "alt": "The boys set Robo-Hop in the basket. Behind it the real Hop hides.",
-   "text": "“He needs a name,” said Shmuli. “Robo-Hop!” said Dov. They set him in the basket. Hop hid behind the basket. No one saw him.",
+   "text": "“He needs a name,” said Shmuli. “Robo-Hop!” said Dov. Hop hid behind the basket. No one saw him.",
    "ask": {
     "q": "Who knows that the real Hop is by the basket?",
     "choices": [
-     "No one in the story. Only we know.",
-     "Shmuli knows.",
-     "Dov knows."
+     "No one. Only we know.",
+     "Dov knows. He hid Hop there.",
+     "Shmuli knows. He saw Hop hide."
     ],
-    "answer": "No one in the story. Only we know.",
+    "answer": "No one. Only we know.",
     "proof": [
      "No one saw him."
     ],
     "pickHint": "Read the last two sentences. Did the boys see Hop?",
-    "hint": "Find the words that tell who saw Hop."
+    "hint": "Find the words that tell who saw Hop.",
+    "showWhy": "No one saw Hop hide. The boys do not know. Only we, the readers, know.",
+    "twin": {
+     "text": "Mitzi hid under the bed. Yitzy and Chaim looked and looked. No one saw her.",
+     "q": "Which boy knows where Mitzi is?",
+     "choices": [
+      "No boy. Only we know.",
+      "Yitzy knows. He saw her hide.",
+      "Chaim knows. He looked there."
+     ],
+     "answer": "No boy. Only we know.",
+     "proof": [
+      "No one saw her."
+     ],
+     "hint": "Find the words that tell who saw Mitzi."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-robot-c3p1",
    "alt": "In class Shmuli proudly holds up the basket with Robo-Hop. Dov and the boys watch. Rabbi Gold looks on.",
-   "text": "The next day, Shmuli held up the basket. “This is Robo-Hop,” he said. “He is a robot rabbit.” The class was silent.",
+   "text": "Shmuli held up the basket. “This is Robo-Hop,” he said. “He is a robot rabbit.” The class was silent.",
    "ask": {
     "q": "How does the class take Robo-Hop at first?",
     "choices": [
-     "They wait quietly to see what it does.",
-     "They laugh out loud.",
-     "They clap and cheer right away."
+     "They are very quiet.",
+     "They laugh out loud at it.",
+     "They clap for Robo-Hop."
     ],
-    "answer": "They wait quietly to see what it does.",
+    "answer": "They are very quiet.",
     "proof": [
      "The class was silent."
     ],
     "pickHint": "Are the boys loud or quiet? Look at the last sentence.",
-    "hint": "Find the words that tell what the class did. Silent means no sound at all."
+    "hint": "Find the words that tell what the class did. Silent means no sound at all.",
+    "showWhy": "The class was silent. That means no sound at all. They did not laugh or clap yet.",
+    "twin": {
+     "text": "Rebbe held up a big shell. “This is from the sea,” he said. The boys did not make a sound.",
+     "q": "How do the boys take the shell at first?",
+     "choices": [
+      "They are very quiet.",
+      "They laugh out loud at it.",
+      "They clap for the shell."
+     ],
+     "answer": "They are very quiet.",
+     "proof": [
+      "The boys did not make a sound."
+     ],
+     "hint": "Find the words that tell what the boys did. Are they loud or quiet?"
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-robot-c3p2",
    "alt": "Shmuli presses the red button and the basket shakes. Dov points. Rabbi Gold's eyes go big.",
-   "text": "Shmuli pressed the red button. Nothing! Then the basket began to shake. “He can hop!” said Dov. Rabbi Gold's eyes got big.",
+   "text": "Shmuli pressed the button. Nothing! The basket began to shake. “He can hop!” said Dov. Rabbi Gold's eyes got big.",
    "ask": {
     "q": "The basket shakes. How do Dov and Rabbi Gold see it?",
     "choices": [
-     "Dov thinks the robot works. Rabbi Gold is surprised.",
-     "Both of them know the real Hop is inside.",
+     "Dov thinks it works. Their rebbe is surprised.",
+     "Both of them know the real Hop is inside it.",
      "Dov is scared. Rabbi Gold is angry."
     ],
-    "answer": "Dov thinks the robot works. Rabbi Gold is surprised.",
+    "answer": "Dov thinks it works. Their rebbe is surprised.",
     "proof": [
-     "“He can hop!”",
+     "“He can hop!” said Dov.",
      "Rabbi Gold's eyes got big."
     ],
     "proofAll": true,
     "partNote": "Good! That shows one of them. Now find the other one.",
     "pickHint": "Read what Dov says. Then look at Rabbi Gold's eyes.",
-    "hint": "Find two things: what Dov says, and what happens to Rabbi Gold's eyes."
+    "hint": "Find two things: what Dov says, and what happens to Rabbi Gold's eyes.",
+    "showWhy": "Dov says the robot can hop. Big eyes show Rabbi Gold is surprised.",
+    "twin": {
+     "text": "The lamp went on. “I did it!” said Tzvi. Zeidy's eyes got big.",
+     "q": "The lamp goes on. How do Tzvi and Zeidy see it?",
+     "choices": [
+      "The boy is proud. Zeidy is surprised.",
+      "Both of them are sad.",
+      "Tzvi is scared. Zeidy is mad."
+     ],
+     "answer": "The boy is proud. Zeidy is surprised.",
+     "proof": [
+      "“I did it!” said Tzvi.",
+      "Zeidy's eyes got big."
+     ],
+     "proofAll": true,
+     "partNote": "Good! That shows one of them. Now find the other one.",
+     "hint": "Find two things: what Tzvi says, and what Zeidy's eyes do."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-robot-c3p3",
    "alt": "The real Hop leaps out of the basket. Robo-Hop tips over on the rug. Shmuli and the class gasp and smile.",
-   "text": "Out of the basket hopped ... the real Hop! Robo-Hop fell on the rug. Clank! “Hop!” said Shmuli. “You came to class!”",
+   "text": "Out of the basket hopped the real Hop! Robo-Hop fell. Clank! “Hop!” said Shmuli. “You came to class!”",
    "ask": {
     "q": "Was Dov right about why the basket shook?",
     "choices": [
-     "No. It was the real rabbit, not the robot.",
-     "Yes. The robot could hop.",
-     "No. Rabbi Gold shook it."
+     "No. Hop made it shake.",
+     "Yes. The robot really did hop.",
+     "No. Shmuli shook the basket."
     ],
-    "answer": "No. It was the real rabbit, not the robot.",
+    "answer": "No. Hop made it shake.",
     "proof": [
-     "the real Hop!"
+     "Out of the basket hopped the real Hop!"
     ],
-    "pickHint": "Who came out of the basket? Where did Robo-Hop end up?",
-    "hint": "Find the words that tell who hopped out."
+    "pickHint": "Who came out? What did Robo-Hop do?",
+    "hint": "Find the words that tell who hopped out.",
+    "showWhy": "The real Hop came out of the basket. The robot just fell. So Dov was not right.",
+    "twin": {
+     "text": "Levi said, “My robot can talk!” Then Yanky came out from behind it. “Hello!” said Yanky.",
+     "q": "Was Levi right that his robot can talk?",
+     "choices": [
+      "No. Yanky did the talking.",
+      "Yes. The robot said hello.",
+      "No. Levi said hello."
+     ],
+     "answer": "No. Yanky did the talking.",
+     "proof": [
+      "Then Yanky came out from behind it.",
+      "“Hello!” said Yanky."
+     ],
+     "hint": "Find who came out, and who said hello."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-robot-c3p4",
    "alt": "The boys clap. Rabbi Gold smiles and holds Hop. Shmuli hugs Robo-Hop.",
-   "text": "All the boys clapped. Rabbi Gold smiled. “Hop can stay for the day,” he said. “But next time, bring the robot!”",
+   "text": "The boys clapped. Rabbi Gold smiled. “Hop can stay for the day,” he said. “But next time, bring the robot!”",
    "ask": {
     "q": "How does Rabbi Gold see it at the end?",
     "choices": [
-     "Hop may stay today, but next time no pets.",
-     "He is angry and sends Hop home.",
-     "He wants a pet in class every day."
+     "Hop may visit, just this once.",
+     "He is angry, so he sends Hop home.",
+     "He wants Hop in class every day."
     ],
-    "answer": "Hop may stay today, but next time no pets.",
+    "answer": "Hop may visit, just this once.",
     "proof": [
      "“Hop can stay for the day,”",
      "next time, bring the robot!"
@@ -358,9 +539,65 @@
     "partNote": "Yes! Rabbi Gold says two things. Find the other one.",
     "pickHint": "Rabbi Gold says two things. What about today? What about next time?",
     "hint": "Find what he says about today, and what he says about next time.",
+    "showWhy": "Hop may stay today. Next time, bring the robot. So he may visit just this once.",
     "slot": "rabbi",
-    "fill": "OK today, not again"
+    "fill": "OK today, not again",
+    "twin": {
+     "text": "Pinchas brought his dog to school. Rebbe smiled. “He can stay today,” he said. “But next time, he stays home!”",
+     "q": "How does Rebbe see it at the end?",
+     "choices": [
+      "The dog may visit, just this once.",
+      "He is angry and sends the dog out.",
+      "He wants the dog in class every day."
+     ],
+     "answer": "The dog may visit, just this once.",
+     "proof": [
+      "He can stay today,",
+      "But next time, he stays home!"
+     ],
+     "proofAll": true,
+     "partNote": "Yes! Rebbe says two things. Find the other one.",
+     "hint": "Find what Rebbe says about today, and about next time."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "g2-robot-c1p4",
+   "alt": "Dov looks out of his box rocket and Shmuli kneels with a big idea. Both are excited.",
+   "q": "How does Dov see Shmuli's trouble? Say it with proof.",
+   "answers": [
+    {
+     "t": "Dov sees a way to fix it",
+     "ok": true
+    },
+    {
+     "t": "Dov sees no way out",
+     "why": "Dov has an idea right away: a robot rabbit."
+    },
+    {
+     "t": "Dov thinks Hop must come",
+     "why": "Dov makes a robot, so the real Hop can stay home."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "“Let's make a robot,” he said.",
+     "ok": true,
+     "why": "Dov has a plan to fix it."
+    },
+    {
+     "t": "“What can I do?”",
+     "why": "Shmuli said that. He is the one who is stuck."
+    },
+    {
+     "t": "“No pets in class.”",
+     "why": "Abba said that. It shows how Abba sees it."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -375,43 +612,78 @@
    "title": "New story: Snow Day",
    "pic": "core-c45-p-snow",
    "alt": "A quiet snowy street of rowhouses. A father shovels snowy steps while a boy watches from a window.",
-   "text": "Snow fell all night. Yanky looked out the window. “No school!” he said. “We can make a snowman!” Abba picked up the shovel. “Oh my,” said Abba. “Now I have to dig out the steps.”",
+   "text": "It snowed all night. “We can make a snowman!” said Yanky. Abba sighed. “I must dig out the steps.”",
    "asks": [
     {
      "q": "How does Yanky see all the snow?",
      "choices": [
       "As a fun day to play.",
       "As a lot of hard work.",
-      "As a reason to stay in bed."
+      "As a time to dig the steps."
      ],
      "answer": "As a fun day to play.",
      "proof": [
-      "We can make a snowman!"
+      "“We can make a snowman!” said Yanky."
      ],
      "pickHint": "What does Yanky want to do in the snow?",
-     "hint": "Find Yanky's words about a snowman.",
+     "hint": "Find Yanky's words.",
      "slot": "yanky",
      "icon": "who",
-     "label": "Yanky:"
+     "label": "Yanky:",
+     "showWhy": "Yanky wants to make a snowman. He sees the snow as fun.",
+     "twin": {
+      "text": "It was a hot day. “Let's swim!” said Gavi. Abba wiped his head. “I must cut the grass.”",
+      "q": "How does Gavi see the hot day?",
+      "choices": [
+       "As a fun day to play.",
+       "As a lot of hard work.",
+       "As a time to cut the grass."
+      ],
+      "answer": "As a fun day to play.",
+      "proof": [
+       "“Let's swim!” said Gavi."
+      ],
+      "hint": "Find Gavi's words. What does he want to do?"
+     }
     },
     {
      "q": "How does Abba see the same snow?",
      "choices": [
       "As hard work to do.",
       "As a fun day to play.",
-      "As a pretty thing to look at."
+      "As a time to make a snowman."
      ],
      "answer": "As hard work to do.",
      "proof": [
-      "Now I have to dig out the steps."
+      "Abba sighed.",
+      "I must dig out the steps."
      ],
-     "pickHint": "What does Abba pick up? What does he say he has to do?",
-     "hint": "Find Abba's words after “Oh my.”",
+     "pickHint": "What sound does Abba make? What does he say he must do?",
+     "hint": "Find Abba's words after Yanky talks.",
      "slot": "abba2",
      "icon": "who",
-     "label": "Abba:"
+     "label": "Abba:",
+     "showWhy": "Abba sighed. He must dig out the steps. He sees the snow as work.",
+     "twin": {
+      "text": "It rained all day. “I can jump in puddles!” said Shimmy. Zeidy frowned. “I must mop the mud.”",
+      "q": "How does Zeidy see the rain?",
+      "choices": [
+       "As hard work to do.",
+       "As a fun day to play.",
+       "As a time to jump in puddles."
+      ],
+      "answer": "As hard work to do.",
+      "proof": [
+       "Zeidy frowned.",
+       "I must mop the mud."
+      ],
+      "hint": "Find what Zeidy's face does, and what he says."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -420,18 +692,18 @@
    "pic": "chick-hatching-egg",
    "alt": "A baby chick coming out of a brown egg.",
    "picAfter": true,
-   "text": "The class had an egg in a warm box. Moshe looked at it. “It will never hatch,” he said. Ari put his ear by the box. Tap, tap! “It will hatch soon!” said Ari.",
+   "text": "“The egg will never hatch,” said Moshe. Ari listened. Tap, tap! “It will hatch soon!” said Ari.",
    "asks": [
     {
      "q": "How does Moshe see the egg?",
      "choices": [
       "He thinks nothing will happen.",
       "He thinks it will hatch soon.",
-      "He thinks it is too warm."
+      "He hears it tap."
      ],
      "answer": "He thinks nothing will happen.",
      "proof": [
-      "“It will never hatch,”"
+      "“The egg will never hatch,” said Moshe."
      ],
      "slot": "moshe",
      "icon": "who",
@@ -446,7 +718,7 @@
      ],
      "answer": "He thinks a chick is coming.",
      "proof": [
-      "It will hatch soon!"
+      "“It will hatch soon!” said Ari."
      ],
      "slot": "ari",
      "icon": "who",
@@ -467,7 +739,7 @@
   "pic": "crescent-moon-twilight-trees",
   "alt": "The moon and a few stars in the evening sky above dark trees.",
   "picAfter": true,
-  "text": "On Motzei Shabbos the lights went out. “I can't see a thing!” cried Dovid. Zaidy took him to the porch. “Look up,” said Zaidy with a smile. “Now we can see all the stars.”",
+  "text": "The lights went out. “I can't see a thing!” cried Dovid. Zaidy smiled. “Now we can see the stars.”",
   "asks": [
    {
     "q": "How does Dovid see the dark?",
@@ -478,7 +750,7 @@
     ],
     "answer": "As scary and bad.",
     "proof": [
-     "“I can't see a thing!”"
+     "“I can't see a thing!” cried Dovid."
     ],
     "slot": "dovid",
     "icon": "who",
@@ -493,7 +765,7 @@
     ],
     "answer": "As a good time to see the stars.",
     "proof": [
-     "Now we can see all the stars."
+     "Now we can see the stars."
     ],
     "slot": "zaidy",
     "icon": "who",
@@ -502,7 +774,7 @@
   ]
  },
  "pictures": {
-  "note": "Every screen has a picture, all from the school art library: the book's own pictures (g2-robot-*; the cover again on the solved screen), eyeglasses on a table for the tip, a rain photo for Watch me, the snow street for the new story, a hatching chick for the last story, and the Read with Shmuli boys in their tent (g2-camp-cover) on the done screen. Nothing to order.",
+  "note": "Every screen has a picture, all from the school art library: the book's own pictures (g2-robot-*; the cover again on the solved screen), eyeglasses on a table for the tip, a rain photo for Watch me, the snow street for the new story, a hatching chick for the last story, and the Read with Shmuli boys in their tent (g2-camp-cover) on the done screen. Nothing to order. v2: the Quick review page uses g1-hop-p3 (Grade 1 library book); split pages repeat their chapter picture. Nothing to order.",
   "orders": []
  },
  "credits": [
@@ -530,6 +802,13 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026 (v2): every book page cut to at most 20 words and 8 a sentence; the robot-body page split in two, same picture.",
+   "Quick review from Grade 1 (Hop's empty mat: who is talking), picture after he answers.",
+   "Twins on all 14 practice asks; two twins scenes; a because scene (Dov sees a way to fix it + Let's make a robot).",
+   "Wrong choices now about things on their own page; right choice no longer the longest in most asks; hook cut to 20 words.",
+   "New, last and tomorrow stories cut to at most 20 words."
+  ]
  }
 }

@@ -1,0 +1,154 @@
+{
+ "job": "T-0009",
+ "file": "lessons/T-0009.json",
+ "subject": "Reading",
+ "grade": "2",
+ "unit": "Grade 2 · Unit 1 Story Detectives",
+ "kind": "Story Case",
+ "title": "Retell It: the whole story and its lesson",
+ "from1": "READ.LIT.L03.01 “Retell It”",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "summary": "Grade 2 step of the “Lesson of the story” ladder. He rereads the whole book Shaul Can Draw (13 short pages, its own pictures) and fills a retell card: First, Then, At the end, Lesson. Each question is pick and prove: choose the answer in other words, then tap the words that prove it. Then he retells a new short story with help, and one he has never seen, alone.",
+ "changes": [
+  "He retells a whole real book from the library, not one-line made-up stories.",
+  "One job runs the lesson: fill the retell card (First, Then, At the end, Lesson).",
+  "Every question is pick and prove, so he can't pass by matching words.",
+  "Wrong choices are small details from the same page (Hop the rabbit), so he learns to skip what doesn't matter.",
+  "Watch me uses 1.0's own Moishy's bean plant, once.",
+  "The last check is a story he has never seen, with no hints, the picture shown after he answers. Tomorrow's check is another new story.",
+  "v2 (15 Dec 2026 audit upgrade): every page cut to Grade 2 decodable size (at most 20 words a page, 8 a sentence); the wall page split into two pages with the same picture; the yawn, Hop's paw and “August” cut.",
+  "v2: a Quick review from Grade 1 page (Pita in the mud: what happened first), library picture g1-pita-p7 shown after he answers.",
+  "v2: every practice question (12) has a twin, a new short story in the same simple words (kite in a tree, Gavi's cat, Yossi's cap, Ezra's hat, Leib's bike, Gedalya the new boy and more); two twins scenes.",
+  "v2: a build-the-because scene before the solved screen: the lesson (help a new boy join in) with Dov's “We will help you” as proof.",
+  "v2: wrong choices are now about things on their own page; the right choice is never the longest; hook cut to 19 words.",
+  "v2: Watch me (Moishy's bean), the new story, the last story and tomorrow's story each cut to 20 words or fewer."
+ ],
+ "kept": [
+  "The same skill and path place (216, right after Who, What, Where, When).",
+  "Beginning, middle, end, then the lesson.",
+  "1.0's Moishy's bean plant story.",
+  "Skip the small details (1.0's lesson sort)."
+ ],
+ "open": [
+  "v2 not yet scored by a fresh reviewer.",
+  "The finish screen says “Last case: 2 of 2”. “Case” is odd for a story lesson (player label, reported).",
+  "1.0 ends with a written retell (Shalom's puzzle). v1 leaves writing out. Should a short typed or spoken retell come back?",
+  "The new, last and tomorrow stories were written for this lesson. A teacher should check they are fair for Grade 2.",
+  "Shaul Can Draw is also used by READ.LIT.L03.02. Here he rereads it on purpose; check that is fine."
+ ],
+ "before": {
+  "teach": {
+   "text": "A bean plant hook, then a mountain organizer (beginning, middle, end) shown with Nissim's tower story.",
+   "note": "From the 1.0 source (src/U_G2_READ_LIT.html). No screenshot."
+  },
+  "practice": {
+   "text": "Finger retell, a sort of lesson vs. detail, a play timeline (Gavriel's bus) and lesson tiles (Binyamin's ball). All short made-up stories.",
+   "note": "From the 1.0 source (src/U_G2_READ_LIT.html). No screenshot."
+  },
+  "miss": {
+   "text": "A fixed hint line for each item. It does not change with his answer.",
+   "note": "From the 1.0 source (src/U_G2_READ_LIT.html). No screenshot."
+  },
+  "check": {
+   "text": "Write a retell of Shalom's puzzle story. No proof from a text.",
+   "note": "From the 1.0 source (src/U_G2_READ_LIT.html). No screenshot."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0009-after-teach.png",
+   "note": "Watch me, once: Moishy's bean plant. The proof words light up, then the lesson."
+  },
+  "practice": {
+   "note": "He picks what goes wrong first in Shaul Can Draw, taps the proof, and “First: Ball over the wall” fills the card."
+  },
+  "miss": {
+   "note": "He picked a small detail (Hop runs away). The hint sends him back: where did the ball go?"
+  },
+  "check": {
+   "img": "shots/T-0009-after-check.png",
+   "note": "Last story, alone: a story he has never seen, no hints, the picture hidden until he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 taught retelling with tiny made-up stories and ended with free writing that the app can't check. v1 has him retell a whole real book and prove each step with its words, then do it alone on a new story. Ready for review. Writing the retell is the main gap.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 2 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Yes: beginning, middle, end, lesson",
+     "Yes, in a whole book",
+     "Retell stories and say the central message (RL.2.2)"
+    ],
+    [
+     "Reading",
+     "Short made-up stories",
+     "About 366 words: a whole 12-page book plus 3 short new stories",
+     "A whole story, read again"
+    ],
+    [
+     "Questions",
+     "Sorts, tiles, timeline, written retell",
+     "14 pick-and-prove questions",
+     "Fewer questions, each proved from the text"
+    ],
+    [
+     "Proof he can do it alone",
+     "A written retell, not checked",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "About 10–12 minutes",
+     "About 17 minutes",
+     "One Grade 2 lesson"
+    ],
+    [
+     "Pictures",
+     "Few",
+     "The book's own pictures plus library pictures",
+     "Pictures that show the story"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "Not for Grade 2. The wrong choices are true details from the same page, so he has to pick what matters. A strong reader may find it easy; the writing step from 1.0 would stretch him."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 17 minutes by the checker (366 words at 50 words a minute, plus 14 questions). Right for one Grade 2 lesson."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 Retell It (this), G3 Moral of the Story (T-0010), G4 What Did He Learn?, G5 Summary with a Theme, G6 Plot and Theme, G7 Theme Tracker, G8 What It Means to Me."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Book: Shaul Can Draw, chapters 1–3 (Tashbar original; pictures made for Tashbar Baltimore with an AI image tool, owned by the school).",
+     "Bean sprout photo: art library (licence in art/CATALOG.md).",
+     "Other pictures: Tashbar art library (school-made).",
+     "Watch me story from 1.0. New, last and tomorrow stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}

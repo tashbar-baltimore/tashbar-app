@@ -1358,7 +1358,7 @@
    "kind": "upgrade",
    "grade": "1",
    "title": "Add the E: make words with the quiet e",
-   "status": "queued",
+   "status": "skipped: Grade 1 phonics sample, in no room (the Review Room covers Grades 2-8 comprehension). Rebuild only if it is ever put in a room.",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits).",
    "batch": 11
   },

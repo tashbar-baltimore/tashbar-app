@@ -1,0 +1,151 @@
+{
+ "job": "T-0023",
+ "file": "lessons/T-0023.json",
+ "subject": "Reading",
+ "grade": "2",
+ "unit": "Grade 2 · Story Detectives",
+ "kind": "Story Case",
+ "title": "How They See It: one event, different eyes",
+ "from1": "New for 2.0 (1.0 has no Grade 2 point-of-view lesson)",
+ "version": 2,
+ "lessonStatus": "DRAFT, not reviewed",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-15",
+ "summary": "Grade 2 step of the “Point of view” ladder, new for 2.0. He reads the whole library book The Robot Rabbit (13 short pages, its own pictures). Abba, Shmuli, Dov and Rabbi Gold each see the show-and-tell trouble in a different way, and he fills a “How they see it” card. Each question is pick and prove: choose the view in other words, then tap what the character says or does that shows it. Then a new snow-day story with help, and a hatching-egg story alone.",
+ "changes": [
+  "New lesson: 1.0 teaches no point of view before Grade 4.",
+  "He reads a whole real book from the library, with its own pictures.",
+  "One job runs the lesson: fill the card with how each person sees it.",
+  "He learns to read a view from two places: what a character says, and what his face or body does.",
+  "One page shows something no character knows (Hop hiding), an early taste of reader vs. character.",
+  "The last check is a story he has never seen, no hints, the picture shown after he answers. Tomorrow's check is another new story.",
+  "v2 (15 Dec 2026 audit upgrade): every page cut to Grade 2 decodable size (at most 20 words a page, 8 a sentence); the robot-body page split in two with the same picture.",
+  "v2: a Quick review from Grade 1 page (Hop's empty mat: who is talking), library picture g1-hop-p3 shown after he answers.",
+  "v2: every practice question (14) has a twin, a new short story in the same simple words (Gavi's leaf, Zeidy and the ball, Ezra's pen, Mitzi the cat, the shell, the lamp, Levi's robot, the dog at school and more); two twins scenes.",
+  "v2: a build-the-because scene before the solved screen: Dov sees a way to fix it, with “Let's make a robot,” as proof.",
+  "v2: wrong choices are now about things on their own page; the right choice is the longest in only 3 of 15 asks; hook cut to 20 words.",
+  "v2: Watch me (the rain), the new story (snow day), the last story (the egg) and tomorrow's story (the dark) each cut to 20 words or fewer; “Motzei Shabbos” cut from tomorrow's story to fit."
+ ],
+ "kept": [
+  "The Robot Rabbit book and its pictures, unchanged.",
+  "The Grade 2 path: this sits right after Retell It (T-0009)."
+ ],
+ "open": [
+  "v2 not yet scored by a fresh reviewer.",
+  "The read-aloud half of RL.2.6 (reading each character's lines in a different voice) is left out: it needs audio. Should a voice step come later?",
+  "The watch-me, new, last and tomorrow stories were written for this lesson. A teacher should check they are fair for Grade 2.",
+  "The Robot Rabbit is a Grade 2 library book that 1.0 may also use as a reading book (F.G2.05). Check that rereading it here is fine.",
+  "Three questions (excited, ear, grin) check understanding more than point of view. Keep them as warm-ups, or cut?"
+ ],
+ "before": {
+  "teach": {
+   "text": "No lesson. Grade 2 reading in 1.0 does not teach how characters see the same event differently.",
+   "note": "1.0 has no lesson for this skill in Grade 2 (searched the 1.0 source, src/U_G2_READ_LIT.html, for point of view and narrator: no hits). No screenshot: there is nothing to show."
+  },
+  "practice": {
+   "text": "Nothing to practise.",
+   "note": "1.0 has no lesson for this skill in Grade 2 (searched the 1.0 source, src/U_G2_READ_LIT.html, for point of view and narrator: no hits). No screenshot: there is nothing to show."
+  },
+  "miss": {
+   "text": "Nothing.",
+   "note": "1.0 has no lesson for this skill in Grade 2 (searched the 1.0 source, src/U_G2_READ_LIT.html, for point of view and narrator: no hits). No screenshot: there is nothing to show."
+  },
+  "check": {
+   "text": "Not checked anywhere in Grade 2.",
+   "note": "1.0 has no lesson for this skill in Grade 2 (searched the 1.0 source, src/U_G2_READ_LIT.html, for point of view and narrator: no hits). No screenshot: there is nothing to show."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0023-after-teach.png",
+   "note": "Watch me, once: the same rain is bad news for Avi and good news for Naftali. The words that show each view light up."
+  },
+  "practice": {
+   "note": "In The Robot Rabbit he picks how Abba sees the plan, taps “No pets in class.”, and “Abba: No pets in class” fills the card."
+  },
+  "miss": {
+   "note": "He picked the wrong view. The hint sends him back to what Abba says."
+  },
+  "check": {
+   "img": "shots/T-0023-after-check.png",
+   "note": "Last story, alone: Moshe and Ari see the same egg in two ways. No hints, picture hidden until he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 has no Grade 2 point-of-view lesson. v1 fills the gap with a whole real book: four characters, four views of one trouble, each proved by what they say or do, then a new story alone. Ready for review. The read-aloud part of the standard is left for later.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What Grade 2 needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "Not taught",
+     "Yes: how each character sees one event",
+     "Notice differences in characters' points of view (RL.2.6)"
+    ],
+    [
+     "Reading",
+     "None",
+     "About 365 words: a whole 12-page book plus 3 short new stories",
+     "A whole story"
+    ],
+    [
+     "Questions",
+     "None",
+     "17 pick-and-prove questions",
+     "Each view proved from the words"
+    ],
+    [
+     "Proof he can do it alone",
+     "None",
+     "A new story: no hints, scored on his first try",
+     "A story he has never seen, and again the next day"
+    ],
+    [
+     "Time",
+     "None",
+     "About 17 minutes",
+     "One Grade 2 lesson"
+    ],
+    [
+     "Pictures",
+     "None",
+     "The book's own pictures plus library photos",
+     "Pictures that show the story"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "Not for Grade 2. The wrong choices are views other characters hold, so he must match each view to the right person. Two views on one page (Dov and Rabbi Gold) ask him to prove both."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 17 minutes by the checker (365 words at 50 words a minute, plus 17 questions). Right for one Grade 2 lesson."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "G2 How They See It (this), G3 Whose View? Mine or Theirs (T-0024), G4 Who's Telling? (T-0025), G5 The Narrator's View (T-0026), G6 new (T-0027), G7 Whose View? (T-0028), G8 Dramatic Irony (T-0029)."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Book: The Robot Rabbit, chapters 1-3 (Tashbar original; pictures made for Tashbar Baltimore with an AI image tool, owned by the school).",
+     "Rain, chick and sky photos: art library (licences in art/CATALOG.md).",
+     "Watch me, new, last and tomorrow stories written for this lesson."
+    ]
+   }
+  ]
+ }
+}

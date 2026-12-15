@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 2. Strand 3 'Characters, setting and plot', step 1 (RL.2.3). He reads the whole library chapter book The Badge on the Ledge (3 chapters, 12 pages, its own pictures) and fills a character file: the big event, and how Shmuli, Dov and Shaul each respond. Most questions are pick-and-prove. A new short story with help, then a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0016",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "2",
   "unit": "Grade 2 · Reading Literature",
   "pathPosition": "Grade 2 reading, after READ.LIT.L03.07 Book: The Badge on the Ledge (he reads the book there first).",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "READ.LIT.L03.07",
    "title": "Book: The Badge on the Ledge",
@@ -80,7 +80,7 @@
    "pic": "g2-badge-cover",
    "alt": "Shmuli, Dov and Shaul lean over an old stone bridge. Shaul holds a long stick with a tea-strainer net toward a gold star badge on a rock below.",
    "title": "Who does what when trouble comes?",
-   "say": "In a story, a big thing happens to the characters. Each boy does something about it. One gives up. One gets an idea. Read The Badge on the Ledge and fill a character file: what happens, and how each boy responds.",
+   "say": "Trouble comes! One boy gives up. One boy gets an idea. Read and fill a file on each boy.",
    "button": "Open the book"
   },
   {
@@ -105,23 +105,47 @@
    "alt": "The edges of a row of paper file folders, close up."
   },
   {
+   "type": "page",
+   "title": "Quick review from Grade 1",
+   "pic": "g1-sukkah-p3",
+   "alt": "Shmuli, Eli and Abba run through the pouring rain with a box held over their heads, laughing.",
+   "text": "It began to rain. Shmuli and Eli ran with Abba. They all got wet. But they laughed!",
+   "ask": {
+    "q": "How did the boys feel in the rain?",
+    "choices": [
+     "Happy, even when wet",
+     "Upset that they got wet",
+     "Scared of the big rain"
+    ],
+    "answer": "Happy, even when wet",
+    "proof": [
+     "But they laughed!"
+    ],
+    "pickHint": "Getting wet is not fun. But what did they do?",
+    "hint": "Find what the boys did that shows how they felt.",
+    "showWhy": "They got wet, but they laughed. So they were happy.",
+    "kind": "review (Grade 1): how a character feels"
+   },
+   "picAfter": true
+  },
+  {
    "type": "watch",
    "pic": "core-math-ops0405-today",
    "alt": "Boys at a table watch a friend build a tower of colored blocks.",
-   "text": "Moishe built a tall tower. Bump! It fell down. Moishe put his head on the table. Yaakov picked up a block. “Let’s build it again, together,” he said. Moishe smiled.",
+   "text": "Moishe’s tower fell down. Bump! Moishe put his head down. Yaakov got a block. “Let’s build it again!” Moishe smiled.",
    "say": "Watch me read the characters in a little story.",
    "demo": [
     {
      "say": "The big event: the tower falls down.",
-     "mark": "Bump! It fell down."
+     "mark": "Moishe’s tower fell down.|Bump!"
     },
     {
      "say": "How does Moishe respond? He puts his head down. He is sad.",
-     "mark": "Moishe put his head on the table."
+     "mark": "Moishe put his head down."
     },
     {
-     "say": "How does Yaakov respond? He picks up a block and wants to help.",
-     "mark": "Let’s build it again, together,"
+     "say": "How does Yaakov respond? He gets a block and wants to help.",
+     "mark": "Let’s build it again!"
     },
     {
      "say": "Two boys, one event, two ways to respond. The words show me each one. Now you, with a whole book!",
@@ -133,24 +157,37 @@
    "type": "page",
    "pic": "g2-badge-c1p1",
    "alt": "In the classroom, Rabbi Gold pins a gold star badge on Shmuli's shirt while the class looks on.",
-   "text": "On Friday, Rabbi Gold called Shmuli to the front. “Shmuli read ten books this month,” he said. He gave Shmuli a gold star badge.",
+   "text": "Rabbi Gold called Shmuli up. “Shmuli read ten books!” he said. He gave Shmuli a gold star badge.",
    "ask": {
     "q": "Why did Rabbi Gold give Shmuli a badge?",
-    "answer": "Shmuli read ten books this month",
-    "hint": "Find what Rabbi Gold said about Shmuli."
+    "answer": "Shmuli read ten books",
+    "also": [
+     "read ten books"
+    ],
+    "hint": "Find what Rabbi Gold said about Shmuli.",
+    "showWhy": "Rabbi Gold said, “Shmuli read ten books!” That is why he got the badge.",
+    "twin": {
+     "text": "Rebbe called Yechiel up. “Yechiel helped clean the shul!” he said. He gave him a prize.",
+     "q": "Why did Rebbe give Yechiel a prize?",
+     "answer": "Yechiel helped clean the shul",
+     "also": [
+      "helped clean the shul"
+     ],
+     "hint": "Find what Rebbe said about Yechiel."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-badge-c1p2",
    "alt": "The class claps as Shmuli, beaming, holds his gold star badge on his chest.",
-   "text": "The class began to clap. Shmuli’s face turned red. He put the badge on his shirt. It was the best badge in the world.",
+   "text": "The class began to clap. Shmuli’s face turned red. It was the best badge in the world.",
    "ask": {
     "q": "How does Shmuli feel about his badge?",
     "choices": [
      "Proud and a little shy",
-     "Sad and lonely",
-     "Bored with it"
+     "Mad at the class for clapping",
+     "Not sure he likes it"
     ],
     "answer": "Proud and a little shy",
     "proof": [
@@ -158,89 +195,146 @@
      "It was the best badge in the world."
     ],
     "pickHint": "Look at his face, and what he thinks of the badge.",
-    "hint": "Tap the words about his face and about the badge. There are two.",
+    "hint": "Find the words about his face and about the badge. There are two.",
+    "showWhy": "A red face when they clap means shy. The best badge in the world means proud.",
     "proofAll": true,
     "partNote": "Yes! That shows he is a little shy. Now find what shows he is proud.",
     "slot": "feel",
-    "fill": "Proud"
+    "fill": "Proud",
+    "twin": {
+     "text": "Pinny got a prize in class. His face got pink. “This is the best prize ever!” he said.",
+     "q": "How does Pinny feel about his prize?",
+     "choices": [
+      "Proud and a little shy",
+      "Mad at the class",
+      "Sad about the prize"
+     ],
+     "answer": "Proud and a little shy",
+     "proof": [
+      "His face got pink.",
+      "This is the best prize ever!"
+     ],
+     "proofAll": true,
+     "partNote": "Yes! That shows he is a little shy. Now find what shows he is proud.",
+     "hint": "Look at his face, and what he says about the prize. There are two."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-badge-c1p3",
    "alt": "Shmuli, Dov and Shaul walk over an old stone bridge by a creek.",
-   "text": "After school, Shmuli walked home with Dov and Shaul. They went over the old bridge by the creek."
+   "text": "It was after school. Shmuli walked home with Dov and Shaul. They went over an old bridge."
   },
   {
    "type": "page",
    "pic": "g2-badge-c1p4",
    "alt": "On the bridge Shmuli holds up his gold star badge, bright in the sun, to Dov and Shaul.",
-   "text": "“Can I see the badge?” asked Dov. Shmuli took it off. He held it up. It was bright in the sun.",
+   "text": "“Can I see the badge?” asked Dov. Shmuli took it off. It was bright in the sun.",
    "ask": {
-    "q": "Why did Shmuli take the badge off his shirt?",
+    "q": "Why did Shmuli take the badge off?",
     "answer": "Can I see the badge?",
-    "hint": "Find what Dov asked."
+    "hint": "Find what Dov asked.",
+    "showWhy": "Dov asked, “Can I see the badge?” So Shmuli took it off to show him.",
+    "twin": {
+     "text": "“Can I hold your kite?” asked Hillel. Yona gave it to him.",
+     "q": "Why did Yona give Hillel his kite?",
+     "answer": "Can I hold your kite?",
+     "hint": "Find what Hillel asked."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-badge-c2p1b",
    "alt": "Shmuli slips on a stone on the old bridge and his gold star badge flies out of his hand.",
-   "text": "Just then, Shmuli slipped on a stone. The badge flew out of his hand. It went over the edge of the bridge!",
+   "text": "Shmuli slipped on a stone. The badge flew from his hand. It went over the edge of the bridge!",
    "ask": {
     "q": "What is the big event in the story?",
     "choices": [
      "The badge falls off the bridge.",
-     "Shmuli gets a new badge.",
-     "Dov takes the badge home."
+     "Shmuli slips and falls off the bridge.",
+     "A stone flies over the edge."
     ],
     "answer": "The badge falls off the bridge.",
     "proof": [
      "It went over the edge of the bridge!"
     ],
-    "pickHint": "This is the trouble. Where did the badge go?",
-    "hint": "Tap the words that tell where the badge went.",
+    "pickHint": "This is the trouble. Who slipped, and what flew?",
+    "hint": "Find the words that tell where the badge went.",
+    "showWhy": "Shmuli slipped, but the badge went over the edge. That is the big trouble.",
     "slot": "event",
-    "fill": "Badge falls"
+    "fill": "Badge falls",
+    "twin": {
+     "text": "Ari tripped on the steps. His cup fell from his hand. It went down the steps!",
+     "q": "What is the big event in the story?",
+     "choices": [
+      "Ari drops his cup.",
+      "Ari falls down all the steps.",
+      "Ari trips over his cup."
+     ],
+     "answer": "Ari drops his cup.",
+     "proof": [
+      "His cup fell from his hand.",
+      "It went down the steps!"
+     ],
+     "hint": "Ari tripped. But what went down? Find where it went."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-badge-c2p2b",
    "alt": "Three boys lean over the stone bridge wall and stare down at the gold star badge on a little rock ledge above the water.",
-   "text": "The boys ran to look. The badge was on a little ledge, just above the water. It was too far down to catch."
+   "text": "The boys ran to look. The badge sat on a ledge. It was too far down to get."
   },
   {
    "type": "page",
    "pic": "g2-badge-c2p3b",
    "alt": "Dov lies on the bridge wall stretching his arm down toward the badge, but it is just out of reach.",
-   "text": "Dov lay on the bridge and stretched his arm. “I can’t reach it,” he said. “It is too far!”",
+   "text": "Dov lay down on the bridge. He stretched his arm. “I can’t reach it,” he said.",
    "ask": {
     "q": "How does Dov respond to the trouble?",
     "choices": [
      "He tries to grab it.",
-     "He runs to get help.",
-     "He laughs at Shmuli."
+     "He jumps down onto the ledge.",
+     "He says it is easy to reach."
     ],
     "answer": "He tries to grab it.",
     "proof": [
-     "Dov lay on the bridge and stretched his arm."
+     "He stretched his arm.",
+     "I can’t reach it,"
     ],
     "pickHint": "What does Dov do with his arm?",
-    "hint": "Tap the words that show what Dov does."
+    "hint": "Find the words that show what Dov does.",
+    "showWhy": "Dov stretched his arm to get it. He tried, but it was too far.",
+    "twin": {
+     "text": "Ben's ball rolled under the bed. Ben lay on the rug. He stretched his arm far.",
+     "q": "How does Ben respond to the trouble?",
+     "choices": [
+      "He tries to get it.",
+      "He crawls under the bed.",
+      "He goes to sleep in bed."
+     ],
+     "answer": "He tries to get it.",
+     "proof": [
+      "He stretched his arm far."
+     ],
+     "hint": "Find the words that show what Ben does with his arm."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-badge-c2p4",
    "alt": "Shmuli hugs his knees on the bridge while Shaul crouches beside him with his hand on his chin, thinking.",
-   "text": "Shmuli sat down. He felt like he could cry. “My best badge,” he said. “Gone.” But Shaul was looking at the ledge.",
+   "text": "Shmuli sat down. He felt like he could cry. “My best badge,” he said. “Gone.”",
    "ask": {
     "q": "How does Shmuli respond now?",
     "choices": [
      "He is sad and gives up.",
-     "He jumps down to the ledge.",
-     "He gets angry at Dov."
+     "He sits down to rest a bit.",
+     "He is glad he has his best badge."
     ],
     "answer": "He is sad and gives up.",
     "proof": [
@@ -248,44 +342,97 @@
      "Gone."
     ],
     "pickHint": "How does he feel? What does he say about the badge?",
-    "hint": "Tap the words that show how he feels, and what he says.",
+    "hint": "Find the words that show how he feels, and what he says.",
+    "showWhy": "He feels like he could cry. He says it is gone. He is sad, and he gives up.",
     "proofAll": true,
     "partNote": "Yes! He is sad. Now find the word he says that shows he gives up.",
     "slot": "shmuli",
-    "fill": "Gives up"
+    "fill": "Gives up",
+    "twin": {
+     "text": "Zalmy's boat sank in the pond. He sat on the grass. He felt like crying. “It's gone,” he said.",
+     "q": "How does Zalmy respond?",
+     "choices": [
+      "He is sad and gives up.",
+      "He sits on the grass to rest.",
+      "He is glad his boat is gone."
+     ],
+     "answer": "He is sad and gives up.",
+     "proof": [
+      "He felt like crying.",
+      "It's gone,"
+     ],
+     "proofAll": true,
+     "partNote": "Yes! He is sad. Now find what he says that shows he gives up.",
+     "hint": "Find how he feels, and what he says about the boat."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-badge-c3p1",
    "alt": "Shaul sketches a stick, a string and a tea strainer in a notebook while the other boys watch.",
-   "text": "Shaul took out a pad and made a quick sketch. A long stick. A string. A little net at the end. “Like this,” he said.",
+   "text": "But Shaul was looking at the ledge. He got out a pad. He drew a quick plan.",
    "ask": {
     "q": "Shmuli gave up. How does Shaul respond?",
     "choices": [
-     "He makes a plan.",
-     "He gives up too.",
-     "He goes home."
+     "He thinks of a way to get it.",
+     "He gives up, just like Shmuli did.",
+     "He only stares at the ledge."
     ],
-    "answer": "He makes a plan.",
+    "answer": "He thinks of a way to get it.",
     "proof": [
-     "Shaul took out a pad and made a quick sketch."
+     "He got out a pad.",
+     "He drew a quick plan."
     ],
-    "pickHint": "What does Shaul take out? What does he do with it?",
-    "hint": "Tap the words that show what Shaul does.",
+    "pickHint": "Shaul looks at the ledge. Then what does he do?",
+    "hint": "Find the words that show what Shaul does.",
+    "showWhy": "Shaul drew a plan. He did not give up. He thought of a way.",
     "slot": "shaul",
-    "fill": "Makes a plan"
+    "fill": "Makes a plan",
+    "twin": {
+     "text": "Nachum's kite was stuck in a tree. Shloimy got a pen. He drew a plan to get it.",
+     "q": "How does Shloimy respond?",
+     "choices": [
+      "He thinks of a way to get it.",
+      "He climbs up the tree.",
+      "He gives up on the kite."
+     ],
+     "answer": "He thinks of a way to get it.",
+     "proof": [
+      "He drew a plan to get it."
+     ],
+     "hint": "Find the words that show what Shloimy does with the pen."
+    }
    }
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c3p1",
+   "alt": "Shaul sketches a stick, a string and a tea strainer in a notebook while the other boys watch.",
+   "text": "“Like this,” said Shaul. A long stick. A string. A net at the end."
   },
   {
    "type": "page",
    "pic": "g2-badge-c3p2",
    "alt": "Dov ties a tea strainer to a long stick with string at a wooden table while the other boys watch.",
-   "text": "They ran to Shaul’s kitchen. They got a stick, a string and a tea strainer. Dov tied it all up, nice and tight.",
+   "text": "They ran to Shaul’s house. They got a stick and string. And a tea strainer! Dov tied it up tight.",
    "ask": {
     "q": "Dov could not reach the badge. How does he help now?",
-    "answer": "Dov tied it all up, nice and tight.",
-    "hint": "Find the words that tell what Dov did in the kitchen."
+    "answer": "Dov tied it up tight",
+    "also": [
+     "tied it up tight"
+    ],
+    "hint": "Find the words that tell what Dov did at Shaul’s house.",
+    "showWhy": "Dov tied it up tight. He made the net for the badge.",
+    "twin": {
+     "text": "Yitzy could not lift the box. So he held the door. Abba took the box in.",
+     "q": "Yitzy could not lift the box. How does he help?",
+     "answer": "he held the door",
+     "also": [
+      "held the door"
+     ],
+     "hint": "Find what Yitzy did when he could not lift it."
+    }
    }
   },
   {
@@ -297,8 +444,8 @@
     "q": "Shmuli gave up before. What does he do now?",
     "choices": [
      "He scoops up the badge himself.",
-     "He waits for Shaul to do it.",
-     "He drops the stick."
+     "He drops the stick and the net.",
+     "He lets the badge fall down, down."
     ],
     "answer": "He scoops up the badge himself.",
     "proof": [
@@ -306,32 +453,109 @@
      "He got the badge!"
     ],
     "pickHint": "Who held the stick? What happened?",
-    "hint": "Tap who held the stick, and what he got. There are two.",
+    "hint": "Find who held the stick, and what he got. There are two.",
+    "showWhy": "Shmuli held the stick himself. He got the badge. He did not give up this time.",
     "proofAll": true,
     "partNote": "Yes! Shmuli holds the stick. Now find what happens.",
     "slot": "end",
-    "fill": "Gets it back"
+    "fill": "Gets it back",
+    "twin": {
+     "text": "Mendel could not tie his shoe. He gave up. Then he tried again. He tied it himself!",
+     "q": "Mendel gave up before. What does he do now?",
+     "choices": [
+      "He does it on his own.",
+      "He gives up for good.",
+      "He gets a new shoe."
+     ],
+     "answer": "He does it on his own.",
+     "proof": [
+      "Then he tried again.",
+      "He tied it himself!"
+     ],
+     "proofAll": true,
+     "partNote": "Yes! He tries again. Now find how it ends.",
+     "hint": "Find what he did next, and how it ended. There are two."
+    }
    }
   },
   {
    "type": "page",
    "pic": "g2-badge-c3p4",
    "alt": "Shmuli holds up his badge as Shaul points and laughs at a little frog sitting on Dov's head.",
-   "text": "But the badge was not alone. A little frog sat on it! Jump! The frog landed right on Dov’s head. “Look,” said Shaul. “Dov has a frog hat!” Dov just grinned.",
+   "text": "A little frog sat on the badge! Jump! It landed on Dov’s head."
+  },
+  {
+   "type": "page",
+   "pic": "g2-badge-c3p4",
+   "alt": "Shmuli holds up his badge as Shaul points and laughs at a little frog sitting on Dov's head.",
+   "text": "“Look,” said Shaul. “Dov has a frog hat!” Dov just grinned.",
    "ask": {
     "q": "A frog lands on Dov's head! How does Dov respond?",
     "choices": [
-     "He smiles. He thinks it is funny.",
-     "He yells and runs away.",
-     "He gets angry at Shaul."
+     "He finds it funny.",
+     "He gets angry at Shaul.",
+     "He puts on his own hat."
     ],
-    "answer": "He smiles. He thinks it is funny.",
+    "answer": "He finds it funny.",
     "proof": [
      "Dov just grinned."
     ],
     "pickHint": "Look at the last words of the book.",
-    "hint": "Tap the words that show what Dov does."
+    "hint": "Find the words that show what Dov does.",
+    "showWhy": "Dov grinned. A grin is a big smile. He thinks the frog hat is funny.",
+    "twin": {
+     "text": "A bird landed on Yoni's hat. “Yoni has a bird hat!” said Tzvi. Yoni just laughed.",
+     "q": "A bird lands on Yoni's hat! How does Yoni respond?",
+     "choices": [
+      "He finds it funny.",
+      "He gets angry at Tzvi.",
+      "He puts on a bird hat."
+     ],
+     "answer": "He finds it funny.",
+     "proof": [
+      "Yoni just laughed."
+     ],
+     "hint": "Find the words that show what Yoni does."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "g2-badge-c3p1",
+   "alt": "Shaul sketches a stick, a string and a tea strainer in a notebook while the other boys watch.",
+   "q": "How does Shaul respond when the badge is lost? Say it with proof.",
+   "answers": [
+    {
+     "t": "Shaul makes a plan",
+     "ok": true
+    },
+    {
+     "t": "Shaul gives up",
+     "why": "Shmuli gave up. Shaul drew a plan."
+    },
+    {
+     "t": "Shaul tries to grab it",
+     "why": "Dov tried to grab it, not Shaul."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "He drew a quick plan.",
+     "ok": true,
+     "why": "Shaul draws a way to get the badge."
+    },
+    {
+     "t": "He felt like he could cry.",
+     "why": "That is how Shmuli felt, not Shaul."
+    },
+    {
+     "t": "“I can’t reach it,” he said.",
+     "why": "Dov said that, not Shaul."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -346,43 +570,80 @@
    "title": "New story: The Flour Bag",
    "pic": "core-math-frac0503-today",
    "alt": "In a kitchen, a boy scoops flour into a big bowl while his friend holds the flour bag.",
-   "text": "Eli and Ari baked challah. Rip! The flour bag tore. Flour went all over. Eli stamped his foot. “It’s ruined!” he said. Ari got the broom. “We can sweep it up,” he said.",
+   "text": "The flour bag tore. Eli stamped his foot. “It’s a mess!” Ari got a broom. “We can sweep it up.”",
    "asks": [
     {
      "q": "How does Eli respond when the bag tears?",
      "choices": [
       "He gets upset.",
       "He gets the broom.",
-      "He laughs."
+      "He sweeps it all up."
      ],
      "answer": "He gets upset.",
      "proof": [
-      "Eli stamped his foot."
+      "Eli stamped his foot.",
+      "It’s a mess!"
      ],
      "pickHint": "What does Eli do with his foot? What does he say?",
-     "hint": "Tap the words that show what Eli does.",
+     "hint": "Find the words that show what Eli does.",
      "slot": "eli",
      "icon": "who",
-     "label": "Eli:"
+     "label": "Eli:",
+     "showWhy": "Eli stamped his foot. That shows he is upset. Ari got the broom, not Eli.",
+     "twin": {
+      "text": "The milk spilled. Shua hit the table hard. “Now it is all wet!” he said.",
+      "q": "How does Shua respond when the milk spills?",
+      "choices": [
+       "He gets upset.",
+       "He wipes up the milk.",
+       "He drinks the milk."
+      ],
+      "answer": "He gets upset.",
+      "proof": [
+       "Shua hit the table hard.",
+       "Now it is all wet!"
+      ],
+      "hint": "Find what Shua does with his hand, and what he says."
+     }
     },
     {
      "q": "How does Ari respond?",
      "choices": [
       "He fixes the mess.",
-      "He goes home.",
-      "He gets upset."
+      "He stamps his foot too.",
+      "He tears the flour bag."
      ],
      "answer": "He fixes the mess.",
      "proof": [
-      "Ari got the broom."
+      "Ari got a broom.",
+      "We can sweep it up."
      ],
      "pickHint": "What does Ari get?",
-     "hint": "Tap the words that show what Ari does.",
+     "hint": "Find the words that show what Ari does.",
      "slot": "ari",
      "icon": "who",
-     "label": "Ari:"
+     "label": "Ari:",
+     "showWhy": "Ari got a broom to sweep it up. He fixes the mess.",
+     "twin": {
+      "text": "The milk spilled. Shua was upset. Leibel got a rag. “I can wipe it,” he said.",
+      "q": "How does Leibel respond?",
+      "choices": [
+       "He cleans it up.",
+       "He gets upset too.",
+       "He spills the milk."
+      ],
+      "answer": "He cleans it up.",
+      "proof": [
+       "Leibel got a rag.",
+       "I can wipe it,"
+      ],
+      "hint": "Find what Leibel gets, and what he says."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -391,18 +652,18 @@
    "pic": "core-math-ops0409-today",
    "alt": "Boys sit on a bench, each with a juice box.",
    "picAfter": true,
-   "text": "The class went to the park. Chaim had left his drink at home. He sat on the bench and looked at the ground. Yosef gave Chaim his juice box. “We can share,” he said.",
+   "text": "Chaim left his drink at home. He sat and looked down. Yosef gave him his juice. “We can share!”",
    "asks": [
     {
      "q": "How does Chaim feel when he has no drink?",
      "choices": [
       "Sad",
-      "Proud",
-      "Silly"
+      "Glad",
+      "Proud"
      ],
      "answer": "Sad",
      "proof": [
-      "He sat on the bench and looked at the ground."
+      "He sat and looked down."
      ],
      "slot": "chaim",
      "icon": "who",
@@ -412,12 +673,13 @@
      "q": "How does Yosef respond?",
      "choices": [
       "He shares",
-      "He laughs",
-      "He runs off"
+      "He drinks it all",
+      "He looks down"
      ],
      "answer": "He shares",
      "proof": [
-      "Yosef gave Chaim his juice box."
+      "Yosef gave him his juice.",
+      "We can share!"
      ],
      "slot": "yosef",
      "icon": "who",
@@ -438,14 +700,14 @@
   "pic": "core-math-alg0401-today",
   "alt": "Boys watch a friend line up wooden stumps like stepping stones on the floor.",
   "picAfter": true,
-  "text": "The boys made a path of stumps. Bonk! One stump tipped, and the path fell. Dani sat down. “I’m done,” he said. “Put the big ones on the bottom,” said Avrumi. Now it stood.",
+  "text": "The path of stumps fell. Dani sat down. “I’m done,” he said. “Big ones on the bottom,” said Avrumi.",
   "asks": [
    {
     "q": "How does Dani respond when the path breaks?",
     "choices": [
      "He quits",
-     "He laughs",
-     "He fixes it"
+     "He fixes it",
+     "He makes a path"
     ],
     "answer": "He quits",
     "proof": [
@@ -459,12 +721,12 @@
     "q": "How does Avrumi respond?",
     "choices": [
      "He thinks of a fix",
-     "He goes home",
-     "He quits too"
+     "He quits too",
+     "He sits down"
     ],
     "answer": "He thinks of a fix",
     "proof": [
-     "Put the big ones on the bottom,"
+     "Big ones on the bottom,"
     ],
     "slot": "avrumi",
     "icon": "who",
@@ -473,7 +735,7 @@
   ]
  },
  "pictures": {
-  "note": "Every screen has a picture. From the school art library: the book's own pictures (g2-badge-*, also on the solved and done screens) and school-made pictures for Watch me, the new story and the last story. One new Pixabay photo (file folders) on the tip screen. Nothing to order. The book's pictures sometimes show a fourth boy (Eli) and grown-ups who are not in the words.",
+  "note": "Every screen has a picture. From the school art library: the book's own pictures (g2-badge-*, also on the solved and done screens) and school-made pictures for Watch me, the new story and the last story. One new Pixabay photo (file folders) on the tip screen. Nothing to order. The book's pictures sometimes show a fourth boy (Eli) and grown-ups who are not in the words. v2: the Quick review page uses g1-sukkah-p3 (Grade 1 library book); split pages repeat their chapter picture. Nothing to order.",
   "orders": []
  },
  "credits": [
@@ -500,6 +762,13 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026 (v2): every book page cut to at most 20 words and 8 a sentence; the plan page and the frog page each split in two, same pictures.",
+   "Quick review from Grade 1 (Shmuli and Eli laugh in the rain: how they feel), picture after he answers.",
+   "Twins on all 13 practice asks; two twins scenes; a because scene (Shaul makes a plan + He drew a quick plan).",
+   "Wrong choices now about things on their own page; hook cut to 19 words.",
+   "New, last and tomorrow stories cut to at most 20 words."
+  ]
  }
 }
