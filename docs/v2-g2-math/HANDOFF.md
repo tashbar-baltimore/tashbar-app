@@ -133,3 +133,4 @@ Plan: `docs/v2-g2-math/PLAN.md`. Art order: `docs/art-orders/G2-MATH-KIT.md`. Cl
 - Plan and status table: `docs/v2-math/PLAN-G3-8.md` (Grade 3 = 23 lessons from 1.0 `src/U_G3_MATH_*`; then Grades 4-8). Every lesson from `LESSON-TEMPLATE.md`.
 - Shared engine changes: the test opens `page: 'g3-math/<id>'` lessons; arrays wider or taller than 6 draw smaller (`.tkarr.sm`) so 10 x 10 fits a phone.
 - Grade 3 Lesson 1 `v2/app/g3-math/times1` (0, 1, 2, 5, 10; pushka dimes and nickels; big moment: build 3 bake-sale trays as arrays) passes at 1366 and 390. NEXT: times2 (3, 4, 6 from known facts; 1.0 OPS.L04.05).
+- Grade 3 Lesson 2 `times2` (3, 4, 6 from doubles; Shabbos tables) passes at 1366 and 390. New act `split` in pv.js: the array cut after `it.top` rows, top part blue, bottom orange; he taps each part and sees "2 × 8 = 16 + 1 × 8 = 8 → 24". NEXT: times3 (7, 8, 9; 1.0 OPS.L04.06).

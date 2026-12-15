@@ -100,6 +100,15 @@
           rl.innerHTML = '<b>' + n + '</b> more'; STAGE.tone([[520 + n * 50, .05, .08, 'triangle']]); };
         svg.appendChild(r); })(v);
       $('#actok').onclick = function () { if (!n) { PV.info('Tap a part of the taller bar.'); return; } done(n, $('#actok')); }; },
+    split: function (it, w, done) {   /* break apart: the array is cut after it.top rows; tap each part; the line shows the small facts, then the sum */
+      var rows = $$('.tkrow'), c = rows[0].querySelectorAll('.tk,.tkb').length, top = it.top, bot = rows.length - top, got = [], rl = actBox(w, 'Tap the top part. Then the bottom part.');
+      rows.forEach(function (r, i) { r.classList.add('tapme'); r.dataset.part = i < top ? 0 : 1; if (i === top) r.style.cssText += ';border-top:4px dashed #e0452b;padding-top:8px';
+        Array.prototype.forEach.call(r.querySelectorAll('.tk'), function (t) { t.style.backgroundColor = i < top ? '#2c6aad' : '#e0a030'; }); });
+      var say = function () { var h = got.map(function (g) { return g === 0 ? top + ' × ' + c + ' = <b>' + top * c + '</b>' : bot + ' × ' + c + ' = <b>' + bot * c + '</b>'; }).join(' &nbsp;+&nbsp; ');
+        if (got.length === 2) h += ' &nbsp;→&nbsp; <b>' + (top * c + bot * c) + '</b>'; rl.innerHTML = h; };
+      rows.forEach(function (r) { r.onclick = function () { var g = +r.dataset.part; if (got.indexOf(g) >= 0) return; got.push(g);
+        rows.forEach(function (x) { if (+x.dataset.part === g) x.classList.add('on'); }); STAGE.tone([[560 + got.length * 90, .05, .1, 'triangle']]); say(); }; });
+      $('#actok').onclick = function () { if (!got.length) { PV.info('Tap a part first.'); return; } done(got.reduce(function (t, g) { return t + (g === 0 ? top : bot) * c; }, 0), $('#actok')); }; },
     onerow: function (it, w, done) {   /* how many in each row: tap each counter in the top row */
       var r0 = $$('.tkrow')[0], n = 0, rl = actBox(w, 'Tap each one in the top row.');
       $$('.tkrow').forEach(function (r, i) { if (i) r.style.opacity = '.55'; });
