@@ -10,7 +10,7 @@
 
 ## The one spot has three parts
 1. **The code: branch `claude/v2-all`.** Every piece of 2.0, built or being built, merged together into one app under `v2/` (plus the 2.0 reading Review Rooms in `review-room/`, the gallery tools in `docs/v2-gallery/`, the Extras in `docs/extras/`). Every builder brings his newest work in here, always. Nothing 2.0 lives only on a side branch, a pull request, or a chat.
-2. **The review page: `/all/`** in that app (`v2/app/all/index.html`). One page that opens every piece. Build it with `V2_OUT=<folder> node v2/build.js`, then open `<folder>/all/index.html` through a local web server (`python3 -m http.server`). The pull request of `claude/v2-all` gives it a look link.
+2. **The review page: `/all/`** in that app (`v2/app/all/index.html`). One page that opens every piece. Build it with `V2_OUT=<folder> node v2/build.js`, then open `<folder>/all/index.html` through a local web server (`python3 -m http.server`). Its look link is on pull request #1479 (`claude/v2-all-look`, a mirror of `v2/` and `art/`; a review copy, never approved).
 3. **The cards: `docs/v2-all/pieces/<piece>.md`.** One card per piece (one file each, so builders never clash): what the HoS asked, where the code is, its link in `/all/`, its status, which shared core it uses, open questions. Reviews go in `docs/v2-all/reviews/<piece>.md`. The full map of what exists and its problems: `INVENTORY.md`.
 
 ## Rules

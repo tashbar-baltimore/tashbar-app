@@ -13,7 +13,7 @@ DECISIONS (HoS 2026-12-15)
 
 THE ONE SPOT
 - Code: the branch claude/v2-all in tashbar-baltimore/tashbar-app. Every piece of 2.0 lives there together.
-- Review page: /all/ in that app (v2/app/all/index.html). It opens every piece.
+- Review page: /all/ in that app (v2/app/all/index.html). It opens every piece. Its look link is on pull request #1479 (a review copy: nobody approves it).
 - One card per piece: docs/v2-all/pieces/<piece>.md. Reviews: docs/v2-all/reviews/<piece>.md.
 - Read first, once: docs/v2-all/README.md and docs/v2-all/INVENTORY.md on that branch.
 
@@ -32,7 +32,8 @@ STEP 1 · BRING IN WHAT YOU HAVE (today, before any new work)
    - Open questions (HOS QUESTION: ... lines):
 5. Run V2_OUT=<folder> node v2/build.js, serve the folder (python3 -m http.server), open /all/ and every screen of your piece at 1366x768 and phone size. Fix anything you broke.
 6. Push: git push origin HEAD:claude/v2-all. If refused, fetch, merge again, push. Never force-push.
-7. Tell the HoS in one line: "<piece> is in the one spot: /all/ → <link>."
+7. Refresh the look link (pull request #1479 shows claude/v2-all-look, a mirror of the v2/ and art/ folders): git fetch origin main claude/v2-all; git checkout -B v2-all-look origin/main; git checkout origin/claude/v2-all -- v2 art; git commit -m "2.0 ALL: refresh from claude/v2-all"; git push -f origin v2-all-look:claude/v2-all-look. (This mirror branch is the only branch anyone force-pushes; never approve #1479.)
+8. Tell the HoS in one line: "<piece> is in the one spot: /all/ → <link>."
 
 STEP 2 · FROM NOW ON
 - Every working step lands in claude/v2-all (merge, build, look, push), at least every 20 minutes, with your card up to date. Nothing 2.0 lives only on a side branch, a pull request or a chat.
