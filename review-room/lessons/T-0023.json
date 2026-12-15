@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0023",
   "version": 5,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "2",
   "unit": "Grade 2 · Story Detectives",
@@ -17,7 +17,10 @@
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
    "seenHow": "1.0 has no lesson for this skill in this grade"
-  }
+  },
+  "playedVersion": 5,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell how different characters see the same thing, from what each one says and does.",
@@ -790,16 +793,16 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
+  "g7_realTeaching": 4,
   "g8_fairContent": 4,
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 4,
+  "scoredVersion": 5,
   "date": "2026-12-15",
-  "notes": "Nice story that shows four points of view, with dramatic Hop. Last case has two silly wrong choices that let a non-reader eliminate.",
+  "notes": "Clear, kind lesson: each character's words and actions show his view. Practice, case and last story all prove it from the page.",
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -923,13 +926,12 @@
     "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 22 (last case): wrong choices that are not in the text or silly. Q3 'He taps on it with a spoon.' -> 'He sits close and waits.'; Q1 'He thinks the egg is already gone.' -> 'He thinks Ari will crack it open.'"
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 4 and 6: wrong choices ('He has nothing to bring', 'happy that Hop can't come') are weak.",
-   "Scene 10 choice 'like Dov's rocket' is silly.",
-   "Tomorrow: 'I can't see a thing!' only shows the dark is a problem; 'scary' is a stretch."
+   "Scene 22 (last story) third question: choice 'He sits close and waits' is not in the text; swap for one from the text.",
+   "Tomorrow's text spells Zaidy; the book uses Zeidy. Make them match.",
+   "Hook picture shows Robo-Hop and Hop together before the story; a basket alone would keep the surprise.",
+   "Scene 12 asks who knows Hop is in the basket; link it to point of view in the tip (the reader knows more than the boys)."
   ],
   "fixedAfterScoring": [
    "15 Dec 2026 (v2): every book page cut to at most 20 words and 8 a sentence; the robot-body page split in two, same picture.",
