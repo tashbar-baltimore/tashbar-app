@@ -7,12 +7,14 @@ Written 2026-12-15 from every email the Khaver Family sent the HoS (2026-11-09 t
 **HoS, 2026-12-15 (later):** "we don't need to just do Mrs. Khaver's ... We're here to create a full program taking from the best of each ... the lessons have to be very, very highly academic to fill gaps, to teach kids things where they otherwise would not have learned." He also sent a review of Lexia (praised for its structured phonics and its progress tracking; students find its drills repetitive and frustrating).
 
 ## 0. A full program from the best of each (this wins over anything below)
+The whole-school system (lessons teach, games carry repetition and fluency, the teaching method chosen by the kind of skill) is in `docs/v2-all/SYSTEM.md`.
+
 Mrs. Khaver's books are the **spine** where they exist (what the boys use in school, so school and app match). The program is wider than her books: every core skill, Grades 1-8, taught to mastery. From each program we take what it does best and leave what it does badly:
 
 | From | We take | We leave |
 |---|---|---|
 | Mrs. Khaver's books | her skill order, word lists, stories, sentences, Sheet A / Sheet B, pencil pages, her content rules | worksheet busywork (word search, color the stones) |
-| Lexia (Core5, PowerUp) | a strict order of phonics and word skills; finding each boy's gaps and sending him back to the exact missing skill; a teacher's view of where each boy is stuck | the same drill over and over (the complaint in the review): our practice changes form every few items and the games carry the repetition |
+| Lexia (Core5, PowerUp), studied, not put in | its methods, used in our own system (`docs/v2-all/SYSTEM.md` section 3): a strict skill order, placement, gap tracking that sends a boy to the exact missing skill, a teacher alert when he is stuck; fluency goes to the games | the same drill over and over (the complaint in the reviews) |
 | Khan Academy (and Khan Kids) | mastery before moving on; short clear "Watch me" teaching; a big picture he acts on; few words | |
 | Singapore / East Asian math (her research paper) | the bar model, concrete → picture → rule, the order and pace in section 5 | |
 | Saxon, interleaving research | mixed review of older skills in every lesson | tedium for fast boys (they go deeper instead) |
