@@ -4,15 +4,15 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6, strand 4 'Point of view and the author', RL.6.6. NEW: 1.0 has no Grade 6 lesson for this skill. He reads a whole first-person story and sees how the author builds the narrator's point of view: his judging words, the facts he reports but misreads, and how his view changes. Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0027",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
   "unit": "Grade 6 · Point of view",
   "pathPosition": "Grade 6 reading; new for 2.0, fills a gap between READ.LIT.L06.12 The Narrator's View (Grade 5) and READ.LIT.L08.02 Whose View? (Grade 7)",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14",
+  "lastChanged": "2026-12-15",
   "from1": {
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
@@ -64,7 +64,7 @@
    "pic": "city-bus-seats-inside",
    "alt": "Seats and yellow poles inside an empty city bus.",
    "title": "The Boy at the Back of the Bus",
-   "say": "Chaim is telling you a story about the new boy on his bus. Chaim is sure he is right about him. But a narrator who says 'I' can only tell you what he sees and what he thinks. Read the whole story and find out how the author lets you see more than Chaim does.",
+   "say": "Chaim tells you about the new boy on his bus. Chaim is sure he is right about him. But an 'I' narrator can only tell what he sees and thinks. How does the author let you see more?",
    "button": "Open the story"
   },
   {
@@ -87,6 +87,30 @@
    "button": "Let's read",
    "pic": "t2c-old-door-keyhole",
    "alt": "An old iron keyhole and handle on a wooden door."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 5",
+   "pic": "read-lit-relay-race",
+   "alt": "A relay race in a park: a boy runs to the finish ribbon while his teammates cheer.",
+   "picAfter": true,
+   "text": "From the back of the crowd at the Lag Ba'Omer race, I could see only hats and shoulders. Then a big cheer went up. “He won!” someone shouted. I cheered too, though I had no idea which boy had won.",
+   "ask": {
+    "q": "Why can't the teller say which boy won?",
+    "choices": [
+     "His spot in the crowd blocks his view",
+     "He was too busy cheering to watch the race at all",
+     "He was not at the race when it ended"
+    ],
+    "answer": "His spot in the crowd blocks his view",
+    "proof": [
+     "From the back of the crowd at the Lag Ba'Omer race, I could see only hats and shoulders."
+    ],
+    "pickHint": "Think about his spot. Where is he standing, and what can he see from there?",
+    "hint": "Find the line that tells where he stands and what he sees.",
+    "showWhy": "He stood at the back and saw only hats. From there he could not see who won.",
+    "kind": "review: how a teller's spot colors what he can tell (Grade 5)"
+   }
   },
   {
    "type": "watch",
@@ -122,15 +146,30 @@
     "q": "How does Chaim explain why Rabbi Stern lets Reuven come in late?",
     "choices": [
      "He decides Reuven is a favorite who gets away with things.",
-     "He thinks Reuven has a long bus ride.",
-     "He thinks Rabbi Stern does not notice."
+     "He thinks Shloimy is right, and Reuven is just shy about being late.",
+     "He thinks Rabbi Stern never notices when Reuven walks in at ten."
     ],
     "answer": "He decides Reuven is a favorite who gets away with things.",
     "proof": [
      "Some boys get special treatment."
     ],
     "hint": "Find the end of the page, where Chaim says what the late notes 'proved' to him.",
-    "pickHint": "Chaim does not ask anyone. He decides. What does he decide?"
+    "pickHint": "Chaim does not ask anyone. He decides. What does he decide?",
+    "twin": {
+     "text": "Every Friday, Akiva leaves the game early. He says he has to go home. I think we all know the truth: he can't stand losing. Some boys just quit when it gets hard.",
+     "q": "How does the narrator explain why Akiva leaves the game early?",
+     "choices": [
+      "He decides Akiva is a sore loser",
+      "He believes Akiva really has to go home",
+      "He thinks Akiva is bored with the game"
+     ],
+     "answer": "He decides Akiva is a sore loser",
+     "proof": [
+      "I think we all know the truth: he can't stand losing.",
+      "Some boys just quit when it gets hard."
+     ],
+     "hint": "Split what Akiva says from what the narrator decides. Find the narrator's judging words."
+    }
    }
   },
   {
@@ -142,17 +181,31 @@
    "ask": {
     "q": "What does Chaim see that his idea about Reuven cannot explain?",
     "choices": [
-     "Reuven sits by a sick man and reads to him.",
-     "Reuven buys himself a snack.",
-     "Reuven is afraid of the stairs."
+     "He spends his mornings caring for a sick man.",
+     "He stops at the lobby store for a snack and a paper.",
+     "He goes to the fourth floor to see a doctor for himself."
     ],
-    "answer": "Reuven sits by a sick man and reads to him.",
+    "answer": "He spends his mornings caring for a sick man.",
     "proof": [
      "Reuven pulled a chair close and unfolded the newspaper.",
      "He began to read it aloud, slowly, page by page."
     ],
     "hint": "Look through the glass door with Chaim. What is Reuven doing in that room?",
-    "pickHint": "A stuck-up boy who gets special treatment would not spend his mornings doing what?"
+    "pickHint": "A stuck-up boy who gets special treatment would not spend his mornings doing what?",
+    "twin": {
+     "text": "I was sure Meir only cared about winning the spelling bee. Then, after he lost in the last round, I saw him walk over to the boy who won. He shook his hand and helped him carry his prize to the car.",
+     "q": "What does the narrator see that his idea about Meir cannot explain?",
+     "choices": [
+      "Meir is kind to the boy who beat him",
+      "Meir loses in the last round of the bee",
+      "Meir cares only about the prize"
+     ],
+     "answer": "Meir is kind to the boy who beat him",
+     "proof": [
+      "He shook his hand and helped him carry his prize to the car."
+     ],
+     "hint": "First find the narrator's idea about Meir. Then find what Meir does after the bee that does not fit it."
+    }
    }
   },
   {
@@ -165,15 +218,29 @@
     "q": "Which fact from the start of the story does Chaim now read in a new way?",
     "choices": [
      "The bag Reuven held so tight.",
-     "The number of the bus.",
-     "The seat Chaim saved."
+     "The number 27 bus they both ride every day.",
+     "The seat Chaim saved that Reuven walked past."
     ],
     "answer": "The bag Reuven held so tight.",
     "proof": [
      "He was keeping it flat for his father."
     ],
     "hint": "Go back to the first page in your mind. What did Reuven hold against his chest? Now find what it really was.",
-    "pickHint": "On the first page Chaim said Reuven held something as if they wanted to steal it."
+    "pickHint": "On the first page Chaim said Reuven held something as if they wanted to steal it.",
+    "twin": {
+     "text": "All week, Gershon came to minyan with ink on his hands. I thought he was too lazy to wash. On Thursday I found out he spends every night writing letters for the old men at the home. The ink was from their letters.",
+     "q": "Which fact from the start does the narrator now read in a new way?",
+     "choices": [
+      "The ink on Gershon's hands",
+      "The minyan they both go to",
+      "The old men at the home"
+     ],
+     "answer": "The ink on Gershon's hands",
+     "proof": [
+      "The ink was from their letters."
+     ],
+     "hint": "Find what the narrator learns on Thursday. Which early detail does it explain?"
+    }
    }
   },
   {
@@ -185,8 +252,8 @@
     "q": "How does the author show that Chaim's view of Reuven has changed?",
     "choices": [
      "Chaim goes to Reuven's row and greets him first.",
-     "Chaim tells the whole class he was wrong.",
-     "Chaim stops riding the bus."
+     "Chaim tells Reuven he is sorry for what he thought.",
+     "Chaim waits for Reuven to say good morning first."
     ],
     "answer": "Chaim goes to Reuven's row and greets him first.",
     "proof": [
@@ -196,7 +263,22 @@
     "proofAll": true,
     "partNote": "Yes, that is one thing he does. Now find what he says first.",
     "hint": "The author does not say 'Chaim changed.' Look at what Chaim does and says. Where does he sit? Who speaks first?",
-    "pickHint": "Watch his actions, not a speech. Where does he go on the bus?"
+    "pickHint": "Watch his actions, not a speech. Where does he go on the bus?",
+    "twin": {
+     "text": "For a month, Yehuda would not sit near the new boy, Tuvia. After the trip, things were different. At lunch on Monday, Yehuda carried his tray across the room. He sat down across from Tuvia and passed him the salt.",
+     "q": "How does the author show that Yehuda's view of Tuvia has changed?",
+     "choices": [
+      "He goes over and joins the new boy",
+      "Yehuda tells Tuvia he was wrong about him",
+      "Yehuda stays away from Tuvia at lunch"
+     ],
+     "answer": "He goes over and joins the new boy",
+     "proof": [
+      "At lunch on Monday, Yehuda carried his tray across the room.",
+      "He sat down across from Tuvia and passed him the salt."
+     ],
+     "hint": "The author never says his view changed. Look at what Yehuda does on Monday."
+    }
    }
   },
   {
@@ -208,7 +290,7 @@
     "q": "Looking back, what does Chaim admit about the way he told the start of the story?",
     "choices": [
      "His facts were right, but his judgments were wrong.",
-     "He made up the facts about the bus.",
+     "He made up the facts about the last row and the late notes.",
      "He was right about Reuven all along."
     ],
     "answer": "His facts were right, but his judgments were wrong.",
@@ -216,8 +298,61 @@
      "I saw all of it, and I understood none of it."
     ],
     "hint": "Find the sentence where Chaim says what he saw, and what he did not understand.",
-    "pickHint": "Did Chaim get the facts wrong, or what they meant?"
+    "pickHint": "Did Chaim get the facts wrong, or what they meant?",
+    "twin": {
+     "text": "I told everyone the new rebbi was too strict. I had seen him take away three phones in one day. Now I know those boys were filming the test. I saw what he did. I just never asked why.",
+     "q": "Looking back, what does the narrator admit about the way he first told it?",
+     "choices": [
+      "He saw what happened but judged it wrong",
+      "He made up the story about the phones",
+      "He was right that the rebbi is too strict"
+     ],
+     "answer": "He saw what happened but judged it wrong",
+     "proof": [
+      "I saw what he did.",
+      "I just never asked why."
+     ],
+     "hint": "Did he get the facts wrong, or what they meant? Find where he looks back at himself."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "t2c-hospital-hallway-bright",
+   "alt": "A long, bright hospital hallway with doors on both sides.",
+   "q": "Was Reuven really stuck up? Say it with proof.",
+   "answers": [
+    {
+     "t": "No. He was caring for his father",
+     "ok": true
+    },
+    {
+     "t": "Yes. He never said good morning",
+     "why": "He was quiet, but he spent every morning reading to his father."
+    },
+    {
+     "t": "Yes. Rabbi Stern gave him special treatment",
+     "why": "His late notes came from his mornings at the hospital."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "His father can't see the print anymore, so Reuven reads him the sports page and the weather.",
+     "ok": true,
+     "why": "The nurse tells why he comes: his father can't see to read."
+    },
+    {
+     "t": "Some boys get special treatment.",
+     "why": "That is Chaim's judging, not a fact."
+    },
+    {
+     "t": "He never said good morning.",
+     "why": "That is a fact, but it does not show why he was quiet."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -238,8 +373,8 @@
      "q": "What is the narrator's view of Dov?",
      "choices": [
       "Dov is an unfair referee.",
-      "Dov is his best friend.",
-      "Dov is a great player."
+      "Dov goes easy on his own cousin.",
+      "Dov is great at keeping score on the fence."
      ],
      "answer": "Dov is an unfair referee.",
      "proof": [
@@ -247,24 +382,56 @@
      ],
      "hint": "Read the first sentence. How does the narrator judge Dov?",
      "pickHint": "Does the narrator like the way Dov runs the game?",
-     "slot": "teller"
+     "slot": "teller",
+     "twin": {
+      "text": "Everybody knows our bus driver, Mr. Fine, is the grumpiest man in Baltimore. He never smiles, and he makes us sit down the second we get on.",
+      "q": "What is the narrator's view of Mr. Fine?",
+      "choices": [
+       "Mr. Fine is a sour, unfriendly man",
+       "Mr. Fine is the narrator's favorite driver",
+       "Mr. Fine is a careful driver who keeps them safe"
+      ],
+      "answer": "Mr. Fine is a sour, unfriendly man",
+      "proof": [
+       "Everybody knows our bus driver, Mr. Fine, is the grumpiest man in Baltimore."
+      ],
+      "hint": "Split facts from judging words. Find how the narrator judges Mr. Fine."
+     }
     },
     {
      "q": "Which detail makes the reader doubt the narrator?",
      "choices": [
-      "His brother says he slides with his eyes closed.",
-      "The game was on a Sunday.",
-      "Yanky asked nicely."
+      "Someone else says he could not have seen the play.",
+      "Dov gave Yanky's team an extra turn just for asking nicely.",
+      "The game was on a Sunday."
      ],
-     "answer": "His brother says he slides with his eyes closed.",
+     "answer": "Someone else says he could not have seen the play.",
      "proof": [
       "\"You were sliding with your eyes closed."
      ],
      "hint": "Someone else in the story saw the play too. What does he say?",
      "pickHint": "Which choice shows the narrator could not see the play well?",
-     "slot": "miss"
+     "slot": "miss",
+     "twin": {
+      "text": "I am sure Zev took my pencil case. It was on my desk, and then it was gone, and Zev sits right behind me. My friend Noach pointed under my chair. “Is that it, next to your bag?” he asked.",
+      "q": "Which detail makes the reader doubt the narrator?",
+      "choices": [
+       "Someone else finds it close by",
+       "Zev sits right behind the narrator",
+       "The case was on his desk before"
+      ],
+      "answer": "Someone else finds it close by",
+      "proof": [
+       "My friend Noach pointed under my chair.",
+       "Is that it, next to your bag?"
+      ],
+      "hint": "Someone else in the story looks too. What does he notice?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -294,7 +461,7 @@
      "choices": [
       "He shouted to keep them safe from cars.",
       "He wanted the ball for himself.",
-      "He did not like the noise."
+      "He did not like the noise of ball games by his house."
      ],
      "answer": "He shouted to keep them safe from cars.",
      "proof": [
@@ -308,7 +475,7 @@
      "choices": [
       "He now sees Mr. Klein as someone looking out for them.",
       "He is more afraid of him.",
-      "He thinks Mr. Klein should move."
+      "He thinks Mr. Klein should move off the block for shouting."
      ],
      "answer": "He now sees Mr. Klein as someone looking out for them.",
      "proof": [
@@ -339,7 +506,7 @@
     "choices": [
      "That Eliezer found their learning boring.",
      "That Eliezer was sick.",
-     "That Eliezer wanted a new chavrusa."
+     "That Eliezer wanted a new chavrusa for first seder."
     ],
     "answer": "That Eliezer found their learning boring.",
     "proof": [
@@ -413,6 +580,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 5, 7 twins with two twins scenes, a build-the-because scene with the exact quote (was Reuven stuck up?), hook cut to 40 words, wrong choices lengthened and kept to things on each page, two right choices said as conclusions. The Grade 6 typed sentence waits on a player change."
+  ]
  }
 }

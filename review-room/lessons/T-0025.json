@@ -4,8 +4,8 @@
  "NOTE": "Story Case, upper-grade form. Skill: first-person and third-person narration, and what each lets the reader know (RL.4.6). He reads two chapters of a real Grade 4 library book that tell one rescue two ways: Chapter 8 in Tzvi Hirsch's own words (\"I\"), Chapter 9 by an outside teller who follows Reb Akiva, the searchers and the camp. Every ask is pick-and-prove: he picks the answer, then taps the story words that prove it. The big idea is not just the pronouns: an \"I\" teller can only tell what he saw, heard and felt, so Chapter 8 ends on a question that only Chapter 9 can answer.",
  "meta": {
   "jobId": "T-0025",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.LIT.L05.02",
    "title": "Who's Telling?",
@@ -19,7 +19,7 @@
   "pathPosition": "READ.LIT.L05.02 in Unit 4.6, before READ.LIT.L05.07 What the Narrator Knows",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14"
+  "lastChanged": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell if a story is told in first person or third person, and explain what that teller can and cannot let me know.",
@@ -77,7 +77,7 @@
    "pic": "core-c45-b2-cover",
    "alt": "Two boys stand on a mountain rock at dawn beside an orange poncho and a big arrow of white stones.",
    "title": "Lost on the Ridge Trail: two tellings",
-   "say": "Tzvi Hirsch and Avrumi were lost all night on a mountain. Now they are found. You will read the rescue twice: once told by Tzvi Hirsch himself, once told from outside. Which teller can tell you more?",
+   "say": "Tzvi Hirsch and Avrumi were lost all night on a mountain. Now they are found. Read the rescue told twice: by Tzvi Hirsch, and from outside. Which teller knows more?",
    "button": "Open the case"
   },
   {
@@ -100,6 +100,30 @@
    "button": "Let's read",
    "pic": "t2c-hand-writes-in-notebook",
    "alt": "A hand writes with a pen in an open notebook."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 3",
+   "pic": "diamond-kite-in-sky",
+   "alt": "A kite flies high in a blue sky.",
+   "picAfter": true,
+   "text": "“My kite is no good,” said Yehuda. “It will never fly.” He dropped it on the grass. Then the wind came. Noam picked up the kite and let out the string. Up it went, high over the trees.",
+   "ask": {
+    "q": "Yehuda thinks his kite is no good. What do the clues show?",
+    "choices": [
+     "The kite flies fine in the wind",
+     "Yehuda is right: it can never fly",
+     "Noam drops it on the grass too"
+    ],
+    "answer": "The kite flies fine in the wind",
+    "proof": [
+     "Up it went, high over the trees."
+    ],
+    "pickHint": "Yehuda has his view. Now look at what happens when the wind comes.",
+    "hint": "Skip Yehuda's words. Find what the kite does after Noam picks it up.",
+    "showWhy": "Yehuda thought it would never fly. The clues show it flew high.",
+    "kind": "review: a character's view and what the narrator shows (Grade 3)"
+   }
   },
   {
    "type": "watch",
@@ -139,8 +163,8 @@
     "q": "Who is telling this part, and how can you tell?",
     "choices": [
      "Tzvi Hirsch, inside the story: first person",
-     "Someone outside, watching: third person",
-     "Avrumi, who saw it all: first person"
+     "Someone outside the story, watching: third person",
+     "Avrumi, who saw the dog knock his friend over: first person"
     ],
     "answer": "Tzvi Hirsch, inside the story: first person",
     "proof": [
@@ -150,7 +174,23 @@
     ],
     "pickHint": "Who is the dog licking? Who says \"me\"?",
     "hint": "Tap words where the teller says I or me about himself.",
-    "kind": "first person: clue words"
+    "kind": "first person: clue words",
+    "twin": {
+     "text": "The bus stopped short, and my lunch bag flew off the seat. I grabbed for it and missed. Eli laughed so hard he fell into the aisle. I laughed too, even with my sandwich on the floor.",
+     "q": "Who is telling this part, and how can you tell?",
+     "choices": [
+      "A boy on the bus: first person",
+      "Someone outside the bus: third person",
+      "Eli, who laughed the hardest: first person"
+     ],
+     "answer": "A boy on the bus: first person",
+     "proof": [
+      "The bus stopped short, and my lunch bag flew off the seat.",
+      "I grabbed for it and missed.",
+      "I laughed too, even with my sandwich on the floor."
+     ],
+     "hint": "Look at the words the teller uses for himself. Is he in the story, or watching from outside?"
+    }
    }
   },
   {
@@ -161,18 +201,33 @@
    "ask": {
     "q": "Why does Tzvi Hirsch only say the ranger \"probably\" ran uphill?",
     "choices": [
-     "He did not see the climb, so he guesses from the hard breathing",
-     "The ranger told him all about the climb",
+     "He did not see the climb; he is guessing",
+     "The ranger told him all about the long climb up",
      "He watched the ranger run up the whole mountain"
     ],
-    "answer": "He did not see the climb, so he guesses from the hard breathing",
+    "answer": "He did not see the climb; he is guessing",
     "proof": [
      "He was breathing hard",
      "He probably had been"
     ],
     "pickHint": "Was Tzvi Hirsch on the trail behind the ranger? Then how could he know?",
     "hint": "Find what Tzvi Hirsch could see right in front of him: how the ranger was breathing.",
-    "kind": "first person: guessing from what he sees"
+    "kind": "first person: guessing from what he sees",
+    "twin": {
+     "text": "A man ran onto the platform just as the train doors closed. His face was red, and he held his hat in his hand. He had probably run all the way from the parking lot. I felt bad for him.",
+     "q": "Why does the teller only say the man \"probably\" ran from the parking lot?",
+     "choices": [
+      "He did not see him run; he is guessing",
+      "The man told him he ran from the lot",
+      "He watched the man run the whole way"
+     ],
+     "answer": "He did not see him run; he is guessing",
+     "proof": [
+      "His face was red, and he held his hat in his hand.",
+      "He had probably run all the way from the parking lot."
+     ],
+     "hint": "Where is the teller standing? Find what he could see with his own eyes, right in front of him."
+    }
    }
   },
   {
@@ -183,18 +238,33 @@
    "ask": {
     "q": "How sure is Tzvi Hirsch that Reb Akiva was cheering on the radio?",
     "choices": [
-     "Not sure: he only heard a voice like his",
-     "Sure: he could see Reb Akiva",
-     "Sure: the ranger told him"
+     "Not sure: he is only guessing from a sound",
+     "Sure: he could see Reb Akiva holding the radio",
+     "Sure: the ranger said Reb Akiva was on the radio"
     ],
-    "answer": "Not sure: he only heard a voice like his",
+    "answer": "Not sure: he is only guessing from a sound",
     "proof": [
      "I think one of them was Reb Akiva",
      "It sounded like his voice"
     ],
     "pickHint": "Can you see someone through a radio? Read what he says about the voice.",
     "hint": "Find the words that show he is guessing: I think, sounded like.",
-    "kind": "first person: heard, not seen"
+    "kind": "first person: heard, not seen",
+    "twin": {
+     "text": "Through the wall, I heard someone playing the violin. I think it was my neighbor, Mr. Feld. It sounded like his slow, sad tune.",
+     "q": "How sure is the teller that Mr. Feld is playing?",
+     "choices": [
+      "Not sure: he is guessing from what he hears",
+      "Sure: he can see Mr. Feld playing",
+      "Sure: Mr. Feld told him he would play"
+     ],
+     "answer": "Not sure: he is guessing from what he hears",
+     "proof": [
+      "I think it was my neighbor, Mr. Feld.",
+      "It sounded like his slow, sad tune."
+     ],
+     "hint": "Can he see through a wall? Find the words that show he is not sure."
+    }
    }
   },
   {
@@ -205,18 +275,32 @@
    "ask": {
     "q": "How does Tzvi Hirsch know what Avrumi feels?",
     "choices": [
-     "He sees Avrumi's red ears and knows what they mean",
-     "He can hear Avrumi's thoughts",
-     "Avrumi tells him how he feels"
+     "He sees a sign on his friend that he knows well",
+     "His own throat feels tight, so Avrumi's must too",
+     "Avrumi tells him he is glad the ranger praised them"
     ],
-    "answer": "He sees Avrumi's red ears and knows what they mean",
+    "answer": "He sees a sign on his friend that he knows well",
     "proof": [
      "his ears were red",
      "That is what Avrumi's ears do when somebody says something nice about him"
     ],
     "pickHint": "Tzvi Hirsch can feel his own throat. For Avrumi, he only has his eyes.",
     "hint": "\"My throat felt tight\" is Tzvi Hirsch's own feeling. Find what he SEES on Avrumi.",
-    "kind": "first person: inside only himself (trap: his own feeling)"
+    "kind": "first person: inside only himself (trap: his own feeling)",
+    "twin": {
+     "text": "My stomach was full of butterflies before the spelling bee. I looked over at Heshy. He was biting his nails, the way he always does before a test.",
+     "q": "How does the teller know what Heshy feels?",
+     "choices": [
+      "He spots a habit Heshy has when he is nervous",
+      "His own stomach is jumpy, so Heshy's must be too",
+      "Heshy tells him he is scared of the spelling bee"
+     ],
+     "answer": "He spots a habit Heshy has when he is nervous",
+     "proof": [
+      "He was biting his nails, the way he always does before a test."
+     ],
+     "hint": "The butterflies are the teller's own feeling. Find what he sees his friend doing."
+    }
    }
   },
   {
@@ -228,8 +312,8 @@
     "q": "What can't Tzvi Hirsch know, at the end of his chapter?",
     "choices": [
      "How the searchers knew where to look",
-     "Who found him and Avrumi",
-     "Which side the ranger came from"
+     "Who it was that found him and Avrumi on the rock",
+     "Which side of the ridge the ranger came from"
     ],
     "answer": "How the searchers knew where to look",
     "proof": [
@@ -240,7 +324,21 @@
     "hint": "Find the question he cannot answer.",
     "slot": "cant",
     "fill": "How they knew",
-    "kind": "first person: the limit"
+    "kind": "first person: the limit",
+    "twin": {
+     "text": "When I got home, a box sat on my bed. It had my name on it in big letters. There was no note. I still do not know who left it there.",
+     "q": "What can't the teller know?",
+     "choices": [
+      "Who put the box on his bed",
+      "Whose name is on the box",
+      "Where the box was when he came home"
+     ],
+     "answer": "Who put the box on his bed",
+     "proof": [
+      "I still do not know who left it there."
+     ],
+     "hint": "He knows what he saw. Find the thing he says he cannot figure out."
+    }
    }
   },
   {
@@ -252,7 +350,7 @@
     "q": "Chapter 9 starts. Who is telling it now?",
     "choices": [
      "A teller outside the story: third person",
-     "Reb Akiva, about himself: first person",
+     "Reb Akiva, telling about himself: first person",
      "Tzvi Hirsch, in his notebook: first person"
     ],
     "answer": "A teller outside the story: third person",
@@ -263,7 +361,23 @@
     ],
     "pickHint": "Does the teller say \"I counted\" or \"he counted\"?",
     "hint": "Find words that talk ABOUT Reb Akiva from outside: he, or his name.",
-    "kind": "third person: clue words"
+    "kind": "third person: clue words",
+    "twin": {
+     "text": "Meanwhile, in the camp kitchen, the cook looked at the clock. Mr. Adler was worried. He had a hundred boys to feed, and the bread was not done.",
+     "q": "Who is telling it now?",
+     "choices": [
+      "A teller outside the story: third person",
+      "Mr. Adler, telling about himself: first person",
+      "A hungry boy in the dining room: first person"
+     ],
+     "answer": "A teller outside the story: third person",
+     "proof": [
+      "Meanwhile, in the camp kitchen, the cook looked at the clock.",
+      "Mr. Adler was worried.",
+      "He had a hundred boys to feed, and the bread was not done."
+     ],
+     "hint": "Does the teller say I and my? Or does he say he, and use a name?"
+    }
    }
   },
   {
@@ -275,8 +389,8 @@
     "q": "Now you know something Tzvi Hirsch didn't. How did the searchers know to look west?",
     "choices": [
      "Nosson saw the red cap blow over the west side",
-     "The search dog smelled the boys from camp",
-     "Tzvi Hirsch blew his whistle from the west"
+     "Nosson watched both boys go over the edge after the cap",
+     "Nosson followed the boys down the steep part of the trail"
     ],
     "answer": "Nosson saw the red cap blow over the west side",
     "proof": [
@@ -287,7 +401,22 @@
     "hint": "Find what Nosson saw, and which way he pointed.",
     "slot": "outside",
     "fill": "Nosson saw the cap",
-    "kind": "third person: shows what the I-teller missed"
+    "kind": "third person: shows what the I-teller missed",
+    "twin": {
+     "text": "Pesach wondered all day who fixed his flat tire. That morning, while Pesach slept, his father had taken the bike to the garage. He patched the tire and pumped it up.",
+     "q": "Now you know something Pesach didn't. How did his tire get fixed?",
+     "choices": [
+      "A parent did the job before he woke",
+      "Pesach took it to the garage himself",
+      "A worker at the garage did it later"
+     ],
+     "answer": "A parent did the job before he woke",
+     "proof": [
+      "That morning, while Pesach slept, his father had taken the bike to the garage.",
+      "He patched the tire and pumped it up."
+     ],
+     "hint": "Pesach did not see it happen. Find who did the work, and when."
+    }
    }
   },
   {
@@ -299,8 +428,8 @@
     "q": "What can this outside teller do that Tzvi Hirsch could not?",
     "choices": [
      "Tell what happened in two places at the same time",
-     "Tell only what one boy saw and felt",
-     "Tell the story with I and me"
+     "Tell only what Dovid at the window saw and felt",
+     "Tell the whole story with I and me, from Dovid's eyes"
     ],
     "answer": "Tell what happened in two places at the same time",
     "proof": [
@@ -311,8 +440,63 @@
     "partNote": "That's one place. Now find the other place, at the same time.",
     "pickHint": "Where is this teller taking you? Count the places.",
     "hint": "Find the words that name each place.",
-    "kind": "third person: many places"
+    "kind": "third person: many places",
+    "twin": {
+     "text": "In the shul, the men waited for the chazzan. At that same moment, the chazzan was stuck in traffic on the bridge. He tapped the wheel and looked at his watch.",
+     "q": "What can this outside teller do that a man in the shul could not?",
+     "choices": [
+      "Show two places at the same time",
+      "Tell only what the men in shul saw",
+      "Tell the story with I and me"
+     ],
+     "answer": "Show two places at the same time",
+     "proof": [
+      "In the shul",
+      "stuck in traffic on the bridge"
+     ],
+     "proofAll": true,
+     "partNote": "That's one place. Now find the other place, at the same time.",
+     "hint": "Count the places this teller takes you. Find the words that name each one."
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "core-c45-b2-ch8-wide",
+   "alt": "A ranger in a green hat with a radio on his shoulder comes out of the trees toward two boys and a dog on a rock.",
+   "q": "Could Tzvi Hirsch tell you how the searchers knew to look west? Say it with proof.",
+   "answers": [
+    {
+     "t": "No. He never heard what Nosson saw",
+     "ok": true
+    },
+    {
+     "t": "Yes. He knew it all along",
+     "why": "He ends his part asking how they knew."
+    },
+    {
+     "t": "Yes. The ranger told him on the rock",
+     "why": "The ranger only praised them. Tzvi Hirsch still asks how."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "So how did they know to look on the west side of the ridge?",
+     "ok": true,
+     "why": "He ends with a question he cannot answer."
+    },
+    {
+     "t": "He went straight to our rock, like he already knew where to look.",
+     "why": "That shows the ranger knew. It does not show how."
+    },
+    {
+     "t": "I think one of them was Reb Akiva.",
+     "why": "That is about a voice on the radio."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -346,14 +530,30 @@
      "slot": "teller",
      "label": "Teller?",
      "icon": "who",
-     "kind": "first person"
+     "kind": "first person",
+     "twin": {
+      "text": "I held the flashlight while Zaidy fixed the sink. My arm got tired, but I did not drop it. Zaidy winked at me when the drip stopped.",
+      "q": "Who is telling this?",
+      "choices": [
+       "The boy with the flashlight: first person",
+       "An outside teller: third person",
+       "Zaidy, who fixed the sink: first person"
+      ],
+      "answer": "The boy with the flashlight: first person",
+      "proof": [
+       "I held the flashlight while Zaidy fixed the sink.",
+       "My arm got tired, but I did not drop it.",
+       "Zaidy winked at me when the drip stopped."
+      ],
+      "hint": "Find the words the teller uses about himself. Then ask who is holding the light."
+     }
     },
     {
      "q": "What can't Dovid know from where he is?",
      "choices": [
       "How the two boys on the rock feel",
-      "What the screen shows",
-      "That he is tired"
+      "What the screen shows once the fog thins",
+      "That he is tired from staying up all night"
      ],
      "answer": "How the two boys on the rock feel",
      "proof": [
@@ -365,9 +565,27 @@
      "slot": "cant",
      "label": "Can't know",
      "icon": "what",
-     "kind": "first person: the limit"
+     "kind": "first person: the limit",
+     "twin": {
+      "text": "I sat at the top of the bleachers and watched my brother at bat. I saw him swing and miss. Was he upset? From way up here, I could not tell.",
+      "q": "What can't the teller know from where he sits?",
+      "choices": [
+       "How his brother feels inside",
+       "If his brother swung and missed",
+       "Where his brother is standing"
+      ],
+      "answer": "How his brother feels inside",
+      "proof": [
+       "From way up here, I could not tell.",
+       "Was he upset?"
+      ],
+      "hint": "He can see the swing from his seat. Find the line where he says what he cannot tell."
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -416,7 +634,7 @@
      "choices": [
       "Tzvi Hirsch's secret promise",
       "Where the last stone went",
-      "That Avrumi's arms ached"
+      "That Avrumi's arms ached from the stones"
      ],
      "answer": "Tzvi Hirsch's secret promise",
      "proof": [
@@ -450,7 +668,7 @@
     "choices": [
      "Outside teller: third person",
      "Shmuly: first person",
-     "Nosson: first person"
+     "Shmuly, writing the camp news: first person"
     ],
     "answer": "Outside teller: third person",
     "proof": [
@@ -465,7 +683,7 @@
     "q": "Whose thoughts does this teller let you know?",
     "choices": [
      "Shmuly's and Nosson's",
-     "Only Shmuly's",
+     "Only Shmuly's thoughts",
      "Nobody's"
     ],
     "answer": "Shmuly's and Nosson's",
@@ -505,6 +723,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene (could Tzvi Hirsch know how they knew?), hook cut to 30 words, wrong choices lengthened and kept to things on each page, three right choices said as conclusions."
+  ]
  }
 }

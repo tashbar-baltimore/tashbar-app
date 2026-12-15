@@ -1,0 +1,144 @@
+{
+ "job": "T-0027",
+ "file": "lessons/T-0027.json",
+ "subject": "Reading",
+ "grade": "6",
+ "unit": "Grade 6 · Point of view",
+ "kind": "Story Case",
+ "title": "Witness File: how the author builds Chaim's point of view",
+ "from1": "New for 2.0 (1.0 has no Grade 6 lesson for RL.6.6)",
+ "version": 2,
+ "lessonStatus": "PREVIEW READY",
+ "gameStatus": "Proposed only (skill pack), not built",
+ "ready": "2026-12-14",
+ "summary": "New Story Case on how an author builds a narrator's point of view (RL.6.6). He reads a whole first-person story, The Boy at the Back of the Bus: Chaim is sure the new boy is stuck-up, until he follows him to the hospital and finds him reading the newspaper to his father. On each page he picks an answer and taps the words that prove it: Chaim's judging words, the facts he reports but misreads, and how his view changes. Then a new narrator with help (a boy sure he was safe at second base) and a last story alone.",
+ "changes": [
+  "Fills a gap: 1.0 jumps from Grade 5 'The Narrator's View' to Grade 7 'Whose View?' with nothing for Grade 6.",
+  "Watch me first: the guide splits the narrator's judging words from the facts he reports, and fills the first slot.",
+  "Every question is pick and prove: he picks the idea, then taps the exact words. One question needs both proof spots.",
+  "The story is built so the reader can see more than the narrator: the tight bag on page 1 turns out to be the father's newspaper.",
+  "A miss gives a pointed hint for that page, never just 'try again'.",
+  "New case (Out at Second) and a last story he does alone (Mr. Klein, 'the Siren') with the picture shown only after he answers.",
+  "Tomorrow's check is a new short story (the yawning chavrusa).",
+  "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 5 page (a boy at the back of the crowd cannot see who won the race: his spot colors what he can tell; picture shown after he answers).",
+  "v2: every practice question (7) has a twin, a new short text he does alone after two misses; two twins scenes (after the bus story, and after Out at Second).",
+  "v2: a build-the-because scene with the exact quote before the solved screen: was Reuven really stuck up? No, with the nurse’s line about his father as proof.",
+  "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; two right choices said as conclusions; the hook cut to 40 words."
+ ],
+ "kept": [
+  "The 2.0 point-of-view ladder: Grade 5 narrator's view, Grade 6 (this lesson), Grade 7 two views, Grade 8 dramatic irony.",
+  "Common Core RL.6.6 as the goal."
+ ],
+ "open": [
+  "1.0 has no lesson here, so there is nothing to compare; the 'before' column says so.",
+  "The story, the new case, the last story and tomorrow's story were all written for this lesson. A reviewer should read them for fairness and for whether a hospital scene is right for Grade 6.",
+  "No pictures were made for this story. The pages use close library art (a bus, a hallway, rowhouses). Four new pictures are on order: g6-bus-back-row, g6-bus-hospital-door, g6-bus-nurse-hall, g6-bus-two-boys.",
+  "The nurse in the story is not named as a man or a woman in the text; the picture order asks for a man, per the picture rules.",
+  "Grade 6-8 typed sentence: waits on a player change"
+ ],
+ "before": {
+  "teach": {
+   "text": "",
+   "note": "1.0 has no lesson for this skill in this grade. Nothing to compare."
+  },
+  "practice": {
+   "text": "",
+   "note": "1.0 has no lesson for this skill in this grade. Nothing to compare."
+  },
+  "miss": {
+   "text": "",
+   "note": "1.0 has no lesson for this skill in this grade. Nothing to compare."
+  },
+  "check": {
+   "text": "",
+   "note": "1.0 has no lesson for this skill in this grade. Nothing to compare."
+  }
+ },
+ "after": {
+  "teach": {
+   "img": "shots/T-0027-after-teach.png",
+   "note": "Watch me: the guide reads page 1, lights up Chaim's 'I am a fair person' and his judging words 'the most stuck-up boy ever', then the facts he reports (the last row, the bag held tight), and fills 'Who tells it'."
+  },
+  "practice": {
+   "note": "He reads a page, picks how Chaim explains Reuven's late notes ('special treatment'), and taps the words that prove it."
+  },
+  "miss": {
+   "note": "A wrong pick or a wrong tap gets a hint tied to the page, such as 'Chaim does not ask anyone. He decides. What does he decide?'"
+  },
+  "check": {
+   "img": "shots/T-0027-after-check.png",
+   "note": "Last story, alone: the boys call Mr. Klein 'the Siren' until he pulls Yossi back from a truck. He names who tells it, what the boys missed, and how the narrator's view changed; the picture shows only after he answers."
+  }
+ },
+ "audit": {
+  "verdict": "1.0 has nothing for Grade 6 point of view. v1 teaches the move once (facts versus judging words), has him read a whole first-person story where the reader can see more than the narrator, prove every answer with the exact words, and use the skill on two new narrators. It is a fair Grade 6 lesson. It needs four pictures and a fairness read of the new texts before 2.0.",
+  "table": {
+   "head": [
+    "",
+    "1.0 (now)",
+    "2.0 draft v1",
+    "What this grade needs"
+   ],
+   "rows": [
+    [
+     "Is the skill real?",
+     "No lesson",
+     "Yes, the grade's skill",
+     "Tell how an author develops a narrator's point of view (RL.6.6)"
+    ],
+    [
+     "Teaching",
+     "None",
+     "Watch me on page 1, then a tip",
+     "Show the move once"
+    ],
+    [
+     "Reading",
+     "None",
+     "A 6-page story, about 600 words",
+     "Real grade-level text"
+    ],
+    [
+     "Proof",
+     "None",
+     "Every answer, tap the exact words",
+     "Cite text evidence"
+    ],
+    [
+     "Alone at the end",
+     "No",
+     "New case + unseen last story",
+     "Show it on a new text"
+    ]
+   ]
+  },
+  "sections": [
+   {
+    "h": "Is it too simple?",
+    "items": [
+     "No. Each answer needs the right idea in other words and the exact proof. The checker found 0 of 10 questions that can be answered by matching a word from the question to the story.",
+     "The last question asks him to judge the narrator himself: right facts, wrong judgments. That is the Grade 6 step."
+    ]
+   },
+   {
+    "h": "Is it too quick?",
+    "items": [
+     "About 15 minutes."
+    ]
+   },
+   {
+    "h": "Where it sits on the ladder",
+    "items": [
+     "Point of view and the author, Grades 5 to 8: Grade 5 T-0026 The Narrator's View; Grade 6 this lesson (how an author builds a narrator); Grade 7 T-0028 Whose View? (two views side by side); Grade 8 T-0029 Dramatic Irony."
+    ]
+   },
+   {
+    "h": "Credits",
+    "items": [
+     "Story, case, last story and next-day story: written for this lesson (Tashbar originals).",
+     "Pictures: Tashbar art library (made for Tashbar Baltimore with an AI image tool, owned by the school), and library photos, used in place of pictures not yet made."
+    ]
+   }
+  ]
+ }
+}

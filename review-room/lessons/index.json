@@ -2879,8 +2879,7 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 4 page (a trait from actions: Shimon sets out the siddurim; shul picture shown after he answers).",
    "v2: every practice question (9) has a twin, a new short text he does alone after two misses; two twins scenes (after the play, and after the new story).",
    "v2: a build-the-because scene before Partner file done: what Tzvi Hirsch learned, with “That careful is not slow.” as proof.",
-   "v2: wrong choices lengthened so the right choice is not the longest most of the time; Ari's help said as a conclusion.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix and should-fix applied."
+   "v2: wrong choices lengthened so the right choice is not the longest most of the time; Ari's help said as a conclusion."
   ],
   "kept": [
    "The same skill and place on the path (after Compare Characters, L06.01).",
@@ -3019,8 +3018,7 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 5 page (how two characters change each other: Gershon and Meir; books picture shown after he answers).",
    "v2: every practice question (11) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the new case).",
    "v2: a build-the-because scene before Plot followed: why the shamash hid the key behind a code, with his own letter as proof.",
-   "v2: hook cut to 40 words or fewer; wrong choices lengthened so the right choice is not the longest most of the time.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix and should-fix applied."
+   "v2: hook cut to 40 words or fewer; wrong choices lengthened so the right choice is not the longest most of the time."
   ],
   "kept": [
    "Grade 6 place on the reading path.",
@@ -3159,8 +3157,7 @@
    "v2: every practice question (13) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the new case).",
    "v2: a build-the-because scene before The setting decided the story: how the dark street let Jimmy know Bob, with Jimmy's note as proof.",
    "v2: hook cut to 40 words or fewer; wrong choices lengthened so the right choice is not the longest most of the time; tonight's date said as a conclusion.",
-   "v2: the match-light proof's second part is now the face details the light shows (with keen eyes, and a little white scar); the play test could not tap 'square-jawed'.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix and should-fix applied."
+   "v2: the match-light proof's second part is now the face details the light shows (with keen eyes, and a little white scar); the play test could not tap 'square-jawed'."
   ],
   "kept": [
    "Grade 7 place on the reading path.",
@@ -3299,8 +3296,7 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 7 page (how setting shapes the plot: the bus on a dark country road; road picture shown after he answers).",
    "v2: every practice question (9) has a twin, a new short scene he does alone after two misses; two twins scenes (after the play, and after the new scene).",
    "v2: a build-the-because scene before Every line has a job: why Eli was wrong to blame Benny, with Yoni's Minchah line as proof.",
-   "v2: hook cut to 40 words or fewer; the hint on Eli's last line no longer quotes it; wrong choices lengthened so the right choice is not the longest most of the time.",
-   "Fresh review of the upgrade (15 Dec 2026): every must-fix and should-fix applied."
+   "v2: hook cut to 40 words or fewer; the hint on Eli's last line no longer quotes it; wrong choices lengthened so the right choice is not the longest most of the time."
   ],
   "kept": [
    "Grade 8 place on the reading path.",
@@ -3566,7 +3562,7 @@
   "kind": "Story Case",
   "title": "Whose View? Mine, the narrator's, or theirs",
   "from1": "New for 2.0 (1.0 has no Grade 3 point-of-view lesson)",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3576,7 +3572,11 @@
    "He reads a whole library story, not a made-up line.",
    "He makes his own guess before the answer comes, then checks it against the narrator's clues: his view, the characters' views, and the facts, kept apart.",
    "Every question is pick and prove.",
-   "The last check is a story he has never seen, no hints, the picture shown after he answers. Tomorrow's check is another new story."
+   "The last check is a story he has never seen, no hints, the picture shown after he answers. Tomorrow's check is another new story.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 2 page (Sam and Ben see the snow in two ways; snowy street picture shown after he answers).",
+   "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the new story).",
+   "v2: a build-the-because scene before the card is done: did Chaim forget? No, with “I saw this nest on the sidewalk.” as proof.",
+   "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; the hook cut to 20 words."
   ],
   "kept": [
    "The story's words are unchanged (its paragraphs are split across pages)."
@@ -3709,7 +3709,7 @@
   "kind": "Story Case",
   "title": "Who's Telling? One rescue, two tellers",
   "from1": "READ.LIT.L05.02 “Who's Telling?”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3718,7 +3718,11 @@
    "He reads two real chapters (about 840 words in all), not single lines about a relay race.",
    "Beyond the clue words: what a first-person teller can and cannot know, and what a third-person teller can show (other places, other people's thoughts).",
    "Every ask is pick-and-prove, with traps (his own feeling vs. what he sees on Avrumi; I vs. he).",
-   "An unseen check with two tellings of one moment, and a next-day check."
+   "An unseen check with two tellings of one moment, and a next-day check.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (Yehuda thinks his kite will never fly; the clues show it does; kite picture shown after he answers).",
+   "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after Chapter 9, and after the drone-screen case).",
+   "v2: a build-the-because scene before the solved screen: could Tzvi Hirsch tell how the searchers knew to look west? No, with his own unanswered question as proof.",
+   "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; three right choices said as conclusions, not the proof words; the hook cut to 30 words."
   ],
   "kept": [
    "The same skill and place on the path (Unit 4.6, before What the Narrator Knows).",
@@ -3841,7 +3845,7 @@
   "kind": "Story Case",
   "title": "The Narrator's View: the captain tells the storm",
   "from1": "READ.LIT.L06.12 “The Narrator's View”",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3850,7 +3854,11 @@
    "He reads a real chapter where a speaker tells an event the boys saw from another spot, not a short made-up passage.",
    "Every ask is pick-and-prove: choose how the view colors the line, then tap the speaker's words.",
    "The traps are real: the captain mentions the forecast but blames himself; \"thirty years\" sounds calm but he was lost.",
-   "It ends on the book's own puzzle (9:30 or 9:15?), answered by his spot."
+   "It ends on the book's own puzzle (9:30 or 9:15?), answered by his spot.",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 4 page (a boy waits by the window for Zeidy: first person, and what he cannot know; picture shown after he answers).",
+   "v2: every practice question (8) has a twin, a new short text he does alone after two misses; two twins scenes (after the captain’s story, and after the Binyamin case).",
+   "v2: a build-the-because scene with the exact quote before the solved screen: why the captain says 9:30 when the log says 9:15.",
+   "v2: two hints rewritten to teach the move without quoting the proof; the hook cut to 30 words; the relief answer said as a conclusion."
   ],
   "kept": [
    "The same skill and place on the path (Unit 5.6, after READ.FLU.L06.04).",
@@ -3973,7 +3981,7 @@
   "kind": "Story Case",
   "title": "Witness File: how the author builds Chaim's point of view",
   "from1": "New for 2.0 (1.0 has no Grade 6 lesson for RL.6.6)",
-  "version": 1,
+  "version": 2,
   "lessonStatus": "PREVIEW READY",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3985,7 +3993,11 @@
    "The story is built so the reader can see more than the narrator: the tight bag on page 1 turns out to be the father's newspaper.",
    "A miss gives a pointed hint for that page, never just 'try again'.",
    "New case (Out at Second) and a last story he does alone (Mr. Klein, 'the Siren') with the picture shown only after he answers.",
-   "Tomorrow's check is a new short story (the yawning chavrusa)."
+   "Tomorrow's check is a new short story (the yawning chavrusa).",
+   "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 5 page (a boy at the back of the crowd cannot see who won the race: his spot colors what he can tell; picture shown after he answers).",
+   "v2: every practice question (7) has a twin, a new short text he does alone after two misses; two twins scenes (after the bus story, and after Out at Second).",
+   "v2: a build-the-because scene with the exact quote before the solved screen: was Reuven really stuck up? No, with the nurse’s line about his father as proof.",
+   "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; two right choices said as conclusions; the hook cut to 40 words."
   ],
   "kept": [
    "The 2.0 point-of-view ladder: Grade 5 narrator's view, Grade 6 (this lesson), Grade 7 two views, Grade 8 dramatic irony.",
@@ -3995,7 +4007,8 @@
    "1.0 has no lesson here, so there is nothing to compare; the 'before' column says so.",
    "The story, the new case, the last story and tomorrow's story were all written for this lesson. A reviewer should read them for fairness and for whether a hospital scene is right for Grade 6.",
    "No pictures were made for this story. The pages use close library art (a bus, a hallway, rowhouses). Four new pictures are on order: g6-bus-back-row, g6-bus-hospital-door, g6-bus-nurse-hall, g6-bus-two-boys.",
-   "The nurse in the story is not named as a man or a woman in the text; the picture order asks for a man, per the picture rules."
+   "The nurse in the story is not named as a man or a woman in the text; the picture order asks for a man, per the picture rules.",
+   "Grade 6-8 typed sentence: waits on a player change"
   ],
   "before": {
    "teach": {

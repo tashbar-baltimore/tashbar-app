@@ -4,8 +4,8 @@
  "NOTE": "Story Case, upper-grade form. Skill: how a narrator's or speaker's point of view influences how events are described (RL.5.6). He reads Chapter 9 of a real Grade 5 library book: the boys watched the storm night from the lighthouse; now Captain Turner tells the same night from his boat. 1.0's frame is kept: three things color a teller's account, his spot (where he is), his news (what he knows) and his heart (how he feels). Every ask is pick-and-prove. The chapter ends on a real puzzle: the captain says the light came back at 9:30, the keeper's log says 9:15. The lesson's last page asks how both can be honest.",
  "meta": {
   "jobId": "T-0026",
-  "version": 1,
-  "status": "PREVIEW READY",
+  "version": 2,
+  "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.LIT.L06.12",
    "title": "The Narrator's View",
@@ -19,7 +19,7 @@
   "pathPosition": "READ.LIT.L06.12, after READ.FLU.L06.04",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-14"
+  "lastChanged": "2026-12-15"
  },
  "skill": {
   "iCan": "I can explain how where a teller is, what he knows and how he feels color the way he tells what happened, and prove it with his words.",
@@ -76,7 +76,7 @@
    "pic": "core-c45-b5-ch6",
    "alt": "Boys at a lighthouse window in the storm point at a tiny green boat light far out on the dark water.",
    "title": "Shabbos at the Lighthouse: the captain's story",
-   "say": "On the stormy Friday night, the boys watched a tiny green light from the lighthouse window. Now the captain of that boat comes to tell the same night his way. Where he was, what he knew and how he felt will color every word.",
+   "say": "On that stormy Friday night, the boys saw a tiny green light. Now the boat's captain tells the same night his way. His spot, news and feelings color every word.",
    "button": "Open the case"
   },
   {
@@ -99,6 +99,31 @@
    "button": "Let's read",
    "pic": "brass-telescope-on-stand",
    "alt": "An old brass telescope on a three-legged stand."
+  },
+  {
+   "type": "page",
+   "title": "Quick review from Grade 4",
+   "pic": "empty-armchair-by-window",
+   "alt": "An empty armchair next to a window.",
+   "picAfter": true,
+   "text": "I sat in the chair by the window and waited for Zeidy's car. From there, I could not see the corner. Was he stuck in traffic? I had no way to know.",
+   "ask": {
+    "q": "Who is telling this, and how can you tell?",
+    "choices": [
+     "The boy who is waiting: first person",
+     "An outside teller who sees the road: third person",
+     "Zeidy, driving home in traffic: first person"
+    ],
+    "answer": "The boy who is waiting: first person",
+    "proof": [
+     "I sat in the chair by the window and waited for Zeidy's car.",
+     "I had no way to know."
+    ],
+    "pickHint": "Look at the words the teller uses for himself.",
+    "hint": "Find a line where the teller talks about himself. Is he inside the story?",
+    "showWhy": "He says I, and he can't see the corner. He is a boy in the story: first person.",
+    "kind": "review: first person or third person, and what the teller can know (Grade 4)"
+   }
   },
   {
    "type": "watch",
@@ -144,7 +169,22 @@
     ],
     "pickHint": "He does mention the forecast. But whose fault does he SAY it was?",
     "hint": "Find the words where he names whose fault it was.",
-    "kind": "heart: how he sees himself (trap: the forecast)"
+    "kind": "heart: how he sees himself (trap: the forecast)",
+    "twin": {
+     "text": "“We missed the bus,” Shaya said. “The hall clock was slow, but that's no excuse. I kept asking for one more minute. It's my own fault.”",
+     "q": "How does Shaya tell about missing the bus?",
+     "choices": [
+      "He takes the blame himself",
+      "He blames the slow hall clock",
+      "He says it was only bad luck"
+     ],
+     "answer": "He takes the blame himself",
+     "proof": [
+      "I kept asking for one more minute",
+      "It's my own fault"
+     ],
+     "hint": "He does mention the clock. But whose fault does he say it was? Find his own words about that."
+    }
    }
   },
   {
@@ -165,10 +205,25 @@
      "And it wasn't there"
     ],
     "pickHint": "Where do you come up on deck? What did he find when he looked?",
-    "hint": "Find where he was when he looked for the light.",
+    "hint": "Find the spot he stood on when he searched the night for the flash. Then find what he saw.",
     "slot": "spot",
     "fill": "On his boat, in the dark",
-    "kind": "spot"
+    "kind": "spot",
+    "twin": {
+     "text": "“I was up in the bleachers when the scoreboard went blank,” said Zalman. “I turned to check the score. There was nothing but a dark gray square.”",
+     "q": "Where was Zalman when the scoreboard went out, and what did he see?",
+     "choices": [
+      "In the stands, and he saw only a blank board",
+      "Behind the scoreboard, watching it shut off",
+      "In the bleachers, but he never turned to look"
+     ],
+     "answer": "In the stands, and he saw only a blank board",
+     "proof": [
+      "I was up in the bleachers when the scoreboard went blank,",
+      "There was nothing but a dark gray square."
+     ],
+     "hint": "Find the spot he names first. Then find what he saw when he checked."
+    }
    }
   },
   {
@@ -188,11 +243,27 @@
      "trying very hard not to let him see that I was scared too",
      "all of a sudden I didn't know where I was"
     ],
-    "pickHint": "Thirty years sounds calm. Read what happened \"all of a sudden.\"",
+    "pickHint": "Thirty years sounds calm. But read on: what changed for him out there in the dark?",
     "hint": "Find the words where he says he was scared, or lost.",
     "slot": "heart",
     "fill": "Scared, hid it",
-    "kind": "heart (trap: thirty years)"
+    "kind": "heart (trap: thirty years)",
+    "twin": {
+     "text": "“I've given a hundred speeches,” said Mr. Gold. “But when I stood up at my son's bar mitzvah, my hands shook. I could hardly read my own notes. I just hoped nobody noticed.”",
+     "q": "How did Mr. Gold feel when he stood up?",
+     "choices": [
+      "Nervous, and hoping it didn't show",
+      "Calm, after a hundred speeches",
+      "Angry that he had to read from notes"
+     ],
+     "answer": "Nervous, and hoping it didn't show",
+     "proof": [
+      "my hands shook",
+      "I could hardly read my own notes",
+      "I just hoped nobody noticed"
+     ],
+     "hint": "A hundred speeches sounds calm. Read what his body did this time."
+    }
    }
   },
   {
@@ -216,7 +287,22 @@
     "hint": "Find what he figured about the light.",
     "slot": "news",
     "fill": "Thought: dark all night",
-    "kind": "news"
+    "kind": "news",
+    "twin": {
+     "text": "“I sat on the bench after the game and waited,” said Moishe. “I figured everyone had gone home without me. I had no idea my father was out in the lot, fixing a flat tire.”",
+     "q": "What did Moishe NOT know while he waited?",
+     "choices": [
+      "That his father was close by, busy with the car",
+      "That the game was already over",
+      "That he was sitting on the bench alone"
+     ],
+     "answer": "That his father was close by, busy with the car",
+     "proof": [
+      "I had no idea my father was out in the lot, fixing a flat tire",
+      "I figured everyone had gone home without me"
+     ],
+     "hint": "Find what he guessed while he sat. Then find what he did not know."
+    }
    }
   },
   {
@@ -227,18 +313,32 @@
    "ask": {
     "q": "How does the captain make the light coming back sound?",
     "choices": [
-     "Like a huge relief: suddenly he could find his way",
-     "Like a small thing that hardly mattered",
-     "Like a warning to stay away"
+     "A huge relief: at last he could find his way",
+     "A small thing that hardly mattered to him",
+     "A warning to stay far away from the shoal"
     ],
-    "answer": "Like a huge relief: suddenly he could find his way",
+    "answer": "A huge relief: at last he could find his way",
     "proof": [
      "like somebody turned on a light in a dark house",
      "suddenly you can see the furniture again"
     ],
     "pickHint": "A plain fact would be \"The light came on.\" What does he compare it to?",
     "hint": "Find the picture he paints: the dark house.",
-    "kind": "heart: a colored line, not a plain fact"
+    "kind": "heart: a colored line, not a plain fact",
+    "twin": {
+     "text": "“I looked everywhere for my tefillin,” said Shmuel. “Then I saw the blue bag on the shelf. It was like a rock rolled off my chest, and I could breathe again.”",
+     "q": "How does Shmuel make finding his tefillin sound?",
+     "choices": [
+      "Like a great weight was lifted off him",
+      "Like a small thing that hardly mattered",
+      "Like a heavy rock fell on him"
+     ],
+     "answer": "Like a great weight was lifted off him",
+     "proof": [
+      "It was like a rock rolled off my chest, and I could breathe again."
+     ],
+     "hint": "A plain fact would be “I found it.” What does he compare it to?"
+    }
    }
   },
   {
@@ -259,8 +359,61 @@
     ],
     "pickHint": "Think about his spot. Did he watch the lamp being lit, or see it from a mile away?",
     "hint": "Find when he looked at his watch.",
-    "kind": "spot colors a fact (the time)"
+    "kind": "spot colors a fact (the time)",
+    "twin": {
+     "text": "Rebbi wrote in his notebook that the rain began at 2:00. Ari said it began at 2:20. Ari had been inside the gym all afternoon. He saw the rain when he walked out at 2:20.",
+     "q": "How can Rebbi's 2:00 and Ari's 2:20 both be honest?",
+     "choices": [
+      "Ari tells when HE first saw it, after he came out",
+      "Ari made up a time to win the argument",
+      "Rebbi wrote the time wrong in his notebook"
+     ],
+     "answer": "Ari tells when HE first saw it, after he came out",
+     "proof": [
+      "Ari had been inside the gym all afternoon.",
+      "He saw the rain when he walked out at 2:20."
+     ],
+     "hint": "Think about Ari's spot. Where was he when the rain began?"
+    }
    }
+  },
+  {
+   "type": "twins"
+  },
+  {
+   "type": "because",
+   "pic": "core-c45-b5-ch5",
+   "alt": "In a lighthouse room, an old man climbs a spiral stair with a flashlight while four boys watch from below.",
+   "q": "The log says 9:15. Why does the captain say 9:30? Say it with proof.",
+   "answers": [
+    {
+     "t": "He told it from his spot, far out on the bay",
+     "ok": true
+    },
+    {
+     "t": "He made up a time to sound brave",
+     "why": "He says he checked his watch the second he saw it."
+    },
+    {
+     "t": "The lamp was really lit at 9:30",
+     "why": "The log says the backup lamp was lit at 9:15."
+    }
+   ],
+   "proofs": [
+    {
+     "t": "I looked at my watch the second I saw it.",
+     "ok": true,
+     "why": "He timed the moment HE saw it, from far away."
+    },
+    {
+     "t": "I'll never forget that time as long as I live.",
+     "why": "That shows how much it mattered, not why the time is different."
+    },
+    {
+     "t": "9:15 p.m. Backup lamp lit.",
+     "why": "That is the log's time. It does not explain the captain's."
+    }
+   ]
   },
   {
    "type": "solved",
@@ -293,7 +446,21 @@
      "slot": "spot",
      "label": "His spot",
      "icon": "where",
-     "kind": "spot"
+     "kind": "spot",
+     "twin": {
+      "text": "From the back row of the hall, I could see only the tops of hats. Somewhere up front, the chazzan began to sing. I wished I had come early.",
+      "q": "\"I could see only the tops of hats.\" What colors this line most?",
+      "choices": [
+       "His spot",
+       "His news",
+       "His heart"
+      ],
+      "answer": "His spot",
+      "proof": [
+       "From the back row of the hall"
+      ],
+      "hint": "Is it about where he is, what he was told, or how he feels? Find where he is."
+     }
     },
     {
      "q": "Which words show Binyamin's heart, not a plain fact?",
@@ -311,9 +478,27 @@
      "slot": "heart",
      "label": "His heart",
      "icon": "who",
-     "kind": "heart"
+     "kind": "heart",
+     "twin": {
+      "text": "The lights went out in the cave. My knees were shaking. But I told myself to stay still and count to ten, the way my counselor taught us.",
+      "q": "Which words show the teller's heart, not a plain fact?",
+      "choices": [
+       "Afraid, but staying calm",
+       "Bored in the dark cave",
+       "Sure the lights would come right back"
+      ],
+      "answer": "Afraid, but staying calm",
+      "proof": [
+       "My knees were shaking.",
+       "But I told myself to stay still and count to ten, the way my counselor taught us."
+      ],
+      "hint": "What is his body doing? Then, what does he make himself do?"
+     }
     }
    ]
+  },
+  {
+   "type": "twins"
   },
   {
    "type": "check",
@@ -449,6 +634,9 @@
   "g12_independentProof": null,
   "scoredBy": "",
   "scoredVersion": "",
-  "date": ""
+  "date": "",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene with the exact quote (why 9:30, not 9:15), hook cut to 30 words, two hints rewritten so they teach the move without quoting the proof."
+  ]
  }
 }
