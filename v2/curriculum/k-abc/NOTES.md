@@ -118,3 +118,48 @@ Every game is a new kind of play, all mixing Units 1–3:
 "A boy who missed a sound gets that letter again, quietly": the checks of Units 2–3 and Review A save the sounds he missed in his browser (`kabc-weak`); sound bingo calls those first. (When 2.0 has saved progress, this moves there.)
 Review A — first independent review about 3.6. Fixed: the map's help path (after the check, each missed sound gets a big button that opens that letter's meet game again; missed sounds are kept until he gets them right first time); bingo replays the sound in the fix and has a real "three in a row"; the opener plays a sound and he finds its letter among all eight; the check's rhyme is goat/boat (not this week's cat/hat); the chalkboard includes s and the last letter has dots only; the bonus slide is four words for quick readers.
 Review A — second review about 4.2 (every point 4 or 5). Also done: the check adds a first-sound round and reads new words (mat, pan), and after two misses it replays the sounds before showing the answer; rhyme catch's fix says "Not the same end". The bonus slide stays open to every boy for now (2.0 has no saved stars yet); when it does, it opens at 3 stars.
+
+## Painted pictures instead of 3D (Esti 2026-11-27)
+Esti: "i think the pictures should be painted and not 3d theyre very hard to see".
+My choice: every word picture (cat, sock, kite ... 87 in Units 1–4) becomes a painted picture standing in the 3D world, facing the boy.
+The worlds, Mendy and his friends stay as they are. Ordered as B1 (art-requests.md). Until the pictures arrive, the 3D ones stay, so nothing breaks.
+When they arrive: the change goes in from Unit 1 up, so every unit's look link shows painted pictures.
+
+## Unit 4 — g o c k ck e
+Letter worlds (each its own twist): g grapes pop out around the round part and a vine curls down, a little bird visits; o an octopus body goes around, then its arms wave out; c a cat curled up asleep (head at the start, tail at the end, sleepy bubbles); k a tall kite pole with two ribbons and a kite flying from the top; e an egg, with a chick that hatches next to it.
+Sounds (made by the device, no "uh"): g soft voiced back sound, k/c/ck breathy back sound, short o, short e.
+
+Game kinds (none repeats Units 1–3 or Review A without a new twist):
+| Game | Kind |
+|---|---|
+| opener | five gifts: tap a gift, the picture comes out, tap its letter; the chant "Kick, kick, ck at the end" |
+| g-hunt | dig and decide: tap a mound to dig, then basket (g) or back in the hole |
+| o-hunt | draw a line from the octopus; its arm reaches out and hugs the o pictures |
+| c-hunt | peek-a-boo bushes: tap the c pictures while they peek up (timing) |
+| k-hunt | swipe the k kites up into the sky |
+| ksort | three houses c / k / ck: look at the word, take it to its house |
+| e-hunt | mystery eggs: ears only; put the e eggs in the nest and they hatch |
+| slide, slide2 | word slide; ck is one tile (one sound) |
+| fixit | Eli builds words with blocks: high five, or tap the wrong block and drag in the right one |
+| review | rhyme, first sound, read a word, count sounds (sock = 3: ck is one sound) |
+| check | sound → letter (g o e k), read 5 words among look-alikes, one k-sound house |
+
+Choices I made (small, Esti can change):
+- k in the meet says "This one says the same sound as the cat letter!"; in the opener, tapping c for kite is praised, not marked wrong.
+- In the sort, c and k words are sorted by looking at the first letter (the rule for which one comes later in Grade 1).
+- Eli again for "fix it" (Tzvi's pictures were not kept; he can come in a later unit).
+
+## The calm way (Esti 2026-11-27): rebuild with one skill per game
+Esti: "these games need major help! i opened one game and three different skills are being taught and the graphics look terrible".
+The plan and the prompt she approved: doc "Making the K ABC games great". Sample first (the letter p, Unit 2), then wait for her yes.
+- New page `learn.html?l=p&g=hear` and `learn.js`: 2D, painted pictures (order B1), Mendy painted, a calm sky and lawn until the painted backgrounds (order C1) arrive.
+- Five games per letter, one skill each:
+| Game | The one skill | What the boy does |
+|---|---|---|
+| hear | hear the sound at the start of a word | hears a word, thumbs up or down |
+| meet | link the sound to the letter's shape | hears the sound, taps its letter (next to an old letter) |
+| write | form the letter | traces it: on the path, on dots, alone |
+| find | from the letter to the sound to a picture | sees the letter (no sound given), taps the picture that starts with it |
+| read | blend sounds into a word | taps each letter and the arrow; then hears a word and taps it; last, reads one word and taps its picture |
+- Every game: the goal in one line; I do (Mendy); we do (together); you do (5–7 alone, the only rounds that give stars); done.
+- My choices: p is the sample because it is the first letter where all five games work (he knows s, a, t, so there are words to read). The 3D games stay until Esti says yes to the sample; then each unit is rebuilt this way.
