@@ -62,8 +62,13 @@ alone and it tells him if he was right.
     sign. Read-only: he cannot practice or change anything. Rules: `schools`, `schoolCodes`, `isHeadOfClass`.
   - **Build the word** (solo warm-up, part 5): pieces (letter with its nekudah) in order, right to left, one
     look-alike decoy with its clue. Words come from steps he already reads right. Never counts as reading.
-- NEXT: the library room (blueprint step 4): pages he can read, made only from letters and nekudos he has
-  mastered; then tracing roads for ש, ת and the sofis letters.
+- **The library room's page** (blueprint step 4, first version): "Read a page (with a grown-up)" in the Library room.
+  16 words in 4 lines, only kinds of words he already reads right, made only of letters and nekudos he reads right.
+  The grown-up taps any word he slips on; those are saved as wrong (mode 'page') and come back in practice.
+  Right words are not counted (no timing). Code Aleph books and the Kriyah comics come later.
+- Live since 2026-12-15 ~17:40 UTC with accounts, Google sign-in and recording (HoS gave github-deploy the
+  Firebase Admin role, clicked Storage "Get started" and turned on Google).
+- NEXT: tracing roads for ש, ת and the sofis letters; peg review alone (part 5); then the HoS's layout pass.
 
 ## Next steps, in the HoS's order
 1. ~~Clear marking~~ (done) 2. ~~Gap report~~ (done) 4. ~~Game~~ (first version done)

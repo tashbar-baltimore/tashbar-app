@@ -95,6 +95,16 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       ok(await p.evaluate(b=>JSON.stringify(window.__kriah.K.S.items)===b, before), 'building never counts as reading');
       await p.click('.build [data-go=home]'); ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'stopping the build game leaves the sky');
     } else ok(false, 'build the word did not open');
+    // the library room's page: words made only of what he reads right; a slip comes back in practice
+    await p.evaluate(()=>{ const b=document.createElement('button'); b.dataset.go='page'; document.getElementById('app').appendChild(b); b.click(); });
+    await p.waitForSelector('.readpage, .panel h2');
+    if (await p.$('.readpage')) {
+      const n = (await p.$$('.pw')).length; ok(n>=12, 'a page of '+n+' words he can read');
+      const id = await p.getAttribute('.pw >> nth=0', 'data-w'); await p.click('.pw >> nth=0'); ok(!!(await p.$('.pw.slip')), 'the grown-up taps a word he slipped on');
+      await snap('5d-page'); await p.click('#pdone'); await p.waitForSelector('.reward');
+      ok(await p.evaluate(id=>{ const h=window.__kriah.K.S.items[id].h; return h[h.length-1].mode==='page' && !h[h.length-1].ok; }, id), 'the slipped word comes back in practice');
+      await p.click('.reward [data-go=home]');
+    } else ok(/Not yet/.test(await p.textContent('.panel h2')), 'a page waits until he reads enough');
     await p.click('[data-go=today]'); await p.waitForSelector('.big, .teach'); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
     // a mistake in daily practice: fix it now (picture or beats, 3 steps), and it comes back once later

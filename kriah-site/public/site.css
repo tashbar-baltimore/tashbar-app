@@ -267,3 +267,9 @@ ul.flags li{margin:6px 0}
 @keyframes bshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.btile.shake{animation:none;outline:3px solid #b3261e}}
 .build .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}
+
+/* A page to read */
+.readpage .page{background:#fffdf6;border:2px solid #eadfc8;border-radius:16px;padding:18px 12px;margin:14px 0}
+.readpage .page p{margin:6px 0;text-align:center;line-height:1.9}
+.pw{font:500 clamp(30px,5vw,46px) 'Noto Serif Hebrew',serif;background:none;border:0;border-bottom:4px solid transparent;border-radius:6px;padding:0 10px;margin:0 4px;min-height:0;box-shadow:none;color:inherit}
+.pw.slip{border-bottom-color:#b3261e;background:#fdecea}
