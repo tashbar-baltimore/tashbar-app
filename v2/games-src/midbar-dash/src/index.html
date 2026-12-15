@@ -41,6 +41,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#F2B978;font-family:sy
 @media (prefers-reduced-motion:reduce){.m3-camp .m3-new{animation:none}}
 .m3-grid .tlk.tlk-tile{flex-direction:column;gap:6px;min-height:0;padding:10px}
 .m3-wpic{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background-size:cover;background-position:center}
+.m3-wpic{position:relative;background-color:#e9d3a8}
+.m3-wbadge{position:absolute;right:6px;bottom:-14px;width:54px;height:54px;border-radius:50%;background:#FFF6E2;border:3px solid #E8B33A;object-fit:cover;object-position:50% 12%;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.m3-wicon{display:flex;align-items:center;justify-content:center;font-size:30px;font-style:normal}
+.m3-mis{font-weight:800;color:#7A3B00;font-size:15px;line-height:1.2}
+.m3-goal{font-weight:500;color:#5b4a3a;font-size:12.5px;line-height:1.25}
+.m3-grid .tlk.tlk-tile.m3-now{box-shadow:0 0 0 4px #E8B33A,0 6px 18px rgba(232,179,58,.45)}
+.m3-wdone .m3-wbadge{border-color:#3FA34D}
+@media (max-width:600px){.m3-wbadge{width:40px;height:40px;bottom:-6px;right:4px}.m3-wicon{font-size:22px}}
 .m3-big{font-size:clamp(110px,22vw,190px);line-height:1.2;margin:0;color:#3B1F0A;text-shadow:0 0 24px rgba(255,210,120,.9),0 4px 0 rgba(255,255,255,.8)}
 .m3-big.m3-long{font-size:clamp(48px,8vw,84px)}
 .m3-name{margin:0;font-size:clamp(26px,4vw,38px);font-weight:900;color:#92400E}
