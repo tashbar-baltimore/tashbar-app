@@ -676,10 +676,10 @@
           if (r.streak && r.streak % 5 === 0 && H && H.ready && !V.reduce) { var h5 = H, big = r.streak % 10 === 0; h5.kick = h5.S.time + 0.3; h5.kickN = big ? 1.6 : 1;   /* review 5: in 3D a streak gets its moment, when the key lands */
             setTimeout(function () { if (H === h5) hallBurst(h5, h5.cx, h5.cy, big ? 40 : 18); }, 300); }
         } else V.miss = V.t;
-        if (r.ok && r.item && N(r.item).op === 'end') { var jw = keyWord(r), jR = (window.TLGAME.state() || {}).round;   /* review 5 (D1): the ending snaps onto the word: the sentence shows one word (opens), not open -s */
+        if (r.item && N(r.item).op === 'end') { var jw = r.ok ? keyWord(r) : N(r.item).d[1] + String(right(r.item)).replace('-', ''), jR = (window.TLGAME.state() || {}).round;   /* review 5 (D1): the ending snaps onto the word: the sentence shows one word (opens), not open -s */
           var joinCard = function () { var st = window.TLGAME.state(); if (!st || st.round !== jR || jR.item !== r.item) return; var g = document.querySelector('#tlg .tlg-q .tlg-glue'), s = g && g.querySelector('.tlg-in'); if (!s) return;
             var after = '', nd = s.nextSibling; for (; nd; nd = nd.nextSibling) after += nd.textContent; g.textContent = ''; var b = document.createElement('span'); b.className = s.className; b.textContent = jw; g.appendChild(b); g.appendChild(document.createTextNode(after)); };
-          if (jw) { setTimeout(joinCard, 0); setTimeout(joinCard, V.reduce ? 60 : 320); } }   /* again when the key lands: the core may redraw the card meanwhile */
+          if (jw) { setTimeout(joinCard, 0); setTimeout(joinCard, V.reduce ? 60 : 320); if (!r.ok) setTimeout(joinCard, 700); } }   /* review 7: a miss shows the right word joined (filling), not fill -ing */   /* again when the key lands: the core may redraw the card meanwhile */
         twistAnswer(r); hallAnswer(r, api);
         return r.ok && H && H.ready && !V.reduce ? 520 : 0;   /* review 6: the core waits for the key to fly in and turn (0.46 s) before the next lock comes */
       },

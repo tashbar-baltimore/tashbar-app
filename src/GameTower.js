@@ -213,7 +213,7 @@ GT_BANK.R3 = (function () {
 var GT_SPELL = { was: ['wuz', 'wawz'], said: ['siad', 'sayd'], of: ['uv', 'ov'], off: ['awf', 'ooff'], 'for': ['forr', 'foor'], from: ['frum', 'frome'],
   there: ['thare', 'ther'], where: ['whair', 'wher'], what: ['wut', 'whut'], when: ['whenn', 'wenn'], then: ['thenn', 'thun'], they: ['thay', 'thei'],
   want: ['whant', 'wnat'], went: ['whent', 'wint'], were: ['wer', 'whur'], come: ['kum', 'cume'], some: ['somm', 'sume'], one: ['wun', 'wone'],
-  two: ['tuo', 'twoo'], too: ['tooo', 'tuu'], to: ['tu', 'tuh'], who: ['whu', 'whoo'], your: ['yor', 'yur'], have: ['hav', 'haf'],
+  two: ['tuo', 'twoo'], too: ['tooo', 'tuu'], to: ['tu', 'tuh'], who: ['whu', 'hwo'], your: ['yor', 'yur'], have: ['hav', 'haf'],
   very: ['vurry', 'veri'], every: ['evry', 'evrey'], does: ['duz', 'doz'], friend: ['freind', 'frend'], because: ['becuz', 'becawse'], before: ['befor', 'bifore'],
   until: ['untill', 'untel'], under: ['undur', 'unnder'], think: ['thinck', 'thenk'], thank: ['thanck', 'thangk'], wrote: ['wroat', 'wrot'], know: ['kno', 'noe'],
   now: ['nau', 'nouw'], each: ['eetch', 'eatch'], again: ['ugain', 'agian'], many: ['meny', 'manny'], any: ['eny', 'anny'], on: ['onn', 'ahn'],
