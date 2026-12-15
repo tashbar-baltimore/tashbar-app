@@ -587,7 +587,7 @@ const _fin=finish; finish=function(){ const p=P(); if(p&&OB.res&&OB.res.id===p.i
 /* after Show me: the game's level for this rung opens at once as the YOU DO (no extra tap, menu or map); 2 of 3 right is enough to go on
    (fewer plays the lesson's re-teach first); when the round closes he lands on the lesson's Done screen */
 const _finH=finish; finish=function(){ const p=P(), hk=p&&p.ob&&p.ob.half&&p.kind!=='boss'?p.ob.half:''; const out=_finH.apply(this,arguments);
-  try{ const r=A.res; if(hk&&r&&r.id===p.id&&(r.right||0)>=2&&window.TLGAME&&!document.getElementById('tlg')){ r.half=hk;
+  try{ const r=A.res; if(hk&&r&&r.id===p.id&&(r.right||0)>=2&&window.TLGAME&&!document.getElementById('tlg')){ r.half=hk; try{ localStorage.setItem('tl-half-'+p.id,new Date().toDateString()); }catch(e){}   /* C-FLOW step 2: his first half is done today, so today's line now opens the game (ShWork.html listPlan) */
       const ok=TLGAME.open(hk,{from:'lesson',skill:p.id,onClose:function(){ if(A.res===r&&A.view==='result') render(); }}); if(!ok) r.half=''; } }catch(e){ console.warn('OneBite second half',e); }
   return out; }; window.finish=finish;
 document.addEventListener('keydown',e=>{ const p=P(); if(!p||p.ob.stage==='q') return; if(e.key==='Enter'||e.key===' '){ const g=document.querySelector('.ob-foot .ob-go'); if(g&&!g.disabled){ e.preventDefault(); g.click(); } } });

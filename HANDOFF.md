@@ -13,7 +13,9 @@ Owner: https://claude.ai/code/session_012aQwkz9B1hYghUaQ3RKNTm. Branch claude/wo
 ## NEXT (exact)
 1. (done) lesson tests for MATH.OPS L02-L04 still play to mastered.
 2. (done) Open the pull request "Games C-FLOW: the lesson's second half is its game (step 1)".
-3. Step 2: today's list line counts when the round is done (DailyPlan), "Next time" line, 3 rounds then the gap map; tools/game-day.js (a full lesson + game day as a made-up boy); handoff test per live rung (C2).
+3. (done, #1469 merged 2026-12-14) Step 1 is live.
+4. Step 2a (branch claude/work-flow-C-FLOW-2): today's game line opens the LESSON first (its first half); the lesson opens the game after SHOW ME and marks localStorage tl-half-<lesson id> = today; after that the line opens the game. The line already counts when a FULL round is done (GameCore day.f, DailyPlan tdlGameRounds_). Test: tests/lib/shell-work.js 2b.
+5. Step 2b next: "Next time" line on the game's end card for a lesson round; 3 rounds on one rung in a day goes on the teacher's gap map; tools/game-day.js (a full lesson + game day as a made-up boy); a handoff test per live rung (C2).
 
 ## Decided and why
 - 2 of 3 right in Show me is enough to go on to the game (spec: fewer than 2 plays the re-teach first).
