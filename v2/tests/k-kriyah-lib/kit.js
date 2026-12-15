@@ -25,7 +25,7 @@ async function open(browser, { view = 'chromebook', save = null, url = 'index.ht
 /* every game in order, read from the app's own list (v2/app/k-kriyah/units.js) */
 const UNITS_SRC = fs.readFileSync(path.join(APP, 'units.js'), 'utf8');
 const ALL = [...UNITS_SRC.matchAll(/id: '(u\d+g\d+)'[^}]*?kind: '(\w+)'([^}]*)\}/g)].map(m => ({ id: m[1], kind: m[2], bonus: /bonus: true/.test(m[3]), mastery: /mastery: true/.test(m[3]) }));
-function passedBefore(id) { const ids = ALL.map(g => g.id); const games = {}; for (const g of ids) { if (g === id) break; games[g] = { stars: 3, last: 3, plays: 1, days3: ['2026-01-01', '2026-01-02'] }; }   /* two champion days, so the gate after Unit 10 is open */ return { games }; }
+function passedBefore(id) { const ids = ALL.map(g => g.id); const games = {}; for (const g of ids) { if (g === id) break; games[g] = { stars: 3, last: 3, plays: 1 }; } return { games }; }
 /* is the 3D canvas really drawn (not blank)? counts distinct colours in a grid of samples */
 async function canvasColours(pg) {
   return pg.evaluate(() => { const c = document.querySelector('#c'); if (!c) return 0; const g = c.getContext('webgl2') || c.getContext('webgl'); if (!g) return 0;
@@ -53,14 +53,8 @@ module.exports = { ALL, glBrowser, open, passedBefore, canvasColours, startGame,
 
 /* One test for one game: it loads, shows real 3D (not blank), handles a wrong answer kindly, can be won, saves, and opens the next game.
    KK_VIEW=phone plays it at phone size; KK_SHOTS=1 also saves the pictures in v2/screens/k-kriyah/. */
-/* CI runs the kit in parts on separate machines (PART=k/n, tests/run.js): like the lessons, the games are shared out over the parts
-   (every n-th game in ALL starting with the k-th), so each game is still played once per run; with PART unset every game is played. */
-const PART = (() => { const m = /^(\d+)\/(\d+)$/.exec(process.env.PART || ''); const k = m ? +m[1] : 1, n = m ? +m[2] : 1;
-  return k >= 1 && n >= 1 && k <= n ? { k, n } : { k: 1, n: 1 }; })();
-const mine = id => { const i = ALL.findIndex(g => g.id === id); return i < 0 || i % PART.n === PART.k - 1; };
 function gameTest(id, kind, label) {
   return async browser0 => {
-    if (!mine(id)) return { fails: [], oks: [] };   /* played in the other part */
     if (process.env.KK_SHOTS || process.env.KK_SERIAL) return runOne(browser0, id, kind, label);   /* picture runs stay one at a time */
     startPool(browser0); return pool.get((process.env.KK_VIEW || 'chromebook') + ' ' + id) || runOne(browser0, id, kind, label);
   };
@@ -70,7 +64,7 @@ function gameTest(id, kind, label) {
 const pool = new Map(); let pooled = false;
 function startPool(browser0) {
   if (pooled) return; pooled = true;
-  const view = process.env.KK_VIEW || 'chromebook', par = Number(process.env.KK_PAR || 3), games = ALL.filter(g => !g.bonus && mine(g.id)), bonus = ALL.filter(g => g.bonus && mine(g.id)), defer = {};
+  const view = process.env.KK_VIEW || 'chromebook', par = Number(process.env.KK_PAR || 3), games = ALL.filter(g => !g.bonus), bonus = ALL.filter(g => g.bonus), defer = {};
   ALL.forEach(g => pool.set(view + ' ' + g.id, new Promise(r => defer[g.id] = r)));
   const fail = g => e => ({ fails: ['k-kriyah ' + g.id + ': ' + String(e).slice(0, 200)], oks: [] });
   let next = 0, running = 0, done; const finished = new Promise(r => done = r);

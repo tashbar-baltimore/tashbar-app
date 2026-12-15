@@ -60,7 +60,7 @@ export const UNITS = [
     games: [
       { id: 'u6g0', name: 'Avi on the farm', kind: 'story6', icon: 'horse' },
       { id: 'u6g1', name: 'Feel the Shape', kind: 'feel', icon: 'hand' },
-      { id: 'u6g2', name: 'Look-Alike Detective', kind: 'sorter', icon: 'pair', pairs: [['chaf', 'fei'], ['pei', 'fei']] },   /* K clarity: the little tongue is taught on Chaf and Fei (no dots); Kaf's dot sat where Pei's tongue is */
+      { id: 'u6g2', name: 'Look-Alike Detective', kind: 'sorter', icon: 'pair', pairs: [['kaf', 'pei'], ['pei', 'fei']] },
       { id: 'u6g3', name: 'Sound Match', kind: 'soundmatch', icon: 'fish' },
       { id: 'u6g4', name: 'Find the Mistake', kind: 'mistake', icon: 'think' },
       { id: 'u6g5', name: 'Show what you know', kind: 'mastery', icon: 'trophy', mastery: true },
@@ -75,14 +75,14 @@ export const UNITS = [
       { id: 'u7g3', name: 'Sound Match', kind: 'soundmatch', icon: 'fish' },   /* Beis comes back; Kaf is never a stand beside Kuf (both say k): it joins Kuf at the end */
       { id: 'u7g4', name: 'Find the Mistake', kind: 'mistake', icon: 'think' },
       { id: 'u7g5', name: 'Show what you know', kind: 'mastery', icon: 'trophy', mastery: true },
-      { id: 'u7g6', name: 'Review: Look-Alikes', kind: 'sorter', icon: 'pair', review: true, pairs: [['chaf', 'fei'], ['pei', 'fei']] },   /* Unit 6's look-alikes come back */
+      { id: 'u7g6', name: 'Review: Look-Alikes', kind: 'sorter', icon: 'pair', review: true, pairs: [['kaf', 'pei'], ['pei', 'fei']] },   /* Unit 6's look-alikes come back */
       { id: 'u7g7', name: 'Bonus: letter rain', kind: 'bonus', icon: 'rocket', bonus: true },
     ] },
   { n: 8, letters: ['shin', 'sin', 'tav', 'sav'], known: ['alef', 'beis', 'veis', 'gimmel', 'daled', 'hei', 'vov', 'zayin', 'ches', 'tes', 'yud', 'kaf', 'chaf', 'lamed', 'mem', 'nun', 'samech', 'ayin', 'pei', 'fei', 'tzadik', 'kuf', 'reish'],
     games: [   /* the world of Unit 8: a festive shul on Simchas Torah (engine.js buildShul) */
       { id: 'u8g0', name: 'Simchas Torah in shul', kind: 'story8', icon: 'flag', world: { indoor: 'shul' } },
       { id: 'u8g1', name: 'Dot Builder', kind: 'dotbuild', icon: 'dot', world: { indoor: 'shul' } },   /* new: he puts the dot in its place */
-      { id: 'u8g2', name: 'Look-Alike Detective', kind: 'sorter', icon: 'pair', pairs: [['ches', 'tav'], ['hei', 'ches', 'tav']], alsoIn: { tav: 'sav' }, world: { indoor: 'shul' } },   /* K clarity: Suf goes in Tuf's box, and that box's label shows Tuf and Suf side by side, so the foot (not the dot) is the clue */   /* new: three boxes */
+      { id: 'u8g2', name: 'Look-Alike Detective', kind: 'sorter', icon: 'pair', pairs: [['ches', 'tav'], ['hei', 'ches', 'tav']], alsoIn: { tav: 'sav' }, world: { indoor: 'shul' } },   /* new: three boxes */
       { id: 'u8g3', name: 'Alef-Beis Train', kind: 'train', icon: 'train', order: ['tzadik', 'kuf', 'reish', 'shin', 'sin', 'tav', 'sav'], swap: true, world: { indoor: 'shul' } },   /* new: fix Yaakov's mixed-up cars */
       { id: 'u8g4', name: 'Find the Mistake', kind: 'mistake', icon: 'think', world: { indoor: 'shul' } },   /* new: Yaakov says the sound, not the name */
       { id: 'u8g5', name: 'Show what you know', kind: 'mastery', icon: 'trophy', mastery: true },
@@ -99,18 +99,6 @@ export const UNITS = [
       { id: 'u9g5', name: 'Show what you know', kind: 'mastery', icon: 'trophy', mastery: true },
       { id: 'u9g6', name: 'Review: Dot Builder', kind: 'dotbuild', icon: 'dot', review: true, bg: null, world: { indoor: 'shul' } },   /* Unit 8 comes back, in the shul */
       { id: 'u9g7', name: 'Bonus: letter rain', kind: 'bonus', icon: 'rocket', bonus: true },
-    ] },
-  { n: 10, letters: [], gate: true, known: ['alef', 'beis', 'veis', 'gimmel', 'daled', 'hei', 'vov', 'zayin', 'ches', 'tes', 'yud', 'kaf', 'chaf', 'lamed', 'mem', 'nun', 'samech', 'ayin', 'pei', 'fei', 'tzadik', 'kuf', 'reish', 'shin', 'sin', 'tav', 'sav', 'chafsofis', 'memsofis', 'nunsofis', 'feisofis', 'tzadiksofis'],
-    games: [   /* Alef-Beis Champion: no new letters; the whole year, and the gate to the nekudos (3 stars on the check on two different days) */
-      { id: 'u10g0', name: 'Champion Day', kind: 'story10', icon: 'trophy' },
-      { id: 'u10g1', name: 'Look-Alike Lightning', kind: 'sorter', icon: 'pair', cards: 4, pairs: [['beis', 'veis'], ['hei', 'ches'], ['daled', 'reish'], ['gimmel', 'nun'], ['samech', 'memsofis'], ['shin', 'sin']] },   /* new: six pairs, quick */
-      { id: 'u10g2', name: 'Feel the Shape: mixed', kind: 'feel', icon: 'hand', letters: ['tes', 'lamed', 'ayin', 'tzadik'] },   /* the year's trickiest shapes, mixed (moving learners) */
-      { id: 'u10g3', name: 'Sound Match: mixed', kind: 'soundmatch', icon: 'fish', stands: ['beis', 'daled', 'lamed', 'reish'] },   /* pictures from the whole year */
-      { id: 'u10g4', name: 'Sound Hunt', kind: 'hunt', icon: 'glass' },   /* new: he hears only the sound */
-      { id: 'u10g5', name: 'Find the Mistake', kind: 'mistake', icon: 'think' },   /* new: the name AND the sound */
-      { id: 'u10g6', name: 'Champion check', kind: 'mastery', icon: 'trophy', mastery: true },   /* 15 questions; 3 stars on two days opens the nekudos */
-      { id: 'u10g7', name: 'My hard letters', kind: 'practice', icon: 'heart', afterTry: true },   /* new: extra practice of the letters he misses */
-      { id: 'u10g8', name: 'Bonus: the long train', kind: 'train', icon: 'train', bonus: true, clock: true, order: ['lamed', 'mem', 'nun', 'samech', 'ayin', 'pei', 'fei'] },   /* MAP.md: the Alef-Beis Train against a gentle clock (bonus only) */
     ] },
 ];
 /* every game in order, each knowing its unit */
