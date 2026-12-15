@@ -21,11 +21,11 @@ Grade 3, then 4, 5, 6, 7, 8. Inside a grade, the unit order of the 1.0 skill map
 | 9 | est2 | estimate first: is the answer about right? | OPS.L04.03 | built, passes 1366 + 390 |
 | 10 | word3 | solve two-step stories | OPS.L04.09 | built, passes 1366 + 390 |
 | 11 | pat1 | find the rule in a number pattern | ALG.L04.01 | built, passes 1366 + 390 |
+| 12a | frac3e | a fraction names equal parts of a whole (taught first in the unit) | FRAC.L04.02 | built, passes 1366 + 390 |
 | 12 | frac3a | find fractions on a number line | FRAC.L04.01 | built, passes 1366 + 390 |
 | 13 | frac3b | equal fractions cover the same amount | FRAC.L04.03 | built, passes 1366 + 390 |
 | 14 | frac3c | whole numbers as fractions | FRAC.L04.04 | built, passes 1366 + 390 |
 | 15 | frac3d | compare fractions with the same top or bottom | FRAC.L04.05 | built, passes 1366 + 390 |
-| 16 | frac3e | a fraction names equal parts of a whole (unit fractions, review) | FRAC.L04.02 | |
 | 17-21 | meas3a-e | area by counting, area by multiplying, perimeter, elapsed time, liters and grams | MEAS.L04.01-05 | |
 | 22 | geo3 | name four-sided shapes | GEO.L04.01 | |
 | 23 | data3 | read and build scaled graphs | STAT.L04.01 | |

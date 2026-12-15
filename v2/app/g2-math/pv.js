@@ -244,6 +244,7 @@
       case 'fbar': return it.res || '';
       case 'trays': return it.res || '';
       case 'fcmp': return typeof ans === 'string' ? it.a1 + '/' + it.b1 + ' ' + ans + ' ' + it.a2 + '/' + it.b2 + ' does not match the pans.' : '';
+      case 'fcut': return it.res || '';
       case 'group': return typeof ans === 'number' ? 'You filled ' + ans + (ans === 1 ? ' bag' : ' bags') + '.' : '';
       case 'pad': if (it.act === 'upto' && typeof ans === 'number') return ans + ' rows of ' + it.k + ' make ' + ans * it.k + '. We need ' + it.total + '.';
         return it.act && typeof ans === 'number' ? 'That makes ' + ans + '. We need ' + it.n + '.' : '';
@@ -615,6 +616,22 @@
       drawC();
       $$('[data-g]').forEach(function (b) { b.onclick = function () { if (!ready()) { if (!quiet) PV.info('Shade both pans first.'); else { var ok0 = b.dataset.g === want; finish(ok0, b.dataset.g, b, it.why); } return; }
         var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, it.why); }; });
+      return;
+    }
+    if (it.kind === 'fcut') {   /* cut a strip into it.d equal parts (◀ ▶), then shade it.a of them, then Check */
+      var cp = 1, cs = {}, csn = function () { return Object.keys(cs).filter(function (k) { return cs[k] && +k <= cp; }).length; };
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="fbars"><div class="fbrow"><span class="fbl" id="fcl">1</span><div class="fbar mine" id="fcs"></div></div></div>' +
+        '<div class="hopbtns"><button class="trade" data-cu="-1" aria-label="fewer pieces">◀ Fewer</button><button class="trade" data-cu="1" aria-label="more pieces">More ▶</button></div><div class="runline" id="rl"></div>' +
+        '<div style="text-align:right"><button class="trade" id="fck" style="font-size:22px;padding:12px 26px">Check</button></div>');
+      var drawCu = function () { var h = ''; for (var k = 1; k <= cp; k++) h += '<button class="fbp' + (cs[k] ? ' on' : '') + '" data-cs="' + k + '" aria-label="piece ' + k + '"></button>';
+        $('#fcs').innerHTML = h; $('#fcl').textContent = quiet ? '?' : (csn() ? csn() + '/' + cp : String(cp));
+        if (!quiet) $('#rl').innerHTML = cp === it.d ? (csn() ? csn() + ' of ' + cp + ' equal parts' : 'Now shade ' + it.a + '.') : (cp === 1 ? 'One whole piece' : cp + ' equal parts') + '. We need ' + it.d + '.';
+        $$('#fcs [data-cs]').forEach(function (b) { b.onclick = function () { var k = +b.dataset.cs; cs[k] = !cs[k]; STAGE.tone([[480 + k * 35, .03, .05, 'sine']]); drawCu(); }; }); };
+      $$('[data-cu]').forEach(function (b) { b.onclick = function () { cp = Math.max(1, Math.min(12, cp + +b.dataset.cu)); cs = {}; STAGE.tone([[400 + cp * 30, .04, .06, 'sine']]); drawCu(); }; });
+      drawCu();
+      $('#fck').onclick = function () { var g = csn(); if (!g && cp === 1 && !quiet) { PV.info('Cut the strip first.'); return; }
+        var ok = cp === it.d && g === it.a; it.res = ok ? '' : 'You made ' + g + '/' + cp + '. We need ' + it.a + '/' + it.d + '.';
+        finish(ok, g + '/' + cp, $('#fck'), it.why); };
       return;
     }
     if (it.kind === 'group') {   /* equal groups: tap the pile to fill bags of it.g; a full bag closes; count the bags */
