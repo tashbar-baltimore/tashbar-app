@@ -66,9 +66,9 @@ function LocalStore(){
 function CloudStore(F, config){
   const app = F.initializeApp(config, 'kriyah'), auth = F.getAuth(app);
   const fs = config.database ? F.getFirestore(app, config.database) : F.getFirestore(app);
-  const st = config.bucket ? F.getStorage(app, 'gs://' + config.bucket) : F.getStorage(app);
+  const st = config.bucket ? F.getStorage(app, 'gs://' + config.bucket) : null;   // no recordings bucket yet: nothing is recorded
   const TS = () => F.serverTimestamp();
-  if(config.emulator){ F.connectAuthEmulator(auth, 'http://127.0.0.1:9099', {disableWarnings:true}); F.connectFirestoreEmulator(fs, '127.0.0.1', 8085); F.connectStorageEmulator(st, '127.0.0.1', 9199); } // tests only
+  if(config.emulator){ F.connectAuthEmulator(auth, 'http://127.0.0.1:9099', {disableWarnings:true}); F.connectFirestoreEmulator(fs, '127.0.0.1', 8085); if(st) F.connectStorageEmulator(st, '127.0.0.1', 9199); } // tests only
   let me = null, readyP = new Promise(res=>{ const off=F.onAuthStateChanged(auth, u=>{ setMe(u); off(); res(me); }); });
   function setMe(u){ me = u ? {uid:u.uid, name:u.displayName||u.email||'Signed in', email:u.email} : null; }
   F.onAuthStateChanged(auth, setMe);
@@ -85,7 +85,7 @@ function CloudStore(F, config){
   const wrap = f => async (...a) => { try{ return await f(...a); }catch(e){ throw nice(e); } };
   const list = async q => (await F.getDocs(q)).docs.map(row);
   return {
-    mode:'cloud',
+    mode:'cloud', records: !!st,
     ready(){ return readyP; }, user(){ return me; },
     onUser(cb){ F.onAuthStateChanged(auth, u=>{ setMe(u); cb(me); }); },
     signIn: wrap(async (email,pw)=>{ await F.signInWithEmailAndPassword(auth, email.trim(), pw); }),
@@ -117,7 +117,7 @@ function CloudStore(F, config){
     classBoys: wrap(async cid=>{ need(); return list(F.query(col('boys'), F.where('classId','==',cid))); }),
     /* recordings: everyone who signs in agrees. Saved with NO child or account on them:
        only the item, what he should say, and the adult's mark. Nobody can read them back from the app. */
-    addClip: wrap(async c=>{ need(); const ref=F.doc(col('clips')), path='clips/'+ref.id+(c.type==='audio/mp4'?'.m4a':'.webm');
+    addClip: wrap(async c=>{ need(); if(!st) return; const ref=F.doc(col('clips')), path='clips/'+ref.id+(c.type==='audio/mp4'?'.m4a':'.webm');
       await F.uploadBytes(F.ref(st, path), c.blob, {contentType:c.type});
       await F.setDoc(ref, {item:c.item, say:c.say, step:c.step, mark:c.mark||null, ms:c.ms|0, type:c.type, path, at:TS()}); })
   };
