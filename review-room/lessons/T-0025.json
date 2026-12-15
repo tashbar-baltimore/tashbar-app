@@ -4,7 +4,7 @@
  "NOTE": "Story Case, upper-grade form. Skill: first-person and third-person narration, and what each lets the reader know (RL.4.6). He reads two chapters of a real Grade 4 library book that tell one rescue two ways: Chapter 8 in Tzvi Hirsch's own words (\"I\"), Chapter 9 by an outside teller who follows Reb Akiva, the searchers and the camp. Every ask is pick-and-prove: he picks the answer, then taps the story words that prove it. The big idea is not just the pronouns: an \"I\" teller can only tell what he saw, heard and felt, so Chapter 8 ends on a question that only Chapter 9 can answer.",
  "meta": {
   "jobId": "T-0025",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "from1": {
    "lessonId": "READ.LIT.L05.02",
@@ -173,7 +173,7 @@
      "I have never been so happy to be licked in my life"
     ],
     "pickHint": "Who is the dog licking? Who says \"me\"?",
-    "hint": "Tap words where the teller says I or me about himself.",
+    "hint": "Tap two places where the teller says I or me about himself.",
     "kind": "first person: clue words",
     "twin": {
      "text": "The bus stopped short, and my lunch bag flew off the seat. I grabbed for it and missed. Eli laughed so hard he fell into the aisle. I laughed too, even with my sandwich on the floor.",
@@ -211,7 +211,7 @@
      "He probably had been"
     ],
     "pickHint": "Was Tzvi Hirsch on the trail behind the ranger? Then how could he know?",
-    "hint": "Find what Tzvi Hirsch could see right in front of him: how the ranger was breathing.",
+    "hint": "Tap both: what he could see of the ranger, and the word that shows he is guessing.",
     "kind": "first person: guessing from what he sees",
     "twin": {
      "text": "A man ran onto the platform just as the train doors closed. His face was red, and he held his hat in his hand. He had probably run all the way from the parking lot. I felt bad for him.",
@@ -227,7 +227,8 @@
       "He had probably run all the way from the parking lot."
      ],
      "hint": "Where is the teller standing? Find what he could see with his own eyes, right in front of him."
-    }
+    },
+    "proofAll": true
    }
   },
   {
@@ -345,7 +346,7 @@
    "type": "page",
    "pic": "core-c45-b2-ch1",
    "alt": "A counselor and boys on a rocky mountain trail; one boy points at a tall storm cloud.",
-   "text": "Go back with us now to Monday afternoon, to the moment the rain began. This time, we will follow someone else: Reb Akiva.\n\nWhen the rain came down like a wall on Ridge Trail, Reb Akiva did what he always did. He counted. He had left camp with ten boys. He counted again. Eight.\n\nFor a second, Reb Akiva felt as if the ground had dropped out from under him. Then he did what counselors are trained to do. He made himself breathe slowly.",
+   "text": "Go back to Monday afternoon, to the moment the rain began. This time, follow someone else: Reb Akiva.\n\nWhen the rain came down like a wall on Ridge Trail, Reb Akiva did what he always did. He counted. He had left camp with ten boys. He counted again. Eight.\n\nFor a second, Reb Akiva felt as if the ground had dropped out from under him. Then he did what counselors are trained to do. He made himself breathe slowly.",
    "ask": {
     "q": "Chapter 9 starts. Who is telling it now?",
     "choices": [
@@ -355,7 +356,6 @@
     ],
     "answer": "A teller outside the story: third person",
     "proof": [
-     "we will follow someone else: Reb Akiva",
      "He counted",
      "Reb Akiva felt as if the ground had dropped out from under him"
     ],
@@ -382,8 +382,8 @@
   },
   {
    "type": "page",
-   "pic": "core-c45-b2-ch3",
-   "alt": "Two boys crouch on their packs in the pouring rain on a mountain slope, with lightning far away.",
+   "pic": "core-c45-b2-ch1",
+   "alt": "A counselor and boys on a rocky mountain trail; one boy points at a tall storm cloud.",
    "text": "It was Nosson Abergel. He was standing at the back of the line, soaked, with his hood pulled tight.\n\n\"Before the rain,\" Nosson said, \"I saw Tzvi Hirsch's red cap fly off. The wind took it. It went over the edge, on the left side of the trail. Down the steep part.\" He pointed. \"That way. West. I did not see the boys go after it. But I saw the cap.\"",
    "ask": {
     "q": "Now you know something Tzvi Hirsch didn't. How did the searchers know to look west?",
@@ -398,7 +398,7 @@
      "That way. West."
     ],
     "pickHint": "Who saw something before the rain? What did he see?",
-    "hint": "Find what Nosson saw, and which way he pointed.",
+    "hint": "Tap both: what Nosson saw, and which way he pointed.",
     "slot": "outside",
     "fill": "Nosson saw the cap",
     "kind": "third person: shows what the I-teller missed",
@@ -416,13 +416,14 @@
       "He patched the tire and pumped it up."
      ],
      "hint": "Pesach did not see it happen. Find who did the work, and when."
-    }
+    },
+    "proofAll": true
    }
   },
   {
    "type": "page",
-   "pic": "core-c45-b2-ch9",
-   "alt": "At a trailhead, a boy and a counselor lean in to watch a drone screen held by a ranger.",
+   "pic": "raindrops-on-window-glass",
+   "alt": "Raindrops run down a window on a rainy day.",
    "text": "Back at camp, nobody felt like eating supper. Rabbi Weiss gathered the whole camp in the dining room, more than two hundred boys, and they said Tehillim together. Dovid kept looking at the window, where the rain was running down in streams.\n\nUp on the mountain, the searchers spread out across the west slope. It was getting dark. They carried strong flashlights. Every few minutes, the lead searcher flashed his light three times, then three times again.",
    "ask": {
     "q": "What can this outside teller do that Tzvi Hirsch could not?",
@@ -594,7 +595,7 @@
    "alt": "Two boys build a giant arrow of white stones on a bare rock at dawn; an orange poncho lies on a big rock.",
    "picAfter": true,
    "unseen": true,
-   "text": "Avrumi wrote it this way: I set the last stone at the tip of the arrow. My arms ached. I looked at Tzvi Hirsch and hoped he would not run off again.\n\nAn outside teller tells it this way: Avrumi set the last stone at the tip of the arrow. Tzvi Hirsch watched him and made a promise to himself. He would not take one step off this rock until somebody came.",
+   "text": "Avrumi wrote it this way: I set the last stone at the tip of the arrow. My arms ached. I looked at Tzvi Hirsch and hoped he would not run off again. I could not know what he was thinking.\n\nAn outside teller tells it this way: Avrumi set the last stone at the tip of the arrow. Tzvi Hirsch watched him and made a promise to himself. He would not take one step off this rock until somebody came.",
    "asks": [
     {
      "q": "Which telling is in first person?",
@@ -622,7 +623,7 @@
      ],
      "answer": "He can't see inside Tzvi Hirsch",
      "proof": [
-      "hoped he would not run off again"
+      "I could not know what he was thinking."
      ],
      "slot": "hope",
      "label": "Only hopes?",
@@ -668,7 +669,7 @@
     "choices": [
      "Outside teller: third person",
      "Shmuly: first person",
-     "Shmuly, writing the camp news: first person"
+     "Nosson: first person"
     ],
     "answer": "Outside teller: third person",
     "proof": [
@@ -726,7 +727,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene (could Tzvi Hirsch know how they knew?), hook cut to 30 words, wrong choices lengthened and kept to things on each page, three right choices said as conclusions.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: both must-fixes and the quick should-fixes applied (long pages not split)."
   ],
   "wrongAnswers": [],
   "proofCheck": [

@@ -667,21 +667,151 @@
   "why": "Irony, puns and allusions are quick to practice. A short daily round: one line, which trick it is, what it really says, and why the writer said it that way."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "notes": "Fine Grade 8 lesson: irony, pun and allusion each taught with a worked example and a fair because screen, true facts, no Divine Name. Blocking: the last case misses word play, a few proof keys point at fragments or stage directions, and a few wrong choices are silly.",
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Moshe had told him a million times. What does that stretch tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "One issue at a time. Issue can mean one printing of a paper, or a problem. Which meaning fits?",
+    "ok": "yes"
+   },
+   {
+    "q": "Sweet success. Sweet can mean full of sugar, or very nice. Which meaning fits?",
+    "ok": "yes"
+   },
+   {
+    "q": "They listened to the other side, even when it was Eli at a late hour, arguing about a comma. Why add that?",
+    "ok": "no",
+    "note": "[5] 'We learned to listen to the other side,' does not show a friendly tease; the tease is 'arguing about a comma'."
+   },
+   {
+    "q": "Why does Rabbi Weiss mention the same question forty times?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is The Last Edition a clever title for a graduation speech?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is Final Bow a clever name for the camp play?",
+    "ok": "yes"
+   },
+   {
+    "q": "Akiva starts with a newspaper's promise. Where does he take that word?",
+    "ok": "yes"
+   },
+   {
+    "q": "Zeidy starts with winding a clock. Where does he take that idea?",
+    "ok": "yes"
+   },
+   {
+    "q": "Akiva ends with Mr. Gross's words: Good. Now do it better. What do they mean now?",
+    "ok": "no",
+    "note": "[8] 'as we go on to the next chapter:' alone does not show 'keep growing all your life'."
+   },
+   {
+    "q": "The counselor says it again on the last day. What does it mean now?",
+    "ok": "yes"
+   },
+   {
+    "q": "Eli groans that Akiva sounds like his math teacher. Akiva answers that his math teacher is a wise man. What is Akiva doing?",
+    "ok": "no",
+    "note": "[9] '(firm but friendly)' is a stage direction; it does not show Akiva turns the complaint into praise."
+   },
+   {
+    "q": "What is Dov doing when he says thank you?",
+    "ok": "yes"
+   },
+   {
+    "q": "Eli asks, Who borrows a whole drawer? What does he really mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Mendy asks, Who leaves a whole pizza on the bus? What does he really mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "Gavriel says, It is what the dust tells me. Why does he choose tells?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does his brother say the crumbs say it, and not prove it?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Akiva end with Good. Now do it better? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "A Dovid and Golyas match. What does that tell you?",
+    "ok": "no",
+    "note": "[15.0] 'Our small team raced the tallest, fastest runners' alone does not show they beat them."
+   },
+   {
+    "q": "A real Avraham Avinu. What does that tell you about Shimmy?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is the math book joke a pun?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why is the donut joke a pun?",
+    "ok": "yes"
+   },
+   {
+    "q": "Great start to the trip. What does Yoni really mean?",
+    "ok": "yes"
+   },
+   {
+    "q": "The patience of Hillel. What does it say about Rebbi?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Yoni make a joke instead of just saying it is a bad start?",
+    "ok": "yes"
+   },
+   {
+    "q": "One way to make a splash. Why is that word play?",
+    "ok": "yes"
+   },
+   {
+    "q": "Perfect. Just perfect. What does Akiva really mean?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "NOTE: T-0050 is a Grade 8 lesson (meta.grade 8), not Grade 2, so it was judged by the Grade 8 limits (about 250 words a screen, 40-word app lines).",
+   "Last case (scene 17) asks irony, allusion and 'why a joke' but no word-play/pun question, though the 'I can' names word play (Tomorrow has the pun). Add to the check: a pun ask on the same text, e.g. change the text to include 'He said the bus was in a jam, and it was.' ('jam' = traffic and a mess) with 'Why is that word play?'. The last case alone must cover irony, word play and allusion.",
+   "Scene 9: the key proof '(firm but friendly)' is a stage direction, it does not show Akiva turns the complaint into praise. Make the key 'Your math teacher is a wise man.' (and keep '(firm but friendly)' only as a proofAll partner).",
+   "Scene 5: the key proof 'We learned to listen to the other side,' does not show a friendly tease. Make the key 'even when the other side was Eli, at a very late hour, arguing about a comma.' Scene 8: the key fragment 'as we go on to the next chapter:' alone does not show 'keep growing all your life'; use the because screen's sentence 'And to all of us, as we go on to the next chapter: do not just write the story.' Case scene 15 ask 1: 'Our small team raced the tallest, fastest runners in the league.' alone does not show they beat them; make 'and we won by one step.' the key (or a proofAll pair).",
+   "Silly wrong choices (a non-reader can eliminate them): scene 15 ask 2 'Math books can really feel sad...' and 'The book had a torn page.'; its twin 'Donuts can really get tired.' / 'The baker ran out of flour.'; scene 6 twin 'a bow and arrow in camp'; scene 17 ask 3 'He does not see that the bus broke down at all.' / 'He wants to make Rebbi angry.'; Tomorrow ask 2 'He loves ink.'. Replace with true-in-the-text mistakes (for the math joke: 'The math book had too many pages'; for the bus: 'He is truly happy about the trip').",
+   "Kodesh touches for a rebbe (rule 6.4): the allusions Dovid and Golyas (scene 3, case 15), Avraham Avinu (case twin), Hillel (check), the siyum and Rabbi Weiss (scene 5 twin), and the Chanukah party donut joke. A rebbe should say that each allusion is told the way it is taught."
+  ],
+  "shouldFix": [
+   "Scenes 10 and 11 (a rhetorical question; 'the dust tells me') test other moves than the three in the 'I can' (irony, word play, allusion). Keep one, and replace the other with an irony or pun question.",
+   "Scene 11 text ends with Benny holding 'something small' and the bell ringing: the thread is never closed in this lesson. Add one line ('He gave Akiva the second key in the last scene') or cut the Benny lines; they confuse.",
+   "Case scene 15 alt (boys cheer a runner at the finish ribbon) shows the win before he answers the allusion question; add picAfter.",
+   "Scene 5 alt (a boy with a magnifying glass over books) does not match the paragraph about listening and commas."
+  ],
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7 (told him a million times), 10 twins with two twins scenes, a build-the-because scene (why Akiva ends with Good. Now do it better), hook cut to 40 words, wrong choices about things on the page, a second proof for The Last Edition, right choices no longer the longest in most questions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."

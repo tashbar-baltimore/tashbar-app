@@ -3605,7 +3605,7 @@
   "kind": "Story Case",
   "title": "Whose View? Mine, the narrator's, or theirs",
   "from1": "New for 2.0 (1.0 has no Grade 3 point-of-view lesson)",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3619,7 +3619,8 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 2 page (Sam and Ben see the snow in two ways; snowy street picture shown after he answers).",
    "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after the story, and after the new story).",
    "v2: a build-the-because scene before the card is done: did Chaim forget? No, with “I saw this nest on the sidewalk.” as proof.",
-   "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; the hook cut to 20 words."
+   "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; the hook cut to 20 words.",
+   "v3: fresh-review must-fixes applied: watch-me logic fixed and narrator line removed, \"always first\" and Dovid-was-wrong questions now key sentences that prove them, because proof is the ladder line, \"own view\" renamed to what a character thinks, last case and tomorrow now test the reader's own view and the narrator, pictures swapped to fit, one recall question dropped"
   ],
   "kept": [
    "The story's words are unchanged (its paragraphs are split across pages)."
@@ -3752,7 +3753,7 @@
   "kind": "Story Case",
   "title": "Who's Telling? One rescue, two tellers",
   "from1": "READ.LIT.L05.02 “Who's Telling?”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-14",
@@ -3765,7 +3766,8 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (Yehuda thinks his kite will never fly; the clues show it does; kite picture shown after he answers).",
    "v2: every practice question (10) has a twin, a new short text he does alone after two misses; two twins scenes (after Chapter 9, and after the drone-screen case).",
    "v2: a build-the-because scene before the solved screen: could Tzvi Hirsch tell how the searchers knew to look west? No, with his own unanswered question as proof.",
-   "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; three right choices said as conclusions, not the proof words; the hook cut to 30 words."
+   "v2: wrong choices lengthened and kept to things on each page, so the right choice is not the longest; three right choices said as conclusions, not the proof words; the hook cut to 30 words.",
+   "v3: fresh-review must-fixes applied: outside-teller page no longer says \"we\" (no first-person trap), dining-room page picture no longer shows the drone search, Nosson page picture fits, both-sentence proofs say tap both, last-case Avrumi item key shows he cannot see inside Tzvi Hirsch, tomorrow wrong choices differ"
   ],
   "kept": [
    "The same skill and place on the path (Unit 4.6, before What the Narrator Knows).",
@@ -6039,7 +6041,7 @@
   "kind": "Story Case",
   "title": "Literal or Not: words that mean what they say, and words that paint a picture",
   "from1": "READ.VOC.L04.03 “Literal or Not”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-15",
@@ -6054,7 +6056,8 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 2 page (a clue around a new word: famished; cookie picture shown after he answers).",
    "v2: every practice question (9) has a twin, a new short text he does alone after two misses (the howling wind, like the wind, a broken glass, the garden helper, a baseball bat, a face lit up, a flashlight, feeling blue, keep an eye on); two twins scenes (after the book, and after the new case).",
    "v2: a build-the-because scene before the solved screen: was there a real cloud in the workshop, with the dust sentence as proof.",
-   "v2: hook cut to 20 words or fewer; the dust question gets wrong choices about things on the page and a right choice that is not the longest; the heart-jump hint no longer names the feeling."
+   "v2: hook cut to 20 words or fewer; the dust question gets wrong choices about things on the page and a right choice that is not the longest; the heart-jump hint no longer names the feeling.",
+   "v3: fresh-review must-fixes applied: glass twin and heart-jump proofs now truly prove it, breeze key and text fixed, because-wrong choice from the text, a literal item (glue on the top shelf) added to the last case, watch-me clue fixed, alt texts true, case/bat and key questions removed, tip says real words and picture words"
   ],
   "kept": [
    "The same skill and path place (230).",
@@ -6188,7 +6191,7 @@
   "kind": "Story Case",
   "title": "Similes and Metaphors: what picture words mean in a poem",
   "from1": "READ.VOC.L05.06 “As Brave as a Lion”",
-  "version": 2,
+  "version": "3",
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-15",
@@ -6203,7 +6206,8 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 3 page (a frog in his throat: literal or not; classroom picture shown after he answers).",
    "v2: every practice question (9) has a twin, a new short poem or story he does alone after two misses (the hill, a sponge field, rain on the roof, the guarding pine, a line of bikes, dancing papers, a tired street, a cloud bed, soft as silk); two twins scenes (after the poems, and after the hike case).",
    "v2: a build-the-because scene before the solved screen: what the stone friend means, with \"Each stone leans hard against its friend, so none can fall from end to end.\" as proof.",
-   "v2: hook cut to 30 words or fewer; the golden-torch picture shows after he answers; wrong choices about the campfire and the sleepy trees rewritten to be about things in the poem."
+   "v2: hook cut to 30 words or fewer; the golden-torch picture shows after he answers; wrong choices about the campfire and the sleepy trees rewritten to be about things in the poem.",
+   "v3: fresh-review must-fixes applied: torch and sleepy-trees proofs now show the meaning (new poem lines), jelly question rewritten, wrong choices made real, plain-words item added to the last case, tip covers things that act like people, picture fits the flying poem"
   ],
   "kept": [
    "The same skill and path place (309).",
@@ -6337,7 +6341,7 @@
   "kind": "Story Case",
   "title": "Figurative Language: what storm words mean and what they add",
   "from1": "READ.VOC.L06.06 “What the Saying Means”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-15",
@@ -6352,7 +6356,8 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 4 page (the classroom was an oven: what it means; classroom picture shown after he answers).",
    "v2: every practice question (8) has a twin, a new short story he does alone after two misses (slept like a log, a coat like a tent, a cabin that creaks, marching clouds, snow like diamonds, cups that jump, hit the books, a piece of cake); two twins scenes (after the chapter, and after the new-boy case).",
    "v2: a build-the-because scene before the solved screen: what marched adds, with the burst of white spray as proof.",
-   "v2: hook cut to 30 words or fewer; the falling-silver hint no longer quotes its proof; wrong choices rewritten to be about things on the page (crackers and tea, the radio, sleeves too short); right choices no longer the longest in most questions."
+   "v2: hook cut to 30 words or fewer; the falling-silver hint no longer quotes its proof; wrong choices rewritten to be about things on the page (crackers and tea, the radio, sleeves too short); right choices no longer the longest in most questions.",
+   "v3: fresh-review must-fixes applied: roared-like-a-lion now has a proof line, a simile and new idioms (spill the beans, a walk in the park) in the last case, because/tomorrow/flames/drumming wrong choices made real, flames question split to one ask, eat-like-kings proof needs the food and the quote, tip rows split, hook no longer gives away marched"
   ],
   "kept": [
    "The same skill and path place (after READ.VOC.L06.05 Thesaurus Smart).",
@@ -6488,7 +6493,7 @@
   "kind": "Story Case",
   "title": "Word Feelings and Tone: how strong words set the mood",
   "from1": "READ.VOC.L07.06 “The Wind Whispered”",
-  "version": 2,
+  "version": 3,
   "lessonStatus": "DRAFT, not reviewed",
   "gameStatus": "Proposed only (skill pack), not built",
   "ready": "2026-12-15",
@@ -6503,7 +6508,8 @@
    "v2 (15 Dec 2026 audit upgrade): a Quick review from Grade 5 page (the old bus coughed up the hill: what coughed adds; bus picture shown after he answers).",
    "v2: every practice question (10) has a twin, a new short text he does alone after two misses (flour that exploded, a crouching cat, trickling honey, a smashed bridge, smoke like a dirty blanket, a fire that raced, a shul basement flood with Yet, two fire-drill headlines, a shrieking kettle, a sunny morning); two twins scenes (after the article, and after the alarm-clock case).",
    "v2: a build-the-because scene before the solved screen: how the article's tone turns from danger to hope, with the same-fire line as proof.",
-   "v2: the flattened-forests hint no longer quotes its proof; wrong choices rewritten to be about things on the page (a cork rising, the ash cloud, the diggers, Abba's car, Zeidy's tea), one of them real but weaker; right choices no longer the longest in most questions."
+   "v2: the flattened-forests hint no longer quotes its proof; wrong choices rewritten to be about things on the page (a cork rising, the ash cloud, the diggers, Abba's car, Zeidy's tea), one of them real but weaker; right choices no longer the longest in most questions.",
+   "v3: fresh-review must-fixes applied: gray snow, Pompeii, valve-headline and garden proofs now truly prove the answer (valve line added), check has a tone-turn question and a word-swap question, tomorrow has a creepy-versus-peaceful tone, filler and silly wrong choices replaced, unused lava-heat paragraph cut, ooze picture shows after the answer"
   ],
   "kept": [
    "The same skill and path place (after READ.VOC.L07.05 Thrifty or Stingy?).",

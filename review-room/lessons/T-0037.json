@@ -754,21 +754,145 @@
   "why": "Comparing grows with many short pairs: tap what is the same, then what is different, in two little stories."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 3,
+  "g4_clearWords": 2,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "notes": "Good idea and good fair wrong choices on 12, 13, 14 and the cases (a wrong choice that is true of only one text is the right kind of decoy). Blocking: poem lines too long and hard rhyme words, a proof tile that does not prove 'same in both', one ask with two right answers in the last case, and picture problems.",
+  "wrongAnswers": [
+   "Scene 20 (last case) ask 2 'What is different in the two stories?': 'how the challah came out' (big / flat) is marked right, but the baking helper also differs (Abba in Story 1, Zeidy in Story 2), so 'the boy who baked' is also a true difference. Not the only right answer."
+  ],
+  "proofCheck": [
+   {
+    "q": "How does Shmuli feel?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the problem in the story?",
+    "ok": "no",
+    "note": "[5] 'Then the rain came.' alone does not show the problem (they must stop)."
+   },
+   {
+    "q": "What is the problem in the story?",
+    "ok": "no",
+    "note": "[5t] 'Then the snow came.' alone does not show he can't ride."
+   },
+   {
+    "q": "At the very end, how does Eli feel about rain?",
+    "ok": "yes"
+   },
+   {
+    "q": "At the end, how does Meir feel about the dark?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Avi feel about the rain?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Yehuda feel about the snow?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Chaim hold a cloth up?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Tuvia hold his coat over the book?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the SAME in the story and the poem?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the SAME in the story and the poem?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the poem tell that the story does not?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does the poem tell that the story does not?",
+    "ok": "yes"
+   },
+   {
+    "q": "How are the two endings different?",
+    "ok": "yes"
+   },
+   {
+    "q": "How are the two endings different?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the same in the story and the poem? Say it with proof.",
+    "ok": "no",
+    "note": "[16b] 'The rain comes down.' is only in the poem; alone it does not show the same thing is in both."
+   },
+   {
+    "q": "What is the same in both stories?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the same in both stories?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is different in the two stories?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is different in the two stories?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the same in both stories?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is different in the two stories?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is the same in both stories?",
+    "ok": "no",
+    "note": "[nd0] 'It snowed!' alone does not show that Gavi plays in the snow."
+   },
+   {
+    "q": "What is different in the two stories?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 20 (last case): both stories change the helper (Abba / Zeidy) as well as the challah, so ask 2 has two true differences. Make the helper the same in both ('Avi and Abba baked challah' in both) so the only difference is big / flat, and change the third choice to 'what Avi baked'.",
+   "Poem lines are longer than Grade 2 allows (sentences of 8 words or fewer): scene 10 'Drip, drip from the top, we sing the song we know.' (11 words), scene 11 'The Shabbos Street Club sings again with sunshine everywhere!' (9), scene 8 and 9 (9 words), twin 12 (24 words on a screen, limit 20), twin 13 (13-word sentence), twin 14 (11). Break each into lines of 8 words or fewer and keep each screen at 20 words or fewer.",
+   "Hard or unclear words: 'wail' and 'sail' (scene 9 poem and the choice 'to make a sail for a boat'), 'frown' (taught by the question but not in Unit 1), 'decorations' (alt), 'kippah' (alt). Replace 'wail/sail' with a simple rhyme (for example 'cry' / 'dry': 'The fish will get wet!' says Avi with a cry. Chaim holds a cloth up to keep it dry.') and change the choice to 'to hide the fish from Avi'.",
+   "Scene 16 (build it): the right proof tile 'The rain comes down.' is from the poem only, so alone it does not show that something is the SAME in both. Make the right proof two tiles (one from the story, 'Then the rain came.', and one from the poem, 'The rain comes down.') as the master prompt says when two pieces are needed.",
+   "Scene 5: the right answer's proofs 'Then the rain came.' (and twin 'Then the snow came.') alone do not show the problem 'they must stop'. Drop them from the key or make a proofAll pair with '“We must wait,” said Abba.' Wrong choice 'The drip, drip, drip is much too loud' is silly; use 'Eli does not like the rain' (true in the text but not the problem).",
+   "Pictures: scene 5 alt shows the boys running in the rain, which contradicts the text ('We must wait'); scene 7 alt (Eli laughs as a drop splashes him) gives away the answer 'he likes it now' (not picAfter); scene 14 alt shows the story ending (a drop on Eli) for a question about both endings. Fix scene 5 alt (they stand under the porch roof), add picAfter to 7, make scene 14 alt a neutral picture.",
+   "Scene 2 (review): the right choice 'He can't find his bunny' uses the fact that Hop is a bunny, which this text never says. Change to 'He can't find Hop' / 'He can't find his pet'.",
+   "Tomorrow ask 1 'What is the same in both stories?': the only proof 'It snowed!' does not show that Gavi plays in the snow. Use 'Gavi made a snowman.' / 'Gavi made a fort.' (any one shows he plays).",
+   "Scene 12: the right choice 'In both, it gets wet.' has no clear 'it'. Say 'In both, the rain comes down.'",
+   "Kodesh and halacha touches for a rebbe (rule 6.4): eating and sitting in a sukkah when it rains and a drop falls in (scene 7), waiting for the rain to stop before putting up the chain, the Sukkos setting. A rebbe should say if the boys may be shown eating in the sukkah while it drips; if not, change to 'They sat in the sukkah. Drip! ...' after the rain stops."
+  ],
+  "shouldFix": [
+   "Scene 9-10 poem: the fish and 'Dovid holds his bowl tight' appear from nowhere (no fish in the story); say 'The fish are in a bowl' or drop the fish.",
+   "Scene 4, 6 are find-the-word (who made the chain; what do they see), fine as warm-ups but the 2-per-lesson limit is reached; keep the rest as reasoning questions.",
+   "The story and the poem share few things; the 'same' answers are vague ('it gets wet'). Make the poem repeat 'the rain came' and 'Eli' to be a fair side-by-side.",
+   "Scene 12 twin text has 24 words on one screen (limit 20)."
+  ],
   "fixedAfterScoring": [
    "15 Dec 2026 (v2): every page cut to at most 20 words and 8 a sentence, in simple words. The poem is rewritten in short lines that still rhyme (down/frown, wail/sail, know/go, chair/everywhere), over four pages.",
    "v2: three new side-by-side pages put the story's words and the poem's words on one screen, so each compare ask is provable from its own page (same; poem only; the endings).",

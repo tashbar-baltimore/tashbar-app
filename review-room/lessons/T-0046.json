@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 4. Strand 7 'Words and language', step 3. He reads three whole library poems and fills a picture-words file: the sun as a golden torch, cables like fishing line, flames that dance. He tells simile from metaphor from plain words and proves what each means with the poem's words. Watch me shows 1.0's Erev Shabbos lines once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0046",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "4",
@@ -89,6 +89,10 @@
     {
      "slot": "who",
      "say": "Ask what the two things share. That is what it means. Prove it with the poem."
+    },
+    {
+     "slot": "who",
+     "say": "A thing that acts like a person (a friend, a dancer) is picture words too. Ask what it really does."
     }
    ],
    "button": "Show me",
@@ -169,22 +173,22 @@
   },
   {
    "type": "page",
-   "pic": "core-t-boss-gate",
-   "alt": "Golden sunlight shines through a stone gate at the top of a mountain path, with clouds below.",
-   "text": "I’d wave to Zeidy on his porch.\nI’d see the sun, a golden torch.\nI’d fly so high, I’d fly so far,\nI’d almost touch the evening star.",
+   "pic": "small-plane-among-clouds",
+   "alt": "A small plane flying among big white clouds.",
+   "text": "I’d wave to Zeidy on his porch.\nI’d see the sun, a golden torch.\nIt lights the sky and burns so bright,\nand warms my face with golden light.\nI’d fly so high, I’d fly so far,\nI’d almost touch the evening star.",
    "ask": {
     "q": "The boy calls the sun a golden torch. What does that picture tell you?",
     "choices": [
-     "It is bright and burning, like a flame.",
+     "It shines strongly and is hot, like a flame.",
      "It is made of real gold.",
      "It is small and cold."
     ],
-    "answer": "It is bright and burning, like a flame.",
+    "answer": "It shines strongly and is hot, like a flame.",
     "proof": [
-     "the sun, a golden torch."
+     "It lights the sky and burns so bright,"
     ],
-    "pickHint": "What does a torch do? It burns and gives light. The poem says the sun IS one.",
-    "hint": "Tap the words that call the sun something else.",
+    "pickHint": "A torch gives light. Read the next line to see what the sun does.",
+    "hint": "Tap the line that tells what the sun does in the sky.",
     "slot": "torch",
     "fill": "bright, burning",
     "twin": {
@@ -192,7 +196,7 @@
      "q": "The poem calls the field a sponge. What does that picture tell you?",
      "choices": [
       "It was soaked and soft.",
-      "It was a real yellow sponge.",
+      "It was a real sponge.",
       "It was dry and hard."
      ],
      "answer": "It was soaked and soft.",
@@ -202,8 +206,7 @@
      ],
      "hint": "What does a sponge do with water? Read what the boots did."
     }
-   },
-   "picAfter": true
+   }
   },
   {
    "type": "page",
@@ -249,7 +252,7 @@
     "choices": [
      "The stones hold each other up.",
      "The stones talk and play together.",
-     "The stones fall into the river."
+     "The stones fall into the stream."
     ],
     "answer": "The stones hold each other up.",
     "proof": [
@@ -350,21 +353,21 @@
    "type": "page",
    "pic": "crescent-moon-twilight-trees",
    "alt": "The moon and a few stars in the evening sky above dark, still trees.",
-   "text": "We sing a niggun, soft and low,\nthat rises with the embers’ glow.\nIt floats above the sleepy trees,\nand drifts across the lake with ease.\n\nAt last the fire is ash and gray.\nWe walk to bunks along the way,\nour flashlights wobbling, one by one,\nand sleep, and dream of morning sun.",
+   "text": "We sing a niggun, soft and low,\nthat rises with the embers’ glow.\nIt floats above the sleepy trees,\nand drifts across the lake with ease.\nNot one leaf moves. The night is still.\n\nAt last the fire is ash and gray.\nWe walk to bunks along the way,\nour flashlights wobbling, one by one,\nand sleep, and dream of morning sun.",
    "ask": {
     "q": "It floats above the sleepy trees. Can trees really be sleepy?",
     "choices": [
-     "No. It is night, and the trees are quiet and still like they are asleep",
-     "Yes. The trees fall asleep like the boys.",
-     "No. The trees are on fire."
+     "No. The trees are quiet at night.",
+     "Yes. The trees go to sleep when the boys do.",
+     "No. The trees are swaying in the wind."
     ],
-    "answer": "No. It is night, and the trees are quiet and still like they are asleep",
+    "answer": "No. The trees are quiet at night.",
     "proof": [
-     "It floats above the sleepy trees,",
-     "and sleep, and dream of morning sun."
+     "The night is still.",
+     "Not one leaf moves."
     ],
-    "pickHint": "What time is it in the poem? What is everyone about to do?",
-    "hint": "Tap the sleepy trees, or what the boys do at the end.",
+    "pickHint": "Trees cannot sleep. Read the new lines. Is anything moving?",
+    "hint": "Tap the line that says whether anything is moving.",
     "twin": {
      "text": "The snow came down on Shabbos night.\nThe tired street lay still and white.\nNo car went by, no boy, no sound.",
      "q": "The poem calls the street tired. Can a street really be tired?",
@@ -431,21 +434,21 @@
    "title": "New story: The long hike",
    "pic": "forest-hiking-path-leaves",
    "alt": "A hiking path covered in fallen leaves, winding through a forest.",
-   "text": "After the long hike, Dovid’s legs were jelly. He sat down on a rock by the trail. His brother came back from the stream. His hands were as cold as ice.",
+   "text": "After the long hike, Dovid’s legs were jelly. They could not hold him up. He sat down on a rock by the trail. His brother came back from the stream. His hands were as cold as ice.",
    "asks": [
     {
      "q": "Dovid’s legs were jelly. What does that mean?",
      "choices": [
-      "tired and wobbly",
-      "turned into a snack",
-      "strong and fast"
+      "tired and weak",
+      "hurt by a fall",
+      "strong from the long hike"
      ],
-     "answer": "tired and wobbly",
+     "answer": "tired and weak",
      "proof": [
-      "He sat down on a rock by the trail."
+      "They could not hold him up."
      ],
-     "pickHint": "Can legs turn into jelly? How does jelly move? Read what Dovid did next.",
-     "hint": "Tap what Dovid did right after the hike.",
+     "pickHint": "Can legs turn into jelly? How does jelly hold up? Read the next line.",
+     "hint": "Tap what Dovid’s legs could not do.",
      "slot": "jelly",
      "icon": "what",
      "label": "legs were jelly:",
@@ -455,7 +458,7 @@
       "choices": [
        "soft and comfy",
        "high in the sky",
-       "hard and bumpy"
+       "It was too hot to sleep in."
       ],
       "answer": "soft and comfy",
       "proof": [
@@ -553,6 +556,21 @@
      "slot": "kind2",
      "icon": "who",
      "label": "hot as fire:"
+    },
+    {
+     "q": "Which kind is “Zeidy blew on every spoonful”?",
+     "choices": [
+      "plain words",
+      "a simile",
+      "a metaphor"
+     ],
+     "answer": "plain words",
+     "proof": [
+      "Zeidy blew on every spoonful."
+     ],
+     "slot": "spoon",
+     "icon": "who",
+     "label": "blew on soup:"
     }
    ]
   },
@@ -643,7 +661,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, the golden-torch picture shown after he answers, wrong choices about things on the page.",
-   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
   ],
   "wrongAnswers": [],
   "proofCheck": [

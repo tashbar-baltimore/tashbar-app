@@ -701,21 +701,162 @@
   "why": "Word choice and sound come back in every poem and article. A short daily round: one line, what stands out (a stretch, a strong word, a repeated sound), and what it does to the meaning or the tone."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 3,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 3,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
+  "notes": "Strong Grade 7 lesson: a true article, a poem, and the move 'why this word, what does it do' with fair twins and a clear because screen. Facts match the real Johnstown flood. Blocking: incomplete proof keys, silly wrong choices that let a non-reader win, and a check that never asks about tone.",
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Shimmy strutted into class. What feeling does strutted give?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer call it a wall of water, and not a lot of water?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer say a white wall, and not a lot of snow?",
+    "ok": "yes"
+   },
+   {
+    "q": "Their repairs were done with mud, rocks and straw. What do those words make you think of the dam?",
+    "ok": "no",
+    "note": "[5] 'People in the valley worried about the dam for years.' alone shows danger, not that the repairs were weak or careless."
+   },
+   {
+    "q": "The roof was fixed with tape and a plastic bag. What do those words make you think?",
+    "ok": "yes"
+   },
+   {
+    "q": "Workers dug frantically. What does frantically add?",
+    "ok": "yes"
+   },
+   {
+    "q": "Aryeh ran frantically. What does frantically add?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer pile up a long list of what the water carried?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer list so many things?",
+    "ok": "yes"
+   },
+   {
+    "q": "Families who had lost everything chose to stay. Why chose, and not had to?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why chose to come, and not had to come?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the poet say the river took the bridge, and not flooded it?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer say the wind took the hat?",
+    "ok": "yes"
+   },
+   {
+    "q": "We scraped. We hauled. We sorted. What does starting with We, again and again, add?",
+    "ok": "no",
+    "note": "[10] 'A boy I’d never spoken to began to work with me.' shows together, not the steady beat of the repeated We."
+   },
+   {
+    "q": "What does starting with We, again and again, add?",
+    "ok": "no",
+    "note": "[10t] 'The whole class came to help.' shows teamwork, not the repeated We beat."
+   },
+   {
+    "q": "The hands that reach, the hands that hold, the hands that help. What do the repeated words and h sounds do?",
+    "ok": "yes"
+   },
+   {
+    "q": "Boom, boom, boom and stamp, stamp, stamp. What do the repeated words do?",
+    "ok": "yes"
+   },
+   {
+    "q": "The poem ends: It's you. What tone does this short ending set?",
+    "ok": "yes"
+   },
+   {
+    "q": "The story ends with one word: Home. What tone does it set?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does the writer want you to see the club’s repairs to the dam? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "His backpack weighed a ton. What does that stretch tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "Ari waited forever. What does that stretch tell you?",
+    "ok": "yes"
+   },
+   {
+    "q": "Step, step, stop. Why say those sounds again?",
+    "ok": "yes"
+   },
+   {
+    "q": "Tick, tock, tick, tock. Why say those sounds again?",
+    "ok": "yes"
+   },
+   {
+    "q": "The hall was a sea of smiles. What does that show?",
+    "ok": "no",
+    "note": "[18.0] 'Then the whole room sang,' alone does not show happy faces filled the hall."
+   },
+   {
+    "q": "Word by word by word. What does the repeated word do?",
+    "ok": "yes"
+   },
+   {
+    "q": "Until the windows shook. What is that, and what does it add?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does the writer say the bus crawled?",
+    "ok": "yes"
+   },
+   {
+    "q": "We’ll get there next year. What is it, and why say it?",
+    "ok": "no",
+    "note": "[nd1] 'Shmuel sighed.' alone does not show a stretch or an endless ride."
+   }
+  ],
+  "mustFix": [
+   "NOTE: T-0049 is a Grade 7 lesson (meta.grade 7), not Grade 2, so it was judged by the Grade 7 limits (about 200 words a screen, 40-word app lines), not the Grade 2 limits.",
+   "Proof keys are incomplete (master prompt 2.4: list every sentence that truly proves the answer). Scene 4: add the first sentence ('On the afternoon of May 31, 1889, a wall of water as tall as a three-story building rushed down a narrow valley...'), it is the best proof of 'tall and solid'. Scene 5: add 'Their repairs were done cheaply, with mud, rocks and straw instead of careful engineering.' (it is the sentence about the repairs). Scene 6: add 'The lake rose fast.' and 'but the screens were clogged with branches.' Scene 10: add 'We scraped the floors. We hauled the wood. We sorted what was found.' (the repeated We lines are the real evidence for the beat). Scene 12: add 'It’s you.' and, in its twin, the word line 'Home.'. A boy who taps the true proof is now marked wrong.",
+   "Scene 5 and its twin: a boy who did not read can answer from the question alone ('mud, rocks and straw' makes 'weak and careless' obvious) because the wrong choices are silly ('Cozy and natural, a good home for the club’s fish', 'The roof was strong and well made', 'The landlord was a careful builder'). Add a real mistake from the text, e.g. 'Safe enough: few people believed it would break' (text: 'Few believed it really would.') and 'Old but fine: it held the lake for years'. Same for scene 6 ('Happily: they wanted to free the club’s fish'), scene 7 ('Only a few small things were lost, like some wire'), scene 18 ask 1 ('flooded with water from the rain'), Tomorrow ask 2 ('A promise from the driver').",
+   "Scene 10 (and its twin): the key proof 'A boy I’d never spoken to began to work with me.' shows 'together', not the steady beat of the repeated We. Make the key the We lines (see above), or make the proof pair proofAll: one We line plus the boy line.",
+   "Scene 5: the key proof 'People in the valley worried about the dam for years.' alone does not show the repairs were weak and careless (it shows danger). Replace it with 'Their repairs were done cheaply, with mud, rocks and straw instead of careful engineering.'",
+   "Last case (scene 18) and Tomorrow ask no question about TONE or the sound beat (the 'I can' says 'meaning and tone' and 'repeated sounds'). Add to the check: 'What tone does \"louder and louder and louder\" give?' (Joyful and excited / Angry / Sad) with the proof 'Then the whole room sang, louder and louder and louder'.",
+   "Scene 18 ask 1: the proof 'Then the whole room sang,' does not show happy faces filled the hall; use 'At the siyum, the hall was a sea of smiles.' (it is the phrase the question quotes) and 'Then the whole room sang, louder and louder and louder'. Tomorrow ask 2: 'Shmuel sighed.' alone does not show a stretch or an endless ride; use 'We’ll get there next year,' said Shmuel with 'waited, and waited, and waited.' as a proofAll pair.",
+   "Kodesh touch for a rebbe: scene 12 twin says the men 'hung the new mezuzah' in the shul. A shul is generally exempt from a mezuzah, so check with a rebbe or change it to 'hung the new curtain for the Aron'. Also list: siyum (scene 8 twin, check), Lag BaOmer (scene 11 twin)."
+  ],
+  "shouldFix": [
+   "Spelling: the poem says 'Zaidy', every other place says 'Zeidy'. Pick one.",
+   "Scene 9 alt (a man and a boy on a porch looking at fallen branches after a storm) does not match a flood poem about a river and a bridge; use a picture of a swollen river under a bridge.",
+   "Scene 4 wrong choice 'The water stood still in the narrow valley, like a wall' is a good tempting mistake; keep it, but also remove the sentence 'tall and solid' from the right choice and say it as a conclusion ('It could not be stopped.').",
+   "The right choice is often the longest in scenes 9, 10, 12 twins; shorten it or lengthen the wrong ones."
+  ],
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 6 (Shimmy strutted), 11 twins with two twins scenes, a build-the-because scene (how the writer wants you to see the repairs), three hints that no longer quote their proofs, wrong choices about things on the page, right choices no longer the longest in most questions."
   ]

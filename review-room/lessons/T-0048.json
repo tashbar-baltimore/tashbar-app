@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 6. Strand 7 'Words and language', step 5. He reads the whole library article When Mountains Breathe Fire (The Beacon's volcano article), in its own words, and fills a word-feelings file: magma that waits, lava that oozes, volcanoes that give. New for Grade 6: a word's feeling (connotation) and how the strong words set the tone, and where the tone turns. Watch me shows 1.0's own lines once (the breeze whispered, the wind howled, the stairs groaned). Then a new story with help, and a last story alone.",
  "meta": {
   "jobId": "T-0048",
-  "version": 2,
+  "version": 3,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "6",
@@ -69,7 +69,7 @@
    "pic": "volcano-lava-fountain",
    "alt": "A volcano shoots fiery orange rock into the air while a white cloud rises.",
    "title": "One word, a whole feeling",
-   "say": "Two words can mean almost the same thing and feel very different. Lava can ooze, or it can explode. Read The Beacon’s volcano article. Find how its strong words set the tone.",
+   "say": "Two words can mean almost the same thing and feel very different. Read The Beacon’s volcano article. Find how its strong words set the tone.",
    "button": "Open the article"
   },
   {
@@ -227,7 +227,7 @@
     "choices": [
      "Ooze feels slow and gentle.",
      "Ooze feels sudden and loud.",
-     "They feel the same."
+     "Ooze feels slow, but it is just as scary."
     ],
     "answer": "Ooze feels slow and gentle.",
     "proof": [
@@ -244,7 +244,7 @@
      "choices": [
       "Trickled feels slow and gentle.",
       "Trickled feels sudden and messy.",
-      "They feel the same."
+      "Trickled feels slow, but it is just as messy."
      ],
      "answer": "Trickled feels slow and gentle.",
      "proof": [
@@ -252,7 +252,8 @@
      ],
      "hint": "Think of a splash. Now read how fast the honey moved, and how it landed."
     }
-   }
+   },
+   "picAfter": true
   },
   {
    "type": "page",
@@ -262,11 +263,11 @@
    "ask": {
     "q": "The blast flattened forests for miles. Why flattened, and not hurt?",
     "choices": [
-     "Every tree was knocked flat. It shows huge power.",
+     "Whole forests were knocked flat. It shows huge power.",
      "A few trees were bent, but most of the forest was fine.",
      "The cloud of ash hid the trees, so they looked flat."
     ],
-    "answer": "Every tree was knocked flat. It shows huge power.",
+    "answer": "Whole forests were knocked flat. It shows huge power.",
     "proof": [
      "blew off the whole top of the mountain.",
      "The blast flattened forests for miles,"
@@ -293,20 +294,20 @@
    "type": "page",
    "pic": "volcano-ash-plume-above-clouds",
    "alt": "A volcano peak above the clouds with a dark cloud of ash rising from the top.",
-   "text": "A volcano can send out more than lava. It can throw out chunks of rock called volcanic bombs, pour out poisonous gases, and spread clouds of ash that block the sun and fall like gray snow on towns far away. Pilots must steer their planes around ash clouds, because ash can stop a jet engine.\n\nLava is very hot when it leaves the vent, often about 1,100 to 1,200 degrees Celsius. As it flows, it cools. By about 700 degrees, most lava has stiffened and stops flowing. Then it hardens into new rock. Every eruption adds new land to the earth.",
+   "text": "A volcano can send out more than lava. It can throw out chunks of rock called volcanic bombs, pour out poisonous gases, and spread clouds of ash that block the sun and fall like gray snow on towns far away. Pilots must steer their planes around ash clouds, because ash can stop a jet engine.",
    "ask": {
     "q": "Ash falls like gray snow on towns. What mood does gray snow give?",
     "choices": [
-     "Quiet and gloomy: soft like snow, but dark.",
+     "Gloomy: the ash blocks the sun.",
      "Cold and fresh, like a clean winter morning.",
      "Loud and fast, like the bombs it throws out."
     ],
-    "answer": "Quiet and gloomy: soft like snow, but dark.",
+    "answer": "Gloomy: the ash blocks the sun.",
     "proof": [
-     "block the sun"
+     "It can throw out chunks of rock called volcanic bombs, pour out poisonous gases, and spread clouds of ash that block the sun and fall like gray snow on towns far away."
     ],
-    "pickHint": "Think of snow falling on a town. Now think of the color gray. Read what the ash does to the sky.",
-    "hint": "Tap what the ash clouds do to the sun.",
+    "pickHint": "Think of the color gray. Then read what the ash does to the sun.",
+    "hint": "Tap the line that tells what the ash does to the sun and the towns.",
     "twin": {
      "text": "Smoke from the fire drifted over the town. It hung like a dirty blanket over the roofs. No one could see the stars that night.",
      "q": "Smoke hung like a dirty blanket. What mood does that give?",
@@ -337,11 +338,10 @@
     ],
     "answer": "Fast and frightening: a whole town gone in a day.",
     "proof": [
-     "loaves of bread burned black, just as they were on the day of the eruption.",
-     "in a single day."
+     "Hot ash and gas raced down its sides and buried the Roman town of Pompeii in a single day."
     ],
     "pickHint": "Raced is fast. Buried is dark. Read what the diggers found, just as it was that day.",
-    "hint": "Tap what the diggers found, or how long it took.",
+    "hint": "Tap the line that tells how fast the ash came and what it did to the town.",
     "twin": {
      "text": "The fire raced through the dry hills. In one night it swallowed three barns. By sunrise, only black ground was left.",
      "q": "What tone do raced and swallowed set?",
@@ -400,7 +400,7 @@
    "type": "page",
    "pic": "volcano-inside-drawing",
    "alt": "A drawing of a volcano cut open, with red melted rock rising from a pocket deep below to the top.",
-   "text": "From deepest to highest, a volcano has the magma chamber far below, then the vent, then the crater at the top, and above it all, the ash cloud of an eruption.\n\nScientists who study volcanoes are called volcanologists. They measure small earthquakes, gases and even tiny bulges in the ground to warn people before an eruption. Many lives have been saved by their warnings.\n\nBenny Okafor-Levine wrote the headline for Eli’s article: “The Earth Has a Pressure Valve.” Akiva liked it. “And next time,” he told Eli, “do the seltzer experiment outside.”",
+   "text": "From deepest to highest, a volcano has the magma chamber far below, then the vent, then the crater at the top, and above it all, the ash cloud of an eruption.\n\nScientists who study volcanoes are called volcanologists. They measure small earthquakes, gases and even tiny bulges in the ground to warn people before an eruption. Many lives have been saved by their warnings. A volcano works like a valve, and an eruption lets the pressure out.\n\nBenny Okafor-Levine wrote the headline for Eli’s article: “The Earth Has a Pressure Valve.” Akiva liked it. “And next time,” he told Eli, “do the seltzer experiment outside.”",
    "ask": {
     "q": "Mountains Breathe Fire, or The Earth Has a Pressure Valve. How does Benny’s headline feel different?",
     "choices": [
@@ -410,11 +410,15 @@
     ],
     "answer": "Calmer: a valve lets pressure out safely.",
     "proof": [
-     "Many lives have been saved by their warnings.",
-     "to warn people before an eruption"
+     [
+      "A volcano works like a valve, and an eruption lets the pressure out."
+     ],
+     [
+      "Many lives have been saved by their warnings."
+     ]
     ],
-    "pickHint": "Breathe fire sounds like a dragon. A valve is a safe part of a machine. Read how scientists keep people safe.",
-    "hint": "Tap the line that shows people can be kept safe.",
+    "pickHint": "Breathe fire sounds like a dragon. A valve is a safe part of a machine. Read what a valve does here, and how people stay safe.",
+    "hint": "Tap what the valve does, and the line about people staying safe.",
     "twin": {
      "text": "Two boys wrote a headline about the school fire drill. Ari wrote: “Panic in the Halls!” Gavriel wrote: “Fire Drill Goes Smoothly.” Every boy was outside in three minutes.",
      "q": "How does Gavriel’s headline feel different from Ari’s?",
@@ -428,7 +432,8 @@
       "Every boy was outside in three minutes."
      ],
      "hint": "Panic is a scary word. Read how the drill really went."
-    }
+    },
+    "proofAll": true
    }
   },
   {
@@ -464,8 +469,8 @@
      "why": "That is the danger part, before the turn."
     },
     {
-     "t": "Lava is very hot when it leaves the vent, often about 1,100 to 1,200 degrees Celsius.",
-     "why": "That is a fact about heat. It does not show a turn."
+     "t": "They measure small earthquakes, gases and even tiny bulges in the ground to warn people before an eruption.",
+     "why": "That tells how scientists watch a volcano. It does not show a turn."
     }
    ]
   },
@@ -504,7 +509,7 @@
       "q": "Why does the writer say the kettle shrieked, not whistled?",
       "choices": [
        "It was sharp and loud, and it startled Bentzy.",
-       "The kettle was hurt and crying.",
+       "It was a happy sound that made Bentzy smile.",
        "It whistled softly and sweetly."
       ],
       "answer": "It was sharp and loud, and it startled Bentzy.",
@@ -557,18 +562,18 @@
    "pic": "tomato-plant-red-and-orange",
    "alt": "Red and orange tomatoes growing on a green plant.",
    "picAfter": true,
-   "text": "After the long, hot week, the clouds finally opened. Zeidy’s thirsty garden drank the rain. In the morning, the sun smiled on the wet tomatoes. The plants stood tall again. Zeidy came out with his cup of tea and laughed. “Look,” he said. “Everything is saying thank you.”",
+   "text": "After the long, hot week, the clouds finally opened. Zeidy’s thirsty garden drank the rain. In the morning, the sun smiled on the wet tomatoes. The plants stood tall again. Zeidy came out with his cup of tea and laughed. But then he saw his old fence. The storm had knocked it flat. He sighed and went to find a hammer.",
    "asks": [
     {
      "q": "Why does the writer say the garden drank the rain?",
      "choices": [
-      "The dry ground soaked up the water fast.",
-      "Zeidy watered the garden from his cup of tea.",
+      "The dry garden took in the water.",
+      "The rain was so heavy it hurt the garden.",
       "The rain fell lightly and soon dried up."
      ],
-     "answer": "The dry ground soaked up the water fast.",
+     "answer": "The dry garden took in the water.",
      "proof": [
-      "After the long, hot week, the clouds finally opened."
+      "Zeidy’s thirsty garden drank the rain."
      ],
      "slot": "drank",
      "icon": "what",
@@ -579,7 +584,7 @@
      "choices": [
       "Happy relief: the dry days are over.",
       "Angry and wild: the clouds burst open.",
-      "Scary and dark."
+      "Sad and gloomy: the garden is ruined."
      ],
      "answer": "Happy relief: the dry days are over.",
      "proof": [
@@ -590,19 +595,36 @@
      "label": "tone:"
     },
     {
-     "q": "Which line would make the rain feel scary instead?",
+     "q": "The garden part is happy and relieved. Which line keeps that tone?",
      "choices": [
-      "The rain attacked the garden.",
-      "The rain fell on the garden.",
-      "The rain watered the garden."
+      "The rain gave the thirsty garden a drink.",
+      "The rain pounded the thirsty garden.",
+      "The rain drizzled, and the garden stayed dry."
      ],
-     "answer": "The rain attacked the garden.",
+     "answer": "The rain gave the thirsty garden a drink.",
      "proof": [
-      "Zeidy’s thirsty garden drank the rain."
+      "In the morning, the sun smiled on the wet tomatoes.",
+      "The plants stood tall again."
      ],
      "slot": "swap",
      "icon": "who",
-     "label": "scary word:"
+     "label": "best line:"
+    },
+    {
+     "q": "Where does the tone turn?",
+     "choices": [
+      "At the fence: happy turns to worry.",
+      "At the sun: worry turns to joy.",
+      "At the clouds: calm turns to fear."
+     ],
+     "answer": "At the fence: happy turns to worry.",
+     "proof": [
+      "But then he saw his old fence.",
+      "The storm had knocked it flat."
+     ],
+     "slot": "turn",
+     "icon": "what",
+     "label": "the turn:"
     }
    ]
   },
@@ -619,14 +641,14 @@
   "pic": "g7-lit-attic-stairs",
   "alt": "A boy with a flashlight climbs old wooden stairs into a dusty attic.",
   "picAfter": true,
-  "text": "The old stairs creaked as Shimon crept down for a drink. The house was asleep. Outside, the wind whispered at the door.",
+  "text": "The old stairs creaked as Shimon crept down for a drink. The house was asleep. Outside, the wind whispered at the door. Shimon froze. Something moved in the dark kitchen.",
   "asks": [
    {
     "q": "Why crept, and not walked?",
     "choices": [
      "He moved slowly and quietly.",
-     "He ran down fast.",
-     "He fell down the stairs."
+     "He moved carefully, afraid of falling.",
+     "He hurried down because he was thirsty."
     ],
     "answer": "He moved slowly and quietly.",
     "proof": [
@@ -639,13 +661,14 @@
    {
     "q": "What tone do asleep and whispered set?",
     "choices": [
-     "quiet and peaceful",
-     "loud and angry",
-     "busy and happy"
+     "quiet and creepy: Shimon is not alone",
+     "quiet and peaceful: the house is asleep",
+     "loud and busy: the wind is at the door"
     ],
-    "answer": "quiet and peaceful",
+    "answer": "quiet and creepy: Shimon is not alone",
     "proof": [
-     "the wind whispered at the door."
+     "Something moved in the dark kitchen.",
+     "Shimon froze."
     ],
     "slot": "tone",
     "icon": "glass",
@@ -684,7 +707,8 @@
   "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 5 (the bus coughed up the hill), 10 twins with two twins scenes, a build-the-because scene (how the tone turns), a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest in most questions.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
   ],
   "wrongAnswers": [],
   "proofCheck": [
