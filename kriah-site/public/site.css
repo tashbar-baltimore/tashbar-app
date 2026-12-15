@@ -256,3 +256,14 @@ table.school td.warn{color:#b3261e;font-weight:700}table.school td.ok{color:#2e7
 ul.flags li{margin:6px 0}
 .schoolline{margin-top:14px}
 @media (max-width:600px){.sumrow{grid-template-columns:repeat(2,1fr)}}
+
+/* Build the word */
+.build .slots,.build .btiles{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:16px 0}
+.build .slot{min-width:64px;height:76px;border:3px dashed #c9b98f;border-radius:14px;display:flex;align-items:center;justify-content:center;font:700 2.6em 'Noto Serif Hebrew',serif;background:#fffdf6}
+.build .slot.full{border-style:solid;border-color:#e0b000;background:#fff6d6}
+.btile{min-width:64px;height:76px;font:700 2.6em 'Noto Serif Hebrew',serif;border-radius:14px;padding:0 10px}
+.btile.used{opacity:.25}
+.btile.shake{animation:bshake .35s}
+@keyframes bshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.btile.shake{animation:none;outline:3px solid #b3261e}}
+.build .bhint{text-align:center;min-height:1.4em;color:#1b2a4a;background:rgba(255,255,255,.9);border-radius:12px;padding:8px 14px;width:fit-content;max-width:100%;margin:0 auto;font-weight:600}

@@ -61,7 +61,7 @@ function home(){
   <h2>${done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${done?'About 10 minutes. It mixes review, his top problem, and a little new.':'About 10 minutes. It is also his first practice: it only decides where to start.'}</p>
   ${done?homeGame():''}
-  <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="palace">The palace</button><button data-go="race">One-minute race</button><button data-go="catch">Catch the letter (he can play alone)</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
+  <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="palace">The palace</button><button data-go="race">One-minute race</button><button data-go="catch">Catch the letter (he can play alone)</button><button data-go="build">Build the word (alone)</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
  <section class="panel"><h3 style="margin-top:0">How it works</h3><ol class="how">
@@ -214,6 +214,44 @@ function catchPage(){
       <li>&#9733; ${nb?`A new best: <b>${r.hit}</b>!`:`Your best: ${best}`}</li></ul>
       <div class="row"><button class="gold" data-go="catch">Play again</button><button data-go="home">Back</button></div></section>`; });
   RUN={race:true, stop:g.stop}; }
+/* Build the word: solo. He puts the pieces (each letter with its nekudah) in order, right to left, to match the word.
+   A computer can check it without listening, so it is a warm-up only: it never counts as reading and never moves him up. */
+const BUILD_STEPS=['two','closed','sheva','long','vav','yud','quiet','chataf','dagesh','endpasach','katan'];
+const piecesOf = w => w.match(/[א-ת][֑-ׇ]*/g) || [];
+function buildWords(){
+  const known=new Set(K.BANK.filter(i=>BUILD_STEPS.includes(i.step)&&['RIGHT','FAST','KEPT'].includes(K.status(i.id))).map(i=>i.step));
+  if(!known.size && K.S.checkupDone) known.add('two');
+  const xs=K.BANK.filter(i=>known.has(i.step)&&piecesOf(i.show).length>=2&&piecesOf(i.show).length<=5);
+  for(let i=xs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [xs[i],xs[j]]=[xs[j],xs[i]]; }
+  return xs.slice(0,8); }
+function buildPage(){
+  const ws=buildWords();
+  if(ws.length<4){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>Build the word opens once ${name()} reads his first words with two letters. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+  let n=0, miss=0, clean=0; Stage.on(); Stage.setCount(0);
+  const one=()=>{ const w=ws[n], ps=piecesOf(w.show), tw=twinsOf(ps[0][0])[0];
+    // one look-alike piece is mixed in, so he has to look closely
+    const decoy=tw?tw.o+ps[0].slice(1):null, tiles=ps.map((p,i)=>({p,i})).concat(decoy&&!ps.includes(decoy)?[{p:decoy,i:-1}]:[]);
+    for(let i=tiles.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [tiles[i],tiles[j]]=[tiles[j],tiles[i]]; }
+    let at=0, slip=false;
+    app.innerHTML=`<section class="panel run build"><div class="hud"><div class="top"><span>Build the word</span><span>${n+1} of ${ws.length}</span></div></div>
+     <div class="kid"><div class="big word" dir="rtl">${esc(w.show)}</div>
+     <div class="slots" dir="rtl">${ps.map((_,i)=>`<span class="slot" data-s="${i}"></span>`).join('')}</div>
+     <div class="btiles" dir="rtl">${tiles.map((t,k)=>`<button class="btile" data-k="${k}">${esc(t.p)}</button>`).join('')}</div>
+     <p class="muted bhint">Start on the right. Tap the pieces in order.</p></div>
+     <div class="row"><button data-go="home">Stop</button></div></section>`;
+    app.querySelectorAll('.btile').forEach(b=>b.onclick=()=>{ const t=tiles[+b.dataset.k];
+      if(t.p===ps[at]){ const sl=app.querySelector(`.slot[data-s="${at}"]`); sl.textContent=t.p; sl.classList.add('full'); b.disabled=true; b.classList.add('used'); Game.Sound.play('sfx-pop-1'); at++;
+        if(at===ps.length){ if(!slip) clean++; Stage.right(app.querySelector('.kid .big'), !slip); Game.Sound.play('sfx-coin-1'); Stage.setCount(clean); n++; setTimeout(()=>n<ws.length?one():end(), 900); } }
+      else { slip=true; miss++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); Game.Sound.play('sfx-pop-2');
+        const h=app.querySelector('.bhint'); h.textContent=t.i<0&&tw?`Look again: ${tw.cue}`:'Look again at the word. Which piece comes next, going right to left?'; } }); };
+  const end=()=>{ const day=today(), best=Math.max(0,...(K.S.builds||[]).map(b=>b.clean)), nb=clean>best;
+    K.S.builds=(K.S.builds||[]).concat([{day,clean,miss,of:ws.length}]).slice(-40); save();
+    const stars=clean===ws.length?3:clean>=ws.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
+    app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
+     <h2>You built ${ws.length} words!</h2><ul class="won"><li>${clean} built with no slip.</li><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
+     <p class="muted">Building is a warm-up. Reading out loud to a grown-up is what moves you up.</p>
+     <div class="row"><button class="gold" data-go="build">Play again</button><button data-go="home">Back</button></div></section>`; };
+  RUN={race:true, stop:()=>{}}; one(); }
 function race(){
  const ids=K.raceItems(); if(ids.length<5){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>The race uses things he already reads right. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
  let i=0,right=0,left=60,t0=performance.now(),tick; const day=today(); Stage.on(); Stage.setCount(0);
@@ -262,7 +300,7 @@ function map(justDone){
 }
 app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel(); Stage.off();
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
- if(v==='home') home(); else if(v==='check'||v==='today') startRun(v==='check'?'check':'today'); else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage();
+ if(v==='home') home(); else if(v==='check'||v==='today') startRun(v==='check'?'check':'today'); else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage();
  else if(v==='send'){ map(); const t=summary(), box=document.getElementById('sendbox');
   box.innerHTML='<div class="ask" style="background:transparent;border:2px solid var(--line)"><b>Copy this into an email to his rebbe.</b><textarea id="sumtext" readonly style="width:100%;min-height:220px;margin-top:8px;font:15px/1.45 Nunito,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea><div class="row"><button id="copysum" class="gold">Copy</button></div></div>';
   document.getElementById('sumtext').value=t; box.scrollIntoView({block:'start'});
@@ -521,7 +559,7 @@ function keepClip(it, mark){
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
-  if(!['sound','today','check','race','catch'].includes(v)) Stage.off();
+  if(!['sound','today','check','race','catch','build'].includes(v)) Stage.off();
   if(v==='grownups') return grownups();
   if(v==='treasure') return room(ROOMS[0]);
   if(v==='palace') return palace();

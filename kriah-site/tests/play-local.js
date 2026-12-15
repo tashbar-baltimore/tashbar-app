@@ -82,6 +82,19 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     let caught = false; for (let k=0; k<40 && !caught; k++) { for (const o of await p.$$('.orb')) { if ((await o.textContent()).trim()===want) { await o.evaluate(el=>el.click()); caught = true; break; } } if (!caught) await p.waitForTimeout(250); }
     await p.waitForTimeout(1100); ok(caught && (await p.textContent('#chest b')).trim()==='1', 'catching the right letter puts it in the chest');
     await snap('5b-catch'); await p.click('.catch [data-go=home]'); ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'stopping the catch game leaves the sky');
+    // solo: build the word (pieces in order, right to left; a warm-up, never counted as reading)
+    const before = await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.items));
+    await p.click('[data-go=build]'); await p.waitForSelector('.build .btile, .panel h2');
+    if (await p.$('.build')) {
+      const want = await p.evaluate(()=>document.querySelector('.build .big').textContent.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g));
+      const wrong = await p.$$eval('.btile', (bs,w)=>bs.findIndex(b=>!w.includes(b.textContent)), want);
+      if (wrong>=0) { await p.click(`.btile >> nth=${wrong}`); ok(/Look again/.test(await p.textContent('.bhint')), 'a look-alike piece gets "Look again" with the clue'); }
+      for (const w of want) await p.click(`.btile:not(.used):text-is("${w}")`);
+      ok((await p.$$('.slot.full')).length===want.length, 'he builds the word piece by piece ('+want.join('')+')');
+      await snap('5c-build'); await p.waitForTimeout(1100);
+      ok(await p.evaluate(b=>JSON.stringify(window.__kriah.K.S.items)===b, before), 'building never counts as reading');
+      await p.click('.build [data-go=home]'); ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'stopping the build game leaves the sky');
+    } else ok(false, 'build the word did not open');
     await p.click('[data-go=today]'); await p.waitForSelector('.big, .teach'); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
     // a mistake in daily practice: fix it now (picture or beats, 3 steps), and it comes back once later
