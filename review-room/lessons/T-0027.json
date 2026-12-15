@@ -588,20 +588,15 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 4,
+  "g7_realTeaching": 3,
   "g8_fairContent": 4,
-  "g9_graphics": 3,
+  "g9_graphics": 4,
   "g10_interesting": 5,
   "g11_connection": 4,
   "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 3,
   "date": "2026-12-15",
-  "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 5, 7 twins with two twins scenes, a build-the-because scene with the exact quote (was Reuven stuck up?), hook cut to 40 words, wrong choices lengthened and kept to things on each page, two right choices said as conclusions. The Grade 6 typed sentence waits on a player change.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (scene 5 not split)."
-  ],
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -649,10 +644,6 @@
     "ok": "yes"
    },
    {
-    "q": "Was Reuven really stuck up? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "What is the narrator's view of Dov?",
     "ok": "yes"
    },
@@ -673,12 +664,18 @@
     "ok": "yes"
    },
    {
-    "q": "What did the boys fail to understand about Mr. Klein?",
+    "q": "Which words are the boys' judgment of Mr. Klein, not a plain fact?",
     "ok": "yes"
    },
    {
+    "q": "What did the boys fail to understand about Mr. Klein?",
+    "ok": "no",
+    "note": "'he pulled Yossi back by his jacket' shows he rescued Yossi, not that his shouting was meant to keep them safe: key 'Sidewalk! Sidewalk!' together with the rescue."
+   },
+   {
     "q": "How does the narrator's view of Mr. Klein change?",
-    "ok": "yes"
+    "ok": "no",
+    "note": "'nobody calls him the Siren' only shows the name stopped; it does not show he now sees him as looking out for them. Key 'We play on the sidewalk now, and we wave when we pass his porch.'"
    },
    {
     "q": "What did the narrator first decide about Eliezer?",
@@ -690,16 +687,23 @@
    }
   ],
   "mustFix": [
-   "Scene 6 (bag question): both wrong choices ('The nurse who smiled at him', 'The cart the nurse pushed') are silly and are not facts 'from the start of the story'. Replace with real early facts, but note 'the late notes' ALSO changes meaning on this page, so use ones that do not: 'The seat Chaim had saved' / 'The number 27 bus'. Twin: 'The minyan they both go to' is silly; use 'The old men at the home' only if it is not the answer (it is a fact learned later), so use 'The Thursday he found out'.",
-   "Scene 7 picture (a boy keeps his hand on an empty chair and smiles at a shy new boy, in a classroom) shows the answer (the welcome) before he answers and is the wrong place (the text is the back row of the bus). Show the empty last row of the bus, or the bus window, and write an alt true of it. The done screen reuses the same picture, which is fine there.",
-   "The check has teller, what he misses and the change, but nothing on the first part of the 'I can': the narrator's judging words versus facts. Add 'Which words are Chaim's... (here the narrator's) judgment, not a fact? 'We named him the Siren.' / 'Mr. Klein shouts at us every afternoon.' / 'The truck roared past.'' with proof."
+   "Scene 14 (check) Q3: change proof so a boy must tap both 'Sidewalk! Sidewalk!' and 'he pulled Yossi back by his jacket'.",
+   "Scene 14 Q4: change proof to 'We play on the sidewalk now, and we wave when we pass his porch.'; choice 'He is more afraid of him' is silly: replace with 'He feels sorry for him because he sat alone'.",
+   "Scene 12 (case) Q1 choice 'Dov is great at keeping score on the fence' (Shimmy keeps score) and Q2 choice 'The game was on a Sunday' are silly: replace with real mistakes.",
+   "Scene 14 Q1 choice 'Mr. Klein' is silly (the text says 'us'); use 'Yossi, in first person'.",
+   "nextDay: add a question on how the narrator's view changed (the coffee on Sunday) so tomorrow covers all parts of the I can."
   ],
   "shouldFix": [
-   "Scene 3 picture alt (a boy with a backpack near the driver, an old man seated) does not match the text (Reuven in the last row, bag pressed to his chest).",
-   "Check Q2 wrong choice 'He wanted the ball for himself' and Q3 'He thinks Mr. Klein should move off the block' are silly; use 'He did not like noise by his house' style in both. Tomorrow Q1 'wanted a new chavrusa for first seder' and Q2 'did not like coffee' are silly.",
-   "Several pages are near the 160-word limit (scenes 5 and 6); fine if the check passes, but split scene 5 after 'tubes in his arm' if a weak reader stalls.",
-   "Case Q1 proof is the same sentence that states the view; fine for 'what is his view', but add the second line 'I told the whole bench that Dov needs glasses.' as an accepted proof."
+   "Scene 6 choices 'The seat Chaim had saved' and 'The number 27 bus' are not tempting.",
+   "Scene 2 choice 'He was not at the race' is contradicted.",
+   "Scene 5 picture of the hospital hall shows the reveal before he reads it.",
+   "Kodesh touches for a rebbe: Lag Ba'Omer race, yeshiva and Rabbi Stern; nothing needing a rebbe beyond a quick glance (a boy skips yeshiva for the hospital: rebbe to confirm that tone is right)."
   ],
-  "notes": "Best story of the set and a real Grade 6 step (what the narrator misses, how the view changes). Fix the answer-giving picture and the silly decoys; add a judging-words check."
+  "notes": "Best story in the set: the Chaim and Reuven reveal makes 'judging words vs facts' real. The check proofs do not show the answers and tomorrow skips the change of view.",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 5, 7 twins with two twins scenes, a build-the-because scene with the exact quote (was Reuven stuck up?), hook cut to 40 words, wrong choices lengthened and kept to things on each page, two right choices said as conclusions. The Grade 6 typed sentence waits on a player change.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (scene 5 not split)."
+  ]
  }
 }

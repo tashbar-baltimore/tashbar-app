@@ -664,21 +664,131 @@
   "why": "Finding a theme gets better with many short stories: a quick round of 'lesson, topic or event?' and 'which detail proves it?' on new short stories."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 4,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "Which moral fits this story?",
+    "ok": "yes"
+   },
+   {
+    "q": "What kind of boy is Binyamin when the story begins?",
+    "ok": "yes"
+   },
+   {
+    "q": "What kind of boy is Gavriel?",
+    "ok": "yes"
+   },
+   {
+    "q": "What has Binyamin so happy in the middle of the game?",
+    "ok": "yes"
+   },
+   {
+    "q": "What has Yehuda so happy in the middle of the game?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Binyamin feel when the game ends?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Dovi feel when he hears the answer?",
+    "ok": "yes"
+   },
+   {
+    "q": "Binyamin feels like sweeping the pieces off the table. What does he do?",
+    "ok": "yes"
+   },
+   {
+    "q": "Avi feels like yelling. What does he do?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did Binyamin really lose the game?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why did Shaya's team really lose?",
+    "ok": "yes"
+   },
+   {
+    "q": "What lesson does Binyamin's story teach everyone?",
+    "ok": "no",
+    "note": "'set up the board again' and 'I'm watching your queen' do not show the lesson; Zeidy's 'When you lose, and you ask why...' (page 8) does."
+   },
+   {
+    "q": "What lesson does Mendy's story teach everyone?",
+    "ok": "yes"
+   },
+   {
+    "q": "What goes wrong for Ezra?",
+    "ok": "yes"
+   },
+   {
+    "q": "What goes wrong for Shimon?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is Ezra different at the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "How is Leibel different at the end?",
+    "ok": "yes"
+   },
+   {
+    "q": "What lesson does the story teach everyone?",
+    "ok": "no",
+    "note": "'let's build two' alone does not show the lesson."
+   },
+   {
+    "q": "What lesson does the story teach everyone?",
+    "ok": "yes"
+   },
+   {
+    "q": "What lesson does this story teach?",
+    "ok": "no",
+    "note": "'He was the first one to clap' alone does not show friend over winning."
+   },
+   {
+    "q": "What does Yaakov do, even before he loses, that shows this lesson?",
+    "ok": "yes"
+   },
+   {
+    "q": "What lesson does this story teach?",
+    "ok": "no",
+    "note": "'Moshe did not mind' alone does not show the lesson."
+   },
+   {
+    "q": "What did Moshe give up to help?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "Scene 9 key points to words that do not show the lesson; add Zeidy's line from page 8 to the key (proofAll with Binyamin's retry).",
+   "Check and tomorrow do not test the first half of the I can ('what the character learns'): Yaakov and Moshe never change or learn. Use stories where the boy changes, and ask what he learns before asking for the lesson.",
+   "Lesson questions (scene 9, case Q3, check Q1, tomorrow Q1): the right choice is the only full-sentence moral next to a topic, an event and an absolute ('Never...'); a boy who did not read can pick it. Make a wrong choice a near-miss lesson from the story.",
+   "Check Q2 wrong choice 'He asks the rebbe to give Shloime the trophy' is not in the text."
+  ],
+  "shouldFix": [
+   "Scene 4/5 twins give the trait outright.",
+   "Tomorrow Q2 wrong choice 'His new shovel' is silly."
+  ],
+  "notes": "Clear steps, strong watch-me, good problem-change-lesson order; the check and tomorrow miss the 'what he learns' part and the lesson choices are guessable by form. Rebbe: Motzei Shabbos chess, Friday bakery, sukkah.",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 3, 9 twins with two twins scenes, a build-the-because scene, balanced answer lengths.",
    "14 Dec 2026 upgrade review: every must-fix and should-fix applied."

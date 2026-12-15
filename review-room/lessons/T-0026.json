@@ -618,24 +618,19 @@
  "gates": {
   "g1_skill": 4,
   "g2_learningNotInstructions": 4,
-  "g3_understandsRightAway": 3,
+  "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
-  "g6_flow": 3,
-  "g7_realTeaching": 4,
-  "g8_fairContent": 3,
-  "g9_graphics": 3,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 3,
   "date": "2026-12-15",
-  "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene with the exact quote (why 9:30, not 9:15), hook cut to 30 words, two hints rewritten so they teach the move without quoting the proof.",
-   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (rebbe check of the log entry still open)."
-  ],
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -651,11 +646,11 @@
     "ok": "yes"
    },
    {
-    "q": "Where was the captain when the light went dark, and what did he see?",
+    "q": "Where was the captain when he looked for the light?",
     "ok": "yes"
    },
    {
-    "q": "Where was Zalman when the scoreboard went out, and what did he see?",
+    "q": "Where was Zalman when the scoreboard went out?",
     "ok": "yes"
    },
    {
@@ -691,10 +686,6 @@
     "ok": "yes"
    },
    {
-    "q": "The log says 9:15. Why does the captain say 9:30? Say it with proof.",
-    "ok": "yes"
-   },
-   {
     "q": "\"I could see only rain and black water.\" What colors this line most?",
     "ok": "yes"
    },
@@ -711,8 +702,9 @@
     "ok": "yes"
    },
    {
-    "q": "Where is Dovid, and how does that shape what he can tell?",
-    "ok": "yes"
+    "q": "Where is Dovid, so what can he NOT see?",
+    "ok": "no",
+    "note": "'From the gallery' and 'watched the searchlight' do not say he is far away; nothing in the text says far."
    },
    {
     "q": "What doesn't Dovid know yet?",
@@ -732,18 +724,22 @@
    }
   ],
   "mustFix": [
-   "Scene 3 (watch me) never shows the move. Step 4 only says 'I'll fill in all three as he talks.' Add one worked line from the captain's story, e.g. 'We were out late. That's my fault.' - 'His heart: he says my fault, he blames himself. His spot: on his boat. His news: he did not know the storm would come early.' so a boy sees spot, news and heart found once with proof before he does it.",
-   "Scene 6: wrong choice 'Angry at the lighthouse keeper' is about something the captain never says. Replace with a real mistake from the text, e.g. 'Sure of himself, because he had gone out for thirty years'. Twin (Mr. Gold): 'Angry that he had to read from notes' is also text-free; use 'Proud, because he had given a hundred speeches'.",
-   "Check Q1 (Dovid's spot): wrong choices 'At home, by the radio' and 'On the boat, in the wave' are silly and the radio/home are not in the text; use 'In the lighthouse room with Reb Shimon' (tempting, he is with Reb Shimon) and 'On the boat, in the wave'. Q2: wrong choice 'That there is a storm' is silly; use 'Whether the boat has a light'. Also Q1 asks 'how does that shape what he can tell' but the answers only give where; ask 'Where is Dovid, so what can he NOT see?'",
-   "Scene 7 and twin: the right choice repeats the proof word for word ('the light was out for the night'; 'everyone had gone home without me'). Rule: say it as a conclusion, e.g. 'He thought nothing could be done until morning' with proof 'I figured the light was out for the night.'"
+   "Scene 15 (check) Q1: add distance to the text (e.g. 'From the gallery, far above the bay') so the proof shows he cannot see the men up close; also choice 2 'In the lighthouse room with Reb Shimon' is partly true (Reb Shimon is beside him), change it to 'On the boat'.",
+   "Scene 13 (case) Q2 asks 'Which words show Binyamin's heart' but the choices are descriptions, and 'He was bored at the window' is silly. Change the question to 'How does Binyamin feel?' and make the wrong choices tempting ('Calm, because he is sure the boat is safe').",
+   "nextDay: Cody's story tests news and heart but not his spot; add a question on spot ('Where is Cody when he sees the waves, and what can he not see?') so tomorrow covers all three parts.",
+   "Scene 15 Q2 choices 'Where the boat is' / 'Whether the boat has a light' are not tempting (the text answers both). Use something the text really leaves out."
   ],
   "shouldFix": [
-   "Scenes 5 and 6 questions carry two asks in one ('Where was he, and what did he see?'); one ask per question for Grade 5.",
-   "Scene 9: both wrong choices ('made up a time to sound brave', 'Reb Shimon wrote the wrong day') are silly; add a tempting one: 'The captain's watch was fifteen minutes fast.' (not in text) is no good; use 'The captain was only guessing the time' keyed to 'I looked at my watch the second I saw it'.",
-   "Scene 4 picture shows an old man steering; the captain in the text is a big man in a yellow jacket. Check-scene picture of a smiling Dovid does not fit a frightened telling (it shows after the answer, but the face contradicts the page).",
-   "Scene 9 log: Reb Shimon writing a log entry on Friday night; have a rebbe check this is consistent with the book (pikuach nefesh).",
-   "Tomorrow Q1 wrong choice 'The Coast Guard told him' is text-free; Q2 'Colored by his joy' is silly."
+   "Scene 5 twin/scene 5 main: 'Below deck, so he never looked' is silly.",
+   "Scene 7 choice 'That Cody was not scared at all' contradicts Cody's words.",
+   "Spelling Zeidy vs Zaidy across lessons.",
+   "Kodesh touches for a rebbe: Havdalah (scene 3), tefillin (scene 8 twin), bar mitzvah (scene 6 twin), and a boat rescue at Shabbos: a rebbe should read it."
   ],
-  "notes": "Good ladder step and a fine 'two honest times' puzzle; the watch-me does not demonstrate the skill and three decoys come from outside the text."
+  "notes": "Clear three-part frame (spot, news, heart) and a good 9:15/9:30 puzzle. The check's first question has a proof that does not prove, and tomorrow skips 'spot'.",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 4, 8 twins with two twins scenes, a build-the-because scene with the exact quote (why 9:30, not 9:15), hook cut to 30 words, two hints rewritten so they teach the move without quoting the proof.",
+   "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (rebbe check of the log entry still open)."
+  ]
  }
 }

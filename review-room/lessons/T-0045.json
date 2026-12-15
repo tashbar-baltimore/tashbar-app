@@ -614,23 +614,18 @@
   "g1_skill": 4,
   "g2_learningNotInstructions": 3,
   "g3_understandsRightAway": 4,
-  "g4_clearWords": 3,
-  "g5_noConfusion": 3,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
   "g6_flow": 3,
   "g7_realTeaching": 3,
-  "g8_fairContent": 3,
+  "g8_fairContent": 4,
   "g9_graphics": 3,
   "g10_interesting": 4,
-  "g11_connection": 3,
+  "g11_connection": 4,
   "g12_independentProof": 3,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 2,
+  "scoredVersion": 3,
   "date": "2026-12-15",
-  "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, a hint that nearly named the answer rewritten, wrong choices about things on the page.",
-   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
-  ],
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -659,28 +654,14 @@
    },
    {
     "q": "It broke into three pieces. Do those words mean just what they say?",
-    "ok": "no",
-    "note": "The proof is the same sentence the question quotes; it does not show the words are literal. Ima sweeping up pieces does."
-   },
-   {
-    "q": "Naftali says the club has a new case. What kind of case?",
-    "ok": "yes"
-   },
-   {
-    "q": "Yaakov picked up the bat. What kind of bat?",
     "ok": "yes"
    },
    {
     "q": "Naftali felt his heart jump. What does that mean?",
-    "ok": "no",
-    "note": "The proof line is only a shout with an exclamation mark; it does not show a feeling by itself."
-   },
-   {
-    "q": "His face lit up. What does that mean?",
     "ok": "yes"
    },
    {
-    "q": "Was there a real cloud in Zeidy’s workshop? Say it with proof.",
+    "q": "His face lit up. What does that mean?",
     "ok": "yes"
    },
    {
@@ -704,9 +685,12 @@
     "ok": "yes"
    },
    {
+    "q": "Ima put the glue on the top shelf. Do those words mean just what they say?",
+    "ok": "yes"
+   },
+   {
     "q": "The math test was a breeze. What does that mean?",
-    "ok": "no",
-    "note": "The first proof sentence is the idiom itself (circular); only 'I finished first!' shows it was easy."
+    "ok": "yes"
    },
    {
     "q": "Dovid was all ears. What does that mean?",
@@ -718,23 +702,22 @@
    }
   ],
   "mustFix": [
-   "Scene 7 twin (glass): proof 'It broke into three pieces.' is the quoted phrase itself. Change the proof to 'Ima swept them up with a broom.' and drop 'It means the broom broke' (silly).",
-   "Scene 7: wrong choice 'It means the map was in the middle of the street' is silly and about nothing in the text. Replace with a tempting one, e.g. 'No. It means the map was not finished.'",
-   "Scene 15: the proof 'My Zeidy's name is Yaakov Rosen!' alone does not show a thrill. Add 'Naftali felt his heart jump.' neighbours: make the key 'Naftali felt his heart jump.'+'My Zeidy's name is Yaakov Rosen!' and have the hint point to what he shouts and how it ends (!).",
-   "Scene 20 (because): wrong answer 'It was smoke from a clock' is about smoke the text never mentions. Replace with a text-based one, e.g. 'No. It was only the rain at the window.' (rain is in the text) with a fitting why.",
-   "Scene 24 check, question 2: first key sentence 'My math test was a breeze.' is the idiom itself. Key only 'I finished first!' and change the text so one more sentence shows it was easy (e.g. 'I finished first, and I got every answer right.').",
-   "Last case (scenes 22-24) and tomorrow: every item is a nonliteral phrase. The 'I can' says tell literal from nonliteral, so add one literal item (e.g. 'Ima put the vase on the top shelf. Does that mean just what it says?') to the check or tomorrow.",
-   "Scene 3 (watch me): step 2 marks 'He studied all week' as the clue for 'piece of cake', and step 4 then uses the same sentence as the literal example. It does not prove 'very easy'. Mark 'He got every word right.' in step 2 and use a different literal sentence in step 4.",
-   "Scene 12: alt text ('boys hand the grocer a letter while one holds a bird feeder') does not match the page (a map, apples). Write an alt that is true of the picture, or swap the picture."
+   "Scenes 9 and 'twin' of scene 9: 'Which boy is the club's expert on directions' and 'Which boy should water the garden' do not practice literal vs picture words; replace with a skill question (e.g. 'Avi loved maps and jokes. Which words are picture words?').",
+   "Only about 4 real practice questions in 26 scenes; 14 scenes are story pages with nothing to do. Add a question to scenes 10, 12 or 17 (e.g. 'Zeidy looked out at the rain. Did anything look at the rain with eyes? Literal or not?').",
+   "nextDay: both items are picture-words; add one 'just what they say' item so tomorrow tests the sort, not only the meaning.",
+   "Scene 7 picture alt calls a harbor map 'a stand-in for Zeidy's torn map' and shows no X or tear; Scene 4 and 5 and nextDay silly choices ('The clocks talked to Naftali', 'The night was calm and still', 'It flew above him', 'His heart hopped out of his body'): make real mistakes.",
+   "nextDay picture 'detectives in a classroom office' does not match the text (Dovid listening to Rabbi Feld): use a fitting picture."
   ],
   "shouldFix": [
-   "Scene 4 decoy 'The clocks were broken and quiet' is about something the text never says; use 'No. It means the clocks were all very loud.' style (text-based).",
-   "Scenes 11 (case) and its bat twin teach multiple-meaning words, a different skill from literal/nonliteral and not named in the I can; move to a different lesson or tie it back. The bat twin's 'A tool to dig by the fence' is silly.",
-   "Scenes 6, 8, 10, 12-14, 16, 17 are story pages with no question: a lot of reading for little skill. Thin the story or add a literal/nonliteral ask on two of them.",
-   "Scene 9 and 18 (and twins) are find-it questions with no skill; keep at most one.",
-   "'literal' and 'nonliteral' are heavy words for Grade 3; use 'real words' and 'picture words' in the tip and questions.",
-   "Tomorrow: 'It was too short' (story) and 'He covered his ears' are not about the text; use choices from the page. Scene 4 picture shows four boys but the page has only Naftali."
+   "Check Q1 choice 'He was upset about the math test' and Q3 'It was windy' are weak.",
+   "Scene 7 text is about 70 words (limit about 60).",
+   "Kodesh touches for a rebbe: Seforim, shul, Rabbi Feld: nothing needing a rebbe."
   ],
-  "notes": "Real, story-based and the twins are good, but every question is a phrase-meaning item. Fix the circular proofs and the literal side before it ships."
+  "notes": "Charming story with a clear 'is it literal' move. Too much reading for too little thinking, and two off-skill questions.",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 2, 9 twins with two twins scenes, a build-the-because scene, hook cut to 20 words, a hint that nearly named the answer rewritten, wrong choices about things on the page.",
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
+  ]
  }
 }
