@@ -56,6 +56,13 @@ function LocalStore(){
       let code; do code=newCode(); while(db.codes[code]);
       const c={id:id(), name, code, rebbes:['local']}; db.classes[c.id]=c; db.codes[code]={classId:c.id}; put(); return c; },
     async classBoys(cid){ return Object.values(db.boys).filter(b=>b.classId===cid); },
+    /* schools need accounts too */
+    canSchool: false, async schools(){ return []; },
+    /* sharing a boy with a tutor needs accounts, so a device-only copy cannot */
+    canShare: false, mine(){ return true; },
+    async shareBoy(){ throw new Error('Sharing needs an account. This copy saves on this device only.'); },
+    async joinBoy(){ throw new Error('Sharing needs an account. This copy saves on this device only.'); },
+    async leaveBoy(){},
     /* recordings are kept only on the server (never on this device) */
     async addClip(){ }
   };
@@ -115,6 +122,34 @@ function CloudStore(F, config){
         }catch(e){ if(!(e&&e.retry)) throw e; } }
       throw new Error('Try again.'); }),
     classBoys: wrap(async cid=>{ need(); return list(F.query(col('boys'), F.where('classId','==',cid))); }),
+    /* a school: the principal makes it; its code lets rebbeim link their classes (he then sees them and their boys' summaries) */
+    canSchool: true,
+    schools: wrap(async ()=>{ const uid=need(); return (await list(F.query(col('schools'), F.where('heads','array-contains',uid)))).sort((a,b)=>a.name.localeCompare(b.name)); }),
+    addSchool: wrap(async name=>{ const uid=need(); name=cleanName(name); if(!name) throw new Error('Type the school\'s name.');
+      const ref=F.doc(col('schools'));
+      for(let tries=0; tries<5; tries++){ const code=newCode(), cref=F.doc(fs, 'schoolCodes', code);
+        try{ await F.runTransaction(fs, async t=>{ const ex=await t.get(cref); if(ex.exists()) throw {retry:true};
+            t.set(ref,{name, code, heads:[uid], created:TS()}); t.set(cref,{schoolId:ref.id, schoolName:name, owner:uid}); });
+          return {id:ref.id, name, code, heads:[uid]};
+        }catch(e){ if(!(e&&e.retry)) throw e; } }
+      throw new Error('Try again.'); }),
+    schoolClasses: wrap(async sid=>{ need(); return list(F.query(col('classes'), F.where('schoolId','==',sid))); }),
+    linkClass: wrap(async (cid,code)=>{ need(); code=cleanCode(code);
+      const c=await F.getDoc(F.doc(fs, 'schoolCodes', code||'-')); if(!c.exists()) throw new Error('That school code was not found. Check it with the principal.');
+      await F.updateDoc(F.doc(fs,'classes',cid), {schoolId:c.data().schoolId, schoolCode:code, schoolName:c.data().schoolName}); return c.data().schoolName; }),
+    unlinkClass: wrap(async cid=>{ need(); await F.updateDoc(F.doc(fs,'classes',cid), {schoolId:null, schoolCode:null, schoolName:null}); }),
+    /* a tutor or the other parent: the parent who added him makes a code (good for 7 days); the other adult types it */
+    canShare: true, mine: b => !!me && !!b.guardians && b.guardians[0] === me.uid,
+    shareBoy: wrap(async (bid, name)=>{ const uid=need();
+      for(let tries=0; tries<5; tries++){ const code=newCode(), ref=F.doc(fs, 'shareCodes', code);
+        if((await F.getDoc(ref)).exists()) continue;
+        await F.setDoc(ref, {boyId:bid, boyName:name, owner:uid, until:F.Timestamp.fromMillis(Date.now()+7*864e5)}); return code; }
+      throw new Error('Try again.'); }),
+    joinBoy: wrap(async code=>{ const uid=need(); code=cleanCode(code);
+      const c=await F.getDoc(F.doc(fs, 'shareCodes', code||'-'));
+      if(!c.exists() || c.data().until.toMillis() < Date.now()) throw new Error('That code was not found, or it is more than a week old. Ask his parent for a new one.');
+      await F.updateDoc(boyRef(c.data().boyId), {guardians:F.arrayUnion(uid), shareCode:code}); return c.data().boyName; }),
+    leaveBoy: wrap(async bid=>{ const uid=need(); await F.updateDoc(boyRef(bid), {guardians:F.arrayRemove(uid)}); }),
     /* recordings: everyone who signs in agrees. Saved with NO child or account on them:
        only the item, what he should say, and the adult's mark. Nobody can read them back from the app. */
     addClip: wrap(async c=>{ need(); if(!st) return; const ref=F.doc(col('clips')), path='clips/'+ref.id+(c.type==='audio/mp4'?'.m4a':'.webm');

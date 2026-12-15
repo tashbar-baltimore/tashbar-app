@@ -8,12 +8,12 @@ const L = Object.fromEntries(LET.map(([c,n,s,v])=>[c,{c,n,s,v}]));
 const NEK = [['kometz','ָ','Kometz','aw'],['pasach','ַ','Pasach','ah'],['segol','ֶ','Segol','eh'],['tzeirei','ֵ','Tzeirei','ay'],['chirik','ִ','Chirik','ee'],['cholam','ֹ','Cholam','o'],['kubutz','ֻ','Kubutz','oo'],['shuruk','וּ','Shuruk','oo'],['sheva','ְ','Sheva',"'"]];
 const N = Object.fromEntries(NEK.map(([k,m,n,s])=>[k,{k,m,n,s}]));
 const TW = [ // look-alike (or sound-alike) letters, with what to look for
- ['בּ','כּ','Beis has a line at the bottom right. Kaf is round, with no corner.'],['ב','כ','Veis has a line at the bottom right. Chaf is round, with no corner.'],
- ['ד','ר','Daled has a corner sticking out. Reish is round.'],['ה','ח','Hei has a gap at the top left. Ches is closed.'],['ח','ת','Suf has a little foot at the bottom left. Ches does not.'],['ה','ת','Hei has a gap. Suf has a foot.'],
- ['ו','ז','Zayin wears a hat that sticks out both ways. Vov does not.'],['ו','ן','Nun sofis goes down below the line.'],['ו','י','Yud is short and stays up top.'],['ג','נ','Gimmel has a little foot that walks. Nun sits flat.'],
- ['ט','מ','Tes opens at the top. Mem opens at the bottom.'],['ס','ם','Samech is round. Mem sofis is square.'],['ע','צ','Tzadik has a straight back. Ayin\'s two arms meet at the bottom.'],['ד','ך','Chaf sofis goes down below the line.'],['כ','פ','Fei has a little tongue inside. Chaf is empty.'],
- ['בּ','ב','Find the dot first: dot = b, no dot = v.'],['כּ','כ','Find the dot first: dot = k, no dot = ch.'],['פּ','פ','Find the dot first: dot = p, no dot = f.'],['תּ','ת','Find the dot first: dot = t, no dot = s.'],['שׁ','שׂ','Dot on the right = sh. Dot on the left = s.']];
-const NTW = [['kometz','pasach','Kometz has a little leg under the line, like a T: aw. Pasach is a plain line: ah.'],['segol','tzeirei','Segol is three dots: eh. Tzeirei is two dots side by side: ay.'],['chirik','tzeirei','Chirik is one dot: ee. Tzeirei is two dots: ay.'],['cholam','shuruk','A dot on top of the Vov says o. A dot inside the Vov says oo.'],['kubutz','segol','Kubutz walks down in a slant: oo. Segol is a triangle: eh.']];
+ ['בּ','כּ','Beis has a corner. Kaf is round.'],['ב','כ','Veis has a corner. Chaf is round.'],
+ ['ד','ר','Daled has a corner. Reish is round.'],['ה','ח','Hei has a hole. Ches is closed.'],['ח','ת','Suf has a foot. Ches does not.'],['ה','ת','Hei has a gap. Suf has a foot.'],
+ ['ו','ז','Zayin has a hat. Vov does not.'],['ו','ן','Nun at the end goes down low.'],['ו','י','Yud is short and stays up top.'],['ג','נ','Gimmel has a foot. Nun does not.'],
+ ['ט','מ','Tes opens at the top. Mem opens at the bottom.'],['ס','ם','Samech is round. Mem at the end is a box.'],['ע','צ','Tzadik has a straight back. Ayin does not.'],['ד','ך','Chaf at the end goes down low.'],['כ','פ','Fei has a tongue inside. Chaf is empty.'],
+ ['בּ','ב','Dot: b. No dot: v.'],['כּ','כ','Dot: k. No dot: ch.'],['פּ','פ','Dot: p. No dot: f.'],['תּ','ת','Dot: t. No dot: s.'],['שׁ','שׂ','Dot on the right: sh. Dot on the left: s.']];
+const NTW = [['kometz','pasach','Kometz is a T: aw. Pasach is a line: ah.'],['segol','tzeirei','Segol: three dots, eh. Tzeirei: two dots, ay.'],['chirik','tzeirei','Chirik: one dot, ee. Tzeirei: two dots, ay.'],['cholam','shuruk','Dot on top: o. Dot inside the Vov: oo.'],['kubutz','segol','Kubutz slants down: oo. Segol is a triangle: eh.']];
 const key = (a,b)=>[a,b].sort().join('|');
 const twinsOf = c => TW.filter(t=>t[0]===c||t[1]===c).map(t=>({o:t[0]===c?t[1]:t[0],cue:t[2]}));
 const ntwinsOf = k => NTW.filter(t=>t[0]===k||t[1]===k).map(t=>({o:t[0]===k?t[1]:t[0],cue:t[2]}));

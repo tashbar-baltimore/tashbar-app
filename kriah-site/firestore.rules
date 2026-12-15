@@ -14,6 +14,15 @@ service cloud.firestore {
         && uid() in get(/databases/$(db)/documents/classes/$(classId)).data.rebbes;
     }
     function boy(bid) { return get(/databases/$(db)/documents/boys/$(bid)).data; }
+    // a principal sees the classes linked to his school, and their boys
+    function isHeadOf(sid) {
+      return signedIn() && sid is string
+        && uid() in get(/databases/$(db)/documents/schools/$(sid)).data.heads;
+    }
+    function isHeadOfClass(classId) {
+      return signedIn() && classId is string
+        && isHeadOf(get(/databases/$(db)/documents/classes/$(classId)).data.get('schoolId', null));
+    }
     function okName(n) { return n is string && n.size() >= 1 && n.size() <= 30; }
     // a class link is either empty, or matches a real class code
     function okClass(d) {
@@ -25,7 +34,7 @@ service cloud.firestore {
     }
 
     match /boys/{bid} {
-      allow read: if isGuardian(resource.data) || isRebbeOf(resource.data.classId);
+      allow read: if isGuardian(resource.data) || isRebbeOf(resource.data.classId) || isHeadOfClass(resource.data.classId);
       allow create: if signedIn()
         && request.resource.data.guardians == [uid()]
         && okName(request.resource.data.name)
@@ -37,8 +46,22 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','classId','classCode','className','summary'])
           && okClass(request.resource.data))
         || (isRebbeOf(resource.data.classId)
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['summary']));
-      allow delete: if isGuardian(resource.data);
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['summary']))
+        // a tutor or the other parent joins with a share code his parent made (one adult adds only himself)
+        || (signedIn() && !(uid() in resource.data.guardians)
+          && resource.data.guardians.size() < 6
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['guardians','shareCode'])
+          && request.resource.data.guardians == resource.data.guardians.concat([uid()])
+          && request.resource.data.shareCode is string
+          && exists(/databases/$(db)/documents/shareCodes/$(request.resource.data.shareCode))
+          && get(/databases/$(db)/documents/shareCodes/$(request.resource.data.shareCode)).data.boyId == bid
+          && get(/databases/$(db)/documents/shareCodes/$(request.resource.data.shareCode)).data.until > request.time)
+        // an adult who joined can step away (only himself; the parent who added him stays)
+        || (isGuardian(resource.data) && uid() != resource.data.guardians[0]
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['guardians'])
+          && request.resource.data.guardians == resource.data.guardians.removeAll([uid()]));
+      // only the parent who added him can erase him
+      allow delete: if signedIn() && resource.data.guardians[0] == uid();
 
       match /state/{doc} {
         allow read, write: if doc == 'main'
@@ -47,13 +70,20 @@ service cloud.firestore {
     }
 
     match /classes/{cid} {
-      allow read: if signedIn() && uid() in resource.data.rebbes;
+      allow read: if signedIn() && (uid() in resource.data.rebbes || isHeadOf(resource.data.get('schoolId', null)));
       allow create: if signedIn() && request.resource.data.rebbes == [uid()]
         && okName(request.resource.data.name)
         && request.resource.data.code is string
         && getAfter(/databases/$(db)/documents/joinCodes/$(request.resource.data.code)).data.classId == cid;
       allow update: if signedIn() && uid() in resource.data.rebbes
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']);
+        && (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+          // the rebbe links his class to a school with the principal's code, or unlinks it
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['schoolId','schoolCode','schoolName'])
+            && ((request.resource.data.schoolId == null && request.resource.data.schoolCode == null && request.resource.data.schoolName == null)
+              || (request.resource.data.schoolCode is string
+                && exists(/databases/$(db)/documents/schoolCodes/$(request.resource.data.schoolCode))
+                && get(/databases/$(db)/documents/schoolCodes/$(request.resource.data.schoolCode)).data.schoolId == request.resource.data.schoolId
+                && get(/databases/$(db)/documents/schoolCodes/$(request.resource.data.schoolCode)).data.schoolName == request.resource.data.schoolName))));
       allow delete: if signedIn() && uid() in resource.data.rebbes;
     }
 
@@ -66,6 +96,41 @@ service cloud.firestore {
         && request.resource.data.item is string && request.resource.data.item.size() < 80
         && request.resource.data.path is string && request.resource.data.path.matches('clips/' + cid + '[.](webm|m4a)');
       allow read, update, delete: if false;
+    }
+
+    // Schools: a principal makes one; its code lets rebbeim link their classes. He sees those classes and their boys only.
+    match /schools/{sid} {
+      allow read: if signedIn() && uid() in resource.data.heads;
+      allow create: if signedIn() && request.resource.data.heads == [uid()]
+        && okName(request.resource.data.name)
+        && request.resource.data.keys().hasOnly(['name','heads','code','created'])
+        && request.resource.data.code is string
+        && getAfter(/databases/$(db)/documents/schoolCodes/$(request.resource.data.code)).data.schoolId == sid;
+      allow update: if signedIn() && uid() in resource.data.heads
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']);
+      allow delete: if false;
+    }
+    match /schoolCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.owner == uid()
+        && request.resource.data.keys().hasOnly(['schoolId','schoolName','owner'])
+        && getAfter(/databases/$(db)/documents/schools/$(request.resource.data.schoolId)).data.heads == [uid()];
+      allow update, delete: if false;
+    }
+
+    // Share codes: a parent lets a tutor or the other parent see and practice with his boy. Good for 7 days.
+    match /shareCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.owner == uid()
+        && request.resource.data.keys().hasOnly(['boyId','boyName','owner','until'])
+        && isGuardian(boy(request.resource.data.boyId))
+        && request.resource.data.boyName == boy(request.resource.data.boyId).name
+        && request.resource.data.until is timestamp
+        && request.resource.data.until < request.time + duration.value(8, 'd');
+      allow delete: if signedIn() && resource.data.owner == uid();
+      allow update: if false;
     }
 
     match /joinCodes/{code} {

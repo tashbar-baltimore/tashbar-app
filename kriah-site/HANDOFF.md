@@ -50,6 +50,47 @@ alone and it tells him if he was right.
 - Signs worth checking: where a child does not see them by accident (the grown-ups' lock).
 - Recordings of letters/nekudos: the school records its own with a rebbe.
 
+- **Blueprint steps 1-3 (built 2026-12-15, after the first live setup):**
+  - **The rebbe's 5-minute group lesson** (`public/lesson.js`): on the class page each group (boys with the
+    same top gap) gets I do (1 min, with the memory pictures), we do (2 min, 6 cards), you do (2 min, each boy's
+    own cards in turn), when one slips, send home tonight. Same lesson all day (seeded).
+  - **A code for a tutor or the other parent**: the parent makes a 7-day code; the tutor types it and sees the
+    boy and practices; he can step away but cannot erase the boy (only the first parent can).
+  - **The principal's page**: "For principals: my school" makes a school and a code for rebbeim; a rebbe types it
+    on his class page ("Add to the school", can take it out). The principal sees every class: moving up / no new
+    step in 3 weeks / just started / signs worth checking, the most common gap per class, and which boys show a
+    sign. Read-only: he cannot practice or change anything. Rules: `schools`, `schoolCodes`, `isHeadOfClass`.
+  - **Build the word** (solo warm-up, part 5): pieces (letter with its nekudah) in order, right to left, one
+    look-alike decoy with its clue. Words come from steps he already reads right. Never counts as reading.
+- **The library room's page** (blueprint step 4, first version): "Read a page (with a grown-up)" in the Library room.
+  16 words in 4 lines, only kinds of words he already reads right, made only of letters and nekudos he reads right.
+  The grown-up taps any word he slips on; those are saved as wrong (mode 'page') and come back in practice.
+  Right words are not counted (no timing). Code Aleph books and the Kriyah comics come later.
+- Live since 2026-12-15 ~17:40 UTC with accounts, Google sign-in and recording (HoS gave github-deploy the
+  Firebase Admin role, clicked Storage "Get started" and turned on Google).
+- **Tracing for all 27 letters**: roads for ש, ת, ך, ם, ן, ף, ץ drawn by hand in `tools/make-trace.js` (HAND), each
+  checked over its outline; the tracing box grows down for letters below the line.
+- **Which picture?** (solo peg review, part 5): a letter he has met shows big; he taps its memory picture from three
+  (look-alikes first); a wrong tap says which letter that picture is. Never counts as reading.
+- NEXT: hear-it-tap-it waits for the rebbe's recordings; then the HoS's layout pass; girls' wording and pictures.
+
+## Words the boy sees (HoS 2026-12-15: "everything should make sense for kids ... the pegs should be normal. It shouldn't be so wordy.")
+- Every memory picture is a normal, everyday thing a frum boy knows, and its line is "Name. Thing. sound!"
+  (3-5 words). No odd stories. Look-alike clues are one short line ("Dot: b. No dot: v.").
+- Game hints are 2-4 words ("Start on the right.", "Look again."). No explanations on the boy's screens;
+  explanations belong on the grown-up's screens only.
+- Changed this day: zip line -> zipper (Zayin), cough drop -> candy (Kaf/Chaf), pizza -> tzedakah box (Tzadik),
+  tack in a tire -> a dot (Tuf/Suf); all lines shortened. Pegs still need a rebbe's check.
+- **Letter pictures = the school's Aleph-Beis poster** (HoS 2026-12-15: "use some of that for pegging ... nothing odd ...
+  very natural, very kid-friendly"): all 32 letters use `art/pics/abp-*` (each letter made of a real thing whose Hebrew
+  word has its sound: Avatiach, Balonim, Gevinah, Deles, ...). Line: "Gimmel. Gevinah. g!". As he learns a letter the
+  picture washes out and the plain letter shows (`.pegart.photo`). `tools/site-art.js` copies the abp files in.
+  The catalog rows say where they are used and that the HoS allowed it. Nekudos keep the drawn pictures (no poster
+  for them yet). Ordered 2026-12-15: `kriah-site/orders/KRIAH-NEK-1.md` (9 pictures, abp-nek-*, thread 1a27ba18b7bd40ef).
+  When they come: check each against its prompt and the picture rules (the plain letter is the point, as in the poster:
+  write that exception in the catalog row, allowed by the HoS who ordered it), add to art/ with catalog rows, and in
+  tools/make-pegs.js use them for the nekudos the way POSTER does for letters.
+
 ## Next steps, in the HoS's order
 1. ~~Clear marking~~ (done) 2. ~~Gap report~~ (done) 4. ~~Game~~ (first version done)
 3. ~~**Teach with pegs**~~ (first version done): `public/pegs.js` is made by `tools/make-pegs.js` (letter

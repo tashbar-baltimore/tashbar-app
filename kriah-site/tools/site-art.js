@@ -10,6 +10,8 @@ const pics=new Set(code.match(/'ycw-[a-z0-9-]+'/g).map(s=>s.slice(1,-1)));
 for(const p of pics){ const one=path.join(lib,'pics',p+'.webp');
   const files=fs.existsSync(one)?[p+'.webp']:[1,2,3].map(i=>p+'-'+i+'.webp');
   for(const f of files){ fs.copyFileSync(path.join(lib,'pics',f), path.join(out('art'),f)); n++; } }
+// the school Aleph-Beis poster pictures used as memory pictures (pegs.js: art/abp-....webp)
+for(const p of new Set(code.match(/abp-[a-z0-9-]+(?=\.webp)/g)||[])){ fs.copyFileSync(path.join(lib,'pics',p+'.webp'), path.join(out('art'),p+'.webp')); n++; }
 // sounds: every 'sfx-...' name; a name ending in '-' is a numbered set (sfx-right-1 ... )
 const all=fs.readdirSync(path.join(lib,'sounds'));
 for(const s of new Set(code.match(/sfx-[a-z0-9-]+/g))){ for(const f of all.filter(f=>f.endsWith('.mp3')&&(s.endsWith('-')?f.startsWith(s)&&/^\d+\.mp3$/.test(f.slice(s.length)):f===s+'.mp3'))){

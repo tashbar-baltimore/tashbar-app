@@ -24,14 +24,20 @@ const crown = n => { const i=Math.max(0,RANKS.findIndex(r=>r.name===n));
   return `<span class="rank" title="Rank ${i+1} of ${RANKS.length}">&#9819; ${esc(n)} <span class="pips" aria-label="rank ${i+1} of ${RANKS.length}">${RANKS.map((r,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span><small>${i+1} of ${RANKS.length}</small></span>`; };
 
 /* ---- saving: practice is saved a moment after each tap, and at once at the end ---- */
+function moveOf(K){ const W=K.S.weeks||{}, ks=Object.keys(W).map(Number).sort((a,b)=>a-b); if(ks.length<2) return 'new';
+  const last=ks[ks.length-1], from=ks.find(k=>k>=last-3); return (W[last].steps>W[from].steps || W[last].solid-W[from].solid>=5) ? 'moving' : 'steady'; }
 function summaryOf(K){
   const H = K.holes(), st = id => K.status(id), tried = K.BANK.filter(i=>K.S.items[i.id]&&K.S.items[i.id].h.length);
   const cur = STEPS.find(sp=>!K.stepDone(sp.id));
-  return { top: H.slice(0,3).map(h=>({type:h.type, t:h.t, where:h.where||''})),
+  // the top gaps, with what the rebbe's group lesson needs (lesson.js): the look-alike pair, the piece, the rule
+  const keep = h => Object.fromEntries(Object.entries({type:h.type, t:h.t, where:h.where||'', a:h.a, b:h.b, nek:h.nek, cue:h.cue, item:h.item, step:h.step}).filter(([,v])=>v!==undefined&&v!==null));
+  return { top: H.slice(0,3).map(keep),
     step: cur ? cur.name : 'All steps done', stepId: cur ? cur.id : null,
     g: tried.filter(i=>['FAST','KEPT'].includes(st(i.id))).length, y: tried.filter(i=>st(i.id)==='RIGHT').length,
     r: tried.filter(i=>st(i.id)==='LEARNING').length, sessions: K.S.sessions||0, best: K.S.best||0,
-    checkup: !!K.S.checkupDone, day: today(), rank: rankOf(K).name };
+    checkup: !!K.S.checkupDone, day: today(), rank: rankOf(K).name,
+    // for the principal's page: signs worth checking, and whether he is moving (from the weekly snapshots)
+    signs: window.KriahReport ? window.KriahReport.signs(K, today()).map(x=>x.t) : [], move: moveOf(K) };
 }
 function save(now){
   if(!BID || !K) return; clearTimeout(saveT);
@@ -55,7 +61,7 @@ function home(){
   <h2>${done?'Ready for today':'Start with the checkup'}</h2>
   <p class="muted">${done?'About 10 minutes. It mixes review, his top problem, and a little new.':'About 10 minutes. It is also his first practice: it only decides where to start.'}</p>
   ${done?homeGame():''}
-  <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="palace">The palace</button><button data-go="race">One-minute race</button><button data-go="catch">Catch the letter (he can play alone)</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
+  <div class="row">${done?`<button class="gold" data-go="today">Today's practice</button><button data-go="palace">The palace</button><button data-go="race">One-minute race</button><button data-go="catch">Catch the letter (he can play alone)</button><button data-go="build">Build the word (alone)</button><button data-go="pegs">Which picture? (alone)</button><button data-go="map">${name()}'s gap map</button>`:`<button class="gold" data-go="check">Start the checkup</button>`}</div>
   ${done&&H[0]?`<p style="margin-top:14px"><b>Working on now:</b> ${esc(H[0].t)} (${esc(H[0].where)})</p>`:''}
  </section>
  <section class="panel"><h3 style="margin-top:0">How it works</h3><ol class="how">
@@ -166,8 +172,8 @@ function fixIt(it, code, done){
   let kid='', steps=[], title='Fix it now';
   if(tw && peg(tw[0]) && peg(tw[1])){ const a=peg(tw[0]), b=peg(tw[1]), anc=pairOf(tw[0],tw[1]);
     title=`He mixed up ${esc(a.name)} and ${esc(b.name)}`;
-    kid=`<div class="pegrow">${[[tw[0],a],[tw[1],b]].map(([c,p])=>`<div class="pegcard"><div class="pegpic">${p.svg}</div><p class="muted">${esc(p.name)}: <b>${esc(p.sound)}</b></p></div>`).join('')}</div>`;
-    steps=[`Point to each picture and say its line. ${anc?heb(anc):''}`, `Say both together: "${esc(a.name)}, ${esc(a.sound)}. ${esc(b.name)}, ${esc(b.sound)}."`, `Point to one, then the other. He says each sound alone.`]; }
+    kid=`<div class="pegrow">${[[tw[0],a],[tw[1],b]].map(([c,p])=>`<div class="pegcard"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div>`;
+    steps=[`Point to each picture. Say its line together. ${anc?heb(anc):''}`, `Say both together: "${esc(a.name)}, ${esc(a.sound)}. ${esc(b.name)}, ${esc(b.sound)}."`, `Point to one, then the other. He says each sound alone.`]; }
   else if(pegFor(it)){ const p=pegFor(it);
     kid=`<div class="pegcard solo"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`;
     steps=[`Show him the picture and read the line.`, `Say it together: "${esc(p.name)}, ${esc(p.sound)}."`, `Cover the picture with your hand. He says it alone.`]; }
@@ -208,6 +214,103 @@ function catchPage(){
       <li>&#9733; ${nb?`A new best: <b>${r.hit}</b>!`:`Your best: ${best}`}</li></ul>
       <div class="row"><button class="gold" data-go="catch">Play again</button><button data-go="home">Back</button></div></section>`; });
   RUN={race:true, stop:g.stop}; }
+/* Build the word: solo. He puts the pieces (each letter with its nekudah) in order, right to left, to match the word.
+   A computer can check it without listening, so it is a warm-up only: it never counts as reading and never moves him up. */
+const BUILD_STEPS=['two','closed','sheva','long','vav','yud','quiet','chataf','dagesh','endpasach','katan'];
+const piecesOf = w => w.match(/[א-ת][֑-ׇ]*/g) || [];
+function buildWords(){
+  const known=new Set(K.BANK.filter(i=>BUILD_STEPS.includes(i.step)&&['RIGHT','FAST','KEPT'].includes(K.status(i.id))).map(i=>i.step));
+  if(!known.size && K.S.checkupDone) known.add('two');
+  const xs=K.BANK.filter(i=>known.has(i.step)&&piecesOf(i.show).length>=2&&piecesOf(i.show).length<=5);
+  for(let i=xs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [xs[i],xs[j]]=[xs[j],xs[i]]; }
+  return xs.slice(0,8); }
+function buildPage(){
+  const ws=buildWords();
+  if(ws.length<4){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>Build the word opens once ${name()} reads his first words with two letters. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+  let n=0, miss=0, clean=0; Stage.on(); Stage.setCount(0);
+  const one=()=>{ const w=ws[n], ps=piecesOf(w.show), tw=twinsOf(ps[0][0])[0];
+    // one look-alike piece is mixed in, so he has to look closely
+    const decoy=tw?tw.o+ps[0].slice(1):null, tiles=ps.map((p,i)=>({p,i})).concat(decoy&&!ps.includes(decoy)?[{p:decoy,i:-1}]:[]);
+    for(let i=tiles.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [tiles[i],tiles[j]]=[tiles[j],tiles[i]]; }
+    let at=0, slip=false;
+    app.innerHTML=`<section class="panel run build"><div class="hud"><div class="top"><span>Build the word</span><span>${n+1} of ${ws.length}</span></div></div>
+     <div class="kid"><div class="big word" dir="rtl">${esc(w.show)}</div>
+     <div class="slots" dir="rtl">${ps.map((_,i)=>`<span class="slot" data-s="${i}"></span>`).join('')}</div>
+     <div class="btiles" dir="rtl">${tiles.map((t,k)=>`<button class="btile" data-k="${k}">${esc(t.p)}</button>`).join('')}</div>
+     <p class="muted bhint">Start on the right.</p></div>
+     <div class="row"><button data-go="home">Stop</button></div></section>`;
+    app.querySelectorAll('.btile').forEach(b=>b.onclick=()=>{ const t=tiles[+b.dataset.k];
+      if(t.p===ps[at]){ const sl=app.querySelector(`.slot[data-s="${at}"]`); sl.textContent=t.p; sl.classList.add('full'); b.disabled=true; b.classList.add('used'); Game.Sound.play('sfx-pop-1'); at++;
+        if(at===ps.length){ if(!slip) clean++; Stage.right(app.querySelector('.kid .big'), !slip); Game.Sound.play('sfx-coin-1'); Stage.setCount(clean); n++; setTimeout(()=>n<ws.length?one():end(), 900); } }
+      else { slip=true; miss++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); Game.Sound.play('sfx-pop-2');
+        const h=app.querySelector('.bhint'); h.textContent=t.i<0&&tw?`Look again: ${tw.cue}`:'Look again. Right to left.'; } }); };
+  const end=()=>{ const day=today(), best=Math.max(0,...(K.S.builds||[]).map(b=>b.clean)), nb=clean>best;
+    K.S.builds=(K.S.builds||[]).concat([{day,clean,miss,of:ws.length}]).slice(-40); save();
+    const stars=clean===ws.length?3:clean>=ws.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
+    app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
+     <h2>You built ${ws.length} words!</h2><ul class="won"><li>${clean} built with no slip.</li><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
+     <div class="row"><button class="gold" data-go="build">Play again</button><button data-go="home">Back</button></div></section>`; };
+  RUN={race:true, stop:()=>{}}; one(); }
+/* A page to read (the library room): lines made only of words whose letters and nekudos he already reads right,
+   plus words he already reads. He reads it aloud to a grown-up, who taps any word he slips on; those come back in practice. */
+const PAGE_STEPS=BUILD_STEPS.concat(['siddur','sheva2']);
+function pageWords(){
+  const good=id=>['RIGHT','FAST','KEPT'].includes(K.status(id));
+  const L=new Set(K.BANK.filter(i=>i.step==='let'&&good(i.id)).map(i=>i.parts[0]||i.show));
+  const Nk=new Set(K.BANK.filter(i=>i.step==='nek'&&good(i.id)).map(i=>i.neks[0]));
+  // only kinds of words he has already read right (no reading rule he has not met yet); first words always, once he knows letters
+  const steps=new Set(K.BANK.filter(i=>PAGE_STEPS.includes(i.step)&&good(i.id)).map(i=>i.step)); if(L.size&&Nk.size) steps.add('two');
+  const xs=K.BANK.filter(i=>steps.has(i.step)&&(good(i.id)||(i.parts.length&&i.parts.every(x=>L.has(x))&&i.neks.every(x=>Nk.has(x)))));
+  for(let i=xs.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [xs[i],xs[j]]=[xs[j],xs[i]]; }
+  return xs.slice(0,16); }
+function pagePage(){
+  const ws=pageWords(); Stage.off();
+  if(ws.length<12){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>A page opens once ${name()} reads enough letters and nekudos right. Keep going with today's practice.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+  const slip=new Set(), lines=[0,1,2,3].map(r=>ws.slice(r*4,r*4+4)).filter(l=>l.length);
+  app.innerHTML=`<section class="panel readpage"><h2>A page for ${name()} to read</h2>
+   <p class="muted">Every word here uses only letters and nekudos he already reads right. He reads the whole page out loud. Tap any word he slips on.</p>
+   <div class="page" dir="rtl">${lines.map(l=>`<p>${l.map(w=>`<button class="pw" data-w="${esc(w.id)}">${esc(w.show)}</button>`).join(' ')}</p>`).join('')}</div>
+   <div class="row"><button class="gold" id="pdone">He read it all</button><button data-go="home">Back</button></div></section>`;
+  app.querySelectorAll('.pw').forEach(b=>b.onclick=()=>{ const id=b.dataset.w; slip.has(id)?slip.delete(id):slip.add(id); b.classList.toggle('slip', slip.has(id)); Game.Sound.play('sfx-pop-1'); });
+  document.getElementById('pdone').onclick=()=>{ const day=today(); slip.forEach(id=>K.record(id,false,'WRONG',null,day,'page'));
+    K.S.pages=(K.S.pages||[]).concat([{day,words:ws.length,slips:slip.size}]).slice(-60); save();
+    const clean=ws.length-slip.size, stars=!slip.size?3:slip.size<=2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars);
+    app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
+     <h2>${name()} read a whole page: ${ws.length} words!</h2>
+     <ul class="won"><li>${clean} read with no slip.</li><li>Pages read so far: ${K.S.pages.length}</li>
+     ${slip.size?`<li>These come back in tomorrow's practice: <bdi dir="rtl" class="hx">${ws.filter(w=>slip.has(w.id)).map(w=>esc(w.show)).join('  ')}</bdi></li>`:''}</ul>
+     <div class="row"><button class="gold" data-go="page">Another page</button><button data-go="home">Back</button></div></section>`; }; }
+/* Which picture? Solo peg review: a letter he has met shows big; he taps its memory picture from three (look-alikes first).
+   It strengthens the letter-picture-sound link; a computer can check it without listening, so it never counts as reading. */
+function pegRound(){
+  const met=K.BANK.filter(i=>i.step==='let'&&K.S.items[i.id]&&K.S.items[i.id].h.length&&pegFor(i));
+  const seen=new Set(), uniq=met.filter(i=>{ const k=pegFor(i).name; if(seen.has(k)) return false; seen.add(k); return true; });
+  const mix=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  return {pool:uniq, qs:mix(uniq.slice()).slice(0,8)}; }
+function pegsPage(){
+  const R=pegRound(); Stage.off();
+  if(R.pool.length<3){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>Which picture? opens once ${name()} has met 3 letters. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
+  let n=0, clean=0; Stage.on(); Stage.setCount(0);
+  const one=()=>{ const it=R.qs[n], P=pegFor(it), tw=twinsOf(it.parts[0]||it.show).map(t=>t.o);
+    const others=R.pool.filter(x=>pegFor(x).name!==P.name), near=others.filter(x=>tw.includes(x.parts[0]||x.show));
+    const pick=near.concat(others.filter(x=>!near.includes(x)).sort(()=>Math.random()-.5)).slice(0,2);
+    const ch=[it].concat(pick).sort(()=>Math.random()-.5); let slip=false;
+    app.innerHTML=`<section class="panel run pegq"><div class="hud"><div class="top"><span>Which picture?</span><span>${n+1} of ${R.qs.length}</span></div></div>
+     <div class="kid"><div class="big" dir="rtl">${esc(it.show)}</div>
+     <div class="pchoices">${ch.map((x,k)=>`<button class="pchoice" data-k="${k}"><span class="pegpic">${pegFor(x).svg}</span></button>`).join('')}</div>
+     <p class="bhint">Tap its picture.</p></div>
+     <div class="row"><button data-go="home">Stop</button></div></section>`;
+    app.querySelectorAll('.pchoice').forEach(b=>b.onclick=()=>{ const x=ch[+b.dataset.k];
+      if(x===it){ if(!slip) clean++; b.classList.add('right'); Stage.right(app.querySelector('.kid .big'), !slip); Game.Sound.play('sfx-coin-1'); Stage.setCount(clean);
+        app.querySelector('.bhint').textContent=P.line; app.querySelectorAll('.pchoice').forEach(c=>c.disabled=true); n++; setTimeout(()=>n<R.qs.length?one():end(), 1600); }
+      else { slip=true; b.disabled=true; b.classList.add('wrongpick'); Game.Sound.play('sfx-pop-2'); app.querySelector('.bhint').textContent=`That one is ${pegFor(x).name}. Look again.`; } }); };
+  const end=()=>{ const day=today(), best=Math.max(0,...(K.S.pegrevs||[]).map(b=>b.clean)), nb=clean>best;
+    K.S.pegrevs=(K.S.pegrevs||[]).concat([{day,clean,of:R.qs.length}]).slice(-40); save();
+    const stars=clean===R.qs.length?3:clean>=R.qs.length-2?2:1; Game.Sound.play(stars===3?'sfx-fanfare-1':'sfx-star-'+stars); Stage.off(); RUN=null;
+    app.innerHTML=`<section class="panel reward"><div class="stars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">&#9733;</span>`).join('')}</div>
+     <h2>${clean} of ${R.qs.length} on the first try!</h2><ul class="won"><li>&#9733; ${nb?`A new best: <b>${clean}</b>!`:`Your best: ${best}`}</li></ul>
+     <div class="row"><button class="gold" data-go="pegs">Play again</button><button data-go="home">Back</button></div></section>`; };
+  RUN={race:true, stop:()=>{}}; one(); }
 function race(){
  const ids=K.raceItems(); if(ids.length<5){ app.innerHTML=`<section class="panel"><h2>Not yet</h2><p>The race uses things he already reads right. Do today's practice first.</p><div class="row"><button class="gold" data-go="home">Back</button></div></section>`; return; }
  let i=0,right=0,left=60,t0=performance.now(),tick; const day=today(); Stage.on(); Stage.setCount(0);
@@ -256,7 +359,7 @@ function map(justDone){
 }
 app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go; Voice.cancel(); Stage.off();
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
- if(v==='home') home(); else if(v==='check'||v==='today') startRun(v==='check'?'check':'today'); else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage();
+ if(v==='home') home(); else if(v==='check'||v==='today') startRun(v==='check'?'check':'today'); else if(v==='map') map(); else if(v==='race') race(); else if(v==='catch') catchPage(); else if(v==='build') buildPage(); else if(v==='page') pagePage(); else if(v==='pegs') pegsPage();
  else if(v==='send'){ map(); const t=summary(), box=document.getElementById('sendbox');
   box.innerHTML='<div class="ask" style="background:transparent;border:2px solid var(--line)"><b>Copy this into an email to his rebbe.</b><textarea id="sumtext" readonly style="width:100%;min-height:220px;margin-top:8px;font:15px/1.45 Nunito,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea><div class="row"><button id="copysum" class="gold">Copy</button></div></div>';
   document.getElementById('sumtext').value=t; box.scrollIntoView({block:'start'});
@@ -291,7 +394,7 @@ function signIn(){ BID = null; K = null;
 }
 
 async function boysPage(){ BID = null; K = null; RUN = null;
-  const [boys, classes] = await Promise.all([Store.boys(), Store.classes()]);
+  const [boys, classes, schools] = await Promise.all([Store.boys(), Store.classes(), Store.schools()]);
   app.innerHTML = `<section class="panel"><h2>${boys.length ? 'Who is reading today?' : 'Add your son'}</h2>
    <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${b.summary&&b.summary.rank?crown(b.summary.rank):''}<br><span class="muted">${b.summary ? esc(b.summary.top[0] ? 'Working on: '+b.summary.top[0].t : 'Now learning: '+b.summary.step) : 'Start with the checkup'}</span></div>
      ${dots(b.summary)}<button class="gold" data-boy="${esc(b.id)}">Start</button></div>`).join('')}</div>
@@ -301,19 +404,36 @@ async function boysPage(){ BID = null; K = null; RUN = null;
    ${boys.length ? `<section class="panel"><h3 style="margin-top:0">His rebbe</h3><p class="muted">If his rebbe uses this too, type the class code he gives you. Then his rebbe can see his gap map and practice with him.</p>
    <div class="boys">${boys.map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> <span class="muted">${b.classId?'is in '+esc(b.className||'a class'):'no class yet'}</span></div>
      ${b.classId?`<button data-leave="${esc(b.id)}">Leave the class</button>`:`<input class="in" style="width:9em" placeholder="Class code" data-code="${esc(b.id)}"><button data-join="${esc(b.id)}">Join</button>`}
-     <button class="plain" data-rm="${esc(b.id)}">Remove</button></div>`).join('')}</div><p class="err" id="err2"></p></section>`:''}
+     ${Store.mine(b)?`<button class="plain" data-rm="${esc(b.id)}">Remove</button>`:`<button class="plain" data-step="${esc(b.id)}">Stop seeing him</button>`}</div>`).join('')}</div><p class="err" id="err2"></p></section>`:''}
+   ${Store.canShare ? `<section class="panel"><h3 style="margin-top:0">A tutor or the other parent</h3>
+   ${boys.filter(b=>Store.mine(b)).length ? `<p class="muted">Give them a code, so they can practice with him and see the same plan. It works for 7 days.</p>
+   <div class="boys">${boys.filter(b=>Store.mine(b)).map(b=>`<div class="boy"><div class="grow"><b>${esc(b.name)}</b> <span class="code" data-shown="${esc(b.id)}" hidden></span></div><button data-share="${esc(b.id)}">Make a code</button></div>`).join('')}</div>` : ''}
+   <p class="muted">Got a code from a parent? Type it here.</p>
+   <div class="row"><input class="in" id="sc" placeholder="Code" maxlength="8" autocomplete="off" style="width:9em"><button id="joinb">Join</button></div><p class="err" id="err4"></p></section>` : ''}
    <section class="panel"><h3 style="margin-top:0">For rebbeim: my classes</h3>
    ${classes.length?`<div class="boys">${classes.map(c=>`<div class="boy"><div class="grow"><b>${esc(c.name)}</b><br><span class="muted">Code for parents: </span><span class="code">${esc(c.code)}</span></div><button data-class="${esc(c.id)}">Open the class</button></div>`).join('')}</div>`
     :'<p class="muted">Make a class, then give its code to the parents. Each boy joins when his parent types the code.</p>'}
-   <div class="row"><input class="in" id="cn" placeholder="Class name, e.g. Kitah Alef" maxlength="30" autocomplete="off"><button id="addc">Make a class</button></div><p class="err" id="err3"></p></section>`;
+   <div class="row"><input class="in" id="cn" placeholder="Class name, e.g. Kitah Alef" maxlength="30" autocomplete="off"><button id="addc">Make a class</button></div><p class="err" id="err3"></p></section>
+   ${Store.canSchool ? `<section class="panel"><h3 style="margin-top:0">For principals: my school</h3>
+   ${schools.length?`<div class="boys">${schools.map(x=>`<div class="boy"><div class="grow"><b>${esc(x.name)}</b><br><span class="muted">Code for rebbeim: </span><span class="code">${esc(x.code)}</span></div><button data-school="${esc(x.id)}">Open the school</button></div>`).join('')}</div>`
+    :'<p class="muted">Make your school, then give its code to your rebbeim. Each rebbe adds his class with the code, and you see every class on one page.</p>'}
+   ${schools.length?'':`<div class="row"><input class="in" id="sn" placeholder="School name" maxlength="30" autocomplete="off"><button id="adds">Make a school</button></div>`}<p class="err" id="err5"></p></section>` : ''}`;
   const byId = Object.fromEntries(boys.map(b=>[b.id,b]));
   app.querySelectorAll('[data-boy]').forEach(x=>x.onclick=()=>openBoy(byId[x.dataset.boy]));
   app.querySelectorAll('[data-class]').forEach(x=>x.onclick=()=>classPage(x.dataset.class).catch(fail));
   document.getElementById('addb').onclick = () => Store.addBoy(document.getElementById('bn').value).then(b=>openBoy(b), errBox('err'));
   document.getElementById('bn').onkeydown = e => { if(e.key==='Enter') document.getElementById('addb').click(); };
   document.getElementById('addc').onclick = () => Store.addClass(document.getElementById('cn').value).then(boysPage, errBox('err3'));
+  app.querySelectorAll('[data-school]').forEach(x=>x.onclick=()=>schoolPage(x.dataset.school).catch(fail));
+  const ads=document.getElementById('adds'); if(ads) ads.onclick = () => Store.addSchool(document.getElementById('sn').value).then(boysPage, errBox('err5'));
   app.querySelectorAll('[data-join]').forEach(x=>x.onclick=()=>{ const c=app.querySelector(`[data-code="${x.dataset.join}"]`).value; Store.joinClass(x.dataset.join,c).then(boysPage, errBox('err2')); });
   app.querySelectorAll('[data-leave]').forEach(x=>x.onclick=()=>Store.leaveClass(x.dataset.leave).then(boysPage, errBox('err2')));
+  app.querySelectorAll('[data-share]').forEach(x=>x.onclick=()=>Store.shareBoy(x.dataset.share, byId[x.dataset.share].name).then(code=>{
+    const el=app.querySelector(`[data-shown="${x.dataset.share}"]`); el.textContent=code; el.hidden=false; x.textContent='Make a new code'; }, errBox('err4')));
+  const jb=document.getElementById('joinb'); if(jb){ jb.onclick=()=>Store.joinBoy(document.getElementById('sc').value).then(boysPage, errBox('err4'));
+    document.getElementById('sc').onkeydown=e=>{ if(e.key==='Enter') jb.click(); }; }
+  app.querySelectorAll('[data-step]').forEach(x=>x.onclick=()=>{ if(x.dataset.sure) return Store.leaveBoy(x.dataset.step).then(boysPage, errBox('err2'));
+    x.dataset.sure='1'; x.textContent='Tap again: you will no longer see '+byId[x.dataset.step].name; });
   app.querySelectorAll('[data-rm]').forEach(x=>x.onclick=()=>{ if(x.dataset.sure) return Store.removeBoy(x.dataset.rm).then(boysPage, errBox('err2'));
     x.dataset.sure='1'; x.textContent='Tap again to erase '+byId[x.dataset.rm].name+' and all his practice'; });
 }
@@ -324,12 +444,42 @@ async function classPage(cid){ BID = null; K = null; RUN = null;
   boys.forEach(b=>{ const s=b.summary, k = !s||!s.checkup ? 'zz:Checkup not done yet' : s.top[0] ? s.top[0].type+':'+s.top[0].t : 'zy:No clear gap: keep going'; (groups[k]=groups[k]||[]).push(b); });
   const keys = Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length || a.localeCompare(b));
   app.innerHTML = `<section class="panel"><h2>${esc(c.name)}</h2><p class="muted">${boys.length} ${boys.length===1?'boy':'boys'}. Code for parents: <span class="code">${esc(c.code)}</span></p>
-   <p>Boys with the same problem are together, so you can work with each group at once.</p>
-   ${keys.map(k=>`<div class="group"><h3>${esc(k.split(':').slice(1).join(':'))} (${groups[k].length})</h3><div class="boys">${groups[k].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>{ const s=b.summary;
-     return `<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${s&&s.rank?crown(s.rank):''}<br><span class="muted">${s?'Step: '+esc(s.step)+(s.top[0]&&s.top[0].where?' · <bdi>'+esc(s.top[0].where)+'</bdi>':'')+' · '+s.sessions+(s.sessions===1?' practice':' practices')+(s.best?' · race best '+s.best:''):'not started'}</span></div>${dots(s)}<button class="noprint" data-cboy="${esc(b.id)}">Practice with him</button></div>`; }).join('')}</div></div>`).join('') || '<p class="muted">No boys yet. Give the parents the code.</p>'}
+   <p>Boys with the same problem are together. Each group has a ready 5-minute lesson: open it, teach the group, done.</p>
+   ${keys.map((k,gi)=>{ const g=groups[k], h=!/^z[yz]:/.test(k)&&g[0].summary&&g[0].summary.top[0];
+     return `<div class="group"><h3>${esc(k.split(':').slice(1).join(':'))} (${g.length})</h3>${h&&window.KriahLesson?`<details class="lessonbox" ${gi===0?'open':''}><summary>The 5-minute lesson for ${g.length===1?'him':'these '+g.length+' boys'}</summary>${window.KriahLesson.render(h, g.map(b=>b.name).sort(), lessonPeg)}</details>`:''}<div class="boys">${groups[k].sort((a,b)=>a.name.localeCompare(b.name)).map(b=>{ const s=b.summary;
+     return `<div class="boy"><div class="grow"><b>${esc(b.name)}</b> ${s&&s.rank?crown(s.rank):''}<br><span class="muted">${s?'Step: '+esc(s.step)+(s.top[0]&&s.top[0].where?' · <bdi>'+esc(s.top[0].where)+'</bdi>':'')+' · '+s.sessions+(s.sessions===1?' practice':' practices')+(s.best?' · race best '+s.best:''):'not started'}</span></div>${dots(s)}<button class="noprint" data-cboy="${esc(b.id)}">Practice with him</button></div>`; }).join('')}</div></div>`; }).join('') || '<p class="muted">No boys yet. Give the parents the code.</p>'}
+   ${Store.canSchool?`<div class="noprint schoolline">${c.schoolId?`<p class="muted">Your principal sees this class: <b>${esc(c.schoolName||'your school')}</b>. <button class="plain" id="unl">Take it out of the school</button></p>`
+     :`<p class="muted">Does your principal use this? Type the school code he gives you.</p><div class="row"><input class="in" id="schc" placeholder="School code" maxlength="8" autocomplete="off" style="width:9em"><button id="lnk">Add to the school</button></div>`}<p class="err" id="err6"></p></div>`:''}
    <div class="row noprint"><button class="gold" data-go="boys">Back</button><button onclick="print()">Print</button></div></section>`;
   const byId = Object.fromEntries(boys.map(b=>[b.id,b]));
   app.querySelectorAll('[data-cboy]').forEach(x=>x.onclick=()=>openBoy(byId[x.dataset.cboy]));
+  const lnk=document.getElementById('lnk'); if(lnk) lnk.onclick=()=>Store.linkClass(cid, document.getElementById('schc').value).then(()=>classPage(cid), errBox('err6'));
+  const unl=document.getElementById('unl'); if(unl) unl.onclick=()=>{ if(unl.dataset.sure) return Store.unlinkClass(cid).then(()=>classPage(cid), errBox('err6'));
+    unl.dataset.sure='1'; unl.textContent='Tap again: the principal will no longer see this class'; };
+}
+
+/* the principal's page: every class on one page. He sees how each class is moving and which boys show a sign worth checking; nothing to change. */
+async function schoolPage(sid){ BID = null; K = null; RUN = null;
+  const sc = (await Store.schools()).find(x=>x.id===sid); if(!sc) return boysPage();
+  const classes = (await Store.schoolClasses(sid)).sort((a,b)=>a.name.localeCompare(b.name));
+  const all = await Promise.all(classes.map(c=>Store.classBoys(c.id)));
+  const kind = b => { const s=b.summary; return !s||!s.checkup ? 'new' : s.move==='steady' ? 'stuck' : s.move==='moving' ? 'moving' : 'new'; };
+  let tot={boys:0,moving:0,stuck:0,new:0}, flagged=[];
+  const rows = classes.map((c,i)=>{ const bs=all[i], n={moving:0,stuck:0,new:0};
+    bs.forEach(b=>{ n[kind(b)]++; const sg=(b.summary&&b.summary.signs)||[]; if(sg.length) flagged.push({c:c.name, b:b.name, sg}); });
+    tot.boys+=bs.length; tot.moving+=n.moving; tot.stuck+=n.stuck; tot.new+=n.new;
+    const steps={}; bs.forEach(b=>{ if(b.summary&&b.summary.checkup){ const k=b.summary.step; steps[k]=(steps[k]||0)+1; } });
+    const tops={}; bs.forEach(b=>{ const t=b.summary&&b.summary.top&&b.summary.top[0]; if(t) tops[t.t]=(tops[t.t]||0)+1; });
+    const top=Object.entries(tops).sort((a,b)=>b[1]-a[1])[0];
+    return `<tr><td><b>${esc(c.name)}</b></td><td>${bs.length}</td><td class="ok">${n.moving}</td><td class="${n.stuck?'warn':''}">${n.stuck}</td><td>${n.new}</td>
+      <td>${top?esc(top[0])+' <span class="muted">('+top[1]+')</span>':'<span class="muted">none yet</span>'}</td></tr>`; }).join('');
+  app.innerHTML = `<section class="panel"><h2>${esc(sc.name)}</h2>
+   <p class="muted">${classes.length} ${classes.length===1?'class':'classes'}, ${tot.boys} ${tot.boys===1?'boy':'boys'}. Code for rebbeim: <span class="code">${esc(sc.code)}</span></p>
+   ${classes.length?`<div class="sumrow"><div><b>${tot.moving}</b><span>moving up</span></div><div class="${tot.stuck?'warn':''}"><b>${tot.stuck}</b><span>no new step in 3 weeks</span></div><div><b>${tot.new}</b><span>just started</span></div><div class="${flagged.length?'warn':''}"><b>${flagged.length}</b><span>signs worth checking</span></div></div>
+   <div class="tablewrap"><table class="school"><thead><tr><th>Class</th><th>Boys</th><th>Moving up</th><th>No new step in 3 weeks</th><th>Just started</th><th>Most common gap</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <h3>Signs worth checking</h3>${flagged.length?`<p class="muted">These are signs, not a diagnosis. Talk with his rebbe and parents about a full evaluation.</p><ul class="flags">${flagged.map(f=>`<li><b>${esc(f.b)}</b> <span class="muted">(${esc(f.c)})</span>: ${f.sg.map(esc).join('; ')}</li>`).join('')}</ul>`:'<p class="muted">None right now.</p>'}`
+   :'<p>No classes yet. Give your rebbeim the code above. Each rebbe opens his class and types it under "Does your principal use this?"</p>'}
+   <div class="row noprint"><button class="gold" data-go="boys">Back</button>${classes.length?'<button onclick="print()">Print</button>':''}</div></section>`;
 }
 
 /* ---------------- recordings: only with the parent's permission ---------------- */
@@ -355,6 +505,9 @@ function pegFor(it){ if(!it||!PEGS) return null;
 const fadeOf = id => ({NEW:1, LEARNING:1, RIGHT:.45, FAST:.15, KEPT:.15})[K.status(id)] ?? 1;
 function pegCard(it, p){ return `<div class="pegcard"><div class="pegpic" style="--fade:${fadeOf(it.id)}">${p.svg}</div>
   <p class="pegline">${heb(p.line)}</p><p class="muted">${esc(p.name)}: <b>${esc(p.sound)}</b></p></div>`; }
+/* a peg picture for the rebbe's group lesson (full picture: it is for teaching it the first time) */
+const lessonPeg = (x, nek) => { const p = PEGS && (nek ? PEGS.neks[x] : PEGS.letters[x]);
+  return p ? `<div class="pegcard mini"><div class="pegpic" style="--fade:1">${p.svg}</div><p class="muted">${heb(p.line)}</p></div>` : ''; };
 const pairOf = (a,b) => PEGS && (PEGS.pairs[a+'|'+b] || PEGS.pairs[b+'|'+a]);
 function teachPeg(step, pct, sec){
   const items=(step.teach.both||[step.id]).map(id=>K.ITEM[id]), withPeg=items.map(i=>[i,pegFor(i)]).filter(x=>x[1]);
@@ -433,7 +586,7 @@ function room(r){
   let body='';
   if(r.id==='treasury') body=treasureTiles();
   else if(r.id==='library'){ const met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&K.S.items[i.id]&&K.S.items[i.id].h.length&&pegFor(i));
-    body=`<p>Every letter and nekudah ${name()} has met, with its memory picture. Tap one to see it big${window.KriahTracer?' and trace it':''}.</p>
+    body=`<div class="row" style="justify-content:center;margin-bottom:12px"><button class="gold" data-go="page">Read a page (with a grown-up)</button></div><p>Every letter and nekudah ${name()} has met, with its memory picture. Tap one to see it big${window.KriahTracer?' and trace it':''}.</p>
      <div class="pegshelf">${met.map(i=>`<button class="pegmini" data-peg="${esc(i.id)}"><span class="pegpic" style="--fade:${fadeOf(i.id)}">${pegFor(i).svg}</span><small>${esc(pegFor(i).name)}</small></button>`).join('')||'<p class="muted">The shelf fills up as he meets letters in practice.</p>'}</div>`; }
   else if(r.id==='trophies'){ const days=(K.S.days||[]).map(d=>d.day).sort((a,b)=>a-b); let best=0,run=0; days.forEach((d,i)=>{ run=(i&&d===days[i-1]+1)?run+1:1; best=Math.max(best,run); });
     const cat={}; (K.S.catches||[]).forEach(c=>{ cat[c.pair]=Math.max(cat[c.pair]||0,c.hit); });
@@ -465,7 +618,7 @@ function keepClip(it, mark){
     .catch(e=>console.warn('recording not saved', e)); }
 
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if(!g) return; const v = g.dataset.go;
-  if(!['sound','today','check','race','catch'].includes(v)) Stage.off();
+  if(!['sound','today','check','race','catch','build','pegs'].includes(v)) Stage.off();
   if(v==='grownups') return grownups();
   if(v==='treasure') return room(ROOMS[0]);
   if(v==='palace') return palace();

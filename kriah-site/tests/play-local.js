@@ -82,6 +82,40 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     let caught = false; for (let k=0; k<40 && !caught; k++) { for (const o of await p.$$('.orb')) { if ((await o.textContent()).trim()===want) { await o.evaluate(el=>el.click()); caught = true; break; } } if (!caught) await p.waitForTimeout(250); }
     await p.waitForTimeout(1100); ok(caught && (await p.textContent('#chest b')).trim()==='1', 'catching the right letter puts it in the chest');
     await snap('5b-catch'); await p.click('.catch [data-go=home]'); ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'stopping the catch game leaves the sky');
+    // solo: build the word (pieces in order, right to left; a warm-up, never counted as reading)
+    const before = await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.items));
+    await p.click('[data-go=build]'); await p.waitForSelector('.build .btile, .panel h2');
+    if (await p.$('.build')) {
+      const want = await p.evaluate(()=>document.querySelector('.build .big').textContent.match(/[\u05D0-\u05EA][\u0591-\u05C7]*/g));
+      const wrong = await p.$$eval('.btile', (bs,w)=>bs.findIndex(b=>!w.includes(b.textContent)), want);
+      if (wrong>=0) { await p.click(`.btile >> nth=${wrong}`); ok(/Look again/.test(await p.textContent('.bhint')), 'a look-alike piece gets "Look again" with the clue'); }
+      for (const w of want) await p.click(`.btile:not(.used):text-is("${w}")`);
+      ok((await p.$$('.slot.full')).length===want.length, 'he builds the word piece by piece ('+want.join('')+')');
+      await snap('5c-build'); await p.waitForTimeout(1100);
+      ok(await p.evaluate(b=>JSON.stringify(window.__kriah.K.S.items)===b, before), 'building never counts as reading');
+      await p.click('.build [data-go=home]'); ok(await p.evaluate(()=>document.getElementById('stage').hidden), 'stopping the build game leaves the sky');
+    } else ok(false, 'build the word did not open');
+    // the library room's page: words made only of what he reads right; a slip comes back in practice
+    await p.evaluate(()=>{ const b=document.createElement('button'); b.dataset.go='page'; document.getElementById('app').appendChild(b); b.click(); });
+    await p.waitForSelector('.readpage, .panel h2');
+    if (await p.$('.readpage')) {
+      const n = (await p.$$('.pw')).length; ok(n>=12, 'a page of '+n+' words he can read');
+      const id = await p.getAttribute('.pw >> nth=0', 'data-w'); await p.click('.pw >> nth=0'); ok(!!(await p.$('.pw.slip')), 'the grown-up taps a word he slipped on');
+      await snap('5d-page'); await p.click('#pdone'); await p.waitForSelector('.reward');
+      ok(await p.evaluate(id=>{ const h=window.__kriah.K.S.items[id].h; return h[h.length-1].mode==='page' && !h[h.length-1].ok; }, id), 'the slipped word comes back in practice');
+      await p.click('.reward [data-go=home]');
+    } else ok(/Not yet/.test(await p.textContent('.panel h2')), 'a page waits until he reads enough');
+    // solo: which picture? (peg review; a warm-up, never counted as reading)
+    const before2 = await p.evaluate(()=>JSON.stringify(window.__kriah.K.S.items));
+    await p.click('[data-go=pegs]'); await p.waitForSelector('.pegq, .panel h2');
+    if (await p.$('.pegq')) {
+      ok((await p.$$('.pchoice')).length===3, 'he sees a letter and 3 memory pictures');
+      let sawLook=false; for (let k=0;k<3 && !(await p.$('.pchoice.right'));k++){ await p.click(`.pchoice:not([disabled]) >> nth=0`); await p.waitForTimeout(150); if(/Look again/.test(await p.textContent('.bhint'))) sawLook=true; }
+      ok(!!(await p.$('.pchoice.right')), 'tapping its picture lights it up'+(sawLook?', and a wrong one says which letter it is':''));
+      await snap('5e-pegs'); await p.waitForTimeout(1800);
+      ok(await p.evaluate(b=>JSON.stringify(window.__kriah.K.S.items)===b, before2), 'the picture game never counts as reading');
+      await p.click('.pegq [data-go=home]');
+    } else ok(/Not yet/.test(await p.textContent('.panel h2')), 'which picture? waits until he has met 3 letters');
     await p.click('[data-go=today]'); await p.waitForSelector('.big, .teach'); await snap('5-today');
     const w = await p.evaluate(()=>document.documentElement.scrollWidth); ok(w <= vp.width, 'no sideways scroll at '+vp.width);
     // a mistake in daily practice: fix it now (picture or beats, 3 steps), and it comes back once later
