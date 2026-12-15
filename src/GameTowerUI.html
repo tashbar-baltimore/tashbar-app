@@ -497,7 +497,7 @@
     var light = new T3.Sprite(new T3.SpriteMaterial({ map: gt, transparent: true, depthWrite: false, opacity: 0 })); light.position.z = -0.2; sc.add(light); h.light = light;
     var pic = function (file, cb) { try { new T3.TextureLoader().load('/pics/' + file, function (tx) { if (H !== h) return; tx.colorSpace = T3.SRGBColorSpace; tx.anisotropy = 4; cb(tx); }, undefined, function () {}); } catch (e) {} };   /* picture order 1: each painting swaps in when it is in the library; until then the hall keeps its built look */
     pic('game-tower-doorface-1.webp', function (tx) { var df = new T3.Mesh(new T3.PlaneGeometry(2.02, 2.02), new T3.MeshStandardMaterial({ map: tx, transparent: true, alphaTest: 0.5, roughness: 0.45, metalness: 0.35 })); df.position.z = 0.203; df.receiveShadow = true; door.add(df); inner.visible = false; (h.sock || []).forEach(function (k) { k.visible = false; }); });
-    pic('game-tower-key-1.webp', function (tx) { h.keyTex = tx; var kp = new T3.Mesh(new T3.PlaneGeometry(1.1, 0.55), new T3.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: 0.4, side: T3.DoubleSide, toneMapped: false })); kp.position.x = 0.4; key.children.forEach(function (c) { c.visible = false; }); key.add(kp); });   /* picture order 2: the painted key (the flying key and the keys on the wall) */
+    pic('game-tower-key-1.webp', function (tx) { h.keyTex = tx; var kp = new T3.Mesh(new T3.PlaneGeometry(1.1, 0.55), new T3.MeshBasicMaterial({ map: tx, transparent: true, alphaTest: 0.4, side: T3.DoubleSide, toneMapped: false })); kp.position.x = -0.55; key.children.forEach(function (c) { c.visible = false; }); key.add(kp); });   /* picture order 2: the painted key (the flying key and the keys on the wall) */
     pic('game-tower-keyrack-1.webp', function (tx) { var rb = new T3.Mesh(new T3.PlaneGeometry(1, 2), new T3.MeshStandardMaterial({ map: tx, transparent: true, alphaTest: 0.4, roughness: 0.8 })); rb.receiveShadow = true; sc.add(rb); h.board = rb; });   /* the key board the 3 keys hang on */
     pic('game-tower-arch-1.webp', function (tx) { var am = new T3.Mesh(new T3.PlaneGeometry(1, 1), new T3.MeshStandardMaterial({ map: tx, transparent: true, alphaTest: 0.45, roughness: 0.85 })); am.receiveShadow = true; sc.add(am); h.arch = am; frame.visible = false; h.vault.visible = false; h.place(); });   /* picture order 2: the carved arch, in every room */
     if (V.ch === 't1') {   /* the Gate Hall's own painted back wall */
@@ -537,7 +537,7 @@
       light.position.set(h.cx, h.cy, -2.2); light.scale.set(r * 3.2, r * 3.2, 1);
       floor.position.y = h.cy - r * 1.18; skirt.position.set(0, floor.position.y + 0.22, -0.48);
       var lx = Math.min(r * (h.arch ? 2.15 : 1.75), h.th * h.ar * 0.7); h.lamps.forEach(function (g) { g.visible = lx > r * 1.3; g.position.set(h.cx + g.userData.side * lx, floor.position.y, 0.3); g.scale.setScalar(Math.max(0.45, r * 0.62)); });
-      key.scale.setScalar(r * 0.95); };
+      key.scale.setScalar(r * (h.keyTex ? 1.3 : 0.95)); };
     /* review 5 (D1, the broccoli test): on a wide screen his keys hang in the hall itself, on the wall beside the door; he taps the key, and it flies into the lock (core world input) */
     h.rack = []; h.rackY = [0.36, 0.53, 0.7]; h.ray = new T3.Raycaster(); h.focus = -1;
     h.rackPick = function (ev) { if (!h.rack.length || !h.api) return; var b = h.el.getBoundingClientRect(), m = new T3.Vector2((ev.clientX - b.left) / b.width * 2 - 1, -((ev.clientY - b.top) / b.height) * 2 + 1);
@@ -564,7 +564,8 @@
     if (k) { var age = t - k.t, fly = V.reduce ? 0.01 : 0.3, from = k.from || hallScreen(h, V.w * (wide() ? 0.86 : 0.5), wide() ? V.h * 0.55 : V.h * 0.86);
       /* the key flies from the tiles, tip first, and goes INTO the keyhole at a slant (so its bow faces the boy), then turns a clear quarter turn */
       var ks = h.r * 0.95, yaw = h.keyTex ? Math.PI - 0.5 : Math.PI / 2 + 1.0, dx = Math.cos(yaw), dz = -Math.sin(yaw), deep = k.ok ? 0.5 : 0.8, hz = h.r * 0.11;
-      var to = { x: h.cx - dx * deep * ks, y: h.cy + h.r * 0.05, z: hz - dz * deep * ks }, p = Math.min(1, age / fly), e = 1 - Math.pow(1 - p, 3);
+      var to = h.keyTex ? { x: h.cx, y: h.cy + h.r * 0.05, z: hz + 0.05 } : { x: h.cx - dx * deep * ks, y: h.cy + h.r * 0.05, z: hz - dz * deep * ks },   /* review 8: the painted key's tip is its pivot: it goes into the hole and turns there */
+         p = Math.min(1, age / fly), e = 1 - Math.pow(1 - p, 3);
       key.visible = true; key.rotation.order = 'YXZ';
       key.position.set(from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e + Math.sin(Math.PI * e) * h.r * 0.45, to.z + (1 - e) * 1.4);
       key.rotation.set(0, Math.PI + (yaw - Math.PI) * e, 0);
@@ -621,6 +622,7 @@
   function rackPx(h) { if (!h || !h.rack || !h.rack.length) return 0; if (h.rack[0].userData.px) return h.rack[0].userData.px; return Math.round(0.62 * h.r * 0.5 / (2 * h.th) * Math.max(320, h.el.clientHeight)); }   /* the word plate's height in px (B4) */
   function hallAnswer(r, api) {
     var h = H; if (!h || !h.ready) return; var t = h.S.time, plate = null;
+    try { if (api && api.sound) api.sound('game-sfx-click', { vol: 0.5 }); } catch (e) {}   /* review 8 (D2): a click on the tap itself */
     var nOp = r.item ? N(r.item) : null, snapTo = r.ok && nOp && nOp.op === 'end' ? keyWord(r) : '';   /* review 6 (D1): Snap on the ending: the key flies with the plain word and the ending snaps on in the lock */
     try { var w = snapTo ? nOp.d[1] : keyWord(r); if (w) { plate = h.S.plate(w, { w: 1.7, h: 0.5, tex: 'plaster' }); plate.material.transparent = true; plate.scale.setScalar(h.r * 0.5); h.S.scene.add(plate); } } catch (e) { plate = null; }
     if (h.key) dropPlate(h, h.key);   /* a quick boy: the last key's plate goes before the new one comes */
@@ -629,7 +631,10 @@
     h.key = { t: t, ok: !!r.ok, plate: plate, from: fr, snap: snapTo };
     if (r.ok) { var i = V.mode === 'place' ? Math.min(V.need - 1, V.turned - 1) : Math.max(0, (r.stones || 1) - 1); h.lit[i] = t + (V.reduce ? 0 : 0.3);
       var a = Math.PI / 2 - i / 20 * Math.PI * 2; setTimeout(function () { if (H === h) hallBurst(h, h.cx + Math.cos(a) * h.r * 0.66, h.cy + Math.sin(a) * h.r * 0.66, 10); }, V.reduce ? 0 : 300);
-      var rate = 1 + Math.min(10, r.streak || 0) * 0.03; setTimeout(function () { if (H !== h) return; try { if (api && api.sound) api.sound('game-sfx-crystal', { rate: rate, vol: 0.7 }); } catch (e) {} }, V.reduce ? 0 : 300); }   /* review 6 (D2): the impact sound lands with the key and climbs with his streak */
+      var rate = 1 + Math.min(10, r.streak || 0) * 0.03, five = r.streak && r.streak % 5 === 0;
+      setTimeout(function () { if (H !== h) return; try { if (api && api.sound) { api.sound('game-sfx-lever', { vol: 0.55 }); api.sound('game-sfx-crystal', { rate: rate, vol: 0.7 });
+        if (five) { api.sound('game-sfx-sparkle', { vol: 0.6 }); api.sound('game-sfx-stone-1', { rate: 1.2, vol: 0.5 }); } } } catch (e) {}
+        if (five && !V.reduce && h.key) h.key.t += 0.09; }, V.reduce ? 0 : 300); }   /* review 8 (D2): the key lands with a turn and a chime; 5 in a row: a short hold and a 3-sound chord */   /* review 6 (D2): the impact sound lands with the key and climbs with his streak */
     else { try { if (api && api.sound) api.sound('game-sfx-soft-miss'); } catch (e) {} }
   }
 
