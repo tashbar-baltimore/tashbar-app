@@ -84,6 +84,10 @@ jobs:
             echo "::warning::No recordings storage yet, so the site goes live WITHOUT recording. HoS clicks: console.firebase.google.com -> tashbar-learning-live -> Build -> Storage -> Get started (Production mode) -> Done. Then run this workflow again."; fi
 
       - name: Put in the privacy rules (only for the kriyah database and bucket)
+        id: rules
+        # If the publishing account may not put rules in yet, the site still goes live, saving on each device only
+        # (no accounts), until the HoS gives it the Firebase Admin role and this runs again.
+        continue-on-error: true
         run: |
           cd kriah-site
           only=firestore
@@ -95,6 +99,7 @@ jobs:
           npx -y firebase-tools@13 deploy --config firebase.kriyah.json --only "$only" --project "$PROJECT" --non-interactive
 
       - name: Turn on email sign-in and allow the site's address
+        if: steps.rules.outcome == 'success'
         env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
         run: |
           api="https://identitytoolkit.googleapis.com/admin/v2/projects/$PROJECT/config"; h=(-H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT")
@@ -117,6 +122,7 @@ jobs:
           [ "$gc" = 200 ] && echo "Google sign-in is on." || echo "::notice::Google sign-in is not on yet: Authentication -> Sign-in method -> Add new provider -> Google -> Enable -> Save. Email sign-in works without it."
 
       - name: Find or make the web app "Kriyah Kingdom" and write its settings
+        if: steps.rules.outcome == 'success'
         env: { TOKEN: '${{ steps.auth.outputs.access_token }}' }
         run: |
           api="https://firebase.googleapis.com/v1beta1/projects/$PROJECT/webApps"; h=(-H "Authorization: Bearer $TOKEN" -H "x-goog-user-project: $PROJECT")
@@ -141,6 +147,9 @@ jobs:
           print('config.js written for app', keep['appId'])
           PY
 
+      - name: Say what is still needed for accounts
+        if: steps.rules.outcome != 'success'
+        run: echo "::warning::The privacy rules could not be put in (the publishing account needs the Firebase Admin role), so the site goes live saving on each device only. HoS clicks - console.cloud.google.com -> IAM -> github-deploy -> Edit -> Add role 'Firebase Admin' -> Save. Then run this workflow again."
       - name: Build the site (pictures and sounds from the shared art library)
         run: node kriah-site/tools/site-art.js
 
