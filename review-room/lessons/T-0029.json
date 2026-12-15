@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 8, strand 4 'Point of view and the author', RL.8.6. Rebuilt from 1.0 READ.LIT.L09.09 Dramatic Irony. He reads a whole short play and finds, scene by scene, what the audience knows that the characters do not, and how that gap builds suspense and humor. Then a new scene with help, and a last scene alone.",
  "meta": {
   "jobId": "T-0029",
-  "version": 4,
+  "version": 5,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "8",
@@ -458,7 +458,7 @@
      "choices": [
       "Only a little of the liver is left.",
       "Reb Shimon has been dreaming about the liver all week.",
-      "Moshe covered the small dish with foil."
+      "Moshe told Zeidy the liver spilled."
      ],
      "answer": "Only a little of the liver is left.",
      "proof": [
@@ -622,19 +622,19 @@
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
   "g4_clearWords": 4,
-  "g5_noConfusion": 3,
+  "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 3,
   "g8_fairContent": 4,
-  "g9_graphics": 3,
-  "g10_interesting": 5,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "wrongAnswers": [
-   "Scene 12 (case) Q2 'What feeling does this gap build?': Tatty ends 'closed the closet slowly, smiling' and says 'All week?', so choice 'Humor only: Tatty knows about the gift already' is defensible; the key 'Suspense, then a smile' is not the only right answer. Same doubt for Q1 (does Tatty not know?)."
+   "What does the audience know that Zeidy does not?"
   ],
   "proofCheck": [
    {
@@ -682,9 +682,12 @@
     "ok": "yes"
    },
    {
+    "q": "Why do the boys plan a farewell for a rebbe who is staying? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "What does the reader know that Tatty does not, when he opens the door?",
-    "ok": "no",
-    "note": "'in the hall closet behind the winter coats' is a clause that does not say a present was hidden; key the whole first sentence 'Yaakov hid the birthday present ... behind the winter coats.'"
+    "ok": "yes"
    },
    {
     "q": "What does the reader know that the uncle does not?",
@@ -699,19 +702,19 @@
     "ok": "yes"
    },
    {
-    "q": "What does the audience know that Zaidy does not?",
+    "q": "What does the audience know that Zeidy does not?",
     "ok": "yes"
    },
    {
-    "q": "What does Zaidy believe?",
+    "q": "What does Zeidy believe?",
     "ok": "yes"
    },
    {
-    "q": "What does the audience feel as Zaidy lifts the foil?",
+    "q": "What does the audience feel as Zeidy lifts the foil?",
     "ok": "yes"
    },
    {
-    "q": "Why might the audience also smile at Zaidy’s words about his batch?",
+    "q": "Why might the audience also smile at Zeidy’s words about his batch?",
     "ok": "yes"
    },
    {
@@ -721,27 +724,27 @@
    {
     "q": "What did Rabbi Gross wrongly believe?",
     "ok": "yes"
+   },
+   {
+    "q": "What does the gap make the audience feel?",
+    "ok": "yes"
    }
   ],
   "mustFix": [
-   "Scene 12 (case): rewrite the ending so Tatty clearly does not know (e.g. he shrugs, gets a sweater, and Yaakov slumps in relief) or the case has two right readings.",
-   "Scene 12 Q1: change proof to the whole first sentence; choice 'Yaakov's little brother is hiding in the closet' is silly.",
-   "Scene 5 picture 'g7-lit-new-boy-seat' has the alt 'boys at their desks look toward the door' here but a different alt (boy keeping a chair for a shy new boy) in T-0027's done scene; one alt is false. Give this picture one true alt, and it does not match a scene of boys whispering by the back wall.",
-   "Scene 14 (check) Q1/Q2 choices 'Reb Shimon brought the liver' and 'Zaidy knows Moshe dropped it' are silly; replace with real mistakes.",
-   "nextDay: add a question on what the gap makes the audience feel (suspense or humor), so tomorrow covers every part."
+   "Scene 14 (check) Q1 'What does the audience know that Zeidy does not?': choice 3 'Moshe covered the small dish with foil' is also true (Zeidy never saw who covered it), so the marked answer is not the only right one. Change choice 3 to a sensible wrong guess the text rules out, e.g. 'Moshe told Zeidy the liver spilled'."
   ],
   "shouldFix": [
-   "Scene 6 has no pickHint.",
-   "Scene 6 picture (letter writing) does not fit an office scene.",
-   "Scene 12 case: tefillin straps as a birthday present.",
-   "Kodesh touches for a rebbe: Scene 12: tefillin straps as a present; Scene 14: Shabbos preparation and chopped liver. A rebbe should glance."
+   "Tomorrow Q1/Q3 are prose, not a play; fine for an unseen case, but one line of stage-direction style would match the I can.",
+   "Tomorrow Q3 choice 'Sadness, because the boys are tired' is easy to dismiss; make it a real mistake (e.g. 'Worry only, because the boys might get in trouble').",
+   "Check Q4 choice 2 'He is joking because he knows it spilled' contradicts the text (he is proud); fine, but weaker than a real guess."
   ],
-  "notes": "Funniest and best-built plot in the set (Thursday play). The case has two readings and picture alts clash; fix those before a boy sees it.",
+  "notes": "Strong Grade 8 step: irony, then suspense or humor, proved with lines. One last-case question has a second true choice.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 7, 7 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, the office picture shown after he answers, the hidden gift said as a conclusion.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
    "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied (loose stand-in pictures not changed).",
-   "15 Dec 2026 must-fix round: case ending rewritten, decoys and proofs fixed, tomorrow covers the feeling."
+   "15 Dec 2026 must-fix round: case ending rewritten, decoys and proofs fixed, tomorrow covers the feeling.",
+   "15 Dec 2026 (lead): check Q1 third choice is now a guess the text rules out (Moshe never tells Zeidy)."
   ]
  }
 }

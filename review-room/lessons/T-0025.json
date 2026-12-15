@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0025",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "from1": {
    "lessonId": "READ.LIT.L05.02",
    "title": "Who's Telling?",
@@ -19,7 +19,10 @@
   "pathPosition": "READ.LIT.L05.02 in Unit 4.6, before READ.LIT.L05.07 What the Narrator Knows",
   "builder": "Claude Code session (Dec 14)",
   "reviewer": "",
-  "lastChanged": "2026-12-15"
+  "lastChanged": "2026-12-15",
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell if a story is told in first person or third person, and explain what that teller can and cannot let me know.",
@@ -729,7 +732,7 @@
   "g1_skill": 4,
   "g2_learningNotInstructions": 4,
   "g3_understandsRightAway": 4,
-  "g4_clearWords": 3,
+  "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 4,
   "g7_realTeaching": 4,
@@ -737,9 +740,9 @@
   "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -812,6 +815,10 @@
     "ok": "yes"
    },
    {
+    "q": "Could Tzvi Hirsch tell you how the searchers knew to look west? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "Who is telling this?",
     "ok": "yes"
    },
@@ -846,20 +853,19 @@
    {
     "q": "Whose thoughts does this teller let you know?",
     "ok": "yes"
+   },
+   {
+    "q": "Could Nosson, if he told this with I, say what Shmuly wished?",
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "Scene 17 (check) Q3 choice 'He told Tzvi Hirsch to stay' and Q2 choices 'Tzvi Hirsch told him he would leave' / 'He was not on the rock': not in the text, nonsense or contradicted at once. Replace with real mistakes (e.g. 'He was too far away to hear Tzvi Hirsch', 'The outside teller wrote it, so he is not first person').",
-   "nextDay: both questions test the outside teller only. Add one question that tests a first-person limit (e.g. 'Could Nosson, if he told it with I, say what Shmuly dreamed?') so tomorrow covers 'can and cannot know' for both tellers.",
-   "nextDay Q2 choice 'Nobody's' is silly; replace with 'Only Nosson's'.",
-   "Scene 4 text is about 100 words; Grade 4 limit is about 90. Cut one sentence."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 4 and scene 9 wrong choices 'Avrumi ... first person' / 'Tzvi Hirsch in his notebook' are fine, but 'Both of them' in check Q1 is not tempting: change it.",
-   "Scene 11 proof ('Back at camp', 'Up on the mountain') are fragments: tap whole sentences.",
-   "Kodesh touches for a rebbe: Scene 11: the camp says Tehillim together (rebbe to glance at it)."
+   "Hook say is about 31 words (limit 30 for Grade 4); trim 'Read the rescue told twice' sentence.",
+   "Check Q2 choice 3 'He did not care if Tzvi Hirsch ran off' is easy to dismiss; use a sensible guess the text rules out.",
+   "Tomorrow Q3 proof leans on Shmuly's wish; add 'Across the dining room' only if the question is about where Nosson sits."
   ],
-  "notes": "Good ladder step (first/third person plus what each can know) with real text and tidy twins. Last case decoys are weak and tomorrow does not test the first-person limit.",
+  "notes": "Strong Grade 4 step up: person, then what the teller can and cannot know. Check and tomorrow each test person and limits.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene (could Tzvi Hirsch know how they knew?), hook cut to 30 words, wrong choices lengthened and kept to things on each page, three right choices said as conclusions.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",

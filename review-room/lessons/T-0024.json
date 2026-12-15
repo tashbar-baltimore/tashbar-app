@@ -5,7 +5,7 @@
  "meta": {
   "jobId": "T-0024",
   "version": 4,
-  "status": "DRAFT, not reviewed",
+  "status": "PREVIEW READY",
   "subject": "READ",
   "grade": "3",
   "unit": "Grade 3 · Read Closely",
@@ -17,7 +17,10 @@
    "lessonId": "(none)",
    "title": "New for 2.0: fills a gap",
    "seenHow": "1.0 has no lesson for this skill in this grade"
-  }
+  },
+  "playedVersion": 4,
+  "playedBy": "session play robot (build-kit/play-record.js): laptop 1366x768 and phone 390x844, 2+ misses on purpose",
+  "playedDate": "2026-12-15"
  },
  "skill": {
   "iCan": "I can tell my own view apart from what a character thinks and from what the narrator shows.",
@@ -714,14 +717,14 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 4,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
-  "g8_fairContent": 3,
-  "g9_graphics": 3,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
+  "g9_graphics": 4,
   "g10_interesting": 4,
   "g11_connection": 4,
-  "g12_independentProof": 3,
+  "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
   "wrongAnswers": [],
   "proofCheck": [
@@ -786,6 +789,10 @@
     "ok": "yes"
    },
    {
+    "q": "Did Chaim forget the club? Say it with proof.",
+    "ok": "yes"
+   },
+   {
     "q": "How does Moishe see the robin?",
     "ok": "yes"
    },
@@ -818,28 +825,25 @@
     "ok": "yes"
    },
    {
-    "q": "How does Zaidy see her?",
+    "q": "How does Zeidy see her?",
     "ok": "yes"
    },
    {
     "q": "What does the narrator tell us for sure?",
     "ok": "yes"
+   },
+   {
+    "q": "Now YOU: was Mendy right about the dove? Say your view from the clues.",
+    "ok": "yes"
    }
   ],
-  "mustFix": [
-   "nextDay (Tomorrow's story): add a 3rd/4th question 'Now YOU: was Mendy right about the dove? Say your view from the clues' so tomorrow also covers 'my own view' (the I can has three parts; tomorrow tests only two).",
-   "Scene 18 (check) Q2 choice 3 'His brother wants to go out' and Q3 choice 3 'Ari wished he could go out, too': the text never says this. Replace with choices about things on the page (e.g. 'Yossi is sad because they can't play outside' as the true-but-not-the-answer choice).",
-   "nextDay Q3 choices 'The dove wanted to bother Mendy' and 'was about to fly away': not in the text and silly. Replace with sensible guesses the text rules out (e.g. 'Mendy was scared of the bird').",
-   "Scene 8 twin and scene 9 twin: silly choices ('Ezra was cooking supper', 'came on time for supper', 'His car was stuck', 'playing with his pet kitten'). Make each a real mistake a careless reader could make."
-  ],
+  "mustFix": [],
   "shouldFix": [
-   "Scene 15 (solved) shows the dove-on-nest picture that is tomorrow's story picture: use another picture.",
-   "Scene 8 picture (muddy boots) shows the clue the question asks him to find: put it after the answer (picAfter).",
-   "Scene 12 twin choice 'The team needed him more than anyone' contradicts the text: weak decoy.",
-   "Spelling: Zaidy/Zaidy mixed (nextDay).",
-   "Kodesh touches for a rebbe: Shabbos Street Club, shul and Rebbi mentions only; no kodesh content needing a rebbe."
+   "Scene 5 choice 3 'Dovid has no idea and asks where Chaim is' is weak: Naftali asks, not Dovid. Use a sensible guess the text rules out.",
+   "Twin scene 8 'Ezra was helping to cook supper' and twin scene 9 'He was stuck under a car' are easy to dismiss; make each a real careless-reader mistake.",
+   "Scene 10 is a reading page with no question; fine, but one tiny tap would keep him reading."
   ],
-  "notes": "Solid Grade 3 lesson with a real 'who thinks what' task; strongest part is the because scene. Weak spots: silly or off-text decoys in twins and the check, and tomorrow leaves out 'my view'.",
+  "notes": "Clear Grade 3 lesson: view, clues, own view; check and tomorrow both test all three parts. Wrong choices are mostly fair.",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 2, 10 twins with two twins scenes, a build-the-because scene (did Chaim forget?), hook cut to 20 words, wrong choices lengthened and kept to things on each page so the right choice is not the longest.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",

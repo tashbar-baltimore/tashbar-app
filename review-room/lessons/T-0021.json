@@ -811,20 +811,15 @@
   "g4_clearWords": 4,
   "g5_noConfusion": 3,
   "g6_flow": 4,
-  "g7_realTeaching": 3,
-  "g8_fairContent": 3,
+  "g7_realTeaching": 4,
+  "g8_fairContent": 4,
   "g9_graphics": 4,
-  "g10_interesting": 5,
+  "g10_interesting": 4,
   "g11_connection": 4,
   "g12_independentProof": 4,
   "scoredBy": "fresh reviewer (did not write it)",
-  "scoredVersion": 3,
+  "scoredVersion": 4,
   "date": "2026-12-15",
-  "fixedAfterScoring": [
-   "15 Dec 2026: audit upgrade: review page from Grade 6, 13 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, tonight's date said as a conclusion.",
-   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
-   "15 Dec 2026 must-fix round: the secular classic (After Twenty Years) was replaced by a new original frum story, The Promise at Berel's, with every question, choice, proof, hint, twin and the because scene rewritten; quarter-to-ten time fixed; suspicion proof needs both sentences; silly decoys replaced; a setting-changes-choice question added to the last case."
-  ],
   "wrongAnswers": [],
   "proofCheck": [
    {
@@ -832,9 +827,8 @@
     "ok": "yes"
    },
    {
-    "q": "Why does the waiting man explain himself before the officer even asks?",
-    "ok": "no",
-    "note": "The proof only shows a man in a dark doorway; it does not by itself show why he explains himself to the officer (the suspicion)."
+    "q": "Why does the waiting man explain himself before the volunteer even asks?",
+    "ok": "yes"
    },
    {
     "q": "Why does Elchonon explain himself before the guard asks?",
@@ -857,7 +851,7 @@
     "ok": "yes"
    },
    {
-    "q": "Why is he sure Jimmy will come, even with no letters for years?",
+    "q": "Why is he sure Yossi will come, even with no letters for years?",
     "ok": "yes"
    },
    {
@@ -869,7 +863,7 @@
     "ok": "yes"
    },
    {
-    "q": "According to Zaidy, how do the two places shape people?",
+    "q": "According to Zeidy, how do the two places shape people?",
     "ok": "yes"
    },
    {
@@ -881,7 +875,7 @@
     "ok": "yes"
    },
    {
-    "q": "Which detail shows Bob half-senses that something is off?",
+    "q": "Which detail shows Meir half-senses that something is off?",
     "ok": "yes"
    },
    {
@@ -905,7 +899,7 @@
     "ok": "yes"
    },
    {
-    "q": "What did the dark doorway and the match together let Jimmy do?",
+    "q": "What did the dark street and the flashlight together let Yossi do?",
     "ok": "yes"
    },
    {
@@ -913,7 +907,7 @@
     "ok": "yes"
    },
    {
-    "q": "How did the dark street help Jimmy do his job? Say it with proof.",
+    "q": "How did the dark street help Yossi? Say it with proof.",
     "ok": "yes"
    },
    {
@@ -941,7 +935,7 @@
     "ok": "yes"
    },
    {
-    "q": "Why is the fog so dangerous for Zaidy?",
+    "q": "Why is the fog so dangerous for Zeidy?",
     "ok": "yes"
    },
    {
@@ -950,6 +944,10 @@
    },
    {
     "q": "How does the ending show the plan worked?",
+    "ok": "yes"
+   },
+   {
+    "q": "Why does Reuven ring a bell instead of using the marina lights?",
     "ok": "yes"
    },
    {
@@ -962,15 +960,20 @@
    }
   ],
   "mustFix": [
-   "Scenes 3 and 7: the story says 'barely ten o'clock' (scene 3, and the watch-me line uses it) and later 'Three minutes to ten'. A weak reader sees a contradiction. Change scene 3 to 'barely a quarter to ten' and the demo line to match.",
-   "Scene 4 'Why does the waiting man explain himself?': the proof tap ('a man leaned in the doorway of a darkened store') does not show suspicion; add the officer's walking up to him ('As the policeman walked up to him, the man spoke quickly') as the second proof.",
-   "Silly or text-free wrong choices: scene 6 'It is his birthday' and 'Big Joe Brady's restaurant opens again' (it was torn down); scene 7 'The officer promised to find him'; scene 9 'The rain stops, the sun comes out'; scene 10 'He will not shake hands' (they grasp hands); scene 11 'It shows them the way to the police station'; last case Q1 'The water too cold' and Q2 'He swims out to find the boat'; tomorrow Q1 'The snow kept them home from shul all night' and Q2 'locked the shul and left it empty'; class case 'The Golds are away', 'They go to a restaurant'. Replace with tempting misreadings from each text."
+   "Scene 12 (page) Q 'How does Bob react as he reads the note?': there is no Bob in the story; the man is Meir. Change to 'How does Meir react as he reads the note?'.",
+   "Hints name people who are not in this story: scene 4 pickHint 'Think like a policeman on his beat' (say 'the volunteer'), scene 7 pickHint 'What does he believe about Jimmy himself?' (say 'about Yossi'), scene 10 pickHint 'In the dark Bob cannot see a face' and scene 11 pickHint 'What could Bob not do' (say 'Meir'). A weak reader will be confused by these names."
   ],
   "shouldFix": [
-   "Frum fit: the main story is a secular classic (a restaurant supper, a wanted man from Chicago); a rebbe or the HoS should confirm it for a school text, and no kosher food is shown.",
-   "Kodesh touches for a rebbe: Erev Shabbos power outage and cooking before Shabbos (fine, finished before candle lighting), carrying the pan three blocks before Shabbos, the Blizzard Minyan (Kiddush, challah from the freezer, davening). Nothing treats a melacha as ordinary.",
-   "The last case and tomorrow test mostly 'what the setting did'; add one question where the setting changes a character's choice in a way the boy must infer."
+   "Scene 8 choices 'Both places make men honest' and 'Baltimore makes men rich, and California makes them poor' are weak; use sensible misreadings (e.g. 'Baltimore makes men lazy, and California makes them kind').",
+   "Case (scene 17) picture shows the Shabbos table with kugel, which is the end of the story and not in the text; use a snowy street or dark kitchen, or show it after he answers.",
+   "Tomorrow has only two questions; add one on how the setting shapes the ending (the Blizzard Minyan) so the plot part of the 'I can' is tested.",
+   "Kodesh touches for a rebbe: carrying the pan on Friday before Shabbos (case), candlelight meal, Blizzard Minyan Kiddush and davening (tomorrow)."
   ],
-  "notes": "Strong mystery that really lets setting do the work, with a clean worked example. Most problems are silly decoys and one time slip. Pictures judged from alt text only."
+  "notes": "New original story reads well and every question fits its text. Only leftover names from the old story need fixing.",
+  "fixedAfterScoring": [
+   "15 Dec 2026: audit upgrade: review page from Grade 6, 13 twins with two twins scenes, a build-the-because scene, hook cut to 40 words, balanced answer lengths, tonight's date said as a conclusion.",
+   "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied.",
+   "15 Dec 2026 must-fix round: the secular classic (After Twenty Years) was replaced by a new original frum story, The Promise at Berel's, with every question, choice, proof, hint, twin and the because scene rewritten; quarter-to-ten time fixed; suspicion proof needs both sentences; silly decoys replaced; a setting-changes-choice question added to the last case."
+  ]
  }
 }
