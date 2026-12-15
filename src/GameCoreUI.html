@@ -740,6 +740,10 @@
   W.TLGAME = {
     register: function (g) { if (g && g.id) GAMES[g.id] = g; },
     has: function (id) { return !!GAMES[id]; },
+    reinput: function () {   /* (G-E1W, 2026-12-15) a world that finished loading after the item came asks for its own input: only from choices to world, only before he has tapped; true when it switched */
+      var R = S && S.round; if (!R || !R.item || R.lock || R.typed || S.screen !== 'play' || R.input !== 'choices' || inputOf(R.item) !== 'world') return false;
+      var tg; try { tg = (GAMES[S.id].targets(R.item) || []).slice(0, 9).map(function (t) { return t && typeof t === 'object' ? { v: String(t.v), name: String(t.name != null ? t.name : t.v) } : { v: String(t), name: String(t) }; }); } catch (e) { return false; }
+      if (!tg.length) return false; R.input = 'world'; R.world = tg; R.choices = null; drawPlay(); world('item', R.item); return true; },
     list: function () { return Object.keys(GAMES).map(function (k) { var g = GAMES[k]; return { id: k, name: g.name, subj: g.subj || '', blurb: g.blurb || '', icon: g.icon || '' }; }); },   /* the Game Pavilion lists every learning game from here (G-DOORS) */
     open: function (id, opts) {
       opts = opts || {};
