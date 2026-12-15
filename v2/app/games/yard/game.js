@@ -98,7 +98,7 @@ function pickRun(lv, race) {
 function start(id, race) {
   R = { lv: id, race: !!race, q: pickRun(id, race), k: 0, right: 0, asked: 0, again: [], streak: 0, best: 0, answers: [] };
   S.mount({ grower: { label: race ? 'The Gate Raising' : 'Gate stones', slots: race ? RACE : RUN }, key: 'yard' });
-  W.gateTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
+  W.gateTo(0); W.quarterTo(0); W.upgrades(gear()); W.shot('wagon'); W.clearWagons();
   ui.innerHTML = '<div class="yd-run"><div id="hud"></div><div class="yd-card" id="card"></div><div class="yd-panel" id="panel"></div><div class="yd-trade" id="trade" hidden></div><div class="yd-why" id="why" hidden></div></div>';
   hud();
   const L = id && B.level(id), lines = race ? ['The Gate Raising! Orders from every site.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to raise the gate.'] : ['Today’s orders are for ' + SITES[id] + '.', L.name.split(': ')[1] ? 'The job: ' + L.name.split(': ')[1] + '.' : ''];
@@ -107,6 +107,7 @@ function start(id, race) {
   S.speak(lines.join(' ')); W.talk();
   const run = R; setTimeout(() => { if (R === run) next(); }, 3200);
 }
+const RUSH_MS = 25000;   /* a rush order: beat the bell (25 seconds) for a gold stone; late is still right */
 function hud() { $('#hud').innerHTML = S.hud(); S.wire(); }
 
 function next() {
@@ -119,13 +120,14 @@ function next() {
   else if (R.again.length) { it = R.again.shift().it; again = true; }
   else return finish();
   it.again = again; cur = it; seq++; S.item(); if (again) S.paid = true;
+  it.rush = !again && !R.race && !it.review && R.k > 0 && R.k % 5 === 0; it.t0 = performance.now();
   const sh = H.show(it), op = it.op, d = it.d;
   const tag = again ? 'Again: ' + (sh.tag || '') : it.review ? 'Review: ' + (sh.tag || '') : sh.tag || '';
-  $('#card').innerHTML = '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', op === 'part' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
+  $('#card').innerHTML = (it.rush ? '<div class="yd-rush"><b>Rush order!</b><span><i style="animation-duration:' + RUSH_MS + 'ms"></i></span></div>' : '') + '<div class="yd-q"><div class="yd-qt"><small>' + esc(tag) + '</small><h2>' + sh.html.replace('{in}', op === 'part' ? '<span class="yd-slot" id="slot">?</span>' : op === 'place' || op === 'join' || op === 'jump' ? '<span class="yd-slot">?</span>' : '') + '</h2></div>' +
     '<button class="yd-hear" id="hear" aria-label="Hear it again">🔊</button><button class="yd-how" id="how">How to do it</button></div>';
   $('#card').classList.toggle('yd-muted', !!S.mute);
   $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
-  S.speak(sh.say); W.talk();
+  S.speak((it.rush ? 'Rush order! ' : '') + sh.say); W.talk(); if (it.rush) SFX.creak();
   /* the wagons for this order */
   if (op === 'build') W.wagonsIn([0]);
   else if (op === 'place' || op === 'join') W.wagonsIn([0]);
@@ -146,17 +148,26 @@ function panel(it) {
   const op = it.op, p = $('#panel');
   inp = { op, v: '', h: 0, t: 0, o: 0, picks: [] };
   if (op === 'jump') { const g = dig(it.d[0]); inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = Number(it.d[0]); }
-  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump') {
+  if (op === 'part') { const g = dig(it.d[0]); g[it.d[1]] = 0; inp.h = g[0]; inp.t = g[1]; inp.o = g[2]; inp.start = inp.known = g[0] * 100 + g[1] * 10 + g[2]; }
+  if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'part') {
     p.innerHTML = '<div class="yd-pegs">' + [['Slabs', 'hundreds', 'h'], ['Beams', 'tens', 't'], ['Blocks', 'ones', 'o']].map(r =>
       '<div class="yd-peg" data-k="' + r[2] + '"><b>' + r[0] + '</b><button class="yd-pm" data-k="' + r[2] + '" data-d="-1" aria-label="One less ' + r[0] + '">−</button><span class="yd-tally" id="tal-' + r[2] + '"></span><button class="yd-pm" data-k="' + r[2] + '" data-d="1" aria-label="One more ' + r[0] + '">+</button></div>').join('') + '</div>' + go('Send the load', 'send', true);
     p.querySelectorAll('.yd-pm').forEach(b => b.onclick = () => { if (armed) change(b.dataset.k, +b.dataset.d); });
     tally();
-  } else if (op === 'part') {
+  } else if (op === 'part-keypad') {
     p.innerHTML = '<div class="yd-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0].map(k => '<button class="yd-key" data-k="' + k + '">' + k + '</button>').join('') + '</div>' + go('Send the slip', 'send', true);
     p.querySelectorAll('.yd-key').forEach(b => b.onclick = () => key(b.dataset.k));
   } else if (op === 'order') {
-    p.innerHTML = '<div class="yd-tiles">' + it.d.map((n, i) => '<button class="yd-tile" data-i="' + i + '">' + n + '</button>').join('') + '</div>' + go('Send them in this order', 'send', true);
-    p.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => orderTap(+b.dataset.i));
+    p.innerHTML = '<div class="yd-tapw">Tap the wagons, smallest first.</div>' + go('Send them in this order', 'send', true);
+  } else if (op === 'has') {
+    p.innerHTML = '<div class="yd-tapw">Tap the right wagon.</div>';
+  } else if (op === 'cmp') {
+    p.innerHTML = '<div class="yd-tapw">Tap the bigger load.</div><button class="yd-tile" id="same">The same</button>';
+    $('#same').onclick = () => send('=', $('#same'));
+  } else if (op === 'which') {
+    const ico = { hundreds: 'h', tens: 't', ones: 'o' }, nm = { hundreds: 'slabs', tens: 'beams', ones: 'blocks' };
+    p.innerHTML = '<div class="yd-tiles yd-pieces">' + H.choices(it).map(c => '<button class="yd-tile" data-c="' + esc(c) + '"><i class="yd-ico yd-' + ico[c] + '"></i><span>' + esc(c) + '<small>' + nm[c] + '</small></span></button>').join('') + '</div>';
+    p.querySelectorAll('.yd-tile').forEach(b => b.onclick = () => send(b.dataset.c, b));
   } else {
     const ch = H.choices(it);
     p.innerHTML = '<div class="yd-tiles' + (op === 'cmp' ? ' yd-signs' : '') + '">' + ch.map(c => '<button class="yd-tile" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
@@ -195,6 +206,7 @@ function orderTap(i) {
 function sendNow() {
   if (!inp) return; const op = inp.op;
   if (op === 'build' || op === 'place' || op === 'join' || op === 'jump') return send(String(inp.h * 100 + inp.t * 10 + inp.o), $('#send'));
+  if (op === 'part') return send(String(inp.h * 100 + inp.t * 10 + inp.o - inp.known), $('#send'));
   if (op === 'order') return send(inp.picks.map(i => cur.d[i]).join(', '), $('#send'));
   return send(String(Number(inp.v)), $('#send'));
 }
@@ -216,10 +228,11 @@ function right(it, el) {
   const op = it.op;
   if (!it.again) { R.right++; R.answers.push(1); }
   R.streak++; R.best = Math.max(R.best, R.streak); P.loads++;
-  if (op === 'place' || op === 'join' || op === 'jump' || op === 'part') W.setLoad(0, Number(it.right)); if (op === 'jump') W.relabel(0, String(it.right));   /* the proof: the load of his slip */
+  if (op === 'place' || op === 'join' || op === 'jump') W.setLoad(0, Number(it.right)); if (op === 'part') W.setLoad(0, Number(it.d[0])); if (op === 'jump') W.relabel(0, String(it.right));   /* the proof: the load of his slip */
   S.right(spot(proofLane(it))); W.cheer(); setTimeout(hud, 460);
   const lane = proofLane(it), run = R; SFX.creak();
-  setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; W.lay(R.race && R.right >= RACE_PASS); SFX.stone(); setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 1100); }, 650); }); }, 500);
+  setTimeout(() => { if (R !== run) return; $('#card').style.visibility = $('#panel').style.visibility = 'hidden'; W.shot('gate'); W.liftTo(lane, () => { if (R !== run) return; const gold = it.rush && performance.now() - it.t0 < RUSH_MS; W.lay((R.race && R.right >= RACE_PASS) || gold); SFX.stone();
+      let hold = 650; if (!R.race) { const n = W.stones(); W.quarterTo(Math.floor(n / 4)); if (gold || n % 4 === 0 || n === 10) hold = 2400; if (gold) S.speak('Just in time! A gold stone!'); else if (n === 10) S.speak('Halfway! Look, the new houses are going up.'); else if (n % 4 === 0) S.speak('A new house is up!'); } setTimeout(() => { if (R !== run) return; W.shot('wagon'); setTimeout(() => { if (R === run) next(); }, 1100); }, hold); }); }, 500);
   save();
 }
 function miss(it, el) {
@@ -230,7 +243,7 @@ function miss(it, el) {
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
   /* his own load, the wrong places lit */
   if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'part') {
-    const mine = Number(it.sent) || 0, md = dig(mine), rd = dig(Number(a)); if (mine < 1000) W.setLoad(0, mine, [md[0] !== rd[0], md[1] !== rd[1], md[2] !== rd[2]]);
+    const mine = (Number(it.sent) || 0) + (op === 'part' ? inp.known || 0 : 0), md = dig(mine), rd = dig(op === 'part' ? Number(it.d[0]) : Number(a)); if (mine < 1000) W.setLoad(0, mine, [md[0] !== rd[0], md[1] !== rd[1], md[2] !== rd[2]]);
   }
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : '';
@@ -287,14 +300,17 @@ function finish() {
 
 /* ---------- input: tap a wagon (has, order), keys ---------- */
 $('#world').addEventListener('pointerdown', e => {
-  if (!armed || !cur) return; const i = W.wagonAt(e.clientX); if (i < 0) return;
+  if (!armed || !cur) return; const i = W.wagonAt(e.clientX, e.clientY); if (i < 0) return;
   if (cur.op === 'has') send(String(cur.d[2 + i]), null);
+  else if (cur.op === 'cmp') send(i === 0 ? (cur.d[0] === cur.d[1] ? '<' : '>') : '<', null);
   else if (cur.op === 'order') orderTap(i);
 });
 addEventListener('keydown', e => {
   if (!armed || !inp) return;
   if (/^[0-9]$/.test(e.key) && $('.yd-pad')) { key(e.key); e.preventDefault(); }
   else if (e.key === 'Backspace' && $('.yd-pad')) { key('⌫'); e.preventDefault(); }
+  else if (/^[1-4]$/.test(e.key) && (cur.op === 'has' || cur.op === 'order' || cur.op === 'cmp') && +e.key <= W.count()) { const i = +e.key - 1;
+    if (cur.op === 'has') send(String(cur.d[2 + i]), null); else if (cur.op === 'order') orderTap(i); else send(i === 0 ? (cur.d[0] === cur.d[1] ? '<' : '>') : '<', null); }
   else if (e.key === 'Enter') { const s = $('#send'); if (s && !s.disabled) sendNow(); }
 });
 

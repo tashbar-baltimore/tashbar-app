@@ -25,7 +25,7 @@ fs.writeFileSync(path.join(OUT, 'kit.js'), '/* made from src/UiKit.html by v2/ga
 fs.writeFileSync(path.join(OUT, 'play.html'), fs.readFileSync(path.join(HERE, 'src', 'index.html'), 'utf8').replace(/\?v=__V__/g, ''));
 /* every library picture the game can ask for, written out as /pics/<file> so the 2.0 build copies each one from art/ */
 const D = require(path.join(OUT, 'data.js')), pics = [];
-Object.keys(D.art).filter((b) => /^dash-(run|moves|ride|camel|plaques|door-rooms|zeidy|stars|w\d|path|bridge-path|props|great-gate|open-w)/.test(b) && !/^dash-w\db-|-near$|-sky-noon/.test(b))
+Object.keys(D.art).filter((b) => /^dash-(run|moves|ride|camel|plaques|door-rooms|zeidy|stars|w\d|path|bridge-path|props|great-gate|open-w|gazelle-run|hawk-fly)/.test(b) && !/^dash-w\db-|-near$|-sky-noon/.test(b))
   .forEach((b) => (D.art[b] === 1 ? [b] : Array.from({ length: D.art[b] }, (_, i) => b + '-' + (i + 1))).forEach((x) => { if (fs.existsSync(path.join(ROOT, 'art', 'pics', x + '.webp'))) pics.push(x); }));
 fs.writeFileSync(path.join(OUT, 'pics.js'), '/* made by build.js: the pictures this game uses (from the shared art library) */\nwindow.MD_PICS={\n' + pics.map((x) => JSON.stringify(x) + ':"/pics/' + x + '.webp"').join(',\n') + '\n};\n');
 console.log('v2/app/games/midbar-dash: game.js ' + Math.round(fs.statSync(path.join(OUT, 'game.js')).size / 1024) + ' KB, ' + pics.length + ' pictures');

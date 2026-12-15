@@ -64,7 +64,7 @@
     if (op === 'part') { var ps = String(n).split('').map(function (c, i) { return i === d[1] ? '{in}' : String(Number(c) * WORTH[i]); }).filter(function (x) { return x !== '0'; });
       return { html: '<b>' + n + '</b> = ' + ps.join(' + '), say: words(n) + ' is ' + ps.map(function (x) { return x === '{in}' ? 'what' : words(x); }).join(' plus ') + '?', tag: 'The missing part', long: true }; }
     if (op === 'join') { var js = [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }); return { html: js.join(' + ') + ' = {in}', say: 'Load ' + js.map(words).join(' plus ') + '.', tag: 'Squeeze it back: load it' }; }
-    if (op === 'cmp') return { html: '<b>' + d[0] + '</b> {in} <b>' + d[1] + '</b>', say: 'Is ' + words(d[0]) + ' less than, more than, or the same as ' + words(d[1]) + '?', tag: 'Compare the loads' };
+    if (op === 'cmp') return { html: 'Which is bigger: <b>' + d[0] + '</b> or <b>' + d[1] + '</b>?{in}', say: 'Which load is bigger, ' + words(d[0]) + ' or ' + words(d[1]) + '? Or are they the same?', tag: 'Compare the loads' };
     if (op === 'order') return { html: 'Line up the loads, smallest first.{in}', say: 'Tap the loads from smallest to biggest.', tag: 'Line them up', long: true };
     if (op === 'jump') { var k = Number(d[1]); return { html: '<b>' + n + '</b> ' + (k > 0 ? '+' : '−') + ' ' + Math.abs(k) + ' = {in}', say: words(n) + (k > 0 ? ' plus ' : ' minus ') + words(Math.abs(k)) + '?', tag: Math.abs(k) + (k > 0 ? ' more' : ' less') }; }
     if (op === 'hop') return { html: 'The lift went from <b>' + d[0] + '</b> to <b>' + d[1] + '</b>. Which jump?{in}', say: 'The lift went from ' + words(d[0]) + ' to ' + words(d[1]) + '. Which jump was it?', tag: 'Which jump?', long: true };
@@ -91,9 +91,9 @@
     which: [['Count the places from the right: ones, tens, hundreds.', 'Find the bright digit. Say its place.'], 'In 736, the 3 is in the tens place.'],
     has: [['Look at the place it asks for in each load.', 'Find the load with that digit there. Tap it.'], 'Which has 0 tens? 350, 305, 530: 305 has 0 tens.'],
     stretch: [['Each digit is worth something.', 'Hundreds digit: add two 0s. Tens digit: add one 0. Ones: just the digit.', 'A 0 digit adds nothing. Leave it out.'], '628 = 600 + 20 + 8. And 507 = 500 + 7.'],
-    part: [['Look at the digit in the missing place.', 'Write what it is worth there. A 0 digit is worth 0.'], '573 = 500 + ? + 3. The 7 is in the tens, so ? is 70.'],
+    part: [['Look at the digit in the missing place.', 'Load what it is worth. 7 tens? Load 7 beams.', 'A 0 digit is worth 0.'], '573 = 500 + ? + 3. The 7 is in the tens, so ? is 70.'],
     join: [['300 means 3 slabs. Load the hundreds first.', 'Then the tens: 40 means 4 beams.', 'Then the ones: 8 means 8 blocks. Send the load.'], '300 + 40 + 8 = 348. And 500 + 6 = 506.'],
-    cmp: [['Look at the hundreds first. The bigger hundreds wins.', 'Same hundreds? Look at the tens. Then the ones.', 'The open side of < or > faces the bigger number.'], '418 > 392, because 4 hundreds is more than 3 hundreds.'],
+    cmp: [['Look at the hundreds first. More slabs wins.', 'Same hundreds? Look at the tens. Then the ones.', 'Tap the bigger load. Same? Tap The same.'], '418 > 392, because 4 hundreds is more than 3 hundreds.'],
     order: [['Find the load with the fewest hundreds. Tap it first.', 'Same hundreds? Look at the tens, then the ones.', 'Keep going to the biggest.'], '527, 275, 572, 257: first 257, then 275, 527, 572.'],
     jump: [['Which piece moves? A block is 1, a beam 10, a slab 100.', 'More: put one on. Less: take one off.', 'Ten blocks make one beam.', 'One beam breaks into ten blocks.'], '463 + 10 = 473. 295 + 10 = 305. 205 − 10 = 195.'],
     hop: [['Find the digit that changed.', 'Its place tells the size: 1, 10 or 100.', 'Bigger number at the end? It was a plus. Smaller? A minus.'], '624 to 524: the hundreds went down. That was -100.']

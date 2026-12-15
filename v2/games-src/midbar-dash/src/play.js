@@ -144,6 +144,8 @@ function orb(x, y, z) {
   const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: new THREE.Color(1.1, 0.8, 0.35), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); h.scale.set(1.9, 1.9, 1); h.renderOrder = 1; s.add(h);
   R.orbs.push({ s, x, y, z, got: false, ph: rnd() * 6 });
 }
+/* a straight line of light down one lane (the hawk's trail) */
+export function orbLine(x, z0, n = 7, step = 3) { for (let k = 0; k < n; k++) orb(x, 1.25, z0 - k * step); }
 /* a ribbon of light that weaves across the lanes */
 export function orbRibbon(z0, n = 9) { const ph = rnd() * 6.28, dir = rnd() < 0.5 ? -1 : 1; for (let k = 0; k < n; k++) orb(dir * Math.sin(ph + k * 0.55) * LANE * 1.05, 1.25, z0 - k * 2.4); }
 function rockGeo() { const g = new THREE.IcosahedronGeometry(0.8, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 0.8 + rnd() * 0.35; p.setXYZ(i, p.getX(i) * k * 1.2, Math.max(-0.3, p.getY(i) * k * 0.8), p.getZ(i) * k); } g.computeVertexNormals(); g.translate(0, 0.35, 0); return g; }
@@ -297,7 +299,7 @@ export function draw(dt, rdt) {
     else if (P.air && BT.moves) { s = BT.moves; hh = BT.movesH; frame = P.takeoff > 0 ? 2 : 3; }
     else if (onSlope() && BT.moves) { s = BT.moves; hh = BT.movesH; frame = Math.abs(P.lean) > 0.28 ? (P.lean < 0 ? 0 : 1) : 4; sy = 0.97; rot = -P.lean * 0.15; }
     else if (P.land > 0 && BT.moves) { s = BT.moves; hh = BT.movesH; frame = 4; sy = 0.94; sx = 1.04; }
-    else if (Math.abs(P.lean) > 0.28 && BT.moves) { s = BT.moves; hh = BT.movesH; frame = P.lean < 0 ? 0 : 1; }
+    else if (Math.abs(P.lean) > 0.28 && BT.moves) { s = BT.moves; hh = BT.movesH; frame = P.lean < 0 ? 0 : 1; rot = reduce ? 0 : -P.lean * 0.14; }   /* banks into the turn */
     else if (R.mode === 'title' && BT.moves) { s = BT.moves; hh = BT.movesH; frame = 5; sy = 1 + (R.reduce ? 0 : Math.abs(Math.sin(t * 3)) * 0.02); }
     else if (P.speed < 0.5) frame = R.fin ? 0 : 0;
     else { frame = Math.floor(P.dist / 0.55) % 10; if (P.stumble > 0) rot = Math.sin(P.stumble * 20) * 0.15; }
