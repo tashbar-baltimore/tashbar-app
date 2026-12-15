@@ -1406,7 +1406,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "Moral of the Story: the hard choice and what it teaches",
-   "status": "in progress (lane-u2)",
+   "status": "done (reviewed, live in theme)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1414,7 +1414,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "What Did Binyamin Learn? Theme from the lesson a character learns",
-   "status": "in progress (lane-u2)",
+   "status": "done (reviewed, live in theme)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1422,7 +1422,7 @@
    "kind": "upgrade",
    "grade": "5",
    "title": "Sum It Up: a summary that ends with the theme",
-   "status": "in progress (lane-u2)",
+   "status": "done (reviewed, live in theme)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1430,7 +1430,7 @@
    "kind": "upgrade",
    "grade": "6",
    "title": "The Lesson of the Story: what Mr. Weiss's empty chair teaches",
-   "status": "in progress (lane-u2)",
+   "status": "done (reviewed, live in theme)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1438,7 +1438,7 @@
    "kind": "upgrade",
    "grade": "7",
    "title": "Theme Tracker: follow the theme through The Clock on Lombard Street",
-   "status": "queued",
+   "status": "done (reviewed, live in theme)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1446,7 +1446,7 @@
    "kind": "upgrade",
    "grade": "8",
    "title": "What It Means to Me: prove what Benny's trip teaches",
-   "status": "queued",
+   "status": "done (reviewed, live in theme)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1462,7 +1462,7 @@
    "kind": "upgrade",
    "grade": "3",
    "title": "Why They Act: traits, reasons and what happens next",
-   "status": "queued",
+   "status": "built, in review",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1470,7 +1470,7 @@
    "kind": "upgrade",
    "grade": "4",
    "title": "Trait Detective: describe a character from what he does, says and thinks",
-   "status": "queued",
+   "status": "built, in review",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1478,7 +1478,7 @@
    "kind": "upgrade",
    "grade": "5",
    "title": "Changed by Each Other: compare two characters and how they change each other",
-   "status": "queued",
+   "status": "in progress (lane-u4)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1486,7 +1486,7 @@
    "kind": "upgrade",
    "grade": "6",
    "title": "Plot File: The Letter in the Archive",
-   "status": "queued",
+   "status": "in progress (lane-u4)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1494,7 +1494,7 @@
    "kind": "upgrade",
    "grade": "7",
    "title": "Setting File: After Twenty Years",
-   "status": "queued",
+   "status": "in progress (lane-u4)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
@@ -1502,7 +1502,7 @@
    "kind": "upgrade",
    "grade": "8",
    "title": "Line File: The Missing Proofs",
-   "status": "queued",
+   "status": "in progress (lane-u4)",
    "why": "Fails the new audit checks in check-lesson.js (twins on every practice ask, because scene, review page, app words per block, right choice not longest, picAfter, Grade 2 page and sentence limits)."
   },
   {
