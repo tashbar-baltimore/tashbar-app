@@ -381,9 +381,9 @@
       "row": "G-K3",
       "name": "Midbar Dash",
       "skills": "LK.KRI kriyah",
-      "status": "none to show",
-      "note": "No pictures yet: the game is on pull request #925.",
-      "page": ""
+      "status": "DRAFT, not reviewed: in 2.0 (the 3D game, all 6 worlds); being rebuilt to the new bar",
+      "note": "Brought from 1.0 Midbar Dash 3D on 2026-12-15. No Hebrew sound yet: the rebbe's recordings are not in.",
+      "page": "/games/midbar-dash/index.html"
      }
     ]
    }

@@ -1,0 +1,11 @@
+# HANDOFF: Midbar Dash 2.0 (job B9, claim branch claude/claim-v2-midbar-dash, work branch claude/v2-midbar-dash)
+
+DONE (2026-12-15): 1.0's Midbar Dash 3D brought into 2.0 unchanged (source here, built game in v2/app/games/midbar-dash/, 213 pictures and their catalog rows in art/), a 2.0 host page with a preview boy, listed on the board. Played at 1366x768: title, story, meet cards, the run; no errors.
+
+NEXT (exact): 1. Play it at phone size (390x844) and fix what breaks. 2. Timed run: write down every 15 s what is new; add world events where nothing is. 3. Upgrades he keeps: a camp that grows with his light (design in docs/v2-all/pieces/midbar-dash.md, rebuild list 3). 4. A fresh reviewer scores it (G8: all 5s).
+
+DECIDED: start from the 3D version (the HoS: "a different world"), not the 2D one; src/ unchanged on day one so the jump to 2.0 is clean; the kit comes from src/UiKit.html at build time.
+
+OPEN: no Hebrew sound (the rebbe's recordings are not in; HOS QUESTION in the card); 2.0 has no game server, so answers are judged in the frame (preview only).
+
+CHECKS: npm install --ignore-scripts here once; node v2/games-src/midbar-dash/build.js; V2_OUT=<dir> node v2/build.js; play with window.MD3 hooks (card, "How to build and check").

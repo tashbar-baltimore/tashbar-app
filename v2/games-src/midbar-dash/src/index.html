@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midbar Dash 3D</title>
+<!-- Midbar Dash 3D (docs/games/midbar-3d.md). Made by tools/midbar-3d/build.js: do not edit the copy in web/games/midbar-3d/.
+     Runs inside the app's sealed frame (sandbox: scripts only). Loads nothing from outside: three.js (MIT) is inside game.js, Frank Ruhl Libre (OFL) is in vendor/, both with their licences.
+     data.js and learn.js are exact copies of web/games/midbar-dash/ (the same learning engine). __V__ becomes the version at site build time. -->
+<style>
+@font-face{font-family:'MD3Heb';src:url(vendor/frank-ruhl-libre-hebrew-700.woff2?v=__V__) format('woff2');font-weight:700;font-display:block;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+html,body{margin:0;height:100%;overflow:hidden;background:#F2B978;font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;color:#1E1B4B;-webkit-user-select:none;user-select:none;touch-action:none}
+#stage{position:fixed;inset:0}#stage canvas{display:block;width:100%;height:100%}
+#ui{position:fixed;inset:0;pointer-events:none}#ui>*{pointer-events:auto}#ui>#hud,#ui>#find,#ui>#tip,#ui>#praise,#ui>.m3-pop,#ui>.m3-banner,#ui>.m3-fly,#ui>#built{pointer-events:none}
+.he{font-family:'MD3Heb','Frank Ruhl Libre','Noto Serif Hebrew',serif;font-weight:700;direction:rtl;unicode-bidi:isolate}
+.m3-scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;box-sizing:border-box;overflow:auto;background-size:cover;background-position:center}
+.m3-top{justify-content:flex-start;padding-top:64px}
+.m3-veil{background-color:rgba(40,16,0,.35)}
+.m3-card{background:rgba(255,251,240,.93);border-radius:24px;box-shadow:0 14px 40px rgba(60,30,0,.25);padding:16px 20px;box-sizing:border-box;max-width:680px;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.m3-wide{max-width:960px}
+.m3-tablet{background:linear-gradient(#FFF8E7,#F3DDB2);border:3px solid rgba(160,110,50,.35)}
+.m3-title{justify-content:space-between;background:linear-gradient(rgba(255,240,200,0) 40%,rgba(60,25,0,.25))}
+.m3-title .m3-card{max-width:640px;background:rgba(255,251,240,.88);padding:12px 16px;gap:8px}
+.m3-logo{margin:4px 0 0;font-weight:900;font-size:clamp(44px,9vw,96px);line-height:1;letter-spacing:1px;color:#FFF6D6;text-shadow:0 3px 0 #B45309,0 6px 0 #7A3A00,0 12px 30px rgba(120,53,15,.55)}
+.m3-line{margin:0;font-size:clamp(17px,2.4vw,22px);font-weight:700;line-height:1.3}
+.m3-h{margin:0;font-size:clamp(26px,4vw,40px);font-weight:900;color:#7A3A00}
+.m3-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.m3-runners{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.m3-runners .tlk.tlk-tile{flex-direction:column;padding:6px;min-height:0;gap:3px}
+.m3-runners img{width:100%;max-width:72px;aspect-ratio:3/4;object-fit:contain;display:block;margin:0 auto}
+.m3-runners b{font-size:15px}
+.m3-pick{outline:4px solid #F59E0B;outline-offset:2px}
+.m3-lost img{filter:grayscale(1) brightness(.75) sepia(.5);opacity:.6}
+.m3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;width:100%}
+.m3-grid .tlk.tlk-tile{flex-direction:column;gap:6px;min-height:0;padding:10px}
+.m3-wpic{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background-size:cover;background-position:center}
+.m3-big{font-size:clamp(110px,22vw,190px);line-height:1.2;margin:0;color:#3B1F0A;text-shadow:0 0 24px rgba(255,210,120,.9),0 4px 0 rgba(255,255,255,.8)}
+.m3-big.m3-long{font-size:clamp(48px,8vw,84px)}
+.m3-name{margin:0;font-size:clamp(26px,4vw,38px);font-weight:900;color:#92400E}
+.m3-say{margin:0;font-size:clamp(22px,3vw,30px);font-weight:900;color:#B45309}
+.m3-order{margin:0;padding:0 30px 0 0;font-size:clamp(26px,4vw,38px);line-height:1.4;text-align:right}
+.m3-steps{display:flex;gap:8px}.m3-steps span{width:12px;height:12px;border-radius:50%;background:#E7D3AE}.m3-steps span.on{background:#F59E0B}
+.m3-zeidy{width:min(160px,30vw);margin:-6px auto 0}
+.m3-friend{width:64px;vertical-align:middle;margin-right:6px}
+#hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 12px;box-sizing:border-box}
+#hud .m3-hl,#hud .m3-hr{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#hud .m3-hr{justify-content:flex-end}
+#hud .tlk-pill{font-size:16px}
+#find{position:fixed;left:50%;top:54px;transform:translateX(-50%);background:rgba(255,248,230,.92);border-radius:22px;padding:6px 26px 8px;text-align:center;box-shadow:0 4px 0 rgba(160,90,20,.35);min-width:150px}
+#find small{display:block;font-weight:900;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#92400E}
+#find b{display:block;font-size:clamp(30px,4.5vw,46px);line-height:1.15;color:#3B1F0A}#find b.he{font-size:clamp(40px,6vw,62px)}
+#tip{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,251,240,.9);border-radius:999px;padding:6px 16px;font-weight:800;font-size:clamp(14px,1.9vw,18px);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#tools{position:fixed;right:12px;bottom:12px;display:flex;gap:8px}
+#go{position:fixed;left:50%;bottom:64px;transform:translateX(-50%)}
+#praise{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(38px,6vw,64px);color:#FFF7D6;text-shadow:0 3px 0 #B45309,0 0 24px rgba(255,180,40,.9);opacity:0;white-space:nowrap}
+#praise.pop{animation:m3Praise 1s ease-out}@keyframes m3Praise{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+.m3-pop{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);font:900 clamp(20px,3vw,32px)/1.1 system-ui,'Segoe UI',sans-serif;color:#FFF7D6;text-shadow:0 2px 0 #8A4B00,0 0 18px rgba(255,190,40,.9);white-space:nowrap;animation:m3Pop 1.5s ease-out forwards;z-index:5}
+.m3-pop .he{font-size:1.3em}
+@keyframes m3Pop{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
+.m3-banner{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(30px,6vw,72px);color:#FFFBEA;text-align:center;width:92vw;text-shadow:0 4px 0 #B45309,0 8px 0 #6A3000,0 0 40px rgba(255,190,40,.95);animation:m3Ban 2.6s ease-out forwards;z-index:6}
+.m3-banner.big{font-size:clamp(34px,7vw,84px)}
+@keyframes m3Ban{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}22%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
+.m3-fly{position:fixed;z-index:6;font-size:clamp(40px,6vw,64px);color:#FFF3C4;text-shadow:0 0 14px rgba(255,200,60,.95),0 2px 0 #7A4300;transform:translate(-50%,-50%);transition:transform .7s cubic-bezier(.5,0,.6,1),opacity .7s}
+#built{position:fixed;left:50%;top:150px;transform:translateX(-50%);font-size:clamp(34px,5vw,52px);line-height:1.3;color:#3B1F0A;background:rgba(255,251,240,.9);border-radius:18px;padding:0 18px;min-width:60px;text-align:center}
+#howto{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,92vw);z-index:8}
+#howto canvas{max-width:100%;height:auto}#howto small{font-weight:800;color:#92400E;font-size:15px}.m3-hhe{margin:0;font-size:30px;line-height:1.4}
+.m3-stars{display:flex;gap:10px;justify-content:center}.m3-stars i{width:72px;height:72px;font-style:normal;font-size:56px;line-height:72px;background-size:contain;background-repeat:no-repeat;animation:m3Star .5s cubic-bezier(.3,1.6,.5,1) backwards}
+.m3-stars i.off{filter:grayscale(1);opacity:.45}@keyframes m3Star{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:none;opacity:1}}
+.m3-unlock{color:#7A3A00}
+.m3-row .tlk-pill.he{font-size:30px;line-height:1.3;padding:2px 14px}
+.m3-end{justify-content:flex-end;background:linear-gradient(rgba(60,25,0,0) 30%,rgba(60,25,0,.3))}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font-weight:900;font-size:24px;color:#7a3e08}body.ready #loading{display:none}
+body.m3-calm *{animation:none!important;transition:none!important}body.m3-calm #praise{display:none}body.m3-calm .m3-pop,body.m3-calm .m3-banner{opacity:1}
+@media (max-width:600px){#find{top:96px;padding:4px 16px}#hud .tlk-pill{font-size:13px}.m3-runners b{font-size:13px}.m3-runners .tlk-pill{font-size:10px;padding:2px 6px}.m3-grid{grid-template-columns:1fr 1fr}.m3-big{font-size:120px}}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<div id="loading">Getting the path ready…</div>
+<div id="ui"></div>
+<script src="kit.js?v=__V__"></script>
+<script src="data.js?v=__V__"></script>
+<script src="learn.js?v=__V__"></script>
+<script src="game.js?v=__V__"></script>
+</body>
+</html>

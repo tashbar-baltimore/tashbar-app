@@ -1,0 +1,32 @@
+# Piece: Midbar Dash 2.0 (kriyah running game, Grades 2 and up; row G-K3, job B9)
+
+- **What the HoS asked, in his words (2026-12-15):** "Start rebuilding the midbar dash." "Our best games should be rebuilt in 2.0 already." "It should be rebuilt with a whole nother level of excitement, of function, of graphics, of upgrades, of purpose ... immersive ... real ... comparable to something that you would buy." "Games need to be made to be part two of every core skill and complement and review and reinforce." Earlier (2026-11-30): "Reinforce Kriah ... for kids who ... have a hard time sitting down, focusing, retention ... deeply educational ... builds skills up ... the pictures extraordinary ... genuinely teaching, so he remembers it forever."
+- **Code:** source `v2/games-src/midbar-dash/` (`src/` the game: `main.js`, `play.js`, `scene.js`, `moments.js`, `audio.js`, `art.js`; `engine/data.js` all content, `engine/learn.js` the learning engine; `build.js`). Built game `v2/app/games/midbar-dash/` (`index.html` the host, `play.html` the sealed game frame, `game.js` with three.js inside, `pics.js` its pictures). Pictures: 213 `dash-*` files and their catalog rows brought into `art/`.
+- **Open it:** `/games/midbar-dash/` on the 2.0 site (board: Kodesh → Chumash → games). Preview boy: every level open, nothing saved, no money.
+- **Status:** DRAFT, not reviewed. Day one (2026-12-15) = 1.0's Midbar Dash 3D (branch `claude/stoic-cerf-jtr3ys`, last work 2026-12-03, the version the HoS called "a different world") running unchanged in 2.0. The rebuild to the new bar starts from here.
+- **Played as a boy (2026-12-15, 1366x768):** title (runner cards, Play, Worlds, Calm run), the World 1 story, 6 meet cards (Aleph...), a run through the oasis: walls with three lettered doors, light orbs, a door room on "What does it say?". No errors. Phone size: not yet.
+
+## Comparable to a game you would buy (G0)
+Measured against (never copied): the endless-runner feel of the best phone runners (speed, lane swipes, near misses, a chase behind you), and the adventure-map progress of a good kids' adventure game (worlds that open, friends to rescue, a camp that grows).
+What it already matches: a real 3D world per place (oasis, canyon, rope bridge, dunes, springs, night camp), a chase (the sandstorm, the boulder), one big moment per level, finales, a camel ride.
+What it does NOT match yet (the rebuild list, in order):
+1. **Sound.** No Hebrew sound at all: the rebbe's recordings (204 clips for Worlds 1-2, list in `docs/games/midbar-dash-recordings.md` on the 1.0 branch) are not in. Until then the game cannot teach a sound by ear. HOS QUESTION: are the recordings made? Where are they?
+2. **Something new every 15 seconds** inside a run (events, not just gates): check with a timed run, then add events per world.
+3. **Upgrades he keeps:** today only light points and freed friends. Add a camp that grows with his light (tents, a well, a camel stable), runner gear he earns by reading, a world map that fills in.
+4. **Purpose:** a clear mission per world on the map; tomorrow's reason to return (the Daily Gate, the Fix-It Tent with his weak sounds).
+5. **Graphics:** the walls and doors are good; the runner is a flat painted cut-out in a 3D world. Order animated runners (picture order, numbered list) and check every world at phone size.
+6. **2.0 checks the answers** (G7): today the game judges itself in the frame; 2.0 has no game server yet (preview, no money).
+
+## Part two of every core skill (G00): coverage
+Its ladder is the kriyah rungs (`LK.KRI.L01.01` to `L03.10`, then `LK.CHU.L02.02`-`L03.07`), 6 worlds, each level naming its rung (`engine/data.js`, `worlds[].levels[]`).
+- **Complements:** every word comes from the app's own live kriyah lessons (generated, never retyped); every new sound is met before it is tested; a miss turns into a 4-second "How to do it" card.
+- **Reviews:** sounds come back at 10 minutes, 1 day, 3 days, 1 week, 2 weeks, 1 month; each world ends with review levels and its Great Gate.
+- **Reinforces:** strength 0-5 per sound; strength 3 only after right answers on two different days; 2 misses bring a hint, a calm re-teach and an easier gate; the Fix-It Tent serves his weakest sounds.
+- **Its lessons (part one) in 2.0:** none yet (Kodesh kriyah lessons are not on the 2.0 engine). Not ready until they are.
+
+## How to build and check
+- `cd v2/games-src/midbar-dash && npm install --ignore-scripts` once, then `node v2/games-src/midbar-dash/build.js`, then `V2_OUT=<dir> node v2/build.js`.
+- Play it as a boy with test hooks in the frame (`window.MD3`: `auto(true,'RRW...')`, `screen()`, `startLevel(id)`, `moment(kind)`, `finale()`); a ready script: start the page, tap Play, Let's go, Next on each meet card, then `MD3.auto` steers.
+
+## Open questions
+- HOS QUESTION: the rebbe's recordings of the Hebrew sounds (204 for Worlds 1-2): are they made, and where are they?

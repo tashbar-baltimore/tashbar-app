@@ -38,7 +38,7 @@ Written 2026-12-15 05:10 UTC from GitHub (every branch with work not yet on main
 | B6 | **The Case Files** | capitals, punctuation, usage | QUIET since 12-10, WAITS (people pictures) | same |
 | B7 | **The Switch Yard** | grammar | QUIET since 12-09, WAITS (art) | same |
 | B8 | **The Harbour Pilot** | number line, decimals | QUIET since 12-14 | sample, chapter 1 |
-| B9 | **Midbar Dash** (kriyah speed) | kriyah | GO ON (HoS 12-15); #925 clashes with main | merge main in, finish it, bring it into the one spot |
+| B9 | **Midbar Dash** (kriyah speed) | kriyah | IN 2.0, DRAFT (12-15): `v2/app/games/midbar-dash/`, card `pieces/midbar-dash.md` | rebuild to the new bar (G0, G00); fresh review |
 | B10 | Game kit (look, voice, checks) | all games | QUIET since 12-08 (`work-game-G-KIT-3`) | only what a game asks for |
 | — | Paused by the HoS: The Star Chart, The Map Tower, The Sky Garden, The Kiddush Kitchen | | PAUSED | nothing |
 | — | Not started: Measurement game, Shapes and graphs game, Fluency game, Balance game | | OPEN | after B4-B8 |
