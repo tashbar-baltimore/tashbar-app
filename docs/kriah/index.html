@@ -342,6 +342,12 @@ function home(){
   <li>Tap <b>Right</b> as soon as he finishes, or tap what went wrong. Your tap also times him, so tap right away.</li>
   <li>Under each one you see what he should say.</li>
   <li>Every answer is saved on this device, under the name at the top. It finds the gap from his answers and builds tomorrow from them.</li></ol>
+  <h3>For parents: a good routine</h3><ol class="how">
+  <li><b>Same time, same device, every day.</b> 10 minutes is enough. Daily matters more than long.</li>
+  <li><b>Calm and kind.</b> A slip is information, not a failure. Say "Let's look again," never "No!"</li>
+  <li><b>Tap what really happened,</b> even when he fixes it himself a moment later. That is how it finds the gap.</li>
+  <li><b>Stop on a win.</b> If he is tired, tap "Stop for now"; it is saved.</li>
+  <li><b>Once a week,</b> open his gap map and tap "Send to his rebbe."</li></ol>
   <div class="row"><button class="plain" data-go="reset">Start over for this name</button></div></section>`;
 }
 let RUN = null;
@@ -404,6 +410,20 @@ function race(){
   app.innerHTML=`<section class="panel"><h2>${right} right in one minute${nb?' — a new best!':''}</h2><p class="muted">Best so far: ${Math.max(best,right)}. Last races: ${K.S.races.slice(-7).map(r=>r.right).join(', ')}</p><div class="row"><button class="gold" data-go="home">Done</button><button data-go="race">Race again</button></div></section>`; };
  tick=setInterval(()=>{ left--; const el=app.querySelector('.timer'); if(el) el.textContent=left; if(left<=0) end(); },1000); RUN={race:true,stop:()=>clearInterval(tick)}; draw();
 }
+function summary(){
+ const H=K.holes(), st=id=>K.status(id), lines=[];
+ lines.push('Kriah practice: '+(who||'my son')+' ('+new Date().toLocaleDateString()+')');
+ lines.push('Practice sessions: '+(K.S.sessions||0)+(K.S.best?'. Best one-minute race: '+K.S.best:''));
+ lines.push(''); lines.push(H.length?'What it found:':'What it found: no clear gap yet.');
+ H.slice(0,3).forEach((h,n)=>{ lines.push((n+1)+'. '+h.t+(h.where?' ('+h.where+')':'')+': '+h.ev); if(h.cue) lines.push('   What to look for: '+h.cue); lines.push('   What it means: '+h.means); });
+ lines.push(''); lines.push('Each step (right and quick / tried):');
+ STEPS.forEach(sp=>{ const xs=K.BANK.filter(i=>i.step===sp.id&&K.S.items[i.id]&&K.S.items[i.id].h.length); if(!xs.length) return;
+  const g=xs.filter(i=>['FAST','KEPT'].includes(st(i.id))).length; lines.push('- '+sp.name+': '+g+' / '+xs.length+(K.S.placed&&K.S.placed[sp.id]?' (placed by the checkup)':'')); });
+ const weak=K.BANK.filter(i=>['let','nek'].includes(i.step)&&['LEARNING','RIGHT'].includes(st(i.id))).map(i=>i.show);
+ if(weak.length) { lines.push(''); lines.push('Letters and nekudos not solid yet: '+weak.join('  ')); }
+ lines.push(''); lines.push('Does this match what you see when he reads? (Please answer when you reply.)');
+ return lines.join('\n');
+}
 function map(justDone){
  const H=K.holes(), st=id=>K.status(id), cls=s=>s==='FAST'||s==='KEPT'?'g':s==='RIGHT'?'y':s==='LEARNING'?'r':'';
  const lab={NEW:'not yet',LEARNING:'not yet right',RIGHT:'right, slow',FAST:'right, quick',KEPT:'kept'};
@@ -415,7 +435,7 @@ function map(justDone){
   ${H.length?`<p class="muted">The top one is what to work on now. The daily practice works on it by itself.</p>${H.slice(0,3).map((h,n)=>`<div class="hole ${n?'second':''}"><h3>${n?'Also: ':''}${esc(h.t)}${h.where?' — <span dir="auto">'+esc(h.where)+'</span>':''}</h3><p class="muted">${esc(h.ev)}</p>
    <dl>${h.cue?`<dt>What to look for</dt><dd><b>${esc(h.cue)}</b></dd>`:''}<dt>What it means</dt><dd>${esc(h.means)}</dd><dt>The fix</dt><dd>${esc(h.fix)}</dd><dt>Tonight (2 min)</dt><dd>${esc(h.tonight)}</dd></dl></div>`).join('')}`
    :`<p>${Object.keys(K.S.items).length?'No clear gap from his answers so far. Keep the daily practice going; the map sharpens with every day.':'No answers yet. Start with the checkup.'}</p>`}
-  <div class="row"><button class="gold" data-go="home">Back</button></div></section>
+  <div class="row"><button class="gold" data-go="home">Back</button>${Object.keys(K.S.items).length?'<button data-go="send">Send to his rebbe</button>':''}</div><div id="sendbox"></div></section>
  <section class="panel"><h3 style="margin-top:0">Each step</h3><div class="steps">${bars}</div>
   <div class="legend"><span style="--c:var(--ok)">right and quick</span><span style="--c:var(--yel)">right, slow</span><span style="--c:var(--no)">not right yet</span></div></section>
  <section class="panel"><h3 style="margin-top:0">Letters</h3><div class="tiles">${tiles('let')}</div><h3>Nekudos</h3><div class="tiles">${tiles('nek')}</div>
@@ -424,6 +444,10 @@ function map(justDone){
 app.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(!g) return; const v=g.dataset.go;
  if(RUN&&RUN.stop) RUN.stop(); RUN=null;
  if(v==='home') home(); else if(v==='check'||v==='today') startRun(v==='check'?'check':'today'); else if(v==='map') map(); else if(v==='race') race();
+ else if(v==='send'){ map(); const t=summary(), box=document.getElementById('sendbox');
+  box.innerHTML='<div class="ask" style="background:transparent;border:2px solid var(--line)"><b>Copy this into an email to his rebbe.</b><textarea id="sumtext" readonly style="width:100%;min-height:220px;margin-top:8px;font:15px/1.45 Nunito,system-ui,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"></textarea><div class="row"><button id="copysum" class="gold">Copy</button></div></div>';
+  document.getElementById('sumtext').value=t; box.scrollIntoView({block:'start'});
+  document.getElementById('copysum').onclick=async()=>{ const b=document.getElementById('copysum'); try{ await navigator.clipboard.writeText(t); b.textContent='Copied'; }catch(e){ const a=document.getElementById('sumtext'); a.focus(); a.select(); b.textContent='Selected: press Ctrl+C (or Copy)'; } }; }
  else if(v==='reset'){ if(g.dataset.sure){ store.set('kriah:'+(who||'reader'),null); load(); home(); } else { g.dataset.sure='1'; g.textContent='Tap again to erase '+(who||'this reader')+'\'s answers'; } } });
 $who.value=who; $who.addEventListener('change',()=>{ who=$who.value.trim(); store.set('kriah:who',who); load(); home(); });
 load(); home();
