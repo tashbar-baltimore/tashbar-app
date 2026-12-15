@@ -73,7 +73,7 @@ module.exports = async function (browser) {
       await lesson();
       let st = await S();
       if (!st.said.some(t => /watch me/i.test(t))) bad(L + ': there is no "watch me" before he tries');
-      if (!(st.claps >= 6) && game !== 'shape-sorter') bad(L + ': the clap chant did not play');
+      if (st.claps || st.boyClaps) bad(L + ': a clap-along chant still plays (Esti 2026-12-02: no clapping in Shapes)');
       await drawn('the game');
       let list = await pg.evaluate(() => window.__shp.list());
       const right = list.filter(x => x.box >= 0), wrongs = list.filter(x => x.box < 0);
