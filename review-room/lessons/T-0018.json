@@ -699,24 +699,143 @@
   "why": "Telling a trait from a feeling and matching a trait to its proof gets better with many short scenes: a quick round of 'trait or feeling?' and 'which words prove it?'."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 4,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 4,
+  "g4_clearWords": 4,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 3,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 5,
+  "g12_independentProof": 4,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 3,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "14 Dec 2026: audit upgrade: review page from Grade 3, 10 twins with two twins scenes, a build-the-because scene, hook cut to 30 words, balanced answer lengths, wrong choices about things on the page; notebook, empty-box and cup-tower pictures shown after he answers.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "What does Pinny's action make happen?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Rabbi Feldman feel about what is in the box?",
+    "ok": "yes"
+   },
+   {
+    "q": "How does Abba feel about the sefer?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can you tell about Tzvi Hirsch from one small word?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can you tell about Shloime from one small word?",
+    "ok": "yes"
+   },
+   {
+    "q": "What kind of boy is Dovid?",
+    "ok": "yes"
+   },
+   {
+    "q": "What kind of boy is Ari?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Yehuda DO when it is his turn?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Meir DO when it is his turn?",
+    "ok": "yes"
+   },
+   {
+    "q": "So what is Yehuda like, most of the time?",
+    "ok": "yes"
+   },
+   {
+    "q": "So what is Yitzy like, most of the time?",
+    "ok": "yes"
+   },
+   {
+    "q": "Yehuda's ears turn hot. What does that show?",
+    "ok": "yes"
+   },
+   {
+    "q": "Chezky's face turns pink. What does that show?",
+    "ok": "yes"
+   },
+   {
+    "q": "The chapter ends here. What is about to go wrong?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is about to go wrong?",
+    "ok": "yes"
+   },
+   {
+    "q": "What kind of boy is Yehuda? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Shmuel do each time his tower falls?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Avi do each time his kite crashes?",
+    "ok": "yes"
+   },
+   {
+    "q": "What trait does that show?",
+    "ok": "yes"
+   },
+   {
+    "q": "What trait does that show?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Shmuel SAY at the end that shows one more trait?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Shloimy SAY that shows a trait?",
+    "ok": "yes"
+   },
+   {
+    "q": "What kind of boy is Gavriel?",
+    "ok": "yes"
+   },
+   {
+    "q": "Elchanan's face turns red. What does that show?",
+    "ok": "yes"
+   },
+   {
+    "q": "What is Avrumi like, most of the time?",
+    "ok": "yes"
+   },
+   {
+    "q": "His stomach fluttered. Is that a trait or a feeling?",
+    "ok": "no",
+    "note": "The proof line shows the feeling but not that it passes; 'On the night itself' (the time words) is needed with it."
+   }
+  ],
+  "mustFix": [
+   "Watch-me text (scene 3): 'On Erev Sukkos ... That night he went down to the basement and built an alarm out of a toy fan, a buzzer and a battery.' The night of Erev Sukkos is Yom Tov, so he builds an electric device on Yom Tov and is praised for it. Change to a weekday a week before Sukkos ('On Tuesday, a week before Sukkos, the radio said...'). A rebbe must check.",
+   "Last case Q2 and tomorrow Q2: two of the three choices are both 'a trait ... all the time/every day', so the shape alone rules them out and the one 'feeling' choice wins. Make one wrong choice a different real mistake (e.g. 'His trait: he is careful').",
+   "Text-free or silly wrong choices: scene 4 'He thinks it is heavy and wants to put it down'; scene 5 'He is scared of the rebbe'; scene 9 'He is angry at the rebbe' (the rebbe smiled); scene 10 'Recess will be cancelled'; scene 8 'Tidy: he keeps his desk neat'. Replace with real misreadings from each page."
+  ],
+  "shouldFix": [
+   "Two boys named Dovid (the watch-me boy and Dovid Lerner) in one lesson; rename the watch-me boy.",
+   "Last case covers trait and feeling-vs-trait but never asks what a character says or thinks; add one.",
+   "Kodesh touches for a rebbe: esrog checking (hadar), tzitzis, Erev Sukkos (see mustFix)."
+  ],
+  "notes": "Clear, well-ordered lesson with a good trait-vs-feeling idea. The Erev Sukkos night in the watch-me story is a Yom Tov problem. Pictures judged from alt text only."
  }
 }

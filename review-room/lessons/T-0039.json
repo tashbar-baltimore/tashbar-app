@@ -660,24 +660,134 @@
   "why": "Sorting facts into firsthand only, secondhand only, or both gets quick with many short pairs of accounts."
  },
  "gates": {
-  "g1_skill": null,
-  "g2_learningNotInstructions": null,
-  "g3_understandsRightAway": null,
-  "g4_clearWords": null,
-  "g5_noConfusion": null,
-  "g6_flow": null,
-  "g7_realTeaching": null,
-  "g8_fairContent": null,
-  "g9_graphics": null,
-  "g10_interesting": null,
-  "g11_connection": null,
-  "g12_independentProof": null,
-  "scoredBy": "",
-  "scoredVersion": "",
-  "date": "",
+  "g1_skill": 5,
+  "g2_learningNotInstructions": 4,
+  "g3_understandsRightAway": 5,
+  "g4_clearWords": 5,
+  "g5_noConfusion": 4,
+  "g6_flow": 4,
+  "g7_realTeaching": 3,
+  "g8_fairContent": 5,
+  "g9_graphics": 4,
+  "g10_interesting": 4,
+  "g11_connection": 5,
+  "g12_independentProof": 3,
+  "scoredBy": "fresh reviewer (did not write it)",
+  "scoredVersion": 2,
+  "date": "2026-12-15",
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 3, 8 twins with two twins scenes, a build-the-because scene, balanced answer lengths, wrong choices about things on the page.",
    "15 Dec 2026 upgrade review: every must-fix and the should-fixes applied."
-  ]
+  ],
+  "wrongAnswers": [],
+  "proofCheck": [
+   {
+    "q": "What is Text 2 mostly about?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is Account 1 told firsthand or secondhand?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is this account told firsthand or secondhand?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Account 1 focus on?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does Account 1 focus on?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact is in BOTH accounts?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact is in BOTH accounts?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does only Account 2 tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "What does only Account 2 tell?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is Eli right?",
+    "ok": "yes"
+   },
+   {
+    "q": "Is Chaim right?",
+    "ok": "yes"
+   },
+   {
+    "q": "What can only Account 1 tell you? Say it with proof.",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account tells that Binyamin's hands were shaking?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account tells that Meir's knees shook?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account tells how far the gliders flew, in feet?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account tells how many apples they picked?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact is in BOTH accounts?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact is in BOTH accounts?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account shares the writer's own feelings?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account tells how many fathers came?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact is in BOTH accounts?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account tells how cold it was?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which account tells how long it took?",
+    "ok": "yes"
+   },
+   {
+    "q": "Which fact is in BOTH accounts?",
+    "ok": "yes"
+   }
+  ],
+  "mustFix": [
+   "The 'I can' says 'what each one focuses on', but the case (scene 12), the last case (scene 14) and tomorrow never ask a 'focus' question (the case card even has a 'Focus' slot). Add one question to each: 'What does Account 1 mostly tell about?' with real, tempting choices (what he felt / the numbers / what came after).",
+   "Last case and tomorrow are fixed three-way 'Only firsthand / Only secondhand / Both' questions in the same order, so a boy can find the answer by matching one word in a single account without comparing; add a question that needs both accounts (a fact written two ways, like 'twelve' and '12') in the last case."
+  ],
+  "shouldFix": [
+   "'Only firsthand/secondhand' questions: the one proof sentence shows the fact is in one account, not that it is missing from the other; add a note or a second tap for 'it is not in Account 2'.",
+   "Right choice is first in almost every question; vary position.",
+   "Account 1 of the Wright flight is an imagined diary; it is honestly labelled, keep that label on screen.",
+   "Kodesh touches for a rebbe: siyum on Berachos and dancing, sukkah walls (twin); no Shabbos melacha."
+  ],
+  "notes": "Accurate facts, honest labelling of the made-up diary, and a good 'different is not wrong' step. The independent proof leaves out the focus part of the skill. Pictures judged from alt text only."
  }
 }
