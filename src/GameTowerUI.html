@@ -452,7 +452,7 @@
     t7: { wall: 'granite', wk: 6, floor: 'slate' }, t8: { wall: 'stone', wk: 7, floor: 'wood' }, t9: { wall: 'stone', wk: 7, floor: 'wood' } };
   function hallWant() { return !!(V && !V.flat && !V.no3d && window.TLStage && HALL3D[V.ch]); }   /* no3d: the 3D hall was slow here, so the canvas room takes over (it has its own slow check, down to the flat door) */
   function hallSync() { if (H && V && H.ch !== V.ch) hallDrop(); if (hallWant()) { if (!H) hallMake(); } else if (H) hallDrop(); }   /* a new room builds its own hall */
-  function hallDrop() { var h = H; H = null; hallLook(false); if (!h) return; if (h.bub && h.bub.parentNode) h.bub.parentNode.removeChild(h.bub); if (h.vig && h.vig.parentNode) h.vig.parentNode.removeChild(h.vig); if (h.unplace) h.unplace(); if (h.host && h.rackPick) h.host.removeEventListener('pointerdown', h.rackPick); keysShow(true); try { if (h.S) h.S.destroy(); } catch (e) {} if (h.el && h.el.parentNode) h.el.parentNode.removeChild(h.el); if (C) C.style.visibility = ''; }
+  function hallDrop() { var h = H; H = null; hallLook(false); if (!h) return; if (h.bub && h.bub.parentNode) h.bub.parentNode.removeChild(h.bub); if (h.pick && h.pick.parentNode) h.pick.parentNode.removeChild(h.pick); clearTimeout(h.pickTo); if (h.vig && h.vig.parentNode) h.vig.parentNode.removeChild(h.vig); if (h.unplace) h.unplace(); if (h.host && h.rackPick) h.host.removeEventListener('pointerdown', h.rackPick); keysShow(true); try { if (h.S) h.S.destroy(); } catch (e) {} if (h.el && h.el.parentNode) h.el.parentNode.removeChild(h.el); if (C) C.style.visibility = ''; }
   function hallMake() {
     if (!C || !C.parentNode) return;
     var host = C.parentNode, el = document.createElement('div'), h = { el: el, ch: V.ch, S: null, ready: false, key: null, lit: [], open: -1, miss: -1, sp: [] };
@@ -593,7 +593,7 @@
     var tn = V.turned || 0, stg = h.open >= 0 ? 4 : tn >= 15 ? 3 : tn >= 10 ? 2 : tn >= 5 ? 1 : 0;   /* review 10 (D9): the hall changes in stages: a ring turns at 5, the second lock face at 10, the door glows from 15 */
     if (h.stg == null) { h.stg = stg; h.stT = -9; h.ringA = h.ringTo = -Math.min(3, stg) * Math.PI / 6; }
     if (stg > h.stg) { var was = h.stg; h.stg = stg; if (stg < 4) { h.stT = t + 0.45; h.ringFrom = h.ringA; h.ringTo = -stg * Math.PI / 6;
-      setTimeout(function () { if (H !== h) return; try { if (h.api && h.api.sound) { h.api.sound('game-sfx-stone-1', { rate: 0.8, vol: 0.6 }); h.api.sound('game-sfx-lever', { rate: 0.9, vol: 0.5 }); } } catch (e) {} if (!V.reduce) hallBurst(h, h.cx, h.cy + h.r * 1.17, 14); guideSay(h, 'stage', true); }, 450); } }
+      setTimeout(function () { if (H !== h) return; try { if (h.api && h.api.sound) { h.api.sound('game-sfx-stone-1', { rate: 0.8, vol: 0.6 }); h.api.sound('game-sfx-lever', { rate: 0.9, vol: 0.5 }); } } catch (e) {} if (!V.reduce) hallBurst(h, h.cx, h.cy + h.r * 1.17, 14); guideSay(h, 'stage', true); if (stg <= 2 && V.mode !== 'place') setTimeout(function () { if (H === h) pickShow(h); }, 900); }, 450); } }
     var ra = h.stT > 0 && t > h.stT ? Math.min(1, (t - h.stT) / 0.6) : (h.stT > 0 ? 0 : 1); if (V.reduce) ra = 1;
     if (h.ringFrom != null) { var rb2 = ra < 1 ? 1 + 2.7 * Math.pow(ra - 1, 3) + 1.7 * Math.pow(ra - 1, 2) : 1; h.ringA = h.ringFrom + (h.ringTo - h.ringFrom) * rb2; }
     h.oring.rotation.z = h.ringA; h.oring.visible = !h.open || h.open < 0;
@@ -633,6 +633,14 @@
     pos.needsUpdate = true; h.pts.material.opacity = alive ? 1 : 0;
     S.follow({ x: h.cx || 0, y: 0, z: 0 });
   }
+  function pickShow(h) {   /* review 10 (D9): one real choice: at lock 5 and lock 10 he picks which kind of lock comes next (it never stops the game) */
+    if (!h || !T || !window.TLK) return; var p = h.pick;
+    if (!p) { p = document.createElement('div'); p.className = 'tw-pick'; p.style.cssText = 'position:absolute;z-index:3;max-width:300px;background:#fffaf0;border:2px solid #9a6e26;border-radius:14px;padding:8px 10px;box-shadow:0 6px 16px rgba(60,30,0,.25);font:700 16px/1.25 system-ui,sans-serif;color:#2e1c08;text-align:center'; (h.host || h.el.parentNode).appendChild(p); h.pick = p;
+      p.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-tw]'); if (!b || !T || H !== h) return; T.pref = b.getAttribute('data-tw'); T.prefTo = (V.turned || 0) + 5; p.style.display = 'none';
+        try { if (h.api && h.api.sound) h.api.sound('game-sfx-click', { vol: 0.5 }); } catch (x) {} if (h.bub) { h.bub.textContent = 'Reb Shimon: ' + (T.pref === 'end' ? 'Sentence locks it is!' : 'Word sums it is!'); h.bubT = h.S.time + 1.6; } }); }
+    p.innerHTML = '<div style="margin-bottom:6px">Which locks next?</div>' + TLK.quiet('Sentence locks', 'data-tw="end"') + ' ' + TLK.quiet('Word sums', 'data-tw="endw"');
+    var wd = wide(); p.style.display = 'block'; p.style.left = wd ? '1.5%' : '50%'; p.style.top = wd ? '14%' : '48%'; p.style.transform = wd ? '' : 'translateX(-50%)';
+    clearTimeout(h.pickTo); h.pickTo = setTimeout(function () { if (h.pick) h.pick.style.display = 'none'; }, 7000); }
   function hallBurst(h, x, y, n) { for (var i = 0; i < n && h.sp.length < 60; i++) { var a = Math.random() * Math.PI * 2, s = 0.6 + Math.random() * 1.6; h.sp.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s + 0.6, life: V.reduce ? 0.4 : 0.7 + Math.random() * 0.5 }); } }
   function doorOpen(api) {   /* once a round: the finale, or the round's end for a chapter test won */
     if (!V || V.open >= 0 || V.opening) return; var v = V; v.opening = true;
@@ -717,12 +725,15 @@
     again: function (it) {   /* review 9: a missed sentence comes back once as itself, then as a NEW sentence with the same ending (not the same sentence 3 times) */
       var l = lvObj(it.lv), n = N(it); if (!l || !l.items || (n.op !== 'end' && n.op !== 'endw')) return null;
       var want = String(n.d[2]), base = String(n.d[1]), cand = l.items.filter(function (d) { var m = N({ lv: it.lv, op: l.op, d: d }); return m.op === n.op && String(m.d[2]) === want && String(m.d[1]) !== base; });
+      var R = (window.TLGAME.state() || {}).round, seen = ((R && R.answers) || []).slice(-8).map(function (x) { return String(N({ lv: x.lv, op: opOf(x.lv), d: x.d }).d[1]).toLowerCase(); });
+      var fr = cand.filter(function (d) { return seen.indexOf(String(N({ lv: it.lv, op: l.op, d: d }).d[1]).toLowerCase()) < 0; }); if (fr.length) cand = fr;   /* never a word he saw in the last 8 locks (count, then counted) */
       if (!cand.length) return null; var d = cand[Math.floor(Math.random() * cand.length)]; return { lv: it.lv, d: d, a: it.a, op: it.op }; },
     ramp: function (lv, stones, items) {   /* review 6: the same word never comes back within 5 locks ("too" 3 times in 8); the lock he missed still comes back (the core's miss list) */
       var wordOf = function (l, d) { var n = N({ lv: l, op: opOf(l), d: d }), k = AT[n.op]; return String(n.op === 'end' || n.op === 'endw' ? n.d[1] : k == null ? '' : n.d[k]).toLowerCase(); };   /* an ending lock's word is its plain word (jump), not the ending */
       var R = (window.TLGAME.state() || {}).round, ans = (R && R.answers) || [], recent = ans.slice(-8).map(function (x) { return wordOf(x.lv, x.d); });
       var fresh = items.filter(function (d) { return recent.indexOf(wordOf(lv, d)) < 0; });
       if (fresh.length < 4) fresh = items;
+      if (T && T.pref && V && (V.turned || 0) < T.prefTo) { var pk = fresh.filter(function (d) { return N({ lv: lv, op: opOf(lv), d: d }).op === T.pref; }); if (pk.length) fresh = pk; }   /* review 10 (D9): his choice at lock 5 or 10: the next 5 locks are the kind he picked */
       /* review 8: a sentence's shape is its kind and right ending plus its first word; never the same shape twice running, never one ending 3 times running */
       var shape = function (l, d) { var n = N({ lv: l, op: opOf(l), d: d }); return n.op + (n.op === 'end' ? n.d[2] + String(n.d[0]).split(' ')[0] : ''); };
       var endOf = function (l, d) { var n = N({ lv: l, op: opOf(l), d: d }); return n.op === 'end' || n.op === 'endw' ? n.d[2] : ''; };
