@@ -299,7 +299,7 @@ export function draw(dt, rdt) {
     else if (P.air && BT.moves) { s = BT.moves; hh = BT.movesH; frame = P.takeoff > 0 ? 2 : 3; }
     else if (onSlope() && BT.moves) { s = BT.moves; hh = BT.movesH; frame = Math.abs(P.lean) > 0.28 ? (P.lean < 0 ? 0 : 1) : 4; sy = 0.97; rot = -P.lean * 0.15; }
     else if (P.land > 0 && BT.moves) { s = BT.moves; hh = BT.movesH; frame = 4; sy = 0.94; sx = 1.04; }
-    else if (Math.abs(P.lean) > 0.28 && BT.moves) { s = BT.moves; hh = BT.movesH; frame = P.lean < 0 ? 0 : 1; }
+    else if (Math.abs(P.lean) > 0.28 && BT.moves) { s = BT.moves; hh = BT.movesH; frame = P.lean < 0 ? 0 : 1; rot = reduce ? 0 : -P.lean * 0.14; }   /* banks into the turn */
     else if (R.mode === 'title' && BT.moves) { s = BT.moves; hh = BT.movesH; frame = 5; sy = 1 + (R.reduce ? 0 : Math.abs(Math.sin(t * 3)) * 0.02); }
     else if (P.speed < 0.5) frame = R.fin ? 0 : 0;
     else { frame = Math.floor(P.dist / 0.55) % 10; if (P.stumble > 0) rot = Math.sin(P.stumble * 20) * 0.15; }
