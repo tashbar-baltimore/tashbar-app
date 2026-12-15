@@ -1,5 +1,7 @@
 # Kriyah Kingdom: handoff (updated 2026-12-15)
 
+> **Binding plan: `kriah-site/BLUEPRINT.md`** (HoS 2026-12-15: "This is exactly what it should look like ... this should be the rules").
+
 Everything for the Kriyah (Hebrew reading) program, for the HoS and for any Claude session that
 continues it. Branch: `claude/lucid-gates-yf8of1` (nothing is live; no pull request yet).
 
