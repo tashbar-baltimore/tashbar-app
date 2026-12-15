@@ -4,7 +4,7 @@
  "NOTE": "2.0 lesson format v4 (Story Case), Grade 5. Strand 7 'Words and language', step 4. He reads chapter 3 of the library book Shabbos at the Lighthouse (Erev Shabbos at Sea), in its own words, and fills a storm-words file: eat like kings, a house that hums like a guitar string, waves that march. New for Grade 5: personification and idioms, and he says what each picture adds (a picture, a sound, a feeling). Watch me shows 1.0's own color war sayings once. Then a new story with help, and a last story alone. No recorded sounds are needed.",
  "meta": {
   "jobId": "T-0047",
-  "version": 3,
+  "version": 4,
   "status": "DRAFT, not reviewed",
   "subject": "READ",
   "grade": "5",
@@ -199,8 +199,8 @@
     "q": "His sleeves hung down like a scarecrow’s. What does that picture add?",
     "choices": [
      "The shirt looks huge and floppy, and that is funny.",
-     "It shows the dry clothes were too small for Dovid.",
-     "It shows Dovid’s sleeves were too short for his arms."
+     "It shows the boys were still cold and wet from the storm.",
+     "It shows the shirts were old and torn from the trunk."
     ],
     "answer": "The shirt looks huge and floppy, and that is funny.",
     "proof": [
@@ -289,7 +289,7 @@
      "choices": [
       "The clouds come on and on, like an army.",
       "The clouds are small and drift away.",
-      "The clouds line up neatly, like a parade."
+      "The clouds come slowly, then go away."
      ],
      "answer": "The clouds come on and on, like an army.",
      "proof": [
@@ -308,8 +308,8 @@
     "q": "The beam lit up the rain like falling silver. What does that add?",
     "choices": [
      "The rain shines in the light, so the storm looks lovely.",
-     "Real coins were falling from the sky.",
-     "The rain had stopped, and the sky outside was clear again."
+     "The rain is cold and sharp, like metal in the dark sky.",
+     "The storm is getting worse and more frightening each time."
     ],
     "answer": "The rain shines in the light, so the storm looks lovely.",
     "proof": [
@@ -322,8 +322,8 @@
      "q": "The yard sparkled like a box of diamonds. What does that add?",
      "choices": [
       "The sunny snow looks bright and lovely.",
-      "Someone spilled real jewels in the yard.",
-      "The yard looks gray and dirty."
+      "The snow fell all night, so it is very deep.",
+      "The snow is hard and cold like stones."
      ],
      "answer": "The sunny snow looks bright and lovely.",
      "proof": [
@@ -359,7 +359,7 @@
      "choices": [
       "A sudden jolt from the hard bang.",
       "A slow, gentle shake from the wind.",
-      "A happy bounce, because Baby Yanky was playing."
+      "A bounce, because Baby Yanky was crying."
      ],
      "answer": "A sudden jolt from the hard bang.",
      "proof": [
@@ -426,7 +426,7 @@
      "choices": [
       "He got the new boy to start talking.",
       "He cracked real ice on a lake.",
-      "He made the new boy feel cold and left out."
+      "He told the new boy to stay at the door."
      ],
      "answer": "He got the new boy to start talking.",
      "proof": [
@@ -495,14 +495,14 @@
    "pic": "read-flu-zeidy-chanukah-table",
    "alt": "A grandfather tells a story at a table while his sons and grandsons listen.",
    "picAfter": true,
-   "text": "Zeidy was ready to spill the beans about the old shul. He told Dovid the secret of the hidden room. Dovid’s eyes were as wide as saucers. Outside, the rain drummed its fingers on the window.",
+   "text": "Zeidy was ready to spill the beans about the old shul. He told Dovid the secret of the hidden room. Dovid’s eyes were as wide as saucers. Outside, a soft, steady rain drummed its fingers on the window.",
    "asks": [
     {
      "q": "Zeidy was ready to spill the beans. What does that mean?",
      "choices": [
       "He was ready to tell a secret.",
       "He was ready to keep the secret hidden.",
-      "He was ready to stop telling stories."
+      "He was ready to teach Dovid about the old shul."
      ],
      "answer": "He was ready to tell a secret.",
      "proof": [
@@ -513,14 +513,15 @@
      "label": "spill the beans:"
     },
     {
-     "q": "Dovid’s eyes were as wide as saucers. Which kind of picture words is that?",
+     "q": "Dovid’s eyes were as wide as saucers. What does that show?",
      "choices": [
-      "a simile",
-      "personification",
-      "an idiom"
+      "He was amazed by the secret.",
+      "He had very big eyes that always looked surprised.",
+      "He was scared of Zeidy and his story."
      ],
-     "answer": "a simile",
+     "answer": "He was amazed by the secret.",
      "proof": [
+      "He told Dovid the secret of the hidden room.",
       "Dovid’s eyes were as wide as saucers."
      ],
      "slot": "kind2",
@@ -531,12 +532,12 @@
      "q": "The rain drummed its fingers on the window. Which kind of picture words is that?",
      "choices": [
       "personification",
-      "a simile",
-      "an idiom"
+      "a simile, with like or as",
+      "an idiom, a saying with a hidden meaning"
      ],
      "answer": "personification",
      "proof": [
-      "Outside, the rain drummed its fingers on the window."
+      "Outside, a soft, steady rain drummed its fingers on the window."
      ],
      "slot": "kind",
      "icon": "glass",
@@ -547,11 +548,11 @@
      "choices": [
       "the sound of rain tapping, again and again",
       "a hard, heavy storm that shakes the glass",
-      "a soft mist that makes no sound at all"
+      "a loud thunderclap that makes Dovid jump"
      ],
      "answer": "the sound of rain tapping, again and again",
      "proof": [
-      "Outside, the rain drummed its fingers on the window."
+      "Outside, a soft, steady rain drummed its fingers on the window."
      ],
      "slot": "adds",
      "icon": "who",
@@ -572,7 +573,7 @@
   "pic": "baseball-glove-on-grass",
   "alt": "A baseball glove holding a ball, lying on the grass.",
   "picAfter": true,
-  "text": "Before the big game, Moshe had butterflies in his stomach. His hands shook as he put on his glove. The first ball flew right at him. He caught it. The whole stand stood up and shook the benches. The crowd roared like a lion.",
+  "text": "Before the big game, Moshe had butterflies in his stomach. His hands shook as he put on his glove. The first ball flew right at him. He caught it. The whole stand stood up. The old bleachers groaned under their feet. The crowd roared like a lion.",
   "asks": [
    {
     "q": "Moshe had butterflies in his stomach. What does it mean?",
@@ -593,16 +594,32 @@
     "q": "The crowd roared like a lion. What does that add?",
     "choices": [
      "The cheer was very loud.",
-     "Moshe dropped the ball, and the crowd groaned.",
+     "Moshe dropped the ball, and the crowd was upset.",
      "The crowd was nervous, and their hands shook."
     ],
     "answer": "The cheer was very loud.",
     "proof": [
-     "The whole stand stood up and shook the benches."
+     "The whole stand stood up.",
+     "The old bleachers groaned under their feet."
     ],
     "slot": "roar",
     "icon": "glass",
     "label": "roared:"
+   },
+   {
+    "q": "The old bleachers groaned under their feet. Which kind of picture words is that?",
+    "choices": [
+     "personification",
+     "a simile, with like or as",
+     "an idiom, a saying with a hidden meaning"
+    ],
+    "answer": "personification",
+    "proof": [
+     "The old bleachers groaned under their feet."
+    ],
+    "slot": "groan",
+    "icon": "who",
+    "label": "groaned:"
    }
   ]
  },
@@ -751,7 +768,8 @@
   "fixedAfterScoring": [
    "15 Dec 2026: audit upgrade: review page from Grade 4 (the classroom was an oven), 8 twins with two twins scenes, a build-the-because scene (what marched adds), hook cut to 30 words, a hint that no longer quotes its proof, wrong choices about things on the page, right choices no longer the longest most of the time.",
    "15 Dec 2026 upgrade review: every must-fix and most should-fixes applied.",
-   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied."
+   "15 Dec 2026 fresh-review fixes: all must-fixes and the quick should-fixes applied.",
+   "15 Dec 2026 must-fix pass (v4): clue added to the check text; simile meaning tested in the check; personification added to tomorrow; silly and contradicted choices replaced."
   ]
  }
 }

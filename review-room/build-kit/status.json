@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-15T04:58:45.242Z",
+ "checked": "2026-12-15T05:07:15.366Z",
  "checker": "build-kit/check-lesson.js",
- "ready": 14,
- "drafts": 34,
+ "ready": 16,
+ "drafts": 32,
  "lessons": [
   {
    "job": "T-0001",
@@ -99,9 +99,9 @@
    "version": 4,
    "fails": 0,
    "failRules": [],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0009",
@@ -118,11 +118,9 @@
    "job": "T-0010",
    "title": "Moral of the Story: the hard choice and what it teaches",
    "room": "theme",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -131,11 +129,9 @@
    "job": "T-0011",
    "title": "What Did Binyamin Learn? Theme from the lesson a character learns",
    "room": "theme",
-   "version": 2,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 3,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -450,14 +446,12 @@
    "job": "T-0038",
    "title": "Two Texts, One Owl: compare two texts on one topic",
    "room": "compare",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
-   "reviewed": "no",
-   "played": "no",
-   "shown": "DRAFT, not reviewed"
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
+   "reviewed": "yes",
+   "played": "yes",
+   "shown": "PREVIEW READY"
   },
   {
    "job": "T-0039",
@@ -485,7 +479,7 @@
    "job": "T-0045",
    "title": "Literal or Not: words that mean what they say, and words that paint a picture",
    "room": "words",
-   "version": 3,
+   "version": 4,
    "fails": 0,
    "failRules": [],
    "reviewed": "no",
@@ -496,11 +490,9 @@
    "job": "T-0046",
    "title": "Similes and Metaphors: what picture words mean in a poem",
    "room": "words",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
@@ -509,11 +501,9 @@
    "job": "T-0047",
    "title": "Figurative Language: what storm words mean and what they add",
    "room": "words",
-   "version": 3,
-   "fails": 1,
-   "failRules": [
-    "proof-check"
-   ],
+   "version": 4,
+   "fails": 0,
+   "failRules": [],
    "reviewed": "no",
    "played": "no",
    "shown": "DRAFT, not reviewed"
