@@ -567,7 +567,8 @@
   function hallFrame(h, dt, t) {
     var S = h.S, k = h.key, key = h.keyM;
     if (h.cz0 == null) h.cz0 = S.camera.position.z;   /* review 5: no sway while he chooses (D7); a streak pushes the camera in for a moment */
-    var ka = h.kick >= 0 && t >= h.kick ? (t - h.kick) / 0.6 : 1, kz = ka < 1 && !V.reduce ? Math.sin(ka * Math.PI) * 0.35 * (h.kickN || 1) : 0; S.camera.position.x = 0; S.camera.position.z = h.cz0 - kz; S.camera.lookAt(0, 2.2, 0);
+    var ka = h.kick >= 0 && t >= h.kick ? (t - h.kick) / 0.6 : 1, kz = ka < 1 && !V.reduce ? Math.sin(ka * Math.PI) * 0.35 * (h.kickN || 1) : 0; var oa = h.open >= 0 && !V.reduce ? Math.min(1, (t - h.open) / 2.8) : 0, oe = oa * oa * (3 - 2 * oa);   /* review 8: the door swings and the camera walks through it toward the lit stair */
+    S.camera.position.x = h.cx * oe * 0.85; S.camera.position.z = h.cz0 - kz - oe * h.cz0 * 0.6; S.camera.lookAt(h.cx * oe, 2.2 + (h.cy - 2.2) * oe, 0);
     h.tum.forEach(function (m, i) { var on = h.lit[i], v = on ? Math.max(0, Math.min(1, (t - on) * 5)) : 0; m.material.emissiveIntensity = v * 1.4; h.halo[i].material.opacity = v * (h.studOn ? 0.3 : 0.9); if (h.studOn) h.studOn[i].material.opacity = v; });
     if (h.board) { var bt = hallScreen(h, V.w * 0.79, V.h * 0.53), bh = hallScreen(h, 0, V.h * 0.2).y - hallScreen(h, 0, V.h * 0.86).y; h.board.visible = wide() && !!(h.rack && h.rack.length); h.board.position.set(bt.x, bt.y, 0.3); h.board.scale.set(bh * 0.5, bh * 0.5, 1); }
     var wd = wide(); if (h.wd == null) h.wd = wd; if (h.wd !== wd) { h.wd = wd; if (h.api && h.rack && h.rack.length) rackItem(h, h.api); }   /* review 7: the screen turned mid-lock: his keys hang again where this screen puts them */
@@ -740,7 +741,7 @@
       },
       finale: function (o, api) {   /* the 20th lock turns: the door swings open before the end card */
         if (!V || o.mode === 'place') return 0;   /* review 5: finding his door is not a door opened (it showed "Locks 0 of 0" and swung the door) */
-        doorOpen(api); return V.reduce ? 900 : 2000;
+        doorOpen(api); return V.reduce ? 900 : 3000;   /* review 8: he sees the open door and the walk in before the end card */
       },
       roundEnd: function (s, api) {
         if (!V) return;
