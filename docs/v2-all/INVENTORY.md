@@ -6,8 +6,8 @@ Brought together into `claude/v2-all` from 46 open pull requests and 9 branches 
 |---|---|---|---|
 | Home: the Royal Road (boys, staff Headquarters, Parent Clubhouse, Families, Canteen, Bank, Store) | branch claude/sweet-euler-2m2yex, `v2/app/royal`, `v2/app/index.html` | `/` in v2-all | Building (12-14). Not in a pull request. |
 | Sign-in + K–1 games, side by side with 1.0 | PR 248 | `/compare/` | Waiting for an approver since 11-23 |
-| K Kriyah Units 1–9 | PRs 258, 261, 268, 276, 318, 336, 372, 598, 611, 616 (stacked) | `/k-kriyah/` | Waiting. Unit 8 = shul (598); kitchen version (611) closed, HoS 12-15. |
-| K Numbers Units 1–15 + graduation | PRs 253, 365–373, 582, 600, 602, 628–646, 1197, 1203, 1233 (stacked) | `/k-numbers/` | Waiting |
+| K Kriyah Units 1–10 | main (live, merged 12-03 as one piece). Old unit PRs 258–616 are older copies of it. | `/k-kriyah/` | **Live.** Unit 8 = shul; kitchen version (611) closed, HoS 12-15. v2-all uses the live files. |
+| K Numbers Units 1–15 + graduation | Units 1–8 live on main (12-03, one piece); Units 9–15 in PRs 628–646, 1197, 1203, 1233 (stacked) | `/k-numbers/` | 9–15 waiting. **Their stack is older than the live 1–8:** v2-all uses the 1233 files; the K Numbers builder's first job is to bring the live 12-03 fixes into them. |
 | K ABC | PRs 252, 317, 595, 603, 610, 612, 809 | `/k-abc/` | Waiting; two looks (3D worlds vs "calm" sample 809) |
 | K Shapes (the year) | PRs 257, 260, 293, 301 | `/k-shapes/` | Waiting |
 | Grade 1 Math map, Units 1–2 | PRs 578, 601, 623 | `/g1-math/` | Waiting |

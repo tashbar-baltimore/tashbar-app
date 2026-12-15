@@ -2,7 +2,7 @@
    Skill: knows the shape of Alef, Beis and Veis by feeling it. He runs his finger along a glowing road on the big 3D letter;
    the road turns gold where he has been, an orange ring shows where to go next, the letter glows, and its name and sound play.
    Tapping along the road works too. If his finger wanders off, a kind voice and the hand show him the ring. */
-export default function setup(E, { unit }) {
+export default function setup(E, { unit, game }) {
   const { THREE, S } = E;
   /* the path along each letter, in font units (1000 per em, y up), stroke by stroke */
   const BEIS = [[[78, 612], [84, 515], [200, 500], [320, 500], [425, 478], [446, 380], [446, 275], [446, 170], [430, 91], [320, 91], [205, 91], [90, 91]]];
@@ -33,15 +33,15 @@ export default function setup(E, { unit }) {
     hei: [[[75, 615], [80, 510], [200, 500], [340, 500], [505, 495], [507, 380], [500, 250], [494, 120], [490, 25]], [[102, 300], [100, 190], [100, 80], [100, 20]]],
   };
   const REVIEW = { 2: 'beis', 3: 'hei', 5: 'gimmel', 7: 'daled' }[unit.n];   /* Unit 6 already has four letters; Daled comes back beside Reish */   /* one earlier letter comes back: Beis in Unit 2, Hei (Ches's look-alike) in Unit 3, Gimmel in Unit 5, Daled in Unit 7 */
-  const ORDER = (REVIEW ? [...unit.letters, REVIEW] : unit.letters).slice().sort((a, b) => E.AB(a) - E.AB(b));   /* always in Alef-Beis order, the review letter too */
+  const ORDER = ((game && game.letters) || (REVIEW ? [...unit.letters, REVIEW] : unit.letters)).slice().sort((a, b) => E.AB(a) - E.AB(b));   /* always in Alef-Beis order, the review letter too */
   const ROW = [...unit.known, ...unit.letters].filter(k => ORDER.includes(k));   /* the finished row is in Alef-Beis order */
   let H = 3.2; const holder = new THREE.Group(); E.scene.add(holder);
   const boy = E.unitBoy(unit.n); E.scene.add(boy);   /* each unit's own boy: Mendy, then Shloimy */
   const done = []; let cur = null, beads = [], next = 0, demo = false, active = false, lastHelp = 0, wander = 0, offTries = 0;
   /* the path is a soft glowing road along the letter (never dots: a dot on Beis means the dagesh); the part he has felt
      turns gold, and a pulsing ring shows where to go next */
-  const roadM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xbfe4ff, emissiveIntensity: .7, roughness: .3, transparent: true, opacity: .55 });
-  const goldM = new THREE.MeshStandardMaterial({ color: 0xffe066, emissive: 0xffb300, emissiveIntensity: 1.0, roughness: .3 });
+  const roadM = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xbfe4ff, emissiveIntensity: E.CALM ? 1 : .7, roughness: .3, transparent: true, opacity: E.CALM ? .92 : .55 });   /* calm: a road that clearly glows */
+  const goldM = E.CALM ? new THREE.MeshStandardMaterial({ color: 0x3fd07a, emissive: 0x1a9a4c, emissiveIntensity: .8, roughness: .3 }) : new THREE.MeshStandardMaterial({ color: 0xffe066, emissive: 0xffb300, emissiveIntensity: 1.0, roughness: .3 });   /* calm: the road he has felt turns green (gold beside Pei's dot looked like more dots) */
   const target = new THREE.Mesh(new THREE.TorusGeometry(1, .22, 12, 32), new THREE.MeshStandardMaterial({ color: 0xff4d1a, emissive: 0xff3d00, emissiveIntensity: 1.1 }));   /* clearly orange-red, not gold */
   let roads = [], golds = [];
   const glow = E.glowSprite('#fff4b0', 7, 0); glow.position.set(0, 0, -.6); holder.add(glow);
@@ -53,13 +53,13 @@ export default function setup(E, { unit }) {
   });
   function layoutDone(l, i) { if (E.portrait) l.position.set(1.4 - i * .62, .42, 2.0); else l.position.set(4.2 - i * .95, .4, 1.2);   /* low and to the right of the big letter, all on screen (reviewer) */ l.scale.setScalar(E.portrait ? .24 : .27); }
   E.onFrame(t => {
-    if (cur && !cur.userData.spin) cur.rotation.y = Math.sin(t * .7) * .12;
+    if (cur && !cur.userData.spin && !E.CALM) cur.rotation.y = Math.sin(t * .7) * .12;
     if (target.parent) { const b = beads.find(x => !x.userData.lit); target.visible = !!b && active; if (b) { target.position.copy(b.position); target.scale.setScalar(.16 * H / 3.2 * (1 + Math.sin(t * 7) * .15)); } }
-    done.forEach((l, i) => l.rotation.y = Math.sin(t * 1.2 + i) * .3);
+    done.forEach((l, i) => l.rotation.y = E.CALM ? 0 : Math.sin(t * 1.2 + i) * .3);
   });
   function makeBeads(key) {
     beads = []; roads.forEach(r => r.parent && r.parent.remove(r)); golds.forEach(r => r.parent && r.parent.remove(r)); roads = []; golds = [];
-    const z = 20 / 2 * (H / 64.7) + .06;
+    const z = (E.CALM ? 5 : 10) * (H / 64.7) + .06;   /* just on the letter's face (the calm letters are flatter) */
     PATHS[key].forEach((st, si) => {
       const pts = st.map(([x, y]) => { const p = E.fontToLocal(key, H, x, y); p.z = z; return p; });
       pts.forEach((p, i) => { const b = new THREE.Object3D(); b.position.copy(p); b.userData = { stroke: si, first: i === 0, idx: i, lit: false }; cur.add(b); beads.push(b); });
@@ -92,15 +92,17 @@ export default function setup(E, { unit }) {
 
   const arrow = E.arrow3d(.4);
   async function oneLetter(key, first) {
-    cur = E.letter(key, H); cur.position.set(0, 0, 0); holder.add(cur); makeBeads(key); glow.material.opacity = .12;
+    cur = E.letter(key, H); cur.position.set(0, 0, 0); if (E.CALM) { cur.updateMatrixWorld(true); const c = new THREE.Box3().setFromObject(cur.userData.body).getCenter(new THREE.Vector3()); cur.position.y = -c.y; }   /* calm: every letter centred on its own shape (Yud sat high and ran under the title) */ holder.add(cur); makeBeads(key); glow.material.opacity = .12;
     E.sfx.whoosh(); await E.popIn(cur, 1, 500);
     const showsPlace = ['vov', 'zayin', 'hei', 'ches', 'lamed', 'mem', 'nun', 'reish', 'kuf', 'tzadik', ...(unit.n >= 7 ? ['daled'] : [])].includes(key) && E.pointAt(arrow, cur, key, H, key === 'daled' && unit.n >= 7 ? E.featFor('daled', 'reish') : undefined);   /* from Unit 7, Daled's corner */   /* the place the line talks about */
-    await E.say(key === 'alef' ? 'This is Alef. Let’s feel its shape.' : key === 'beis' ? (unit.n > 1 ? 'This is Beis. It has a dot. Feel it!' : 'This is Beis, with Mendy’s dot. Feel it!') : key === 'veis' ? 'This is Veis. No dot. Feel it!' : key === 'hei' ? 'This is Hei. Its little leg doesn\u2019t touch the roof.' : key === 'ches' ? 'This is Ches. Its leg touches the roof.' : key === 'zayin' ? 'This is Zayin. Feel its crown on top!' : key === 'vov' ? 'This is Vov. No crown. Feel its shape!' : key === 'kaf' ? 'This is Kaf. It has a dot. Feel it!' : key === 'chaf' ? 'This is Chaf. No dot. Feel it!' : key === 'yud' ? 'This is Yud, the little one. Feel it!' : key === 'lamed' ? 'This is Lamed, the tall one. Feel it!' : key === 'reish' ? 'This is Reish. It is round on top. Feel it!' : key === 'kuf' ? 'This is Kuf. Feel its long leg!' : key === 'tzadik' ? 'This is Tzadik. Feel its little arm up on top!' : key === 'daled' && unit.n >= 7 ? 'This is Daled. It has a corner. Feel it!' : key === 'samech' ? 'This is Samech. It is round. Feel it!' : key === 'ayin' ? 'This is Ayin. Feel its two arms!' : key === 'pei' ? 'This is Pei. Feel its little tongue and its dot!' : key === 'fei' ? 'This is Fei. No dot. Feel it!' : key === 'mem' ? 'This is Mem. Feel the opening at the bottom!' : key === 'nun' ? 'This is Nun. Feel its flat bottom!' : 'This is ' + E.LETTERS[key].name + '. Let’s feel its shape.');
+    await E.say(key === 'alef' ? 'This is Alef. Let’s feel its shape.' : key === 'beis' ? (unit.n > 1 ? 'This is Beis. It has a dot. Feel it!' : 'This is Beis, with Mendy’s dot. Feel it!') : key === 'veis' ? 'This is Veis. No dot. Feel it!' : key === 'hei' ? 'This is Hei. Its little leg doesn\u2019t touch the roof.' : key === 'ches' ? 'This is Ches. Its leg touches the roof.' : key === 'zayin' ? 'This is Zayin. Feel its crown on top!' : key === 'vov' ? 'This is Vov. No crown. Feel its shape!' : key === 'kaf' ? 'This is Kaf. It has a dot. Feel it!' : key === 'chaf' ? 'This is Chaf. No dot. Feel it!' : key === 'yud' ? (E.CALM ? 'This is Yud. Feel it!' : 'This is Yud, the little one. Feel it!') : key === 'lamed' ? 'This is Lamed, the tall one. Feel it!' : key === 'reish' ? 'This is Reish. It is round on top. Feel it!' : key === 'kuf' ? 'This is Kuf. Feel its long leg!' : key === 'tzadik' ? 'This is Tzadik. Feel its little arm up on top!' : key === 'daled' && unit.n >= 7 ? 'This is Daled. It has a corner. Feel it!' : key === 'samech' ? 'This is Samech. It is round. Feel it!' : key === 'ayin' ? 'This is Ayin. Feel its two arms!' : key === 'pei' ? 'This is Pei. Feel its little tongue and its dot!' : key === 'fei' ? 'This is Fei. No dot. Feel it!' : key === 'mem' ? 'This is Mem. Feel the opening at the bottom!' : key === 'nun' ? 'This is Nun. Feel its flat bottom!' : 'This is ' + E.LETTERS[key].name + '. Let’s feel its shape.');
     if (showsPlace) { await E.wait(500); arrow.visible = false; }
     if (first) {
       demo = true; active = true; await E.say('Watch me. I follow the glowing road.');
-      const st = PATHS[key][0].length; let [x, y] = beadScreen(0); E.hand.at(x, y); await E.wait(300);
-      for (let i = 0; i < st; i++) { const [a, b] = beadScreen(i); await E.tween(260, k => E.hand.at(x + (a - x) * k, y + (b - y) * k), E.ease.lin); x = a; y = b; light(i); }
+      const strokes = E.CALM ? PATHS[key].length : 1; let [x, y] = beadScreen(0); E.hand.at(x, y); await E.wait(300);   /* calm: the hand shows EVERY piece of the road, lifting between pieces (reviewer: Alef's two short pieces were never shown) */
+      for (let si = 0; si < strokes; si++) { const ids = beads.map((b, i) => b.userData.stroke === si ? i : -1).filter(i => i >= 0);
+        if (si) { E.hand.hide(); await E.wait(250); [x, y] = beadScreen(ids[0]); E.hand.at(x, y); await E.wait(250); }
+        for (const i of ids) { const [a, b] = beadScreen(i); await E.tween(si ? 200 : 260, k => E.hand.at(x + (a - x) * k, y + (b - y) * k), E.ease.lin); x = a; y = b; light(i); } }
       E.hand.hide(); await E.wait(300); beads.forEach(b => b.userData.lit = false); next = 0; paintGold(); glow.material.opacity = .12; demo = false;
       await E.say('Now you! Feel the whole glowing road.');
     } else await E.say('Feel the whole glowing road!');

@@ -5,7 +5,7 @@ const K = require('./kit.js');
 const isDone = pg => pg.evaluate(() => !!document.body.dataset.done);
 /* "Remember these?" (the spaced review before the stars): the made-up boy taps the letter he hears */
 async function review(pg) { const r = await pg.evaluate(() => window.__review && window.__review.ready ? window.__review : null).catch(() => null); if (!r) return false; await pg.mouse.click(...r.at[r.want]); await pg.waitForTimeout(400); return true; }
-async function loop(pg, step, ms = 420000) { const t = Date.now(); while (!(await isDone(pg))) { if (Date.now() - t > ms) throw new Error('did not finish in ' + Math.round(ms / 1000) + 's'); if (await review(pg)) continue; if (await pg.evaluate(() => !!document.body.dataset.review)) { await pg.waitForTimeout(150); continue; } const did = await step(); if (!did) await pg.waitForTimeout(200); } }
+async function loop(pg, step, ms = process.env.KK_SHOTS ? 1200000 : 420000) { const t = Date.now(); while (!(await isDone(pg))) { if (Date.now() - t > ms) throw new Error('did not finish in ' + Math.round(ms / 1000) + 's'); if (await review(pg)) continue; if (await pg.evaluate(() => !!document.body.dataset.review)) { await pg.waitForTimeout(150); continue; } const did = await step(); if (!did) await pg.waitForTimeout(200); } }
 const P = {};
 P.story = async (pg, shot, log) => {
   await pg.waitForTimeout(1200); await shot('1-start'); let n = 0, wrong = false;
@@ -40,7 +40,11 @@ P.hunt = async (pg, shot, log) => {
       i.rects.forEach((b, y) => { if (x < y && a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]) bad.push(x + '&' + y); }); });
     (bad.length ? log.fails : log.oks).push(bad.length ? 'hiding places touch on screen: ' + bad.join(', ') : 'no two hiding places touch on screen');
     (off.length ? log.fails : log.oks).push(off.length ? 'hiding places off the screen: ' + off.join(', ') : 'every hiding place is fully on screen');
-    (small >= 60 ? log.oks : log.fails).push('the smallest letter tile is ' + Math.round(small) + 'px'); } await pg.mouse.click(...i.others[0]); await pg.waitForTimeout(500); await shot('3-wrong');
+    (small >= 60 ? log.oks : log.fails).push('the smallest letter tile is ' + Math.round(small) + 'px'); }
+  { /* every letter can be SEEN on its tile (reviewer: on a phone the tiles once covered the letters): blue letter paint near each letter's middle */
+    const pts = [...i.targets, ...i.others], seen = await pg.evaluate(pts => { const c = document.querySelector('#c'), g = c.getContext('webgl2') || c.getContext('webgl'), k = g.drawingBufferWidth / c.clientWidth, px = new Uint8Array(4);
+      return pts.map(([x, y]) => { for (let dx = -36; dx <= 36; dx += 6) for (let dy = -36; dy <= 36; dy += 6) { g.readPixels(Math.round((x + dx) * k), Math.round(g.drawingBufferHeight - (y + dy) * k), 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); if (px[2] > px[0] + 60 && px[2] > px[1] + 25) return true; } return false; }); }, pts);
+    const hid = seen.filter(v => !v).length; (hid ? log.fails : log.oks).push(hid ? hid + ' of ' + pts.length + ' letters cannot be seen on their tiles' : 'every letter shows on its tile'); } await pg.mouse.click(...i.others[0]); await pg.waitForTimeout(500); await shot('3-wrong');
   await pg.waitForTimeout(1500); log.wrongHandled = (await pg.evaluate(() => window.__lines.join(' '))).includes('That is'); let r2 = false;
   await loop(pg, async () => { i = await K.info(pg); if (!i || !i.active || !i.targets.length) return false; await pg.mouse.click(...i.targets[0]); await pg.waitForTimeout(350);
     if (i.round === 1 && !r2) { r2 = true; await shot('2-middle'); } return true; });
@@ -48,8 +52,8 @@ P.hunt = async (pg, shot, log) => {
 P.mistake = async (pg, shot, log) => {
   let n = 0, wrongJ = false, wrongT = false;
   await loop(pg, async () => { const i = await K.info(pg); if (!i) return false;
-    if (i.ask && i.yes && i.no) { n++; const right = i.shownKey === i.claim; if (n === 1) await shot('1-start');
-      if (!wrongJ && !right) {   /* one mistake: says Yaakov is right when he isn't, then (same round) drags a wrong letter first */ wrongJ = true; await pg.mouse.click(...(right ? i.no : i.yes)); await pg.waitForTimeout(700); await shot('3-wrong'); await pg.waitForTimeout(800); log.wrongHandled = (await pg.evaluate(() => window.__lines.join(' '))).includes('Look again'); }
+    if (i.ask && i.yes && i.no) { n++; const right = i.right != null ? i.right : i.shownKey === i.claim; if (n === 1) await shot('1-start');
+      if (!wrongJ && !right) {   /* one mistake: says Yaakov is right when he isn't, then (same round) drags a wrong letter first */ wrongJ = true; await pg.mouse.click(...(right ? i.no : i.yes)); await pg.waitForTimeout(700); await shot('3-wrong'); await pg.waitForTimeout(800); log.wrongHandled = /Look again|Listen again/.test(await pg.evaluate(() => window.__lines.join(' '))); }
       else await pg.mouse.click(...(right ? i.yes : i.no)); await pg.waitForTimeout(300); return true; }
     if (i.fix && i.tiles.length === 3 && await pg.evaluate(() => !!document.body.dataset.fixReady)) { const t = i.tiles.find(x => x.k === i.fix);
       if (!wrongT) { wrongT = true; const w = i.tiles.find(x => x.k !== i.fix); await K.drag(pg, w.xy, i.board); await pg.waitForTimeout(2500); await shot('2-middle'); return true; }
@@ -144,4 +148,15 @@ P.spotdiff = async (pg, shot, log) => {
     if (!wrong) { wrong = true; await pg.mouse.click(...i.away); await pg.waitForTimeout(600); await shot('3-wrong');
       log.wrongHandled = !!(await K.until(pg, () => window.__lines.join(' ').includes('Look at the'), 15000)); return true; }
     await pg.mouse.click(...i.spots[n % 2]); if (++n === 2) { await pg.waitForTimeout(800); await shot('2-middle'); } await pg.waitForTimeout(500); return true; });
+};
+P.story10 = P.story;
+/* My hard letters (Unit 10): pop every bubble with the letter; one wrong bubble first */
+P.practice = async (pg, shot, log) => {
+  await pg.waitForSelector('body[data-pop-ready]', { timeout: 180000 }); await shot('1-start'); let wrong = false, n = 0, tries = 0; const t0 = Date.now();
+  await loop(pg, async () => { const i = await K.info(pg); if (!i || !i.ready) return false;
+    if (!wrong && !i.others.length && Date.now() - t0 < 20000) return false;   /* first wait for a wrong bubble to float up (the calm bubbles rise slowly), so the miss is really tried */
+    if (!wrong && i.others.length) { tries++; await pg.evaluate(() => { window.__mark = window.__lines.length; }); await pg.mouse.click(...i.others[0]);   /* the bubbles move (fast in the quick run): a tap can miss, so it may try again */
+      const hit = await K.until(pg, () => window.__lines.slice(window.__mark).join(' ').includes('That is'), 4000);
+      if (hit || tries >= 5) { wrong = true; log.wrongHandled = !!hit; await shot('3-wrong'); } return true; }
+    if (!i.targets.length) return false; await pg.mouse.click(...i.targets[0]); if (++n === 4) await shot('2-middle'); await pg.waitForTimeout(250); return true; });
 };
