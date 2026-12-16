@@ -1,0 +1,212 @@
+{
+ "reviewer": "independent (did not build it): session_01BjE2DZ2iqoc2VZDc1hhDvv, seat REV1",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "note": "GRAM-G2 (Grammar Grade 2), reviewed 5 lessons at a time. Engine gr-unit.js read once. Every item in each lesson's data checked by hand (taps against the sentence, sort cards against bins, every pick option, every build and its why); every rule tested against 5 common sentences (VERSION 3, A.2); each batch played to Done at 1366 (all right) and 390 (misses) with screenshots, a few looked at; rules check run.",
+ "lessons": {
+  "grammar/g2-1": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 2,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "The test kit fails at 1366 and 390: 'the Done screen should show 3 things he made, shows 4' (LESSONS product: 3 vs his 3 fixed lines + his own line). One-line fix in v2/tests/g2-math-pv.js (product: 4); then this lesson's teaching scores stand and it can be marked ready without a new review, unless the lesson itself changes."
+   ],
+   "change": [
+    "gr-unit.js does not pass C.builds to PV.run, so the 'Builds on' line is not shown on the first screen (the warm-up label only says 'Lesson N'). Pass it, as ws-unit.js now does.",
+    "Commands ('Sit down.') are sentences with no naming part shown; the rule 'naming part + telling part' is taught before commands (Lesson 3). Keep every fragment in the past tense, as now, so none reads as a command.",
+    "The test kit fails at both sizes: LESSONS in v2/tests/g2-math-pv.js says product: 3, but the Done screen shows 4 (the three fixed lines plus his own line). Set product: 4 for grammar/g2-1 to g2-10 (or leave his own line off the list). Until it passes, the lesson is not done."
+   ],
+   "upgrade": [
+    "The sukkah story pictures carry the lesson; a picture on the practice screens (not only the hook and the note) would pull him in more."
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "A grammar idea (what makes a sentence, a subject, a predicate) needs a shown rule and worked sentences; the lesson does that, and builds sentences by hand."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "One warm story (the rainy sukkah) with real pictures, sentences he builds from tiles and a note he fixes; the practice screens are words and tiles on cream."
+   },
+   "ready": "Needs work"
+  },
+  "grammar/g2-2": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 2,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "The test kit fails at 1366 and 390: 'the Done screen should show 3 things he made, shows 4' (LESSONS product: 3 vs his 3 fixed lines + his own line). One-line fix in v2/tests/g2-math-pv.js (product: 4); then this lesson's teaching scores stand and it can be marked ready without a new review, unless the lesson itself changes."
+   ],
+   "change": [
+    "gr-unit.js does not pass C.builds to PV.run, so the 'Builds on' line is not shown on the first screen (the warm-up label only says 'Lesson N'). Pass it, as ws-unit.js now does.",
+    "The test kit fails at both sizes: LESSONS in v2/tests/g2-math-pv.js says product: 3, but the Done screen shows 4 (the three fixed lines plus his own line). Set product: 4 for grammar/g2-1 to g2-10 (or leave his own line off the list). Until it passes, the lesson is not done."
+   ],
+   "upgrade": [
+    "The sukkah story pictures carry the lesson; a picture on the practice screens (not only the hook and the note) would pull him in more."
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "A grammar idea (what makes a sentence, a subject, a predicate) needs a shown rule and worked sentences; the lesson does that, and builds sentences by hand."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "One warm story (the rainy sukkah) with real pictures, sentences he builds from tiles and a note he fixes; the practice screens are words and tiles on cream."
+   },
+   "ready": "Needs work"
+  },
+  "grammar/g2-3": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 2,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [
+    "check, last sort (Open the door. / Oh no, it broke! / Sweep the floor. / What a surprise!): the why says 'Commands: Turn on the lamp. Sweep the floor.', a sentence that is not in the question. Make it 'Open the door. Sweep the floor.' (MISTAKES 5)."
+   ],
+   "missing": [
+    "The test kit fails at 1366 and 390: 'the Done screen should show 3 things he made, shows 4' (LESSONS product: 3 vs his 3 fixed lines + his own line). One-line fix in v2/tests/g2-math-pv.js (product: 4); then this lesson's teaching scores stand and it can be marked ready without a new review, unless the lesson itself changes."
+   ],
+   "change": [
+    "gr-unit.js does not pass C.builds to PV.run, so the 'Builds on' line is not shown on the first screen (the warm-up label only says 'Lesson N'). Pass it, as ws-unit.js now does.",
+    "The test kit fails at both sizes: LESSONS in v2/tests/g2-math-pv.js says product: 3, but the Done screen shows 4 (the three fixed lines plus his own line). Set product: 4 for grammar/g2-1 to g2-10 (or leave his own line off the list). Until it passes, the lesson is not done."
+   ],
+   "upgrade": [
+    "The sukkah story pictures carry the lesson; a picture on the practice screens (not only the hook and the note) would pull him in more."
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "A grammar idea (what makes a sentence, a subject, a predicate) needs a shown rule and worked sentences; the lesson does that, and builds sentences by hand."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "One warm story (the rainy sukkah) with real pictures, sentences he builds from tiles and a note he fixes; the practice screens are words and tiles on cream."
+   },
+   "ready": "Needs work"
+  },
+  "grammar/g2-4": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 2,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "The test kit fails at 1366 and 390: 'the Done screen should show 3 things he made, shows 4' (LESSONS product: 3 vs his 3 fixed lines + his own line). One-line fix in v2/tests/g2-math-pv.js (product: 4); then this lesson's teaching scores stand and it can be marked ready without a new review, unless the lesson itself changes."
+   ],
+   "change": [
+    "gr-unit.js does not pass C.builds to PV.run, so the 'Builds on' line is not shown on the first screen (the warm-up label only says 'Lesson N'). Pass it, as ws-unit.js now does.",
+    "builds says 'Lesson 1: the naming part', so the warm-up screens are labeled 'Warm-up: Lesson 1', but both warm-ups are Lesson 3 (commands and exclamations). Name Lesson 3 (and Lesson 1).",
+    "teach 3 says 'They are in the predicate.' The word predicate is taught in Lesson 5; say 'the telling part' (MISTAKES 6).",
+    "The test kit fails at both sizes: LESSONS in v2/tests/g2-math-pv.js says product: 3, but the Done screen shows 4 (the three fixed lines plus his own line). Set product: 4 for grammar/g2-1 to g2-10 (or leave his own line off the list). Until it passes, the lesson is not done.",
+    "Practice level 1 is mostly plain 'Who is the subject?'-style picks with 3 options; a tap-in-the-sentence item is stronger thinking than picking a label (CLAUDE.md: no plain multiple choice in practice)."
+   ],
+   "upgrade": [
+    "The sukkah story pictures carry the lesson; a picture on the practice screens (not only the hook and the note) would pull him in more."
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "A grammar idea (what makes a sentence, a subject, a predicate) needs a shown rule and worked sentences; the lesson does that, and builds sentences by hand."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "One warm story (the rainy sukkah) with real pictures, sentences he builds from tiles and a note he fixes; the practice screens are words and tiles on cream."
+   },
+   "ready": "Needs work"
+  },
+  "grammar/g2-5": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 1,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 2,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [
+    "teach 2: 'The predicate starts with the action word.' / 'Find the action word. The predicate starts there.' is false for sentences Lesson 2 taught: 'Eli can come in.' (it starts at can), 'Zeidy will eat with us.', and 'Eli quickly ran.' Say 'The predicate usually starts with the action word' or name the helper words (can, will, is) that come first."
+   ],
+   "missing": [
+    "The test kit fails at 1366 and 390: 'the Done screen should show 3 things he made, shows 4' (LESSONS product: 3 vs his 3 fixed lines + his own line). One-line fix in v2/tests/g2-math-pv.js (product: 4); then this lesson's teaching scores stand and it can be marked ready without a new review, unless the lesson itself changes."
+   ],
+   "change": [
+    "gr-unit.js does not pass C.builds to PV.run, so the 'Builds on' line is not shown on the first screen (the warm-up label only says 'Lesson N'). Pass it, as ws-unit.js now does.",
+    "The test kit fails at both sizes: LESSONS in v2/tests/g2-math-pv.js says product: 3, but the Done screen shows 4 (the three fixed lines plus his own line). Set product: 4 for grammar/g2-1 to g2-10 (or leave his own line off the list). Until it passes, the lesson is not done.",
+    "Practice level 1 is mostly plain 'Who is the subject?'-style picks with 3 options; a tap-in-the-sentence item is stronger thinking than picking a label (CLAUDE.md: no plain multiple choice in practice)."
+   ],
+   "upgrade": [
+    "The sukkah story pictures carry the lesson; a picture on the practice screens (not only the hook and the note) would pull him in more."
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "A grammar idea (what makes a sentence, a subject, a predicate) needs a shown rule and worked sentences; the lesson does that, and builds sentences by hand."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "One warm story (the rainy sukkah) with real pictures, sentences he builds from tiles and a note he fixes; the practice screens are words and tiles on cream."
+   },
+   "ready": "Needs work"
+  }
+ }
+}

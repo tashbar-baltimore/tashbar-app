@@ -50,12 +50,15 @@
     mark();
   };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: centimeters', run: function (sc) {
-    worked(sc, 'A <em>centimeter</em> is a small unit.', '<div>' + PV.ruler(0, 1, { cm: true }) + '</div>', ['This red piece is 1 cm.', 'About as wide as your finger.', 'We write cm.'], '1 centimeter is small.');
+    worked(sc, 'A <em>centimeter</em> is a small unit.', '<div>' + PV.ruler(0, 1, { cm: true }) + '</div>', ['This red piece is 1 cm.', 'About as wide as your littlest finger.', 'We write cm.'], '1 centimeter is small.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: measure in cm', run: function (sc) {
     worked(sc, 'Measure in cm the <em>same way</em>.', '<div>' + PV.ruler(0, 12, { cm: true, color: '#3c9a5f' }) + '</div>', ['Start at 0.', 'Find where it ends: 12.', 'The bookmark is 12 cm.'], 'Start at 0. Read the end.');
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: how much longer', run: function (sc) {
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: not at 0', run: function (sc) {
+    worked(sc, 'What if it does <em>not</em> start at 0?', '<div>' + PV.ruler(2, 7, { cm: true, color: '#8e44ad' }) + '</div>', ['This one starts at 2. It ends at 9.', 'Count the spaces: 3, 4, 5 and on to 9.', 'Or end minus start: 9 − 2 = <b>7 cm</b>.'], 'End minus start.');
+  } });
+  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: how much longer', run: function (sc) {
     worked(sc, 'How much <em>longer</em>? Subtract.', two(15, 9), ['Red is 15 cm.', 'Blue is 9 cm.', '15 − 9 = 6. Red is 6 cm longer.'], 'Longer minus shorter.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start at 0. Find the end.', false]; var it = I.tap(7, 7); it.say = 'Measure with me. Where does it end?'; PV.ask(sc, it, 'learn', PV.go); } });
@@ -106,8 +109,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Two boys measure a table in a beis medrash"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your bookmarks</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> measure your Chumash in cm.</div>');
+      '<div class="home"><b>At home:</b> measure your Chumash in cm.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-colored-paper-stack.webp','A stack of paper in every color'],['/pics/g2m-green-paper-stack.webp','Sheets of green and yellow paper']], id: 'g2-len2', skill: 'I can measure in centimeters and find how much longer.', grower: { label: 'Bookmark box', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-colored-paper-stack.webp','A stack of paper in every color'],['/pics/g2m-green-paper-stack.webp','Sheets of green and yellow paper']], id: 'g2-len2', skill: 'I can measure in centimeters and find how much longer.', builds: 'Measuring in inches with a ruler', grower: { label: 'Bookmark box', slots: 40 }, screens: S }); });
 })();

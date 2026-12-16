@@ -4,6 +4,7 @@
 WSU({
 "id": "g2-ws13",
 "skill": "I can spell long o with o, oa, ow and oe.",
+"builds": "Unit 6: long o with a silent e (home)",
 "groups": [
 {
 "bin": "oa (as in boat)",
@@ -211,11 +212,11 @@ WSU({
 ],
 "notes": [
 "/m/. Write <b>m</b>.",
-"Long o before st or ld? Just <b>o</b>.",
+"Here long o is just <b>o</b>. Learn <b>most</b> by heart.",
 "/s/. Write <b>s</b>.",
 "/t/. Write <b>t</b>."
 ],
-"end": "o before st or ld says long o: most, told."
+"end": "o before ld says long o: told, cold. And most: learn it."
 }
 ],
 "who": {

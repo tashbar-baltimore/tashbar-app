@@ -133,6 +133,27 @@
  },
  "g2-words/ws1": {
   "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
+  ],
+  "ok": true
+ },
+ "g2-words/ws10": {
+  "exceptions": [],
   "fails": [
    "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
   ],
@@ -153,33 +174,9 @@
   ],
   "ok": false
  },
- "g2-words/ws10": {
-  "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "teach (I do)",
-   "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
-   "check, no hints, new set on a fail",
-   "walk away with",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false
- },
  "g2-words/ws11": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -193,9 +190,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g2-words/ws12": {
   "exceptions": [],
@@ -221,9 +219,7 @@
  },
  "g2-words/ws13": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -237,15 +233,14 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g2-words/ws14": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -259,14 +254,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g2-words/ws15": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -287,6 +283,27 @@
  },
  "g2-words/ws2": {
   "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
+  ],
+  "ok": true
+ },
+ "g2-words/ws3": {
+  "exceptions": [],
   "fails": [
    "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
   ],
@@ -307,33 +324,9 @@
   ],
   "ok": false
  },
- "g2-words/ws3": {
-  "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "teach (I do)",
-   "together (we do)",
-   "practice ladder",
-   "big hands-on moment",
-   "What went wrong?",
-   "mixed review",
-   "check, no hints, new set on a fail",
-   "walk away with",
-   "something that grows",
-   "pictures only from the art library",
-   "a picture on every screen"
-  ],
-  "ok": false
- },
  "g2-words/ws4": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -347,15 +340,14 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g2-words/ws5": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -369,15 +361,14 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g2-words/ws6": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -391,15 +382,14 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g2-words/ws7": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -413,14 +403,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g2-words/ws8": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -948,7 +939,7 @@
  "g4-words/ws1": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -1190,7 +1181,7 @@
  "g4-words/ws2": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -1410,7 +1401,7 @@
  "g4-words/ws3": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -1432,7 +1423,7 @@
  "g4-words/ws4": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -1454,7 +1445,7 @@
  "g4-words/ws5": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g4-words.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -2025,7 +2016,7 @@
  "grammar/g2-1": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g2.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -2069,7 +2060,7 @@
  "grammar/g2-2": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g2.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -2091,7 +2082,7 @@
  "grammar/g2-3": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g2.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -2113,7 +2104,7 @@
  "grammar/g2-4": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g2.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -2135,7 +2126,7 @@
  "grammar/g2-5": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g2.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -2376,7 +2367,7 @@
  "pv1": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -2397,15 +2388,14 @@
  },
  "pv2": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2415,7 +2405,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "pv3": {
   "exceptions": [],
@@ -2441,15 +2431,14 @@
  },
  "pv4": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2459,12 +2448,12 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "sub1": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -2508,8 +2497,7 @@
  "time1": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-unit4.json: lowest score 2"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -2523,7 +2511,8 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false
  },
@@ -2531,7 +2520,7 @@
   "exceptions": [],
   "fails": [
    "AIM FOR big hands-on moment: 1 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-unit2.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-math-rev2-b2.json: lowest score 2"
   ],
   "meets": [
    "a hook",

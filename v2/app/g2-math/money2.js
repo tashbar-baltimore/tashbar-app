@@ -112,8 +112,8 @@
       '<div class="donepic"><img src="' + PIC.pushka + '" alt="The class tzedakah pushka"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your store sales</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> play store. Make change from a dollar.</div>');
+      '<div class="home"><b>At home:</b> play store. Make change from a dollar.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-money2', skill: 'I can make change from a dollar by counting up.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-money2', skill: 'I can make change from a dollar by counting up.', builds: 'Counting coins', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

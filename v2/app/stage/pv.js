@@ -230,7 +230,7 @@
       /* a hint from PV.ask: open, or behind a Hint button (hints shrink across Together) */
       var hn = PV._hint; PV._hint = null;
       var hh = hn ? (hn.open ? '<p class="hintline">💡 ' + hn.text + '</p>' : '<p class="hintwrap"><button class="trade hintb" id="hintb">💡 Hint</button><span class="hintline" id="hintt" hidden>💡 ' + hn.text + '</span></p>') : '';
-      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + html + hh + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
+      app.innerHTML = STAGE.frame(sc.sec, sc.label, idx + 1, total) + '<main class="st-card">' + (idx === 0 && L.skill ? '<p class="skill">Today: ' + L.skill + '</p>' : '') + (idx === 0 && L.builds ? '<p class="builds">Builds on: ' + L.builds + '</p>' : '') + html + hh + '<div class="st-fb" id="fb" aria-live="polite"></div><div class="st-nav" id="nav"></div></main>';
       STAGE.wire(); window.scrollTo(0, 0);
       var hb = $('#hintb'); if (hb) hb.onclick = function () { hb.hidden = true; $('#hintt').hidden = false; STAGE.speak(hn.text); };
       var h = $('.st-cmd h1'); if (h) setTimeout(function () { STAGE.speak(h.innerHTML); }, 200);
@@ -329,7 +329,8 @@
     for (i = 0; i <= N; i++) out += opt.tap ? '<g class="rnum" data-rn="' + i + '"><rect x="' + (x(i) - hw) + '" y="98" width="' + (2 * hw) + '" height="40" rx="8" fill="rgba(0,0,0,0)"/><text x="' + x(i) + '" y="128" font-size="' + fs + '" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text></g>'
       : '<text x="' + x(i) + '" y="128" font-size="' + fs + '" font-weight="800" text-anchor="middle" fill="#3a2400">' + i + '</text>';
     if (opt.cm) out += '<text x="965" y="90" font-size="18" font-weight="800" text-anchor="end" fill="#a67400">cm</text>';
-    return out + '</svg>'; };
+    /* a 30 cm ruler sits in a strip that scrolls sideways on a phone, so its numbers stay big enough to read */
+    return opt.cm ? '<div class="rwrap">' + out + '</svg></div>' : out + '</svg>'; };
   /* a shape cut into parts (the math model for fractions): 'rect' strips or 'circle' slices; unequal cuts for "is it fair?" items */
 
   /* shapes: corner points in a 100x100 box; several looks for each count so he counts, not guesses by looks */
@@ -469,10 +470,10 @@
     }
     if (it.kind === 'rmeas' && !quiet && !it.nodrag) {   /* measure with a real move: slide the ruler so 0 lines up with the ribbon, then tap where it ends */
       var ra = it.start || 0, rN = it.cm ? 30 : 12, rU = it.cm ? 76 / 2.54 : 76, ro = ra ? 0 : (ra + it.n + 2 <= rN ? 2 : 1), rmoved = false;
-      var rin = PV.ruler(0, 0, { tap: true, cm: it.cm }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+      var rin = PV.ruler(0, 0, { tap: true, cm: it.cm }).replace(/^(<div class="rwrap">)?<svg[^>]*>/, '').replace(/<\/svg>(<\/div>)?$/, '');
       var rx = function (v) { return 40 + v * rU; };
       PV.show(sc, head + STAGE.say(it.say && !/how many|tap where|tap the number/i.test(it.say) ? it.say : (ra ? 'Not at 0! Slide the ruler to the start.' : 'Slide the ruler. Put 0 at the start.')) +
-        '<div id="rl2"><svg viewBox="0 0 1000 150" class="ruler rdrag" role="img" aria-label="a ribbon and a ruler you can slide">' +
+        '<div id="rl2"' + (it.cm ? ' class="rwrap"' : '') + '><svg viewBox="0 0 1000 150" class="ruler rdrag" role="img" aria-label="a ribbon and a ruler you can slide">' +
         '<rect x="' + rx(ra) + '" y="14" width="' + (it.n * rU) + '" height="40" rx="6" fill="' + (it.color || '#c0392b') + '"/><rect x="' + rx(ra) + '" y="14" width="' + (it.n * rU) + '" height="10" rx="5" fill="rgba(255,255,255,.25)"/>' +
         '<line id="rstart" x1="' + rx(ra) + '" y1="6" x2="' + rx(ra) + '" y2="64" stroke="#3a2510" stroke-width="3" stroke-dasharray="6 5"/>' +
         '<g id="rg" style="cursor:grab;touch-action:none">' + rin + '</g></svg></div>' +
@@ -506,7 +507,7 @@
       PV.show(sc, head + STAGE.say(it.say) + '<div id="rl2"></div><div class="hopbtns"><button class="trade" data-rc="-1">− 1 ' + (it.cm ? 'cm' : 'inch') + '</button><button class="trade" data-rc="1">+ 1 ' + (it.cm ? 'cm' : 'inch') + '</button></div><div style="text-align:right"><button class="trade" id="rck" style="font-size:22px;padding:12px 26px">Cut it</button></div>');
       var drawR = function () { $('#rl2').innerHTML = PV.ruler(0, L, { color: it.color, cm: it.cm }); };
       $$('[data-rc]').forEach(function (b) { b.onclick = function () { L = Math.max(1, Math.min(it.cm ? 30 : 12, L + +b.dataset.rc)); STAGE.tone([[400 + L * 30, .04, .06, 'sine']]); drawR(); }; });
-      $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), it.why || ('This ribbon is ' + L + (it.cm ? ' cm' : ' inches') + '. We need ' + it.n + '.')); };
+      $('#rck').onclick = function () { finish(L === it.n, L, $('#rck'), (typeof it.why === 'function' ? it.why(L) : it.why) || ('This ribbon is ' + L + (it.cm ? ' cm' : ' inches') + '. We need ' + it.n + '.')); };   /* why may be a function of the length he cut (show its real result) */
       drawR(); return;
     }
     if (it.kind === 'deal') {   /* share equally: tap a plate to deal it the next one from the pile; fair when every plate has the same */

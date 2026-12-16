@@ -39,7 +39,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The big store', run: function (sc) {
-    PV.ask(sc, { kind: 'build', n: 352, start: [4, 2, 7], bins: [0, 0, 0], brk: true, counts: true, say: 'Here is 427. Take away 75. Break a box!', pay: 'You broke a box: 352 left.', why: why(427, 75) }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'How many trays are in 427?', show: '<div class="num" style="text-align:center">427 − 75</div>', opts: ['2 trays', '4 trays', '7 trays'], right: 0, n: '2 trays', why: '427 is 4 boxes, 2 trays, 7 ones. Only <b>2</b> trays, but he needs 7. Let\'s learn what to do!', pay: 'Only 2 trays. Let\'s learn!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'diff', n: 25, places: 2, say: 'Warm-up! Take away.', show: expr(52, 27), why: '2 take 7? Break a tray: 12 − 7 = 5. 4 − 2 = 2 tens. <b>25</b>.', pay: 'You broke a tray: 25.' }, 'learn', PV.go);
@@ -82,21 +82,22 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Not enough trays? Break a box.', true]; var it = I.chart([645, 281]); it.say = 'Look at the trays. Enough?'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.check([645, 281]); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var OUT = [[503, 235, 'The yeshiva'], [265, 128, 'Bikur cholim'], [137, 64, 'The shul Kiddush']], gi = 0;
+  /* five orders that chain (each starts with what the last one left) and differ: no break, break a tray, across a zero, break a tray, break a box */
+  var OUT = [[965, 342, 'The cheder'], [623, 118, 'The yeshiva'], [505, 237, 'Bikur cholim'], [268, 129, 'The shul Kiddush'], [139, 64, 'The Shabbos guests']], gi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The big store', run: function bigRun(sc) {
     var o = OUT[gi], n = o[0] - o[1]; window.__big = { n: n, start: H(o[0]) }; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Order ' + (gi + 1) + ' of 3. Take it out.') + '</div>' +
-      '<p><span class="slip">🧾 ' + o[2] + ' takes <b>' + o[1] + '</b> from ' + o[0] + '</span></p><div id="w"></div>');
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Order ' + (gi + 1) + ' of ' + OUT.length + '. Take it out.') + '</div>' +
+      '<p><span class="slip">' + o[2] + ' takes <b>' + o[1] + '</b> from ' + o[0] + '</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { bins: [0, 0, 0], brk: true, trade: true, start: H(o[0]), counts: false, check: 'What is left' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
-      if (val !== n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(v[0], v[1], v[2], 3) + '</span> ' + val + ' left? ' + why(o[0], o[1])); return; }
+      if (val !== n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(v[0], v[1], v[2], 3) + '</span> ' + val + ' left? That is ' + (val < n ? (n - val) + ' too few' : (val - n) + ' too many') + '. ' + why(o[0], o[1])); return; }
       if (v[0] > 9 || v[1] > 9 || v[2] > 9) { PV.info('Right amount! Now trade 10 for 1.'); return; }
       STAGE.right(el); PV.log.product.push({ who: o[2], slip: o[0] + ' − ' + o[1] + ' = ' + n }); PV.fb('ok', 'Packed for ' + o[2] + '. <b>' + n + '</b> left.'); PV.lock();
-      PV.next(gi < 2 ? 'Next order' : 'Next', function () { gi++; if (gi < 3) bigRun(sc); else PV.go(); });
+      PV.next(gi < OUT.length - 1 ? 'Next order' : 'Next', function () { gi++; if (gi < OUT.length) bigRun(sc); else PV.go(); });
     });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'The big store', run: function (sc) {
-    PV.ask(sc, { kind: 'sum', n: 427, places: 3, say: 'How many went out in all?', show: '<div class="num" style="text-align:center;font-size:44px">235 + 128 + 64</div>', why: '235 + 128 = 363. 363 + 64 = 427. <b>427</b>.', pay: '427 rugelach went out!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'diff', n: 890, places: 3, say: 'He had 965. Now 75 are left. How many went out?', show: '<div class="num" style="text-align:center;font-size:44px">965 − 75</div>', why: '5 − 5 = 0. 6 take 7? Break a box: 16 − 7 = 9. 9 − 1 = 8. <b>890</b>. Check: 342 + 118 + 237 + 129 + 64 = 890.', pay: '890 rugelach went out!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali got 441. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><b class="num">604 − 245 = 441</b></div>',
@@ -127,8 +128,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your orders</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> a book has 300 pages. You read 125. How many are left?</div>');
+      '<div class="home"><b>At home:</b> a book has 300 pages. You read 125. How many are left?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-sub2', skill: 'I can take away 3-digit numbers with breaks.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-sub2', skill: 'I can take away 3-digit numbers with breaks.', builds: 'Taking away with a break, and adding 3-digit numbers', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

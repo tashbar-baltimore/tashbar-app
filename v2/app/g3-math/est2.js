@@ -128,8 +128,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="A boy sizes up a big jar of marbles with his thumb"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your case file</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> at the store, estimate two prices. About how much together?</div>');
+      '<div class="home"><b>At home:</b> at the store, estimate two prices. About how much together?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/dollar-bills-and-coins.webp', 'Dollar bills and coins']], id: 'g3-est2', skill: 'I can estimate a sum or difference and check if it is reasonable.', grower: { label: 'Slips checked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/dollar-bills-and-coins.webp', 'Dollar bills and coins']], id: 'g3-est2', skill: 'I can estimate a sum or difference and check if it is reasonable.', builds: 'Rounding to the nearest 10 and 100', grower: { label: 'Slips checked', slots: 40 }, screens: S }); });
 })();

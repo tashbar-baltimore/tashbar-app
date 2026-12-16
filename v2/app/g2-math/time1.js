@@ -10,7 +10,7 @@
   var why = function (h, m) { return 'Short hand: past the ' + h + '. Long hand on the ' + (m / 5 || 12) + ': count by 5s to ' + m + '. <b>' + T(h, m) + '</b>.'; };
   var I = {
     read: function (t, ring) { return { kind: 'tread', h: t[0], m: t[1], n: T(t[0], t[1]), ring: ring, short: T(t[0], t[1]), why: why(t[0], t[1]) }; },
-    set: function (t, say) { return { kind: 'tset', h: t[0], m: t[1], n: T(t[0], t[1]), sh: 12, sm: 0, say: say || ('Set the clock to <em>' + T(t[0], t[1]) + '</em>.'), short: 'set ' + T(t[0], t[1]), why: 'Hour hand to ' + t[0] + '. Minute hand on the ' + (t[1] / 5 || 12) + ' for ' + t[1] + ' minutes.' }; },
+    set: function (t, say) { return { kind: 'tset', h: t[0], m: t[1], n: T(t[0], t[1]), sh: 12, sm: 0, say: say || ('Set the clock to <em>' + T(t[0], t[1]) + '</em>.'), short: 'set ' + T(t[0], t[1]), why: '<span style="display:inline-block;width:96px;vertical-align:middle;margin-right:8px">' + PV.clock(t[0], t[1]) + '</span>This is ' + T(t[0], t[1]) + '. Minute hand on the ' + (t[1] / 5 || 12) + ' for ' + t[1] + ' minutes. The hour hand moves past the ' + t[0] + ' by itself.' }; },
     five: function () { var k = R(1, 11); return { kind: 'pad', act: 'clock5', n: k * 5, say: 'How many minutes past?', show: PV.clock(3, k * 5), short: 'hand on ' + k, why: 'The long hand is on the ' + k + '. Count by 5s, ' + k + ' times: <b>' + (k * 5) + '</b>.' }; }
   };
   var LEVELS = [
@@ -28,7 +28,8 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Zeidy\'s clocks', run: function (sc) {
-    var it = I.read([4, 15], true); it.say = 'Tap the hour. Then the minutes.'; it.pay = '4:15! A quarter past four.'; PV.ask(sc, it, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Which hand tells the hour?', show: '<div class="guide" style="justify-content:center"><div style="width:180px">' + PV.clock(4, 15) + '</div></div>', opts: ['The short hand', 'The long hand'], right: 0, n: 'short',
+      why: 'The short hand tells the hour. It is just past the <b>4</b>. The long hand tells the minutes. Let\'s learn to read it!', pay: 'Short hand: the hour!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 35, say: 'Warm-up! Count by 5s.', show: big('5, 10, 15, 20, 25, 30, <span style="color:#e0452b">?</span>'), why: '5 more than 30 is <b>35</b>.', pay: '35!' }, 'learn', PV.go);
@@ -66,11 +67,12 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Long hand first. Count by 5s.', true]; var it = I.set([6, 35]); it.say = 'Set Zeidy\'s clock to <em>6:35</em>.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.read([11, 10], false); it.say = 'No helper numbers now. Count by 5s.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var DAY = [[8, 5, 'Shacharis'], [1, 40, 'Mincha'], [3, 55, 'The bus']], di = 0;
+  /* five clocks that differ: just past the hour, past the half, just before the hour, near the next number, and one on the other side */
+  var DAY = [[8, 5, 'Shacharis'], [1, 40, 'Mincha'], [3, 55, 'The bus'], [12, 50, 'Lunch'], [6, 25, 'Maariv']], di = 0;
   S.push({ id: 'big', sec: 'build', label: 'Fix the clocks', run: function bigRun(sc) {
-    var d = DAY[di], it = I.set([d[0], d[1]], d[2] + ' is at <em>' + T(d[0], d[1]) + '</em>. Set the clock.'); it.noRing = di === 2; it.pay = 'Fixed! ' + d[2] + ': ' + T(d[0], d[1]) + '.';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: d[2], slip: T(d[0], d[1]) }); di++; if (di < 3) bigRun(sc); else PV.go(); },
-      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Clock ' + (di + 1) + ' of 3</p>' });
+    var d = DAY[di], it = I.set([d[0], d[1]], d[2] + ' is at <em>' + T(d[0], d[1]) + '</em>. Set the clock.'); it.noRing = di >= 2; it.pay = 'Fixed! ' + d[2] + ': ' + T(d[0], d[1]) + '.';
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: d[2], slip: T(d[0], d[1]) }); di++; if (di < DAY.length) bigRun(sc); else PV.go(); },
+      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Clock ' + (di + 1) + ' of ' + DAY.length + '</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Fix the clocks', run: function (sc) {
     var it = I.read([1, 40], false); it.say = 'Check the Mincha clock. What time?'; it.pay = '1:40: the clock works!'; PV.ask(sc, it, 'learn', PV.go);
@@ -104,8 +106,8 @@
       '<div class="donepic"><img src="' + PIC.tower + '" alt="Zeidy oils the gears in the shul clock tower while the boys watch"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>The clocks you fixed</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> read a clock at supper. Tell your family the time.</div>');
+      '<div class="home"><b>At home:</b> read a clock at supper. Tell your family the time.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/t2c-brass-clockwork-inside.webp','Brass wheels inside an old clock'],['/pics/t2c-clock-winding-key.webp','A small brass clock key']], id: 'g2-time1', skill: 'I can tell time to 5 minutes.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/t2c-brass-clockwork-inside.webp','Brass wheels inside an old clock'],['/pics/t2c-clock-winding-key.webp','A small brass clock key']], id: 'g2-time1', skill: 'I can tell time to 5 minutes.', builds: 'Counting by 5s, and time to the hour and half hour', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

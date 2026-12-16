@@ -52,3 +52,13 @@ Smaller notes, one per unit, are in the review file's `change` lists (for exampl
 - Next: when the pictures arrive, check each against its line, add it to `art/` (original, 800px WebP, catalog row), then fill `PIC` one unit at a time and test with G2ONLY at 1366 and 390.
 - 2026-12-16 06:00: WS-WORDS-1 batch 1 (36 of 152) arrived in the Drive art inbox, all checked and passed (milk: the clean re-send `ws-w-milkb.png`). In `art/` as `ws-w-<word>` and in `PIC` for G2 Units 1-10. G4 U13-14 turn `badge` off (there it is a prize pin; ours is a police star). G2ONLY ws1, ws3, ws6, ws8, ws10 and G4 ws13: 0 fails; looked at ws8 at 1366 and 390.
 - A scheduled check runs every 3 hours (HoS 2026-12-16: "check pictures that come in ... send them to the right place ... so the builders that need them can know"): new WS-WORDS-1 pictures go in as above; pictures for other orders get a note to their builder (GitHub issue "Picture arrivals").
+
+## Re-review 3 of WS-G2-A, 2026-12-16, by REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv)
+Every point of re-review 2 is fixed, and the new world-kit pictures pass the picture rules. **ws1, ws2, ws4, ws5, ws6, ws7, ws11, ws13 and ws14 now MEET THE RULES.** Then I tested every rule the units state against 5 common words (VERSION 3, A.2). Six units still teach a rule that breaks:
+- ws3: "Short vowel, then /s/ at the end? Write ss." breaks on bus, yes, this, us and gas. Say "Often ss".
+- ws8: "g before e says /j/" breaks on get, gear and geese. Say "often". "c before e says /s/" is right.
+- ws9, and ws10 teach 3: "Short vowel, then /ch/ ... tch" breaks on much, such, rich and which. Say "Often tch" and name those four.
+- ws12 teach 3: "i before ld or nd says long i" breaks on wind. Say "often". ws12 Who's right? why: "y at the end says long i" breaks on pony and happy. Say "In a one-part word".
+- ws15 teach 3: "/k/ at the end of a long word: c" breaks on attack and backpack, and "long word" is teacher talk. Say "At the end of a two-part word, /k/ is often c".
+- Not wrong, but worth doing: the ws4-ws7 sort hints say "Silent e at the end? Then a says its name". Add "most often" or name the heart words that break it (have, give, come).
+The rules that held: ck, ll and dge after a short vowel; c before e; ai/oa/ow/y with "often".

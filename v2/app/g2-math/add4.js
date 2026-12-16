@@ -34,7 +34,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Chanukah trucks', run: function (sc) {
-    PV.ask(sc, { kind: 'build', n: 423, start: [2, 4, 5], bins: [1, 1, 1], counts: true, say: 'Here is 245. Add 1 box, 7 trays, 8 ones.', pay: 'Two trades! 423 in the truck.', why: why(245, 178) }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Which order is bigger?', show: '<div class="order">School: 245 &nbsp; · &nbsp; Shul: 178</div>', opts: ['The school: 245', 'The shul: 178'], right: 0, n: '245', why: '2 boxes is more than 1 box. <b>245</b> is bigger.', pay: 'Now let\'s add them!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'sum', n: 82, places: 2, say: 'Warm-up! Add them.', show: expr(47, 35), why: '7 + 5 = 12: trade a tray. 1 + 4 + 3 = 8 tens. <b>82</b>.', pay: '82: you traded!' }, 'learn', PV.go);
@@ -78,17 +78,18 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Add the ones first.', true]; var it = I.chart([158, 236], true); it.say = 'Ones first. Then trays. Then boxes.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.chart([489, 237]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ORD = [[245, 178, 'School Chanukah party'], [367, 256, 'Shul melava malka'], [189, 511, 'Purim seudah']], oi = 0;
+  /* five trucks that differ: a ones trade, two trades, a tray trade only, two trades, and a trade that runs on to 700 */
+  var ORD = [[236, 148, 'Cheder Chanukah party'], [245, 178, 'School Chanukah party'], [352, 173, 'Shul kiddush'], [367, 256, 'Shul melava malka'], [189, 511, 'Purim seudah']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Chanukah trucks', run: function bigRun(sc) {
     var o = ORD[oi], n = o[0] + o[1], A = H(o[0]); window.__big = { n: n, start: A }; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Truck ' + (oi + 1) + ' of 3. Add the second order.') + '</div>' +
-      '<p><span class="slip">🧾 ' + o[2] + ': <b>' + o[0] + ' + ' + o[1] + '</b></span></p><div id="w"></div>');
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Truck ' + (oi + 1) + ' of ' + ORD.length + '. Add the second order.') + '</div>' +
+      '<p><span class="slip">' + o[2] + ': <b>' + o[0] + ' + ' + o[1] + '</b></span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { bins: [1, 1, 1], trade: true, start: A, check: 'Send it' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
-      if (val !== n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(v[0], v[1], v[2], 3) + '</span> The truck gets ' + val + '. ' + why(o[0], o[1])); return; }
+      if (val !== n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(v[0], v[1], v[2], 3) + '</span> The truck gets ' + val + ': ' + (val < n ? (n - val) + ' too few' : (val - n) + ' too many') + '! ' + why(o[0], o[1])); return; }
       if (v[0] > 9 || v[1] > 9 || v[2] > 9) { PV.info('Right amount! Now trade 10 for 1.'); return; }
       STAGE.right(el); PV.log.product.push({ who: o[2], slip: o[0] + ' + ' + o[1] + ' = ' + n }); PV.fb('ok', 'Sent! ' + o[0] + ' + ' + o[1] + ' = <b>' + n + '</b>.'); PV.lock();
-      PV.next(oi < 2 ? 'Next truck' : 'Next', function () { oi++; if (oi < 3) bigRun(sc); else PV.go(); });
+      PV.next(oi < ORD.length - 1 ? 'Next truck' : 'Next', function () { oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); });
     });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Chanukah trucks', run: function (sc) {
@@ -106,7 +107,7 @@
     var c = R(2, 8) * 100 + R(1, 8) * 10 + R(1, 9), p = pair(2);
     var items = [
       { kind: 'diff', n: a - b, places: 2, say: 'Take away.', show: '<div class="num" style="text-align:center">' + a + ' − ' + b + '</div>', why: 'Break a tray if the ones are too few. <b>' + (a - b) + '</b>.' },
-      { kind: 'story', lines: ['Eli has ' + (a + 7) + ' cups.', 'He gives ' + (b - 3) + ' away.', 'How many are <b>left</b>?'], op: '-', a: a + 7, b: b - 3, n: a - b + 10, whyOp: 'Some went away: <b>take away</b>.', why: a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' },
+      { kind: 'story', lines: ['Eli has ' + (a + 7) + ' cups.', 'He gives ' + (b - 3) + ' away.', 'How many are <b>left</b>?'], op: '-', a: a + 7, b: b - 3, n: a - b + 10, whyOp: 'Some went away: <b>take away</b>.', why: (a + 7) + ' − ' + (b - 3) + ' = <b>' + (a - b + 10) + '</b>.' },
       { kind: 'sign', a: c, b: c + 100, n: '<', say: 'Tap the right sign.' },
       I.chart(p)
     ];
@@ -123,8 +124,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed orders"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your trucks</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> add the pages of two books you own.</div>');
+      '<div class="home"><b>At home:</b> add the pages of two books you own.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-add4', skill: 'I can add 3-digit numbers with trades.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-add4', skill: 'I can add 3-digit numbers with trades.', builds: 'Adding 2-digit numbers with a trade', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

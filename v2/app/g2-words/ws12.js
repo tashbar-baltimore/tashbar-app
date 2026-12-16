@@ -4,6 +4,7 @@
 WSU({
 "id": "g2-ws12",
 "skill": "I can spell long i with i, y, igh and ie.",
+"builds": "Unit 5: long i with a silent e (kite)",
 "groups": [
 {
 "bin": "igh (as in night)",
@@ -181,7 +182,7 @@ WSU({
 ],
 "notes": [
 "/l/. Write <b>l</b>.",
-"Long i before t? Write <b>igh</b>.",
+"Long i, then t? Often <b>igh</b>.",
 "/t/. Write <b>t</b>."
 ],
 "end": "igh says long i: light."
@@ -236,13 +237,13 @@ WSU({
 }
 ],
 "right": 0,
-"why": "Long i at the end of a short word: <b>y</b>. <b>dry</b>.",
+"why": "<b>y</b> at the end says long i: <b>dry</b>, <b>my</b>.",
 "pay": "Dovid used y at the end!",
-"hint": "Long i at the end of a short word."
+"hint": "Which letter says long i at the end?"
 },
 "we3": {
 "w": "sight",
-"hint": "Long i before t: igh."
+"hint": "Long i, then t: often igh."
 },
 "par": {
 "who": "Avi",
@@ -288,7 +289,7 @@ WSU({
 ],
 "right": 0,
 "n": "igh",
-"why": "Long i before t: <b>igh</b>. <b>light</b>.",
+"why": "<b>igh</b> says long i: <b>light</b>, <b>night</b>.",
 "pay": "light has igh!",
 "w": "light"
 },

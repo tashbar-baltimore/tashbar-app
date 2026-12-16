@@ -27,3 +27,16 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-16 (1L2): `v2/app/g2-words/ws-unit.js`: a unit may set `heart: []` when it has no true heart word; the mixed review then uses a review word instead (so rule-following words are never called heart words). Units with heart words are unchanged.
 2026-12-16 (seat ART-PX) ws-unit.js: `PIC` emptied (HoS found the Pixabay clip art lame); storybook word pictures ordered as WS-WORDS-1 (docs/art-orders/WS-WORDS-1.md).
 2026-12-16 (seat ART-PX) ws-unit.js: `PIC` filled with the first 36 storybook word pictures (WS-WORDS-1, G2 Units 1-10); g4-words ws13/ws14 turn `badge` off (`pics: { badge: null }`).
+
+## 2026-12-16 (1L): shared stage shows "Builds on"
+- `v2/app/stage/pv.js` + `pv.css`: when a lesson passes `builds` to `PV.run`, the first screen shows "Builds on: ..." beside the "Today: I can ..." line (RULES.md NEVER BEND 3). Lessons that pass no `builds` look the same as before.
+- `v2/app/g2-words/ws-unit.js` (also used by g4-words, g5-words): passes `builds`; every fill-in-the-blank says the word first (a blank alone can fit two words); both "Fix it" spells use extra boxes, so the boxes never give away the length.
+
+## 2026-12-16 (seat 2L, session_012aQwm39Dp3x5v1Hp8qA3vY): Builds on, no emojis, big-moment steps counted
+- Every Math lesson (g2, g3, g4: 50 lessons) now passes `builds` to `PV.run`, so its first screen shows "Builds on: ..." in kid words (RULES.md NEVER BEND 3, MISTAKES 15). They showed none before.
+- Emojis taken out of the Math lessons (the at-home line, order slips; MISTAKES 10). The engine's hint bulb is untouched.
+- `v2/tests/g2-math-pv.js` (rules-check count): a big moment built on the work mat (`PV.mat`: pack a truck or van, then Send) now counts one step per mat, like one question. Before, a mat counted 0, so 5 different trucks showed "1 step". Mats inside a question are not counted twice.
+
+## 2026-12-16 REV2 (session_0185JPkwjujQZgcuURgNaXNs): test robot
+- Test robot: a wrong "stretch" slip never repeats a tile (565 broke the 390 run of pv2: the robot planned 5 + 60 + 5 and stuck); a boy can always clear a part by tapping it.
+- 2026-12-16 (seat 2L): `pv.js` `PV.ruler` with `cm: true` now sits in a `.rwrap` strip that scrolls sideways on a phone (the 30 cm ruler is drawn 820 px wide there, so its numbers are readable; before they were about 6 px). The `rmeas` slide-the-ruler kind gets the same strip in cm. `rcut` takes `why` as a function of the length he cut, so a lesson can show the real result of a wrong cut. Only len1 and len2 use these; both re-tested at 1366 and 390.

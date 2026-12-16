@@ -113,8 +113,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Boys lay square straw mats edge to edge to cover a sukkah floor"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your sukkah floors</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> cover a book with sticky notes. How many cover it?</div>');
+      '<div class="home"><b>At home:</b> cover a book with sticky notes. How many cover it?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/kabc-pic-mat.webp', 'A woven straw mat with a blue border']], id: 'g3-meas3a', skill: 'I can find area by counting the squares that cover a shape.', grower: { label: 'Mats laid', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/kabc-pic-mat.webp', 'A woven straw mat with a blue border']], id: 'g3-meas3a', skill: 'I can find area by counting the squares that cover a shape.', builds: 'Times facts and arrays: rows of the same', grower: { label: 'Mats laid', slots: 40 }, screens: S }); });
 })();

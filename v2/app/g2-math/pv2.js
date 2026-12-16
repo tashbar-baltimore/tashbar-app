@@ -105,7 +105,7 @@
   S.push({ id: 'big', sec: 'build', label: 'Pack from the slips', run: function bigRun(sc) {
     var o = SLIPS[si]; window.__big = o; STAGE.item();
     PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say('Slip ' + (si + 1) + ' of 4. Pack what it says.') + '</div>' +
-      '<p><span class="slip">🧾 ' + o.who + ': <b>' + o.slip + '</b></span></p><div id="w"></div>');
+      '<p><span class="slip">' + o.who + ': <b>' + o.slip + '</b></span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { trade: true, check: 'Send it' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
       if (val !== o.n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(v[0], v[1], v[2], 4) + '</span> The van gets <b>' + val + '</b>. The slip says ' + o.slip + ' = ' + o.n + '. ' + PV.whyMat(o.n, v)); return; }
@@ -154,8 +154,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Dovid and Zaidy bake together"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your packing slips</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.n + '</b>' + o.slip + '</div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> pick a house number. Stretch it for Abba: hundreds + tens + ones.</div>');
+      '<div class="home"><b>At home:</b> pick a house number. Stretch it for Abba: hundreds + tens + ones.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv2', skill: 'I can stretch a number and squeeze it back.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach'],['/pics/g2m-pinwheel-pastries-tray.webp','Rolled pastries on a baking tray'],['/pics/g2m-croissants-baking-tray.webp','Rows of croissants on a baking tray'],['/pics/g2m-cookies-cooling-rack.webp','Cookies cooling on a wire rack']], id: 'g2-pv2', skill: 'I can stretch a number and squeeze it back.', builds: 'Building and reading numbers to 999', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

@@ -144,7 +144,10 @@ export async function createSky(canvas) {
   /* the boy, Reb Ezra the bridge master, and the villagers who follow the road */
   /* ---------- the people: rounded, painted-toy figures with faces, built here and moved by a rig (walk, think, cheer, oops, shrug, point).
      Every figure faces +z; parts: body (the hips), head, armL/armR (shoulders), legL/legR (hips) ---------- */
-  const SM = {}; const sm = (c, r) => SM[c + ':' + (r || 0.7)] || (SM[c + ':' + (r || 0.7)] = new THREE.MeshStandardMaterial({ color: c, roughness: r || 0.7 }));
+  /* PAINT: what is painted on the people. Stand-ins until order GAMES-SKY-2 arrives (docs/art-orders/GAMES-SKY-2.md): the plaster
+     texture tinted by each colour gives a soft painted grain, so no figure part is a plain colour (art bible, Look A, rule 2). */
+  const PAINT = { cloth: 'plaster' };
+  const SM = {}; const sm = (c, r) => SM[c + ':' + (r || 0.7)] || (SM[c + ':' + (r || 0.7)] = new THREE.MeshStandardMaterial({ color: c, map: T(PAINT.cloth, 1, 1), roughness: r || 0.7 }));
   const SKIN = 0xf1c6a2, SKIN2 = 0xe7b08a;
   const cap = (r, l, c) => mesh(new THREE.CapsuleGeometry(r, l, 6, 12), sm(c));
   const ball = (r, c, w, h) => mesh(new THREE.SphereGeometry(r, 20, 14, 0, w || Math.PI * 2, 0, h || Math.PI), sm(c));
@@ -291,7 +294,7 @@ export async function createSky(canvas) {
     const gs = new THREE.Sprite(glowMat.clone()); gs.material.color.set(0xff3a2a); gs.scale.set(n * u + 1.4, 1.8, 1); gs.position.set(x0 + n * u / 2, 0.1, 0.9); hollow.add(gs); hollow.userData.t = 0; }
   const bridges = [];   /* beams laid: rails and lamps follow the gear */
   /* a laid span hangs like a real rope bridge: it drops in, sags, bounces and settles; the boy, the guide and the cart walk on the curve */
-  const spans = [], ropeBind = new THREE.MeshStandardMaterial({ color: 0xcdb48a, roughness: 1 });
+  const spans = [], ropeBind = new THREE.MeshStandardMaterial({ color: 0xffffff, map: T('rope', 1, 1), roughness: 1 });
   function sagAt(sp, x) { const u = (x - sp.x0) / sp.len; return u <= 0 || u >= 1 ? 0 : -sp.amp * Math.sin(Math.PI * u); }
   function deckY(x) { for (let i = spans.length - 1; i >= 0; i--) { const sp = spans[i]; if (x > sp.x0 && x < sp.x0 + sp.len) return sagAt(sp, x); } return 0; }
   function ropeAlong(parent, x0, len, y, z, r, m) { const pts = []; for (let i = 0; i <= 24; i++) pts.push(new THREE.Vector3(x0 + len * i / 24, y, z));

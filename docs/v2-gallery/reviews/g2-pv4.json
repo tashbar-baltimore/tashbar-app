@@ -1,5 +1,5 @@
 {
- "id": "g2-pv4",
+ "id": "g2-pv4 (superseded 2026-12-16)",
  "reviewer": "independent (did not build it)",
  "date": "2026-12-14",
  "kind": "lesson",
@@ -49,5 +49,6 @@
   "score": 4,
   "why": "The ringing phone, the order that changes under his hands, the pieces on the mat and the 'that is 305' picture on a miss feel like a real job. Hook2 (add a tray, watch the number) is a good tap. The keypad items and the text-only mixed and oops screens are plain."
  },
- "ready": "Ready for final review"
+ "ready": "Ready for final review",
+ "superseded_by": "g2-math-rev2-b3.json"
 }

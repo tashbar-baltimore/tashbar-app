@@ -109,8 +109,8 @@
       '<div class="donepic"><img src="' + PIC.rows + '" alt="Boys look down long rows of wooden shtenders in a beis medrash"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your shiurim</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> show your family the 9s trick on your fingers.</div>');
+      '<div class="home"><b>At home:</b> show your family the 9s trick on your fingers.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs'], ['/pics/g2m-classroom-desk-rows.webp', 'Rows of desks in a classroom']], id: 'g3-times3', skill: 'I can multiply by 7, 8 and 9 with quick ways.', grower: { label: 'Shtenders set', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs'], ['/pics/g2m-classroom-desk-rows.webp', 'Rows of desks in a classroom']], id: 'g3-times3', skill: 'I can multiply by 7, 8 and 9 with quick ways.', builds: 'Times 2, 5 and 10, and doubles', grower: { label: 'Shtenders set', slots: 40 }, screens: S }); });
 })();

@@ -66,14 +66,16 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Subtract the start from the end.', true]; var it = I.off(); it.say = 'Where does it start? Where does it end?'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.cut(8), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var BOX = [[7, 'The small box'], [10, 'The big box'], [4, 'The tiny box']], bi = 0;
+  /* five boxes; a wrong cut shows what happens: too short will not tie, too long leaves a tail */
+  var BOX = [[7, 'The small box'], [10, 'The big box'], [4, 'The tiny box'], [9, 'The sefer box'], [12, 'The long box']], bi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Ribbon cutting', run: function bigRun(sc) {
-    var b = BOX[bi], it = I.cut(b[0]); it.say = b[1] + ' needs <em>' + b[0] + ' inches</em>. Cut it.'; it.pay = 'Tied! ' + b[0] + ' inches.'; it.color = ['#c0392b', '#2c6aad', '#2e7a3c'][bi];
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: b[1], slip: b[0] + ' inches' }); bi++; if (bi < 3) bigRun(sc); else PV.go(); },
-      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Box ' + (bi + 1) + ' of 3</p>' });
+    var b = BOX[bi], it = I.cut(b[0]); it.say = b[1] + ' needs <em>' + b[0] + ' inches</em>. Cut it.'; it.pay = 'Tied! ' + b[0] + ' inches.'; it.color = ['#c0392b', '#2c6aad', '#2e7a3c', '#8e44ad', '#d35400'][bi];
+    it.why = function (L) { return L < b[0] ? 'Too short! ' + L + ' inches will not tie. It needs ' + (b[0] - L) + ' more. Stretch it from 0 to ' + b[0] + '.' : 'Too long! ' + L + ' inches leaves a tail of ' + (L - b[0]) + '. Stretch it from 0 to ' + b[0] + '.'; };
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: b[1], slip: b[0] + ' inches' }); bi++; if (bi < BOX.length) bigRun(sc); else PV.go(); },
+      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Box ' + (bi + 1) + ' of ' + BOX.length + '</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Ribbon cutting', run: function (sc) {
-    PV.ask(sc, { kind: 'sum', n: 21, places: 2, say: 'How much ribbon did you use?', show: big('7 + 10 + 4'), why: '7 + 10 = 17. 17 + 4 = <b>21 inches</b>.', pay: '21 inches of ribbon!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'sum', n: 21, places: 2, say: 'The first 3 ribbons: how much in all?', show: big('7 + 10 + 4'), why: '7 + 10 = 17. 17 + 4 = <b>21 inches</b>.', pay: '21 inches of ribbon!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says it is 8 inches. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><div style="flex:1">' + PV.ruler(1, 7, {}) + '</div></div>',
@@ -103,8 +105,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="Zaidy and the boys with the packed boxes"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your ribbons</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> measure a spoon and a fork. Which is longer?</div>');
+      '<div class="home"><b>At home:</b> measure a spoon and a fork. Which is longer?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-gift-box-ribbon.webp','A box tied with a ribbon'],['/pics/m2-red-satin-ribbon.webp','A long red satin ribbon']], id: 'g2-len1', skill: 'I can measure length in inches with a ruler.', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-gift-box-ribbon.webp','A box tied with a ribbon'],['/pics/m2-red-satin-ribbon.webp','A long red satin ribbon']], id: 'g2-len1', skill: 'I can measure length in inches with a ruler.', builds: 'Counting up on a number line', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();

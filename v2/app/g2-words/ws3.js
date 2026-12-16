@@ -245,8 +245,8 @@ WSU({
 "hint": "Every word needs a vowel."
 },
 "we3": {
-"w": "crack",
-"hint": "Short vowel, then /k/ at the end: ck."
+"w": "clap",
+"hint": "Say it slowly: c and l, side by side."
 },
 "par": {
 "who": "Naftali",

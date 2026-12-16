@@ -109,8 +109,8 @@
       '<div class="donepic"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div>' + STAGE.finish(stars) + '</div></div>' +
       '<p style="font-size:20px;text-align:center;margin:0 0 8px"><b>Your shelves</b></p><div class="product">' +
       PV.log.product.map(function (o) { return '<div class="slip">' + o.who + '<b>' + o.slip + '</b></div>'; }).join('') + '</div>' +
-      '<div class="home">🏠 <b>At home:</b> find a number over 1,000 on a box or a page. Read it aloud.</div>');
+      '<div class="home"><b>At home:</b> find a number over 1,000 on a box or a page. Read it aloud.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g3-pv10k', skill: 'I can read and write numbers to 10,000.', grower: { label: 'Seforim shelved', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g3-pv10k', skill: 'I can read and write numbers to 10,000.', builds: 'Hundreds, tens and ones, and stretching a number', grower: { label: 'Seforim shelved', slots: 40 }, screens: S }); });
 })();

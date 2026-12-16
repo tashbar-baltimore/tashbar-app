@@ -4,6 +4,7 @@
 WSU({
 "id": "g2-ws6",
 "skill": "I can spell short o, and long o with a silent e.",
+"builds": "Unit 5: short i and long i (silent e)",
 "groups": [
 {
 "bin": "short o (as in on)",
@@ -49,7 +50,7 @@ WSU({
 },
 "RHY": [
 [
-"sox",
+"ox",
 [
 "box",
 "fox"

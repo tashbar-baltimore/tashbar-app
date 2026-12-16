@@ -1,6 +1,6 @@
 # Midbar Dash 2.0 · picture order 9: animated runners with real depth (2026-12-15)
 
-Status: **WRITTEN 2026-12-15, NOT SENT YET.** The builder session that wrote it had no way to reach the HoS's image account (the address is not in this repository, not in that session's mailbox, and the order emails of 1-8 went from the 00@ account). Whoever has the address: send this list as it stands, by email, to the HoS's image account, and write "SENT <date>" here.
+Status: **SENT 2026-12-16** by email to the HoS's image account from the 01@ mailbox (thread "Tashbar picture order 9: 13 pictures, Midbar Dash 2.0 animated runners"), with the cast reference attached. Check that thread for replies.
 
 Why (HoS 2026-12-15: "No more this whole like stick figure nonsense ... very plain graphics"; card `docs/v2-all/pieces/midbar-dash.md`, rebuild list 5): the four runners are painted flat cut-outs, one view from behind, 10 frames. In a 3D world that looks flat when he changes lanes, falls, or reaches the camp. This order gives each boy a smooth 16-frame run, real turning views for lane changes, and the moves the 3D game needs. It also re-sends Order 8 (sent 2026-12-01, never arrived: `dash-act-*`).
 

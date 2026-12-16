@@ -43,7 +43,7 @@ WSU({
 },
 "CLUE": {
 "fix": "to make it better",
-"has": "holds something",
+"has": "owns it now",
 "six": "the number after five",
 "wag": "to move back and forth",
 "bad": "not good"
@@ -139,7 +139,7 @@ WSU({
 "This is for you."
 ]
 ],
-"sortSay": "Sort by the middle sound.",
+"sortSay": "Sort by the vowel sound.",
 "sortHint": "Say each word. Listen to the middle.",
 "hook": {
 "label": "The fish tank",
@@ -155,7 +155,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word has the sound in apple?",
-"show": "<p class=\"spsent\">🍎 /a/ as in <b>apple</b></p>",
+"show": "<p class=\"spsent\">/a/ as in <b>apple</b></p>",
 "opts": [
 "fix",
 "sat"

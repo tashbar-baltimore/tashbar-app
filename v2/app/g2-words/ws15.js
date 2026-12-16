@@ -4,6 +4,7 @@
 WSU({
 "id": "g2-ws15",
 "skill": "I can spell long u with u_e, u, ew and ue.",
+"builds": "Unit 7: long u with a silent e (mule)",
 "groups": [
 {
 "bin": "u_e (as in fuse)",
@@ -44,7 +45,7 @@ WSU({
 "cube": "A box is shaped like a ___.",
 "fumes": "The car makes ___.",
 "mew": "The kitten gave a little ___.",
-"cues": "The rebbe gave us ___ to start."
+"cues": "The boys in the play waited for their ___."
 },
 "CLUE": {
 "few": "a small number of things",
@@ -149,8 +150,8 @@ WSU({
 "hook": {
 "label": "The canteen",
 "title": "What's on the <em>menu</em>?",
-"pic": "/pics/cn-room-counter-1.webp",
-"alt": "A school canteen counter with baked goods and drinks",
+"pic": "/pics/ws-u15-canteen.webp",
+"alt": "A boy points at the canteen menu, a cold drink with ice cubes on his tray",
 "lines": [
 "Pick a <b>few</b> good things.",
 "Get a drink with an ice <b>cube</b>.",
