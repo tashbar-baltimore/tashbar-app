@@ -2,7 +2,8 @@
    SOURCE: skill and order from her Grade 4 grammar book (Wonders order). Our own sentences (her rule).
    The rules taught (checked against words that could break them):
    - A common noun names any person, place or thing (rebbe, street, box): small letter.
-   - A proper noun names one special person, place, day or holiday (Rabbi Feldman, Glen Avenue, Sunday, Sukkos): every word gets a capital.
+   - A proper noun names one special person, place, day or holiday (Rabbi Feldman, Glen Avenue, Sunday, Sukkos): each main word gets a
+     capital; small words like of stay small (Fourth of July). No item asks about a name with a small word in it.
    - A capital at the start of a sentence does not make a word proper (Leaves fell ...).
    - Seasons are common (fall, winter, spring); days, months and holidays are proper.
    Sort cards are all in small letters (MISTAKES 32: a capital on screen would give the answer), so he sorts by meaning.
@@ -39,7 +40,7 @@ GRU({
       steps: [['<b>rebbe</b>: a person. It could be any rebbe.', [1], 'hA'], ['<b>box</b> and <b>desk</b>: things.', [4, 7], 'hB'], ['Common nouns start with a small letter.', []]],
       end: 'A common noun names any person, place or thing.' },
     { label: 'proper nouns', title: 'A <em>proper noun</em> names one special one.', text: 'Rabbi Feldman teaches on Glen Avenue.',
-      steps: [['<b>Rabbi Feldman</b>: one special person.', [0, 1], 'hA'], ['<b>Glen Avenue</b>: one special street.', [4, 5], 'hB'], ['Each word of a proper noun gets a capital.', []]],
+      steps: [['<b>Rabbi Feldman</b>: one special person.', [0, 1], 'hA'], ['<b>Glen Avenue</b>: one special street.', [4, 5], 'hB'], ['Each main word gets a capital. Small words like <b>of</b> stay small.', []]],
       end: 'A proper noun names one special person, place, day or holiday.' },
     { label: 'the capital trap', title: 'A first capital does <em>not</em> make it proper.', text: 'Leaves fell on the stairs on Sunday.',
       steps: [['<b>Leaves</b> has a capital only because it starts the sentence.', [0], 'hB'], ['<b>stairs</b> is common too.', [4], 'hB'], ['<b>Sunday</b> is one special day. Proper!', [6], 'hA']],
