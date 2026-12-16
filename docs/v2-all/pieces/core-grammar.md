@@ -119,6 +119,6 @@ File `docs/v2-gallery/reviews/grammar-g3-a.json`. Played all five to Done at 136
 Result: **all five Pass, every answer right** (`docs/v2-gallery/reviews/grammar-g4-a.json`); 10 OK, 0 fails; all five now MEET THE RULES.
 **Wrong answers:** none.
 **The 3 changes that matter most:**
-1. g4-4 What went wrong?: the decoy 'It needs a comma after Scout.' names a word that is not in the sentence ('The dog barked and the boys woke up.'). Say 'after dog' (MISTAKES 34).
+1. g4-4 What went wrong?: the decoy 'It needs a comma after Scout.' names a word that is not in the sentence ('The dog barked and the boys woke up.'). Say 'after dog' (MISTAKES 35).
 2. g4-5 L2: 'Wait here ___ the ranger comes.' (until / because): 'because' can make sense. Give a wrong word that cannot fit, or change the sentence. Same look at 'Dovid shouted with joy ___ he saw the arrow.' (until / when).
 3. g4-1 L1: five 'What kind of sentence is it?' picks in a row; mix in a tap or build. And 'The wind took my cap ___' can be heard as an exclamation: add 'Avrumi says it calmly.'
