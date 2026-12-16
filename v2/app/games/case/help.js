@@ -57,8 +57,10 @@
     order: 'Seal the letter: tap its parts in order, top to bottom.'
   };
   var ASK_LV = { T1: 'Tap every word that needs a capital.', Q1m: 'Tap the first and the last word he said.', S1: 'Is it a whole thought?', W1: 'Which word can go?', W2: 'Stamp ONE strong word for the marked words.', P1: 'Which mark fills the gap?' };
+  var MARK_FIX = /^(C1|K1|K2|T2|E1)$/;   /* levels whose fix documents are about a mark, not the word */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ask(it) { if (it.kind === 'multi' && it.lv === 'Q1') return ASK_LV.Q1m; if (it.kind === 'multi' && it.lv === 'T1') return ASK_LV.T1;
+    if (it.kind === 'fix' && MARK_FIX.test(it.lv)) return 'Look at the mark after the glowing word. Stamp the right way to write it.';   /* the word is right; its mark is missing or wrong (CASE-1-FIX) */
     if (it.kind === 'pick' && ASK_LV[it.lv]) return ASK_LV[it.lv]; if (it.kind === 'pick' && it.lv === 'M1') return 'Which mark ends it?'; return ASK[it.kind] || ''; }
   /* what the document says, for his ears (the blank is read as "blank") */
   function sayDoc(it) { return String(it.text).replace(/_{2,}/g, ' blank ').replace(/[“”"]/g, '').replace(/—/g, ', '); }
