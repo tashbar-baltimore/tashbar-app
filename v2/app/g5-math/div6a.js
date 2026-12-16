@@ -78,6 +78,7 @@
   S.push({ id: 'big', sec: 'build', label: 'The trips', run: function bigRun(sc) {
     var o = ORD[oi], q = Math.floor(o[1] / o[2]), r = o[1] % o[2]; window.__big = { ask: true }; STAGE.item();
     var it = ld(o[1], o[2], o[0] + ': ' + o[1] + ' boys, ' + o[2] + ' a van.'); it.pay = q + ' full vans' + (r ? ', ' + r + ' boys left' : '') + '!';
+    if (oi === ORD.length - 1) it.then = { kind: 'pad', n: q + 1, say: 'Every boy goes. How many vans in all?', show: '<div class="num" style="text-align:center">' + q + ' full vans, ' + r + ' boys left</div>', short: 'vans ' + (q + 1), why: q + ' vans are full. ' + r + ' boys still need a van: <b>' + (q + 1) + '</b>.', pay: (q + 1) + ' vans: everyone goes!' };   /* MATH-G6 upgrade: the left over boys need one more van */
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: o[1] + ' ÷ ' + o[2] + ' = ' + q + (r ? ' R ' + r : '') }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
       G4.bigHead(PIC.scene, PIC.alt, 'Five trips. Fill the vans.'));
   } });
