@@ -87,7 +87,7 @@
     var o = ORD[oi], q = Math.floor(o[1] / o[2]), r = o[1] % o[2]; window.__big = { ask: true }; STAGE.item();
     var it = ld(o[1], o[2], o[0] + ': ' + F(o[1]) + ', ' + o[2] + ' a box.'); it.pay = q + ' boxes' + (r ? ', ' + r + ' left for Zaidy' : '') + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: F(o[1]) + ' ÷ ' + o[2] + ' = ' + q + (r ? ' R ' + r : '') }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
-      G4.bigHead(PIC.scene, PIC.alt, 'Five orders for Purim. Box them up.'));
+      G4.bigHead(PIC.scene, PIC.alt, 'Five orders for Purim. Box them up.' + (oi ? '<br>' + new Array(oi + 1).join('<span style="display:inline-block;width:26px;height:20px;margin:4px 3px 0 0;background:#c08a4a;border:2px solid #6b4520;border-radius:3px;box-shadow:inset 0 -6px 0 #a5713a" title="a packed order"></span>') + ' <b>' + oi + ' packed</b>' : '')));   /* review upgrade: the packed boxes stack up */
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '1,000 ÷ 25 = 4 ?'),
