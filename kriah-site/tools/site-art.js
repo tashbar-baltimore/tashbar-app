@@ -16,7 +16,7 @@ for(const p of new Set(code.match(/abp-[a-z0-9-]+(?=\.webp|")/g)||[])){ fs.copyF
 const css=fs.readFileSync(path.join(pub,'site.css'),'utf8');
 for(const p of new Set((code+css).match(/kk2?-[a-z0-9-]+/g)||[])){ const f=path.join(lib,'pics',p+'.webp'); if(fs.existsSync(f)){ fs.copyFileSync(f, path.join(out('art'),p+'.webp')); n++; } }
 // the people of the walk (order KRIAH-WALK-1): world.js builds their names, so copy every kk-walk-* and kk-guard-* sheet
-for(const f of fs.readdirSync(path.join(lib,'pics'))) if(/^kk-(walk-[a-e]-|guard-)/.test(f)){ fs.copyFileSync(path.join(lib,'pics',f), path.join(out('art'),f)); n++; }
+for(const f of fs.readdirSync(path.join(lib,'pics'))) if(/^kk-(walk-[a-e]-|guard-|word-)/.test(f)){ fs.copyFileSync(path.join(lib,'pics',f), path.join(out('art'),f)); n++; }
 // the 3D walk (world.js): the Royal Road pieces, every 'world-...' name; a wide one comes in slices -1, -2 ...; and three.js from web/vendor
 for(const p of new Set((code.match(/'world-[a-z0-9-]+'/g)||[]).map(s=>s.slice(1,-1)))){ const one=path.join(lib,'pics',p+'.webp');
   const files=fs.existsSync(one)?[p+'.webp']:[1,2,3,4].map(i=>p+'-'+i+'.webp').filter(f=>fs.existsSync(path.join(lib,'pics',f)));

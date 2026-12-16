@@ -174,6 +174,9 @@ const WORDS = [
  ['אֲנִי','a-nee','I'],['אֲשֶׁר','a-sher','that'],['אֱמֶת','e-mes','truth'],['חֲנֻכָּה','Cha-nook-kaw','Chanukah'],['אַהֲרֹן','A-ha-ron','Aharon'],['רוּחַ','roo-ach','the wind'],['תַּפּוּחַ','tap-poo-ach','an apple'],
  ['שָׂמֵחַ','saw-may-ach','happy'],['כָּל','kol','all'],['חָכְמָה','choch-maw','wisdom']
 ].map(([w,say,mean])=>({show:w, say, mean, real:true}));
+/* a picture for a real word (order KRIAH-WORDS-1, art kk-word-*): shown after he reads it, so the word means something to him */
+const WPIC = {'the mon in the midbar':'mon','a mountain':'mountain','hail':'hail','a river':'river','a fish':'fish','dew':'dew','a basket':'basket','a gate':'gate','a boy':'boy','a garden':'garden','the sea':'sea','a hand':'hand','challah':'challah','matzah':'matzah','Abba':'abba','Zaidy':'zaidy','a hook':'hook','a song':'song','a man':'man','milk':'milk','gold':'gold','a spoon':'spoon','an elephant':'elephant','a nose':'nose','flies':'flies','the bimah':'bimah','bread':'bread','a child':'child','a dog':'dog','rain':'rain','a tree':'tree','a sefer':'sefer','a house':'house','Shabbos':'shabbos','meat':'meat','a field':'field','Pesach':'pesach','a chair':'chair','a door':'door','fire':'fire','a foot':'foot','clothes':'clothes','Torah':'torah','a tent':'tent','a shofar':'shofar','a sukkah':'sukkah','Purim':'purim','a strawberry':'strawberry','a market':'market','a king':'king','a table':'table','the midbar':'midbar','a road':'road','Chanukah':'chanukah','the wind':'wind','an apple':'apple','happy':'happy','light':'light','darkness':'darkness','hot':'hot','cold':'cold','tefillah':'tefillah'};
+const wordPic = w => w && WPIC[w.mean] ? 'kk-word-'+WPIC[w.mean] : null;
 /* the siddur: lines read smooth, in one breath (no holy names on these lines) */
 const PHRASES = [
  {show:'מוֹדֶה אֲנִי לְפָנֶיךָ', say:'mo-deh a-nee l\'faw-ne-chaw', mean:'I thank You', parts:['מוֹדֶה אֲנִי','לְפָנֶיךָ']},
@@ -324,6 +327,6 @@ function finish(S, i, score, total, day){   // he moves on when the check is 4 o
 const at = S => Math.min((S && S.course && S.course.at) || 0, SEQ.length-1);
 const progress = S => { const a = (S && S.course && S.course.at) || 0; return {at:a, of:SEQ.length, land:LANDS[(SEQ[Math.min(a,SEQ.length-1)]||{}).u||0], pct:Math.round(100*a/SEQ.length)}; };
 
-const API = {SEQ, LANDS, WORDS, PHRASES, MORE, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, made, meet, sayOf, clusters};
+const API = {SEQ, LANDS, WORDS, wordPic, PHRASES, MORE, EAR, RULES, NAME, V, NEK, need, can, knownBefore, knownAfter, lesson, mark, finish, at, progress, made, meet, sayOf, clusters};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahCourse = API;
 })(typeof self !== 'undefined' ? self : this);

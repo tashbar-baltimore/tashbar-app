@@ -377,6 +377,15 @@ function summary(){
  lines.push(''); lines.push('Does this match what you see when he reads? (Please answer when you reply.)');
  return lines.join('\n');
 }
+/* the course, for the grown-up (COURSE-PLAN "Still to come": the report follows the course): where he is, what came back, what still slips */
+function courseCard(){ const C=window.KriahCourse, S=K.S.course; if(!C||!S||!Object.keys(S.done||{}).length&&!(S.at)) return '';
+  const at=C.at(K.S), x=C.SEQ[at], land=C.LANDS[x.u], lands=C.LANDS.map((l,u)=>{ const xs=C.SEQ.map((q,i)=>({q,i})).filter(o=>o.q.u===u), done=xs.filter(o=>(S.done||{})[o.q.id]!=null).length;
+    return `<li class="${done===xs.length?'ok':u===x.u?'now':''}"><b>${esc(l.name)}</b> <span class="muted">${done} of ${xs.length}</span></li>`; }).join('');
+  const back=C.SEQ.filter(q=>(S.tries||{})[q.id]).map(q=>`${esc(q.t)} (${S.tries[q.id]} time${S.tries[q.id]>1?'s':''})`);
+  const slips=Object.entries(S.h||{}).map(([w,h])=>({w, miss:h.slice(-4).filter(v=>!v).length, n:h.length})).filter(o=>o.miss>=2).sort((a,b)=>b.miss-a.miss).slice(0,8);
+  return `<section class="panel course"><h3>In the course</h3><p>Now: <b>${esc(x.t)}</b> in ${esc(land.name)} (lesson ${at+1} of ${C.SEQ.length}).</p><ul class="lands">${lands}</ul>
+   ${back.length?`<p>Lessons that came back for more practice: ${back.join('; ')}.</p>`:''}
+   ${slips.length?`<p>Still slips (2 or more of his last 4 tries): ${slips.map(o=>`<bdi dir="rtl" lang="he" class="slip">${esc(o.w)}</bdi>`).join(' ')}. The daily warm-up brings these back by itself.</p>`:'<p class="muted">Nothing keeps slipping right now.</p>'}</section>`; }
 function map(justDone){
  const R=rankOf(K), rose = justDone && R.i > (K.S.rank||0); if(R.i > (K.S.rank||0)){ K.S.rank=R.i; save(true); }
  const H=K.holes(), st=id=>K.status(id), cls=s=>s==='FAST'||s==='KEPT'?'g':s==='RIGHT'?'y':s==='LEARNING'?'r':'';
@@ -389,7 +398,7 @@ function map(justDone){
   ${H.length?`<p class="muted">The top one is what to work on now. The daily practice works on it by itself.</p>${H.slice(0,3).map((h,n)=>`<div class="hole ${n?'second':''}"><h3>${n?'Also: ':''}${esc(h.t)}${h.where?' — <span dir="auto">'+esc(h.where)+'</span>':''}</h3><p class="muted">${esc(h.ev)}</p>
    <dl>${h.cue?`<dt>What to look for</dt><dd><b>${esc(h.cue)}</b></dd>`:''}<dt>What it means</dt><dd>${esc(h.means)}</dd><dt>The fix</dt><dd>${esc(h.fix)}</dd>${courseFor(h)}<dt>Tonight (2 min)</dt><dd>${esc(h.tonight)}</dd></dl></div>`).join('')}`
    :`<p>${Object.keys(K.S.items).length?'No clear gap from his answers so far. Keep the daily practice going; the map sharpens with every day.':'No answers yet. Start with the checkup.'}</p>`}
-  <div class="row"><button class="gold" data-go="home">Back</button>${Object.keys(K.S.items).length?'<button data-go="send">Send to his rebbe</button>':''}</div><div id="sendbox"></div></section>
+  ${courseCard()}<div class="row"><button class="gold" data-go="home">Back</button>${Object.keys(K.S.items).length?'<button data-go="send">Send to his rebbe</button>':''}</div><div id="sendbox"></div></section>
  <section class="panel"><h3 style="margin-top:0">Each step</h3><div class="steps">${bars}</div>
   <div class="legend"><span style="--c:var(--ok)">right and quick</span><span style="--c:var(--yel)">right, slow</span><span style="--c:var(--no)">not right yet</span></div></section>
  <section class="panel"><h3 style="margin-top:0">Letters</h3><div class="tiles">${tiles('let')}</div><h3>Nekudos</h3><div class="tiles">${tiles('nek')}</div>
@@ -805,7 +814,7 @@ function courseJewels(){ const C=window.KriahCourse; if(!C) return ''; const at=
   const won=C.LANDS.filter((l,u)=>{ const last=C.SEQ.reduce((e,x,i)=>x.u===u?i:e,-1); return at>last; }), ws=C.WORDS.filter(w=>{ const x=h[w.show]; return x&&x.length>=2&&x[x.length-1]&&x[x.length-2]; });   // real words only (made-up beats are practice, not treasure), with what each means
   if(!won.length && !ws.length) return '';
   return `<h3 style="margin-top:0">Castles won: ${won.length} of ${C.LANDS.length}</h3>${won.length?`<p>${won.map(l=>'&#127984; '+esc(l.name)).join(' &nbsp; ')}</p>`:''}
-   ${ws.length?`<p>Words you can read:</p><div class="tiles jewels words">${ws.slice(-40).map(w=>`<span class="tile jw"><b><bdi dir="rtl" lang="he">${esc(w.show)}</bdi></b><small>${esc(w.mean)}</small></span>`).join('')}</div>`:''}`; }
+   ${ws.length?`<p>Words you can read:</p><div class="tiles jewels words">${ws.slice(-40).map(w=>`<span class="tile jw">${C.wordPic&&C.wordPic(w)?`<img src="art/${C.wordPic(w)}.webp" alt="" onerror="this.remove()">`:''}<b><bdi dir="rtl" lang="he">${esc(w.show)}</bdi></b><small>${esc(w.mean)}</small></span>`).join('')}</div>`:''}`; }
 
 function keepClip(it, mark){
   Voice.stop().then(c=>{ if(c) return Store.addClip({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark}); })

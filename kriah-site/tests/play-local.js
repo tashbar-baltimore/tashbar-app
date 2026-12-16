@@ -56,7 +56,10 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
       await p.evaluate(d=>{ const D=Date; window.Date=class extends D{ constructor(...a){ super(...(a.length?a:[D.now()+d*864e5])); } static now(){ return D.now()+d*864e5; } }; }, d);
       await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=today]'); await answerAll();
     }
+    await p.evaluate(()=>{ const C=window.KriahCourse, S=window.__kriah.K.S, c=S.course=S.course||{}; c.done=c.done||{}; c.tries=c.tries||{}; c.h=c.h||{};   // as if he is 12 lessons into the course
+      C.SEQ.slice(0,12).forEach((q,i)=>c.done[q.id]=i); c.at=12; c.tries[C.SEQ[12].id]=1; c.h['מָן']=[1,0,1,0]; });
     await p.click('[data-go=map]'); await p.waitForSelector('.hole'); await snap('2-map');
+    { const cc = await p.textContent('.panel.course'); ok(/lesson 13 of/.test(cc) && /came back/.test(cc) && /מָן/.test(cc), 'the map shows where he is in the course, what came back and what still slips'); }
     ok(/ב|כ/.test(await p.textContent('.hole h3')), 'found the bet/kaf mix-up'); ok(/In the course.*(Beis|Kaf)/.test(await p.textContent('.hole')), 'the gap names the course lesson that teaches it');
     // the grown-ups' report, behind the lock
     await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=grownups]'); await p.waitForSelector('#gnum');

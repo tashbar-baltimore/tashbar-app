@@ -640,3 +640,11 @@ body.inkk{overflow:hidden}
 .kkdoors3{position:absolute;inset:0;z-index:2;pointer-events:none}.kkdoors3 .kkdoor{pointer-events:auto}
 .kkname.w3{top:66%}
 .kkjewel.w3{width:auto;font-size:10px}
+/* a real word's picture (KRIAH-WORDS-1), shown after he reads it */
+.qcard .qwpic{display:block;width:min(200px,38vw);height:auto;aspect-ratio:1;object-fit:cover;margin:-8px auto 8px;border-radius:22px;box-shadow:0 6px 18px rgba(60,40,10,.28);animation:qwpic .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes qwpic{from{opacity:0;transform:scale(.4) translateY(30px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.qcard .qwpic{animation:none}}
+.tile.jw img{display:block;width:44px;height:44px;border-radius:10px;margin:0 auto 4px;object-fit:cover}
+.panel.course{margin:14px 0;text-align:left}.panel.course .lands{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.panel.course .lands li{padding:4px 10px;border-radius:12px;background:#f3ead6;font-size:14px}.panel.course .lands li.ok{background:#dff1d8}.panel.course .lands li.now{background:#ffe9a8;outline:2px solid #e0b43a}
+.panel.course .slip{display:inline-block;font:700 24px 'Frank Ruhl Libre','David Libre',serif;margin:0 6px}

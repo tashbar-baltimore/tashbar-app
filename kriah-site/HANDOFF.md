@@ -323,5 +323,12 @@ DONE 2026-12-16 (FRONT seat):
 - Guards: only frame 3 of each guard sheet shows a kippah, so they stand still on frame 3 (catalog row says so). HOS QUESTION sent:
   may frames 1, 2, 4 be used, or re-send with a kippah in every frame?
 Checks: walk.js 1366 + 390 and look3.js L60: 0 errors, 0 missing files, looked at; play-local passes.
-NEXT (FRONT seat), exact next step: the crowd sound (soft voices in the courtyard) in kksound.js; the Warm-up Garden in the
-same 3D world; then wait for the HoS look at the preview (no pull request until then).
+HoS 2026-12-16: "the academics need a focus. The academics is the main point here." and "Why not send as many pictures as you want?"
+- Guards re-send asked (kippah in all 4 frames), thread 1a2805f3fadbe95a. Until it comes they stand on frame 3.
+- Order KRIAH-WORDS-1 sent (orders/KRIAH-WORDS-1.md, thread 1a280c9761c67a9d): 62 pictures, one per picturable real word.
+- Real words show their picture AFTER he reads the word (quest.js read(): on Right, the picture rises in the card and the
+  General says the meaning, then the coin flies); the Treasury's "Words you can read" tiles show it small. Map: course.js WPIC
+  (meaning -> kk-word-<name>), wordPic(); site-art.js copies kk-word-*. Until the pictures exist nothing changes on screen.
+NEXT (FRONT seat), academics first: when KRIAH-WORDS-1 arrives, bring it in (check, art/, catalog) and look at lessons with
+real words; the grown-ups' report and the Map Room follow the course (which land, which lesson, what he slips on). The world
+(crowd sound, Warm-up Garden in 3D) comes after the reading work.
