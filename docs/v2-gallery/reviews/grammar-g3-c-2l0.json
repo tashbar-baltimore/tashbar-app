@@ -1,0 +1,155 @@
+{
+ "batch": "GRAM-G3-C",
+ "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read every line of g3-11 .. g3-15 (teach token indexes counted with the period as its own token; every pick, sort, who, tap, find and build worked by hand, including every alt list and every decoy tile). Played all five to Done at 1366 (all right) and 390 (with misses): 10 OK, 0 fails. Looked at teach and big screens at 390. Checked that my GRAM-G3-B notes were done (g3-7 second names, g3-10 mixed choice): both done.",
+ "lessons": {
+  "grammar/g3-11": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: one or two predicates (and joining two subjects is one predicate), tap the whole predicate with will, join decoys a comma splice / repeated subject / misplaced and; big step 5 alts cover clapped and sang.",
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  },
+  "grammar/g3-12": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: two names or two actions still simple; fragments; 'Shmuli woke up, and Dov woke up too.' and 'Eli slept, and Dov read a book.' two joined; big step 5 alt lists all 12 name pairs.",
+   "missing": [],
+   "change": [
+    "Teach 3: 'two joined sentences' is a choice in Level 2 and the check, but no teach card shows one (the header says it is the next lesson). Add a step to teach 1 or 3: 'Dov slept, and Eli read.' Two subjects, each with its own predicate: two sentences joined, not simple."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-13": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: each joining-word blank has one best word (and: one more thing; but: a turn; or: a choice); simple vs compound by counting subjects; builds place the comma tile before the joining word; big step 5 takes and or but.",
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  },
+  "grammar/g3-14": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: 'does it need a comma' items shown with no comma; the cover-and test; 'where does the comma go' always before the joining word; no-comma builds carry a ',' decoy; Chaim's comma before 'and zipped it'.",
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  },
+  "grammar/g3-15": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of these lessons; builds Level 1 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: nouns in both parts, names are nouns, pink/soft/ran are not; person/place/animal/thing sorts; how many nouns (Abba, box, table; Dov, lantern, door).",
+   "missing": [],
+   "change": [
+    "Words 3: big step 5 says 'Pick a place' and the answer is 'in the tent', while the header (and the sorts) keep the tent a thing. Say 'Pick where Hop sleeps.' or drop tent for yard."
+   ],
+   "upgrade": [
+    "hookb: 'Which words name something?' The right choice leaves out Shmuli, who the hook line just named. Ask 'Which words name things?'"
+   ]
+  }
+ }
+}
