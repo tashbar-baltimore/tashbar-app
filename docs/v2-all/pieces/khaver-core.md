@@ -9,6 +9,8 @@
 - **Open questions:**
   - ANSWERED (HoS 2026-12-16: "Yeah, why not?"): her K-2 books (Sun Fun, Short Vowel Book, Grade 1 spelling, Number Sense Builders) come in NOW, as Levels K and 1 (seats 1L0 and 2L0 in LANES.md).
 
+- **Note from 1L2 (2026-12-16, WS-G5-E review):** `ws-unit.js` now shows a third speller in the Together Who's right? when a unit's `who` has `c:` (a second, different wrong spelling, not a real word; RULES 12, MISTAKES 63). All 56 Level 4-5 units have it; the Level 2 units show 2 spellers until `c` is added to each `who`.
+
 ## Skill codes (for the Snowline seat, 1G)
 Every Grade 2 unit has a code `WS.G2.U01`-`WS.G2.U30` and the reading-ladder rung it belongs to (`ladder`), in `docs/v2-all/program/program.json`. Each lesson (`ws<N>`) teaches unit N. Her word lists per unit: `docs/v2-all/khaver-core/sources/spelling-g2.md`. When a Snowline level for unit N exists, add `game` to its row and the line `'g2-words/ws<N>': { game: 'snowline', ... skill: 'WS.G2.U<NN>' }` to `v2/app/games/half.js`.
 

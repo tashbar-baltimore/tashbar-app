@@ -1,0 +1,21 @@
+{
+ "batch": "YARD-R15: The Builders' Yard, the HoS's three notes (pieces known at a glance, a wrong load shows itself, wagon taps and read-it kinds) by seat 2G",
+ "reviewer": "independent (seat 1L2, session_011aBuQqRSLkTiZtmf5vcdfs; built none of the Yard)",
+ "date": "2026-12-16",
+ "kind": "game review (RULES 15)",
+ "how": "Opened /games/yard/ from v2/app in Chromium: B1 at 1366x768 and 390x844, C2 at 390, J1 at 1366; sent one wrong load each (B1: one beam too many and two blocks missing; J1: 10 too many; C2: the order reversed) and looked at 1.5 s and 3.5 s after. No page errors. Did not rerun node v2/tests/yard.js (35 minutes; the builder reports 17 ok, 0 FAIL). Every short line matched the load I sent (B1 456 sent as 4-6-4: '1 beam too many, 2 blocks missing.'; B1 967 sent as 9-7-5: same; J1 838 for 828: '1 beam too many.'; C2: 'Smallest first: 217, 271, 712, 721.').",
+ "wrong_answers": [],
+ "scores": { "note 1, pieces at a glance": 3, "note 2, a wrong load shows itself": 3, "note 3, taps and read-it kinds": 3, "look": 3, "correctness": 5 },
+ "verdict": "Needs work (0 wrong answers). The extra piece falling off with a red outline works and reads well at 1366; the rest is too small to see.",
+ "top3": [
+  "Missing pieces cannot be seen: the ghost outlines for missing blocks sit at the far end of the wagon, a few pixels each, pale on wood; at 390 they are invisible. Make the missing ghosts big and bright (glowing, pulsing) and show them where he looks, or zoom the camera to the wagon on a miss.",
+  "The value on the pieces is not readable: only the front slab shows '100' (the others show ')' slivers), the '10' on a beam is a few pixels, a block shows nothing; the fallen beam at 1366 reads '01' (the number is mirrored or upside down); at 390 the fallen beam is a thin red stick. Stagger or fan the slabs so each 100 shows, paint the 10 big along the beam, keep text the right way round on fallen pieces.",
+  "Buttons read '1 blocks' (and '100 slabs', '10 beams' as value + plural): a boy reads '1 blocks'. Say it as 'slab 100', 'beam 10', 'block 1' or put the value on the piece icon and the word below."
+ ],
+ "smaller": [
+  "Spoken order (B1 'Listen!') prints the number in words under it (FOUR HUNDRED FIFTY-SIX): the listening job becomes a reading job; show the words only after a miss or on How to do it.",
+  "J1 at 1366: a faint '838' box shows through behind the order card, beside '838 - 10 = ?'.",
+  "C2: the wagons were already in order (217, 271, 712, 721) in this draw; I could not see them roll; check that a draw never starts in the right order, or that the roll-into-order shows when it does.",
+  "1366: the top of 'SPOKEN ORDER' is cut by the card edge."
+ ]
+}
