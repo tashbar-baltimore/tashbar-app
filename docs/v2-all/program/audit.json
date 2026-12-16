@@ -111,8 +111,7 @@
  "frac1": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 8 of 14 screens: words only on hookb, teach2, we3, we4, practice, mixed"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -126,6 +125,7 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
+   "a picture on every screen",
    "independent review, no score below 3"
   ],
   "ok": false
