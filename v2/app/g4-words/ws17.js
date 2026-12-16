@@ -28,7 +28,7 @@ sortSay: 'Hear each word. Sort by its ending.', sortHint: 'Compares? Already hap
 hook: { label: 'Scout', title: 'When y turns to i.', pic: '/pics/core-c45-b2-ch8.webp', alt: 'A search dog licks a boy’s face while a ranger arrives',
  pair: [ { text: 'He laughed <b>happily</b>.' },
          { text: 'It was the <b>funniest</b> joke.' } ],
- point: 'Happy and funny end in a consonant + y. Change the y to i, then add the ending.' },
+ point: 'Happy and funny end in a consonant + y. Change the y to i, then add the ending (not before ing).' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">He ___ to my letter.</p>', opts: ['replyed', 'replied'], right: 1, n: 'replied',
  why: 'Reply ends in l + y. Change y to i, add ed: <b>replied</b>.', pay: 'y to i!' },
 teach: [
