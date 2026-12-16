@@ -27,7 +27,7 @@ GRU({
     pic: '/pics/core-c45-b4-ch3-microfilm.webp', alt: 'The boys read a 1904 newspaper on microfilm',
     pair: [{ text: 'The boys <b>turned</b> the knob.' }, { text: 'Yehuda <b>wondered</b> about the fire.' }], point: 'Both words tell what they do. Some actions happen inside.',
     lines: ['The boys <b>turned</b> the knob. They <b>read</b> the old news.', 'Yehuda <b>wondered</b> about the fire.', 'Today: find the words that tell what they <b>do</b>.'] },
-  hookb: P('Which word fits?', '<b>Zeidy found three ___.</b>', ['map\'s', 'maps', 'maps\''], 1, 'The maps own nothing: <b>maps</b>, no mark.', { pay: 'Maps!' }),
+  hookb: P('What did Yehuda do?', '<b>Yehuda wondered about the fire.</b>', ['Yehuda', 'wondered', 'fire'], 1, 'He did it in his mind: <b>wondered</b>. That is an action too.', { pay: 'Wondered!' }),
   warm: [
     P('Which part tells what he did?', '<b>Yehuda opened the box.</b>', ['Yehuda', 'opened the box', 'the box'], 1, 'The predicate tells what he did: <b>opened the box</b>.'),
     P('Which word fits?', '<b>The ___ notes were neat.</b> (one boy)', ['boys', 'boy\'s', 'boys\''], 1, 'One owner: <b>boy\'s</b>.')
@@ -86,7 +86,7 @@ GRU({
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>In "Yehuda held the photo," the verb is photo.</b>',
     opts: ['Photo is a thing. The verb is held.', 'Yehuda is the verb.', 'Nothing is wrong with it.'], right: 0,
     why: 'A photo is a thing. What did Yehuda do? He <b>held</b> it.', pay: 'Held!',
-    fix: T('Yehuda held the photo.', ['held'], 'Tap the real action verb.', 'What did Yehuda do? He <b>held</b> it.') },
+    fix: T('Yehuda held the photo and smiled.', ['held', 'smiled'], 'Tap every real action verb.', 'What did Yehuda do? He <b>held</b> it and <b>smiled</b>.') },
   mixed: [
     P('Which word fits?', '<b>Yehuda found two ___.</b>', ['key\'s', 'keys', 'keys\''], 1, 'The keys own nothing: <b>keys</b>.'),
     P('Which verb fits?', '<b>The family ___ at the table.</b>', ['sits', 'sit', 'sitting'], 0, 'A family is one group: <b>sits</b>.', { keep: true }),
