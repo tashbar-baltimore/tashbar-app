@@ -1,4 +1,4 @@
-# Order GAMES-SKY-2 (2026-12-16) · status: SENT by email, waiting
+# Order GAMES-SKY-2 (2026-12-16) · status: never reached the image account; SENT AGAIN 2026-12-16 as GAMES-SKY-3 (same 10 items, word for word) from the HoS account (Gmail thread 1a27fc89887a535a), waiting
 
 For: **The Sky Bridges 2.0** (`v2/app/games/sky-bridges/`), seat 2G2. The world is already painted (library textures and models).
 The people (the boy, the guide, the villagers) are rounded figures built in code and moved by a rig, and their colours are still
