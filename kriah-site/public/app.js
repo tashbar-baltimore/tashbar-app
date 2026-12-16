@@ -177,7 +177,7 @@ function fixIt(it, code, done){
   else if(pegFor(it)){ const p=pegFor(it);
     kid=`<div class="pegcard solo"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`;
     steps=[`Show him the picture and read the line.`, `Say it together: "${esc(p.name)}, ${esc(p.sound)}."`, `Cover the picture with your hand. He says it alone.`]; }
-  else if(it.step==='beat' && peg(it.parts[0]) && peg(it.neks[0]) && (window.KriahBrain.L[it.parts[0]]||{}).v){   // (a quiet letter, like אָ, is said as its nekudah alone: the word steps below) const a=peg(it.parts[0]), b=peg(it.neks[0]);   // one beat: the letter's picture and the nekudah's picture, then slide them together
+  else if(it.step==='beat' && peg(it.parts[0]) && peg(it.neks[0]) && (window.KriahBrain.L[it.parts[0]]||{}).v){ const a=peg(it.parts[0]), b=peg(it.neks[0]);   // (a quiet letter, like אָ, is said as its nekudah alone: the word steps below)   // one beat: the letter's picture and the nekudah's picture, then slide them together
     kid=`<div class="pegrow">${[a,b].map(p=>`<div class="pegcard"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div><div class="big word fixword">${esc(it.show)}</div>`;
     steps=[`Point to the letter's picture: "${esc(a.name)}, ${esc(a.sound)}." Then the nekudah's: "${esc(b.name)}, ${esc(b.sound)}."`, `Slide them together with him, no stop: "${esc(it.say)}".`, `He reads it alone.`]; }
   else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=it.step==='line'||it.step==='phrase', mean=!!STEP[it.step].mean;
