@@ -753,7 +753,7 @@ function room(r){
   const bg = r.one ? `<img src="${roomPic(r)}" alt="">` : [1,2,3].map(n=>`<img src="${roomPic(r,n)}" alt="">`).join('');
   let body='';
   if(r.id==='treasury') body=treasureTiles();
-  else if(r.id==='library'){ const met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&K.S.items[i.id]&&K.S.items[i.id].h.length&&pegFor(i));
+  else if(r.id==='library'){ const cm=((K.S.course||{}).met||[]).map(t=>/^[a-z]/.test(t)?'N:'+t:'L:'+t), met=K.BANK.filter(i=>['let','nek'].includes(i.step)&&((K.S.items[i.id]&&K.S.items[i.id].h.length)||cm.includes(i.id))&&pegFor(i));   // met in practice or in the course
     body=`<div class="row" style="justify-content:center;margin-bottom:12px"><button class="gold" data-go="page">Read a page (with a grown-up)</button></div><p>Every letter and nekudah ${name()} has met, with its memory picture. Tap one to see it big${window.KriahTracer?' and trace it':''}.</p>
      <div class="pegshelf">${met.map(i=>`<button class="pegmini" data-peg="${esc(i.id)}"><span class="pegpic" style="--fade:${fadeOf(i.id)}">${pegFor(i).svg}</span><small>${esc(pegFor(i).name)}</small></button>`).join('')||'<p class="muted">The shelf fills up as he meets letters in practice.</p>'}</div>`; }
   else if(r.id==='trophies'){ const days=(K.S.days||[]).map(d=>d.day).sort((a,b)=>a-b); let best=0,run=0; days.forEach((d,i)=>{ run=(i&&d===days[i-1]+1)?run+1:1; best=Math.max(best,run); });
@@ -779,9 +779,18 @@ function room(r){
     if(can) o.querySelector('#ptr').onclick=()=>{ o.remove(); KriahTracer.open(it.parts[0], esc(p.name)); }; });
 }
 function treasureTiles(){
-  const T=Game.treasure(K), J=K.S.jewels||{}, solid=id=>Game.SOLID.includes(K.status(id))||J[id];
-  return `<p>Every letter and nekudah he reads right and quick becomes a crown jewel. ${T.have} of ${T.all.length} shine.${T.words?` Plus ${T.words} jewels from beats and words.`:''}</p>
-   <div class="tiles jewels">${T.all.map(i=>`<button class="tile ${solid(i.id)?'jw':''}" data-peg="${esc(i.id)}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670; jewel':'not yet'}</small></button>`).join('')}</div>`; }
+  const C=window.KriahCourse, at=(K.S.course&&K.S.course.at)||0, passed=new Set();   // a letter or nekudah whose course lesson he passed shines too
+  if(C) C.SEQ.forEach((x,i)=>{ if(i<at) (x.n||[]).forEach(t=>passed.add(/^[a-z]/.test(t)?'N:'+t:'L:'+t)); });
+  const T=Game.treasure(K), J=K.S.jewels||{}, solid=id=>Game.SOLID.includes(K.status(id))||J[id]||passed.has(id), have=T.all.filter(i=>solid(i.id)).length;
+  return courseJewels() + `<p>Every letter and nekudah he learns becomes a crown jewel. ${have} of ${T.all.length} shine.${T.words?` Plus ${T.words} jewels from beats and words.`:''}</p>
+   <div class="tiles jewels">${T.all.map(i=>`<button class="tile ${solid(i.id)?'jw':''}" data-peg="${esc(i.id)}" title="${esc(i.say)}"><b>${esc(i.show)}</b><small>${solid(i.id)?'&#9670; jewel':'not yet'}</small></button>`).join('')}</div>`
+; }
+/* from the course: each castle he won, and each word he read right twice in a row */
+function courseJewels(){ const C=window.KriahCourse; if(!C) return ''; const at=(K.S.course&&K.S.course.at)||0, h=(K.S.course&&K.S.course.h)||{};
+  const won=C.LANDS.filter((l,u)=>{ const last=C.SEQ.reduce((e,x,i)=>x.u===u?i:e,-1); return at>last; }), ws=Object.keys(h).filter(w=>{ const x=h[w]; return x.length>=2&&x[x.length-1]&&x[x.length-2]; });
+  if(!won.length && !ws.length) return '';
+  return `<h3 style="margin-top:0">Castles won: ${won.length} of ${C.LANDS.length}</h3>${won.length?`<p>${won.map(l=>'&#127984; '+esc(l.name)).join(' &nbsp; ')}</p>`:''}
+   ${ws.length?`<div class="tiles jewels">${ws.slice(-40).map(w=>`<span class="tile jw"><b><bdi dir="rtl" lang="he">${esc(w)}</bdi></b><small>&#9670; jewel</small></span>`).join('')}</div>`:''}`; }
 
 function keepClip(it, mark){
   Voice.stop().then(c=>{ if(c) return Store.addClip({blob:c.blob, type:c.type, ms:c.ms, item:it.id, say:it.say, step:it.step, mark}); })

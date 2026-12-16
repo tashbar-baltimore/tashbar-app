@@ -247,9 +247,11 @@ Work order (each step committed and pushed when it works; the preview updated at
 11. Looked at the rank ceremony and shields at 390 (fine). Fixed: at the end of a land the lesson stopped (quest.js called
     KriahGate.still, which was not exported), so the castle never opened and the gold button never came. Now the open castle
     fades in inside the picture. play-course's phone pass plays the Fortress gate (end of a land) to test it. [done]
-NEXT (FRONT seat), exact next step: Library room door: today it opens the old palace room; give it the course's own shelf
-(the memory pictures of what he has met in the course, from S.course), then the Treasury from course jewels. Spoken models
-wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
+12. Library shelf fills from the course (S.course.met, written by quest.js meet()); the Treasury opens with "Castles won"
+    and the words he read right twice in a row, and a letter or nekudah whose course lesson he passed shines. Tests: play-course. [done]
+NEXT (FRONT seat), exact next step: run play-local and play-cloud again (last full run was before items 11-12), then
+republish the preview; then the Map Room's "Gap map" for the grown-up should name the course lesson that fixes each gap.
+Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
 Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds
 (HoS: everyone starts from Alef). Later: let a strong checkup skip him ahead whole lands; the report and Map Room follow the course;

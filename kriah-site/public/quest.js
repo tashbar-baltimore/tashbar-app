@@ -116,6 +116,7 @@ function pegOf(it){ const P = PG(); if(!it.show) return ''; const cs = C().clust
 /* meet: the new letter, nekudah or rule, with its memory picture and a story; "say it 3 times" */
 function meet(s, stage, ad){
   const m = s.it, P = PG(), p = m.kind==='let' ? P.letters[m.t] : m.kind==='nek' ? P.neks[m.t] : null;
+  { const C0 = Q.o.S.course = Q.o.S.course || {}; C0.met = C0.met || []; if((m.kind==='let'||m.kind==='nek') && !C0.met.includes(m.t)) C0.met.push(m.t); }   // the Library shelf fills as he meets them
   const pic = p && p.pic ? `<img class="qposter" src="art/${esc(p.pic)}.webp" alt="${esc(p.word||'')}">` : p && p.svg ? `<div class="qsvg">${p.svg}</div>` : '';
   const c = card(stage, `<div class="qmeet">${pic}<div class="qbig glyph">${heb(m.glyph)}</div></div>
     <p class="qname">${esc(m.name)}${m.sound ? ` <i>says</i> <b>${esc(m.sound)}</b>` : ''}</p>${m.rule ? `<p class="qrule">${esc(m.rule).replace(/([֐-׿]+)/g, '<bdi dir="rtl">$1</bdi>')}</p>` : ''}

@@ -33,6 +33,14 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
  ok(await p.evaluate(()=>window.__kriah.K.S.course.at)===LI+1, vp.width+': passing moves him to the next lesson');
  await p.click('.qgo',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000});
  ok((LI===3?/Lamed/:/Pasach/).test(await p.textContent('.kkdoor[data-door=read]')), vp.width+': the golden door now names the next lesson');
+ if(LI===14){   // the Treasury shows the castles he won
+  await p.click('.kkdock [data-door=treasury]',{force:true}); await p.waitForSelector('.tiles.jewels',{timeout:15000});
+  ok(/Castles won: 2 of 9/.test(await p.textContent('#app')) && (await p.$$('.tile.jw')).length>=12, vp.width+': the Treasury shows his castles first, and the letters he learned shine ('+(await p.$$('.tile.jw')).length+')');
+  await p.screenshot({path:out+'/course-treasury-'+vp.width+'.png'}); }
+ if(LI===3){   // the Library shelf has the memory pictures of what he met in the lesson
+  await p.click(vp.width>1000?'.kkdoor[data-door=library]':'.kkdock [data-door=library]',{force:true}); await p.waitForSelector('.pegshelf',{timeout:15000});
+  ok((await p.$$('.pegmini')).length>=3, vp.width+': the Library shelf shows Kometz, Mem and Shin after the lesson ('+(await p.$$('.pegmini')).length+')');
+  await p.click('[data-go=palace]'); await p.click('[data-go=court]'); await p.waitForSelector('.kkdoor',{timeout:15000}); }
  if(vp.width>1000){   // finishing a land raises his rank: the courtyard celebrates
   await p.click('.kkdoor[data-door=read]',{force:true}); await p.waitForSelector('.qx',{timeout:20000}); await p.waitForTimeout(800);
   await p.evaluate(()=>{ window.__kriah.K.S.course.at=29; }); await p.click('.qx',{force:true}); await p.waitForSelector('.kkdoor',{timeout:15000}); await p.waitForTimeout(2500);
