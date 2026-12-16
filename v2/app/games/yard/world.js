@@ -140,7 +140,7 @@ export async function createYard(canvas) {
   }
   const PM = {};
   function pieceMats(glow) { const k = glow ? 'g' : 'n'; if (PM[k]) return PM[k];
-    const em = glow ? { emissive: 0xffffff, emissiveIntensity: 0.12 } : {}, M = o => new THREE.MeshStandardMaterial(Object.assign(o, { roughness: 0.75 }, em));
+    const em = {}, M = o => new THREE.MeshStandardMaterial(Object.assign(o, { roughness: 0.75 }, em));
     PM[k] = { slab: M({ map: pieceTex('slab', glow) }), beam: M({ map: pieceTex('beam', glow) }), block: M({ map: pieceTex('block', glow) }),
       sslab: M({ color: KC.slab.side }), sbeam: M({ color: KC.beam.side }), sblock: M({ color: KC.block.side }) };
     return PM[k]; }
@@ -148,8 +148,8 @@ export async function createYard(canvas) {
   const U = 0.12;   /* one block = 12 cm, so a slab is 1.2 m square */
   const geo = { slab: new THREE.BoxGeometry(10 * U, 10 * U, U), beam: new THREE.BoxGeometry(U, 10 * U, U), block: new THREE.BoxGeometry(U, U, U) };
   function piece(kind, glow) { const m = pieceMats(glow), sd = m['s' + kind]; const faces = kind === 'block' ? [m.block, m.block, m.block, m.block, m.block, m.block] : [sd, sd, sd, sd, m[kind], m[kind]]; if (kind === 'beam') { faces[0] = faces[1] = m.beam; } const o = new THREE.Mesh(geo[kind], faces); o.castShadow = true; o.receiveShadow = true; o.userData.kind = kind;
-    if (glow) { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo[kind]), new THREE.LineBasicMaterial({ color: glow === 'wrong' ? 0xff1a1a : 0xfff070 })); e.scale.setScalar(1.04); o.add(e);   /* red outline: wrong (an extra piece); gold: look here (MISTAKES 59) */
-      const h = new THREE.Mesh(geo[kind], new THREE.MeshBasicMaterial({ color: glow === 'wrong' ? 0xff3020 : 0xfff070, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.BackSide })); h.scale.setScalar(1.16); o.add(h); }
+    if (glow === 'wrong') { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo[kind]), new THREE.LineBasicMaterial({ color: 0xff1a1a })); e.scale.setScalar(1.04); o.add(e); }   /* red outline: wrong, an extra piece (MISTAKES 59) */
+    if (glow) { const h = new THREE.Mesh(geo[kind], new THREE.MeshBasicMaterial({ color: glow === 'wrong' ? 0xff3020 : 0xffe14a, transparent: true, opacity: glow === 'wrong' ? 0.35 : 0.5, depthWrite: false, side: THREE.BackSide })); h.scale.set(1.35, 1.08, 1.35); o.add(h); }   /* gold halo: look here; the piece keeps its colour */
     return o; }
   /* a piece he left out: a glowing outline where it belongs (RULES 15: what was missing is seen) */
   function ghost(kind) {

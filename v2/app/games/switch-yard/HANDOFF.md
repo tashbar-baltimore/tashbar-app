@@ -80,7 +80,7 @@ Why: 15 built grammar lessons (Levels 2-4) still ended on "Coming soon" because 
 - Seen (not fixed, from 1.0 word for word): F2 "We singed zemiros" says "Singed is a mistake"; singed is a real word (burned a little). Could say "Here it must be sang."
 ### Batch 3 (done 2026-12-16, review asked: SW-6 in LANES.md)
 - Lines (20 cars each, op pick, every why by hand against the lesson header): W17 Will Do It Later (GRAM.L02.16, g2-17: after will no -s, no -ed; read only after will), IS2 Is, Are, Was, Were (L02.17, g2-18: no I or you, no group words, teeth), HH2 Has, Have, Had (L02.18, g2-19: had never wrong for a number; two with has/have helping), Y3 Bunnies and Trays (L03.15, g3-19: 12 consonant+y, 8 vowel+y; no names, no -ie words), AG4 The Crew Agrees (L04.13, g4-14: -s/-es/-ies, I/you/we/they, two joined by and, group words are one; present only).
-- half.js, program.json (mk.py rerun), test 390 loop W17, Y3, AG4.
+- half.js, program.json (mk.py rerun), test 390 loop W17, Y3, AG4. Y3 asks "Tap every car where the yellow word is spelled right." `node v2/tests/switch-yard.js`: all ok, 0 FAIL (bank 48 lines, 1156 cars; 390 loop incl. W17, Y3, AG4). half.js 0 fails.
 ### Next (exact)
 1. While SW-6 waits: review the oldest unclaimed batch; never build new lines. When it comes back: fix every point, rerun `node v2/tests/switch-yard.js`.
 2. When SW-6 passes: CHANGES.md line; then batch 4 from program.json "(level to come)" with a built lesson: g4-12 action verbs, g4-15 main/helping (find), g4-16 progressive, g4-17 linking, g4-19 can/may/must, g4-20 pronouns (check each header's rules first).

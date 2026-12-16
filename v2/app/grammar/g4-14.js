@@ -86,7 +86,7 @@ GRU({
     why: 'A crew is one group: <b>The crew looks for the shul.</b>', pay: 'Looks!',
     fix: B('The crew looks for the shul.', 'Fix it. Build it.', 'One group: <b>looks</b>.', ['look']) },
   mixed: [
-    P(FITV, '<b>Tomorrow, the boys ___ Zeidy.</b>', ['asked', 'ask', 'will ask'], 2, 'Tomorrow: the future. <b>Will ask</b>.'),
+    P(FITV, '<b>Tomorrow, the boys ___ Zeidy.</b>', ['asked', 'asks', 'will ask'], 2, 'Tomorrow: the future. <b>Will ask</b>.'),
     P('Which word fits?', '<b>The ___ lunches were packed.</b> (many boys)', ['boy\'s', 'boys', 'boys\''], 2, 'Many boys own them: <b>boys\'</b>.'),
     P('Pick the plural of child.', '', ['childs', 'children', 'childrens'], 1, '<b>Child</b> changes to <b>children</b>.')
   ],
