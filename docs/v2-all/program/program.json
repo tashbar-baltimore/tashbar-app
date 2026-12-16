@@ -1103,8 +1103,9 @@
       "note": "strategies are Grade 1 lessons (1.0 MATH.OPS.L02.*); in Grade 2 this is fluency, so the game carries it"
      },
      {
-      "skill": "Facts: count back, think addition, fact families (gap)",
-      "lesson": "",
+      "skill": "Facts: count back, think addition, fact families",
+      "lesson": "/g2-math/fact2.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G8)",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.03",
       "game": "The Sky Bridges, levels A7, S1, S2, FX",
