@@ -1,0 +1,233 @@
+{
+ "batch": "MATH-G2, part 1 of 5 (the lessons with no passing review first)",
+ "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Every answer in the data and the item makers read and worked by hand; played with node v2/tests/g2-math-pv.js (G2ONLY=add1,add4,sub2,len1,len2): all reach Done at 1366x768 (all right, 3 stars) and 390x844 (with misses, set B), 0 fails; looked at teach, big and practice screens at both sizes. exceptions.json had none for these lessons.",
+ "lessons": {
+  "add1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 15-18",
+   "answers": "All fixed answers checked: 38+25=63, 47+10=57, 4 tens 12 ones=52, 24+13=37, 47+35=82, 46+27=73, vans 83/77/90 (most: 90), 48+36=84 (Naftali's 714 = no trade). Generated items (pair, missing) checked in code: sums within 99, trade flag right, missing-number why true.",
+   "missing": [
+    "mixed: 4 items (stretch a 3-digit number, a sign, 100 more, read rugelach), but none adds two 2-digit numbers: today's skill is not mixed in (STANDARD: today's skill with 1-2 earlier ones)",
+    "big: 3 vans on the real mat with a trade, and a wrong Send shows the van load; but each van is one build and one Send (the rules check counts 1 step), and the three orders are the same move three times",
+    "pictures: one scene picture (hook and Done) plus small photo thumbnails; the middle of most screens is the pieces model, which is good, but no story picture on the big moment"
+   ],
+   "change": [
+    "add1.js mixed (lines 96-101): replace one 3-digit item with a 2-digit add with a trade (I.chart(pair(true))), so today's skill is in the mixed review",
+    "big: make the vans differ (one with no trade, one with a trade, one where 10 ones become a tray AND the tens reach 9), and on a wrong Send show the van too full or too empty beside the slip",
+    "Put the van (story picture) on the big-moment screen, not only on the hook"
+   ],
+   "upgrade": [
+    "Let the van drive off with the boxes he packed after each Send"
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "Adding with a trade is a method with a reason (10 ones make a tray): it needs I do and we do, then the Sky Bridges and Builders' Yard make it fast"
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Warm pieces model and a clear story, but the screens are mostly a beige mat and words; one scene picture"
+   },
+   "ready": "Needs work"
+  },
+  "add4": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 1,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 15-18",
+   "answers": "Checked: 245+178=423, 47+35=82, 4 boxes 12 trays=520, 243+125=368, 278+145=423 (frames 3/11/13 then 3/12/3 then 4/2/3), 365+258=623, 367+174=541, 456+278=734 (Dovid 6,12,14 side by side = 61214, right), trucks 423/623/700 (most 700), 367+256=513 when both trades are lost (right), fix 623. pair() kinds and why() checked in code. One wrong: the mixed story's why.",
+   "missing": [
+    "WRONG EXPLANATION (NEVER BEND 1), add4.js mixed story (line ~110): the story says Eli has a+7 cups and gives b-3 away; the answer box wants a-b+10 (right), but the why says 'a − b = (a − b)', a different subtraction whose result is 10 less than the answer. A boy who misses sees a false sum",
+    "hook: hookb asks him to build 245 + 178 with two trades before any teaching (the old review said this too); the hook should show the problem, the first two-trade build belongs in we1",
+    "big: 3 trucks, one build and one Send each (rules check: 1 step)",
+    "pictures: one scene picture plus thumbnails"
+   ],
+   "change": [
+    "add4.js mixed story: make the why match the story: (a+7) + ' − ' + (b-3) + ' = ' + (a-b+10)",
+    "hookb: make it a look-only question (how many boxes, trays, ones in each order?) or a no-trade add; keep the two-trade build for we1",
+    "big: trucks that differ (one trade, two trades, one that lands on 700 so both trades cascade), with the truck shown too full or too empty on a wrong Send"
+   ],
+   "upgrade": [
+    "A Chanukah truck that fills up box by box as he packs"
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "Two trades in a row is a real method; teach it, then game it"
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Same warm model as add1; mostly mat and words"
+   },
+   "ready": "Needs work"
+  },
+  "sub2": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 15-20",
+   "answers": "Checked: 427−75=352, 52−27=25, 365+258=623, 403−158=245 (teach and paper grid, check 245+158=403), 536−155=381, 302−127=175 (Chaim's flipped 225 right), 645−281=364 and ?−281=364 → 645, orders 268/137/73, 235+128+64=427, 604−245 flipped = 441 (right), fix 359. pair() kinds (break a tray, a box, across a zero) and the across-zero why checked in code.",
+   "missing": [
+    "hook: hookb asks him to take away 75 from 427 by breaking a box before any teaching",
+    "big: the store does not add up: order 1 leaves 503 − 235 = 268, but order 2 starts from 265 (then 265 → 137 → 73 does chain). A boy who follows the story sees 268 become 265",
+    "pictures: one scene picture plus thumbnails"
+   ],
+   "change": [
+    "sub2.js OUT (line ~88): start order 1 at 500 (500 − 235 = 265) so the three orders chain; or start order 2 at 268",
+    "hookb: show the problem first (look-only), and do the first break-a-box build in we1",
+    "big: on a wrong 'What is left', show the shelf with what would be left beside the right amount"
+   ],
+   "upgrade": [
+    "Shelves that empty as orders go out, ending on the 73 left"
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "Breaking across a zero needs a taught method and a check by adding back: teach it"
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Clear model and a good across-a-zero teach; mostly mat and words"
+   },
+   "ready": "Ready for final review"
+  },
+  "len1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 15",
+   "answers": "Checked: ruler(start, length) in pv.js; teach3 2→7 = 5, we2 1→6 = 5 (Chaim's 6 right as the mistake), oops 1→8 = 7, 3→8 = 5 hops, 9−5=4, 7+10+4=21, coins 25+25+10+5+1=66, change from $1 = 100−p. off() ends at 11 or less (ruler to 12).",
+   "missing": [
+    "big: 3 ribbons cut with − 1 inch / + 1 inch buttons on a real ruler (good model), but a wrong cut only says 'stretch it to N' and asks again: it never shows the ribbon too short to tie or too long (the hook promises 'too short won't tie')",
+    "pictures: the ruler model is on every screen; one scene picture plus photo thumbnails"
+   ],
+   "change": [
+    "big: on a wrong cut, show the ribbon around the box: a gap if too short, a long tail if too long",
+    "teach2: draw the 1-inch spaces counted one by one on the ruler (a number on each space), since 'count the spaces, not the lines' is the key idea",
+    "Show the box photo larger on the big moment"
+   ],
+   "upgrade": [
+    "Tie each ribbon on its box picture after a right cut"
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "Measuring from 0 and from another start is a method with a common mistake: teach it"
+   },
+   "appeal": {
+    "score": 3,
+    "why": "The ruler is big and clear; the rest is plain"
+   },
+   "ready": "Ready for final review"
+  },
+  "len2": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 15",
+   "answers": "Checked: ruler(3,8) ends at 11 (Avi's 8 right), ruler(1,8) ends at 9 (Naftali's 9 the mistake, 8 right), 15−9=6 twice, 15−8=7, 3 rows of 4=12, odd/even by the ones digit, estimates (crayon 9 cm, eraser 5 cm, Chumash 25 cm, pencil 18 cm) each with one sensible answer, 'more cm than inches' right. read() ends at 22 or less (ruler to 30).",
+   "missing": [
+    "teach: 3 screens, each a still ruler with 3 lines (1 cm, measure 12, how much longer); no worked 'not at 0' in cm, though Level 2 and the oops use it (taught in len1 in inches)",
+    "pictures: on a phone (390 px) the 30 cm ruler's numbers are about 6 px and cannot be read (practice screens, seen in the screenshots)",
+    "big: 3 bookmarks cut on the cm ruler; a wrong cut only re-asks"
+   ],
+   "change": [
+    "Phone: show a 15 cm window of the ruler (or let it scroll) so the numbers stay readable at 390 px",
+    "teach: add a worked 'not at 0' screen in cm (from 3 to 11 is 8 cm), before we2 asks it",
+    "teach1: 'About as wide as your finger' → 'About as wide as your littlest finger' (a 1 cm truth check)"
+   ],
+   "upgrade": [
+    "Slide the finished bookmarks into the Chumashim picture"
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "Centimeters as a smaller unit and 'how much longer' are taught ideas: teach it"
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Clean ruler; very small on a phone"
+   },
+   "ready": "Ready for final review"
+  }
+ }
+}
