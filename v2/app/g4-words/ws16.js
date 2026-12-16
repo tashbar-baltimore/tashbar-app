@@ -42,6 +42,6 @@ par: { who: 'Mendy', pic: '/pics/chocolate-chip-cookies.webp', alt: 'A bowl of c
  fix: [['bakeing', 'baking'], ['taped', 'tapped'], ['tastted', 'tasted'], ['skiping', 'skipping'], ['smilled', 'smiled'], ['saveing', 'saving']] },
 oops: { say: 'Avi spelled melting as meltting. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
  wrote: 'The snow is <b>meltting</b>.', opts: ['melt ends in two consonants. Just add ing.', 'melt has a silent e.', 'melting needs two l’s.'], right: 0, n: 'ing',
- why: 'Double only after one short vowel and one consonant. melt + ing: <b>melting</b>.', pay: 'Just add!', w: 'melting' },
+ why: 'In a short word, double only after one short vowel and one consonant. melt + ing: <b>melting</b>.', pay: 'Just add!', w: 'melting' },
 done: { say: 'I can add ed and ing!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
 });

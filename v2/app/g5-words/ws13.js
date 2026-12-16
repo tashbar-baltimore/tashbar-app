@@ -25,7 +25,7 @@ review: [ ['fuel', 'The truck needs more fuel.'], ['nowadays', 'Nowadays we send
 heart: [ ['distraught', 'He was distraught when he lost it.'], ['taught', 'Rebbi taught us a new song.'], ['cough', 'Cover your mouth when you cough.'] ],
 sortSay: 'Sort by the vowel team.', sortHint: 'Find the team. augh and ough differ!',
 hook: { label: 'Footprints', title: 'Who left these <em>footprints</em>?', pic: '/pics/animal-prints-in-concrete.webp', alt: 'Small animal footprints pressed into a concrete sidewalk',
- lines: ['foot · print. Clap it: two parts.', 'foot has the team <b>oo</b>.', 'A team never splits. It stays in one part.'] },
+ lines: ['foot · print. Clap it: two parts.', 'foot has the team <b>oo</b>.', 'A team usually stays in one part.'] },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">We drove through a ___ town by the sea.</p>', opts: ['co · astal', 'coast · al'], right: 1, n: 'oa',
  why: '<b>oa</b> is a team. Keep it together: <b>coast · al</b>.', pay: 'coast · al!' },
 teach: [

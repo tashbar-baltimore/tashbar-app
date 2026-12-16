@@ -25,7 +25,7 @@ review: [ ['southern', 'Florida is a southern state.'], ['impossible', 'Nothing 
 heart: [ ['people', 'Many people came.'], ['castle', 'The king lived in a castle.'], ['camel', 'A camel can go days without water.'] ],
 sortSay: 'Sort by the end of each word.', sortHint: 'Look at the end. le, al or el?',
 hook: { label: 'The eagle', title: 'An <em>eagle</em> built its nest up high.', pic: '/pics/eagle-at-nest-in-tree.webp', alt: 'An eagle at its big nest of sticks, high in a tree',
- lines: ['ea · gle. Clap it: two parts.', 'The last part is <b>gle</b>: a consonant + le.', 'Consonant + le is always the last part.'] },
+ lines: ['ea · gle. Clap it: two parts.', 'The last part is <b>gle</b>: a consonant + le.', 'Consonant + le is the last part.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ built a nest high up.</p>', opts: ['eagel', 'eagle'], right: 1, n: 'gle',
  why: 'ea · gle: the last part is <b>gle</b>.', pay: 'eagle!' },
 teach: [
