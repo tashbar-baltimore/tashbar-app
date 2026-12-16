@@ -2508,8 +2508,7 @@
  "time1": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-unit4.json: lowest score 2"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -2523,7 +2522,8 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
   "ok": false
  },
@@ -2531,7 +2531,7 @@
   "exceptions": [],
   "fails": [
    "AIM FOR big hands-on moment: 1 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-unit2.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-math-rev2-b2.json: lowest score 2"
   ],
   "meets": [
    "a hook",

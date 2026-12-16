@@ -12,6 +12,7 @@ Every reviewer adds a line here when it finds a kind of mistake that is not on t
 5. **A story whose numbers or why do not match** (a "why" that shows different numbers; orders that do not chain). Check: work every story problem by hand from the words alone.
 6. **A skill used before it is taught** (a hook that asks for the build the lesson teaches; "not at 0" asked before shown). Check: every question uses only what came before it.
 7. **Today's skill missing from the mixed review.** Check: the mixed review has at least one item of today's skill.
+7b. **A task he can do by spotting one word** (word1: every story bolds 'in all' / 'left'; every add card says 'more', every take-away card 'away'). Check: hide the bold and cover the clue word; if the answer is still forced by one word, add items where that word misleads ("How many more does he need?" is a take-away).
 
 ## Words a boy reads
 8. **Hard, rare or made-up words** (sigt, staps, uncomplete, spork, "Gemara" in a Grade 4 spelling list). Check: would the weakest reader in the grade know it?

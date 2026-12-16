@@ -34,3 +34,10 @@
   2. sub2 big moment: order 1 leaves 268 but order 2 starts at 265; start order 1 at 500 so the store chains. (And add4/sub2 hooks ask the hardest build before any teaching: make hookb look-only.)
   3. len2 on a phone: the 30 cm ruler's numbers are about 6 px; show a 15 cm window or let it scroll. (The big moments in all five show no real result of a wrong move; the rules check counts 1-4 steps.)
 - **Next REV2 part:** time1, word1, then the 15 lessons whose reviews are older than their last change.
+
+## Review from REV2, part 2 (2026-12-16): time1, word1 (`docs/v2-gallery/reviews/g2-math-rev2-b2.json`)
+- No wrong answers. time1: Ready for final review (lowest 3). word1: Needs work (big 2).
+- The 3 changes that matter most:
+  1. word1 big: cards one word cannot sort (two "how many more" compares, one "how many more does he need" take-away, a take-away with no "away"); a wrong pile says why from the story.
+  2. word1.js story(): drop the bold on the clue words in practice and the check (keep it in teach and together).
+  3. time1 big: 5 clocks that differ, and on a wrong set show the right hands beside his; both hooks look-only (MISTAKES 6).
