@@ -29,7 +29,7 @@ GRU({
     pic: '/pics/core-c45-b5-ch5.webp', alt: 'Reb Shimon climbs to the lantern room with a flashlight as the boys watch',
     pair: [{ text: 'Reb Shimon <b>climbs</b> the stairs.' }, { text: 'Reb Shimon <b>is climbing</b> the stairs.' }], point: '<b>Is climbing</b> shows the action going on right now.',
     lines: ['Reb Shimon <b>climbs</b> the stairs.', 'Reb Shimon <b>is climbing</b> the stairs.', 'Today: verbs that show an action <b>going on</b>.'] },
-  hookb: P('Which one is going on right now?', '', ['Reb Shimon climbed the stairs.', 'Reb Shimon is climbing the stairs.', 'Reb Shimon will climb the stairs.'], 1, '<b>Is climbing</b>: he is on the stairs right now.', { pay: 'Right now!' }),
+  hookb: P('Which one is going on right now?', '', ['Reb Shimon climbed all the stairs.', 'Reb Shimon is climbing the stairs.', 'Reb Shimon will climb the stairs.'], 1, '<b>Is climbing</b>: he is on the stairs right now.', { pay: 'Right now!' }),
   warm: [
     T('The boys have found the light.', ['have', 'found'], 'Tap the helping verb and the main verb.', 'Helper: <b>have</b>. Main verb: <b>found</b>.'),
     P(FITV, '<b>The crew ___ the boat.</b>', ['paint', 'paints', 'paintes'], 1, 'A crew is one group: <b>paints</b>.')
@@ -86,7 +86,7 @@ GRU({
       B('Cody was steering the boat.', 'Add a line. What was Cody doing?', 'Before, one boy: <b>was steering</b>.', ['were', 'steers'], { to: '*', show: S('Cody ___ the boat. (steer)') })
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>Right now the boys is fishing.</b>',
-    opts: ['Many boys: it should be are fishing.', 'It should be the boys fishing.', 'Nothing is wrong with it.'], right: 0,
+    opts: ['Many boys: it should be are fishing.', 'Drop is. It should be the boys fishing.', 'Nothing is wrong with it.'], right: 0,
     why: 'Many boys: <b>Right now the boys are fishing.</b>', pay: 'Are fishing!',
     fix: B('Right now the boys are fishing.', 'Fix it. Build it.', 'Many boys, now: <b>are fishing</b>.', ['is']) },
   mixed: [

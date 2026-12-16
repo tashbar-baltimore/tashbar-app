@@ -2540,14 +2540,14 @@
      },
      {
       "skill": "Capitalizing proper nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-17.html",
       "source": "her Grade 3 grammar book, lesson 21",
       "code": "MECH.L03.04",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Singular and plural nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-18.html",
       "source": "her Grade 3 grammar book, lesson 22",
       "code": "GRAM.L03.14",
       "game": "The Switch Yard, line P1 One or Many (from 1.0)"
@@ -3039,35 +3039,35 @@
      },
      {
       "skill": "Progressive verbs (is running, was running)",
-      "lesson": "",
+      "lesson": "/grammar/g4-16.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.15",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Linking verbs",
-      "lesson": "",
+      "lesson": "/grammar/g4-17.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.16",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Irregular verbs",
-      "lesson": "",
+      "lesson": "/grammar/g4-18.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.17",
       "game": "The Switch Yard, line F2 Sang, Brought, Thought 2 (from 1.0)"
      },
      {
       "skill": "Modal helpers (can, may, must)",
-      "lesson": "",
+      "lesson": "/grammar/g4-19.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.18",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronouns and antecedents",
-      "lesson": "",
+      "lesson": "/grammar/g4-20.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.19",
       "game": "The Switch Yard (level to come)"

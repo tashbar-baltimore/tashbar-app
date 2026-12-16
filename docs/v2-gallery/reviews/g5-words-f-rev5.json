@@ -1,0 +1,65 @@
+{
+ "batch": "WS-G5-F (g5-words ws27 number prefixes, ws28 able / ible; seat 1L2; reviewed ahead of the queue from audit.json, PROMPT-V5 section 2)",
+ "reviewer": "independent (seat REV5, session_011aBuQqi8SFUjsbP7zi7SZR; built no Word Study)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read both data files line by line; tried every rule against 5 common words; put every sort card through each pile's own test the way the hint tells him (MISTAKES 53); read every rhyme card cold (MISTAKES 3b). Played both to Done at 1366 (all right) and 390 with misses: 4 OK, 0 fails. Looked at the opening, hookb, teach, Together sort and Who's right?, practice sorts and rhymes, the note to fix, What went wrong? and the spelling test at 1366.",
+ "lessons": {
+  "g5-words/ws28": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 1,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": false,
+   "wrong_answers": [
+    "sensible is in the pile 'not a whole word + ible', but the lesson's own test puts it in 'drop the e + able': sense is a whole word that ends in e, exactly like like (lik?) and love (lov?). On screen the cards read 'sens ?', 'lik ?', 'lov ?', 'unbeliev ?': nothing tells sens from lik, and a boy who hears 'sensible' thinks 'sense'. Seen in hookb (Tap: a whole word + able: sens?, lik?, lov? beside enjoy?, break?, afford?), the Together sort and practice sorts.",
+    "Rhyme with fuse: 'use' is a right card, but read cold it is also the noun 'use' (yoos), which does not rhyme with fuse (MISTAKES 3b)."
+   ],
+   "answers": "Every other card fits only its pile: enjoy, break, respect, afford, laugh, comfort, suit, honor are whole words; like, love, unbelieve drop e; poss and invis are not words. Who's right? invisable / invisible with the reason; oops 3 choices, one right; note to fix: 6 real misspellings, each fix right. Rhymes with shake (break, lake) and bike (like, hike) right.",
+   "change": [
+    "Take sensible out of the sort, hookb and tap groups (put possible, invisible and one more true one: terrible, horrible, edible, visible) and add it to the teach 3 'learn by heart' line with convertible and collapsible: 'sense is a word, but it takes ible'.",
+    "Rhyme with fuse: swap use for a word read only one way (choose, news, shoes) or give it a 2-word cue ('to use').",
+    "The rule says 'usually' and lists the breakers: good. Say it once on the opening too: 'Some words break it: sensible, convertible.'"
+   ]
+  },
+  "g5-words/ws27": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Every sort card is a hidden prefix he hears (?cycle three times, each with its own speaker) and fits one number only; universe and university rightly stay out. Who's right? bynoculars / binoculars with the reason; oops 3 choices, one right; note to fix 6 misspellings, each fix right; rhymes horn (unicorn, popcorn), storm (uniform, form), nurse (universe, verse) right and no decoy rhymes.",
+   "change": [
+    "cent: 'a hundred' is true for century and centipede, but a centimeter is one hundredth of a meter. Add to the cent teach line: 'A hundred centimeters make a meter.' so the pile label stays true for it.",
+    "biweekly can mean every two weeks or twice a week; the CLUE picks one. Fine as is; do not use it in a meaning question."
+   ]
+  }
+ }
+}
