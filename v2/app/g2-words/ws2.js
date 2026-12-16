@@ -41,7 +41,7 @@ WSU({
 "went": "Gavi and Sam ___ to the park.",
 "not": "It is ___ fun to be sick.",
 "tub": "Eli had a bath in the ___.",
-"hut": "Dad and I slept in a ___ on the hill.",
+"hut": "Abba and I slept in a ___ on the hill.",
 "job": "It is my ___ to feed the sheep.",
 "bun": "I ate a ___ with jam.",
 "tug": "The dog will ___ at the rope.",

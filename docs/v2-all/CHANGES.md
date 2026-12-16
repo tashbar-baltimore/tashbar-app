@@ -120,3 +120,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - All fifteen Level 3 grammar lessons now ask every counted question with 3 choices and open with two examples side by side and the point in a box (rules 12 and 14); the review's small notes on g3-12 and g3-15 are done.
 - Level 1 Math lessons 14-16 passed review (L1-MATH-D): find the missing number (8 + ? = 13), add three numbers (find a ten or a double first), compare two-digit numbers with >, < and = (g1-math miss, add3n, cmp; Sky Bridges for missing numbers, Builders' Yard for compare).
 - Waits on 2G: no game practices adding three numbers yet; the Builders' Yard has no Level 1 compare rungs yet.
+- Level 2 Word Study Units 2-6 passed review for rule 11 (FIX1-A, FIX1-A-FIX): every word a boy reads in them is a word he has been taught to read by that unit (g2-words ws2-ws6).
+- Waits on FIX1: Level 2 Word Study Units 7-15 still have words he has not been taught to read (DECODABLE.md); being fixed five units at a time.

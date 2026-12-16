@@ -2,10 +2,24 @@
 
 What was changed, per lesson or game. Each seat adds its own section.
 ## Seat FIX2 HANDOFF (session_011aBuQpsJpUt6WAiopfswPi, 2026-12-16)
-- Done: seat taken; this file restored (my first commit had overwritten the seats' sections by mistake; nothing lost).
-- Next: a script that lists every counted 2-choice question in every built lesson (`docs/v2-all/program/choices.py`), then fix what no seat has fixed (Level 2 grammar, Word Study, Kindergarten, reading, writing), then the games' fonts.
-- Decided: sorts into two bins where he places 4 or more cards, and the math `pairs` kind, are not guessing (all right by chance is 1 in 16 or less): they stay.
+- Done: `docs/v2-all/program/choices.js` (the rule 12 check for grammar and Word Study data, report `docs/v2-all/CHOICES.md`); Level 2 grammar g2-1 to g2-15 fixed (section below); g4-1 big step 1 now 6 lines.
+- Next (exact): 1) the games' fonts (rule 13): grep every `font-family` in `v2/app/games/` and give each game Andika (`../../lib/fonts/`), as the Switch Yard did; 2) the MISTAKES 47 warnings in CHOICES.md (g3, g4: a third choice never right) go to their seats 3L2 and 3L3 (written in their HANDOFFs); 3) Kindergarten pages (k-abc, k-numbers, k-shapes) and reading: look for 2-choice taps.
+- Decided: sorts into two bins where he places 4 or more cards, and the math `pairs` kind, are not guessing (all right by chance is 1 in 16 or less): they stay (answers the 3L3 and 2L questions above). A "tap every" needs 4+ cards and 2+ wrong ones.
+- Checks: `node docs/v2-all/program/choices.js -v` (exit 1 on any 2-choice question); play: `G2ONLY=grammar/g2-1,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`.
 
+## Level 2 grammar, g2-1 to g2-15 (seat FIX2, session_011aBuQpsJpUt6WAiopfswPi, 2026-12-16; 3L's lessons, 3L was waiting on a re-review)
+
+Rule 12: 92 counted 2-choice questions, each fixed with a real choice (MISTAKES 47: every new choice is right somewhere, or the ask became "tap every"):
+- "Which end mark? (. / ?)" and "statement or question?" (g2-1, g2-2, g2-3): "Tap every line that asks" (or tells) from 5 lines without marks; or he builds the line with both marks on the tiles; or "Which one asks?" from 3 lines without marks.
+- "Is this a sentence? Yes / No" (g2-1): "Tap every sentence" / "Tap every fragment" from 5. "Which one is a sentence / fragment?": 3 lines. "Nothing is missing" is now the answer in one practice and one check item (it was never right).
+- g2-6 "Which part is the same?": "Neither" is now right in one practice and one check item.
+- "Add -s or -es?" (g2-8, g2-9, g2-10, g2-12): "Tap every word that takes -es" (or just -s) from 6, or he spells the plural.
+- "Does it name a group?" (g2-11): "Tap every word that names a group" (or just one thing) from 6.
+- "Does the s need a mark?" (g2-12): "Tap every owner" inside a line that also has plain plurals.
+- "Which verb fits? (now)" and "Does the verb get -s?" (g2-15): "Tap every verb that fits" (3 of 6, both forms of each) or "Who fits? Tap every one" (3 of 6 doers).
+- Written right? / dates / lists (g2-11, g2-13, g2-14, g2-15): a third way a boy really writes it wrong (small first letter, a comma in the wrong place).
+- Openings (hookb) with 2: a third choice, or a "tap every".
+- Big steps with 4 lines and 3 right (g2-2, g2-3): 6 lines, 3 right.
 
 ## Level 4 grammar, g4-1 to g4-10 (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG, 2026-12-16)
 

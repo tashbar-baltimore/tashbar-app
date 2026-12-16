@@ -13,9 +13,9 @@ GRU({
   hook: { label: 'Run!', title: 'The rain came fast. Abba called out!',
     pic: '/pics/g1-sukkah-p3.webp', alt: 'Shmuli, Eli and Abba run through the pouring rain holding a box over their heads',
     lines: ['Abba said: <b>Bring the box inside.</b>', 'Eli said: <b>What a storm!</b>', 'One tells you to <b>do</b> something. One shows a <b>feeling</b>.'] },
-  hookb: P('Which one tells you to do something?', '', ['What a storm!', 'Bring the box inside.'], 1, '<b>Bring the box inside.</b> tells Eli what to do.', { pay: 'That is a command!' }),
+  hookb: P('Which one tells you to do something?', '', ['What a storm!', 'Bring the box inside.', 'Is the box inside?'], 1, '<b>Bring the box inside.</b> tells Eli what to do.', { pay: 'That is a command!' }),
   warm: [
-    P('Which end mark?', 'Where is my coat ___', ['.', '?'], 1, '<b>Where</b> asks. <b>Where is my coat?</b>'),
+    B('Where is my coat?', 'Build it. End it the right way.', '<b>Where</b> asks. <b>Where is my coat?</b>', ['.']),
     B('Is the box wet?', 'Turn it into a question.', 'Move <b>is</b> to the front: <b>Is the box wet?</b>', ['.'], { show: '<p class="spsent">Statement: The box is wet.</p>' })
   ],
   teach: [
@@ -61,9 +61,9 @@ GRU({
     B('Hold the umbrella.', 'Build the command.', 'The action comes first: <b>Hold the umbrella.</b>', ['?'], { show: '<p class="spsent">Tell Eli to hold the umbrella.</p>' })
   ],
   big: { label: 'Fix the sukkah sign', pic: '/pics/g1-sukkah-p2.webp', alt: 'Shmuli hangs a paper chain in the sukkah',
-    lines: ['<b>Eli\'s sign for the sukkah door:</b>', 'Wipe your feet? Close the door? What a great sukkah. Please come in.'],
+    lines: ['<b>Eli\'s sign for the sukkah door:</b>', 'Wipe your feet? Shake off the rain. Close the door? Is it dry inside? What a great sukkah. Please come in.'],
     steps: [
-      F('Three lines have the wrong end mark. Tap them.', ['Wipe your feet?', 'Close the door?', 'What a great sukkah.', 'Please come in.'], ['Wipe your feet?', 'Close the door?', 'What a great sukkah.'], 'Commands end with a period: <b>Wipe your feet. Close the door.</b> A feeling ends with <b>!</b>', { pay: 'You found all three!' }),
+      F('Three lines have the wrong end mark. Tap them.', ['Wipe your feet?', 'Shake off the rain.', 'Close the door?', 'Is it dry inside?', 'What a great sukkah.', 'Please come in.'], ['Wipe your feet?', 'Close the door?', 'What a great sukkah.'], 'Commands end with a period: <b>Wipe your feet. Close the door.</b> A feeling ends with <b>!</b>', { pay: 'You found all three!' }),
       B('Wipe your feet.', 'It is a command. Fix it.', 'It tells you to do something. A period.', ['?'], { from: 'Wipe your feet?', to: 'Wipe your feet.' }),
       B('Close the door.', 'It is a command. Fix it.', 'It tells you to do something. A period.', ['?'], { from: 'Close the door?', to: 'Close the door.' }),
       B('What a great sukkah!', 'It shows a feeling. Fix it.', 'A strong feeling: <b>What a great sukkah!</b>', ['.'], { from: 'What a great sukkah.', to: 'What a great sukkah!' }),
@@ -74,7 +74,7 @@ GRU({
     why: '<b>Sit down.</b> means <b>You</b> sit down. A command hides its naming part.', pay: 'The hidden you!',
     fix: F('Tap the two commands.', ['Sit down.', 'The soup.', 'Eat slowly.', 'In the sukkah.'], ['Sit down.', 'Eat slowly.'], 'Commands: <b>Sit down. Eat slowly.</b> The others are fragments.') },
   mixed: [
-    P('Which one is a question?', '', ['The boots are wet.', 'Are the boots wet?'], 1, '<b>Are</b> moved to the front. It asks.'),
+    P('Which one asks?', '', ['The boots are wet', 'Are the boots wet', 'Wipe the boots'], 1, '<b>Are</b> moved to the front. It asks.'),
     B('Can Zeidy come in?', 'Turn it into a question.', 'Move <b>can</b> to the front: <b>Can Zeidy come in?</b>', ['.'], { show: '<p class="spsent">Statement: Zeidy can come in.</p>' }),
     So('Sort: sentence or fragment?', ['Sentence', 'Fragment'], [['Eli sneezed.', 0], ['A big wet towel.', 1], ['The lamp went out.', 0], ['Behind the chair.', 1]], 'Sentences: <b>Eli sneezed. The lamp went out.</b>'),
     T('Abba sat down. Who wants soup? I do. Where is the bread?', ['Who', 'Where'], 'Tap the words that start questions.', '<b>Who</b> and <b>Where</b> start questions.')
