@@ -1,0 +1,31 @@
+{
+ "id": "BLEND-1 (the game half in the shared stage)",
+ "reviewer": "independent (did not build it): session_0185JPkwjujQZgcuURgNaXNs, seat REV3",
+ "date": "2026-12-16",
+ "kind": "stage piece",
+ "files": [
+  "v2/app/stage/pv.js (PV.half, PV.soon, the handoff in PV.check)",
+  "v2/app/games/half.js",
+  "v2/tests/half.js"
+ ],
+ "verdict": "Needs work",
+ "wrong": [
+  "Snowline cannot hand back: HALF.map names g2-words/ws1-ws15 as ready Snowline levels, so after a passed check the gold button is 'On to Snowline' and HALF.open puts Snowline full screen over the lesson. Snowline never posts 'half-done' (no backToLesson; its end card's gold button goes to the next level or the map: v2/app/games/snowline/game.js 260). The overlay has no button of its own, so the boy can never get back, the lesson's done() never runs and its stars are never given. The Builders' Yard, The Case Files and The Sky Bridges do post 'half-done'. v2/tests/half.js plays only the yard to the end, so it passes."
+ ],
+ "checked": [
+  "PV.half / HALF.pick order (the lesson's own game, then HALF.map, then plan.js, then the family's game) and 'none' -> no game half: right.",
+  "A level is ready only when HALF.map names it, and the test checks every map line against the game's bank and that every built lesson of a mapped rung is in the map: right.",
+  "PV.soon: the game's name, its art-library picture, 'Coming soon', Finish -> the same stars (3 after set A, 2 after set B): right; the 3 placeholder cases in the test match.",
+  "A failed set B never opens the game (Finish, 1 star): right.",
+  "Speech is cancelled when the game opens and closes; the message listener checks the iframe source and is removed on close: right."
+ ],
+ "change": [
+  "Snowline: add the same handoff the other games have (with from=lesson, the end card's gold button says 'Back to the lesson' and posts 'half-done'), and play one g2-words lesson through Snowline to the lesson's Done in v2/tests/half.js. Until then, take g2-words/ws1-15 out of HALF.map (they show 'Coming soon' and still finish).",
+  "A safety exit on the overlay itself (outside the iframe, e.g. a small 'Back to the lesson' in a corner, or after the game's end card): one game that forgets the message, or fails to load, must never trap a boy.",
+  "The words promise a re-teach after a weak check ('A weak SHOW ME gets the lesson's own re-teach'; the test calls Finish a re-teach), but it is only Finish with 1 star. Either open the lesson's re-teach (its teach screens) or change the words so nobody thinks it is built."
+ ],
+ "also": [
+  "The Sky Bridges opens as ready from 9 lessons while its review 2 (SKY-2G2) and its art order (GAMES-SKY-2) are still open; that is fine on this branch, but it must not count as finished until that review passes."
+ ],
+ "how": "Read pv.js 1088-1124, games/half.js (all), tests/half.js (all); checked every game folder for 'half-done' (yard, case, sky-bridges have it; snowline does not) and Snowline's end card and ?skill= start (game.js 257-280). Snowline was not played; the code shows no way back."
+}
