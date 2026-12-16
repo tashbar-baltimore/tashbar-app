@@ -4,7 +4,7 @@
    New rule: /ü/ (moon) is spelled oo, ew, u or ui (mood, stew, tutor, suits). oo can also say /ů/ (book): crook, wood.
    Her unit also names /ū/ (cute); her text copy shows no /ū/ word, so it waits for her full list. Builds on: Unit 5 (long o). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws18', skill: 'I can spell the oo sounds in moon and book.', teams: 'oo|ew|ui|or|th',
+id: 'g4-ws18', skill: 'I can spell the oo sounds in moon and book.', builds: 'Unit 5: long o many ways', teams: 'oo|ew|ui|or|th',
 say: { suit: 's · ui (says /oo/) · t', tutor: 't · u (says /oo/) · t · or', suits: 's · ui (says /oo/) · t · s', crook: 'c · r · oo (as in book) · k', wood: 'w · oo (as in book) · d', good: 'g · oo (as in book) · d', foot: 'f · oo (as in book) · t' },
 groups: [
  { bin: 'oo, like moon', tap: 'oo like moon', words: ['mood', 'food', 'cool', 'tooth'] },

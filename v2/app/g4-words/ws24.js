@@ -4,7 +4,7 @@
    New rule: at the end of a long word, /er/ can be spelled er, or or ar. er is most common; or often means a person who does (actor);
    learn the ar words by look (dollar, polar). Builds on: Unit 11 (er, ir, ur). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws24', skill: 'I can spell er, or and ar at the end.', teams: 'er|or|ar|ch|oll|ell',
+id: 'g4-ws24', skill: 'I can spell er, or and ar at the end.', builds: 'Unit 11: er, ir and ur', teams: 'er|or|ar|ch|oll|ell',
 say: { paper: 'pa · per', blossom: 'blos · som', sugar: 'sug · ar', color: 'col · or', answer: 'an · swer (w is silent)', grocer: 'gro · cer (c says /s/)', danger: 'dan · ger (g says /j/; a says its name)', ladder: 'lad · der', winter: 'win · ter',
  odor: 'o · dor', anchor: 'an · chor (ch says /k/)', doctor: 'doc · tor', actor: 'ac · tor',
  polar: 'po · lar', dollar: 'dol · lar', collar: 'col · lar', cellar: 'cel · lar' },

@@ -3,7 +3,7 @@
    New rule: most words add s. After s, x, ch, sh add es (taxes, batches). Consonant + y: change y to i, add es (countries). Consonant + o often adds es (potatoes, zeroes);
    vowel + o adds s (rodeos). Words ending in ief just add s (beliefs, chiefs). Builds on: Grade 4 Unit 14. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws7', skill: 'I can spell plurals: s, es and ies.', teams: 'ie|ss|tch|sh|ea',
+id: 'g5-ws7', skill: 'I can spell plurals: s, es and ies.', builds: 'Level 4 Unit 14: plurals with s, es and ies', teams: 'ie|ss|tch|sh|ea',
 say: { rattlers: 'rattler + s', fangs: 'fang + s', rodeos: 'rodeo + s (a vowel before the o)', reptiles: 'reptile + s', surroundings: 'surrounding + s', beliefs: 'belief + s (keep the f)',
  potatoes: 'potato + es (a consonant before the o)', taxes: 'tax + es', batches: 'batch + es', lashes: 'lash + es', losses: 'loss + es', notches: 'notch + es', zeroes: 'zero + es (zeros is also used; learn zeroes here)',
  countries: 'country: y to i, + es', liberties: 'liberty: y to i, + es', difficulties: 'difficulty: y to i, + es', abilities: 'ability: y to i, + es', identities: 'identity: y to i, + es', possibilities: 'possibility: y to i, + es', eddies: 'eddy: y to i, + es',

@@ -4,7 +4,7 @@
    New rule: a closed syllable ends with a consonant, so its vowel is most often short. With two consonants in the middle, split between them:
    sum · mer, blan · ket. Hear only one sound in the middle? It is often a double letter (summer). Builds on: Unit 16 (doubling). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws21', skill: 'I can spell words with closed syllables.', teams: 'ow|er|ck',
+id: 'g4-ws21', skill: 'I can spell words with closed syllables.', builds: 'Unit 16: doubling before ed and ing', teams: 'ow|er|ck',
 say: { skipping: 'skip · ping', until: 'un · til', button: 'but · ton', rabbit: 'rab · bit', foggy: 'fog · gy', planner: 'plan · ner', summer: 'sum · mer', traffic: 'traf · fic', blossom: 'blos · som', fossil: 'fos · sil', swallow: 'swal · low',
  blanket: 'blan · ket', plastic: 'plas · tic', welcome: 'wel · come', napkin: 'nap · kin', basket: 'bas · ket' },
 groups: [

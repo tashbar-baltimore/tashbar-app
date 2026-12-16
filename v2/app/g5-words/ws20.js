@@ -3,7 +3,7 @@
    New rule: if the word you know ends in ant, use ance (distant, distance). If it ends in ent, use ence (absent, absence).
    Some action words take ance (attend, attendance; appear, appearance), but others take ence (depend, dependence); if you do not know an ant or ent word, learn the ending. balance, substance and ambulance: learn them. Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws20', skill: 'I can choose ance or ence.', teams: 'ance|ence|ear|or|ur|ll|ss',
+id: 'g5-ws20', skill: 'I can choose ance or ence.', builds: 'Unit 17: prefixes (parts added to a word)', teams: 'ance|ence|ear|or|ur|ll|ss',
 say: { distance: 'distant → distance', importance: 'important → importance', ignorance: 'ignorant → ignorance', brilliance: 'brilliant → brilliance', radiance: 'radiant → radiance', resistance: 'resistant → resistance', reluctance: 'reluctant → reluctance', hesitance: 'hesitant → hesitance', assistance: 'assist + ance (assistant → assistance)',
  attendance: 'attend + ance', performance: 'perform + ance', disturbance: 'disturb + ance', appearance: 'appear + ance', balance: 'bal · ance (learn it)', substance: 'sub · stance (learn it)', ambulance: 'am · bu · lance (learn it)',
  absence: 'absent → absence', dependence: 'dependent → dependence', residence: 'resident → residence', persistence: 'persistent → persistence',

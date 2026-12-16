@@ -1,0 +1,27 @@
+{
+ "id": "BLEND-2 (game-half map lines for grammar g2-11, g2-12, g2-14, g4-8; inline tap highlight in the stage)",
+ "reviewer": "independent (did not build it): session_011aBuQqRSLkTiZtmf5vcdfs, seat REV4",
+ "date": "2026-12-16",
+ "kind": "stage piece",
+ "files": [
+  "v2/app/games/half.js",
+  "v2/tests/half.js",
+  "v2/app/stage/pv.js (findall inline: it.mark / faFix)",
+  "v2/app/stage/pv.css (.fainw.on, .fainl.fix)"
+ ],
+ "verdict": "Needs work (one line: g4-8 opens a game for another skill); everything else Pass",
+ "wrong": [],
+ "checked": [
+  "node v2/tests/half.js: OK 8, FAILS 0 (run 2026-12-16 by REV4).",
+  "grammar/g2-12 and grammar/g4-8 play to Done at 1366 (3 stars) and 390 with misses (2 stars), 0 fails.",
+  "g2-11 (GRAM.L02.11) -> Switch Yard G1 'A Flock of Words' (also GRAM.L02.11): collective nouns, same skill. Right.",
+  "g2-12 (GRAM.L02.12) -> O12 'The Owner's Mark' (skill GRAM.L02.12): same skill. Right; the kit's handoff fail is gone.",
+  "g2-14 (lesson code GRAM.L02.13, 'find the action verb') -> N4 'Action Words 3' (op find, also GRAM.L02.13): same skill. Right (the page key g2-14 carries code L02.13 because g2-13 is MECH.L02.01; not a mistake).",
+  "tests/half.js: opens(l, code) reads `also` the same way SWBANK.rung() does; a mapped rung is no longer reported as waiting; g1-math and g1-words are now listed for 'no game' (list only). Right.",
+  "Inline tap: every grammar T() ask (60 kinds) and the ws-unit note ask checked: asks that mark wrong words ('written wrong', 'are wrong', 'N mistakes') strike through; asks to find a part ('Tap every word of the subject', 'need a capital', 'need a mark', 'should be plural') highlight in yellow. A word that needs a capital or a mark is not struck out (it stays, it is fixed), so the split is right. Looked at both looks (highlight yellow with an underline bar; fix red with a line through)."
+ ],
+ "change": [
+  "g4-8 ('I can spell plural nouns: -s, -es, -ies and -ves', Level 4) opens 'One or Many' (P1), a Level 1-2 line that only asks whether a noun is one or many: it never makes him spell a plural, so the game half does not practice today's skill (PROMPT-V4 section 4: 'the game for the same skill'). The `also: GRAM.L04.08` on P1 (switch-yard bank, seat 3G) and the program map make it so. Until the Switch Yard has a plural-spelling line (-es, -ies, -ves), take g4-8 out of HALF.map and drop GRAM.L04.08 from P1's also, so g4-8 shows 'Coming soon'; tell 3G (the same holds for GRAM.L05.12 on P1, and check GRAM.L03.14).",
+  "Small: the strike-or-highlight choice reads the ask's words when it.mark is not set; set it.mark: 'fix' in gr-unit's error asks (and ws-unit's note) so a reworded ask can never flip the look."
+ ]
+}

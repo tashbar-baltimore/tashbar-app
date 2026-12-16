@@ -4,7 +4,7 @@
    New rule: before ed or ing: one short vowel + one consonant? Double the consonant (tap, tapped). Silent e? Drop it (save, saving).
    Anything else? Just add (jump, jumped). Builds on: Unit 10 (suffixes). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws16', skill: 'I can add ed and ing the right way.', teams: 'ing|ed|sk|mp',
+id: 'g4-ws16', skill: 'I can add ed and ing the right way.', builds: 'Unit 10: suffixes', teams: 'ing|ed|sk|mp',
 say: { tapped: 'tap + p + ed (double the p)', ripped: 'rip + p + ed (double the p)', skipping: 'skip + p + ing (double the p)', hopping: 'hop + p + ing (double the p)',
  tasted: 'taste, drop the e, + ed', saving: 'save, drop the e, + ing', baking: 'bake, drop the e, + ing', smiled: 'smile, drop the e, + ed',
  jumped: 'jump + ed', rested: 'rest + ed', melting: 'melt + ing', asked: 'ask + ed' },

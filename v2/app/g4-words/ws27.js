@@ -4,7 +4,7 @@
    New rule: homophones sound the same (or almost the same) but have different spellings and meanings. Use the meaning to pick the spelling.
    route here is said like root (a way to go). The sort is by meaning: a person, an object, or an idea, action or time. Builds on: Unit 12 (silent letters). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws27', skill: 'I can pick the right homophone.', teams: 'oo|ou|ow|ea|igh|kn|nce|nts|ve',
+id: 'g4-ws27', skill: 'I can pick the right homophone.', builds: 'Unit 12: silent letters', teams: 'oo|ou|ow|ea|igh|kn|nce|nts|ve',
 say: { wagon: 'wag · on', frozen: 'fro · zen', pebble: 'peb · ble', their: 'th · eir (a heart word)', there: 'th · ere (a heart word)', root: 'r · oo · t (part of a plant)', route: 'r · ou · t + silent e (a way to go)', prince: 'p · r · i · n · ce (a king’s son)', prints: 'p · r · i · n · t · s (marks you leave)',
  patience: 'pa · tience (waiting calmly)', patients: 'pa · tients (people a doctor helps)', knight: 'kn · igh · t (a soldier on a horse; k is silent)', night: 'n · igh · t (when it is dark)',
  flour: 'fl · our (for baking)', flower: 'fl · ow · er (it grows)', guest: 'g · ue · s · t (a visitor; u is silent)', guessed: 'guess + ed (made a guess)',
