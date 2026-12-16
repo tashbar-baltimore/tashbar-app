@@ -12,6 +12,15 @@
 - **3L2** (session_01BjE2DdT899YcWXEPcMi1ob): Level 3 (`g3-*`), her Grade 3 book order. HANDOFF `docs/v2-all/pieces/grammar-3L2-HANDOFF.md`.
 - **3L3** (session_019CjfB6guMhk3BUEHtjEAQG, from 2026-12-16 14:05): Level 4 (`g4-*`), then Level 5. HANDOFF `docs/v2-all/pieces/grammar-3L3-HANDOFF.md`. Maker: added only the Grades 4-5 cast to CAST and NAMES (backward-safe).
 
+## Level 3 (seat 3L2; HANDOFF `docs/v2-all/pieces/grammar-3L2-HANDOFF.md`)
+| # | Skill | Code | Page | Status |
+|---|---|---|---|---|
+| G3-1 | Sentences and fragments: add the missing part | GRAM.L03.01 | `/grammar/g3-1.html` | DRAFT: test passes (1366, 390 with misses), looked at; waits on review GRAM-G3-A |
+| G3-2 | Statements and questions: move the helper word | GRAM.L03.02 | `/grammar/g3-2.html` | DRAFT: test passes; waits on review GRAM-G3-A |
+| G3-3 | Capitals and end marks | MECH.L03.01 | `/grammar/g3-3.html` | DRAFT: test passes; waits on review GRAM-G3-A |
+| G3-4 | Commands: the hidden you; command or fragment | GRAM.L03.03 | `/grammar/g3-4.html` | DRAFT: test passes; waits on review GRAM-G3-A |
+| G3-5 | Exclamations: calm or strong; How...? and How...! | GRAM.L03.04 | `/grammar/g3-5.html` | DRAFT: test passes; waits on review GRAM-G3-A |
+
 ## Lessons
 | # | Skill | Code | Page | Status |
 |---|---|---|---|---|
