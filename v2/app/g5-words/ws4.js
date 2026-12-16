@@ -4,8 +4,8 @@
    sword has a silent w. Builds on: Grade 4 Unit 9. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws4', skill: 'I can spell ar, air and or sounds.', teams: 'ear|are|oar|our|ore|ar|or|ch|sh|rc|ce|ge',
-say: { heart: 'h · ear · t (ear says /ar/ here)', swear: 's · w · ear (ear says /air/ here)', sword: 's · or · d (w is silent)', source: 's · our · ce (our says /or/, c says /s/)', course: 'c · our · se (our says /or/)',
- coarse: 'c · oar · se (oar says /or/)', aboard: 'a · board (oar says /or/)', scarce: 's · c · are · ce (are says /air/; this one is said /skairs/)', squares: 's · qu · are · s', force: 'f · or · ce (c says /s/)', barge: 'b · ar · ge (g says /j/)',
+say: { fare: 'f · are (are says /air/)', flare: 'f · l · are (are says /air/)', swore: 's · w · ore (ore says /or/)', bruise: 'b · r · ui · s · e (ui says /oo/)', view: 'v · iew (says /yoo/)', bear: 'b · ear (ear says /air/)', wear: 'w · ear (ear says /air/)', four: 'f · our (our says /or/)', heart: 'h · ear · t (ear says /ar/ here)', swear: 's · w · ear (ear says /air/ here)', sword: 's · or · d (w is silent)', source: 's · our · ce (our says /or/, c says /s/)', course: 'c · our · se (our says /or/)',
+ coarse: 'c · oar · se (oar says /or/)', aboard: 'a · board (oar says /or/)', scarce: 's · c · ar · ce (ar says /air/ here; ce says /s/)', squares: 's · qu · are · s', force: 'f · or · ce (c says /s/)', barge: 'b · ar · ge (g says /j/)',
  soothe: 's · oo · th · e', prove: 'p · r · o · v · e (o says /oo/)', uproar: 'up · roar' },
 groups: [
  { bin: '/ar/ as in car', tap: '/ar/, as in car', words: ['heart', 'chart', 'starch', 'barge', 'marsh', 'harsh'] },
@@ -13,8 +13,8 @@ groups: [
  { bin: '/or/ as in for', tap: '/or/, as in for', words: ['aboard', 'swore', 'scorn', 'source', 'thorn', 'force', 'coarse', 'course', 'sword'] }
 ],
 SENT: {
- heart: 'Learn the poem by ___.', chart: 'Mark your reading on the ___.', starch: 'Potatoes have a lot of ___.', barge: 'A long ___ carried coal down the river.', marsh: 'Frogs live in the wet ___.', harsh: 'Don’t use ___ words.',
- swear: 'We never ___. Our words are holy.', squares: 'A chessboard has 64 ___.', fare: 'Pay the bus ___ when you get on.', scarce: 'Water was ___ in the desert.', flare: 'The sailors lit a ___ for help.',
+ heart: 'Learn the poem by ___.', chart: 'Mark your reading on the ___.', starch: 'Potatoes have a lot of ___.', barge: 'A long ___ carried coal down the river.', marsh: 'Frogs live in the wet ___.', harsh: 'The desert sun was ___ and hot.',
+ swear: 'Don’t ___ or use bad words.', squares: 'A chessboard has 64 ___.', fare: 'Pay the bus ___ when you get on.', scarce: 'Water was ___ in the desert.', flare: 'The sailors lit a ___ for help.',
  aboard: 'All ___! The train is leaving.', swore: 'He ___ he would never tell a lie again.', scorn: 'Don’t ___ a friend who makes a mistake.', source: 'The ___ of the river is a spring.', thorn: 'A rose has a sharp ___.', force: 'Don’t ___ the door open.', coarse: 'Sandpaper feels ___.', course: 'Of ___ I will help!', sword: 'The knight held a ___.'
 },
 CLUE: { barge: 'a flat boat for heavy loads', marsh: 'soft, wet land', scarce: 'hard to find', flare: 'a bright light used as a signal', scorn: 'to look down on', coarse: 'rough to touch', source: 'where something comes from', fare: 'the price of a ride' },

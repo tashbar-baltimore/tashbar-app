@@ -11,7 +11,7 @@ say: { pickle: 'pick · le', doctor: 'doc · tor', dollar: 'dol · lar', trainer
 groups: [
  { bin: 'double letter + le', tap: 'a double letter', words: ['pebble', 'cuddle', 'bubble', 'puddle', 'apple'] },
  { bin: 'ck + le', tap: 'ck before le', words: ['freckle', 'tickle', 'pickle'] },
- { bin: 'no double, no ck', tap: 'no double and no ck', words: ['trouble', 'marble', 'candle', 'table'] }
+ { bin: 'no double, no ck', tap: 'no double and no ck', tapSay: 'Tap words with no double and no ck.', words: ['trouble', 'marble', 'candle', 'table'] }
 ],
 SENT: {
  pickle: 'I want a ___ with my sandwich.',
