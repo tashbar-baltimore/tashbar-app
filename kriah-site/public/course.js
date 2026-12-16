@@ -25,6 +25,9 @@ const RULES = {   // the reading rules, in a boy's words (what the General says)
 };
 const KATAN = new Set(['כָּל','חָכְמָה']);
 const BAD = /יה|אל(?![א-ת])|^אֵל|שד[י]/;   // never make a holy name by chance in a made-up beat
+/* never a made-up word that sounds like something rude in English, Hebrew or Yiddish (checked on each beat and on the whole word) */
+const RUDE = /^(pee|pi|pis|pish|piss|poo|poop|pu|kak|ka-?ka|kaki|drek|dreck|shit|sheet|shmuk|shmok|putz|potz|pots|koos|kus|kos|fak|fuk|fook|dik|deek|dick|sex|seks|tuch|tooch|toosh|zib|zeeb|nawt-?zee|na-?tzee|dam|damn|dawm|hel|ass|as|azz|bum|but|butt)$/;
+const rude = say => { const w = String(say).toLowerCase().replace(/[^a-z' -]/g,''); return RUDE.test(w.replace(/[-' ]/g,'')) || w.split(/[-' ]+/).some(x=>RUDE.test(x)); };
 
 /* ---------- what a written word asks of a reader ---------- */
 const isLet = ch => ch >= 'א' && ch <= 'ת';
@@ -203,7 +206,7 @@ const sofOf = c => SOF[c] || c;
 function made(K, seed, want){   // a pool of made-up beats and short made-up words he can read, the new thing first
   const R = rng(seed), lets = LETTERS.filter(c=>K.has(c) && !'ךםןףץ'.includes(c)), ends = LETTERS.filter(c=>K.has(c) && !'אהעוי'.includes(c) && (c.length===1||c==='שׁ'||c==='שׂ'));
   const vows = VOWELS.filter(v=>K.has(v)).concat(K.has('cholamvav')?['cholamvav']:[]), out=[], seen=new Set();
-  const add = it => { if(!it || seen.has(it.show) || BAD.test(it.show.replace(/[^א-ת]/g,'')) || !can(it.show, K)) return; seen.add(it.show); out.push(it); };
+  const add = it => { if(!it || seen.has(it.show) || BAD.test(it.show.replace(/[^א-ת]/g,'')) || rude(it.say) || !can(it.show, K)) return; seen.add(it.show); out.push(it); };
   const pick = a => a[Math.floor(R()*a.length)];
   for(let k=0;k<400 && out.length<60;k++){
     const ruled = rulePattern(want, K, R, lets, vows, pick); if(ruled){ add(ruled); if(R()<.7) continue; }
@@ -256,8 +259,12 @@ function lesson(i, S, day){
   out.review = review(S, K0, R, s.ear||i===3 ? 0 : 5);
   if(s.ear){ const xs = shuffle(EAR[s.ear], R); out.kind='ear'; out.ido=[xs[0]]; out.wedo=xs.slice(1,3); out.youdo=xs.slice(3,8); out.check=xs.slice(8,10).concat(xs.slice(3,4)); out.words=[]; return out; }
   if(s.phrase!=null){ const p = PHRASES[s.phrase], m = MORE[s.phrase]; out.kind='phrase';
-    out.ido=[p]; out.wedo=p.parts.map(x=>wordOf(x)||{show:x, say:'', kind:'part'}); out.youdo=[p, m, p];
-    out.words = WORDS.filter(w=>p.show.includes(w.show)||m.show.includes(w.show)).slice(0,4); out.check=[p, m]; return out; }
+    // each word of the line with its own sound (the line's show and say have the same number of words)
+    const each = q => { const ws = q.show.split(/\s+/), ss = q.say.split(/\s+/); return ws.map((w,j)=>wordOf(w)||{show:w, say:ss[j]||'', kind:'part'}); };
+    const P = each(p), M = each(m), partOf = x => { const ws = x.split(/\s+/), k = p.show.split(/\s+/).indexOf(ws[0]); return {show:x, say:P.slice(k, k+ws.length).map(w=>w.say).join(' '), kind:'part'}; };
+    out.ido=[p]; out.wedo=p.parts.map(partOf); out.youdo=uniq([p].concat(shuffle(P.concat(M), R).slice(0,4), [m, p]));
+    out.words = WORDS.filter(w=>p.show.includes(w.show)||m.show.includes(w.show)).slice(0,4);
+    out.check=uniq([p, m].concat(shuffle(P.concat(M).filter(w=>w.say), R).slice(0,3))); return out; }
   if(s.check){ out.kind='check'; const unitWords = shuffle(WORDS.filter(w=>can(w.show,K) && !can(w.show, knownBefore(firstOfUnit(s.u)))), R),
       older = shuffle(WORDS.filter(w=>can(w.show,K)), R), pool = made(K, seed, null);
     out.ido=[]; out.wedo=[]; out.youdo=uniq(unitWords.slice(0,6).concat(pool.slice(0,8-Math.min(6,unitWords.length)), older.slice(0,2))).slice(0,10);
