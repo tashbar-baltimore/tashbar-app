@@ -1,0 +1,23 @@
+{
+ "id": "CASE-1-FIX (The Case Files 2.0, re-review of review 1 fixes)",
+ "reviewer": "independent (did not build it or make the fixes): session_01RmCu9rb9hRMJGVfU21fVTS, seat 2G2",
+ "date": "2026-12-16",
+ "kind": "game",
+ "scores": { "look": 3, "correctness": 5, "excitement": 3, "fun": 3, "feel": 4 },
+ "verdict": "Needs work (G8: every score must be 5). The comma rule is now one rule, the WHY card shows a caret for a missing mark, and the case strip is on screen; the look and the story on the play screen still fall short.",
+ "wrong": [],
+ "checked": [
+  "node v2/tests/case.js: 5 OK, 0 FAIL (bank 21 levels, 536 documents; M1 at 1366 24 documents with 2 misses; Q1, X1, F1 at 390).",
+  "Every bank change of 7514b62 read by hand (13 documents: M25, M211, M212, M225, C12, C17, C125, W12, Z10, Z16, Z120, A222, F118): commas added in both the shown and the fixed copy, keys unchanged, A222 'The four horses' barn', F118 'The council requests a reply by Friday.' (formal): all right.",
+  "Scanned every fixed copy in the bank for a short opener with no comma (On/In/At/After/Before/Last/Every/Later/Early/When/If/Because ...): none left; K1's mistakes and C1/Z1's fixed copies now agree.",
+  "Played K1 myself at 1366, 0 page errors: a missed 'Because the hall was locked we waited outside.' shows THE NOTE with a red caret after 'locked' (no strike) and FIXED 'locked,'; the strip shows '0 of 7 clues' and 'Town Hall'."
+ ],
+ "change": [
+  "Look (G5) and story: Reb Tzvi is still only a hat behind the document panel (center of the street at 1366), so the guide who gives the case is never seen while he plays; move him to the side of the street, clear of the panel, until GAME-E4-1's painted people come. The street's windows and doors are still flat code-drawn rectangles.",
+  "Excitement (G3): the strip stays at '0 of 7 clues' for the whole chapter, so nothing on screen changes from document to document except the lantern bar; let each right document add something to the case (a pin on the board, a piece of the note, a footprint found) so he sees the case grow every few documents, not once a chapter.",
+  "Feel: on a 'fix' document whose mistake is a missing mark, the order 'The glowing word is wrong. Stamp its fix.' tells him the word is wrong ('opened' in 'When the doors opened we went in.'); say 'Something is missing after the glowing word. Stamp the fix.' (or 'Stamp the right way to write it.'). Also F118's reason 'Requests, a reply by Friday: polite and exact.' reads oddly: 'It requests a reply by Friday: polite and exact. Formal.'"
+ ],
+ "not_checked": [
+  "Sound (G4), G6 5-minute random tapping, chapters other than K1 and the test's M1, Q1, X1, F1 played on screen."
+ ]
+}

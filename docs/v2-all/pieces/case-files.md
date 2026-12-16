@@ -71,3 +71,6 @@ The 3 changes that matter most:
 - Small: A222 is now "The four horses' barn"; F118 is now "The council requests a reply by Friday." (plainly formal).
 - **Bug found by the test (it failed before these fixes too):** a missed document's "new one of the same rule" could be a document already later in the run, so he saw it twice. The re-ask now picks only a document the run does not hold.
 - The bank now differs from 1.0's GCF_BANK in these 13 documents (2.0 only).
+
+## Re-review (2G2, 2026-12-16): Needs work (`docs/v2-gallery/reviews/case-files-rev-2g2.json`)
+Look 3, correctness 5, excitement 3, fun 3, feel 4; no wrong keys (the 13 changed documents read by hand; no fixed copy left with a short opener and no comma). Working: one comma rule, the caret for a missing mark, the case strip. Next: (1) Reb Tzvi is still only a hat behind the panel: move him clear of it; (2) let each right document add to the case on screen (the strip sits at "0 of 7 clues" all chapter); (3) "The glowing word is wrong" on a missing-mark fix: "Something is missing after the glowing word"; F118's reason wording.
