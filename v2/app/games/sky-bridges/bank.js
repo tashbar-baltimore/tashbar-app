@@ -99,6 +99,11 @@ window.SKYBANK = {
      question shows: "7 + ? = 10") */
   item: function (lv, i) { var d = BY[lv] && items(lv)[i]; return d ? { lv: lv, i: i, op: opOf(lv, d), a: d[0], b: d[1] } : null; },
   /* THE JUDGE: the only place that holds the rule */
+  /* a "Who's right?" or "Pick the beam" turn: the right length and k near misses (the 1.0 Game Duel's misses), shuffled, so its place
+     gives nothing away; THE JUDGE still decides the one he taps */
+  choices: function (lv, i, k) { var d = BY[lv] && items(lv)[i], x = d ? G.duel(lv, d) : null, a = d ? G.answer(lv, d) : null; if (!x || a == null) return null;
+    var o = x.o.slice(0, Math.max(1, (k || 3) - 1)).concat([String(a)]);
+    for (var j = o.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = o[j]; o[j] = o[r]; o[r] = t; } return o; },
   judge: function (lv, i, sent) { var d = BY[lv] && items(lv)[i], a = d ? G.answer(lv, d) : null; if (a == null) return { ok: false, right: '' };
     return { ok: norm(sent) !== '' && norm(sent) === String(a), right: String(a) }; }
 };

@@ -10,7 +10,7 @@
    /pics/game-tex-plaster.webp /pics/game-tex-rooftile.webp /pics/game-tex-water.webp /pics/game-tex-goldstone.webp
    /pics/ycb-cloud-1.webp /pics/ycb-cloud-2.webp /pics/ycb-cloud-3.webp /pics/ycb-cloud-4.webp /pics/game-cloudsea-1.webp /pics/game-cloudsea-2.webp
    /pics/game-falls-2.webp /pics/game-tex-brick.webp
-   /models/game-pine-2.glb /models/game-peak-snow-2.glb /models/game-boy.glb /models/game-guide.glb /models/game-lantern-2.glb
+   /models/game-pine-2.glb /models/game-peak-snow-2.glb /models/game-lantern-2.glb
    /models/game-house-2.glb /models/game-gate-2.glb /models/game-crystal.glb /models/game-eagle.glb /models/game-rock-2.glb */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
@@ -60,7 +60,7 @@ export async function createSky(canvas) {
   /* ---------- the shared models ---------- */
   const gl = new GLTFLoader(), MODELS = {};
   const load = u => new Promise(res => gl.load('/models/' + u + '.glb', g => res(g.scene), undefined, () => res(null)));
-  await Promise.all(['game-pine-2', 'game-peak-snow-2', 'game-boy', 'game-guide', 'game-lantern-2', 'game-house-2', 'game-gate-2', 'game-crystal', 'game-eagle', 'game-rock-2'].map(async n => { MODELS[n] = await load(n); }));
+  await Promise.all(['game-pine-2', 'game-peak-snow-2', 'game-lantern-2', 'game-house-2', 'game-gate-2', 'game-crystal', 'game-eagle', 'game-rock-2'].map(async n => { MODELS[n] = await load(n); }));
   /* a model at height h (its own proportions kept) */
   function model(n, h, shadow) { const src = MODELS[n]; if (!src) return new THREE.Group(); const o = src.clone(true);
     const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3()); o.scale.setScalar(h / Math.max(0.01, sz.y));
@@ -126,7 +126,7 @@ export async function createSky(canvas) {
   const SETTINGS = ['house', 'mill', 'well', 'gate', 'lamps', 'house', 'well', 'mill', 'gate', 'lamps'];
   function startRoad() {
     while (road.children.length) road.remove(road.children[0]);
-    bridges.length = 0; islands = []; edge = 0; far = null; gap = null; islN = 0;
+    bridges.length = 0; spans.length = 0; islands = []; edge = 0; far = null; gap = null; islN = 0;
     const home = island(11, 4.4, 1); home.position.set(-5.5, 0, 0); road.add(home); islands.push(home); landmark(home, 'house', rnd(2));
     edge = 0; boyX = -1.6; guideX = -4.2; cartX = -0.9; road.add(cart);
   }
@@ -142,11 +142,76 @@ export async function createSky(canvas) {
   cart.position.z = -1.55;
 
   /* the boy, Reb Ezra the bridge master, and the villagers who follow the road */
-  const boy = model('game-boy', 1.5), guide = model('game-guide', 1.75);
+  /* ---------- the people: rounded, painted-toy figures with faces, built here and moved by a rig (walk, think, cheer, oops, shrug, point).
+     Every figure faces +z; parts: body (the hips), head, armL/armR (shoulders), legL/legR (hips) ---------- */
+  const SM = {}; const sm = (c, r) => SM[c + ':' + (r || 0.7)] || (SM[c + ':' + (r || 0.7)] = new THREE.MeshStandardMaterial({ color: c, roughness: r || 0.7 }));
+  const SKIN = 0xf1c6a2, SKIN2 = 0xe7b08a;
+  const cap = (r, l, c) => mesh(new THREE.CapsuleGeometry(r, l, 6, 12), sm(c));
+  const ball = (r, c, w, h) => mesh(new THREE.SphereGeometry(r, 20, 14, 0, w || Math.PI * 2, 0, h || Math.PI), sm(c));
+  function face(head, R, o) {   /* eyes with a shine, brows, a nose, cheeks, a smile (and an open "oh!" mouth for a fall) */
+    const f = new THREE.Group(); head.add(f);
+    [-1, 1].forEach(s => { const e = ball(R * 0.13, 0x1d1a1a); e.scale.set(0.85, 1.15, 0.6); e.position.set(s * R * 0.36, R * 0.1, R * 0.9); f.add(e);
+      const hl = mesh(new THREE.SphereGeometry(R * 0.045, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff })); hl.position.set(s * R * 0.36 + R * 0.04, R * 0.16, R * 0.98); f.add(hl);
+      const br = mesh(new THREE.BoxGeometry(R * 0.26, R * 0.05, R * 0.05), sm(o.hair || 0x3a2416)); br.position.set(s * R * 0.37, R * 0.36, R * 0.9); br.rotation.z = -s * 0.12; f.add(br); f.userData['br' + s] = br;
+      const ck = mesh(new THREE.CircleGeometry(R * 0.13, 14), new THREE.MeshBasicMaterial({ color: 0xf08a7a, transparent: true, opacity: 0.45, depthWrite: false })); ck.position.set(s * R * 0.55, -R * 0.12, R * 0.84); ck.rotation.y = s * 0.55; f.add(ck); });
+    const no = ball(R * 0.1, SKIN2); no.position.set(0, -R * 0.05, R * 1.0); f.add(no);
+    const sm1 = mesh(new THREE.TorusGeometry(R * 0.2, R * 0.035, 6, 16, Math.PI), sm(0x7a2f28)); sm1.rotation.z = Math.PI; sm1.position.set(0, -R * 0.22, R * 0.93); f.add(sm1);
+    const oh = ball(R * 0.1, 0x5a1f1a); oh.scale.set(1, 1.3, 0.5); oh.position.set(0, -R * 0.33, R * 0.92); oh.visible = false; f.add(oh);
+    return { smile: sm1, oh, f };
+  }
+  function person(o) {
+    const H = o.h || 1.5, k = H / 1.5, root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+    const hip = 0.52 * k; body.position.y = hip;
+    const legL = new THREE.Group(), legR = new THREE.Group();
+    [[legL, 1], [legR, -1]].forEach(([g, s]) => { g.position.set(s * 0.085 * k, 0, 0); body.add(g);
+      const l = cap(0.075 * k, 0.3 * k, o.pants); l.position.y = -0.22 * k; g.add(l);
+      const sh = ball(0.085 * k, o.shoes || 0x2b211c); sh.scale.set(1, 0.6, 1.5); sh.position.set(0, -0.47 * k, 0.04 * k); g.add(sh); });
+    const coat = o.coat;
+    const tor = coat ? mesh(new THREE.CylinderGeometry(0.17 * k, 0.27 * k, 0.72 * k, 18), sm(coat, 0.8)) : cap(0.17 * k, 0.2 * k, o.shirt);
+    tor.position.y = coat ? 0.18 * k : 0.22 * k; body.add(tor);
+    if (!coat) { const b = mesh(new THREE.CylinderGeometry(0.172 * k, 0.172 * k, 0.07 * k, 18), sm(o.pants)); b.position.y = 0.03 * k; body.add(b);
+      [-1, 1].forEach(s => { for (let j = 0; j < 2; j++) { const tz = mesh(new THREE.CylinderGeometry(0.008 * k, 0.008 * k, 0.24 * k, 4), sm(0xf8f6ee)); tz.position.set(s * (0.16 + j * 0.02) * k, -0.1 * k, (j ? 0.03 : -0.02) * k); body.add(tz); } }); }
+    else { const col = mesh(new THREE.CylinderGeometry(0.09 * k, 0.12 * k, 0.08 * k, 14), sm(0xf8f6ee)); col.position.y = 0.55 * k; body.add(col); }
+    const sy = (coat ? 0.48 : 0.4) * k, armL = new THREE.Group(), armR = new THREE.Group();
+    [[armL, 1], [armR, -1]].forEach(([g, s]) => { g.position.set(s * (coat ? 0.22 : 0.2) * k, sy, 0); body.add(g);
+      const a = cap(0.055 * k, 0.24 * k, coat || o.shirt); a.position.y = -0.16 * k; g.add(a);
+      const hd = ball(0.055 * k, SKIN); hd.position.y = -0.36 * k; g.add(hd); });
+    const head = new THREE.Group(); head.position.y = sy + 0.05 * k; body.add(head);
+    const R = (coat ? 0.19 : 0.23) * k, hs = ball(R, SKIN); hs.position.y = R; head.add(hs);
+    [-1, 1].forEach(s => { const e = ball(R * 0.22, SKIN2); e.position.set(s * R * 0.95, R, 0); head.add(e); });
+    const hair = ball(R * 1.06, o.hair || 0x3a2416, Math.PI * 2, Math.PI * 0.55); hair.position.y = R; hair.rotation.x = -0.35; head.add(hair);
+    const F = face(hs, R, o); hs.userData.face = F;
+    if (o.hat) { const br = mesh(new THREE.CylinderGeometry(R * 1.55, R * 1.55, 0.03 * k, 24), sm(0x16161a, 0.5)); br.position.y = R * 1.75; head.add(br);
+      const cr = mesh(new THREE.CylinderGeometry(R * 0.95, R * 1.0, R * 0.8, 24), sm(0x16161a, 0.5)); cr.position.y = R * 2.15; head.add(cr);
+      const bd = ball(R * 0.75, 0xeeeae2, Math.PI * 2, Math.PI); bd.scale.set(1.05, 1.2, 0.7); bd.position.set(0, R * 0.15, R * 0.5); head.add(bd); F.smile.position.y += R * 0.02; F.smile.position.z += R * 0.12;
+      [-1, 1].forEach(s => { const g = mesh(new THREE.TorusGeometry(R * 0.2, R * 0.025, 6, 16), sm(0x8a6a3a, 0.4)); g.position.set(s * R * 0.36, R * 1.1, R * 0.98); hs.parent.add(g); }); }
+    else { const kp = ball(R * 0.62, o.kippah || 0x23366e, Math.PI * 2, Math.PI * 0.3); kp.position.y = R * 1.42; kp.rotation.x = -0.25; head.add(kp); }
+    root.userData.rig = { body, head, armL, armR, legL, legR, F, k, hip, a: { lx: 0, rx: 0, lz: 0, rz: 0, hx: 0, hz: 0, hy: 0, bx: 0 } };
+    root.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = false; } });
+    return root;
+  }
+  /* the rig: each mood sets target angles, and the figure eases to them (no snapping); a walk swings arms and legs */
+  function pose(F, mood, t, dt, ph) {
+    const g = F.userData.rig, a = g.a, T = { lx: 0, rx: 0, lz: 0.08, rz: -0.08, hx: 0, hz: 0, hy: 0, bx: 0 }; let bob = 0, legs = 0;
+    if (mood === 'walk') { const s = Math.sin(ph); legs = s * 0.65; T.lx = -s * 0.6; T.rx = s * 0.6; T.bx = 0.08; bob = Math.abs(Math.cos(ph)) * 0.05; }
+    else if (mood === 'cheer') { T.lz = 2.7; T.rz = -2.7; T.hx = -0.2; bob = Math.abs(Math.sin(t * 9)) * 0.22; }
+    else if (mood === 'oops') { T.lx = -2.5; T.rx = -2.5; T.lz = 0.9; T.rz = -0.9; T.hx = 0.25; T.hy = Math.sin(t * 13) * 0.35; T.bx = 0.15; }
+    else if (mood === 'shrug') { T.lz = 0.9; T.rz = -0.9; T.lx = -0.6; T.rx = -0.6; T.hz = Math.sin(t * 3) * 0.15; }
+    else if (mood === 'think') { T.rx = -2.3; T.rz = 0.55; T.hz = 0.14; T.hx = -0.08; T.lz = 0.12; legs = Math.max(0, Math.sin(t * 5)) * 0.12; }
+    else if (mood === 'point') { T.rx = -1.45; T.rz = -0.35; T.hx = Math.sin(t * 5) * 0.1; T.hy = -0.3; }
+    else { T.lz = 0.1 + Math.sin(t * 1.7) * 0.04; T.rz = -0.1 - Math.sin(t * 1.7) * 0.04; T.hy = Math.sin(t * 0.6) * 0.25; T.hz = Math.sin(t * 0.9) * 0.05; }
+    const e = Math.min(1, dt * 11); for (const n in T) a[n] += (T[n] - a[n]) * e;
+    g.armL.rotation.set(a.lx, 0, a.lz); g.armR.rotation.set(a.rx, 0, a.rz);
+    g.legL.rotation.x = mood === 'think' ? 0 : legs; g.legR.rotation.x = mood === 'think' ? -legs : -legs;
+    g.head.rotation.set(a.hx, a.hy, a.hz); g.body.rotation.x = a.bx;
+    const br = mood === 'walk' ? 0 : Math.sin(t * 2.2) * 0.012; g.body.scale.set(1 - br, 1 + br, 1 - br);
+    g.body.position.y = g.hip + bob;
+    g.F.smile.visible = mood !== 'oops'; g.F.oh.visible = mood === 'oops';
+    return bob;
+  }
+  const boy = person({ shirt: 0x5f8a3e, pants: 0x2c3140, hair: 0x2a1a10, kippah: 0x2b4a9a }), guide = person({ h: 1.8, coat: 0x1c1c22, pants: 0x1c1c22, hair: 0xe9e5dc, hat: true });
   scene.add(boy); scene.add(guide);
-  const parts = o => { const p = {}; o.traverse(m => { if (m.name) p[m.name] = m; }); return p; };
-  const boyP = parts(boy), guideP = parts(guide);
-  let boyX = -1.6, guideX = -4.2, cartX = -0.9, walk = null, cheer = 0, talk = 0, shiver = 0;
+  let boyX = -1.6, guideX = -4.2, cartX = -0.9, walk = null, cheer = 0, talk = 0, shiver = 0, oops = 0, shrug = 0, waiting = false, hop = 0;
 
   /* ---------- a new gap. Its width comes from a range, never from the answer; for a whole the card shows (7 + ? = 10, 11 − 8, 24 ÷ 6)
      the plank size is the whole's, so the part he knows already lies there as a stub ---------- */
@@ -199,7 +264,8 @@ export async function createSky(canvas) {
   function beamOf(n, colour, u, hidden) {
     const g = new THREE.Group(), gap01 = u > 0.12 ? 0.1 : u > 0.06 ? 0.05 : 0;
     for (let j = 0; j < n; j++) { const c = colour(j), m = mesh(plankG, goldBeams && c !== RED ? pm[c].clone() : pm[c]); if (goldBeams && c !== RED) { m.material.metalness = 0.5; m.material.roughness = 0.3; }
-      m.scale.x = Math.max(0.02, u * (1 - gap01)); m.position.x = (j + 0.5) * u; m.visible = !hidden; g.add(m); }
+      m.scale.x = Math.max(0.02, u * (1 - gap01)); m.position.x = (j + 0.5) * u; m.visible = !hidden; m.userData.plank = true;
+      if (u > 0.12) { m.rotation.y = (Math.random() - 0.5) * 0.06; m.position.y = (Math.random() - 0.5) * 0.03; m.scale.z = 0.94 + Math.random() * 0.1; } g.add(m); }
     g.userData.n = n; g.userData.u = u; return g;
   }
   /* the colour of plank j of what he typed (v), knowing THE JUDGE's answer (r) */
@@ -224,6 +290,27 @@ export async function createSky(canvas) {
   function showExtra(x0, n, u) { while (hollow.children.length) hollow.remove(hollow.children[0]);
     const gs = new THREE.Sprite(glowMat.clone()); gs.material.color.set(0xff3a2a); gs.scale.set(n * u + 1.4, 1.8, 1); gs.position.set(x0 + n * u / 2, 0.1, 0.9); hollow.add(gs); hollow.userData.t = 0; }
   const bridges = [];   /* beams laid: rails and lamps follow the gear */
+  /* a laid span hangs like a real rope bridge: it drops in, sags, bounces and settles; the boy, the guide and the cart walk on the curve */
+  const spans = [], ropeBind = new THREE.MeshStandardMaterial({ color: 0xcdb48a, roughness: 1 });
+  function sagAt(sp, x) { const u = (x - sp.x0) / sp.len; return u <= 0 || u >= 1 ? 0 : -sp.amp * Math.sin(Math.PI * u); }
+  function deckY(x) { for (let i = spans.length - 1; i >= 0; i--) { const sp = spans[i]; if (x > sp.x0 && x < sp.x0 + sp.len) return sagAt(sp, x); } return 0; }
+  function ropeAlong(parent, x0, len, y, z, r, m) { const pts = []; for (let i = 0; i <= 24; i++) pts.push(new THREE.Vector3(x0 + len * i / 24, y, z));
+    const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, r, 5, false), o = new THREE.Mesh(geo, m); o.castShadow = false; parent.add(o);
+    return { o, geo, base: Float32Array.from(geo.attributes.position.array) }; }
+  function hang(groups, x0, len) {
+    const sp = { x0, len, S: Math.min(0.36, 0.045 * len + 0.04), amp: 0, k: 0, items: [], ropes: [], own: [] };
+    groups.forEach(g => g && g.children.forEach(c => { if (c.isMesh || c.isGroup || c.isSprite) sp.items.push({ o: c, bx: g.position.x + c.position.x, by: c.position.y, plank: !!c.userData.plank }); }));
+    [-0.8, 0.8].forEach(z => { sp.ropes.push(ropeAlong(road, x0, len, 0.13, z, 0.045, ropeBind));
+      [x0 - 0.15, x0 + len + 0.15].forEach(x => { const p = mesh(new THREE.CylinderGeometry(0.07, 0.09, 0.7, 8), planks); p.position.set(x, 0.2, z); road.add(p); sp.own.push(p); sp.items.push({ o: p, bx: x, by: 0.2, post: true }); }); });
+    sp.ropes.forEach(r => sp.own.push(r.o));
+    spans.push(sp); while (spans.length > 8) { const o = spans.shift(); o.own.forEach(m => { road.remove(m); if (m.geometry) m.geometry.dispose(); }); } return sp; }
+  function stepSpans(dt) {
+    spans.forEach(sp => { const on = boyX > sp.x0 && boyX < sp.x0 + sp.len; if (sp.k > 2.6 && !on && sp.still) return;
+      sp.k += dt; sp.amp = sp.S * (1 - Math.exp(-3.2 * sp.k) * Math.cos(15 * sp.k)) + (on && walk ? 0.05 * Math.sin(Math.PI * (boyX - sp.x0) / sp.len) : 0);
+      sp.still = sp.k > 2.6 && !on;
+      sp.items.forEach(it => { if (it.post) return; it.o.position.y = it.by + sagAt(sp, it.bx); if (it.plank) it.o.rotation.z = -sp.amp * Math.PI / sp.len * Math.cos(Math.PI * (it.bx - sp.x0) / sp.len); });
+      sp.ropes.forEach(r => { const a = r.geo.attributes.position; for (let i = 0; i < a.count; i++) a.array[i * 3 + 1] = r.base[i * 3 + 1] + sagAt(sp, r.base[i * 3]); a.needsUpdate = true; }); }); }
+  let hitStop = 0, shake = 0;
 
   /* ---------- building: the count, then land, tip and fall, or stick out ---------- */
   let job = null, countSpeed = 1, ticker = null;
@@ -315,7 +402,9 @@ export async function createSky(canvas) {
     walk = { k: 0, x0: boyX, x1, onDone, g0: guideX }; shot('cross'); }
   function loop(now) {
     requestAnimationFrame(loop);
-    const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now; t += dt;
+    const raw = Math.min((now - last) / 1000, 0.25), dt = Math.min(raw, 0.05); last = now;
+    if (hitStop > 0) { hitStop -= raw; renderer.render(scene, camera); return; }   /* the landing freezes for a beat: you feel it hit */
+    t += dt; stepSpans(dt);
     /* the far landing slides out of the haze into place */
     if (far && slideT < 1) { slideT = Math.min(1, slideT + raw * 1.6); const e = ease(slideT); far.position.x = farX + 4 * (1 - e); far.position.y = -1.5 * (1 - e); }
     if (far && gust > 0 && slideT >= 1 && !(gap && gap.beam)) { far.position.y = Math.sin(t * 2.1) * 0.22; far.rotation.z = Math.sin(t * 1.4) * 0.02; }
@@ -327,30 +416,35 @@ export async function createSky(canvas) {
       if (job.k >= job.dur + 0.12) {
         const J = job; job = null;
         if (J.res === 'land') { SND.thunk(); emit(DU, gap.x0 + gap.w, 0.1, 0.5, 18, 2, 1); emit(GL, gap.x0 + gap.w / 2, 0.4, 0.5, 40, 3, 3);
-          bridges.push(J.g); if (gap.stubG) bridges.push(gap.stubG); railsFor(J.g, J.x0, J.n * J.u); J.onDone('land'); }
-        else if (J.res === 'short') { const miss = Math.round((J.need - J.n * J.u) / J.u); showHollow(J.x0 + J.n * J.u, miss, J.u, j => J.colour(J.n + j) === RED ? GOLD : J.colour(J.n + j)); fallJob = { g: J.g, k: 0 }; SND.fall(); J.onDone('short'); }
-        else { const extra = Math.round((J.n * J.u - J.need) / J.u); showExtra(J.x0 + J.need, extra, J.u); J.g.rotation.z = 0.0; SND.thunk(); J.onDone('long'); }
+          bridges.push(J.g); if (gap.stubG) bridges.push(gap.stubG); railsFor(J.g, J.x0, J.n * J.u); hang([J.g, gap.stubG], gap.x0, gap.w);
+          hitStop = 0.09; shake = 0.28; hop = 0.6; J.onDone('land'); }
+        else if (J.res === 'short') { const miss = Math.round((J.need - J.n * J.u) / J.u); showHollow(J.x0 + J.n * J.u, miss, J.u, j => J.colour(J.n + j) === RED ? GOLD : J.colour(J.n + j)); fallJob = { g: J.g, k: 0 }; SND.fall(); oops = 1.7; shake = 0.12; J.onDone('short'); }
+        else { const extra = Math.round((J.n * J.u - J.need) / J.u); showExtra(J.x0 + J.need, extra, J.u); J.g.rotation.z = 0.0; SND.thunk(); shrug = 1.5; shake = 0.15; J.onDone('long'); }
       }
     } else if (job && job.kind === 'zero') {
       job.k += raw; const e = ease(job.k / 0.9); if (far) { far.position.x = farX - gap.w * e; }
-      if (job.k > 1) { const J = job; job = null; farX -= gap.w; gap.w = 0; SND.thunk(); emit(DU, gap.x0, 0.1, 0.5, 20, 2, 1);
+      if (job.k > 1) { const J = job; job = null; farX -= gap.w; gap.w = 0; SND.thunk(); shake = 0.25; if (!J.v) hop = 0.6; emit(DU, gap.x0, 0.1, 0.5, 20, 2, 1);
         if (J.v > 0) {   /* the answer was 0: no plank was needed, so every plank he typed is extra, laid red over the far island */
           const n = Math.min(J.v, 14), u = 0.55, g = beamOf(n, () => RED, u); g.position.set(gap.x0, 0.02, 0); road.add(g); gap.beam = g; showExtra(gap.x0, n, u); }
         J.onDone(J.v === 0 ? 'land' : 'long'); }
     }
     /* a short beam tips over its end and falls into the cloud */
     if (fallJob) { fallJob.k += dt; const g = fallJob.g; g.rotation.z = -Math.min(1.3, fallJob.k * fallJob.k * 2.2); g.position.y = -Math.max(0, fallJob.k - 0.35) * Math.max(0, fallJob.k - 0.35) * 18;
+      if (fallJob.k > 0.5 && !fallJob.boom) { fallJob.boom = true; shake = 0.4; }
       if (fallJob.k > 1.6) { road.remove(g); if (gap && gap.beam === g) gap.beam = null; fallJob = null; } }
     if (hollow.children.length) { hollow.userData.t += dt; const pulse = 0.65 + 0.35 * Math.sin(hollow.userData.t * 5); hollow.children.forEach(c => { if (c.isSprite) c.material.opacity = 0.75 * pulse; else if (c.material && c.material.opacity < 1 && !c.isLineSegments) c.material.opacity = 0.2 + 0.18 * pulse; }); }
     /* the walk across */
     if (walk) { walk.k += raw / (Math.max(1.1, (walk.x1 - walk.x0) / 5.5)); const e = ease(walk.k); boyX = walk.x0 + (walk.x1 - walk.x0) * e; guideX = walk.g0 + (walk.x1 - 2.6 - walk.g0) * ease(walk.k - 0.15);
       cartX = boyX + 0.75; shot('cross');
       if (walk.k >= 1.15) { const W = walk; walk = null; arrive(); W.onDone && W.onDone(); } }
-    boy.position.set(boyX, walk ? Math.abs(Math.sin(t * 12)) * 0.08 : cheer > 0 ? Math.abs(Math.sin(t * 9)) * 0.22 : 0, 0.2); boy.rotation.y = walk ? Math.PI / 2 : 0.45 + (shiver > 0 ? Math.sin(t * 50) * 0.05 : 0);
-    guide.position.set(guideX, 0, -0.6); guide.rotation.y = walk ? Math.PI / 2 : 0.6;
-    cart.position.x = cartX; cwheels.forEach(w => w.rotation.y = -cartX / 0.33);
-    if (boyP.armL && boyP.armR) { const c = cheer > 0; boyP.armL.rotation.z = c ? 2.6 : 0.05 + Math.sin(t * 1.6) * 0.03; boyP.armR.rotation.z = c ? -2.6 : -0.05 - Math.sin(t * 1.6) * 0.03; }
-    if (guideP.armR) guideP.armR.rotation.z = talk > 0 ? -1.2 - Math.sin(t * 6) * 0.3 : -0.08;
+    const ph = t * 11, bm = walk ? 'walk' : cheer > 0 ? 'cheer' : oops > 0 ? 'oops' : shrug > 0 ? 'shrug' : waiting ? 'think' : 'idle';
+    pose(boy, bm, t, dt, ph); pose(guide, walk && walk.k > 0.15 && walk.k < 1.12 ? 'walk' : talk > 0 ? 'point' : 'idle', t + 1.3, dt, ph + 1.2);
+    hop = Math.max(0, hop - dt * 2.6); const hy = Math.sin(Math.min(1, hop / 0.6) * Math.PI) * 0.5 * (hop > 0 ? 1 : 0);
+    boy.position.set(boyX + (oops > 0 ? -Math.min(0.5, (1.6 - oops) * 1.2) : 0), deckY(boyX) + hy, 0.2);
+    boy.rotation.y += ((walk ? Math.PI / 2 : bm === 'think' ? 0.75 : 0.45) - boy.rotation.y) * Math.min(1, dt * 8) + (shiver > 0 ? Math.sin(t * 50) * 0.05 : 0);
+    guide.position.set(guideX, deckY(guideX), -0.6); guide.rotation.y += ((walk && walk.k < 1.12 ? Math.PI / 2 : 0.6) - guide.rotation.y) * Math.min(1, dt * 6);
+    cart.position.x = cartX; cart.position.y = deckY(cartX); cwheels.forEach(w => w.rotation.y = -cartX / 0.33);
+    oops = Math.max(0, oops - dt); shrug = Math.max(0, shrug - dt);
     cheer = Math.max(0, cheer - dt); talk = Math.max(0, talk - dt); shiver = Math.max(0, shiver - dt);
     /* the crystal over the gap bobs and turns; taken, it flies to the boy */
     if (crystal.visible) { const c = crystal.userData; if (c.take) { c.k += dt * 1.6; crystal.position.lerp(new THREE.Vector3(boyX, 1.6, 0.4), Math.min(1, dt * 6)); crystal.scale.multiplyScalar(0.97); if (c.k > 1) { crystal.visible = false; crystal.scale.setScalar(crystal.userData.s0 || 1); } }
@@ -377,10 +471,13 @@ export async function createSky(canvas) {
     for (let i = grows.length - 1; i >= 0; i--) { const g = grows[i]; g.t += raw * 4; g.o.scale.copy(g.s).multiplyScalar(Math.max(0.001, ease(g.t))); if (g.t >= 1) grows.splice(i, 1); }
     if (eagle.visible) { const a = t * 0.5; eagle.position.set(boyX + 3 + Math.cos(a) * 7, 5 + Math.sin(t) * 0.6, -3 + Math.sin(a) * 4); eagle.rotation.y = -a; eagle.rotation.z = 0.3; }
     if (rainbow.material.opacity > 0 && rainbow.material.opacity < 0.55) rainbow.material.opacity += dt * 0.25;
-    walkers.forEach(w => { w.k += raw * w.v; w.o.position.x = w.x0 + w.k * 2.2; w.o.position.y = Math.abs(Math.sin(w.k * 6)) * 0.06; if (far && w.o.position.x > far.position.x - 1 + w.end) { w.o.position.x = far.position.x - 1 + w.end; w.o.rotation.y = 0.2; } });
+    walkers.forEach(w => { w.k += raw * w.v; let x = w.x0 + Math.max(0, w.k) * 2.2, done = false; if (far && x > far.position.x - 1 + w.end) { x = far.position.x - 1 + w.end; done = true; }
+      w.o.position.x = x; w.o.position.y = deckY(x); w.o.rotation.y += ((done ? 0.3 : Math.PI / 2) - w.o.rotation.y) * Math.min(1, dt * 5); pose(w.o, done ? 'cheer' : w.k > 0 ? 'walk' : 'idle', t + w.x0, dt, w.k * 6 * 1.8 + w.x0); });
     stepPool(DU, dt, 1); stepPool(GL, dt, 4); stepPool(CR, dt, -0.3);
     cam.pos.lerp(cam.tp, Math.min(1, raw * 2.2)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.6));
-    camera.position.copy(cam.pos); camera.lookAt(cam.look); sky.position.copy(camera.position);
+    camera.position.copy(cam.pos); camera.lookAt(cam.look);
+    if (shake > 0.002) { camera.position.x += (Math.random() - 0.5) * shake; camera.position.y += (Math.random() - 0.5) * shake; shake *= Math.exp(-dt * 9); }
+    sky.position.copy(camera.position);
     seaG.position.x = camera.position.x * 0.9;
     back.position.x = camera.position.x * 0.6;
     renderer.render(scene, camera);
@@ -422,14 +519,15 @@ export async function createSky(canvas) {
     crystalNext(on) { wantCrystal = on; },
     grab() { if (!crystal.visible || crystal.userData.take || crystal.userData.lose) return false; crystal.userData.take = true; crystal.userData.k = 0; emit(CR, crystal.position.x, crystal.position.y, 0.2, 30, 3, 3); SND.chime(); return true; },
     lose() { if (!crystal.visible) return; crystal.userData.lose = true; crystal.userData.k = 0; },
-    cheer() { cheer = 1.4; }, talk() { talk = 2.2; },
+    cheer() { cheer = 1.4; }, talk() { talk = 2.2; }, wait(on) { waiting = !!on; },
     upgrades(u) { railsOn = !!u.rails; lampsOn = !!u.lamps; countSpeed = u.fast ? 1.7 : 1; eagle.visible = !!u.eagle; goldBeams = !!u.gold; },
     /* the finale: the market's lamps light, one for each crystal; the villagers cross his road; a rainbow over the Great Gap */
     finale(nLamps) {
       lamps.forEach((l, i) => setTimeout(() => { l.visible = i < Math.max(1, nLamps); if (l.visible) SND.chime(); }, 300 + i * 260));
       rainbow.position.set(far ? far.position.x - 8 : boyX, -6, -14); rainbow.material.opacity = 0.01;
-      const who = ['game-guide', 'game-boy', 'game-guide', 'game-boy', 'game-boy'];
-      who.forEach((n, i) => { const o = model(n, n === 'game-boy' ? 1.3 : 1.7); o.rotation.y = Math.PI / 2; o.position.set(boyX - 14 - i * 2.2, 0, 0.2 - (i % 2) * 0.9); scene.add(o); walkers.push({ o, x0: o.position.x, k: -i * 0.25, v: 1.2, end: 3 + i * 1.3 }); });
+      const who = [{ h: 1.8, coat: 0x2a2630, pants: 0x1c1c22, hair: 0x5a4030, hat: true }, { shirt: 0x3b6fc4, pants: 0x2c3140, kippah: 0x1d2a55 }, { h: 1.75, coat: 0x23262e, pants: 0x1c1c22, hair: 0x9a8a7a, hat: true },
+        { shirt: 0xe08a2e, pants: 0x3a3226, hair: 0xb07a3a, kippah: 0x2b4a9a }, { h: 1.25, shirt: 0x7a4ab0, pants: 0x2c3140, hair: 0x2a1a10, kippah: 0x6a2a2a }];
+      who.forEach((n, i) => { const o = person(n); o.rotation.y = Math.PI / 2; o.position.set(boyX - 14 - i * 2.2, 0, 0.2 - (i % 2) * 0.9); scene.add(o); walkers.push({ o, x0: o.position.x, k: -i * 0.25, v: 1.2, end: 3 + i * 1.3 }); });
       emit(GL, boyX, 1, 0.5, 120, 6, 6); cheer = 3;
     },
     sounds(s) { Object.assign(SND, s); },
