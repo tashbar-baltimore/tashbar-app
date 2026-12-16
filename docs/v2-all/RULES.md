@@ -1,0 +1,70 @@
+# THE 2.0 RULES: one page (HoS 2026-12-16: "Definitely do that right away")
+
+Every 2.0 builder follows this page. Where an older document (LESSON-STAGE.md, STANDARD.md, the master prompts, a builder prompt) says something different for 2.0, **this page wins**. Those documents still explain *how* (the stage, the research, the review format); this page says *what must be true*.
+
+There are two kinds of rules:
+- **NEVER BEND:** always true, no exceptions, no one can excuse them.
+- **AIM FOR:** the target for every lesson. A lesson may fall short only with a written reason that the independent reviewer accepts. The HoS sees every exception on the Core Program page.
+
+## NEVER BEND
+1. **Every answer is right.** Each question has exactly one right answer, and its "why" is true. Wrong rhymes, two answers that fit one blank, or a false rule in an explanation are never allowed.
+2. **The picture and family rules.**
+   - Boys and men only. Life is modest, normal and frum. Food is kosher.
+   - No other religions' symbols. Never write the Divine Name.
+   - No text inside pictures. Real maps and historical documents are the one exception.
+   - Pictures come only from `art/`, never drawn in code. Each is catalogued.
+   - A picture that breaks a rule goes to the lesson's creator first (`docs/HANDOFF-PICS.md`, "Exceptions").
+3. **The teaching order.** Every lesson has all of these, in this order:
+   1. Its "I can ..." skill, naming the lesson it builds on.
+   2. A review of an earlier lesson.
+   3. Teach (I do).
+   4. Together (we do), with a "Who's right?".
+   5. Practice (you do), from easy to hard.
+   6. Mixed review.
+   7. The check.
+4. **Every mistake teaches.** A wrong answer says why in kid words, then gives a fresh question. It never says only "try again".
+5. **The check is honest.**
+   - It gives no hints and no right or wrong while he answers.
+   - He passes with all but one right.
+   - A fail shows what slipped and gives a new set.
+6. **Money comes only from the server's rules.** It pays only for a first-try right answer in learning and practice. There is never money on staff screens.
+7. **Every tap makes him think.**
+   - No busy work.
+   - No question he can answer by looks alone.
+   - No task repeated just to fill a count.
+8. **Plain words.** Every line is read aloud as the weakest reader in the grade would read it, then fixed. Instructions are 8 words or fewer in Grades K-3.
+9. **An independent review before anything is called done.** Someone who did not build it does it, in the same batch, never "later":
+   - checks every answer;
+   - scores the teaching, the words and the appeal;
+   - accepts or rejects any AIM FOR exceptions.
+
+   A lesson is not done until it passes with no score below 3. When lessons share a lesson maker (like the spelling unit maker), the maker is reviewed once, and each unit's data and screens are reviewed per batch of up to 5.
+10. **No real student names or data** anywhere.
+
+## AIM FOR (a shortfall needs a written reason the reviewer accepts)
+| Target | Number |
+|---|---|
+| Review of an earlier lesson | 2-3 questions |
+| Teach (I do) | 3 or more screens, with a real model and worked examples |
+| Together (we do) | 4 or more questions, hints shrinking |
+| Practice | 12 or more questions in 3 levels (Kindergarten 8, Grades 6-8 15) |
+| One big hands-on moment | 5 or more steps, where a wrong move shows its real result. Some skills have no natural build; then a harder practice set is better than a made-up one. |
+| Mixed review | 4 or more questions |
+| Pictures | Every screen has a picture or something he acts on (word tiles, a sound box, a model). Scene art comes from the subject's world kit; one story picture per lesson at least. |
+| The look | Like Khan Academy Kids: the middle of the screen is something he acts on, with few big words. It depends on art arriving, so it does not block a lesson that meets everything else. |
+| Something that grows | The grower on screen |
+| Walk away with | Something he made, and one thing to do at home |
+| Length | 15-20 minutes |
+
+**How an exception works.**
+1. The builder adds a line to `docs/v2-all/program/exceptions.json`:
+   `{"g3-math/div2": {"big hands-on moment": {"why": "...", "accepted": false}}}`
+2. The independent reviewer sets `"accepted": true` (or false, with a short reason) in the same batch.
+3. The rules check (`audit.py`) then counts that target as met. The Core Program page shows "exception: <why>".
+
+A NEVER BEND rule has no exceptions. The checker never accepts one, even if someone writes one.
+
+## How it is checked
+- **Automatically:** `audit.py` (LAUNCH-PROMPT.md 4b). It plays each lesson and shows MEETS THE RULES or FAILS on the Core Program page. A part that is missing entirely breaks NEVER BEND 3. A part that is there but below its number misses an AIM FOR target.
+- **By the reviewer:** rules 1, 2, 7 and 8, the appeal, and the exceptions.
+- **Fix it once:** a problem in many lessons is fixed in the lesson maker or the stage. It is logged in `docs/v2-all/CHANGES.md`, and every lesson using it is checked again.

@@ -1,7 +1,7 @@
 /* v2/app/g5-words/ws12.js: Grade 5 Word Study, Unit 12 (Open syllables: vowel next to vowel, V/V). Code WS.G5.U12.
    SOURCE: Mrs. Khaver's Words Book 5, Unit 12: her skill and all 20 words (video poet riot piano diary radio ideas ruin diet patriot fluid rodeo cruel genuine casual trial fuel meteor diameter meander); review recent closet minus situation variety.
    New rule: when two vowels sit side by side but each says its own sound, split between them: ri · ot, po · et. They are not a team.
-   Sorted by the first of the two vowels. Builds on: Unit 11 (open syllables). Engine: ../g2-words/ws-unit.js. */
+   Sorted by the vowel pair. Builds on: Unit 11 (open syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws12', skill: 'I can split two vowels that are not a team.', teams: 'er|or|y',
 say: { video: 'vid · e · o', ideas: 'i · de · as', rodeo: 'ro · de · o', meteor: 'me · te · or', meander: 'me · an · der', poet: 'po · et',
@@ -9,13 +9,13 @@ say: { video: 'vid · e · o', ideas: 'i · de · as', rodeo: 'ro · de · o', m
  fluid: 'flu · id', ruin: 'ru · in', cruel: 'cru · el', genuine: 'gen · u · ine (ine says /in/)', casual: 'cas · u · al (s says /zh/)', fuel: 'fu · el',
  recent: 're · cent', closet: 'clos · et', minus: 'mi · nus', situation: 'sit · u · a · tion', variety: 'va · ri · e · ty', create: 'cre · ate', lion: 'li · on' },
 groups: [
- { bin: 'i + vowel', tap: 'i then another vowel', tapSay: 'Tap: i, then another vowel.', words: ['riot', 'diary', 'diet', 'trial', 'piano', 'radio', 'patriot', 'diameter'] },
- { bin: 'e or o + vowel', tap: 'e or o then another vowel', tapSay: 'Tap: e or o, then a vowel.', words: ['video', 'ideas', 'rodeo', 'meteor', 'meander', 'poet'] },
- { bin: 'u + vowel', tap: 'u then another vowel', tapSay: 'Tap: u, then another vowel.', words: ['fluid', 'ruin', 'cruel', 'genuine', 'casual', 'fuel'] }
+ { bin: 'ia, io, ie', tap: 'ia, io or ie', tapSay: 'Tap words with ia, io or ie.', words: ['riot', 'diary', 'diet', 'trial', 'piano', 'radio', 'patriot', 'diameter'] },
+ { bin: 'ea, eo, oe', tap: 'ea, eo or oe', tapSay: 'Tap words with ea, eo or oe.', words: ['video', 'ideas', 'rodeo', 'meteor', 'meander', 'poet'] },
+ { bin: 'ui, ue, ua', tap: 'ui, ue or ua', tapSay: 'Tap words with ui, ue or ua.', words: ['fluid', 'ruin', 'cruel', 'genuine', 'casual', 'fuel'] }
 ],
 SENT: {
  riot: 'The angry crowd started a ___.', diary: 'He writes in his ___ every night.', diet: 'Fruit is part of a healthy ___.', trial: 'The judge began the ___.', piano: 'Moshe plays the ___ at the simcha.', radio: 'Tatty heard the news on the ___.', patriot: 'A ___ loves his country.', diameter: 'The ___ goes across the middle of a circle.',
- video: 'We watched a ___ about bees.', ideas: 'Write down all your ___.', rodeo: 'Cowboys ride horses at a ___.', meteor: 'A ___ streaked across the night sky.', meander: 'The stream seems to ___ through the field.', poet: 'Dovid HaMelech was a great ___.',
+ video: 'We watched a ___ about bees.', ideas: 'Write down all your ___.', rodeo: 'Cowboys ride horses at a ___.', meteor: 'A shooting star is also called a ___.', meander: 'The stream seems to ___ through the field.', poet: 'Dovid HaMelech was a great ___.',
  fluid: 'Water is a ___.', ruin: 'Rain will ___ the picnic.', cruel: 'It is ___ to tease a cat.', genuine: 'This ring is real, ___ gold.', casual: 'Wear ___ clothes on the trip.', fuel: 'The truck needs more ___.'
 },
 CLUE: { patriot: 'someone who loves his country', meander: 'to wander, winding back and forth', fluid: 'something that flows, like water', genuine: 'real, not fake', diameter: 'a line across a circle through its center', casual: 'relaxed, not fancy' },
@@ -23,15 +23,15 @@ RHY: [ ['riot', ['quiet', 'diet'], ['ride', 'fluid']], ['trial', ['dial', 'vial'
 warm: [ ['recent', 'This is my most recent test.'], ['closet', 'Hang your coat in the closet.'] ],
 review: [ ['minus', 'Nine minus four is five.'], ['situation', 'Stay calm in a hard situation.'] ],
 heart: [ ['variety', 'The store has a variety of fruit.'], ['create', 'Let’s create a new game.'], ['lion', 'A lion roars.'] ],
-sortSay: 'Sort by the first of the two vowels.', sortHint: 'Find the two vowels side by side.',
+sortSay: 'Sort by the two vowels side by side.', sortHint: 'Find the two vowels side by side.',
 hook: { label: 'The radio', title: 'The ranger spoke on his <em>radio</em>.', pic: '/pics/core-c45-b2-ch8-wide.webp', alt: 'A ranger arrives with his radio while a search dog greets a boy',
  lines: ['ra · di · o. Clap it: three parts!', 'The i and the o sit side by side.', 'But each one says its own sound. Split them!'] },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">The angry crowd started a ___.</p>', opts: ['riot (one part)', 'ri · ot'], right: 1, n: 'io',
  why: '<b>ri · ot</b>: i says its name, then o says its own sound.', pay: 'ri · ot!' },
 teach: [
- { label: 'i + o', title: 'Watch me spell <em>patriot</em>.', parts: ['pa', 'tri', 'ot'], notes: ['First part: <b>pa</b>. Open, long a.', 'Next: <b>tri</b>. i says its name.', 'Last: <b>ot</b>. The o starts its own part.'], end: 'pa · tri · ot: patriot.' },
+ { label: 'i + o', title: 'Watch me spell <em>patriot</em>.', parts: ['pa', 'tri', 'ot'], notes: ['First part: <b>pa</b>. Open, long a.', 'Next: <b>tri</b>. Here i says /ee/.', 'Last: <b>ot</b>. The o starts its own part.'], end: 'pa · tri · ot: patriot.' },
  { label: 'e + o', title: 'Now <em>meteor</em>.', parts: ['me', 'te', 'or'], notes: ['<b>me</b>: long e.', '<b>te</b>: long e again.', '<b>or</b>: the o starts its own part.'], end: 'me · te · or: meteor.' },
- { label: 'u + e', title: 'Now <em>cruel</em>.', parts: ['cru', 'el'], notes: ['<b>cru</b>: u says /oo/.', '<b>el</b>: the e says its own sound.'], end: 'cru · el: cruel.' }
+ { label: 'u + e: cruel', title: 'Now <em>cruel</em>.', parts: ['cru', 'el'], notes: ['<b>cru</b>: u says /oo/.', '<b>el</b>: the e says its own sound.'], end: 'cru · el: cruel.' }
 ],
 who: { kind: 'who', say: 'How do you spell "diet"? Who’s right?', show: '<p class="spsent">Fruit is part of a healthy ___.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'diet' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'dyet' } ], right: 0,

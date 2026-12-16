@@ -4,19 +4,19 @@
    If that is not a real word, split AFTER the consonant: pan · ic. Then the first part is closed and its vowel is short. Builds on: Unit 10 (closed syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws11', skill: 'I can spell words with open syllables.', teams: 'or|er|ar|y',
-say: { minus: 'mi · nus (open: long i)', loser: 'lo · ser (open: o says /oo/, s says /z/)', humor: 'hu · mor (open: long u)', recent: 're · cent (open: long e, c says /s/)', student: 'stu · dent (open: long u)', equal: 'e · qual (open: long e, qu)', profile: 'pro · file (open: long o; file has silent e)', local: 'lo · cal (open: long o)', vacant: 'va · cant (open: long a)', decent: 'de · cent (open: long e, c says /s/)', legal: 'le · gal (open: long e)', smoky: 'smo · ky (open: long o; y says /ee/)', tyrant: 'ty · rant (open: y says long i)',
+say: { minus: 'mi · nus (open: long i)', loser: 'lo · ser (open: o says /oo/, like lose; s says /z/)', humor: 'hu · mor (open: long u)', recent: 're · cent (open: long e, c says /s/)', student: 'stu · dent (open: long u)', equal: 'e · qual (open: long e, qu)', profile: 'pro · file (open: long o; file has silent e)', local: 'lo · cal (open: long o)', vacant: 'va · cant (open: long a)', decent: 'de · cent (open: long e, c says /s/)', legal: 'le · gal (open: long e)', smoky: 'smo · ky (open: long o; y says /ee/)', tyrant: 'ty · rant (open: y says long i)',
  closet: 'clos · et (closed: short o, s says /z/)', comet: 'com · et (closed: short o)', punish: 'pun · ish (closed: short u)', cavern: 'cav · ern (closed: short a)', shiver: 'shiv · er (closed: short i)', linen: 'lin · en (closed: short i)', panic: 'pan · ic (closed: short a)',
  valley: 'val · ley', fifteen: 'fif · teen', culture: 'cul · ture', fatigue: 'fa · tigue (gue at the end, like league)', fugitive: 'fu · gi · tive', league: 'league (gue at the end, like fatigue)' },
 groups: [
- { bin: 'open: long first vowel', tap: 'a long first vowel', tapSay: 'Tap words with a long first vowel.', words: ['minus', 'loser', 'humor', 'recent', 'student', 'equal', 'profile', 'local', 'vacant', 'decent', 'legal', 'smoky', 'tyrant'] },
- { bin: 'closed: short first vowel', tap: 'a short first vowel', tapSay: 'Tap words with a short first vowel.', words: ['closet', 'comet', 'punish', 'cavern', 'shiver', 'linen', 'panic'] }
+ { bin: 'open: first part ends in a vowel', tap: 'an open first part', tapSay: 'Tap words with an open first part.', words: ['minus', 'loser', 'humor', 'recent', 'student', 'equal', 'profile', 'local', 'vacant', 'decent', 'legal', 'smoky', 'tyrant'] },
+ { bin: 'closed: first part ends in a consonant', tap: 'a closed first part', tapSay: 'Tap words with a closed first part.', words: ['closet', 'comet', 'punish', 'cavern', 'shiver', 'linen', 'panic'] }
 ],
 SENT: {
  minus: 'Nine ___ four is five.', loser: 'A good sport is never a sore ___.', humor: 'Zeidy tells stories with a lot of ___.', recent: 'This is my most ___ test.', student: 'Every ___ needs a pencil.', equal: 'Cut the cake into ___ parts.', profile: 'This photo shows his face in ___, from the side.', local: 'We shop at the ___ grocery.', vacant: 'Nobody lives in the ___ house.', decent: 'He got a ___ mark, not a great one.', legal: 'It is not ___ to park there.', smoky: 'The room got ___ from the grill.', tyrant: 'Pharaoh was a cruel ___.',
  closet: 'Hang your coat in the ___.', comet: 'A ___ has a long, bright tail.', punish: 'Rebbi does not like to ___ anyone.', cavern: 'Bats live in the dark ___.', shiver: 'The cold made me ___.', linen: 'Mommy set out the white ___ tablecloth.', panic: 'Stay calm and don’t ___.'
 },
 CLUE: { vacant: 'empty, with no one in it', tyrant: 'a cruel ruler', cavern: 'a big cave', humor: 'what makes something funny', equal: 'the same amount', comet: 'an icy ball with a tail in space', fatigue: 'being very tired' },
-RHY: [ ['panic', ['manic', 'organic'], ['picnic', 'comet']], ['shiver', ['river', 'giver'], ['silver', 'minus']], ['local', ['vocal', 'focal'], ['legal', 'linen']], ['legal', ['regal', 'eagle'], ['label', 'punish']], ['equal', ['sequel', 'prequel'], ['equip', 'closet']] ],
+RHY: [ ['panic', ['manic', 'Titanic'], ['picnic', 'comet']], ['shiver', ['river', 'giver'], ['silver', 'minus']], ['local', ['vocal', 'focal'], ['legal', 'linen']], ['legal', ['regal', 'eagle'], ['label', 'punish']], ['equal', ['sequel', 'prequel'], ['equip', 'closet']] ],
 warm: [ ['valley', 'We hiked down into the valley.'], ['fifteen', 'He is fifteen years old.'] ],
 review: [ ['culture', 'Every land has its own culture.'], ['fugitive', 'The fugitive ran from the police.'] ],
 heart: [ ['fatigue', 'After the long hike I felt fatigue.'], ['league', 'Our team won the league.'] ],

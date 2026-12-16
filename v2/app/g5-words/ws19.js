@@ -1,0 +1,47 @@
+/* v2/app/g5-words/ws19.js: Grade 5 Word Study, Unit 19 (/cher/ and /zher/). Code WS.G5.U19.
+   SOURCE: Mrs. Khaver's Words Book 5, Unit 19: her skill and all 20 words (rancher searcher pressure future butcher measure pleasure mixture treasure feature pasture creature lecture gesture nature fracture moisture stretcher legislature azure); review contest desert entrance miniature disclosure.
+   New rule: /cher/ at the end is usually ture (nature, future). It is cher only when the base word ends in ch: ranch, rancher; search, searcher.
+   /zher/ at the end is sure (treasure); pressure is sure too, said /sher/. azure is zure. Builds on: Unit 15. Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g5-ws19', skill: 'I can spell /cher/ and /zher/ endings.', teams: 'ture|sure|zure|cher|tch|ea|ar|ur|oi|ss',
+say: { rancher: 'ranch + er', searcher: 'search + er', butcher: 'butch · er (learn this one)', stretcher: 'stretch + er (tch)',
+ future: 'fu · ture', mixture: 'mix · ture', feature: 'fea · ture', pasture: 'pas · ture', creature: 'crea · ture', lecture: 'lec · ture', gesture: 'ges · ture (g says /j/)', nature: 'na · ture', fracture: 'frac · ture', moisture: 'mois · ture', legislature: 'leg · is · la · ture',
+ pressure: 'pres · sure (sure says /sher/)', measure: 'mea · sure (ea says short e; sure says /zher/)', pleasure: 'plea · sure (ea says short e)', treasure: 'trea · sure (ea says short e)', azure: 'az · ure (zure says /zher/)',
+ contest: 'con · test', desert: 'des · ert', entrance: 'en · trance', miniature: 'min · i · a · ture', disclosure: 'dis · clo · sure', picture: 'pic · ture' },
+groups: [
+ { bin: 'cher', tap: 'cher at the end', tapSay: 'Tap words that end in cher.', words: ['rancher', 'searcher', 'butcher', 'stretcher'] },
+ { bin: 'ture', tap: 'ture at the end', tapSay: 'Tap words that end in ture.', words: ['future', 'mixture', 'feature', 'pasture', 'creature', 'lecture', 'gesture', 'nature', 'fracture', 'moisture', 'legislature'] },
+ { bin: 'sure or zure', tap: 'sure or zure at the end', tapSay: 'Tap words that end in sure or zure.', words: ['pressure', 'measure', 'pleasure', 'treasure', 'azure'] }
+],
+SENT: {
+ rancher: 'The ___ rode out to check his cows.', searcher: 'A ___ found the lost hiker.', butcher: 'We buy kosher meat from the ___.', stretcher: 'They carried him on a ___.',
+ future: 'He hopes to be a rebbi in the ___.', mixture: 'Stir the cake ___ well.', feature: 'His best ___ is his smile.', pasture: 'The cows graze in the ___.', creature: 'A turtle is a slow ___.', lecture: 'The professor gave a long ___.', gesture: 'He waved: a friendly ___.', nature: 'We took a ___ walk.', fracture: 'The X-ray showed a ___ in his arm.', moisture: 'The towel soaked up the ___.', legislature: 'The state ___ makes the laws.',
+ pressure: 'Check the air ___ in the tires.', measure: 'Use a ruler to ___ the line.', pleasure: 'It was a ___ to meet you.', treasure: 'The pirates buried the ___.', azure: 'The sky was a deep ___ blue.'
+},
+CLUE: { pasture: 'a grassy field where animals eat', gesture: 'a move of the hand that means something', azure: 'bright sky blue', legislature: 'the group that makes a state’s laws', fracture: 'a crack in a bone', moisture: 'a little wetness' },
+RHY: [ ['measure', ['treasure', 'pleasure'], ['major', 'butcher']], ['creature', ['teacher', 'feature'], ['crater', 'pasture']], ['pressure', ['fresher', 'refresher'], ['prayer', 'mixture']] ],
+warm: [ ['contest', 'Yossi won the contest.'], ['desert', 'Camels cross the desert.'] ],
+review: [ ['entrance', 'Meet me at the entrance.'], ['miniature', 'He built a miniature ship.'] ],
+heart: [ ['disclosure', 'The paper had a full disclosure.'], ['picture', 'Draw a picture of a cow.'] ],
+sortSay: 'Sort by the ending.', sortHint: 'cher, ture or sure? Look at the end.',
+hook: { label: 'The pasture', title: 'The cows graze in the <em>pasture</em>.', pic: '/pics/brown-white-cow-field.webp', alt: 'A brown and white cow standing in a green field',
+ lines: ['pas · ture: the end says /cher/.', 'At the end, /cher/ is usually <b>ture</b>.', 'Base word ends in ch? Then cher: rancher.'] },
+hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The cows graze in the ___.</p>', opts: ['paschur', 'pasture'], right: 1, n: 'ture',
+ why: 'pas · ture: /cher/ at the end is <b>ture</b>.', pay: 'pasture!' },
+teach: [
+ { label: 'ture', title: 'Watch me spell <em>creature</em>.', parts: ['crea', 'ture'], notes: ['First part: <b>crea</b>. ea says long e.', 'Last part: <b>ture</b>. It says /cher/.'], end: 'crea · ture: creature.' },
+ { label: 'cher', title: 'Now <em>searcher</em>.', parts: ['search', 'er'], notes: ['Base word: <b>search</b>. It ends in ch.', 'So just add <b>er</b>.'], end: 'search + er: searcher.' },
+ { label: 'sure', title: 'Now <em>treasure</em>.', parts: ['trea', 'sure'], notes: ['First part: <b>trea</b>. ea says short e.', 'Last part: <b>sure</b>. It says /zher/.'], end: 'trea · sure: treasure.' }
+],
+who: { kind: 'who', say: 'How do you spell "rancher"? Who’s right?', show: '<p class="spsent">The ___ rode out to check his cows.</p>',
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'rancher' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'ranture' } ], right: 0,
+ why: 'ranch + er: the base word ends in ch. <b>rancher</b>.', pay: 'Shmuli found ranch!', hint: 'What is the base word?' },
+we3: { w: 'nature', hint: 'na, then ture.' },
+par: { who: 'Yehuda', pic: '/pics/brown-white-cow-field.webp', alt: 'A cow in a field',
+ text: 'We visited a ranch. The ranchur showed us the pastur. A strange creeture ran by. It was a plesure to see it. We took pictures of nachure. I will remember it in the fucher.',
+ fix: [['ranchur', 'rancher'], ['pastur', 'pasture'], ['creeture', 'creature'], ['plesure', 'pleasure'], ['nachure', 'nature'], ['fucher', 'future']] },
+oops: { say: 'Avi spelled mixture as mixcher. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+ wrote: 'Stir the cake <b>mixcher</b> well.', opts: ['/cher/ at the end is usually ture.', 'mixture has a long i.', 'mixture ends with sure.'], right: 0, n: 'ture',
+ why: 'mix · ture: <b>mixture</b>.', pay: 'ture!', w: 'mixture' },
+done: { say: 'I can spell /cher/ and /zher/!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+});

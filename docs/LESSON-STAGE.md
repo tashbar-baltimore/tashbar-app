@@ -1,4 +1,7 @@
 # Lesson rules for every builder: full lessons on a "game feel" stage
+
+> **THE 2.0 RULES ARE ONE PAGE: `docs/v2-all/RULES.md` (HoS 2026-12-16).** It says what must be true (NEVER BEND and AIM FOR); where this document differs for 2.0, RULES.md wins.
+
 **HoS 2026-12-14. Binding on every lesson going to 2.0.**
 
 The HoS's words:

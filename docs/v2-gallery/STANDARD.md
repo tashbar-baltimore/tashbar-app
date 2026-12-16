@@ -1,4 +1,7 @@
 # What a Full Lesson Has (approved by the HoS 2026-12-14)
+
+> **THE 2.0 RULES ARE ONE PAGE: `docs/v2-all/RULES.md` (HoS 2026-12-16).** It says what must be true (NEVER BEND and AIM FOR); where this document differs for 2.0, RULES.md wins.
+
 Doc: https://claude.ai/artifact/3kMpEJgaExtjx2WcCRB6XU. Every 2.0 piece is scored against this; each piece's gallery page shows a review box.
 
 A full lesson keeps a boy learning 15-20 minutes and sends him away able to do something he could not do before. (Round 2 design and master prompt 5.3 still set order and variety; this sets how much is enough.)
