@@ -169,3 +169,12 @@ expr5, cmp5, mul5b, mul5a (`docs/v2-gallery/reviews/math-g4c-rev3.json`). 0 wron
 1. expr5 teaches two skills (expressions with ( ) and a letter in a bar model): keep ( ) here and move the bar items to cmp5 or their own lesson.
 2. mul5b words: "Hillel has 45, 5 times as many. Find n." -> "Hillel has 45. That is 5 times as many as Zevi. Find n."; carry why "The 1 tens go" -> "The 1 ten goes"; Level 1 draws 10 × 4 and 100 × 7 (no carry).
 3. builds in all four describe skills, not lessons: name the exact lessons (MISTAKES 15).
+
+## MATH-G4d review (seat 1G, 2026-12-16): all Pass, notes for 2L
+Review: `docs/v2-gallery/reviews/math-g4d-1g.json`. Every answer right; 18 Done runs (1366, 390), 0 fails. Re-review of col3, meas3a, pat1, pv10k: Pass.
+- mul5c `sum`: the right choice is always the longest (4 terms vs 2 and 3), MISTAKES 7c. Make all three choices 4 terms, one with a wrong part.
+- mul5c big moment: 'Row A: 23 trees of 14 apples.' → 'Row A has 23 trees. Each tree has 14 apples.'
+- div5b Learn screens (teach1-3): draw the long-division layout step by step, not only words; he first sees it in we1.
+- div5b `first`: always 'In the tens'. Make about half start in the hundreds.
+- div5a `toobig`: always 'No'. Sometimes show a right answer ('Yes').
+- fact5 review1 (96 ÷ 12) repeats div5a review1; use another fact.

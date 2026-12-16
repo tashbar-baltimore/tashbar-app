@@ -1,0 +1,180 @@
+{
+ "batch": "MATH-G4d (g4-math/mul5c, div5a, div5b, word5, fact5) + RE-REVIEW of MATH-G3 part 4 notes (g3-math col3, meas3a, pat1, pv10k)",
+ "reviewer": "independent (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Read every line of the five lesson files and the new pv.js kinds area2, qr and ldiv; worked every fixed answer and every generator by hand (four parts, remainders, long division place by place with zeros in the quotient, factor pairs, prime and composite lists); played all nine pages to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars): 18 ok, 0 fails.",
+ "lessons": {
+  "g4-math/mul5c": {
+   "reviewer": "independent (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 5,
+    "practice": 3,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (every answer right; lowest 3: practice, words)",
+   "answers": "Checked: hook 23 × 14 = 322, about 200 (20 × 10); review 20 × 40 = 800, 23 × 4 = 92; teach 200 + 30 + 80 + 12 = 322, 600 + 120 + 150 + 30 = 900 (36 × 25), estimate 40 × 30 = 1,200; we1 12 × 13 = 156; we2 21 × 13 = 273 (Dovid 203); we3 about 1,500; big rows 322, 480, 468, 990, 1,517; oops 34 × 12 = 408 (Dovid 300 + 8 = 308); mixed 2,400, 2,316 × 4 = 9,264, 4 × 9 = 36, 45 − 20 = 25. area2 asks the parts in the order a-tens × b-tens, a-ones × b-tens, a-tens × b-ones, a-ones × b-ones, the same order as every why. All right.",
+   "notes": [
+    "practice (3): in `sum` the right choice is always the longest (four terms against two and three): a boy can tap the longest (MISTAKES 7c). Make every choice four terms, one with a wrong part (e.g. 2 × 3 written as 2 + 3, or tens × tens without the zero).",
+    "words (3): big moment line 'Row A: 23 trees of 14 apples.' reads oddly; say 'Row A has 23 trees. Each tree has 14 apples.' The hook answer 'about 200' for 322 is a weak estimate (14 rounds down); fine with '(a bit more)', but teach3 then rounds 25 up to 30: say why each is rounded."
+   ]
+  },
+  "g4-math/div5a": {
+   "reviewer": "independent (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 5,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 5,
+   "verdict": "Pass (every answer right)",
+   "answers": "Checked: hook 47 ÷ 5 = 9 R 2; review 96 ÷ 12 = 8, 23 cookies to 4 = 5 each, 3 left; teach 2,400 ÷ 6 = 400; we1 39 ÷ 6 = 6 R 3; we2 30 ÷ 4 = 7 R 2 (Chaim 6 R 6); we3 350 ÷ 5 = 70; we4 61 ÷ 8 = 7 R 5; big 9 R 2, 9 R 4, 12 R 4, 7 R 1, 10 R 3; oops 50 ÷ 6 = 8 R 2; mixed 24 × 13 = 312, 3,500, 418 × 7 = 2,926, 121 ÷ 11 = 11. Generators: trio keeps 1 ≤ r < b; `check` decoy q × r + b never equals a (q ≥ 5, r < b); `zeros` why matches. All right.",
+   "notes": [
+    "skill (4): two skills in one line (remainders and dividing tens and hundreds); fine, but the hundreds part is light (3 items).",
+    "mistakes (4): `toobig` always has the same answer (the remainder is too big); add the case where the answer is right ('Yes') so he must check, not guess."
+   ]
+  },
+  "g4-math/div5b": {
+   "reviewer": "independent (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 5,
+    "teach": 3,
+    "together": 5,
+    "practice": 3,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass (every answer right; lowest 3: teach, practice)",
+   "answers": "Checked: hook 96 ÷ 4 = 24 (about 25); review 29 ÷ 4 = 7 R 1, 24 × 4 = 96; teach 96 ÷ 4 = 24, 258 ÷ 6 = 43, 618 ÷ 3 = 206; we1 84 ÷ 3 = 28; we2 812 ÷ 4 = 203 (23 × 4 = 92); we3 137 ÷ 5 = 27 R 2; we4 2,821 ÷ 7 = 403; big 24, 43, 206, 149, 1,218 ÷ 4 = 304 R 2; oops 927 ÷ 9 = 103; mixed 53 ÷ 6 = 8 R 5, 31 × 24 = 744, 5,600 ÷ 7 = 800, 1,209 × 8 = 9,672. ldiv: a first digit smaller than the divisor joins the next (no leading 0), a middle place that does not fit asks for 0 with a right why. `zero` always makes a 0 in the tens. All right.",
+   "notes": [
+    "teach (3): the three Learn screens show only '96 ÷ 4' and four lines of words; the long-division layout (the bracket, the digit over its place, the subtraction, the next digit down) is first seen in we1. Draw the layout on each Learn screen, step by step (VISUAL-SUPPORT: steps).",
+    "practice (3): `first` always answers 'In the tens' (the first digit is always smaller than the divisor): one tap learned, not thought. Make about half start in the hundreds (first digit ≥ divisor)."
+   ]
+  },
+  "g4-math/word5": {
+   "reviewer": "independent (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 5,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 5,
+    "walkaway": 5,
+    "pictures": 5,
+    "words": 5,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 5,
+   "verdict": "Pass (every answer right)",
+   "answers": "Checked: hook 26 ÷ 6 = 4 R 2 → 5 vans; review 38 ÷ 5 = 7 R 3, 85 ÷ 5 = 17; we1 34 ÷ 8 = 4 R 2 → 5 tables; we2 20 ÷ 6 = 3 R 2 → 3 tickets; we3 45 boys in rows of 7 → 3 in the short row; we4 50 ÷ 8 = 6 R 2 → 7 tables; big 52 ÷ 8 → 7 vans, 75 ÷ 6 → 12 full bags, 43 ÷ 9 → 7 bottles left, 61 ÷ 7 → 9 tables, 58 ÷ 9 → 6 tickets (all three choices different in each); oops 33 ÷ 4 → 9 cars; mixed 714 ÷ 7 = 102, 42 × 15 = 630, 27 ÷ 3 = 9, 4,200 ÷ 7 = 600. `draw` keeps r ≠ q and r ≠ q + 1, so the three choices differ. All right.",
+   "notes": [
+    "practice (4): 5 of the 12 ladder items are 'pick' (mean); fine for this skill, but Level 3 could ask him to type more (solve)."
+   ]
+  },
+  "g4-math/fact5": {
+   "reviewer": "independent (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 5,
+    "mixed": 5,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 5,
+    "words": 5,
+    "fit": 5,
+    "appeal": 5
+   },
+   "overall": 5,
+   "verdict": "Pass (every answer right)",
+   "answers": "Checked: hook 24 ÷ 5 = 4 R 4 (no); review 96 ÷ 12 = 8, 30 ÷ 4 = 7 R 2; teach 24: 1 × 24, 2 × 12, 3 × 8, 4 × 6; 7 prime, 9 composite, 1 neither; we2 21 = 3 × 7 composite; big 16 (3 ways), 30 (4), 36 (5), 23 (prime, 1), 48 (5); oops factors of 20 miss 1 and 20; mixed 456 ÷ 6 = 76, 29 ÷ 6 → 5 vans, 26 × 17 = 442, 12 × 11 = 132. PR list all prime, CO list all composite (49 = 7 × 7, 25 = 5 × 5); `rows` decoys a × (⌊n/a⌋ + 1) never equal n. All right.",
+   "notes": [
+    "review (4): the first warm-up (96 ÷ 12) is the same as div5a's first warm-up; a boy who does div5a then fact5 meets it twice. Use another fact (e.g. 84 ÷ 7).",
+    "skill (4): two skills in one line (factor pairs; prime or composite), as the standard has them; fine."
+   ]
+  },
+  "g3-math/col3 (re-review)": {
+   "reviewer": "independent (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "re-review",
+   "verdict": "Pass",
+   "answers": "oops: 3,425 − 1,262 = 2,163; Dovid's 2,243 comes from one mistake only (6 − 2 in the tens with no trade; the hundreds then 4 − 2): numbers match. Mixed: 56, 4,090, 6, 240 and today's skill (I.sub). Plays to Done at 1366 and 390."
+  },
+  "g3-math/meas3a (re-review)": {
+   "reviewer": "independent (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "re-review",
+   "verdict": "Pass",
+   "answers": "gaps: two choices 'Yes: every square has a mat' / 'No: there are gaps', answer and why match (area n, not n − gaps). Mixed: 1/4 on the line, 48, 5, 400 and today's skill (cover a 3 × 5 floor). Plays to Done."
+  },
+  "g3-math/pat1 (re-review)": {
+   "reviewer": "independent (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "re-review",
+   "verdict": "Pass",
+   "answers": "Mixed: 74 → 70, 6 × 30 = 180, 63 ÷ 9 = 7, 412 + 296 ≈ 700 and today's skill (I.miss). Plays to Done."
+  },
+  "g3-math/pv10k (re-review)": {
+   "reviewer": "independent (seat 1G, session_011aBuQsUyEB9yyCFTy1sAVr; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "re-review",
+   "verdict": "Pass",
+   "answers": "Mixed: 42, 482 → 500, 9, 761 and today's skill (I.worth). Plays to Done."
+  }
+ }
+}
