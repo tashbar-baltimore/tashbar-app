@@ -773,8 +773,9 @@ function room(r){
   else if(r.id==='study'){ const C=window.KriahCourse, at=(K.S.course&&K.S.course.at)||0;   // the road of the course: one stone per land
     body=`<p>The road to the Siddur. Every land he finishes lights up.</p><ol class="road">${C.LANDS.map((l,u)=>{ const xs=C.SEQ.map((x,i)=>[x,i]).filter(([x])=>x.u===u), first=xs[0][1], last=xs[xs.length-1][1], d=at>last, now=!d&&at>=first;
       return `<li class="${d?'done':now?'now':''}"><span>${d?'&#10004;':now?'&#9654;':''}</span>${esc(l.name)}${now?` <small>(${at-first} of ${xs.length})</small>`:''}</li>`; }).join('')}</ol>`; }
-  else if(r.id==='light'){ const xs=STEPS.filter(s=>RANKS[4].steps.includes(s.id));
-    body=`<p>The reading rules. Each one he knows is a gold seal.</p><div class="seals">${xs.map(s=>`<div class="seal ${K.stepDone(s.id)?'on':''}"><i>&#10022;</i><small>${esc(s.name)}</small></div>`).join('')}</div>`; }
+  else if(r.id==='light'){ const C=window.KriahCourse, at=(K.S.course&&K.S.course.at)||0;   // the course's rule lessons (not a letter, not a gate)
+    const xs=C.SEQ.map((x,i)=>[x,i]).filter(([x,i])=>x.u>0&&x.u<8&&!/^Meet |gate$|door$|^The (Tower top|Hall of Secrets)$|^Across/.test(x.t));
+    body=`<p>The reading rules. Each one he knows is a gold seal.</p><div class="seals">${xs.map(([x,i])=>`<div class="seal ${at>i?'on':''}"><i>&#10022;</i><small>${esc(x.t)}</small></div>`).join('')}</div>`; }
   else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>He reads the siddur smoothly. The whole kingdom is proud of him.</p>`; }
   app.innerHTML=`<section class="roomview"><div class="roombg ${r.one?'one':''}">${bg}</div><div class="roomcard"><h2>${esc(r.name)}</h2>${body}
     <div class="row"><button class="gold" data-go="palace">Back to the palace</button></div></div></section>`;

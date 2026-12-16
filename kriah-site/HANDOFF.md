@@ -256,8 +256,10 @@ Work order (each step committed and pushed when it works; the preview updated at
 15. A slip in a lesson asks the grown-up "What did he say?" with the look-alikes (Pasach for Kometz, Beis for Kaf ...) and
    "Something else"; the choice is saved with TWIN/NTWIN codes, as in the checkup, so the gap finder sees the mix-up.
    play-course checks it (390: NTWIN:kometz|pasach).
-NEXT (FRONT seat), exact next step: republish the preview; then the Map door: show the 9 lands with his castles (the
-course road), not the old step list.
+16. The Hall of Light's gold seals are the course's 10 rule lessons (A letter at the end ... Kometz Katan), lit when he
+   has passed them (was: old steps). Looked at 390.
+NEXT (FRONT seat), exact next step: republish the preview; then the Trophy Hall and the Garden: check every room a boy
+can open still speaks the course (no old step names), and play-local once.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
 Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds
