@@ -42,7 +42,7 @@
 | WS-G5-B | 1L2 | g5-words/ws6-ws10 (a helper review found no wrong tap/sort answers; its fixes are in; card has scores) | 2026-12-16 | | |
 | WS-G5-C | 1L2 | g5-words/ws11-ws15 (helper review fixes in) | 2026-12-16 | | |
 | WS-G5-D | 1L2 | g5-words/ws16-ws20 (helper review fixes in) | 2026-12-16 | | |
-| GRAM-G2 | 3L | grammar/g2-1 - g2-10 | 2026-12-16 | | |
+| GRAM-G2 | 3L | grammar/g2-1 - g2-10 | 2026-12-16 | REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv): in progress, 5 at a time | |
 | MATH-G2 | 2L | g2-math (22 lessons; 15 have older reviews in docs/v2-gallery/reviews/g2-*.json, 7 have none) | 2026-12-16 | REV2 (session_0185JPkwjujQZgcuURgNaXNs): part 1 done 2026-12-16 (add1, add4, sub2, len1, len2: `reviews/g2-math-rev2-b1.json`); part 2 done 2026-12-16 (time1, word1: `reviews/g2-math-rev2-b2.json`); next: the 15 older reviews, oldest unit first | part 1: sub2, len1, len2 pass (lowest 3); add1 Needs work (mixed 2); add4 Needs work (a wrong why: 1) | Part 2: time1 passes (lowest 3); word1 Needs work (big 2: the sort and the bold clue words let him answer by one word).
 | MATH-G3 | 2L | g3-math (19 lessons) | 2026-12-16 | | |
 | MATH-G4 | 2L | g4-math/pv5a, pv5b, pv5c | 2026-12-16 | | |
