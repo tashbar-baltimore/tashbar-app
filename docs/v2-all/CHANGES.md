@@ -47,3 +47,6 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - `games/half.js`: `HALF.games` (each core game's name and picture from art/) and `HALF.pick` (the lesson's own `game`, then `HALF.map`, then the plan from program.json, then the family's game). New ready lines: g2-math/num2 (Sky Bridges R1), g3-math/div1 (Sky Bridges D0), grammar/g2-1, g2-2, g2-9 (The Case Files S1, M1, M2).
 - `mk.py` also writes `v2/app/stage/plan.js` (each built lesson's game and skill code from program.json). The makers `ws-unit.js` and `gr-unit.js` pass a unit's `game` to the stage.
 - `v2/tests/half.js`: a game rung with no built lesson waits (listed, not a fail); a built lesson whose rung is ready must be in `HALF.map`; new steps for "Coming soon" and for a lesson with no game. Lesson tests (`__noHalf`) are unchanged.
+## 2026-12-16 REV3 (session_0185JPkwjujQZgcuURgNaXNs): MATH-G4 passed review
+- Grade 4 place value (g4-math pv5a read and write to a million, pv5b each place is 10 times, pv5c compare and order) passed independent review: no wrong answers, no score below 3.
+- Each meets every rule except the aim of a 5-step big moment; the builder's next 3 changes are on `docs/v2-all/pieces/math.md`.

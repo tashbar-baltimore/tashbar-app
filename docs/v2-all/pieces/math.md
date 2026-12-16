@@ -84,6 +84,14 @@
   2. frac1 "What part is shaded?" and num2 "Which adding matches?" are picks in practice and the check (like geo1, pv4): taps that need counting or building.
   3. Small words: num1 big2 why "9 + 1 = 10" should be "5 pairs, 5 + 5 = 10"; frac1 "more parts means smaller pieces" needs "of the same cake"; data1 we2's Chaim mistake; word2's "How many 125" row label.
 
+### Review MATH-G4: g4-math pv5a, pv5b, pv5c (REV3, 2026-12-16)
+Played to Done at 1366 and 390 (with misses): 6 OK, 0 fails. Every fixed answer and every maker checked: **no wrong answers. All three Pass** (`docs/v2-gallery/reviews/g4-math-rev3.json`). Each now meets every rule but one aim: the big moment counts as 3 steps (aim 5+).
+The 3 changes that matter most:
+1. **pv5b Level 3** is named "two places, 100 times" but its items pick one or two places at random; make them always two places there.
+2. **Big moments (all three):** add 2 more rounds (pv5a: a section that needs trades in two places; pv5b: a 100-times gift; pv5c: a round with one 5-digit jar among 6-digit ones) so each reaches 5 steps and uses the whole skill.
+3. **pv5a oops:** "Needs 3 digits after the comma", but Dovid's 406 has no comma; say "Forty thousand needs a comma, then 3 digits: 006."
+Smaller: pv5b's red/blue digits need the place named too; pv5b teach3 and pv5c teach3 each need the one missing step (discs moving right; tens 0 < 1).
+
 ## Review MATH-G3 part 1: times1-times5 (2026-12-16, session_01RmCu9rb9hRMJGVfU21fVTS from seat 2G2, built none of them)
 File `docs/v2-gallery/reviews/g3-math-b1.json`. All five play to Done at 1366 and 390 with misses, 0 fails.
 - **times1** passes (lowest 3), **times4** passes (lowest 3), **times5** passes (lowest 3).
