@@ -12,6 +12,8 @@
     'g2-math/pv3': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.01', does: 'compare and line up loads' },
     'g2-math/pv4': { game: 'yard', name: 'The Builders’ Yard', skill: 'MATH.PV.L03.04', does: 'jump 10 or 100 more or less' },
     /* Grade 2 Word Study (Mrs. Khaver's units) -> Snowline (v2/app/games/snowline, one level per unit, ws-bank.js made from the lessons) */
+    /* Grade 2 Math, arrays -> The Sky Bridges, level R1 (rows of chairs) */
+    'g2-math/num2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L03.04', does: 'rows of chairs (arrays)' },
     'g2-words/ws1': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U01', does: 'ski the gates for Word Study Unit 1' },
     'g2-words/ws2': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U02', does: 'ski the gates for Word Study Unit 2' },
     'g2-words/ws3': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U03', does: 'ski the gates for Word Study Unit 3' },
@@ -27,7 +29,12 @@
     'g2-words/ws13': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U13', does: 'ski the gates for Word Study Unit 13' },
     'g2-words/ws14': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U14', does: 'ski the gates for Word Study Unit 14' },
     'g2-words/ws15': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U15', does: 'ski the gates for Word Study Unit 15' },
+    /* Grade 2 Grammar (seat 3L) -> The Case Files (v2/app/games/case): the three built lessons whose skill is a ready level (seat BLEND) */
+    'grammar/g2-1': { game: 'case', name: 'The Case Files', skill: 'LANG.SENT.L03.01', does: 'whole thought or not yet' },
+    'grammar/g2-2': { game: 'case', name: 'The Case Files', skill: 'LANG.MECH.L02.01', does: 'asking or telling: end marks' },
+    'grammar/g2-9': { game: 'case', name: 'The Case Files', skill: 'LANG.MECH.L02.02', does: 'capitals: names, days, months' },
     /* Grade 3 Math, times and divide facts -> The Sky Bridges (v2/app/games/sky-bridges, levels by rung in its bank.js) */
+    'g3-math/div1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.07', does: 'share or make groups' },
     'g3-math/times1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.04', does: 'times 0, 1, 2, 5 and 10' },
     'g3-math/times2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.05', does: 'times 3, 4 and 6' },
     'g3-math/times3': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.06', does: 'times 7, 8 and 9' },
@@ -42,8 +49,8 @@
   var GAMES = {
     'snowline': { name: 'Snowline', pic: '/pics/snow-pano-day.webp', alt: 'A wide snowy mountain range under a blue sky' },
     'yard': { name: 'The Builders’ Yard', pic: '/pics/g1-building-yard-bg.webp', alt: 'A sunny building yard with bricks and boards' },
-    'sky-bridges': { name: 'The Sky Bridges', pic: '/pics/game-cloudsea-1.webp', alt: 'A soft sea of white clouds seen from above' },
-    'switch-yard': { name: 'The Switch Yard', pic: '/pics/freight-train-cars.webp', alt: 'A long freight train on the track' },
+    'sky-bridges': { name: 'The Sky Bridges', pic: '/pics/dash-bridge-path.webp', alt: 'A wooden plank bridge with rope rails' },
+    'switch-yard': { name: 'The Switch Yard', pic: '/pics/core-w13-linking-today.webp', alt: 'A boy links the cars of a wooden toy train' },
     'case': { name: 'The Case Files', pic: '/pics/core-c45-u41-opener.webp', alt: 'Boys work as detectives' },
     'word-tower': { name: 'The Word Tower', pic: '/pics/core-gm-castle.webp', alt: 'A storybook castle with round towers' },
     'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' }

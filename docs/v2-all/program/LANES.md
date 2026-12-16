@@ -52,3 +52,4 @@
 | MATH-G3 | 2L | g3-math (19 lessons) | 2026-12-16 | | |
 | MATH-G4 | 2L | g4-math/pv5a, pv5b, pv5c | 2026-12-16 | | |
 | MATH-G4b | 2L | g4-math/pv5d, add5, sub5, fact12; g3-math/mul3, rem3 (a helper review 2026-12-16 found no wrong answers, its notes fixed; no reviews/*.json written yet) | 2026-12-16 | | |
+| BLEND-1 | BLEND | the game half in the shared stage: `v2/app/stage/pv.js` (PV.half, PV.soon), `v2/app/games/half.js` (HALF.games, HALF.pick, 5 new ready lines), `mk.py` → `stage/plan.js`, `v2/tests/half.js` (all pass). Look: any lesson, pass the check: grammar/g2-3 (Coming soon), grammar/g2-2 (The Case Files opens), g2-math/pv1 (The Builders' Yard opens), g2-math/num1 (Finish) | 2026-12-16 | | |
