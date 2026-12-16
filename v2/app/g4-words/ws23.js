@@ -27,7 +27,7 @@ hook: { label: 'The pond', title: 'A team stays together.', pic: '/pics/bullfrog
          { text: 'I ate a sweet <b>raisin</b>.', pic: '/pics/ws-w-raisin.webp', alt: 'A small pile of raisins next to a bunch of grapes' } ],
  point: 'A · float: oa stays in one part. Rai · sin: ai stays in one part.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Practice will ___ your skill.</p>', opts: ['increase', 'increse'], right: 0, n: 'increase',
- why: 'in · crease: long e is the team <b>ea</b>.', pay: 'ea, a team!' },
+ why: 'in · crease: long e is the team <b>ea</b>.', pay: 'It is ea, a team!' },
 teach: [
  { label: 'ai', title: 'Watch me spell <em>trainer</em>.', parts: ['tr', 'ai', 'n', 'er'], notes: ['/tr/. Write <b>tr</b>.', 'Long a. The team <b>ai</b>.', '/n/. Write <b>n</b>. That ends train.', '/er/. Write <b>er</b>.'], end: 'train · er: trainer.' },
  { label: 'ea', title: 'Now <em>reveal</em>.', parts: ['r', 'e', 'v', 'ea', 'l'], notes: ['/r/. Write <b>r</b>.', 'Open part, long e. Write <b>e</b>.', '/v/. Write <b>v</b>.', 'Long e again. The team <b>ea</b>.', '/l/. Write <b>l</b>.'], end: 're · veal: reveal.' },
@@ -41,7 +41,7 @@ par: { who: 'Mendy', pic: '/pics/bullfrog.webp', alt: 'A bullfrog by a pond',
  text: 'Our coch took us to the pond. I ate otemeal first. We walked down a stone stercase. A frog began to croke. My leaf stayed aflote. My brane was full of new ideas.',
  fix: [['coch', 'coach'], ['otemeal', 'oatmeal'], ['stercase', 'staircase'], ['croke', 'croak'], ['aflote', 'afloat'], ['brane', 'brain']] },
 oops: { say: 'Eli spelled speed as sped. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
- wrote: 'Slow down! Don’t <b>sped</b>.', opts: ['Long e is spelled ee in this word.', 'speed has ea.', 'speed ends with e.'], right: 0, n: 'ee',
- why: 'One e is short (sped). Here long e is spelled ee: <b>speed</b>.', pay: 'ee for long e!', w: 'speed' },
-done: { say: 'I can spell vowel teams!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'Slow down! Don’t <b>sped</b>.', opts: ['Long e is spelled ee in this word.', 'Speed has ea.', 'Speed ends with e.'], right: 0, n: 'ee',
+ why: 'One e is short (sped). Here long e is spelled ee: <b>speed</b>.', pay: 'It is ee for long e!', w: 'speed' },
+done: { say: 'I can spell vowel teams!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

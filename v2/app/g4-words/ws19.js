@@ -22,15 +22,15 @@ RHY: [ ['boy', ['enjoy', 'toy'], ['bay', 'coin']], ['boil', ['soil', 'coil'], ['
 warm: [ ['mood', 'I am in a good mood.'], ['stew', 'The stew is hot.'] ],
 review: [ ['easily', 'He won easily.'], ['wrist', 'My wrist hurts.'] ],
 heart: [ ['young', 'My brother is young.'], ['country', 'We love our country.'], ['touch', 'Don’t touch it.'] ],
-sortSay: 'Sort by oi or oy, ou, or ow.', sortHint: 'Tap 🔊. oi, oy, ou or ow?',
+sortSay: 'Sort by oi or oy, ou, or ow.', sortHint: 'Tap 🔊. Is it oi, oy, ou or ow?',
 hook: { label: 'Tzedakah', title: 'Two teams, two sounds.', pic: '/pics/coin-stacks-and-jar-sprouts.webp', alt: 'Stacks of coins growing taller beside a glass jar',
  pair: [ { text: 'Moshe found a <b>coin</b>.', pic: '/pics/ws-w-coin.webp', alt: 'A plain gold coin with no writing' },
          { text: 'The <b>cow</b> eats grass.', pic: '/pics/brown-white-cow-field.webp', alt: 'A brown and white cow standing in a green field' } ],
  point: 'Coin has oi, the sound in boy. Cow has ow, the sound in out.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">I ___ learning with my chavrusa.</p>', opts: ['enjoi', 'enjoy'], right: 1, n: 'enjoy',
- why: 'At the end of a word, /oi/ is <b>oy</b>: <b>enjoy</b>.', pay: 'oy at the end!' },
+ why: 'At the end of a word, /oi/ is <b>oy</b>: <b>enjoy</b>.', pay: 'It is oy at the end!' },
 teach: [
- { label: 'oi, oy', title: 'Watch me spell <em>destroy</em>.', parts: ['d', 'e', 's', 't', 'r', 'oy'], notes: ['/d/. Write <b>d</b>.', 'A quick e. Write <b>e</b>.', '/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/r/. Write <b>r</b>.', '/oi/ at the end. Write <b>oy</b>.'], end: 'At the end: oy. destroy.' },
+ { label: 'oi, oy', title: 'Watch me spell <em>destroy</em>.', parts: ['d', 'e', 's', 't', 'r', 'oy'], notes: ['/d/. Write <b>d</b>.', 'A quick e. Write <b>e</b>.', '/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/r/. Write <b>r</b>.', '/oi/ at the end. Write <b>oy</b>.'], end: 'At the end: oy. Destroy.' },
  { label: 'ou', title: 'Now <em>pound</em>.', parts: ['p', 'ou', 'n', 'd'], notes: ['/p/. Write <b>p</b>.', '/ou/ in the middle, before nd. Write <b>ou</b>.', '/n/. Write <b>n</b>.', '/d/. Write <b>d</b>.'], end: 'ou is often in the middle: pound. (crowd and flower use ow.)' },
  { label: 'ow', title: 'Now <em>frown</em>.', parts: ['f', 'r', 'ow', 'n'], notes: ['/f/. Write <b>f</b>.', '/r/. Write <b>r</b>.', '/ou/ before just n. Here it is <b>ow</b>. Like town and growl.', '/n/. Write <b>n</b>.'], end: 'Before just n or l, often ow: frown. (noun and foul use ou.)' }
 ],
@@ -42,7 +42,7 @@ par: { who: 'Moshe', pic: '/pics/coin-stacks-and-jar-sprouts.webp', alt: 'Coins 
  text: 'I put a coyn in the tzedakah box. It made a lowd clink. A big crowed was in shul. I did not frawn. I enjoi giving. Zeidy wownd up the old clock.',
  fix: [['coyn', 'coin'], ['lowd', 'loud'], ['crowed', 'crowd'], ['frawn', 'frown'], ['enjoi', 'enjoy'], ['wownd', 'wound']] },
 oops: { say: 'Eli spelled town as toun. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
- wrote: 'We live in a small <b>toun</b>.', opts: ['/ou/ before just n is usually ow, like frown.', 'town ends with e.', 'town has oi.'], right: 0, n: 'ow',
- why: 'Before just n: ow. <b>town</b>, like down and frown.', pay: 'ow before n!', w: 'town' },
-done: { say: 'I can spell oi, oy, ou and ow!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'We live in a small <b>toun</b>.', opts: ['/ou/ before just n is usually ow, like frown.', 'Town ends with e.', 'Town has oi.'], right: 0, n: 'ow',
+ why: 'Before just n: ow. <b>Town</b>, like down and frown.', pay: 'It is ow before n!', w: 'town' },
+done: { say: 'I can spell oi, oy, ou and ow!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

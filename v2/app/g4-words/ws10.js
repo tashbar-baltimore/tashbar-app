@@ -37,12 +37,12 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "spoonful"? Who\u2019s right?', show: '<p class="spsent">Add a ___ of sugar.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'spoonfull' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'spoonful' } ], right: 1,
  why: 'The suffix -ful has <b>one</b> l: <b>spoonful</b>.', pay: 'Naftali knows -ful has one l!', hint: 'How many l\u2019s in the suffix -ful?' },
-we3: { w: 'darkness', hint: 'dark, then ness.' },
+we3: { w: 'darkness', hint: 'Dark, then ness.' },
 par: { who: 'Tzvi', pic: '/pics/big-dipper-and-north-star.webp', alt: 'A night sky with stars',
  text: 'It was a wonderfull night. In the darknes we could hardley see. We walked carefuly. Zeidy told us about Hashem\u2019s goodnes. Then I had a spoonfull of honey.',
  fix: [['wonderfull', 'wonderful'], ['darknes', 'darkness'], ['hardley', 'hardly'], ['carefuly', 'carefully'], ['goodnes', 'goodness'], ['spoonfull', 'spoonful']] },
 oops: { say: 'Avi spelled helpful as helpfull. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Dovid is <b>helpfull</b> at home.', opts: ['The suffix -ful has only one l.', 'helpful has a silent e.', 'helpful has two p\u2019s.'], right: 0, n: 'ful',
+ wrote: 'Dovid is <b>helpfull</b> at home.', opts: ['The suffix -ful has only one l.', 'Helpful has a silent e.', 'Helpful has two p\u2019s.'], right: 0, n: 'ful',
  why: 'help + ful: <b>helpful</b>. One l.', pay: 'One l in -ful!', w: 'helpful' },
-done: { say: 'I can spell words with suffixes!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one. Find the base word.' }
+done: { say: 'I can spell words with suffixes!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one. Find the base word.' }
 });

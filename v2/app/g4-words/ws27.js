@@ -31,11 +31,11 @@ hook: { label: 'Same sound', title: 'Two words. One sound.', pic: '/pics/bowl-of
          { text: 'A <b>flower</b> grew by the window.', pic: '/pics/one-pink-rose-bloom.webp', alt: 'One pink flower' } ],
  point: 'Flour and flower sound the same. The meaning tells you the spelling.' },
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">Ima uses ___ to bake challah.</p>', opts: ['flower', 'flour'], right: 1, n: 'flour',
- why: 'You bake with <b>flour</b>. A flower grows.', pay: 'flour, for baking!' },
+ why: 'You bake with <b>flour</b>. A flower grows.', pay: 'Flour, for baking!' },
 teach: [
- { label: 'root', title: 'Watch me spell <em>root</em>.', parts: ['r', 'oo', 't'], notes: ['/r/. Write <b>r</b>.', '/oo/. Here it is <b>oo</b>.', '/t/. Write <b>t</b>.'], end: 'root: part of a plant. route: a way to go.' },
- { label: 'prince', title: 'Now <em>prince</em>.', parts: ['p', 'r', 'i', 'n', 'ce'], notes: ['/p/. Write <b>p</b>.', '/r/. Write <b>r</b>.', 'Short i. Write <b>i</b>.', '/n/. Write <b>n</b>.', '/s/ at the end. Write <b>ce</b>.'], end: 'prince: a king’s son. prints: marks.' },
- { label: 'patience', title: 'Now <em>patience</em>.', parts: ['pa', 'tience'], notes: ['First part: <b>pa</b>. a says its name.', '/shuns/. Here it is <b>tience</b>.'], end: 'patience: waiting calmly. patients: sick people.' }
+ { label: 'root', title: 'Watch me spell <em>root</em>.', parts: ['r', 'oo', 't'], notes: ['/r/. Write <b>r</b>.', '/oo/. Here it is <b>oo</b>.', '/t/. Write <b>t</b>.'], end: 'Root: part of a plant. Route: a way to go.' },
+ { label: 'prince', title: 'Now <em>prince</em>.', parts: ['p', 'r', 'i', 'n', 'ce'], notes: ['/p/. Write <b>p</b>.', '/r/. Write <b>r</b>.', 'Short i. Write <b>i</b>.', '/n/. Write <b>n</b>.', '/s/ at the end. Write <b>ce</b>.'], end: 'Prince: a king’s son. Prints: marks.' },
+ { label: 'patience', title: 'Now <em>patience</em>.', parts: ['pa', 'tience'], notes: ['First part: <b>pa</b>. The a says its name.', '/shuns/. Here it is <b>tience</b>.'], end: 'Patience: waiting calmly. Patients: sick people.' }
 ],
 who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="spsent">The doctor helped many ___.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'patience' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'patients' } ], right: 1,
@@ -45,7 +45,7 @@ par: { who: 'Mendy', pic: '/pics/bowl-of-flour.webp', alt: 'A bowl of flour',
  text: 'Last nite we had a gest for Shabbos. Ima baked challah with flower. I gessed the dessert. Our guest told a story about a prinse. We waited with pashence for the end.',
  fix: [['nite', 'night'], ['gest', 'guest'], ['flower', 'flour'], ['gessed', 'guessed'], ['prinse', 'prince'], ['pashence', 'patience']] },
 oops: { say: 'Eli wrote: The bus takes a new root. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
- wrote: 'The bus takes a new <b>root</b>.', opts: ['A way to go is route.', 'root has two t’s.', 'root is spelled rute.'], right: 0, n: 'route',
+ wrote: 'The bus takes a new <b>root</b>.', opts: ['A way to go is route.', 'Root has two t’s.', 'Root is spelled rute.'], right: 0, n: 'route',
  why: 'A root is part of a plant. A way to go is a <b>route</b>.', pay: 'Meaning picks the spelling!', w: 'route' },
-done: { say: 'I can pick the right homophone!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can pick the right homophone!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

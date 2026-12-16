@@ -30,21 +30,21 @@ hook: { label: 'Kugel', title: 'More than one.', pic: '/pics/potato-kugel-in-ove
          { text: 'Ima cut two <b>lemons</b>.', pic: '/pics/ws-w-lemon.webp', alt: 'A yellow lemon' } ],
  point: 'Peach ends in ch, so add es: peaches. Lemon just adds s: lemons.' },
 hookb: { kind: 'pick', say: 'Which plural is spelled right?', show: '<p class="spsent">Cowboys ride horses at ___.</p>', opts: ['rodeoes', 'rodeos'], right: 1, n: 'rodeos',
- why: 'rodeo has a vowel before the o, so just s: <b>rodeos</b>.', pay: 'Vowel + o: just s!' },
+ why: 'Rodeo has a vowel before the o, so just s: <b>rodeos</b>.', pay: 'Vowel + o: just s!' },
 teach: [
  { label: 'o + es', title: 'Watch me spell <em>potatoes</em>.', parts: ['potato', 'es'], notes: ['One: <b>potato</b>. A consonant, t, before the o.', 'So here we add <b>es</b>.'], end: 'potato + es: potatoes. (pianos and photos just add s.)' },
  { label: 'x + es', title: 'Now <em>taxes</em>.', parts: ['tax', 'es'], notes: ['One: <b>tax</b>. It ends in x.', 'After s, x, ch or sh, add <b>es</b>.'], end: 'tax + es: taxes.' },
- { label: 'ies', title: 'Now <em>possibilities</em>.', parts: ['possibilit', 'i', 'es'], notes: ['One: <b>possibility</b>. A consonant, t, before the y.', 'Change y to <b>i</b>.', 'Add <b>es</b>.'], end: 'possibility → possibilities.' }
+ { label: 'ies', title: 'Now <em>possibilities</em>.', parts: ['possibilit', 'i', 'es'], notes: ['One: <b>possibility</b>. A consonant, t, before the y.', 'Change y to <b>i</b>.', 'Add <b>es</b>.'], end: 'Possibility → possibilities.' }
 ],
 who: { kind: 'who', say: 'How do you spell "losses"? Who’s right?', show: '<p class="spsent">The team had two wins and three ___.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'losses' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'loss’s' } ], right: 0,
- why: 'loss ends in s, so add es: <b>losses</b>. No ’ in a plural!', pay: 'Chaim added es!', hint: 'Does a plural use ’?' },
+ why: 'Loss ends in s, so add es: <b>losses</b>. No ’ in a plural!', pay: 'Chaim added es!', hint: 'Does a plural use ’?' },
 we3: { w: 'taxes', hint: 'tax ends in x, so add es.' },
 par: { who: 'Mendy', pic: '/pics/potato-kugel-in-oven.webp', alt: 'Potato kugel in the oven',
  text: 'We peeled potatos for two bachs of kugel. Our trip had many possibilitys. We saw reptils with sharp fangz. Kids from many countrys came too.',
  fix: [['potatos', 'potatoes'], ['bachs', 'batches'], ['possibilitys', 'possibilities'], ['reptils', 'reptiles'], ['fangz', 'fangs'], ['countrys', 'countries']] },
 oops: { say: 'Avi spelled notches as notchs. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'He cut three <b>notchs</b>.', opts: ['After ch, add es.', 'notches changes y to i.', 'notches has a silent e.'], right: 0, n: 'es',
- why: 'notch ends in ch: add es. <b>notches</b>.', pay: 'ch, then es!', w: 'notches' },
-done: { say: 'I can spell plurals!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'He cut three <b>notchs</b>.', opts: ['After ch, add es.', 'Notches changes y to i.', 'Notches has a silent e.'], right: 0, n: 'es',
+ why: 'Notch ends in ch: add es. <b>Notches</b>.', pay: 'It ends in ch, so add es!', w: 'notches' },
+done: { say: 'I can spell plurals!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

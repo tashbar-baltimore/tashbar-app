@@ -12,9 +12,9 @@ SENT: {
  nut: 'The ___ is in a bag.', tub: 'Hop is in the ___.', hut: 'Zeidy has a ___.', cub: 'The ___ is not big.',
  rug: 'Sit on the ___.', mud: 'Hop is in the ___!', run: 'Can Pita ___?', fun: 'It is ___ to hop!'
 },
-hook: { label: 'Splash!', title: 'Fun in the <em>tub</em>!', pic: '/pics/g1-ship-cover.webp', alt: 'Shmuli and Eli splash in a tub of water with a little red sailboat',
- lines: ['It is <b>fun</b> in the <b>tub</b>!', 'Shmuli gets wet. Eli gets wet!'],
- point: ['Say <b>tub</b> slowly: t, u, b.', 'The middle sound is <b>u</b>, like umbrella.'] },
+hook: { label: 'Tub', title: 'Fun in the <em>tub</em>!', pic: '/pics/g1-ship-cover.webp', alt: 'Shmuli and Eli splash in a tub of water with a little red sailboat',
+ lines: ['Shmuli is in the <b>tub</b>.', 'Shmuli gets wet. Eli gets wet!'],
+ point: ['Say <b>tub</b> slowly: t, u, b.', 'The middle sound is <b>u</b>, like umbrella.'], key: { parts: ['t', 'u', 'b'], at: [1] } },
 warm: [['bed', 'Eli jumps on his bed.'], ['ten', 'I have ten toes.']],
 teach: [{ w: 'sun', label: 'short u', note: 'Short u, like the start of umbrella.' }, { w: 'bug', label: 'bug' }, { w: 'cup', label: 'cup' }],
 who: { kind: 'who', say: 'How do you spell "mud"? Who’s right?',

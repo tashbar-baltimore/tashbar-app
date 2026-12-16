@@ -31,21 +31,21 @@ hook: { label: 'The fishbowl', title: 'Able or ible?', pic: '/pics/ws-w-fishbowl
          { text: 'At night, the stars are <b>visible</b>.' } ],
  point: 'Break is a whole word, so it takes able. Vis is not a whole word, so visible takes ible.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">This chair is ___.</p>', opts: ['comfortible', 'comfortable'], right: 1, n: 'comfortable',
- why: 'comfort is a whole word: add able. <b>comfortable</b>.', pay: 'comfortable!' },
+ why: 'Comfort is a whole word: add able. <b>Comfortable</b>.', pay: 'comfortable!' },
 teach: [
  { label: 'able', title: 'Watch me spell <em>enjoyable</em>.', parts: ['enjoy', 'able'], notes: ['Base word: <b>enjoy</b>. A whole word.', 'A whole word usually takes <b>able</b>.'], end: 'enjoy + able: enjoyable.' },
- { label: 'drop e', title: 'Now <em>likable</em>.', parts: ['lik', 'able'], notes: ['Base word: <b>like</b>. It ends in e.', 'able starts with a vowel. Drop the e.'], end: 'like + able: likable.' },
+ { label: 'drop e', title: 'Now <em>likable</em>.', parts: ['lik', 'able'], notes: ['Base word: <b>like</b>. It ends in e.', 'The ending able starts with a vowel. Drop the e.'], end: 'like + able: likable.' },
  { label: 'ible', title: 'Now <em>possible</em>.', parts: ['poss', 'ible'], notes: ['First part: <b>poss</b>. Not a whole word.', 'Not a whole word? Usually <b>ible</b>.'], end: 'poss + ible: possible. Learn these by heart: convertible, collapsible, capable.' }
 ],
 who: { kind: 'who', say: 'How do you spell "invisible"? Who’s right?', show: '<p class="spsent">The air is ___.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'invisable' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'invisible' } ], right: 1,
- why: 'invis is not a whole word: use ible. <b>invisible</b>.', pay: 'Dovid thought it through!', hint: 'Is invis a whole word?' },
-we3: { w: 'affordable', hint: 'afford is a whole word. Then able.' },
+ why: 'Invis is not a whole word, so use ible: <b>invisible</b>.', pay: 'Dovid thought it through!', hint: 'Is invis a whole word?' },
+we3: { w: 'affordable', hint: 'Afford is a whole word. Then able.' },
 par: { who: 'Yehuda', pic: '/pics/ws-w-fishbowl.webp', alt: 'A round fishbowl with a goldfish',
  text: 'My new chair is comfortible. The fishbowl next to it is breakible. Is it possable to clean it? The clear glass is almost invisable. Feeding the fish is enjoyible. Ima says that is sensable.',
  fix: [['comfortible', 'comfortable'], ['breakible', 'breakable'], ['possable', 'possible'], ['invisable', 'invisible'], ['enjoyible', 'enjoyable'], ['sensable', 'sensible']] },
 oops: { say: 'Avi spelled possible as possable. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Is it <b>possable</b> to finish today?', opts: ['poss is not a whole word: use ible.', 'possible has one s.', 'possible ends in ul.'], right: 0, n: 'i',
+ wrote: 'Is it <b>possable</b> to finish today?', opts: ['Poss is not a whole word, so use ible.', 'Possible has one s.', 'Possible ends in ul.'], right: 0, n: 'i',
  why: 'poss + ible: <b>possible</b>.', pay: 'Not a whole word: ible!', w: 'possible' },
-done: { say: 'I can choose able or ible!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can choose able or ible!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

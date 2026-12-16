@@ -29,7 +29,7 @@ hook: { label: 'Marbles', title: 'Words that end in le.', pic: '/pics/core-math-
          { text: 'He blew a big <b>bubble</b>.', pic: '/pics/ws-w-bubble.webp', alt: 'A few shiny soap bubbles' } ],
  point: 'Mar · ble: the r closes the first part. Bub · ble: the short u needs a second b.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Don’t step in the ___.</p>', opts: ['pudle', 'puddle'], right: 1, n: 'puddle',
- why: 'Short u, then one /d/ sound: double it. <b>puddle</b>.', pay: 'Short u: double the d!' },
+ why: 'Short u, then one /d/ sound: double it. <b>Puddle</b>.', pay: 'Short u: double the d!' },
 teach: [
  { label: 'double', title: 'Watch me spell <em>pebble</em>.', parts: ['peb', 'ble'], notes: ['First part: <b>peb</b>. Short e, closed by b.', 'Last part: <b>ble</b>. It takes its own b.'], end: 'peb · ble: two b’s.' },
  { label: 'ckle', title: 'Now <em>freckle</em>.', parts: ['freck', 'le'], notes: ['First part: <b>freck</b>. Short e, then /k/ is <b>ck</b>.', 'Then <b>le</b>.'], end: 'freck · le: freckle.' },
@@ -43,7 +43,7 @@ par: { who: 'Moshe', pic: '/pics/core-math-ops0403-today.webp', alt: 'A boy with
  text: 'We played with a marbel at recess. It rolled into a pudle. Then it hit a peble. My friend has a frekle on his nose. We had no truble at all. Later we sat at the tabel for lunch.',
  fix: [['marbel', 'marble'], ['pudle', 'puddle'], ['peble', 'pebble'], ['frekle', 'freckle'], ['truble', 'trouble'], ['tabel', 'table']] },
 oops: { say: 'Chaim spelled cuddle as cudle. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
- wrote: 'The puppies <b>cudle</b> to stay warm.', opts: ['Short u and one /d/ sound: double the d.', 'cuddle ends with el.', 'cuddle has a long u.'], right: 0, n: 'dd',
- why: 'cud · dle: two d’s. <b>cuddle</b>.', pay: 'Double the d!', w: 'cuddle' },
-done: { say: 'I can spell words that end in le!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'The puppies <b>cudle</b> to stay warm.', opts: ['Short u and one /d/ sound: double the d.', 'Cuddle ends with el.', 'Cuddle has a long u.'], right: 0, n: 'dd',
+ why: 'cud · dle: two d’s. <b>Cuddle</b>.', pay: 'Double the d!', w: 'cuddle' },
+done: { say: 'I can spell words that end in le!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

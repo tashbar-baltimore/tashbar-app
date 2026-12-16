@@ -20,17 +20,17 @@ RHY: [ ['tail', ['rail', 'mail'], ['real', 'reef']], ['play', ['clay', 'tray'], 
 warm: [ ['build', 'Let’s build a sukkah.'], ['gym', 'We play ball in the gym.'] ],
 review: [ ['wealth', 'Torah is worth more than wealth.'], ['shelf', 'Put it on the shelf.'] ],
 heart: [ ['great', 'What a great day!'], ['straight', 'Stand up straight.'], ['break', 'Don’t break the cup.'] ],
-sortSay: 'Sort by the long a spelling.', sortHint: 'Tap 🔊. a_e, ai, ay, eigh or ey?',
+sortSay: 'Sort by the long a spelling.', sortHint: 'Tap 🔊. Is it a_e, ai, ay, eigh or ey?',
 hook: { label: 'Eight cars', title: 'Long a, many ways.', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old steam train engine on rails',
  pair: [ { text: 'The train had <b>eight</b> cars.', pic: '/pics/ws-w-train.webp', alt: 'A red steam train engine' },
          { text: 'Hold on to the <b>rail</b>.', pic: '/pics/ws-w-rail.webp', alt: 'A wooden stair rail along a few steps' } ],
  point: 'Eight and rail both say long a. Long a can be spelled eigh, ai, ay or a_e.' },
 hookb: { kind: 'pick', say: 'Which word says long a?', show: '<p class="spsent">Long a says its name: a, like <b>day</b>.</p>', opts: ['they', 'then'], right: 0, n: 'they',
- why: '<b>they</b>: th · ey. Here ey says long a.', pay: 'ey can say long a!' },
+ why: '<b>They</b>: th · ey. Here ey says long a.', pay: 'The team ey can say long a!' },
 teach: [
- { label: 'ai', title: 'Watch me spell <em>drain</em>.', parts: ['d', 'r', 'ai', 'n'], notes: ['/d/. Write <b>d</b>.', '/r/. Write <b>r</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/n/. Write <b>n</b>.'], end: 'ai is often in the middle of a word: drain.' },
+ { label: 'ai', title: 'Watch me spell <em>drain</em>.', parts: ['d', 'r', 'ai', 'n'], notes: ['/d/. Write <b>d</b>.', '/r/. Write <b>r</b>.', 'Long a in the middle. Here it is <b>ai</b>.', '/n/. Write <b>n</b>.'], end: 'The team ai is often in the middle of a word: drain.' },
  { label: 'ay', title: 'Now <em>clay</em>.', parts: ['c', 'l', 'ay'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long a at the end. Here it is <b>ay</b>.'], end: 'ay is often at the end of a word: clay. (they and weigh are other ways.)' },
- { label: 'eigh', title: 'Now <em>eight</em>.', parts: ['eigh', 't'], notes: ['Long a, spelled <b>eigh</b>. Four letters, one sound!', '/t/. Write <b>t</b>.'], end: 'eigh says long a: eight, weigh.' }
+ { label: 'eigh', title: 'Now <em>eight</em>.', parts: ['eigh', 't'], notes: ['Long a, spelled <b>eigh</b>. Four letters, one sound!', '/t/. Write <b>t</b>.'], end: 'The letters eigh say long a: eight, weigh.' }
 ],
 who: { kind: 'who', say: 'How do you spell "tray"? Who’s right?', show: '<p class="spsent">Ima put the challah on a ___.</p>',
  opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'trai' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'tray' } ], right: 1,
@@ -41,6 +41,6 @@ par: { who: 'Eli', pic: '/pics/b-and-o-steam-locomotive.webp', alt: 'An old stea
  fix: [['trayn', 'train'], ['aight', 'eight'], ['rale', 'rail'], ['paile', 'pale'], ['thay', 'they'], ['waigh', 'weigh']] },
 oops: { say: 'Naftali spelled clay as clai. Why is it wrong?', pic: '/pics/core-f-cast-naftali.webp', alt: 'Naftali',
  wrote: 'Yosef made a cup from <b>clai</b>.', opts: ['ai almost never ends a word. Here it is ay.', 'clay needs a silent e.', 'clay is spelled with eigh.'], right: 0, n: 'ay',
- why: 'ai almost never ends a word. clay ends with ay: <b>clay</b>.', pay: 'ay at the end!', w: 'clay' },
-done: { say: 'I can spell long a six ways!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one. Say which long a spelling it has.' }
+ why: 'The team ai almost never ends a word. <b>Clay</b> ends with ay.', pay: 'It is ay at the end!', w: 'clay' },
+done: { say: 'I can spell long a six ways!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one. Say which long a spelling it has.' }
 });
