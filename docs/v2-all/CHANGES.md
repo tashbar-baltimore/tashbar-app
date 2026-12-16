@@ -130,3 +130,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Also: Zeidy spelled one way; Unit 15 rhymes fixed. Waits on: nothing.
 - Level 1 Math lessons 17-20 (seat 2L0, passed L1-MATH-E and L1-MATH-E-FIX): 10 more and 10 less on the hundred chart, take away tens, the equal sign (both sides the same), and story problems where he picks + or − from the clue words (a "how many did he put in?" story takes adding up too).
 - Also: after he adds up, the story shows his own sentence (9 + 7 = 16). Waits on: nothing.
+- The Switch Yard, Level 4 (seat 3G, passed SW-4 and SW-4-FIX): a new platform, The Night Express (at night, golden cars, the siding, the express at 8 in a row), with six lines: four kinds of sentences, the simple subject, compound subject or predicate, compound sentence or not, compound or complex, and spelling plurals (-s, -es, -ies, -ves). Grammar g4-1 to g4-5 and g4-8 now end with their game.
+- Also: every Switch Yard line with only two choices now comes as a group of cars, "Tap every car for ...", counted only when every car is right (no guessing); the game reads in the round a and g. Waits on: nothing.
