@@ -26,11 +26,11 @@
 | G4-18 | Irregular verbs | GRAM.L04.17 | `/grammar/g4-18.html` | REVIEWED: Pass (GRAM-G4-D, REV5) |
 | G4-19 | Can, may, must | GRAM.L04.18 | `/grammar/g4-19.html` | REVIEWED: Pass (GRAM-G4-D, REV5); small notes fixed |
 | G4-20 | Pronouns | GRAM.L04.19 | `/grammar/g4-20.html` | REVIEWED: Pass (GRAM-G4-D-FIX, REV5) |
-| G4-21 | I or me (subject and object pronouns) | GRAM.L04.20 | `/grammar/g4-21.html` | REVIEW asked (GRAM-G4-E) |
-| G4-22 | He runs, they run (pronoun-verb agreement) | GRAM.L04.21 | `/grammar/g4-22.html` | REVIEW asked (GRAM-G4-E) |
-| G4-23 | Possessive pronouns | GRAM.L04.22 | `/grammar/g4-23.html` | REVIEW asked (GRAM-G4-E) |
-| G4-24 | Their, there, they're | GRAM.L04.23 | `/grammar/g4-24.html` | REVIEW asked (GRAM-G4-E) |
-| G4-25 | Adjectives | GRAM.L04.24 | `/grammar/g4-25.html` | REVIEW asked (GRAM-G4-E) |
+| G4-21 | I or me (subject and object pronouns) | GRAM.L04.20 | `/grammar/g4-21.html` | Reviewed (3G); fixed, RE-REVIEW asked (GRAM-G4-E-FIX) |
+| G4-22 | He runs, they run (pronoun-verb agreement) | GRAM.L04.21 | `/grammar/g4-22.html` | Reviewed (3G); fixed, RE-REVIEW asked (GRAM-G4-E-FIX) |
+| G4-23 | Possessive pronouns | GRAM.L04.22 | `/grammar/g4-23.html` | Reviewed (3G); fixed, RE-REVIEW asked (GRAM-G4-E-FIX) |
+| G4-24 | Their, there, they're | GRAM.L04.23 | `/grammar/g4-24.html` | Reviewed (3G); fixed, RE-REVIEW asked (GRAM-G4-E-FIX) |
+| G4-25 | Adjectives | GRAM.L04.24 | `/grammar/g4-25.html` | Reviewed (3G); fixed, RE-REVIEW asked (GRAM-G4-E-FIX) |
 
 All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all MEET THE RULES. Its 3 points fixed: g4-1 L1 now mixes a find (tap every command) and a build into the kind picks, and the cap item says 'calmly'; g4-4 oops decoy names dog (was already fixed); g4-5 L2 wrong words that cannot fit (but). Re-tested 0 fails.
 
@@ -44,7 +44,7 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 
 ## Next (exact)
 1. GRAM-G4-D passed (re-review GRAM-G4-D-FIX, REV5: all Pass). g4-6 AIM FOR fixed (fragment now right twice).
-2. GRAM-G4-E built and tested 2026-12-16 (Done at 1366 and 390, 0 fails; audit all but the review); waits for review (LANES row GRAM-G4-E). While it waits: review the oldest open batch I did not build; when its review comes back, fix every point and check g4-1..g4-20 for the same mistake.
+2. GRAM-G4-E reviewed by 3G (g4-23 wrong answers: the owner was not named, so a second word fit; g4-25 big step 5 needed an alt). All fixed 2026-12-16, 0 fails; GRAM-G4-E-FIX asks for the re-review. When it passes: build GRAM-G4-F (plan below). Rule for G4-F: every owner pick names the owner; every build with two adjectives lists every right order in alt.
 3. After G4-E: GRAM-G4-F = g4-26..30 (GRAM.L04.25 order of adjectives, .26 adjectives that compare, .27 more/most, .28 good/bad, .29 adverbs).
 - Tools: `node docs/v2-all/program/gr-check.js v2/app/grammar g4-21` (longest, never-right choices, >8-word asks); teach highlight check: tokens are /[A-Za-z0-9'\u2019]+|[.?!,]/g (periods count).
 3. After G4-D passes: plan GRAM-G4-E (g4-21..g4-25: GRAM.L04.20 subject and object pronouns, and the next codes in program.json).

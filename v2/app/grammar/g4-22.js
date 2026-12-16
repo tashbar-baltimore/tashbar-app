@@ -31,7 +31,7 @@ GRU({
   ],
   teach: [
     { label: 'he and it', title: '<em>He</em> and <em>it</em>: add -s.', text: 'He rows, and it rocks.',
-      steps: [['<b>He</b>: the verb gets <b>-s</b>. Rows.', [0, 1], 'hA'], ['<b>It</b>: the verb gets <b>-s</b>. Rocks.', [4, 5], 'hB'], ['Now, with he or it: add -s.', []]],
+      steps: [['<b>He</b>: the verb gets <b>-s</b>. Rows.', [0, 1], 'hA'], ['<b>It</b>: the verb gets <b>-s</b>. Rocks.', [4, 5], 'hB'], ['Ends in s, x, ch or sh? Add -es: he fixes.', []]],
       end: 'He and it: the verb ends in -s.' },
     { label: 'I, we, they', title: '<em>I, we, they</em>: no -s.', text: 'We row, and they rest.',
       steps: [['<b>We</b>: no -s. Row.', [0, 1], 'hA'], ['<b>They</b>: no -s. Rest.', [4, 5], 'hB'], ['I, we and they take the plain verb.', []]],
