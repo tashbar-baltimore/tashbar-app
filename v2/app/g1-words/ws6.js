@@ -19,9 +19,9 @@ pat: { test: /^(?:(?:bl|cl|fl|gl|pl|sl|br|cr|dr|fr|gr|pr|tr|sk|sm|sn|sp|st|sw)[a
  at: function (u) { return !/[aeiou]/.test(u[0] + u[1]) ? 1 : u.length - 2; },
  other: ['clip', 'stop', 'spot', 'crab', 'grin', 'lamp', 'hand', 'milk'],
  read: ['drum', 'plum', 'flag', 'frog', 'nest', 'tent', 'belt', 'milk', 'mask'] },
-hook: { label: 'Clap!', title: 'Shmuli and Eli <em>clap</em>!', pic: '/pics/g1-ding-p1.webp', alt: 'Zeidy hangs a big brass bell on a wooden frame while Shmuli and Eli clap their hands',
+hook: { label: 'Clap!', title: 'A big <em>bell</em>!', pic: '/pics/g1-ding-p1.webp', alt: 'Zeidy hangs a big brass bell on a wooden frame while Shmuli and Eli clap their hands',
  lines: ['Zeidy hangs a big bell.', 'Shmuli and Eli <b>clap</b>!'],
- point: ['Say <b>clap</b> slowly: c, l, a, p.', 'The c and l are two sounds side by side. That is a <b>blend</b>.'] },
+ point: ['Say <b>clap</b> slowly: c, l, a, p.', 'The c and l are two sounds side by side. That is a <b>blend</b>.'], key: { parts: ['c', 'l', 'a', 'p'], at: [0, 1] } },
 warm: [['cup', 'I drink from a cup.'], { w: 'bed', pos: 1 }],
 teach: [
  { label: 'blend', title: 'Watch me spell <em>flag</em>.', pic: '/pics/flag-in-wind.webp', parts: ['f', 'l', 'a', 'g'],

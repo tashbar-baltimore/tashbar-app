@@ -12,9 +12,9 @@ SENT: {
  wet: 'The mop is ___.', jet: 'The ___ is big.', ten: 'Eli has ___ pens.', hen: 'The ___ sat in a pen.',
  pen: 'Avi has a red ___.', leg: 'Hop hit his ___.', web: 'Hop is on a ___!', get: 'Can I ___ a fig?'
 },
-hook: { label: 'Bedtime', title: 'Eli jumps on his <em>bed</em>!', pic: '/pics/g1-reads-p1.webp', alt: 'Eli in pajamas jumps on his bed and laughs',
- lines: ['Eli is on his <b>bed</b>.', 'He hops a lot!'],
- point: ['Say <b>bed</b> slowly: b, e, d.', 'The middle sound is <b>e</b>, like egg.'] },
+hook: { label: 'Bed', title: 'Eli on the <em>bed</em>', pic: '/pics/g1-reads-p1.webp', alt: 'Eli in pajamas jumps on his bed and laughs',
+ lines: ['Eli hops on his <b>bed</b>.', 'He hops a lot!'],
+ point: ['Say <b>bed</b> slowly: b, e, d.', 'The middle sound is <b>e</b>, like egg.'], key: { parts: ['b', 'e', 'd'], at: [1] } },
 warm: [['hot', 'The sun is very hot.'], ['dog', 'The dog wags its tail.']],
 teach: [{ w: 'net', label: 'short e', note: 'Short e, like the start of egg.' }, { w: 'bed', label: 'bed' }, { w: 'pen', label: 'pen' }],
 who: { kind: 'who', say: 'How do you spell "pen"? Who’s right?',

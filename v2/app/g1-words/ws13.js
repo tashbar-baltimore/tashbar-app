@@ -18,9 +18,9 @@ pat: { test: /oa|ow|^[^aeiou]+o$/, isLong: /oa|ow|^[^aeiou]+o$|o[^aeiou]e$/, ls:
  near: ['t', 'p', 'm', 'n', 'd', 's', 'l', 'g'],
  other: ['hop', 'pot', 'not', 'got', 'mop', 'rob', 'dot', 'sock'],
  read: ['boat', 'goat', 'coat', 'toast'] },
-hook: { label: 'Snow!', title: 'Look out the <em>window</em>!', pic: '/pics/g1-snow-p1.webp', alt: 'Snow falls outside a window while Shmuli and Eli press their hands to the glass',
+hook: { label: 'Snow!', title: 'Hop and the <em>snow</em>', pic: '/pics/g1-snow-p1.webp', alt: 'Snow falls outside a window while Shmuli and Eli press their hands to the glass',
  lines: ['Hop sees <b>snow</b>!', 'It is on his nose.'],
- point: ['Say <b>snow</b>: s, n, ow.', 'Here o and w say <b>long o</b>.'] },
+ point: ['Say <b>snow</b>: s, n, ow.', 'Here o and w say <b>long o</b>.'], key: { parts: ['s', 'n', 'ow'], at: [2] } },
 warm: [['tree', 'A bird is in the tree.'], ['eat', 'We eat lunch at noon.']],
 teach: [
  { label: 'o', title: 'Watch me spell <em>go</em>.', parts: ['g', 'o'],
