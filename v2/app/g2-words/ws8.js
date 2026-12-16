@@ -140,7 +140,7 @@ WSU({
 ]
 ],
 "sortSay": "Soft c or soft g?",
-"sortHint": "c before e says /s/. g before e often says /j/.",
+"sortHint": "The c before e says /s/. The g before e often says /j/.",
 "hook": {
 "label": "The stars",
 "title": "The stars shine in <em>space</em>!",

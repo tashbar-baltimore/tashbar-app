@@ -132,3 +132,6 @@ The 3 changes that matter most:
 1. **False heart words:** ws21 (until, button, rabbit), ws22 (open, even), ws23 (oatmeal) are called "heart words: they do not follow the rules", but each follows its unit's own rule. Move them to review words; pick real heart words.
 2. **Look-only sorts** in ws19, ws20, ws21, ws23 (the printed word goes in the pile named after its own letters); blank the part on the card. ws22's long-or-short sort is the model.
 3. **Add `builds`**; and two rules need "most": ws19 "ow before just n or l" (noun, foul), ws23 "never split a team" (react, create).
+
+## Re-review 3 of WS-G45-FIX (REV3, 2026-12-16): Pass
+`docs/v2-gallery/reviews/g45-words-fix3-rev3.json`. The 3 wrong answers are fixed (g4 ws10: every card tried in every gap fits only its own; g4 ws15: upstairs). Small notes fixed. 14 OK, 0 fails. Left, small: g5 ws7 'eddies' is still a rhyme card for teddies; in g4 ws10 Fix the note the period after 'carefuly' wraps alone to the next line.

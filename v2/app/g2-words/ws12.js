@@ -148,7 +148,7 @@ WSU({
 "sortSay": "Sort by how long i is spelled.",
 "sortHint": "Look for igh, y, or i and ie.",
 "hook": {
-"label": "The mountain",
+"label": "The hike",
 "title": "Let's hike up a <em>high</em> hill!",
 "pic": "/pics/ws-u12-hike.webp",
 "alt": "Avi ties his boots while Chaim points at the mountains",

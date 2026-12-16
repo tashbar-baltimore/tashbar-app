@@ -148,7 +148,7 @@ WSU({
 "sortSay": "Sort by how long e is spelled.",
 "sortHint": "Look for ee, ea, or the rest.",
 "hook": {
-"label": "Find it in a book",
+"label": "Find out",
 "title": "What will Chaim find out? Let's <em>see</em>!",
 "pic": "/pics/ws-u14-book.webp",
 "alt": "Chaim reads a book about a pony and a bee",

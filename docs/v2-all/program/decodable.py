@@ -73,7 +73,7 @@ def check(n, d, known):
     for top in d:
         if top in ('skill', 'builds', 'groups', 'id'): continue
         for key, s in strings(d[top], top):
-            read = top in FIELDS_READ and (key not in FIELDS_SAY or (top == 'hook' and key == 'title'))
+            read = top in FIELDS_READ and (key not in FIELDS_SAY or (top == 'hook' and key in ('title', 'label')))
             for w in words(s):
                 base = w.split("'")[0]
                 if base in known or base in NAMES or base in IRREG or len(base) <= 2: continue
