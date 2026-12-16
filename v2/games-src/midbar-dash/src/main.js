@@ -5,7 +5,7 @@
 // No line written or spoken to the boy is longer than 12 words (T below; tests/lib/midbar3d.js checks it).
 import * as THREE from 'three';
 import { initScene, resize, setQuality, setWorld, V, renderer, composer, THEMES, LANE, rnd, COLLAPSE, theme } from './scene.js';
-import { P, R, steer, begin, titleMode, campView, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
+import { P, R, steer, begin, titleMode, campView, hintRight, update, draw, makeWall, orbRibbon, rock, chests, arrive, setRunner, setFriends, curWall, shake, doorAt, WT } from './play.js';
 import { AU } from './audio.js';
 import { chaseStart, chaseGate, chaseEnd, slideStart, slideEnd, nightStart, nightEnd, finaleStart, herdStart, hawkStart, eventsInfo } from './moments.js';
 import { artInit, ask, gotPic, whenAll, pics, joined, crop, cropUrl } from './art.js';
@@ -22,7 +22,7 @@ export const T = {
   hear: 'Listen. Run through the door you hear.', hearW: 'Read the sign. Run through the door that says it.', look: 'Careful! Look-alikes. Find the one on the sign.',
   name: 'Read the sign. Run to its name or sound.', build: 'Build it piece by piece. One door at a time.', rule: 'Read the sign. Run to the group it belongs in.',
   mean: 'Read the sign. Run to what it means.', order: 'Run through the pieces in siddur order.',
-  blocked: 'Bonk! Not this door.', pickOne: 'Pick a door! Run left or right.', findRight: 'Find the right door to get through!', gotThrough: 'That’s it! Now you know it.',
+  blocked: 'Bonk! Not this door.', pickOne: 'Pick a door! Run left or right.', findRight: 'Find the right door to get through!', findGlow: 'Run to the glowing door: {d}', findGlow0: 'Run to the glowing door!', gotThrough: 'That’s it! Now you know it.',
   storm1: 'A sandstorm is behind you! Right doors push it back!', stormHit: 'The storm caught you! Shake it off!', stormBlew: 'The storm blew away {n} light!',
   escape: 'The storm is surging! Read fast and RUN!', collapse: 'The bridge is falling! Read fast and RUN!', saved: 'You crossed! The bridge held!', escaped: 'You outran the storm! +3 light', escapeTry: 'Phew! Keep running!',
   chase: 'A boulder! Read fast and reach the cave!', chaseDone: 'Into the cave! The boulder crashed past!',
@@ -295,7 +295,7 @@ const HOOKS = {
     if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.3);
     if (!G.answered) answer(G, false, false, d.c.id, w); else { pop('😖 ' + T.blocked); if (RC.stormOn) R.storm = Math.min(0.97, R.storm + 0.08); }
     if (w.style === 'ledges') pop('💦 ' + T.splash); else if (w.style === 'flags') pop('🏜️ ' + T.sandSlow);
-    tip(T.findRight); hud(); },
+    const rd = hintRight(w), nm = rd && rd.c ? (rd.c.label || '') : ''; tip(nm ? T.findGlow.replace('{d}', nm) : T.findGlow0); hud(); },
   bump(w, d) { if (w.style === 'ledges') { pop('💦 ' + T.splash); return; } if (!d) { tip(T.pickOne); pop(T.pickOne); say(T.pickOne); } else pop('😖 ' + T.blocked); },
   up(w) { if (w && w.tried) LOG.push({ k: 'shut', item: w.G && w.G.item, shut: !!w.tried.shut, cleared: w.cleared }); },
   orb() { if (!RC) return; RC.pts++; hud(); },
