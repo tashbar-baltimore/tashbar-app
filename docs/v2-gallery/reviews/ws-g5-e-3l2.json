@@ -1,0 +1,120 @@
+{
+ "batch": "WS-G5-E (g5-words ws21, ws23, ws24, ws25, ws26; seat 1L2)",
+ "reviewer": "independent (seat 3L2, session_01Ub8m76eSfsGb8Ae9A7Pv6T; built none of these)",
+ "date": "2026-12-16",
+ "kind": "lesson review",
+ "how": "Read all five files line by line: every word's sentence (fits its word only), every hidden part against every pile, teach parts, Who's right (Together, two people allowed), oops choices, story errors and fixes, rhymes, heart words (MISTAKES 2), hook pair and point (rule 14), pictures in art/CATALOG.md. Played all five to Done at 1366 and 390 with misses: 10 OK, 0 fails (repo g2-math-pv.js). Looked at ws24 opening (390) and ws26 tap-every opening (1366).",
+ "lessons": {
+  "g5-words/ws21": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Every SENT fits only its word; every hidden ending (ly, ion/ous, ic, ful/able/ty/ness) checked against every pile: where a second ending makes a word (safe+ly, direct+ly, sick+ly) the sentence and the hear button rule it out. Teach: complete+ly keeps e, usual+ly two l's, direct+ion: right. Small: (a) heart 'mathematics' is spelled as it sounds by syllables, so it is not a heart word (MISTAKES 2); 'truly' is a real one. (b) Hook point 'microscope in microscopic ... Then add the ending': microscope drops its e (microscop + ic), the opposite of this unit's keep-the-whole-base rule; use two keep examples (care in careful) or say it drops the e."
+  },
+  "g5-words/ws23": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "All 20 words sorted right by prefix; hidden prefix with 🔊: prejudge/misjudge and mistrust/distrust could fit two piles by letters alone, but he hears the word, so it holds. Who's right (incorrect, two r's) and oops (dis + approve, one s): right. Small: heart 'misspell' follows the rule taught here (mis + spell, keep every letter); the hook uses it as the rule's own example, so it is not a heart word (MISTAKES 2). Move it to the words or drop it."
+  },
+  "g5-words/ws24": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Sort less/ness right; teach y to i (emptiness), keep e (forgiveness), keep ll (stillness): right. Words 3: (a) heart 'happiness' follows y to i, taught in this very unit, and 'thoughtlessness' is thought + less + ness, so neither is a heart word (MISTAKES 2). (b) Story 'I felt glad, not sadnes.' puts a describing word next to a thing; e.g. 'I felt gladness, not sadnes.' (c) Rhyme 'chillness' is not a word a boy knows; 'peerless', 'cheerless' are hard. Pick plain rhymes (illness, ...) or another target."
+  },
+  "g5-words/ws25": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "tion / ssion / sion sorted right by base word (t: add; ss: keep; se: drop e, /zhun/); hook pair decorate / decoration with the point drop e then add ion: rule 14 met. Heart ocean, cushion: real (/shun/ spelled another way). Small: story 'I made an estimetion of the paper chains.' does not say what he guessed; e.g. 'of how many paper chains we need.'"
+  },
+  "g5-words/ws26": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Roots port / spect / tract / miss-mit with meanings; tap-every opening (looked at 1366): cards 'im?', '?ion', '?able' etc. with 🔊; '?ion' could be portion by letters, the sound settles it. Teach trans+port, in+spect, tract+or: right. Small: (a) heart 'science': sc says /s/ was already given in Unit 21 (scientific); 'sword' is a real one. (b) Story 'The trip was a great atraction. Every spectater smiled.': a trip is not an attraction and no one watches on a train; e.g. 'The old train was a great atraction. Every spectater at the station smiled.'"
+  }
+ },
+ "summary": "Pass, all five, 0 wrong answers. Small notes: heart words that follow a rule in four units (mathematics, misspell, happiness, thoughtlessness, science); three story lines to line-edit (ws24, ws25, ws26); ws24 rhyme chillness; ws21 hook point example drops its e."
+}
