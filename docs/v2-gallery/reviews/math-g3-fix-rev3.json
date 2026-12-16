@@ -1,0 +1,543 @@
+{
+ "reviewer": "independent (did not build it): session_0185JPkwjujQZgcuURgNaXNs, seat REV3",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": [
+  "g3-math-b1.json",
+  "g3-math-b2.json",
+  "math-g4b-blend.json"
+ ],
+ "note": "MATH-G3-FIX re-review of commit bdee5c13 (review fixes for MATH-G3 parts 1-2 and MATH-G4b). Supersedes g3-math-b1.json, g3-math-b2.json and math-g4b-blend.json for these 16 lessons. Played all 16 at 1366 and 390 (G2ONLY run): 32 ok, 1 FAIL (div1 instruction over 8 words, at both sizes). Both earlier wrong answers (times3 way, div2 prove) are fixed. Independent recompute of every generated item: times1-5, div1-2, est1-2, word3, mul3, rem3, pv5d, add5, sub5, fact12: 0 wrong.",
+ "lessons": {
+  "g3-math/times1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "N x 1 why fixed ('7 groups of 1 make 7'). Still open: builds names no lesson (name g2-math num2, money1); the three trays are built the same way."
+   ],
+   "upgrade": [
+    "The pushka fills with the coins he counts"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g3-math/times2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "The guide now says 'Guests are coming' (no count that clashes with the trays). Still open: help() is a plain 3-choice pick in practice and the check; her order puts times 4 before times 3."
+   ],
+   "upgrade": [
+    "The table fills with each tray he sets"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g3-math/times3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "The wrong answer is fixed: the 9s decoy is now 10 x c - 10 and a maker check stops two choices from being the same (checked 312 way items: exactly one choice equals k x c every time). At home now asks for what was taught. Still open: way() is a plain 3-choice pick (practice and check stay 3)."
+   ],
+   "upgrade": [
+    "The shtenders fill the beis medrash row by row"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g3-math/times4": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "fact() why now shows the parts ('5 x 8 = 40, and 1 x 8 = 8. Together: 48'); checked 536 pad items, every part and total right."
+   ],
+   "upgrade": [
+    "The chart fills in as he finds each fact"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g3-math/times5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "same() now puts the bigger side on either side at random, so he must count tens."
+   ],
+   "upgrade": [
+    "Cartons stack on the cart as he packs"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g3-math/div1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [
+    "'Tap the fair ways' fixed. NEW TEST FAILURE from the fix: 'Bus 3: tap the fair ways to share 36.' is 9 words (the instruction limit is 8): the test fails at 1366 and 390. Shorten it (e.g. 'Bus 3: tap fair ways to share 36.')."
+   ],
+   "change": [
+    "'Tap the fair ways' fixed. NEW TEST FAILURE from the fix: 'Bus 3: tap the fair ways to share 36.' is 9 words (the instruction limit is 8): the test fails at 1366 and 390. Shorten it (e.g. 'Bus 3: tap fair ways to share 36.')."
+   ],
+   "upgrade": [
+    "Bags drop onto the bus as he packs"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Needs work: 'Bus 3: tap the fair ways to share 36.' is 9 words (the instruction limit is 8): the test fails at 1366 and 390. Shorten it (e.g. 'Bus 3: tap fair ways to share"
+  },
+  "g3-math/div2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "The wrong answer is fixed: prove() shows the turned fact once when k = q, and the maker throws on a repeat card. Still open: inside()'s right card is still the only one that shows n (the new decoys 3 x 3 = 9 and 3 x 5 = 15 are true facts that do not show 12), so he can answer by spotting the number (MISTAKES 7b)."
+   ],
+   "upgrade": [
+    "The Seder table fills place by place"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g3-math/est1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "Today's skill is in the mixed review (I.hund); a number ending in 5 now gets the halfway why."
+   ],
+   "upgrade": [
+    "The can tower grows with each class report"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g3-math/est2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "Reasonable/not: checked 1480 slips: every wrong slip is 300+ from the estimate, every right one is the exact answer within 100, the key matches, and teach3 teaches 'Hundreds away? Count again.' Today's skill is in the mixed review."
+   ],
+   "upgrade": [
+    "Slips stamp OK or COUNT AGAIN in the case file"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g3-math/word3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "A two-step story is in the mixed review; Level 3 and the check add 'How many more cups does he need?' (x then -), so the word 'more' misleads. Checked 1301 two-step items: every step and answer right."
+   ],
+   "upgrade": [
+    "The siyum table fills with each job done"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g3-math/mul3": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "Today's skill (part by part) is in the mixed review."
+   ],
+   "upgrade": [
+    "Fill the shelf with chumashim as each order is solved"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g3-math/rem3": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "Today's skill (a remainder) is in the mixed review."
+   ],
+   "upgrade": [
+    "Show the left-over cookies going on a small extra plate"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g4-math/pv5d": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "Today's skill (rounding big numbers) is in the mixed review."
+   ],
+   "upgrade": [
+    "Let the headline type itself in the newspaper as he rounds"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g4-math/add5": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "Today's skill (a column add) is in the mixed review."
+   ],
+   "upgrade": [
+    "Show the account sheet filling in"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g4-math/sub5": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "Today's skill (across zeros) is in the mixed review; Level 3 renamed 'pick your way'."
+   ],
+   "upgrade": [
+    "Fill the thermometer on the fund board as each week is solved"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  },
+  "g4-math/fact12": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 3
+   },
+   "overall": 4,
+   "minutes": "",
+   "wrong_answers": [],
+   "answers_checked": "every changed maker run 400 times (levels and check) and recomputed by an independent script; all fixed screens read",
+   "missing": [],
+   "change": [
+    "Today's skill (an 11 or 12 fact) is in the mixed review. The split decoy '10 x s + s x b' is now as long as the answer, and oops is short: he can no longer pick by length. Checked 223 split picks: exactly one choice equals a x b."
+   ],
+   "upgrade": [
+    "Let the bags fill on the bakery shelf as each order is packed"
+   ],
+   "fit": {},
+   "appeal": {},
+   "ready": "Pass (re-review: every score 3 or more, no wrong answers)"
+  }
+ }
+}
