@@ -76,8 +76,8 @@
   var ORD = [[7, true, [74, 47, 17]], [5, false, [52, 25, 50]], [3, true, [13, 38, 83]], [9, false, [91, 19, 90]], [6, true, [6, 26, 62]]], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The page hunt', run: function bigRun(sc) {
     var o = ORD[oi], d = o[0], w = o[1] ? d * 10 : d, hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Five clues. Find each page.'); window.__big = { ask: true }; STAGE.item();
-    var right = o[2].filter(function (p) { return o[1] ? p > 9 && Math.floor(p / 10) === d : p % 10 === d; })[0];
-    var it = G4.shuf({ kind: 'pick', say: 'Clue ' + (oi + 1) + ': the ' + d + ' is worth ' + w + '.', opts: o[2].map(String), right: o[2].indexOf(right), n: String(right), short: 'clue ' + (oi + 1),
+    var right = oi === ORD.length - 1 ? 62 : o[2].filter(function (p) { return o[1] ? p > 9 && Math.floor(p / 10) === d : p % 10 === d; })[0];
+    var it = oi === ORD.length - 1 ? { kind: 'pad', n: 62, max: 2, say: 'Clue 5: 6 tens, 2 ones. Type the page.', show: BG('60 + 2 = ?'), short: 'clue 5', why: '6 tens and 2 ones: page <b>62</b>.', pay: 'Page 62!' } : G4.shuf({ kind: 'pick', say: 'Clue ' + (oi + 1) + ': the ' + d + ' is worth ' + w + '.', opts: o[2].map(String), right: o[2].indexOf(right), n: String(right), short: 'clue ' + (oi + 1),
       why: 'The ' + d + ' must be in the ' + (o[1] ? 'tens' : 'ones') + ' place' + (o[1] ? '' : ', and only there') + ': page <b>' + right + '</b>.', pay: 'Page ' + right + '!' });
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Clue ' + (oi + 1), slip: 'page ' + right }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
   } });
