@@ -60,6 +60,11 @@
       ['7 + 3 make a ten. They are not side by side.', 'That is fine! Add 17 + 13 first: 30.', '30 + 25 = <b>55</b>.'],
       [[[], ''], [[0, 2], '7 + 3 = 10'], [[0, 2], '17 + 13 = 30'], [[0, 1, 2], '30 + 25 = 55']], 'Any order gives the same total.');
   } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: why find the ten?', run: function (sc) {
+    worked(sc, 'Why find the ten first?', [24, 35, 16],
+      ['In order: 24 + 35 = 59.', '59 + 16 = 75. A trade! Hard.', 'Ten first: 24 + 16 = 40.', '40 + 35 = <b>75</b>. Same total, easy!'],
+      [[[], ''], [[0, 1], '24 + 35 = 59'], [[0, 1, 2], '59 + 16 = 75'], [[0, 2], '24 + 16 = 40'], [[0, 1, 2], '40 + 35 = 75']], 'Ten first is easier. The total is the same.');
+  } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { var it = I.three([18, 24, 12], 'Look at the ones. Which make a ten?'); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Find two that make a ten.', true];
     PV.ask(sc, { kind: 'who', say: '<em>35 + 21 + 15</em>. Who\'s right?', show: big('35 + 21 + 15'),
@@ -69,16 +74,17 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Look for two that make 10.', true]; PV.ask(sc, I.three(trio(false)), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.story(trio(false)); PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var TABLES = [[[23, 31, 17], 'Table 1'], [[16, 22, 34], 'Table 2'], [[28, 19, 12], 'Table 3']], ti = 0;
+  /* five tables: the ten in the first and last, the last two, the first and last again with a small total, the first and last of 5s, the first two */
+  var TABLES = [[[23, 31, 17], 'Table 1'], [[16, 22, 34], 'Table 2'], [[28, 19, 12], 'Table 3'], [[45, 26, 15], 'Table 4'], [[37, 13, 24], 'Table 5']], ti = 0;
   S.push({ id: 'big', sec: 'build', label: 'Set the tables', run: function bigRun(sc) {
     var t = TABLES[ti], it = I.three(t[0], t[1] + ' gets 3 trays. Find the ten!');
     it.pay = t[1] + ' gets ' + it.n + ' rugelach.';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: t[1], slip: t[0].join(' + ') + ' = ' + it.n }); ti++; if (ti < 3) bigRun(sc); else PV.go(); },
-      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Table ' + (ti + 1) + ' of 3</p>' });
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: t[1], slip: t[0].join(' + ') + ' = ' + it.n }); ti++; if (ti < TABLES.length) bigRun(sc); else PV.go(); },
+      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Table ' + (ti + 1) + ' of ' + TABLES.length + '</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Set the tables', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which table got the most?', opts: ['Table 1: 71', 'Table 2: 72', 'Table 3: 59'], right: 1, n: 'Table 2',
-      why: '72 is the biggest. 7 tens and 2 beats 7 tens and 1.', pay: 'Table 2: 72!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Which table got the most?', opts: ['Table 2: 72', 'Table 4: 86', 'Table 5: 74'], right: 1, n: 'Table 4',
+      why: '86 is the biggest. 8 tens beats 7 tens.', pay: 'Table 4: 86!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali got 70. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><b class="num">27 + 40 + 13 = 70</b></div>',

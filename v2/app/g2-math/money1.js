@@ -117,5 +117,5 @@
       '<div class="home"><b>At home:</b> count the coins in your pushka with a parent.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g2-money1', skill: 'I can count coins: quarters, dimes, nickels and pennies.', builds: 'Counting by 5s and 10s', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/math-ops-class-pushka.webp', 'Boys drop coins into the class pushka'], ['/pics/dollar-bills-and-coins.webp', 'Dollar bills with coins on top']], id: 'g2-money1', skill: 'I can count coins: quarters, dimes, nickels and pennies.', builds: 'Counting by 5s and 10s', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();
