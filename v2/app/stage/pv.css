@@ -358,3 +358,10 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 /* kind qr: divide with a remainder */
 .qrline{text-align:center;font:800 40px system-ui,sans-serif;margin:10px 0}.qrb{display:inline-block;min-width:70px;padding:2px 10px;border:3px solid #c99a00;border-radius:12px;background:#fff}.qrb.cur{background:#fff3c4}
 @media (max-width:600px){.qrline{font-size:28px}.qrb{min-width:50px}}
+/* kind ldiv: long division */
+.ldiv{display:table;margin:6px auto;font:800 34px/1.25 ui-monospace,Menlo,monospace}
+.lrow{display:flex}.lrow span{width:40px;text-align:center}.lrow .ll{width:64px;text-align:right;padding-right:6px;color:#3550a0}
+.lrow.lq{color:#2e7a3c;border-bottom:4px solid #3550a0}.lrow.lm span:not(.ll):not(:empty){border-bottom:3px solid #7a5a2e}.lrow.lm{color:#7a5a2e;font-size:28px}
+.lrow span.on{background:#fff3c4;border-radius:8px}
+@media (max-width:600px){.ldiv{font-size:26px}.lrow span{width:30px}.lrow .ll{width:52px}}
+.lrow .ll{white-space:nowrap}.ldd .ll{border-right:4px solid #3550a0;border-radius:0 0 12px 0}
