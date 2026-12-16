@@ -159,7 +159,9 @@ alone and it tells him if he was right.
   siddur line (`LINEY` in app.js: line size, marked by mistakes, line steps in Fix it now).
 - Step 2b (branch `claude/kriyah-chumash-rank`, on top of step 2): the top rank is now "reads the siddur and the chumash smoothly"
   (Prince needs phrase, line, cword, pasuk); the checkup's last reading section has 2 chumash words and the first pasuk.
-- NEXT: step 3, Bereishis 1:6-8 (the second day) words and pesukim; every word printed mark by mark and checked before the PR.
+- Step 3 (branch `claude/kriyah-chumash-day2`, on top of 2b): Bereishis 1:6-8, 8 more Chumash words and 3 more pesukim (pausal
+  הַמָּיִם in 1:6, שָׁמָיִם in 1:8; כֵן with no dot after וַיְהִי־).
+- NEXT: step 4, Bereishis 1:9-13 the same way (print every word mark by mark first); then the rebbe's list in `docs/kriah/CHECK.md`.
 
 ## Checks
 ```
