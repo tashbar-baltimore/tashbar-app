@@ -88,3 +88,6 @@ body.st{background:#cfe8fb;overflow:hidden;height:100vh}
 @media (max-width:700px){.sk-friend{padding:4px 8px 6px 4px;min-height:96px}.sk-friend img{height:90px}.sk-says{font-size:15px;padding:4px 8px}.sk-says b{font-size:30px}.sk-who{gap:8px}
   .sk-beam{min-width:96px;height:72px}.sk-beam b{font-size:34px}.sk-pick{gap:8px}.sk-check{gap:6px}.sk-beam.sk-fits b,.sk-beam.sk-fixit b{font-size:22px}.sk-cbtn .sk-beam{min-width:120px}}
 @media (prefers-reduced-motion:reduce){.sk-fuse i{animation:none}}
+
+.sk-titlebg{position:fixed;inset:0;background-size:cover;background-position:center;z-index:-1;pointer-events:none}
+#ui .sk-title{position:relative}
