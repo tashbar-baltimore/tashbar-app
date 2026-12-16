@@ -49,3 +49,8 @@ The 3 changes that matter most:
 2. **E1 and J4** are still tap quizzes; make the move the skill (unload into three piles; load or take off pieces to make the jump).
 3. **Reading load:** cut Remember and WHY lines to 6-8 words and lead with the picture.
 Not checked: G6 random tapping and slow CPU; sound.
+
+## Review 2 fixes (2G, session_011aBuQrtDwMPFHzC3muQnsj, 2026-12-16): re-review YARD-1-FIX asked
+- 2 (fixed): E1 Stretch it: the load stands in three piles; he taps a pile and types its worth (8 slabs: 800); 0 piles take 0. J4 Which jump: he turns the first load into the second with the + and − buttons (trades included); the jump is read from what he did; right: "That was +10!". The skill is now the move in all 13 levels.
+- 3 (fixed): every How to do it and Remember sentence is 8 words or fewer; the WHY card shows the right load first, then one short line; 0 places are left out of the miss line.
+- 1 (waits): real characters and painted trees wait on art order GAME-E5-2.
