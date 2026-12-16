@@ -1,0 +1,160 @@
+{
+ "reviewer": "independent (did not build it): session_0185JPkwjujQZgcuURgNaXNs, seat REV3",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "note": "MATH-G4c review: g4-math expr5, cmp5, mul5b, mul5a. Played all 4 to Done at 1366 and at 390 with misses (8 ok, 0 FAIL); audit: every rule met but the review. 0 wrong answers.",
+ "lessons": {
+  "g4-math/expr5": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "every generated item of the levels and the check, 400 runs each (expr5 5,079, cmp5 3,925, mul5b 5,936, mul5a 1,747 unique items) recomputed by an independent script: expression trees, bar models, column steps and carries, estimates (nearest thousand), equations and story picks; every hand-written item (warm-ups, worked examples, we do, oops, mixed review) read and worked: 0 wrong",
+   "missing": [
+    "Today names two skills: expressions with ( ) and a letter in a bar model (Level 3, the check's barq items). Make the bar model serve the ( ) skill or give it its own lesson (cmp5 already teaches bars)."
+   ],
+   "change": [
+    "Teach one skill: today is 'work out an expression with ( ), and find a letter with a bar model'. Keep ( ) and left-to-right here; move the bar-model items (Level 3, check items 2 and 5) to cmp5 or a lesson of their own.",
+    "builds describes skills instead of naming lessons: name the exact lesson (e.g. 'Grade 3 Math word3 and Grade 4 fact12') (MISTAKES 15).",
+    "Big moment: good (pick the story's expression, then tap the sign to do first). Add one order where the ( ) changes the answer, so he sees why ( ) matters, e.g. 20 − (2 + 3) next to 20 − 2 + 3."
+   ],
+   "upgrade": "",
+   "fit": {
+    "verdict": "fits",
+    "why": "Grade 4 batch 3 in the order of the Math map"
+   },
+   "appeal": {
+    "score": 4,
+    "why": "real hands-on kinds (tap the sign, bar model, columns with carries) in a Chanukah/kugel/store story"
+   },
+   "ready": "Pass (every score 3 or more, no wrong answers)"
+  },
+  "g4-math/cmp5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "every generated item of the levels and the check, 400 runs each (expr5 5,079, cmp5 3,925, mul5b 5,936, mul5a 1,747 unique items) recomputed by an independent script: expression trees, bar models, column steps and carries, estimates (nearest thousand), equations and story picks; every hand-written item (warm-ups, worked examples, we do, oops, mixed review) read and worked: 0 wrong",
+   "missing": [],
+   "change": [
+    "Practice: the 'Which finds what Akiva has?' pick (more than / times as many) is a plain 3-choice pick in each level and the check: let him build the bar (one box more, or k same boxes) before picking.",
+    "builds describes skills instead of naming lessons: name the exact lesson (e.g. 'Grade 3 Math word3 and Grade 4 fact12') (MISTAKES 15).",
+    "Names: every item is Akiva/Dovi; mix the pairs in the levels as the pick items already do (Avi, Baruch, Hillel, Mendy)."
+   ],
+   "upgrade": "",
+   "fit": {
+    "verdict": "fits",
+    "why": "Grade 4 batch 3 in the order of the Math map"
+   },
+   "appeal": {
+    "score": 4,
+    "why": "real hands-on kinds (tap the sign, bar model, columns with carries) in a Chanukah/kugel/store story"
+   },
+   "ready": "Pass (every score 3 or more, no wrong answers)"
+  },
+  "g4-math/mul5b": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "every generated item of the levels and the check, 400 runs each (expr5 5,079, cmp5 3,925, mul5b 5,936, mul5a 1,747 unique items) recomputed by an independent script: expression trees, bar models, column steps and carries, estimates (nearest thousand), equations and story picks; every hand-written item (warm-ups, worked examples, we do, oops, mixed review) read and worked: 0 wrong",
+   "missing": [
+    "Two lines to fix: the mixed review's 'Hillel has 45, 5 times as many. Find n.' does not say as many as whom; the carry why 'The 1 tens go to the tens column' (say 'The 1 ten goes')."
+   ],
+   "change": [
+    "Mixed review: 'Hillel has 45, 5 times as many. Find n.' -> 'Hillel has 45. That is 5 times as many as Zevi. Find n.'",
+    "Carry why: 'The 1 tens go to the tens column' -> 'The 1 ten goes to the tens column' (and 'The 2 tens go' for 2+).",
+    "Level 1 '2 and 3 digits' draws 10 × 4 and 100 × 7 (no carry, nothing to learn); draw numbers with at least one carry."
+   ],
+   "upgrade": "",
+   "fit": {
+    "verdict": "fits",
+    "why": "Grade 4 batch 3 in the order of the Math map"
+   },
+   "appeal": {
+    "score": 4,
+    "why": "real hands-on kinds (tap the sign, bar model, columns with carries) in a Chanukah/kugel/store story"
+   },
+   "ready": "Pass (every score 3 or more, no wrong answers)"
+  },
+  "g4-math/mul5a": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "every generated item of the levels and the check, 400 runs each (expr5 5,079, cmp5 3,925, mul5b 5,936, mul5a 1,747 unique items) recomputed by an independent script: expression trees, bar models, column steps and carries, estimates (nearest thousand), equations and story picks; every hand-written item (warm-ups, worked examples, we do, oops, mixed review) read and worked: 0 wrong",
+   "missing": [],
+   "change": [
+    "The 'Which fact helps with 30 × 40?' pick: '30 + 40' and '3 + 4' are easy to rule out; use '3 × 40' or '30 × 4' as decoys so he must count zeros.",
+    "builds describes skills instead of naming lessons: name the exact lesson (e.g. 'Grade 3 Math word3 and Grade 4 fact12') (MISTAKES 15).",
+    "Order of lessons: mul5a builds on mul5b (multiply by 1 digit); rename or reorder so the letter order matches the teaching order."
+   ],
+   "upgrade": "",
+   "fit": {
+    "verdict": "fits",
+    "why": "Grade 4 batch 3 in the order of the Math map"
+   },
+   "appeal": {
+    "score": 4,
+    "why": "real hands-on kinds (tap the sign, bar model, columns with carries) in a Chanukah/kugel/store story"
+   },
+   "ready": "Pass (every score 3 or more, no wrong answers)"
+  }
+ }
+}

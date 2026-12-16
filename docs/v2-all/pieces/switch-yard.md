@@ -59,3 +59,6 @@ Also: G6 (30 s of random tapping at CPU 4x, G6=1 for 5 minutes) is in the test a
 
 ## Later grammar skills open 1.0's lines (3G, 2026-12-16, while SW-1-FIX waits)
 No new lines: 25 skills of Levels 2-5 in `program.json` now name the 1.0 line that teaches them (N1 nouns; N4 action verbs; P1 singular and plural; D1, D2 adjectives; T1, T3 tenses; P2 irregular plurals; A1, A2 adverbs; T2, T4, F2 irregular verbs; B1 concrete and abstract nouns), and `SWBANK.rung(code)` opens that line (bank.js `also`). Only exact fits were mapped; the rest stay "level to come". `v2/tests/switch-yard.js` checks every "line X" in program.json against rung().
+
+## Re-review (2G2, 2026-12-16): Needs work (`docs/v2-gallery/reviews/switch-yard-rev-2g2.json`)
+Look 3, correctness 5, excitement 3, fun 3, feel 4; no wrong cars (C9 checked again by hand). Fixed and working: C9 wording, intro font, 1.0's twists, the big finish, G6. Next: (1) the station, cars and far city are still code-drawn boxes, and at 1366 the signal lamp sits on Reb Yona's chest and the clock pole runs through him; the boy is hidden behind the Noun lever; send GAME-E3-2. (2) The Level 2 lines S1-O12 (where the grammar lessons send boys) have no twist: give them one. (3) The end card leaves "time." alone on a line at 1366.

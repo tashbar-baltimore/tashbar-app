@@ -34,7 +34,7 @@
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The supply room', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'About how many pencils?', show: B('6 × 144'), opts: ['About 90', 'About 900', 'About 9,000'], right: 1, n: 'about 900',
-      why: '144 is about 150. 6 × 150 = 900. So <b>about 900</b>.', pay: 'About 900!' }, 'learn', PV.go);
+      why: '144 is between 100 and 200. 6 × 100 = 600. 6 × 200 = 1,200. So <b>about 900</b>, not 90 or 9,000.', pay: 'About 900!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     var it = { kind: 'area', a: 214, b: 3, n: 642, say: 'Warm-up! Multiply part by part.', show: B('214 × 3'), short: '214 × 3', why: '600 + 30 + 12 = <b>642</b>.' }; it.pay = '642!'; PV.ask(sc, it, 'learn', PV.go);
@@ -57,13 +57,13 @@
       ['2,135 is about 2,000.', '2,000 × 4 = 8,000.', '8,540 is close to 8,000.', 'The size is right!'], 'Close to the estimate: good.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones first: 7 × 5. Write one digit, carry the rest.', false]; var it = I.col(237, 5); it.pay = '1,185!'; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Did the carried 3 get added?', true];
+  S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Did the carried 5 get added?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 48 × 7? Who\'s right?', show: B('48 × 7'),
       opts: [{ name: 'Dovid', say: '8 × 7 = 56, 4 × 7 = 28: 286', pic: PIC.dovid }, { name: 'Chaim', say: '56: write 6, carry 5. 28 + 5 = 33: 336', pic: PIC.chaim }], right: 1,
       why: 'The 5 tens carried must be added: 28 + 5 = 33. <b>336</b>. Check: 50 × 7 = 350, close.', pay: 'Chaim added the carry!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Round 3,092 to 3,000. Times 6.', true]; var it = { kind: 'pick', say: 'About how much is 3,092 × 6?', show: B('3,092 × 6'), opts: ['1,800', '18,000', '180,000'], right: 1, n: '18,000', why: '3,092 is about 3,000. 3,000 × 6 = <b>18,000</b>.' }; PV.ask(sc, it, 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A 0 in the tens: 0 × 6 is 0, plus the carry.', true]; PV.ask(sc, I.col(3092, 6), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['A 0 in the hundreds: 0 × 6 is 0, plus the carry.', true]; PV.ask(sc, I.col(3092, 6), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   var ORD = [[144, 6, 'Grade 4', 'pencils'], [250, 8, 'The office', 'envelopes'], [1275, 4, 'The library', 'labels'], [2048, 5, 'Grade 7', 'sheets of paper'], [3496, 7, 'The yeshiva', 'stickers']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Supply orders', run: function bigRun(sc) {
@@ -74,7 +74,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '305 × 4 = 1,200 ?'),
-      opts: ['He lost the 5 × 4.', 'He added 305 + 4.', 'Nothing. It is right.'], right: 0, n: 'lost the ones',
+      opts: ['He added 305 + 4.', 'He lost the 5 × 4.', 'Nothing. It is right.'], right: 1, n: 'lost the ones',
       why: '5 × 4 = 20: write 0, carry 2. 0 × 4 + 2 = 2. 3 × 4 = 12. 305 × 4 = 1,220.', pay: 'Every column counts!' }, 'learn', function () {
       var it = I.col(305, 4); it.say = 'Fix it. Multiply 305 × 4.'; PV.ask(sc, it, 'learn', PV.go);
     });

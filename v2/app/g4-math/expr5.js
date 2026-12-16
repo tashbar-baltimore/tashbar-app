@@ -25,7 +25,7 @@
     /* the story's expression: every choice uses the same numbers, so he must read which part comes first */
     match: function () { var k = R(2, 5), v = R(3, 9), a = k * v + R(5, 25), right = a + ' − (' + k + ' × ' + v + ')';
       return G4.shuf({ kind: 'pick', say: 'Which expression tells the story?', show: '<div class="tstory">Yossi has $' + a + '. He buys ' + k + ' games at $' + v + ' each. How much is left?</div>',
-        opts: [right, '(' + a + ' − ' + k + ') × ' + v, a + ' − ' + k + ' + ' + v], right: 0, n: right, short: 'story: ' + right,
+        opts: [right, '(' + a + ' − ' + k + ') × ' + v, '(' + a + ' − ' + v + ') + ' + k], right: 0, n: right, short: 'story: ' + right,
         why: 'First the cost: ' + k + ' × ' + v + ' = ' + k * v + '. Then take it from $' + a + ': <b>' + right + ' = ' + (a - k * v) + '</b>.' }); },
     bar: function (k) { k = k == null ? R(0, 3) : k;
       if (k === 0) { var T0 = R(40, 99), a = R(11, T0 - 11); return { kind: 'barq', top: T0, parts: [a, 'n'], op: '−', a: T0, b: a, n: T0 - a, say: 'The whole is ' + T0 + '. Find n.', short: T0 + ' = ' + a + ' + n', why: 'n is the part that is missing: ' + T0 + ' − ' + a + ' = <b>' + (T0 - a) + '</b>.' }; }
@@ -43,11 +43,11 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The toy store', run: function (sc) {
     PV.show(sc, STAGE.say('Chanukah shopping at the <em>toy store</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Shmuel has $20.</p><p>He buys 2 games at $6.</p><p>How much is left?</p></div></div>');
+      '<p>Shmuel counts his money: $20.</p><p>He buys 2 games at $6.</p><p>How much is left?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The toy store', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'What does Shmuel do first?', show: '<div class="tstory">Shmuel has $20. He buys 2 games at $6.</div>', opts: ['2 × 6: what the games cost', '20 − 2: take away 2', '20 + 6: add a game'], right: 0, n: '2 × 6 first',
+    PV.ask(sc, { kind: 'pick', say: 'What does Shmuel do first?', show: '<div class="tstory">Shmuel has $20. He buys 2 games at $6.</div>', opts: ['20 − 2: two fewer dollars', '2 × 6: what the games cost', '20 + 6: one more game'], right: 1, n: '2 × 6 first',
       why: 'First find what the games cost: 2 × 6 = 12. Then 20 − 12 = <b>8 dollars left</b>.', pay: '$8 left!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -101,7 +101,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '(8 + 2) × 5 = 18 ?'),
-      opts: ['He did 2 × 5 first.', 'He did 8 + 2 first.', 'Nothing. It is right.'], right: 0, n: 'skipped the ( )',
+      opts: ['He did 8 + 2 first.', 'Nothing. It is right.', 'He did 2 × 5 first.'], right: 2, n: 'skipped the ( )',
       why: 'The ( ) go first: 8 + 2 = 10. Then 10 × 5 = 50. He did 2 × 5 = 10, then 8 + 10 = 18.', pay: 'The ( ) go first!' }, 'learn', function () {
       var it = ex(X('×', X('+', 8, 2, 1), 5), 'Fix it. Work out (8 + 2) × 5.'); it.why = walk(it.t); PV.ask(sc, it, 'learn', PV.go);
     });
