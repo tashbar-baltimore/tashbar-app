@@ -29,7 +29,7 @@
     { name: 'Level 2: past 10', n: 4, gen: function (k) { return [I.past, I.past, function () { return I.pic(true); }, I.past][k](); } },
     { name: 'Level 3: just numbers', n: 4, gen: function (k) { return [function () { return I.num(false); }, I.match, function () { return I.num(true); }, I.match][k](); } }
   ];
-  var checkSet = function () { return [I.small(), I.past(), I.num(false), I.match(), I.pic(true), I.num(true)]; };
+  var checkSet = function () { return [I.past(), I.small(), I.num(false), I.match(), I.pic(true), I.num(true)]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The snack stand', run: function (sc) {
     PV.show(sc, STAGE.say('Plums at the <em>stand</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -94,5 +94,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can add with <em>counters</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your baskets', home: 'put 4 spoons, then 3 more. Count them all.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-add1', skill: 'I can add two numbers with counters.', builds: 'Counting to 10', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.01' }, grower: { label: 'Plums', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-add1', skill: 'I can add two numbers with counters.', builds: 'Level K: Fill the Frame (counting to 10)', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.01' }, grower: { label: 'Plums', slots: 40 }, screens: S }); });
 })();

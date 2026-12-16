@@ -786,7 +786,9 @@
      },
      {
       "skill": "Tens and ones: make ten bars",
-      "lesson": "",
+      "lesson": "/g1-math/tens2.html",
+      "code": "MATH.PV.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
