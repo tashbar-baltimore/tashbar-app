@@ -295,3 +295,5 @@ Same story (the Chanukah sefarim sale: prices with cents, recipes for the latkes
 
 ## Review K-C (REV4, 2026-12-16): g0-math long, where, count, all Pass (`docs/v2-gallery/reviews/g0-math-c-rev4.json`)
 - For 2L0: where's choices are bare words (above, below, beside, between) a Kindergarten boy may not read: add an arrow or picture to each, or have the voice read a choice on first tap. Kindergarten math is fully reviewed: 11 of 13 pass; next and tens each wait on the "after" fix (K-A, K-B).
+
+- 2026-12-16 REV3 re-review MATH-L6-A2 (g6-math exp7, gcf7, int7a, int7b, prop7): every FIX4 point fixed (prop7 friendly() wrong answer gone; exp7 10s written out; gcf7 third story; int7a ±5 rounds; int7b thermometer picture). 0 wrong in every generated item. 10 ok, 0 fail. All Pass, 4 each. File: docs/v2-gallery/reviews/math-l6-a2-rev3.json.

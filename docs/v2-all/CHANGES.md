@@ -141,3 +141,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Every Level 4-5 Word Study "Who's right?" now shows three boys spelling the word, two of them wrong, so a guess pays a third of the time (shared builder `ws-unit.js`, a unit's `who.c`).
 - Level K math "what comes right after / right before" and "count by tens: what comes next?" (g0-math next, tens), Level 1 shapes (g1-math shp: a square on dots must have 4 same sides and page corners) and Level 1 spelling ai / ay (g1-words ws9b: the true rule, ai never at the end) now meet every rule (seat FIX4, passed FIX4-A, 3G). Level K trays show their 10 rolls; on a phone the "10 in a row" banner no longer covers the question.
 - Waits on nothing. The reading stage's guides now have a face for each mood (12 pictures in art/); the reading lessons they show in live on the review-room branch.
+- 2026-12-16 Level 6 math batch 1 (powers, primes and GCF/LCM, integers, the smart ways to multiply) passed its re-review.
+- 2026-12-16 Level 6 math: the "multiply first" question now has one right answer every time.
