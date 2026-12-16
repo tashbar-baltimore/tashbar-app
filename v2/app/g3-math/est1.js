@@ -97,7 +97,8 @@
       { kind: 'pad', n: 280, say: 'What is 7 × 40?', show: '<div class="num" style="text-align:center">7 × 40 = <span style="color:#e0452b">?</span></div>', why: '7 × 4 = 28. 28 tens = <b>280</b>.' },
       { kind: 'pad', n: 7, say: 'What is 56 ÷ 8?', show: '<div class="num" style="text-align:center">56 ÷ 8 = <span style="color:#e0452b">?</span></div>', why: '8 × 7 = 56: <b>7</b>.' },
       { kind: 'pad', n: 49, say: 'What is 7 × 7?', show: '<div class="num" style="text-align:center">7 × 7 = <span style="color:#e0452b">?</span></div>', why: '7 × 7 = <b>49</b>.' },
-      { kind: 'pad', n: 345, say: 'What is 300 + 40 + 5?', show: '<div class="num" style="text-align:center">300 + 40 + 5 = <span style="color:#e0452b">?</span></div>', why: '<b>345</b>.' }
+      { kind: 'pad', n: 345, say: 'What is 300 + 40 + 5?', show: '<div class="num" style="text-align:center">300 + 40 + 5 = <span style="color:#e0452b">?</span></div>', why: '<b>345</b>.' },
+      I.hund()   /* today's skill in the mixed review (MISTAKES 7) */
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
     one();

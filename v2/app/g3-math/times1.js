@@ -16,7 +16,7 @@
     two: function () { var c = R(3, 9); return I.rows(2, c); },
     five: function () { var r = R(2, 6); return I.rows(r, 5); },
     fact: function (a, b) { return { kind: 'pad', n: a * b, say: 'What is ' + a + ' × ' + b + '?', show: '<div class="num" style="text-align:center">' + a + ' × ' + b + ' = <span style="color:#e0452b">?</span></div>', short: a + ' × ' + b,
-      why: a === 0 || b === 0 ? 'Zero groups, or groups of zero: <b>0</b>.' : a === 1 || b === 1 ? 'One group of ' + (a * b) + ': it stays <b>' + a * b + '</b>.' : a === 2 || b === 2 ? 'Times 2 is a double: <b>' + a * b + '</b>.' : a === 10 || b === 10 ? 'Times 10 puts a 0 on the end: <b>' + a * b + '</b>.' : 'Count by 5s: <b>' + a * b + '</b>.' }; },
+      why: a === 0 || b === 0 ? 'Zero groups, or groups of zero: <b>0</b>.' : a === 1 ? 'One group of ' + b + ' is just <b>' + b + '</b>.' : b === 1 ? a + ' groups of 1 make <b>' + a + '</b>.' : a === 2 || b === 2 ? 'Times 2 is a double: <b>' + a * b + '</b>.' : a === 10 || b === 10 ? 'Times 10 puts a 0 on the end: <b>' + a * b + '</b>.' : 'Count by 5s: <b>' + a * b + '</b>.' }; },
     easy: function () { var e = PV.pick([0, 1, 2, 5, 10]), o = R(2, 9); return R(0, 1) ? I.fact(e, o) : I.fact(o, e); },
     build: function (r, c) { return { kind: 'arr', r: r, c: c, max: 10, n: r * c, ansText: r + ' × ' + c, say: 'Build ' + r + ' × ' + c + '.', short: 'build ' + r + ' × ' + c,
       why: r + ' rows, ' + c + ' in each row: <b>' + r * c + '</b>.' }; }

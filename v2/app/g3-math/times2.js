@@ -77,7 +77,7 @@
     var t = TB[ti]; window.__big = { ask: true }; STAGE.item();
     var it = I.build(t[0], t[1]); it.say = 'Table ' + (ti + 1) + ': ' + t[0] + ' rows of ' + t[1] + ' ' + t[2] + '.'; it.pay = t[0] + ' × ' + t[1] + ' = ' + t[0] * t[1] + ' ' + t[2] + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: t[0] * t[1] + ' ' + t[2], slip: t[0] + ' × ' + t[1] }); ti++; if (ti < TB.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="A braided challah on a silver tray" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Twenty guests are coming. Set each table.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="A braided challah on a silver tray" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Guests are coming. Set each table.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Set the tables', run: function (sc) {
     var it = I.six(7); it.say = '6 trays of 7 cookies. How many?'; it.pay = '42 cookies for dessert!';

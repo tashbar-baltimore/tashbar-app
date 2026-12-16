@@ -95,3 +95,7 @@ answer's size; the beam's planks do. The answer key is still in the page (SKYBAN
 ## Rebuild (seat 2G2, 2026-12-16)
 - Picture order GAMES-SKY-2 sent (10: paint for the people, faces, title). Stand-in: tinted library textures on every figure part, rope texture on bindings.
 - Still waiting: those pictures; then review 2 and the HoS look.
+
+## Review 2 (REV4, fresh reviewer, 2026-12-16): Needs work
+Look 3, correctness 5, excitement 3, fun 3, feel 4; skill is the mechanic 5 (broccoli test passed). **No wrong answers:** all 1,659 facts worked from the spoken words, every level asks only its own facts, the help steps are true. `node v2/tests/sky-bridges.js` all green; played MX at 1366 and TA at 390 with misses, no errors. Full file: `docs/v2-gallery/reviews/sky-bridges-rev4.json`.
+The 3 changes that matter most: (1) the painted people in (block figures and painted 2D friends now share a screen); (2) the phone: the builder is about 20 px and half the screen is empty sky, the card title is cut; (3) one new move per chapter: 16 of 20 turns are still "type a number". Small: "Bridge 21" while the bar says 14 of 20; A5 "10 plus 8" help line; MQ "1 rows of 1".
