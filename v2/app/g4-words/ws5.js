@@ -28,7 +28,7 @@ hookb: { kind: 'pick', say: 'Which word says long o?', show: '<p class="spsent">
 teach: [
  { label: 'oa', title: 'Watch me spell <em>groan</em>.', parts: ['g', 'r', 'oa', 'n'], notes: ['/g/. Write <b>g</b>.', '/r/. Write <b>r</b>.', 'Long o in the middle. Here it is <b>oa</b>.', '/n/. Write <b>n</b>.'], end: 'oa is often in the middle: groan, load, coach. (mole and bolt are other ways.)' },
  { label: 'ow', title: 'Now <em>flow</em>.', parts: ['f', 'l', 'ow'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Long o at the end. Here it is <b>ow</b>.'], end: 'ow is often at the end: flow, mows. (go and so use just o.)' },
- { label: 'o + ld', title: 'Now <em>mold</em>.', parts: ['m', 'o', 'l', 'd'], notes: ['/m/. Write <b>m</b>.', 'Long o, all alone. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/d/. Write <b>d</b>.'], end: 'o before ld, lt, st often says long o: mold, bolt, most.' }
+ { label: 'o + ld', title: 'Now <em>mold</em>.', parts: ['m', 'o', 'l', 'd'], notes: ['/m/. Write <b>m</b>.', 'Long o, all alone. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/d/. Write <b>d</b>.'], end: 'o before ld and lt says long o: mold, bolt. most and post too.' }
 ],
 who: { kind: 'who', say: 'How do you spell "load"? Who’s right?', show: '<p class="spsent">Help me ___ the van for the trip.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'load' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'lowd' } ], right: 0,

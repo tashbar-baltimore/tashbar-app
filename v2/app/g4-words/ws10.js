@@ -8,9 +8,9 @@ id: 'g4-ws10', skill: 'I can spell words with suffixes.', builds: 'Unit 6: prefi
 say: { sickly: 'sick + ly', hardly: 'hard + ly', kindly: 'kind + ly', carefully: 'care + ful + ly', spoonful: 'spoon + ful', wonderful: 'wonder + ful', helpful: 'help + ful',
  illness: 'ill + ness', weakness: 'weak + ness', darkness: 'dark + ness', goodness: 'good + ness', darkest: 'dark + est' },
 groups: [
- { bin: '-ly', tap: '-ly at the end', words: ['sickly', 'hardly', 'kindly', 'carefully'] },
- { bin: '-ful', tap: '-ful at the end', words: ['spoonful', 'wonderful', 'helpful'] },
- { bin: '-ness, -est', tap: 'ness or est', words: ['illness', 'weakness', 'darkness', 'goodness', 'darkest'] }
+ { bin: 'a thing: the ___', tap: 'a suffix that makes a thing', tapSay: 'Tap the words that name a thing.', words: ['illness', 'weakness', 'darkness', 'goodness', 'spoonful'] },
+ { bin: 'describes: a ___ plant', tap: 'a suffix that makes a describing word', tapSay: 'Tap the words that describe a thing.', words: ['sickly', 'wonderful', 'helpful', 'darkest'] },
+ { bin: 'tells how: he did it ___', tap: 'a suffix that tells how', tapSay: 'Tap the words that tell how.', words: ['kindly', 'carefully', 'hardly'] }
 ],
 SENT: {
  sickly: 'The ___ plant needs more sun.', hardly: 'I could ___ see in the fog.', kindly: 'He ___ held the door for us.', carefully: 'Carry the eggs ___.',
@@ -22,7 +22,7 @@ RHY: [ ['bark', ['dark', 'spark'], ['dirt', 'kind']], ['hood', ['good', 'wood'],
 warm: [ ['morning', 'We daven in the morning.'], ['guard', 'A guard stood at the gate.'] ],
 review: [ ['subway', 'We rode the subway.'], ['shriek', 'We heard a shriek.'] ],
 heart: [ ['beautiful', 'What a beautiful sky!'], ['truly', 'I am truly sorry.'], ['busy', 'Abba is busy.'] ],
-sortSay: 'Sort by the suffix.', sortHint: 'Look at the end of the word.',
+sortSay: 'Sort by what the suffix makes.', sortHint: 'Try each word in the gap: the ___, a ___ plant, he did it ___.',
 hook: { label: 'The dark night', title: 'The stars shone in the <em>darkness</em>.', pic: '/pics/big-dipper-and-north-star.webp', alt: 'Night sky with bright stars above rocky mountains',
  lines: ['It was the <b>darkest</b> night of the month.', 'What a <b>wonderful</b> sight!', 'ness, est, ful: endings that add to a word.'] },
 hookb: { kind: 'pick', say: 'Which word means full of wonder?', show: '<p class="spsent">-ful means full of.</p>', opts: ['wonderful', 'wondering'], right: 0, n: 'wonderful',

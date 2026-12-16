@@ -9,9 +9,9 @@ say: { funniest: 'funny: y to i, + est', skipping: 'skip + p + ing', saving: 'sa
  replied: 'reply: y to i, + ed', cried: 'cry: y to i, + ed', carried: 'carry: y to i, + ed', tried: 'try: y to i, + ed',
  easily: 'easy: y to i, + ly', prettily: 'pretty: y to i, + ly', happily: 'happy: y to i, + ly', busily: 'busy: y to i, + ly' },
 groups: [
- { bin: '+ er, est', tap: 'er or est', words: ['funnier', 'merrier', 'happier', 'tiniest'] },
- { bin: '+ ed', tap: 'ed', words: ['replied', 'cried', 'carried', 'tried'] },
- { bin: '+ ly', tap: 'ly', words: ['easily', 'prettily', 'happily', 'busily'] }
+ { blank: 'er$|est$', bin: 'compares: + er, est', tap: 'er or est', tapSay: 'Tap the words that compare.', words: ['funnier', 'merrier', 'happier', 'tiniest'] },
+ { blank: 'ed$', bin: 'already happened: + ed', tap: 'ed', tapSay: 'Tap the words that already happened.', words: ['replied', 'cried', 'carried', 'tried'] },
+ { blank: 'ly$', bin: 'tells how: + ly', tap: 'ly', tapSay: 'Tap the words that tell how.', words: ['easily', 'prettily', 'happily', 'busily'] }
 ],
 SENT: {
  crying: 'The baby is ___ again.',
@@ -24,7 +24,7 @@ RHY: [ ['side', ['cried', 'replied'], ['sad', 'easily']], ['fried', ['tried', 'd
 warm: [ ['skipping', 'We went skipping home.'], ['saving', 'I am saving my money.'] ],
 review: [ ['hobbies', 'His hobbies are fun.'], ['knock', 'Knock on the door.'] ],
 heart: [ ['played', 'We played ball.'], ['crying', 'The baby is crying.'], ['says', 'Ima says it is time.'] ],
-sortSay: 'Sort by the ending.', sortHint: 'Look at the end: er, est, ed or ly?',
+sortSay: 'Hear each word. Sort by its ending.', sortHint: 'Compares? Already happened? Tells how?',
 hook: { label: 'Scout', title: 'Scout the dog licked Tzvi Hirsch!', pic: '/pics/core-c45-b2-ch8.webp', alt: 'A search dog licks a boy’s face while a ranger arrives',
  lines: ['He laughed <b>happily</b>. It was the <b>funniest</b> moment of the trip.', 'happy → happily. funny → funniest.', 'The y turned into an i!'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">He ___ to my letter.</p>', opts: ['replyed', 'replied'], right: 1, n: 'replied',
