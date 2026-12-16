@@ -1,7 +1,7 @@
 /* v2/app/games/sky-bridges/bank.js: THE SKY BRIDGES 2.0, the levels and THE JUDGE (HoS 2026-12-15: "our best games must be rebuilt in 2.0
    now"; "2.0 checking every answer").
    The item makers and the answer rule are 1.0's, copied UNCHANGED from src/GameSky.js (branch claude/work-game-G-E1G-4, every answer worked
-   two ways in tests/lib/games.js): six chapters, the Grade 2 and Grade 3 fact rungs in ladder order (22 levels, 938 facts).
+   two ways in tests/lib/games.js): six chapters, the Grade 2 and Grade 3 fact rungs in ladder order; the 2.0 block below makes it follow the Math facts map (30 levels).
    The page gets items WITHOUT their key and asks SKYBANK.judge(level, item number, what he sent). */
 (function () {
 var GC_GAMES = {};
@@ -86,6 +86,43 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   };
 })();
 /* ===== end of 1.0 code ===== */
+/* ===== 2.0: the levels follow the Math facts skill map (seat 2G2, LAUNCH-PROMPT.md section 5; docs/v2-all/program/program.json) =====
+   Her fact order (Mrs. Khaver's Books 4-7, docs/v2-all/khaver-core/sources/math-her-books.md): x0, 1, 2, 5, 10 and the squares; x4 (double
+   the double) before x3 (double plus one group); divide by 1, 2, 5, 10, then 9. The ladder (src/Placement.js MATH_K8): count on and back
+   (L02.03) comes first; multiply by tens (L04.08, g3-math/times5) after dividing; Grade 4 takes the facts through 12. The answer rule is
+   1.0's, unchanged: every new level uses +, -, × or ÷. */
+(function () {
+  var sky = GC_GAMES.sky, L = sky.levels;
+  function range(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
+  function both(list) { var seen = {}, o = []; list.forEach(function (p) { [p, [p[1], p[0]]].forEach(function (q) { var k = q[0] + ',' + q[1]; if (!seen[k]) { seen[k] = 1; o.push(q); } }); }); return o; }
+  function upTo12(n) { return both(range(1, 12).map(function (a) { return [a, n]; })); }
+  function at(id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return i; return -1; }
+  function after(id, lv) { L.splice(at(id) + 1, 0, lv); }
+  var BY = {}; L.forEach(function (x) { BY[x.id] = x; });
+  /* her order: times 4 before times 3 (same ids, so the rung and the lesson join stay) */
+  var m4 = BY.M4.items; BY.M4.items = BY.M5.items; BY.M5.items = m4; BY.M4.name = 'Times 4'; BY.M5.name = 'Times 3';
+  /* her Book 7: divide by 1 as well */
+  BY.D1.name = 'Divide by 1, 2, 5 and 10';
+  BY.D1.items = function () { var o = []; [1, 2, 5, 10].forEach(function (b) { range(1, 10).forEach(function (q) { o.push([b * q, b]); }); }); return o; };
+  L.unshift({ id: 'C1', ch: 'c1', op: '±', skill: 'MATH.OPS.L02.03', name: 'Count on and back',
+    items: function () { var o = []; range(4, 12).forEach(function (a) { range(1, 3).forEach(function (b) { o.push([a, b, '+']); }); }); range(5, 15).forEach(function (a) { range(1, 3).forEach(function (b) { o.push([a, b, '-']); }); }); return o; } });
+  after('M3', { id: 'MQ', ch: 'c3', op: '×', skill: 'MATH.OPS.L04.10', name: 'Square facts', items: function () { return range(1, 10).map(function (a) { return [a, a]; }); } });
+  after('D1', { id: 'D9', ch: 'c6', op: '÷', skill: 'MATH.OPS.L04.02', name: 'Divide by 9', items: function () { return range(1, 10).map(function (q) { return [9 * q, 9]; }); } });
+  /* times tens: each plank of the beam is a ten (the page gets unit 10) */
+  after('D2', { id: 'MT', ch: 'c6', op: '×', skill: 'MATH.OPS.L04.08', name: 'Times tens', unit: 10, items: function () { var o = []; range(2, 9).forEach(function (a) { range(1, 9).forEach(function (b) { o.push([a, b * 10]); }); }); return both(o); } });
+  /* Grade 4: the facts through 12 (her Book 7 asks for 11) */
+  var G4 = 'MATH.OPS.L05.06';
+  L.push({ id: 'M11', ch: 'c7', op: '×', skill: G4, name: 'Times 11', items: function () { return upTo12(11); } },
+    { id: 'M12', ch: 'c7', op: '×', skill: G4, name: 'Times 12', items: function () { return upTo12(12); } },
+    { id: 'MZ', ch: 'c7', op: '×', skill: G4, name: 'Every fact to 12 × 12', items: function () { var o = []; range(2, 12).forEach(function (a) { range(2, 12).forEach(function (b) { o.push([a, b]); }); }); return o; } },
+    { id: 'DZ', ch: 'c7', op: '÷', skill: G4, name: 'Divide to 12', items: function () { var o = []; range(2, 12).forEach(function (b) { range(1, 12).forEach(function (q) { o.push([b * q, b]); }); }); return o; } });
+  sky.chapters.push({ id: 'c7', name: 'The Far Ridge' });
+  /* 1.0's answer rule and duel, unchanged: a new level asks them as the 1.0 level with the same sign (C1 carries each fact's sign, as FX) */
+  var SAME = { C1: 'FX', MQ: 'M1', MT: 'M1', M11: 'M1', M12: 'M1', MZ: 'M1', D9: 'D1', DZ: 'D1' }, ans = sky.answer, duel = sky.duel;
+  sky.answer = function (lv, d) { return ans(SAME[lv] || lv, d); };
+  sky.duel = function (lv, d) { return duel(SAME[lv] || lv, d); };
+  sky.masters['MATH.OPS.L04.05'] = ['M4', 'M5', 'M6']; sky.masters['MATH.OPS.L04.10'] = ['MQ']; sky.masters['MATH.OPS.L04.08'] = ['MT']; sky.masters[G4] = ['M11', 'M12', 'MZ', 'DZ'];
+})();
 var G = GC_GAMES.sky, BY = {}, ITEMS = {};
 G.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
 function items(id) { return ITEMS[id] || (ITEMS[id] = BY[id].items()); }
@@ -93,11 +130,11 @@ function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, '').trim();
 function opOf(lv, d) { return d && (d[2] === '+' || d[2] === '-') ? d[2] : BY[lv].op; }
 window.SKYBANK = {
   name: G.name, chapters: G.chapters, masters: G.masters, practices: G.practices,
-  levels: G.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name }; }),
-  level: function (id) { var l = BY[id]; return l ? { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name, count: items(id).length } : null; },
+  levels: G.levels.map(function (l) { return { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name, unit: l.unit || 1 }; }),
+  level: function (id) { var l = BY[id]; return l ? { id: l.id, n: l.n, ch: l.ch, op: l.op, skill: l.skill, name: l.name, unit: l.unit || 1, count: items(id).length } : null; },
   /* what the screen may have: the fact's two numbers and its sign, never the answer (for +? the second number is the whole, which the
      question shows: "7 + ? = 10") */
-  item: function (lv, i) { var d = BY[lv] && items(lv)[i]; return d ? { lv: lv, i: i, op: opOf(lv, d), a: d[0], b: d[1] } : null; },
+  item: function (lv, i) { var d = BY[lv] && items(lv)[i]; return d ? { lv: lv, i: i, op: opOf(lv, d), a: d[0], b: d[1], unit: BY[lv].unit || 1 } : null; },
   /* THE JUDGE: the only place that holds the rule */
   /* a "Who's right?" or "Pick the beam" turn: the right length and k near misses (the 1.0 Game Duel's misses), shuffled, so its place
      gives nothing away; THE JUDGE still decides the one he taps */

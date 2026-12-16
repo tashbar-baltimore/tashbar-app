@@ -76,20 +76,20 @@ function title() {
 function beamPic(a, b) { let o = '', x = 4; for (let i = 0; i < a + b; i++) { o += '<rect x="' + x + '" y="6" width="26" height="22" rx="4" fill="' + (i < a ? H.BLUE : H.GOLD) + '" stroke="#3a2a14" stroke-width="2"/>'; x += 30; }
   return '<svg viewBox="0 0 ' + (x + 4) + ' 34" width="' + (x + 4) + '" aria-hidden="true">' + o + '</svg>'; }
 
-/* ---------- 2. the map of the sky road: six chapters, a level per island ---------- */
+/* ---------- 2. the map of the sky road: seven chapters, a level per island ---------- */
 function map() {
   W.reset(); W.upgrades(gear()); W.shot('title'); S.speak('');
   const nx = nextLevel(), chs = B.chapters;
   let svg = '<svg class="sk-map" viewBox="0 0 900 560" role="img" aria-label="The map of the sky road"><defs><linearGradient id="skm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#dff0fb"/><stop offset="1" stop-color="#9fcdf0"/></linearGradient></defs>' +
     '<rect width="900" height="560" rx="26" fill="url(#skm)"/>';
   const pts = []; B.levels.forEach((l, i) => { const c = chs.findIndex(c => c.id === l.ch), inCh = B.levels.filter(x => x.ch === l.ch), k = inCh.indexOf(l);
-    pts.push({ x: 75 + c * 150, y: 500 - k * (420 / Math.max(3, inCh.length)) - (c % 2) * 30 }); });
+    pts.push({ x: 75 + c * (750 / Math.max(1, chs.length - 1)), y: 500 - k * (420 / Math.max(3, inCh.length)) - (c % 2) * 30 }); });
   let path = 'M ' + pts.map(p => p.x + ' ' + p.y).join(' L ');
   svg += '<path d="' + path + '" fill="none" stroke="#c99a52" stroke-width="7" stroke-dasharray="14 8" stroke-linecap="round"/>';
-  chs.forEach((c, i) => { svg += '<text x="' + (75 + i * 150) + '" y="34" text-anchor="middle" font-size="17" font-weight="900" fill="#2b4a6a">' + esc(c.name.replace('The ', '')) + '</text>'; });
+  chs.forEach((c, i) => { svg += '<text x="' + (75 + i * (750 / Math.max(1, chs.length - 1))) + '" y="34" text-anchor="middle" font-size="15" font-weight="900" fill="#2b4a6a">' + esc(c.name.replace('The ', '')) + '</text>'; });
   B.levels.forEach((l, i) => { const p = pts[i], done = passed(l.id), here = l.id === nx.id, st = P.lv[l.id] || {}, open = done || here;
     svg += '<g class="sk-isl' + (here ? ' here' : '') + '" data-lv="' + l.id + '" tabindex="0" role="button" aria-label="' + esc(l.name) + '">' +
-      '<ellipse cx="' + p.x + '" cy="' + p.y + '" rx="54" ry="20" fill="' + (done ? '#7cc36a' : open ? '#a8d890' : '#cfe0d0') + '" stroke="' + (here ? '#e0452b' : '#5a7a4a') + '" stroke-width="' + (here ? 5 : 2) + '"/>' +
+      '<ellipse cx="' + p.x + '" cy="' + p.y + '" rx="' + (chs.length > 6 ? 48 : 54) + '" ry="20" fill="' + (done ? '#7cc36a' : open ? '#a8d890' : '#cfe0d0') + '" stroke="' + (here ? '#e0452b' : '#5a7a4a') + '" stroke-width="' + (here ? 5 : 2) + '"/>' +
       '<path d="M ' + (p.x - 50) + ' ' + (p.y + 4) + ' Q ' + p.x + ' ' + (p.y + 62) + ' ' + (p.x + 50) + ' ' + (p.y + 4) + '" fill="' + (open ? '#b08a62' : '#c9bcae') + '"/>' +
       '<text x="' + p.x + '" y="' + (p.y + 6) + '" text-anchor="middle" font-size="15" font-weight="900" fill="#20311a">' + esc(l.name.length > 13 ? l.name.slice(0, 12) + '…' : l.name) + '</text>' +
       (st.stars ? '<text x="' + p.x + '" y="' + (p.y - 26) + '" text-anchor="middle" font-size="18" fill="#e0a200">' + '★'.repeat(st.stars) + '</text>' : '') + '</g>'; });
