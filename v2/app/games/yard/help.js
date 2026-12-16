@@ -10,7 +10,7 @@
   function dig(n) { n = Number(n); return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; }
   var PLACE = ['hundreds', 'tens', 'ones'], ONE = ['hundred', 'ten', 'one'], WORTH = [100, 10, 1];
   var PIECE = ['slab', 'beam', 'block'], PIECES = ['slabs', 'beams', 'blocks'];
-  var OPS = { A1: 'jump', A2: 'build', A3: 'place', A4: 'stretch', A5: 'join', B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop' };
+  var OPS = { A1: 'jump', A2: 'build', A3: 'place', A4: 'stretch', A5: 'join', A6: 'jump', B1: 'build', B2: 'place', B3: 'which', B4: 'has', E1: 'stretch', E2: 'part', E3: 'join', C1: 'cmp', C2: 'order', J1: 'jump', J2: 'jump', J3: 'jump', J4: 'hop' };
   function opOf(lv) { return OPS[lv] || ''; }
   /* numbers in words, for the voice ("nine hundred eighty-seven") */
   var U1 = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -103,9 +103,10 @@
     build: [['Tens digit: load that many beams.', 'Ones digit: that many blocks.', 'Then send the load.'], 'Build 47: 4 beams, 7 blocks.'],
     place: [['Tens first: that many beams.', 'Then ones: that many blocks.', 'No ones? No blocks.'], '3 tens and 5 ones is 35.'],
     stretch: [['A beam is 10. 4 beams: type 40.', 'Blocks are ones. 7 blocks: type 7.'], '47 = 40 + 7.'],
-    join: [['30 means 3 beams.', '6 means 6 blocks.', 'Then send the load.'], '30 + 6 = 36.']
+    join: [['30 means 3 beams.', '6 means 6 blocks.', 'Then send the load.'], '30 + 6 = 36.'],
+    addon: [['Adding tens? Put on beams.', 'Adding ones? Put on blocks.', 'Then send the load.'], '34 + 20 = 54. 34 + 5 = 39.']
   };
-  function howTo(it) { var h = (/^A/.test(it.lv) && HOW1[opOf(it.lv)]) || HOW[opOf(it.lv)] || HOW.build, st = h[0];
+  function howTo(it) { var h = (it.lv === 'A6' && HOW1.addon) || (/^A/.test(it.lv) && HOW1[opOf(it.lv)]) || HOW[opOf(it.lv)] || HOW.build, st = h[0];
     if (it.lv === 'A1' && Math.abs(Number(it.d[1])) === 10) st = [st[1], st[0], st[2]];   /* Remember names the piece this order moves */
     return { steps: st, example: h[1] }; }
   function loadSvg(n, mark) {
