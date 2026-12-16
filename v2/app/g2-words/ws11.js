@@ -4,6 +4,7 @@
 WSU({
 "id": "g2-ws11",
 "skill": "I can spell long a with ai, ay, ea, eigh and ey.",
+"builds": "Unit 4: long a with a silent e (cake)",
 "groups": [
 {
 "bin": "ai (as in rain)",
@@ -49,7 +50,7 @@ WSU({
 "CLUE": {
 "steak": "a kind of meat",
 "stay": "not go",
-"break": "fall apart",
+"break": "to crack into pieces",
 "main": "most important",
 "hay": "cut and dried grass"
 },
@@ -181,7 +182,7 @@ WSU({
 ],
 "notes": [
 "/n/. Write <b>n</b>.",
-"Long a in the middle? Write <b>ai</b>.",
+"Long a in the middle? Often <b>ai</b>.",
 "/l/. Write <b>l</b>."
 ],
 "end": "ai in the middle: nail. ay at the end: hay."

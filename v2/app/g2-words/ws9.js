@@ -4,6 +4,7 @@
 WSU({
 "id": "g2-ws9",
 "skill": "I can spell words with ch, tch, sh, th, ph, ng and wh.",
+"builds": "Unit 3: two letters side by side (blends)",
 "groups": [
 {
 "bin": "sh, ch, tch",

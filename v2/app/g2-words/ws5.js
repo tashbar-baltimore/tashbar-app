@@ -37,7 +37,7 @@ WSU({
 "did": "I ___ my homework yesterday.",
 "fin": "A fish swims with its ___.",
 "pipe": "Water runs through the ___.",
-"mix": "I ___ the paint colors.",
+"mix": "I will ___ the paint colors.",
 "five": "I have ___ fingers on one hand.",
 "hike": "We went on a long ___."
 },

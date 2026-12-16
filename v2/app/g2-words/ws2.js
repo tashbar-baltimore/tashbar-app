@@ -145,7 +145,7 @@ WSU({
 "I see a bird."
 ]
 ],
-"sortSay": "Sort by the middle sound.",
+"sortSay": "Sort by the vowel sound.",
 "sortHint": "Say each word. Listen to the middle.",
 "hook": {
 "label": "The pet lamb",
@@ -161,7 +161,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word has the sound in egg?",
-"show": "<p class=\"spsent\">🥚 /e/ as in <b>egg</b></p>",
+"show": "<p class=\"spsent\">/e/ as in <b>egg</b></p>",
 "opts": [
 "pet",
 "job"

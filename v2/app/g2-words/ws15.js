@@ -4,6 +4,7 @@
 WSU({
 "id": "g2-ws15",
 "skill": "I can spell long u with u_e, u, ew and ue.",
+"builds": "Unit 7: long u with a silent e (mule)",
 "groups": [
 {
 "bin": "u_e (as in fuse)",
@@ -44,7 +45,7 @@ WSU({
 "cube": "A box is shaped like a ___.",
 "fumes": "The car makes ___.",
 "mew": "The kitten gave a little ___.",
-"cues": "The rebbe gave us ___ to start."
+"cues": "The boys in the play waited for their ___."
 },
 "CLUE": {
 "few": "a small number of things",

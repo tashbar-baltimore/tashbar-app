@@ -4,6 +4,7 @@
 WSU({
 "id": "g2-ws8",
 "skill": "I can spell words with soft c and soft g.",
+"builds": "Units 1-7: c as in cat and g as in got",
 "groups": [
 {
 "bin": "soft c: ce (as in spice)",
@@ -32,7 +33,7 @@ WSU({
 "badge": "The police officer wore a ___ on his jacket.",
 "trace": "You can ___ around the box to draw a square.",
 "place": "School is a busy ___.",
-"range": "He hit the ball out of ___.",
+"range": "The cows roam on the open ___.",
 "space": "The stars are out in ___.",
 "ice": "The pond froze into ___.",
 "cage": "The bird sings in its ___.",

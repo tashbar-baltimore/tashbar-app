@@ -4,6 +4,7 @@
 WSU({
 "id": "g2-ws7",
 "skill": "I can spell short u, and long u with a silent e.",
+"builds": "Unit 6: short o and long o (silent e)",
 "groups": [
 {
 "bin": "short u (as in up)",
@@ -18,7 +19,7 @@ WSU({
 ]
 },
 {
-"bin": "long u, u_e (as in fume)",
+"bin": "long u, u_e (as in mule)",
 "tap": "long u",
 "words": [
 "mule",
@@ -46,7 +47,7 @@ WSU({
 "cub": "a young bear",
 "plum": "a sweet fruit",
 "must": "have to",
-"fuse": "put two things together"
+"fuse": "join two things together"
 },
 "RHY": [
 [
@@ -149,7 +150,7 @@ WSU({
 "hookb": {
 "kind": "pick",
 "say": "Which word says the name of u?",
-"show": "<p class=\"spsent\">u says its name: /ū/ as in <b>fume</b></p>",
+"show": "<p class=\"spsent\">u says its name: /ū/ as in <b>mule</b></p>",
 "opts": [
 "hum",
 "huge"

@@ -94,6 +94,7 @@
 .addgrid span{text-align:center;line-height:1.15}.addgrid span:nth-child(n+7){border-top:4px solid #3a2400}
 @media (max-width:700px){.addgrid{grid-template-columns:repeat(3,48px);font-size:42px}}
 .skill{margin:0 0 6px;display:inline-block;background:#2e9e4f;color:#fff;font-weight:800;font-size:18px;border-radius:12px;padding:4px 14px}
+.builds{margin:0 0 6px 10px;display:inline-block;color:#5b6475;font-weight:700;font-size:15px}
 .hopline{width:100%;max-height:150px;display:block;background:#fffdf5;border-radius:16px;margin:6px 0}
 .hopbtns{display:flex;gap:10px;justify-content:center;margin:8px 0}.hopbtns .trade{font-size:22px;padding:12px 20px}
 .story{display:flex;gap:14px;align-items:center;background:#fffdf5;border:3px solid #e9d9b0;border-radius:18px;padding:10px 16px;margin:6px 0}

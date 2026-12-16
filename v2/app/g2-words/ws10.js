@@ -4,6 +4,7 @@
 WSU({
 "id": "g2-ws10",
 "skill": "I can spell words with three-letter blends.",
+"builds": "Unit 3: two-letter blends",
 "groups": [
 {
 "bin": "scr, str",
@@ -113,8 +114,8 @@ WSU({
 ],
 "warm": [
 [
-"catch",
-"Catch the ball."
+"thin",
+"A thin book is not fat."
 ],
 [
 "phone",

@@ -72,7 +72,7 @@
     var picOf = function (w) { return PICS[w] ? '<div class="wspic"><img src="' + PICS[w] + '" alt=""></div>' : ''; };
     var BOX = function (o) { o.tiles = tilesOf(o.n); o.boxes = o.n.length + 2; var pc = picOf(o.n); if (pc) o.show = pc + (o.show || ''); return o; };
     var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
-    var spellSent = function (w) { return BOX({ kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: (TEAMS ? w + '. ' : '') + SENT[w].replace('___', 'blank'), why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }); };   /* units with their own teams (Grades 4-5) say the word first, like a spelling test */
+    var spellSent = function (w) { return BOX({ kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: w + '. ' + SENT[w].replace('___', 'blank'), why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }); };   /* every unit says the word first, like a spelling test (a blank alone can fit two words) */
     var spellClue = function (w) { return BOX({ kind: 'spell', n: w, say: 'Read the clue. Spell the word.', clue: CLUE[w], hear: CLUE[w], why: CLUE[w] + ': <b>' + w + '</b>.', short: 'Clue: ' + CLUE[w], pay: w + '!' }); };
     var spellList = function (pair, say) { return BOX({ kind: 'spell', n: pair[0], say: say || 'Spell it.', hear: pair[0] + '. ' + pair[1] + ' ' + pair[0] + '.', why: spellWhy(pair[0]), short: 'Spell "' + pair[0] + '"' }); };
     /* her Word Sort: n cards spread over the groups */
@@ -130,14 +130,14 @@
     } });
     S.push({ id: 'big2', sec: 'build', label: 'Fix the note', run: function (sc) {
       var i = 0, one = function () { if (i >= n) { PV.go(); return; } var p = PAR[i];
-        PV.ask(sc, { kind: 'spell', n: p[1], say: 'Fix it. Spell it the right way.', show: '<p class="spsent">' + C.par.who + ' wrote <s style="color:#e0452b">' + p[0] + '</s></p>', hear: hearOf(p[1]), why: spellWhy(p[1]), pay: p[0] + ' → ' + p[1] },
+        PV.ask(sc, BOX({ kind: 'spell', n: p[1], say: 'Fix it. Spell it the right way.', show: '<p class="spsent">' + C.par.who + ' wrote <s style="color:#e0452b">' + p[0] + '</s></p>', hear: hearOf(p[1]), why: spellWhy(p[1]), pay: p[0] + ' → ' + p[1] }),
           'learn', function () { PV.log.product.push({ from: p[0], to: p[1] }); i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Fix ' + (i + 1) + ' of ' + n + '</p>' }); };
       one();
     } });
     S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
       var o = C.oops;
       PV.ask(sc, { kind: 'pick', say: o.say, show: '<div class="story"><img src="' + o.pic + '" alt="' + o.alt + '"><div><p>' + o.wrote + '</p></div></div>', opts: o.opts, right: o.right, n: o.n, why: o.why, pay: o.pay }, 'learn', function () {
-        PV.ask(sc, { kind: 'spell', n: o.w, say: 'Fix it.', show: '<p class="spsent">' + SENT[o.w] + '</p>', hear: hearOf(o.w), why: spellWhy(o.w), pay: o.w + '!' }, 'learn', PV.go);
+        PV.ask(sc, BOX({ kind: 'spell', n: o.w, say: 'Fix it.', show: '<p class="spsent">' + SENT[o.w] + '</p>', hear: hearOf(o.w), why: spellWhy(o.w), pay: o.w + '!' }), 'learn', PV.go);
       });
     } });
     S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
@@ -157,7 +157,7 @@
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S,
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, builds: C.builds, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S,
       /* the unit's story pictures beside every screen that shows none of its own (STANDARD.md: no screen only words) */
       photos: C.photos || [[C.hook.pic, C.hook.alt], [C.par.pic, C.par.alt]] }); });
   };

@@ -4,6 +4,7 @@
 WSU({
 "id": "g2-ws14",
 "skill": "I can spell long e with e, ee, ea, ie, y and ey.",
+"builds": "Units 11-13: vowel teams (ai, igh, oa)",
 "groups": [
 {
 "bin": "ee (as in see)",
@@ -214,9 +215,9 @@ WSU({
 "/p/. Write <b>p</b>.",
 "Long o. Write <b>o</b>.",
 "/n/. Write <b>n</b>.",
-"Long e at the end of a long word? Write <b>y</b>."
+"Long e at the end of a two-part word? Often <b>y</b>."
 ],
-"end": "y at the end of a long word says long e: pony."
+"end": "y at the end of a two-part word says long e: pony."
 }
 ],
 "who": {
@@ -238,7 +239,7 @@ WSU({
 "right": 0,
 "why": "Long e at the end of a two-part word: <b>y</b>. <b>pony</b>.",
 "pay": "Dovid used y at the end!",
-"hint": "Long e at the end of a long word."
+"hint": "Long e at the end of a two-part word."
 },
 "we3": {
 "w": "queen",
