@@ -42,17 +42,17 @@ GRU({
   ],
   we: [
     P(FITV, '<b>Avrumi ___ a map.</b>', ['draw', 'draws', 'drawed'], 1, 'One boy: <b>draws</b>.', { hint: 'One boy or more?' }),
-    F('Tap every subject that goes with looks.', ['Zeidy', 'the boys', 'the crew', 'Dovid and Avrumi', 'Nosson'], ['Zeidy', 'the crew', 'Nosson'], 'One: <b>Zeidy, Nosson</b>, and <b>the crew</b> (one group). <b>The boys</b> and <b>Dovid and Avrumi</b> look.', { hint: 'Looks is for one.' }),
+    F('Tap every subject that goes with <b>looks</b>.', ['Zeidy', 'the boys', 'the crew', 'Dovid and Avrumi', 'Nosson'], ['Zeidy', 'the crew', 'Nosson'], 'One: <b>Zeidy, Nosson</b>, and <b>the crew</b> (one group). <b>The boys</b> and <b>Dovid and Avrumi</b> look.', { hint: 'Looks is for one.' }),
     B('The boys look at the map.', MATCHB, 'Many boys: no -s. <b>Look</b>.', ['looks'], { show: S('The boys ___ at the map. (look)'), hint: 'One boy or more?' }),
     W('Who is right?', '<b>The crew ___ the boat.</b>', ['Binyamin', 'fix'], ['Dovid', 'fixes'], 1, 'A crew is one group: <b>fixes</b>.', { pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: pick the match', 'Level 2: find the wrong verb', 'Level 3: build it right'],
   L1: [
-    F('Tap every subject that goes with reads.', ['Yehuda', 'the boys', 'Zeidy', 'we', 'the class'], ['Yehuda', 'Zeidy', 'the class'], 'One: <b>Yehuda, Zeidy</b>, and <b>the class</b> (one group). <b>The boys</b> and <b>we</b> read.'),
+    F('Tap every subject that goes with <b>reads</b>.', ['Yehuda', 'the boys', 'Zeidy', 'we', 'the class'], ['Yehuda', 'Zeidy', 'the class'], 'One: <b>Yehuda, Zeidy</b>, and <b>the class</b> (one group). <b>The boys</b> and <b>we</b> read.'),
     P(FITV, '<b>The boys ___ the stairs.</b>', ['climbs', 'climb', 'climbes'], 1, 'Many boys: no -s. <b>Climb</b>.'),
     P(FITV, '<b>Zeidy ___ the lid.</b>', ['lift', 'liftes', 'lifts'], 2, 'One person: <b>lifts</b>.'),
     P(FITV, '<b>Nosson and Dovid ___ the key.</b>', ['find', 'finds', 'findes'], 0, 'Two boys joined by and: no -s. <b>Find</b>.'),
-    F('Tap every subject that goes with look.', ['the boys', 'Avrumi', 'you', 'Dovid and Nosson', 'the crew'], ['the boys', 'you', 'Dovid and Nosson'], 'No -s: <b>the boys, you, Dovid and Nosson</b>. One: <b>Avrumi, the crew</b>.'),
+    F('Tap every subject that goes with <b>look</b>.', ['the boys', 'Avrumi', 'you', 'Dovid and Nosson', 'the crew'], ['the boys', 'you', 'Dovid and Nosson'], 'No -s: <b>the boys, you, Dovid and Nosson</b>. One: <b>Avrumi, the crew</b>.'),
     P(FITV, '<b>The family ___ dinner.</b>', ['eat', 'eats', 'eates'], 1, 'A family is one group: <b>eats</b>.')
   ],
   L2: [
@@ -92,13 +92,13 @@ GRU({
   check: [
     P(FITV, '<b>Nosson ___ the key.</b>', ['find', 'finds', 'findes'], 1, 'One boy: <b>finds</b>.'),
     T('The boys carries the lamp and walks home.', ['carries', 'walks'], TW, 'Many boys: no -s. <b>The boys carry</b> and <b>walk</b>.'),
-    F('Tap every subject that goes with sings.', ['Zeidy', 'the boys', 'the class', 'we', 'Avrumi'], ['Zeidy', 'the class', 'Avrumi'], 'One: <b>Zeidy, Avrumi</b>, and <b>the class</b> (one group).'),
+    F('Tap every subject that goes with <b>sings</b>.', ['Zeidy', 'the boys', 'the class', 'we', 'Avrumi'], ['Zeidy', 'the class', 'Avrumi'], 'One: <b>Zeidy, Avrumi</b>, and <b>the class</b> (one group).'),
     B('Yehuda and Dovid tape the key.', MATCHB, 'Two boys joined by and: <b>tape</b>.', ['tapes'], { show: S('Yehuda and Dovid ___ the key. (tape)') }),
     W('Who is right?', '<b>The team ___ fast.</b>', ['Yehuda', 'runs'], ['Binyamin', 'run'], 0, 'A team is one group: <b>runs</b>.'),
     P(FITV, '<b>We ___ the photo.</b>', ['studies', 'study', 'studys'], 1, '<b>We</b> gets no -s: <b>study</b>.'),
     T('Avrumi draw a star and color it.', ['draw', 'color'], TW, 'One boy: <b>Avrumi draws</b> and <b>colors</b>.'),
     P(FITV, '<b>Zeidy and Yehuda ___ the box.</b>', ['open', 'opens', 'openes'], 0, 'Two people joined by and: <b>open</b>.'),
-    F('Tap every subject that goes with walk.', ['the boys', 'Dovid', 'they', 'Nosson and Avrumi', 'the crew'], ['the boys', 'they', 'Nosson and Avrumi'], 'No -s: <b>the boys, they, Nosson and Avrumi</b>. One: <b>Dovid, the crew</b>.'),
+    F('Tap every subject that goes with <b>walk</b>.', ['the boys', 'Dovid', 'they', 'Nosson and Avrumi', 'the crew'], ['the boys', 'they', 'Nosson and Avrumi'], 'No -s: <b>the boys, they, Nosson and Avrumi</b>. One: <b>Dovid, the crew</b>.'),
     B('The family eats together.', MATCHB, 'A family is one group: <b>eats</b>.', ['eat'], { show: S('The family ___ together. (eat)') }),
     W('Who is right?', '<b>Dovid ___ the lamp.</b>', ['Nosson', 'fixes'], ['Tzvi Hirsch', 'fixs'], 0, 'Fix ends in x: add -es. <b>Fixes</b>.'),
     T('Yehuda and Nosson waits at the door and knocks.', ['waits', 'knocks'], TW, 'Two boys joined by and: <b>wait</b> and <b>knock</b>.')
