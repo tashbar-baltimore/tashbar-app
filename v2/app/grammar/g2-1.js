@@ -8,8 +8,9 @@ GRU({
   skill: 'I can tell a sentence from a fragment.',
   builds: 'Level 1: a capital to start, a period to stop',
   photos: [['/pics/g1-sukkah-p1.webp', 'Shmuli and Eli hold up a long paper chain'], ['/pics/g1-sukkah-p3.webp', 'Shmuli, Eli and Abba run through the rain with a box'], ['/pics/g1-sukkah-p6.webp', 'Shmuli and Eli point at a rainbow over the sukkah']],
-  hook: { label: 'The sukkah note', title: 'Shmuli wrote a note. Something is missing!',
+  hook: { label: 'The sukkah note', title: 'Sentence or not?',
     pic: '/pics/g1-sukkah-p2.webp', alt: 'Shmuli stands on a step stool and hangs a paper chain in the sukkah',
+    pair: [{ text: 'Hung the paper chain.' }, { text: '<b>Shmuli</b> hung the paper chain.' }], point: 'A sentence tells who and what happened. The first one does not tell who.',
     lines: ['Shmuli wrote: <b>Hung the paper chain.</b>', 'Who hung it? The note does not say!', 'Today: what makes a <b>sentence</b>.'] },
   hookb: P('Which one tells who and what?', '', ['Hung the paper chain.', 'Shmuli hung the paper chain.', 'Shmuli and the paper chain.'], 1, '<b>Shmuli</b> tells who. <b>hung the paper chain</b> tells what he did.', { pay: 'Now we know who did it!' }),
   warm: [
