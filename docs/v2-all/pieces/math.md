@@ -138,3 +138,11 @@ File `docs/v2-gallery/reviews/g3-math-b3.json`. All five play to Done at 1366 an
   1. Each mixed review: one item of today's skill (frac3a a mark on the line, 3b an equal fraction, 3c wholes, 3d a compare, 3e name the shaded part).
   2. The plain yes/no and 3-choice picks in practice (3b `same()`, 3c `one()`, 3e `name()`/`fair()`): he shades or builds first, then answers.
   3. frac3d: "=" is never the right sign; add one equal pair. Big moments in 3b and 3e are 4 steps (aim 5).
+
+## Review MATH-G3 part 4: col3, meas3a, pat1, pv10k (2026-12-16, session_01RmCu9rb9hRMJGVfU21fVTS from seat 2G2). MATH-G3 now fully reviewed.
+File `docs/v2-gallery/reviews/g3-math-b4.json`. All four play to Done at 1366 and 390 with misses, 0 fails. **No wrong answers.**
+- **All four Needs work (mixed 2):** today's skill is missing from the mixed review.
+- **The 3 changes that matter most:**
+  1. One item of today's skill in each mixed review. **Across MATH-G3 this is missing in 14 of 19 lessons** (all but times1-5 and div1-2; it is also in every MATH-G4b lesson per BLEND's review): fix it once in the template (`docs/v2-g2-math/LESSON-TEMPLATE.md`) and in every lesson.
+  2. meas3a `gaps()`: the answer is always "No" (practice 3 times and the check); make "Yes" right half the time or have him type the area.
+  3. col3 oops: Dovid's 2,443 swapped the tens AND the hundreds; the right choice and why name only the tens.

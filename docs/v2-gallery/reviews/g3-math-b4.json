@@ -1,0 +1,154 @@
+{
+ "batch": "MATH-G3 part 4 (col3, meas3a, pat1, pv10k)",
+ "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Read every line of the four lesson files; worked every generator for every value it can draw and every fixed item (col3 by column, digit by digit); MISTAKES.md line by line; played all four to Done at 1366 (all right) and 390 (with misses; a failed check gives set B), 0 fails; looked at 1 screen; audit.json read.",
+ "lessons": {
+  "g3-math/col3": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work (mixed 2)",
+   "answers": "Checked: addPair() 1-2 carries, sum under 10,000; subPair() 1-2 trades (a 4-digit top, some with a 0 in the hundreds); est() to hundreds, choices e, e +/- 1,000 (one right); back() adds back to the top; story() in all / left; hookb 1,248 + 2,375 about 3,600; teach 3,623, 4,352 - 1,738 = 2,614 and its check; Who's right 503 - 268 = 235; big 3,834, 4,236, 6,011, 5,903, 4,000; oops 3,425 - 1,862 = 1,563; mixed 56, 4,090, 6, 240. No wrong answer.",
+   "missing": [
+    "mixed review has no item of today's skill (MISTAKES 7): all four items are earlier skills",
+    "oops: Dovid's 2,443 swapped the digits in the tens AND the hundreds (8 - 4); the right choice and the why name only the tens",
+    "story(): 'in all' always adds and 'left' always takes away: one word decides (MISTAKES 7b)"
+   ],
+   "change": [
+    "mixed: add one column add or take-away",
+    "oops why: 'In the tens and the hundreds the top was smaller. Trade both times: 1,563.'",
+    "story(): add a story where the clue word misleads"
+   ],
+   "upgrade": [
+    "The order board fills, total by total"
+   ]
+  },
+  "g3-math/meas3a": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work (practice and mixed 2)",
+   "answers": "Checked: cover() counts every cell of a rectangle or an L (the cut-out corner is never counted), bigger(): A and B never have the same count, gaps(): area is every square; every fixed floor; mixed 1/4, 48, 5, 372 -> 400. No wrong answer.",
+   "missing": [
+    "mixed review has no item of today's skill (MISTAKES 7): all four items are earlier skills",
+    "gaps() is in practice 3 times and in the check, and its answer is ALWAYS 'No' (MISTAKES 3c): he can tap No without counting",
+    "bigger() and gaps() are plain picks"
+   ],
+   "change": [
+    "gaps(): half the time show a floor with no gaps where 'Yes' is right, or ask him to type the area",
+    "mixed: add one area count",
+    "bigger(): he covers both floors, then taps the bigger"
+   ],
+   "upgrade": [
+    "The sukkah floor fills with mats"
+   ]
+  },
+  "g3-math/pat1": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work (mixed 2)",
+   "answers": "Checked: color() k = 2, 5, 10 (and 9 to 90 in big2) and its why (ends in 0 or 5; ends in 0; the 9s digits add to 9: the teach scopes it 'up to 9 x 9', which holds for 18-90), seq() last = s + 4j, rule() +j vs +j+2 and +j-1, miss(), nine(): every multiple 18-81 adds to 9 and every decoy (37, 46, 55, 64, 28, 19, 47, 56) adds to 10 or 11; oops 9, 18, 27, 37, 45 (37 is wrong); mixed 74 -> 70, 180, 7, 700. No wrong answer.",
+   "missing": [
+    "mixed review has no item of today's skill (MISTAKES 7): all four items are earlier skills",
+    "rule() and nine() are plain picks in practice and the check"
+   ],
+   "change": [
+    "mixed: add one 'tap the next 2' or 'what is missing'",
+    "nine(): he adds the digits on the pad first, then says yes or no"
+   ],
+   "upgrade": [
+    "Eli's pushka list fills on the chart"
+   ]
+  },
+  "g3-math/pv10k": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work (mixed 2)",
+   "answers": "Checked: num() 4 digits (some with a 0), discs, words (PV.wordsL), stretch() expanded form, worth(): only one digit has that worth, value(): choices d x place and two other places (always three different numbers), trade() 11-19 hundreds and t tens; hook 2,400 vs 2,040; mixed 42, 482 -> 500, 9, 761. No wrong answer.",
+   "missing": [
+    "mixed review has no item of today's skill (MISTAKES 7): all four items are earlier skills"
+   ],
+   "change": [
+    "mixed: add one 4-digit item (write 'three thousand sixty')"
+   ],
+   "upgrade": [
+    "The warehouse shelves fill as he builds"
+   ]
+  }
+ }
+}
