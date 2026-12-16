@@ -21,3 +21,14 @@ Rule 12 (no question that counts with only 2 choices), every pick with 2 choices
 - Left as they are: "Who's right?" (two people, he taps the reason); sorts into two bins (he places 4 cards; FIX2 seat: say if these count).
 
 Rule 13: the grammar pages use the shared stage (Andika), nothing set here.
+
+## Math, Levels 2-5 (g2-math, g3-math, g4-math, g5-math; seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY, 2026-12-16)
+
+Rule 12, every counted question with 2 choices fixed (32 in 26 lessons):
+- Odd or even (engine helpers in `stage/pv.js`): `PV.oe(n)` (counters in pairs, 3 choices: "Even: 5 pairs", "Odd: 5 pairs and 1 left", a miscount) for num1; `PV.oeAll(want, must, lo, hi)` ("tap every odd number" from 6 cards) for num1, num2, len2, pat1, times1, times4.
+- Is it right? now Yes, too big or too small (eq6, div6b, add5, sub5, est2, frac3b "is more / is less", frac3c "more / less than one whole").
+- Counted choices: share0 (fair share: each plate has q, q + 1, or one plate has more; left over: none, or the right count and a miscount), times0, frac3e (n or n + 1 equal parts, or not equal), meas3a (area: Yes, or two counts), pat1 (in the 9s: Yes, or what the digits make).
+- A real third choice: add2, add4, frac1 ("Same size"), geo1, len2, num2, meas3a ("Same area"), time1 ("Both hands together"), word3 ("Just 15"), div1 ("Putting groups together"); pv1 and pv3 "tap the biggest" of 3 numbers.
+- Left as they are: "Who's right?" (two people); the `pairs` kind (he pairs every counter first, and the odd/even buttons open only when one or none is left; FIX2 seat: say if this counts).
+
+Rule 13: the math pages use the shared stage (Andika), nothing set here.
