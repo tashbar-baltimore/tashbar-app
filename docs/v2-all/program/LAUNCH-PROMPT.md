@@ -26,6 +26,7 @@ Then keep working without stopping to report, until your credits run out.
 4. **Saving each boy's place is needed:** he continues tomorrow where he stopped.
 5. **The "who is stuck" teacher screen already exists in 1.0:** use it, never rebuild it.
 6. **No bulk move of boys from 1.0.** Only names would come over, and even that is replaced by a **sign-up**: a one-time sign-up for each child, done by a parent or a teacher, for a Tashbar boy, a boy at another school or a homeschooled boy. It holds his starting level and what he gets (subjects, electives, vocational and extra work), a short profile, and parent details if wanted; it can be changed later. (Seat 6. Because it collects children's details, its design shows the HoS what is asked and who can see it before it is built.)
+6b. **Her K-2 books come in now** (HoS 2026-12-16: "Yeah, why not?"), as Levels K and 1: seats 1L0 and 2L0.
 7. **The 1.0 feature lists are not a to-do list.** Many 1.0 features will not come to 2.0. Nothing from them is built until the core is live and the HoS picks it.
 
 ## 00. VERSION 3: right the first time, and never stop (HoS 2026-12-16)

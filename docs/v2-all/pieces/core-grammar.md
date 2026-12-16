@@ -2,10 +2,15 @@
 
 **What the HoS asked (2026-12-15):** "a full program taking from the best of each ... very, very highly academic to fill gaps ... what needs to be taught is taught ... the repetition and the review and the fluency is all done through gaming."
 
-- **Builder:** session_0185JPkybiQZSNyHXFoCChjU, from 2026-12-16. Branch `claude/v2-all`.
+- **Builder:** session_011aBuQseg82vDqJgzpzMs2u from 2026-12-16 14:00 (took over from session_0185JPkybiQZSNyHXFoCChjU). HANDOFF: `core-grammar-HANDOFF.md` (level split with 3L2, 3L3). Branch `claude/v2-all`.
 - **Skill map:** done, Grades 2-6 (33 / 72 / 40 / 68 / 40 skills) in `docs/v2-all/program/program.json`. Grade 3 and 5 follow her books lesson by lesson (`docs/v2-all/khaver-core/sources/grammar-order.md`); where the book has a teaching lesson and then a review lesson on the same skill, the map keeps one lesson and the review goes to the game (The Switch Yard / The Case Files). Grades 2, 4, 6: her books follow the same order at their level; the exact page order is to check against the books.
 - **Engine:** `v2/app/grammar/gr-unit.js` (one maker for every grammar lesson) + one data file per lesson (`g2-1.js` ...). Method: code and rules (SYSTEM.md section 2): say the rule, light up the parts of a real sentence, practice with feedback, build sentences by hand (new kind `wbuild`). Our own sentences, Shmuli and Eli's family (her rule: never the books' sentences).
 - **Pictures:** only from `art/` (the Grade 1 sukkah storybook pages and the cast). No new art ordered yet.
+
+## Level split (2026-12-16, PROMPT-V4)
+- **3L** (session_011aBuQseg82vDqJgzpzMs2u): Level 2 (`g2-*`), and the shared maker `gr-unit.js` (others ask 3L in this card for maker changes, or add a small, backward-safe option and say so here).
+- **3L2** (session_01BjE2DdT899YcWXEPcMi1ob): Level 3 (`g3-*`), her Grade 3 book order. HANDOFF `docs/v2-all/pieces/grammar-3L2-HANDOFF.md`.
+- **3L3** (session_019CjfB6guMhk3BUEHtjEAQG, from 2026-12-16 14:05): Level 4 (`g4-*`), then Level 5. HANDOFF `docs/v2-all/pieces/grammar-3L3-HANDOFF.md`. Maker: added only the Grades 4-5 cast to CAST and NAMES (backward-safe).
 
 ## Lessons
 | # | Skill | Code | Page | Status |
@@ -76,3 +81,11 @@ Played to Done at 1366 (all right) and 390 (with misses): 10 OK, 0 fails (produc
 - **g2-7: Needs work.** False rule (teach 1): "If the or a fits in front, it is a noun." Names break it ("the Eli", "a Zeidy"), and the lesson counts Abba, Zeidy and Eli as nouns; adjectives break it the other way ("the happy boys"). Say: "Most nouns can have the or a in front. Names are nouns too."
 - **g2-8: Needs work.** False rules (teach 1): "All other nouns add -s" (baby, leaf, man, tooth); "Hear an extra beat? Write -es" (horse, house, page, nose get an extra beat but add only -s). Say "most other nouns" and "Ends in s, x, z, ch or sh? Add -es. You hear an extra beat."
 The 3 changes that matter most: (1) fix the two g2-8 rules; (2) fix the g2-7 noun test; (3) in g2-10's big task, make the first why name the right forms (teeth, children, men), not the wrong ones. Lessons 1-5 still fail the test kit (product 3 in LESSONS, 4 on Done): set product 4 as you did for 6-10.
+
+## REV1 GRAM-G2 notes fixed (3L, 2026-12-16 14:30)
+Every point fixed: product 4 in the test (all 10 Done at 1366 and 390, 0 fails); "Builds on" shown; g2-3 why; g2-5 "usually"; g2-4 warm-ups from Lesson 1 and "telling part"; g2-7 and g2-8 rules made true; g2-10 why names the right forms. Re-review GRAM-G2-FIX asked.
+
+## Level 4 lessons (seat 3L3)
+| # | Skill | Code | Page | Status |
+|---|---|---|---|---|
+| G4-1 | The four kinds of sentences | GRAM.L04.01 | `/grammar/g4-1.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; audit meets all but review |

@@ -1,0 +1,38 @@
+# HANDOFF: seat 2L, Place value and Facts (2.0 Math lessons)
+
+Released 2026-12-16 by session_012aQwm39Dp3x5v1Hp8qA3vY (it will not continue). The next builder takes seat 2L in `docs/v2-all/program/LANES.md` and starts at **Exact next step** below. Rules: `docs/v2-all/program/LAUNCH-PROMPT.md` (VERSION 3), `docs/v2-all/MISTAKES.md` (read all 31), card `docs/v2-all/pieces/math.md` (full history; newest notes at the end of its "Batch" lines).
+
+## Done (all pushed to `claude/v2-all`)
+- Batches 1-5: Grades 2-4 family 2 lessons (`v2/app/g2-math`, `g3-math`, `g4-math`). 25 of them passed independent review; their program.json rows say "reviewed ... HoS look on the panel next"; they are on `docs/v2-all/board/board.json` and `v2/app/all/index.html`; HoS was told.
+- Batch 6 (Grade 5, `v2/app/g5-math/`): pv6a (MATH.PV.L06.01), mul6 (MATH.OPS.L06.01), div6a (L06.06), div6b (L06.02), ord6 (L06.05). Each has `.js` + `.html` (the html loads `../g4-math/g4.js`), a line in `v2/tests/g2-math-pv.js` LESSONS (product 5), and a program.json row with status `draft: plays to Done at both sizes; review next (MATH-G6)`. First review (REV3, `docs/v2-gallery/reviews/math-g6-rev3.json`) said Needs work; **every point is fixed** (list in math.md, "MATH-G6 came back"). Plus two review upgrades: div6a's last trip asks how many vans carry everyone; div6b's packed orders stack as boxes.
+- frac3a-e (`g3-math`): every point of `reviews/g3-math-b3.json` fixed (today's skill in each mixed review; shade or count before a Yes/No or pick; frac3d has '=' pans; frac3e 5 tables).
+- REV3 notes on div3 (pictures on hookb, we1) and times0 (kiddush trays drawn as food) fixed.
+- Engine changes in `v2/app/stage/pv.js` / `pv.css` (logged in `docs/v2-all/CHANGES.md`): 10-place chart by periods (`PV.PLACES10`, class `c10`, cells `.pcells`, words stacked above via `.ask2.stack`); kind `mul2`; `[ ]` brackets; voice reads `<sup>n</sup>`; `it.then` (a second item asked after the first is right); `.tok-pic .arc.on` (array squares drawn as the token picture); `.padbox.long` (8+ digit answers fit a phone).
+- Reviews done for other seats: SNOW-2-FIX and SNOW-2-FIX3 (Snowline, `reviews/snowline-2l*.json`), SKY-2G2-FIX2, SW-1-FIX2, CASE-1-FIX3.
+
+## Waiting (rows in LANES.md, reviewer column empty)
+1. **MATH-G6-FIX**: re-review of the five g5-math lessons. No batch 7 before it passes.
+2. **MATH-G3-FRAC-FIX**: re-review of frac3a-e; the same row asks for scores on col3, meas3a, pat1, pv10k (1G's re-review passed them without scores, so `audit.py` still reads the old 2s: MISTAKES 31) and a re-score of div1 words (its 9-word line is now 8 words).
+
+## Exact next step
+1. `git fetch origin claude/v2-all && git merge origin/claude/v2-all`; read the two rows above.
+2. If a review came back: fix every point, add any new mistake kind to MISTAKES.md, check the other lessons for it, ask for the re-review in a new LANES row.
+3. While waiting (VERSION 3 order): review the oldest open batch not built by you; AIM FOR misses (rerun the audit, below); art.
+4. When MATH-G6-FIX passes: set the five program.json rows to `reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next`, run `python3 docs/v2-all/program/mk.py`, add the five to `docs/v2-all/board/board.json` and `v2/app/all/index.html` (copy a g4-math entry), push, dispatch the panel rebuild (`gh api -X POST repos/tashbar-baltimore/tashbar-app/actions/workflows/v2-board.yml/dispatches -f ref=main`), tell the HoS 2-3 plain lines.
+5. Then **batch 7** (plan, decided): g5-math **expr6** (MATH.OPS.L06.07, write and read expressions: words to an expression and back, 'twice the sum of 4 and 9' = 2 × (4 + 9), compare two without working them out) and **eq6** (MATH.OPS.L06.08, letters for unknowns: bar model to equation, n + 37 = 92, 6 × n = 84, check by putting n back). Both build on ord6; copy ord6's shape (hook, review, teach with G4.worked, we 1-4, 3-level ladder, big moment of 5 items, oops, mixed with today's skill, check). Then section 6 for them.
+6. After batch 7, family 2 is done for Grades 2-5. The Grade 6 rows in program.json have no family yet: ask on the program which seat takes them. Grade 5 fractions/decimals/measurement rows belong to family 4 (another seat).
+
+## Decided, and why
+- Grade 5 pages reuse `g4-math/g4.js` (no copy), so a fix there reaches Grades 4-5.
+- No HALF.map lines for Grade 4-5: the Builders' Yard has no levels there yet (the game seat adds them).
+- Generators: every answer at least 1 (keypad has no minus) and the longest answer fits 390px (MISTAKES 28).
+- `builds` lines are shown to the boy: kid words, no lesson ids (MISTAKES 27).
+
+## Open problems
+- Optional review upgrades not done: pv6a light up the period being read; mul6 the hall fills row by row.
+- HOS QUESTION in math.md (may a fresh Claude session score lessons) is still open; work does not wait on it.
+
+## How to run the checks (from the repo root; slow, run in the background)
+- Play lessons: `G2ONLY=g5-math/pv6a,g5-math/ord6 [G2SHOTS=<dir>] node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`. Page names are as in the test's LESSONS line (`times0`, not `g2-math/times0`). Want: `FAILS 0`. About 1-2 minutes a lesson.
+- Audit: add `STDAUDIT=<file.json> STDAUDIT_FAST=1` to the same command, then `python3 docs/v2-all/program/audit.py <file.json>` (it merges into `docs/v2-all/program/audit.json`; pages you did not rerun keep their old rows).
+- Push: `git push origin HEAD:claude/v2-all` after merging origin; never force; no pull request.
