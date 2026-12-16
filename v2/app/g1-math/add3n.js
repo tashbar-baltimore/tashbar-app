@@ -92,7 +92,7 @@
     G4.mixed(sc, [
       { kind: 'pad', n: b, max: 2, say: 'What is the missing number?', show: BG(a + ' + ? = ' + (a + b)), short: a + ' + ? = ' + (a + b), why: a + ' and <b>' + b + '</b> more make ' + (a + b) + '.' },
       { kind: 'tread', h: h, m: 30, n: PV.tstr(h, 30), mins: [0, 30], say: 'What time is it?', short: 'read ' + PV.tstr(h, 30), why: 'The long hand is on 6. The short hand is just past ' + h + ': <b>' + PV.tstr(h, 30) + '</b>.' },
-      { kind: 'nline', from: c, by: -k, say: 'Hop back ' + k + ' from ' + c + '.', short: c + ' − ' + k, why: 'Do not say ' + c + '. Count back ' + k + ': <b>' + (c - k) + '</b>.' },
+      { kind: 'nline', from: c, by: -k, max: 20, say: 'Hop back ' + k + ' from ' + c + '.', short: c + ' − ' + k, why: 'Do not say ' + c + '. Count back ' + k + ': <b>' + (c - k) + '</b>.' },
       I.pAny()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });

@@ -192,7 +192,8 @@
       if (P.ls) { var lg = (P.isLong || /[aeiou][^aeiou]e$/).test(w) ? 1 : 0, vv = w.match(/[aeiou]/) ? w.match(/[aeiou]/)[0] : 'i', LS = Array.isArray(P.ls) ? P.ls : P.ls[vv];   /* my, fly: y says long i */
         return { kind: 'pick', say: 'Tap Hear the word. Is the ' + vv + ' short or long?', show: (PIC[w] ? big(w) : '') + '<p style="text-align:center;margin:4px 0"><button class="trade" data-l1say="' + w + '">Hear the word</button></p>',
           opts: LS.slice(), right: lg, n: w, why: '<b>' + w + '</b>: the ' + vv + (lg ? ' says its name. Long ' + vv + '.' : ' is short, like ' + LS[0].split(' like ')[1] + '.'), short: 'Short or long: "' + w + '"', ansText: LS[lg], pay: lg ? 'Long ' + vv + '!' : 'Short ' + vv + '!' }; }
-      var u = seg(w), at = P.at(u), right = u[at];
+      var u = seg(w), at = P.at(u); if (at < 0) { at = 0; for (var q = 0; q < u.length; q++) if (/[aeiou]/.test(u[q])) { at = q; break; } }   /* no team in the word: ask its vowel (WS-G1-D review) */
+      var right = u[at];
       var tl = shuffle([right].concat(shuffle(P.near.filter(function (t) { return t !== right && u.indexOf(t) < 0 && !twins(t, right); })).slice(0, 3)));
       return { kind: 'spell', n: right, say: 'What is the ' + posName(at, u.length) + ' sound? Tap one tile.', hear: w + '. ' + w + '.', tiles: tl, boxes: 2,
         show: (PIC[w] ? big(w) : '') + '<p class="l1gap">' + u.map(function (c, k) { return k === at ? '<i>?</i>' : c; }).join(' ') + '</p>',

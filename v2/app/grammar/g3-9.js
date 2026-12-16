@@ -28,7 +28,7 @@ GRU({
       steps: [['Who or what? The baby goat. The subject.', [0, 1, 2], 'hA'], ['What happened? Slept. The predicate.', [3], 'hB'], ['It has both parts. A whole sentence.', []]],
       end: 'A whole sentence tells who or what, and what happened.' },
     { label: 'a fragment', title: 'A <em>fragment</em> is missing a part.', text: 'Hop hid. In the hay.',
-      steps: [['Hop hid. Who? Hop. What happened? Hid. A sentence.', [0, 1], 'hA'], ['In the hay. Who? What happened? It does not say.', [2, 3, 4], 'hB'], ['In the hay is a fragment.', [2, 3, 4], 'hB']],
+      steps: [['Hop hid. Who? Hop. What happened? Hid. A sentence.', [0, 1], 'hA'], ['In the hay. Who? What happened? It does not say.', [3, 4, 5], 'hB'], ['In the hay is a fragment.', [3, 4, 5], 'hB']],
       end: 'A fragment is missing who or what happened.' },
     { label: 'join it', title: 'Join it to the sentence <em>next to it</em>.', text: 'Hop hid in the hay.',
       steps: [['Where did Hop hide? In the hay.', [2, 3, 4], 'hB'], ['So it belongs with Hop hid.', [0, 1], 'hA'], ['Take away the period in the middle. Now it is one sentence.', []]],

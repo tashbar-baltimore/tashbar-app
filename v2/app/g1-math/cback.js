@@ -9,12 +9,12 @@
     end: '/pics/g1-cake-p8.webp', endAlt: 'Zeidy holds up a piece of the flat cake while he, Shmuli and Abba laugh, with Hop in a flour sack',
     dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   /* a number line to look at (not to tap): from is gold, hits are the tiles Hop landed on */
-  var NL = function (from, by, hits) { var top = Math.max(from, from + by), bot = Math.min(from, from + by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), h = '';
+  var NL = function (from, by, hits) { var top = Math.max(from, from + by), bot = Math.min(from, from + by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), h = ''; if (lo + 10 > 20) lo = 10;
     for (var v = lo; v < lo + 11; v++) { var i = hits.indexOf(v); h += '<span class="nlb' + (v === from ? ' st' : '') + (i >= 0 ? ' hit' : '') + '"' + (i >= 0 ? ' data-h="' + (i + 1) + '"' : '') + ' style="display:grid;place-items:center">' + v + '</span>'; }
     return '<div class="nl">' + h + '</div>'; };
   var seq = function (a, k) { var s = []; for (var i = 1; i <= k; i++) s.push(a - i); return s; };
   var why = function (a, k) { return 'Start at ' + a + '. Do not say ' + a + '. Say ' + seq(a, k).join(', ') + '. You land on <b>' + (a - k) + '</b>.'; };
-  var line = function (a, k, say) { return { kind: 'nline', from: a, by: -k, say: say || 'Hop is on ' + a + '. Hop back ' + k + '.', short: a + ' − ' + k, why: why(a, k) }; };
+  var line = function (a, k, say) { return { kind: 'nline', from: a, by: -k, max: 20, say: say || 'Hop is on ' + a + '. Hop back ' + k + '.', short: a + ' − ' + k, why: why(a, k) }; };
   var pad = function (a, k, pic, say) { return { kind: 'pad', n: a - k, max: 2, say: say || 'Count back. Write the answer.', show: (pic ? NL(a, -k, []) : '') + BG(a + ' − ' + k + ' = ?'), short: a + ' − ' + k, why: why(a, k) }; };
   var I = {
     l10: function () { var a = R(4, 10); return line(a, R(1, 3)); },
@@ -37,7 +37,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Hop hops back', run: function (sc) {
     PV.show(sc, STAGE.say('Hop can <em>hop back</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>The bakery floor has number tiles.</p><p>Hop is on 9.</p><p>He hops back 2.</p></div></div>');
+      '<p>Hop loves to hop!</p><p>The bakery floor has number tiles.</p><p>Hop is on 9. He hops back 2.</p></div></div>');
     PV.next('Let\'s hop');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Hop hops back', run: function (sc) {
