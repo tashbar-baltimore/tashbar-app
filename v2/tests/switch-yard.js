@@ -104,6 +104,29 @@ module.exports = async function (browser) {
       await ctx.close();
     } catch (e) { out.fails.push('Switch Yard 390 ' + lv + ': ' + String(e).slice(0, 200)); }
   }
+  /* G6: random tapping on a 4x slower computer (G6=1: the full 5 minutes; otherwise 30 seconds), then a right lever still works */
+  try {
+    const { ctx, pg, f, errs } = await open(1366, 768, 'http://v2.test/games/switch-yard/index.html');
+    const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const secs = process.env.G6 ? 300 : 30, t0 = Date.now(); let taps = 0; const seqs = new Set();
+    while (Date.now() - t0 < secs * 1000) {
+      await f.evaluate(() => { const b = [...document.querySelectorAll('button:not([disabled])')].filter(x => x.offsetParent);
+        if (b.length && Math.random() < 0.8) b[Math.floor(Math.random() * b.length)].click();
+        else { const e = document.elementFromPoint(Math.random() * innerWidth, Math.random() * innerHeight); if (e && e.click) e.click(); } });
+      if (Math.random() < 0.3) await pg.keyboard.press(['1', '2', '3', '4', 'Enter'][Math.floor(Math.random() * 5)]);
+      taps++; seqs.add(await f.evaluate(() => window.__sw.state().seq)); await pg.waitForTimeout(120);
+    }
+    if (errs.length) out.fails.push('Switch Yard G6: page errors in ' + secs + ' s of random tapping (CPU 4x): ' + errs.slice(0, 3).join(' | '));
+    else {
+      await f.evaluate(() => window.__sw.start('N2')); await f.waitForFunction(() => window.__sw.state().armed, null, { timeout: 120000 });
+      const s = await f.evaluate(() => window.__sw.state()), it = B.item(s.cur.lv, s.cur.i), a = B.judge(s.cur.lv, s.cur.i, '').right;
+      await f.click('.sw-lv[data-k="' + it.levers.indexOf(a) + '"]');
+      const ok = await f.waitForFunction(q => window.__sw.state().seq !== q, s.seq, { timeout: 120000 }).then(() => true, () => false);
+      if (!ok || errs.length) out.fails.push('Switch Yard G6: after random tapping the game did not take a right lever' + (errs.length ? ': ' + errs[0] : ''));
+      else out.oks.push('Switch Yard G6: ' + taps + ' random taps in ' + secs + ' s at CPU 4x (' + seqs.size + ' cars), no errors, still plays after');
+    }
+    await ctx.close();
+  } catch (e) { out.fails.push('Switch Yard G6: ' + String(e).slice(0, 200)); }
   try { fs.rmSync(dist, { recursive: true, force: true }); } catch (e) {}
   return out;
 };

@@ -28,8 +28,8 @@ The newest 1.0 Switch Yard was never merged to main. It lives on branch `claude/
 
 ## Next (exact)
 - Review gate: SW-1 waits. While it waits: review the oldest unreviewed batch in LANES.md I did not build (write `docs/v2-gallery/reviews/<batch>-3g.json`, notes on the builder's card), or AIM FOR work on this seat that does not add lines:
-  1. port 1.0's platform twists (green signal at 5 in a row, twin cars at the Junction J1-J2 via same-word siblings, the empty siding);
-  2. G6: 5 minutes of random tapping at CPU 4x (copy sky-bridges.js's G6 block);
+  1. (done) 1.0's platform goals and the Junction's twin cars; G6 random tapping in the test (30 s; G6=1 for 5 minutes);
+  2. (done) MISTAKES.md pass on the new lines: "Most other nouns: add -s", "usually starts with the action word", S3 cars where the first word misleads;
   3. when 3L builds grammar/g2-11 and g2-12 pages: add their half.js lines (LANG.GRAM.L03.03 and GRAM.L02.12).
 - When SW-1 comes back: fix every point, add new kinds of mistakes to MISTAKES.md.
 

@@ -760,7 +760,10 @@ var SW_NEW = {
     ['Hooray, Zeidy is here', 'Exclamation', 'It shows a strong feeling: hooray!'],
     ['How fast the train goes', 'Exclamation', 'It shows a strong feeling: the train is so fast!'],
     ['Oh, what a mess', 'Exclamation', 'It shows a strong feeling about the mess.'],
-    ['Yay, we won the game', 'Exclamation', 'It shows a strong feeling: yay!']
+    ['Yay, we won the game', 'Exclamation', 'It shows a strong feeling: yay!'],
+    ['Oh, please close the door', 'Command', 'It starts with oh, but it tells someone what to do: close the door.'],
+    ['What a big hug you gave Zeidy', 'Exclamation', 'It shows a strong feeling about the hug.'],
+    ['Please be quiet for the baby', 'Command', 'It tells someone what to do: be quiet.']
   ],
   S4: [   /* GRAM.L02.04 the subject (g2-4): each car is one part of a sentence. Who or what? The naming part. What did they do? The telling part. */
     ['the boys', 'Naming part', 'It tells who: the boys. It is a naming part.'],
@@ -1020,12 +1023,12 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     cmd: ['Read the words. The end mark is missing.', 'Does it tell someone what to do? Command.', 'Does it show a strong feeling? Exclamation.'],
     part: ['Read the words on the car.', 'Does it tell who or what? Naming part.', 'Does it tell what someone or something did? Telling part.'],
     join: ['Read both sentences.', 'Find the part that is the same in both.', 'Join the parts that are different with and.'],
-    ses: ['Look at the end of the lit word.', 'Does it end in s, x, z, ch or sh? Add -es.', 'All other nouns: add -s.'],
+    ses: ['Look at the end of the lit word.', 'Does it end in s, x, z, ch or sh? Add -es.', 'Most other nouns: add -s.'],
     cap: ['Read the sentence. Find the lit word.', 'Is it the name of one person, place, day, month or holiday? Proper noun: a capital.', 'Can it be any one, like a park or a boy? Common noun: no capital. Seasons get no capital.'],
     pick: ['Read the sentence with each word in the gap.', 'Which word sounds right and is spelled right?', 'Pull that word.']
   };
   var STEPS_LV = {
-    S5: ['Read the whole sentence.', 'Find the naming part: who or what?', 'The telling part comes next. It starts with the action word, or is, are, was.'],
+    S5: ['Read the whole sentence.', 'Find the naming part: who or what?', 'The telling part comes next. It usually starts with the action word, or with is, are or was.'],
     E10: ['Read the sentence. Does it mean one, or more than one?', 'Some plurals change inside: tooth, teeth. Mouse, mice.', 'Some stay the same: sheep, deer. Child adds -ren: children.'],
     O12: ['Read the sentence. Does something belong to someone?', 'Yes? Add the owner\'s mark: Eli\'s hat.', 'Just more than one? No mark: two cakes.']
   };
