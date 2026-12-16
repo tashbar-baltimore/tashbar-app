@@ -384,6 +384,196 @@
     "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
    },
    "ready": "Needs work"
+  },
+  "g5-words/ws11": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g5-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Every rule holds; 'Try pa · nic first: pay-nic is not a word, so split after n' is a real strategy, well taught."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 5 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g5-words/ws12": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g5-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Every rule holds (two vowels side by side that are not a team: two parts)."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 5 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g5-words/ws13": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g5-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "False rule: the Oops answer and why say 'au in the middle; aw at the end.' This unit's own words break it: lawyer and flawless (aw in the middle), and crawl, hawk, lawn. Say 'au is often in the middle; aw at the end or before n, l or k.' (Same rule as Unit 6.)"
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 5 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g5-words/ws14": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g5-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Every rule holds ('Consonant + le is always the last part'; open/closed before le)."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 5 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g5-words/ws15": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 2,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g5-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Rule check: teach card 1 says 'Most job words like this end in or.' Common job words break it: teacher, baker, farmer, writer, driver. The Who's right? why says it well ('Many job words end in or. Not all: founder. Learn each one.'): use those words on the teach card too."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 5 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
   }
  }
 }
