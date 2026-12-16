@@ -3720,6 +3720,11 @@
    "status": "todo"
   },
   {
+   "part": "3. Lessons",
+   "item": "Every built lesson shows MEETS THE RULES on the rules check (audit.py), including its independent review",
+   "status": "building"
+  },
+  {
    "part": "4. Games",
    "item": "A game for each family of skills",
    "status": "building"

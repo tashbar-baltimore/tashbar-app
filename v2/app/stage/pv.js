@@ -218,7 +218,7 @@
       var gd = L.guide === undefined ? '/pics/core-f-cast-zaidy.webp' : L.guide;
       /* a real-object photo from the lesson's story beside the instruction on mid-lesson screens that show no picture of their own */
       var ph = L.photos || [];
-      if (ph.length && /^(learn|together|practice|build|mixed)$/.test(sc.sec) && html.indexOf('<img') < 0 && html.indexOf('st-cmd') >= 0) {
+      if (ph.length && /^(warm|learn|together|practice|build|mixed)$/.test(sc.sec) && html.indexOf('<img') < 0 && html.indexOf('st-cmd') >= 0) {
         /* photos with a key word show only on a screen whose words name it (no challah beside "kugel"); the others take turns */
         var words = (html.match(/<h1>([\s\S]*?)<\/h1>/) || ['', ''])[1] + ' ' + html.replace(/<[^>]+>/g, ' ');
         var keyed = ph.filter(function (x) { return x[2]; }), p = null;
@@ -250,6 +250,7 @@
     var unit = it.cm ? ' cm' : ' inches';
     switch (it.kind) {
       case 'discs': return 'You made ' + PV.fmt(ans) + '. The order is ' + PV.fmt(it.n) + '.';
+      case 'area': return typeof ans === 'number' ? 'You got ' + PV.fmt(ans) + '.' : '';
       case 'col': return typeof ans === 'number' ? 'You got ' + PV.fmt(ans) + '.' : '';
       case 'build': return it.est ? 'You built ' + ans + '. The estimate is ' + it.n + '.' : 'You packed ' + ans + '. The order is ' + it.n + '.';
       case 'round': return it.v + ' is ' + Math.abs(it.v - ans) + ' from ' + ans + ', but ' + Math.abs(it.v - it.n) + ' from ' + it.n + '.';
@@ -517,18 +518,18 @@
       var drawD = function () { $('#pile').innerHTML = pile ? tk(pile) : '<span class="pempty">All dealt!</span>';
         $('#pls').innerHTML = pl.map(function (v, i) { return '<button class="plate" data-pl="' + i + '"><span class="pname">' + (it.who ? it.who[i] : 'Plate ' + (i + 1)) + '</span><span class="pin">' + tk(v) + '</span><b>' + v + '</b></button>'; }).join('');
         $$('[data-pl]').forEach(function (b) { b.onclick = function () { if (!pile) { PV.info('The pile is empty.'); return; } pile--; pl[+b.dataset.pl]++; STAGE.tone([[480 + pl[+b.dataset.pl] * 40, .03, .05, 'sine']]); drawD(); }; }); };
-      $('#dlk').onclick = function () { if (pile) { PV.info('Deal them all out first.'); return; } var fair = pl.every(function (v) { return v === pl[0]; });
+      $('#dlk').onclick = function () { if (pile && !(it.rem && pile < it.k)) { PV.info(it.rem ? 'Keep dealing while every plate can get one.' : 'Deal them all out first.'); return; } var fair = pl.every(function (v) { return v === pl[0]; });
         finish(fair && pl[0] === it.ans, pl.slice(), $('#dlk'), it.why); };
       drawD(); return;
     }
     if (it.kind === 'round') {   /* rounding: put it.v on the line (tap its tick), then tap the nearer end; it.st = tick step (1 or 10), it.lo..it.lo+10*st; it.nop = the dot is already placed */
       var rs = it.st || 1, rlo = it.lo, rhi = rlo + 10 * rs, placed = !!it.nop, rpos = function (v) { return (v - rlo) / (rhi - rlo) * 100; };
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="rline" id="rln"></div><div class="runline" id="rl"></div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="rline' + (rhi >= 10000 ? ' bigr' : '') + '" id="rln"></div><div class="runline" id="rl"></div>');
       var drawR = function () {
         var h = '<div class="rbar"></div><div class="rhalf" style="left:' + rpos(rlo + 5 * rs) + '%"><span>halfway</span></div>';
         for (var i = 0; i <= 10; i++) { var v = rlo + i * rs, end = i === 0 || i === 10;
-          h += '<button class="rt' + (end ? ' rend' + (placed ? ' tapme' : '') : '') + '" style="left:' + rpos(v) + '%" data-rt="' + v + '"' + (end ? ' data-re="' + v + '"' : '') + ' aria-label="' + v + '"><i></i>' + (end ? '<b>' + v + '</b>' : '') + '</button>'; }
-        if (placed) h += '<div class="rdot" style="left:' + rpos(it.v) + '%"><span>' + it.v + '</span></div>';
+          h += '<button class="rt' + (end ? ' rend' + (placed ? ' tapme' : '') : '') + '" style="left:' + rpos(v) + '%" data-rt="' + v + '"' + (end ? ' data-re="' + v + '"' : '') + ' aria-label="' + v + '"><i></i>' + (end ? '<b>' + PV.big(v) + '</b>' : '') + '</button>'; }
+        if (placed) h += '<div class="rdot" style="left:' + rpos(it.v) + '%"><span>' + PV.big(it.v) + '</span></div>';
         $('#rln').innerHTML = h;
         if (!quiet) $('#rl').innerHTML = placed ? 'Which end is nearer? Tap it.' : 'Find ' + it.v + ' on the line. Tap it.';
         $$('#rln [data-rt]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.rt;
@@ -939,6 +940,29 @@
         };
       };
       drawDs(); return;
+    }
+    if (it.kind === 'area') {   /* the area model (multiply by 1 digit, Grades 3-4): the number splits into its places; he writes each part's product, then adds the parts. it.a, it.b (1 digit) */
+      var ap = String(it.a).split('').map(function (d, i2, arr) { return +d * Math.pow(10, arr.length - 1 - i2); }).filter(function (x) { return x; }), av = [], ai2 = 0, abuf = '', abad = false;
+      it._steps = ap.map(function (x) { return String(x * it.b); }).concat([String(it.a * it.b)]);
+      PV.show(sc, head + STAGE.say(it.say || ('Multiply ' + PV.fmt(it.a) + ' × ' + it.b + ' in parts.')) + (it.show || '') + '<div id="w"></div>');
+      var drawA = function () {
+        var h = '<div class="areaw"><div class="arow"><span class="aside">' + it.b + '</span>' + ap.map(function (x, k) {
+          return '<div class="abox' + (k === ai2 ? ' cur' : '') + '" style="flex:' + (ap.length - k + 1) + '"><small>' + PV.fmt(x) + '</small><b>' + (av[k] != null ? PV.fmt(av[k]) : k === ai2 ? (abuf || '?') : '') + '</b></div>'; }).join('') + '</div>';
+        var last = ai2 >= ap.length;
+        h += '<div class="arun">' + (last ? av.map(PV.fmt).join(' + ') + ' = <b class="tot">' + (abuf || '?') + '</b>' : PV.fmt(ap[ai2]) + ' × ' + it.b + ' = <b class="tot">' + (abuf || '?') + '</b>') + '</div>';
+        h += '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Write</button></div></div>';
+        $('#w').innerHTML = h;
+        $$('[data-k]', $('#w')).forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
+          if (kk === 'del') { abuf = abuf.slice(0, -1); drawA(); return; }
+          if (kk !== 'ck') { if (abuf.length < 6) abuf = (abuf === '0' ? '' : abuf) + kk; drawA(); return; }
+          if (!abuf) { PV.info('Type a number first.'); return; }
+          var want = it._steps[ai2], ok2 = abuf === want, wh = ai2 < ap.length ? it.b + ' × ' + PV.fmt(ap[ai2]) + ' = ' + PV.fmt(+want) + '.' : 'Add the parts: ' + av.map(PV.fmt).join(' + ') + ' = ' + PV.fmt(+want) + '.';
+          if (!ok2 && !quiet) { finish(false, +abuf, bt, wh); return; }
+          if (!ok2) abad = true;
+          if (ai2 < ap.length) { av[ai2] = +abuf; abuf = ''; ai2++; STAGE.tone([[560 + 50 * ai2, .05, .08, 'sine']]); drawA(); return; }
+          var got = +abuf; finish(!abad && got === it.n, got, bt, it.why || wh); }; });
+      };
+      drawA(); return;
     }
     if (it.kind === 'col') {   /* the column way: add or subtract big numbers place by place, from the ones. + : type the column's total (13 writes 3 and carries 1). − : when the top digit is smaller, tap Trade first (across zeros: each 0 becomes 9). it.a, it.b, it.op '+' or '-' */
       var add = it.op !== '-', As = String(it.a), Bs = String(it.b), L = Math.max(As.length, Bs.length);

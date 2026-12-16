@@ -54,8 +54,20 @@ HoS 2026-12-16: "make sure that people aren't doing the same work twice, whether
 Read only: `CLAUDE.md`, `docs/v2-all/SYSTEM.md`, `docs/v2-all/khaver-core/PLAN.md` sections 0-5, `docs/LESSON-STAGE.md`, `v2/app/stage/README.md`, `docs/v2-all/khaver-core/sources/` (Mrs. Khaver's skill orders and word lists).
 1. Finish the family's skill map first (every skill, every grade, in order, each built on the one before, with its code) in `program.json`.
 2. Build lessons in map order, 5 per batch, on the shared engine, with a unit maker when the lessons share a shape (example: `v2/app/g2-words/ws-unit.js`). Highly academic: each teaches a real rule; our own sentences; frum life, boys' names, kosher food; pictures only from `art/`.
-3. Test each one: add it to `LESSONS` in `v2/tests/g2-math-pv.js`, run `G2ONLY=<dir>/<page>`; it reaches Done at 1366 (all right) and 390 (with misses), 0 fails; look at the screens.
+3. Test each one: add it to `LESSONS` in `v2/tests/g2-math-pv.js`, run `G2ONLY=<dir>/<page>`; it reaches Done at 1366 (all right) and 390 (with misses), 0 fails; look at the screens; then section 4b.
 4. Add its `HALF.map` line as soon as its game level exists.
+
+## 4b. Done right the first time (HoS 2026-12-16: "I want work done right the first time. With all the rules that we put into place")
+
+A lesson is built only when all of these are true. Until then it is a draft, and it is labeled that way everywhere.
+1. **Read the rules before you write**, once a session: `docs/LESSON-STAGE.md` (the stage and the look), `docs/v2-gallery/STANDARD.md` (the parts and their numbers), CLAUDE.md "Teaching standard" and "Shared art library", `docs/v2-all/SYSTEM.md` (which method for which kind of skill).
+2. **The rules check passes.** Run your lessons through it and fix every FAIL:
+   `STDAUDIT=/tmp/aud.json STDAUDIT_FAST=1 G2ONLY=<dir>/<page>,... node <runner> v2/tests/g2-math-pv.js`, then `python3 docs/v2-all/program/audit.py /tmp/aud.json`, then `mk.py`. The panel shows each lesson as MEETS THE RULES or FAILS with the reasons. It counts: review 2+, teach 3+, together 4+, practice ladder 12+ in 3 levels (K 8, Grades 6-8 15), big moment 5+ steps, What went wrong?, mixed 4+, check 6 with a second set, something he made plus an at-home line, the grower, a picture on every screen but the check, pictures only from `art/`, and an independent review.
+3. **The independent review is in the same batch, not later.** One fresh reviewer (a session or helper that did not write the lessons) scores each lesson on STANDARD.md's rows, plus "fit" and "appeal", against the code and the screens, and checks every answer. It writes `docs/v2-gallery/reviews/<dir>-<page>.json` (or one file with a `"lessons"` map). Every answer right and no score below 3, or you fix it first. Never build more than one batch (5 lessons) ahead of its review.
+4. **The look, not only the frame.** A picture beside a worksheet is not enough (LESSON-STAGE.md, "The look"): the middle of each screen is something he acts on, with few, big words. The rules check cannot see this; the reviewer's "appeal" score (3 or more) and your own look at both sizes must.
+5. **Line edit every word** as the weakest reader in the grade (CLAUDE.md), and keep the picture rules (boys and men only, kosher food, no other religions' symbols, no Divine Name, pictures only from `art/`, never drawn in code).
+6. **Fix it once, for everyone.** A problem that shows in many lessons is fixed in the unit maker or the stage (`ws-unit.js`, `pv.js`), logged in `docs/v2-all/CHANGES.md`, and every lesson that uses it is checked again.
+7. Never set a checklist line to `done`, call a batch finished, or send it to the HoS as ready while the panel shows FAILS on it.
 
 ## 5. The game seat
 
