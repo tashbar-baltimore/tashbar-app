@@ -189,7 +189,7 @@
       var n = LINE.length, px = n ? (n === 2 ? 0 : (LINE[0] + LINE[1]) / 2) : 0;
       clock.position.set(px + (n > 2 ? 0.6 : 0.3), 3.5, Z0 - 2.4);
       if (yona) { yona.position.set(px - (tall ? 0.55 : 0.8) * (n > 2 ? 0.9 : 1), 0.92, Z0 - 2.0); yBase = 0.92; }
-      if (boy) boy.position.set(tall ? -2.1 : -4.9, 0, SW.z + (tall ? 3.3 : 3.9));   /* clear of the lever buttons at 1366 */
+      if (boy) boy.position.set(tall ? -3.25 : -4.9, 0, SW.z + (tall ? 3.3 : 3.9));   /* clear of the lever buttons at 1366 */
     }
     function makeCar(word, gold) {
       var g = new T.Group();
@@ -412,7 +412,7 @@
       var firstTry = !cur.again && !cur.missed; if (firstTry) R.first++;
       R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak);
       W.cheer();
-      if (cur.gold && firstTry) { R.gold++; setTimeout(function () { S.banner('<b>Golden car delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, 500); }
+      if (cur.gold && firstTry) { R.gold++; var gw = R.streak % 10 === 0 || (GOAL[B.level(R.lv).ch] || {}).streak === R.streak ? 2600 : 500; setTimeout(function () { S.banner('<b>Golden car delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, gw); }   /* waits for a streak banner (review SW-1-FIX2) */
       var g = GOAL[B.level(R.lv).ch]; if (g && g.streak && R.streak === g.streak) { R.goal = true; W.signal('#2fbf4f'); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 700); }
       if (cur.again && R.siding > 0) { R.siding--; if (!R.siding && sidingOn()) setTimeout(function () { S.banner('<b>Empty siding!</b> Every car is back.'); }, 700); }
       /* THE JUNCTION'S TWIN CARS (1.0, chapter p4): after a right car, about half the time the same word comes next in another sentence, with another job */
@@ -454,7 +454,7 @@
     var r = R; R = null; cur = null; armed = false; $('#levers').innerHTML = '';
     var n = Math.max(1, r.fresh), ok = r.first, frac = ok / n, pass = frac >= PASS, st = ok === n ? 3 : pass ? 2 : 1, l = B.level(r.lv), old = P.lv[r.lv] || {};
     P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) }; save();
-    $('#card').innerHTML = '<div class="sw-q">' + (pass ? 'All aboard! On time.' : 'The trains are loaded.') + '</div>';
+    $('#card').innerHTML = '<div class="sw-q">' + (pass ? 'All aboard! On\u00a0time.' : 'The trains are loaded.') + '</div>';
     speak(pass ? 'All aboard! The trains leave on time!' : 'The trains are loaded. Try the line again to get more right the first time.');
     if (pass) { S.banner('<b>All aboard!</b> On time!'); W.signal('#2fbf4f'); W.cheer(); }
     W.leave(function () {

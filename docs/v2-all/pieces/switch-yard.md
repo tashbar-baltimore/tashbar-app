@@ -75,3 +75,6 @@ File `docs/v2-gallery/reviews/switch-yard-2l.json`. Golden cars, the express (S 
 1. The pictures from order GAME-E3-2.
 2. 390: "All aboard! On time." still leaves "time." alone on the second line.
 3. 390: the teal lever ball covers the boy signalman; two banners can come at once (streak and golden car): let the second wait.
+
+## Review 3 (2L): fixes pass; look waits on GAME-E3-2
+Fixed after: the boy stands clear of the lever balls on a phone; "On time." never splits; a golden-car banner waits for a streak banner. `node v2/tests/switch-yard.js` all green.
