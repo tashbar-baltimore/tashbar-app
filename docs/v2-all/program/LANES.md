@@ -6,7 +6,7 @@
 
 | # | Family | Seat | Taken by | Folder (only this seat writes here) | Card |
 |---|---|---|---|---|---|
-| REV1 | Review: Word Study and Grammar | independent reviews (LAUNCH-PROMPT section 0, step 7) | session_01BjE2DZ2iqoc2VZDc1hhDvv, 2026-12-16 (moved from 2L by the version 2 prompt) | `docs/v2-gallery/reviews/` only | the builder's card |
+| REV1 | Review: Word Study and Grammar | independent reviews (LAUNCH-PROMPT section 0, step 7) | session_01BjE2DZ2iqoc2VZDc1hhDvv, 2026-12-16 (moved from 2L by the version 2 prompt; VERSION 3; HANDOFF `docs/v2-gallery/reviews/REV1-HANDOFF.md`) | `docs/v2-gallery/reviews/` only | the builder's card |
 | REV2 | Review: Math | independent reviews (LAUNCH-PROMPT section 0, step 7) | session_0185JPkwjujQZgcuURgNaXNs, 2026-12-16 (VERSION 3; did MATH-G2 part 1; now part 2) | `docs/v2-gallery/reviews/` only | the builder's card |
 | 1L | Sounds and spelling, Grades 1-3 | lessons | session_01JPKZXHazkD9sgbrU44M8CZ (Grade 2 Units 1-15 built) | `v2/app/g2-words/ws1`-`ws30` | `docs/v2-all/pieces/khaver-core.md` |
 | 1L2 | Sounds and spelling, Grades 4-5 | lessons | session_012aQwkz9B1hYghUaQ3RKNTm, 2026-12-16 | `v2/app/g4-words/`, `v2/app/g5-words/` | `docs/v2-all/pieces/core-words-45.md` |
