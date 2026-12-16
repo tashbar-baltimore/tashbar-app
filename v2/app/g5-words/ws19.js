@@ -3,7 +3,7 @@
    New rule: /cher/ at the end is usually ture (nature, future). It is cher when the base word ends in ch: ranch, rancher; search, searcher. butcher is the exception: learn it.
    /zher/ at the end is sure (treasure); pressure is sure too, said /sher/. azure is zure. Builds on: Unit 15. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws19', skill: 'I can spell /cher/ and /zher/ endings.', teams: 'ture|sure|zure|cher|tch|ea|ar|ur|oi|ss',
+id: 'g5-ws19', skill: 'I can spell /cher/ and /zher/ endings.', builds: 'Unit 15: /er/ at the end', teams: 'ture|sure|zure|cher|tch|ea|ar|ur|oi|ss',
 say: { rancher: 'ranch + er', searcher: 'search + er', butcher: 'butch · er (learn this one)', stretcher: 'stretch + er (tch)',
  future: 'fu · ture', mixture: 'mix · ture', feature: 'fea · ture', pasture: 'pas · ture', creature: 'crea · ture', lecture: 'lec · ture', gesture: 'ges · ture (g says /j/)', nature: 'na · ture', fracture: 'frac · ture', moisture: 'mois · ture', legislature: 'leg · is · la · ture',
  pressure: 'pres · sure (sure says /sher/)', measure: 'mea · sure (ea says short e; sure says /zher/)', pleasure: 'plea · sure (ea says short e)', treasure: 'trea · sure (ea says short e)', azure: 'a · zure (zure says /zher/)',

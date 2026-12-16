@@ -5,7 +5,7 @@
    the consonant (pebble, puddle) or use ck (freckle). After a long vowel, a team or two consonants, don’t (table, trouble, marble, candle).
    Builds on: Unit 21 (closed syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws25', skill: 'I can spell words that end in le.', teams: 'ble|dle|ple|kle|ck|ou|ar',
+id: 'g4-ws25', skill: 'I can spell words that end in le.', builds: 'Unit 21: closed syllables', teams: 'ble|dle|ple|kle|ck|ou|ar',
 say: { pickle: 'pick · le', doctor: 'doc · tor', dollar: 'dol · lar', trainer: 'train · er', visit: 'vis · it', little: 'lit · tle', purple: 'pur · ple', people: 'peo · ple (a heart word)', pebble: 'peb · ble', cuddle: 'cud · dle', bubble: 'bub · ble', puddle: 'pud · dle', apple: 'ap · ple',
  trouble: 'trou · ble (ou says short u: learn by look)', marble: 'mar · ble', candle: 'can · dle', freckle: 'freck · le', tickle: 'tick · le', table: 'ta · ble (a says its name)' },
 groups: [

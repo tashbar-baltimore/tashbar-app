@@ -3,7 +3,7 @@
    New rule: a homograph has one spelling but two meanings, often said two ways: PRES-ent (a gift), pre-SENT (to show). The thing (noun) is usually stressed first; the action (verb) second.
    The spelling never changes, so learn each word once. Sorted by how the word starts. Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws18', skill: 'I can spell homographs: one spelling, two meanings.', teams: 'con|com|pro|per|re|ex|en|in|ar|er|ur|ct|ch',
+id: 'g5-ws18', skill: 'I can spell homographs: one spelling, two meanings.', builds: 'Unit 17: prefixes', teams: 'con|com|pro|per|re|ex|en|in|ar|er|ur|ct|ch',
 say: { contest: 'con · test', content: 'con · tent', combat: 'com · bat', compact: 'com · pact', conduct: 'con · duct', contract: 'con · tract', conflict: 'con · flict',
  protest: 'pro · test', permits: 'per · mits', present: 'pres · ent (s says /z/)', rebel: 'reb · el', refuse: 're · fuse (one meaning is trash!)', research: 're · search',
  excuse: 'ex · cuse', extract: 'ex · tract', entrance: 'en · trance', insert: 'in · sert',

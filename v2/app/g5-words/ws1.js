@@ -3,7 +3,7 @@
    New rule: a short vowel is most often one vowel letter in a closed syllable (stump, batch). Some short vowels hide in other spellings:
    ou in rough and tough, au in laugh, ue in guess, ea in lead (the metal), o_e in dove (the bird). Builds on: Grade 4 Unit 1. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws1', skill: 'I can spell short vowels, even tricky ones.', teams: 'ough|augh|ue|ea|tch|ck|sh|ng|th|ff|ss',
+id: 'g5-ws1', skill: 'I can spell short vowels, even tricky ones.', builds: 'Level 4 Unit 1: short vowels', teams: 'ough|augh|ue|ea|tch|ck|sh|ng|th|ff|ss',
 say: { does: 'd · oe · s (oe says short u)', rough: 'r · ou · gh (ou says short u, gh says /f/)', tough: 't · ou · gh (ou says short u, gh says /f/)', laugh: 'l · au · gh (au says short a, gh says /f/)', guess: 'g · ue · ss (u is silent, e is short)',
  lead: 'l · ea · d (ea says short e, like the metal)', dove: 'd · o · v · e (o says short u; no word ends in v)', sense: 's · e · n · s · e (the e at the end is silent)',
  happily: 'happy: y to i, + ly', unkind: 'un + kind', carefully: 'care + ful + ly' },

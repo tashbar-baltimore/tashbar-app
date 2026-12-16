@@ -1,0 +1,72 @@
+{
+ "batch": "MATH-G7",
+ "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; builds no math)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read every line of g5-math expr6 and eq6; worked every FORMS/SHAPE generator over its range by hand (every decoy expression differs from the right one and matches its own words; every wrong equation is false for the n drawn; put-back values whole and positive; Yes/No about half); worked every fixed item (hook 96 and 55, orders 96, 46, 17, 480, 32, jars 55, 14, 83, 24, 86, mixed 19, 4,922, 40, 10, 42, 3,000). Walked MISTAKES 1, 3, 3e, 3f, 5, 6, 7, 27, 28. Played both to Done at 1366 and 390 (with misses). Pictures 3: one bakery or jar photo carries each lesson (the AIM FOR look waits on art).",
+ "lessons": {
+  "g5-math/expr6": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; builds no math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: all six word forms with both decoys (each decoy's words describe its own expression, never the right one), cmp() with one right relation, cmp2() with Same about 1 in 3, wev() then working it out, the five Friday orders and order 4 = 5 × 96 = 480, the 2 × 6 + 4 oops.",
+   "missing": [],
+   "change": [],
+   "upgrade": [
+    "FORMS[3] decoy 'a × (b − c)' can draw c > b (7 × (3 − 9)): a Grade 5 boy rules it out because it cannot be worked, not because of the words. Keep c < b.",
+    "Game half: neither the lesson data (`game`) nor program.json names a game, so the lesson ends with Finish (PROMPT-V4 section 4: every lesson builder fills `game`). The header says The Builders' Yard; name it in PV.run (game: { game: 'yard', skill: ... }) so it shows 'Coming soon' with the right game, or 'none' if the lesson is the whole job."
+   ]
+  },
+  "g5-math/eq6": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; builds no math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 2,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Fix the teach line and teach the last shape, then ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: all five shapes' bars, equations and two false equations, barq ops (w − n = b finds n with −, which is right), chk() put-backs, the five jars and their checks, the 6 × n = 84 oops.",
+   "missing": [],
+   "change": [
+    "FALSE RULE (NEVER BEND 1, MISTAKES 1) AND A SHAPE NOT TAUGHT (MISTAKES 6): teach 2 says 'Find n with the opposite sign' and 'Plus? Take away.' The shape w − n = b (sub2: practice, check, and Jar 5 '150 − n = 64') needs a take-away: the opposite sign gives 150 + 64 = 214. The barq step makes him tap the sign, so the rule he was taught makes him tap the wrong one. Teach the bar rule instead (n is a part: whole − the part you know; n is the whole: add the parts; equal parts: divide) and add a worked w − n = b card (and a + n = w) before practice."
+   ],
+   "upgrade": [
+    "Game half: neither the lesson data (`game`) nor program.json names a game, so the lesson ends with Finish (PROMPT-V4 section 4: every lesson builder fills `game`). The header says The Builders' Yard; name it in PV.run (game: { game: 'yard', skill: ... }) so it shows 'Coming soon' with the right game, or 'none' if the lesson is the whole job."
+   ]
+  }
+ }
+}

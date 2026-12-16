@@ -3,7 +3,7 @@
    New rule: when two vowels sit side by side but each says its own sound, split between them: ri · ot, po · et. They are not a team.
    Sorted by the vowel pair. Builds on: Unit 11 (open syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws12', skill: 'I can split two vowels that are not a team.', teams: 'er|or|y',
+id: 'g5-ws12', skill: 'I can split two vowels that are not a team.', builds: 'Unit 11: open syllables', teams: 'er|or|y',
 say: { video: 'vid · e · o', ideas: 'i · de · as', rodeo: 'ro · de · o', meteor: 'me · te · or', meander: 'me · an · der', poet: 'po · et',
  riot: 'ri · ot', diary: 'di · a · ry', diet: 'di · et', trial: 'tri · al', piano: 'pi · an · o', radio: 'ra · di · o', patriot: 'pa · tri · ot', diameter: 'di · am · e · ter',
  fluid: 'flu · id', ruin: 'ru · in', cruel: 'cru · el', genuine: 'gen · u · ine (ine says /in/)', casual: 'cas · u · al (s says /zh/)', fuel: 'fu · el',

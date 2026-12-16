@@ -3,7 +3,7 @@
    New rule: a vowel + r stays together in one syllable (per · form, mar · gin). At the end, /er/ can be er, or or ar: listen and learn which. Many "who does it" words end in or (director, governor).
    Sorted by the ending. perform is spelled in the "We do" step, scissors in the "Oops" step and margin (ar in the first part) as a heart word, not sorted. Builds on: Unit 13. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g5-ws15', skill: 'I can spell /er/ at the end: er, or, ar.', teams: 'er|or|ar|au|ou|ss',
+id: 'g5-ws15', skill: 'I can spell /er/ at the end: er, or, ar.', builds: 'Unit 13: vowel teams in one syllable; Unit 5: every /er/ spelling', teams: 'er|or|ar|au|ou|ss',
 say: { gentler: 'gen · tler (ends with er)', founder: 'foun · der (ends with er)', danger: 'dan · ger (long a; ends with er)', saucer: 'sau · cer (au; c says /s/; ends with er)', crater: 'cra · ter (ends with er)', peddler: 'ped · dler (ends with er)', shatter: 'shat · ter (ends with er)', fonder: 'fon · der (ends with er)',
  director: 'di · rec · tor (ends with or)', labor: 'la · bor (ends with or)', error: 'er · ror (ends with or)', splendor: 'splen · dor (ends with or)', professor: 'pro · fes · sor (ends with or)', governor: 'gov · er · nor (ends with or)', vapor: 'va · por (ends with or)', equator: 'e · qua · tor (ends with or)',
  pillar: 'pil · lar (ends with ar)', margin: 'mar · gin (ar)', perform: 'per · form (er, then or)', scissors: 'scis · sors (sc says /s/, ss says /z/, or says /er/)',

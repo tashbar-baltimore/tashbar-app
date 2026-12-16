@@ -9,6 +9,7 @@ Taken over 2026-12-16 15:30 UTC from session_01BjE2DZ2iqoc2VZDc1hhDvv (its HANDO
 1.  the oldest LANES queue row with an empty reviewer column or a RE-REVIEW ask.
 
 ## Done
+- 2026-12-16 BLEND-2: Needs work for one line (g4-8 opens One or Many, not plural spelling); rest Pass. `blend-2-rev4.json`; notes in BLEND-HANDOFF.md and switch-yard.md.
 - 2026-12-16 WS-G1-B (g1-words ws6-10): ws7 Pass; ws6 (slur 'fag' in oops), ws8 (bare tch rule as right answer), ws9, ws10 (magic e as always) Needs work. `g1-words-b-rev4.json`; notes in khaver-core.md; MISTAKES 38, 39. A re-review of WS-G1-B-FIX is fine for this session.
 
 ## Waits on

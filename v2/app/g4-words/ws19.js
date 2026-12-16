@@ -4,7 +4,7 @@
    New rule: /oi/ is oi in the middle of a word (coin) and oy at the end (enjoy). /ou/ is ou in the middle, often before nd or d (pound, loud); ow at the end or before just n or l (frown, growl). crowd is a word to learn.
    wound here means "turned the key" (/ou/), not a cut. Builds on: Unit 18. Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws19', skill: 'I can spell oi, oy, ou and ow.', teams: 'oi|oy|ou|ow|es|nd',
+id: 'g4-ws19', skill: 'I can spell oi, oy, ou and ow.', builds: 'Unit 18: the oo sounds in moon and book', teams: 'oi|oy|ou|ow|es|nd',
 say: { destroy: 'd · e · s · t · r · oy', crowd: 'c · r · ow · d (learn this one: ow before d)', wound: 'w · ou · n · d (wound up, like a clock)', noises: 'n · oi · s · es' },
 groups: [
  { bin: 'oi, oy', tap: 'oi or oy', words: ['noises', 'coin', 'point', 'destroy', 'enjoy'] },

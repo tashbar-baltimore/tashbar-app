@@ -1,7 +1,7 @@
 /* v2/app/g5-math/eq6.js: Grade 5 Math, letters for unknowns: from a bar model to an equation (MATH.OPS.L06.08 on the map; 5.OA.A.2, 6.EE.B.7 ready).
    I can write an equation with a letter from a bar model, find the letter, and check it. Builds on g5-math expr6 (write and read expressions).
    Story: savings jars: each jar has a number nobody wrote down (n). The bar shows the whole and the parts; he picks the equation,
-   finds n with the opposite sign (kind barq, pv.js: tap the sign, then write n), and checks by putting n back.
+   finds n from the bar (n a part: the whole take away the part you know; n the whole: add the parts; equal parts: divide) (kind barq, pv.js: tap the sign, then write n), and checks by putting n back.
    Big moment: five savings jars: pick the equation, find n, put n back. Kinds: pick, barq, pad, who. Shared pieces: ../g4-math/g4.js.
    Part two: The Builders' Yard (level to come: "Coming soon"). */
 (function () {
@@ -51,7 +51,7 @@
     /* find n: tap the sign that finds it, then write it */
     solve: function (k) { var s = shape(k);
       return { kind: 'barq', top: s.top, parts: s.parts, op: s.op, a: s.A, b: s.Bv, n: s.n, say: 'Find n in ' + s.eq + '.', show: B(s.eq), short: s.eq,
-        whyOp: s.op === '−' ? 'Take away the part you know: ' + s.A + ' − ' + s.Bv + '.' : s.op === '÷' ? 'Share the whole into ' + s.Bv + ' equal parts: ' + s.A + ' ÷ ' + s.Bv + '.' : 'n is the whole: add the parts, ' + s.A + ' + ' + s.Bv + '.',
+        whyOp: s.op === '−' ? 'n is a part. Take the part you know from the whole: ' + s.A + ' − ' + s.Bv + '.' : s.op === '÷' ? 'Share the whole into ' + s.Bv + ' equal parts: ' + s.A + ' ÷ ' + s.Bv + '.' : 'n is the whole: add the parts, ' + s.A + ' + ' + s.Bv + '.',
         why: 'n = ' + s.A + ' ' + s.op + ' ' + s.Bv + ' = <b>' + s.n + '</b>. Check: ' + s.back + ' = ' + s.backV + '.' }; },
     /* put n back: is it right? Yes about half the time (MISTAKES 3d) */
     chk: function (k) { var s = shape(k), yes = R(0, 1) === 1, d = PV.pick([1, 2, 10]), g = yes ? s.n : (R(0, 1) || s.n - d < 1 ? s.n + d : s.n - d);
@@ -92,9 +92,14 @@
     G4.worked(sc, 'A letter holds the <em>secret</em> number.', [bar(92, ['?', 37]), bar(92, ['n', 37]), bar(92, ['n', 37]) + B('n + 37 = 92')],
       ['The whole is 92. One part is 37. One part is a secret.', 'Call the secret n.', 'The parts make the whole: n + 37 = 92.'], 'n + 37 = 92 is an equation. Both sides are the same.');
   } });
-  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: find n', run: function (sc) {
-    G4.worked(sc, 'Find n with the <em>opposite</em> sign.', [B('n + 37 = 92'), B('n = 92 − 37'), B('n = 55'), B('55 + 37 = 92')],
-      ['n + 37 = 92.', 'Take away the part you know: 92 − 37.', 'n = 55.', 'Put it back: 55 + 37 = 92. It checks!'], 'Plus? Take away to find n. Then put n back.');
+  /* the bar rule, never a sign rule (MATH-G7: 'opposite sign' breaks on 150 − n = 64) */
+  S.push({ id: 'teach2', sec: 'learn', label: 'Learn: n is a part', run: function (sc) {
+    G4.worked(sc, 'Is n a <em>part</em>? Whole take away the other part.', [bar(92, ['n', 37]) + B('n + 37 = 92'), bar(92, ['n', 37]) + B('n = 92 − 37 = 55'), bar(150, ['n', 64]) + B('150 − n = 64'), bar(150, ['n', 64]) + B('n = 150 − 64 = 86')],
+      ['n + 37 = 92. Look at the bar: n is a part.', 'Whole take away the part you know: 92 − 37 = 55.', '150 − n = 64. The bar: n is a part again.', 'Whole take away the part you know: 150 − 64 = 86.'], 'n is a part: take the part you know from the whole.');
+  } });
+  S.push({ id: 'teach2b', sec: 'learn', label: 'Learn: n is the whole', run: function (sc) {
+    G4.worked(sc, 'Is n the <em>whole</em>? Add the parts.', [bar('n', [45, 38]) + B('n − 45 = 38'), bar('n', [45, 38]) + B('n = 45 + 38 = 83'), B('83 − 45 = 38')],
+      ['n − 45 = 38. The bar: n is the whole.', 'Add the parts: 45 + 38 = 83.', 'Put it back: 83 − 45 = 38. It checks!'], 'Look at the bar first. Then pick the sign.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: equal parts', run: function (sc) {
     G4.worked(sc, 'Equal parts: <em>times</em> and <em>÷</em>.', [bar(84, rep('?', 6)), bar(84, rep('n', 6)) + B('6 × n = 84'), B('n = 84 ÷ 6 = 14'), B('6 × 14 = 84')],
@@ -107,7 +112,7 @@
       why: 'Take away: 75 − 48 = <b>27</b>. Check: 27 + 48 = 75. Dovid added: 123 + 48 is 171, not 75.', pay: 'Chaim checked it!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Equal parts? Divide.', true]; PV.ask(sc, I.solve('times'), 'learn', PV.go); } });
-  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put n back. Do both sides match?', true]; PV.ask(sc, I.chk(), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Is n a part, or the whole?', true]; PV.ask(sc, I.solve('sub2'), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five savings jars: pick the equation, find n, put n back. Each jar is a different shape or a twist. */
   var JARS = [
@@ -125,7 +130,7 @@
     }
     if (jst === 1) {
       PV.ask(sc, { kind: 'barq', top: j.top, parts: j.parts, op: j.op, a: j.A, b: j.Bv, n: j.n, say: 'Jar ' + (ji + 1) + ': find n.', show: story + B(j.eq), short: j.eq,
-        whyOp: j.op === '−' ? 'Take the part you know from the whole: ' + j.A + ' − ' + j.Bv + '.' : j.op === '÷' ? 'Share ' + j.A + ' into ' + j.Bv + ' equal parts.' : 'n is the whole: add the parts.',
+        whyOp: j.op === '−' ? 'n is a part. Take the part you know from the whole: ' + j.A + ' − ' + j.Bv + '.' : j.op === '÷' ? 'Share ' + j.A + ' into ' + j.Bv + ' equal parts.' : 'n is the whole: add the parts.',
         why: 'n = ' + j.A + ' ' + j.op + ' ' + j.Bv + ' = <b>' + j.n + '</b>.', pay: 'n = ' + j.n + '!' }, 'learn', function (ok) { if (ok) jst = 2; bigRun(sc); }, hd); return;
     }
     var v = j.bv;
@@ -151,5 +156,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'n is no <em>secret</em> now!', pic: PIC.scene, alt: PIC.alt, title: 'Your savings jars', home: 'put some coins in a cup. Say how many in all and how many you added. Ask: what is n?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-eq6', skill: 'I can write an equation with a letter from a bar model, find the letter, and check it.', builds: 'Writing and reading expressions', grower: { label: 'Coins saved', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-eq6', game: { game: 'yard', skill: 'MATH.OPS.L06.08' }, skill: 'I can write an equation with a letter from a bar model, find the letter, and check it.', builds: 'Writing and reading expressions', grower: { label: 'Coins saved', slots: 40 }, screens: S }); });
 })();

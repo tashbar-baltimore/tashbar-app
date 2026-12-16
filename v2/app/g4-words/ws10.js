@@ -4,7 +4,7 @@
    New rule: a suffix goes at the end of a base word: -ly (how), -ful (full of), -ness (being), -est (the most). Spell the base word, then
    add the suffix. -ful has ONE l. Builds on: Unit 6 (prefixes). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws10', skill: 'I can spell words with suffixes.',
+id: 'g4-ws10', skill: 'I can spell words with suffixes.', builds: 'Unit 6: prefixes',
 say: { sickly: 'sick + ly', hardly: 'hard + ly', kindly: 'kind + ly', carefully: 'care + ful + ly', spoonful: 'spoon + ful', wonderful: 'wonder + ful', helpful: 'help + ful',
  illness: 'ill + ness', weakness: 'weak + ness', darkness: 'dark + ness', goodness: 'good + ness', darkest: 'dark + est' },
 groups: [
@@ -29,7 +29,7 @@ hookb: { kind: 'pick', say: 'Which word means full of wonder?', show: '<p class=
  why: 'wonder + <b>ful</b>: <b>wonderful</b>. One l!', pay: '-ful has one l!' },
 teach: [
  { label: '-ful', title: 'Watch me spell <em>helpful</em>.', parts: ['help', 'ful'], notes: ['The base word: <b>help</b>.', 'The suffix: <b>ful</b>. Only one l!'], end: 'help + ful: helpful. The suffix -ful has one l.' },
- { label: '-ness', title: 'Now <em>illness</em>.', parts: ['ill', 'ness'], notes: ['The base word: <b>ill</b>. Keep both l\u2019s.', 'The suffix: <b>ness</b>. Two s\u2019s.'], end: 'ill + ness: illness. Keep the whole base word.' },
+ { label: '-ness', title: 'Now <em>illness</em>.', parts: ['ill', 'ness'], notes: ['The base word: <b>ill</b>. Keep both l\u2019s.', 'The suffix: <b>ness</b>. Two s\u2019s.'], end: 'ill + ness: illness. Here the whole base word stays.' },
  { label: '-ly', title: 'Now <em>carefully</em>.', parts: ['care', 'ful', 'ly'], notes: ['The base word: <b>care</b>. Keep the e.', 'Add <b>ful</b>.', 'Add <b>ly</b>. Now there are two l\u2019s: one from ful, one from ly.'], end: 'care + ful + ly: carefully.' }
 ],
 who: { kind: 'who', say: 'How do you spell "spoonful"? Who\u2019s right?', show: '<p class="spsent">Add a ___ of sugar.</p>',

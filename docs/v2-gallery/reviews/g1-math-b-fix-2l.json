@@ -1,0 +1,80 @@
+{
+ "batch": "L1-MATH-B-FIX (re-review of g1-math addt and pv1 after BLEND's g1-math-b-blend.json)",
+ "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these lessons or fixes; builds Grade 2-5 math)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": [
+  "g1-math-b-blend.json"
+ ],
+ "how": "Read every line of addt.js and pv1.js. Dumped addt pick() 5,000 times: 3 different choices every time, every sum at most 87 and every choice at most 97; the right sum is the middle 2,585 times and the biggest 2,415 times (never always the middle). Worked by hand: hookb 30 + 6 = 36; teach 30 + 20 = 50, 34 + 20 = 54, 34 + 5 = 39; we 27, 70 (Dovid right), 43 + 30 = 73, 52 + 4 = 56; the snowball chain 20 + 30 = 50, + 4 = 54, + 20 = 74, + 5 = 79, + 20 = 99 (each answer is the next start); oops 34 + 20 = 54; mixed count by tens and double + 1. pv1: which() never offers a second number with the digit in the tens; clues 1-4 each have one right page (74, 25, 38, 19); clue 5 typed 62; we2 80 (Eli right), we4 31; oops 56: the 5 is 50. Walked MISTAKES 3, 3b-3g, 5, 7, 7c, 27, 28. Played both to Done at 1366 (all right, 3 stars) and 390 (with misses, 2 stars): 4 OK, 0 fails. Looked at the clue 5 screen and an addt pick at 390 and 1366.",
+ "lessons": {
+  "g1-math/addt": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these lessons or fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "pick(): the third choice is n - 10 or n + 10 at random, so the right sum is the middle or the biggest (dump: 2,585 middle, 2,415 biggest of 5,000): fixed."
+   ],
+   "answers": "Every add() item: tens with tens, ones with ones, never a new ten (ones at most 9, tens at most 8); snowball chain 50, 54, 74, 79, 99; no wrong answer.",
+   "missing": [
+    "Small: the right sum is never the smallest of the three (the 'added to the ones' slip is always smaller). Not a blocker: he cannot pick by place any more."
+   ],
+   "change": [],
+   "upgrade": [
+    "One pick where the slip is one ten too few and the 'ones' slip is bigger (e.g. 30 + 25 asked as 25 + 30) would let the right one be the smallest too."
+   ]
+  },
+  "g1-math/pv1": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of these lessons or fixes; builds Grade 2-5 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "fixes_checked": [
+    "Upgrade: clue 5 of the page hunt is typed (6 tens, 2 ones, 60 + 2 = ?, page 62): works at both sizes."
+   ],
+   "answers": "worth() and worthPic(): tens digit worth t × 10, ones digit worth o, never a doubled digit (two() keeps them different); which(), more(), place() each have one right choice; no wrong answer.",
+   "missing": [],
+   "change": [],
+   "upgrade": [
+    "Clue 5 shows '60 + 2 = ?', which nearly hands him the page; '6 tens, 2 ones' alone (no sum) would make him build it."
+   ]
+  }
+ }
+}
