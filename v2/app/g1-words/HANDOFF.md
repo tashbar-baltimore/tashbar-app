@@ -87,3 +87,9 @@ File `docs/v2-gallery/reviews/g1-words-a-3l.json`. Every answer right; 10 OK, 0 
 gift, dish, bed and rock pictures removed from the maker (bed stays a word to spell, with no picture). Rhyme families rebuilt from sort-safe pictures:
 short i now wish/fish, win/pin, pink/ink; short e well/bell/shell, pet/net, rest/nest, went/tent, melt/belt; a family with one picture asks "Tap the picture that rhymes with X." (1 of 4).
 check-keys now also fails any sort, find or rhyme card that is not sort-safe. The same mistake (a picture named two ways) is MISTAKES 34; nothing new to add.
+
+## REVIEW NOTES from REV5 (2026-12-16, `docs/v2-gallery/reviews/g1-words-f-rev5.json`)
+- ws9b Needs work, one point: teach 1 says "In the middle, it is most often ai". False: cake, gate, name (magic e, the lesson it builds on). Say "ai is never at the end. At the end, long a is most often ay." (and, if needed, "In the middle: ai, like rain, or magic e, like cake"). Also the clay card reads as a rock and a cup.
+- ws8c Pass: swap the ox card (looks like a bull; rare word) for six or wax; opening "Lift the lid!" but the box is open.
+- ws16b Pass: the broom card shows only leaves on the card; use another picture or leave broom out.
+- ws1-ws5 re-scored Pass after the middle-sound fix (`g1-words-spk-rescore-rev5.json`).

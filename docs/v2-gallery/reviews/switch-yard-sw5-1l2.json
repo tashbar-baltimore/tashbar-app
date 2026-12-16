@@ -1,0 +1,22 @@
+{
+ "batch": "SW-5: The Switch Yard batch 2 (V14, RO4, CN4, PL9, PO4; g4-13 opens T3, g3-15 opens J1) by seat 3G",
+ "reviewer": "independent (seat 1L2, session_011aBuQqRSLkTiZtmf5vcdfs; built none of the Switch Yard)",
+ "date": "2026-12-16",
+ "kind": "game review",
+ "how": "Read all 100 cars in bank.js (V14, RO4, CN4, PL9, PO4) and each WHY line; ran node v2/tests/switch-yard.js (all ok, 0 FAIL, G6 27 random taps no errors) and node v2/tests/half.js; opened RO4 at 1366 and PO4, CN4 at 390 in the browser (no page errors).",
+ "scores": {
+  "look": 4,
+  "correctness": 4,
+  "excitement": 3,
+  "fun": 3,
+  "feel": 4
+ },
+ "verdict": "Pass for the five lines (0 wrong cars); one test to fix first: half.js",
+ "wrong_answers": [],
+ "answers": "Every car right: V14 one/more agreement (no past verbs); RO4 run-ons (no mark, or comma alone) vs period or comma + and/but; CN4 lit word in small letters, never first; PL9 wrong plural or a group word that fits other animals (never a second right one); PO4 owner count first, 's / s' / plural-without-s 's.",
+ "change": [
+  "half.js FAILS now: 'switch-yard T1: its rung LANG.GRAM.L02.03 is ready and its lesson grammar/g2-16 is built, but HALF.map does not name it; T2: LANG.GRAM.L03.02, grammar/g2-20'. Add both to HALF.map (or say why not) before this batch is done.",
+  "The cut screen says 'Tap every car for Correct.' (RO4, a label pasted into a sentence). Say 'Tap every sentence that is correct.' / 'Tap every run-on.'",
+  "Excitement and fun 3: the card list covers the whole yard at 390 (the train and levers are hidden while he picks); a shorter list (3-4 cars) or the list lower would keep the yard in sight."
+ ]
+}

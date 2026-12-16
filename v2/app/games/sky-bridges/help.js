@@ -7,6 +7,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var SIGN = { '+': '+', '+?': '+', '-': '−', '×': '×', '÷': '÷' }, WORD = { '+': 'plus', '+?': 'plus', '-': 'take away', '×': 'times', '÷': 'divided by' };
   function show(it) {
+    if (it.op === 'ex') return { html: esc(it.t).replace('{in}', '{in}'), say: it.s, tag: '' };   /* Level 6: the fact is written out */
     var a = it.a, b = it.b, op = it.op, s = SIGN[op];
     var b1 = function (n, c) { return '<b style="color:' + c + '">' + n + '</b>'; };
     /* the map's word kinds (seat 2G2): the same fact, said the way its lesson says it */
@@ -21,7 +22,16 @@
     return { html: a + ' ' + s + ' ' + b + ' = {in}', say: a + ' ' + WORD[op] + ' ' + b, tag: '' };
   }
   /* the lesson's step for this kind of fact (the "Remember:" line); never the answer */
+  /* Level 6 (the Cloud Citadel): how to do each kind, and a worked example that is never the card's own fact */
+  var EXS = {
+    X7: [['Powers first: 4\u00b2 means 4 \u00d7 4.', 'Then times and divide, then plus and minus. Brackets go before all of them.'], ['Example: 2 + 3 \u00d7 5. Times first: 15. Then 2 + 15 = 17.', 'Example: 3\u00b2 + 1. Power first: 9. Then 9 + 1 = 10.']],
+    P7: [['Look for numbers that make 10 or 100 together.', 'Or split a number: 6 \u00d7 23 = 6 \u00d7 20 + 6 \u00d7 3.'], ['Example: 25 \u00d7 7 \u00d7 4. 25 \u00d7 4 = 100, so 7 \u00d7 100 = 700.', 'Example: 4 \u00d7 31. 4 \u00d7 30 = 120, 4 \u00d7 1 = 4. 124.']],
+    I7: [['Adding a negative is taking away.', 'Taking away a negative is adding. Use a number line.'], ['Example: \u22122 + 8. Start at \u22122, move 8 right: 6.', 'Example: 4 \u2212 (\u22123) = 4 + 3 = 7.']],
+    I8: [['Multiply or divide the numbers.', 'Two negatives make a positive.'], ['Example: (\u22123) \u00d7 (\u22124) = 12.', 'Example: (\u221220) \u00f7 (\u22125) = 4.']],
+    V7: [['Put the number in place of the letter.', '3n means 3 \u00d7 n. \u221a49 asks: what times itself is 49?'], ['Example: n = 2, so 4n + 1 = 4 \u00d7 2 + 1 = 9.', 'Example: \u221a9 = 3, because 3 \u00d7 3 = 9.']],
+    Q7: [['Do the opposite to both sides.', 'Check: put your answer back in.'], ['Example: x + 3 = 10. Take 3 from both sides: x = 7.', 'Example: 2x = 18. Divide both sides by 2: x = 9.']] };
   function steps(it) {
+    if (it.op === 'ex') return (EXS[it.lv] || [['Work it out one step at a time.', 'Check your answer.']])[0];
     var a = it.a, b = it.b, op = it.op, lv = it.lv, lo = Math.min(a, b), hi = Math.max(a, b);
     if (it.kind === 'rows') return ['Add the rows: ' + b + ', ' + a + ' times.', 'Or count by ' + b + 's, ' + a + ' times.'];
     if (it.kind === 'groups') return b === 2 ? ['Groups of 2: count by 2s.', 'Count ' + a + ' jumps of 2.'] : ['Groups of ' + b + ': count by ' + b + 's.', 'Count ' + a + (a === 1 ? ' jump of ' : ' jumps of ') + b + '.'];
@@ -89,18 +99,22 @@
     TA: { k: 0, ex: [[3, 7, 'Example: 3 times as many as 7. Three bars of 7: 21.'], [4, 9, 'Example: 4 times as many as 9. Four bars of 9: 36.'], [7, 2, 'Example: 7 times as many as 2. Seven bars of 2: 14.'], [5, 8, 'Example: 5 times as many as 8. Five bars of 8: 40.']] },
     FP: { k: 0, ex: [[36, 4, 'Example: 36 = 4 × ?. Count by 4s to 36: 9 jumps. 4 and 9 are a factor pair.'], [30, 5, 'Example: 30 = 5 × ?. Count by 5s to 30: 6 jumps.'], [100, 20, 'Example: 100 = 20 × ?. Count by 20s to 100: 5 jumps.']] },
     D9: { k: 9, ex: [[36, 9, 'Example: 36 ÷ 9. 9 × 4 is 36. That is 4.'], [63, 9, 'Example: 63 ÷ 9. 9 × 7 is 63. That is 7.']] } };
-  function howTo(it) { var own = EXL[it.lv === 'C1' ? 'C1' + (it.op === '-' ? '-' : '+') : it.lv];
+  function howTo(it) { if (it.op === 'ex') { var X = (EXS[it.lv] || [[], []])[1], card = String(it.t).split(' = ')[0];
+      return { steps: steps(it), example: X.filter(function (e) { return e.indexOf(card) < 0; })[0] || '' }; }
+    var own = EXL[it.lv === 'C1' ? 'C1' + (it.op === '-' ? '-' : '+') : it.lv];
     if (own) { var o = own.ex.filter(function (x) { return [x[0], x[1]].every(function (n) { return n === own.k || (n !== it.a && n !== it.b); }); })[0];
       if (o) return { steps: steps(it), example: o[2] }; }
     var s = steps(it), L = it.unit === 10 ? EXT : EX[it.op] || [], e = L.filter(function (x) { return [x[0], x[1]].indexOf(it.a) < 0 && [x[0], x[1]].indexOf(it.b) < 0; })[0];   /* shares no number with the card: not the fact, its turnaround or its family */
     return { steps: s, example: e ? e[2] : '' }; }
   /* the fact said whole, from THE JUDGE's answer */
   function fact(it, r) { var a = it.a, b = it.b, op = it.op;
+    if (op === 'ex') return String(it.t).replace('{in}', r);
     if (it.kind === 'pair') return a + ' = ' + b + ' × ' + r;
     if (op === '+') return a + ' + ' + b + ' = ' + r; if (op === '+?') return a + ' + ' + r + ' = ' + b; if (op === '-') return a + ' − ' + b + ' = ' + r;
     if (op === '×') return a + ' × ' + b + ' = ' + r; return a + ' ÷ ' + b + ' = ' + r; }
   function missSay(it, r, sent) {
     var a = it.a, b = it.b, op = it.op, v = Number(sent), how = isFinite(v) && sent !== '' ? (v < Number(r) ? 'Your beam was too short. ' : 'Your beam was too long. ') : '';
+    if (op === 'ex') return how + it.w;
     if (op === '+') return how + a + ' blue and ' + b + ' gold make ' + r + '.';
     if (op === '+?') return how + a + ' and ' + r + ' make ' + b + '.';
     if (op === '-') return how + b + ' and ' + r + ' make ' + a + '. So ' + a + ' take away ' + b + ' is ' + r + '.';
@@ -118,6 +132,7 @@
   function fill(n, c) { var o = []; for (var i = 0; i < n; i++) o.push(c); return o; }
   function why(it, r) {
     var a = it.a, b = it.b, op = it.op, R = Number(r), rows = [], p;
+    if (op === 'ex') return '<div class="tly-line">' + esc(it.w) + '</div><div class="tly-line"><b>' + esc(fact(it, r)) + '</b></div>';
     if (op === '+') { p = fill(a, BLUE).concat(fill(b, GOLD)); for (var i = 0; i < p.length; i += 10) rows.push(p.slice(i, i + 10)); }
     else if (op === '+?') { p = fill(a, BLUE).concat(fill(R, GOLD)); for (var j = 0; j < p.length; j += 10) rows.push(p.slice(j, j + 10)); }
     else if (op === '-') { p = fill(b, BLUE).concat(fill(R, GOLD)); for (var k = 0; k < p.length; k += 10) rows.push(p.slice(k, k + 10)); }
