@@ -1,0 +1,44 @@
+/* v2/app/g4-words/ws4.js: Grade 4 Word Study, Unit 4 (Long i). Code WS.G4.U04.
+   SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 4: her skill and words (climb height drive pride pry).
+   Added (same pattern, until the full list is in): smile, prize, bright, flight, sight, shy, reply, child, wild. Our own sentences.
+   New rule: long i can be i_e (drive), igh (bright), y at the end (pry), i alone before two consonants (climb, child), and eigh (height).
+   Builds on: Unit 3 (long e). Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g4-ws4', skill: 'I can spell long i many ways.', teams: 'eigh|igh|mb',
+groups: [
+ { bin: 'i_e', tap: 'i and silent e', words: ['drive', 'pride', 'smile', 'prize'] },
+ { bin: 'igh, eigh', tap: 'igh or eigh', words: ['bright', 'flight', 'sight', 'height'] },
+ { bin: 'y, i', tap: 'y or i alone', words: ['pry', 'shy', 'reply', 'climb', 'child', 'wild'] }
+],
+SENT: {
+ drive: 'Abba will ___ us to shul.', pride: 'He felt ___ in his neat work.', smile: 'A ___ makes a friend happy.', prize: 'Moshe won a ___ for his Chumash.',
+ bright: 'The sun is very ___ today.', flight: 'Our ___ to Eretz Yisrael left at night.', sight: 'The sea was a lovely ___.', height: 'Measure the ___ of the door.',
+ pry: 'Use a stick to ___ the lid open.', shy: 'The new boy was ___ at first.', reply: 'Write a ___ to the letter.', climb: 'We ___ the hill to see the view.', child: 'A small ___ held Abba’s hand.', wild: 'A ___ fox ran in the woods.'
+},
+CLUE: { pride: 'a good feeling about what you did', flight: 'a trip in a plane', height: 'how tall something is', pry: 'to force open', reply: 'an answer', shy: 'quiet with new people' },
+RHY: [ ['night', ['bright', 'flight'], ['net', 'smile']], ['ride', ['pride', 'wide'], ['red', 'drive']], ['dry', ['pry', 'shy'], ['day', 'child']], ['while', ['smile', 'mile'], ['mill', 'wild']], ['size', ['prize', 'eyes'], ['sits', 'sight']] ],
+warm: [ ['beach', 'We went to the beach.'], ['honey', 'Dip the apple in honey.'] ],
+review: [ ['eight', 'Chanukah has eight nights.'], ['concrete', 'The sidewalk is concrete.'] ],
+heart: [ ['eye', 'Close one eye.'], ['buy', 'Let’s buy bread.'], ['island', 'We sailed to an island.'] ],
+sortSay: 'Sort by the long i spelling.', sortHint: 'Look for i_e, igh, or y at the end.',
+hook: { label: 'Up high', title: 'The kite flew to a great <em>height</em>.', pic: '/pics/diamond-kite-in-sky.webp', alt: 'A striped kite high in the sky',
+ lines: ['The sky was <b>bright</b>.', 'Yossi watched its <b>flight</b> with a <b>smile</b>.', 'height, bright, smile: all long i!'] },
+hookb: { kind: 'pick', say: 'Which word says long i?', show: '<p class="spsent">Long i says its name: i, like <b>kite</b>.</p>', opts: ['flight', 'flit'], right: 0, n: 'flight',
+ why: '<b>flight</b>: f · l · igh · t. igh says long i.', pay: 'igh says long i!' },
+teach: [
+ { label: 'igh', title: 'Watch me spell <em>bright</em>.', parts: ['b', 'r', 'igh', 't'], notes: ['/b/. Write <b>b</b>.', '/r/. Write <b>r</b>.', 'Long i, then /t/. Write <b>igh</b>. The g and h are quiet.', '/t/. Write <b>t</b>.'], end: 'igh before t: bright, flight, sight.' },
+ { label: 'y', title: 'Now <em>reply</em>.', parts: ['r', 'e', 'p', 'l', 'y'], notes: ['/r/. Write <b>r</b>.', 'A quick e. Write <b>e</b>.', '/p/. Write <b>p</b>.', '/l/. Write <b>l</b>.', 'Long i at the end. Write <b>y</b>.'], end: 'y at the end says long i: reply, shy, pry.' },
+ { label: 'i + mb', title: 'Now <em>climb</em>.', parts: ['c', 'l', 'i', 'mb'], notes: ['/k/. Write <b>c</b>.', '/l/. Write <b>l</b>.', 'Long i, all alone. Write <b>i</b>.', '/m/, with a quiet b. Write <b>mb</b>.'], end: 'climb: long i, then mb with a quiet b.' }
+],
+who: { kind: 'who', say: 'How do you spell "height"? Who’s right?', show: '<p class="spsent">Measure the ___ of the door.</p>',
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'hight' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'height' } ], right: 1,
+ why: 'height is a heart word: long i spelled <b>eigh</b>. <b>height</b>.', pay: 'Naftali remembered eigh!', hint: 'It is spelled like eight, plus h.' },
+we3: { w: 'smile', hint: 'i, then silent e at the end.' },
+par: { who: 'Avi', pic: '/pics/diamond-kite-in-sky.webp', alt: 'A kite in the sky',
+ text: 'We went to clime a big hill. The sun was brite. My little brother was shi, but he held my hand. At the top we saw a wyld deer. What a sigt! I could not stop my smyle.',
+ fix: [['clime', 'climb'], ['brite', 'bright'], ['shi', 'shy'], ['wyld', 'wild'], ['sigt', 'sight'], ['smyle', 'smile']] },
+oops: { say: 'Chaim spelled flight as flite. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+ wrote: 'Our <b>flite</b> left at night.', opts: ['Long i before t is often igh.', 'flight ends in y.', 'flight has a short i.'], right: 0, n: 'igh',
+ why: 'Like night and bright: <b>flight</b>.', pay: 'igh before t!', w: 'flight' },
+done: { say: 'I can spell long i many ways!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+});
