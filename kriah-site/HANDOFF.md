@@ -234,7 +234,7 @@ Work order (each step committed and pushed when it works; the preview updated at
    small floating bubble that never covers the picture's important parts. [done in code: gate .kkname, R.walk(), doors-as-buttons, bubble; look at it next]
 5. Look at every screen (1366 and 390), tests, push, preview, short note to the HoS. [done 2026-12-16 morning: looked at gate,
    walk-in, courtyard, a whole lesson at 1366 and 390; play-local, play-course, play-pegs, play-trace, play-cloud (29) pass;
-   preview version 1797403973-8849]
+   preview version 1797404564-06cc; later lands (Sheva, siddur lines) looked at, siddur "watch me" fixed]
 6. The grown-ups' report shows the course (land, lesson, lessons done, sounds he slipped on lately). [done]
 NEXT: Map Room and ranks follow the course (lands = rooms); a strong checkup may skip whole lands; spoken models
 (the General says the sounds) once recordings exist; look at lessons from later lands (sheva, phrases) as a boy.
