@@ -21,7 +21,7 @@
   var betw = function (n) { return { kind: 'pad', n: n, max: 2, say: 'What number is in the middle?', show: BG((n - 1) + ', ?, ' + (n + 1)), short: 'between ' + (n - 1) + ' ' + (n + 1), why: (n - 1) + ', <b>' + n + '</b>, ' + (n + 1) + '. One step on from ' + (n - 1) + '.' }; };
   /* which comes right before / right after? the right one, the other way, and two steps on one side or the other
      (so the right one is the middle half the time and the end half the time: MISTAKES 3e) */
-  var pick = function (n, j) { var opts = [n + j, n - j, Math.random() < 0.5 ? n + 2 * j : n - 2 * j].map(String);
+  var pick = function (n, j) { var opts = [n + j, n - j, (n + 2 * j > 20 || Math.random() < 0.5) ? n - 2 * j : n + 2 * j].map(String);   /* never past the 20 stones */
     return G4.shuf({ kind: 'pick', say: 'Which comes right ' + (j > 0 ? 'after ' : 'before ') + n + '?', show: BG(String(n)), opts: opts, right: 0, n: opts[0], short: (j > 0 ? 'which after ' : 'which before ') + n, why: j > 0 ? whyA(n) : whyB(n) }); };
   /* count on: tap the next 3 */
   var on3 = function (n) { return { kind: 'hchart', mode: 'seq', max: 20, shown: [n], j: 1, need: 3, n: n + 3, line: 'Tap the next 3.', say: 'Start at ' + n + '. Tap the next 3 numbers.', short: 'next 3 from ' + n, why: n + ', <b>' + (n + 1) + ', ' + (n + 2) + ', ' + (n + 3) + '</b>.' }; };
