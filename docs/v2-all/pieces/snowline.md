@@ -46,3 +46,5 @@ File `docs/v2-gallery/reviews/snowline-2l.json`. Miss card, best count, word sli
 1. The race clock runs on real time but the skier on frame time (capped at 0.05 s a frame): at 7.5 frames a second the sled always wins. Use the world's time.
 2. The fit miss card says the sentence twice (title and line): keep one.
 3. Look waits on SNOW2-PICS-2; meanwhile lift the skier on "Big air!" (he never leaves the snow in my pictures). Small: emojis in the hint and end card (MISTAKES 10); on a phone the skier rides half off the edge after an outer gate.
+
+Fixed by 1G (2026-12-16, SNOW-2-FIX2): 1 race on world time (W.clock; test holds it still), 2 fit card sentence once with the word marked, 3 Big air lifts him over his shadow and a blue ramp; emojis gone; phone camera follows him once he has chosen. Look still waits on SNOW2-PICS-2.

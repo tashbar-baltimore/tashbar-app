@@ -90,7 +90,7 @@
     if (k === 'split' && String(d[1]).charAt(0) === '#') return '<div><b>' + esc(BEATS[a] || a) + '</b>: ' + esc(d[1].slice(1)) + (d[1] === '#1' ? ' beat' : ' beats') + '. Each beat has a vowel.</div>';
     if (k === 'split') return '<div><b>' + esc(a) + '</b></div><div>' + esc(splitWhy(d[1], a)) + '</div>';
     if (k === 'sort') return safe(d[1], it.lv) ? '<div>' + soundLine(d[1]) + '</div>' : '';
-    if (k === 'fit') return '<div>' + esc(fill(d[1], a)) + '</div>';
+    if (k === 'fit') { var pre = d[1].split('_'), wd = pre[0] ? a : String(a).charAt(0).toUpperCase() + String(a).slice(1); return '<div>' + esc(pre[0]) + '<b>' + esc(wd) + '</b>' + esc(pre[1] || '') + '</div>'; }   /* the right word marked; a capital when it starts the sentence */
     if (k === 'rhyme') return '<div><b>' + esc(d[1]) + '</b> and <b>' + esc(a) + '</b> end the same.</div>';
     return '';
   }

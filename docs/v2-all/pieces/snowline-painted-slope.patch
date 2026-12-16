@@ -38,4 +38,4 @@ index 4fe91e7a..4dee585d 100644
 +    skMat.map = st.air > 0 && airT ? airT : st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
      const img = skMat.map.image, asp = img && img.width ? img.width / img.height : 0.6, hgt = st.tuck ? 1.45 : 1.75;
      const gy = H(st.x, Tr); skier.scale.set(hgt * asp, hgt, 1); skier.position.set(st.x, gy + hgt / 2 - 0.05 + Math.sin(st.t * 7) * 0.015, 0);
-     if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / 1.1); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * 1.7; skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.12;
+     if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / 1.35); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * 1.6; skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.16;

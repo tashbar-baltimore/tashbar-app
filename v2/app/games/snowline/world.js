@@ -159,8 +159,8 @@ export async function createWorld(canvas, opt) {
   Object.values(skT).forEach(t => { t.colorSpace = THREE.SRGBColorSpace; });
   const skMat = new THREE.MeshBasicMaterial({ map: skT.back, transparent: true, alphaTest: 0.08, fog: false, depthWrite: false });
   const skier = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), skMat); skier.renderOrder = 5; scene.add(skier);
-  function blobTex(a) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(40,55,90,' + a + ')'); g.addColorStop(1, 'rgba(40,55,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.4), new THREE.MeshBasicMaterial({ map: blobTex(0.55), transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
+  function blobTex(a, k) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(40,55,90,' + a + ')'); if (k) g.addColorStop(k, 'rgba(40,55,90,' + a * 0.85 + ')'); g.addColorStop(1, 'rgba(40,55,90,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
+  const groundBlob = blobTex(0.55), airBlob = blobTex(0.75, 0.6), shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.4), new THREE.MeshBasicMaterial({ map: groundBlob, transparent: true, depthWrite: false, depthTest: false })); shadow.renderOrder = 4; shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
 
   /* his ski tracks: two grooves behind him */
   const TRK = 90, trk = []; const trkG = new THREE.BufferGeometry(); const trkP = new Float32Array(TRK * 2 * 2 * 3); trkG.setAttribute('position', new THREE.BufferAttribute(trkP, 3));
@@ -239,9 +239,9 @@ export async function createWorld(canvas, opt) {
   function addMound(x, s) { const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(1.25, 0.75, 1.1); scene.add(m); const o = { m, x, s, done: false }; mounds.push(o); return o; }
   function clearMounds() { mounds.splice(0).forEach(o => scene.remove(o.m)); }
   /* a jump ramp (earned by clean gates): a snow wedge rising away from him, a striped pole each side; ride over it and he flies */
-  const rampGeo = new THREE.BoxGeometry(2.4, 0.18, 3.6); rampGeo.translate(0, 0, 0); const rampMat = new THREE.MeshStandardMaterial({ color: 0xe8f1ff, roughness: 0.7 });
+  const rampGeo = new THREE.BoxGeometry(2.4, 0.18, 3.6); rampGeo.translate(0, 0, 0); const rampMat = new THREE.MeshStandardMaterial({ color: 0x5f9cff, emissive: 0x1d4fa8, emissiveIntensity: 0.35, roughness: 0.6 });   /* a blue kicker he sees from far off (re-review: the ramp was hard to see) */
   function addRamp(x, s) { const g = new THREE.Group(), w = new THREE.Mesh(rampGeo, rampMat); w.rotation.x = 0.32; w.position.y = 0.45; g.add(w);
-    [-1.35, 1.35].forEach((dx, k) => { const p = new THREE.Mesh(poleGeo, poleMats[k]); p.position.x = dx; p.scale.y = 0.55; g.add(p); });
+    [-1.35, 1.35].forEach((dx, k) => { const p = new THREE.Mesh(poleGeo, poleMats[k]); p.position.x = dx; p.scale.y = 0.9; g.add(p); });
     scene.add(g); const o = { m: g, x, s, done: false, ramp: true }; mounds.push(o); return o; }
   /* ---------- the run: speed, steering, the camera ---------- */
   const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false, stumble: 0, cf: 0.6, air: 0 };
@@ -280,10 +280,10 @@ export async function createWorld(canvas, opt) {
     skMat.map = st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
     const img = skMat.map.image, asp = img && img.width ? img.width / img.height : 0.6, hgt = st.tuck ? 1.45 : 1.75;
     const gy = H(st.x, Tr); skier.scale.set(hgt * asp, hgt, 1); skier.position.set(st.x, gy + hgt / 2 - 0.05 + Math.sin(st.t * 7) * 0.015, 0);
-    if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / 1.1); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * 1.7; skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.12;
+    if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / 1.35); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * 1.6; skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.16;
       if (k0 > 0 && st.air === 0) puff(st.x, gy, 0, 30, 1.3, 0); }
     if (st.stumble > 0) { st.stumble = Math.max(0, st.stumble - dt * 0.9); const k = st.stumble; skier.rotation.z = Math.sin(k * 14) * 0.5 * k; skier.position.y -= 0.35 * Math.sin(k * Math.PI); } else if (!(st.air > 0)) skier.rotation.z = 0;
-    shadow.position.set(st.x + 0.25, gy + 0.03, 0.2);
+    { const up = st.air > 0 ? Math.sin((1 - st.air) * Math.PI) : 0; const sz = 0.2 - up * 1.1; shadow.position.set(st.x + 0.25 + up * 0.3, H(st.x + 0.25, Tr - sz) + 0.06, sz); shadow.scale.set(1 - up * 0.2, 1 - up * 0.45, 1); shadow.material.map = up > 0.05 ? airBlob : groundBlob; }   /* in the air his shadow stays on the snow: the gap shows the jump */
     if (Math.abs(st.vx) > 1.2 && st.speed > 3 && Math.random() < 0.6) puff(st.x, gy, 0.5, 2, 0.6, -Math.sign(st.vx));
     /* tracks */
     if (!trk.length || Tr - trk[trk.length - 1].s > 0.6) { trk.push({ x: st.x, s: Tr }); if (trk.length > TRK) trk.shift(); }
@@ -326,9 +326,9 @@ export async function createWorld(canvas, opt) {
     /* camera behind him, lower in a tuck; further back on a tall phone so every gate shows */
     const tall = camera.aspect < 0.8, back = tall ? 9.5 : 7.2, high = (st.tuck ? 2.6 : 3.3) + (tall ? 1.4 : 0);
     /* between gates a phone follows him closer, so after an outer gate he never rides at the edge of the screen (smoothed, no jump) */
-    st.cf += ((tall ? (G && !G.passed ? 0.35 : 0.75) : 0.6) - st.cf) * Math.min(1, dt * 3);
+    st.cf += ((tall ? (G && !G.passed && G.chosen < 0 ? 0.35 : 0.8) : 0.6) - st.cf) * Math.min(1, dt * 4);   /* once he has chosen, the other gates need not stay in view (re-review: half off the edge after an outer gate) */
     const cx = st.x * st.cf;
-    camera.position.set(cx, gy + high, back); camera.lookAt(st.x * 0.45, gy + 1.2, -16);
+    camera.position.set(cx, gy + high, back); camera.lookAt(st.x * 0.45, gy + 1.2, -16);   /* the camera stays put in a jump: he rises above his shadow on the snow */
     /* a tall phone: zoom in on gates that are still far (54 degrees at 20 m or more), out to 76 at the stop (10 m), so the gate
        words read big while he decides and all three whole boards show when he waits (at a fixed 70 the far words were about 16 px and the outer boards were cut off at the stop) */
     { const gd = G && !G.passed ? G.s - Tr : 99, base = tall ? 76 : camera.aspect < 1.2 ? 60 : 50, far = tall ? 54 : base - 10,
@@ -368,7 +368,7 @@ export async function createWorld(canvas, opt) {
     /* a mound behind the gate he chose, in its lane: after the gate he steers around it */
     mound(gap) { if (!G || G.chosen < 0) return null; return addMound(G.gates[G.chosen].x, G.s + (gap || 22)); },
     ramp(gap) { if (!G || G.chosen < 0) return null; return addRamp(G.gates[G.chosen].x, G.s + (gap || 20)); },
-    onJump(f) { onJump = f; }, inAir() { return st.air > 0; },
+    onJump(f) { onJump = f; }, inAir() { return st.air > 0; }, clock() { return st.t; },   /* the world's own seconds: stop while paused, slow on a slow screen (the race uses it) */
     /* steer a lane's width left (-1) or right (1); only between gates, never while the gates wait for his choice */
     steer(dir) { if (G && !G.passed) return false; st.tx = Math.max(-5.4, Math.min(5.4, st.tx + dir * 3.2)); return true; },
     moundAhead() { return mounds.some(o => !o.done); },

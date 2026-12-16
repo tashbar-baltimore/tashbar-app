@@ -74,6 +74,13 @@ module.exports = async function (browser) {
         await pg.waitForFunction(() => { const s = window.__snow.state(); return !s.R || (s.armed && window.__snow.W.gatesUp()); }, null, { timeout: 60000 });
         const s = await pg.evaluate(() => { const s = window.__snow.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test(document.querySelector('.sl-qt small') ? document.querySelector('.sl-qt small').textContent : '') }; });
         if (!s.R) break;
+        /* the final stretch runs on the world's clock (re-review: on a slow screen the sled must slow with him), and stops while paused */
+        if (!play.raceChecked && await pg.evaluate(() => { const R = window.__snow.state().R; return !!(R.stretch && !R.stretch.done); })) { play.raceChecked = 1;
+          const rc = await pg.evaluate(() => new Promise(res => { const S = window.__snow, st = S.state().R.stretch, real = S.W.clock, held = real(); S.W.clock = () => held; const t0 = st.t;   /* the world clock held still, the page still running: the sled must wait */
+            setTimeout(() => { const still = st.t - t0; S.W.clock = real;
+              setTimeout(() => { const t1 = st.t, c1 = S.W.clock(); setTimeout(() => res({ still, dt: st.t - t1, dc: (S.W.clock() - c1) * 1000 }), 900); }, 250); }, 500); }));
+          if (rc.still > 40 || Math.abs(rc.dt - rc.dc) > Math.max(80, rc.dc * 0.15)) out.fails.push('Snowline ' + tag + ': the race clock does not follow the world clock ' + JSON.stringify(rc));
+          else out.oks.push('Snowline ' + tag + ': the final stretch runs on the world clock (held clock, sled waits; a slow screen slows both)'); }
         if (s.again) sawAgain = true;
         keyOnPage = keyOnPage || await pg.evaluate(() => JSON.stringify(window.__snow.state().cur).indexOf('right') >= 0);
         const words = await pg.evaluate(() => window.__snow.W.stats().gates), right = B.judge(s.cur.lv, s.cur.i, '').right;

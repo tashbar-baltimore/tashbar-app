@@ -85,5 +85,5 @@ body.st{background:#cfe0f2;overflow:hidden;height:100vh}
 .sl-race{margin:4px auto 0;width:min(560px,calc(100% - 24px));pointer-events:none}
 .sl-rtrack{position:relative;height:46px;border-radius:23px;background:rgba(255,255,255,.82);box-shadow:0 4px 14px rgba(20,40,80,.25)}
 .sl-rtrack img{position:absolute;bottom:3px;height:40px;transition:left .3s linear}.sl-rsled{left:0;height:34px!important}.sl-rme{left:0}
-.sl-rflag{position:absolute;right:10px;top:8px;font-size:24px}
+.sl-rflag{position:absolute;right:10px;top:9px;width:22px;height:15px;border-radius:2px;background:conic-gradient(#222 25%,#fff 0 50%,#222 0 75%,#fff 0) 0 0/7.4px 7.5px;box-shadow:0 0 0 1px #222}   /* a checkered finish flag in CSS, no emoji (MISTAKES 10) */
 .sl-rlab{position:absolute;left:50%;top:12px;transform:translateX(-50%);font-weight:800;font-size:16px;color:#41506e;letter-spacing:.02em}

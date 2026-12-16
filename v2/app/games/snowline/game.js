@@ -177,7 +177,7 @@ function next() {
   it.again = again; cur = it; armed = false; seq++; S.item(); if (again) { S.paid = true; }   /* a gate that comes back does not pay twice */
   const p = HP.prompt(it), lvName = (B.level(it.lv) || {}).name || '';
   card('<div class="sl-q"><img class="sl-face" src="/pics/snow-nosson.webp" alt=""><div class="sl-qt"><small>' + esc(again ? 'Again: ' + p.tag : it.review ? 'Review: ' + lvName : p.tag) + '</small><h2>' + p.html + '</h2></div>' +
-    '<button class="sl-hear" id="hear" aria-label="Hear it again">🔊</button><button class="sl-how" id="how">How to do it</button></div>');
+    '<button class="sl-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5a3d0a"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#5a3d0a" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="sl-how" id="how">How to do it</button></div>');
   $('#hear').onclick = () => S.speak(p.say);
   $('#how').onclick = () => howTo(it);
   S.speak(p.say);
@@ -185,7 +185,7 @@ function next() {
   setTimeout(rise, 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
-  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = '<span>👆</span> Tap the gate to ski through it.';
+  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = 'Tap the gate to ski through it.';
   setTimeout(() => { if (h) h.hidden = true; }, 5000);
 }
 function howTo(it) {
@@ -229,7 +229,7 @@ function challenge() {   /* checked after every gate and mound; cheers once */
 let moundTold = false;
 function moundHint() {
   if (moundTold) return; moundTold = true;
-  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = '<span>⛷️</span> Snow ahead! Tap left or right to steer around it.';
+  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = 'Snow ahead! Tap left or right to steer around it.';
   setTimeout(() => { if (h) h.hidden = true; }, 4500);
 }
 function jumped(on) {
@@ -239,16 +239,16 @@ function jumped(on) {
   challenge();
 }
 /* the final stretch (review 2: a race against the sled at the end): the last 5 gates of a run, the supply sled races him to the hollow.
-   It moves on a clock (STRETCH_MS for 5 gates, frozen while How to do it is open); each first-try right gate moves him one step. No money. */
+   It moves on the world's clock (STRETCH_MS of world time for 5 gates: it slows with a slow screen and stops while How to do it is open); each first-try right gate moves him one step. No money. */
 const STRETCH = 5, STRETCH_MS = 52000;
 function stretchStart() {
-  R.stretch = { got: 0, t: 0, last: performance.now(), done: false };
+  R.stretch = { got: 0, t: 0, last: W.clock(), done: false };
   S.banner('<b>Final stretch!</b> Beat the sled to the hollow: ' + STRETCH + ' clean gates.'); SFX.bells();
   const el = document.createElement('div'); el.className = 'sl-race'; el.id = 'race';
-  el.innerHTML = '<div class="sl-rtrack"><img class="sl-rsled" src="/pics/snow-sled.webp" alt="the supply sled"><img class="sl-rme" src="/pics/snow-skier-back.webp" alt="you"><span class="sl-rlab">Final stretch</span><span class="sl-rflag">🏁</span></div>';
+  el.innerHTML = '<div class="sl-rtrack"><img class="sl-rsled" src="/pics/snow-sled.webp" alt="the supply sled"><img class="sl-rme" src="/pics/snow-skier-back.webp" alt="you"><span class="sl-rlab">Final stretch</span><span class="sl-rflag" aria-label="the hollow"></span></div>';
   const hud = $('#hud'); if (hud) hud.after(el);
-  const run = R; (function tick(now) { if (R !== run || !R.stretch || R.stretch.done) return; const st = R.stretch, dt = now - st.last; st.last = now;
-    if (!W.isPaused()) st.t += dt; const sl = $('.sl-rsled'), me = $('.sl-rme');
+  const run = R; (function tick(now) { if (R !== run || !R.stretch || R.stretch.done) return; const st = R.stretch, wt = W.clock(), dt = (wt - st.last) * 1000; st.last = wt;
+    st.t += dt;   /* world time (re-review: on a slow screen the skier slows, so the sled must too; it stops while paused) */ const sl = $('.sl-rsled'), me = $('.sl-rme');
     if (sl) sl.style.left = Math.min(100, st.t / STRETCH_MS * 100) * 0.88 + '%'; if (me) me.style.left = st.got / STRETCH * 88 + '%';
     if (st.t >= STRETCH_MS) return stretchEnd(false); requestAnimationFrame(tick); })(performance.now());
 }
@@ -282,7 +282,7 @@ function passed(ok) {
     }
     const h = HP.howTo(it), w = $('#why'); w.hidden = false; w.className = 'sl-why miss';
     const rem = HP.remember(it, it.right);   /* his gate crossed out beside the right one (review 2), the sounds, the real rule */
-    w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase()) + '</h3>' +
+    w.innerHTML = '<div class="sl-whyrow">' + guide([], 'tiny') + '<div><h3>' + (it.kind === 'fit' ? 'Put it in the sentence:' : HP.missSay(it, it.right).replace(/^./, c => c.toUpperCase())) + '</h3>'   /* a fit card says its sentence once, under the gates (re-review) */ +
       '<div class="sl-pair"><span class="sl-mine"><small>You skied</small><s>' + esc(it.chosen) + '</s></span><span class="sl-good"><small>The right gate</small><b>' + esc(it.right) + '</b></span></div>' + HP.why(it, it.right) +
       '<p class="sl-rem"><b>Remember:</b> ' + esc(rem) + '</p></div></div>' + go('Ski on', 'skion');
     S.speak(HP.missSay(it, it.right) + ' ' + rem);
@@ -315,7 +315,7 @@ function finish() {
     html = '<h2>' + (pass ? 'Slope marked!' : 'Good run!') + '</h2>' + S.finish(stars) +
       '<p class="sl-res">' + ok + ' of ' + n + ' gates right on the first try' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
       '<p class="sl-res2">' + (pass ? 'You marked this slope. The sleds can follow your line.' : 'Get ' + PASS + ' of ' + n + ' to mark it. Ski it again!') + '</p>' +
-      (r.stretch ? '<p class="sl-chal' + (r.beatSled ? ' done' : '') + '">' + (r.beatSled ? '🏁 You beat the sled in the final stretch.' : 'The sled won the final stretch. Next run!') + '</p><br>' : '') +
+      (r.stretch ? '<p class="sl-chal' + (r.beatSled ? ' done' : '') + '">' + (r.beatSled ? 'You beat the sled in the final stretch.' : 'The sled won the final stretch. Next run!') + '</p><br>' : '') +
       (CHALLENGE[r.ch] ? '<p class="sl-chal' + (r.chDone ? ' done' : '') + '">' + (r.chDone ? '✓ Slope challenge done: ' : 'Slope challenge, next time: ') + esc(CHALLENGE[r.ch][0]) + '</p>' : '');
     say = pass ? 'Slope marked! The sleds can follow your line.' : 'Good run! Get ' + PASS + ' right to mark it. Ski it again!';
   }
