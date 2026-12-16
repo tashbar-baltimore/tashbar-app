@@ -53,11 +53,11 @@
       return { kind: 'barq', top: s.top, parts: s.parts, op: s.op, a: s.A, b: s.Bv, n: s.n, say: 'Find n in ' + s.eq + '.', show: B(s.eq), short: s.eq,
         whyOp: s.op === '−' ? 'n is a part. Take the part you know from the whole: ' + s.A + ' − ' + s.Bv + '.' : s.op === '÷' ? 'Share the whole into ' + s.Bv + ' equal parts: ' + s.A + ' ÷ ' + s.Bv + '.' : 'n is the whole: add the parts, ' + s.A + ' + ' + s.Bv + '.',
         why: 'n = ' + s.A + ' ' + s.op + ' ' + s.Bv + ' = <b>' + s.n + '</b>. Check: ' + s.back + ' = ' + s.backV + '.' }; },
-    /* put n back: is it right? Yes about half the time (MISTAKES 3d) */
-    chk: function (k) { var s = shape(k), yes = R(0, 1) === 1, d = PV.pick([1, 2, 10]), g = yes ? s.n : (R(0, 1) || s.n - d < 1 ? s.n + d : s.n - d);
+    /* put n back: is it right, too big or too small? Yes about a third of the time (MISTAKES 3d; rule 12: 3 choices) */
+    chk: function (k) { var s = shape(k), yes = R(0, 2) === 0, d = PV.pick([1, 2, 10]), g = yes ? s.n : (R(0, 1) || s.n - d < 1 ? s.n + d : s.n - d);
       var pb = s.put(g), val = pb[1], lhs = pb[0], goal = s.goal;
-      return { kind: 'pick', keep: true, say: 'Is n = ' + g + ' right? Put it back in.', show: B(s.eq) + B('n = ' + g + '?'), opts: ['Yes', 'No'], right: yes ? 0 : 1, n: yes ? 'yes' : 'no', short: 'n = ' + g + ' in ' + s.eq,
-        why: lhs + ' = ' + val + (yes ? '. That is ' + goal + ': <b>yes</b>.' : ', not ' + goal + ': <b>no</b>. n is ' + s.n + '.') }; },
+      return { kind: 'pick', keep: true, say: 'Is n = ' + g + ' right? Put it back in.', show: B(s.eq) + B('n = ' + g + '?'), opts: ['Yes', 'No: n is too big', 'No: n is too small'], right: yes ? 0 : (g > s.n ? 1 : 2), n: yes ? 'yes' : (g > s.n ? 'too big' : 'too small'), short: 'n = ' + g + ' in ' + s.eq,
+        why: lhs + ' = ' + val + (yes ? '. That is ' + goal + ': <b>yes</b>.' : ', not ' + goal + '. n is ' + s.n + ', so ' + g + ' is <b>too ' + (g > s.n ? 'big' : 'small') + '</b>.') }; },
     /* a story to an equation, then find n (it.then) */
     story: function (k) { var s = shape(k);
       var it = { kind: 'pick', say: 'Which equation tells the story?', show: '<div class="tstory">' + s.story + '</div>', opts: [s.eq].concat(s.wrong), right: 0, n: s.eq, short: 'story: ' + s.eq, why: s.why };

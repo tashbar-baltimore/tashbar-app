@@ -18,8 +18,8 @@
       why: 'Each whole is ' + b + '/' + b + '. ' + k + ' × ' + b + ' = <b>' + b * k + '</b>.' }; },
     one: function () { var b = PV.pick([3, 4, 5, 6, 8]), ok = R(0, 1), t = ok ? b : b + PV.pick([-1, 1]);
       var first = { kind: 'trays', b: b, w: 2, n: t, say: 'Shade ' + t + '/' + b + '.', short: 'shade ' + t + '/' + b, why: 'Each tray is cut in ' + b + '. Shade <b>' + t + '</b> pieces.' };
-      first.then = { kind: 'pick', say: 'Is ' + t + '/' + b + ' one whole?', show: '<div class="num" style="text-align:center">' + t + '/' + b + '</div>', opts: ['Yes, one whole', 'No, not one whole'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'one ' + t + '/' + b,
-        why: 'One whole is ' + b + '/' + b + '. ' + (ok ? '<b>Yes</b>.' : t + '/' + b + ' is ' + (t < b ? 'less' : 'more') + ': <b>no</b>.') }; return first; }
+      first.then = { kind: 'pick', say: 'Is ' + t + '/' + b + ' one whole?', show: '<div class="num" style="text-align:center">' + t + '/' + b + '</div>', opts: ['Yes, one whole', 'No, more than one whole', 'No, less than one whole'], keep: true, right: ok ? 0 : (t > b ? 1 : 2), n: ok ? 'yes' : (t > b ? 'more' : 'less'), short: 'one ' + t + '/' + b,
+        why: 'One whole is ' + b + '/' + b + '. ' + (ok ? '<b>Yes</b>.' : t + '/' + b + ' is <b>' + (t < b ? 'less' : 'more') + '</b>.') }; return first; }
   };
   var LEVELS = [
     { name: 'Level 1: fill the trays', n: 4, gen: function (k) { return [function () { return I.tray([4, 3, 2][turn++ % 3], 1); }, function () { return I.tray(4, 2); }, I.one, function () { return I.tray(3, 2); }][k](); } },

@@ -97,7 +97,7 @@
       { kind: 'pad', n: 63, say: 'What is 9 × 7?', show: '<div class="num" style="text-align:center">9 × 7 = <span style="color:#e0452b">?</span></div>', why: '70 − 7 = <b>63</b>.' },
       { kind: 'pad', n: 36, say: 'What is 6 × 6?', show: '<div class="num" style="text-align:center">6 × 6 = <span style="color:#e0452b">?</span></div>', why: '3 × 6 = 18, doubled: <b>36</b>.' },
       { kind: 'count', coins: ['q', 'q', 'q', 'd', 'n'], n: 90, say: 'How much money?', why: '25, 50, 75, 85, 90. <b>90¢</b>.' },
-      { kind: 'pick', say: 'Is 64 odd or even?', show: '<div class="num" style="text-align:center">6<span style="color:#e0452b">4</span></div>', opts: ['even (all in pairs)', 'odd (one left over)'], right: 0, n: 'even', why: 'It ends in 4: <b>even</b>.' }
+      PV.oeAll('even', 64, 11, 99)
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
     one();

@@ -398,6 +398,17 @@
     if (o.c) { for (var r = 0; r < o.r; r++) { h += '<div class="tkrow">'; for (var c = 0; c < o.c; c++) h += '<span class="tk"></span>'; h += '</div>'; } return '<div class="tkarr' + (o.c > 6 || o.r > 6 ? ' sm' : '') + '">' + h + '</div>'; }
     if (o.rows === 2) { var top = Math.ceil(n / 2); h = '<div class="tkrow">'; for (var i = 0; i < top; i++) h += '<span class="tk"></span>'; h += '</div><div class="tkrow">'; for (var j = 0; j < n - top; j++) h += '<span class="tk"></span>'; return '<div class="tkarr">' + h + '</div></div>'; }
     for (var k = 0; k < n; k++) h += '<span class="tk"></span>'; return '<div class="tkwrap">' + h + '</div>'; };
+  /* rule 12 (no question that counts has 2 choices), seat 2L: odd or even with 3 choices. PV.oe(n): the right choice names the pairs; one decoy flips odd and even,
+     one miscounts the pairs (keep: true; the order is shuffled here). PV.oeAll(want, must, lo, hi): "tap every odd (even) number" from 6 cards that hold must. */
+  PV.oe = function (n) { var p = Math.floor(n / 2), odd = n % 2 === 1, t = function (k, od) { return od ? 'Odd: ' + k + ' pairs and 1 left' : 'Even: ' + k + ' pairs'; };
+    var o = [t(p, odd), t(p, !odd), t(p > 1 && Math.random() < .5 ? p - 1 : p + 1, odd)], ix = [0, 1, 2].sort(function () { return Math.random() - .5; });
+    return { opts: ix.map(function (i) { return o[i]; }), right: ix.indexOf(0), keep: true, n: t(p, odd) }; };
+  PV.oeAll = function (want, must, lo, hi) { var odd = want === 'odd', ok = function (x) { return (x % 2 === 1) === odd; }, c = [must], k = 0;
+    var nOk = 2 + Math.floor(Math.random() * 2) - (ok(must) ? 1 : 0);
+    while (c.length < 6 && k++ < 500) { var x = lo + Math.floor(Math.random() * (hi - lo + 1)), need = c.filter(ok).length < nOk + (ok(must) ? 1 : 0); if (c.indexOf(x) < 0 && ok(x) === need) c.push(x); }
+    c.sort(function () { return Math.random() - .5; }); var f = c.filter(ok);
+    return { kind: 'findall', say: 'Tap every <em>' + want + '</em> number.', cards: c.map(String), find: f.map(String), n: f.join(', '), short: want + ' ' + c.join(','),
+      why: 'Look at the ones digit. ' + (odd ? '1, 3, 5, 7, 9 are odd' : '0, 2, 4, 6, 8 are even') + '. ' + (odd ? 'Odd' : 'Even') + ': <b>' + f.join(', ') + '</b>.' }; };
   PV.part = function (shape, n, o) { o = o || {}; var sh = o.shaded || [], fill = function (i) { return sh.indexOf(i) >= 0 ? (o.color || '#e0a030') : '#fffdf5'; }, att = function (i) { return o.tap ? ' data-pt="' + i + '" style="cursor:pointer"' : ''; },
       w = o.unequal ? (n === 2 ? [.68, .32] : n === 3 ? [.5, .3, .2] : [.4, .3, .18, .12]) : null, out, i, a0 = 0;
     if (shape === 'rect') { out = '<svg viewBox="0 0 320 200" class="part" role="img" aria-label="a tray cut into ' + n + ' parts">'; var x = 10;

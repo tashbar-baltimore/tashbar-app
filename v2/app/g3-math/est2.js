@@ -30,8 +30,8 @@
       say: 'Slip: ' + txt(s) + '. Round ' + v + ' first.', short: 'round ' + v, why: v + ' rounds to <b>' + s.ra + '</b>.' }; },
     reas: function () { var s = slip(1), off = R(0, 1), ans = off ? far(s) : s.exact;
       return { kind: 'pick', say: 'A slip says ' + txt(s) + ' = ' + big(ans) + '. Reasonable?', show: '<div class="num" style="text-align:center">' + txt(s) + ' = ' + big(ans) + '</div>',
-        opts: ['Reasonable: it is close', 'Not reasonable: too far'], right: off, n: off ? 'not reasonable' : 'reasonable', short: 'reas ' + txt(s),
-        why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'hundreds away: <b>count again</b>.' : 'within 100: <b>reasonable</b>.') }; },
+        opts: ['Reasonable: it is close', 'Not reasonable: too big', 'Not reasonable: too small'], keep: true, right: !off ? 0 : (ans > s.est ? 1 : 2), n: !off ? 'reasonable' : (ans > s.est ? 'too big' : 'too small'), short: 'reas ' + txt(s),
+        why: 'Estimate: ' + s.ra + ' ' + s.op + ' ' + s.rb + ' = ' + s.est + '. ' + big(ans) + ' is ' + (off ? 'hundreds ' + (ans > s.est ? 'more' : 'less') + ': <b>too ' + (ans > s.est ? 'big' : 'small') + '</b>. Count again.' : 'within 100: <b>reasonable</b>.') }; },
     again: function () { var cards = [], find = [];
       for (var i = 0; i < 6; i++) { var s = slip(1, i % 2 ? '−' : '+'), off = i % 3 === 0 || i === 4, ans = off ? far(s) : s.exact, c = txt(s) + ' = ' + ans;
         cards.push(c); if (off) find.push(c); }
