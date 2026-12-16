@@ -21,6 +21,21 @@
     if (/x/.test(w)) s += ' · x says /ks/';
     return s;
   };
+  /* PIC: the word pictures (written out in full, so the 2.0 build copies them from art/), one line per unit that first uses them; the meaning was checked against every unit's sentence */
+  var PIC = {
+    cat: '/pics/px-cat.webp', pin: '/pics/px-pin.webp',   /* G2 U1 (warm-up words) */
+    hut: '/pics/px-hut.webp', tub: '/pics/px-tub.webp', bun: '/pics/px-bun.webp', fog: '/pics/px-fog.webp',   /* G2 U2 */
+    grass: '/pics/px-grass.webp', crack: '/pics/px-crack.webp', milk: '/pics/px-milk.webp', belt: '/pics/px-belt.webp',   /* G2 U3 */
+    bag: '/pics/px-bag.webp', cap: '/pics/px-cap.webp', jam: '/pics/px-jam.webp', rake: '/pics/px-rake.webp',   /* G2 U4 */
+    pipe: '/pics/px-pipe.webp',   /* G2 U5 */
+    box: '/pics/px-box.webp', fox: '/pics/px-fox.webp', dog: '/pics/px-dog.webp', lock: '/pics/px-lock.webp', pot: '/pics/px-pot.webp', cone: '/pics/px-cone.webp', rope: '/pics/px-rope.webp',   /* G2 U6 */
+    ice: '/pics/px-ice.webp', mice: '/pics/px-mice.webp', cage: '/pics/px-cage.webp',   /* G2 U8 */
+    trash: '/pics/px-trash.webp', phone: '/pics/px-phone.webp', sting: '/pics/px-sting.webp',   /* G2 U9 */
+    splash: '/pics/px-splash.webp', shrub: '/pics/px-shrub.webp', throne: '/pics/px-throne.webp'   /* G2 U10 */
+  };
+  if (!document.getElementById('wspic-css')) { var st = document.createElement('style'); st.id = 'wspic-css';
+    st.textContent = '.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
+    document.head.appendChild(st); }
   window.WSU = function (C) {
     SAY = C.say || {};
     OWN = {}; C.groups.forEach(function (g) { g.words.forEach(function (w) { OWN[w] = 1; }); });
@@ -42,7 +57,12 @@
       ex.push(other[Math.floor(Math.random() * other.length)]);
       return shuffle(w.split('').concat(ex));
     };
-    var BOX = function (o) { o.tiles = tilesOf(o.n); o.boxes = o.n.length + 2; return o; };
+    /* word pictures (seat ART-PX, Pixabay, art/pics/px-*.webp): what the word means, on its spelling items (never in the spelling test).
+       PIC lists only words whose picture fits their meaning in every unit that uses them; a unit may add or turn one off with cfg.pics {word: a library picture path, or null}.
+       No letters in any picture, and the img has no alt text, so the picture never gives the spelling away. */
+    var PICS = {}; Object.keys(PIC).forEach(function (w) { PICS[w] = PIC[w]; }); Object.keys(C.pics || {}).forEach(function (w) { PICS[w] = C.pics[w]; });
+    var picOf = function (w) { return PICS[w] ? '<div class="wspic"><img src="' + PICS[w] + '" alt=""></div>' : ''; };
+    var BOX = function (o) { o.tiles = tilesOf(o.n); o.boxes = o.n.length + 2; var pc = picOf(o.n); if (pc) o.show = pc + (o.show || ''); return o; };
     var spellHear = function (w, say) { return BOX({ kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), why: spellWhy(w), short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' }); };
     var spellSent = function (w) { return BOX({ kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: (TEAMS ? w + '. ' : '') + SENT[w].replace('___', 'blank'), why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }); };   /* units with their own teams (Grades 4-5) say the word first, like a spelling test */
     var spellClue = function (w) { return BOX({ kind: 'spell', n: w, say: 'Read the clue. Spell the word.', clue: CLUE[w], hear: CLUE[w], why: CLUE[w] + ': <b>' + w + '</b>.', short: 'Clue: ' + CLUE[w], pay: w + '!' }); };
@@ -68,7 +88,7 @@
       { name: 'Level 2: spell it', n: 4, gen: function (k) { return spellHear(k < G.length ? P(G[k].words) : P(ALL)); } },
       { name: 'Level 3: use it', n: 4, gen: function (k) { return k % 2 ? spellClue(P(Object.keys(CLUE))) : spellSent(P(Object.keys(SENT))); } }
     ];
-    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), rhyme(), spellHear(w[3], 'Spell it.')]; };
+    var checkSet = function () { var w = shuffle(ALL); return [spellHear(w[0], 'Spell it.'), spellHear(w[1], 'Spell it.'), sortItem(4, 'Sort them.'), spellHear(w[2], 'Spell it.'), rhyme(), spellHear(w[3], 'Spell it.')].map(function (it) { if (it.kind === 'spell') delete it.show; return it; }); };   /* the test shows no word pictures */
 
     var S = [];
     S.push({ id: 'hook', sec: 'warm', label: C.hook.label, run: function (sc) {

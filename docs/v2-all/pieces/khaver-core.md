@@ -21,3 +21,12 @@ Every Grade 2 unit has a code `WS.G2.U01`-`WS.G2.U30` and the reading-ladder run
 - **Not mine:** `v2/tests/half.js` fails on sky-bridges A1-A6 (math rungs with no lesson): the Sky Bridges seat.
 
 - **Rules check (2026-12-16, LAUNCH-PROMPT 4b):** the Core Program page now shows each lesson as MEETS THE RULES or FAILS with the reasons (`docs/v2-all/program/audit.json`, from `audit.py`). Fix this seat's FAILS before building more; the independent review goes in the same batch (`docs/v2-gallery/reviews/`).
+
+## Word pictures (seat ART-PX, Pixabay; prompt `docs/v2-all/program/PIXABAY-PROMPT.md`)
+HANDOFF (2026-12-16, session_01JPKZXFxD9HeENJjxthcf2T)
+- **How it works:** `v2/app/g2-words/ws-unit.js` has `PIC` (word -> `/pics/px-<word>.webp`, written out in full so the 2.0 build copies it). The picture shows on that word's spelling items, never in the test. Catalog rows: `art/CATALOG.md`, `px-*`, author and Pixabay page on each.
+- **Done, Grade 2 Units 1-10 (31 pictures):** cat pin (U1 warm-up) · hut tub bun fog (U2) · grass crack milk belt (U3) · bag cap jam rake (U4) · pipe (U5) · box fox dog lock pot cone rope (U6) · ice mice cage (U8) · trash phone sting (U9) · splash shrub throne (U10). Look: flat drawings on white.
+- **Checked against every unit's sentence:** "can" (U1, "I can help") gets no picture; "home" was rejected (its round window bars make a cross).
+- **No good picture found (left without one):** plum, cub, mule (only donkeys), huge, barge, space, spring, fin, cape, five, hike, wag, fix, six. (Unit 7 has pictures only for its warm-up words box and rope.)
+- **Next:** Grade 2 Units 11-15 (nail train hay leaf bee queen keys coat toast toe cube music menu ...), then Grade 4 Units 1-28, Grade 5 Units 1-20, then Grammar and Grade 2-4 math word problems (step 8). Tools: scratch scripts `pxfind.py` (contact sheet per word, banned tags dropped) and `pxsave.py` (large image -> `art/originals` + 800px WebP) are short; rewrite them from the prompt if the scratchpad is gone.
+- **How to check:** `G2ONLY=g2-words/ws1,...` with `v2/tests/g2-math-pv.js` (0 fails at 1366 and 390), then `audit.py`.
