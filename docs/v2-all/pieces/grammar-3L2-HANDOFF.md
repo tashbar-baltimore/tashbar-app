@@ -12,7 +12,7 @@ Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all
 
 ## Next (exact)
 1. GRAM-G3-B **passed** (2L0, `grammar-g3-b-2l0.json`); its small notes are done (g3-7 three picks with a second name, g3-10 mixed choice, g3-9 joins with the phrase at the end). CHANGES lines written (by the reviewer; the "waits on 3L2" line now says done).
-2. **Batch 3 (g3-11 .. g3-15), camp story (g2-camp pages: Shmuli, Dov, Eli, Hop, Abba).** g3-11 GRAM.L03.09 compound predicates: built, 0 fails. Next: g3-12 GRAM.L03.10 simple sentences (one subject + one predicate, either may be compound; still simple), g3-13 GRAM.L03.11 compound sentences (two simple sentences joined with a comma and and/but/or), g3-14 MECH.L03.03 punctuating simple and compound sentences (comma only before the joining word of a compound sentence, none in a compound predicate), g3-15 GRAM.L03.12 nouns (person, place, thing; animals count as things or say "animal"). Then review queue line GRAM-G3-C.
+2. **Batch 3 (g3-11 .. g3-15), camp story (g2-camp pages: Shmuli, Dov, Eli, Hop, Abba).** g3-11 GRAM.L03.09 compound predicates and g3-12 GRAM.L03.10 simple sentences: built, 0 fails. Next: (g3-12 done) GRAM.L03.10 simple sentences (one subject + one predicate, either may be compound; still simple), g3-13 GRAM.L03.11 compound sentences (two simple sentences joined with a comma and and/but/or), g3-14 MECH.L03.03 punctuating simple and compound sentences (comma only before the joining word of a compound sentence, none in a compound predicate), g3-15 GRAM.L03.12 nouns (person, place, thing; animals count as things or say "animal"). Then review queue line GRAM-G3-C.
 3. Done reviews by this seat: GRAM-G2-B-FIX, L1-MATH-A.
 
 ## Batch 2 decisions (for the reviewer)
