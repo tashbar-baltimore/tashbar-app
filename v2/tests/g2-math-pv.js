@@ -16,7 +16,13 @@ module.exports = async function (browser) {
   async function play(page, w, h, miss, bad) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [], long = new Set();
     pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__noHalf = true; });   /* the game handoff has its own test (v2/tests/half.js) */
+    await pg.addInitScript(() => { if (window.speechSynthesis) window.speechSynthesis.speak = () => {}; window.__noHalf = true;
+      /* STANDARD count (docs/v2-gallery/STANDARD.md; read by docs/v2-all/program/audit.py when STDAUDIT names a file): answered items per screen, ladder levels, check size, pictures */
+      window.__aud = { ask: {}, levels: null, check: null, pics: {}, words: {} };
+      document.addEventListener('DOMContentLoaded', () => { const P = window.PV; if (!P || !P.ask) return; const A = window.__aud;
+        const ask = P.ask; P.ask = function (sc, it, mode) { const id = mode === 'check' ? 'check' : ((window.__pv || {}).id || '?'); A.ask[id] = (A.ask[id] || 0) + 1; return ask.apply(this, arguments); };
+        const lad = P.ladder; P.ladder = function (sc, lv) { A.levels = lv.map(l => l.n); return lad.apply(this, arguments); };
+        const ck = P.check; P.check = function (sc, mk, done) { const make = mk; return ck.call(this, sc, function () { const s = make(); if (A.check == null) A.check = s.length; return s; }, done); }; }); });   /* the game handoff has its own test (v2/tests/half.js) */
     await pg.route('**/*', r => { const u = new URL(r.request().url());
       if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
       return r.abort(); });
@@ -31,6 +37,9 @@ module.exports = async function (browser) {
       if (process.env.G2SHOTS && key0(st) !== last) await pg.screenshot({ path: `${process.env.G2SHOTS}/${page}-${w}-${String(step).padStart(3, '0')}-${st.pv.id}.png`, fullPage: true });
       if (st.wide && !wide) wide = st.pv.id;
       st.h1.split(/[.!?]/).forEach(s => { if (s.trim().split(/\s+/).filter(Boolean).length > 8) long.add(s.trim()); });
+      if (process.env.STDAUDIT && st.pv && st.pv.id) await pg.evaluate(id => { const A = window.__aud; if (!A) return; const m = document.querySelector('#app') || document.body;
+        const im = [...m.querySelectorAll('img')].filter(i => !i.classList.contains('st-guide') && i.offsetWidth > 60).map(i => i.getAttribute('src'));
+        A.pics[id] = (A.pics[id] || []).concat(im.filter(s => !(A.pics[id] || []).includes(s))); A.words[id] = 1; }, st.pv.id);
       if (st.pv && st.pv.done) break;
       const key = st.pv.id + st.h1 + st.next + st.fb + st.head; if (key === last) { if (++same > 8) { bad(`stuck at ${st.pv.id} (${w}px)`); break; } } else same = 0; last = key;
       const id = st.pv.id, ai = st.ai || {}, inCheck = /On your own ·/.test(st.head), fresh = JSON.stringify(ai) !== lastAi;
@@ -147,17 +156,19 @@ module.exports = async function (browser) {
       if (st.next) { await next(); continue; }
       bad(`no way forward at ${id} (${w}px)`); break;
     }
-    const end = await pg.evaluate(() => ({ done: !!(window.__pv && window.__pv.done), s: STAGE.state(), log: PV.log, stars: document.querySelectorAll('.st-stars .on').length }));
+    const end = await pg.evaluate(() => ({ aud: window.__aud, grower: !!document.querySelector('.st-grow,[class*=grow]'), home: !!document.querySelector('.home'), done: !!(window.__pv && window.__pv.done), s: STAGE.state(), log: PV.log, stars: document.querySelectorAll('.st-stars .on').length }));
     await ctx.close();
     return { errs, end, long, wide };
   }
   for (const L of LESSONS.filter(l => !process.env.G2ONLY || process.env.G2ONLY.split(',').includes(l.page))) {
     const bad = m => out.fails.push(`2.0 G2 Math ${L.page}: ` + m);
-    for (const [w, h, miss] of [[1366, 768, false], [390, 844, true]]) {
+    for (const [w, h, miss] of (process.env.STDAUDIT_FAST ? [[1366, 768, false]] : [[1366, 768, false], [390, 844, true]])) {
       const r = await play(L.page, w, h, miss, bad), tag = `${w}px${miss ? ' with misses' : ''}`;
       if (r.errs.length) bad(`page errors (${tag}): ` + r.errs.join(' | '));
       if (!r.end.done) { bad(`did not reach Done (${tag})`); continue; }
       out.oks.push(`G2 ${L.page} reaches Done (${tag}), ${r.end.stars} stars`);
+      if (process.env.STDAUDIT && !miss) { const f = process.env.STDAUDIT, all = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+        all[L.page] = Object.assign({ stars: r.end.stars, product: r.end.log.product.length, grower: r.end.grower, home: r.end.home, paid: r.end.s.firstTry }, r.end.aud); fs.writeFileSync(f, JSON.stringify(all)); }
       if (r.long.size) bad('instruction sentences over 8 words: ' + [...r.long].slice(0, 3).join(' | '));
       if (r.wide) bad(`wider than the screen at ${r.wide} (${tag})`);
       if (r.end.log.product.length !== L.product) bad(`the Done screen should show ${L.product} things he made, shows ${r.end.log.product.length}`);

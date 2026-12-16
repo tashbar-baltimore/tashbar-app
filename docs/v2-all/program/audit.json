@@ -1,0 +1,65 @@
+{
+ "g2-words/ws1": {
+  "fails": [
+   "a picture on every screen: 4 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, big2, mixed",
+   "independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "skill line and hook",
+   "review of the lesson before",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures from the art library only"
+  ],
+  "ok": false
+ },
+ "g4-math/pv5a": {
+  "fails": [
+   "big hands-on moment: 3 steps (need 5+)",
+   "a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed",
+   "independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "skill line and hook",
+   "review of the lesson before",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures from the art library only"
+  ],
+  "ok": false
+ },
+ "grammar/g2-2": {
+  "fails": [
+   "a picture on every screen: 12 of 13 screens: words only on hookb",
+   "independent review, no score below 3: none yet"
+  ],
+  "meets": [
+   "skill line and hook",
+   "review of the lesson before",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures from the art library only"
+  ],
+  "ok": false
+ }
+}

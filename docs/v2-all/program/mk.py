@@ -19,5 +19,15 @@ for subj in json.load(open(os.path.join(R, '..', 'board', 'board.json'))):
             if gm['row'] not in seen:
                 seen.add(gm['row']); games.append({'row': gm['row'], 'name': gm['name'], 'skills': gm.get('skills', ''), 'status': gm.get('status', ''), 'page': gm.get('page', ''), 'subject': subj['subject']})
 d['games'] = games
+# THE RULES CHECK (audit.py): each built lesson shows MEETS THE RULES or what it still fails
+ap = os.path.join(R, 'audit.json')
+AUD = json.load(open(ap)) if os.path.exists(ap) else {}
+for s in d['subjects']:
+    for rows in (s['grades'].values() if isinstance(s['grades'], dict) else []):
+        for k in rows:
+            l = k.get('lesson', '')
+            if l.endswith('.html'):
+                key = l.strip('/')[:-5]; key = key.split('/', 1)[1] if key.startswith('g2-math/') else key
+                if key in AUD: k['audit'] = AUD[key]
 open(os.path.join(REPO, 'v2/app/program/data.js'), 'w').write('window.PROGRAM=' + json.dumps(d, ensure_ascii=False) + ';\n')
 print('data.js:', sum(len(v) for s in d['subjects'] for v in s['grades'].values()), 'skills,', len(games), 'games')
