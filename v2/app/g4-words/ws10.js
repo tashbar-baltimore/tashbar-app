@@ -8,8 +8,8 @@ id: 'g4-ws10', skill: 'I can spell words with suffixes.',
 say: { sickly: 'sick + ly', hardly: 'hard + ly', kindly: 'kind + ly', carefully: 'care + ful + ly', spoonful: 'spoon + ful', wonderful: 'wonder + ful', helpful: 'help + ful',
  illness: 'ill + ness', weakness: 'weak + ness', darkness: 'dark + ness', goodness: 'good + ness', darkest: 'dark + est' },
 groups: [
- { bin: '-ly', tap: 'ly', words: ['sickly', 'hardly', 'kindly', 'carefully'] },
- { bin: '-ful', tap: 'ful', words: ['spoonful', 'wonderful', 'helpful'] },
+ { bin: '-ly', tap: '-ly at the end', words: ['sickly', 'hardly', 'kindly', 'carefully'] },
+ { bin: '-ful', tap: '-ful at the end', words: ['spoonful', 'wonderful', 'helpful'] },
  { bin: '-ness, -est', tap: 'ness or est', words: ['illness', 'weakness', 'darkness', 'goodness', 'darkest'] }
 ],
 SENT: {

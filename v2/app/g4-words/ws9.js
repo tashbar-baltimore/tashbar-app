@@ -7,9 +7,8 @@ WSU({
 id: 'g4-ws9', skill: 'I can spell words with ar and or.', teams: 'ar|or|ue',
 say: { guard: 'g \u00b7 (silent u) \u00b7 ar \u00b7 d', charge: 'ch \u00b7 ar \u00b7 ge (ge says /j/)', argue: 'ar \u00b7 g \u00b7 ue' },
 groups: [
- { bin: 'ar', tap: 'ar', words: ['dart', 'spark', 'charge', 'guard'] },
- { bin: 'or', tap: 'or', words: ['fort', 'worn', 'torch', 'horn'] },
- { bin: 'ar or or, two parts', tap: 'ar or or in a long word', words: ['argue', 'carpet', 'morning', 'stormy'] }
+ { bin: 'ar', tap: 'ar', words: ['dart', 'spark', 'charge', 'guard', 'argue', 'carpet'] },
+ { bin: 'or', tap: 'or', words: ['fort', 'worn', 'torch', 'horn', 'morning', 'stormy'] }
 ],
 SENT: {
  dart: 'The fish can ___ under a rock.', spark: 'A ___ flew from the fire.', charge: 'The store did not ___ us for the bag.', guard: 'A ___ stood at the gate.',
@@ -17,7 +16,7 @@ SENT: {
  argue: 'Brothers should not ___.', carpet: 'The new ___ in shul is red.', morning: 'We daven Shacharis in the ___.', stormy: 'It was a ___ night.'
 },
 CLUE: { dart: 'to move very fast', worn: 'used a lot and old', guard: 'a person who keeps watch', fort: 'a strong building for safety', argue: 'to fight with words', torch: 'a light you carry' },
-RHY: [ ['cart', ['dart', 'start'], ['cut', 'horn']], ['park', ['spark', 'dark'], ['pork', 'worn']], ['corn', ['horn', 'worn'], ['car', 'dart']], ['short', ['fort', 'sport'], ['shirt', 'guard']], ['porch', ['torch', 'scorch'], ['patch', 'spark']] ],
+RHY: [ ['cart', ['dart', 'start'], ['cut', 'horn']], ['park', ['spark', 'dark'], ['perk', 'worn']], ['corn', ['horn', 'worn'], ['car', 'dart']], ['short', ['fort', 'sport'], ['shirt', 'guard']], ['porch', ['torch', 'scorch'], ['patch', 'spark']] ],
 warm: [ ['throat', 'Drink tea for a sore throat.'], ['splash', 'The ducks splash.'] ],
 review: [ ['kitchen', 'We bake in the kitchen.'], ['incorrect', 'That answer is incorrect.'] ],
 heart: [ ['heart', 'I love you with all my heart.'], ['warm', 'Wear a warm coat.'], ['word', 'Spell the word.'] ],
@@ -38,8 +37,8 @@ we3: { w: 'fort', hint: 'f, then or, then t.' },
 par: { who: 'Avrumi', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys in the rain',
  text: 'One stormie morning we hiked to an old fourt. A gard let us in. I held a tortch. My boots were worne out. My brother and I did not argew at all.',
  fix: [['stormie', 'stormy'], ['fourt', 'fort'], ['gard', 'guard'], ['tortch', 'torch'], ['worne', 'worn'], ['argew', 'argue']] },
-oops: { say: 'Chaim spelled spark as sporc. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
- wrote: 'A <b>sporc</b> flew from the fire.', opts: ['It says /\u00e4r/, like car: ar. And /k/ at the end is k.', 'spark has or, like for.', 'spark needs a silent e.'], right: 0, n: 'ar',
- why: 'sp \u00b7 ar \u00b7 k: <b>spark</b>, like park.', pay: 'ar, then k!', w: 'spark' },
+oops: { say: 'Chaim spelled spark as spork. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+ wrote: 'A <b>spork</b> flew from the fire.', opts: ['It says /\u00e4r/, like car: ar.', 'spark has or, like for.', 'spark needs a silent e.'], right: 0, n: 'ar',
+ why: 'sp \u00b7 ar \u00b7 k: <b>spark</b>, like park.', pay: 'ar, like car!', w: 'spark' },
 done: { say: 'I can spell ar and or words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
 });
