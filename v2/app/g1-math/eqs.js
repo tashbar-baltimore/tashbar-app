@@ -14,6 +14,8 @@
   /* two sums; a third of the time the same */
   var two = function () { var t = R(5, 10), a = R(1, t - 1), u = R(0, 2) ? (R(0, 1) ? t + 1 : t - 1) : t, c = R(1, Math.min(9, u - 1));
     if (c === a) c = a === 1 ? 2 : a - 1; return [a, t - a, c, u - c]; };
+  /* a pair of sums that are the same (eq) or not (ne), so every choice is the answer in practice and in the check (MISTAKES 47) */
+  var pair = function (eq) { var q; do { q = two(); } while ((q[0] + q[1] === q[2] + q[3]) !== eq); return q; };
   var sgn = function (q) { q = q || two(); var x = q[0] + q[1], y = q[2] + q[3], g = SG(x, y);
     return { kind: 'sign', a: x, b: y, la: q[0] + ' + ' + q[1], lb: q[2] + ' + ' + q[3], n: g, say: 'Work out each side. Tap the sign.', short: q[0] + ' + ' + q[1] + ' ? ' + q[2] + ' + ' + q[3],
       why: q[0] + ' + ' + q[1] + ' is ' + x + '. ' + q[2] + ' + ' + q[3] + ' is ' + y + '. <b>' + ESC[g] + '</b>.' }; };
@@ -29,13 +31,13 @@
   var load = function (a, b, c, say) { var t = a + b;
     return { kind: 'tenf', op: '+', miss: true, a: c, b: t - c, n: t - c, say: say || 'Put sacks on the right to make ' + t + '.', qsay: 'How many sacks did you put?', cue: a + ' + ' + b + ' = ' + c + ' + ?', short: a + ' + ' + b + ' = ' + c + ' + ?',
       why: 'The left side is ' + a + ' + ' + b + ' = ' + t + '. ' + c + ' and <b>' + (t - c) + '</b> more make ' + t + '.' }; };
-  var I = { s: function () { return sgn(); }, t: function () { return tf(); }, b: function () { return bal(false); }, l: function () { return bal(true); } };
+  var I = { s: function () { return sgn(); }, t: function () { return tf(); }, tT: function () { return tf(pair(true)); }, tL: function () { var q = pair(false); return tf(q[0] + q[1] > q[2] + q[3] ? q : [q[2], q[3], q[0], q[1]]); }, tR: function () { var q = pair(false); return tf(q[0] + q[1] < q[2] + q[3] ? q : [q[2], q[3], q[0], q[1]]); }, b: function () { return bal(false); }, l: function () { return bal(true); } };
   var LEVELS = [
-    { name: 'Level 1: work out each side', n: 4, gen: function (k) { return [I.s, I.t, I.s, I.t][k](); } },
+    { name: 'Level 1: work out each side', n: 4, gen: function (k) { return [I.s, I.tT, I.s, I.tL][k](); } },
     { name: 'Level 2: make it true', n: 4, gen: function (k) { return [I.b, I.s, I.l, I.b][k](); } },
-    { name: 'Level 3: mixed', n: 4, gen: function (k) { return [I.t, I.l, I.s, I.b][k](); } }
+    { name: 'Level 3: mixed', n: 4, gen: function (k) { return [I.tR, I.l, I.s, I.b][k](); } }
   ];
-  var checkSet = function () { return [I.t(), I.s(), I.b(), I.l(), I.t(), I.s()]; };
+  var checkSet = function () { var tt = [I.tT, I.tL, I.tR].sort(function () { return Math.random() - .5; }); return [tt[0](), I.s(), I.b(), tt[1](), I.l(), tt[2]()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s truck', run: function (sc) {
     PV.show(sc, STAGE.say('Load the <em>truck</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
