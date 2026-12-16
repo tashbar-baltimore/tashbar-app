@@ -2016,7 +2016,7 @@
  "grammar/g2-1": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g2.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -2060,7 +2060,7 @@
  "grammar/g2-2": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g2.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -2082,7 +2082,7 @@
  "grammar/g2-3": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g2.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -2104,7 +2104,7 @@
  "grammar/g2-4": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g2.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -2126,7 +2126,7 @@
  "grammar/g2-5": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g2.json: lowest score 1"
   ],
   "meets": [
    "a hook",

@@ -20,7 +20,7 @@
 | ART-PX | Word pictures (Pixabay) | pictures for the lessons, all subjects | session_01JPKZXFxD9HeENJjxthcf2T, 2026-12-16 (following `docs/v2-all/program/PIXABAY-PROMPT.md`; the key is saved as `PIXABAY_API_KEY` on this environment) | `art/` + the `PIC` map in `v2/app/g2-words/ws-unit.js` | `docs/v2-all/pieces/khaver-core.md` |
 | 4 | Number line, fractions, decimals | lessons + The Harbour Pilot | opens after families 1-3 | | |
 | 5 | Key words | The Word Tower | opens after families 1-3 | | |
-| 6 | Placement and routing | build | opens after families 1-3 | | |
+| 6 | Sign-up and saved place (LAUNCH-PROMPT section 000: no placement test; the teacher or parent picks the level; use 1.0's "who is stuck" screen) | build | opens after families 1-3; the HoS sees the sign-up design (what is asked, who sees it) before it is built | | |
 
 ## Already built: not seats, never rebuilt
 | Piece | Who keeps it | Card |
@@ -42,7 +42,7 @@
 | WS-G5-B | 1L2 | g5-words/ws6-ws10 (a helper review found no wrong tap/sort answers; its fixes are in; card has scores) | 2026-12-16 | | |
 | WS-G5-C | 1L2 | g5-words/ws11-ws15 (helper review fixes in) | 2026-12-16 | | |
 | WS-G5-D | 1L2 | g5-words/ws16-ws20 (helper review fixes in) | 2026-12-16 | | |
-| GRAM-G2 | 3L | grammar/g2-1 - g2-10 | 2026-12-16 | REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv): in progress, 5 at a time | |
+| GRAM-G2 | 3L | grammar/g2-1 - g2-10 | 2026-12-16 | REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv): in progress, 5 at a time | g2-1 to g2-5 reviewed 2026-12-16: g2-1, 2, 4 teach well and every answer is right, but the test kit fails (product 3 vs 4 on Done); g2-3 one wrong why; g2-5 a false rule. `reviews/grammar-g2.json`; notes in core-grammar.md |
 | MATH-G2 | 2L | g2-math (22 lessons; 15 have older reviews in docs/v2-gallery/reviews/g2-*.json, 7 have none) | 2026-12-16 | REV2 (session_0185JPkwjujQZgcuURgNaXNs): part 1 done 2026-12-16 (add1, add4, sub2, len1, len2: `reviews/g2-math-rev2-b1.json`); part 2 done (time1, word1: `reviews/g2-math-rev2-b2.json`); part 3 done (pv1-pv4, sub1: `reviews/g2-math-rev2-b3.json`); next: add2, add3, money1, money2, geo1, then frac1, data1, num1, num2, word2 | part 1: sub2, len1, len2 pass (lowest 3); add1 Needs work (mixed 2); add4 Needs work (a wrong why: 1) | Part 2: time1 passes (lowest 3); word1 Needs work (big 2: the sort and the bold clue words let him answer by one word). Part 3: pv1, pv2, pv3, pv4, sub1 all pass (lowest 3; no wrong answer); pv2 and pv4 now meet every rule.
 | MATH-G3 | 2L | g3-math (19 lessons) | 2026-12-16 | | |
 | MATH-G4 | 2L | g4-math/pv5a, pv5b, pv5c | 2026-12-16 | | |
