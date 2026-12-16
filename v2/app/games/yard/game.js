@@ -276,6 +276,13 @@ function miss(it, el) {
       const nm = ['slab', 'beam', 'block'], bits = [0, 1, 2].filter(p => md[p] !== rd[p]).map(p => { const k = Math.abs(md[p] - rd[p]); return k + ' ' + nm[p] + (k > 1 ? 's' : '') + (md[p] > rd[p] ? ' too many' : ' missing'); });
       if (bits.length) loadLine = bits.join(', ') + '.'; loadLine = loadLine && loadLine.charAt(0).toUpperCase() + loadLine.slice(1); }
   }
+  /* RULES 15 for the wagon taps and the read-it kinds: the world shows it, the line stays one sentence */
+  const d = it.d, place = (n, a, b) => { const x = dig(a), y = dig(b); for (let p = 0; p < 3; p++) if (x[p] !== y[p]) return p; return -1; };
+  if (op === 'cmp') { const p = place(0, d[0], d[1]); if (p >= 0) { W.markPlace(0, p); W.markPlace(1, p); } W.relabel(d[0] >= d[1] ? 0 : 1, String(d[0] >= d[1] ? d[0] : d[1]), true); if (it.sent !== '=') W.rock(it.sent === '>' ? 0 : 1); loadLine = H.missSay(it, a); }
+  if (op === 'has') { [0, 1, 2].forEach(j => W.markPlace(j, d[0])); const r = [d[2], d[3], d[4]].map(String), k = r.indexOf(String(it.sent)); if (k >= 0) W.rock(k); W.relabel(r.indexOf(String(a)), String(a), true); loadLine = H.missSay(it, a); }
+  if (op === 'order') { const ord = d.map((n, j) => j).sort((x, y) => d[x] - d[y]); W.reorder(ord); ord.forEach((j, k) => W.relabel(j, (k + 1) + ': ' + d[j], true)); W.shot('wide'); loadLine = H.missSay(it, a); }
+  if (op === 'which') { const s0 = String(d[0]); W.markPlace(0, 3 - s0.length + d[1]); loadLine = H.missSay(it, a); }
+  if (op === 'stretch') { const g = dig(d[0]), mine = String(it.sent || '').split(' + ').map(Number); W.markPlace(0, [0, 1, 2].filter(p => g[p] * [100, 10, 1][p] && mine.indexOf(g[p] * [100, 10, 1][p]) < 0)); W.rock(0); loadLine = H.missSay(it, a); }
   const h = H.howTo(it), w = $('#why'); w.hidden = false; $('#panel').style.visibility = 'hidden';
   const said = (op === 'build' || op === 'place' || op === 'join' || op === 'jump') && it.sent ? 'You sent ' + it.sent + '. ' : op === 'hop' && inp.made != null ? 'You made ' + inp.made + '. ' : op === 'stretch' && it.sent ? 'You wrote ' + it.sent + '. ' : '';
   if (loadLine) {   /* the wagon shows it: one short line, then on (the steps stay behind How to do it) */
