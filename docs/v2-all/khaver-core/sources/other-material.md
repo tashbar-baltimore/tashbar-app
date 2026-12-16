@@ -6,3 +6,11 @@
 - **Sun Fun and Back to School** (84 decodable stories) and **My Short Vowel Book** (132 pages): Kindergarten-Grade 1 reading; later.
 - **Niflaos HaBorei science** (288 lessons, 12 levels named for the stones of the Choshen): her content code is no evolution, no secular agenda, the world as the Creator's work. Lane to be opened.
 - **Financial literacy** (114 pages, adult US money skills): to become a Grade 6-8 ladder; a rebbe looks at every interest lesson (ribbis).
+
+## Sent 2026-12-15/16 (absorbed 2026-12-16)
+- **Her own Tashbar math books** (Grade 1 books 1.2-1.4; times tables Books 4-6; division Book 7) and **KG math**: `math-her-books.md`.
+- **Harcourt practice workbooks, Grades 2, 3, 4, 6** (and Pre-Algebra 7, too big to download): lesson order in `math-workbooks.md`.
+- **Words Book 5, sections 1-2:** the same 28 units already in `spelling-g5.md` (checked: same titles, same order). Nothing new.
+- **My Short Vowel Book** (sent again): already listed above (K-1 phonics, later).
+- **K-1 phonics** ("CVC words" packet, 132 pages: for each short vowel, say it, then first sound, middle sound, last sound, missing sounds, then mixed; "Phonics practice 1", 100 pages: letters a-z and capitals, short vowels in the middle with rhymes, -ck, -ff, -ll, -ss, ch, sh, th, -ng, then j, v, w, x, y, z, zz, qu, alphabetical order, ai, oo ...): their order is in the Grade 1 Word Study rows (`phonics-k1.md`). "Long I worksheets plus review" was over the size limit.
+- **Too big to download (over 12 MB), to be sent again smaller:** Book 4 Multiplication sections 1, 2 and 3; Book 6 Multiplication 6, 7, 8; Grade 1 books 1.3 and 1.4; 7 Pre-Algebra; Preschool Math; Kindergarten Student 1; Long I worksheets; the Grade 3 spelling book (from before).

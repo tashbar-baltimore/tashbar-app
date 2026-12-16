@@ -9,3 +9,5 @@
 - **Open questions:**
   - HOS QUESTION: may a fresh Claude session score the 38 lessons (so the finished ones can show "preview ready")?
   - HOS QUESTION: the world art kit order (G2M-1 to G2M-30): to which image account address should it be emailed?
+
+- **Her math books absorbed (2026-12-16):** the Math skill map now has Grades 1-8 rows from her own Tashbar books and the Harcourt workbooks she sent (`docs/v2-all/khaver-core/sources/math-her-books.md`, `math-workbooks.md`). Grades 2-3 gaps are marked in the map; Grade 4 is next (seat 2L).

@@ -1,0 +1,34 @@
+# Math: Mrs. Khaver's own Tashbar math books (sent 2026-12-15/16)
+
+Read from her books for the 2.0 Core Program builders, so no builder needs the HoS's email. Only the order of skills and the teaching ideas are here; no pages are copied (many pages are printed worksheet sheets from other sites, and this repository is public). Lessons use our own pictures, stories and numbers (PLAN.md section 4).
+
+## Grade 1 books (colors are hers)
+| Book | Read? | Skill order |
+|---|---|---|
+| 1.2 "Counting by tens" (green, 53 pages) | yes | one-digit adding with counters; adding and taking away mixed; count and color to 20; count by tens to 100; tens and ones (ten bars, circle groups of ten); fill in tens and ones; two-digit numbers in expanded form (40 + 7); adding whole tens and ones (30 + 6); doubles and doubles + 1; place value of the underlined digit; counting back 1, 2 or 3 |
+| 1.3 (yellow) | **no: file 16.6 MB, too big to download** | ask her to send it smaller |
+| 1.4 "Clocks, and subtraction and addition review" (blue) | **no: file 21.9 MB, too big** | from the title: telling time (clocks), then a review of adding and taking away; ask her to send it smaller |
+
+## The times tables and division series (Grade 2-3)
+Her own lessons, each fact family in the same five steps: **Building Understanding (A), the strategy (B), Making Connections (C), Practicing (D), Putting It All Together (E, every family so far mixed)**, then drill sheets (in order, then random, arrays, color by product, wheels, quizzes) and a word-problem page.
+
+| Book | Read? | Order (chapter numbers are hers) |
+|---|---|---|
+| Book 4 "Multiplication", sections 1-3 | **no: 13-20 MB each, too big** | from Book 5's review pages: **x2, x5, x10, x1, x0, squares** (chapters 1-5) |
+| Book 5 "Multiplication 3, 4, 9" | yes | **6 x4** "double the double"; **7 x3** "the double plus one more group"; **8 x9** (the 9's facts, fact hunt); each E page mixes x2, x5, x10, x1, x0, squares and the new ones |
+| Book 6 "Multiplication 6, 7, 8" | **no: 14.4 MB, too big** | x6, x7, x8 (from the title) |
+| Book 7 "Reviews and Division" | yes | meaning of multiplication sentences and of division; then **divide by 1, 2, 5, 10, 11, 9**, each: review that times table, equal groups, arrays and fact families, putting it all together; mixed in: 2-digit and 3-digit adding and taking away review, multiplication word problems, telling time |
+
+**What 2.0 takes from it:**
+1. The fact order for the Sky Bridges (seat 2G2) and the g3-math times lessons: 0, 1, 2, 5, 10 and squares first; then 4 (double the double), 3 (double plus one group), 9 (the 9's trick); then 6, 7, 8; then division by the same families, each one taught as "times backwards" with the fact family.
+2. Each family is taught with its own strategy, not just drilled: x4 = double, then double again; x3 = double, plus one more group; x9 = x10 take away one group.
+3. Every new family's last step mixes all the families so far (our mixed review).
+4. She also asks for x11 (Book 7 divides by 11). The 2.0 ladder stops at 10 x 10 in Grade 3; 11 and 12 go in Grade 4 (the Harcourt Grade 4 order, `math-workbooks.md`, has the table through 12).
+
+## Kindergarten and preschool
+| Book | Read? | What it is |
+|---|---|---|
+| "10-20+ kg math" (131 pages) | yes | numbers 11 to 20 one at a time (trace, count, ten frame); what comes next/before; missing numbers to 20; larger or smaller; then Unit 7 "Addition: introduction": compare amounts, equal amounts, add one more |
+| Kindergarten Student 1 | **no: over the size limit** | |
+| Preschool Math | **no: 13.8 MB, too big** | |
+Her note: "Not positive about these kg books." Kindergarten math stays later (HoS 2026-12-15: K-2 later); the 10-20 order above goes in the skill map as the K order to check with her.
