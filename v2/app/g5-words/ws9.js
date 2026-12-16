@@ -22,7 +22,7 @@ CLUE: { 'shouldn’t': 'should not', 'they’re': 'they are', 'you’ve': 'you h
 RHY: [ ['hair', ['they’re', 'where'], ['here', 'don’t']], ['peel', ['we’ll', 'feel'], ['pill', 'isn’t']], ['cats', ['that’s', 'hats'], ['cots', 'we’re']], ['cuts', ['what’s', 'nuts'], ['cats', 'you’ve']], ['seed', ['he’d', 'she’d'], ['said', 'didn’t']] ],
 warm: [ ['dripping', 'The tap was dripping.'], ['applied', 'He applied to a yeshiva.'] ],
 review: [ ['won’t', 'I won’t be late.'], ['aren’t', 'We aren’t ready yet.'] ],
-heart: [ ['envied', 'He never envied anyone.'], ['jogging', 'Abba goes jogging.'], ['there', 'Put it over there.'] ],
+heart: [ ['answer', 'I know the answer.'], ['ocean', 'The ocean is deep.'], ['there', 'Put it over there.'] ],
 sortSay: 'Hear each word. Which word got short?', sortHint: 'Say the two long words. Which one shrank?',
 hook: { label: 'The crew', title: 'The boys made a plan.', pic: '/pics/core-c45-b1-ch9b.webp', alt: 'A rebbi and six boys lean in together around a table',
  lines: ['“<b>We’ll</b> meet after Mincha,” said Dovid.', '“<b>Don’t</b> be late!” said the rebbi.', 'we will → we’ll. do not → don’t.'] },

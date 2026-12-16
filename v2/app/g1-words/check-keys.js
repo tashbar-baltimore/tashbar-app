@@ -26,7 +26,7 @@ for (const u of units) {
     if (P) {
       const w = (t % 2 ? P.other : C.words)[t % (t % 2 ? P.other : C.words).length], it = K.soundU(w);
       if (P.ls) { const lg = (P.isLong || /[aeiou][^aeiou]e$/).test(w) ? 1 : 0; if (it.right !== lg || it.opts.length !== 2) bad(u, 'short/long: ' + w); }
-      else { const un = seg(w), r = un[P.at(un)]; if (!r || it.n !== r) bad(u, 'soundU: wrong answer ' + w); if (it.tiles.filter(x => x === r).length !== 1 || new Set(it.tiles).size !== it.tiles.length) bad(u, 'soundU: tiles ' + it.tiles + ' for ' + w);
+      else { const un = seg(w); let at = P.at(un); if (at < 0) at = Math.max(0, un.findIndex(x => /[aeiou]/.test(x))); const r = un[at]; if (!r || it.n !== r) bad(u, 'soundU: wrong answer ' + w); if (it.tiles.filter(x => x === r).length !== 1 || new Set(it.tiles).size !== it.tiles.length) bad(u, 'soundU: tiles ' + it.tiles + ' for ' + w);
         if (it.tiles.some(x => x !== r && K.twins(x, r))) bad(u, 'soundU: a decoy says the same sound ' + w); if (/sh|th|ch|wh|ph/.test(w) && !/sh|th|ch|wh|ph/.test(r) && !C.id.endsWith('6')) bad(u, 'soundU: asks ' + r + ' in ' + w); }
     }
     if (!P) for (const p of [0, 1, 2]) { const w = C.words[t % C.words.length], it = K.sound(w, p);

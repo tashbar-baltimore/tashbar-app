@@ -1,0 +1,150 @@
+{
+ "batch": "GRAM-G4-C (grammar g4-11 to g4-15, seat 3L3)",
+ "reviewer": "independent (seat 3L2, session_01BjE2DdT899YcWXEPcMi1ob; built none of these lessons; builds Level 3 grammar)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read all five data files line by line and checked every answer: every tap list against its sentence, every pick against its rule and bracket, every sort card against each bin, every build against its tiles and decoys (a decoy never makes another right sentence; every pick-one step has its alt), every why against its item. Printed every teach step's highlighted words from the real token list (commas and periods count as tokens): all point at the words they name. Rule 12: no counted pick with 2 choices in g4-11 to g4-15 (only Who's right). Rule 14: hook.pair and hook.point on every opening; focus.py flags nothing in these five files. Counted how often the right choice is strictly the longest (g4-13 8 of 25, the rest 3 or fewer). The FIX2 list for g4-1 to g4-10: spot-checked g4-9 (be, flying) and g4-10 ('we cannot tell'): third choices are plainly wrong and never a second right one. Did not play them in a browser (the builder ran 1366 and 390 with 0 fails).",
+ "supersedes": [],
+ "lessons": {
+  "grammar/g4-11": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Every tap, pick, sort, build and decoy checked: owners get the mark, plurals that own nothing get none; brackets give the owner count wherever the form alone could not; no decoy builds another right sentence.",
+   "missing": [],
+   "change": [],
+   "upgrade": [
+    "Mixed run-on pick: the right choice ('The lid was stuck. We pulled hard.') is one letter longer than the comma splice; fine, but an equal or longer wrong choice would be safer."
+   ]
+  },
+  "grammar/g4-12": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Every action verb tap, sort (see / inside / not a verb), noun-or-verb item (map, tape, box in sentences) and strong-verb build checked; decoys never make a stronger-verb sentence.",
+   "missing": [],
+   "change": [
+    "hookb asks yesterday's apostrophe question (Zeidy found three ___), not the hook's question about doing words. Make it about the hook: e.g. 'Which word tells what the boys did? The boys turned the knob.' [boys, turned, knob].",
+    "Oops fix taps one word (['held']); the maker asks for 2+ found words. 'Yehuda held the photo and smiled.' with ['held', 'smiled'] keeps it a tap."
+   ],
+   "upgrade": []
+  },
+  "grammar/g4-13": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Every time word matches its verb; wrong past forms are made-up words (finded, writed, taked, drawed); read is kept out as promised; big-step 5 alt covers tell.",
+   "missing": [],
+   "change": [
+    "hookb reviews action verbs instead of asking about the hook (past, now, later). E.g. 'When did the fire burn the city?' [in the past, now, not yet]."
+   ],
+   "upgrade": [
+    "'Present' is the longest of the three labels and is right in 8 of 25 picks (just under a third); fine."
+   ]
+  },
+  "grammar/g4-14": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Every subject checked: one name, one group (crew, class, family, team) take -s; two names with and, we, you, they take none; -es after x and ch, -ies after a consonant and y; every find set has 2-3 right of 5.",
+   "missing": [],
+   "change": [
+    "hookb asks a tense question (yesterday's skill), not the hook's one-or-more question. E.g. 'Which fits? The boys ___ the key.' [tape, tapes, taping]."
+   ],
+   "upgrade": []
+  },
+  "grammar/g4-15": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Every helper has a main verb after it; not is never called a verb; has/have, is/are, was/were match their subjects; big step 1 tap finds the 4 helpers (is once); big step 5 alt covers had.",
+   "missing": [],
+   "change": [
+    "hookb reviews agreement, not the hook's helper question.",
+    "Together 1 and the oops fix tap one word (['were'], ['kept']); make them 2-word finds (helper and main verb, as Level 1 does) or picks with 3 choices.",
+    "Main-verb and helper picks: the right choice is in the middle in 13 of 19; move some to first and last so position never decides."
+   ],
+   "upgrade": []
+  }
+ }
+}

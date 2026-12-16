@@ -23,7 +23,7 @@ RHY: [ ['zapped', ['tapped', 'clapped'], ['taped', 'baking']], ['whipped', ['rip
 warm: [ ['railroad', 'The train runs on the railroad.'], ['yourself', 'Did you do it yourself?'] ],
 review: [ ['babies', 'The babies slept.'], ['huge', 'An elephant is huge.'] ],
 heart: [ ['said', 'Abba said yes.'], ['heard', 'I heard a bird.'], ['bought', 'We bought milk.'] ],
-sortSay: 'Sort by how the word changed.', sortHint: 'Look at the base word. What changed?',
+sortSay: 'Sort by how the word changed.', sortHint: 'Tap 🔊. What changed in the base word?',
 hook: { label: 'Baking', title: 'Mendy and Yossi were <em>baking</em> cookies.', pic: '/pics/chocolate-chip-cookies.webp', alt: 'A white bowl full of chocolate chip cookies',
  lines: ['Mendy <b>tasted</b> one. Yossi <b>tapped</b> the pan.', 'taste → tasted: the e was dropped.', 'tap → tapped: the p was doubled.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The bunny was ___ in the grass.</p>', opts: ['hoping', 'hopping'], right: 1, n: 'hopping',

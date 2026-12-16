@@ -22,7 +22,7 @@ CLUE: { pebble: 'a small, smooth stone', cuddle: 'to hug close', freckle: 'a sma
 RHY: [ ['double', ['bubble', 'trouble'], ['dabble', 'candle']], ['middle', ['fiddle', 'riddle'], ['muddle', 'apple']], ['huddle', ['cuddle', 'puddle'], ['hurdle', 'pebble']], ['handle', ['candle', 'sandal'], ['handy', 'table']], ['pickle', ['tickle', 'nickel'], ['packed', 'marble']] ],
 warm: [ ['doctor', 'The doctor checked me.'], ['dollar', 'I gave a dollar.'] ],
 review: [ ['trainer', 'The trainer helped me.'], ['visit', 'We visit Bubby.'] ],
-heart: [ ['little', 'A little bird sang.'], ['people', 'Many people came.'], ['purple', 'Grapes can be purple.'] ],
+heart: [ ['shoe', 'Tie your shoe.'], ['people', 'Many people came.'], ['eye', 'I got dust in my eye.'] ],
 sortSay: 'Sort by the letters before le.', sortHint: 'Short vowel, one sound before le? Most words double it or use ck.',
 hook: { label: 'Marbles', title: 'Moshe rolled a blue <em>marble</em>.', pic: '/pics/core-math-ops0403-today.webp', alt: 'A boy sizes up a big jar of marbles while his friend waits',
  lines: ['It hit a <b>pebble</b> and stopped!', 'mar · ble. peb · ble. The last part is ble.', 'Why does pebble have two b’s?'] },
