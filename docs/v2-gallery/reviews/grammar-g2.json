@@ -207,6 +207,194 @@
     "why": "One warm story (the rainy sukkah) with real pictures, sentences he builds from tiles and a note he fixes; the practice screens are words and tiles on cream."
    },
    "ready": "Needs work"
+  },
+  "grammar/g2-6": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "gr-unit.js does not pass C.builds to PV.run, so the 'Builds on' line is not shown on the first screen (the warm-up label only says 'Lesson N'). Pass it, as ws-unit.js now does.",
+    "The alt map covers each joined sentence in either order, as it should; keep that for every build that joins with and."
+   ],
+   "upgrade": [
+    "Show the two sentences sliding together into one (the repeated part fading) on the build screens: he would see the join, not only read it."
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "A grammar idea (what makes a sentence, a subject, a predicate) needs a shown rule and worked sentences; the lesson does that, and builds sentences by hand."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "The snack-stand story with real pictures and a sign he fixes; the practice screens are words and tiles on cream."
+   },
+   "ready": "Ready for final review"
+  },
+  "grammar/g2-7": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 1,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "gr-unit.js does not pass C.builds to PV.run, so the 'Builds on' line is not shown on the first screen (the warm-up label only says 'Lesson N'). Pass it, as ws-unit.js now does.",
+    "False rule (VERSION 3, A.2): teach card 2 ends 'If the or a fits in front, it is a noun.' Names break it: 'the Eli', 'the Abba' and 'a Zeidy' do not fit, yet the lesson counts Abba, Zeidy and Eli as nouns (L1 'Abba put the plums in a box', the sign, mixed). It also breaks the other way: 'the happy boys', 'a big box' (the fits in front of happy and big, which are not nouns). Say: 'Most nouns can have the or a in front: the stand, a plum. Names (Eli, Abba) are nouns too.' and test single words only ('the happy' alone).",
+    "The Who's right? on 'jumped' leans on the same test; it is right, keep it once the rule is fixed."
+   ],
+   "upgrade": [
+    "Let him sort the words of one sentence from the stand sign into person, place and thing boxes he drags to the picture."
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "A grammar idea (what makes a sentence, a subject, a predicate) needs a shown rule and worked sentences; the lesson does that, and builds sentences by hand."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "The snack-stand story with real pictures and a sign he fills with nouns; the practice screens are words and tiles on cream."
+   },
+   "ready": "Needs work"
+  },
+  "grammar/g2-8": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 1,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "gr-unit.js does not pass C.builds to PV.run, so the 'Builds on' line is not shown on the first screen (the warm-up label only says 'Lesson N'). Pass it, as ws-unit.js now does.",
+    "False rule: teach card 3 ends 'After s, x, z, ch or sh, add -es. All other nouns add -s.' Common nouns break 'all other': baby (babies), leaf (leaves), man (men), child (children), tooth (teeth; Lesson 10 teaches these). Say 'Most other nouns add -s' and name that Lesson 10 brings the ones that change.",
+    "False rule: teach card 2 ends 'Hear an extra beat? Write -es.' Common words break it: horse, house, page, nose, rose all get an extra beat and add only -s (horses, houses, pages). Say it the other way: 'Ends in s, x, z, ch or sh? Add -es. You will hear an extra beat.'",
+    "The big task's last build lists 'buns' as a wrong tile, but the why says 'Plums or buns' and the alt map accepts it. It works; just leave buns off the decoys so the tile is not marked as a trap."
+   ],
+   "upgrade": [
+    "Show one plum turning into a pile of plums as the -s snaps on, and a box splitting into boxes as -es snaps on."
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "A grammar idea (what makes a sentence, a subject, a predicate) needs a shown rule and worked sentences; the lesson does that, and builds sentences by hand."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "The price list he fixes is a real job; the practice screens are words and tiles on cream."
+   },
+   "ready": "Needs work"
+  },
+  "grammar/g2-9": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "gr-unit.js does not pass C.builds to PV.run, so the 'Builds on' line is not shown on the first screen (the warm-up label only says 'Lesson N'). Pass it, as ws-unit.js now does.",
+    "Abba and Zeidy are given capitals 'used as his name'; that is right, but it is the first time he meets it. One line in teach card 1 ('Abba and Zeidy are names too when we call them that') would stop the question before he asks it."
+   ],
+   "upgrade": [
+    "A real calendar page where he taps the day, the month and the holiday to give them capitals."
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "A grammar idea (what makes a sentence, a subject, a predicate) needs a shown rule and worked sentences; the lesson does that, and builds sentences by hand."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "Fixing Eli's invitation is a real job, with Chanukah and Shabbos in it; the practice screens are words and tiles on cream."
+   },
+   "ready": "Ready for final review"
+  },
+  "grammar/g2-10": {
+   "scores": {
+    "skill": 3,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "gr-unit.js does not pass C.builds to PV.run, so the 'Builds on' line is not shown on the first screen (the warm-up label only says 'Lesson N'). Pass it, as ws-unit.js now does.",
+    "Big task, first tap: the why says 'These change: tooths, childs, mans', the wrong forms. Say 'These change: teeth, children, men.'"
+   ],
+   "upgrade": [
+    "Pictures of one and many (one goose, three geese; one sheep, three sheep) on the sort cards would help the weakest reader."
+   ],
+   "fit": {
+    "verdict": "Teach it",
+    "why": "A grammar idea (what makes a sentence, a subject, a predicate) needs a shown rule and worked sentences; the lesson does that, and builds sentences by hand."
+   },
+   "appeal": {
+    "score": 4,
+    "why": "Shmuli's lost tooth (found in the jam) is a story a boy his age lives; he fixes Shmuli's own story."
+   },
+   "ready": "Ready for final review"
   }
  }
 }
