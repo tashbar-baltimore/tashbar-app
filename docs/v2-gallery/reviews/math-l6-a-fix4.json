@@ -1,0 +1,123 @@
+{
+ "batch": "MATH-L6-A",
+ "reviewer": "FIX4 (session_01RmCu9o2pvR9DmxC6yCVeWj), built none of the Level 6 math",
+ "date": "2026-12-16",
+ "how": "Read every generator and fixed screen of exp7, prop7, gcf7, int7a and int7b and worked each answer (int7a: most/opp/line/add/same/sub ranges, ROUND chain 0-4=-4, -4+7=3, 3-9=-6, -6-(-2)=-4, -4+10=6; mixed LCM 6,9 = 18, 8 × 46 = 368, 3³ - 7 = 20, 735 ÷ 21 = 35; int7b: sign/mul/div/pattern/story, BIG -20, 10, -4, 6, -5; prop7 friendly() drawn by hand for every m). Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails.",
+ "verdict": "Needs work (prop7: a wrong answer in friendly()); exp7, gcf7, int7a, int7b pass with the changes below",
+ "lessons": {
+  "g6-math/exp7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "ten()'s why says '3 tens multiplied: 1 and 3 zeros'. '3 tens' reads like 3 × 10 = 30, the very slip this lesson fights. Say 'three 10s multiplied: 10 × 10 × 10 = 1,000' (write the 10s out).",
+    "rep(): the right choice is often the longest one; a boy can pick by length. Make one wrong choice as long (e.g. the base written out one time too many)."
+   ]
+  },
+  "g6-math/prop7": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "friendly() 'Which two do you multiply first?' with 25 × m × 4: when m = 4 two choices both read '25 × 4' and one is marked wrong; when m = 8, '25 × 8' = 200 is just as easy and is marked wrong. Same with 50 × m × 2 when m = 4 ('50 × 4' = 200) or m = 6 ('50 × 6' = 300). It is in Level 2, Level 3 and the check set."
+   ],
+   "change": [
+    "Fix friendly(): draw m so no other pair makes a round number: for 25 and 4, m odd and not 5 (3, 7, 9); for 50 and 2, m odd and not 5; for 5 and 2 keep 13-19 odd (5 × 14 = 70 is also easy). Add a line to MISTAKES (one pair right, another pair just as easy).",
+    "The while (m === 5) redraw drops the +10 for the 5 × 2 row (harmless today, since that m is 13-19, but it reads wrong): redraw from the same range."
+   ]
+  },
+  "g6-math/gcf7": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "which(): the third choice 'Multiply them' is never right (MISTAKES 47 / rule 12): a boy can cross it out without thinking. Make each of the three right in some draw, or swap it for a choice that is right somewhere."
+   ]
+  },
+  "g6-math/int7a": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "The big moment's rounds break the hook's own rule: the hook says a right answer is +5 and a wrong one -5, then Round 1 'a wrong answer. Lose 4', Round 2 'Win 7', Round 3 'two wrong. Lose 9'. Keep ±5 a question (e.g. lose 5, win 5, two wrong: lose 10) or drop the ±5 line from the hook. Answers in the chain are right (-4, 3, -6, -4, 6)."
+   ]
+  },
+  "g6-math/int7b": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "The picture is boys setting up chairs at a sefarim sale, but the whole lesson is a quiz with points: the hook and the big moment never touch what he sees. Order or find a quiz-night picture, or tell the story at the sale (e.g. a price drops $5 each day)."
+   ]
+  }
+ }
+}
