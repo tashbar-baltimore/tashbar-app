@@ -222,7 +222,8 @@ async function runScene(o) {
   begin({ focus, reduce: S.reduce, hooks: HOOKS, base: o.fix ? 9 : 13.5 }); R.paused = true; R.storm = stormOn ? 0.12 : 0;
   AU.play(wid, focus); AU.gold = false;
   const go = () => { R.paused = false; screen(hudHtml(), 'run'); hud(); const m = mission(); if (m) { banner(m); say(m); } nextGate(52); };
-  if (o.run && o.run.plan.meet.length) { RC.learned = o.fix ? [] : o.run.plan.meet.slice(); meet(o.run.plan.meet, go); } else go();
+  RC.met = o.run && !o.fix ? o.run.plan.meet.slice() : []; RC.wrongAll = [];   /* 2.0: "Today you freed" = only what he read right, with no miss this run */
+  if (o.run && o.run.plan.meet.length) { meet(o.run.plan.meet, go); } else go();
 }
 /* THE BIG MOMENT of a level: each world its own, rotating with the storm escape (design doc section 4) */
 const MOMENT = { W1: 'storm', W2: 'chase', W3: 'collapse', W4: 'slide', W5: 'leap', W6: 'night' }, NEED = { chase: 4 }, STYLE = { slide: 'flags', leap: 'ledges' };
@@ -243,8 +244,8 @@ function momentEnd(es) {
   if (es.kind === 'chase') chaseEnd(fin); else fin();
 }
 function mission() { const o = RC.o; if (o.place || o.daily || o.fix) return ''; const lv = D.level(RC.lid), r = rescueOf(RC.wid), n = o.run ? o.run.plan.meet.length : 0;
-  if (lv && lv.boss && !RC.focus) return r.who ? T.missionBoss.replace('{f}', r.name) : 'The Great Gate! Find ' + r.thing + '!'; return n ? T.missionNew.replace('{n}', n) : T.missionGo; }
-function stopRun() { if (RC) RC.ended = true; RC = null; AU.stop(); AU.windOff(); AU.loopsOff(); R.on = false; }
+  if (lv && lv.boss && !RC.focus) return r.who ? T.missionBoss.replace('{f}', r.name) : 'The Great Gate! Find ' + r.thing + '!'; return n ? T.missionNew.replace('{n}', n).replace('sounds', lv && lv.world === 'W1' ? (n === 1 ? 'letter' : 'letters') : n === 1 ? 'sound' : 'sounds') : T.missionGo; }
+function stopRun() { if (RC) RC.ended = true; RC = null; AU.stop(); AU.windOff(); AU.loopsOff(); R.on = false; MSG.q = []; msgDrop(); }
 /* the next gate: one wall (or a wall for each piece of a builder), set ahead of him on the path */
 function nextGate(gap) {
   if (!RC || RC.ended) return; const x = RC.pend || RC.src.next(Date.now()); RC.pend = null;
@@ -312,11 +313,12 @@ function answer(G, ok, helped, pick, w) {
     if (RC.stormOn) R.storm = Math.max(0, R.storm - 0.24 - Math.min(0.1, RC.combo * 0.01));
     if (w && w.quick && !helped && !RC.place) { RC.pts++; pop('⚡ ' + T.quick); }
     const it = D.items[G.item]; if (!RC.place && it.kind !== 'order') flyRead(it.he); if (it.clip && G.kind !== 'hear') AU.clip(it.clip);
-    if (!RC.place && G.isNew) { popHe(T.freedSound, it.kind === 'order' ? '' : it.he); if (RC.learned.indexOf(G.item) < 0) RC.learned.push(G.item); }
+    if (!RC.place && G.isNew) popHe(T.freedSound, it.kind === 'order' ? '' : it.he);
+    if (!RC.place && !helped && (G.isNew || RC.met.indexOf(G.item) >= 0) && RC.wrongAll.indexOf(G.item) < 0 && RC.learned.indexOf(G.item) < 0) RC.learned.push(G.item);
     if (!R.ride && !RC.focus && !RC.fix && !RC.place && RC.combo >= 4 && RC.combo % 4 === 0) { R.ride = true; R.rideCheer = 1.2; pop('🐪 ' + T.ride); AU.fanfare(); if (RC.stormOn) R.storm = Math.max(0, R.storm - 0.2); }
     if (!RC.focus && !RC.fix && !RC.place && RC.combo >= 3 && !RC.esc && rnd() < 0.35) RC.chestDue = true;
     praise(RC.combo); }
-  else { R.streak = 0; RC.combo = 0; if (RC.missed.indexOf(G.item) < 0 && RC.missed.length < 4) RC.missed.push(G.item);
+  else { R.streak = 0; RC.combo = 0; if (RC.wrongAll.indexOf(G.item) < 0) RC.wrongAll.push(G.item); const li = RC.learned.indexOf(G.item); if (li >= 0) RC.learned.splice(li, 1); if (RC.missed.indexOf(G.item) < 0 && RC.missed.length < 4) RC.missed.push(G.item);
     if (res && res.card && !RC.place) setTimeout(() => { if (RC && !RC.ended) howTo(res.card, G, (G.choices || []).find((c) => c.id === pick)); }, 1150); }
   save(); hud(); if (ok) { tip(''); findHide(); afterGate(ok, false); }
 }
@@ -370,7 +372,7 @@ function endRun() {
   setTimeout(() => {
     screen('<div class="m3-scr m3-end"><div class="m3-card">' + '<h2 class="m3-h">' + E(fin.daily ? T.daily + ' done!' : fin.fix ? T.fix : T.end) + '</h2>' + stars +
       (fin.fix ? '<p class="m3-line">🛠️ ' + (fin.fixed.length ? E(T.fixDone) + ' ' + fin.fixed.map((i) => he(D.items[i].kind === 'order' ? D.items[i].tiles[0] : D.items[i].he)).join(' ') + '!' : E(T.fixMore)) + '</p>' : '') +
-      (!st && !fin.fix && !fin.daily ? '<p class="m3-line">' + E(mt < its.length ? 'You met ' + mt + ' of ' + its.length + ' here! ' + T.notYet : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>' : '') +
+      (!st && !fin.fix && !fin.daily ? '<p class="m3-line">' + E(mt < its.length ? 'You have met ' + mt + ' of the ' + its.length + ' ' + (lvB.world === 'W1' ? 'letters' : 'sounds') + ' here. ' + T.notYet : 'All ' + its.length + ' met! Come back tomorrow to make them strong.') + '</p>' : '') +
       '<div class="m3-row">' + (st ? K.pill('rank', starTxt(st)) : '') + K.pill('subj', fin.daily ? T.daily : D.level(rc.lid).title) + K.pill('rank', '✨ +' + rc.pts + ' light') + K.pill('prog', '✨ ' + S.p.lt + ' in all') + (rec ? K.pill('now', T.record) : '') + (rc.best >= 2 ? K.pill('subj', 'Best streak ' + rc.best) : '') + '</div>' +
       (wdone ? '<p class="m3-line m3-unlock">🏆 ' + E(T.worldDone) + '</p><p class="m3-line m3-unlock">' + (r.who ? '<img class="m3-friend" alt="" src="' + cheerImg(r.who) + '">' : '') + E(r.who ? T.freedFriend.replace('{f}', r.name) : T.foundThing.replace('{t}', r.thing)) + '</p>' + (nextW ? '<p class="m3-line">Next: ' + E(nextW.name) + '</p>' : '') : '') +
       (campNext() && lightLeft() >= campNext().cost ? '<p class="m3-line m3-unlock">⛺ ' + E(T.campEnd) + ': ' + E(campNext().name) + '!</p>' : '') +
@@ -393,10 +395,22 @@ function hud() { const h = document.getElementById('hud'); if (!h || !RC) return
 function findShow(G) { const f = document.getElementById('find'); if (!f) return; const p = promptOf(G); f.innerHTML = '<small>' + E(G.kind === 'mean' ? 'What does it mean?' : G.kind === 'rule' ? 'Which group?' : G.kind === 'name' ? 'What does it say?' : G.kind === 'build' ? 'Build it' : 'Find the door') + '</small>' + (p.he ? '<b class="he" dir="rtl">' + E(p.he) + '</b>' : '<b>' + E(p.text) + '</b>'); f.hidden = false; }
 function findHide() { const f = document.getElementById('find'); if (f) f.hidden = true; }
 function tip(t) { const el = document.getElementById('tip'); if (!el) return; if (!t) { el.hidden = true; return; } el.textContent = t; el.hidden = false; }
-function pop(t) { const el = document.createElement('div'); el.className = 'm3-pop'; el.textContent = t; el.style.marginBottom = (UI.querySelectorAll('.m3-pop').length * 48) + 'px'; UI.appendChild(el); setTimeout(() => el.remove(), 1500); }
-function popHe(t, h) { const el = document.createElement('div'); el.className = 'm3-pop'; el.innerHTML = E(t) + (h ? ' ' + he(h) : '') + '!'; el.style.marginBottom = (UI.querySelectorAll('.m3-pop').length * 48) + 'px'; UI.appendChild(el); setTimeout(() => el.remove(), 1700); }
-function praise(n) { const el = document.getElementById('praise'); if (!el) return; el.textContent = ['', 'Yes!', 'Great!', 'On fire!', 'Amazing!', 'Unstoppable!'][Math.min(n, 5)]; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
-function banner(t, big) { const el = document.createElement('div'); el.className = 'm3-banner' + (big ? ' big' : ''); el.textContent = t; UI.appendChild(el); setTimeout(() => el.remove(), 2600); }
+/* 2.0: ONE message at a time (review 2: banners piled on the sign). A banner (an instruction) shows at once and replaces what is up,
+   and steps away once a door wall comes close; small pop-ups wait until the gate is passed, and go stale after 4 s. */
+const MSG = { q: [], cur: null, curT: 0, timer: 0 };
+function wallNear() { const f = document.getElementById('find'); return S.screen === 'run' && (!!R.wait || !!(f && !f.hidden && f.classList.contains('aside'))); }
+function msgDrop() { if (MSG.cur) { const el = MSG.cur; el.classList.add('m3-out'); setTimeout(() => el.remove(), 250); } MSG.cur = null; clearTimeout(MSG.timer); }
+function msgShow(el, ms, now) { if (now) { msgDrop(); MSG.q = MSG.q.filter((m) => m.now); } MSG.q.push({ el, ms, now, at: Date.now() }); if (MSG.q.length > 3) MSG.q.splice(0, MSG.q.length - 3); msgTick(); }
+function msgTick() { const t = Date.now();
+  if (MSG.cur && wallNear() && t - MSG.curT > (MSG.cur.classList.contains('m3-banner') ? 900 : 250)) msgDrop();
+  if (MSG.cur) return; MSG.q = MSG.q.filter((m) => t - m.at < 4000); const i = MSG.q.findIndex((m) => m.now || !wallNear()); if (i < 0) return;
+  const m = MSG.q.splice(i, 1)[0]; MSG.cur = m.el; MSG.curT = t; UI.appendChild(m.el); MSG.timer = setTimeout(() => { if (MSG.cur === m.el) { m.el.remove(); MSG.cur = null; } msgTick(); }, m.ms); }
+setInterval(msgTick, 200);
+function pop(t) { const el = document.createElement('div'); el.className = 'm3-pop'; el.textContent = t; msgShow(el, 1500); }
+function popHe(t, h) { const el = document.createElement('div'); el.className = 'm3-pop'; el.innerHTML = E(t) + (h ? ' ' + he(h) : '') + '!'; msgShow(el, 1700); }
+
+function praise(n) { const el = document.getElementById('praise'); if (!el || MSG.cur) return; el.textContent = ['', 'Yes!', 'Great!', 'On fire!', 'Amazing!', 'Unstoppable!'][Math.min(n, 5)]; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+function banner(t, big) { const el = document.createElement('div'); el.className = 'm3-banner' + (big ? ' big' : ''); el.textContent = t; msgShow(el, 2600, true); }
 function flyRead(h) { const el = document.createElement('div'); el.className = 'm3-fly he'; el.dir = 'rtl'; el.textContent = h; el.style.left = '50%'; el.style.top = '45%'; UI.appendChild(el);
   const to = document.getElementById('m3-light'), r = to && to.getBoundingClientRect(); requestAnimationFrame(() => { el.style.transform = r ? 'translate(' + (r.left + r.width / 2 - innerWidth / 2) + 'px,' + (r.top - innerHeight * 0.45) + 'px) scale(.4)' : ''; el.style.opacity = '0.2'; }); setTimeout(() => el.remove(), 800); }
 function builtShow(t) { let b = document.getElementById('built'); if (!b) { b = document.createElement('div'); b.id = 'built'; b.className = 'he'; b.dir = 'rtl'; UI.appendChild(b); } b.textContent = t; setTimeout(() => { if (RC && RC.cur && RC.cur.answered) b.remove(); }, 1800); }
