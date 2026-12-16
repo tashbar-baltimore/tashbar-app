@@ -22,7 +22,7 @@ Grade 5 (Words Book 5, her full 20-word lists, no added words): Units 1-5 (short
 ## Next
 1. Her 3 passes on Units 1-5 (edit, line edit, proofread); then the HoS's look on the panel.
 2. Grade 5 Units 6-10 built (aw/oi/ou; plurals; endings; contractions; closed syllables), all Done at 1366 and 390 with misses. Independent review 8 (correct/clear/rule/sentences/fit): ws6 3/4/3/4/4, ws7 4/4/3/3/5, ws8 4/4/5/3/5, ws9 3/3/5/5/4, ws10 5/5/5/5/5; no wrong tap or sort answers. Fixed all of it: false or missing 'Say it slowly' hints (because, enough, laughter, source, there, capitalised contractions, opened/visited/traveled), false rules (/aw/ before t; f + s), new teach screen for es after s/x/ch/sh, clearer tapSays, sentences that fit two words, cot/caught and bawl rhymes, review words now from her list (thirst, squirm, renown, diaries).
-3. Grade 5 Units 11-13 built (open syllables; vowel next to vowel; vowel team syllables), Done at 1366 and 390 with misses, 0 fails. Next: Units 14-15, then review 9 on 11-15.
+3. Grade 5 Units 11-15 built (open syllables; vowel next to vowel; vowel team syllables; consonant + le, al, el; er/or/ar endings), Done at 1366 and 390 with misses, 0 fails. Review 9 on 11-15 running. Next: Units 16-20 (/ul/ /un/; prefixes; homographs; /cher/ /zher/; -ance/-ence).
 3. Seat 1G: Snowline levels for WS.G4.U01-U05, then `HALF.map` lines.
 
 ## Decisions

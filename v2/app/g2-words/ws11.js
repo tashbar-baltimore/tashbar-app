@@ -73,7 +73,7 @@ WSU({
 ],
 [
 "nail",
-"weigh"
+"train"
 ]
 ],
 [
@@ -110,7 +110,16 @@ WSU({
 ]
 ]
 ],
-"warm": [["splash", "The duck made a big splash."], ["throne", "The king sat on his throne."]],
+"warm": [
+[
+"splash",
+"The duck made a big splash."
+],
+[
+"throne",
+"The king sat on his throne."
+]
+],
 "review": [
 [
 "scrape",
@@ -284,5 +293,6 @@ WSU({
 "pic": "/pics/core-c45-p-spell.webp",
 "alt": "A spelling bee on a stage",
 "home": "ask someone to read you the 10 words. Spell each one."
-}
+},
+"teams": "eigh|ai|ay|ey|ea"
 });

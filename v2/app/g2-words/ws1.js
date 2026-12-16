@@ -30,13 +30,13 @@ WSU({
 }
 ],
 "SENT": {
-"had": "Max ___ a cold.",
+"had": "Last week Max ___ a cold.",
 "sat": "We ___ and played a game.",
 "if": "Max must rest ___ he is sick.",
 "will": "I hope Max ___ get well.",
 "him": "Then I can play with ___ again.",
 "wag": "The dog likes to ___ its tail.",
-"has": "Dan ___ a red pen.",
+"has": "Now Dan ___ a red pen.",
 "six": "I have ___ sefarim.",
 "fix": "Can you ___ the fish tank?",
 "bad": "The milk went ___."
@@ -241,7 +241,7 @@ WSU({
 "who": "Dan",
 "pic": "/pics/core-t-workshop.webp",
 "alt": "A boy writes at his desk",
-"text": "I hadd a fun day at school. I got to help fixe the fish tank. Then Dan and I saat down. I told hime about a book. I said, \"I wil bring it. You can read it iff you like.\"",
+"text": "I hadd a fun day at school. I got to help fixe the fish tank. Then Avi and I saat down. I told hime about a book. I said, \"I wil bring it. You can read it iff you like.\"",
 "fix": [
 [
 "hadd",

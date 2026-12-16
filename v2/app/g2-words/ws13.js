@@ -72,7 +72,7 @@ WSU({
 ],
 [
 "told",
-"toe"
+"coat"
 ]
 ],
 [
@@ -109,7 +109,16 @@ WSU({
 ]
 ]
 ],
-"warm": [["high", "The bird is high."], ["wild", "A lion is wild."]],
+"warm": [
+[
+"high",
+"The bird is high."
+],
+[
+"wild",
+"A lion is wild."
+]
+],
 "review": [
 [
 "light",
@@ -287,5 +296,6 @@ WSU({
 "pic": "/pics/core-c45-p-spell.webp",
 "alt": "A spelling bee on a stage",
 "home": "ask someone to read you the 10 words. Spell each one."
-}
+},
+"teams": "oa|ow|oe"
 });

@@ -1,0 +1,707 @@
+{
+ "reviewer": "independent (did not build it)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "note": "All 15 units share one engine (v2/app/g2-words/ws-unit.js): hook + hookb, 2 warm-up spells, 3 sound-box teach screens, 4 Together items (sort, Who's right?, spell, rhyme = RHY[1]), practice ladder 3 levels x 4 = 12 items (fresh item at the same level after a miss, up to 2), proofread note (find 6 + fix 6), What went wrong? (2 steps), mixed review 4 items (2 review, 1 heart, 1 today's group), check 6 items pass 5 with set B, Done with the fixed words and a home task. Played ws3 and ws12 at 1366x768 to Done (3 stars).",
+ "lessons": {
+  "g2-words/ws1": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [
+    "ws1.js SENT.had 'Max ___ a cold.' and SENT.has 'Dan ___ a red pen.': both has and had fit each blank, and the word is not spoken first in Grade 2 sentence items (spellSent says the word only when cfg.teams is set). If an s decoy tile appears he can be marked wrong for a right answer. Fix: 'Yesterday Max ___ a cold.' and 'Today Dan ___ a red pen.'"
+   ],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)"
+   ],
+   "change": [
+    "ws1.js par.who is 'Dan', but the note says 'Then Dan and I saat down' (Dan writes about Dan) and the hook says 'Dan and I fixed the fish tank'. Fix: par.who = 'Avi' (or another boy), and say 'Avi's note'.",
+    "ws1.js sortSay 'Sort by the middle sound.' does not fit 'if' (i is the first sound). Fix: 'Sort by the vowel sound.'",
+    "ws1.js CLUE.has 'holds something' is vague (had, held). Fix: 'owns it now: Dan ___ a pen'.",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Make the hook a real fish tank scene where each right answer adds a fish to the tank (grower)"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "Real aquarium photo on the hook, then the same plain cream page of cards and tiles for 30+ screens; the fish tank never comes back except as a thumbnail."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws2": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)"
+   ],
+   "change": [
+    "ws2.js heart 'one': in mixed review the why says 'Say it slowly: o · n + silent e (it makes o say its name)', which is false for 'one'. Fix with cfg.say {one:'one: a heart word, say /wun/'} or the common heart-word fix.",
+    "ws2.js who.show 'I will ___ Yossi the way.' differs from SENT.tell; keep one sentence.",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Let the lamb grow (wool, then a bell) on each first-try right answer"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "Sheep photo, then identical tile screens; three teach screens are the same CVC pattern."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws3": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 16",
+   "wrong_answers": [],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)"
+   ],
+   "change": [
+    "ws3.js par: Sruly's own note is written about Sruly ('Sruly plns to go ...', 'He falls on the garass'). Fix: first person ('I plan ... I trip ...') or make the writer a friend (par.who 'Avi').",
+    "ws3.js hook.lines 'He has a black mask and a belt.' The picture shows no black mask; change the line to what the picture shows or order the art.",
+    "ws3.js group 'l-blend (cl, pl, lk, lt)': lk/lt at the end are taught nowhere in teach; add one line to teach2 or move milk/belt to an 'end blend' bin.",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Purim costume builder: each blend word earns a costume piece on Sruly"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A warm drawn Purim scene with boys in costumes opens it; after that the screens are plain cards and tiles with a thumbnail."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws4": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)"
+   ],
+   "change": [
+    "ws4.js heart 'done': mixed-review why says 'd · o · n + silent e (it makes o say its name)', false. Same for 'your' (y · o · u · r). Use the heart-word fix.",
+    "ws4.js SENT.cape 'The king wears a ___, not a coat.' also fits 'cap'; SENT.rake 'We ___ the leaves' also fits 'bag'. Boxes rule them out today, but once the tiles change (common change 1) they will not: 'The king wears a long ___ on his back.' / 'We ___ the leaves into a pile.'",
+    "ws4.js par.who 'Yehuda' writes advice in second person ('Do not get madd ...'), not a note about the park clean-up; tie it to the hook ('We made the park clean...').",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Cap/cape flip: tap the silent e on and off to see the word and its picture change"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "A photo of a broom and leaves, then plain tiles; no person in the opening picture."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws5": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)"
+   ],
+   "change": [
+    "ws5.js SENT.mix 'I ___ the paint colors.' also fits 'pick'. Fix: 'I ___ blue and yellow to make green.'",
+    "ws5.js heart 'says' and 'any': why splits s · a · y · s and a · n · y as if regular; use the heart-word fix.",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Paint studio: each right answer adds a brush stroke to Eli's picture"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A bright painted art studio opens it and fits the story; the middle screens are still plain tiles."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws6": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)"
+   ],
+   "change": [
+    "ws6.js heart 'have': why says 'h · a · v + silent e (it makes a say its name)', false; 'took' splits t · o · o · k. Use the heart-word fix.",
+    "ws6.js RHY[0] target 'sox' is not a word a Grade 2 boy reads (socks). Fix: target 'ox'.",
+    "ws6.js SENT.fox 'A ___ ran into the woods.' also fits 'dog'. Fix: 'A red ___ has a bushy tail.'",
+    "ws6.js: add \"builds\": \"Unit 5: short i and long i\" (only in the comment now).",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Ari's dog fetches each word he spells right"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "Dog photo opens it; then plain tiles with a thumbnail."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws7": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 3
+   },
+   "overall": 3,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)"
+   ],
+   "change": [
+    "ws7.js hook pic is a donkey (alt 'A donkey with a saddle') but the story and word are 'mule'. Order a mule or say donkey in the alt and lines.",
+    "ws7.js SENT.fuse 'Glue can ___ two pieces together.' and CLUE.fuse 'put two things together': fuse means melt together; 'fuse' is a hard word. Fix: 'Heat can ___ two pieces of metal.' and add a picture.",
+    "ws7.js heart 'their', 'look': why splits th · e · i · r and l · o · o · k; use the heart-word fix.",
+    "ws7.js par.who 'Zevi' but the note is a third-person story about a sock maker; say 'Zevi's story'. Add \"builds\" to the data.",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Load the mule: each right answer puts a sock bag on its back"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "A donkey photo that does not match 'mule', then plain tiles."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws8": {
+   "scores": {
+    "skill": 4,
+    "hook": 2,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 3,
+    "mixed": 3,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 3
+   },
+   "overall": 3,
+   "minutes": "about 16",
+   "wrong_answers": [],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)"
+   ],
+   "change": [
+    "ws8.js: hook is stars in space; the note is about the class pet mice, with the stars picture beside it. One story first to last: make the hook the class mice (cage, place, space, ice) or the note about space.",
+    "ws8.js sounds: 'range' is said 'r · a · ng · e' (n and g are two sounds here, /j/ from ge) and 'strange' alike; 'badge' is said 'b · a · d · g · e' though teach3 teaches dge as one team. Fix: add 'dge' to the default team list in ws-unit.js and cfg.say {range:'r · a · n · ge (g before e says /j/)'}.",
+    "ws8.js SENT.range 'He hit the ball out of ___.' uses a meaning Grade 2 boys do not know. Fix: 'The deer roam on the open ___.' or a stove 'range' with a picture.",
+    "ws8.js oops opts[0] '/s/ at the end after long a: write ce.' Fix wording: 'The /s/ at the end of place is spelled ce.' Add \"builds\" to the data.",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Pet-mice cage that fills with things he spells (ice, badge, space)"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "Night-sky photo opens it, then the mice note sits beside the same stars; plain tiles in the middle."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws9": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 16",
+   "wrong_answers": [],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)"
+   ],
+   "change": [
+    "ws9.js heart 'early', \"isn't\": why splits e · a · r · l · y and i · s · n · t (drops the apostrophe); use the heart-word fix.",
+    "ws9.js par fix ['Bringe','bring']: the right word in the note is 'Bring' with a capital; the fix screen asks for 'bring'. Fix: ['Bringe','Bring'] or move the word mid-sentence.",
+    "ws9.js groups mix six teams in three bins ('sh, ch or tch', 'th or wh', 'ph or ng'); the sort tests bin labels more than sounds. Consider bins by sound: /ch/ ch-tch, /sh/, /f/ ph.",
+    "Add \"builds\" to the data.",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Build the sandwich: each right answer adds a layer"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "A painted sandwich (object, no person), then plain tiles."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws10": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 3,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 3,
+    "mixed": 3,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 3
+   },
+   "overall": 3,
+   "minutes": "about 16",
+   "wrong_answers": [],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)"
+   ],
+   "change": [
+    "ws10.js warm[0] 'catch' repeats review[0] 'catch'. Fix: warm 'shape' or 'bring'.",
+    "ws10.js sounds: 'strange' is said 's · t · r · a · ng · e' (wrong: n · ge). Fix cfg.say {strange:'s · t · r · a · n · ge + the e makes a long'}.",
+    "ws10.js hookb 'Which word starts with three sounds?' (spring / sting): every word starts with three sounds (s-t-i). Fix: 'Which word starts with three consonants, s · p · r?'",
+    "ws10.js SENT.scrape 'got a ___ on my knee' and CLUE.scrape also fit 'scratch'. Fix CLUE: 'to rub off skin when you fall'; SENT: 'I ___ the mud off my boots.'",
+    "ws10.js hook: a skunk story with a daytime flowering-tree photo and no skunk. Order the scene. Add \"builds\".",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Skunk family walk: each right answer reveals the next part of the night scene"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "Pink tree photo that does not show the skunk story; plain tiles."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws11": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 2,
+    "mixed": 3,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 16",
+   "wrong_answers": [
+    "ws11.js RHY[1] ['day',['hay','stay'],['nail','weigh']]: 'weigh' rhymes with day, so a boy who taps it is marked wrong. This set is the Together rhyme every time (we4 = rhyme(1)) and can come up in practice and the check. Fix: decoy 'train' instead of 'weigh'."
+   ],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)",
+    "mistakes: the 'Say it slowly' answer after a miss splits this unit's vowel team letter by letter, the opposite of the teach screens"
+   ],
+   "change": [
+    "ws11.js has no cfg.teams, so every 'Say it slowly' after a miss splits the teams it teaches: t · r · a · i · n, h · a · y, w · e · i · g · h, s · t · e · a · k. Fix: \"teams\":\"eigh|ai|ay|ea|ey\".",
+    "ws11.js heart 'two', 'good', 'often': heart-word fix.",
+    "ws11.js SENT.sleigh 'The ___ moved over the ice.' also fits 'train'; 'The horse pulled a ___ in the snow.' Add \"builds\".",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Train cars that couple on with each long a spelling"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "Real museum steam engine photo, then plain tiles."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws12": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 3,
+    "together": 1,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 2,
+    "mixed": 3,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 16",
+   "wrong_answers": [
+    "ws12.js RHY[1] ['my',['cry','dry'],['tie','wild']]: 'tie' rhymes with my and is marked wrong (seen on screen: Together, 'Tap the words that rhyme with my'). Fix: decoy 'mind'.",
+    "ws12.js RHY[2] ['pie',['tie','lie'],['light','try']]: 'try' rhymes with pie and is marked wrong. Fix: decoy 'wild'."
+   ],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)",
+    "mistakes: the 'Say it slowly' answer after a miss splits this unit's vowel team letter by letter, the opposite of the teach screens"
+   ],
+   "change": [
+    "ws12.js teach2 and who.why 'Long i at the end of a short word? Write y.' is not true for tie, lie, high in this same list. Fix: 'At the end, y is the most common: dry, cry, try. tie, lie and high you learn by heart.'",
+    "ws12.js has no cfg.teams: why says 'l · i · g · h · t', 't · i · e'. Fix: \"teams\":\"igh|ie\".",
+    "ws12.js heart 'those' gets the silent-e line (fine), 'begin', 'apart' fine; add \"builds\".",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Climb the mountain: each right answer moves the hiker up"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "Big real mountain photo on the hook; all later screens are cards and tiles with a thumbnail (seen at 1366)."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws13": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 2,
+    "mixed": 3,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 16",
+   "wrong_answers": [
+    "ws13.js RHY[1] ['snow',['grow','show'],['told','toe']]: 'toe' rhymes with snow and is marked wrong; this is the Together rhyme every time. Fix: decoy 'coat'.",
+    "ws-unit.js sounds() with 'Joe': the regex has no capitals, so the why says 'Say it slowly: o · e. It is spelled Joe.' Fix: match on w.toLowerCase() and keep the capital (J · oe)."
+   ],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)",
+    "mistakes: the 'Say it slowly' answer after a miss splits this unit's vowel team letter by letter, the opposite of the teach screens"
+   ],
+   "change": [
+    "ws13.js has no cfg.teams: why says f · l · o · a · t, g · r · o · w, t · o · e. Fix: \"teams\":\"oa|ow|oe\".",
+    "ws13.js heart 'our', 'who', 'only': heart-word fix ('who' as wh · o teaches wh = /w/).",
+    "ws13.js hook pic is swim fins on a beach, the story is Zaidy teaching him to float; order the scene. Add \"builds\".",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Zaidy's pool: each right answer helps the boy float further"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "Photo of fins on pebbles, no person; plain tiles."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws14": {
+   "scores": {
+    "skill": 4,
+    "hook": 2,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 2,
+    "mixed": 1,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 4
+   },
+   "overall": 3,
+   "minutes": "about 16",
+   "wrong_answers": [
+    "ws14.js groups[2].tap 'ie, y, ey' leaves out 'e', but the group holds 'we'. Mixed review's sameGroup() says 'Tap every word with ie, y, ey.' and can require him to tap 'we', which has none of them. Fix: tap 'ie, y, ey or e' (or move 'we' to its own group)."
+   ],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)",
+    "mistakes: the 'Say it slowly' answer after a miss splits this unit's vowel team letter by letter, the opposite of the teach screens"
+   ],
+   "change": [
+    "ws14.js has no cfg.teams: why says b · e · e, q · u · e · e · n, th · i · e · f, k · e · y · s. Fix: \"teams\":\"ee|ea|ie|ey\".",
+    "ws14.js SENT.thief 'The ___ ran away.' also fits pony, queen, chief. Fix: 'The ___ stole a bag.'",
+    "ws14.js hook 'You can find it in a book!' is not a situation with a person; the note jumps between pony, bee, queen and clouds. Fix: one story (a boy caring for a pony, a bee, the keys).",
+    "Add \"builds\".",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "A bee that flies to a new flower on each right answer"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "Bookshelf photo with no person, then plain tiles."
+   },
+   "ready": "Needs work"
+  },
+  "g2-words/ws15": {
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 2,
+    "mixed": 2,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 2,
+    "words": 3
+   },
+   "overall": 3,
+   "minutes": "about 16",
+   "wrong_answers": [],
+   "missing": [
+    "pictures: every screen after the hook shows only a small thumbnail of the hook photo beside word cards and letter tiles; no picture teaches a word or a sound (LESSON-STAGE 'The look': a picture beside a worksheet is not enough)",
+    "check/practice: spelling items give him exactly the word's letters plus 3 random decoys (pv.js PV.tilesFor) in exactly as many boxes as letters, so 'spell it' is unscrambling: ll/ss/ck, silent e and vowel teams are given away by the tiles and box count",
+    "skill bridge: the lesson it builds on is never shown to the boy (ws-unit.js does not use cfg.builds)",
+    "mistakes: the 'Say it slowly' answer after a miss splits this unit's vowel team letter by letter, the opposite of the teach screens"
+   ],
+   "change": [
+    "ws15.js heart 'come', 'give': why says 'c · o · m + silent e (it makes o say its name)' and 'g · i · v + silent e (it makes i say its name)', both false. Heart-word fix.",
+    "ws15.js has no cfg.teams: why says f · e · w, f · u · e · l, c · u · e · s. Fix: \"teams\":\"ew|ue\".",
+    "ws15.js RHY[2] ['new',['few','mew'],['menu','unit']]: 'menu' ends in /nyoo/ and many boys will hear it rhyme with new; use decoy 'cube'.",
+    "ws15.js words: CLUE.cute 'adorable', CLUE.cues 'signals to start', RHY 'mute', 'plumes' are hard for the weakest Grade 2 reader. Fix: 'very sweet to look at', 'a sign to start', drop mute/plumes targets for 'flute', 'tube'.",
+    "ws15.js SENT.music 'What ___ do you like?' also fits menu, unit. Fix: 'We sing and play ___.' Add \"builds\".",
+    "ws-unit.js spellHear/spellSent/spellClue: pass it.tiles with the unit's competing spellings as decoys (k + ck, l + ll, a_e e, ai + ay, igh + ie + y, oa + ow + oe, ee + ea, ew + ue), and let the box count not give away the length, so he must choose the spelling, not just order letters",
+    "ws-unit.js sounds(): for heart words (cfg.heart) do not say 'Say it slowly ...' (they are the words that do not follow the rule); say 'A heart word: learn it by heart. It is spelled <b>w</b>.'",
+    "ws-unit.js hook/big screens: order one storybook scene per unit plus cut-out pictures of the hard nouns (EXTRAS style), and show the noun's picture on its clue/sentence spell items"
+   ],
+   "upgrade": [
+    "Canteen tray: each right answer puts an item on the tray"
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "A spelling pattern (ll, ck, silent e, ai/ay, igh) is a rule he must be shown once (the sound-box teach fits), then the 10 words need fast repeated practice, which a game does better than 12 more tile screens. The form fits the skill; the practice and check would gain from a spelling game."
+   },
+   "appeal": {
+    "score": 2,
+    "why": "Canteen counter photo, then plain tiles."
+   },
+   "ready": "Needs work"
+  }
+ }
+}
