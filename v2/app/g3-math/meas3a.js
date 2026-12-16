@@ -75,12 +75,12 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The corner is not floor.', true]; PV.ask(sc, I.cover(ell(3, 5, 1, 2)), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: cover three sukkah floors */
-  var FL = [['The Levy sukkah', rect(4, 5)], ['The Katz sukkah', ell(4, 5, 2, 2)], ['The shul sukkah', rect(3, 6)]], fi = 0;
+  var FL = [['The Levy sukkah', rect(4, 5)], ['The Katz sukkah', ell(4, 5, 2, 2)], ['The shul sukkah', rect(3, 6)], ['The Abergel sukkah', rect(5, 5)]], fi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Cover the floors', run: function bigRun(sc) {
     var f = FL[fi]; window.__big = { ask: true }; STAGE.item();
     var it = I.cover(f[1]); it.say = f[0] + '. Lay the mats.'; it.pay = f[0] + ': ' + it.n + ' square units!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: f[0], slip: it.n + ' square units' }); fi++; if (fi < FL.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Boys lay mats on a sukkah floor" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Three sukkahs need mats. Cover each floor.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Boys lay mats on a sukkah floor" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Four sukkahs need mats. Cover each floor.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Cover the floors', run: function (sc) {
     var it = I.bigger(); it.say = 'Which sukkah needs more mats?'; it.pay = 'Floor ' + it.n + ' needs more!';

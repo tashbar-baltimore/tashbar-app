@@ -17,9 +17,9 @@
   var LEVELS = [
     { name: 'Level 1: halves and fourths', n: 4, gen: function (k) { return [function () { return I.shade(2); }, function () { return I.equal(4); }, function () { return I.shade(4); }, function () { return I.name(R(0, 1) ? 2 : 4); }][k](); } },
     { name: 'Level 2: thirds', n: 4, gen: function (k) { return [function () { return I.shade(3); }, function () { return I.equal(3); }, function () { return I.name(3); }, function () { return I.whole(3); }][k](); } },
-    { name: 'Level 3: mixed', n: 4, gen: function (k) { return [function () { return I.name(R(2, 4)); }, I.bigger, function () { return I.whole(R(2, 4)); }, function () { return I.equal(R(2, 4)); }][k](); } }
+    { name: 'Level 3: mixed', n: 4, gen: function (k) { return [function () { return I.shade(R(2, 4), 'rect'); }, I.bigger, function () { return I.whole(R(2, 4)); }, function () { return I.equal(R(2, 4)); }][k](); } }
   ];
-  var checkSet = function () { return [I.shade(R(2, 4)), I.name(R(2, 4)), I.equal(R(3, 4)), I.whole(R(2, 4)), I.bigger(), I.name(R(2, 4))]; };
+  var checkSet = function () { return [I.shade(R(2, 4)), I.name(R(2, 4)), I.equal(R(3, 4)), I.whole(R(2, 4)), I.bigger(), I.shade(R(2, 4), 'rect')]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Fair shares', run: function (sc) {

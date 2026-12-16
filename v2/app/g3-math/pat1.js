@@ -76,12 +76,12 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the jump. Add it.', true]; PV.ask(sc, I.seq(R(1, 5), 3), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: three pushka lists, finished on the chart */
-  var LISTS = [['Eli', 5, 5], ['Yosef', 2, 4], ['Shimon', 8, 6]], li = 0;
+  var LISTS = [['Eli', 5, 5], ['Yosef', 2, 4], ['Shimon', 8, 6], ['Akiva', 9, 3]], li = 0;
   S.push({ id: 'big', sec: 'build', label: 'The pushka lists', run: function bigRun(sc) {
     var L = LISTS[li]; window.__big = { ask: true }; STAGE.item();
     var it = I.seq(L[1], L[2], 2); it.say = L[0] + ': ' + it.shown.join(', ') + '. Tap weeks 4 and 5.'; it.pay = L[0] + '\'s list is done!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: L[0], slip: '+' + L[2] + ': ' + it.shown.concat([it.n - L[2], it.n]).join(', ') }); li++; if (li < LISTS.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="A coin drops into a pushka" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Three pushka lists. Finish each one.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="A coin drops into a pushka" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Four pushka lists. Finish each one.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'The pushka lists', run: function (sc) {
     var it = I.color(9, 90); it.say = 'Color the 9s. See the stripe?'; it.pay = 'A slanted stripe of 9s!';

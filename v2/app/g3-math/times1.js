@@ -71,7 +71,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.rows(4, 5); it.pay = '4 × 5 = 20!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: set out the bake-sale trays (build each order as an array); a wrong tray shows what it holds */
-  var ORD = [[4, 5, 'rugelach'], [2, 9, 'cookies'], [10, 3, 'brownies']], oi = 0;
+  var ORD = [[4, 5, 'rugelach'], [2, 9, 'cookies'], [10, 3, 'brownies'], [1, 7, 'challah rolls']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The bake sale', run: function bigRun(sc) {
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
     var it = I.build(o[0], o[1]); it.say = 'Order ' + (oi + 1) + ': ' + o[0] + ' rows of ' + o[1] + ' ' + o[2] + '.'; it.pay = o[0] + ' × ' + o[1] + ' = ' + o[0] * o[1] + ' ' + o[2] + '!';

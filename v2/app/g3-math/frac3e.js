@@ -71,12 +71,12 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Cut first. Then shade.', true]; PV.ask(sc, I.cut(6), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: cut and serve three honey cakes */
-  var CAKES = [['The Levy table', 4, 3], ['The Katz table', 6, 5], ['The Stern table', 8, 3]], ci = 0;
+  var CAKES = [['The Levy table', 4, 3], ['The Katz table', 6, 5], ['The Stern table', 8, 3], ['The Cohen table', 3, 2]], ci = 0;
   S.push({ id: 'big', sec: 'build', label: 'Serve the cakes', run: function bigRun(sc) {
     var c = CAKES[ci]; window.__big = { ask: true }; STAGE.item();
     var it = I.cut(c[1], c[2]); it.say = c[0] + ': cut in ' + c[1] + '. Serve ' + c[2] + '.'; it.pay = c[2] + '/' + c[1] + ' served!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: c[0], slip: c[2] + '/' + c[1] + ' served' }); ci++; if (ci < CAKES.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Zaidy cuts honey cake" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Three tables want honey cake. Cut fair, then serve.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Zaidy cuts honey cake" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Four tables want honey cake. Cut fair, then serve.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Serve the cakes', run: function (sc) {
     var it = I.name(); it.say = 'What is left on Zaidy\'s plate?'; it.pay = 'Right: ' + it.n + '!';

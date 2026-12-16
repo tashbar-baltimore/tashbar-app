@@ -72,13 +72,13 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count jumps from 0.', true]; PV.ask(sc, I.place(6), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: three boys' bus stops on the route */
-  var STOPS = [['Dovi', 6, 2, 'place'], ['Eli', 6, 5, 'place'], ['Ari', 8, 5, 'shade']], si = 0;
+  var STOPS = [['Dovi', 6, 2, 'place'], ['Eli', 6, 5, 'place'], ['Ari', 8, 5, 'shade'], ['Shmuel', 4, 3, 'shade']], si = 0;
   S.push({ id: 'big', sec: 'build', label: 'The bus stops', run: function bigRun(sc) {
     var st = STOPS[si]; window.__big = { ask: true }; STAGE.item();
     var it = st[3] === 'place' ? I.place(st[1], st[2]) : I.shade(st[1], st[2]);
     it.say = st[3] === 'place' ? st[0] + ' gets off at ' + st[2] + '/' + st[1] + '. Tap it.' : st[0] + ' gets off at the dot. What fraction?'; it.pay = st[0] + ': ' + st[2] + '/' + st[1] + ' of the way!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: st[0], slip: st[2] + '/' + st[1] + ' of the way' }); si++; if (si < STOPS.length) bigRun(sc); else PV.go(); },
-      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="A road with evenly spaced bus stops" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Three boys ride the bus. Find each stop.</p></div>' });
+      { head: '<div class="guide"><img src="' + PIC.scene + '" alt="A road with evenly spaced bus stops" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Four boys ride the bus. Find each stop.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'The bus stops', run: function (sc) {
     var it = I.place(3, 2); it.say = 'Tzvi gets off at 2/3. Tap it.'; it.pay = 'Tzvi: 2/3 of the way!';
