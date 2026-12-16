@@ -916,7 +916,8 @@
         '<div class="opbtns"><button class="pk" data-op="+">+ Add</button><button class="pk" data-op="-">− Take away</button></div><div id="w"></div>');
       $$('[data-op]').forEach(function (b) { b.onclick = function () {
         if ($('#w').innerHTML) return;
-        var useAlt = it.alt && b.dataset.op === it.alt, ok = b.dataset.op === it.op || useAlt; b.classList.add(ok ? 'pick' : 'nope');   /* it.alt: a second right sign (adding up to a missing part), shown as it.altEq */
+        var useAlt = it.alt && b.dataset.op === it.alt, ok = b.dataset.op === it.op || useAlt; b.classList.add(ok ? 'pick' : 'nope');
+        if (useAlt) { it.why = it.altWhy || it.b + ' + <b>' + it.n + '</b> = ' + it.a + '.'; if (it.pay) it.pay = it.altPay || it.b + ' + ' + it.n + ' = ' + it.a + '!'; }   /* he added up: show his sentence, not the − one (FIX3 note on L1-MATH-E) */   /* it.alt: a second right sign (adding up to a missing part), shown as it.altEq */
         if (!ok) { finish(false, b.dataset.op, b, it.whyOp || it.why); return; }
         STAGE.tone([[660, .06, .08, 'sine']]);
         $('#w').innerHTML = '<div class="num" style="text-align:center">' + (useAlt ? it.altEq : it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ?') + '</div><div id="w2"></div>';

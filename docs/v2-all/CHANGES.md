@@ -128,3 +128,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Also: each picture has its own small speaker button, so hearing a word never picks it (MISTAKES 45). Waits on: Snowline Level 1 slopes (asked in the Snowline HANDOFF).
 - Level 2 Word Study, rule 11 (seat FIX1, passed FIX1-A, FIX1-B, FIX1-C-FIX): in Units 1-15 a boy now reads only spellings his unit has taught (345 untaught words swapped this morning, `decodable.py` now 0); heart words are only words that truly break the rules; false "always" rules now say "often".
 - Also: Zeidy spelled one way; Unit 15 rhymes fixed. Waits on: nothing.
+- Level 1 Math lessons 17-20 (seat 2L0, passed L1-MATH-E and L1-MATH-E-FIX): 10 more and 10 less on the hundred chart, take away tens, the equal sign (both sides the same), and story problems where he picks + or − from the clue words (a "how many did he put in?" story takes adding up too).
+- Also: after he adds up, the story shows his own sentence (9 + 7 = 16). Waits on: nothing.
