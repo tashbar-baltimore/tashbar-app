@@ -14,3 +14,6 @@ The reference was the order 11 man (world-r-adult-walk.png, world-r-adult-stand.
 | 2 | world-r-parents-stand.png | 1536 x 512 (4 frames) | The same two standing side by side: still, a breath, heads a little left, heads a little right. |
 
 When they arrive: check them, put them in `art/` (originals, webp halves of at most 1100 px wide like `world-r-adult-walk-1/-2`, catalog rows), then in `v2/app/royal/road.js` make `WK()`/`ST()` use them when `B.role==='parent'` (new `PWALK`/`PSTAND` with their [frame width, frame height, figure height, height] like `AW_H`). Until then the man walks for parents too.
+
+## Added 2026-12-16: picture 3
+- `ycb-ic-crew.png`, 1024x1024, transparent: the Canteen Crew door icon (an order-slip spike with three blank slips and a folded white apron), same style as `ycb-ic-canteen`. When it arrives: `art/originals/`, `art/pics/ycb-ic-crew.webp`, a catalog row, and change `CREW_ROOM` in `v2/app/index.html` from `ycw-ic-work` to it.
