@@ -263,6 +263,7 @@
       case 'make': return 'You made ' + ans + '.';
       case 'spell': return typeof ans === 'string' ? 'You spelled <b>' + ans + '</b>.' : '';
       case 'sort': return '';
+      case 'wbuild': return typeof ans === 'string' ? 'You built: ' + ans : '';
       case 'shade': return 'You shaded ' + ans + (ans === 1 ? ' part.' : ' parts.');
       default: return '';
     }
@@ -369,6 +370,10 @@
       out += '<path d="M110 110 L' + (110 + 100 * Math.sin(a0)) + ' ' + (110 - 100 * Math.cos(a0)) + ' A100 100 0 ' + big + ' 1 ' + (110 + 100 * Math.sin(a1)) + ' ' + (110 - 100 * Math.cos(a1)) + ' Z" fill="' + fill(i) + '" stroke="#3a2400" stroke-width="4"' + att(i) + '/>'; a0 = a1; }
     return out + '</svg>'; };
   /* letter tiles for a spelling item: the word's letters + 3 decoys (other short vowels first), shuffled */
+  /* GRAMMAR: a sentence as tokens (words and the marks . ? ! ,), and tokens back into a sentence */
+  PV.WTOK = /[A-Za-z0-9'\u2019]+|[.?!,]/g;
+  PV.wjoin = function (t) { return t.reduce(function (s, x, i) { return s + (i && !/^[.?!,]$/.test(x) ? ' ' : '') + x; }, ''); };
+  PV.shuf = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
   PV.tilesFor = function (w) {
     var t = w.split(''), V = 'aeiou'.split('').filter(function (v) { return w.indexOf(v) < 0; }), C = 'bdgmnprst'.split('').filter(function (c) { return w.indexOf(c) < 0; });
     t.push(V[Math.floor(Math.random() * V.length)]); t.push(V.filter(function (v) { return t.indexOf(v) < 0; })[0] || 'e'); t.push(C[Math.floor(Math.random() * C.length)]);
@@ -820,6 +825,21 @@
           finish(ok, place.slice(), e.currentTarget, it.why); };
       };
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="sortw" id="sow"></div>'); drawSo(); return;
+    }
+    if (it.kind === 'wbuild') {   /* GRAMMAR: build a sentence from word tiles. Tap a tile to add it to the line; tap a word in the line to take it back; Check.
+         it.n = the sentence ("Eli ran to the sukkah."); it.extra = decoy tiles (optional); it.want (filled in) = its words and marks in order; it.tiles (filled in) = shuffled tiles */
+      var wt = it.want = String(it.n).match(PV.WTOK), wtl = it.tiles = it.tiles || (function () { var t; do { t = PV.shuf(wt.concat(it.extra || [])); } while (t.length > 1 && t.join(' ') === wt.join(' ')); return t; })(), wl = [];
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div id="wbw"></div>');
+      var drawW = function () {
+        $('#wbw').innerHTML = '<p class="wbline">' + (wl.length ? wl.map(function (ti, k) { return '<button class="wbw' + (/^[.?!,]$/.test(wtl[ti]) ? ' wbp' : '') + '" data-wl="' + k + '">' + wtl[ti] + '</button>'; }).join('') : '<span class="wbph">Tap the words in order.</span>') + '</p>' +
+          '<div class="wbtiles">' + wtl.map(function (t, i) { return '<button class="wbt' + (/^[.?!,]$/.test(t) ? ' wbp' : '') + '" data-wb="' + i + '"' + (wl.indexOf(i) >= 0 ? ' disabled' : '') + '>' + t + '</button>'; }).join('') + '</div>' +
+          '<div style="text-align:right"><button class="trade" id="wbk" style="font-size:22px;padding:12px 26px">Check</button></div>';
+        $$('[data-wb]', $('#wbw')).forEach(function (b) { b.onclick = function () { wl.push(+b.dataset.wb); STAGE.tone([[520 + 30 * wl.length, .04, .07, 'sine']]); drawW(); }; });
+        $$('[data-wl]', $('#wbw')).forEach(function (b) { b.onclick = function () { wl.splice(+b.dataset.wl, 1); drawW(); }; });
+        $('#wbk').onclick = function (e) { if (!wl.length) { PV.info('Tap a word first.'); return; }
+          var got = wl.map(function (i) { return wtl[i]; }); finish(got.join(' ') === wt.join(' '), PV.wjoin(got), e.currentTarget, it.why); };
+      };
+      drawW(); return;
     }
     if (it.kind === 'pick') {   /* choose the reason: big text buttons */
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="picks">' + it.opts.map(function (o, i) { return '<button class="pk" data-c="' + i + '">' + o + '</button>'; }).join('') + '</div>');
