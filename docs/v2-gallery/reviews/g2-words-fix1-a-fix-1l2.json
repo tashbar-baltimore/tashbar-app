@@ -2,6 +2,9 @@
  "batch": "FIX1-A-FIX: REV3's points on FIX1-A (g2-words ws3, ws5, ws6)",
  "reviewer": "independent (seat 1L2, session_011aBuQqRSLkTiZtmf5vcdfs; built none of it)",
  "date": "2026-12-16",
+ "supersedes": [
+  "g2-words.json"
+ ],
  "kind": "lesson re-review",
  "how": "Read every changed line (ws3 teach 1, oops; ws5 and ws6 clues); grep for any ss rule left in ws3; ran decodable.py (Units 2-6: 0 words he reads that were not taught); played ws3, ws5, ws6 to Done at 1366 and 390 with misses: 6 OK, 0 fails.",
  "verdict": "Pass, all three",

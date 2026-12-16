@@ -125,6 +125,7 @@
     'grammar/g2-14': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.13', does: 'find the action word' },
     'grammar/g3-15': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.12', does: 'what job a word does: noun, verb or describing word' },
     'grammar/g3-16': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.13', does: 'which nouns you can touch and which name feelings or ideas' },
+    'grammar/g3-18': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.14', does: 'one or more than one: singular and plural nouns' },
     'grammar/g2-15': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.14', does: 'verbs for now: runs or run' },
     /* Level 4 grammar (seat 3L3) -> The Switch Yard's Night Express (seat 3G, 2026-12-16); g4-8 -> PL4 Spell the Plural */
     'grammar/g4-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.01', does: 'the four kinds of sentences' },

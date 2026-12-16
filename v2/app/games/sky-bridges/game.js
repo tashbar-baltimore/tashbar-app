@@ -202,17 +202,25 @@ function check(it) {
   p.innerHTML = still('think', 'I built <b>' + esc(v) + '</b>!') +
     '<div class="sk-cbtn"><button class="sk-beam sk-fits" data-c="fits"><b>It fits</b></button><button class="sk-beam sk-fixit" data-c="fix"><b>Fix it</b></button></div></div>';
   /* It fits: his choice sends the friend's length to THE JUDGE; the buttons go, and the friend's beam is laid (it lands, or falls short, or sticks out) */
-  p.querySelector('[data-c="fits"]').onclick = () => { if (!armed) return; inp = v; const sl = $('#slot'); if (sl) sl.textContent = v;
+  p.querySelector('[data-c="fits"]').onclick = () => { if (!armed) return; inp = v; it.by = nm; const sl = $('#slot'); if (sl) sl.textContent = v;
     p.innerHTML = still('think', 'Let\u2019s see!') + '</div>'; send(); };
   /* Fix it (3G re-review): the friend's beam is laid across the gap first, so he SEES it miss; then he types the right length */
   p.querySelector('[data-c="fix"]').onclick = () => { if (!armed) return; armed = false; const run = R;
     p.innerHTML = still('think', 'Look at my beam.') + '</div>'; banner('Watch ' + nm + '\u2019s beam.');
     W.look(Number(v), Number(B.judge(it.lv, it.i, v).right), res => { if (R !== run || cur !== it) return;
-      const say = res === 'short' ? 'Too short! Type the right length.' : res === 'long' ? 'Too long! Type the right length.' : 'It did fit! Type its length.';
+      /* a beam that fits, sent back to be fixed, is a wrong judgment (2L review): not right first time, no pay, the streak breaks, the fact comes back */
+      if (res === 'land') judgedWrong(it);
+      const say = res === 'short' ? 'Too short! Type the right length.' : res === 'long' ? 'Too long! Type the right length.' : 'It did fit! Next time tap It fits. Type its length.';
       panel(); armed = true; banner(say); S.speak(say); }); };
   setTimeout(() => { if (armed && cur === it) S.speak(nm + ' built ' + v + '. Does it fit?'); }, 1400);
 }
 /* the storm creeps closer while he thinks (tension, never a loss) */
+function judgedWrong(it) {
+  if (it.again) return;
+  R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; R.streak = 0; setTimeout(hud, 160);
+  R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) });
+  it.again = true; S.miss = true; S.streak = 0;   /* what he builds now is not paid and not counted as right first time */
+}
 function stormTick() { MUSIC.check(); if (!R || !armed || R.fix) return; const d = W.storm(true); W.storm(true, d - 0.16);
   if (d - 0.16 <= 2) {   /* the storm caught him: it blows a crystal away (or just shakes him) and rolls back */
     W.storm(true, 6.5); W.flash(); SFX.wind();
@@ -269,10 +277,10 @@ function miss(it, res) {
   if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* the same fact soon, then a new fact of the same level */
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
   const steps = H.steps(it), w = $('#why'); w.hidden = false; W.band = matchMedia('(max-width:700px)').matches ? 0.27 : 0.3;   /* the WHY card would hide his beam: lift the gap above it */
-  const said = 'You built ' + it.sent + '. ';
-  w.innerHTML = '<h3>' + esc(said + H.missSay(it, a, it.sent)) + '</h3><div class="sk-whypic">' + H.why(it, a) + '</div>' +
+  const said = (it.by ? it.by + ' built ' : 'You built ') + it.sent + '. ', ms = it.by ? H.missSay(it, a, it.sent).replace('Your beam was', 'It was') : H.missSay(it, a, it.sent);   /* a friend's beam he said fits: the WHY names the friend (2L review) */
+  w.innerHTML = '<h3>' + esc(said + ms) + '</h3><div class="sk-whypic">' + H.why(it, a) + '</div>' +
     '<p class="sk-rem"><b>Remember:</b> ' + esc(steps.slice(0, 2).join(' ')) + '</p>' + go('Build it right', 'gotit');
-  S.speak(said + H.missSay(it, a, it.sent) + ' Remember: ' + steps.slice(0, 2).join(' '));
+  S.speak(said + ms + ' Remember: ' + steps.slice(0, 2).join(' '));
   const run = R; let gone = false;
   $('#gotit').onclick = () => { if (gone || R !== run) return; gone = true; w.hidden = true; W.band = BAND(); fixMode(it); };
   save();

@@ -137,3 +137,7 @@ The 3 changes that matter most:
 
 ## Re-review 3 of WS-G45-FIX (REV3, 2026-12-16): Pass
 `docs/v2-gallery/reviews/g45-words-fix3-rev3.json`. The 3 wrong answers are fixed (g4 ws10: every card tried in every gap fits only its own; g4 ws15: upstairs). Small notes fixed. 14 OK, 0 fails. Left, small: g5 ws7 'eddies' is still a rhyme card for teddies; in g4 ws10 Fix the note the period after 'carefuly' wraps alone to the next line.
+
+## REV5 review of WS-G5-F (2026-12-16, `docs/v2-gallery/reviews/g5-words-f-rev5.json`)
+- ws28 Needs work. Wrong answers: (1) sensible in 'not a whole word + ible': sense is a whole word that drops its e (like lik?, lov?), so the sort's own test puts it in 'drop the e + able'. Take it out of groups (sort, hookb, taps); use possible, invisible and terrible/horrible/edible; add sensible to the teach 3 learn-by-heart line ('sense is a word, but it takes ible'). (2) Rhyme with fuse: 'use' read cold is also yoos; swap for choose, news or shoes.
+- ws27 Pass: add 'A hundred centimeters make a meter.' to the cent teach line.

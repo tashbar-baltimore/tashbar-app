@@ -141,3 +141,8 @@ X7 Powers and order (OPS.L07.03), P7 Smart order (ALG.L07.05: make 10 or 100, sp
 - A beam is a length, so every answer is a whole number above 0; the integer levels ask only facts with a positive answer (compare and order, and negative answers, stay in the lesson).
 - The friend's wrong beam (Who's right?, Check the beam) is the likely mistake: 3² + 5 built as 11 (3 × 2 + 5), 6 × 25 × 4 as 150, −3 + 10 as 13.
 - Round answers of 200 and up use planks of 100 (as times tens uses planks of 10); a long card wraps on a phone.
+
+## 2L's review fixes (`sky-bridges-2l.json`, 2026-12-16)
+1. **Wrong answer fixed:** Fix it on a friend's beam that fits is now a miss: "It did fit! Next time tap It fits.", no pay, the streak breaks, and the fact comes back later; what he then builds is not right first time. Checked on screen (M4 at 1366: friend built 16, right 16; before 1 right, 10 cents, streak 1; after 1 right, answers 1-0, 10 cents, streak 0).
+2. The WHY after a wrong It fits names the friend: "Tzvi built 8. It was too short. ..."
+3. The friend's short beam no longer shows the glowing count of the missing planks; he still works the fact.

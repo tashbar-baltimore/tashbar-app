@@ -11,19 +11,10 @@ Session: session_01Ub8m76eSfsGb8Ae9A7Pv6T from 2026-12-16 20:10 UTC (took over f
   - program.json `lesson` + `game` lines for the five codes; mk.py run.
 
 ## Next (exact)
-0. **(20:30 UTC, new holder) GRAM-G3-AB-FIX notes being fixed:** DONE: g3-5 (4) and g3-6 (1) exclamation decoys are now questions
-   ('Is the cake tall'), never a plain statement (MISTAKES 50); every 'Command or fragment?' / 'Command or exclamation?' /
-   'Sentence or fragment?' / 'Does it tell or ask?' ask is 'What is it?', and the third choice is right at least once in practice
-   and once in the check (g3-1 'Nothing: it is whole' x2, g3-3 x1, g3-4 'a question' x2, g3-5, g3-6 x2, g3-7, g3-9 'Both are whole'
-   x2 and 'a question' x2, g3-10 x2); hook points g3-1, g3-4, g3-9 as whole sentences ('Number 1 tells ...', '"In the hay" is a
-   fragment.'); g3-2 last why names both others. 18 OK, 0 fails (g3-1..7, 9, 10). DONE (21:00): all 36 two-person Who's right?
-   outside Together in g3-1..g3-15 now have a third person with a real slip (`c:`); g3-2 mixed adds 'The little white bunny hid.'
-   (Nothing: it is whole is right); g3-7 'The lantern gave off a warm light' (lantern right). Also g3-11..15 asks renamed (no two kinds) and fragment/no-predicate/question/noun-count
-   choices right once. 30 OK, 0 fails. GRAM-G3-AB-FIX2 ASKED in LANES (21:40). NEXT: while it waits, review another seat's oldest
-   unreviewed batch (never own); after it passes, batch 4 (item 2 below).
+0. GRAM-G3-AB-FIX2 **passed** (1L2, `grammar-g3-ab-fix2-1l2.json`; all fifteen, 0 wrong). Its small note done: g3-4 mixed now has 'What is missing?' with each of the three choices right once (Slid off the table. / The big wooden spoon fell.).
 1. GRAM-G3-C **passed** (2L0, `grammar-g3-c-2l0.json`); its small notes are done (g3-12 teach 3 shows two joined sentences; g3-15 'Pick where Hop sleeps', hookb 'name things'). CHANGES lines written.
-2. **Waiting: GRAM-G3-AB-FIX** (rules 12/14 re-review of passed g3-1 .. g3-10). While it waits: no new lessons; review the oldest unclaimed batch not built by 3L2 (done so far: GRAM-G2-B-FIX, L1-MATH-A, GRAM-G4-C, L1-MATH-D).
-3. **Batch 4 being built while GRAM-G3-AB-FIX2 waits (ask its review only after FIX2 passes).** DONE: g3-16 (GRAM.L03.13 concrete/abstract, Pickle the turtle story; program.json, half.js, test list, mk.py; 2 OK). g3-17 (MECH.L03.04 proper nouns, 2 OK; big steps carry from/to so Done shows the fixed lines). NEXT: g3-18 GRAM.L03.14 singular and plural, then g3-19, g3-20.
+2. (Old wait for GRAM-G3-AB-FIX: over, passed.) Reviews done for others while waiting: GRAM-G2-B-FIX, L1-MATH-A, GRAM-G4-C, L1-MATH-D, WS-G5-E.
+3. **Batch 4 (GRAM-G3-D) being built; FIX2 passed, so ask it when all five are done.** DONE: g3-16 (GRAM.L03.13 concrete/abstract, Pickle the turtle story; program.json, half.js, test list, mk.py; 2 OK). g3-17 (MECH.L03.04 proper nouns, 2 OK; big steps carry from/to so Done shows the fixed lines). g3-18 (GRAM.L03.14 singular/plural, Robot Rabbit story, 2 OK). g3-19 (GRAM.L03.15 y to ies, cupcake story, 2 OK). NEXT: g3-20 MECH.L03.05 punctuating the four kinds; then checks on g3-16..20 and ask GRAM-G3-D.
    Original plan: batch 4 (program.json after GRAM.L03.12: GRAM.L03.13 concrete and abstract nouns, MECH.L03.04 capitalizing proper nouns, GRAM.L03.14 singular and plural, GRAM.L03.15 plurals y to -ies, MECH.L03.05 punctuating the four kinds; new story from art/CATALOG.md, e.g. g2-turtle or g2-robot). Build to RULES.md 11-14 from the start: 3 choices, hook pair + point, capitals.
 4. Checks before a push (scratch tools, rebuild if gone): right choice longest in at most a third of picks; no 2-choice counted pick; teach highlights printed from PV.WTOK tokens; every pick-one build has its alt; `python3 docs/v2-all/program/focus.py`.
 

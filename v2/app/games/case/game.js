@@ -60,7 +60,7 @@ function board() {
     const pins = ls.map(l => { const st = P.lv[l.id] || {}; const can = passed(l.id) || l.id === nx.lv || (open && ls.indexOf(l) === 0) || (ls.indexOf(l) > 0 && passed(ls[ls.indexOf(l) - 1].id));
       return '<button class="cf-lvl' + (passed(l.id) ? ' ok' : '') + (l.id === nx.lv ? ' here' : '') + '" data-lv="' + l.id + '"' + (can ? '' : ' disabled') + '><span>' + esc(l.name) + '</span><i>' + (st.stars ? '★'.repeat(st.stars) : '') + '</i></button>'; }).join('');
     return '<div class="cf-place' + (done ? ' done' : '') + (here ? ' here' : '') + (open ? '' : ' shut') + '"><h3><small>' + (i + 1) + '</small>' + esc(c.name) + '</h3>' +
-      (done ? '<p class="cf-clue">📌 ' + esc(H.CLUE[c.id]) + '</p>' : '') + (open ? '<div class="cf-lvls">' + pins + '</div>' : '<p class="cf-lock">Crack ' + esc(B.chapters[i - 1].name) + ' first.</p>') +
+      (done ? '<p class="cf-clue">' + esc(H.CLUE[c.id]) + '</p>' : '') + (open ? '<div class="cf-lvls">' + pins + '</div>' : '<p class="cf-lock">Crack ' + esc(B.chapters[i - 1].name) + ' first.</p>') +
       (open && chReady(c.id) && !done ? '<button class="cf-bossbtn" data-boss="' + c.id + '">Crack the clue!</button>' : '') + '</div>';
   }).join('');
   const say = nx.done ? 'Case closed! You can play any place again.' : nx.boss ? 'Every note at ' + chName(nx.ch) + ' is read. Now crack the clue!' : 'Next: ' + chName(nx.ch) + '. ' + stop(B.level(nx.lv).name);
@@ -118,7 +118,7 @@ function next() {
   const L = B.level(it.lv), tag = again ? 'Again' : it.review ? 'Review: ' + L.name : R.boss ? L.name : '', ask = H.ask(it);
   inp = { kind: it.kind, picks: [], v: [] };
   $('#desk').innerHTML = '<div class="cf-doc"><div class="cf-dochead"><small>' + esc(tag) + '</small><span class="cf-ask">' + esc(ask) + '</span>' +
-    '<button class="cf-hear" id="hear" aria-label="Hear it again">🔊</button><button class="cf-how" id="how">How to do it</button></div>' +
+    '<button class="cf-hear" id="hear" aria-label="Hear it again"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path d="M8 18h8l11-9v30l-11-9H8z" fill="#7a2a00"/><path d="M33 16c3 2 5 5 5 8s-2 6-5 8M37 10c5 3 8 8 8 14s-3 11-8 14" stroke="#7a2a00" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button><button class="cf-how" id="how">How to do it</button></div>' +
     '<div class="cf-paper' + (it.kind === 'order' ? ' cf-letter' : '') + '" id="paper">' + paper(it) + '</div><div class="cf-tools" id="tools">' + tools(it) + '</div></div>';
   wire(it);
   $('#hear').onclick = () => S.speak(H.sayDoc(it) + '. ' + ask); $('#how').onclick = () => howTo(it);
@@ -240,7 +240,7 @@ function finish() {
     win = ok >= BOSS_PASS; if (win) P.boss[r.ch] = true;
     const closed = win && r.ch === 'c7';
     html = '<h2>' + (closed ? 'Case closed!' : win ? 'Clue found!' : 'Almost!') + '</h2>' + S.finish(win ? 3 : ok >= 7 ? 2 : 1) + '<p class="cf-res">' + ok + ' of ' + BOSS + ' right.</p>' +
-      (win ? '<div class="cf-pin"><small>Pinned to the case board</small><b>📌 ' + esc(H.CLUE[r.ch]) + '</b></div>' : '<p class="cf-res2">You need ' + BOSS_PASS + '. Try again!</p>') +
+      (win ? '<div class="cf-pin"><small>Pinned to the case board</small><b class="cf-pinned">' + esc(H.CLUE[r.ch]) + '</b></div>' : '<p class="cf-res2">You need ' + BOSS_PASS + '. Try again!</p>') +
       (closed ? '<p class="cf-res2">There was no thief. Reb Ephraim the gabbai moved the box to keep it safe, and one missing comma fooled the whole town. The box is back, full, in time for Pesach!</p>' : '');
     say = closed ? 'Case closed! There was no thief. Reb Ephraim moved the box to keep it safe. One missing comma fooled the whole town!' : win ? 'Clue found! ' + H.CLUE[r.ch] : 'Almost! Try again.';
   } else {
