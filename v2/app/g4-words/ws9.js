@@ -35,7 +35,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "morning"? Who\u2019s right?', show: '<p class="spsent">We daven Shacharis in the ___.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'moring' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'morning' } ], right: 1,
  why: 'Say it in parts: <b>morn</b> \u00b7 <b>ing</b>. Don\u2019t lose the n! <b>Morning</b>.', pay: 'Shmuli kept morn!', hint: 'Clap it: morn-ing.' },
-we3: { w: 'fort', hint: 'f, then or, then t.' },
+we3: { w: 'fort', hint: 'Spell it: f, then or, then t.' },
 par: { who: 'Avrumi', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys in the rain',
  text: 'One stormie morning we hiked to an old fourt. A gard let us in. I held a tortch. My boots were worne out. My brother and I did not argew at all.',
  fix: [['stormie', 'stormy'], ['fourt', 'fort'], ['gard', 'guard'], ['tortch', 'torch'], ['worne', 'worn'], ['argew', 'argue']] },

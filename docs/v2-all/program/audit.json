@@ -602,7 +602,9 @@
  },
  "g1-words/ws1": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g1-words-rules-fix1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -616,10 +618,9 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false
  },
  "g1-words/ws10": {
   "exceptions": [],
@@ -644,7 +645,9 @@
  },
  "g1-words/ws11": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g1-words-rules-fix1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -658,14 +661,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false
  },
  "g1-words/ws12": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g1-words-rules-fix1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -679,14 +683,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false
  },
  "g1-words/ws13": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g1-words-rules-fix1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -700,14 +705,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false
  },
  "g1-words/ws14": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g1-words-rules-fix1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -721,14 +727,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false
  },
  "g1-words/ws15": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g1-words-rules-fix1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -742,14 +749,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false
  },
  "g1-words/ws16": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g1-words-rules-fix1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -763,14 +771,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false
  },
  "g1-words/ws2": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g1-words-rules-fix1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -784,14 +793,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false
  },
  "g1-words/ws3": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g1-words-rules-fix1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -805,14 +815,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false
  },
  "g1-words/ws4": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g1-words-rules-fix1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -826,14 +837,15 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false
  },
  "g1-words/ws5": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g1-words-rules-fix1.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -847,10 +859,9 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen",
-   "independent review, no score below 3"
+   "a picture on every screen"
   ],
-  "ok": true
+  "ok": false
  },
  "g1-words/ws6": {
   "exceptions": [],

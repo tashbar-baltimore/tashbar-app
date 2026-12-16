@@ -8,17 +8,36 @@ Grammar practice sentences that are MEANT to need a capital are skipped when the
 Usage: python3 docs/v2-all/program/focus.py [--md docs/v2-all/FOCUS.md]"""
 import re, glob, os, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+def jstrings(line):
+    """(start, end, quote, body) of each quoted string on a line, escapes and // comments respected."""
+    out = []; i = 0; n = len(line)
+    while i < n:
+        c = line[i]
+        if c == '/' and line[i:i+2] == '//': break
+        if c in '\'"':
+            j = i + 1
+            while j < n and line[j] != c:
+                j += 2 if line[j] == '\\' else 1
+            if j >= n: break  # no closing quote on this line: an apostrophe in words, not a string
+            out.append((i, j + 1, c, line[i+1:j])); i = j + 1
+        else: i += 1
+    return out
 out = []; tot = collections.Counter()
 for f in sorted(glob.glob(os.path.join(ROOT, 'v2/app/g*-*/*.js')) + glob.glob(os.path.join(ROOT, 'v2/app/grammar/*.js'))):
     if re.search(r'unit\.js$|bank|data\.js$', f): continue
     s = open(f).read(); rel = os.path.relpath(f, ROOT); items = []
     hdr = s.find('*/') if s.lstrip().startswith('/*') else -1; hdrl = s[:hdr].count('\n') + 1 if hdr > 0 else 0
     for ln, line in enumerate(s.split('\n'), 1):
-        if ln <= hdrl or re.search(r'capital|fix the|needs a', line, re.I): continue  # the file's header comment is not read by a boy
-        for m in re.finditer(r"(['\"])((?:(?!\1).){8,240}?)\1", line):
+        if ln <= hdrl or re.search(r'capital|fix the|needs a', line, re.I): continue
+        if line.lstrip().startswith(('/*', '//', '* ')): continue  # a comment
+        if rel.endswith('grammar/g3-3.js') or "S('" in line: continue  # sentences he fixes (the capitals lesson; show: S('...') to fix): small on purpose  # the file's header comment is not read by a boy
+        for _a, _b, _q, body in jstrings(line):
+            if not 8 <= len(body) <= 240: continue
+            if line[:_a].rstrip().endswith(('+', '${')) or re.search(r'\+ \([^()]*[?:]\s*$', line[:_a]): continue  # the end of a joined string (n + ' is bigger.'): it does not start a sentence
+            m = type('M', (), {'group': lambda self, k, b=body: b})()
             if 'parts:' in line and re.match(r'\s*<b>[^<]{1,6}</b>\s*:', m.group(2)): continue  # a sound-box label: the letters as written (te, cru)
             t = re.sub(r'<[^>]+>', '', m.group(2)).strip()
-            if ' ' in t and re.search(r'[.!?]$', t) and re.match(r'[a-z]', t) and '___' not in t and not re.match(r'[a-z]+ ?[·=+(/]', t):
+            if ' ' in t and re.search(r'[.!?]$', t) and re.match(r'[a-z]', t) and '___' not in t and not re.match(r'[a-z]+ ?[·=+(/−×÷<>]', t):
                 items.append(f'  - line {ln}: small first letter: "{t[:90]}"'); tot['small letter'] += 1
     if 'WSU(' in s and re.search(r'hook:\s*\{', s) or '"hook"' in s:
         if 'WSU(' in s and not re.search(r'\bpair\s*:|"pair"\s*:', s):  # 'pair' alone matched 'repair'

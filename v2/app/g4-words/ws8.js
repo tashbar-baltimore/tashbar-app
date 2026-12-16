@@ -35,7 +35,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "screw"? Who\u2019s right?', show: '<p class="spsent">Turn the ___ to hold the shelf.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'screw' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'scew' } ], right: 0,
  why: 'Say all three: s \u00b7 c \u00b7 <b>r</b>. Then ew. <b>Screw</b>.', pay: 'Naftali kept the r!', hint: 'Say all three sounds at the start.' },
-we3: { w: 'splash', hint: 's, p, l, then ash.' },
+we3: { w: 'splash', hint: 'Spell it: s, p, l, then ash.' },
 par: { who: 'Chaim', pic: '/pics/brown-rushing-river.webp', alt: 'A rushing river',
  text: 'We hiked by the river. I spang up when I saw a fish. The water made a big spash. I heard an owl shreek. My backpack staps were tight. My sore throt began to throb. I tore a shed of paper to write in my notebook.',
  fix: [['spang', 'sprang'], ['spash', 'splash'], ['shreek', 'shriek'], ['staps', 'straps'], ['throt', 'throat'], ['shed', 'shred']] },

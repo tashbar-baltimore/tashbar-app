@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><link rel="stylesheet" href="../lib/fonts/andika.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quick Facts — Kindergarten Numbers</title>
@@ -12,9 +12,9 @@
 <style>
 .ui{ flex-wrap:wrap; }
 .fact{ display:flex; align-items:center; gap:6px; background:#fff; border-radius:22px; padding:8px 14px; box-shadow:0 6px 0 #E3D3BE, 0 10px 18px rgba(60,40,20,.18); }
-.fact .n{ height:clamp(58px,9vh,78px); display:flex; } .fact .n svg{ height:100%; width:auto; } .fact b{ font:900 clamp(34px,5.4vh,50px)/1 system-ui, sans-serif; color:#5A4A3A; }
+.fact .n{ height:clamp(58px,9vh,78px); display:flex; } .fact .n svg{ height:100%; width:auto; } .fact b{ font:900 clamp(34px,5.4vh,50px)/1 "Andika",system-ui, sans-serif; color:#5A4A3A; }
 .fact b.plus{ color:#22B45E; } .fact b.minus{ color:#FF6A3D; }
-.fact .slot{ width:clamp(64px,9.5vh,84px); height:clamp(64px,9.5vh,84px); border-radius:18px; border:4px dashed #C9B8A0; display:flex; align-items:center; justify-content:center; padding:6px; font:900 40px/1 system-ui, sans-serif; color:#8A7A6A; }
+.fact .slot{ width:clamp(64px,9.5vh,84px); height:clamp(64px,9.5vh,84px); border-radius:18px; border:4px dashed #C9B8A0; display:flex; align-items:center; justify-content:center; padding:6px; font:900 40px/1 "Andika",system-ui, sans-serif; color:#8A7A6A; }
 .fact .slot.full{ border-style:solid; border-color:#8AC97A; } .fact .slot svg{ height:100%; width:auto; }
 .tiles{ display:flex; gap:10px; } .tile{ width:clamp(64px,9.5vh,80px); height:clamp(64px,9.5vh,80px); border-radius:18px; background:linear-gradient(180deg,#fff,#F3F7FF); display:flex; align-items:center; justify-content:center; padding:8px;
   box-shadow:0 6px 0 #B9C7E6, 0 10px 16px rgba(30,40,90,.2); cursor:grab; touch-action:none; } .tile svg{ height:100%; width:auto; pointer-events:none; } .tile.picked{ outline:5px solid #FFC93D; transform:translateY(-6px); }

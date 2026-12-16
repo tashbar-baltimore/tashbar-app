@@ -39,7 +39,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "carried"? Who’s right?', show: '<p class="spsent">Abba ___ the heavy box.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'carried' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'carryed' } ], right: 0,
  why: 'Carry: r + y, so y to i: <b>carried</b>.', pay: 'Naftali changed y to i!', hint: 'What comes before the y?' },
-we3: { w: 'happier', hint: 'happy: change y to i, add er.' },
+we3: { w: 'happier', hint: 'Happy: change y to i, add er.' },
 par: { who: 'Tzvi Hirsch', pic: '/pics/core-c45-b2-ch8.webp', alt: 'A dog licks a boy',
  text: 'Scout found me easyly. I cryed a little, and then I laughed. The ranger carryed my pack. I tryed to stand up. Scout was the funnyest dog. I felt happyer at once.',
  fix: [['easyly', 'easily'], ['cryed', 'cried'], ['carryed', 'carried'], ['tryed', 'tried'], ['funnyest', 'funniest'], ['happyer', 'happier']] },

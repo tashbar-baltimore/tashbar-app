@@ -40,7 +40,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "golden"? Who’s right?', show: '<p class="spsent">The challah came out ___ brown.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'golden' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'goldin' } ], right: 0,
  why: 'Golden comes from gold. Made from a word: <b>en</b>.', pay: 'Shmuli used en!', hint: 'What word is it made from?' },
-we3: { w: 'lemon', hint: 'lem, then on.' },
+we3: { w: 'lemon', hint: 'Spell it: lem, then on.' },
 par: { who: 'Dovid', pic: '/pics/emperor-penguins-group.webp', alt: 'Penguins on the snow',
  text: 'My cousen and I read about the South Pole. A pengin can swim in frozin water. We ate a raisen snack. Then we pulled my wagin. I saw a robbin in a tree.',
  fix: [['cousen', 'cousin'], ['pengin', 'penguin'], ['frozin', 'frozen'], ['raisen', 'raisin'], ['wagin', 'wagon'], ['robbin', 'robin']] },

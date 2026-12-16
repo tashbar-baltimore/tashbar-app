@@ -142,14 +142,14 @@ WSU({
 "sortHint": "Silent e at the end? Then a says its name.",
 "hook": {
 "label": "Clean the park",
-"title": "We <em>made</em> the park clean!",
+"title": "Short a, long a.",
 "pic": "/pics/ws-u04-park.webp",
 "alt": "Three boys in caps rake leaves in the park",
-"lines": [
-"We put on a <b>cap</b>.",
-"We <b>made</b> a big pile of leaves.",
-"<b>Cap</b> has short a. <b>Cape</b> has long a."
-]
+"pair": [
+{"text": "He has a <b>cap</b> on.", "pic": "/pics/ws-w-cap.webp", "alt": "A boy's blue baseball cap with no logo"},
+{"text": "The king has a red <b>cape</b>.", "pic": "/pics/ws-w-cape.webp", "alt": "A king's long red velvet cape on its own, laid flat"}
+],
+"point": "<b>Cap</b> has short a. <b>Cape</b> has long a. The e at the end makes the a long."
 },
 "hookb": {
 "kind": "pick",
@@ -162,7 +162,7 @@ WSU({
 "right": 1,
 "n": "cape",
 "why": "c · <b>a</b> · p · e. The silent e makes a say its name. <b>cape</b>.",
-"pay": "cape has long a!"
+"pay": "Cape has long a!"
 },
 "teach": [
 {
@@ -199,7 +199,7 @@ WSU({
 },
 {
 "label": "ck or k_e",
-"title": "<em>back</em> or <em>bake</em>?",
+"title": "<em>Back</em> or <em>bake</em>?",
 "parts": [
 "b",
 "a",
@@ -210,7 +210,7 @@ WSU({
 "Short a. Write <b>a</b>.",
 "Short vowel, then /k/? Write <b>ck</b>. Long a? Write k + silent e: bake."
 ],
-"end": "back has ck. bake has k and a silent e."
+"end": "Back has ck. Bake has k and a silent e."
 }
 ],
 "who": {
@@ -283,13 +283,13 @@ WSU({
 "right": 0,
 "n": "silent e",
 "why": "Made says /ā/. Long a needs a silent e: <b>made</b>.",
-"pay": "made has a silent e!",
+"pay": "Made has a silent e!",
 "w": "made"
 },
 "done": {
 "say": "I can spell short a and long a!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 }
 });

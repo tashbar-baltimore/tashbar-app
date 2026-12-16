@@ -39,7 +39,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "interview"? Who’s right?', show: '<p class="spsent">The paper will ___ our principal.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'interview' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'intervew' } ], right: 0,
  why: 'inter + view. Keep view whole: <b>interview</b>.', pay: 'Eli kept view whole!', hint: 'It is inter, plus which word?' },
-we3: { w: 'sadly', hint: 'sad, then ly.' },
+we3: { w: 'sadly', hint: 'Spell it: sad, then ly.' },
 par: { who: 'Yossi', pic: '/pics/ss-hist-license-plates-highway.webp', alt: 'A boy and his father driving on a highway',
  text: 'We drove on the intrestate. Stops were infreqent. We sang happyly. My brother was not unkine to anyone. The plan stayed unchangd. My recation was a big smile.',
  fix: [['intrestate', 'interstate'], ['infreqent', 'infrequent'], ['happyly', 'happily'], ['unkine', 'unkind'], ['unchangd', 'unchanged'], ['recation', 'reaction']] },

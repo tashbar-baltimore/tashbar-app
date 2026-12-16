@@ -37,7 +37,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "fought"? Who’s right?', show: '<p class="spsent">The two kings ___ a long war.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'fawt' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'fought' } ], right: 1,
  why: '<b>Fought</b> has ough, like bought and thought.', pay: 'Naftali used ough!', hint: 'Think of bought.' },
-we3: { w: 'small', hint: 's, m, then all.' },
+we3: { w: 'small', hint: 'Spell it: s, m, then all.' },
 par: { who: 'Eli', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field',
  text: 'At the game I cawt the ball. Everyone stood in aw. My rebbi tawt us to play fair. We had a smal snack after. Then I had a bad cof. I could not stop tawking about the game.',
  fix: [['cawt', 'caught'], ['aw', 'awe'], ['tawt', 'taught'], ['smal', 'small'], ['cof', 'cough'], ['tawking', 'talking']] },

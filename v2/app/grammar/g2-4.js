@@ -10,8 +10,9 @@ GRU({
   skill: 'I can find the subject of a sentence.',
   builds: 'Lesson 1: the naming part',
   photos: [['/pics/g1-sukkah-p7.webp', 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah'], ['/pics/g1-sukkah-p4.webp', 'Abba carries a pot and talks to Eli by the sukkah'], ['/pics/g1-sukkah-p1.webp', 'Shmuli and Eli hold up a long paper chain']],
-  hook: { label: 'Who did it?', title: 'Someone carried the soup. Who?',
+  hook: { label: 'Who did it?', title: 'Who is it about?',
     pic: '/pics/g1-sukkah-p4.webp', alt: 'Abba carries a pot and talks to Eli, who stands with his arms folded',
+    pair: [{ text: '<b>Abba</b> carried the soup.' }, { text: '<b>The boys</b> ate the soup.' }], point: 'The subject tells who or what. It is the naming part.',
     lines: ['<b>Abba carried the soup.</b>', 'Who carried it? <b>Abba</b>.', 'Today: the <b>subject</b>, who or what a sentence is about.'] },
   hookb: W('Who carried the soup? Who\'s right?', '<b>Abba carried the soup.</b>', ['Dovid', 'the soup'], ['Avi', 'Abba'], 1, 'Ask: <b>who</b> carried? <b>Abba</b>. The soup did not carry anything!', { pay: 'Abba did it!' }),
   warm: [
@@ -94,5 +95,5 @@ GRU({
     W('What is the subject? Who\'s right?', '<b>The rain soaked the chairs.</b>', ['Dovid', 'the chairs'], ['Avi', 'the rain'], 1, 'What soaked them? <b>The rain</b>.')
   ],
   done: { say: 'I can find the subject of a sentence!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
-    made: 'Eli\'s story, with the subjects you added', home: 'point to a sentence in a book. Ask: who or what is it about?' }
+    made: 'Eli\'s story, with the subjects you added', home: 'Point to a sentence in a book. Ask: who or what is it about?' }
 });

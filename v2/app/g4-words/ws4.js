@@ -35,7 +35,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "height"? Who’s right?', show: '<p class="spsent">Measure the ___ of the door.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'hight' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'height' } ], right: 1,
  why: 'Height is h + eight, with long i: <b>height</b>.', pay: 'Naftali remembered eigh!', hint: 'It is spelled like eight, plus h.' },
-we3: { w: 'smile', hint: 'i, then silent e at the end.' },
+we3: { w: 'smile', hint: 'Spell it: i, then silent e at the end.' },
 par: { who: 'Avi', pic: '/pics/diamond-kite-in-sky.webp', alt: 'A kite in the sky',
  text: 'We went to clime a big hill. The sun was brite. My little brother was shi, but he held my hand. At the top we saw a wyld deer. What a site! I could not stop my smyle.',
  fix: [['clime', 'climb'], ['brite', 'bright'], ['shi', 'shy'], ['wyld', 'wild'], ['site', 'sight'], ['smyle', 'smile']] },

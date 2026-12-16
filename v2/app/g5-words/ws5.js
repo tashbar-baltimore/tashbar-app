@@ -39,7 +39,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "thirst"? Who’s right?', show: '<p class="spsent">Cold water will quench your ___.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'thurst' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'thirst' } ], right: 1,
  why: '<b>Thirst</b> has ir, like first.', pay: 'Avi used ir!', hint: 'Think of first.' },
-we3: { w: 'stern', hint: 's, t, er, n.' },
+we3: { w: 'stern', hint: 'Spell it: s, t, er, n.' },
 par: { who: 'Chaim', pic: '/pics/boat-on-tidal-flat.webp', alt: 'A boat on wet sand by the sea',
  text: 'At the beach the serf was strong. My shurt got wet. I felt a big thurst. I tried not to blirt out my wish to swim. We waited for the boat to retern. I wrote one werd in the sand.',
  fix: [['serf', 'surf'], ['shurt', 'shirt'], ['thurst', 'thirst'], ['blirt', 'blurt'], ['retern', 'return'], ['werd', 'word']] },

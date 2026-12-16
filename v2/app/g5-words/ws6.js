@@ -36,7 +36,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "scrawny"? Who’s right?', show: '<p class="spsent">The ___ kitten needed food.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'scrawny' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'scrauny' } ], right: 0,
  why: '/aw/ before n is often <b>aw</b>: <b>scrawny</b>, like dawn.', pay: 'Dovid used aw!', hint: 'Think of dawn.' },
-we3: { w: 'hoist', hint: 'h, oi, s, t.' },
+we3: { w: 'hoist', hint: 'Spell it: h, oi, s, t.' },
 par: { who: 'Avi', pic: '/pics/bean-sprout-pushing-up-from-soil.webp', alt: 'A bean sprout in soil',
  text: 'I planted a bean by the fowntain. I was cawtious with the water. Soon a shoot sprowts up. Its roots coyl in the dirt. Zeidy brot me a pot. Then I took a mowthful of water.',
  fix: [['fowntain', 'fountain'], ['cawtious', 'cautious'], ['sprowts', 'sprouts'], ['coyl', 'coil'], ['brot', 'brought'], ['mowthful', 'mouthful']] },

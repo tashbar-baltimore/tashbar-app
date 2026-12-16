@@ -94,6 +94,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Four parts, then <em>add</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your orchard rows', home: 'your family\'s shul has 12 rows of 15 seats. How many seats? Draw the four parts.' }, box);
+  G4.done(S, { say: 'Four parts, then <em>add</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your orchard rows', home: 'Your family\'s shul has 12 rows of 15 seats. How many seats? Draw the four parts.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-mul5c', skill: 'I can multiply two 2-digit numbers with the area model.', builds: 'Multiplying by 1 digit, and tens times tens', grower: { label: 'Apples picked', slots: 40 }, screens: S }); });
 })();

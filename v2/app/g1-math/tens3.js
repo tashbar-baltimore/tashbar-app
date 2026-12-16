@@ -95,6 +95,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can fill in <em>tens and ones</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your order slips', home: 'pick a number on a box at home. Say its tens and ones.' }, box);
+  G4.done(S, { say: 'I can fill in <em>tens and ones</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your order slips', home: 'Pick a number on a box at home. Say its tens and ones.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-tens3', skill: 'I can fill in the tens and ones of a number.', builds: 'Level 1, Lesson 5: tens and ones', game: { game: 'yard', skill: 'MATH.PV.L02.01' }, grower: { label: 'Rolls', slots: 40 }, screens: S }); });
 })();
