@@ -1,0 +1,142 @@
+{
+ "batch": "GRAM-G4-E-FIX (grammar g4-21 .. g4-25, re-review)",
+ "reviewer": "independent (did not build or first-review it): session_01BjE2DdVDf7Ezn57MGSHEJY, seat REV4",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "supersedes": [
+  "grammar-g4-e-3g.json"
+ ],
+ "how": "Read every point of grammar-g4-e-3g.json against the lesson data; read every owner pick, build, tap and Who is right? in g4-23 (hook, warm, together, L1-L3, big, oops, mixed, check: 40 items) and the reused owner picks in g4-24 and g4-25, and worked each answer from the sentence alone. Played all five at 1366x768 and 390x844 with misses: 10 OK, 0 fails.",
+ "lessons": {
+  "grammar/g4-21": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "Skill line now 'I can choose I, me, he or him.' (7 words)."
+   ]
+  },
+  "grammar/g4-22": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "Teach 1 has the -es step: 'Ends in s, x, ch or sh? Add -es: he fixes.' Practice He fixes / He watches now taught first."
+   ]
+  },
+  "grammar/g4-23": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "Every who-owns-it pick and build names the owner in the sentence or a note ('(his own hat)', '(the boys own the seats)', 'I lost my coat. Then I found ___ coat'), so only one word fits; all 9 items from the first review fixed. Mine/ours/theirs items are decided by 'alone at the end'. Its/it's items say what owns it. 0 wrong answers in 40 items."
+   ]
+  },
+  "grammar/g4-24": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "Reused owner pick names the owner; the their/there/they're choices leave one word right anyway."
+   ]
+  },
+  "grammar/g4-25": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "yes",
+   "wrong_answers": [],
+   "answers_checked": true,
+   "missing": [],
+   "change": [
+    "Big step 5 accepts 'The gray sky was dark.' (alt); the oops why now says 'Fast tells how he ran, not about a noun.' Reused owner picks name the owner."
+   ]
+  }
+ }
+}
