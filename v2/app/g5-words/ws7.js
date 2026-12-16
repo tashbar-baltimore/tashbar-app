@@ -9,9 +9,9 @@ say: { rattlers: 'rattler + s', fangs: 'fang + s', rodeos: 'rodeo + s (a vowel b
  countries: 'country: y to i, + es', liberties: 'liberty: y to i, + es', difficulties: 'difficulty: y to i, + es', abilities: 'ability: y to i, + es', identities: 'identity: y to i, + es', possibilities: 'possibility: y to i, + es', eddies: 'eddy: y to i, + es',
  mangoes: 'mango + es', brought: 'b · r · ough · t (ough says /aw/)', counter: 'coun · ter', coil: 'c · oi · l', clause: 'c · l · au · s · e', sprouts: 'sprout + s' },
 groups: [
- { bin: 'just s', tap: 'just s added', tapSay: 'Tap words where only s was added.', words: ['rattlers', 'fangs', 'rodeos', 'reptiles', 'surroundings', 'beliefs'] },
- { bin: 'just es', tap: 'just es added', tapSay: 'Tap words where only es was added.', words: ['potatoes', 'taxes', 'batches', 'lashes', 'losses', 'notches', 'zeroes'] },
- { bin: 'y to i, add es', tap: 'y changed to i', words: ['countries', 'liberties', 'difficulties', 'abilities', 'identities', 'possibilities', 'eddies'] }
+ { blank: 's$', bin: 'just s', tap: 'just s added', tapSay: 'Tap words where only s was added.', words: ['rattlers', 'fangs', 'rodeos', 'reptiles', 'surroundings', 'beliefs'] },
+ { blank: 'es$', bin: 'just es', tap: 'just es added', tapSay: 'Tap words where only es was added.', words: ['potatoes', 'taxes', 'batches', 'lashes', 'losses', 'notches', 'zeroes'] },
+ { blank: 'ies$', bin: 'y to i, add es', tap: 'y changed to i', words: ['countries', 'liberties', 'difficulties', 'abilities', 'identities', 'possibilities', 'eddies'] }
 ],
 SENT: {
  rattlers: 'Rattlesnakes are also called ___.', fangs: 'The snake showed its sharp ___.', rodeos: 'Cowboys ride horses at ___.', reptiles: 'Snakes and lizards are ___.', surroundings: 'Look around at your new ___.', beliefs: 'We hold our ___ strongly.',
