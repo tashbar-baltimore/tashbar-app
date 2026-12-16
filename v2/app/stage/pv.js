@@ -1281,6 +1281,7 @@
     if (it.kind === 'stretch') {   /* fill the slip ___ + ___ + ___ from worth tiles */
       var a3 = PV.hto(it.n), want = a3.map(function (d, i) { return d * [100, 10, 1][i]; }).filter(function (x) { return x; }), tiles = [];
       a3.forEach(function (d) { if (!d) return; [d, d * 10, d * 100].forEach(function (x) { if (tiles.indexOf(x) < 0) tiles.push(x); }); });
+      if (it.under) tiles = tiles.filter(function (x) { return x < it.under; });   /* Level 1: no hundreds tiles (it.under 100) */
       tiles.sort(function () { return Math.random() - .5; });
       var slot = want.map(function () { return null; });
       PV.show(sc, head + STAGE.say(it.say || ('Stretch <em>' + it.n + '</em>.')) + (it.show || '<div class="num" style="text-align:center">' + it.n + '</div>') + '<div id="w"></div>');
