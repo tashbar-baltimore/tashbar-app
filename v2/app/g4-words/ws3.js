@@ -33,7 +33,7 @@ teach: [
  { label: 'ey', title: 'Now <em>valley</em>.', parts: ['v', 'a', 'll', 'ey'], notes: ['/v/. Write <b>v</b>.', 'Short a. Write <b>a</b>.', '/l/. Write <b>ll</b>.', 'Long e at the end. Here it is <b>ey</b>.'], end: 'The ey at the end can say long e: valley, honey. (In they, ey says long a.)' }
 ],
 who: { kind: 'who', say: 'How do you spell "money"? Who’s right?', show: '<p class="spsent">Put your ___ in the tzedakah box.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'money' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'monee' } ], right: 0,
+ opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'money' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'monee' } ], right: 0, c: 'muney',
  why: 'Long e at the end of money is <b>ey</b>: <b>money</b>, like honey.', pay: 'Dovid used ey!', hint: 'It ends like honey.' },
 we3: { w: 'sleep', hint: 'Here long e in the middle is ee.' },
 par: { who: 'Chaim', pic: '/pics/bees-on-flower-pollen.webp', alt: 'Bees on a flower',

@@ -16,7 +16,7 @@ var FIX = 'Which one fixes the run-on?';
 var JW = 'Which joining word fits best?';
 var PER = 'Fix it with a period and capital.';
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
-var YNP = function (show, right, why) { return P(RO, '<b>' + show + '</b>', ['A run-on', 'A fragment', 'Written right'], right ? 2 : 0, why, { keep: true }); };
+var YNP = function (show, right, why) { return P(RO, '<b>' + show + '</b>', ['A run-on', 'A fragment', 'Written right'], right === 'f' ? 1 : right ? 2 : 0, why, { keep: true }); };
 GRU({
   id: 'gr-g4-6', code: 'GRAM.L04.06',
   skill: 'I can find a run-on sentence and fix it.',
@@ -55,7 +55,7 @@ GRU({
     YNP('The fog rolled in we could not see the shore.', 0, 'Two sentences: <b>The fog rolled in</b> and <b>we could not see the shore</b>. Nothing stops between them.'),
     F('Tap every run-on.', ['The lamp went out, we lit a candle.', 'The lamp flickered and went out.', 'Reb Shimon climbed up he fixed the lamp.', 'We waited by the window.'], ['The lamp went out, we lit a candle.', 'Reb Shimon climbed up he fixed the lamp.'], 'Run-ons: <b>The lamp went out, we lit a candle</b> (a comma alone) and <b>Reb Shimon climbed up he fixed the lamp</b>. The other two have one subject each.', { hint: 'Look for two subjects.' }),
     B('The lamp went out. We lit a candle.', PER, 'A period ends the first sentence. <b>We</b> starts the next one with a capital.', [',', 'we'], { show: S('The lamp went out, we lit a candle.'), hint: 'Which word starts the second sentence?' }),
-    W('Who fixed it right?', '<b>The bell rang it was loud.</b>', ['Nosson', 'The bell rang, it was loud.'], ['Binyamin', 'The bell rang, and it was loud.'], 1, 'A comma alone cannot join two sentences. Binyamin added <b>and</b>.', { hint: 'Is a comma alone enough?', pay: 'Binyamin fixed it!' })
+    W('Who fixed it right?', '<b>The bell rang it was loud.</b>', ['Nosson', 'The bell rang, it was loud.'], ['Binyamin', 'The bell rang, and it was loud.'], 1, 'A comma alone cannot join two sentences. Binyamin added <b>and</b>.', { c: ['Dovid', 'The bell rang it, was loud.'], hint: 'Is a comma alone enough?', pay: 'Binyamin fixed it!' })
   ],
   levels: ['Level 1: run-on or not?', 'Level 2: pick the fix', 'Level 3: fix it yourself'],
   L1: [
@@ -64,7 +64,7 @@ GRU({
     YNP('Tzvi Hirsch held the rope, Dovid tied it.', 0, 'Two sentences with only a comma between them. A comma alone is not enough.'),
     YNP('The fog was thick, but the light was bright.', 1, 'Two sentences, joined the right way: a comma and <b>but</b>.'),
     YNP('Nosson looked out the window and saw a green light far away.', 1, 'Long, but one subject, <b>Nosson</b>. Long is not the same as run-on.'),
-    YNP('It was late we went to sleep.', 0, 'Two sentences: <b>It was late</b> and <b>we went to sleep</b>.')
+    YNP('Because the fog was thick.', 'f', 'It starts with <b>because</b> and does not finish the thought. What happened? It is a fragment.')
   ],
   L2: [
     P(FIX, '<b>The rain stopped the stars came out.</b>', ['The rain stopped, the stars came out.', 'The rain stopped. The stars came out.', 'The rain. Stopped the stars came out.'], 1, 'A period after <b>stopped</b>, and a capital on <b>The</b>.'),
@@ -72,7 +72,7 @@ GRU({
     P(FIX, '<b>Captain Turner called we answered.</b>', ['Captain Turner called. we answered.', 'Captain Turner called. We answered.', 'Captain Turner called, we answered.'], 1, 'A period, and the next sentence starts with a capital: <b>We</b>.'),
     P(JW, '<b>We can stay up ___ we can go to bed.</b>', ['but', 'or', 'because'], 1, 'A choice: stay up, or go to bed. Use <b>, or</b>.'),
     P(JW, '<b>The light was far away ___ Dovid saw it.</b>', ['but', 'or', 'so'], 0, 'Far away, yet he saw it: something surprising. Use <b>, but</b>.'),
-    W('Who fixed it right?', '<b>Binyamin rang the bell the boat turned.</b>', ['Dovid', 'Binyamin rang the bell, the boat turned.'], ['Nosson', 'Binyamin rang the bell. The boat turned.'], 1, 'A comma alone is not enough. Nosson used a period and a capital.')
+    W('Who fixed it right?', '<b>Binyamin rang the bell the boat turned.</b>', ['Dovid', 'Binyamin rang the bell, the boat turned.'], ['Nosson', 'Binyamin rang the bell. The boat turned.'], 1, 'A comma alone is not enough. Nosson used a period and a capital.', { c: ['Yehuda', 'Binyamin rang. The bell the boat turned.'] })
   ],
   L3: [
     B('The waves were high. We stayed below.', PER, 'A period after <b>high</b>. <b>We</b> starts the next sentence.', ['we'], { show: S('The waves were high we stayed below.') }),
@@ -101,12 +101,12 @@ GRU({
     P('Compound or complex?', '<b>The boat turned when the bell rang.</b>', ['simple', 'compound', 'complex'], 2, '<b>When the bell rang</b> cannot stand alone. It is a <b>complex</b> sentence.')
   ],
   check: [
-    YNP('The lamp glowed we felt safe.', 0, 'Two sentences: <b>The lamp glowed</b> and <b>we felt safe</b>, with nothing between them.'),
+    YNP('When the lamp glowed.', 'f', 'It starts with <b>when</b> and does not finish the thought. What happened then? It is a fragment.'),
     YNP('Cody waved and smiled at the boys.', 1, 'One subject, <b>Cody</b>, with two verbs. One sentence.'),
     P(FIX, '<b>The tide came in the dock was wet.</b>', ['The tide came in, the dock was wet.', 'The tide came in. The dock was wet.', 'The tide. Came in the dock was wet.'], 1, 'A period after <b>in</b>, and a capital on <b>The</b>.'),
     B('The sun came up. We sailed home.', 'Fix it your way.', 'A period and a capital, or a comma and <b>and</b>. Both are right.', ['we', ',', 'and'], { show: S('The sun came up we sailed home.') }),
     B('The sea was rough, but we were safe.', 'Fix it using <b>, but</b>', 'Rough, yet safe: a comma, then <b>but</b>.', [], { show: S('The sea was rough we were safe.') }),
-    W('Who fixed it right?', '<b>Reb Shimon smiled he told a story.</b>', ['Yehuda', 'Reb Shimon smiled. He told a story.'], ['Avrumi', 'Reb Shimon smiled, he told a story.'], 0, 'Yehuda used a period and a capital. A comma alone is not enough.'),
+    W('Who fixed it right?', '<b>Reb Shimon smiled he told a story.</b>', ['Yehuda', 'Reb Shimon smiled. He told a story.'], ['Avrumi', 'Reb Shimon smiled, he told a story.'], 0, 'Yehuda used a period and a capital. A comma alone is not enough.', { c: ['Nosson', 'Reb Shimon smiled he. Told a story.'] }),
     F('Tap every run-on.', ['The gulls cried, the waves rolled.', 'The gulls circled and cried.', 'The rope was wet it slipped.', 'Dovid tied the rope tight.'], ['The gulls cried, the waves rolled.', 'The rope was wet it slipped.'], 'Run-ons: <b>The gulls cried, the waves rolled</b> (a comma alone) and <b>The rope was wet it slipped</b>.'),
     YNP('Reb Shimon read the log, and the boys listened.', 1, 'Two sentences, joined the right way: a comma and <b>and</b>.'),
     YNP('The bell rang, the boat turned.', 0, 'Two sentences with only a comma. A comma alone is not enough.'),

@@ -37,7 +37,7 @@ teach: [
  { label: 'ear', title: 'Now <em>learning</em>.', parts: ['l', 'ear', 'n', 'ing'], notes: ['/l/. Write <b>l</b>.', '/er/. Here it is <b>ear</b>.', '/n/. Write <b>n</b>.', 'Add <b>ing</b>.'], end: 'learn + ing: learning.' }
 ],
 who: { kind: 'who', say: 'How do you spell "thirst"? Who’s right?', show: '<p class="spsent">Cold water will quench your ___.</p>',
- opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'thurst' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'thirst' } ], right: 1,
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'thurst' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'thirst' } ], right: 1, c: 'therst',
  why: '<b>Thirst</b> has ir, like first.', pay: 'Avi used ir!', hint: 'Think of first.' },
 we3: { w: 'stern', hint: 'Spell it: s, t, er, n.' },
 par: { who: 'Chaim', pic: '/pics/boat-on-tidal-flat.webp', alt: 'A boat on wet sand by the sea',

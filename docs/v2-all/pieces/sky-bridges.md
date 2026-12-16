@@ -127,3 +127,28 @@ File `docs/v2-gallery/reviews/sky-bridges-2l.json`. Check the beam now shows the
 1. **Money (must):** Fix it on a beam that fits is paid as right first time: the beam lands, "It did fit! Type its length.", he types the friend's number and gets 10 cents and keeps his streak. Make it a miss (no pay, streak breaks; "It did fit! Next time tap It fits.").
 2. After It fits on a wrong beam the WHY card says "You built 8"; name the friend ("Tzvi built 8. It was too short.").
 3. Optional: the glowing hollow shows how many planks are missing, so he can count it instead of working the fact; let the beam just fall short or stick out.
+
+## Order GAMES-SKY-2 arrived (2026-12-16): the painted people, faces and title
+All 10 pictures came to the Drive art inbox (issue #1489) and are in `art/` with catalog rows. Checked against the order: boys and men only, no text, faces truly transparent. The 7 textures came with smeared edges (not seamless as ordered): the app-ready files use the clean centre, blended so they repeat with no seam (the originals are kept as they came).
+- The people (`world.js` PAINT): shirts and tzitzis in white cotton (tinted), trousers and kippahs in grey twill (tinted), the guide's coat and hat in black wool, skin, hair (light hair uses the beard texture), the guide's beard, leather shoes.
+- The faces: the painted face sheets replace the built eyes, brows, nose and mouth; the mood picks the face (boy: happy, thinking, "oh!"; guide: warm smile, eager when he points, proud when he cheers). The guide's beard now hangs below his smile.
+- The title screen shows the title painting behind the card.
+- Also: three new Grade 1 Math map rows (MATH.OPS.L02.02, .05, .06) now name their levels (S1, A3, A7), so the map check passes.
+
+## Level 6: The Cloud Citadel (chapter 8, 2026-12-16)
+2L's Level 6 Math plan asked for Sky Bridges levels ("level to come"). Six levels, 152 facts, each written out (op `ex`; the bank works out every answer from the numbers, and a worked line for the WHY card):
+X7 Powers and order (OPS.L07.03), P7 Smart order (ALG.L07.05: make 10 or 100, split a number), I7 Add and take away negatives (NUM.L07.01), I8 Times and divide negatives (NUM.L08.02), V7 Letters and roots (ALG.L07.04), Q7 Find x (ALG.L07.06). The program rows now name them.
+- A beam is a length, so every answer is a whole number above 0; the integer levels ask only facts with a positive answer (compare and order, and negative answers, stay in the lesson).
+- The friend's wrong beam (Who's right?, Check the beam) is the likely mistake: 3² + 5 built as 11 (3 × 2 + 5), 6 × 25 × 4 as 150, −3 + 10 as 13.
+- Round answers of 200 and up use planks of 100 (as times tens uses planks of 10); a long card wraps on a phone.
+
+## 2L's review fixes (`sky-bridges-2l.json`, 2026-12-16)
+1. **Wrong answer fixed:** Fix it on a friend's beam that fits is now a miss: "It did fit! Next time tap It fits.", no pay, the streak breaks, and the fact comes back later; what he then builds is not right first time. Checked on screen (M4 at 1366: friend built 16, right 16; before 1 right, 10 cents, streak 1; after 1 right, answers 1-0, 10 cents, streak 0).
+2. The WHY after a wrong It fits names the friend: "Tzvi built 8. It was too short. ..."
+3. The friend's short beam no longer shows the glowing count of the missing planks; he still works the fact.
+
+## Re-review SKY-2G2-FIX3 (REV5, session_011aBuQqi8SFUjsbP7zi7SZR, 2026-12-16): Needs work
+File `docs/v2-gallery/reviews/sky-bridges-rev5.json`. 2L's three points are fixed; Level 6's 152 facts all right (recomputed from the card text); the 10 GAMES-SKY-2 pictures pass. To fix:
+1. **RULES 12 (must):** Check the beam pays It fits on a coin flip: the friend's length is right half the time, so tapping It fits every time earns 10 cents half the time. After It fits on a right beam, make him type the length (or pay only Fix it + typed length).
+2. **Rule 15 (the HoS's note, must):** the WHY card is on screen by 700 ms and covers the gap (almost the whole screen at 390); 4-5 lines, the first repeating the second. Let the fall play first (walkers drop into the net, climb back up; a long beam tips), glowing outline of the right length, then one short line.
+3. Bring the camera closer when the boy and Reb Ezra react, so the painted faces are seen.

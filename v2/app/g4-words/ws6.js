@@ -35,7 +35,7 @@ teach: [
  { label: 'in-', title: 'Now <em>incorrect</em>.', parts: ['in', 'c', 'o', 'rr', 'e', 'c', 't'], notes: ['The prefix: <b>in</b>. It means not.', '/k/. Write <b>c</b>.', 'A quick o. Write <b>o</b>.', '/r/. Correct has <b>rr</b>.', 'Short e. Write <b>e</b>.', '/k/. Write <b>c</b>.', '/t/. Write <b>t</b>.'], end: 'in + correct: not correct. Incorrect. Keep both r\u2019s!' }
 ],
 who: { kind: 'who', say: 'How do you spell "incorrect"? Who\u2019s right?', show: '<p class="spsent">One answer was ___, so I fixed it.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'incorrect' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'incorect' } ], right: 0,
+ opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'incorrect' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'incorect' } ], right: 0, c: 'encorrect',
  why: 'Spell the prefix, then the whole base word: in + <b>correct</b>. Two r\u2019s: <b>incorrect</b>.', pay: 'Avi kept the base word whole!', hint: 'in + correct. Spell correct the usual way.' },
 we3: { w: 'unpack', hint: 'Spell it: un, then pack.' },
 par: { who: 'Yehuda', pic: '/pics/blue-front-door-yellow-house.webp', alt: 'A blue front door',

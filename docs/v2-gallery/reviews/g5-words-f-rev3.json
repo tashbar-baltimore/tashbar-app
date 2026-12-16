@@ -1,0 +1,70 @@
+{
+ "batch": "WS-G5-F re-review (g5-words ws27, ws28; seat 1L2)",
+ "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built no Word Study)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": [
+  "g5-words-f-rev5.json"
+ ],
+ "note": "Re-review of the REV5 fixes. Every wrong answer REV5 found is fixed. Played both to Done at 1366 and 390 with misses: 4 ok, 0 fail. Looked at Fix the note. Both Pass.",
+ "lessons": {
+  "g5-words/ws28": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": 20,
+   "wrong_answers": [],
+   "answers_checked": "every sort card in every pile (whole word / drop e / not a whole word; uni / bi / tri / cent), every rhyme card, the Fix the note mistakes, the 3 spellers in Who's right?, the learn-by-heart line",
+   "missing": [],
+   "change": "Sensible is out of every sort, hookb and tap group and is in the learn-by-heart line; fuse rhymes choose and news; Who's right? has a third speller (envisible).",
+   "upgrade": "Teach could show one more \"not a whole word\" example before the learn-by-heart list.",
+   "fit": "Grade 5 spelling, right size.",
+   "appeal": "Fix the note and the sorts keep him busy thinking.",
+   "ready": true
+  },
+  "g5-words/ws27": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": 20,
+   "wrong_answers": [],
+   "answers_checked": "every sort card in every pile (whole word / drop e / not a whole word; uni / bi / tri / cent), every rhyme card, the Fix the note mistakes, the 3 spellers in Who's right?, the learn-by-heart line",
+   "missing": [],
+   "change": "The centimeter line now reads \"A hundred centimeters make a meter\"; Who's right? has a third speller (binoculers).",
+   "upgrade": "None needed.",
+   "fit": "Grade 5 spelling, right size.",
+   "appeal": "Fix the note and the sorts keep him busy thinking.",
+   "ready": true
+  }
+ }
+}

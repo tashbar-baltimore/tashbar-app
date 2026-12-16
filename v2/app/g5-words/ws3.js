@@ -36,7 +36,7 @@ teach: [
  { label: 'book', title: 'Now <em>handbook</em>.', parts: ['hand', 'book'], notes: ['First word: <b>hand</b>.', 'Second word: <b>book</b>. It is oo, as in book.'], end: 'hand + book: handbook.' }
 ],
 who: { kind: 'who', say: 'How do you spell "duty"? Who’s right?', show: '<p class="spsent">It is our ___ to help others.</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'dooty' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'duty' } ], right: 1,
+ opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'dooty' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'duty' } ], right: 1, c: 'doty',
  why: 'du · ty: an open syllable. After d, u says /oo/: <b>duty</b>.', pay: 'Dovid kept it open!', hint: 'Clap it: du-ty.' },
 we3: { w: 'booth', hint: 'Spell it: b, oo, th.' },
 par: { who: 'Avi', pic: '/pics/astronaut-on-the-moon.webp', alt: 'An astronaut on the moon',

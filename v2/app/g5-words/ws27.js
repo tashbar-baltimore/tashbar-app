@@ -7,13 +7,13 @@ id: 'g5-ws27', skill: 'I can spell words with number prefixes.', builds: 'Unit 2
 say: { unicorn: 'uni + corn', uniform: 'uni + form', unison: 'uni + son', unicycle: 'uni + cycle', unify: 'uni + fy', universe: 'uni + verse', university: 'uni + ver + si + ty',
  biweekly: 'bi + week + ly', bicycle: 'bi + cycle', bisect: 'bi + sect', binoculars: 'bi + noc + u + lars',
  tripod: 'tri + pod', triplet: 'tri + plet', triple: 'tri + ple', tricycle: 'tri + cycle', triangle: 'tri + angle', trio: 'tri + o',
- centipede: 'cent + i + pede', centimeter: 'cent + i + meter', century: 'cent + ur + y',
+ centipede: 'cent + i + pede', centimeter: 'cent + i + meter (a hundred make a meter)', century: 'cent + ur + y',
  transport: 'trans + port', inspect: 'in + spect', cereal: 'cer + e + al', bilingual: 'bi + lin + gual' },
 groups: [
  { blank: '^uni', bin: 'uni: one', tap: 'uni (one)', tapSay: 'Tap the words that mean one.', words: ['unicorn', 'uniform', 'unison', 'unicycle', 'unify'] },
  { blank: '^bi', bin: 'bi: two', tap: 'bi (two)', tapSay: 'Tap the words that mean two.', words: ['biweekly', 'bicycle', 'bisect', 'binoculars'] },
  { blank: '^tri', bin: 'tri: three', tap: 'tri (three)', tapSay: 'Tap the words that mean three.', words: ['tripod', 'triplet', 'triple', 'tricycle', 'triangle', 'trio'] },
- { blank: '^cent', bin: 'cent: a hundred', tap: 'cent (a hundred)', tapSay: 'Tap the words that mean a hundred.', words: ['centipede', 'centimeter', 'century'] }
+ { blank: '^cent', bin: 'cent: a hundred', tap: 'cent (a hundred)', tapSay: 'Tap the words with cent: a hundred.', words: ['centipede', 'centimeter', 'century'] }
 ],
 SENT: {
  unicorn: 'A ___ is a horse with one horn in old stories.', uniform: 'Wear your school ___.', unison: 'We sang the song in ___.', unicycle: 'He rode a ___ with one wheel.', unify: 'A good leader can ___ the class.',
@@ -37,10 +37,10 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'bi', title: 'Watch me spell <em>bicycle</em>.', parts: ['bi', 'cycle'], notes: ['Prefix: <b>bi</b>, two. Spell it b, i.', 'Then <b>cycle</b>: c, y, c, l, e.'], end: 'bi + cycle: bicycle. Two wheels.' },
  { label: 'tri', title: 'Now <em>triangle</em>.', parts: ['tri', 'angle'], notes: ['Prefix: <b>tri</b>, three.', 'Then <b>angle</b>, a corner.'], end: 'tri + angle: triangle. Three corners.' },
- { label: 'cent', title: 'Now <em>century</em>.', parts: ['cent', 'ury'], notes: ['Prefix: <b>cent</b>, a hundred. Write c, not s!', 'Then <b>ury</b>.'], end: 'cent + ury: century. A hundred years.' }
+ { label: 'cent', title: 'Now <em>century</em>.', parts: ['cent', 'ury'], notes: ['Prefix: <b>cent</b>, a hundred. Write c, not s!', 'Then <b>ury</b>.'], end: 'cent + ury: century. A hundred years. A hundred centimeters make a meter.' }
 ],
 who: { kind: 'who', say: 'How do you spell "binoculars"? Who’s right?', show: '<p class="spsent">Zeidy looked at the birds with ___.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'bynoculars' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'binoculars' } ], right: 1,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'bynoculars' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'binoculars' } ], right: 1, c: 'binoculers',
  why: 'The prefix bi means two: two eyes, <b>binoculars</b>.', pay: 'Dovid spelled bi!', hint: 'Two eyepieces: which prefix?' },
 we3: { w: 'tricycle', hint: 'It is tri, then cycle.' },
 par: { who: 'Yehuda', pic: '/pics/old-binoculars-on-books.webp', alt: 'Old binoculars resting on a stack of books',

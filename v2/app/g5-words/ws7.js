@@ -21,7 +21,7 @@ SENT: {
  countries: 'Many ___ have their own flag.', liberties: 'The Bill of Rights protects our ___.', difficulties: 'He worked hard through his ___.', abilities: 'Reading and drawing are two of his ___.', identities: 'The spies hid their real ___.', possibilities: 'There are many ___ for what to do on the trip.', eddies: 'Leaves spun in the ___ of the stream.'
 },
 CLUE: { eddies: 'small whirlpools in water', liberties: 'freedoms', identities: 'who people really are', rattlers: 'rattlesnakes', notches: 'small V-shaped cuts', surroundings: 'everything around you', possibilities: 'things that could happen' },
-RHY: [ ['bangs', ['fangs', 'hangs'], ['bins', 'taxes']], ['fixes', ['mixes', 'sixes'], ['faxes', 'beliefs']], ['matches', ['batches', 'patches'], ['matters', 'stories']], ['bosses', ['losses', 'tosses'], ['bases', 'rodeos']], ['teddies', ['eddies', 'steadies'], ['reeds', 'fangs']] ],
+RHY: [ ['bangs', ['fangs', 'hangs'], ['bins', 'taxes']], ['fixes', ['mixes', 'sixes'], ['faxes', 'beliefs']], ['matches', ['batches', 'patches'], ['matters', 'stories']], ['bosses', ['losses', 'tosses'], ['bases', 'rodeos']] ],
 warm: [ ['brought', 'Zeidy brought a gift.'], ['sprouts', 'A shoot sprouts.'] ],
 review: [ ['counter', 'Put it on the counter.'], ['mangoes', 'We bought ripe mangoes.'] ],
 heart: [ ['children', 'The children sang.'], ['feet', 'My feet are cold.'], ['geese', 'Geese flew south.'] ],
@@ -38,7 +38,7 @@ teach: [
  { label: 'ies', title: 'Now <em>possibilities</em>.', parts: ['possibilit', 'i', 'es'], notes: ['One: <b>possibility</b>. A consonant, t, before the y.', 'Change y to <b>i</b>.', 'Add <b>es</b>.'], end: 'Possibility → possibilities.' }
 ],
 who: { kind: 'who', say: 'How do you spell "losses"? Who’s right?', show: '<p class="spsent">The team had two wins and three ___.</p>',
- opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'losses' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'loss’s' } ], right: 0,
+ opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'losses' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'loss’s' } ], right: 0, c: 'losess',
  why: 'Loss ends in s, so add es: <b>losses</b>. No ’ in a plural!', pay: 'Chaim added es!', hint: 'Does a plural use ’?' },
 we3: { w: 'taxes', hint: 'Tax ends in x, so add es.' },
 par: { who: 'Mendy', pic: '/pics/potato-kugel-in-oven.webp', alt: 'Potato kugel in the oven',

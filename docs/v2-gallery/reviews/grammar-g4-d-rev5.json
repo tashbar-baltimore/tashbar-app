@@ -1,0 +1,142 @@
+{
+ "batch": "GRAM-G4-D (grammar g4-16 .. g4-20, Level 4 Lessons 16-20, Book B5 The Lighthouse; seat 3L3)",
+ "reviewer": "independent (seat REV5, session_011aBuQqi8SFUjsbP7zi7SZR; built no grammar)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read all five data files line by line; put every pick choice and every build's extra tile into its sentence to look for a second right answer (MISTAKES 4, 36, 44); tried every rule against common breakers; counted every teach highlight against the real token list (PV.WTOK, node). Played all five to Done at 1366 (all right, 3 stars) and 390 with misses: 10 OK, 0 fails. Looked at the openings, the teach screens of g4-19 and g4-20 and practice at 1366.",
+ "lessons": {
+  "grammar/g4-16": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 2,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 1,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": false,
+   "wrong_answers": [
+    "Check: 'Next week, we ___ the lighthouse.' choices will be visiting / were visiting / are visiting: 'Next week, we are visiting the lighthouse.' is right English too (are + -ing for a plan).",
+    "Mixed: 'Tomorrow, the boat ___ the dock.' will leave / left / leaves: 'Tomorrow, the boat leaves the dock.' is right too.",
+    "Level 3 build 3: '(Tomorrow) we ___ home. (sail)' with the extra tile 'are': 'Tomorrow we are sailing home.' is right English and shows it going on, but is marked wrong."
+   ],
+   "false_rule": "Teach 1 and the sort say 'am, is, are + -ing: it is going on now'. With a time word it is a plan for later (We are sailing tomorrow; I am leaving next week): five common breakers. Say 'most of the time', or keep every time word that points later out of the am/is/are items.",
+   "answers": "Every other item has one right answer: taps (are crashing, will be watching, three words), the now/before/later sorts and picks (each of the three is right at least once), Who's right? with a third person, the night log (blow, was, were), oops.",
+   "change": [
+    "Drop 'are visiting' from the Next week pick (use 'is visiting' or 'visit'), 'leaves' from the Tomorrow pick (use 'leave'), and the 'are' tile from the Tomorrow build (use 'is').",
+    "Teach 1 end: 'Am, is or are with an -ing verb: most of the time it is going on now.'",
+    "Big step 1: 'The wind is blow hard' can also be fixed by tapping 'is' (The wind blows hard); make the line 'The wind is blow hard right now.' or accept 'is' too."
+   ]
+  },
+  "grammar/g4-17": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Every link / helps / action item has one answer (the test 'an -ing verb after it?' holds for every sentence used; no -ing describing words like boring appear). Teach highlights counted with the period token (teach 3 [6, 7] = were eating). Big step 5 lists 'orange' in alt.",
+   "change": [
+    "Upgrade: one day show a word like 'boring' (The trip was boring.) so the -ing test does not become 'any -ing word means it helps'."
+   ]
+  },
+  "grammar/g4-18": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Every past form right; every wrong form made up and not rude when read aloud; the find-the-changers sets each have 3 changers and 2 that add -ed; big step 5 'took' is in alt. Teach 2 highlights count the comma (caught = 6).",
+   "change": []
+  },
+  "grammar/g4-19": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Every 'which helper fits' gives its reason in the sentence (a rule, he is strong, we are not sure), so only one helper fits; meaning picks use all four meanings; no can-for-leave item.",
+   "change": [
+    "Teach highlights counted from PV.WTOK, where every . , ? ! is its own token (MISTAKES 46). Teach 3 'You may ring the bell. It may rain.': step 2 'May rain' lights [6, 7] = 'It may'; use [7, 8].",
+    "The meaning choices say 'He is able to.' / 'He has to.' for 'The boys must stay inside' and 'We must close the hatch'. Say 'Able to.' / 'Has to.' / 'Allowed to.' / 'Might happen.'"
+   ]
+  },
+  "grammar/g4-20": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 2,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": false,
+   "wrong_answers": [],
+   "answers": "Every pronoun answer is right; each 'who does it stand for' names one boy or man; the fix-the-log taps (they, them, it) and the oops are right.",
+   "change": [
+    "Teach highlights counted from PV.WTOK, where every . , ? ! is its own token (MISTAKES 46). All three teach screens light the wrong words: teach 1 'Him takes his place' lights [7] = thanked (him is 8); teach 2 [1, 5] lights boys and the period (they is 6) and [3, 4, 7] lights 'read' (them is 8); teach 3 'It takes its place' lights [4] = the period (It is 5). Print each step's words from the real token list before you push.",
+    "Who or what does it stand for?: many decoys are not in the sentence (The stairs, The deep sea, The big boat, The old boat, The sea), so it is a two-way pick by looks (rule 7, 12). Use nouns from the sentence or the one before.",
+    "Oops fix: 'Nosson and Cody ran. Nosson fell.' uses the same tiles and is right; add it to alt."
+   ]
+  }
+ }
+}

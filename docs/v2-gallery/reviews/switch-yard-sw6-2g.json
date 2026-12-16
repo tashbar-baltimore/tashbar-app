@@ -1,0 +1,29 @@
+{
+ "id": "SW-6 (The Switch Yard 2.0, batch 3: W17, IS2, HH2, Y3, AG4)",
+ "reviewer": "independent (did not build it): session_019CjfB7FC4t9sERLeSCE38f, seat 2G",
+ "date": "2026-12-16",
+ "kind": "game",
+ "files": ["v2/app/games/switch-yard/bank.js", "v2/app/games/switch-yard/game.js", "v2/tests/switch-yard.js"],
+ "verdict": "Pass for W17, IS2, Y3, AG4; HH2 Needs work for one false why (no wrong car)",
+ "scores": {"look": 4, "correctness": 4, "excitement": 4, "fun": 4, "feel": 4},
+ "lines": {
+  "W17": {"verdict": "Pass", "note": "20 cars right: every key is the plain verb after will, every decoy has -s or -ed."},
+  "IS2": {"verdict": "Pass", "note": "20 cars right: one/now is, more than one/now are, before was/were; 'now', 'yesterday', 'last night' decide every is/was pair; teeth, twins, two joined by and all plural."},
+  "HH2": {"verdict": "Needs work (one false why)", "note": "20 cars right. But the WHY on 'I _ a new pen.' says 'I always takes have.' and on 'You _ a kind smile.' 'You always takes have.', while the same line has 'Yesterday I _ fun.' = had. Say 'I takes have, not has.' and 'You takes have, not has.' (RULES 1: every rule taught is true)."},
+  "Y3": {"verdict": "Pass", "note": "20 cars right, 10 consonant + y (ies), 10 vowel + y (s); no names, no -ie words; the decoys are the real mistakes (bunnys, monkies)."},
+  "AG4": {"verdict": "Pass", "note": "20 cars right: one adds -s/-es/-ies, more than one, I, you, we, they and two joined by and take none, crew/family/team are one group."}
+ },
+ "wrong": [],
+ "checked": [
+  "Read all 100 cars (bank.js lines 1024-1133) and worked each blank against both words: one fits, the other does not, in every car.",
+  "Rule 12: all five lines are op 'pick' (PAIR), so they play as cuts of 4-5 cars ('Tap every car where the word fits.'; Y3 'Tap every car where the yellow word is spelled right.'), 2 or 3 right, the cut counts only when every car is right.",
+  "Rule 11: Level 2 lines use Level 2 words (sukkah, twins, icy are spoken-known); Level 3-4 words in Y3, AG4.",
+  "node v2/tests/switch-yard.js: 18 ok, 0 fails (W17, Y3, AG4 played at 390 with a miss; G6 random taps at CPU 4x)."
+ ],
+ "change": [
+  "HH2: 'I always takes have.' and 'You always takes have.' are false next to 'Yesterday I had fun.': say 'I takes have, not has.' / 'You takes have, not has.'",
+  "Small: the Y3 WHY lines are three sentences (about 20 words) after a miss; RULES 15 asks for one short line: 'Bunny: n, not a vowel. y to i, add es: bunnies.'",
+  "Small: the test plays W17, Y3, AG4 at 390 but not IS2 and HH2; add them to the 390 loop (same op, so low risk)."
+ ],
+ "not_checked": ["Sound; a real Chromebook G6."]
+}

@@ -33,7 +33,7 @@ teach: [
  { label: 'wh, th', title: 'Now <em>width</em>.', parts: ['w', 'i', 'd', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short i. Write <b>i</b>.', '/d/. Write <b>d</b>. Don\u2019t skip it!', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'Spell it w, i, d, th: width. Don\u2019t skip the d!' }
 ],
 who: { kind: 'who', say: 'How do you spell "pitcher"? Who\u2019s right?', show: '<p class="spsent">Ima filled the ___ with juice.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'picher' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'pitcher' } ], right: 1,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'picher' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'pitcher' } ], right: 1, c: 'pitchur',
  why: 'Short i, then /ch/: <b>tch</b>. <b>Pitcher</b>.', pay: 'Eli used tch!', hint: 'Is the vowel before /ch/ short?' },
 we3: { w: 'choose', hint: 'Spell it: ch, then oo, then s and silent e.' },
 par: { who: 'Mendy', pic: '/pics/core-math-meas0404-today.webp', alt: 'A boy kneads challah dough',

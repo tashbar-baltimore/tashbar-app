@@ -36,7 +36,7 @@ teach: [
  { label: 'mb', title: 'Now <em>thumbs</em>.', parts: ['th', 'u', 'mb', 's'], notes: ['/th/. Write <b>th</b>.', 'Short u. Write <b>u</b>.', '/m/. Here it is <b>mb</b>. The b is silent.', 'More than one. Write <b>s</b>.'], end: 'th · u · mb · s: thumbs.' }
 ],
 who: { kind: 'who', say: 'How do you spell "answer"? Who’s right?', show: '<p class="spsent">Raise your hand to ___.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'anser' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'answer' } ], right: 1,
+ opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'anser' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'answer' } ], right: 1, c: 'answor',
  why: '<b>Answer</b> has a silent w after s.', pay: 'Chaim kept the silent w!', hint: 'One letter is silent. Which one?' },
 we3: { w: 'wrist', hint: 'Silent w, then r, i, s, t.' },
 par: { who: 'Shmuli', pic: '/pics/g1-barn-p6.webp', alt: 'Two boys in the hay by a goat',

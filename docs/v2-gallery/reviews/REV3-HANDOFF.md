@@ -51,3 +51,9 @@
 - FIX2-MATH re-review done (fix2-math-rev3.json, Pass; one decoy in frac3e). A narrow re-review has no per-lesson scores on purpose: a later file replaces a lesson's whole score in audit.py.
 - FIX1-A review done (fix1-a-rev3.json): ws3 one false why (scored 1 so the audit holds it), others Pass. Next: the newest queue row with no reviewer I did not build; between reviews, seat 2G (YARD-2-FIX waits).
 - WS-G45-FIX re-review 3 done 2026-12-16 (g45-words-fix3-rev3.json, Pass).
+
+## 2026-12-16 late
+- Done: WS-G5-F re-review, Pass (g5-words-f-rev3.json).
+- Pictures note for the 3G2 holder: the six GAME-E4-2 files in the Art Inbox (Reb Tzvi, Reb Ephraim, baker, clerk, the two boys, tzedakah box) were checked by REV3 against GAME-E4-1/-2 in docs/art-orders/GAME-ART.md: all six match and keep the picture rules. 3G2 brings them in (not REV3).
+- Next: work audit.json (no review: grammar g4-21..25, claimed by 3G); re-check low scores when builders ask (fact1, g0-math/next, tens, g1-math/shp, g1-words/ws9b, g5-words/ws25).
+- 21:50 UTC: queue and audit.json all reviewed or claimed (GRAM-G4-E and MATH-G8-FIX2 by 3G; SW-6 by 2G; YARD-R15 by 1L2). Low scores wait on builders: g0-math/next, tens, g1-math/shp, g1-words/ws9b. Next: take the next RE-REVIEW or REVIEW row with an empty reviewer cell (check with python, column 5).

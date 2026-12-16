@@ -27,7 +27,7 @@ GRU({
     pic: '/pics/core-c45-b4-ch3-microfilm.webp', alt: 'The boys read a 1904 newspaper on microfilm',
     pair: [{ text: 'The boys <b>turned</b> the knob.' }, { text: 'Yehuda <b>wondered</b> about the fire.' }], point: 'Both words tell what they do. Some actions happen inside.',
     lines: ['The boys <b>turned</b> the knob. They <b>read</b> the old news.', 'Yehuda <b>wondered</b> about the fire.', 'Today: find the words that tell what they <b>do</b>.'] },
-  hookb: P('Which word fits?', '<b>Zeidy found three ___.</b>', ['map\'s', 'maps', 'maps\''], 1, 'The maps own nothing: <b>maps</b>, no mark.', { pay: 'Maps!' }),
+  hookb: P('What did Yehuda do?', '<b>Yehuda wondered about the fire.</b>', ['Yehuda', 'wondered', 'fire'], 1, 'He did it in his mind: <b>wondered</b>. That is an action too.', { pay: 'Wondered!' }),
   warm: [
     P('Which part tells what he did?', '<b>Yehuda opened the box.</b>', ['Yehuda', 'opened the box', 'the box'], 1, 'The predicate tells what he did: <b>opened the box</b>.'),
     P('Which word fits?', '<b>The ___ notes were neat.</b> (one boy)', ['boys', 'boy\'s', 'boys\''], 1, 'One owner: <b>boy\'s</b>.')
@@ -47,7 +47,7 @@ GRU({
     T('Avrumi rolled the map and studied it.', ['rolled', 'studied'], TAPV, 'What did Avrumi do? He <b>rolled</b> and <b>studied</b>.', { hint: 'What did Avrumi do? Two things.' }),
     P(WAV, '<b>Nosson wondered about the newspaper.</b>', ['Nosson', 'wondered', 'newspaper'], 1, 'He did it in his mind: <b>wondered</b>.', { hint: 'What did Nosson do?' }),
     So(SEE, B3, [['climbed', 0], ['remembered', 1], ['attic', 2], ['knew', 1]], 'You can see: <b>climbed</b>. Inside: <b>remembered, knew</b>. A thing: <b>attic</b>.', { hint: 'Can you see it? Is it a thing?' }),
-    W('Who is right?', '<b>We tape the key under the box.</b>', ['Binyamin', 'Tape is a verb here.'], ['Tzvi Hirsch', 'Tape is a thing here.'], 0, 'We <b>tape</b> it: it is what we do. A verb.', { pay: 'Binyamin got it!' })
+    W('Who is right?', '<b>We tape the key under the box.</b>', ['Binyamin', 'Tape is a verb here.'], ['Tzvi Hirsch', 'Tape is a thing here.'], 0, 'We <b>tape</b> it: it is what we do. A verb.', { c: ['Nosson', 'Tape is a name here.'], pay: 'Binyamin got it!' })
   ],
   levels: ['Level 1: find the action', 'Level 2: what kind of word?', 'Level 3: use a strong verb'],
   L1: [
@@ -86,7 +86,7 @@ GRU({
   oops: { who: 'Dovid', say: 'Dovid wrote this. What went wrong?', wrote: 'Dovid wrote: <b>In "Yehuda held the photo," the verb is photo.</b>',
     opts: ['Photo is a thing. The verb is held.', 'Yehuda is the verb.', 'Nothing is wrong with it.'], right: 0,
     why: 'A photo is a thing. What did Yehuda do? He <b>held</b> it.', pay: 'Held!',
-    fix: T('Yehuda held the photo.', ['held'], 'Tap the real action verb.', 'What did Yehuda do? He <b>held</b> it.') },
+    fix: T('Yehuda held the photo and smiled.', ['held', 'smiled'], 'Tap every real action verb.', 'What did Yehuda do? He <b>held</b> it and <b>smiled</b>.') },
   mixed: [
     P('Which word fits?', '<b>Yehuda found two ___.</b>', ['key\'s', 'keys', 'keys\''], 1, 'The keys own nothing: <b>keys</b>.'),
     P('Which verb fits?', '<b>The family ___ at the table.</b>', ['sits', 'sit', 'sitting'], 0, 'A family is one group: <b>sits</b>.', { keep: true }),
@@ -97,13 +97,13 @@ GRU({
     P(WAV, '<b>Tzvi Hirsch remembered the date.</b>', ['remembered', 'date', 'Tzvi Hirsch'], 0, 'He did it in his mind: <b>remembered</b>.'),
     So(SEE, B3, [['carried', 0], ['wondered', 1], ['attic', 2], ['knew', 1]], 'You can see: <b>carried</b>. Inside: <b>wondered, knew</b>. A thing: <b>attic</b>.'),
     B('Dovid raced down the hall.', STRONG, '<b>Raced</b> shows he went fast.', ['went', 'sat'], { show: S('Dovid went down the hall fast.') }),
-    W('Who is right?', '<b>Avrumi drew a map.</b>', ['Yehuda', 'Map is a verb here.'], ['Nosson', 'Map is a thing here.'], 1, '<b>A map</b> is a thing he drew. The verb is <b>drew</b>.'),
+    W('Who is right?', '<b>Avrumi drew a map.</b>', ['Yehuda', 'Map is a verb here.'], ['Nosson', 'Map is a thing here.'], 1, '<b>A map</b> is a thing he drew. The verb is <b>drew</b>.', { c: ['Dovid', 'Map is a name here.'] }),
     P('Which sentence uses <b>box</b> as a verb?', '', ['The box felt very heavy.', 'We box them up.', 'Zeidy has a box in the attic.'], 1, '<b>We box</b> them up: it is what we do.'),
     T('The boys wondered and waited.', ['wondered', 'waited'], TAPV, 'Two actions: <b>wondered</b> (inside) and <b>waited</b>.'),
     P(WAV, '<b>Binyamin guessed the street.</b>', ['street', 'Binyamin', 'guessed'], 2, 'He did it in his mind: <b>guessed</b>.'),
     So(SEE, B3, [['jumped', 0], ['remembered', 1], ['newspaper', 2], ['grabbed', 0]], 'You can see: <b>jumped, grabbed</b>. Inside: <b>remembered</b>. A thing: <b>newspaper</b>.'),
     B('Zeidy whispered a story.', STRONG, '<b>Whispered</b> shows he said it softly.', ['said', 'ate'], { show: S('Zeidy said a story very softly.') }),
-    W('Who is right?', '<b>We tape the lid shut.</b>', ['Dovid', 'Tape is a verb here.'], ['Binyamin', 'Tape is a thing here.'], 0, '<b>We tape</b> it: it is what we do.'),
+    W('Who is right?', '<b>We tape the lid shut.</b>', ['Dovid', 'Tape is a verb here.'], ['Binyamin', 'Tape is a thing here.'], 0, '<b>We tape</b> it: it is what we do.', { c: ['Yehuda', 'Tape is a name here.'] }),
     T('Yehuda knew the answer and grinned.', ['knew', 'grinned'], TAPV, 'Inside: <b>knew</b>. You can see: <b>grinned</b>.')
   ],
   done: { say: 'I can find action verbs!', pic: '/pics/core-c45-b4-ch5-box.webp', alt: 'After Havdalah, Zeidy gives the box back to Yehuda',

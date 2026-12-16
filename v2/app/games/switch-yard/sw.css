@@ -69,6 +69,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#e9d7b4;font-family:"A
 .sw-cutask{font-size:22px;font-weight:800;color:#2a1a08;margin:2px 0 6px}
 .sw-cutask b{white-space:nowrap;box-shadow:inset 0 -6px 0 var(--c);padding:0 2px}
 .sw-cut{display:flex;flex-direction:column;gap:7px}
+@media (max-width:560px){.sw-cut{gap:5px}.sw-cutask{margin-bottom:2px}}
 .sw-chip{min-height:64px;width:100%;border:4px solid #d8c8a6;border-radius:16px;background:#fffaf0;font:inherit;color:inherit;cursor:pointer;padding:4px 12px;text-align:left;display:flex;align-items:center;gap:10px}
 .sw-chip::before{content:'';flex:0 0 28px;height:28px;border-radius:50%;border:4px solid #c9b48a;box-sizing:border-box}
 .sw-chip.on{border-color:var(--c);background:#fff}

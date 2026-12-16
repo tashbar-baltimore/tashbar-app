@@ -39,7 +39,7 @@ teach: [
  { label: 'conduct', title: 'Now <em>conduct</em>.', parts: ['con', 'duct'], notes: ['CON-duct: how you behave.', 'Say con-DUCT for to lead a band. Same spelling.'], end: 'con · duct: conduct.' }
 ],
 who: { kind: 'who', say: 'How do you spell "research"? Who’s right?', show: '<p class="spsent">He did ___ for his report.</p>',
- opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'reserch' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'research' } ], right: 1,
+ opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'reserch' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'research' } ], right: 1, c: 'reaserch',
  why: 're + search: <b>research</b>.', pay: 'Dovid found search!', hint: 'Spell search inside it.' },
 we3: { w: 'entrance', hint: 'It is en, then trance.' },
 par: { who: 'Yehuda', pic: '/pics/g2m-gift-box-ribbon.webp', alt: 'A wrapped present',

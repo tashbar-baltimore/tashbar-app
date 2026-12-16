@@ -58,7 +58,7 @@ GRU({
   ],
   we: [
     T('The ranger and his dog climbed the hill.', ['ranger', 'dog'], 'Tap the two simple subjects.', 'Who climbed? The <b>ranger</b> and his <b>dog</b>.', { hint: 'Who climbed? Tap the main words.' }),
-    W('Which one has a compound predicate?', '', ['Avrumi', 'The boys ate and rested.'], ['Tzvi Hirsch', 'The boys ate bread and cheese.'], 0, '<b>Ate</b> and <b>rested</b> are two verbs. <b>Bread and cheese</b> are two things, with one verb.', { hint: 'Count the verbs.', pay: 'Two verbs!' }),
+    W('Which one has a compound predicate?', '', ['Avrumi', 'The boys ate and rested.'], ['Tzvi Hirsch', 'The boys ate bread and cheese.'], 0, '<b>Ate</b> and <b>rested</b> are two verbs. <b>Bread and cheese</b> are two things, with one verb.', { c: ['Yehuda', 'The boys and the dog ate.'], hint: 'Count the verbs.', pay: 'Two verbs!' }),
     P(WHAT, '<b>The drone rose and turned.</b>', CP, 1, '<b>Rose</b> and <b>turned</b> are two verbs for one subject: a compound <b>predicate</b>.', { hint: 'Count the verbs.' }),
     B('Avrumi and Tzvi Hirsch waved.', 'Join them into one sentence.', 'Both waved. Join the subjects with <b>and</b>.', ['?'], { show: '<p class="spsent">Avrumi waved. Tzvi Hirsch waved.</p>', hint: 'Who waved? Put both names first.' })
   ],
@@ -113,7 +113,7 @@ GRU({
     P(WHAT, '<b>Avrumi drew the trail and the stream.</b>', CP, 2, '<b>The trail and the stream</b> are two things he drew. One verb: <b>nothing</b> is compound.'),
     B('Dovid and Nosson cheered.', 'Join them with and.', 'Both cheered. Join the subjects: <b>Dovid and Nosson</b>.', ['?'], { show: '<p class="spsent">Dovid cheered. Nosson cheered.</p>' }),
     B('Scout sat and waited.', 'Join them with and.', 'One subject, two verbs: <b>sat and waited</b>.', ['?'], { show: '<p class="spsent">Scout sat. Scout waited.</p>' }),
-    W('Which one has a compound subject?', '', ['Yehuda', 'Bread and jam tasted good.'], ['Binyamin', 'He ate bread and jam for lunch today.'], 0, '<b>Bread and jam</b> is who or what tasted good: two subjects. In the other, they are two things he ate.'),
+    W('Which one has a compound subject?', '', ['Yehuda', 'Bread and jam tasted good.'], ['Binyamin', 'He ate bread and jam for lunch today.'], 0, '<b>Bread and jam</b> is who or what tasted good: two subjects. In the other, they are two things he ate.', { c: ['Avrumi', 'He ate and smiled.'] }),
     P('Which one joins them right?', '<b>Tzvi Hirsch laughed. Avrumi laughed.</b>', ['Tzvi Hirsch laughed and Avrumi.', 'Tzvi Hirsch and Avrumi laughed.', 'Laughed Tzvi Hirsch and Avrumi.'], 1, 'Both laughed. The subjects go first: <b>Tzvi Hirsch and Avrumi laughed.</b>'),
     P(WHAT, '<b>The wind howled and shook the trees.</b>', CP, 1, '<b>Howled</b> and <b>shook</b>: two verbs, one subject. A compound <b>predicate</b>.'),
     T('The counselor and the ranger made a plan.', ['counselor', 'ranger'], 'Tap the two simple subjects.', 'Who made a plan? The <b>counselor</b> and the <b>ranger</b>.'),

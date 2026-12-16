@@ -33,7 +33,7 @@ teach: [
  { label: 'o + ld', title: 'Now <em>mold</em>.', parts: ['m', 'o', 'l', 'd'], notes: ['/m/. Write <b>m</b>.', 'Long o, all alone. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/d/. Write <b>d</b>.'], end: 'The letter o before ld and lt says long o: mold, bolt. Most and post do too.' }
 ],
 who: { kind: 'who', say: 'How do you spell "load"? Who’s right?', show: '<p class="spsent">Help me ___ the van for the trip.</p>',
- opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'load' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'lowd' } ], right: 0,
+ opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'load' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'lowd' } ], right: 0, c: 'loed',
  why: 'In load, long o in the middle is <b>oa</b>: <b>load</b>.', pay: 'Eli put oa in the middle!', hint: 'Long o in the middle of the word.' },
 we3: { w: 'coach', hint: 'Spell it: oa, then ch.' },
 par: { who: 'Shmuli', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A snowy mountain',

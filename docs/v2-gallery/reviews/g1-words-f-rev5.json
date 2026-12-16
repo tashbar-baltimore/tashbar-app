@@ -1,0 +1,88 @@
+{
+ "batch": "WS-G1-F (g1-words ws8c x/qu/zz, ws9b ai/ay, ws16b oo; seat 1L0, not queued yet: taken from audit.json, PROMPT-V5 section 2)",
+ "reviewer": "independent (seat REV5, session_011aBuQqi8SFUjsbP7zi7SZR; built no Word Study)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read each data file line by line (rules, SENT, sort, find, who, chain, oops, heart, review, done) and tried every rule against 5 common words. check-keys.js 0 fails (every maker drawn 400 times), check-read.js 0 words. Played all three to Done at 1366 (all right, 3 stars) and 390 with misses: 6 OK, 0 fails. Looked at the opening, the find, the sort, practice, the word chain and the check at 1366 and the find, sort and chain at 390; named every picture card cold (MISTAKES 34).",
+ "lessons": {
+  "g1-words/ws9b": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 2,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": false,
+   "wrong_answers": [],
+   "false_rule": "Teach 1 (train) says 'Then long a. In the middle, it is most often ai.' That is not true: in the middle, long a is most often a with a magic e (cake, gate, name, made, take), the very lesson this one builds on. A boy who learns it will write 'caik' and 'gait'. (RULES 1, MISTAKES 1.)",
+   "answers": "Every answer is right: sort ay at the end (hay, tray, clay) and ai in the middle (train, nail, snail) by sound; find 3 of 6; Who's right? trai / tray / trae, one right; chain rain pain paid maid mail nail tail, one change each; oops 'dai' marks the ai. Heart words again and many truly break the rules.",
+   "change": [
+    "Teach 1 and the opening: say the true rule. 'ai is never at the end. At the end, long a is most often ay.' And for the middle: 'In the middle, long a can be ai, like rain, or magic e, like cake.' Keep the who and oops why lines (they speak only of the end, which is true).",
+    "The clay card (ws-w-clay: a grey lump and a cup) is named 'rock', 'cup' or 'pot' by a first grader; only the speaker saves it. Swap it for a picture he names 'clay' or 'tray'-like words he knows (play: boys playing; day; pay), or drop it from find and sort.",
+    "At 390 the '10 in a row' banner sits over the word-chain prompt (rain → ?) for a moment (stage-wide; tell BLEND/stage)."
+   ]
+  },
+  "g1-words/ws8c": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Rules hold: x says k and s at the end (box, six, fox, wax); q always with u; z after one short vowel at the end most often zz (buzz, fizz; not quiz: 'most often' is there). Sort x vs ck by the last sound with pictures (not by looks); find 3 of 6; Who's right? siks / sicks / six; chain fox box bog big wig wit quit, one change each; oops 'qick' marks the gap after q. once and does truly break the rules.",
+   "change": [
+    "The ox card (kabc-pic-ox, a brown animal with big horns) is a bull or a cow to a first grader, and ox is a rare word; it is one of the three right cards in the find and the sort. Use six (a picture of six things or a die) or wax (a candle) and keep ox out.",
+    "The opening says 'Quick! Lift the lid!' but the picture's box is already open: 'Quick! Look in the box!'"
+   ]
+  },
+  "g1-words/ws16b": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": true,
+   "wrong_answers": [],
+   "answers": "Rules hold with 'most often' and 'some words' (moon, food vs book, foot; door, floor named as not in Level 1). Sort oo like moon vs long o like cone by sound with pictures; middle sound m ? n from ow, o, oa, oo; Who's right? fud / fode / food; chain moon noon soon spoon spool stool tool, one change each; oops 'fut' marks the u; would and should truly break the rules.",
+   "change": [
+    "The broom card (broom-sweeping-leaves) is cropped on the card to a pile of dry leaves; he says 'leaves' (long e) and skips it in 'Tap the pictures with oo, like moon'. Use a picture where the broom is the whole thing, or take broom out of the find and sort (moon, spoon, tooth, pool or boot)."
+   ]
+  }
+ }
+}

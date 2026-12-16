@@ -16,8 +16,8 @@
   /* a fact of one kind, in either order */
   var fact = function (k) { var a, b;
     if (k === 'on') { do { a = R(5, 7); b = R(1, 3); } while (a + b === 10); }   /* never 8 or 9 (make a ten is as fast) and never a ten fact */
-    else if (k === 'dbl') { a = R(3, 9); b = a; }
-    else if (k === 'near') { a = [4, 5, 6, 8][R(0, 3)]; b = a + 1; }   /* never 7 + 8: that is also make a ten (8 with 4-7), MISTAKES 52 */
+    else if (k === 'dbl') { a = R(4, 7); b = a; }   /* never 3 + 3 (3 is small: count on) or 8 + 8, 9 + 9 (close to 10: make a ten), MISTAKES 52 */
+    else if (k === 'near') { a = [4, 5, 6][R(0, 2)]; b = a + 1; }   /* never 7 + 8 or 8 + 9: both are also make a ten (8 or 9 is close to 10), MISTAKES 52 */
     else { a = R(8, 9); b = R(4, a === 9 ? 7 : 6); }
     return R(0, 1) ? [a, b] : [b, a]; };
   var kinds = ['on', 'dbl', 'near', 'ten'], any = function () { return kinds[R(0, 3)]; };

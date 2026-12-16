@@ -27,7 +27,7 @@ GRU({
     pic: '/pics/core-c45-b4-cover.webp', alt: 'In the attic, Yehuda points to the star on the old map as Zeidy thinks',
     pair: [{ text: 'In 1904, a fire <b>burned</b> the city.' }, { text: 'Tomorrow, the boys <b>will visit</b> the harbor.' }], point: 'A verb shows when: in the past, now, or later.',
     lines: ['In 1904, a fire <b>burned</b> the city. That is the past.', 'Today, Yehuda <b>reads</b> about it. That is now.', 'Tomorrow, the boys <b>will visit</b> the harbor.'] },
-  hookb: T('Zeidy smiled and closed the box.', ['smiled', 'closed'], 'Tap every action verb.', 'Zeidy did two things: <b>smiled</b> and <b>closed</b>.', { pay: 'Two actions!' }),
+  hookb: P('When did the fire burn?', '<b>In 1904, a fire burned the city.</b>', ['Now', 'Later', 'In the past'], 2, '1904 was long ago. <b>Burned</b> is the past.', { keep: true, pay: 'The past!' }),
   warm: [
     P('Which word is the action verb?', '<b>Nosson wondered about the newspaper.</b>', ['Nosson', 'wondered', 'newspaper'], 1, 'He did it in his mind: <b>wondered</b>.'),
     P('Which word fits?', '<b>The ___ bike was red.</b> (one boy)', ['boys', 'boy\'s', 'boys\''], 1, 'One owner: <b>boy\'s</b>.')
@@ -47,7 +47,7 @@ GRU({
     So(SORTT, T3, [['the fire burned', 0], ['we will look', 2], ['Zeidy sings', 1], ['Yehuda found it', 0]], 'Past: <b>burned, found</b>. Present: <b>sings</b>. Future: <b>will look</b>.', { hint: 'Already, now, or not yet?' }),
     P(FITV, '<b>Yesterday, Avrumi ___ a map.</b>', ['draws', 'drew', 'will draw'], 1, 'Yesterday: the past. Draw becomes <b>drew</b>.', { hint: 'Did it already happen?' }),
     B('Tomorrow we will visit the shul.', 'Build it. Make it the future.', 'Tomorrow: the future. <b>Will visit</b>.', ['visited', 'visits'], { show: S('Tomorrow we ___ the shul. (visit)'), hint: 'Future: will plus the verb.' }),
-    W('Who is right?', '<b>Last week, Zeidy ___ the box.</b>', ['Nosson', 'opened'], ['Dovid', 'opens'], 0, 'Last week: the past. <b>Opened</b>.', { pay: 'Nosson got it!' })
+    W('Who is right?', '<b>Last week, Zeidy ___ the box.</b>', ['Nosson', 'opened'], ['Dovid', 'opens'], 0, 'Last week: the past. <b>Opened</b>.', { c: ['Yehuda', 'will open'], pay: 'Nosson got it!' })
   ],
   levels: ['Level 1: when does it happen?', 'Level 2: pick the verb', 'Level 3: build it with the time'],
   L1: [
@@ -59,16 +59,16 @@ GRU({
     So(SORTT, T3, [['Zeidy will tell', 2], ['the archivist helps', 1], ['the lock broke', 0], ['we will wait', 2]], 'Past: <b>broke</b>. Present: <b>helps</b>. Future: <b>will tell, will wait</b>.')
   ],
   L2: [
-    P(FITV, '<b>Tomorrow, the crew ___ the harbor.</b>', ['visited', 'visits', 'will visit'], 2, 'Tomorrow: the future. <b>Will visit</b>.'),
+    P(FITV, '<b>Tomorrow, the crew ___ the harbor.</b>', ['visited', 'visiting', 'will visit'], 2, 'Tomorrow: the future. <b>Will visit</b>.'),
     P(FITV, '<b>Yesterday, Nosson ___ a letter.</b>', ['wrote', 'writes', 'writed'], 0, 'Yesterday: the past. Write becomes <b>wrote</b>.'),
     P(FITV, '<b>Now, Zeidy ___ the old song.</b>', ['sang', 'sings', 'will sing'], 1, 'Now: the present. <b>Sings</b>.'),
     P(FITV, '<b>Last night, we ___ the key.</b>', ['find', 'finded', 'found'], 2, 'Last night: the past. Find becomes <b>found</b>.'),
-    P(FITV, '<b>Next week, Avrumi ___ a new map.</b>', ['will draw', 'drew', 'draws'], 0, 'Next week: the future. <b>Will draw</b>.'),
+    P(FITV, '<b>Next week, Avrumi ___ a new map.</b>', ['will draw', 'drew', 'drawing'], 0, 'Next week: the future. <b>Will draw</b>.'),
     P(FITV, '<b>Every day, Dovid ___ his notes.</b>', ['checked', 'checks', 'will check'], 1, 'Every day: the present. <b>Checks</b>.')
   ],
   L3: [
     B('Yesterday we took the bus.', TIMEB, 'Yesterday: the past. Take becomes <b>took</b>.', ['take', 'taked'], { show: S('Yesterday we ___ the bus. (take)') }),
-    B('Tomorrow Zeidy will show us.', TIMEB, 'Tomorrow: the future. <b>Will show</b>.', ['showed', 'shows'], { show: S('Tomorrow Zeidy ___ us. (show)') }),
+    B('Tomorrow Zeidy will show us.', TIMEB, 'Tomorrow: the future. <b>Will show</b>.', ['showed', 'showing'], { show: S('Tomorrow Zeidy ___ us. (show)') }),
     B('Now Yehuda writes the date.', TIMEB, 'Now: the present. <b>Writes</b>.', ['wrote', 'writed'], { show: S('Now Yehuda ___ the date. (write)') }),
     B('Last night the boys found a clue.', TIMEB, 'Last night: the past. Find becomes <b>found</b>.', ['finded', 'finds'], { show: S('Last night the boys ___ a clue. (find)') }),
     B('Next week we will ask the archivist.', TIMEB, 'Next week: the future. <b>Will ask</b>.', ['asked', 'asks'], { show: S('Next week we ___ the archivist. (ask)') }),
@@ -81,7 +81,7 @@ GRU({
       B('In 1904 a fire burned the city.', 'Fix it. 1904 is the past.', '1904 is the past: <b>burned</b>.', ['burns', 'burn'], { from: 'In 1904 a fire burns the city.', to: 'In 1904 a fire burned the city.' }),
       B('A young man carried a box.', 'Fix it. Make it the past.', 'The past: <b>carried</b>.', ['carry', 'carries'], { from: 'A young man carry a box.', to: 'A young man carried a box.' }),
       B('Tomorrow we will visit the harbor.', 'Fix it. Make it the future.', 'Tomorrow: <b>will visit</b>.', ['visited', 'visits'], { from: 'Tomorrow we visited the harbor.', to: 'Tomorrow we will visit the harbor.' }),
-      B('Tomorrow we will ask Zeidy.', 'Add a line about tomorrow.', 'Tomorrow: the future. <b>Will</b> plus a verb.', ['asked', 'tell'], { to: '*', show: S('Tomorrow we ___ Zeidy. (ask or tell)') })
+      B('Tomorrow we will ask Zeidy.', 'Add a line about tomorrow.', 'Tomorrow: the future. <b>Will</b> plus a verb.', ['asked', 'asks'], { to: '*', show: S('Tomorrow we ___ Zeidy. (ask)') })
     ] },
   oops: { who: 'Tzvi Hirsch', say: 'Tzvi Hirsch wrote this. What went wrong?', wrote: 'Tzvi Hirsch wrote: <b>Yesterday we finded the old shul.</b>',
     opts: ['Find changes in the past. It should be found.', 'It should be will find.', 'Nothing is wrong with it.'], right: 0,
@@ -97,13 +97,13 @@ GRU({
     P(FITV, '<b>Yesterday, Yehuda ___ the lid.</b>', ['lifts', 'lifted', 'will lift'], 1, 'Yesterday: the past. <b>Lifted</b>.'),
     So(SORTT, T3, [['Avrumi drew', 0], ['Nosson will call', 2], ['Zeidy sings', 1], ['the boys ran', 0]], 'Past: <b>drew, ran</b>. Present: <b>sings</b>. Future: <b>will call</b>.'),
     B('Tomorrow we will open the box.', TIMEB, 'Tomorrow: the future. <b>Will open</b>.', ['opened', 'opens'], { show: S('Tomorrow we ___ the box. (open)') }),
-    W('Who is right?', '<b>Last night, Dovid ___ a note.</b>', ['Yehuda', 'wrote'], ['Binyamin', 'writes'], 0, 'Last night: the past. <b>Wrote</b>.'),
+    W('Who is right?', '<b>Last night, Dovid ___ a note.</b>', ['Yehuda', 'wrote'], ['Binyamin', 'writes'], 0, 'Last night: the past. <b>Wrote</b>.', { c: ['Nosson', 'will write'] }),
     P(FITV, '<b>Every day, Zeidy ___ a song.</b>', ['sang', 'will sing', 'sings'], 2, 'Every day: the present. <b>Sings</b>.'),
     P(WHEN, '<b>Nosson took the key.</b>', T3, 0, '<b>Took</b> is a changed word: take, took. Past.', { keep: true }),
     P(FITV, '<b>Next week, the boys ___ the harbor.</b>', ['will visit', 'visited', 'visits'], 0, 'Next week: the future. <b>Will visit</b>.'),
     So(SORTT, T3, [['we will wait', 2], ['the archivist helps', 1], ['Yehuda found it', 0], ['the box broke', 0]], 'Past: <b>found, broke</b>. Present: <b>helps</b>. Future: <b>will wait</b>.'),
     B('Yesterday Avrumi found the street.', TIMEB, 'Yesterday: the past. Find becomes <b>found</b>.', ['finded', 'finds'], { show: S('Yesterday Avrumi ___ the street. (find)') }),
-    W('Who is right?', '<b>Tomorrow, Zeidy ___ us the shul.</b>', ['Nosson', 'showed'], ['Dovid', 'will show'], 1, 'Tomorrow: the future. <b>Will show</b>.'),
+    W('Who is right?', '<b>Tomorrow, Zeidy ___ us the shul.</b>', ['Nosson', 'showed'], ['Dovid', 'will show'], 1, 'Tomorrow: the future. <b>Will show</b>.', { c: ['Yehuda', 'showing'] }),
     P(WHEN, '<b>Dovid checks his notes.</b>', T3, 1, '<b>Checks</b>: it happens now. Present.', { keep: true })
   ],
   done: { say: 'I can show when it happens!', pic: '/pics/core-c45-b4-ch1-photo.webp', alt: 'Zeidy holds an old photograph on Chanukah night',

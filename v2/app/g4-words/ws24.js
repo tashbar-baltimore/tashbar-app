@@ -36,7 +36,7 @@ teach: [
  { label: 'ar', title: 'Now <em>polar</em>.', parts: ['p', 'o', 'l', 'ar'], notes: ['/p/. Write <b>p</b>.', 'Long o, an open part. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/er/. Here it is <b>ar</b>. Learn it by look.'], end: 'po · lar: polar.' }
 ],
 who: { kind: 'who', say: 'How do you spell "dollar"? Who’s right?', show: '<p class="spsent">I gave a ___ to tzedakah.</p>',
- opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'dollar' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'doller' } ], right: 0,
+ opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'dollar' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'doller' } ], right: 0, c: 'dollor',
  why: '<b>Dollar</b> ends with ar. Picture it on a bill!', pay: 'Dovid used ar!', hint: 'It ends like polar.' },
 we3: { w: 'winter', hint: 'Spell it: win, then ter.' },
 par: { who: 'Eli', pic: '/pics/core-math-alg0702-today.webp', alt: 'Two boys in a grocery aisle',

@@ -112,7 +112,7 @@
   function loadSvg(n, mark) {
     var d = dig(n), x = n < 100 ? 34 : 4, s = '', u = 6, g = 1, i, j, k;   /* below 100 the tens label needs room on the left */
     function sq(x0, y0, col) { return '<rect x="' + x0 + '" y="' + y0 + '" width="' + (u - g) + '" height="' + (u - g) + '" fill="' + col + '"/>'; }
-    var cols = ['#e7c27d', '#efd6a0', '#f4e4bf'], edge = ['#8a5a1e', '#8a5a1e', '#8a5a1e'], top = 6, H = 10 * u, groups = [];
+    var cols = ['#c8432f', '#2f6ea8', '#f2b632'], edge = ['#7a2416', '#173f66', '#9a6a08']   /* RULES 15: slab red, beam blue, block yellow, as in the yard */, top = 6, H = 10 * u, groups = [];
     for (i = 0; i < d[0]; i++) { var t = ''; for (j = 0; j < 10; j++) for (k = 0; k < 10; k++) t += sq(x + k * u, top + j * u, cols[0]); s += '<g>' + t + '<rect x="' + x + '" y="' + top + '" width="' + (10 * u - g) + '" height="' + (H - g) + '" fill="none" stroke="' + edge[0] + '" stroke-width="1.2"/></g>'; x += 10 * u + 4; }
     groups.push([n < 100 ? 34 : 4, x]); var x1 = x + (d[0] ? 6 : 0); x = x1;
     for (i = 0; i < d[1]; i++) { var b = ''; for (j = 0; j < 10; j++) b += sq(x, top + j * u, cols[1]); s += b + '<rect x="' + x + '" y="' + top + '" width="' + (u - g) + '" height="' + (H - g) + '" fill="none" stroke="' + edge[1] + '" stroke-width="1.2"/>'; x += u + 3; }

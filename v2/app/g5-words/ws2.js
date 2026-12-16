@@ -36,7 +36,7 @@ teach: [
  { label: 'olk', title: 'Now <em>folks</em>.', parts: ['f', 'o', 'l', 'k', 's'], notes: ['/f/. Write <b>f</b>.', 'Long o. Just <b>o</b>.', 'A silent <b>l</b>!', '/k/. Write <b>k</b>.', 'Write <b>s</b>.'], end: 'Folks, like yolk: silent l.' }
 ],
 who: { kind: 'who', say: 'How do you spell "growth"? Who’s right?', show: '<p class="spsent">The plant’s ___ was fast.</p>',
- opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'growth' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'groath' } ], right: 0,
+ opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'growth' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'groath' } ], right: 0, c: 'grouth',
  why: 'Growth comes from grow: grow + th.', pay: 'Avi kept grow!', hint: 'What word is inside it?' },
 we3: { w: 'greet', hint: 'Spell it: g, r, ee, t.' },
 par: { who: 'Eli', pic: '/pics/boiled-egg-cut-in-half-shell.webp', alt: 'A boiled egg cut in half',

@@ -90,3 +90,7 @@ button.cf-w:hover{background:#fff0c4}button.cf-w.on{background:#ffd54a;box-shado
   .cf-part{font-size:18px}.cf-seal{font-size:20px;min-height:80px}
   .cf-why{font-size:18px}.cf-why h3{font-size:23px}.cf-line{font-size:21px}
 }
+
+/* the clue's pin, drawn in CSS (no emoji, MISTAKES 10) */
+.cf-clue::before,.cf-pinned::before{content:'';display:inline-block;width:.7em;height:.7em;margin-right:.4em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a7a,#c0392b 60%,#7a1a10);box-shadow:0 2px 0 rgba(0,0,0,.25);vertical-align:.05em}
+.cf-hear svg{display:block;margin:auto}

@@ -2,6 +2,9 @@
  "batch": "FIX1-B (rule 11 and true rules in g2-words ws7 .. ws11; seat FIX1)",
  "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these; builds Level 1 Word Study)",
  "date": "2026-12-16",
+ "supersedes": [
+  "g2-words.json"
+ ],
  "kind": "lesson re-review",
  "how": "Read commit 35caf175 (every + line in ws7-ws11) and the current SENT, clues, openings, notes to fix and their choices, sort hints and 'done' lines. Tried each blank against the unit's ten words for a second fit; checked every rule line for always/never wording against the unit's own words (MISTAKES 1). decodable.py: 0 READS in Units 7-11; focus.py: no flags in ws7-ws11. Played ws7-ws11 to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails.",
  "lessons": {

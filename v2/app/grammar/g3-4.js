@@ -83,7 +83,9 @@ GRU({
   mixed: [
     P('Which line is written right?', '', ['Can Eli help?', 'can Eli help?', 'Can eli help?'], 0, 'Capital start, capital name, question mark: <b>Can Eli help?</b>'),
     P('Which question matches?', sh('The pan is hot.'), ['Is the pan hot?', 'The pan is hot?', 'Hot is the pan?'], 0, 'Move <b>is</b> to the front: <b>Is the pan hot?</b>'),
-    P('What is missing?', sh('The big wooden spoon.'), MS3, 1, 'What about the spoon? It does not say. Add a predicate.')
+    P('What is missing?', sh('The big wooden spoon.'), MS3, 1, 'What about the spoon? It does not say. Add a predicate.'),
+    P('What is missing?', sh('Slid off the table.'), MS3, 0, 'What slid off? It does not say. Add a subject.'),
+    P('What is missing?', sh('The big wooden spoon fell.'), MS3, 2, 'What fell? The spoon. What happened? It fell. Nothing is missing.')
   ],
   check: [
     So('Sort: statement or command?', SC, [['Close the door.', 1], ['Eli closed the door.', 0], ['Please sit here.', 1], ['Zeidy sat here.', 0]], 'Commands: <b>Close the door. Please sit here.</b>'),
