@@ -16,7 +16,7 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 - BLEND-1: REV3 Needs work (Snowline trap); BLEND-1-FIX: **Pass** (seat 2L, `docs/v2-gallery/reviews/blend-1-fix-2l.json`). Its notes: (1) the safety exit waits 6 min after load: kept, it is only a net while the test forces every ready game to post half-done; (2) The Switch Yard's own end card: already played to "Back to the lesson" + half-done by `v2/tests/switch-yard.js` (1366 run from `?skill=GRAM.L02.01&from=lesson`).
 
 ## Next (exact)
-1. When Snowline posts half-done (seat 1G, request on snowline.md): remove `back: false` for snowline in `games/half.js`; `node v2/tests/half.js` tells you.
+1. DONE 2026-12-16: Snowline posts half-done; `back: false` removed; g2-words ws1-15 open Snowline.
 2. When 2L fills `game`/`code` in program.json for the 19 math lessons: run `mk.py` (plan.js) and `node v2/tests/half.js`.
 3. When a game adds a level whose lesson is built: add the line to `HALF.map` (the test fails until it is there).
 4. Between those: review the oldest unreviewed queue batch (never my own).
