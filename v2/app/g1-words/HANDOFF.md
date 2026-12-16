@@ -22,7 +22,7 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 
 ## Next (exact)
 1. (done) Review WS-G1-A fixed in the maker, see the end of this file.
-2. (done) Units 6-10 = batch WS-G1-B, asked for review in the LANES queue 2026-12-16.
+2. (done) Units 6-10 = batch WS-G1-B: reviewed (no wrong answers; ws6 slur misspelling, rules said as always, slow by letters), every point fixed, RE-REVIEW asked (WS-G1-B-FIX).
 3. While WS-G1-B waits (one batch at a time): review the oldest batch in the LANES queue not built by me, or fix own review notes.
    (done 2026-12-16: L1-MATH-A-FIX re-review, all five Pass with scores, `docs/v2-gallery/reviews/g1-math-a-fix-1l0.json`.)
 4. When WS-G1-B comes back: fix every point (maker once), MISTAKES.md for new kinds, re-test all ten units.
@@ -36,7 +36,7 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 
 ## Open problems / waits on
-- Waits on: independent review of WS-G1-B (LANES queue).
+- Waits on: re-review of WS-G1-B-FIX (LANES queue). Reviews: `docs/v2-gallery/reviews/g1-words-b-3l3.json`, `g1-words-b-rev4.json`; all points fixed 2026-12-16 (row WS-G1-B-FIX says how).
 - Kindergarten: 2.0 has `k-abc` (letters) already; Level K Word Study rows are not in program.json. Not started; HOS QUESTION only if needed later.
 
 ## Pattern mode (Units 6 on), decided

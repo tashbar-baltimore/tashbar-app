@@ -72,8 +72,8 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Friday at the bakery', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: '4 trays. Each has 18 rolls and 6 challos. How many?', show: B('4 trays of 18 + 6'), opts: ['78', '96', '132'], right: 1, n: '96',
-      why: 'One tray: 18 + 6 = 24. Four trays: 4 × 24 = <b>96</b>. We write it 4 × (18 + 6).', pay: '96!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', keep: true, say: '4 trays. Each has 18 rolls and 6 challos. How many?', show: B('4 trays of 18 + 6'), opts: ['78', '72', '96'], right: 2, n: '96',
+      why: 'One tray: 18 + 6 = 24. Four trays: 4 × 24 = <b>96</b>. We write it 4 × (18 + 6). (78 forgot the challos on 3 trays.)', pay: '96!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     var it = ex(X('+', 5, X('×', 3, 4)), 'Warm-up! No ( ): × goes first.'); it.why = '3 × 4 = 12 first. Then 5 + 12 = <b>17</b>.'; PV.ask(sc, it, 'learn', PV.go);

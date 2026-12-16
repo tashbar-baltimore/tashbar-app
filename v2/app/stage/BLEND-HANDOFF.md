@@ -19,8 +19,13 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 - The kit's handoff test failed: grammar/g2-12 was built and The Switch Yard has its line O12, but HALF.map did not name it. Fixed, with three more built lessons whose line exists through the bank's `also` codes: g2-11 (G1 A Flock of Words), g2-14 (N4 Action Words 3), g4-8 (P1 One or Many). Each opened in the game at 1366 and 390 on the right line, no errors.
 - `v2/tests/half.js` now reads a level the way the game's `rung()` does (its own code or an `also` code), so a built lesson whose line is reached through `also` fails the test until it is mapped; the "no game" list also covers g1-math and g1-words. `node v2/tests/half.js`: 0 FAIL.
 - Still "Coming soon" (no level in the game yet, owners: 3G for The Switch Yard, 3G2 for The Case Files, 2G for The Builders' Yard, 1G for Snowline): grammar g2-15, g3-1, g3-2, g3-4, g3-5, g4-1..g4-7, g4-9 (Switch Yard); g2-13, g3-3 (Case Files); 21 math lessons on the Yard (g1-math count20, tens1-4; g2-math add1-4, sub1, sub2, word1, word2; g3-math col3, est1, est2, pv10k, word3; g4-math pv5a-c); g1-words ws1-5 (Snowline). 33 built math lessons have no game in program.json at all (list in the test output).
+- Reviewed GRAM-G4-B (3L3's g4-6..g4-10; `docs/v2-gallery/reviews/grammar-g4-b.json`): 0 wrong answers, 10 OK; g4-7 false rule, g4-9 decoy, g4-8 ch rule sent back.
+- Stage (3L3's open note): a word he taps in a text (`findall` + `inline`) is now highlighted (yellow, gold underline), not struck out, because most grammar taps are "tap the subject / the nouns / the words that need a capital". The strike stays when he marks mistakes: `it.mark: 'fix'`, or with no `mark` an ask that says "wrong" or "mistake" (Word Study's "Tap each word he spelled wrong", grammar's "Tap the 2 words written wrong"). `it.mark: 'pick'` forces the highlight. Files: `stage/pv.js` (findall), `stage/pv.css` (.fainw.on, .fainl.fix).
+
+- Reviewed L1-MATH-B (2L0's g1-math tens3, tens4, addt, dbl, pv1; `docs/v2-gallery/reviews/g1-math-b-blend.json`): 0 wrong answers; addt pick() always the middle (3e) sent back.
 
 ## Next (exact)
+0. BLEND-2 is with REV4 (queue row). When it comes back: fix every point, then re-run `node v2/tests/half.js`.
 1. DONE 2026-12-16: Snowline posts half-done; `back: false` removed; g2-words ws1-15 open Snowline.
 2. When 2L fills `game`/`code` in program.json for the 19 math lessons: run `mk.py` (plan.js) and `node v2/tests/half.js`.
 3. When a game adds a level whose lesson is built: add the line to `HALF.map` (the test fails until it is there).

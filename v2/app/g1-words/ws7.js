@@ -26,7 +26,7 @@ teach: [
  { label: 'sh', title: 'Watch me spell <em>ship</em>.', parts: ['sh', 'i', 'p'],
    notes: ['First sound: <b>sh</b>. Two letters, one sound. Shhh!', 'Middle sound: <b>i</b>, like igloo.', 'Last sound: <b>p</b>.'], end: 'sh · i · p. <b>ship</b>! s and h say one sound: sh.' },
  { label: 'th', title: 'Watch me spell <em>thin</em>.', parts: ['th', 'i', 'n'],
-   notes: ['First sound: <b>th</b>. Put your tongue out a little. Two letters, one sound.', 'Middle sound: <b>i</b>, like igloo.', 'Last sound: <b>n</b>.'], end: 'th · i · n. <b>thin</b>!' },
+   notes: ['First sound: <b>th</b>. Put your tongue out a little. Two letters, one sound.', 'Middle sound: <b>i</b>, like igloo.', 'Last sound: <b>n</b>.'], end: 'th · i · n. <b>thin</b>! th can be soft, like thin, or buzzy, like then.' },
  { label: 'fish', title: 'Watch me spell <em>fish</em>.', pic: '/pics/kabc-pic-fish.webp', parts: ['f', 'i', 'sh'],
    notes: ['First sound: <b>f</b>.', 'Middle sound: <b>i</b>, like igloo.', 'Last sound: <b>sh</b>. Two letters for one sound.'], end: 'f · i · sh. <b>fish</b>! sh can be at the end too.' }],
 who: { kind: 'who', say: 'How do you spell "ship"? Who’s right?',

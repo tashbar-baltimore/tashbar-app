@@ -16,22 +16,34 @@
   /* one unknown: three shapes. Each has the bar, the right equation, the sign that finds n, two equations that are false for this n, and a story. */
   var SHAPE = {
     add: function () { var n = R(12, 89), a = R(12, 89), w = n + a;
-      return { n: n, top: w, parts: ['n', a], eq: 'n + ' + a + ' = ' + w, op: '−', A: w, Bv: a, back: n + ' + ' + a, backV: w,
+      return { n: n, top: w, parts: ['n', a], eq: 'n + ' + a + ' = ' + w, op: '−', A: w, Bv: a, back: n + ' + ' + a, backV: w, put: function (g) { return [g + ' + ' + a, g + a]; }, goal: w,
         wrong: ['n − ' + a + ' = ' + w, a + ' − n = ' + w],
         story: 'Mendy had some coins in his jar. He put in ' + a + ' more. Now there are ' + w + '.',
         why: 'The whole is ' + w + '. The parts are n and ' + a + ': <b>n + ' + a + ' = ' + w + '</b>.' }; },
     times: function () { var k = R(3, 8), n = R(6, 25), w = k * n;
-      return { n: n, top: w, parts: rep('n', k), eq: k + ' × n = ' + w, op: '÷', A: w, Bv: k, back: k + ' × ' + n, backV: w,
+      return { n: n, top: w, parts: rep('n', k), eq: k + ' × n = ' + w, op: '÷', A: w, Bv: k, back: k + ' × ' + n, backV: w, put: function (g) { return [k + ' × ' + g, k * g]; }, goal: w,
         wrong: ['n + ' + k + ' = ' + w, 'n × ' + w + ' = ' + k],
         story: k + ' boys share ' + w + ' coins. Each gets the same: n coins.',
         why: k + ' equal parts make ' + w + ': <b>' + k + ' × n = ' + w + '</b>.' }; },
     sub: function () { var a = R(12, 60), b = R(12, 60), n = a + b;
-      return { n: n, top: 'n', parts: [a, b], eq: 'n − ' + a + ' = ' + b, op: '+', A: a, Bv: b, back: n + ' − ' + a, backV: b,
+      return { n: n, top: 'n', parts: [a, b], eq: 'n − ' + a + ' = ' + b, op: '+', A: a, Bv: b, back: n + ' − ' + a, backV: b, put: function (g) { return [g + ' − ' + a, g - a]; }, goal: b,
         wrong: [a + ' − n = ' + b, 'n + ' + b + ' = ' + a],
         story: 'Shimmy had n coins. He gave ' + a + ' to tzedakah. ' + b + ' were left.',
-        why: 'n is the whole. Take away ' + a + ', and ' + b + ' is left: <b>n − ' + a + ' = ' + b + '</b>.' }; }
+        why: 'n is the whole. Take away ' + a + ', and ' + b + ' is left: <b>n − ' + a + ' = ' + b + '</b>.' }; },
+    /* the known part first, the change unknown: a + n = w */
+    add2: function () { var n = R(12, 89), a = R(12, 89), w = n + a;
+      return { n: n, top: w, parts: [a, 'n'], eq: a + ' + n = ' + w, op: '−', A: w, Bv: a, back: a + ' + ' + n, backV: w, put: function (g) { return [a + ' + ' + g, a + g]; }, goal: w,
+        wrong: ['n − ' + a + ' = ' + w, w + ' + n = ' + a],
+        story: 'Moshe had ' + a + ' coins. He got some more. Now he has ' + w + '.',
+        why: 'The whole is ' + w + '. The parts are ' + a + ' and n: <b>' + a + ' + n = ' + w + '</b>.' }; },
+    /* the whole known, the part taken away unknown: w − n = b */
+    sub2: function () { var w = R(60, 150), n = R(12, w - 12), b = w - n;
+      return { n: n, top: w, parts: ['n', b], eq: w + ' − n = ' + b, op: '−', A: w, Bv: b, back: w + ' − ' + n, backV: b, put: function (g) { return [w + ' − ' + g, w - g]; }, goal: b,
+        wrong: ['n − ' + w + ' = ' + b, b + ' − n = ' + w],
+        story: 'Yossi had ' + w + ' coins. He spent some on a sefer. ' + b + ' are left.',
+        why: w + ' take away n leaves ' + b + ': <b>' + w + ' − n = ' + b + '</b>.' }; }
   };
-  var shape = function (k) { return SHAPE[k || PV.pick(['add', 'times', 'sub'])](); };
+  var shape = function (k) { return SHAPE[k || PV.pick(['add', 'add2', 'times', 'sub', 'sub2'])](); };
   var I = {
     /* bar model to equation */
     eqpick: function (k) { var s = shape(k);
@@ -43,8 +55,7 @@
         why: 'n = ' + s.A + ' ' + s.op + ' ' + s.Bv + ' = <b>' + s.n + '</b>. Check: ' + s.back + ' = ' + s.backV + '.' }; },
     /* put n back: is it right? Yes about half the time (MISTAKES 3d) */
     chk: function (k) { var s = shape(k), yes = R(0, 1) === 1, d = PV.pick([1, 2, 10]), g = yes ? s.n : (R(0, 1) || s.n - d < 1 ? s.n + d : s.n - d);
-      var val = s.op === '−' ? g + s.Bv : s.op === '÷' ? g * s.Bv : g - s.A, lhs = s.op === '−' ? g + ' + ' + s.Bv : s.op === '÷' ? s.Bv + ' × ' + g : g + ' − ' + s.A;
-      var goal = s.op === '+' ? s.Bv : s.A;
+      var pb = s.put(g), val = pb[1], lhs = pb[0], goal = s.goal;
       return { kind: 'pick', keep: true, say: 'Is n = ' + g + ' right? Put it back in.', show: B(s.eq) + B('n = ' + g + '?'), opts: ['Yes', 'No'], right: yes ? 0 : 1, n: yes ? 'yes' : 'no', short: 'n = ' + g + ' in ' + s.eq,
         why: lhs + ' = ' + val + (yes ? '. That is ' + goal + ': <b>yes</b>.' : ', not ' + goal + ': <b>no</b>. n is ' + s.n + '.') }; },
     /* a story to an equation, then find n (it.then) */
