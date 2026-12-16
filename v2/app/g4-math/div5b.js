@@ -15,9 +15,9 @@
     zero: function () { var b = R(2, 9), h = R(1, 9), o = R(1, 9), a = (h * 100 + o) * b + R(0, b - 1); if (Math.floor(a / b) % 100 >= 10) a = (h * 100 + o) * b; return ld(a, b); },
     four: function () { var b = R(3, 9), a = R(1000, 9999); return ld(a, b); },
     /* where does the answer start? The first digit fits, or he must use two */
-    first: function () { var b = R(4, 9), d1 = R(1, b - 1), a = d1 * 100 + R(10, 99), right = 'In the tens: ' + d1 + ' is less than ' + b;
-      return { kind: 'pick', say: 'Where does the answer start?', show: B(a + ' ÷ ' + b), opts: [right, 'In the hundreds: ' + d1 + ' ÷ ' + b, 'In the ones: the last digit'], right: 0, n: 'tens', short: 'start of ' + a + ' ÷ ' + b,
-        why: d1 + ' is less than ' + b + ', so no ' + b + 's fit in the hundreds. Use ' + String(a).slice(0, 2) + ': the answer <b>starts in the tens</b>.' }; },
+    first: function () { var b = R(4, 9), up = R(0, 1), d1 = up ? R(b, 9) : R(1, b - 1), a = d1 * 100 + R(10, 99), T = 'In the tens: ' + d1 + ' is less than ' + b, H = 'In the hundreds: ' + b + ' fits in ' + d1;
+      return { kind: 'pick', say: 'Where does the answer start?', show: B(a + ' ÷ ' + b), opts: [up ? H : T, up ? T : H, 'In the ones: the last digit'], right: 0, n: up ? 'hundreds' : 'tens', short: 'start of ' + a + ' ÷ ' + b,
+        why: up ? b + ' fits in ' + d1 + ', so the answer <b>starts in the hundreds</b>.' : d1 + ' is less than ' + b + ', so no ' + b + 's fit in the hundreds. Use ' + String(a).slice(0, 2) + ': the answer <b>starts in the tens</b>.' }; },
     /* about how big? */
     est: function () { var b = R(3, 9), q = R(100, 400), a = q * b, e = Math.round(q / 100) * 100 || 100, right = 'About ' + F(e);
       return { kind: 'pick', say: 'About how much is ' + F(a) + ' ÷ ' + b + '?', show: B(F(a) + ' ÷ ' + b), opts: [right, 'About ' + F(e / 10), 'About ' + F(e * 10)], right: 0, n: right, short: 'about ' + F(a) + ' ÷ ' + b,
@@ -45,17 +45,30 @@
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'mcol', a: 24, b: 4, n: 96, say: 'Warm-up! Multiply 24 × 4.', short: '24 × 4', why: '4 × 4 = 16: write 6, carry 1. 2 × 4 + 1 = 9. <b>96</b>.' }, 'learn', PV.go);
   } });
-  var steps = function (b, lines) { return '<div class="num" style="text-align:center">' + lines.join('<br>') + '</div>'; };
+  /* the long division drawn as far as h half-steps (each place: the answer digit, then the take-away and what comes down), the same look as the ldiv kind */
+  var ldraw = function (a, b, h) {
+    var D = String(a).split('').map(Number), n = D.length, st = [], i = 0, cur = D[0];
+    while (cur < b && i < n - 1) { i++; cur = cur * 10 + D[i]; }
+    for (;;) { var q = Math.floor(cur / b); st.push({ col: i, q: q, pr: q * b, rm: cur - q * b }); if (i >= n - 1) break; i++; cur = (cur - q * b) * 10 + D[i]; }
+    var blank = function () { var r = []; for (var c = 0; c < n; c++) r.push(''); return r; },
+      at = function (v, end) { var r = blank(), t = String(v); for (var j = 0; j < t.length; j++) if (end - t.length + 1 + j >= 0) r[end - t.length + 1 + j] = t[j]; return r; },
+      row = function (cells, cls, lab) { return '<div class="lrow ' + cls + '"><span class="ll">' + (lab || '') + '</span>' + cells.map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>'; };
+    var qr = blank(); st.forEach(function (x, k) { if (h > 2 * k) qr[x.col] = x.q; });
+    var out = '<div class="ldiv" style="margin:0 auto 6px;width:max-content">' + row(qr, 'lq') + '<div class="lrow ldd"><span class="ll">' + b + '</span>' + D.map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</div>';
+    st.forEach(function (x, k) { if (h > 2 * k + 1) { out += row(at(x.pr, x.col), 'lm', '−'); out += row(k < st.length - 1 ? at(x.rm * 10 + D[x.col + 1], x.col + 1) : at(x.rm, x.col), 'lr'); } });
+    return out + '</div>';
+  };
+  var steps = function (a, b, hs) { return hs.map(function (h) { return ldraw(a, b, h); }); };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: one place at a time', run: function (sc) {
-    G4.worked(sc, 'One place at a time, <em>from the left</em>.', steps(4, ['96 ÷ 4']),
+    G4.worked(sc, 'One place at a time, <em>from the left</em>.', steps(96, 4, [1, 2, 3, 4]),
       ['Tens: how many 4s fit in 9? 2. Write 2 over the 9.', '2 × 4 = 8. 9 − 8 = 1 left.', 'Bring down the 6: 16. How many 4s in 16? 4.', '4 × 4 = 16. 16 − 16 = 0. So 96 ÷ 4 = 24.'], '96 ÷ 4 = 24 chumashim each.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: when it does not fit', run: function (sc) {
-    G4.worked(sc, 'The first digit too small? <em>Use two</em>.', steps(6, ['258 ÷ 6']),
+    G4.worked(sc, 'The first digit too small? <em>Use two</em>.', steps(258, 6, [0, 2, 3, 4]),
       ['2 is less than 6. Use 25.', 'How many 6s in 25? 4. 4 × 6 = 24. 25 − 24 = 1.', 'Bring down the 8: 18. 18 ÷ 6 = 3.', '258 ÷ 6 = 43.'], '258 ÷ 6 = 43.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: a 0 in the answer', run: function (sc) {
-    G4.worked(sc, 'Nothing fits? <em>Write a 0</em> and go on.', steps(3, ['618 ÷ 3']),
+    G4.worked(sc, 'Nothing fits? <em>Write a 0</em> and go on.', steps(618, 3, [2, 4, 5, 6]),
       ['6 ÷ 3 = 2. Nothing left.', 'Bring down the 1. How many 3s in 1? None: write 0.', 'Bring down the 8: 18. 18 ÷ 3 = 6.', '618 ÷ 3 = 206. Do not skip the 0!'], '618 ÷ 3 = 206.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['How many 3s fit in 8?', false]; var it = ld(84, 3); it.pay = '28!'; PV.ask(sc, it, 'learn', PV.go); } });

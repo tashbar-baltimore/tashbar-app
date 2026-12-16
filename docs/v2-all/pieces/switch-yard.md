@@ -62,3 +62,10 @@ No new lines: 25 skills of Levels 2-5 in `program.json` now name the 1.0 line th
 
 ## Re-review (2G2, 2026-12-16): Needs work (`docs/v2-gallery/reviews/switch-yard-rev-2g2.json`)
 Look 3, correctness 5, excitement 3, fun 3, feel 4; no wrong cars (C9 checked again by hand). Fixed and working: C9 wording, intro font, 1.0's twists, the big finish, G6. Next: (1) the station, cars and far city are still code-drawn boxes, and at 1366 the signal lamp sits on Reb Yona's chest and the clock pole runs through him; the boy is hidden behind the Noun lever; send GAME-E3-2. (2) The Level 2 lines S1-O12 (where the grammar lessons send boys) have no twist: give them one. (3) The end card leaves "time." alone on a line at 1366.
+
+## Review 2 fixes (3G, 2026-12-16; review by 2G2: `docs/v2-gallery/reviews/switch-yard-rev-2g2.json`)
+- **Excitement on the Level 2 lines:** both Level 2 chapters get twists. The Sentence Line (S1-S6): golden cars (about every 5th new car has a brass roof and the tag "Golden car: get it right the first time!"; right the first time: "Golden car delivered!") and the express at 6 in a row (green signal, "The express is through!"). The Noun Line (E8-O12): golden cars and the siding (a missed car waits on the siding; "Empty siding!" when every car is won back). The end card counts "golden cars: X of Y". The intro says the chapter's goal. No money change: golden cars pay like any car (the server sets every amount).
+- **Look:** at 1366 Reb Yona stands clear of the clock pole and the signal (clock and signal moved beside each other, Reb Yona to their left); the boy signalman stands left of the lever buttons, fully seen.
+- **Feel:** the end card says "All aboard! On time." (no lone word on a second line).
+- **Still waits on art:** the station hall, the cars and the far city are code-drawn shapes until order GAME-E3-2 (written in `docs/art-orders/GAME-E3-2.md`) is sent from a session with the image account's address and its pictures come back. Pictures are never drawn in code.
+- Test: the 1366 run from the lesson must see a golden car and the end card's count. MISTAKES.md 24-25 added.

@@ -46,7 +46,7 @@
       why: '5 × 4 = 20 and 5 × 5 = 25. 24 ÷ 5 = 4 R 4: <b>no</b>. 5 is not a factor of 24.', pay: '5 does not fit!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 8, say: 'Warm-up! What is 96 ÷ 12?', show: B('96 ÷ 12 = ?'), why: '12 × 8 = 96: <b>8</b>.', pay: '8!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pad', n: 7, say: 'Warm-up! What is 84 ÷ 12?', show: B('84 ÷ 12 = ?'), why: '12 × 7 = 84: <b>7</b>.', pay: '7!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'qr', a: 30, b: 4, q: 7, r: 2, n: '7 R 2', say: 'Warm-up! Divide 30 ÷ 4.', short: '30 ÷ 4', why: '4 × 7 = 28. 2 left: <b>7 R 2</b>.' }, 'learn', PV.go);

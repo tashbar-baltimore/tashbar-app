@@ -81,7 +81,7 @@
     var puffTex = (function () { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })();
     function puff(pos, color, size, life, up) { var sp = new T.Sprite(new T.SpriteMaterial({ map: puffTex, color: color || '#ffffff', transparent: true, depthWrite: false, opacity: 0.9 })); sp.position.copy(pos); sp.scale.setScalar(size || 0.6); scene.add(sp); steam.push({ s: sp, t: 0, life: life || 1.4, up: up == null ? 1.6 : up, grow: (size || 0.6) * 2.4 }); }
     var railMat = St.mat('granite', 1, 30, { metal: 0.55, rough: 0.4, tint: '#a8a29a' }), sleeperMat = St.mat('wood', 1, 0.25, { tint: '#8a6a4a' });
-    var carBodyMat = St.mat('wood', 1, 1, { tint: '#c7a47a' }), carRoofMat = St.mat('slate', 1, 1, { tint: '#7d8794' });
+    var carBodyMat = St.mat('wood', 1, 1, { tint: '#c7a47a' }), carRoofMat = St.mat('slate', 1, 1, { tint: '#7d8794' }), goldRoofMat = St.mat('brass', 1, 1, { metal: 0.6, rough: 0.35 });
 
     /* Reb Yona, the stationmaster (the shared game-guide picture until GAME-E3-1 arrives), and the station clock: set on the yard */
     var yona = null, boy = null, yBase = 0;
@@ -138,7 +138,7 @@
       /* the switch blade and its signal */
       blade = new T.Group(); blade.position.set(SW.x, 0.24, SW.z + 0.9); Y.add(blade);
       var bl = St.mesh(new T.BoxGeometry(0.12, 0.1, 2.4), 'brass', 1, 1, { metal: 0.6, rough: 0.35 }); bl.position.z = -1.2; blade.add(bl);
-      var sig = new T.Group(); sig.position.set(LINE[0] - 0.4 + (n === 2 ? 1.0 : 0), 0, SW.z - 2.6); if (n > 2) sig.position.x = (LINE[0] + LINE[1]) / 2; Y.add(sig);
+      var sig = new T.Group(); sig.position.set(LINE[0] - 0.4 + (n === 2 ? 1.0 : 0), 0, SW.z - 2.6); if (n > 2) sig.position.x = (LINE[0] + LINE[1]) / 2 + 0.6;   /* beside the clock, clear of Reb Yona (review SW-1-FIX) */ Y.add(sig);
       var pole = St.mesh(new T.CylinderGeometry(0.08, 0.1, 2.8, 10), 'slate', 1, 2); pole.position.y = 1.4; sig.add(pole);
       var head = St.mesh(new T.BoxGeometry(0.5, 0.7, 0.35), 'slate', 1, 1); head.position.y = 2.9; sig.add(head);
       var lamp = new T.Mesh(new T.SphereGeometry(0.15, 16, 10), lampMat); lamp.position.set(0, 2.95, 0.2); sig.add(lamp);
@@ -187,14 +187,14 @@
     }
     function place0() {   /* Reb Yona and the clock at the front of the platform he sees first */
       var n = LINE.length, px = n ? (n === 2 ? 0 : (LINE[0] + LINE[1]) / 2) : 0;
-      clock.position.set(px + (n > 2 ? 0.2 : 0), 3.5, Z0 - 2.4);
-      if (yona) { yona.position.set(px - (tall ? 0.55 : 0.8) * (n > 2 ? 0.5 : 1), 0.92, Z0 - 2.0); yBase = 0.92; }
-      if (boy) boy.position.set(tall ? -2.1 : -3.1, 0, SW.z + (tall ? 3.3 : 4.6));
+      clock.position.set(px + (n > 2 ? 0.6 : 0.3), 3.5, Z0 - 2.4);
+      if (yona) { yona.position.set(px - (tall ? 0.55 : 0.8) * (n > 2 ? 0.9 : 1), 0.92, Z0 - 2.0); yBase = 0.92; }
+      if (boy) boy.position.set(tall ? -2.1 : -4.9, 0, SW.z + (tall ? 3.3 : 3.9));   /* clear of the lever buttons at 1366 */
     }
-    function makeCar(word) {
+    function makeCar(word, gold) {
       var g = new T.Group();
       var body = new T.Mesh(new T.BoxGeometry(1.35, 1.1, 2.0), carBodyMat); body.position.y = 1.05; body.castShadow = true; body.receiveShadow = true; g.add(body);
-      var rf = new T.Mesh(new T.BoxGeometry(1.55, 0.16, 2.2), carRoofMat); rf.position.y = 1.68; rf.castShadow = true; g.add(rf);
+      var rf = new T.Mesh(new T.BoxGeometry(1.55, 0.16, 2.2), gold ? goldRoofMat : carRoofMat); rf.position.y = 1.68; rf.castShadow = true; g.add(rf);
       [-0.66, 0.66].forEach(function (z) { [-0.58, 0.58].forEach(function (x) { var w = new T.Mesh(wheelGeo, wheelMat); w.scale.set(0.75, 1, 0.75); w.rotation.z = Math.PI / 2; w.position.set(x, 0.36, z); g.add(w); }); });
       var holder = new T.Group(); holder.position.y = 1.78; g.add(holder);
       if (word) { var pw = Math.min(4.2, Math.max(tall ? 2.6 : 3.0, word.length * 0.36)), ph = tall ? 1.15 : 1.3;
@@ -228,8 +228,8 @@
     var api = {
       flat: false, setTracks: setTracks, toot: toot,
       /* a car rolls in to wait before the switch; done() when it stands there (the levers wake then) */
-      arrive: function (word, secs, done) {
-        var car = makeCar(word), r0 = routeTo(0, -10), uw = uOf(r0, WAIT); cur = { car: car, r0: r0 };
+      arrive: function (word, secs, done, gold) {
+        var car = makeCar(word, gold), r0 = routeTo(0, -10), uw = uOf(r0, WAIT); cur = { car: car, r0: r0 };
         placeOn(car, r0, 0); tween(Math.max(1.0, secs), function (t) { placeOn(car, r0, uw * easeOut(t)); }, done);
       },
       right: function (k, done) {
@@ -323,7 +323,12 @@
 
   /* the platforms' goals (1.0's PLAT): every line fills its trains; some platforms add a goal of their own */
   var GOAL = { p2: { text: 'Green signal: 5 right in a row.', streak: 5, done: 'Green signal!' }, p3: { text: 'Heavy freight: 8 right in a row.', streak: 8, done: 'Heavy freight on time!' },
-    p4: { text: 'Twin cars: the same word can come back with a new job.' }, p5: { text: 'Empty siding: win back every car you missed.' } };
+    p4: { text: 'Twin cars: the same word can come back with a new job.' }, p5: { text: 'Empty siding: win back every car you missed.' },
+    /* the Level 2 lines (review SW-1-FIX): each chapter has its own twist too */
+    q1: { text: 'Golden cars: get them right the first time. The express comes at 6 in a row.', streak: 6, done: 'The express is through!', gold: true },
+    q2: { text: 'Golden cars: get them right the first time. Missed cars wait on the siding: win them back.', gold: true, siding: true } };
+  function goal() { return R ? GOAL[B.level(R.lv).ch] || {} : {}; }
+  function sidingOn() { return R && (B.level(R.lv).ch === 'p5' || !!goal().siding); }
   /* ---------- 3. before a line: How to do it (the lesson's steps and one worked car) ---------- */
   function intro(lv) {
     var l = B.level(lv), h = B.howTo(lv); R = null; armed = false; $('#card').hidden = true;
@@ -356,7 +361,7 @@
     var l = B.level(lv); if (!l) return map();
     if (W && W.setTracks) W.setTracks(colorsOf(lv));
     S.filled = 0; S.fresh = false;   /* a new line: the cars on the trains start again (the money and the best streak go on) */
-    R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {} };
+    R = { lv: lv, queue: deal(lv), shown: 0, first: 0, fresh: 0, best: 0, streak: 0, seen: {}, used: {}, golds: 0, gold: 0 };
     R.queue.forEach(function (c) { R.used[c.lv + '#' + c.i] = 1; });
     ui.innerHTML = ''; $('#card').hidden = false; hud(); next();
   }
@@ -372,15 +377,16 @@
     if (!R) return;
     if (!R.queue.length) return finish();
     var c = R.queue.shift(), it = B.item(c.lv, c.i);
-    cur = { lv: c.lv, i: c.i, it: it, again: !!c.again, review: !!c.review, twin: !!c.twin, missed: false }; seq++; S.item(); if (cur.again) S.paid = true;
+    cur = { lv: c.lv, i: c.i, it: it, again: !!c.again, review: !!c.review, twin: !!c.twin, missed: false, gold: !!goal().gold && !c.again && !c.twin && !c.review && R.fresh % 5 === 3 }; seq++; S.item(); if (cur.again) S.paid = true;
     R.shown++; if (!cur.again) R.fresh++;
-    var tag = cur.again ? 'This car is back' : cur.twin ? 'Twin car: the same word, a new sentence' : cur.review ? 'Review car: ' + B.level(c.lv).name : '';
-    if (B.level(R.lv).ch === 'p5' && R.siding) tag = (tag ? tag + ' · ' : '') + 'On the siding: ' + R.siding + (R.siding === 1 ? ' car' : ' cars') + ' to win back';
+    if (cur.gold) R.golds++;
+    var tag = cur.gold ? 'Golden car: get it right the first time!' : cur.again ? 'This car is back' : cur.twin ? 'Twin car: the same word, a new sentence' : cur.review ? 'Review car: ' + B.level(c.lv).name : '';
+    if (sidingOn() && R.siding) tag = (tag ? tag + ' · ' : '') + 'On the siding: ' + R.siding + (R.siding === 1 ? ' car' : ' cars') + ' to win back';
     $('#card').innerHTML = (tag ? '<div class="sw-tag">' + esc(tag) + '</div>' : '') + cardHtml(it) + '<div class="sw-ask">' + esc(it.ask) + '</div>';
     levers(false);
     speak(it.say + ' ' + it.ask);
     var secs = Math.min(3.2, 1.0 + it.say.split(' ').length * 0.18);   /* the car reaches the switch as the reading ends (1.0's B5: the levers wake no sooner) */
-    var mine = seq; W.arrive(it.plate || '', secs, function () { if (mine === seq && R) { armed = true; levers(true); } });
+    var mine = seq; W.arrive(it.plate || '', secs, function () { if (mine === seq && R) { armed = true; levers(true); } }, cur.gold);
   }
   function levers(on, mark) {
     if (!cur) { $('#levers').innerHTML = ''; return; }
@@ -406,8 +412,9 @@
       var firstTry = !cur.again && !cur.missed; if (firstTry) R.first++;
       R.streak++; R.best = Math.max(R.best, R.streak); W.streak(R.streak);
       W.cheer();
+      if (cur.gold && firstTry) { R.gold++; setTimeout(function () { S.banner('<b>Golden car delivered!</b>'); S.tone([[880, .08], [1175, .08], [1568, .2]]); }, 500); }
       var g = GOAL[B.level(R.lv).ch]; if (g && g.streak && R.streak === g.streak) { R.goal = true; W.signal('#2fbf4f'); setTimeout(function () { S.banner('<b>' + esc(g.done) + '</b>'); S.tone([[784, .1], [988, .1], [1175, .25]]); }, 700); }
-      if (cur.again && R.siding > 0) { R.siding--; if (!R.siding && B.level(R.lv).ch === 'p5') setTimeout(function () { S.banner('<b>Empty siding!</b> Every car is back.'); }, 700); }
+      if (cur.again && R.siding > 0) { R.siding--; if (!R.siding && sidingOn()) setTimeout(function () { S.banner('<b>Empty siding!</b> Every car is back.'); }, 700); }
       /* THE JUNCTION'S TWIN CARS (1.0, chapter p4): after a right car, about half the time the same word comes next in another sentence, with another job */
       var lvl = B.level(it.lv);
       if (/^J/.test(lvl.id) && lvl.ch === 'p4' && !cur.again && !cur.twin && Math.random() < 0.5) {
@@ -447,13 +454,13 @@
     var r = R; R = null; cur = null; armed = false; $('#levers').innerHTML = '';
     var n = Math.max(1, r.fresh), ok = r.first, frac = ok / n, pass = frac >= PASS, st = ok === n ? 3 : pass ? 2 : 1, l = B.level(r.lv), old = P.lv[r.lv] || {};
     P.lv[r.lv] = { pass: !!(old.pass || pass), best: Math.max(old.best || 0, ok), stars: Math.max(old.stars || 0, st) }; save();
-    $('#card').innerHTML = '<div class="sw-q">' + (pass ? 'All aboard! The trains leave on time.' : 'The trains are loaded.') + '</div>';
+    $('#card').innerHTML = '<div class="sw-q">' + (pass ? 'All aboard! On time.' : 'The trains are loaded.') + '</div>';
     speak(pass ? 'All aboard! The trains leave on time!' : 'The trains are loaded. Try the line again to get more right the first time.');
     if (pass) { S.banner('<b>All aboard!</b> On time!'); W.signal('#2fbf4f'); W.cheer(); }
     W.leave(function () {
       $('#card').hidden = true;
       var html = '<h2>' + (pass ? 'On time!' : 'Good work, signalman!') + '</h2>' + S.finish(st) +
-        '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '</p>' +
+        '<p class="sw-res">' + ok + ' of ' + n + ' cars right the first time' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + (r.golds ? ' · golden cars: ' + r.gold + ' of ' + r.golds : '') + '</p>' +
         '<p class="sw-res2">' + (pass ? esc(l.name) + ': done.' : 'Get ' + Math.ceil(PASS * n) + ' of ' + n + ' right the first time to finish the line.') + '</p>';
       var nx = B.rung(l.skill).filter(function (o) { return !passed(o.id); })[0];
       if (FROM) {
