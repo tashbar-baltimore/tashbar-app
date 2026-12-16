@@ -1,6 +1,6 @@
 # Picture order WS-WORDS-1: Word Study word pictures, Grades 2, 4, 5 (152 pictures)
 
-Ordered 2026-12-16 by seat ART-PX for the HoS (his choice, 2026-12-16: a matching storybook set instead of the Pixabay clip art, which he found "lame"). Sent by email to the HoS's image account as a reply in the WS-KIT-1 thread.
+**Status: all 152 RECEIVED 2026-12-16 (05:22-14:13 UTC), checked, in art/ and on the spelling items.** Ordered 2026-12-16 by seat ART-PX for the HoS (his choice, 2026-12-16: a matching storybook set instead of the Pixabay clip art, which he found "lame"). Sent by email to the HoS's image account as a reply in the WS-KIT-1 thread.
 
 **What they are for:** one picture of what the word means on each spelling item (above the sound boxes), never in the spelling test, never showing the spelling. Every word's meaning was checked against its unit's sentence (e.g. *horn* is a shofar, *key* is Abba's shul key, *barge* is a coal boat). Words left out on purpose: *can* (a verb there), *queen* (Esther), *paint* (a verb), abstract words.
 
