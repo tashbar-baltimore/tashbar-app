@@ -36,3 +36,4 @@ Every reviewer adds a line here when it finds a kind of mistake that is not on t
 ## Process
 18. **Building ahead of reviews.** At most one batch waiting for review per builder. While you wait, review someone else's batch or fix review notes.
 19. **Fixing one unit and not the maker.** A fix that applies to every unit goes in the maker once; then re-test every unit.
+20. **A part that can trap the boy** (BLEND-1: Snowline was mapped as a lesson's game half but never posts 'half-done', so he could never get back to Done). Check: every way into a screen has a way out that the test plays to the end; a test that plays only one game proves nothing about the others.
