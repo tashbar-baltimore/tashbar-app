@@ -93,5 +93,5 @@ GRU({
     W('Where does the predicate start? Who\'s right?', '<b>The little lamb ran away.</b>', ['Dovid', 'It starts at little.'], ['Avi', 'It starts at ran.'], 1, '<b>The little lamb</b> is the subject. <b>ran</b> starts the predicate.')
   ],
   done: { say: 'I can find the predicate of a sentence!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
-    made: 'Shmuli\'s list, with the predicates you added', home: 'tell someone what each person at home did today. Say who, then what he did.' }
+    made: 'Shmuli\'s list, with the predicates you added', home: 'Tell someone what each person at home did today. Say who, then what he did.' }
 });

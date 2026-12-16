@@ -94,5 +94,5 @@ GRU({
     W('What is the subject? Who\'s right?', '<b>The rain soaked the chairs.</b>', ['Dovid', 'the chairs'], ['Avi', 'the rain'], 1, 'What soaked them? <b>The rain</b>.')
   ],
   done: { say: 'I can find the subject of a sentence!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
-    made: 'Eli\'s story, with the subjects you added', home: 'point to a sentence in a book. Ask: who or what is it about?' }
+    made: 'Eli\'s story, with the subjects you added', home: 'Point to a sentence in a book. Ask: who or what is it about?' }
 });

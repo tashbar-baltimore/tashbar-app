@@ -31,10 +31,10 @@ GRU({
   ],
   teach: [
     { label: 'what he does', title: 'An <em>action verb</em> tells what someone does.', text: 'Shmuli pushed the little red ship.',
-      steps: [['Who? <b>Shmuli</b>.', [0], 'hA'], ['What did he do? He <b>pushed</b>.', [1], 'hD'], ['<b>pushed</b> is an <b>action verb</b>.', []]],
+      steps: [['Who? <b>Shmuli</b>.', [0], 'hA'], ['What did he do? He <b>pushed</b>.', [1], 'hD'], ['<b>Pushed</b> is an <b>action verb</b>.', []]],
       end: 'An action verb tells what someone or something does.' },
     { label: 'things act too', title: 'Animals and things do actions <em>too</em>.', text: 'The ship zoomed across the tub.',
-      steps: [['The subject: <b>The ship</b>.', [0, 1], 'hA'], ['What did it do? It <b>zoomed</b>.', [2], 'hD'], ['<b>across the tub</b> tells where. Not a verb.', [3, 4, 5], 'hC']],
+      steps: [['The subject: <b>The ship</b>.', [0, 1], 'hA'], ['What did it do? It <b>zoomed</b>.', [2], 'hD'], ['<b>Across the tub</b> tells where. Not a verb.', [3, 4, 5], 'hC']],
       end: 'Find what the subject did. That word is the action verb.' },
     { label: 'quiet actions', title: 'Some actions are <em>quiet</em>.', text: 'Hop slept on the warm towel.',
       steps: [['Who? <b>Hop</b>.', [0], 'hA'], ['What did he do? He <b>slept</b>.', [1], 'hD'], ['You cannot hear it, but Hop did it!', []]],
@@ -81,8 +81,8 @@ GRU({
       B('Then we laughed.', 'Add the last line. Pick a verb.', 'Then we <b>laughed</b> (or cheered, or clapped).', ['cheered', 'clapped'], { to: '*', show: S('Then we ___.') })
     ] },
   oops: { who: 'Dovid', say: 'Dovid picked the verb. What went wrong?', wrote: 'Dovid says: In <b>The little ship sank.</b> the verb is <b>little</b>.',
-    opts: ['little tells what kind. sank is the verb.', 'ship is the verb.', 'Nothing is wrong.'], right: 0,
-    why: '<b>little</b> tells what kind of ship. What did the ship do? It <b>sank</b>.', pay: 'The ship sank!',
+    opts: ['Little tells what kind. Sank is the verb.', 'Ship is the verb.', 'Nothing is wrong.'], right: 0,
+    why: '<b>Little</b> tells what kind of ship. What did the ship do? It <b>sank</b>.', pay: 'The ship sank!',
     fix: P('Which is the action verb?', '<b>The little ship sank.</b>', ['little', 'ship', 'sank'], 2, 'What did the ship do? It <b>sank</b>.') },
   mixed: [
     P('Where does the comma go?', 'May 8 2026', ['May, 8 2026', 'May 8, 2026', 'May 8 2026,'], 1, 'Between the day and the year: <b>May 8, 2026</b>.'),
@@ -104,5 +104,5 @@ GRU({
     T('Abba laughed and clapped.', ['laughed', 'clapped'], 'Tap the two action verbs.', 'What did Abba do? He <b>laughed</b> and <b>clapped</b>.')
   ],
   done: { say: 'I can find action verbs!', pic: '/pics/g1-ship-p8.webp', alt: 'Hop sleeps on a striped towel in the sun while Shmuli and Eli tiptoe away with the ship',
-    made: 'The lines you made zoom', home: 'act out three action verbs at home: jump, clap, wave.' }
+    made: 'The lines you made zoom', home: 'Act out three action verbs at home: jump, clap, wave.' }
 });

@@ -39,7 +39,7 @@ GRU({
     { label: 'inside actions', title: 'Some actions happen <em>inside</em>.', text: 'Zeidy remembered his Zeidy and smiled.',
       steps: [['<b>Remembered</b> happens in his mind.', [1], 'hD'], ['You cannot see it, but he did it.', [1], 'hA'], ['<b>Smiled</b> is an action you can see.', [5], 'hD']],
       end: 'Thinking words are verbs too: thought, wondered, knew.' },
-    { label: 'thing or action?', title: 'Same word, two jobs? Read the <em>sentence</em>.', text: 'We map the harbor on the old map.',
+    { label: 'Thing or action?', title: 'Same word, two jobs? Read the <em>sentence</em>.', text: 'We map the harbor on the old map.',
       steps: [['<b>We map</b>: it is what we do. A verb.', [1], 'hD'], ['<b>The old map</b>: a thing. A noun.', [7], 'hB'], ['Ask: is it doing, or is it a thing?', []]],
       end: 'Ask what the word does in the sentence.' }
   ],

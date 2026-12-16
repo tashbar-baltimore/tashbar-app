@@ -18,7 +18,7 @@ GRU({
   hookb: P('Whose spoon is it?', "<b>Shmuli's spoon</b>", ['It belongs to Shmuli.', 'There are many Shmulis.', 'Shmuli wants a spoon.'], 0, "The <b>'s</b> shows the spoon belongs to Shmuli.", { pay: 'You read the little mark!' }),
   warm: [
     T('Abba put the cake in the oven.', ['Abba', 'cake', 'oven'], 'Tap the three nouns.', 'Nouns: <b>Abba, cake, oven</b>.'),
-    GR.spell('dishes', 'Spell the word for more than one.', 'Eli dried the ___.', '<b>dish</b> ends in sh. Add -es: <b>dishes</b>.')
+    GR.spell('dishes', 'Spell the word for more than one.', 'Eli dried the ___.', '<b>Dish</b> ends in sh. Add -es: <b>dishes</b>.')
   ],
   teach: [
     { label: 'belongs to', title: "Add <em>'s</em> to show who owns it.", text: "Shmuli's spoon is in the bowl.",
@@ -28,7 +28,7 @@ GRU({
       steps: [["<b>Abba</b> + <b>'s</b> = <b>Abba's</b>.", [0], 'hA'], ['The little mark is an <b>apostrophe</b>.', [0], 'hC'], ['Write the mark up high, then the s.', []]],
       end: 'The apostrophe goes up high, before the s.' },
     { label: 'not every s', title: 'Not every <em>s</em> gets a mark.', text: "Zeidy's cakes are on the table.",
-      steps: [["<b>Zeidy's</b>: the cakes belong to Zeidy. A mark!", [0], 'hA'], ['<b>cakes</b>: just more than one. No mark!', [1], 'hB'], ["Owner? Add 's. More than one? Just s.", []]],
+      steps: [["<b>Zeidy's</b>: the cakes belong to Zeidy. A mark!", [0], 'hA'], ['<b>Cakes</b>: just more than one. No mark!', [1], 'hB'], ["Owner? Add 's. More than one? Just s.", []]],
       end: "Belongs to: 's. More than one: just s." }
   ],
   we: [
@@ -73,11 +73,11 @@ GRU({
     ] },
   oops: { who: 'Naftali', say: 'Naftali added a mark. What went wrong?', wrote: "Naftali wrote: <b>Abba baked two cake's.</b>",
     opts: ['He needs two marks.', 'Two cakes is just more than one. No mark.', 'He should write two cake.'], right: 1,
-    why: '<b>cakes</b> just means more than one. Nobody owns anything here. No mark.', pay: 'More than one: no mark!',
+    why: '<b>Cakes</b> just means more than one. Nobody owns anything here. No mark.', pay: 'More than one: no mark!',
     fix: B('Abba baked two cakes.', 'Fix it. Build it right.', 'More than one: just s. <b>cakes</b>.', ["cake's"]) },
   mixed: [
     T('The class saw a flock of geese.', ['class', 'flock'], 'Tap the two collective nouns.', 'Groups: <b>class, flock</b>.'),
-    GR.spell('benches', 'Spell the word for more than one.', 'The boys sat on the ___.', '<b>bench</b> ends in ch. Add -es: <b>benches</b>.'),
+    GR.spell('benches', 'Spell the word for more than one.', 'The boys sat on the ___.', '<b>Bench</b> ends in ch. Add -es: <b>benches</b>.'),
     So('Sort: telling or asking?', ['Statement', 'Question'], [['is the cake done', 1], ['the oven is hot', 0], ['can I help', 1], ['Hop ate it', 0]], 'Questions ask: <b>Is the cake done? Can I help?</b>')
   ],
   check: [
@@ -95,5 +95,5 @@ GRU({
     P('Which word needs a mark?', '<b>Hop ate Shmulis carrots.</b>', ['Hop', 'carrots', 'Shmulis'], 2, "The carrots belong to Shmuli: <b>Shmuli's</b>.")
   ],
   done: { say: "I can show who owns it with 's!", pic: '/pics/g1-cake-p7.webp', alt: 'Zeidy opens the bakery door with his arms wide and a big smile',
-    made: 'The bakery labels you fixed', home: "find three things at home. Say whose they are: Abba's chair." }
+    made: 'The bakery labels you fixed', home: "Find three things at home. Say whose they are: Abba's chair." }
 });
