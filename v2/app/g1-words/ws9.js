@@ -1,0 +1,44 @@
+/* v2/app/g1-words/ws9.js: Level 1 Word Study, Unit 9 (long a, a_e). Code WS.G1.U09.
+   SOURCE: Mrs. Khaver's Grade 1 spelling book, long a (a_e) (her list was not read in full: the words are our own, same pattern):
+   cake make bake gate late tape cape game name same cave wave. Our own sentences (6 words or fewer).
+   Builds on: Unit 8 and the short a of Unit 1. The e at the end is quiet and makes the a say its name. Engine: l1-unit.js (pattern mode). */
+L1U({
+id: 'g1-ws9', skill: 'I can read and spell long a words with magic e.', builds: 'ch, tch, wh, ph (chin, match)',
+game: { game: 'snowline', skill: 'WS.G1.U09' },
+v: 'a', known: ['a', 'i', 'o', 'e', 'u'],
+words: ['cake', 'make', 'bake', 'gate', 'late', 'tape', 'cape', 'game', 'name', 'same', 'cave', 'wave'],
+SENT: {
+ cake: 'Ima baked a big ___.', make: 'Let us ___ a card.', bake: 'We ___ challah for Shabbos.', gate: 'Shut the ___, please.',
+ late: 'Do not be ___.', tape: 'Fix it with ___.', cape: 'The king has a red ___.', game: 'We play a ___.',
+ name: 'Write your ___ here.', same: 'Our hats are the ___.', cave: 'A bear sleeps in a ___.', wave: 'I ___ to Zeidy.'
+},
+pat: { test: /^[^aeiou]+a[^aeiou]e$/, ls: ['short a, like cat', 'long a, like cake'],
+ sort: [['long a, like cake', ['cake', 'gate', 'rake', 'cape', 'snake', 'cage']], ['short a, like cat', ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam', 'bat']]],
+ findSay: 'Tap the pictures with long a.', sortSay: 'Sort: long a or short a?',
+ near: ['t', 'p', 'm', 'n', 'd', 'g', 'l'],
+ other: ['cap', 'tap', 'man', 'mad', 'can', 'hat', 'van', 'pat'],
+ read: ['cake', 'gate', 'rake', 'cape', 'snake'] },
+eNote: ['The e makes the a say its name', 'Without the e, the a is short'],
+hook: { label: 'A cake', title: 'Shmuli made a <em>cake</em>!', pic: '/pics/g1-cake-cover.webp', alt: 'Shmuli proudly holds up a frosted cake in the bakery beside Abba in his apron',
+ lines: ['Shmuli made a <b>cake</b>!', 'Say <b>cake</b>: c, a, k.', 'The a says its name: a! That is <b>long a</b>.', 'The e at the end is quiet. It is a <b>magic e</b>.'] },
+warm: [['chip', 'I ate a chip.'], ['catch', 'Catch the ball.']],
+teach: [
+ { label: 'magic e', title: 'Watch me spell <em>cape</em>.', pic: '/pics/ws-w-cape.webp', parts: ['c', 'a', 'p', 'e'],
+   notes: ['First sound: <b>c</b>.', 'Then <b>a</b>. Here it says its name: long a.', 'Then <b>p</b>.', 'Last, a quiet <b>e</b>. It makes the a say its name.'], end: 'c · a · p · e. <b>cape</b>! Without the e, it is cap.' },
+ { label: 'cake', title: 'Watch me spell <em>cake</em>.', pic: '/pics/kabc-pic-cake.webp', parts: ['c', 'a', 'k', 'e'],
+   notes: ['First sound: <b>c</b>.', 'Then <b>a</b>, long a.', 'Then <b>k</b>.', 'Last, the quiet <b>e</b>.'], end: 'c · a · k · e. <b>cake</b>!' },
+ { label: 'gate', title: 'Watch me spell <em>gate</em>.', pic: '/pics/kabc-pic-gate.webp', parts: ['g', 'a', 't', 'e'],
+   notes: ['First sound: <b>g</b>.', 'Then <b>a</b>, long a.', 'Then <b>t</b>.', 'Last, the quiet <b>e</b>.'], end: 'g · a · t · e. <b>gate</b>!' }],
+who: { kind: 'who', say: 'How do you spell "tape"? Who’s right?',
+ opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'tap' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'tape' }], right: 1,
+ why: 'In <b>tape</b> the a says its name, so it needs the magic e. (tap has a short a.)', pay: 'Eli used the magic e!', hint: 'Does the a say its name? Then add e.' },
+we3: 'game',
+chain: ['can', 'cane', 'lane', 'lake', 'make', 'made', 'mad'],
+oops: { say: 'Eli wrote this. What went wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli', wrote: 'Ima baked a big <b>cak</b>.',
+ opts: ['Long a needs a magic e at the end.', 'The first sound is wrong.', 'A sound is missing in the middle.'], right: 0,
+ why: 'In <b>cake</b> the a says its name, so add the magic e: <b>cake</b>.', pay: 'You added the magic e!', w: 'cake' },
+review: [['cap', 'Put on your cap.'], ['chop', 'Abba will chop the wood.']],
+heart: [['come', 'Come and see!'], ['some', 'I want some.']],
+done: { say: 'I can read and spell long a words!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds up a plate with a piece of the flat cake while he, Shmuli and Abba laugh',
+ home: 'say cap and cape, tap and tape. Which one says its name?' }
+});

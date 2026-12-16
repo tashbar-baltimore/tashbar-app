@@ -22,7 +22,7 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 
 ## Next (exact)
 1. (done) Review WS-G1-A fixed in the maker, see the end of this file.
-2. Units 6-10 (batch WS-G1-B). Then Units 6-10: blends; digraphs th, sh; ch, tch, wh, ph; long a (a_e); long i (i_e) (program.json Level 1 rows 6-10). The maker needs:
+2. Units 6-10 (batch WS-G1-B): BUILT on the maker's pattern mode (cfg.pat), check-keys 0 fails, 10 OK 0 fails. NEXT: look at the new screens (team tiles, short/long pick, sorts) at 1366 and 390, program.json rows 6-10, audit, review queue line. Then Units 6-10: blends; digraphs th, sh; ch, tch, wh, ph; long a (a_e); long i (i_e) (program.json Level 1 rows 6-10). The maker needs:
    CCVC/CVCC words (WORDS check allows only CVC now), and the digraph units need letter-team tiles (sh as one tile) like ws-unit TEAMS.
 4. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U05 (note in snowline card).
 
