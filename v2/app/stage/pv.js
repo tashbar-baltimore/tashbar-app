@@ -19,6 +19,16 @@
   PV.PLACE = ['hundreds', 'tens', 'ones'];
   PV.pl = function (k, i) { return k + ' ' + (k === 1 ? ['hundred', 'ten', 'one'][i] : PV.PLACE[i]); };
   PV.nm = function (i, k) { return k + ' ' + PV.NAME[i][k === 1 ? 0 : 1]; };
+  /* big numbers (Grades 3-5): place names to the millions, numbers with commas, the value of each place */
+  PV.PLACES7 = ['millions', 'hundred thousands', 'ten thousands', 'thousands', 'hundreds', 'tens', 'ones'];
+  PV.fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  PV.wordsL = function (n) {   /* number words to 999,999 */
+    var th = Math.floor(n / 1000), r = n % 1000, w = [];
+    if (th) w.push(PV.words(th) + ' thousand');
+    if (r || !th) w.push(PV.words(r));
+    return w.join(' ');
+  };
+  PV.big = function (n) { return n >= 10000 ? PV.fmt(n) : String(n); };
 
   /* pictures of pieces (clean interface, not illustration) */
   PV.pieces = function (h, t, o, u) {
@@ -52,10 +62,10 @@
 
   /* THE PLACE CHART + KEYPAD: digits fill from the left; tap a place to fix it. */
   PV.chart = function (host, places, onCheck, o) {
-    o = o || {}; var names = places === 2 ? ['tens', 'ones'] : PV.PLACE, d = [], cur = 0;
+    o = o || {}; var names = places === 2 ? ['tens', 'ones'] : places > 3 ? PV.PLACES7.slice(7 - places) : PV.PLACE, d = [], cur = 0;
     for (var i = 0; i < places; i++) d.push('');
     var draw = function () {
-      host.innerHTML = '<div class="chartwrap"><div class="chart">' + names.map(function (n, i) { return '<div class="pl' + (i === cur ? ' cur' : '') + (o.lit === i ? ' lit' : '') + '" data-pl="' + i + '"><small>' + n + '</small><b>' + d[i] + '</b></div>'; }).join('') + '</div>' +
+      host.innerHTML = '<div class="chartwrap"><div class="chart' + (places > 3 ? ' bigc' : '') + '">' + names.map(function (n, i) { return (places > 3 && i && (places - i) % 3 === 0 ? '<span class="comma">,</span>' : '') + '<div class="pl' + (i === cur ? ' cur' : '') + (o.lit === i ? ' lit' : '') + '" data-pl="' + i + '"><small>' + n + '</small><b>' + d[i] + '</b></div>'; }).join('') + '</div>' +
         '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
       $$('[data-pl]', host).forEach(function (p) { p.onclick = function () { cur = +p.dataset.pl; d[cur] = ''; draw(); }; });
       $$('[data-k]', host).forEach(function (b) { b.onclick = function () {
@@ -153,15 +163,15 @@
         svg.appendChild(r); })(k);
       $('#actok').onclick = function () { if (v == null) { PV.info('Tap a line on the graph.'); return; } done(v, $('#actok')); }; }
   };
-  PV.pad = function (host, onCheck) {
-    var d = '';
+  PV.pad = function (host, onCheck, max) {
+    var d = ''; max = max || 4;
     var draw = function () {
-      host.innerHTML = '<div class="chartwrap"><div class="padbox">' + (d || '&nbsp;') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') +
+      host.innerHTML = '<div class="chartwrap"><div class="padbox">' + (d ? (max > 4 ? PV.fmt(d) : d) : '&nbsp;') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') +
         '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
       $$('[data-k]', host).forEach(function (b) { b.onclick = function () { var k = b.dataset.k;
         if (k === 'del') { d = d.slice(0, -1); draw(); return; }
         if (k === 'ck') { if (!d) { PV.info('Type a number first.'); return; } onCheck(+d, b); return; }
-        if (d.length < 4) { d = (d === '0' ? '' : d) + k; draw(); } }; });
+        if (d.length < max) { d = (d === '0' ? '' : d) + k; draw(); } }; });
     };
     draw();
   };
@@ -179,6 +189,10 @@
   };
 
   PV.whyCmp = function (a, b) {
+    if (a > 999 || b > 999) { var A = String(a), B = String(b), sg2 = a > b ? '&gt;' : a < b ? '&lt;' : '=';
+      if (A.length !== B.length) return PV.big(a > b ? a : b) + ' has more digits, so it is bigger. <b>' + PV.big(a) + ' ' + sg2 + ' ' + PV.big(b) + '</b>.';
+      for (var q = 0; q < A.length; q++) if (A[q] !== B[q]) return 'Same until the ' + PV.PLACES7[7 - A.length + q] + ': ' + Math.max(+A[q], +B[q]) + ' is more than ' + Math.min(+A[q], +B[q]) + '. <b>' + PV.big(a) + ' ' + sg2 + ' ' + PV.big(b) + '</b>.';
+      return 'Every place is the same. <b>' + PV.big(a) + ' = ' + PV.big(b) + '</b>.'; }
     var x = PV.hto(a), y = PV.hto(b), sg = a > b ? '&gt;' : a < b ? '&lt;' : '=';
     for (var i = 0; i < 3; i++) if (x[i] !== y[i]) return (i ? 'The ' + PV.PLACE.slice(0, i).join(' and ') + ' are the same. ' : '') + 'Look at the ' + PV.PLACE[i] + ': ' + Math.max(x[i], y[i]) + ' is more than ' + Math.min(x[i], y[i]) + '. So <b>' + a + ' ' + sg + ' ' + b + '</b>.';
     return 'Every place is the same. <b>' + a + ' = ' + b + '</b>.';
@@ -235,6 +249,8 @@
   PV.resultOf = function (it, ans) {
     var unit = it.cm ? ' cm' : ' inches';
     switch (it.kind) {
+      case 'discs': return 'You made ' + PV.fmt(ans) + '. The order is ' + PV.fmt(it.n) + '.';
+      case 'col': return typeof ans === 'number' ? 'You got ' + PV.fmt(ans) + '.' : '';
       case 'build': return it.est ? 'You built ' + ans + '. The estimate is ' + it.n + '.' : 'You packed ' + ans + '. The order is ' + it.n + '.';
       case 'round': return it.v + ' is ' + Math.abs(it.v - ans) + ' from ' + ans + ', but ' + Math.abs(it.v - it.n) + ' from ' + it.n + '.';
       case 'deal': return ans && ans.length ? 'Your plates: ' + ans.join(', ') + '. ' + (ans.every(function (v) { return v === ans[0]; }) ? '' : 'Not fair yet.') : '';
@@ -855,18 +871,18 @@
     }
     if (it.kind === 'sign') {   /* tap <, = or > between two numbers */
       var pa = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.a).concat([6])) + '</div>' : '', pb = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.b).concat([6])) + '</div>' : '';
-      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp"><div>' + pa + '<b class="num">' + it.a + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + it.b + '</b></div></div>');
+      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp"><div>' + pa + '<b class="num">' + PV.big(it.a) + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + it.b + '</b></div></div>');
       var want = it.a > it.b ? '>' : it.a < it.b ? '<' : '=';
       $$('[data-g]').forEach(function (b) { b.onclick = function () { var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, PV.whyCmp(it.a, it.b)); }; });
       return;
     }
     if (it.kind === 'rank') {   /* tap the numbers from smallest to biggest */
       var got = [], sorted = it.nums.slice().sort(function (x, y) { return x - y; });
-      PV.show(sc, head + STAGE.say(it.say || 'Tap from <em>smallest</em> to <em>biggest</em>.') + '<div class="cards" id="rk">' + it.nums.map(function (n, i) { return '<button class="card" data-r="' + i + '"><b class="num">' + n + '</b><small class="rk"></small></button>'; }).join('') + '</div><div class="slipline" id="rl"></div>');
+      PV.show(sc, head + STAGE.say(it.say || 'Tap from <em>smallest</em> to <em>biggest</em>.') + '<div class="cards" id="rk">' + it.nums.map(function (n, i) { return '<button class="card" data-r="' + i + '"><b class="num">' + PV.big(n) + '</b><small class="rk"></small></button>'; }).join('') + '</div><div class="slipline" id="rl"></div>');
       $$('[data-r]').forEach(function (b) { b.onclick = function () {
         if (b.classList.contains('pick')) return; got.push(it.nums[+b.dataset.r]); b.classList.add('pick'); $('.rk', b).textContent = '#' + got.length;
-        $('#rl').innerHTML = got.map(function (n) { return '<span class="sl full" style="display:inline-grid;place-items:center">' + n + '</span>'; }).join('<b>&lt;</b>');
-        if (got.length === it.nums.length) { var ok = got.join() === sorted.join(); finish(ok, got, b, ok ? '' : 'Compare hundreds first, then tens. In order: <b>' + sorted.join(' &lt; ') + '</b>.'); }
+        $('#rl').innerHTML = got.map(function (n) { return '<span class="sl full" style="display:inline-grid;place-items:center">' + PV.big(n) + '</span>'; }).join('<b>&lt;</b>');
+        if (got.length === it.nums.length) { var ok = got.join() === sorted.join(); finish(ok, got, b, ok ? '' : (it.why || 'Compare hundreds first, then tens. In order: <b>' + sorted.map(PV.big).join(' &lt; ') + '</b>.')); }
       }; });
       return;
     }
@@ -893,17 +909,94 @@
       $$('[data-h]').forEach(function (b) { b.onclick = function () { if (at === it.to) return; var h = b.dataset.h; if (h === 'u') { if (hops.length) at -= hops.pop(); } else { hops.push(+h); at += +h; STAGE.tone([[500 + hops.length * 30, .06, .08, 'sine']]); } drawH(); }; });
       drawH(); return;
     }
+    if (it.kind === 'discs') {   /* place-value discs to the millions (Singapore): tap a bin to lay a disc, tap a disc to take it back; trade 10 for 1 to the left, break 1 into 10 to the right. it.places 4-7, it.start [digits], it.counts, it.brk */
+      var np = it.places || String(it.n).length, dv = (it.start || []).slice(), DL = 19, pw = function (i) { return Math.pow(10, np - 1 - i); };
+      while (dv.length < np) dv.unshift(0);
+      var dname = function (i) { return PV.PLACES7[7 - np + i]; }, dlab = function (i) { return PV.fmt(pw(i)); };
+      PV.show(sc, head + STAGE.say(it.say || ('Make <em>' + PV.fmt(it.n) + '</em>.')) + (it.show || '') + '<div id="w"></div>');
+      var drawDs = function () {
+        var h = '<div class="dmat" style="--np:' + np + '"><div class="dbins">';
+        for (var i = 0; i < np; i++) h += '<button class="dbin" data-da="' + i + '"' + (dv[i] >= DL ? ' disabled' : '') + ' aria-label="add a ' + dlab(i) + ' disc"><i class="disc dk' + (np - 1 - i) + '">' + dlab(i) + '</i></button>';
+        h += '</div><div class="dcols">';
+        for (var c = 0; c < np; c++) { var ds2 = ''; for (var k = 0; k < dv[c]; k++) ds2 += '<button data-dr="' + c + '" aria-label="take back a ' + dlab(c) + ' disc"><i class="disc dk' + (np - 1 - c) + '">' + dlab(c) + '</i></button>';
+          h += '<div class="dcol' + (dv[c] > 9 ? ' over' : '') + '"><h3>' + dname(c) + '</h3><div class="dgrp">' + ds2 + '</div><div class="cnt">' + (it.counts || dv[c] > 9 ? dv[c] : '') + '</div></div>'; }
+        h += '</div><div class="mat-act"><span>';
+        for (var t = 1; t < np; t++) if (dv[t] >= 10) h += '<button class="trade" data-dt="' + t + '">Trade 10 × ' + dlab(t) + ' for 1 × ' + dlab(t - 1) + '</button> ';
+        if (it.brk) for (var bk = 0; bk < np - 1; bk++) if (dv[bk] > 0 && dv[bk + 1] <= DL - 10) h += '<button class="trade brk" data-db="' + bk + '">Break a ' + dlab(bk) + '</button> ';
+        h += '</span><button class="st-go" id="dck">Check</button></div></div>';
+        $('#w').innerHTML = h;
+        $$('[data-da]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.da; if (dv[i] >= DL) return; dv[i]++; STAGE.tone([[440 + 60 * (np - i), .05, .08, 'sine']]); drawDs(); }; });
+        $$('[data-dr]').forEach(function (b) { b.onclick = function () { dv[+b.dataset.dr]--; drawDs(); }; });
+        $$('[data-dt]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.dt; dv[i] -= 10; dv[i - 1]++; STAGE.tone([[700, .08], [940, .12]]); if (!quiet) PV.info('10 × ' + dlab(i) + ' = 1 × ' + dlab(i - 1) + '!'); drawDs(); }; });
+        $$('[data-db]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.db; dv[i]--; dv[i + 1] += 10; STAGE.tone([[940, .08], [700, .12]]); drawDs(); }; });
+        $('#dck').onclick = function (e) {
+          var val = 0; for (var i = 0; i < np; i++) val += dv[i] * pw(i);
+          if (dv.some(function (x) { return x > 9; }) && val === it.n) { PV.info('Right amount! Now trade 10 for 1.'); return; }
+          var why = it.why; if (!why) { var want = String(it.n).padStart(np, '0'); for (var q = 0; q < np; q++) if (dv[q] !== +want[q]) { why = 'You have ' + dv[q] + ' ' + dname(q) + '. ' + PV.fmt(it.n) + ' needs <b>' + want[q] + ' ' + dname(q) + '</b>.'; break; } }
+          finish(val === it.n, val, e.currentTarget, why || '');
+        };
+      };
+      drawDs(); return;
+    }
+    if (it.kind === 'col') {   /* the column way: add or subtract big numbers place by place, from the ones. + : type the column's total (13 writes 3 and carries 1). − : when the top digit is smaller, tap Trade first (across zeros: each 0 becomes 9). it.a, it.b, it.op '+' or '-' */
+      var add = it.op !== '-', As = String(it.a), Bs = String(it.b), L = Math.max(As.length, Bs.length);
+      var A = As.padStart(L, ' ').split('').map(function (x) { return x === ' ' ? null : +x; }), B = Bs.padStart(L, ' ').split('').map(function (x) { return x === ' ' ? null : +x; });
+      var T = A.map(function (x) { return x || 0; }), was = A.map(function () { return null; }), carry = A.map(function () { return 0; }), ans = [], c = L - 1, buf = '', bad = false;
+      var cname = function (k) { return PV.PLACES7[7 - L + k]; };
+      /* the steps (for the test and for the why): computed the same way he works */
+      var steps = [], T0 = T.slice(), cr = 0;
+      for (var k0 = L - 1; k0 >= 0; k0--) { var bt = B[k0] || 0;
+        if (add) { var sm = T0[k0] + bt + cr; steps[k0] = { v: String(sm) }; cr = sm >= 10 && k0 ? 1 : 0; }
+        else { var tr = T0[k0] < bt; if (tr) { var j0 = k0 - 1; while (j0 >= 0 && !T0[j0]) j0--; T0[j0]--; for (var z = j0 + 1; z < k0; z++) T0[z] = 9; T0[k0] += 10; } steps[k0] = { tr: tr, v: String(T0[k0] - bt) }; } }
+      it._steps = steps.slice().reverse();
+      PV.show(sc, head + STAGE.say(it.say || (add ? 'Add in columns.' : 'Subtract in columns.')) + (it.show || '') + '<div id="w"></div>');
+      var drawC = function () {
+        var cell = function (x, cls) { return '<span class="cc ' + (cls || '') + '">' + (x == null ? '' : x) + '</span>'; }, h = '<div class="colwrap"><div class="colgrid" style="--L:' + (L + 1) + '">';
+        h += cell(''); for (var k = 0; k < L; k++) h += cell(add ? (carry[k] ? carry[k] : '') : (was[k] != null ? T[k] : ''), 'mk' + (k === c ? ' cur' : ''));
+        h += cell(''); for (k = 0; k < L; k++) h += cell(A[k] == null ? '' : (!add && was[k] != null ? '<s>' + was[k] + '</s>' : A[k]), 'tp' + (k === c ? ' cur' : ''));
+        h += cell(add ? '+' : '−', 'op'); for (k = 0; k < L; k++) h += cell(B[k], 'bt' + (k === c ? ' cur' : ''));
+        h += cell(ans.extra != null ? ans.extra : '', 'an ln'); for (k = 0; k < L; k++) h += cell(k === c ? (buf || '?') : ans[k], 'an ln' + (k === c ? ' cur' : '') + (k > c && ans.lead > k ? ' lead' : ''));
+        h += '</div><div class="colside">' + (c >= 0 ? '<div class="colnow">' + cname(c) + '</div>' + (add ? '' : '<button class="trade" data-ctr="1">Trade 1 from the left</button>') : '') +
+          '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Write</button></div></div></div>';
+        $('#w').innerHTML = h;
+        var tb = $('[data-ctr]'); if (tb) tb.onclick = function () {
+          var bt = B[c] || 0;
+          if (T[c] >= bt) { PV.info(T[c] + ' is not less than ' + bt + '. No trade needed.'); return; }
+          var j = c - 1; while (j >= 0 && !T[j]) j--; if (j < 0) return;
+          for (var z = j; z < c; z++) if (was[z] == null) was[z] = T[z];
+          T[j]--; for (z = j + 1; z < c; z++) T[z] = 9; if (was[c] == null) was[c] = T[c]; T[c] += 10;
+          STAGE.tone([[940, .08], [700, .12]]); if (!quiet) PV.info(c - j > 1 ? 'No ' + cname(c - 1) + ' to trade. Go left: each 0 becomes 9.' : '1 ' + cname(c - 1).replace(/s$/, '') + ' = 10 ' + cname(c) + '.'); drawC(); };
+        $$('[data-k]', $('#w')).forEach(function (b) { b.onclick = function () { var kk = b.dataset.k;
+          if (kk === 'del') { buf = buf.slice(0, -1); drawC(); return; }
+          if (kk !== 'ck') { if (buf.length < (add ? 2 : 1)) buf += kk; drawC(); return; }
+          if (!buf) { PV.info('Type the ' + cname(c) + ' first.'); return; }
+          var bt = B[c] || 0, cin = add && c < L - 1 ? carry[c] : 0, want, why2;
+          if (add) { var sum = T[c] + bt + cin; want = String(sum); why2 = cname(c) + ': ' + T[c] + ' + ' + bt + (cin ? ' + 1 carried' : '') + ' = ' + sum + '.' + (sum >= 10 && c ? ' Write ' + sum % 10 + ', carry 1.' : ''); }
+          else { var need = T[c] < bt; want = need ? null : String(T[c] - bt); why2 = need ? T[c] + ' is less than ' + bt + '. Trade 1 from the left first.' : cname(c) + ': ' + T[c] + ' − ' + bt + ' = ' + (T[c] - bt) + '.'; }
+          var okc = buf === want;
+          if (!okc && !quiet) { finish(false, buf, b, it.why ? why2 + ' ' + it.why : why2); return; }
+          if (!okc) bad = true;
+          var v = +buf; buf = '';
+          if (add) { if (c > 0) { ans[c] = v % 10; if (v >= 10) carry[c - 1] = 1; } else { ans[c] = v % 10; if (v >= 10) ans.extra = Math.floor(v / 10); } }
+          else ans[c] = v;
+          STAGE.tone([[560 + 40 * (L - c), .05, .08, 'sine']]);
+          c--;
+          if (c < 0) { var got = +(String(ans.extra || '') + ans.join('')); drawC(); finish(!bad && got === it.n, got, b, it.why || ('The answer is <b>' + PV.fmt(it.n) + '</b>.')); return; }
+          drawC(); }; });
+      };
+      drawC(); return;
+    }
     if (it.kind === 'pad') {
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + (it.show || '') + '</div><div id="w"></div></div>');
       /* outside the check, answer by acting on the picture (tap the rows, the clock, the graph) instead of the keypad */
       if (it.act && !quiet && PV.act[it.act]) { PV.act[it.act](it, $('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); }); return; }
-      PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); });
+      PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why || ('It is <b>' + it.n + '</b>.')); }, it.max);
       return;
     }
     if (it.kind === 'digits') {   /* tap the digit that is worth it.worth */
       var ds = String(it.num).split('');
-      PV.show(sc, head + STAGE.say(it.say) + '<div class="digits">' + ds.map(function (c, i) { return '<button class="dg" data-d="' + i + '">' + c + '</button>'; }).join('') + '</div>' +
-        '<div class="digits lab">' + PV.PLACE.slice(3 - ds.length).map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</div>');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="digits' + (ds.length > 3 ? ' bigd' : '') + '">' + ds.map(function (c, i) { return '<button class="dg" data-d="' + i + '">' + c + '</button>'; }).join('') + '</div>' +
+        '<div class="digits lab">' + (ds.length > 3 ? PV.PLACES7.slice(7 - ds.length) : PV.PLACE.slice(3 - ds.length)).map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</div>');
       $$('[data-d]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.d, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       return;
     }
@@ -938,7 +1031,7 @@
       finish(ok, val, el, it.why || PV.whyNum(it.n, val));
     });
   };
-  PV.lock = function () { $$('#spw button, .sortw button, .fainl button, #w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
+  PV.lock = function () { $$('#w .dmat button, #w .colwrap button, #spw button, .sortw button, .fainl button, #w button, .cards button, .chart .pl, .digits button, .signs button, .picks button, .hopbtns button').forEach(function (b) { if (b.id !== 'next') { b.disabled = true; b.style.pointerEvents = 'none'; } }); };
 
   /* PRACTICE LADDER: levels [{name, n, gen()}]; a miss explains, then a fresh item at the same level (at most 2 fresh items a slot) */
   PV.ladder = function (sc, levels, done) {

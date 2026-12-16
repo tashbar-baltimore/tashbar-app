@@ -16,12 +16,12 @@ Grade 4 Units 11-15 (er, ir, ur; silent letters; soft c and g; plurals; compound
 Grade 4 Units 16-20 (ed and ing; y to i; oo, ew, ui; oi, oy, ou, ow; aw, augh, ough, al): built and tested 2026-12-16 (Done at 1366 and 390, 0 fails; every spelling hint printed and read). Independent review 4 (correct/clear/rule/sentences/fit): ws16 1/4/5/4/5, ws17 2/4/5/4/5, ws18 3/5/5/4/5, ws19 3/4/2/4/3, ws20 4/5/5/5/4. Fixed: two rhymes that did not rhyme (map/tapped, ship/ripped), the What went wrong? spell step in ws17 had no sentence for crying, the ou/ow rule now matches its words (ou before nd or d; ow before just n or l; crowd learned), plus clue, hint and skill-line fixes; retested 0 fails. Scores are from before the fixes.
 Grade 4 Units 21-25 (closed syllables; open syllables; vowel teams; er/or/ar endings; consonant + le): built and tested 2026-12-16 (Done at 1366 and 390, 0 fails; every hint printed and read, warm-up and review words said in syllables). Independent review 5 (correct/clear/rule/sentences/fit): ws21 5/4/4/4/5, ws22 2/3/4/5/4, ws23 4/4/3/5/3, ws24 4/4/3/5/5, ws25 3/3/4/5/5. Fixed: ws22 be-/de- words were sorted as "long first vowel" (now music, pilot, spider); ws25 ck words get their own bin; ws24 no false "job words are or" rule; ws23 skill line and ee hint; ws21 rhymes and rule wording; retested 0 fails. Scores are from before the fixes.
 Grade 4 Units 26-28 (/ən/: en, in, on; homophones, sorted by meaning; prefixes and suffixes): built and tested 2026-12-16 (Done at 1366 and 390, 0 fails; every hint printed and read). Engine: a group may give its own tap line (tapSay). Independent review 6 (correct/clear/rule/sentences/fit): ws26 5/4/4/5/5, ws27 1/3/4/5/4, ws28 4/4/5/4/4. Fixed: ws27 since/prints is not a rhyme (now wince), and the meaning sort is now person / object you can touch / idea, action or time (night and route moved); ws28 action and unhappily sentences; ws26 skill line; retested 0 fails. ALL 28 Grade 4 units built.
-Grade 5 (Words Book 5, her full 20-word lists, no added words): Units 1-2 (short vowels, tricky ones too; long vowels) built and tested 2026-12-16 (Done at 1366 and 390, 0 fails); review waits for Units 3-5.
+Grade 5 (Words Book 5, her full 20-word lists, no added words): Units 1-5 (short vowels, tricky ones too; long vowels; you/moon/book; ar, air, or; every /er/ spelling) built and tested 2026-12-16 (Done at 1366 and 390, 0 fails); independent review 7 running.
 
 ## Game levels done to unit: none (seat 1G)
 ## Next
 1. Her 3 passes on Units 1-5 (edit, line edit, proofread); then the HoS's look on the panel.
-2. Grade 5 Units 3-5 (you/book/moon; ar, air, or; /ur/), then review 7 on Grade 5 Units 1-5.
+2. Fix review 7 (Grade 5 Units 1-5). Then Grade 5 Units 6-10 (oi/ou/aw; plurals; endings; contractions; closed syllables).
 3. Seat 1G: Snowline levels for WS.G4.U01-U05, then `HALF.map` lines.
 
 ## Decisions
