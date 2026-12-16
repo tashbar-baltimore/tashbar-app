@@ -1,0 +1,46 @@
+/* v2/app/g4-words/ws20.js: Grade 4 Word Study, Unit 20 (Variant vowel /ô/). Code WS.G4.U20.
+   SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 20: her skill and words (caught straw halt stalk cough laws awe talking small fought).
+   Added (same pattern, until the full list is in): draw, taught. Our own sentences.
+   New rule: /ô/ (as in saw) is spelled aw (straw), au or augh (caught), ough (fought), or a before l (small, halt; in talk and stalk the l is silent).
+   Builds on: Unit 19. Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g4-ws20', skill: 'I can spell aw, au, ough and al.', teams: 'augh|ough|aw|al|ll|ng|st|lk',
+say: { awe: 'aw + e (a silent e at the end)', caught: 'c · augh (says /aw/) · t', taught: 't · augh (says /aw/) · t', fought: 'f · ough (says /aw/) · t', cough: 'c · ough (says /awf/)',
+ stalk: 's · t · al (the l is silent) · k', talking: 't · al (the l is silent) · k · ing', halt: 'h · al · t', small: 's · m · all' },
+groups: [
+ { bin: 'aw', tap: 'aw', words: ['straw', 'laws', 'awe', 'draw'] },
+ { bin: 'augh, ough', tap: 'augh or ough', words: ['caught', 'taught', 'fought', 'cough'] },
+ { bin: 'a before l', tap: 'a before l', words: ['halt', 'stalk', 'talking', 'small'] }
+],
+SENT: {
+ straw: 'Drink your juice with a ___.', laws: 'The Torah has many ___.', awe: 'We looked at the mountains in ___.', draw: 'Can you ___ a map?',
+ caught: 'Eli ___ the ball!', taught: 'The rebbi ___ us a new Mishnah.', fought: 'The two kings ___ a long war.', cough: 'Cover your mouth when you ___.',
+ halt: 'The bus came to a ___.', stalk: 'A corn ___ grows tall.', talking: 'No ___ during davening.', small: 'A mouse is very ___.'
+},
+CLUE: { halt: 'a stop', stalk: 'the stem of a plant', awe: 'a feeling of wonder', fought: 'had a fight (past)', laws: 'rules', cough: 'to push air out of your throat' },
+RHY: [ ['saw', ['straw', 'draw'], ['say', 'halt']], ['ball', ['small', 'tall'], ['bell', 'cough']], ['taught', ['caught', 'fought'], ['tight', 'small']], ['walk', ['stalk', 'talk'], ['wake', 'draw']], ['salt', ['halt', 'malt'], ['silt', 'awe']] ],
+warm: [ ['destroy', 'Don’t destroy the castle.'], ['crowd', 'A big crowd came.'] ],
+review: [ ['carried', 'Abba carried the box.'], ['bridge', 'Walk over the bridge.'] ],
+heart: [ ['bought', 'We bought new shoes.'], ['thought', 'I thought so.'], ['water', 'Drink some water.'] ],
+sortSay: 'Sort by how /aw/ is spelled.', sortHint: 'Look: aw, augh, ough, or a with l?',
+hook: { label: 'The ball game', title: 'Eli <em>caught</em> the ball at home plate.', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field with white chalk lines on the dirt',
+ lines: ['The <b>small</b> crowd stood in <b>awe</b>.', 'Nobody was <b>talking</b>.', 'caught, small, awe: three ways to spell /aw/.'] },
+hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Drink your juice with a ___.</p>', opts: ['strau', 'straw'], right: 1, n: 'straw',
+ why: 'At the end of a word, /aw/ is <b>aw</b>: <b>straw</b>.', pay: 'aw at the end!' },
+teach: [
+ { label: 'aw', title: 'Watch me spell <em>straw</em>.', parts: ['s', 't', 'r', 'aw'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/r/. Write <b>r</b>.', '/aw/ at the end. Write <b>aw</b>.'], end: 'At the end: aw. straw.' },
+ { label: 'augh', title: 'Now <em>caught</em>.', parts: ['c', 'augh', 't'], notes: ['/k/. Write <b>c</b>.', '/aw/. Here it is <b>augh</b>. The gh is silent.', '/t/. Write <b>t</b>.'], end: 'c · augh · t: caught, like taught.' },
+ { label: 'al', title: 'Now <em>talking</em>.', parts: ['t', 'al', 'k', 'ing'], notes: ['/t/. Write <b>t</b>.', '/aw/. Write <b>al</b>. The l is silent!', '/k/. Write <b>k</b>.', 'Add <b>ing</b>.'], end: 'talk + ing: talking.' }
+],
+who: { kind: 'who', say: 'How do you spell "fought"? Who’s right?', show: '<p class="spsent">The two kings ___ a long war.</p>',
+ opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'fawt' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'fought' } ], right: 1,
+ why: '<b>fought</b> has ough, like bought and thought.', pay: 'Naftali used ough!', hint: 'Think of bought.' },
+we3: { w: 'small', hint: 's, m, then all.' },
+par: { who: 'Eli', pic: '/pics/baseball-home-plate-chalk-lines.webp', alt: 'Home plate on a ball field',
+ text: 'At the game I cawt the ball. Everyone stood in aw. My rebbi tawt us to play fair. We had a smal snack after. Then I had a bad cof. I could not stop tawking about the game.',
+ fix: [['cawt', 'caught'], ['aw', 'awe'], ['tawt', 'taught'], ['smal', 'small'], ['cof', 'cough'], ['tawking', 'talking']] },
+oops: { say: 'Avi spelled draw as drau. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+ wrote: 'Can you <b>drau</b> a map?', opts: ['At the end of a word, /aw/ is aw.', 'draw has augh.', 'draw ends with silent e.'], right: 0, n: 'aw',
+ why: 'au never ends a word. Use aw: <b>draw</b>, like saw.', pay: 'aw at the end!', w: 'draw' },
+done: { say: 'I can spell aw, au and al!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+});

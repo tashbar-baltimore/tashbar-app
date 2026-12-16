@@ -5,15 +5,15 @@
    Builds on: Unit 9 (ar and or). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g4-ws11', skill: 'I can spell words with er, ir and ur.', teams: 'er|ir|ur|or|ey|le|ea',
-say: { worse: 'w · or (after w, or says /er/) · s · e' },
+say: { clerk: 'c \u00b7 l \u00b7 er \u00b7 k', worse: 'w · or (after w, or says /er/) · s · e' },
 groups: [
  { bin: 'er', tap: 'er', words: ['herb', 'fern', 'clerk', 'perch'] },
  { bin: 'ir', tap: 'ir', words: ['shirt', 'first', 'bird', 'dirt'] },
  { bin: 'ur', tap: 'ur', words: ['curl', 'turkey', 'turn', 'nurse', 'purple'] }
 ],
 SENT: {
- herb: 'Mint is a ___ that smells fresh.', fern: 'A green ___ grows in the shade.', clerk: 'The ___ put our milk in a bag.', perch: 'The bird sat on its ___.',
- shirt: 'Put on a clean white ___ for Shabbos.', first: 'Who will be ___ in line?', bird: 'A little ___ sang outside.', dirt: 'Wipe the ___ off your shoes.',
+ herb: 'Mint is an ___ that smells fresh.', fern: 'A green ___ grows in the shade.', clerk: 'The ___ put our milk in a bag.', perch: 'The bird sat on its ___, a little bar.',
+ shirt: 'Put on a clean white ___ for Shabbos.', first: 'Who is number one? Who is ___?', bird: 'A little ___ sang outside.', dirt: 'Wipe the ___ off your shoes.',
  curl: 'The cat likes to ___ up on the rug.', turkey: 'We had ___ for the Shabbos meal.', turn: 'It is your ___ to read.', nurse: 'The ___ checked my arm.', purple: 'Grapes can be ___ or green.'
 },
 CLUE: { herb: 'a plant used to give food taste', perch: 'a bar where a bird sits', clerk: 'a worker at a store counter', fern: 'a plant with soft, feathery leaves', curl: 'to roll up into a ball', first: 'number one in line' },
@@ -21,7 +21,7 @@ RHY: [ ['shirt', ['dirt', 'hurt'], ['short', 'fern']], ['burn', ['turn', 'fern']
 warm: [ ['carpet', 'Wipe your feet on the carpet.'], ['morning', 'We daven in the morning.'] ],
 review: [ ['wonderful', 'What a wonderful day!'], ['kitchen', 'Bring it to the kitchen.'] ],
 heart: [ ['worse', 'The rain got worse.'], ['word', 'Read the first word.'], ['work', 'I finished my work.'] ],
-sortSay: 'Sort by er, ir or ur.', sortHint: 'Picture the word. Which one looks right?',
+sortSay: 'Sort by er, ir or ur.', sortHint: 'Picture it. After w, or says /er/.',
 hook: { label: 'The garden', title: 'Ari was <em>first</em> in the garden.', pic: '/pics/compost-bin-food-scraps.webp', alt: 'A wooden garden bin filled with vegetable scraps and leaves',
  lines: ['He got <b>dirt</b> on his <b>shirt</b>.', 'Then he cut an <b>herb</b> for Ima.', 'first, shirt, herb: three spellings, one /er/ sound.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">A little ___ sang outside.</p>', opts: ['bird', 'burd'], right: 0, n: 'bird',

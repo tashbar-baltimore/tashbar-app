@@ -5,12 +5,12 @@
    Builds on: Unit 6 (prefixes: a part added to the start). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g4-ws15', skill: 'I can spell compound words.', teams: 'ow|ir|oa|oo|ou|ea|er|sh|ight|ind',
-say: { fishbowl: 'fish + bowl', campfire: 'camp + fire', railroad: 'rail + road', bedroom: 'bed + room', yourself: 'your + self', lookout: 'look + out', overhead: 'over + head',
- snowstorm: 'snow + storm', blindfold: 'blind + fold', overdo: 'over + do', overnight: 'over + night', overcoat: 'over + coat' },
+say: { fishbowl: 'fish + bowl, keep both whole', campfire: 'camp + fire, keep both whole', railroad: 'rail + road, keep both whole', bedroom: 'bed + room, keep both whole', yourself: 'your + self, keep both whole', lookout: 'look + out, keep both whole', overhead: 'over + head, keep both whole',
+ snowstorm: 'snow + storm, keep both whole', blindfold: 'blind + fold, keep both whole', overdo: 'over + do, keep both whole', overnight: 'over + night, keep both whole', overcoat: 'over + coat, keep both whole' , thumbs: 'th · u · m · s (b is silent)', everyone: 'ev · er · y · one' },
 groups: [
  { bin: 'over + a word', tap: 'over at the start', words: ['overhead', 'overdo', 'overnight', 'overcoat'] },
- { bin: 'outside words', tap: 'an outside word', words: ['campfire', 'railroad', 'lookout', 'snowstorm'] },
- { bin: 'inside words', tap: 'an inside word', words: ['fishbowl', 'bedroom', 'yourself', 'blindfold'] }
+ { bin: 'two things', tap: 'two things joined', words: ['campfire', 'railroad', 'snowstorm', 'fishbowl', 'bedroom'] },
+ { bin: '+ out, self, fold', tap: 'out, self or fold', words: ['lookout', 'yourself', 'blindfold'] }
 ],
 SENT: {
  overhead: 'A plane flew ___.', overdo: 'Don’t ___ it, or you’ll get tired.', overnight: 'We stayed ___ at Bubby’s house.', overcoat: 'Wear your warm ___ in the snow.',
@@ -22,7 +22,7 @@ RHY: [ ['goal', ['fishbowl', 'roll'], ['ball', 'bedroom']], ['red', ['overhead',
 warm: [ ['babies', 'The babies slept.'], ['boxes', 'Stack the boxes.'] ],
 review: [ ['bridge', 'Walk over the bridge.'], ['thumbs', 'He gave two thumbs up.'] ],
 heart: [ ['something', 'I found something good.'], ['everyone', 'Everyone came to shul.'], ['without', 'Don’t go without me.'] ],
-sortSay: 'Sort the compound words.', sortHint: 'over at the start? Outside? Inside?',
+sortSay: 'Sort the compound words.', sortHint: 'over? Two things? out, self or fold?',
 hook: { label: 'The campfire', title: 'The boys sang at the <em>campfire</em>.', pic: '/pics/read-flu-campfire-niggun.webp', alt: 'Camp boys singing a quiet niggun around a campfire at night by a lake',
  lines: ['Stars shone <b>overhead</b>.', 'camp + fire = campfire. over + head = overhead.', 'Two small words make one big word.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Feed the fish in the ___.</p>', opts: ['fishbowl', 'fishbol'], right: 0, n: 'fishbowl',

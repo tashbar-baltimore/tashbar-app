@@ -1,14 +1,14 @@
 /* v2/app/g4-words/ws13.js: Grade 4 Word Study, Unit 13 (Soft c and g). Code WS.G4.U13.
    SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 13: her skill and words (center circus ounce badge wedge).
    Added (same pattern, until the full list is in): city, face, page, cage, huge, stage, bridge, judge. Our own sentences.
-   New rule: c says /s/ before e, i or y (center, city). g says /j/ before e (page). Right after a short vowel, /j/ is spelled dge (badge, wedge).
+   New rule: c says /s/ before e, i or y (center, city). g often says /j/ before e (page). Right after a short vowel, /j/ is spelled dge (badge, wedge).
    Builds on: Unit 7 (tch after a short vowel, the same idea). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws13', skill: 'I can spell words with soft c and soft g.', teams: 'dge|er|ir|ou|ce|ge',
-say: { circus: 'c (says /s/) · ir · c (says /k/) · u · s', center: 'c (says /s/) · e · n · t · er', city: 'c (says /s/) · i · t · y', ounce: 'ou · n · ce (c says /s/)', face: 'f · a · ce (c says /s/, silent e makes a say its name)' },
+id: 'g4-ws13', skill: 'I can spell words with soft c and soft g.', teams: 'dge|er|ir|ou',
+say: { page: 'p \u00b7 a \u00b7 ge (g says /j/, silent e makes a say its name)', cage: 'c \u00b7 a \u00b7 ge (g says /j/, silent e makes a say its name)', stage: 's \u00b7 t \u00b7 a \u00b7 ge (g says /j/, silent e makes a say its name)', huge: 'h \u00b7 u \u00b7 ge (g says /j/, silent e makes u say its name)', circus: 'c (says /s/) · ir · c (says /k/) · u · s', center: 'c (says /s/) · e · n · t · er', city: 'c (says /s/) · i · t · y', ounce: 'ou · n · ce (c says /s/)', face: 'f · a · ce (c says /s/, silent e makes a say its name)' },
 groups: [
  { bin: 'soft c', tap: 'c that says /s/', words: ['center', 'circus', 'city', 'ounce', 'face'] },
- { bin: 'ge', tap: 'ge (no d)', words: ['page', 'cage', 'huge', 'stage'] },
+ { bin: 'ge', tap: 'ge, no d before it', words: ['page', 'cage', 'huge', 'stage'] },
  { bin: 'dge', tap: 'dge', words: ['badge', 'wedge', 'bridge', 'judge'] }
 ],
 SENT: {
@@ -21,7 +21,7 @@ RHY: [ ['race', ['face', 'place'], ['rice', 'cage']], ['page', ['cage', 'stage']
 warm: [ ['kneel', 'We kneel to plant seeds.'], ['answer', 'Raise your hand to answer.'] ],
 review: [ ['first', 'Who will be first?'], ['stretch', 'Stretch before you run.'] ],
 heart: [ ['once', 'I went there once.'], ['change', 'I need change for a dollar.'], ['since', 'I waited since lunch.'] ],
-sortSay: 'Sort by soft c, ge or dge.', sortHint: 'Short vowel before /j/? That is dge.',
+sortSay: 'Sort by soft c, ge or dge.', sortHint: 'c says /s/? Short vowel, then dge?',
 hook: { label: 'The badge', title: 'Shmuli got a gold <em>badge</em>.', pic: '/pics/g2-badge-c1p1.webp', alt: 'A rebbi smiles and pins a gold star badge on a boy’s shirt in class',
  lines: ['Rabbi Gold pinned it on, right in the <b>center</b>.', 'Shmuli had a big smile on his <b>face</b>.', 'Here c says /s/, and dge says /j/.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The rebbi gave me a gold ___.</p>', opts: ['bage', 'badge'], right: 1, n: 'badge',
