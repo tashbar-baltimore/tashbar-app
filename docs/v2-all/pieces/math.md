@@ -263,3 +263,6 @@ Same shape as Levels 2-5 (review, I do, we do, 18-item ladder, big moment, mixed
 - **Batch 4:** prob7 (STAT.L08.02, simple and compound events) · quad7 (NUM.L07.05, inequalities on a line and the four-quadrant plane).
 - **Games:** The Sky Bridges for operations, integers, expressions and equations, The Builders' Yard for primes and decimals, as "(level to come)". A seat for each game adds the levels; rows marked "(game to find)" ask the BLEND seat. Until a level exists the half shows the game's general levels, as for Level 5.
 - Levels 7-8 (Pre-Algebra) get codes and the same plan after Level 6 batch 2.
+
+## MATH-G8 review (2L0, `reviews/math-g8-2l0.json`): fact2, add1, frac3e Pass; fact1 Needs work. Fixed the same day (2L), MATH-G8-FIX asked
+- fact1: near facts never 7 + 8 (also make a ten), plank 3 is 5 + 6, teach 3 is 6 + 7; the check asks the way for every kind across practice and check; hookb 8 words. fact2: the way item asks each way once in practice, two different ways in the check.
