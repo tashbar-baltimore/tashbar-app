@@ -50,3 +50,9 @@ The 3 changes that matter most:
 2. **Excitement:** port 1.0's twists (green signal at 5 in a row, twin cars, the empty siding) and a big finish for each line.
 3. **C9 wording:** the question is yes/no ("Does it need a capital?") but the levers are Common noun / Proper noun; make them match. Also the intro title shows in a serif fallback font.
 Not checked here: every word spoken (G4), the 5-minute random-tapping and slow-CPU runs (G6).
+
+## Review 1 fixes (3G, 2026-12-16): re-review asked (SW-1-FIX)
+1. **Look:** Reb Yona is now the library's painted rebbe model (`game-guide`), a boy signalman (`game-boy`) stands by the lever frame and cheers on a right car; painted houses (`game-house-2`), pines (`game-pine-2`) and platform lanterns (`game-lantern-2`) line the yard; the far city stays instanced. Picture order GAME-E3-2 (Reb Yona, the engine, travellers, the station hall) is written in `docs/art-orders/GAME-E3-2.md`; it waits on a session with the image-account address to send it.
+2. **Excitement:** 1.0's platform goals: green signal at 5 in a row (Market Line: the signal lamp turns green, a banner), heavy freight at 8 (Freight Line), the Junction's twin cars (the same word comes back in a new sentence with another job), the empty siding (Clock Line: "On the siding: 2 cars to win back", then "Empty siding!"). A passed line ends with "All aboard! On time!", the green signal, the boy's cheer, two whistles and the trains pulling out.
+3. **C9:** the car asks "Common noun or proper noun?"; the intro title uses the game's own font.
+Also: G6 (30 s of random tapping at CPU 4x, G6=1 for 5 minutes) is in the test and passes; a MISTAKES pass fixed "All other nouns add -s" to "Most other nouns" and added S3 cars where the first word misleads (836 cars).

@@ -26,6 +26,8 @@ The newest 1.0 Switch Yard was never merged to main. It lives on branch `claude/
 - games/half.js maps grammar/g2-1..g2-10 (g2-11, g2-12 have no page yet); program.json names the lines; mk.py re-run; v2/tests/half.js passes.
 - Card `docs/v2-all/pieces/switch-yard.md`; review asked: SW-1 in LANES.md; CHANGES.md line.
 
+## Review 1 (REV3): Needs work; every point fixed, re-review asked (SW-1-FIX). Picture order GAME-E3-2 written, waits on sending (no image-account address in this session).
+
 ## Next (exact)
 - Review gate: SW-1 waits. While it waits: review the oldest unreviewed batch in LANES.md I did not build (write `docs/v2-gallery/reviews/<batch>-3g.json`, notes on the builder's card), or AIM FOR work on this seat that does not add lines:
   1. (done) 1.0's platform goals and the Junction's twin cars; G6 random tapping in the test (30 s; G6=1 for 5 minutes);
