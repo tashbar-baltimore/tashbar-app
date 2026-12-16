@@ -355,3 +355,6 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .a2top{display:flex;gap:4px;font-weight:800;color:#3550a0}.a2top span{width:44px;flex:none}.a2top small{text-align:center;font-size:18px}
 .a2 .arow{margin-top:4px}
 .a2 .aside{width:44px;flex:none;text-align:center}.a2top small{display:block;flex-basis:0;flex-grow:1}.a2top small.big3{flex-grow:3}.a2 .abox{flex-basis:0 !important}
+/* kind qr: divide with a remainder */
+.qrline{text-align:center;font:800 40px system-ui,sans-serif;margin:10px 0}.qrb{display:inline-block;min-width:70px;padding:2px 10px;border:3px solid #c99a00;border-radius:12px;background:#fff}.qrb.cur{background:#fff3c4}
+@media (max-width:600px){.qrline{font-size:28px}.qrb{min-width:50px}}

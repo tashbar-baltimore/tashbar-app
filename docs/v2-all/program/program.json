@@ -1375,12 +1375,13 @@
      },
      {
       "skill": "Divide with a remainder; zeros in the quotient",
-      "lesson": "",
+      "lesson": "g4-math/div5a",
       "plan": "/g4-math/div5a.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.10",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Long division by 1 digit (after the fluency gate)",

@@ -1055,6 +1055,28 @@
       };
       drawG(); return;
     }
+    if (it.kind === 'qr') {   /* DIVIDE WITH A REMAINDER (Grade 4): it.a ÷ it.b = it.q R it.r. He writes the answer, then what is left over. it.n = 'q R r' (for the slip). */
+      var qst = 0, qv = [], qbuf = '', qbad = false;
+      it._steps = [String(it.q), String(it.r)];
+      PV.show(sc, head + STAGE.say(it.say || ('Divide ' + PV.fmt(it.a) + ' ÷ ' + it.b + '.')) + (it.show || '') + '<div id="w"></div>');
+      var drawQ = function () {
+        var box = function (k) { return '<b class="qrb' + (k === qst ? ' cur' : '') + '">' + (qv[k] != null ? PV.fmt(qv[k]) : k === qst ? (qbuf || '?') : '&nbsp;') + '</b>'; };
+        $('#w').innerHTML = '<div class="qrline">' + PV.fmt(it.a) + ' ÷ ' + it.b + ' = ' + box(0) + ' R ' + box(1) + '</div>' +
+          (qst > 1 ? '' : '<div class="arun">' + (qst ? 'How many are left over?' : 'How many in each group?') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (n) { return '<button data-k="' + n + '">' + n + '</button>'; }).join('') +
+          '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">' + (qst ? 'Check' : 'Write') + '</button></div>');
+        $$('#w [data-k]').forEach(function (bt) { bt.onclick = function () { var kk = bt.dataset.k;
+          if (kk === 'del') { qbuf = qbuf.slice(0, -1); drawQ(); return; }
+          if (kk !== 'ck') { if (qbuf.length < 5) qbuf = (qbuf === '0' ? '' : qbuf) + kk; drawQ(); return; }
+          if (!qbuf) { PV.info('Type a number first.'); return; }
+          var want = it._steps[qst];
+          if (qbuf !== want && !quiet) { finish(false, qst ? 'R ' + qbuf : qbuf, bt, it.why); return; }
+          if (qbuf !== want) qbad = true;
+          qv[qst] = +want; qbuf = ''; qst++;
+          if (qst > 1) { drawQ(); finish(!qbad, qbad ? '' : it.n, $('.qrline'), it.why); return; }
+          STAGE.tone([[640, .05, .08, 'sine']]); drawQ(); }; });
+      };
+      drawQ(); return;
+    }
     if (it.kind === 'area') {   /* the area model (multiply by 1 digit, Grades 3-4): the number splits into its places; he writes each part's product, then adds the parts. it.a, it.b (1 digit) */
       var ap = String(it.a).split('').map(function (d, i2, arr) { return +d * Math.pow(10, arr.length - 1 - i2); }).filter(function (x) { return x; }), av = [], ai2 = 0, abuf = '', abad = false;
       it._steps = ap.map(function (x) { return String(x * it.b); }).concat([String(it.a * it.b)]);
