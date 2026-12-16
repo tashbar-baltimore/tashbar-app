@@ -235,7 +235,7 @@ function moundHint() {
 function jumped(on) {
   if (!R || !on) return;
   R.jumps = (R.jumps || 0) + 1; SFX.carve(); setTimeout(() => SFX.pole(), 700);
-  S.banner('<b>Big air!</b> ' + (R.streak >= 3 ? R.streak + ' clean in a row' : 'Clean gates earn the jump'));
+  S.banner(innerWidth < 600 ? '<b>Big air!</b>' : '<b>Big air!</b> ' + (R.streak >= 3 ? R.streak + ' clean in a row' : 'Clean gates earn the jump'));   /* one short line on a phone, so it does not sit over the gates (review 3) */
   challenge();
 }
 /* the final stretch (review 2: a race against the sled at the end): the last 5 gates of a run, the supply sled races him to the hollow.
