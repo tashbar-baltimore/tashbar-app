@@ -1,0 +1,66 @@
+{
+ "batch": "FIX3-B",
+ "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of the grammar maker or these lessons)",
+ "date": "2026-12-16",
+ "kind": "maker",
+ "how": "Read the diff 2f85d272 (gr-unit.js and the 6 lessons). Ran g3-1, g3-5, g4-6, g2-9 at 1366 and 390 with misses: 8 OK, 0 fails. Looked at g3-5 teach 2 (1366), g4-6 teach 3 (390), g2-9 teach 1 (390).",
+ "verdict": "Pass (one small change, old: the gap before punctuation)",
+ "lessons": {
+  "grammar/g3-1": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of the grammar maker or these lessons)",
+   "date": "2026-12-16",
+   "kind": "maker change (rule 14)",
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Highlight indexes checked against the new texts: g3-1 'Hop jumped on the cake.' [0]=Hop, [1-4]=jumped on the cake; g4-6 'The wind howled, and the boat rocked.' [3,4]=', and'. Steps name sentence 1 / sentence 2 and match the pair. No point line repeats a step (checked every end: in g3-1, g3-2, g3-4, g3-5, g4-6, g2-9).",
+   "missing": [],
+   "change": [
+    "Space before punctuation in the tapped sentence: every .gw token has padding 0 4px, so the period, comma and ! stand apart ('rocked .', 'frosting !', 'Baltimore .'). Old (every grammar teach screen has it), but now it sits beside the plain sentence 1, which has no gap, and these are punctuation lessons. Fix once in gr-unit.js: mark [.?!,] tokens (e.g. class gp) and give them no left padding (pv.css .gw.gp{padding-left:0;margin-left:-.2em})."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-5": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of the grammar maker or these lessons)",
+   "date": "2026-12-16",
+   "kind": "maker change (rule 14)",
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Highlight indexes checked against the new texts: g3-1 'Hop jumped on the cake.' [0]=Hop, [1-4]=jumped on the cake; g4-6 'The wind howled, and the boat rocked.' [3,4]=', and'. Steps name sentence 1 / sentence 2 and match the pair. No point line repeats a step (checked every end: in g3-1, g3-2, g3-4, g3-5, g4-6, g2-9).",
+   "missing": [],
+   "change": [
+    "Space before punctuation in the tapped sentence: every .gw token has padding 0 4px, so the period, comma and ! stand apart ('rocked .', 'frosting !', 'Baltimore .'). Old (every grammar teach screen has it), but now it sits beside the plain sentence 1, which has no gap, and these are punctuation lessons. Fix once in gr-unit.js: mark [.?!,] tokens (e.g. class gp) and give them no left padding (pv.css .gw.gp{padding-left:0;margin-left:-.2em})."
+   ],
+   "upgrade": []
+  },
+  "grammar/g4-6": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of the grammar maker or these lessons)",
+   "date": "2026-12-16",
+   "kind": "maker change (rule 14)",
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Highlight indexes checked against the new texts: g3-1 'Hop jumped on the cake.' [0]=Hop, [1-4]=jumped on the cake; g4-6 'The wind howled, and the boat rocked.' [3,4]=', and'. Steps name sentence 1 / sentence 2 and match the pair. No point line repeats a step (checked every end: in g3-1, g3-2, g3-4, g3-5, g4-6, g2-9).",
+   "missing": [],
+   "change": [
+    "Space before punctuation in the tapped sentence: every .gw token has padding 0 4px, so the period, comma and ! stand apart ('rocked .', 'frosting !', 'Baltimore .'). Old (every grammar teach screen has it), but now it sits beside the plain sentence 1, which has no gap, and these are punctuation lessons. Fix once in gr-unit.js: mark [.?!,] tokens (e.g. class gp) and give them no left padding (pv.css .gw.gp{padding-left:0;margin-left:-.2em})."
+   ],
+   "upgrade": []
+  },
+  "grammar/g2-9": {
+   "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of the grammar maker or these lessons)",
+   "date": "2026-12-16",
+   "kind": "maker change (rule 14)",
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Highlight indexes checked against the new texts: g3-1 'Hop jumped on the cake.' [0]=Hop, [1-4]=jumped on the cake; g4-6 'The wind howled, and the boat rocked.' [3,4]=', and'. Steps name sentence 1 / sentence 2 and match the pair. No point line repeats a step (checked every end: in g3-1, g3-2, g3-4, g3-5, g4-6, g2-9).",
+   "missing": [],
+   "change": [
+    "Space before punctuation in the tapped sentence: every .gw token has padding 0 4px, so the period, comma and ! stand apart ('rocked .', 'frosting !', 'Baltimore .'). Old (every grammar teach screen has it), but now it sits beside the plain sentence 1, which has no gap, and these are punctuation lessons. Fix once in gr-unit.js: mark [.?!,] tokens (e.g. class gp) and give them no left padding (pv.css .gw.gp{padding-left:0;margin-left:-.2em})."
+   ],
+   "upgrade": []
+  }
+ }
+}
