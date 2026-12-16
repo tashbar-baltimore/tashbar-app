@@ -98,3 +98,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Stage font: Andika (round a and g) for every lesson on the stage. Tested: g2-words ws1, ws15, g4-words ws1, g5-words ws1 reach Done, 0 fails.
 - Level 1 Math lessons 6-10 passed review (L1-MATH-B): fill in the tens and ones, tens plus ones (40 + 7), add tens and ones (30 + 6, 34 + 20), doubles and doubles + 1, what the underlined digit is worth (g1-math tens3, tens4, addt, dbl, pv1).
 - Waits on 2G: the Builders' Yard has no Level 1 levels yet (tens3, tens4, addt, pv1 point to it).
+- Level 5 Math: all seven lessons now pass review (place value to billions, multiply big numbers, divide by tens, long division by 2 digits, order of operations, write and read expressions, letters for unknowns); the right answer is no longer always the middle choice, and the bar rule (not "the opposite sign") teaches how to find n.
+- Waits on 2G: the Builders' Yard has no Level 5 levels yet, so these lessons end their game half with "Coming soon".
