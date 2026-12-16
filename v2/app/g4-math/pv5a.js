@@ -12,12 +12,13 @@
     discs: function (n) { n = n || num(R(5, 6), R(0, 1)); var s = String(n); return { kind: 'discs', n: n, places: 6, say: 'Make ' + F(n) + ' with discs.', short: 'make ' + F(n), why: F(n) + ' is <b>' + s.split('').map(function (d, i) { return d + ' ' + PL[6 - s.length + i]; }).filter(function (x) { return x[0] !== '0'; }).join(', ') + '</b>.' }; },
     words: function (n) { n = n || num(6, 1); return { kind: 'chart', n: n, places: 6, say: 'Write the number.', show: '<div class="order" style="font-size:24px">' + PV.wordsL(n) + '</div>', short: PV.wordsL(n), why: PV.wordsL(n) + ' = <b>' + F(n) + '</b>. Zeros hold the empty places.' }; },
     stretch: function () { var n = num(R(5, 6), R(0, 1)), p = parts(n); return { kind: 'pad', n: n, max: 7, say: 'Put it together. What number?', show: B(p.map(F).join(' + ')), short: p.map(F).join(' + '), why: p.map(F).join(' + ') + ' = <b>' + F(n) + '</b>.' }; },
-    worth: function () { var n = num(6), s = String(n), k = R(0, 3); while (s[k] === '0') k++; var w = +s[k] * Math.pow(10, 5 - k);
+    worth: function () { var n = num(6), s = String(n), k = R(0, 3); while (s[k] === '0') k = (k + 1) % 4; var w = +s[k] * Math.pow(10, 5 - k);
       return { kind: 'digits', num: n, right: k, n: F(w), say: 'Tap the digit worth ' + F(w) + '.', short: 'worth ' + F(w) + ' in ' + F(n), why: 'In ' + F(n) + ', the ' + s[k] + ' is in the ' + PL[k] + ': <b>' + F(w) + '</b>.' }; },
-    read: function () { var n = num(6, 1), s = String(n), th = Math.floor(n / 1000), r = n % 1000, sw = function (a) { return PV.wordsL(a); };
-      var wrong1 = PV.wordsL(+String(th) + r), wrong2 = PV.words(th % 1000) + ' thousand ' + PV.words(Math.floor(r / 10)).replace('zero', '');
-      var o = [sw(n), wrong1 === sw(n) ? PV.words(th % 100) + ' thousand ' + PV.words(r) : wrong1, sw(Math.floor(n / 10))];
-      return G4.shuf({ kind: 'pick', say: 'Which words match this number?', show: B(F(n)), opts: o, right: 0, n: sw(n), short: 'read ' + F(n), why: F(n) + ': read ' + F(th) + ', say "thousand", then ' + r + '. <b>' + sw(n) + '</b>.' }); },
+    read: function () { var n = num(6, 1), th = Math.floor(n / 1000), r = n % 1000, sw = PV.wordsL;
+      var drop = +(String(th).replace(/0/g, '') + String(r).padStart(3, '0')), sh = th * 100 + r % 100, o = [sw(n)];
+      [sw(n + 100000 > 999999 ? n - 100000 : n + 100000), sw(Math.floor(n / 10000) % 10 === 9 ? n - 10000 : n + 10000), sw(drop), sw(sh)].forEach(function (w) { if (o.length < 3 && o.indexOf(w) < 0) o.push(w); });
+      var rt = 0;
+      return G4.shuf({ kind: 'pick', say: 'Which words match this number?', show: B(F(n)), opts: o, right: rt, n: sw(n), short: 'read ' + F(n), why: F(n) + ': read ' + F(th) + ', say "thousand", then read ' + r + '. <b>' + sw(n) + '</b>.' }); },
     more: function () { var n = num(6), k = R(0, 1), d = [10000, 100000][k]; while (Math.floor(n / d) % 10 === 9) n -= d; return { kind: 'pad', n: n + d, max: 7, say: 'What is ' + F(d) + ' more?', show: B(F(n) + ' + ' + F(d)), short: F(n) + ' + ' + F(d), why: 'Only the ' + PL[k ? 0 : 1] + ' digit goes up by 1: <b>' + F(n + d) + '</b>.' }; }
   };
   var LEVELS = [
@@ -64,16 +65,16 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['After the comma: always 3 digits.', true]; PV.ask(sc, I.words(470008), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Name each place from the right: ones, tens, hundreds ...', true]; PV.ask(sc, I.worth(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var SEC = [[42315, 'Section A'], [26090, 'Section B'], [21803, 'Section C']], si = 0;
+  var SEC = [[42315, 'Section A', [3, 12, 3, 1, 5]], [126090, 'Section B', [1, 1, 16, 0, 9, 0]], [21803, 'Section C', [1, 11, 8, 0, 3]]], si = 0;
   S.push({ id: 'big', sec: 'build', label: 'Count the crowd', run: function bigRun(sc) {
     var o = SEC[si]; window.__big = { ask: true }; STAGE.item();
-    var it = I.discs(o[0]); it.say = o[1] + ': ' + PV.wordsL(o[0]) + '.'; it.pay = F(o[0]) + ' in ' + o[1] + '!';
+    var it = I.discs(o[0]); it.start = o[2]; it.why = 'Trade 10 for 1 to the left. Then it is <b>' + F(o[0]) + '</b>.'; it.say = o[1] + ': make the ushers\' count.'; it.show = '<div class="order" style="font-size:24px">' + PV.wordsL(o[0]) + '</div>'; it.pay = F(o[0]) + ' in ' + o[1] + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[1], slip: F(o[0]) }); si++; if (si < SEC.length) bigRun(sc); else PV.go(); },
-      G4.bigHead(PIC.scene, PIC.alt, 'The ushers counted each section. Show each count.'));
+      G4.bigHead(PIC.scene, PIC.alt, 'The ushers piled up too many discs. Trade, then check.'));
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid wrote forty thousand, six as 406.', show: G4.oopsShow(PIC.dovid, 'Dovid', '406 ?'),
-      opts: ['After the comma he needs 3 digits: 40,006.', 'He should write 4,006.', 'He should write 400,006.'], right: 0, n: '40,006',
+      opts: ['Needs 3 digits after the comma.', 'It should be 4,006.', 'It should be 400,006.'], right: 0, n: '40,006',
       why: 'Forty thousand is 40, then the comma, then 006: 40,006.', pay: 'Three digits after the comma!' }, 'learn', function () {
       var it = I.words(40006); it.say = 'Fix it. Write forty thousand, six.'; PV.ask(sc, it, 'learn', PV.go);
     });

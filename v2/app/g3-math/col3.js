@@ -10,11 +10,11 @@
   var carries = function (a, b) { var c = 0; while (a || b) { if (a % 10 + b % 10 > 9) c++; a = Math.floor(a / 10); b = Math.floor(b / 10); } return c; };
   var trades = function (a, b) { var c = 0; while (b) { if (a % 10 < b % 10) c++; a = Math.floor(a / 10); b = Math.floor(b / 10); } return c; };
   var addPair = function () { for (;;) { var a = R(1000, 6999), b = R(R(0, 1) ? 100 : 1000, 2999); if (a + b < 10000 && carries(a, b) >= 1 && carries(a, b) <= 2) return [a, b]; } };
-  var subPair = function () { for (;;) { var a = nz(4), b = R(R(0, 1) ? 120 : 1000, a - 100); if (trades(a, b) >= 1 && trades(a, b) <= 2) return [a, b]; } };
+  var subPair = function () { for (;;) { var a = R(0, 2) ? nz(4) : R(1, 9) * 1000 + R(1, 9) * 10 + R(1, 9), b = R(R(0, 1) ? 120 : 1000, a - 100); if (trades(a, b) >= 1 && trades(a, b) <= 2) return [a, b]; } };
   var I = {
     add: function (p) { p = p || addPair(); return { kind: 'col', op: '+', a: p[0], b: p[1], n: p[0] + p[1], say: 'Add in columns.', short: F(p[0]) + ' + ' + F(p[1]), why: F(p[0]) + ' + ' + F(p[1]) + ' = <b>' + F(p[0] + p[1]) + '</b>.' }; },
     sub: function (p) { p = p || subPair(); return { kind: 'col', op: '-', a: p[0], b: p[1], n: p[0] - p[1], say: 'Subtract in columns.', short: F(p[0]) + ' − ' + F(p[1]), why: F(p[0]) + ' − ' + F(p[1]) + ' = <b>' + F(p[0] - p[1]) + '</b>.' }; },
-    est: function () { var p = addPair(), r = function (x) { return Math.round(x / 100) * 100; }, e = r(p[0]) + r(p[1]), o = [e, e + 1000, e * 10].map(F), sh = [0, 1, 2].sort(function () { return Math.random() - .5; });
+    est: function () { var p = addPair(), r = function (x) { return Math.round(x / 100) * 100; }, e = r(p[0]) + r(p[1]), o = [e, e + 1000, e - 1000].map(F), sh = [0, 1, 2].sort(function () { return Math.random() - .5; });
       return { kind: 'pick', say: 'About how much? Round to hundreds.', show: big(F(p[0]) + ' + ' + F(p[1])), opts: sh.map(function (i) { return o[i]; }), right: sh.indexOf(0), n: F(e), short: 'about ' + F(p[0]) + ' + ' + F(p[1]),
         why: F(p[0]) + ' is about ' + F(r(p[0])) + '. ' + F(p[1]) + ' is about ' + F(r(p[1])) + '. About <b>' + F(e) + '</b>.' }; },
     back: function () { var p = subPair(), d = p[0] - p[1]; return { kind: 'pad', n: p[0], say: 'Check it by adding.', show: big(F(p[0]) + ' − ' + F(p[1]) + ' = ' + F(d)) + '<p style="text-align:center;font-size:22px;margin:6px 0 0">' + F(d) + ' + ' + F(p[1]) + ' = ?</p>', short: 'check ' + F(d) + ' + ' + F(p[1]),
@@ -22,7 +22,7 @@
     story: function () { var t = R(0, 1), p = t ? addPair() : subPair(), it = t
         ? { lines: ['The bakery baked <b>' + F(p[0]) + '</b> rolls.', 'Then it baked <b>' + F(p[1]) + '</b> more.', 'How many rolls in all?'], op: '+', n: p[0] + p[1] }
         : { lines: ['The bakery had <b>' + F(p[0]) + '</b> rugelach.', 'It sold <b>' + F(p[1]) + '</b> of them.', 'How many are left?'], op: '-', n: p[0] - p[1] };
-      it.kind = 'story'; it.short = it.lines[0].replace(/<\/?b>/g, '') + ' ' + it.lines[1].replace(/<\/?b>/g, ''); it.why = (t ? 'In all means add: ' : 'Left means take away: ') + F(p[0]) + (t ? ' + ' : ' − ') + F(p[1]) + ' = <b>' + F(it.n) + '</b>.'; return it; }
+      it.kind = 'story'; it.a = F(p[0]); it.b = F(p[1]); it.whyOp = t ? 'In all means add the two amounts.' : 'Left means take away what was sold.'; it.short = it.lines[0].replace(/<\/?b>/g, '') + ' ' + it.lines[1].replace(/<\/?b>/g, ''); it.why = (t ? 'In all means add: ' : 'Left means take away: ') + F(p[0]) + (t ? ' + ' : ' − ') + F(p[1]) + ' = <b>' + F(it.n) + '</b>.'; return it; }
   };
   var LEVELS = [
     { name: 'Level 1: add in columns', n: 4, gen: function (k) { return [function () { return I.add(); }, function () { return I.add(); }, I.est, function () { return I.add(); }][k](); } },
@@ -69,7 +69,7 @@
       ['Ones: 2 is less than 8. Trade a ten: 12 − 8 = 4.', 'Tens: 4 − 3 = 1.', 'Hundreds: 3 is less than 7. Trade a thousand: 13 − 7 = 6.', 'Thousands: 3 − 1 = 2. The answer is 2,614.'], '4,352 − 1,738 = 2,614.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: check it', run: function (sc) {
-    worked(sc, 'Check a take-away by <em>adding back</em>.', stack(2614, 1738, '+', ' 11 ', 4352),
+    worked(sc, 'Check a take-away by <em>adding back</em>.', stack(2614, 1738, '+', '1 1 ', 4352),
       ['Answer + the number taken away.', '2,614 + 1,738 = 4,352.', 'We got the top number back.', 'So 2,614 was right.'], 'Adding back checks it.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones first. 7 + 5 = 12: type 12.', false]; var it = I.add([2467, 1385]); it.pay = '3,852!'; PV.ask(sc, it, 'learn', PV.go); } });
@@ -84,15 +84,15 @@
   var ORD = [[1356, 2478, 'Challos'], [2689, 1547, 'Rolls'], [3175, 2836, 'Rugelach']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The order board', run: function bigRun(sc) {
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
-    var it = I.add([o[0], o[1]]); it.say = o[2] + ': Thursday + Friday orders.'; it.pay = F(o[0] + o[1]) + ' ' + o[2].toLowerCase() + '!';
+    var it = I.add([o[0], o[1]]); it.say = 'Add the ' + o[2].toLowerCase() + ' orders.'; it.pay = F(o[0] + o[1]) + ' ' + o[2].toLowerCase() + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[2], slip: F(o[0] + o[1]) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
       { head: '<div class="guide"><img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Total each order for the board.</p></div>' });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 3,415 − 1,862 = 2,453.', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">2,453 ?</div></div>',
-      opts: ['In the tens he did 6 − 1. He had to trade.', 'He should have added.', 'He lined up the numbers wrong.'], right: 0, n: 'trade in the tens',
-      why: 'Tens: 1 is less than 6. Trade a hundred: 11 − 6 = 5. Then 3 − 8 needs a trade too.', pay: 'Top digit first, trade when it is smaller!' }, 'learn', function () {
-      var it = I.sub([3415, 1862]); it.say = 'Fix it. Subtract in columns.'; PV.ask(sc, it, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 3,425 − 1,862 = 2,443.', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">2,453 ?</div></div>',
+      opts: ['In the tens he did 6 − 2. He had to trade.', 'He added the numbers by mistake.', 'He lined up the places wrong.'], right: 0, n: 'trade in the tens',
+      why: 'Tens: 2 is less than 6. Trade a hundred: 12 − 6 = 6. The answer is 1,563.', pay: 'Top digit first, trade when it is smaller!' }, 'learn', function () {
+      var it = I.sub([3425, 1862]); it.say = 'Fix it. Subtract in columns.'; PV.ask(sc, it, 'learn', PV.go);
     });
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {

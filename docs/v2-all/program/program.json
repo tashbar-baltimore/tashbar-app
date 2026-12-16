@@ -557,56 +557,56 @@
      },
      {
       "skill": "Variant Vowel /ô/; Diphthongs /oi/, /ou/",
-      "lesson": "",
+      "lesson": "/g5-words/ws6.html",
       "source": "Mrs. Khaver Words Book 5, Unit 6",
       "code": "WS.G5.U06",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Plurals",
-      "lesson": "",
+      "lesson": "/g5-words/ws7.html",
       "source": "Mrs. Khaver Words Book 5, Unit 7",
       "code": "WS.G5.U07",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Inflectional Endings",
-      "lesson": "",
+      "lesson": "/g5-words/ws8.html",
       "source": "Mrs. Khaver Words Book 5, Unit 8",
       "code": "WS.G5.U08",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Contractions",
-      "lesson": "",
+      "lesson": "/g5-words/ws9.html",
       "source": "Mrs. Khaver Words Book 5, Unit 9",
       "code": "WS.G5.U09",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Closed Syllables",
-      "lesson": "",
+      "lesson": "/g5-words/ws10.html",
       "source": "Mrs. Khaver Words Book 5, Unit 10",
       "code": "WS.G5.U10",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Open Syllables",
-      "lesson": "",
+      "lesson": "/g5-words/ws11.html",
       "source": "Mrs. Khaver Words Book 5, Unit 11",
       "code": "WS.G5.U11",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Open Syllables (V/V)",
-      "lesson": "",
+      "lesson": "/g5-words/ws12.html",
       "source": "Mrs. Khaver Words Book 5, Unit 12",
       "code": "WS.G5.U12",
       "game": "Snowline (level to add)"
      },
      {
       "skill": "Vowel Team Syllables",
-      "lesson": "",
+      "lesson": "/g5-words/ws13.html",
       "source": "Mrs. Khaver Words Book 5, Unit 13",
       "code": "WS.G5.U13",
       "game": "Snowline (level to add)"
@@ -1183,21 +1183,23 @@
      },
      {
       "skill": "Place value to 10,000",
-      "lesson": "",
+      "lesson": "/g3-math/pv10k.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.PV.L04.02",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "plan": "/g3-math/pv10k.html"
+      "plan": "/g3-math/pv10k.html",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Add and subtract 3- and 4-digit numbers",
-      "lesson": "",
+      "lesson": "/g3-math/col3.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L04.14",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "plan": "/g3-math/col3.html"
+      "plan": "/g3-math/col3.html",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Time to the minute, elapsed time",
@@ -1251,30 +1253,33 @@
     "4": [
      {
       "skill": "Read and write numbers to 1,000,000",
-      "lesson": "",
+      "lesson": "/g4-math/pv5a.html",
       "plan": "/g4-math/pv5a.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md); place value to millions",
       "code": "MATH.PV.L05.01",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Each place is worth 10 times the place to its right",
-      "lesson": "",
+      "lesson": "/g4-math/pv5b.html",
       "plan": "/g4-math/pv5b.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md); place value to millions",
       "code": "MATH.PV.L05.03",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Compare and order numbers to 1,000,000",
-      "lesson": "",
+      "lesson": "/g4-math/pv5c.html",
       "plan": "/g4-math/pv5c.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.PV.L05.04",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Round big numbers to any place",
@@ -3713,6 +3718,11 @@
    "part": "3. Lessons",
    "item": "The Rabbi (or another approver) approves each lesson",
    "status": "todo"
+  },
+  {
+   "part": "3. Lessons",
+   "item": "Every built lesson shows MEETS THE RULES on the rules check (audit.py), including its independent review",
+   "status": "building"
   },
   {
    "part": "4. Games",
