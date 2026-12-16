@@ -11,6 +11,11 @@
 | G4-3 | Compound subjects and predicates | GRAM.L04.03 | `/grammar/g4-3.html` | REVIEWED: Pass |
 | G4-4 | Compound sentences and conjunctions | GRAM.L04.04 | `/grammar/g4-4.html` | REVIEWED: Pass |
 | G4-5 | Complex sentences | GRAM.L04.05 | `/grammar/g4-5.html` | REVIEWED: Pass |
+| G4-6 | Run-on sentences and how to fix them | GRAM.L04.06 | `/grammar/g4-6.html` | DRAFT: test passes, looked at as a boy; review asked (GRAM-G4-B) |
+| G4-7 | Common and proper nouns | GRAM.L04.07 | `/grammar/g4-7.html` | DRAFT: same |
+| G4-8 | Singular and plural nouns | GRAM.L04.08 | `/grammar/g4-8.html` | DRAFT: same |
+| G4-9 | Irregular and collective nouns | GRAM.L04.09 | `/grammar/g4-9.html` | DRAFT: same |
+| G4-10 | Possessive nouns | GRAM.L04.10 | `/grammar/g4-10.html` | DRAFT: same |
 
 All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all MEET THE RULES. Its 3 points fixed: g4-1 L1 now mixes a find (tap every command) and a build into the kind picks, and the cap item says 'calmly'; g4-4 oops decoy names dog (was already fixed); g4-5 L2 wrong words that cannot fit (but). Re-tested 0 fails.
 
@@ -23,12 +28,15 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
-1. Build g4-6 to g4-10 (batch GRAM-G4-B): run-on sentences; common and proper nouns; singular and plural; irregular and collective; possessive nouns (codes and order from the Level 4 map in `core-grammar.md`). Story: Books B1 / B5 of the Grades 4-5 cast (pictures core-c45-b1-*, core-c45-b5-*; search art/CATALOG.md). Same files as g4-1 (copy g4-5.html for the page; add each to v2/tests/g2-math-pv.js LESSONS and program.json).
-2. Per batch: rules against 5 breaking cases, every answer, MISTAKES list (esp. 7c, 22, 32, 36), test 1366 and 390, look, line edit, audit, mk.py, queue row.
-3. While GRAM-G4-B waits: review the oldest unreviewed batch I did not build.
-- Also done: reviewed GRAM-G3-A and GRAM-G2-B (one wrong answer found in g2-13; MISTAKES 36). My sync.sh now stops on a table row changed on both sides (MISTAKES 37).
+1. GRAM-G4-B (g4-6 to g4-10) waits for review (queue row in LANES). No new lessons until it is back (PROMPT-V4).
+2. While it waits: review the oldest unreviewed batch I did not build (LANES review queue); fix any AIM FOR misses in my own lessons.
+3. When GRAM-G4-B comes back: fix every point, check all ten for the same mistake, re-test; then g4-11 to g4-15 (MECH.L04.01 plurals and possessives; GRAM.L04.11 action verbs; L04.12 verb tenses; L04.13 subject-verb agreement; L04.14 main and helping verbs). Pictures: the Grades 4-5 books still unused here (search art/CATALOG.md for core-c45-b3, -b4, -b6...).
+- Done before: reviewed GRAM-G3-A and GRAM-G2-B (one wrong answer found in g2-13; MISTAKES 36). My sync.sh stops on a table row changed on both sides (MISTAKES 37).
 
 ## Decided and why
+- GRAM-G4-B: sort cards for proper/common are all small letters, and owner-word picks say how many owners in brackets, so he decides by meaning (MISTAKES 32). Build decoys keep marks inside the word only (boys', rebbe's): never a mark stuck to a word that a right order needs apart (MISTAKES 36).
+- The test bot picks a tile by exact text first: a build whose first word comes back later with a capital (The ... The) fails the bot, so such builds were reworded (our boat shook).
+- Right answer strictly the longest in 3 of 130 picks (Yes/No and but/or pairs are the same two buttons every time, not a cue); decoys made longer with real mistakes (shelfves, leafes).
 - Story world: the Grades 4-5 cast and Book B2 (camp, storm, lost on the trail) so Level 4 boys see their own cast; our own sentences.
 - `builds` in kid words ("Level 3: commands and exclamations"), never a file name (MISTAKES 27).
 - End-mark items never have two right answers: What/How exclamations offer only ? and !; calm commands say "calmly"; sort cards have no end mark so he sorts by meaning (MISTAKES 7c).

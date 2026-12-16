@@ -2153,17 +2153,17 @@
      },
      {
       "skill": "Multiword subjects",
-      "lesson": "",
+      "lesson": "/grammar/g3-8.html",
       "source": "her Grade 3 grammar book, lesson 10",
       "code": "GRAM.L03.06",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: the whole subject)"
      },
      {
       "skill": "Complete sentences and fragments",
-      "lesson": "",
+      "lesson": "/grammar/g3-9.html",
       "source": "her Grade 3 grammar book, lesson 11",
       "code": "GRAM.L03.07",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: fix the fragment)"
      },
      {
       "skill": "Predicates",
@@ -2673,7 +2673,7 @@
      },
      {
       "skill": "Possessive nouns",
-      "lesson": "",
+      "lesson": "/grammar/g4-10.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.10",
       "game": "The Switch Yard (level to come)"
