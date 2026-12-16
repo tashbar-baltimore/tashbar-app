@@ -1,16 +1,16 @@
 /* v2/app/g5-words/ws19.js: Grade 5 Word Study, Unit 19 (/cher/ and /zher/). Code WS.G5.U19.
    SOURCE: Mrs. Khaver's Words Book 5, Unit 19: her skill and all 20 words (rancher searcher pressure future butcher measure pleasure mixture treasure feature pasture creature lecture gesture nature fracture moisture stretcher legislature azure); review contest desert entrance miniature disclosure.
-   New rule: /cher/ at the end is usually ture (nature, future). It is cher only when the base word ends in ch: ranch, rancher; search, searcher.
+   New rule: /cher/ at the end is usually ture (nature, future). It is cher when the base word ends in ch: ranch, rancher; search, searcher. butcher is the exception: learn it.
    /zher/ at the end is sure (treasure); pressure is sure too, said /sher/. azure is zure. Builds on: Unit 15. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws19', skill: 'I can spell /cher/ and /zher/ endings.', teams: 'ture|sure|zure|cher|tch|ea|ar|ur|oi|ss',
 say: { rancher: 'ranch + er', searcher: 'search + er', butcher: 'butch · er (learn this one)', stretcher: 'stretch + er (tch)',
  future: 'fu · ture', mixture: 'mix · ture', feature: 'fea · ture', pasture: 'pas · ture', creature: 'crea · ture', lecture: 'lec · ture', gesture: 'ges · ture (g says /j/)', nature: 'na · ture', fracture: 'frac · ture', moisture: 'mois · ture', legislature: 'leg · is · la · ture',
- pressure: 'pres · sure (sure says /sher/)', measure: 'mea · sure (ea says short e; sure says /zher/)', pleasure: 'plea · sure (ea says short e)', treasure: 'trea · sure (ea says short e)', azure: 'az · ure (zure says /zher/)',
+ pressure: 'pres · sure (sure says /sher/)', measure: 'mea · sure (ea says short e; sure says /zher/)', pleasure: 'plea · sure (ea says short e)', treasure: 'trea · sure (ea says short e)', azure: 'a · zure (zure says /zher/)',
  contest: 'con · test', desert: 'des · ert', entrance: 'en · trance', miniature: 'min · i · a · ture', disclosure: 'dis · clo · sure', picture: 'pic · ture' },
 groups: [
- { bin: 'cher', tap: 'cher at the end', tapSay: 'Tap words that end in cher.', words: ['rancher', 'searcher', 'butcher', 'stretcher'] },
- { bin: 'ture', tap: 'ture at the end', tapSay: 'Tap words that end in ture.', words: ['future', 'mixture', 'feature', 'pasture', 'creature', 'lecture', 'gesture', 'nature', 'fracture', 'moisture', 'legislature'] },
+ { bin: 'cher (c-h-e-r)', tap: 'the letters cher at the end', tapSay: 'Tap words that end in the letters cher.', words: ['rancher', 'searcher', 'butcher', 'stretcher'] },
+ { bin: 'ture', tap: 'the letters ture at the end', tapSay: 'Tap words that end in the letters ture.', words: ['future', 'mixture', 'feature', 'pasture', 'creature', 'lecture', 'gesture', 'nature', 'fracture', 'moisture', 'legislature'] },
  { bin: 'sure or zure', tap: 'sure or zure at the end', tapSay: 'Tap words that end in sure or zure.', words: ['pressure', 'measure', 'pleasure', 'treasure', 'azure'] }
 ],
 SENT: {
@@ -20,9 +20,9 @@ SENT: {
 },
 CLUE: { pasture: 'a grassy field where animals eat', gesture: 'a move of the hand that means something', azure: 'bright sky blue', legislature: 'the group that makes a state’s laws', fracture: 'a crack in a bone', moisture: 'a little wetness' },
 RHY: [ ['measure', ['treasure', 'pleasure'], ['major', 'butcher']], ['creature', ['teacher', 'feature'], ['crater', 'pasture']], ['pressure', ['fresher', 'refresher'], ['prayer', 'mixture']] ],
-warm: [ ['contest', 'Yossi won the contest.'], ['desert', 'Camels cross the desert.'] ],
-review: [ ['entrance', 'Meet me at the entrance.'], ['miniature', 'He built a miniature ship.'] ],
-heart: [ ['disclosure', 'The paper had a full disclosure.'], ['picture', 'Draw a picture of a cow.'] ],
+warm: [ ['contest', 'Yossi won the contest.'], ['entrance', 'Meet me at the entrance.'] ],
+review: [ ['miniature', 'He built a miniature ship.'], ['disclosure', 'The paper had a full disclosure.'] ],
+heart: [],
 sortSay: 'Sort by the ending.', sortHint: 'cher, ture or sure? Look at the end.',
 hook: { label: 'The pasture', title: 'The cows graze in the <em>pasture</em>.', pic: '/pics/brown-white-cow-field.webp', alt: 'A brown and white cow standing in a green field',
  lines: ['pas · ture: the end says /cher/.', 'At the end, /cher/ is usually <b>ture</b>.', 'Base word ends in ch? Then cher: rancher.'] },
