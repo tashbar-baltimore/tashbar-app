@@ -2,28 +2,6 @@
  "reviewer": "fresh",
  "date": "2026-12-14",
  "lessons": {
-  "word2": {
-   "scores": {
-    "skill": 5,
-    "teaching_order": 4,
-    "correctness": 4,
-    "explanations": 3,
-    "ladder": 4,
-    "hands_on": 3,
-    "check": 4,
-    "reading": 4,
-    "appeal": 3
-   },
-   "overall": 4,
-   "findings": [
-    "word2.js:12-14 (calc): the why for every generated story is the same generic line ('Trade when you pass 9', 'Break when there are too few') and never shows the actual digits, so a boy who missed 537 - 289 learns nothing about where he slipped, and 'Break' is printed even when no break was needed. Fix: reuse why() from add4/sub2 in calc.",
-    "word2.js:84-104 (big): 'make your own story' is 3 taps of a menu (3 starts x 2 ops x 3 amounts) and one keypad answer, twice. A wrong answer shows only the calc line; no wrong move shows a real result. Under the 2-minute, 5-step standard. Fix: let him pick a thing and name from a list, and add a build or number-line that shows his answer against the story (does it make sense?).",
-    "word2.js:27 (Level 2 'two people'): the 4th item story('sep') has one person, mislabeled. Fix: story('cmp') or rename.",
-    "word2.js:108 (oops): option 'He forgot to trade.' contradicts nothing, but 'He added wrong.' is false by the why itself. Fine as a distractor, but the Fix item why ('7 take 9? Break a box') should say '7 tens take 9 tens'.",
-    "word2.js:11 (nums): verified: add a+b <= 899, subtract a-b >= 100, no zeros in ones, all positive; 'cmp' always has the first name bigger. mixed c+10 <= 799. All fixed sums (621, 36, 245, 363, 67, 264, 722, 350, 280, 71) correct.",
-    "word2.js:60-69: teaching covers 'in all', 'how many more', 'make sense'. Join and separate stories (Level 1, check 1 and 2) rely on Unit 2 and have no teach screen here; acceptable as review, but add a line in the hook screen."
-   ]
-  },
   "add4 (superseded 2026-12-16)": {
    "scores": {
     "skill": 5,
@@ -72,6 +50,29 @@
     "Verified right: pair() kinds 0-3 all give a - b >= 100, 3 digits, no negatives; kind 3 always has 0 tens and ones too few, and why() handles it (10 trays, then N ones, 9 tens, a-1 boxes); the ones-and-tens-both-break case is not generated for kinds 0-2 but the generic why() would be right; all fixed sums (352, 245, 381, 175, 364, 265, 137, 73, 427, 355) correct."
    ],
    "superseded_by": "docs/v2-gallery/reviews/g2-math-rev2-b1.json (2026-12-16)"
+  },
+  "word2 (superseded 2026-12-16)": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 4,
+    "correctness": 4,
+    "explanations": 3,
+    "ladder": 4,
+    "hands_on": 3,
+    "check": 4,
+    "reading": 4,
+    "appeal": 3
+   },
+   "overall": 4,
+   "findings": [
+    "word2.js:12-14 (calc): the why for every generated story is the same generic line ('Trade when you pass 9', 'Break when there are too few') and never shows the actual digits, so a boy who missed 537 - 289 learns nothing about where he slipped, and 'Break' is printed even when no break was needed. Fix: reuse why() from add4/sub2 in calc.",
+    "word2.js:84-104 (big): 'make your own story' is 3 taps of a menu (3 starts x 2 ops x 3 amounts) and one keypad answer, twice. A wrong answer shows only the calc line; no wrong move shows a real result. Under the 2-minute, 5-step standard. Fix: let him pick a thing and name from a list, and add a build or number-line that shows his answer against the story (does it make sense?).",
+    "word2.js:27 (Level 2 'two people'): the 4th item story('sep') has one person, mislabeled. Fix: story('cmp') or rename.",
+    "word2.js:108 (oops): option 'He forgot to trade.' contradicts nothing, but 'He added wrong.' is false by the why itself. Fine as a distractor, but the Fix item why ('7 take 9? Break a box') should say '7 tens take 9 tens'.",
+    "word2.js:11 (nums): verified: add a+b <= 899, subtract a-b >= 100, no zeros in ones, all positive; 'cmp' always has the first name bigger. mixed c+10 <= 799. All fixed sums (621, 36, 245, 363, 67, 264, 722, 350, 280, 71) correct.",
+    "word2.js:60-69: teaching covers 'in all', 'how many more', 'make sense'. Join and separate stories (Level 1, check 1 and 2) rely on Unit 2 and have no teach screen here; acceptable as review, but add a line in the hook screen."
+   ],
+   "superseded_by": "g2-math-rev2-b5.json"
   }
  }
 }

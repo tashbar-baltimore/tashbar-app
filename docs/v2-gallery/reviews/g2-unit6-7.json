@@ -1,31 +1,83 @@
-{"reviewer":"fresh","date":"2026-12-14","lessons":{
-"data1":{"scores":{"skill":5,"teaching_order":5,"correctness":4,"explanations":4,"ladder":4,"hands_on":4,"check":4,"reading":4,"appeal":4},"overall":4,"findings":[
-"data1.js:36 build(): the say 'Finish the graph. Tap to make the last bar.' is used only when k===1. With k=2 (Level 2, check item, we) two bars are already done but the say is 'Make the graph. Tap to fill each bar.' Fix: k>=1 and k<4 -> 'Finish the graph. Tap to fill the empty bars.'",
-"data1.js:36 build() ansText is v.join(', ') with no category names, so a missed check item prints 'make the graph -> 3, 5, 2, 7' and the boy cannot tell which number goes with which bar. Fix: ansText = cats.map(function(c,i){return c+' '+v[i];}).join(', ').",
-"data1.js:27-28 total(false) asks 'How many voted Potato and Lokshen?'. A 7-year-old can read it as 'voted for both'. Fix: 'How many votes for Potato and Lokshen together?' (8 words).",
-"data1.js:73-79 big: PV.ask in learn mode calls the callback after a wrong answer too, so 'Our graph 4 bars', 'Winner Zoo' and 'Zoo beat Boats by 5' print on Done even if he missed them. Fix: use the (ok) argument and log only when ok.",
-"data1.js:67 we2 Who's right: Chaim 'I counted the lines' and 'counted the 0 line too' is hard to follow for a weak reader (the 0 line has no bar). Fix: Chaim says '7, I counted the 0 too'; why: 'Zero is not a vote. Read the number: 6.'",
-"data1.js:96 mixed adds a+b with b up to 39 and a up to 48 (a regrouping add). It is fine for Grade 2 but whyAdd must exist (it does, pv.js:148).",
-"data1.js:50-52 Level 3 repeats I.more twice and Level 2 count/most/total each once; fine, but hookb and we1 use the same SETS[0] picture graph so a boy sees the stickers set 4 times before any bar graph. Minor.",
-"Verified OK: vals() are distinct so most/fewest never tie; more() picks i = the max, so a - b is always positive and j is never i; total() i<j; bset keep slices are consistent with bv; big TV 7,4,5,2 has a unique winner (Zoo) and 7-2=5; tally(7) and tally(12) draw 4 lines and a slash per 5; teach1/2/3 numbers match D1/D2 (Chaim 5, Potato 8, 8-3=5); oops graph shows Apple at 5 and the fix target is 4 with the other three kept; order is complete (hook, review, I do, we do with Who's right, ladder of 12, big moment, What went wrong, mixed with count(false) as today's skill, check of 6 no hints, Done). All sentences I found are 8 words or fewer. No path prints 'undefined': every check item has ansText or a n."]},
-"num1":{"scores":{"skill":5,"teaching_order":4,"correctness":3,"explanations":4,"ladder":4,"hands_on":5,"check":3,"reading":4,"appeal":5},"overall":4,"findings":[
-"num1.js:19 I.double: say is '8 is even. 8 = ? + ?'. Many answers make a true sum (3 + 5), but the pad accepts only the half (4). A boy who thinks 3 + 5 is penalised, an ambiguous ask used in we3, ladder level 2 and 3, and the check. Fix: say 'Two equal rows. 8 = ? + ?' or 'Same number twice. 8 = ? + ?' (both under 8 words).",
-"num1.js:19 same item: the picture is two rows, so the pad answer is the number in one row, not 'one + one'. Add 'Each row' to the why only after the ask is fixed.",
-"num1.js:23-25 Level 3 is three I.digit() plus one double, and I.digit can repeat the same number or an ending (e.g. 24 then 64). Fix: draw the ones digit from a shuffled set so the 4 items cover both odd and even endings, and include one n ending in 0.",
-"num1.js:49 teach3 never lists the odd ones ('Odd ones: 1, 3, 5, 7, 9'); a boy only sees 36 and 47. Fix: add a fourth note or put both lists in the second note.",
-"num1.js:80-81 big2 say 'One more boy joins the 9. Now?' - 'Now?' is not a clear ask and the picture shows 10 counters, not the 9. Fix: 'One more boy joins 9 boys. Odd or even now?'",
-"num1.js:73-78 big logs the product line even if the table was answered wrong, so Done can say '9 boys odd' for a miss. Fix: log only when the answer is right (ok argument).",
-"num1.js:16 look(lo,hi) with hi 16/18 draws two rows of up to 9; fine, but check I.pairs(9,15) with 15 counters means 7 pairs by hand: long but valid. Consider capping check pairs at 13.",
-"Verified OK: OE(n) matches right index for look and digit (even=0, odd=1); skip() seq s,s+2,s+4 with s even 2..12 gives next s+6; digit highlights the ones place; pairs buttons appear only when 1 or 0 is left; 7 + 7 = 14 and 58 -> 8; mixed bars 8 - 3 = 5, hexagon 6 sides, coins 25+25+10+5 = 65 with right why; oops distractors are all wrong and the right one is right; no 'undefined' prints (ansText on pairs, n on others); sentences are 8 words or fewer. Order is complete with Who's right (10 is even) and the check of 6 with no hints."]},
-"num2":{"scores":{"skill":5,"teaching_order":4,"correctness":3,"explanations":4,"ladder":3,"hands_on":4,"check":4,"reading":3,"appeal":4},"overall":4,"findings":[
-"pv.js:308-312 (kind arr) shows 'r rows of c = r*c' as soon as he taps. In num2 big (lines 78-84) and we1 the next question is 'How many shtenders? Add the rows.' with the same array, so the answer is already on screen. Fix: show only 'r rows of c' (drop '= ' + ar*ac) or hide the product when it.hideTotal is true, and set it in num2 big and check.",
-"num2.js:15 match(): third option is rep(c, r-1) which for r=2 is just '4' (no plus), an obvious throw-away, and the ternary 'rep(c,r-1)===right' can never be true. Fix: use rep(c, r+1) for r=2, or r-1 when r>=3; remove the dead ternary. Option 2 'r + c' never equals right (r=c=2 is avoided), and no option has the right sum, so the answer is unique.",
-"num2.js:15 match say 'Add the rows. Which matches?' does not say what matches. Fix: 'Which adding sentence matches the rows?' (7 words).",
-"num2.js:12 rc(): when r === c it keeps a square half the time, so 'How many rows?' and 'How many in each row?' have the same answer and a boy cannot show he knows rows from columns. Fix: in rows() and each() always make r !== c.",
-"num2.js:59-60 big2 shows three arrays side by side with no label, but the options are shiur names. He must remember the order 3x4, 5x2, 4x4. Fix: caption each array with its shiur name; also say 'Which shiur needs the most?'",
-"num2.js:48 hookb 'Just look. Which has more?' - more what? Fix: 'Which has more counters?'",
-"num2.js ladder: Level 1 has rows twice, Level 2 has match twice, Level 3 has total(4,5) twice (the ladder only blocks an identical item twice in a row). Fix: make Level 1 item 4 an each(), Level 2 item 4 a total(), Level 3 item 4 a build(4).",
-"num2.js:79-85 big and big2: callbacks ignore ok, so Done prints '3 rows of 4 = 12' even when the array was missed. Fix: log only when right.",
-"num2.js check: checkSet includes rows, build, match, total(3,5), each, total(2,5) - good, but two totals and no 'which is more'. Fine. Arr in check shows 'r rows of c = n' readout live (no hints rule): hide the product there too.",
-"Verified OK: rows are tkrow lines going across and arr r is down, c across, so 'rows go across' matches both; arr accepts any tap that makes r x c; I.total why uses rep(c,r) with the right sum; we2 (5+5=10 vs 2+5=7) is right; teach1-3 notes match A(3,4) and A(2,5); oops (4 rows of 3, Naftali 3+3+3=9, fix 12) is right; mixed (odd/even, Zoo 7, one half, total) is right and has today's skill; big2 12, 10, 16 correct; all sentences are 8 words or fewer; no 'undefined' prints."]}
-}}
+{
+ "reviewer": "fresh",
+ "date": "2026-12-14",
+ "lessons": {
+  "data1 (superseded 2026-12-16)": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 5,
+    "correctness": 4,
+    "explanations": 4,
+    "ladder": 4,
+    "hands_on": 4,
+    "check": 4,
+    "reading": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "findings": [
+    "data1.js:36 build(): the say 'Finish the graph. Tap to make the last bar.' is used only when k===1. With k=2 (Level 2, check item, we) two bars are already done but the say is 'Make the graph. Tap to fill each bar.' Fix: k>=1 and k<4 -> 'Finish the graph. Tap to fill the empty bars.'",
+    "data1.js:36 build() ansText is v.join(', ') with no category names, so a missed check item prints 'make the graph -> 3, 5, 2, 7' and the boy cannot tell which number goes with which bar. Fix: ansText = cats.map(function(c,i){return c+' '+v[i];}).join(', ').",
+    "data1.js:27-28 total(false) asks 'How many voted Potato and Lokshen?'. A 7-year-old can read it as 'voted for both'. Fix: 'How many votes for Potato and Lokshen together?' (8 words).",
+    "data1.js:73-79 big: PV.ask in learn mode calls the callback after a wrong answer too, so 'Our graph 4 bars', 'Winner Zoo' and 'Zoo beat Boats by 5' print on Done even if he missed them. Fix: use the (ok) argument and log only when ok.",
+    "data1.js:67 we2 Who's right: Chaim 'I counted the lines' and 'counted the 0 line too' is hard to follow for a weak reader (the 0 line has no bar). Fix: Chaim says '7, I counted the 0 too'; why: 'Zero is not a vote. Read the number: 6.'",
+    "data1.js:96 mixed adds a+b with b up to 39 and a up to 48 (a regrouping add). It is fine for Grade 2 but whyAdd must exist (it does, pv.js:148).",
+    "data1.js:50-52 Level 3 repeats I.more twice and Level 2 count/most/total each once; fine, but hookb and we1 use the same SETS[0] picture graph so a boy sees the stickers set 4 times before any bar graph. Minor.",
+    "Verified OK: vals() are distinct so most/fewest never tie; more() picks i = the max, so a - b is always positive and j is never i; total() i<j; bset keep slices are consistent with bv; big TV 7,4,5,2 has a unique winner (Zoo) and 7-2=5; tally(7) and tally(12) draw 4 lines and a slash per 5; teach1/2/3 numbers match D1/D2 (Chaim 5, Potato 8, 8-3=5); oops graph shows Apple at 5 and the fix target is 4 with the other three kept; order is complete (hook, review, I do, we do with Who's right, ladder of 12, big moment, What went wrong, mixed with count(false) as today's skill, check of 6 no hints, Done). All sentences I found are 8 words or fewer. No path prints 'undefined': every check item has ansText or a n."
+   ],
+   "superseded_by": "g2-math-rev2-b5.json"
+  },
+  "num1 (superseded 2026-12-16)": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 4,
+    "correctness": 3,
+    "explanations": 4,
+    "ladder": 4,
+    "hands_on": 5,
+    "check": 3,
+    "reading": 4,
+    "appeal": 5
+   },
+   "overall": 4,
+   "findings": [
+    "num1.js:19 I.double: say is '8 is even. 8 = ? + ?'. Many answers make a true sum (3 + 5), but the pad accepts only the half (4). A boy who thinks 3 + 5 is penalised, an ambiguous ask used in we3, ladder level 2 and 3, and the check. Fix: say 'Two equal rows. 8 = ? + ?' or 'Same number twice. 8 = ? + ?' (both under 8 words).",
+    "num1.js:19 same item: the picture is two rows, so the pad answer is the number in one row, not 'one + one'. Add 'Each row' to the why only after the ask is fixed.",
+    "num1.js:23-25 Level 3 is three I.digit() plus one double, and I.digit can repeat the same number or an ending (e.g. 24 then 64). Fix: draw the ones digit from a shuffled set so the 4 items cover both odd and even endings, and include one n ending in 0.",
+    "num1.js:49 teach3 never lists the odd ones ('Odd ones: 1, 3, 5, 7, 9'); a boy only sees 36 and 47. Fix: add a fourth note or put both lists in the second note.",
+    "num1.js:80-81 big2 say 'One more boy joins the 9. Now?' - 'Now?' is not a clear ask and the picture shows 10 counters, not the 9. Fix: 'One more boy joins 9 boys. Odd or even now?'",
+    "num1.js:73-78 big logs the product line even if the table was answered wrong, so Done can say '9 boys odd' for a miss. Fix: log only when the answer is right (ok argument).",
+    "num1.js:16 look(lo,hi) with hi 16/18 draws two rows of up to 9; fine, but check I.pairs(9,15) with 15 counters means 7 pairs by hand: long but valid. Consider capping check pairs at 13.",
+    "Verified OK: OE(n) matches right index for look and digit (even=0, odd=1); skip() seq s,s+2,s+4 with s even 2..12 gives next s+6; digit highlights the ones place; pairs buttons appear only when 1 or 0 is left; 7 + 7 = 14 and 58 -> 8; mixed bars 8 - 3 = 5, hexagon 6 sides, coins 25+25+10+5 = 65 with right why; oops distractors are all wrong and the right one is right; no 'undefined' prints (ansText on pairs, n on others); sentences are 8 words or fewer. Order is complete with Who's right (10 is even) and the check of 6 with no hints."
+   ],
+   "superseded_by": "g2-math-rev2-b5.json"
+  },
+  "num2 (superseded 2026-12-16)": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 4,
+    "correctness": 3,
+    "explanations": 4,
+    "ladder": 3,
+    "hands_on": 4,
+    "check": 4,
+    "reading": 3,
+    "appeal": 4
+   },
+   "overall": 4,
+   "findings": [
+    "pv.js:308-312 (kind arr) shows 'r rows of c = r*c' as soon as he taps. In num2 big (lines 78-84) and we1 the next question is 'How many shtenders? Add the rows.' with the same array, so the answer is already on screen. Fix: show only 'r rows of c' (drop '= ' + ar*ac) or hide the product when it.hideTotal is true, and set it in num2 big and check.",
+    "num2.js:15 match(): third option is rep(c, r-1) which for r=2 is just '4' (no plus), an obvious throw-away, and the ternary 'rep(c,r-1)===right' can never be true. Fix: use rep(c, r+1) for r=2, or r-1 when r>=3; remove the dead ternary. Option 2 'r + c' never equals right (r=c=2 is avoided), and no option has the right sum, so the answer is unique.",
+    "num2.js:15 match say 'Add the rows. Which matches?' does not say what matches. Fix: 'Which adding sentence matches the rows?' (7 words).",
+    "num2.js:12 rc(): when r === c it keeps a square half the time, so 'How many rows?' and 'How many in each row?' have the same answer and a boy cannot show he knows rows from columns. Fix: in rows() and each() always make r !== c.",
+    "num2.js:59-60 big2 shows three arrays side by side with no label, but the options are shiur names. He must remember the order 3x4, 5x2, 4x4. Fix: caption each array with its shiur name; also say 'Which shiur needs the most?'",
+    "num2.js:48 hookb 'Just look. Which has more?' - more what? Fix: 'Which has more counters?'",
+    "num2.js ladder: Level 1 has rows twice, Level 2 has match twice, Level 3 has total(4,5) twice (the ladder only blocks an identical item twice in a row). Fix: make Level 1 item 4 an each(), Level 2 item 4 a total(), Level 3 item 4 a build(4).",
+    "num2.js:79-85 big and big2: callbacks ignore ok, so Done prints '3 rows of 4 = 12' even when the array was missed. Fix: log only when right.",
+    "num2.js check: checkSet includes rows, build, match, total(3,5), each, total(2,5) - good, but two totals and no 'which is more'. Fine. Arr in check shows 'r rows of c = n' readout live (no hints rule): hide the product there too.",
+    "Verified OK: rows are tkrow lines going across and arr r is down, c across, so 'rows go across' matches both; arr accepts any tap that makes r x c; I.total why uses rep(c,r) with the right sum; we2 (5+5=10 vs 2+5=7) is right; teach1-3 notes match A(3,4) and A(2,5); oops (4 rows of 3, Naftali 3+3+3=9, fix 12) is right; mixed (odd/even, Zoo 7, one half, total) is right and has today's skill; big2 12, 10, 16 correct; all sentences are 8 words or fewer; no 'undefined' prints."
+   ],
+   "superseded_by": "g2-math-rev2-b5.json"
+  }
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "batch": "MATH-G2 part 5 (frac1, data1, num1, num2, word2)",
+ "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Read every line of the five lesson files; worked every answer and every generator by hand; checked each rule each lesson states against cases that could break it; played all five at 1366 and 390 with misses; rules check run. Supersedes frac1 in g2-unit5.json, data1/num1/num2 in g2-unit6-7.json and word2 in g2-unit3.json.",
+ "lessons": {
+  "frac1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: rules 'fair shares are equal parts', 'more parts means smaller pieces' and 'fewer parts means bigger pieces' (true here because every pair is the same-size cake; say so); review 8 = 4 + 4, 6-inch ribbon; teach half, thirds, fourths, 4 fourths = 1 whole; we2 unequal halves (Avi); equal(): exactly one fair cut; bigger(): half vs third or third vs fourth, the one with fewer parts; big: the right cut for 2, 4, 3 boys, a wrong cut shows parts left over or a boy with none, then one share; oops unequal fourths; mixed a clock (never :30), 7 - 2 = 5 inches, q d d n p = 51, name a part. No wrong answer.",
+   "missing": [
+    "practice and check: 'What part is shaded?' (name) is a 3-choice pick in all three levels and twice in the check (CLAUDE.md: no plain multiple choice in practice)",
+    "the rule 'fewer parts means bigger pieces' is only true for the same whole: the why should say 'of the same cake'"
+   ],
+   "change": [
+    "name(): have him tap the parts to count them, then tap the name; keep one pick at most in the check",
+    "bigger() and teach3: 'More parts of the same cake means smaller pieces.'"
+   ],
+   "upgrade": [
+    "Plates that fill with each boy's share"
+   ]
+  },
+  "data1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 3,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: vals() are 4 different numbers, so 'most' and 'fewest' each have one answer; more(): the bigger minus a smaller; total() sums; teach Chaim 5, Potato 8, 8 - 3 = 5; we2 Lokshen 6 (Avi); big: tallies 7, 4, 5, 2 -> the bar graph, Zoo wins, 7 - 2 = 5 more than Boats; oops Apple bar at 5 for 4 votes, fixed to 4; mixed pentagon, one fourth, a sum, read a bar. No wrong answer.",
+   "missing": [
+    "we2: Chaim's '7, I counted the lines' and 'Chaim counted the bottom line' are hard to follow (MISTAKES 9)",
+    "'Which has the most?' is a pick from the 4 names (fine: he must read the graph)"
+   ],
+   "change": [
+    "we2: give Chaim a mistake a boy really makes: he reads the bar next to it (5), and the why says 'Go to the top of the Lokshen bar, then across: 6.'"
+   ],
+   "upgrade": [
+    "Let the winning trip's picture appear when the graph is done"
+   ]
+  },
+  "num1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: rule 'the ones digit tells odd or even' (true for every whole number; 10, 30, 52, 99 tried); even ones 0 2 4 6 8, odd 1 3 5 7 9; pairs(): n/2 pairs or one left; double(): 2h in two rows of h; skip(): even start, +6; teach 8 even, 7 odd, 36 even, 47 odd; we2 10 is even (Avi); big 12 even, 9 odd (one boy learns with the Rebbi), 14 even; oops 7 is odd; mixed Apple 8 - Lokshen 3 = 5, hexagon, q q d n = 65, a ones digit. No wrong answer.",
+   "missing": [
+    "big2: the why for 10 says '9 + 1 = 10. Everyone has a partner': 9 + 1 does not show partners",
+    "odd/even taps are 2-choice picks (fine for a yes/no fact)"
+   ],
+   "change": [
+    "big2 why: '5 pairs, none left: 5 + 5 = 10, even.'"
+   ],
+   "upgrade": [
+    "Partners at the shtenders light up in pairs"
+   ]
+  },
+  "num2": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: rule 'an array has equal rows' (rows go across); rc(): rows and row size differ; match(): the right adding plus a row too many and a row too few (or rows + size), all different; total() = rows x size by adding; teach 3 rows of 4 = 12, 2 rows of 5 = 10; we2 5 + 5 = 10 (Chaim; Avi 2 + 5); big 3x4 = 12, 5x2 = 10, 4x4 = 16 and the most is Gemara (16); oops 4 rows of 3 counted as 9 (missed a row), fix 12; mixed odd/even, Zoo 7, one half, add the rows. No wrong answer.",
+   "missing": [
+    "'Which adding matches the rows?' is a 3-choice pick in Level 2 (twice), Level 3 and the check"
+   ],
+   "change": [
+    "match(): let him build the adding (tap one 4 for each row) instead of picking"
+   ],
+   "upgrade": [
+    "Shtenders appear in the beis medrash picture as he builds each shiur"
+   ]
+  },
+  "word2": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 3,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 5,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: nums(): add sums <= 999, take-away gaps >= 100, no whole tens; hookb 346+275 = 621; review 64-28 = 36, 403-158 = 245; teach 215+148 = 363, 215-148 = 67, 500-236 = 264 (check 264+236 = 500); we1 437+285 = 722, we2 600-250 = 350 (Avi; Chaim 850); big: every story he can make (240/315/480 with 125/160/208, add or take away) has a positive answer; oops 572+292 = 864 is a right sum but the story compares, 572-292 = 280; mixed count up, 10 more (no hundred crossed), 26+31+14 = 71, an 'in all' story. No wrong answer.",
+   "missing": [
+    "practice and check: story() bolds the clue word ('in all', 'left', 'more') in every story, so the add/take-away tap is done by spotting one word (MISTAKES 7b, the mistake word1 just fixed); no 'how many more does he need' story where 'more' is a take-away",
+    "big: the third row is labelled 'How many' above 125 / 160 / 208, so it reads 'How many 125'; label it 'How many he bakes or gives'"
+   ],
+   "change": [
+    "word2.js story(): no bold in practice, the mixed review and the check (as word1 now does), and add word1's 'need' kind to Level 3 and the check"
+   ],
+   "upgrade": [
+    "Read his own story aloud with the guide's voice before he solves it"
+   ]
+  }
+ }
+}

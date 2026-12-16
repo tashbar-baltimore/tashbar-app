@@ -4,7 +4,7 @@
  "date": "2026-12-16",
  "how": "Read every line of time1.js and word1.js and the pv.js tread/tset/story code; worked every answer by hand; played both to Done at 1366 (3 stars) and 390 with misses (2 stars), 0 fails; looked at hookb, we3, big at both sizes; audit.py run. Supersedes the older g2-unit4.json (time1) and g2-unit2.json (word1) entries.",
  "lessons": {
-  "time1": {
+  "time1 (superseded by the re-review)": {
    "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
    "date": "2026-12-16",
    "kind": "lesson",
@@ -41,9 +41,10 @@
    ],
    "upgrade": [
     "Let him check a clock he set by reading it aloud with Zeidy, ending on the shul clock tower picture"
-   ]
+   ],
+   "superseded_by": "g2-math-rev2-fix1.json"
   },
-  "word1": {
+  "word1 (superseded by the re-review)": {
    "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
    "date": "2026-12-16",
    "kind": "lesson",
@@ -81,7 +82,8 @@
    ],
    "upgrade": [
     "End the big moment by solving one compare card on a number line (count up), so the trickiest kind is the one he builds"
-   ]
+   ],
+   "superseded_by": "g2-math-rev2-fix1.json"
   }
  }
 }

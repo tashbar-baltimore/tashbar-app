@@ -1,5 +1,7 @@
 # LAUNCH PROMPT: get the 2.0 core to the finish line (HoS 2026-12-16)
 
+> **NEWEST PROMPT: `docs/v2-all/program/PROMPT-V4.md` (HoS 2026-12-16). Builders start there; it wins over this page.**
+
 > **THE 2.0 RULES ARE ONE PAGE: `docs/v2-all/RULES.md` (HoS 2026-12-16).** It says what must be true (NEVER BEND and AIM FOR); where this document differs for 2.0, RULES.md wins.
 
 
