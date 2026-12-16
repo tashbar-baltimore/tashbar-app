@@ -149,8 +149,8 @@ WSU({
 "hook": {
 "label": "The train",
 "title": "All aboard the <em>train</em>!",
-"pic": "/pics/b-and-o-steam-locomotive.webp",
-"alt": "An old steam train engine on rails",
+"pic": "/pics/ws-u11-train.webp",
+"alt": "Naftali and Zaidy wait for a steam train",
 "lines": [
 "Long ago, the <b>main</b> way to travel was a <b>train</b>.",
 "Say <b>train</b>. Hear a say its name?",
@@ -222,12 +222,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "hai"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "hay"
 }
 ],
@@ -241,9 +241,9 @@ WSU({
 "hint": "Long a in the middle: ai."
 },
 "par": {
-"who": "Moshe",
-"pic": "/pics/b-and-o-steam-locomotive.webp",
-"alt": "An old steam train",
+"who": "Naftali",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "There are many ways to travel. A sleagh ride is fun. A horse will need to eat some hai. It is fun to take a trayn. You don't have to stai in your seat. Long ago, the train was the mayn way to travel. Some trains served staik for dinner.",
 "fix": [
 [
@@ -274,7 +274,7 @@ WSU({
 },
 "oops": {
 "say": "Dovid wrote trayn. Why is it wrong?",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
 "wrote": "A <b>trayn</b> runs on tracks.",
 "opts": [
@@ -290,8 +290,8 @@ WSU({
 },
 "done": {
 "say": "I can spell long a teams!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 },
 "teams": "eigh|ai|ay|ey|ea"

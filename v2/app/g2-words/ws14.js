@@ -149,8 +149,8 @@ WSU({
 "hook": {
 "label": "Find it in a book",
 "title": "You can find it in a <em>book</em>!",
-"pic": "/pics/core-t-mybook.webp",
-"alt": "A wooden bookshelf of handmade books",
+"pic": "/pics/ws-u14-book.webp",
+"alt": "Chaim reads a book about a pony and a bee",
 "lines": [
 "How do you care for a <b>pony</b>?",
 "Why does a <b>bee</b> sting hurt?",
@@ -226,12 +226,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "pony"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "ponee"
 }
 ],
@@ -245,9 +245,9 @@ WSU({
 "hint": "Long e here is ee."
 },
 "par": {
-"who": "Shmuli",
-"pic": "/pics/core-t-mybook.webp",
-"alt": "A shelf of books",
+"who": "Chaim",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "A good book can tell you what you nead to know. You can learn how to care for a poney. You can learn why a bie sting hurts. You can read about a quene or a king. Do white clouds meen good weather? Wea can find out in a book!",
 "fix": [
 [
@@ -278,7 +278,7 @@ WSU({
 },
 "oops": {
 "say": "Avi wrote theef. Why is it wrong?",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
 "wrote": "The <b>theef</b> ran away.",
 "opts": [
@@ -294,8 +294,8 @@ WSU({
 },
 "done": {
 "say": "I can spell long e teams!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 },
 "teams": "ee|ea|ie|ey"

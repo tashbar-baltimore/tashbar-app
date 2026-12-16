@@ -143,12 +143,12 @@ WSU({
 "sortHint": "Say each word. Listen to the middle.",
 "hook": {
 "label": "The fish tank",
-"title": "Dan and I <em>fixed</em> the fish tank!",
-"pic": "/pics/aquarium-with-plants.webp",
-"alt": "A fish tank with green plants and small fish",
+"title": "Avi and I <em>fixed</em> the fish tank!",
+"pic": "/pics/ws-u01-fishtank.webp",
+"alt": "Dovid and Avi add a plant to the class fish tank",
 "lines": [
 "I got to <b>help fix</b> the fish tank.",
-"Then Dan and I <b>sat</b> down.",
+"Then Avi and I <b>sat</b> down.",
 "Listen to the middle sound of <b>fix</b> and <b>sat</b>."
 ]
 },
@@ -219,12 +219,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "wil"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "will"
 }
 ],
@@ -238,9 +238,9 @@ WSU({
 "hint": "Remember: x says /ks/."
 },
 "par": {
-"who": "Dan",
-"pic": "/pics/core-t-workshop.webp",
-"alt": "A boy writes at his desk",
+"who": "Dovid",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "I hadd a fun day at school. I got to help fixe the fish tank. Then Avi and I saat down. I told hime about a book. I said, \"I wil bring it. You can read it iff you like.\"",
 "fix": [
 [
@@ -271,7 +271,7 @@ WSU({
 },
 "oops": {
 "say": "Dovid spelled six as sax. Why?",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
 "wrote": "I have <b>sax</b> sefarim.",
 "opts": [
@@ -287,8 +287,8 @@ WSU({
 },
 "done": {
 "say": "I can spell short a and short i!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 }
 });

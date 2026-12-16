@@ -40,7 +40,7 @@ WSU({
 "trash": "Who will pick up the ___?",
 "thin": "Is paper thick or ___?",
 "chop": "Abba uses a knife to ___ fruit.",
-"bring": "Kalman will ___ cake to the party.",
+"bring": "Dovid will ___ cake to the party.",
 "catch": "Did you ___ the dish that fell?",
 "that": "Is ___ a good book to read?",
 "while": "Ima likes to hum ___ she works.",
@@ -149,8 +149,8 @@ WSU({
 "hook": {
 "label": "The sandwich",
 "title": "Let's make a <em>sandwich</em>!",
-"pic": "/pics/cn-food-sandwich.webp",
-"alt": "A cheese, lettuce and tomato sandwich cut in half",
+"pic": "/pics/ws-u09-sandwich.webp",
+"alt": "Dovid and Abba make a cheese and tomato sandwich",
 "lines": [
 "First, <b>chop</b> the tomato.",
 "Then <b>bring</b> it to the table.",
@@ -226,12 +226,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "cach"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "catch"
 }
 ],
@@ -245,9 +245,9 @@ WSU({
 "hint": "ng: two letters, one sound."
 },
 "par": {
-"who": "Kalman",
-"pic": "/pics/cn-food-sandwich.webp",
-"alt": "A sandwich cut in half",
+"who": "Dovid",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "A sandwich has steps. The bread should not be too htin. Abba can cut it into a fun schape! Then he can tchop some tomatoes wile you clean up. Bringe your plate to the table. You will think thaat it is the best food to eat!",
 "fix": [
 [
@@ -278,7 +278,7 @@ WSU({
 },
 "oops": {
 "say": "Avi spelled phone as fone. Why?",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
 "wrote": "Call me on your <b>fone</b>.",
 "opts": [
@@ -294,8 +294,8 @@ WSU({
 },
 "done": {
 "say": "I can spell letter teams!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 }
 });

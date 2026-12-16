@@ -148,9 +148,9 @@ WSU({
 "sortHint": "Find the two letters you hear together.",
 "hook": {
 "label": "The Purim party",
-"title": "Sruly <em>plans</em> his Purim costume!",
-"pic": "/pics/lang-gram-purim-bags.webp",
-"alt": "Boys in simple Purim costumes fill mishloach manos bags",
+"title": "Naftali <em>plans</em> his Purim costume!",
+"pic": "/pics/ws-u03-purim.webp",
+"alt": "Naftali tries on his Purim mask and belt",
 "lines": [
 "He has a black <b>mask</b> and a <b>belt</b>.",
 "Say <b>plans</b> slowly.",
@@ -230,12 +230,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "mlk"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "milk"
 }
 ],
@@ -249,10 +249,10 @@ WSU({
 "hint": "Short vowel, then /k/ at the end: ck."
 },
 "par": {
-"who": "Sruly",
-"pic": "/pics/lang-gram-purim-bags.webp",
-"alt": "Boys in Purim costumes",
-"text": "Sruly plns to go to a Purim party. Mommy makes him drink his mlk. He wears a black blt. He wears a dog maks. On the way, Sruly trps over a rock. He falls on the garass.",
+"who": "Naftali",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
+"text": "Naftali plns to go to a Purim party. Mommy makes him drink his mlk. He wears a black blt. He wears a dog maks. On the way, Naftali trps over a rock. He falls on the garass.",
 "fix": [
 [
 "plns",
@@ -282,7 +282,7 @@ WSU({
 },
 "oops": {
 "say": "Dovid spelled grass as gras. Why?",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
 "wrote": "Cows like to eat <b>gras</b>.",
 "opts": [
@@ -298,8 +298,8 @@ WSU({
 },
 "done": {
 "say": "I can spell words with blends!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 }
 });

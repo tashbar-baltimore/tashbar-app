@@ -1,4 +1,4 @@
-# Picture order WS-KIT-1: the Word Study world kit (to the HoS's image account; status: SENT 2026-12-16)
+# Picture order WS-KIT-1: the Word Study world kit (to the HoS's image account; status: 38 of 39 RECEIVED and DONE 2026-12-16; #15 RE-ORDERED)
 
 HoS 2026-12-16: "Yes, you can definitely order the art." For 2.0 Word Study (spelling), Grades 2-5 (`v2/app/g2-words/`, `g4-words/`, `g5-words/`, unit maker `ws-unit.js`). The independent review (`docs/v2-gallery/reviews/g2-words.json`) scored pictures 2 in every unit: opening pictures that do not match the story (stars for a mice note, a donkey for a mule, a tree for a skunk) and no picture in the middle of the screens. This kit is ordered once and used by every Word Study unit (LESSON-STAGE.md, "Art is built once and reused").
 
@@ -66,3 +66,11 @@ HoS 2026-12-16: "Yes, you can definitely order the art." For 2.0 Word Study (spe
 **Word pictures** (a picture of each concrete word on its spelling item: lamb, tub, mask, belt, cap, cape, dog, nose, mule, cage, train, boat, bee, pony, cube ...) come from Pixabay illustrations once its key is set (HoS 2026-12-16: "dig into Pixabay"), each checked against the picture rules and catalogued in `art/`.
 
 When the pictures arrive: check each against its order and the picture rules, add to `art/` with catalog rows, put them in the units (`hook.pic`, `par.pic`, `done.pic`, `photos`, the guide), and rename each unit's writer to the cast boy in its picture.
+
+## Received 2026-12-16
+
+- 38 of 39 checked against this order and the picture rules, added to `art/` (originals + `pics/*.webp` + catalog rows) and DONE.
+- Put in the Grade 2 units (`v2/app/g2-words/ws*.js`): each unit's opening scene (Units 1-7 and 9-14), the workshop background on "Fix the note", the park on Done, the think poses on "Who's right?", and the write/worried poses on "What went wrong?". Each note's writer was renamed to the cast boy in its scene (Unit 1 Dovid, 2 Chaim, 3 Naftali, 4 Naftali, 5 Avi, 6 Dovid, 9 Dovid, 11 Naftali, 12 Avi, 13 Dovid, 14 Chaim).
+- **#15 ws-u15-canteen: NOT USED, re-ordered.** The menu board shows a sandwich with a pink slice beside yellow cheese; it reads as meat with cheese (kosher-food rule). Re-ordered by reply in the same thread: same scene, the menu sandwich with cheese, lettuce and tomato only, no meat anywhere.
+- **#8 ws-u08-mice: in the library, not used yet.** Grade 2 Unit 8 is about stars in space, not pet mice; use it where a lesson is about mice or a class pet.
+- Backgrounds (desk, kitchen, library, word wall) and the other poses and cut-outs are in the library for the next Word Study builder (screen backgrounds need a small change in `ws-unit.js`).
