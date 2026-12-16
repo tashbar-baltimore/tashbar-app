@@ -29,3 +29,17 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
 ## How to check
 - node v2/tests/sky-bridges.js (NOBROWSER=1 for the bank only).
 - Look: V2_OUT=<dir> node v2/build.js, serve <dir>, open /games/sky-bridges/index.html?lv=A2 (or ?skill=MATH.OPS.L04.04&from=lesson in a frame).
+
+## Round 2 (2026-12-16), pushed
+- People: the blocky models are gone. Built in code as rounded figures with faces (eyes, brows, smile, an "oh!" mouth), the boy in a kippah and tzitzis, the guide in a hat and beard. A rig moves them: walk cycle, thinking (hand to chin) while he answers, cheer, hands on head when a beam falls, shrug when it is long, the guide points at the gap when he talks. The finale's villagers walk and cheer.
+- Beams hang like rope bridges: on landing the span drops, sags, bounces and settles; binding ropes and end posts; everyone walks on the curve. Planks are laid a little unevenly by hand.
+- Juice: a hit-stop beat on landing, camera kick on land and fall, the boy hops.
+- Music: game-music-play for the road, game-music-boss for the storm run and the Great Gap, off with the mute button.
+- New turns: "Who's right?" (bridges 4 and 16: two painted friends call a length, he taps the right one), "Pick the beam" (bridges 7 and 18: three beams), STORM RUN (bridges 11-13: a 7-second fuse; beat it and the storm falls far back; it burns out and the storm surges). SKYBANK.choices gives the right length and near misses (the 1.0 Game Duel's), THE JUDGE decides.
+- Test: checks every fact's choices; a whole road must have who, pick and rush turns; choices at least 64 px; G6 random tapping at CPU 4x (40 s; G6=1 for 5 minutes), then a right answer must still play.
+
+## Next
+1. Run `G6=1 node v2/tests/sky-bridges.js` once for the full 5 minutes and record it in the card.
+2. Painted side-view cast for the 3D world (order: boy walk/think/cheer/oops, guide point/nod) to replace the code-built figures; the K-ABC friends are used in "Who's right?".
+3. Fresh review 2 (G8 needs 5s).
+4. Seat 2G2 in docs/v2-all/program/LANES.md is open: the Sky Bridges levels must follow the Math facts skill map in program.json (LAUNCH-PROMPT.md section 5).

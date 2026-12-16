@@ -91,152 +91,212 @@
      {
       "skill": "short a and i",
       "lesson": "/g2-words/ws1.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U01",
+      "ladder": "READ.PA.L02.01"
      },
      {
       "skill": "short e, o, u",
       "lesson": "/g2-words/ws2.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U02",
+      "ladder": "READ.PA.L02.01"
      },
      {
       "skill": "two-letter blends",
       "lesson": "/g2-words/ws3.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U03",
+      "ladder": "READ.PHON.L02.02"
      },
      {
       "skill": "short and long a",
       "lesson": "/g2-words/ws4.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U04",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "short i and i_e",
       "lesson": "/g2-words/ws5.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U05",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "short o and o_e",
       "lesson": "/g2-words/ws6.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U06",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "short u and u_e",
       "lesson": "/g2-words/ws7.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U07",
+      "ladder": "READ.LV.L02.01"
      },
      {
       "skill": "soft c and g",
       "lesson": "/g2-words/ws8.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U08",
+      "ladder": "READ.PHON.L03.03"
      },
      {
       "skill": "digraphs ch, tch, sh, ph, th, ng, wh",
       "lesson": "/g2-words/ws9.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U09",
+      "ladder": "READ.PHON.L02.01"
      },
      {
       "skill": "three-letter blends",
       "lesson": "/g2-words/ws10.html",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U10",
+      "ladder": "READ.PHON.L02.02"
      },
      {
       "skill": "long a (ai, ay, ea, eigh, ey)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U11",
+      "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long i (i, y, igh, ie)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U12",
+      "ladder": "READ.LV.L03.02"
      },
      {
       "skill": "long o (o, oa, ow, oe)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U13",
+      "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long e (e, ee, ea, ie, y, ey)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U14",
+      "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long u (u_e, ew, ue, u)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U15",
+      "ladder": "READ.LV.L03.02"
      },
      {
       "skill": "silent letters (wr, kn, gn, mb, sc)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U16",
+      "ladder": "READ.PHON.L03.03"
      },
      {
       "skill": "r-controlled er, ir, ur, or",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U17",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "or, ore, oar, ar",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U18",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "eer, ere, ear",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U19",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "are, air, ear, ere",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U20",
+      "ladder": "READ.PHON.L03.02"
      },
      {
       "skill": "ou, ow",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U21",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "oy, oi",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U22",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "variant vowels (oo, ew, ue, ui)",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U23",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "a, aw, au, augh, al, ough",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U24",
+      "ladder": "READ.LV.L03.01"
      },
      {
       "skill": "ea, ou, y as short vowels",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U25",
+      "ladder": "READ.PHON.L03.03"
      },
      {
       "skill": "closed and open syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U26",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "VCe syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U27",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "consonant + le",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U28",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "vowel team syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U29",
+      "ladder": "READ.PHON.L03.01"
      },
      {
       "skill": "r-controlled syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 2 book"
+      "source": "Mrs. Khaver Grade 2 book",
+      "code": "WS.G2.U30",
+      "ladder": "READ.PHON.L03.01"
      }
     ],
     "3": [
@@ -248,226 +308,398 @@
     ],
     "4": [
      {
-      "skill": "Short vowels",
+      "skill": "Short Vowels",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 1",
+      "code": "WS.G4.U01",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Long a",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 2",
+      "code": "WS.G4.U02",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Long e",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 3",
+      "code": "WS.G4.U03",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Long i",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 4",
+      "code": "WS.G4.U04",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Long o",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 5",
+      "code": "WS.G4.U05",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Prefixes",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 6",
+      "code": "WS.G4.U06",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Digraphs",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 7",
+      "code": "WS.G4.U07",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Three-letter blends",
+      "skill": "Three-Letter Blends",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 8",
+      "code": "WS.G4.U08",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "r-Controlled Vowels /är/ and /ôr/",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 9",
+      "code": "WS.G4.U09",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 10",
+      "code": "WS.G4.U10",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Silent letters",
+      "skill": "r-Controlled Vowels er, ir, ur",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 11",
+      "code": "WS.G4.U11",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Silent Letters",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 12",
+      "code": "WS.G4.U12",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Soft c and g",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 13",
+      "code": "WS.G4.U13",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Plurals",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 14",
+      "code": "WS.G4.U14",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Compound words",
+      "skill": "Compound Words",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 15",
+      "code": "WS.G4.U15",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Inflectional endings",
+      "skill": "Inflectional Endings",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 16",
+      "code": "WS.G4.U16",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Inflectional Endings: y to i",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 17",
+      "code": "WS.G4.U17",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "/ü/, /ů/ and /ū/",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 18",
+      "code": "WS.G4.U18",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Diphthongs /oi/ and /ou/",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 19",
+      "code": "WS.G4.U19",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Closed syllables",
+      "skill": "Variant Vowel /ô/",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 20",
+      "code": "WS.G4.U20",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Open syllables",
+      "skill": "Closed Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 21",
+      "code": "WS.G4.U21",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Vowel teams",
+      "skill": "Open Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 22",
+      "code": "WS.G4.U22",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Vowel Teams",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 23",
+      "code": "WS.G4.U23",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "r-Controlled Vowel Syllables",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 24",
+      "code": "WS.G4.U24",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Consonant + le Syllables",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 25",
+      "code": "WS.G4.U25",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "/ən/",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 26",
+      "code": "WS.G4.U26",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Homophones",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 27",
+      "code": "WS.G4.U27",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Prefixes and suffixes",
+      "skill": "Prefixes and Suffixes",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 28",
+      "code": "WS.G4.U28",
+      "game": "Snowline (level to add)"
      }
     ],
     "5": [
      {
-      "skill": "Short vowels",
+      "skill": "Short Vowels",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 1",
+      "code": "WS.G5.U01",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Long vowels",
+      "skill": "Long Vowels",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 2",
+      "code": "WS.G5.U02",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Words with /ü/, /ū/",
+      "skill": "Words with /uˉ /, /u̇/, and /ü/",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 3",
+      "code": "WS.G5.U03",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Variant vowel /ô/",
+      "skill": "r-Controlled Vowels",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 4",
+      "code": "WS.G5.U04",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "r-Controlled Vowel /ûr/",
+      "lesson": "",
+      "source": "Mrs. Khaver Words Book 5, Unit 5",
+      "code": "WS.G5.U05",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Variant Vowel /ô/; Diphthongs /oi/, /ou/",
+      "lesson": "",
+      "source": "Mrs. Khaver Words Book 5, Unit 6",
+      "code": "WS.G5.U06",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Plurals",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 7",
+      "code": "WS.G5.U07",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Inflectional endings",
+      "skill": "Inflectional Endings",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 8",
+      "code": "WS.G5.U08",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Contractions",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 9",
+      "code": "WS.G5.U09",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Closed syllables",
+      "skill": "Closed Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 10",
+      "code": "WS.G5.U10",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Open syllables",
+      "skill": "Open Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 11",
+      "code": "WS.G5.U11",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Open syllables (V/V)",
+      "skill": "Open Syllables (V/V)",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 12",
+      "code": "WS.G5.U12",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Vowel team syllables",
+      "skill": "Vowel Team Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 13",
+      "code": "WS.G5.U13",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Consonant + le",
+      "skill": "Consonant + le Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 14",
+      "code": "WS.G5.U14",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Words with final /ər/",
+      "skill": "r-Controlled Vowel Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 15",
+      "code": "WS.G5.U15",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Words with Final /әl/ and /әn/",
+      "lesson": "",
+      "source": "Mrs. Khaver Words Book 5, Unit 16",
+      "code": "WS.G5.U16",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Prefixes",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 17",
+      "code": "WS.G5.U17",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Homographs",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 18",
+      "code": "WS.G5.U18",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Words with /ch/ and /sh/",
+      "skill": "Words with /chәr/ and /zhәr/",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 19",
+      "code": "WS.G5.U19",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes -ance and -ence",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 20",
+      "code": "WS.G5.U20",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 21",
+      "code": "WS.G5.U21",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Homophones",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 22",
+      "code": "WS.G5.U22",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Prefixes",
+      "lesson": "",
+      "source": "Mrs. Khaver Words Book 5, Unit 23",
+      "code": "WS.G5.U23",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes -less and -ness",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 24",
+      "code": "WS.G5.U24",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffix -ion",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 25",
+      "code": "WS.G5.U25",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Latin roots",
+      "skill": "Words with Latin Roots",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 26",
+      "code": "WS.G5.U26",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Number prefixes uni-, bi-, tri-, cent-",
+      "skill": "Number Prefixes uni-, bi-, tri-, cent-",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 27",
+      "code": "WS.G5.U27",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes -ible and -able",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 28",
+      "code": "WS.G5.U28",
+      "game": "Snowline (level to add)"
      }
     ],
     "6": [

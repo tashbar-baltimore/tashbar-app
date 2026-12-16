@@ -24,6 +24,7 @@ module.exports = async function (browser) {
       if ('right' in it || 'key' in it || 'd' in it) bad.push(l.id + '#' + i + ' the page item holds its key');
       const sh = H.show(it), st = H.steps(it);
       if (!sh.html || sh.html.indexOf('{in}') < 0 || !sh.say || !st.length || !H.why(it, a) || !H.missSay(it, a, '1')) bad.push(l.id + '#' + i + ' help');
+      const ch = B.choices(l.id, i, 3); if (!ch || ch.length !== 3 || ch.filter(x => x === a).length !== 1 || new Set(ch).size !== 3 || ch.some(x => !(Number(x) >= 0))) bad.push(l.id + '#' + i + ' choices');
       if (Number(a) > 10 && st.some(s => new RegExp('(^|[^0-9.])' + a + '\\.$').test(s))) bad.push(l.id + '#' + i + ' the step says the answer');
     }
   });
@@ -44,12 +45,15 @@ module.exports = async function (browser) {
     const tag = w + 'x' + h + ' ' + lv;
     try {
       await pg.goto('http://v2.test/games/sky-bridges/index.html?lv=' + lv); await pg.waitForFunction(() => window.__sky, null, { timeout: 90000 });
-      let missed = 0, sent = 0, sawWhy = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
+      const moves = {}; let missed = 0, sent = 0, sawWhy = false, keyOnPage = false, market = false; const seen = {}, drawn = {}; let twice = false;   /* a fact may come again only once every fact of its level has come */
       for (let k = 0; k < facts; k++) {
         await pg.waitForFunction(() => { const s = window.__sky.state(); return !s.R || s.armed; }, null, { timeout: 90000 });
-        const s = await pg.evaluate(() => { const s = window.__sky.state(); return { R: !!s.R, cur: s.cur, again: /Again/.test((document.querySelector('.sk-qt small') || {}).textContent || ''), gap: s.world.gap }; });
+        const s = await pg.evaluate(() => { const s = window.__sky.state(); return { R: !!s.R, move: s.R && s.R.move, rush: s.R && s.R.rush, cur: s.cur, again: /Again/.test((document.querySelector('.sk-qt small') || {}).textContent || ''), gap: s.world.gap }; });
         if (!s.R) break;
         if (s.gap && s.gap.kind === 'market') market = true;
+        moves[s.move] = 1; if (s.rush) moves.rush = 1;
+        if (s.move === 'who' || s.move === 'pick') { const kb = await pg.evaluate(() => [...document.querySelectorAll('#panel [data-v]')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height)));
+          if (!kb.length) out.fails.push('Sky ' + tag + ': a ' + s.move + ' turn shows no choices'); else if (kb.some(x => x < 64)) out.fails.push('Sky ' + tag + ': a ' + s.move + ' choice is smaller than 64 px'); }
         keyOnPage = keyOnPage || JSON.stringify(s.cur).indexOf('right') >= 0;
         if (k === 0) { const kb = await pg.evaluate(() => [...document.querySelectorAll('.sk-key,#send')].map(b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height))); if (kb.some(x => x < 64)) out.fails.push('Sky ' + tag + ': a key is smaller than 64 px (' + Math.min(...kb) + ', G4)'); }
         const id = s.cur.lv + ':' + s.cur.i; if (!s.again) { if (seen[id] && (drawn[s.cur.lv] || 0) < B.level(s.cur.lv).count) twice = true; seen[id] = 1; drawn[s.cur.lv] = (drawn[s.cur.lv] || 0) + 1; }
@@ -70,6 +74,7 @@ module.exports = async function (browser) {
       if (facts >= 30) {
         await pg.waitForSelector('.sk-endcard', { timeout: 60000 }).catch(() => {});
         if (!await pg.$('.sk-endcard')) out.fails.push('Sky ' + tag + ': the run did not reach its end card');
+        ['who', 'pick', 'rush'].forEach(m => { if (!moves[m]) out.fails.push('Sky ' + tag + ': the road had no ' + m + ' turn'); });
         if (!market) out.fails.push('Sky ' + tag + ': the road never reached the Great Gap\'s market');
         const st = await pg.evaluate(() => window.__sky.state().stage);
         if (st.firstTry !== 20 - missed) out.fails.push('Sky ' + tag + ': paid ' + st.firstTry + ' first-try facts, want ' + (20 - missed));
@@ -80,7 +85,34 @@ module.exports = async function (browser) {
     await ctx.close();
   }
   await play(1366, 768, 'A2', 30, [3, 9]);
-  await play(390, 844, 'M4', 4, [1]);
+  await play(390, 844, 'M4', 5, [1, 3]);
+  /* G6: random tapping on a 4x slower computer (G6=1: the full 5 minutes; otherwise 40 seconds) */
+  { const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 }), pg = await ctx.newPage(), errs = [];
+    pg.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+    await pg.route('**/*', r => { const u = new URL(r.request().url());
+      if (u.host === 'v2.test') { const f = path.join(dist, decodeURIComponent(u.pathname.slice(1))); if (f.startsWith(dist) && fs.existsSync(f)) return r.fulfill({ body: fs.readFileSync(f), contentType: TYPES[path.extname(f)] || 'application/octet-stream' }); }
+      return r.abort(); });
+    try {
+      const cdp = await ctx.newCDPSession(pg); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+      await pg.goto('http://v2.test/games/sky-bridges/index.html'); await pg.waitForFunction(() => window.__sky, null, { timeout: 120000 });
+      const secs = process.env.G6 ? 300 : 40, t0 = Date.now(); let taps = 0, seqs = new Set();
+      while (Date.now() - t0 < secs * 1000) {
+        await pg.evaluate(() => { const b = [...document.querySelectorAll('#ui button:not([disabled])')].filter(x => x.offsetParent);
+          if (b.length && Math.random() < 0.8) b[Math.floor(Math.random() * b.length)].click();
+          else document.elementFromPoint(Math.random() * innerWidth, Math.random() * innerHeight)?.click?.(); });
+        if (Math.random() < 0.3) await pg.keyboard.press(['1', '5', '9', '0', 'Enter', 'Backspace'][Math.floor(Math.random() * 6)]);
+        taps++; seqs.add(await pg.evaluate(() => window.__sky.state().seq)); await pg.waitForTimeout(120);
+      }
+      if (errs.length) out.fails.push('Sky G6: page errors in ' + secs + ' s of random tapping (CPU 4x): ' + errs.slice(0, 3).join(' | '));
+      else {   /* still alive after the tapping: a fresh road answers a right fact */
+        await pg.evaluate(() => window.__sky.start('A2')); await pg.waitForFunction(() => window.__sky.state().armed, null, { timeout: 120000 });
+        const q = await pg.evaluate(() => { const s = window.__sky.state(); return { seq: s.seq, lv: s.cur.lv, i: s.cur.i }; });
+        await pg.evaluate(v => window.__sky.answer(v), B.judge(q.lv, q.i, '').right);
+        const ok = await pg.waitForFunction(q => window.__sky.state().seq !== q, q.seq, { timeout: 120000 }).then(() => true, () => false);
+        if (!ok || errs.length) out.fails.push('Sky G6: after random tapping the game did not take a right answer' + (errs.length ? ': ' + errs[0] : ''));
+        else out.oks.push('Sky G6: ' + taps + ' random taps in ' + secs + ' s at CPU 4x (' + seqs.size + ' facts), no errors, still plays after'); }
+    } catch (e) { out.fails.push('Sky G6: ' + String(e).slice(0, 200)); }
+    await ctx.close(); }
   return out;
 };
 if (require.main === module) (async () => {

@@ -8,3 +8,6 @@
 - **Its own pull request to main:** none.
 - **Open questions:**
   - HOS QUESTION: her books are mostly K-2, and on 12-15 you put K-2 later. Do her K-2 books (Sun Fun, Short Vowel Book, Grade 1 spelling, Number Sense Builders) jump the line, or wait until after Grades 2-5?
+
+## Skill codes (for the Snowline seat, 1G)
+Every Grade 2 unit has a code `WS.G2.U01`-`WS.G2.U30` and the reading-ladder rung it belongs to (`ladder`), in `docs/v2-all/program/program.json`. Each lesson (`ws<N>`) teaches unit N. Her word lists per unit: `docs/v2-all/khaver-core/sources/spelling-g2.md`. When a Snowline level for unit N exists, add `game` to its row and the line `'g2-words/ws<N>': { game: 'snowline', ... skill: 'WS.G2.U<NN>' }` to `v2/app/games/half.js`.

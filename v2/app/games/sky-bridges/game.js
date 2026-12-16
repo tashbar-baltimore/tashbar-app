@@ -42,6 +42,17 @@ const SFX = (function () {
     start() { play('game-jingle-start', 0.5); }, summit() { play('game-jingle-summit', 0.6); }, page() { play('game-sfx-page', 0.4); }, sparkle() { play('game-sfx-sparkle', 0.5); }
   };
 })();
+/* music: a focused loop for the road, a driving one for the storm run and the Great Gap; quiet under speech, off with the mute button */
+const MUSIC = (function () {
+  const T = {}, want = { n: null }; let on = null;
+  function el(n) { if (!T[n]) { const a = new Audio('/sounds/' + n + '.mp3'); a.loop = true; a.volume = 0; T[n] = a; } return T[n]; }
+  function fade(a, v) { clearInterval(a._f); a._f = setInterval(() => { const d = v - a.volume; if (Math.abs(d) < 0.03) { a.volume = v; clearInterval(a._f); if (!v) a.pause(); } else a.volume += Math.sign(d) * 0.03; }, 60); }
+  function play(n) { want.n = n; if (S.mute) n = null; if (on === n) return; if (on) fade(T[on], 0); on = n; if (!n) return; const a = el(n); a.play().then(() => fade(a, 0.3)).catch(() => { on = null; }); }
+  addEventListener('pointerdown', () => { if (want.n && !on) play(want.n); });
+  return { play, check() { play(want.n); } };
+})();
+/* the painted friends in "Who's right?": /pics/kabc-dovid-think.webp /pics/kabc-tzvi-think.webp /pics/kabc-ari-think.webp /pics/kabc-eli-think.webp
+   /pics/kabc-dovid-happy.webp /pics/kabc-tzvi-happy.webp /pics/kabc-ari-happy.webp /pics/kabc-eli-happy.webp; music: /sounds/game-music-play.mp3 /sounds/game-music-boss.mp3 */
 /* recorded file names, so v2/build.js copies them: /sounds/game-sfx-stone-2.mp3 /sounds/game-sfx-soft-miss.mp3 /sounds/sfx-thunder-1.mp3
    /sounds/game-sfx-crystal.mp3 /sounds/game-sfx-step.mp3 /sounds/game-sfx-wind.mp3 /sounds/game-jingle-start.mp3 /sounds/game-jingle-summit.mp3
    /sounds/game-sfx-page.mp3 /sounds/game-sfx-sparkle.mp3 */
@@ -112,7 +123,7 @@ function start(id) {
   const L = B.level(id), lines = ['Today’s road: ' + L.name + '.', 'Build ' + RUN + ' bridges to reach the market!'];
   if (FROM === true) { FROM = 'on'; lines.unshift('You learned it in the lesson. Now build with it!'); }   /* the bridge from the lesson, once */
   $('#card').innerHTML = '<div class="sk-intro">' + bubble(lines) + '</div>';
-  S.speak(lines.join(' ')); W.talk(); W.shot('wide');
+  S.speak(lines.join(' ')); W.talk(); W.shot('wide'); MUSIC.play('game-music-play');
   const run = R; setTimeout(() => { if (R === run) next(); }, 3000);
 }
 function hud() { const h = $('#hud'); if (!h) return; h.innerHTML = S.hud() + '<div class="sk-crys" aria-label="Crystals">💎 ' + (R ? R.crystals : 0) + '</div>'; S.wire(); }
@@ -135,21 +146,50 @@ function next() {
   W.crystalNext(crystal); W.newGap(it, kind);
   if (W.gustStep && W.gustStep() > 0) {}
   W.dusk(n <= 11 ? 0 : (n - 11) / 8);
+  /* the turns are not all the same: "Who's right?" (two friends call a length, he taps the one who is right), "Pick the beam" (three
+     beams on the cart), and THE STORM RUN after the surge (three gaps against a burning fuse); the Great Gap is typed, the boss */
+  R.move = again || rest <= 2 ? 'type' : (n === 4 || n === 16) ? 'who' : (n === 7 || n === 18) ? 'pick' : 'type';
+  R.rush = !again && n >= 11 && n <= 13 && rest > 2;
   if (n === 10 && !R.surged) { R.surged = true; W.surge(); SFX.wind(); banner('The storm is coming! Build fast!'); }
-  else if (rest === 2) { banner('The Great Gap! Three beams to the market!'); SFX.page(); }
+  else if (n === 11 && R.rush) { banner('STORM RUN! Beat the fuse three times!'); SFX.page(); MUSIC.play('game-music-boss'); }
+  else if (rest === 2) { banner('The Great Gap! Three beams to the market!'); SFX.page(); MUSIC.play('game-music-boss'); }
+  else if (R.move === 'who') { banner('Who’s right? Tap the friend with the right beam.'); }
+  else if (R.move === 'pick') { banner('Pick the beam that fits!'); }
   else if (kind === 'spire' && rest > 2) { banner('A rock spire! Land your beam on it.'); }
   else if (crystal) { banner('A crystal! Answer fast to catch it.'); }
+  if (n === 14) MUSIC.play('game-music-play');
   W.storm(true); W.shot('gap');
   const sh = H.show(it), tag = again ? 'Again' : it.review ? 'Review' : B.level(it.lv).name;
   $('#card').innerHTML = '<div class="sk-q"><div class="sk-qt"><small>' + esc(tag) + ' · Bridge ' + n + '</small><h2>' + sh.html.replace('{in}', '<span class="sk-slot" id="slot">?</span>') + '</h2></div>' +
     '<button class="sk-hear" id="hear" aria-label="Hear it again">🔊</button><button class="sk-how" id="how">How to do it</button></div>';
   $('#hear').onclick = () => S.speak(sh.say); $('#how').onclick = () => howTo(it);
   S.speak(sh.say); W.talk();
-  panel();
-  inp = ''; armed = true; askedAt = performance.now();
+  if (R.move === 'who' || R.move === 'pick') choices(it); else panel();
+  inp = ''; armed = true; askedAt = performance.now(); W.wait(true);
+  fuse(R.rush ? RUSH : 0);
+}
+const RUSH = 7;   /* seconds on the storm run's fuse */
+function fuse(secs) {
+  const old = $('#fuse'); if (old) old.remove(); clearTimeout(fuse.t); if (!secs) return;
+  const f = document.createElement('div'); f.id = 'fuse'; f.className = 'sk-fuse'; f.innerHTML = '<i style="animation-duration:' + secs + 's"></i>'; $('#card').appendChild(f);
+  const run = R, s0 = seq; fuse.t = setTimeout(() => { if (R !== run || seq !== s0 || !armed) return; f.classList.add('out'); W.surge(); SFX.wind(); banner('The fuse burned out! The storm is on you!'); }, secs * 1000);
+}
+/* "Who's right?" and "Pick the beam": the lengths come from the bank (the right one and near misses, shuffled); THE JUDGE decides the tap */
+const FRIENDS = ['dovid', 'tzvi', 'ari', 'eli'];
+function choices(it) {
+  const k = R.move === 'who' ? 2 : 3, o = B.choices(it.lv, it.i, k) || [], p = $('#panel');
+  if (!o.length) return panel();
+  const f0 = Math.floor(Math.random() * 4), says = ['It’s ', 'No, it’s ', 'I say '];
+  p.innerHTML = R.move === 'who'
+    ? '<div class="sk-who">' + o.map((v, j) => { const f = FRIENDS[(f0 + j) % 4]; return '<button class="sk-friend" data-v="' + esc(v) + '" aria-label="' + esc(f + ' says ' + v) + '"><img src="/pics/kabc-' + f + '-think.webp" alt=""><span class="sk-says">' + esc(says[j]) + '<b>' + esc(v) + '</b>!</span></button>'; }).join('') + '</div>'
+    : '<div class="sk-pick">' + o.map(v => '<button class="sk-beam" data-v="' + esc(v) + '"><b>' + esc(v) + '</b></button>').join('') + '</div>';
+  p.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { if (!armed) return; inp = b.dataset.v; const sl = $('#slot'); if (sl) sl.textContent = inp;
+    if (R.move === 'who') { const im = b.querySelector('img'); if (im) im.src = im.src.replace('-think', '-happy'); } b.classList.add('on'); send(); });
+  const said = R.move === 'who' ? o.map((v, j) => FRIENDS[(f0 + j) % 4] + ' says ' + v + '.').join(' ') + ' Who is right?' : 'Pick the beam: ' + o.join(', ') + '.';
+  setTimeout(() => { if (armed && cur === it) S.speak(said); }, 1400);
 }
 /* the storm creeps closer while he thinks (tension, never a loss) */
-function stormTick() { if (!R || !armed || R.fix) return; const d = W.storm(true); W.storm(true, d - 0.16);
+function stormTick() { MUSIC.check(); if (!R || !armed || R.fix) return; const d = W.storm(true); W.storm(true, d - 0.16);
   if (d - 0.16 <= 2) {   /* the storm caught him: it blows a crystal away (or just shakes him) and rolls back */
     W.storm(true, 6.5); W.flash(); SFX.wind();
     if (R.crystals > 0) { R.crystals--; P.crystals = Math.max(0, P.crystals - 1); banner('The storm blew a crystal away! Build faster!'); } else banner('The storm caught you! Build faster!');
@@ -164,7 +204,7 @@ function panel() {
   $('#send').onclick = () => send();
 }
 function key(k) {
-  if (!armed) return;
+  if (!armed || (R && !R.fix && (R.move === 'who' || R.move === 'pick'))) return;
   if (k === '⌫') inp = inp.slice(0, -1); else if (inp.length < 3) inp = (inp === '0' ? '' : inp) + k;
   const sl = $('#slot'); if (sl) sl.textContent = inp || '?'; SFX.tick(0.2);
   const s = $('#send'); if (s) s.disabled = !inp;
@@ -173,11 +213,11 @@ function key(k) {
 function send() {
   if (!armed || !cur || !inp) return;
   if (R && R.fix) return sendFix();
-  armed = false;
-  const it = cur, v = B.judge(it.lv, it.i, inp), secs = (performance.now() - askedAt) / 1000;
+  armed = false; W.wait(false); const burned = !!($('#fuse') && $('#fuse').classList.contains('out')); fuse(0);
+  const it = cur, v = B.judge(it.lv, it.i, inp), secs = (performance.now() - askedAt) / 1000; it.beatFuse = R.rush && !burned && secs <= RUSH;
   it.sent = inp; it.right = v.right; it.secs = secs;
   document.querySelectorAll('#panel button').forEach(b => b.disabled = true);
-  $('#send').classList.add(v.ok ? 'ok' : 'no');
+  const sb = $('#send') || $('#panel .on'); if (sb) sb.classList.add(v.ok ? 'ok' : 'no');
   const run = R;
   W.build(Number(inp), Number(v.right), res => { if (R !== run) return; if (v.ok) right(it); else miss(it, res); });
 }
@@ -187,7 +227,8 @@ function right(it) {
   S.right(spot()); W.cheer(); setTimeout(hud, 460);
   if (it.secs <= FAST && !it.again && W.grab()) { R.crystals++; P.crystals++; SFX.sparkle(); banner('You caught the crystal!'); } else W.lose();
   const d = W.storm(true); W.storm(true, d + 2.4);
-  if (R.streak === 5 || R.streak === 10) banner(R.streak + ' in a row! The storm falls back!');
+  if (it.beatFuse) { W.storm(true, d + 5); banner('You beat the fuse! The storm falls back!'); }
+  else if (R.streak === 5 || R.streak === 10) banner(R.streak + ' in a row! The storm falls back!');
   save(); afterLand();
 }
 function afterLand() {
@@ -198,7 +239,7 @@ function afterLand() {
 function miss(it, res) {
   const a = it.right;
   if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; }
-  R.streak = 0; S.wrong($('#send')); setTimeout(hud, 160); W.lose(); W.flash();
+  R.streak = 0; S.wrong($('#send') || $('#panel .on') || $('#panel')); setTimeout(hud, 160); W.lose(); W.flash();
   const d = W.storm(true); W.storm(true, d - 1);
   if (!it.again) { const n = B.level(it.lv).count; let j = it.i; for (let t = 0; t < 10 && j === it.i; t++) j = Math.floor(Math.random() * n);   /* the same fact soon, then a new fact of the same level */
     R.again.push({ at: R.k + 2, it: B.item(it.lv, it.i) }, { at: R.k + 7, it: B.item(it.lv, j) }); }
@@ -233,7 +274,7 @@ function spot() { const d = document.createElement('div'), sp = W.screenOf('gap'
 
 /* ---------- 4. the Great Gap crossed: the finale, then the end card ---------- */
 function finale() {
-  const run = R; W.storm(false); W.shot('finale'); W.finale(R.crystals); SFX.summit();
+  const run = R; W.storm(false); W.shot('finale'); W.finale(R.crystals); MUSIC.play(null); SFX.summit();
   $('#card').innerHTML = '<div class="sk-intro">' + bubble(['You reached the market!', R.crystals ? 'Your ' + R.crystals + ' crystals light the lamps.' : 'The villagers cross your road!']) + '</div>';
   $('#panel').innerHTML = '';
   S.speak('You reached the market! ' + (R.crystals ? 'Your crystals light the lamps.' : 'The villagers cross your road!'));
@@ -280,7 +321,10 @@ addEventListener('keydown', e => {
   W.sounds({ tick: f => SFX.tick(f), thunk: SFX.thunk, fall: SFX.fall, thunder: SFX.thunder, chime: SFX.chime });
   W.band = BAND();
   stormTimer = setInterval(stormTick, 400);
-  window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b }, armed, P, stage: S.state(), world: W.stats() }), send, start, map, title, key, answer: v => { if (!armed) return false; inp = ''; String(v).split('').forEach(key); send(); return true; } };
+  window.__sky = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, op: cur.op, a: cur.a, b: cur.b }, armed, P, stage: S.state(), world: W.stats() }), send, start, map, title, key, answer: v => { if (!armed) return false;
+    const bs = [...document.querySelectorAll('#panel [data-v]')];
+    if (bs.length) { const b = bs.find(x => x.dataset.v === String(v)) || bs.find(x => !B.judge(cur.lv, cur.i, x.dataset.v).ok); b.click(); return true; }
+    inp = ''; String(v).split('').forEach(key); send(); return true; } };
   const q = new URLSearchParams(location.search), rung = B.levels.filter(l => l.skill === q.get('skill'));   /* the handoff from a 2.0 lesson (games/half.js) */
   FROM = q.get('from') === 'lesson' && window.parent !== window;
   const want = B.level(q.get('lv') || '') || rung.find(l => !passed(l.id)) || rung[0];   /* the first level of his rung he has not built yet */
