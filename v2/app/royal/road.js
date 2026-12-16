@@ -425,8 +425,9 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  /* signing in: he walks up the avenue to the entry doors and waits by the keypad; the right code opens them and he walks on to the plaza */
  let snap=true;
   function wait(){ coverA=1; zoomK=0; doorOpen=0; B.role=null; B.mode='gate'; B.ph='stand'; B.t=0; B.z=REST+FAR; B.x=0; B.speed=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=0; }); flash=0; snap=true; dropSparks(); lit=0; badT=0; badPend=false; afterBad=null; codeDone=false; coinsGone=false; unlockFx=0; coinG.visible=false; codeLights(0,''); dirty(); }
- function enter(){ if(B.mode!=='gate'||reduce){ dropSparks(); codeLights(4,'done'); codeDone=true; coverA=0; snap=true; arrive(); return; } B.mode='enter'; B.ph='unlock'; B.ut=0; B.pt=0; B.t=0; B.speed=0; dirty(); }
- function arrive(){ B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
+ function enter(){ if(B.role){ B.x=WING[B.role].side*WSTART; B.z=WZ; } if(B.mode!=='gate'||reduce){ dropSparks(); codeLights(4,'done'); codeDone=true; coverA=0; snap=true; arrive(); return; } B.mode='enter'; B.ph='unlock'; B.ut=0; B.pt=0; B.t=0; B.speed=0; dirty(); }
+ function arrive(){ if(B.role){ B.mode='wing'; B.ph='walk'; B.t=0; B.wd=0; B.speed=0; B.x=WING[B.role].side*WSTART; B.z=WZ; B.hx=WING[B.role].side; B.hz=0; B.cb=null; delete WPATH[B.role]; if(B.camIn) snap=true; B.camIn=false; dirty(); return; }
+  B.mode='arrive'; B.t=0; B.z=REST+(reduce?0:9); B.speed=0; B.x=0; laneX=0; B.target=null; B.cb=null; B.cheer=0; Object.values(doors).forEach(o=>{ o.want=0; o.open=reduce?0:o.open; }); flash=0; dirty(); }
  function runTo(id,cb){ const o=doors[id]; if(!o){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='run'; B.ph='walk'; B.t=0; B.target=o; B.cb=cb; B.speed=1.2; dirty(); }
  let hot=null;
  function focus(id){ const o=doors[id]; if(!o||B.mode!=='ready') { hot=id; return; } hot=id; idleAt=performance.now(); dirty(); }
@@ -450,8 +451,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  function sizeUp(){ const w=canvas.clientWidth, h=canvas.clientHeight; if(!w||!h) return; if(w!==lastW||h!==lastH){ lastW=w; lastH=h; R3.setSize(w,h,false); cam.aspect=w/h; cam.fov=w/h<1?64:40; cam.updateProjectionMatrix(); dirtyN=3; } }
  const ease=k=>k*k*(3-2*k);
  /* the walk to a wing: a smooth curve from where he stands, across the plaza and down the walkway to the wing's steps */
- const WPATH={}; function wingDist(w){ const tn=Math.tan(cam.fov*Math.PI/360); return cam.aspect<1?Math.min(24,w.BH*.62/tn):Math.min(40,Math.max(BW*.55/(tn*cam.aspect),w.BH*.6/tn)); }   /* a phone frames the door and its sign, not the whole building */
- function wingPath(r){ if(WPATH[r]) return WPATH[r]; const sd=WING[r].side, a=[0,REST], b=[0,WZ], c=[sd*(WX-Math.max(7.5,Math.min(18,wingDist(WING[r])-(cam.aspect<1?8.5:7)))),WZ], pts=[]; let L=0, px=0, pz=REST;
+ const WSTART=15, WPATH={}; function wingDist(w){ const tn=Math.tan(cam.fov*Math.PI/360); return cam.aspect<1?Math.min(24,w.BH*.62/tn):Math.min(40,Math.max(BW*.55/(tn*cam.aspect),w.BH*.6/tn)); }   /* a phone frames the door and its sign, not the whole building */
+ function wingPath(r){ if(WPATH[r]) return WPATH[r]; const sd=WING[r].side, c=[sd*(WX-Math.max(7.5,Math.min(18,wingDist(WING[r])-(cam.aspect<1?8.5:7)))),WZ], a=[sd*WSTART,WZ], b=[(a[0]+c[0])/2,WZ], pts=[]; let L=0, px=a[0], pz=WZ;   /* grown-ups start on their own walkway, facing their building (HoS 2026-12-16: the turn past the boys' doors made no sense) */
   for(let i=0;i<=80;i++){ const t=i/80, u=1-t, x=u*u*a[0]+2*u*t*b[0]+t*t*c[0], z=u*u*a[1]+2*u*t*b[1]+t*t*c[1]; L+=Math.hypot(x-px,z-pz); px=x; pz=z; pts.push({x,z,d:L}); }
   return WPATH[r]={pts,L}; }
  function wpAt(wp,d){ const p=wp.pts; let i=1; while(i<p.length-1&&p[i].d<d) i++; const A=p[i-1], C=p[i], k=C.d>A.d?(d-A.d)/(C.d-A.d):1, l=Math.hypot(C.x-A.x,C.z-A.z)||1; return {x:A.x+(C.x-A.x)*k,z:A.z+(C.z-A.z)*k,tx:(C.x-A.x)/l,tz:(C.z-A.z)/l}; }
@@ -466,7 +467,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(B.mode==='gate'){ pose(...ST(),0); }
   else if(B.mode==='enter'){ pose(...ST(),0);   /* the right walker from the first frame the gate fades (no boy before a grown-up) */
    if(B.ph==='unlock'){ if(!flies.length){ if(!B.ut){ codeLights(4,'done'); codeDone=true; snd('done'); } B.ut+=dt; unlockFx=Math.sin(Math.min(1,B.ut/1)*Math.PI); if(B.ut>=.8){ B.ph='zoom'; B.pt=0; } } }
-   else { B.pt+=dt; doorOpen=Math.min(1,Math.max(0,(B.pt-.05)/1.5)); const k=Math.min(1,B.pt/3.8); zoomK=k*k*(3-2*k); if(B.pt>.4) unlockFx=Math.max(0,unlockFx-dt*1.6); { const f=Math.max(0,Math.min(1,(k-.45)/.5)); coverA=1-f*f*(3-2*f); } if(k>=1){ coverA=0; zoomK=0; doorOpen=0; arrive(); B.z=REST+FAR; } } }
+   else { B.pt+=dt; doorOpen=Math.min(1,Math.max(0,(B.pt-.05)/1.5)); const k=Math.min(1,B.pt/3.8); zoomK=k*k*(3-2*k); if(B.pt>.4) unlockFx=Math.max(0,unlockFx-dt*1.6); { const f=Math.max(0,Math.min(1,(k-.45)/.5)); coverA=1-f*f*(3-2*f); } if(k>=1){ coverA=0; zoomK=0; doorOpen=0; arrive(); if(!B.role) B.z=REST+FAR; } } }
   else if(B.mode==='arrive'){ flash=Math.max(0,flash-dt*1.4); const spd=reduce?99:Math.min(5.2,.9+(B.z-REST)*.55); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
    if(B.t>12) B.z=REST; if(B.z>REST) pose(...WK(),Math.floor(B.dist/STEP)%8); else pose(...ST(),0); if(B.z<=REST){ B.mode=B.role?'wing':'ready'; B.t=0; B.ph='walk'; B.wd=0; B.speed=0; B.hx=0; B.hz=-1; delete WPATH[B.role]; } }
   else if(B.mode==='wing'){ if(B.ph==='walk'){ const wp=wingPath(B.role); B.speed=reduce?999:Math.min(4.6,B.speed+dt*3); B.wd=Math.min(wp.L,B.wd+B.speed*dt); B.dist+=B.speed*dt; const q=wpAt(wp,B.wd); B.x=q.x; B.z=q.z; B.hx=q.tx; B.hz=q.tz;
@@ -501,7 +502,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(B.mode==='arrive'){ const far=B.z-REST; cz=B.z+restDist+far*.25; ly=lookY+far*.36; cy=restH+far*.06; }   /* first far back, the whole palace towering over the avenue, then up to the doors */
   if(B.mode==='run'||B.mode==='gone'){ const o=B.target, k=ease(Math.min(1,Math.max(0,(REST-B.z)/(REST-(GZ-2.8))))), tn=Math.tan(cam.fov*Math.PI/360), rz=GZ-4.95, d=Math.max(.6,Math.min(o.rw/(2*tn*cam.aspect),o.rh/(2*tn))*.97);
    cz=REST+restDist+(rz+d-(REST+restDist))*k; cy=restH+(o.rcy-restH)*k; cx=o.x*k; lz=GZ+(rz-GZ)*k; ly=lookY+(o.rcy-lookY)*k; lx=o.x*k; }   /* into the room's own picture: no flash */
-  if(B.mode==='wing'||B.mode==='wingin'){ const fb=tall?8.5:7, fh=tall?3.4:3.1, hx=B.mode==='wing'&&B.ph==='walk'?B.hx:WING[B.role].side, hz=B.mode==='wing'&&B.ph==='walk'?B.hz:0;   /* walking: the camera follows just behind, looking down the walkway */
+  if(B.mode==='wing'||B.mode==='wingin'||(B.mode==='enter'&&B.role)){ const fb=tall?8.5:7, fh=tall?3.4:3.1, hx=B.mode==='wing'&&B.ph==='walk'?B.hx:WING[B.role].side, hz=B.mode==='wing'&&B.ph==='walk'?B.hz:0;   /* walking: the camera follows just behind, looking down the walkway */
    cx=B.x-hx*fb; cy=fh; cz=B.z-hz*fb; lx=B.x+hx*12; ly=3.4; lz=B.z+hz*12; }
   if(B.mode==='wingin'||(B.mode==='wing'&&B.ph==='stand')){ const w=WING[B.role], tn=Math.tan(cam.fov*Math.PI/360), k=ease(Math.min(1,B.t/2.6)), dist=wingDist(w), din=w.dh*.55/tn;
    const d=B.mode==='wingin'?dist+(din-dist)*(B.ph==='in'?ease(Math.min(1,Math.max(0,(B.t-.7)/2.2))):0):dist, px=w.P.x+w.N.x*d, py=w.P.y+(B.mode==='wingin'?0:w.BH*.12), pz=w.P.z;
@@ -534,7 +535,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    const x=r.left+(tmp.x+1)/2*r.width, y=r.top+(1-tmp.y)/2*r.height;
    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${o.id==='@today'?'-100%':'-50%'})`; el.style.visibility=hide?'hidden':''; el.style.opacity=B.mode==='arrive'?String(Math.min(1,Math.max(0,(B.t-1)/.8))):String(Math.max(0,1-o.open*3)); el.classList.toggle('sw-on',o.id===hot); }); }
  if(opts.start==='wait') wait(); else arrive();
- return { layout, focus, step, cam, arrive, wait, enter, runTo, wing:(r,auto)=>{ B.role=WING[r]?r:null; B.auto=B.role&&auto||null; }, enterWing:cb=>{ if(!B.role){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='wingin'; B.ph='go'; B.t=0; B.cb=cb; dirty(); }, plate:setPlate, code:codeIn, press, get mode(){ return B.mode; },
+ return { layout, focus, step, cam, arrive, wait, enter, runTo, wing:(r,auto)=>{ B.role=WING[r]?r:null; B.auto=B.role&&auto||null; }, enterWing:cb=>{ if(!B.role){ cb&&cb(); return; } if(reduce){ cb&&cb(); return; } B.mode='wingin'; B.ph='go'; B.t=0; B.cb=cb; B.camIn=true; dirty(); }, plate:setPlate, code:codeIn, press, get mode(){ return B.mode; },
   start(){ if(running) return; running=true; dirtyN=3; last=0; if(!raf) raf=requestAnimationFrame(frame); },
   stop(){ running=false; if(raf){ cancelAnimationFrame(raf); raf=0; } },
   dirty, dive(id,ms,cb){ runTo(id,cb); } }; }
