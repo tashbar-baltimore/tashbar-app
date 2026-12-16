@@ -40,7 +40,7 @@
 | WS-G4 | 1L2 | g4-words/ws1-ws28 | 2026-12-16 | | |
 | WS-G5 | 1L2 | g5-words/ws1-ws5 | 2026-12-16 | | |
 | GRAM-G2 | 3L | grammar/g2-1 - g2-10 | 2026-12-16 | | |
-| MATH-G2 | 2L | g2-math (22 lessons; 15 have older reviews in docs/v2-gallery/reviews/g2-*.json, 7 have none) | 2026-12-16 | | |
+| MATH-G2 | 2L | g2-math (22 lessons; 15 have older reviews in docs/v2-gallery/reviews/g2-*.json, 7 have none) | 2026-12-16 | REV2 (session_0185JPkwjujQZgcuURgNaXNs): part 1 done 2026-12-16 (add1, add4, sub2, len1, len2: `reviews/g2-math-rev2-b1.json`); next part: time1, word1, then the 15 older reviews | part 1: sub2, len1, len2 pass (lowest 3); add1 Needs work (mixed 2); add4 Needs work (a wrong why: 1) |
 | MATH-G3 | 2L | g3-math (19 lessons) | 2026-12-16 | | |
 | MATH-G4 | 2L | g4-math/pv5a, pv5b, pv5c | 2026-12-16 | | |
 | MATH-G4b | 2L | g4-math/pv5d, add5, sub5, fact12; g3-math/mul3, rem3 (a helper review 2026-12-16 found no wrong answers, its notes fixed; no reviews/*.json written yet) | 2026-12-16 | | |
