@@ -38,20 +38,20 @@ WSU({
 "SENT": {
 "told": "I ___ my friend to wait for me.",
 "most": "Do ___ dogs bark?",
-"mow": "Kalman will ___ the grass today.",
+"mow": "Kalman will ___ the grass so it is short.",
 "toast": "Abba made eggs and ___.",
-"toe": "I have a big ___ on each foot.",
-"float": "The toy boat can ___ on the water.",
+"toe": "I hit my big ___ on the step.",
+"float": "The toy boat can ___ in the tub.",
 "Joe": "My friend ___ swims well.",
-"coat": "Wear a ___ if it is cold.",
-"show": "Rex will ___ you where the room is.",
+"coat": "Put on a ___ if it is cold.",
+"show": "Rex will ___ you the way.",
 "grow": "We will ___ beans in class."
 },
 "CLUE": {
-"coat": "you wear it when it is cold",
-"float": "to stay on top of the water",
-"toast": "bread made brown and crisp",
-"grow": "to get bigger"
+"coat": "you zip it up when it is cold",
+"float": "to stay on top of a pond",
+"toast": "hot, crisp slices with jam",
+"grow": "to get big"
 },
 "RHY": [
 [
@@ -148,12 +148,12 @@ WSU({
 "sortHint": "Look for oa, ow, or o and oe.",
 "hook": {
 "label": "Learning to swim",
-"title": "Zaidy taught me to <em>float</em>!",
+"title": "Zaidy helps me <em>float</em>!",
 "pic": "/pics/ws-u13-float.webp",
 "alt": "Zaidy helps Dovid float in a lake",
 "lines": [
 "Zaidy <b>told</b> me to lie back.",
-"Soon I could <b>float</b>!",
+"Then I can <b>float</b>!",
 "<b>told</b>, <b>float</b>, <b>show</b>: long o, three ways."
 ]
 },
@@ -184,7 +184,7 @@ WSU({
 "Long o in the middle? Often <b>oa</b>.",
 "/t/. Write <b>t</b>."
 ],
-"end": "oa in the middle: coat."
+"end": "oa is often in the middle: coat."
 },
 {
 "label": "ow",
@@ -199,7 +199,7 @@ WSU({
 "/r/. Write <b>r</b>.",
 "Long o at the end? Often <b>ow</b>."
 ],
-"end": "ow at the end: grow."
+"end": "ow is often at the end: grow."
 },
 {
 "label": "o alone",
@@ -222,7 +222,7 @@ WSU({
 "who": {
 "kind": "who",
 "say": "How do you spell \"show\"? Who's right?",
-"show": "<p class=\"spsent\">Rex will ___ you the room.</p>",
+"show": "<p class=\"spsent\">Rex will ___ you the way.</p>",
 "opts": [
 {
 "name": "Dovid",
@@ -236,9 +236,9 @@ WSU({
 }
 ],
 "right": 1,
-"why": "Long o at the end: <b>ow</b>. <b>show</b>.",
+"why": "Long o at the end is often <b>ow</b>. <b>show</b>.",
 "pay": "Avi used ow at the end!",
-"hint": "Long o at the end of a word."
+"hint": "Long o at the end: often ow."
 },
 "we3": {
 "w": "toast",
@@ -248,7 +248,7 @@ WSU({
 "who": "Dovid",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "My Zaidy is teaching me to swim. He knows moast things about swimming. First he helped me flote. He said, \"Lie back. Don't let one toa touch the floor.\" Zaidy toeld me how he swam in a lake as a boy. Next time he will shoew me how to swim laps. My friend Jow will come too!",
+"text": "My Zaidy will help me swim. He can do moast things in a lake. First he got me to flote. He said, \"Lie back. Do not let one toa hit the sand.\" Zaidy toeld me how he swam in a lake as a boy. Next time he will sho me how to swim laps. My pal Jow will come too!",
 "fix": [
 [
 "moast",
@@ -267,7 +267,7 @@ WSU({
 "told"
 ],
 [
-"shoew",
+"sho",
 "show"
 ],
 [
@@ -280,10 +280,10 @@ WSU({
 "say": "Dovid wrote cote. Why is it wrong?",
 "pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
-"wrote": "Wear a <b>cote</b> if it is cold.",
+"wrote": "Put on a <b>cote</b> if it is cold.",
 "opts": [
-"Coat is spelled with oa.",
-"He forgot the t.",
+"Coat has oa.",
+"He left out the t.",
 "Coat needs two o's."
 ],
 "right": 0,
