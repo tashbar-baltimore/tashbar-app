@@ -272,7 +272,7 @@ function miss(it, el) {
   if (op === 'build' || op === 'place' || op === 'join' || op === 'jump' || op === 'part' || op === 'hop') {
     const mine = op === 'hop' ? (inp.made || 0) : (Number(it.sent) || 0) + (op === 'part' ? inp.known || 0 : 0), want = op === 'part' || op === 'hop' ? Number(it.d[op === 'hop' ? 1 : 0]) : Number(a), md = dig(mine), rd = dig(want);
     /* RULES 15 (HoS 2026-12-16: "the mistake somehow should be visible"): his load stays; extra pieces tumble off the wagon, missing ones glow where they belong */
-    if (mine < 1000 && want < 1000) { W.setLoad(0, mine, null, undefined, want); W.shot('wagon');
+    if (mine < 1000 && want < 1000) { W.setLoad(0, mine, null, undefined, want); W.shot('miss');
       const nm = ['slab', 'beam', 'block'], bits = [0, 1, 2].filter(p => md[p] !== rd[p]).map(p => { const k = Math.abs(md[p] - rd[p]); return k + ' ' + nm[p] + (k > 1 ? 's' : '') + (md[p] > rd[p] ? ' too many' : ' missing'); });
       if (bits.length) loadLine = bits.join(', ') + '.'; loadLine = loadLine && loadLine.charAt(0).toUpperCase() + loadLine.slice(1); }
   }
