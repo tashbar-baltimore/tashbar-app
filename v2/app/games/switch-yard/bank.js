@@ -763,26 +763,26 @@ var SW_NEW = {
     ['Yay, we won the game', 'Exclamation', 'It shows a strong feeling: yay!']
   ],
   S4: [   /* GRAM.L02.04 the subject (g2-4): each car is one part of a sentence. Who or what? The naming part. What did they do? The telling part. */
-    ['the boys', 'Naming part', 'the boys tells who. It is a naming part.'],
-    ['my big brother', 'Naming part', 'my big brother tells who. It is a naming part.'],
-    ['Zeidy', 'Naming part', 'Zeidy tells who. It is a naming part.'],
-    ['the little chick', 'Naming part', 'the little chick tells who. It is a naming part.'],
-    ['Eli and Avi', 'Naming part', 'Eli and Avi tells who. It is a naming part.'],
-    ['the old bus', 'Naming part', 'the old bus tells what. It is a naming part.'],
-    ['our rebbe', 'Naming part', 'our rebbe tells who. It is a naming part.'],
-    ['the rain', 'Naming part', 'the rain tells what. It is a naming part.'],
-    ['a tall man', 'Naming part', 'a tall man tells who. It is a naming part.'],
-    ['the red ball', 'Naming part', 'the red ball tells what. It is a naming part.'],
-    ['ran to the door', 'Telling part', 'ran to the door tells what someone did. It is a telling part.'],
-    ['helped Zeidy', 'Telling part', 'helped Zeidy tells what someone did. It is a telling part.'],
-    ['sang a song', 'Telling part', 'sang a song tells what someone did. It is a telling part.'],
-    ['drank the milk', 'Telling part', 'drank the milk tells what someone did. It is a telling part.'],
-    ['fell on the roof', 'Telling part', 'fell on the roof tells what something did. It is a telling part.'],
-    ['baked a cake', 'Telling part', 'baked a cake tells what someone did. It is a telling part.'],
-    ['jumped in the puddle', 'Telling part', 'jumped in the puddle tells what someone did. It is a telling part.'],
-    ['swept the floor', 'Telling part', 'swept the floor tells what someone did. It is a telling part.'],
-    ['read the book to Avi', 'Telling part', 'read the book to Avi tells what someone did. It is a telling part.'],
-    ['smiled', 'Telling part', 'smiled tells what someone did. It is a telling part.']
+    ['the boys', 'Naming part', 'It tells who: the boys. It is a naming part.'],
+    ['my big brother', 'Naming part', 'It tells who: my big brother. It is a naming part.'],
+    ['Zeidy', 'Naming part', 'It tells who: Zeidy. It is a naming part.'],
+    ['the little chick', 'Naming part', 'It tells who: the little chick. It is a naming part.'],
+    ['Eli and Avi', 'Naming part', 'It tells who: Eli and Avi. It is a naming part.'],
+    ['the old bus', 'Naming part', 'It tells what: the old bus. It is a naming part.'],
+    ['our rebbe', 'Naming part', 'It tells who: our rebbe. It is a naming part.'],
+    ['the rain', 'Naming part', 'It tells what: the rain. It is a naming part.'],
+    ['a tall man', 'Naming part', 'It tells who: a tall man. It is a naming part.'],
+    ['the red ball', 'Naming part', 'It tells what: the red ball. It is a naming part.'],
+    ['ran to the door', 'Telling part', 'It tells what someone or something did: ran to the door. It is a telling part.'],
+    ['helped Zeidy', 'Telling part', 'It tells what someone or something did: helped Zeidy. It is a telling part.'],
+    ['sang a song', 'Telling part', 'It tells what someone or something did: sang a song. It is a telling part.'],
+    ['drank the milk', 'Telling part', 'It tells what someone or something did: drank the milk. It is a telling part.'],
+    ['fell on the roof', 'Telling part', 'It tells what someone or something did: fell on the roof. It is a telling part.'],
+    ['baked a cake', 'Telling part', 'It tells what someone or something did: baked a cake. It is a telling part.'],
+    ['jumped in the puddle', 'Telling part', 'It tells what someone or something did: jumped in the puddle. It is a telling part.'],
+    ['swept the floor', 'Telling part', 'It tells what someone or something did: swept the floor. It is a telling part.'],
+    ['read the book to Avi', 'Telling part', 'It tells what someone or something did: read the book to Avi. It is a telling part.'],
+    ['smiled', 'Telling part', 'It tells what someone or something did: smiled. It is a telling part.']
   ],
   S5: [   /* GRAM.L02.05 the predicate (g2-5): which word starts the telling part? (the action word, or is, are, was) */
     ['The boys ran to the door.', 'ran', 'Telling part: ran to the door. It starts with ran.', 'boys'],
@@ -1050,7 +1050,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     },
     judge: function (lv, i, pick) { var d = D(lv, i); if (!d) return { ok: false, right: null }; return { ok: String(pick) === String(d[1]), right: String(d[1]) }; },
     /* after an answer: the reason, and the sentence made whole (a two-word line: the word in its gap) */
-    reveal: function (lv, i) { var l = BY[lv], d = D(lv, i); if (!d) return null; var why = reason(l, d);
+    reveal: function (lv, i) { var l = BY[lv], d = D(lv, i); if (!d) return null; var why = reason(l, d); why = why.charAt(0).toUpperCase() + why.slice(1);   /* a reason is a sentence: it starts with a capital */
       return { why: why, whole: PAIR[l.op] && l.op !== 'find' ? plain(d[0]).replace('_', d[1]) : '' }; },
     howTo: function (lv) { var l = BY[lv]; if (!l) return null; var steps = STEPS_LV[lv] || STEPS[l.kind] || STEPS[l.op];
       var j = 0, d = l.items[j], ex = PAIR[l.op] ? plain(d[0]).replace('_', '___') + ' ' + reason(l, d) : plain(d[0]) + ' ' + reason(l, d) + ' So it goes on the ' + (NAME[d[1]] || d[1]) + ' track.';

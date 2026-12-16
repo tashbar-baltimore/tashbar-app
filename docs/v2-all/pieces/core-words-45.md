@@ -83,6 +83,14 @@ Played again to Done at 1366 and 390: 10 OK, 0 fails; every sort, rhyme, note an
 3. **ws1, lead and dove with no sentence:** in the sort and the "Tap every word with short a or e" screens he may read "to lead" or "he dove in" and find no pile. Add a cue on those cards (lead (metal), dove (bird)) or keep them to sentence items.
 Small: ws2 "I am eight years old" (a Grade 5 boy is not); ws3 hoof is said both ways (accept both piles or keep it out of sorts); ws4 swore/swear sentences go to the rebbe's check.
 
+### Review WS-G4 units 16-28 and WS-G5 units 11-15 (REV4, 2026-12-16)
+Played to Done at 1366 and 390 (with misses): 36 OK, 0 fails. Every answer checked: **no wrong answers.** All **Needs work**, most of them only because `builds` is missing.
+The 3 changes that matter most:
+1. **Add `builds`** to every g4-words and g5-words unit. After that, g4 ws17, 20, 21, 23-28 and g5 ws11, 12, 14 have nothing left to fix.
+2. **False rules:** g4 ws18 "/oo/ at the very end. Write ew." (too, zoo, blue, true; the hook already says "often"); g5 ws13 Oops "au in the middle; aw at the end" (the unit's own lawyer and flawless).
+3. **Rules that need "often" or a named exception:** g4 ws16 (never double x: fixing, boxed); g4 ws19 "In the middle: ou" (flower, power, crowd) and "/oi/ in the middle: oi" (royal); g4 ws22 "/us/ at the end is ous" (bus, circus, cactus); g5 ws15 "Most job words end in or" (teacher, baker, farmer).
+Small: g4 ws21's hook line "Short vowel, then a double letter" reads like a rule (blanket, lemon). g5 ws17 (REV3 has WS-G5-D): replenish is not "prefix + whole word".
+
 ### Review WS-G5 units 16-20 (REV3, 2026-12-16)
 Played to Done at 1366 and 390 (with misses): 10 OK, 0 fails. Every pile, rhyme, note fix and blank checked: **no wrong answers.** All five **Needs work** (`docs/v2-gallery/reviews/g5-words-rev3-d.json`).
 The 3 changes that matter most:

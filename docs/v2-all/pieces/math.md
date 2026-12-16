@@ -118,3 +118,15 @@ File `docs/v2-gallery/reviews/g3-math-b1.json`. All five play to Done at 1366 an
   1. In each lesson, replace one mixed-review item with one of today's skill (pv5d: a rounding item; add5: a column add; sub5: a take-away across zeros; fact12: an 11 or 12 fact; mul3: a part-by-part multiply; rem3: a remainder).
   2. fact12: the right choice is always the longest (hookb, every `split` item, oops), so he can pick by length. Add a decoy as long as the answer (e.g. "11 × b − b") and shorten the oops answer.
   3. Big moments (all six, AIM FOR 5 steps): make the 3 items differ in kind (pv5d: one rounds down, one rolls over a 9; add5: a carry that cascades; mul3: a 0 in the tens; rem3: one that comes out even, R 0). sub5: Level 3 is called "how much more?" but its items have no story; give them one or rename the level.
+
+## Review MATH-G3 part 2: div1, div2, est1, est2, word3 (2026-12-16, session_01RmCu9rb9hRMJGVfU21fVTS from seat 2G2)
+File `docs/v2-gallery/reviews/g3-math-b2.json`. All five play to Done at 1366 and 390 with misses, 0 fails.
+- **div1** passes (lowest 3).
+- **div2 Needs work: a WRONG ANSWER (1).** `prove(k, q)` in practice level 3 draws k 3-6, q 3-4; when k = q the cards "3 × 3 = 9" and "3 × 3 = 9" are the same card twice, and a boy who taps one of them (and the adding card) is marked wrong.
+- **est1, word3 Needs work (mixed 2):** today's skill is not in the mixed review (MISTAKES 7). est2 the same.
+- **est2 Needs work:** "Reasonable?" has no rule for far: a "Reasonable" answer can be 98 from the estimate and a "Not reasonable" one 102 (simulated). Teach a rule and make the gaps wide.
+- **The 3 changes that matter most:**
+  1. div2 `prove()`: never two identical cards (q ≠ k, or drop the turned card); add a maker check for every findall: no two cards the same.
+  2. est1, est2, word3: put one item of today's skill in the mixed review.
+  3. est2 `reas()`/`again()`: wrong answers at least 300 from the estimate, and teach3 says when to count again.
+- Also: div1 Bus 3 says "every fair way" but shows 3 of 5 (Done slip "3 fair ways"); div2 `inside()` and word3's one-word sign clues let him answer by spotting (MISTAKES 7b); big moments are 4 steps (aim 5).
