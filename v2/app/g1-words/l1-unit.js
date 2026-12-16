@@ -103,17 +103,21 @@
     else WORDS.forEach(function (w) { if (!/^[a-z]{3}$/.test(w) || /[aeiou]/.test(w[0] + w[2]) || w[1] !== V) throw new Error('L1U ' + C.id + ': ' + w + ' is not a short-' + V + ' CVC word'); });
 
     /* --- the item makers --- */
+    /* say it slowly by SOUND units, like the teach cards (sh · i · p, c · a · tch, c · a · k · (e)), never one letter each (MISTAKES 39) */
+    var slowW = function (w) { if (!P) return slow(w); var u = seg(w); if (/[aeiou][^aeiou]e$/.test(w) && u[u.length - 1] === 'e') u[u.length - 1] = '(e)'; return u.join(' · '); };
+    var nBox = function (w) { return (P ? seg(w).length : w.length) + 1; };   /* one box per sound, and one more so the boxes do not give the word away */
     var hearOf = function (w) { return SENT[w] ? w + '. ' + SENT[w].replace('___', w) + ' ' + w + '.' : w + '. ' + w + '.'; };
     /* tiles for a whole word: its letters, two other vowels, one more consonant; one box more than letters */
     var tilesOf = function (w) { if (P) { var un = seg(w), ex2 = shuffle(P.near.filter(function (t) { return un.indexOf(t) < 0 && !un.some(function (x) { return twins(x, t); }); })).slice(0, 2);
         ex2.push(pick('aeiou'.split('').filter(function (c) { return w.indexOf(c) < 0; }))); return shuffle(un.concat(ex2)); }
       var ex = shuffle('aeiou'.split('').filter(function (c) { return w.indexOf(c) < 0; })).slice(0, 2);
       ex.push(pick(CONS.filter(function (c) { return w.indexOf(c) < 0 && !w.split('').some(function (x) { return twins(x, c); }); }))); return shuffle(w.split('').concat(ex)); };
-    var spellW = function (w, say, pic) { var o = { kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), tiles: tilesOf(w), boxes: w.length + 1,
-      why: 'Say it slowly: ' + slow(w) + '. It is spelled <b>' + w + '</b>.', short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' };
+    var spellW = function (w, say, pic) { var o = { kind: 'spell', n: w, say: say || 'Listen. Spell the word.', hear: hearOf(w), tiles: tilesOf(w), boxes: nBox(w),
+      why: 'Say it slowly: ' + slowW(w) + '. It is spelled <b>' + w + '</b>.', short: 'Spell "' + w + '"', pay: w + ' is on the word wall!' };
+      if (P && P.odd && P.odd[w]) o.why += ' ' + P.odd[w];   /* a word that breaks today's rule says so (much, rich) */
       if (pic !== false && PIC[w]) o.show = big(w); return o; };
     var spellSent = function (w) { return { kind: 'spell', n: w, say: 'Spell the missing word.', sent: SENT[w], hear: w + '. ' + SENT[w].replace('___', 'blank') + '. ' + w + '.',
-      tiles: tilesOf(w), boxes: w.length + 1, why: SENT[w].replace('___', '<b>' + w + '</b>'), short: SENT[w], pay: 'Yes: ' + w + '.' }; };
+      tiles: tilesOf(w), boxes: nBox(w), why: SENT[w].replace('___', '<b>' + w + '</b>') + (P && P.odd && P.odd[w] ? ' ' + P.odd[w] : ''), short: SENT[w], pay: 'Yes: ' + w + '.' }; };
     /* one sound: first (0), middle (1) or last (2). The gap shows where; he hears the word and taps the letter. */
     var POS = ['first', 'middle', 'last'];
     var sound = function (w, p) {
@@ -123,7 +127,7 @@
       var gap = w.split('').map(function (c, i) { return i === p ? '<i>?</i>' : c; }).join(' ');
       return { kind: 'spell', n: right, say: 'What is the ' + POS[p] + ' sound?', hear: w + '. ' + w + '.', tiles: tl,
         show: (PIC[w] ? big(w) : '') + '<p class="l1gap">' + gap + '</p>',
-        why: 'Say it slowly: ' + slow(w) + '. The ' + POS[p] + ' sound is <b>' + right + '</b>.', short: POS[p] + ' sound in "' + w + '"', ansText: right, pay: right + ' is the ' + POS[p] + ' sound!' };
+        why: 'Say it slowly: ' + slowW(w) + '. The ' + POS[p] + ' sound is <b>' + right + '</b>.', short: POS[p] + ' sound in "' + w + '"', ansText: right, pay: right + ' is the ' + POS[p] + ' sound!' };
     };
     /* picture sort by the vowel sound: today's vowel and the one or two taught just before (Unit 1: "a" or "not a") */
     var BINS = P ? P.sort.map(function (b, i) { return i; }) : KNOWN.length > 1 ? KNOWN.slice(-3) : [V, '-'];
@@ -172,7 +176,7 @@
       var dec = by(1).concat(by(2)); for (var d = 3; d <= w.length && dec.length < 2; d++) dec = dec.concat(by(d));
       var opts = shuffle([w].concat(dec.slice(0, 2)));
       return { kind: 'pick', say: 'Read the word. Tap its picture.', show: '<p class="l1word">' + w + '</p>', opts: opts.map(card), right: opts.indexOf(w), n: w,
-        why: slow(w) + ': <b>' + w + '</b>.', short: 'Read "' + w + '"', ansText: w, pay: 'You read ' + w + '!' };
+        why: slowW(w) + ': <b>' + w + '</b>.', short: 'Read "' + w + '"', ansText: w, pay: 'You read ' + w + '!' };
     };
     /* words he reads: today's picture words where every letter says one sound (no sh, ck, ll ... before they are taught) */
     /* middle-sound questions: half today's words, half CVC picture words with another vowel, so the answer is not always today's vowel (MISTAKES 3d) */
@@ -184,7 +188,7 @@
           opts: LS.slice(), right: lg, n: w, why: '<b>' + w + '</b>: the ' + vv + (lg ? ' says its name. Long ' + vv + '.' : ' is short, like ' + LS[0].split(' like ')[1] + '.'), short: 'Short or long: "' + w + '"', ansText: LS[lg], pay: lg ? 'Long ' + vv + '!' : 'Short ' + vv + '!' }; }
       var u = seg(w), at = P.at(u), right = u[at];
       var tl = shuffle([right].concat(shuffle(P.near.filter(function (t) { return t !== right && u.indexOf(t) < 0 && !twins(t, right); })).slice(0, 3)));
-      return { kind: 'spell', n: right, say: 'What is the ' + posName(at, u.length) + ' sound?', hear: w + '. ' + w + '.', tiles: tl, boxes: 2,
+      return { kind: 'spell', n: right, say: 'What is the ' + posName(at, u.length) + ' sound? Tap one tile.', hear: w + '. ' + w + '.', tiles: tl, boxes: 2,
         show: (PIC[w] ? big(w) : '') + '<p class="l1gap">' + u.map(function (c, k) { return k === at ? '<i>?</i>' : c; }).join(' ') + '</p>',
         why: 'Say it slowly: ' + u.join(' · ') + '. The ' + posName(at, u.length) + ' sound is <b>' + right + '</b>.', short: posName(at, u.length) + ' sound in "' + w + '"', ansText: right, pay: right + '!' };
     };
