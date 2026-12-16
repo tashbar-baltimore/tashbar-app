@@ -48,3 +48,6 @@ The newest 1.0 Switch Yard was never merged to main. It lives on branch `claude/
 
 ## Review 2 (SW-1-FIX, by 2G2): Needs work, fixed 2026-12-16
 Golden cars + express (q1), golden cars + siding (q2); Reb Yona and the boy moved clear at 1366; end card line shortened; test checks golden cars. Next: ask re-review SW-1-FIX2 in LANES.md; art still waits on GAME-E3-2 being sent.
+
+## Review 3 (SW-1-FIX2, by 2L): fixes pass, 2026-12-16
+Three phone points fixed after. Next (exact): nothing to build until GAME-E3-2's pictures come (order must be sent from a session with the image account's address); then put them in, ask a fresh review for the 5s. Meanwhile: review unclaimed queue rows; add half.js lines for grammar/g2-11, g2-12 when their .html pages exist.
