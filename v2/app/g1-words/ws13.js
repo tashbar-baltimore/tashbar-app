@@ -31,7 +31,7 @@ teach: [
    notes: ['First sound: <b>s</b>.', 'Next sound: <b>n</b>. The s and n: a blend.', 'Then <b>ow</b>. Here o and w say long o.'], end: 's · n · ow. <b>snow</b>! At the end, long o is often ow.' }],
 who: { kind: 'who', say: 'How do you spell "coat"? Who’s right?',
  opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'cot' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'coat' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'cat' }], right: 1,
- why: 'c · oa · t. The o says its name: <b>coat</b>. (cot has a short o.)', pay: 'Eli heard the long o!', hint: 'Does the o say its name?' },
+ why: 'c · oa · t. The o says its name: <b>coat</b>. (Cot has a short o.)', pay: 'Eli heard the long o!', hint: 'Does the o say its name?' },
 we3: 'soap',
 chain: ['got', 'goat', 'boat', 'coat', 'cot', 'hot', 'hop'],
 oops: { say: 'Eli wrote this. Tap where it went wrong.', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli', wrote: 'The bus is on the <b>rod</b>.',

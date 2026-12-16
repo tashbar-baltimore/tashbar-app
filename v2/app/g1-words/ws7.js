@@ -32,7 +32,7 @@ teach: [
    notes: ['First sound: <b>f</b>.', 'Middle sound: <b>i</b>, like igloo.', 'Last sound: <b>sh</b>. Two letters for one sound.'], end: 'f · i · sh. <b>fish</b>! The sh can be at the end too.' }],
 who: { kind: 'who', say: 'How do you spell "ship"? Who’s right?',
  opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'sip' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'ship' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'shap' }], right: 1,
- why: 'sh · i · p. The first sound is <b>sh</b>, two letters: <b>ship</b>. (sip starts with s.)', pay: 'Eli heard the sh!', hint: 'Say ship. Is the first sound s or sh?' },
+ why: 'sh · i · p. The first sound is <b>sh</b>, two letters: <b>ship</b>. (Sip starts with s.)', pay: 'Eli heard the sh!', hint: 'Say ship. Is the first sound s or sh?' },
 we3: 'bath',
 chain: ['path', 'bath', 'math', 'mash', 'cash', 'dash', 'dish'],
 oops: { say: 'Eli wrote this. Tap where it went wrong.', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli', wrote: 'A <b>fis</b> swims in the pond.',

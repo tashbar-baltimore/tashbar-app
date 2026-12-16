@@ -37,6 +37,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'v2/app/g*-*/*.js')) + glob.glob(os
             m = type('M', (), {'group': lambda self, k, b=body: b})()
             if 'parts:' in line and re.match(r'\s*<b>[^<]{1,6}</b>\s*:', m.group(2)): continue  # a sound-box label: the letters as written (te, cru)
             t = re.sub(r'<[^>]+>', '', m.group(2)).strip()
+            t = re.sub(r'\s*\([^()]*\)$', '', t)  # a closing aside '(Not in wind.)': the sentence before it ends with the mark
             if ' ' in t and re.search(r'[.!?]$', t) and re.match(r'[a-z]', t) and '___' not in t and not re.match(r'[a-z]+ ?[·=+(/−×÷<>]', t):
                 items.append(f'  - line {ln}: small first letter: "{t[:90]}"'); tot['small letter'] += 1
     if 'WSU(' in s and re.search(r'hook:\s*\{', s) or '"hook"' in s:

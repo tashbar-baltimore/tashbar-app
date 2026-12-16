@@ -7,7 +7,7 @@ id: 'g5-ws22', skill: 'I can choose the right homophone.', builds: 'Level 4 Unit
 say: { sweet: 'sweet: a taste, like sugar', suite: 'suite: a set of rooms (ui says /wee/)', pray: 'pray: talk to Hashem', prey: 'prey: an animal that is hunted', poll: 'poll: a vote (two l’s)', pole: 'pole: a long stick (o, silent e)', waste: 'waste: to use up for nothing', waist: 'waist: the middle of your body (ai)',
  manor: 'man · or: a big house', manner: 'man · ner: a way of acting', pier: 'pier: a walkway over water (ie)', peer: 'peer: someone your age (ee)', currant: 'cur · rant: a small dried fruit', current: 'cur · rent: water or air that flows',
  presence: 'pres · ence: being there', presents: 'pres · ents: gifts', council: 'coun · cil: a group that decides', counsel: 'coun · sel: advice', stationery: 'sta · tion · er · y: paper (e for envelope)', stationary: 'sta · tion · ar · y: not moving (a for stay)',
- eruption: 'erupt + ion', forgetful: 'forget + ful', allergic: 'al · ler · gic', kernel: 'ker · nel: a seed of corn', colonel: 'col · o · nel: an army officer (says kernel!)' },
+ eruption: 'erupt + ion', forgetful: 'forget + ful', allergic: 'al · ler · gic', kernel: 'ker · nel: a seed of corn', colonel: 'col · o · nel: an army officer (Says kernel!)' },
 groups: [
  { bin: 'people or animals', tap: 'a person or animal', tapSay: 'Tap words for people or animals.', words: ['prey', 'peer', 'council'] },
  { bin: 'things or places', tap: 'a thing or place', tapSay: 'Tap words for things you can touch.', words: ['suite', 'pole', 'waist', 'manor', 'pier', 'currant', 'presents', 'stationery'] },

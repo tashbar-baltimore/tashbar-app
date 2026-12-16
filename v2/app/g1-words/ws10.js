@@ -32,7 +32,7 @@ teach: [
    notes: ['First sound: <b>p</b>.', 'Then <b>i</b>, long i.', 'Then <b>p</b>.', 'Last, the quiet <b>e</b>.'], end: 'p · i · p · e. <b>pipe</b>!' }],
 who: { kind: 'who', say: 'How do you spell "pine"? Who’s right?',
  opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'pine' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'pin' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'pane' }], right: 0,
- why: 'In <b>pine</b> the i says its name, so it needs the magic e. (pin has a short i.)', pay: 'Shmuli used the magic e!', hint: 'Does the i say its name here? Add the magic e.' },
+ why: 'In <b>pine</b> the i says its name, so it needs the magic e. (Pin has a short i.)', pay: 'Shmuli used the magic e!', hint: 'Does the i say its name here? Add the magic e.' },
 we3: 'time',
 chain: ['pin', 'pine', 'line', 'lime', 'time', 'tide', 'ride'],
 oops: { say: 'Shmuli wrote this. Tap where it went wrong.', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli', wrote: 'I ride my <b>bik</b>.',
