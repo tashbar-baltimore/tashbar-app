@@ -177,13 +177,19 @@ function fixIt(it, code, done){
   else if(pegFor(it)){ const p=pegFor(it);
     kid=`<div class="pegcard solo"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`;
     steps=[`Show him the picture and read the line.`, `Say it together: "${esc(p.name)}, ${esc(p.sound)}."`, `Cover the picture with your hand. He says it alone.`]; }
+  else if(it.step==='beat' && peg(it.parts[0]) && peg(it.neks[0])){ const a=peg(it.parts[0]), b=peg(it.neks[0]);   // one beat: the letter's picture and the nekudah's picture, then slide them together
+    kid=`<div class="pegrow">${[a,b].map(p=>`<div class="pegcard"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div><div class="big word fixword">${esc(it.show)}</div>`;
+    steps=[`Point to the letter's picture: "${esc(a.name)}, ${esc(a.sound)}." Then the nekudah's: "${esc(b.name)}, ${esc(b.sound)}."`, `Slide them together with him, no stop: "${esc(it.say)}".`, `He reads it alone.`]; }
   else { const beats=String(it.say||'').split(/[-\s]+/).filter(Boolean), line=it.step==='line'||it.step==='phrase', mean=!!STEP[it.step].mean;
-    kid=`<div class="big ${line?'line':'word'} fixword">${esc(it.show)}</div>`;
+    // a word: the memory picture of a letter or nekudah in it that is not solid yet (at most 2), above the word
+    const weak = mean||line ? [] : [...new Set(it.parts)].filter(c=>peg(c)&&['NEW','LEARNING'].includes(K.status('L:'+c))).concat([...new Set(it.neks)].filter(k=>peg(k)&&K.ITEM['N:'+k]&&['NEW','LEARNING'].includes(K.status('N:'+k)))).slice(0,2).map(peg);
+    kid=(weak.length?`<div class="pegrow">${weak.map(p=>`<div class="pegcard mini"><div class="pegpic">${p.svg}</div><p class="pegline">${heb(p.line)}</p></div>`).join('')}</div>`:'')+`<div class="big ${line?'line':'word'} fixword">${esc(it.show)}</div>`;
     steps = mean ? [`Tell him: "${esc(it.say)}."`, `Say it together once.`, `Ask again. He says it alone.`]
       : line ? [`Read it to him once, slowly, pointing under each word.`, `Read it together.`, `He reads it alone. Your finger stays under the words.`]
       : code==='GUESS' ? [`Cover the word. Uncover one beat at a time, right to left.`, `He says each beat as it appears: ${esc(beats.join(' … '))}.`, `Then the whole word, fast: "${esc(beats.join(''))}".`]
       : code==='ORDER' ? [`Point under the first beat (on the right). He says only that one.`, `Move your finger left, beat by beat: ${esc(beats.join(' … '))}.`, `Then the whole word: "${esc(beats.join(''))}".`]
-      : [`Say each beat with him, your finger sliding under it: ${esc(beats.join(' … '))}.`, `Slide them together, don't stop: "${esc(beats.join(''))}".`, `He reads the whole word alone.`]; }
+      : [`Say each beat with him, your finger sliding under it: ${esc(beats.join(' … '))}.`, `Slide them together, don't stop: "${esc(beats.join(''))}".`, `He reads the whole word alone.`];
+    if(weak.length && !mean && !line) steps.unshift(`Show the picture${weak.length>1?'s':''} and say ${weak.length>1?'each':'its'} line together: ${weak.map(p=>`"${esc(p.name)}, ${esc(p.sound)}"`).join(', ')}.`); }
   { RUN.again=RUN.again||{}; if(!RUN.again[it.id]){ RUN.again[it.id]=1; RUN.q.splice(Math.min(RUN.q.length, RUN.i+4), 0, {id:it.id, why:'Again: show you have it'}); RUN.total++; } }
   app.innerHTML=`<section class="panel run fix"><div class="hud"><div class="top"><span>${title}</span><span>Not scored</span></div></div>
     <div class="kid">${kid}</div>
