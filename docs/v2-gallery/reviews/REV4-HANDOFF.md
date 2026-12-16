@@ -21,3 +21,4 @@ Taken over 2026-12-16 15:25 UTC from session_01BjE2DZ2iqoc2VZDc1hhDvv (its HANDO
 
 ## 2026-12-16 19:20 UTC: session_0185JPkxBZppDTjyh1BHKxgQ holds REV4 (after FIX1 done)
 - Reviewing GRAM-G2-B-FIX3 (3L): maker GR.who third person, g2-3 commands, g2-12 note, test misses. Review file: `reviews/grammar-g2-b-fix3-rev4.json`.
+- GRAM-G2-B-FIX3 reviewed (`grammar-g2-b-fix3-rev4.json`). Queue empty at 19:35: REV4 released, session moved to 3L3.
