@@ -29,7 +29,7 @@ teach: [
    notes: ['First sound: <b>m</b>.', 'Then the sound in moon: <b>oo</b>. Two letters, one sound.', 'Last sound: <b>n</b>.'], end: 'm · oo · n. <b>moon</b>!' },
  { label: 'oo again', title: 'Watch me spell <em>spoon</em>.', pic: '/pics/kabc-pic-spoon.webp', parts: ['s', 'p', 'oo', 'n'],
    notes: ['First sounds: <b>s</b>, <b>p</b>.', 'Then <b>oo</b>, like moon.', 'Last sound: <b>n</b>.'], end: 's · p · oo · n. <b>spoon</b>!' },
- { label: 'oo in book', title: 'Watch me spell <em>book</em>.', pic: '/pics/t2c-worn-old-book.webp', parts: ['b', 'oo', 'k'],
+ { label: 'oo in book', title: 'Watch me spell <em>book</em>.', pic: '/pics/ws-u14-book.webp', parts: ['b', 'oo', 'k'],
    notes: ['First sound: <b>b</b>.', 'Then a short sound, like in look. It is spelled <b>oo</b> too.', 'Last sound: <b>k</b>.'], end: 'b · oo · k. <b>book</b>! oo can say the sound in moon, or the sound in book.' }],
 who: { kind: 'who', say: 'How do you spell "food"? Who’s right?',
  opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'fud' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'fode' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'food' }], right: 2,

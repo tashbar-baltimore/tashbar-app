@@ -14,7 +14,7 @@ SENT: {
  play: 'We ___ tag.', tray: 'Put the cups on the ___.', hay: 'Hop sat in the ___.', stay: 'Hop, ___ in the box!'
 },
 pat: { test: /^[^aeiou]*(ai[^aeiouy]+|ay)$/,
- sort: [['long a at the end: ay', ['hay', 'tray', 'clay']], ['long a in the middle: ai', ['train', 'nail', 'snail', 'rain']]],
+ sort: [['long a at the end: ay', ['hay', 'tray', 'clay']], ['long a in the middle: ai', ['train', 'nail', 'snail']]],
  findSay: 'Tap the pictures with long a at the end.', sortSay: 'Sort: is long a at the end, or in the middle?',
  near: ['a', 'ai', 'ay', 'e', 'i', 'o', 'ee', 'oa'],
  at: function (u) { for (var k = 0; k < u.length; k++) if (u[k] === 'ai' || u[k] === 'ay') return k; return 0; },
