@@ -31,3 +31,18 @@ for s in d['subjects']:
                 if key in AUD: k['audit'] = AUD[key]
 open(os.path.join(REPO, 'v2/app/program/data.js'), 'w').write('window.PROGRAM=' + json.dumps(d, ensure_ascii=False) + ';\n')
 print('data.js:', sum(len(v) for s in d['subjects'] for v in s['grades'].values()), 'skills,', len(games), 'games')
+# THE GAME HALF (seat BLEND, PROMPT-V4 section 4): each built lesson's game, from the map above, for the stage (v2/app/stage/plan.js).
+# A lesson's own `game` in its data wins; then games/half.js (the levels that are ready); then this plan; then the family's game.
+import re
+GID = [('snowline', 'snowline'), ('sky bridges', 'sky-bridges'), ('builders', 'yard'), ('switch yard', 'switch-yard'), ('case files', 'case'), ('word tower', 'word-tower'), ('harbour pilot', 'harbour')]
+plan = {}
+for s in d['subjects']:
+    for rows in (s['grades'].values() if isinstance(s['grades'], dict) else []):
+        for k in rows:
+            l, g = k.get('lesson', ''), str(k.get('game') or '')
+            if not l.endswith('.html') or not g: continue
+            gl = g.lower()
+            gid = 'none' if gl.startswith('none') else next((v for w, v in GID if w in gl), '')
+            if gid: plan[l.strip('/')[:-5]] = {'game': gid, 'skill': k.get('code', ''), 'level': g}
+open(os.path.join(REPO, 'v2/app/stage/plan.js'), 'w').write('/* made by docs/v2-all/program/mk.py from program.json: never edit by hand */\nwindow.HALF_PLAN=' + json.dumps(plan, ensure_ascii=False, sort_keys=True) + ';\n')
+print('plan.js:', len(plan), 'lessons with a game')
