@@ -25,7 +25,7 @@ The Golden City station. Reb Yona the stationmaster needs a signalman. A word ca
 | grammar/g2-11 collective nouns | LANG.GRAM.L03.03 | 1.0's G1, G2 | One thing / Group |
 | grammar/g2-12 the owner's mark | GRAM.L02.12 | O12 (new) | the two words (Eli's / Elis) |
 | (1.0 ladder, Levels 1-4) | LANG.GRAM.L01.01-L04.07 | 1.0's 22 lines, word for word | as in 1.0 |
-32 lines, 833 cars (1.0: 22 lines, 641 cars; new: 10 lines, 192 cars). g2-11 and g2-12 go into `games/half.js` when 3L builds their pages.
+32 lines, 836 cars (1.0: 22 lines, 641 cars; new: 10 lines, 195 cars). g2-11 and g2-12 go into `games/half.js` when 3L builds their pages.
 
 ## Changes from 1.0 (and why)
 - Kid words: Verb shows as "Action word", Describing as "Describing word" (the 2.0 lessons say noun and action word); a Noun "names a person, an animal, a place or a thing" (g2-7 teaches animals are nouns).
