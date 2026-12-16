@@ -28,8 +28,12 @@ Seat: session_0185JPkxBZppDTjyh1BHKxgQ, taken 2026-12-16.
 - Reviewed WS-G45-FIX re-review 2 (1L2's): 3 wrong answers in g4 ws10 and ws15; `docs/v2-gallery/reviews/g45-words-fix2-fix1.json`.
 - Units 7-11: 0 READS; false rules fixed in ws8-ws11; FIX1-B review asked.
 
+## Done since (2)
+- Units 12-15: 0 READS (decodable.py: 0 in all of Level 2); false rules hedged (ws12 y at the end / i before ld, nd; ws13 oa, ow; ws14 ea, y, who; ws15 ew, c, u). 8 OK, 0 fails. Committed, NOT yet asked for review (FIX1-B still waits; one batch at a time).
+
 ## Next step
-- If a review in the queue is open and not mine, review it. Otherwise Units 12-15, same steps (and check every rule line in teach, who, oops for MISTAKES 1); ask FIX1-C when FIX1-B is back. Then FIX1 is done: write CHANGES.md lines.
+- When FIX1-B comes back: fix every point, then add the FIX1-C row (Units 12-15) to the review queue (text ready: 'REVIEW asked (rule 11, and rule 1 in the same units): g2-words ws12 .. ws15 ...').
+- While waiting: review any open queue row that is not mine; else look at the 'hears' lines (directions) for very hard words, lowest priority.
 
 ## Open problems
 - none

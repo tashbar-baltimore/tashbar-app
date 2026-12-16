@@ -10,9 +10,10 @@ say: { fishbowl: 'fish + bowl, keep both whole', campfire: 'camp + fire, keep bo
 groups: [
  { bin: 'a thing', tap: 'a thing', tapSay: 'Tap the words that name a thing.', words: ['campfire', 'fishbowl', 'overcoat', 'blindfold', 'snowstorm'] },
  { bin: 'a place', tap: 'a place', tapSay: 'Tap the words that name a place.', words: ['bedroom', 'railroad', 'lookout'] },
- { bin: 'tells when, where or how', tap: 'when, where or how', tapSay: 'Tap words that tell when, where, how.', words: ['overhead', 'overnight', 'yourself'] }
+ { bin: 'tells when, where or how', tap: 'when, where or how', tapSay: 'Tap words that tell when, where, how.', words: ['overhead', 'overnight', 'upstairs'] }
 ],
 SENT: {
+ upstairs: 'He ran ___ to bed.',
  overhead: 'A plane flew ___.', overdo: 'Don’t ___ it, or you’ll get tired.', overnight: 'We stayed ___ at Bubby’s house.', overcoat: 'Wear your warm ___ in the snow.',
  campfire: 'We sang around the ___.', railroad: 'The train runs on the ___.', lookout: 'Eli stood on the ___ tower.', snowstorm: 'The ___ closed the roads.',
  fishbowl: 'Feed the fish in the ___.', bedroom: 'Clean up your ___.', yourself: 'Did you make it by ___?', blindfold: 'Put on the ___ for the game.'

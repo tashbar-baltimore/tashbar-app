@@ -9,10 +9,11 @@ say: { sickly: 'sick + ly', hardly: 'hard + ly', kindly: 'kind + ly', carefully:
  illness: 'ill + ness', weakness: 'weak + ness', darkness: 'dark + ness', goodness: 'good + ness', darkest: 'dark + est' },
 groups: [
  { bin: 'a thing: the ___', tap: 'a suffix that makes a thing', tapSay: 'Tap the words that name a thing.', words: ['illness', 'weakness', 'darkness', 'goodness', 'spoonful'] },
- { bin: 'describes: a ___ plant', tap: 'a suffix that makes a describing word', tapSay: 'Tap the words that describe a thing.', words: ['sickly', 'wonderful', 'helpful', 'darkest'] },
- { bin: 'tells how: he did it ___', tap: 'a suffix that tells how', tapSay: 'Tap the words that tell how.', words: ['kindly', 'carefully', 'hardly'] }
+ { bin: 'describes: a ___ boy', tap: 'a suffix that makes a describing word', tapSay: 'Tap the words that describe a thing.', words: ['sickly', 'wonderful', 'helpful', 'cheerful'] },
+ { bin: 'tells how: he did it ___', tap: 'a suffix that tells how', tapSay: 'Tap the words that tell how.', words: ['carefully', 'quickly', 'gladly'] }
 ],
 SENT: {
+ cheerful: 'A ___ boy smiles all day.', quickly: 'He ran home ___.', gladly: 'I will ___ help you.',
  sickly: 'The ___ plant needs more sun.', hardly: 'I could ___ see in the fog.', kindly: 'He ___ held the door for us.', carefully: 'Carry the eggs ___.',
  spoonful: 'Add a ___ of sugar.', wonderful: 'We had a ___ Shabbos.', helpful: 'Dovid is ___ at home.',
  illness: 'After his ___, Zeidy felt strong again.', weakness: 'Math was once my ___.', darkness: 'The moon lit the ___.', goodness: 'Thank Hashem for His ___.', darkest: 'This is the ___ night of the month.'
@@ -22,11 +23,11 @@ RHY: [ ['bark', ['dark', 'spark'], ['dirt', 'kind']], ['hood', ['good', 'wood'],
 warm: [ ['morning', 'We daven in the morning.'], ['guard', 'A guard stood at the gate.'] ],
 review: [ ['subway', 'We rode the subway.'], ['shriek', 'We heard a shriek.'] ],
 heart: [ ['beautiful', 'What a beautiful sky!'], ['truly', 'I am truly sorry.'], ['busy', 'Abba is busy.'] ],
-sortSay: 'Sort by what the suffix makes.', sortHint: 'Try each word in the gap: the ___, a ___ plant, he did it ___.',
+sortSay: 'Sort by what the suffix makes.', sortHint: 'Try each word in the gap: the ___, a ___ boy, he did it ___.',
 hook: { label: 'The dark night', title: 'Endings change a word.', pic: '/pics/big-dipper-and-north-star.webp', alt: 'Night sky with bright stars above rocky mountains',
  pair: [ { text: 'The stars shone in the <b>darkness</b>.' },
          { text: 'What a <b>wonderful</b> sight!' } ],
- point: 'Ness makes a word a thing: darkness. Ful makes a word that tells what kind: wonderful.' },
+ point: 'Ness makes a word a thing: darkness. Ful often makes a describing word: wonderful.' },
 hookb: { kind: 'pick', say: 'Which word means full of wonder?', show: '<p class="spsent">-ful means full of.</p>', opts: ['wonderful', 'wondering'], right: 0, n: 'wonderful',
  why: 'wonder + <b>ful</b>: <b>wonderful</b>. One l!', pay: '-ful has one l!' },
 teach: [
