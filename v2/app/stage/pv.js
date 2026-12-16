@@ -504,6 +504,18 @@
       drawF(); padUp();
       return;
     }
+    if (it.kind === 'scat') {   /* Level K (seat 2L0): it.pos = [[x%, y%], ...] counters in a line, a circle or scattered. He taps each one as he counts
+       (it gets its number; a second tap does nothing), then writes how many. Tapping is his finger, not needed; the check shows them plain. */
+      var seen2 = 0, mark = {};
+      PV.show(sc, head + STAGE.say((quiet && it.qsay) || it.say || 'How many? Count them.') + (it.show || '') +
+        '<div class="scbox" id="scb" style="position:relative;max-width:420px;aspect-ratio:4/3;margin:6px auto;background:#fff;border:3px solid #e8c873;border-radius:16px"></div>' +
+        '<div class="runline" id="rl">' + (quiet ? '' : 'Tap each one as you count.') + '</div><div id="scp"></div>');
+      var drawS = function () { $('#scb').innerHTML = it.pos.map(function (p, i) { return '<button data-sc="' + i + '" aria-label="counter ' + (i + 1) + '" style="position:absolute;left:' + p[0] + '%;top:' + p[1] + '%;width:' + (it.sz || 13) + '%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:none;padding:0;background:' + (mark[i] ? '#9aa7b5' : (it.color || '#d9452b')) + ';color:#fff;font:800 20px/1 inherit;cursor:pointer">' + (mark[i] || '') + '</button>'; }).join('');
+        if (!quiet) $$('[data-sc]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.sc; if (mark[i]) return; mark[i] = ++seen2; STAGE.tone([[520 + seen2 * 25, .05, .08, 'triangle']]); drawS(); }; }); };
+      drawS();
+      PV.pad($('#scp'), function (val, el) { finish(val === it.n, val, el, it.why); }, 2);
+      return;
+    }
     if (it.kind === 'nline') {   /* Level 1 (seat 2L0): count on or back on a number line of 11 numbers. it.from is gold; he taps each number
        he lands on, one hop at a time (it.by hops; minus counts back). Tapping the start again, or skipping a number, is a miss. */
       var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];
