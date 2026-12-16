@@ -6,14 +6,14 @@
 
 | # | Family | Seat | Taken by | Folder (only this seat writes here) | Card |
 |---|---|---|---|---|---|
-| REV1 | Review: Word Study and Grammar | independent reviews (LAUNCH-PROMPT section 0, step 7) | open | `docs/v2-gallery/reviews/` only | the builder's card |
-| REV2 | Review: Math | independent reviews (LAUNCH-PROMPT section 0, step 7) | open | `docs/v2-gallery/reviews/` only | the builder's card |
+| REV1 | Review: Word Study and Grammar | independent reviews (LAUNCH-PROMPT section 0, step 7) | session_01BjE2DZ2iqoc2VZDc1hhDvv, 2026-12-16 (moved from 2L by the version 2 prompt) | `docs/v2-gallery/reviews/` only | the builder's card |
+| REV2 | Review: Math | independent reviews (LAUNCH-PROMPT section 0, step 7) | session_0185JPkwjujQZgcuURgNaXNs, 2026-12-16 (built no Math lesson; left 2G2) | `docs/v2-gallery/reviews/` only | the builder's card |
 | 1L | Sounds and spelling, Grades 1-3 | lessons | session_01JPKZXHazkD9sgbrU44M8CZ (Grade 2 Units 1-15 built) | `v2/app/g2-words/ws1`-`ws30` | `docs/v2-all/pieces/khaver-core.md` |
 | 1L2 | Sounds and spelling, Grades 4-5 | lessons | session_012aQwkz9B1hYghUaQ3RKNTm, 2026-12-16 | `v2/app/g4-words/`, `v2/app/g5-words/` | `docs/v2-all/pieces/core-words-45.md` |
 | 1G | Sounds and spelling | game: Snowline | session_01BjE2DcKEqmJeEh7ZBP5Ytm, 2026-12-16 (supersedes claim-v2-snowline of session_01JPKZXHA4JbUQbAHYejfM1E) | `v2/app/games/snowline/` | `docs/v2-all/pieces/snowline.md` + `snowline-HANDOFF.md` |
-| 2L | Place value and Facts (Math) | lessons: Grades 2-3 are BUILT (39 lessons, `v2/app/g2-math`, `g3-math`): only fill gaps the map shows; build Grades 4-5 in the order of the Math map (from her books and workbooks, 2026-12-16: `docs/v2-all/khaver-core/sources/math-her-books.md`, `math-workbooks.md`); Grade 1 math from her books 1.2-1.4 comes after | session_01BjE2DZ2iqoc2VZDc1hhDvv, 2026-12-16 | `v2/app/g4-math/`, `g5-math/` (+ gap lessons in g2/g3) | `docs/v2-all/pieces/math.md` |
+| 2L | Place value and Facts (Math) | lessons: Grades 2-3 are BUILT (39 lessons, `v2/app/g2-math`, `g3-math`): only fill gaps the map shows; build Grades 4-5 in the order of the Math map (from her books and workbooks, 2026-12-16: `docs/v2-all/khaver-core/sources/math-her-books.md`, `math-workbooks.md`); Grade 1 math from her books 1.2-1.4 comes after | open: released 2026-12-16 by session_01BjE2DZ2iqoc2VZDc1hhDvv (moved to REV1); start at "Next" in its card | `v2/app/g4-math/`, `g5-math/` (+ gap lessons in g2/g3) | `docs/v2-all/pieces/math.md` |
 | 2G | Place value | game: The Builders' Yard | session_0185JPkxckPduQExa89L85RN (claim-v2-builders-yard); quiet since 2026-12-15 21:01, may be taken over | `v2/app/games/yard/` | `docs/v2-all/pieces/builders-yard.md` + `builders-yard-HANDOFF.md` |
-| 2G2 | Facts | game: The Sky Bridges | session_0185JPkwjujQZgcuURgNaXNs, 2026-12-16 (taken over; its builder moved to 1L2; start at its HANDOFF). Her fact order and a strategy for each family: `docs/v2-all/khaver-core/sources/math-her-books.md` | `v2/app/games/sky-bridges/` | `docs/v2-all/pieces/sky-bridges.md` |
+| 2G2 | Facts | game: The Sky Bridges | open (session_0185JPkwjujQZgcuURgNaXNs moved to REV1 on 2026-12-16; 36 levels follow the Math facts map; start at its HANDOFF "Next"). Her fact order and a strategy for each family: `docs/v2-all/khaver-core/sources/math-her-books.md` | `v2/app/games/sky-bridges/` | `docs/v2-all/pieces/sky-bridges.md` |
 | 3L | Grammar and Mechanics, Grades 2-6 | lessons | session_0185JPkybiQZSNyHXFoCChjU, 2026-12-16 | `v2/app/grammar/` | `docs/v2-all/pieces/core-grammar.md` |
 | 3G | Grammar | game: The Switch Yard | open. FIRST check 1.0's builder (claim-game-G-E3): port the newest 1.0 Switch Yard, never rebuild it | `v2/app/games/switch-yard/` | create `docs/v2-all/pieces/switch-yard.md` |
 | 3G2 | Mechanics | game: The Case Files | session_01BjE2DbGAHSm7jag1UWLUC9 (claim-v2-case-files); quiet since 2026-12-15 19:51, may be taken over | `v2/app/games/case/` | `docs/v2-all/pieces/case-files.md` + `case-files-HANDOFF.md` |
@@ -36,10 +36,14 @@
 ## Review queue (builders add a line per batch; a REV seat takes the oldest, never its own work)
 | Batch | Builder (seat) | Lessons | Asked | Reviewed by | Result |
 |---|---|---|---|---|---|
-| WS-G2-A | 1L | g2-words/ws1-ws15 (reviewed once 2026-12-16: all Needs work; fixed since: wrong answers, tiles, say-it-slowly, pictures) | 2026-12-16 | | re-review |
+| WS-G2-A | 1L | g2-words/ws1-ws15 (reviewed once 2026-12-16: all Needs work; fixed since: wrong answers, tiles, say-it-slowly, pictures) | 2026-12-16 | REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv), 2026-12-16 | Needs work: all 15 play to Done at both sizes and meet every other rule; wrong answers in ws1, ws2, ws9, ws12, ws13; builds-on line not shown (maker) and empty in ws6-15. `docs/v2-gallery/reviews/g2-words.json`; notes in khaver-core.md |
 | WS-G4 | 1L2 | g4-words/ws1-ws28 | 2026-12-16 | | |
 | WS-G5 | 1L2 | g5-words/ws1-ws5 | 2026-12-16 | | |
+| WS-G5-B | 1L2 | g5-words/ws6-ws10 (a helper review found no wrong tap/sort answers; its fixes are in; card has scores) | 2026-12-16 | | |
+| WS-G5-C | 1L2 | g5-words/ws11-ws15 (helper review fixes in) | 2026-12-16 | | |
+| WS-G5-D | 1L2 | g5-words/ws16-ws20 (helper review fixes in) | 2026-12-16 | | |
 | GRAM-G2 | 3L | grammar/g2-1 - g2-10 | 2026-12-16 | | |
-| MATH-G2 | 2L | g2-math (22 lessons; 15 have older reviews in docs/v2-gallery/reviews/g2-*.json, 7 have none) | 2026-12-16 | | |
+| MATH-G2 | 2L | g2-math (22 lessons; 15 have older reviews in docs/v2-gallery/reviews/g2-*.json, 7 have none) | 2026-12-16 | REV2 (session_0185JPkwjujQZgcuURgNaXNs): part 1 done 2026-12-16 (add1, add4, sub2, len1, len2: `reviews/g2-math-rev2-b1.json`); next part: time1, word1, then the 15 older reviews | part 1: sub2, len1, len2 pass (lowest 3); add1 Needs work (mixed 2); add4 Needs work (a wrong why: 1) |
 | MATH-G3 | 2L | g3-math (19 lessons) | 2026-12-16 | | |
 | MATH-G4 | 2L | g4-math/pv5a, pv5b, pv5c | 2026-12-16 | | |
+| MATH-G4b | 2L | g4-math/pv5d, add5, sub5, fact12; g3-math/mul3, rem3 (a helper review 2026-12-16 found no wrong answers, its notes fixed; no reviews/*.json written yet) | 2026-12-16 | | |

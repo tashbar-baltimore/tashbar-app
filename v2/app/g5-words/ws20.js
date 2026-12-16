@@ -1,10 +1,10 @@
 /* v2/app/g5-words/ws20.js: Grade 5 Word Study, Unit 20 (Suffixes -ance and -ence). Code WS.G5.U20.
    SOURCE: Mrs. Khaver's Words Book 5, Unit 20: her skill and all 20 words (distance importance balance attendance absence performance dependence substance disturbance appearance assistance ignorance brilliance ambulance residence radiance resistance reluctance persistence hesitance); review creature measure rancher vigilance inference.
    New rule: if the word you know ends in ant, use ance (distant, distance). If it ends in ent, use ence (absent, absence).
-   Most action words also take ance (attend, attendance; appear, appearance). balance, substance and ambulance: learn them. Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
+   Some action words take ance (attend, attendance; appear, appearance), but others take ence (depend, dependence); if you do not know an ant or ent word, learn the ending. balance, substance and ambulance: learn them. Builds on: Unit 17. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws20', skill: 'I can choose ance or ence.', teams: 'ance|ence|ear|or|ur|ll|ss',
-say: { distance: 'distant → distance', importance: 'important → importance', ignorance: 'ignorant → ignorance', brilliance: 'brilliant → brilliance', radiance: 'radiant → radiance', resistance: 'resistant → resistance', reluctance: 'reluctant → reluctance', hesitance: 'hesitant → hesitance', assistance: 'assistant → assistance',
+say: { distance: 'distant → distance', importance: 'important → importance', ignorance: 'ignorant → ignorance', brilliance: 'brilliant → brilliance', radiance: 'radiant → radiance', resistance: 'resistant → resistance', reluctance: 'reluctant → reluctance', hesitance: 'hesitant → hesitance', assistance: 'assist + ance (assistant → assistance)',
  attendance: 'attend + ance', performance: 'perform + ance', disturbance: 'disturb + ance', appearance: 'appear + ance', balance: 'bal · ance (learn it)', substance: 'sub · stance (learn it)', ambulance: 'am · bu · lance (learn it)',
  absence: 'absent → absence', dependence: 'dependent → dependence', residence: 'resident → residence', persistence: 'persistent → persistence',
  creature: 'crea · ture', measure: 'mea · sure', rancher: 'ranch + er', vigilance: 'vigilant → vigilance', inference: 'in · fer · ence (infer + ence)', science: 'sci · ence (sc says /s/)' },
@@ -13,16 +13,16 @@ groups: [
  { bin: 'ence', tap: 'ence at the end', tapSay: 'Tap words that end in ence.', words: ['absence', 'dependence', 'residence', 'persistence'] }
 ],
 SENT: {
- distance: 'The ___ to school is two miles.', importance: 'Rebbi spoke about the ___ of davening.', ignorance: 'His mistake came from ___, not from meanness.', brilliance: 'We were amazed by the ___ of the stars.', radiance: 'The ___ of the sunrise filled the room.', resistance: 'The rusty door gave ___ when we pushed.', reluctance: 'He went to bed with ___.', hesitance: 'After a little ___, he jumped in the pool.', assistance: 'Ask for ___ if you are stuck.',
+ distance: 'The ___ to school is two miles.', importance: 'Rebbi spoke about the ___ of davening.', ignorance: 'His mistake came from ___, not from meanness.', brilliance: 'We were amazed by the ___ of the stars.', radiance: 'The ___ of the lamp lit the dark room.', resistance: 'The rusty door gave ___ when we pushed.', reluctance: 'He went to bed with ___.', hesitance: 'After a little ___, he jumped in the pool.', assistance: 'Ask for ___ if you are stuck.',
  attendance: 'Rebbi takes ___ every morning.', performance: 'The choir gave a great ___.', disturbance: 'The loud noise caused a ___.', appearance: 'Comb your hair; your ___ matters.', balance: 'Hold your arms out to keep your ___.', substance: 'Glue is a sticky ___.', ambulance: 'The ___ raced to the hospital.',
  absence: 'His ___ from class was noticed.', dependence: 'A baby has total ___ on his parents.', residence: 'The rav’s ___ is near the shul.', persistence: 'With ___, he finished the hard puzzle.'
 },
 CLUE: { reluctance: 'not wanting to do something', persistence: 'not giving up', residence: 'the place where someone lives', ignorance: 'not knowing', radiance: 'a bright, glowing light', dependence: 'needing someone or something' },
 RHY: [ ['stance', ['dance', 'chance'], ['stand', 'absence']], ['fence', ['sense', 'tense'], ['fans', 'distance']], ['glance', ['prance', 'France'], ['glass', 'residence']] ],
-warm: [ ['creature', 'A turtle is a slow creature.'], ['measure', 'Measure the line.'] ],
-review: [ ['rancher', 'The rancher rode out.'], ['vigilance', 'The guard showed great vigilance.'] ],
-heart: [ ['inference', 'Make an inference from the clues.'], ['science', 'We learn science on Tuesday.'] ],
-sortSay: 'Sort by the ending.', sortHint: 'Think: ant or ent?',
+warm: [ ['creature', 'A turtle is a slow creature.'], ['rancher', 'The rancher rode out.'] ],
+review: [ ['vigilance', 'The guard showed great vigilance.'], ['inference', 'Make an inference from the clues.'] ],
+heart: [ ['science', 'We learn science on Tuesday.'] ],
+sortSay: 'Sort by the ending.', sortHint: 'Think: distant or absent? Or learn it.',
 hook: { label: 'Far away', title: 'We flew a long <em>distance</em>.', pic: '/pics/andes-mountains.webp', alt: 'Many snowy mountain peaks in a long range, seen from an airplane',
  lines: ['The mountains were <b>distant</b>.', 'distant ends with ant, so: <b>distance</b>.', 'ant goes to ance. ent goes to ence.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We were amazed by the ___ of the stars.</p>', opts: ['brillience', 'brilliance'], right: 1, n: 'ance',
@@ -30,7 +30,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
 teach: [
  { label: 'ant', title: 'Watch me spell <em>importance</em>.', parts: ['import', 'ance'], notes: ['I know <b>important</b>. It ends with ant.', 'So add <b>ance</b>.'], end: 'import + ance: importance.' },
  { label: 'ent', title: 'Now <em>residence</em>.', parts: ['resid', 'ence'], notes: ['I know <b>resident</b>. It ends with ent.', 'So add <b>ence</b>.'], end: 'resid + ence: residence.' },
- { label: 'verb', title: 'Now <em>appearance</em>.', parts: ['appear', 'ance'], notes: ['Action word: <b>appear</b>.', 'Most action words take <b>ance</b>.'], end: 'appear + ance: appearance.' }
+ { label: 'appear', title: 'Now <em>appearance</em>.', parts: ['appear', 'ance'], notes: ['Action word: <b>appear</b>.', 'Some action words take <b>ance</b>. Learn this one.'], end: 'appear + ance: appearance.' }
 ],
 who: { kind: 'who', say: 'How do you spell "distance"? Who’s right?', show: '<p class="spsent">The ___ to school is two miles.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'distence' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'distance' } ], right: 1,

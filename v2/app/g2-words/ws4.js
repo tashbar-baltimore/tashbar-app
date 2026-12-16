@@ -143,8 +143,8 @@ WSU({
 "hook": {
 "label": "Clean the park",
 "title": "We <em>made</em> the park clean!",
-"pic": "/pics/broom-sweeping-leaves.webp",
-"alt": "A broom sweeping a pile of dry leaves",
+"pic": "/pics/ws-u04-park.webp",
+"alt": "Three boys in caps rake leaves in the park",
 "lines": [
 "We put on a <b>cap</b>.",
 "We <b>made</b> a big pile of leaves.",
@@ -220,12 +220,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "bake"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "bak"
 }
 ],
@@ -239,9 +239,9 @@ WSU({
 "hint": "Long a: add a silent e."
 },
 "par": {
-"who": "Yehuda",
-"pic": "/pics/broom-sweeping-leaves.webp",
-"alt": "A broom sweeping leaves",
+"who": "Naftali",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "Do not get madd when a park is a mess. Get people to help clean it up. Wear a capp to keep the sun out of your eyes. Then rak the leaves. Put the trash in a bagg. Bring a snack you have madde. You can bak a cake, too!",
 "fix": [
 [
@@ -272,7 +272,7 @@ WSU({
 },
 "oops": {
 "say": "Avi wrote mad, but he meant made. Why?",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
 "wrote": "Who <b>mad</b> this mess?",
 "opts": [
@@ -288,8 +288,8 @@ WSU({
 },
 "done": {
 "say": "I can spell short a and long a!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 }
 });

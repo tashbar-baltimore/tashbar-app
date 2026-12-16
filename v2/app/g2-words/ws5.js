@@ -143,9 +143,9 @@ WSU({
 "sortHint": "Silent e at the end? Then i says its name.",
 "hook": {
 "label": "The paint studio",
-"title": "Eli likes to <em>mix</em> paint.",
-"pic": "/pics/g1-art-studio-bg.webp",
-"alt": "A sunny art studio with an easel, brushes and paint jars",
+"title": "Avi likes to <em>mix</em> paint.",
+"pic": "/pics/ws-u05-paint.webp",
+"alt": "Avi paints a long green line",
 "lines": [
 "He dips the <b>tip</b> of his brush.",
 "He paints a long <b>line</b>.",
@@ -221,12 +221,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "pik"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "pick"
 }
 ],
@@ -240,9 +240,9 @@ WSU({
 "hint": "Long i: add a silent e."
 },
 "par": {
-"who": "Eli",
-"pic": "/pics/g1-art-studio-bg.webp",
-"alt": "An art studio",
+"who": "Avi",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "I like to paint. First, I picke my colors. Then I mixe them to make new colors. I use the tipe of my brush to make dots. Then I use the flat sid of my brush. I make a thick lin. Last, I show Abba what I dide.",
 "fix": [
 [
@@ -273,7 +273,7 @@ WSU({
 },
 "oops": {
 "say": "Dovid spelled five as fiv. Why?",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
 "wrote": "I have <b>fiv</b> fingers on one hand.",
 "opts": [
@@ -289,8 +289,8 @@ WSU({
 },
 "done": {
 "say": "I can spell short i and long i!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 }
 });

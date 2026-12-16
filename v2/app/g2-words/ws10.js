@@ -150,8 +150,8 @@ WSU({
 "hook": {
 "label": "Spring night",
 "title": "One <em>spring</em> night, a skunk went out.",
-"pic": "/pics/blossoming-tree-on-hill.webp",
-"alt": "A tree with pink flowers on a green hill",
+"pic": "/pics/ws-u10-skunk.webp",
+"alt": "A skunk family sniffs under a bush at night",
 "lines": [
 "He looked under a <b>shrub</b>.",
 "He found a <b>strange</b> bug!",
@@ -237,12 +237,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "spring"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "sping"
 }
 ],
@@ -257,8 +257,8 @@ WSU({
 },
 "par": {
 "who": "Gedalya",
-"pic": "/pics/blossoming-tree-on-hill.webp",
-"alt": "A tree with pink flowers",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "One sping night, a skunk family went out to find food. They splite nuts with their teeth. One little skunk ate a strang bug. The bug had a green stipe. \"Come scatch at the ground,\" said the big skunk. \"We can look under this srub for more.\"",
 "fix": [
 [
@@ -289,7 +289,7 @@ WSU({
 },
 "oops": {
 "say": "Avi spelled split as spit. Why?",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
 "wrote": "We <b>spit</b> the apple in half.",
 "opts": [
@@ -305,8 +305,8 @@ WSU({
 },
 "done": {
 "say": "I can spell three-letter blends!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 }
 });

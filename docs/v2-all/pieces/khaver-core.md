@@ -30,3 +30,17 @@ HANDOFF (2026-12-16, session_01JPKZXFxD9HeENJjxthcf2T)
 - **No good picture found (left without one):** plum, cub, mule (only donkeys), huge, barge, space, spring, fin, cape, five, hike, wag, fix, six. (Unit 7 has pictures only for its warm-up words box and rope.)
 - **Next:** Grade 2 Units 11-15 (nail train hay leaf bee queen keys coat toast toe cube music menu ...), then Grade 4 Units 1-28, Grade 5 Units 1-20, then Grammar and Grade 2-4 math word problems (step 8). Tools: scratch scripts `pxfind.py` (contact sheet per word, banned tags dropped) and `pxsave.py` (large image -> `art/originals` + 800px WebP) are short; rewrite them from the prompt if the scratchpad is gone.
 - **How to check:** `G2ONLY=g2-words/ws1,...` with `v2/tests/g2-math-pv.js` (0 fails at 1366 and 390), then `audit.py`.
+## Review WS-G2-A (Units 1-15), 2026-12-16, by REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv; did not build them)
+Result: **Needs work** (file `docs/v2-gallery/reviews/g2-words.json`). All 15 reach Done at 1366 and 390 (30 OKs, 0 fails), and the rules check finds nothing else wrong. Fixed since the first review: the had/has blanks, decoy tiles, extra boxes, Dan's note.
+
+**Every wrong answer:**
+- ws1, ws2, ws9: a sentence blank that two words fit, and Units 1-10 do not say the word (ws-unit.js `spellSent` says it only when `cfg.teams` is set): "I have ___ sefarim." (six or ten), "The ___ is baking in the oven." (bun or pie), "Is ___ a good book to read?" (that or this).
+- ws12: "Long i before t? Write igh." (teach 1, the WE3 hint, the What went wrong? why) is false (kite, bite, white). "Long i at the end of a short word: y." (Who's right? why) is false, and the unit's own tie, lie and high show it.
+- ws13: "Long o before st or ld? Just o." is false for st (cost, lost), and the unit's own toast shows it. Keep ld; teach most as a word to learn.
+
+**The 3 changes that matter most:**
+1. In ws-unit.js `spellSent`, say the word for every grade (`hear: w + '. ' + ...`). One fix, every unit.
+2. Show the lesson it builds on: ws-unit.js never uses `cfg.builds` (RULES.md NEVER BEND 3), and `builds` is empty in ws6-ws15. Fill it and show it under the "I can" line.
+3. Rewrite the false rules in ws12 and ws13 (above). Then ask for a re-review in the queue.
+
+Smaller notes, one per unit, are in the review file's `change` lists (for example: the ws1/ws2 hookb emojis; the ws11 clue for break; the ws8 "out of range" sentence; the Fix it spell showing exactly as many boxes as letters).

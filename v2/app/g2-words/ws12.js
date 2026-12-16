@@ -149,8 +149,8 @@ WSU({
 "hook": {
 "label": "The mountain",
 "title": "Let's hike up a <em>high</em> mountain!",
-"pic": "/pics/alaska-snowy-mountain-forest.webp",
-"alt": "A huge snowy mountain above a forest and a lake",
+"pic": "/pics/ws-u12-hike.webp",
+"alt": "Avi ties his boots while Chaim points at the mountains",
 "lines": [
 "From the top, what a <b>sight</b>!",
 "You may see <b>wild</b> animals.",
@@ -226,12 +226,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "dry"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "drigh"
 }
 ],
@@ -245,9 +245,9 @@ WSU({
 "hint": "Long i before t: igh."
 },
 "par": {
-"who": "Eli",
-"pic": "/pics/alaska-snowy-mountain-forest.webp",
-"alt": "A snowy mountain",
+"who": "Avi",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "It is fun to hike up a hie mountain. Make sure to tye your boots tight. Bring a jacket. It will keep you drigh if it rains. You will see many wilde animals. Do not tryie to touch them. From the top, the land below is a beautiful sigt!",
 "fix": [
 [
@@ -278,7 +278,7 @@ WSU({
 },
 "oops": {
 "say": "Avi wrote lite. Why is it wrong?",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
 "wrote": "Turn on the <b>lite</b>.",
 "opts": [
@@ -294,8 +294,8 @@ WSU({
 },
 "done": {
 "say": "I can spell long i teams!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 },
 "teams": "igh|ie"

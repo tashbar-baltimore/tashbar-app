@@ -148,8 +148,8 @@ WSU({
 "hook": {
 "label": "Learning to swim",
 "title": "Zaidy taught me to <em>float</em>!",
-"pic": "/pics/blue-swim-fins-on-pebbles.webp",
-"alt": "A pair of blue swim fins on pebbles by the sea",
+"pic": "/pics/ws-u13-float.webp",
+"alt": "Zaidy helps Dovid float in a lake",
 "lines": [
 "Zaidy <b>told</b> me to lie back.",
 "Soon I could <b>float</b>!",
@@ -225,12 +225,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "shoa"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "show"
 }
 ],
@@ -244,9 +244,9 @@ WSU({
 "hint": "Long o in the middle: oa."
 },
 "par": {
-"who": "Zevi",
-"pic": "/pics/blue-swim-fins-on-pebbles.webp",
-"alt": "Blue swim fins",
+"who": "Dovid",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "My Zaidy is teaching me to swim. He knows moast things about swimming. First he helped me flote. He said, \"Lie back. Don't let one toa touch the floor.\" Zaidy toeld me how he swam in a lake as a boy. Next time he will shoew me how to swim laps. My friend Jow will come too!",
 "fix": [
 [
@@ -277,7 +277,7 @@ WSU({
 },
 "oops": {
 "say": "Dovid wrote cote. Why is it wrong?",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
 "wrote": "Wear a <b>cote</b> if it is cold.",
 "opts": [
@@ -293,8 +293,8 @@ WSU({
 },
 "done": {
 "say": "I can spell long o teams!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 },
 "teams": "oa|ow|oe"

@@ -228,12 +228,12 @@ WSU({
 "opts": [
 {
 "name": "Dovid",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-think.webp",
 "say": "mewsic"
 },
 {
 "name": "Avi",
-"pic": "/pics/core-f-cast-avi.webp",
+"pic": "/pics/ws-pose-avi-think.webp",
 "say": "music"
 }
 ],
@@ -248,8 +248,8 @@ WSU({
 },
 "par": {
 "who": "Yehuda",
-"pic": "/pics/cn-room-counter-1.webp",
-"alt": "A school canteen counter",
+"pic": "/pics/ws-bg-workshop.webp",
+"alt": "A worktable with a blank sheet under a lamp",
 "text": "Our canteen is a great place to eat. Sometimes it plays mewsic. There is a menue on the wall. You can choose one or a fue things. A cold drink may come with a cueb of ice. You can smell the fuems of the food cooking. The kute kitten at home would like it too!",
 "fix": [
 [
@@ -280,7 +280,7 @@ WSU({
 },
 "oops": {
 "say": "Dovid wrote fule. Why is it wrong?",
-"pic": "/pics/core-f-cast-dovid.webp",
+"pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
 "wrote": "Gas is one kind of <b>fule</b>.",
 "opts": [
@@ -296,8 +296,8 @@ WSU({
 },
 "done": {
 "say": "I can spell long u teams!",
-"pic": "/pics/core-c45-p-spell.webp",
-"alt": "A spelling bee on a stage",
+"pic": "/pics/ws-bg-park.webp",
+"alt": "A sunny park bench with balloons",
 "home": "ask someone to read you the 10 words. Spell each one."
 },
 "teams": "ew|ue"
