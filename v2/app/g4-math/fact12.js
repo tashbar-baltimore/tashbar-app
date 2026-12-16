@@ -1,7 +1,7 @@
 /* v2/app/g4-math/fact12.js: Grade 4 Math, times and divide facts to 12 (MATH.OPS.L05.12; her Book 7 order, sources/math-workbooks.md).
    I can use times and divide facts up to 12. Builds on g3-math times4 (every fact to 10 x 10) and mul3 (multiply part by part).
    Story: the bakery packs rolls by the dozen. 11 and 12 split into 10 and a small part (kind `area`); divide by thinking of the times fact.
-   Big moment: three bakery orders. Part two: The Sky Bridges, levels M11, M12, MZ, DZ. Shared pieces: g4.js. */
+   Big moment: five bakery orders. Part two: The Sky Bridges, levels M11, M12, MZ, DZ. Shared pieces: g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big, F = PV.fmt;
   var PIC = { scene: '/pics/bakery-bread-shelves.webp', alt: 'Wooden bakery shelves full of fresh loaves and rolls', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
@@ -69,7 +69,7 @@
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
     var it = I.area(o[0], o[1]); it.say = o[2] + ': ' + o[1] + ' bags of ' + o[0] + '.'; it.pay = o[0] * o[1] + ' rolls!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[2], slip: o[1] + ' × ' + o[0] + ' = ' + o[0] * o[1] + ' rolls' }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
-      G4.bigHead(PIC.scene, PIC.alt, 'Three roll orders for the bakery.'));
+      G4.bigHead(PIC.scene, PIC.alt, 'Five roll orders for the bakery.'));
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '11 × 12 = 121 ?'),

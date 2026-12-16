@@ -29,3 +29,4 @@
 - WS-G4-E (g4-words ws24-28) done 2026-12-16. Next: WS-G4 ws19-23 from the end (claim a WS-G4-D row first; REV4 goes on from ws16 in order), unless a newer batch with no reviewer is in the queue.
 - WS-G4-D (g4-words ws19-23) done 2026-12-16. Next: WS-G4 ws16-18 only if REV4 has not reached them (check the WS-G4 row and reviews/g4-words.json first); else the newest batch with no reviewer in LANES.
 - SW-1 (Switch Yard review 1) done 2026-12-16. Note: g4-words ws16-28 now have two reviews (REV4's g4-words.json and mine, rev3-d/-e); a re-review must supersede both. Next: the newest queue row with no reviewer (not SKY-2G2: I built it).
+- YARD-1 (Builders' Yard review 2) done 2026-12-16. Next: The Case Files (games/case, seat 3G2 quiet since 2026-12-15 19:51, never reviewed in the queue): add a CASE-1 row, check every document against its key (v2/tests/case.js + an independent recompute), look at 1366 and 390, write reviews/case-files-rev3.json.

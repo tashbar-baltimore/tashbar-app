@@ -1,7 +1,7 @@
 /* v2/app/g3-math/mul3.js: Grade 3 Math, multiply 2- and 3-digit numbers by 1 digit (MATH.OPS.L04.15; Harcourt Grade 3 order, sources/math-workbooks.md).
    I can multiply a big number by one digit, part by part. Builds on g3-math times5 (times tens: small fact, then the tens) and times4 (every fact to 10 x 10).
    Story: stocking chumashim in the shul library. The area model (Singapore): split the number into its places, multiply each part, add the parts (kind `area`).
-   Big moment: three library orders. Template: docs/v2-g2-math/LESSON-TEMPLATE.md; shared pieces: ../g4-math/g4.js. */
+   Big moment: five library orders. Template: docs/v2-g2-math/LESSON-TEMPLATE.md; shared pieces: ../g4-math/g4.js. */
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
   var PIC = { scene: '/pics/core-math-ops0401-today.webp', alt: 'Two boys point at chumashim standing in neat rows on a long bookshelf', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
@@ -67,7 +67,7 @@
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
     var it = I.area(o[0], o[1]); it.say = o[2] + ': ' + o[1] + ' shelves of ' + o[0] + '.'; it.pay = F(o[0] * o[1]) + ' ' + o[2].toLowerCase() + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[2], slip: o[1] + ' × ' + o[0] + ' = ' + F(o[0] * o[1]) }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
-      G4.bigHead(PIC.scene, PIC.alt, 'Three orders for the library shelves.'));
+      G4.bigHead(PIC.scene, PIC.alt, 'Five orders for the library shelves.'));
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 6 × 47 = 247.', show: G4.oopsShow(PIC.dovid, 'Dovid', '6 × 47 = 247 ?'),
