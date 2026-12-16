@@ -5,7 +5,7 @@
    Most items show the words WITHOUT the mark and ask which need it, so he decides by meaning (an owner, or more than one), never by spotting the mark. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
-var OM = ["Needs 's (an owner)", 'Just s (more than one)'], YN = ["Yes: 's, an owner", 'No: more than one'];   /* same length: neither is the longest */
+var OM = ['Needs a mark (an owner)', 'No mark (more than one)'], YN = ["Yes: 's, an owner", 'No: more than one'];   /* same length: neither is the longest */
 GRU({
   id: 'gr-g2-12', code: 'GRAM.L02.12',
   skill: 'I can show who owns something with \'s.',
@@ -32,15 +32,15 @@ GRU({
       end: "Belongs to: 's. More than one: just s." }
   ],
   we: [
-    So('Which need a mark? Sort.', OM, [['Elis hat', 0], ['two eggs', 1], ['Abbas pan', 0], ['three cakes', 1]], "Owners: <b>Eli's hat, Abba's pan</b>. More than one: <b>eggs, cakes</b>.", { hint: 'Does someone own the next thing?' }),
+    So('Which need a mark? Sort.', OM, [['Elis hat', 0], ['the eggs', 1], ['a dogs bone', 0], ['three cakes', 1]], "Owners: <b>Eli's hat, a dog's bone</b>. More than one: <b>eggs, cakes</b>.", { hint: 'Does someone own the next thing?' }),
     P('Which is right?', 'The hat belongs to Dovid.', ['Dovids hat', "Dovid's hat", "Dovid hat's"], 1, "Owner + 's: <b>Dovid's hat</b>.", { hint: 'Who owns the hat?' }),
     T('Elis cat sat on Zeidys two chairs.', ['Elis', 'Zeidys'], 'Tap the two words that need a mark.', "Owners: <b>Eli's, Zeidy's</b>. <b>chairs</b> is just more than one.", { hint: 'Who owns something?' }),
     W('Two of them. Who\'s right?', 'the bowl that belongs to Abba', ['Avi', 'Abbas bowl'], ['Chaim', "Abba's bowl"], 1, "The bowl belongs to Abba: <b>Abba's</b>, with the mark.", { hint: 'Do you see the little mark?', pay: 'Chaim used the mark!' })
   ],
   levels: ['Level 1: owner or more than one?', 'Level 2: find the owner', 'Level 3: write it right'],
   L1: [
-    So('Which need a mark? Sort.', OM, [['Zeidys apron', 0], ['two spoons', 1], ['Avis cup', 0], ['the pans', 1]], "Owners: <b>Zeidy's apron, Avi's cup</b>."),
-    So('Which need a mark? Sort.', OM, [['Chaims bowl', 0], ['four bowls', 1], ['Naftalis coat', 0], ['six cups', 1]], "Owners: <b>Chaim's bowl, Naftali's coat</b>."),
+    So('Which need a mark? Sort.', OM, [['a bakers apron', 0], ['two spoons', 1], ['Avis cup', 0], ['the pans', 1]], "Owners: <b>a baker's apron, Avi's cup</b>. More than one: <b>spoons, pans</b>."),
+    So('Which need a mark? Sort.', OM, [['a boys coat', 0], ['the bowls', 1], ['Chaims bowl', 0], ['six cups', 1]], "Owners: <b>a boy's coat, Chaim's bowl</b>. More than one: <b>bowls, cups</b>."),
     P('Does the s need a mark?', '<b>Hops</b> carrot', YN, 0, "The carrot belongs to Hop: <b>Hop's</b> carrot."),
     P('Does the s need a mark?', 'two <b>carrots</b>', YN, 1, '<b>carrots</b>: just more than one. No mark.'),
     P('Does the s need a mark?', '<b>Shmulis</b> apron', YN, 0, "The apron belongs to Shmuli: <b>Shmuli's</b> apron."),
@@ -78,10 +78,10 @@ GRU({
   mixed: [
     T('The class saw a flock of geese.', ['class', 'flock'], 'Tap the two collective nouns.', 'Groups: <b>class, flock</b>.'),
     P('Which is spelled right?', '', ['two benches', 'two benchs'], 0, '<b>bench</b> ends in ch. Add -es: <b>benches</b>.'),
-    So('Sort: statement or question?', ['Statement', 'Question'], [['Is the cake done?', 1], ['The oven is hot.', 0], ['Can I help?', 1], ['Hop ate it.', 0]], 'Questions: <b>Is the cake done? Can I help?</b>')
+    So('Sort: telling or asking?', ['Statement', 'Question'], [['is the cake done', 1], ['the oven is hot', 0], ['can I help', 1], ['Hop ate it', 0]], 'Questions ask: <b>Is the cake done? Can I help?</b>')
   ],
   check: [
-    So('Which need a mark? Sort.', OM, [['Naftalis hat', 0], ['two hats', 1], ['Abbas plate', 0], ['five plates', 1]], "Owners: <b>Naftali's hat, Abba's plate</b>."),
+    So('Which need a mark? Sort.', OM, [['a cats tail', 0], ['the hats', 1], ['Naftalis plate', 0], ['five plates', 1]], "Owners: <b>a cat's tail, Naftali's plate</b>. More than one: <b>hats, plates</b>."),
     P('Which is right?', 'The bowl belongs to Eli.', ['Elis bowl', "Eli's bowl", "Eli bowl's"], 1, "Owner + 's: <b>Eli's bowl</b>."),
     P('Which is right?', 'The book belongs to the rebbe.', ['the rebbes book', "the rebbe's book"], 1, "Owner + 's: <b>the rebbe's book</b>."),
     T('Chaims hat fell on Dovids bags.', ['Chaims', 'Dovids'], 'Tap the two words that need a mark.', "Owners: <b>Chaim's, Dovid's</b>. <b>bags</b> is just more than one."),
