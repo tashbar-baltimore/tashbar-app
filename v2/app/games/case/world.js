@@ -6,7 +6,9 @@
    Pictures named here (so v2/build.js copies them): /pics/game-tex-cobble.webp /pics/game-tex-plaster.webp /pics/game-tex-brick.webp
    /pics/game-tex-rooftile.webp /pics/game-tex-slate.webp /pics/game-tex-planks.webp /pics/game-tex-granite.webp /pics/game-tex-water.webp
    /pics/game-tex-sandstone.webp /pics/game-tex-brass.webp /pics/game-tex-meadow.webp /pics/game-sky-dusk-1.webp
-   /models/game-lantern-2.glb /models/game-house-2.glb /models/game-shul-2.glb /models/game-guide.glb /models/game-boy.glb /models/game-pine-2.glb
+   /pics/game-e4-reb-tzvi.webp /pics/game-e4-boys.webp /pics/game-e4-baker.webp /pics/game-e4-clerk.webp /pics/game-e4-reb-ephraim.webp
+   /pics/game-e4-tzedakah-box.webp (GAME-E4-2: the painted people and the box, cut-outs that always face the camera)
+   /models/game-lantern-2.glb /models/game-house-2.glb /models/game-shul-2.glb /models/game-pine-2.glb
    /models/game-boat-2.glb */
 import * as THREE from '../../lib/three.module.min.js';
 import { GLTFLoader } from '../../lib/GLTFLoader.js';
@@ -65,8 +67,15 @@ export async function createTown(canvas) {
 
   /* ---------- the shared models ---------- */
   const gl = new GLTFLoader(), load = u => new Promise(res => gl.load(u, g => res(g.scene), undefined, () => res(null)));
-  const [lanS, guideS, boyS, shulS, pineS, boatS, house2S] = await Promise.all(['/models/game-lantern-2.glb', '/models/game-guide.glb', '/models/game-boy.glb', '/models/game-shul-2.glb', '/models/game-pine-2.glb', '/models/game-boat-2.glb', '/models/game-house-2.glb'].map(load));
+  const [lanS, shulS, pineS, boatS, house2S] = await Promise.all(['/models/game-lantern-2.glb', '/models/game-shul-2.glb', '/models/game-pine-2.glb', '/models/game-boat-2.glb', '/models/game-house-2.glb'].map(load));
   function place(src, x, y, z, s, ry, parent) { if (!src) return null; const o = src.clone(true); o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry || 0; o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); (parent || scene).add(o); return o; }
+  /* the painted people (GAME-E4-2): a flat cut-out that turns to face the camera, a soft shadow at its feet (no 3D stand-in men, art bible rule 7) */
+  const faces = [], shadowT = (function () { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 31); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+  function cut(name, h, aspect, x, y, z, parent) { const t = TL.load('/pics/game-e4-' + name + '.webp'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxA;
+    const g = new THREE.Group(), w = h * aspect, m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, color: 0xece2d2, transparent: true, alphaTest: 0.1 }));
+    m.geometry.translate(0, h / 2, 0); g.add(m);
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.9, w * 0.35), new THREE.MeshBasicMaterial({ map: shadowT, transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02; g.add(sh);
+    g.position.set(x, y, z); (parent || scene).add(g); faces.push(g); g.userData.fig = m; g.userData.sh = sh; return g; }
   const parts = o => { const p = {}; if (o) o.traverse(m => { if (m.name) p[m.name] = m; }); return p; };
 
   /* ---------- twenty lanterns: dark until he finds a clue ---------- */
@@ -109,21 +118,23 @@ export async function createTown(canvas) {
   for (let i = 0; i < 6; i++) { const s = i % 2 ? 1 : -1, z = -1 - Math.floor(i / 2) * 5; const c = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), new THREE.MeshStandardMaterial({ color: 0x4a4030, emissive: 0xffb347, emissiveIntensity: 0 })); c.position.set(s * 2.6, 2.7, z); river.add(c);
     const p = box(0.12, 1.2, 0.12, brassM); p.position.set(s * 2.6, 2.1, z); river.add(p); bridgeLamps.push(c); }
   const boat = place(boatS, -9, -0.6, -4, 1.2, 0.6, river);
+  /* chapter 7: Reb Ephraim waits on the bridge; the missing box shows when the last lantern is lit */
+  cut('reb-ephraim', 2.05, 733 / 1100, 1.1, 1.1, -0.8, river); const tbox = cut('tzedakah-box', 0.7, 1, -0.9, 1.1, -1.2, river); tbox.visible = false;
   const PLACES = {
-    c1: () => { [[-3.5, 0, '#b8442f'], [0, -1.6, '#2f6ea8'], [3.5, 0, '#3f8a4a']].forEach(s => placeG.add(stall(s[0], s[1], s[2]))); },
-    c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); const bx = box(0.7, 1.2, 0.5, new THREE.MeshStandardMaterial({ color: 0xb02a22, roughness: 0.5 })); bx.position.set(3.2, 0.6, -0.4); placeG.add(bx); },
+    c1: () => { [[-3.5, 0, '#b8442f'], [0, -1.6, '#2f6ea8'], [3.5, 0, '#3f8a4a']].forEach(s => placeG.add(stall(s[0], s[1], s[2]))); cut('baker', 2.0, 733 / 1100, -4.6, 0, 0.2, placeG); },
+    c2: () => { const h = hall(9, 5.5, 6, brickM, slateM); h.position.z = -4; placeG.add(h); const bx = box(0.7, 1.2, 0.5, new THREE.MeshStandardMaterial({ color: 0xb02a22, roughness: 0.5 })); bx.position.set(3.2, 0.6, -0.4); placeG.add(bx);  cut('clerk', 2.0, 733 / 1100, -3.6, 0, 0.8, placeG); },
     c3: () => { const h = hall(10, 7.5, 7, plasterM, tileM); h.position.z = -4; placeG.add(h); const press = box(1.4, 1.6, 1, brassM); press.position.set(-3.2, 0.8, 0); placeG.add(press); },
     c4: () => { const h = hall(14, 7, 8, sandM, slateM); h.position.z = -6; placeG.add(h); const tw = box(3, 13, 3, sandM); tw.position.set(0, 6.5, -6); placeG.add(tw);
       const face = new THREE.Mesh(new THREE.CircleGeometry(1.1, 32), new THREE.MeshStandardMaterial({ color: 0xfff1cf, emissive: 0xffd88a, emissiveIntensity: 0.7 })); face.position.set(0, 10.5, -4.48); placeG.add(face);
       const cap = new THREE.Mesh(new THREE.ConeGeometry(2.3, 2.6, 4), slateM); cap.rotation.y = Math.PI / 4; cap.position.set(0, 14.3, -6); placeG.add(cap); },
     c5: () => { const h = hall(11, 6, 7, brickM, tileM); h.position.z = -4; placeG.add(h); for (let i = 0; i < 4; i++) { const st = box(0.9, 0.18 * (i + 1), 0.7, new THREE.MeshStandardMaterial({ color: 0xf3ead6 })); st.position.set(-3 + i * 1.1, 0.09 * (i + 1), 0.2); placeG.add(st); } },
-    c6: () => { if (shulS) place(shulS, 0, 0, -6, 2.2, 0, placeG); else { const h = hall(12, 6, 8, sandM, slateM); h.position.z = -6; placeG.add(h); } },
+    c6: () => { if (shulS) place(shulS, 0, 0, -6, 2.2, 0, placeG); else { const h = hall(12, 6, 8, sandM, slateM); h.position.z = -6; placeG.add(h); } cut('reb-ephraim', 2.05, 733 / 1100, 2.6, 0, 1.2, placeG); },
     c7: () => {}
   };
   let chapter = null;
   function setChapter(ch) {
     if (chapter === ch) return; chapter = ch;
-    while (placeG.children.length) placeG.remove(placeG.children[0]);
+    while (placeG.children.length) { const o = placeG.children[0], k = faces.indexOf(o); if (k >= 0) faces.splice(k, 1); placeG.remove(o); }
     (PLACES[ch] || PLACES.c1)();
     river.visible = ch === 'c7'; placeG.position.z = ch === 'c7' ? endZ - 18 : endZ;
   }
@@ -143,7 +154,7 @@ export async function createTown(canvas) {
   }
 
   /* ---------- Reb Tzvi and the boy walk the street together ---------- */
-  const guide = place(guideS, 1.3, 0, 3, 1.05, Math.PI), boy = place(boyS, -0.4, 0, 3.4, 0.92, Math.PI);
+  const guide = cut('reb-tzvi', 2.1, 733 / 1100, 1.3, 0, 3), boy = cut('boys', 1.7, 1, -0.6, 0, 3.4);
   const gP = parts(guide), bP = parts(boy);
   const walk = { z: 4, tz: 4 };
 
@@ -194,8 +205,11 @@ export async function createTown(canvas) {
       f.m.rotation.z = Math.sin(f.a * 6) * 0.4; f.m.rotation.y += dt * 2; f.m.material.opacity = k < 0.7 ? 1 : Math.max(0, 1 - (k - 0.7) / 0.3);
       if (k >= 1) { scene.remove(f.m); f.m.geometry.dispose(); f.m.material.dispose(); flying.splice(i, 1); } }
     for (let i = 0; i < SP.n; i++) { if (SP.l[i] <= 0) { SP.p[i * 3 + 1] = -99; continue; } SP.l[i] -= dt; SP.v[i * 3 + 1] -= 4 * dt; SP.p[i * 3] += SP.v[i * 3] * dt; SP.p[i * 3 + 1] += SP.v[i * 3 + 1] * dt; SP.p[i * 3 + 2] += SP.v[i * 3 + 2] * dt; } SP.g.attributes.position.needsUpdate = true;
+    if (tbox) tbox.visible = chapter === 'c7' && lit >= N;
+    if (guide) guide.userData.fig.rotation.z = talk > 0 ? Math.sin(t * 6) * 0.03 : 0;
     aim(); cam.pos.lerp(cam.tp, Math.min(1, raw * 1.8)); cam.look.lerp(cam.tl, Math.min(1, raw * 2.2));
     camera.position.copy(cam.pos); if (sway > 0) camera.position.x += Math.sin(t * 22) * 0.08 * sway; camera.lookAt(cam.look);
+    const wp = new THREE.Vector3(); faces.forEach(g => { g.getWorldPosition(wp); g.userData.fig.rotation.y = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z); });
     sky.position.copy(camera.position); moon.position.set(camera.position.x - 20, 26, camera.position.z - 40); moon.target.position.set(camera.position.x, 0, camera.position.z - 10);
     renderer.render(scene, camera);
     if (dt > 1 / 22) slowT += dt; else slowT = Math.max(0, slowT - dt * 0.5);
