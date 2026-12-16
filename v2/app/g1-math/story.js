@@ -8,7 +8,7 @@
   var R = G1M.rnd, BG = G1M.big, FR = G1M.frames;
   var PIC = { scene: '/pics/g1-harvest-market-bg.webp', alt: 'An autumn harvest market in a field: striped stalls with crates of apples and pumpkins, hay bales and a wooden cart',
     cover: '/pics/g1-market-square-bg.webp', coverAlt: 'A sunny stone market square with fruit stalls of apples, oranges and grapes under striped awnings',
-    end: '/pics/g1-hop-p2.webp', endAlt: 'Shmuli laughs while Hop the bunny bounces in three joyful hops across the bakery floor',
+    end: '/pics/farmers-market-vegetable-stand.webp', endAlt: 'Fresh garlic, beets, carrots and other vegetables in wooden crates at a farmers market stand',
     dovid: '/pics/core-f-cast-dovid.webp', eli: '/pics/core-f-cast-eli.webp' };
   var FRUIT = ['apples', 'pears', 'plums', 'peaches'], NM = ['Shmuli', 'Eli', 'Dov', 'Avi', 'Yossi', 'Moshe'];
   var f = function () { return FRUIT[R(0, 3)]; }, nm = function () { return NM[R(0, 5)]; };
@@ -24,8 +24,8 @@
       return { kind: 'story', lines: [p + ' has ' + a + ' ' + w + '.', q + ' has ' + b + '.', 'How many <b>more</b> does ' + p + ' have?'], op: '-', a: a, b: b, n: a - b, short: a + ' − ' + b + ' (more)',
         whyOp: '"How many more" compares. Take the small one away: −.', why: a + ' − ' + b + ' = <b>' + (a - b) + '</b>. ' + p + ' has ' + (a - b) + ' more.' }; },
     came: function () { var b = R(4, 9), a = R(b + 3, 18), w = f();
-      return { kind: 'story', lines: ['The crate has ' + b + ' ' + w + '.', 'Zeidy puts in some more.', 'Now it has ' + a + '. How many did he <b>put in</b>?'], op: '-', a: a, b: b, n: a - b, short: b + ' + ? = ' + a,
-        whyOp: 'We know the whole, ' + a + '. Take away the part we know: −.', why: b + ' + ? = ' + a + '. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' }; }
+      return { kind: 'story', lines: ['The crate has ' + b + ' ' + w + '.', 'Zeidy puts in some more.', 'Now it has ' + a + '. How many did he <b>put in</b>?'], op: '-', alt: '+', altEq: b + ' + ? = ' + a, a: a, b: b, n: a - b, short: b + ' + ? = ' + a,
+        whyOp: 'We know the whole, ' + a + '. Take away the part we know, or add up from ' + b + '.', why: b + ' + ? = ' + a + '. ' + a + ' − ' + b + ' = <b>' + (a - b) + '</b>.' }; }
   };
   var say = function (it, s) { it.say = s; return it; };
   var I = { j: function () { return say(mk.join(), 'Read it. Add or take away?'); }, t: function () { return say(mk.take(), 'Read it. Add or take away?'); },
@@ -72,8 +72,8 @@
       why: 'How many more compares. Match them up: Eli has <b>4</b> extra. Adding makes 20, which nobody has.', pay: 'Eli has 4 more!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['We know the whole: 16.', true];
-    PV.ask(sc, { kind: 'story', say: 'Find the clue words. Then solve.', lines: ['The crate has 9 pears.', 'Zeidy puts in some more.', 'Now it has 16. How many did he <b>put in</b>?'], op: '-', a: 16, b: 9, n: 7,
-      whyOp: 'We know the whole, 16. Take away the part we know: −.', why: '9 + ? = 16. 16 − 9 = <b>7</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'story', say: 'Find the clue words. Then solve.', lines: ['The crate has 9 pears.', 'Zeidy puts in some more.', 'Now it has 16. How many did he <b>put in</b>?'], op: '-', alt: '+', altEq: '9 + ? = 16', a: 16, b: 9, n: 7,
+      whyOp: 'We know the whole, 16. Take away 9, or add up from 9.', why: '9 + ? = 16. 16 − 9 = <b>7</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['"Altogether" means put together.', true];
     PV.ask(sc, { kind: 'story', say: 'Read it. Add or take away?', lines: ['Yossi picks 7 apples.', 'Avi picks 8 apples.', 'How many <b>altogether</b>?'], op: '+', a: 7, b: 8, n: 15,
       whyOp: '"Altogether" puts them together: +.', why: '7 + 8 = <b>15</b>.' }, 'learn', PV.go); } });
@@ -87,7 +87,7 @@
     [['A bag has 8 pears.', 'Eli puts in some more.', 'Now it has 14. How many did he <b>put in</b>?'], '-', 14, 8]], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Market orders', run: function bigRun(sc) {
     var o = ORD[oi], n = o[1] === '+' ? o[2] + o[3] : o[2] - o[3], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Five orders. Solve each story.'); window.__big = { ask: true }; STAGE.item();
-    var it = { kind: 'story', say: 'Order ' + (oi + 1) + ': find the clue words.', lines: o[0], op: o[1], a: o[2], b: o[3], n: n,
+    var it = { kind: 'story', say: 'Order ' + (oi + 1) + ': find the clue words.', lines: o[0], op: o[1], a: o[2], b: o[3], n: n, alt: oi === 4 ? '+' : null, altEq: o[3] + ' + ? = ' + o[2],
       whyOp: o[1] === '+' ? '"In all" puts them together: +.' : 'Left, more, or put in: −.', why: o[2] + (o[1] === '+' ? ' + ' : ' − ') + o[3] + ' = <b>' + n + '</b>.', pay: o[2] + (o[1] === '+' ? ' + ' : ' − ') + o[3] + ' = ' + n + '!' };
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Order ' + (oi + 1), slip: o[2] + (o[1] === '+' ? ' + ' : ' − ') + o[3] + ' = ' + n }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); }, hd);
   } });
