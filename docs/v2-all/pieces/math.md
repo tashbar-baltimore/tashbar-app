@@ -207,3 +207,10 @@ Pass, 0 wrong answers. sq1 mistakes 1 to 4; share0 teach and pictures 3 to 4; di
 
 ## MATH-G6 review (REV3, 2026-12-16): Needs work
 208,159 generated items recomputed, 0 wrong keys, but one answer can't be typed. Must fix: (1) ord6 `par` can give −1 ((2 + 2) × 2 − 9) and the keypad has no minus: keep d below (a + b) × c. (2) pv6a: a 10-digit pad answer is wider than a 390px screen (the test fails), and at 1366 the 10-place chart splits each period's H T / O over two lines with BILLIONS on the second: keep it on one line. (3) Words: mul6 row2 'Which one?' → 'Row 2 is 345 × 30. What does it make?'; div6a 'divisor' never taught, home question needs rounding up; ord6 lists 3 and 4 say what to find, 'an $18 lulav'. div6b passes as is. File: `docs/v2-gallery/reviews/math-g6-rev3.json`.
+
+## Re-review MATH-G3-FRAC-FIX (3L, session_011aBuQseg82vDqJgzpzMs2u, 2026-12-16)
+All 10 Pass (frac3a-e, col3, meas3a, pat1, pv10k, div1), every answer right, Done at 1366 and 390, 0 fails. File `docs/v2-gallery/reviews/math-g3-frac-fix-3l.json` (scores for every lesson, so the audit reads them).
+The 3 changes that matter most (none blocks):
+1. frac3d eq(): show two names for one share (1/2 and 2/4, 2/3 and 4/6), not the same fraction twice: now he can tap '=' by looks.
+2. frac3d check: shuffle the 6 items, so the last answer is not always '='.
+3. col3 story(): add items where the key word misleads ("How many more does it need?"), and give the why from the story, not the word (MISTAKES 7b).
