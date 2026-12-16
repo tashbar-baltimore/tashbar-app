@@ -12,7 +12,7 @@ for (const u of units) {
   win.window = win; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(D, 'l1-unit.js'), 'utf8'), ctx);
   ctx.L1U = win.L1U; vm.runInContext(fs.readFileSync(path.join(D, u), 'utf8'), ctx);
-  const K = win.__L1, C = K.cfg, V = C.v;
+  const K = win.__L1, C = K.cfg, V = C.v, P = K.P, seg = K.seg;
   for (const w of Object.keys(K.PIC)) if (!ART.has(K.PIC[w].replace('/pics/', ''))) bad(u, 'no picture in art/pics: ' + K.PIC[w]);
   const vow = w => { for (const v in K.VOW) if (K.VOW[v].words.includes(w)) return v; return null; };
   const fam = w => K.RIME.findIndex(f => f.includes(w));
@@ -22,8 +22,14 @@ for (const u of units) {
   for (let t = 0; t < 400; t++) {
     const ps = K.picSort(4); const ws = ps.cards.map(c => strip(c[0])); for (const c of ws) if (!K.SAFE.includes(c)) bad(u, 'sort card not safe: ' + c);
     if (new Set(ws).size !== ws.length) bad(u, 'sort: a card twice ' + ws);
-    ps.cards.forEach((c, i) => { const w = ws[i], v = vow(w), b = ps.bins.length === 2 && C.known.length === 0 ? (v === V ? 0 : 1) : C.known.concat([V]).slice(-3).indexOf(v); if (b !== c[1]) bad(u, 'sort: ' + w + ' in the wrong pile'); });
-    for (const p of [0, 1, 2]) { const w = C.words[t % C.words.length], it = K.sound(w, p);
+    ps.cards.forEach((c, i) => { const w = ws[i], v = vow(w), b = P ? P.sort.findIndex(s => s[1].includes(w)) : ps.bins.length === 2 && C.known.length === 0 ? (v === V ? 0 : 1) : C.known.concat([V]).slice(-3).indexOf(v); if (b !== c[1]) bad(u, 'sort: ' + w + ' in the wrong pile'); });
+    if (P) {
+      const w = (t % 2 ? P.other : C.words)[t % (t % 2 ? P.other : C.words).length], it = K.soundU(w);
+      if (P.ls) { const lg = /[aeiou][^aeiou]e$/.test(w) ? 1 : 0; if (it.right !== lg || it.opts.length !== 2) bad(u, 'short/long: ' + w); }
+      else { const un = seg(w), r = un[P.at(un)]; if (!r || it.n !== r) bad(u, 'soundU: wrong answer ' + w); if (it.tiles.filter(x => x === r).length !== 1 || new Set(it.tiles).size !== it.tiles.length) bad(u, 'soundU: tiles ' + it.tiles + ' for ' + w);
+        if (it.tiles.some(x => x !== r && K.twins(x, r))) bad(u, 'soundU: a decoy says the same sound ' + w); if (/sh|th|ch|wh|ph/.test(w) && !/sh|th|ch|wh|ph/.test(r) && !C.id.endsWith('6')) bad(u, 'soundU: asks ' + r + ' in ' + w); }
+    }
+    if (!P) for (const p of [0, 1, 2]) { const w = C.words[t % C.words.length], it = K.sound(w, p);
       if (it.n !== w[p]) bad(u, 'sound: wrong answer ' + w + p); if (it.tiles.filter(x => x === w[p]).length !== 1) bad(u, 'sound: tiles ' + it.tiles);
       if (new Set(it.tiles).size !== it.tiles.length) bad(u, 'sound: same tile twice ' + it.tiles);
       if (p !== 1 && it.tiles.some(x => x !== w[p] && ((w[p] === 'c' && x === 'k') || (w[p] === 'k' && x === 'c') || (w[p] === 'j' && x === 'g')))) bad(u, 'sound: a decoy says the same sound ' + w); }
@@ -35,8 +41,9 @@ for (const u of units) {
     if (os.length !== 3 || new Set(os).size !== 3 || os[rp.right] !== w) bad(u, 'read: options ' + os + ' for ' + w);
     rights[rp.right] = (rights[rp.right] || 0) + 1;
     const fs_ = K.findSound(); for (const c of fs_.cards.map(strip)) if (!K.SAFE.includes(c)) bad(u, 'find card not safe: ' + c);
-     for (const c of fs_.cards.map(strip)) if ((vow(c) === V) !== fs_.find.map(strip).includes(c)) bad(u, 'find: ' + c);
-    const sw = K.spellW(C.words[t % C.words.length]); for (const ch of sw.n) if (sw.tiles.filter(x => x === ch).length < sw.n.split(ch).length - 1) bad(u, 'spell: tiles miss a letter ' + sw.n);
+     for (const c of fs_.cards.map(strip)) if ((P ? P.sort[0][1].includes(c) : vow(c) === V) !== fs_.find.map(strip).includes(c)) bad(u, 'find: ' + c);
+    const sw = K.spellW(C.words[t % C.words.length]); const un = seg(sw.n); for (const ch of new Set(un)) if (sw.tiles.filter(x => x === ch).length < un.filter(x => x === ch).length) bad(u, 'spell: tiles miss ' + ch + ' in ' + sw.n);
+    if (sw.tiles.some(x => !un.includes(x) && un.some(y => K.twins(x, y)))) bad(u, 'spell: a decoy tile says a sound of ' + sw.n + ': ' + sw.tiles);
     const cs = K.checkSet(); if (cs.length !== 6) bad(u, 'check: ' + cs.length + ' items');
     for (let i = 1; i < cs.length; i++) if (JSON.stringify(cs[i]) === JSON.stringify(cs[i - 1])) bad(u, 'check: same item twice');
   }
