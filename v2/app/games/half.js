@@ -22,6 +22,11 @@
     'g2-words/ws8': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U08', does: 'ski the gates for Word Study Unit 8' },
     'g2-words/ws9': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U09', does: 'ski the gates for Word Study Unit 9' },
     'g2-words/ws10': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U10', does: 'ski the gates for Word Study Unit 10' },
+    'g2-words/ws11': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U11', does: 'ski the gates for Word Study Unit 11' },
+    'g2-words/ws12': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U12', does: 'ski the gates for Word Study Unit 12' },
+    'g2-words/ws13': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U13', does: 'ski the gates for Word Study Unit 13' },
+    'g2-words/ws14': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U14', does: 'ski the gates for Word Study Unit 14' },
+    'g2-words/ws15': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U15', does: 'ski the gates for Word Study Unit 15' },
     /* Grade 3 Math, times and divide facts -> The Sky Bridges (v2/app/games/sky-bridges, levels by rung in its bank.js) */
     'g3-math/times1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.04', does: 'times 0, 1, 2, 5 and 10' },
     'g3-math/times2': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.05', does: 'times 3, 4 and 6' },
