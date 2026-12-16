@@ -22,10 +22,21 @@ The newest 1.0 Switch Yard was never merged to main. It lives on branch `claude/
 5. MAP lines in `v2/app/games/half.js` for the grammar lessons once their levels exist; card `docs/v2-all/pieces/switch-yard.md`.
 
 ## Done
-- Seat taken in LANES.md.
+- Seat taken. Port done and playing: kit.js, bank.js (32 lines, 833 cars), game.js, sw.css, index.html; test `v2/tests/switch-yard.js` 0 FAIL.
+- games/half.js maps grammar/g2-1..g2-10 (g2-11, g2-12 have no page yet); program.json names the lines; mk.py re-run; v2/tests/half.js passes.
+- Card `docs/v2-all/pieces/switch-yard.md`; review asked: SW-1 in LANES.md; CHANGES.md line.
 
 ## Next (exact)
-- Write kit.js, bank.js (1.0 lines first), game.js, index.html, sw.css; play it; then the new Level 2 lines.
+- Review gate: SW-1 waits. While it waits: review the oldest unreviewed batch in LANES.md I did not build (write `docs/v2-gallery/reviews/<batch>-3g.json`, notes on the builder's card), or AIM FOR work on this seat that does not add lines:
+  1. port 1.0's platform twists (green signal at 5 in a row, twin cars at the Junction J1-J2 via same-word siblings, the empty siding);
+  2. G6: 5 minutes of random tapping at CPU 4x (copy sky-bridges.js's G6 block);
+  3. when 3L builds grammar/g2-11 and g2-12 pages: add their half.js lines (LANG.GRAM.L03.03 and GRAM.L02.12).
+- When SW-1 comes back: fix every point, add new kinds of mistakes to MISTAKES.md.
+
+## Decided (and why)
+- g2-1, g2-2, g2-9 open the Switch Yard, not The Case Files (BLEND chose Case Files only while the Switch Yard was not ready; program.json names the Switch Yard; the lines match the lessons' own words). BLEND, tell 3G if you disagree.
+- g2-7 and g2-11 open 1.0's lines (their codes are 1.0's LANG.GRAM rungs; the lines teach the same skill).
+- Sentence-kind lines (S2, S3) show the car without its end mark, so he reads the words, not the mark; C9 shows the lit word in small letters.
 
 ## Open
-- none yet
+- HOS QUESTION: none.

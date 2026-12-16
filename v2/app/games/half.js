@@ -29,10 +29,18 @@
     'g2-words/ws13': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U13', does: 'ski the gates for Word Study Unit 13' },
     'g2-words/ws14': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U14', does: 'ski the gates for Word Study Unit 14' },
     'g2-words/ws15': { game: 'snowline', name: 'Snowline', skill: 'WS.G2.U15', does: 'ski the gates for Word Study Unit 15' },
-    /* Grade 2 Grammar (seat 3L) -> The Case Files (v2/app/games/case): the three built lessons whose skill is a ready level (seat BLEND) */
-    'grammar/g2-1': { game: 'case', name: 'The Case Files', skill: 'LANG.SENT.L03.01', does: 'whole thought or not yet' },
-    'grammar/g2-2': { game: 'case', name: 'The Case Files', skill: 'LANG.MECH.L02.01', does: 'asking or telling: end marks' },
-    'grammar/g2-9': { game: 'case', name: 'The Case Files', skill: 'LANG.MECH.L02.02', does: 'capitals: names, days, months' },
+    /* Grade 2 Grammar (seat 3L) -> The Switch Yard (v2/app/games/switch-yard, seat 3G: one line per lesson, SWBANK.rung(code)); g2-7 opens
+       1.0's Noun or Action word lines, g2-11 its group-word lines. g2-11 and g2-12 join when their lesson pages are built. */
+    'grammar/g2-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.01', does: 'sort word groups: sentence or fragment' },
+    'grammar/g2-2': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.02', does: 'tell or ask: statement or question' },
+    'grammar/g2-3': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.03', does: 'command or exclamation' },
+    'grammar/g2-4': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.04', does: 'naming part or telling part' },
+    'grammar/g2-5': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.05', does: 'find where the telling part starts' },
+    'grammar/g2-6': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.06', does: 'join two sentences with and' },
+    'grammar/g2-7': { game: 'switch-yard', name: 'The Switch Yard', skill: 'LANG.GRAM.L01.02', does: 'noun or action word' },
+    'grammar/g2-8': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.08', does: 'plurals: add -s or -es' },
+    'grammar/g2-9': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.09', does: 'common or proper noun: does it need a capital?' },
+    'grammar/g2-10': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.10', does: 'plurals that change: teeth, mice, sheep' },
     /* Grade 3 Math, times and divide facts -> The Sky Bridges (v2/app/games/sky-bridges, levels by rung in its bank.js) */
     'g3-math/div1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.07', does: 'share or make groups' },
     'g3-math/times1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.04', does: 'times 0, 1, 2, 5 and 10' },
