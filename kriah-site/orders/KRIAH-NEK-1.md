@@ -1,4 +1,5 @@
 Picture order KRIAH-NEK-1: Kriyah Kingdom nekudos (9 pictures)
+Status: all 9 RECEIVED and DONE 2026-12-16 (checked against each prompt; in art/ as abp-nek-* with catalog rows; used in public/pegs.js).
 Sent 2026-12-15 to the HoS image account (Gmail thread 1a27ba18b7bd40ef), as the HoS asked.
 
 These are the memory pictures for the nekudos in Kriyah Kingdom, the school's Hebrew reading program. They go beside the Aleph-Beis poster pictures already in the app (the letters made of watermelon, balloons, cheese, and so on), so please match that poster exactly.
