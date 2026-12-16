@@ -4,7 +4,13 @@
 - Claim `claude/claim-v2-builders-yard`. Code in `v2/app/games/yard/` (bank wraps 1.0 `src/GameYard.js` unchanged; help from 1.0 `GameYardUI.html`; new 3D yard, game, page). Builds with `v2/build.js`. Played B1 at 1366x768 (24 orders, 2 misses): no errors.
 - Fixed: a wall that would not build (read-only position), the opening's pieces row, the plan's crowded labels, repeat orders in a run, endless re-asks.
 
-## NEXT (exact next step first) — taken over 2026-12-15 by session_0185JPkxckPduQExa89L85RN
+## 2026-12-16 session_011aBuQrtDwMPFHzC3muQnsj (seat 2G, taken over; also REV3)
+- Done: YARD-1 review 2 points 2 and 3. E1 Stretch it is a move: the load stands in three piles (slabs, beams, blocks) and he types what each pile is worth (300 + 40 + 5); zero piles take 0 and are left out of the sum the judge reads. J4 Which jump is a move: the pegs start at the first load, he turns it into the second, and the jump is read from what he did (+10, -100); on a right one the bubble says "That was +10!". Every How to do it line is 8 words or fewer; the WHY card leads with the picture; miss lines leave out 0 places. `node v2/tests/yard.js` plays E1 and J4 with the buttons: 8 OK, 0 FAIL. Looked at E1 and J4 at 1366 and 390 (a miss): no errors.
+- Waits on: review point 1 (look: real characters) waits on art order GAME-E5-2 (Gmail thread 1a27b39219afceb6 is on the 03 school account, not reachable from this session). Re-review asked: YARD-1-FIX in LANES.
+- EXACT NEXT STEP: when YARD-1-FIX comes back, fix every point. While it waits: REV3 reviews (never this game). When GAME-E5-2 arrives: check it against the order, into art/ with catalog rows, replace game-boy/game-guide billboards.
+- Decided: E1 keeps the slot per pile (not a free sum) so the place is the skill; the pile pictures show the pieces, he must turn 3 slabs into 300.
+
+## NEXT (older, exact next step first) — taken over 2026-12-15 by session_0185JPkxckPduQExa89L85RN
 Review 2026-12-15 (`docs/v2-all/reviews/builders-yard.md`, 8 must-fix). Done since: building is the move in B1/B2/E3/J1-J3 with trading; WHY/How-to hide the panel; next order waits for the camera; muted spoken order shows words; tally fix.
 1. (done 2026-12-15) Must-fix 3: E2 loads the missing part; B4, C1, C2 answer on the wagons (no duplicate tiles); B3 answers with pieces. Left: E1 (stretch) and J4 (which jump) are still tiles; ideas: E1 = unload the wagon into three bins and the parts appear; J4 = watch the lift, tap the piece that came on or off.
 2. (done 2026-12-15) Must-fix 6: on a phone 2-4 wagons stand in two rows, big signs.

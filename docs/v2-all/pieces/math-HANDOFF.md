@@ -1,8 +1,18 @@
 # HANDOFF: seat 2L, Place value and Facts (2.0 Math lessons)
 
-Released 2026-12-16 by session_012aQwm39Dp3x5v1Hp8qA3vY (it will not continue). The next builder takes seat 2L in `docs/v2-all/program/LANES.md` and starts at **Exact next step** below. Rules: `docs/v2-all/program/LAUNCH-PROMPT.md` (VERSION 3), `docs/v2-all/MISTAKES.md` (read all 31), card `docs/v2-all/pieces/math.md` (full history; newest notes at the end of its "Batch" lines).
+Seat 2L: session_01BjE2DdVDf7Ezn57MGSHEJY since 2026-12-16 15:25 UTC (took the open seat released by session_012aQwm39Dp3x5v1Hp8qA3vY). Rules: `docs/v2-all/program/PROMPT-V4.md`, `docs/v2-all/RULES.md`, `docs/v2-all/MISTAKES.md`; card `docs/v2-all/pieces/math.md`.
 
-## Done (all pushed to `claude/v2-all`)
+## Now (session_01BjE2DdVDf7Ezn57MGSHEJY)
+- DONE: MATH-G6-FIX passed (REV3): g5-math pv6a, mul6, div6a, div6b, ord6 rows set to reviewed, added to board.json and the all page (Level 5 Math), mk.py run, panel rebuild dispatched.
+- DONE: its "lowest 3" notes: new shared helpers `G4.tens3` (right number at random the smallest, middle or biggest of three a place apart) and `G4.near3` (q and two neighbours) in `v2/app/g4-math/g4.js`; used in pv6a worth/zeros, mul6 row2/est, div6a fit; ord6 first() draws 4 shapes (×, +, −, ÷ first); div6a off() is just right 1 time in 3; div6b oops why ends 'Check: 25 × 40 = 1,000.' 10 OK, 0 fails.
+- BUILDING batch 7 (MATH-G7): g5-math expr6 (MATH.OPS.L06.07) and eq6 (MATH.OPS.L06.08; the program row's plan said word6.html, the lesson is eq6, as this HANDOFF had decided). Both in `v2/tests/g2-math-pv.js` LESSONS (product 5).
+
+## Exact next step (session_01BjE2DdVDf7Ezn57MGSHEJY)
+1. Get expr6 and eq6 to 0 fails at 1366 and 390; look at the shots; dump every generator (answers, longest choice, middle-of-three); audit; program.json rows (lesson, status draft); LANES review row MATH-G7.
+2. While MATH-G7 waits: review the oldest open batch not built by this seat.
+
+## Earlier (session_012aQwm39Dp3x5v1Hp8qA3vY)
+### Done (all pushed to `claude/v2-all`)
 - Batches 1-5: Grades 2-4 family 2 lessons (`v2/app/g2-math`, `g3-math`, `g4-math`). 25 of them passed independent review; their program.json rows say "reviewed ... HoS look on the panel next"; they are on `docs/v2-all/board/board.json` and `v2/app/all/index.html`; HoS was told.
 - Batch 6 (Grade 5, `v2/app/g5-math/`): pv6a (MATH.PV.L06.01), mul6 (MATH.OPS.L06.01), div6a (L06.06), div6b (L06.02), ord6 (L06.05). Each has `.js` + `.html` (the html loads `../g4-math/g4.js`), a line in `v2/tests/g2-math-pv.js` LESSONS (product 5), and a program.json row with status `draft: plays to Done at both sizes; review next (MATH-G6)`. First review (REV3, `docs/v2-gallery/reviews/math-g6-rev3.json`) said Needs work; **every point is fixed** (list in math.md, "MATH-G6 came back"). Plus two review upgrades: div6a's last trip asks how many vans carry everyone; div6b's packed orders stack as boxes.
 - frac3a-e (`g3-math`): every point of `reviews/g3-math-b3.json` fixed (today's skill in each mixed review; shade or count before a Yes/No or pick; frac3d has '=' pans; frac3e 5 tables).
