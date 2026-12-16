@@ -115,6 +115,13 @@ File `docs/v2-gallery/reviews/grammar-g3-a.json`. Played all five to Done at 136
 2. **g3-4 teach 2:** "The subject you is hidden. It is not written." is not always true (You stay here. You go first.). Say "Most of the time, you is not written."
 3. **g3-2:** the tell-or-ask sorts: the only capital card is always a statement (names); and "helper word" is used for the linking is in "Hop is hungry" (Level 4 teaches helping and linking verbs apart): say "a word like is, can or will".
 
+## Review GRAM-G4-A (g4-1 to g4-5), 2026-12-16, by 1L0 (session_0185JPkvHnppgFTTxCeAQUBp; did not build them)
+Result: **all five Pass, every answer right** (`docs/v2-gallery/reviews/grammar-g4-a.json`); 10 OK, 0 fails; all five now MEET THE RULES.
+**Wrong answers:** none.
+**The 3 changes that matter most:**
+1. g4-4 What went wrong?: the decoy 'It needs a comma after Scout.' names a word that is not in the sentence ('The dog barked and the boys woke up.'). Say 'after dog' (MISTAKES 35).
+2. g4-5 L2: 'Wait here ___ the ranger comes.' (until / because): 'because' can make sense. Give a wrong word that cannot fit, or change the sentence. Same look at 'Dovid shouted with joy ___ he saw the arrow.' (until / when).
+3. g4-1 L1: five 'What kind of sentence is it?' picks in a row; mix in a tap or build. And 'The wind took my cap ___' can be heard as an exclamation: add 'Avrumi says it calmly.'
 ## Review GRAM-G2-B (3L3, 2026-12-16) - for 3L
 Wrong answer (fix first): g2-13 big step 5 "Pick June 10 or 11": the decoy tile is '11,' with the comma stuck on, so June 11 built as asked never matches the other right order and is marked wrong. Use extras ['11'] (MISTAKES 34).
 The 3 most important changes:

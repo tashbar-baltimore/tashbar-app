@@ -1,0 +1,195 @@
+{
+ "batch": "WS-G1-A (g1-words ws1-ws5, short a, i, o, e, u) and the Level 1 maker l1-unit.js (reviewed once)",
+ "reviewer": "session_011aBuQseg82vDqJgzpzMs2u (seat 3L, reviewing while GRAM-G2-B waits; built none of these lessons or the maker)",
+ "date": "2026-12-16",
+ "how": "Read l1-unit.js line by line (every item maker: picSort, findSound, sound, rhyme, readPic, spellW, spellSent, chain, check set) and all five data files; ran check-keys.js (0 fails); checked every sentence, chain step, Who is right and oops by hand; looked at 18 of the picture cards for a second name; MISTAKES.md line by line; played all five to Done at 1366 (all right) and 390 (with misses): 10 OK, 0 fails; looked at the ws4 sort screen at 1366.",
+ "maker": {
+  "verdict": "Pass",
+  "good": [
+   "sorts and rhymes are pictures he taps to hear, never doable by looks (MISTAKES 7c)",
+   "middle-sound items are half another vowel (MISTAKES 3d)",
+   "spelling boxes are one more than the letters (MISTAKES 11)",
+   "read-the-word decoys are one or two sounds away, so he reads every letter",
+   "the word chain is checked in code: one sound each step"
+  ],
+  "change": [
+   "MAKER: drop gift, bed and dish from VOW (or swap the bed picture for a plain bed and the dish for a bowl-shaped dish); keep cub only in read-the-word, where the word is printed"
+  ]
+ },
+ "lessons": {
+  "g1-words/ws1": {
+   "reviewer": "session_011aBuQseg82vDqJgzpzMs2u (seat 3L, reviewing while GRAM-G2-B waits; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass (pictures 3)",
+   "answers": "Checked: 12 words all short-a CVC; every SENT names one word only (6 words or fewer); chain cat-hat-mat-map-cap-can-man, one sound each step; Who's right map (Eli); oops jom -> jam; warm sun/dog, review bug/net (K ABC sounds); heart 'the' breaks the rules. check-keys.js 0 fails (sorts, rhymes, decoys, tiles drawn 400 times). No wrong answer.",
+   "missing": [
+    "MAKER: a few picture cards are easy to name another way, and the other name has a different vowel, so a boy who does not tap to hear sorts it into the wrong pile: gift (\"present\": short e), bed (the picture is white pillows: \"pillow\", short i), dish (the picture is a plate: \"plate\"), cub (looks like a teddy \"bear\"). The tap-to-hear line is there, so the key is right for the word meant (score 3, not 1)."
+   ],
+   "change": [
+    "MAKER: drop gift, bed and dish from VOW (or swap the bed picture for a plain bed and the dish for a bowl-shaped dish); keep cub only in read-the-word, where the word is printed"
+   ],
+   "upgrade": [
+    "the word chain could show each picture as he builds it (it does when the word has one)"
+   ]
+  },
+  "g1-words/ws2": {
+   "reviewer": "session_011aBuQseg82vDqJgzpzMs2u (seat 3L, reviewing while GRAM-G2-B waits; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass (pictures 3)",
+   "answers": "Checked: 12 short-i CVC words and sentences; chain pin-pit-sit-sat-hat-hit-hid; Who's right sit (Shmuli); oops set -> sit; heart 'was'. No wrong answer.",
+   "missing": [
+    "MAKER: a few picture cards are easy to name another way, and the other name has a different vowel, so a boy who does not tap to hear sorts it into the wrong pile: gift (\"present\": short e), bed (the picture is white pillows: \"pillow\", short i), dish (the picture is a plate: \"plate\"), cub (looks like a teddy \"bear\"). The tap-to-hear line is there, so the key is right for the word meant (score 3, not 1).",
+    "rhyme: the only short-i family with two pictures is wish (fish, dish), and dish is a plate picture: 'plate' does not rhyme with wish unless he taps it"
+   ],
+   "change": [
+    "MAKER: drop gift, bed and dish from VOW (or swap the bed picture for a plain bed and the dish for a bowl-shaped dish); keep cub only in read-the-word, where the word is printed",
+    "add a short-i family (pin: pin plus a picture of a fin is out; try big/pig/wig) so the i rhyme is not always wish"
+   ],
+   "upgrade": [
+    "the word chain could show each picture as he builds it (it does when the word has one)"
+   ]
+  },
+  "g1-words/ws3": {
+   "reviewer": "session_011aBuQseg82vDqJgzpzMs2u (seat 3L, reviewing while GRAM-G2-B waits; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass (pictures 3)",
+   "answers": "Checked: 12 short-o CVC words; chain hot-hop-top-tip-tin-pin-pan; Who's right hop (Eli); oops dag -> dog; heart 'to'. No wrong answer.",
+   "missing": [
+    "MAKER: a few picture cards are easy to name another way, and the other name has a different vowel, so a boy who does not tap to hear sorts it into the wrong pile: gift (\"present\": short e), bed (the picture is white pillows: \"pillow\", short i), dish (the picture is a plate: \"plate\"), cub (looks like a teddy \"bear\"). The tap-to-hear line is there, so the key is right for the word meant (score 3, not 1)."
+   ],
+   "change": [
+    "MAKER: drop gift, bed and dish from VOW (or swap the bed picture for a plain bed and the dish for a bowl-shaped dish); keep cub only in read-the-word, where the word is printed"
+   ],
+   "upgrade": [
+    "the word chain could show each picture as he builds it (it does when the word has one)"
+   ]
+  },
+  "g1-words/ws4": {
+   "reviewer": "session_011aBuQseg82vDqJgzpzMs2u (seat 3L, reviewing while GRAM-G2-B waits; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass (pictures 3)",
+   "answers": "Checked: 12 short-e CVC words; chain bed-red-rod-nod-not-net-pet; Who's right pen (Shmuli); oops pin -> pen; heart 'said'. Looked at the Level 1 sort at 1366: picture cards, three vowel piles with their key pictures, clear. No wrong answer.",
+   "missing": [
+    "MAKER: a few picture cards are easy to name another way, and the other name has a different vowel, so a boy who does not tap to hear sorts it into the wrong pile: gift (\"present\": short e), bed (the picture is white pillows: \"pillow\", short i), dish (the picture is a plate: \"plate\"), cub (looks like a teddy \"bear\"). The tap-to-hear line is there, so the key is right for the word meant (score 3, not 1).",
+    "rhyme: the only short-e family with two pictures is well (bell, shell), so every short-e rhyme is 'rhymes with well'; the rest are old families"
+   ],
+   "change": [
+    "MAKER: drop gift, bed and dish from VOW (or swap the bed picture for a plain bed and the dish for a bowl-shaped dish); keep cub only in read-the-word, where the word is printed",
+    "add a short-e rhyme family with two pictures (pet: net plus a picture of a jet; or hen/pen)"
+   ],
+   "upgrade": [
+    "the word chain could show each picture as he builds it (it does when the word has one)"
+   ]
+  },
+  "g1-words/ws5": {
+   "reviewer": "session_011aBuQseg82vDqJgzpzMs2u (seat 3L, reviewing while GRAM-G2-B waits; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass (pictures 3)",
+   "answers": "Checked: 12 short-u CVC words; chain sun-bun-bug-big-bag-bat-but; Who's right mud (Eli); oops cap -> cup; heart 'of'. No wrong answer.",
+   "missing": [
+    "MAKER: a few picture cards are easy to name another way, and the other name has a different vowel, so a boy who does not tap to hear sorts it into the wrong pile: gift (\"present\": short e), bed (the picture is white pillows: \"pillow\", short i), dish (the picture is a plate: \"plate\"), cub (looks like a teddy \"bear\"). The tap-to-hear line is there, so the key is right for the word meant (score 3, not 1)."
+   ],
+   "change": [
+    "MAKER: drop gift, bed and dish from VOW (or swap the bed picture for a plain bed and the dish for a bowl-shaped dish); keep cub only in read-the-word, where the word is printed"
+   ],
+   "upgrade": [
+    "the word chain could show each picture as he builds it (it does when the word has one)"
+   ]
+  }
+ }
+}

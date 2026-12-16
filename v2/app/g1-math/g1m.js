@@ -22,5 +22,12 @@
   G1M.take = function (a, b, say, why) { return { kind: 'tenf', op: '-', a: a, b: b, n: a - b, say: say || 'Take away ' + b + '. How many left?', qsay: 'How many are left?', cue: a + ' − ' + b, short: a + ' − ' + b,
     why: why || a + ' take away ' + b + ' leaves <b>' + (a - b) + '</b>.' }; };
   G1M.count = function (a, say, why) { return { kind: 'tenf', op: 'n', a: a, n: a, say: say || 'How many? Count them.', short: 'count ' + a, why: why || 'Count them: <b>' + a + '</b>.' }; };
+  /* still trays of 10 and loose ones (the same pieces as the work mat), opt.lab = write 10, 20, 30 ... under each tray */
+  G1M.trays = function (t, o, opt) {
+    opt = opt || {}; var out = '<div class="g1-trays" style="--u:13px">';
+    for (var i = 0; i < t; i++) out += '<span class="g1-tray"><i class="pc-t"></i>' + (opt.lab && i < opt.lab ? '<b>' + (i + 1) * 10 + '</b>' : '') + '</span>';
+    if (o) { out += '<span class="g1-ones">'; for (var k = 0; k < o; k++) out += '<i class="pc-o"></i>'; out += '</span>'; }
+    return out + '</div>';
+  };
   G1M.rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
 })();

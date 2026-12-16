@@ -772,12 +772,16 @@
      },
      {
       "skill": "Count and color to 20",
-      "lesson": "",
+      "lesson": "/g1-math/count20.html",
+      "code": "MATH.NUM.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Count by tens to 100",
-      "lesson": "",
+      "lesson": "/g1-math/tens1.html",
+      "code": "MATH.NUM.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
