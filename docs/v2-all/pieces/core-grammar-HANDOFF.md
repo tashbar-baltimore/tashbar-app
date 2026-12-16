@@ -18,7 +18,7 @@ As written in `core-grammar.md` "Level split": 3L Level 2 and the maker `gr-unit
    For each: data file + html (copy g2-15.html), LESSONS in `v2/tests/g2-math-pv.js` (product 4), `lesson` in program.json (edit the one line, keep the file's format), mk.py, test, static check, look, audit, queue line.
 
 ## Static check (mine, quick)
-`node <scratch>/grchk.js v2/app/grammar g2-11 ...`: right-longest share of picks (keep under 1/3), tap targets once each, instruction words. The script is in this HANDOFF's history (commit of 2026-12-16 evening); re-make it if gone: it loads gr-unit.js + the lesson in a vm with GRU stubbed.
+`node docs/v2-all/program/gr-check.js v2/app/grammar g2-11 ...`: right-longest share of picks (keep under 1/3), tap targets once each, instruction words. It loads gr-unit.js + the lesson in a vm with GRU stubbed.
 
 ## Checks
 - `G2ONLY=grammar/g2-1,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`
