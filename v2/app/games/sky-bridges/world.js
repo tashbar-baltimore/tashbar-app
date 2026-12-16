@@ -318,7 +318,8 @@ export async function createSky(canvas) {
   /* ---------- building: the count, then land, tip and fall, or stick out ---------- */
   let job = null, countSpeed = 1, ticker = null;
   /* v: what he typed; r: THE JUDGE's answer; onDone(kind) kind = 'land' | 'short' | 'long' */
-  function build(v, r, onDone) {
+  /* look = true: the friend's beam in "Check the beam" (3G re-review): laid across the gap so the boy sees it reach, fall short or stick out; it never falls and is not a bridge */
+  function build(v, r, onDone, look) {
     if (!gap) return;   /* no gap open (a road just reset): nothing to build on */
     let it = gap.it; const w = gap.w; v = Math.max(0, Math.floor(Number(v) || 0)); r = Number(r);
     const same = v === r, U = it.unit || 1;
@@ -326,6 +327,7 @@ export async function createSky(canvas) {
       v = v < r ? Math.floor(v / U) : Math.ceil(v / U); r = r / U;   /* short stays short, long stays long */ it = Object.assign({}, it, it.a % U === 0 && it.a >= U ? { a: it.a / U } : { b: it.b / U }); }
     if (gap.beam) { road.remove(gap.beam); gap.beam = null; }
     while (hollow.children.length) hollow.remove(hollow.children[0]);
+    if (look && r === 0 && !gap.whole) return onDone('skip');
     if (r === 0 && !gap.whole) {   /* a zero answer: no planks at all; the far island glides in to meet his */
       gap.zero = true; job = { kind: 'zero', k: 0, v, onDone }; return; }
     let u, x0 = gap.x0, n = v, start = 0;
@@ -337,7 +339,7 @@ export async function createSky(canvas) {
     const right = it.op === '÷' ? Number(r) * it.b : (gap.whole ? gap.whole - start : r), len = shown * u, need = gap.whole ? (gap.whole - start) * u : w;
     const res = Math.abs(len - need) < 1e-6 && same ? 'land' : len < need - 1e-6 ? 'short' : same ? 'land' : 'long';
     const dur = Math.min(1.05, 0.06 * shown + 0.15) / countSpeed;
-    job = { kind: 'count', g, n: shown, k: 0, dur, res, onDone, u, x0, right, need, colour: cf, v };
+    job = { kind: 'count', g, n: shown, k: 0, dur, res, onDone, u, x0, right, need, colour: cf, v, look: !!look };
     tick(true);
   }
   /* after a miss, the right beam: laid quickly with its true colours */
@@ -423,7 +425,9 @@ export async function createSky(canvas) {
       if (sh !== job.shownN) { for (let j = job.shownN || 0; j < sh; j++) job.g.children[j].visible = true; job.shownN = sh; if (job.n <= 30 || sh % 3 === 0) SND.tick(sh / Math.max(1, job.n)); }
       if (job.k >= job.dur + 0.12) {
         const J = job; job = null;
-        if (J.res === 'land') { SND.thunk(); emit(DU, gap.x0 + gap.w, 0.1, 0.5, 18, 2, 1); emit(GL, gap.x0 + gap.w / 2, 0.4, 0.5, 40, 3, 3);
+        if (J.look) { if (J.res === 'short') showHollow(J.x0 + J.n * J.u, Math.round((J.need - J.n * J.u) / J.u), J.u, j => J.colour(J.n + j) === RED ? GOLD : J.colour(J.n + j));
+          else if (J.res === 'long') showExtra(J.x0 + J.need, Math.round((J.n * J.u - J.need) / J.u), J.u); SND.thunk(); J.onDone(J.res); }
+        else if (J.res === 'land') { SND.thunk(); emit(DU, gap.x0 + gap.w, 0.1, 0.5, 18, 2, 1); emit(GL, gap.x0 + gap.w / 2, 0.4, 0.5, 40, 3, 3);
           bridges.push(J.g); if (gap.stubG) bridges.push(gap.stubG); railsFor(J.g, J.x0, J.n * J.u); hang([J.g, gap.stubG], gap.x0, gap.w);
           hitStop = 0.09; shake = 0.28; hop = 0.6; J.onDone('land'); }
         else if (J.res === 'short') { const miss = Math.round((J.need - J.n * J.u) / J.u); showHollow(J.x0 + J.n * J.u, miss, J.u, j => J.colour(J.n + j) === RED ? GOLD : J.colour(J.n + j)); fallJob = { g: J.g, k: 0 }; SND.fall(); oops = 1.7; shake = 0.12; J.onDone('short'); }
@@ -513,7 +517,7 @@ export async function createSky(canvas) {
   requestAnimationFrame(loop);
   const proj = new THREE.Vector3();
   return {
-    shot, newGap, build, fix, cross,
+    shot, newGap, build, fix, cross, look: (v, r, cb) => build(v, r, cb, true),
     reset() { walk = null; job = null; fallJob = null; startRoad();   /* a new road: the old road's walk or beam never lands on it (G6) */ stormOn = false; stormD = 9; dusk = 0; gust = 0; rainbow.material.opacity = 0; walkers.forEach(w => scene.remove(w.o)); walkers.length = 0; crystal.visible = false; while (hollow.children.length) hollow.remove(hollow.children[0]); },
     gap() { return gap && { w: gap.w, kind: gap.kind, whole: gap.whole, stub: gap.stub }; },
     set band(v) { band = v; if (shotKind === 'gap' || shotKind === 'cross') shot(shotKind); }, get band() { return band; },
