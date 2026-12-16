@@ -3,15 +3,40 @@
  "reviewer": "independent (did not build it): session_019CjfB7FC4t9sERLeSCE38f, seat 2G",
  "date": "2026-12-16",
  "kind": "game",
- "files": ["v2/app/games/switch-yard/bank.js", "v2/app/games/switch-yard/game.js", "v2/tests/switch-yard.js"],
+ "files": [
+  "v2/app/games/switch-yard/bank.js",
+  "v2/app/games/switch-yard/game.js",
+  "v2/tests/switch-yard.js"
+ ],
  "verdict": "Pass for W17, IS2, Y3, AG4; HH2 Needs work for one false why (no wrong car)",
- "scores": {"look": 4, "correctness": 4, "excitement": 4, "fun": 4, "feel": 4},
+ "scores": {
+  "look": 4,
+  "correctness": 4,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4
+ },
  "lines": {
-  "W17": {"verdict": "Pass", "note": "20 cars right: every key is the plain verb after will, every decoy has -s or -ed."},
-  "IS2": {"verdict": "Pass", "note": "20 cars right: one/now is, more than one/now are, before was/were; 'now', 'yesterday', 'last night' decide every is/was pair; teeth, twins, two joined by and all plural."},
-  "HH2": {"verdict": "Needs work (one false why)", "note": "20 cars right. But the WHY on 'I _ a new pen.' says 'I always takes have.' and on 'You _ a kind smile.' 'You always takes have.', while the same line has 'Yesterday I _ fun.' = had. Say 'I takes have, not has.' and 'You takes have, not has.' (RULES 1: every rule taught is true)."},
-  "Y3": {"verdict": "Pass", "note": "20 cars right, 10 consonant + y (ies), 10 vowel + y (s); no names, no -ie words; the decoys are the real mistakes (bunnys, monkies)."},
-  "AG4": {"verdict": "Pass", "note": "20 cars right: one adds -s/-es/-ies, more than one, I, you, we, they and two joined by and take none, crew/family/team are one group."}
+  "W17": {
+   "verdict": "Pass",
+   "note": "20 cars right: every key is the plain verb after will, every decoy has -s or -ed."
+  },
+  "IS2": {
+   "verdict": "Pass",
+   "note": "20 cars right: one/now is, more than one/now are, before was/were; 'now', 'yesterday', 'last night' decide every is/was pair; teeth, twins, two joined by and all plural."
+  },
+  "HH2": {
+   "verdict": "Needs work (one false why)",
+   "note": "20 cars right. But the WHY on 'I _ a new pen.' says 'I always takes have.' and on 'You _ a kind smile.' 'You always takes have.', while the same line has 'Yesterday I _ fun.' = had. Say 'I takes have, not has.' and 'You takes have, not has.' (RULES 1: every rule taught is true)."
+  },
+  "Y3": {
+   "verdict": "Pass",
+   "note": "20 cars right, 10 consonant + y (ies), 10 vowel + y (s); no names, no -ie words; the decoys are the real mistakes (bunnys, monkies)."
+  },
+  "AG4": {
+   "verdict": "Pass",
+   "note": "20 cars right: one adds -s/-es/-ies, more than one, I, you, we, they and two joined by and take none, crew/family/team are one group."
+  }
  },
  "wrong": [],
  "checked": [
@@ -25,5 +50,13 @@
   "Small: the Y3 WHY lines are three sentences (about 20 words) after a miss; RULES 15 asks for one short line: 'Bunny: n, not a vowel. y to i, add es: bunnies.'",
   "Small: the test plays W17, Y3, AG4 at 390 but not IS2 and HH2; add them to the 390 loop (same op, so low risk)."
  ],
- "not_checked": ["Sound; a real Chromebook G6."]
+ "not_checked": [
+  "Sound; a real Chromebook G6."
+ ],
+ "rereview": {
+  "by": "2G (session_019CjfB7FC4t9sERLeSCE38f)",
+  "date": "2026-12-16",
+  "result": "Pass",
+  "notes": "HH2: no 'always' left; 'I takes have, not has.' / 'You takes have, not has.' are true beside the had cars. Y3: every why is one short line (7-9 words, one sentence). The 390 test list now has IS2 and HH2 (switch-yard.js line 120). Bank text read; the test run is 3G's (20 ok, 0 FAIL)."
+ }
 }
