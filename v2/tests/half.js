@@ -22,12 +22,12 @@ module.exports = async function (browser) {
   Object.keys(MAP).forEach(k => { const h = MAP[k], B = bank(h.game);
     if (!fs.existsSync(path.join(APP, k + '.html'))) bad.push(k + ': no lesson page');
     else if (!/games\/half\.js|stage\/pv\.js/.test(fs.readFileSync(path.join(APP, k + '.html'), 'utf8'))) bad.push(k + ': the lesson page loads neither games/half.js nor the stage (stage/pv.js loads it)');
-    if (!B) bad.push(k + ': no game ' + h.game); else if (!B.levels.some(l => l.skill === h.skill)) bad.push(k + ': ' + h.game + ' has no level for ' + h.skill); });
+    if (!B) bad.push(k + ': no game ' + h.game); else if (!(B.every || B.levels).some(l => l.skill === h.skill)) bad.push(k + ': ' + h.game + ' has no level for ' + h.skill); });
   /* THE GAME HALF (seat BLEND): a rung whose lesson is BUILT (stage/plan.js, from program.json) must be in HALF.map, so that lesson
      opens the real game and not "Coming soon". A rung whose lesson is not built yet waits for it (listed, not a fail). */
   const pw = {}; new Function('window', fs.readFileSync(path.join(APP, 'stage', 'plan.js'), 'utf8'))(pw); const PLAN = pw.HALF_PLAN || {}, waiting = [];
   Object.keys(banks).forEach(g => { const have = new Set(Object.values(MAP).filter(h => h.game === g).map(h => h.skill));
-    banks[g].levels.forEach(l => { if (have.has(l.skill)) return;
+    (banks[g].every || banks[g].levels).forEach(l => { if (have.has(l.skill)) return;
       const built = Object.keys(PLAN).filter(k => PLAN[k].game === g && PLAN[k].skill === l.skill);
       if (built.length && !(GAMES[g] && GAMES[g].back === false)) bad.push(g + ' ' + l.id + ': its rung ' + l.skill + ' is ready and its lesson ' + built[0] + ' is built, but HALF.map does not name it');
       else waiting.push(g + ' ' + l.id); }); });
@@ -99,7 +99,7 @@ module.exports = async function (browser) {
   /* THE GAME HALF placeholder (seat BLEND): a lesson whose game level is not ready (it does not load games/half.js itself: the stage does)
      shows the game's name and picture and "Coming soon" after a passed SHOW ME, and Finish still ends with stars; a lesson that is the
      whole job ("none" in the map) goes straight to Finish. */
-  for (const [soon, want] of [['g4-words/ws3', 'Snowline'], ['g2-math/add1', 'The Builders’ Yard'], ['g2-math/num1', '']]) {
+  for (const [soon, want] of [['g5-words/ws3', 'Snowline'], ['g2-math/add1', 'The Builders’ Yard'], ['g2-math/num1', '']]) {
     try {
       const p2 = await ctx.newPage(), e2 = []; p2.on('pageerror', e => e2.push(e.message));
       await p2.goto('http://v2.test/' + soon + '.html'); await p2.waitForFunction(() => window.PV && window.HALF && window.HALF_PLAN && document.querySelector('#next'), null, { timeout: 30000 });

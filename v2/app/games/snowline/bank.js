@@ -98,11 +98,18 @@ function gates(d) { var k = AT[d[0]]; if (k == null) return []; if (FIXED[d[0]])
 /* THE LEVEL LIST (launch seat 1G, 2026-12-16): the Word Study map first, one level per unit in unit order (ws-bank.js, made from the lessons
    by mk-ws.js), on slopes 1-8; 1.0's Grade 3 sound rungs (G3, slopes 9-12) wait, unplayed, until her Grade 3 Word Study units are mapped. 1.0's Grade 2 rung levels
    (slopes 1-8 of RAW) are replaced by the Word Study units, which teach the same sounds in Mrs. Khaver's order. */
-var WS = (window.SNOW_WS || []).map(function (w) { return { id: w.id, ch: w.ch, kind: 'mix', skill: w.skill, name: w.name, lesson: w.lesson, rule: w.rule, sortSay: w.sortSay, example: w.example, items: w.items }; });
+/* THE MOUNTAIN: one per level of the Word Study books (Level 2, Level 4). A lesson's handoff names it (?skill=WS.G4.U03); ?m=4 also; else the last one he skied. */
+var MT = 2; try { var qs = new URLSearchParams(location.search), sk = /^WS\.G(\d)\./.exec(qs.get('skill') || ''), lvq = /^G(\d)U\d+$/.exec(qs.get('lv') || '');
+  MT = +(sk && sk[1]) || +(lvq && lvq[1]) || +qs.get('m') || (/^WS\d+$/.test(qs.get('lv') || '') ? 2 : +localStorage.getItem('snowline-mtn')) || 2; } catch (e) { MT = 2; }
+if (!(window.SNOW_WS || []).some(function (w) { return (w.g || 2) === MT; })) MT = 2;
+try { localStorage.setItem('snowline-mtn', String(MT)); } catch (e) {}
+var WS = (window.SNOW_WS || []).filter(function (w) { return (w.g || 2) === MT; }).map(function (w) { return { id: w.id, ch: w.ch, kind: 'mix', skill: w.skill, name: w.name, lesson: w.lesson, rule: w.rule, sortSay: w.sortSay, example: w.example, items: w.items }; });
 var G3 = RAW.filter(function (r) { return +r[1].slice(1) >= 9; }).map(function (r) { return { id: r[0], ch: r[1], kind: r[2], skill: r[3], name: r[4], items: items(r) }; });
 var LV = WS.map(function (l, i) { l.n = i; return l; });   /* G3 is kept for when her Grade 3 units are mapped; a level with no lesson is not played (launch prompt: one level per skill of the map) */
 var BY = {}; LV.forEach(function (l) { BY[l.id] = l; });
 window.SNOWBANK = {
+  mountain: MT,
+  every: (window.SNOW_WS || []).map(function (w) { return { id: w.id, skill: w.skill, lesson: w.lesson }; }),   /* every mountain's levels (for the handoff test; play uses levels) */
   levels: LV, chapters: CH.map(function (c) { return { id: c[0], name: c[1], levels: LV.filter(function (l) { return l.ch === c[0]; }).map(function (l) { return l.id; }) }; }).filter(function (c) { return c.levels.length; }),   /* a slope with no unit built yet is not shown */
   level: function (id) { return BY[id] || null; },
   /* what the screen may show: the item WITHOUT its key (the gates are given in a fixed or shuffled order, never right-first) */
