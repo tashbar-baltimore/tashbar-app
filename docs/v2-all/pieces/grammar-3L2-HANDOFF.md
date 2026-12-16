@@ -11,9 +11,9 @@ Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all
   - program.json `lesson` + `game` lines for the five codes; mk.py run.
 
 ## Next (exact)
-1. **Review GRAM-G3-A came back** (`docs/v2-gallery/reviews/grammar-g3-a.json`, 3L3): g3-1 and g3-3 Pass; g3-2, g3-4, g3-5 Needs work, no wrong answers. Every point fixed; MISTAKES 32 added. **Waits on re-review GRAM-G3-A-FIX.**
-2. While it waits: review any batch another seat adds to the queue (oldest first, never my own).
-3. After the review passes: batch 2 (plan below), then CHANGES.md two lines (PROMPT-V4 section 6).
+1. GRAM-G3-A **passed** re-review (2L0, `docs/v2-gallery/reviews/grammar-g3-a-fix-2l0.json`): all five MEET THE RULES. Its small notes are done (g3-5 says "The end marks are hidden."; "Oh no, we made a huge mess").
+2. **Build batch 2 (g3-6 .. g3-10, plan below), barn story.** Then review queue line GRAM-G3-B.
+3. Done reviews by this seat: GRAM-G2-B-FIX (`grammar-g2-b-fix-3l2.json`), L1-MATH-A (`g1-math-a-3l2.json`).
 
 ## Batch 2 plan (rules checked before building; story: the barn visit, g1-barn pages)
 - g3-6 MECH.L03.02 punctuating commands and exclamations. Rule: a calm command ends with a period; a strong command can end with !

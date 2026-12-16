@@ -793,12 +793,16 @@
      },
      {
       "skill": "Fill in the tens and ones",
-      "lesson": "",
+      "lesson": "/g1-math/tens3.html",
+      "code": "MATH.PV.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Two-digit numbers in expanded form (40 + 7)",
-      "lesson": "",
+      "lesson": "/g1-math/tens4.html",
+      "code": "MATH.PV.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
