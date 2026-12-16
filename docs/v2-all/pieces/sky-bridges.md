@@ -24,7 +24,22 @@ with rock undersides, painted cumulus and a cloud sea, snowy peaks, windmills, w
 market island), the beam as real lacquered planks. Not yet: the painted storm and the walking villagers ordered for 1.0 (orders 10-12)
 have not come back; the storm is the library's painted clouds darkened, the villagers the shared models.
 
-## Part two of every core skill (G00): coverage
+## Seat 2G2 (LAUNCH-PROMPT.md): the levels follow the Math facts map (session_0185JPkwjujQZgcuURgNaXNs, 2026-12-16)
+30 levels, 1,471 facts, in the map's order, each named by the map's skill code (program.json rows carry `code` and `game`):
+C1 Count on and back (L02.03) · A2 Doubles, A4 Near doubles (L02.04) · A3 Make 10 (L02.05) · A1, A5, A6 (L02.01) · A7 Missing piece (L02.06) ·
+S1, S2 Take away (L02.02) · FX Fact flash (L03.03) · M1-M3 (L04.04) · MQ Square facts (L04.11, new) · M4 Times 4, M5 Times 3 (her order,
+4 before 3), M6 (L04.05) · M7-M9 (L04.06) · MX (L04.01) · D1 Divide by 1, 2, 5 and 10 (L04.12, now with 1) · D9 Divide by 9 (L04.13, new) ·
+D2 All dividing (L04.02) · MT Times tens (L04.08, new: a plank is a ten, so 3 × 40 is 12 planks in 3 groups of 4) · chapter 7 The Far Ridge,
+Grade 4: M11 Times 11, M12 Times 12, MZ Every fact to 12 × 12, DZ Divide to 12 (L05.12, new).
+Each new level has its own strategy line and its own example (count on/back; a square, break it apart; times 11 = times 10 plus one group;
+times 12 = times 10 plus 2 groups; times tens = the small fact, then the 0; divide by 9 = 9 times what?). The answer rule is still 1.0's.
+- **For the lesson seat (2L):** the times-tens level MT exists in the Sky Bridges (the map row said "Builders' Yard, level to come": no
+  second one is needed). When `g3-math/times5.html` loads `../games/half.js`, add its HALF.map line:
+  `'g3-math/times5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.08', does: 'times tens' }`. The same for the
+  square facts, divide-by lessons and the Grade 4 facts lesson when they are built (codes L04.11, L04.12, L04.13, L05.12).
+- **Not yet a level:** L04.07 share or make groups (div1), L03.12 Grade 2 equal groups x2, x5, x10, L05.04 times as many, L05.11 factors.
+
+## Part two of every core skill (G00): coverage (before seat 2G2)
 | Skill (rung) | Levels | Its 2.0 lesson |
 |---|---|---|
 | MATH.OPS.L02.04 doubles and near doubles | A2 Doubles, A4 Near doubles | not built in 2.0 yet |
