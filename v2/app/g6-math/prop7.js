@@ -38,7 +38,7 @@
     split: function () { var b = R(3, 9), a = R(2, 9) * 10 + R(1, 9); return { kind: 'area', a: a, b: b, n: a * b, say: 'Split ' + a + '. Work out ' + b + ' × ' + a + '.', short: b + ' × ' + a,
         why: b + ' × ' + Math.floor(a / 10) * 10 + ' = ' + b * Math.floor(a / 10) * 10 + '. ' + b + ' × ' + a % 10 + ' = ' + b * (a % 10) + '. Add: <b>' + a * b + '</b>.' }; },
     /* which two first? the pair that makes 10 or 100 */
-    friendly: function () { var k = R(0, 2), p = [[25, 4], [5, 2], [50, 2]][k], m = R(3, 9) + (k === 1 ? 10 : 0), f = p[0] * p[1]; while (m === 5) m = R(3, 9);   /* 5 × 2 = 10 would be a second easy pair (MISTAKES 3) */
+    friendly: function () { var k = R(0, 2), p = [[25, 4], [5, 2], [125, 8]][k], m = (k === 1 ? [13, 17, 19] : [3, 7, 9])[R(0, 2)], f = p[0] * p[1];   /* m odd, never 5 or 15: no other pair makes a round number (MISTAKES 3) */
       return G4.shuf({ kind: 'pick', say: 'Which two do you multiply first?', show: B(p[0] + ' × ' + m + ' × ' + p[1]), opts: [p[0] + ' × ' + p[1], p[0] + ' × ' + m, m + ' × ' + p[1]], right: 0, n: p[0] + ' × ' + p[1], short: p[0] + ' × ' + m + ' × ' + p[1],
         why: p[0] + ' × ' + p[1] + ' = ' + f + ', an easy number. Then ' + f + ' × ' + m + ' = <b>' + f * m + '</b>.' }); },
     /* the share backwards: one × for both parts */

@@ -16,7 +16,7 @@
   var I = {
     /* a power is repeated multiplying: which one is 3⁴? (the other two are 3 × 4 and 4³, each right for its own power) */
     rep: function () { var b = R(2, 6), e = R(3, 5); while (e === b || (b === 2 && e === 4)) e = R(3, 5);   /* 2⁴ = 4² = 16: never offer both (MISTAKES 3) */
-      return G4.shuf({ kind: 'pick', say: 'Which one is ' + sup(b, e) + '?', show: B(sup(b, e)), opts: [times(b, e), b + ' × ' + e, times(e, b)], right: 0, n: times(b, e), short: sup(b, e),
+      return G4.shuf({ kind: 'pick', say: 'Which one is ' + sup(b, e) + '?', show: B(sup(b, e)), opts: [times(b, e), b + ' × ' + e, b > e ? times(e, b) : times(b, e + 1)], right: 0,   /* a wrong choice as long as the right one */ n: times(b, e), short: sup(b, e),
         why: 'The small ' + e + ' says how many ' + b + 's to multiply: <b>' + times(b, e) + '</b>. Not ' + b + ' × ' + e + '.' }); },
     /* the value of a power, one factor at a time */
     val: function () { var e = R(2, 4), b = e === 4 ? R(2, 5) : e === 3 ? R(2, 9) : R(3, 12), n = Math.pow(b, e), run = [b], k;
@@ -25,7 +25,7 @@
     /* powers of ten: the exponent counts the zeros (both ways) */
     ten: function () { var e = R(2, 6), n = Math.pow(10, e);
       if (R(0, 1)) return { kind: 'pad', n: n, max: 7, say: 'What is ' + sup(10, e) + '?', show: B(sup(10, e) + ' = <span style="color:#e0452b">?</span>'), short: sup(10, e),
-        why: e + ' tens multiplied: 1 and <b>' + e + '</b> zeros. ' + sup(10, e) + ' = <b>' + PV.fmt(n) + '</b>.' };
+        why: times(10, e) + ' = <b>' + PV.fmt(n) + '</b>. ' + sup(10, e) + ' is 1 and <b>' + e + '</b> zeros.' };
       var f = e === 5 ? 4 : 5;
       return G4.shuf({ kind: 'pick', say: 'Write ' + PV.fmt(n) + ' as a power of 10.', show: B(PV.fmt(n)), opts: [sup(10, e), sup(e, 10), sup(10, f)], right: 0, n: '10^' + e, short: PV.fmt(n),
         why: PV.fmt(n) + ' has <b>' + e + '</b> zeros: ' + sup(10, e) + '. (' + sup(e, 10) + ' is ' + e + ' times itself 10 times.)' }); },

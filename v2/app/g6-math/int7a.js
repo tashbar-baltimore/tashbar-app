@@ -90,17 +90,17 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five quiz rounds: the score below zero and back (hops on the line, then the keypad) */
   var ROUND = [
-    ['Round 1: a wrong answer. Lose 4.', 0, -4],
-    ['Round 2: a right answer. Win 7.', -4, 7],
-    ['Round 3: two wrong. Lose 9.', 3, -9],
-    ['Round 4: the judge takes back a loss of 2.', -6, -2, 'sub'],
-    ['Round 5: the last question. Win 10.', -4, 10, 'pad']
+    ['Round 1: a wrong answer. Lose 5.', 0, -5],
+    ['Round 2: wrong again. Lose 5.', -5, -5],
+    ['Round 3: a right answer. Win 5.', -10, 5],
+    ['Round 4: the judge takes back a loss of 5.', -5, -5, 'sub'],
+    ['Round 5: three right. Win 15.', 0, 15, 'pad']
   ], ri = 0;
   S.push({ id: 'big', sec: 'build', label: 'The score board', run: function bigRun(sc) {
     var o = ROUND[ri], s = o[3] === 'sub' ? o[1] - o[2] : o[1] + o[2], hd = G4.bigHead(PIC.scene, PIC.alt, 'Five quiz rounds. Keep the score.'); window.__big = { ask: true }; STAGE.item();
     var story = '<div class="tstory">Score: <b>' + sg(o[1]) + '</b>. ' + o[0] + '</div>', it;
-    if (o[3] === 'sub') it = { kind: 'pad', n: s, max: 3, neg: true, say: 'Take away a loss. What is the score?', show: story + B(sg(o[1]) + ' − ' + p(o[2]) + ' = ' + Q), short: 'round 4', why: 'Taking away a loss of 2 adds 2: ' + sg(o[1]) + ' + 2 = <b>' + sg(s) + '</b>.' };
-    else if (o[3] === 'pad') it = { kind: 'pad', n: s, max: 3, neg: true, say: 'What is the final score?', show: story + B(sg(o[1]) + ' + ' + o[2] + ' = ' + Q), short: 'round 5', why: sg(o[1]) + ' + 10 = <b>' + s + '</b>. Above zero again!' };
+    if (o[3] === 'sub') it = { kind: 'pad', n: s, max: 3, neg: true, say: 'Take away a loss. What is the score?', show: story + B(sg(o[1]) + ' − ' + p(o[2]) + ' = ' + Q), short: 'round 4', why: 'Taking away a loss of 5 adds 5: ' + sg(o[1]) + ' + 5 = <b>' + sg(s) + '</b>.' };
+    else if (o[3] === 'pad') it = { kind: 'pad', n: s, max: 3, neg: true, say: 'What is the final score?', show: story + B(sg(o[1]) + ' + ' + o[2] + ' = ' + Q), short: 'round 5', why: sg(o[1]) + ' + ' + o[2] + ' = <b>' + s + '</b>. Above zero again!' };
     else it = { kind: 'nline', neg: true, from: o[1], by: o[2], n: s, say: 'Hop the score ' + (o[2] > 0 ? 'up ' + o[2] : 'down ' + -o[2]) + '.', show: story, short: 'round ' + (ri + 1), why: sg(o[1]) + ' + ' + p(o[2]) + ' = <b>' + sg(s) + '</b>.' };
     it.pay = 'Score ' + sg(s) + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: 'Round ' + (ri + 1), slip: 'score ' + sg(s) }); ri++; if (ri < ROUND.length) bigRun(sc); else PV.go(); }, hd);

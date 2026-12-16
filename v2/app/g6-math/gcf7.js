@@ -41,7 +41,9 @@
       return { kind: 'pad', n: l, max: 3, say: 'What is the LCM of ' + a + ' and ' + b + '?', show: B('LCM of ' + a + ' and ' + b + ' = <span style="color:#e0452b">?</span>'), short: 'LCM ' + a + ', ' + b,
         why: 'Count by ' + big + 's: ' + mults(big, l / big).join(', ') + '. The first one ' + sm + ' goes into: <b>' + l + '</b>.' }; } },
     /* a story: does it need the GCF or the LCM? */
-    which: function () { var k = R(0, 1);
+    which: function () { var k = R(0, 2);
+      if (k === 2) { var r = R(3, 9), c = R(4, 12); return shuf({ kind: 'pick', say: 'Which one do you need?', show: '<div class="tstory">' + r + ' rows of chairs. ' + c + ' chairs in every row. How many chairs in all?</div>',
+        opts: ['Multiply them', 'The GCF', 'The LCM'], right: 0, n: 'multiply', short: 'chairs ' + r + ', ' + c, why: 'Equal rows: just multiply. ' + r + ' × ' + c + ' = <b>' + r * c + '</b>. No GCF or LCM needed.' }); }
       if (k === 0) { var p = gpair(); return shuf({ kind: 'pick', say: 'Which one do you need?', show: '<div class="tstory">' + p[0] + ' donuts and ' + p[1] + ' latkes. Make the most bags. Every bag the same. Nothing left over.</div>',
         opts: ['The GCF', 'The LCM', 'Multiply them'], right: 0, n: 'GCF', short: 'bags ' + p[0] + ', ' + p[1], why: 'Split both into the same groups: a factor of both. The most bags: the <b>GCF</b>, ' + p[2] + '.' }); }
       var a = [4, 6, 8][R(0, 2)], b = a === 6 ? [4, 8, 9][R(0, 2)] : [6, 10, 12].filter(function (x) { return x % a; })[0];

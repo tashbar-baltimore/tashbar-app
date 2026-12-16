@@ -1,12 +1,12 @@
 /* v2/app/g6-math/int7b.js: Level 6 Math, multiply and divide integers (MATH.NUM.L08.02 on the map; 7.NS.A.2).
    I can multiply and divide integers. Builds on g6-math int7a (add and subtract integers).
-   Story: the Chanukah quiz again: every miss costs 5 points, the judge takes misses back, and the cold falls hour by hour.
+   Story: a frosty morning: the boys watch the thermometer fall hour by hour, and look back to how warm it was.
    The sign is seen, not told: a pattern table (3 × −2, 2 × −2, 1 × −2, 0 × −2, −1 × −2) climbs by 2 past zero.
    Kinds: pick (the sign first: positive, negative or zero; each is right somewhere), pad with a minus key, expr with a negative inside, who.
-   Mistake met head-on: −3 × −4 = −12. Big moment: five quiz-board changes, the last one worked out in the expression player. */
+   Mistake met head-on: −3 × −4 = −12. Big moment: five changes on the thermometer, the last one worked out in the expression player. */
 (function () {
   var R = PV.rnd, B = G4.big, X = PV.X, sg = PV.signed;
-  var PIC = { scene: '/pics/lang-use7-rain-hall.webp', alt: 'Boys set up chairs at a yeshiva Chanukah sefarim sale, with tables of sefarim and a lit menorah',
+  var PIC = { scene: '/pics/core-math-num0701-today.webp', alt: 'Teenage boys and their rebbe in coats look at an outdoor thermometer on a frosty morning',
     avrumi: '/pics/core-c45-cast-avrumi.webp', binyamin: '/pics/core-c45-cast-binyamin.webp', yehuda: '/pics/core-c45-cast-yehuda.webp', dovid: '/pics/core-c45-cast-dovid.webp' };
   var Q = '<span style="color:#e0452b">?</span>';
   var p = function (n) { return n < 0 ? '(' + sg(n) + ')' : String(n); };
@@ -33,8 +33,8 @@
     story: function () { var k = R(0, 2), d = R(2, 5), h = R(2, 6);
       if (k === 0) return { kind: 'pad', n: -d * h, max: 3, neg: true, say: 'What is the change in all?', show: '<div class="tstory">It gets ' + d + '° colder each hour for ' + h + ' hours.</div>' + B(h + ' × ' + p(-d) + ' = ' + Q), short: h + ' × ' + p(-d),
         why: h + ' drops of ' + d + '°: ' + h + ' × ' + p(-d) + ' = <b>' + sg(-d * h) + '°</b>.' };
-      if (k === 1) return { kind: 'pad', n: -5 * h, max: 3, neg: true, say: 'What is the change in all?', show: '<div class="tstory">Each miss costs 5 points. The team missed ' + h + '.</div>' + B(h + ' × ' + p(-5) + ' = ' + Q), short: h + ' misses',
-        why: h + ' × ' + p(-5) + ' = <b>' + sg(-5 * h) + '</b> points.' };
+      if (k === 1) return { kind: 'pad', n: -5 * h, max: 3, neg: true, say: 'What is the change in all?', show: '<div class="tstory">It drops 5° each hour. It drops for ' + h + ' hours.</div>' + B(h + ' × ' + p(-5) + ' = ' + Q), short: h + ' hours of ' + p(-5),
+        why: h + ' × ' + p(-5) + ' = <b>' + sg(-5 * h) + '°</b>.' };
       return { kind: 'pad', n: -d, max: 2, neg: true, say: 'What was the change each hour?', show: '<div class="tstory">It got ' + d * h + '° colder in ' + h + ' hours, the same each hour.</div>' + B(sg(-d * h) + ' ÷ ' + h + ' = ' + Q), short: sg(-d * h) + ' ÷ ' + h,
         why: sg(-d * h) + ' ÷ ' + h + ' = <b>' + sg(-d) + '°</b> each hour.' }; }
   };
@@ -45,12 +45,12 @@
   ];
   var checkSet = function () { return [I.sign(), I.mul(), I.pattern(), I.div(), I.story(), I.mul()]; };
   var S = [], box = { stars: 1 };
-  S.push({ id: 'hook', sec: 'warm', label: 'Misses add up', run: function (sc) {
-    PV.show(sc, STAGE.say('The quiz gets <em>harder</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Each miss costs 5 points.</p><p>Shmuli\'s team misses 3 in a row.</p><p>How much did they lose?</p></div></div>');
+  S.push({ id: 'hook', sec: 'warm', label: 'It gets colder', run: function (sc) {
+    PV.show(sc, STAGE.say('It gets <em>colder</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
+      '<p>It drops 5° each hour.</p><p>It drops for 3 hours.</p><p>How much did it change?</p></div></div>');
     PV.next('Let\'s see');
   } });
-  S.push({ id: 'hookb', sec: 'warm', label: 'Misses add up', run: function (sc) {
+  S.push({ id: 'hookb', sec: 'warm', label: 'It gets colder', run: function (sc) {
     PV.ask(sc, { kind: 'pick', keep: true, say: 'What is the change in all?', show: B(sg(-5) + ' + ' + p(-5) + ' + ' + p(-5)), opts: ['15', sg(-15), sg(-8)], right: 1, n: sg(-15),
       why: 'Three drops of 5: ' + sg(-15) + '. That is 3 × ' + p(-5) + ' = <b>' + sg(-15) + '</b>.', pay: sg(-15) + '!' }, 'learn', PV.go);
   } });
@@ -87,19 +87,19 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Same or different signs?', true]; PV.ask(sc, I.sign(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Think: what times it?', true]; PV.ask(sc, I.div(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* five changes on the quiz board; each miss is −5 */
+  /* five changes on the thermometer */
   var BIG = [
-    function () { return { kind: 'pad', n: -20, max: 3, neg: true, say: 'How many points did they lose?', show: '<div class="tstory">Team A missed 4. Each miss is ' + sg(-5) + '.</div>' + B('4 × ' + p(-5) + ' = ' + Q), short: 'team A', why: '4 × ' + p(-5) + ' = <b>' + sg(-20) + '</b>.' }; },
-    function () { return { kind: 'pad', n: 10, max: 3, neg: true, say: 'The judge takes back 2 misses.', show: '<div class="tstory">Taking away 2 misses of ' + sg(-5) + '.</div>' + B(sg(-2) + ' × ' + p(-5) + ' = ' + Q), short: 'take back', why: 'Same signs: positive. <b>+10</b>: taking away a loss is a gain.' }; },
-    function () { return { kind: 'pad', n: -4, max: 2, neg: true, say: 'How much did each miss cost?', show: '<div class="tstory">Team B lost 24 points in 6 misses.</div>' + B(sg(-24) + ' ÷ 6 = ' + Q), short: 'team B', why: '6 × ' + p(-4) + ' = ' + sg(-24) + '. <b>' + sg(-4) + '</b> a miss.' }; },
-    function () { return { kind: 'pad', n: 6, max: 2, neg: true, say: 'How many misses?', show: '<div class="tstory">Team C is at ' + sg(-30) + '. Each miss was ' + sg(-5) + '.</div>' + B(sg(-30) + ' ÷ ' + p(-5) + ' = ' + Q), short: 'team C', why: 'Same signs: positive. <b>6</b> misses.' }; },
-    function () { return { kind: 'expr', t: X('+', X('×', 3, -5), X('×', 2, 5)), n: -5, neg: true, say: 'Team D: 3 misses, 2 right. Work it out.', show: '<div class="tstory">Each miss is ' + sg(-5) + '. Each right answer is +5.</div>', short: 'team D',
+    function () { return { kind: 'pad', n: -20, max: 3, neg: true, say: 'What is the change in all?', show: '<div class="tstory">It drops 5° each hour for 4 hours.</div>' + B('4 × ' + p(-5) + ' = ' + Q), short: '4 hours', why: '4 × ' + p(-5) + ' = <b>' + sg(-20) + '</b>.' }; },
+    function () { return { kind: 'pad', n: 10, max: 3, neg: true, say: 'Look back 2 hours. How much warmer was it?', show: '<div class="tstory">It drops 5° each hour. Go back 2 hours.</div>' + B(sg(-2) + ' × ' + p(-5) + ' = ' + Q), short: 'look back', why: 'Same signs: positive. <b>+10</b>: 2 hours ago it was 10° warmer.' }; },
+    function () { return { kind: 'pad', n: -4, max: 2, neg: true, say: 'How much did it drop each hour?', show: '<div class="tstory">It dropped 24° in 6 hours, the same each hour.</div>' + B(sg(-24) + ' ÷ 6 = ' + Q), short: '24 in 6', why: '6 × ' + p(-4) + ' = ' + sg(-24) + '. <b>' + sg(-4) + '°</b> each hour.' }; },
+    function () { return { kind: 'pad', n: 6, max: 2, neg: true, say: 'How many hours?', show: '<div class="tstory">It dropped 30°. It dropped 5° each hour.</div>' + B(sg(-30) + ' ÷ ' + p(-5) + ' = ' + Q), short: '30 by 5s', why: 'Same signs: positive. <b>6</b> hours.' }; },
+    function () { return { kind: 'expr', t: X('+', X('×', 3, -5), X('×', 2, 5)), n: -5, neg: true, say: 'Down 3 hours, then up 2. Work it out.', show: '<div class="tstory">It drops 5° an hour for 3 hours. Then it warms 5° an hour for 2 hours.</div>', short: 'down, then up',
       why: '3 × ' + p(-5) + ' = ' + sg(-15) + '. 2 × 5 = 10. ' + sg(-15) + ' + 10 = <b>' + sg(-5) + '</b>.' }; }
   ], bi = 0;
-  S.push({ id: 'big', sec: 'build', label: 'The quiz board', run: function bigRun(sc) {
-    var hd = G4.bigHead(PIC.scene, PIC.alt, 'Five changes on the quiz board.'); window.__big = { ask: true }; STAGE.item();
+  S.push({ id: 'big', sec: 'build', label: 'The thermometer', run: function bigRun(sc) {
+    var hd = G4.bigHead(PIC.scene, PIC.alt, 'Five changes on the thermometer.'); window.__big = { ask: true }; STAGE.item();
     var it = BIG[bi](); it.pay = sg(it.n) + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: ['Team A', 'Take back', 'Team B', 'Team C', 'Team D'][bi], slip: sg(it.n) }); bi++; if (bi < BIG.length) bigRun(sc); else PV.go(); }, hd);
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: ['4 hours', 'Look back', 'Each hour', 'How many hours', 'Down, then up'][bi], slip: sg(it.n) }); bi++; if (bi < BIG.length) bigRun(sc); else PV.go(); }, hd);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', sg(-3) + ' × ' + p(-4) + ' = ' + sg(-12) + ' ?'),
@@ -118,6 +118,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Same signs: <em>plus</em>. Different: <em>minus</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your quiz board', home: 'Make up a quiz for your family: +3 for right, −2 for wrong. Keep the score.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-int7b', skill: 'I can multiply and divide integers.', builds: 'Adding and subtracting integers', grower: { label: 'Quiz points', slots: 40 }, screens: S }); });
+  G4.done(S, { say: 'Same signs: <em>plus</em>. Different: <em>minus</em>.', pic: PIC.scene, alt: PIC.alt, title: 'Your thermometer', home: 'Check the outside temperature 3 mornings. Write each change with its sign.' }, box);
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g6-int7b', skill: 'I can multiply and divide integers.', builds: 'Adding and subtracting integers', grower: { label: 'Degrees', slots: 40 }, screens: S }); });
 })();

@@ -1911,7 +1911,7 @@
       "plan": "/g6-math/exp7.html",
       "game": "The Sky Bridges, level X7",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 1 (2L), waits review"
+      "status": "built: Level 6 batch 1 (2L), fixed after review, waits re-review"
      },
      {
       "skill": "Properties of numbers",
@@ -1921,7 +1921,7 @@
       "plan": "/g6-math/prop7.html",
       "game": "The Sky Bridges, level P7",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 1 (2L), waits review"
+      "status": "built: Level 6 batch 1 (2L), fixed after review, waits re-review"
      },
      {
       "skill": "Multiply and divide decimals",
@@ -1941,7 +1941,7 @@
       "plan": "/g6-math/gcf7.html",
       "game": "The Builders' Yard (level to come)",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 1 (2L), waits review"
+      "status": "built: Level 6 batch 1 (2L), fixed after review, waits re-review"
      },
      {
       "skill": "Fractions, decimals and percents",
@@ -1971,7 +1971,7 @@
       "plan": "/g6-math/int7a.html",
       "game": "The Sky Bridges, level I7",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 1 (2L), waits review"
+      "status": "built: Level 6 batch 1 (2L), fixed after review, waits re-review"
      },
      {
       "skill": "Integers: multiply and divide",
@@ -1981,7 +1981,7 @@
       "plan": "/g6-math/int7b.html",
       "game": "The Sky Bridges, level I8",
       "family": "6. Level 6 math (seat 2L, HoS 2026-12-16)",
-      "status": "built: Level 6 batch 1 (2L), waits review"
+      "status": "built: Level 6 batch 1 (2L), fixed after review, waits re-review"
      },
      {
       "skill": "Write and evaluate expressions; square roots",
