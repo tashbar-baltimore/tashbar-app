@@ -18,9 +18,13 @@ def grade(page):
 
 # independent reviews: docs/v2-gallery/reviews/*.json, by id or in a "lessons" map
 REV = {}
-for f in glob.glob(os.path.join(REPO, 'docs/v2-gallery/reviews/*.json')):
-    try: d = json.load(open(f))
-    except Exception: continue
+def _rev_files():   # sorted; a re-review that lists "supersedes" (file names) is read after them, so it wins
+    out = []
+    for f in sorted(glob.glob(os.path.join(REPO, 'docs/v2-gallery/reviews/*.json'))):
+        try: out.append((f, json.load(open(f))))
+        except Exception: continue
+    return [x for x in out if not x[1].get('supersedes')] + [x for x in out if x[1].get('supersedes')]
+for f, d in _rev_files():
     items = d['lessons'].items() if isinstance(d.get('lessons'), dict) else [(d.get('id', ''), d)]
     for k, v in items:
         sc = [x for x in (v.get('scores') or {}).values() if isinstance(x, (int, float))]

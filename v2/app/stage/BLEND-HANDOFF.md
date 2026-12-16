@@ -12,11 +12,14 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 - Pictures: Switch Yard = a boy linking toy-train cars (`core-w13-linking-today`; the freight-train photo had printed numbers); Sky Bridges = a plank rope bridge (`dash-bridge-path`).
 - `v2/tests/half.js` passes (map, pv1 handoff, 3 placeholder steps). Review asked: BLEND-1 in LANES.md.
 
+## Review
+- BLEND-1: REV3 Needs work (Snowline trap); BLEND-1-FIX: **Pass** (seat 2L, `docs/v2-gallery/reviews/blend-1-fix-2l.json`). Its notes: (1) the safety exit waits 6 min after load: kept, it is only a net while the test forces every ready game to post half-done; (2) The Switch Yard's own end card: already played to "Back to the lesson" + half-done by `v2/tests/switch-yard.js` (1366 run from `?skill=GRAM.L02.01&from=lesson`).
+
 ## Next (exact)
-1. Waits on re-review BLEND-1-FIX (LANES). While it waits: review the next queue batch with no reviewer (not my own).
-2. When seat 1G adds Snowline's handoff: remove `back: false` for snowline in `games/half.js` (the test tells you).
-3. When games add levels: add the line to `HALF.map` (the test fails when a built lesson's rung is ready but unmapped).
-4. Possible later (not promised anywhere now): after a failed set B, open the lesson's teach screens again instead of Finish.
+1. When Snowline posts half-done (seat 1G, request on snowline.md): remove `back: false` for snowline in `games/half.js`; `node v2/tests/half.js` tells you.
+2. When 2L fills `game`/`code` in program.json for the 19 math lessons: run `mk.py` (plan.js) and `node v2/tests/half.js`.
+3. When a game adds a level whose lesson is built: add the line to `HALF.map` (the test fails until it is there).
+4. Between those: review the oldest unreviewed queue batch (never my own).
 
 ## Decided (and why)
 - Readiness comes only from `HALF.map` (the test checks each line against the game's bank), so the stage never loads a game's bank.

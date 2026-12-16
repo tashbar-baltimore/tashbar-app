@@ -32,7 +32,9 @@ The newest 1.0 Switch Yard was never merged to main. It lives on branch `claude/
 - Review gate: SW-1 waits. While it waits: review the oldest unreviewed batch in LANES.md I did not build (write `docs/v2-gallery/reviews/<batch>-3g.json`, notes on the builder's card), or AIM FOR work on this seat that does not add lines:
   1. (done) 1.0's platform goals and the Junction's twin cars; G6 random tapping in the test (30 s; G6=1 for 5 minutes);
   2. (done) MISTAKES.md pass on the new lines: "Most other nouns: add -s", "usually starts with the action word", S3 cars where the first word misleads;
-  3. when 3L builds grammar/g2-11 and g2-12 pages: add their half.js lines (LANG.GRAM.L03.03 and GRAM.L02.12).
+  3. (done 2026-12-16) 1.0's lines opened from the program's later grammar skills, no new lines: 25 codes of Levels 2-5 (action verbs, nouns, singular/plural, adjectives, tenses, irregular plurals and verbs, adverbs, abstract nouns) name a 1.0 line in program.json and SWBANK.rung() opens it (bank.js `also`); the test checks every program.json "line X" against rung();
+  4. reviewed SKY-2G2-FIX (Needs work, `docs/v2-gallery/reviews/sky-bridges-3g.json`);
+  5. when 3L builds grammar/g2-11 and g2-12 pages: add their half.js lines (LANG.GRAM.L03.03 and GRAM.L02.12).
 - When SW-1 comes back: fix every point, add new kinds of mistakes to MISTAKES.md.
 
 ## Decided (and why)
