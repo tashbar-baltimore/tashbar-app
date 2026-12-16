@@ -4,7 +4,7 @@
    one adds -ren (child, children), and some stay the same (sheep, fish, deer). These are learned by heart.
    Builds on: Lesson 8, plurals with -s and -es. Engine: gr-unit.js. Story: Shmuli's loose tooth. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find, Sp = GR.spell;
-var IR = ['Adds -s or -es', 'Changes (no -s)', 'Stays the same'];
+var IR = ['Adds -s or -es', 'It changes', 'Stays the same'];
 GRU({
   id: 'gr-g2-10', code: 'GRAM.L02.10',
   skill: 'I can spell plurals that change.',
@@ -16,7 +16,7 @@ GRU({
     lines: ['One <b>tooth</b>. Two... <b>tooths</b>? No!', 'We say two <b>teeth</b>.', 'Today: plurals that <b>change</b>.'] },
   hookb: P('One tooth, two ___?', '', ['tooths', 'teeth'], 1, 'tooth does not add -s. It changes: <b>teeth</b>.', { pay: 'Teeth!' }),
   warm: [
-    P('Add -s or -es?', '<b>dish</b>', ['-s', '-es'], 1, '<b>dish</b> ends in sh: <b>dishes</b>.'),
+    P('Add -s or -es?', '<b>dish</b>', ['just -s', 'add -es'], 1, '<b>dish</b> ends in sh: <b>dishes</b>.'),
     Sp('lunches', 'Spell the word for more than one.', 'We packed two ___.', '<b>lunch</b> + es = <b>lunches</b>.')
   ],
   teach: [
@@ -47,7 +47,7 @@ GRU({
   ],
   L2: [
     P('One mouse, two ___.', '', ['mouses', 'mice', 'mices'], 1, '<b>mouse</b> changes: <b>mice</b>.'),
-    P('One child, two ___.', '', ['childs', 'childes', 'children'], 2, '<b>child</b> + ren: <b>children</b>.'),
+    P('One child, two ___.', '', ['childs', 'childrens', 'children'], 2, '<b>child</b> + ren: <b>children</b>.'),
     P('One fish, two ___.', '', ['fish', 'fishs', 'fishies'], 0, '<b>fish</b> stays the same: two <b>fish</b>.'),
     P('One goose, two ___.', '', ['gooses', 'geese', 'geeses'], 1, '<b>goose</b> changes: <b>geese</b>.'),
     W('One deer, two ___. Who\'s right?', '', ['Chaim', 'deer'], ['Naftali', 'deers'], 0, '<b>deer</b> stays the same: two <b>deer</b>.'),
@@ -78,7 +78,7 @@ GRU({
     T('On sunday, zeidy came to visit.', ['sunday', 'zeidy'], 'Tap the words that need a capital.', 'Special names: <b>Sunday, Zeidy</b>.'),
     Sp('boxes', 'Spell the word for more than one.', 'We packed three ___.', '<b>box</b> + es = <b>boxes</b>.'),
     T('Abba found the tooth in the jam.', ['Abba', 'tooth', 'jam'], 'Tap the three nouns.', 'Nouns: <b>Abba, tooth, jam</b>.'),
-    P('Which part is the same?', '<p class="spsent">Eli looked under the table.<br>Abba looked under the table.</p>', ['the subject (naming part)', 'the predicate (telling part)'], 1, 'Both say <b>looked under the table</b>. Join the subjects.')
+    P('Which part is the same?', '<p class="spsent">Eli looked under the table.<br>Abba looked under the table.</p>', ['the subject (naming part)', 'the predicate (telling part)', 'Neither. Every word is different.'], 1, 'Both say <b>looked under the table</b>. Join the subjects.')
   ],
   check: [
     So('Sort: how does it make a plural?', IR, [['hat', 0], ['man', 1], ['deer', 2], ['foot', 1]], 'hats (adds -s). men, feet (change). deer (stays).'),
