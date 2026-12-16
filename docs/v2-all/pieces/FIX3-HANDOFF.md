@@ -37,10 +37,10 @@ Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
    pieces; nothing to fix.
 12. FIX1-C: 3L claimed it a moment before me; my read is a note on its row (not a review).
 13. **Grammar teach screens (maker):** gr-unit.js puts every teach end line in a 'The point' box; opt-in `vs` (a compared sentence
-   side by side) on the 7 screens that compare two whole sentences (g3-1 x2, g3-2, g3-4, g3-5 x2, g4-6). Review FIX3-B asked (2L0 reviewing).
+   side by side) on the 7 screens that compare two whole sentences (g3-1 x2, g3-2, g3-4, g3-5 x2, g4-6). FIX3-B Pass (2L0); its note (gap before a mark) fixed.
 14. **Math worked examples (FIX3-C, not yet asked: one batch at a time):** the end line of every `worked()` (45 files with a local copy,
    geo1's variant, and `G4.worked` in g4-math/g4.js, which Level 5 uses) now shows in its own box under the steps (`.hpoint`, no label:
-   the end is often the answer, "70 × 4 = 280."). 20 OK, 0 fails (pv3, geo1, add1, times5, est2, pv5c, div6b). Ask FIX3-C when FIX3-B is done.
+   the end is often the answer, "70 × 4 = 280."). 20 OK, 0 fails (pv3, geo1, add1, times5, est2, pv5c, div6b). FIX3-C asked.
    Seen: g5 div6b teach 1 at 390, the title 'Guess, times, take away, bring down.' wraps with its highlight touching the line above (STAGE.say, not mine; BLEND).
 
 ## Owners told (only these parts of their files changed)

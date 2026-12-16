@@ -272,6 +272,7 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .wbtiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 0}.wbt:disabled{opacity:.25;cursor:default}
 .gsent{font-size:36px;font-weight:800;text-align:center;line-height:1.7;margin:10px 0}
 .gw{display:inline-block;padding:0 4px;border-radius:10px;transition:background .3s}
+.gw.gp{padding-left:1px;margin-left:-4px}
 .gw.hA{background:#d6e8ff;color:#1d4f91}.gw.hB{background:#ffe2c4;color:#9a4a10}.gw.hC{background:#ffd9d0;color:#b3261e;outline:3px solid #e0452b}.gw.hD{background:#d9f2dd;color:#22703a}
 @media (max-width:600px){.wbw,.wbt{font-size:22px;padding:5px 10px}.wbline{font-size:22px}.gsent{font-size:26px}}
 /* big numbers (Grades 3-5): the chart to the millions, place-value discs, the column way */
