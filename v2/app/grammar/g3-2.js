@@ -36,7 +36,7 @@ GRU({
       end: 'Move is, can or will to the front. End with a question mark.' }
   ],
   we: [
-    P('Does it tell or ask?', sh('Hop sat in the sack'), ['It tells: a statement.', 'It asks: a question.', 'It is a fragment.'], 0, 'It tells where Hop sat. A statement ends with a period.', { hint: 'Read it. Does it ask something?' }),
+    P('What is it?', sh('Hop sat in the sack'), ['It tells: a statement.', 'It asks: a question.', 'It is a fragment.'], 0, 'It tells where Hop sat. A statement ends with a period.', { hint: 'Read it. Does it ask something?' }),
     W('Which end mark? Who\'s right?', sh('Where did Hop go ___'), ['Dovid', 'It needs a period at the end.'], ['Avi', 'It needs a question mark.'], 1, 'It asks where Hop went. It needs a question mark: <b>Where did Hop go?</b>', { hint: 'Does it ask?', pay: 'Avi is right!' }),
     B('Is the oven hot?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('The oven is hot.'), hint: 'Move is to the front first.' }),
     P('Which one asks? The end marks are hidden.', '', ['Abba asked who ate the cake', 'Who ate the cake', 'Abba knows who ate the cake'], 1, '<b>Abba asked who ate the cake.</b> tells what Abba did: a statement. <b>Who ate the cake?</b> asks.', { hint: 'Which one asks you something?' })
@@ -92,7 +92,7 @@ GRU({
     B('Can Zeidy taste it?', Q, 'Move <b>can</b> to the front. End with a question mark.', ['.'], { show: st('Zeidy can taste it.') }),
     B('Is the cake flat?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('The cake is flat.') }),
     W('Which end mark? Who\'s right?', sh('Did Hop eat the frosting'), ['Dovid', 'A question mark. It asks.'], ['Avi', 'A period. It tells about Hop.'], 0, 'It asks if Hop ate it. It needs a question mark.'),
-    P('Which one asks? The end marks are hidden.', '', ['Shmuli asked what Zeidy wants', 'What does Zeidy want', 'Shmuli knows what Zeidy wants'], 1, '<b>What does Zeidy want?</b> asks. The other tells what Shmuli asked.'),
+    P('Which one asks? The end marks are hidden.', '', ['Shmuli asked what Zeidy wants', 'What does Zeidy want', 'Shmuli knows what Zeidy wants'], 1, '<b>What does Zeidy want?</b> asks. The other two tell: what Shmuli asked, and what he knows.'),
     P('Which word moves to the front?', sh('The plates are dry.'), ['The', 'plates', 'are', 'dry'], 2, 'Move <b>are</b> to the front: <b>Are the plates dry?</b>'),
     P('Which question matches?', sh('Abba was tired.'), ['Was Abba tired?', 'Abba was tired?', 'Tired was Abba?'], 0, 'Move <b>was</b> to the front: <b>Was Abba tired?</b>'),
     B('Will Eli wash the bowl?', Q, 'Move <b>will</b> to the front. End with a question mark.', ['.'], { show: st('Eli will wash the bowl.') }),

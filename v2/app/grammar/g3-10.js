@@ -81,8 +81,8 @@ GRU({
     fix: T('The goat can jump high.', ['can', 'jump', 'high'], 'Fix it. Tap every word of the predicate.', 'Can helps jump: <b>can jump high</b>.') },
   mixed: [
     P('Which is the main word of the subject?', sh('The tall wooden fence fell.'), ['wooden', 'tall', 'fence'], 2, 'The thing itself is the <b>fence</b>.'),
-    P('Which part is the fragment?', sh('We sang songs. By the fire.'), ['We sang songs.', 'By the fire.', 'Both are whole.'], 1, 'By the fire. Who? What happened? It does not say.'),
-    P('Command or exclamation?', sh('Hold the lantern!'), ['a command', 'an exclamation', 'a question'], 0, 'It tells you to do something. A strong command.')
+    P('Which part is the fragment?', sh('We sang songs. The fire was warm.'), ['We sang songs.', 'The fire was warm.', 'Both are whole.'], 2, 'Each part tells who or what, and what happened. Both are whole.'),
+    P('What is it?', sh('Can you hold the lantern?'), ['a command', 'an exclamation', 'a question'], 2, 'It asks something. It ends with a question mark: a question.')
   ],
   check: [
     P(WP, sh('The donkey ate a carrot.'), ['the donkey', 'ate a carrot', 'the donkey ate a carrot'], 1, 'What did the donkey do? <b>ate a carrot</b>.'),

@@ -13,7 +13,7 @@ for(const n of process.argv.slice(3)){
   let picks=0,longest=0,issues=[];
   for(const it of all){
     if(it.kind==='pick'){ picks++; const L=it.opts.map(o=>strip(o).length); const r=L[it.right]; if(L.every((x,i)=>i===it.right||x<r)) { longest++; if(process.env.SHOW) console.log('   L:', strip(it.say), '|', it.opts.map(strip).join(' / '), '->', strip(it.opts[it.right])); } }
-    if(it.kind==='findall'&&it.inline){ for(const f of it.find){ const c=it.cards.filter(x=>x===f).length; if(c!==1) issues.push('tap find "'+f+'" x'+c+' in '+it.short);} }
+    if(it.kind==='findall'&&it.inline){ for(const f of new Set(it.find)){ const c=it.cards.filter(x=>x===f).length, n=it.find.filter(x=>x===f).length; if(c!==n) issues.push('tap find "'+f+'" x'+c+' in '+it.short);} }
     if(it.kind==='wbuild'){ const w=it.n.split(' '); }
     const say=it.say||''; const wc=strip(say).split(/[.?!]\s*/).filter(Boolean).map(x=>x.split(/\s+/).length); if(Math.max(...wc)>8) issues.push('say >8: '+say);
   }
