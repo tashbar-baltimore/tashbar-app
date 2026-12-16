@@ -1,0 +1,34 @@
+# Mistakes reviewers keep finding (read before you build; add to it after every review)
+
+HoS 2026-12-16: "I don't want it being done with repetitive mistakes that I have to keep on fixing that we're only going to see later."
+Every builder reads this page before building and checks its own work against every line before asking for review.
+Every reviewer adds a line here when it finds a kind of mistake that is not on the list yet (one line: the mistake, a real example, the check).
+
+## Teaching (the costliest: a boy learns something false)
+1. **A rule that is not true.** "Long i at the end is always igh" (my, dry); "Most action words take -ance". Check: before writing any rule, list 5 common words that break it. If you find one, say "often", name the exception, or drop the rule.
+2. **A word called a "heart word" (learn by heart) that follows the rule.** Check: say the word by the rule; if it works, it is not a heart word.
+3. **A sort or tap where a word fits two bins, or a decoy that is also right** (carpet in two bins; "carefully" has ful in the middle; mole and roll rhyme). Check every word against every bin and every decoy against the question.
+4. **A blank that two words fit.** Check: try every other choice in the blank; the spoken sentence names the word first, like a spelling test.
+5. **A story whose numbers or why do not match** (a "why" that shows different numbers; orders that do not chain). Check: work every story problem by hand from the words alone.
+6. **A skill used before it is taught** (a hook that asks for the build the lesson teaches; "not at 0" asked before shown). Check: every question uses only what came before it.
+7. **Today's skill missing from the mixed review.** Check: the mixed review has at least one item of today's skill.
+
+## Words a boy reads
+8. **Hard, rare or made-up words** (sigt, staps, uncomplete, spork, "Gemara" in a Grade 4 spelling list). Check: would the weakest reader in the grade know it?
+9. **Shorthand or teacher talk** ("long word" for two-part word; "Write y" where it is only often y). Line-edit every word as the weakest reader.
+10. **Emojis or clip art standing in for a picture.** No emojis in lessons.
+11. **A box that gives the answer away** (spelling boxes that show how many letters).
+
+## Pictures and story
+12. **A picture that does not match the story** (mice on a space story). Check each picture against the line it sits beside.
+13. **Food in a picture that is not plainly kosher** (a pink slice next to cheese). Look at every plate.
+14. **A picture used for a label task he can do by looks alone.** At most one picture task per lesson, and it asks about what he read.
+
+## Shape of the lesson
+15. **`builds` empty or vague.** Name the exact unit and skill it builds on ("Unit 5: long i with a silent e (kite)").
+16. **A big hands-on moment with too few steps, or every van/truck the same.** The items must differ (no trade, one trade, a trade that cascades), and a wrong answer shows what went wrong (the van too full).
+17. **A screen that is only words.** Every Try it has a real reading panel or picture model.
+
+## Process
+18. **Building ahead of reviews.** At most one batch waiting for review per builder. While you wait, review someone else's batch or fix review notes.
+19. **Fixing one unit and not the maker.** A fix that applies to every unit goes in the maker once; then re-test every unit.

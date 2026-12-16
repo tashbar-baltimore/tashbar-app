@@ -8,9 +8,39 @@
 Paste into a new Claude Code session on `tashbar-baltimore/tashbar-app`:
 
 ```
-Read docs/v2-all/program/LAUNCH-PROMPT.md on branch claude/v2-all and follow it exactly.
+Read docs/v2-all/program/LAUNCH-PROMPT.md on branch claude/v2-all and follow it exactly, starting with VERSION 3.
 Take the first open seat in docs/v2-all/program/LANES.md, write your name in it and push before you start.
+Then keep working without stopping to report, until your credits run out.
 ```
+
+---
+
+## 00. VERSION 3: right the first time, and never stop (HoS 2026-12-16)
+**What the HoS asked, in his words:** "I want them to work until they run out of work credits and then start again ... I don't want it being done with repetitive mistakes that I have to keep on fixing that we're only going to see later. ... If it takes slower till it gets done, I want it done perfect the first time."
+
+Why: on 2026-12-16, 99 of 117 Core Program lessons had no passing independent review, and every review so far has found real teaching errors (false spelling rules, blanks two words fit, story numbers that do not match). Building runs ahead of checking. VERSION 3 fixes that. It adds to VERSION 2 (section 0); where they differ, this wins.
+
+**A. Quality first: the five checks before anything is "done"**
+1. **Read `docs/v2-all/MISTAKES.md`** at the start of every session and check your work against every line before asking for review.
+2. **Check every rule you teach.** For each rule a lesson states, write down 5 common words or cases that could break it and test them. If one breaks it, say "often", name the exception, or drop the rule. Work every math story by hand from its words alone.
+3. **Check every answer.** Every blank against every choice; every sort word against every bin; every decoy against the question. Put the check in the maker where a script can do it.
+4. **Test and look:** Done at 1366 and at 390 with misses, 0 fails; the rules check (`audit.py`); look at the screens as a boy; line-edit every word as the weakest reader in the grade.
+5. **Independent review:** a seat that did not build it scores it; no wrong answer, no score below 3. Only then is the batch done.
+
+**B. The review gate (this stops the repeated mistakes)**
+- A builder has **at most one batch waiting for review.** While it waits, the builder does not build new lessons. It (in this order): fixes review notes on its own work; reviews the oldest batch in the queue that it did not build (it becomes a reviewer for that batch, section 0 step 7); fixes AIM FOR misses on its seat's lessons; orders art.
+- When a review comes back, fix **every** point, add any new kind of mistake to `MISTAKES.md`, and check the rest of your lessons for the same mistake before building more.
+- Reviewers are strict and honest. A wrong answer is a 1. Reviewers never review their own work.
+
+**C. Never stop (work until the credits run out)**
+- **Do not end your turn to report, ask or wait.** After each step: commit, push (the push loop in HANDOFF), update your seat's HANDOFF (done, the exact next step, what was decided and why, open problems), then go straight to the next step.
+- **Something you need is not ready** (a review, art, an answer from the HoS): write it in HANDOFF as "waits on", and do the next item in B's list. There is always a next item: the review queue is never empty while 99 lessons wait.
+- **A question only the HoS can answer:** one line "HOS QUESTION: ..." in HANDOFF and LANES, then keep working on something else.
+- **Push at least every 20 minutes.** Credits can run out at any moment; anything not pushed is lost.
+- **Starting again** (new session, or credits came back): read HANDOFF and `git log` for your seat, and start at its exact next step. Never redo what is done, never re-decide what was decided. A seat quiet for 2 hours with no push may be taken over from its HANDOFF.
+- **Tell the HoS only at the end of a batch that passed review**, in two or three plain lines: what now meets every rule on the Core Program page, and what waits on what.
+
+**D. Never, to keep moving:** skip a check, weaken a test or a rule, mark your own work reviewed, build a second batch before the first is reviewed, or call something done that fails a rule.
 
 ---
 
