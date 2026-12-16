@@ -22,7 +22,7 @@
       return { kind: 'pad', n: k, say: nm[1] + ' has ' + k * v + '. ' + nm[0] + ' has ' + v + '. How many times as many?', show: Q(k * v + ' = ? × ' + v), short: k * v + ' is ? times ' + v,
         why: 'How many ' + v + 's make ' + k * v + '? ' + k * v + ' ÷ ' + v + ' = <b>' + k + '</b>. So ' + k + ' times as many.' }; },
     /* times as many, or more than? Every choice uses the same two numbers */
-    which: function () { var k = R(3, 6), v = R(4, 9), nm = PV.pick(NM), more = R(0, 1), right = more ? v + ' + ' + k + ' = ' + (v + k) : k + ' × ' + v + ' = ' + k * v;
+    which: function () { var k = R(3, 6), v = R(7, 12), nm = PV.pick(NM), more = R(0, 1), right = more ? v + ' + ' + k + ' = ' + (v + k) : k + ' × ' + v + ' = ' + k * v;
       return G4.shuf({ kind: 'pick', say: 'Which finds what ' + nm[1] + ' has?', show: '<div class="tstory">' + nm[0] + ' has ' + v + '. ' + nm[1] + ' has ' + (more ? k + ' more than ' + nm[0] : k + ' times as many as ' + nm[0]) + '.</div>',
         opts: [right, more ? k + ' × ' + v + ' = ' + k * v : v + ' + ' + k + ' = ' + (v + k), v + ' − ' + k + ' = ' + (v - k)], right: 0, n: right, short: more ? k + ' more than ' + v : k + ' times as many as ' + v,
         why: (more ? k + ' more: add ' + k + '. ' : k + ' times as many: ' + k + ' same boxes of ' + v + '. ') + '<b>' + right + '</b>.' }); },
@@ -69,8 +69,8 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 same boxes of 7. Which sign?', false]; var it = I.big(5, 7, ['Shloimy', 'Mendy']); it.pay = '35!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Times as many: how many boxes?', true];
     PV.ask(sc, { kind: 'who', say: 'Dovi has 5. Akiva has 4 times as many. Who\'s right?', show: B('4 times as many as 5'),
-      opts: [{ name: 'Dovid', say: '5 + 4 = 9', pic: PIC.dovid }, { name: 'Chaim', say: '4 × 5 = 20', pic: PIC.chaim }], right: 1,
-      why: '4 times as many is 4 boxes of 5: 4 × 5 = <b>20</b>. 5 + 4 is "4 more".', pay: 'Chaim made 4 boxes!' }, 'learn', PV.go);
+      opts: [{ name: 'Dovid', say: '4 × 5 = 20', pic: PIC.dovid }, { name: 'Chaim', say: '5 + 4 = 9', pic: PIC.chaim }], right: 0,
+      why: '4 times as many is 4 boxes of 5: 4 × 5 = <b>20</b>. 5 + 4 is "4 more".', pay: 'Dovid made 4 boxes!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['24 in 3 same boxes. One box is?', true]; PV.ask(sc, I.small(3, 8, ['Zevi', 'Hillel']), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['How many 6s make 42?', true];
@@ -103,5 +103,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Times as many: <em>same-size boxes</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your kugel orders', home: 'find something at home that is 2 times as long as your hand.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [[PIC.scene, PIC.alt], ['/pics/core-math-ops0502-today.webp', 'A grandfather puts rugelach from a tray into small boxes for his grandsons']], id: 'g4-cmp5', skill: 'I can use a bar model to solve "times as many".', builds: 'A letter in a bar model, and facts to 12', grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [[PIC.scene, PIC.alt], ['/pics/core-math-ops0502-today.webp', 'A grandfather puts rugelach from a tray into small boxes for his grandsons']], id: 'g4-cmp5', skill: 'I can use a bar model to solve "times as many".', builds: 'Grade 4 expressions: a letter in a bar model (n = 45 − 28), and facts to 12', grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
 })();

@@ -34,6 +34,10 @@ module.exports = async function (browser) {
   });
   for (let g = 1; g <= 12; g++) { const code = 'GRAM.L02.' + String(g).padStart(2, '0'); if (!B.rung(code).length) bad.push('no line opens ' + code + ' (grammar/g2-' + g + ')'); }
   const hw = { location: { pathname: '/x' } }; new Function('window', 'location', fs.readFileSync(path.join(R, 'v2', 'app', 'games', 'half.js'), 'utf8'))(hw, hw.location);
+  /* every program skill whose game names a Switch Yard line opens that very line (SWBANK.rung) */
+  { const pj = JSON.parse(fs.readFileSync(path.join(R, 'docs', 'v2-all', 'program', 'program.json'), 'utf8')), walk = o => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== 'object') return;
+      const m = /^The Switch Yard, line (\w+)/.exec(o.game || ''); if (m && o.code && !B.rung(o.code).some(l => l.id === m[1])) bad.push('program.json ' + o.code + ' names line ' + m[1] + ' but rung() opens ' + (B.rung(o.code).map(l => l.id).join(',') || 'nothing'));
+      Object.keys(o).forEach(k => walk(o[k])); }; walk(pj); }
   Object.keys(hw.HALF.map).filter(k => hw.HALF.map[k].game === 'switch-yard').forEach(k => { if (!B.rung(hw.HALF.map[k].skill).length) bad.push('half.js ' + k + ': no line for ' + hw.HALF.map[k].skill); });
   if (bad.length) out.fails.push('Switch Yard bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 6).join('; '));
   else out.oks.push('Switch Yard bank: ' + B.levels.length + ' lines in order, all ' + n + ' cars: keys, levers, judge and reasons right; every Level 2 grammar lesson opens a line');

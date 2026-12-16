@@ -1355,12 +1355,13 @@
      },
      {
       "skill": "Multiply by multiples of 10",
-      "lesson": "",
+      "lesson": "g4-math/mul5a",
       "plan": "/g4-math/mul5a.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.08",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Multiply 2 digits by 2 digits",
@@ -1912,7 +1913,7 @@
       "lesson": "",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.13",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line N4 Action Words 3 (from 1.0)"
      },
      {
       "skill": "Present-tense verbs (-s with one)",
@@ -1926,7 +1927,7 @@
       "lesson": "",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.15",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line T1 Then and Now (from 1.0)"
      },
      {
       "skill": "Future-tense verbs (will)",
@@ -1954,7 +1955,7 @@
       "lesson": "",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.19",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line T2 Irregular Past 1 (from 1.0)"
      },
      {
       "skill": "Contractions with not",
@@ -1996,7 +1997,7 @@
       "lesson": "",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.25",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line D1 Describing Words 1 (from 1.0)"
      },
      {
       "skill": "Articles a, an, the",
@@ -2152,14 +2153,14 @@
       "lesson": "",
       "source": "her Grade 3 grammar book, lesson 19",
       "code": "GRAM.L03.12",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line N1 Naming Words (from 1.0)"
      },
      {
       "skill": "Concrete and abstract nouns",
       "lesson": "",
       "source": "her Grade 3 grammar book, lesson 20",
       "code": "GRAM.L03.13",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line B1 Kindness and Courage (from 1.0)"
      },
      {
       "skill": "Capitalizing proper nouns",
@@ -2173,7 +2174,7 @@
       "lesson": "",
       "source": "her Grade 3 grammar book, lesson 22",
       "code": "GRAM.L03.14",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line P1 One or Many (from 1.0)"
      },
      {
       "skill": "Plurals: y to -ies",
@@ -2194,7 +2195,7 @@
       "lesson": "",
       "source": "her Grade 3 grammar book, lesson 25-26 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.16",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line P2 Irregular Plurals (from 1.0)"
      },
      {
       "skill": "Spelling plural nouns",
@@ -2257,7 +2258,7 @@
       "lesson": "",
       "source": "her Grade 3 grammar book, lesson 36",
       "code": "GRAM.L03.23",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line N4 Action Words 3 (from 1.0)"
      },
      {
       "skill": "Quotation marks, and colons in time",
@@ -2285,7 +2286,7 @@
       "lesson": "",
       "source": "her Grade 3 grammar book, lesson 40-41 (two book lessons: the second, a review, goes to the game)",
       "code": "GRAM.L03.26",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line T3 Walked, Walk, Will Walk (from 1.0)"
      },
      {
       "skill": "Abbreviations and name titles",
@@ -2390,7 +2391,7 @@
       "lesson": "",
       "source": "her Grade 3 grammar book, lesson 61",
       "code": "GRAM.L03.35",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line T4 Sang, Brought, Thought 1 (from 1.0)"
      },
      {
       "skill": "Forms of have and do",
@@ -2474,7 +2475,7 @@
       "lesson": "",
       "source": "her Grade 3 grammar book, lesson 80",
       "code": "GRAM.L03.47",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line D2 Describing Words 2 (from 1.0)"
      },
      {
       "skill": "Articles",
@@ -2509,7 +2510,7 @@
       "lesson": "",
       "source": "her Grade 3 grammar book, lesson 87",
       "code": "GRAM.L03.51",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line A1 How Did He Do It? 1 (from 1.0)"
      },
      {
       "skill": "Adverbs that tell where and when",
@@ -2609,7 +2610,7 @@
       "lesson": "",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.08",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line P1 One or Many (from 1.0)"
      },
      {
       "skill": "Irregular and collective nouns",
@@ -2644,7 +2645,7 @@
       "lesson": "",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.12",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line T3 Walked, Walk, Will Walk (from 1.0)"
      },
      {
       "skill": "Subject-verb agreement",
@@ -2679,7 +2680,7 @@
       "lesson": "",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.17",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line F2 Sang, Brought, Thought 2 (from 1.0)"
      },
      {
       "skill": "Modal helpers (can, may, must)",
@@ -2728,7 +2729,7 @@
       "lesson": "",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.24",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line D2 Describing Words 2 (from 1.0)"
      },
      {
       "skill": "Order of adjectives",
@@ -2763,7 +2764,7 @@
       "lesson": "",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.29",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line A2 How Did He Do It? 2 (from 1.0)"
      },
      {
       "skill": "Adverbs that compare",
@@ -2926,7 +2927,7 @@
       "lesson": "",
       "source": "her Grade 5 grammar book, lesson 16",
       "code": "GRAM.L05.11",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line B1 Kindness and Courage (from 1.0)"
      },
      {
       "skill": "Capitalizing proper nouns",
@@ -2940,7 +2941,7 @@
       "lesson": "",
       "source": "her Grade 5 grammar book, lesson 18-19 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.12",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line P1 One or Many (from 1.0)"
      },
      {
       "skill": "More plurals and collective nouns",
@@ -2954,7 +2955,7 @@
       "lesson": "",
       "source": "her Grade 5 grammar book, lesson 21",
       "code": "GRAM.L05.14",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line P2 Irregular Plurals (from 1.0)"
      },
      {
       "skill": "Appositives",
@@ -3017,7 +3018,7 @@
       "lesson": "",
       "source": "her Grade 5 grammar book, lesson 30-31 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.22",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line T3 Walked, Walk, Will Walk (from 1.0)"
      },
      {
       "skill": "Avoid shifting tenses",
@@ -3059,7 +3060,7 @@
       "lesson": "",
       "source": "her Grade 5 grammar book, lesson 38-40 (book lessons joined: the review lesson goes to the game)",
       "code": "GRAM.L05.27",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line F2 Sang, Brought, Thought 2 (from 1.0)"
      },
      {
       "skill": "Pronouns and antecedents",
@@ -3199,7 +3200,7 @@
       "lesson": "",
       "source": "her Grade 5 grammar book, lesson 63",
       "code": "GRAM.L05.42",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line D2 Describing Words 2 (from 1.0)"
      },
      {
       "skill": "Order of adjectives",
@@ -3241,7 +3242,7 @@
       "lesson": "",
       "source": "her Grade 5 grammar book, lesson 73",
       "code": "GRAM.L05.47",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard, line A2 How Did He Do It? 2 (from 1.0)"
      },
      {
       "skill": "Adverbs before adjectives and other adverbs",
