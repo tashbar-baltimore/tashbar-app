@@ -32,6 +32,7 @@ GRU({
   photos: [['/pics/core-c45-b2-ch6.webp', 'The boys build an arrow of white stones at dawn'], ['/pics/core-c45-b2-ch7.webp', 'A search drone flies over the stone arrow'], ['/pics/core-c45-b2-ch8.webp', 'Scout the search dog licks Tzvi Hirsch; the ranger arrives']],
   hook: { label: 'The stone arrow', title: 'Two boys, one big job',
     pic: '/pics/core-c45-b2-ch6.webp', alt: 'At dawn Avrumi and Tzvi Hirsch build a giant arrow of white stones on the bare rock',
+    pair: [{ text: '<b>Avrumi and Tzvi Hirsch</b> built an arrow.' }, { text: 'They <b>carried and stacked</b> white stones.' }], point: 'Two subjects can share one verb. Two verbs can share one subject.',
     lines: ['<b>Avrumi and Tzvi Hirsch</b> built an arrow.', 'They <b>carried and stacked</b> white stones.', 'Two subjects. Two verbs.', 'Today: <b>compound</b> parts.'] },
   hookb: P('<b>Avrumi and Tzvi Hirsch built an arrow.</b> Who built it?', '', ['only Avrumi, with no help', 'Avrumi and Tzvi Hirsch', 'only Tzvi Hirsch'], 1, 'Both boys built it. The subject has two parts: <b>Avrumi and Tzvi Hirsch</b>.', { pay: 'Both of them!' }),
   warm: [

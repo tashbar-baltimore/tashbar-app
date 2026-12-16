@@ -33,6 +33,7 @@ GRU({
   photos: [['/pics/core-c45-b5-ch2.webp', 'The workboat in steep waves; Reb Shimon on the radio'], ['/pics/core-c45-b5-ch8.webp', 'Reb Shimon tells his story; the old logbook on the table'], ['/pics/core-c45-b5-ch12.webp', 'A boy rings the fog bell at sunset']],
   hook: { label: 'Storm on the bay', title: 'Too much in <em>one</em> breath',
     pic: '/pics/core-c45-b5-ch2.webp', alt: 'The workboat in steep waves; Reb Shimon on the radio',
+    pair: [{ text: '<b>The waves crashed the boat rocked we held on.</b>' }, { text: 'The waves crashed. The boat rocked. We held on.' }], point: 'A run-on has no stops. Today: fix run-on sentences.',
     lines: ['<b>The waves crashed the boat rocked we held on.</b>', 'No stops! It all runs together.', 'Today: fix <b>run-on sentences</b>.'] },
   hookb: P('How many sentences are run together?', '<b>The waves crashed the boat rocked we held on.</b>', ['two', 'three', 'four'], 1, 'Three: <b>The waves crashed. The boat rocked. We held on.</b>', { pay: 'Three! You split them.', keep: true }),
   warm: [

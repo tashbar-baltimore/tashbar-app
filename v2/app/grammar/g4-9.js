@@ -28,6 +28,7 @@ GRU({
   photos: [['/pics/core-c45-b5-ch9.webp', 'Captain Turner shakes hands with the boys; Cody beside him'], ['/pics/core-c45-b5-ch11.webp', 'Two boys read the old 1904 logbook'], ['/pics/core-c45-b5-ch10.webp', 'The crew charts four accounts in the bakery back room']],
   hook: { label: 'Men of the sea', title: 'Not every plural ends in <em>s</em>',
     pic: '/pics/core-c45-b5-ch9.webp', alt: 'Captain Turner shakes hands with the boys; Cody beside him',
+    pair: [{ text: 'One <b>man</b>. Two <b>men</b>.' }, { text: 'The boys are a <b>crew</b>.' }], point: 'Some plurals change. Some words name a whole group.',
     lines: ['One <b>man</b>. Two <b>men</b>, not mans!', 'The boys are a <b>crew</b>: one group.', 'Today: plurals that change, and <b>group</b> nouns.'] },
   hookb: P('How do you say two of them?', '<b>One man, two ___</b>', ['mans', 'men', 'mannes'], 1, '<b>Man</b> changes to <b>men</b>. No -s at all.', { pay: 'Men!' }),
   warm: [
