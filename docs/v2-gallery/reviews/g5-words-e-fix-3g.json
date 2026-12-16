@@ -1,0 +1,110 @@
+{
+ "batch": "WS-G5-E (re-review)",
+ "reviewer": "3G (session_019CjfB3iZzUBn1XCHhUmSbs), did not build these units",
+ "date": "2026-12-16",
+ "supersedes": "g5-words-e-3l3.json",
+ "how": "Checked every point of g5-words-e-3l3.json in the data: ws25 sion tap now asks by sound ('Tap the words where the ending says /zhun/'; ssion and tion cards say /shun/, so no right card can be a wrong one); the ws-unit maker adds a third speller from who.c, and all five units have one (compleatly, encorrect, hopeles, discusion, spectater); ws21 activity 'active: drop e', allergic, scientific and the hook point say how the base changes; ws23 'in often means not; before p it is im: impossible'; ws24 rhymes careless/hairless/airless (no peerless, chillness) and 'There was gladness, not sadnes.'; ws26 'Mit can double its t: committee' and a train pair for the train picture. Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails.",
+ "lessons": {
+  "g5-words/ws21": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  },
+  "g5-words/ws23": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  },
+  "g5-words/ws24": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  },
+  "g5-words/ws25": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  },
+  "g5-words/ws26": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": []
+  }
+ },
+ "note": "Small, not blocking: ws21 'Zeidy is ___ and often loses his glasses.' (forgetful) is fine; ws26 bin 'miss, mit: send' now true with the hook's 'Mit can double its t'."
+}
