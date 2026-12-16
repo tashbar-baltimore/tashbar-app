@@ -8,9 +8,9 @@
    One beat only: Level 1 teaches no two-beat words. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const D = __dirname;
-const unitN = f => parseInt(f.slice(2)) + (/^ws\d+b/.test(f) ? 0.5 : 0);   /* ws5b comes after ws5 */
-const units = fs.readdirSync(D).filter(f => /^ws\d+b?\.js$/.test(f)).sort((a, b) => unitN(a) - unitN(b));
-const NAMES = new Set('hop shmuli eli naftali avi dovid chaim zaidy zeidy abba ima rebbe shul shabbos challah hashem sefer sefarim pita tzedakah mezuzah'.split(' '));
+const unitN = f => parseInt(f.slice(2)) + (/^ws\d+b/.test(f) ? 0.5 : /^ws\d+c/.test(f) ? 0.7 : 0);   /* ws5b after ws5, ws8c after ws8b */
+const units = fs.readdirSync(D).filter(f => /^ws\d+[bc]?\.js$/.test(f)).sort((a, b) => unitN(a) - unitN(b));
+const NAMES = new Set('hop shmuli eli naftali avi dovid chaim zaidy zeidy abba ima rebbe shul shabbos challah hashem sefer sefarim pita tzedakah mezuzah dov'.split(' '));
 const SHORT = { a: 1, i: 2, o: 3, e: 4, u: 5 };
 function ok(w, n) {
   if (n < 5.5 && /(ll|ss|ff|zz|ck)/.test(w)) return false;   /* the double endings: Unit 5b */

@@ -2,8 +2,8 @@
    Run: node v2/app/g1-words/check-keys.js   (no browser). Draws every item maker of every unit 400 times and checks each answer. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const D = __dirname, ART = new Set(fs.readdirSync(path.join(D, '..', '..', '..', 'art', 'pics')));
-const unitN = f => parseInt(f.slice(2)) + (/^ws\d+b/.test(f) ? 0.5 : 0);   /* ws5b comes after ws5 */
-const units = fs.readdirSync(D).filter(f => /^ws\d+b?\.js$/.test(f)).sort((a, b) => unitN(a) - unitN(b));
+const unitN = f => parseInt(f.slice(2)) + (/^ws\d+b/.test(f) ? 0.5 : /^ws\d+c/.test(f) ? 0.7 : 0);   /* ws5b after ws5, ws8c after ws8b */
+const units = fs.readdirSync(D).filter(f => /^ws\d+[bc]?\.js$/.test(f)).sort((a, b) => unitN(a) - unitN(b));
 let fails = 0; const bad = (u, m) => { fails++; if (fails < 60) console.log('FAIL', u, m); };
 const strip = h => String(h).replace(/.*data-l1say="([a-z]+)".*/, '$1').replace(/^<span class="l1wc">([a-z]+)<\/span>$/, '$1');
 for (const u of units) {
