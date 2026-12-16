@@ -1,0 +1,45 @@
+/* v2/app/g4-words/ws9.js: Grade 4 Word Study, Unit 9 (r-controlled vowels /\u00e4r/ and /\u00f4r/). Code WS.G4.U09.
+   SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 9: her skill and words (dart argue charge fort worn guard spark carpet morning stormy).
+   Added (same pattern, until the full list is in): torch, horn. Our own sentences.
+   New rule: when r comes after a vowel, the r changes the sound: ar says /\u00e4r/ (car), or says /\u00f4r/ (for). guard has a silent u.
+   Builds on: Unit 8 (blends). Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g4-ws9', skill: 'I can spell words with ar and or.', teams: 'ar|or|ue',
+say: { guard: 'g \u00b7 (silent u) \u00b7 ar \u00b7 d', charge: 'ch \u00b7 ar \u00b7 ge (ge says /j/)', argue: 'ar \u00b7 g \u00b7 ue' },
+groups: [
+ { bin: 'ar', tap: 'ar', words: ['dart', 'spark', 'charge', 'guard'] },
+ { bin: 'or', tap: 'or', words: ['fort', 'worn', 'torch', 'horn'] },
+ { bin: 'ar or or, two parts', tap: 'ar or or in a long word', words: ['argue', 'carpet', 'morning', 'stormy'] }
+],
+SENT: {
+ dart: 'The fish can ___ under a rock.', spark: 'A ___ flew from the fire.', charge: 'The store did not ___ us for the bag.', guard: 'A ___ stood at the gate.',
+ fort: 'We built a ___ out of snow.', worn: 'My old shoes are ___ out.', torch: 'He held a ___ in the dark cave.', horn: 'We heard the shofar, a ram\u2019s ___.',
+ argue: 'Brothers should not ___.', carpet: 'The new ___ in shul is red.', morning: 'We daven Shacharis in the ___.', stormy: 'It was a ___ night.'
+},
+CLUE: { dart: 'to move very fast', worn: 'used a lot and old', guard: 'a person who keeps watch', fort: 'a strong building for safety', argue: 'to fight with words', torch: 'a light you carry' },
+RHY: [ ['cart', ['dart', 'start'], ['cut', 'horn']], ['park', ['spark', 'dark'], ['pork', 'worn']], ['corn', ['horn', 'worn'], ['car', 'dart']], ['short', ['fort', 'sport'], ['shirt', 'guard']], ['porch', ['torch', 'scorch'], ['patch', 'spark']] ],
+warm: [ ['throat', 'Drink tea for a sore throat.'], ['splash', 'The ducks splash.'] ],
+review: [ ['kitchen', 'We bake in the kitchen.'], ['incorrect', 'That answer is incorrect.'] ],
+heart: [ ['heart', 'I love you with all my heart.'], ['warm', 'Wear a warm coat.'], ['word', 'Spell the word.'] ],
+sortSay: 'Sort by the vowel and r.', sortHint: 'Listen: car or for?',
+hook: { label: 'Stormy morning', title: 'It was a <em>stormy</em> <em>morning</em>.', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys crouch on their packs in the rain, lightning far off',
+ lines: ['A <b>spark</b> of lightning lit the sky.', 'The boys did not <b>argue</b>. They waited.', 'ar and or: the r changes the vowel.'] },
+hookb: { kind: 'pick', say: 'Which word has ar, like car?', show: '<p class="spsent">ar says /\u00e4r/, like car.</p>', opts: ['spark', 'sport'], right: 0, n: 'spark',
+ why: '<b>spark</b>: sp \u00b7 ar \u00b7 k.', pay: 'ar, like car!' },
+teach: [
+ { label: 'ar', title: 'Watch me spell <em>carpet</em>.', parts: ['c', 'ar', 'p', 'e', 't'], notes: ['/k/. Write <b>c</b>.', '/\u00e4r/, like car. Write <b>ar</b>.', '/p/. Write <b>p</b>.', 'A quick e. Write <b>e</b>.', '/t/. Write <b>t</b>.'], end: 'car + pet: carpet.' },
+ { label: 'or', title: 'Now <em>torch</em>.', parts: ['t', 'or', 'ch'], notes: ['/t/. Write <b>t</b>.', '/\u00f4r/, like for. Write <b>or</b>.', '/ch/ after r. Write just <b>ch</b>.'], end: 'or, then ch: torch.' },
+ { label: 'guard', title: 'Now <em>guard</em>.', parts: ['g', 'u', 'ar', 'd'], notes: ['/g/. Write <b>g</b>.', 'A silent <b>u</b>. You don\u2019t hear it!', '/\u00e4r/. Write <b>ar</b>.', '/d/. Write <b>d</b>.'], end: 'g, silent u, ar, d: guard.' }
+],
+who: { kind: 'who', say: 'How do you spell "morning"? Who\u2019s right?', show: '<p class="spsent">We daven Shacharis in the ___.</p>',
+ opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'moring' }, { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'morning' } ], right: 1,
+ why: 'Say it in parts: <b>morn</b> \u00b7 <b>ing</b>. Don\u2019t lose the n! <b>morning</b>.', pay: 'Shmuli kept morn!', hint: 'Clap it: morn-ing.' },
+we3: { w: 'fort', hint: 'f, then or, then t.' },
+par: { who: 'Avrumi', pic: '/pics/core-c45-b2-ch3.webp', alt: 'Two boys in the rain',
+ text: 'One stormie morning we hiked to an old fourt. A gard let us in. I held a tortch. My boots were worne out. My brother and I did not argew at all.',
+ fix: [['stormie', 'stormy'], ['fourt', 'fort'], ['gard', 'guard'], ['tortch', 'torch'], ['worne', 'worn'], ['argew', 'argue']] },
+oops: { say: 'Chaim spelled spark as sporc. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
+ wrote: 'A <b>sporc</b> flew from the fire.', opts: ['It says /\u00e4r/, like car: ar. And /k/ at the end is k.', 'spark has or, like for.', 'spark needs a silent e.'], right: 0, n: 'ar',
+ why: 'sp \u00b7 ar \u00b7 k: <b>spark</b>, like park.', pay: 'ar, then k!', w: 'spark' },
+done: { say: 'I can spell ar and or words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+});
