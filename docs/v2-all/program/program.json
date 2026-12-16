@@ -1420,12 +1420,13 @@
      },
      {
       "skill": "Divide by 2 digits",
-      "lesson": "",
+      "lesson": "g5-math/div6b",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.02",
       "note": "taught in Grade 5 (div6a, div6b), after long division by 1 digit is solid",
-      "game": "The Builders' Yard (level to come)"
+      "game": "The Builders' Yard (level to come)",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
      },
      {
       "skill": "Lines, rays, angles; measure angles",
@@ -1503,48 +1504,53 @@
     "5": [
      {
       "skill": "Place value to billions; powers of ten",
-      "lesson": "",
+      "lesson": "g5-math/pv6a",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.PV.L06.01",
       "game": "The Builders' Yard (level to come)",
-      "plan": "/g5-math/pv6a.html"
+      "plan": "/g5-math/pv6a.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
      },
      {
       "skill": "Multiply multi-digit numbers",
-      "lesson": "",
+      "lesson": "g5-math/mul6",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.01",
       "game": "The Builders' Yard (level to come)",
-      "plan": "/g5-math/mul6.html"
+      "plan": "/g5-math/mul6.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
      },
      {
       "skill": "Divide by tens; estimate each quotient digit",
-      "lesson": "",
+      "lesson": "g5-math/div6a",
       "plan": "/g5-math/div6a.html",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "code": "MATH.OPS.L06.06",
       "game": "The Builders' Yard (level to come)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
      },
      {
       "skill": "Long division by 2 digits",
-      "lesson": "",
+      "lesson": "g5-math/div6b",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.02",
       "game": "The Builders' Yard (level to come)",
-      "plan": "/g5-math/div6b.html"
+      "plan": "/g5-math/div6b.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
      },
      {
       "skill": "Order of operations",
-      "lesson": "",
+      "lesson": "g5-math/ord6",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.05",
       "game": "The Builders' Yard (level to come)",
-      "plan": "/g5-math/ord6.html"
+      "plan": "/g5-math/ord6.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
      },
      {
       "skill": "Write and read expressions",
@@ -1909,7 +1915,7 @@
       "lesson": "",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.12",
-      "game": "The Switch Yard, line O12 The Owner\u2019s Mark"
+      "game": "The Switch Yard, line O12 The Owner’s Mark"
      },
      {
       "skill": "Commas in a series and in dates",

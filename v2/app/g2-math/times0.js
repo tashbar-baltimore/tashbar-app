@@ -81,11 +81,13 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count by 10s.', true]; var it = I.dimes(6); it.pay = '60¢!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: five kiddush trays, each a different size of row, built as rows */
-  var ORD = [[3, 2, 'rugelach'], [2, 5, 'cookies'], [4, 10, 'grapes'], [5, 5, 'pretzels'], [3, 10, 'crackers']], oi = 0;
+  var ORD = [[3, 2, 'muffins', 'muffin'], [2, 5, 'cookies', 'cookie'], [4, 10, 'pretzels', 'pretzel'], [5, 5, 'apples', 'apple'], [3, 10, 'bagels', 'bagel']], oi = 0;
+  /* REV3 note: each tray is drawn with the food it names, not plain dots */
+  var FOOD = function (o) { if (o) { document.body.classList.add('tok-pic'); PV.tok('/pics/cn-food-' + o[3] + '.webp'); } else document.body.classList.remove('tok-pic'); };
   S.push({ id: 'big', sec: 'build', label: 'Kiddush trays', run: function bigRun(sc) {
-    var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
+    var o = ORD[oi]; window.__big = { ask: true }; STAGE.item(); FOOD(o);
     var it = I.build(o[0], o[1]); it.say = 'Tray ' + (oi + 1) + ': ' + o[0] + ' rows of ' + o[1] + ' ' + o[2] + '.'; it.pay = o[0] + ' × ' + o[1] + ' = ' + o[0] * o[1] + ' ' + o[2] + '!';
-    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0] * o[1] + ' ' + o[2], slip: o[0] + ' × ' + o[1] }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
+    PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0] * o[1] + ' ' + o[2], slip: o[0] + ' × ' + o[1] }); oi++; if (oi < ORD.length) bigRun(sc); else { FOOD(); PV.go(); } },
       { head: '<div class="guide"><img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Five trays for the kiddush. Build each one.</p></div>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Kiddush trays', run: function (sc) {

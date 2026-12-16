@@ -7,6 +7,8 @@
   var PIC = { scene: '/pics/math-ops-class-pushka.webp', alt: 'A rebbe holds the class tzedakah pushka while boys drop in coins', chaim: '/pics/core-f-cast-chaim.webp', avi: '/pics/core-f-cast-avi.webp', dovid: '/pics/core-f-cast-dovid.webp' };
   var A = function (r, c) { return '<div class="partshow">' + PV.toks(0, { r: r, c: c }) + '</div>'; };
   /* coin stacks (MATH-G5 note): every counter is a penny, and each row starts with the coin it is worth */
+  /* a picture over the coin screens (REV3, MATH-G5-FIX: hookb and we1 were words only) */
+  var HEAD = function (line) { return { head: '<div class="guide"><img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">' + line + '</p></div>' }; };
   var COIN = { 1: '/pics/g2m-coin-penny.webp', 2: '', 5: '/pics/g2m-coin-nickel.webp', 10: '/pics/g2m-coin-dime.webp' };
   var CA = function (r, c) { var h = PV.toks(0, { r: r, c: c }).split('<span class="tk"></span>').join('<span class="tk" style="background:url(' + COIN[1] + ') center/92% no-repeat #fff8e6"></span>');
     if (COIN[c]) h = h.split('<div class="tkrow">').join('<div class="tkrow"><img src="' + COIN[c] + '" alt="" style="width:40px;height:40px;margin-right:8px;flex:none">');
@@ -45,7 +47,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The class pushka', run: function (sc) {
-    var it = I.up(10, 4); it.say = '40¢ in dimes. How many dimes?'; it.pay = '4 dimes!'; PV.ask(sc, it, 'learn', PV.go);
+    var it = I.up(10, 4); it.say = '40¢ in dimes. How many dimes?'; it.pay = '4 dimes!'; PV.ask(sc, it, 'learn', PV.go, HEAD('The class pushka is full of dimes.'));
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 35, say: 'Warm-up! What is 7 × 5?', show: big('7 × 5 = <span style="color:#e0452b">?</span>'), why: '5, 10, 15, 20, 25, 30, 35: <b>35</b>.', pay: '35!' }, 'learn', PV.go);
@@ -69,7 +71,7 @@
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: a fact family', run: function (sc) {
     worked(sc, 'One <em>fact family</em>, four facts.', big('5 × 7 = 35 &nbsp; 7 × 5 = 35<br>35 ÷ 5 = 7 &nbsp; 35 ÷ 7 = 5'), ['3 numbers: 5, 7 and 35.', 'Two times facts.', 'Two divide facts.', 'Know one, and you know all four.'], 'The family of 5, 7 and 35.');
   } });
-  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up by 5s to 45.', false]; var it = I.up(5, 9); it.pay = '9 stacks!'; PV.ask(sc, it, 'learn', PV.go); } });
+  S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up by 5s to 45.', false]; var it = I.up(5, 9); it.pay = '9 stacks!'; PV.ask(sc, it, 'learn', PV.go, HEAD('Now the nickels from the pushka.')); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Stacks of 1: how many stacks?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 9 ÷ 1? Who\'s right?', show: big('9 ÷ 1'),
       opts: [{ name: 'Chaim', say: '1, because of the 1', pic: PIC.chaim }, { name: 'Avi', say: '9, one in each stack', pic: PIC.avi }], right: 1,

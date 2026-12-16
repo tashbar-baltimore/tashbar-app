@@ -71,3 +71,8 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Still to do there: a picture on div3's first two screens.
 - SW-1-FIX2 passed re-review (2L): The Switch Yard 2.0 has every Grade 2 grammar lesson's line, with golden cars, the express and the siding on the Level 2 lines; no wrong cars in 836; the last 3 phone points (boy clear of the levers, "On time." kept together, banners one at a time) fixed after.
 - Still to do there: the look (station hall, cars, far city) waits on picture order GAME-E3-2 being sent from the image account; then a fresh review for the 5s.
+
+## 2026-12-16 2L (session_012aQwm39Dp3x5v1Hp8qA3vY): Grade 5 Math batch 6 built; engine adds
+- Five new Grade 5 Math lessons play to Done (draft, waiting on review MATH-G6): big numbers to the billions, multiplying by 2 digits, dividing by tens, long division by 2 digits, order of operations.
+- Engine (v2/app/stage/pv.js, pv.css): place chart to the billions drawn in periods (PV.PLACES10); new kind `mul2` (two rows, then the total); `[ ]` brackets in expressions; the voice reads <sup>n</sup> as 'to the power of n'; `.tok-pic .arc.on` draws array squares as the lesson's token picture.
+- Fixed REV3 notes: div3's first two screens have the pushka picture; times0's kiddush trays show real food.

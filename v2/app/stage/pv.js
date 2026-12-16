@@ -184,9 +184,9 @@
   };
 
   /* EXPRESSIONS (kind expr): PV.X(o, a, b, p) makes a part (p = in ( )); PV.xval works it out; PV.xtxt writes it as text */
-  PV.X = function (o, a, b, p) { return { o: o, a: a, b: b, p: !!p }; };
+  PV.X = function (o, a, b, p) { return { o: o, a: a, b: b, p: p === 2 ? 2 : !!p }; };   /* p: true = ( ), 2 = [ ] (Grade 5 brackets) */
   PV.xval = function (t) { if (typeof t !== 'object') return t; var a = PV.xval(t.a), b = PV.xval(t.b); return t.o === '+' ? a + b : t.o === '−' ? a - b : t.o === '×' ? a * b : a / b; };
-  PV.xtxt = function (t) { if (typeof t !== 'object') return PV.fmt(t); var s = PV.xtxt(t.a) + ' ' + t.o + ' ' + PV.xtxt(t.b); return t.p ? '(' + s + ')' : s; };
+  PV.xtxt = function (t) { if (typeof t !== 'object') return PV.fmt(t); var s = PV.xtxt(t.a) + ' ' + t.o + ' ' + PV.xtxt(t.b); return t.p ? (t.p === 2 ? '[' + s + ']' : '(' + s + ')') : s; };
   /* the "why" for a miss: name the place that slipped, in one short line */
   PV.whyNum = function (n, got) {
     if (n === got) return '';
@@ -974,7 +974,7 @@
       it._steps = xseq();
       var xr = function (t, p) { if (typeof t !== 'object') return '<span class="xn">' + PV.fmt(t) + '</span>';
         var on = xsel === p, inner = xr(t.a, p + 'a') + '<button class="xo' + (on ? ' on' : '') + '" data-xo="' + p + '">' + t.o + '</button>' + xr(t.b, p + 'b');
-        return '<span class="xg' + (on ? ' on' : '') + '">' + (t.p ? '<span class="xp">(</span>' : '') + inner + (t.p ? '<span class="xp">)</span>' : '') + '</span>'; };
+        return '<span class="xg' + (on ? ' on' : '') + '">' + (t.p ? '<span class="xp">' + (t.p === 2 ? '[' : '(') + '</span>' : '') + inner + (t.p ? '<span class="xp">' + (t.p === 2 ? ']' : ')') + '</span>' : '') + '</span>'; };
       PV.show(sc, head + STAGE.say(it.say || 'Work it out, one part at a time.') + (it.show || '') + '<div class="xexp" id="xe"></div><div class="runline" id="rl"></div><div id="w"></div>');
       var drawX = function () {
         $('#xe').innerHTML = xr(xt, 'r');
