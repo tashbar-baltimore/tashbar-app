@@ -36,7 +36,7 @@
 ## Review queue (builders add a line per batch; a REV seat takes the oldest, never its own work)
 | Batch | Builder (seat) | Lessons | Asked | Reviewed by | Result |
 |---|---|---|---|---|---|
-| WS-G2-A | 1L | g2-words/ws1-ws15 (reviewed once 2026-12-16: all Needs work; fixed since: wrong answers, tiles, say-it-slowly, pictures) | 2026-12-16 | | re-review |
+| WS-G2-A | 1L | g2-words/ws1-ws15 (reviewed once 2026-12-16: all Needs work; fixed since: wrong answers, tiles, say-it-slowly, pictures) | 2026-12-16 | REV1 (session_01BjE2DZ2iqoc2VZDc1hhDvv), 2026-12-16 | Needs work: all 15 play to Done at both sizes and meet every other rule; wrong answers in ws1, ws2, ws9, ws12, ws13; builds-on line not shown (maker) and empty in ws6-15. `docs/v2-gallery/reviews/g2-words.json`; notes in khaver-core.md |
 | WS-G4 | 1L2 | g4-words/ws1-ws28 | 2026-12-16 | | |
 | WS-G5 | 1L2 | g5-words/ws1-ws5 | 2026-12-16 | | |
 | GRAM-G2 | 3L | grammar/g2-1 - g2-10 | 2026-12-16 | | |

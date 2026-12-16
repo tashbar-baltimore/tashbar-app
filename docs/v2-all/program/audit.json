@@ -134,7 +134,7 @@
  "g2-words/ws1": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -178,7 +178,7 @@
  "g2-words/ws11": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -244,7 +244,7 @@
  "g2-words/ws14": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -288,7 +288,7 @@
  "g2-words/ws2": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
   ],
   "meets": [
    "a hook",
@@ -442,7 +442,7 @@
  "g2-words/ws9": {
   "exceptions": [],
   "fails": [
-   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 2"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g2-words.json: lowest score 1"
   ],
   "meets": [
    "a hook",
