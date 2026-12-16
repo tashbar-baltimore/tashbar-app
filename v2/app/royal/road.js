@@ -340,24 +340,25 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
  const COINS=['1','2','3','4','5','6','7','8','9','0','back'], coins=[];
  function coinFace(d){ const S=256, c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d'), C=S/2;
   const paint=()=>{ x.clearRect(0,0,S,S);
-   let g=x.createRadialGradient(C-30,C-34,8,C,C,C); g.addColorStop(0,'#FFF0B8'); g.addColorStop(.55,'#EDBE55'); g.addColorStop(1,'#B07C22'); x.fillStyle=g; x.beginPath(); x.arc(C,C,C-2,0,TAU); x.fill();
-   g=x.createLinearGradient(0,0,S,S); g.addColorStop(0,'#FFF6D0'); g.addColorStop(.5,'#D9A23A'); g.addColorStop(1,'#7E5210'); x.strokeStyle=g; x.lineWidth=13; x.beginPath(); x.arc(C,C,C-9,0,TAU); x.stroke();
+   let g=x.createRadialGradient(C-34,C-40,4,C,C,C); g.addColorStop(0,'#FFFCEB'); g.addColorStop(.14,'#FFE9A2'); g.addColorStop(.42,'#F4C04A'); g.addColorStop(.74,'#C2851C'); g.addColorStop(.92,'#8E5C10'); g.addColorStop(1,'#5A3806'); x.fillStyle=g; x.beginPath(); x.arc(C,C,C-2,0,TAU); x.fill();
+   for(let r=30;r<C-30;r+=5){ x.strokeStyle=r%10?'rgba(255,248,220,.10)':'rgba(120,76,12,.08)'; x.lineWidth=1.2; x.beginPath(); x.arc(C,C,r,0,TAU); x.stroke(); }   /* lathe-turned rings: polished metal */
+   g=x.createLinearGradient(0,0,S,S); g.addColorStop(0,'#FFFDF0'); g.addColorStop(.3,'#FFD866'); g.addColorStop(.55,'#C98E24'); g.addColorStop(.8,'#FFE7A0'); g.addColorStop(1,'#6E440A'); x.strokeStyle=g; x.lineWidth=14; x.beginPath(); x.arc(C,C,C-9,0,TAU); x.stroke();
    g=x.createLinearGradient(S,S,0,0); g.addColorStop(0,'rgba(255,246,208,.9)'); g.addColorStop(1,'rgba(110,70,15,.8)'); x.strokeStyle=g; x.lineWidth=2.5; x.beginPath(); x.arc(C,C,C-17,0,TAU); x.stroke();
    for(let i=0;i<40;i++){ const a=i/40*TAU, r=C-26; x.fillStyle='rgba(120,78,16,.55)'; x.beginPath(); x.arc(C+Math.cos(a)*r+.8,C+Math.sin(a)*r+.8,2.6,0,TAU); x.fill(); x.fillStyle='#FFE69A'; x.beginPath(); x.arc(C+Math.cos(a)*r,C+Math.sin(a)*r,2.2,0,TAU); x.fill(); }
-   g=x.createRadialGradient(C-40,C-48,4,C-40,C-48,70); g.addColorStop(0,'rgba(255,255,240,.45)'); g.addColorStop(1,'rgba(255,255,240,0)'); x.fillStyle=g; x.beginPath(); x.arc(C,C,C-30,0,TAU); x.fill();
-   const emboss=(drawP)=>{ x.save(); x.translate(3.5,4.5); x.fillStyle='rgba(90,50,4,.85)'; drawP(); x.restore(); x.save(); x.translate(1.5,2); x.fillStyle='rgba(120,72,10,.9)'; drawP(); x.restore(); x.save(); x.translate(-2,-2); x.fillStyle='rgba(255,250,222,.95)'; drawP(); x.restore();
-    g=x.createLinearGradient(0,C-60,0,C+60); g.addColorStop(0,'#FFF1BC'); g.addColorStop(.5,'#D49A30'); g.addColorStop(1,'#9A6614'); x.fillStyle=g; drawP(); };
+   g=x.createRadialGradient(C-40,C-48,4,C-40,C-48,78); g.addColorStop(0,'rgba(255,255,245,.7)'); g.addColorStop(1,'rgba(255,255,240,0)'); x.fillStyle=g; x.beginPath(); x.arc(C,C,C-30,0,TAU); x.fill();
+   const emboss=(drawP)=>{ x.save(); x.translate(4.5,6); x.fillStyle='rgba(60,32,0,.9)'; drawP(); x.restore(); x.save(); x.translate(2,3); x.fillStyle='rgba(110,64,6,.95)'; drawP(); x.restore(); x.save(); x.translate(-2,-2); x.fillStyle='rgba(255,250,222,.95)'; drawP(); x.restore();
+    g=x.createLinearGradient(0,C-60,0,C+60); g.addColorStop(0,'#FFF6D2'); g.addColorStop(.45,'#E2A636'); g.addColorStop(.75,'#A8701A'); g.addColorStop(1,'#7A4A0A'); x.fillStyle=g; drawP(); };
    if(d==='back') emboss(()=>{ x.beginPath(); x.moveTo(C-58,C); x.lineTo(C-14,C-40); x.lineTo(C-14,C-17); x.lineTo(C+52,C-17); x.lineTo(C+52,C+17); x.lineTo(C-14,C+17); x.lineTo(C-14,C+40); x.closePath(); x.fill(); });
    else emboss(()=>{ x.font=`700 132px Cinzel, 'Trajan Pro', Georgia, serif`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(d,C,C+8); }); };
   paint(); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
   if(document.fonts&&document.fonts.load) document.fonts.load('700 100px Cinzel').then(()=>{ paint(); t.needsUpdate=true; dirty(); }).catch(()=>{}); return t; }
- const edgeTex=canvasTex(512,16,(x)=>{ for(let i=0;i<128;i++){ x.fillStyle=i%2?'#B9852A':'#F6D27A'; x.fillRect(i*4,0,4,16); } const g=x.createLinearGradient(0,0,512,0); g.addColorStop(0,'rgba(60,35,5,.45)'); g.addColorStop(.25,'rgba(255,240,200,.25)'); g.addColorStop(.5,'rgba(60,35,5,.45)'); g.addColorStop(.75,'rgba(255,240,200,.25)'); g.addColorStop(1,'rgba(60,35,5,.45)'); x.fillStyle=g; x.fillRect(0,0,512,16); });
+ const edgeTex=canvasTex(512,16,(x)=>{ for(let i=0;i<128;i++){ x.fillStyle=i%2?'#C08A2C':'#FFE08C'; x.fillRect(i*4,0,4,16); } const g=x.createLinearGradient(0,0,512,0); g.addColorStop(0,'rgba(60,35,5,.45)'); g.addColorStop(.25,'rgba(255,240,200,.25)'); g.addColorStop(.5,'rgba(60,35,5,.45)'); g.addColorStop(.75,'rgba(255,240,200,.25)'); g.addColorStop(1,'rgba(60,35,5,.45)'); x.fillStyle=g; x.fillRect(0,0,512,16); });
  const edgeGeo=new THREE.CylinderGeometry(1,1,.16,48,1,true); edgeGeo.rotateX(Math.PI/2);
  const faceGeo=new THREE.CircleGeometry(1,48);
  const COIN_VS='varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }';
- const COIN_FS='uniform sampler2D map; uniform float glint, glow, press; varying vec2 vUv; void main(){ vec4 c=texture2D(map,vUv); if(c.a<.04) discard; float d=(vUv.x+vUv.y)*.5-glint; float b=exp(-d*d*260.); vec3 col=c.rgb*(1.-press*.22)+vec3(1.,.96,.82)*b*.5*c.a+vec3(1.,.82,.36)*glow*.4; gl_FragColor=vec4(col,c.a);\n#include <colorspace_fragment>\n}';
+ const COIN_FS='uniform sampler2D map; uniform float glint, glow, press, tilt; varying vec2 vUv; void main(){ vec4 c=texture2D(map,vUv); if(c.a<.04) discard; float d=(vUv.x+vUv.y)*.5-glint; float b=exp(-d*d*320.); float hx=vUv.x-(.38+tilt*1.8), hy=vUv.y-.64; float sh=exp(-(hx*hx*14.+hy*hy*22.)); vec2 sp=vUv-vec2(.38+tilt*1.8,.64); float star=(exp(-abs(sp.x)*90.)*exp(-abs(sp.y)*14.)+exp(-abs(sp.y)*90.)*exp(-abs(sp.x)*14.))*(.5+.5*sin(glint*9.)); vec3 col=c.rgb*(1.08-press*.22)+vec3(1.,.97,.86)*(b*.85+sh*.32+star*.55)*c.a+vec3(1.,.82,.36)*glow*.4; gl_FragColor=vec4(col,c.a);\n#include <colorspace_fragment>\n}';
  COINS.forEach((d,i)=>{ const g=new THREE.Group(); coinG.add(g);
-  const u={map:{value:coinFace(d)},glint:{value:-1},glow:{value:0},press:{value:0}};
+  const u={map:{value:coinFace(d)},glint:{value:-1},glow:{value:0},press:{value:0},tilt:{value:0}};
   const face=new THREE.Mesh(faceGeo,new THREE.ShaderMaterial({uniforms:u,vertexShader:COIN_VS,fragmentShader:COIN_FS,transparent:true,fog:false})); face.position.z=.081; face.renderOrder=20;
   const back=new THREE.Mesh(faceGeo,face.material); back.rotation.y=Math.PI; back.position.z=-.081; back.renderOrder=20;
   const edge=new THREE.Mesh(edgeGeo,new THREE.MeshBasicMaterial({map:edgeTex,fog:false,toneMapped:false})); edge.renderOrder=19;
@@ -411,7 +412,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    c.g.position.set(c.home.x,c.home.y+bob-(1-ein)*c.r*6-eo*c.r*7,c.home.z-pz+c.hov*c.r*.4+eo*1.2);
    const s=c.r*(1+c.hov*.08-Math.sin(Math.min(1,c.p)*Math.PI)*.1)*(1-eo*.6); c.g.scale.set(s,s,s);
    const spinE=1-Math.pow(1-(1-c.spin),3); c.g.rotation.set(reduce?0:Math.sin(t*.9+i)*.08,(reduce?0:Math.sin(t*.7+i*1.3)*.12)+(c.spin>0?spinE*TAU:0)+eo*3,0);
-   c.u.press.value=Math.min(1,c.p*1.4); c.u.glow.value=c.hov*.5+unlockFx; c.u.glint.value=-1;
+   c.u.press.value=Math.min(1,c.p*1.4); c.u.tilt.value=reduce?0:Math.sin(c.g.rotation.y)*.25+Math.sin(t*.5+i)*.04; c.u.glow.value=c.hov*.5+unlockFx; c.u.glint.value=-1;
    if(!reduce){ const gl=((t*.55-i*.08)%2.4+2.4)%2.4; c.u.glint.value=gl*1.4-.2; } });
   if(B.mode==='enter'&&coins.every(c=>c.out>=1)){ coinG.visible=false; coinsGone=true; } }
  let hotCoin=null;
