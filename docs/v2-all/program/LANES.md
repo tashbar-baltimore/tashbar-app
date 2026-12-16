@@ -17,6 +17,10 @@
 | 3L | Grammar and Mechanics, Grades 2-6 | lessons | session_0185JPkybiQZSNyHXFoCChjU, 2026-12-16 | `v2/app/grammar/` | `docs/v2-all/pieces/core-grammar.md` |
 | 3G | Grammar | game: The Switch Yard | open. FIRST check 1.0's builder (claim-game-G-E3): port the newest 1.0 Switch Yard, never rebuild it | `v2/app/games/switch-yard/` | create `docs/v2-all/pieces/switch-yard.md` |
 | 3G2 | Mechanics | game: The Case Files | session_01BjE2DbGAHSm7jag1UWLUC9 (claim-v2-case-files); quiet since 2026-12-15 19:51, may be taken over | `v2/app/games/case/` | `docs/v2-all/pieces/case-files.md` + `case-files-HANDOFF.md` |
+| REV3 | Review: any family (oldest unreviewed batch first) | independent reviews (PROMPT-V4 section 3) | open | `docs/v2-gallery/reviews/` (own files only) | |
+| REV4 | Review: any family (oldest unreviewed batch first) | independent reviews (PROMPT-V4 section 3) | open | `docs/v2-gallery/reviews/` (own files only) | |
+| BLEND | Game half of every lesson | the shared stage: after the check, the lesson opens its game at the same skill (placeholder "Coming soon" when not ready) (PROMPT-V4 section 4) | open | `v2/app/stage/` | |
+| 3L2 | Grammar and Mechanics, second builder | lessons: split the levels with 3L from 3L's HANDOFF; never write in 3L's files | open | `v2/app/grammar/` (the levels agreed with 3L only) | `docs/v2-all/pieces/core-grammar.md` |
 | ART-PX | Word pictures (Pixabay) | pictures for the lessons, all subjects | session_01JPKZXFxD9HeENJjxthcf2T, 2026-12-16 (following `docs/v2-all/program/PIXABAY-PROMPT.md`; the key is saved as `PIXABAY_API_KEY` on this environment) | `art/` + the `PIC` map in `v2/app/g2-words/ws-unit.js` | `docs/v2-all/pieces/khaver-core.md` |
 | 4 | Number line, fractions, decimals | lessons + The Harbour Pilot | opens after families 1-3 | | |
 | 5 | Key words | The Word Tower | opens after families 1-3 | | |
