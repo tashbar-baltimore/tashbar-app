@@ -70,8 +70,8 @@ GRU({
     P(WD, '<b>Tzvi Hirsch slid down the hill ___ he chased his cap.</b>', ['until', 'because'], 1, 'Why did he slide? He chased his cap: <b>because</b>.'),
     P(WD, '<b>We will be safe ___ we stay together.</b>', ['if', 'until'], 0, 'Safe, but only if we stay together: <b>if</b>.'),
     P(WD, '<b>The map tore ___ it was soaking wet.</b>', ['because', 'until'], 0, 'Why did it tear? It was wet: <b>because</b>.'),
-    P(WD, '<b>Dovid shouted with joy ___ he saw the arrow.</b>', ['until', 'when'], 1, 'At the time he saw it: <b>when</b>.'),
-    P(WD, '<b>Wait here ___ the ranger comes.</b>', ['until', 'because'], 0, 'Wait up to the time he comes: <b>until</b>.'),
+    P(WD, '<b>Dovid shouted with joy ___ he saw the arrow.</b>', ['but', 'when'], 1, 'At the time he saw it: <b>when</b>. <b>but</b> makes no sense here.'),
+    P(WD, '<b>Wait here ___ the ranger comes.</b>', ['until', 'but'], 0, 'Wait up to the time he comes: <b>until</b>. <b>but</b> makes no sense here.'),
     P(WD, '<b>The boys whispered ___ Avrumi drew a new map.</b>', ['if', 'while'], 1, 'At the same time: <b>while</b>.')
   ],
   L3: [

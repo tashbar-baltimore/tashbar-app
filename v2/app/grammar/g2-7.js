@@ -39,8 +39,8 @@ GRU({
   L1: [
     So('Sort: noun or not a noun?', NN, [['coin', 0], ['ran', 1], ['shul', 0], ['quickly', 1]], 'Nouns: <b>coin, shul</b>.'),
     So('Sort: noun or not a noun?', NN, [['table', 0], ['ate', 1], ['uncle', 0], ['under', 1]], 'Nouns: <b>table, uncle</b>.'),
-    P('Which word is a noun?', '', ['jumped', 'kitchen', 'slowly'], 1, 'You can say <b>the kitchen</b>. A place. A noun.'),
-    P('Which word is a noun?', '', ['basket', 'sweet', 'gave'], 0, 'You can say <b>a basket</b>. A thing. A noun.'),
+    P('Which word is a noun?', '', ['jumped', 'kitchen', 'quickly'], 1, 'You can say <b>the kitchen</b>. A place. A noun.'),
+    P('Which word is a noun?', '', ['basket', 'sweetly', 'gave'], 0, 'You can say <b>a basket</b>. A thing. A noun.'),
     So('Sort: person, place or thing?', PPT, [['rebbe', 0], ['yard', 1], ['plum', 2], ['shul', 1], ['cousin', 0], ['cup', 2]], 'People: <b>rebbe, cousin</b>. Places: <b>yard, shul</b>. Things: <b>plum, cup</b>.'),
     W('Is it a noun? Who\'s right?', '<b>baker</b>', ['Chaim', 'Yes, a person.'], ['Naftali', 'No, an action.'], 0, '<b>the baker</b> makes sense. A baker is a person. A noun.')
   ],
@@ -88,7 +88,7 @@ GRU({
     B('Abba bought a lemon.', 'Add a noun that names a thing.', 'A thing: <b>lemon</b>.', ['sang'], { show: '<p class="spsent">Abba bought a ___.</p>' }),
     W('Is it a noun? Who\'s right?', '<b>slowly</b>', ['Eli', 'Yes, it is a noun.'], ['Shmuli', 'No, it is not.'], 1, '<b>the slowly</b> makes no sense. Not a noun.'),
     T('Eli left his hat in the car.', ['Eli', 'hat', 'car'], 'Tap the three nouns.', 'Nouns: <b>Eli, hat, car</b>.'),
-    P('Which word is a noun?', '', ['bakery', 'tiny', 'gave'], 0, '<b>the bakery</b>: a place. A noun.'),
+    P('Which word is a noun?', '', ['bakery', 'tiny', 'carried'], 0, '<b>the bakery</b>: a place. A noun.'),
     B('The boys played in the yard.', 'Add a noun that names a place.', 'A place: <b>yard</b>.', ['played'], { show: '<p class="spsent">The boys played in the ___.</p>' }),
     So('Sort: noun or not a noun?', NN, [['window', 0], ['drank', 1], ['rabbi', 0], ['over', 1]], 'Nouns: <b>window, rabbi</b>.'),
     T('My brother fed the fish.', ['brother', 'fish'], 'Tap the two nouns.', 'Nouns: <b>brother, fish</b>.')

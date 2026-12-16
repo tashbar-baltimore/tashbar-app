@@ -4,7 +4,7 @@
    Same predicate: join the subjects (Eli and Shmuli sold plums). Same subject: join the predicates (Abba baked buns and sliced plums).
    Builds on: Lesson 5, predicates (and Lesson 4, subjects). Engine: gr-unit.js. Story: Shmuli and Eli's snack stand. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
-var SP = ['the subject (naming part)', 'the predicate (telling part)'], JN = ['Joined subjects', 'Joined predicates'];
+var SP = ['the subject (naming part)', 'the predicate (telling part)', 'Neither. Every word is different.'],   /* a third choice longer than both (MISTAKES 7c) */ JN = ['Joined subjects', 'Joined predicates'];
 var two = function (a, b) { return '<p class="spsent">' + a + '<br>' + b + '</p>'; };
 GRU({
   id: 'gr-g2-6', code: 'GRAM.L02.06',
@@ -79,7 +79,7 @@ GRU({
     why: 'The subject repeats. Say <b>Eli</b> once and join what he did: <b>Eli sold plums and buns.</b>', pay: 'No repeats!',
     fix: B('Eli sold plums and buns.', 'Fix it. Build it.', 'Say <b>Eli sold</b> once: <b>Eli sold plums and buns.</b>', ['Eli']) },
   mixed: [
-    P('Which is the action word?', '<b>Zeidy tasted the bun.</b>', ['Zeidy', 'bun', 'tasted'], 2, 'What did Zeidy do? He <b>tasted</b>.'),
+    P('Which is the action word?', '<b>Zeidy tasted the challah.</b>', ['Zeidy', 'challah', 'tasted'], 2, 'What did Zeidy do? He <b>tasted</b>.'),
     T('The two hungry boys ran over.', ['The', 'two', 'hungry', 'boys'], 'Tap every word of the subject.', 'Who ran over? <b>The two hungry boys</b>.'),
     P('What kind of sentence is it?', '<b>How sweet this plum is!</b>', ['a statement', 'a question', 'a command', 'an exclamation'], 3, 'A strong feeling. An exclamation.'),
     So('Sort: sentence or fragment?', ['Sentence', 'Fragment'], [['The stand opened.', 0], ['A box of buns.', 1], ['Abba paid.', 0], ['Next to the stand.', 1]], 'Sentences: <b>The stand opened. Abba paid.</b>')

@@ -6,13 +6,13 @@
 ## Lessons
 | # | Skill | Code | Page | Status |
 |---|---|---|---|---|
-| G4-1 | The four kinds of sentences | GRAM.L04.01 | `/grammar/g4-1.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy |
-| G4-2 | Complete and simple subjects and predicates | GRAM.L04.02 | `/grammar/g4-2.html` | DRAFT: same |
-| G4-3 | Compound subjects and predicates | GRAM.L04.03 | `/grammar/g4-3.html` | DRAFT: same |
-| G4-4 | Compound sentences and conjunctions | GRAM.L04.04 | `/grammar/g4-4.html` | DRAFT: same |
-| G4-5 | Complex sentences | GRAM.L04.05 | `/grammar/g4-5.html` | DRAFT: same |
+| G4-1 | The four kinds of sentences | GRAM.L04.01 | `/grammar/g4-1.html` | REVIEWED: Pass (GRAM-G4-A, 1L0), all points fixed |
+| G4-2 | Complete and simple subjects and predicates | GRAM.L04.02 | `/grammar/g4-2.html` | REVIEWED: Pass |
+| G4-3 | Compound subjects and predicates | GRAM.L04.03 | `/grammar/g4-3.html` | REVIEWED: Pass |
+| G4-4 | Compound sentences and conjunctions | GRAM.L04.04 | `/grammar/g4-4.html` | REVIEWED: Pass |
+| G4-5 | Complex sentences | GRAM.L04.05 | `/grammar/g4-5.html` | REVIEWED: Pass |
 
-All five: audit 2026-12-16 meets every rule but the independent review. Review asked: GRAM-G4-A in the LANES review queue.
+All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all MEET THE RULES. Its 3 points fixed: g4-1 L1 now mixes a find (tap every command) and a build into the kind picks, and the cap item says 'calmly'; g4-4 oops decoy names dog (was already fixed); g4-5 L2 wrong words that cannot fit (but). Re-tested 0 fails.
 
 ## Done
 - g4-1 Four kinds of sentences (GRAM.L04.01): built, Done at 1366 and 390 (with misses), 0 fails; audit: everything met except the independent review.
@@ -23,9 +23,10 @@ All five: audit 2026-12-16 meets every rule but the independent review. Review a
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
-1. GRAM-G4-A (g4-1 to g4-5) waits for review (PROMPT-V4: at most one batch waiting; no new lessons until it is back).
-2. Done while waiting: reviewed GRAM-G3-A (`docs/v2-gallery/reviews/grammar-g3-a.json`); fixed MISTAKES 32 in my own g4-1, g4-4, g4-5 before review. Next while it waits: review the oldest batch in the LANES review queue that I did not build and nobody has taken (write the review file in `docs/v2-gallery/reviews/`, scores per lesson, wrong answers first; add new mistake kinds to MISTAKES.md).
-3. When GRAM-G4-A comes back: fix every point, look for the same mistake in all five, re-test, ask re-review; then build g4-6 to g4-10 (run-ons; common and proper nouns; singular and plural; irregular and collective; possessive nouns), same story world (Books B1/B5 of the Grades 4-5 cast, `core-c45-b1-*`, `core-c45-b5-*`).
+1. Build g4-6 to g4-10 (batch GRAM-G4-B): run-on sentences; common and proper nouns; singular and plural; irregular and collective; possessive nouns (codes and order from the Level 4 map in `core-grammar.md`). Story: Books B1 / B5 of the Grades 4-5 cast (pictures core-c45-b1-*, core-c45-b5-*; search art/CATALOG.md). Same files as g4-1 (copy g4-5.html for the page; add each to v2/tests/g2-math-pv.js LESSONS and program.json).
+2. Per batch: rules against 5 breaking cases, every answer, MISTAKES list (esp. 7c, 22, 32, 36), test 1366 and 390, look, line edit, audit, mk.py, queue row.
+3. While GRAM-G4-B waits: review the oldest unreviewed batch I did not build.
+- Also done: reviewed GRAM-G3-A and GRAM-G2-B (one wrong answer found in g2-13; MISTAKES 36). My sync.sh now stops on a table row changed on both sides (MISTAKES 37).
 
 ## Decided and why
 - Story world: the Grades 4-5 cast and Book B2 (camp, storm, lost on the trail) so Level 4 boys see their own cast; our own sentences.
@@ -37,7 +38,6 @@ All five: audit 2026-12-16 meets every rule but the independent review. Review a
 - Built sentences that start with a name (Scout, Avrumi) cannot take an alt order that starts with a small word (the engine capitalizes the first tile only when the first word is not a name): so every join with two right orders starts both halves with the same kind of word.
 
 ## Open problems / waits on
-- "Builds on" is not shown on the first screen: gr-unit.js does not pass `builds` to PV.run yet (3L is fixing it in the maker, REV1 note).
 - Game half: The Switch Yard has no Level 4 lines yet, so the lesson ends with its "Coming soon" screen (waits on seat 3G).
 
 - Look: GR.tap marks the words he taps with a strike-through (the proofreading look in pv.js `.fainw.on`). For "tap the subject" a highlight would read better; a stage change for seat BLEND/3L (not mine to edit).
