@@ -11,7 +11,7 @@
 | G4-3 | Compound subjects and predicates | GRAM.L04.03 | `/grammar/g4-3.html` | REVIEWED: Pass |
 | G4-4 | Compound sentences and conjunctions | GRAM.L04.04 | `/grammar/g4-4.html` | REVIEWED: Pass |
 | G4-5 | Complex sentences | GRAM.L04.05 | `/grammar/g4-5.html` | REVIEWED: Pass |
-| G4-6 | Run-on sentences and how to fix them | GRAM.L04.06 | `/grammar/g4-6.html` | DRAFT: test passes, looked at as a boy; review asked (GRAM-G4-B) |
+| G4-6 | Run-on sentences and how to fix them | GRAM.L04.06 | `/grammar/g4-6.html` | REVIEWED: Pass |
 | G4-7 | Common and proper nouns | GRAM.L04.07 | `/grammar/g4-7.html` | DRAFT: same |
 | G4-8 | Singular and plural nouns | GRAM.L04.08 | `/grammar/g4-8.html` | DRAFT: same |
 | G4-9 | Irregular and collective nouns | GRAM.L04.09 | `/grammar/g4-9.html` | DRAFT: same |
@@ -28,7 +28,7 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
-1. GRAM-G4-B (g4-6 to g4-10) waits for review (queue row in LANES). No new lessons until it is back (PROMPT-V4).
+1. GRAM-G4-B reviewed by BLEND 2026-12-16 (no wrong answers; g4-6, g4-10 Pass; g4-7, g4-8, g4-9 one line each). All fixed; GRAM-G4-B-FIX (re-review) waits. No new lessons until it is back (PROMPT-V4).
 2. While it waits: review the oldest unreviewed batch I did not build (LANES review queue); fix any AIM FOR misses in my own lessons.
 3. When GRAM-G4-B comes back: fix every point, check all ten for the same mistake, re-test; then g4-11 to g4-15 (MECH.L04.01 plurals and possessives; GRAM.L04.11 action verbs; L04.12 verb tenses; L04.13 subject-verb agreement; L04.14 main and helping verbs). Pictures: the Grades 4-5 books still unused here (search art/CATALOG.md for core-c45-b3, -b4, -b6...).
 - Done before: reviewed GRAM-G3-A and GRAM-G2-B (one wrong answer found in g2-13; MISTAKES 36). My sync.sh stops on a table row changed on both sides (MISTAKES 37).
