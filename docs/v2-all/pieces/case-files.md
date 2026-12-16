@@ -56,3 +56,10 @@ the boy on the shared painted models, documents on paper with ink stamps and let
 
 ## Open questions
 - HOS QUESTION: The Case Files' 1.0 people pictures (GAME-E4-1: Reb Tzvi and the townsmen) never came back. Shall I send that order again from your image account?
+
+## Review 1 (REV3, 2026-12-16): Needs work
+Scores: look 3, correctness 4, excitement 3, fun 3, feel 4 (file `docs/v2-gallery/reviews/case-files-rev3.json`). 0 wrong keys in all 536 documents (checked by hand); `v2/tests/case.js` 0 FAIL.
+The 3 changes that matter most:
+1. K1 marks a short opening with no comma wrong ("Before Pesach the families ..."), but the fixed copies of C12, C17 and Z16 show "On Tuesday the press ran all night." as right. Keep K1's mistakes to clause openers and long openers, or add the comma to those fixed copies.
+2. WHY card: for a missing mark, don't strike out the word (it says the word was wrong); show a caret or gap where the mark goes.
+3. Put the story on the play screen: the case board's pins, a line from Reb Tzvi between documents, and the people pictures (GAME-E4-1).

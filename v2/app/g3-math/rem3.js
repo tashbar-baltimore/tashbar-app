@@ -1,7 +1,7 @@
 /* v2/app/g3-math/rem3.js: Grade 3 Math, divide with remainders (MATH.OPS.L04.16; Harcourt Grade 3 order, sources/math-workbooks.md).
    I can divide and tell what is left over. Builds on g3-math div2 (division facts: think of the times fact).
    Story: packing cookie plates for a kiddush. Deal the cookies (kind `deal` with rem: stop when the plates cannot each get one more),
-   then write it: 23 ÷ 4 = 5 R 3. Big moment: three kiddush orders. Shared pieces: ../g4-math/g4.js. */
+   then write it: 23 ÷ 4 = 5 R 3. Big moment: five kiddush orders. Shared pieces: ../g4-math/g4.js. */
 (function () {
   var R = PV.rnd, B = G4.big;
   var PIC = { scene: '/pics/core-math-ops0402-today.webp', alt: 'Four boys at a table with plates that each hold the same number of cookies', ck: '/pics/chocolate-chip-cookie-one.webp',
@@ -73,7 +73,7 @@
     var o = ORD[oi], t = { n: o[0], k: o[1], q: Math.floor(o[0] / o[1]), r: o[0] % o[1] }; window.__big = { ask: true }; STAGE.item();
     var it = I.deal(t); it.say = o[2] + ': ' + o[0] + ' cookies on ' + o[1] + ' plates.'; it.pay = t.q + ' R ' + t.r + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[2], slip: o[0] + ' ÷ ' + o[1] + ' = ' + t.q + ' R ' + t.r }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
-      G4.bigHead(PIC.scene, PIC.alt, 'Three orders of cookie plates.'));
+      G4.bigHead(PIC.scene, PIC.alt, 'Five orders of cookie plates.'));
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '25 ÷ 4 = 5 R 5 ?'),

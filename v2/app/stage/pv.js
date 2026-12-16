@@ -176,6 +176,10 @@
     draw();
   };
 
+  /* EXPRESSIONS (kind expr): PV.X(o, a, b, p) makes a part (p = in ( )); PV.xval works it out; PV.xtxt writes it as text */
+  PV.X = function (o, a, b, p) { return { o: o, a: a, b: b, p: !!p }; };
+  PV.xval = function (t) { if (typeof t !== 'object') return t; var a = PV.xval(t.a), b = PV.xval(t.b); return t.o === '+' ? a + b : t.o === '−' ? a - b : t.o === '×' ? a * b : a / b; };
+  PV.xtxt = function (t) { if (typeof t !== 'object') return PV.fmt(t); var s = PV.xtxt(t.a) + ' ' + t.o + ' ' + PV.xtxt(t.b); return t.p ? '(' + s + ')' : s; };
   /* the "why" for a miss: name the place that slipped, in one short line */
   PV.whyNum = function (n, got) {
     if (n === got) return '';
@@ -948,6 +952,52 @@
         };
       };
       drawDs(); return;
+    }
+    if (it.kind === 'expr') {   /* EXPRESSIONS (Grade 4): it.t = a tree from PV.X (numbers, or { o, a, b, p }: p = in ( )). He taps the sign to do first (a part
+         whose two sides are numbers: inside ( ) first, else left to right), writes what it makes, and the expression gets shorter, until one number is left. */
+      var xt = JSON.parse(JSON.stringify(it.t)), xsel = null, xbad = false;
+      var xget = function (t, p) { for (var q = 1; q < p.length; q++) t = t[p[q]]; return t; };
+      var xok = function (t) { return typeof t === 'object' && typeof t.a === 'number' && typeof t.b === 'number'; };
+      var xseq = function () { var t = JSON.parse(JSON.stringify(it.t)), out = [], first = function (u, p) { if (typeof u !== 'object') return null; if (xok(u)) return p; return first(u.a, p + 'a') || first(u.b, p + 'b'); };
+        for (var g = 0; g < 20 && typeof t === 'object'; g++) { var p = first(t, 'r'), u = xget(t, p), v = PV.xval(u); out.push([p, String(v)]);
+          if (p === 'r') t = v; else xget(t, p.slice(0, -1))[p.slice(-1)] = v; } return out; };
+      it._steps = xseq();
+      var xr = function (t, p) { if (typeof t !== 'object') return '<span class="xn">' + PV.fmt(t) + '</span>';
+        var on = xsel === p, inner = xr(t.a, p + 'a') + '<button class="xo' + (on ? ' on' : '') + '" data-xo="' + p + '">' + t.o + '</button>' + xr(t.b, p + 'b');
+        return '<span class="xg' + (on ? ' on' : '') + '">' + (t.p ? '<span class="xp">(</span>' : '') + inner + (t.p ? '<span class="xp">)</span>' : '') + '</span>'; };
+      PV.show(sc, head + STAGE.say(it.say || 'Work it out, one part at a time.') + (it.show || '') + '<div class="xexp" id="xe"></div><div class="runline" id="rl"></div><div id="w"></div>');
+      var drawX = function () {
+        $('#xe').innerHTML = xr(xt, 'r');
+        if (!quiet) $('#rl').innerHTML = xsel ? 'Write what this part makes.' : 'Tap the sign to do first.';
+        $('#w').innerHTML = '';
+        $$('#xe [data-xo]').forEach(function (b) { b.onclick = function () { if (xsel) return; var p = b.dataset.xo, u = xget(xt, p);
+          if (!xok(u)) { finish(false, 'sign ' + u.o, b, it.whyFirst || ('Do the part in ( ) first. With no ( ), go from left to right. ' + (it.why || ''))); return; }
+          STAGE.tone([[620, .05, .08, 'sine']]); xsel = p; drawX();
+          PV.pad($('#w'), function (val, el) { var want = PV.xval(u), last = xsel === 'r';
+            if (val !== want) { if (!quiet) { finish(false, val, el, PV.fmt(u.a) + ' ' + u.o + ' ' + PV.fmt(u.b) + ' = ' + PV.fmt(want) + '. ' + (it.why || '')); return; } xbad = true; }
+            if (last) { finish(!xbad && val === it.n, val, el, it.why); return; }
+            xget(xt, xsel.slice(0, -1))[xsel.slice(-1)] = want; xsel = null; STAGE.tone([[700, .05, .08, 'sine']]); drawX(); }, 6); }; });
+      };
+      drawX(); return;
+    }
+    if (it.kind === 'barq') {   /* THE BAR MODEL WITH A LETTER (Grade 4): it.top = the whole bar (a number or the letter), it.parts = the parts below (numbers or the letter);
+         he taps the sign that finds the letter (it.op, from it.a and it.b), then writes it. it.L = the letter (default n). */
+      var bL = it.L || 'n', bst = 0, cell = function (v) { return v === bL ? '<b class="blet">' + bL + '</b>' : PV.fmt(v); };
+      /* it.rows (compare, "times as many"): [[name, [boxes], total label or ''], ...]; each box is one same-size part, so 3 times as many is 3 boxes */
+      var bmx = it.rows ? Math.max.apply(null, it.rows.map(function (r) { return r[1].length; }).concat([8])) : 0, bw = 'width:calc((100% - ' + 4 * (bmx - 1) + 'px) / ' + bmx + ')';
+      var bar = it.rows ? '<div class="barq bqcmp">' + it.rows.map(function (r) { return '<div class="bqrow"><span class="bqn">' + r[0] + '</span><div class="bqbx">' +
+          r[1].map(function (v) { return '<div class="bqp" style="' + bw + '">' + cell(v) + '</div>'; }).join('') + '</div><span class="bqt">' + (r[2] !== '' && r[2] != null ? '= ' + cell(r[2]) : '') + '</span></div>'; }).join('') + '</div>' :
+        '<div class="barq"><div class="bqrow"><div class="bqtop">' + cell(it.top) + '</div></div><div class="bqrow">' +
+        it.parts.map(function (v) { return '<div class="bqp">' + cell(v) + '</div>'; }).join('') + '</div></div>';
+      PV.show(sc, head + STAGE.say(it.say || 'Find ' + bL + '.') + (it.show || '') + bar + '<div class="runline" id="rl"></div><div class="opbtns" id="bqo"></div><div id="w"></div>');
+      var drawB = function () {
+        if (!quiet) $('#rl').innerHTML = bst ? 'Work it out.' : 'Which sign finds ' + bL + '?';
+        $('#bqo').innerHTML = bst ? '<div class="num" style="text-align:center">' + bL + ' = ' + PV.fmt(it.a) + ' ' + it.op + ' ' + PV.fmt(it.b) + '</div>' :
+          ['+', '−', '×', '÷'].map(function (o) { return '<button class="pk bqsign" data-bo="' + o + '">' + o + '</button>'; }).join('');
+        $$('[data-bo]').forEach(function (b) { b.onclick = function () { if (b.dataset.bo !== it.op) { finish(false, 'sign ' + b.dataset.bo, b, it.whyOp || it.why); return; }
+          STAGE.tone([[620, .05, .08, 'sine']]); bst = 1; drawB(); PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); }, 6); }; });
+      };
+      drawB(); return;
     }
     if (it.kind === 'area') {   /* the area model (multiply by 1 digit, Grades 3-4): the number splits into its places; he writes each part's product, then adds the parts. it.a, it.b (1 digit) */
       var ap = String(it.a).split('').map(function (d, i2, arr) { return +d * Math.pow(10, arr.length - 1 - i2); }).filter(function (x) { return x; }), av = [], ai2 = 0, abuf = '', abad = false;

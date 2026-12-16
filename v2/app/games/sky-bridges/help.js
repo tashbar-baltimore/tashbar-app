@@ -33,6 +33,7 @@
       if (lv === 'A2' || a === b) return ['A double: the same number twice.', 'Double ' + a + '.'];
       if (Math.abs(a - b) === 1) return ['Near doubles: double the smaller number.', 'Double ' + lo + ', then 1 more.'];
       if (lo <= 2) return ['Adding ' + lo + '? Start at ' + hi + '.', 'Count on ' + lo + (lo === 1 ? ' more.' : lo === 0 ? ': nothing more.' : ' more.')];
+      if (hi === 10) return ['Adding to 10? Keep the 10.', 'The ' + lo + ' goes in the ones place.'];   /* 10 + 8: a ten and 8 ones (review 2: no 'fill 10 up to 10') */
       if (hi === 9) return ['Adding 9? Add 10, then take 1 away.', hi === a ? b + ' + 10, then 1 less.' : a + ' + 10, then 1 less.'];
       if (hi === 8) return ['Adding 8? Add 10, then take 2 away.', (hi === a ? b : a) + ' + 10, then 2 less.'];
       if (a + b > 10) return ['Make a 10 first.', 'Take from ' + lo + ' to fill ' + hi + ' up to 10.', 'Then add what is left.'];
@@ -43,7 +44,7 @@
     if (op === '×') {
       if (it.unit === 10) { var t = a % 10 === 0 && a >= 10 ? a : b, sm = t === a ? b : a;   /* times tens: the small fact, then the tens (g3-math/times5) */
         return ['Small fact first: ' + (t === a ? (a / 10) + ' × ' + b : a + ' × ' + (b / 10)) + '.', 'Then put the 0 on the end.']; }
-      if (lv === 'MQ') return hi > 5 ? ['A square: ' + a + ' rows of ' + a + '.', 'Break it apart: 5 × ' + a + ', then ' + (a - 5) + ' × ' + a + ' more.'] : ['A square: ' + a + ' rows of ' + a + '.', 'Count by ' + a + 's, ' + a + ' times.'];
+      if (lv === 'MQ') return a === 1 ? ['A square: 1 row of 1.', 'Times 1: the number stays the same.'] : hi > 5 ? ['A square: ' + a + ' rows of ' + a + '.', 'Break it apart: 5 × ' + a + ', then ' + (a - 5) + ' × ' + a + ' more.'] : ['A square: ' + a + ' rows of ' + a + '.', 'Count by ' + a + 's, ' + a + ' times.'];
       var n = { M1: lo, M2: 2, M3: (a === 10 || b === 10) ? 10 : 5, M4: 4, M5: 3, M6: 6, M7: 7, M8: 8, M9: 9, M11: 11, M12: 12 }[lv];
       if (n == null && (lv === 'MZ') && hi >= 11) n = hi;
       var other = n == null ? null : (a === n ? b : a), g = a + ' × ' + b + ' is ' + a + (a === 1 ? ' group of ' : ' groups of ') + b + '.';
