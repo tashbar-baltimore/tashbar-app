@@ -92,3 +92,6 @@ Rule 13: the stage (Andika), nothing set here.
 - Rule 12: the 25 lines with 2 levers (S1-S4, S6, E8, C9, N2, N3, P1, P2, G1, A1, F1, B1, F2, CS4, CX4) and the 7 two-word lines (S5, E10, O12, N4, G2, A2, SS4) play as cuts of 4-5 cars, "Tap every car for <track>" / "where the yellow word is ..." with 2-3 right, paid only when every car is right (`cutLine`, `nextCut`, `send` in `games/switch-yard/game.js`). 3- and 4-lever lines stay one car at a time.
 - Rule 13: `sw.css` loads Andika (body font); the 3D word plates use Andika.
 - Test: `node v2/tests/switch-yard.js` plays cuts with real taps, 0 FAIL. In review as SW-4-FIX.
+
+### Level 4 grammar, Who's right? (3L3, 2026-12-16, MISTAKES 56)
+Every Who's right? in g4-1 to g4-15 (44 items) now has a third person (`c` in GR.who) with a real wrong answer, so none is a 2-way guess. All 15 Done at 1366 and 390, 0 fails.

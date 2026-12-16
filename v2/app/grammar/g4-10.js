@@ -47,7 +47,7 @@ GRU({
     P('Who owns the notebook?', '<b>the boys\' notebook</b>', ['just one boy', 'many boys', 'we cannot tell'], 1, 'The apostrophe comes after the s: <b>boys\'</b>. Many boys own it.', { keep: true, hint: 'Where is the apostrophe?' }),
     P(FITS, '<b>The ___ keys jingled.</b> (one custodian)', ['custodians\'', 'custodian\'s', 'custodians'], 1, 'One owner: add \'s. <b>Custodian\'s</b>.', { hint: 'One owner or many?' }),
     B('The boys\' notebook was hidden.', OWN, 'Many boys, and boys ends in s: add just \'. <b>Boys\'</b>.', ['boy\'s', 'boys'], { show: S('(Many boys own it.) The ___ notebook was hidden.'), hint: 'Many owners. Does the word end in s?' }),
-    W('Who is right?', '<b>Two dogs: the ___ bones</b>', ['Yehuda', 'dogs\''], ['Avrumi', 'dog\'s'], 0, 'Two dogs, and dogs ends in s: <b>dogs\'</b>.', { hint: 'How many dogs?', pay: 'Yehuda got it!' })
+    W('Who is right?', '<b>Two dogs: the ___ bones</b>', ['Yehuda', 'dogs\''], ['Avrumi', 'dog\'s'], 0, 'Two dogs, and dogs ends in s: <b>dogs\'</b>.', { c: ['Nosson', 'dogs'], hint: 'How many dogs?', pay: 'Yehuda got it!' })
   ],
   levels: ['Level 1: one owner or many?', 'Level 2: pick the owner word', 'Level 3: build it right'],
   L1: [
@@ -56,7 +56,7 @@ GRU({
     P('Who owns the boat?', '<b>the sailors\' boat</b>', ['just one sailor', 'many sailors', 'we cannot tell'], 1, 'The apostrophe comes after the s: many sailors.', { keep: true }),
     P('Who owns the drawing?', '<b>Avrumi\'s drawing</b>', ['one boy', 'many boys', 'we cannot tell'], 0, '<b>Avrumi\'s</b>: one boy owns it.', { keep: true }),
     P('How many dogs own the bowls?', '<b>the dogs\' bowls</b>', ['just one dog', 'two or more', 'we cannot tell'], 1, 'The apostrophe comes after the s: more than one dog.', { keep: true }),
-    W('Who is right?', '<b>the geese\'s pond</b>', ['Nosson', 'It is just one goose.'], ['Binyamin', 'It is many geese.'], 1, '<b>Geese</b> means many. A plural with no s adds \'s.')
+    W('Who is right?', '<b>the geese\'s pond</b>', ['Nosson', 'It is just one goose.'], ['Binyamin', 'It is many geese.'], 1, '<b>Geese</b> means many. A plural with no s adds \'s.', { c: ['Dovid', 'We cannot tell.'] })
   ],
   L2: [
     P(FITS, '<b>The ___ box was silver.</b> (one rebbe)', ['rebbes\'', 'rebbe\'s', 'rebbes'], 1, 'One owner: <b>rebbe\'s</b>.'),
@@ -97,7 +97,7 @@ GRU({
     P(FITS, '<b>The ___ desk was neat.</b> (one rebbe)', ['rebbe\'s', 'rebbes\'', 'rebbes'], 0, 'One owner: <b>rebbe\'s</b>.'),
     P('Who owns the toys?', '<b>the children\'s toys</b>', ['just one child', 'many children', 'we cannot tell'], 1, '<b>Children</b> means many. A plural with no s adds \'s.', { keep: true }),
     B('The boys\' bikes were outside.', OWN, 'Many boys, ends in s: <b>boys\'</b>.', ['boy\'s', 'boys'], { show: S('(Many boys own them.) The ___ bikes were outside.') }),
-    W('Who is right?', '<b>One cat: the ___ bowl</b>', ['Dovid', 'cat\'s'], ['Nosson', 'cats\''], 0, 'One owner: <b>cat\'s</b>.'),
+    W('Who is right?', '<b>One cat: the ___ bowl</b>', ['Dovid', 'cat\'s'], ['Nosson', 'cats\''], 0, 'One owner: <b>cat\'s</b>.', { c: ['Yehuda', 'cats'] }),
     P(NEEDA, '<b>Nossons cap fell downstairs.</b>', ['Nossons', 'cap', 'downstairs'], 0, 'The cap belongs to Nosson: <b>Nosson\'s</b>.'),
     So(OMS, OM, [['the geese\'s pond', 1], ['the goose\'s egg', 0], ['the men\'s boat', 1], ['the man\'s net', 0]], 'Many: <b>geese\'s, men\'s</b>. One: <b>goose\'s, man\'s</b>.'),
     P(FITS, '<b>The ___ coats were warm.</b> (many men)', ['mens\'', 'man\'s', 'men\'s'], 2, '<b>Men</b> has no s: add \'s. <b>Men\'s</b>.'),
