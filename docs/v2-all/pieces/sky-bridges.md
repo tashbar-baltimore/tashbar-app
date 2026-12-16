@@ -134,3 +134,10 @@ All 10 pictures came to the Drive art inbox (issue #1489) and are in `art/` with
 - The faces: the painted face sheets replace the built eyes, brows, nose and mouth; the mood picks the face (boy: happy, thinking, "oh!"; guide: warm smile, eager when he points, proud when he cheers). The guide's beard now hangs below his smile.
 - The title screen shows the title painting behind the card.
 - Also: three new Grade 1 Math map rows (MATH.OPS.L02.02, .05, .06) now name their levels (S1, A3, A7), so the map check passes.
+
+## Level 6: The Cloud Citadel (chapter 8, 2026-12-16)
+2L's Level 6 Math plan asked for Sky Bridges levels ("level to come"). Six levels, 152 facts, each written out (op `ex`; the bank works out every answer from the numbers, and a worked line for the WHY card):
+X7 Powers and order (OPS.L07.03), P7 Smart order (ALG.L07.05: make 10 or 100, split a number), I7 Add and take away negatives (NUM.L07.01), I8 Times and divide negatives (NUM.L08.02), V7 Letters and roots (ALG.L07.04), Q7 Find x (ALG.L07.06). The program rows now name them.
+- A beam is a length, so every answer is a whole number above 0; the integer levels ask only facts with a positive answer (compare and order, and negative answers, stay in the lesson).
+- The friend's wrong beam (Who's right?, Check the beam) is the likely mistake: 3² + 5 built as 11 (3 × 2 + 5), 6 × 25 × 4 as 150, −3 + 10 as 13.
+- Round answers of 200 and up use planks of 100 (as times tens uses planks of 10); a long card wraps on a phone.
