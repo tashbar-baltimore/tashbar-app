@@ -13,4 +13,5 @@
 - **Words Book 5, sections 1-2:** the same 28 units already in `spelling-g5.md` (checked: same titles, same order). Nothing new.
 - **My Short Vowel Book** (sent again): already listed above (K-1 phonics, later).
 - **K-1 phonics** ("CVC words" packet, 132 pages: for each short vowel, say it, then first sound, middle sound, last sound, missing sounds, then mixed; "Phonics practice 1", 100 pages: letters a-z and capitals, short vowels in the middle with rhymes, -ck, -ff, -ll, -ss, ch, sh, th, -ng, then j, v, w, x, y, z, zz, qu, alphabetical order, ai, oo ...): their order is in the Grade 1 Word Study rows (`phonics-k1.md`). "Long I worksheets plus review" was over the size limit.
-- **Too big to download (over 12 MB), to be sent again smaller:** Book 4 Multiplication sections 1, 2 and 3; Book 6 Multiplication 6, 7, 8; Grade 1 books 1.3 and 1.4; 7 Pre-Algebra; Preschool Math; Kindergarten Student 1; Long I worksheets; the Grade 3 spelling book (from before).
+- **Sent again in parts (2026-12-16) and read:** Book 4 (4.1a-4.3b), Book 6 (6a, 6b), Pre-Algebra (parts 1a and 2).
+- **Still too big (over 12 MB), to be sent again in parts:** Grade 1 books 1.3 and 1.4; Preschool Math; Kindergarten Student 1; Long I worksheets; Long U + review; the Grade 3 spelling book (from before). Long O is a Drive link (to be shared or attached).
