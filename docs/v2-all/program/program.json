@@ -898,6 +898,13 @@
       "game": "The Builders' Yard (Level 1 rungs coming)"
      },
      {
+      "skill": "Take away tens (70 - 30, 56 - 20)",
+      "lesson": "/g1-math/takt.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: subtract tens), after 10 more and 10 less",
+      "code": "MATH.OPS.L02.11",
+      "game": "The Builders' Yard (Level 1 rungs coming)"
+     },
+     {
       "skill": "Add and take away review (book 1.4)",
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
