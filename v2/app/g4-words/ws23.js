@@ -20,7 +20,7 @@ CLUE: { reveal: 'to show something hidden', increase: 'to make bigger', afloat: 
 RHY: [ ['rain', ['brain', 'train'], ['ran', 'speed']], ['seed', ['speed', 'need'], ['said', 'coach']], ['oak', ['croak', 'soak'], ['ache', 'paint']], ['meal', ['reveal', 'real'], ['mile', 'toast']], ['boast', ['toast', 'coast'], ['best', 'brain']] ],
 warm: [ ['tiger', 'A tiger has stripes.'], ['beside', 'Sit beside me.'] ],
 review: [ ['foggy', 'It was foggy.'], ['laws', 'The Torah has laws.'] ],
-heart: [ ['oatmeal', 'I eat oatmeal for breakfast.'], ['great', 'What a great day!'], ['break', 'Don’t break the cup.'] ],
+heart: [ ['build', 'We build a sukkah.'], ['great', 'What a great day!'], ['break', 'Don’t break the cup.'] ],
 sortSay: 'Sort by the vowel team.', sortHint: 'Find the two vowels side by side.',
 hook: { label: 'The pond', title: 'A frog began to <em>croak</em>.', pic: '/pics/bullfrog.webp', alt: 'A green bullfrog sitting at the edge of a pond',
  lines: ['A leaf stayed <b>afloat</b> on the pond.', 'a · float: the team oa stays together.', 'ai and oa usually sit in the middle of a word.'] },

@@ -28,7 +28,7 @@ hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="sps
  why: 'Short a, then /j/: <b>dge</b>. <b>badge</b>.', pay: 'Short vowel, then dge!' },
 teach: [
  { label: 'soft c', title: 'Watch me spell <em>center</em>.', parts: ['c', 'e', 'n', 't', 'er'], notes: ['/s/. But e comes next, so write <b>c</b>.', 'Short e. Write <b>e</b>.', '/n/. Write <b>n</b>.', '/t/. Write <b>t</b>.', '/er/. Write <b>er</b>.'], end: 'c before e says /s/: center.' },
- { label: 'dge', title: 'Now <em>wedge</em>.', parts: ['w', 'e', 'dge'], notes: ['/w/. Write <b>w</b>.', 'Short e. Write <b>e</b>.', '/j/ right after a short vowel. Write <b>dge</b>.'], end: 'Short vowel, then dge: wedge.' },
+ { label: 'dge', title: 'Now <em>wedge</em>.', parts: ['w', 'e', 'dge'], notes: ['/w/. Write <b>w</b>.', 'Short e. Write <b>e</b>.', '/j/ right after a short vowel. Usually <b>dge</b>.'], end: 'Short vowel, then dge: wedge. (Long words like cabbage and village end in ge.)' },
  { label: 'ge', title: 'Now <em>stage</em>.', parts: ['s', 't', 'a', 'ge'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', 'Long a. Write <b>a</b>.', '/j/ after a long vowel. Write <b>ge</b>. The e also makes a say its name.'], end: 'Long vowel, then ge: stage.' }
 ],
 who: { kind: 'who', say: 'How do you spell "bridge"? Who’s right?', show: '<p class="spsent">We walked over the ___.</p>',

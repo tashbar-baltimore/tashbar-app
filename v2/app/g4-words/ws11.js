@@ -5,7 +5,7 @@
    Builds on: Unit 9 (ar and or). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g4-ws11', skill: 'I can spell words with er, ir and ur.', builds: 'Unit 9: ar and or', teams: 'er|ir|ur|or|ey|le|ea',
-say: { clerk: 'c \u00b7 l \u00b7 er \u00b7 k', worse: 'w · or (after w, or says /er/) · s · e' },
+say: { clerk: 'c \u00b7 l \u00b7 er \u00b7 k', worse: 'w · or (here or says /er/: learn it by heart) · s · e' },
 groups: [
  { bin: 'er', tap: 'er', words: ['herb', 'fern', 'clerk', 'perch'] },
  { bin: 'ir', tap: 'ir', words: ['shirt', 'first', 'bird', 'dirt'] },
