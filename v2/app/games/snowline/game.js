@@ -101,11 +101,12 @@ function map() {
   B.chapters.forEach((c, i) => {
     const p = pts[i], lv = c.levels, n = lv.filter(id => P.lv[id] && P.lv[id].pass).length, open = i === 0 || n > 0 || passedIn(B.chapters[i - 1].id) || c.id === cur.id;
     const raced = P.races[c.id], here = c.id === cur.id;
+    const room = i % 2 ? 840 - p.x - 50 : p.x - 50, L = i > 0 && c.name.length * 16 < room ? !(i % 2) : !!(i % 2);   /* label on the outer side, away from the trail, when it fits */
     svg += '<g class="sl-stop' + (here ? ' here' : '') + (open ? '' : ' shut') + '" data-ch="' + c.id + '" tabindex="0" role="button" aria-label="' + esc(c.name) + '">' +
       '<circle cx="' + p.x + '" cy="' + p.y + '" r="58" class="hit" fill="transparent" stroke="none"/>' + '<circle cx="' + p.x + '" cy="' + p.y + '" r="30" fill="' + (raced ? '#f2b630' : n ? '#2a62d6' : '#ffffff') + '" stroke="' + (here ? '#e0452b' : '#5b6f8f') + '" stroke-width="' + (here ? 7 : 4) + '"/>' +
       '<text x="' + p.x + '" y="' + (p.y + 10) + '" text-anchor="middle" font-size="28" font-weight="800" fill="' + (raced || n ? '#fff' : '#2b3550') + '">' + (i + 1) + '</text>' +
-      '<text class="sl-lab" x="' + (p.x + (i % 2 ? -46 : 46)) + '" y="' + (p.y - 4) + '" text-anchor="' + (i % 2 ? 'end' : 'start') + '" font-size="26" font-weight="800" fill="#1f2a44">' + esc(c.name) + '</text>' +
-      '<text class="sl-lab" x="' + (p.x + (i % 2 ? -46 : 46)) + '" y="' + (p.y + 24) + '" text-anchor="' + (i % 2 ? 'end' : 'start') + '" font-size="19" fill="#41506e">' + n + ' of ' + lv.length + ' marked' + (raced ? ' · race won' : '') + '</text></g>';
+      '<text class="sl-lab" x="' + (p.x + (L ? -46 : 46)) + '" y="' + (p.y - 4) + '" text-anchor="' + (L ? 'end' : 'start') + '" font-size="26" font-weight="800" fill="#1f2a44">' + esc(c.name) + '</text>' +
+      '<text class="sl-lab" x="' + (p.x + (L ? -46 : 46)) + '" y="' + (p.y + 24) + '" text-anchor="' + (L ? 'end' : 'start') + '" font-size="19" fill="#41506e">' + n + ' of ' + lv.length + ' marked' + (raced ? ' · race won' : '') + '</text></g>';
   });
   const vill = Math.min(24, done);
   svg += '<g transform="translate(300 940)">';
