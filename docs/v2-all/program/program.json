@@ -844,9 +844,11 @@
       "game": "The Sky Bridges, level C1 Count on and back"
      },
      {
-      "skill": "Tell time on a clock (book 1.4, to read when sent smaller)",
-      "lesson": "",
-      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
+      "skill": "Tell time to the hour and half hour (book 1.4 \"Clocks\"; details when the book comes smaller)",
+      "lesson": "/g1-math/clock.html",
+      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
+      "code": "MATH.MEAS.L02.02",
+      "game": "none yet: no game practices telling time (waits on 2G)"
      },
      {
       "skill": "Add and take away review (book 1.4)",
