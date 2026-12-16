@@ -91,12 +91,12 @@ GRU({
       B('The storm ended. We went to sleep.', 'Add the last line. Fix it your way.', 'A period and a capital, or a comma and <b>and</b>.', ['we', ',', 'and'], { to: '*', show: S('The storm ended we went to sleep.') })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin fixed a run-on. What went wrong?', wrote: 'Binyamin wrote: <b>The fog lifted, we saw the shore.</b>',
-    opts: ['A comma alone cannot join two sentences.', 'It needs a comma after the word fog.', 'Nothing is wrong with it.'], right: 0,
+    opts: ['A comma alone cannot join two sentences.', 'It needs a second comma, right after the word fog.', 'Nothing is wrong with it.'], right: 0,
     why: 'Two sentences need more than a comma: <b>The fog lifted, and we saw the shore.</b> Or use a period.', pay: 'Fixed!',
     fix: B('The fog lifted, and we saw the shore.', 'Fix it. Build it.', 'A comma and <b>and</b>, or a period and a capital. Both are right.', ['.', 'We']) },
   mixed: [
     P('What kind of sentence is it?', '<b>Hold on to the rail ___</b>', ['Statement', 'Question', 'Command', 'Exclamation'], 2, 'It tells someone what to do. It is a <b>command</b>.'),
-    P('What is the simple subject?', '<b>The old lighthouse stood in the bay.</b>', ['old', 'lighthouse', 'bay'], 1, 'What stood in the bay? The <b>lighthouse</b>. That is the simple subject.'),
+    P('What is the simple subject?', '<b>The old lighthouse stood in the bay.</b>', ['old', 'lighthouse', 'stood in the bay'], 1, 'What stood in the bay? The <b>lighthouse</b>. That is the simple subject.'),
     P('Compound or complex?', '<b>The boat turned when the bell rang.</b>', ['compound', 'complex'], 1, '<b>when the bell rang</b> cannot stand alone. It is a <b>complex</b> sentence.')
   ],
   check: [

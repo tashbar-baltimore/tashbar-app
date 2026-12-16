@@ -30,12 +30,14 @@
     chips: '/pics/cn-food-chips.webp', whale: '/pics/humpback-whale-breaching.webp', phone: '/pics/ws-w-phone.webp', match: '/pics/t2c-hand-lit-match.webp',
     cake: '/pics/kabc-pic-cake.webp', gate: '/pics/kabc-pic-gate.webp', rake: '/pics/ws-w-rake.webp', cape: '/pics/ws-w-cape.webp', snake: '/pics/kabc-pic-snake.webp', cage: '/pics/ws-w-cage.webp',
     kite: '/pics/kabc-pic-kite.webp', pipe: '/pics/ws-w-pipe.webp', mice: '/pics/ws-w-mice.webp', ice: '/pics/ws-w-ice.webp', bike: '/pics/bicycle-at-rack.webp', slide: '/pics/empty-playground-slides.webp', dime: '/pics/g2m-coin-dime.webp',
+    sheep: '/pics/flock-of-sheep-desert.webp', shoe: '/pics/brown-suede-lace-up-shoe.webp', chess: '/pics/chess-pieces-on-board.webp', chicks: '/pics/yellow-chicks-eggshells.webp',
     truck: '/pics/kabc-pic-truck.webp', tub: '/pics/ws-w-tub.webp', hut: '/pics/ws-w-hut.webp', cub: '/pics/ws-w-cub.webp', plum: '/pics/ws-w-plum.webp', umbrella: '/pics/kabc-pic-umbrella.webp'
   };
   var src = function (w) { return PIC[w]; };   /* written out in full above, so the 2.0 build copies every picture */
   /* the short vowels: the key picture (the vowel is its first sound) and the picture words for the sorts */
   /* words: pictures a boy names the same way every time (safe for sorts, rhymes and finds); read: pictures he may tap after reading the word, never named from the picture alone */
   /* left out after review (WS-G1-A): gift ("present"), dish ("plate"), bed (pillows), rock ("stone"); cub ("bear"), dog ("puppy"), ox ("cow"), bun ("roll"), duck and mat only for reading */
+  /* Units 6-10 (pattern sorts in each unit file): trash ("garbage can"), mice ("mouse"), slide (a whole playground), dime ("coin") and moth are never sorted or rhymed (MISTAKES 34) */
   var VOW = {
     a: { key: 'apple', words: ['cat', 'cap', 'hat', 'map', 'pan', 'can', 'bag', 'jam', 'bat'], read: ['mat'] },
     i: { key: 'igloo', words: ['pin', 'fish', 'milk', 'ink'], read: [] },
@@ -218,7 +220,7 @@
       return { label: t.label || w, title: 'Watch me spell <em>' + w + '</em>.', pic: PIC[w] ? src(w) : '', parts: w.split(''),
         notes: ['First sound: <b>' + w[0] + '</b>.', 'Middle sound: <b>' + w[1] + '</b>. ' + (t.note || NAMES[w[1]] + '.'), 'Last sound: <b>' + w[2] + '</b>.'], end: slow(w) + '. <b>' + w + '</b>!' }; };
     C.teach.forEach(function (t, i) { var T = teachOf(t); if (!i && !t.parts && !P) T.end += ' <b>' + V + '</b> is a vowel. The vowels are a, e, i, o, u.'; S.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Learn: ' + (T.label || ''), run: function (sc) { boxes(sc, T); } }); });
-    S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say it slowly. Listen to the middle.', false]; PV.ask(sc, P ? soundU(pick(P.other)) : sound(pick(OTHER), 1), 'learn', PV.go); } });   /* Together: a word with another vowel, so he listens, not guesses today's */
+    S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [P ? (P.ls ? 'Does the ' + V + ' say its name?' : 'Say it slowly. Listen where the gap is.') : 'Say it slowly. Listen to the middle.', false]; PV.ask(sc, P ? soundU(pick(P.other)) : sound(pick(OTHER), 1), 'learn', PV.go); } });   /* Together: a word with another vowel, so he listens, not guesses today's */
     S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = [C.who.hint, true]; PV.ask(sc, C.who, 'learn', PV.go); } });
     S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say it slowly. One letter for each sound.', true]; PV.ask(sc, spellW(C.we3 || pick(WORDS)), 'learn', PV.go); } });
     S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rhymes end the same.', true]; PV.ask(sc, rhyme(), 'learn', PV.go); } });

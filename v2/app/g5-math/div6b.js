@@ -92,7 +92,7 @@
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '1,000 ÷ 25 = 4 ?'),
       opts: ['He stopped before the last digit.', 'He should round 25 to 30.', 'Nothing. It is right.'], right: 0, n: 'stopped early',
-      why: '100 ÷ 25 = 4, with the 0 still to bring down. 0 ÷ 25 = 0. 1,000 ÷ 25 = 40. Check: 25 × 4 = 100.', pay: 'Every digit gets a place!' }, 'learn', function () {
+      why: '100 ÷ 25 = 4, with the 0 still to bring down. 0 ÷ 25 = 0. 1,000 ÷ 25 = 40. Check: 25 × 40 = 1,000.', pay: 'Every digit gets a place!' }, 'learn', function () {
       PV.ask(sc, ld(1000, 25, 'Fix it. Divide 1,000 ÷ 25.'), 'learn', PV.go);
     });
   } });
