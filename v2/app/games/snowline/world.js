@@ -258,9 +258,10 @@ export async function createWorld(canvas, opt) {
   function frame(now) {
     requestAnimationFrame(frame);
     let dt = Math.min((now - st.last) / 1000, 0.05); st.last = now; if (st.paused) dt = 0; st.t += dt;
-    /* speed: glide; if the gates are close and he has not chosen, slow and stop in front of them and wait */
+    /* speed: glide; while the gates are up and he has not chosen, a steady cruise (7 m/s) so he can read; only in the last few metres,
+       if he still has not chosen, slow and stop in front of them and wait (review 1, point 4: he used to brake almost to a stop at every gate) */
     let want = st.ride ? st.want * (st.tuck ? 1.3 : 1) : 4;
-    if (G && G.chosen < 0) { const d = G.s - Tr; if (d < 16) want = Math.min(want, 2.2 + (d - 9) * 0.8); if (d < 9.5) want = 0; }
+    if (G && G.chosen < 0) { const d = G.s - Tr; if (d < 40) want = Math.min(want, 7); if (d < 14) want = Math.min(want, 2.2 + (d - 9.5) * 1.1); if (d < 9.5) want = 0; }
     st.speed += (want - st.speed) * Math.min(1, dt * 2.2); Tr += st.speed * dt;
     if (G && G.chosen < 0 && G.s - Tr < 8) { if (st.speed > 1) puff(st.x, H(st.x, Tr), 0, 14, 0.8, 0); Tr = G.s - 8; st.speed = 0; }   /* a snow-spray stop; never past a gate he has not chosen */
     /* steering */
@@ -284,7 +285,7 @@ export async function createWorld(canvas, opt) {
       const z = -(G.s - Tr), d = G.s - Tr; G.grp.position.z = z;
       G.gates.forEach(g => { g.g.position.y = H(g.x, G.s); g.g.visible = d > -3;   /* gone before the camera reaches it */ if (M.night && G.right < 0) { const b = Math.max(0.25, Math.min(1, 2.2 - d / 30));   /* the lantern run: each board glows in as he comes near, readable when he may choose */ g.bm.color.setScalar(b); } });
       if (G.ok === false && G.right >= 0) { const g = G.gates[G.right]; const k = 1 + Math.sin(st.t * 10) * 0.06; g.board.scale.set(k, k, 1); }
-      if (onNear && !G.near && d < (camera.aspect < 0.8 ? 24 : 36)) { G.near = true; onNear(); }
+      if (onNear && !G.near && d < (camera.aspect < 0.8 ? 30 : 36)) { G.near = true; onNear(); }   /* a phone zooms in on far gates, so they read from 30 m */
       if (!G.passed && G.chosen >= 0 && d < 0.4) {
         G.passed = true; const g = G.gates[G.chosen];
         if (G.ok) { plantPole(g.x + BW / 2 + 0.3, G.s - 0.2); puff(st.x, gy, 0, 26, 1.4, 0); sparkle(g.x, gy + 2.6, z); }
