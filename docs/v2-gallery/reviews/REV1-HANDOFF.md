@@ -2,6 +2,7 @@
 Seat rules: LAUNCH-PROMPT.md VERSION 3 + section 0 step 7. Never review own work (this session built Math g3/g4 lessons for seat 2L: never review MATH-G3, MATH-G4, MATH-G4b).
 
 ## Done
+- SKY-2G2 game review 2 (2026-12-16): Needs work (look 3, excitement 3, fun 3; correctness 5). File reviews/sky-bridges-rev4.json; scripts in scratch: skydump.js (every fact), looksky.js (play + shots), skyhelp.js (help lines).
 - WS-G4 ws16-28 and WS-G5 ws11-15 (2026-12-16): all Needs work (builds; rule notes in core-words-45.md). WS-G4 complete. 36 ws-w word pictures (ART-PX) looked at: all pass the picture rules.
 - WS-G4 ws11-15 and WS-G5 ws6-10 (2026-12-16): all Needs work (builds; rule notes in core-words-45.md).
 - WS-G5 ws1-5 (2026-12-16): all Needs work (builds; ws1 ss, ws2 ai rules).
