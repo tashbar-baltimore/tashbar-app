@@ -37,15 +37,44 @@
     /* Grade 4 Math (seat 2L) -> The Sky Bridges, chapter 7 */
     'g4-math/fact12': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.12', does: 'times and divide facts to 12' }
   };
+  /* THE GAME HALF (seat BLEND, PROMPT-V4 section 4): every core game, its picture (from art/) and whether it can open from a lesson.
+     A level is ready only when MAP above names it (v2/tests/half.js checks it is in the game's bank). Everything else shows "Coming soon". */
+  var GAMES = {
+    'snowline': { name: 'Snowline', pic: '/pics/snow-pano-day.webp', alt: 'A wide snowy mountain range under a blue sky' },
+    'yard': { name: 'The Builders’ Yard', pic: '/pics/g1-building-yard-bg.webp', alt: 'A sunny building yard with bricks and boards' },
+    'sky-bridges': { name: 'The Sky Bridges', pic: '/pics/game-cloudsea-1.webp', alt: 'A soft sea of white clouds seen from above' },
+    'switch-yard': { name: 'The Switch Yard', pic: '/pics/freight-train-cars.webp', alt: 'A long freight train on the track' },
+    'case': { name: 'The Case Files', pic: '/pics/core-c45-u41-opener.webp', alt: 'Boys work as detectives' },
+    'word-tower': { name: 'The Word Tower', pic: '/pics/core-gm-castle.webp', alt: 'A storybook castle with round towers' },
+    'harbour': { name: 'The Harbour Pilot', pic: '/pics/g1-harbor-bg.webp', alt: 'A harbor with a dock, boats and a lighthouse' }
+  };
+  /* the family's game when nothing names one (a lesson builder fills `game` in its data; this is only the safety net) */
+  var FAMILY = [[/^g\d-words\//, 'snowline'], [/^grammar\//, 'switch-yard']];
   function here() { var m = location.pathname.match(/([a-z0-9-]+\/[a-z0-9-]+)\.html$/); return m ? m[1] : ''; }
   var open = null;
   window.HALF = {
     map: MAP,
     of: function (k) { return window.__noHalf ? null : MAP[k || here()] || null; },   /* __noHalf: only the lesson tests that play to Done */
+    games: GAMES,
+    /* pick(k, own): the game half of lesson k. own = the lesson's own `game` ('snowline', 'none', or { game, skill }).
+       Order: own, then MAP (ready levels), then the plan from program.json (stage/plan.js), then the family's game.
+       Returns null (no game half: the lesson is the whole job) or { game, name, pic, alt, skill, does, ready }. */
+    pick: function (k, own) {
+      if (window.__noHalf) return null;
+      k = k || here();
+      var o = own ? (typeof own === 'string' ? { game: own } : own) : null, plan = (window.HALF_PLAN || {})[k], m = MAP[k], f = null;
+      FAMILY.some(function (x) { return x[0].test(k) && (f = { game: x[1] }); });
+      var h = o || (m && { game: m.game, skill: m.skill }) || plan || f;
+      if (!h || h.game === 'none' || !GAMES[h.game]) return null;
+      var skill = h.skill || (m && m.game === h.game ? m.skill : '') || (plan && plan.game === h.game ? plan.skill : '');
+      var hit = null; Object.keys(MAP).some(function (x) { return MAP[x].game === h.game && MAP[x].skill === skill && (hit = MAP[x]); });
+      var G = GAMES[h.game];
+      return { game: h.game, name: G.name, pic: G.pic, alt: G.alt, skill: skill, does: hit ? hit.does : '', ready: !!hit };
+    },
     url: function (h) { return '/games/' + h.game + '/index.html?skill=' + encodeURIComponent(h.skill) + '&from=lesson'; },
     /* opens the game over the lesson; onClose runs when he comes back. Returns false (and runs onClose) when the lesson has no game yet. */
     open: function (k, onClose) {
-      var h = this.of(k);
+      var h = k && typeof k === 'object' ? k : this.of(k);   /* k may be a picked half ({ game, name, skill }) */
       if (!h || open) { if (!h && onClose) onClose(); return !!h; }
       var d = document.createElement('div');
       d.className = 'half-game';

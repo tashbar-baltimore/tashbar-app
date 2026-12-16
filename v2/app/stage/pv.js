@@ -212,6 +212,11 @@
   /* THE RUNNER: screens in order; a screen is {sec, label, run(next)} */
   PV.run = function (L) {
     var app = $('#app'), idx = 0, total = L.screens.length;
+    PV.L = L;   /* the lesson (its `game` names the game half: PV.half) */
+    /* THE GAME HALF (seat BLEND): every lesson loads the handoff and the plan once, here, never per lesson */
+    [['HALF', '/games/half.js'], ['HALF_PLAN', '/stage/plan.js']].forEach(function (x) {
+      if (window[x[0]] || document.querySelector('script[src*="' + x[1].slice(1) + '"]')) return;
+      var t = document.createElement('script'); t.src = x[1]; document.head.appendChild(t); });
     PV.log = { practiceMiss: 0, checkA: null, checkB: null, product: [] };
     PV.show = function (sc, html) {
       /* the guide who speaks: his picture beside every instruction (unless the screen already shows a guide) */
@@ -1081,6 +1086,17 @@
     one();
   };
 
+  /* THE GAME HALF (seat BLEND, PROMPT-V4 section 4): the lesson's game for today's skill, after a passed check.
+     PV.half() is null when the lesson is the whole job; ready is true only when the game has the level (games/half.js). */
+  PV.half = function () { return window.HALF && window.HALF.pick ? window.HALF.pick(null, (PV.L || {}).game) : null; };
+  /* not ready yet: the game's name and picture, "Coming soon", and the lesson still ends with its stars */
+  PV.soon = function (sc, h, fin) {
+    PV.show(sc, STAGE.say('Next: <em>' + h.name + '</em>') +
+      '<figure class="soon"><img src="' + h.pic + '" alt="' + h.alt + '"><figcaption>Coming soon</figcaption></figure>' +
+      '<p class="soonline">Soon you will play it right here.</p>');
+    PV.next('Finish', fin);
+  };
+
   /* CHECK: 6 items, no hints, no live feedback; pass at 5 of 6; a fail shows what slipped and gives set B. */
   PV.check = function (sc, makeSet, done) {
     var mk0 = makeSet; makeSet = function () { var set, t = 0, J = function (x) { return JSON.stringify(x); };   /* never the same question twice in a row */
@@ -1101,8 +1117,9 @@
       PV.show(sc, STAGE.say(pass ? 'You got <em>' + right + ' of ' + res.length + '</em>. You have it!' : 'You got <em>' + right + ' of ' + res.length + '</em>. Let\'s look.') +
         (slips ? '<div class="order"><b>What slipped:</b><ul class="why">' + slips + '</ul></div>' : '<div class="big3">' + PV.pieces(1, 0, 0, 12) + '</div>'));
       if (pass) { STAGE.burst($('.st-cmd')); STAGE.glow(); STAGE.tone([[660, .12], [880, .12], [1320, .22]]);
-        var half = window.HALF && window.HALF.of(), fin = function () { done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */
-        if (half) PV.next('On to ' + half.name, function () { PV.log.half = half.game; window.HALF.open(null, fin); });
+        var half = PV.half(), fin = function () { done(which === 'A' ? 3 : 2); };   /* the handoff: part two is his game (games/half.js) */
+        if (half && half.ready) PV.next('On to ' + half.name, function () { PV.log.half = half.game; window.HALF.open(half, fin); });
+        else if (half) PV.next('On to ' + half.name, function () { PV.log.half = half.game + ':soon'; PV.soon(sc, half, fin); });
         else PV.next('Finish', fin); }
       else if (which === 'A') PV.next('Try a new set', function () { run(makeSet(), 'B'); });
       else PV.next('Finish', function () { done(1); });
