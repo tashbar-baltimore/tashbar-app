@@ -873,6 +873,9 @@
       drawW(); return;
     }
     if (it.kind === 'pick') {   /* choose the reason: big text buttons */
+      /* L.shufPicks (Grade 3-5 math): the choices come in a new order each time, so the right one is never always first (MISTAKES 3c). it.keep keeps the order (Yes / No) */
+      if (PV.L && PV.L.shufPicks && !it.keep && !it._sh && it.opts && it.opts.length > 2) { var po = it.opts.map(function (x, j) { return [x, j]; }).sort(function () { return Math.random() - .5; });
+        it.right = po.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = po.map(function (x) { return x[0]; }); it._sh = true; }
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="picks">' + it.opts.map(function (o, i) { return '<button class="pk" data-c="' + i + '">' + o + '</button>'; }).join('') + '</div>');
       $$('[data-c]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.c, ok = i === it.right; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, i, b, it.why); }; });
       return;

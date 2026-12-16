@@ -112,5 +112,5 @@
       '<div class="home"><b>At home:</b> set the table in rows. Say the times fact.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack'], ['/pics/g2m-rugelach-plate.webp', 'A plate of rugelach']], id: 'g3-times1', skill: 'I can multiply by 0, 1, 2, 5 and 10.', builds: 'Arrays, and counting by 5s and 10s', grower: { label: 'Pushka coins', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/g2m-cookies-cooling-rack.webp', 'Cookies cooling on a rack'], ['/pics/g2m-rugelach-plate.webp', 'A plate of rugelach']], id: 'g3-times1', skill: 'I can multiply by 0, 1, 2, 5 and 10.', builds: 'Arrays, and counting by 5s and 10s', grower: { label: 'Pushka coins', slots: 40 }, screens: S }); });
 })();

@@ -649,8 +649,7 @@
  "g3-math/frac3e": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "NEVER BEND independent review, no score below 3: none yet"
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b3.json: lowest score 2"
   ],
   "meets": [
    "a hook",
@@ -658,6 +657,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -692,9 +692,7 @@
  },
  "g3-math/mul3": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -708,9 +706,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
+   "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g3-math/pat1": {
   "exceptions": [],
@@ -758,9 +757,7 @@
  },
  "g3-math/rem3": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -774,9 +771,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
+   "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g3-math/times1": {
   "exceptions": [],
@@ -906,9 +904,7 @@
  },
  "g4-math/add5": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -922,15 +918,14 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
+   "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g4-math/cmp5": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -944,15 +939,14 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g4-math/expr5": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -966,15 +960,14 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g4-math/fact12": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -988,15 +981,14 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
+   "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g4-math/mul5a": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -1010,15 +1002,14 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g4-math/mul5b": {
   "exceptions": [],
-  "fails": [
-   "NEVER BEND independent review, no score below 3: none yet"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -1032,21 +1023,21 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
-   "a picture on every screen"
+   "a picture on every screen",
+   "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g4-math/pv5a": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 3 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -1056,19 +1047,18 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g4-math/pv5b": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 3 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -1078,19 +1068,18 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g4-math/pv5c": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 3 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -1100,13 +1089,11 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g4-math/pv5d": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -1120,15 +1107,14 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
+   "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g4-math/sub5": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR a picture on every screen: 4 of 13 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, mixed"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -1142,9 +1128,10 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
+   "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g4-words/ws1": {
   "exceptions": [],

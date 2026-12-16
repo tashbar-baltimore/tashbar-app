@@ -99,5 +99,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'The fact, then <em>count the zeros</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your bus orders', home: 'ask your family: 20 boys bring 30 cards each. How many cards?' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [[PIC.scene, PIC.alt]], id: 'g4-mul5a', skill: 'I can multiply by tens and hundreds, like 30 × 40.', builds: 'Grade 3 times tens (3 × 40 = 12 tens), and Grade 4 multiply by 1 digit', grower: { label: 'Boys on buses', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-mul5a', skill: 'I can multiply by tens and hundreds, like 30 × 40.', builds: 'Grade 3 times tens (3 × 40 = 12 tens), and Grade 4 multiply by 1 digit', grower: { label: 'Boys on buses', slots: 40 }, screens: S }); });
 })();

@@ -103,5 +103,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'Times as many: <em>same-size boxes</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your kugel orders', home: 'find something at home that is 2 times as long as your hand.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [[PIC.scene, PIC.alt], ['/pics/core-math-ops0502-today.webp', 'A grandfather puts rugelach from a tray into small boxes for his grandsons']], id: 'g4-cmp5', skill: 'I can use a bar model to solve "times as many".', builds: 'Grade 4 expressions: a letter in a bar model (n = 45 − 28), and facts to 12', grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], ['/pics/core-math-ops0502-today.webp', 'A grandfather puts rugelach from a tray into small boxes for his grandsons']], id: 'g4-cmp5', skill: 'I can use a bar model to solve "times as many".', builds: 'Grade 4 expressions: a letter in a bar model (n = 45 − 28), and facts to 12', grower: { label: 'Kugels baked', slots: 40 }, screens: S }); });
 })();

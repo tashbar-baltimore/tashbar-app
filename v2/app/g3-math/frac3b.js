@@ -72,7 +72,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each third is 2 pieces.', true]; PV.ask(sc, I.cover([2, 3, 6]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: make three shares fair */
-  var FAIR = [['Yossi', [1, 2, 8]], ['Meir', [2, 3, 6]], ['Ari', [3, 4, 8]]], fi = 0;
+  var FAIR = [['Yossi', [1, 2, 8]], ['Meir', [2, 3, 6]], ['Ari', [3, 4, 8]], ['Dov', [2, 5, 10]]], fi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Fair shares', run: function bigRun(sc) {
     var f = FAIR[fi]; window.__big = { ask: true }; STAGE.item();
     var it = I.cover(f[1]); it.say = f[0] + '\'s tray. Make it ' + f[1][0] + '/' + f[1][1] + '.'; it.pay = f[0] + ': ' + it.n + '/' + it.d + '. Fair!';
@@ -113,5 +113,5 @@
       '<div class="home"><b>At home:</b> fold a paper in half, then again. How many fourths make 1/2?</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/cheese-pizza-basil.webp', 'A cheese pizza with basil']], id: 'g3-frac3b', skill: 'I can find equal fractions: the same share with a new name.', builds: 'Fractions on a number line', grower: { label: 'Fair shares', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/cheese-pizza-basil.webp', 'A cheese pizza with basil']], id: 'g3-frac3b', skill: 'I can find equal fractions: the same share with a new name.', builds: 'Fractions on a number line', grower: { label: 'Fair shares', slots: 40 }, screens: S }); });
 })();

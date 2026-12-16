@@ -111,3 +111,7 @@ The 3 changes that matter most: (1) the painted people in (block figures and pai
 ## Re-review (3G, fresh reviewer, 2026-12-16): Needs work
 Look 3, correctness 5, excitement 3, fun 4, feel 4. **No wrong answers.** Every small point of review 2 is fixed and seen at 390 and 1366 (builder about 50 px on a phone, title, "Bridge 9 of 20" agrees with the bar, 10 + 8 and 1 × 1 lines). "Check the beam" works both ways and the page never holds the key. Full file: `docs/v2-gallery/reviews/sky-bridges-3g.json`.
 The 3 changes that matter most: (1) the painted people (GAMES-SKY-2); (2) "Check the beam" has no beam: lay the friend's planks across the gap so he sees it land, fall short or stick out; (3) clear the friend panel once he chooses (a right "It fits": the friend cheers).
+
+## Re-review fixes (3G's `sky-bridges-3g.json`, 2026-12-16)
+- "Check the beam" is now a look-and-judge moment: **Fix it** lays the friend's beam across the gap first (his planks and colours; it falls short with the glowing hollow, sticks out with red planks, or lands), the banner says "Too short!", "Too long!" or "It did fit!", then the keypad opens. **It fits** clears the buttons ("Let's see!") and lays his beam for real; on a right one the friend's face turns happy and says "It fits!".
+- Still open: the painted people (order GAMES-SKY-2, not back yet); the light band in the sky at 1366 (it comes from the cloud layer and drifts with it; not the sky dome, the rainbow or the clouds' faint haze; next: test the far cloud sprites one by one).
