@@ -1,0 +1,197 @@
+{
+ "batch": "WS-G1-C (g1-words ws11-ws15)",
+ "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or the maker)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "note": "Read the five unit files and the maker's chain and box code. Ran node v2/app/g1-words/check-keys.js (every item maker 400 times a unit: sorts, short/long, sound tiles, rhymes, read, find, spell decoys never a twin, check sets): 0 fails. By hand: every SENT blank against its word (all 60 sentences, 6 words or fewer), every sort bin, the long/short rule (pat.isLong or the default magic-e test) against every word and every 'other' word, every chain step (one sound each), every who and oops, every heart word against its unit's rule. Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 FAIL. Looked at teach, practice, the big chain and a phone rhyme screen.",
+ "lessons": {
+  "g1-words/ws11": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": 12,
+   "wrong_answers": [],
+   "answers_checked": "o_e/u_e words; sort cone rope phone boat goat coat vs mop pot top box fox lock sock clock; chain cut cute mute mule mole hole home; who hope (Eli); oops rop to rope; heart love, done.",
+   "missing": [
+    "teach1 ends 'Without the e, it is con.' (con is not a word he knows)."
+   ],
+   "change": [
+    "End it 'Without the e: con, not a word.' or use hop/hope."
+   ],
+   "upgrade": [
+    "The snowman gets its nose as the chain finishes."
+   ],
+   "fit": "Level 1, after Units 9-10 (magic e with a and i), in Mrs. Khaver's order.",
+   "appeal": "Cast story pictures (the snowman, Pita and the bell, the barn); a word chain to build.",
+   "ready": "Ready for final review"
+  },
+  "g1-words/ws12": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "minutes": 12,
+   "wrong_answers": [],
+   "answers_checked": "e/ee/ea words; sort bee tree sheep leaf peach eagle vs net bell tent nest belt shell; chain met meet feet feed seed see bee; who seed (Shmuli); oops fet to feet; heart been, great.",
+   "missing": [
+    "The hook title highlights 'bell', a short-e word, in a long-e lesson; the long-e word (teeth) is only in the lines."
+   ],
+   "change": [
+    "Title: 'Pita pulls with his teeth!' with teeth marked."
+   ],
+   "upgrade": [
+    "Let him tap the bell to hear teeth, bee, tree."
+   ],
+   "fit": "Level 1, after Units 9-10 (magic e with a and i), in Mrs. Khaver's order.",
+   "appeal": "Cast story pictures (the snowman, Pita and the bell, the barn); a word chain to build.",
+   "ready": "Ready, with scores of 3 listed"
+  },
+  "g1-words/ws13": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": 12,
+   "wrong_answers": [],
+   "answers_checked": "o/oa/ow words; sort boat goat coat phone cone rope vs short o; chain got goat boat coat cot hot hop; who coat (Eli); oops rod to road; heart do, who.",
+   "missing": [],
+   "change": [
+    "None needed."
+   ],
+   "upgrade": [
+    "Snow piles up on the window ledge with each chain step."
+   ],
+   "fit": "Level 1, after Units 9-10 (magic e with a and i), in Mrs. Khaver's order.",
+   "appeal": "Cast story pictures (the snowman, Pita and the bell, the barn); a word chain to build.",
+   "ready": "Ready for final review"
+  },
+  "g1-words/ws14": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": 12,
+   "wrong_answers": [],
+   "answers_checked": "y/igh words; sort kite pipe ice bike spider vs pin fish chicks ink; chain fit fight light might night right bright; who night (Shmuli); oops fli to fly; heart eye, buy.",
+   "missing": [
+    "The sort uses only i_e and i pictures, no y or igh picture (sound is right, but today's spellings are not seen in the sort)."
+   ],
+   "change": [
+    "Add a light, a fly or a sky picture to the long-i bin if the library has one."
+   ],
+   "upgrade": [
+    "The barn lights come on one by one along the chain."
+   ],
+   "fit": "Level 1, after Units 9-10 (magic e with a and i), in Mrs. Khaver's order.",
+   "appeal": "Cast story pictures (the snowman, Pita and the bell, the barn); a word chain to build.",
+   "ready": "Ready for final review"
+  },
+  "g1-words/ws15": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons or the maker)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "minutes": 12,
+   "wrong_answers": [],
+   "answers_checked": "ar/or words; sort car star scarf vs cat cap hat map pan can bag jam bat; chain car card cord cork fork form farm; who park (Eli); oops con to corn; heart warm (ar says or), word (or says er).",
+   "missing": [
+    "The picture sort is ar or a only; or never gets a sort."
+   ],
+   "change": [
+    "Use or vs o (fork, corn, horn vs fox, mop) for half the sorts."
+   ],
+   "upgrade": [
+    "A farm animal joins the pen with each chain step."
+   ],
+   "fit": "Level 1, after Units 9-10 (magic e with a and i), in Mrs. Khaver's order.",
+   "appeal": "Cast story pictures (the snowman, Pita and the bell, the barn); a word chain to build.",
+   "ready": "Ready for final review"
+  }
+ }
+}
