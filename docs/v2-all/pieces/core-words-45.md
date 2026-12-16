@@ -67,3 +67,11 @@ The 3 changes that matter most:
 2. **ws1, false rule:** "/s/ after a short vowel. Write ss." breaks on bus, yes, this, gas. Say "at the end of many short words" and name the exceptions.
 3. **ws2, false rule:** "Long a in the middle. Write ai." breaks on this unit's own paste, shave, great, eight. Say "often ai".
 ws3, ws4, ws5: every rule holds or is tied to its word.
+
+### Review WS-G4 units 11-15 and WS-G5 units 6-10 (REV4, 2026-12-16)
+Played to Done at 1366 and 390 (with misses): 20 OK, 0 fails. Every answer checked: **no wrong answers.** All ten **Needs work** (every one lacks `builds`).
+The 3 changes that matter most:
+1. **Add `builds`** to every unit.
+2. **Grade 5 false rules:** ws6 "/oi/, /ou/, /aw/ inside a word: oi, ou, au" (royal, town, crowd, lawn, and the unit's own dawdle and scrawny); ws7 "consonant before the o: add es" (pianos, photos, solos); ws10 "one /n/ sound: double it" in the Who's right? and Oops (lemon, seven, river, cabin).
+3. **Rules that need "often" or a named exception:** g5 ws8 and g4 ws16 doubling (never double x: fixing, boxing); g4 ws11 "after w, or says /er/" (worn, sword); g4 ws13 "short vowel, then dge" (cabbage, village).
+g4 ws12, ws14, ws15 and g5 ws9: every rule holds.
