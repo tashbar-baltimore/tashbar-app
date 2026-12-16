@@ -30,6 +30,9 @@
     chips: '/pics/cn-food-chips.webp', whale: '/pics/humpback-whale-breaching.webp', phone: '/pics/ws-w-phone.webp', match: '/pics/t2c-hand-lit-match.webp',
     cake: '/pics/kabc-pic-cake.webp', gate: '/pics/kabc-pic-gate.webp', rake: '/pics/ws-w-rake.webp', cape: '/pics/ws-w-cape.webp', snake: '/pics/kabc-pic-snake.webp', cage: '/pics/ws-w-cage.webp',
     kite: '/pics/kabc-pic-kite.webp', pipe: '/pics/ws-w-pipe.webp', mice: '/pics/ws-w-mice.webp', ice: '/pics/ws-w-ice.webp', bike: '/pics/bicycle-at-rack.webp', slide: '/pics/empty-playground-slides.webp', dime: '/pics/g2m-coin-dime.webp',
+    cone: '/pics/ws-w-cone.webp', rope: '/pics/ws-w-rope.webp', cube: '/pics/px-cube.webp', bee: '/pics/kabc-pic-bee.webp', tree: '/pics/kabc-pic-tree.webp', leaf: '/pics/px-leaf.webp', peach: '/pics/px-peach.webp',
+    eagle: '/pics/bald-eagle-head-side.webp', boat: '/pics/kabc-pic-boat.webp', goat: '/pics/kabc-pic-goat.webp', coat: '/pics/px-coat.webp', toast: '/pics/px-toast.webp', light: '/pics/px-light.webp',
+    spider: '/pics/garden-spider.webp', car: '/pics/kabc-pic-car.webp', star: '/pics/kabc-pic-star.webp', scarf: '/pics/knitted-striped-scarf.webp', torch: '/pics/px-torch.webp', fort: '/pics/px-fort.webp',
     sheep: '/pics/flock-of-sheep-desert.webp', shoe: '/pics/brown-suede-lace-up-shoe.webp', chess: '/pics/chess-pieces-on-board.webp', chicks: '/pics/yellow-chicks-eggshells.webp',
     truck: '/pics/kabc-pic-truck.webp', tub: '/pics/ws-w-tub.webp', hut: '/pics/ws-w-hut.webp', cub: '/pics/ws-w-cub.webp', plum: '/pics/ws-w-plum.webp', umbrella: '/pics/kabc-pic-umbrella.webp'
   };
@@ -52,14 +55,16 @@
   var RIME = [['sat', 'cat', 'hat', 'bat'], ['man', 'pan', 'can'], ['tap', 'cap', 'map'], ['wish', 'fish'], ['win', 'pin'], ['pink', 'ink'], ['hop', 'mop', 'top'],
     ['dock', 'lock', 'sock', 'clock'], ['hot', 'pot'], ['fun', 'sun'], ['rub', 'tub'], ['cut', 'nut', 'hut'], ['luck', 'truck'], ['gum', 'drum', 'plum'], ['hug', 'bug'], ['pup', 'cup'],
     ['well', 'bell', 'shell'], ['pet', 'net'], ['rest', 'nest'], ['went', 'tent'], ['melt', 'belt'],
-    ['rag', 'flag'], ['log', 'frog'], ['ask', 'mask'], ['cash', 'trash'], ['lips', 'chips'], ['catch', 'match'], ['bone', 'phone'], ['tail', 'whale'],
-    ['make', 'cake', 'rake', 'snake'], ['late', 'gate'], ['tape', 'cape'], ['page', 'cage'], ['nice', 'mice', 'ice'], ['ripe', 'pipe'], ['bite', 'kite'], ['hike', 'bike'], ['ride', 'slide']];
-  /* sound units: two or three letters that say one sound are one unit (sh, th, ch, tch, wh, ph, ck, ng, and a doubled letter) */
-  var TEAMS = ['tch', 'sh', 'th', 'ch', 'wh', 'ph', 'ck', 'ng'];
+    ['rag', 'flag'], ['log', 'frog'], ['ask', 'mask'], ['cash', 'trash'], ['lips', 'chips'], ['catch', 'match'], ['bone', 'phone', 'cone'], ['tail', 'whale'],
+    ['make', 'cake', 'rake', 'snake'], ['late', 'gate'], ['tape', 'cape'], ['page', 'cage'], ['nice', 'mice', 'ice'], ['ripe', 'pipe'], ['bite', 'kite'], ['hike', 'bike'], ['ride', 'slide'],
+    ['hope', 'rope'], ['tube', 'cube'], ['see', 'bee', 'tree'], ['heap', 'sheep'], ['beef', 'leaf'], ['reach', 'peach'], ['moat', 'boat', 'goat', 'coat'], ['roast', 'toast'],
+    ['night', 'light'], ['far', 'car', 'star'], ['porch', 'torch'], ['sort', 'fort']];
+  /* sound units: two or three letters that say one sound are one unit (sh, th, ch, tch, wh, ph, ck, ng, igh, ee, ea, oa, ow, ar, or, and a doubled letter) */
+  var TEAMS = ['tch', 'igh', 'sh', 'th', 'ch', 'wh', 'ph', 'ck', 'ng', 'ee', 'ea', 'oa', 'ow', 'ar', 'or'];
   var seg = function (w) { var o = [], i = 0; while (i < w.length) { var t = null; TEAMS.forEach(function (x) { if (!t && w.substr(i, x.length) === x) t = x; });
     if (!t && !/[aeiou]/.test(w[i]) && w[i] === w[i + 1]) t = w[i] + w[i]; t = t || w[i]; o.push(t); i += t.length; } return o; };
   /* two spellings of one sound: never a right tile and a decoy together (c/k, ph/f, tch/ch, wh/w) */
-  var TWIN = [['c', 'k'], ['ck', 'k'], ['ck', 'c'], ['ph', 'f'], ['tch', 'ch'], ['wh', 'w']];
+  var TWIN = [['c', 'k'], ['ck', 'k'], ['ck', 'c'], ['ph', 'f'], ['tch', 'ch'], ['wh', 'w'], ['ee', 'ea'], ['oa', 'ow'], ['igh', 'y']];
   var twins = function (a, b) { return TWIN.some(function (t) { return (t[0] === a && t[1] === b) || (t[0] === b && t[1] === a); }); };
   /* how a word changes into the next in a chain: one unit changed, added or taken away; null if more */
   var udiff = function (a, b) { var x = seg(a), y = seg(b), k;
@@ -90,7 +95,7 @@
   window.L1U = function (C) {
     var V = C.v || '', KNOWN = (C.known || []).concat(V && (C.known || []).indexOf(V) < 0 ? [V] : []), WORDS = C.words, SENT = C.SENT || {}, P = C.pat || null;
     /* P (Units 6 on): a spelling pattern, not one short vowel. P.test = today's words; P.sort = two picture piles [[label, words], ...] (the first is today's);
-       P.near = decoy tiles; P.at(units) = which sound a "missing sound" question asks; P.ls = [short, long] for the magic-e units (a listen-and-tap); P.read = words he reads; P.other = words with another pattern */
+       P.near = decoy tiles; P.at(units) = which sound a "missing sound" question asks; P.ls = [short, long] labels (or one pair per vowel) and P.isLong (regex) for the long-vowel units (a listen-and-tap); P.read = words he reads; P.other = words with another pattern */
     ['hook', 'teach', 'who', 'chain', 'oops', 'done'].forEach(function (k) { if (!C[k]) throw new Error('L1U ' + C.id + ': cfg.' + k + ' missing'); });
     /* the chain: 7 words, each one sound (one unit) changed, added or taken away from the last */
     C.chain.forEach(function (w, i) { if (i && !udiff(C.chain[i - 1], w)) throw new Error('L1U ' + C.id + ': chain ' + C.chain[i - 1] + ' -> ' + w + ' is not one sound'); });
@@ -174,9 +179,9 @@
     var OTHER = Object.keys(PIC).filter(function (w) { return /^[^aeiou][aeiou][^aeiou]$/.test(w) && w[1] !== V; }), midN = 0;
     /* Units 6 on: a missing-sound question on today's pattern (the gap shows where), or, in the magic-e units, "short or long?" */
     var soundU = function (w) {
-      if (P.ls) { var lg = /[aeiou][^aeiou]e$/.test(w) ? 1 : 0;
-        return { kind: 'pick', say: 'Tap Hear the word. Is the ' + V + ' short or long?', show: (PIC[w] ? big(w) : '') + '<p style="text-align:center;margin:4px 0"><button class="trade" data-l1say="' + w + '">Hear the word</button></p>',
-          opts: P.ls.slice(), right: lg, n: w, why: '<b>' + w + '</b>: the ' + V + (lg ? ' says its name. Long ' + V + '.' : ' is short, like ' + P.ls[0].split(' like ')[1] + '.'), short: 'Short or long: "' + w + '"', ansText: P.ls[lg], pay: lg ? 'Long ' + V + '!' : 'Short ' + V + '!' }; }
+      if (P.ls) { var lg = (P.isLong || /[aeiou][^aeiou]e$/).test(w) ? 1 : 0, vv = w.match(/[aeiou]/) ? w.match(/[aeiou]/)[0] : 'i', LS = Array.isArray(P.ls) ? P.ls : P.ls[vv];   /* my, fly: y says long i */
+        return { kind: 'pick', say: 'Tap Hear the word. Is the ' + vv + ' short or long?', show: (PIC[w] ? big(w) : '') + '<p style="text-align:center;margin:4px 0"><button class="trade" data-l1say="' + w + '">Hear the word</button></p>',
+          opts: LS.slice(), right: lg, n: w, why: '<b>' + w + '</b>: the ' + vv + (lg ? ' says its name. Long ' + vv + '.' : ' is short, like ' + LS[0].split(' like ')[1] + '.'), short: 'Short or long: "' + w + '"', ansText: LS[lg], pay: lg ? 'Long ' + vv + '!' : 'Short ' + vv + '!' }; }
       var u = seg(w), at = P.at(u), right = u[at];
       var tl = shuffle([right].concat(shuffle(P.near.filter(function (t) { return t !== right && u.indexOf(t) < 0 && !twins(t, right); })).slice(0, 3)));
       return { kind: 'spell', n: right, say: 'What is the ' + posName(at, u.length) + ' sound?', hear: w + '. ' + w + '.', tiles: tl, boxes: 2,
@@ -220,7 +225,7 @@
       return { label: t.label || w, title: 'Watch me spell <em>' + w + '</em>.', pic: PIC[w] ? src(w) : '', parts: w.split(''),
         notes: ['First sound: <b>' + w[0] + '</b>.', 'Middle sound: <b>' + w[1] + '</b>. ' + (t.note || NAMES[w[1]] + '.'), 'Last sound: <b>' + w[2] + '</b>.'], end: slow(w) + '. <b>' + w + '</b>!' }; };
     C.teach.forEach(function (t, i) { var T = teachOf(t); if (!i && !t.parts && !P) T.end += ' <b>' + V + '</b> is a vowel. The vowels are a, e, i, o, u.'; S.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Learn: ' + (T.label || ''), run: function (sc) { boxes(sc, T); } }); });
-    S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [P ? (P.ls ? 'Does the ' + V + ' say its name?' : 'Say it slowly. Listen where the gap is.') : 'Say it slowly. Listen to the middle.', false]; PV.ask(sc, P ? soundU(pick(P.other)) : sound(pick(OTHER), 1), 'learn', PV.go); } });   /* Together: a word with another vowel, so he listens, not guesses today's */
+    S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = [P ? (P.ls ? 'Does the vowel say its name?' : 'Say it slowly. Listen where the gap is.') : 'Say it slowly. Listen to the middle.', false]; PV.ask(sc, P ? soundU(pick(P.other)) : sound(pick(OTHER), 1), 'learn', PV.go); } });   /* Together: a word with another vowel, so he listens, not guesses today's */
     S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = [C.who.hint, true]; PV.ask(sc, C.who, 'learn', PV.go); } });
     S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Say it slowly. One letter for each sound.', true]; PV.ask(sc, spellW(C.we3 || pick(WORDS)), 'learn', PV.go); } });
     S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Rhymes end the same.', true]; PV.ask(sc, rhyme(), 'learn', PV.go); } });

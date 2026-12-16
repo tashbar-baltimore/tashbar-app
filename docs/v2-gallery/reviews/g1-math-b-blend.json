@@ -1,0 +1,153 @@
+{
+ "batch": "L1-MATH-B",
+ "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; builds no math)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read every line of tens3, tens4, addt, dbl, pv1 and g1m.js; worked every generator over its whole range by hand (answer, input size, every option distinct, no decoy also right, where the right one falls); worked every fixed story and chain; read the new stage kind tno. Walked MISTAKES 3, 3b-3g, 5, 7, 27, 28. Played all five to Done at 1366 (all right) and 390 (with misses): 10 OK, 0 fails (builder's run and mine).",
+ "lessons": {
+  "g1-math/tens3": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; builds no math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: tno over t 0-9 (0 ones, 1 ten and 0 tens taught and asked), which() keeps tens and ones digits different so the two digit choices never match, back() and part() fit their pads, the five order slips (36, 50, 14, 82, 9), the switched-boxes oops. Questions show plain digits; colors only in teach and the why (MISTAKES 3g).",
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  },
+  "g1-math/tens4": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; builds no math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: stretch with under 100, fwd() and part() (both gaps), pick() with 40 + 7 / 4 + 7 / 70 + 4 always three different sums because tens and ones differ, the five signs (23, 58, 71, 16, 94), the 47 = 4 + 7 oops.",
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  },
+  "g1-math/addt": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; builds no math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Fix the maker, then ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: all four adds never make a new ten (tens sum at most 8 or 9, ones sum at most 9), every why matches its kind, the snowball chain 20 + 30 = 50, + 4 = 54, + 20 = 74, + 5 = 79, + 20 = 99, the 34 + 20 = 36 oops, the count-by-tens item (0, 10, 20, ? included).",
+   "missing": [],
+   "change": [
+    "THE RIGHT ANSWER IS ALWAYS THE MIDDLE (MISTAKES 3e): pick() offers a + tb (the 2 added to the ones), n, and n + 10. a + tb is always the smallest and n + 10 the biggest, so the right one is always the middle of three, in practice (twice) and as the first check question. Draw n − 10 instead of n + 10 about half the time (when tb ≥ 2 it is a real slip: one ten too few), so the right one is sometimes the biggest; count it in a dump."
+   ],
+   "upgrade": []
+  },
+  "g1-math/dbl": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; builds no math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: doubles 2-9 and doubles + 1 to 8 + 9 fit the 20-frame and the pad; nearPick() leaves out the bigger double on purpose (it also works) and its decoys differ for every a; isDouble() has one double; the five boats (6, 10, 9, 12, 15); the 6 + 7 = 12 oops. Game half: The Sky Bridges doubles line (MATH.OPS.L02.04) is in HALF.map.",
+   "missing": [],
+   "change": [],
+   "upgrade": []
+  },
+  "g1-math/pv1": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; builds no math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: worth() for tens and ones (about half each, so the answer is not always the digit), place(), which() (only the right number has the digit in the tens), more(), and each of the five page clues has exactly one right page (74, 25, 38, 19, 62). Underline only marks the digit asked about.",
+   "missing": [],
+   "change": [],
+   "upgrade": [
+    "Big moment: five picks of the same kind; a clue where he types the page from two clues (the 3 is worth 30, the 8 is worth 8) would make him build the number, not only spot it."
+   ]
+  }
+ }
+}

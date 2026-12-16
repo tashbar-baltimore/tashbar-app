@@ -8,12 +8,13 @@
   var NM = { 2: 'halves', 3: 'thirds', 4: 'fourths', 5: 'fifths', 6: 'sixths', 8: 'eighths' }, turn = 0;
   var sg = function (a1, b1, a2, b2) { return a1 * b2 > a2 * b1 ? '>' : a1 * b2 < a2 * b1 ? '<' : '='; };
   var mk = function (a1, b1, a2, b2, o) { var g = sg(a1, b1, a2, b2), it = { kind: 'fcmp', a1: a1, b1: b1, a2: a2, b2: b2, n: g, say: 'Which pan has more kugel?', short: a1 + '/' + b1 + ' ' + a2 + '/' + b2 };
-    it.why = g === '=' ? 'Same size pieces, same number of pieces: <b>' + a1 + '/' + b1 + ' = ' + a2 + '/' + b2 + '</b>.' : b1 === b2 ? 'Same size pieces. ' + Math.max(a1, a2) + ' pieces is more: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.'
+    it.why = g === '=' ? 'They cover the same part of the pan: <b>' + a1 + '/' + b1 + ' = ' + a2 + '/' + b2 + '</b>.' : b1 === b2 ? 'Same size pieces. ' + Math.max(a1, a2) + ' pieces is more: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.'
       : 'Both have ' + a1 + (a1 === 1 ? ' piece' : ' pieces') + '. ' + NM[Math.min(b1, b2)] + ' are bigger: <b>' + a1 + '/' + b1 + ' ' + g + ' ' + a2 + '/' + b2 + '</b>.';
     for (var k in o || {}) it[k] = o[k]; return it; };
   var I = {
     bottom: function (o) { var b = PV.pick([4, 6, 8]), a1 = R(1, b - 1), a2 = R(1, b - 1); while (a2 === a1) a2 = R(1, b - 1); return mk(a1, b, a2, b, o); },
-    eq: function (o) { var b = PV.pick([3, 4, 6, 8]), a = R(1, b - 1); return mk(a, b, a, b, o); },
+    /* two names for one share (equal fractions from frac3b), never the same fraction twice (MATH-G3-FRAC-FIX) */
+    eq: function (o) { var p = PV.pick([[1, 2, 2, 4], [1, 2, 3, 6], [1, 2, 4, 8], [1, 3, 2, 6], [2, 3, 4, 6], [1, 4, 2, 8], [3, 4, 6, 8]]); if (R(0, 1)) p = [p[2], p[3], p[0], p[1]]; return mk(p[0], p[1], p[2], p[3], o); },
     top: function (o) { var a = PV.pick([1, 1, 2, 3]), bs = [2, 3, 4, 6, 8].filter(function (b) { return b > a; }), b1 = PV.pick(bs), b2 = PV.pick(bs); while (b2 === b1) b2 = PV.pick(bs); return mk(a, b1, a, b2, o); }
   };
   var LEVELS = [
@@ -21,7 +22,7 @@
     { name: 'Level 2: same number of pieces', n: 4, gen: function (k) { return [function () { return I.top(); }, function () { return I.top(); }, function () { return I.bottom({ pre: true }); }, function () { return I.top({ pre: true }); }][k](); } },
     { name: 'Level 3: no pans', n: 4, gen: function (k) { return [function () { return I.top({ bare: true }); }, function () { return I.bottom({ bare: true }); }, function () { return I.top({ bare: true }); }, function () { return I.bottom({ bare: true }); }][k](); } }
   ];
-  var checkSet = function () { return [I.bottom({ pre: true }), I.top({ bare: true }), I.top({ pre: true }), I.bottom({ bare: true }), I.top({ bare: true }), I.eq({ bare: true })]; };
+  var checkSet = function () { return [I.bottom({ pre: true }), I.top({ bare: true }), I.top({ pre: true }), I.bottom({ bare: true }), I.top({ bare: true }), I.eq({ pre: true })].sort(function () { return Math.random() - .5; }); };   /* shuffled: '=' is not always last */
   var pans = function (a1, b1, a2, b2) { return '<div class="fbars"><div class="fbrow"><span class="fbl">' + a1 + '/' + b1 + '</span><div class="fbar mine">' + PV.fbarH(b1, a1) + '</div></div><div class="fbrow"><span class="fbl">' + a2 + '/' + b2 + '</span><div class="fbar mine">' + PV.fbarH(b2, a2) + '</div></div></div>'; };
 
   var S = [];

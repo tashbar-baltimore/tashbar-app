@@ -1,0 +1,162 @@
+{
+ "batch": "GRAM-G4-B",
+ "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; built nothing in grammar)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read every line of g4-6..g4-10 and checked every answer by hand: every pick against every choice, every sort card against both bins, every tap set against its sentence, every build's tiles, decoys and alt orders, the teach-step word numbers, and each 'why'. Listed 5 words that could break each rule taught. Checked MISTAKES 3, 3f, 7, 7c, 27, 32, 35, 36. Played all five to Done at 1366 (all right) and 390 (with misses) with the builder's test; looked at screens at 390. No exceptions asked.",
+ "lessons": {
+  "grammar/g4-6": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; built nothing in grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: Yes/No run-on items (6 in L1, 4 in the check, half Yes, the long one-sentence case is No), every fix pick, every but/or pick, both taps, and every 'fix it your way' build takes both fixes (the decoy tiles give we , and for the alt). Teach word numbers match.",
+   "missing": [],
+   "change": [],
+   "upgrade": [
+    "Mixed: 'Hold on to the rail ___' in a storm: a boy may call it an exclamation. Command is right in every book, but '(he says it calmly)' as in g4-1 would close it."
+   ]
+  },
+  "grammar/g4-7": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; built nothing in grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 2,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Fix one line, then ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: all sorts (cards in small letters, so he sorts by meaning), every capital pick, every tap set, every build with both forms of each word, the seasons items.",
+   "missing": [],
+   "change": [
+    "FALSE RULE (NEVER BEND 1, MISTAKES 1): teach card 2 says 'Each word of a proper noun gets a capital.' Fourth of July (a holiday, the very kind the lesson names), Statue of Liberty, Sea of Galilee, United States of America, Gulf of Mexico. Say: 'Each main word gets a capital. Small words like of stay small: Fourth of July.' Check the header and the end line the same way."
+   ],
+   "upgrade": []
+  },
+  "grammar/g4-8": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; built nothing in grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Fix one line, then ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: every -s/-es and y sort card, every plural pick (decoys are real mistakes; no busses), every build, the four nouns in the search list; f words only from the -ves list (leaf, shelf, knife, wolf, half), with 'many' on the card.",
+   "missing": [],
+   "change": [
+    "RULE TOO WIDE (MISTAKES 1): 'Nouns that end in s, x, ch or sh add -es.' stomach, stomachs (ch says /k/); also monarch, epoch. The card already says 'You can hear the extra part': make that the rule ('add -es when you hear an extra part: box-es, bench-es') or add 'When ch sounds like k, just -s: stomachs.'"
+   ],
+   "upgrade": [
+    "Mixed: the why for 'springtime' says 'spring is a season': say 'springtime is a season' (MISTAKES 35, name only words on the screen).",
+    "Game half: this lesson now opens The Switch Yard's 'One or Many' line (it tells one from many; it does not spell -ies or -ves). Fine for now; a spelling line would fit the skill better (seat 3G)."
+   ]
+  },
+  "grammar/g4-9": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; built nothing in grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Fix one word, then ready",
+   "wrong_answers": [],
+   "answers": "Every answer right but one decoy (below): every change/same sort, every plural pick (no fishes, no persons offered), every group-word pick, is/are and flies/fly, every build, the 1904 log taps and fixes, the 'whole crew' alt.",
+   "missing": [],
+   "change": [
+    "A DECOY THAT ALSO FITS (NEVER BEND 1, MISTAKES 3): L2 'A ___ of fish swam under the boat.' with choices crew, school, family. 'A family of fish swam under the boat' is good English, so a boy who taps family is told wrong. Swap family for herd (a herd of fish does not fit)."
+   ],
+   "upgrade": []
+  },
+  "grammar/g4-10": {
+   "reviewer": "independent (seat BLEND, session_019CjfB3iZzUBn1XCHhUmSbs; built none of these lessons; built nothing in grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: every one/many sort, every owner pick (how many owners in brackets), every 'needs an apostrophe' pick (custodians/rebbes: the word is the same whether one or many own it), every build with its decoys, the clue list taps and fixes, the 'our rebbe' alt. Rules hold: no single owner ending in s, no its.",
+   "missing": [],
+   "change": [],
+   "upgrade": [
+    "Big moment: 'We have the boys notebook' could be one boy's; the step then says many boys own it. Put 'all the boys' in the list line so the tap and the fix agree from the start."
+   ]
+  }
+ }
+}

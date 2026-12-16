@@ -71,9 +71,29 @@ The rules that held: ck, ll and dge after a short vowel; c before e; ai/oa/ow/y 
 ## Level 1 Word Study (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp)
 - Units 1-5 (short a, i, o, e, u): `v2/app/g1-words/ws1`-`ws5`, maker `l1-unit.js` (Level 1: hear the sounds, picture sorts, word chain). Codes WS.G1.U01-U05. Review asked (WS-G1-A). HANDOFF: `v2/app/g1-words/HANDOFF.md`.
 - For 1G (Snowline): the game half asks for skill WS.G1.U01-U05; "Coming soon" until Level 1 slopes exist. Words per unit: the `words` list in each ws file.
+- 2026-12-16 15:30: the other 116 WS-WORDS-1 pictures came in (14:00-14:13 UTC); all 152 checked against the order and the picture rules (candle has a Magen David on its holder: fine), stray edge bits from the sheet removed on 23, in `art/` and in `PIC` (Grades 2, 4, 5). G2ONLY g2 ws11, ws14; g4 ws3, ws13, ws22, ws25; g5 ws3, ws14, ws16: 0 fails; looked at g5 ws14 at 1366 and 390. Word pictures are DONE.
+- Same check: 69 pictures for 8 other orders (Sky Bridges, Case Files, Builders' Yard, Snowline, Midbar Dash, reading guides, reading upgrade UP-1, Woodshop) routed to their builders on issue #1489 (comment of 15:00 UTC); none placed by this seat.
 
 ## Level 1 Word Study (seat 1L0)
 - **Code:** `v2/app/g1-words/` (maker `l1-unit.js`, units `ws1`-`ws10`, answer-key check `check-keys.js`, HANDOFF.md). Codes WS.G1.U01-U10.
 - Units 1-5 (short a, i, o, e, u; batch WS-G1-A): reviewed, all Pass; review points fixed (pictures with a second name out of sorts and rhymes; new rhyme families).
 - Units 6-10 (blends; sh, th; ch, tch, wh, ph; long a (a_e); long i (i_e); batch WS-G1-B): review asked 2026-12-16. Pattern mode of the same maker: letter teams are one tile, sorts by sound, short-or-long by ear for magic e, word chains.
 - Her Grade 1 lists were read only in part: our own words in her pattern (said in each unit file). Game half: Snowline Level 1 slopes still to come (1G).
+
+## Review WS-G1-B (REV4, session_011aBuQqRSLkTiZtmf5vcdfs, 2026-12-16): ws7 Pass; ws6, ws8, ws9, ws10 Needs work
+File `docs/v2-gallery/reviews/g1-words-b-rev4.json`. 10 OK, 0 fails; check-keys 0 fails; no wrong answer key. Maker pattern mode: Pass with two changes.
+Must fix (scores below 3):
+- **ws6 (words 1):** the oops shows "The **fag** waves in the wind." That is a slur; use a misspelling that is no word (e.g. "We ride the **sed** in snow.", w: sled). MISTAKES 38.
+- **ws8 (mistakes 1):** the oops RIGHT option "After a short vowel, ch at the end is spelled tch." and the Who's-right hint state the rule with no exception, while much and rich are today's words (MISTAKES 1). Say "most" and name this word.
+- **ws9, ws10 (mistakes 2):** "Long a/i needs a magic e at the end." and "Does the a say its name? Then add e." are not always true (rain, day, my, night). Say it for this word: "cake needs a magic e."
+The 3 changes that matter most:
+1. ws6 oops: replace "fag".
+2. ws8/ws9/ws10: no bare rule in an oops answer or hint ("most", or about this word); much and rich get a miss why that names them as the few ch words.
+3. Maker: "Say it slowly" by sound units (sh · i · p, c · a · tch, c · a · k · (e)), not letters (MISTAKES 39); spelling boxes = sound units + 1 in pattern mode.
+
+## Review WS-G1-B (ws6-ws10), 2026-12-16, by 3L3 (did not build them) - for 1L0
+Result: no wrong answers; ws7-ws10 Pass 4; ws6 Needs work. Review: `docs/v2-gallery/reviews/g1-words-b-3l3.json`.
+The 3 changes that matter most:
+1. ws6 oops (fix first): 'The fag waves in the wind.' - flag without the l is a slur. Use frog / fog ('A green fog can hop.', right choice 'A sound is missing: f, r, o, g.'). Read every misspelling aloud before it goes in (MISTAKES 38).
+2. ws6 hook: the title is 'A new bell!' but bell has no blend; make it about clap.
+3. Maker: the missing-sound question shows two answer boxes for a one-tile answer (sh, ch); check it does not send a boy looking for two tiles.

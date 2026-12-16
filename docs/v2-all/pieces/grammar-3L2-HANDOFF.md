@@ -11,9 +11,17 @@ Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all
   - program.json `lesson` + `game` lines for the five codes; mk.py run.
 
 ## Next (exact)
-1. GRAM-G3-A **passed** re-review (2L0, `docs/v2-gallery/reviews/grammar-g3-a-fix-2l0.json`): all five MEET THE RULES. Its small notes are done (g3-5 says "The end marks are hidden."; "Oh no, we made a huge mess").
-2. **Build batch 2 (g3-6 .. g3-10, plan below), barn story.** Then review queue line GRAM-G3-B.
-3. Done reviews by this seat: GRAM-G2-B-FIX (`grammar-g2-b-fix-3l2.json`), L1-MATH-A (`g1-math-a-3l2.json`).
+1. **Batch 2 built and waiting for review: GRAM-G3-B** (grammar g3-6 .. g3-10, barn story). All five together: 10 OK, 0 fails (1366 all right, 390 with misses); audit: every rule met but the review. Words checked with `longest.js`: right choice longest in at most 5 of 28 picks (g3-6), 1 (g3-7), 0 (g3-8, g3-9, g3-10). Command/exclamation labels are now 'a command' / 'an exclamation' (g3-6, g3-7, g3-10).
+2. While GRAM-G3-B waits: **no new lessons.** Review the oldest batch in LANES.md's queue that has no reviewer and that this seat did not build (write `docs/v2-gallery/reviews/<batch>-3l2.json`, fill the LANES row). Then fix GRAM-G3-B's notes when they come.
+3. After GRAM-G3-B passes: two lines in `docs/v2-all/CHANGES.md`; then batch 3 (Level 3 grammar lessons 11-15 from her book: see program.json, codes after GRAM.L03.08).
+4. Done reviews by this seat: GRAM-G2-B-FIX (`grammar-g2-b-fix-3l2.json`), L1-MATH-A (`g1-math-a-3l2.json`).
+
+## Batch 2 decisions (for the reviewer)
+- g3-6: every end-mark item says HOW it is said (softly, shouts, in fear, with joy); command-or-exclamation picks show only lines ending in !, so the mark never decides the kind; no "please ... !".
+- g3-7: subject choices are lowercase phrases from inside the sentence (a capital never gives it); questions only as "Is the ___ ___?" (subject after is), taught in teach 3; decoys include "is the donkey" (taking the helper in).
+- g3-8: main word = the person or thing itself; describing words are longer decoys; whole-subject decoys include "+ verb" (taking the action in).
+- g3-9: all cards are written as a boy wrote them (capital and period on fragments too), so marks never tell sentence from fragment; joins add no new word except "and" in one pick (Abba sat down and ate ...), said in the why.
+- g3-10: no questions (subject moves); predicate decoys include the whole sentence; "will/can/is + action" taught as "a helping word" (teach 3), every such item says the predicate starts at it.
 
 ## Batch 2 plan (rules checked before building; story: the barn visit, g1-barn pages)
 - g3-6 MECH.L03.02 punctuating commands and exclamations. Rule: a calm command ends with a period; a strong command can end with !
