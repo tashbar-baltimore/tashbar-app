@@ -161,7 +161,10 @@ alone and it tells him if he was right.
   (Prince needs phrase, line, cword, pasuk); the checkup's last reading section has 2 chumash words and the first pasuk.
 - Step 3 (branch `claude/kriyah-chumash-day2`, on top of 2b): Bereishis 1:6-8, 8 more Chumash words and 3 more pesukim (pausal
   הַמָּיִם in 1:6, שָׁמָיִם in 1:8; כֵן with no dot after וַיְהִי־).
-- NEXT: step 4, Bereishis 1:9-13 the same way (print every word mark by mark first); then the rebbe's list in `docs/kriah/CHECK.md`.
+- Step 4 (branch `claude/kriyah-chumash-day3`, on top of step 3): Bereishis 1:9-10 and 1:13, 7 more words (33) and 3 more pesukim (11).
+  1:11-12 WAIT: in עֹשֶׂה פְּרִי (1:11) and עֹשֶׂה־פְּרִי (1:12), does the פ keep its dot after a word ending in ה? Check against a printed
+  chumash (or the rebbe) before adding them; never guess a dot.
+- NEXT: Bereishis 1:14-19 (the fourth day) only where every mark is certain; otherwise the next seat in order (PRACTICE).
 
 ## Checks
 ```
