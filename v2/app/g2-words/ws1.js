@@ -30,12 +30,12 @@ WSU({
 }
 ],
 "SENT": {
-"had": "Last week Max ___ a cold.",
-"sat": "We ___ and played a game.",
+"had": "Max ___ a red hat.",
+"sat": "Dan ___ on the mat.",
 "if": "Max must rest ___ he is sick.",
 "will": "I hope Max ___ get well.",
-"him": "Then I can play with ___ again.",
-"wag": "The dog likes to ___ its tail.",
+"him": "I gave ___ a pen.",
+"wag": "The dog can ___.",
 "has": "Now Dan ___ a red pen.",
 "six": "I have ___ sefarim.",
 "fix": "Can you ___ the fish tank?",
@@ -44,9 +44,9 @@ WSU({
 "CLUE": {
 "fix": "to make it better",
 "has": "owns it now",
-"six": "the number after five",
+"six": "five and one",
 "wag": "to move back and forth",
-"bad": "not good"
+"bad": "not fine"
 },
 "RHY": [
 [
@@ -122,7 +122,7 @@ WSU({
 ],
 [
 "hit",
-"He hit the ball."
+"He hit the pin."
 ]
 ],
 "heart": [
@@ -143,13 +143,13 @@ WSU({
 "sortHint": "Say each word. Listen to the middle.",
 "hook": {
 "label": "The fish tank",
-"title": "Avi and I <em>fixed</em> the fish tank!",
+"title": "Avi and I can <em>fix</em> the fish tank!",
 "pic": "/pics/ws-u01-fishtank.webp",
 "alt": "Dovid and Avi add a plant to the class fish tank",
 "lines": [
 "I got to <b>help fix</b> the fish tank.",
 "Then Avi and I <b>sat</b> down.",
-"Listen to the middle sound of <b>fix</b> and <b>sat</b>."
+"<b>Fix</b> has i. <b>Sat</b> has a."
 ]
 },
 "hookb": {
@@ -241,7 +241,7 @@ WSU({
 "who": "Dovid",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "I hadd a fun day at school. I got to help fixe the fish tank. Then Avi and I saat down. I told hime about a book. I said, \"I wil bring it. You can read it iff you like.\"",
+"text": "I hadd a lot of fun in class. I got to help fixe the fish tank. Then Avi and I saat on the rug. I gave hime my best pen. I wil get him a cap. He can have it iff he likes.",
 "fix": [
 [
 "hadd",
@@ -275,9 +275,9 @@ WSU({
 "alt": "Dovid",
 "wrote": "I have <b>sax</b> sefarim.",
 "opts": [
-"He wrote short a. Six has short i.",
-"He forgot the x at the end.",
-"Six needs two x's."
+"It has a. Six has i.",
+"It has no x.",
+"Six has 2 x's."
 ],
 "right": 0,
 "n": "short i",

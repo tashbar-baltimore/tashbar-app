@@ -89,3 +89,10 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits on 2G: The Builders' Yard has no Level 1 levels yet, so the counting and tens lessons show "Coming soon" for their game half.
 - Level 3 grammar lessons 6-10 passed review (GRAM-G3-B): end marks for commands and exclamations, subjects, long subjects, fixing fragments by joining, predicates (grammar g3-6 to g3-10) now meet every rule.
 - Waits on 3L2: in three subject picks the name is the only capitalized choice (g3-7), and one mixed choice in g3-10 has a word the sentence does not (both scored 3, not blocking).
+
+## 2026-12-16 (1L): rules 11-13 (HoS: words he can read, no guessing, the simple a and g)
+- RULES.md NEVER BEND 11, 12, 13; MISTAKES.md 0a-0c; PROMPT-V4 section 0; seats FIX1, FIX2.
+- `docs/v2-all/program/decodable.py` + `docs/v2-all/DECODABLE.md`: words a Level 2 boy must read that use a pattern not yet taught.
+- Level 2 Unit 1 rewritten to 0 flagged words (story, sentences, meanings, the note to fix, the opening).
+- Word Study maker: the 2-word opening question is now "tap every word with ..." from 6 cards (all Word Study units, Levels 2, 4, 5).
+- Stage font: Andika (round a and g) for every lesson on the stage. Tested: g2-words ws1, ws15, g4-words ws1, g5-words ws1 reach Done, 0 fails.
