@@ -19,10 +19,17 @@
         why: F(p[0]) + ' is about ' + F(r(p[0])) + '. ' + F(p[1]) + ' is about ' + F(r(p[1])) + '. About <b>' + F(e) + '</b>.' }; },
     back: function () { var p = subPair(), d = p[0] - p[1]; return { kind: 'pad', n: p[0], say: 'Check it by adding.', show: big(F(p[0]) + ' − ' + F(p[1]) + ' = ' + F(d)) + '<p style="text-align:center;font-size:22px;margin:6px 0 0">' + F(d) + ' + ' + F(p[1]) + ' = ?</p>', short: 'check ' + F(d) + ' + ' + F(p[1]),
       why: 'Add back: ' + F(d) + ' + ' + F(p[1]) + ' = <b>' + F(p[0]) + '</b>. It matches, so the take-away was right.' }; },
-    story: function () { var t = R(0, 1), p = t ? addPair() : subPair(), it = t
-        ? { lines: ['The bakery baked <b>' + F(p[0]) + '</b> rolls.', 'Then it baked <b>' + F(p[1]) + '</b> more.', 'How many rolls in all?'], op: '+', n: p[0] + p[1] }
-        : { lines: ['The bakery had <b>' + F(p[0]) + '</b> rugelach.', 'It sold <b>' + F(p[1]) + '</b> of them.', 'How many are left?'], op: '-', n: p[0] - p[1] };
-      it.kind = 'story'; it.a = F(p[0]); it.b = F(p[1]); it.whyOp = t ? 'In all means add the two amounts.' : 'Left means take away what was sold.'; it.short = it.lines[0].replace(/<\/?b>/g, '') + ' ' + it.lines[1].replace(/<\/?b>/g, ''); it.why = (t ? 'In all means add: ' : 'Left means take away: ') + F(p[0]) + (t ? ' + ' : ' − ') + F(p[1]) + ' = <b>' + F(it.n) + '</b>.'; return it; }
+    /* four kinds: two where the word misleads ('more' takes away, 'left' adds), and the why comes from the story, not one word (MISTAKES 7b) */
+    story: function () { var t = R(0, 3), p = t === 0 || t === 3 ? addPair() : subPair(), a = F(p[0]), b = F(p[1]), it;
+      if (t === 0) it = { lines: ['The bakery baked <b>' + a + '</b> rolls.', 'Then it baked <b>' + b + '</b> more.', 'How many rolls in all?'], op: '+', n: p[0] + p[1],
+        whyOp: 'Two batches go together: add.', why: 'Both batches together: ' + a + ' + ' + b + ' = <b>' + F(p[0] + p[1]) + '</b>.' };
+      else if (t === 1) it = { lines: ['The bakery had <b>' + a + '</b> rugelach.', 'It sold <b>' + b + '</b> of them.', 'How many are left?'], op: '-', n: p[0] - p[1],
+        whyOp: 'The sold ones are gone: take them away.', why: 'Take away the sold ones: ' + a + ' − ' + b + ' = <b>' + F(p[0] - p[1]) + '</b>.' };
+      else if (t === 2) it = { lines: ['The bakery needs <b>' + a + '</b> rolls for a simcha.', 'It has <b>' + b + '</b> so far.', 'How many more does it need?'], op: '-', n: p[0] - p[1],
+        whyOp: 'It has some of what it needs. Take away what it has.', why: 'Needs ' + a + ', has ' + b + ': ' + a + ' − ' + b + ' = <b>' + F(p[0] - p[1]) + '</b> more.' };
+      else it = { lines: ['The bakery sold <b>' + b + '</b> challos.', 'It had <b>' + a + '</b> left.', 'How many did it have at first?'], op: '+', n: p[0] + p[1],
+        whyOp: 'The sold ones and the ones left make what it had: add.', why: 'Sold and left together: ' + b + ' + ' + a + ' = <b>' + F(p[0] + p[1]) + '</b>.' };
+      it.kind = 'story'; it.a = t === 3 ? b : a; it.b = t === 3 ? a : b; it.short = it.lines[0].replace(/<\/?b>/g, '') + ' ' + it.lines[1].replace(/<\/?b>/g, ''); return it; }
   };
   var LEVELS = [
     { name: 'Level 1: add in columns', n: 4, gen: function (k) { return [function () { return I.add(); }, function () { return I.add(); }, I.est, function () { return I.add(); }][k](); } },
