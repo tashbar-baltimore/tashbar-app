@@ -4,7 +4,7 @@
    ou in rough and tough, au in laugh, ue in guess, ea in lead (the metal), o_e in dove (the bird). Builds on: Grade 4 Unit 1. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws1', skill: 'I can spell short vowels, even tricky ones.', teams: 'ough|augh|ue|ea|tch|ck|sh|ng|th|ff|ss',
-say: { rough: 'r · ou · gh (ou says short u, gh says /f/)', tough: 't · ou · gh (ou says short u, gh says /f/)', laugh: 'l · au · gh (au says short a, gh says /f/)', guess: 'g · ue · ss (u is silent, e is short)',
+say: { does: 'd · oe · s (oe says short u)', rough: 'r · ou · gh (ou says short u, gh says /f/)', tough: 't · ou · gh (ou says short u, gh says /f/)', laugh: 'l · au · gh (au says short a, gh says /f/)', guess: 'g · ue · ss (u is silent, e is short)',
  lead: 'l · ea · d (ea says short e, like the metal)', dove: 'd · o · v · e (o says short u; no word ends in v)', sense: 's · e · n · s · e (the e at the end is silent)',
  happily: 'happy: y to i, + ly', unkind: 'un + kind', carefully: 'care + ful + ly' },
 groups: [
@@ -13,9 +13,9 @@ groups: [
  { bin: 'short i or o', tap: 'short i or o', words: ['nick', 'cot', 'fling', 'notch'] }
 ],
 SENT: {
- jut: 'The rocks ___ out over the water.', shrug: 'Don’t just ___. Answer the question.', stuff: 'Put your ___ in your cubby.', gush: 'Water began to ___ from the pipe.', stump: 'We sat on an old tree ___.', rough: 'The bark feels ___.', tough: 'That math test was ___.', dove: 'A white ___ landed on the roof.',
+ jut: 'The rocks ___ out over the water.', shrug: 'Don’t just ___. Answer the question.', stuff: 'Pack your ___ for camp: shirts, socks and hats.', gush: 'Water began to ___ from the pipe.', stump: 'We sat on an old tree ___.', rough: 'The bark feels ___.', tough: 'The meat was ___ to chew.', dove: 'A white ___ landed on the roof.',
  tenth: 'Today is my ___ day of camp.', sense: 'That answer makes ___.', damp: 'My socks are still ___.', scan: 'Quickly ___ the page for the answer.', batch: 'Ima baked a ___ of cookies.', laugh: 'His joke made us ___.', guess: 'Can you ___ the number?', lead: 'A pencil has ___ inside.',
- nick: 'I got a ___ on my finger from the knife.', cot: 'I slept on a ___ at camp.', fling: 'Don’t ___ your coat on the floor.', notch: 'Cut a ___ in the stick.'
+ nick: 'I got a ___ on my finger from a paper edge.', cot: 'I slept on a ___ at camp.', fling: 'Don’t ___ your coat on the floor.', notch: 'Cut a ___ in the stick.'
 },
 CLUE: { jut: 'to stick out', nick: 'a small cut', notch: 'a V-shaped cut', gush: 'to pour out fast', scan: 'to look over quickly', batch: 'a group made at one time', cot: 'a small folding bed', fling: 'to throw hard' },
 RHY: [ ['stuff', ['rough', 'tough'], ['staff', 'dove']], ['dress', ['guess', 'mess'], ['dose', 'notch']], ['love', ['dove', 'glove'], ['live', 'stump']], ['half', ['laugh', 'calf'], ['huff', 'sense']], ['hatch', ['batch', 'scratch'], ['hitch', 'shrug']] ],
@@ -37,7 +37,7 @@ who: { kind: 'who', say: 'How do you spell "batch"? Who’s right?', show: '<p c
  why: 'Short a, then /ch/: <b>tch</b>. <b>batch</b>.', pay: 'Naftali used tch!', hint: 'Short vowel, then /ch/?' },
 we3: { w: 'tenth', hint: 't, e, n, th.' },
 par: { who: 'Yehuda', pic: '/pics/axe-splitting-wood.webp', alt: 'An axe in a log',
- text: 'On the tenth day of camp we chopped wood. The logs were ruff. I sat on a stumpp. My hands got dammp. We made a bach of s’mores. I started to laff. It was a tuff day, but fun.',
+ text: 'On the tenth day of camp we chopped wood. The logs were ruff. I sat on a stumpp. My hands got dammp. We made a bach of cookies. I started to laff. It was a tuff day, but fun.',
  fix: [['ruff', 'rough'], ['stumpp', 'stump'], ['dammp', 'damp'], ['bach', 'batch'], ['laff', 'laugh'], ['tuff', 'tough']] },
 oops: { say: 'Dovid spelled guess as gess. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
  wrote: 'Can you <b>gess</b> the number?', opts: ['guess has a silent u after g.', 'guess has a long e.', 'guess ends with ce.'], right: 0, n: 'gu',

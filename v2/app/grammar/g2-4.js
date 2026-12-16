@@ -8,7 +8,7 @@ var NT = ['Naming part (subject)', 'Telling part'];
 GRU({
   id: 'gr-g2-4', code: 'GRAM.L02.04',
   skill: 'I can find the subject of a sentence.',
-  builds: 'Lesson 3: commands and exclamations',
+  builds: 'Lesson 1: the naming part',
   photos: [['/pics/g1-sukkah-p7.webp', 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah'], ['/pics/g1-sukkah-p4.webp', 'Abba carries a pot and talks to Eli by the sukkah'], ['/pics/g1-sukkah-p1.webp', 'Shmuli and Eli hold up a long paper chain']],
   hook: { label: 'Who did it?', title: 'Someone carried the soup. Who?',
     pic: '/pics/g1-sukkah-p4.webp', alt: 'Abba carries a pot and talks to Eli, who stands with his arms folded',
@@ -16,7 +16,7 @@ GRU({
   hookb: W('Who carried the soup? Who\'s right?', '<b>Abba carried the soup.</b>', ['Dovid', 'the soup'], ['Avi', 'Abba'], 1, 'Ask: <b>who</b> carried? <b>Abba</b>. The soup did not carry anything!', { pay: 'Abba did it!' }),
   warm: [
     So('Command or exclamation? Sort.', ['Command (do it)', 'Exclamation (strong feeling)'], [['Pass the bread.', 0], ['What a feast!', 1], ['Sit next to Zeidy.', 0], ['How hot the soup is!', 1]], 'Commands: <b>Pass the bread. Sit next to Zeidy.</b>'),
-    P('Which end mark?', 'Please wash your hands ___', ['.', '?', '!'], 0, 'A calm command ends with a period.')
+    P('Which end mark?', 'Abba says it calmly: Please wash your hands ___', ['.', '?', '!'], 0, 'Said calmly, a command ends with a period.')
   ],
   teach: [
     { label: 'ask who', title: 'Ask <em>who</em> to find the subject.', text: 'Zeidy hung the lamp.',
@@ -25,9 +25,9 @@ GRU({
     { label: 'ask what', title: 'Ask <em>what</em> for things.', text: 'The cold rain fell all night.',
       steps: [['Find the action: <b>fell</b>.', [3], 'hD'], ['Ask: <b>what</b> fell? The cold rain.', [0, 1, 2], 'hA'], ['A subject can be <b>many words</b>.', []]],
       end: 'Who or what did it? All those words are the subject.' },
-    { label: 'not the subject', title: 'Careful! Only the <em>doer</em> is the subject.', text: 'Shmuli and Eli dried the chairs.',
-      steps: [['Who dried? Shmuli and Eli. Two names, one subject.', [0, 1, 2], 'hA'], ['The chairs got dried. They did not do it.', [4, 5], 'hB'], ['The chairs are not the subject.', []]],
-      end: 'The subject does the action. It usually comes first.' }
+    { label: 'what it is about', title: 'The subject is what the sentence is <em>about</em>.', text: 'Shmuli and Eli dried the chairs.',
+      steps: [['Who dried? Shmuli and Eli. Two names, one subject.', [0, 1, 2], 'hA'], ['The chairs got dried. They are in the predicate.', [4, 5], 'hB'], ['Most of the time, the subject does the action.', []]],
+      end: 'The subject is who or what the sentence is about.' }
   ],
   we: [
     So('Sort: naming part or telling part?', NT, [['My little brother', 0], ['ran to the door', 1], ['The paper chain', 0], ['fell down', 1]], 'Naming parts: <b>My little brother, The paper chain</b>.', { hint: 'Ask: who or what?' }),
@@ -55,7 +55,7 @@ GRU({
   L3: [
     B('The tired boys went to sleep.', 'Add a subject. Build it.', 'Who went to sleep? <b>The tired boys</b>.', ['sleeps'], { show: '<p class="spsent">___ went to sleep.</p>' }),
     B('A loud wind shook the walls.', 'Add a subject. Build it.', 'What shook the walls? <b>A loud wind</b>.', ['shake'], { show: '<p class="spsent">___ shook the walls.</p>' }),
-    B('Zeidy and Eli sang together.', 'Add a subject. Build it.', 'Who sang? <b>Zeidy and Eli</b>.', ['sing'], { show: '<p class="spsent">___ sang together.</p>' }),
+    B('Zeidy and I sang together.', 'Add a subject. Build it.', 'Who sang? <b>Zeidy and I</b>.', ['sing'], { show: '<p class="spsent">___ sang together.</p>' }),
     B('The hot soup smelled good.', 'Add a subject. Build it.', 'What smelled good? <b>The hot soup</b>.', ['smell'], { show: '<p class="spsent">___ smelled good.</p>' }),
     B('My little brother fell asleep.', 'Add a subject. Build it.', 'Who fell asleep? <b>My little brother</b>.', ['falls'], { show: '<p class="spsent">___ fell asleep.</p>' }),
     B('The bright lamp hung low.', 'Add a subject. Build it.', 'What hung low? <b>The bright lamp</b>.', ['hang'], { show: '<p class="spsent">___ hung low.</p>' })
@@ -66,10 +66,11 @@ GRU({
       So('Which subject fits each line? Sort them.', ['They tell who', 'They tell what'], [['Shmuli and I', 0], ['Big drops of rain', 1], ['Our kind Abba', 0], ['A cold wind', 1]], 'Who: <b>Shmuli and I, Our kind Abba</b>. What: <b>Big drops of rain, A cold wind</b>.', { pay: 'Now you have subjects to use!' }),
       B('Big drops of rain began to fall.', 'What began to fall? Build it.', 'What began to fall? <b>Big drops of rain</b>.', ['Abba'], { from: '___ began to fall.', to: 'Big drops of rain began to fall.' }),
       B('Shmuli and I ran inside.', 'Who ran inside? Build it.', 'Who ran inside? <b>Shmuli and I</b>.', ['rain'], { from: '___ ran inside.', to: 'Shmuli and I ran inside.' }),
-      B('Our kind Abba made hot cocoa.', 'Who made cocoa? Build it.', 'Who made it? <b>Our kind Abba</b>.', ['wind'], { from: '___ made hot cocoa.', to: 'Our kind Abba made hot cocoa.' })
+      B('Our kind Abba made hot cocoa.', 'Who made cocoa? Build it.', 'Who made it? <b>Our kind Abba</b>.', ['wind'], { from: '___ made hot cocoa.', to: 'Our kind Abba made hot cocoa.' }),
+      B('My brother drank the cocoa.', 'Add your own last line. Pick a subject.', 'Any who works: <b>My brother drank the cocoa.</b> or <b>Zeidy drank the cocoa.</b>', ['Zeidy', 'Eli'], { alt: ['Zeidy drank the cocoa.', 'Eli drank the cocoa.'], to: '*', show: '<p class="spsent">___ drank the cocoa.</p>' })
     ] },
   oops: { who: 'Avi', say: 'Avi says the subject is the soup. What went wrong?', wrote: 'Avi read: <b>Eli spilled the soup.</b>',
-    opts: ['The soup did not do the action.', 'The soup is a telling part.', 'Soup needs a capital.'], right: 0,
+    opts: ['The sentence is about Eli, not the soup.', 'Soup is a person.', 'Soup needs a capital.'], right: 0,
     why: 'Who spilled? <b>Eli</b> did. The soup got spilled. The subject is <b>Eli</b>.', pay: 'Find who did the action!',
     fix: P('So what is the subject?', '<b>Eli spilled the soup.</b>', ['spilled', 'Eli', 'the soup'], 1, 'Who spilled? <b>Eli</b>.') },
   mixed: [
@@ -86,9 +87,9 @@ GRU({
     So('Sort: naming part or telling part?', NT, [['A tiny bird', 0], ['sat on the roof', 1], ['Our neighbor', 0], ['waved hello', 1]], 'Naming parts: <b>A tiny bird, Our neighbor</b>.'),
     B('The long paper chain broke.', 'Add a subject. Build it.', 'What broke? <b>The long paper chain</b>.', ['breaks'], { show: '<p class="spsent">___ broke.</p>' }),
     W('Who is the subject? Who\'s right?', '<b>Eli helped Zeidy.</b>', ['Shmuli', 'Eli'], ['Chaim', 'Zeidy'], 0, 'Who helped? <b>Eli</b>. Zeidy got the help.'),
-    P('Who is the subject?', '<b>My cousin lit the lamp.</b>', ['My cousin', 'the lamp', 'lit'], 0, 'Who lit it? <b>My cousin</b>.'),
+    P('Who is the subject?', '<b>My cousin swept the floor.</b>', ['My cousin', 'the floor', 'swept'], 0, 'Who swept? <b>My cousin</b>.'),
     T('A cold gray mist filled the yard.', ['A', 'cold', 'gray', 'mist'], 'Tap every word of the subject.', 'What filled the yard? <b>A cold gray mist</b>.'),
-    B('Shmuli and Eli ate apples.', 'Add a subject. Build it.', 'Who ate? <b>Shmuli and Eli</b>.', ['eat'], { show: '<p class="spsent">___ ate apples.</p>' }),
+    B('Shmuli and I ate apples.', 'Add a subject. Build it.', 'Who ate? <b>Shmuli and I</b>.', ['eat'], { show: '<p class="spsent">___ ate apples.</p>' }),
     So('Sort: naming part or telling part?', NT, [['The new lamp', 0], ['glowed', 1], ['Eli and I', 0], ['read a book', 1]], 'Naming parts: <b>The new lamp, Eli and I</b>.'),
     W('What is the subject? Who\'s right?', '<b>The rain soaked the chairs.</b>', ['Dovid', 'the chairs'], ['Avi', 'the rain'], 1, 'What soaked them? <b>The rain</b>.')
   ],

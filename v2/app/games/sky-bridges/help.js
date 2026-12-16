@@ -85,6 +85,7 @@
     if (op === '+') return how + a + ' blue and ' + b + ' gold make ' + r + '.';
     if (op === '+?') return how + a + ' and ' + r + ' make ' + b + '.';
     if (op === '-') return how + b + ' and ' + r + ' make ' + a + '. So ' + a + ' take away ' + b + ' is ' + r + '.';
+    if (op === '×' && it.unit === 10) return how + (a % 10 === 0 && a >= 10 ? (a / 10) + ' tens times ' + b : a + ' times ' + (b / 10) + ' tens') + ' is ' + (Number(r) / 10) + ' tens. ' + fact(it, r) + '.';
     if (op === '×') return how + a + (a === 1 ? ' group of ' : ' groups of ') + b + (a === 1 ? ' makes ' : ' make ') + r + '.';
     return how + b + ' times ' + r + ' is ' + a + '. So ' + a + ' divided by ' + b + ' is ' + r + '.';
   }
@@ -97,8 +98,8 @@
     if (op === '+') { p = fill(a, BLUE).concat(fill(b, GOLD)); for (var i = 0; i < p.length; i += 10) rows.push(p.slice(i, i + 10)); }
     else if (op === '+?') { p = fill(a, BLUE).concat(fill(R, GOLD)); for (var j = 0; j < p.length; j += 10) rows.push(p.slice(j, j + 10)); }
     else if (op === '-') { p = fill(b, BLUE).concat(fill(R, GOLD)); for (var k = 0; k < p.length; k += 10) rows.push(p.slice(k, k + 10)); }
-    else if (op === '×' && it.unit === 10) { var t = a % 10 === 0 && a >= 10 ? a : b, sm = t === a ? b : a;   /* times tens: a dot is a ten */
-      for (var u = 0; u < sm; u++) rows.push(fill(t / 10, u % 2 ? BLUE : GOLD));
+    else if (op === '×' && it.unit === 10) { var ta = a % 10 === 0 && a >= 10, ra = ta ? a / 10 : a, rb = ta ? b : b / 10;   /* times tens: a dot is a ten, the beam's groups */
+      for (var u = 0; u < ra; u++) rows.push(fill(rb, u % 2 ? BLUE : GOLD));
       return '<div class="tly-pair">' + dots(rows, fact(it, r)) + '</div><div class="tly-line">Each dot is 10. ' + esc(fact(it, r)) + '</div>'; }
     else if (op === '×') { for (var m = 0; m < Math.min(a, 12); m++) rows.push(fill(b, m % 2 ? BLUE : GOLD)); }
     else { for (var q = 0; q < Math.min(R, 12); q++) rows.push(fill(b, q % 2 ? BLUE : GOLD)); }

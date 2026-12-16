@@ -10,18 +10,46 @@
 ## Lessons
 | # | Skill | Code | Page | Status |
 |---|---|---|---|---|
-| G2-1 | Sentences and fragments | GRAM.L02.01 | `/grammar/g2-1.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; not yet independently reviewed |
-| G2-2 | Statements and questions | GRAM.L02.02 | `/grammar/g2-2.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; not yet independently reviewed |
-| G2-3 | Commands and exclamations | GRAM.L02.03 | `/grammar/g2-3.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; not yet independently reviewed |
-| G2-4 | Subjects: the naming part | GRAM.L02.04 | `/grammar/g2-4.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; not yet independently reviewed |
-| G2-5 | Predicates: the telling part | GRAM.L02.05 | `/grammar/g2-5.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; not yet independently reviewed |
+| G2-1 | Sentences and fragments | GRAM.L02.01 | `/grammar/g2-1.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 1 done, every point fixed |
+| G2-2 | Statements and questions | GRAM.L02.02 | `/grammar/g2-2.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 1 done, every point fixed |
+| G2-3 | Commands and exclamations | GRAM.L02.03 | `/grammar/g2-3.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 1 done, every point fixed |
+| G2-4 | Subjects: the naming part | GRAM.L02.04 | `/grammar/g2-4.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 1 done, every point fixed |
+| G2-5 | Predicates: the telling part | GRAM.L02.05 | `/grammar/g2-5.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 1 done, every point fixed |
+| G2-6 | Joining with and | GRAM.L02.06 | `/grammar/g2-6.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 2 done, every point fixed |
+| G2-7 | Nouns: people, places, things | GRAM.L02.07 | `/grammar/g2-7.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 2 done, every point fixed |
+| G2-8 | Plural nouns with -s and -es | GRAM.L02.08 | `/grammar/g2-8.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 2 done, every point fixed |
+| G2-9 | Proper nouns: names, days, months, holidays | GRAM.L02.09 | `/grammar/g2-9.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 2 done, every point fixed |
+| G2-10 | Plurals that change (men, feet, children) | GRAM.L02.10 | `/grammar/g2-10.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; review 2 done, every point fixed |
 
 **Batch 1 (2026-12-16):** lessons 1-5. Each: hook, 2 warm-ups, 3 "Watch me" screens where the parts of a real sentence light up, 4 together screens (one "Who's right?"), an 18-item practice ladder (sort, tap the words, pick, build the sentence from word tiles), a big moment (fix a boy's note, step by step), What went wrong?, mixed review, a check of 6 (pass at 5) with a second set.
 
 **Codes:** `GRAM.L<grade>.<n>` and `MECH.L<grade>.<n>` (new 2.0 codes; the 1.0 `LANG.GRAM` codes mean other things). The game seats (3G The Switch Yard, 3G2 The Case Files) add a level per code; then each lesson gets its `HALF.map` line.
 
+## Review 1 (lessons 1-5, independent reviewer, 2026-12-16)
+Scores (points: answers, skill, teaching, ladder, big moment, mistake item, mixed and check, words, content): G2-1 4 5 5 4 3 5 3 4 5; G2-2 4 5 4 3 3 5 3 4 5; G2-3 **1** 4 4 4 3 5 3 4 4; G2-4 **1** 4 3 3 3 3 3 4 5; G2-5 4 5 4 3 3 5 3 4 4.
+All fixed in batch 2:
+1-2. "Please ... ___" with ! as a choice had two right answers: now "Abba says it calmly:".
+3. G2-4 mistake item had a true wrong option: replaced.
+4. Built sentences with two right orders were marked wrong: the engine now takes other right orders (`alt`), and G2-4 uses "Zeidy and I".
+5. G2-4 "only the doer is the subject": now "the subject is who or what the sentence is about; most of the time it does the action".
+6. G2-5 "smelled" (a linking verb) as the action word: now "bubbled".
+7. G2-4 builds on Lesson 1 (the naming part).
+8. Sort cards gave the answer by their capital letter: phrase cards now show small letters (names keep their capital).
+9. Build tiles gave the first word by its capital: the first word's tile is shown small and the line gives it its capital (`low`).
+10. Mixed review now has two items on today's skill between three from earlier lessons (every lesson).
+11. Big moment now has 5 steps: the last is his own line, with more than one right answer, and the Done screen shows the line he built.
+12-15. Smaller points: the note card matches the note; "Shmuli wrote about himself"; shorter hook line; no lights or fire switched on or off in the sukkah story (Yom Tov).
+
+## Review 2 (lessons 6-10, independent reviewer, 2026-12-16)
+Answers point: G2-6 4, G2-7 1, G2-8 5, G2-9 1, G2-10 2; every other point 4-5, except words 3 in G2-6 and G2-8. All fixed:
+- Decoy tiles that also made a right sentence (ran, ate, under, sang, fast) replaced; "Shmuli sat down and swept the floor." and G2-9 word orders accepted.
+- G2-9: Purim/spring changed to Sukkos/fall; "zeidy" sort card changed to a name that is always a name; every build now shows the line to write right.
+- G2-8 / G2-10: each plural build shows "The ___ ran away. (one fox, many ___)"; the price list split into 3 lines; "dress" changed to "class"; the irregular bin is "Changes (no -s)".
+- G2-7: capital name cards replaced (father, uncle); G2-6: hook note is Abba's, big moment is Cousin Avi's report.
+- Every "fix it" mistake screen now shows the wrong line again above the tiles.
+
 ## Next
-Batch 2: Grade 2 lessons 6-10 (joining with and; nouns; plural nouns -s/-es; proper nouns; irregular plurals).
+Batch 3: Grade 2 lessons 11-15 (collective nouns; possessive nouns; commas in a series and in dates; action verbs; present-tense verbs).
 
 ## Rules still to meet (honest)
 - Independent review (score 3+ on all 9 points) not yet done.
