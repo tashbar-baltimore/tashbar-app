@@ -12,7 +12,7 @@ groups: [
  { bin: 'ends with e', tap: 'e at the end', tapSay: 'Tap words that end in e.', words: ['suite', 'pole', 'waste', 'presence'] },
  { bin: 'ends with y', tap: 'y at the end', tapSay: 'Tap words that end in y.', words: ['pray', 'prey', 'stationery', 'stationary'] },
  { bin: 'ends with r', tap: 'r at the end', tapSay: 'Tap words that end in r.', words: ['manor', 'manner', 'pier', 'peer'] },
- { bin: 'ends with t, l or s', tap: 't, l or s at the end', tapSay: 'Tap words that end in t, l or s.', words: ['sweet', 'poll', 'waist', 'currant', 'current', 'presents', 'council', 'counsel'] }
+ { bin: 'ends with t, l or s', tap: 't, l or s at the end', tapSay: 'Tap words ending in t, l or s.', words: ['sweet', 'poll', 'waist', 'currant', 'current', 'presents', 'council', 'counsel'] }
 ],
 SENT: {
  sweet: 'The cake tasted very ___.', suite: 'The family stayed in a hotel ___.', pray: 'We ___ three times a day.', prey: 'The owl swooped down on its ___.', poll: 'The class took a ___ to pick a trip.', pole: 'The flag waved on a tall ___.', waste: 'Don’t ___ food.', waist: 'He tied a belt around his ___.',
