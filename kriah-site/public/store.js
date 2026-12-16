@@ -58,6 +58,7 @@ function LocalStore(){
     async classBoys(cid){ return Object.values(db.boys).filter(b=>b.classId===cid); },
     /* schools need accounts too */
     canSchool: false, async schools(){ return []; },
+    async library(){ return null; },   // a device-only copy saves no recordings
     /* sharing a boy with a tutor needs accounts, so a device-only copy cannot */
     canShare: false, mine(){ return true; },
     async shareBoy(){ throw new Error('Sharing needs an account. This copy saves on this device only.'); },
@@ -91,6 +92,7 @@ function CloudStore(F, config){
     return new Error(m[e && e.code] || (e && e.message) || 'Something went wrong. Try again.'); };
   const wrap = f => async (...a) => { try{ return await f(...a); }catch(e){ throw nice(e); } };
   const list = async q => (await F.getDocs(q)).docs.map(row);
+  const bump = d => F.setDoc(F.doc(fs,'stats','library'), d, {merge:true}).catch(e=>console.warn('library count not saved', e));   // counts go up by one; never blocks practice
   return {
     mode:'cloud', records: !!st,
     ready(){ return readyP; }, user(){ return me; },
@@ -103,7 +105,7 @@ function CloudStore(F, config){
     boys: wrap(async ()=>{ const uid=need(); return (await list(F.query(col('boys'), F.where('guardians','array-contains',uid)))).sort((a,b)=>a.name.localeCompare(b.name)); }),
     addBoy: wrap(async name=>{ const uid=need(); name=cleanName(name); if(!name) throw new Error('Type his first name.');
       const ref=F.doc(col('boys')); const b={name, guardians:[uid], classId:null, classCode:null, className:null, summary:null, created:TS()};
-      await F.setDoc(ref, b); return Object.assign({id:ref.id}, b); }),
+      await F.setDoc(ref, b); bump({readers:F.increment(1)}); return Object.assign({id:ref.id}, b); }),
     removeBoy: wrap(async bid=>{ need(); await F.deleteDoc(stateRef(bid)); await F.deleteDoc(boyRef(bid)); }),
     getState: wrap(async bid=>{ need(); const d=await F.getDoc(stateRef(bid)); return unpack(d.exists() ? d.data().S : null); }),
     putState: wrap(async (bid,S)=>{ need(); await F.setDoc(stateRef(bid), {S:pack(S), updated:TS()}); }),
@@ -154,7 +156,10 @@ function CloudStore(F, config){
        only the item, what he should say, and the adult's mark. Nobody can read them back from the app. */
     addClip: wrap(async c=>{ need(); if(!st) return; const ref=F.doc(col('clips')), path='clips/'+ref.id+(c.type==='audio/mp4'?'.m4a':'.webm');
       await F.uploadBytes(F.ref(st, path), c.blob, {contentType:c.type});
-      await F.setDoc(ref, {item:c.item, say:c.say, step:c.step, mark:c.mark||null, ms:c.ms|0, type:c.type, path, at:TS()}); })
+      await F.setDoc(ref, {item:c.item, say:c.say, step:c.step, mark:c.mark||null, ms:c.ms|0, type:c.type, path, at:TS()});
+      bump({clips:F.increment(1), ms:F.increment(Math.min(20000, c.ms|0)), steps:{[String(c.step||'other').slice(0,20)]:F.increment(1)}, weeks:{['w'+Math.floor(Date.now()/6048e5)]:F.increment(1)}}); }),
+    /* the Voice Library: how many recordings, hours and readers, by step and by week. Numbers only: no names, no recordings */
+    library: wrap(async ()=>{ need(); const d=await F.getDoc(F.doc(fs,'stats','library')); return Object.assign({clips:0, ms:0, readers:0, steps:{}, weeks:{}}, d.exists()?d.data():{}); })
   };
 }
 

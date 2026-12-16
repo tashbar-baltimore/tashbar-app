@@ -15,14 +15,12 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
   for (const vp of [{width:1366,height:768},{width:390,height:844}]) {
     const p = await b.newPage({viewport:vp}); p.on('pageerror', e=>errs.push(e.message));
     await p.route(/fonts\.(googleapis|gstatic)/, r=>r.abort());
-    await p.goto(url); await p.waitForSelector('#bn');
+    await p.goto(url); await p.waitForSelector('[data-role]');
     const snap = async n => shots && p.screenshot({path:path.join(shots, vp.width+'-'+n+'.png'), fullPage:true});
     await snap('1-start');
-    // rebbe makes a class
-    await p.fill('#cn','Kitah Alef'); await p.click('#addc'); await p.waitForSelector('.code');
-    const code = await p.textContent('.code'); ok(/^[A-Z2-9]{6}$/.test(code), 'class code made: '+code);
-    // parent adds a boy and starts
-    await p.fill('#bn','Moshe'); await p.click('#addb');
+    // sign-up: who is bringing him, his first name and grade, the microphone check (the fake microphone "says" it), then the gate
+    await KK.start(p, 'parent', snap); await KK.named(p, 'Moshe', snap);
+    ok(true, 'sign-up: who, his name and grade, the microphone hears him, then the gate');
     // the Royal Gate: four gold coins light four jewels, the gate opens, then "Who is reading with you today?", then the courtyard
     await p.waitForSelector('.kkcoin'); await p.waitForTimeout(500); await snap('1b-gate'); ok((await p.$$('.kkcoin')).length===4 && (await p.$$('.kkjewel')).length===4, 'the gate shows four gold coins and four jewels');
     { const J=await p.evaluate(()=>[...document.querySelectorAll('.kkjewel')].map(j=>{ const r=j.getBoundingClientRect(); return [r.left,r.top,r.right,r.width,innerWidth].map(Math.round); })); ok(J.every(([l,t,r,w,W])=>t>=0&&l>=0&&r<=W&&w>12), 'the jewels are on the screen '+JSON.stringify(J[0])); }
@@ -72,6 +70,9 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     ok(/Week by week/.test(rep) && /Signs worth checking/.test(rep), 'the report has progress and signs worth checking');
     await snap('8-report');
     await p.click('[data-go=home], [data-go=court]'); await KK.adult(p); await p.click('[data-go=boys]'); await p.waitForSelector('[data-join]');
+    // a rebbe's class (made here on this device), then the boy joins it with its code
+    await p.fill('#cn','Kitah Alef'); await p.click('#addc'); await p.waitForSelector('[data-class]');
+    const code = (await p.$$eval('.code', es=>es.map(e=>e.textContent.trim()))).pop(); ok(/^[A-Z2-9]{6}$/.test(code), 'class code made: '+code);
     await p.fill('[data-code]', code.toLowerCase()); await p.click('[data-join]'); await p.waitForSelector('[data-leave]');
     ok(/is in Kitah Alef/.test(await p.textContent('#app')), 'joined the class with the code');
     await snap('3-boys');
@@ -79,7 +80,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     const cls = await p.textContent('#app'); ok(/Moshe/.test(cls) && /\(1\)/.test(cls), 'class page shows him in his group');
     await snap('4-class');
     // a reload keeps everything
-    await p.reload(); await p.waitForSelector('[data-boy]'); await p.click('[data-boy]'); await KK.adult(p); await p.waitForSelector('[data-go=today]');
+    await p.reload(); await p.waitForSelector('[data-boy]'); await p.click('[data-boy]', {force:true}); await KK.adult(p); await p.waitForSelector('[data-go=today]');
     ok(true, 'after reload he is ready for today');
     ok(/Today's quest/.test(await p.textContent('.gamebar')), 'his page shows today\'s quest and jewels');
     await p.click('[data-go=palace]'); await p.click('[data-room=treasury]'); await p.waitForSelector('.jewels'); ok((await p.$$('.jewels .jw')).length > 10, 'the palace Treasury shows his jewels');
@@ -136,13 +137,19 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
         if (!missId && await p.$('[data-a=STUCK]')) { missId = 1; await p.click('[data-a=STUCK]'); } else await p.click('[data-a=RIGHT]'); }
       ok(fixed, 'after a mistake the grown-up gets "Fix it now": show it, say it together, he says it alone');
       ok(back, 'the missed one comes back once later in the same practice'); }
-    // a strong reader: all right in the checkup, so he rises in rank at once
+    // a strong reader: all right in the checkup still starts at Alef; he rises once he has read each step in practice
     await p.click('[data-go=home], [data-go=court]').catch(()=>{}); await KK.adult(p); await p.click('[data-go=boys]'); await p.waitForSelector('#bn');
     await p.fill('#bn','Dovid'); await p.click('#addb'); await KK.adult(p); await p.waitForSelector('[data-go=check]');
     ok(/King's Guest/.test(await p.textContent('.rank')) && /1 of 6/.test(await p.textContent('.rank')), 'a new child starts as King\'s Guest, rank 1 of 6');
     await p.click('[data-go=check]'); await p.click('#fgo');
     for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
-    await p.waitForSelector('.reward'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader sees the new-rank crown');
+    await p.waitForSelector('.reward'); ok(!(await p.$('.newrank')), 'everyone starts at Alef: an all-right checkup does not skip him ahead');
+    // over the next days he reads every item of the first three ranks right again (the sure rounds); then a practice shows the new-rank crown
+    await p.evaluate(()=>{ const K=__kriah.K, d=Math.floor(Date.now()/864e5); const steps=['ear','let','nek','beat','two','closed','sheva','long','siddur'];
+      K.BANK.filter(i=>steps.includes(i.step)).forEach(i=>{ K.record(i.id,true,null,300,d-2,'today'); K.record(i.id,true,null,300,d-1,'today'); }); });
+    await p.click('.reward [data-go=court]'); await KK.adult(p); await p.click('[data-go=today]');
+    for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
+    await p.waitForSelector('.reward'); const rose = await p.$('.newrank'); ok(!!rose, 'a strong reader who read every step sees the new-rank crown');
     if (rose) console.log('     ', (await rose.textContent()).replace(/\s+/g,' ').trim());
     await snap('6-rank');
     // the palace: a Captain of the Guard has 4 rooms open, 2 locked; a locked one says how far; an open one opens

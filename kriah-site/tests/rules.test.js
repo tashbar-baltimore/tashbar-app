@@ -43,6 +43,16 @@ let failed = 0; const t = async (name, p) => { try { await p; console.log('ok  '
   await t('nobody can read recordings from the app', assertFails(P.doc('clips/k1abcdefgh').get()));
   await t('nobody can list recordings', assertFails(R.collection('clips').get()));
   await t('nobody can change a recording', assertFails(P.doc('clips/k1abcdefgh').update({mark:'WRONG'})));
+  // the Voice Library counter: numbers only; each write adds one recording or one reader
+  const {increment} = require('firebase/firestore');
+  await t('a recording adds one to the library count', assertSucceeds(P.doc('stats/library').set({clips:increment(1), ms:increment(900), steps:{let:increment(1)}, weeks:{w1:increment(1)}}, {merge:true})));
+  await t('a new reader adds one', assertSucceeds(P.doc('stats/library').set({readers:increment(1)}, {merge:true})));
+  await t('anyone signed in reads the library count', assertSucceeds(X.doc('stats/library').get()));
+  await t('signed-out cannot read it', assertFails(anon.doc('stats/library').get()));
+  await t('cannot add more than one at a time', assertFails(P.doc('stats/library').set({clips:increment(5)}, {merge:true})));
+  await t('cannot lower the count', assertFails(P.doc('stats/library').set({clips:0}, {merge:true})));
+  await t('cannot put a name in the library count', assertFails(P.doc('stats/library').set({boy:'Moshe'}, {merge:true})));
+  await t('no other stats documents', assertFails(P.doc('stats/other').set({clips:1})));
   // share codes: a tutor or the other parent joins the same boy
   const {Timestamp} = require('firebase/firestore');
   const soon = Timestamp.fromMillis(Date.now()+7*864e5), T = as('tutor');

@@ -202,7 +202,9 @@ function Brain(S){
  function place(){ // after the checkup: a step he got fully right (2+ tried, mostly quick) counts as finished; it still comes back in review
   S.placed={}; STEPS.forEach(sp=>{ const tr=BANK.filter(i=>i.step===sp.id&&S.items[i.id]&&S.items[i.id].h.length);
    if(tr.length>=2&&tr.every(i=>S.items[i.id].h.every(h=>h.ok))&&tr.filter(i=>solid(i.id)).length/tr.length>=.75) S.placed[sp.id]=true; }); }
- const stepDone = id => (S.placed&&S.placed[id]) || (()=>{ const xs=BANK.filter(i=>i.step===id), tr=xs.filter(i=>S.items[i.id]); return tr.length>=Math.min(6,xs.length) && tr.filter(i=>solid(i.id)).length/tr.length>=.8; })();
+ const stepDone = id => (S.placed&&S.placed[id]) || (()=>{ const xs=BANK.filter(i=>i.step===id), tr=xs.filter(i=>S.items[i.id]); return tr.length>=Math.min(6,xs.length) && tr.filter(i=>sure(i.id)).length/tr.length>=.8; })();
+ // everyone starts at Alef (HoS 2026-12-16): an item counts toward finishing a step only once he has read it right twice (the checkup, then a sure round), so a step is never finished by the checkup alone
+ function sure(id){ return solid(id) && S.items[id].h.filter(h=>h.ok).length>=2; }
  const shuffle = a => a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
  function checkup(){ // short sections, bottom up; a section is skipped when the one under it was mostly wrong
   const by=s=>BANK.filter(i=>i.step===s);

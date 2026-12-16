@@ -48,8 +48,9 @@ function save(now){
 function setSaved(ok, e){ const el=document.getElementById('saved'); if(el) el.textContent = ok ? '' : 'Not saved yet: '+(e&&e.message||'no connection')+'. It will try again.';
   if(!ok) setTimeout(()=>save(true), 8000); }
 addEventListener('pagehide', ()=>{ if(saveT){ clearTimeout(saveT); save(true); } });
-async function openBoy(b){ who = b.name; BID = b.id; BOY = b; app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
-  K = Brain(await Store.getState(b.id)); front(); }
+async function openBoy(b){ who = b.name; BID = b.id; BOY = b; if(!Gate) app.innerHTML = '<section class="panel"><p>Opening...</p></section>';
+  const [S] = await Promise.all([Store.getState(b.id), Voice.supported() ? Voice.enable() : null]);   // the microphone: his voice lights the gate (nothing is saved by it)
+  K = Brain(S); front(); }
 /* ---- the front door (gate.js): every day starts at the Royal Gate, then the courtyard ---- */
 const Gate = window.KriahGate;
 function gateCoins(){ const lets=K.BANK.filter(i=>i.step==='let'&&pegFor(i)), known=lets.filter(i=>Game.SOLID.includes(K.status(i.id))), met=lets.filter(i=>K.status(i.id)!=='NEW');
@@ -57,13 +58,13 @@ function gateCoins(){ const lets=K.BANK.filter(i=>i.step==='let'&&pegFor(i)), kn
   return {fresh:!pool, coins:pick.map(i=>{ const p=pegFor(i); return {show:i.show, pic:p.pic, name:p.name}; })}; }
 function front(){ if(!Gate) return home(); const w=K.S.withToday;
   if(w && w.day===today()) return court();
-  const c=gateCoins(); Gate.gate({name:who||'Yanky', fresh:c.fresh, coins:c.coins, onOpen:r=>{ K.S.withToday={day:today(), who:r[0]}; save(true); court(); }}); }
+  const c=gateCoins(); Gate.gate({name:who||'Yanky', fresh:c.fresh, coins:c.coins, mic:!!Voice.stream, askMic:()=>Voice.enable(), onOpen:r=>{ K.S.withToday={day:today(), who:r[0]}; save(true); court(); }}); }
 function court(){ if(!Gate) return home(); app.innerHTML=''; const w=K.S.withToday||{}, r=Gate.WHO.find(x=>x[0]===w.who)||Gate.WHO[0], R=rankOf(K), done=K.S.checkupDone;
   Gate.courtyard({rank:crown(R.name), read: done ? r[1] : r[1].replace('Read','Start'),
-    line: done ? (R.next ? `${R.left} ${R.left===1?'step':'steps'} to ${R.next}. Let's go!` : 'Prince of the Kingdom! Keep reading strong.') : 'First, a short checkup. It shows where to start.',
+    line: done ? (R.next ? `${R.left} ${R.left===1?'step':'steps'} to ${R.next}. Let's go!` : 'Prince of the Kingdom! Keep reading strong.') : 'First, a short checkup. Then up the road from Alef!',
     onGo: d => { if(d==='read') startRun(done?'today':'check'); else if(d==='garden') Gate.garden({onGo:g=>{ if(g==='court') court(); else if(g==='catch') catchPage(); else if(g==='build') buildPage(); else pegsPage(); }});
       else if(d==='library') room(ROOMS.find(x=>x.id==='library')); else if(d==='treasury') room(ROOMS.find(x=>x.id==='treasury')); else if(d==='map') palace();
-      else if(d==='grownups') home(); else boysPage().catch(fail); }}); }
+      else if(d==='grownups') home(); else startPage().catch(fail); }}); }
 const app = document.getElementById('app');
 const heb = s => esc(s).replace(/[\u0590-\u05FF][\u0590-\u05FF\s\/]*[\u0590-\u05FF]|[\u0590-\u05FF]/g, m=>'<bdi dir="rtl" class="hx">'+m+'</bdi>');
 const esc = t => String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -106,7 +107,10 @@ function firstTime(go){
 async function startRun(kind){
  if(kind==='check' && !K.S.introSeen && !K.S.checkupDone) return firstTime(()=>startRun(kind));
  const day = today();
- Voice.on = Store.mode==='cloud' && Store.records && await Voice.enable();   // every practice is recorded (agreed at sign-in); none on a device-only copy
+ if(Store.mode==='cloud' && Store.records){   // every practice is recorded (agreed at sign-up), so reading needs the microphone; a device-only copy records nothing
+   if(!await Voice.enable()) return micNeeded(()=>startRun(kind));
+   Voice.on = true; micWatch(); }
+ else Voice.on = false;
  if(kind==='check'){ const secs=K.checkup(); RUN={kind,day,secs,si:0,q:secs[0].items.map(id=>({id})),i:0,total:secs.reduce((n,s)=>n+s.items.length,0),n:0}; }
  else { const q=K.plan(day); RUN={kind,day,q,i:0,total:q.length,n:0}; }
  RUN.G = Game.Session(K, day, RUN.total);
@@ -116,7 +120,7 @@ function nextSection(){ // checkup: move on, skipping a section whose foundation
  while(++RUN.si<RUN.secs.length){ const s=RUN.secs[RUN.si]; if(!s.need||K.sectionOk(s.need)){ RUN.q=s.items.map(id=>({id})); RUN.i=0; return true; } RUN.total-=s.items.length; }
  return false;
 }
-function finish(){ if(RUN.kind==='check'){ K.S.checkupDone=true; K.place(); } K.S.sessions=(K.S.sessions||0)+1; window.KriahReport.snapshot(K, RUN.day); const RES = RUN.G ? RUN.G.finish() : null; save(true); RUN=null; app.innerHTML=""; Stage.gate(()=>{ Stage.off(); reward(RES); }); }
+function finish(){ if(RUN.kind==='check'){ K.S.checkupDone=true; }   /* everyone starts at Alef: the checkup finds his gaps and sets his pace; it never skips a step */ K.S.sessions=(K.S.sessions||0)+1; window.KriahReport.snapshot(K, RUN.day); const RES = RUN.G ? RUN.G.finish() : null; save(true); RUN=null; app.innerHTML=""; Stage.gate(()=>{ Stage.off(); reward(RES); }); }
 function show(){
  if(RUN.i>=RUN.q.length){ if(RUN.kind==='check'&&nextSection()) return show(); return finish(); }
  const step=RUN.q[RUN.i], it=K.ITEM[step.id], pct=Math.round(100*RUN.n/RUN.total);
@@ -158,7 +162,8 @@ function show(){
    ${isEar?'':'<li><b>Right, but slow:</b> correct, but he had to work it out. It counts as right, and it comes back until it is quick.</li>'}
    ${slips.filter(Boolean).map(([c,l,x])=>`<li><b>${esc(l)}:</b> ${heb(x)}</li>`).join('')}
    <li>Tap what really happened, even if he fixes it a moment later. That is how it finds his gap.</li></ul></details>
-  <div id="ask"></div><div class="row"><button class="plain" data-go="home">Stop for now (saved)</button>${Voice.on&&!isEar?'<span class="recdot" title="This practice is recorded, with no name">Recording</span>':''}</div></div></section>`;
+  <div id="ask"></div><div class="row"><button class="plain" data-go="home">Stop for now (saved)</button>${Voice.on&&!isEar?`<span class="kkmic" title="The microphone is on. This practice is saved with no name."><i>${MICSVG}</i>Listening</span>`:''}</div></div></section>`;
+ const mic=app.querySelector('.kkmic'); if(mic) Voice.pulse(mic);
  const t0=performance.now(), was=K.status(it.id), bigEl=app.querySelector('.kid .big, .kid .say'), tgt=(it.t||sp.t)*1000;
  if(scrollY>0) scrollTo(0,0);   // the next one always lands where he is looking
  Stage.enter(bigEl, RUN.kind==='today' && !(K.S.items[it.id]&&K.S.items[it.id].h.length));   // brand new to him: it bursts out of the mountain
@@ -391,21 +396,131 @@ function drawAcct(){ const u = Store.user();
 
 function signIn(){ BID = null; K = null;
   app.innerHTML = `<section class="panel"><h2>Welcome to the Kriyah Kingdom</h2>
-   <p>Every child here is royalty. Sit with him 10 minutes a day. He reads aloud, you tap. It finds exactly where his reading breaks, and fixes it step by step.</p>
-   <p class="muted">Sign in so his practice is saved, on any phone or computer.</p>
+   <p class="muted">Sign in to see your readers.</p>
    <div class="row"><button class="gold" id="g">Sign in with Google</button></div>
    <h3>Or with email</h3>
    <div class="row"><input class="in" id="em" type="email" placeholder="Email" autocomplete="email"><input class="in" id="pw" type="password" placeholder="Password" autocomplete="current-password"></div>
-   <div class="row"><button id="si">Sign in</button><button id="su">Make an account</button><button class="plain" id="fp">Forgot password</button></div>
+   <div class="row"><button id="si">Sign in</button><button class="plain" id="fp">Forgot password</button></div>
    <p class="err" id="err"></p>
-   <p class="note"><b>Practice is recorded.</b> By signing in you agree that his reading aloud is recorded while he practices. Recordings are saved with no name and no account on them, only the word and whether it was right. They are kept as long as needed to build a tool that can hear a child read and tell him himself whether he read it right. For parents, rebbeim and tutors.</p>
-   <p class="note">We save only what you type: his first name (or a nickname) and his practice. Nobody else sees him unless you give his rebbe's class code.</p></section>`;
+   <p class="muted">New here? <button class="plain" id="newhere">Bring a reader</button></p></section>`;
+  document.getElementById('newhere').onclick = () => { JOIN = newJoin(); joinStep(); };
   const v = id => document.getElementById(id).value, err = errBox('err');
   document.getElementById('g').onclick = () => Store.google().catch(err);
   document.getElementById('si').onclick = () => Store.signIn(v('em'), v('pw')).catch(err);
-  document.getElementById('su').onclick = () => Store.signUp(v('em'), v('pw')).catch(err);
   document.getElementById('fp').onclick = () => v('em') ? Store.resetPassword(v('em')).then(()=>err({message:'We sent a link to that email.'}), err) : err({message:'Type your email first.'});
 }
+
+/* ---------------- the front of the kingdom: welcome, sign-up, his shield (SIGN-IN-PLAN.md) ---------------- */
+const MICSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z"/></svg>';
+/* not signed in: the gate, with one big way in (Sign in) and one small one (New here? Bring a reader) */
+function welcome(){ BID = null; K = null; RUN = null;
+  if(!Gate) return signIn(); app.innerHTML = '';
+  Gate.welcome({signin: signIn, join: () => { JOIN = newJoin(); joinStep(); }}); }
+/* signed in: his shield on the gate. No boys yet: sign-up starts at "Who is bringing him?" */
+async function startPage(){ BID = null; K = null; RUN = null;
+  const boys = await Store.boys();
+  if(!boys.length){ const [cs, ss] = await Promise.all([Store.classes(), Store.schools()]); if(cs.length || ss.length) return boysPage();
+    JOIN = newJoin(); return joinStep(); }
+  if(!Gate) return boysPage();
+  app.innerHTML = '';
+  Gate.readers({boys: boys.map(b=>({id:b.id, name:b.name, rank:b.summary&&b.summary.rank})),
+    pick: id => openBoy(boys.find(b=>b.id===id)).catch(fail),
+    add: () => { JOIN = newJoin(true); joinStep(); },
+    grownups: () => boysPage().catch(fail)}); }
+
+/* sign-up: who is bringing him, an account (only if he has none), his first name and grade, the microphone and the agreement. Then the gate. */
+let JOIN = null;
+const ROLES = [['parent','Parent'],['rebbe','Rebbe or teacher'],['tutor','Tutor'],['family','Someone in the family'],['other','Someone else']];
+const AGREE_V = 1;
+function newJoin(adding){ const signedIn = Store.mode==='local' || !!Store.user();
+  return {i:0, role: adding ? (localStorage.getItem('kriah:role')||'parent') : null, grade:null, boys:[],
+    flow: adding ? ['name','mic'] : ['who'].concat(signedIn ? [] : ['account'], ['name','mic'])}; }
+function joinCard(body){ if(Gate) Gate.close();
+  const n = JOIN.flow.length, dots = Array.from({length:n}, (_,k)=>`<i class="${k<=JOIN.i?'on':''}"></i>`).join('');
+  app.innerHTML = `<section class="joinpage"><div class="joincard" role="form"><div class="dots" aria-label="Step ${JOIN.i+1} of ${n}">${dots}</div>${body}
+    ${JOIN.i===0 && JOIN.flow[0]==='who' && Store.user() ? '' : '<p><button class="plain" id="jback">Back</button></p>'}</div></section>`; scrollTo(0,0);
+  const jb0 = document.getElementById('jback'); if(jb0) jb0.onclick = () => { if(JOIN.i>0 && JOIN.flow[JOIN.i-1]!=='account'){ JOIN.i--; joinStep(); } else { JOIN = null; Store.user() ? startPage().catch(fail) : welcome(); } }; }
+const joinNext = () => { JOIN.i++; joinStep(); };
+function joinStep(){ if(!JOIN) return; const step = JOIN.flow[JOIN.i]; Voice.cancel();
+  if(step==='account' && Store.user()) return joinNext();
+  if(step==='who'){ joinCard(`<h2>Who is bringing him?</h2><p>Tap one.</p><div class="choices">${ROLES.map(([k,l])=>`<button data-role="${k}" class="${JOIN.role===k?'on':''}">${l}</button>`).join('')}</div>`);
+    app.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{ JOIN.role = b.dataset.role; try{ localStorage.setItem('kriah:role', JOIN.role); }catch(e){} joinNext(); }); return; }
+  if(step==='account'){ joinCard(`<h2>Your account</h2><p>So his reading is saved on any phone or computer, and only you see his report.</p>
+      <button class="gold" id="g">Continue with Google</button><p class="or">or</p>
+      <input class="in" id="em" type="email" placeholder="Your email" autocomplete="email"><input class="in" id="pw" type="password" placeholder="Make a password (8 or more letters)" autocomplete="new-password">
+      <button id="su" style="width:100%;min-height:52px">Make my account</button><p class="err" id="err"></p>
+      <p class="muted">Already have one? <button class="plain" id="hasacct">Sign in</button></p>`);
+    const v = id => document.getElementById(id).value, err = errBox('err');
+    document.getElementById('g').onclick = () => Store.google().catch(err);
+    document.getElementById('su').onclick = () => Store.signUp(v('em'), v('pw')).catch(err);
+    document.getElementById('pw').onkeydown = e => { if(e.key==='Enter') document.getElementById('su').click(); };
+    document.getElementById('hasacct').onclick = () => { JOIN = null; signIn(); }; return; }
+  if(step==='name'){ const many = JOIN.role==='rebbe';
+    joinCard(many ? `<h2>Your readers</h2><p>Type each boy's first name, one on each line. A nickname is fine. No last names.</p>
+      <textarea id="bns" rows="6" placeholder="Moshe&#10;Dovid&#10;Yosef"></textarea>
+      <p class="muted">A name for the class, if you like:</p><input class="in" id="cname" placeholder="e.g. Kitah Alef" maxlength="30" autocomplete="off">
+      <button class="gold" id="addb">Next</button><p class="err" id="err"></p>
+      <p class="muted">Only a class for now? Type its name and leave the boys empty: the parents add their sons with its code. <button class="plain" id="jskip">Skip for now</button></p>`
+    : `<h2>Your reader</h2><p>His first name, or a nickname. No last name.</p>
+      <input class="in" id="bn" placeholder="First name" maxlength="30" autocomplete="off">
+      <p class="muted">His grade:</p><div class="grades">${['K','1','2','3','4','5','6+'].map(g=>`<button data-grade="${g}" class="${JOIN.grade===g?'on':''}">${g}</button>`).join('')}</div>
+      <button class="gold" id="addb">Next</button><p class="err" id="err"></p>
+      ${Store.canShare && JOIN.flow[0]==='who' ? `<p class="muted">Did his parent give you a code? Type it here instead.</p><div class="row"><input class="in" id="sc" placeholder="Code" maxlength="8" autocomplete="off" style="width:9em"><button id="joinb">Join</button></div><p class="err" id="err4"></p>` : ''}`);
+    const jb = document.getElementById('joinb'); if(jb) jb.onclick = () => Store.joinBoy(document.getElementById('sc').value).then(() => { JOIN.boys = []; joinNext(); }, errBox('err4'));
+    const sk = document.getElementById('jskip'); if(sk) sk.onclick = () => { JOIN = null; boysPage().catch(fail); };
+    app.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{ JOIN.grade=b.dataset.grade; app.querySelectorAll('[data-grade]').forEach(x=>x.classList.toggle('on', x===b)); });
+    const err = errBox('err'), go = document.getElementById('addb');
+    go.onclick = async () => { if(go.disabled) return; go.disabled = true;
+      try{ const names = many ? document.getElementById('bns').value.split(/\n+/).map(x=>x.trim()).filter(Boolean) : [document.getElementById('bn').value];
+        const cn = many && document.getElementById('cname').value.trim();
+        if(many && !names.length && cn){ await Store.addClass(cn); JOIN = null; return boysPage().catch(fail); }   // a class only: parents add their sons with its code
+        if(!names.length || !names[0].trim()) throw new Error(many ? 'Type at least one first name, or a class name.' : 'Type his first name.');
+        JOIN.boys = []; for(const n of names) JOIN.boys.push(await Store.addBoy(n));
+        if(cn){ const c = await Store.addClass(cn); for(const b of JOIN.boys) await Store.joinClass(b.id, c.code); }
+        joinNext(); }catch(e){ go.disabled = false; err(e); } };
+    const bn = document.getElementById('bn'); if(bn){ bn.focus(); bn.onkeydown = e => { if(e.key==='Enter') go.click(); }; } return; }
+  if(step==='mic') return micStep();
+}
+/* the microphone: he says one sound and the bar jumps with his voice. Nobody goes on until it hears him. The agreement is on the same card. */
+function micStep(){ const cloud = Store.mode==='cloud', one = JOIN.boys.length===1 ? esc(JOIN.boys[0].name) : 'him';
+  joinCard(`<h2>Turn on the microphone</h2><p>Kriyah Kingdom listens while ${one} reads. The microphone must be on.</p>
+    <button class="gold" id="micon">Turn on the microphone</button>
+    <div id="mict" hidden><p>Now have ${one} say this, nice and loud:</p><p class="big"><bdi dir="rtl">אַ</bdi></p>
+      <div class="meter" aria-hidden="true"><b></b></div><p class="heard" id="mics" aria-live="polite">Listening...</p></div>
+    <div id="micx" hidden><p class="err">The microphone is blocked.</p><ul class="help">
+      <li><b>Chromebook or computer:</b> tap the small sign at the left of the web address, and set Microphone to Allow.</li>
+      <li><b>iPad or iPhone:</b> tap "aA" at the left of the web address, then Website Settings, then Microphone: Allow.</li>
+      <li><b>Android phone:</b> tap the small sign at the left of the web address, then Permissions, then Microphone.</li></ul>
+      <button id="mictry" style="width:100%;min-height:52px">I turned it on. Try again</button></div>
+    ${cloud ? `<label class="agree"><input type="checkbox" id="agree"><span><b>His voice helps other children.</b> While he reads, we save his voice reading each word, with no name, no account and nothing about who he is: only the word and whether it was right. Nobody can play it back from the app. We use these recordings for one thing: to teach our own computer to hear Hebrew reading, so one day it can help every child read on his own. <b>I am his parent, or I have his parent's permission, and I agree.</b> Want his recordings deleted? Write to us and we will delete them.</span></label>`
+      : '<p class="muted">This copy is on this device only. It saves no recordings.</p>'}
+    <button class="gold" id="micgo" hidden disabled>Go to the gate</button>`);
+  let heard = false; const $ = id => document.getElementById(id), meter = app.querySelector('.meter');
+  const ready = () => { $('micgo').disabled = !(heard && (!cloud || $('agree').checked)); };
+  if(cloud) $('agree').onchange = ready;
+  const listen = async () => { $('micx').hidden = true;
+    if(!Voice.supported() || !await Voice.enable()){ $('micx').hidden = false; return; }
+    $('micon').hidden = true; $('mict').hidden = false; $('micgo').hidden = false;
+    Voice.hear(lv => meter.style.setProperty('--lv', lv), () => { heard = true; meter.style.setProperty('--lv', 1); $('mics').textContent = 'We heard him! ✓'; KriahSound && KriahSound.jewel && KriahSound.jewel(3); ready(); }); };
+  $('micon').onclick = listen; $('mictry').onclick = listen;
+  $('micgo').onclick = async () => { if($('micgo').disabled) return; $('micgo').disabled = true;
+    const consent = {v:AGREE_V, role:JOIN.role||'parent', at:Date.now(), heard:true, saves:cloud};
+    try{ localStorage.setItem('kriah:agreed', JSON.stringify(consent)); }catch(e){}
+    const boys = JOIN.boys, grade = JOIN.grade;
+    try{ for(const b of boys){ const S = await Store.getState(b.id); S.consent = consent; if(grade) S.grade = grade; await Store.putState(b.id, S); } }catch(e){ console.warn(e); }
+    JOIN = null; if(boys.length===1) openBoy(boys[0]).catch(fail); else startPage().catch(fail); };
+  if(Voice.stream) listen();   // already on (a second reader): go straight to listening
+}
+/* reading needs the microphone on a signed-in copy: when it is off, he sees how to turn it on. mid: it went off in the middle of practice */
+function micNeeded(onOK, mid){ if(Gate) Gate.close(); Stage.off();
+  app.innerHTML = `<section class="panel micneed"><h2>${mid?'The microphone went off':'Turn on the microphone'}</h2>
+   <p>Kriyah Kingdom listens while ${name()} reads. Ask your grown-up to turn the microphone on.</p>
+   <ul class="help"><li><b>Chromebook or computer:</b> tap the small sign at the left of the web address, and set Microphone to Allow.</li>
+    <li><b>iPad or iPhone:</b> tap "aA" at the left of the web address, then Website Settings, then Microphone: Allow.</li>
+    <li><b>Android phone:</b> tap the small sign at the left of the web address, then Permissions, then Microphone.</li></ul>
+   <div class="row"><button class="gold" id="mtry">I turned it on. Try again</button><button data-go="court">Back</button></div><p class="err" id="err"></p></section>`;
+  document.getElementById('mtry').onclick = async () => { if(await Voice.enable()) onOK(); else errBox('err')({message:'Still off. Look for the small sign at the left of the web address.'}); }; }
+function micWatch(){ Voice.watch(() => { if(RUN && Voice.on){ Voice.off(); micNeeded(() => { Voice.on = true; micWatch(); show(); }, true); } }); }
 
 async function boysPage(){ BID = null; K = null; RUN = null;
   const [boys, classes, schools] = await Promise.all([Store.boys(), Store.classes(), Store.schools()]);
@@ -432,6 +547,7 @@ async function boysPage(){ BID = null; K = null; RUN = null;
    ${schools.length?`<div class="boys">${schools.map(x=>`<div class="boy"><div class="grow"><b>${esc(x.name)}</b><br><span class="muted">Code for rebbeim: </span><span class="code">${esc(x.code)}</span></div><button data-school="${esc(x.id)}">Open the school</button></div>`).join('')}</div>`
     :'<p class="muted">Make your school, then give its code to your rebbeim. Each rebbe adds his class with the code, and you see every class on one page.</p>'}
    ${schools.length?'':`<div class="row"><input class="in" id="sn" placeholder="School name" maxlength="30" autocomplete="off"><button id="adds">Make a school</button></div>`}<p class="err" id="err5"></p></section>` : ''}`;
+  Store.library().then(L => { if(L && app.querySelector('.boys')) app.insertAdjacentHTML('beforeend', voiceLib(L)); }, ()=>{});
   const byId = Object.fromEntries(boys.map(b=>[b.id,b]));
   app.querySelectorAll('[data-boy]').forEach(x=>x.onclick=()=>openBoy(byId[x.dataset.boy]));
   app.querySelectorAll('[data-class]').forEach(x=>x.onclick=()=>classPage(x.dataset.class).catch(fail));
@@ -495,6 +611,14 @@ async function schoolPage(sid){ BID = null; K = null; RUN = null;
    :'<p>No classes yet. Give your rebbeim the code above. Each rebbe opens his class and types it under "Does your principal use this?"</p>'}
    <div class="row noprint"><button class="gold" data-go="boys">Back</button>${classes.length?'<button onclick="print()">Print</button>':''}</div></section>`;
 }
+
+/* ---------------- the Voice Library: is it growing? Numbers only, never a name or a recording ---------------- */
+const PLENTY = 300;   // recordings of one step that count as "plenty" for the computer listener to start learning it
+function voiceLib(L){ const wk = 'w'+Math.floor(Date.now()/6048e5), week = (L.weeks||{})[wk]||0, hrs = (L.ms||0)/36e5;
+  const rows = STEPS.filter(sp=>!sp.mean).map(sp=>{ const n=(L.steps||{})[sp.id]||0; return `<tr><td>${esc(sp.name)}</td><td>${n.toLocaleString()}</td><td class="${n>=PLENTY?'ok':'warn'}">${n>=PLENTY?'Plenty':'Needs more'}</td></tr>`; }).join('');
+  return `<section class="panel voicelib"><h3 style="margin-top:0">The Voice Library</h3><p class="muted">Every word a boy reads aloud is saved with no name. This is how the kingdom's own computer listener learns.</p>
+   <div class="sumrow"><div><b>${(L.clips||0).toLocaleString()}</b><span>words read aloud</span></div><div><b>${hrs<10?hrs.toFixed(1):Math.round(hrs)}</b><span>hours of reading</span></div><div><b>${(L.readers||0).toLocaleString()}</b><span>readers</span></div><div><b>${week.toLocaleString()}</b><span>this week</span></div></div>
+   <details><summary>Which steps have plenty, and which need more</summary><div class="tablewrap"><table class="school"><thead><tr><th>Step</th><th>Recordings</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></details></section>`; }
 
 /* ---------------- recordings: only with the parent's permission ---------------- */
 /* the grown-ups' lock: a number written in words, which a young child will not read by accident */
@@ -615,6 +739,8 @@ function room(r){
   else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>He reads the siddur smoothly. The whole kingdom is proud of him.</p>`; }
   app.innerHTML=`<section class="roomview"><div class="roombg ${r.one?'one':''}">${bg}</div><div class="roomcard"><h2>${esc(r.name)}</h2>${body}
     <div class="row"><button class="gold" data-go="palace">Back to the palace</button></div></div></section>`;
+  if(r.id==='library') Store.library().then(L => { const c=app.querySelector('.roomcard h2'); if(!L||!c) return; const wk=(L.weeks||{})['w'+Math.floor(Date.now()/6048e5)]||0;
+    if(wk) c.insertAdjacentHTML('afterend', `<p class="libline">This week the kingdom read <b>${wk.toLocaleString()}</b> words aloud. ${name()}'s voice is on the shelf too.</p>`); }, ()=>{});
   app.querySelectorAll('[data-peg]').forEach(b=>b.onclick=()=>{ const it=K.ITEM[b.dataset.peg]; if(!it) return; const p=pegFor(it); if(!p) return;
     const can=it.step==='let'&&window.KriahTracer&&KriahTracer.has(it.parts[0]);
     const o=document.createElement('div'); o.className='stageover pegover'; o.innerHTML=`<div class="tracecard">${pegCard(it,Object.assign({},p))}<p class="muted">${esc(p.how)}</p>
@@ -642,6 +768,6 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
   else if(v==='signout'){ save(true); Store.signOut(); } });
 function fail(e){ app.innerHTML = `<section class="panel"><h2>Something did not load</h2><p>${esc(e&&e.message||e)}</p><div class="row"><button class="gold" onclick="location.reload()">Try again</button></div></section>`; }
 
-Store.onUser(u => { drawAcct(); if(!u) signIn(); else if(!BID) boysPage().catch(fail); });
+Store.onUser(u => { drawAcct(); if(JOIN){ if(u && JOIN.flow[JOIN.i]==='account') JOIN.i++; return joinStep(); } if(!u) welcome(); else if(!BID) startPage().catch(fail); });
 window.__kriah = {get K(){return K;}, RANKS, rankOf: ()=>K&&rankOf(K), Brain, Store, summaryOf: ()=>K&&summaryOf(K)};
 })();

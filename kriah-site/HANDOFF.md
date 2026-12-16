@@ -183,3 +183,15 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
 - Done: per-pose art (18 new kk-gen-*/kk-yanky-* files, cataloged), Yanky as companion, fountains/birds/ripples, coin lean and arc, frame-rate-independent easing, walk-position fix. Audit 2 in FRONT-DOOR-AUDIT.md. Order KRIAH-GATE-2 (orders/KRIAH-GATE-2.md) sent, Gmail thread 1a27d015973e6548.
 - Checks: art check ok; play-local ok (92). Looked at 1366x768 and 390x844.
 - Next: when KRIAH-GATE-2 arrives, check each against the order, add to art/, build the layered gate (3D door leaves, fly-down, talking General). Not live; HoS has not said to open a PR.
+
+## 2026-12-16 sign-up and the microphone (SIGN-IN-PLAN.md; HoS: "Start building all this now")
+- Done, not live:
+  - Welcome gate for signed-out visitors: one big "Sign in", one small "New here? Bring a reader".
+  - Sign-up, four screens: who (Parent, Rebbe or teacher, Tutor, Someone in the family, Someone else), account (cloud only), his first name and grade (rebbe: many names and a class, or a class only; tutor: a parent's code), and the microphone check with the agreement. Then the gate.
+  - Signed in: his shield on the gate ("Who is reading today?"). The HoS dropped the pass number.
+  - The gate: his voice lights each coin; "I can't hear you" after 7 s, a tap fallback after 14 s; tap still works when there is no microphone.
+  - Practice on a signed-in copy needs the microphone. A glowing mic replaces the red dot; practice stops if the mic goes off.
+  - Start at Alef: the checkup no longer places him. A step counts only for items read right twice (brain.js sure()). Boys placed before keep it.
+  - Voice Library counter (stats/library, rules + 8 rule checks): the panel on the grown-ups' readers page and a line in the Library room.
+- Checks: play-local 96 ok; play-cloud ok on the emulator (sign-up, mic, agreement, counter); rules 72 ok; play-pegs and play-trace ok. Tests use Chromium's fake microphone.
+- Open: HOS QUESTION about a lawyer reading the agreement. Next: the KRIAH-GATE-2 pictures when they arrive.

@@ -419,3 +419,49 @@ body.inkk{overflow:hidden}
 .kkcoin{--mx:0px;--my:0px;transform:translate(var(--mx),var(--my))}
 .kkcoin:hover{transform:translate(var(--mx),calc(var(--my) - 6px)) scale(1.08)}.kkcoin:active{transform:translate(var(--mx),var(--my)) scale(.94)}
 @media (max-width:760px){.kkbuddy{display:none}}
+
+/* ---- sign-up and the microphone (SIGN-IN-PLAN.md) ---- */
+/* a coin that is listening: a ring of light that swells with his voice */
+.kkcoin.listen{--lv:0;transform:translate(var(--mx),calc(var(--my) - 8px)) scale(1.1)}
+.kkcoin.listen::after{content:'';position:absolute;inset:-14%;border-radius:50%;pointer-events:none;border:3px solid #fff6c8;
+ box-shadow:0 0 calc(18px + var(--lv) * 50px) calc(4px + var(--lv) * 18px) #ffe58a,inset 0 0 18px #fff6c8;transform:scale(calc(1 + var(--lv) * .22));animation:kklisten 1.6s ease-in-out infinite}
+@keyframes kklisten{50%{opacity:.55}}
+.kkmicoff{min-height:30px;font-size:13px;padding:3px 12px;margin-left:8px;background:#ffd34d;color:#2a1a00;border:0;border-radius:999px;font-weight:800}
+/* the front of the kingdom: one big way in, one small one */
+.kkdock.kkfirst{flex-direction:column;align-items:center;gap:12px;bottom:4vh}
+.kkdock.kkfirst .kkplaque{flex:none;min-width:min(320px,86vw)}
+.kkplaque.small{min-height:44px;font-size:15px;padding:6px 16px;min-width:0!important}
+.kkdock.kkfirst [data-boy]:not(.main){min-height:58px;font-size:19px}
+.kkdock.kkfirst:has([data-boy]:nth-of-type(3)){flex-direction:row;flex-wrap:wrap}
+/* sign-up screens: a card over the courtyard */
+.joinpage{position:fixed;inset:0;z-index:30;overflow:auto;display:grid;place-items:center;padding:4vh 16px;background:#0d1530 url(art/kk-courtyard.webp) center/cover}
+.joincard{width:min(560px,100%);background:#fffdf6;color:#22141b;border-radius:22px;padding:26px clamp(18px,4vw,34px);box-shadow:0 24px 60px #0008;border:3px solid #f5c84a}
+.joincard h2{font-family:Cinzel,Georgia,serif;margin:.2em 0 .5em;font-size:clamp(24px,4vw,32px);color:#8c1c3a}
+.joincard p{margin:.4em 0 .8em}
+.joincard .dots{display:flex;gap:6px;margin-bottom:6px}.joincard .dots i{width:30px;height:6px;border-radius:3px;background:#e8dcc8}.joincard .dots i.on{background:#e9a91c}
+.joincard .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.joincard .choices button{min-height:58px;font-size:17px;font-weight:800;border-radius:14px;background:#fff;border:2px solid #e8d4a8;color:#22141b}
+.joincard .choices button.on{background:#fff2c2;border-color:#e9a91c;box-shadow:0 0 0 3px #e9a91c55}
+.joincard .grades{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.joincard .grades button{min-width:54px;min-height:48px;border-radius:12px;background:#fff;border:2px solid #e8d4a8;font-weight:800;color:#22141b}
+.joincard .grades button.on{background:#fff2c2;border-color:#e9a91c}
+.joincard input.in,.joincard textarea{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;border:2px solid #e8d4a8;margin:4px 0 10px;font-family:inherit}
+.joincard .gold{width:100%;min-height:60px;font-size:20px;margin-top:6px}
+.joincard .gold[disabled]{opacity:.45;filter:grayscale(.4)}
+.joincard .plain{background:none;border:0;color:#8c1c3a;text-decoration:underline;font-weight:700;min-height:40px}
+.joincard .or{text-align:center;color:#8a7a70;margin:10px 0}
+.joincard .meter{height:22px;border-radius:11px;background:#efe6d6;overflow:hidden;margin:12px 0;border:2px solid #e8d4a8}
+.joincard .meter b{display:block;height:100%;width:calc(var(--lv,0) * 100%);background:linear-gradient(90deg,#f5b700,#ffe48f);transition:width .08s}
+.joincard .heard{font-weight:800;color:#2f7d32;font-size:20px}
+.joincard .agree{display:flex;gap:10px;align-items:flex-start;background:#fbf3e4;border-radius:14px;padding:14px;margin:12px 0;font-size:15px;line-height:1.5}
+.joincard .agree input{width:24px;height:24px;flex:none;margin-top:2px}
+.joincard .help{background:#f3f6ff;border-radius:14px;padding:10px 14px 10px 30px;font-size:15px}
+.joincard .err{color:#b3261e;font-weight:700}
+.joincard .big{font-size:44px;text-align:center;font-family:'Noto Serif Hebrew',serif;margin:6px 0}
+/* the glowing microphone while he reads (replaces the red dot) */
+.kkmic{--lv:0;align-self:center;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--soft)}
+.kkmic i{position:relative;width:30px;height:30px;border-radius:50%;background:#d33;display:grid;place-items:center;box-shadow:0 0 calc(4px + var(--lv) * 22px) calc(var(--lv) * 8px) #ff5a5a}
+.kkmic i svg{width:16px;height:16px;fill:#fff}
+.voicelib .big{font-size:28px;font-weight:900}
+.voicelib .sumrow small{display:block}
+.libline{background:#fff4cc;color:#4a3300;border-radius:12px;padding:8px 14px;font-weight:700}
+.kkdock.kkfirst .kkplaque.quiet{background:#1c2340cc;border-color:#ffffff77;color:#fff}

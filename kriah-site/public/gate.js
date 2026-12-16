@@ -32,7 +32,7 @@ async function mount(kind, pic, label, from){
   if(!host){ host=document.createElement('div'); host.className='kkstage'; document.body.appendChild(host); document.body.classList.add('inkk'); }
   else { const v=document.createElement('div'); v.className='kkveil '+(from||'dark'); host.appendChild(v); }
   await load(pics);
-  if(run) run.stop();
+  if(run) run.stop(); Object.keys(host.dataset).forEach(k => delete host.dataset[k]);   // a new scene starts fresh (no "going" or "opened" left from the last one)
   host.setAttribute('role','dialog'); host.setAttribute('aria-label', label);
   host.innerHTML = `<div class="kkbox"><div class="kkscene ${kind}" style="background-image:url('${A(pic)}')"><i class="kkrays" aria-hidden="true"></i>${(FOUNTAINS[kind]||[]).map(([x,y])=>`<i class="kkspring" style="left:${x}%;top:${y}%"></i>`).join('')}</div></div>
     <canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${from||'dark'}"></div>
@@ -121,16 +121,34 @@ async function gate(o){
   R.cam.z=1.22; R.cam.y=6; R.fly({z:1,y:0}, 3200, ease.out);   // the camera settles down onto the gate
   sc.insertAdjacentHTML('beforeend', JEWELS.map(([x,y],i)=>`<i class="kkjewel" data-j="${i}" style="left:${x}%;top:${y}%"><b></b></i>`).join('')
     + `<div class="kkopen" style="background-image:url('${A('kk-gate-open')}')"></div><img class="kkyanky" src="${A(STEPS[0])}" alt="" aria-hidden="true">`);
-  const G = guide(front, 0, o.fresh ? 'Say these four letters with me. Then tap each one!' : 'Read me these four letters, and the gate opens!');
+  const V = root.KriahVoice; let ears = !!(o.mic && V && V.stream);   // with the microphone on, his voice lights each coin
+  const G = guide(front, 0, ears ? (o.fresh ? 'Say each letter with me, out loud. Your voice lights it!' : 'Read me these four letters out loud. Your voice opens the gate!')
+    : (o.fresh ? 'Say these four letters with me. Then tap each one!' : 'Read me these four letters, and the gate opens!'));
   front.insertAdjacentHTML('beforeend', `<div class="kkcoins" role="group" aria-label="Four gold coins">${o.coins.map((c,i)=>`<button class="kkcoin" style="--i:${i}" data-c="${i}" aria-label="${esc(c.name)}"><span class="face"><img src="${A(c.pic)}" alt=""><bdi dir="rtl" class="kkl">${esc(c.show)}</bdi><i class="glint"></i></span></button>`).join('')}</div>
-    <p class="kkhelp">${o.fresh?'Say each letter with him.':'He reads each letter aloud.'} Then tap it. <button class="kkskip" data-kk="skip">Skip today</button></p>`);
+    <p class="kkhelp"><span class="kkhint"></span> <button class="kkskip" data-kk="skip">Skip today</button></p>`);
+  const hint = front.querySelector('.kkhint');
+  const setHint = () => { hint.innerHTML = ears ? (o.fresh?'Say each letter with him. The glowing coin is listening.':'He reads each letter aloud. The glowing coin is listening.')
+    : `${o.fresh?'Say each letter with him.':'He reads each letter aloud.'} Then tap it.${o.askMic?' <button class="kkmicoff" data-kk="mic">The microphone is off. Turn it on</button>':''}`;
+    const m = hint.querySelector('[data-kk="mic"]'); if(m) tap(m, () => { snd('tap'); o.askMic().then(ok => { if(!ok||!host) return; ears = !!V.stream; setHint(); G.say('I can hear you now! Say the letter on the glowing coin.'); armNext(); }); }); };
+  setHint();
   tap(front.querySelector('[data-kk="skip"]'), () => { snd('tap'); opened(true); });
   const Y = buddy(front, 'proud');
   const coinsEl = front.querySelector('.kkcoins');   // the coins lean a little toward the finger
   coinsEl.onpointermove = e => coinsEl.querySelectorAll('button.kkcoin').forEach(b => { const [x,y]=center(b), dx=e.clientX-x, dy=e.clientY-y, d=Math.hypot(dx,dy), f=Math.max(0,1-d/260)*8;
     b.style.setProperty('--mx', (dx/(d||1)*f)+'px'); b.style.setProperty('--my', (dy/(d||1)*f)+'px'); });
   coinsEl.onpointerleave = () => coinsEl.querySelectorAll('button.kkcoin').forEach(b => { b.style.setProperty('--mx','0px'); b.style.setProperty('--my','0px'); });
+  let stopEar = null, quiet = null, nudged = 0, armed = null;
+  const unarm = () => { if(stopEar) stopEar(); stopEar = null; clearTimeout(quiet); if(armed){ armed.classList.remove('listen'); armed.style.setProperty('--lv', 0); } armed = null; };
+  function arm(b){ unarm(); if(!host || b.disabled) return; armed = b; b.classList.add('listen');
+    stopEar = V.hear(lv => b.style.setProperty('--lv', lv.toFixed(2)), () => { unarm(); fire(b); });
+    quiet = setTimeout(() => { if(!host || armed!==b) return; nudged++;
+      if(nudged===1) G.say("I can't hear you! Say it nice and loud.");
+      else { G.say('Still quiet. Ask your grown-up: is the microphone on? You can tap the coin, too.'); b.dataset.tapok='1'; front.querySelectorAll('button.kkcoin').forEach(x=>x.dataset.tapok='1'); } }); }
+  function armNext(){ if(!ears) return; const n = front.querySelector('button.kkcoin:not(.spent):not([disabled])'); if(n) arm(n); }
   front.querySelectorAll('.kkcoin').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => {
+    if(b.disabled) return; if(ears && !b.dataset.tapok && armed!==b) return arm(b); if(ears && !b.dataset.tapok) return; unarm(); fire(b); }); });
+  if(ears) after(1500, armNext);
+  function fire(b){
     if(b.disabled) return; b.disabled = true; const i = lit++, j = sc.querySelector(`[data-j="${i}"]`), c = o.coins[+b.dataset.c];
     snd('coin', i); const [x1,y1]=center(b), [x2,y2]=center(j), r1=b.getBoundingClientRect(), s=j.getBoundingClientRect().width/r1.width;
     const fly = document.createElement('div'); fly.className='kkcoin kkfly'; fly.innerHTML=b.innerHTML; Object.assign(fly.style,{left:r1.left+'px',top:r1.top+'px',width:r1.width+'px',height:r1.height+'px'});
@@ -142,11 +160,11 @@ async function gate(o){
     an.onfinish = () => { tr=false; fly.remove(); if(!host) return; const [jx,jy]=center(j);
       j.classList.add('on'); j.querySelector('b').innerHTML=`<bdi dir="rtl">${esc(c.show)}</bdi>`; snd('jewel', i);
       R.burst(jx, jy, 46, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 340, 1.2); sc.style.setProperty('--charge', i+1); Y.hop(); if(i===3) Y.set('amazed');
-      if(i < 3) return G.say(['Yes! Three more.','Two more. Strong reading!','One more, and the gate opens!'][i]);
+      if(i < 3){ after(350, armNext); return G.say(['Yes! Three more.','Two more. Strong reading!','One more, and the gate opens!'][i]); }
       G.pose(3); G.say('Well done, '+o.name+'! Open the gate!'); front.querySelectorAll('.kkcoins,.kkhelp').forEach(x=>x.classList.add('away'));
       after(1100, () => opened(false)); };
-  }); });
-  function opened(skip){ if(host.dataset.opened) return; host.dataset.opened='1';
+  }
+  function opened(skip){ if(host.dataset.opened) return; host.dataset.opened='1'; unarm();
     front.querySelectorAll('.kkcoins,.kkhelp,.kkskip').forEach(x=>x.classList.add('away'));
     const plate = sc.querySelector('[data-j="1"]'), [px,py] = plate ? center(plate) : [innerWidth/2, innerHeight/4];
     if(!skip){ snd('open'); sc.classList.add('flare'); R.burst(px-40, py, 140, ['#ffd34d','#fff6c8','#ffffff','#ffe9a8','#9ad7ff'], 620, 1.8, 120); }
@@ -197,5 +215,28 @@ async function garden(o){
     const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(380, () => { close(); o.onGo(b.dataset.g); }); }); });
 }
 
-root.KriahGate = {gate, courtyard, garden, close, WHO};
+/* Before the gate, at the front of the kingdom. Not signed in: welcome (o.signin, o.join). Signed in: his shield (o.boys, o.pick, o.add, o.grownups). */
+async function welcome(o){
+  const {front} = await mount('gate', 'kk-gate-closed', 'Welcome to the Kriyah Kingdom'); const R=run;
+  R.cam.z=1.18; R.cam.y=5; R.fly({z:1,y:0}, 3000, ease.out);
+  guide(front, 1, 'Welcome to the Kriyah Kingdom! Every child here is royalty.');
+  buddy(front, 'salute');
+  front.insertAdjacentHTML('beforeend', `<nav class="kkdock always kkfirst" aria-label="Come in"><button class="kkplaque first main" data-kk="signin"><span>Sign in</span><small>I have an account</small></button>
+    <button class="kkplaque quiet small" data-kk="join"><span>New here? Bring a reader</span></button></nav>`);
+  front.querySelectorAll('[data-kk]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { snd('tap'); close(); (b.dataset.kk==='join'?o.join:o.signin)(); }); });
+}
+async function readers(o){
+  const {front} = await mount('gate', 'kk-gate-closed', 'Who is reading today?'); const R=run;
+  R.cam.z=1.18; R.cam.y=5; R.fly({z:1,y:0}, 3000, ease.out);
+  guide(front, 4, 'Who is reading today?');
+  buddy(front, 'proud');
+  front.insertAdjacentHTML('beforeend', `<div class="kktop"><span class="grow"></span><button class="kkglass" data-kk="grownups">For grown-ups</button></div>
+    <nav class="kkdock always kkfirst" aria-label="Readers">${o.boys.map((b,i)=>`<button class="kkplaque ${i?'':'first main'}" style="--i:${i}" data-boy="${esc(b.id)}"><span>${esc(b.name)}</span>${b.rank?`<small>${esc(b.rank)}</small>`:''}</button>`).join('')}
+    <button class="kkplaque quiet small" style="--i:${o.boys.length}" data-kk="add"><span>Add a reader</span></button></nav>`);
+  host.querySelectorAll('[data-boy],[data-kk="add"],[data-kk="grownups"]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { if(host.dataset.going) return;
+    if(!b.dataset.boy){ snd('tap'); close(); return (b.dataset.kk==='add'?o.add:o.grownups)(); }
+    host.dataset.going='1'; snd('choose'); const [x,y]=center(b); R.burst(x,y,30,['#ffd34d','#fff'],260,.9); b.classList.add('chosen'); o.pick(b.dataset.boy); }); });
+}
+
+root.KriahGate = {gate, courtyard, garden, welcome, readers, close, WHO};
 })(window);

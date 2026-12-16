@@ -1,8 +1,10 @@
 # Signing up for Kriyah Kingdom
 
+**Status (2026-12-16): built on branch claude/lucid-gates-yf8of1, not live.**
+
 What the HoS asked (2026-12-16): "A small button for someone new. A parent, a teacher or a tutor brings a boy in. Exceedingly simple. They make an account and get a code. Everyone starts from Alef and gets tested. The microphone has to be on, and they agree that his voice helps teach our own computer. How do I know it's recording, and how do I know we're growing?"
 
-**In short:** a parent gets a link and opens the gate. Under the gate is one small button, **"New here? Bring a reader"**. In about two minutes there are five screens: who you are, your account, his first name, the microphone check with the agreement, and his Royal Pass. Then he goes back to the gate and plays. Every boy starts at Alef. Every day his own voice lights the gate, so the microphone is checked without anyone noticing. You get a counter that shows the voice library growing.
+**In short:** a parent gets a link and opens the gate. Under the gate is one small button, **"New here? Bring a reader"**. In about two minutes there are four screens: who you are, your account, his first name, and the microphone check with the agreement. Then he goes to the gate and plays. Every boy starts at Alef. Every day his own voice lights the gate, so the microphone is checked without anyone noticing. You get a counter that shows the voice library growing.
 
 ## How it works today
 - An adult signs in with Google or an email and password, then adds boys to a list. A boy has no number of his own.
@@ -14,14 +16,12 @@ What the HoS asked (2026-12-16): "A small button for someone new. A parent, a te
 - The checkup can mark steps as finished, so a boy can start in the middle.
 
 ## Two doors, no more
-- **The boy's door (big).**
-  - On a phone or computer he has used before, his shield is on the gate. He taps it and the coins come.
-  - On a new phone or computer, the grown-up types his **Royal Pass** number or scans the card once. After that, his shield is there.
+- **The boy's door (big):** wherever his grown-up is signed in, his shield is on the gate. He taps it and the coins come. (HoS 2026-12-16: no pass number. A new phone or computer only needs his grown-up to sign in once.)
 - **The new family's door (small):** "New here? Bring a reader", under the gate.
 - **Grown-ups who are coming back:** "For grown-ups", in the corner, as it is now.
 
-## Signing up: five screens, about two minutes
-1. **Who is bringing him?** One tap: Parent, Rebbe or teacher, Tutor, Big brother, or Someone else.
+## Signing up: four screens, about two minutes
+1. **Who is bringing him?** One tap: Parent, Rebbe or teacher, Tutor, Someone in the family, or Someone else. (HoS 2026-12-16: not "big brother".)
 2. **Your account:** "Continue with Google" in one tap, or an email and password. One line explains why: "So his reading is saved on any phone or computer, and only you see his report."
 3. **Your reader:** his first name or a nickname, and his grade. Nothing else.
    - A rebbe can type the names of the whole class, one per line.
@@ -32,8 +32,8 @@ What the HoS asked (2026-12-16): "A small button for someone new. A parent, a te
    - If the microphone is blocked, one picture shows exactly where to tap on a Chromebook, an iPad or a phone.
    - Nobody can go on until the microphone hears him.
    - The agreement is on this same screen, in plain words, with one box to tick.
-5. **His Royal Pass:** his number on a card to print or save, and one gold button, "Go to the gate".
-   - A rebbe gets one sheet with a pass for every boy in the class.
+   - Then one gold button: "Go to the gate".
+   - A tutor who got a code from the parent types it on the name screen instead.
 
 ## The agreement (draft wording)
 > **Kriyah Kingdom listens, so the microphone must be on.** While he reads, we save his voice reading each word with no name, no account and nothing about who he is: only the word and whether it was right. Nobody can play it back from the app. We use these recordings for one thing: to teach our own computer to hear Hebrew reading, so that one day it can help every child read on his own.
@@ -71,16 +71,13 @@ What the HoS asked (2026-12-16): "A small button for someone new. A parent, a te
 - For children: no usernames, no passwords, no emails, no last names, no birthdays, no photos.
 - No settings during sign-up, and no choosing a level.
 - One gold button on every screen.
-- The Royal Pass shows only his first name. Anyone trying many numbers is stopped after a few tries.
 
 ## Decisions for you
-1. **His pass: a number.** I suggest a 6-digit number on a card, used once on each new phone or computer, and then his shield. The four coin letters stay as his daily hello at the gate.
-2. **Reading needs the microphone.** I suggest no way around it. The games he plays alone in the Warm-up Garden still work without it.
-3. **The agreement wording** above, and whether a lawyer reads it first.
+Decided 2026-12-16 ("Start building all this now"): no pass number; reading needs the microphone; the games he plays alone work without it. Still open: whether a lawyer reads the agreement wording first.
 
 ## Build order
 1. The microphone: his voice lights the gate, the glowing microphone while he reads, and a stop when it goes off.
-2. Sign-up: the five screens, the Royal Pass, and the pass on a new phone or computer.
+2. Sign-up: the four screens, and his shield on the gate.
 3. Start at Alef, with the checkup setting the pace.
 4. The Voice Library: the counter, your page, and the shelf in the Library room.
 
