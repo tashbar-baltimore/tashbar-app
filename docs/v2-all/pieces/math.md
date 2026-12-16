@@ -285,3 +285,6 @@ Story for the batch: the yeshiva's Chanukah fair (booths, prices, a score board 
 - For 2L0. **Wrong answer, tens:** next() 'Count by tens. What comes after 20?' offers 30, 21, 40: 40 also comes after 20. Same slip as next.js (K-A): ask 'What comes next?' with one blank, or 'right after', and make the third choice one that is not after (a step back). Check every 'after'/'before' pick in Levels K-1 for it.
 - The 3 changes that matter most: (1) that fix; (2) tens: draw the 10 rolls on each tray (now a thin bar, so 'a tray holds 10' is told, not seen); (3) parts: '1 are out' -> '1 is out' when the part is 1.
 - take, parts, ten, which Pass (4 each). 10 OK, 0 fails at 1366 and 390 with misses.
+
+## Review K-C (REV4, 2026-12-16): g0-math long, where, count, all Pass (`docs/v2-gallery/reviews/g0-math-c-rev4.json`)
+- For 2L0: where's choices are bare words (above, below, beside, between) a Kindergarten boy may not read: add an arrow or picture to each, or have the voice read a choice on first tap. Kindergarten math is fully reviewed: 11 of 13 pass; next and tens each wait on the "after" fix (K-A, K-B).
