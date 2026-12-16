@@ -27,6 +27,9 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 ## Session session_011aBuQpP3h2ByYDoCChBNqH (2026-12-16, from 22:10 UTC, PROMPT-V5)
 - `node v2/tests/half.js` failed: 3L3 built grammar/g4-25 (adjectives, GRAM.L04.24) and The Switch Yard's D2 Describing Words 2 lists it in `also`, but HALF.map did not name it. Added the line; opened at 1366 and 390 on D2 (THE MARKET LINE), 0 errors. half.js 0 FAIL. Note for 3G: D2's example card starts "brave tells more" with a small letter (rule 14).
 
+- mk.py: 14 math rows named their lesson the short way (`g4-math/add5`), so mk.py skipped them: no game half (plain Finish), no rules check and a broken link on the Core Program page. mk.py now writes them the long way when the page is built (g3-math mul3, rem3; g4-math pv5d, add5, sub5, mul5a-c, div5a-b, expr5, word5 and the mapped sq1, div3, div4, fact5, fact12, cmp5). They now show The Builders' Yard "Coming soon".
+- program.json: the 14 Level 2-3 lessons no game practices (g2-math data1, frac1, geo1, len1, len2, money1, money2, time1; g3-math frac3a-e, meas3a) now say `none yet: no game practices ... (waits on a game for it)`, the way Level 1 does (2L0): they end on Finish on purpose. half.js: 2 left with no game, g1-math/unit1 and unit2 (the old Orchard Hill unit pages, not stage lessons; leave them to 2L0).
+
 ## Next (exact)
 0. DONE 2026-12-16 16:00: BLEND-2 notes fixed, in queue row SW-4 (one batch): g4-8 now opens PL4 Spell the Plural (not P1); GR.tap sets `mark` (fix when the ask says wrong/mistake; a lesson may pass its own), ws-unit note mark fix. half.js static 0 fails.
 1. DONE 2026-12-16: Snowline posts half-done; `back: false` removed; g2-words ws1-15 open Snowline.
