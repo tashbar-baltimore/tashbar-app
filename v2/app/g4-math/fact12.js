@@ -64,7 +64,7 @@
     PV.ask(sc, { kind: 'pad', n: 9, say: 'What is 99 ÷ 11?', show: Q('99 ÷ 11 = ?'), why: '11 × 9 = 99, so the answer is <b>9</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['10 × 11, then 1 × 11.', true]; PV.ask(sc, I.times(11, 11), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ORD = [[12, 8, 'Shul kiddush'], [12, 9, 'Sheva brachos'], [11, 7, 'Yeshiva lunch']], oi = 0;
+  var ORD = [[12, 8, 'Shul kiddush'], [12, 9, 'Sheva brachos'], [11, 7, 'Yeshiva lunch'], [11, 12, 'Siyum'], [12, 12, 'Bar mitzvah']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Bakery orders', run: function bigRun(sc) {
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
     var it = I.area(o[0], o[1]); it.say = o[2] + ': ' + o[1] + ' bags of ' + o[0] + '.'; it.pay = o[0] * o[1] + ' rolls!';

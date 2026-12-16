@@ -65,7 +65,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Move each digit one place left.', true]; PV.ask(sc, I.t10(608), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Name the place of each one.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var GIFT = [[362, 'Class 4A'], [1405, 'Class 4B'], [2780, 'Class 4C']], gi = 0;
+  var GIFT = [[362, 'Class 4A'], [1405, 'Class 4B'], [2780, 'Class 4C'], [4009, 'Class 4D'], [870, 'Class 4E']], gi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The donor\'s gift', run: function bigRun(sc) {
     var o = GIFT[gi]; window.__big = { ask: true }; STAGE.item();
     var it = I.discs(o[0]); it.say = o[1] + ': $' + F(o[0]) + '. Make 10 times as much.'; it.pay = 'The donor gives $' + F(o[0] * 10) + '!';

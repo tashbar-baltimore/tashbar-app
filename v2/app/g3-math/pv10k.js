@@ -74,7 +74,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Empty place? Write 0.', true]; PV.ask(sc, I.words(7009), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: the truck's slips; each shelf has more than 9 of a place, so he lays it out and trades */
-  var SLIPS = [[1, 12, 3, 4, 'Shelf 1: Chumashim'], [3, 10, 6, 0, 'Shelf 2: Siddurim'], [2, 15, 0, 8, 'Shelf 3: Mishnayos']], si = 0;
+  var SLIPS = [[1, 12, 3, 4, 'Shelf 1: Chumashim'], [3, 10, 6, 0, 'Shelf 2: Siddurim'], [2, 15, 0, 8, 'Shelf 3: Mishnayos'], [3, 11, 1, 6, 'Shelf 4: Gemaras'], [0, 25, 3, 0, 'Shelf 5: Tehillim']], si = 0;
   S.push({ id: 'big', sec: 'build', label: 'Stock the shelves', run: function bigRun(sc) {
     var o = SLIPS[si], n = o[0] * 1000 + o[1] * 100 + o[2] * 10 + o[3]; window.__big = { ask: true }; STAGE.item();
     var it = { kind: 'discs', n: n, places: 4, start: [o[0], o[1], o[2], o[3]], say: o[4] + '. Trade, then check.', pay: F(n) + ' on the shelf!',
