@@ -120,5 +120,5 @@
       '<div class="home"><b>At home:</b> make up a two-step story for your family.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs', 'chairs'], ['/pics/g2m-sticker-sheets.webp', 'Sheets of stickers', 'stickers']], id: 'g3-word3', skill: 'I can solve a two-step story: find the hidden number, then use it.', builds: 'Dividing, and checking if an answer makes sense', grower: { label: 'Siyum jobs', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rows-folding-chairs.webp', 'Rows of folding chairs', 'chairs'], ['/pics/g2m-sticker-sheets.webp', 'Sheets of stickers', 'stickers'], ['/pics/core-math-ops0409-today.webp', 'Friends share juice boxes on a bench']], id: 'g3-word3', skill: 'I can solve a two-step story: find the hidden number, then use it.', builds: 'Dividing, and checking if an answer makes sense', grower: { label: 'Siyum jobs', slots: 40 }, screens: S }); });
 })();

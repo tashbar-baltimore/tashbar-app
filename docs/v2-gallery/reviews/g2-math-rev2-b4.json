@@ -1,0 +1,187 @@
+{
+ "batch": "MATH-G2 part 4 (add2, add3, money1, money2, geo1)",
+ "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Read every line of the five lesson files; worked every answer and every generator by hand; played all five to Done at 1366 and at 390 with misses; looked at the big moments; rules check run. Supersedes the add2/add3 entries of g2-unit2.json, money1/money2 of g2-unit4.json and geo1 of g2-unit5.json.",
+ "lessons": {
+  "add2": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: hookb 47 to 80 = 33; review 57+10 = 67, 36+4 = 40; teach 47 to 80 = 3+30 = 33, 38 to 62 = 2+20+2 = 24, 62-38 = 24; we1 56 to 90 = 34, we2 46 to 70 = 24 (Avi; Chaim 36), we3 29 to 65 = 36, we4 38 to 70 = 32; pairT() ends on a ten 2-3 tens up, pairA() never on a ten, gap >= 15; why() parts add up in every case; big 54 to 90 = 36, 35 to 72 = 37, 68 to 100 = 32; big2 36+37 = 73; oops hops 10+10+10+1+1+1 = 33 (30 forgot the small hops), fix 33; mixed take-away with a break, sum, 100 more (<= 999), count up. No wrong answer.",
+   "missing": [
+    "hook: hookb asks him to hop 47 to 80 before any teaching (MISTAKES 6)",
+    "big: three hop lines that are the same action (47-style start, to a ten or to 100); a wrong hop line is shown, but nothing new happens",
+    "pictures: the small photo beside 'the shul needs 90' is croissants, not rugelach (MISTAKES 12); the hop tool also accepts tens first, which is fine, but the lesson's 'to the next ten first' is never asked for"
+   ],
+   "change": [
+    "hookb: look-only; the first hop in we1",
+    "big: make the three orders differ (one to a ten, one past a ten like 38 to 62, one where he picks the fastest hops) and end with a take-away he does by counting up"
+   ],
+   "upgrade": [
+    "Let the trays fill in the oven as he hops"
+   ]
+  },
+  "add3": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: hookb/teach1 26+14 = 40, +31 = 71; review 7 and 3; 38+25 = 63; teach2 17+13 = 30, +25 = 55; we1 18+12 = 30, +24 = 54; we2 35+15 = 50, +21 = 71 (Avi; Chaim 61); trio(): exactly one pair makes a ten (x and y; z never pairs, z not a whole ten), sum <= 99; why() finds that pair; big 23+17+31 = 71, 16+34+22 = 72, 28+12+19 = 59 (each with one ten pair); big2 Table 2 (72) is the most; oops 27+13 = 40, +40 = 80 (70 lost the ten), fix 80; mixed take-away, count up, a take-away story, 3 numbers. No wrong answer.",
+   "missing": [
+    "warm-up 1 and big2 are plain 3-choice picks",
+    "pictures: one scene picture"
+   ],
+   "change": [
+    "big2: let him put the three tables in order (most to least) instead of a pick",
+    "review1: tap the two cards that make 10 from 5 cards, not a 3-choice pick"
+   ],
+   "upgrade": [
+    "Tables that fill with plates as he adds"
+   ]
+  },
+  "money1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: hookb q q d p p = 62; review 25, 70; teach coin worths, q d n p p = 42, 4 quarters = 100; we1 d d d n p p p = 38, we2 3 dimes 30 > 4 nickels 20 (Avi), we3 q d d n n p = 56, we4 make 47; hand(): 11-99, 2+ kinds, <= 9 coins; why() counts biggest first; big make 45, 72, 90; big2 36 with fewest coins = q d p (3); oops q d n p = 41 (4 counted coins); mixed sum, take-away story, 245+100 = 345, count. No wrong answer.",
+   "missing": [
+    "hook: hookb asks him to count quarters and dimes before 'meet the coins' (MISTAKES 6)",
+    "big: 4 steps; three envelopes are the same 'make an amount' action"
+   ],
+   "change": [
+    "hookb: look-only (open the pushka, show the coins); count in we1",
+    "big: one envelope that must use the fewest coins and one where he fixes a wrong envelope"
+   ],
+   "upgrade": [
+    "The envelope seals and drops in the tzedakah box"
+   ]
+  },
+  "money2": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 5,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: hook/hookb 65 to 100 = 35; review q d d n p = 51, 96+4; teach 70 -> 30, 65 -> 5+30 = 35, coins n d d d = 35; we1 48 -> 52, we2 35 -> 65 (Avi; Chaim 60 forgot the 5), we3 80 -> 20, we4 56 -> 44; price(): easy 15-90 by 5s, hard 21-94 never a whole ten; why() parts; big 45 -> 55, 72 -> 28, 39 -> 61; big2 45+72+39 = 156 = $1.56; oops 85 -> 15 (25 is too much), fix 15; mixed q q d n n p = 71, take-away, 365+258 = 623, a change story. No wrong answer.",
+   "missing": [
+    "big2 writes $1.56 though dollars-and-cents notation is not taught in the lesson",
+    "mixed: 365 + 258 needs the 3-digit add of Unit 3; fine if Unit 3 comes first, as the map says"
+   ],
+   "change": [
+    "big2: say '156¢. That is 1 dollar and 56 cents.' and show it as 4 quarters + 56¢, or drop the $1.56"
+   ],
+   "upgrade": [
+    "A till that opens and the coins drop into his hand"
+   ]
+  },
+  "geo1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: rules: a side is a straight edge, a corner is where two sides meet, sides and corners match on every polygon, any 4-sided shape is a quadrilateral, any 6-sided shape is a hexagon (we2's dented hexagon is right); teach pentagon 5 sides, trapezoid 4 corners; which(): three different side counts; dots(): ANS shapes have n corners; big pentagon/hexagon/triangle/quadrilateral from dots; big2 6 corners; oops square counted 5 (one side twice), fix 4; mixed one third, a clock, an 8-inch ribbon, name a shape. No wrong answer.",
+   "missing": [
+    "practice and check: 'What shape is it?' (name) is a 4-choice multiple choice in every level and twice in the check (CLAUDE.md: no plain multiple choice in practice)",
+    "pictures: one scene picture; shapes are drawn as the model (fine)"
+   ],
+   "change": [
+    "name(): let him count the sides by tapping (trace), then tap the name, or sort shapes into named bins; keep at most one pick in the check"
+   ],
+   "upgrade": [
+    "The paper decorations hang in the sukkah picture as he makes them"
+   ]
+  }
+ }
+}

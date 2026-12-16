@@ -2,50 +2,6 @@
  "reviewer": "fresh",
  "date": "2026-12-14",
  "lessons": {
-  "money1": {
-   "scores": {
-    "skill": 5,
-    "teaching_order": 4,
-    "correctness": 4,
-    "explanations": 4,
-    "ladder": 4,
-    "hands_on": 4,
-    "check": 4,
-    "reading": 4,
-    "appeal": 4
-   },
-   "overall": 4,
-   "findings": [
-    "money1.js:17 and pv.js:385: a missed count item's 'short' is coin letters ('qddnp'), so the 'What slipped' list shows 'qddnp -> 56'. Fix: short should be a boy-readable line like 'Count: quarter, 2 dimes, nickel, penny' or the coin values '25+10+10+5+1'.",
-    "money1.js:59,64: frame field f[2]=0 is falsy (line 46 uses 'f[2] && f[2]<=i'), so at frame 0 of teach2/teach3 all coins show at full strength instead of all dimmed. Fix: test 'f[2] != null'.",
-    "money1.js:55: tokens say 'The dime is small. But it is 10 cents!' - true and CSS draws the dime smallest (pv.css:117-120). OK. Teach screens never show the real coin faces; acceptable as a math model.",
-    "money1.js:100-103: mixed review has only 1 of 4 items on today's skill; fine for the standard, but the 'jump' why ('only the hundreds change') is fine. Level 3 mixes make/count correctly. No wrong answers found: hand() gives 11-99 cents, 2+ kinds, max 9 coins; pay accepts any coin set summing to n (pv.js:199); fewest item 36 = q+d+p is truly the fewest.",
-    "money1.js:81: envelope slips are logged even when the boy missed the item (callback ignores ok). Product could list an envelope he did not fill right. Fix: push only if ok, or repeat until right.",
-    "Reading: why strings 'Each coin has its own worth: 25, 10, 5, 1.' fine; all lines about 8 words or fewer."
-   ]
-  },
-  "money2": {
-   "scores": {
-    "skill": 5,
-    "teaching_order": 4,
-    "correctness": 3,
-    "explanations": 4,
-    "ladder": 4,
-    "hands_on": 4,
-    "check": 4,
-    "reading": 4,
-    "appeal": 4
-   },
-   "overall": 4,
-   "findings": [
-    "money2.js:68-69: Who's right? distractor does not match its explanation. Chaim says 75c, but the why says 'Chaim forgot the 5 small steps'; forgetting the 5 gives 60c, not 75c. Fix: Chaim says '60c' (or change the why to match 75c).",
-    "money2.js:52: first teach screen draws the number line from 70 before the text says 'It costs 70c' (that comes in note 2). Minor: reorder notes or say the price in note 1.",
-    "money2.js:20-23 Level 3 'in your head' still includes a 'give' item that shows the live running total (pv.js:196); that is a scaffold, not in-your-head. Make Level 3 give items noTotal:true.",
-    "money2.js:14-17 and pv.js:385: slips for story items read 'a juice box 65 -> 35' (short = what + price). Fix: short 'change from 65c'.",
-    "Generators checked: price easy 15-90 by 5, hard 21-94 not multiples of 10; hop is reachable for every price (+10s then +1s, undo blocked only after landing); pay accepts any coins summing to 100-p, tray cap 12 is enough; why() text is right for p%10==0, p in 91-94, and all others. Fixed numbers (45+72+39=156, 365+258=623, 71c, 51c, 85->15) all verified.",
-    "money2.js:83-86 oops: the right option gives away the answer ('85 to 100 is 15'); acceptable but weaker as a thinking task."
-   ]
-  },
   "time1 (superseded 2026-12-16)": {
    "scores": {
     "skill": 5,
@@ -68,6 +24,52 @@
     "time1.js:25-31 hook and time1.js:71: Shacharis at 8:05 is a stretch for a yeshiva day but not wrong; consider 'Mincha 1:40' style times only."
    ],
    "superseded_by": "g2-math-rev2-b2.json"
+  },
+  "money1 (superseded 2026-12-16)": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 4,
+    "correctness": 4,
+    "explanations": 4,
+    "ladder": 4,
+    "hands_on": 4,
+    "check": 4,
+    "reading": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "findings": [
+    "money1.js:17 and pv.js:385: a missed count item's 'short' is coin letters ('qddnp'), so the 'What slipped' list shows 'qddnp -> 56'. Fix: short should be a boy-readable line like 'Count: quarter, 2 dimes, nickel, penny' or the coin values '25+10+10+5+1'.",
+    "money1.js:59,64: frame field f[2]=0 is falsy (line 46 uses 'f[2] && f[2]<=i'), so at frame 0 of teach2/teach3 all coins show at full strength instead of all dimmed. Fix: test 'f[2] != null'.",
+    "money1.js:55: tokens say 'The dime is small. But it is 10 cents!' - true and CSS draws the dime smallest (pv.css:117-120). OK. Teach screens never show the real coin faces; acceptable as a math model.",
+    "money1.js:100-103: mixed review has only 1 of 4 items on today's skill; fine for the standard, but the 'jump' why ('only the hundreds change') is fine. Level 3 mixes make/count correctly. No wrong answers found: hand() gives 11-99 cents, 2+ kinds, max 9 coins; pay accepts any coin set summing to n (pv.js:199); fewest item 36 = q+d+p is truly the fewest.",
+    "money1.js:81: envelope slips are logged even when the boy missed the item (callback ignores ok). Product could list an envelope he did not fill right. Fix: push only if ok, or repeat until right.",
+    "Reading: why strings 'Each coin has its own worth: 25, 10, 5, 1.' fine; all lines about 8 words or fewer."
+   ],
+   "superseded_by": "g2-math-rev2-b4.json"
+  },
+  "money2 (superseded 2026-12-16)": {
+   "scores": {
+    "skill": 5,
+    "teaching_order": 4,
+    "correctness": 3,
+    "explanations": 4,
+    "ladder": 4,
+    "hands_on": 4,
+    "check": 4,
+    "reading": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "findings": [
+    "money2.js:68-69: Who's right? distractor does not match its explanation. Chaim says 75c, but the why says 'Chaim forgot the 5 small steps'; forgetting the 5 gives 60c, not 75c. Fix: Chaim says '60c' (or change the why to match 75c).",
+    "money2.js:52: first teach screen draws the number line from 70 before the text says 'It costs 70c' (that comes in note 2). Minor: reorder notes or say the price in note 1.",
+    "money2.js:20-23 Level 3 'in your head' still includes a 'give' item that shows the live running total (pv.js:196); that is a scaffold, not in-your-head. Make Level 3 give items noTotal:true.",
+    "money2.js:14-17 and pv.js:385: slips for story items read 'a juice box 65 -> 35' (short = what + price). Fix: short 'change from 65c'.",
+    "Generators checked: price easy 15-90 by 5, hard 21-94 not multiples of 10; hop is reachable for every price (+10s then +1s, undo blocked only after landing); pay accepts any coins summing to 100-p, tray cap 12 is enough; why() text is right for p%10==0, p in 91-94, and all others. Fixed numbers (45+72+39=156, 365+258=623, 71c, 51c, 85->15) all verified.",
+    "money2.js:83-86 oops: the right option gives away the answer ('85 to 100 is 15'); acceptable but weaker as a thinking task."
+   ],
+   "superseded_by": "g2-math-rev2-b4.json"
   }
  }
 }

@@ -112,5 +112,5 @@
       '<div class="home"><b>At home:</b> find a number over 1,000 on a box or a page. Read it aloud.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ id: 'g3-pv10k', skill: 'I can read and write numbers to 10,000.', builds: 'Hundreds, tens and ones, and stretching a number', grower: { label: 'Seforim shelved', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/core-math-pv0401-today.webp', 'A very long shelf of seforim'], ['/pics/core-gm-world-gemara.webp', 'A tall stack of seforim']], id: 'g3-pv10k', skill: 'I can read and write numbers to 10,000.', builds: 'Hundreds, tens and ones, and stretching a number', grower: { label: 'Seforim shelved', slots: 40 }, screens: S }); });
 })();

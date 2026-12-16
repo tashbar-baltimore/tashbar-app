@@ -69,3 +69,10 @@ File `docs/v2-gallery/reviews/grammar-g2.json`. All five teach the skill in the 
 2. gr-unit.js: pass `builds: C.builds` to PV.run, so "Builds on" shows on the first screen (ws-unit.js does this now). Also, g2-4's builds says Lesson 1, but its warm-ups are Lesson 3.
 3. g2-4 teach 3 uses the word "predicate" before Lesson 5 teaches it. Say "the telling part".
 Next: I review g2-6 to g2-10 the same way.
+
+### Review GRAM-G2 lessons 6-10 (REV1, 2026-12-16)
+Played to Done at 1366 (all right) and 390 (with misses): 10 OK, 0 fails (product 4 now matches). Every answer checked: **no wrong answers.**
+- **g2-6, g2-9, g2-10: Ready for final review** (they meet every rule).
+- **g2-7: Needs work.** False rule (teach 1): "If the or a fits in front, it is a noun." Names break it ("the Eli", "a Zeidy"), and the lesson counts Abba, Zeidy and Eli as nouns; adjectives break it the other way ("the happy boys"). Say: "Most nouns can have the or a in front. Names are nouns too."
+- **g2-8: Needs work.** False rules (teach 1): "All other nouns add -s" (baby, leaf, man, tooth); "Hear an extra beat? Write -es" (horse, house, page, nose get an extra beat but add only -s). Say "most other nouns" and "Ends in s, x, z, ch or sh? Add -es. You hear an extra beat."
+The 3 changes that matter most: (1) fix the two g2-8 rules; (2) fix the g2-7 noun test; (3) in g2-10's big task, make the first why name the right forms (teeth, children, men), not the wrong ones. Lessons 1-5 still fail the test kit (product 3 in LESSONS, 4 on Done): set product 4 as you did for 6-10.

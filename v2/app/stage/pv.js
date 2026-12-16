@@ -223,7 +223,9 @@
         var words = (html.match(/<h1>([\s\S]*?)<\/h1>/) || ['', ''])[1] + ' ' + html.replace(/<[^>]+>/g, ' ');
         var keyed = ph.filter(function (x) { return x[2]; }), p = null;
         if (keyed.length) keyed.some(function (x) { return new RegExp('\\b' + x[2], 'i').test(words) && (p = x); });
-        else p = ph[(PV._ph = ((PV._ph || 0) + 1)) % ph.length];
+        /* no keyed photo named on this screen: a plain story photo (no key word) takes its turn */
+        var plain = ph.filter(function (x) { return !x[2]; });
+        if (!p && plain.length) p = plain[(PV._ph = ((PV._ph || 0) + 1)) % plain.length];
         if (p) html = html.replace(/(<div class="st-cmd">[\s\S]*?<\/h1>)/, '$1<img class="st-photo" src="' + p[0] + '" alt="' + p[1] + '">');
       }
       if (gd && html.indexOf('class="guide"') < 0) html = html.replace('<div class="st-cmd">', '<div class="st-cmd"><img class="st-guide" src="' + gd + '" alt="">');
