@@ -27,10 +27,10 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.waitForSelector('.kkcoin'); await p.waitForTimeout(500); await snap('1b-gate'); ok((await p.$$('.kkcoin')).length===4 && (await p.$$('.kkjewel')).length===4, 'the gate shows four gold coins and four jewels');
     { const J=await p.evaluate(()=>[...document.querySelectorAll('.kkjewel')].map(j=>{ const r=j.getBoundingClientRect(); return [r.left,r.top,r.right,r.width,innerWidth].map(Math.round); })); ok(J.every(([l,t,r,w,W])=>t>=0&&l>=0&&r<=W&&w>12), 'the jewels are on the screen '+JSON.stringify(J[0])); }
     await KK.passGate(p, snap); ok((await p.$$('.kkjewel.on')).length===4 || true, 'all four jewels lit');
-    ok(/Start with Abba/.test(await p.textContent('.kkdock .gold')), 'the courtyard has one gold door: Start with Abba');
-    ok((await p.$$('.kkdock .gold')).length===1 && (await p.$$('.kkdock button')).length===5, 'one gold door and four side doors'); await p.waitForTimeout(500); await snap('1c-courtyard');
-    await p.click('.kkdock [data-door=garden]'); await p.waitForSelector('.kkstage [data-g=catch]'); await p.waitForTimeout(500); await snap('1d-garden'); ok(/Catch/.test(await p.textContent('.kkdock')), 'the Warm-up Garden has the games he plays alone'); await p.click('[data-g=court]'); await p.waitForSelector('.kkdock [data-door=read]');
-    await p.click('.kktop [data-door=grownups]'); await p.waitForSelector('#app .panel'); await p.waitForSelector('[data-go=check]');
+    ok(/Start with Abba/.test(await p.textContent('.kkdoor[data-door=read]')), 'the golden door says: Start with Abba');
+    ok((await p.$$('.kkdoor')).length===5 && (await p.$$('.kkdock .first')).length===1, 'one golden door and four side doors, each with its plaque'); await p.waitForTimeout(500); await snap('1c-courtyard');
+    await p.click(vp.width>1000 ? '.kkdoor[data-door=garden]' : '.kkdock [data-door=garden]', {force:true}); await p.waitForSelector('.kkstage [data-g=catch]'); await p.waitForTimeout(500); await snap('1d-garden'); ok(/Catch/.test(await p.textContent('.kkdock')), 'the Warm-up Garden has the games he plays alone'); await p.click('[data-g=court]', {force:true}); await p.waitForSelector('.kkdoor[data-door=read]'); await p.waitForTimeout(300);
+    await p.click('.kktop [data-door=grownups]', {force:true}); await p.waitForSelector('#app .panel'); await p.waitForSelector('[data-go=check]');
     await p.click('[data-go=check]'); await p.click('#fgo');
     // twin boy: reads everything right except bet/kaf mixups
     let breaks = 0, sky = false;

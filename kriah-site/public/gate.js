@@ -1,83 +1,167 @@
-/* The Royal Gate and the courtyard (FRONT-DOOR-PLAN.md, build step 1).
-   Every day he starts at the gate: he reads four letters he knows, each one a gold coin that lights a jewel on the gate.
-   When all four shine, the gate opens and Yanky walks in. Then "Who is reading with you today?", then the courtyard:
-   one gold door (today's reading with the grown-up) and four side doors (Warm-up Garden, Library, Treasury, Map Room).
-   The General speaks in short lines. Pictures: art/kk-*.webp (order KRIAH-GATE-1). Never compares children. */
+/* The Royal Gate and the courtyard (FRONT-DOOR-PLAN.md step 1; FRONT-DOOR-AUDIT.md for how it must feel).
+   Every day he starts at the gate: he reads four letters he knows, each a gold coin that flies up and ignites a jewel.
+   When all four shine, light floods the screen, the gate is open, and the camera flies in while Yanky walks.
+   "Who is reading with you today?", then down through the light into the courtyard: one golden door (today's reading)
+   and four side doors (Warm-up Garden, Library, Treasury, Map Room), each with its plaque hanging on it.
+   The world never stands still: a drifting camera, depth that follows the pointer, light rays, sparkles in the air.
+   Pictures: art/kk-*.webp (order KRIAH-GATE-1). Sound: kksound.js. Never compares children. */
 (function(root){
 "use strict";
 const A = n => 'art/'+n+'.webp';
 const esc = t => String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const snd = (n,v) => root.KriahGame && root.KriahGame.Sound.play(n,v);
-// where the four round jewels sit on the gate plate in kk-gate-closed (percent of the picture)
-const JEWELS = [[40.0,19.9],[46.5,19.9],[53.2,19.9],[59.9,19.9]];
-// the doors in kk-courtyard (left, top, width, height in percent)
-const DOORS = {gold:[41.6,16,17,41], garden:[5.3,45,7.2,25], library:[18.6,49,5.8,21], treasury:[76.1,49,5.9,21], map:[88.3,45,7.4,25]};
+const S = () => root.KriahSound || {};
+const snd = (n, ...a) => { const f = S()[n]; if(f) f(...a); };
+const JEWELS = [[59.9,19.9],[53.2,19.9],[46.5,19.9],[40.0,19.9]];            // the four settings on the gate plate (% of kk-gate-closed), lit right to left like Hebrew
+const DOORS = {read:[41.6,16,17,41], garden:[5.3,45,7.2,25], library:[18.6,49,5.8,21], treasury:[76.1,49,5.9,21], map:[88.3,45,7.4,25]}; // kk-courtyard
 const WHO = [['Abba','Read with Abba'],['Ima','Read with Ima'],['My rebbe','Read with my rebbe'],['A big brother','Read with my big brother'],['A tutor','Read with my tutor'],['Someone else','Read today']];
-const general = (pose, cls) => `<div class="kkgen ${cls||''}" style="--p:${pose}" aria-hidden="true"></div>`;
-const say = (t, cls) => `<p class="kksay ${cls||''}" aria-live="polite">${esc(t)}</p>`;
-let host = null;
-function mount(scene, pic){
-  close(); host = document.createElement('div'); host.className = 'kkstage'; host.setAttribute('role','dialog'); host.setAttribute('aria-label', scene==='gate'?'The Royal Gate':'The courtyard');
-  host.innerHTML = `<div class="kkbox"><div class="kkscene ${scene}" style="background-image:url('${A(pic)}')"></div></div>`;
-  document.body.appendChild(host); document.body.classList.add('inkk'); return host.querySelector('.kkscene'); }
-function close(){ if(host){ host.remove(); host=null; } document.body.classList.remove('inkk'); }
-const after = (ms, f) => setTimeout(() => { if(host) f(); }, still() ? Math.min(ms, 150) : ms);
+const ease = {inOut: t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2, out: t => 1-Math.pow(1-t,5)};
 
-/* The gate. o: {name, coins:[{show, pic, name}], fresh, onOpen(reader)} */
-function gate(o){
-  const sc = mount('gate', 'kk-gate-closed'); let lit = 0;
-  sc.insertAdjacentHTML('beforeend', JEWELS.map(([x,y],i)=>`<i class="kkjewel" data-j="${i}" style="left:${x}%;top:${y}%"></i>`).join('')
-    + `<div class="kkopen" style="background-image:url('${A('kk-gate-open')}')"></div><div class="kkyanky" aria-hidden="true"></div>`);
-  host.insertAdjacentHTML('beforeend', `<div class="kkhud">${general(0)}${say(o.fresh?'Say these four letters with me. Then tap each one!':'Read me these four letters, and the gate opens!')}</div>
-    <div class="kkcoins" role="group" aria-label="Four gold coins">${o.coins.map((c,i)=>`<button class="kkcoin" data-c="${i}" aria-label="${esc(c.name)}"><img src="${A(c.pic)}" alt=""><bdi dir="rtl" class="kkl">${esc(c.show)}</bdi></button>`).join('')}</div>
-    <p class="kkhelp">${o.fresh?'Say each letter with him.':'He reads each letter aloud.'} Then tap it.</p><button class="kkskip" data-kk="skip">Skip the gate today</button>`);
-  const $say = host.querySelector('.kksay'), $gen = host.querySelector('.kkgen');
-  host.querySelector('[data-kk="skip"]').onclick = () => opened(true);
-  host.querySelectorAll('.kkcoin').forEach(b => b.onclick = () => {
-    if(b.disabled) return; b.disabled = true; const i = lit++, j = sc.querySelector(`[data-j="${i}"]`), c = o.coins[+b.dataset.c];
-    snd('sfx-coin-'+(1+i%4)); const r1 = b.getBoundingClientRect(), r2 = j.getBoundingClientRect();
-    const fly = b.cloneNode(true); fly.className = 'kkcoin kkfly'; fly.removeAttribute('data-c'); Object.assign(fly.style, {left:r1.left+'px', top:r1.top+'px', width:r1.width+'px', height:r1.height+'px'});
-    host.appendChild(fly); b.classList.add('spent');
-    requestAnimationFrame(() => requestAnimationFrame(() => { const s = r2.width / r1.width;
-      fly.style.transform = `translate(${r2.left + r2.width/2 - (r1.left + r1.width/2)}px, ${r2.top + r2.height/2 - (r1.top + r1.height/2)}px) scale(${s})`; }));
-    after(650, () => { fly.remove(); j.classList.add('on'); j.innerHTML = `<bdi dir="rtl">${esc(c.show)}</bdi>`; snd('sfx-bell-'+(1+i%4), .5);
-      if(i < 3){ $say.textContent = ['Yes! Three more.','Two more. Strong reading!','One more, and the gate opens!'][i]; return; }
-      $gen.style.setProperty('--p', 3); $say.textContent = 'Well done, '+o.name+'! Open the gate!'; host.querySelectorAll('.kkcoins,.kkhelp').forEach(x=>x.remove());
-      after(900, () => opened(false)); });
-  });
-  function opened(skip){
-    const sk = host.querySelector('.kkskip'); if(sk) sk.remove(); host.querySelectorAll('.kkcoins,.kkhelp').forEach(x=>x.remove());
-    if(!skip){ snd('sfx-whoosh'); after(300, () => snd('sfx-fanfare-1')); }
-    sc.classList.add('opening'); after(skip?200:2600, () => who());
-  }
-  function who(){ $gen.style.setProperty('--p', 4); $say.textContent = 'Who is reading with you today?';
-    host.insertAdjacentHTML('beforeend', `<div class="kkwho" role="group" aria-label="Who is reading with you today?">${WHO.map(([w],i)=>`<button class="${i?'':'gold'}" data-w="${i}">${esc(w)}</button>`).join('')}</div>`);
-    host.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { snd('sfx-pop-2', .5); o.onOpen(WHO[+b.dataset.w]); });
-    const f = host.querySelector('[data-w]'); if(f) f.focus(); }
+let host=null, run=null;   // run: the living scene (camera, pointer, sparkles), one at a time
+function close(){ if(run) run.stop(); run=null; if(host) host.remove(); host=null; document.body.classList.remove('inkk'); snd('ambience', false); }
+const after = (ms, f) => { const h=host; return setTimeout(() => { if(host && host===h) f(); }, still() ? Math.min(ms, 120) : ms); };
+const load = srcs => Promise.all(srcs.map(s => new Promise(r => { const i=new Image(); i.onload=i.onerror=()=>r(); i.src=s; if(i.decode) i.decode().then(r, r); })));
+
+/* the stage: a picture world (scene) the camera moves over, a sparkle layer, and the people and words in front */
+async function mount(kind, pic, label, from){
+  const pics=[A(pic),A('kk-general-cut')].concat(kind==='gate'?[A('kk-gate-open'),A('kk-yanky-cut')]:[]);
+  if(!host){ host=document.createElement('div'); host.className='kkstage'; document.body.appendChild(host); document.body.classList.add('inkk'); }
+  else { const v=document.createElement('div'); v.className='kkveil '+(from||'dark'); host.appendChild(v); }
+  await load(pics);
+  if(run) run.stop();
+  host.setAttribute('role','dialog'); host.setAttribute('aria-label', label);
+  host.innerHTML = `<div class="kkbox"><div class="kkscene ${kind}" style="background-image:url('${A(pic)}')"><i class="kkrays" aria-hidden="true"></i></div></div>
+    <canvas class="kkfx" aria-hidden="true"></canvas><div class="kkfront"></div><div class="kkveil start ${from||'dark'}"></div>
+    <button class="kksnd" data-kk="sound" aria-label="Sound">${root.KriahGame&&root.KriahGame.Sound.muted?'&#128263;':'&#128266;'}</button>`;
+  host.querySelector('.kksnd').onclick = e => { const m=root.KriahGame.Sound.toggle(); e.currentTarget.innerHTML=m?'&#128263;':'&#128266;'; snd('ambience', !m); };
+  run = live(host); requestAnimationFrame(() => requestAnimationFrame(() => host && host.querySelector('.kkveil').classList.add('gone')));
+  after(1400, () => { const v=host.querySelector('.kkveil'); if(v) v.remove(); });
+  snd('ambience', true);
+  return {sc: host.querySelector('.kkscene'), front: host.querySelector('.kkfront')};
 }
 
-/* The courtyard. o: {rank (html), read: label of the gold door, line, onGo(where)} where = read|garden|library|treasury|map|grownups|boys */
-function courtyard(o){
-  const sc = mount('court', 'kk-courtyard');
-  const spot = k => { const [l,t,w,h] = DOORS[k]; return `<button class="kkdoor ${k==='gold'?'kkgold':''}" data-door="${k==='gold'?'read':k}" tabindex="-1" aria-hidden="true" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></button>`; };
-  sc.insertAdjacentHTML('beforeend', Object.keys(DOORS).map(spot).join(''));
-  host.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button data-door="boys">Readers</button><button data-door="grownups">For grown-ups</button></div>
-    <div class="kkhud court">${general(1)}${say(o.line)}</div>
-    <nav class="kkdock" aria-label="Doors"><button data-door="garden"><b>Warm-up Garden</b><small>He plays alone</small></button><button data-door="library"><b>Library</b><small>Memory pictures</small></button>
-      <button class="gold kkmain" data-door="read"><b>${esc(o.read)}</b><small>10 minutes</small></button><button data-door="treasury"><b>Treasury</b><small>His jewels</small></button><button data-door="map"><b>Map Room</b><small>His rooms</small></button></nav>`);
-  host.querySelectorAll('[data-door]').forEach(b => b.onclick = () => { const d = b.dataset.door; snd(d==='read'?'sfx-chest':'sfx-door-slide', .6);
-    const go = () => { close(); o.onGo(d); };
-    if(d!=='read' || still()) return go(); sc.classList.add('enter'); after(700, go); });
-  const g = host.querySelector('.kkdock .gold'); if(g) g.focus({preventScroll:true});
+/* the living scene: the camera (zoom and position, with tweens), the pointer's depth, a slow breath, and the sparkles */
+function live(h){
+  const box=h.querySelector('.kkbox'), sc=h.querySelector('.kkscene'), front=h.querySelector('.kkfront'), cv=h.querySelector('.kkfx'), g=cv.getContext('2d');
+  const cam={z:1,x:0,y:0}, ptr={x:0,y:0,tx:0,ty:0}, parts=[], dpr=Math.min(2,root.devicePixelRatio||1); let tw=null, raf=0, on=true, last=performance.now();
+  const glow={}; const dot = c => glow[c] || (glow[c]=(()=>{ const s=document.createElement('canvas'); s.width=s.height=64; const x=s.getContext('2d'), r=x.createRadialGradient(32,32,0,32,32,32);
+    r.addColorStop(0,'#fff'); r.addColorStop(.25,c); r.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=r; x.fillRect(0,0,64,64); return s; })());
+  const size=()=>{ cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; sc.style.fontSize=(box.offsetWidth/100)+'px'; }; size(); addEventListener('resize', size);
+  const move=e=>{ ptr.tx=(e.clientX/innerWidth-.5)*2; ptr.ty=(e.clientY/innerHeight-.5)*2; }; addEventListener('pointermove', move);
+  const calm=still();
+  // floating golden motes in the air
+  if(!calm) for(let i=0;i<46;i++) parts.push({mote:1, x:Math.random()*innerWidth, y:Math.random()*innerHeight, vx:(Math.random()-.5)*8, vy:-4-Math.random()*10, s:2+Math.random()*5, life:1e9, ph:Math.random()*6, c:Math.random()<.7?'#ffe38a':'#ffffff'});
+  function frame(t){ if(!on) return; const dt=Math.min(.05,(t-last)/1000); last=t;
+    if(tw){ const k=Math.min(1,(t-tw.t0)/tw.ms), e=tw.e(k); for(const p of ['z','x','y']) cam[p]=tw.a[p]+(tw.b[p]-tw.a[p])*e; if(k>=1){ const d=tw.done; tw=null; if(d) d(); } }
+    ptr.x+=(ptr.tx-ptr.x)*.06; ptr.y+=(ptr.ty-ptr.y)*.06;
+    const br = calm?0:Math.sin(t/4200)*.008, dx = calm?0:Math.sin(t/7300)*.4, dy = calm?0:Math.cos(t/9100)*.3;
+    sc.style.transform=`translate3d(${cam.x+dx-ptr.x*1.1}%,${cam.y+dy-ptr.y*.7}%,0) scale(${cam.z*(1.04+br)})`;
+    front.style.transform=`translate3d(${ptr.x*-10}px,${ptr.y*-6}px,0)`;
+    g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,innerWidth,innerHeight); g.globalCompositeOperation='lighter';
+    for(let i=parts.length-1;i>=0;i--){ const p=parts[i];
+      if(p.mote){ p.ph+=dt; p.x+=(p.vx+Math.sin(p.ph)*6)*dt+ptr.x*-.15; p.y+=p.vy*dt; if(p.y<-20){ p.y=innerHeight+10; p.x=Math.random()*innerWidth; }
+        g.globalAlpha=.25+.35*Math.abs(Math.sin(p.ph*1.3)); }
+      else { p.life-=dt; if(p.life<=0){ parts.splice(i,1); continue; } p.vy+=(p.g||0)*dt; p.vx*=1-(p.drag||1.2)*dt; p.vy*=1-(p.drag||1.2)*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; g.globalAlpha=Math.min(1,p.life/p.max*1.6); }
+      const s=p.s*(p.mote?1:(.5+p.life/p.max)); g.drawImage(dot(p.c), p.x-s*2, p.y-s*2, s*4, s*4); }
+    g.globalAlpha=1; raf=requestAnimationFrame(frame); }
+  raf=requestAnimationFrame(frame);
+  return {
+    cam, front, sc,
+    fly(b, ms, e, done){ if(calm){ Object.assign(cam,b); if(done) done(); return; } tw={a:{...cam}, b:Object.assign({...cam},b), ms, e:e||ease.inOut, t0:performance.now(), done}; },
+    burst(x, y, n, colors, speed, life, grav){ if(calm) return; for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=(speed||260)*(.3+Math.random()*.7);
+      parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, s:2+Math.random()*5, life:(life||1.1)*(.6+Math.random()*.6), max:life||1.1, c:colors[i%colors.length], g:grav||0, drag:1.6}); } },
+    trail(x, y){ if(calm) return; for(let i=0;i<3;i++) parts.push({x:x+(Math.random()-.5)*14, y:y+(Math.random()-.5)*14, vx:(Math.random()-.5)*40, vy:20+Math.random()*30, s:2+Math.random()*4, life:.7, max:.7, c:Math.random()<.5?'#ffd34d':'#fff6c8', drag:.8}); },
+    stop(){ on=false; cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); }
+  };
+}
+
+/* the General: breathes, slides in, and changes pose by melting from one to the next; his words on a parchment scroll, word by word */
+function guide(front, pose, line, where){
+  front.insertAdjacentHTML('beforeend', `<div class="kkguide ${where||''}"><div class="kkgen-wrap"><div class="kkgen a" style="--p:${pose}"></div><div class="kkgen b" style="--p:${pose}"></div></div>
+    <div class="kkscroll" aria-live="polite"><p></p></div></div>`);
+  const el=front.querySelector('.kkguide'), a=el.querySelector('.kkgen.a'), b=el.querySelector('.kkgen.b'), p=el.querySelector('.kkscroll p'); let top=a;
+  const say = t => { p.innerHTML = esc(t).split(' ').map((w,i)=>`<span style="animation-delay:${i*70}ms">${w}</span>`).join(' ');
+    p.parentNode.classList.remove('pop'); void p.offsetWidth; p.parentNode.classList.add('pop'); snd('word'); };
+  const pose2 = n => { const under = top===a?b:a; under.style.setProperty('--p', n); under.classList.add('on'); top.classList.remove('on'); top=under; };
+  a.classList.add('on'); after(250, () => el.classList.add('in')); after(700, () => say(line));
+  return {say, pose:pose2, el};
+}
+/* act the moment the finger touches (things float and turn, so a finished click is not reliable); Enter and Space still work */
+const tap = (el, fn) => { el.onpointerdown = e => { if(e.button>0) return; e.preventDefault(); fn(e); }; el.onclick = e => { if(e.detail===0) fn(e); }; };
+const center = el => { const r=el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; };
+
+/* The gate. o: {name, coins:[{show, pic, name}], fresh, onOpen(reader)} */
+async function gate(o){
+  const {sc, front} = await mount('gate', 'kk-gate-closed', 'The Royal Gate'); const R=run; let lit=0;
+  R.cam.z=1.22; R.cam.y=6; R.fly({z:1,y:0}, 3200, ease.out);   // the camera settles down onto the gate
+  sc.insertAdjacentHTML('beforeend', JEWELS.map(([x,y],i)=>`<i class="kkjewel" data-j="${i}" style="left:${x}%;top:${y}%"><b></b></i>`).join('')
+    + `<div class="kkopen" style="background-image:url('${A('kk-gate-open')}')"></div><div class="kkyanky" aria-hidden="true"></div>`);
+  const G = guide(front, 0, o.fresh ? 'Say these four letters with me. Then tap each one!' : 'Read me these four letters, and the gate opens!');
+  front.insertAdjacentHTML('beforeend', `<div class="kkcoins" role="group" aria-label="Four gold coins">${o.coins.map((c,i)=>`<button class="kkcoin" style="--i:${i}" data-c="${i}" aria-label="${esc(c.name)}"><span class="face"><img src="${A(c.pic)}" alt=""><bdi dir="rtl" class="kkl">${esc(c.show)}</bdi><i class="glint"></i></span></button>`).join('')}</div>
+    <p class="kkhelp">${o.fresh?'Say each letter with him.':'He reads each letter aloud.'} Then tap it. <button class="kkskip" data-kk="skip">Skip today</button></p>`);
+  tap(front.querySelector('[data-kk="skip"]'), () => { snd('tap'); opened(true); });
+  front.querySelectorAll('.kkcoin').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => {
+    if(b.disabled) return; b.disabled = true; const i = lit++, j = sc.querySelector(`[data-j="${i}"]`), c = o.coins[+b.dataset.c];
+    snd('coin', i); const [x1,y1]=center(b), [x2,y2]=center(j), r1=b.getBoundingClientRect(), s=j.getBoundingClientRect().width/r1.width;
+    const fly = document.createElement('div'); fly.className='kkcoin kkfly'; fly.innerHTML=b.innerHTML; Object.assign(fly.style,{left:r1.left+'px',top:r1.top+'px',width:r1.width+'px',height:r1.height+'px'});
+    host.appendChild(fly); b.classList.add('spent'); R.burst(x1, y1, 14, ['#ffd34d','#fff6c8'], 160, .6);
+    const lift = Math.min(160, innerHeight*.18), ms = still()?10:780;
+    const an = fly.animate([{transform:'translate(0,0) scale(1) rotateY(0deg)'},{transform:`translate(${(x2-x1)*.45}px,${(y2-y1)*.5-lift}px) scale(${(1+s)/2*1.15}) rotateY(540deg)`, offset:.5},
+      {transform:`translate(${x2-x1}px,${y2-y1}px) scale(${s}) rotateY(1080deg)`}], {duration:ms, easing:'cubic-bezier(.45,0,.25,1)', fill:'forwards'});
+    let tr=true; const trail=()=>{ if(!tr||!host) return; const [x,y]=center(fly); R.trail(x,y); requestAnimationFrame(trail); }; trail();
+    an.onfinish = () => { tr=false; fly.remove(); if(!host) return; const [jx,jy]=center(j);
+      j.classList.add('on'); j.querySelector('b').innerHTML=`<bdi dir="rtl">${esc(c.show)}</bdi>`; snd('jewel', i);
+      R.burst(jx, jy, 46, ['#ffd34d','#fff6c8','#ffffff','#9ad7ff'], 340, 1.2); sc.style.setProperty('--charge', i+1);
+      if(i < 3) return G.say(['Yes! Three more.','Two more. Strong reading!','One more, and the gate opens!'][i]);
+      G.pose(3); G.say('Well done, '+o.name+'! Open the gate!'); front.querySelectorAll('.kkcoins,.kkhelp').forEach(x=>x.classList.add('away'));
+      after(1100, () => opened(false)); };
+  }); });
+  function opened(skip){ if(host.dataset.opened) return; host.dataset.opened='1';
+    front.querySelectorAll('.kkcoins,.kkhelp,.kkskip').forEach(x=>x.classList.add('away'));
+    const plate = sc.querySelector('[data-j="1"]'), [px,py] = plate ? center(plate) : [innerWidth/2, innerHeight/4];
+    if(!skip){ snd('open'); sc.classList.add('flare'); R.burst(px-40, py, 140, ['#ffd34d','#fff6c8','#ffffff','#ffe9a8','#9ad7ff'], 620, 1.8, 120); }
+    const bloom=document.createElement('i'); bloom.className='kkbloom'; host.appendChild(bloom);
+    after(skip?50:450, () => { bloom.classList.add('on'); after(500, () => { sc.classList.add('opening'); bloom.classList.remove('on'); bloom.classList.add('off');
+      R.fly({z:1.32, y:5}, skip?600:3400, ease.inOut, () => who()); }); });
+  }
+  function who(){ G.pose(4); G.say('Who is reading with you today?');
+    front.insertAdjacentHTML('beforeend', `<div class="kkwho" role="group" aria-label="Who is reading with you today?">${WHO.map(([w],i)=>`<button class="kkplaque ${i?'':'first'}" style="--i:${i}" data-w="${i}"><span>${esc(w)}</span></button>`).join('')}</div>`);
+    front.querySelectorAll('[data-w]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { if(b.disabled) return; snd('choose'); const [x,y]=center(b); R.burst(x,y,30,['#ffd34d','#fff'],260,.9);
+      front.querySelectorAll('.kkwho button').forEach(x=>x.disabled=true); b.classList.add('chosen'); R.fly({z:1.9, y:12}, 1100, ease.inOut);
+      after(650, () => { const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(450, () => o.onOpen(WHO[+b.dataset.w])); }); }); });
+    after(400, () => { const f = front.querySelector('[data-w]'); if(f) f.focus({preventScroll:true}); });
+  }
+}
+
+/* The courtyard. o: {rank (html), read: words on the golden door, line, onGo(where)} where = read|garden|library|treasury|map|grownups|boys */
+async function courtyard(o){
+  const {sc, front} = await mount('court', 'kk-courtyard', 'The courtyard', 'white'); const R=run;
+  R.cam.z=1.3; R.cam.y=-7; R.fly({z:1,y:0}, 2800, ease.out); snd('enter');
+  const NAME = {read:[o.read,'10 minutes'], garden:['Warm-up Garden','He plays alone'], library:['Library','Memory pictures'], treasury:['Treasury','His jewels'], map:['Map Room','His rooms']};
+  sc.insertAdjacentHTML('beforeend', `<i class="kkdoorlight" aria-hidden="true"></i>` + Object.entries(DOORS).map(([k,[l,t,w,h]],i)=>
+    `<button class="kkdoor ${k==='read'?'kkgold':''}" data-door="${k}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%;--i:${i}" aria-label="${esc(NAME[k][0])}">
+      <span class="kkhang"><b>${esc(NAME[k][0])}</b><small>${esc(NAME[k][1])}</small></span></button>`).join(''));
+  front.insertAdjacentHTML('beforeend', `<div class="kktop">${o.rank}<span class="grow"></span><button class="kkglass" data-door="boys">Readers</button><button class="kkglass" data-door="grownups">For grown-ups</button></div>
+    <nav class="kkdock" aria-label="Doors">${['read','garden','library','treasury','map'].map((k,i)=>`<button class="kkplaque ${k==='read'?'first main':''}" style="--i:${i}" data-door="${k}"><span>${esc(NAME[k][0])}</span><small>${esc(NAME[k][1])}</small></button>`).join('')}</nav>`);
+  guide(front, 1, o.line, 'court');
+  host.querySelectorAll('[data-door]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { const d=b.dataset.door; if(host.dataset.going) return;
+    if(d==='boys'||d==='grownups'){ snd('tap'); close(); return o.onGo(d); }
+    host.dataset.going='1'; snd(d==='read'?'enter':'choose'); const door=sc.querySelector(`.kkdoor[data-door="${d}"]`), [l,t,w,h]=DOORS[d];
+    if(door){ const [x,y]=center(door); R.burst(x,y,60,['#ffd34d','#fff6c8','#fff'],380,1.2); door.classList.add('chosen'); }
+    // the camera flies to that door, then through the light
+    R.fly({z:2.4, x:(50-(l+w/2))*1.4, y:(50-(t+h/2))*1.4}, still()?10:1200, ease.inOut);
+    after(800, () => { const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(420, () => { close(); o.onGo(d); }); }); }); });
 }
 
 /* The Warm-up Garden: games he plays alone. They never count as his reading. */
-function garden(o){
-  const sc = mount('garden', 'kk-warmup-garden');
-  host.insertAdjacentHTML('beforeend', `<div class="kkhud">${general(2,'small')}${say('Warm up your eyes! These games are just for you.')}</div>
-    <nav class="kkdock" aria-label="Games"><button data-g="catch"><b>Catch the letter</b></button><button data-g="build"><b>Build the word</b></button><button data-g="pegs"><b>Which picture?</b></button><button data-g="court"><b>Back to the courtyard</b></button></nav>`);
-  host.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { snd('sfx-pop-1', .5); close(); o.onGo(b.dataset.g); });
+async function garden(o){
+  const {front} = await mount('garden', 'kk-warmup-garden', 'The Warm-up Garden', 'white'); const R=run;
+  R.cam.z=1.25; R.cam.x=-5; R.fly({z:1,x:0}, 2600, ease.out); snd('enter');
+  guide(front, 2, 'Warm up your eyes! These games are just for you.');
+  front.insertAdjacentHTML('beforeend', `<nav class="kkdock always" aria-label="Games">${[['catch','Catch the letter'],['build','Build the word'],['pegs','Which picture?'],['court','Back to the courtyard']].map(([g,t],i)=>
+    `<button class="kkplaque ${g==='court'?'quiet':''}" style="--i:${i}" data-g="${g}"><span>${t}</span></button>`).join('')}</nav>`);
+  front.querySelectorAll('[data-g]').forEach(b => { b.onpointerenter = () => snd('hover'); tap(b, () => { if(host.dataset.going) return; host.dataset.going='1'; snd('choose');
+    const v=document.createElement('i'); v.className='kkveil white'; host.appendChild(v); after(380, () => { close(); o.onGo(b.dataset.g); }); }); });
 }
 
 root.KriahGate = {gate, courtyard, garden, close, WHO};

@@ -288,59 +288,118 @@ ul.flags li{margin:6px 0}
 .pegart.photo .veil{fill:#fffdf6;opacity:calc(1 - var(--fade,1));transition:opacity .6s}
 .pegart.photo .glyph.ghost{fill:#14213a;opacity:calc(1 - var(--fade,1));transition:opacity .6s}
 .pegcard .pegpic{width:fit-content;max-width:100%;margin:0 auto}
-/* ---- the Royal Gate and the courtyard (gate.js) ---- */
+/* ---- the Royal Gate and the courtyard (gate.js; FRONT-DOOR-AUDIT.md) ---- */
 body.inkk{overflow:hidden}
-.kkstage{position:fixed;inset:0;z-index:50;background:#0b1e3d;overflow:hidden;color:#fff}
+.kkstage{position:fixed;inset:0;z-index:50;background:#050b18;overflow:hidden;color:#fff;font-family:Nunito,system-ui,sans-serif}
 .kkbox{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%)}
-.kkscene{position:absolute;inset:0;background-size:100% 100%;transition:transform 2.4s cubic-bezier(.5,0,.3,1)}
-.kkscene .kkopen{position:absolute;inset:0;background-size:100% 100%;opacity:0;transition:opacity 1.2s ease .3s}
-.kkscene.opening .kkopen{opacity:1}
-.kkscene.gate.opening{transform:scale(1.18) translateY(3%)}
-.kkscene.court.enter{transform:scale(1.6) translateY(12%);transition-duration:.8s}
-.kkjewel{position:absolute;width:6.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font:700 clamp(18px,3.2vw,54px)/1 'Noto Serif Hebrew',serif;color:#7a4a00}
-.kkjewel.on{background:radial-gradient(circle,#fff8d0 0,#ffd34d 55%,#f5b70000 72%);box-shadow:0 0 40px 14px #ffe58a;animation:kkglow 1.6s ease-in-out infinite alternate}
-.kkscene.opening .kkjewel{opacity:0;transition:opacity .6s}
-@keyframes kkglow{to{box-shadow:0 0 60px 24px #fff1b0}}
-.kkyanky{position:absolute;left:50%;bottom:-2%;height:62%;aspect-ratio:137.5/619;background:url(art/kk-yanky-cut.webp) 0 0/800% 100% no-repeat;transform:translateX(-50%);opacity:0}
-.kkscene.opening .kkyanky{opacity:1;animation:kkwalk .7s steps(8) infinite,kkup 2.4s ease-in forwards}
+.kkscene{position:absolute;inset:0;background-size:100% 100%;transform-origin:50% 42%;will-change:transform}
+.kkfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.kkfront{position:absolute;inset:0;z-index:3;pointer-events:none;will-change:transform}.kkfront>*{pointer-events:auto}
+.kkfront .kkguide{pointer-events:none}
+.kkveil{position:absolute;inset:0;z-index:20;pointer-events:none;background:#050b18;opacity:0;animation:kkin .45s ease forwards}
+.kkveil.white{background:radial-gradient(circle at 50% 45%,#fff 0,#fff8dc 55%,#ffe9a8)}
+.kkveil.start{animation:none;opacity:1;transition:opacity 1.2s cubic-bezier(.4,0,.2,1)}.kkveil.start.gone{opacity:0}
+@keyframes kkin{to{opacity:1}}
+/* light rays from the sun and from the golden door */
+.kkrays{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.55;--sx:9%;--sy:3%;
+ background:repeating-conic-gradient(from 95deg at var(--sx) var(--sy),#fff4c000 0deg,#fff4c060 3deg,#fff4c000 7deg,#fff4c000 11deg);
+ -webkit-mask:radial-gradient(circle at var(--sx) var(--sy),#000 0,#0008 30%,transparent 62%);mask:radial-gradient(circle at var(--sx) var(--sy),#000 0,#0008 30%,transparent 62%);
+ transform-origin:var(--sx) var(--sy);animation:kkrays 14s ease-in-out infinite alternate}
+.kkscene.court .kkrays{--sx:18%;--sy:4%}.kkscene.garden .kkrays{--sx:30%;--sy:0%;opacity:.4}
+@keyframes kkrays{from{transform:rotate(-2deg);opacity:.35}to{transform:rotate(3deg);opacity:.65}}
+/* the gate: four jewels, the open gate under a flood of light, Yanky walking in */
+.kkjewel{position:absolute;width:6.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;z-index:1}
+.kkjewel b{font:700 3.3em/1 'Noto Serif Hebrew',serif;color:#6b3d00;opacity:0}
+.kkjewel.on{background:radial-gradient(circle,#fffbe6 0,#ffd34d 52%,#f5b70000 72%);animation:kkignite .8s cubic-bezier(.2,1.6,.4,1) both,kkglow 2s ease-in-out .8s infinite alternate}
+.kkjewel.on b{opacity:1;transition:opacity .4s .2s}
+.kkjewel.on::after{content:"";position:absolute;inset:0;border-radius:50%;border:.35em solid #fff6c8;animation:kkring .9s ease-out forwards}
+@keyframes kkignite{0%{transform:translate(-50%,-50%) scale(.2);filter:brightness(3)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes kkglow{from{box-shadow:0 0 2em .6em #ffe58acc}to{box-shadow:0 0 3.6em 1.4em #fff1b0}}
+@keyframes kkring{from{transform:scale(.6);opacity:1}to{transform:scale(3.2);opacity:0}}
+.kkscene.flare .kkjewel.on{filter:brightness(1.8)}
+.kkopen{position:absolute;inset:0;background-size:100% 100%;opacity:0;transition:opacity .9s ease}
+.kkscene.opening .kkopen{opacity:1}.kkscene.opening .kkjewel{opacity:0;transition:opacity .5s}
+.kkbloom{position:absolute;inset:0;z-index:10;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 30%,#fff 0,#fff9e0 35%,#ffe9a8cc 60%,#ffe9a800 90%);transition:opacity .45s ease-in}
+.kkbloom.on{opacity:1}.kkbloom.off{opacity:0;transition:opacity 1.6s ease-out}
+.kkyanky{position:absolute;left:50%;bottom:-4%;height:60%;aspect-ratio:137.5/619;background:url(art/kk-yanky-cut.webp) 0 0/800% 100% no-repeat;transform:translateX(-50%);opacity:0;filter:drop-shadow(0 1em 1.4em #0007)}
+.kkscene.opening .kkyanky{animation:kkwalk .75s steps(8) infinite,kkup 3.6s cubic-bezier(.4,.1,.6,1) .3s forwards}
 @keyframes kkwalk{to{background-position-x:114.29%}}
-@keyframes kkup{from{bottom:-2%;height:62%}to{bottom:28%;height:26%;opacity:.2}}
-.kkgen{height:min(54vh,520px);aspect-ratio:183/619;background:url(art/kk-general-cut.webp) 0 0/600% 100% no-repeat;background-position-x:calc(var(--p) * 20%);flex:none;filter:drop-shadow(0 10px 18px #0008)}
-.kkgen.small{height:min(40vh,380px)}
-.kkhud{position:absolute;left:1.5vw;bottom:0;display:flex;align-items:flex-start;gap:6px;max-width:min(560px,60vw);pointer-events:none}
-.kksay{margin:8vh 0 0;background:#fffdf6;color:#1b2440;font:800 clamp(18px,2.1vw,26px)/1.3 Nunito,system-ui,sans-serif;padding:14px 18px;border-radius:20px 20px 20px 4px;box-shadow:0 10px 30px #0007;border:3px solid var(--gold);animation:kkpop .35s ease-out}
-@keyframes kkpop{from{transform:scale(.8);opacity:0}}
-.kkcoins{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);display:flex;gap:clamp(10px,2vw,26px)}
-.kkcoin{width:clamp(78px,9vw,128px);aspect-ratio:1;padding:0;border-radius:50%;border:5px solid #ffd34d;background:radial-gradient(circle at 35% 30%,#fff4b8,#f5b700 60%,#b87a00);box-shadow:0 8px 22px #000a,inset 0 0 0 4px #fff5;position:relative;overflow:hidden;animation:kkbob 2.2s ease-in-out infinite alternate}
-.kkcoin:nth-child(2){animation-delay:.4s}.kkcoin:nth-child(3){animation-delay:.8s}.kkcoin:nth-child(4){animation-delay:1.2s}
-.kkcoin img{position:absolute;inset:12%;width:76%;height:76%;object-fit:cover;border-radius:50%;opacity:.5}
-.kkcoin .kkl{position:relative;font:700 clamp(36px,4.4vw,64px)/1 'Noto Serif Hebrew',serif;color:#3a2200;text-shadow:0 0 10px #fff,0 0 4px #fff}
-.kkcoin.spent{visibility:hidden}
-.kkfly{position:fixed;z-index:60;margin:0;animation:none;transition:transform .6s cubic-bezier(.4,-.3,.4,1);transform-origin:center}
-@keyframes kkbob{to{transform:translateY(-10px)}}
-.kkhelp{position:absolute;left:50%;bottom:2vh;transform:translateX(-50%);margin:0;background:#0b1e3dcc;padding:6px 14px;border-radius:12px;font-weight:700;white-space:nowrap}
-.kkskip{position:absolute;right:12px;top:12px;min-height:40px;font-size:14px;background:#0b1e3d99;color:#fff;border-color:#ffffff55}
-.kkwho{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:12px;width:min(640px,94vw);animation:kkpop .4s ease-out}
-.kkwho button{min-height:62px;font-size:20px;box-shadow:0 8px 20px #0008}
-.kkstage button.gold,.kkwho .gold{background:var(--gold);color:#241500;border-color:#fff3b0}
-.kktop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(#0b1e3dcc,#0b1e3d00)}
-.kktop .grow{flex:1}.kktop button{min-height:40px;font-size:14px;background:#0b1e3d99;color:#fff;border-color:#ffffff66}
-.kkdoor{position:absolute;padding:0;min-height:0;border:0;background:transparent;border-radius:46% 46% 6px 6px/30% 30% 6px 6px;cursor:pointer}
-.kkdoor:hover{box-shadow:0 0 30px 8px #fff3b0aa}.kkdoor.kkgold{animation:kkdoor 1.8s ease-in-out infinite alternate}
-@keyframes kkdoor{from{box-shadow:0 0 10px 2px #ffe58a66}to{box-shadow:0 0 50px 16px #ffe58acc}}
-.kkdock{position:absolute;left:50%;bottom:2vh;transform:translateX(-50%);display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;justify-content:center;width:min(1000px,96vw)}
-.kkdock button{display:flex;flex-direction:column;align-items:center;min-width:130px;padding:8px 14px;background:#fffdf6;color:#1b2440;border:3px solid #d9c27a;box-shadow:0 8px 22px #0009}
-.kkdock button small{font-weight:600;color:#5b6880;font-size:13px}
-.kkdock .kkmain{min-width:230px;min-height:84px;font-size:22px;order:0}.kkdock .gold small{color:#5a3d00}
-.kkhud.court{left:.5vw}
-.kkscene.garden{background-position:center}
-@media (max-width:760px){
- .kkhud{max-width:96vw}.kkgen{height:30vh}.kkgen.small{height:24vh}.kksay{margin-top:2vh;font-size:17px}
- .kkhud{top:8px;bottom:auto}.kkhud.court{top:52px}
- .kkdock button{min-width:42vw;flex:1 1 42vw}.kkdock .kkmain{order:-1;flex-basis:90vw}
- .kkwho{grid-template-columns:repeat(2,1fr)}.kkhelp{white-space:normal;text-align:center;width:90vw}
- .kktop .rank small,.kktop .rank .pips{display:none}.kktop button{padding:4px 10px;font-size:13px;white-space:nowrap}
- .kkhud:not(.court){top:58px}.kkskip{right:8px;top:8px}}
-@media (prefers-reduced-motion:reduce){.kkstage *{animation:none!important;transition:none!important}}
+@keyframes kkup{0%{bottom:-4%;height:60%;opacity:0}12%{opacity:1}100%{bottom:31%;height:22%;opacity:.9}}
+/* the General and his scroll */
+.kkguide{position:absolute;left:1.5vw;bottom:0;display:flex;align-items:flex-start;gap:4px;max-width:min(600px,62vw);opacity:0;transform:translateX(-60px);transition:opacity 1s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.kkguide.in{opacity:1;transform:none}
+.kkgen-wrap{position:relative;height:min(56vh,540px);aspect-ratio:183/619;flex:none}
+.kkgen{position:absolute;inset:0;background:url(art/kk-general-cut.webp) 0 0/600% 100% no-repeat;background-position-x:calc(var(--p) * 20%);opacity:0;transition:opacity .22s ease;
+ transform-origin:50% 100%;animation:kkbreathe 3.8s ease-in-out infinite;filter:drop-shadow(0 14px 22px #000a)}
+.kkgen.on{opacity:1}
+.kkguide.court{top:54px;bottom:auto}.kkguide.court .kkgen-wrap{height:min(34vh,300px)}.kkguide.court .kkscroll{margin-top:3vh}
+@keyframes kkbreathe{50%{transform:scale(1.006,1.014)}}
+.kkscroll{position:relative;margin-top:7vh;background:linear-gradient(170deg,#fffdf4,#f7ead0);color:#3a2a10;border:2px solid #d9b45a;border-radius:18px;padding:14px 20px;box-shadow:0 16px 40px #000a,inset 0 0 0 4px #fff8;opacity:0}
+.kkscroll::before{content:"";position:absolute;left:-12px;top:26px;border:12px solid transparent;border-right-color:#d9b45a;border-left:0}
+.kkscroll.pop{opacity:1;animation:kkscroll .55s cubic-bezier(.2,1.4,.4,1)}
+.kkscroll p{margin:0;font:800 clamp(18px,2vw,27px)/1.35 Nunito,system-ui,sans-serif}
+.kkscroll p span{display:inline-block;animation:kkword .4s cubic-bezier(.2,1.2,.4,1) backwards}
+@keyframes kkscroll{from{transform:scale(.8) translateY(10px);opacity:0}}
+@keyframes kkword{from{opacity:0;transform:translateY(8px)}}
+/* gold coins */
+.kkcoins{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);display:flex;flex-direction:row-reverse;gap:clamp(12px,2.2vw,30px);perspective:900px;transition:opacity .6s,transform .6s}
+.kkcoin{position:relative;width:clamp(84px,9.6vw,134px);aspect-ratio:1;padding:0;min-height:0;border:0;background:none;border-radius:50%;cursor:pointer;animation:kkrise 1s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(1.3s + var(--i) * .16s);transition:transform .3s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+.kkcoin:hover{transform:translateY(-6px) scale(1.08)}.kkcoin:active{transform:scale(.94)}
+.kkcoin .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;overflow:hidden;border:5px solid #ffd34d;
+ background:radial-gradient(circle at 35% 28%,#fff6c0,#f5b700 58%,#a86d00);box-shadow:0 12px 26px #000b,inset 0 0 0 4px #fff6,inset 0 -6px 12px #8a5a0088;
+ animation:kkfloat 3.4s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.85s)}
+.kkcoin:hover .face{box-shadow:0 0 34px 10px #ffe58a,0 12px 26px #000b,inset 0 0 0 4px #fff8}
+.kkcoin img{position:absolute;inset:13%;width:74%;height:74%;object-fit:cover;border-radius:50%;opacity:.45}
+.kkcoin .kkl{position:relative;font:700 clamp(38px,4.6vw,66px)/1 'Noto Serif Hebrew',serif;color:#3a2200;text-shadow:0 0 12px #fff,0 0 4px #fff}
+.kkcoin .glint{position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 38%,#fffd 50%,transparent 62%) 0 0/260% 100%;mix-blend-mode:overlay;animation:kkglint 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * .6s)}
+.kkcoin.spent{opacity:0;pointer-events:none}
+.kkfly{position:fixed;z-index:15;margin:0;animation:none;pointer-events:none;transform-style:preserve-3d}.kkfly .face{animation:none}
+@keyframes kkrise{from{opacity:0;transform:translateY(60px) scale(.6)}}
+@keyframes kkfloat{from{transform:translateY(0) rotateY(-14deg)}to{transform:translateY(-12px) rotateY(14deg)}}
+@keyframes kkglint{0%,55%{background-position:120% 0}85%,100%{background-position:-60% 0}}
+.away{opacity:0!important;transform:translateX(-50%) translateY(30px)!important;pointer-events:none}
+.kkhelp{position:absolute;left:50%;bottom:2.2vh;transform:translateX(-50%);margin:0;padding:6px 8px 6px 16px;border-radius:999px;font-weight:700;white-space:nowrap;
+ background:#0b1e3d99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #ffffff33;animation:kkrise .8s 2s backwards;transition:opacity .6s}
+.kkskip{min-height:32px;font-size:13px;padding:4px 12px;margin-left:8px;background:transparent;color:#dbe6ff;border:1px solid #ffffff44;border-radius:999px}
+.kksnd{position:absolute;right:12px;top:10px;z-index:12;width:44px;min-height:44px;padding:0;border-radius:50%;font-size:18px;background:#ffffff1c;border:1px solid #ffffff44;color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+/* plaques: who is reading, the doors on a phone, the garden games */
+.kkplaque{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:60px;padding:10px 18px;border-radius:16px;cursor:pointer;
+ background:linear-gradient(180deg,#24478f,#10275a);color:#fff4d0;border:2px solid #e9c46a;box-shadow:0 12px 30px #000a,inset 0 0 0 1px #ffffff30,inset 0 10px 18px #ffffff14;
+ font:800 19px/1.2 Nunito,system-ui,sans-serif;animation:kkrise .8s cubic-bezier(.2,1.3,.4,1) backwards;animation-delay:calc(.35s + var(--i) * .09s);transition:transform .3s cubic-bezier(.2,1.4,.4,1),box-shadow .3s}
+.kkplaque small{font-weight:600;font-size:13px;color:#cdd9f5}
+.kkplaque:hover{transform:translateY(-5px);box-shadow:0 0 30px 6px #ffe58a88,0 16px 34px #000a}
+.kkplaque.first{background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);color:#2a1a00;border-color:#fff3b0}.kkplaque.first small{color:#5a3d00}
+.kkplaque.quiet{background:#ffffff1c;border-color:#ffffff55;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.kkplaque.chosen{transform:scale(1.12);box-shadow:0 0 50px 16px #fff1b0}
+.kkwho{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,minmax(160px,1fr));gap:14px;width:min(660px,94vw)}
+/* the courtyard: doors with their plaques hanging on them */
+.kkdoor{position:absolute;padding:0;min-height:0;border:0;background:transparent;border-radius:46% 46% 4px 4px/28% 28% 4px 4px;cursor:pointer;font-size:inherit}
+.kkdoor::before{content:"";position:absolute;inset:-6%;border-radius:inherit;background:radial-gradient(ellipse at 50% 60%,#fff3b0aa,#ffd34d33 50%,transparent 72%);opacity:0;transition:opacity .4s;mix-blend-mode:screen}
+.kkdoor:hover::before,.kkdoor:focus-visible::before,.kkdoor.chosen::before{opacity:1}
+.kkdoorlight{position:absolute;left:38%;top:8%;width:24%;height:56%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 55%,#fff6c8aa,#ffd34d44 40%,transparent 70%);animation:kkpulse 3.2s ease-in-out infinite alternate}
+@keyframes kkpulse{from{opacity:.45}to{opacity:1}}
+.kkhang{position:absolute;left:50%;top:calc(100% + .7em);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;padding:.45em 1em;border-radius:.8em;
+ background:linear-gradient(180deg,#fffdf4,#f3e2bd);color:#2c2010;border:.15em solid #d9b45a;box-shadow:0 .8em 1.6em #0009;font:800 1.25em/1.15 Nunito,system-ui,sans-serif;
+ transform-origin:50% -1em;animation:kkhang 1s cubic-bezier(.2,1.4,.4,1) backwards,kkswing 4s ease-in-out infinite;animation-delay:calc(1.4s + var(--i) * .14s),calc(var(--i) * -.9s)}
+.kkhang::before{content:"";position:absolute;left:50%;top:-.75em;height:.75em;border-left:.1em solid #d9b45a}
+.kkhang small{font-weight:600;font-size:.62em;color:#6a5734}
+.kkgold .kkhang{top:auto;bottom:-3.2em;font-size:2.2em;background:linear-gradient(180deg,#ffe48f,#f5b700 60%,#d89600);color:#2a1a00;border-color:#fff3b0;box-shadow:0 0 1.2em .3em #ffe58a99,0 .6em 1.4em #0009}
+.kkgold .kkhang::before{display:none}.kkgold .kkhang small{color:#5a3d00}
+@keyframes kkhang{from{opacity:0;transform:translateX(-50%) translateY(-1.2em) scale(.7)}}
+@keyframes kkswing{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
+.kkdock{position:absolute;left:50%;bottom:2.4vh;transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(1000px,96vw)}
+.kkdock .main{min-width:240px;min-height:76px;font-size:22px}
+.kktop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:10px 66px 10px 14px;background:linear-gradient(#050b18aa,#050b1800);animation:kkin .8s 1s backwards}
+.kktop .grow{flex:1}
+.kkglass{min-height:38px;font-size:14px;padding:6px 14px;border-radius:999px;background:#ffffff1c;color:#fff;border:1px solid #ffffff44;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (min-aspect-ratio:8/5){.kkdock:not(.always){display:none}}
+@media (max-aspect-ratio:8/5){.kkhang{display:none}.kkdoorlight{display:none}}
 @media (max-aspect-ratio:3/4){.kkbox{top:0;transform:translateX(-50%);height:74vh;width:131.6vh}
- .kkstage{background:linear-gradient(#0b1e3d 60%,#071327)}.kkbox::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#0b1e3d00,#0b1e3d)}}
+ .kkstage{background:#050b18}.kkscene{transform-origin:50% 22%;-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
+ .kkguide:not(.court){top:auto;bottom:24vh}}
+@media (max-width:760px){
+ .kkguide{top:56px;bottom:auto;max-width:96vw}.kkgen-wrap{height:27vh}.kkscroll{margin-top:2vh;padding:10px 14px}.kkscroll p{font-size:16px}
+ .kkwho{grid-template-columns:repeat(2,1fr)}.kkhelp{white-space:normal;text-align:center;width:92vw;border-radius:16px}
+ .kkdock .kkplaque{flex:1 1 42vw}.kkdock .main{flex-basis:90vw}
+ .kktop .rank small,.kktop .rank .pips{display:none}.kktop .kkglass{padding:4px 10px;font-size:13px;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.kkstage *,.kkstage *::before,.kkstage *::after{animation:none!important;transition:none!important}.kkrays{display:none}}
