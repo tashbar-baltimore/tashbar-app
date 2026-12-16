@@ -135,14 +135,6 @@ WSU({
 [
 "one",
 "I have one hat."
-],
-[
-"or",
-"Is it a cat or a dog?"
-],
-[
-"see",
-"I see a bird."
 ]
 ],
 "sortSay": "Sort by the vowel sound.",
@@ -153,8 +145,16 @@ WSU({
 "pic": "/pics/ws-u02-lamb.webp",
 "alt": "Chaim washes a happy lamb in a tub",
 "pair": [
-{"text": "Chaim has a <b>pet</b>.", "pic": "/pics/ws-w-lamb.webp", "alt": "A white lamb"},
-{"text": "He gets a bath in a <b>tub</b>.", "pic": "/pics/ws-w-tub.webp", "alt": "A round metal washtub"}
+{
+"text": "Chaim has a <b>pet</b>.",
+"pic": "/pics/ws-w-lamb.webp",
+"alt": "A white lamb"
+},
+{
+"text": "He gets a bath in a <b>tub</b>.",
+"pic": "/pics/ws-w-tub.webp",
+"alt": "A round metal washtub"
+}
 ],
 "point": "<b>Pet</b> has short e. <b>Tub</b> has short u."
 },

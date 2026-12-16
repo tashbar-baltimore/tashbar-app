@@ -132,10 +132,6 @@ WSU({
 "Look at the bird."
 ],
 [
-"yes",
-"Yes, I can."
-],
-[
 "their",
 "This is their house."
 ]
@@ -148,8 +144,16 @@ WSU({
 "pic": "/pics/ws-u07-mule.webp",
 "alt": "Long ago, a sock maker loads a big sack on his mule",
 "pair": [
-{"text": "A <b>cub</b> naps.", "pic": "/pics/ws-w-cub.webp", "alt": "A little bear cub sitting"},
-{"text": "The <b>mule</b> has a big bag.", "pic": "/pics/ws-w-mule.webp", "alt": "A grey mule with long ears"}
+{
+"text": "A <b>cub</b> naps.",
+"pic": "/pics/ws-w-cub.webp",
+"alt": "A little bear cub sitting"
+},
+{
+"text": "The <b>mule</b> has a big bag.",
+"pic": "/pics/ws-w-mule.webp",
+"alt": "A grey mule with long ears"
+}
 ],
 "point": "<b>Cub</b> has short u. <b>Mule</b> has long u. The e at the end makes the u long."
 },

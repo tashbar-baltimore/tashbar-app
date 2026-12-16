@@ -131,20 +131,7 @@ WSU({
 "We ate steak and rice."
 ]
 ],
-"heart": [
-[
-"begin",
-"Let us begin."
-],
-[
-"those",
-"I like those."
-],
-[
-"apart",
-"Pull them apart."
-]
-],
+"heart": [],
 "sortSay": "Sort by how long i is spelled.",
 "sortHint": "Look for igh, y, or i and ie.",
 "hook": {
@@ -153,8 +140,16 @@ WSU({
 "pic": "/pics/ws-u12-hike.webp",
 "alt": "Avi ties his boots while Chaim points at the mountains",
 "pair": [
-{"text": "The <b>light</b> is on.", "pic": "/pics/ws-w-light.webp", "alt": "A glowing table lamp"},
-{"text": "You may see a <b>wild</b> fox.", "pic": "/pics/ws-w-fox.webp", "alt": "A red fox standing"}
+{
+"text": "The <b>light</b> is on.",
+"pic": "/pics/ws-w-light.webp",
+"alt": "A glowing table lamp"
+},
+{
+"text": "You may see a <b>wild</b> fox.",
+"pic": "/pics/ws-w-fox.webp",
+"alt": "A red fox standing"
+}
 ],
 "point": "<b>Light</b> has igh. <b>Wild</b> has just i. Both say long i."
 },
@@ -237,7 +232,7 @@ WSU({
 }
 ],
 "right": 0,
-"why": "In a short word, <b>y</b> at the end says long i: <b>dry</b>, <b>my</b>.",
+"why": "After a consonant, <b>y</b> at the end of a short word often says long i: <b>dry</b>, <b>my</b>.",
 "pay": "Dovid used y at the end!",
 "hint": "Which letter says long i at the end?"
 },
