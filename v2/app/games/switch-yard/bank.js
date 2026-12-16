@@ -911,6 +911,28 @@ var SW_NEW = {
     ['Eli has new _.', 'boots', 'Boots means more than one boot. No mark.', 'boot\'s'],
     ['The _ are in the sink.', 'cups', 'Cups means more than one cup. No mark.', 'cup\'s']
   ],
+  PL4: [   /* GRAM.L04.08 spell plurals: -s, -es, -ies, -ves (grammar/g4-8). 5 cars per track; vowel + y and f-words that keep f go to -s, so the last letter never gives it away alone. */
+    ['We went on a long *trip*.', '-s', 'trip: most nouns just add -s. trips.'],
+    ['He lost his *toy*.', '-s', 'toy ends in o + y. A vowel before y: just add -s. toys.'],
+    ['The *monkey* ate a banana.', '-s', 'monkey ends in e + y. A vowel before y: just add -s. monkeys.'],
+    ['It was a sunny *day*.', '-s', 'day ends in a + y. A vowel before y: just add -s. days.'],
+    ['Hold on to the *cliff*.', '-s', 'cliff ends in ff. It keeps the f: just add -s. cliffs.'],
+    ['Put it in the *box*.', '-es', 'box ends in x. Add -es: boxes.'],
+    ['Eat your *lunch*.', '-es', 'lunch ends in ch. Add -es: lunches.'],
+    ['Pass me the *brush*.', '-es', 'brush ends in sh. Add -es: brushes.'],
+    ['The *bus* is here.', '-es', 'bus ends in s. Add -es: buses.'],
+    ['He picked a *peach*.', '-es', 'peach ends in ch. Add -es: peaches.'],
+    ['The *baby* is asleep.', '-ies', 'baby ends in b + y. A consonant before y: change y to i, add -es. babies.'],
+    ['Read me a *story*.', '-ies', 'story ends in r + y. Change y to i, add -es: stories.'],
+    ['We picked a *berry*.', '-ies', 'berry ends in r + y. Change y to i, add -es: berries.'],
+    ['The *puppy* barked.', '-ies', 'puppy ends in p + y. Change y to i, add -es: puppies.'],
+    ['They live in a big *city*.', '-ies', 'city ends in t + y. Change y to i, add -es: cities.'],
+    ['A *leaf* fell down.', '-ves', 'leaf ends in f. Change f to v, add -es: leaves.'],
+    ['Use the sharp *knife*.', '-ves', 'knife ends in fe. Change f to v, add -s: knives.'],
+    ['The *wolf* howled.', '-ves', 'wolf ends in f. Change f to v, add -es: wolves.'],
+    ['Put the book on the *shelf*.', '-ves', 'shelf ends in f. Change f to v, add -es: shelves.'],
+    ['Cut the bread in *half*.', '-ves', 'half ends in f. Change f to v, add -es: halves.']
+  ],
   K4: [   /* GRAM.L04.01 the four kinds of sentences (grammar/g4-1). No end mark on the car (MISTAKES 32); exclamations use What a / How (the lesson's words), commands are calm. */
     ['The trail goes up the hill', 'Statement', 'It tells something. It ends with a period.'],
     ['I wonder where the cabin is', 'Statement', 'It tells what he wonders. It does not ask. A period.'],
@@ -1039,7 +1061,7 @@ var SW_LEVELS = [
   {id: "N2", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 1", also: ["GRAM.L02.07"]},
   {id: "N3", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 2"},
   {id: "N4", ch: "p1", op: "find", skill: "LANG.GRAM.L01.02", name: "Action Words 3", also: ["GRAM.L02.13", "GRAM.L03.23"]},
-  {id: "P1", ch: "p1", op: "num", skill: "LANG.GRAM.L02.01", name: "One or Many", also: ["GRAM.L03.14", "GRAM.L04.08", "GRAM.L05.12"]},
+  {id: "P1", ch: "p1", op: "num", skill: "LANG.GRAM.L02.01", name: "One or Many", also: ["GRAM.L03.14", "GRAM.L05.12"]},
   {id: "D1", ch: "p2", op: "pos3", skill: "LANG.GRAM.L02.02", name: "Describing Words 1", also: ["GRAM.L02.25"]},
   {id: "D2", ch: "p2", op: "pos3", skill: "LANG.GRAM.L02.02", name: "Describing Words 2", also: ["GRAM.L03.47", "GRAM.L04.24", "GRAM.L05.42"]},
   {id: "T1", ch: "p2", op: "time", skill: "LANG.GRAM.L02.03", name: "Then and Now", also: ["GRAM.L02.15"]},
@@ -1062,7 +1084,8 @@ var SW_LEVELS = [
   {id: "SS4", ch: "q4", op: "find", skill: "GRAM.L04.02", name: "The Simple Subject"},
   {id: "CP4", ch: "q4", op: "cps", skill: "GRAM.L04.03", name: "Two Subjects or Two Verbs?"},
   {id: "CS4", ch: "q4", op: "cmps", skill: "GRAM.L04.04", name: "Compound Sentences"},
-  {id: "CX4", ch: "q4", op: "cxc", skill: "GRAM.L04.05", name: "Compound or Complex"}
+  {id: "CX4", ch: "q4", op: "cxc", skill: "GRAM.L04.05", name: "Compound or Complex"},
+  {id: "PL4", ch: "q4", op: "plur4", skill: "GRAM.L04.08", name: "Spell the Plural"}
 ];
 var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Noun Line"},{id: "p1",name: "The Morning Line"},{id: "p2",name: "The Market Line"},{id: "p3",name: "The Freight Line"},{id: "p4",name: "The Junction"},{id: "p5",name: "The Clock Line"},{id: "q4",name: "The Night Express"}];
 (function () {
@@ -1072,14 +1095,14 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
     join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
-    kind4: ['Statement', 'Question', 'Command', 'Exclamation'], cps: ['Compound subject', 'Compound predicate', 'Not compound'], cmps: ['Compound sentence', 'Not compound'], cxc: ['Compound', 'Complex'] };
+    kind4: ['Statement', 'Question', 'Command', 'Exclamation'], cps: ['Compound subject', 'Compound predicate', 'Not compound'], cmps: ['Compound sentence', 'Not compound'], cxc: ['Compound', 'Complex'], plur4: ['-s', '-es', '-ies', '-ves'] };
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
   var COL = { Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
-    'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
+    'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
     'Compound subject': '#2f6fd0', 'Compound predicate': '#e0662f', 'Not compound': '#8a8172', 'Compound sentence': '#7a5ad0', Compound: '#2f6fd0', Complex: '#2f9e57' };
   var PCOL = ['#2f6fd0', '#7a5ad0'];
   /* 1.0's reasons (src/GameSwitchUI.html on claude/work-game-G-E3-1), for the 1.0 items that carry no why of their own */
@@ -1120,7 +1143,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
-    kind4: 'What kind of sentence is it?', cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?' };
+    kind4: 'What kind of sentence is it?', cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
@@ -1148,6 +1171,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     kind4: ['Read the words. The end mark is missing.', 'Does it tell? Statement. Does it ask? Question.', 'Does it tell you to do something? Command. Strong feeling, like What a ... or How ...? Exclamation.'],
     cps: ['Find the verbs. Then ask who did them.', 'Two subjects that share one verb? Compound subject. One subject with two verbs? Compound predicate.', 'An and that joins two things, with one subject and one verb? Not compound.'],
     cmps: ['Read the whole car. The commas are left out.', 'Can you cut it into two sentences, each with its own subject and verb?', 'Yes? Compound sentence. No? Not compound.'],
+    plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
   var STEPS_LV = {
