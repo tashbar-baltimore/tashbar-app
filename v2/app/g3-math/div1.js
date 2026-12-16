@@ -33,9 +33,8 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Trip snacks', run: function (sc) {
-    PV.show(sc, STAGE.say('Lag Ba\'omer trip! Ezra packs the <em>snacks</em>.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="A boy shares a plate of cookies so each friend gets the same pile"><div class="side">' +
-      '<p>Ezra has 18 cookies.</p><p>Share among 3 boys, or 6?</p><p>Which gives you more?</p></div></div>');
+    PV.show(sc, STAGE.say('Share among <em>3</em>, or <em>6</em>?') + '<img src="' + PIC.scene + '" alt="A boy shares a plate of cookies so each friend gets the same pile" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
+      PV.pair([{ text: '18 cookies for <b>3</b> boys' }, { text: '18 cookies for <b>6</b> boys' }], 'Which way gives each boy more?', 'The question'));
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Trip snacks', run: function (sc) {

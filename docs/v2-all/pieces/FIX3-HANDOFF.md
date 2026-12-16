@@ -2,22 +2,48 @@
 
 Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
 
-## Done
-- Level 4 and Level 5 Word Study openings (g4-words ws1-26, ws28; g5-words ws1-28; 55 files): `hook.pair` (two examples, key word marked,
-  a library picture each where both have one) + `hook.point` (the rule, its own box) + a short label title. Old `lines` removed (unused once pair is set).
-  Every point checked against breaking words (no o-plural rule, "often" for tch, y-to-i only after a consonant, able/ible described, not promised).
-- `focus.py`: the opening check matched "repair" as "pair"; now it looks for `pair:` (g5 ws17 and two others were hidden).
+## Done (all pushed to claude/v2-all)
+1. **Word Study openings, Levels 4-5** (g4-words ws1-26, ws28; g5-words ws1-28; 55 units): `hook.pair` (two example sentences,
+   the key word marked, a library picture each where both have one) + `hook.point` (the rule, its own box) + a short label title.
+   Every point checked against breaking words: no o-plural rule (pianos), "often" for tch (much, rich), y to i only after a
+   consonant (play, played), able/ible described for the two words shown, not promised for all.
+2. **Word Study openings, Level 2 Units 1-6** (FIX1 had finished them): pair + point with word pictures; `decodable.py` still 0 READS
+   in Units 1-6 (the points avoid say, silent, read, letters, blue, fixed).
+3. **Grammar openings, Level 2** (g2-1..g2-15): pair + point, only the part that matters marked (the end mark, the -s, the repeated
+   words), every sentence 8 words or fewer. Levels 3-4 already had them (3L2, 3L3).
+4. **Math openings that compare two things** (g2 pv3; g3 frac3b, frac3d, pv10k, times5, div1; g4 pv5c): the two side by side and big,
+   "The question" in its own box (not the answer: the next screen asks it). New stage helper `PV.pair(items, point, tag)` in
+   `v2/app/stage/pv.js` (same look as hook.pair). The other math openings are one story problem each (nothing to set side by side).
+   Math teach screens (`worked()`): the model is the biggest thing and the point ends in its own green box: they meet the rule as they are.
+5. **Capitals** (every sentence starts with a capital): Level 4-5 Word Study (about 350 lines), grammar Levels 2-4 (about 130),
+   every "At home" line in every subject (66), Level 2 Word Study Units 1-6, math eq6 / times0. Letter patterns are never capitalized
+   (that would show a different spelling): "ea can say short e" became "The team ea can say short e"; "x, then es!" became
+   "It ends in x, so add es!"; spelling hints became "Spell it: r, ou, t, then silent e."
+   Left small on purpose: the capitals lesson's practice sentences (grammar g3-3, g4-7 `show: S(...)`), sound-box labels on a
+   teach screen ("<b>te</b>: long e again.": the letters as written), and bold quotes from a sentence in grammar ("What did he do? <b>hung the chain</b>").
+6. **focus.py** (the check): reads JS strings with a scanner (escaped quotes broke the old pattern, so it missed many and flagged
+   pieces), skips header comments, comments, the end of a joined string (n + ' is bigger.'), sentences he fixes, sound-box labels;
+   `pair` no longer matches "repair". Now: 47 small letters (all in Level 2 Units 7-15 and one false flag in g3 est2) and 9 openings (Level 2 Units 7-15).
 
-## Owners told
-- 1L2 (g4-words, g5-words): only the `hook:` block changed in each file; nothing else touched.
+## Owners told (only these parts of their files changed)
+- 1L2 (g4-words, g5-words): `hook:` blocks and capitals. 1L / FIX1 (g2-words ws1-6): `hook` and capitals.
+- 3L (grammar g2-*): hook pair/point, capitals. 3L2 / 3L3: capitals only (g3-2, g3-13, g3-15, g4-12).
+- 2L (g2-g5 math): 7 openings, home lines, eq6, times0. 2L0 (g1-math): home lines. BLEND (stage): `PV.pair` added, nothing else.
 
 ## Next (exact)
-1. Wait for the play run of the 55 (Done at 1366 and 390), then ask review FIX3-A in LANES.
-2. Level 2 Word Study openings (g2-words ws1-15): after FIX1 finishes each unit (FIX1 rewrites the same lines for rule 11); use only words taught by that unit.
-3. Small first letters (focus.py): Word Study teach `end:` lines and `oops` choices in g4/g5 ("root has two t's" -> "Root has two t's"); grammar; math (many math flags are string pieces joined with numbers: check by eye).
-4. Math, grammar teaching screens that compare: `.hpair` / `.hpoint`.
+1. Play run of the 55 Level 4-5 units (Done at 1366 and 390): result into this file, then review FIX3-A in LANES (asked).
+2. Level 2 Word Study Units 7-15: openings (pair + point) and capitals **after FIX1 finishes each unit** (FIX1 rewrites the same
+   lines for rule 11); use only words decodable.py allows for that unit; re-run `decodable.py` to 0 READS.
+3. Reading (Review Rooms, `review-room/lessons/T-*.json`, keeper session_01XZmJ1bT8T33afRojZfnMYx): rule 14 not checked by any script
+   yet; extend focus.py to read the JSON lessons, then fix with the keeper.
+4. Games are not lessons: rule 15 is theirs.
 
-## Pictures wanted (for seat ART-PX; the pair shows no pictures until both exist)
-gym, sukkah build, darkness/night sky, wonderful sight, happily, funniest, interstate, underwater fish, unlock gate, present gift, present a project,
-pasture cows, treasure, distance, patience, microscope, careful glass, sweet cake, hotel suite, preheat oven, misspelled word, darkness candles,
-toothless baby (no: use a smiling boy with a gap), decorate sukkah, transport train, inspect, bicycle, tricycle, breakable fishbowl, stars visible, don't, we'll.
+## Pictures wanted (seat ART-PX): the pair shows no pictures until both sides have one
+gym, sukkah being built, night sky darkness, wonderful sight, happily, funniest joke, interstate highway, fish underwater, unlock a gate,
+a wrapped present, a boy presenting a project, cows in a pasture, treasure chest, long distance flight, patience (waiting), microscope,
+careful with glass, sweet cake, hotel suite, preheating an oven, a misspelled word, menorah in the dark, a smiling baby with no teeth,
+decorating a sukkah, a train carrying people, inspecting a sukkah, bicycle, tricycle, fishbowl, stars at night.
+
+## How to run the checks
+- `python3 docs/v2-all/program/focus.py --md docs/v2-all/FOCUS.md`; `python3 docs/v2-all/program/decodable.py`
+- Play: a runner that requires `v2/tests/g2-math-pv.js` with `G2ONLY=g4-words/ws1,...` (scratch runner: launch chromium, call the module, print fails).

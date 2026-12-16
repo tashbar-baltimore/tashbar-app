@@ -3,6 +3,14 @@
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var PV = window.PV = {};
+  /* RULE 14 (HoS 2026-12-16: "draw the reader's attention to the right parts"): two examples side by side, numbered and big,
+     and the point (or the question, on an opening that asks it) in its own box under them. items: [{text, pic?, alt?}, ...];
+     tag: the small word over the box ('The point' unless given). Same look as hook.pair in the Word Study and grammar makers. */
+  PV.pair = function (items, point, tag) {
+    return '<div class="hpair">' + items.map(function (p, k) {
+      return '<div class="hpc">' + (p.pic ? '<img src="' + p.pic + '" alt="' + (p.alt || '') + '">' : '') + '<p><span class="hpn">' + (k + 1) + '</span>' + p.text + '</p></div>'; }).join('<div class="hpvs" aria-hidden="true">⇄</div>') +
+      '</div>' + (point ? '<div class="hpoint"><span>' + (tag || 'The point') + '</span>' + point + '</div>' : '');
+  };
   PV.$ = $; PV.$$ = $$;
   PV.rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   PV.pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };

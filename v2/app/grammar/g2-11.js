@@ -11,8 +11,9 @@ GRU({
   builds: 'Lesson 7: nouns',
   alt: { 'Come meet our flock of hens.': ['Come meet our flock of ducks.'] },
   photos: [['/pics/g1-barn-p8.webp', 'Shmuli, Eli and Zeidy laugh in the barn beside the mother goat and her little ones'], ['/pics/g1-barn-p2.webp', 'Abba, Shmuli and Eli run down a dirt path toward the farm'], ['/pics/g1-barn-p6.webp', 'Shmuli and Eli kneel in the hay beside a mother goat and her new baby']],
-  hook: { label: 'One word, many', title: 'One word for a whole group!',
+  hook: { label: 'One word, many', title: 'One word for a group.',
     pic: '/pics/g1-barn-p8.webp', alt: 'Shmuli, Eli and Zeidy laugh in the barn beside the mother goat and her little ones',
+    pair: [{ text: 'Many sheep together: a <b>flock</b>.' }, { text: 'Many boys learning together: a <b>class</b>.' }], point: 'One word can name a whole group.',
     lines: ['Many sheep together: a <b>flock</b>.', 'Many boys learning together: a <b>class</b>.', 'Today: words that name a <b>group</b>.'] },
   hookb: P('Which word names a group?', '', ['goat', 'herd', 'grass'], 1, 'A <b>herd</b> is many animals together.', { pay: 'One word, many animals!' }),
   warm: [

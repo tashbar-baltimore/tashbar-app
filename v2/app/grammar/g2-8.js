@@ -10,8 +10,9 @@ GRU({
   builds: 'Lesson 7: nouns',
   alt: { 'We sell bags of plums.': ['We sell bags of buns.'], 'Abba washed and dried the cups.': ['Abba dried and washed the cups.'] },
   photos: [['/pics/g1-snack-p2.webp', 'One boy holds up a plum and the other holds a bun at the stand'], ['/pics/g1-snack-p8.webp', 'Happy boys eat plums and buns at the stand'], ['/pics/g1-snack-p1.webp', 'Two boys carry a wooden snack stand through a courtyard']],
-  hook: { label: 'More than one', title: 'One plum is not enough!',
+  hook: { label: 'More than one', title: 'One, or more than one?',
     pic: '/pics/g1-snack-p8.webp', alt: 'A crowd of happy boys eat plums and buns at the stand',
+    pair: [{ text: 'One <b>plum</b>. Ten <b>plums</b>.' }, { text: 'One <b>box</b>. Two <b>boxes</b>.' }], point: 'Add -s to most nouns. Add -es after s, x, ch or sh.',
     lines: ['One <b>plum</b>. Ten <b>plums</b>.', 'One <b>box</b>. Two <b>boxes</b>.', 'Today: how to write <b>more than one</b>.'] },
   hookb: F('Tap every word that means more than one.', ['plums', 'coin', 'buns', 'box', 'cups'], ['plums', 'buns', 'cups'], '<b>Plums, buns, cups</b> end in -s. They mean more than one.', { pay: 'The -s means more!' }),
   warm: [
