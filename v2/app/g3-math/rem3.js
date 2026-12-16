@@ -68,7 +68,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Closest times fact that is not over.', true]; PV.ask(sc, I.fact(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['5 × 5 = 25. How many more to 27?', true]; PV.ask(sc, I.left({ k: 5, q: 5, r: 2, n: 27 }), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ORD = [[26, 4, 'Shul kiddush'], [19, 3, 'Bris'], [31, 5, 'Siyum']], oi = 0;
+  var ORD = [[26, 4, 'Shul kiddush'], [19, 3, 'Bris'], [31, 5, 'Siyum'], [40, 6, 'Sheva brachos'], [24, 8, 'Chanukah party']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Kiddush orders', run: function bigRun(sc) {
     var o = ORD[oi], t = { n: o[0], k: o[1], q: Math.floor(o[0] / o[1]), r: o[0] % o[1] }; window.__big = { ask: true }; STAGE.item();
     var it = I.deal(t); it.say = o[2] + ': ' + o[0] + ' cookies on ' + o[1] + ' plates.'; it.pay = t.q + ' R ' + t.r + '!';

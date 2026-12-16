@@ -73,7 +73,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Top and bottom the same?', true]; PV.ask(sc, I.one(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: fill three challah orders */
-  var ORD = [['Order 1', 4, 2], ['Order 2', 3, 3], ['Order 3', 6, 2]], oi = 0;
+  var ORD = [['Order 1', 4, 2], ['Order 2', 3, 3], ['Order 3', 6, 2], ['Order 4', 8, 1]], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Fill the orders', run: function bigRun(sc) {
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
     var it = I.tray(o[1], o[2]); it.say = o[0] + ': ' + it.n + '/' + o[1] + ' challah.'; it.pay = it.n + '/' + o[1] + ' = ' + o[2] + ' challahs!';
@@ -82,7 +82,7 @@
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Fill the orders', run: function (sc) {
     var it = I.line(2, 3); it.say = 'The last order: 6/2. Tap it.'; it.pay = '6/2 = 3 challahs!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Order 4', slip: '6/2 = 3 challahs' }); PV.go(); });
+    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Order 5', slip: '6/2 = 3 challahs' }); PV.go(); });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid says 4/4 is 4 challahs. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.dovid + '" alt="Dovid" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">4/4 = 4 ?</div></div>',

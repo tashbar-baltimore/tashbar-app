@@ -585,6 +585,501 @@
     "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
    },
    "ready": "Needs work"
+  },
+  "g4-words/ws16": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 2,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Rule check: teach card 1 says 'Short vowel, one consonant? Double it.' x breaks it: fix, fixing; box, boxed; mix, mixing (one short vowel, one consonant, no double). Name it: 'Never double x.' The Oops why ('Double only after one short vowel and one consonant') holds."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws17": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Every rule holds (consonant + y: change y to i; keep the y before ing)."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws18": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 1,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "False rule (VERSION 3, A.2): teach card 2 says '/oo/ at the very end. Write ew.' and ends 'At the end: ew.' Common words break it: too, zoo, blue, true, glue, shoe, two. The hook pick says it right ('often ew'): say 'At the end, /oo/ is often ew (stew, grew). Also ue (blue) and oo (zoo).'"
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws19": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 2,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Rule check: teach card 2 ends 'In the middle: ou.' Common words break it: flower, power, tower, crowd, howl (ow in the middle). Card 3 adds 'before just n or l: ow', and crowd is named as one to learn; say 'In the middle: often ou' on card 2 so the two cards agree.",
+    "The Who's right? why ('/oi/ is in the middle, so oi') breaks on royal, loyal, voyage (oy before a vowel): say 'often'."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws20": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Every rule holds ('At the end, /aw/ is aw'; al with a silent l in talk and stalk)."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws21": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "The hook's last line ('Short vowel, then a double letter: sum · mer') reads like a rule, and blanket, lemon, seven break it. Say 'In summer, the short u is closed by m, and the next part starts with m too.'"
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws22": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 2,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Rule check: teach card 1 says '/us/ at the end is ous.' Common words break it: bus, plus, circus, cactus, bonus. Say 'In describing words, /us/ at the end is often ous (famous, nervous).'"
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws23": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Every rule holds or is hedged ('ai and oa usually sit in the middle'; 'A word can't end in v')."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws24": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Every rule is hedged ('Most words use er'; 'Many job words end in or. But grocer is er'); a good model for Grade 5 Unit 15."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws25": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Every rule holds for le words (short vowel and one sound before le: double it or ck; open part: one letter)."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws26": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Every rule is hedged ('Made from another word? Try en'; in and on 'learn it by look')."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws27": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Every answer and sort holds. The sort (person, object, idea) checks meaning; that is the right test for homophones."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
+  },
+  "g4-words/ws28": {
+   "scores": {
+    "skill": 2,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 2,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "missing": [
+    "builds is missing (no unit in g4-words has one): name the exact unit and skill it builds on (RULES.md NEVER BEND 3; MISTAKES 15)."
+   ],
+   "change": [
+    "Every rule holds (keep the base word; y to i before ly; e: add just d)."
+   ],
+   "upgrade": [
+    "A Word Study world-kit scene on the hook instead of a borrowed picture from another subject, where it does not match yet."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Grade 4 spelling teaches several spellings of one sound, which needs a shown reason; the 20 words then need Snowline's repetition."
+   },
+   "appeal": {
+    "score": 3,
+    "why": "A real picture on the hook, lively right and wrong answers, streak, money and the word wall; the middle of the practice screens is tiles and boxes on cream."
+   },
+   "ready": "Needs work"
   }
  }
 }

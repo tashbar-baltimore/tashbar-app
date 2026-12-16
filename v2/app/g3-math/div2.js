@@ -73,7 +73,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the fact with both numbers.', true]; PV.ask(sc, I.inside(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: set the Seder tables by counting up (3 orders), a wrong count shows what it made; then prove one with facts */
-  var TB = [[9, 4, 'spoons'], [6, 5, 'cups'], [8, 3, 'Haggados']], ti = 0;
+  var TB = [[9, 4, 'spoons'], [6, 5, 'cups'], [8, 3, 'Haggados'], [7, 4, 'pillows']], ti = 0;
   S.push({ id: 'big', sec: 'build', label: 'Set the Seder tables', run: function bigRun(sc) {
     var t = TB[ti]; window.__big = { ask: true }; STAGE.item();
     var it = I.up(t[0], t[1], t[2]); it.pay = t[1] + ' tables get ' + t[2] + '!';

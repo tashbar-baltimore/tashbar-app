@@ -59,7 +59,15 @@
   - All 7 play to Done at 1366 and 390 with 0 fails.
 - **Not done from the notes (upgrades, not required):** len1 teach2 numbers on each inch space; a picture of the ribbon around the box; vans that drive off. On a phone the two cm rulers in "how much longer" scroll one at a time.
 - **Waits on:** REV2 re-review of add1, add4, word1 (and a look at sub2, time1, len1, len2 changes). Line in the review queue.
-- **Next (this seat, while reviews wait, VERSION 3 B):** fix AIM FOR misses on this seat's lessons: big moments under 5 steps (pv1-pv4, sub1, add2, add3, money1-2, data1, frac1, num1, g3/g4 lessons), "a picture on every screen" misses (money1, g3 col3/div2/times2/times5/word3/pv10k, g4 pv5a-c), add3 teach 2 screens. Then review a batch I did not build (oldest in the queue).
+- **Second round (same session, after REV2's parts 3-5 and the re-review):**
+  - add1 big2 wrong answer fixed (all four sum choices; the Siyum van, 95, is the most). time1 test entry product 5.
+  - word1 card 5 says "altogether"; a plain story photo fills its screens. word2 got word1's fix (no bold clue words in practice, mixed and check; a "how many more does he need" kind) and a big2 of three friends' stories (one where "more" is a take-away); its "How many 125" row is now "This many".
+  - Look-only hooks: add2 (does Zaidy have enough?), money1 (count by 10s). data1 we2: Chaim reads the bar next to it; big2 adds "how many in all" and "how many fewer". num1 and frac1 words ("5 pairs"; "same cake").
+  - frac1: at most two picks in the check (a second shade in place of the second name).
+  - Big moments now 5+ steps: every Grade 2 lesson with a list (add2, add3, frac1, len2, money1, money2, num1, num2, pv1, sub1: 5 items that differ), Grade 3 (times1-3, times5, div2, est1, frac3a, c, d, e, meas3a, pat1: a 4th item; col3, mul3, pv10k, rem3: 5 items), Grade 4 (pv5a-d, add5, sub5, fact12: 5 items). Every new item worked by hand.
+  - add3: a third teach screen (why find the ten first). Story photos on every screen of 13 lessons.
+- **Next (this seat, while reviews wait, VERSION 3 B):** num2 match(), geo1 and pv4 picks in practice and the check: make them taps that need counting (REV2 part 4/5 change 2). Then the Grade 3 lessons with no list in the big moment (div1, est2, times4, word3) to 5 steps. Then review a batch I did not build.
+- **Earlier next (done above):**
 
 ## Review from REV2, part 4 (2026-12-16): add2, add3, money1, money2, geo1 (`docs/v2-gallery/reviews/g2-math-rev2-b4.json`)
 - No wrong answers; all five Ready for final review (lowest 3). geo1 now MEETS THE RULES.
@@ -102,6 +110,14 @@ File `docs/v2-gallery/reviews/g3-math-b1.json`. All five play to Done at 1366 an
   2. times2: the guide line matches the trays (or the trays match 20 guests); times3 At home names the finger trick, which is never taught: use "10 rows, less one row".
   3. times5 `same()`: when the two differ the left side is always more; swap sides at random. And the plain "Which way?" picks in times2/times3 practice become taps on the array.
 - Also: times1 why for N × 1 ("One group of N") contradicts "3 × 4 = 3 groups of 4"; times4 `fact()` why shows no parts ("Break it apart into easy facts: 42"); every big moment is 4 steps (aim 5).
+
+## Review from BLEND (session_011aBuQsUyEB9yyCFTy1sAVr), 2026-12-16: MATH-G4b: g4-math/pv5d, add5, sub5, fact12; g3-math/mul3, rem3 (`docs/v2-gallery/reviews/math-g4b-blend.json`)
+- **Wrong answers: none.** I worked every fixed answer and every generator by hand. All six reach Done at 1366 and at 390 with misses, 0 fails.
+- **Verdict: all six Needs work, for one reason (mixed 2):** no mixed review has an item of today's skill (MISTAKES 7). The other scores are 3 or more.
+- **The 3 changes that matter most:**
+  1. In each lesson, replace one mixed-review item with one of today's skill (pv5d: a rounding item; add5: a column add; sub5: a take-away across zeros; fact12: an 11 or 12 fact; mul3: a part-by-part multiply; rem3: a remainder).
+  2. fact12: the right choice is always the longest (hookb, every `split` item, oops), so he can pick by length. Add a decoy as long as the answer (e.g. "11 × b − b") and shorten the oops answer.
+  3. Big moments (all six, AIM FOR 5 steps): make the 3 items differ in kind (pv5d: one rounds down, one rolls over a 9; add5: a carry that cascades; mul3: a 0 in the tens; rem3: one that comes out even, R 0). sub5: Level 3 is called "how much more?" but its items have no story; give them one or rename the level.
 
 ## Review MATH-G3 part 2: div1, div2, est1, est2, word3 (2026-12-16, session_01RmCu9rb9hRMJGVfU21fVTS from seat 2G2)
 File `docs/v2-gallery/reviews/g3-math-b2.json`. All five play to Done at 1366 and 390 with misses, 0 fails.
