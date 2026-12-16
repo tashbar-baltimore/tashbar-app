@@ -9,7 +9,7 @@
    Builds on: Level 3, subjects and predicates (GRAM.L03.05, L03.08). Engine: gr-unit.js. Story: Lost on the Ridge Trail (B2), the night under the ledge. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var SP = ['Complete subject', 'Complete predicate'];
-var MISS = ['the subject', 'the predicate'];
+var MISS = ['the subject', 'the predicate', 'nothing: it is whole'];
 GRU({
   id: 'gr-g4-2', code: 'GRAM.L04.02',
   skill: 'I can find the complete and simple subject and predicate.',
@@ -20,10 +20,10 @@ GRU({
   hook: { label: 'What is in the packs?', title: 'What do they have?',
     pic: '/pics/core-c45-b2-ch4.webp', alt: 'Everything from the two packs is laid out on an orange poncho; a deer runs off',
     lines: ['The boys empty their packs.', '<b>The old silver whistle</b> still works.', 'Every sentence has two parts.', 'Today: the <b>whole part</b> and its <b>main word</b>.'] },
-  hookb: P('<b>The wet map tore in half.</b> What is it about?', '', ['tore in half', 'the wet map'], 1, 'It is about <b>the wet map</b>. That is the subject.', { pay: 'The map!' }),
+  hookb: P('<b>The wet map tore in half.</b> What is it about?', '', ['tore in half', 'the wet map', 'in half'], 1, 'It is about <b>the wet map</b>. That is the subject.', { pay: 'The map!' }),
   warm: [
-    P('Which part is the subject?', '<b>Avrumi found his compass.</b>', ['Avrumi', 'found his compass'], 0, 'Who is it about? <b>Avrumi</b>. That is the subject.'),
-    P('Which part is the predicate?', '<b>The rain stopped at night.</b>', ['The rain', 'stopped at night'], 1, 'What did the rain do? It <b>stopped at night</b>. That is the predicate.')
+    P('Which part is the subject?', '<b>Avrumi found his compass.</b>', ['Avrumi', 'found his compass', 'his compass'], 0, 'Who is it about? <b>Avrumi</b>. That is the subject.'),
+    P('Which part is the predicate?', '<b>The rain stopped at night.</b>', ['The rain', 'stopped at night', 'The rain stopped'], 1, 'What did the rain do? It <b>stopped at night</b>. That is the predicate.')
   ],
   teach: [
     { label: 'complete and simple subject', title: 'The subject and its <em>main word</em>.', text: 'The tall pine trees swayed in the wind.',
@@ -32,7 +32,7 @@ GRU({
         ['The other words just tell more about the trees.', [0, 1, 2], 'hA']],
       end: 'Complete subject: all the words. Simple subject: the main word.' },
     { label: 'complete and simple predicate', title: 'The predicate and its <em>verb</em>.', text: 'Tzvi Hirsch packed his red cap.',
-      steps: [['What did he do? <b>packed his red cap</b>. That is the <b>complete predicate</b>.', [2, 3, 4, 5], 'hB'],
+      steps: [['What did he do? <b>Packed his red cap</b>. That is the <b>complete predicate</b>.', [2, 3, 4, 5], 'hB'],
         ['The verb is <b>packed</b>. It is the <b>simple predicate</b>.', [2], 'hD'],
         ['The subject is a name: <b>Tzvi Hirsch</b>. A name counts as one main word.', [0, 1], 'hA']],
       end: 'Complete predicate: all of it. Simple predicate: the verb.' },
@@ -76,7 +76,7 @@ GRU({
   big: { label: 'Fix Avrumi\'s night notes', pic: '/pics/core-c45-b2-ch5.webp', alt: 'Night under the rock ledge; the boys look up at the Big Dipper and a far light',
     lines: ['<b>Avrumi\'s night notes:</b>', 'Avrumi counted our food. Shared one apple. A deer ran past the rock. The tall pine trees. Slept under the ledge.'],
     steps: [
-      F('Tap the 3 fragments.', ['Avrumi counted our food.', 'Shared one apple.', 'A deer ran past the rock.', 'The tall pine trees.', 'Slept under the ledge.'], ['Shared one apple.', 'The tall pine trees.', 'Slept under the ledge.'], 'Two have no subject (who shared? who slept?). One has no predicate (what did the trees do?).', { pay: 'You found all three!' }),
+      F('Tap the 3 fragments.', ['Avrumi counted our food.', 'Shared one apple.', 'A deer ran past the rock.', 'The tall pine trees.', 'Slept under the ledge.'], ['Shared one apple.', 'The tall pine trees.', 'Slept under the ledge.'], 'Two have no subject (who shared? Who slept?). One has no predicate (what did the trees do?).', { pay: 'You found all three!' }),
       B('We shared one apple.', 'Fix it. Add the missing part.', 'Who shared? <b>We</b>. Now it has a subject.', ['?'], { from: 'Shared one apple.', to: 'We shared one apple.' }),
       B('The tall pine trees swayed.', 'Fix it. Add the missing part.', 'What did the trees do? They <b>swayed</b>. Now it has a predicate.', ['?'], { from: 'The tall pine trees.', to: 'The tall pine trees swayed.' }),
       B('The boys slept under the ledge.', 'Fix it. Add the missing part.', 'Who slept? <b>The boys</b>. Now it has a subject.', ['?'], { from: 'Slept under the ledge.', to: 'The boys slept under the ledge.' }),
@@ -87,9 +87,9 @@ GRU({
     why: 'What kept us dry? The <b>rock</b>. Big and gray just tell about it.', pay: 'Rock!',
     fix: P('What is the simple subject?', '<b>The big gray rock kept us dry.</b>', ['gray', 'rock', 'dry'], 1, 'What kept us dry? The <b>rock</b>.') },
   mixed: [
-    P('What kind of sentence is it?', '<b>How dark the night is ___</b>', ['Question', 'Exclamation'], 1, 'It does not ask. It shows strong feeling. It is an <b>exclamation</b>.'),
-    P('Sentence or fragment?', '<b>Next to the stream.</b>', ['a sentence', 'a fragment'], 1, 'It does not say who did what. It is a <b>fragment</b>.'),
-    P('Which end mark goes in the blank?', '<b>Can you see the Big Dipper ___</b>', ['.', '?'], 1, 'It asks something: <b>?</b>')
+    P('What kind of sentence is it?', '<b>How dark the night is ___</b>', ['Question', 'Command', 'Exclamation'], 2, 'It does not ask. It shows strong feeling. It is an <b>exclamation</b>.'),
+    P('Sentence or fragment?', '<b>Next to the stream.</b>', ['a sentence', 'a question', 'a fragment'], 2, 'It does not say who did what. It is a <b>fragment</b>.'),
+    P('Which end mark goes in the blank?', '<b>Can you see the Big Dipper ___</b>', ['.', '!', '?'], 2, 'It asks something: <b>?</b>')
   ],
   check: [
     T('The small campfire crackled.', ['The', 'small', 'campfire'], 'Tap every word in the complete subject.', 'What crackled? <b>The small campfire</b>.'),
@@ -106,5 +106,5 @@ GRU({
     T('Reb Akiva blew his whistle.', ['blew', 'his', 'whistle'], 'Tap every word in the complete predicate.', 'What did Reb Akiva do? He <b>blew his whistle</b>.')
   ],
   done: { say: 'I can find subjects and predicates!', pic: '/pics/core-c45-b2-ch6.webp', alt: 'At dawn the two boys build a giant arrow of white stones on the rock',
-    made: 'Avrumi\'s night notes, fixed', home: 'read one sentence from a book. Say its simple subject and its verb.' }
+    made: 'Avrumi\'s night notes, fixed', home: 'Read one sentence from a book. Say its simple subject and its verb.' }
 });
