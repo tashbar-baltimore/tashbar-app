@@ -26,8 +26,8 @@ GRU({
       steps: [['<b>box</b> ends in <b>x</b>. Add <b>-es</b>: boxes.', [3], 'hD'], ['<b>peach</b> ends in <b>ch</b>. Add <b>-es</b>: peaches.', [5], 'hD'], ['Say box-es. You hear an extra beat!', []]],
       end: 'Ends in x or ch? Add -es. You hear an extra beat.' },
     { label: 's, x, z, ch, sh', title: 'Learn the five <em>-es</em> endings.', text: 'The dishes and glasses are clean.',
-      steps: [['<b>dish</b> ends in <b>sh</b>: dishes.', [1], 'hD'], ['<b>glass</b> ends in <b>s</b>: glasses.', [3], 'hD'], ['After <b>s, x, z, ch, sh</b>: add -es.', []]],
-      end: 'Ends in s, x, z, ch or sh? Add -es. Most other nouns add -s.' }
+      steps: [['<b>dish</b> ends in <b>sh</b>: dishes.', [1], 'hD'], ['<b>glass</b> ends in <b>s</b>: glasses.', [3], 'hD'], ['After <b>s, x, z, sh</b>, or <b>ch</b> as in peach: add -es.', []]],
+      end: 'Ends in s, x, z, sh, or ch as in peach? Add -es. Most other nouns add -s.' }
   ],
   we: [
     So('Sort: add -s or add -es?', SE, [['cup', 0], ['box', 1], ['coin', 0], ['dish', 1]], 'Add -s: <b>cups, coins</b>. Add -es: <b>boxes, dishes</b> (x, sh).', { hint: 'Look at the last letters.' }),

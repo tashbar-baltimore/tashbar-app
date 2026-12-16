@@ -267,6 +267,7 @@
   PV.resultOf = function (it, ans) {
     var unit = it.cm ? ' cm' : ' inches';
     switch (it.kind) {
+      case 'tenf': return typeof ans === 'number' ? 'You wrote ' + ans + '. It is ' + it.n + '.' : '';
       case 'discs': return 'You made ' + PV.fmt(ans) + '. The order is ' + PV.fmt(it.n) + '.';
       case 'area': return typeof ans === 'number' ? 'You got ' + PV.fmt(ans) + '.' : '';
       case 'col': return typeof ans === 'number' ? 'You got ' + PV.fmt(ans) + '.' : '';
@@ -448,6 +449,38 @@
         '<div class="runline" id="rl">' + (quiet ? '' : 'Tap the biggest coin first.') + '</div><div id="w"></div>');
       if (!quiet) $$('[data-cc]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('used')) return; b.classList.add('used'); run += PV.CV[it.coins[+b.dataset.cc]]; seq.push(run); $('#rl').innerHTML = seq.join(' → ') + '¢'; STAGE.tone([[520 + seq.length * 40, .05, .08, 'triangle']]); }; });
       PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); });
+      return;
+    }
+    if (it.kind === 'tenf') {   /* Level 1 (seat 2L0): counters on ten frames. it.op '+': it.a red counters are there, he taps empty places to put it.b blue ones;
+       '-': it.a red counters, he taps it.b of them to take them away; 'n': he counts it.a counters (tapping is his finger, not needed). Then he writes it.n.
+       The keypad shows once he has put (or taken) it.b. In the check the counters are already placed or taken, so he only writes. it.cue: a short line over the frames */
+      var op = it.op || 'n', ta = it.a, tb = it.b || 0, top = op === '+' ? ta + tb : ta, cells = it.cells || (top > 10 ? 20 : 10), put = quiet && op === '+' ? tb : 0,
+        gone = {}, seen = 0, padOn = false;
+      if (quiet && op === '-') for (var g = ta - tb; g < ta; g++) gone[g] = 1;
+      var ngone = function () { return Object.keys(gone).length; };
+      var line = function () { return op === '+' ? (put || !tb ? ta + ' and ' + put + ' more' : 'Tap a box to put one.') : op === '-' ? (ngone() ? ta + ' take away ' + ngone() : 'Tap one to take it away.') : (seen ? 'You counted ' + seen : 'Tap each one as you count.'); };
+      var drawF = function () {
+        var fr = '';
+        for (var f = 0; f < cells / 10; f++) {
+          fr += '<div class="tf-frame">';
+          for (var c = f * 10; c < f * 10 + 10; c++) {
+            var cls = c < ta ? (gone[c] ? 'tf-red tf-gone' : 'tf-red') : (op === '+' && c < ta + put ? 'tf-blue' : '');
+            var tap = !quiet && ((op === '+' && c >= ta) || (op === '-' && c < ta) || (op === 'n' && c < ta));
+            fr += '<button class="tf-cell ' + cls + (tap ? ' tap' : '') + '" data-tf="' + c + '"' + (tap ? '' : ' tabindex="-1"') + ' aria-label="place ' + (c + 1) + '">' + (op === 'n' && c < seen ? c + 1 : '') + '</button>';
+          }
+          fr += '</div>';
+        }
+        $('#tfw').innerHTML = fr; $('#rl').innerHTML = quiet ? '' : line();
+        $$('.tf-cell.tap').forEach(function (b) { b.onclick = function () { var c = +b.dataset.tf;
+          if (op === '+') { if (c < ta + put) put--; else if (put < tb) put++; else { PV.info('That is ' + tb + ' more already.'); return; } }
+          if (op === '-') { if (gone[c]) delete gone[c]; else if (ngone() < tb) gone[c] = 1; else { PV.info('You took away ' + tb + ' already.'); return; } }
+          if (op === 'n') { seen = Math.max(seen, c + 1); }
+          STAGE.tone([[520 + c * 20, .05, .08, 'triangle']]); drawF(); padUp(); }; });
+      };
+      var padUp = function () { if (padOn) return; if (op === 'n' || quiet || (op === '+' && put === tb) || (op === '-' && ngone() === tb)) { padOn = true; $('#tfp').hidden = false; } };
+      PV.show(sc, head + STAGE.say((quiet && it.qsay) || it.say || 'How many?') + (it.show || '') + (it.cue ? '<p class="tf-cue">' + it.cue + '</p>' : '') + '<div class="tf-wrap" id="tfw"></div><div class="runline" id="rl"></div><div id="tfp" hidden></div>');
+      PV.pad($('#tfp'), function (val, el) { finish(val === it.n, val, el, it.why); }, 2);
+      drawF(); padUp();
       return;
     }
     if (it.kind === 'pay') {   /* make an amount: tap coins from the bank into the tray; tap a coin in the tray to take it back */
