@@ -112,3 +112,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Small notes left: the long-e hook marks the word 'bell'; the ar/or sort never sorts or.
 - Level 1 Math lessons 11-13 passed review (L1-MATH-C): count back 1, 2 or 3 on a number line, tell time to the hour and half hour, make a ten to add (g1-math cback, clock, ten).
 - Waits on 2G: no game practices telling time yet (clock).
+- Level 1 Word Study is complete (seat 1L0): all 16 units (short vowels, blends, digraphs, magic e, long vowel teams, ar/or, ou/ow/oi/oy) passed review (WS-G1-A to D) and meet every audit rule; every review note is fixed (the ar/or sort now also sorts or; the long-e hook marks 'teeth').
+- Waits on: rules 11-14 pass for Level 1 (1L0 doing it now: only taught spelling patterns in what he reads, no 2-choice questions, one point per screen); Snowline has no Level 1 slopes yet, so these lessons end with "Coming soon" (1G).
