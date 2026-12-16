@@ -32,7 +32,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The pushka', run: function (sc) {
-    PV.ask(sc, { kind: 'count', coins: ['q', 'q', 'd', 'p', 'p'], n: 62, say: 'Tap each coin to count. Then write it.', why: '25, 50, 60, 61, 62. <b>62¢</b>.', pay: '62¢ for tzedakah!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Count by 10s. What comes next?', show: '<div class="num" style="text-align:center">10, 20, 30, ?</div>', opts: ['40', '31', '50'], right: 0, n: '40', why: 'Count by 10s: 10, 20, 30, <b>40</b>. Dimes count by 10s!', pay: '40! You can count by 10s.' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'pad', n: 25, say: 'Warm-up! Count by 5s.', show: big('5, 10, 15, 20, <span style="color:#e0452b">?</span>'), why: '5 more than 20 is <b>25</b>.', pay: '25!' }, 'learn', PV.go);
@@ -75,11 +75,12 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Start with the quarter. Then dimes.', true]; var it = I.count(['q', 'd', 'd', 'n', 'n', 'p'], true); it.say = 'Mixed up! Find the biggest first.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { var it = I.make(47); it.say = 'Make <em>47¢</em>. Try a quarter first.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  var ENV = [[45, 'Hatzolah'], [72, 'Tomchei Shabbos'], [90, 'Yeshiva']], ei = 0;
+  /* five envelopes that differ: a quarter and dimes, every coin, quarters only, pennies too, nickels and pennies */
+  var ENV = [[45, 'Hatzolah'], [72, 'Tomchei Shabbos'], [90, 'Yeshiva'], [31, 'Bikur Cholim'], [56, 'The shul']], ei = 0;
   S.push({ id: 'big', sec: 'build', label: 'Tzedakah envelopes', run: function bigRun(sc) {
     var e = ENV[ei], it = I.make(e[0]); it.say = 'Put <em>' + e[0] + '¢</em> in the ' + e[1] + ' envelope.'; it.pay = e[1] + ' gets ' + e[0] + '¢!';
-    PV.ask(sc, it, 'learn', function (ok, x, ans) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: e[1], slip: e[0] + '¢' }); ei++; if (ei < 3) bigRun(sc); else PV.go(); },
-      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Envelope ' + (ei + 1) + ' of 3</p>' });
+    PV.ask(sc, it, 'learn', function (ok, x, ans) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: e[1], slip: e[0] + '¢' }); ei++; if (ei < ENV.length) bigRun(sc); else PV.go(); },
+      { head: '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Envelope ' + (ei + 1) + ' of ' + ENV.length + '</p>' });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Tzedakah envelopes', run: function (sc) {
     var it = I.make(36); it.fewest = true; it.say = 'Make <em>36¢</em> with the fewest coins.'; it.why = 'A quarter, a dime, a penny: 3 coins make <b>36¢</b>.'; it.pay = '3 coins! The fewest.';

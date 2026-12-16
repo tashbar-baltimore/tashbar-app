@@ -34,7 +34,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'More for the Kiddush', run: function (sc) {
-    var it = I.hop([47, 80], 'Hop from 47 up to 80.'); it.pay = '33 more rugelach to bake!'; PV.ask(sc, it, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Does Zaidy have enough?', show: '<div class="order">Needs 80 · Has 47</div>', opts: ['No, he needs more.', 'Yes, he has enough.'], right: 0, n: 'needs more', why: '47 is less than 80. He needs more. How many more? Let\'s learn!', pay: 'He needs more!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     PV.ask(sc, { kind: 'jump', n: 67, places: 2, say: 'Warm-up! What is <em>10 more</em> than 57?', show: big('57 + 10'), why: 'One more tray: 5 tens become 6. <b>67</b>.', pay: 'One hop of ten: 67.' }, 'learn', PV.go);

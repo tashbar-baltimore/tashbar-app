@@ -88,7 +88,7 @@
     ['Dovid needs 50 cups. He has 36. How many more does he need?', '-', 'He has some. Find the rest he needs: <b>take away</b>.', 50, 36],
     ['Avi has 18 chairs. Eli brings 12. How many chairs now?', '+', 'Eli brings chairs: the pile grows. <b>Add</b>.', 18, 12],
     ['There were 40 napkins. The boys used 15. How many now?', '-', 'The boys used some: the pile gets smaller. <b>Take away</b>.', 40, 15],
-    ['Zaidy baked 24 rugelach. Then he baked 30. How many did he bake?', '+', 'Two batches go together. <b>Add</b>.', 24, 30],
+    ['Zaidy baked 24 rugelach. Then he baked 30. How many altogether?', '+', 'Two batches go together. <b>Add</b>.', 24, 30],
     ['Chaim had 25 pretzels. Now he has 17. How many did he eat?', '-', 'The pile got smaller. Find what is gone: <b>take away</b>.', 25, 17]];
   S.push({ id: 'big', sec: 'build', label: 'Sort the stories', run: function (sc) {
     var sel = -1, left = CARDS.length; window.__big = { sort: CARDS.map(function (c) { return c[1]; }) }; STAGE.item();
@@ -150,5 +150,5 @@
       '<div class="home"><b>At home:</b> make up an add story and a take-away story for your family.</div>');
     window.__pv.done = true;
   } });
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach','rugelach'],['/pics/cn-food-pretzel.webp','A big soft pretzel','pretzel']], id: 'g2-word1', skill: 'I can tell if a story needs add or take away.', builds: 'Adding, taking away and counting up to 100', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ photos: [['/pics/g2m-rugelach-plate.webp','A plate piled with rugelach','rugelach'],['/pics/cn-food-pretzel.webp','A big soft pretzel','pretzel'], ['/pics/core-f-l0306-today.webp', 'A boy and Zaidy take a tray from the oven']], id: 'g2-word1', skill: 'I can tell if a story needs add or take away.', builds: 'Adding, taking away and counting up to 100', grower: { label: 'Kiddush tray', slots: 40 }, screens: S }); });
 })();
