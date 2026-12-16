@@ -280,3 +280,8 @@ Story for the batch: the yeshiva's Chanukah fair (booths, prices, a score board 
 - For 2L0. **Wrong answer, next:** pick() 'Which comes after 12?' offers 13, 11, 14 (14 also comes after 12; before: 13 also comes before 15). Say 'right after' / 'right before' everywhere in next.js (pick, pad, path, teach 1-2), or change the 2-step decoy.
 - The 3 changes that matter most: (1) that fix; (2) more we2: show 8 and 11 each in its own labelled box, side by side (now three frames stacked, no labels); (3) next at 390: the 1-20 path in two rows of 10 (stones about 16 px wide). Line edits: join 'He counted one of them two times.'; more 'Earlier is less'; next big step 2 'Shmuli is on 15. Step back.'
 - teen, miss, more, join Pass (4, 4, 3, 4). 10 OK, 0 fails at 1366 and 390 with misses.
+
+## Review K-B (REV4, 2026-12-16): g0-math take, parts, ten, tens, which (`docs/v2-gallery/reviews/g0-math-b-rev4.json`)
+- For 2L0. **Wrong answer, tens:** next() 'Count by tens. What comes after 20?' offers 30, 21, 40: 40 also comes after 20. Same slip as next.js (K-A): ask 'What comes next?' with one blank, or 'right after', and make the third choice one that is not after (a step back). Check every 'after'/'before' pick in Levels K-1 for it.
+- The 3 changes that matter most: (1) that fix; (2) tens: draw the 10 rolls on each tray (now a thin bar, so 'a tray holds 10' is told, not seen); (3) parts: '1 are out' -> '1 is out' when the part is 1.
+- take, parts, ten, which Pass (4 each). 10 OK, 0 fails at 1366 and 390 with misses.
