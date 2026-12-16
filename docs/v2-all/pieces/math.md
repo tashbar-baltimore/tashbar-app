@@ -68,3 +68,10 @@
   1. Big moments: a 4th, different step in add2/add3/money1/money2 (add2: three hops are the same action; make one past a ten and one a take-away by counting up).
   2. geo1 "What shape is it?" and pv4 "What happened?" are 4-choice picks in practice and the check: make them taps that need counting (trace the sides, then name).
   3. Hooks that ask today's skill before teaching (add2 hookb, money1 hookb, like sub1/sub2/time1/word1): make them look-only; fix it once in the pattern every g2-math lesson copies.
+
+## Re-review from REV2 (2026-12-16): add1, add4, word1 + sub2, time1, len1, len2 (`docs/v2-gallery/reviews/g2-math-rev2-fix1.json`)
+- Every earlier point is fixed. add4, sub2, time1, len1 now MEET THE RULES (time1 also needs its test entry fixed, below).
+- ONE WRONG: add1 big2 asks "Which van has the most?" and says 45 + 45 = 90, but the 5th van (Siyum, 67 + 28 = 95) has more. Put all five vans in the choices (or have him order them). New MISTAKES line 5b.
+- time1: v2/tests/g2-math-pv.js LESSONS still says `product: 3` for time1; it shows 5 clocks, so the test fails at both sizes. Set it to 5.
+- word1 card 5: "How many did he bake?" can mean the second batch; say "altogether". The rules check also wants a picture on teach1-3, we3, we4 and mixed (8 of 14 screens have none).
+- len2: big moment 4 steps (aim 5+).

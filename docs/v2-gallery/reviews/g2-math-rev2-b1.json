@@ -4,7 +4,7 @@
  "date": "2026-12-16",
  "how": "Every answer in the data and the item makers read and worked by hand; played with node v2/tests/g2-math-pv.js (G2ONLY=add1,add4,sub2,len1,len2): all reach Done at 1366x768 (all right, 3 stars) and 390x844 (with misses, set B), 0 fails; looked at teach, big and practice screens at both sizes. exceptions.json had none for these lessons.",
  "lessons": {
-  "add1": {
+  "add1 (superseded by the re-review)": {
    "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
    "date": "2026-12-16",
    "kind": "lesson",
@@ -47,9 +47,10 @@
     "score": 3,
     "why": "Warm pieces model and a clear story, but the screens are mostly a beige mat and words; one scene picture"
    },
-   "ready": "Needs work"
+   "ready": "Needs work",
+   "superseded_by": "g2-math-rev2-fix1.json"
   },
-  "add4": {
+  "add4 (superseded by the re-review)": {
    "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
    "date": "2026-12-16",
    "kind": "lesson",
@@ -93,9 +94,10 @@
     "score": 3,
     "why": "Same warm model as add1; mostly mat and words"
    },
-   "ready": "Needs work"
+   "ready": "Needs work",
+   "superseded_by": "g2-math-rev2-fix1.json"
   },
-  "sub2": {
+  "sub2 (superseded by the re-review)": {
    "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
    "date": "2026-12-16",
    "kind": "lesson",
@@ -138,9 +140,10 @@
     "score": 3,
     "why": "Clear model and a good across-a-zero teach; mostly mat and words"
    },
-   "ready": "Ready for final review"
+   "ready": "Ready for final review",
+   "superseded_by": "g2-math-rev2-fix1.json"
   },
-  "len1": {
+  "len1 (superseded by the re-review)": {
    "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
    "date": "2026-12-16",
    "kind": "lesson",
@@ -182,9 +185,10 @@
     "score": 3,
     "why": "The ruler is big and clear; the rest is plain"
    },
-   "ready": "Ready for final review"
+   "ready": "Ready for final review",
+   "superseded_by": "g2-math-rev2-fix1.json"
   },
-  "len2": {
+  "len2 (superseded by the re-review)": {
    "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
    "date": "2026-12-16",
    "kind": "lesson",
@@ -227,7 +231,8 @@
     "score": 3,
     "why": "Clean ruler; very small on a phone"
    },
-   "ready": "Ready for final review"
+   "ready": "Ready for final review",
+   "superseded_by": "g2-math-rev2-fix1.json"
   }
  }
 }

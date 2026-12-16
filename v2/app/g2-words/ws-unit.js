@@ -21,8 +21,19 @@
     if (/x/.test(w)) s += ' · x says /ks/';
     return s;
   };
-  /* PIC: the word pictures (written out in full, so the 2.0 build copies them from art/), one line per unit that first uses them; the meaning was checked against every unit's sentence */
-  var PIC = {};   /* emptied 2026-12-16 (HoS: the Pixabay clip art looked lame); a matching storybook set is ordered (docs/art-orders/WS-WORDS-1.md) and goes here, one line per unit, when it arrives */
+  /* PIC: word pictures from the storybook order WS-WORDS-1 (docs/art-orders/WS-WORDS-1.md), written out in full so the 2.0 build copies them; one line per unit that first uses them; each checked against every unit's sentence (G4 U13-14 turn badge off) */
+  var PIC = {
+    cat: '/pics/ws-w-cat.webp', pin: '/pics/ws-w-pin.webp',   /* G2 U1 */
+    hut: '/pics/ws-w-hut.webp', tub: '/pics/ws-w-tub.webp', bun: '/pics/ws-w-bun.webp',   /* G2 U2 */
+    mask: '/pics/ws-w-mask.webp', milk: '/pics/ws-w-milk.webp', belt: '/pics/ws-w-belt.webp',   /* G2 U3 */
+    bag: '/pics/ws-w-bag.webp', cap: '/pics/ws-w-cap.webp', jam: '/pics/ws-w-jam.webp', cape: '/pics/ws-w-cape.webp', rake: '/pics/ws-w-rake.webp',   /* G2 U4 */
+    fin: '/pics/ws-w-fin.webp', pipe: '/pics/ws-w-pipe.webp',   /* G2 U5 */
+    box: '/pics/ws-w-box.webp', fox: '/pics/ws-w-fox.webp', dog: '/pics/ws-w-dog.webp', lock: '/pics/ws-w-lock.webp', pot: '/pics/ws-w-pot.webp', cone: '/pics/ws-w-cone.webp', nose: '/pics/ws-w-nose.webp', rope: '/pics/ws-w-rope.webp',   /* G2 U6 */
+    plum: '/pics/ws-w-plum.webp', cub: '/pics/ws-w-cub.webp', mule: '/pics/ws-w-mule.webp',   /* G2 U7 */
+    ice: '/pics/ws-w-ice.webp', mice: '/pics/ws-w-mice.webp', badge: '/pics/ws-w-badge.webp', cage: '/pics/ws-w-cage.webp', barge: '/pics/ws-w-barge.webp',   /* G2 U8 */
+    trash: '/pics/ws-w-trash.webp', phone: '/pics/ws-w-phone.webp', sting: '/pics/ws-w-sting.webp',   /* G2 U9 */
+    shrub: '/pics/ws-w-shrub.webp', throne: '/pics/ws-w-throne.webp'   /* G2 U10 */
+  };
   if (!document.getElementById('wspic-css')) { var st = document.createElement('style'); st.id = 'wspic-css';
     st.textContent = '.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
     document.head.appendChild(st); }
@@ -47,7 +58,7 @@
       ex.push(other[Math.floor(Math.random() * other.length)]);
       return shuffle(w.split('').concat(ex));
     };
-    /* word pictures (seat ART-PX, Pixabay, art/pics/px-*.webp): what the word means, on its spelling items (never in the spelling test).
+    /* word pictures (seat ART-PX, storybook set WS-WORDS-1, art/pics/ws-w-*.webp): what the word means, on its spelling items (never in the spelling test).
        PIC lists only words whose picture fits their meaning in every unit that uses them; a unit may add or turn one off with cfg.pics {word: a library picture path, or null}.
        No letters in any picture, and the img has no alt text, so the picture never gives the spelling away. */
     var PICS = {}; Object.keys(PIC).forEach(function (w) { PICS[w] = PIC[w]; }); Object.keys(C.pics || {}).forEach(function (w) { PICS[w] = C.pics[w]; });
