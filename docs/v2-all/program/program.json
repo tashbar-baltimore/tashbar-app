@@ -1315,12 +1315,13 @@
      },
      {
       "skill": "Times and division facts through 12 (x11 from her Book 7)",
-      "lesson": "",
+      "lesson": "g4-math/fact12",
       "plan": "/g4-math/fact12.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md); her Book 7",
       "code": "MATH.OPS.L05.12",
       "game": "The Sky Bridges, levels M11, M12, MZ, DZ (chapter 7, The Far Ridge)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next; HALF.map line added"
      },
      {
       "skill": "Expressions, parentheses and letters (bar model with ?)",

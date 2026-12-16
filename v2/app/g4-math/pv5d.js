@@ -23,7 +23,7 @@
         why: 'Round up: ' + F(lo) + ' becomes ' + F(n) + '. The 9 rolls over to the next place.' }; },
     which: function () { var t = R(2, 9) * 10000, cs = []; while (cs.length < 6) { var x = t + R(-9, 9) * 1000 + R(0, 999); if (x % 1000 === 500 || cs.indexOf(x) >= 0) continue; cs.push(x); }
       var find = cs.filter(function (x) { return rnd(x, 10000) === t; }); if (!find.length || find.length === cs.length) return I.which();
-      return { kind: 'findall', cards: cs.map(F), find: find.map(F), say: 'Tap every one that rounds to ' + F(t) + '.', short: 'rounds to ' + F(t), why: 'Nearest ten thousand ' + F(t) + ': from ' + F(t - 5000) + ' up to ' + F(t + 4999) + '. <b>' + find.map(F).join(', ') + '</b>.' }; }
+      return { kind: 'findall', cards: cs.map(F), find: find.map(F), say: 'Nearest ten thousand. Tap each that rounds to ' + F(t) + '.', short: 'rounds to ' + F(t), why: 'Nearest ten thousand ' + F(t) + ': from ' + F(t - 5000) + ' up to ' + F(t + 4999) + '. <b>' + find.map(F).join(', ') + '</b>.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: on the number line', n: 4, gen: function (k) { return [function () { return I.line(1000); }, I.look, function () { return I.line(10000); }, function () { return I.pad(1000); }][k](); } },
@@ -38,7 +38,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The headline', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Is 92,718 about 93,000?', show: B('92,718'), opts: ['Yes: 718 is past halfway', 'No: it is about 92,000', 'No: it is about 90,000'], right: 0, n: 'yes',
+    PV.ask(sc, { kind: 'pick', say: 'Is 92,718 about 93,000?', show: B('92,718'), opts: ['Yes: 718 is past halfway', 'No: it rounds down to 92,000', 'No: it rounds down to 90,000'], right: 0, n: 'yes',
       why: '92,718 is between 92,000 and 93,000. 718 is past 500, halfway. So <b>about 93,000</b>.', pay: 'The headline is right!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -77,7 +77,7 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid rounded 38,650 to the nearest thousand: 38,700.', show: G4.oopsShow(PIC.dovid, 'Dovid', '38,700 ?'),
-      opts: ['He rounded to the hundred. It is 39,000.', 'He should round down: 38,000.', 'He is right.'], right: 0, n: '39,000',
+      opts: ['He rounded to the hundred. It is 39,000.', 'He should round down to 38,000 instead.', 'He is right. Nothing needs fixing.'], right: 0, n: '39,000',
       why: 'Nearest thousand: look at the hundreds, 6. Round up: 39,000.', pay: 'Find the right place first!' }, 'learn', function () {
       var it = { kind: 'pad', n: 39000, max: 7, say: 'Fix it. Round to the nearest thousand.', show: B('38,650'), why: 'The hundreds digit is 6: round up. <b>39,000</b>.' }; PV.ask(sc, it, 'learn', PV.go);
     });

@@ -5,20 +5,21 @@
 (function () {
   var R = PV.rnd, F = PV.fmt, B = G4.big;
   var PIC = { scene: '/pics/core-math-pv0501-today.webp', alt: 'Two boys look up at a tall fundraising board shaped like a thermometer outside a shul being built', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
-  var zeroTop = function () { for (;;) { var k = R(5, 6), s = String(R(1, 9)); for (var i = 1; i < k; i++) s += (i < k - 1 && R(0, 2)) ? '0' : String(R(0, 9)); var a = +s; if ((s.match(/0/g) || []).length < 2 || a % 10 === 9) continue;
+  var zeroTop = function () { for (;;) { var k = R(5, 6), s = String(R(1, 9)); for (var i = 1; i < k; i++) s += (i < k - 1 && R(0, 2)) ? '0' : String(R(0, 9)); var a = +s; if ((s.match(/0/g) || []).length < 2 || s[k - 2] !== '0' || a % 10 === 9) continue;
       var b = R(Math.floor(a / 10), a - 1); if (b % 10 > a % 10) return [a, b]; } };
   var plain = function () { for (;;) { var a = R(20000, 999999), b = R(10000, a - 1000); var t = 0, x = a, y = b; while (y) { if (x % 10 < y % 10) t++; x = Math.floor(x / 10); y = Math.floor(y / 10); } if (t >= 2) return [a, b]; } };
   var I = {
     sub: function (p) { p = p || plain(); return { kind: 'col', op: '-', a: p[0], b: p[1], n: p[0] - p[1], say: 'Subtract in columns.', short: F(p[0]) + ' − ' + F(p[1]), why: F(p[0]) + ' − ' + F(p[1]) + ' = <b>' + F(p[0] - p[1]) + '</b>.' }; },
     zero: function () { return I.sub(zeroTop()); },
     round: function () { var g = R(1, 9) * 100000, b = R(10000, g - 1000); if (g > 900000) g = 900000; return I.sub([g, b]); },
-    back: function () { var p = zeroTop(), d = p[0] - p[1]; return { kind: 'pad', n: p[0], max: 7, say: 'Check it by adding back.', show: B(F(p[0]) + ' − ' + F(p[1]) + ' = ' + F(d)) + '<p style="text-align:center;font-size:22px;margin:6px 0 0">' + F(d) + ' + ' + F(p[1]) + ' = ?</p>', short: 'check ' + F(d) + ' + ' + F(p[1]),
-      why: F(d) + ' + ' + F(p[1]) + ' = <b>' + F(p[0]) + '</b>: the top number again, so the take-away was right.' }; },
+    back: function () { var p = zeroTop(), d = p[0] - p[1], off = R(0, 1) ? 0 : PV.pick([1000, 100, 10]), g = d + off, sum = g + p[1];
+      return { kind: 'pick', say: 'Add back to check. Is it right?', show: B(F(p[0]) + ' − ' + F(p[1]) + ' = ' + F(g)), opts: ['Yes, it adds back.', 'No, it does not.'], right: off ? 1 : 0, n: off ? 'no' : 'yes', short: 'check ' + F(p[0]) + ' − ' + F(p[1]),
+        why: F(g) + ' + ' + F(p[1]) + ' = ' + F(sum) + '. ' + (off ? 'That is not ' + F(p[0]) + ', so it is wrong. The answer is <b>' + F(d) + '</b>.' : 'That is the top number, so <b>it is right</b>.') }; },
     nines: function () { var z = PV.pick(['3,005', '60,004', '50,000', '700,002']), n = +z.replace(/,/g, ''), s = String(n), j = s.length - 2; var o = s.split(''); o[0] = String(+o[0] - 1); for (var i = 1; i < s.length - 1; i++) o[i] = '9'; o[s.length - 1] = String(+s[s.length - 1] + 10);
       var right = o.slice(0, -1).join('') + '|' + o[s.length - 1], w1 = s.slice(0, -1) + '|' + (+s[s.length - 1] + 10), w2 = String(+s[0] - 1) + s.slice(1, -1) + '|' + (+s[s.length - 1] + 10);
       var fmt = function (t) { var q = t.split('|'); return q[0].split('').concat([q[1]]).join(' · '); };
       return G4.shuf({ kind: 'pick', say: 'Trade for the ones. What does the top become?', show: B(z), opts: [fmt(right), fmt(w2), fmt(w1)], right: 0, n: fmt(right), short: 'trade across zeros in ' + z,
-        why: 'Go left to the ' + s[0] + ': it becomes ' + (+s[0] - 1) + '. Each 0 becomes 9. The ones get 10: <b>' + fmt(right) + '</b>.' }); }
+        why: 'Go left to the ' + s[0] + ': it becomes ' + (+s[0] - 1) + '. Each 0 becomes 9. The ones get 10 more: <b>' + fmt(right) + '</b>.' }); }
   };
   var LEVELS = [
     { name: 'Level 1: trade across zeros', n: 4, gen: function (k) { return [I.nines, I.zero, I.nines, I.zero][k](); } },
@@ -33,7 +34,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The building fund', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Add or take away to find it?', show: B('$100,000 goal · $63,482 raised'), opts: ['Take away: goal − raised', 'Add: goal + raised', 'Add: raised + 1,000'], right: 0, n: 'take away',
+    PV.ask(sc, { kind: 'pick', say: 'Add or take away to find it?', show: B('$100,000 goal · $63,482 raised'), opts: ['Take away: goal − raised', 'Add them up: goal + raised', 'Add on: raised + 1,000 more'], right: 0, n: 'take away',
       why: 'How much more = the goal take away what we have: <b>100,000 − 63,482</b>.', pay: 'Take away!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
@@ -57,7 +58,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Ones: 2 is less than 6. Tap Trade. It goes left past the zeros.', false]; var it = I.sub([50002, 18456]); it.pay = '31,546!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['What happens to each 0?', true];
     PV.ask(sc, { kind: 'who', say: 'What is 3,000 − 1? Who\'s right?', show: B('3,000 − 1'),
-      opts: [{ name: 'Dovid', say: '2,000. The 3 becomes 2.', pic: PIC.dovid }, { name: 'Chaim', say: '2,999. Each 0 becomes 9.', pic: PIC.chaim }], right: 1,
+      opts: [{ name: 'Dovid', say: '2,000. The 3 becomes a 2.', pic: PIC.dovid }, { name: 'Chaim', say: '2,999. Each 0 becomes 9.', pic: PIC.chaim }], right: 1,
       why: 'Trade across the zeros: 2 9 9 10. Then 10 − 1 = 9: <b>2,999</b>.', pay: 'Chaim turned the zeros into 9s!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Find the first digit that is not 0.', true]; PV.ask(sc, I.nines(), 'learn', PV.go); } });
@@ -72,8 +73,8 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Dovid wrote 6,004 − 2,357 = 4,353.', show: G4.oopsShow(PIC.dovid, 'Dovid', '4,353 ?'),
-      opts: ['He took the small digit from the big one.', 'He should have added them.', 'He lined up the left edges.'], right: 0, n: 'small from big',
-      why: 'The top digit goes first. 4 − 7 needs a trade across the zeros: 5 9 9 14. The answer is 3,647.', pay: 'Trade across the zeros!' }, 'learn', function () {
+      opts: ['He took the small digit from the big one.', 'He should have added the numbers instead.', 'He lined up the left edges, not the right.'], right: 0, n: 'small from big',
+      why: 'You cannot take 7 from 4. It needs a trade across the zeros: 5 9 9 14. The answer is 3,647.', pay: 'Trade across the zeros!' }, 'learn', function () {
       var it = I.sub([6004, 2357]); it.say = 'Fix it. Subtract in columns.'; PV.ask(sc, it, 'learn', PV.go);
     });
   } });

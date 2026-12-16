@@ -1065,7 +1065,8 @@
     var one = function () {
       if (li >= levels.length) { done(); return; }
       var L = levels[li], it = L.gen(k), tries = 0;
-      while (tries++ < 8 && JSON.stringify(it) === JSON.stringify(window.__ai)) it = L.gen(k);   /* never the same item twice in a row */
+      var sig = function (o) { return JSON.stringify(o, function (key, v) { return key.charAt(0) === '_' ? undefined : v; }); };   /* _steps etc. are added by the tool */
+      while (tries++ < 8 && sig(it) === sig(window.__ai)) it = L.gen(k);   /* never the same item twice in a row */
       var head = '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">' + L.name + '<span class="lvl">' + (count + 1) + ' of ' + total + '</span></p>';
       PV.ask(sc, it, 'learn', function (ok) {
         if (!ok) PV.log.practiceMiss++;
