@@ -1,0 +1,45 @@
+/* v2/app/g4-words/ws11.js: Grade 4 Word Study, Unit 11 (r-controlled er, ir, ur). Code WS.G4.U11.
+   SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 11: her skill and words (herb worse shirt curl turkey).
+   Added (same pattern, until the full list is in): fern, clerk, perch, first, bird, dirt, turn, nurse, purple. Our own sentences.
+   New rule: er, ir and ur all say /er/. No rule tells which one, so we learn each word by its look; after w, or also says /er/ (worse).
+   Builds on: Unit 9 (ar and or). Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g4-ws11', skill: 'I can spell words with er, ir and ur.', teams: 'er|ir|ur|or|ey|le|ea',
+say: { worse: 'w · or (after w, or says /er/) · s · e' },
+groups: [
+ { bin: 'er', tap: 'er', words: ['herb', 'fern', 'clerk', 'perch'] },
+ { bin: 'ir', tap: 'ir', words: ['shirt', 'first', 'bird', 'dirt'] },
+ { bin: 'ur', tap: 'ur', words: ['curl', 'turkey', 'turn', 'nurse', 'purple'] }
+],
+SENT: {
+ herb: 'Mint is a ___ that smells fresh.', fern: 'A green ___ grows in the shade.', clerk: 'The ___ put our milk in a bag.', perch: 'The bird sat on its ___.',
+ shirt: 'Put on a clean white ___ for Shabbos.', first: 'Who will be ___ in line?', bird: 'A little ___ sang outside.', dirt: 'Wipe the ___ off your shoes.',
+ curl: 'The cat likes to ___ up on the rug.', turkey: 'We had ___ for the Shabbos meal.', turn: 'It is your ___ to read.', nurse: 'The ___ checked my arm.', purple: 'Grapes can be ___ or green.'
+},
+CLUE: { herb: 'a plant used to give food taste', perch: 'a bar where a bird sits', clerk: 'a worker at a store counter', fern: 'a plant with soft, feathery leaves', curl: 'to roll up into a ball', first: 'number one in line' },
+RHY: [ ['shirt', ['dirt', 'hurt'], ['short', 'fern']], ['burn', ['turn', 'fern'], ['barn', 'herb']], ['word', ['bird', 'third'], ['ward', 'curl']], ['purse', ['nurse', 'worse'], ['pass', 'perch']], ['girl', ['curl', 'swirl'], ['goal', 'first']] ],
+warm: [ ['carpet', 'Wipe your feet on the carpet.'], ['morning', 'We daven in the morning.'] ],
+review: [ ['wonderful', 'What a wonderful day!'], ['kitchen', 'Bring it to the kitchen.'] ],
+heart: [ ['worse', 'The rain got worse.'], ['word', 'Read the first word.'], ['work', 'I finished my work.'] ],
+sortSay: 'Sort by er, ir or ur.', sortHint: 'Picture the word. Which one looks right?',
+hook: { label: 'The garden', title: 'Ari was <em>first</em> in the garden.', pic: '/pics/compost-bin-food-scraps.webp', alt: 'A wooden garden bin filled with vegetable scraps and leaves',
+ lines: ['He got <b>dirt</b> on his <b>shirt</b>.', 'Then he cut an <b>herb</b> for Ima.', 'first, shirt, herb: three spellings, one /er/ sound.'] },
+hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">A little ___ sang outside.</p>', opts: ['bird', 'burd'], right: 0, n: 'bird',
+ why: '<b>bird</b> is spelled with ir. Picture it!', pay: 'bird, with ir!' },
+teach: [
+ { label: 'er', title: 'Watch me spell <em>herb</em>.', parts: ['h', 'er', 'b'], notes: ['/h/. Write <b>h</b>.', '/er/. In herb it is <b>er</b>.', '/b/. Write <b>b</b>.'], end: 'herb: h, er, b.' },
+ { label: 'ir', title: 'Now <em>shirt</em>.', parts: ['sh', 'ir', 't'], notes: ['/sh/. Write <b>sh</b>.', '/er/. In shirt it is <b>ir</b>.', '/t/. Write <b>t</b>.'], end: 'shirt: sh, ir, t.' },
+ { label: 'ur', title: 'Now <em>turkey</em>.', parts: ['t', 'ur', 'k', 'ey'], notes: ['/t/. Write <b>t</b>.', '/er/. In turkey it is <b>ur</b>.', '/k/. Write <b>k</b>.', 'Long e at the end. Write <b>ey</b>.'], end: 'tur · key: turkey.' }
+],
+who: { kind: 'who', say: 'How do you spell "nurse"? Who’s right?', show: '<p class="spsent">The ___ checked my arm.</p>',
+ opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'nurse' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'nerse' } ], right: 0,
+ why: '<b>nurse</b> has ur, like turn and curl.', pay: 'Naftali used ur!', hint: 'Think of purse. Same ending!' },
+we3: { w: 'dirt', hint: 'd, then ir, then t.' },
+par: { who: 'Ari', pic: '/pics/compost-bin-food-scraps.webp', alt: 'A wooden garden bin of scraps',
+ text: 'I was ferst in the garden today. I got durt on my shurt. A berd sat on the fence. I cut a fresh hurb for Ima. Then I took a tern with the hose.',
+ fix: [['ferst', 'first'], ['durt', 'dirt'], ['shurt', 'shirt'], ['berd', 'bird'], ['hurb', 'herb'], ['tern', 'turn']] },
+oops: { say: 'Eli spelled curl as cirl. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
+ wrote: 'The cat likes to <b>cirl</b> up.', opts: ['curl is spelled with ur.', 'curl is spelled with er.', 'curl needs a silent e.'], right: 0, n: 'ur',
+ why: '/er/ in curl is <b>ur</b>: <b>curl</b>, like turn.', pay: 'ur, like turn!', w: 'curl' },
+done: { say: 'I can spell er, ir and ur words!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+});

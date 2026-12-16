@@ -1,0 +1,46 @@
+/* v2/app/g4-words/ws14.js: Grade 4 Word Study, Unit 14 (Plurals). Code WS.G4.U14.
+   SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 14: her skill and words (clams dresses hobbies enemies mistakes mints parents engines babies supplies).
+   Added (same pattern, until the full list is in): boxes, benches, wishes. Our own sentences.
+   New rule: most words add s. Words ending in s, x, ch or sh add es (dresses, boxes). A word ending in a consonant and y changes y to i and adds es (babies).
+   Builds on: Unit 10 (suffixes). Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g4-ws14', skill: 'I can spell plurals: s, es and ies.', teams: 'ss|ch|sh|ar|en|ie',
+say: { hobbies: 'hobby: change y to i, add es', enemies: 'enemy: change y to i, add es', babies: 'baby: change y to i, add es', supplies: 'supply: change y to i, add es',
+ dresses: 'dress + es', boxes: 'box + es', benches: 'bench + es', wishes: 'wish + es', mistakes: 'mistake + s', engines: 'engine + s' },
+groups: [
+ { bin: 'just s', tap: 'just s added', words: ['clams', 'mints', 'parents', 'mistakes', 'engines'] },
+ { bin: 'es', tap: 'es added', words: ['dresses', 'boxes', 'benches', 'wishes'] },
+ { bin: 'y to i, add es', tap: 'y changed to i', words: ['hobbies', 'enemies', 'babies', 'supplies'] }
+],
+SENT: {
+ clams: 'The ___ hid in their shells.', mints: 'Zeidy keeps ___ in his pocket.', parents: 'My ___ came to the school play.', mistakes: 'Fix your ___ and try again.', engines: 'The fire ___ raced down the street.',
+ dresses: 'Abba ___ warmly for the snow.', boxes: 'We packed our books in ___.', benches: 'Sit on the ___ in the park.', wishes: 'We sent good ___ to the chosson.',
+ hobbies: 'His ___ are chess and baseball.', enemies: 'The two kings were ___.', babies: 'The ___ slept in the nursery.', supplies: 'Bring your school ___ on Monday.'
+},
+CLUE: { enemies: 'people who fight against you', hobbies: 'things you like to do for fun', supplies: 'things you need to use', clams: 'sea animals in two shells', engines: 'machines that make things go', parents: 'a mother and a father' },
+RHY: [ ['hints', ['mints', 'prints'], ['hands', 'boxes']], ['fixes', ['boxes', 'foxes'], ['fishes', 'clams']], ['lambs', ['clams', 'jams'], ['limbs', 'mints']], ['lies', ['supplies', 'flies'], ['lays', 'wishes']], ['fishes', ['wishes', 'dishes'], ['washes', 'babies']] ],
+warm: [ ['badge', 'I got a badge.'], ['center', 'Stand in the center.'] ],
+review: [ ['wrinkle', 'Don’t wrinkle your shirt.'], ['herb', 'Mint is an herb.'] ],
+heart: [ ['children', 'The children played outside.'], ['people', 'Many people came.'], ['mice', 'The mice ran away.'] ],
+sortSay: 'Sort by how the plural is made.', sortHint: 'Does it end in s, x, ch, sh or y?',
+hook: { label: 'Supplies', title: 'Moshe packed his school <em>supplies</em>.', pic: '/pics/blue-school-backpack.webp', alt: 'A blue school backpack full of pencils and supplies',
+ lines: ['Two <b>boxes</b> of crayons. Ten <b>mints</b> for the bus.', 'supply → supplies. box → boxes. mint → mints.', 'Three ways to make a plural!'] },
+hookb: { kind: 'pick', say: 'Which plural is spelled right?', show: '<p class="spsent">We packed our books in ___.</p>', opts: ['boxs', 'boxes'], right: 1, n: 'boxes',
+ why: 'box ends in x, so add <b>es</b>: <b>boxes</b>.', pay: 'x, then es!' },
+teach: [
+ { label: 's', title: 'Watch me spell <em>parents</em>.', parts: ['parent', 's'], notes: ['One: <b>parent</b>.', 'More than one? Just add <b>s</b>.'], end: 'parent + s: parents.' },
+ { label: 'es', title: 'Now <em>dresses</em>.', parts: ['dress', 'es'], notes: ['One: <b>dress</b>. It ends in s.', 'After s, x, ch or sh, add <b>es</b>. You hear an extra beat.'], end: 'dress + es: dresses.' },
+ { label: 'ies', title: 'Now <em>babies</em>.', parts: ['bab', 'i', 'es'], notes: ['One: <b>baby</b>. Before y there is a consonant, b.', 'So change y to <b>i</b>.', 'Then add <b>es</b>.'], end: 'baby → babies.' }
+],
+who: { kind: 'who', say: 'How do you spell "hobbies"? Who’s right?', show: '<p class="spsent">His ___ are chess and baseball.</p>',
+ opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'hobbys' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'hobbies' } ], right: 1,
+ why: 'hobby ends in b + y. Change y to i, add es: <b>hobbies</b>.', pay: 'Dovid changed y to i!', hint: 'What comes before the y?' },
+we3: { w: 'benches', hint: 'bench ends in ch, so add es.' },
+par: { who: 'Moshe', pic: '/pics/blue-school-backpack.webp', alt: 'A blue school backpack full of supplies',
+ text: 'My parentes helped me pack my school supplys. I put my crayons in two boxs. I took some mintes for the bus. I sat on the benchs at the bus stop. I made no mistakez today.',
+ fix: [['parentes', 'parents'], ['supplys', 'supplies'], ['boxs', 'boxes'], ['mintes', 'mints'], ['benchs', 'benches'], ['mistakez', 'mistakes']] },
+oops: { say: 'Eli spelled wishes as wishs. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
+ wrote: 'We sent good <b>wishs</b>.', opts: ['wish ends in sh, so add es.', 'wish changes y to i.', 'wishes has two s’s.'], right: 0, n: 'es',
+ why: 'After sh, add <b>es</b>: <b>wishes</b>.', pay: 'sh, then es!', w: 'wishes' },
+done: { say: 'I can spell plurals!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+});
