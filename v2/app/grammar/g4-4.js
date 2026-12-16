@@ -33,6 +33,7 @@ GRU({
   photos: [['/pics/core-c45-b2-ch7.webp', 'A search drone flies over the stone arrow'], ['/pics/core-c45-b2-ch9.webp', 'Dovid watches the drone screen at the trailhead'], ['/pics/core-c45-b2-ch10.webp', 'The story told at the campfire']],
   hook: { label: 'The drone finds them', title: 'Two things happen at once',
     pic: '/pics/core-c45-b2-ch9.webp', alt: 'Dovid watches the drone screen at the trailhead with Reb Akiva',
+    pair: [{ text: '<b>The drone flew over the hill.</b>' }, { text: '<b>Dovid saw the arrow.</b>' }], point: 'Two short sentences can join into one.',
     lines: ['<b>The drone flew over the hill.</b>', '<b>Dovid saw the arrow.</b>', 'Two short sentences.', 'Today: join them into <b>one</b>.'] },
   hookb: P('Which one joins the two sentences?', '<b>The drone flew over the hill. Dovid saw the arrow.</b>', ['The drone flew over the hill, and Dovid saw the arrow.', 'The drone flew over the hill and over the white stone arrow.', 'The drone flew over the hill Dovid saw the arrow.'], 0, 'Both sentences stay whole. A comma and <b>and</b> join them.', { pay: 'Joined!' }),
   warm: [

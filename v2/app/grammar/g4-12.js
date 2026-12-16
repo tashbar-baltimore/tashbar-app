@@ -25,6 +25,7 @@ GRU({
   photos: [['/pics/core-c45-b4-ch3-microfilm.webp', 'The boys read a 1904 newspaper on microfilm'], ['/pics/core-c45-b4-ch4-archive.webp', 'The archivist opens a water-stained old book for the boys'], ['/pics/core-c45-b4-ch5-box.webp', 'After Havdalah, Zeidy gives the box back to Yehuda']],
   hook: { label: 'What did they do?', title: 'Words that <em>do</em> things',
     pic: '/pics/core-c45-b4-ch3-microfilm.webp', alt: 'The boys read a 1904 newspaper on microfilm',
+    pair: [{ text: 'The boys <b>turned</b> the knob.' }, { text: 'Yehuda <b>wondered</b> about the fire.' }], point: 'Both words tell what they do. Some actions happen inside.',
     lines: ['The boys <b>turned</b> the knob. They <b>read</b> the old news.', 'Yehuda <b>wondered</b> about the fire.', 'Today: find the words that tell what they <b>do</b>.'] },
   hookb: P('Which word fits?', '<b>Zeidy found three ___.</b>', ['map\'s', 'maps', 'maps\''], 1, 'The maps own nothing: <b>maps</b>, no mark.', { pay: 'Maps!' }),
   warm: [

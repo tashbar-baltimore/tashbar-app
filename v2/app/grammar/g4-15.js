@@ -25,6 +25,7 @@ GRU({
   photos: [['/pics/core-c45-b4-ch5-box.webp', 'After Havdalah, Zeidy gives the box back to Yehuda'], ['/pics/core-c45-b4-ch1-photo.webp', 'Zeidy holds an old photograph on Chanukah night'], ['/pics/core-c45-b4-cover.webp', 'In the attic, Yehuda points to the star on the old map as Zeidy thinks']],
   hook: { label: 'Two verbs', title: 'Verbs that <em>help</em>',
     pic: '/pics/core-c45-b4-ch5-box.webp', alt: 'After Havdalah, Zeidy gives the box back to Yehuda',
+    pair: [{ text: 'Zeidy <b>kept</b> the box.' }, { text: 'Zeidy <b>has kept</b> the box for years.' }], point: '<b>Kept</b> is the main verb. <b>Has</b> helps it.',
     lines: ['Zeidy <b>has kept</b> the box for years.', '<b>Kept</b> is the main verb. <b>Has</b> helps it.', 'Today: find the <b>helper</b> and the <b>main verb</b>.'] },
   hookb: P('Which verb fits?', '<b>The boys ___ the box.</b>', ['opens', 'open', 'openes'], 1, 'Many boys: no -s. <b>Open</b>.', { pay: 'Open!' }),
   warm: [
