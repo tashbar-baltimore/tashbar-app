@@ -1,0 +1,22 @@
+{
+ "id": "SW-1-FIX (The Switch Yard 2.0, re-review of review 1 fixes)",
+ "reviewer": "independent (did not build it): session_01RmCu9rb9hRMJGVfU21fVTS, seat 2G2",
+ "date": "2026-12-16",
+ "kind": "game",
+ "scores": { "look": 3, "correctness": 5, "excitement": 3, "fun": 3, "feel": 4 },
+ "verdict": "Needs work (G8: every score must be 5). Review 1's C9 wording, intro font and 1.0's twists are in and work; the look is better but the station, cars and far city are still code-drawn boxes, and the Level 2 lines the grammar lessons send boys to have no twist at all.",
+ "wrong": [],
+ "checked": [
+  "node v2/tests/switch-yard.js: 6 OK, 0 FAIL (bank 32 lines, 836 cars; from GRAM.L02.01 16 cars with 2 misses to the end card and back; S5, E10, J3 on a phone; G6 23 random taps at CPU 4x).",
+  "The only bank change since review 1 (fe2eda5) is the C9 question; C9's 20 cars checked again by hand: 10 proper (baltimore, monday, june, chanukah, dovid, pesach, september, friday, hop, sukkos), 10 common (park, winter, boy, summer, teacher, city, dog, month, sukkah, holiday): all right.",
+  "Played myself, 0 page errors: Market Line D1 at 1366 to the end (12 cars, $2.20 preview, the signal turns green, 'All aboard! The trains leave on time.', the full train on the right track); Junction J1 at 1366 to the end (14 cars: twin cars came back twice); C9 at 390 (question 'Common noun or proper noun?', 2 levers 64px+, intro card in the game's font)."
+ ],
+ "change": [
+  "Look (G5): the station hall (dark boxes with arches), every train car (a plain box with a black roof) and the far city (ochre blocks behind the houses) are still code-drawn shapes; and at 1366 the signal lamp sits on Reb Yona's chest and the clock pole runs through his body (place0: move him clear of the clock and the signal), and during a car the boy signalman is hidden behind the Noun lever button. Send order GAME-E3-2 and put the station and engine in when they come.",
+  "Excitement (G3): the twists live only on 1.0's lines (green signal on the Market Line, heavy freight, twin cars on the Junction, the siding on the Clock Line). The 10 Level 2 lines S1-O12, the ones grammar g2-1..g2-10 send boys to, are still the same move car after car: give each of those chapters a twist of its own (e.g. green signal at 5 in a row on every line, a twin car on S1-S6) so something new comes every 15 seconds there too.",
+  "Feel: the end card's line 'All aboard! The trains leave on time.' leaves 'time.' alone on the second line at 1366; shorten it or widen the card."
+ ],
+ "not_checked": [
+  "G4 every word spoken (sound not checked), the 5-minute G6=1 run (the 30 s run passed), every one of the 32 lines played to the end (played D1, J1 and C9 myself, the test plays GRAM.L02.01's line)."
+ ]
+}
