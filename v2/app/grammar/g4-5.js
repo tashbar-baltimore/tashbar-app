@@ -29,9 +29,9 @@ GRU({
   hook: { label: 'The campfire story', title: 'Why did they stay?',
     pic: '/pics/core-c45-b2-ch10.webp', alt: 'At the campfire Tzvi Hirsch tells the story; the ranger holds up the red cap',
     lines: ['At the campfire, Reb Akiva asks why.', 'Tzvi Hirsch says, <b>We stayed put because it was dark.</b>', 'One part tells <b>why</b>.', 'Today: <b>complex</b> sentences.'] },
-  hookb: P('Is this a whole sentence?', '<b>because it was dark</b>', ['Yes, it is done.', 'No, it is not done.'], 1, 'Because it was dark ... then what? It <b>cannot stand alone</b>.', { pay: 'Not done!', keep: true }),
+  hookb: P('Is this a whole sentence?', '<b>because it was dark</b>', ['Yes, it is a whole sentence.', 'No, it is not done.'], 1, 'Because it was dark ... then what? It <b>cannot stand alone</b>.', { pay: 'Not done!', keep: true }),
   warm: [
-    P('Which joining word fits?', '<b>The fire was warm, ___ the night was cold.</b>', ['but', 'or'], 0, 'Warm, yet cold: something different. Use <b>but</b>.'),
+    P('Which joining word fits?', '<b>Do you want to sing, ___ do you want to rest?</b>', ['but', 'or'], 1, 'It asks him to choose. Use <b>or</b>.'),
     P('Which one has the comma right?', '', ['The fire crackled and, the boys sang.', 'The fire crackled, and the boys sang.'], 1, 'Two sentences: the comma goes before <b>and</b>.')
   ],
   teach: [
@@ -53,7 +53,7 @@ GRU({
   ],
   we: [
     T('Because the map was wet, Avrumi drew a new one.', ['Because', 'the', 'map', 'was', 'wet'], PART, 'It cannot stand alone: <b>Because the map was wet</b>. It ends at the comma.', { hint: 'Start at Because. Stop at the comma.' }),
-    W('Which one is a complex sentence?', '', ['Avrumi', 'The rain fell, and the boys waited.'], ['Tzvi Hirsch', 'Until the rain stopped, the boys waited.'], 1, '<b>Until the rain stopped</b> cannot stand alone. The other is two whole sentences: compound.', { hint: 'Can both parts stand alone?', pay: 'Complex!' }),
+    W('Which one is a complex sentence?', '', ['Avrumi', 'The rain fell all night, and the boys waited.'], ['Tzvi Hirsch', 'Until the rain stopped, the boys waited.'], 1, '<b>Until the rain stopped</b> cannot stand alone. The other is two whole sentences: compound.', { hint: 'Can both parts stand alone?', pay: 'Complex!' }),
     P(WD, '<b>Stay under the ledge ___ the storm passes.</b>', ['because', 'until'], 1, 'Stay there up to the time the storm passes: <b>until</b>.', { hint: 'Say the sentence with each word.' }),
     P('Which one has the comma right?', '', ['If we stay together we will be safe.', 'If we stay together, we will be safe.', 'If, we stay together we will be safe.'], 1, 'The if part comes first, so the comma goes after it: <b>together,</b>', { hint: 'Find where the if part ends.' })
   ],
@@ -63,7 +63,7 @@ GRU({
     T('Avrumi drew a map while Tzvi Hirsch held the light.', ['while', 'Tzvi', 'Hirsch', 'held', 'the', 'light'], PART, 'It cannot stand alone: <b>while Tzvi Hirsch held the light</b>.'),
     T('Hikers are safe if they stay together.', ['if', 'they', 'stay', 'together'], PART, 'It cannot stand alone: <b>if they stay together</b>.'),
     So('Can it stand alone?', ALONE, [['the boys waited', 0], ['until the boys waited', 1], ['when the drone flew over', 1], ['the drone flew over', 0]], 'Sentences: <b>the boys waited, the drone flew over</b>. Not done: <b>until ..., when ...</b>'),
-    P('Which part cannot stand alone?', '<b>Tzvi Hirsch slipped because the rock was wet.</b>', ['Tzvi Hirsch slipped', 'because the rock was wet'], 1, '<b>because the rock was wet</b> is not done by itself.'),
+    P('Which part cannot stand alone?', '<b>Tzvi Hirsch slipped on the steep wet rock because it rained.</b>', ['Tzvi Hirsch slipped on the steep wet rock', 'because it rained'], 1, '<b>because it rained</b> is not done by itself.'),
     P('Which part cannot stand alone?', '<b>Before the sun rose, the boys woke up.</b>', ['Before the sun rose', 'the boys woke up'], 0, '<b>Before the sun rose</b> is not done by itself.')
   ],
   L2: [
