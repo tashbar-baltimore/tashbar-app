@@ -269,16 +269,16 @@ Work order (each step committed and pushed when it works; the preview updated at
 20. Look-alike cards: the boy sees the two letters with one name under each (Samech / Mem at the end); the how-to-tell
    line goes to the grown-up bar and the General says it. Looked at lessons 22 and 33 at 390 (חָכָם chaw-chawm right).
 21. Looked at Siddur Palace lesson 61 at 1366: readings right; the dagesh in טֹּבוּ is a question for the rebbe (COURSE-PLAN.md).
-22. (FRONT, session_01JPKZXGTLLr4nivcXdvp6bB) Looked at lessons 1-21 at 1366, every card (no text spilling out, no console errors). Fixed:
-   a new nekudah is met under Mem (its picture's letter), not under Alef, which he meets only in lesson 17 (also on the look-alike card);
+22. (FRONT, session_01JPKZXGTLLr4nivcXdvp6bB) Looked at lessons 0-20 at 1366, every card (no text spilling out, no console errors). Fixed:
+   a new nekudah is met under Mem (its picture's letter), not under Alef, which he meets only in lesson 16 (also on the look-alike card);
    made-up words never put a dotted בּ כּ פּ תּ right after a nekudah (38 items, e.g. שָׁבָּ "shaw-baw": in real Hebrew that dot doubles);
-   real words with Pasach for lesson 16 (נַהַר na-har, דַּל dal, בַּר bar) and with Alef for lesson 17 (אָמַר aw-mar, אַל al), which had none;
+   real words with Pasach for lesson 15 (נַהַר na-har, דַּל dal, בַּר bar) and with Alef for lesson 16 (אָמַר aw-mar, אַל al), which had none;
    the General says a one-beat Watch me word (he kept the last word's line); Alef/Ayin Watch me says "Quiet letter! Just: aw!";
    a quick tap left the old card standing behind the new one (quest.js step: every showing card now leaves).
 23. Treasury (1366 and 390): word shelf = real words he read right twice, each with its meaning, wider tiles (long words touched the
    edges; made-up beats were shown as treasure); boy wording "Every letter you learn is a crown jewel"; no "jewel"/"not yet" labels.
    play-course and play-local pass; preview 1797443817-7c45.
-NEXT (FRONT seat), exact next step: look at lessons 1-21 at 390 wide (run started; scratch script: one picture per card kind,
+NEXT (FRONT seat), exact next step: look at lessons 0-20 at 390 wide (run started; scratch script: one picture per card kind,
 overflow check on every card), fix anything off, then republish the preview.
 Waits on: the HoS's look at the preview; the rebbe's recordings.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
