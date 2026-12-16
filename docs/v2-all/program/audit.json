@@ -23,15 +23,14 @@
  },
  "add2": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -41,19 +40,18 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "add3": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR teach (I do): 2 teaching screens (aim 3+)",
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
+   "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -63,7 +61,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "add4": {
   "exceptions": [],
@@ -88,15 +86,14 @@
  },
  "data1": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 3 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -106,19 +103,18 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "frac1": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -128,7 +124,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "g2-words/ws1": {
   "exceptions": [],
@@ -583,7 +579,6 @@
  "g3-math/frac3b": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
    "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/g3-math-b3.json: lowest score 2"
   ],
   "meets": [
@@ -592,6 +587,7 @@
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2560,15 +2556,14 @@
  },
  "len2": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2578,63 +2573,18 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "money1": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 3 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, we3, we4, practice, big, big2, mixed"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
-   "What went wrong?",
-   "mixed review",
-   "check, no hints, new set on a fail",
-   "walk away with",
-   "something that grows",
-   "pictures only from the art library",
-   "independent review, no score below 3"
-  ],
-  "ok": false
- },
- "money2": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)",
-   "AIM FOR a picture on every screen: 8 of 14 screens: words only on hookb, teach1, teach2, teach3, we1, big2"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "teach (I do)",
-   "together (we do)",
-   "practice ladder",
-   "What went wrong?",
-   "mixed review",
-   "check, no hints, new set on a fail",
-   "walk away with",
-   "something that grows",
-   "pictures only from the art library",
-   "independent review, no score below 3"
-  ],
-  "ok": false
- },
- "num1": {
-  "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
-  ],
-  "meets": [
-   "a hook",
-   "review of an earlier lesson",
-   "teach (I do)",
-   "together (we do)",
-   "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2644,7 +2594,49 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
+ },
+ "money2": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
+  ],
+  "ok": true
+ },
+ "num1": {
+  "exceptions": [],
+  "fails": [],
+  "meets": [
+   "a hook",
+   "review of an earlier lesson",
+   "teach (I do)",
+   "together (we do)",
+   "practice ladder",
+   "big hands-on moment",
+   "What went wrong?",
+   "mixed review",
+   "check, no hints, new set on a fail",
+   "walk away with",
+   "something that grows",
+   "pictures only from the art library",
+   "a picture on every screen",
+   "independent review, no score below 3"
+  ],
+  "ok": true
  },
  "num2": {
   "exceptions": [],
@@ -2669,15 +2661,14 @@
  },
  "pv1": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2687,7 +2678,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "pv2": {
   "exceptions": [],
@@ -2712,15 +2703,14 @@
  },
  "pv3": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2730,7 +2720,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "pv4": {
   "exceptions": [],
@@ -2755,15 +2745,14 @@
  },
  "sub1": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2773,7 +2762,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "sub2": {
   "exceptions": [],
@@ -2819,9 +2808,7 @@
  },
  "word1": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR a picture on every screen: 8 of 14 screens: words only on teach1, teach2, teach3, we3, we4, mixed"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -2835,21 +2822,21 @@
    "walk away with",
    "something that grows",
    "pictures only from the art library",
+   "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "word2": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 0 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2859,6 +2846,6 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  }
 }
