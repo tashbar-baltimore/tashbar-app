@@ -1,0 +1,122 @@
+{
+ "batch": "L1-MATH-E: g1-math/tenml, takt, eqs, story (Level 1 Math lessons 17-20) by seat 2L0",
+ "reviewer": "independent (seat 1L2, session_011aBuQqRSLkTiZtmf5vcdfs; built none of these lessons)",
+ "date": "2026-12-16",
+ "kind": "lesson review",
+ "how": "Read all four lesson files line by line (every generator's ranges, every pick's choices, every why, the big moments and oops). Played all four to Done at 1366 (3 stars) and 390 with misses: 8 OK, 0 fails. Looked at story's 'put in' item at 390.",
+ "verdict": "tenml, takt, eqs Pass; story Needs work (one point: + is marked wrong on missing-addend stories)",
+ "lessons": {
+  "g1-math/tenml": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: chart ranges keep 10 more and 10 less on 1-100 (1-89 up, 11-99 down); pick choices are 10 more, 1 more and 10 the other way, all different.",
+   "missing": [],
+   "change": [
+    "Small: the mixed review's sign is always < (y is always in the next ten); let it be > half the time."
+   ],
+   "upgrade": []
+  },
+  "g1-math/takt": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; nt() keeps the answer above 0 and the 'took the ones' slip a real, different number; the three pick choices never repeat.",
+   "missing": [],
+   "change": [
+    "Pictures 3: the text says Pita eats whole bags of 10 figs, but the cover shows him leaping at one fig and the end shows him eating one fig. Say 'Pita eats a whole bag' only where a bag shows, or order a picture of Pita at the fig bags."
+   ],
+   "upgrade": []
+  },
+  "g1-math/eqs": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; pair() makes true, left-more and right-more each the answer in practice and the check (MISTAKES 47 met); bal() never asks for 0.",
+   "missing": [],
+   "change": [
+    "Pictures 3: the big moment is 'Five truck loads' but its cover is the brick tool shed with Hop in a flower pot. Use the truck picture (g1-pita2-p4) there."
+   ],
+   "upgrade": []
+  },
+  "g1-math/story": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Fix first",
+   "wrong_answers": [],
+   "answers": "Every number answer right.",
+   "missing": [],
+   "change": [
+    "'How many did he put in?' (Level 3, the check twice, we3, Order 5) marks + Add wrong. But 9 + ? = 16 is an adding sentence, the lesson's own 'Builds on: Lesson 14 (find the missing number)', and the why itself says '9 + ? = 16'. A boy who thinks 'add on to 9' is told he is wrong. Let + lead to '9 + ? = 16' (pad answer 7) as well as − to '16 − 9 = ?', or drop the add/take-away gate for these stories.",
+    "The end picture is Hop bouncing in the bakery: not the market. Use a market picture.",
+    "At 390 the '− Take away' button wraps to two lines ('− Take / away'); shorten to '− Take away' on one line (smaller text) or 'Take away −'."
+   ],
+   "upgrade": [
+    "The story kind's + / − gate is a two-choice step that counts a miss (rule 12 in spirit): after the gate he still solves, so it is not a pure guess, but a third button ('I need more facts') or tapping the clue words first would make him think."
+   ]
+  }
+ }
+}

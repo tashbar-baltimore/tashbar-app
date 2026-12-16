@@ -1,0 +1,533 @@
+{
+ "batch": "WS-G1-RULES (g1-words/ws1-ws16 re-review for rules 11-14; maker l1-unit.js, check-read.js)",
+ "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read the maker diff (57bb7fd3, 601c53cd), check-read.js, and every unit's opening, SENT, Who's right?, the note to fix and its marks, heart words. Ran check-read.js (0) and check-keys.js (0 fails); ran a copy of check-read.js that also reads the opening's title and point box: 79 words in 16 units. Looked at Unit 1's opening at 1366. Play test: see 'played'.",
+ "played": "32 OK, 0 fails (all 16 to Done at 1366 all right and 390 with misses)",
+ "summary": "No wrong answers in the data except one false why (ws8 oops). Rules 12, 13, 14 met (three Who's right? choices, finds 3 of 6, marked-spot oops, capitals, point box). Rule 11 not met: the point box (all 16) and some titles use words not taught yet, including the HoS's own example 'middle' (Units 1-5).",
+ "three_changes": [
+  "1. Rule 11: point box and title with taught words only (all 16 units); add title and point to check-read.js.",
+  "2. ws8: true why for tch.",
+  "3. ws15: no 'pork' decoy; ws9/ws10: no story line that repeats the title."
+ ],
+ "lessons": {
+  "g1-words/ws1": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box and title)",
+   "wrong_answers": [],
+   "answers_checked": "SENT spelling test (word spoken first). Who's right mop/map/mep, map right. Oops jom: the o marked (right). Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, slowly, middle, sound, like, apple. The title: not, his. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws2": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box and title)",
+   "wrong_answers": [],
+   "answers_checked": "Who sit/set/sat, sit right. Oops set (for sit): e marked, right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, slowly, middle, sound, like, igloo. The title: wants. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws3": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box)",
+   "wrong_answers": [],
+   "answers_checked": "Who hup/hop/hip, hop right. Oops dag: a marked, right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, slowly, middle, sound, like, octopus. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws4": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box and title)",
+   "wrong_answers": [],
+   "answers_checked": "Who pen/pin/pan, pen right. Oops bid: i marked, right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, slowly, middle, sound, like, egg. The title: jumps. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws5": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box)",
+   "wrong_answers": [],
+   "answers_checked": "Who mad/mud/mid, mud right. Oops cap (for cup): a marked, right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, slowly, middle, sound, like, umbrella. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws6": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box)",
+   "wrong_answers": [],
+   "answers_checked": "Who swim/sim/swem, swim right. Oops fog (for frog): gap after f, right. Sort piles dr/fl vs one sound: right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, slowly, are, sounds, side. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws7": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box and title)",
+   "wrong_answers": [],
+   "answers_checked": "Who sip/ship/shap, ship right. Oops fis: s marked (needs sh), right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: tooth, listen, letters, say, one, new, sound. The title: tooth. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws8": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 1,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box and title), and one false why",
+   "wrong_answers": [
+    "oops why: 'Most words with a short vowel end in tch' is false as written (most short-vowel words do not end in tch at all). Say: 'After a short vowel, /ch/ at the end is most often tch: catch, match. A few use ch: much, rich.'"
+   ],
+   "answers_checked": "Who catch/cach/cath, catch right. Oops cach: gap before ch, right; its why is false as written (see wrong_answers). Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: listen, start, letters, say, sound. The title: look. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws9": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box)",
+   "wrong_answers": [],
+   "answers_checked": "Who tap/tape/tope, tape right. Oops cak: gap at the end, right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, says, quiet, magic. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again.",
+    "Rule 14: the opening's story line repeats the title ('Shmuli made a cake!'): a line with no job. Give it new news or drop it."
+   ]
+  },
+  "g1-words/ws10": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box)",
+   "wrong_answers": [],
+   "answers_checked": "Who pine/pin/pane, pine right. Oops bik: gap at the end, right. Long-i find: kite, pipe, bike, slide, dime vs pin, kit, hid...: right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, says, quiet, magic. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again.",
+    "Rule 14: the opening's story line repeats the title ('Shmuli and Eli dive in!'): a line with no job. Give it new news or drop it."
+   ]
+  },
+  "g1-words/ws11": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box and title)",
+   "wrong_answers": [],
+   "answers_checked": "Who hop/hope/hape, hope right. Oops rop: gap at the end, right. Sort by sound: boat, goat, coat are long o pictures (fine by sound). Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: says, quiet, magic. The title: snowman. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws12": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box)",
+   "wrong_answers": [],
+   "answers_checked": "Who seed/sed/sid, seed right. Oops fet: e marked, right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws13": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box and title)",
+   "wrong_answers": [],
+   "answers_checked": "Who cot/coat/cat, coat right. Oops rod (for road): o marked, right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, here. The title: look, out, window. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws14": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box and title)",
+   "wrong_answers": [],
+   "answers_checked": "Who night/nit/net, night right. Oops fli: i marked, right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, letters. The title: dark, barn. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  },
+  "g1-words/ws15": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 2,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box and title)",
+   "wrong_answers": [],
+   "answers_checked": "Who pack/park/pork, park right. Oops con: gap before n, right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, together. The title: visit. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again.",
+    "Who's right? decoy 'pork' names a food that is not kosher on a boy's screen (RULES 2, MISTAKES 38 kind). Use another misspelling of park, e.g. 'pak' or 'purk'."
+   ]
+  },
+  "g1-words/ws16": {
+   "reviewer": "independent (seat FIX1, session_0185JPkxBZppDTjyh1BHKxgQ; built none of Level 1 Word Study or its maker; fixes Level 2 Word Study for rule 11)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 2,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Not ready: rule 11 (the opening's point box)",
+   "wrong_answers": [],
+   "answers_checked": "Who coyn/coin/con, coin right; its why true ('most common'). Oops boi: i marked, right. Every SENT is a spelling test (the voice says the word first), so a second word that fits is not a wrong answer. Heart sentences are only heard.",
+   "missing": [],
+   "change": [
+    "Rule 11 (NEVER BEND): the opening still shows words he cannot read yet. The Point box: say, together. RULES.md 11 names the opening, and its own example is 'middle' at Unit 1; the Level 2 check (decodable.py) counts the opening's title as read. The voice reading it does not make it a word he can read. Write the point with only taught words (Unit 1: 'm · a · t. Mat has a.'; the apple picture can carry 'like apple'), or move the teacher words to the spoken line and keep the box to the example; give each title only taught words.",
+    "check-read.js: add the opening's title and point to the words it checks (as decodable.py does), so this cannot slip again."
+   ]
+  }
+ }
+}

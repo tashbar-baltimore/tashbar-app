@@ -184,9 +184,9 @@ WSU({
 "/g/. Write <b>g</b>.",
 "/r/ right after it. Write <b>r</b>. You hear both: a blend.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /s/ at the end? Write <b>ss</b>."
+"/s/ at the end. Grass has two: <b>ss</b>."
 ],
-"end": "gr is a blend. Short vowel, then s: ss."
+"end": "gr is a blend. Grass ends in ss."
 },
 {
 "label": "blend at the end",
@@ -286,13 +286,13 @@ WSU({
 "alt": "Dovid",
 "wrote": "Cows like to eat <b>gras</b>.",
 "opts": [
-"Short a, then s at the end: ss.",
+"Grass ends in ss.",
 "He left out the r.",
 "Grass needs an e at the end."
 ],
 "right": 0,
 "n": "ss",
-"why": "Short a, then /s/ at the end: <b>ss</b>.",
+"why": "Grass ends in two s's: <b>ss</b>, like class and dress.",
 "pay": "grass has ss!",
 "w": "grass"
 },
