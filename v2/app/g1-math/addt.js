@@ -19,7 +19,7 @@
     tnt: function (pic) { var a = R(1, 7); return add(a, R(1, 9), R(1, 8 - a), 0, pic); },             /* 34 + 20 */
     tno: function (pic) { var o = R(1, 7); return add(R(1, 9), o, 0, R(1, 9 - o), pic); },             /* 34 + 5 */
     /* 34 + 20: which is right? (2 added to the ones, and one ten too many, are the choices) */
-    pick: function () { var ta = R(2, 6), oa = R(1, 7), tb = R(1, 8 - ta), a = ta * 10 + oa, n = a + tb * 10, opts = [String(n), String(a + tb), String(n + 10)];
+    pick: function () { var ta = R(2, 6), oa = R(1, 7), tb = R(1, 8 - ta), a = ta * 10 + oa, n = a + tb * 10, opts = [String(n), String(a + tb), String(Math.random() < 0.5 ? n - 10 : n + 10)];
       return G4.shuf({ kind: 'pick', say: 'What is ' + a + ' + ' + tb * 10 + '?', show: BG(a + ' + ' + tb * 10), opts: opts, right: 0, n: String(n), short: a + ' + ' + tb * 10,
         why: tb * 10 + ' is ' + tb + ' tens. Add them to the tens: ' + ta + ' + ' + tb + ' = ' + (ta + tb) + ' tens. <b>' + n + '</b>.' }); }
   };
