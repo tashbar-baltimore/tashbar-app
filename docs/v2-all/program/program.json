@@ -113,8 +113,10 @@
      },
      {
       "skill": "Diphthongs ou, ow, oi, oy",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws16.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U16",
+      "game": "Snowline (level to come)"
      }
     ],
     "2": [
