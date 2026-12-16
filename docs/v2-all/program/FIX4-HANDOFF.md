@@ -57,3 +57,7 @@ FIX4 has no quiet builder's findings left. Take the next open item of PROMPT-V5 
 ## FIX4-B: grammar/g3-14 (3L2 quiet) — re-review asked 2026-12-16 23:05 UTC
 - NC third choice now 'it has the comma already' (right in L1 and check); 0 fails; audit 267/273 (rest: reviews not yet done).
 - Next: wait for the FIX4-B re-review; meanwhile review the oldest batch not mine, or bring in pictures. EXTRAS-WOOD cut-* (10) have no written order in the repo and no lesson on this branch: left. MIDBAR-DASH-9: game paused.
+
+## GRAM-G4-F review (done 2026-12-16 ~23:40 UTC)
+- `docs/v2-gallery/reviews/grammar-g4-f-fix4.json`: g4-27 Needs work (four spelling picks with two right spellings; MISTAKES 69); g4-26 Pass 3, g4-28/29/30 Pass. Builder 3L3 told in the LANES row.
+- Waiting: FIX4-B re-review (g3-14). Next: any open review not mine; else pictures with a written order and a lesson to use them.

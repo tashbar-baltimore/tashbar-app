@@ -1,0 +1,124 @@
+{
+ "batch": "GRAM-G4-F",
+ "reviewer": "FIX4 (session_01RmCu9o2pvR9DmxC6yCVeWj), built none of Level 4 grammar",
+ "date": "2026-12-16",
+ "how": "Read g4-26..g4-30 line by line against each header's rules; worked every pick, tap, build, sort and Who's right, the teach word marks (punctuation is its own token, so g4-27 teach 3 [0,2],[4,6],[8,10] are right), the big moment taps and builds. Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. focus.py: none flagged.",
+ "verdict": "Needs work (g4-27: four spelling picks with two words spelled right); g4-26, g4-28, g4-29, g4-30 Pass with the changes below",
+ "lessons": {
+  "grammar/g4-26": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Every 'Which one is in the right order?' (hookb, we 1, all of Level 1, 3 in Level 2, 6 in the check) and two Who's right? offer a noun-first third choice ('a box big red', 'maps two old', 'cap blue nice'). No one says it, so after one item he crosses it out and the ask is a two-way guess. Make the third a second real-sounding wrong order: 'a big brown box' / 'a brown big box' / 'an old big box'; 'two old maps' / 'old two maps' / 'big two maps'.",
+    "Teach card 1 shows all five kinds at once ('Two nice big old red boxes') but nothing after uses more than two: fine as a picture of the order; keep the spoken line short."
+   ]
+  },
+  "grammar/g4-27": {
+   "verdict": "Needs work",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [
+    "'Which one is spelled right?' offers two words spelled right, and one is marked wrong: Level 2 'Of the three boys, Dovid is the ___.' thinest / thinnest / thinner (thinner is spelled right); check 'This is the ___ day of the year.' hotest / hottest / hotter; check 'Zeidy told the ___ joke.' funnyest / funniest / funnier; check 'This rope is ___ than that one.' wideer / wider / widest. A boy who answers the question asked can be marked wrong."
+   ],
+   "change": [
+    "Fix the four: either ask 'Which word fits and is spelled right?' (and the why names both reasons), or make the third choice a second misspelling (thinest / thinnest / thinnist; hotest / hottest / hottist; funnyest / funniest / funnyist; wideer / wider / widr). Look at the three that are fine today (biger/bigger/bigest, nicest/niceest/nicst, happyer/happyest/happier) the same way.",
+    "Add MISTAKES 69 to your sweep of 3L3's other spelling picks (Lessons 21-25)."
+   ]
+  },
+  "grammar/g4-28": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Level 1 and the check: the made-up form (helpfuller, colorfulest, comfortablest) is never right in 16 picks, so the ask is more-or-most. That is the skill, so it stands; Level 2's short words (darker, smallest) keep -er/-est honest. Consider one more short-word item in the check."
+   ]
+  },
+  "grammar/g4-29": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Small: 'more good' and 'most good' appear only as wrong choices; fine. 'The dust was worse than last week' compares this week's dust to last week's: say 'than it was last week' for a weaker reader."
+   ]
+  },
+  "grammar/g4-30": {
+   "verdict": "Pass",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "wrong_answers": [],
+   "change": [
+    "Mixed 3: 'box small old a' is not a phrase and 'a old small box' breaks a/an; make the wrong choices 'an old small box' and 'a small box old'.",
+    "Level 2 tap 'Yesterday we searched the attic upstairs.': upstairs tells about the attic more than about searched; 'Yesterday we searched upstairs.' is cleaner."
+   ]
+  }
+ }
+}
