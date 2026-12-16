@@ -64,6 +64,7 @@
       why: '11 is a full ten and 1 more. 8 is not even a full ten. <b>11</b> is more.', pay: 'Dovid saw the full ten!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which comes first on the path?', true]; PV.ask(sc, small3([17, 14, 20]), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Which one has a full ten?', true]; PV.ask(sc, big3([9, 14, 6]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five boxes: one more or one less plum */
   var ORD = [[13, 1], [16, -1], [10, 1], [19, 1], [12, -1]], oi = 0;

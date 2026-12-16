@@ -30,7 +30,7 @@
     { name: 'Level 2: counting back', n: 3, gen: function (k) { return [I.kd, I.pd, I.pu][k](); } },
     { name: 'Level 3: mixed rows', n: 3, gen: function (k) { return [I.pd, I.ku, I.kd][k](); } }
   ];
-  var checkSet = function () { return [I.pu(), I.kd(), I.ku(), I.pd(), I.pu(), I.kd()]; };
+  var checkSet = function () { return [I.kd(), I.pu(), I.ku(), I.pd(), I.kd(), I.pu()]; };   /* starts with a row that counts back: the mixed review ends with one that counts on */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Splash!', run: function (sc) {
     PV.show(sc, STAGE.say('Splash! A <em>number</em> card fell in!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -52,6 +52,10 @@
     G4.worked(sc, 'This row counts <em>back</em>.', [ROW(19, -1, 5, 3), ROW(19, -1, 5, 3) + G1M.big('17, ?, 15'), ROW(19, -1, 5, 3, true)],
       ['19, 18, 17: the numbers get smaller.', 'Before the gap: 17. After it: 15.', 'One less than 17: 16. Not 18!'], 'Look which way the row goes.');
   } });
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: check it', run: function (sc) {
+    G4.worked(sc, '<em>Check</em> your number.', [ROW(11, 1, 5, 3), ROW(11, 1, 5, 3, true), G1M.big('11, 12, 13, 14, 15')],
+      ['Before the gap: 13. So 14 goes in.', 'Put 14 in the gap.', 'Say the whole row. It counts on!'], 'Put it in. Say the row. Does it count right?');
+  } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What comes after 11?', false];
     var it = gapPad(10, 1, 2); it.pay = '12!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Does the row go up or down?', true];
@@ -60,6 +64,7 @@
       why: 'The row counts back: 19, <b>18</b>, 17. 20 is already there.', pay: 'Dovid saw it go back!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count back one.', true]; PV.ask(sc, gapPick(18, -1, 1), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['What comes after 14?', true]; PV.ask(sc, gapPad(14, 1, 1), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* put back five cards: 11 to 20 with five gaps, filled one by one */
   var GAPS = [1, 3, 4, 6, 8], gi = 0;

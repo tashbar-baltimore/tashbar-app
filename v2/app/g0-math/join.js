@@ -55,6 +55,7 @@
       why: 'Count each one once: 1, 2, 3, 4, 5, <b>6</b>. Eli counted one two times.', pay: 'Dovid counted each one once!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Put 3 more. Count them all.', true]; PV.ask(sc, join(4, 3), 'learn', PV.go); } });
+  S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One more is the next number.', true]; PV.ask(sc, one(7), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five plates for the family */
   var ORD = [[2, 3, 'Abba'], [4, 1, 'Zeidy'], [5, 3, 'Shmuli'], [6, 2, 'Eli'], [3, 4, 'Hop']], oi = 0;
