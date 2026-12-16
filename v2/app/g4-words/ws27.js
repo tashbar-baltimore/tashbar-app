@@ -1,8 +1,8 @@
 /* v2/app/g4-words/ws27.js: Grade 4 Word Study, Unit 27 (Homophones). Code WS.G4.U27.
    SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 27: her skill and words (root prince we've route patience).
    Added: the partner of each (prints, weave, patients), and flour/flower, knight/night, guest/guessed. Our own sentences.
-   New rule: homophones sound the same but have different spellings and meanings. Use the meaning to pick the spelling.
-   route here is said like root (a way to go). The sort is by meaning: a person, a thing, something else. Builds on: Unit 12 (silent letters). Engine: ../g2-words/ws-unit.js. */
+   New rule: homophones sound the same (or almost the same) but have different spellings and meanings. Use the meaning to pick the spelling.
+   route here is said like root (a way to go). The sort is by meaning: a person, an object, or an idea, action or time. Builds on: Unit 12 (silent letters). Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g4-ws27', skill: 'I can pick the right homophone.', teams: 'oo|ou|ow|ea|igh|kn|nce|nts|ve',
 say: { wagon: 'wag · on', frozen: 'fro · zen', pebble: 'peb · ble', their: 'th · eir (a heart word)', there: 'th · ere (a heart word)', root: 'r · oo · t (part of a plant)', route: 'r · ou · t + silent e (a way to go)', prince: 'p · r · i · n · ce (a king’s son)', prints: 'p · r · i · n · t · s (marks you leave)',
@@ -11,8 +11,8 @@ say: { wagon: 'wag · on', frozen: 'fro · zen', pebble: 'peb · ble', their: 't
  weave: 'w · ea · v · e (to make cloth)', "we've": 'we + have = we’ve' },
 groups: [
  { bin: 'names a person', tap: 'person', tapSay: 'Tap every word that names a person.', words: ['prince', 'patients', 'knight', 'guest'] },
- { bin: 'names a thing', tap: 'thing', tapSay: 'Tap every word that names a thing.', words: ['root', 'route', 'prints', 'flour', 'flower', 'night'] },
- { bin: 'something else', tap: 'other', tapSay: 'Tap words that are not people or things.', words: ['patience', 'weave', 'guessed'] }
+ { bin: 'an object', tap: 'object', tapSay: 'Tap every word for something you can touch.', words: ['root', 'prints', 'flour', 'flower'] },
+ { bin: 'an idea, action or time', tap: 'other', tapSay: 'Tap words that are not people or objects.', words: ['patience', 'weave', 'guessed', 'night', 'route'] }
 ],
 SENT: {
  prince: 'The king’s son is a ___.', patients: 'The doctor helped many ___.', knight: 'The ___ rode a horse.', guest: 'We had a ___ for Shabbos.',
@@ -20,7 +20,7 @@ SENT: {
  patience: 'Waiting in line takes ___.', weave: 'They ___ baskets from grass.', guessed: 'I ___ the right answer!'
 },
 CLUE: { route: 'a way to get somewhere', patience: 'waiting without getting upset', patients: 'people a doctor takes care of', prints: 'marks left behind', knight: 'a soldier on a horse long ago', flour: 'white powder for baking' },
-RHY: [ ['boot', ['root', 'route'], ['boat', 'guest']], ['since', ['prince', 'prints'], ['sense', 'flour']], ['sour', ['flour', 'flower'], ['sore', 'knight']], ['light', ['knight', 'night'], ['late', 'weave']], ['best', ['guest', 'guessed'], ['beast', 'root']] ],
+RHY: [ ['boot', ['root', 'route'], ['boat', 'guest']], ['since', ['prince', 'wince'], ['sense', 'flour']], ['sour', ['flour', 'flower'], ['sore', 'knight']], ['light', ['knight', 'night'], ['late', 'weave']], ['best', ['guest', 'guessed'], ['beast', 'root']] ],
 warm: [ ['wagon', 'Pull the wagon.'], ['frozen', 'The pond is frozen.'] ],
 review: [ ['pebble', 'I found a pebble.'], ['doctor', 'The doctor checked me.'] ],
 heart: [ ["we've", 'We’ve been here before.'], ['their', 'That is their house.'], ['there', 'Put it over there.'] ],

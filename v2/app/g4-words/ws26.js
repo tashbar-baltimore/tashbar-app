@@ -5,7 +5,7 @@
    wide → widen, gold → golden). Names of things with in or on are learned by look (robin, wagon). Builds on: Unit 24 (er, or, ar endings).
    Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws26', skill: 'I can spell the quiet /un/ at the end.', teams: 'ui|ai|ou|en|in|on',
+id: 'g4-ws26', skill: 'I can spell the quiet ending: en, in, on.', teams: 'ui|ai|ou|en|in|on',
 say: { shaken: 'sha · ken (from shake)', widen: 'wi · den (from wide)', frozen: 'fro · zen (from freeze)', golden: 'gold · en (from gold)',
  robin: 'rob · in', penguin: 'pen · guin (u says /w/)', raisin: 'rai · sin (s says /z/)', cousin: 'cous · in (ou says short u; s says /z/)',
  wagon: 'wag · on', lemon: 'lem · on', dragon: 'drag · on', welcome: 'wel · come', table: 'ta · ble', marble: 'mar · ble', anchor: 'an · chor',

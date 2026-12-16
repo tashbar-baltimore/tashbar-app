@@ -7,8 +7,8 @@
 WSU({
 id: 'g4-ws28', skill: 'I can spell words with prefixes and suffixes.', teams: 'ea|ie|ion',
 say: { route: 'r · ou · t + silent e (a way to go)', flour: 'fl · our (for baking)', carefully: 'care + ful + ly', incorrect: 'in + correct', beautiful: 'beauty: y to i, + ful (a heart word)', different: 'dif · fer · ent', favorite: 'fa · vor · ite (a heart word)', infrequent: 'in + frequent', interstate: 'inter + state', unkind: 'un + kind', interview: 'inter + view',
- action: 'act + ion', happily: 'happy: y to i, + ly', kindly: 'kind + ly', sadly: 'sad + ly',
- unchanged: 'un + change + d (change already ends in e)', reaction: 're + act + ion', unhappily: 'un + happy: y to i, + ly', unkindly: 'un + kind + ly' },
+ action: 'act + ion (ion says /shun/)', happily: 'happy: y to i, + ly', kindly: 'kind + ly', sadly: 'sad + ly',
+ unchanged: 'un + change + d (change already ends in e)', reaction: 're + act + ion (ion says /shun/)', unhappily: 'un + happy: y to i, + ly', unkindly: 'un + kind + ly' },
 groups: [
  { bin: 'prefix only', tap: 'a prefix only', words: ['infrequent', 'interstate', 'unkind', 'interview'] },
  { bin: 'suffix only', tap: 'a suffix only', words: ['action', 'happily', 'kindly', 'sadly'] },
@@ -16,8 +16,8 @@ groups: [
 ],
 SENT: {
  infrequent: 'Snow is ___ here. It rarely snows.', interstate: 'We drove on the ___ to New York.', unkind: 'Teasing is ___.', interview: 'The paper will ___ our principal.',
- action: 'Kind words lead to kind ___.', happily: 'The boys played ___ together.', kindly: 'The rebbi ___ helped me.', sadly: 'He waved ___ as the bus left.',
- unchanged: 'The plan stayed ___.', reaction: 'What was your ___ to the news?', unhappily: 'He sat ___ in the rain.', unkindly: 'Never speak ___ to others.'
+ action: 'Helping a friend is a kind ___.', happily: 'The boys played ___ together.', kindly: 'The rebbi ___ helped me.', sadly: 'He felt sad and waved ___ goodbye.',
+ unchanged: 'The plan stayed ___.', reaction: 'What was your ___ to the news?', unhappily: 'He did not sit happily. He sat ___.', unkindly: 'Never speak ___ to others.'
 },
 CLUE: { infrequent: 'not often', interstate: 'a highway between states', unchanged: 'not changed', reaction: 'what you do back when something happens', interview: 'to ask someone questions', action: 'something you do' },
 RHY: [ ['blind', ['unkind', 'behind'], ['blend', 'action']], ['badly', ['sadly', 'madly'], ['bodily', 'interview']], ['fraction', ['action', 'traction'], ['fiction', 'kindly']], ['state', ['interstate', 'late'], ['stake', 'sadly']], ['blindly', ['kindly', 'unkindly'], ['blandly', 'happily']] ],
