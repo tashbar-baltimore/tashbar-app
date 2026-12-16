@@ -17,16 +17,17 @@
     worthPic: function () { var p = two(); return worth(p[0], p[1], R(0, 1) === 1, true); },
     worth: function () { var p = two(); return worth(p[0], p[1], R(0, 1) === 1, false); },
     place: function () { var p = two(), n = p[0] * 10 + p[1], tens = R(0, 1) === 1;
-      return G4.shuf({ kind: 'pick', say: 'Is the underlined digit tens or ones?', show: BG(u(n, tens)), opts: [tens ? 'tens' : 'ones', tens ? 'ones' : 'tens'], right: 0, n: tens ? 'tens' : 'ones', short: 'place in ' + n,
-        why: 'The first digit is the tens. The last is the ones. Here: <b>' + (tens ? 'tens' : 'ones') + '</b>.' }); },
+      var d = tens ? p[0] : p[1], v = tens ? d * 10 : d;
+      return G4.shuf({ kind: 'pick', say: 'What is the underlined digit worth?', show: BG(u(n, tens)), opts: [String(v), String(tens ? d : d * 10), String(n)], right: 0, n: String(v), short: 'place in ' + n,
+        why: 'The first digit is the tens. The last is the ones. Here the ' + d + ' is ' + (tens ? d + ' tens' : d + ' ones') + ': <b>' + v + '</b>.' }); },
     /* which number has a d worth d tens? (d in the ones place is the choice he mixes up) */
     which: function () { var d = R(2, 9), x = R(1, 9), y = R(1, 9); if (x === d) x = d === 9 ? 1 : d + 1; if (y === d || y === x) y = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(function (k) { return k !== d && k !== x; })[0];
       var right = d * 10 + x;
       return G4.shuf({ kind: 'pick', say: 'In which number is the ' + d + ' worth ' + d * 10 + '?', opts: [String(right), String(x * 10 + d), String(y * 10 + d)], right: 0, n: String(right), short: d + ' worth ' + d * 10,
         why: 'The ' + d + ' must be in the tens place: <b>' + right + '</b>. In ' + (x * 10 + d) + ' it is only ' + d + '.' }); },
     /* the same digit in two numbers: where is it worth more? */
-    more: function () { var p = two(), a = p[0] * 10 + p[1], b = p[1] * 10 + p[0];
-      return G4.shuf({ kind: 'pick', say: 'Where is the ' + p[0] + ' worth more?', opts: [String(a), String(b)], right: 0, n: String(a), short: p[0] + ' in ' + a + ' or ' + b,
+    more: function () { var p = two(), a = p[0] * 10 + p[1], b = p[1] * 10 + p[0], y = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(function (k) { return k !== p[0] && k !== p[1]; })[R(0, 6)], c = y * 10 + p[0];
+      return G4.shuf({ kind: 'pick', say: 'Where is the ' + p[0] + ' worth the most?', opts: [String(a), String(b), String(c)], right: 0, n: String(a), short: p[0] + ' in ' + a + ' or ' + b,
         why: 'In ' + a + ' the ' + p[0] + ' is ' + p[0] + ' tens: ' + p[0] * 10 + '. In ' + b + ' it is ' + p[0] + ' ones. <b>' + a + '</b>.' }); }
   };
   var LEVELS = [
@@ -70,7 +71,7 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['The last digit is the ones.', true];
     PV.ask(sc, worth(2, 9, false, false), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Where is the 3 in the tens place?', true];
-    PV.ask(sc, { kind: 'pick', say: 'Where is the 3 worth more?', opts: ['13', '31'], right: 1, n: '31', short: '3 in 13 or 31', why: 'In 31 the 3 is 3 tens: 30. In 13 it is 3. <b>31</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pick', say: 'Where is the 3 worth the most?', opts: ['13', '31', '53'], right: 1, n: '31', short: '3 in 13 or 31', why: 'In 31 the 3 is 3 tens: 30. In 13 it is 3. <b>31</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the page hunt: [digit, tens?, pages] (each clue has one right page) */
   var ORD = [[7, true, [74, 47, 17]], [5, false, [52, 25, 50]], [3, true, [13, 38, 83]], [9, false, [91, 19, 90]], [6, true, [6, 26, 62]]], oi = 0;

@@ -3,7 +3,7 @@
  "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these units)",
  "date": "2026-12-16",
  "kind": "lesson re-review",
- "how": "Read every group and blank, teach end line, oops, heart word and rhyme set of g5 ws1-15 against the rules each unit teaches. Play result in the LANES row. Maker points in part 1.",
+ "how": "Read every group and blank, teach end line, oops, heart word and rhyme set of g5 ws1-15 against the rules each unit teaches. Played g5 ws1-15 at 1366 (all right) and 390 (with misses): 30 OK, 0 fails. Rules 11-14 (RULES.md, 2026-12-16) came after these fixes: run decodable.py-style and focus.py checks on Levels 4-5 in the next pass. Maker points in part 1.",
  "lessons": {
   "g5-words/ws1": {
    "scores": {

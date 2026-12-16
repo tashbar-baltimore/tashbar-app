@@ -38,19 +38,19 @@ WSU({
 "SENT": {
 "grass": "Cows like to eat ___.",
 "milk": "Cows give us ___ to drink.",
-"mask": "I wore a ___ on Purim.",
+"mask": "The ___ hid his nose and chin.",
 "plans": "Our class ___ to go on a trip.",
-"still": "I ___ have my old picture.",
+"still": "Sit ___ in your seat.",
 "west": "Does the sun set in the east or in the ___?",
 "clap": "We ___ when the song ends.",
 "crack": "There is a ___ in the cup.",
-"trips": "He ___ over the rock.",
+"trips": "Sam ___ on a rock in the path.",
 "belt": "A ___ holds up his pants."
 },
 "CLUE": {
-"clap": "hit your hands together",
+"clap": "hit your hands to make a sound",
 "crack": "a thin break",
-"trips": "falls over something",
+"trips": "bumps a rock and drops down",
 "belt": "holds up pants"
 },
 "RHY": [
@@ -117,7 +117,7 @@ WSU({
 ],
 [
 "hut",
-"The hut is small."
+"The hut is not big."
 ]
 ],
 "review": [
@@ -141,20 +141,20 @@ WSU({
 ],
 [
 "she",
-"She is my sister."
+"She has a red pen."
 ]
 ],
 "sortSay": "Sort by the blend.",
-"sortHint": "Find the two letters you hear together.",
+"sortHint": "Find the two letters that go side by side.",
 "hook": {
-"label": "The Purim party",
-"title": "Naftali <em>plans</em> his Purim costume!",
+"label": "Purim fun",
+"title": "Naftali <em>plans</em> for Purim!",
 "pic": "/pics/ws-u03-purim.webp",
 "alt": "Naftali tries on his Purim mask and belt",
 "lines": [
 "He has a black <b>mask</b> and a <b>belt</b>.",
-"Say <b>plans</b> slowly.",
-"Do you hear p and l, side by side?"
+"<b>Plans</b> starts with p and l.",
+"The p and l sit side by side."
 ]
 },
 "hookb": {
@@ -252,7 +252,7 @@ WSU({
 "who": "Naftali",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "Naftali plns to go to a Purim party. Mommy makes him drink his mlk. He wears a black blt. He wears a dog maks. On the way, Naftali trps over a rock. He falls on the garass.",
+"text": "Naftali plns for Purim fun. Ima makes him drink his mlk. He has on a black blt. He puts on a dog maks. On the path, Naftali trps on a rock. He lands in the gras.",
 "fix": [
 [
 "plns",
@@ -275,7 +275,7 @@ WSU({
 "trips"
 ],
 [
-"garass",
+"gras",
 "grass"
 ]
 ]
@@ -286,8 +286,8 @@ WSU({
 "alt": "Dovid",
 "wrote": "Cows like to eat <b>gras</b>.",
 "opts": [
-"Short vowel, then s at the end: write ss.",
-"He forgot the r.",
+"Short a, then s at the end: ss.",
+"He left out the r.",
 "Grass needs an e at the end."
 ],
 "right": 0,

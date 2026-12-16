@@ -656,11 +656,11 @@
         (it.mode === 'color' ? '<div style="text-align:right"><button class="trade" id="hck" style="font-size:22px;padding:12px 26px">Check</button></div>' : ''));
       var drawHC = function () { var h = ''; for (var v = 1; v <= hmax; v++) h += '<button class="hcc' + (hon[v] ? ' ' + hon[v] : '') + '" data-hc="' + v + '">' + v + '</button>';
         $('#hc').innerHTML = h;
-        if (!quiet) $('#rl').innerHTML = it.mode === 'color' ? 'Tap each one. Look for stripes!' : 'Tap the next number.';
+        if (!quiet) $('#rl').innerHTML = it.mode === 'color' ? 'Tap each one. Look for stripes!' : it.line || 'Tap the next number.';
         $$('#hc [data-hc]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.hc;
           if (it.mode === 'color') { if (hon[v] === 'shown') return; hon[v] = hon[v] ? '' : 'on'; STAGE.tone([[480 + (v % 10) * 30, .03, .05, 'sine']]); drawHC(); return; }
           if (hon[v]) return; var want = hlast + it.j;
-          if (v !== want) { it.res = 'You tapped ' + v + '. ' + hlast + ' + ' + it.j + ' = ' + want + '.'; finish(false, v, b, it.why); return; }
+          if (v !== want) { it.res = 'You tapped ' + v + '. ' + hlast + (it.j < 0 ? ' − ' + -it.j : ' + ' + it.j) + ' = ' + want + '.'; finish(false, v, b, it.why); return; }
           hon[v] = 'on'; hlast = v; hnext++; STAGE.tone([[560 + hnext * 60, .05, .08, 'sine']]); drawHC();
           if (hnext >= it.need) finish(true, v, $('#hc'), it.why); }; });
       };
@@ -972,7 +972,7 @@
     }
     if (it.kind === 'sign') {   /* tap <, = or > between two numbers */
       var pa = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.a).concat([6])) + '</div>' : '', pb = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.b).concat([6])) + '</div>' : '';
-      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp' + (Math.max(it.a, it.b) >= 10000 ? ' bigs' : '') + '"><div>' + pa + '<b class="num">' + PV.big(it.a) + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + PV.big(it.b) + '</b></div></div>');
+      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp' + (Math.max(it.a, it.b) >= 10000 ? ' bigs' : '') + '"><div>' + pa + '<b class="num">' + (it.la || PV.big(it.a)) + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + (it.lb || PV.big(it.b)) + '</b></div></div>');
       var want = it.a > it.b ? '>' : it.a < it.b ? '<' : '=';
       $$('[data-g]').forEach(function (b) { b.onclick = function () { var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, it.why || PV.whyCmp(it.a, it.b)); }; });
       return;

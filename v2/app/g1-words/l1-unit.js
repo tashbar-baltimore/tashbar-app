@@ -83,7 +83,7 @@
   if (!document.getElementById('l1-css')) { var st = document.createElement('style'); st.id = 'l1-css';
     st.textContent = '.l1pc{display:inline-block;line-height:0}.l1pc img{width:96px;height:96px;object-fit:contain}.sochip .l1pc img{width:52px;height:52px}' +
       '.facard:has(.l1pc),.socard:has(.l1pc){padding:8px 10px;background:#fff}.pk .l1pc img{width:110px;height:110px}.picks:has(.l1pc){flex-direction:row;flex-wrap:wrap;justify-content:center}.pk:has(.l1pc){padding:8px 10px;text-align:center}' +
-      '.l1bin{display:inline-flex;align-items:center;gap:8px}.l1bin img{width:44px;height:44px;object-fit:contain}.l1word{font-size:64px;font-weight:900;text-align:center;letter-spacing:4px;margin:6px 0;color:#3a2400}' +
+      '.l1bin{display:inline-flex;align-items:center;gap:8px}.l1bin img{width:44px;height:44px;object-fit:contain}.l1point{margin-top:10px;padding:8px 12px;border:3px solid #f5c542;border-radius:14px;background:#fffbea}.l1point .l1pl{display:block;font-size:15px;font-weight:800;color:#b5651d;text-transform:uppercase;letter-spacing:1px}.l1point p{margin:4px 0;font-weight:800}.l1ox{font-size:44px;font-weight:900;letter-spacing:6px}.l1ox u{text-decoration:none;outline:4px solid #e0533d;border-radius:6px;padding:0 2px;color:#c0392b}.l1ox .l1gp{font-style:normal;display:inline-block;min-width:26px;outline:4px dashed #e0533d;border-radius:6px;color:#c0392b}.l1wc{font-size:34px;font-weight:900;letter-spacing:2px;padding:4px 8px}.l1word{font-size:64px;font-weight:900;text-align:center;letter-spacing:4px;margin:6px 0;color:#3a2400}' +
       '.l1gap{font-size:46px;font-weight:900;text-align:center;letter-spacing:10px;margin:4px 0}.l1gap i{display:inline-block;min-width:40px;border-bottom:5px solid #e0452b;font-style:normal;color:#e0452b}' +
       '.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:190px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}' +
       '.chain{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:30px;font-weight:900;margin:6px 0}.chain span{background:#fff;border-radius:12px;padding:6px 14px;box-shadow:0 3px 0 #c9b48e}' +
@@ -149,12 +149,12 @@
         why: BINS.map(function (v, b) { var f = cs.filter(function (c) { return c[1] === b; }).map(function (c) { return c[0]; }); return f.length ? binText(v) + ': <b>' + f.join(', ') + '</b>' : ''; }).filter(Boolean).join('. ') + '.',
         short: 'Sort ' + cs.map(function (c) { return c[0]; }).join(', '), ansText: cs.map(function (c) { return c[0] + ' → ' + binText(BINS[c[1]]); }).join(', ') };
     };
-    /* tap the pictures with today's sound: two that have it, two that do not */
+    /* tap the pictures with today's sound: three that have it, three that do not (rule 12: never a 2-way guess) */
     var findSound = function (say) {
-      if (P) { drawSort(); var py = shuffle(P.sort[0][1]).slice(0, 2), pn = shuffle(P.sort[1][1]).slice(0, 2);
+      if (P) { drawSort(); var py = shuffle(P.sort[0][1]).slice(0, 3), pn = shuffle(P.sort[1][1]).slice(0, 3);
         return { kind: 'findall', say: say || P.findSay, show: '<p class="spsent">Tap a picture to hear it. Then Check.</p>', cards: shuffle(py.concat(pn)).map(card), find: py.map(card),
           why: P.sort[0][0] + ': <b>' + py.join(', ') + '</b>.', short: P.findSay, ansText: py.join(', ') }; }
-      var yes = shuffle(VOW[V].words).slice(0, 2), no = shuffle(binWords('-').filter(function (w) { return vowOf(w) !== V; })).slice(0, 2);
+      var yes = shuffle(VOW[V].words).slice(0, 3), no = shuffle(binWords('-').filter(function (w) { return vowOf(w) !== V; })).slice(0, 3);
       return { kind: 'findall', say: say || 'Tap the pictures with ' + NAMES[V] + '.', show: '<p class="spsent">Tap a picture to hear it. Then Check.</p>',
         cards: shuffle(yes.concat(no)).map(card), find: yes.map(card), why: NAMES[V] + ': <b>' + yes.join(', ') + '</b>.', short: 'Pictures with ' + V, ansText: yes.join(', ') };
     };
@@ -167,10 +167,10 @@
       RHO = RIME.filter(function (f) { return famPics(f).length >= 2 && RHY.indexOf(f) < 0 && KNOWN.some(function (v) { return f[0].indexOf(v) >= 0; }); }), lastFam = null;
     var rhyme = function () {
       var pool = RHY.concat(RHY.length < 3 ? RHO : []).filter(function (f) { return f !== lastFam; }), fam = lastFam = pick(pool.length ? pool : RHY), target = fam[0], yes = shuffle(famPics(fam)).slice(0, 2), tv = target.replace(/[^aeiou]/g, '');
-      /* not rhymes, from the safe pictures: first those with the same first sound or vowel, then any; never the same ending; 4 cards in all */
+      /* not rhymes, from the safe pictures: first those with the same first sound or vowel, then any; never the same ending; 6 cards in all */
       var ok = function (w) { return KEYS.indexOf(w) < 0 && fam.indexOf(w) < 0 && w.slice(-2) !== target.slice(-2) && w.slice(-1) !== target.slice(-1); };
       var near = shuffle(SAFEU.filter(function (w) { return ok(w) && (w[0] === target[0] || vowOf(w) === tv); })), far = shuffle(SAFEU.filter(function (w) { return ok(w) && near.indexOf(w) < 0; }));
-      var no = near.concat(far).slice(0, 4 - yes.length), one = yes.length === 1;
+      var no = near.concat(far).slice(0, 6 - yes.length), one = yes.length === 1;
       return { kind: 'findall', say: one ? 'Tap the picture that rhymes with ' + target + '.' : 'Tap the pictures that rhyme with ' + target + '.', show: '<p class="spsent">Rhymes with <b>' + target + '</b>. Tap to hear.</p>',
         cards: shuffle(yes.concat(no)).map(card), find: yes.map(card), why: '<b>' + yes.join('</b> and <b>') + '</b> end' + (one ? 's' : '') + ' like <b>' + target + '</b>.', short: 'Rhymes with ' + target, ansText: yes.join(', ') };
     };
@@ -189,9 +189,15 @@
     var OTHER = Object.keys(PIC).filter(function (w) { return /^[^aeiou][aeiou][^aeiou]$/.test(w) && w[1] !== V; }), midN = 0;
     /* Units 6 on: a missing-sound question on today's pattern (the gap shows where), or, in the magic-e units, "short or long?" */
     var soundU = function (w) {
-      if (P.ls) { var lg = (P.isLong || /[aeiou][^aeiou]e$/).test(w) ? 1 : 0, vv = w.match(/[aeiou]/) ? w.match(/[aeiou]/)[0] : 'i', LS = Array.isArray(P.ls) ? P.ls : P.ls[vv];   /* my, fly: y says long i */
-        return { kind: 'pick', say: 'Tap Hear the word. Is the ' + vv + ' short or long?', show: (PIC[w] ? big(w) : '') + '<p style="text-align:center;margin:4px 0"><button class="trade" data-l1say="' + w + '">Hear the word</button></p>',
-          opts: LS.slice(), right: lg, n: w, why: '<b>' + w + '</b>: the ' + vv + (lg ? ' says its name. Long ' + vv + '.' : ' is short, like ' + LS[0].split(' like ')[1] + '.'), short: 'Short or long: "' + w + '"', ansText: LS[lg], pay: lg ? 'Long ' + vv + '!' : 'Short ' + vv + '!' }; }
+      if (P.ls) {   /* rule 12: no short-or-long 2-way guess; he reads 6 words and taps every one with the long vowel (3 right) */
+        var vv = w.match(/[aeiou]/) ? w.match(/[aeiou]/)[0] : 'i', isL = function (x) { return (P.isLong || /[aeiou][^aeiou]e$/).test(x); }, hasV = function (x) { return vv === 'i' ? /[iy]/.test(x) : x.indexOf(vv) >= 0; };
+        var lp = WORDS.concat(P.read || []).filter(function (x) { return isL(x) && hasV(x); }).filter(function (x, k, a) { return a.indexOf(x) === k; }),
+          sp = (P.other || []).concat(OTHER).filter(function (x) { return !isL(x) && x.indexOf(vv) >= 0; }).filter(function (x, k, a) { return a.indexOf(x) === k; });
+        var ly = (isL(w) ? [w] : []), sn = (isL(w) ? [] : [w]);
+        ly = ly.concat(shuffle(lp.filter(function (x) { return ly.indexOf(x) < 0; }))).slice(0, 3); sn = sn.concat(shuffle(sp.filter(function (x) { return sn.indexOf(x) < 0; }))).slice(0, 3);
+        var wc = function (x) { return '<span class="l1wc">' + x + '</span>'; };
+        return { kind: 'findall', say: 'Read each word. Tap every word with long ' + vv + '.', show: '', cards: shuffle(ly.concat(sn)).map(wc), find: ly.map(wc), n: w,
+          why: 'Long ' + vv + ': <b>' + ly.join(', ') + '</b>. Short ' + vv + ': ' + sn.join(', ') + '.', short: 'Long ' + vv + ' words', ansText: ly.join(', '), pay: 'You read them all!' }; }
       var u = seg(w), at = P.at(u); if (at < 0) { at = 0; for (var q = 0; q < u.length; q++) if (/[aeiou]/.test(u[q])) { at = q; break; } }   /* no team in the word: ask its vowel (WS-G1-D review) */
       var right = u[at];
       var tl = shuffle([right].concat(shuffle(P.near.filter(function (t) { return t !== right && u.indexOf(t) < 0 && !twins(t, right); })).slice(0, 3)));
@@ -216,7 +222,12 @@
     /* --- the screens --- */
     var S = [];
     S.push({ id: 'hook', sec: 'warm', label: C.hook.label, run: function (sc) {
-      PV.show(sc, STAGE.say(C.hook.title) + '<div class="scene"><img src="' + C.hook.pic + '" alt="' + C.hook.alt + '"><div class="side">' + C.hook.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>');
+      /* rule 14: the story lines, then the teaching point in its own box; rule 11: the voice reads the point (and the story), the story lines use only taught spellings */
+      var pt = C.hook.point || [];
+      PV.show(sc, STAGE.say(C.hook.title) + '<div class="scene"><img src="' + C.hook.pic + '" alt="' + C.hook.alt + '"><div class="side">' + C.hook.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') +
+        (pt.length ? '<div class="l1point"><span class="l1pl">The point</span>' + pt.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>' : '') + '</div></div>');
+      var sb = document.querySelector('.st-say'), all = [C.hook.title].concat(C.hook.lines, pt).join(' ');
+      if (sb) { sb.dataset.say = all.replace(/<[^>]+>/g, ''); setTimeout(function () { STAGE.speak(all); }, 260); }
       PV.next('Let\'s see');
     } });
     S.push({ id: 'hookb', sec: 'warm', label: C.hook.label, run: function (sc) { PV.ask(sc, findSound(), 'learn', PV.go); } });
@@ -256,9 +267,12 @@
       one();
     } });
     S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
-      var o = C.oops, po = shuffle(o.opts.map(function (x, j) { return [x, j]; }));
+      /* rule 11: the choices are the word he wrote with one spot marked (a letter, or a gap where a letter is missing), so he reads no new words; marks[0] is right */
+      var o = C.oops, bad = (o.wrote.match(/<b>([a-z]+)<\/b>/) || [])[1] || '', GAP = '<i class="l1gp">?</i>';
+      var mk = function (m) { return '<span class="l1ox">' + bad.split('').map(function (c, k) { return (m.gap === k ? GAP : '') + (m.at === k ? '<u>' + c + '</u>' : c); }).join('') + (m.gap === bad.length ? GAP : '') + '</span>'; };
+      var po = shuffle((o.marks ? o.marks.map(mk) : o.opts).map(function (x, j) { return [x, j]; }));
       PV.ask(sc, { kind: 'pick', say: o.say, show: '<div class="story"><img src="' + o.pic + '" alt="' + o.alt + '"><div><p>' + o.wrote + '</p></div></div>',
-        opts: po.map(function (x) { return x[0]; }), right: po.map(function (x) { return x[1]; }).indexOf(o.right), n: o.w, why: o.why, pay: o.pay }, 'learn', function () {
+        opts: po.map(function (x) { return x[0]; }), right: po.map(function (x) { return x[1]; }).indexOf(o.marks ? 0 : o.right), n: o.w, why: o.why, pay: o.pay }, 'learn', function () {
         PV.ask(sc, spellW(o.w, 'Fix it. Spell it right.'), 'learn', PV.go);
       });
     } });

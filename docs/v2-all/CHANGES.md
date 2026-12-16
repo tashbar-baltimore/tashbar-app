@@ -112,5 +112,11 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Small notes left: the long-e hook marks the word 'bell'; the ar/or sort never sorts or.
 - Level 1 Math lessons 11-13 passed review (L1-MATH-C): count back 1, 2 or 3 on a number line, tell time to the hour and half hour, make a ten to add (g1-math cback, clock, ten).
 - Waits on 2G: no game practices telling time yet (clock).
+- Level 1 Word Study is complete (seat 1L0): all 16 units (short vowels, blends, digraphs, magic e, long vowel teams, ar/or, ou/ow/oi/oy) passed review (WS-G1-A to D) and meet every audit rule; every review note is fixed (the ar/or sort now also sorts or; the long-e hook marks 'teeth').
+- Waits on: rules 11-14 pass for Level 1 (1L0 doing it now: only taught spelling patterns in what he reads, no 2-choice questions, one point per screen); Snowline has no Level 1 slopes yet, so these lessons end with "Coming soon" (1G).
 - Level 3 grammar lessons 11-15 passed review (GRAM-G3-C): compound predicates, simple sentences, compound sentences with and/but/or, commas in compound sentences, nouns in both parts (grammar g3-11 to g3-15).
 - Waits on 3L2: g3-12 needs a teach step that shows two joined sentences; g3-15's "Pick a place" step (both scored 3, not blocking).
+- Level 3 grammar lessons 11-15 passed review (GRAM-G3-C): compound predicates, simple sentences, compound sentences with and, but, or, commas in compound sentences, nouns (grammar g3-11 to g3-15, the campout story) now meet every rule.
+- All fifteen Level 3 grammar lessons now ask every counted question with 3 choices and open with two examples side by side and the point in a box (rules 12 and 14); the review's small notes on g3-12 and g3-15 are done.
+- Level 1 Math lessons 14-16 passed review (L1-MATH-D): find the missing number (8 + ? = 13), add three numbers (find a ten or a double first), compare two-digit numbers with >, < and = (g1-math miss, add3n, cmp; Sky Bridges for missing numbers, Builders' Yard for compare).
+- Waits on 2G: no game practices adding three numbers yet; the Builders' Yard has no Level 1 compare rungs yet.
