@@ -82,7 +82,7 @@ const key = (a,b)=>[a,b].sort().join('|');
 const twinsOf = c => TW.filter(t=>t[0]===c||t[1]===c).map(t=>({o:t[0]===c?t[1]:t[0],cue:t[2]}));
 const ntwinsOf = k => NTW.filter(t=>t[0]===k||t[1]===k).map(t=>({o:t[0]===k?t[1]:t[0],cue:t[2]}));
 const REAL = [ // real siddur words: [word, how it sounds]
- ['בָּרוּךְ','baw-ruch'],['אַתָּה','a-taw'],['מֶלֶךְ','me-lech'],['הָעוֹלָם','haw-o-lawm'],['אֲשֶׁר','a-sher'],['שָׁלוֹם','shaw-lom'],['תּוֹרָה','to-raw'],['מִצְוָה','mitz-vaw'],['יִשְׂרָאֵל','yis-raw-ayl'],['שַׁבָּת','shab-bos'],
+ ['בָּרוּךְ','baw-rooch'],['אַתָּה','a-taw'],['מֶלֶךְ','me-lech'],['הָעוֹלָם','haw-o-lawm'],['אֲשֶׁר','a-sher'],['שָׁלוֹם','shaw-lom'],['תּוֹרָה','to-raw'],['מִצְוָה','mitz-vaw'],['יִשְׂרָאֵל','yis-raw-ayl'],['שַׁבָּת','shab-baws'],
  ['אֶחָד','e-chawd'],['אָמֵן','aw-mayn'],['חַיִּים','chai-yeem'],['לֶחֶם','le-chem'],['פְּרִי','p\'ree'],['הַגָּפֶן','ha-gaw-fen'],['מוֹדֶה','mo-deh'],['אֲנִי','a-nee'],['קָדוֹשׁ','kaw-dosh'],['טוֹב','tov'],['בְּרָכָה','b\'raw-chaw'],['נְשָׁמָה','n\'shaw-maw']];
 const EAR = [ // no page: the adult says it, he answers
  ['Say: "b ... aw". Ask: what beat is that?','baw','blend'],['Say: "m ... ee". Ask: what beat is that?','mee','blend'],['Say: "sh ... o". Ask: what beat is that?','sho','blend'],['Say: "d ... aw ... g". Ask: what word is that?','dawg','blend'],
@@ -143,9 +143,9 @@ const RULE = {
    return glue([syl(a,v),piece(b+m[0],L[b].v+m[1],[b],[]),piece(e[0],e[1],[],['pasach'])], L[a].v+N[v].s+'-'+L[b].v+m[1]+'-'+e[1]); },
 };
 const KATAN = [['כָּל','kol'],['חָכְמָה','choch-maw'],['קָדְשְׁךָ',"kod-sh'chaw"],['צָהֳרַיִם','tzo-ho-ra-yim'],['בָּרְכִי','bor-chee'],['מָרְדְּכַי',"mor-d'chai"]];
-const PHRASE = [['מוֹדֶה אֲנִי','mo-deh a-nee'],['מֶלֶךְ חַי וְקַיָּם',"me-lech chai v'ka-yawm"],['בָּרוּךְ אַתָּה','baw-ruch a-taw'],['מֶלֶךְ הָעוֹלָם','me-lech haw-o-lawm'],
+const PHRASE = [['מוֹדֶה אֲנִי','mo-deh a-nee'],['מֶלֶךְ חַי וְקַיָּם',"me-lech chai v'ka-yawm"],['בָּרוּךְ אַתָּה','baw-rooch a-taw'],['מֶלֶךְ הָעוֹלָם','me-lech haw-o-lawm'],
  ['אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו',"a-sher kid-d'shaw-noo b'mitz-vo-sawv"],['שְׁמַע יִשְׂרָאֵל',"sh'ma yis-raw-ayl"],['בְּכָל לְבָבְךָ',"b'chol l'vaw-v'chaw"],['תּוֹרָה צִוָּה לָנוּ מֹשֶׁה','to-raw tzi-vaw law-noo mo-sheh'],
- ['הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ','ha-mo-tzee le-chem min haw-aw-retz'],['בּוֹרֵא פְּרִי הַגָּפֶן',"bo-ray p'ree ha-gaw-fen"],['שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ','she-ha-kol nih-yaw bid-vaw-ro'],['בָּרוּךְ שֵׁם כְּבוֹד','baw-ruch shaym k\'vod']];
+ ['הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ','ha-mo-tzee le-chem min haw-aw-retz'],['בּוֹרֵא פְּרִי הַגָּפֶן',"bo-ray p'ree ha-gaw-fen"],['שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ','she-ha-kol nih-yaw bid-vaw-ro'],['בָּרוּךְ שֵׁם כְּבוֹד','baw-rooch shaym k\'vod']];
 const LINES = [['מוֹדֶה אֲנִי לְפָנֶיךָ מֶלֶךְ חַי וְקַיָּם','Modeh Ani, first half'],['שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ','Modeh Ani, second half'],
  ['שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד','Shema, first line'],['בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','Baruch Shem'],
  ['וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ',"V'ahavta, first line"],['תּוֹרָה צִוָּה לָנוּ מֹשֶׁה מוֹרָשָׁה קְהִלַּת יַעֲקֹב','Torah Tziva']];

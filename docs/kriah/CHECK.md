@@ -47,7 +47,7 @@ Noted, small, not changed: the look-alike clue for ח/ת says "Suf has a foot" a
 ## Round 3 (2026-12-16): other seats' open pull requests, before they go live
 - LIB #1494, the 9 little books (72 lines): every word read letter by letter and nekudah by nekudah, its sound and its meaning. No errors.
   Dots after a prefix are right (בְּגַן, וְדָג, וְכֶסֶף with no dot). Small, not wrong: "shab-baws" there and "shab-bos" in the siddur words;
-  "baw-rooch" there and "baw-ruch" in brain.js (one spelling of the sounds would be kinder to a parent).
+  "baw-rooch" there and "baw-ruch" in brain.js (one spelling of the sounds would be kinder to a parent). FIXED in #1491: brain.js now writes "shab-baws" and "baw-rooch" too.
 - PRACTICE #1498 (Catch with a nekudah pair) and #1500 (Which picture? with nekudos): the pairs show under a plain Mem (מָ / מַ, מוּ for Shuruk), right.
 - PRACTICE #1497 (memory pictures in Fix it now): right, except the quiet-letter beat above.
 
