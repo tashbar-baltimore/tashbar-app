@@ -1,0 +1,194 @@
+{
+ "batch": "MATH-G2 part 3 (pv1, pv2, pv3, pv4, sub1)",
+ "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Read every line of the five lesson files and the pv.js code they use (mat, stretch, digits, sign, make, jump); worked every answer and every generator by hand; played all five to Done at 1366 (3 stars) and 390 with misses (2 stars), 0 fails after a test-robot fix (see the card); looked at the big moments at 390. The rules check now counts each build on the mat as a step (v2/tests/g2-math-pv.js). Supersedes g2-pv1..4.json and the sub1 entry of g2-unit2.json.",
+ "lessons": {
+  "pv1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: review 34, 52; teach 243, 305 (0 holds the place), 12 trays = 123; we1 132, we2 416, we3 507 (Avi; Dovid 57), we5 13 trays + 4 = 134, we4 260; noZero/withZero ranges; order() parts; trade(): t tens + o = 10t+o and h hundreds + o2 ones = 100h+o2 with the right why; big 214, 403, 160 from 16 trays (fewest pieces asked), big2 214+403+160 = 777; oops 4 boxes 6 ones = 406 (46 wrong); mixed 10 more (<=99), compare ab vs ba (tens differ), count by tens (no hundred crossed), build. No wrong answer.",
+   "missing": [
+    "big: 4 steps by the rules check (aim 5+): three orders and a read",
+    "pictures: one scene picture; the pieces are the model",
+    "the walk-away slip and the at-home line start with an emoji (MISTAKES 10; it is in every g2-math lesson, so fix it once in the stage's .slip/.home style with a library icon)"
+   ],
+   "change": [
+    "big: a fourth order that cascades (e.g. 9 trays and 14 ones to pack 204 with the fewest pieces)",
+    "teach3 ends on 'Without it, 35. Too few!': say 'Without the 0 it says 35, not 305.'"
+   ],
+   "upgrade": [
+    "Let the van drive off with the order when it is right"
+   ]
+  },
+  "pv2": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: hook 400+60+3 = 463; review 307, 250; teach 528 = 500+20+8, 50+700+2 = 752, 600+8 = 608; we1 245, we2 the 5 in 352 = 50, we3 406 (Avi; Chaim 46), we4 30+900+1 = 931; worth(): regenerated so the digit is not 0 and not repeated; missing(): the hidden part is never a zero part; worthPad(): all digits differ; big slips 5+300+20 = 325, 900+4 = 904, 30+300 = 330, 2+60+500 = 562; big2 615; oops 300+5+2 for 352 (the 5 is 50); mixed read, stretch, squeeze, 10 more. No wrong answer.",
+   "missing": [
+    "mixed: 2 of 4 are today's skill and only one is from Grade 1; no earlier-unit skill such as compare",
+    "pictures: one scene picture",
+    "the walk-away slip and the at-home line start with an emoji (MISTAKES 10; it is in every g2-math lesson, so fix it once in the stage's .slip/.home style with a library icon)"
+   ],
+   "change": [
+    "mixed: swap one stretch for a Lesson 1 trade ('14 tens and 3 ones') so it reviews more than today",
+    "big: say on each slip whose order it is in a picture line (the slip text is small at 390)"
+   ],
+   "upgrade": [
+    "The slip could print in Zaidy's hand as he finishes it"
+   ]
+  },
+  "pv3": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 5,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: hook2 312 > 298; review 476, 85 > 58; teach 452 > 437, the signs, 605 < 650; we1 341 > 329, we2 728/795 tens decide, we3 312 (Chaim), we4 563 < 568, we5 841; diffH/sameH/sameHT/trap pairs always differ where named; decide() finds the first different place; rank(): three different numbers; make(): digits differ, biggest = digits high to low, smallest never starts with 0; check pair made equal 40% of the time (=); big 390 < 409 < 418 < 481; big2 960 from 6, 0, 9; oops 506 > 489. No wrong answer.",
+   "missing": [
+    "big: 1 step by the rules check (the van is four taps on one screen, which the check cannot count; with big2 it is 5 real choices)",
+    "the van is an emoji (MISTAKES 10)",
+    "at 390 the big screen is taller than the phone; he scrolls to see the van fill",
+    "the walk-away slip and the at-home line start with an emoji (MISTAKES 10; it is in every g2-math lesson, so fix it once in the stage's .slip/.home style with a library icon)"
+   ],
+   "change": [
+    "big: load the van one order per screen (or count each load with STAGE.item) so the step count shows what he does",
+    "replace the van emoji with a library picture; keep the four cards in two columns on a phone"
+   ],
+   "upgrade": [
+    "A second van load where two orders share hundreds and tens (the ones decide)"
+   ]
+  },
+  "pv4": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: review 618 < 681, 54+10 = 64; teach 236+10 = 246, 512-100 = 412, 395+10 = 405, 403-10 = 393; we1 263 to 273, we2 205 (Avi; Chaim 196), we3 508, we4 420; plain() never crosses a hundred or leaves 1-999; cross() always crosses; changed(): tens 1-8 and hundreds 2-7, so only the named place changes; pattern(): the tens cross a hundred inside the run (<= 919); big 285 -> 295 -> 305 -> 205 -> 195, big2 195; oops 3105 (10 trays written in one place), fix 405; mixed e > c. No wrong answer.",
+   "missing": [
+    "practice: 'What happened?' (changed) is a 4-choice multiple choice in Level 1, Level 2 and the check (CLAUDE.md: no plain multiple choice in practice)",
+    "the phone call is an emoji (MISTAKES 10)",
+    "the walk-away slip and the at-home line start with an emoji (MISTAKES 10; it is in every g2-math lesson, so fix it once in the stage's .slip/.home style with a library icon)"
+   ],
+   "change": [
+    "changed(): let him show it on the mat (start at n, end at m) or type the jump (+10, -100) instead of picking from 4"
+   ],
+   "upgrade": [
+    "Calls that come in faster as he gets them right"
+   ]
+  },
+  "sub1": {
+   "reviewer": "independent (REV2, session_0185JPkwjujQZgcuURgNaXNs; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 5,
+    "hook": 3,
+    "review": 4,
+    "teach": 5,
+    "together": 5,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 5,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: hookb 52-27 = 25; review 38+25 = 63, 47-10 = 37; teach 46-23 = 23, 52-27 = 25, 63-38 = 25 on paper; we1 74-37 = 37, we2 25 (Avi; Chaim 35 flipped 7-2), we3 61-24 = 37, we4 85-49 = 36; pair(): breaks exactly when asked, a-b >= 10; why() with and without a break; missing(): a - c = b with c a whole ten below a; big 64-28 = 36, 90-45 = 45, 73-36 = 37, big2 28+45 = 73; oops 81-46 = 45 flipped, fix 35; mixed sum, take-away with a break, 10 less (no hundred crossed), stretch. No wrong answer.",
+   "missing": [
+    "hook: hookb asks him to take away 27 from 52 by breaking a tray before any teaching (MISTAKES 6; the counts help, but it is today's skill)",
+    "big: 4 steps by the rules check (three gifts and a sum)",
+    "the gift is an emoji (MISTAKES 10)",
+    "the walk-away slip and the at-home line start with an emoji (MISTAKES 10; it is in every g2-math lesson, so fix it once in the stage's .slip/.home style with a library icon)"
+   ],
+   "change": [
+    "hookb: look-only (show 52 and the gift of 27, 'By the end you will do this'), do the first break in we1",
+    "big: a fourth gift that leaves a 0 in the ones (70 - 34) so the break is not always the same"
+   ],
+   "upgrade": [
+    "Show the shul's shelf getting the rugelach that are left"
+   ]
+  }
+ }
+}

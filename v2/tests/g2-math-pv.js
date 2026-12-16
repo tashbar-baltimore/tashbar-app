@@ -82,7 +82,7 @@ module.exports = async function (browser) {
       if (ai.kind === 'pick') { if (fresh && !miss) out.picks.push({ page, id, say: ai.say, opts: ai.opts, right: ai.right });   /* for the status audit: is the right answer the longest choice too often? */
         await pg.click(`.pk[data-c="${wrong ? (ai.right + 1) % ai.opts.length : ai.right}"]`); continue; }
       if (ai.kind === 'digits') { await pg.click(`[data-d="${wrong ? (ai.right + 1) % String(ai.num).length : ai.right}"]`); continue; }
-      if (ai.kind === 'stretch') { const a = hto(ai.n); let want = [a[0] * 100, a[1] * 10, a[2]].filter(x => x); if (wrong) want = want.map((x, i) => i === 0 && want.length > 1 ? a[0] : x); if (new Set(want).size < want.length) want = want.slice(0, -1);
+      if (ai.kind === 'stretch') { const a = hto(ai.n); let want = [a[0] * 100, a[1] * 10, a[2]].filter(x => x); if (wrong) want = want.map((x, i) => i === 0 && want.length > 1 ? (want.indexOf(a[0]) < 0 ? a[0] : a[0] * 10) : x); /* a wrong slip never repeats a tile (565: 50 + 60 + 5, not 5 + 60 + 5) */ if (new Set(want).size < want.length) want = [a[0] * 100, a[1] * 10, a[2]].filter(x => x);   /* no wrong slip possible (555): answer it right */
         for (const x of want) await pg.click(`.tile[data-v="${x}"]`); await pg.click('#slck'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'three') { const k = [0, 1, 2], pr = k.flatMap(i => k.filter(j => j > i && (ai.nums[i] + ai.nums[j]) % 10 === 0).map(j => [i, j]))[0]; for (const i of pr) await pg.click(`[data-t3="${i}"]`);
         const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
