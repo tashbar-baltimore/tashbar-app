@@ -1,7 +1,8 @@
 /* v2/app/g1-words/ws9b.js: Level 1 Word Study, Unit 9b (long a spelled ai, ay). Code WS.G1.U09B.
    SOURCE: Mrs. Khaver's Phonics practice 1 packet (docs/v2-all/khaver-core/sources/phonics-k1.md): "first vowel teams (ai, oo ...)".
    Words are our own, same pattern. Rules taught (checked against words that break them): two letters, a and i, say long a (rain);
-   long a at the end of a word is most often ay (day, play), in the middle most often ai (rain, nail). Not always: they, eight (not in Level 1).
+   ai is never at the end of a word; at the end, long a is most often ay (day, play; not always: they). In the middle, long a can be ai (rain)
+   or a magic e (cake): no rule tells them apart, so each word is learned (review g1-words-f-rev5: 'in the middle most often ai' was false).
    Builds on: Unit 9, long a with magic e. Engine: l1-unit.js (pattern mode, teams ai, ay). Every word he reads: check-read.js. */
 L1U({
 id: 'g1-ws9b', skill: 'I can read and spell long a words with ai and ay.', builds: 'Long a with magic e (cake, gate)',
@@ -14,8 +15,9 @@ SENT: {
  play: 'We ___ tag.', tray: 'Put the cups on the ___.', hay: 'Hop sat in the ___.', stay: 'Hop, ___ in the box!'
 },
 pat: { test: /^[^aeiou]*(ai[^aeiouy]+|ay)$/,
- sort: [['long a at the end: ay', ['hay', 'tray', 'clay']], ['long a in the middle: ai', ['train', 'nail', 'snail']]],
- findSay: 'Tap the pictures that end with long a.', sortSay: 'Where is long a? Sort.',
+ /* the ai pile first, so 'tap every' has 3 right ones that change; clay dropped (review: a first grader names that card rock, cup or pot) */
+ sort: [['long a in the middle: ai', ['train', 'nail', 'snail']], ['long a at the end: ay', ['hay', 'tray']]],
+ findSay: 'Long a in the middle? Tap each one.', sortSay: 'Where is long a? Sort.',
  near: ['a', 'ai', 'ay', 'e', 'i', 'o', 'ee', 'oa'],
  at: function (u) { for (var k = 0; k < u.length; k++) if (u[k] === 'ai' || u[k] === 'ay') return k; return 0; },
  other: ['cap', 'ran', 'man', 'pan', 'hat', 'tap', 'cat', 'map'],
@@ -26,11 +28,11 @@ hook: { label: 'Rain', title: 'Rain, <em>rain</em>!', pic: '/pics/g1-sukkah-p3.w
 warm: [['cake', 'Ima made a big cake.'], { w: 'sink', pos: 2 }],
 teach: [
  { label: 'ai', title: 'Watch me spell <em>train</em>.', pic: '/pics/ws-w-train.webp', parts: ['t', 'r', 'ai', 'n'],
-   notes: ['First sounds: <b>t</b>, <b>r</b>.', 'Then long a. In the middle, it is most often <b>ai</b>.', 'Last sound: <b>n</b>.'], end: 't · r · ai · n. <b>train</b>!' },
+   notes: ['First sounds: <b>t</b>, <b>r</b>.', 'Then long a, in the middle. In train, it is <b>ai</b>.', 'Last sound: <b>n</b>.'], end: 't · r · ai · n. <b>train</b>!' },
  { label: 'ay', title: 'Watch me spell <em>hay</em>.', pic: '/pics/ws-w-hay.webp', parts: ['h', 'ay'],
-   notes: ['First sound: <b>h</b>.', 'Then long a, at the end. At the end, it is most often <b>ay</b>.'], end: 'h · ay. <b>hay</b>!' },
+   notes: ['First sound: <b>h</b>.', 'Then long a, at the end. At the end, it is most often <b>ay</b>, never ai.'], end: 'h · ay. <b>hay</b>!' },
  { label: 'ai or ay', title: 'Watch me spell <em>play</em>.', parts: ['p', 'l', 'ay'],
-   notes: ['First sounds: <b>p</b>, <b>l</b>.', 'Long a is at the end. So: <b>ay</b>.'], end: 'p · l · ay. <b>play</b>! Middle: ai, like rain. End: ay, like play.' }],
+   notes: ['First sounds: <b>p</b>, <b>l</b>.', 'Long a is at the end. So: <b>ay</b>.'], end: 'p · l · ay. <b>play</b>! At the end: ay, like play. In the middle: ai, like rain, or a magic e, like cake.' }],
 who: { kind: 'who', say: 'How do you spell "tray"? Who’s right?',
  opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'trai' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'tray' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'trae' }], right: 1,
  why: 'Long a is at the end of <b>tray</b>. At the end, it is most often <b>ay</b>.', pay: 'Eli used ay at the end!', hint: 'Where is the long a: in the middle or at the end?' },
