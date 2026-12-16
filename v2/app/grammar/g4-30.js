@@ -58,7 +58,7 @@ GRU({
   L2: [
     P('Which word tells when?', '<b>Abba will call us later.</b>', ['call', 'later', 'us'], 1, '<b>Later</b> tells when he will call.'),
     P('Which word tells where?', '<b>The boys played outside.</b>', ['boys', 'played', 'outside'], 2, '<b>Outside</b> tells where they played.'),
-    T('Yesterday we searched the attic upstairs.', ['Yesterday', 'upstairs'], 'Tap the 2 adverbs.', '<b>Yesterday</b>: when. <b>Upstairs</b>: where.'),
+    T('Yesterday we searched upstairs.', ['Yesterday', 'upstairs'], 'Tap the 2 adverbs.', '<b>Yesterday</b>: when. <b>Upstairs</b>: where.'),
     P('Which word tells when?', '<b>Today the archive opens.</b>', ['archive', 'opens', 'Today'], 2, '<b>Today</b> tells when it opens.'),
     P('Which word tells where?', '<b>Please put the box here.</b>', ['here', 'put', 'box'], 0, '<b>Here</b> tells where to put it.'),
     So('How, when or where?', ['How', 'When', 'Where'], [['gently', 0], ['soon', 1], ['inside', 2], ['yesterday', 1], ['neatly', 0], ['there', 2]], 'How: <b>gently, neatly</b>. When: <b>soon, yesterday</b>. Where: <b>inside, there</b>.')
@@ -87,7 +87,7 @@ GRU({
   mixed: [
     P('Which word fits?', '<b>Of all the clues, the map is the ___.</b>', ['better', 'best', 'goodest'], 1, 'Of all: <b>best</b>.'),
     P('Which word fits?', '<b>The key is ___ than the coin.</b>', ['small', 'smaller', 'smallest'], 1, 'Two things: <b>smaller</b>.'),
-    P('Which one is in the right order?', '', ['a small old box', 'a old small box', 'box small old a'], 0, 'Size before age: <b>a small old box</b>.')
+    P('Which one is in the right order?', '', ['a small old box', 'an old small box', 'a small box old'], 0, 'Size before age: <b>a small old box</b>.')
   ],
   check: [
     P(HOW, '<b>Tzvi packed the box carefully.</b>', ['packed', 'carefully', 'box'], 1, '<b>Carefully</b> tells how he packed.'),

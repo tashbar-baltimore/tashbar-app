@@ -25,7 +25,7 @@ GRU({
     pic: '/pics/core-c45-b4-cover.webp', alt: 'In the attic, Yehuda points to the star on the old map as Zeidy thinks',
     pair: [{ text: 'a <b>big old</b> map' }, { text: 'an <b>old big</b> map' }], point: 'Only <b>a big old map</b> sounds right. Size comes before age.',
     lines: ['Yehuda found <b>a big old map</b>.', 'Not an old big map.', 'Today: the order of adjectives.'] },
-  hookb: P(RO, '', ['a red big box', 'a big red box', 'a box big red'], 1, 'Size, then color: <b>a big red box</b>.', { pay: 'Big red box!' }),
+  hookb: P(RO, '', ['a red big box', 'a big red box', 'a red small box'], 1, 'Size, then color: <b>a big red box</b>.', { pay: 'Big red box!' }),
   warm: [
     T('Zeidy has a warm, kind smile.', ['warm', 'kind'], 'Tap every word that tells about a noun.', '<b>Warm</b> and <b>kind</b> tell about the smile.'),
     P('Which word is the adjective?', '<b>The attic was dusty.</b>', ['attic', 'was', 'dusty'], 2, '<b>Dusty</b> tells about the attic.')
@@ -42,27 +42,27 @@ GRU({
       end: 'A number always comes first.' }
   ],
   we: [
-    P(RO, '', ['an old small key', 'a key small old', 'a small old key'], 2, 'Size, then age: <b>a small old key</b>.', { hint: 'Size comes before age.' }),
+    P(RO, '', ['an old small key', 'an old tiny key', 'a small old key'], 2, 'Size, then age: <b>a small old key</b>.', { hint: 'Size comes before age.' }),
     T('Nosson found a gold tiny coin.', ['gold', 'tiny'], TW, 'Size, then color: <b>a tiny gold coin</b>.', { hint: 'Which is size? Which is color?' }),
     B('Zeidy has two old photos.', OB, 'How many first: <b>two old photos</b>.', [], { show: S('Zeidy has ___ ___ photos. (old, two)'), hint: 'The number comes first.' }),
-    W('Who is right?', '<b>Yehuda wore a ___ cap.</b>', ['Nosson', 'blue nice'], ['Dovid', 'nice blue'], 1, 'What you think, then color: <b>a nice blue cap</b>.', { c: ['Avrumi', 'cap blue nice'], pay: 'Dovid got it!' })
+    W('Who is right?', '<b>Yehuda wore a ___ cap.</b>', ['Nosson', 'blue nice'], ['Dovid', 'nice blue'], 1, 'What you think, then color: <b>a nice blue cap</b>.', { c: ['Avrumi', 'blue new'], pay: 'Dovid got it!' })
   ],
   levels: ['Level 1: pick the right order', 'Level 2: find the swap', 'Level 3: build it'],
   L1: [
-    P(RO, '', ['a big brown box', 'a brown big box', 'a box brown big'], 0, 'Size, then color: <b>a big brown box</b>.'),
-    P(RO, '', ['old two maps', 'two old maps', 'maps two old'], 1, 'How many first: <b>two old maps</b>.'),
-    P(RO, '', ['a gray tall shul', 'a shul tall gray', 'a tall gray shul'], 2, 'Size, then color: <b>a tall gray shul</b>.'),
-    P(RO, '', ['a nice new coat', 'a new nice coat', 'a coat new nice'], 0, 'What you think, then age: <b>a nice new coat</b>.'),
-    P(RO, '', ['red three stars', 'three red stars', 'stars red three'], 1, 'How many first: <b>three red stars</b>.'),
-    P(RO, '', ['an old long rope', 'a rope long old', 'a long old rope'], 2, 'Size, then age: <b>a long old rope</b>.')
+    P(RO, '', ['a big brown box', 'a brown big box', 'an old big box'], 0, 'Size, then color: <b>a big brown box</b>.'),
+    P(RO, '', ['old two maps', 'two old maps', 'big two maps'], 1, 'How many first: <b>two old maps</b>.'),
+    P(RO, '', ['a gray tall shul', 'a new tall shul', 'a tall gray shul'], 2, 'Size, then color: <b>a tall gray shul</b>.'),
+    P(RO, '', ['a nice new coat', 'a new nice coat', 'a black nice coat'], 0, 'What you think, then age: <b>a nice new coat</b>.'),
+    P(RO, '', ['red three stars', 'three red stars', 'big three stars'], 1, 'How many first: <b>three red stars</b>.'),
+    P(RO, '', ['an old long rope', 'a brown long rope', 'a long old rope'], 2, 'Size, then age: <b>a long old rope</b>.')
   ],
   L2: [
     T('Zeidy opened an old big trunk.', ['old', 'big'], TW, 'Size, then age: <b>a big old trunk</b>.'),
-    P(RO, '', ['a good old friend', 'an old good friend', 'a friend old good'], 0, 'What you think, then age: <b>a good old friend</b>.'),
+    P(RO, '', ['a good old friend', 'an old good friend', 'a young kind friend'], 0, 'What you think, then age: <b>a good old friend</b>.'),
     T('We saw white two gulls.', ['white', 'two'], TW, 'How many first: <b>two white gulls</b>.'),
-    P(RO, '', ['a black small cat', 'a small black cat', 'a cat small black'], 1, 'Size, then color: <b>a small black cat</b>.'),
+    P(RO, '', ['a black small cat', 'a small black cat', 'a young small cat'], 1, 'Size, then color: <b>a small black cat</b>.'),
     T('Avrumi drew a red strange star.', ['red', 'strange'], TW, 'What you think, then color: <b>a strange red star</b>.'),
-    P(RO, '', ['new four pens', 'pens four new', 'four new pens'], 2, 'How many first: <b>four new pens</b>.')
+    P(RO, '', ['new four pens', 'blue four pens', 'four new pens'], 2, 'How many first: <b>four new pens</b>.')
   ],
   L3: [
     B('Yehuda held a big red box.', OB, 'Size, then color: <b>big red</b>.', [], { show: S('Yehuda held a ___ ___ box. (red, big)') }),
@@ -91,18 +91,18 @@ GRU({
     P('Which verb fits?', '<b>He ___ at the old map.</b>', ['look', 'looking', 'looks'], 2, '<b>He</b>: add -s. <b>He looks</b>.')
   ],
   check: [
-    P(RO, '', ['a green small box', 'a small green box', 'a box small green'], 1, 'Size, then color: <b>a small green box</b>.'),
+    P(RO, '', ['a green small box', 'a small green box', 'an old small box'], 1, 'Size, then color: <b>a small green box</b>.'),
     T('Zeidy kept old three photos.', ['old', 'three'], TW, 'How many first: <b>three old photos</b>.'),
     B('Yehuda found a tiny gold key.', OB, 'Size, then color: <b>tiny gold</b>.', [], { show: S('Yehuda found a ___ ___ key. (gold, tiny)') }),
-    P(RO, '', ['a fine old clock', 'an old fine clock', 'a clock fine old'], 0, 'What you think, then age: <b>a fine old clock</b>.'),
-    W('Who is right?', '<b>We saw ___ ships on the map.</b>', ['Tzvi', 'big two'], ['Binyamin', 'ships two big'], 2, 'How many first: <b>two big ships</b>.', { c: ['Yehuda', 'two big'] }),
-    P(RO, '', ['white five candles', 'candles five white', 'five white candles'], 2, 'How many first: <b>five white candles</b>.'),
+    P(RO, '', ['a fine old clock', 'an old fine clock', 'a brown fine clock'], 0, 'What you think, then age: <b>a fine old clock</b>.'),
+    W('Who is right?', '<b>We saw ___ ships on the map.</b>', ['Tzvi', 'big two'], ['Binyamin', 'old two'], 2, 'How many first: <b>two big ships</b>.', { c: ['Yehuda', 'two big'] }),
+    P(RO, '', ['white five candles', 'tall five candles', 'five white candles'], 2, 'How many first: <b>five white candles</b>.'),
     T('The boys read a new strange note.', ['new', 'strange'], TW, 'What you think, then age: <b>a strange new note</b>.'),
-    P(RO, '', ['a long black coat', 'a black long coat', 'a coat long black'], 0, 'Size, then color: <b>a long black coat</b>.'),
+    P(RO, '', ['a long black coat', 'a black long coat', 'a new long coat'], 0, 'Size, then color: <b>a long black coat</b>.'),
     B('Dovid has two new books.', OB, 'How many first: <b>two new</b>.', [], { show: S('Dovid has ___ ___ books. (new, two)') }),
-    P(RO, '', ['an old huge desk', 'a huge old desk', 'a desk huge old'], 1, 'Size, then age: <b>a huge old desk</b>.'),
-    W('Who is right?', '<b>Zeidy has a ___ hat.</b>', ['Nosson', 'nice black'], ['Avrumi', 'black nice'], 0, 'What you think, then color: <b>a nice black hat</b>.', { c: ['Dovid', 'hat nice black'] }),
-    P(RO, '', ['brown six boxes', 'six brown boxes', 'boxes six brown'], 1, 'How many first: <b>six brown boxes</b>.')
+    P(RO, '', ['an old huge desk', 'a huge old desk', 'a brown huge desk'], 1, 'Size, then age: <b>a huge old desk</b>.'),
+    W('Who is right?', '<b>Zeidy has a ___ hat.</b>', ['Nosson', 'nice black'], ['Avrumi', 'black nice'], 0, 'What you think, then color: <b>a nice black hat</b>.', { c: ['Dovid', 'black new'] }),
+    P(RO, '', ['brown six boxes', 'six brown boxes', 'small six boxes'], 1, 'How many first: <b>six brown boxes</b>.')
   ],
   done: { say: 'I can put two adjectives in order!', pic: '/pics/core-c45-b4-ch2-map.webp', alt: 'Six boys and Zeidy study the old harbor map',
     made: 'Yehuda\'s list, fixed', home: 'Name three things at home with two adjectives each.' }

@@ -88,7 +88,7 @@ GRU({
     fix: B('Zeidy is wiser than Abba.', 'Fix it. Build it.', 'Never both: <b>wiser</b>.', ['more']) },
   mixed: [
     P('Which word fits?', '<b>Of the three boxes, this one is the ___.</b>', ['old', 'older', 'oldest'], 2, 'Three boxes: <b>oldest</b>.'),
-    P('Which one is in the right order?', '', ['a small old key', 'an old small key', 'a key small old'], 0, 'Size, then age: <b>a small old key</b>.'),
+    P('Which one is in the right order?', '', ['a small old key', 'an old small key', 'an old tiny key'], 0, 'Size, then age: <b>a small old key</b>.'),
     P('Which word is the adjective?', '<b>The attic was dusty.</b>', ['attic', 'dusty', 'was'], 1, '<b>Dusty</b> tells about the attic.')
   ],
   check: [

@@ -28,7 +28,7 @@ GRU({
     lines: ['The box is <b>older</b> than the key.', 'The map is the <b>oldest</b> of all.', 'Today: -er and -est.'] },
   hookb: P(FIT, '<b>Of the three boxes, this one is the ___.</b>', ['old', 'older', 'oldest'], 2, 'Three boxes: <b>-est</b>. <b>Oldest</b>.', { pay: 'Oldest!' }),
   warm: [
-    P('Which one is in the right order?', '', ['a brown big box', 'a big brown box', 'a box big brown'], 1, 'Size, then color: <b>a big brown box</b>.'),
+    P('Which one is in the right order?', '', ['a brown big box', 'a big brown box', 'an old big box'], 1, 'Size, then color: <b>a big brown box</b>.'),
     T('The tall boy found a tiny key.', ['tall', 'tiny'], 'Tap every word that tells about a noun.', '<b>Tall</b> boy. <b>Tiny</b> key.')
   ],
   teach: [
@@ -63,7 +63,7 @@ GRU({
     P(SP, '<b>This coat is the ___ of all.</b>', ['nicest', 'niceest', 'nicst'], 0, 'It ends in e: just add -st. <b>Nicest</b>.'),
     P(SP, '<b>Zeidy was ___ than ever.</b>', ['happyer', 'happyest', 'happier'], 2, 'Change y to i: <b>happier</b>.'),
     T('The hall is wideer than the attic, and the attic is the dustyest room.', ['wideer', 'dustyest'], TW, '<b>Wider</b>: just add r. <b>Dustiest</b>: y to i.'),
-    P(SP, '<b>Of the three boys, Dovid is the ___.</b>', ['thinest', 'thinnest', 'thinner'], 1, 'Double it: <b>thinnest</b>.')
+    P(SP, '<b>Of the three boys, Dovid is the ___.</b>', ['thinest', 'thinnest', 'thinnist'], 1, 'Double it: <b>thinnest</b>.')
   ],
   L3: [
     B('The box is heavier than the map.', CB, 'Two things: <b>heavier than</b>. Y to i.', ['heaviest', 'heavyer'], { show: S('The box is ___ than the map. (heavy)') }),
@@ -87,7 +87,7 @@ GRU({
     why: 'Of all: three or more. <b>This one is the largest.</b>', pay: 'Largest!',
     fix: B('Of all the boxes, this one is the largest.', 'Fix it. Build it.', 'Of all: <b>largest</b>.', ['larger']) },
   mixed: [
-    P('Which one is in the right order?', '', ['two old maps', 'old two maps', 'maps two old'], 0, 'How many first: <b>two old maps</b>.'),
+    P('Which one is in the right order?', '', ['two old maps', 'old two maps', 'big two maps'], 0, 'How many first: <b>two old maps</b>.'),
     P('Which word is the adjective?', '<b>The key was rusty.</b>', ['key', 'was', 'rusty'], 2, '<b>Rusty</b> tells about the key.'),
     P('Which word fits?', '<b>Look over ___!</b>', ['their', 'there', 'they\'re'], 1, 'A place: <b>there</b>.')
   ],
@@ -95,13 +95,13 @@ GRU({
     P(FIT, '<b>The map is ___ than the photo.</b>', ['older', 'oldest', 'old'], 0, 'Two things: <b>older</b>.'),
     T('Dovid is fastest than Cody, and he is the stronger boy of all.', ['fastest', 'stronger'], TW, 'Two boys: <b>faster than</b>. Of all: <b>the strongest</b>.'),
     B('The key is smaller than the box.', CB, 'Two things: <b>smaller than</b>.', ['smallest'], { show: S('The key is ___ than the box. (small)') }),
-    P(SP, '<b>This is the ___ day of the year.</b>', ['hotest', 'hottest', 'hotter'], 1, 'Double it: <b>hottest</b>.'),
+    P(SP, '<b>This is the ___ day of the year.</b>', ['hotest', 'hottest', 'hottist'], 1, 'Double it: <b>hottest</b>.'),
     W('Who is right?', '<b>Of the three ladders, this one is the ___.</b>', ['Tzvi', 'taller'], ['Binyamin', 'tall'], 2, 'Of the three: <b>tallest</b>.', { c: ['Yehuda', 'tallest'] }),
     P(FIT, '<b>The night was ___ than the day.</b>', ['coldest', 'cold', 'colder'], 2, 'Two things: <b>colder</b>.'),
     T('The cellar is the darkst room. It is wettr than the hall.', ['darkst', 'wettr'], TW, '<b>Darkest</b> and <b>wetter</b> need their e.'),
-    P(SP, '<b>Zeidy told the ___ joke.</b> (of all the jokes)', ['funnyest', 'funniest', 'funnier'], 1, 'Y to i: <b>funniest</b>.'),
+    P(SP, '<b>Zeidy told the ___ joke.</b> (of all the jokes)', ['funnyest', 'funniest', 'funnyist'], 1, 'Y to i: <b>funniest</b>.'),
     B('Nosson is the youngest of all.', CB, 'Of all: <b>the youngest</b>.', ['younger'], { show: S('Nosson is the ___ of all. (young)') }),
-    P(SP, '<b>This rope is ___ than that one.</b>', ['wideer', 'wider', 'widest'], 1, 'Ends in e: just add r. <b>Wider</b>.'),
+    P(SP, '<b>This rope is ___ than that one.</b>', ['wideer', 'wider', 'widr'], 1, 'Ends in e: just add r. <b>Wider</b>.'),
     W('Who is right?', '<b>Today is ___ than yesterday.</b>', ['Nosson', 'sunnyer'], ['Avrumi', 'sunnier'], 1, 'Y to i: <b>sunnier</b>.', { c: ['Dovid', 'sunniest'] }),
     P(FIT, '<b>Of all the rooms, the attic is the ___.</b>', ['dustier', 'dustiest', 'dusty'], 1, 'Of all: <b>dustiest</b>.')
   ],

@@ -31,11 +31,11 @@
 | G4-23 | Possessive pronouns | GRAM.L04.22 | `/grammar/g4-23.html` | REVIEWED: Pass (GRAM-G4-E-FIX, REV4) |
 | G4-24 | Their, there, they're | GRAM.L04.23 | `/grammar/g4-24.html` | REVIEWED: Pass (GRAM-G4-E-FIX, REV4) |
 | G4-25 | Adjectives | GRAM.L04.24 | `/grammar/g4-25.html` | REVIEWED: Pass (GRAM-G4-E-FIX, REV4) |
-| G4-26 | Order of adjectives | GRAM.L04.25 | `/grammar/g4-26.html` | REVIEW asked (GRAM-G4-F) |
-| G4-27 | -er and -est | GRAM.L04.26 | `/grammar/g4-27.html` | REVIEW asked (GRAM-G4-F) |
-| G4-28 | More and most | GRAM.L04.27 | `/grammar/g4-28.html` | REVIEW asked (GRAM-G4-F) |
-| G4-29 | Good, better, best; bad, worse, worst | GRAM.L04.28 | `/grammar/g4-29.html` | REVIEW asked (GRAM-G4-F) |
-| G4-30 | Adverbs: how, when, where | GRAM.L04.29 | `/grammar/g4-30.html` | REVIEW asked (GRAM-G4-F) |
+| G4-26 | Order of adjectives | GRAM.L04.25 | `/grammar/g4-26.html` | Reviewed (FIX4); fixed, RE-REVIEW asked (GRAM-G4-F-FIX) |
+| G4-27 | -er and -est | GRAM.L04.26 | `/grammar/g4-27.html` | Reviewed (FIX4); fixed, RE-REVIEW asked (GRAM-G4-F-FIX) |
+| G4-28 | More and most | GRAM.L04.27 | `/grammar/g4-28.html` | Reviewed (FIX4); fixed, RE-REVIEW asked (GRAM-G4-F-FIX) |
+| G4-29 | Good, better, best; bad, worse, worst | GRAM.L04.28 | `/grammar/g4-29.html` | Reviewed (FIX4); fixed, RE-REVIEW asked (GRAM-G4-F-FIX) |
+| G4-30 | Adverbs: how, when, where | GRAM.L04.29 | `/grammar/g4-30.html` | Reviewed (FIX4); fixed, RE-REVIEW asked (GRAM-G4-F-FIX) |
 
 All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all MEET THE RULES. Its 3 points fixed: g4-1 L1 now mixes a find (tap every command) and a build into the kind picks, and the cap item says 'calmly'; g4-4 oops decoy names dog (was already fixed); g4-5 L2 wrong words that cannot fit (but). Re-tested 0 fails.
 
@@ -48,7 +48,7 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
-1. GRAM-G4-F (g4-26..30) built 2026-12-16: 0 fails at 1366 and 390 (with misses), gr-check clean, screens looked at; REVIEW asked in LANES. While it waits (PROMPT-V5): no new lessons; review the oldest batch I did not build (MATH-L6-A was open), or fix review notes.
+1. GRAM-G4-F reviewed by FIX4 (g4-27 wrong answers: spelling picks with two right spellings; g4-26 noun-first third choices). All fixed; GRAM-G4-F-FIX asks for the re-review. Before: GRAM-G4-F (g4-26..30) built 2026-12-16: 0 fails at 1366 and 390 (with misses), gr-check clean, screens looked at; REVIEW asked in LANES. While it waits (PROMPT-V5): no new lessons; review the oldest batch I did not build (MATH-L6-A was open), or fix review notes.
 2. When G4-F comes back: fix every point, add new kinds of mistake to MISTAKES.md, check g4-1..25 for the same.
 3. Then GRAM-G4-G: g4-31.. = the next GRAM.L04 codes in program.json.
 - Decided for G4-F: a no-compare blank always says "very" (a very ___ reader), since "a better reader" is right English too (MISTAKES 61); phrase builds start with a capital (the build caps its first tile, so "a small old key" could never match); g4-30 leaves out fast/hard/late, -ly adjectives and "home" (an adverb too).

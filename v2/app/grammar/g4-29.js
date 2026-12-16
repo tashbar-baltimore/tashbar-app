@@ -72,12 +72,12 @@ GRU({
     B('The road was very bad.', CB, 'Very, no compare: <b>bad</b>.', ['worse', 'worst'], { show: S('The road was very ___. (bad, worse, worst)') })
   ],
   big: { label: 'Fix the attic log', pic: '/pics/core-c45-b4-ch6-tape.webp', alt: 'Two boys tape the key back under the box in the attic',
-    lines: ['<b>Nosson\'s attic log:</b>', 'The first box was good. The second box was gooder. The key was the goodest find of all. The dust was worse than last week.'],
+    lines: ['<b>Nosson\'s attic log:</b>', 'The first box was good. The second box was gooder. The key was the goodest find of all. The dust was worse than it was last week.'],
     steps: [
-      T('The first box was good. The second box was gooder. The key was the goodest find of all. The dust was worse than last week.', ['gooder', 'goodest'], 'Tap the 2 words that are wrong.', '<b>Better</b> and <b>the best</b>. <b>Good</b> and <b>worse than</b> are right.', { pay: 'Both!' }),
+      T('The first box was good. The second box was gooder. The key was the goodest find of all. The dust was worse than it was last week.', ['gooder', 'goodest'], 'Tap the 2 words that are wrong.', '<b>Better</b> and <b>the best</b>. <b>Good</b> and <b>worse than</b> are right.', { pay: 'Both!' }),
       B('The second box was better.', 'Fix it. Two boxes.', 'Two boxes: <b>better</b>.', ['gooder'], { from: 'The second box was gooder.', to: 'The second box was better.' }),
       B('The key was the best find of all.', 'Fix it. Of all.', 'Of all: <b>best</b>.', ['goodest'], { from: 'The key was the goodest find of all.', to: 'The key was the best find of all.' }),
-      B('The dust was worse than last week.', 'Build the line that was right.', 'Two weeks: <b>worse</b>.', ['worst'], { to: 'The dust was worse than last week.' }),
+      B('The dust was worse than it was last week.', 'Build the line that was right.', 'Two weeks: <b>worse</b>.', ['worst'], { to: 'The dust was worse than it was last week.' }),
       B('The attic was the worst room of all.', 'Add the end. Of all: bad.', 'Of all: <b>worst</b>.', ['worse', 'baddest'], { to: '*', show: S('The attic was the ___ room of all. (bad)') })
     ] },
   oops: { who: 'Yehuda', say: 'Yehuda wrote this. What went wrong?', wrote: 'Yehuda wrote: <b>This map is more better than that one.</b>',
@@ -87,7 +87,7 @@ GRU({
   mixed: [
     P('Which one fits?', '<b>Of all the clues, the key is the ___.</b>', ['more useful', 'most useful', 'usefullest'], 1, 'Of all: <b>most useful</b>.'),
     P('Which word fits?', '<b>The attic is ___ than the hall.</b>', ['dusty', 'dustier', 'dustiest'], 1, 'Two rooms, y to i: <b>dustier</b>.'),
-    P('Which one is in the right order?', '', ['three old coins', 'old three coins', 'coins three old'], 0, 'How many first: <b>three old coins</b>.')
+    P('Which one is in the right order?', '', ['three old coins', 'old three coins', 'small three coins'], 0, 'How many first: <b>three old coins</b>.')
   ],
   check: [
     P(FIT, '<b>This pen is ___ than that one.</b>', ['better', 'best', 'gooder'], 0, 'Two pens: <b>better</b>.'),
