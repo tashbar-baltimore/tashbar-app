@@ -36,24 +36,24 @@ WSU({
 }
 ],
 "SENT": {
-"scratch": "That cat can ___ you with its claws.",
-"shrub": "Gedalya planted a small ___ in his yard.",
-"splash": "The duck landed with a big ___.",
-"spring": "Flowers grow in the ___.",
+"scratch": "That cat can ___ you!",
+"shrub": "Gedalya dug a hole for the ___.",
+"splash": "The duck hit the pond with a big ___.",
+"spring": "Plants grow in the ___.",
 "throne": "The king sat on his ___.",
 "stripe": "The bug had a green ___.",
 "strange": "What a ___ noise!",
-"split": "We ___ the apple in half.",
-"scrape": "I fell and got a ___ on my knee.",
-"shred": "We ___ the old papers."
+"split": "We ___ the plum with Avi.",
+"scrape": "___ the mud off the mat.",
+"shred": "We ___ the cheese for the dish."
 },
 "CLUE": {
 "strange": "odd",
 "shred": "to cut into strips",
-"split": "to divide",
-"scrape": "to hurt or skin your knee",
-"stripe": "a line on something",
-"throne": "a chair for a king"
+"split": "to cut in two",
+"scrape": "to rub skin off",
+"stripe": "a long line, like on a flag",
+"throne": "the seat of a king"
 },
 "RHY": [
 [
@@ -115,11 +115,11 @@ WSU({
 "warm": [
 [
 "thin",
-"A thin book is not fat."
+"A thin stick is not fat."
 ],
 [
 "phone",
-"Call me on the phone."
+"Ring me on the phone."
 ]
 ],
 "review": [
@@ -143,7 +143,7 @@ WSU({
 ],
 [
 "until",
-"Wait until I come."
+"Sit until I come."
 ]
 ],
 "sortSay": "Sort by the blend.",
@@ -154,9 +154,9 @@ WSU({
 "pic": "/pics/ws-u10-skunk.webp",
 "alt": "A skunk family sniffs under a bush at night",
 "lines": [
-"He looked under a <b>shrub</b>.",
+"He hid by a <b>shrub</b>.",
 "He found a <b>strange</b> bug!",
-"Say <b>spring</b>: s · p · r. Three sounds!"
+"<b>Spring</b> starts with s, p, r. Three sounds!"
 ]
 },
 "hookb": {
@@ -226,7 +226,7 @@ WSU({
 "/k/. Write <b>c</b>.",
 "/r/. Write <b>r</b>.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /ch/? Write <b>tch</b>."
+"Short vowel, then /ch/? Here it is <b>tch</b>."
 ],
 "end": "scr at the start, tch at the end: scratch."
 }
@@ -234,7 +234,7 @@ WSU({
 "who": {
 "kind": "who",
 "say": "How do you spell \"spring\"? Who's right?",
-"show": "<p class=\"spsent\">Flowers grow in the ___.</p>",
+"show": "<p class=\"spsent\">Plants grow in the ___.</p>",
 "opts": [
 {
 "name": "Dovid",
@@ -260,10 +260,10 @@ WSU({
 "who": "Gedalya",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "One sping night, a skunk family went out to find food. They splite nuts with their teeth. One little skunk ate a strang bug. The bug had a green stipe. \"Come scatch at the ground,\" said the big skunk. \"We can look under this srub for more.\"",
+"text": "One sprin night, a skunk went out to get a snack. He splite a nut with his teeth. Then he ate a strang bug. The bug had a green stipe. \"Come scatch at the ground,\" said the big skunk. \"We can dig by this srub.\"",
 "fix": [
 [
-"sping",
+"sprin",
 "spring"
 ],
 [
@@ -292,10 +292,10 @@ WSU({
 "say": "Avi spelled split as spit. Why?",
 "pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
-"wrote": "We <b>spit</b> the apple in half.",
+"wrote": "We <b>spit</b> the plum with Avi.",
 "opts": [
-"He lost the l. Say all three: s, p, l.",
-"He forgot the silent e.",
+"He left out the l. Split has s, p, l.",
+"He left out the e at the end.",
 "Split needs two t's."
 ],
 "right": 0,
@@ -308,6 +308,6 @@ WSU({
 "say": "I can spell three-letter blends!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "Ask someone to read you the 10 words. Spell each one."
+"home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
 }
 });
