@@ -72,6 +72,14 @@ module.exports = async function (browser) {
           if (!await pg.evaluate(() => window.__snow.W.gatesUp())) out.fails.push('Snowline ' + tag + ': the gates went away while he waited (the run would freeze)');
         }
         await pg.keyboard.press(String(lane + 1));
+        if (wait && !m && (g === 2 || g === 3)) {   /* a snow mound behind the gate: gate 2 he skis into it (a bump), gate 3 he steers around it */
+          const r = await pg.evaluate(steer => new Promise(res => { const S = window.__snow, R0 = S.state().R, n0 = (R0.bumps || 0) + (R0.dodges || 0), o = S.W.mound();
+            if (!o) return res('no mound'); const t0 = performance.now();
+            (function tick() { const R = S.state().R; if (steer && !tick.done && S.W.steer(o.x > 0 ? -1 : 1)) tick.done = 1;
+              if ((R.bumps || 0) + (R.dodges || 0) > n0) return res(R.dodges ? 'dodge' : 'bump'); if (performance.now() - t0 > 20000) return res('never reached'); requestAnimationFrame(tick); })(); }), g === 3);
+          if (r !== (g === 3 ? 'dodge' : 'bump')) out.fails.push('Snowline ' + tag + ': snow mound at gate ' + g + ': ' + r + ', want ' + (g === 3 ? 'dodge' : 'bump'));
+          else out.oks.push('Snowline ' + tag + ': snow mound at gate ' + g + ' ' + (g === 3 ? 'steered around' : 'bumped (costs speed, not money)'));
+        }
         if (m) { await pg.waitForSelector('#skion', { timeout: 30000 }); sawWhy = sawWhy || /Remember/.test(await pg.textContent('#why')); await pg.click('#skion'); }
         else await pg.waitForFunction(q => !window.__snow.state().R || window.__snow.state().seq !== q, seq0, { timeout: 30000 });
       }
@@ -92,7 +100,7 @@ module.exports = async function (browser) {
     await ctx.close();
   }
   await play(1366, 768, 40, [2, 9]);
-  await play(390, 844, 4, [1], true);
+  await play(390, 844, 5, [1], true);
   return out;
 };
 if (require.main === module) (async () => {

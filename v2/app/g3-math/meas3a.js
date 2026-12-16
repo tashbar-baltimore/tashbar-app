@@ -8,8 +8,8 @@
   var turn = 0;
   var rect = function (r, c) { var a = []; for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) a.push(i + ',' + j); return { rows: r, cols: c, cells: a }; };
   var ell = function (r, c, cr, cc) { var a = []; for (var i = 0; i < r; i++) for (var j = 0; j < c; j++) if (!(i < cr && j >= c - cc)) a.push(i + ',' + j); return { rows: r, cols: c, cells: a }; };   /* a rectangle with its top-right corner cut out */
-  var grid = function (f, on) { var h = '<div class="agrid" style="grid-template-columns:repeat(' + f.cols + ',' + Math.min(40, Math.floor(220 / f.cols)) + 'px);grid-auto-rows:' + Math.min(40, Math.floor(220 / f.cols)) + 'px;width:max-content">', set = {}; f.cells.forEach(function (k) { set[k] = 1; });
-    for (var r = 0; r < f.rows; r++) for (var c = 0; c < f.cols; c++) { var k = r + ',' + c; h += set[k] ? '<span class="ac fl' + (on ? ' on' : '') + '"></span>' : '<span class="ac out"></span>'; } return h + '</div>'; };
+  var grid = function (f, on, skip) { skip = skip || {}; var h = '<div class="agrid" style="grid-template-columns:repeat(' + f.cols + ',' + Math.min(40, Math.floor(220 / f.cols)) + 'px);grid-auto-rows:' + Math.min(40, Math.floor(220 / f.cols)) + 'px;width:max-content">', set = {}; f.cells.forEach(function (k) { set[k] = 1; });
+    for (var r = 0; r < f.rows; r++) for (var c = 0; c < f.cols; c++) { var k = r + ',' + c; h += set[k] ? '<span class="ac fl' + (on && !skip[k] ? ' on' : '') + '"></span>' : '<span class="ac out"></span>'; } return h + '</div>'; };
   var I = {
     cover: function (f) { f = f || (R(0, 1) ? rect(R(2, 4), R(3, 6)) : ell(R(3, 4), R(4, 6), R(1, 2), R(1, 3))); var n = f.cells.length;
       return { kind: 'atile', rows: f.rows, cols: f.cols, cells: f.cells, n: n, say: 'Cover the floor. How much area?', short: 'cover ' + f.rows + 'x' + f.cols + '-' + n,
@@ -18,9 +18,10 @@
       var na = a.cells.length, nb = b.cells.length, right = na > nb ? 0 : 1;
       return { kind: 'pick', say: 'Which floor has more area?', show: '<div style="display:flex;gap:22px;justify-content:center;flex-wrap:wrap"><div><p style="text-align:center;margin:0;font-weight:800">Floor A</p>' + grid(a, true) + '</div><div><p style="text-align:center;margin:0;font-weight:800">Floor B</p>' + grid(b, true) + '</div></div>',
         opts: ['Floor A', 'Floor B'], right: right, n: right ? 'B' : 'A', short: 'bigger ' + na + '/' + nb, why: 'A has ' + na + ' squares. B has ' + nb + '. <b>Floor ' + (right ? 'B' : 'A') + '</b>.' }; },
-    gaps: function () { var f = rect(R(2, 3), R(3, 5)), n = f.cells.length, g = R(2, 4);
-      return { kind: 'pick', say: 'Mats with ' + g + ' gaps. Is ' + (n - g) + ' the area?', show: grid(f, false), opts: ['No, cover every square', 'Yes, ' + (n - g) + ' is the area'], right: 0, n: 'no', short: 'gaps ' + n + g,
-        why: 'Area counts every square, no gaps: <b>' + n + '</b>, not ' + (n - g) + '.' }; }
+    gaps: function () { var f = rect(R(2, 3), R(3, 5)), n = f.cells.length, ok = R(0, 1), g = ok ? 0 : R(2, 4), skip = {}, m = n - g;
+      f.cells.slice().sort(function () { return Math.random() - .5; }).slice(0, g).forEach(function (k) { skip[k] = 1; });
+      return { kind: 'pick', say: 'Is ' + m + ' the area of this floor?', show: grid(f, true, skip), opts: ['Yes: every square has a mat', 'No: there are gaps'], right: ok ? 0 : 1, keep: true, n: ok ? 'yes' : 'no', short: 'gaps ' + n + '/' + g,
+        why: ok ? 'Every square has a mat: <b>' + n + ' square units</b>.' : 'Area counts every square, gaps too: <b>' + n + '</b>, not ' + m + '.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: lay the mats', n: 4, gen: function (k) { return [function () { return I.cover([rect(2, 3), rect(2, 4), rect(3, 3)][turn++ % 3]); }, function () { return I.cover(rect(3, 4)); }, I.gaps, function () { return I.cover(rect(2, 5)); }][k](); } },
@@ -98,7 +99,8 @@
       { kind: 'fline', mode: 'place', d: 4, a: 1, say: 'Tap the mark for 1/4.', why: '4 jumps to 1. Count 1: <b>1/4</b>.' },
       { kind: 'pad', n: 48, say: 'What is 6 × 8?', show: '<div class="num" style="text-align:center">6 × 8 = <span style="color:#e0452b">?</span></div>', why: '6 × 8 = <b>48</b>.' },
       { kind: 'pad', n: 5, say: 'What is 45 ÷ 9?', show: '<div class="num" style="text-align:center">45 ÷ 9 = <span style="color:#e0452b">?</span></div>', why: '9 × 5 = 45: <b>5</b>.' },
-      { kind: 'pad', n: 400, say: 'Round 372 to the nearest hundred.', show: '<div class="num" style="text-align:center">372 → <span style="color:#e0452b">?</span></div>', why: 'Tens digit 7: round up to <b>400</b>.' }
+      { kind: 'pad', n: 400, say: 'Round 372 to the nearest hundred.', show: '<div class="num" style="text-align:center">372 → <span style="color:#e0452b">?</span></div>', why: 'Tens digit 7: round up to <b>400</b>.' },
+      I.cover(rect(3, 5))   /* today's skill in the mixed review (MISTAKES 7) */
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
     one();

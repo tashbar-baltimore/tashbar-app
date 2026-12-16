@@ -180,7 +180,8 @@ function next() {
   $('#hear').onclick = () => S.speak(p.say);
   $('#how').onclick = () => howTo(it);
   S.speak(p.say);
-  setTimeout(() => { if (cur !== it) return; W.spawnGates(it.gates); }, 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
+  const rise = () => { if (cur !== it) return; if (W.moundAhead()) return setTimeout(rise, 120); W.spawnGates(it.gates); };   /* never while a snow mound is still ahead */
+  setTimeout(rise, 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
   const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = '<span>👆</span> Tap the gate to ski through it.';
@@ -199,7 +200,19 @@ function choose(lane) {
   const rightLane = words.indexOf(v.right);
   armed = false; P.lv.__taught = 1; const h = $('#hint'); if (h) h.hidden = true;
   W.commit(lane, v.ok, rightLane); SFX.carve();
+  /* a snow mound behind the gate (not in the first gates, not after a miss): steering around it is the move; a bump costs speed, never money */
+  if (v.ok && R.asked >= 2 && Math.random() < (R.ch === 'c7' ? 0.7 : 0.35) && W.mound()) moundHint();
   it.ok = v.ok; it.right = v.right; it.chosen = chosen;
+}
+let moundTold = false;
+function moundHint() {
+  if (moundTold) return; moundTold = true;
+  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = '<span>⛷️</span> Snow ahead! Tap left or right to steer around it.';
+  setTimeout(() => { if (h) h.hidden = true; }, 4500);
+}
+function bumped(hit) {
+  if (!R) return;
+  if (hit) { R.bumps = (R.bumps || 0) + 1; SFX.whump(); } else { R.dodges = (R.dodges || 0) + 1; SFX.carve(); }
 }
 function passed(ok) {
   const it = cur; if (!it) return;
@@ -275,17 +288,19 @@ function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.
 
 /* ---------- input: tap the gate, arrow keys, 1-3 ---------- */
 function laneFromKey(k) { const n = W.lanes(); if (!n) return -1; if (k === 'ArrowLeft') return 0; if (k === 'ArrowRight') return n - 1; if ((k === 'ArrowUp' || k === 'ArrowDown') && n === 3) return 1; const d = parseInt(k, 10); return d >= 1 && d <= n ? d - 1 : -1; }
-addEventListener('keydown', e => { const l = laneFromKey(e.key); if (l >= 0 && armed) { e.preventDefault(); choose(l); } });
-$('#world').addEventListener('pointerdown', e => { if (!armed) return; const l = W.laneAt(e.clientX); if (l >= 0) choose(l); });
+addEventListener('keydown', e => { const l = laneFromKey(e.key); if (l >= 0 && armed) { e.preventDefault(); choose(l); }
+  else if (!armed && R && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && W.steer(e.key === 'ArrowLeft' ? -1 : 1)) e.preventDefault(); });
+$('#world').addEventListener('pointerdown', e => { if (!armed) { if (R) { const r = e.currentTarget.getBoundingClientRect(); W.steer(e.clientX < r.left + r.width / 2 ? -1 : 1); } return; }
+  const l = W.laneAt(e.clientX); if (l >= 0) choose(l); });
 
 /* ---------- start ---------- */
 (async function () {
   W = await createWorld($('#world'));
-  W.onPass(ok => passed(ok));
+  W.onPass(ok => passed(ok)); W.onBump(bumped);
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; if (!P.lv.__taught) hint();
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { S.speak(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */
     setTimeout(nudge, 12000); });
-  window.__snow = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__snow = { W, B, bumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('sl-ready');
   /* the handoff: a 2.0 lesson opens its rung's level by itself (?lv=<level id> or ?skill=<rung id>) */
   const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));

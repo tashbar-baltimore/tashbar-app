@@ -1405,12 +1405,13 @@
      },
      {
       "skill": "Factors, multiples, prime and composite",
-      "lesson": "",
+      "lesson": "g4-math/fact5",
       "plan": "/g4-math/fact5.html",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L05.11",
       "game": "The Sky Bridges, level FP Factor pairs (prime and composite stay in the lesson)",
-      "family": "2. Place value and facts"
+      "family": "2. Place value and facts",
+      "status": "draft: plays to Done at both sizes; review next"
      },
      {
       "skill": "Divide by 2 digits",
