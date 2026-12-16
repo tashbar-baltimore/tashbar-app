@@ -490,6 +490,27 @@
   ]
  },
  {
+  "subject": "Class games (any subject)",
+  "strands": [
+   {
+    "name": "Quiz Showdown: the class quiz show",
+    "note": "A teacher runs it for the whole class on any topic: ready-made games, a Game Maker, or a game made from any lessons. Teams answer out loud; the teacher shows the answer and taps right or wrong. In The Arena (HoS 2026-12-16).",
+    "kind": "U",
+    "lessons": [],
+    "games": [
+     {
+      "row": "G-QS",
+      "name": "Quiz Showdown",
+      "skills": "any subject: 1,754 lessons' questions, or the teacher's own",
+      "status": "DRAFT, not reviewed (in The Arena on the Royal Road)",
+      "note": "5 looks, 3 music packs, 1-6 teams, bonus squares, final round, one file to email.",
+      "page": "/games/quiz-show/"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "subject": "Other games (paused by the HoS)",
   "strands": [
    {

@@ -89,3 +89,5 @@ Every point fixed: product 4 in the test (all 10 Done at 1366 and 390, 0 fails);
 | # | Skill | Code | Page | Status |
 |---|---|---|---|---|
 | G4-1 | The four kinds of sentences | GRAM.L04.01 | `/grammar/g4-1.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; audit meets all but review |
+| G4-2 | Complete and simple subjects and predicates | GRAM.L04.02 | `/grammar/g4-2.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy; audit meets all but review |
+| G4-3 | Compound subjects and predicates | GRAM.L04.03 | `/grammar/g4-3.html` | DRAFT: test passes (1366 all right, 390 with misses), looked at as a boy |

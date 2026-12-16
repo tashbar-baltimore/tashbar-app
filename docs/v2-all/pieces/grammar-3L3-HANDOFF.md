@@ -5,11 +5,13 @@
 
 ## Done
 - g4-1 Four kinds of sentences (GRAM.L04.01): built, Done at 1366 and 390 (with misses), 0 fails; audit: everything met except the independent review.
+- g4-2 Complete and simple subjects and predicates (GRAM.L04.02): built, 0 fails, audit all but review.
+- g4-3 Compound subjects and predicates (GRAM.L04.03): built, 0 fails at 1366 and 390.
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
-1. Build g4-2 (GRAM.L04.02 Subjects and predicates: complete and simple subject/predicate), g4-3 (compound subjects and predicates), g4-4 (compound sentences and conjunctions), g4-5 (complex sentences). Same story: Lost on the Ridge Trail (`docs/core-growth/texts/C45/B2-plan.md`), pictures `core-c45-b2-ch*`.
-2. Each: add to `v2/tests/g2-math-pv.js` LESSONS (product 4), set `lesson` in program.json, run the test (below), look at screens, audit, mk.py.
+1. Build g4-4 (compound sentences and conjunctions), g4-5 (complex sentences). Same story: Lost on the Ridge Trail (`docs/core-growth/texts/C45/B2-plan.md`), pictures `core-c45-b2-ch*`.
+2. After g4-5: re-run the audit for g4-1..g4-5 together (a merge takes the other side's audit.json). Each: add to `v2/tests/g2-math-pv.js` LESSONS (product 4), set `lesson` in program.json, run the test (below), look at screens, audit, mk.py.
 3. Ask review: one line GRAM-G4-A (g4-1 to g4-5) in LANES review queue. Then, while it waits: review the oldest batch I did not build.
 
 ## Decided and why
@@ -22,6 +24,8 @@
 ## Open problems / waits on
 - "Builds on" is not shown on the first screen: gr-unit.js does not pass `builds` to PV.run yet (3L is fixing it in the maker, REV1 note).
 - Game half: The Switch Yard has no Level 4 lines yet, so the lesson ends with its "Coming soon" screen (waits on seat 3G).
+
+- Look: GR.tap marks the words he taps with a strike-through (the proofreading look in pv.js `.fainw.on`). For "tap the subject" a highlight would read better; a stage change for seat BLEND/3L (not mine to edit).
 
 ## How to run the checks
 ```
