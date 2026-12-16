@@ -56,6 +56,9 @@ The original PDFs stay in the HoS's mailbox and go in a private Drive folder (jo
 | G1-G6 | 7 grammar workbooks (Gr 1 "1 level", McGraw-Hill/Wonders Gr 2-5, Grammar & Writing Gr 3, Glencoe Gr 6) | 56-200 each | grammar skills in order | publishers | **only the skills and order** (her instruction): our own sentences |
 | SC | Niflaos HaBorei science plan (2026-11-09) | – | 288 lessons, 12 Choshen-stone levels, content code, one model lesson | her | 2.0 science, later (1.0 science already uses part of it) |
 | SC2 | 12 cell and DNA pictures (2026-12-09) | – | already made and sent | – | add to `art/` with catalog rows |
+| M5 | Her Tashbar math books (2026-12-15/16): Grade 1 books 1.2-1.4; times tables Books 4-6; Book 7 division; KG 10-20 | 53-82 each | her fact order (x0,1,2,5,10, squares; x4 double the double; x3 double plus a group; x9; x6,7,8; then divide by the same families) | her | Math Grade 1 rows, the Grade 3 fact order, the Sky Bridges levels (`sources/math-her-books.md`) |
+| M6 | Harcourt practice workbooks Grades 2, 3, 4, 6 (Pre-Algebra 7 too big) | 133-169 each | lesson order only | publisher | Math Grades 2-8 skill map (`sources/math-workbooks.md`) |
+| P1 | K-1 phonics packets (CVC words; Phonics practice 1) | 100-132 | first, middle, last sound by vowel; letters, digraphs, -ng, qu | bought | Grade 1 Word Study order (`sources/phonics-k1.md`) |
 | F1 | Financial Literacy | 114 | savings, checking, budget, credit cards, credit score, buying a car | collected | Grade 7-8 elective, later, rewritten |
 
 ## 3. Let the best program win (how every clash is decided)
