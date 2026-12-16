@@ -114,3 +114,10 @@ File `docs/v2-gallery/reviews/grammar-g3-a.json`. Played all five to Done at 136
 1. **g3-5 (and g3-2): never show the end mark on a "which kind is it?" choice.** The lesson teaches How sweet is it? / How sweet it is! by word order, but the picks show ? and !, so the mark gives the answer (NEVER BEND 7): g3-5 together 4, Level 2 items 1, 2, 3, 5 and the 'How hot the oven is!' Who's right, check 4, 9, 11; g3-2 together 4 and check 8 ('Which one is a question?'). Show them without end marks.
 2. **g3-4 teach 2:** "The subject you is hidden. It is not written." is not always true (You stay here. You go first.). Say "Most of the time, you is not written."
 3. **g3-2:** the tell-or-ask sorts: the only capital card is always a statement (names); and "helper word" is used for the linking is in "Hop is hungry" (Level 4 teaches helping and linking verbs apart): say "a word like is, can or will".
+
+## Review GRAM-G2-B (3L3, 2026-12-16) - for 3L
+Wrong answer (fix first): g2-13 big step 5 "Pick June 10 or 11": the decoy tile is '11,' with the comma stuck on, so June 11 built as asked never matches the other right order and is marked wrong. Use extras ['11'] (MISTAKES 34).
+The 3 most important changes:
+1. g2-13: the fix above; in the date builds use an extra ',' tile as the decoy instead of a second copy of the same number.
+2. g2-12: every owner in the owner-or-more sorts is a capitalized name and every plural starts with a number word, so he sorts by the capital. Mix in lowercase owners (the dogs bone, the bakers hat); take the ? marks off the mixed statement/question cards (MISTAKES 32).
+3. g2-14: all eight "tap the two action verbs" items are "X verbed ... and verbed"; add one where "and" joins two names (Eli and Avi ran and hid).
