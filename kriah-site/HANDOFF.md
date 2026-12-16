@@ -182,4 +182,4 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
   Decided: Kubutz is written "oo" like everywhere in brain.js (שֻׁלְחָן "shool-chawn"); חֹל left out (sand or weekday without its Vav).
 - **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures); a whole
   siddur page (V'ahavta) needs the analyzer to learn a Yud before וּ (וְהָיוּ) and Kometz before a Sheva that is not Katan (וּבְשָׁכְבְּךָ):
-  today it stops on them (it throws, never guesses).
+  today it stops on the first (it throws, never guesses) and puts the second on the top step.

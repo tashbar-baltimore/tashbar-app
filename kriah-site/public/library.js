@@ -49,6 +49,7 @@ function analyze(w){
     if(vow==='sheva'){
       if(i===0) needs.add('sheva');
       else if(last){ if(c.b!=='ך') needs.add('line'); }
+      else if(prev.m.includes(M.sheva)){ needs.add('sheva2'); needs.add('line'); }          // two Shevas in a row: the second is said
       else if(dag){ needs.add('dagesh'); needs.add('sheva2'); }
       else if(SHORTV.includes(lastVow)){ needs.add('sheva2'); c.shevaQuiet=true; }
       else { needs.add('sheva2'); needs.add('line'); if(lastVow==='kometz') needs.add('katan'); }
