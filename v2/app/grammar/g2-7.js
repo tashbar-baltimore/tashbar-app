@@ -10,8 +10,9 @@ GRU({
   skill: 'I can find the nouns in a sentence.',
   builds: 'Lesson 6: joining with and',
   photos: [['/pics/g1-snack-p2.webp', 'One boy holds up a plum and the other holds a bun at the stand'], ['/pics/g1-snack-p1.webp', 'Two boys carry a wooden snack stand through a courtyard'], ['/pics/g1-snack-p5.webp', 'Abba and Zeidy smile over the snack stand']],
-  hook: { label: 'What is at the stand?', title: 'Name everything at the stand!',
+  hook: { label: 'What is at the stand?', title: 'Naming words.',
     pic: '/pics/g1-snack-p2.webp', alt: 'One boy holds up a big plum and the other holds a warm bun at their snack stand',
+    pair: [{ text: '<b>Eli</b> sold a <b>plum</b>.' }, { text: 'The <b>buns</b> are at the <b>stand</b>.' }], point: 'A noun names a person, place or thing.',
     lines: ['A <b>boy</b>. A <b>plum</b>. A <b>bun</b>. The <b>courtyard</b>.', 'Each word names something.', 'Today: <b>nouns</b>, the naming words.'] },
   hookb: P('Which word names a thing?', '<b>Eli held up a plum.</b>', ['held', 'plum', 'up'], 1, 'You can say <b>a plum</b>. It names a thing. It is a noun.', { pay: 'A plum is a thing!' }),
   warm: [

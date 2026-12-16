@@ -23,8 +23,13 @@ Seat: session_0185JPkxBZppDTjyh1BHKxgQ, taken 2026-12-16.
 - Reviewed WS-G1-RULES (Level 1, 1L0's work): Needs work, `docs/v2-gallery/reviews/g1-words-rules-fix1.json`; MISTAKES 51.
 - FIX1-A came back (REV3): one false why in ws3 (ss rule), small clue notes; all fixed; FIX1-A-FIX re-review asked.
 
+## Done since
+- FIX1-A-FIX passed (1L2); Abba, not Dad (ws2, ws5); CHANGES.md lines written.
+- Reviewed WS-G45-FIX re-review 2 (1L2's): 3 wrong answers in g4 ws10 and ws15; `docs/v2-gallery/reviews/g45-words-fix2-fix1.json`.
+- Units 7-11: 0 READS; false rules fixed in ws8-ws11; FIX1-B review asked.
+
 ## Next step
-- Units 7-11, same steps (also: no 'short vowel, then s: ss' or other rule a common word breaks, MISTAKES 1); ask review FIX1-B for 7-11 when FIX1-A-FIX is back. If a review is open and not mine, review it first.
+- If a review in the queue is open and not mine, review it. Otherwise Units 12-15, same steps (and check every rule line in teach, who, oops for MISTAKES 1); ask FIX1-C when FIX1-B is back. Then FIX1 is done: write CHANGES.md lines.
 
 ## Open problems
 - none

@@ -12,8 +12,9 @@ GRU({
   alt: { 'Zeidy comes on Friday.': ['Zeidy comes on Thursday.'], 'In the summer, we swim.': ['We swim in the summer.'], 'In the winter, we go to shul on Shabbos.': ['We go to shul on Shabbos in the winter.'],
     'We go to shul on Shabbos.': ['On Shabbos we go to shul.'], 'We sold buns on Tuesday.': ['On Tuesday we sold buns.'], 'We bake on Friday.': ['On Friday we bake.'] },
   photos: [['/pics/g1-snack-p5.webp', 'Abba and Zeidy smile over the snack stand'], ['/pics/g1-snack-p6.webp', 'Running boys turn back to the snack stand'], ['/pics/g1-snack-cover.webp', 'Two smiling boys stand behind their snack stand']],
-  hook: { label: 'Special names', title: 'Some nouns are special names.',
+  hook: { label: 'Special names', title: 'Special names.',
     pic: '/pics/g1-snack-p5.webp', alt: 'Three boys look up at the snack stand where Abba and Zeidy smile',
+    pair: [{ text: 'A <b>boy</b> sold buns.' }, { text: '<b>Eli</b> sold buns.' }], point: 'Eli is one special boy. A special name gets a capital.',
     lines: ['A <b>boy</b> can be any boy. <b>Eli</b> is one special boy.', 'A <b>day</b> can be any day. <b>Sunday</b> is one special day.', 'Today: special names get a <b>capital</b>.'] },
   hookb: F('Tap every name of one special person.', ['boy', 'Eli', 'man', 'Zeidy', 'rebbe', 'Shmuli'], ['Eli', 'Zeidy', 'Shmuli'], '<b>Eli, Zeidy, Shmuli</b> name one special person. They start with a capital.', { pay: 'Special names!' }),
   warm: [
