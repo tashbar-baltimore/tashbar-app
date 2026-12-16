@@ -30,24 +30,24 @@ WSU({
 }
 ],
 "SENT": {
-"mule": "A ___ is an animal with long ears.",
+"mule": "A ___ can tote a big load.",
 "hum": "Can you ___ a tune?",
-"use": "I ___ a pen to write my name.",
-"fun": "We had ___ at the birthday party.",
+"use": "I ___ a pen in class.",
+"fun": "We had ___ at the lake.",
 "dug": "The dog ___ a hole.",
-"huge": "An elephant is ___.",
-"cub": "The bear has a little ___.",
+"huge": "A whale is ___.",
+"cub": "The fox has a ___ in its den.",
 "plum": "I ate a sweet ___.",
 "must": "We ___ wash our hands.",
-"fuse": "Glue can ___ two pieces together."
+"fuse": "Heat can ___ two bits of tin."
 },
 "CLUE": {
 "dug": "made a hole in the ground",
-"huge": "very big",
-"cub": "a young bear",
-"plum": "a sweet fruit",
+"huge": "so big",
+"cub": "a fox pup",
+"plum": "you can eat it; it has a pit",
 "must": "have to",
-"fuse": "join two things together"
+"fuse": "join two things"
 },
 "RHY": [
 [
@@ -95,39 +95,41 @@ WSU({
 ]
 ],
 [
-"rule",
+"dust",
 [
-"mule",
-"pool"
+"must",
+"rust"
 ],
 [
-"hum",
-"plum"
+"mule",
+"fun"
 ]
 ]
 ],
 "warm": [
-["box", "The game came in a box."],
-["home", "We walk home."]
+[
+"box",
+"The game came in a box."
+],
+[
+"home",
+"We run home."
+]
 ],
 "review": [
 [
 "rope",
-"Tie the bag with a rope."
+"The rope is long."
 ],
 [
 "nose",
-"Touch your nose."
+"Rub your nose."
 ]
 ],
 "heart": [
 [
 "look",
 "Look at the bird."
-],
-[
-"yes",
-"Yes, I can."
 ],
 [
 "their",
@@ -137,15 +139,23 @@ WSU({
 "sortSay": "Short u or long u?",
 "sortHint": "Silent e at the end? Then u says its name.",
 "hook": {
-"label": "The sock maker",
-"title": "The sock maker had a <em>huge</em> bag!",
+"label": "The sock man",
+"title": "Short u, long u.",
 "pic": "/pics/ws-u07-mule.webp",
 "alt": "Long ago, a sock maker loads a big sack on his mule",
-"lines": [
-"He loads it on his <b>mule</b>.",
-"He likes to <b>hum</b> as he works.",
-"Say <b>hum</b>, then <b>huge</b>. Hear the u change?"
-]
+"pair": [
+{
+"text": "A <b>cub</b> naps.",
+"pic": "/pics/ws-w-cub.webp",
+"alt": "A little bear cub sitting"
+},
+{
+"text": "The <b>mule</b> has a big bag.",
+"pic": "/pics/ws-w-mule.webp",
+"alt": "A grey mule with long ears"
+}
+],
+"point": "<b>Cub</b> has short u. <b>Mule</b> has long u. The e at the end makes the u long."
 },
 "hookb": {
 "kind": "pick",
@@ -158,7 +168,7 @@ WSU({
 "right": 1,
 "n": "huge",
 "why": "h · <b>u</b> · g · e. The silent e makes u say its name. <b>huge</b>.",
-"pay": "huge has long u!"
+"pay": "Huge has long u!"
 },
 "teach": [
 {
@@ -187,11 +197,11 @@ WSU({
 ],
 "notes": [
 "/m/. Write <b>m</b>.",
-"u says its name: /ū/. Write <b>u</b>.",
+"The u says its name: /ū/. Write <b>u</b>.",
 "/l/. Write <b>l</b>.",
 "Add a silent <b>e</b>. It makes u say its name."
 ],
-"end": "Silent e: u says its name. mule."
+"end": "Silent e: the u says its name: mule."
 },
 {
 "label": "blend at the end",
@@ -208,13 +218,13 @@ WSU({
 "/s/. Write <b>s</b>.",
 "/t/ right after it. Write <b>t</b>. A blend!"
 ],
-"end": "st at the end: must."
+"end": "It ends with st: must."
 }
 ],
 "who": {
 "kind": "who",
 "say": "How do you spell \"use\"? Who's right?",
-"show": "<p class=\"spsent\">I ___ a pen to write my name.</p>",
+"show": "<p class=\"spsent\">I ___ a pen in class.</p>",
 "opts": [
 {
 "name": "Dovid",
@@ -240,14 +250,14 @@ WSU({
 "who": "Zevi",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "A man made socks. He liked to hume a tune as he worked. Soon he had a hueg bag of socks. He said, \"I muste take them to the shop. What can I uss to carry them?\" He put the bag on his muel. Then he fed it a plumm.",
+"text": "A man made socks. He likes to hume a tune as he makes them. Then he has a huj bag of socks. He says, \"I muste take them to the shop. What can I uss to tote them?\" He put the bag on his mul. Then he fed it a plumm.",
 "fix": [
 [
 "hume",
 "hum"
 ],
 [
-"hueg",
+"huj",
 "huge"
 ],
 [
@@ -259,7 +269,7 @@ WSU({
 "use"
 ],
 [
-"muel",
+"mul",
 "mule"
 ],
 [
@@ -272,22 +282,22 @@ WSU({
 "say": "Dovid spelled huge as hug. Why?",
 "pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
-"wrote": "An elephant is <b>hug</b>.",
+"wrote": "A whale is <b>hug</b>.",
 "opts": [
-"He forgot the silent e. Huge has long u.",
+"He left out the e at the end. Huge has long u.",
 "Huge needs two g's.",
-"He forgot the h."
+"He left out the h."
 ],
 "right": 0,
 "n": "silent e",
 "why": "Huge says /ū/. Long u needs a silent e: <b>huge</b>.",
-"pay": "huge has a silent e!",
+"pay": "Huge has a silent e!",
 "w": "huge"
 },
 "done": {
 "say": "I can spell short u and long u!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 }
 });

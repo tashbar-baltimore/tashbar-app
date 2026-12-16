@@ -101,6 +101,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Divide, then ask: <em>what does the story need?</em>', pic: PIC.scene, alt: PIC.alt, title: 'Your trip jobs', home: 'your family needs to carry 17 bags, 3 in each trip. How many trips?' }, box);
+  G4.done(S, { say: 'Divide, then ask: <em>what does the story need?</em>', pic: PIC.scene, alt: PIC.alt, title: 'Your trip jobs', home: 'Your family needs to carry 17 bags, 3 in each trip. How many trips?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g4-word5', skill: 'I can tell what the remainder means in a story.', builds: 'Dividing with a remainder, and long division', grower: { label: 'Trip jobs done', slots: 40 }, screens: S }); });
 })();

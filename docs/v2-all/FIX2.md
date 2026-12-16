@@ -3,9 +3,19 @@
 What was changed, per lesson or game. Each seat adds its own section.
 ## Seat FIX2 HANDOFF (session_011aBuQpsJpUt6WAiopfswPi, 2026-12-16)
 - Done: `docs/v2-all/program/choices.js` (the rule 12 check for grammar and Word Study data, report `docs/v2-all/CHOICES.md`); Level 2 grammar g2-1 to g2-15 fixed (section below); g4-1 big step 1 now 6 lines.
-- Next (exact): 1) the games' fonts (rule 13): grep every `font-family` in `v2/app/games/` and give each game Andika (`../../lib/fonts/`), as the Switch Yard did; 2) the MISTAKES 47 warnings in CHOICES.md (g3, g4: a third choice never right) go to their seats 3L2 and 3L3 (written in their HANDOFFs); 3) Kindergarten pages (k-abc, k-numbers, k-shapes) and reading: look for 2-choice taps.
+- Next (exact): 1) read the math scan (runtime: every 2-choice question a boy is shown in g1-g5 math while the play test runs; scratch copy of `v2/tests/g2-math-pv.js` with a PV.ask hook that logs `TWO|...`) and fix or hand to 2L / 2L0; 2) reading (Review Rooms) and writing: look for 2-choice taps; 3) re-run `choices.js` after the seats fix the MISTAKES 47 warnings.
+- Handed over: Snowline's 230 two-gate sorts to 1G (`docs/v2-all/pieces/snowline-HANDOFF.md`); g3/g4 "third choice never right" to 3L2/3L3. The Builders' Yard (compare has <, >, =), Sky Bridges (typed answers), Case Files (tap the word) and Switch Yard (3G's cuts) have no 2-choice moves.
+- Known, not mine: `v2/tests/k-abc-unit1.js` fails "the menu shows Unit 1 games" on the branch as it was before FIX2 (same result on an untouched copy).
 - Decided: sorts into two bins where he places 4 or more cards, and the math `pairs` kind, are not guessing (all right by chance is 1 in 16 or less): they stay (answers the 3L3 and 2L questions above). A "tap every" needs 4+ cards and 2+ wrong ones.
 - Checks: `node docs/v2-all/program/choices.js -v` (exit 1 on any 2-choice question); play: `G2ONLY=grammar/g2-1,... node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`.
+
+## Rule 13: fonts (seat FIX2, 2026-12-16)
+Checked in a browser (every text element's font): the games and lessons on the shared stage already read in Andika. Changed:
+- The Case Files (`games/case/case.css`): the documents, title, examples, sealed notes and chips were Georgia or system-ui; now Andika.
+- Snowline and The Builders' Yard (`world.js`): the words painted on the gates and wagon boards were Nunito; now Andika, and the bold face loads at start.
+- Quiz Showdown (`games/quiz-show/qs.css`): its own fonts (Trebuchet, Arial Black, Georgia) are now Andika, with its own @font-face.
+- Kindergarten pages (k-abc, k-numbers, k-shapes: 145 files): a shared `v2/app/lib/fonts/andika.css` is linked from every page, and "Andika" is first in every font stack (system-ui, Fredoka, Nunito, Comic Sans).
+- Left: emoji-only buttons (no letters); staff and review pages (`all/`, `program/`, `compare/`); Kodesh pages and Midbar Dash (Hebrew, outside the launch); writing, workbook, `math/*-print` and the old `games/*.html` ports (outside the core launch; same fix when they come in: link `lib/fonts/andika.css`, put Andika first).
 
 ## Level 2 grammar, g2-1 to g2-15 (seat FIX2, session_011aBuQpsJpUt6WAiopfswPi, 2026-12-16; 3L's lessons, 3L was waiting on a re-review)
 
@@ -77,3 +87,8 @@ Rule 12, every counted question with 2 choices fixed (5 in 3 lessons):
 - Check: pv1, addsub, add1 reach Done at 1366 and 390 with misses, 0 fails.
 
 Rule 13: the stage (Andika), nothing set here.
+
+## The Switch Yard (seat 3G, session_019CjfB3iZzUBn1XCHhUmSbs, 2026-12-16)
+- Rule 12: the 25 lines with 2 levers (S1-S4, S6, E8, C9, N2, N3, P1, P2, G1, A1, F1, B1, F2, CS4, CX4) and the 7 two-word lines (S5, E10, O12, N4, G2, A2, SS4) play as cuts of 4-5 cars, "Tap every car for <track>" / "where the yellow word is ..." with 2-3 right, paid only when every car is right (`cutLine`, `nextCut`, `send` in `games/switch-yard/game.js`). 3- and 4-lever lines stay one car at a time.
+- Rule 13: `sw.css` loads Andika (body font); the 3D word plates use Andika.
+- Test: `node v2/tests/switch-yard.js` plays cuts with real taps, 0 FAIL. In review as SW-4-FIX.

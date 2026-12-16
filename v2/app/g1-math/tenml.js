@@ -92,6 +92,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can find <em>10 more</em> and <em>10 less</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The bell race', home: 'say 10 more than 25, 45 and 65.' }, box);
+  G4.done(S, { say: 'I can find <em>10 more</em> and <em>10 less</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The bell race', home: 'Say 10 more than 25, 45 and 65.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-tenml', skill: 'I can find 10 more and 10 less.', builds: 'Level 1, Lesson 16: compare numbers', game: { game: 'yard', skill: 'MATH.PV.L02.03' }, grower: { label: 'Jumps', slots: 40 }, screens: S }); });
 })();

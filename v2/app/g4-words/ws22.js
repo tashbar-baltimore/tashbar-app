@@ -30,21 +30,21 @@ hook: { label: 'The meadow', title: 'Open or closed?', pic: '/pics/beaver-in-clo
          { text: 'We slept in a <b>cabin</b>.', pic: '/pics/ws-w-cabin.webp', alt: 'A log cabin in the woods' } ],
  point: 'Clo · ver: the first part ends with o, so o says its name. Cab · in: it ends with b, so the a is short.' },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">A ___ has orange and black stripes.</p>', opts: ['tig · er', 'ti · ger'], right: 1, n: 'ti',
- why: '<b>ti · ger</b>: the i says its name, so it is long.', pay: 'Open: ti!' },
+ why: '<b>Ti · ger</b>: the i says its name, so it is long.', pay: 'Open: ti!' },
 teach: [
- { label: 'open', title: 'Watch me spell <em>famous</em>.', parts: ['fa', 'mous'], notes: ['First part: <b>fa</b>. It ends with a, so a says its name.', 'Next part: <b>mous</b>. Here /us/ at the end is <b>ous</b>. (bus and cactus use us.)'], end: 'fa · mous: famous.' },
+ { label: 'open', title: 'Watch me spell <em>famous</em>.', parts: ['fa', 'mous'], notes: ['First part: <b>fa</b>. It ends with a, so a says its name.', 'Next part: <b>mous</b>. Here /us/ at the end is <b>ous</b>. (Bus and cactus use us.)'], end: 'fa · mous: famous.' },
  { label: 'closed', title: 'Now <em>cabin</em>.', parts: ['cab', 'in'], notes: ['Try ca · bin. Not a word! Close it: <b>cab</b>. Short a.', 'Next part: <b>in</b>.'], end: 'cab · in: cabin.' },
  { label: 'be-', title: 'Now <em>beside</em>.', parts: ['be', 'side'], notes: ['First part: <b>be</b>. It ends with e, so it is open.', 'Next part: <b>side</b>, with a silent e.'], end: 'be · side: beside.' }
 ],
 who: { kind: 'who', say: 'How do you spell "robot"? Who’s right?', show: '<p class="spsent">We built a little ___ in class.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'robbot' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'robot' } ], right: 1,
- why: '<b>ro · bot</b>: the o says its name, so one b.', pay: 'Naftali kept it open!', hint: 'Clap it: ro-bot.' },
-we3: { w: 'paper', hint: 'pa, then per. One p in the middle.' },
+ why: '<b>Ro · bot</b>: the o says its name, so one b.', pay: 'Naftali kept it open!', hint: 'Clap it: ro-bot.' },
+we3: { w: 'paper', hint: 'Spell it: pa, then per. One p in the middle.' },
 par: { who: 'Chaim', pic: '/pics/beaver-in-clover-meadow.webp', alt: 'A beaver in a clover meadow',
  text: 'On our trip we stayed in a cabbin. We sat besied the river. I saw a beaver in the clovver. My brother drew a tigger on paper. Then we went to see a bisson. We had to decied what to see next.',
  fix: [['cabbin', 'cabin'], ['besied', 'beside'], ['clovver', 'clover'], ['tigger', 'tiger'], ['bisson', 'bison'], ['decied', 'decide']] },
 oops: { say: 'Dovid spelled planet as plannet. Why is it wrong?', pic: '/pics/core-f-cast-dovid.webp', alt: 'Dovid',
- wrote: 'Earth is a <b>plannet</b>.', opts: ['plan · et: one n closes the first part.', 'planet ends with it.', 'planet has a long a.'], right: 0, n: 'plan',
+ wrote: 'Earth is a <b>plannet</b>.', opts: ['plan · et: one n closes the first part.', 'Planet ends with it.', 'Planet has a long a.'], right: 0, n: 'plan',
  why: 'plan · et needs just one n: <b>planet</b>.', pay: 'One n!', w: 'planet' },
-done: { say: 'I can spell open syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell open syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

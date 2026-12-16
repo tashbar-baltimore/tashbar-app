@@ -23,7 +23,7 @@ RHY: [ ['table', ['stable', 'cable'], ['tablet', 'medal']], ['kettle', ['settle'
 warm: [ ['entertain', 'The clown came to entertain us.'], ['encounter', 'We may encounter a deer.'] ],
 review: [ ['southern', 'Florida is a southern state.'], ['impossible', 'Nothing is impossible.'] ],
 heart: [ ['people', 'Many people came.'], ['castle', 'The king lived in a castle.'], ['island', 'We sailed to an island.'] ],
-sortSay: 'Sort by the end of each word.', sortHint: 'Tap 🔊. le, al or el?',
+sortSay: 'Sort by the end of each word.', sortHint: 'Tap 🔊. Is it le, al or el?',
 hook: { label: 'The eagle', title: 'Two ways to end with /ul/.', pic: '/pics/eagle-at-nest-in-tree.webp', alt: 'An eagle at its big nest of sticks, high in a tree',
  pair: [ { text: 'An <b>eagle</b> built a nest.', pic: '/pics/ws-w-eagle.webp', alt: 'An eagle in its nest on a cliff' },
          { text: 'Abba filled the <b>barrel</b>.', pic: '/pics/ws-w-barrel.webp', alt: 'A wooden rain barrel' } ],
@@ -38,12 +38,12 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "noble"? Who’s right?', show: '<p class="spsent">Saving the kitten was a ___ deed.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'nobble' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'noble' } ], right: 1,
  why: 'no · ble: long o, so the first part is open. One b: <b>noble</b>.', pay: 'Dovid kept it open!', hint: 'Is the o long or short?' },
-we3: { w: 'terrible', hint: 'ter, then ri, then ble.' },
+we3: { w: 'terrible', hint: 'Spell it ter, then ri, then ble.' },
 par: { who: 'Yehuda', pic: '/pics/eagle-at-nest-in-tree.webp', alt: 'An eagle at its nest',
  text: 'We went to a farm. We saw catle and an egle. A man put a sadle on a horse. I gave him a sampel of cake. Then I wrote in my jurnal. I saw a shiny beatle.',
  fix: [['catle', 'cattle'], ['egle', 'eagle'], ['sadle', 'saddle'], ['sampel', 'sample'], ['jurnal', 'journal'], ['beatle', 'beetle']] },
 oops: { say: 'Avi spelled kettle as ketle. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'The <b>ketle</b> whistled on the stove.', opts: ['Short e: double the t before le.', 'kettle has a long e.', 'kettle ends with el.'], right: 0, n: 'tt',
- why: 'ket · tle: two t’s. <b>kettle</b>.', pay: 'Double the t!', w: 'kettle' },
-done: { say: 'I can spell le, al and el endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'The <b>ketle</b> whistled on the stove.', opts: ['Short e: double the t before le.', 'Kettle has a long e.', 'Kettle ends with el.'], right: 0, n: 'tt',
+ why: 'ket · tle: two t’s. <b>Kettle</b>.', pay: 'Double the t!', w: 'kettle' },
+done: { say: 'I can spell le, al and el endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

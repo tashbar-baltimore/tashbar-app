@@ -21,27 +21,27 @@ RHY: [ ['food', ['mood', 'rude'], ['made', 'foot']], ['few', ['stew', 'grew'], [
 warm: [ ['funnier', 'That joke was funnier.'], ['replied', 'He replied to me.'] ],
 review: [ ['tapped', 'He tapped the drum.'], ['circus', 'We saw a circus.'] ],
 heart: [ ['could', 'I could see it.'], ['would', 'Would you like some?'], ['shoe', 'Tie your shoe.'] ],
-sortSay: 'Sort by the spelling.', sortHint: 'Tap 🔊. moon or book?',
+sortSay: 'Sort by the spelling.', sortHint: 'Tap 🔊. Moon or book?',
 hook: { label: 'The sukkah', title: 'Two sounds of oo.', pic: '/pics/g1-sukkah-p7.webp', alt: 'A family eats soup in the sukkah with challah, chicken and salads',
  pair: [ { text: 'The <b>moon</b> is bright.', pic: '/pics/full-moon.jpg', alt: 'The full moon' },
          { text: 'Abba cut the <b>wood</b>.', pic: '/pics/ws-w-wood.webp', alt: 'A stack of cut firewood' } ],
  point: 'Moon and wood both have oo. In moon it says /oo/. In wood it says the sound in book.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Ima made a hot ___ for dinner.</p>', opts: ['stew', 'stoo'], right: 0, n: 'stew',
- why: 'At the end of a word, /oo/ is often <b>ew</b>: <b>stew</b>.', pay: 'ew at the end!' },
+ why: 'At the end of a word, /oo/ is often <b>ew</b>: <b>stew</b>.', pay: 'It is ew at the end!' },
 teach: [
- { label: 'oo', title: 'Watch me spell <em>mood</em>.', parts: ['m', 'oo', 'd'], notes: ['/m/. Write <b>m</b>.', '/oo/ like moon. Write <b>oo</b>.', '/d/. Write <b>d</b>.'], end: 'mood: m, oo, d.' },
- { label: 'ew', title: 'Now <em>stew</em>.', parts: ['s', 't', 'ew'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/oo/ at the very end. Here it is <b>ew</b>.'], end: 'ew is often at the end: stew. (too, zoo and blue are other ways.)' },
- { label: 'book oo', title: 'Now <em>crook</em>.', parts: ['c', 'r', 'oo', 'k'], notes: ['/k/. Write <b>c</b>.', '/r/. Write <b>r</b>.', 'A short /oo/, like book. It is still <b>oo</b>.', '/k/. Write <b>k</b>.'], end: 'crook, like book: oo.' }
+ { label: 'oo', title: 'Watch me spell <em>mood</em>.', parts: ['m', 'oo', 'd'], notes: ['/m/. Write <b>m</b>.', '/oo/ like moon. Write <b>oo</b>.', '/d/. Write <b>d</b>.'], end: 'Mood: m, oo, d.' },
+ { label: 'ew', title: 'Now <em>stew</em>.', parts: ['s', 't', 'ew'], notes: ['/s/. Write <b>s</b>.', '/t/. Write <b>t</b>.', '/oo/ at the very end. Here it is <b>ew</b>.'], end: 'The ew is often at the end: stew. (Too, zoo and blue are other ways.)' },
+ { label: 'book oo', title: 'Now <em>crook</em>.', parts: ['c', 'r', 'oo', 'k'], notes: ['/k/. Write <b>c</b>.', '/r/. Write <b>r</b>.', 'A short /oo/, like book. It is still <b>oo</b>.', '/k/. Write <b>k</b>.'], end: 'Crook, like book: oo.' }
 ],
 who: { kind: 'who', say: 'How do you spell "suits"? Who’s right?', show: '<p class="spsent">Abba wears dark ___ on Shabbos.</p>',
  opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'soots' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'suits' } ], right: 1,
- why: '<b>suits</b> spells /oo/ with ui, like fruit.', pay: 'Eli used ui!', hint: 'Think of fruit.' },
-we3: { w: 'grew', hint: 'g, r, then ew at the end.' },
+ why: '<b>Suits</b> spells /oo/ with ui, like fruit.', pay: 'Eli used ui!', hint: 'Think of fruit.' },
+we3: { w: 'grew', hint: 'Spell it: g, r, then ew at the end.' },
 par: { who: 'Yossi', pic: '/pics/g1-sukkah-p7.webp', alt: 'A family eats in the sukkah',
  text: 'We ate in the sukkah. Ima made stoo with lots of fud. My tuter came too. He wore a dark sute. The walls were made of wud. Everyone was in a good mude.',
  fix: [['stoo', 'stew'], ['fud', 'food'], ['tuter', 'tutor'], ['sute', 'suit'], ['wud', 'wood'], ['mude', 'mood']] },
 oops: { say: 'Chaim spelled grew as groo. Why is it wrong?', pic: '/pics/core-f-cast-chaim.webp', alt: 'Chaim',
- wrote: 'The plant <b>groo</b> tall.', opts: ['grew ends with ew, like stew.', 'grew ends with ue.', 'grew has a silent e.'], right: 0, n: 'ew',
- why: 'Like stew and few: <b>grew</b>.', pay: 'ew, like stew!', w: 'grew' },
-done: { say: 'I can spell oo, ew and ui!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'The plant <b>groo</b> tall.', opts: ['Grew ends with ew, like stew.', 'Grew ends with ue.', 'Grew has a silent e.'], right: 0, n: 'ew',
+ why: 'Like stew and few: <b>grew</b>.', pay: 'It is ew, like stew!', w: 'grew' },
+done: { say: 'I can spell oo, ew and ui!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

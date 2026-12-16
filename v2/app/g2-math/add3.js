@@ -47,7 +47,7 @@
     var draw = function () { var f = lit[Math.min(k, lit.length - 1)]; PV.$('#wc').innerHTML = ns.map(function (v, i) { return '<div class="card' + (f[0].indexOf(i) >= 0 ? ' pick' : '') + '"><b class="num">' + v + '</b></div>'; }).join(''); PV.$('#wn').innerHTML = f[1]; };
     draw();
     var more = function () { k++; draw(); var li = PV.$$('.steps li')[k - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (k < notes.length) PV.next('Show me', more); else { PV.fb('ok', end, false); PV.next(); } };
+      if (k < notes.length) PV.next('Show me', more); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer) */
     PV.next('Show me', more);
   };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn', run: function (sc) {

@@ -36,23 +36,23 @@ WSU({
 }
 ],
 "SENT": {
-"shape": "Sam can draw a round ___.",
-"phone": "Will you call me on your ___?",
+"shape": "A dime has a round ___.",
+"phone": "Ring me on your ___.",
 "trash": "Who will pick up the ___?",
-"thin": "Is paper thick or ___?",
-"chop": "Abba uses a knife to ___ fruit.",
-"bring": "Dovid will ___ cake to the party.",
+"thin": "Is it thick or ___?",
+"chop": "Abba will ___ the log with an ax.",
+"bring": "Dovid will ___ cake to the class.",
 "catch": "Did you ___ the dish that fell?",
-"that": "Is ___ a good book to read?",
+"that": "Is ___ your hat?",
 "while": "Ima likes to hum ___ she works.",
-"sting": "Do wasps ___?"
+"sting": "Can a bee ___ you?"
 },
 "CLUE": {
 "chop": "cut into pieces",
-"catch": "grab something in the air",
+"catch": "grab it as it zips by",
 "thin": "not thick",
 "sting": "what a bee can do",
-"phone": "you call on it"
+"phone": "you ring a pal on it"
 },
 "RHY": [
 [
@@ -124,11 +124,11 @@ WSU({
 "review": [
 [
 "place",
-"School is a busy place."
+"Avi won first place."
 ],
 [
 "badge",
-"He wore a badge."
+"He has a badge."
 ]
 ],
 "heart": [
@@ -138,7 +138,7 @@ WSU({
 ],
 [
 "isn't",
-"It isn't cold."
+"It isn't hot."
 ],
 [
 "early",
@@ -148,15 +148,15 @@ WSU({
 "sortSay": "Sort by the letter team.",
 "sortHint": "Two letters, one sound. Find the team.",
 "hook": {
-"label": "The sandwich",
-"title": "Let's make a <em>sandwich</em>!",
+"label": "Lunch",
+"title": "One sound from two.",
 "pic": "/pics/ws-u09-sandwich.webp",
 "alt": "Dovid and Abba make a cheese and tomato sandwich",
-"lines": [
-"First, <b>chop</b> the tomato.",
-"Then <b>bring</b> it to the table.",
-"<b>ch</b>, <b>ng</b>: two letters, one sound."
-]
+"pair": [
+{"text": "I like <b>chips</b>.", "pic": "/pics/px-chips-bowl.webp", "alt": "Ridged potato chips in a white bowl, on a white background"},
+{"text": "The <b>phone</b> rang.", "pic": "/pics/ws-w-phone.webp", "alt": "An old-style home telephone"}
+],
+"point": "In <b>chips</b>, c and h make one sound. In <b>phone</b>, p and h make the sound /f/."
 },
 "hookb": {
 "kind": "pick",
@@ -168,8 +168,8 @@ WSU({
 ],
 "right": 0,
 "n": "shape",
-"why": "<b>sh</b>: s and h make one sound. <b>sh</b>ape.",
-"pay": "sh is a team!"
+"why": "In <b>sh</b>, s and h make one sound: <b>sh</b>ape.",
+"pay": "The sh is a team!"
 },
 "teach": [
 {
@@ -185,7 +185,7 @@ WSU({
 "Short i. Write <b>i</b>.",
 "/n/. Write <b>n</b>."
 ],
-"end": "th is a team: thin."
+"end": "The th is a team: thin."
 },
 {
 "label": "tch",
@@ -198,9 +198,9 @@ WSU({
 "notes": [
 "/k/. Write <b>c</b>.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /ch/ at the end? Write <b>tch</b>."
+"Short vowel, then /ch/ at the end? Often <b>tch</b>."
 ],
-"end": "Short vowel, then /ch/: tch. catch."
+"end": "After a short vowel, /ch/ is often tch: catch. (much, rich: ch.)"
 },
 {
 "label": "ph, ng",
@@ -217,7 +217,7 @@ WSU({
 "/n/. Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
-"end": "ph says /f/: phone."
+"end": "The ph says /f/: phone."
 }
 ],
 "who": {
@@ -237,19 +237,19 @@ WSU({
 }
 ],
 "right": 1,
-"why": "Short a, then /ch/ at the end: write <b>tch</b>. <b>catch</b>.",
+"why": "After short a, /ch/ at the end is <b>tch</b>. <b>catch</b>.",
 "pay": "Avi used the tch rule!",
-"hint": "Short vowel, then /ch/ at the end."
+"hint": "Short vowel, then /ch/: often tch."
 },
 "we3": {
 "w": "bring",
-"hint": "ng: two letters, one sound."
+"hint": "In ng, two letters make one sound."
 },
 "par": {
 "who": "Dovid",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "A sandwich has steps. The bread should not be too htin. Abba can cut it into a fun schape! Then he can tchop some tomatoes wile you clean up. Bringe your plate to the table. You will think thaat it is the best food to eat!",
+"text": "Lunch has steps. The bun must not be too htin. Abba can cut it in a fun schape! Then he can tchop a plum wile you wipe the desk. Bringe your plate to Abba. You will think thaat it is the best lunch!",
 "fix": [
 [
 "htin",
@@ -281,22 +281,22 @@ WSU({
 "say": "Avi spelled phone as fone. Why?",
 "pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
-"wrote": "Call me on your <b>fone</b>.",
+"wrote": "Ring me on your <b>fone</b>.",
 "opts": [
-"In phone, /f/ is spelled ph.",
-"He forgot the silent e.",
+"In phone, ph says /f/.",
+"He left out the e at the end.",
 "Phone needs two n's."
 ],
 "right": 0,
 "n": "ph",
 "why": "In <b>phone</b>, the /f/ sound is spelled <b>ph</b>.",
-"pay": "phone has ph!",
+"pay": "Phone has ph!",
 "w": "phone"
 },
 "done": {
 "say": "I can spell letter teams!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
 }
 });

@@ -24,9 +24,9 @@ sortSay: 'Sort by the middle letters.', sortHint: 'Clap it. One sound or two in 
 hook: { label: 'Spring', title: 'Split between two consonants.', pic: '/pics/blossoming-tree-on-hill.webp', alt: 'A tree covered with pale pink flowers on a green hill',
  pair: [ { text: 'The tree will <b>blossom</b>.', pic: '/pics/blossoming-tree-on-hill.webp', alt: 'A tree covered with pale pink flowers on a green hill' },
          { text: 'We filled a <b>basket</b>.', pic: '/pics/ws-w-basket.webp', alt: 'A woven picnic basket' } ],
- point: 'Split the word between the two consonants in the middle: blos · som, bas · ket.' },
+ point: 'Two consonants in the middle? Often split between them: blos · som, bas · ket.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We go to camp in the ___.</p>', opts: ['sumer', 'summer'], right: 1, n: 'summer',
- why: 'sum · mer: the first part ends with m. <b>summer</b>.', pay: 'sum · mer!' },
+ why: 'sum · mer: the first part ends with m. <b>Summer</b>.', pay: 'sum · mer!' },
 teach: [
  { label: 'split', title: 'Watch me spell <em>blanket</em>.', parts: ['blan', 'ket'], notes: ['Clap the first part: <b>blan</b>. It ends with n, so the a is short.', 'Clap the next part: <b>ket</b>.'], end: 'blan · ket: blanket.' },
  { label: 'double', title: 'Now <em>traffic</em>.', parts: ['traf', 'fic'], notes: ['First part: <b>traf</b>. Short a, closed by f.', 'Next part: <b>fic</b>. It starts with f too!'], end: 'traf · fic: two f’s.' },
@@ -35,12 +35,12 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "plastic"? Who’s right?', show: '<p class="spsent">Put the cups in a ___ bag.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'plastic' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'plasstic' } ], right: 0,
  why: 'plas · tic: two different letters in the middle, s and t.', pay: 'Shmuli split it right!', hint: 'Clap it: plas-tic.' },
-we3: { w: 'basket', hint: 'bas, then ket.' },
+we3: { w: 'basket', hint: 'Spell it: bas, then ket.' },
 par: { who: 'Yossi', pic: '/pics/blossoming-tree-on-hill.webp', alt: 'A tree with pink flowers on a hill',
  text: 'This sumer we went on a picnic. The morning was fogy. We drove through trafic. I spread a blankit on the grass. I found a fosil by a tree. The trees were in blosom.',
  fix: [['sumer', 'summer'], ['fogy', 'foggy'], ['trafic', 'traffic'], ['blankit', 'blanket'], ['fosil', 'fossil'], ['blosom', 'blossom']] },
 oops: { say: 'Avi spelled welcome as wellcome. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'We <b>wellcome</b> guests on Shabbos.', opts: ['wel · come: one l.', 'welcome has two m’s.', 'welcome ends with um.'], right: 0, n: 'wel',
+ wrote: 'We <b>wellcome</b> guests on Shabbos.', opts: ['wel · come: one l.', 'Welcome has two m’s.', 'Welcome ends with um.'], right: 0, n: 'wel',
  why: 'Clap it: wel · come. Only one l: <b>welcome</b>.', pay: 'One l!', w: 'welcome' },
-done: { say: 'I can spell closed syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell closed syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

@@ -37,22 +37,22 @@ WSU({
 ],
 "SENT": {
 "light": "Turn on the ___ when it gets dark.",
-"tie": "Please ___ your shoe laces.",
-"sight": "Hearing, taste and ___ are senses.",
+"tie": "___ the bag shut.",
+"sight": "From the top, what a ___!",
 "mind": "You use your ___ to think.",
 "try": "Ben will ___ to help Abba fix the car.",
-"high": "The bird is ___ in the sky.",
-"cry": "The baby began to ___.",
-"dry": "Hang the towel to ___.",
-"wild": "A lion is a ___ animal.",
-"lie": "Never tell a ___."
+"high": "The kite is up ___.",
+"cry": "Sam got hurt. Will he ___?",
+"dry": "Hang the wet mat to ___.",
+"wild": "A lion is ___, not tame.",
+"lie": "Do not tell a ___."
 },
 "CLUE": {
-"cry": "the opposite of laugh",
-"high": "the opposite of low",
-"wild": "the opposite of tame",
-"dry": "the opposite of wet",
-"lie": "the opposite of the truth"
+"cry": "what you do when sad",
+"high": "not low",
+"wild": "not tame",
+"dry": "not wet",
+"lie": "not the truth"
 },
 "RHY": [
 [
@@ -100,7 +100,7 @@ WSU({
 ]
 ],
 [
-"sky",
+"why",
 [
 "high",
 "try"
@@ -128,35 +128,30 @@ WSU({
 ],
 [
 "steak",
-"We ate steak for dinner."
+"We ate steak and rice."
 ]
 ],
-"heart": [
-[
-"begin",
-"Let us begin."
-],
-[
-"those",
-"I like those."
-],
-[
-"apart",
-"Pull them apart."
-]
-],
+"heart": [],
 "sortSay": "Sort by how long i is spelled.",
 "sortHint": "Look for igh, y, or i and ie.",
 "hook": {
-"label": "The mountain",
-"title": "Let's hike up a <em>high</em> mountain!",
+"label": "The hike",
+"title": "Long i, many ways.",
 "pic": "/pics/ws-u12-hike.webp",
 "alt": "Avi ties his boots while Chaim points at the mountains",
-"lines": [
-"From the top, what a <b>sight</b>!",
-"You may see <b>wild</b> animals.",
-"<b>high</b>, <b>sight</b>, <b>wild</b>: long i, three ways."
-]
+"pair": [
+{
+"text": "The <b>light</b> is on.",
+"pic": "/pics/ws-w-light.webp",
+"alt": "A glowing table lamp"
+},
+{
+"text": "You may see a <b>wild</b> fox.",
+"pic": "/pics/ws-w-fox.webp",
+"alt": "A red fox standing"
+}
+],
+"point": "<b>Light</b> has igh. <b>Wild</b> has just i. Both say long i."
 },
 "hookb": {
 "kind": "pick",
@@ -169,7 +164,7 @@ WSU({
 "right": 0,
 "n": "high",
 "why": "h · <b>igh</b>. Long i spelled <b>igh</b>.",
-"pay": "high has igh!"
+"pay": "High has igh!"
 },
 "teach": [
 {
@@ -185,7 +180,7 @@ WSU({
 "Long i, then t? Often <b>igh</b>.",
 "/t/. Write <b>t</b>."
 ],
-"end": "igh says long i: light."
+"end": "The igh says long i: light."
 },
 {
 "label": "y at the end",
@@ -200,7 +195,7 @@ WSU({
 "/r/. Write <b>r</b>.",
 "Long i at the end? Often <b>y</b>."
 ],
-"end": "y at the end often says long i: dry, my."
+"end": "The y at the end often says long i: dry, my."
 },
 {
 "label": "i alone",
@@ -217,13 +212,13 @@ WSU({
 "/l/. Write <b>l</b>.",
 "/d/. Write <b>d</b>."
 ],
-"end": "i before ld or nd says long i: wild, mind."
+"end": "Before ld or nd, i often says long i: wild, mind. (Not in wind, the air.)"
 }
 ],
 "who": {
 "kind": "who",
 "say": "How do you spell \"dry\"? Who's right?",
-"show": "<p class=\"spsent\">Hang the towel to ___.</p>",
+"show": "<p class=\"spsent\">Hang the wet mat to ___.</p>",
 "opts": [
 {
 "name": "Dovid",
@@ -237,7 +232,7 @@ WSU({
 }
 ],
 "right": 0,
-"why": "<b>y</b> at the end says long i: <b>dry</b>, <b>my</b>.",
+"why": "After a consonant, <b>y</b> at the end of a short word often says long i: <b>dry</b>, <b>my</b>.",
 "pay": "Dovid used y at the end!",
 "hint": "Which letter says long i at the end?"
 },
@@ -249,7 +244,7 @@ WSU({
 "who": "Avi",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "It is fun to hike up a hie mountain. Make sure to tye your boots tight. Bring a jacket. It will keep you drigh if it rains. You will see many wilde animals. Do not tryie to touch them. From the top, the land below is a beautiful sigt!",
+"text": "It is fun to hike up a hie hill. Make sure to tye your laces tight. Bring a coat. It will keep you drigh if it rains. You will see a wilde fox. Do not tryie to pet it. From the top, the land is a fine sigt!",
 "fix": [
 [
 "hie",
@@ -283,21 +278,21 @@ WSU({
 "alt": "Avi",
 "wrote": "Turn on the <b>lite</b>.",
 "opts": [
-"Light is spelled with igh.",
-"He forgot the l.",
+"Light has igh.",
+"He left out the l.",
 "Light needs two t's."
 ],
 "right": 0,
 "n": "igh",
-"why": "<b>igh</b> says long i: <b>light</b>, <b>night</b>.",
-"pay": "light has igh!",
+"why": "The team <b>igh</b> says long i: <b>light</b>, <b>night</b>.",
+"pay": "Light has igh!",
 "w": "light"
 },
 "done": {
 "say": "I can spell long i teams!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 },
 "teams": "igh|ie"
 });

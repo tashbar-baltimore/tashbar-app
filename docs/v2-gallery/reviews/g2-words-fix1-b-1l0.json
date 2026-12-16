@@ -1,0 +1,119 @@
+{
+ "batch": "FIX1-B (rule 11 and true rules in g2-words ws7 .. ws11; seat FIX1)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these; builds Level 1 Word Study)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "how": "Read commit 35caf175 (every + line in ws7-ws11) and the current SENT, clues, openings, notes to fix and their choices, sort hints and 'done' lines. Tried each blank against the unit's ten words for a second fit; checked every rule line for always/never wording against the unit's own words (MISTAKES 1). decodable.py: 0 READS in Units 7-11; focus.py: no flags in ws7-ws11. Played ws7-ws11 to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails.",
+ "lessons": {
+  "g2-words/ws7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": ""
+  },
+  "g2-words/ws8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "The sort hint starts with a small letter ('c before e says /s/. g before e often says /j/.'): rule 14 says start another way ('The c before e says /s/.'). 'often' is right now (get)."
+  },
+  "g2-words/ws9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "'Do wasps ___?': wasps has a after w (says /o/), not taught at Level 2; decodable.py does not look for it. Small: 'Do bees ___?'."
+  },
+  "g2-words/ws10": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Clue for scrape 'to rub skin off' is a little grim for a clue; 'to rub off, like mud on a shoe' fits the unit's own sentence."
+  },
+  "g2-words/ws11": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "notes": "Rules true now: ay most often at the end (prey, weigh, sleigh named), ai often in the middle."
+  }
+ }
+}

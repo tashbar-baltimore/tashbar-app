@@ -25,8 +25,8 @@
   var checkSet = function () { return [I.sign(), I.len(), I.rank(), I.most(), I.sign(), I.more()]; };
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The million-penny drive', run: function (sc) {
-    PV.show(sc, STAGE.say('The <em>million-penny drive</em> is on!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Our side: 98,450 pennies.</p><p>The other side: 102,300.</p><p>Who has more?</p></div></div>');
+    PV.show(sc, STAGE.say('Who has <em>more</em>?') + '<img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
+      PV.pair([{ text: 'Our side: <b>98,450</b> pennies' }, { text: 'The other side: <b>102,300</b>' }], '98,450 has big digits. But who has more?', 'The question'));
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The million-penny drive', run: function (sc) {
@@ -83,6 +83,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Count the digits, then <em>from the left</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your penny chart', home: 'look at two prices of cars or houses in an ad. Which is more? How do you know?' }, box);
+  G4.done(S, { say: 'Count the digits, then <em>from the left</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your penny chart', home: 'Look at two prices of cars or houses in an ad. Which is more? How do you know?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [['/pics/core-math-alg0501-today.webp', 'A boy drops a coin into a row of jars'], ['/pics/g2m-coin-penny.webp', 'A real penny']], id: 'g4-pv5c', skill: 'I can compare and order big numbers.', builds: 'Reading big numbers, and how a digit grows one place left', grower: { label: 'Pennies counted', slots: 40 }, screens: S }); });
 })();

@@ -17,5 +17,11 @@ for(const n of process.argv.slice(3)){
     if(it.kind==='wbuild'){ const w=it.n.split(' '); }
     const say=it.say||''; const wc=strip(say).split(/[.?!]\s*/).filter(Boolean).map(x=>x.split(/\s+/).length); if(Math.max(...wc)>8) issues.push('say >8: '+say);
   }
+  /* MISTAKES 47: a choice offered in 2+ picks that is never the answer; an ask naming two kinds ('X or Y?') with 3+ choices */
+  const seen={},right={};
+  for(const it of all){ if(it.kind==='who' && it.opts.length<3 && !(C.we||[]).includes(it) && it!==C.hookb) issues.push("two-person Who's right? outside Together: "+strip(it.show||it.say)); }
+  for(const it of all){ if(it.kind!=='pick')continue; it.opts.forEach((o,i)=>{const k=strip(o).trim(); seen[k]=(seen[k]||0)+1; if(i===it.right) right[k]=(right[k]||0)+1;});
+    const q=strip(it.say); if(it.opts.length>2 && /\b\w+ or \w+\?$/.test(q.trim())) issues.push('ask names two kinds: '+q); }
+  for(const k in seen) if(seen[k]>=2 && !right[k]) issues.push('never right ('+seen[k]+'x): '+k);
   console.log(n,'picks',picks,'right longest',longest,(longest/picks).toFixed(2),issues.length?'\n  '+issues.join('\n  '):'');
 }

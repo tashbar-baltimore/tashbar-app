@@ -30,8 +30,8 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'The seforim warehouse', run: function (sc) {
-    PV.show(sc, STAGE.say('The <em>seforim warehouse</em> is huge!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Shelf A holds 2,400 seforim.</p><p>Shelf B holds 2,040.</p><p>Are they the same?</p></div></div>');
+    PV.show(sc, STAGE.say('Are they the <em>same</em>?') + '<img src="' + PIC.scene + '" alt="' + PIC.alt + '" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
+      PV.pair([{ text: 'Shelf A: <b>2,400</b> seforim' }, { text: 'Shelf B: <b>2,040</b> seforim' }], 'Both have a 2 and a 4. Are they the same?', 'The question'));
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The seforim warehouse', run: function (sc) {
@@ -48,7 +48,7 @@
     var k = 0;
     PV.show(sc, STAGE.say(title) + body + '<ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
     var mark = function () { var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { PV.fb('ok', end, false); PV.next(); } };
+      if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer) */
     mark();
   };
   var dl = function (cls, n, lab) { var s = ''; for (var i = 0; i < n; i++) s += '<i class="disc ' + cls + '" style="display:inline-grid;margin:2px">' + lab + '</i>'; return s; };

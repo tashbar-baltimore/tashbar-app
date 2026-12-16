@@ -9,13 +9,14 @@ GRU({
   skill: 'I can find the predicate of a sentence.',
   builds: 'Lesson 4: subjects',
   photos: [['/pics/g1-sukkah-p2.webp', 'Shmuli hangs a paper chain in the sukkah'], ['/pics/g1-sukkah-p8.webp', 'Eli laughs as a drop of rain lands on his kippah'], ['/pics/g1-sukkah-p3.webp', 'Shmuli, Eli and Abba run through the rain with a box']],
-  hook: { label: 'What did he do?', title: 'We know who. Now: what did he do?',
+  hook: { label: 'What did he do?', title: 'What did he do?',
     pic: '/pics/g1-sukkah-p8.webp', alt: 'Eli laughs with his hands out as a drop of rain splashes on his kippah',
+    pair: [{ text: 'Eli <b>laughed at the rain</b>.' }, { text: 'Abba <b>carried the soup</b>.' }], point: 'The predicate tells what the subject does or is.',
     lines: ['<b>Eli laughed at the rain.</b>', 'Who? <b>Eli</b>, the subject.', 'What did he do? <b>laughed at the rain</b>. That is the <b>predicate</b>.'] },
   hookb: T('Eli laughed at the rain.', ['laughed', 'at', 'the', 'rain'], 'Tap what Eli did.', 'What did Eli do? <b>laughed at the rain</b>. That is the predicate.', { pay: 'You found what he did!' }),
   warm: [
     T('My little brother found a frog.', ['My', 'little', 'brother'], 'Tap every word of the subject.', 'Who found it? <b>My little brother</b>.'),
-    W('Who is the subject? Who\'s right?', '<b>The wind blew the leaves.</b>', ['Dovid', 'the leaves'], ['Avi', 'the wind'], 1, 'What blew? <b>The wind</b>.')
+    W('Who is the subject? Who\'s right?', '<b>The wind blew the leaves.</b>', ['Dovid', 'the leaves'], ['Avi', 'the wind'], 1, 'What blew? <b>The wind</b>.', { c: ['Eli', 'blew'] })
   ],
   teach: [
     { label: 'what he did', title: 'The <em>predicate</em> tells what the subject did.', text: 'Eli shook the wet chairs.',
@@ -41,7 +42,7 @@ GRU({
     T('Eli ran in and sat down.', ['ran', 'sat'], 'Tap the two action words.', 'What did Eli do? He <b>ran</b> in and <b>sat</b> down.'),
     So('Sort: subject or predicate?', NT, [['A cold wind', 0], ['blew all day', 1], ['My cousin', 0], ['is in the sukkah', 1]], 'Predicates: <b>blew all day, is in the sukkah</b>.'),
     So('Sort: subject or predicate?', NT, [['Shmuli and Eli', 0], ['ate supper', 1], ['The paper chain', 0], ['was wet', 1]], 'Predicates: <b>ate supper, was wet</b>.'),
-    W('Where does the predicate start? Who\'s right?', '<b>My big brother sang a song.</b>', ['Eli', 'It starts at sang.'], ['Shmuli', 'It starts at big.'], 0, '<b>My big brother</b> is the subject. <b>sang</b> starts the predicate.')
+    W('Where does the predicate start? Who\'s right?', '<b>My big brother sang a song.</b>', ['Eli', 'It starts at sang.'], ['Shmuli', 'It starts at big.'], 0, '<b>My big brother</b> is the subject. <b>sang</b> starts the predicate.', { c: ['Avi', 'It starts at brother.'] })
   ],
   L2: [
     T('Eli wiped the wet table.', ['wiped', 'the', 'wet', 'table'], 'Tap every word of the predicate.', 'What did Eli do? <b>wiped the wet table</b>.'),
@@ -83,15 +84,15 @@ GRU({
     T('Abba fixed the broken lamp.', ['fixed', 'the', 'broken', 'lamp'], 'Tap every word of the predicate.', 'What did Abba do? <b>fixed the broken lamp</b>.'),
     So('Sort: subject or predicate?', NT, [['The tired baby', 0], ['fell asleep', 1], ['Zeidy', 0], ['was proud', 1]], 'Predicates: <b>fell asleep, was proud</b>.'),
     B('The wind shook the roof.', 'Add a predicate. Build it.', 'What did the wind do? <b>shook the roof</b>.', ['shake'], { show: '<p class="spsent">The wind ___</p>' }),
-    W('Where does the predicate start? Who\'s right?', '<b>Our kind neighbor brought cake.</b>', ['Naftali', 'It starts at brought.'], ['Chaim', 'It starts at kind.'], 0, '<b>Our kind neighbor</b> is the subject. <b>brought</b> starts the predicate.'),
+    W('Where does the predicate start? Who\'s right?', '<b>Our kind neighbor brought cake.</b>', ['Naftali', 'It starts at brought.'], ['Chaim', 'It starts at kind.'], 0, '<b>Our kind neighbor</b> is the subject. <b>brought</b> starts the predicate.', { c: ['Avi', 'It starts at neighbor.'] }),
     T('The boys were wet and cold.', ['were', 'wet', 'and', 'cold'], 'Tap every word of the predicate.', 'What were the boys? <b>were wet and cold</b>.'),
     P('Which is the action word?', '<b>A frog jumped into the puddle.</b>', ['frog', 'puddle', 'jumped'], 2, 'What did the frog do? It <b>jumped</b>.'),
     B('Shmuli read a sefer.', 'Add a predicate. Build it.', 'What did Shmuli do? <b>read a sefer</b>.', ['reads'], { show: '<p class="spsent">Shmuli ___</p>' }),
     T('My cousin Avi waved goodbye.', ['waved', 'goodbye'], 'Tap every word of the predicate.', 'What did Avi do? <b>waved goodbye</b>.'),
     So('Sort: subject or predicate?', NT, [['A loud clap of thunder', 0], ['shook the house', 1], ['Eli', 0], ['hid under a blanket', 1]], 'Predicates: <b>shook the house, hid under a blanket</b>.'),
     P('Which is the action word?', '<b>Zeidy cut the challah.</b>', ['cut', 'Zeidy', 'challah'], 0, 'What did Zeidy do? He <b>cut</b>.'),
-    W('Where does the predicate start? Who\'s right?', '<b>The little lamb ran away.</b>', ['Dovid', 'It starts at little.'], ['Avi', 'It starts at ran.'], 1, '<b>The little lamb</b> is the subject. <b>ran</b> starts the predicate.')
+    W('Where does the predicate start? Who\'s right?', '<b>The little lamb ran away.</b>', ['Dovid', 'It starts at little.'], ['Avi', 'It starts at ran.'], 1, '<b>The little lamb</b> is the subject. <b>ran</b> starts the predicate.', { c: ['Eli', 'It starts at lamb.'] })
   ],
   done: { say: 'I can find the predicate of a sentence!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
-    made: 'Shmuli\'s list, with the predicates you added', home: 'tell someone what each person at home did today. Say who, then what he did.' }
+    made: 'Shmuli\'s list, with the predicates you added', home: 'Tell someone what each person at home did today. Say who, then what he did.' }
 });

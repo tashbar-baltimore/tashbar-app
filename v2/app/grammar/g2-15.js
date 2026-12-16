@@ -13,8 +13,9 @@ GRU({
   skill: 'I can make a verb match one or more, now.',
   builds: 'Lesson 14: action verbs',
   photos: [['/pics/g1-snow-p3.webp', 'Shmuli and Eli set a black hat on a snowman'], ['/pics/g1-snow-p5.webp', 'Shmuli presses a round purple plum onto the snowman as a nose while Eli laughs'], ['/pics/g1-snow-p8.webp', 'Hop the bunny sits on the snowman\'s face like a nose while Shmuli and Eli laugh']],
-  hook: { label: 'Now!', title: 'What is happening right now?',
+  hook: { label: 'Now!', title: 'Verbs for now.',
     pic: '/pics/g1-snow-p3.webp', alt: 'Shmuli and Eli in knitted hats reach up to set a black hat on a snowman',
+    pair: [{ text: 'Eli <b>builds</b>.' }, { text: 'The boys <b>build</b>.' }], point: 'One boy: the verb gets -s. Two boys: no -s.',
     lines: ['<b>Eli builds.</b> One boy: the verb gets -s.', '<b>The boys build.</b> Two boys: no -s.', 'Today: verbs for <b>now</b>.'] },
   hookb: P('Which sounds right?', '', ['Hop sniff the plum.', 'Hop sniffs the plum.', 'Hop and Eli sniffs the plum.'], 1, 'One bunny, now: <b>Hop sniffs</b>.', { pay: 'Sniff, sniff!' }),
   warm: [
@@ -26,10 +27,10 @@ GRU({
       steps: [['One bunny: <b>Hop</b>.', [0], 'hA'], ['He does it now: <b>sniffs</b>.', [1], 'hD'], ['One, now: the verb gets <b>-s</b>.', []]],
       end: 'One person, animal or thing, now: the verb gets -s.' },
     { label: 'more than one', title: 'More than one? <em>No</em> -s.', text: 'The boys roll a big ball.',
-      steps: [['<b>The boys</b>: more than one.', [0, 1], 'hA'], ['<b>roll</b>: no -s on the verb!', [2], 'hD'], ['The s is on <b>boys</b>, not on the verb.', [1], 'hB']],
+      steps: [['<b>The boys</b>: more than one.', [0, 1], 'hA'], ['<b>Roll</b>: no -s on the verb!', [2], 'hD'], ['The s is on <b>boys</b>, not on the verb.', [1], 'hB']],
       end: 'More than one: no -s on the verb.' },
     { label: 'I and you', title: 'With <em>I</em> and <em>you</em>: no -s.', text: 'I build and you push.',
-      steps: [['<b>I build</b>. No -s.', [0, 1], 'hA'], ['<b>you push</b>. No -s.', [3, 4], 'hB'], ['Only one person or thing (not I or you) gets -s.', []]],
+      steps: [['<b>I build</b>. No -s.', [0, 1], 'hA'], ['<b>You push</b>. No -s.', [3, 4], 'hB'], ['Only one person or thing (not I or you) gets -s.', []]],
       end: 'I and you: no -s. One other person or thing: -s.' }
   ],
   we: [
@@ -43,9 +44,9 @@ GRU({
     So('Does the verb get -s? Sort.', SN, [['Abba', 0], ['We', 1], ['The snowman', 0], ['You', 1]], 'One: <b>Abba, the snowman</b> get -s. <b>We, you</b>: no -s.'),
     So('Does the verb get -s? Sort.', SN, [['They', 1], ['Zeidy', 0], ['Two boys', 1], ['It', 0]], 'One: <b>Zeidy, it</b> get -s. <b>They, two boys</b>: no -s.'),
     So('Does the verb get -s? Sort.', SN, [['Hop', 0], ['Eli and I', 1], ['The bunny', 0], ['The hats', 1]], 'One: <b>Hop, the bunny</b> get -s. <b>Eli and I, the hats</b>: no -s.'),
-    F('Who fits? Tap every one.', ['I', 'Hop', 'the boys', 'Zeidy', 'we', 'the snowman'], ['Hop', 'Zeidy', 'the snowman'], '<b>jumps</b> has -s, so one fits, but not I or you: <b>Hop, Zeidy, the snowman</b>.', { show: S('___ jumps in the snow. (now)') }),
-    F('Who fits? Tap every one.', ['Shmuli', 'the boys', 'I', 'Hop', 'we', 'Abba'], ['the boys', 'I', 'we'], '<b>build</b> has no -s: more than one, or I, or you. <b>the boys, I, we</b>.', { show: S('___ build a snowman. (now)') }),
-    F('Who fits? Tap every one.', ['Shmuli and Eli', 'Avi', 'they', 'Zeidy', 'you', 'Hop'], ['Avi', 'Zeidy', 'Hop'], '<b>runs</b> has -s, so one fits, but not I or you: <b>Avi, Zeidy, Hop</b>.', { show: S('___ runs to the door. (now)') })
+    F('Who fits? Tap every one.', ['I', 'Hop', 'the boys', 'Zeidy', 'we', 'the snowman'], ['Hop', 'Zeidy', 'the snowman'], '<b>Jumps</b> has -s, so one fits, but not I or you: <b>Hop, Zeidy, the snowman</b>.', { show: S('___ jumps in the snow. (now)') }),
+    F('Who fits? Tap every one.', ['Shmuli', 'the boys', 'I', 'Hop', 'we', 'Abba'], ['the boys', 'I', 'we'], '<b>Build</b> has no -s: more than one, or I, or you. <b>the boys, I, we</b>.', { show: S('___ build a snowman. (now)') }),
+    F('Who fits? Tap every one.', ['Shmuli and Eli', 'Avi', 'they', 'Zeidy', 'you', 'Hop'], ['Avi', 'Zeidy', 'Hop'], '<b>Runs</b> has -s, so one fits, but not I or you: <b>Avi, Zeidy, Hop</b>.', { show: S('___ runs to the door. (now)') })
   ],
   L2: [
     F('Tap every verb that fits.', ['hold', 'holds', 'wants', 'want', 'pick', 'picks'], ['hold', 'want', 'pick'], 'Two of us: no -s. <b>hold, want, pick</b>.', { show: S('Eli and I ___ a plum. (now)') }),
@@ -87,8 +88,8 @@ GRU({
     F('Tap every verb that fits.', ['rolls', 'roll', 'push', 'pushes', 'kicks', 'kick'], ['roll', 'push', 'kick'], 'With <b>we</b>: no -s. <b>roll, push, kick</b>.', { show: S('We ___ a big ball. (now)') }),
     F('Tap every verb that fits.', ['dig', 'digs', 'hops', 'hop', 'nap', 'naps'], ['digs', 'hops', 'naps'], 'One bunny: the verb gets -s. <b>digs, hops, naps</b>.', { show: S('Hop ___ in the snow. (now)') }),
     B('Eli points at the snowman.', 'Build it. Pick the right verb.', 'One boy, now: <b>points</b>.', ['point'], { show: S('Eli ___ at the snowman. (now)') }),
-    W('Who\'s right?', 'I ___ my hat. (now)', ['Dovid', 'I finds my hat.'], ['Avi', 'I find my hat.'], 1, 'With <b>I</b>: no -s. <b>I find my hat.</b>'),
-    F('Who fits? Tap every one.', ['the boys', 'Hop', 'we', 'Eli', 'I', 'Abba'], ['the boys', 'we', 'I'], '<b>eat</b> has no -s: more than one, or I, or you. <b>the boys, we, I</b>.', { show: S('___ eat the plums. (now)') }),
+    W('Who\'s right?', 'I ___ my hat. (now)', ['Dovid', 'I finds my hat.'], ['Avi', 'I find my hat.'], 1, 'With <b>I</b>: no -s. <b>I find my hat.</b>', { c: ['Naftali', 'I findes my hat.'] }),
+    F('Who fits? Tap every one.', ['the boys', 'Hop', 'we', 'Eli', 'I', 'Abba'], ['the boys', 'we', 'I'], '<b>Eat</b> has no -s: more than one, or I, or you. <b>the boys, we, I</b>.', { show: S('___ eat the plums. (now)') }),
     B('The boys shiver.', 'Build it. Pick the right verb.', 'More than one: no -s. <b>shiver</b>.', ['shivers'], { show: S('The boys ___. (now)') }),
     F('Tap every verb that fits.', ['want', 'wants', 'eats', 'eat', 'get', 'gets'], ['want', 'eat', 'get'], 'With <b>you</b>: no -s. <b>want, eat, get</b>.', { show: S('You ___ the plum. (now)') }),
     So('Does the verb get -s? Sort.', SN, [['Abba and I', 1], ['Abba', 0], ['We', 1], ['It', 0]], 'One: <b>Abba, it</b> get -s. <b>Abba and I, we</b>: no -s.'),
@@ -96,5 +97,5 @@ GRU({
     F('Tap every verb that fits.', ['laughs', 'laugh', 'sing', 'sings', 'clap', 'claps'], ['laugh', 'sing', 'clap'], 'Two boys: no -s. <b>laugh, sing, clap</b>.', { show: S('Shmuli and Eli ___. (now)') })
   ],
   done: { say: 'I can make the verb match!', pic: '/pics/g1-snow-p8.webp', alt: 'Hop the bunny sits on the snowman\'s face like a nose while Shmuli and Eli laugh',
-    made: 'The snow story you fixed', home: 'tell what each person at home does now: Abba reads. I help.' }
+    made: 'The snow story you fixed', home: 'Tell what each person at home does now: Abba reads. I help.' }
 });

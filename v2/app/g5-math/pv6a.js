@@ -109,6 +109,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'You can read numbers to the <em>billions</em>!', pic: PIC.crowd, alt: PIC.crowdAlt, title: 'Your sky numbers', home: 'ask someone at home how many people live in your city. Write it in periods.' }, box);
+  G4.done(S, { say: 'You can read numbers to the <em>billions</em>!', pic: PIC.crowd, alt: PIC.crowdAlt, title: 'Your sky numbers', home: 'Ask someone at home how many people live in your city. Write it in periods.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.crowd, PIC.crowdAlt]], id: 'g5-pv6a', skill: 'I can read and build numbers to the billions, and use powers of ten.', builds: 'Numbers to a million, and each place is 10 times the next', grower: { label: 'Stars counted', slots: 40 }, screens: S }); });
 })();

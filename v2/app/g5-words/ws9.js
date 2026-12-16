@@ -29,7 +29,7 @@ hook: { label: 'The crew', title: 'Two words made short.', pic: '/pics/core-c45-
          { text: '<b>We’ll</b> meet after Mincha.' } ],
  point: 'Do not → don’t. We will → we’ll. The mark ’ stands for the letters left out.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">___ coming for Shabbos. (they are)</p>', opts: ['Their', 'They’re'], right: 1, n: 'they’re',
- why: 'they + are = <b>they’re</b>. The ’ takes the place of a.', pay: 'they’re = they are!' },
+ why: 'they + are = <b>they’re</b>. The ’ takes the place of a.', pay: 'They’re = they are!' },
 teach: [
  { label: 'n’t', title: 'Watch me spell <em>don’t</em>.', parts: ['do', 'n', '’', 't'], notes: ['First word: <b>do</b>.', 'From not, keep <b>n</b>.', 'The o of not is gone. Put <b>’</b> in its place.', 'Keep the <b>t</b>.'], end: 'do + not = don’t.' },
  { label: '’ve', title: 'Now <em>you’ve</em>.', parts: ['you', '’', 've'], notes: ['First word: <b>you</b>.', 'The h and a of have are gone. Put <b>’</b>.', 'Keep <b>ve</b>.'], end: 'you + have = you’ve.' },
@@ -38,12 +38,12 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "didn’t"? Who’s right?', show: '<p class="spsent">We ___ hear the bell. (did not)</p>',
  opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'did’nt' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'didn’t' } ], right: 1,
  why: 'The ’ goes where the o of not was: <b>didn’t</b>.', pay: 'Chaim put it in the right place!', hint: 'Which letter is missing?' },
-we3: { w: 'isn’t', hint: 'is, n, ’, t.' },
+we3: { w: 'isn’t', hint: 'Spell it: is, n, ’, t.' },
 par: { who: 'Dovid', pic: '/pics/core-c45-b1-ch9b.webp', alt: 'A rebbi and boys around a table',
  text: 'Our plan was simple. Were meeting after Mincha. Dont be late! Its a surprise for the rebbi. Ill bring the cake. You shouldnt tell anyone. Theyre going to be so happy.',
  fix: [['Were', 'We’re'], ['Dont', 'Don’t'], ['Its', 'It’s'], ['Ill', 'I’ll'], ['shouldnt', 'shouldn’t'], ['Theyre', 'They’re']] },
 oops: { say: 'Eli wrote wasnt. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
- wrote: 'It <b>wasnt</b> cold today.', opts: ['A contraction needs ’ where letters are missing.', 'wasn’t has two s’s.', 'wasn’t ends with e.'], right: 0, n: '’',
+ wrote: 'It <b>wasnt</b> cold today.', opts: ['A contraction needs ’ where letters are missing.', 'Wasn’t has two s’s.', 'Wasn’t ends with e.'], right: 0, n: '’',
  why: 'was + not: the o is gone, so write <b>wasn’t</b>.', pay: 'Don’t forget the ’!', w: 'wasn’t' },
-done: { say: 'I can spell contractions!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell contractions!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

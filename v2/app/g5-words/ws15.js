@@ -23,7 +23,7 @@ CLUE: { labor: 'hard work', splendor: 'great beauty that shines', vapor: 'water 
 RHY: [ ['danger', ['ranger', 'stranger'], ['dinner', 'pillar']], ['shatter', ['matter', 'batter'], ['shutter', 'vapor']], ['labor', ['neighbor', 'saber'], ['ladder', 'margin']], ['crater', ['later', 'waiter'], ['crate', 'error']] ],
 warm: [ ['journal', 'I write in my journal.'], ['legal', 'Is it legal to fish here?'] ],
 review: [ ['terrible', 'The storm was terrible.'], ['remainder', 'Eat the remainder tomorrow.'] ],
-heart: [ ['refrigerator', 'Put the milk in the refrigerator.'], ['ocean', 'The ocean is deep.'] ],
+heart: [ ['island', 'We sailed to an island.'], ['ocean', 'The ocean is deep.'] ],
 sortSay: 'Sort by how /er/ is spelled.', sortHint: 'Tap 🔊 to hear it. Which ending: er, or, ar?',
 hook: { label: 'The moon', title: 'Same sound at the end.', pic: '/pics/full-moon.jpg', alt: 'The full moon, with its dark and light patches',
  pair: [ { text: 'Look at the <b>crater</b>.', pic: '/pics/ws-w-crater.webp', alt: 'A deep crater on the moon' },
@@ -39,12 +39,12 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "director"? Who’s right?', show: '<p class="spsent">The camp ___ blew the whistle.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'director' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'directer' } ], right: 0,
  why: 'Many job words end in or: <b>director</b>. Not all: founder. Learn each one.', pay: 'Shmuli used or!', hint: 'Think of governor and professor.' },
-we3: { w: 'perform', hint: 'per, then form.' },
+we3: { w: 'perform', hint: 'Spell it: per, then form.' },
 par: { who: 'Yehuda', pic: '/pics/full-moon.jpg', alt: 'The full moon',
  text: 'We read about the moon. It has a deep crator. Our profesor showed us a globe. He found the equater on it. I made an eror in my notes. I fixed it in the margen. Then he boiled water, and we saw vaper rise.',
  fix: [['crator', 'crater'], ['profesor', 'professor'], ['equater', 'equator'], ['eror', 'error'], ['margen', 'margin'], ['vaper', 'vapor']] },
 oops: { say: 'Avi spelled scissors as sissors. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Cut the paper with <b>sissors</b>.', opts: ['scissors starts with sc. Learn it!', 'scissors ends with ers.', 'scissors has one s.'], right: 0, n: 'sc',
- why: 'sc says /s/ here: <b>scissors</b>.', pay: 'sc!', w: 'scissors' },
-done: { say: 'I can spell er, or and ar endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'Cut the paper with <b>sissors</b>.', opts: ['Scissors starts with sc. Learn it!', 'Scissors ends with ers.', 'Scissors has one s.'], right: 0, n: 'sc',
+ why: 'Here sc says /s/: <b>scissors</b>.', pay: 'sc!', w: 'scissors' },
+done: { say: 'I can spell er, or and ar endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

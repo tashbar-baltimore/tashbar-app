@@ -27,9 +27,8 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Two kugel pans', run: function (sc) {
-    PV.show(sc, STAGE.say('Two kugel pans on the <em>Shabbos table</em>.') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Two boys at a Shabbos table each hold a piece of kugel from two pans cut into different numbers of pieces"><div class="side">' +
-      '<p>The pans are the same size.</p><p>One is cut in 3. One is cut in 6.</p><p>Which piece is bigger?</p></div></div>');
+    PV.show(sc, STAGE.say('Which piece is <em>bigger</em>?') + '<img src="' + PIC.scene + '" alt="Two boys at a Shabbos table each hold a piece of kugel from two pans cut into different numbers of pieces" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
+      PV.pair([{ text: 'One pan is cut in <b>3</b>.' }, { text: 'One pan is cut in <b>6</b>.' }], 'The pans are the same size. Which piece is bigger?', 'The question'));
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Two kugel pans', run: function (sc) {
@@ -46,7 +45,7 @@
     var k = 0;
     PV.show(sc, STAGE.say(title) + body + '<ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
     var mark = function () { var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { PV.fb('ok', end, false); PV.next(); } };
+      if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer) */
     mark();
   };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: same bottom', run: function (sc) {

@@ -25,8 +25,9 @@ GRU({
     'Eli and Avi ate figs.': ['Avi and Eli ate figs.']
   },
   photos: [['/pics/g1-ding-p8.webp', 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots'], ['/pics/g1-ding-p1.webp', 'Zeidy hangs a big brass bell on a wooden frame while Shmuli and Eli clap'], ['/pics/g1-ding-p7.webp', 'Eli laughs as Pita the donkey pulls the bell rope with his teeth']],
-  hook: { label: 'Keep them apart', title: 'Little marks keep a list neat.',
+  hook: { label: 'Keep them apart', title: 'Commas in a list.',
     pic: '/pics/g1-ding-p8.webp', alt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots',
+    pair: [{ text: 'We had <b>challah, apples, and carrots</b>.' }, { text: 'We had <b>challah and apples</b>.' }], point: 'Three or more things get commas. Two things just get and.',
     lines: ['On the table: <b>challah, apples, and carrots</b>.', 'The little marks keep the things apart.', 'Today: <b>commas</b> in a list and in a date.'] },
   hookb: P('How many things are on the table?', '<b>challah, apples, and carrots</b>', NUM, 0, 'The commas keep them apart: challah, apples, carrots. <b>Three</b> things.', { pay: 'The commas helped you count!' }),
   warm: [
@@ -35,10 +36,10 @@ GRU({
   ],
   teach: [
     { label: 'a list', title: 'Three or more things make a <em>list</em>.', text: 'Eli ate challah, apples, and carrots.',
-      steps: [['Three things: <b>challah</b>, <b>apples</b>, <b>carrots</b>.', [2, 4, 7], 'hB'], ['A <b>comma</b> goes after each one but the last.', [3, 5], 'hD'], ['<b>and</b> comes before the last thing.', [6], 'hA']],
+      steps: [['Three things: <b>challah</b>, <b>apples</b>, <b>carrots</b>.', [2, 4, 7], 'hB'], ['A <b>comma</b> goes after each one but the last.', [3, 5], 'hD'], ['<b>And</b> comes before the last thing.', [6], 'hA']],
       end: 'Three or more things: a comma after each one but the last.' },
     { label: 'two things', title: 'Only two things? <em>No</em> comma.', text: 'Avi ate apples and carrots.',
-      steps: [['Only two things: <b>apples</b> and <b>carrots</b>.', [2, 4], 'hB'], ['<b>and</b> joins them. No comma.', [3], 'hA'], ['Some books skip the comma before <b>and</b>. We keep it.', []]],
+      steps: [['Only two things: <b>apples</b> and <b>carrots</b>.', [2, 4], 'hB'], ['<b>And</b> joins them. No comma.', [3], 'hA'], ['Some books skip the comma before <b>and</b>. We keep it.', []]],
       end: 'Two things: just and. Three or more: commas.' },
     { label: 'a date', title: 'A date has a comma <em>too</em>.', text: 'Zeidy hung the bell on May 4, 2026.',
       steps: [['The month and the day: <b>May 4</b>.', [5, 6], 'hA'], ['A comma goes between the day and the year.', [7], 'hD'], ['The year: <b>2026</b>.', [8], 'hB']],
@@ -47,7 +48,7 @@ GRU({
   we: [
     So('Does it need commas? Sort.', NC, [['apples and plums', 1], ['apples plums and figs', 0], ['Eli and Avi', 1], ['Eli Avi and Dovid', 0]], 'Three things need commas: <b>apples, plums, and figs</b>; <b>Eli, Avi, and Dovid</b>.', { hint: 'Count the things.' }),
     P('Where does the comma go?', 'June 9 2026', ['June, 9 2026', 'June 9, 2026', 'June 9 2026,'], 1, 'Between the day and the year: <b>June 9, 2026</b>.', { hint: 'Find the day and the year.' }),
-    P('Which list is written right?', '', ['figs plums, and nuts', 'figs, plums and, nuts', 'figs, plums, and nuts'], 2, 'A comma after each thing but the last: <b>figs, plums, and nuts</b>.', { hint: 'and comes before the last thing.' }),
+    P('Which list is written right?', '', ['figs plums, and nuts', 'figs, plums and, nuts', 'figs, plums, and nuts'], 2, 'A comma after each thing but the last: <b>figs, plums, and nuts</b>.', { hint: 'And comes before the last thing.' }),
     W('Who\'s right?', 'Shmuli wants carrots and apples.', ['Eli', 'Put a comma after carrots.'], ['Dovid', 'No comma. Only two things.'], 1, 'Two things joined by <b>and</b> need no comma.', { hint: 'Count the things.', pay: 'Dovid counted!' })
   ],
   levels: ['Level 1: how many things?', 'Level 2: where the comma goes', 'Level 3: write it with commas'],
@@ -56,7 +57,7 @@ GRU({
     T('Zeidy grew beans, corn, and peas.', ['beans', 'corn', 'peas'], 'Tap the three things Zeidy grew.', 'The list: <b>beans, corn, peas</b>.'),
     So('Does it need commas? Sort.', NC, [['cups and plates', 1], ['cups plates and forks', 0], ['Hop and Pita', 1], ['Hop Pita and Eli', 0]], 'Three things need commas: <b>cups, plates, and forks</b>; <b>Hop, Pita, and Eli</b>.'),
     So('Does it need commas? Sort.', NC, [['nuts figs and plums', 0], ['nuts and figs', 1], ['Abba Zeidy and Eli', 0], ['Abba and Zeidy', 1]], 'Three things need commas: <b>nuts, figs, and plums</b>; <b>Abba, Zeidy, and Eli</b>.'),
-    P('How many things are in the list?', '<b>Bring cups, plates, spoons, and forks.</b>', NUM, 1, 'cups, plates, spoons, forks: <b>four</b> things.'),
+    P('How many things are in the list?', '<b>Bring cups, plates, spoons, and forks.</b>', NUM, 1, 'Cups, plates, spoons, forks: <b>four</b> things.'),
     P('Which one needs commas?', '', ['Eli and Shmuli', 'Eli Avi and Dovid', 'plums and figs'], 1, 'Three names need commas: <b>Eli, Avi, and Dovid</b>. Two things joined by and need <b>no comma</b>.')
   ],
   L2: [
@@ -86,7 +87,7 @@ GRU({
     ] },
   oops: { who: 'Chaim', say: 'Chaim wrote this. What went wrong?', wrote: 'Chaim wrote: <b>Hop ate carrots, and figs.</b>',
     opts: ['He needs two commas.', 'Only two things. No comma.', 'Nothing is wrong.'], right: 1,
-    why: '<b>carrots and figs</b>: only two things. No comma.', pay: 'Two things: no comma!',
+    why: '<b>Carrots and figs</b>: only two things. No comma.', pay: 'Two things: no comma!',
     fix: B('Hop ate carrots and figs.', 'Fix it. Build it right.', 'Two things: <b>no comma</b>.', [',']) },
   mixed: [
     P('Which word needs a mark?', '<b>Elis bells rang.</b>', ['bells', 'Elis', 'rang'], 1, "The bells belong to Eli: <b>Eli's</b>. <b>bells</b> is just more than one."),
@@ -98,9 +99,9 @@ GRU({
     P('Where does the comma go?', 'April 2 2026', ['April 2, 2026', 'April, 2 2026', 'April 2 2026,'], 0, 'Between the day and the year: <b>April 2, 2026</b>.'),
     P('Which list is written right?', '', ['hats coats, and boots', 'hats, coats, and boots', 'hats, coats and, boots'], 1, 'A comma after each thing but the last: <b>hats, coats, and boots</b>.'),
     B('Eli ate plums, figs, and nuts.', 'Build it with commas.', 'A comma after each thing but the last: <b>plums, figs, and nuts</b>.', [','], { show: S('Eli ate plums figs and nuts.') }),
-    W('Who\'s right?', 'Shmuli and Eli ran.', ['Naftali', 'No comma. Only two names.'], ['Avi', 'Put a comma after Shmuli.'], 0, 'Two names joined by <b>and</b>: no comma.'),
+    W('Who\'s right?', 'Shmuli and Eli ran.', ['Naftali', 'No comma. Only two names.'], ['Avi', 'Put a comma after Shmuli.'], 0, 'Two names joined by <b>and</b>: no comma.', { c: ['Dovid', 'Put a comma after Eli.'] }),
     B('Zeidy came on July 1, 2026.', 'Build the date with a comma.', 'Between the day and the year: <b>July 1, 2026</b>.', [','], { show: S('on July 1 2026') }),
-    P('How many things are in the list?', '<b>We need eggs, flour, and oil.</b>', NUM, 0, 'eggs, flour, oil: <b>three</b> things.'),
+    P('How many things are in the list?', '<b>We need eggs, flour, and oil.</b>', NUM, 0, 'Eggs, flour, oil: <b>three</b> things.'),
     P('Which is written right?', '', ['Pita ate hay, and carrots.', 'Pita ate hay and carrots.', 'Pita ate, hay and carrots.'], 1, 'Only two things: <b>no comma</b>.'),
     P('Which date is written right?', '', ['May, 5 2026', 'May 5, 2026', 'May 5 2026,'], 1, 'Between the day and the year: <b>May 5, 2026</b>.'),
     T('Avi packed socks, shirts, and hats.', ['socks', 'shirts', 'hats'], 'Tap the three things Avi packed.', 'The list: <b>socks, shirts, hats</b>.'),
@@ -108,5 +109,5 @@ GRU({
     B('Hop, Pita, and Eli ran.', 'Build it with commas.', 'Three names: <b>Hop, Pita, and Eli</b>.', [','], { show: S('Hop Pita and Eli ran.') })
   ],
   done: { say: 'I can put in the commas!', pic: '/pics/g1-ding-p8.webp', alt: 'Abba, Zeidy, Shmuli and Eli laugh at the table with challah, apples and carrots',
-    made: 'The note you fixed', home: 'write three things you need for Shabbos, with commas.' }
+    made: 'The note you fixed', home: 'Write three things you need for Shabbos, with commas.' }
 });

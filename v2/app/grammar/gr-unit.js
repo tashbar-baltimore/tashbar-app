@@ -26,7 +26,9 @@
     sort: function (say, bins, cards, why, o) { cards = cards.map(function (c) { return /[.?!]$/.test(c[0]) ? c : [lowFirst(c[0]), c[1]]; });   /* phrases without an end mark are shown small, so a capital never sorts them */
       return Object.assign({ kind: 'sort', say: say, bins: bins, cards: cards, why: why, short: cards.map(function (c) { return c[0]; }).join(' / '), ansText: bins.join(' | ') }, o || {}); },
     pick: function (say, show, opts, right, why, o) { return Object.assign({ kind: 'pick', say: say, show: show ? '<p class="spsent">' + show + '</p>' : '', opts: opts, right: right, n: strip(opts[right]), why: why, short: strip(show || say) }, o || {}); },
-    who: function (say, show, a, b, right, why, o) { return Object.assign({ kind: 'who', say: say, show: show ? '<p class="spsent">' + show + '</p>' : '', opts: [a, b].map(function (p) { return { name: p[0], pic: CAST[p[0]] || CAST.Dovid, say: p[1] }; }), right: right, n: [a, b][right][1], why: why, short: strip(show || say) }, o || {}); }
+    who: function (say, show, a, b, right, why, o) {   /* RULE 12: o.c = [name, says], a third person, so a counted Who's right? is never a 2-way guess; the three are shuffled once, so the right one moves */
+      o = Object.assign({}, o || {}); var ps = [a, b], c = o.c; delete o.c; if (c) { ps.push(c); var r = ps[right], sh = ps.slice().sort(function () { return Math.random() - .5; }); right = sh.indexOf(r); ps = sh; }
+      return Object.assign({ kind: 'who', say: say, show: show ? '<p class="spsent">' + show + '</p>' : '', opts: ps.map(function (p) { return { name: p[0], pic: CAST[p[0]] || CAST.Dovid, say: p[1] }; }), right: right, n: ps[right][1], why: why, short: strip(show || say) }, o); }
   };
   /* words that keep their capital anywhere in a sentence: a small first-word tile (or card) must not give the answer away (review 1) */
   var NAMES = /^(?!Is$)(I|Abba|Zeidy|Eli|Shmuli|Dovid|Avi|Chaim|Naftali|Hop|Pita|Kiddush|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Shabbos|Sukkos|Chanukah|Purim|Pesach|Shavuos|Baltimore|Avrumi|Tzvi|Yehuda|Binyamin|Nosson|Akiva|Reb|Rabbi|Ranger|Scout|Morales|Captain|Cody|Shimon|Feldman|Gomez|Glen|Mr)('s|s)?$/;   /* 's or s: a name written without its mark (Elis hat) in a 'needs a mark?' item keeps its capital */
@@ -57,10 +59,12 @@
     /* WATCH ME: the sentence stays on screen; each "Show me" lights up a part and says the rule for it */
     C.teach.forEach(function (t, i) { S.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Learn: ' + t.label, run: function (sc) {
       var tk = t.text.match(PV.WTOK), k = 0;
-      PV.show(sc, STAGE.say(t.title) + '<p class="gsent">' + tk.map(function (w, j) { return '<span class="gw" data-gi="' + j + '">' + w + '</span>'; }).join(' ').replace(/ (<span class="gw" data-gi="\d+">[.?!,]<)/g, '$1') + '</p><ul class="steps">' + t.steps.map(function (s) { return '<li>' + s[0] + '</li>'; }).join('') + '</ul>');
+      var gs = tk.map(function (w, j) { return '<span class="gw" data-gi="' + j + '">' + w + '</span>'; }).join(' ').replace(/ (<span class="gw" data-gi="\d+">[.?!,]<)/g, '$1');
+      /* rule 14 (FIX3): with t.vs (the sentence it is compared with), the two sit side by side, numbered, the same size; the steps mark the second */
+      PV.show(sc, STAGE.say(t.title) + (t.vs ? '<div class="hpair"><div class="hpc"><p class="gsent"><span class="hpn">1</span>' + t.vs + '</p></div><div class="hpvs" aria-hidden="true">⇄</div><div class="hpc"><p class="gsent"><span class="hpn">2</span>' + gs + '</p></div></div>' : '<p class="gsent">' + gs + '</p>') + '<ul class="steps">' + t.steps.map(function (s) { return '<li>' + s[0] + '</li>'; }).join('') + '</ul>');
       var more = function () { var s = t.steps[k]; (s[1] || []).forEach(function (j) { var g = PV.$$('.gw')[j]; if (g) g.classList.add(s[2] || 'hA'); });
         var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); } k++;
-        if (k < t.steps.length) PV.next('Show me', more); else { PV.fb('ok', t.end, false); PV.next(); } };
+        if (k < t.steps.length) PV.next('Show me', more); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint"><span>The point</span>' + t.end + '</div>'); else PV.fb('ok', t.end, false); PV.next(); } };   /* rule 14: the point in its own box */
       PV.next('Show me', more);
     } }); });
     C.we.forEach(function (it, i) { S.push({ id: 'we' + (i + 1), sec: 'together', label: it.kind === 'who' ? 'Together · Who\'s right?' : 'Together', run: function (sc) {

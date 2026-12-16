@@ -3,6 +3,14 @@
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var PV = window.PV = {};
+  /* RULE 14 (HoS 2026-12-16: "draw the reader's attention to the right parts"): two examples side by side, numbered and big,
+     and the point (or the question, on an opening that asks it) in its own box under them. items: [{text, pic?, alt?}, ...];
+     tag: the small word over the box ('The point' unless given). Same look as hook.pair in the Word Study and grammar makers. */
+  PV.pair = function (items, point, tag) {
+    return '<div class="hpair">' + items.map(function (p, k) {
+      return '<div class="hpc">' + (p.pic ? '<img src="' + p.pic + '" alt="' + (p.alt || '') + '">' : '') + '<p><span class="hpn">' + (k + 1) + '</span>' + p.text + '</p></div>'; }).join('<div class="hpvs" aria-hidden="true">⇄</div>') +
+      '</div>' + (point ? '<div class="hpoint"><span>' + (tag || 'The point') + '</span>' + point + '</div>' : '');
+  };
   PV.$ = $; PV.$$ = $$;
   PV.rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   PV.pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
@@ -496,6 +504,18 @@
       drawF(); padUp();
       return;
     }
+    if (it.kind === 'scat') {   /* Level K (seat 2L0): it.pos = [[x%, y%], ...] counters in a line, a circle or scattered. He taps each one as he counts
+       (it gets its number; a second tap does nothing), then writes how many. Tapping is his finger, not needed; the check shows them plain. */
+      var seen2 = 0, mark = {};
+      PV.show(sc, head + STAGE.say((quiet && it.qsay) || it.say || 'How many? Count them.') + (it.show || '') +
+        '<div class="scbox" id="scb" style="position:relative;max-width:420px;aspect-ratio:4/3;margin:6px auto;background:#fff;border:3px solid #e8c873;border-radius:16px"></div>' +
+        '<div class="runline" id="rl">' + (quiet ? '' : 'Tap each one as you count.') + '</div><div id="scp"></div>');
+      var drawS = function () { $('#scb').innerHTML = it.pos.map(function (p, i) { return '<button data-sc="' + i + '" aria-label="counter ' + (i + 1) + '" style="position:absolute;left:' + p[0] + '%;top:' + p[1] + '%;width:' + (it.sz || 13) + '%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:none;padding:0;background:' + (mark[i] ? '#9aa7b5' : (it.color || '#d9452b')) + ';color:#fff;font:800 20px/1 inherit;cursor:pointer">' + (mark[i] || '') + '</button>'; }).join('');
+        if (!quiet) $$('[data-sc]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.sc; if (mark[i]) return; mark[i] = ++seen2; STAGE.tone([[520 + seen2 * 25, .05, .08, 'triangle']]); drawS(); }; }); };
+      drawS();
+      PV.pad($('#scp'), function (val, el) { finish(val === it.n, val, el, it.why); }, 2);
+      return;
+    }
     if (it.kind === 'nline') {   /* Level 1 (seat 2L0): count on or back on a number line of 11 numbers. it.from is gold; he taps each number
        he lands on, one hop at a time (it.by hops; minus counts back). Tapping the start again, or skipping a number, is a miss. */
       var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];
@@ -908,7 +928,8 @@
         '<div class="opbtns"><button class="pk" data-op="+">+ Add</button><button class="pk" data-op="-">− Take away</button></div><div id="w"></div>');
       $$('[data-op]').forEach(function (b) { b.onclick = function () {
         if ($('#w').innerHTML) return;
-        var useAlt = it.alt && b.dataset.op === it.alt, ok = b.dataset.op === it.op || useAlt; b.classList.add(ok ? 'pick' : 'nope');   /* it.alt: a second right sign (adding up to a missing part), shown as it.altEq */
+        var useAlt = it.alt && b.dataset.op === it.alt, ok = b.dataset.op === it.op || useAlt; b.classList.add(ok ? 'pick' : 'nope');
+        if (useAlt) { it.why = it.altWhy || it.b + ' + <b>' + it.n + '</b> = ' + it.a + '.'; if (it.pay) it.pay = it.altPay || it.b + ' + ' + it.n + ' = ' + it.a + '!'; }   /* he added up: show his sentence, not the − one (FIX3 note on L1-MATH-E) */   /* it.alt: a second right sign (adding up to a missing part), shown as it.altEq */
         if (!ok) { finish(false, b.dataset.op, b, it.whyOp || it.why); return; }
         STAGE.tone([[660, .06, .08, 'sine']]);
         $('#w').innerHTML = '<div class="num" style="text-align:center">' + (useAlt ? it.altEq : it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ?') + '</div><div id="w2"></div>';
@@ -1359,7 +1380,7 @@
     var one = function () {
       if (li >= levels.length) { done(); return; }
       var L = levels[li], it = L.gen(k), tries = 0;
-      var sig = function (o) { return JSON.stringify(o, function (key, v) { return key.charAt(0) === '_' ? undefined : v; }); };   /* _steps etc. are added by the tool */
+      var sig = function (o) { return JSON.stringify(o, function (key, v) { return key.charAt(0) === '_' || key === 'res' ? undefined : v; }); };   /* _steps etc. are added by the tool */
       while (tries++ < 8 && sig(it) === sig(window.__ai)) it = L.gen(k);   /* never the same item twice in a row */
       var head = '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">' + L.name + '<span class="lvl">' + (count + 1) + ' of ' + total + '</span></p>';
       PV.ask(sc, it, 'learn', function (ok) {

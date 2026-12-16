@@ -1,0 +1,138 @@
+{
+ "batch": "GRAM-G2-B-FIX2 (grammar g2-3, g2-5, g2-8, g2-12 re-review plus a rules pass, seat 3L)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these lessons; builds Level 1 Word Study)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": [
+  "grammar-g2-b-fix-3l2.json"
+ ],
+ "how": "Read every item of g2-3, g2-5, g2-8 and g2-12 (practice, big, oops, mixed, check) against 3L2's note and RULES 11-15; checked every tap against its text, every sort card against both bins, every pick for a second right answer; read how gr-unit.js and stage/pv.js run GR.who (two cards, tap one, no reason step). Played all four to Done at 1366 (all right) and 390 (with misses). Result: g2-3, g2-5, g2-8 6 OK 0 fails; g2-12 fails 3 of 7 runs at 390 with misses ('no new question at practice/check').",
+ "maker": {
+  "verdict": "Needs work",
+  "note": "GR.who (gr-unit.js) shows two people and ends on one tap. RULES 12: two choices are allowed only in Who's right? when he must also tap the reason. 96 W(...) items in Level 2 and Level 3 grammar are two-person with no reason. Fix it once in the maker: either a third person with a third answer (MISTAKES 47: the third answer must be a real mistake a boy makes, and right sometimes when it fits), or after the right person a pick 'Why is he right?' with 3 reasons (the right rule, a look cue, a wrong rule). Then the 2-person Who's right? meets rule 12 everywhere."
+ },
+ "lessons": {
+  "grammar/g2-3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Needs work: rule 12",
+   "wrong_answers": [],
+   "answers": "Every answer right. The four 'Command or exclamation?' sorts now show no end mark; each card is sorted by its words (Wipe, Shut, Hold, Put, Pass, Bring, Open, Sweep = commands; What a, How, Oh no = exclamations). MISTAKES 32 fixed.",
+   "missing": [
+    "Rule 12 (no guessing): a counted Who's right? with only two people and no reason to tap: L2 'Oh no, my kippah is wet ___' (Chaim / Naftali) and the check 'Oh, what a mess ___' (Shmuli / Eli). He taps one; if wrong, the other.",
+    "Rule 12, smaller: 'Tap the two commands.' has 4 cards with 2 right (together, oops fix and the check item 8). The rule asks for 5-6 cards with 2-3 right. Add two cards (a question and a statement) to each."
+   ],
+   "change": [
+    "Who's right?: a third person or a reason tap (maker fix, see maker).",
+    "'Tap the two commands': 6 cards, 2-3 right."
+   ],
+   "upgrade": []
+  },
+  "grammar/g2-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Needs work: rule 12",
+   "wrong_answers": [],
+   "answers": "Every answer right. The point now says 'does or is', which matches teach 3 ('Zeidy was very happy') and the check 'The boys were wet and cold.' (predicate were wet and cold).",
+   "missing": [
+    "Rule 12 (no guessing): a counted Who's right? with only two people and no reason to tap: L2 'My big brother sang a song.' and two in the check ('Our kind neighbor brought cake.', 'The little lamb ran away.'). Each is 'It starts at X' against one other word; 1 in 2 by guessing, and two of the twelve check items."
+   ],
+   "change": [
+    "Who's right?: a third person ('It starts at brother.' is the real mistake: the subject's noun) or a reason tap (maker fix)."
+   ],
+   "upgrade": []
+  },
+  "grammar/g2-8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Needs work: rule 12",
+   "wrong_answers": [],
+   "answers": "Every answer right. The point now matches the teach: 'Most nouns add -s. Ends in s, x, z, ch or sh? Add -es.' The finds are 6 cards with 3 right (good).",
+   "missing": [
+    "Rule 12 (no guessing): a counted Who's right? with only two people and no reason to tap: the check 'one wish, two ___' (wishs / wishes). Add 'wishies' or 'wish' as a third, or the reason tap."
+   ],
+   "change": [
+    "Who's right?: a third person or a reason tap (maker fix)."
+   ],
+   "upgrade": []
+  },
+  "grammar/g2-12": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Needs work: rule 12, play test fails some runs",
+   "wrong_answers": [],
+   "answers": "Every answer right. 3L2's note is fixed: owner taps mix names and small words (the bakers cat, the cats bowl, the cooks eggs, the dogs hat), a name stands before a plain plural (Avi sees two cups, Dovids coats, Eli and Hop sat on the bakers bags), sorts have owners with 'the' and 'a'. The capital no longer answers it. (A boy who reads 'the cooks cakes' as many cooks still taps cooks: a mark either way.)",
+   "missing": [
+    "Play test: g2-12 fails about 3 runs in 7 at 390 with misses ('no new question at practice' or 'at check'), so GitHub's test can fail on it. Cause (seen on screen: 'Tap a card first.'): the new tap items with ONE owner ('The boys ate buns and the cooks cakes.', 'Eli and Hop sat on the bakers bags.', check 'Avi and Chaim ate the cooks eggs.'). The test's miss for a findall leaves out find[0]; with one right word it taps nothing and Check is refused. Fix either the test (v2/tests/g2-math-pv.js line 131: when wrong and find has one word, tap one card not in find) or give those items two owners.",
+    "Rule 12 (no guessing): a counted Who's right? with only two people and no reason to tap: the check 'Abba baked two ___.' (cake's / cakes).",
+    "Line edit, L2 item 'The boys ate buns and the cooks cakes.': the note says the same thing twice ('boys, buns and cakes are just more than one. cakes and buns are just more than one.'). Keep the first sentence only."
+   ],
+   "change": [
+    "Make g2-12 pass every run at 390 with misses (test line 131, or two owners in those three taps).",
+    "Who's right?: a third person ('two cake', no s, is a real mistake) or a reason tap (maker fix).",
+    "Cut the repeated sentence in the L2 note."
+   ],
+   "upgrade": []
+  }
+ }
+}

@@ -29,9 +29,8 @@
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Pizza for Chanukah', run: function (sc) {
-    PV.show(sc, STAGE.say('Pizza trays at the <em>Chanukah party</em>!') +
-      '<div class="scene"><img src="' + PIC.scene + '" alt="Two boys hold up pizza pieces to compare them, with one pizza cut in halves and one cut in quarters"><div class="side">' +
-      '<p>Two trays, the same size.</p><p>Nachman takes 1/2 of one.</p><p>Dovid takes 2/4 of the other.</p></div></div>');
+    PV.show(sc, STAGE.say('Two <em>pizza shares</em>.') + '<img src="' + PIC.scene + '" alt="Two boys hold up pizza pieces to compare them, with one pizza cut in halves and one cut in quarters" style="display:block;max-width:100%;max-height:150px;margin:0 auto 6px;border-radius:12px">' +
+      PV.pair([{ text: 'Nachman takes <b>1/2</b>.' }, { text: 'Dovid takes <b>2/4</b>.' }], 'The trays are the same size. Did Nachman get more?', 'The question'));
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Pizza for Chanukah', run: function (sc) {
@@ -48,7 +47,7 @@
     var k = 0;
     PV.show(sc, STAGE.say(title) + body + '<ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
     var mark = function () { var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { PV.fb('ok', end, false); PV.next(); } };
+      if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer) */
     mark();
   };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: the same share', run: function (sc) {

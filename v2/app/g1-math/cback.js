@@ -92,6 +92,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can <em>count back</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Hop\'s path', home: 'count back 3 from 10, from 15 and from 20.' }, box);
+  G4.done(S, { say: 'I can <em>count back</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Hop\'s path', home: 'Count back 3 from 10, from 15 and from 20.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-cback', skill: 'I can count back 1, 2 or 3.', builds: 'Level 1, Lesson 2: adding and taking away within 10', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.03' }, grower: { label: 'Hops', slots: 40 }, screens: S }); });
 })();

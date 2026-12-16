@@ -1,0 +1,38 @@
+{
+ "id": "SW-4-FIX (The Switch Yard 2.0, chapter q4 'The Night Express': re-review of 1L0's SW-4 notes)",
+ "reviewer": "independent (did not build it): session_01Ub8m76eSfsGb8Ae9A7Pv6T, seat FIX3",
+ "date": "2026-12-16",
+ "kind": "game",
+ "supersedes": [
+  "switch-yard-sw4-1l0.json"
+ ],
+ "files": [
+  "v2/app/games/switch-yard/bank.js",
+  "v2/app/games/switch-yard/game.js",
+  "v2/app/games/switch-yard/sw.css",
+  "v2/tests/switch-yard.js"
+ ],
+ "verdict": "Pass: every point of SW-4 fixed; every answer right",
+ "scores": {
+  "look": 4,
+  "correctness": 4,
+  "excitement": 4,
+  "fun": 4,
+  "feel": 4
+ },
+ "wrong": [],
+ "checked": [
+  "Read commit fa4a28ea and all 20 CS4 cars: every track right; each compound car has one joining word, so the comma goes back in the right place ('Avrumi lit the fire, and Dovid cooked the soup.'); the not-compound cars keep no comma.",
+  "Played CS4 at 390 with real taps (one wrong car, one missed): '(commas left out)' under the ask; after Send the cars, every compound car and the WHY lines show the comma put back; right and wrong outlines clear. No page errors.",
+  "K4 at 1366: the example sentence is in quotes, bold, with the end-mark box, apart from 'It tells something ...'; step 3 split; the Exclamation step has no question mark. The q4 yard is dark (night sky, dim blue light).",
+  "node v2/tests/switch-yard.js: 8 ok, 0 fails (390 K4, SS4, CP4, CS4, CX4, PL4 with a miss; G6 random taps)."
+ ],
+ "change": [
+  "Small: K4 step 4 'like What a ... or How ... : Exclamation.' has a space before the colon and wraps 'Exclamation.' alone at 1366; 'like What a ... or How ...? It is an exclamation.' is not possible (no ?), so 'Strong feeling (What a ..., How ...): Exclamation.' reads cleaner.",
+  "Small: after the answer the note still says '(commas left out)' while the cars now show their commas; say '(commas put back)' then."
+ ],
+ "keep": [
+  "The comma put back on the answer, as K4 puts the end mark back.",
+  "The night yard for the Night Express."
+ ]
+}

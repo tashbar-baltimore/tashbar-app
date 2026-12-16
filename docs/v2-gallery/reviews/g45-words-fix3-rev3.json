@@ -1,0 +1,225 @@
+{
+ "batch": "WS-G45-FIX re-review 3 (g4-words ws10, ws15, ws27; g5-words ws7, ws15, ws18, ws19)",
+ "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these units, did not do re-reviews 1-2)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "note": "Only the points re-review 2 asked for (commit c6f94125). Read the diff, tried every sort card in every gap or bin, every new sentence, rhyme and heart word. Played all seven changed units to Done at 1366 (3 stars) and 390 with misses (2 stars): 14 OK, 0 FAIL. Looked at the ws10 Fix the note screen.",
+ "lessons": {
+  "g4-words/ws10": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these units, did not do re-reviews 1-2)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "answers_checked": "Tried every sort card in every gap: the ___ (illness, weakness, darkness, goodness, spoonful), a ___ boy (sickly, wonderful, helpful, cheerful), he did it ___ (carefully, quickly, gladly): each fits only its own gap; darkest, hardly, kindly are out of the sort. New sentences right (A cheerful boy smiles all day; He ran home quickly; I will gladly help you). Fix the note: 6 real mistakes, fix list matches. No wrong answer.",
+   "missing": [
+    "In Fix the note the period after 'carefuly' wraps to the start of the next line."
+   ],
+   "change": [
+    "Keep a word and its period together (no break before punctuation)."
+   ],
+   "ready": "Ready for final review"
+  },
+  "g4-words/ws15": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these units, did not do re-reviews 1-2)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "answers_checked": "Sort: a thing (campfire, fishbowl, overcoat, blindfold, snowstorm), a place (bedroom, railroad, lookout), when/where/how (overhead, overnight, upstairs: He ran upstairs to bed). yourself is out of the sort. No wrong answer.",
+   "missing": [
+    "'lookout' can be a person as well as a place."
+   ],
+   "change": [
+    "None needed."
+   ],
+   "ready": "Ready for final review"
+  },
+  "g4-words/ws27": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these units, did not do re-reviews 1-2)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "answers_checked": "Heart word now once (breaks the rules: wuns). No wrong answer.",
+   "missing": [],
+   "change": [
+    "None needed."
+   ],
+   "ready": "Ready for final review"
+  },
+  "g5-words/ws7": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these units, did not do re-reviews 1-2)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "answers_checked": "y to i: stories in place of eddies in the sort; matches decoy stories. No wrong answer.",
+   "missing": [
+    "'eddies' is still a rhyme card for teddies (rare word)."
+   ],
+   "change": [
+    "Swap eddies in the teddies rhyme for a known word (readies is rare too; try 'ladies' as a decoy or drop the set)."
+   ],
+   "ready": "Ready for final review"
+  },
+  "g5-words/ws15": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these units, did not do re-reviews 1-2)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "answers_checked": "Heart word island (silent s). No wrong answer.",
+   "missing": [],
+   "change": [
+    "None needed."
+   ],
+   "ready": "Ready for final review"
+  },
+  "g5-words/ws18": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these units, did not do re-reviews 1-2)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "answers_checked": "Rhymes: confuse with amuse, accuse; tent with prevent, event; decoys refund, extra, contest, permits. No wrong answer.",
+   "missing": [],
+   "change": [
+    "None needed."
+   ],
+   "ready": "Ready for final review"
+  },
+  "g5-words/ws19": {
+   "reviewer": "independent (seat REV3, session_0185JPkwjujQZgcuURgNaXNs; built none of these units, did not do re-reviews 1-2)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "wrong_answers": [],
+   "answers_checked": "Piles by letters: ture (… temperature), sure (pressure, measure, pleasure, treasure, closure); azure and legislature out. New sentences right. No wrong answer.",
+   "missing": [],
+   "change": [
+    "None needed."
+   ],
+   "ready": "Ready for final review"
+  }
+ }
+}

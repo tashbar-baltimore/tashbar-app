@@ -1,0 +1,198 @@
+{
+ "batch": "GRAM-G2-B-FIX3 (grammar Level 2: GR.who third person in g2-1..15, g2-3 command taps, g2-12 note, test misses; seat 3L)",
+ "reviewer": "independent (seat REV4, session_0185JPkxBZppDTjyh1BHKxgQ; built none of these lessons; built Level 2 Word Study rule 11 fixes)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": [
+  "grammar-g2-b-fix2-1l0.json"
+ ],
+ "how": "Read the gr-unit.js GR.who change, the test change and every new third person in g2-1..15 (each checked: one right person only; the third is a real mistake or a right answer with a wrong reason). Listed every counted item (L1-L3, big, oops fix, mixed, check, warm) with under 3 choices or a tap with under 5 cards / 2 right (scratch gr2.js). gr-check.js on g2-1..15: no two-person Who's right? outside Together. Played g2-1..15 to Done at 1366 (all right) and 390 (with misses): 30 OK, 0 fails.",
+ "maker": {
+  "verdict": "Pass",
+  "note": "GR.who takes c: and shuffles the three once, so the right person moves; n follows the shuffle. Rule 12 met for every counted Who's right? in Level 2."
+ },
+ "lessons": {
+  "grammar/g2-3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right. Tap every command: 6 cards, 3 right in together, oops fix and check. Both counted Who's right? have a third person whose answer is right with a wrong reason (an exclamation mark because 'it tells you to do it').",
+   "missing": [],
+   "change": []
+  },
+  "grammar/g2-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; third person picks the subject's last word (brother, neighbor, lamb), a real mistake.",
+   "missing": [],
+   "change": []
+  },
+  "grammar/g2-8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right (wishes; third 'wish').",
+   "missing": [],
+   "change": []
+  },
+  "grammar/g2-12": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; L2 note says it once; 'Abba baked two ___' third 'cake' is a real mistake. 'Tap every owner' with one owner in 7-8 words is not a guess.",
+   "missing": [],
+   "change": [
+    "Optional: 'The boys ate buns and the cooks cakes.' reads oddly (the cook's cakes, no verb). A plainer line: 'The boys ate the cooks cakes.'"
+   ]
+  },
+  "grammar/g2-6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 3,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Needs work: rule 1 (small)",
+   "wrong_answers": [],
+   "answers": "Every tap right. The new third people are real mistakes.",
+   "missing": [
+    "Rule 1: the lesson is 'I can join two sentences with and', yet the Who's right? (The buns were warm. / The plums were sweet.) says 'Nothing is the same. Keep two sentences.' and the two 'Which part is the same?' whys say 'Do not join them.' False: 'The buns were warm, and the plums were sweet.' joins them with and. Say what is true: 'Nothing is the same, so we cannot share a part. Keep two sentences (or join the whole sentences with , and).' or 'Do not share a part.'"
+   ],
+   "change": [
+    "Reword the three lines (W item line 51, P items lines 49 and 97) so they say no part can be shared, not that the sentences cannot be joined."
+   ]
+  },
+  "grammar/g2-1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 3,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Needs work: rule 12 (small)",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [
+    "Rule 12: the big step 'Eli's note has two fragments. Tap them.' has 4 cards, 2 right; the rule asks 5-6 cards. Add a sentence and a fragment (e.g. 'Avi ran home.', 'In the sukkah.' then 3 right)."
+   ],
+   "change": [
+    "Add 1-2 cards to the big-step tap."
+   ]
+  },
+  "grammar/g2-14": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Needs work: rule 12 (small)",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [
+    "Rule 12: mixed 'Tap every word of the subject.' on 'The red ship sank.' is 4 words, 3 right (tap all but the last); check 'Tap the two action verbs.' on 'Abba laughed and clapped.' is 4 words, 2 right. Use longer sentences in counted taps (6+ words), e.g. 'The red ship sank in the tub.' and 'Abba laughed at the joke and clapped.'"
+   ],
+   "change": [
+    "Two counted taps get longer sentences."
+   ]
+  }
+ }
+}

@@ -46,7 +46,7 @@ WSU({
 "fox": "it has red fur and digs a den",
 "poke": "tap hard with a stick",
 "pot": "a round, deep pan",
-"home": "the place where you live"
+"home": "The place where you live"
 },
 "RHY": [
 [
@@ -131,10 +131,6 @@ WSU({
 "I have a hat."
 ],
 [
-"off",
-"Turn off the light."
-],
-[
 "took",
 "He took my pen."
 ]
@@ -143,14 +139,22 @@ WSU({
 "sortHint": "Silent e at the end? Then o says its name.",
 "hook": {
 "label": "The dog",
-"title": "Dovid's <em>dog</em> runs <em>home</em>!",
+"title": "Short o, long o.",
 "pic": "/pics/ws-u06-dog.webp",
 "alt": "Dovid runs after his brown dog",
-"lines": [
-"His <b>dog</b> has a wet <b>nose</b>.",
-"He runs <b>home</b> for lunch.",
-"<b>Dog</b> has short o. <b>Home</b> has long o."
-]
+"pair": [
+{
+"text": "Dovid has a <b>dog</b>.",
+"pic": "/pics/ws-w-dog.webp",
+"alt": "A friendly brown dog with a wet black nose"
+},
+{
+"text": "The dog has a wet <b>nose</b>.",
+"pic": "/pics/ws-w-nose.webp",
+"alt": "A cartoon puppy's face up close, the wet nose in front"
+}
+],
+"point": "<b>Dog</b> has short o. <b>Nose</b> has long o. The e at the end makes the o long."
 },
 "hookb": {
 "kind": "pick",
@@ -163,7 +167,7 @@ WSU({
 "right": 1,
 "n": "home",
 "why": "h · <b>o</b> · m · e. The silent e makes o say its name. <b>home</b>.",
-"pay": "home has long o!"
+"pay": "Home has long o!"
 },
 "teach": [
 {
@@ -192,7 +196,7 @@ WSU({
 ],
 "notes": [
 "/r/. Write <b>r</b>.",
-"o says its name: /ō/. Write <b>o</b>.",
+"The o says its name: /ō/. Write <b>o</b>.",
 "/p/. Write <b>p</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
@@ -200,7 +204,7 @@ WSU({
 },
 {
 "label": "ck or k_e",
-"title": "<em>lock</em> or <em>poke</em>?",
+"title": "<em>Lock</em> or <em>poke</em>?",
 "parts": [
 "l",
 "o",
@@ -211,7 +215,7 @@ WSU({
 "Short o. Write <b>o</b>.",
 "Short vowel, then /k/? Write <b>ck</b>. Long o? Write k + silent e: poke."
 ],
-"end": "lock has ck. poke has k and a silent e."
+"end": "Lock has ck. Poke has k and a silent e."
 }
 ],
 "who": {
@@ -284,13 +288,13 @@ WSU({
 "right": 0,
 "n": "silent e",
 "why": "Cone says /ō/. Long o needs a silent e: <b>cone</b>.",
-"pay": "cone has a silent e!",
+"pay": "Cone has a silent e!",
 "w": "cone"
 },
 "done": {
 "say": "I can spell short o and long o!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 }
 });

@@ -10,8 +10,9 @@ GRU({
   skill: 'I can find the subject of a sentence.',
   builds: 'Lesson 1: the naming part',
   photos: [['/pics/g1-sukkah-p7.webp', 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah'], ['/pics/g1-sukkah-p4.webp', 'Abba carries a pot and talks to Eli by the sukkah'], ['/pics/g1-sukkah-p1.webp', 'Shmuli and Eli hold up a long paper chain']],
-  hook: { label: 'Who did it?', title: 'Someone carried the soup. Who?',
+  hook: { label: 'Who did it?', title: 'Who is it about?',
     pic: '/pics/g1-sukkah-p4.webp', alt: 'Abba carries a pot and talks to Eli, who stands with his arms folded',
+    pair: [{ text: '<b>Abba</b> carried the soup.' }, { text: '<b>The boys</b> ate the soup.' }], point: 'The subject tells who or what. It is the naming part.',
     lines: ['<b>Abba carried the soup.</b>', 'Who carried it? <b>Abba</b>.', 'Today: the <b>subject</b>, who or what a sentence is about.'] },
   hookb: W('Who carried the soup? Who\'s right?', '<b>Abba carried the soup.</b>', ['Dovid', 'the soup'], ['Avi', 'Abba'], 1, 'Ask: <b>who</b> carried? <b>Abba</b>. The soup did not carry anything!', { pay: 'Abba did it!' }),
   warm: [
@@ -42,7 +43,7 @@ GRU({
     T('The two boys swept the floor.', ['The', 'two', 'boys'], 'Tap every word of the subject.', 'Who swept? <b>The two boys</b>. All three words name them.'),
     So('Sort: naming part or telling part?', NT, [['Our new table', 0], ['got wet', 1], ['Abba and Zeidy', 0], ['ate fish', 1]], 'Naming parts: <b>Our new table, Abba and Zeidy</b>.'),
     So('Sort: naming part or telling part?', NT, [['The big pot', 0], ['was full', 1], ['Shmuli', 0], ['said a bracha', 1]], 'Naming parts: <b>The big pot, Shmuli</b>.'),
-    W('Who is the subject? Who\'s right?', '<b>Shmuli hugged Zeidy.</b>', ['Eli', 'Zeidy'], ['Chaim', 'Shmuli'], 1, 'Who hugged? <b>Shmuli</b>. Zeidy got the hug.')
+    W('Who is the subject? Who\'s right?', '<b>Shmuli hugged Zeidy.</b>', ['Eli', 'Zeidy'], ['Chaim', 'Shmuli'], 1, 'Who hugged? <b>Shmuli</b>. Zeidy got the hug.', { c: ['Avi', 'hugged'] })
   ],
   L2: [
     T('The wet paper chain fell down.', ['The', 'wet', 'paper', 'chain'], 'Tap every word of the subject.', 'What fell down? <b>The wet paper chain</b>.'),
@@ -86,13 +87,13 @@ GRU({
     T('Zeidy and Abba said Kiddush.', ['Zeidy', 'and', 'Abba'], 'Tap every word of the subject.', 'Who said it? <b>Zeidy and Abba</b>.'),
     So('Sort: naming part or telling part?', NT, [['A tiny bird', 0], ['sat on the roof', 1], ['Our neighbor', 0], ['waved hello', 1]], 'Naming parts: <b>A tiny bird, Our neighbor</b>.'),
     B('The long paper chain broke.', 'Add a subject. Build it.', 'What broke? <b>The long paper chain</b>.', ['breaks'], { show: '<p class="spsent">___ broke.</p>' }),
-    W('Who is the subject? Who\'s right?', '<b>Eli helped Zeidy.</b>', ['Shmuli', 'Eli'], ['Chaim', 'Zeidy'], 0, 'Who helped? <b>Eli</b>. Zeidy got the help.'),
+    W('Who is the subject? Who\'s right?', '<b>Eli helped Zeidy.</b>', ['Shmuli', 'Eli'], ['Chaim', 'Zeidy'], 0, 'Who helped? <b>Eli</b>. Zeidy got the help.', { c: ['Dovid', 'helped'] }),
     P('Who is the subject?', '<b>My cousin swept the floor.</b>', ['My cousin', 'the floor', 'swept'], 0, 'Who swept? <b>My cousin</b>.'),
     T('A cold gray mist filled the yard.', ['A', 'cold', 'gray', 'mist'], 'Tap every word of the subject.', 'What filled the yard? <b>A cold gray mist</b>.'),
     B('Shmuli and I ate apples.', 'Add a subject. Build it.', 'Who ate? <b>Shmuli and I</b>.', ['eat'], { show: '<p class="spsent">___ ate apples.</p>' }),
     So('Sort: naming part or telling part?', NT, [['The new lamp', 0], ['glowed', 1], ['Eli and I', 0], ['read a book', 1]], 'Naming parts: <b>The new lamp, Eli and I</b>.'),
-    W('What is the subject? Who\'s right?', '<b>The rain soaked the chairs.</b>', ['Dovid', 'the chairs'], ['Avi', 'the rain'], 1, 'What soaked them? <b>The rain</b>.')
+    W('What is the subject? Who\'s right?', '<b>The rain soaked the chairs.</b>', ['Dovid', 'the chairs'], ['Avi', 'the rain'], 1, 'What soaked them? <b>The rain</b>.', { c: ['Shmuli', 'soaked'] })
   ],
   done: { say: 'I can find the subject of a sentence!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
-    made: 'Eli\'s story, with the subjects you added', home: 'point to a sentence in a book. Ask: who or what is it about?' }
+    made: 'Eli\'s story, with the subjects you added', home: 'Point to a sentence in a book. Ask: who or what is it about?' }
 });

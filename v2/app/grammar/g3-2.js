@@ -31,8 +31,8 @@ GRU({
     { label: 'questions', title: 'A <em>question</em> asks something.', text: 'Is Hop in the flour sack?',
       steps: [['It asks where Hop is. It is a question.', []], ['Many questions start with a word like <b>is</b>, <b>can</b> or <b>will</b>.', [0], 'hA'], ['A question ends with a question mark.', [6], 'hB']],
       end: 'A question asks. It ends with a question mark.' },
-    { label: 'turn it around', title: 'Move <em>is, can or will</em> to ask.', text: 'Can Abba cut the cake?',
-      steps: [['The statement: <b>Abba can cut the cake.</b>', []], ['Move <b>can</b> to the front.', [0], 'hA'], ['Now it asks. End with a question mark.', [5], 'hB']],
+    { label: 'turn it around', title: 'Move <em>is, can or will</em> to ask.', text: 'Can Abba cut the cake?', vs: 'Abba can cut the cake.',
+      steps: [['Sentence 1 is a statement. It tells.', []], ['Move <b>can</b> to the front.', [0], 'hA'], ['Now it asks. End with a question mark.', [5], 'hB']],
       end: 'Move is, can or will to the front. End with a question mark.' }
   ],
   we: [
@@ -44,7 +44,7 @@ GRU({
   levels: ['Level 1: tell or ask?', 'Level 2: which word moves?', 'Level 3: make the question'],
   L1: [
     So('Sort: does it tell or ask?', TQ, [['the cake is in the oven', 0], ['is the cake in the oven', 1], ['when will Zeidy come', 1], ['he will come at four', 0]], 'Questions: <b>is the cake in the oven, when will Zeidy come</b>.'),
-    So('Sort: does it tell or ask?', TQ, [['can Hop jump', 1], ['the bunny can jump high', 0], ['who spilled the flour', 1], ['my brother knows who spilled it', 0]], '<b>my brother knows who spilled it</b> tells what he knows. It is a statement.'),
+    So('Sort: does it tell or ask?', TQ, [['can Hop jump', 1], ['the bunny can jump high', 0], ['who spilled the flour', 1], ['my brother knows who spilled it', 0]], '<b>My brother knows who spilled it</b> tells what he knows. It is a statement.'),
     P('Which end mark does it need?', sh('Why is the cake so flat'), EM, 1, 'It asks why. It needs a question mark.'),
     P('Which end mark does it need?', sh('Shmuli wonders why the cake fell'), EM, 0, 'It tells what Shmuli wonders. It is a statement. It needs a period.'),
     P('Which end mark does it need?', sh('Did Abba wash the bowl'), EM, 1, 'It asks about Abba. It needs a question mark.'),
@@ -85,7 +85,7 @@ GRU({
     P('Which says it in one sentence?', '', ['Abba and Eli baked bread.', 'Abba baked bread. Eli baked bread.', 'Abba baked bread, Eli baked bread.'], 0, 'Join the two people with and: <b>Abba and Eli baked bread.</b>')
   ],
   check: [
-    So('Sort: does it tell or ask?', TQ, [['the cake is ready', 0], ['is the cake ready', 1], ['where is the frosting', 1], ['my cousin knows where it is', 0]], '<b>my cousin knows where it is</b> tells. It is a statement.'),
+    So('Sort: does it tell or ask?', TQ, [['the cake is ready', 0], ['is the cake ready', 1], ['where is the frosting', 1], ['my cousin knows where it is', 0]], '<b>My cousin knows where it is</b> tells. It is a statement.'),
     P('Which end mark does it need?', sh('How many eggs do we need'), EM, 1, 'It asks how many. It needs a question mark.'),
     P('Which end mark does it need?', sh('Eli asked how many eggs we need'), EM, 0, 'It tells what Eli asked. It needs a period.'),
     P('Which question matches?', sh('The bunny is sorry.'), ['The bunny is sorry?', 'Is the bunny sorry?', 'Sorry is the bunny?'], 1, 'Move <b>is</b> to the front: <b>Is the bunny sorry?</b>'),

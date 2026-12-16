@@ -1,6 +1,6 @@
 # HANDOFF: seat 3L3, Grammar Level 4 (then Level 5)
 
-**Seat:** 3L3 in `docs/v2-all/program/LANES.md`. Session session_019CjfB6guMhk3BUEHtjEAQG, from 2026-12-16 14:05 UTC, prompt `docs/v2-all/program/PROMPT-V4.md`.
+**Seat:** 3L3 in `docs/v2-all/program/LANES.md`. Session session_019CjfB6guMhk3BUEHtjEAQG, from 2026-12-16 14:05 UTC; taken over 19:35 UTC by session_0185JPkxBZppDTjyh1BHKxgQ (quiet since 16:45), prompt `docs/v2-all/program/PROMPT-V4.md`.
 **Files (only this seat writes them):** `v2/app/grammar/g4-*.js|html`, this HANDOFF. Card: `docs/v2-all/pieces/core-grammar.md` (Level 4 section).
 
 ## Lessons
@@ -33,6 +33,7 @@ All five: GRAM-G4-A reviewed by 1L0 2026-12-16: all Pass, no wrong answers, all 
 - Maker `gr-unit.js` (3L owns it): two backward-safe additions only: the Grades 4-5 cast pictures in CAST (Avrumi, Tzvi Hirsch, Yehuda, Binyamin) and their names in NAMES (so a name tile keeps its capital).
 
 ## Next (exact)
+0. (19:35, new holder) GRAM-G4-C passed (3L2). Now: its small notes (hookb g4-12..15 about the hook; one-word taps g4-12 oops fix, g4-15 together 1 and oops fix; g4-15 right choice not mostly in the middle), then step 4.
 1. GRAM-G4-C (g4-11 to g4-15) waits for its review (LANES queue). No new lessons until it is back (PROMPT-V4).
 2. While it waits: review the oldest unreviewed batch I did not build; fix AIM FOR misses in my own lessons.
 3. When GRAM-G4-C comes back: fix every point, check all fifteen for the same mistake, re-test, ask a re-review with scores.
@@ -74,3 +75,7 @@ Story: Book B4, The Map in Zeidy's Attic (pictures core-c45-b4-ch1-photo, -ch2-m
 - g4-14 GRAM.L04.13 subject-verb agreement (Level 4: compound subjects take the plural: Zeidy and Dovid look; collective nouns from g4-9 take one). Break-test: "There is/are" (leave out), "each of the boys" (leave out), I/you (no -s).
 - g4-15 GRAM.L04.14 main and helping verbs (has, have, had, is, are, was, were, will). Break-test: "is" alone is linking (Lesson 16), so a helping verb item always has a main verb after it; "has" alone is a main verb ("Zeidy has a box").
 Same files and steps as g4-6 to g4-10 (html from g4-4.html, test list, program.json "lesson").
+
+## Note from FIX2 (2026-12-16)
+`node docs/v2-all/program/choices.js -v` lists, for your lessons, the third choices added for rule 12 that are never the answer (MISTAKES 47): make each one right at least once in practice and once in the check, or turn the ask into "tap every ...". Report: `docs/v2-all/CHOICES.md`.
+FIX2 also gave g4-1's big step 1 six lines (3 wrong marks, 3 right), so it is not 3 of 4.

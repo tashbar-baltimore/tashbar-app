@@ -9,8 +9,9 @@ GRU({
   skill: 'I can tell a statement from a question.',
   builds: 'Lesson 1: sentences and fragments',
   photos: [['/pics/g1-sukkah-p4.webp', 'Abba carries a pot and talks to Eli by the sukkah'], ['/pics/g1-sukkah-p8.webp', 'Eli laughs as a drop of rain lands on his kippah'], ['/pics/g1-sukkah-p6.webp', 'Shmuli and Eli point at a rainbow over the sukkah']],
-  hook: { label: 'Questions for Zeidy', title: 'Shmuli has questions for Zeidy.',
+  hook: { label: 'Questions for Zeidy', title: 'Tell or ask?',
     pic: '/pics/g1-sukkah-cover.webp', alt: 'Shmuli and Eli share an umbrella in the rain outside the sukkah',
+    pair: [{ text: 'It rained on the sukkah<b>.</b>' }, { text: '<b>Did</b> it rain on the sukkah<b>?</b>' }], point: 'One tells. It ends with a period. One asks. It ends with a question mark.',
     lines: ['Shmuli asks Zeidy: <b>Did it rain on your sukkah?</b>', 'Some sentences <b>tell</b>. Some sentences <b>ask</b>.', 'Today: how to tell them apart.'] },
   hookb: P('Which sentence asks something?', '', ['It rained on the sukkah.', 'Did it rain on the sukkah?', 'The sukkah got wet.'], 1, '<b>Did it rain on the sukkah?</b> asks. It wants an answer.', { pay: 'That one asks!' }),
   warm: [
@@ -76,7 +77,7 @@ GRU({
     P('Which one is a fragment?', '', ['Eli sat under the roof.', 'Under the wet roof.', 'The roof is wet.'], 1, '<b>Under the wet roof.</b> Who? What happened? It does not say.'),
     B('The wind blew hard.', 'Fix the fragment. Build the sentence.', 'Add what happened: <b>The wind blew hard.</b>', ['blow'], { show: '<p class="spsent">Fragment: <s>The wind.</s></p>' }),
     T('shmuli and eli dried the chairs.', ['shmuli', 'eli'], 'Tap the words that need a capital.', 'The first word gets a capital: <b>Shmuli</b>. A name too: <b>Eli</b>.'),
-    W('Is it a sentence? Who\'s right?', '<b>Zeidy laughed.</b>', ['Naftali', 'It is a sentence.'], ['Chaim', 'It is a fragment.'], 0, '<b>Zeidy</b> (who) <b>laughed</b> (what he did). A sentence.')
+    W('Is it a sentence? Who\'s right?', '<b>Zeidy laughed.</b>', ['Naftali', 'A sentence. It tells who and what.'], ['Chaim', 'A fragment. It is too short.'], 0, '<b>Zeidy</b> (who) <b>laughed</b> (what he did). A sentence.', { c: ['Eli', 'A fragment. It has no who.'] })
   ],
   check: [
     F('Tap every line that asks.', ['Who took my towel', 'The lamp is bright', 'Where is Abba', 'We ate soup', 'I like rain'], ['Who took my towel', 'Where is Abba'], '<b>Who</b> and <b>Where</b> ask: <b>Who took my towel? Where is Abba?</b>'),
@@ -84,7 +85,7 @@ GRU({
     So('Does it tell or ask? Sort.', TA, [['Is it late', 1], ['Abba is tired', 0], ['What did you see', 1], ['The cups are clean', 0]], 'Asks: <b>Is it late? What did you see?</b>'),
     B('Are the boys home?', 'Turn it into a question.', 'Move <b>are</b> to the front: <b>Are the boys home?</b>', ['.'], { show: '<p class="spsent">Statement: The boys are home.</p>' }),
     T('Eli is up. Why is it so cold? It is late. Who opened the window?', ['Why', 'Who'], 'Tap the words that start questions.', '<b>Why</b> and <b>Who</b> start questions.'),
-    W('Which end mark? Who\'s right?', 'How many cups do we need ___', ['Eli', 'a question mark'], ['Shmuli', 'a period'], 0, '<b>How many</b> asks. A question mark.'),
+    W('Which end mark? Who\'s right?', 'How many cups do we need ___', ['Eli', 'a question mark'], ['Shmuli', 'a period'], 0, '<b>How many</b> asks. A question mark.', { c: ['Avi', 'an exclamation mark'] }),
     P('Which one asks?', '', ['Zeidy can stay', 'Can Zeidy stay', 'Zeidy will stay'], 1, '<b>Can</b> is at the front. It asks: <b>Can Zeidy stay?</b>'),
     F('Tap every line that tells.', ['The chairs are dry now', 'Are the chairs dry', 'Eli is home', 'Is Abba home', 'The sun came out'], ['The chairs are dry now', 'Eli is home', 'The sun came out'], 'They tell: <b>The chairs are dry now. Eli is home. The sun came out.</b>'),
     B('Will Abba come soon?', 'Turn it into a question.', 'Move <b>will</b> to the front: <b>Will Abba come soon?</b>', ['.'], { show: '<p class="spsent">Statement: Abba will come soon.</p>' }),
@@ -93,5 +94,5 @@ GRU({
     So('Does it tell or ask? Sort.', TA, [['Where did it go', 1], ['It fell down', 0], ['Can you see it', 1], ['I see it', 0]], 'Asks: <b>Where did it go? Can you see it?</b>')
   ],
   done: { say: 'I can tell a statement from a question!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
-    made: 'The questions you fixed for Zeidy', home: 'ask someone at home three questions. Start one with why.' }
+    made: 'The questions you fixed for Zeidy', home: 'Ask someone at home three questions. Start one with why.' }
 });

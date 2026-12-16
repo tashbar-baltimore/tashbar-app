@@ -38,21 +38,21 @@ WSU({
 "SENT": {
 "music": "What ___ do you like?",
 "fuel": "Gas is one kind of ___.",
-"unit": "I liked the science ___ on animals.",
-"menu": "The ___ lists many foods.",
-"few": "I have a ___ pennies.",
-"cute": "The kitten is ___.",
-"cube": "A box is shaped like a ___.",
+"unit": "We did a ___ on time in math.",
+"menu": "Pick a dish from the ___.",
+"few": "I have a ___ dimes.",
+"cute": "The pup is ___.",
+"cube": "An ice ___ is cold.",
 "fumes": "The car makes ___.",
-"mew": "The kitten gave a little ___.",
-"cues": "The boys in the play waited for their ___."
+"mew": "The cat will ___ for milk.",
+"cues": "In the play, the boys wait for their ___."
 },
 "CLUE": {
-"few": "a small number of things",
+"few": "not a lot",
 "fumes": "gases or smoke",
-"cute": "adorable",
-"cues": "signals to start",
-"cube": "a solid shape like a box"
+"cute": "sweet and nice",
+"cues": "hints that tell you when to start",
+"cube": "a shape like a box"
 },
 "RHY": [
 [
@@ -80,11 +80,11 @@ WSU({
 [
 "new",
 [
-"few",
-"mew"
+"stew",
+"chew"
 ],
 [
-"menu",
+"cube",
 "unit"
 ]
 ],
@@ -100,14 +100,14 @@ WSU({
 ]
 ],
 [
-"plumes",
+"dew",
 [
-"fumes",
-"blooms"
+"few",
+"mew"
 ],
 [
-"cues",
-"cube"
+"fumes",
+"cute"
 ]
 ]
 ],
@@ -118,7 +118,7 @@ WSU({
 ],
 [
 "keys",
-"Where are my keys?"
+"Abba has the keys."
 ]
 ],
 "review": [
@@ -133,10 +133,6 @@ WSU({
 ],
 "heart": [
 [
-"began",
-"We began to read."
-],
-[
 "come",
 "Come with me."
 ],
@@ -148,15 +144,19 @@ WSU({
 "sortSay": "Sort by how long u is spelled.",
 "sortHint": "Silent e, u alone, or ew and ue?",
 "hook": {
-"label": "The canteen",
-"title": "What's on the <em>menu</em>?",
+"label": "Lunch time",
+"title": "Long u, many ways.",
 "pic": "/pics/ws-u15-canteen.webp",
 "alt": "A boy points at the canteen menu, a cold drink with ice cubes on his tray",
-"lines": [
-"Pick a <b>few</b> good things.",
-"Get a drink with an ice <b>cube</b>.",
-"<b>menu</b>, <b>few</b>, <b>cube</b>: long u, three ways."
-]
+"pair": [
+{
+"text": "Get an ice <b>cube</b>."
+},
+{
+"text": "Pick a <b>few</b> good things."
+}
+],
+"point": "<b>Cube</b> has u and an e at the end. <b>Few</b> has ew. Both say long u."
 },
 "hookb": {
 "kind": "pick",
@@ -169,7 +169,7 @@ WSU({
 "right": 0,
 "n": "few",
 "why": "f · <b>ew</b>. Long u spelled <b>ew</b>.",
-"pay": "few has ew!"
+"pay": "Few has ew!"
 },
 "teach": [
 {
@@ -200,7 +200,7 @@ WSU({
 "/f/. Write <b>f</b>.",
 "Long u at the end? Often <b>ew</b>. Sometimes <b>ue</b>: cues."
 ],
-"end": "ew at the end: few."
+"end": "The ew is often at the end: few."
 },
 {
 "label": "u alone",
@@ -217,9 +217,9 @@ WSU({
 "Long u at the end of a part: just <b>u</b>.",
 "/z/. Write <b>s</b>.",
 "Short i. Write <b>i</b>.",
-"/k/ at the end of a long word: <b>c</b>."
+"/k/ at the end of a two-part word: often <b>c</b>."
 ],
-"end": "mu · sic: u alone says long u."
+"end": "In mu · sic, u alone says long u."
 }
 ],
 "who": {
@@ -239,9 +239,9 @@ WSU({
 }
 ],
 "right": 1,
-"why": "mu · sic. Long u at the end of a part: just <b>u</b>. <b>music</b>.",
+"why": "Music is mu · sic. Long u at the end of a part is often just <b>u</b>. <b>music</b>.",
 "pay": "Avi wrote u alone!",
-"hint": "Long u at the end of a part."
+"hint": "Say mu · sic. What is at the end of mu?"
 },
 "we3": {
 "w": "cute",
@@ -251,16 +251,8 @@ WSU({
 "who": "Yehuda",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "Our canteen is a great place to eat. Sometimes it plays mewsic. There is a menue on the wall. You can choose one or a fue things. A cold drink may come with a cueb of ice. You can smell the fuems of the food cooking. The kute kitten at home would like it too!",
+"text": "Our class has a fine spot to eat lunch. You can pick a fue things. A cold drink may come with a cueb of ice. You can smell the fuems from the grill. A kute cat sits by the gate. It will mue at you for a bite! When the bell rings, that is one of your kues to go back to class.",
 "fix": [
-[
-"mewsic",
-"music"
-],
-[
-"menue",
-"menu"
-],
 [
 "fue",
 "few"
@@ -276,6 +268,14 @@ WSU({
 [
 "kute",
 "cute"
+],
+[
+"mue",
+"mew"
+],
+[
+"kues",
+"cues"
 ]
 ]
 },
@@ -285,21 +285,21 @@ WSU({
 "alt": "Dovid",
 "wrote": "Gas is one kind of <b>fule</b>.",
 "opts": [
-"Fuel is spelled with ue.",
-"He forgot the f.",
+"Fuel has ue.",
+"He left out the f.",
 "Fuel needs two l's."
 ],
 "right": 0,
 "n": "ue",
-"why": "In <b>fuel</b>, long u is spelled <b>ue</b>.",
-"pay": "fuel has ue!",
+"why": "<b>Fuel</b> has <b>u</b>, then <b>e</b>.",
+"pay": "Fuel has ue!",
 "w": "fuel"
 },
 "done": {
 "say": "I can spell long u teams!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask Ima or Abba to quiz you on the 10 words. Spell each one."
 },
 "teams": "ew|ue"
 });

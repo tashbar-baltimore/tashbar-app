@@ -120,3 +120,13 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - All fifteen Level 3 grammar lessons now ask every counted question with 3 choices and open with two examples side by side and the point in a box (rules 12 and 14); the review's small notes on g3-12 and g3-15 are done.
 - Level 1 Math lessons 14-16 passed review (L1-MATH-D): find the missing number (8 + ? = 13), add three numbers (find a ten or a double first), compare two-digit numbers with >, < and = (g1-math miss, add3n, cmp; Sky Bridges for missing numbers, Builders' Yard for compare).
 - Waits on 2G: no game practices adding three numbers yet; the Builders' Yard has no Level 1 compare rungs yet.
+- Level 2 Word Study Units 2-6 passed review for rule 11 (FIX1-A, FIX1-A-FIX): every word a boy reads in them is a word he has been taught to read by that unit (g2-words ws2-ws6).
+- Waits on FIX1: Level 2 Word Study Units 7-15 still have words he has not been taught to read (DECODABLE.md); being fixed five units at a time.
+- WS-G45-FIX passed re-review 3 (REV3): Level 4-5 Word Study, the last 3 wrong answers fixed (g4 ws10 gap sort, g4 ws15).
+- Left, small: 'eddies' in one g5 rhyme set.
+- Level 1 Word Study, rules 11-14 (seat 1L0, passed WS-G1-RULES-FIX): a Level 1 boy now reads only what he has been taught (titles, story lines, sentences, the note to fix; new check `check-read.js`); "What went wrong?" shows his word with one spot marked; no 2-way questions; the point sits in its own box.
+- Also: each picture has its own small speaker button, so hearing a word never picks it (MISTAKES 45). Waits on: Snowline Level 1 slopes (asked in the Snowline HANDOFF).
+- Level 2 Word Study, rule 11 (seat FIX1, passed FIX1-A, FIX1-B, FIX1-C-FIX): in Units 1-15 a boy now reads only spellings his unit has taught (345 untaught words swapped this morning, `decodable.py` now 0); heart words are only words that truly break the rules; false "always" rules now say "often".
+- Also: Zeidy spelled one way; Unit 15 rhymes fixed. Waits on: nothing.
+- Level 1 Math lessons 17-20 (seat 2L0, passed L1-MATH-E and L1-MATH-E-FIX): 10 more and 10 less on the hundred chart, take away tens, the equal sign (both sides the same), and story problems where he picks + or − from the clue words (a "how many did he put in?" story takes adding up too).
+- Also: after he adds up, the story shows his own sentence (9 + 7 = 16). Waits on: nothing.

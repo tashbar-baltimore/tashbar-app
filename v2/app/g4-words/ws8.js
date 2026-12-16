@@ -26,21 +26,21 @@ hook: { label: 'The river', title: 'Three sounds together.', pic: '/pics/brown-r
          { text: 'The water went <b>splash</b>!', pic: '/pics/px-splash.webp', alt: 'Drops of water falling and splashing, black and white drawing' } ],
  point: 'Str and spl are three letters with three sounds. Say them fast, together.' },
 hookb: { kind: 'pick', say: 'Which word starts with three sounds?', show: '<p class="spsent">Listen to the start.</p>', opts: ['strand', 'sand'], right: 0, n: 'strand',
- why: '<b>str</b>and: s, t, r. Three sounds.', pay: 'str: three sounds!' },
+ why: '<b>Str</b>and: s, t, r. Three sounds.', pay: 'The blend str has three sounds!' },
 teach: [
- { label: 'scr', title: 'Watch me spell <em>script</em>.', parts: ['s', 'c', 'r', 'i', 'p', 't'], notes: ['/s/. Write <b>s</b>.', '/k/. Write <b>c</b>.', '/r/. Write <b>r</b>. Three sounds: scr!', 'Short i. Write <b>i</b>.', '/p/. Write <b>p</b>.', '/t/. Write <b>t</b>.'], end: 'scr at the start: script.' },
- { label: 'thr', title: 'Now <em>throat</em>.', parts: ['th', 'r', 'oa', 't'], notes: ['/th/. Write <b>th</b>.', '/r/. Write <b>r</b>. th + r!', 'Long o. Write <b>oa</b>.', '/t/. Write <b>t</b>.'], end: 'thr at the start: throat.' },
- { label: 'shr', title: 'Now <em>shriek</em>.', parts: ['sh', 'r', 'ie', 'k'], notes: ['/sh/. Write <b>sh</b>.', '/r/. Write <b>r</b>.', 'Long e, spelled <b>ie</b> here.', '/k/. Write <b>k</b>.'], end: 'shr at the start, ie for long e: shriek.' }
+ { label: 'scr', title: 'Watch me spell <em>script</em>.', parts: ['s', 'c', 'r', 'i', 'p', 't'], notes: ['/s/. Write <b>s</b>.', '/k/. Write <b>c</b>.', '/r/. Write <b>r</b>. Three sounds: scr!', 'Short i. Write <b>i</b>.', '/p/. Write <b>p</b>.', '/t/. Write <b>t</b>.'], end: 'It is scr at the start: script.' },
+ { label: 'thr', title: 'Now <em>throat</em>.', parts: ['th', 'r', 'oa', 't'], notes: ['/th/. Write <b>th</b>.', '/r/. Write <b>r</b>. It is th + r!', 'Long o. Write <b>oa</b>.', '/t/. Write <b>t</b>.'], end: 'It is thr at the start: throat.' },
+ { label: 'shr', title: 'Now <em>shriek</em>.', parts: ['sh', 'r', 'ie', 'k'], notes: ['/sh/. Write <b>sh</b>.', '/r/. Write <b>r</b>.', 'Long e, spelled <b>ie</b> here.', '/k/. Write <b>k</b>.'], end: 'It is shr at the start, and ie for long e: shriek.' }
 ],
 who: { kind: 'who', say: 'How do you spell "screw"? Who\u2019s right?', show: '<p class="spsent">Turn the ___ to hold the shelf.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'screw' }, { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'scew' } ], right: 0,
- why: 'Say all three: s \u00b7 c \u00b7 <b>r</b>. Then ew. <b>screw</b>.', pay: 'Naftali kept the r!', hint: 'Say all three sounds at the start.' },
-we3: { w: 'splash', hint: 's, p, l, then ash.' },
+ why: 'Say all three: s \u00b7 c \u00b7 <b>r</b>. Then ew. <b>Screw</b>.', pay: 'Naftali kept the r!', hint: 'Say all three sounds at the start.' },
+we3: { w: 'splash', hint: 'Spell it: s, p, l, then ash.' },
 par: { who: 'Chaim', pic: '/pics/brown-rushing-river.webp', alt: 'A rushing river',
  text: 'We hiked by the river. I spang up when I saw a fish. The water made a big spash. I heard an owl shreek. My backpack staps were tight. My sore throt began to throb. I tore a shed of paper to write in my notebook.',
  fix: [['spang', 'sprang'], ['spash', 'splash'], ['shreek', 'shriek'], ['staps', 'straps'], ['throt', 'throat'], ['shed', 'shred']] },
 oops: { say: 'Eli spelled split as spit. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
  wrote: 'We <b>spit</b> the apple in two.', opts: ['He lost the l. Say all three: s, p, l.', 'split needs a silent e.', 'split has two t\u2019s.'], right: 0, n: 'spl',
- why: 's \u00b7 p \u00b7 <b>l</b> \u00b7 i \u00b7 t: <b>split</b>.', pay: 'spl!', w: 'split' },
-done: { say: 'I can spell three-letter blends!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ why: 'Say each sound: s \u00b7 p \u00b7 <b>l</b> \u00b7 i \u00b7 t: <b>split</b>.', pay: 'spl!', w: 'split' },
+done: { say: 'I can spell three-letter blends!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });
