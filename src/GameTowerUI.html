@@ -753,6 +753,7 @@
       var R = (window.TLGAME.state() || {}).round, ans = (R && R.answers) || [], recent = ans.map(function (x) { return wordOf(x.lv, x.d); });
       var fresh = items.filter(function (d) { return recent.indexOf(wordOf(lv, d)) < 0; });
       if (fresh.length < 4) fresh = items;
+      { var sen = fresh.filter(function (d) { return N({ lv: lv, op: opOf(lv), d: d }).op !== 'endw'; }); if (sen.length >= 4) fresh = sen; }   /* review 12: no word sums in a round (the ending is printed in the word, so he could copy it); every lock is a sentence with a when-clue */
       /* review 8: a sentence's shape is its kind and right ending plus its first word; never the same shape twice running, never one ending 3 times running */
       var shape = function (l, d) { var n = N({ lv: l, op: opOf(l), d: d }); return n.op + (n.op === 'end' ? n.d[2] + String(n.d[0]).split(' ')[0] : ''); };
       var endOf = function (l, d) { var n = N({ lv: l, op: opOf(l), d: d }); return n.op === 'end' || n.op === 'endw' ? n.d[2] : ''; };
