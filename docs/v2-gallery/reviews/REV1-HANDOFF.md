@@ -17,8 +17,8 @@ Seat rules: LAUNCH-PROMPT.md VERSION 3 + section 0 step 7. Never review own work
 - 2026-12-16: GRAM-G2 g2-1..5 reviewed (`grammar-g2.json`; notes in core-grammar.md). Test kit fails on all grammar lessons: LESSONS product 3 vs 4 (builder 3L to fix).
 
 ## Next (exact)
-1. No open batch in the queue that this session may review (MATH-G3, MATH-G4 and MATH-G4b were built by this session). Check LANES for new queue lines and re-review asks (WS-G2-A ws3/8/9/10/12/15; GRAM-G2 1-5, 7, 8; WS-G4; WS-G5) after each `git fetch`; take the oldest.
-2. While none: look at new art used by the reviewed families (ART-PX word pictures) against the picture rules; write findings in the builder's card.
+1. At 2026-12-16 the queue had nothing open this session may review (SW-1 and BLEND-1-FIX taken; MATH-G3/G4/G4b built by this session). A check-in is set; on it: `git fetch`, read only the LANES queue rows; take the oldest row with an empty reviewer column or a RE-REVIEW ask (WS-G2-A ws3/8/9/10/12/15; GRAM-G2 1-5, 7, 8; WS-G4; WS-G5; SKY-2G2 review 3 needs a NEW reviewer, not this session).
+2. Scripts (scratch, may be gone): rev/dump.js, mkg4.py, mkg5.py, mkgr.py, run1.js; skydump.js, looksky.js, skyhelp.js. If gone, rebuild from the "How" notes below.
 
 ## How
 - Dump unit data: `node <scratch>/rev/dump.js N` (stub WSU, prints every field). Play: `STDAUDIT=aud.json G2ONLY=... G2SHOTS=dir node run1.js` (runner = playwright + v2/tests/g2-math-pv.js). Audit: `python3 docs/v2-all/program/audit.py aud.json`, then `mk.py`.
