@@ -41,7 +41,7 @@
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { PV.ask(sc, G1M.count(20, 'Warm-up! How many? Count them.', 'Two full frames: 10 and 10 make <b>20</b>.'), 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 16, max: 2, say: 'Warm-up! What comes after 15?', show: BG('14, 15, ?'), short: 'after 15', why: '14, 15, <b>16</b>.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pad', n: 16, max: 2, say: 'Warm-up! What comes right after 15?', show: BG('14, 15, ?'), short: 'after 15', why: '14, 15, <b>16</b>.' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: count by tens', run: function (sc) {
     G4.worked(sc, 'Watch me count <em>by tens</em>.', [TR(3), TR(3, 0, { lab: 1 }), TR(3, 0, { lab: 2 }), TR(3, 0, { lab: 3 }) + BG('30')],

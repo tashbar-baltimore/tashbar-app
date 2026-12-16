@@ -11,16 +11,18 @@
   /* a short path to look at: from..to, n blue, mark gold */
   var PATH = function (from, to, n, mark) { var h = ''; for (var v = from; v <= to; v++) h += '<span class="hcc' + (v === n ? ' shown' : v === mark ? ' on' : '') + '" style="display:grid;place-items:center">' + v + '</span>';
     return '<div class="hchart" style="max-width:440px;grid-template-columns:repeat(' + (to - from + 1) + ',1fr)">' + h + '</div>'; };
-  var whyA = function (n) { return 'One step on. After ' + n + ' comes <b>' + (n + 1) + '</b>.'; };
-  var whyB = function (n) { return 'One step back. Before ' + n + ' comes <b>' + (n - 1) + '</b>.'; };
+  /* 'right after' / 'right before' (review g0-math-a-rev4: 14 also comes after 12, so the ask names the very next one) */
+  var whyA = function (n) { return 'One step on. Right after ' + n + ' comes <b>' + (n + 1) + '</b>.'; };
+  var whyB = function (n) { return 'One step back. Right before ' + n + ' comes <b>' + (n - 1) + '</b>.'; };
   var path = function (n, j, say) { return { kind: 'hchart', mode: 'seq', max: 20, shown: [n], j: j, need: 1, n: n + j, line: j > 0 ? 'One step on.' : 'One step back.',
-    say: say || 'Tap the number ' + (j > 0 ? 'after ' : 'before ') + n + '.', short: (j > 0 ? 'after ' : 'before ') + n, why: j > 0 ? whyA(n) : whyB(n) }; };
-  var pad = function (n, j) { return { kind: 'pad', n: n + j, max: 2, say: 'What comes ' + (j > 0 ? 'after ' : 'before ') + n + '?', show: BG(j > 0 ? n + ', ?' : '?, ' + n), short: (j > 0 ? 'pad after ' : 'pad before ') + n, why: j > 0 ? whyA(n) : whyB(n) }; };
+    say: say || 'Tap the number right ' + (j > 0 ? 'after ' : 'before ') + n + '.', short: (j > 0 ? 'after ' : 'before ') + n, why: j > 0 ? whyA(n) : whyB(n) }; };
+  var pad = function (n, j) { return { kind: 'pad', n: n + j, max: 2, say: 'What comes right ' + (j > 0 ? 'after ' : 'before ') + n + '?', show: BG(j > 0 ? n + ', ?' : '?, ' + n), short: (j > 0 ? 'pad after ' : 'pad before ') + n, why: j > 0 ? whyA(n) : whyB(n) }; };
   /* between: the one number in the middle */
   var betw = function (n) { return { kind: 'pad', n: n, max: 2, say: 'What number is in the middle?', show: BG((n - 1) + ', ?, ' + (n + 1)), short: 'between ' + (n - 1) + ' ' + (n + 1), why: (n - 1) + ', <b>' + n + '</b>, ' + (n + 1) + '. One step on from ' + (n - 1) + '.' }; };
-  /* which comes before / after? the right one, the other way, and two steps */
-  var pick = function (n, j) { var opts = [n + j, n - j, n + 2 * j].map(String);
-    return G4.shuf({ kind: 'pick', say: 'Which comes ' + (j > 0 ? 'after ' : 'before ') + n + '?', show: BG(String(n)), opts: opts, right: 0, n: opts[0], short: (j > 0 ? 'which after ' : 'which before ') + n, why: j > 0 ? whyA(n) : whyB(n) }); };
+  /* which comes right before / right after? the right one, the other way, and two steps on one side or the other
+     (so the right one is the middle half the time and the end half the time: MISTAKES 3e) */
+  var pick = function (n, j) { var opts = [n + j, n - j, (n + 2 * j > 20 || Math.random() < 0.5) ? n - 2 * j : n + 2 * j].map(String);   /* never past the 20 stones */
+    return G4.shuf({ kind: 'pick', say: 'Which comes right ' + (j > 0 ? 'after ' : 'before ') + n + '?', show: BG(String(n)), opts: opts, right: 0, n: opts[0], short: (j > 0 ? 'which after ' : 'which before ') + n, why: j > 0 ? whyA(n) : whyB(n) }); };
   /* count on: tap the next 3 */
   var on3 = function (n) { return { kind: 'hchart', mode: 'seq', max: 20, shown: [n], j: 1, need: 3, n: n + 3, line: 'Tap the next 3.', say: 'Start at ' + n + '. Tap the next 3 numbers.', short: 'next 3 from ' + n, why: n + ', <b>' + (n + 1) + ', ' + (n + 2) + ', ' + (n + 3) + '</b>.' }; };
   var I = { a: function () { return path(R(9, 19), 1); }, b: function () { return path(R(11, 20), -1); },
@@ -45,23 +47,23 @@
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     var it = G1M.count(15, 'Warm-up! How many?', '10 and 5 more make <b>15</b>.'); it.cells = 20; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up! What comes after 7?', show: BG('6, 7, ?'), short: 'after 7', why: 'After 7 comes <b>8</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pad', n: 8, max: 2, say: 'Warm-up! What comes right after 7?', show: BG('6, 7, ?'), short: 'after 7', why: 'After 7 comes <b>8</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: after', run: function (sc) {
-    G4.worked(sc, 'What comes <em>after</em> 14?', [PATH(12, 16, 14) + BG('14'), PATH(12, 16, 14, 15) + BG('15'), BG('14, 15')],
-      ['Find 14.', 'One step on: 15.', 'After 14 comes 15.'], 'After: one step on.');
+    G4.worked(sc, 'What comes right <em>after</em> 14?', [PATH(12, 16, 14) + BG('14'), PATH(12, 16, 14, 15) + BG('15'), BG('14, 15')],
+      ['Find 14.', 'One step on: 15.', 'Right after 14 comes 15.'], 'Right after: one step on.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: before', run: function (sc) {
-    G4.worked(sc, 'What comes <em>before</em> 17?', [PATH(15, 19, 17) + BG('17'), PATH(15, 19, 17, 16) + BG('16'), BG('16, 17')],
-      ['Find 17.', 'One step back: 16.', 'Before 17 comes 16.'], 'Before: one step back.');
+    G4.worked(sc, 'What comes right <em>before</em> 17?', [PATH(15, 19, 17) + BG('17'), PATH(15, 19, 17, 16) + BG('16'), BG('16, 17')],
+      ['Find 17.', 'One step back: 16.', 'Right before 17 comes 16.'], 'Right before: one step back.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: after 19', run: function (sc) {
-    G4.worked(sc, 'What comes after <em>19</em>?', [PATH(16, 20, 19) + BG('19'), PATH(16, 20, 19, 20) + BG('20'), BG('<s style="color:#e0452b">10</s>')],
-      ['Find 19.', 'One step on: 20.', 'Not 10! 20 is two full tens.'], 'After 19 comes 20.');
+    G4.worked(sc, 'What comes right after <em>19</em>?', [PATH(16, 20, 19) + BG('19'), PATH(16, 20, 19, 20) + BG('20'), BG('<s style="color:#e0452b">10</s>')],
+      ['Find 19.', 'One step on: 20.', 'Not 10! 20 is two full tens.'], 'Right after 19 comes 20.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['One step on.', false];
     var it = path(16, 1); it.pay = '17!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Before is one step back.', true];
-    PV.ask(sc, { kind: 'who', say: 'What comes before 13? Who\'s right?', show: PATH(11, 15, 13),
+    PV.ask(sc, { kind: 'who', say: 'What comes right before 13? Who\'s right?', show: PATH(11, 15, 13),
       opts: [{ name: 'Dovid', say: 'It is 12.', pic: PIC.dovid }, { name: 'Eli', say: 'It is 14.', pic: PIC.eli }], right: 0,
       why: 'One step back from 13 is <b>12</b>. 14 comes after.', pay: 'Dovid stepped back!' }, 'learn', PV.go);
   } });
@@ -69,7 +71,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count: 10, 11 ...', true]; PV.ask(sc, betw(11), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five steps to the bell */
-  var ORD = [[12, 1, 'Step 1: Shmuli is on 12. Step on!'], [15, -1, 'Step 2: Oops! 15. Step back.'], [16, 1, 'Step 3: Eli is on 16. Step on!'], [18, 1, 'Step 4: 18. Step on!'], [19, 1, 'Step 5: 19. Step on to the bell!']], oi = 0;
+  var ORD = [[12, 1, 'Step 1: Shmuli is on 12. Step on!'], [15, -1, 'Step 2: Shmuli is on 15. Step back.'], [16, 1, 'Step 3: Eli is on 16. Step on!'], [18, 1, 'Step 4: 18. Step on!'], [19, 1, 'Step 5: 19. Step on to the bell!']], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'To the bell', run: function bigRun(sc) {
     var o = ORD[oi], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Five steps to the bell.'); window.__big = { ask: true }; STAGE.item();
     var it = path(o[0], o[1], o[2]); it.pay = (o[0] + o[1]) + '!';
@@ -77,8 +79,8 @@
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Eli wrote this. What went wrong?', show: G4.oopsShow(PIC.eli, 'Eli', '18, 19, 10'),
-      opts: ['After 19 comes 20.', 'Nothing. It is right.', 'After 19 comes 18.'], right: 0, n: '20 not 10',
-      why: '18, 19, <b>20</b>. 10 is way back.', pay: 'After 19 comes 20!' }, 'learn', function () {
+      opts: ['Right after 19 comes 20.', 'Nothing. It is right.', 'Right after 19 comes 18.'], right: 0, n: '20 not 10',
+      why: '18, 19, <b>20</b>. 10 is way back.', pay: 'Right after 19 comes 20!' }, 'learn', function () {
       PV.ask(sc, pad(19, 1), 'learn', PV.go);
     });
   } });

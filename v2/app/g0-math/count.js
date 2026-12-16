@@ -41,7 +41,7 @@
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     var it = G1M.count(14, 'Warm-up! How many?', '10 and 4 more make <b>14</b>.'); it.cells = 20; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 12, max: 2, say: 'Warm-up! What comes after 11?', show: BG('10, 11, ?'), short: 'after 11', why: 'After 11 comes <b>12</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pad', n: 12, max: 2, say: 'Warm-up! What comes right after 11?', show: BG('10, 11, ?'), short: 'after 11', why: 'After 11 comes <b>12</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: a line', run: function (sc) {
     G4.worked(sc, 'Count a <em>line</em>.', [MINI(LINE(6)), MINI(LINE(6)) + BG('1, 2, 3, 4, 5, 6'), BG('6')],
       ['Start at one end.', 'Touch each one. Say a number.', 'The last number is how many: 6.'], 'The last number you say tells how many.');

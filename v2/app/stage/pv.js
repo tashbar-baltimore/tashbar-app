@@ -899,7 +899,15 @@
       $('#dtk').onclick = function () { var bad = false; dp.forEach(function (p, i) { if (PV.line3(dp[(i + dp.length - 1) % dp.length], p, dp[(i + 1) % dp.length])) bad = true; });
         var m = dp.length, cross = false; for (var i = 0; i < m; i++) for (var j = i + 2; j < m; j++) { if (i === 0 && j === m - 1) continue; if (PV.xseg(dp[i], dp[(i + 1) % m], dp[j], dp[(j + 1) % m])) cross = true; }
         if (cross && !bad) { finish(false, m, $('#dtk'), 'The sides cross. Go around the edge. Try again.'); return; }
-        var ok = dp.length === it.n && !bad; finish(ok, dp.length, $('#dtk'), bad && dp.length >= 3 ? 'Three dots in a line make one side. Try again.' : it.why); };
+        var ok = dp.length === it.n && !bad;
+        /* it.shape (g1-math shp, review g1-math-f-2l): 'rect' = 4 corners like the corner of a page; 'sq' = that and 4 sides the same length (a turned square counts) */
+        if (ok && dp.length === 4 && (it.shape === 'rect' || it.shape === 'sq')) {
+          var ed = dp.map(function (p, i) { var q = dp[(i + 1) % 4]; return [q[0] - p[0], q[1] - p[1]]; });
+          var rt = ed.every(function (e, i) { var f = ed[(i + 1) % 4]; return e[0] * f[0] + e[1] * f[1] === 0; });
+          var ln = ed.map(function (e) { return e[0] * e[0] + e[1] * e[1]; });
+          ok = rt && (it.shape === 'rect' || ln.every(function (l) { return l === ln[0]; }));
+        }
+        finish(ok, dp.length, $('#dtk'), bad && dp.length >= 3 ? 'Three dots in a line make one side. Try again.' : it.why); };
       drawD(); return;
     }
     if (it.kind === 'shade') {   /* tap parts to shade them; Check */

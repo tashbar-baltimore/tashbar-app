@@ -147,6 +147,7 @@
     'grammar/g4-7': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.07', does: 'common or proper: which names need a capital' },
     'grammar/g4-9': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.09', does: 'plurals that change, and group words' },
     'grammar/g4-10': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.10', does: 'who owns it: one owner or many' },
+    'grammar/g4-25': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.24', does: 'describing words: find the adjective' },
     /* Grade 3 Math, times and divide facts -> The Sky Bridges (v2/app/games/sky-bridges, levels by rung in its bank.js) */
     'g3-math/div1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.07', does: 'share or make groups' },
     'g3-math/times1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.04', does: 'times 0, 1, 2, 5 and 10' },

@@ -15,7 +15,7 @@
     teen: function () { var b = R(1, 9); return { kind: 'pad', n: 10 + b, max: 2, say: 'How many? Count on from 10.', show: FR(10, b), short: '10 and ' + b, why: teenWhy(10 + b) }; },
     put: function () { var b = R(2, 9); var it = A(10, b, 'Put ' + b + ' more. How many?', teenWhy(10 + b)); it.cue = '10 and ' + b + ' more'; return it; },
     next: function (after) { var x = R(11, 19); if (after == null) after = R(0, 1) === 1; if (!after) x = R(12, 20);
-      return { kind: 'pad', n: after ? x + 1 : x - 1, max: 2, say: after ? 'What comes after ' + x + '?' : 'What comes before ' + x + '?', show: BG(after ? x + ', ?' : '?, ' + x), short: (after ? 'after ' : 'before ') + x,
+      return { kind: 'pad', n: after ? x + 1 : x - 1, max: 2, say: after ? 'What comes right after ' + x + '?' : 'What comes right before ' + x + '?', show: BG(after ? x + ', ?' : '?, ' + x), short: (after ? 'after ' : 'before ') + x,
         why: after ? x + ', <b>' + (x + 1) + '</b>. Count up one.' : '<b>' + (x - 1) + '</b>, ' + x + '. Count back one.' }; },
     /* which number is 10 and b? (the turned-around number is one choice) */
     pick: function () { var b = R(2, 9), n = 10 + b, opts = [String(n), String(b) + '1', String(R(0, 1) ? n + 1 : n - 1)];
@@ -42,7 +42,7 @@
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) { PV.ask(sc, G1M.count(7, 'Warm-up! How many? Count them.'), 'learn', PV.go); } });
   S.push({ id: 'review2', sec: 'warm', label: 'Warm-up', run: function (sc) {
-    PV.ask(sc, { kind: 'pad', n: 10, max: 2, say: 'Warm-up! What comes after 9?', show: BG('8, 9, ?'), short: 'after 9', why: '8, 9, <b>10</b>.' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pad', n: 10, max: 2, say: 'Warm-up! What comes right after 9?', show: BG('8, 9, ?'), short: 'after 9', why: '8, 9, <b>10</b>.' }, 'learn', PV.go);
   } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: past 10', run: function (sc) {
     G4.worked(sc, 'Watch me count <em>past 10</em>.', [FR(10, 3), FR(10, 0, { cells: 20, nums: true }), FR(10, 3, { nums: true }), FR(10, 3, { nums: true }) + BG('13')],
@@ -64,7 +64,7 @@
       why: 'A full frame is 10, and 6 more: <b>16</b>. Dovid counted only the blue.', pay: 'Eli counted them all!' }, 'learn', PV.go);
   } });
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count up one.', true];
-    PV.ask(sc, { kind: 'pad', n: 18, max: 2, say: 'What comes after 17?', show: BG('16, 17, ?'), short: 'after 17', why: '16, 17, <b>18</b>.' }, 'learn', PV.go); } });
+    PV.ask(sc, { kind: 'pad', n: 18, max: 2, say: 'What comes right after 17?', show: BG('16, 17, ?'), short: 'after 17', why: '16, 17, <b>18</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Two full frames.', true];
     PV.ask(sc, G1M.count(20, 'The chain is done! How many links?', teenWhy(20)), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
@@ -92,7 +92,7 @@
     G4.mixed(sc, [
       A(a, R(1, 10 - a)),
       G1M.take(t, R(1, t - 1)),
-      { kind: 'pad', n: 9, max: 2, say: 'What comes before 10?', show: BG('?, 10'), why: '<b>9</b>, 10. 9 comes before 10.' },
+      { kind: 'pad', n: 9, max: 2, say: 'What comes right before 10?', show: BG('?, 10'), why: '<b>9</b>, 10. 9 comes before 10.' },
       I.cnt()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
