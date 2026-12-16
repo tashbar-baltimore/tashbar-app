@@ -1151,13 +1151,13 @@ function enterWing(a) {
  adult = a; boy = null; document.body.classList.add('adult'); $('#signin-ui').hidden = true; $('#home').hidden = false; $('#money').hidden = true;
  $('#hi').textContent = hello(); $('#who').textContent = String(a.name || '').trim().split(/\s+/)[0] || 'Welcome';
  const w = WINGS[a.kind]; $('.halls').innerHTML = `<div class="tag wingtag" data-door="@wing"><button type="button" class="doorway" data-wing aria-label="Enter ${esc(w.name)}"><span class="dglow"></span><span class="dplaque">Enter<span class="dname"> ${esc(w.name)}</span></span></button></div>`;
- if (road) { road.wing(a.kind); if (road.mode === 'gate') road.enter(); else road.arrive(); }
+ if (road) { road.wing(a.kind, () => goWing()); if (road.mode === 'gate') road.enter(); else road.arrive(); }   /* he walks up, the door opens and he goes straight in (HoS 2026-12-16); back Home, the door waits with its ENTER plaque */
 }
 function goWing() {
  if (busy || !adult) return; const w = WINGS[adult.kind];
  const open = () => { busy = false; closePage(); const p = document.createElement('section'); p.className = 'page'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', w.name); openRoom(w, p); };
  if (!road || matchMedia('(prefers-reduced-motion: reduce)').matches) { open(); return; }
- busy = true; setTimeout(() => { if (busy) open(); }, 6000); road.enterWing(open);
+ busy = true; setTimeout(() => { if (busy) open(); }, 9000); road.enterWing(open);
 }
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-wing]')) goWing(); });
 
