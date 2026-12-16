@@ -44,3 +44,7 @@ The newest 1.0 Switch Yard was never merged to main. It lives on branch `claude/
 
 ## Open
 - HOS QUESTION: none.
+
+
+## Review 2 (SW-1-FIX, by 2G2): Needs work, fixed 2026-12-16
+Golden cars + express (q1), golden cars + siding (q2); Reb Yona and the boy moved clear at 1366; end card line shortened; test checks golden cars. Next: ask re-review SW-1-FIX2 in LANES.md; art still waits on GAME-E3-2 being sent.

@@ -62,11 +62,12 @@ module.exports = async function (browser) {
   }
   /* plays cars with real taps; miss: the car numbers (0 = first) he gets wrong on purpose. Stops at the end card or after max cars. */
   async function play(f, tag, miss, max) {
-    let k = 0, missed = 0, small = '', wide = false, again = 0, sawWhy = false; const firstRight = [];
+    let k = 0, missed = 0, small = '', wide = false, again = 0, sawWhy = false, golds = 0; const firstRight = [];
     for (; k < max; k++) {
       await f.waitForFunction(() => { const s = window.__sw.state(); return !s.lv || s.armed; }, null, { timeout: 90000 });
       const s = await f.evaluate(() => window.__sw.state()); if (!s.lv) break;
       if (s.cur.again) again++;
+      if (await f.evaluate(() => /Golden car/.test((document.querySelector('.sw-tag') || {}).textContent || ''))) golds++;
       const a = B.judge(s.cur.lv, s.cur.i, '').right, it = B.item(s.cur.lv, s.cur.i);
       const m = !s.cur.again && miss.indexOf(k) >= 0, pick = m ? it.levers.find(v => v !== a) : a;
       small = small || await f.evaluate(() => { const b = [...document.querySelectorAll('.sw-lv')].find(b => b.getBoundingClientRect().height < 63.5); return b ? Math.round(b.getBoundingClientRect().height) + 'px' : ''; });
@@ -83,18 +84,19 @@ module.exports = async function (browser) {
     if (missed && !sawWhy) out.fails.push('Switch Yard ' + tag + ': no WHY card after a miss');
     if (missed && !again) out.fails.push('Switch Yard ' + tag + ': a missed car did not come back');
     if (firstRight.some(x => !x)) out.fails.push('Switch Yard ' + tag + ': pay wrong (a first-try right car unpaid, or a car that came back paid)');
-    return { cars: k, missed };
+    return { cars: k, missed, golds };
   }
   try {   /* 1366x768: from a lesson, a whole line to the end card, then back to the lesson */
     const { ctx, pg, f, errs } = await open(1366, 768, 'http://v2.test/games/switch-yard/index.html?skill=GRAM.L02.01&from=lesson', true);
     await f.waitForSelector('#go'); const t = await f.textContent('.sw-intro h1'); await f.click('#go');
     const r = await play(f, '1366 S1', [1, 5], 40);
-    await f.waitForSelector('.sw-end #go', { timeout: 60000 }); const gold = await f.textContent('.sw-end #go'), stars = await f.$$eval('.st-stars span.on', x => x.length);
+    await f.waitForSelector('.sw-end #go', { timeout: 60000 }); const res = await f.textContent('.sw-end .sw-res'), gold = await f.textContent('.sw-end #go'), stars = await f.$$eval('.st-stars span.on', x => x.length);
     await f.click('.sw-end #go'); await pg.waitForTimeout(300); const got = await pg.evaluate(() => window.got);
     if (errs.length) out.fails.push('Switch Yard 1366: page errors: ' + errs.slice(0, 3).join(' | '));
+    else if (!r.golds || !/golden cars: \d+ of \d+/.test(res)) out.fails.push('Switch Yard 1366: the Level 2 line has no golden car twist (' + r.golds + ' seen; end card "' + res + '")');
     else if (!/Sentence or Fragment/.test(t)) out.fails.push('Switch Yard 1366: ?skill=GRAM.L02.01 opened "' + t + '"');
     else if (!/Back to the lesson/.test(gold) || got.indexOf('half-done') < 0) out.fails.push('Switch Yard 1366: the end card does not take him back to the lesson (' + gold + ', ' + JSON.stringify(got) + ')');
-    else out.oks.push('Switch Yard 1366x768: from the lesson (GRAM.L02.01) ' + r.cars + ' cars with ' + r.missed + ' misses to the end card (' + stars + ' stars), back to the lesson');
+    else out.oks.push('Switch Yard 1366x768: from the lesson (GRAM.L02.01) ' + r.cars + ' cars with ' + r.missed + ' misses and ' + r.golds + ' golden cars to the end card (' + stars + ' stars), back to the lesson');
     await ctx.close();
   } catch (e) { out.fails.push('Switch Yard 1366: ' + String(e).slice(0, 200)); }
   for (const lv of ['S5', 'E10', 'J3']) {
