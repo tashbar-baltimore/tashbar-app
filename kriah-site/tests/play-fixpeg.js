@@ -21,7 +21,7 @@ for(const vp of [{width:1366,height:768},{width:390,height:844}]){const p=await 
    if(await p.$('#fixdone')){ await p.click('#fixdone'); continue; }
    if(!await p.$('[data-a]')){ if(await p.$('.reward')) break; await p.waitForTimeout(150); continue; }
    const it=await p.evaluate(()=>{ const t=document.querySelector('.kid .big'); if(!t) return null; const K=window.__kriah.K, x=K.BANK.find(i=>i.show===t.textContent.trim()); return x&&{step:x.step,parts:x.parts,neks:x.neks}; });
-   if(it&&it.step==='beat'&&!beat&&await p.$('[data-a=BLEND]')){ await p.click('[data-a=BLEND]'); await p.waitForSelector('#fixdone');
+   if(it&&it.step==='beat'&&!['א','ע'].includes(it.parts[0])&&!beat&&await p.$('[data-a=BLEND]')){ await p.click('[data-a=BLEND]'); await p.waitForSelector('#fixdone');
      const n=await p.$$eval('.fix .pegrow .pegcard',x=>x.length); ok(n===2, vp.width+': a slip on a beat shows 2 memory pictures (letter, nekudah), got '+n);
      ok(/Slide them together/.test(await p.textContent('.fixsteps')), vp.width+': then "slide them together"');
      await p.screenshot({path:out+'/fixpeg-beat-'+vp.width+'.png'}); beat=true; continue; }
