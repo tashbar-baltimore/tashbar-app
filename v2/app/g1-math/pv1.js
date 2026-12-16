@@ -18,7 +18,7 @@
     worth: function () { var p = two(); return worth(p[0], p[1], R(0, 1) === 1, false); },
     place: function () { var p = two(), n = p[0] * 10 + p[1], tens = R(0, 1) === 1;
       var d = tens ? p[0] : p[1], v = tens ? d * 10 : d;
-      return G4.shuf({ kind: 'pick', say: 'What is the underlined digit worth?', show: BG(u(n, tens)), opts: [String(v), String(tens ? d : d * 10), String(n)], right: 0, n: String(v), short: 'place in ' + n,
+      return G4.shuf({ kind: 'pick', say: 'What is the underlined digit worth?', show: BG(u(n, tens)), opts: [String(v), String(tens ? d : d * 10), String(tens ? (d + 1) * 10 : d + 1)], right: 0, n: String(v), short: 'place in ' + n,
         why: 'The first digit is the tens. The last is the ones. Here the ' + d + ' is ' + (tens ? d + ' tens' : d + ' ones') + ': <b>' + v + '</b>.' }); },
     /* which number has a d worth d tens? (d in the ones place is the choice he mixes up) */
     which: function () { var d = R(2, 9), x = R(1, 9), y = R(1, 9); if (x === d) x = d === 9 ? 1 : d + 1; if (y === d || y === x) y = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(function (k) { return k !== d && k !== x; })[0];
