@@ -29,7 +29,7 @@ GRU({
     pic: '/pics/core-c45-b5-cover.webp', alt: 'A lighthouse on iron legs in a stormy bay at night',
     pair: [{ text: 'The night <b>was</b> stormy.' }, { text: 'The waves <b>were</b> crashing.' }], point: '<b>Was</b> links the night to stormy. <b>Were</b> helps crashing.',
     lines: ['The night <b>was</b> stormy.', 'The waves <b>were</b> crashing.', 'Today: verbs that <b>link</b>.'] },
-  hookb: P('What does was do here?', '<b>The night was stormy.</b>', ['It is an action.', 'It helps an -ing verb.', 'It links night to stormy.'], 2, 'No action and no -ing verb: <b>was</b> links the night to <b>stormy</b>.', { keep: true, pay: 'It links!' }),
+  hookb: P('What does was do here?', '<b>The night was stormy.</b>', ['It is an action you can see.', 'It helps an -ing verb.', 'It links night to stormy.'], 2, 'No action and no -ing verb: <b>was</b> links the night to <b>stormy</b>.', { keep: true, pay: 'It links!' }),
   warm: [
     T('The boys were watching the light.', ['were', 'watching'], 'Tap every word of the verb.', 'The verb: <b>were watching</b>.'),
     P('Which verb fits?', '<b>Yesterday, Cody ___ a fish.</b>', ['catches', 'caught', 'will catch'], 1, 'Yesterday: the past. Catch becomes <b>caught</b>.')
