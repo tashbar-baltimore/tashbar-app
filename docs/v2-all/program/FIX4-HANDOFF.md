@@ -36,3 +36,10 @@ FIX4-A waits on its re-review. While it waits: review the oldest open batch not 
 - art/pics 512 px webp (31-46 KB), originals PNG; catalog rows filled; art.js check 0 fails.
 - The gallery reading stage (docs/v2-gallery/reading-stage/stage) now takes `guide.moods` (ok: cheer, no: oops, think: on the "Watch my magnifying glass" screen); stage.json points every grade guide and T-0003/T-0006 at the new set. Its T-lessons live on the review-room branch, so it was not played here; the script passes node --check.
 - Still in the inbox and in no one's hands: UP-1 (3), EXTRAS-WOOD (10), MIDBAR-DASH-9 (13, game paused), GAME-E5-2 (8, the Yard: seat 2G is active, left to it).
+
+## FIX4-A PASSED (3G, fix4-a-3g.json), 23:35 UTC
+- Audit 262 of 267; next, tens, shp, ws9b meet every rule. CHANGES lines written. The small note (21 as a decoy) was already fixed (never past the 20 stones).
+- Open review findings left: grammar/g3-14 (3L2, active). Nothing else in audit.json fails on a review.
+
+## Exact next step
+FIX4 has no quiet builder's findings left. Take the next open item of PROMPT-V5 section 2 (check each seat's last push), or bring in UP-1 / EXTRAS-WOOD pictures for their seats when one is named.
