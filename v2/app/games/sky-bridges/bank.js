@@ -102,16 +102,16 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   /* her order: times 4 before times 3 (same ids, so the rung and the lesson join stay) */
   var m4 = BY.M4.items; BY.M4.items = BY.M5.items; BY.M5.items = m4; BY.M4.name = 'Times 4'; BY.M5.name = 'Times 3';
   /* her Book 7: divide by 1 as well */
-  BY.D1.name = 'Divide by 1, 2, 5 and 10';
+  BY.D1.name = 'Divide by 1, 2, 5 and 10'; BY.D1.skill = 'MATH.OPS.L04.12';   /* the skill codes are the Math map's (program.json) */
   BY.D1.items = function () { var o = []; [1, 2, 5, 10].forEach(function (b) { range(1, 10).forEach(function (q) { o.push([b * q, b]); }); }); return o; };
   L.unshift({ id: 'C1', ch: 'c1', op: '±', skill: 'MATH.OPS.L02.03', name: 'Count on and back',
     items: function () { var o = []; range(4, 12).forEach(function (a) { range(1, 3).forEach(function (b) { o.push([a, b, '+']); }); }); range(5, 15).forEach(function (a) { range(1, 3).forEach(function (b) { o.push([a, b, '-']); }); }); return o; } });
-  after('M3', { id: 'MQ', ch: 'c3', op: '×', skill: 'MATH.OPS.L04.10', name: 'Square facts', items: function () { return range(1, 10).map(function (a) { return [a, a]; }); } });
-  after('D1', { id: 'D9', ch: 'c6', op: '÷', skill: 'MATH.OPS.L04.02', name: 'Divide by 9', items: function () { return range(1, 10).map(function (q) { return [9 * q, 9]; }); } });
+  after('M3', { id: 'MQ', ch: 'c3', op: '×', skill: 'MATH.OPS.L04.11', name: 'Square facts', items: function () { return range(1, 10).map(function (a) { return [a, a]; }); } });
+  after('D1', { id: 'D9', ch: 'c6', op: '÷', skill: 'MATH.OPS.L04.13', name: 'Divide by 9', items: function () { return range(1, 10).map(function (q) { return [9 * q, 9]; }); } });
   /* times tens: each plank of the beam is a ten (the page gets unit 10) */
   after('D2', { id: 'MT', ch: 'c6', op: '×', skill: 'MATH.OPS.L04.08', name: 'Times tens', unit: 10, items: function () { var o = []; range(2, 9).forEach(function (a) { range(1, 9).forEach(function (b) { o.push([a, b * 10]); }); }); return both(o); } });
   /* Grade 4: the facts through 12 (her Book 7 asks for 11) */
-  var G4 = 'MATH.OPS.L05.06';
+  var G4 = 'MATH.OPS.L05.12';
   L.push({ id: 'M11', ch: 'c7', op: '×', skill: G4, name: 'Times 11', items: function () { return upTo12(11); } },
     { id: 'M12', ch: 'c7', op: '×', skill: G4, name: 'Times 12', items: function () { return upTo12(12); } },
     { id: 'MZ', ch: 'c7', op: '×', skill: G4, name: 'Every fact to 12 × 12', items: function () { var o = []; range(2, 12).forEach(function (a) { range(2, 12).forEach(function (b) { o.push([a, b]); }); }); return o; } },
@@ -121,7 +121,7 @@ var GC_GAMES = typeof GC_GAMES === 'object' && GC_GAMES ? GC_GAMES : {};
   var SAME = { C1: 'FX', MQ: 'M1', MT: 'M1', M11: 'M1', M12: 'M1', MZ: 'M1', D9: 'D1', DZ: 'D1' }, ans = sky.answer, duel = sky.duel;
   sky.answer = function (lv, d) { return ans(SAME[lv] || lv, d); };
   sky.duel = function (lv, d) { return duel(SAME[lv] || lv, d); };
-  sky.masters['MATH.OPS.L04.05'] = ['M4', 'M5', 'M6']; sky.masters['MATH.OPS.L04.10'] = ['MQ']; sky.masters['MATH.OPS.L04.08'] = ['MT']; sky.masters[G4] = ['M11', 'M12', 'MZ', 'DZ'];
+  sky.masters['MATH.OPS.L04.05'] = ['M4', 'M5', 'M6']; sky.masters['MATH.OPS.L04.11'] = ['MQ']; sky.masters['MATH.OPS.L04.12'] = ['D1']; sky.masters['MATH.OPS.L04.13'] = ['D9']; sky.masters['MATH.OPS.L04.08'] = ['MT']; sky.masters[G4] = ['M11', 'M12', 'MZ', 'DZ'];
 })();
 var G = GC_GAMES.sky, BY = {}, ITEMS = {};
 G.levels.forEach(function (l, i) { l.n = i; BY[l.id] = l; });
