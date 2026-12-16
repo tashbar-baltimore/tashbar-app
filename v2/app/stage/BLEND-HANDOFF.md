@@ -22,7 +22,10 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 - Reviewed GRAM-G4-B (3L3's g4-6..g4-10; `docs/v2-gallery/reviews/grammar-g4-b.json`): 0 wrong answers, 10 OK; g4-7 false rule, g4-9 decoy, g4-8 ch rule sent back.
 - Stage (3L3's open note): a word he taps in a text (`findall` + `inline`) is now highlighted (yellow, gold underline), not struck out, because most grammar taps are "tap the subject / the nouns / the words that need a capital". The strike stays when he marks mistakes: `it.mark: 'fix'`, or with no `mark` an ask that says "wrong" or "mistake" (Word Study's "Tap each word he spelled wrong", grammar's "Tap the 2 words written wrong"). `it.mark: 'pick'` forces the highlight. Files: `stage/pv.js` (findall), `stage/pv.css` (.fainw.on, .fainl.fix).
 
+- Reviewed L1-MATH-B (2L0's g1-math tens3, tens4, addt, dbl, pv1; `docs/v2-gallery/reviews/g1-math-b-blend.json`): 0 wrong answers; addt pick() always the middle (3e) sent back.
+
 ## Next (exact)
+0. BLEND-2 is with REV4 (queue row). When it comes back: fix every point, then re-run `node v2/tests/half.js`.
 1. DONE 2026-12-16: Snowline posts half-done; `back: false` removed; g2-words ws1-15 open Snowline.
 2. When 2L fills `game`/`code` in program.json for the 19 math lessons: run `mk.py` (plan.js) and `node v2/tests/half.js`.
 3. When a game adds a level whose lesson is built: add the line to `HALF.map` (the test fails until it is there).
