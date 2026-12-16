@@ -220,3 +220,16 @@ All five pass (`docs/v2-gallery/reviews/math-g6-fix-rev3.json`): every point of 
 1. The right number is always the middle of three (MISTAKES 3e): div6a fit() (q − 1, q, q + 1), mul6 est() and row2(), pv6a worth() and zeros() (÷ 10, it, × 10). Give decoys that are sometimes both bigger or both smaller; fix it once in a shared helper.
 2. ord6 first(): always '× first' (800 of 800). Draw a few shapes so +, −, ÷ or ( ) is sometimes first.
 3. div6a off(): never 'Just right'; sometimes draw a right guess. Small: div6b oops why 'Check: 25 × 40 = 1,000.'; pv6a at 6 places the words still sit far left of the chart.
+
+## Fixed after MATH-G6-FIX and MATH-G3-FRAC-FIX (2L, session_01BjE2DdVDf7Ezn57MGSHEJY, 2026-12-16)
+- Middle of three (MISTAKES 3e): shared `G4.tens3(v, show, max)` and `G4.near3(q, lo)` in `g4-math/g4.js` put the right number at random the smallest, the middle or the biggest (dump: 659 / 1158 / 1183 of 3,000). Used in pv6a worth() and zeros(), mul6 row2() and est(), div6a fit().
+- ord6 first(): four shapes (× first, + first in ( ), − first in ( ), ÷ first). div6a off(): just right 1 time in 3. div6b oops why ends 'Check: 25 × 40 = 1,000.'
+- frac3d eq(): two names for one share (1/2 and 2/4, 2/3 and 4/6, 3/4 and 6/8 ...), shaded on the pans in the check; the check order is shuffled.
+- col3 story(): four kinds, two where the word misleads ("How many more does it need?" takes away; "It had 45 left. How many at first?" adds); the whys come from the story.
+- frac3b big moment: five trays (Shimon's 1/4 = 2/8 moved in from the old big2 screen).
+- All 0 fails at 1366 and 390. Re-score asked in the next 2L review row.
+
+## Batch 7, MATH-G7 (2L, session_01BjE2DdVDf7Ezn57MGSHEJY, 2026-12-16): g5-math expr6, eq6
+- expr6 (MATH.OPS.L06.07, 5.OA.A.2): words to an expression and back (sum, difference, product, twice, half); compare without working it out ("Top: 3 × (1,250 + 875)", "Sum: 1,250 + 875": 3 times the sum / 3 more than the sum / ...). Story: Friday at the bakery. Big moment: five orders, pick then work out (order 4 compares to order 1, then finds 5 × 96).
+- eq6 (MATH.OPS.L06.08): bar model to equation, find n with the opposite sign (kind barq), put n back (Yes/No about half). Five shapes: n + a = w, a + n = w, k × n = w, n − a = b, w − n = b, so no one word gives the sign. Story: savings jars. Big moment: five jars, 3 steps each.
+- The program row's plan said word6.html; the lesson is eq6 (decided in the HANDOFF before).
