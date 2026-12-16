@@ -309,6 +309,8 @@ body.flat #home .doors{position:fixed;inset:96px 16px 16px;overflow-y:auto;displ
 .cpad button{height:58px;border:0;border-radius:12px;cursor:pointer;font:900 24px/1 var(--sans);color:#222;background:linear-gradient(180deg,#FFFFFF,#DCE0E5);box-shadow:0 4px 0 #8C939C,0 6px 10px rgba(0,0,0,.35)}
 .cpad button:active{transform:translateY(4px);box-shadow:none}.cpad .cok{color:#fff;background:linear-gradient(180deg,#4CCB6E,#23963F);box-shadow:0 4px 0 #17652A}.cpad .cclr{font-size:15px;color:#8A2A00}
 .cpinbox{display:block;margin:0 auto;width:220px;text-align:center;font:900 30px/1 ui-monospace,Menlo,monospace;letter-spacing:.5em;padding:10px;border:0;border-radius:10px;background:#0E1A12;color:#7CFF9A;box-shadow:inset 0 2px 8px rgba(0,0,0,.8)}
+.cwait{margin-left:6px;padding:1px 7px;border-radius:9px;background:#C8341C;color:#fff;font:700 10px/1.6 system-ui,sans-serif;letter-spacing:.02em}
+.cpick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;justify-content:center;margin:0 auto 12px;max-width:520px;padding:10px 14px;border-radius:12px;background:#FFF6DC;border:2px dashed #C8962E;text-align:left}.cpick b{font:700 15px/1.2 Georgia,serif;color:#5A3A10}.cpick span{flex:1 1 180px;font:600 13px/1.3 system-ui,sans-serif;color:#4A3A22}
 .crail{position:relative;display:flex;gap:14px;overflow-x:auto;padding:26px 6px 14px;margin:6px 0}
 .crail::before{content:"";position:absolute;left:0;right:0;top:8px;height:12px;border-radius:6px;background:linear-gradient(180deg,#F2F4F6,#9AA1AB 60%,#6B727C);box-shadow:0 3px 6px rgba(0,0,0,.3)}
 .cslip{position:relative;flex:0 0 190px;padding:16px 12px 12px;background:#FFFEF7;color:#2A2A2A;font:600 14px/1.35 ui-monospace,Menlo,Consolas,monospace;box-shadow:0 8px 14px rgba(0,0,0,.25);transform:rotate(-1deg)}
@@ -684,16 +686,19 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
  const cartList = () => Object.keys(K.cart).filter(id => K.cart[id] > 0).map(id => ({id, qty:K.cart[id]}));
  const itemOf = id => (K.boot.menu || []).find(m => m.id === id) || {name:id, price:0};
  const total = () => cartList().reduce((s, c) => s + itemOf(c.id).price * c.qty, 0);
- const tabs = () => `<div class="tchips" style="margin:6px 0 4px">${(crew ? [['sell', 'Register'], ['orders', 'Order slips']] : [['today', 'Today'], ['menu', 'Menu']]).map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${K.tab === k}">${n}</button>`).join('')}</div>`;
+ const tabs = () => `<div class="tchips" style="margin:6px 0 4px">${(crew ? [['sell', 'Register'], ['orders', 'Order slips' + (K.orders && K.orders.open.length ? ' (' + K.orders.open.length + ')' : '')]] : [['today', 'Today'], ['menu', 'Menu']]).map(([k, n]) => `<button type="button" data-tab="${k}" aria-pressed="${K.tab === k}">${n}</button>`).join('')}</div>`;
+ const waiting = sid => K.orders ? K.orders.open.filter(o => o.sid === sid) : [];
+ const slipText = o => (o.items || []).map(i => (i.name || itemOf(i.id).name) + (i.qty > 1 ? ' x' + i.qty : '')).join(', ') + ' · ' + usd(o.est) + (o.paid ? ' paid' : '');
  function sellView() {
   if (K.done) return `<div class="cpos"><div class="cpos-disp"><span>Paid</span><span class="cdim">${esc(K.done.name)}</span><b>${usd(K.done.total)}</b></div></div>
-   ${cnReceipt({title:'Sale to ' + K.done.name, lines:K.done.lines, total:K.done.total, cash:K.done.total + K.done.after, print:true, foot:'<span class="cstamp">PAID</span><br>Thank you!'})}
-   <div class="tgo" style="justify-content:center"><button type="button" class="gold" data-next>Next customer</button></div>`;
+   <div class="tgo" style="justify-content:center"><button type="button" class="gold" data-next>Next customer</button></div>
+   ${cnReceipt({title:'Sale to ' + K.done.name, lines:K.done.lines, total:K.done.total, cash:K.done.total + K.done.after, print:true, foot:'<span class="cstamp">PAID</span><br>Thank you!'})}`;
   if (!K.boy) { const q = K.q.toLowerCase(), list = (K.boot.boys || []).filter(b => b.name.toLowerCase().includes(q)).slice(0, 30);
-   return `<div class="cpos"><div class="cpos-disp"><span>Next customer, please</span></div><div class="cpos-in"><h3 style="margin-top:0">Who is buying?</h3><input type="search" id="cq" placeholder="Type his name" aria-label="Type his name" value="${esc(K.q)}">
-    <div class="tpick tchips">${list.map(b => `<button type="button" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}</button>`).join('') || '<span class="tnone">No boy by that name.</span>'}</div></div></div>`; }
+   return `<div class="cpos"><div class="cpos-disp"><span>${K.handed ? esc(K.handed) : 'Next customer, please'}</span></div><div class="cpos-in"><h3 style="margin-top:0">Who is buying?</h3><input type="search" id="cq" placeholder="Type his name" aria-label="Type his name" value="${esc(K.q)}">
+    <div class="tpick tchips">${list.map(b => `<button type="button" data-boy="${esc(b.id)}"><span class="tmed">${esc(initials(b.name))}</span>${esc(b.name)}${waiting(b.id).length ? '<span class="cwait">order waiting</span>' : ''}</button>`).join('') || '<span class="tnone">No boy by that name.</span>'}</div></div></div>`; }
   if (!K.ticket) return `<div class="cpos"><div class="cpos-disp"><span>${esc(K.boy.name)}</span><span class="cdim">enter your code</span></div><div class="cpos-in" style="text-align:center">
-   <p class="tlead" style="margin:0 0 10px">${esc(K.boy.name)} types his own code on the pad. Look away!</p>
+   ${waiting(K.boy.id).map(o => `<div class="cpick"><b>His order is waiting</b><span>${esc(slipText(o))}</span><button type="button" class="gold" data-give="${esc(o.id)}" data-here>Hand it over</button></div>`).join('')}
+   <p class="tlead" style="margin:0 0 10px">${waiting(K.boy.id).length ? 'Buying more? ' : ''}${esc(K.boy.name)} types his own code on the pad. Look away!</p>
    <input class="cpinbox" id="ccode" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="His code">
    <div class="cpad">${[1,2,3,4,5,6,7,8,9].map(n => `<button type="button" data-pin="${n}">${n}</button>`).join('')}<button type="button" class="cclr" data-pin="clr">Clear</button><button type="button" data-pin="0">0</button><button type="button" class="cok" data-check aria-label="OK">OK</button></div>
    <div class="tgo" style="justify-content:center;margin-top:8px"><button type="button" class="quiet" data-cancel>Back</button><span class="tmsg" aria-live="polite"></span></div></div></div>`;
@@ -731,10 +736,10 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
   if (!K.tok) { body.innerHTML = `<h3>Canteen code</h3><p class="tlead">Type the canteen code once. This computer stays signed in for the day.</p>
    <input class="tin" id="ckey" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Canteen code" style="max-width:220px;font-size:26px;letter-spacing:.4em">
    <div class="tgo"><button type="button" class="gold" data-key>Open the counter</button><span class="tmsg" aria-live="polite"></span></div>`; t.querySelector('#ckey').focus(); return; }
-  if (!K.boot) { body.innerHTML = '<p class="tnone">Opening the counter...</p>'; try { K.boot = await kapi('cnKioskBoot', K.tok); } catch (e) { sessionStorage.removeItem('tl2-cn'); K.tok = ''; return render(); } }
+  if (!K.boot) { body.innerHTML = '<p class="tnone">Opening the counter...</p>'; try { K.boot = await kapi('cnKioskBoot', K.tok); K.orders = await kapi('cnKioskOrders', K.tok).catch(() => null); } catch (e) { sessionStorage.removeItem('tl2-cn'); K.tok = ''; return render(); } }
   if (!K.rep && K.tab === 'today') { [K.rep, K.last] = await Promise.all([kapi('cnKioskReport', K.tok, ''), kapi('cnKioskLastSale', K.tok)]); }
   body.innerHTML = tabs() + (K.tab === 'sell' ? sellView() : K.tab === 'orders' ? ordersView() : K.tab === 'today' ? todayView() : menuView());
-  const q = t.querySelector('#cq'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); q.addEventListener('input', () => { K.q = q.value; render(); }); }
+  const q = t.querySelector('#cq'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); q.addEventListener('input', () => { K.q = q.value; render(); }); q.addEventListener('keydown', e => { const one = t.querySelectorAll('[data-boy]'); if (e.key === 'Enter' && one.length === 1) one[0].click(); }); }
   const c = t.querySelector('#ccode'); if (c) { c.focus(); c.addEventListener('keydown', e => { if (e.key === 'Enter') t.querySelector('[data-check]').click(); }); }
  }
  body.addEventListener('input', e => { if (K.edit && e.target.dataset.m) K.edit[e.target.dataset.m] = e.target.value; });
@@ -745,10 +750,11 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
    if ('key' in d) { const r = await kapi('cnKioskSignIn', t.querySelector('#ckey').value); if (!r || !r.ok) { msg(r && r.wait ? 'Too many tries. Wait 10 minutes.' : 'That is not a canteen code.'); return; } K.tok = r.token; sessionStorage.setItem('tl2-cn', r.token); }
    else if (d.tab) { K.tab = d.tab; K.edit = null;
     if (d.tab === 'orders') { K.orders = null; render(); K.orders = await kapi('cnKioskOrders', K.tok); }
+    if (d.tab === 'sell') K.orders = await kapi('cnKioskOrders', K.tok).catch(() => K.orders);
     if (d.tab === 'today') { K.rep = null; render(); [K.rep, K.last] = await Promise.all([kapi('cnKioskReport', K.tok, ''), kapi('cnKioskLastSale', K.tok)]); }
     if (d.tab === 'menu') { K.menu = null; render(); K.menu = await kapi('cnMenuList', K.tok); } }
    else if (d.pin) { const c = t.querySelector('#ccode'); if (d.pin === 'clr') c.value = ''; else if (c.value.length < 8) c.value += d.pin; return; }
-   else if (d.boy) { K.boy = (K.boot.boys || []).find(x => x.id === d.boy); K.ticket = ''; K.cart = {}; }
+   else if (d.boy) { K.handed = ''; K.boy = (K.boot.boys || []).find(x => x.id === d.boy); K.ticket = ''; K.cart = {}; }
    else if ('check' in d) { const r = await kapi('cnKioskCheckBoy', K.tok, K.boy.id, t.querySelector('#ccode').value); if (!r || !r.ok) { msg(r && r.wait ? 'Too many tries. Wait 10 minutes.' : 'That code is not right. Try again.'); t.querySelector('#ccode').value = ''; return; } K.ticket = r.ticket; K.boy.balance = r.balance; }
    else if ('cancel' in d) { K.boy = null; K.ticket = ''; K.cart = {}; K.q = ''; }
    else if (d.add) K.cart[d.add] = (K.cart[d.add] || 0) + 1;
@@ -756,8 +762,9 @@ TOOLS.counter = async (mode = 'crew', cashier = '') => {
    else if ('buy' in d) { b.disabled = true; msg('Selling...'); const r = await kapi('cnKioskBuy', K.tok, K.ticket, cartList(), cashier, 'v2' + Date.now() + Math.random().toString(36).slice(2, 8));
     if (!r.ok) { render(); msg(r.short ? 'Not enough money: he has ' + usd(r.before) + '.' : 'That did not work. Try again.'); return; }
     K.done = {name:K.boy.name, total:r.total, after:r.after, items:r.items, lines:cartList().map(c => ({id:c.id, qty:c.qty, name:itemOf(c.id).name, price:itemOf(c.id).price}))}; K.boot = await kapi('cnKioskBoot', K.tok); }
-   else if ('next' in d) { K.done = null; K.boy = null; K.ticket = ''; K.cart = {}; K.q = ''; }
-   else if (d.give) { const r = await kapi('cnKioskOrderSet', K.tok, d.give, 'done', '', cashier); K.orders = r.orders || await kapi('cnKioskOrders', K.tok); }
+   else if ('next' in d) { K.handed = ''; K.done = null; K.boy = null; K.ticket = ''; K.cart = {}; K.q = ''; }
+   else if (d.give) { const r = await kapi('cnKioskOrderSet', K.tok, d.give, 'done', '', cashier); K.orders = r.orders || await kapi('cnKioskOrders', K.tok);
+    if ('here' in d) { K.handed = 'Handed over to ' + K.boy.name; K.boy = null; K.ticket = ''; K.cart = {}; K.q = ''; } }
    else if (d.nocan) { const why = prompt("Why can't the canteen make it? (He gets his money back.)", 'Sold out'); if (why === null) return; const r = await kapi('cnKioskOrderSet', K.tok, d.nocan, 'cancelled', why, ''); K.orders = r.orders || await kapi('cnKioskOrders', K.tok); }
    else if (d.void) { const why = prompt('Why undo this sale? (He gets his money back.)', ''); if (!why) return; await kapi('cnKioskVoid', K.tok, d.void, why); [K.rep, K.last] = await Promise.all([kapi('cnKioskReport', K.tok, ''), kapi('cnKioskLastSale', K.tok)]); }
    else if (d.med) K.edit = {...K.menu.find(m => m.id === d.med)};
