@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""THE RULES CHECK for every 2.0 lesson on the shared stage (HoS 2026-12-16: "I want work done right the first time").
+Counts each lesson against docs/v2-gallery/STANDARD.md and docs/LESSON-STAGE.md from the lesson as it really plays, then looks
+for its independent review. Writes docs/v2-all/program/audit.json; mk.py shows it on the Core Program page as MEETS THE RULES or FAILS.
+Run (about 15 s a lesson):
+  STDAUDIT=/tmp/aud.json STDAUDIT_FAST=1 G2ONLY=<pages, or leave out for all> node <runner> v2/tests/g2-math-pv.js
+  python3 docs/v2-all/program/audit.py /tmp/aud.json
+(the runner: tests/run.js style, a script that launches chromium and calls the test with the browser.)"""
+import json, os, re, sys, glob
+R = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(R, '..', '..', '..'))
+OUT = os.path.join(R, 'audit.json')
+old = json.load(open(OUT)) if os.path.exists(OUT) else {}
+aud = json.load(open(sys.argv[1]))
+
+def grade(page):
+    m = re.match(r'g(\d)-', page) or re.match(r'grammar/g(\d)-', page)
+    return int(m.group(1)) if m else 2
+
+# independent reviews: docs/v2-gallery/reviews/*.json, by id or in a "lessons" map
+REV = {}
+for f in glob.glob(os.path.join(REPO, 'docs/v2-gallery/reviews/*.json')):
+    try: d = json.load(open(f))
+    except Exception: continue
+    items = d['lessons'].items() if isinstance(d.get('lessons'), dict) else [(d.get('id', ''), d)]
+    for k, v in items:
+        sc = [x for x in (v.get('scores') or {}).values() if isinstance(x, (int, float))]
+        REV[k] = {'file': os.path.relpath(f, REPO), 'low': min(sc) if sc else None, 'ready': v.get('ready', '')}
+def review_of(page):
+    keys = [page, page.replace('/', '-'), 'g2-' + page, page.split('/')[-1] if page.startswith('g2-math') else None]
+    for k in keys:
+        if k and k in REV: return REV[k]
+    return None
+
+ART = set(os.listdir(os.path.join(REPO, 'art/pics')))
+for page, a in aud.items():
+    g = grade(page); ask = a.get('ask', {}); pics = a.get('pics', {}); scr = list(a.get('words', {}).keys())
+    n = lambda pre: sum(v for k, v in ask.items() if re.match(pre, k))
+    teach = len([s for s in scr if s.startswith('teach')])
+    need_p = 8 if g == 0 else (15 if g >= 6 else 12)
+    lv = a.get('levels') or []
+    rules = [
+        ('skill line and hook', 'hook' in scr, 'a hook screen'),
+        ('review of the lesson before', n(r'review') >= 2, f'{n(r"review")} review items (need 2-3)'),
+        ('teach (I do)', teach >= 3, f'{teach} teaching screens (need 3+)'),
+        ('together (we do)', n(r'we\d') >= 4, f'{n(r"we")} together items (need 4+)'),
+        ('practice ladder', len(lv) >= 3 and sum(lv) >= need_p, f'{sum(lv)} items in {len(lv)} levels (need {need_p}+ in 3)'),
+        ('big hands-on moment', n(r'big') >= 5, f'{n(r"big")} steps (need 5+)'),
+        ('What went wrong?', n(r'oops') >= 1, 'an oops screen'),
+        ('mixed review', n(r'mixed') >= 4, f'{n(r"mixed")} items (need 4+)'),
+        ('check, no hints, new set on a fail', (a.get('check') or 0) >= 6, f'{a.get("check")} items, pass at all but one (the stage gives the second set)'),
+        ('walk away with', a.get('product', 0) >= 1 and a.get('home'), f'{a.get("product")} things he made; at-home line: {"yes" if a.get("home") else "no"}'),
+        ('something that grows', bool(a.get('grower')), 'the grower on screen'),
+    ]
+    noart = sorted({p for v in pics.values() for p in v if not (p.startswith('/pics/') and p[6:] in ART)})
+    rules.append(('pictures from the art library only', not noart, 'all from art/' if not noart else 'not in art/: ' + ', '.join(noart[:3])))
+    mid = [s for s in scr if s not in ('check', 'done') and not s.startswith('review')]
+    bare = [s for s in mid if not pics.get(s)]
+    rules.append(('a picture on every screen', not bare, f'{len(mid) - len(bare)} of {len(mid)} screens' + (': words only on ' + ', '.join(bare) if bare else '')))
+    rv = review_of(page)
+    rules.append(('independent review, no score below 3', bool(rv) and (rv['low'] or 0) >= 3,
+                  ('none yet' if not rv else f'{rv["file"]}: lowest score {rv["low"]}')))
+    fails = [f'{r}: {why}' for r, ok, why in rules if not ok]
+    old[page] = {'ok': not fails, 'fails': fails, 'meets': [r for r, ok, why in rules if ok]}
+json.dump(old, open(OUT, 'w'), indent=1, sort_keys=True)
+ok = sum(1 for v in old.values() if v['ok'])
+print(f'audit.json: {len(old)} lessons, {ok} meet every rule')
+from collections import Counter
+c = Counter(f.split(':')[0] for v in old.values() for f in v['fails'])
+for k, v in c.most_common(): print(f'  {v:3} fail: {k}')

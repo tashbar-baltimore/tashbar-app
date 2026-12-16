@@ -114,6 +114,8 @@
         '<div class="home">🏠 <b>At home:</b> ' + C.done.home + '</div>');
       window.__pv.done = true;
     } });
-    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S }); });
+    window.addEventListener('DOMContentLoaded', function () { PV.run({ id: C.id, skill: C.skill, grower: C.grower || { label: 'Word wall', slots: 40 }, screens: S,
+      /* the unit's story pictures beside every screen that shows none of its own (STANDARD.md: no screen only words) */
+      photos: C.photos || [[C.hook.pic, C.hook.alt], [C.par.pic, C.par.alt]] }); });
   };
 })();

@@ -218,7 +218,7 @@
       var gd = L.guide === undefined ? '/pics/core-f-cast-zaidy.webp' : L.guide;
       /* a real-object photo from the lesson's story beside the instruction on mid-lesson screens that show no picture of their own */
       var ph = L.photos || [];
-      if (ph.length && /^(learn|together|practice|build|mixed)$/.test(sc.sec) && html.indexOf('<img') < 0 && html.indexOf('st-cmd') >= 0) {
+      if (ph.length && /^(warm|learn|together|practice|build|mixed)$/.test(sc.sec) && html.indexOf('<img') < 0 && html.indexOf('st-cmd') >= 0) {
         /* photos with a key word show only on a screen whose words name it (no challah beside "kugel"); the others take turns */
         var words = (html.match(/<h1>([\s\S]*?)<\/h1>/) || ['', ''])[1] + ' ' + html.replace(/<[^>]+>/g, ' ');
         var keyed = ph.filter(function (x) { return x[2]; }), p = null;
