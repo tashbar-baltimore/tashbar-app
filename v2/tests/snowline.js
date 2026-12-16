@@ -96,6 +96,8 @@ module.exports = async function (browser) {
         await pg.waitForSelector('.sl-endcard', { timeout: 120000 }).catch(() => {});
         if (!await pg.$('.sl-endcard')) out.fails.push('Snowline ' + tag + ': the run did not reach its end card');
         else if (!await pg.$('.sl-chal')) out.fails.push('Snowline ' + tag + ': the end card does not name the slope challenge');
+        else if (!/sled/.test(await pg.textContent('.sl-endcard'))) out.fails.push('Snowline ' + tag + ': no final stretch (the race against the sled) on the end card');
+        else out.oks.push('Snowline ' + tag + ': end card names the slope challenge and the final stretch against the sled');
         if (miss.length && !sawAgain) out.fails.push('Snowline ' + tag + ': a missed gate never came back');
         const st = await pg.evaluate(() => window.__snow.state().stage);
         if (st.firstTry !== 20 - missed) out.fails.push('Snowline ' + tag + ': paid ' + st.firstTry + ' first-try gates, want ' + (20 - missed));

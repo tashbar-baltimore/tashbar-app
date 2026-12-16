@@ -235,11 +235,16 @@ export async function createWorld(canvas, opt) {
 
   /* snow mounds to steer around, between gates (a bump costs speed, never money): one may sit behind the gate he chose */
   const moundGeo = new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), moundMat = new THREE.MeshStandardMaterial({ color: 0xf4f8ff, roughness: 0.85 });
-  const mounds = []; let onBump = null;
+  const mounds = []; let onBump = null, onJump = null;
   function addMound(x, s) { const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(1.25, 0.75, 1.1); scene.add(m); const o = { m, x, s, done: false }; mounds.push(o); return o; }
   function clearMounds() { mounds.splice(0).forEach(o => scene.remove(o.m)); }
+  /* a jump ramp (earned by clean gates): a snow wedge rising away from him, a striped pole each side; ride over it and he flies */
+  const rampGeo = new THREE.BoxGeometry(2.4, 0.18, 3.6); rampGeo.translate(0, 0, 0); const rampMat = new THREE.MeshStandardMaterial({ color: 0xe8f1ff, roughness: 0.7 });
+  function addRamp(x, s) { const g = new THREE.Group(), w = new THREE.Mesh(rampGeo, rampMat); w.rotation.x = 0.32; w.position.y = 0.45; g.add(w);
+    [-1.35, 1.35].forEach((dx, k) => { const p = new THREE.Mesh(poleGeo, poleMats[k]); p.position.x = dx; p.scale.y = 0.55; g.add(p); });
+    scene.add(g); const o = { m: g, x, s, done: false, ramp: true }; mounds.push(o); return o; }
   /* ---------- the run: speed, steering, the camera ---------- */
-  const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false, stumble: 0, cf: 0.6 };
+  const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false, stumble: 0, cf: 0.6, air: 0 };
   let onPass = null, onNear = null;
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = camera.aspect < 0.8 ? 70 : camera.aspect < 1.2 ? 60 : 50; camera.updateProjectionMatrix(); }
@@ -275,7 +280,9 @@ export async function createWorld(canvas, opt) {
     skMat.map = st.lean < -0.4 ? skT.left : st.lean > 0.4 ? skT.right : skT.back;
     const img = skMat.map.image, asp = img && img.width ? img.width / img.height : 0.6, hgt = st.tuck ? 1.45 : 1.75;
     const gy = H(st.x, Tr); skier.scale.set(hgt * asp, hgt, 1); skier.position.set(st.x, gy + hgt / 2 - 0.05 + Math.sin(st.t * 7) * 0.015, 0);
-    if (st.stumble > 0) { st.stumble = Math.max(0, st.stumble - dt * 0.9); const k = st.stumble; skier.rotation.z = Math.sin(k * 14) * 0.5 * k; skier.position.y -= 0.35 * Math.sin(k * Math.PI); } else skier.rotation.z = 0;
+    if (st.air > 0) { const k0 = st.air; st.air = Math.max(0, st.air - dt / 1.1); const ph = 1 - st.air; skier.position.y += Math.sin(ph * Math.PI) * 1.7; skier.rotation.z = Math.sin(ph * Math.PI * 2) * 0.12;
+      if (k0 > 0 && st.air === 0) puff(st.x, gy, 0, 30, 1.3, 0); }
+    if (st.stumble > 0) { st.stumble = Math.max(0, st.stumble - dt * 0.9); const k = st.stumble; skier.rotation.z = Math.sin(k * 14) * 0.5 * k; skier.position.y -= 0.35 * Math.sin(k * Math.PI); } else if (!(st.air > 0)) skier.rotation.z = 0;
     shadow.position.set(st.x + 0.25, gy + 0.03, 0.2);
     if (Math.abs(st.vx) > 1.2 && st.speed > 3 && Math.random() < 0.6) puff(st.x, gy, 0.5, 2, 0.6, -Math.sign(st.vx));
     /* tracks */
@@ -300,7 +307,8 @@ export async function createWorld(canvas, opt) {
       if (d < -14 && G.passed) clearGates();
     }
     for (let k = mounds.length - 1; k >= 0; k--) { const o = mounds[k]; o.m.position.set(o.x, H(o.x, o.s) - 0.1, -(o.s - Tr));
-      if (!o.done && Tr >= o.s - 0.9) { o.done = true; const hit = Math.abs(st.x - o.x) < 1.35;
+      if (o.ramp) { o.m.position.y = H(o.x, o.s); if (!o.done && Tr >= o.s + 1.2) { o.done = true; const on = Math.abs(st.x - o.x) < 1.5; if (on) { st.air = 1; st.speed = Math.max(st.speed, 12); } if (onJump) onJump(on); } }
+      else if (!o.done && Tr >= o.s - 0.9) { o.done = true; const hit = Math.abs(st.x - o.x) < 1.35;
         if (hit) { st.speed *= 0.35; st.stumble = Math.max(st.stumble, 0.55); puff(o.x, H(o.x, o.s) + 0.5, 0, 36, 1.5, 0); o.m.scale.y = 0.25; }
         if (onBump) onBump(hit); }
       if (o.s < Tr - 12) { scene.remove(o.m); mounds.splice(k, 1); } }
@@ -358,6 +366,8 @@ export async function createWorld(canvas, opt) {
     center() { st.tx = 0; },
     /* a mound behind the gate he chose, in its lane: after the gate he steers around it */
     mound(gap) { if (!G || G.chosen < 0) return null; return addMound(G.gates[G.chosen].x, G.s + (gap || 22)); },
+    ramp(gap) { if (!G || G.chosen < 0) return null; return addRamp(G.gates[G.chosen].x, G.s + (gap || 20)); },
+    onJump(f) { onJump = f; }, inAir() { return st.air > 0; },
     /* steer a lane's width left (-1) or right (1); only between gates, never while the gates wait for his choice */
     steer(dir) { if (G && !G.passed) return false; st.tx = Math.max(-5.4, Math.min(5.4, st.tx + dir * 3.2)); return true; },
     moundAhead() { return mounds.some(o => !o.done); },
