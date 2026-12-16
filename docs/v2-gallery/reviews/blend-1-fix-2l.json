@@ -1,0 +1,17 @@
+{"id": "BLEND-1-FIX (re-review of the game half in the shared stage)", "reviewer": "independent (did not build it): session_012aQwm39Dp3x5v1Hp8qA3vY, seat 2L", "date": "2026-12-16", "kind": "stage piece",
+ "files": ["v2/app/games/half.js", "v2/app/stage/pv.js (PV.half, PV.soon, PV.check handoff)", "v2/tests/half.js"],
+ "verdict": "Pass",
+ "wrong": [],
+ "checked": [
+  "REV3 change 1 (Snowline traps him): HALF.games marks snowline back: false, so pick() gives ready: false and its lessons show the picture, 'Coming soon' and Finish with the same stars (test: g2-words/ws1 and g4-words/ws3, 3 stars). The test now fails any mapped game that never posts 'half-done' unless it is marked back: false, and fails back: false once the game does post it. Right.",
+  "REV3 change 2 (safety exit): the overlay has its own 'Back to the lesson' button outside the iframe, shown when the game has not loaded in 20 s or after 6 minutes of play; it closes the overlay, removes the listener, stops speech and runs the lesson's finish. Test: grammar/g2-1 closes The Switch Yard by it and gets 3 stars. Right.",
+  "REV3 change 3 (weak check): no words anywhere promise a re-teach now; a failed set B shows Finish and gives 1 star; the test checks a missed SHOW ME never opens the game. Right.",
+  "The yard handoff end to end (g2-math/pv1: On to The Builders' Yard, B1, 20 orders, Back to the lesson, Done) passes.",
+  "node v2/tests/half.js: every line ok, 0 fails (run 2026-12-16)."
+ ],
+ "change": [],
+ "also": [
+  "The safety exit waits 6 minutes after the game loads. Today every ready game posts 'half-done' (the test enforces it), so it is only a net; if a game ever ships a broken end card, a boy who finishes fast waits up to 6 minutes. Showing it also when the game's tab has been quiet for 60 s would be kinder (not needed now).",
+  "The Switch Yard is closed by the safety exit in the test, not by its own end card; its game.js has backToLesson, but one play to its end card (as the yard has) would prove it."
+ ],
+ "how": "Read games/half.js 50-130, pv.js 1088-1126 and tests/half.js 1-30, 50-91; grepped every game for 'half-done'; ran node v2/tests/half.js."}
