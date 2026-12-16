@@ -37,6 +37,10 @@ times 12 = times 10 plus 2 groups; times tens = the small fact, then the 0; divi
   second one is needed). When `g3-math/times5.html` loads `../games/half.js`, add its HALF.map line:
   `'g3-math/times5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.08', does: 'times tens' }`. The same for the
   square facts, divide-by lessons and the Grade 4 facts lesson when they are built (codes L04.11, L04.12, L04.13, L05.12).
+- **Checked (2026-12-16):** `G6=1 node v2/tests/sky-bridges.js` all green: bank 30 levels / 1,471 facts; A2 road at 1366x768; M4 and DZ
+  at 390x844; MT at 1366x768; G6 1,004 random taps in 300 s at CPU 4x, no errors, still plays after. Looked as a boy: MT question and a
+  long and a short miss (planks per ten, red extras, hollows, the WHY dots in tens), DZ miss on a phone, the 7-chapter map at both sizes
+  (chapter 1 now has 8 islands: crowded, names cut, still readable).
 - **Not yet a level:** L04.07 share or make groups (div1), L03.12 Grade 2 equal groups x2, x5, x10, L05.04 times as many, L05.11 factors.
 
 ## Part two of every core skill (G00): coverage (before seat 2G2)
