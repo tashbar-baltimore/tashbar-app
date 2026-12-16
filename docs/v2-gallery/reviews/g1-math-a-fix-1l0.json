@@ -1,0 +1,144 @@
+{
+ "batch": "L1-MATH-A-FIX (g1-math add1, addsub, count20, tens1, tens2; seat 2L0)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these lessons; builds Level 1 Word Study)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "how": "Read commit 3ca94e77 line by line against every point of reviews/g1-math-a-3l2.json. tens2: tensIn() now shows BG(String(n)), plain digits, in practice levels 1 and 2 and the check; the red/blue digits stay only in teach 2 (worked digits) and together 4 (72), where colors teach the places. addsub: every counted corn line says 'ears of corn' (take stories, hook scene, teach 1 and 2, big-moment story 2; 'Tap 3 ears.'). builds say 'Level 1, Lesson N' (tens1-tens4, addsub) and 'Level K: ...' for add1 and count20. tens1 keeps MATH.NUM.L02.01: accepted, the code map has no separate counting-by-tens level. Played addsub and tens2 to Done at 1366 (3 stars) and 390 with misses (2 stars): 4 OK, 0 fails.",
+ "lessons": {
+  "g1-math/add1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right (no item changed but the ones below).",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g1-math/addsub": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Stories unchanged in number: 9 − 4 = 5 and 8 − 3 = 5 still work by hand; only the words changed.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g1-math/count20": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right (no item changed but the ones below).",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g1-math/tens1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right (no item changed but the ones below).",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g1-math/tens2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "tensIn: 'How many tens are in n?' with plain n; choices tens digit, ones digit and n (two() never draws equal digits), right = tens digit.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  }
+ }
+}

@@ -32,7 +32,7 @@ GRU({
   hookb: P('How do you say two of them?', '<b>One man, two ___</b>', ['mans', 'men', 'mannes'], 1, '<b>man</b> changes to <b>men</b>. No -s at all.', { pay: 'Men!' }),
   warm: [
     P(pl('bench'), '', ['benchs', 'benches', 'benchies'], 1, '<b>bench</b> ends in ch: add -es. <b>benches</b>.'),
-    P('Which word should have a capital?', '<b>Captain turner fixed the boat.</b>', ['boat', 'turner', 'fixed'], 1, '<b>Captain Turner</b> is his name. Both words get capitals.')
+    P('Which word should have a capital?', '<b>Captain turner fixed the engine.</b>', ['engine', 'turner', 'fixed'], 1, '<b>Captain Turner</b> is his name. Both words get capitals.')
   ],
   teach: [
     { label: 'words that change', title: 'Some plurals <em>change</em> the word.', text: 'Two men had big feet.',
@@ -63,7 +63,7 @@ GRU({
   L2: [
     P(GRP, '<b>A flock of gulls flew by.</b>', ['flock', 'gulls', 'flew'], 0, 'A <b>flock</b> is a group of birds.'),
     P(GRP, '<b>The fleet of boats came home.</b>', ['boats', 'fleet', 'home'], 1, 'A <b>fleet</b> is a group of boats.'),
-    P(FITG, '<b>A ___ of fish swam under the boat.</b>', ['crew', 'school', 'flock'], 1, 'A group of fish is a <b>school</b>.'),
+    P(FITG, '<b>A ___ of fish swam under the boat.</b>', ['crew', 'school', 'family'], 1, 'A group of fish is a <b>school</b>.'),
     P(FITG, '<b>A ___ of sailors ran the ship.</b>', ['crew', 'herd', 'flock'], 0, 'A group of sailors is a <b>crew</b>.'),
     P('Which verb fits?', '<b>The team ___ ready.</b>', ['is', 'are'], 0, 'A team is one group: <b>is</b>.', { keep: true }),
     P('Which verb fits?', '<b>The flock ___ south every winter.</b>', ['flies', 'fly'], 0, 'A flock is one group: <b>flies</b>, like it flies.', { keep: true })
@@ -86,7 +86,7 @@ GRU({
       B('The crew is safe.', 'Fix the last line. Pick the verb.', 'A crew is one group: <b>is</b>. You may add <b>whole</b>.', ['are', 'whole'], { from: 'The crew are safe.', to: '*' })
     ] },
   oops: { who: 'Avrumi', say: 'Avrumi wrote this. What went wrong?', wrote: 'Avrumi wrote: <b>Two childrens ran to the dock.</b>',
-    opts: ['children is already plural. It needs no -s.', 'It should say two child, with no ren.', 'Nothing is wrong with it.'], right: 0,
+    opts: ['children is already plural. It needs no -s.', 'It should say two child, with the ren taken off.', 'Nothing is wrong with it.'], right: 0,
     why: '<b>children</b> already means more than one: <b>Two children ran to the dock.</b>', pay: 'Children!',
     fix: B('Two children ran to the dock.', 'Fix it. Build it.', '<b>children</b> is already plural.', ['childrens']) },
   mixed: [

@@ -22,13 +22,29 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 
 ## Next (exact)
 1. (done) Review WS-G1-A fixed in the maker, see the end of this file.
-2. Units 6-10 (batch WS-G1-B): BUILT on the maker's pattern mode (cfg.pat), check-keys 0 fails, 10 OK 0 fails. NEXT: look at the new screens (team tiles, short/long pick, sorts) at 1366 and 390, program.json rows 6-10, audit, review queue line. Then Units 6-10: blends; digraphs th, sh; ch, tch, wh, ph; long a (a_e); long i (i_e) (program.json Level 1 rows 6-10). The maker needs:
-   CCVC/CVCC words (WORDS check allows only CVC now), and the digraph units need letter-team tiles (sh as one tile) like ws-unit TEAMS.
-4. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U05 (note in snowline card).
+2. (done) Units 6-10 = batch WS-G1-B, asked for review in the LANES queue 2026-12-16.
+3. While WS-G1-B waits (one batch at a time): review the oldest batch in the LANES queue not built by me, or fix own review notes.
+   (done 2026-12-16: L1-MATH-A-FIX re-review, all five Pass with scores, `docs/v2-gallery/reviews/g1-math-a-fix-1l0.json`.)
+4. When WS-G1-B comes back: fix every point (maker once), MISTAKES.md for new kinds, re-test all ten units.
+5. Then Units 11-15 (program.json Level 1 rows: long o and u (o_e, u_e); long e (e, ee, ea); long o (o, oa, ow); long i (i, y, igh); r-controlled vowels).
+   Pattern mode already does these: a unit file with `pat` (test, sort, findSay, sortSay, near, at or ls, other, read). Vowel teams need TEAMS entries (ee, ea, oa, ow, igh, ar, or, er ...) in seg(); check twins (ee/ea, oa/ow).
+   Picture candidates found 2026-12-16 (view each before use): o_e cone (ws-w-cone), rope (ws-w-rope), nose (ws-w-nose), phone; u_e cube (px-cube), flute (silver-flute-drawing), mule (ws-w-mule: "donkey"? check);
+   ee/ea bee, tree, sheep, leaf (px-leaf), peach (px-peach), eagle (bald-eagle-head-side); oa boat, goat, coat (px-coat), toast (px-toast);
+   long i light (px-light), spider (garden-spider) + kite, pipe, ice, bike; ar car, star, scarf (knitted-striped-scarf); or torch (px-torch), fort (px-fort).
+   Pictures: search art/pics (names) and art/CATALOG.md (column "what it shows") for one-name pictures; view a contact sheet before using (MISTAKES 34).
+6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 
 ## Open problems / waits on
-- Nothing waits: WS-G1-A reviewed (all Pass) and fixed.
+- Waits on: independent review of WS-G1-B (LANES queue).
 - Kindergarten: 2.0 has `k-abc` (letters) already; Level K Word Study rows are not in program.json. Not started; HOS QUESTION only if needed later.
+
+## Pattern mode (Units 6 on), decided
+- `cfg.pat`: test (regex for today's words), sort ([[label, picture words], [label, picture words]], the first pile is today's), findSay, sortSay,
+  near (decoy tiles), at(units) (which sound a missing-sound question asks) or ls ([short, long] labels: magic-e units ask short or long by ear), other (heard-only words with another sound), read (words he reads, then taps the picture).
+- seg() splits a word into sound units (sh, th, ch, tch, wh, ph, ck, ng, a doubled letter are one unit); spelling tiles are units, so "sh" is one tile.
+- twins(): two spellings of one sound (c/k, ck/k, ph/f, tch/ch, wh/w) never sit together as a right tile and a decoy (this also fixed a k decoy for "cub" in Unit 5).
+- Chains are checked with udiff(): one unit changed, added or taken away; the why says which (magic e steps use cfg.eNote).
+- Teach cards are written out in each unit file (parts and notes), so a digraph shows as one box.
 
 ## How to check
 - `G2ONLY=g1-words/ws1,...,g1-words/ws5` with `v2/tests/g2-math-pv.js` (a runner that launches chromium and calls it), 0 fails.

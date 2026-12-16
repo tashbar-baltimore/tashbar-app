@@ -60,43 +60,43 @@
     if (op === 'place') return { html: placeWords(d, !!d[3]) + ' = {in}', say: 'Load ' + placeWords(d, !!d[3]) + '.', tag: 'Load the wagon', long: true };
     if (op === 'which') return { html: 'In <b>' + lit(n, d[1]) + '</b>, the bright ' + String(n).charAt(d[1]) + ' is in which place?{in}', say: 'In ' + words(n) + ', which place is the ' + String(n).charAt(d[1]) + ' in?', tag: 'Which place?', long: true };
     if (op === 'has') return { html: 'Which load has <b>' + d[1] + '</b> in the <b>' + PLACE[d[0]] + '</b>?{in}', say: 'Which load has ' + d[1] + ' in the ' + PLACE[d[0]] + ' place?', tag: 'Find the place', long: true };
-    if (op === 'stretch') return { html: 'Stretch <b>' + n + '</b> into its parts.{in}', say: 'Stretch ' + words(n) + ' into hundreds, tens and ones.', tag: 'Stretch it', long: true };
+    if (op === 'stretch') return { html: 'Stretch <b>' + n + '</b>. What is each pile worth?{in}', say: 'Stretch ' + words(n) + '. What is each pile worth?', tag: 'Stretch it', long: true };
     if (op === 'part') { var ps = String(n).split('').map(function (c, i) { return i === d[1] ? '{in}' : String(Number(c) * WORTH[i]); }).filter(function (x) { return x !== '0'; });
       return { html: '<b>' + n + '</b> = ' + ps.join(' + '), say: words(n) + ' is ' + ps.map(function (x) { return x === '{in}' ? 'what' : words(x); }).join(' plus ') + '?', tag: 'The missing part', long: true }; }
     if (op === 'join') { var js = [d[0] * 100, d[1] * 10, d[2]].filter(function (x) { return x; }); return { html: js.join(' + ') + ' = {in}', say: 'Load ' + js.map(words).join(' plus ') + '.', tag: 'Squeeze it back: load it' }; }
     if (op === 'cmp') return { html: 'Which is bigger: <b>' + d[0] + '</b> or <b>' + d[1] + '</b>?{in}', say: 'Which load is bigger, ' + words(d[0]) + ' or ' + words(d[1]) + '? Or are they the same?', tag: 'Compare the loads' };
     if (op === 'order') return { html: 'Line up the loads, smallest first.{in}', say: 'Tap the loads from smallest to biggest.', tag: 'Line them up', long: true };
     if (op === 'jump') { var k = Number(d[1]); return { html: '<b>' + n + '</b> ' + (k > 0 ? '+' : '−') + ' ' + Math.abs(k) + ' = {in}', say: words(n) + (k > 0 ? ' plus ' : ' minus ') + words(Math.abs(k)) + '?', tag: Math.abs(k) + (k > 0 ? ' more' : ' less') }; }
-    if (op === 'hop') return { html: 'The lift went from <b>' + d[0] + '</b> to <b>' + d[1] + '</b>. Which jump?{in}', say: 'The lift went from ' + words(d[0]) + ' to ' + words(d[1]) + '. Which jump was it?', tag: 'Which jump?', long: true };
+    if (op === 'hop') return { html: 'Turn <b>' + d[0] + '</b> into <b>' + d[1] + '</b>.{in}', say: 'Turn ' + words(d[0]) + ' into ' + words(d[1]) + '. Which piece moves?', tag: 'Which jump?' };
     return { text: String(d.join(' ')), say: '' };
   }
   function missSay(it, a) {
     var op = opOf(it.lv), d = it.d;
-    if (op === 'build' || op === 'place' || op === 'join') return a + ' is ' + placeWords(dig(a)) + '.';
+    if (op === 'build' || op === 'place' || op === 'join') return a + ' is ' + placeWords(dig(a), true) + '.';
     if (op === 'which') return 'The ' + String(d[0]).charAt(d[1]) + ' is in the ' + a + ' place.';
     if (op === 'has') return a + ' has ' + d[1] + ' in the ' + PLACE[d[0]] + '.';
-    if (op === 'stretch') return d[0] + ' is ' + a.replace(/\+/g, 'plus') + '.';
+    if (op === 'stretch') return d[0] + ' = ' + a + '.';
     if (op === 'part') return 'The missing part is ' + a + '.';
     if (op === 'cmp') return d[0] + (a === '<' ? ' is less than ' : a === '>' ? ' is more than ' : ' is the same as ') + d[1] + '.';
     if (op === 'order') return 'Smallest first: ' + a + '.';
     if (op === 'jump') return d[0] + (d[1] > 0 ? ' plus ' : ' minus ') + Math.abs(d[1]) + ' is ' + a + '.';
-    if (op === 'hop') return 'It was ' + a.replace(/^[+-]/, '') + (a.charAt(0) === '-' ? ' less.' : ' more.');
+    if (op === 'hop') return d[0] + ' into ' + d[1] + ' is ' + a + '.';
     return '';
   }
 
   /* ---------- How to do it: 2-3 steps for THIS kind, and a worked example on other numbers ---------- */
-  var HOW = {
-    build: [['Find the hundreds digit. Load that many slabs.', 'Then the tens digit: that many beams.', 'Then the ones digit: that many blocks. Send the load.'], 'Build 352: 3 slabs, 5 beams, 2 blocks.'],
-    place: [['Hundreds first: load that many slabs.', 'Then the tens: that many beams. No tens? No beams.', 'Then the ones: that many blocks. Send the load.'], '2 hundreds and 9 ones: 2, then 0 tens, then 9. That is 209.'],
-    which: [['Count the places from the right: ones, tens, hundreds.', 'Find the bright digit. Say its place.'], 'In 736, the 3 is in the tens place.'],
-    has: [['Look at the place it asks for in each load.', 'Find the load with that digit there. Tap it.'], 'Which has 0 tens? 350, 305, 530: 305 has 0 tens.'],
-    stretch: [['Each digit is worth something.', 'Hundreds digit: add two 0s. Tens digit: add one 0. Ones: just the digit.', 'A 0 digit adds nothing. Leave it out.'], '628 = 600 + 20 + 8. And 507 = 500 + 7.'],
-    part: [['Look at the digit in the missing place.', 'Load what it is worth. 7 tens? Load 7 beams.', 'A 0 digit is worth 0.'], '573 = 500 + ? + 3. The 7 is in the tens, so ? is 70.'],
-    join: [['300 means 3 slabs. Load the hundreds first.', 'Then the tens: 40 means 4 beams.', 'Then the ones: 8 means 8 blocks. Send the load.'], '300 + 40 + 8 = 348. And 500 + 6 = 506.'],
-    cmp: [['Look at the hundreds first. More slabs wins.', 'Same hundreds? Look at the tens. Then the ones.', 'Tap the bigger load. Same? Tap The same.'], '418 > 392, because 4 hundreds is more than 3 hundreds.'],
-    order: [['Find the load with the fewest hundreds. Tap it first.', 'Same hundreds? Look at the tens, then the ones.', 'Keep going to the biggest.'], '527, 275, 572, 257: first 257, then 275, 527, 572.'],
-    jump: [['Which piece moves? A block is 1, a beam 10, a slab 100.', 'More: put one on. Less: take one off.', 'Ten blocks make one beam.', 'One beam breaks into ten blocks.'], '463 + 10 = 473. 295 + 10 = 305. 205 − 10 = 195.'],
-    hop: [['Find the digit that changed.', 'Its place tells the size: 1, 10 or 100.', 'Bigger number at the end? It was a plus. Smaller? A minus.'], '624 to 524: the hundreds went down. That was -100.']
+  var HOW = {   /* every sentence 8 words or fewer (YARD-1 review 2) */
+    build: [['Hundreds digit: load that many slabs.', 'Tens digit: that many beams.', 'Ones digit: that many blocks. Send it.'], 'Build 352: 3 slabs, 5 beams, 2 blocks.'],
+    place: [['Hundreds first: that many slabs.', 'Then tens: beams. No tens? No beams.', 'Then ones: blocks. Send the load.'], '2 hundreds and 9 ones: 2, 0, 9. That is 209.'],
+    which: [['From the right: ones, tens, hundreds.', 'Find the bright digit. Say its place.'], 'In 736, the 3 is in the tens.'],
+    has: [['Look at that place in each load.', 'Find the right digit there. Tap it.'], 'Which has 0 tens? 350, 305, 530: 305.'],
+    stretch: [['A slab is 100. 3 slabs: type 300.', 'A beam is 10. 4 beams: type 40.', 'Blocks are ones. 5 blocks: type 5.', 'No pieces in a pile? Type 0.'], '628 = 600 + 20 + 8.'],
+    part: [['Look at the digit in the missing place.', 'Load what it is worth. 7 tens? 7 beams.', 'A 0 digit is worth 0.'], '573 = 500 + ? + 3. So ? is 70.'],
+    join: [['300 means 3 slabs. Hundreds first.', 'Then tens: 40 means 4 beams.', 'Then ones: 8 means 8 blocks. Send it.'], '300 + 40 + 8 = 348. 500 + 6 = 506.'],
+    cmp: [['Hundreds first. More slabs wins.', 'Same hundreds? Look at the tens. Then ones.', 'Tap the bigger load. Same? Tap The same.'], '418 > 392: 4 hundreds beats 3 hundreds.'],
+    order: [['Fewest slabs first. Tap that load.', 'Same slabs? Look at the beams, then blocks.', 'Keep going to the biggest.'], '527, 275, 572, 257: 257, 275, 527, 572.'],
+    jump: [['Which piece moves? Block 1, beam 10, slab 100.', 'More: put one on. Less: take one off.', 'Ten blocks make one beam.', 'One beam breaks into ten blocks.'], '463 + 10 = 473. 295 + 10 = 305.'],
+    hop: [['Find the digit that changed.', 'Its place says the piece: block, beam, slab.', 'Bigger? Put one on. Smaller? Take one off.'], '624 into 524: take off one slab. -100.']
   };
   function howTo(it) { var h = HOW[opOf(it.lv)] || HOW.build; return { steps: h[0], example: h[1] }; }
   function loadSvg(n, mark) {
