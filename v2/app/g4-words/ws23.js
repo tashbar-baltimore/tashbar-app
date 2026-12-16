@@ -4,7 +4,7 @@
    New rule: two vowels that work as a team stay in the same syllable: train · er, re · veal, a · float. Never split a team.
    oatmeal has two teams (oa, ea), so it is taught on its own, not sorted. Builds on: Unit 22 (open syllables). Engine: ../g2-words/ws-unit.js. */
 WSU({
-id: 'g4-ws23', skill: 'I can spell vowel teams in long words.', teams: 'ai|ee|ea|oa|er|ve|se|st',
+id: 'g4-ws23', skill: 'I can spell words with vowel teams.', teams: 'ai|ee|ea|oa|er|ve|se|st',
 say: { tiger: 'ti · ger', beside: 'be · side', foggy: 'fog · gy', trainer: 'train · er (ai stays together)', staircase: 'stair · case (ai stays together)', reveal: 're · veal (ea stays together)', increase: 'in · crease (ea stays together)', afloat: 'a · float (oa stays together)', oatmeal: 'oat · meal (oa and ea)', sleeve: 'sl · ee · v · e' },
 groups: [
  { bin: 'ai', tap: 'ai', words: ['brain', 'trainer', 'staircase', 'paint'] },
@@ -23,7 +23,7 @@ review: [ ['foggy', 'It was foggy.'], ['laws', 'The Torah has laws.'] ],
 heart: [ ['oatmeal', 'I eat oatmeal for breakfast.'], ['great', 'What a great day!'], ['break', 'Don’t break the cup.'] ],
 sortSay: 'Sort by the vowel team.', sortHint: 'Find the two vowels side by side.',
 hook: { label: 'The pond', title: 'A frog began to <em>croak</em>.', pic: '/pics/bullfrog.webp', alt: 'A green bullfrog sitting at the edge of a pond',
- lines: ['A leaf stayed <b>afloat</b> on the pond.', 'a · float: the team oa stays together.', 'Two vowels, one team, one part.'] },
+ lines: ['A leaf stayed <b>afloat</b> on the pond.', 'a · float: the team oa stays together.', 'ai and oa usually sit in the middle of a word.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Practice will ___ your skill.</p>', opts: ['increase', 'increse'], right: 0, n: 'increase',
  why: 'in · crease: long e is the team <b>ea</b>.', pay: 'ea, a team!' },
 teach: [
@@ -39,7 +39,7 @@ par: { who: 'Mendy', pic: '/pics/bullfrog.webp', alt: 'A bullfrog by a pond',
  text: 'Our coch took us to the pond. I ate otemeal first. We walked down a stone stercase. A frog began to croke. My leaf stayed aflote. My brane was full of new ideas.',
  fix: [['coch', 'coach'], ['otemeal', 'oatmeal'], ['stercase', 'staircase'], ['croke', 'croak'], ['aflote', 'afloat'], ['brane', 'brain']] },
 oops: { say: 'Eli spelled speed as sped. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
- wrote: 'Slow down! Don’t <b>sped</b>.', opts: ['Long e needs the team ee.', 'speed has ea.', 'speed ends with e.'], right: 0, n: 'ee',
- why: 'One e is short (sped). Long e here is <b>ee</b>: <b>speed</b>.', pay: 'ee for long e!', w: 'speed' },
+ wrote: 'Slow down! Don’t <b>sped</b>.', opts: ['Long e is spelled ee in this word.', 'speed has ea.', 'speed ends with e.'], right: 0, n: 'ee',
+ why: 'One e is short (sped). Here long e is spelled ee: <b>speed</b>.', pay: 'ee for long e!', w: 'speed' },
 done: { say: 'I can spell vowel teams!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
 });

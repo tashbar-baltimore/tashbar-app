@@ -27,10 +27,10 @@ sortSay: 'Sort by how the word ends.', sortHint: 'Picture it: er, or or ar?',
 hook: { label: 'The store', title: 'Two boys went to the <em>grocer</em>.', pic: '/pics/core-math-alg0702-today.webp', alt: 'Two boys in a grocery aisle compare a small and a big box of cereal',
  lines: ['They had one <b>dollar</b> to spend.', 'grocer, dollar: they sound the same at the end.', 'But one is er and one is ar!'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The ___ checked my ears.</p>', opts: ['docter', 'doctor'], right: 1, n: 'doctor',
- why: 'A person who does a job is often <b>or</b>: <b>doctor</b>, actor.', pay: 'or, like actor!' },
+ why: 'Many job words end in or: <b>doctor</b>, actor. But grocer is er. Learn each by look.', pay: 'or, like actor!' },
 teach: [
  { label: 'er', title: 'Watch me spell <em>danger</em>.', parts: ['d', 'a', 'n', 'g', 'er'], notes: ['/d/. Write <b>d</b>.', 'Long a. Write <b>a</b>.', '/n/. Write <b>n</b>.', '/j/. Here g says /j/. Write <b>g</b>.', '/er/. Most words use <b>er</b>.'], end: 'dan · ger: danger.' },
- { label: 'or', title: 'Now <em>anchor</em>.', parts: ['a', 'n', 'ch', 'or'], notes: ['Short a. Write <b>a</b>.', '/n/. Write <b>n</b>.', '/k/. Here it is <b>ch</b>.', '/er/. Here it is <b>or</b>.'], end: 'an · chor: anchor.' },
+ { label: 'or', title: 'Now <em>anchor</em>.', parts: ['a', 'n', 'ch', 'or'], notes: ['Short a. Write <b>a</b>.', '/n/. Write <b>n</b>.', '/k/. Here it is <b>ch</b>.', '/er/. Here it is <b>or</b>, like odor.'], end: 'an · chor: anchor.' },
  { label: 'ar', title: 'Now <em>polar</em>.', parts: ['p', 'o', 'l', 'ar'], notes: ['/p/. Write <b>p</b>.', 'Long o, an open part. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/er/. Here it is <b>ar</b>. Learn it by look.'], end: 'po · lar: polar.' }
 ],
 who: { kind: 'who', say: 'How do you spell "dollar"? Who’s right?', show: '<p class="spsent">I gave a ___ to tzedakah.</p>',
@@ -41,7 +41,7 @@ par: { who: 'Eli', pic: '/pics/core-math-alg0702-today.webp', alt: 'Two boys in 
  text: 'In the wintor we went to the grocar. I paid one dollor for milk. The grocer had a doctar for a son. We saw jars in his celler. A sign said danjer by the stairs.',
  fix: [['wintor', 'winter'], ['grocar', 'grocer'], ['dollor', 'dollar'], ['doctar', 'doctor'], ['celler', 'cellar'], ['danjer', 'danger']] },
 oops: { say: 'Naftali spelled actor as acter. Why is it wrong?', pic: '/pics/core-f-cast-naftali.webp', alt: 'Naftali',
- wrote: 'Who was the <b>acter</b> in the play?', opts: ['A person who acts: or, like doctor.', 'actor ends with ar.', 'actor has two c’s.'], right: 0, n: 'or',
+ wrote: 'Who was the <b>acter</b> in the play?', opts: ['actor ends in or, like doctor.', 'actor ends with ar.', 'actor has two c’s.'], right: 0, n: 'or',
  why: 'Like doctor: <b>actor</b> ends with or.', pay: 'or, like doctor!', w: 'actor' },
 done: { say: 'I can spell er, or and ar!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
 });

@@ -3,7 +3,7 @@
    hook, hookb, two warm-ups (last unit's words), 3 "watch me" sound-box teach screens, 4 together screens (sort, Who's right?, spell, rhyme),
    practice ladder (hear it, spell it, use it), the proofread note (find 6, fix 6), What went wrong?, mixed review (review + heart words), spelling test, done.
    (Units with teams: their group words use them; other words use BROAD.)
-   cfg: { id, skill, say (optional: {word: 'how to say it slowly'} where the rule would mislead, e.g. ache), teams (optional: extra letter teams kept together when a word is said sound by sound, e.g. 'igh|ea|ai'), groups:[{bin, tap, words}], SENT:{w:'... ___ ...'}, CLUE:{w:'meaning'}, RHY:[[target,[rhymes],[not]]],
+   cfg: { id, skill, say (optional: {word: 'how to say it slowly'} where the rule would mislead, e.g. ache), teams (optional: extra letter teams kept together when a word is said sound by sound, e.g. 'igh|ea|ai'), groups:[{bin, tap, words, tapSay (optional: the whole "Tap every word ..." line)}], SENT:{w:'... ___ ...'}, CLUE:{w:'meaning'}, RHY:[[target,[rhymes],[not]]],
           warm:[[w,sentence],[w,sentence]], review:[[w,sentence],..], heart:[[w,sentence],..], hook:{pic,alt,title,lines[]}, hookb:{...pick item},
           teach:[{title,parts,notes,end}] x3, who:{...}, we3:{w,hint}, par:{text,fix:[[bad,good]] x6,pic,alt,who}, oops:{...}, done:{say,pic,alt,home}, grower } */
 (function () {
@@ -43,7 +43,7 @@
     /* her "compare vowel sounds" / "find the pattern": tap every word of one group */
     var sameGroup = function (gi) { gi = gi == null ? Math.floor(Math.random() * G.length) : gi;
       var find = shuffle(G[gi].words).slice(0, 2), other = shuffle(ALL.filter(function (w) { return gOf(w) !== gi; })).slice(0, 2);
-      return { kind: 'findall', say: 'Tap every word with ' + G[gi].tap + '.', cards: shuffle(find.concat(other)), find: find, why: G[gi].tap + ': <b>' + find.join(', ') + '</b>.', short: G[gi].tap + ' words', ansText: find.join(', ') }; };
+      return { kind: 'findall', say: G[gi].tapSay || 'Tap every word with ' + G[gi].tap + '.', cards: shuffle(find.concat(other)), find: find, why: G[gi].tap + ': <b>' + find.join(', ') + '</b>.', short: G[gi].tap + ' words', ansText: find.join(', ') }; };
     /* her Rhyme Time */
     var rhyme = function (k) { var r = C.RHY[k == null ? Math.floor(Math.random() * C.RHY.length) : k];
       return { kind: 'findall', say: 'Tap the words that rhyme with ' + r[0] + '.', show: '<p class="spsent">Rhymes with <b>' + r[0] + '</b></p>', cards: shuffle(r[1].concat(r[2])), find: r[1].slice(), why: r[1].join(' and ') + ' end like <b>' + r[0] + '</b>.', short: 'Rhymes with ' + r[0], ansText: r[1].join(', ') }; };

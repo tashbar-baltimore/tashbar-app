@@ -12,3 +12,4 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - 2026-12-16 (core curriculum): on phones, sound boxes shrink (40px) and wrap, so 7-letter words fit at 390px.
 - 2026-12-16 (seat 1L2): sound boxes on phones 38px (not 40), so 8-letter Grade 4 words (concrete, squeaky) fit at 390px.
 - 2026-12-16 ws-unit.js: a unit with its own letter teams says only its group words with them; warm-up, review and heart words use a broad team list (BROAD), so kneel is kn · ee · l, not k · n · e · e · l.
+- 2026-12-16 ws-unit.js: a group may give tapSay, its whole "Tap every word ..." line (homophones sort by meaning).
