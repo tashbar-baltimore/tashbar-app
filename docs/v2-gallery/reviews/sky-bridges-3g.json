@@ -1,0 +1,25 @@
+{"id": "SKY-2G2-FIX (The Sky Bridges 2.0, re-review of the review 2 fixes)",
+ "reviewer": "independent (did not build it): session_019CjfB4qjrsoymqPqk8UCLH, seat 3G",
+ "date": "2026-12-16", "kind": "game",
+ "files": ["v2/app/games/sky-bridges/ (bank.js, help.js, game.js, world.js, sky.css, index.html)", "v2/tests/sky-bridges.js"],
+ "verdict": "Needs work",
+ "scores": {"look": 3, "correctness": 5, "excitement": 3, "fun": 4, "feel": 4, "skill_is_the_mechanic": 5, "handoff": 4, "never_repetitive": 4, "answers_per_minute": 4, "difficulty_fits": 4, "story_and_progress": 4, "struggling_boy": 4, "chromebook_speed": 4},
+ "broccoli_test": "Passed (unchanged): the number he answers is the beam's length; 'Check the beam' keeps it (his friend's number goes to the same judge).",
+ "wrong": [],
+ "checked": [
+  "node v2/tests/sky-bridges.js: all green (36 levels, 1,659 facts; 1366 A2, 390 M4, 1366 MT, 390 DZ, 390 ZZ/H1/D0, 1366 TA; G6 random taps, no errors).",
+  "Played S2 (chapter 2) at 390x844 and 1366x768: 'Check the beam' came on bridges 2 and 9 both sizes; It fits with the right length caught the crystal and counted 'Right first time'; Fix it opened the keypad with 'Type the right length.'; no page errors.",
+  "check() in game.js: the friend's length comes from B.choices (right one or a near miss on both sides), It fits sends it to send() and THE JUDGE; the page never holds the key.",
+  "Phone: the builder now about 50 px and fully seen, the landing island shows, card title is the level name only, banner below the crystal chip.",
+  "1366: card says 'Take away within 20 · Bridge 9 of 20' and the bar '8 of 20': they agree.",
+  "help.js: 10 + 8 'Adding to 10? Keep the 10. The 8 goes in the ones place.' and MQ 1 x 1 'A square: 1 row of 1. Times 1: the number stays the same.': both true and plain."],
+ "flaws": [
+  "Look is still 3: block-figure rebbe and boy in 3D next to painted 2D friends on the panel (waits on order GAMES-SKY-2, as 2G2 wrote).",
+  "'Check the beam!' has no beam to check: the friend's length shows only as a number in the panel; the sky shows only the stub (the part he knows), so the 'check' is the same thinking as typing.",
+  "After It fits, the friend panel ('I built 1! It fits / Fix it') stays on screen while the beam is built and the crystal is caught; it should go (or show his tick) so it does not look still open."],
+ "change": [
+  "(1) The painted people in (order GAMES-SKY-2): one look for the 3D island people and the panel friends.",
+  "(2) Make 'Check the beam' a look-and-judge moment: lay the friend's beam across the gap (his planks, his colour) and let the boy see it fall short, stick out or land after It fits / Fix it; a near miss he catches is the excitement.",
+  "(3) Clear the friend panel once he has chosen (and on a right 'It fits', let the friend cheer)."],
+ "not_checked": ["Chapters 3-5 'Check the beam' facts (×, ÷, place value) were not played; the test covers that a check turn appears from chapter 2 on.", "Sound."],
+ "ship_rule": "Not met: look 3, excitement 3 (the ship rule needs 5s). Correctness 5: no wrong answer anywhere. Every small point of review 2 is fixed."}
