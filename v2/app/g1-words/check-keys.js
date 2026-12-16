@@ -25,7 +25,7 @@ for (const u of units) {
     ps.cards.forEach((c, i) => { const w = ws[i], v = vow(w), b = P ? P.sort.findIndex(s => s[1].includes(w)) : ps.bins.length === 2 && C.known.length === 0 ? (v === V ? 0 : 1) : C.known.concat([V]).slice(-3).indexOf(v); if (b !== c[1]) bad(u, 'sort: ' + w + ' in the wrong pile'); });
     if (P) {
       const w = (t % 2 ? P.other : C.words)[t % (t % 2 ? P.other : C.words).length], it = K.soundU(w);
-      if (P.ls) { const lg = /[aeiou][^aeiou]e$/.test(w) ? 1 : 0; if (it.right !== lg || it.opts.length !== 2) bad(u, 'short/long: ' + w); }
+      if (P.ls) { const lg = (P.isLong || /[aeiou][^aeiou]e$/).test(w) ? 1 : 0; if (it.right !== lg || it.opts.length !== 2) bad(u, 'short/long: ' + w); }
       else { const un = seg(w), r = un[P.at(un)]; if (!r || it.n !== r) bad(u, 'soundU: wrong answer ' + w); if (it.tiles.filter(x => x === r).length !== 1 || new Set(it.tiles).size !== it.tiles.length) bad(u, 'soundU: tiles ' + it.tiles + ' for ' + w);
         if (it.tiles.some(x => x !== r && K.twins(x, r))) bad(u, 'soundU: a decoy says the same sound ' + w); if (/sh|th|ch|wh|ph/.test(w) && !/sh|th|ch|wh|ph/.test(r) && !C.id.endsWith('6')) bad(u, 'soundU: asks ' + r + ' in ' + w); }
     }

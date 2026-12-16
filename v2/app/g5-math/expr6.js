@@ -9,6 +9,7 @@
   var PIC = { scene: '/pics/core-c45-p-bakery.webp', alt: 'Friday morning in a kosher bakery', chaim: '/pics/core-f-cast-chaim.webp', dovid: '/pics/core-f-cast-dovid.webp' };
   var RULE = 'The order: ( ) first. Then × and ÷, from the left. Then + and −, from the left.';
   var ex = function (t, say, why) { return { kind: 'expr', t: t, n: V(t), say: say || 'Work it out. Tap the sign to do first.', short: T(t), why: why || T(t) + ' = <b>' + F(V(t)) + '</b>.', whyFirst: RULE }; };
+  var lab = function (w) { return '<span style="font-size:.55em;color:#7a6a55">' + w + ': </span>'; };
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
   /* one order in words: [words, expression, why, [decoy expression, its words] x2]. Every decoy uses the same numbers and is never the same text as the right one. */
   var FORMS = [
@@ -46,7 +47,7 @@
       var pool = [k + ' times the sum', k + ' more than the sum', k + ' less than the sum', 'Half the sum'].filter(function (x) { return x !== right; });
       pool.sort(function () { return Math.random() - .5; });
       var bare = F(a) + ' + ' + F(b);
-      return { kind: 'pick', say: 'Do not work it out. What is the top one?', show: B(T(top)) + B('<span style="color:#7a6a55">' + bare + '</span>'), opts: [right, pool[0], pool[1]], right: 0, n: right, short: T(top) + ' and ' + bare,
+      return { kind: 'pick', say: 'Do not work it out. Compare the top to the sum.', show: B(lab('Top') + T(top)) + B(lab('Sum') + bare), opts: [right, pool[0], pool[1]], right: 0, n: right, short: T(top) + ' and ' + bare,
         why: (f <= 1 ? 'It is ' + k + ' groups of the same sum' : f === 2 ? 'It is the same sum, plus ' + k : f === 3 ? 'It is the same sum, minus ' + k : 'It is the same sum, cut in 2') + ': <b>' + right.toLowerCase() + '</b>.' }; },
     /* which is more? the same sum, times two numbers (or the same number on the other side) */
     cmp2: function () { var a = R(120, 980), b = R(45, 960), k1 = R(2, 9), k2 = R(2, 9), same = R(0, 2) === 0; if (same) k2 = k1; else while (k2 === k1) k2 = R(2, 9);
@@ -71,8 +72,8 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Friday at the bakery', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', keep: true, say: '4 trays. Each has 18 rolls and 6 challos. How many?', show: B('4 trays of 18 + 6'), opts: ['78', '96', '132'], right: 1, n: '96',
-      why: 'One tray: 18 + 6 = 24. Four trays: 4 × 24 = <b>96</b>. We write it 4 × (18 + 6).', pay: '96!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', keep: true, say: '4 trays. Each has 18 rolls and 6 challos. How many?', show: B('4 trays of 18 + 6'), opts: ['78', '72', '96'], right: 2, n: '96',
+      why: 'One tray: 18 + 6 = 24. Four trays: 4 × 24 = <b>96</b>. We write it 4 × (18 + 6). (78 forgot the challos on 3 trays.)', pay: '96!' }, 'learn', PV.go);
   } });
   S.push({ id: 'review1', sec: 'warm', label: 'Warm-up', run: function (sc) {
     var it = ex(X('+', 5, X('×', 3, 4)), 'Warm-up! No ( ): × goes first.'); it.why = '3 × 4 = 12 first. Then 5 + 12 = <b>17</b>.'; PV.ask(sc, it, 'learn', PV.go);
@@ -96,7 +97,7 @@
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Twice means 2 ×. Keep the sum in ( ).', false];
     var it = I.write(0); it.pay = 'You wrote it!'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Look at what is done to the sum.', true];
-    PV.ask(sc, { kind: 'who', say: 'Compare the top to the sum. Who\'s right?', show: B('4 × (329 + 58)') + B('<span style="color:#7a6a55">329 + 58</span>'),
+    PV.ask(sc, { kind: 'who', say: 'Compare the top to the sum. Who\'s right?', show: B(lab('Top') + '4 × (329 + 58)') + B(lab('Sum') + '329 + 58'),
       opts: [{ name: 'Dovid', say: 'It is 4 more.', pic: PIC.dovid }, { name: 'Chaim', say: 'It is 4 times as big.', pic: PIC.chaim }], right: 1,
       why: '4 × the sum is 4 groups of it: <b>4 times as big</b>. 4 more would be (329 + 58) + 4.', pay: 'Chaim did not even work it out!' }, 'learn', PV.go);
   } });
