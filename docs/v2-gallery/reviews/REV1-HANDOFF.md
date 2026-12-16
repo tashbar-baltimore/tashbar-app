@@ -19,8 +19,8 @@ Seat rules: LAUNCH-PROMPT.md VERSION 3 + section 0 step 7. Never review own work
 - 2026-12-16: SNOW-2 (Snowline review 2): Needs work (look 3, correctness 5, excitement 3, fun 3, feel 4; 0 wrong in 707). `snowline-rev2.json`, notes in snowline.md. Scripts: scratch snowdump.js, snowc.js, looksnow.js.
 
 ## Next (exact)
-1. At 2026-12-16 the queue had nothing open this session may review (SW-1 and BLEND-1-FIX taken; MATH-G3/G4/G4b built by this session). A check-in is set; on it: `git fetch`, read only the LANES queue rows; take the oldest row with an empty reviewer column or a RE-REVIEW ask (WS-G2-A ws3/8/9/10/12/15; GRAM-G2 1-5, 7, 8; WS-G4; WS-G5; SKY-2G2 review 3 needs a NEW reviewer, not this session).
-2. Scripts (scratch, may be gone): rev/dump.js, mkg4.py, mkg5.py, mkgr.py, run1.js; skydump.js, looksky.js, skyhelp.js. If gone, rebuild from the "How" notes below.
+1. After SNOW-2 (2026-12-16) the queue had nothing open this session may review (MATH-G4d re-reviews col3/pv10k, built by this session, and 1G has it). A check-in is set; on it: `git fetch`, read only the LANES queue rows; take the oldest row with an empty reviewer column or a RE-REVIEW ask. Never: MATH-G3/G4/G4b/G3-FIX/G4d, SKY-2G2-FIX/FIX2, CASE re-reviews after CASE-1-FIX2 or SNOW-2 re-reviews (a new reviewer each round), anything built by this session. Stop check-ins after 3 empty ones.
+2. Scripts (scratch, may be gone): rev/dump.js, mkg4.py, mkg5.py, mkgr.py, run1.js; skydump.js, looksky.js, skyhelp.js; casedump.js, casedup.js, lookcase.js; snowdump.js, snowc.js, looksnow.js. If gone, rebuild from the "How" notes below.
 
 ## How
 - Dump unit data: `node <scratch>/rev/dump.js N` (stub WSU, prints every field). Play: `STDAUDIT=aud.json G2ONLY=... G2SHOTS=dir node run1.js` (runner = playwright + v2/tests/g2-math-pv.js). Audit: `python3 docs/v2-all/program/audit.py aud.json`, then `mk.py`.
