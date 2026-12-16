@@ -75,4 +75,10 @@ HoS 2026-12-15: "our best games must be rebuilt in 2.0 now. Stop patching the 1.
   when the map names levels; the game posts 'half-done' when he goes back (games/half.js).
 ## Next
 1. Waits on GAMES-SKY-2 (paint for the people, faces, title). When it comes: art/ + catalog rows, PAINT per part, faces on the heads, title picture.
-2. Review 2 asked in LANES (review queue, batch SKY-2G2); while it waits: AIM FOR misses in this seat, then review the oldest batch I did not build.
+2. Review 2 asked in LANES (review queue, batch SKY-2G2, 2026-12-16). While it waits (review gate): reviewing MATH-G3 (g3-math, 19 lessons)
+   5 at a time. Part 1 done (times1-5, `docs/v2-gallery/reviews/g3-math-b1.json`, notes in docs/v2-all/pieces/math.md).
+   EXACT NEXT STEP: part 2 = div1, div2, est1, est2, word3 -> `reviews/g3-math-b2.json`; then part 3 frac3a-e (b3); part 4 col3, meas3a, pat1, pv10k (b4).
+   How: read each .js, work every maker for every value it can draw; play with
+   `G2ONLY=g3-math/<p>,... G2SHOTS=<dir> node <runner> v2/tests/g2-math-pv.js` (runner: launch chromium, call the module, print oks/fails);
+   `STDAUDIT=<f> STDAUDIT_FAST=1 G2ONLY=... node <runner> v2/tests/g2-math-pv.js`, then `python3 docs/v2-all/program/audit.py <f>` and `mk.py`.
+   Merges: data.js conflicts are regenerated with mk.py; LANES and cards keep both sides.
