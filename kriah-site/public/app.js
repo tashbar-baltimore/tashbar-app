@@ -15,7 +15,7 @@ const RANKS = [
   {name:'Palace Guard',  steps:['beat','two','closed'],          why:'puts sounds together'},
   {name:'Captain of the Guard', steps:['sheva','long','siddur'],        why:'reads whole words'},
   {name:'Royal Advisor', steps:['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'], why:'knows the reading rules'},
-  {name:'Prince of the Kingdom', steps:['phrase','line'],                why:'reads the siddur smoothly'}];
+  {name:'Prince of the Kingdom', steps:['phrase','line','cword','pasuk'], why:'reads the siddur and the chumash smoothly'}];
 function rankOf(K){ let r = 0; for(let i=1;i<RANKS.length;i++){ if(RANKS[i].steps.every(s=>K.stepDone(s))) r=i; else break; }
   r = Math.max(r, K.S.rank||0);   // a rank once earned stays
   const nx = RANKS[r+1], left = nx ? RANKS.slice(1,r+2).flatMap(x=>x.steps).filter(s=>!K.stepDone(s)).length : 0;
@@ -599,7 +599,7 @@ function room(r){
       return `<li class="${d?'done':now?'now':''}"><span>${d?'&#10004;':now?'&#9654;':''}</span>${esc(s.name)}</li>`; }).join('')}</ol>`; }
   else if(r.id==='light'){ const xs=STEPS.filter(s=>RANKS[4].steps.includes(s.id));
     body=`<p>The reading rules. Each one he knows is a gold seal.</p><div class="seals">${xs.map(s=>`<div class="seal ${K.stepDone(s.id)?'on':''}"><i>&#10022;</i><small>${esc(s.name)}</small></div>`).join('')}</div>`; }
-  else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>He reads the siddur smoothly. The whole kingdom is proud of him.</p>`; }
+  else if(r.id==='summit'){ body=`<div class="bigcrown">&#9819;</div><h3>${name()}, Prince of the Kingdom</h3><p>He reads the siddur and the chumash smoothly. The whole kingdom is proud of him.</p>`; }
   app.innerHTML=`<section class="roomview"><div class="roombg ${r.one?'one':''}">${bg}</div><div class="roomcard"><h2>${esc(r.name)}</h2>${body}
     <div class="row"><button class="gold" data-go="palace">Back to the palace</button></div></div></section>`;
   app.querySelectorAll('[data-peg]').forEach(b=>b.onclick=()=>{ const it=K.ITEM[b.dataset.peg]; if(!it) return; const p=pegFor(it); if(!p) return;

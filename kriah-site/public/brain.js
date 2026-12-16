@@ -227,7 +227,7 @@ function Brain(S){
    {name:'Hearing sounds (no page)',items:by('ear').map(i=>i.id)},
    {name:'Letter + nekudah',need:['let','nek'],items:shuffle(by('beat').filter(i=>i.parts.some(p=>twinsOf(p).length)||['kometz','pasach','segol','tzeirei'].includes(i.neks[0]))).slice(0,12).map(i=>i.id)},
    {name:'Words',need:['beat'],items:shuffle([...by('two').slice(0,4),...by('closed').slice(0,4),...by('sheva').slice(0,4),...by('long').slice(0,3),...shuffle(by('siddur')).slice(0,8)]).map(i=>i.id)},
-   {name:'Reading rules and siddur lines',need:['long','siddur'],items:[...['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'].map(s=>shuffle(by(s))[0]),...shuffle(by('phrase')).slice(0,2),by('line')[0]].map(i=>i.id)},
+   {name:'Reading rules, siddur and chumash',need:['long','siddur'],items:[...['sheva2','vav','yud','quiet','chataf','dagesh','endpasach','katan'].map(s=>shuffle(by(s))[0]),...shuffle(by('phrase')).slice(0,2),by('line')[0],...shuffle(by('cword')).slice(0,2),by('pasuk')[0]].map(i=>i.id)},
    {name:'Meaning',need:['siddur'],items:[...shuffle(by('m1')).slice(0,6),...shuffle(by('m2')).slice(0,2),...shuffle(by('m3')).slice(0,2)].map(i=>i.id)}];
  }
  function sectionOk(steps){ return steps.every(s=>{ const h=BANK.filter(i=>i.step===s).flatMap(i=>recent(i.id)); return h.length && h.filter(x=>x.ok).length/h.length>=.55; }); }
