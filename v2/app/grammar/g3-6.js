@@ -6,7 +6,7 @@
    so the mark never decides the kind (MISTAKES 32). Every exclamation is a whole sentence (no "What a mess!").
    Builds on: Level 3, Lessons 4-5 (commands, exclamations). Engine: gr-unit.js. Story: Zeidy's barn party (g1-barn pages). Seat 3L2. */
 var B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var EM3 = ['.', '?', '!'], CE = ['a command', 'an exclamation'], CE2 = ['Command', 'Exclamation'];
+var EM3 = ['.', '?', '!'], CE = ['a command', 'an exclamation', 'a question'], CE2 = ['Command', 'Exclamation'];
 var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; }, ctx = function (w, s) { return '<p class="spsent">' + w + '<br><b>' + s + '</b></p>'; };
 var WM = 'Which end mark fits?', CQ = 'Command or exclamation?';
 GRU({
@@ -15,12 +15,13 @@ GRU({
   skill: 'I can end a command or an exclamation with the right mark.',
   builds: 'Level 3, Lesson 5: exclamations',
   photos: [['/pics/g1-barn-p3.webp', 'Shmuli, Eli and Abba laugh and eat at a long table with jam jars and challah'], ['/pics/g1-barn-p6.webp', 'Shmuli and Eli kneel in the hay as Zeidy holds up a lantern by a mother goat and her baby'], ['/pics/g1-barn-p7.webp', 'Shmuli gently pets a soft baby goat while Eli claps']],
-  hook: { label: 'The barn party', title: 'Zeidy is having a party at the barn!',
+  hook: { label: 'The barn party', title: 'Calm or <em>strong</em>?',
     pic: '/pics/g1-barn-cover.webp', alt: 'Shmuli, Eli, Abba and Zeidy peek over a fence at a red barn glowing with string lights',
+    pair: [{ text: '<b>Come in.</b> (softly)' }, { text: '<b>Watch out!</b> (shouted)' }], point: 'Both are commands. A calm one ends with a period. A strong one ends with !',
     lines: ['Zeidy says softly: <b>Come in.</b>', 'Eli shouts: <b>Watch out!</b>', 'Both are commands. Why different end marks?'] },
   hookb: P('Why does Eli use an exclamation mark?', sh('Watch out!'), ['He shouts it.', 'He asks Zeidy a question about it.', 'It is not a command at all.'], 0, 'He shouts it fast. A strong command ends with an exclamation mark.', { pay: 'You heard it!' }),
   warm: [
-    P('Which one is an exclamation? The end marks are hidden.', '', ['How big is the barn', 'How big the barn is', 'The barn is big'], 1, '<b>is</b> at the end and strong feeling: <b>How big the barn is!</b>'),
+    P('Which one is an exclamation? The end marks are hidden.', '', ['How big is the barn', 'How big the barn is', 'The barn is big'], 1, 'The word <b>is</b> at the end and strong feeling: <b>How big the barn is!</b>'),
     P(WM, ctx('Abba says it calmly:', 'The goats are asleep'), EM3, 0, 'Abba says it calmly. It tells. A period.')
   ],
   teach: [
@@ -30,7 +31,7 @@ GRU({
     { label: 'strong command', title: 'A <em>strong</em> command ends with !', text: 'Watch out for the goat!',
       steps: [['Eli shouts it fast. It tells Shmuli what to do.', [0, 1, 2, 3, 4], 'hA'], ['A strong command ends with an exclamation mark.', [5], 'hB'], ['It still tells you to do something. It is still a command.', []]],
       end: 'Strong command: an exclamation mark. Still a command.' },
-    { label: 'which kind?', title: 'Command or <em>exclamation</em>?', text: 'The baby goat is so tiny!',
+    { label: 'Which kind?', title: 'Command or <em>exclamation</em>?', text: 'The baby goat is so tiny!',
       steps: [['Does it tell anyone to do something? No.', []], ['It shows strong feeling.', [3, 4, 5], 'hA'], ['So it is an exclamation. It ends with !', [6], 'hB']],
       end: 'Tells you to do it? A command. Only shows feeling? An exclamation.' }
   ],
@@ -79,7 +80,7 @@ GRU({
     why: 'Abba shouted it fast. A strong command ends with an exclamation mark: <b>Grab the rope!</b>', pay: 'Sharp ears!',
     fix: B('Grab the rope!', 'Fix it. Build it.', 'A strong command: <b>Grab the rope!</b>', ['.']) },
   mixed: [
-    P('Command or fragment?', sh('Fed the goats.'), ['a command (do it now)', 'a fragment (no who)'], 1, 'It already happened, and it does not say who. A fragment.'),
+    P('Command or fragment?', sh('Fed the goats.'), ['a command (do it now)', 'a fragment (no who)', 'a question (it asks)'], 1, 'It already happened, and it does not say who. A fragment.'),
     P('Which line is written right?', '', ['Can Eli pet the goat?', 'can Eli pet the goat?', 'Can eli pet the goat?'], 0, 'Capital start, capital name, question mark: <b>Can Eli pet the goat?</b>'),
     P('Which question matches?', sh('The barn is warm.'), ['The barn is warm?', 'Is the barn warm?', 'Warm is the barn?'], 1, 'Move <b>is</b> to the front: <b>Is the barn warm?</b>')
   ],
@@ -98,5 +99,5 @@ GRU({
     P(CQ, sh('Come back here!'), CE, 0, 'It tells you to do something. A strong command.')
   ],
   done: { say: 'I can end commands and exclamations!', pic: '/pics/g1-barn-p8.webp', alt: 'Shmuli, Eli and Zeidy laugh together in the barn beside the mother goat',
-    made: 'What everyone said at the barn', home: 'say one calm command and one strong command. Which end mark fits each?' }
+    made: 'What everyone said at the barn', home: 'Say one calm command and one strong command. Which end mark fits each?' }
 });

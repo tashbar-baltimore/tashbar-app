@@ -15,12 +15,13 @@ GRU({
   skill: 'I can find every noun in a sentence.',
   builds: 'Level 2, Lesson 7: nouns',
   photos: [['/pics/g2-camp-c1p3.webp', 'Shmuli kneels by a blue backpack and packs a flashlight and a sleeping bag while Eli hugs his blanket'], ['/pics/g2-camp-c2p3.webp', 'Dov, Eli and Shmuli laugh and eat cupcakes in the glowing tent'], ['/pics/g2-camp-cover.webp', 'Shmuli, Eli and Dov lie in a glowing orange tent at dusk holding cupcakes']],
-  hook: { label: 'Naming words', title: 'Pack the bag! Name each thing.',
+  hook: { label: 'Naming words', title: 'Naming <em>words</em>',
     pic: '/pics/g2-camp-c1p3.webp', alt: 'In a cozy living room, Shmuli kneels by a blue backpack and packs a flashlight and a green sleeping bag while Eli hugs his blanket',
+    pair: [{ text: '<b>Shmuli</b> packed a <b>flashlight</b>.' }, { text: 'He put it in his <b>bag</b>.' }], point: 'Words that name a person, a place, an animal or a thing are nouns.',
     lines: ['<b>Shmuli packed a flashlight in his bag.</b>', 'Shmuli, flashlight, bag: they name someone or something.', 'Naming words are nouns.'] },
   hookb: P('Which words name something?', sh('Shmuli packed a flashlight in his bag.'), ['packed, in, his', 'flashlight, bag', 'a, his, packed'], 1, '<b>flashlight</b> and <b>bag</b> name things. Shmuli is a noun too!', { pay: 'Nouns!' }),
   warm: [
-    P('Does it need a comma?', sh('Eli hugged his blanket and smiled.'), ['yes, a comma', 'no, no comma'], 1, 'Smiled has no who. One subject part: no comma.'),
+    P('Does it need a comma?', sh('Eli hugged his blanket and smiled.'), ['yes, before the joining word', 'yes, just after the joining word', 'no comma'], 2, 'Smiled has no who. One subject part: no comma.'),
     P('Which is the subject part?', sh('Dov and Eli packed the bags.'), ['Dov', 'Dov and Eli', 'Dov and Eli packed'], 1, 'Who packed? <b>Dov and Eli</b>.')
   ],
   teach: [
@@ -79,9 +80,9 @@ GRU({
     why: 'Dov is a person. Names are nouns: <b>Dov, stone</b>.', pay: 'Every one!',
     fix: T('Dov found a smooth stone.', ['Dov', 'stone'], 'Fix it. Tap every noun.', 'Nouns: <b>Dov, stone</b>.') },
   mixed: [
-    P('Simple or compound?', sh('Eli slept, but Dov stayed up.'), ['one simple sentence', 'a compound sentence'], 1, 'Two subjects, each with its own predicate: compound.'),
+    P('Simple or compound?', sh('Eli slept, but Dov stayed up.'), ['one simple sentence', 'a compound sentence', 'a fragment'], 1, 'Two subjects, each with its own predicate: compound.'),
     P('Where does the comma go?', sh('We can read or we can sing.'), ['after or', 'after read', 'after sing'], 1, 'Before the joining word: <b>We can read, or we can sing.</b>'),
-    P('One predicate or two?', sh('Hop sniffed and hid.'), ['just one predicate', 'two predicates'], 1, 'Hop did two things: <b>sniffed</b> and <b>hid</b>.')
+    P('One predicate or two?', sh('Hop sniffed and hid.'), ['just one predicate', 'two predicates', 'no predicate at all'], 1, 'Hop did two things: <b>sniffed</b> and <b>hid</b>.')
   ],
   check: [
     P(WN, sh('The lantern flickered.'), ['flickered', 'lantern', 'the'], 1, 'The lantern: yes! <b>lantern</b> is a thing.'),
@@ -98,5 +99,5 @@ GRU({
     T('Hop peeked out of the tent.', ['Hop', 'tent'], TN, 'Nouns: <b>Hop, tent</b>.')
   ],
   done: { say: 'I can find every noun!', pic: '/pics/g2-camp-c2p3.webp', alt: 'Dov, Eli and Shmuli sit in the glowing tent laughing and eating cupcakes by flashlight',
-    made: 'Shmuli\'s packing list', home: 'name five nouns in your kitchen: people, places, animals or things.' }
+    made: 'Shmuli\'s packing list', home: 'Name five nouns in your kitchen: people, places, animals or things.' }
 });
