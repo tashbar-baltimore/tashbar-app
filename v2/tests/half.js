@@ -9,7 +9,8 @@ module.exports = async function (browser) {
   const win = { location: { pathname: '/' } }; new Function('window', 'location', fs.readFileSync(path.join(APP, 'games', 'half.js'), 'utf8'))(win, win.location);
   const MAP = win.HALF.map, banks = {};
   const bank = g => { if (banks[g]) return banks[g]; const w = {}; const f = path.join(APP, 'games', g, 'bank.js');
-    if (!fs.existsSync(f)) return null; new Function('window', fs.readFileSync(f, 'utf8'))(w); return (banks[g] = Object.values(w).find(v => v && v.levels)); };
+    if (!fs.existsSync(f)) return null; ['ws-bank.js'].forEach(x => { const e = path.join(APP, 'games', g, x); if (fs.existsSync(e)) new Function('window', fs.readFileSync(e, 'utf8'))(w); });   /* Snowline's Word Study levels */
+    new Function('window', fs.readFileSync(f, 'utf8'))(w); return (banks[g] = Object.values(w).find(v => v && v.levels)); };
   const bad = [];
   Object.keys(MAP).forEach(k => { const h = MAP[k], B = bank(h.game);
     if (!fs.existsSync(path.join(APP, k + '.html'))) bad.push(k + ': no lesson page');

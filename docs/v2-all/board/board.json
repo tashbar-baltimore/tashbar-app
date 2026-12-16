@@ -183,9 +183,9 @@
      {
       "row": "G-E2",
       "name": "Snowline",
-      "skills": "READ.PA, READ.PHON",
-      "status": "DRAFT, not reviewed: rebuilt in 2.0 (3D slope, 68 levels)",
-      "note": "Part two of the Grades 2-3 sound rungs; 2.0 phonics lessons (part one) not built yet.",
+      "skills": "WS.G2.U01-U15",
+      "status": "DRAFT, not reviewed: 15 levels, one per Word Study unit (Units 1-15), 723 words from her lists",
+      "note": "Each level practises its unit and mixes in every earlier unit. A lesson's Done screen opens its level (On to Snowline).",
       "page": "/games/snowline/index.html"
      }
     ]

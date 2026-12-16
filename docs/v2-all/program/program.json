@@ -93,75 +93,86 @@
       "lesson": "/g2-words/ws1.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U01",
-      "ladder": "READ.PA.L02.01"
+      "ladder": "READ.PA.L02.01",
+      "game": "Snowline, level WS1"
      },
      {
       "skill": "short e, o, u",
       "lesson": "/g2-words/ws2.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U02",
-      "ladder": "READ.PA.L02.01"
+      "ladder": "READ.PA.L02.01",
+      "game": "Snowline, level WS2"
      },
      {
       "skill": "two-letter blends",
       "lesson": "/g2-words/ws3.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U03",
-      "ladder": "READ.PHON.L02.02"
+      "ladder": "READ.PHON.L02.02",
+      "game": "Snowline, level WS3"
      },
      {
       "skill": "short and long a",
       "lesson": "/g2-words/ws4.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U04",
-      "ladder": "READ.LV.L02.01"
+      "ladder": "READ.LV.L02.01",
+      "game": "Snowline, level WS4"
      },
      {
       "skill": "short i and i_e",
       "lesson": "/g2-words/ws5.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U05",
-      "ladder": "READ.LV.L02.01"
+      "ladder": "READ.LV.L02.01",
+      "game": "Snowline, level WS5"
      },
      {
       "skill": "short o and o_e",
       "lesson": "/g2-words/ws6.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U06",
-      "ladder": "READ.LV.L02.01"
+      "ladder": "READ.LV.L02.01",
+      "game": "Snowline, level WS6"
      },
      {
       "skill": "short u and u_e",
       "lesson": "/g2-words/ws7.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U07",
-      "ladder": "READ.LV.L02.01"
+      "ladder": "READ.LV.L02.01",
+      "game": "Snowline, level WS7"
      },
      {
       "skill": "soft c and g",
       "lesson": "/g2-words/ws8.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U08",
-      "ladder": "READ.PHON.L03.03"
+      "ladder": "READ.PHON.L03.03",
+      "game": "Snowline, level WS8"
      },
      {
       "skill": "digraphs ch, tch, sh, ph, th, ng, wh",
       "lesson": "/g2-words/ws9.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U09",
-      "ladder": "READ.PHON.L02.01"
+      "ladder": "READ.PHON.L02.01",
+      "game": "Snowline, level WS9"
      },
      {
       "skill": "three-letter blends",
       "lesson": "/g2-words/ws10.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U10",
-      "ladder": "READ.PHON.L02.02"
+      "ladder": "READ.PHON.L02.02",
+      "game": "Snowline, level WS10"
      },
      {
       "skill": "long a (ai, ay, ea, eigh, ey)",
       "lesson": "/g2-words/ws11.html",
       "source": "Mrs. Khaver Grade 2 book",
+      "game": "Snowline, level WS11",
       "code": "WS.G2.U11",
       "ladder": "READ.LV.L02.02"
      },
@@ -169,6 +180,7 @@
       "skill": "long i (i, y, igh, ie)",
       "lesson": "/g2-words/ws12.html",
       "source": "Mrs. Khaver Grade 2 book",
+      "game": "Snowline, level WS12",
       "code": "WS.G2.U12",
       "ladder": "READ.LV.L03.02"
      },
@@ -176,6 +188,7 @@
       "skill": "long o (o, oa, ow, oe)",
       "lesson": "/g2-words/ws13.html",
       "source": "Mrs. Khaver Grade 2 book",
+      "game": "Snowline, level WS13",
       "code": "WS.G2.U13",
       "ladder": "READ.LV.L02.02"
      },
@@ -183,6 +196,7 @@
       "skill": "long e (e, ee, ea, ie, y, ey)",
       "lesson": "/g2-words/ws14.html",
       "source": "Mrs. Khaver Grade 2 book",
+      "game": "Snowline, level WS14",
       "code": "WS.G2.U14",
       "ladder": "READ.LV.L02.02"
      },
@@ -190,6 +204,7 @@
       "skill": "long u (u_e, ew, ue, u)",
       "lesson": "/g2-words/ws15.html",
       "source": "Mrs. Khaver Grade 2 book",
+      "game": "Snowline, level WS15",
       "code": "WS.G2.U15",
       "ladder": "READ.LV.L03.02"
      },

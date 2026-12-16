@@ -4,7 +4,7 @@
    The page never decides right or wrong: it sends SNOWBANK.judge(level, item number, the gate he skied) and gets the verdict back.
    Item kinds (the right gate is d[AT[kind]]): read, non, spell, swap, ls, chop, adde, cloze, ed, oo, oc, split (see 1.0's file header). */
 (function () {
-var AT = { oc: 2, read: 1, non: 1, spell: 1, swap: 3, ls: 2, chop: 2, adde: 2, cloze: 2, ed: 2, oo: 2, split: 2 };
+var AT = { oc: 2, read: 1, non: 1, spell: 1, swap: 3, ls: 2, chop: 2, adde: 2, cloze: 2, ed: 2, oo: 2, split: 2, sort: 2, fit: 2, rhyme: 2 };   /* sort, fit, rhyme: the Word Study levels (ws-bank.js) */
 var FIXED = { ls: ['long', 'short'], ed: ['t', 'd', 'id'], oo: ['moon', 'book'], oc: ['open', 'closed'] };   /* kinds whose gates are always the same words */
 var RAW = [
   /* 1 First Tracks */
@@ -95,10 +95,15 @@ function items(row) {
   });
 }
 function gates(d) { var k = AT[d[0]]; if (k == null) return []; if (FIXED[d[0]]) return FIXED[d[0]].slice(); return d.slice(k, k + 3).map(String); }
-var LV = RAW.map(function (r, i) { return { id: r[0], n: i, ch: r[1], kind: r[2], skill: r[3], name: r[4], items: items(r) }; });
+/* THE LEVEL LIST (launch seat 1G, 2026-12-16): the Word Study map first, one level per unit in unit order (ws-bank.js, made from the lessons
+   by mk-ws.js), on slopes 1-8; 1.0's Grade 3 sound rungs (G3, slopes 9-12) wait, unplayed, until her Grade 3 Word Study units are mapped. 1.0's Grade 2 rung levels
+   (slopes 1-8 of RAW) are replaced by the Word Study units, which teach the same sounds in Mrs. Khaver's order. */
+var WS = (window.SNOW_WS || []).map(function (w) { return { id: w.id, ch: w.ch, kind: 'mix', skill: w.skill, name: w.name, lesson: w.lesson, rule: w.rule, sortSay: w.sortSay, example: w.example, items: w.items }; });
+var G3 = RAW.filter(function (r) { return +r[1].slice(1) >= 9; }).map(function (r) { return { id: r[0], ch: r[1], kind: r[2], skill: r[3], name: r[4], items: items(r) }; });
+var LV = WS.map(function (l, i) { l.n = i; return l; });   /* G3 is kept for when her Grade 3 units are mapped; a level with no lesson is not played (launch prompt: one level per skill of the map) */
 var BY = {}; LV.forEach(function (l) { BY[l.id] = l; });
 window.SNOWBANK = {
-  levels: LV, chapters: CH.map(function (c) { return { id: c[0], name: c[1], levels: LV.filter(function (l) { return l.ch === c[0]; }).map(function (l) { return l.id; }) }; }),
+  levels: LV, chapters: CH.map(function (c) { return { id: c[0], name: c[1], levels: LV.filter(function (l) { return l.ch === c[0]; }).map(function (l) { return l.id; }) }; }).filter(function (c) { return c.levels.length; }),   /* a slope with no unit built yet is not shown */
   level: function (id) { return BY[id] || null; },
   /* what the screen may show: the item WITHOUT its key (the gates are given in a fixed or shuffled order, never right-first) */
   item: function (lv, i) { var l = BY[lv], d = l && l.items[i]; if (!d) return null; var g = gates(d);

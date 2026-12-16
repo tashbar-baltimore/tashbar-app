@@ -1,5 +1,6 @@
 /* 2.0 TEST: Snowline 2.0 (v2/app/games/snowline/), the phonics game, played as a made-up boy.
-   1. The bank (and its WHY): 68 levels in ladder order (A1..L7), 400+ items, every item's key is one of its gates, no two gates alike, 2-3 gates,
+   1. The bank (and its WHY): the Word Study levels first, one per built unit of v2/app/g2-words in unit order with the unit's skill code
+      (ws-bank.js, made by mk-ws.js: it must be current), and nothing else; 400+ items, every item's key is one of its gates, no two gates alike, 2-3 gates,
       every item has a prompt, a WHY and a "How to do it" (the lesson's words).
    2. The page: builds v2/, plays the opening and one run of 20 gates at 1366x768 with 2 misses on purpose and the first 4 gates at
       390x844. Checks: no page errors; the judge decides (the page never holds the key); a miss shows the WHY card and the gate comes
@@ -11,9 +12,17 @@ module.exports = async function (browser) {
   const out = { fails: [], oks: [] }, D = path.join(R, 'v2', 'app', 'games', 'snowline');
   /* ---------- 1. the bank ---------- */
   const win = {}; const run = f => new Function('window', fs.readFileSync(path.join(D, f), 'utf8'))(win);
-  run('bank.js'); run('help.js'); const B = win.SNOWBANK, H = win.SNOWHELP;
+  const before = fs.readFileSync(path.join(D, 'ws-bank.js'), 'utf8'); cp.execFileSync('node', [path.join(D, 'mk-ws.js')]);
+  if (fs.readFileSync(path.join(D, 'ws-bank.js'), 'utf8') !== before) out.fails.push('Snowline: ws-bank.js was not current with the Word Study units (now remade: commit it)');
+  run('ws-bank.js'); run('bank.js'); run('help.js'); const B = win.SNOWBANK, H = win.SNOWHELP;
   const ids = B.levels.map(l => l.id).join(' ');
-  if (B.levels.length !== 68) out.fails.push('Snowline bank: ' + B.levels.length + ' levels, want 68');
+  const units = fs.readdirSync(path.join(R, 'v2', 'app', 'g2-words')).filter(f => /^ws\d+\.js$/.test(f)).map(f => +f.match(/\d+/)[0]).sort((a, b) => a - b);
+  const wsl = B.levels.filter(l => /^WS\d+$/.test(l.id));
+  if (wsl.map(l => l.id).join(' ') !== units.map(n => 'WS' + n).join(' ')) out.fails.push('Snowline: Word Study levels ' + wsl.map(l => l.id).join(' ') + ' do not follow the units ' + units.join(' '));
+  wsl.forEach((l, k) => { if (l.n !== k) out.fails.push(l.id + ' is not before the Grade 3 rungs'); if (l.skill !== 'WS.G2.U' + String(l.id.slice(2)).padStart(2, '0')) out.fails.push(l.id + ' skill code ' + l.skill + ' is not the map code');
+    if (!fs.existsSync(path.join(R, 'v2', 'app', l.lesson + '.html'))) out.fails.push(l.id + ' has no lesson page ' + l.lesson);
+    ['read', 'sort', 'fit', 'rhyme'].forEach(k2 => { if (!l.items.some(d => d[0] === k2)) out.fails.push(l.id + ' has no ' + k2 + ' items'); }); });
+  if (B.levels.length !== wsl.length) out.fails.push('Snowline bank: ' + B.levels.length + ' levels, want ' + wsl.length + ' (one per Word Study unit)');
   let n = 0, bad = [];
   B.levels.forEach((l, k) => {
     if (l.n !== k) bad.push(l.id + ' out of order');
@@ -28,9 +37,9 @@ module.exports = async function (browser) {
   B.levels.forEach(l => l.items.forEach((d, i) => { const it = B.item(l.id, i), a = B.judge(l.id, i, '').right;
     if (it.kind === 'chop' && /·/.test(H.why(it, a)) && H.sounds(it.word).filter(x => x !== '(e)').length !== Number(a)) bad.push(l.id + '#' + i + ' chop sound line does not match ' + a);
     if (/^(read|spell)$/.test(it.kind) && /·/.test(H.why(it, a)) && !H.safe(a, l.id)) bad.push(l.id + '#' + i + ' sound line on a word the splitter is not sure of'); }));
-  if (!/Keep the y/.test(H.howTo(B.item('L3', 0)).steps.join(' '))) bad.push('L3 How to do it never says to keep the y after a vowel');
+  if (B.level('L3') && !/Keep the y/.test(H.howTo(B.item('L3', 0)).steps.join(' '))) bad.push('L3 How to do it never says to keep the y after a vowel');
   if (n < 400) out.fails.push('Snowline bank: only ' + n + ' items (want 400+)');
-  if (bad.length) out.fails.push('Snowline bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Snowline bank: 68 levels in order, ' + n + ' items, every key on a gate, help for every item');
+  if (bad.length) out.fails.push('Snowline bank: ' + bad.length + ' problems, e.g. ' + bad.slice(0, 5).join('; ')); else out.oks.push('Snowline bank: ' + B.levels.length + ' levels in order (' + wsl.length + ' Word Study units first), ' + n + ' items, every key on a gate, help for every item');
   if (!browser) return out;
   /* ---------- 2. the page ---------- */
   const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'v2snow-'));
