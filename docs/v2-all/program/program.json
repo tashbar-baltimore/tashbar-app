@@ -755,7 +755,9 @@
      },
      {
       "skill": "Add and take away within 10, mixed",
-      "lesson": "",
+      "lesson": "/g1-math/addsub.html",
+      "code": "MATH.OPS.L02.02",
+      "game": "The Sky Bridges, take-away rung",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
