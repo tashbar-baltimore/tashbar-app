@@ -31,11 +31,12 @@ function analyze(w){
     if(c.b==='ו' && (c.m.includes(M.cholam2) || vow==='cholam')){ vow='cholam'; needs.add('vav'); needs.add('line'); }   // the letter Vov saying "vo" (מִצְוֹת)
     if(c.b==='ו' && dag && !vow) throw new Error('Unclear Vav in '+w);
     // quiet helpers: Yud after a nekudah; Alef or Hei with nothing under them
-    if(c.b==='י' && !vow && !dag && i>0 && !prevBare){ c.quiet=true; needs.add('yud');
+    const nx=C[i+1], vavVowel = nx && nx.b==='ו' && (nx.m===M.dag || nx.m===M.cholam);         // יוּ, יוֹ: the Yud is a letter
+    if(c.b==='י' && !vow && !dag && i>0 && !prevBare && !vavVowel){ c.quiet=true; needs.add('yud');
       if(!['chirik','tzeirei','segol'].includes(lastVow)) needs.add('phrase');              // "ai" as in חַי
       if(C[i+1] && C[i+1].b==='ו' && !C[i+1].m){ needs.add('line'); C[i+1].skip=true; } // ָיו says "awv"
       return; }
-    if('אה'.includes(c.b) && !vow && !dag && i>0){ c.quiet=true; needs.add('quiet'); if(!last) needs.add('line'); letters.push(c.b); return; }
+    if('אה'.includes(c.b) && !vow && !dag && i>0 && !vavVowel){ c.quiet=true; needs.add('quiet'); if(!last) needs.add('line'); letters.push(c.b); return; }
     if(c.b==='ה' && dag && last) needs.add('line');                                     // Mappik
     // the letter itself
     let id=c.b; if('בכפת'.includes(c.b)) id = dag ? c.b+M.dag : c.b;
@@ -190,6 +191,17 @@ const BOOKS = [
   ['וְצִוָּנוּ עַל נְטִילַת יָדָיִם',"v'tzi-vaw-noo al n'tee-las yaw-daw-yim",'and told us to wash our hands.'],
   ['שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד',"sh'ma yis-raw-ayl (Hashem) e-lo-kay-noo (Hashem) e-chawd",'Hear, Yisrael: Hashem is our G-d, Hashem is One.'],
   ['בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד',"baw-rooch shaym k'vod mal-choo-so l'o-lawm vaw-ed",'Blessed is the Name of the glory of His kingdom forever and ever.']]},
+ {id:'shema', name:'Shema: Veahavta', cover:'שְׁמַע', kodesh:true, needs:['line'], lines:[
+  ['וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ',"v'aw-hav-taw ays (Hashem) e-lo-ke-chaw",'Love Hashem, your G-d,'],
+  ['בְּכָל לְבָבְךָ וּבְכָל נַפְשְׁךָ וּבְכָל מְאֹדֶךָ',"b'chol l'vawv-chaw oo-v'chol naf-sh'chaw oo-v'chol m'o-de-chaw",'with all your heart, all your soul and all you have.'],
+  ['וְהָיוּ הַדְּבָרִים הָאֵלֶּה',"v'haw-yoo ha-d'vaw-reem haw-ay-leh",'These words'],
+  ['אֲשֶׁר אָנֹכִי מְצַוְּךָ הַיּוֹם עַל לְבָבֶךָ',"a-sher aw-no-chee m'tza-v'chaw ha-yom al l'vaw-ve-chaw",'that I command you today shall be on your heart.'],
+  ['וְשִׁנַּנְתָּם לְבָנֶיךָ וְדִבַּרְתָּ בָּם',"v'shi-nan-tawm l'vaw-ne-chaw v'di-bar-taw bawm",'Teach them to your children and speak of them'],
+  ['בְּשִׁבְתְּךָ בְּבֵיתֶךָ וּבְלֶכְתְּךָ בַדֶּרֶךְ',"b'shiv-t'chaw b'vay-se-chaw oo-v'lech-t'chaw va-de-rech",'when you sit at home and when you walk on the way,'],
+  ['וּבְשָׁכְבְּךָ וּבְקוּמֶךָ',"oo-v'shawch-b'chaw oo-v'koo-me-chaw",'when you lie down and when you get up.'],
+  ['וּקְשַׁרְתָּם לְאוֹת עַל יָדֶךָ',"oo-k'shar-tawm l'os al yaw-de-chaw",'Tie them as a sign on your hand,'],
+  ['וְהָיוּ לְטֹטָפֹת בֵּין עֵינֶיךָ',"v'haw-yoo l'to-taw-fos bayn ay-ne-chaw",'and they shall be tefillin between your eyes.'],
+  ['וּכְתַבְתָּם עַל מְזֻזוֹת בֵּיתֶךָ וּבִשְׁעָרֶיךָ',"oo-ch'sav-tawm al m'zoo-zos bay-se-chaw oo-vish-aw-re-chaw",'Write them on the mezuzos of your house and your gates.']]},
 ];
 const PER_PAGE = 4, MIN_LINES = 6;
 // what each line needs, worked out once
@@ -255,6 +267,6 @@ function read(ctx,x){
     app.querySelector('#bshelf').onclick=()=>open(ctx); }
   page(); }
 
-const API = {analyze, clusters, BOOKS, known, canRead, shelf, nextBook, open, MIN_LINES};
+const API = {analyze, clusters, BOOKS, KATAN_WORDS, known, canRead, shelf, nextBook, open, MIN_LINES};
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.KriahLibrary = API;
 })(typeof self !== 'undefined' ? self : this);

@@ -346,3 +346,50 @@ How it was checked (2026-12-16): each word read by eye, letter by letter and nek
 |  | לְעוֹלָם | Lamed, Ayin, Mem sofis | cholam, kometz | sheva, vav, closed, two | l'o-lawm |
 |  | וָעֶד | Vov, Ayin, Daled | kometz, segol | closed, two | vaw-ed |
 
+## 15. Shema: Veahavta (kodesh: for the rebbe to check)
+
+| Line | Word | Letters | Nekudos | Needs | Sound |
+|---|---|---|---|---|---|
+| 1. Love Hashem, your G-d, | וְאָהַבְתָּ | Vov, Alef, Hei, Veis, Tuf | kometz, pasach | sheva, sheva2, two, long | v'aw-hav-taw |
+|  | אֵת | Alef, Suf | tzeirei | closed | ays |
+|  | ה׳ |  |  | siddur | (Hashem) |
+|  | אֱלֹקֶיךָ | Alef, Lamed, Kuf, Chaf sofis | cholam, segol, kometz | chataf, yud, two, long | e-lo-ke-chaw |
+| 2. with all your heart, all your soul and all you have. | בְּכָל | Beis, Chaf, Lamed | kometz | sheva, closed, katan | b'chol |
+|  | לְבָבְךָ | Lamed, Veis, Chaf sofis | kometz | sheva, sheva2, line, katan, two | l'vawv-chaw |
+|  | וּבְכָל | Veis, Chaf, Lamed | shuruk, kometz | vav, sheva2, line, closed, katan, two | oo-v'chol |
+|  | נַפְשְׁךָ | Nun, Fei, Shin, Chaf sofis | pasach, kometz | sheva2, line, two | naf-sh'chaw |
+|  | וּבְכָל | Veis, Chaf, Lamed | shuruk, kometz | vav, sheva2, line, closed, katan, two | oo-v'chol |
+|  | מְאֹדֶךָ | Mem, Alef, Daled, Chaf sofis | cholam, segol, kometz | sheva, two, long | m'o-de-chaw |
+| 3. These words | וְהָיוּ | Vov, Hei, Yud | kometz, shuruk | sheva, two | v'haw-yoo |
+|  | הַדְּבָרִים | Hei, Daled, Veis, Reish, Mem sofis | pasach, kometz, chirik | dagesh, sheva2, yud, closed, two, long | ha-d'vaw-reem |
+|  | הָאֵלֶּה | Hei, Alef, Lamed | kometz, tzeirei, segol | dagesh, quiet, two, long | haw-ay-leh |
+| 4. that I command you today shall be on your heart. | אֲשֶׁר | Alef, Shin, Reish | segol | chataf, closed, two | a-sher |
+|  | אָנֹכִי | Alef, Nun, Chaf | kometz, cholam, chirik | yud, two, long | aw-no-chee |
+|  | מְצַוְּךָ | Mem, Tzadik, Vov, Chaf sofis | pasach, kometz | sheva, dagesh, sheva2, two | m'tza-v'chaw |
+|  | הַיּוֹם | Hei, Yud, Mem sofis | pasach, cholam | dagesh, vav, closed, two | ha-yom |
+|  | עַל | Ayin, Lamed | pasach | closed | al |
+|  | לְבָבֶךָ | Lamed, Veis, Chaf sofis | kometz, segol | sheva, two, long | l'vaw-ve-chaw |
+| 5. Teach them to your children and speak of them | וְשִׁנַּנְתָּם | Vov, Shin, Nun, Tuf, Mem sofis | chirik, pasach, kometz | sheva, dagesh, sheva2, closed, two, long | v'shi-nan-tawm |
+|  | לְבָנֶיךָ | Lamed, Veis, Nun, Chaf sofis | kometz, segol | sheva, yud, two, long | l'vaw-ne-chaw |
+|  | וְדִבַּרְתָּ | Vov, Daled, Beis, Reish, Tuf | chirik, pasach, kometz | sheva, dagesh, sheva2, two, long | v'di-bar-taw |
+|  | בָּם | Beis, Mem sofis | kometz | closed | bawm |
+| 6. when you sit at home and when you walk on the way, | בְּשִׁבְתְּךָ | Beis, Shin, Veis, Tuf, Chaf sofis | chirik, kometz | sheva, sheva2, line, two | b'shiv-t'chaw |
+|  | בְּבֵיתֶךָ | Beis, Veis, Suf, Chaf sofis | tzeirei, segol, kometz | sheva, yud, two, long | b'vay-se-chaw |
+|  | וּבְלֶכְתְּךָ | Veis, Lamed, Chaf, Tuf, Chaf sofis | shuruk, segol, kometz | vav, sheva2, line, two, long | oo-v'lech-t'chaw |
+|  | בַדֶּרֶךְ | Veis, Daled, Reish, Chaf sofis | pasach, segol | dagesh, closed, two, long | va-de-rech |
+| 7. when you lie down and when you get up. | וּבְשָׁכְבְּךָ | Veis, Shin, Chaf, Beis, Chaf sofis | shuruk, kometz | vav, sheva2, line, katan, two, long | oo-v'shawch-b'chaw |
+|  | וּבְקוּמֶךָ | Veis, Kuf, Mem, Chaf sofis | shuruk, segol, kometz | vav, sheva2, line, two, long | oo-v'koo-me-chaw |
+| 8. Tie them as a sign on your hand, | וּקְשַׁרְתָּם | Kuf, Shin, Reish, Tuf, Mem sofis | shuruk, pasach, kometz | vav, sheva2, line, closed, two, long | oo-k'shar-tawm |
+|  | לְאוֹת | Lamed, Alef, Suf | cholam | sheva, vav, closed | l'os |
+|  | עַל | Ayin, Lamed | pasach | closed | al |
+|  | יָדֶךָ | Yud, Daled, Chaf sofis | kometz, segol | two, long | yaw-de-chaw |
+| 9. and they shall be tefillin between your eyes. | וְהָיוּ | Vov, Hei, Yud | kometz, shuruk | sheva, two | v'haw-yoo |
+|  | לְטֹטָפֹת | Lamed, Tes, Fei, Suf | cholam, kometz | sheva, closed, two, long | l'to-taw-fos |
+|  | בֵּין | Beis, Nun sofis | tzeirei | yud, closed | bayn |
+|  | עֵינֶיךָ | Ayin, Nun, Chaf sofis | tzeirei, segol, kometz | yud, two, long | ay-ne-chaw |
+| 10. Write them on the mezuzos of your house and your gates. | וּכְתַבְתָּם | Chaf, Suf, Veis, Tuf, Mem sofis | shuruk, pasach, kometz | vav, sheva2, line, closed, two, long | oo-ch'sav-tawm |
+|  | עַל | Ayin, Lamed | pasach | closed | al |
+|  | מְזֻזוֹת | Mem, Zayin, Suf | kubutz, cholam | sheva, vav, closed, two | m'zoo-zos |
+|  | בֵּיתֶךָ | Beis, Suf, Chaf sofis | tzeirei, segol, kometz | yud, two, long | bay-se-chaw |
+|  | וּבִשְׁעָרֶיךָ | Veis, Shin, Ayin, Reish, Chaf sofis | shuruk, chirik, kometz, segol | vav, sheva2, yud, two, long | oo-vish-aw-re-chaw |
+

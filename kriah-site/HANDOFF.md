@@ -180,6 +180,6 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
   Crown and king (כֶּתֶר מֶלֶךְ זָקֵן), A wise king (little sentences), In the palace (a quiet Sheva in the middle: מִגְדָּל, אַרְמוֹן,
   מִשְׁפָּחָה), Good words (בֹּקֶר טוֹב, תּוֹדָה רַבָּה, מַזָּל טוֹב, חַג שָׂמֵחַ, רְפוּאָה שְׁלֵמָה). The checker now knows the end Pasach.
   Decided: Kubutz is written "oo" like everywhere in brain.js (שֻׁלְחָן "shool-chawn"); חֹל left out (sand or weekday without its Vav).
-- **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures); a whole
-  siddur page (V'ahavta) needs the analyzer to learn a Yud before וּ (וְהָיוּ) and Kometz before a Sheva that is not Katan (וּבְשָׁכְבְּךָ):
-  today it stops on the first (it throws, never guesses) and puts the second on the top step.
+- **A whole siddur page:** book 15, Shema: Veahavta (the first paragraph, 10 lines, kodesh). The analyzer learned a Yud before וּ
+  (וְהָיוּ) and an Alef before וֹ (לְאוֹת); two Shevas in a row ask for the top step. 15 books, 314 words.
+- **NEXT:** pictures beside the early books' words when FRONT's KRIAH-WORDS-1 pictures arrive (waits on the pictures).

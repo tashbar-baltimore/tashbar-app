@@ -12,13 +12,14 @@ const cons = (b,m) => { if('בכפת'.includes(b)) b = m.includes('\u05BC') ? b+
 // spell a word back, sound by sound, the plain Ashkenazi way
 function spell(w){
   if(w==='ה׳') return 'hashem';
-  const C = Lib.clusters(w); let out='';
+  const C = Lib.clusters(Lib.KATAN_WORDS.includes(w) ? w.replace('\u05B8','\u05C7') : w); let out='';
   for(let i=0;i<C.length;i++){ const {b,m}=C[i], n=C[i+1], dag=m.includes('\u05BC'), vk=[...m].find(x=>V[x]);
     if(b==='ו' && !vk && dag && (i===0 || !/[\u05B0-\u05BB\u05C7]/.test(C[i-1].m))){ out+='oo'; continue; }               // shuruk
     if(b==='ו' && m==='\u05B9' && i>0 && !/[\u05B0-\u05BB\u05C7]/.test(C[i-1].m)){ out+='o'; continue; }                   // cholam male
-    if(b==='י' && !m && i>0 && /[\u05B4\u05B5\u05B6]/.test(C[i-1].m)) continue;                                            // helper Yud
-    if(b==='י' && !m && i>0 && /[\u05B7\u05B8]/.test(C[i-1].m)){ out+= (n&&n.b==='ו'&&!n.m) ? (i++, 'v') : 'i'; continue; } // ai, awv
-    if('אה'.includes(b) && !m && i>0) continue;                                                                             // quiet
+    const yv = n && n.b==='ו' && (n.m==='\u05BC' || n.m==='\u05B9');                                                         // יוּ: Yud is a letter
+    if(b==='י' && !m && i>0 && /[\u05B4\u05B5\u05B6]/.test(C[i-1].m)) { if(!yv) continue; }                                            // helper Yud
+    if(b==='י' && !m && i>0 && /[\u05B7\u05B8]/.test(C[i-1].m) && !yv){ out+= (n&&n.b==='ו'&&!n.m) ? (i++, 'v') : 'i'; continue; } // ai, awv
+    if('אה'.includes(b) && !m && i>0 && !yv) continue;                                                                             // quiet
     if(!n && 'חע'.includes(b) && m.includes('\u05B7') && i>0){ out += 'a'+cons(b,m); continue; }                    // Pasach at the end: said first
     out += cons(b,m);
     if(vk) out += V[vk];
