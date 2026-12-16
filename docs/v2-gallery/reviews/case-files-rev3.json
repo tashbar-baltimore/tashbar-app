@@ -1,0 +1,20 @@
+{
+  "id": "CASE-1 (The Case Files 2.0, review 1)",
+  "reviewer": "independent (did not build it): session_0185JPkwjujQZgcuURgNaXNs, seat REV3",
+  "date": "2026-12-16",
+  "kind": "game",
+  "scores": {"look": 3, "correctness": 4, "excitement": 3, "fun": 3, "feel": 4},
+  "verdict": "Needs work (G8: every score must be 5 before it is finished). Every one of the 536 documents has the right key, and the WHY card teaches well. But one rule (a comma after a short opening, K1) is marked wrong in some documents and shown as right in others. The story and the people are hidden while he plays.",
+  "wrong": [],
+  "checked": [
+    "All 536 documents by hand against the note, its fixed copy, the key and the tiles: M1 M2 M3 S1 A1 A2 C1 Q1 U1 U2 K1 K2 T1 T2 X1 E1 F1 W1 W2 P1 Z1. Every spot key is the 0-based word the fixed copy changes (or ok for a clean one); every multi key (Q1 talking marks, T1 title capitals) names every word that changes; every pick and fix key is a tile; every type key can be built from the blocks; every F1 seal order is Dear / message / closing / name.",
+    "node v2/tests/case.js: rc=0, 0 FAIL (bank; M1 at 1366x768 with 2 misses to the end card; Q1, X1 and F1 at 390x844 with a miss each).",
+    "Looked at 1366x768 (M1, K1, W2) and 390x844 (Q1, F1): the opening, the first document and a miss with its WHY card. Text is big and readable; tap targets are large; nothing runs off the screen."
+  ],
+  "change": [
+    "Correctness, one rule two ways (K1 against C1, Z1): K10, K13, K15, K111, K114, K116 and K118 mark a short opening with no comma as a mistake ('Before Pesach the families need food.'). But the fixed copies of C12 ('On Tuesday the post office opened late.'), C17 ('In March the river rises.') and Z16 ('On Tuesday the press ran all night.') show the same thing as right, while K113 shows 'On Sunday, the hall is shut.' Most style guides call that comma optional after a short phrase. Fix it one of two ways: keep K1's mistakes to clause openers and long openers (When/Because/If/Since/As/While ..., 'Later that day', 'Early this morning'), or add the comma to the C12, C17 and Z16 fixed copies so the game never contradicts itself.",
+    "WHY card for a missing mark: when the mistake is a mark that is missing (a comma in K1/K2/C1/E1/T2/Z1, a talking mark in Q1), 'THE NOTE' strikes out the word ('Before ~~Pesach~~ the families'), which tells him the word was wrong. Show the word unstruck with a red caret or gap where the mark goes; keep the strike for a wrong word (U1/U2/X1/F1).",
+    "Excitement and look (G0, G5): while he plays, the documents cover the bottom 40% of the street, Reb Tzvi is only a hat behind the paper, and nothing on the screen shows the case (the clues found, the box, the town). Put the story on the play screen: the case board's pins (for example 2 of 7 clues), a short line from Reb Tzvi between documents, and the people pictures (GAME-E4-1, the HOS QUESTION on the card). Small: A222 'The four horses' cart' is an odd sentence; F118 ('The council will meet on Tuesday at noon.') is plain, not clearly formal."
+  ],
+  "not_checked": ["G4 every word spoken (sound was not checked)", "G6 5-minute random tapping at CPU 4x", "the 'Crack the clue!' rounds and the end of the case were not played by hand"]
+}
