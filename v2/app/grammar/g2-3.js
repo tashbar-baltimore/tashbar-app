@@ -69,7 +69,7 @@ GRU({
       B('Wipe your feet.', 'It is a command. Fix it.', 'It tells you to do something. A period.', ['?'], { from: 'Wipe your feet?', to: 'Wipe your feet.' }),
       B('Close the door.', 'It is a command. Fix it.', 'It tells you to do something. A period.', ['?'], { from: 'Close the door?', to: 'Close the door.' }),
       B('What a great sukkah!', 'It shows a feeling. Fix it.', 'A strong feeling: <b>What a great sukkah!</b>', ['.'], { from: 'What a great sukkah.', to: 'What a great sukkah!' }),
-      B('Shake the rain off.', 'Add your own command to the sign.', 'A command tells someone to do something: <b>Shake the rain off.</b> or <b>Take a towel.</b>', ['take', 'towel', 'a'], { alt: ['Take a towel.', 'Take the towel.', 'Shake the towel.', 'Shake a towel.'], to: '*', show: '<p class="spsent">Use some of the words. Start with the action.</p>' })
+      B('Shake the rain off.', 'Add your own command to the sign.', 'A command tells someone to do something: <b>Shake the rain off.</b> or <b>Take a towel.</b>', ['take', 'towel', 'a'], { alt: ['Take a towel.', 'Take the towel.', 'Shake the towel.', 'Shake a towel.', 'Shake off the rain.', 'Shake the towel off.', 'Shake off the towel.', 'Take the towel off.', 'Take off the towel.'], to: '*', show: '<p class="spsent">Use some of the words. Start with the action.</p>' })
     ] },
   oops: { who: 'Naftali', say: 'Naftali says this has no naming part. Is he right?', wrote: 'Naftali read: <b>Sit down.</b>',
     opts: ['No. The naming part is a hidden you.', 'Yes. It is a fragment.', 'Yes. It needs a question mark.'], right: 0,
