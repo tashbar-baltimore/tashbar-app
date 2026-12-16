@@ -155,10 +155,10 @@ function start(id, race) {
   W.setMood(ch); W.lanterns(has('lanterns')); W.gold(has('gold')); W.speed(race ? 15.5 : 13); W.ride(true); W.tuck(false); SFX.wind(true, 0.04);
   ui.innerHTML = '<div class="sl-run"><div id="hud"></div><div class="sl-card" id="card"></div><div class="sl-why" id="why" hidden></div><div class="sl-hint" id="hint" hidden></div></div>';
   hud();
-  const lines = race ? ['Race run! Every sound of this slope, fast.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to win the race.'] : SLOPE[ch];
+  const lines = race ? ['Race run! Every sound of this slope, fast.', 'Get ' + RACE_PASS + ' of ' + RACE + ' right to win the race.'] : SLOPE[ch].concat(CHALLENGE[ch] ? ['Slope challenge: ' + CHALLENGE[ch][0]] : []);
   card('<div class="sl-intro">' + guide(lines, 'small') + '</div>');
   S.speak(lines.join(' '));
-  const run = R; setTimeout(() => { if (R === run) next(); }, 3800);
+  const run = R; setTimeout(() => { if (R === run) next(); }, race ? 3800 : 4800);
 }
 function hud() { $('#hud').innerHTML = S.hud() + '<div class="sl-tag" id="tag"></div>'; S.wire(); }
 function card(html) { const c = $('#card'); if (c) c.innerHTML = html; }
@@ -180,7 +180,8 @@ function next() {
   $('#hear').onclick = () => S.speak(p.say);
   $('#how').onclick = () => howTo(it);
   S.speak(p.say);
-  setTimeout(() => { if (cur !== it) return; W.spawnGates(it.gates); }, 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
+  const rise = () => { if (cur !== it) return; if (W.moundAhead()) return setTimeout(rise, 120); W.spawnGates(it.gates); };   /* never while a snow mound is still ahead */
+  setTimeout(rise, 700);   /* the voice leads, then the gates rise; he may choose once he can read them (onNear) */
 }
 function hint() {
   const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = '<span>👆</span> Tap the gate to ski through it.';
@@ -199,7 +200,40 @@ function choose(lane) {
   const rightLane = words.indexOf(v.right);
   armed = false; P.lv.__taught = 1; const h = $('#hint'); if (h) h.hidden = true;
   W.commit(lane, v.ok, rightLane); SFX.carve();
+  /* a snow mound behind the gate (not in the first gates, not after a miss): steering around it is the move; a bump costs speed, never money */
+  if (v.ok && R.asked >= 2 && Math.random() < (R.ch === 'c7' ? 0.7 : 0.35) && W.mound()) moundHint();
   it.ok = v.ok; it.right = v.right; it.chosen = chosen;
+}
+/* one challenge per slope (seat 1G, excitement): shown when the run starts, cheered when he does it, named on the end card; no money (the server sets money) */
+const CHALLENGE = {
+  c1: ['Plant 3 poles in a row.', r => r.best >= 3],
+  c2: ['Tuck! Ski 5 clean gates in a row.', r => r.best >= 5],
+  c3: ['Plant 15 poles on this run.', r => r.right >= 15],
+  c4: ['Ski 8 clean gates in a row.', r => r.best >= 8],
+  c5: ['Steer around 2 snow mounds.', r => (r.dodges || 0) >= 2],
+  c6: ['No miss in the first 10 gates.', r => r.answers.length >= 10 && r.answers.slice(0, 10).every(x => x)],
+  c7: ['Steer around 3 snow mounds.', r => (r.dodges || 0) >= 3],
+  c8: ['Ski 6 clean gates in a row in the dark.', r => r.best >= 6],
+  c9: ['Plant 17 poles for the doctor.', r => r.right >= 17],
+  c10: ['Ski 10 clean gates in a row.', r => r.best >= 10],
+  c11: ['Steer around 3 snow mounds.', r => (r.dodges || 0) >= 3],
+  c12: ['Ski 12 clean gates in a row.', r => r.best >= 12]
+};
+function challenge() {   /* checked after every gate and mound; cheers once */
+  const c = R && !R.race && CHALLENGE[R.ch]; if (!c || R.chDone || !c[1](R)) return;
+  R.chDone = true; P.chal = P.chal || {}; P.chal[R.ch] = true; save();
+  S.banner('<b>Slope challenge done!</b> ' + esc(c[0])); SFX.pole();
+}
+let moundTold = false;
+function moundHint() {
+  if (moundTold) return; moundTold = true;
+  const h = $('#hint'); if (!h) return; h.hidden = false; h.innerHTML = '<span>⛷️</span> Snow ahead! Tap left or right to steer around it.';
+  setTimeout(() => { if (h) h.hidden = true; }, 4500);
+}
+function bumped(hit) {
+  if (!R) return;
+  if (hit) { R.bumps = (R.bumps || 0) + 1; SFX.whump(); } else { R.dodges = (R.dodges || 0) + 1; SFX.carve(); }
+  challenge();
 }
 function passed(ok) {
   const it = cur; if (!it) return;
@@ -210,7 +244,7 @@ function passed(ok) {
     const need = has('wax') ? 4 : 5;
     if (R.streak === need) { W.tuck(true); SFX.wind(true, 0.09); S.banner('<b>Tuck!</b> ' + need + ' clean in a row'); if (has('lanterns')) SFX.bells(); }
     if (R.streak === 10 && has('horn')) SFX.horn();
-    const run = R; tag(); setTimeout(() => { if (R === run) next(); }, 650);
+    challenge(); const run = R; tag(); setTimeout(() => { if (R === run) next(); }, 650);
   } else {
     if (!it.again) { R.answers.push(0); P.miss[it.lv] = (P.miss[it.lv] || 0) + 1; } R.asked += it.again ? 0 : 1;
     R.streak = 0; W.tuck(false); SFX.wind(true, 0.04); SFX.whump(); S.wrong(spot()); setTimeout(hud, 160);
@@ -250,7 +284,8 @@ function finish() {
     win = pass;
     html = '<h2>' + (pass ? 'Slope marked!' : 'Good run!') + '</h2>' + S.finish(stars) +
       '<p class="sl-res">' + ok + ' of ' + n + ' gates right on the first try' + (r.best >= 5 ? ' · best: ' + r.best + ' in a row' : '') + '.</p>' +
-      '<p class="sl-res2">' + (pass ? 'You marked this slope. The sleds can follow your line.' : 'Get ' + PASS + ' of ' + n + ' to mark it. Ski it again!') + '</p>';
+      '<p class="sl-res2">' + (pass ? 'You marked this slope. The sleds can follow your line.' : 'Get ' + PASS + ' of ' + n + ' to mark it. Ski it again!') + '</p>' +
+      (CHALLENGE[r.ch] ? '<p class="sl-chal' + (r.chDone ? ' done' : '') + '">' + (r.chDone ? '✓ Slope challenge done: ' : 'Slope challenge, next time: ') + esc(CHALLENGE[r.ch][0]) + '</p>' : '');
     say = pass ? 'Slope marked! The sleds can follow your line.' : 'Good run! Get ' + PASS + ' right to mark it. Ski it again!';
   }
   save();
@@ -275,17 +310,19 @@ function backToLesson() { try { S.speak(''); if (window.speechSynthesis) window.
 
 /* ---------- input: tap the gate, arrow keys, 1-3 ---------- */
 function laneFromKey(k) { const n = W.lanes(); if (!n) return -1; if (k === 'ArrowLeft') return 0; if (k === 'ArrowRight') return n - 1; if ((k === 'ArrowUp' || k === 'ArrowDown') && n === 3) return 1; const d = parseInt(k, 10); return d >= 1 && d <= n ? d - 1 : -1; }
-addEventListener('keydown', e => { const l = laneFromKey(e.key); if (l >= 0 && armed) { e.preventDefault(); choose(l); } });
-$('#world').addEventListener('pointerdown', e => { if (!armed) return; const l = W.laneAt(e.clientX); if (l >= 0) choose(l); });
+addEventListener('keydown', e => { const l = laneFromKey(e.key); if (l >= 0 && armed) { e.preventDefault(); choose(l); }
+  else if (!armed && R && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && W.steer(e.key === 'ArrowLeft' ? -1 : 1)) e.preventDefault(); });
+$('#world').addEventListener('pointerdown', e => { if (!armed) { if (R) { const r = e.currentTarget.getBoundingClientRect(); W.steer(e.clientX < r.left + r.width / 2 ? -1 : 1); } return; }
+  const l = W.laneAt(e.clientX); if (l >= 0) choose(l); });
 
 /* ---------- start ---------- */
 (async function () {
   W = await createWorld($('#world'));
-  W.onPass(ok => passed(ok));
+  W.onPass(ok => passed(ok)); W.onBump(bumped);
   W.onNear(() => { if (!cur || cur.ok != null) return; armed = true; if (!P.lv.__taught) hint();
     const it = cur, nudge = () => { if (cur !== it || it.ok != null || !R) return; if (!W.isPaused()) { S.speak(HP.prompt(it).say); hint(); } setTimeout(nudge, 12000); };   /* he waits: the word again, and where to tap */
     setTimeout(nudge, 12000); });
-  window.__snow = { W, B, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
+  window.__snow = { W, B, bumped, state: () => ({ seq, R, cur: cur && { lv: cur.lv, i: cur.i, gates: cur.gates, kind: cur.kind }, armed, P, stage: S.state() }), choose, start, map, title };
   document.body.classList.add('sl-ready');
   /* the handoff: a 2.0 lesson opens its rung's level by itself (?lv=<level id> or ?skill=<rung id>) */
   const q = new URLSearchParams(location.search), want = B.level(q.get('lv') || '') || B.levels.find(l => l.skill === q.get('skill'));

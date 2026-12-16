@@ -59,6 +59,7 @@ body.st{background:#cfe0f2;overflow:hidden;height:100vh}
 .sl-endcard{background:rgba(255,255,255,.94);border-radius:28px;padding:20px 26px;text-align:center;box-shadow:0 18px 50px rgba(20,40,80,.35)}
 .sl-endcard h2{margin:0;font-size:44px;color:#1b3f7a}
 .sl-res{font-size:22px;font-weight:700;margin:4px 0}.sl-res2{font-size:20px;margin:4px 0;color:#41506e}
+.sl-chal{font-size:18px;margin:6px auto 2px;padding:6px 12px;border-radius:12px;background:#eef2f8;color:#41506e;display:inline-block}.sl-chal.done{background:#e3f4e6;color:#1f6a35;font-weight:700}
 .sl-newgear{display:inline-flex;flex-direction:column;background:linear-gradient(#fff6d8,#ffe08a);border-radius:18px;padding:10px 20px;margin:8px 0}
 .sl-newgear small{font-weight:800;color:#8a5a00;text-transform:uppercase;letter-spacing:.05em}.sl-newgear b{font-size:26px}
 .sl-sledrun{overflow:hidden;height:110px;position:relative}

@@ -233,8 +233,13 @@ export async function createWorld(canvas, opt) {
     return o;
   }
 
+  /* snow mounds to steer around, between gates (a bump costs speed, never money): one may sit behind the gate he chose */
+  const moundGeo = new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), moundMat = new THREE.MeshStandardMaterial({ color: 0xf4f8ff, roughness: 0.85 });
+  const mounds = []; let onBump = null;
+  function addMound(x, s) { const m = new THREE.Mesh(moundGeo, moundMat); m.scale.set(1.25, 0.75, 1.1); scene.add(m); const o = { m, x, s, done: false }; mounds.push(o); return o; }
+  function clearMounds() { mounds.splice(0).forEach(o => scene.remove(o.m)); }
   /* ---------- the run: speed, steering, the camera ---------- */
-  const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false, stumble: 0 };
+  const st = { x: 0, tx: 0, vx: 0, speed: 0, want: 13, tuck: false, hold: false, last: performance.now(), t: 0, lean: 0, frames: 0, slowT: 0, paused: false, ride: false, stumble: 0, cf: 0.6 };
   let onPass = null, onNear = null;
   function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = camera.aspect < 0.8 ? 70 : camera.aspect < 1.2 ? 60 : 50; camera.updateProjectionMatrix(); }
@@ -250,7 +255,7 @@ export async function createWorld(canvas, opt) {
     stars.visible = !!M.stars; ice.visible = !!M.ice; fence.visible = !!M.fence; setPano(panoFor(M)); peaks.parts.forEach(p => { p.im.visible = false; });   /* the painted range replaces the code-built peaks */
     renderer.toneMappingExposure = M.night ? 1.25 : 1.0;
     peaks.parts.forEach(p => { p.im.material.color.set(0xffffff).lerp(new THREE.Color(M.hor), M.night ? 0.75 : 0.5); });
-    placeChunks(true); seedProps(); drawProps();
+    placeChunks(true); seedProps(); drawProps(); clearMounds();
   }
   function updateFence() { if (!M.fence) return; for (let i = 0; i < 30; i++) { const side = i % 2 ? 1 : -1, s = Tr - 10 + (Math.floor(i / 2) * 7 + 1000 - (Tr % 7)) % 105; const x = side * 9;
       q.setFromAxisAngle(up, 0); v3.set(x, H(x, s) + 0.75, -(s - Tr)); sc3.set(1, 1, 1); m4.compose(v3, q, sc3); fence.setMatrixAt(i, m4); } fence.instanceMatrix.needsUpdate = true; }
@@ -294,6 +299,13 @@ export async function createWorld(canvas, opt) {
       }
       if (d < -14 && G.passed) clearGates();
     }
+    for (let k = mounds.length - 1; k >= 0; k--) { const o = mounds[k]; o.m.position.set(o.x, H(o.x, o.s) - 0.1, -(o.s - Tr));
+      if (!o.done && Tr >= o.s - 0.9) { o.done = true; const hit = Math.abs(st.x - o.x) < 1.35;
+        if (hit) { st.speed *= 0.35; st.stumble = Math.max(st.stumble, 0.55); puff(o.x, H(o.x, o.s) + 0.5, 0, 36, 1.5, 0); o.m.scale.y = 0.25; }
+        if (onBump) onBump(hit); }
+      if (o.s < Tr - 12) { scene.remove(o.m); mounds.splice(k, 1); } }
+    /* past a gate with no mound ahead, he glides back to the middle (with a mound, he must steer himself) */
+    if ((!G || (G.passed && G.s - Tr < -6)) && !mounds.some(o => !o.done)) st.tx = 0;
     planted.forEach(p => { p.m.position.set(p.x, H(p.x, p.s), -(p.s - Tr)); p.t += dt; const f = p.m.children[0]; if (f) f.rotation.y = Math.sin(p.t * 6 + p.x) * 0.35; if (p.t < 0.35) p.m.scale.y = Math.max(0.05, p.t / 0.35); else p.m.scale.y = 1; });
     /* particles */
     for (let i = 0; i < FN; i++) { fallP[i * 3 + 1] -= dt * (1.4 + (i % 7) * 0.12); fallP[i * 3] += Math.sin(st.t + i) * dt * 0.4; fallP[i * 3 + 2] += st.speed * dt * 0.9;
@@ -305,7 +317,9 @@ export async function createWorld(canvas, opt) {
     glG.attributes.position.needsUpdate = true;
     /* camera behind him, lower in a tuck; further back on a tall phone so every gate shows */
     const tall = camera.aspect < 0.8, back = tall ? 9.5 : 7.2, high = (st.tuck ? 2.6 : 3.3) + (tall ? 1.4 : 0);
-    const cx = st.x * (tall ? 0.35 : 0.6);
+    /* between gates a phone follows him closer, so after an outer gate he never rides at the edge of the screen (smoothed, no jump) */
+    st.cf += ((tall ? (G && !G.passed ? 0.35 : 0.75) : 0.6) - st.cf) * Math.min(1, dt * 3);
+    const cx = st.x * st.cf;
     camera.position.set(cx, gy + high, back); camera.lookAt(st.x * 0.45, gy + 1.2, -16);
     /* a tall phone: zoom in on gates that are still far (54 degrees at 20 m or more), out to 76 at the stop (10 m), so the gate
        words read big while he decides and all three whole boards show when he waits (at a fixed 70 the far words were about 16 px and the outer boards were cut off at the stop) */
@@ -342,6 +356,12 @@ export async function createWorld(canvas, opt) {
       const r = canvas.getBoundingClientRect(); return { x: r.left + (p.x + 1) / 2 * r.width, y: r.top + (1 - p.y) / 2 * r.height }; },
     laneAt(cx) { if (!G) return -1; let best = -1, bd = 1e9; G.gates.forEach((g, i) => { const s = this.screenOf(i); const d = Math.abs(s.x - cx); if (d < bd) { bd = d; best = i; } }); return best; },
     center() { st.tx = 0; },
+    /* a mound behind the gate he chose, in its lane: after the gate he steers around it */
+    mound(gap) { if (!G || G.chosen < 0) return null; return addMound(G.gates[G.chosen].x, G.s + (gap || 22)); },
+    /* steer a lane's width left (-1) or right (1); only between gates, never while the gates wait for his choice */
+    steer(dir) { if (G && !G.passed) return false; st.tx = Math.max(-5.4, Math.min(5.4, st.tx + dir * 3.2)); return true; },
+    moundAhead() { return mounds.some(o => !o.done); },
+    onBump(f) { onBump = f; }, clearMounds,
     stats() { return { frames: st.frames, pr, speed: st.speed, Tr, gates: G ? G.gates.map(g => g.w) : [], chosen: G ? G.chosen : -1 }; }
   };
 }
