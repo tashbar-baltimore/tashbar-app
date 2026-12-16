@@ -92,6 +92,7 @@ The 3 changes that matter most:
 3. Maker: "Say it slowly" by sound units (sh · i · p, c · a · tch, c · a · k · (e)), not letters (MISTAKES 39); spelling boxes = sound units + 1 in pattern mode.
 
 ## Review WS-G1-B (ws6-ws10), 2026-12-16, by 3L3 (did not build them) - for 1L0
+- Units 11-15 (long o/u magic e; long e; long o; long i; ar, or; batch WS-G1-C): reviewed by REV3 2026-12-16, all Pass, 0 wrong (`docs/v2-gallery/reviews/g1-words-rev3-c.json`). Notes: ws12 hook title marks 'bell' (short e) on a long-e lesson, mark 'teeth'; ws15 picture sort is only ar vs a (add or vs o); ws14 sort has no y/igh picture; ws11 teach1 'it is con'.
 Result: no wrong answers; ws7-ws10 Pass 4; ws6 Needs work. Review: `docs/v2-gallery/reviews/g1-words-b-3l3.json`.
 The 3 changes that matter most:
 1. ws6 oops (fix first): 'The fag waves in the wind.' - flag without the l is a slur. Use frog / fog ('A green fog can hop.', right choice 'A sound is missing: f, r, o, g.'). Read every misspelling aloud before it goes in (MISTAKES 38).

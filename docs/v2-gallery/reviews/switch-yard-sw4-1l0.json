@@ -1,0 +1,34 @@
+{
+  "id": "SW-4 (The Switch Yard 2.0, chapter q4 'The Night Express': K4, SS4, CP4, CS4, CX4, PL4; BLEND-2 fixes)",
+  "reviewer": "independent (did not build it): session_0185JPkvHnppgFTTxCeAQUBp, seat 1L0",
+  "date": "2026-12-16",
+  "kind": "game",
+  "files": [
+    "v2/app/games/switch-yard/bank.js (K4, SS4, CP4, CS4, CX4, PL4)",
+    "v2/app/games/switch-yard/game.js (GOAL.q4, kind4 end box)",
+    "v2/tests/switch-yard.js"
+  ],
+  "verdict": "Needs work (small): every answer right; one rule shown two ways (compound-sentence commas); the night run is in daylight; two intro lines",
+  "scores": {
+    "look": 3,
+    "correctness": 4,
+    "excitement": 4,
+    "fun": 4,
+    "feel": 4
+  },
+  "wrong": [],
+  "checked": [
+    "Read all 120 cars of K4, SS4, CP4, CS4, CX4, PL4 and their whys: every track right, every decoy lever wrong. Good traps: 'I wonder where the cabin is' (statement), 'How far is the cabin' (question) next to 'How cold the stream is' (exclamation); SS4's other word is a describing word or a noun after the verb; CP4 and CS4 'not every and'; CX4 pairs share their words with a comma in both kinds; PL4 vowel + y and cliff go to -s.",
+    "Played with real lever taps (script on a v2/build.js site): CS4 at 390 (car 2 missed, WHY card, Next car), K4 at 1366, PL4 at 390 (miss on 'bus': 'Bus ends in s. Add -es: buses.'). No page errors. Levers 4 across fit at 1366; the end-mark box shows on K4 cars.",
+    "node v2/tests/switch-yard.js: FAILS 0 (390 K4, SS4, CX4, PL4 with a miss; G6 random taps at CPU 4x). node v2/tests/half.js: FAILS 0."
+  ],
+  "change": [
+    "ONE RULE TWO WAYS (MISTAKES 21): CS4 shows compound sentences with no comma ('The rain stopped and the sun came out.'), even after a right answer, while CX4 in the same chapter shows 'The rain stopped, but the wind blew on.' and lesson g4-4 teaches 'a comma before the joining word'. The lesson marks its sentences '(commas left out)'; the game does not. Fix: a small '(commas left out)' under every CS4 car, and on the answer (right or WHY) show the sentence with its comma put back, as K4 puts the end mark back.",
+    "LOOK: the chapter is 'The Night Express' ('Night run: ...') but the yard is in full daylight at both sizes. Give q4 a night scene (dark sky, lit windows and lamps, the signal glowing) or call it something that is true of what he sees.",
+    "INTRO LINE EDIT (K4): 'Example: The trail goes up the hill It tells something.' runs the sentence into the explanation; set the sentence apart (bold or in quotes, with the missing-mark box). Step 3 'Strong feeling, like What a ... or How ...? Exclamation.' puts a question mark after How in the exclamation rule; write 'Does it show strong feeling, like What a ... or How ...: Exclamation.' or split it into its own step.",
+    "TEST: the 390 loop plays K4, SS4, CX4, PL4 but not CP4 and CS4; add them."
+  ],
+  "keep": [
+    "The four K4 levers each with their own color; the end-mark box on the car; whys that say why ('It starts with How, but it does not ask')."
+  ]
+}
