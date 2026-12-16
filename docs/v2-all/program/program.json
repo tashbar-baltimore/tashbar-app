@@ -858,6 +858,13 @@
       "game": "The Sky Bridges, make-ten level"
      },
      {
+      "skill": "Find the missing number (8 + ? = 13; take away by thinking addition)",
+      "lesson": "/g1-math/miss.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: missing numbers, think addition), between her book 1.2 and Level 2",
+      "code": "MATH.OPS.L02.06",
+      "game": "The Sky Bridges, missing-piece level"
+     },
+     {
       "skill": "Add and take away review (book 1.4)",
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
