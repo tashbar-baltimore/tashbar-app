@@ -126,22 +126,23 @@
   /* 5. PRACTICE LADDER (12 in 3 levels) */
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* 6. THE BIG MOMENT: pack the Kiddush order (a wrong pack shows what the shul would get) */
-  var ORDERS = [{ who: 'Rabbi Weiss\'s shul', n: 214 }, { who: 'The Levi bris', n: 403 }, { who: 'Shua\'s bar mitzvah', n: 160, start: [0, 16, 0] }];
+  /* five orders that differ: every place, a 0 in the middle, 16 trays to trade, no hundreds, 13 ones to trade */
+  var ORDERS = [{ who: 'Rabbi Weiss\'s shul', n: 214 }, { who: 'The Levi bris', n: 403 }, { who: 'Shua\'s bar mitzvah', n: 160, start: [0, 16, 0] }, { who: 'The Kollel', n: 58 }, { who: 'The school', n: 323, start: [3, 1, 13] }];
   var oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Pack the order', run: function bigRun(sc) {
     var o = ORDERS[oi]; window.__big = o; STAGE.item();
-    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say(oi === 2 ? 'Zaidy has <em>16 trays</em>. Pack them with the fewest pieces.' : 'Order ' + (oi + 1) + ' of 3. Pack it!') + '</div>' +
+    PV.show(sc, '<div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say(oi === 2 ? 'Zaidy has <em>16 trays</em>. Pack them with the fewest pieces.' : oi === 4 ? 'Zaidy has <em>13 ones</em> out. Use the fewest pieces.' : 'Order ' + (oi + 1) + ' of ' + ORDERS.length + '. Pack it!') + '</div>' +
       '<p><span class="slip">' + o.who + ': <b>' + o.n + '</b> rugelach</span></p><div id="w"></div>');
     PV.mat(PV.$('#w'), { trade: true, start: o.start, check: 'Send it' }, function (v, el) {
       var val = v[0] * 100 + v[1] * 10 + v[2];
       if (val !== o.n) { STAGE.wrong(el); PV.fb('no', '<span style="display:inline-block;vertical-align:middle">' + PV.pieces(v[0], v[1], v[2], 4) + '</span> The van gets <b>' + val + '</b>. ' + o.who + ' needs ' + o.n + '! ' + PV.whyMat(o.n, v) + ' Fix it.'); return; }
       if (v[1] > 9 || v[2] > 9) { PV.info('Right amount! Too many pieces. Trade 10 for 1.'); return; }
       STAGE.right(el); PV.log.product.push(o); PV.fb('ok', 'Sent! ' + PV.nm(0, v[0]) + ', ' + PV.nm(1, v[1]) + ', ' + PV.nm(2, v[2]) + '.'); PV.lock();
-      PV.next(oi < 2 ? 'Next order' : 'Next', function () { oi++; if (oi < 3) bigRun(sc); else PV.go(); });
+      PV.next(oi < ORDERS.length - 1 ? 'Next order' : 'Next', function () { oi++; if (oi < ORDERS.length) bigRun(sc); else PV.go(); });
     });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Pack the order', run: function (sc) {
-    PV.ask(sc, { kind: 'read', n: 777, v: [7, 7, 7], u: 7, say: 'All three orders on one table. How many?', pay: '777 rugelach for the Kiddush. Wow!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'read', n: 777, v: [7, 7, 7], u: 7, say: 'The first three orders together. How many?', pay: '777 rugelach for the Kiddush. Wow!' }, 'learn', PV.go);
   } });
   /* 7. WHAT WENT WRONG? */
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {

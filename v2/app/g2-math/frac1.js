@@ -12,7 +12,7 @@
     equal: function (n) { var shape = SH(), r = R(0, 2), opts = [0, 1, 2].map(function (i) { return [shape, n, i !== r]; }); return { kind: 'equal', opts: opts, right: r, ansText: 'equal parts', say: 'Which is cut into <em>' + FN[n][1] + '</em>?', short: 'fair ' + FN[n][1], why: FN[n][1].charAt(0).toUpperCase() + FN[n][1].slice(1) + ' must be <b>equal</b> parts. Only one is fair.' }; },
     whole: function (n) { return { kind: 'pad', act: 'pieces', n: n, say: 'How many ' + FN[n][1] + ' make the whole?', show: '<div class="partshow">' + PV.part(SH(), n, {}) + '</div>', short: FN[n][1] + ' in a whole', why: n + ' ' + FN[n][1] + ' make one whole: <b>' + n + '</b>.' }; },
     bigger: function () { var a = R(2, 3), b = a + 1, sw = R(0, 1), L = sw ? b : a, Rt = sw ? a : b; return { kind: 'pick', say: 'Which piece is bigger?', show: '<div class="partrow">' + PV.part('circle', L, { shaded: [0] }) + PV.part('circle', Rt, { shaded: [0] }) + '</div>', opts: ['one ' + FN[L][0], 'one ' + FN[Rt][0]], right: sw, n: 'one ' + FN[a][0], short: FN[a][0] + ' or ' + FN[b][0],
-      why: 'Fewer parts means bigger pieces. <b>One ' + FN[a][0] + '</b> is bigger.' }; }
+      why: 'Same cake: fewer parts means bigger pieces. <b>One ' + FN[a][0] + '</b> is bigger.' }; }
   };
   var LEVELS = [
     { name: 'Level 1: halves and fourths', n: 4, gen: function (k) { return [function () { return I.shade(2); }, function () { return I.equal(4); }, function () { return I.shade(4); }, function () { return I.name(R(0, 1) ? 2 : 4); }][k](); } },
@@ -54,8 +54,8 @@
       ['2 equal parts: halves.', '3 equal parts: thirds.', '4 equal parts: fourths.'], 'Halves, thirds, fourths.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: more parts, smaller pieces', run: function (sc) {
-    worked(sc, 'More parts means <em>smaller</em> pieces.', [[['circle', 2, [0]], ['circle', 4]], [['circle', 2, [0]], ['circle', 4, [0]]], [['circle', 2, [0]], ['circle', 4, [0, 1, 2, 3]]]],
-      ['One half of a cake.', 'One fourth is smaller than one half.', '4 fourths make the whole cake.'], '4 fourths make one whole. So do 2 halves.');
+    worked(sc, 'Same cake, more parts: <em>smaller</em> pieces.', [[['circle', 2, [0]], ['circle', 4]], [['circle', 2, [0]], ['circle', 4, [0]]], [['circle', 2, [0]], ['circle', 4, [0, 1, 2, 3]]]],
+      ['One half of a cake.', 'One fourth of the same cake is smaller.', '4 fourths make the whole cake.'], '4 fourths make one whole. So do 2 halves.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Count the parts: 4. Tap just one.', false]; var it = I.shade(4, 'rect'); it.say = '4 boys share the kugel. Shade one share.'; PV.ask(sc, it, 'learn', PV.go); } });
   S.push({ id: 'we2', sec: 'together', label: 'Together · Who\'s right?', run: function (sc) { PV.nextHint = ['Are both parts the same size?', true];
@@ -67,10 +67,11 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.equal(3), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* the big moment: pick how to cut for the boys at the table, then shade one boy's share */
-  var TABLES = [[2, 'circle', 'Dovid and Avi'], [4, 'rect', 'Four cousins'], [3, 'circle', 'Chaim, Eli and Moshe']], ti = 0;
+  /* five tables: halves, fourths and thirds of a round cake, then thirds and halves of a long one */
+  var TABLES = [[2, 'circle', 'Dovid and Avi'], [4, 'rect', 'Four cousins'], [3, 'circle', 'Chaim, Eli and Moshe'], [3, 'rect', 'Three brothers'], [2, 'rect', 'Moshe and Eli']], ti = 0;
   S.push({ id: 'big', sec: 'build', label: 'Cut fairly', run: function bigRun(sc) {
     var t = TABLES[ti]; window.__big = { cut: t[0] }; STAGE.item();
-    PV.show(sc, '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Table ' + (ti + 1) + ' of 3</p><div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say(t[2] + ' share a ' + OF[t[1]] + '. Cut it!') + '</div>' +
+    PV.show(sc, '<p style="margin:0 0 4px;font-weight:800;color:#b5651d">Table ' + (ti + 1) + ' of ' + TABLES.length + '</p><div class="guide"><img src="' + PIC.zaidy + '" alt="Zaidy">' + STAGE.say(t[2] + ' share a ' + OF[t[1]] + '. Cut it!') + '</div>' +
       '<div class="partshow">' + PV.part(t[1], 1, {}) + '</div><div class="hopbtns">' + [2, 3, 4].map(function (n) { return '<button class="trade" data-cut="' + n + '">' + n + ' equal parts</button>'; }).join('') + '</div>');
     PV.$$('[data-cut]').forEach(function (b) { b.onclick = function () {
       var n = +b.dataset.cut; if (n !== t[0]) {   /* show what that cut does: a piece left over, or a boy with none */
@@ -79,7 +80,7 @@
         STAGE.wrong(b); PV.fb('no', n > t[0] ? n + ' parts, ' + t[0] + ' boys. <b>' + (n - t[0]) + ' part' + (n - t[0] > 1 ? 's are' : ' is') + ' left over!</b> Cut ' + t[0] + ' equal parts.'
           : n + ' parts, ' + t[0] + ' boys. <b>' + (t[0] - n === 1 ? 'One boy gets' : (t[0] - n) + ' boys get') + ' nothing!</b> Cut ' + t[0] + ' equal parts.'); return; }
       var it = I.shade(t[0], t[1]); it.say = 'Now shade <em>one</em> boy\'s share.'; it.why = 'One share of ' + t[0] + ' is <b>one ' + FN[t[0]][0] + '</b>.'; it.pay = 'Each boy gets one ' + FN[t[0]][0] + '!';
-      PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: t[2], slip: 'one ' + FN[t[0]][0] + ' each' }); ti++; if (ti < 3) bigRun(sc); else PV.go(); });
+      PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: t[2], slip: 'one ' + FN[t[0]][0] + ' each' }); ti++; if (ti < TABLES.length) bigRun(sc); else PV.go(); });
     }; });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'Cut fairly', run: function (sc) {

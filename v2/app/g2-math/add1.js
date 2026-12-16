@@ -90,7 +90,7 @@
     });
   } });
   S.push({ id: 'big2', sec: 'build', label: 'One van', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Which van has the most?', opts: ['36 + 47', '58 + 19', '45 + 45'], right: 2, n: '45 + 45 = 90', why: '83, 77 and 90. The twins\' van has <b>90</b>.', pay: '45 + 45 = 90: the most!' }, 'learn', PV.go);
+    PV.ask(sc, { kind: 'pick', say: 'Which van has the most?', opts: ['36 + 47', '58 + 19', '45 + 45', '67 + 28'], right: 3, n: '67 + 28 = 95', why: '83, 77, 90 and 95. The Siyum van has <b>95</b>. (The first van had 57.)', pay: '67 + 28 = 95: the most!' }, 'learn', PV.go);
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Naftali says 48 + 36 = 714. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.naftali + '" alt="Naftali"><b class="num">48 + 36 = 714</b></div>',
