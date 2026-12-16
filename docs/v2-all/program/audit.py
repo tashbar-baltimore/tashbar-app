@@ -25,9 +25,22 @@ def grade(page):
 
 # independent reviews: docs/v2-gallery/reviews/*.json, by id or in a "lessons" map
 REV = {}
-def _rev_files():   # sorted; a re-review that lists "supersedes" (file names) is read after them, so it wins
-    out = []
-    for f in sorted(glob.glob(os.path.join(REPO, 'docs/v2-gallery/reviews/*.json'))):
+def _added():   # when each review file was first committed (a file not committed yet counts as newest)
+    try:
+        import subprocess
+        txt = subprocess.run(['git', '-C', REPO, 'log', '--diff-filter=A', '--format=@%ct', '--name-only', '--', 'docs/v2-gallery/reviews/'],
+                             capture_output=True, text=True, timeout=60).stdout
+    except Exception:
+        return {}
+    t, out = 0, {}
+    for line in txt.splitlines():
+        if line.startswith('@'): t = int(line[1:])
+        elif line.strip(): out.setdefault(os.path.join(REPO, line.strip()), t)   # log is newest first: keep the first add seen
+    return out
+def _rev_files():   # oldest first by first commit (2026-12-16: by name, "g2-words.json" sorted after its re-reviews "g2-words-fix1-..." and won);
+    # a re-review that lists "supersedes" (file names) is read after them, so it wins
+    out, when = [], _added()
+    for f in sorted(glob.glob(os.path.join(REPO, 'docs/v2-gallery/reviews/*.json')), key=lambda f: (when.get(f, 1 << 40), f)):
         try: out.append((f, json.load(open(f))))
         except Exception: continue
     return [x for x in out if not x[1].get('supersedes')] + [x for x in out if x[1].get('supersedes')]
