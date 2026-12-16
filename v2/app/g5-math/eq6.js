@@ -51,7 +51,7 @@
     /* find n: tap the sign that finds it, then write it */
     solve: function (k) { var s = shape(k);
       return { kind: 'barq', top: s.top, parts: s.parts, op: s.op, a: s.A, b: s.Bv, n: s.n, say: 'Find n in ' + s.eq + '.', show: B(s.eq), short: s.eq,
-        whyOp: s.op === '−' ? 'n is a part. Take the part you know from the whole: ' + s.A + ' − ' + s.Bv + '.' : s.op === '÷' ? 'Share the whole into ' + s.Bv + ' equal parts: ' + s.A + ' ÷ ' + s.Bv + '.' : 'n is the whole: add the parts, ' + s.A + ' + ' + s.Bv + '.',
+        whyOp: s.op === '−' ? 'Here n is a part. Take the part you know from the whole: ' + s.A + ' − ' + s.Bv + '.' : s.op === '÷' ? 'Share the whole into ' + s.Bv + ' equal parts: ' + s.A + ' ÷ ' + s.Bv + '.' : 'n is the whole: add the parts, ' + s.A + ' + ' + s.Bv + '.',
         why: 'n = ' + s.A + ' ' + s.op + ' ' + s.Bv + ' = <b>' + s.n + '</b>. Check: ' + s.back + ' = ' + s.backV + '.' }; },
     /* put n back: is it right, too big or too small? Yes about a third of the time (MISTAKES 3d; rule 12: 3 choices) */
     chk: function (k) { var s = shape(k), yes = R(0, 2) === 0, d = PV.pick([1, 2, 10]), g = yes ? s.n : (R(0, 1) || s.n - d < 1 ? s.n + d : s.n - d);
@@ -95,7 +95,7 @@
   /* the bar rule, never a sign rule (MATH-G7: 'opposite sign' breaks on 150 − n = 64) */
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: n is a part', run: function (sc) {
     G4.worked(sc, 'Is n a <em>part</em>? Whole take away the other part.', [bar(92, ['n', 37]) + B('n + 37 = 92'), bar(92, ['n', 37]) + B('n = 92 − 37 = 55'), bar(150, ['n', 64]) + B('150 − n = 64'), bar(150, ['n', 64]) + B('n = 150 − 64 = 86')],
-      ['n + 37 = 92. Look at the bar: n is a part.', 'Whole take away the part you know: 92 − 37 = 55.', '150 − n = 64. The bar: n is a part again.', 'Whole take away the part you know: 150 − 64 = 86.'], 'n is a part: take the part you know from the whole.');
+      ['n + 37 = 92. Look at the bar: n is a part.', 'Whole take away the part you know: 92 − 37 = 55.', '150 − n = 64. The bar: n is a part again.', 'Whole take away the part you know: 150 − 64 = 86.'], 'Here n is a part: take the part you know from the whole.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: n is the whole', run: function (sc) {
     G4.worked(sc, 'Is n the <em>whole</em>? Add the parts.', [bar('n', [45, 38]) + B('n − 45 = 38'), bar('n', [45, 38]) + B('n = 45 + 38 = 83'), B('83 − 45 = 38')],
@@ -133,7 +133,7 @@
     }
     if (jst === 1) {
       PV.ask(sc, { kind: 'barq', top: j.top, parts: j.parts, op: j.op, a: j.A, b: j.Bv, n: j.n, say: 'Jar ' + (ji + 1) + ': find n.', show: story + B(j.eq), short: j.eq,
-        whyOp: j.op === '−' ? 'n is a part. Take the part you know from the whole: ' + j.A + ' − ' + j.Bv + '.' : j.op === '÷' ? 'Share ' + j.A + ' into ' + j.Bv + ' equal parts.' : 'n is the whole: add the parts.',
+        whyOp: j.op === '−' ? 'Here n is a part. Take the part you know from the whole: ' + j.A + ' − ' + j.Bv + '.' : j.op === '÷' ? 'Share ' + j.A + ' into ' + j.Bv + ' equal parts.' : 'Here n is the whole: add the parts.',
         why: 'n = ' + j.A + ' ' + j.op + ' ' + j.Bv + ' = <b>' + j.n + '</b>.', pay: 'n = ' + j.n + '!' }, 'learn', function (ok) { if (ok) jst = 2; bigRun(sc); }, hd); return;
     }
     var v = j.bv;
@@ -158,6 +158,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'n is no <em>secret</em> now!', pic: PIC.scene, alt: PIC.alt, title: 'Your savings jars', home: 'put some coins in a cup. Say how many in all and how many you added. Ask: what is n?' }, box);
+  G4.done(S, { say: 'Now n is no <em>secret</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your savings jars', home: 'Put some coins in a cup. Say how many in all and how many you added. Ask: what is n?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-eq6', game: { game: 'yard', skill: 'MATH.OPS.L06.08' }, skill: 'I can write an equation with a letter from a bar model, find the letter, and check it.', builds: 'Writing and reading expressions', grower: { label: 'Coins saved', slots: 40 }, screens: S }); });
 })();

@@ -37,7 +37,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "hobbies"? Who’s right?', show: '<p class="spsent">His ___ are chess and baseball.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'hobbys' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'hobbies' } ], right: 1,
  why: 'Hobby ends in b + y. Change y to i, add es: <b>hobbies</b>.', pay: 'Dovid changed y to i!', hint: 'What comes before the y?' },
-we3: { w: 'benches', hint: 'bench ends in ch, so add es.' },
+we3: { w: 'benches', hint: 'Bench ends in ch, so add es.' },
 par: { who: 'Moshe', pic: '/pics/blue-school-backpack.webp', alt: 'A blue school backpack full of supplies',
  text: 'My parentes helped me pack my school supplys. I put my crayons in two boxs. I took some mintes for the bus. I sat on the benchs at the bus stop. I made no mistaks today.',
  fix: [['parentes', 'parents'], ['supplys', 'supplies'], ['boxs', 'boxes'], ['mintes', 'mints'], ['benchs', 'benches'], ['mistaks', 'mistakes']] },

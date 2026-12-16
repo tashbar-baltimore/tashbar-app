@@ -32,6 +32,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'v2/app/g*-*/*.js')) + glob.glob(os
         if rel.endswith('grammar/g3-3.js') or "S('" in line: continue  # sentences he fixes (the capitals lesson; show: S('...') to fix): small on purpose  # the file's header comment is not read by a boy
         for _a, _b, _q, body in jstrings(line):
             if not 8 <= len(body) <= 240: continue
+            if line[:_a].rstrip().endswith(('+', '${')): continue  # the end of a joined string (n + ' is bigger.'): it does not start a sentence
             m = type('M', (), {'group': lambda self, k, b=body: b})()
             if 'parts:' in line and re.match(r'\s*<b>[^<]{1,6}</b>\s*:', m.group(2)): continue  # a sound-box label: the letters as written (te, cru)
             t = re.sub(r'<[^>]+>', '', m.group(2)).strip()

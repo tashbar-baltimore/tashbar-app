@@ -37,7 +37,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "incorrect"? Who\u2019s right?', show: '<p class="spsent">One answer was ___, so I fixed it.</p>',
  opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'incorrect' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'incorect' } ], right: 0,
  why: 'Spell the prefix, then the whole base word: in + <b>correct</b>. Two r\u2019s: <b>incorrect</b>.', pay: 'Avi kept the base word whole!', hint: 'in + correct. Spell correct the usual way.' },
-we3: { w: 'unpack', hint: 'un, then pack.' },
+we3: { w: 'unpack', hint: 'Spell it: un, then pack.' },
 par: { who: 'Yehuda', pic: '/pics/blue-front-door-yellow-house.webp', alt: 'A blue front door',
  text: 'We came home on the subwey. I had to unlok the door. Then I had to unpak my bag. My homework was uncomplete. I had one incorect answer. I had to reddo it.',
  fix: [['subwey', 'subway'], ['unlok', 'unlock'], ['unpak', 'unpack'], ['uncomplete', 'incomplete'], ['incorect', 'incorrect'], ['reddo', 'redo']] },

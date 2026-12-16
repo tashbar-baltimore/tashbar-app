@@ -35,7 +35,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "plastic"? Who’s right?', show: '<p class="spsent">Put the cups in a ___ bag.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'plastic' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'plasstic' } ], right: 0,
  why: 'plas · tic: two different letters in the middle, s and t.', pay: 'Shmuli split it right!', hint: 'Clap it: plas-tic.' },
-we3: { w: 'basket', hint: 'bas, then ket.' },
+we3: { w: 'basket', hint: 'Spell it: bas, then ket.' },
 par: { who: 'Yossi', pic: '/pics/blossoming-tree-on-hill.webp', alt: 'A tree with pink flowers on a hill',
  text: 'This sumer we went on a picnic. The morning was fogy. We drove through trafic. I spread a blankit on the grass. I found a fosil by a tree. The trees were in blosom.',
  fix: [['sumer', 'summer'], ['fogy', 'foggy'], ['trafic', 'traffic'], ['blankit', 'blanket'], ['fosil', 'fossil'], ['blosom', 'blossom']] },

@@ -99,6 +99,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can count <em>coins</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Abba\'s bakery', home: 'count the coins in a pushka with Abba.' }, box);
+  G4.done(S, { say: 'I can count <em>coins</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Abba\'s bakery', home: 'Count the coins in a pushka with Abba.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-coins', skill: 'I can count pennies, nickels and dimes.', builds: 'Level 1, Lesson 4: count by tens to 100', grower: { label: 'Coins', slots: 40 }, screens: S }); });
 })();

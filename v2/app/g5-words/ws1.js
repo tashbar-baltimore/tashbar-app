@@ -38,7 +38,7 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "batch"? Who’s right?', show: '<p class="spsent">Ima baked a ___ of cookies.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'bach' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'batch' } ], right: 1,
  why: 'Short a, then /ch/: <b>tch</b>. <b>Batch</b>.', pay: 'Naftali used tch!', hint: 'Short vowel, then /ch/?' },
-we3: { w: 'tenth', hint: 't, e, n, th.' },
+we3: { w: 'tenth', hint: 'Spell it: t, e, n, th.' },
 par: { who: 'Yehuda', pic: '/pics/axe-splitting-wood.webp', alt: 'An axe in a log',
  text: 'On the tenth day of camp we chopped wood. The logs were ruff. I sat on a stumpp. My hands got dammp. We made a bach of cookies. I started to laff. It was a tuff day, but fun.',
  fix: [['ruff', 'rough'], ['stumpp', 'stump'], ['dammp', 'damp'], ['bach', 'batch'], ['laff', 'laugh'], ['tuff', 'tough']] },

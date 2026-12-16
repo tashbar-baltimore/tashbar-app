@@ -87,6 +87,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can <em>make a ten</em> to add!', pic: PIC.end, alt: PIC.endAlt, title: 'Zeidy\'s orders', home: 'add 9 + 5 and 8 + 6 by making a ten.' }, box);
+  G4.done(S, { say: 'I can <em>make a ten</em> to add!', pic: PIC.end, alt: PIC.endAlt, title: 'Zeidy\'s orders', home: 'Add 9 + 5 and 8 + 6 by making a ten.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-ten', skill: 'I can make a ten to add.', builds: 'Level 1, Lesson 9: doubles and doubles + 1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.05' }, grower: { label: 'Rolls', slots: 40 }, screens: S }); });
 })();

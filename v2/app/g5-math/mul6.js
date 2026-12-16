@@ -94,6 +94,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Two rows, then <em>add</em>!', pic: PIC.crowd, alt: PIC.crowdAlt, title: 'Your halls', home: 'a box holds 144 seforim. How many in 25 boxes?' }, box);
+  G4.done(S, { say: 'Two rows, then <em>add</em>!', pic: PIC.crowd, alt: PIC.crowdAlt, title: 'Your halls', home: 'A box holds 144 seforim. How many in 25 boxes?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.crowd, PIC.crowdAlt]], id: 'g5-mul6', skill: 'I can multiply a big number by a 2-digit number in two rows.', builds: 'Multiplying by 1 digit, and the area model for 2 digits', grower: { label: 'Seats set up', slots: 40 }, screens: S }); });
 })();

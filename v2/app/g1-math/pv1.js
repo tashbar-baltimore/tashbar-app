@@ -99,6 +99,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can tell what a <em>digit is worth</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your page hunt', home: 'open a book to page 36. What is the 3 worth?' }, box);
+  G4.done(S, { say: 'I can tell what a <em>digit is worth</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your page hunt', home: 'Open a book to page 36. What is the 3 worth?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-pv1', skill: 'I can tell what a digit is worth.', builds: 'Level 1, Lesson 7: tens plus ones', game: { game: 'yard', skill: 'MATH.PV.L02.01' }, grower: { label: 'Pages', slots: 40 }, screens: S }); });
 })();

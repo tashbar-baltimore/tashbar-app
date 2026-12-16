@@ -100,6 +100,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can name <em>shapes</em> by sides and corners!', pic: PIC.end, alt: PIC.endAlt, title: 'The sukkah', home: 'find a square and a rectangle at home.' }, box);
+  G4.done(S, { say: 'I can name <em>shapes</em> by sides and corners!', pic: PIC.end, alt: PIC.endAlt, title: 'The sukkah', home: 'Find a square and a rectangle at home.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-shp', skill: 'I can name a shape by its sides and corners.', builds: 'Level 1, Lesson 3: count and color to 20', grower: { label: 'Shapes', slots: 40 }, screens: S }); });
 })();

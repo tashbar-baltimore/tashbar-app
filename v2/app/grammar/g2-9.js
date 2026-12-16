@@ -96,5 +96,5 @@ GRU({
     B('We bake on Friday.', 'Build it. Pick the right tile.', '<b>Friday</b> is a day. Capital F.', ['friday'], { show: '<p class="spsent">Write it right: <b>we bake on friday.</b></p>' })
   ],
   done: { say: 'I can write proper nouns with a capital!', pic: '/pics/g1-snack-p6.webp', alt: 'Running boys turn back to the snack stand where Abba and Zeidy smile',
-    made: 'Eli\'s invitation, fixed', home: 'write the names of the days of the week. Give each a capital.' }
+    made: 'Eli\'s invitation, fixed', home: 'Write the names of the days of the week. Give each a capital.' }
 });

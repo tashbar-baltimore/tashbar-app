@@ -154,6 +154,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Words in, <em>expression</em> out!', pic: PIC.scene, alt: PIC.alt, title: 'Your Friday orders', home: 'say an order in words, like "twice the sum of 3 and 4". Have someone write it with ( ). Check it together.' }, box);
+  G4.done(S, { say: 'Words in, <em>expression</em> out!', pic: PIC.scene, alt: PIC.alt, title: 'Your Friday orders', home: 'Say an order in words, like "twice the sum of 3 and 4". Have someone write it with ( ). Check it together.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt]], id: 'g5-expr6', game: { game: 'yard', skill: 'MATH.OPS.L06.07' }, skill: 'I can write words as an expression, and read one without working it out.', builds: 'The order of operations', grower: { label: 'Orders packed', slots: 40 }, screens: S }); });
 })();

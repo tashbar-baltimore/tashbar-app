@@ -39,7 +39,7 @@ teach: [
 who: { kind: 'who', say: 'Which spelling fits? Who’s right?', show: '<p class="spsent">He tied a belt around his ___.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'waste' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'waist' } ], right: 1,
  why: 'The middle of your body: <b>waist</b>.', pay: 'Dovid read the sentence!', hint: 'Is it a body part?' },
-we3: { w: 'current', hint: 'cur, then rent: flowing water.' },
+we3: { w: 'current', hint: 'Spell it: cur, then rent: flowing water.' },
 par: { who: 'Yehuda', pic: '/pics/bakery-bread-shelves.webp', alt: 'A bakery',
  text: 'Abba spoke to the city counsel. He asked people not to waist water. Then we walked on the peer by the lake. A hawk caught its pray. I wrote about it on new stationary. Later I ate a suite plum.',
  fix: [['counsel', 'council'], ['waist', 'waste'], ['peer', 'pier'], ['pray', 'prey'], ['stationary', 'stationery'], ['suite', 'sweet']] },

@@ -40,7 +40,7 @@ teach: [
 who: { kind: 'who', say: 'Which word fits? Who’s right?', show: '<p class="spsent">The doctor helped many ___.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'patience' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'patients' } ], right: 1,
  why: 'People a doctor helps are <b>patients</b>.', pay: 'Dovid used the meaning!', hint: 'People, or a way of waiting?' },
-we3: { w: 'route', hint: 'r, ou, t, then silent e.' },
+we3: { w: 'route', hint: 'Spell it: r, ou, t, then silent e.' },
 par: { who: 'Mendy', pic: '/pics/bowl-of-flour.webp', alt: 'A bowl of flour',
  text: 'Last nite we had a gest for Shabbos. Ima baked challah with flower. I gessed the dessert. Our guest told a story about a prinse. We waited with pashence for the end.',
  fix: [['nite', 'night'], ['gest', 'guest'], ['flower', 'flour'], ['gessed', 'guessed'], ['prinse', 'prince'], ['pashence', 'patience']] },

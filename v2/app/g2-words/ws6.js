@@ -46,7 +46,7 @@ WSU({
 "fox": "it has red fur and digs a den",
 "poke": "tap hard with a stick",
 "pot": "a round, deep pan",
-"home": "the place where you live"
+"home": "The place where you live"
 },
 "RHY": [
 [
@@ -291,6 +291,6 @@ WSU({
 "say": "I can spell short o and long o!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 }
 });

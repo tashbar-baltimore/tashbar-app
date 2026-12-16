@@ -97,6 +97,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can add <em>three numbers</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Snack orders', home: 'add 4 + 3 + 6 and 5 + 2 + 5.' }, box);
+  G4.done(S, { say: 'I can add <em>three numbers</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Snack orders', home: 'Add 4 + 3 + 6 and 5 + 2 + 5.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-add3n', skill: 'I can add three numbers.', builds: 'Level 1, Lesson 13: make a ten to add', grower: { label: 'Plums', slots: 40 }, screens: S }); });
 })();
