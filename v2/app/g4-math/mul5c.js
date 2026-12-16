@@ -12,7 +12,7 @@
     grid: function (a, b) { a = a || two(); b = b || two(); return { kind: 'area2', a: a, b: b, n: a * b, say: 'Multiply ' + a + ' × ' + b + ' in four parts.', short: a + ' × ' + b, why: parts(a, b) + '. Together: <b>' + F(a * b) + '</b>.' }; },
     /* how many parts are missing? He picks the sum that uses all four parts (the decoys forget the middle two, or one) */
     sum: function () { var a = two(), b = two(), a1 = a - a % 10, a2 = a % 10, b1 = b - b % 10, b2 = b % 10, right = a1 * b1 + ' + ' + a2 * b1 + ' + ' + a1 * b2 + ' + ' + a2 * b2;
-      return { kind: 'pick', say: 'Which adds up ' + a + ' × ' + b + '?', show: B(a + ' × ' + b), opts: [right, a1 * b1 + ' + ' + a2 * b2, a1 * b1 + ' + ' + a2 * b1 + ' + ' + a2 * b2], right: 0, n: right, short: 'parts of ' + a + ' × ' + b,
+      return { kind: 'pick', say: 'Which adds up ' + a + ' × ' + b + '?', show: B(a + ' × ' + b), opts: [right, a1 * b1 + ' + ' + a2 * b1 + ' + ' + a1 * b2 + ' + ' + (a2 * b2 === a2 + b2 ? a2 * b2 + 10 : a2 + b2), a1 * b1 + ' + ' + a2 * b1 / 10 + ' + ' + a1 * b2 + ' + ' + a2 * b2], right: 0, n: right, short: 'parts of ' + a + ' × ' + b,
         why: 'Four parts: tens × tens, ones × tens, tens × ones, ones × ones. <b>' + right + ' = ' + F(a * b) + '</b>.' }; },
     /* about how much? Round each to the nearest ten */
     est: function () { var a = two(), b = two(), ra = Math.round(a / 10) * 10 || 10, rb = Math.round(b / 10) * 10 || 10, e = ra * rb, right = F(e);
@@ -73,7 +73,7 @@
   var ORD = [['Row A', 23, 14], ['Row B', 32, 15], ['Row C', 18, 26], ['Row D', 45, 22], ['Row E', 37, 41]], oi = 0;
   S.push({ id: 'big', sec: 'build', label: 'The orchard', run: function bigRun(sc) {
     var o = ORD[oi]; window.__big = { ask: true }; STAGE.item();
-    var it = I.grid(o[1], o[2]); it.say = o[0] + ': ' + o[1] + ' trees of ' + o[2] + ' apples.'; it.pay = F(o[1] * o[2]) + ' apples!';
+    var it = I.grid(o[1], o[2]); it.say = o[0] + ' has ' + o[1] + ' trees. Each tree has ' + o[2] + ' apples.'; it.pay = F(o[1] * o[2]) + ' apples!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: o[1] + ' × ' + o[2] + ' = ' + F(o[1] * o[2]) + ' apples' }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
       G4.bigHead(PIC.scene, PIC.alt, 'Five rows of apple trees. Count the apples.'));
   } });

@@ -5,8 +5,9 @@
   G4.big = function (t) { return '<div class="num" style="text-align:center">' + t + '</div>'; };
   G4.worked = function (sc, title, body, notes, end) {
     var k = 0;
-    PV.show(sc, STAGE.say(title) + body + '<ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
-    var mark = function () { var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
+    var pics = Array.isArray(body) ? body : null;   /* body may be one picture per step: it changes as he taps Show me */
+    PV.show(sc, STAGE.say(title) + (pics ? '<div id="wkb">' + pics[0] + '</div>' : body) + '<ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
+    var mark = function () { if (pics) PV.$('#wkb').innerHTML = pics[Math.min(k, pics.length - 1)]; var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
       if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { PV.fb('ok', end, false); PV.next(); } };
     mark();
   };

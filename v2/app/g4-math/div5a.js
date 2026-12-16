@@ -18,8 +18,10 @@
       return { kind: 'pick', say: t.a + ' ÷ ' + t.b + ' = ' + t.q + ' R ' + t.r + '. Which checks it?', show: B(t.a + ' ÷ ' + t.b + ' = ' + t.q + ' R ' + t.r), opts: [right, t.q + ' × ' + t.r + ' + ' + t.b + ' = ' + (t.q * t.r + t.b), t.q + ' × ' + t.b + ' − ' + t.r + ' = ' + (t.q * t.b - t.r)], right: 0, n: right, short: 'check ' + t.a + ' ÷ ' + t.b,
         why: 'Groups times the size, plus what is left: <b>' + right + '</b>.' }; },
     /* the remainder must be less than the divisor */
-    toobig: function () { var b = R(4, 8), q = R(4, 9), r = R(1, b - 1), a = q * b + r, wr = r + b, s = (q - 1) + ' R ' + wr, right = 'No: ' + wr + ' left is more than ' + b;
-      return { kind: 'pick', say: 'Is this answer right?', show: B(a + ' ÷ ' + b + ' = ' + s + ' ?'), opts: [right, 'No: ' + (q - 1) + ' groups is too many', 'Yes: what is left can be any size'], right: 0, n: 'remainder too big', short: a + ' ÷ ' + b + ' = ' + s,
+    toobig: function () { var b = R(4, 8), q = R(4, 9), r = R(1, b - 1), a = q * b + r, wr = r + b, ok = R(0, 1);
+      if (ok) return { kind: 'pick', say: 'Is this answer right?', show: B(a + ' ÷ ' + b + ' = ' + q + ' R ' + r + ' ?'), opts: ['Yes: ' + r + ' left is less than ' + b, 'No: the left over must be 0', 'No: ' + (q + 1) + ' groups fit'], right: 0, n: 'yes', short: a + ' ÷ ' + b + ' = ' + q + ' R ' + r,
+        why: q + ' × ' + b + ' = ' + q * b + '. ' + r + ' left, less than ' + b + ': <b>yes, ' + q + ' R ' + r + '</b>.' };   /* review MATH-G4d: Yes is right half the time */
+      return { kind: 'pick', say: 'Is this answer right?', show: B(a + ' ÷ ' + b + ' = ' + (q - 1) + ' R ' + wr + ' ?'), opts: ['No: ' + wr + ' left is more than ' + b, 'No: ' + (q - 1) + ' groups is too many', 'Yes: what is left can be any size'], right: 0, n: 'remainder too big', short: a + ' ÷ ' + b + ' = ' + (q - 1) + ' R ' + wr,
         why: 'The left over is ' + wr + ', and ' + wr + ' holds one more group of ' + b + '. So <b>' + q + ' R ' + r + '</b>.' }; }
   };
   var LEVELS = [
