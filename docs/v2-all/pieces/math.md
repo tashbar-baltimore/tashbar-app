@@ -49,3 +49,11 @@
   2. pv4 "What happened?" is a plain 4-choice pick in practice and the check: show it on the mat or type the jump.
   3. Emojis on the slips, the van, the phone and the at-home line in every g2-math lesson (MISTAKES 10): fix once in the stage; sub1 hookb asks today's skill before teaching (look-only).
 - (REV2 note, same day) The emoji point is already done by seat 2L (CHANGES.md), and 2L's counter for builds on the mat is the one kept; the review's other points stand.
+
+## Review from REV2, part 4 (2026-12-16): add2, add3, money1, money2, geo1 (`docs/v2-gallery/reviews/g2-math-rev2-b4.json`)
+- No wrong answers; all five Ready for final review (lowest 3). geo1 now MEETS THE RULES.
+- The rules check still finds: big moment 4 steps in add2, add3, money1, money2 (aim 5+); add3 has 2 teaching screens (aim 3+); money1 and money2 have screens with no picture (the coin tokens do not count as a picture).
+- The 3 changes that matter most:
+  1. Big moments: a 4th, different step in add2/add3/money1/money2 (add2: three hops are the same action; make one past a ten and one a take-away by counting up).
+  2. geo1 "What shape is it?" and pv4 "What happened?" are 4-choice picks in practice and the check: make them taps that need counting (trace the sides, then name).
+  3. Hooks that ask today's skill before teaching (add2 hookb, money1 hookb, like sub1/sub2/time1/word1): make them look-only; fix it once in the pattern every g2-math lesson copies.
