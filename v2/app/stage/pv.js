@@ -268,6 +268,7 @@
     var unit = it.cm ? ' cm' : ' inches';
     switch (it.kind) {
       case 'tno': return ans ? 'You wrote ' + ans + '. It is ' + it.t + ' tens ' + it.o + ' ones.' : '';
+      case 'nline': return ans ? 'You tapped ' + ans + '. It lands on ' + (it.from + it.by) + '.' : '';
       case 'tenf': return typeof ans === 'number' ? 'You wrote ' + ans + '. It is ' + it.n + '.' : '';
       case 'discs': return 'You made ' + PV.fmt(ans) + '. The order is ' + PV.fmt(it.n) + '.';
       case 'area': return typeof ans === 'number' ? 'You got ' + PV.fmt(ans) + '.' : '';
@@ -483,6 +484,19 @@
       PV.pad($('#tfp'), function (val, el) { finish(val === it.n, val, el, it.why); }, 2);
       drawF(); padUp();
       return;
+    }
+    if (it.kind === 'nline') {   /* Level 1 (seat 2L0): count on or back on a number line of 11 numbers. it.from is gold; he taps each number
+       he lands on, one hop at a time (it.by hops; minus counts back). Tapping the start again, or skipping a number, is a miss. */
+      var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="nl" id="nl"></div><div class="nlh">' + (quiet ? '' : 'Tap where each hop lands.') + '</div>');
+      var drawL = function () { var h = ''; for (var v = lo; v < lo + 11; v++) { var hi = hits.indexOf(v);
+          h += '<button class="nlb' + (v === it.from ? ' st' : '') + (hi >= 0 ? ' hit' : '') + '" data-nl="' + v + '"' + (hi >= 0 ? ' data-h="' + (hi + 1) + '"' : '') + '>' + v + '</button>'; }
+        $('#nl').innerHTML = h;
+        $$('[data-nl]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.nl, want = it.from + (it.by < 0 ? -1 : 1) * (nat + 1);
+          if (v !== want) { finish(false, String(v), b, it.why); return; }
+          hits.push(v); nat++; STAGE.tone([[600 + nat * 80, .04, .06, 'triangle']]); drawL();
+          if (nat === Math.abs(it.by)) finish(true, String(v), $('[data-nl="' + v + '"]'), it.why); }; }); };
+      drawL(); return;
     }
     if (it.kind === 'tno') {   /* Level 1 (seat 2L0): fill in the tens and the ones of it.t * 10 + it.o. Two boxes; he taps a box (the tens box is on first),
        types one digit, and the next box comes on; Check when both are filled. */
