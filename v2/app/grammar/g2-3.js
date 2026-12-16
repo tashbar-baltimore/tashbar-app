@@ -91,7 +91,7 @@ GRU({
     W('Which end mark? Who\'s right?', 'Oh, what a mess ___', ['Shmuli', 'a period'], ['Eli', 'an exclamation mark'], 1, 'A strong feeling. An exclamation mark.'),
     P('What kind of sentence is it?', '<b>Is the door shut?</b>', K4, 1, '<b>Is</b> is at the front. It asks.'),
     P('Which end mark?', 'Did you see the lightning ___', EM, 1, '<b>Did</b> starts a question.'),
-    So('Command or exclamation? Sort.', CE, [['Open the door.', 0], ['Oh no, it broke!', 1], ['Sweep the floor.', 0], ['What a surprise!', 1]], 'Commands: <b>Turn on the lamp. Sweep the floor.</b>')
+    So('Command or exclamation? Sort.', CE, [['Open the door.', 0], ['Oh no, it broke!', 1], ['Sweep the floor.', 0], ['What a surprise!', 1]], 'Commands: <b>Open the door. Sweep the floor.</b>')
   ],
   done: { say: 'I can write commands and exclamations!', pic: '/pics/g1-sukkah-p6.webp', alt: 'Shmuli and Eli run out and point up at a rainbow over the sukkah',
     made: 'The sign lines you fixed', home: 'say one command and one exclamation. Say the exclamation with feeling!' }

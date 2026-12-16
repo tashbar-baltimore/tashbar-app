@@ -13,21 +13,25 @@
       if (k === 0) t = X('+', a, X('×', b, c)); else if (k === 1) t = X('+', X('×', b, c), a); else if (k === 2) t = X('−', a + b * c, X('×', b, c)); else t = X('+', a, X('÷', b * c, c));
       if (k === 2) t = X('−', b * c + a, X('×', b, c));
       return ex(t, null, (k === 3 ? b * c + ' ÷ ' + c + ' = ' + b : b + ' × ' + c + ' = ' + b * c) + ' first. Then ' + T(t) + ' = <b>' + V(t) + '</b>.'); },
-    two: function () { var a = R(2, 9), b = R(2, 9), c = R(2, 9), d = R(2, 9), t = X(PV.pick(['+', '−']), X('×', a, b), X('×', c, d)); if (V(t) < 0) t = X('+', t.a, t.b);
+    two: function () { var a = R(2, 9), b = R(2, 9), c = R(2, 9), d = R(2, 9); while (c * d === a * b) d = R(2, 9); var t = X(PV.pick(['+', '−']), X('×', a, b), X('×', c, d)); if (V(t) < 0) t = X('+', t.a, t.b);
       return ex(t, null, a + ' × ' + b + ' = ' + a * b + '. ' + c + ' × ' + d + ' = ' + c * d + '. Then <b>' + V(t) + '</b>.'); },
     /* × and ÷ side by side: from the left */
     ltr: function () { var b = R(2, 6), q = R(2, 9), c = R(2, 5), t = X('×', X('÷', b * q, b), c);
       return ex(t, null, 'From the left: ' + b * q + ' ÷ ' + b + ' = ' + q + '. Then ' + q + ' × ' + c + ' = <b>' + q * c + '</b>.'); },
-    par: function () { var a = R(2, 9), b = R(2, 9), c = R(2, 6), d = R(1, 9), t = X('−', X('×', X('+', a, b, 1), c), d);
+    par: function () { var a = R(2, 9), b = R(2, 9), c = R(2, 6), d = R(1, Math.min(9, (a + b) * c - 1)), t = X('−', X('×', X('+', a, b, 1), c), d);   /* never below 1: the keypad has no minus (MATH-G6) */
       return ex(t, null, '( ) first: ' + a + ' + ' + b + ' = ' + (a + b) + '. Then × ' + c + ' = ' + (a + b) * c + '. Then − ' + d + ' = <b>' + V(t) + '</b>.'); },
     /* [ ] with a ( ) inside: the inside first */
     brk: function () { for (;;) { var m = R(2, 5), big = R(15, 40), a = R(2, 9), b = R(2, 9); if (big - (a + b) < 1) continue;
       var t = X('×', m, X('−', big, X('+', a, b, 1), 2));
       return ex(t, null, '( ) inside first: ' + a + ' + ' + b + ' = ' + (a + b) + '. Then [ ]: ' + big + ' − ' + (a + b) + ' = ' + (big - a - b) + '. Then × ' + m + ': <b>' + V(t) + '</b>.'); } },
     /* which sign first? (a pick of the three signs) */
-    first: function () { var a = R(2, 20), b = R(2, 9), c = R(2, 9), d = R(2, 9), t = X('−', X('+', a, X('×', b, c)), d), right = '× first';
-      return G4.shuf({ kind: 'pick', say: 'Which do you do first?', show: B(T(t)), opts: [right, '+ first', '− first'], right: 0, n: right, short: 'first in ' + T(t),
-        why: 'No ( ): × goes before + and −. ' + b + ' × ' + c + ' = ' + b * c + ' <b>first</b>.' }); }
+    first: function () { var a = R(2, 20), b = R(2, 9), c = R(2, 9), d = R(2, 9), k = R(0, 3), t, right, why;   /* the sign to do first changes (MISTAKES 3e) */
+      if (k === 0) { d = R(2, Math.min(9, a + b * c - 1)); t = X('−', X('+', a, X('×', b, c)), d); right = '×'; why = 'No ( ): × goes before + and −. ' + b + ' × ' + c + ' = ' + b * c + ' <b>first</b>.'; }
+      else if (k === 1) { d = R(1, Math.min(9, (a + b) * c - 1)); t = X('−', X('×', X('+', a, b, 1), c), d); right = '+'; why = '( ) go first. ' + a + ' + ' + b + ' = ' + (a + b) + ' <b>first</b>.'; }
+      else if (k === 2) { b = R(10, 20); c = R(2, b - 1); a = R(2, 9); t = X('+', X('×', a, X('−', b, c, 1)), d); right = '−'; why = '( ) go first. ' + b + ' − ' + c + ' = ' + (b - c) + ' <b>first</b>.'; }
+      else { t = X('−', X('+', a, X('÷', b * c, c)), Math.min(d, a)); right = '÷'; why = 'No ( ): ÷ goes before + and −. ' + b * c + ' ÷ ' + c + ' = ' + b + ' <b>first</b>.'; }
+      var signs = { 0: ['×', '+', '−'], 1: ['+', '×', '−'], 2: ['−', '×', '+'], 3: ['÷', '+', '−'] }[k].map(function (x) { return x + ' first'; });
+      return G4.shuf({ kind: 'pick', say: 'Which do you do first?', show: B(T(t)), opts: signs, right: 0, n: right + ' first', short: 'first in ' + T(t), why: why }); }
   };
   var LEVELS = [
     { name: 'Level 1: × and ÷ first', n: 4, gen: function (k) { return [I.md, I.first, I.md, I.two][k](); } },
@@ -38,7 +42,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Sukkos shopping', run: function (sc) {
     PV.show(sc, STAGE.say('Sukkos is coming. To the <em>market</em>!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Abba buys a $18 lulav.</p><p>He buys 2 esrogim at $45.</p><p>What does it all cost?</p></div></div>');
+      '<p>Abba buys an $18 lulav.</p><p>He buys 2 esrogim at $45.</p><p>What does it all cost?</p></div></div>');
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Sukkos shopping', run: function (sc) {
@@ -75,10 +79,10 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five shopping lists: the story, its expression, and two wrong expressions with the same numbers (pick, then work it out) */
   var ORD = [
-    ['A $18 lulav and 2 esrogim at $45.', X('+', 18, X('×', 2, 45)), ['(18 + 2) × 45', '18 × 2 + 45']],
+    ['An $18 lulav and 2 esrogim at $45.', X('+', 18, X('×', 2, 45)), ['(18 + 2) × 45', '18 × 2 + 45']],
     ['3 bunches of hadassim at $6, and 2 of aravos at $4.', X('+', X('×', 3, 6), X('×', 2, 4)), ['3 × (6 + 2) × 4', '3 + 6 × 2 + 4']],
-    ['Abba pays with $100 for 2 lulavim at $35.', X('−', 100, X('×', 2, 35)), ['(100 − 2) × 35', '100 − 2 + 35']],
-    ['4 families split $96 of schach. Each also pays $5 for nails.', X('+', X('÷', 96, 4), 5), ['96 ÷ (4 + 5)', '96 + 4 ÷ 5']],
+    ['Abba pays with $100 for 2 lulavim at $35. How much change?', X('−', 100, X('×', 2, 35)), ['(100 − 2) × 35', '100 − 2 + 35']],
+    ['4 families split $96 of schach. Each also pays $5 for nails. What does each family pay?', X('+', X('÷', 96, 4), 5), ['96 ÷ (4 + 5)', '96 + 4 ÷ 5']],
     ['2 boys each have $30. Each buys an $8 lulav case and a $4 bag. How much is left in all?', X('×', 2, X('−', 30, X('+', 8, 4, 1), 2)), ['2 × 30 − 8 + 4', '2 × [30 − 8] + 4']]
   ], oi = 0, ost = 0;
   S.push({ id: 'big', sec: 'build', label: 'Shopping lists', run: function bigRun(sc) {

@@ -1,7 +1,7 @@
 /* v2/app/g3-math/frac3b.js: Grade 3 Math, Unit 4, Lesson 13, from 1.0 MATH.FRAC.L04.03 ("Equal fractions cover the same amount").
    I can find equal fractions: the same share with a new name. Builds on frac3a (fractions on a number line).
    Story: pizza trays at the Chanukah party. New kind `fbar` (pv.js): the top tray shows a fraction; his tray is cut in more pieces; he shades until it covers the same.
-   Big moment: make three shares fair; a wrong shade says how much he covered. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
+   Big moment: make five shares fair; a wrong shade says how much he covered. Template: docs/v2-g2-math/LESSON-TEMPLATE.md. */
 (function () {
   var R = PV.rnd;
   var PIC = { scene: '/pics/core-math-frac0403-today.webp', eli: '/pics/core-f-cast-eli.webp', avi: '/pics/core-f-cast-avi.webp', shmuli: '/pics/core-f-cast-shmuli.webp' };
@@ -15,9 +15,10 @@
     name: function (p) { p = p || PV.pick(PAIRS); var a = p[0], b = p[1], d = p[2], n = a * d / b, t = d / b; return { kind: 'pad', n: n, say: a + '/' + b + ' = ?/' + d, short: 'name ' + p.join('/'),
       show: '<div class="num" style="text-align:center">' + a + '/' + b + ' = <span style="color:#e0452b">?</span>/' + d + '</div>', why: b + ' × ' + t + ' = ' + d + ', so ' + a + ' × ' + t + ' = <b>' + n + '</b>.' }; },
     same: function () { var p = PV.pick(PAIRS), a = p[0], b = p[1], d = p[2], ok = R(0, 1), n = ok ? a * d / b : a * d / b + PV.pick([-1, 1]); if (n < 1) { n = a * d / b; ok = 1; }
-      return { kind: 'pick', say: 'Are ' + a + '/' + b + ' and ' + n + '/' + d + ' the same share?', show: '<div class="num" style="text-align:center">' + a + '/' + b + ' &nbsp; and &nbsp; ' + n + '/' + d + '</div>',
+      var first = I.cover(p); first.say = 'Shade ' + a + '/' + b + ' in ' + d + ' pieces.';
+      first.then = { kind: 'pick', say: 'Are ' + a + '/' + b + ' and ' + n + '/' + d + ' the same share?', show: '<div class="num" style="text-align:center">' + a + '/' + b + ' &nbsp; and &nbsp; ' + n + '/' + d + '</div>',
         opts: ['Yes, the same share', 'No, not the same'], right: ok ? 0 : 1, n: ok ? 'yes' : 'no', short: 'same ' + a + b + n + d,
-        why: a + '/' + b + ' = ' + a * d / b + '/' + d + '. ' + (ok ? '<b>Yes</b>, the same.' : '<b>No</b>, ' + n + '/' + d + ' is not.') }; }
+        why: a + '/' + b + ' = ' + a * d / b + '/' + d + '. ' + (ok ? '<b>Yes</b>, the same.' : '<b>No</b>, ' + n + '/' + d + ' is not.') }; return first; }
   };
   var LEVELS = [
     { name: 'Level 1: halves', n: 4, gen: function (k) { return [function () { return I.cover([[1, 2, 4], [1, 2, 6], [1, 2, 8]][turn++ % 3]); }, function () { return I.cover([1, 3, 6]); }, function () { return I.cover([1, 4, 8]); }, function () { return I.cover([1, 2, 10]); }][k](); } },
@@ -71,17 +72,13 @@
   S.push({ id: 'we3', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Times the bottom. Then the top.', true]; PV.ask(sc, I.same(), 'learn', PV.go); } });
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Each third is 2 pieces.', true]; PV.ask(sc, I.cover([2, 3, 6]), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
-  /* the big moment: make three shares fair */
-  var FAIR = [['Yossi', [1, 2, 8]], ['Meir', [2, 3, 6]], ['Ari', [3, 4, 8]], ['Dov', [2, 5, 10]]], fi = 0;
+  /* the big moment: make five shares fair (five trays, each cut a different way) */
+  var FAIR = [['Yossi', [1, 2, 8]], ['Meir', [2, 3, 6]], ['Ari', [3, 4, 8]], ['Dov', [2, 5, 10]], ['Shimon', [1, 4, 8]]], fi = 0;
   S.push({ id: 'big', sec: 'build', label: 'Fair shares', run: function bigRun(sc) {
     var f = FAIR[fi]; window.__big = { ask: true }; STAGE.item();
     var it = I.cover(f[1]); it.say = f[0] + '\'s tray. Make it ' + f[1][0] + '/' + f[1][1] + '.'; it.pay = f[0] + ': ' + it.n + '/' + it.d + '. Fair!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: f[0], slip: f[1][0] + '/' + f[1][1] + ' = ' + it.n + '/' + it.d }); fi++; if (fi < FAIR.length) bigRun(sc); else PV.go(); },
       { head: '<div class="guide"><img src="' + PIC.scene + '" alt="Two boys compare pizza pieces" style="border-radius:12px;width:96px;height:64px;object-fit:cover"><p style="margin:0">Each tray is cut differently. Give each boy a fair share.</p></div>' });
-  } });
-  S.push({ id: 'big2', sec: 'build', label: 'Fair shares', run: function (sc) {
-    var it = I.cover([1, 4, 8]); it.say = 'The last tray. Make it 1/4.'; it.pay = '2/8 = 1/4!';
-    PV.ask(sc, it, 'learn', function () { PV.log.product.push({ who: 'Last tray', slip: '1/4 = 2/8' }); PV.go(); });
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'Shmuli says 1/2 = 2/3. What went wrong?', show: '<div class="guide" style="justify-content:center"><img src="' + PIC.shmuli + '" alt="Shmuli" style="width:84px;height:84px;border-radius:50%;object-fit:cover"><div class="num">1/2 = 2/3 ?</div></div>',
@@ -92,7 +89,7 @@
   } });
   S.push({ id: 'mixed', sec: 'mixed', label: 'Mixed review', run: function (sc) {
     var items = [
-      { kind: 'fline', mode: 'place', d: 6, a: 5, say: 'Tap the mark for 5/6.', why: '6 jumps to 1. Count 5: <b>5/6</b>.' },
+      I.cover([3, 4, 8]),
       { kind: 'pad', n: 54, say: 'What is 9 × 6?', show: '<div class="num" style="text-align:center">9 × 6 = <span style="color:#e0452b">?</span></div>', why: '60 − 6 = <b>54</b>.' },
       { kind: 'pad', n: 9, say: 'What is 72 ÷ 8?', show: '<div class="num" style="text-align:center">72 ÷ 8 = <span style="color:#e0452b">?</span></div>', why: '8 × 9 = 72: <b>9</b>.' },
       { kind: 'pad', n: 600, say: 'About how much is 389 + 214?', show: '<div class="num" style="text-align:center">389 + 214 ≈ <span style="color:#e0452b">?</span></div>', why: '400 + 200 = <b>600</b>.' }

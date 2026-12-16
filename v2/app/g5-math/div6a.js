@@ -17,14 +17,17 @@
         why: 'Take a 0 off each: ' + F(a / 10) + ' ÷ ' + t + ' = <b>' + F(a / b) + '</b>. Check: ' + b + ' × ' + F(a / b) + ' = ' + F(a) + '.' }; },
     /* how many b's fit? a 1-digit answer, with a remainder */
     fit: function () { var b = b2(), q = R(2, 9), r = R(0, b - 1), a = b * q + r, right = String(q);
-      return G4.shuf({ kind: 'pick', say: 'How many ' + b + 's fit in ' + a + '?', show: B(a + ' ÷ ' + b), opts: [right, String(q + 1), String(q - 1)], right: 0, n: right, short: b + 's in ' + a,
+      return G4.shuf({ kind: 'pick', say: 'How many ' + b + 's fit in ' + a + '?', show: B(a + ' ÷ ' + b), opts: G4.near3(q, 1).map(String), right: 0, n: right, short: b + 's in ' + a,
         why: b + ' × ' + q + ' = ' + b * q + '. ' + b + ' × ' + (q + 1) + ' = ' + b * (q + 1) + ' is more than ' + a + '. So <b>' + q + '</b>.' }); },
     /* the guess was off: too big or too small? */
-    off: function () { for (;;) { var b = b2(), q = R(3, 8), r = R(0, b - 1), a = b * q + r, big = R(0, 1), g = big ? q + 1 : q - 1;
-      if (g < 1) continue; var right = big ? 'Too big: ' + b + ' × ' + g + ' is more than ' + a : 'Too small: ' + (a - b * g) + ' left is ' + b + ' or more';
-      var wrong = big ? 'Too small: ' + (a - b * (g - 1)) + ' left' : 'Too big: ' + b + ' × ' + g + ' is more than ' + a;
-      return { kind: 'pick', keep: true, say: 'He tried ' + g + ' for ' + a + ' ÷ ' + b + '. Is it right?', show: B(a + ' ÷ ' + b + ': try ' + g), opts: big ? [right, wrong, 'Just right'] : [wrong, right, 'Just right'], right: big ? 0 : 1, n: big ? 'too big' : 'too small', short: g + ' for ' + a + ' ÷ ' + b,
-        why: big ? b + ' × ' + g + ' = ' + b * g + ', more than ' + a + ': <b>too big</b>. Try ' + q + '.' : a + ' − ' + b * g + ' = ' + (a - b * g) + ', and ' + b + ' still fits: <b>too small</b>. Try ' + q + '.' }; } },
+    off: function () { for (;;) { var b = b2(), q = R(3, 8), r = R(0, b - 1), a = b * q + r, c = R(0, 2), g = c === 0 ? q + 1 : c === 1 ? q - 1 : q;   /* sometimes just right (MATH-G6-FIX) */
+      if (g < 1) continue;
+      var opts = ['Too big: ' + b + ' × ' + g + ' is more than ' + a, 'Too small: ' + (a - b * g) + ' left is ' + b + ' or more', 'Just right'];
+      if (c === 0) opts[1] = 'Too small: ' + (a - b * (g - 1)) + ' left';
+      var why = c === 0 ? b + ' × ' + g + ' = ' + b * g + ', more than ' + a + ': <b>too big</b>. Try ' + q + '.'
+        : c === 1 ? a + ' − ' + b * g + ' = ' + (a - b * g) + ', and ' + b + ' still fits: <b>too small</b>. Try ' + q + '.'
+        : b + ' × ' + g + ' = ' + b * g + '. ' + a + ' − ' + b * g + ' = ' + r + ', less than ' + b + ': <b>just right</b>.';
+      return { kind: 'pick', keep: true, say: 'He tried ' + g + ' for ' + a + ' ÷ ' + b + '. Is it right?', show: B(a + ' ÷ ' + b + ': try ' + g), opts: opts, right: c, n: ['too big', 'too small', 'just right'][c], short: g + ' for ' + a + ' ÷ ' + b, why: why }; } },
     qr2: function () { var b = b2(), q = R(2, 9), r = R(1, b - 1), a = b * q + r; return { kind: 'qr', a: a, b: b, q: q, r: r, n: q + ' R ' + r, say: 'Divide ' + a + ' ÷ ' + b + '. What is left?', short: a + ' ÷ ' + b,
       why: b + ' × ' + q + ' = ' + b * q + '. ' + r + ' left: <b>' + q + ' R ' + r + '</b>.' }; },
     long: function () { var b = b2(), q = R(2, 9), a = b * q + R(0, b - 1); return ld(a, b); }
@@ -60,7 +63,7 @@
       ['147 ÷ 23. Round 23 to 20.', '140 ÷ 20 = 7. Try 7.', '23 × 7 = 161. More than 147: too big.', 'Try 6: 138. 9 left. 6 vans, 9 boys left.'], '147 ÷ 23 = 6 R 9.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: a guess too small', run: function (sc) {
-    G4.worked(sc, 'Left over must be <em>less</em> than the divisor.', [B('174 ÷ 29'), B('170 ÷ 30 = 5'), B('29 × 5 = 145<br>174 − 145 = 29'), B('29 × 6 = 174')],
+    G4.worked(sc, 'Left over: <em>less</em> than what you divide by.', [B('174 ÷ 29'), B('170 ÷ 30 = 5'), B('29 × 5 = 145<br>174 − 145 = 29'), B('29 × 6 = 174')],
       ['174 ÷ 29. Round 29 to 30.', '170 ÷ 30 is about 5. Try 5.', '29 left. One more 29 fits: too small.', 'Try 6: 29 × 6 = 174. Nothing left.'], '174 ÷ 29 = 6.');
   } });
   S.push({ id: 'we1', sec: 'together', label: 'Together', run: function (sc) { PV.nextHint = ['Take a 0 off each.', false];
@@ -78,13 +81,14 @@
   S.push({ id: 'big', sec: 'build', label: 'The trips', run: function bigRun(sc) {
     var o = ORD[oi], q = Math.floor(o[1] / o[2]), r = o[1] % o[2]; window.__big = { ask: true }; STAGE.item();
     var it = ld(o[1], o[2], o[0] + ': ' + o[1] + ' boys, ' + o[2] + ' a van.'); it.pay = q + ' full vans' + (r ? ', ' + r + ' boys left' : '') + '!';
+    if (oi === ORD.length - 1) it.then = { kind: 'pad', n: q + 1, say: 'Every boy goes. How many vans in all?', show: '<div class="num" style="text-align:center">' + q + ' full vans, ' + r + ' boys left</div>', short: 'vans ' + (q + 1), why: q + ' vans are full. ' + r + ' boys still need a van: <b>' + (q + 1) + '</b>.', pay: (q + 1) + ' vans: everyone goes!' };   /* MATH-G6 upgrade: the left over boys need one more van */
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: o[1] + ' ÷ ' + o[2] + ' = ' + q + (r ? ' R ' + r : '') }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
       G4.bigHead(PIC.scene, PIC.alt, 'Five trips. Fill the vans.'));
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '174 ÷ 29 = 5 R 29 ?'),
       opts: ['29 left: one more 29 fits.', 'He should round 29 to 20.', 'Nothing. It is right.'], right: 0, n: 'one more fits',
-      why: 'The left over must be less than 29. 29 × 6 = 174, so 174 ÷ 29 = 6.', pay: 'Less than the divisor!' }, 'learn', function () {
+      why: 'The left over must be less than 29. 29 × 6 = 174, so 174 ÷ 29 = 6.', pay: 'Less than 29!' }, 'learn', function () {
       PV.ask(sc, ld(174, 29, 'Fix it. Divide 174 ÷ 29.'), 'learn', PV.go);
     });
   } });
@@ -98,6 +102,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'Guess with tens, then <em>check</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your trips', home: '250 boys go to a wedding. Each bus holds 48. How many buses?' }, box);
+  G4.done(S, { say: 'Guess with tens, then <em>check</em>!', pic: PIC.scene, alt: PIC.alt, title: 'Your trips', home: '250 boys go to a wedding. Each bus holds 48. How many full buses? How many boys are left?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.crowd, PIC.crowdAlt]], id: 'g5-div6a', skill: 'I can divide by a 2-digit number: guess each digit with tens, then check.', builds: 'Long division by 1 digit, and multiplying by 2 digits', grower: { label: 'Boys in vans', slots: 40 }, screens: S }); });
 })();

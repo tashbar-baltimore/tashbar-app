@@ -8,53 +8,73 @@
     "1": [
      {
       "skill": "Short a",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws1.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U01",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short i",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws2.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U02",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short o",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws3.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U03",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short e",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws4.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U04",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Short u",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws5.html",
+      "source": "Mrs. Khaver Grade 1 book and her CVC packet (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U05",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Blends",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws6.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U06",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Digraphs th, sh",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws7.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U07",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Digraphs ch, tch, wh, ph",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws8.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U08",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long a (a_e)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws9.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U09",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long i (i_e)",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws10.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U10",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long o and u (o_e, u_e)",
@@ -748,54 +768,72 @@
     "1": [
      {
       "skill": "Add one-digit numbers with counters",
-      "lesson": "",
-      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
+      "lesson": "/g1-math/add1.html",
+      "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
+      "code": "MATH.OPS.L02.01",
+      "game": "The Sky Bridges, level A1 Add 0, 1 and 2"
      },
      {
       "skill": "Add and take away within 10, mixed",
-      "lesson": "",
+      "lesson": "/g1-math/addsub.html",
+      "code": "MATH.OPS.L02.02",
+      "game": "The Sky Bridges, take-away rung",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Count and color to 20",
-      "lesson": "",
+      "lesson": "/g1-math/count20.html",
+      "code": "MATH.NUM.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Count by tens to 100",
-      "lesson": "",
+      "lesson": "/g1-math/tens1.html",
+      "code": "MATH.NUM.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Tens and ones: make ten bars",
-      "lesson": "",
+      "lesson": "/g1-math/tens2.html",
+      "code": "MATH.PV.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Fill in the tens and ones",
-      "lesson": "",
+      "lesson": "/g1-math/tens3.html",
+      "code": "MATH.PV.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Two-digit numbers in expanded form (40 + 7)",
-      "lesson": "",
+      "lesson": "/g1-math/tens4.html",
+      "code": "MATH.PV.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Add whole tens and ones (30 + 6)",
-      "lesson": "",
+      "lesson": "/g1-math/addt.html",
+      "code": "MATH.OPS.L02.10",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
       "skill": "Doubles and doubles + 1",
-      "lesson": "",
+      "lesson": "/g1-math/dbl.html",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L02.04",
       "game": "The Sky Bridges, levels A2 Doubles, A4 Near doubles"
      },
      {
       "skill": "Place value of a digit",
-      "lesson": "",
+      "lesson": "/g1-math/pv1.html",
+      "code": "MATH.PV.L02.01",
+      "game": "The Builders' Yard (Level 1 rungs coming)",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
      },
      {
@@ -1426,7 +1464,7 @@
       "code": "MATH.OPS.L06.02",
       "note": "taught in Grade 5 (div6a, div6b), after long division by 1 digit is solid",
       "game": "The Builders' Yard (level to come)",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Lines, rays, angles; measure angles",
@@ -1510,7 +1548,7 @@
       "code": "MATH.PV.L06.01",
       "game": "The Builders' Yard (level to come)",
       "plan": "/g5-math/pv6a.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Multiply multi-digit numbers",
@@ -1520,7 +1558,7 @@
       "code": "MATH.OPS.L06.01",
       "game": "The Builders' Yard (level to come)",
       "plan": "/g5-math/mul6.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Divide by tens; estimate each quotient digit",
@@ -1530,7 +1568,7 @@
       "code": "MATH.OPS.L06.06",
       "game": "The Builders' Yard (level to come)",
       "family": "2. Place value and facts",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Long division by 2 digits",
@@ -1540,7 +1578,7 @@
       "code": "MATH.OPS.L06.02",
       "game": "The Builders' Yard (level to come)",
       "plan": "/g5-math/div6b.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Order of operations",
@@ -1550,12 +1588,13 @@
       "code": "MATH.OPS.L06.05",
       "game": "The Builders' Yard (level to come)",
       "plan": "/g5-math/ord6.html",
-      "status": "draft: plays to Done at both sizes; review next (MATH-G6)"
+      "status": "reviewed: passed independent review, every answer right (docs/v2-gallery/reviews); HoS look on the panel next"
      },
      {
       "skill": "Write and read expressions",
-      "lesson": "",
+      "lesson": "g5-math/expr6",
       "plan": "/g5-math/expr6.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G7)",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "code": "MATH.OPS.L06.07",
       "game": "The Builders' Yard (level to come)",
@@ -1563,12 +1602,13 @@
      },
      {
       "skill": "Letters for unknowns (bar model to equation)",
-      "lesson": "",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.08",
       "game": "The Builders' Yard (level to come)",
-      "plan": "/g5-math/word6.html"
+      "plan": "/g5-math/eq6.html",
+      "lesson": "g5-math/eq6",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G7)"
      },
      {
       "skill": "Add and subtract unlike fractions",
@@ -1905,35 +1945,35 @@
      },
      {
       "skill": "Collective nouns (a flock, a class)",
-      "lesson": "",
+      "lesson": "/grammar/g2-11.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.11",
       "game": "The Switch Yard, line G1-G2 A Flock of Words (from 1.0)"
      },
      {
       "skill": "Possessive nouns ('s)",
-      "lesson": "",
+      "lesson": "/grammar/g2-12.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.12",
       "game": "The Switch Yard, line O12 The Owner’s Mark"
      },
      {
       "skill": "Commas in a series and in dates",
-      "lesson": "",
+      "lesson": "/grammar/g2-13.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "MECH.L02.01",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Action verbs",
-      "lesson": "",
+      "lesson": "/grammar/g2-14.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.13",
       "game": "The Switch Yard, line N4 Action Words 3 (from 1.0)"
      },
      {
       "skill": "Present-tense verbs (-s with one)",
-      "lesson": "",
+      "lesson": "/grammar/g2-15.html",
       "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
       "code": "GRAM.L02.14",
       "game": "The Switch Yard (level to come)"
@@ -2068,73 +2108,73 @@
     "3": [
      {
       "skill": "Sentences and fragments (review from Grade 2, deeper)",
-      "lesson": "",
+      "lesson": "/grammar/g3-1.html",
       "source": "her Grade 3 grammar book, lesson 1, 4",
       "code": "GRAM.L03.01",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: sentence or fragment)"
      },
      {
       "skill": "Statements and questions",
-      "lesson": "",
+      "lesson": "/grammar/g3-2.html",
       "source": "her Grade 3 grammar book, lesson 2",
       "code": "GRAM.L03.02",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: tell or ask)"
      },
      {
       "skill": "Capitals and end marks",
-      "lesson": "",
+      "lesson": "/grammar/g3-3.html",
       "source": "her Grade 3 grammar book, lesson 3",
       "code": "MECH.L03.01",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files (Level 3 level to come: capitals and end marks)"
      },
      {
       "skill": "Commands",
-      "lesson": "",
+      "lesson": "/grammar/g3-4.html",
       "source": "her Grade 3 grammar book, lesson 5",
       "code": "GRAM.L03.03",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: command or fragment)"
      },
      {
       "skill": "Exclamations",
-      "lesson": "",
+      "lesson": "/grammar/g3-5.html",
       "source": "her Grade 3 grammar book, lesson 6",
       "code": "GRAM.L03.04",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: the four kinds)"
      },
      {
       "skill": "Punctuating commands and exclamations",
-      "lesson": "",
+      "lesson": "/grammar/g3-6.html",
       "source": "her Grade 3 grammar book, lesson 7-8 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.02",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files (Level 3 line to come: commands and exclamations)"
      },
      {
       "skill": "Subjects",
-      "lesson": "",
+      "lesson": "/grammar/g3-7.html",
       "source": "her Grade 3 grammar book, lesson 9",
       "code": "GRAM.L03.05",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: find the subject)"
      },
      {
       "skill": "Multiword subjects",
-      "lesson": "",
+      "lesson": "/grammar/g3-8.html",
       "source": "her Grade 3 grammar book, lesson 10",
       "code": "GRAM.L03.06",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: the whole subject)"
      },
      {
       "skill": "Complete sentences and fragments",
-      "lesson": "",
+      "lesson": "/grammar/g3-9.html",
       "source": "her Grade 3 grammar book, lesson 11",
       "code": "GRAM.L03.07",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: fix the fragment)"
      },
      {
       "skill": "Predicates",
-      "lesson": "",
+      "lesson": "/grammar/g3-10.html",
       "source": "her Grade 3 grammar book, lesson 12",
       "code": "GRAM.L03.08",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: find the predicate)"
      },
      {
       "skill": "Compound predicates",
@@ -2574,70 +2614,70 @@
     "4": [
      {
       "skill": "Four kinds of sentences",
-      "lesson": "",
+      "lesson": "/grammar/g4-1.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.01",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subjects and predicates",
-      "lesson": "",
+      "lesson": "/grammar/g4-2.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.02",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Compound subjects and predicates",
-      "lesson": "",
+      "lesson": "/grammar/g4-3.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.03",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Compound sentences and conjunctions",
-      "lesson": "",
+      "lesson": "/grammar/g4-4.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.04",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Complex sentences",
-      "lesson": "",
+      "lesson": "/grammar/g4-5.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.05",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Run-on sentences and how to fix them",
-      "lesson": "",
+      "lesson": "/grammar/g4-6.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.06",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Common and proper nouns",
-      "lesson": "",
+      "lesson": "/grammar/g4-7.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.07",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Singular and plural nouns",
-      "lesson": "",
+      "lesson": "/grammar/g4-8.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.08",
       "game": "The Switch Yard, line P1 One or Many (from 1.0)"
      },
      {
       "skill": "Irregular and collective nouns",
-      "lesson": "",
+      "lesson": "/grammar/g4-9.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.09",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive nouns",
-      "lesson": "",
+      "lesson": "/grammar/g4-10.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.10",
       "game": "The Switch Yard (level to come)"

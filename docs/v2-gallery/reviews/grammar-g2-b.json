@@ -1,0 +1,180 @@
+{
+ "batch": "GRAM-G2-B (grammar g2-11 to g2-15, seat 3L)",
+ "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read all five data files line by line and checked every answer: every sort card against every bin, every pick option, every build against its tiles, decoys and other right orders (and how the maker compares them: tokens joined by spaces, so a tile with a mark stuck on cannot match an order that has the mark apart), every tap against its text. Played all five to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Looked at g2-12 we 1 at 390 and g2-13 big step 5 at 1366.",
+ "lessons": {
+  "grammar/g2-11": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right: every group word against its bins, every pick, every build with its decoys.",
+   "missing": [
+    "Small: goats can also be a flock; no item offers it as a wrong choice, so nothing marks it wrong. Keep it that way if items change."
+   ],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": "A last build where he names his own group (a ___ of birds) would make the walk-away stronger."
+  },
+  "grammar/g2-12": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 3,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 3,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (scores of 3 listed)",
+   "wrong_answers": [],
+   "answers": "Every answer right (every 's placed on the owner, every plural left alone).",
+   "missing": [
+    "Together 3, practice 3, check 3: in the owner-or-more sorts every owner is a capitalized name (Elis hat, Abbas pan) and every plural starts with a small number word (two eggs, three cakes), seen at 390 in we 1. He can sort by the capital alone. Give lowercase owners (the dogs bone, the bakers hat, the rebbes book) and a plural with a name before it (Eli has two hats).",
+    "Mixed 3: the statement-or-question sort shows the ? marks, so he sorts by the mark (MISTAKES 32). Show the cards without end marks."
+   ],
+   "change": [
+    "Mix lowercase owners into every owner-or-more sort and pick (the dogs bone, the bakers hat).",
+    "Mixed: take the end marks off the statement/question cards.",
+    "Keep the rest."
+   ],
+   "upgrade": "One item where both words end in s and only meaning decides (the boys hats: one boy or many) would push the thinking."
+  },
+  "grammar/g2-13": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 1,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Needs work: one wrong answer (big step 5)",
+   "wrong_answers": [
+    "Big step 5 'Add a line. Pick June 10 or 11.': the decoy tile is '11,' (one tile with the comma stuck on) and the other right order is 'June 11, 2026'. The maker splits the other order into 11 and , but the boy's line has the one tile '11,', so 'Zeidy will ring it on June 11, 2026.' built as told is marked WRONG (checked: 'June 11 , 2026 .' is not 'June 11, 2026 .'). There are also two '10' tiles. Fix: extras ['11'] (no comma, no second 10)."
+   ],
+   "answers": "Every other answer right: lists with and without the comma before 'and' both accepted, every date comma, two names with no comma.",
+   "missing": [
+    "Practice 3: the date builds add a second tile of the same number ('4', '9', '1') as the only decoy, which is not a choice at all. Use a decoy that tests the skill (a second ',' so he must place one, or '4,' is NOT safe: keep marks as their own tiles)."
+   ],
+   "change": [
+    "Big step 5: extras ['11'] so June 11 can be built and is accepted.",
+    "Date builds (L3, check): replace the duplicate number decoy with an extra ',' tile.",
+    "Look for any other extra tile with a mark stuck to a word (like 'Eli,', 'carrots,'): those are fine only when they are wrong on purpose; never when an alt needs that word."
+   ],
+   "upgrade": "Let him write his own list line in the big moment (three things he takes to the bell party)."
+  },
+  "grammar/g2-14": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (score of 3 listed)",
+   "wrong_answers": [],
+   "answers": "Every answer right: no sort card fits both bins (checked each: tub, bush, yard, little, happy, yellow, bunny, big are never verbs here), every tap has exactly its two verbs.",
+   "missing": [
+    "Practice 3: all eight 'tap the two action verbs' items have the shape 'X verbed ... and verbed', so the word after 'and' is always one answer. Mix in one where 'and' joins two names (Eli and Avi ran and hid) so he must think."
+   ],
+   "change": [
+    "Add a tap where 'and' joins two names or things, not two verbs.",
+    "Keep the rest.",
+    "Keep the quiet-action teach card: it heads off the common mistake."
+   ],
+   "upgrade": "The big moment is strong (replace went three times); an own-verb line at the end already works."
+  },
+  "grammar/g2-15": {
+   "reviewer": "independent (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG; built none of these lessons; builds Level 4 grammar)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 3,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (score of 3 listed)",
+   "wrong_answers": [],
+   "answers": "Every answer right; every verb only adds -s, every blank says (now), I/you/we/they and joined subjects take no -s.",
+   "missing": [
+    "Hook 3: the first choice (Hop sniff the plum / Hop sniffs the plum) has the right answer as the longer one, before anything is taught; most two-choice picks after it are fine because both forms are shown."
+   ],
+   "change": [
+    "Hook choice: fine as is, or ask with three subjects (Hop / The boys / I ___ the plum) instead.",
+    "Keep the rest.",
+    "Keep the big moment (four wrong verbs to find, then fix)."
+   ],
+   "upgrade": "One item with a subject that ends in s but is one (the bus stops) would test the rule against the look of the word."
+  }
+ }
+}

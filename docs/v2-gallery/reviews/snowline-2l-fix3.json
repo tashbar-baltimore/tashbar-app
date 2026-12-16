@@ -1,0 +1,17 @@
+{
+ "id": "snowline",
+ "batch": "SNOW-2-FIX3",
+ "reviewer": "independent (seat 2L, session_012aQwm39Dp3x5v1Hp8qA3vY; did not build Snowline or its fixes)",
+ "date": "2026-12-16",
+ "kind": "game",
+ "supersedes": ["snowline-rev3.json", "snowline-2l.json"],
+ "scores": {"look": 3, "correctness": 5, "excitement": 4, "fun": 4, "feel": 4, "understands_in_20s": 4, "skill_is_the_mechanic": 4, "complements_reviews_reinforces": 4, "words_for_a_weak_reader": 4, "works_every_time": 5, "answers_per_minute": 4},
+ "verdict": "Fixes pass. REV3 points 2 and 3 are fixed. The ship rule is still not met: look 3 waits on order SNOW2-PICS-2 (the painted slope), REV3 point 1.",
+ "wrong": [],
+ "checked": "Read the diff of 86af9e66 (game.js 1 line, snow.css 3 rules). Played the test run with a picture after every gate: 1366x768 (24 gates, 2 misses on purpose) and 390x844 (4 gates). node v2/tests/snowline.js checks: 10 ok, 0 fail. Race bar at 1366 (gate 15, final stretch): two lanes, the sled above and the boy below, both start at the left edge (left:0), the checkered flag at the right, 'Final stretch' by the flag; it reads at a glance. Big air: on a screen under 600 px the banner is only 'Big air!' (one short line), the longer line stays on a computer.",
+ "change": [
+  "1. When SNOW2-PICS-2 arrives: apply the painted-slope patch (REV3 point 1).",
+  "2. Small: the 'Final stretch' label sits across both lanes near the flag, so at the finish the sled or the boy rides over the words. Put the label above the track or left of the flag outside the lanes."
+ ],
+ "not_checked": "The phone run (4 gates, a miss on gate 1) did not reach a Big air, so the phone banner was checked in the code, not in a picture. G6 (5 minutes of random tapping on a slowed CPU) not re-run."
+}

@@ -95,7 +95,7 @@
     var items = [
       { kind: 'pad', n: 320, say: 'What is 8 × 40?', show: '<div class="num" style="text-align:center">8 × 40 = <span style="color:#e0452b">?</span></div>', why: '8 × 4 = 32. 32 tens = <b>320</b>.' },
       { kind: 'pad', n: 8, say: 'What is 48 ÷ 6?', show: '<div class="num" style="text-align:center">48 ÷ 6 = <span style="color:#e0452b">?</span></div>', why: '6 × 8 = 48: <b>8</b>.' },
-      { kind: 'round', v: 251, lo: 200, st: 10, n: 300, nop: true, say: 'Round 251 to the nearest hundred.', why: 'Tens digit 5: round up to <b>300</b>.' },
+      I.place(8, 5),
       { kind: 'pad', n: 27, say: 'What number is missing?', show: '<div class="num" style="text-align:center">12, 17, 22, <span style="color:#e0452b">?</span>, 32</div>', why: 'The rule is +5: <b>27</b>.' }
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };

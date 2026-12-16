@@ -1,0 +1,35 @@
+{
+ "batch": "GRAM-G2-B-FIX (grammar g2-12, g2-13, g2-14 re-review, seat 3L)",
+ "reviewer": "independent (seat 3L2, session_01BjE2DdT899YcWXEPcMi1ob; built none of these lessons; builds Level 3 grammar)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "supersedes": ["grammar-g2-b.json"],
+ "how": "Read every changed item in g2-12, g2-13 and g2-14 against 3L3's GRAM-G2-B notes; checked every build against its tiles and alt lists, every tap against its text, every sort card against both bins, every pick for a look cue. Played all three to Done at 1366 (all right) and 390 (with misses): 6 OK, 0 fails.",
+ "lessons": {
+  "grammar/g2-12": {
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 3, "practice": 2, "big": 4, "mistakes": 4, "mixed": 4, "check": 2, "walkaway": 4, "pictures": 4, "words": 4},
+   "overall": 2, "verdict": "Needs work", "ready": "Needs work: picks answered by the capital (NEVER BEND 7)",
+   "wrong_answers": [],
+   "answers": "Every answer right. Sorts now mix lowercase owners (a dogs bone, a bakers apron, a boys coat, a cats tail) with names; the mixed statement/question sort has no end marks.",
+   "missing": ["Practice 2 and check 2: the six 'Does the s need a mark?' picks (L2 44-47, check 91-92) are still all capital name = owner (Hops, Shmulis, Chaims) and small word = more than one (carrots, eggs). He answers by the capital. 3L3's note asked for lowercase owners in every pick too.",
+    "Smaller, the sorts: every owner starts with a name or 'a', every 'more than one' with 'the' or a number word. 'a' before a noun-with-s does mean one owner (good reasoning), but the first word alone sorts it. Give some owners 'the' (the bakers hat) and a plural after a name (Eli has two hats)."],
+   "change": ["Picks: at least half the owners lowercase (the dogs bowl, a bakers hat) and one plural after a name (Eli has two hats).", "Sorts: owners with 'the' as well as 'a'.", "Keep the rest."],
+   "upgrade": []
+  },
+  "grammar/g2-13": {
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+   "overall": 4, "verdict": "Pass", "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "The wrong answer is fixed: big step 5 has the bare '11' tile and the alt 'Zeidy will ring it on June 11, 2026.', so June 10 and June 11 are both accepted. Every date build's decoy is now an extra ',' (he must place one comma); no tile has a mark stuck to it; list builds accept the list with or without the comma before 'and'.",
+   "missing": [], "change": ["Keep as is."], "upgrade": []
+  },
+  "grammar/g2-14": {
+   "scores": {"skill": 4, "hook": 4, "review": 4, "teach": 4, "together": 4, "practice": 4, "big": 4, "mistakes": 4, "mixed": 4, "check": 4, "walkaway": 4, "pictures": 4, "words": 4},
+   "overall": 4, "verdict": "Pass", "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every tap right. 'Eli and Avi ran and hid.' and 'Abba laughed and the boys clapped.' break the 'word after and' pattern.",
+   "missing": [], "change": ["Keep as is."],
+   "upgrade": ["'Hop jumped on and squeaked.' reads oddly (jumped on what?): 'Hop jumped on the ship and squeaked.'"]
+  }
+ }
+}

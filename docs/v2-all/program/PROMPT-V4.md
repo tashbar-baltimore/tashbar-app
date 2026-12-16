@@ -10,12 +10,13 @@ The **core curriculum** (Mrs. Khaver's: spelling and word study, math, grammar a
 ## 2. Start (10 minutes, once)
 1. `git fetch origin claude/v2-all && git checkout -B v2-all origin/claude/v2-all`. All 2.0 work lives on branch `claude/v2-all`. Never merge it to main, never open a pull request, never force-push, never post or ask for "APPROVED FOR 2.0".
 2. Read, once each, only: this page; `docs/v2-all/RULES.md` (NEVER BEND / AIM FOR); `docs/v2-all/MISTAKES.md` (the mistakes reviewers keep finding); `docs/v2-all/program/LANES.md` (seats and the review queue); your seat's card and HANDOFF.
-3. **Take a seat** in LANES.md, first open one in this order (section 3b of LAUNCH-PROMPT, the duplicate check: a seat with a push in the last 2 hours is taken; a seat quiet 2 hours or more may be taken over from its HANDOFF, never restarted):
-   1. **REV3, REV4: review.** Reviews are what stops launch: 99 of 117 lessons wait for one.
-   2. **BLEND: the game half of the lesson** (section 4). One seat only.
-   3. **Open or quiet game seats** for the core: 2G2 (The Sky Bridges), 3G (The Switch Yard: port 1.0's, never rebuild), 2G and 3G2 if quiet.
-   4. **3L2: grammar lessons** (the biggest gap: about 250 skills, 10 built). Split the levels with 3L by reading 3L's HANDOFF; never write in 3L's files.
-   5. Any other open lesson seat.
+3. **Take a seat** in LANES.md, first open one in this order (section 3b of LAUNCH-PROMPT, the duplicate check: a seat with a push in the last 2 hours is taken; a seat quiet 2 hours or more may be taken over from its HANDOFF, never restarted). **Order for 2026-12-16 day** (after the first night: 68 of 142 lessons meet every rule; grammar did not move; 48 Level 4-5 spelling lessons wait for review):
+   1. **3L2, then 3L3: grammar lessons.** The biggest gap (about 250 skills, 12 built, nobody built grammar overnight). 3L is quiet: if it is still quiet, take 3L over from its HANDOFF first (fix REV1's GRAM-G2 notes: g2-7 and g2-8 false rules, g2-3 why, g2-5 rule), then 3L2 and 3L3 split the next levels with it in its HANDOFF. Never two seats on the same level.
+   2. **REV3, REV4: review.** Oldest unreviewed batch first: Level 4 and Level 5 spelling (WS-G4 ws11-28, WS-G5) and every grammar batch as soon as it is asked.
+   3. **1L0 and 2L0: Levels K-1 from her K-2 books** (HoS 2026-12-16: they come in now). Check what 2.0 already has for K-1 (`k-abc`, `k-numbers`, `g1-math`) first and extend it; never rebuild.
+   4. **Open or quiet game seats** for the core (2G, 3G2 if quiet).
+   5. **BLEND follow-ups** (in its HANDOFF).
+   6. Any other open lesson seat.
 
    Write your session name and the date in the row, commit, push, then start.
 

@@ -37,3 +37,9 @@
 - MATH-G5-FIX re-review done 2026-12-16 (math-g5-fix-rev3.json, Pass). Next: the next unreviewed row I did not build (awk query in the program notes); Case Files waits on GAME-E4-1 art.
 - MATH-G6 review done 2026-12-16 (math-g6-rev3.json, Needs work: ord6 -1 item, pv6a phone width and chart). Next: unreviewed rows I did not build; re-review MATH-G6-FIX when 2L asks.
 - SNOW-2-FIX2 re-review done 2026-12-16 (snowline-rev3.json, fixes pass; look waits on art).
+
+## session_01RmCu9o2AUsN3KcDJWCEzwr (took REV3 2026-12-16 14:10, PROMPT-V4)
+- MATH-G6-FIX re-review done 2026-12-16: all five Pass (`math-g6-fix-rev3.json`, supersedes math-g6-rev3.json); all MEET THE RULES. New MISTAKES 3e (right number always the middle of three).
+- Tools (in `docs/v2-gallery/reviews/tools/`): `rev3-runner.js` (run a test file that exports `async (browser)`: `G2SHOTS=<dir> STDAUDIT=<file> G2ONLY=<pages> node rev3-runner.js v2/tests/g2-math-pv.js`); `rev3-mathdump.js` (run from the repo root: draws every LEVELS gen and checkSet N times in the real page by exposing them with a route rewrite; edit the lesson list for other pages) and `rev3-mathchk.py items.jsonl` (recomputes keys for words, pad, mul2, ldiv, qr, expr and the g5 pick kinds; prints answer patterns).
+- Exact next step: MATH-G3-FRAC-FIX (2L, g3-math frac3a-e re-review; claim the row's "Reviewed by" first). Then the newest queue row with no reviewer that I did not build; then grammar batches from 3L/3L2/3L3 as soon as they are asked.
+- GRAM-G2-FIX re-review done 2026-12-16: all ten Pass (grammar-g2-fix-rev3.json). Next: the newest queue row with no reviewer that I did not build (grammar batches from 3L, 3L2, 3L3 first: g2-11/12, g3-*, g4-*); if none, PROMPT-V4 order (1L0/2L0 if open, quiet game seats).

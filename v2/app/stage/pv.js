@@ -70,7 +70,7 @@
       var body = places > 7 ? (function () {   /* 8-10 places (Grade 5): grouped by period, each with its name over H T O, so ten places fit a phone */
         var out = '', per = ['ones', 'thousands', 'millions', 'billions'], start = 0, first = places % 3 || 3;
         for (var g = 0; start < places; g++) { var len = g ? 3 : first, cells = ''; for (var i = start; i < start + len; i++) cells += cell(['O', 'T', 'H'][places - 1 - i - 3 * Math.floor((places - 1 - i) / 3)], i);
-          out += (start ? '<span class="comma">,</span>' : '') + '<div class="per"><small class="pn">' + per[Math.floor((places - 1 - start) / 3)] + '</small><div class="pcs">' + cells + '</div></div>'; start += len; }
+          out += (start ? '<span class="comma">,</span>' : '') + '<div class="per"><small class="pn">' + per[Math.floor((places - 1 - start) / 3)] + '</small><div class="pcells">' + cells + '</div></div>'; start += len; }
         return out; })() : names.map(function (n, i) { return (places > 3 && i && (places - i) % 3 === 0 ? '<span class="comma">,</span>' : '') + cell(n, i); }).join('');
       host.innerHTML = '<div class="chartwrap"><div class="chart' + (places > 7 ? ' c10' : places > 3 ? ' bigc' : '') + '">' + body + '</div>' +
         '<div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') + '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
@@ -173,7 +173,7 @@
   PV.pad = function (host, onCheck, max) {
     var d = ''; max = max || 4;
     var draw = function () {
-      host.innerHTML = '<div class="chartwrap"><div class="padbox">' + (d ? (max > 4 ? PV.fmt(d) : d) : '&nbsp;') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') +
+      host.innerHTML = '<div class="chartwrap"><div class="padbox' + (d.length > 7 ? ' long' : '') + '">' + (d ? (max > 4 ? PV.fmt(d) : d) : '&nbsp;') + '</div><div class="keys">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button data-k="' + k + '">' + k + '</button>'; }).join('') +
         '<button data-k="del" aria-label="erase">⌫</button><button class="ck" data-k="ck">Check</button></div></div>';
       $$('[data-k]', host).forEach(function (b) { b.onclick = function () { var k = b.dataset.k;
         if (k === 'del') { d = d.slice(0, -1); draw(); return; }
@@ -267,6 +267,8 @@
   PV.resultOf = function (it, ans) {
     var unit = it.cm ? ' cm' : ' inches';
     switch (it.kind) {
+      case 'tno': return ans ? 'You wrote ' + ans + '. It is ' + it.t + ' tens ' + it.o + ' ones.' : '';
+      case 'tenf': return typeof ans === 'number' ? 'You wrote ' + ans + '. It is ' + it.n + '.' : '';
       case 'discs': return 'You made ' + PV.fmt(ans) + '. The order is ' + PV.fmt(it.n) + '.';
       case 'area': return typeof ans === 'number' ? 'You got ' + PV.fmt(ans) + '.' : '';
       case 'col': return typeof ans === 'number' ? 'You got ' + PV.fmt(ans) + '.' : '';
@@ -418,6 +420,7 @@
   };
   PV.FN = { 2: ['half', 'halves'], 3: ['third', 'thirds'], 4: ['fourth', 'fourths'] };
   PV.ask = function (sc, it, mode, done, extra) {
+    if (it.then && done) { var done0 = done; done = function (ok, i0, ans) { if (!ok) { done0(false, it, ans); return; } var t = it.then; PV.ask(sc, t, mode, function (ok2, i2, a2) { done0(ok2, it, a2); }, extra); }; }   /* it.then: he shades or counts first, then answers (one item) */
     var quiet = mode === 'check'; STAGE.item(); STAGE.quiet(quiet); window.__ai = it;
     var nh = PV.nextHint; PV.nextHint = null;   /* a Together screen can set PV.nextHint = [text, behindButton] before it asks */
     if (nh && !it.hint) { it.hint = nh[0]; it.hintBtn = nh[1]; }
@@ -448,6 +451,50 @@
       if (!quiet) $$('[data-cc]').forEach(function (b) { b.onclick = function () { if (b.classList.contains('used')) return; b.classList.add('used'); run += PV.CV[it.coins[+b.dataset.cc]]; seq.push(run); $('#rl').innerHTML = seq.join(' → ') + '¢'; STAGE.tone([[520 + seq.length * 40, .05, .08, 'triangle']]); }; });
       PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); });
       return;
+    }
+    if (it.kind === 'tenf') {   /* Level 1 (seat 2L0): counters on ten frames. it.op '+': it.a red counters are there, he taps empty places to put it.b blue ones;
+       '-': it.a red counters, he taps it.b of them to take them away; 'n': he counts it.a counters (tapping is his finger, not needed). Then he writes it.n.
+       The keypad shows once he has put (or taken) it.b. In the check the counters are already placed or taken, so he only writes. it.cue: a short line over the frames */
+      var op = it.op || 'n', ta = it.a, tb = it.b || 0, top = op === '+' ? ta + tb : ta, cells = it.cells || (top > 10 ? 20 : 10), put = quiet && op === '+' ? tb : 0,
+        gone = {}, seen = 0, padOn = false;
+      if (quiet && op === '-') for (var g = ta - tb; g < ta; g++) gone[g] = 1;
+      var ngone = function () { return Object.keys(gone).length; };
+      var line = function () { return op === '+' ? (put || !tb ? ta + ' and ' + put + ' more' : 'Tap a box to put one.') : op === '-' ? (ngone() ? ta + ' take away ' + ngone() : 'Tap one to take it away.') : (seen ? 'You counted ' + seen : 'Tap each one as you count.'); };
+      var drawF = function () {
+        var fr = '';
+        for (var f = 0; f < cells / 10; f++) {
+          fr += '<div class="tf-frame">';
+          for (var c = f * 10; c < f * 10 + 10; c++) {
+            var cls = c < ta ? (gone[c] ? 'tf-red tf-gone' : 'tf-red') : (op === '+' && c < ta + put ? 'tf-blue' : '');
+            var tap = !quiet && ((op === '+' && c >= ta) || (op === '-' && c < ta) || (op === 'n' && c < ta));
+            fr += '<button class="tf-cell ' + cls + (tap ? ' tap' : '') + '" data-tf="' + c + '"' + (tap ? '' : ' tabindex="-1"') + ' aria-label="place ' + (c + 1) + '">' + (op === 'n' && c < seen ? c + 1 : '') + '</button>';
+          }
+          fr += '</div>';
+        }
+        $('#tfw').innerHTML = fr; $('#rl').innerHTML = quiet ? '' : line();
+        $$('.tf-cell.tap').forEach(function (b) { b.onclick = function () { var c = +b.dataset.tf;
+          if (op === '+') { if (c < ta + put) put--; else if (put < tb) put++; else { PV.info('That is ' + tb + ' more already.'); return; } }
+          if (op === '-') { if (gone[c]) delete gone[c]; else if (ngone() < tb) gone[c] = 1; else { PV.info('You took away ' + tb + ' already.'); return; } }
+          if (op === 'n') { seen = Math.max(seen, c + 1); }
+          STAGE.tone([[520 + c * 20, .05, .08, 'triangle']]); drawF(); padUp(); }; });
+      };
+      var padUp = function () { if (padOn) return; if (op === 'n' || quiet || (op === '+' && put === tb) || (op === '-' && ngone() === tb)) { padOn = true; $('#tfp').hidden = false; } };
+      PV.show(sc, head + STAGE.say((quiet && it.qsay) || it.say || 'How many?') + (it.show || '') + (it.cue ? '<p class="tf-cue">' + it.cue + '</p>' : '') + '<div class="tf-wrap" id="tfw"></div><div class="runline" id="rl"></div><div id="tfp" hidden></div>');
+      PV.pad($('#tfp'), function (val, el) { finish(val === it.n, val, el, it.why); }, 2);
+      drawF(); padUp();
+      return;
+    }
+    if (it.kind === 'tno') {   /* Level 1 (seat 2L0): fill in the tens and the ones of it.t * 10 + it.o. Two boxes; he taps a box (the tens box is on first),
+       types one digit, and the next box comes on; Check when both are filled. */
+      var tv = [null, null], tat = 0;
+      PV.show(sc, head + STAGE.say(it.say || 'Fill in the tens and ones.') + (it.show || '') + '<div class="tno" id="tno"></div><div class="keys tnk">' +
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (k) { return '<button class="key" data-tk="' + k + '">' + k + '</button>'; }).join('') + '<button class="ck" data-tk="ck">Check</button></div>');
+      var drawN = function () { $('#tno').innerHTML = [0, 1].map(function (i) { return '<button class="tnb' + (tat === i ? ' on' : '') + '" data-tb="' + i + '" aria-label="' + ['tens', 'ones'][i] + ' box">' + (tv[i] == null ? '' : tv[i]) + '</button><span>' + ['tens', 'ones'][i] + '</span>'; }).join('');
+        $$('[data-tb]').forEach(function (b) { b.onclick = function () { tat = +b.dataset.tb; drawN(); }; }); };
+      $$('[data-tk]').forEach(function (b) { b.onclick = function () { var k = b.dataset.tk;
+        if (k === 'ck') { if (tv[0] == null || tv[1] == null) { PV.info('Fill both boxes.'); return; } finish(tv[0] === it.t && tv[1] === it.o, tv[0] + ' tens ' + tv[1] + ' ones', b, it.why); return; }
+        tv[tat] = +k; if (tat === 0) tat = 1; drawN(); }; });
+      drawN(); return;
     }
     if (it.kind === 'pay') {   /* make an amount: tap coins from the bank into the tray; tap a coin in the tray to take it back */
       var tray = [];
@@ -717,8 +764,11 @@
     }
     if (it.kind === 'findall') {   /* tap every card that makes the target, then Check */
       var fa = {};
-      /* it.inline: the cards are the words of a text, tapped right where they stand (proofreading); it.tail[i] = what follows card i (punctuation, space) */
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.inline ? '<p class="fainl">' + it.cards.map(function (c, i) { return '<button class="fainw" data-fa="' + i + '">' + c + '</button>' + ((it.tail || [])[i] || ' '); }).join('') + '</p>'
+      /* it.inline: the cards are the words of a text, tapped right where they stand (proofreading); it.tail[i] = what follows card i (punctuation, space).
+         A tapped word is highlighted ("tap the subject", "the words that need a capital"); it is struck out only when he is marking mistakes:
+         it.mark 'fix', or, when it.mark is not given, an ask that says wrong or mistake (seat BLEND, from 3L3's note). */
+      var faFix = it.mark ? it.mark === 'fix' : /wrong|mistake/i.test(it.say || '');
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.inline ? '<p class="fainl' + (faFix ? ' fix' : '') + '">' + it.cards.map(function (c, i) { return '<button class="fainw" data-fa="' + i + '">' + c + '</button>' + ((it.tail || [])[i] || ' '); }).join('') + '</p>'
         : '<div class="fagrid">' + it.cards.map(function (c, i) { return '<button class="facard" data-fa="' + i + '">' + c + '</button>'; }).join('') + '</div>') +
         '<div style="text-align:right"><button class="trade" id="fak" style="font-size:22px;padding:12px 26px">Check</button></div>');
       $$('[data-fa]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.fa; fa[i] = !fa[i]; b.classList.toggle('on', !!fa[i]); STAGE.tone([[fa[i] ? 640 : 420, .04, .06, 'sine']]); }; });
@@ -1234,6 +1284,7 @@
     if (it.kind === 'stretch') {   /* fill the slip ___ + ___ + ___ from worth tiles */
       var a3 = PV.hto(it.n), want = a3.map(function (d, i) { return d * [100, 10, 1][i]; }).filter(function (x) { return x; }), tiles = [];
       a3.forEach(function (d) { if (!d) return; [d, d * 10, d * 100].forEach(function (x) { if (tiles.indexOf(x) < 0) tiles.push(x); }); });
+      if (it.under) tiles = tiles.filter(function (x) { return x < it.under; });   /* Level 1: no hundreds tiles (it.under 100) */
       tiles.sort(function () { return Math.random() - .5; });
       var slot = want.map(function () { return null; });
       PV.show(sc, head + STAGE.say(it.say || ('Stretch <em>' + it.n + '</em>.')) + (it.show || '<div class="num" style="text-align:center">' + it.n + '</div>') + '<div id="w"></div>');
@@ -1256,7 +1307,7 @@
     /* chart answers: read, words, order, trade, more10, count10 */
     var places = it.places || 3, show = it.show || '';
     if (it.kind === 'read') show = '<div class="picbox">' + PV.pieces(it.v[0], it.v[1], it.v[2], it.u || 9) + '</div>';
-    PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div>' + show + '</div><div id="w"></div></div>');
+    PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2' + (places > 7 ? ' stack' : '') + '"><div>' + show + '</div><div id="w"></div></div>');   /* 8-10 places: the words right above the chart, the chart on one line (MATH-G6) */
     var ch = PV.chart($('#w'), places, function (val, d, el) {
       var ok = val === it.n; if (!ok && !quiet) { var a = String(it.n).padStart(places, '0'); d.forEach(function (x, i) { if (x !== a[i]) ch.mark(i); }); }
       finish(ok, val, el, it.why || PV.whyNum(it.n, val));

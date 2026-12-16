@@ -2,11 +2,11 @@
    SOURCE: skill and order from her grammar books (Grade 3 book lesson 1 "Sentences and Sentence Fragments"; her Grade 2 book opens the same way). Our own sentences (her rule).
    Builds on: Grade 1: a sentence starts with a capital and ends with a period. Engine: gr-unit.js. Story: Shmuli and Eli's rainy sukkah. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var SF = ['Sentence', 'Fragment'], WM = ['who (the naming part)', 'what happened (the telling part)'];
+var SF = ['Sentence', 'Fragment'], WM = ['who (the naming part)', 'what happened (the telling part)', 'Nothing is missing. It is a sentence.'];   /* a third choice longer than both: the right one is never just the longest (MISTAKES 7c) */
 GRU({
   id: 'gr-g2-1', code: 'GRAM.L02.01',
   skill: 'I can tell a sentence from a fragment.',
-  builds: 'Grade 1: a capital to start, a period to stop',
+  builds: 'Level 1: a capital to start, a period to stop',
   photos: [['/pics/g1-sukkah-p1.webp', 'Shmuli and Eli hold up a long paper chain'], ['/pics/g1-sukkah-p3.webp', 'Shmuli, Eli and Abba run through the rain with a box'], ['/pics/g1-sukkah-p6.webp', 'Shmuli and Eli point at a rainbow over the sukkah']],
   hook: { label: 'The sukkah note', title: 'Shmuli wrote a note. Something is missing!',
     pic: '/pics/g1-sukkah-p2.webp', alt: 'Shmuli stands on a step stool and hangs a paper chain in the sukkah',
@@ -37,10 +37,10 @@ GRU({
   L1: [
     So('Sort: sentence or fragment?', SF, [['The chairs got wet.', 0], ['Under the table.', 1], ['Zeidy came to eat.', 0], ['A bowl of soup.', 1]], 'Sentences: <b>The chairs got wet. Zeidy came to eat.</b> The others miss a part.'),
     So('Sort: sentence or fragment?', SF, [['Eli laughed.', 0], ['Jumped in a puddle.', 1], ['The rain stopped.', 0], ['My little brother.', 1]], 'Sentences: <b>Eli laughed. The rain stopped.</b> The others miss a part.'),
-    P('Which one is a sentence?', '', ['The wet chairs.', 'The chairs got wet.'], 1, '<b>The chairs</b> (who) <b>got wet</b> (what happened). Both parts!'),
+    P('Which one is a sentence?', '', ['The wet chairs in the sukkah.', 'The chairs got wet.'], 1, '<b>The chairs</b> (who) <b>got wet</b> (what happened). Both parts!'),
     P('Which one is a fragment?', '', ['Under the table.', 'Eli hid under the table.'], 0, '<b>Under the table.</b> Who? What happened? It does not say.'),
-    P('Is this a sentence?', '<b>Zeidy came to eat.</b>', ['Yes. It has both parts.', 'No. It is missing a part.'], 0, '<b>Zeidy</b> is who. <b>came to eat</b> is what he did. A sentence.'),
-    P('Is this a sentence?', '<b>Shmuli and Abba.</b>', ['Yes. It has both parts.', 'No. It is missing a part.'], 1, 'It tells who, but not what they did. A fragment.')
+    P('Is this a sentence?', '<b>Zeidy came to eat.</b>', ['Yes. It has both parts.', 'No. One part is missing.'], 0, '<b>Zeidy</b> is who. <b>came to eat</b> is what he did. A sentence.'),
+    P('Is this a sentence?', '<b>Shmuli and Abba.</b>', ['Yes. It has both parts.', 'No. One part is missing.'], 1, 'It tells who, but not what they did. A fragment.')
   ],
   L2: [
     P('What is missing?', '<b>Fell on the roof.</b>', WM, 0, 'What fell on the roof? It does not say who. The naming part is missing.'),
@@ -80,7 +80,7 @@ GRU({
   ],
   check: [
     So('Sort: sentence or fragment?', SF, [['The sukkah got wet.', 0], ['Over the fence.', 1], ['Eli smiled.', 0], ['Two wet boys.', 1]], 'Sentences: <b>The sukkah got wet. Eli smiled.</b>'),
-    P('Which one is a sentence?', '', ['Abba and the pot.', 'Abba lifted the pot.'], 1, '<b>Abba</b> (who) <b>lifted the pot</b> (what he did).'),
+    P('Which one is a sentence?', '', ['Abba and the big soup pot.', 'Abba lifted the pot.'], 1, '<b>Abba</b> (who) <b>lifted the pot</b> (what he did).'),
     P('What is missing?', '<b>Hung the lights.</b>', WM, 0, 'Who hung the lights? The naming part is missing.'),
     B('Eli found his hat.', 'Fix the fragment. Build the sentence.', '<b>Eli found his hat.</b>', ['find'], { show: '<p class="spsent">Fragment: <s>Found his hat.</s></p>' }),
     T('The tired boys went to sleep.', ['went', 'to', 'sleep'], 'Tap what they did.', 'What did they do? <b>went to sleep</b>.'),

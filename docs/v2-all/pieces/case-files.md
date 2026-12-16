@@ -55,7 +55,7 @@ the boy on the shared painted models, documents on paper with ink stamps and let
 - Played as a boy (2026-12-15): 1366x768 and 390x844 title, case board, M3 (letter blocks), Q1 (talking marks), T1, W2 (one strong word), F1, X1, the WHY card. Fixed: double "?." in Reb Tzvi's line; a clean note's WHY card now shows one line; the intro no longer takes taps.
 
 ## Open questions
-- HOS QUESTION: The Case Files' 1.0 people pictures (GAME-E4-1: Reb Tzvi and the townsmen) never came back. Shall I send that order again from your image account?
+- ANSWERED 2026-12-16: GAME-E4-1 was never emailed; sent again as GAME-E4-2 from the HoS's account to his image account (Gmail thread 1a27f230e0d99864), the same 6 items word for word. Check each against its line when it arrives.
 
 ## Review 1 (REV3, 2026-12-16): Needs work
 Scores: look 3, correctness 4, excitement 3, fun 3, feel 4 (file `docs/v2-gallery/reviews/case-files-rev3.json`). 0 wrong keys in all 536 documents (checked by hand); `v2/tests/case.js` 0 FAIL.

@@ -62,7 +62,7 @@
   var steps = function (a, b, hs) { return hs.map(function (h) { return ldraw(a, b, h); }); };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: place by place', run: function (sc) {
     G4.worked(sc, 'Guess, times, take away, <em>bring down</em>.', steps(864, 24, [0, 1, 2, 4]),
-      ['8 is less than 24. Use 86.', 'Round 24 to 20: 8 ÷ 2 = 4. 24 × 4 = 96: too big. Try 3.', '24 × 3 = 72. 86 − 72 = 14. Bring down the 4: 144.', '144 ÷ 24: try 6. 24 × 6 = 144. Nothing left.'], '864 ÷ 24 = 36 boxes.');
+      ['8 is less than 24. Use 86.', '86 is about 80. 24 is about 20. 80 ÷ 20 = 4. 24 × 4 = 96: too big. Try 3.', '24 × 3 = 72. 86 − 72 = 14. Bring down the 4: 144.', '144 ÷ 24: try 6. 24 × 6 = 144. Nothing left.'], '864 ÷ 24 = 36 boxes.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: a 0 in the answer', run: function (sc) {
     G4.worked(sc, 'It does not fit? <em>Write a 0</em> and go on.', steps(2460, 12, [1, 2, 4, 6]),
@@ -87,12 +87,12 @@
     var o = ORD[oi], q = Math.floor(o[1] / o[2]), r = o[1] % o[2]; window.__big = { ask: true }; STAGE.item();
     var it = ld(o[1], o[2], o[0] + ': ' + F(o[1]) + ', ' + o[2] + ' a box.'); it.pay = q + ' boxes' + (r ? ', ' + r + ' left for Zaidy' : '') + '!';
     PV.ask(sc, it, 'learn', function (ok) { if (!ok) { bigRun(sc); return; } PV.log.product.push({ who: o[0], slip: F(o[1]) + ' ÷ ' + o[2] + ' = ' + q + (r ? ' R ' + r : '') }); oi++; if (oi < ORD.length) bigRun(sc); else PV.go(); },
-      G4.bigHead(PIC.scene, PIC.alt, 'Five orders for Purim. Box them up.'));
+      G4.bigHead(PIC.scene, PIC.alt, 'Five orders for Purim. Box them up.' + (oi ? '<br>' + new Array(oi + 1).join('<span style="display:inline-block;width:26px;height:20px;margin:4px 3px 0 0;background:#c08a4a;border:2px solid #6b4520;border-radius:3px;box-shadow:inset 0 -6px 0 #a5713a" title="a packed order"></span>') + ' <b>' + oi + ' packed</b>' : '')));   /* review upgrade: the packed boxes stack up */
   } });
   S.push({ id: 'oops', sec: 'build', label: 'What went wrong?', run: function (sc) {
     PV.ask(sc, { kind: 'pick', say: 'What went wrong here?', show: G4.oopsShow(PIC.dovid, 'Dovid', '1,000 ÷ 25 = 4 ?'),
       opts: ['He stopped before the last digit.', 'He should round 25 to 30.', 'Nothing. It is right.'], right: 0, n: 'stopped early',
-      why: '100 ÷ 25 = 4, with the 0 still to bring down. 0 ÷ 25 = 0. 1,000 ÷ 25 = 40. Check: 25 × 4 = 100.', pay: 'Every digit gets a place!' }, 'learn', function () {
+      why: '100 ÷ 25 = 4, with the 0 still to bring down. 0 ÷ 25 = 0. 1,000 ÷ 25 = 40. Check: 25 × 40 = 1,000.', pay: 'Every digit gets a place!' }, 'learn', function () {
       PV.ask(sc, ld(1000, 25, 'Fix it. Divide 1,000 ÷ 25.'), 'learn', PV.go);
     });
   } });

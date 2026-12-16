@@ -1,5 +1,7 @@
 # Piece: 2.0 Math lessons, Grades 2-8 (now Grades 2 and 3)
 
+> **HANDED OFF 2026-12-16 (session_012aQwm39Dp3x5v1Hp8qA3vY will not continue). Start at `docs/v2-all/pieces/math-HANDOFF.md`: what is done, what waits on review, the exact next step, batch 7 plan, how to run the checks.**
+
 - **What the HoS asked, in his words:** "make the Grade 2 Math lessons look rich and inviting" (real photos for real objects); "go ahead with all the ruler drags and all that types of stuff"; "just go from 2 to 8"; "keep going but ensure that all lessons keep the rules"; 2026-12-15: "The Math lesson engine is THE lesson engine for every 2.0 lesson."
 - **Code (folders):** `v2/app/g2-math/` (22 lessons), `v2/app/g3-math/` (16 lessons), the stage `v2/app/stage/`, tests `v2/tests/g2-math-pv.js` and `v2/tests/math-status.js`. Plan: `docs/v2-math/PLAN-G3-8.md`. Template: `docs/v2-g2-math/LESSON-TEMPLATE.md`. Handoff: `docs/v2-g2-math/HANDOFF.md`. Working branch: `claude/intelligent-lovelace-7ril24` (merged here after every step).
 - **Open it:** `/all/` → "Grade 2 Math (22 lessons)" and "Grade 3 Math (16 lessons)". A boy reaches them on the Royal Road: middle door (My Learning) → Math → grade → unit → lesson.
@@ -79,8 +81,11 @@
 - **MATH-G5 passed (REV3 re-review MATH-G5-FIX, 2026-12-16, `docs/v2-gallery/reviews/math-g5-fix-rev3.json`):** 0 wrong; all 4 or more except div3 pictures 3 (hookb, we1 words only). Launch checklist: the 25 reviewed Math lessons now say 'reviewed: passed independent review ... HoS look on the panel next'. Reviewed SNOW-2-FIX meanwhile (`snowline-2l.json`).
 - **Batch 6 built (2026-12-16, draft, 0 fails at 1366 and 390 with misses; audit: every rule but the independent review):** g5-math pv6a (MATH.PV.L06.01, numbers to the billions, powers of ten), mul6 (MATH.OPS.L06.01, multiply by 2 digits in two rows), div6a (MATH.OPS.L06.06, divide by tens, guess and check each digit), div6b (MATH.OPS.L06.02, long division by 2 digits), ord6 (MATH.OPS.L06.05, order of operations with ( ) and [ ]). Engine: 10-place chart by periods (PV.PLACES10), new kind mul2, [ ] brackets, the voice reads exponents (CHANGES.md).
 - **REV3 notes fixed with it:** div3 hookb and we1 now show the class pushka picture above the coins; times0's five kiddush trays are drawn with the food each names (muffins, cookies, pretzels, apples, bagels) instead of plain dots (`.tok-pic .arc.on` in pv.css).
-- **Waits on:** MATH-G6 review (LANES.md). No batch 7 before it passes.
-- **Next (this seat):** while MATH-G6 waits: fix notes that come back, review the oldest batch I did not build, AIM FOR misses, art. Batch 7 after MATH-G6 passes: expr6, word6 and the rest of the Grade 5 rows of family 2; then section 6 (board, /all/, panel, tell HoS).
+- **MATH-G3 part 3 notes fixed (2026-12-16, while MATH-G6 waits; the old review `g3-math-b3.json` lowest 2 was never fixed):** today's skill in every mixed review (frac3a a mark on the line, 3b shade an equal share, 3c fill trays past 1, 3d a compare, 3e name the shaded part); the plain picks now make him work first (3b same(): shade a/b in d pieces, then Yes/No; 3c one(): shade t/b on two trays, then Yes/No; 3e name(): count all the parts, then pick the fraction) with the new engine option `it.then`; frac3d: '=' is right on one Level 1 item and one check item (same pans); frac3e big moment 5 tables. Re-review asked: MATH-G3-FRAC-FIX.
+- **MATH-G6 came back (REV3, `docs/v2-gallery/reviews/math-g6-rev3.json`): Needs work. Every point fixed (2026-12-16):** ord6 wrong answer: par() never below 1 (and first(), which could make 2 + 2 × 2 − 9, the same); two() never two equal parts; 'an $18 lulav'; list 3 asks 'How much change?', list 4 'What does each family pay?'. pv6a: the 10-place chart stays on one line (its cells' class clashed with an engine class, MISTAKES 30), the number words sit right above it; a typed answer of 8+ digits uses a smaller box so it fits 390. mul6 row2: 'Row 2 of 345 × 37. It is 345 × 30. What does it make?'. div6a: 'less than what you divide by' (no 'divisor'), the home question asks full buses and boys left. div6b teach1: '86 is about 80. 24 is about 20. 80 ÷ 20 = 4.' Played all five at 1366 and 390 with misses: 0 fails. Upgrade done too: div6a's last trip then asks 'Every boy goes. How many vans in all?' (403 ÷ 52: 7 full vans, 39 left, so 8).
+- **Waits on:** MATH-G6-FIX re-review (LANES.md). No batch 7 before it passes.
+- **Next (this seat):** while MATH-G6-FIX and MATH-G3-FRAC-FIX wait: fix notes that come back, review the oldest batch I did not build, AIM FOR misses, art; review upgrades (div6b boxes stack as orders are packed).
+- **Batch 7 plan (after MATH-G6-FIX passes; the last two family 2 rows of Grade 5):** g5-math expr6 (MATH.OPS.L06.07, write and read expressions: words to an expression and back, 'twice the sum of 4 and 9' = 2 × (4 + 9), compare two without working them out), eq6 (MATH.OPS.L06.08, letters for unknowns: a bar model to an equation, n + 37 = 92, 6 × n = 84, check by putting n back). Both build on ord6. Then section 6 for batches 6-7 (board, /all/, panel, tell HoS). After that family 2 is done in Grades 2-5; Grade 6 rows have no family yet: ask on the program which seat takes them.
 - **Earlier next (done):** while MATH-G4d waits: fix notes that come back; review a batch I did not build; AIM FOR misses; art. Batch 5 (after MATH-G4d passes): the next Grade 4 rows in program.json.
 - **Earlier next (done):** while MATH-G4c waits: fix any notes that come back; review a batch I did not build; then batch 4: mul5c, div5a, div5b, word5, fact5 (after MATH-G4c passes).
 - **Earlier next (done):** num2 match(), geo1 and pv4 picks in practice and the check: make them taps that need counting (REV2 part 4/5 change 2). Then the Grade 3 lessons with no list in the big moment (div1, est2, times4, word3) to 5 steps. Then review a batch I did not build.
@@ -170,7 +175,7 @@ File `docs/v2-gallery/reviews/g3-math-b4.json`. All four play to Done at 1366 an
 ## MATH-G3-FIX re-review (REV3, 2026-12-16)
 16 lessons (g3-math times1-5, div1, div2, est1, est2, word3, mul3, rem3; g4-math pv5d, add5, sub5, fact12), file `docs/v2-gallery/reviews/math-g3-fix-rev3.json` (supersedes g3-math-b1, g3-math-b2 and math-g4b-blend for these). Both wrong answers are fixed (times3 way, div2 prove); every generated item recomputed independently: 0 wrong. 15 Pass, 1 Needs work.
 - **div1 (must fix): the test FAILS at 1366 and 390:** "Bus 3: tap the fair ways to share 36." is 9 words (instruction limit 8). Shorten it, e.g. "Bus 3: tap fair ways to share 36."
-- Still open (scores 3, not blocking): div2 inside(): the right card is still the only one showing n (spot the number); times2 help() and times3 way() are plain 3-choice picks; times1 builds names no lesson (none of the 16 names the lesson it builds on); mul3, rem3, pv5d, add5, sub5, fact12 have pictures on 4 of 13 screens.
+- (All fixed since, 2026-12-16: inside() choices all show n; help/way show their work; builds in kid words; every screen has a picture.) Was open (scores 3, not blocking): div2 inside(): the right card is still the only one showing n (spot the number); times2 help() and times3 way() are plain 3-choice picks; times1 builds names no lesson (none of the 16 names the lesson it builds on); mul3, rem3, pv5d, add5, sub5, fact12 have pictures on 4 of 13 screens.
 
 ## MATH-G4c review (REV3, 2026-12-16): all 4 Pass
 expr5, cmp5, mul5b, mul5a (`docs/v2-gallery/reviews/math-g4c-rev3.json`). 0 wrong answers (every generated item recomputed independently, every hand-written item worked); 8 ok, 0 FAIL at 1366 and 390. The 3 changes that matter most:
@@ -202,3 +207,29 @@ Pass, 0 wrong answers. sq1 mistakes 1 to 4; share0 teach and pictures 3 to 4; di
 
 ## MATH-G6 review (REV3, 2026-12-16): Needs work
 208,159 generated items recomputed, 0 wrong keys, but one answer can't be typed. Must fix: (1) ord6 `par` can give −1 ((2 + 2) × 2 − 9) and the keypad has no minus: keep d below (a + b) × c. (2) pv6a: a 10-digit pad answer is wider than a 390px screen (the test fails), and at 1366 the 10-place chart splits each period's H T / O over two lines with BILLIONS on the second: keep it on one line. (3) Words: mul6 row2 'Which one?' → 'Row 2 is 345 × 30. What does it make?'; div6a 'divisor' never taught, home question needs rounding up; ord6 lists 3 and 4 say what to find, 'an $18 lulav'. div6b passes as is. File: `docs/v2-gallery/reviews/math-g6-rev3.json`.
+
+## Re-review MATH-G3-FRAC-FIX (3L, session_011aBuQseg82vDqJgzpzMs2u, 2026-12-16)
+All 10 Pass (frac3a-e, col3, meas3a, pat1, pv10k, div1), every answer right, Done at 1366 and 390, 0 fails. File `docs/v2-gallery/reviews/math-g3-frac-fix-3l.json` (scores for every lesson, so the audit reads them).
+The 3 changes that matter most (none blocks):
+1. frac3d eq(): show two names for one share (1/2 and 2/4, 2/3 and 4/6), not the same fraction twice: now he can tap '=' by looks.
+2. frac3d check: shuffle the 6 items, so the last answer is not always '='.
+3. col3 story(): add items where the key word misleads ("How many more does it need?"), and give the why from the story, not the word (MISTAKES 7b).
+
+## MATH-G6-FIX re-review (REV3, session_01RmCu9o2AUsN3KcDJWCEzwr, 2026-12-16): Pass
+All five pass (`docs/v2-gallery/reviews/math-g6-fix-rev3.json`): every point of math-g6-rev3.json fixed; 36,000 drawn items recomputed, 0 wrong keys; 10 OK, 0 fails at 1366 and 390; all five MEET THE RULES. Scores of 3 (practice and check) in pv6a, mul6, div6a, ord6. The 3 changes that matter most:
+1. The right number is always the middle of three (MISTAKES 3e): div6a fit() (q − 1, q, q + 1), mul6 est() and row2(), pv6a worth() and zeros() (÷ 10, it, × 10). Give decoys that are sometimes both bigger or both smaller; fix it once in a shared helper.
+2. ord6 first(): always '× first' (800 of 800). Draw a few shapes so +, −, ÷ or ( ) is sometimes first.
+3. div6a off(): never 'Just right'; sometimes draw a right guess. Small: div6b oops why 'Check: 25 × 40 = 1,000.'; pv6a at 6 places the words still sit far left of the chart.
+
+## Fixed after MATH-G6-FIX and MATH-G3-FRAC-FIX (2L, session_01BjE2DdVDf7Ezn57MGSHEJY, 2026-12-16)
+- Middle of three (MISTAKES 3e): shared `G4.tens3(v, show, max)` and `G4.near3(q, lo)` in `g4-math/g4.js` put the right number at random the smallest, the middle or the biggest (dump: 659 / 1158 / 1183 of 3,000). Used in pv6a worth() and zeros(), mul6 row2() and est(), div6a fit().
+- ord6 first(): four shapes (× first, + first in ( ), − first in ( ), ÷ first). div6a off(): just right 1 time in 3. div6b oops why ends 'Check: 25 × 40 = 1,000.'
+- frac3d eq(): two names for one share (1/2 and 2/4, 2/3 and 4/6, 3/4 and 6/8 ...), shaded on the pans in the check; the check order is shuffled.
+- col3 story(): four kinds, two where the word misleads ("How many more does it need?" takes away; "It had 45 left. How many at first?" adds); the whys come from the story.
+- frac3b big moment: five trays (Shimon's 1/4 = 2/8 moved in from the old big2 screen).
+- All 0 fails at 1366 and 390. Re-score asked in the next 2L review row.
+
+## Batch 7, MATH-G7 (2L, session_01BjE2DdVDf7Ezn57MGSHEJY, 2026-12-16): g5-math expr6, eq6
+- expr6 (MATH.OPS.L06.07, 5.OA.A.2): words to an expression and back (sum, difference, product, twice, half); compare without working it out ("Top: 3 × (1,250 + 875)", "Sum: 1,250 + 875": 3 times the sum / 3 more than the sum / ...). Story: Friday at the bakery. Big moment: five orders, pick then work out (order 4 compares to order 1, then finds 5 × 96).
+- eq6 (MATH.OPS.L06.08): bar model to equation, find n with the opposite sign (kind barq), put n back (Yes/No about half). Five shapes: n + a = w, a + n = w, k × n = w, n − a = b, w − n = b, so no one word gives the sign. Story: savings jars. Big moment: five jars, 3 steps each.
+- The program row's plan said word6.html; the lesson is eq6 (decided in the HANDOFF before).

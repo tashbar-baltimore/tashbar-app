@@ -1,6 +1,6 @@
 /* v2/app/grammar/g2-5.js: Grammar Grade 2, Lesson 5: Predicates (the telling part).
    SOURCE: skill and order from her grammar books (Grade 3 book lessons 12 and 14: Predicates, Complete Sentences). Our own sentences (her rule).
-   The rule taught: the predicate tells what the subject does or is. It starts with the action word (or is / was) and runs to the end mark.
+   The rule taught: the predicate tells what the subject does or is. It usually starts with the action word (or is / was; helpers like can and will come first) and runs to the end mark.
    Subject + predicate = a complete sentence. Builds on: Lesson 4, subjects. Engine: gr-unit.js. Story: Shmuli and Eli's sukkah. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var NT = ['Subject (who or what)', 'Predicate (does or is)'];
@@ -21,9 +21,9 @@ GRU({
     { label: 'what he did', title: 'The <em>predicate</em> tells what the subject did.', text: 'Eli shook the wet chairs.',
       steps: [['The subject: <b>Eli</b>.', [0], 'hA'], ['Ask: what did Eli do? <b>shook the wet chairs</b>.', [1, 2, 3, 4], 'hB'], ['That is the <b>predicate</b>, the telling part.', []]],
       end: 'Subject: who. Predicate: what he did.' },
-    { label: 'the action word', title: 'The predicate starts with the <em>action word</em>.', text: 'The hot soup bubbled in the pot.',
+    { label: 'the action word', title: 'The predicate usually starts with the <em>action word</em>.', text: 'The hot soup bubbled in the pot.',
       steps: [['The subject: <b>The hot soup</b>.', [0, 1, 2], 'hA'], ['The action word: <b>bubbled</b>. The predicate starts here.', [3], 'hD'], ['It runs to the end: <b>bubbled in the pot</b>.', [4, 5, 6], 'hB']],
-      end: 'Find the action word. The predicate starts there.' },
+      end: 'Find the action word. The predicate usually starts there.' },
     { label: 'what he is', title: 'Some predicates tell what someone <em>is</em>.', text: 'Zeidy was very happy.',
       steps: [['The subject: <b>Zeidy</b>.', [0], 'hA'], ['No action here. <b>was</b> tells how he is.', [1], 'hD'], ['The predicate: <b>was very happy</b>.', [2, 3], 'hB']],
       end: 'A predicate tells what the subject does, or what it is.' }
@@ -36,9 +36,9 @@ GRU({
   ],
   levels: ['Level 1: the action word', 'Level 2: tap the predicate', 'Level 3: add a predicate'],
   L1: [
-    P('Which is the action word?', '<b>Abba carried the pot.</b>', ['Abba', 'carried', 'pot'], 1, 'What did Abba do? He <b>carried</b>. The predicate starts there.'),
-    P('Which is the action word?', '<b>The lamp swung in the wind.</b>', ['swung', 'lamp', 'wind'], 0, 'What did the lamp do? It <b>swung</b>.'),
-    P('Which is the action word?', '<b>Zeidy poured the grape juice.</b>', ['Zeidy', 'juice', 'poured'], 2, 'What did Zeidy do? He <b>poured</b>.'),
+    P('Which is the action word?', '<b>Abba carried the potatoes.</b>', ['Abba', 'carried', 'potatoes'], 1, 'What did Abba do? He <b>carried</b>. The predicate starts there.'),
+    P('Which is the action word?', '<b>The lantern swung in the wind.</b>', ['swung', 'lantern', 'wind'], 0, 'What did the lantern do? It <b>swung</b>.'),
+    T('Eli ran in and sat down.', ['ran', 'sat'], 'Tap the two action words.', 'What did Eli do? He <b>ran</b> in and <b>sat</b> down.'),
     So('Sort: subject or predicate?', NT, [['A cold wind', 0], ['blew all day', 1], ['My cousin', 0], ['is in the sukkah', 1]], 'Predicates: <b>blew all day, is in the sukkah</b>.'),
     So('Sort: subject or predicate?', NT, [['Shmuli and Eli', 0], ['ate supper', 1], ['The paper chain', 0], ['was wet', 1]], 'Predicates: <b>ate supper, was wet</b>.'),
     W('Where does the predicate start? Who\'s right?', '<b>My big brother sang a song.</b>', ['Eli', 'It starts at sang.'], ['Shmuli', 'It starts at big.'], 0, '<b>My big brother</b> is the subject. <b>sang</b> starts the predicate.')
@@ -79,7 +79,7 @@ GRU({
     So('Sort: sentence or fragment?', ['Sentence', 'Fragment'], [['Abba smiled.', 0], ['The wet towel.', 1], ['Eli fell asleep.', 0], ['On the roof.', 1]], 'Sentences: <b>Abba smiled. Eli fell asleep.</b>')
   ],
   check: [
-    P('Which is the action word?', '<b>Eli spilled the juice.</b>', ['juice', 'spilled', 'Eli'], 1, 'What did Eli do? He <b>spilled</b>.'),
+    P('Which is the action word?', '<b>Eli spilled the lemonade.</b>', ['lemonade', 'spilled', 'Eli'], 1, 'What did Eli do? He <b>spilled</b>.'),
     T('Abba fixed the broken lamp.', ['fixed', 'the', 'broken', 'lamp'], 'Tap every word of the predicate.', 'What did Abba do? <b>fixed the broken lamp</b>.'),
     So('Sort: subject or predicate?', NT, [['The tired baby', 0], ['fell asleep', 1], ['Zeidy', 0], ['was proud', 1]], 'Predicates: <b>fell asleep, was proud</b>.'),
     B('The wind shook the roof.', 'Add a predicate. Build it.', 'What did the wind do? <b>shook the roof</b>.', ['shake'], { show: '<p class="spsent">The wind ___</p>' }),

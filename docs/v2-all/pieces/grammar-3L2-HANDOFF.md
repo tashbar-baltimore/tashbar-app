@@ -1,0 +1,59 @@
+# HANDOFF: seat 3L2 (Grammar, Level 3)
+
+Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all/pieces/core-grammar.md` ("Level split"): 3L Level 2 + gr-unit.js, 3L2 Level 3, 3L3 Level 4-5.
+
+## Done
+- **Batch GRAM-G3-A (g3-1 .. g3-5), review asked 2026-12-16** (LANES review queue). All five: Done at 1366 (all right) and 390 (with misses), 0 fails;
+  audit.py: every rule met but the independent review. Looked at hook, big moment, Done (1366) and the big moment / practice at 390.
+  - g3-1 GRAM.L03.01 fragments: what is missing (subject or predicate), add it. g3-2 GRAM.L03.02 statement or question; move the helper word to ask.
+  - g3-3 MECH.L03.01 capitals (start, I, names) and end marks (game half: The Case Files). g3-4 GRAM.L03.03 commands: the hidden you; command or fragment.
+  - g3-5 GRAM.L03.04 exclamations: calm or strong (every end-mark item says how it is said); How...? and How...!; the four kinds.
+  - program.json `lesson` + `game` lines for the five codes; mk.py run.
+
+## Next (exact)
+1. **Batch 2 built and waiting for review: GRAM-G3-B** (grammar g3-6 .. g3-10, barn story). All five together: 10 OK, 0 fails (1366 all right, 390 with misses); audit: every rule met but the review. Words checked with `longest.js`: right choice longest in at most 5 of 28 picks (g3-6), 1 (g3-7), 0 (g3-8, g3-9, g3-10). Command/exclamation labels are now 'a command' / 'an exclamation' (g3-6, g3-7, g3-10).
+2. While GRAM-G3-B waits: **no new lessons.** Review the oldest batch in LANES.md's queue that has no reviewer and that this seat did not build (write `docs/v2-gallery/reviews/<batch>-3l2.json`, fill the LANES row). Then fix GRAM-G3-B's notes when they come.
+3. After GRAM-G3-B passes: two lines in `docs/v2-all/CHANGES.md`; then batch 3 (Level 3 grammar lessons 11-15 from her book: see program.json, codes after GRAM.L03.08).
+4. Done reviews by this seat: GRAM-G2-B-FIX (`grammar-g2-b-fix-3l2.json`), L1-MATH-A (`g1-math-a-3l2.json`).
+
+## Batch 2 decisions (for the reviewer)
+- g3-6: every end-mark item says HOW it is said (softly, shouts, in fear, with joy); command-or-exclamation picks show only lines ending in !, so the mark never decides the kind; no "please ... !".
+- g3-7: subject choices are lowercase phrases from inside the sentence (a capital never gives it); questions only as "Is the ___ ___?" (subject after is), taught in teach 3; decoys include "is the donkey" (taking the helper in).
+- g3-8: main word = the person or thing itself; describing words are longer decoys; whole-subject decoys include "+ verb" (taking the action in).
+- g3-9: all cards are written as a boy wrote them (capital and period on fragments too), so marks never tell sentence from fragment; joins add no new word except "and" in one pick (Abba sat down and ate ...), said in the why.
+- g3-10: no questions (subject moves); predicate decoys include the whole sentence; "will/can/is + action" taught as "a helping word" (teach 3), every such item says the predicate starts at it.
+
+## Batch 2 plan (rules checked before building; story: the barn visit, g1-barn pages)
+- g3-6 MECH.L03.02 punctuating commands and exclamations. Rule: a calm command ends with a period; a strong command can end with !
+  (Stop! Watch out for the goat!). An exclamation shows feeling (! too). Check: same words calm or strong, so every end-mark item says HOW it is said (as g3-5).
+  Break-test: "Please pass the corn!" (polite + strong: rare; avoid please with !), "Look!" (fine), "Help!" (fine), "Come here." (calm), "Hurry!" (fine).
+- g3-7 GRAM.L03.05 subjects. Rule: the subject tells who or what the sentence is about; most of the time it does the action (3L's wording, review-approved).
+  Break-test: commands (hidden you: say so), questions ("Is Hop hungry?" subject after is: teach it, Lesson 2 moved the helper),
+  "There is a goat." (avoid there is/are), passives "The corn was eaten by the goat." (avoid), "The goat is soft." (is: about, not doing: that is why "most").
+- g3-8 GRAM.L03.06 multiword subjects: the whole subject can be many words (The tiny baby goat) or joined with and (Eli and Shmuli).
+  Tap every word of the subject; find the main word (goat). Break-test: "Zeidy's lantern" (possessive, not taught: avoid), "a goat and her baby" ok.
+- g3-9 GRAM.L03.07 complete sentences and fragments, deeper than g3-1: a fragment often belongs to the sentence next to it ("Hop hid. In the hay." ->
+  "Hop hid in the hay."). Join or add. Break-test: "Because it was dark." (because-fragments are Lesson 34: avoid), "When Zeidy came." (avoid).
+- g3-10 GRAM.L03.08 predicates: the predicate tells what the subject does or is; tap every word of it; find the action word.
+  Break-test: "The goat is soft." (is: say "does or is"), "Eli can see it." (helper + verb: the predicate starts at can, not at see: 3L's g2-5 fix),
+  "Eli quickly ran." (quickly in the predicate).
+
+## Decided, and why
+- Files `v2/app/grammar/g3-N.js` + `.html`; engine `gr-unit.js` unchanged (3L owns it). `game: { game, skill }` in each lesson's data; the Switch Yard and
+  the Case Files have no Level 3 lines yet, so the stage shows "Coming soon" (waits on seats 3G / 3G2).
+- The grammar engine does not shuffle pick choices: the right one's place is varied by hand; the right one is the longest in at most 2 of a lesson's
+  20-28 picks (checked with `node /tmp/.../longest.js`, a 1-char difference counted as equal). Label sets are equal length: subject/predicate
+  "Who or what (the subject)" / "What happened (predicate)"; end marks shown as the marks themselves (. ? !).
+- Decoy build tiles make a fragment or a wrong mark, never another right sentence for the task ("licking", "cracked", "."), and an own-line step accepts
+  every right choice (alt).
+- Sort cards in "four kinds" and "question or exclamation" sorts have no end marks, so the mark never gives the answer (MISTAKES 7c).
+- Every end-mark item where the feeling decides the mark says how it is said ("Abba says it calmly:"), so it has one right answer (MISTAKES 4).
+- Command/fragment items never use a verb whose past form is the same (cut, put, shut, set, let, hit): "Put the cake away." could be either.
+
+## Open problems (not this seat's files)
+- gr-unit.js Done screen has a house emoji ("At home"); MISTAKES 10 says no emojis (asked 3L in core-grammar.md).
+- At 390 a tap-the-words sentence can wrap its period to the next line (". then hop"): pv.js inline findall (asked 3L in core-grammar.md).
+
+## Checks
+`G2ONLY=grammar/g3-1,grammar/g3-2 node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (about 40 s a lesson);
+audit: add `STDAUDIT=<file>` then `python3 docs/v2-all/program/audit.py <file>`; `python3 docs/v2-all/program/mk.py`.

@@ -1,0 +1,44 @@
+/* v2/app/g1-words/ws8.js: Level 1 Word Study, Unit 8 (digraphs ch, tch, wh, ph). Code WS.G1.U08.
+   SOURCE: Mrs. Khaver's Grade 1 spelling book, digraphs ch, tch, wh, ph (her list was not read in full: the words are our own, same pattern):
+   chip chin chop chat much rich catch match patch whip when graph. Our own sentences (6 words or fewer).
+   Builds on: Unit 7, sh and th. Rule: after a short vowel, ch at the end is spelled tch (a few words, much and rich, use ch). Engine: l1-unit.js (pattern mode). */
+L1U({
+id: 'g1-ws8', skill: 'I can hear, read and spell words with ch, tch, wh and ph.', builds: 'sh and th (ship, thin)',
+game: { game: 'snowline', skill: 'WS.G1.U08' },
+v: '', known: ['a', 'i', 'o', 'e', 'u'],
+words: ['chip', 'chin', 'chop', 'chat', 'much', 'rich', 'catch', 'match', 'patch', 'whip', 'when', 'graph'],
+SENT: {
+ chip: 'I ate a potato ___.', chin: 'He rubs his ___.', chop: 'Abba will ___ the wood.', chat: 'We ___ after school.',
+ much: 'Thank you very ___!', rich: 'The cake is very ___.', catch: 'Can you ___ the ball?', match: 'These two socks ___.',
+ patch: 'Ima sews a ___ on it.', whip: 'We ___ the eggs.', when: 'I know ___ to stop.', graph: 'We drew a ___ in math.'
+},
+pat: { test: /^(?=.*(?:ch|wh|ph))[^aeiou]*[aeiou][^aeiou]*$/,
+ sort: [['ch, like chips', ['chips', 'match', 'chess', 'chicks']], ['sh, like fish', ['shell', 'fish', 'shoe', 'sheep']]],
+ findSay: 'Tap the pictures with ch.', sortSay: 'Sort: ch or sh?',
+ near: ['ch', 'sh', 'th', 'tch', 'wh', 'ph', 'w', 'f', 'c', 'h', 't'],
+ at: function (u) { for (var k = 0; k < u.length; k++) if (/^(ch|tch|wh|ph)$/.test(u[k])) return k; return 0; },
+ other: ['chest', 'bench', 'pitch', 'ditch', 'which', 'chimp', 'chug', 'lunch'],
+ read: ['chips', 'match'] },
+hook: { label: 'Thinking', title: 'Look at Shmuli’s <em>chin</em>.', pic: '/pics/g1-cake-p3.webp', alt: 'Shmuli rests his chin on his hands and looks at a tall frosted cake on a stand',
+ lines: ['Shmuli rests his <b>chin</b> on his hands.', 'Listen to the start of <b>chin</b>: ch.', 'c and h are two letters.', 'Together they say <b>one</b> sound: ch.'] },
+warm: [['fish', 'A fish can swim.'], ['thin', 'The stick is thin.']],
+teach: [
+ { label: 'ch', title: 'Watch me spell <em>chin</em>.', parts: ['ch', 'i', 'n'],
+   notes: ['First sound: <b>ch</b>. Two letters, one sound.', 'Middle sound: <b>i</b>, like igloo.', 'Last sound: <b>n</b>.'], end: 'ch · i · n. <b>chin</b>!' },
+ { label: 'tch', title: 'Watch me spell <em>match</em>.', pic: '/pics/t2c-hand-lit-match.webp', parts: ['m', 'a', 'tch'],
+   notes: ['First sound: <b>m</b>.', 'Middle sound: <b>a</b>, like apple. A short vowel.', 'Last sound: ch. After a short vowel, it is spelled <b>tch</b>.'], end: 'm · a · tch. <b>match</b>! (A few words use ch: much, rich.)' },
+ { label: 'wh, ph', title: 'Watch me spell <em>whip</em>.', parts: ['wh', 'i', 'p'],
+   notes: ['First sound: <b>wh</b>. It says w.', 'Middle sound: <b>i</b>, like igloo.', 'Last sound: <b>p</b>.'], end: 'wh · i · p. <b>whip</b>! And <b>ph</b> says f, like in graph.' }],
+who: { kind: 'who', say: 'How do you spell "catch"? Who’s right?',
+ opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'catch' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'cach' }], right: 0,
+ why: 'c · a · tch. After the short a, ch is spelled <b>tch</b>: <b>catch</b>.', pay: 'Shmuli used tch!', hint: 'Is the a short? Then use tch at the end.' },
+we3: 'chop',
+chain: ['chin', 'chip', 'whip', 'ship', 'shop', 'chop', 'chomp'],
+oops: { say: 'Shmuli wrote this. What went wrong?', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli', wrote: 'Can you <b>cach</b> the ball?',
+ opts: ['After a short vowel, ch at the end is spelled tch.', 'The first sound is wrong.', 'The vowel is wrong.'], right: 0,
+ why: 'c · a · tch. After the short a, use <b>tch</b>: <b>catch</b>.', pay: 'You know the tch rule!', w: 'catch' },
+review: [['ship', 'The ship sails on the sea.'], ['bath', 'Moshe takes a bath.']],
+heart: [['one', 'I have one hat.'], ['two', 'I have two hats.']],
+done: { say: 'I can spell ch, tch, wh, ph words!', pic: '/pics/g1-ding-p8.webp', alt: 'Abba, Zeidy, Shmuli and Eli laugh at a table with challah, apples and carrots while Pita tugs the bell rope',
+ home: 'say chin, match and whip. Which two letters make the first or last sound?' }
+});

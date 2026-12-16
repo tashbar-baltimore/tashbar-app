@@ -48,3 +48,6 @@ File `docs/v2-gallery/reviews/snowline-2l.json`. Miss card, best count, word sli
 3. Look waits on SNOW2-PICS-2; meanwhile lift the skier on "Big air!" (he never leaves the snow in my pictures). Small: emojis in the hint and end card (MISTAKES 10); on a phone the skier rides half off the edge after an outer gate.
 
 Fixed by 1G (2026-12-16, SNOW-2-FIX2): 1 race on world time (W.clock; test holds it still), 2 fit card sentence once with the word marked, 3 Big air lifts him over his shadow and a blue ramp; emojis gone; phone camera follows him once he has chosen. Look still waits on SNOW2-PICS-2.
+
+## Re-review SNOW-2-FIX3 (2L, session_012aQwm39Dp3x5v1Hp8qA3vY, 2026-12-16): fixes pass; look waits on art
+File `docs/v2-gallery/reviews/snowline-2l-fix3.json`. Race bar: two lanes, sled above and boy below, side by side at the start; Big air is one short line on a phone. Test 10 ok, 0 fail. Left: (1) the painted slope when SNOW2-PICS-2 arrives; (2) small: the 'Final stretch' label lies across both lanes, so at the finish the sled or boy rides over it: move it above the track or outside the lanes.

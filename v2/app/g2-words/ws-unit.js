@@ -21,7 +21,7 @@
     if (/x/.test(w)) s += ' · x says /ks/';
     return s;
   };
-  /* PIC: word pictures from the storybook order WS-WORDS-1 (docs/art-orders/WS-WORDS-1.md), written out in full so the 2.0 build copies them; one line per unit that first uses them; each checked against every unit's sentence (G4 U13-14 turn badge off) */
+  /* PIC: word pictures from the storybook order WS-WORDS-1 (docs/art-orders/WS-WORDS-1.md), written out in full so the 2.0 build copies them; one line per unit that first uses them; each checked against every unit's sentence (G4 U13-14 turn badge off); all 152 in, 2026-12-16 */
   var PIC = {
     cat: '/pics/ws-w-cat.webp', pin: '/pics/ws-w-pin.webp',   /* G2 U1 */
     hut: '/pics/ws-w-hut.webp', tub: '/pics/ws-w-tub.webp', bun: '/pics/ws-w-bun.webp',   /* G2 U2 */
@@ -32,7 +32,48 @@
     plum: '/pics/ws-w-plum.webp', cub: '/pics/ws-w-cub.webp', mule: '/pics/ws-w-mule.webp',   /* G2 U7 */
     ice: '/pics/ws-w-ice.webp', mice: '/pics/ws-w-mice.webp', badge: '/pics/ws-w-badge.webp', cage: '/pics/ws-w-cage.webp', barge: '/pics/ws-w-barge.webp',   /* G2 U8 */
     trash: '/pics/ws-w-trash.webp', phone: '/pics/ws-w-phone.webp', sting: '/pics/ws-w-sting.webp',   /* G2 U9 */
-    shrub: '/pics/ws-w-shrub.webp', throne: '/pics/ws-w-throne.webp'   /* G2 U10 */
+    shrub: '/pics/ws-w-shrub.webp', throne: '/pics/ws-w-throne.webp',   /* G2 U10 */
+    nail: '/pics/ws-w-nail.webp', train: '/pics/ws-w-train.webp', hay: '/pics/ws-w-hay.webp', steak: '/pics/ws-w-steak.webp', sleigh: '/pics/ws-w-sleigh.webp',   /* G2 U11 */
+    light: '/pics/ws-w-light.webp',   /* G2 U12 */
+    coat: '/pics/ws-w-coat.webp', toast: '/pics/ws-w-toast.webp', toe: '/pics/ws-w-toe.webp',   /* G2 U13 */
+    bee: '/pics/ws-w-bee.webp', leaf: '/pics/ws-w-leaf.webp', pony: '/pics/ws-w-pony.webp', keys: '/pics/ws-w-keys.webp',   /* G2 U14 */
+    cube: '/pics/ws-w-cube.webp',   /* G2 U15 */
+    shelf: '/pics/ws-w-shelf.webp', bell: '/pics/ws-w-bell.webp', mill: '/pics/ws-w-mill.webp', dock: '/pics/ws-w-dock.webp',   /* G4 U1 */
+    gate: '/pics/ws-w-gate.webp', tray: '/pics/ws-w-tray.webp', rail: '/pics/ws-w-rail.webp', clay: '/pics/ws-w-clay.webp',   /* G4 U2 */
+    peach: '/pics/ws-w-peach.webp', honey: '/pics/ws-w-honey.webp', valley: '/pics/ws-w-valley.webp', key: '/pics/ws-w-key.webp',   /* G4 U3 */
+    mole: '/pics/ws-w-mole.webp', scroll: '/pics/ws-w-scroll.webp',   /* G4 U5 */
+    submarine: '/pics/ws-w-submarine.webp',   /* G4 U6 */
+    chair: '/pics/ws-w-chair.webp', pitcher: '/pics/ws-w-pitcher.webp', kitchen: '/pics/ws-w-kitchen.webp',   /* G4 U7 */
+    screw: '/pics/ws-w-screw.webp',   /* G4 U8 */
+    carpet: '/pics/ws-w-carpet.webp', fort: '/pics/ws-w-fort.webp', torch: '/pics/ws-w-torch.webp', horn: '/pics/ws-w-horn.webp',   /* G4 U9 */
+    fern: '/pics/ws-w-fern.webp', shirt: '/pics/ws-w-shirt.webp', bird: '/pics/ws-w-bird.webp', turkey: '/pics/ws-w-turkey.webp',   /* G4 U11 */
+    knot: '/pics/ws-w-knot.webp', knife: '/pics/ws-w-knife.webp', lamb: '/pics/ws-w-lamb.webp',   /* G4 U12 */
+    wedge: '/pics/ws-w-wedge.webp', bridge: '/pics/ws-w-bridge.webp',   /* G4 U13 */
+    campfire: '/pics/ws-w-campfire.webp', railroad: '/pics/ws-w-railroad.webp', snowstorm: '/pics/ws-w-snowstorm.webp', fishbowl: '/pics/ws-w-fishbowl.webp',   /* G4 U15 */
+    tooth: '/pics/ws-w-tooth.webp', wood: '/pics/ws-w-wood.webp',   /* G4 U18 */
+    coin: '/pics/ws-w-coin.webp', cloud: '/pics/ws-w-cloud.webp',   /* G4 U19 */
+    straw: '/pics/ws-w-straw.webp',   /* G4 U20 */
+    fossil: '/pics/ws-w-fossil.webp', blanket: '/pics/ws-w-blanket.webp', napkin: '/pics/ws-w-napkin.webp', basket: '/pics/ws-w-basket.webp',   /* G4 U21 */
+    bison: '/pics/ws-w-bison.webp', tiger: '/pics/ws-w-tiger.webp', robot: '/pics/ws-w-robot.webp', spider: '/pics/ws-w-spider.webp', cabin: '/pics/ws-w-cabin.webp', planet: '/pics/ws-w-planet.webp', river: '/pics/ws-w-river.webp',   /* G4 U22 */
+    staircase: '/pics/ws-w-staircase.webp', sleeve: '/pics/ws-w-sleeve.webp',   /* G4 U23 */
+    ladder: '/pics/ws-w-ladder.webp', collar: '/pics/ws-w-collar.webp',   /* G4 U24 */
+    bubble: '/pics/ws-w-bubble.webp', apple: '/pics/ws-w-apple.webp', pickle: '/pics/ws-w-pickle.webp', marble: '/pics/ws-w-marble.webp', candle: '/pics/ws-w-candle.webp', table: '/pics/ws-w-table.webp',   /* G4 U25 */
+    robin: '/pics/ws-w-robin.webp', penguin: '/pics/ws-w-penguin.webp', raisin: '/pics/ws-w-raisin.webp', wagon: '/pics/ws-w-wagon.webp', lemon: '/pics/ws-w-lemon.webp',   /* G4 U26 */
+    flour: '/pics/ws-w-flour.webp',   /* G4 U27 */
+    stump: '/pics/ws-w-stump.webp',   /* G5 U1 */
+    oak: '/pics/ws-w-oak.webp', yolk: '/pics/ws-w-yolk.webp',   /* G5 U2 */
+    tuna: '/pics/ws-w-tuna.webp', bamboo: '/pics/ws-w-bamboo.webp', hoof: '/pics/ws-w-hoof.webp',   /* G5 U3 */
+    thorn: '/pics/ws-w-thorn.webp',   /* G5 U4 */
+    surf: '/pics/ws-w-surf.webp',   /* G5 U5 */
+    coil: '/pics/ws-w-coil.webp', fountain: '/pics/ws-w-fountain.webp',   /* G5 U6 */
+    potatoes: '/pics/ws-w-potatoes.webp',   /* G5 U7 */
+    goggles: '/pics/ws-w-goggles.webp', kennel: '/pics/ws-w-kennel.webp',   /* G5 U10 */
+    comet: '/pics/ws-w-comet.webp', cavern: '/pics/ws-w-cavern.webp',   /* G5 U11 */
+    piano: '/pics/ws-w-piano.webp', radio: '/pics/ws-w-radio.webp',   /* G5 U12 */
+    faucet: '/pics/ws-w-faucet.webp', footprint: '/pics/ws-w-footprint.webp',   /* G5 U13 */
+    beetle: '/pics/ws-w-beetle.webp', eagle: '/pics/ws-w-eagle.webp', saddle: '/pics/ws-w-saddle.webp', cattle: '/pics/ws-w-cattle.webp', kettle: '/pics/ws-w-kettle.webp', medal: '/pics/ws-w-medal.webp',   /* G5 U14 */
+    saucer: '/pics/ws-w-saucer.webp', crater: '/pics/ws-w-crater.webp', pillar: '/pics/ws-w-pillar.webp',   /* G5 U15 */
+    heron: '/pics/ws-w-heron.webp', mountain: '/pics/ws-w-mountain.webp', sandal: '/pics/ws-w-sandal.webp', barrel: '/pics/ws-w-barrel.webp', pretzel: '/pics/ws-w-pretzel.webp', nozzle: '/pics/ws-w-nozzle.webp'   /* G5 U16 */
   };
   if (!document.getElementById('wspic-css')) { var st = document.createElement('style'); st.id = 'wspic-css';
     st.textContent = '.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';

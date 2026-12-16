@@ -1,0 +1,21 @@
+// Grammar data check (3L): right-longest share of picks, tap targets once each, instructions over 8 words. node docs/v2-all/program/gr-check.js v2/app/grammar g2-11 g2-12
+const fs=require('fs'),vm=require('vm'),path=require('path');
+const dir=process.argv[2];
+for(const n of process.argv.slice(3)){
+  const ctx={window:{addEventListener(){}},PV:{},STAGE:{},console};ctx.window.PV=ctx.PV;
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(dir,'gr-unit.js'),'utf8').replace(/window\./g,'this.'),ctx);
+  let C; ctx.GRU=c=>{C=c};
+  vm.runInContext(fs.readFileSync(path.join(dir,n+'.js'),'utf8'),ctx);
+  const all=[]; const walk=(o)=>{ if(!o||typeof o!=='object')return; if(o.kind){all.push(o);} for(const k in o) if(k!=='alt') walk(o[k]); };
+  walk({a:[C.hookb,...C.warm,...C.we,...C.L1,...C.L2,...C.L3,...C.big.steps,C.oops.fix,...C.mixed,...C.check]});
+  const strip=h=>String(typeof h==='object'?h.say:h).replace(/<[^>]+>/g,'');
+  let picks=0,longest=0,issues=[];
+  for(const it of all){
+    if(it.kind==='pick'){ picks++; const L=it.opts.map(o=>strip(o).length); const r=L[it.right]; if(L.every((x,i)=>i===it.right||x<r)) { longest++; if(process.env.SHOW) console.log('   L:', strip(it.say), '|', it.opts.map(strip).join(' / '), '->', strip(it.opts[it.right])); } }
+    if(it.kind==='findall'&&it.inline){ for(const f of it.find){ const c=it.cards.filter(x=>x===f).length; if(c!==1) issues.push('tap find "'+f+'" x'+c+' in '+it.short);} }
+    if(it.kind==='wbuild'){ const w=it.n.split(' '); }
+    const say=it.say||''; const wc=strip(say).split(/[.?!]\s*/).filter(Boolean).map(x=>x.split(/\s+/).length); if(Math.max(...wc)>8) issues.push('say >8: '+say);
+  }
+  console.log(n,'picks',picks,'right longest',longest,(longest/picks).toFixed(2),issues.length?'\n  '+issues.join('\n  '):'');
+}

@@ -76,3 +76,16 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Five new Grade 5 Math lessons play to Done (draft, waiting on review MATH-G6): big numbers to the billions, multiplying by 2 digits, dividing by tens, long division by 2 digits, order of operations.
 - Engine (v2/app/stage/pv.js, pv.css): place chart to the billions drawn in periods (PV.PLACES10); new kind `mul2` (two rows, then the total); `[ ]` brackets in expressions; the voice reads <sup>n</sup> as 'to the power of n'; `.tok-pic .arc.on` draws array squares as the lesson's token picture.
 - Fixed REV3 notes: div3's first two screens have the pushka picture; times0's kiddush trays show real food.
+- Engine: `it.then` on any item: after he gets it right, the next part asks (shade first, then say Yes or No). Fraction lessons frac3a-e now review today's skill and make him shade or count before he picks; frac3d sometimes has equal pans.
+- MATH-G6 review fixed: a Grade 5 order-of-operations item could have a negative answer (now never); the 10-place chart stays on one line with the words above it; long typed answers fit a phone.
+- Grade 5 Math batch 6 passed review (MATH-G6-FIX): billions and powers of ten, multiplying by 2 digits, dividing by tens, long division by 2 digits, order of operations now meet every rule (g5-math pv6a, mul6, div6a, div6b, ord6).
+- Waits on 2L: some practice picks always have the right number in the middle, and one always answers '× first' (scored 3, not blocking; listed on the math card).
+- Level 2 grammar passed review (GRAM-G2-FIX): sentences and fragments, the four kinds of sentences, subjects, predicates, joining with and, nouns, plurals, and the rest of grammar g2-1 to g2-10 now meet every rule.
+- Waits on art: a story picture on the grammar practice screens (pictures scored 3, not blocking).
+- Level 3 grammar passed review (GRAM-G3-A-FIX): fixing fragments, statements and questions, capitals and end marks, commands, exclamations (grammar g3-1 to g3-5) now meet every rule; the end marks no longer give the answer away.
+- Waits on 3L2: g3-5 could say "The end marks are hidden." as g3-2 does (a small note, not blocking); story pictures on practice screens (pictures scored 3).
+2026-12-16 (seat ART-PX) ws-unit.js: `PIC` now has all 152 storybook word pictures (WS-WORDS-1, Grades 2, 4, 5). Pictures that arrived for other 2.0 seats (Sky Bridges, Case Files, Builders' Yard, Snowline, Midbar Dash, reading guides, UP-1, Woodshop) are listed on issue #1489: take yours from the Drive art inbox.
+- Level 1 Math passed review (L1-MATH-A): add with counters, add or take away within 10, count to 20, count by tens to 100, tens and ones (g1-math add1, addsub, count20, tens1, tens2), on a new counters-on-ten-frames screen; the add lessons open The Sky Bridges.
+- Waits on 2G: The Builders' Yard has no Level 1 levels yet, so the counting and tens lessons show "Coming soon" for their game half.
+- Level 3 grammar lessons 6-10 passed review (GRAM-G3-B): end marks for commands and exclamations, subjects, long subjects, fixing fragments by joining, predicates (grammar g3-6 to g3-10) now meet every rule.
+- Waits on 3L2: in three subject picks the name is the only capitalized choice (g3-7), and one mixed choice in g3-10 has a word the sentence does not (both scored 3, not blocking).

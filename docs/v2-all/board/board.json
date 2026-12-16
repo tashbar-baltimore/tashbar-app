@@ -339,7 +339,12 @@
      "/g4-math/mul5c.html",
      "/g4-math/div5a.html",
      "/g4-math/div5b.html",
-     "/g4-math/expr5.html"
+     "/g4-math/expr5.html",
+     "/g5-math/pv6a.html",
+     "/g5-math/mul6.html",
+     "/g5-math/div6a.html",
+     "/g5-math/div6b.html",
+     "/g5-math/ord6.html"
     ],
     "games": [
      {
@@ -484,6 +489,27 @@
       "status": "DRAFT, not reviewed: in 2.0 (the 3D game, all 6 worlds); being rebuilt to the new bar",
       "note": "Brought from 1.0 Midbar Dash 3D on 2026-12-15. No Hebrew sound yet: the rebbe's recordings are not in.",
       "page": "/games/midbar-dash/index.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "subject": "Class games (any subject)",
+  "strands": [
+   {
+    "name": "Quiz Showdown: the class quiz show",
+    "note": "A teacher runs it for the whole class on any topic: ready-made games, a Game Maker, or a game made from any lessons. Teams answer out loud; the teacher shows the answer and taps right or wrong. In The Arena (HoS 2026-12-16).",
+    "kind": "U",
+    "lessons": [],
+    "games": [
+     {
+      "row": "G-QS",
+      "name": "Quiz Showdown",
+      "skills": "any subject: 1,754 lessons' questions, or the teacher's own",
+      "status": "DRAFT, not reviewed (in The Arena on the Royal Road)",
+      "note": "5 looks, 3 music packs, 1-6 teams, bonus squares, final round, one file to email.",
+      "page": "/games/quiz-show/"
      }
     ]
    }
