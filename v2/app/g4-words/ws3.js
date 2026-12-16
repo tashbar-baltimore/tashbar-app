@@ -1,0 +1,44 @@
+/* v2/app/g4-words/ws3.js: Grade 4 Word Study, Unit 3 (Long e). Code WS.G4.U03.
+   SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 3: her skill and words (evening squeaky reef concrete honey).
+   Added (same pattern, until the full list is in): sleep, peach, speed, cheap, these, even, valley, money, key. Our own sentences.
+   New rule: long e can be ee (reef), ea (peach), e_e (these), e alone at the end of a syllable (e-ven), and ey or y at the end (honey).
+   Builds on: Unit 2 (long a). Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g4-ws3', skill: 'I can spell long e many ways.', teams: 'ee|ea|ey|qu',
+groups: [
+ { bin: 'ee, ea', tap: 'ee or ea', words: ['reef', 'sleep', 'speed', 'squeaky', 'peach', 'cheap'] },
+ { bin: 'e_e, e', tap: 'e_e or e alone', words: ['these', 'concrete', 'even', 'evening'] },
+ { bin: 'ey', tap: 'ey at the end', words: ['honey', 'valley', 'money', 'key'] }
+],
+SENT: {
+ reef: 'Fish swim near the ___ in the sea.', sleep: 'Say Shema before you go to ___.', speed: 'Slow down! Watch your ___.', squeaky: 'The old door is ___.', peach: 'Ima cut a ripe ___ for dessert.', cheap: 'The pen was ___, only a dime.',
+ these: 'Are ___ your shoes?', concrete: 'The sidewalk is made of ___.', even: 'Two, four and six are ___ numbers.', evening: 'We daven Maariv in the ___.',
+ honey: 'We dip apples in ___ on Rosh Hashanah.', valley: 'A river runs through the ___.', money: 'Put your ___ in the tzedakah box.', key: 'Abba has the ___ to the shul.'
+},
+CLUE: { reef: 'a ridge of rock or coral in the sea', concrete: 'hard stuff for sidewalks', evening: 'the end of the day', valley: 'low land between hills', squeaky: 'making a high, sharp sound', cheap: 'it does not cost much' },
+RHY: [ ['beef', ['reef', 'leaf'], ['ref', 'key']], ['deep', ['sleep', 'keep'], ['dip', 'peach']], ['funny', ['honey', 'money'], ['phone', 'even']], ['teach', ['peach', 'reach'], ['rich', 'these']], ['need', ['speed', 'seed'], ['nod', 'cheap']] ],
+warm: [ ['eight', 'Chanukah has eight nights.'], ['tray', 'Put it on the tray.'] ],
+review: [ ['drain', 'The water went down the drain.'], ['build', 'Let’s build a sukkah.'] ],
+heart: [ ['people', 'Many people came.'], ['piece', 'May I have a piece?'], ['ski', 'Can you ski?'] ],
+sortSay: 'Sort by the long e spelling.', sortHint: 'Look for ee, ea, e_e, e, or ey.',
+hook: { label: 'Sweet honey', title: 'Bees make sweet <em>honey</em>.', pic: '/pics/bees-on-flower-pollen.webp', alt: 'Two honey bees on a white flower',
+ lines: ['They fly in the <b>evening</b> sun.', 'They <b>sleep</b> in the hive.', 'honey, evening, sleep: all say long e!'] },
+hookb: { kind: 'pick', say: 'Which word ends with long e?', show: '<p class="spsent">Long e says its name: e, like <b>bee</b>.</p>', opts: ['honey', 'hen'], right: 0, n: 'honey',
+ why: '<b>honey</b>: h · o · n · ey. ey at the end says long e.', pay: 'ey can say long e!' },
+teach: [
+ { label: 'ee', title: 'Watch me spell <em>reef</em>.', parts: ['r', 'ee', 'f'], notes: ['/r/. Write <b>r</b>.', 'Long e. Write <b>ee</b>.', '/f/. Write <b>f</b>.'], end: 'ee says long e: reef.' },
+ { label: 'ea', title: 'Now <em>peach</em>.', parts: ['p', 'ea', 'ch'], notes: ['/p/. Write <b>p</b>.', 'Long e. Here it is <b>ea</b>.', '/ch/. After two vowels, ch, not tch. Write <b>ch</b>.'], end: 'ea says long e: peach.' },
+ { label: 'ey', title: 'Now <em>valley</em>.', parts: ['v', 'a', 'll', 'ey'], notes: ['/v/. Write <b>v</b>.', 'Short a. Write <b>a</b>.', '/l/. Write <b>ll</b>.', 'Long e at the end. Write <b>ey</b>.'], end: 'ey at the end says long e: valley, honey.' }
+],
+who: { kind: 'who', say: 'How do you spell "money"? Who’s right?', show: '<p class="spsent">Put your ___ in the tzedakah box.</p>',
+ opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'money' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'monee' } ], right: 0,
+ why: 'Long e at the end of money is <b>ey</b>: <b>money</b>, like honey.', pay: 'Dovid used ey!', hint: 'It ends like honey.' },
+we3: { w: 'sleep', hint: 'Long e in the middle: ee.' },
+par: { who: 'Chaim', pic: '/pics/bees-on-flower-pollen.webp', alt: 'Bees on a flower',
+ text: 'In the eavening we went to the lake. Abba had the kee to the hut. Ima brought a ripe peech. We saw fish by the reaf. The door was squeeky. I could not sleap, so I read a sefer.',
+ fix: [['eavening', 'evening'], ['peech', 'peach'], ['kee', 'key'], ['reaf', 'reef'], ['squeeky', 'squeaky'], ['sleap', 'sleep']] },
+oops: { say: 'Avi spelled concrete as concreet. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
+ wrote: 'The sidewalk is made of <b>concreet</b>.', opts: ['The last part is e_e: e, t, silent e.', 'It should be ea.', 'It ends in ey.'], right: 0, n: 'e_e',
+ why: 'con · cr · e · te: e, t, silent e. <b>concrete</b>.', pay: 'e_e!', w: 'concrete' },
+done: { say: 'I can spell long e many ways!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+});

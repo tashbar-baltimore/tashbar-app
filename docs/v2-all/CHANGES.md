@@ -9,3 +9,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 
 - 2026-12-16 (core curriculum): `.spbox` sound boxes grow to fit letter teams (dge, tch); was a fixed 70px width.
 - 2026-12-16 · Core Program grammar (Lane B) · New answer kind `wbuild` in `v2/app/stage/pv.js` + `pv.css`: build a sentence from word tiles (tap a tile to add it, tap a word in the line to take it back, Check; `n` the sentence, `extra` decoy tiles). Also `PV.WTOK`, `PV.wjoin`, `PV.shuf`, and the `.gw` word chips that light up in a "Watch me" sentence (hA naming part, hB telling part, hC capital or mark, hD). The test answers it (`v2/tests/g2-math-pv.js`). Nothing else changes.
+- 2026-12-16 (core curriculum): on phones, sound boxes shrink (40px) and wrap, so 7-letter words fit at 390px.
+- 2026-12-16 (seat 1L2): sound boxes on phones 38px (not 40), so 8-letter Grade 4 words (concrete, squeaky) fit at 390px.

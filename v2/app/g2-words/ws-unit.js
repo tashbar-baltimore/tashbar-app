@@ -2,19 +2,23 @@
    Same screens in every unit (docs/v2-all/khaver-core/PLAN.md section 9; STANDARD.md order):
    hook, hookb, two warm-ups (last unit's words), 3 "watch me" sound-box teach screens, 4 together screens (sort, Who's right?, spell, rhyme),
    practice ladder (hear it, spell it, use it), the proofread note (find 6, fix 6), What went wrong?, mixed review (review + heart words), spelling test, done.
-   cfg: { id, skill, groups:[{bin, tap, words}], SENT:{w:'... ___ ...'}, CLUE:{w:'meaning'}, RHY:[[target,[rhymes],[not]]],
+   cfg: { id, skill, say (optional: {word: 'how to say it slowly'} where the rule would mislead, e.g. ache), teams (optional: extra letter teams kept together when a word is said sound by sound, e.g. 'igh|ea|ai'), groups:[{bin, tap, words}], SENT:{w:'... ___ ...'}, CLUE:{w:'meaning'}, RHY:[[target,[rhymes],[not]]],
           warm:[[w,sentence],[w,sentence]], review:[[w,sentence],..], heart:[[w,sentence],..], hook:{pic,alt,title,lines[]}, hookb:{...pick item},
           teach:[{title,parts,notes,end}] x3, who:{...}, we3:{w,hint}, par:{text,fix:[[bad,good]] x6,pic,alt,who}, oops:{...}, done:{say,pic,alt,home}, grower } */
 (function () {
   var shuffle = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
   /* say a word sound by sound: letter teams stay together; the silent-e rule and x = /ks/ are named */
+  var TEAMS = null, SAY = {};   /* a unit may name more letter teams (Grade 4: ea, ai, igh ...); Grade 2 units keep the list below */
   var sounds = function (w) {
-    var t = w.match(/tch|ck|ll|ss|ff|sh|ch|th|ng|wh|ph|[a-z]/g), s = t.join(' · ');
-    if (/[aeiou][^aeiou]e$/.test(w)) s = t.slice(0, -1).join(' · ') + ' + silent e (it makes ' + w.match(/([aeiou])[^aeiou]e$/)[1] + ' say its name)';
+    if (SAY[w]) return SAY[w];
+    var t = w.match(TEAMS || /tch|ck|ll|ss|ff|sh|ch|th|ng|wh|ph|[a-z]/g), s = t.join(' · ');
+    if (/[aeiou][^aeiou]e$/.test(w) && !/(ee|ea|oa|ai|oo)[^aeiou]e$/.test(w)) s = t.slice(0, -1).join(' · ') + ' + silent e (it makes ' + w.match(/([aeiou])[^aeiou]e$/)[1] + ' say its name)';
     if (/x/.test(w)) s += ' · x says /ks/';
     return s;
   };
   window.WSU = function (C) {
+    SAY = C.say || {};
+    TEAMS = C.teams ? new RegExp(C.teams + '|tch|ck|ll|ss|ff|sh|ch|th|ng|wh|ph|[a-z]', 'g') : null;
     var P = PV.pick, G = C.groups, ALL = [].concat.apply([], G.map(function (g) { return g.words; }));
     var gOf = function (w) { for (var i = 0; i < G.length; i++) if (G[i].words.indexOf(w) >= 0) return i; return -1; };
     var SENT = C.SENT, CLUE = C.CLUE;

@@ -162,7 +162,17 @@
      "/g2-words/ws7.html",
      "/g2-words/ws8.html",
      "/g2-words/ws9.html",
-     "/g2-words/ws10.html"
+     "/g2-words/ws10.html",
+     "/g2-words/ws11.html",
+     "/g2-words/ws12.html",
+     "/g2-words/ws13.html",
+     "/g2-words/ws14.html",
+     "/g2-words/ws15.html",
+     "/g4-words/ws1.html",
+     "/g4-words/ws2.html",
+     "/g4-words/ws3.html",
+     "/g4-words/ws4.html",
+     "/g4-words/ws5.html"
     ],
     "games": [
      {
@@ -177,9 +187,15 @@
    },
    {
     "name": "Grammar",
-    "note": "No 2.0 grammar lessons yet.",
-    "kind": "U",
-    "lessons": [],
+    "note": "Core Program (docs/v2-all/SYSTEM.md): Grade 2 grammar from her books' skill order, our own sentences. DRAFT, not reviewed. The lesson teaches the rule; The Switch Yard practises it (levels to come). Card: docs/v2-all/pieces/core-grammar.md",
+    "kind": "M",
+    "lessons": [
+     "/grammar/g2-1.html",
+     "/grammar/g2-2.html",
+     "/grammar/g2-3.html",
+     "/grammar/g2-4.html",
+     "/grammar/g2-5.html"
+    ],
     "games": [
      {
       "row": "G-E3",

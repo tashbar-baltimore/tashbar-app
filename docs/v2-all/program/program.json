@@ -170,35 +170,35 @@
      },
      {
       "skill": "long a (ai, ay, ea, eigh, ey)",
-      "lesson": "",
+      "lesson": "/g2-words/ws11.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U11",
       "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long i (i, y, igh, ie)",
-      "lesson": "",
+      "lesson": "/g2-words/ws12.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U12",
       "ladder": "READ.LV.L03.02"
      },
      {
       "skill": "long o (o, oa, ow, oe)",
-      "lesson": "",
+      "lesson": "/g2-words/ws13.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U13",
       "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long e (e, ee, ea, ie, y, ey)",
-      "lesson": "",
+      "lesson": "/g2-words/ws14.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U14",
       "ladder": "READ.LV.L02.02"
      },
      {
       "skill": "long u (u_e, ew, ue, u)",
-      "lesson": "",
+      "lesson": "/g2-words/ws15.html",
       "source": "Mrs. Khaver Grade 2 book",
       "code": "WS.G2.U15",
       "ladder": "READ.LV.L03.02"
@@ -318,226 +318,398 @@
     ],
     "4": [
      {
-      "skill": "Short vowels",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "skill": "Short Vowels",
+      "lesson": "/g4-words/ws1.html",
+      "source": "Mrs. Khaver Grade 4 book, Unit 1",
+      "code": "WS.G4.U01",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Long a",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "lesson": "/g4-words/ws2.html",
+      "source": "Mrs. Khaver Grade 4 book, Unit 2",
+      "code": "WS.G4.U02",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Long e",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "lesson": "/g4-words/ws3.html",
+      "source": "Mrs. Khaver Grade 4 book, Unit 3",
+      "code": "WS.G4.U03",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Long i",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "lesson": "/g4-words/ws4.html",
+      "source": "Mrs. Khaver Grade 4 book, Unit 4",
+      "code": "WS.G4.U04",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Long o",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "lesson": "/g4-words/ws5.html",
+      "source": "Mrs. Khaver Grade 4 book, Unit 5",
+      "code": "WS.G4.U05",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Prefixes",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 6",
+      "code": "WS.G4.U06",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Digraphs",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 7",
+      "code": "WS.G4.U07",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Three-letter blends",
+      "skill": "Three-Letter Blends",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 8",
+      "code": "WS.G4.U08",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "r-Controlled Vowels /är/ and /ôr/",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 9",
+      "code": "WS.G4.U09",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 10",
+      "code": "WS.G4.U10",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Silent letters",
+      "skill": "r-Controlled Vowels er, ir, ur",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 11",
+      "code": "WS.G4.U11",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Silent Letters",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 12",
+      "code": "WS.G4.U12",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Soft c and g",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 13",
+      "code": "WS.G4.U13",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Plurals",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 14",
+      "code": "WS.G4.U14",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Compound words",
+      "skill": "Compound Words",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 15",
+      "code": "WS.G4.U15",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Inflectional endings",
+      "skill": "Inflectional Endings",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 16",
+      "code": "WS.G4.U16",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Inflectional Endings: y to i",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 17",
+      "code": "WS.G4.U17",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "/ü/, /ů/ and /ū/",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 18",
+      "code": "WS.G4.U18",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Diphthongs /oi/ and /ou/",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 19",
+      "code": "WS.G4.U19",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Closed syllables",
+      "skill": "Variant Vowel /ô/",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 20",
+      "code": "WS.G4.U20",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Open syllables",
+      "skill": "Closed Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 21",
+      "code": "WS.G4.U21",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Vowel teams",
+      "skill": "Open Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 22",
+      "code": "WS.G4.U22",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Vowel Teams",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 23",
+      "code": "WS.G4.U23",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "r-Controlled Vowel Syllables",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 24",
+      "code": "WS.G4.U24",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Consonant + le Syllables",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 25",
+      "code": "WS.G4.U25",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "/ən/",
+      "lesson": "",
+      "source": "Mrs. Khaver Grade 4 book, Unit 26",
+      "code": "WS.G4.U26",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Homophones",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 27",
+      "code": "WS.G4.U27",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Prefixes and suffixes",
+      "skill": "Prefixes and Suffixes",
       "lesson": "",
-      "source": "Mrs. Khaver Grade 4 book"
+      "source": "Mrs. Khaver Grade 4 book, Unit 28",
+      "code": "WS.G4.U28",
+      "game": "Snowline (level to add)"
      }
     ],
     "5": [
      {
-      "skill": "Short vowels",
+      "skill": "Short Vowels",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 1",
+      "code": "WS.G5.U01",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Long vowels",
+      "skill": "Long Vowels",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 2",
+      "code": "WS.G5.U02",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Words with /ü/, /ū/",
+      "skill": "Words with /uˉ /, /u̇/, and /ü/",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 3",
+      "code": "WS.G5.U03",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Variant vowel /ô/",
+      "skill": "r-Controlled Vowels",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 4",
+      "code": "WS.G5.U04",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "r-Controlled Vowel /ûr/",
+      "lesson": "",
+      "source": "Mrs. Khaver Words Book 5, Unit 5",
+      "code": "WS.G5.U05",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Variant Vowel /ô/; Diphthongs /oi/, /ou/",
+      "lesson": "",
+      "source": "Mrs. Khaver Words Book 5, Unit 6",
+      "code": "WS.G5.U06",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Plurals",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 7",
+      "code": "WS.G5.U07",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Inflectional endings",
+      "skill": "Inflectional Endings",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 8",
+      "code": "WS.G5.U08",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Contractions",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 9",
+      "code": "WS.G5.U09",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Closed syllables",
+      "skill": "Closed Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 10",
+      "code": "WS.G5.U10",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Open syllables",
+      "skill": "Open Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 11",
+      "code": "WS.G5.U11",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Open syllables (V/V)",
+      "skill": "Open Syllables (V/V)",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 12",
+      "code": "WS.G5.U12",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Vowel team syllables",
+      "skill": "Vowel Team Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 13",
+      "code": "WS.G5.U13",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Consonant + le",
+      "skill": "Consonant + le Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 14",
+      "code": "WS.G5.U14",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Words with final /ər/",
+      "skill": "r-Controlled Vowel Syllables",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 15",
+      "code": "WS.G5.U15",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Words with Final /әl/ and /әn/",
+      "lesson": "",
+      "source": "Mrs. Khaver Words Book 5, Unit 16",
+      "code": "WS.G5.U16",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Prefixes",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 17",
+      "code": "WS.G5.U17",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Homographs",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 18",
+      "code": "WS.G5.U18",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Words with /ch/ and /sh/",
+      "skill": "Words with /chәr/ and /zhәr/",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 19",
+      "code": "WS.G5.U19",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes -ance and -ence",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 20",
+      "code": "WS.G5.U20",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 21",
+      "code": "WS.G5.U21",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Homophones",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 22",
+      "code": "WS.G5.U22",
+      "game": "Snowline (level to add)"
+     },
+     {
+      "skill": "Prefixes",
+      "lesson": "",
+      "source": "Mrs. Khaver Words Book 5, Unit 23",
+      "code": "WS.G5.U23",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes -less and -ness",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 24",
+      "code": "WS.G5.U24",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffix -ion",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 25",
+      "code": "WS.G5.U25",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Latin roots",
+      "skill": "Words with Latin Roots",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 26",
+      "code": "WS.G5.U26",
+      "game": "Snowline (level to add)"
      },
      {
-      "skill": "Number prefixes uni-, bi-, tri-, cent-",
+      "skill": "Number Prefixes uni-, bi-, tri-, cent-",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 27",
+      "code": "WS.G5.U27",
+      "game": "Snowline (level to add)"
      },
      {
       "skill": "Suffixes -ible and -able",
       "lesson": "",
-      "source": "Mrs. Khaver Words Book 5"
+      "source": "Mrs. Khaver Words Book 5, Unit 28",
+      "code": "WS.G5.U28",
+      "game": "Snowline (level to add)"
      }
     ],
     "6": [
@@ -818,1276 +990,1782 @@
     "2": [
      {
       "skill": "Sentences and fragments",
-      "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "lesson": "/grammar/g2-1.html",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.01",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Statements and questions",
-      "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "lesson": "/grammar/g2-2.html",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.02",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commands and exclamations",
-      "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "lesson": "/grammar/g2-3.html",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.03",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subjects: the naming part",
-      "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "lesson": "/grammar/g2-4.html",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.04",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Predicates: the telling part",
-      "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "lesson": "/grammar/g2-5.html",
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.05",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Joining two subjects or two predicates with and",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.06",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Nouns: people, places, things",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.07",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Plural nouns with -s and -es",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.08",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Proper nouns: names, days, months, holidays",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.09",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Irregular plural nouns (men, feet, children)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.10",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Collective nouns (a flock, a class)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.11",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive nouns ('s)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.12",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas in a series and in dates",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "MECH.L02.01",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Action verbs",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.13",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Present-tense verbs (-s with one)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.14",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Past-tense verbs (-ed)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.15",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Future-tense verbs (will)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.16",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "is, are, was, were",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.17",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "has, have, had (helping verbs)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.18",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Irregular past verbs (went, saw, came)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.19",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Contractions with not",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.20",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronouns (I, you, he, it, we, they)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.21",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "I and me",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.22",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive pronouns (my, his, our, their)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.23",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Contractions with pronouns (I'm, he's, we're)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.24",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adjectives: what kind, how many",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.25",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Articles a, an, the",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.26",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adjectives that compare (-er, -est)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.27",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adverbs: how, when, where",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.28",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Prepositions (in, on, under)",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.29",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Compound sentences with and, but",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "GRAM.L02.30",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Quotation marks for what someone says",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "MECH.L02.02",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Titles of books",
       "lesson": "",
-      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)"
+      "source": "her Grade 2 grammar book (same order as her Grade 3 book, at Grade 2 level; page order to check)",
+      "code": "MECH.L02.03",
+      "game": "The Case Files (level to come)"
      }
     ],
     "3": [
      {
       "skill": "Sentences and fragments (review from Grade 2, deeper)",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 1, 4"
+      "source": "her Grade 3 grammar book, lesson 1, 4",
+      "code": "GRAM.L03.01",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Statements and questions",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 2"
+      "source": "her Grade 3 grammar book, lesson 2",
+      "code": "GRAM.L03.02",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Capitals and end marks",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 3"
+      "source": "her Grade 3 grammar book, lesson 3",
+      "code": "MECH.L03.01",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Commands",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 5"
+      "source": "her Grade 3 grammar book, lesson 5",
+      "code": "GRAM.L03.03",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Exclamations",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 6"
+      "source": "her Grade 3 grammar book, lesson 6",
+      "code": "GRAM.L03.04",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Punctuating commands and exclamations",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 7-8 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 7-8 (two book lessons: the second, a review, goes to the game)",
+      "code": "MECH.L03.02",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Subjects",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 9"
+      "source": "her Grade 3 grammar book, lesson 9",
+      "code": "GRAM.L03.05",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Multiword subjects",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 10"
+      "source": "her Grade 3 grammar book, lesson 10",
+      "code": "GRAM.L03.06",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Complete sentences and fragments",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 11"
+      "source": "her Grade 3 grammar book, lesson 11",
+      "code": "GRAM.L03.07",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Predicates",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 12"
+      "source": "her Grade 3 grammar book, lesson 12",
+      "code": "GRAM.L03.08",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Compound predicates",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 13-14 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 13-14 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.09",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Simple sentences",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 15"
+      "source": "her Grade 3 grammar book, lesson 15",
+      "code": "GRAM.L03.10",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Compound sentences",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 16"
+      "source": "her Grade 3 grammar book, lesson 16",
+      "code": "GRAM.L03.11",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Punctuating simple and compound sentences",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 17-18 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 17-18 (two book lessons: the second, a review, goes to the game)",
+      "code": "MECH.L03.03",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Nouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 19"
+      "source": "her Grade 3 grammar book, lesson 19",
+      "code": "GRAM.L03.12",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Concrete and abstract nouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 20"
+      "source": "her Grade 3 grammar book, lesson 20",
+      "code": "GRAM.L03.13",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Capitalizing proper nouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 21"
+      "source": "her Grade 3 grammar book, lesson 21",
+      "code": "MECH.L03.04",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Singular and plural nouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 22"
+      "source": "her Grade 3 grammar book, lesson 22",
+      "code": "GRAM.L03.14",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Plurals: y to -ies",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 23"
+      "source": "her Grade 3 grammar book, lesson 23",
+      "code": "GRAM.L03.15",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Punctuating the four kinds of sentences",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 24"
+      "source": "her Grade 3 grammar book, lesson 24",
+      "code": "MECH.L03.05",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Irregular plurals and collective nouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 25-26 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 25-26 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.16",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Spelling plural nouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 27"
+      "source": "her Grade 3 grammar book, lesson 27",
+      "code": "GRAM.L03.17",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Special nouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 28"
+      "source": "her Grade 3 grammar book, lesson 28",
+      "code": "GRAM.L03.18",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 29"
+      "source": "her Grade 3 grammar book, lesson 29",
+      "code": "MECH.L03.06",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Combining sentences",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 30"
+      "source": "her Grade 3 grammar book, lesson 30",
+      "code": "GRAM.L03.19",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Singular possessive nouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 31"
+      "source": "her Grade 3 grammar book, lesson 31",
+      "code": "GRAM.L03.20",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Plural possessive nouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 32"
+      "source": "her Grade 3 grammar book, lesson 32",
+      "code": "GRAM.L03.21",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Apostrophes in possessive nouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 33-34 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 33-34 (two book lessons: the second, a review, goes to the game)",
+      "code": "MECH.L03.07",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Verbs",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 35"
+      "source": "her Grade 3 grammar book, lesson 35",
+      "code": "GRAM.L03.22",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Action verbs",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 36"
+      "source": "her Grade 3 grammar book, lesson 36",
+      "code": "GRAM.L03.23",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Quotation marks, and colons in time",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 37"
+      "source": "her Grade 3 grammar book, lesson 37",
+      "code": "MECH.L03.08",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Present-tense verbs",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 38"
+      "source": "her Grade 3 grammar book, lesson 38",
+      "code": "GRAM.L03.24",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subject-verb agreement",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 39"
+      "source": "her Grade 3 grammar book, lesson 39",
+      "code": "GRAM.L03.25",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Past-tense verbs",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 40-41 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 40-41 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.26",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Abbreviations and name titles",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 42"
+      "source": "her Grade 3 grammar book, lesson 42",
+      "code": "MECH.L03.09",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Future-tense verbs",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 43"
+      "source": "her Grade 3 grammar book, lesson 43",
+      "code": "GRAM.L03.27",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Agreement with future-tense verbs",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 44"
+      "source": "her Grade 3 grammar book, lesson 44",
+      "code": "GRAM.L03.28",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Book titles",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 45"
+      "source": "her Grade 3 grammar book, lesson 45",
+      "code": "MECH.L03.10",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Combining sentences with verbs",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 46-48 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 46-48 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.29",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Linking verbs",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 49-50 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 49-50 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.30",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "End marks and complete sentences",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 51"
+      "source": "her Grade 3 grammar book, lesson 51",
+      "code": "MECH.L03.11",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Contractions with not",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 52-53 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 52-53 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.31",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Using apostrophes",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 54"
+      "source": "her Grade 3 grammar book, lesson 54",
+      "code": "MECH.L03.12",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Main and helping verbs",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 55-56 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 55-56 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.32",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas and quotation marks in dialogue",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 57"
+      "source": "her Grade 3 grammar book, lesson 57",
+      "code": "MECH.L03.13",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Complex sentences",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 58"
+      "source": "her Grade 3 grammar book, lesson 58",
+      "code": "GRAM.L03.33",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subordinating conjunctions (because, when, if)",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 59"
+      "source": "her Grade 3 grammar book, lesson 59",
+      "code": "GRAM.L03.34",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas in complex sentences",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 60"
+      "source": "her Grade 3 grammar book, lesson 60",
+      "code": "MECH.L03.14",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Irregular verbs",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 61"
+      "source": "her Grade 3 grammar book, lesson 61",
+      "code": "GRAM.L03.35",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Forms of have and do",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 62-63 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 62-63 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.36",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 64"
+      "source": "her Grade 3 grammar book, lesson 64",
+      "code": "GRAM.L03.37",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronoun agreement",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 65-66 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 65-66 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.38",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Singular and plural pronouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 67"
+      "source": "her Grade 3 grammar book, lesson 67",
+      "code": "GRAM.L03.39",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subject pronouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 68"
+      "source": "her Grade 3 grammar book, lesson 68",
+      "code": "GRAM.L03.40",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Object pronouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 69-71 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 69-71 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.41",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronoun-verb agreement",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 72-73 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 72-73 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.42",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive pronouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 74"
+      "source": "her Grade 3 grammar book, lesson 74",
+      "code": "GRAM.L03.43",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Stand-alone possessive and reflexive pronouns",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 75-76 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 75-76 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.44",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronoun-verb contractions",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 77-78 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 77-78 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.45",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Contractions vs possessive pronouns (it's, its)",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 79"
+      "source": "her Grade 3 grammar book, lesson 79",
+      "code": "GRAM.L03.46",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adjectives",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 80"
+      "source": "her Grade 3 grammar book, lesson 80",
+      "code": "GRAM.L03.47",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Articles",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 81"
+      "source": "her Grade 3 grammar book, lesson 81",
+      "code": "GRAM.L03.48",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas in a series and in dates",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 82-83 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 82-83 (two book lessons: the second, a review, goes to the game)",
+      "code": "MECH.L03.15",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Adjectives that compare",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 84"
+      "source": "her Grade 3 grammar book, lesson 84",
+      "code": "GRAM.L03.49",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Comparing with spelling changes",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 85-86 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 85-86 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.50",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adverbs that tell how",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 87"
+      "source": "her Grade 3 grammar book, lesson 87",
+      "code": "GRAM.L03.51",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adverbs that tell where and when",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 88-90 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 88-90 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.52",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adverbs that compare",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 91-92 (two book lessons: the second, a review, goes to the game)"
+      "source": "her Grade 3 grammar book, lesson 91-92 (two book lessons: the second, a review, goes to the game)",
+      "code": "GRAM.L03.53",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Using more and most",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 93"
+      "source": "her Grade 3 grammar book, lesson 93",
+      "code": "GRAM.L03.54",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Prepositions",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 94"
+      "source": "her Grade 3 grammar book, lesson 94",
+      "code": "GRAM.L03.55",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Prepositional phrases",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 95"
+      "source": "her Grade 3 grammar book, lesson 95",
+      "code": "GRAM.L03.56",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas after introductory words",
       "lesson": "",
-      "source": "her Grade 3 grammar book, lesson 96"
+      "source": "her Grade 3 grammar book, lesson 96",
+      "code": "MECH.L03.16",
+      "game": "The Case Files (level to come)"
      }
     ],
     "4": [
      {
       "skill": "Four kinds of sentences",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.01",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subjects and predicates",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.02",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Compound subjects and predicates",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.03",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Compound sentences and conjunctions",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.04",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Complex sentences",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.05",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Run-on sentences and how to fix them",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.06",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Common and proper nouns",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.07",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Singular and plural nouns",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.08",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Irregular and collective nouns",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.09",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive nouns",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.10",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Plurals and possessives (when to use the apostrophe)",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "MECH.L04.01",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Action verbs",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.11",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Verb tenses: past, present, future",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.12",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subject-verb agreement",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.13",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Main and helping verbs",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.14",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Progressive verbs (is running, was running)",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.15",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Linking verbs",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.16",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Irregular verbs",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.17",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Modal helpers (can, may, must)",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.18",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronouns and antecedents",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.19",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subject and object pronouns",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.20",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronoun-verb agreement",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.21",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive pronouns",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.22",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronouns and homophones (their, there, they're)",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.23",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adjectives",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.24",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Order of adjectives",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.25",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adjectives that compare",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.26",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Comparing with more and most",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.27",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Comparing with good and bad",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.28",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adverbs",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.29",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adverbs that compare",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.30",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Negatives (no double negatives)",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.31",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Prepositions and prepositional phrases",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.32",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Sentence combining",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.33",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas: introductory words, direct address, series",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "MECH.L04.02",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Quotation marks and dialogue",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "MECH.L04.03",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Titles",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "MECH.L04.04",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Abbreviations",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "MECH.L04.05",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Letters: greeting, closing, commas",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "MECH.L04.06",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Commonly confused words (to, too, two)",
       "lesson": "",
-      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)"
+      "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
+      "code": "GRAM.L04.34",
+      "game": "The Switch Yard (level to come)"
      }
     ],
     "5": [
      {
       "skill": "Sentences",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 1"
+      "source": "her Grade 5 grammar book, lesson 1",
+      "code": "GRAM.L05.01",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commands and exclamations",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 2-3 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 2-3 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.02",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subjects and predicates",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 4"
+      "source": "her Grade 5 grammar book, lesson 4",
+      "code": "GRAM.L05.03",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Compound subjects and predicates",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 5"
+      "source": "her Grade 5 grammar book, lesson 5",
+      "code": "GRAM.L05.04",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 6"
+      "source": "her Grade 5 grammar book, lesson 6",
+      "code": "MECH.L05.01",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Compound sentences and conjunctions",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 7"
+      "source": "her Grade 5 grammar book, lesson 7",
+      "code": "GRAM.L05.05",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Run-on sentences",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 8"
+      "source": "her Grade 5 grammar book, lesson 8",
+      "code": "GRAM.L05.06",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Punctuation in compound sentences",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 9-10 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 9-10 (book lessons joined: the review lesson goes to the game)",
+      "code": "MECH.L05.02",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Sentence combining",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 11"
+      "source": "her Grade 5 grammar book, lesson 11",
+      "code": "GRAM.L05.07",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Complex sentences",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 12"
+      "source": "her Grade 5 grammar book, lesson 12",
+      "code": "GRAM.L05.08",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Run-ons and fragments: correcting them",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 13-14 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 13-14 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.09",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Common and proper nouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 15"
+      "source": "her Grade 5 grammar book, lesson 15",
+      "code": "GRAM.L05.10",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Concrete and abstract nouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 16"
+      "source": "her Grade 5 grammar book, lesson 16",
+      "code": "GRAM.L05.11",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Capitalizing proper nouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 17"
+      "source": "her Grade 5 grammar book, lesson 17",
+      "code": "MECH.L05.03",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Singular and plural nouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 18-19 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 18-19 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.12",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "More plurals and collective nouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 20"
+      "source": "her Grade 5 grammar book, lesson 20",
+      "code": "GRAM.L05.13",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Irregular plural nouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 21"
+      "source": "her Grade 5 grammar book, lesson 21",
+      "code": "GRAM.L05.14",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Appositives",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 22"
+      "source": "her Grade 5 grammar book, lesson 22",
+      "code": "GRAM.L05.15",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive nouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 23"
+      "source": "her Grade 5 grammar book, lesson 23",
+      "code": "GRAM.L05.16",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Plural possessive nouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 24"
+      "source": "her Grade 5 grammar book, lesson 24",
+      "code": "GRAM.L05.17",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Prepositional phrases",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 25"
+      "source": "her Grade 5 grammar book, lesson 25",
+      "code": "GRAM.L05.18",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Nouns in prepositional phrases",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 26"
+      "source": "her Grade 5 grammar book, lesson 26",
+      "code": "GRAM.L05.19",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Punctuating titles and letters",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 27"
+      "source": "her Grade 5 grammar book, lesson 27",
+      "code": "MECH.L05.04",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Action verbs",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 28"
+      "source": "her Grade 5 grammar book, lesson 28",
+      "code": "GRAM.L05.20",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subject-verb agreement",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 29"
+      "source": "her Grade 5 grammar book, lesson 29",
+      "code": "GRAM.L05.21",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Verb tenses",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 30-31 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 30-31 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.22",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Avoid shifting tenses",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 32"
+      "source": "her Grade 5 grammar book, lesson 32",
+      "code": "GRAM.L05.23",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Main and helping verbs",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 33"
+      "source": "her Grade 5 grammar book, lesson 33",
+      "code": "GRAM.L05.24",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Participles and perfect tenses",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 34"
+      "source": "her Grade 5 grammar book, lesson 34",
+      "code": "GRAM.L05.25",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Linking verbs",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 35-36 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 35-36 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.26",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Punctuating titles and product names",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 37"
+      "source": "her Grade 5 grammar book, lesson 37",
+      "code": "MECH.L05.05",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Irregular verbs",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 38-40 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 38-40 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.27",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronouns and antecedents",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 41-43 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 41-43 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.28",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Kinds of pronouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 44"
+      "source": "her Grade 5 grammar book, lesson 44",
+      "code": "GRAM.L05.29",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subject and object pronouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 45"
+      "source": "her Grade 5 grammar book, lesson 45",
+      "code": "GRAM.L05.30",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Quotation marks in dialogue",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 46"
+      "source": "her Grade 5 grammar book, lesson 46",
+      "code": "MECH.L05.06",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Indefinite and other pronouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 47"
+      "source": "her Grade 5 grammar book, lesson 47",
+      "code": "GRAM.L05.31",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronoun-verb agreement",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 48"
+      "source": "her Grade 5 grammar book, lesson 48",
+      "code": "GRAM.L05.32",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subject pronoun-verb contractions",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 49"
+      "source": "her Grade 5 grammar book, lesson 49",
+      "code": "GRAM.L05.33",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Abbreviations",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 50"
+      "source": "her Grade 5 grammar book, lesson 50",
+      "code": "MECH.L05.07",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Possessive pronouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 51-52 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 51-52 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.34",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Apostrophes, possessives and reflexive pronouns",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 53"
+      "source": "her Grade 5 grammar book, lesson 53",
+      "code": "MECH.L05.08",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Homophones",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 54"
+      "source": "her Grade 5 grammar book, lesson 54",
+      "code": "GRAM.L05.35",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive pronouns and contractions that sound alike",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 55"
+      "source": "her Grade 5 grammar book, lesson 55",
+      "code": "GRAM.L05.36",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Punctuating poetry",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 56"
+      "source": "her Grade 5 grammar book, lesson 56",
+      "code": "MECH.L05.09",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Pronouns and homophones",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 57"
+      "source": "her Grade 5 grammar book, lesson 57",
+      "code": "GRAM.L05.37",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Independent and dependent clauses",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 58"
+      "source": "her Grade 5 grammar book, lesson 58",
+      "code": "GRAM.L05.38",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Appositives in sentences",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 59"
+      "source": "her Grade 5 grammar book, lesson 59",
+      "code": "GRAM.L05.39",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Clauses",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 60"
+      "source": "her Grade 5 grammar book, lesson 60",
+      "code": "GRAM.L05.40",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "More about complex sentences",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 61"
+      "source": "her Grade 5 grammar book, lesson 61",
+      "code": "GRAM.L05.41",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas with clauses",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 62"
+      "source": "her Grade 5 grammar book, lesson 62",
+      "code": "MECH.L05.10",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Adjectives",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 63"
+      "source": "her Grade 5 grammar book, lesson 63",
+      "code": "GRAM.L05.42",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Order of adjectives",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 64"
+      "source": "her Grade 5 grammar book, lesson 64",
+      "code": "GRAM.L05.43",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Capitalization and punctuation",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 65"
+      "source": "her Grade 5 grammar book, lesson 65",
+      "code": "MECH.L05.11",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Adjectives that compare",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 66"
+      "source": "her Grade 5 grammar book, lesson 66",
+      "code": "GRAM.L05.44",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Using more and most",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 67-68 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 67-68 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.45",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Comparing with good and bad",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 69-72 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 69-72 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.46",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adverbs",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 73"
+      "source": "her Grade 5 grammar book, lesson 73",
+      "code": "GRAM.L05.47",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adverbs before adjectives and other adverbs",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 74"
+      "source": "her Grade 5 grammar book, lesson 74",
+      "code": "GRAM.L05.48",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Capitals and abbreviations in letters",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 75"
+      "source": "her Grade 5 grammar book, lesson 75",
+      "code": "MECH.L05.12",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Adverbs that compare",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 76-77 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 76-77 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.49",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Negatives and negative contractions",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 78-79 (book lessons joined: the review lesson goes to the game)"
+      "source": "her Grade 5 grammar book, lesson 78-79 (book lessons joined: the review lesson goes to the game)",
+      "code": "GRAM.L05.50",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Correcting double negatives",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 80"
+      "source": "her Grade 5 grammar book, lesson 80",
+      "code": "GRAM.L05.51",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Combining sentences",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 81"
+      "source": "her Grade 5 grammar book, lesson 81",
+      "code": "GRAM.L05.52",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Commas and colons",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 82"
+      "source": "her Grade 5 grammar book, lesson 82",
+      "code": "MECH.L05.13",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Prepositional phrases as adjectives",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 83"
+      "source": "her Grade 5 grammar book, lesson 83",
+      "code": "GRAM.L05.53",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Prepositional phrases as adverbs",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 84"
+      "source": "her Grade 5 grammar book, lesson 84",
+      "code": "GRAM.L05.54",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronouns in prepositional phrases",
       "lesson": "",
-      "source": "her Grade 5 grammar book, lesson 85"
+      "source": "her Grade 5 grammar book, lesson 85",
+      "code": "GRAM.L05.55",
+      "game": "The Switch Yard (level to come)"
      }
     ],
     "6": [
      {
       "skill": "The four kinds of sentences; subject and predicate",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.01",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Fragments and run-ons",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.02",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Compound subjects, predicates and sentences",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.03",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Common, proper, collective and compound nouns",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.04",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive nouns and appositives",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.05",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Action verbs: direct and indirect objects",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.06",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Transitive and intransitive verbs",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.07",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Linking verbs, predicate nouns and adjectives",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.08",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Principal parts of verbs",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.09",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Present, past and future perfect tenses",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.10",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Progressive forms",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.11",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Irregular verbs (lie, lay; sit, set; rise, raise)",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.12",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Personal pronouns: subject and object case",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.13",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronouns and antecedents: agreement",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.14",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Possessive pronouns and contractions",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.15",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Indefinite pronouns and agreement",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.16",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Reflexive and intensive pronouns",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.17",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Interrogative and demonstrative pronouns",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.18",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adjectives and articles; proper adjectives",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.19",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Comparing adjectives",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.20",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adverbs; comparing adverbs",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.21",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adjective or adverb (good, well; bad, badly)",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.22",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Avoiding double negatives",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.23",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Prepositions and prepositional phrases",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.24",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Pronouns as objects of prepositions",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.25",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Conjunctions: coordinating and correlative",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.26",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Interjections",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.27",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Independent and dependent clauses",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.28",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adjective clauses (who, which, that)",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.29",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Adverb clauses",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.30",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Noun clauses",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.31",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Simple, compound, complex sentences",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.32",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Subject-verb agreement: compound subjects",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.33",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Agreement with indefinite pronouns and inverted sentences",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.34",
+      "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Capitalization: names, places, titles, first words",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "MECH.L06.01",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Commas: series, introductory words, clauses, direct address",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "MECH.L06.02",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Semicolons and colons",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "MECH.L06.03",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Quotation marks and italics",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "MECH.L06.04",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Apostrophes, hyphens, dashes and parentheses",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "MECH.L06.05",
+      "game": "The Case Files (level to come)"
      },
      {
       "skill": "Usage: commonly confused words (accept, except; affect, effect; than, then)",
       "lesson": "",
-      "source": "her Grade 6 grammar book (Glencoe order; page order to check)"
+      "source": "her Grade 6 grammar book (Glencoe order; page order to check)",
+      "code": "GRAM.L06.35",
+      "game": "The Switch Yard (level to come)"
      }
     ]
    }

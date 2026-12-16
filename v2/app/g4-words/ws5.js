@@ -1,0 +1,44 @@
+/* v2/app/g4-words/ws5.js: Grade 4 Word Study, Unit 5 (Long o). Code WS.G4.U05.
+   SOURCE: Mrs. Khaver's Grade 4 spelling book, Unit 5: her skill and words (bolt flow quote chose groan mold mows mole sole load).
+   Added (same pattern, until the full list is in): coach, most, scroll. Our own sentences.
+   New rule: long o can be o_e (chose), oa (load), ow (flow), and o alone before two consonants (bolt, mold, most).
+   Builds on: Unit 4 (long i). Engine: ../g2-words/ws-unit.js. */
+WSU({
+id: 'g4-ws5', skill: 'I can spell long o many ways.', teams: 'oa|ow|qu',
+groups: [
+ { bin: 'o_e', tap: 'o and silent e', words: ['quote', 'chose', 'mole', 'sole'] },
+ { bin: 'oa, ow', tap: 'oa or ow', words: ['groan', 'load', 'coach', 'flow', 'mows'] },
+ { bin: 'o + two consonants', tap: 'o alone', words: ['bolt', 'mold', 'most', 'scroll'] }
+],
+SENT: {
+ quote: 'Rebbi wrote a ___ from Pirkei Avos on the board.', chose: 'Dovid ___ the red pen.', mole: 'A ___ digs tunnels under the grass.', sole: 'The ___ of my shoe has a hole.',
+ groan: 'The boys let out a ___ when it rained.', load: 'Help me ___ the van for the trip.', coach: 'Our ___ taught us to throw.', flow: 'Rivers ___ down to the sea.', mows: 'Abba ___ the lawn on Sunday.',
+ bolt: 'Lock the door with the ___.', mold: 'Throw out bread with ___ on it.', most: 'Chaim read the ___ pages.', scroll: 'The Megillah is a ___.'
+},
+CLUE: { quote: 'words you copy from someone', sole: 'the bottom of a shoe', groan: 'a low, unhappy sound', mold: 'a fuzzy growth on old food', bolt: 'a metal bar that locks a door', scroll: 'a long rolled-up page' },
+RHY: [ ['roll', ['scroll', 'stroll'], ['rule', 'rail']], ['road', ['load', 'toad'], ['rod', 'coach']], ['grow', ['flow', 'snow'], ['grew', 'bolt']], ['note', ['quote', 'boat'], ['net', 'most']], ['hole', ['mole', 'sole'], ['hall', 'mold']] ],
+warm: [ ['bright', 'The sun is bright.'], ['reply', 'Write a reply.'] ],
+review: [ ['money', 'Put money in the box.'], ['slate', 'The roof is slate.'] ],
+heart: [ ['though', 'It rained, though.'], ['sew', 'Ima can sew a button.'], ['both', 'Both boys came.'] ],
+sortSay: 'Sort by the long o spelling.', sortHint: 'Look for o_e, oa, ow, or o alone.',
+hook: { label: 'Snow peak', title: 'Snow lay on the tall <em>slope</em>.', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A huge snowy mountain above a green forest',
+ lines: ['The river did not <b>flow</b>. It was ice!', 'A <b>coach</b> led the boys up the trail.', 'slope, flow, coach: all long o.'] },
+hookb: { kind: 'pick', say: 'Which word says long o?', show: '<p class="spsent">Long o says its name: o, like <b>go</b>.</p>', opts: ['bolt', 'blot'], right: 0, n: 'bolt',
+ why: '<b>bolt</b>: o alone before l and t says long o.', pay: 'o before lt says long o!' },
+teach: [
+ { label: 'oa', title: 'Watch me spell <em>groan</em>.', parts: ['g', 'r', 'oa', 'n'], notes: ['/g/. Write <b>g</b>.', '/r/. Write <b>r</b>.', 'Long o in the middle. Write <b>oa</b>.', '/n/. Write <b>n</b>.'], end: 'oa in the middle: groan, load, coach.' },
+ { label: 'ow', title: 'Now <em>flow</em>.', parts: ['f', 'l', 'ow'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Long o at the end. Write <b>ow</b>.'], end: 'ow at the end: flow, mows.' },
+ { label: 'o + ld', title: 'Now <em>mold</em>.', parts: ['m', 'o', 'l', 'd'], notes: ['/m/. Write <b>m</b>.', 'Long o, all alone. Write <b>o</b>.', '/l/. Write <b>l</b>.', '/d/. Write <b>d</b>.'], end: 'o before ld, lt, st often says long o: mold, bolt, most.' }
+],
+who: { kind: 'who', say: 'How do you spell "load"? Who’s right?', show: '<p class="spsent">Help me ___ the van for the trip.</p>',
+ opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'load' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'lowd' } ], right: 0,
+ why: 'Long o in the middle is <b>oa</b>: <b>load</b>.', pay: 'Eli put oa in the middle!', hint: 'Long o in the middle of the word.' },
+we3: { w: 'coach', hint: 'oa, then ch.' },
+par: { who: 'Shmuli', pic: '/pics/alaska-snowy-mountain-forest.webp', alt: 'A snowy mountain',
+ text: 'Our coche took us on a trip. We had to lode the van. The river did not flo because of the ice. I chos a seat by the window. The soul of my boot got wet. Then mowst of us were cold!',
+ fix: [['coche', 'coach'], ['lode', 'load'], ['flo', 'flow'], ['chos', 'chose'], ['soul', 'sole'], ['mowst', 'most']] },
+oops: { say: 'Naftali spelled bolt as boalt. Why is it wrong?', pic: '/pics/core-f-cast-naftali.webp', alt: 'Naftali',
+ wrote: 'Lock the door with the <b>boalt</b>.', opts: ['o before lt says long o by itself.', 'bolt needs a silent e.', 'bolt is spelled with ow.'], right: 0, n: 'o',
+ why: 'o alone before lt: <b>bolt</b>.', pay: 'o alone!', w: 'bolt' },
+done: { say: 'I can spell long o many ways!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+});
