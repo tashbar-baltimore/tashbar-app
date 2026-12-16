@@ -9,7 +9,7 @@
  "broccoli_test": "Passed, thinly: the gate he skis IS his answer, but it is a 2- or 3-way pick of a board; the skiing itself (speed, line, mounds) never needs the word skill.",
  "wrong": [],
  "checked": [
-  "Every answer, worked by me from the item (not from the game's key): all 707 items in the 15 played Word Study levels WS1-WS15 (read 357, sort 146, fit 141, rhyme 63 approx.: read, sort, fit and rhyme kinds). 0 wrong keys. Every sort word is in the right group (short a/i ... long u spellings, soft c/g, blends, digraph teams); every rhyme key rhymes and neither other gate does; every fit sentence takes only its key; no two read gates sound the same.",
+  "Every answer, worked by me from the item (not from the game's key): all 707 items in the 15 played Word Study levels WS1-WS15 (read 347, sort 148, fit 142, rhyme 70). 0 wrong keys. Every sort word is in the right group (short a/i ... long u spellings, soft c/g, blends, digraph teams); every rhyme key rhymes and neither other gate does; every fit sentence takes only its key; no two read gates sound the same.",
   "The 68 1.0 rung levels (1,475 items) in bank.js are not played now (only the Word Study levels are in SNOWBANK.levels), so they were not re-checked here.",
   "node v2/tests/snowline.js: all 5 checks pass (bank 707 items, 1366 run of 24 gates with 2 misses, 390 run with a mound bumped and a mound steered around).",
   "Played as a boy (own script, keys 1-3, real speed, scale 1): WS1 at 1366x768, 24 gates (read 10, sort 7, fit 4, rhyme 3) with 2 misses, 186 s, 6-11 s a gate (about 8 answers a minute); WS1 at 390x844, 10 gates with 1 miss. No page errors. Pay: 18 first-try x 10 cents + $1 for 10 in a row = $2.80 preview, right. End card: 2 stars for 18 of 20 (rule: 3 at 19+), right."
