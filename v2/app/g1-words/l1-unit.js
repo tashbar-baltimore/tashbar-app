@@ -24,7 +24,7 @@
     pin: '/pics/kabc-pic-pin.webp', fish: '/pics/kabc-pic-fish.webp', milk: '/pics/kabc-pic-milk.webp', ink: '/pics/kabc-pic-ink.webp', igloo: '/pics/kabc-pic-igloo.webp',
     mop: '/pics/kabc-pic-mop.webp', pot: '/pics/kabc-pic-pot.webp', top: '/pics/kabc-pic-top.webp', dog: '/pics/kabc-pic-dog.webp', ox: '/pics/kabc-pic-ox.webp', box: '/pics/ws-w-box.webp', fox: '/pics/ws-w-fox.webp',
     lock: '/pics/kabc-pic-lock.webp', sock: '/pics/kabc-pic-sock.webp', clock: '/pics/kabc-pic-clock.webp', octopus: '/pics/kabc-pic-octopus.webp',
-    net: '/pics/kabc-pic-net.webp', bell: '/pics/kabc-pic-bell.webp', tent: '/pics/kabc-pic-tent.webp', nest: '/pics/kabc-pic-nest.webp', egg: '/pics/kabc-pic-egg.webp', belt: '/pics/ws-w-belt.webp', shell: '/pics/kabc-pic-shell.webp',
+    net: '/pics/kabc-pic-net.webp', well: '/pics/round-stone-well.webp', ring: '/pics/ycw-ui-ring.webp', swing: '/pics/wooden-swing-on-grass.webp', sink: '/pics/sink-tap-and-soap.webp', skunk: '/pics/ws-u10-skunk.webp', bunk: '/pics/wooden-bunk-beds-dorm-room.webp', tank: '/pics/water-tank-trailer.webp', bell: '/pics/kabc-pic-bell.webp', tent: '/pics/kabc-pic-tent.webp', nest: '/pics/kabc-pic-nest.webp', egg: '/pics/kabc-pic-egg.webp', belt: '/pics/ws-w-belt.webp', shell: '/pics/kabc-pic-shell.webp',
     sun: '/pics/kabc-pic-sun.webp', bug: '/pics/kabc-pic-bug.webp', bun: '/pics/kabc-pic-bun.webp', cup: '/pics/kabc-pic-cup.webp', nut: '/pics/kabc-pic-nut.webp', drum: '/pics/kabc-pic-drum.webp', duck: '/pics/kabc-pic-duck.webp',
     flag: '/pics/flag-in-wind.webp', frog: '/pics/blue-poison-dart-frog.webp', mask: '/pics/ws-w-mask.webp', trash: '/pics/ws-w-trash.webp', moth: '/pics/gray-moth-on-tree-bark.webp',
     chips: '/pics/cn-food-chips.webp', whale: '/pics/humpback-whale-breaching.webp', phone: '/pics/ws-w-phone.webp', match: '/pics/t2c-hand-lit-match.webp',
@@ -66,7 +66,7 @@
   var seg = function (w) { var o = [], i = 0; while (i < w.length) { var t = null; TEAMS.concat(TEAMS_X).forEach(function (x) { if (!t && w.substr(i, x.length) === x) t = x; });
     if (!t && !/[aeiou]/.test(w[i]) && w[i] === w[i + 1]) t = w[i] + w[i]; t = t || w[i]; o.push(t); i += t.length; } return o; };
   /* two spellings of one sound: never a right tile and a decoy together (c/k, ph/f, tch/ch, wh/w) */
-  var TWIN = [['c', 'k'], ['ck', 'k'], ['ck', 'c'], ['ph', 'f'], ['tch', 'ch'], ['wh', 'w'], ['ee', 'ea'], ['oa', 'ow'], ['igh', 'y'], ['ou', 'ow'], ['oi', 'oy']];
+  var TWIN = [['c', 'k'], ['ck', 'k'], ['ck', 'c'], ['ll', 'l'], ['ss', 's'], ['ff', 'f'], ['zz', 'z'], ['ng', 'n'], ['ng', 'g'], ['ph', 'f'], ['tch', 'ch'], ['wh', 'w'], ['ee', 'ea'], ['oa', 'ow'], ['igh', 'y'], ['ou', 'ow'], ['oi', 'oy']];
   var twins = function (a, b) { return TWIN.some(function (t) { return (t[0] === a && t[1] === b) || (t[0] === b && t[1] === a); }); };
   /* how a word changes into the next in a chain: one unit changed, added or taken away; null if more */
   var udiff = function (a, b) { var x = seg(a), y = seg(b), k;
@@ -154,6 +154,7 @@
     /* tap the pictures with today's sound: three that have it, three that do not (rule 12: never a 2-way guess) */
     var findSound = function (say) {
       if (P) { drawSort(); var py = shuffle(P.sort[0][1]).slice(0, 3), pn = shuffle(P.sort[1][1]).slice(0, 3);
+        if (pn.length < 3) pn = pn.concat(shuffle(P.other.filter(function (w) { return PIC[w] && !P.test.test(w) && py.indexOf(w) < 0; })).slice(0, 3 - pn.length));   /* a short second pile: fill with pictures of other words */
         return { kind: 'findall', say: say || P.findSay, show: '<p class="spsent">Tap the small speaker to hear a picture. Then Check.</p>', cards: shuffle(py.concat(pn)).map(card), find: py.map(card),
           why: P.sort[0][0] + ': <b>' + py.join(', ') + '</b>.', short: P.findSay, ansText: py.join(', ') }; }
       var yes = shuffle(VOW[V].words).slice(0, 3), no = shuffle(binWords('-').filter(function (w) { return vowOf(w) !== V; })).slice(0, 3);
