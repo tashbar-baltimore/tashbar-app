@@ -97,11 +97,11 @@
     G4.worked(sc, 'Is n a <em>part</em>? Whole take away the other part.', [bar(92, ['n', 37]) + B('n + 37 = 92'), bar(92, ['n', 37]) + B('n = 92 − 37 = 55'), bar(150, ['n', 64]) + B('150 − n = 64'), bar(150, ['n', 64]) + B('n = 150 − 64 = 86')],
       ['n + 37 = 92. Look at the bar: n is a part.', 'Whole take away the part you know: 92 − 37 = 55.', '150 − n = 64. The bar: n is a part again.', 'Whole take away the part you know: 150 − 64 = 86.'], 'n is a part: take the part you know from the whole.');
   } });
-  S.push({ id: 'teach2b', sec: 'learn', label: 'Learn: n is the whole', run: function (sc) {
+  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: n is the whole', run: function (sc) {
     G4.worked(sc, 'Is n the <em>whole</em>? Add the parts.', [bar('n', [45, 38]) + B('n − 45 = 38'), bar('n', [45, 38]) + B('n = 45 + 38 = 83'), B('83 − 45 = 38')],
       ['n − 45 = 38. The bar: n is the whole.', 'Add the parts: 45 + 38 = 83.', 'Put it back: 83 − 45 = 38. It checks!'], 'Look at the bar first. Then pick the sign.');
   } });
-  S.push({ id: 'teach3', sec: 'learn', label: 'Learn: equal parts', run: function (sc) {
+  S.push({ id: 'teach4', sec: 'learn', label: 'Learn: equal parts', run: function (sc) {
     G4.worked(sc, 'Equal parts: <em>times</em> and <em>÷</em>.', [bar(84, rep('?', 6)), bar(84, rep('n', 6)) + B('6 × n = 84'), B('n = 84 ÷ 6 = 14'), B('6 × 14 = 84')],
       ['6 equal parts make 84.', 'Each part is n: 6 × n = 84.', 'Times? Divide to find n: 84 ÷ 6 = 14.', 'Put it back: 6 × 14 = 84.'], '6 × n = 84, so n = 14.');
   } });

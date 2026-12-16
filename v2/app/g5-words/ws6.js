@@ -27,9 +27,9 @@ hook: { label: 'The garden', title: 'A bean <em>sprouts</em> from the soil.', pi
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">Zeidy ___ us a gift.</p>', opts: ['brought', 'brawt'], right: 0, n: 'brought',
  why: 'ough can say /aw/: <b>brought</b>, thought, fought.', pay: 'ough, like thought!' },
 teach: [
- { label: 'oi', title: 'Watch me spell <em>turmoil</em>.', parts: ['t', 'ur', 'm', 'oi', 'l'], notes: ['/t/. Write <b>t</b>.', '/er/. Write <b>ur</b>.', '/m/. Write <b>m</b>.', '/oi/ inside a word. Write <b>oi</b>.', '/l/. Write <b>l</b>.'], end: 'tur · moil: turmoil.' },
- { label: 'ou', title: 'Now <em>fountain</em>.', parts: ['f', 'ou', 'n', 't', 'ai', 'n'], notes: ['/f/. Write <b>f</b>.', '/ou/ inside a word. Write <b>ou</b>.', '/n/. Write <b>n</b>.', '/t/. Write <b>t</b>.', 'A quiet sound. Here it is <b>ai</b>, like mountain.', '/n/. Write <b>n</b>.'], end: 'foun · tain, like mountain.' },
- { label: 'au', title: 'Now <em>cautious</em>.', parts: ['c', 'au', 'tious'], notes: ['/k/. Write <b>c</b>.', '/aw/ inside a word. Write <b>au</b>.', '/shus/. Write <b>tious</b>.'], end: 'cau · tious: cautious.' }
+ { label: 'oi', title: 'Watch me spell <em>turmoil</em>.', parts: ['t', 'ur', 'm', 'oi', 'l'], notes: ['/t/. Write <b>t</b>.', '/er/. Write <b>ur</b>.', '/m/. Write <b>m</b>.', '/oi/ inside a word. Here it is <b>oi</b>.', '/l/. Write <b>l</b>.'], end: 'tur · moil: turmoil. (royal is a rare one with oy.)' },
+ { label: 'ou', title: 'Now <em>fountain</em>.', parts: ['f', 'ou', 'n', 't', 'ai', 'n'], notes: ['/f/. Write <b>f</b>.', '/ou/ inside a word. Here it is <b>ou</b>.', '/n/. Write <b>n</b>.', '/t/. Write <b>t</b>.', 'A quiet sound. Here it is <b>ai</b>, like mountain.', '/n/. Write <b>n</b>.'], end: 'foun · tain, like mountain. (town and crowd use ow.)' },
+ { label: 'au', title: 'Now <em>cautious</em>.', parts: ['c', 'au', 'tious'], notes: ['/k/. Write <b>c</b>.', '/aw/ inside a word. Here it is <b>au</b>.', '/shus/. Write <b>tious</b>.'], end: 'cau · tious: cautious. (lawn and dawdle use aw.)' }
 ],
 who: { kind: 'who', say: 'How do you spell "scrawny"? Who’s right?', show: '<p class="spsent">The ___ kitten needed food.</p>',
  opts: [ { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'scrawny' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'scrauny' } ], right: 0,
@@ -39,7 +39,7 @@ par: { who: 'Avi', pic: '/pics/bean-sprout-pushing-up-from-soil.webp', alt: 'A b
  text: 'I planted a bean by the fowntain. I was cawtious with the water. Soon a shoot sprowts up. Its roots coyl in the dirt. Zeidy brot me a pot. Then I took a mowthful of water.',
  fix: [['fowntain', 'fountain'], ['cawtious', 'cautious'], ['sprowts', 'sprouts'], ['coyl', 'coil'], ['brot', 'brought'], ['mowthful', 'mouthful']] },
 oops: { say: 'Naftali spelled bawl as baul. Why is it wrong?', pic: '/pics/core-f-cast-naftali.webp', alt: 'Naftali',
- wrote: 'The baby began to <b>baul</b>.', opts: ['/aw/ before l at the end is aw.', 'bawl has ou.', 'bawl ends with e.'], right: 0, n: 'aw',
+ wrote: 'The baby began to <b>baul</b>.', opts: ['bawl is spelled with aw, like crawl.', 'bawl has ou.', 'bawl ends with e.'], right: 0, n: 'aw',
  why: 'Like crawl and shawl: <b>bawl</b>.', pay: 'aw, like crawl!', w: 'bawl' },
 done: { say: 'I can spell aw, oi and ou!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
 });

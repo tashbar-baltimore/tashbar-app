@@ -41,7 +41,7 @@ par: { who: 'Yehuda', pic: '/pics/animal-prints-in-concrete.webp', alt: 'Animal 
  text: 'We sat high in the bleechers. The crowd gave loud aplause. A grouchey man sat near us. He was a lawer from the city. A ball flew over the bowndary. Then we washed up at the fawcet.',
  fix: [['bleechers', 'bleachers'], ['aplause', 'applause'], ['grouchey', 'grouchy'], ['lawer', 'lawyer'], ['bowndary', 'boundary'], ['fawcet', 'faucet']] },
 oops: { say: 'Avi spelled caution as cawtion. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Walk with <b>cawtion</b> on the ice.', opts: ['au in the middle; aw at the end.', 'caution has a long a.', 'caution ends with shun.'], right: 0, n: 'au',
- why: 'cau · tion: au is in the middle, not the end. <b>caution</b>.', pay: 'au in the middle!', w: 'caution' },
+ wrote: 'Walk with <b>cawtion</b> on the ice.', opts: ['caution is spelled with au, like cause.', 'caution has a long a.', 'caution ends with shun.'], right: 0, n: 'au',
+ why: 'cau · tion: au, like cause. <b>caution</b>.', pay: 'au in caution!', w: 'caution' },
 done: { say: 'I can keep vowel teams together!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
 });
