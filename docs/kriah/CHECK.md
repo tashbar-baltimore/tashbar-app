@@ -26,7 +26,7 @@ Each reading rule was tested against real siddur words that might break it.
 | 12 | Phrase בְּכָל לְבָבְךָ "b'chol l'vawv-chaw" | The Sheva after the long Kometz is said: l'vaw-v'chaw (siddurim mark it as a said Sheva). | Now "b'chol l'vaw-v'chaw". For the rebbe (how the school says it). | Fixed, same |
 | 13 | Memory picture for Sheva: "Sheva. Two dots. Shh!" | He meets the Sheva first at the start of a word, where it is said (s'-tzaysh); "Shh!" teaches him it is always quiet. | Not changed: the picture (KRIAH-NEK-1, allowed by the HoS) shows the boy saying shh, and the grown-up line already says "At the start of a word it says a quick e". For the rebbe. | For the rebbe |
 | 14 | Build the word tiles | A Cholam/Shuruk Vav, a helper Yud and a quiet last letter were their own tiles (טָ + ט + וֹ + ר); the decoy could be a Ches with a dot or a final letter first. | One tile per beat piece; only real decoys. | Fixed, `claude/kriyah-check-build` (#1492) |
-| 15 | Fix it now after a missed one-beat card (כָּ) | Said "Say each beat: kaw. Slide them together: kaw": one beat has nothing to slide together, and the grown-up never hears the two sounds. | "Say the letter's sound, then slide into the nekudah: k … aw"; a quiet letter says only the nekudah. | Fixed, `claude/kriyah-check-fixbeat` (#1493) |
+| 15 | Fix it now after a missed one-beat card (כָּ) | Said "Say each beat: kaw. Slide them together: kaw": one beat has nothing to slide together, and the grown-up never hears the two sounds. | "Say the letter's sound, then slide into the nekudah: k … aw"; a quiet letter says only the nekudah. | Closed #1493: PRACTICE's #1497 rewrites the same lines with memory pictures. Still open there: a quiet-letter beat (אָ, עִ) falls to the word steps ("Say each beat: aw. Slide them together"). CHECK adds only that case once #1497 is live. | Waits on #1497 |
 
 The same four made-up words and the phrase were changed in every copy: `docs/kriah/index.html`, `CLIPS.csv`,
 `RECORDINGS.csv`, `RECORDING-SCRIPT.html`, `REVIEW-SHEET.html` (nothing was recorded yet).
@@ -43,6 +43,13 @@ the doubled letter, while "shab-bos" does.
 Played every screen in `tests/play-local.js` (sign-in, boys, practice, fix it now, catch, build, which picture, page, palace rooms, gap map, report, class page and 5-minute lesson, rank) at 1366 and 390, and read every line. One gold button on each screen; no words about the app; child hints 2-4 words (Build: "Start on the right."; catch clue one short line); royal stretch lines are short commands. Found rows 14 and 15.
 
 Noted, small, not changed: the look-alike clue for ח/ת says "Suf has a foot" also when the word starts with a Tuf; the clue lines in `brain.js` (TW) and the memory-picture pair lines in `pegs.js` say the same thing in slightly different words. A grown-up who does not read Hebrew gets no sound guide for phrases and whole lines (only the name of the line).
+
+## Round 3 (2026-12-16): other seats' open pull requests, before they go live
+- LIB #1494, the 9 little books (72 lines): every word read letter by letter and nekudah by nekudah, its sound and its meaning. No errors.
+  Dots after a prefix are right (בְּגַן, וְדָג, וְכֶסֶף with no dot). Small, not wrong: "shab-baws" there and "shab-bos" in the siddur words;
+  "baw-rooch" there and "baw-ruch" in brain.js (one spelling of the sounds would be kinder to a parent).
+- PRACTICE #1498 (Catch with a nekudah pair) and #1500 (Which picture? with nekudos): the pairs show under a plain Mem (מָ / מַ, מוּ for Shuruk), right.
+- PRACTICE #1497 (memory pictures in Fix it now): right, except the quiet-letter beat above.
 
 ## Next (in order)
 1. Check every new piece other seats publish, the day it reaches main (FRONT: gate, world, course; LIB; CHUMASH; PRACTICE).
