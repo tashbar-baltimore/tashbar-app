@@ -3413,7 +3413,9 @@
  },
  "grammar/g2-12": {
   "exceptions": [],
-  "fails": [],
+  "fails": [
+   "NEVER BEND independent review, no score below 3: docs/v2-gallery/reviews/grammar-g2-b-fix-3l2.json: lowest score 2"
+  ],
   "meets": [
    "a hook",
    "review of an earlier lesson",
@@ -3428,9 +3430,10 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
-   "independent review, no score below 3"
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)"
   ],
-  "ok": true
+  "ok": false
  },
  "grammar/g2-13": {
   "exceptions": [],
@@ -3534,6 +3537,8 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
   "ok": true
@@ -3576,6 +3581,8 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
   "ok": true
@@ -3639,6 +3646,8 @@
    "something that grows",
    "pictures only from the art library",
    "a picture on every screen",
+   "no guessing: 3+ choices (rule 12)",
+   "every choice is right somewhere (MISTAKES 47)",
    "independent review, no score below 3"
   ],
   "ok": true

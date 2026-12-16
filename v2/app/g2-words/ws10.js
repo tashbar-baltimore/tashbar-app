@@ -150,14 +150,14 @@ WSU({
 "sortHint": "Say the first three sounds.",
 "hook": {
 "label": "Spring night",
-"title": "One <em>spring</em> night, a skunk went out.",
+"title": "Three sounds at the start.",
 "pic": "/pics/ws-u10-skunk.webp",
 "alt": "A skunk family sniffs under a bush at night",
-"lines": [
-"He hid by a <b>shrub</b>.",
-"He found a <b>strange</b> bug!",
-"<b>Spring</b> starts with s, p, r. Three sounds!"
-]
+"pair": [
+{"text": "The skunk hid by a <b>shrub</b>.", "pic": "/pics/ws-w-shrub.webp", "alt": "A round green bush"},
+{"text": "The fish made a <b>splash</b>.", "pic": "/pics/px-splash.webp", "alt": "Drops of water falling and splashing, black and white drawing"}
+],
+"point": "<b>Shrub</b> starts with s, h, r. <b>Splash</b> starts with s, p, l. Sound out all three, fast."
 },
 "hookb": {
 "kind": "pick",
@@ -170,7 +170,7 @@ WSU({
 "right": 0,
 "n": "spring",
 "why": "s + p + r: <b>spr</b>ing.",
-"pay": "spr has three sounds!"
+"pay": "The spr has three sounds!"
 },
 "teach": [
 {
@@ -192,7 +192,7 @@ WSU({
 "/p/. Write <b>p</b>.",
 "Add a silent <b>e</b>."
 ],
-"end": "str is a three-letter blend: stripe."
+"end": "The str is a three-letter blend: stripe."
 },
 {
 "label": "shr",
@@ -209,7 +209,7 @@ WSU({
 "Short u. Write <b>u</b>.",
 "/b/. Write <b>b</b>."
 ],
-"end": "sh + r: shrub."
+"end": "It is sh + r: shrub."
 },
 {
 "label": "scr + tch",
@@ -228,7 +228,7 @@ WSU({
 "Short a. Write <b>a</b>.",
 "Short vowel, then /ch/? Here it is <b>tch</b>."
 ],
-"end": "scr at the start, tch at the end: scratch."
+"end": "It is scr at the start, tch at the end: scratch."
 }
 ],
 "who": {
@@ -301,7 +301,7 @@ WSU({
 "right": 0,
 "n": "spl",
 "why": "Say it slowly: s · p · <b>l</b> · i · t. <b>split</b>.",
-"pay": "split has spl!",
+"pay": "Split has spl!",
 "w": "split"
 },
 "done": {

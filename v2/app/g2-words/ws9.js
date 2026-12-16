@@ -149,14 +149,14 @@ WSU({
 "sortHint": "Two letters, one sound. Find the team.",
 "hook": {
 "label": "Lunch",
-"title": "Let's <em>chop</em> and make lunch!",
+"title": "One sound from two.",
 "pic": "/pics/ws-u09-sandwich.webp",
 "alt": "Dovid and Abba make a cheese and tomato sandwich",
-"lines": [
-"First, <b>chop</b> it up.",
-"Then <b>bring</b> the bun.",
-"In <b>chop</b>, c and h make one sound."
-]
+"pair": [
+{"text": "I like <b>chips</b>.", "pic": "/pics/px-chips-bowl.webp", "alt": "Ridged potato chips in a white bowl, on a white background"},
+{"text": "The <b>phone</b> rang.", "pic": "/pics/ws-w-phone.webp", "alt": "An old-style home telephone"}
+],
+"point": "In <b>chips</b>, c and h make one sound. In <b>phone</b>, p and h make the sound /f/."
 },
 "hookb": {
 "kind": "pick",
@@ -168,8 +168,8 @@ WSU({
 ],
 "right": 0,
 "n": "shape",
-"why": "<b>sh</b>: s and h make one sound. <b>sh</b>ape.",
-"pay": "sh is a team!"
+"why": "In <b>sh</b>, s and h make one sound: <b>sh</b>ape.",
+"pay": "The sh is a team!"
 },
 "teach": [
 {
@@ -185,7 +185,7 @@ WSU({
 "Short i. Write <b>i</b>.",
 "/n/. Write <b>n</b>."
 ],
-"end": "th is a team: thin."
+"end": "The th is a team: thin."
 },
 {
 "label": "tch",
@@ -217,7 +217,7 @@ WSU({
 "/n/. Write <b>n</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
-"end": "ph says /f/: phone."
+"end": "The ph says /f/: phone."
 }
 ],
 "who": {
@@ -243,7 +243,7 @@ WSU({
 },
 "we3": {
 "w": "bring",
-"hint": "ng: two letters, one sound."
+"hint": "In ng, two letters make one sound."
 },
 "par": {
 "who": "Dovid",
@@ -290,7 +290,7 @@ WSU({
 "right": 0,
 "n": "ph",
 "why": "In <b>phone</b>, the /f/ sound is spelled <b>ph</b>.",
-"pay": "phone has ph!",
+"pay": "Phone has ph!",
 "w": "phone"
 },
 "done": {

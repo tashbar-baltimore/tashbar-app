@@ -148,14 +148,14 @@ WSU({
 "sortHint": "Look for oa, ow, or o and oe.",
 "hook": {
 "label": "Swim time",
-"title": "Zaidy helps me <em>float</em>!",
+"title": "Long o, many ways.",
 "pic": "/pics/ws-u13-float.webp",
 "alt": "Zaidy helps Dovid float in a lake",
-"lines": [
-"Zaidy <b>told</b> me to lie back.",
-"Then I can <b>float</b>!",
-"<b>told</b>, <b>float</b>, <b>show</b>: long o, three ways."
-]
+"pair": [
+{"text": "Zaidy helps me <b>float</b>.", "pic": "/pics/ws-u13-float.webp", "alt": "Zaidy, waist-deep in a lake, helps Dovid float; both in modest swim shirts"},
+{"text": "Look at the <b>snow</b>!", "pic": "/pics/ws-w-snowstorm.webp", "alt": "A house in a snowstorm"}
+],
+"point": "<b>Float</b> has oa. <b>Snow</b> has ow. Both say long o."
 },
 "hookb": {
 "kind": "pick",
@@ -167,8 +167,8 @@ WSU({
 ],
 "right": 0,
 "n": "coat",
-"why": "c · <b>oa</b> · t. Long o spelled <b>oa</b>.",
-"pay": "coat has oa!"
+"why": "Spell it c · <b>oa</b> · t. Long o spelled <b>oa</b>.",
+"pay": "Coat has oa!"
 },
 "teach": [
 {
@@ -184,7 +184,7 @@ WSU({
 "Long o in the middle? Often <b>oa</b>.",
 "/t/. Write <b>t</b>."
 ],
-"end": "oa is often in the middle: coat."
+"end": "The oa is often in the middle: coat."
 },
 {
 "label": "ow",
@@ -199,7 +199,7 @@ WSU({
 "/r/. Write <b>r</b>.",
 "Long o at the end? Often <b>ow</b>."
 ],
-"end": "ow is often at the end: grow."
+"end": "The ow is often at the end: grow."
 },
 {
 "label": "o alone",
@@ -216,7 +216,7 @@ WSU({
 "/s/. Write <b>s</b>.",
 "/t/. Write <b>t</b>."
 ],
-"end": "o before ld says long o: told, cold. And most: learn it."
+"end": "The o before ld says long o: told, cold. Learn most too."
 }
 ],
 "who": {
@@ -289,7 +289,7 @@ WSU({
 "right": 0,
 "n": "oa",
 "why": "Coat has long o spelled <b>oa</b>. <b>coat</b>.",
-"pay": "coat has oa!",
+"pay": "Coat has oa!",
 "w": "coat"
 },
 "done": {

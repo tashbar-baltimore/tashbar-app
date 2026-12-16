@@ -149,14 +149,14 @@ WSU({
 "sortHint": "Silent e, u alone, or ew and ue?",
 "hook": {
 "label": "Lunch time",
-"title": "What's on the <em>menu</em>?",
+"title": "Long u, many ways.",
 "pic": "/pics/ws-u15-canteen.webp",
 "alt": "A boy points at the canteen menu, a cold drink with ice cubes on his tray",
-"lines": [
-"Pick a <b>few</b> good things.",
-"Get a drink with an ice <b>cube</b>.",
-"<b>menu</b>, <b>few</b>, <b>cube</b>: long u, three ways."
-]
+"pair": [
+{"text": "Get an ice <b>cube</b>."},
+{"text": "Pick a <b>few</b> good things."}
+],
+"point": "<b>Cube</b> has u and an e at the end. <b>Few</b> has ew. Both say long u."
 },
 "hookb": {
 "kind": "pick",
@@ -169,7 +169,7 @@ WSU({
 "right": 0,
 "n": "few",
 "why": "f · <b>ew</b>. Long u spelled <b>ew</b>.",
-"pay": "few has ew!"
+"pay": "Few has ew!"
 },
 "teach": [
 {
@@ -200,7 +200,7 @@ WSU({
 "/f/. Write <b>f</b>.",
 "Long u at the end? Often <b>ew</b>. Sometimes <b>ue</b>: cues."
 ],
-"end": "ew is often at the end: few."
+"end": "The ew is often at the end: few."
 },
 {
 "label": "u alone",
@@ -292,7 +292,7 @@ WSU({
 "right": 0,
 "n": "ue",
 "why": "In <b>fuel</b>, long u is spelled <b>ue</b>.",
-"pay": "fuel has ue!",
+"pay": "Fuel has ue!",
 "w": "fuel"
 },
 "done": {
