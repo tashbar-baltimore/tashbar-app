@@ -7,12 +7,12 @@ WSU({
 id: 'g4-ws3', skill: 'I can spell long e many ways.', builds: 'Unit 2: long a six ways; Level 2 Unit 14: long e', teams: 'ee|ea|ey|qu',
 groups: [
  { blank: 'ee|ea', bin: 'ee, ea', tap: 'ee or ea', words: ['reef', 'sleep', 'speed', 'squeaky', 'peach', 'cheap'] },
- { blank: 'e(?<k>[^aeiou]+)e$|^e', bin: 'e_e, e', tap: 'e_e or e alone', words: ['these', 'concrete', 'even', 'evening'] },
+ { blank: 'e(?<k>[^aeiou]+)e$', bin: 'e_e', tap: 'e_e', words: ['these', 'concrete', 'scene', 'complete'] },
  { blank: 'ey$', bin: 'ey', tap: 'ey at the end', words: ['honey', 'valley', 'money', 'key'] }
 ],
 SENT: {
  reef: 'Fish swim near the ___ in the sea.', sleep: 'Say Shema before you go to ___.', speed: 'Slow down! Watch your ___.', squeaky: 'The old door is ___.', peach: 'Ima cut a ripe ___ for dessert.', cheap: 'The pen was ___, only a dime.',
- these: 'Are ___ your shoes?', concrete: 'The sidewalk is made of ___.', even: 'Two, four and six are ___ numbers.', evening: 'We daven Maariv in the ___.',
+ these: 'Are ___ your shoes?', scene: 'The first ___ of the play was funny.', complete: 'Is your homework ___?', concrete: 'The sidewalk is made of ___.', even: 'Two, four and six are ___ numbers.', evening: 'We daven Maariv in the ___.',
  honey: 'We dip apples in ___ on Rosh Hashanah.', valley: 'A river runs through the ___.', money: 'Put your ___ in the tzedakah box.', key: 'Abba has the ___ to the shul.'
 },
 CLUE: { reef: 'a ridge of rock or coral in the sea', concrete: 'hard stuff for sidewalks', evening: 'the end of the day', valley: 'low land between hills', squeaky: 'making a high, sharp sound', cheap: 'it does not cost much' },
