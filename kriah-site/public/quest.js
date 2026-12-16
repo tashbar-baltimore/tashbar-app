@@ -123,10 +123,10 @@ function meet(s, stage, ad){
   { const C0 = Q.o.S.course = Q.o.S.course || {}; C0.met = C0.met || []; if((m.kind==='let'||m.kind==='nek') && !C0.met.includes(m.t)) C0.met.push(m.t); }   // the Library shelf fills as he meets them
   const pic = p && p.pic ? `<img class="qposter" src="art/${esc(p.pic)}.webp" alt="${esc(p.word||'')}">` : p && p.svg ? `<div class="qsvg">${p.svg}</div>` : '';
   const c = card(stage, `<div class="qmeet">${pic}<div class="qbig glyph">${heb(m.glyph)}</div></div>
-    <p class="qname">${esc(m.name)}${m.sound ? ` <i>says</i> <b>${esc(m.sound)}</b>` : ''}</p>${m.rule ? `<p class="qrule">${esc(m.rule).replace(/([֐-׿]+)/g, '<bdi dir="rtl">$1</bdi>')}</p>` : ''}
+    <p class="qname">${esc(m.name)}${m.sound ? ` <i>says</i> <b>${esc(m.sound)}</b>` : ''}</p>${m.hint ? `<p class="qrule">${esc(m.hint)}</p>` : ''}
     <div class="qorbs" aria-label="Say it 3 times">${[0,1,2].map(n=>`<button class="qorb" data-n="${n}" aria-label="Said it ${n+1}"></button>`).join('')}</div>`, 'meet');
-  say(p && p.line ? p.line + ' Say it 3 times!' : m.rule ? m.rule : `This is ${m.name}. Say it 3 times!`);
-  ad.innerHTML = `<p class="qwhat">${p && p.how ? esc(p.how) : 'Point to it. He says it 3 times, tapping a light each time.'}</p>`; ad.hidden = false;
+  say(p && p.line ? p.line + ' Say it 3 times!' : m.hint ? m.hint + '. Say it 3 times!' : `This is ${m.name}. Say it 3 times!`);
+  ad.innerHTML = `<p class="qwhat">${m.rule ? 'Tell him: '+esc(m.rule).replace(/([֐-׿]+)/g, '<bdi dir="rtl">$1</bdi>')+' ' : ''}${p && p.how ? esc(p.how) : 'Point to it. He says it 3 times, tapping a light each time.'}</p>`; ad.hidden = false;
   let lit = 0; c.querySelectorAll('.qorb').forEach(b => Q.W.tap(b, () => { if(b.classList.contains('on')) return; b.classList.add('on'); lit++; snd('coin', lit-1);
     const r=b.getBoundingClientRect(); Q.W.R.burst(r.left+r.width/2, r.top+r.height/2, 18, ['#ffd34d','#fff'], 200, .7);
     if(lit===3){ say(['Yes!','Now you know it!','It is yours!'][Math.floor(Math.random()*3)]); setTimeout(() => twins(s, stage, ad) || go(Q.W.front, 'Next', next), 500); } }));

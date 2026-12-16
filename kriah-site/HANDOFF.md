@@ -261,8 +261,10 @@ Work order (each step committed and pushed when it works; the preview updated at
 17. The rooms a boy opens all speak the course now (old step names stay only on grown-up screens: summary, family
    report bars, voice counter). The text report a parent sends says "In the course: <lesson> (<land>), lesson N of 65".
    play-local passes (0 FAIL); preview republished (1797433947-b932).
-NEXT (FRONT seat), exact next step: wait for the HoS's look and the rebbe's recordings; meanwhile, look at lessons in
-lands 5-7 (Cholam, Sheva, Kometz Katan) at 1366 and 390 and fix anything off.
+18. Rule lessons: the boy's card and the General show a 2-4 word hint (RULES[..].hint, e.g. "Short Kometz says o");
+   the full rule with its example goes to the grown-up bar ("Tell him: ..."). Looked at lesson 57 at 390.
+NEXT (FRONT seat), exact next step: republish the preview; look at lessons 45-53 (Cholam, Kubutz, Sheva) at 390 and fix
+anything off. Waits on: the HoS's look at the preview; the rebbe's recordings.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
 Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds

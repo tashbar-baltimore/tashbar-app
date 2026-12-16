@@ -13,15 +13,15 @@ const NEK = {kometz:['ָ','Kometz','aw','aw'], pasach:['ַ','Pasach','ah','a'], 
 const MARK2NEK = {'ָ':'kometz','ַ':'pasach','ֶ':'segol','ֵ':'tzeirei','ִ':'chirik','ֹ':'cholam','ֺ':'cholam','ֻ':'kubutz','ְ':'sheva','ֱ':'chataf','ֲ':'chataf','ֳ':'chataf'};
 const SOF = {'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
 const RULES = {   // the reading rules, in a boy's words (what the General says), with an example
-  closed:   {name:'A letter at the end', line:'A letter with no nekudah at the end closes the beat. מָם says "mawm".', ex:'שָׁם'},
-  quiet:    {name:'Quiet letters at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw".', ex:'מָה'},
-  yud:      {name:'The helper Yud', line:'A Yud with no nekudah after Chirik or Tzeirei is quiet. It only helps: מִי says "mee".', ex:'מִי'},
-  sheva:    {name:'Sheva at the start', line:'A Sheva at the start is a tiny quick sound: שְׁמַע says "sh\'ma".', ex:'שְׁמַע'},
-  sheva2:   {name:'The quiet Sheva', line:'A Sheva in the middle, after a short sound, closes the beat: מִצְוָה says "mitz-vaw".', ex:'מִצְוָה'},
-  chataf:   {name:'Chataf', line:'Two dots next to a nekudah: say that nekudah, very quick. אֲנִי says "a-nee".', ex:'אֲנִי'},
-  endpasach:{name:'Pasach at the end', line:'A Pasach under the last Ches or Ayin is said first: רוּחַ says "roo-ach".', ex:'רוּחַ'},
-  dagesh:   {name:'The dot that works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw".', ex:'אִמָּא'},
-  katan:    {name:'Kometz Katan', line:'In some words the Kometz is short and says "o": כָּל says "kol".', ex:'כָּל'}
+  closed:   {name:'A letter at the end', hint:'Last letter closes it', line:'A letter with no nekudah at the end closes the beat. מָם says "mawm".', ex:'שָׁם'},
+  quiet:    {name:'Quiet letters at the end', hint:'Quiet at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw".', ex:'מָה'},
+  yud:      {name:'The helper Yud', hint:'Yud just helps', line:'A Yud with no nekudah after Chirik or Tzeirei is quiet. It only helps: מִי says "mee".', ex:'מִי'},
+  sheva:    {name:'Sheva at the start', hint:'A tiny quick sound', line:'A Sheva at the start is a tiny quick sound: שְׁמַע says "sh\'ma".', ex:'שְׁמַע'},
+  sheva2:   {name:'The quiet Sheva', hint:'Sheva stops the beat', line:'A Sheva in the middle, after a short sound, closes the beat: מִצְוָה says "mitz-vaw".', ex:'מִצְוָה'},
+  chataf:   {name:'Chataf', hint:'A quick short sound', line:'Two dots next to a nekudah: say that nekudah, very quick. אֲנִי says "a-nee".', ex:'אֲנִי'},
+  endpasach:{name:'Pasach at the end', hint:'Ah before the end', line:'A Pasach under the last Ches or Ayin is said first: רוּחַ says "roo-ach".', ex:'רוּחַ'},
+  dagesh:   {name:'The dot that works twice', hint:'The dot works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw".', ex:'אִמָּא'},
+  katan:    {name:'Kometz Katan', hint:'Short Kometz says o', line:'In some words the Kometz is short and says "o": כָּל says "kol".', ex:'כָּל'}
 };
 const KATAN = new Set(['כָּל','חָכְמָה']);
 const BAD = /יה|אל(?![א-ת])|^אֵל|שד[י]/;   // never make a holy name by chance in a made-up beat
@@ -245,9 +245,9 @@ const TWINS = [['בּ','כּ','Beis has a corner. Kaf is round.'],['ב','כ','Ve
  ['kometz','pasach','Kometz is a little T: aw. Pasach is a flat line: ah.'],['segol','tzeirei','Segol: three eggs, eh. Tzeirei: two eggs, ay.'],['chirik','tzeirei','Chirik: one dot, ee. Tzeirei: two dots, ay.'],['cholam','shuruk','Dot up high: o. Dot in the Vov: oo.']];
 function meet(t, K){   // everything the "meet" screen needs for one new thing
   if(NEK[t]) return {kind:'nek', t, glyph:t==='shuruk'?'וּ':'א'+NEK[t][0], name:NEK[t][1], sound:NEK[t][2], twins:TWINS.filter(x=>(x[0]===t&&K.has(x[1]))||(x[1]===t&&K.has(x[0])))};
-  if(t==='cholamvav') return {kind:'nek', t, glyph:'וֹ', name:'Vov with a dot on top', sound:'o', rule:'A Vov with a dot on its head is not a letter. It says o: שָׁלוֹם says "shaw-lom".', ex:'שָׁלוֹם', twins:[]};
-  if(t==='kaf-sheva') return {kind:'rule', t, glyph:'ךְ', name:'Chaf at the end with a Sheva', sound:'ch', rule:'Chaf at the end often has a Sheva inside. It still says ch: מֶלֶךְ says "me-lech".', ex:'מֶלֶךְ', twins:[]};
-  if(RULES[t]) return {kind:'rule', t, glyph:RULES[t].ex, name:RULES[t].name, rule:RULES[t].line, ex:RULES[t].ex, twins:[]};
+  if(t==='cholamvav') return {kind:'nek', t, glyph:'וֹ', name:'Vov with a dot on top', sound:'o', hint:'Dot on top says o', rule:'A Vov with a dot on its head is not a letter. It says o: שָׁלוֹם says "shaw-lom".', ex:'שָׁלוֹם', twins:[]};
+  if(t==='kaf-sheva') return {kind:'rule', t, glyph:'ךְ', name:'Chaf at the end with a Sheva', sound:'ch', hint:'It still says ch', rule:'Chaf at the end often has a Sheva inside. It still says ch: מֶלֶךְ says "me-lech".', ex:'מֶלֶךְ', twins:[]};
+  if(RULES[t]) return {kind:'rule', t, glyph:RULES[t].ex, name:RULES[t].name, hint:RULES[t].hint, rule:RULES[t].line, ex:RULES[t].ex, twins:[]};
   return {kind:'let', t, glyph:t, name:NAME[t], sound:V[t]||'quiet', twins:TWINS.filter(x=>(x[0]===t&&K.has(x[1]))||(x[1]===t&&K.has(x[0])))};
 }
 
