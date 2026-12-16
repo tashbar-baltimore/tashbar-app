@@ -13,9 +13,10 @@ The **core curriculum** (Mrs. Khaver's: spelling and word study, math, grammar a
 3. **Take a seat** in LANES.md, first open one in this order (section 3b of LAUNCH-PROMPT, the duplicate check: a seat with a push in the last 2 hours is taken; a seat quiet 2 hours or more may be taken over from its HANDOFF, never restarted). **Order for 2026-12-16 day** (after the first night: 68 of 142 lessons meet every rule; grammar did not move; 48 Level 4-5 spelling lessons wait for review):
    1. **3L2, then 3L3: grammar lessons.** The biggest gap (about 250 skills, 12 built, nobody built grammar overnight). 3L is quiet: if it is still quiet, take 3L over from its HANDOFF first (fix REV1's GRAM-G2 notes: g2-7 and g2-8 false rules, g2-3 why, g2-5 rule), then 3L2 and 3L3 split the next levels with it in its HANDOFF. Never two seats on the same level.
    2. **REV3, REV4: review.** Oldest unreviewed batch first: Level 4 and Level 5 spelling (WS-G4 ws11-28, WS-G5) and every grammar batch as soon as it is asked.
-   3. **Open or quiet game seats** for the core (2G, 3G2 if quiet).
-   4. **BLEND follow-ups** (in its HANDOFF).
-   5. Any other open lesson seat.
+   3. **1L0 and 2L0: Levels K-1 from her K-2 books** (HoS 2026-12-16: they come in now). Check what 2.0 already has for K-1 (`k-abc`, `k-numbers`, `g1-math`) first and extend it; never rebuild.
+   4. **Open or quiet game seats** for the core (2G, 3G2 if quiet).
+   5. **BLEND follow-ups** (in its HANDOFF).
+   6. Any other open lesson seat.
 
    Write your session name and the date in the row, commit, push, then start.
 
