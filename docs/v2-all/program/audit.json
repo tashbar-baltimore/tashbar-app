@@ -2376,7 +2376,7 @@
  "pv1": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
    "a hook",
@@ -2397,15 +2397,14 @@
  },
  "pv2": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2415,7 +2414,7 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "pv3": {
   "exceptions": [],
@@ -2441,15 +2440,14 @@
  },
  "pv4": {
   "exceptions": [],
-  "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
-  ],
+  "fails": [],
   "meets": [
    "a hook",
    "review of an earlier lesson",
    "teach (I do)",
    "together (we do)",
    "practice ladder",
+   "big hands-on moment",
    "What went wrong?",
    "mixed review",
    "check, no hints, new set on a fail",
@@ -2459,12 +2457,12 @@
    "a picture on every screen",
    "independent review, no score below 3"
   ],
-  "ok": false
+  "ok": true
  },
  "sub1": {
   "exceptions": [],
   "fails": [
-   "AIM FOR big hands-on moment: 1 steps (aim 5+)"
+   "AIM FOR big hands-on moment: 4 steps (aim 5+)"
   ],
   "meets": [
    "a hook",

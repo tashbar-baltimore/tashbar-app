@@ -1,5 +1,5 @@
 {
- "id": "g2-pv2",
+ "id": "g2-pv2 (superseded 2026-12-16)",
  "reviewer": "independent (did not build it)",
  "date": "2026-12-14",
  "kind": "lesson",
@@ -51,5 +51,6 @@
   "score": 3,
   "why": "The oven hook picture, the pieces and the sound and coin feedback are warm and the stretch tiles are a nice tap. But the screens after the hook are white mats, tile rows and keypads, the check intro is plain text, and a wrong Send has no visible result. The 'stretch/squeeze' words are cute but the slip never feels like a real order."
  },
- "ready": "Needs work"
+ "ready": "Needs work",
+ "superseded_by": "g2-math-rev2-b3.json"
 }

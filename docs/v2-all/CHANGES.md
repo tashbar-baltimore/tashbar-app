@@ -30,3 +30,7 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 ## 2026-12-16 (1L): shared stage shows "Builds on"
 - `v2/app/stage/pv.js` + `pv.css`: when a lesson passes `builds` to `PV.run`, the first screen shows "Builds on: ..." beside the "Today: I can ..." line (RULES.md NEVER BEND 3). Lessons that pass no `builds` look the same as before.
 - `v2/app/g2-words/ws-unit.js` (also used by g4-words, g5-words): passes `builds`; every fill-in-the-blank says the word first (a blank alone can fit two words); both "Fix it" spells use extra boxes, so the boxes never give away the length.
+
+## 2026-12-16 REV2: the rules check counts builds on the mat (v2/tests/g2-math-pv.js)
+- The step count for the big hands-on moment counted only `PV.ask` items, so a big moment built with `PV.mat` (pack 3-4 orders) showed "1 step". Each new `PV.mat` outside an ask now counts once under its screen (a mat inside an ask was already counted as that ask). Wrong tries are not counted (the audit run has no misses). pv2 and pv4 now meet every rule; every math lesson whose big moment uses the mat shows its real count at its next STDAUDIT run.
+- Test robot: a wrong "stretch" slip never repeats a tile (565 broke the 390 run of pv2: the robot planned 5 + 60 + 5 and stuck); a boy can always clear a part by tapping it.

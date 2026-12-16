@@ -1,5 +1,5 @@
 {
- "id": "g2-pv3",
+ "id": "g2-pv3 (superseded 2026-12-16)",
  "reviewer": "independent (did not build it)",
  "date": "2026-12-14",
  "kind": "lesson",
@@ -52,5 +52,6 @@
   "score": 3,
   "why": "Strong hook: the boys around the van, a clear puzzle (a 9 and an 8 lose to a 3) and boxes to count. The van sort is a good idea. After that it is tap < or >, the same layout each time, and the check and mixed screens are plain."
  },
- "ready": "Ready for final review"
+ "ready": "Ready for final review",
+ "superseded_by": "g2-math-rev2-b3.json"
 }

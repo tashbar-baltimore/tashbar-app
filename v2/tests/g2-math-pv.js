@@ -20,7 +20,9 @@ module.exports = async function (browser) {
       /* STANDARD count (docs/v2-gallery/STANDARD.md; read by docs/v2-all/program/audit.py when STDAUDIT names a file): answered items per screen, ladder levels, check size, pictures */
       window.__aud = { ask: {}, levels: null, check: null, pics: {}, words: {} };
       document.addEventListener('DOMContentLoaded', () => { const P = window.PV; if (!P || !P.ask) return; const A = window.__aud;
-        const ask = P.ask; P.ask = function (sc, it, mode) { const id = mode === 'check' ? 'check' : ((window.__pv || {}).id || '?'); A.ask[id] = (A.ask[id] || 0) + 1; return ask.apply(this, arguments); };
+        const ask = P.ask; P.ask = function (sc, it, mode) { const id = mode === 'check' ? 'check' : ((window.__pv || {}).id || '?'); A.ask[id] = (A.ask[id] || 0) + 1; A.inAsk = 1; try { return ask.apply(this, arguments); } finally { A.inAsk = 0; } };
+        /* a build on the mat (PV.mat, used by most big moments) is a step too: count each new mat once, under its screen (a mat inside an ask is already counted as that ask) (REV2 2026-12-16; it was never counted) */
+        const mat = P.mat; if (mat) P.mat = function () { if (A.inAsk) return mat.apply(this, arguments); const id = (window.__pv || {}).id || '?'; A.ask[id] = (A.ask[id] || 0) + 1; return mat.apply(this, arguments); };
         const lad = P.ladder; P.ladder = function (sc, lv) { A.levels = lv.map(l => l.n); return lad.apply(this, arguments); };
         const ck = P.check; P.check = function (sc, mk, done) { const make = mk; return ck.call(this, sc, function () { const s = make(); if (A.check == null) A.check = s.length; return s; }, done); }; }); });   /* the game handoff has its own test (v2/tests/half.js) */
     await pg.route('**/*', r => { const u = new URL(r.request().url());
@@ -80,7 +82,7 @@ module.exports = async function (browser) {
       if (ai.kind === 'pick') { if (fresh && !miss) out.picks.push({ page, id, say: ai.say, opts: ai.opts, right: ai.right });   /* for the status audit: is the right answer the longest choice too often? */
         await pg.click(`.pk[data-c="${wrong ? (ai.right + 1) % ai.opts.length : ai.right}"]`); continue; }
       if (ai.kind === 'digits') { await pg.click(`[data-d="${wrong ? (ai.right + 1) % String(ai.num).length : ai.right}"]`); continue; }
-      if (ai.kind === 'stretch') { const a = hto(ai.n); let want = [a[0] * 100, a[1] * 10, a[2]].filter(x => x); if (wrong) want = want.map((x, i) => i === 0 && want.length > 1 ? a[0] : x); if (new Set(want).size < want.length) want = want.slice(0, -1);
+      if (ai.kind === 'stretch') { const a = hto(ai.n); let want = [a[0] * 100, a[1] * 10, a[2]].filter(x => x); if (wrong) want = want.map((x, i) => i === 0 && want.length > 1 ? (want.indexOf(a[0]) < 0 ? a[0] : a[0] * 10) : x); /* a wrong slip never repeats a tile (565: 50 + 60 + 5, not 5 + 60 + 5) */ if (new Set(want).size < want.length) want = [a[0] * 100, a[1] * 10, a[2]].filter(x => x);   /* no wrong slip possible (555): answer it right */
         for (const x of want) await pg.click(`.tile[data-v="${x}"]`); await pg.click('#slck'); await pg.waitForTimeout(60); continue; }
       if (ai.kind === 'three') { const k = [0, 1, 2], pr = k.flatMap(i => k.filter(j => j > i && (ai.nums[i] + ai.nums[j]) % 10 === 0).map(j => [i, j]))[0]; for (const i of pr) await pg.click(`[data-t3="${i}"]`);
         const s = String(wrong ? ai.n + 1 : ai.n); for (const c of s) await pg.click(`[data-k="${c}"]`); await pg.click('[data-k="ck"]'); await pg.waitForTimeout(60); continue; }
