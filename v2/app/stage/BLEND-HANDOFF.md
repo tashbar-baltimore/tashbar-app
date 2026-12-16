@@ -24,6 +24,9 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 
 - Reviewed L1-MATH-B (2L0's g1-math tens3, tens4, addt, dbl, pv1; `docs/v2-gallery/reviews/g1-math-b-blend.json`): 0 wrong answers; addt pick() always the middle (3e) sent back.
 
+## Session session_011aBuQpP3h2ByYDoCChBNqH (2026-12-16, from 22:10 UTC, PROMPT-V5)
+- `node v2/tests/half.js` failed: 3L3 built grammar/g4-25 (adjectives, GRAM.L04.24) and The Switch Yard's D2 Describing Words 2 lists it in `also`, but HALF.map did not name it. Added the line; opened at 1366 and 390 on D2 (THE MARKET LINE), 0 errors. half.js 0 FAIL. Note for 3G: D2's example card starts "brave tells more" with a small letter (rule 14).
+
 ## Next (exact)
 0. DONE 2026-12-16 16:00: BLEND-2 notes fixed, in queue row SW-4 (one batch): g4-8 now opens PL4 Spell the Plural (not P1); GR.tap sets `mark` (fix when the ask says wrong/mistake; a lesson may pass its own), ws-unit note mark fix. half.js static 0 fails.
 1. DONE 2026-12-16: Snowline posts half-done; `back: false` removed; g2-words ws1-15 open Snowline.
