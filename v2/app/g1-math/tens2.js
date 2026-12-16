@@ -18,7 +18,7 @@
     build: function () { var p = two(); return build(p[0] * 10 + p[1]); },
     /* how many tens in n? (the ones digit and n itself are the choices he mixes up) */
     tensIn: function () { var p = two(), n = p[0] * 10 + p[1];
-      return G4.shuf({ kind: 'pick', say: 'How many tens are in ' + n + '?', show: BG(red(p[0]) + blue(p[1])), opts: [String(p[0]), String(p[1]), String(n)], right: 0, n: String(p[0]), short: 'tens in ' + n,
+      return G4.shuf({ kind: 'pick', say: 'How many tens are in ' + n + '?', show: BG(String(n)), opts: [String(p[0]), String(p[1]), String(n)], right: 0, n: String(p[0]), short: 'tens in ' + n,
         why: 'The first digit tells the tens: ' + n + ' has <b>' + p[0] + '</b> tens and ' + p[1] + ' ones.' }); },
     /* which number is t tens and o ones? (turned around, and t + o, are the choices) */
     pick: function () { var p = two(), n = p[0] * 10 + p[1], opts = [String(n), String(p[1] * 10 + p[0]), String(p[0] + p[1])];
@@ -97,5 +97,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can show <em>tens and ones</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your fig orders', home: 'make 23 with spoons: 2 piles of 10 and 3 more.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-tens2', skill: 'I can show a number with tens and ones.', builds: 'Lesson 4: counting by tens', game: { game: 'yard', skill: 'MATH.PV.L02.01' }, grower: { label: 'Figs', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-tens2', skill: 'I can show a number with tens and ones.', builds: 'Level 1, Lesson 4: counting by tens', game: { game: 'yard', skill: 'MATH.PV.L02.01' }, grower: { label: 'Figs', slots: 40 }, screens: S }); });
 })();
