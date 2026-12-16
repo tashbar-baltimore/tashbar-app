@@ -341,3 +341,13 @@ p > .slip{display:inline-block}p > .slip b{white-space:nowrap}@media (max-width:
 .bqcmp .bqp.half{width:calc((100% - 32px) / 16)}
 .bqsign{font-size:34px !important;text-align:center !important;justify-content:center}
 .bqcmp .bqbx{min-width:0}.bqcmp .bqp{min-width:0;padding-left:0;padding-right:0;overflow:hidden}
+/* kind mcol: multiply in columns */
+.mcol{display:inline-block;margin:6px auto;font:800 40px/1.25 ui-monospace,Menlo,monospace}
+.mrow{display:flex;justify-content:center}.mrow span{width:44px;text-align:center}
+.mrow.mcar{font-size:22px;color:#e0452b;height:28px}
+.mrow.mx{border-bottom:4px solid #3550a0}
+.mrow span.cur{background:#fff3c4;border-radius:8px}
+.mrow.mans{color:#2e7a3c}
+@media (max-width:600px){.mcol{font-size:32px}.mrow span{width:36px}}
+.mrow{min-height:1.25em}.mrow.mcar{min-height:28px}
+#w>.arun{text-align:center;font:800 26px system-ui,sans-serif;margin:6px 0}
