@@ -8,7 +8,7 @@
     var pics = Array.isArray(body) ? body : null;   /* body may be one picture per step: it changes as he taps Show me */
     PV.show(sc, STAGE.say(title) + (pics ? '<div id="wkb">' + pics[0] + '</div>' : body) + '<ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
     var mark = function () { if (pics) PV.$('#wkb').innerHTML = pics[Math.min(k, pics.length - 1)]; var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { PV.fb('ok', end, false); PV.next(); } };
+      if (k < notes.length - 1) PV.next('Show me', function () { k++; mark(); }); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     mark();
   };
   G4.shuf = function (it) { var o = it.opts.map(function (x, i) { return [x, i]; }).sort(function () { return Math.random() - .5; }); it.right = o.map(function (x) { return x[1]; }).indexOf(it.right); it.opts = o.map(function (x) { return x[0]; }); return it; };

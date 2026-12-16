@@ -46,7 +46,7 @@ GRU({
     P(WP, sh('Shmuli petted the soft goat.'), ['the soft goat', 'petted the soft goat', 'Shmuli petted the soft goat'], 1, 'What did Shmuli do? <b>petted the soft goat</b>.'),
     P(WP, sh('The old barn creaked loudly.'), ['creaked loudly', 'the old barn', 'the old barn creaked loudly'], 0, 'What did the barn do? <b>creaked loudly</b>.'),
     P(WP, sh('My Zeidy is very kind.'), ['my Zeidy', 'my Zeidy is very kind', 'is very kind'], 2, 'What is Zeidy? <b>is very kind</b>.'),
-    W('Where does the predicate start? Who\'s right?', sh('The goats will sleep soon.'), ['Naftali', 'At will. It helps the action.'], ['Chaim', 'At sleep. It is the action word.'], 0, 'Will helps sleep. The predicate is <b>will sleep soon</b>.'),
+    W('Where does the predicate start? Who\'s right?', sh('The goats will sleep soon.'), ['Naftali', 'At will. It helps the action.'], ['Chaim', 'At sleep. It is the action word.'], 0, 'Will helps sleep. The predicate is <b>will sleep soon</b>.', { c: ['Avi', 'At soon. It tells when.'] }),
     P(WP, sh('Eli can climb the fence.'), ['climb the fence', 'can climb the fence', 'Eli can climb the fence'], 1, 'Can helps climb. The predicate is <b>can climb the fence</b>.'),
     So('Sort the parts.', MS, [['the jam', 0], ['was sticky', 1], ['Abba', 0], ['cut the challah', 1]], 'What happened: <b>was sticky, cut the challah</b>.')
   ],
@@ -81,14 +81,14 @@ GRU({
     fix: T('The goat can jump high.', ['can', 'jump', 'high'], 'Fix it. Tap every word of the predicate.', 'Can helps jump: <b>can jump high</b>.') },
   mixed: [
     P('Which is the main word of the subject?', sh('The tall wooden fence fell.'), ['wooden', 'tall', 'fence'], 2, 'The thing itself is the <b>fence</b>.'),
-    P('Which part is the fragment?', sh('We sang songs. By the fire.'), ['We sang songs.', 'By the fire.', 'Both are whole.'], 1, 'By the fire. Who? What happened? It does not say.'),
-    P('Command or exclamation?', sh('Hold the lantern!'), ['a command', 'an exclamation', 'a question'], 0, 'It tells you to do something. A strong command.')
+    P('Which part is the fragment?', sh('We sang songs. The fire was warm.'), ['We sang songs.', 'The fire was warm.', 'Both are whole.'], 2, 'Each part tells who or what, and what happened. Both are whole.'),
+    P('What is it?', sh('Can you hold the lantern?'), ['a command', 'an exclamation', 'a question'], 2, 'It asks something. It ends with a question mark: a question.')
   ],
   check: [
     P(WP, sh('The donkey ate a carrot.'), ['the donkey', 'ate a carrot', 'the donkey ate a carrot'], 1, 'What did the donkey do? <b>ate a carrot</b>.'),
     T('The lights shone on the table.', ['shone', 'on', 'the', 'table'], TP, 'What did the lights do? <b>shone on the table</b>.'),
     P(WP, sh('Shmuli is a good helper.'), ['is a good helper', 'Shmuli is a good helper', 'a good helper'], 0, 'What is Shmuli? <b>is a good helper</b>.'),
-    W('Where does the predicate start? Who\'s right?', sh('Eli can hold the baby goat.'), ['Dovid', 'At hold. It is the action word.'], ['Avi', 'At can. It helps the action.'], 1, 'Can helps hold. The predicate is <b>can hold the baby goat</b>.'),
+    W('Where does the predicate start? Who\'s right?', sh('Eli can hold the baby goat.'), ['Dovid', 'At hold. It is the action word.'], ['Avi', 'At can. It helps the action.'], 1, 'Can helps hold. The predicate is <b>can hold the baby goat</b>.', { c: ['Chaim', 'At the baby goat. It tells what he holds.'] }),
     T('The hens will lay eggs.', ['will', 'lay', 'eggs'], TP, 'Will helps lay: <b>will lay eggs</b>.'),
     P(PM, sh('The full moon ___.'), ['ate the jam', 'rose up high', 'barked loudly'], 1, 'The moon can rise: <b>The full moon rose up high.</b>'),
     So('Sort the parts.', MS, [['the goats', 0], ['ran to Zeidy', 1], ['the corn', 0], ['was sweet', 1]], 'What happened: <b>ran to Zeidy, was sweet</b>.'),

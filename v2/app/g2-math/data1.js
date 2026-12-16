@@ -57,7 +57,7 @@
     var k = 0;
     PV.show(sc, STAGE.say(title) + body + '<ul class="steps">' + notes.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>');
     var more = function () { var li = PV.$$('.steps li')[k]; k++; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (k < notes.length) PV.next('Show me', more); else { PV.fb('ok', end, false); PV.next(); } };
+      if (k < notes.length) PV.next('Show me', more); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     PV.next('Show me', more);
   };
   var D1 = { s: SETS[0], v: [3, 5, 2, 6], pic: true }, D2 = { s: SETS[1], v: [8, 6, 4, 3], pic: false };

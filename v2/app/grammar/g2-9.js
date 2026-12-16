@@ -29,7 +29,7 @@ GRU({
       steps: [['<b>Sunday</b> is the name of a day. Capital S.', [5], 'hC'], ['<b>June</b> is the name of a month. Capital J.', [7], 'hC'], ['But <b>stand</b> is common. No capital.', [3], 'hB']],
       end: 'Every day and every month starts with a capital.' },
     { label: 'holidays, not seasons', title: 'Holidays get capitals. Seasons <em>do not</em>.', text: 'Chanukah comes in the winter.',
-      steps: [['<b>Chanukah</b> is the name of a holiday. Capital C.', [0], 'hC'], ['<b>winter</b> is a season. No capital!', [4], 'hB'], ['Seasons: winter, spring, summer, fall. All small.', []]],
+      steps: [['<b>Chanukah</b> is the name of a holiday. Capital C.', [0], 'hC'], ['The word <b>winter</b> is a season. No capital!', [4], 'hB'], ['Seasons: winter, spring, summer, fall. All small.', []]],
       end: 'Holidays: capital. Seasons: small letters.' }
   ],
   we: [

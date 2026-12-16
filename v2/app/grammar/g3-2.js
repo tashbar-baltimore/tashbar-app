@@ -31,12 +31,12 @@ GRU({
     { label: 'questions', title: 'A <em>question</em> asks something.', text: 'Is Hop in the flour sack?',
       steps: [['It asks where Hop is. It is a question.', []], ['Many questions start with a word like <b>is</b>, <b>can</b> or <b>will</b>.', [0], 'hA'], ['A question ends with a question mark.', [6], 'hB']],
       end: 'A question asks. It ends with a question mark.' },
-    { label: 'turn it around', title: 'Move <em>is, can or will</em> to ask.', text: 'Can Abba cut the cake?',
-      steps: [['The statement: <b>Abba can cut the cake.</b>', []], ['Move <b>can</b> to the front.', [0], 'hA'], ['Now it asks. End with a question mark.', [5], 'hB']],
+    { label: 'turn it around', title: 'Move <em>is, can or will</em> to ask.', text: 'Can Abba cut the cake?', vs: 'Abba can cut the cake.',
+      steps: [['Sentence 1 is a statement. It tells.', []], ['Move <b>can</b> to the front.', [0], 'hA'], ['Now it asks. End with a question mark.', [5], 'hB']],
       end: 'Move is, can or will to the front. End with a question mark.' }
   ],
   we: [
-    P('Does it tell or ask?', sh('Hop sat in the sack'), ['It tells: a statement.', 'It asks: a question.', 'It is a fragment.'], 0, 'It tells where Hop sat. A statement ends with a period.', { hint: 'Read it. Does it ask something?' }),
+    P('What is it?', sh('Hop sat in the sack'), ['It tells: a statement.', 'It asks: a question.', 'It is a fragment.'], 0, 'It tells where Hop sat. A statement ends with a period.', { hint: 'Read it. Does it ask something?' }),
     W('Which end mark? Who\'s right?', sh('Where did Hop go ___'), ['Dovid', 'It needs a period at the end.'], ['Avi', 'It needs a question mark.'], 1, 'It asks where Hop went. It needs a question mark: <b>Where did Hop go?</b>', { hint: 'Does it ask?', pay: 'Avi is right!' }),
     B('Is the oven hot?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('The oven is hot.'), hint: 'Move is to the front first.' }),
     P('Which one asks? The end marks are hidden.', '', ['Abba asked who ate the cake', 'Who ate the cake', 'Abba knows who ate the cake'], 1, '<b>Abba asked who ate the cake.</b> tells what Abba did: a statement. <b>Who ate the cake?</b> asks.', { hint: 'Which one asks you something?' })
@@ -48,7 +48,7 @@ GRU({
     P('Which end mark does it need?', sh('Why is the cake so flat'), EM, 1, 'It asks why. It needs a question mark.'),
     P('Which end mark does it need?', sh('Shmuli wonders why the cake fell'), EM, 0, 'It tells what Shmuli wonders. It is a statement. It needs a period.'),
     P('Which end mark does it need?', sh('Did Abba wash the bowl'), EM, 1, 'It asks about Abba. It needs a question mark.'),
-    W('Which end mark? Who\'s right?', sh('Eli asked where Hop was'), ['Chaim', 'A question mark. It has the word where.'], ['Naftali', 'A period. It tells what Eli asked.'], 1, 'It tells what Eli did. It is a statement, so it ends with a period.')
+    W('Which end mark? Who\'s right?', sh('Eli asked where Hop was'), ['Chaim', 'A question mark. It has the word where.'], ['Naftali', 'A period. It tells what Eli asked.'], 1, 'It tells what Eli did. It is a statement, so it ends with a period.', { c: ['Avi', 'No mark. It is a fragment with no subject.'] })
   ],
   L2: [
     P('Which question matches?', sh('Hop is hungry.'), ['Is Hop hungry?', 'Hop is hungry?', 'Is hungry Hop?'], 0, 'Move <b>is</b> to the front: <b>Is Hop hungry?</b>'),
@@ -81,6 +81,7 @@ GRU({
     fix: B('Can Eli help?', 'Fix it. Build it.', 'A question ends with a question mark: <b>Can Eli help?</b>', ['.']) },
   mixed: [
     P('What is missing?', sh('The little white bunny.'), MS3, 1, 'What about the bunny? It does not say. Add a predicate.'),
+    P('What is missing?', sh('The little white bunny hid.'), MS3, 2, 'Who hid? The bunny. What did it do? It hid. Nothing is missing.'),
     T('The little white bunny hid.', ['The', 'little', 'white', 'bunny'], 'Tap every word of the subject.', 'Who hid? <b>The little white bunny</b>.'),
     P('Which says it in one sentence?', '', ['Abba and Eli baked bread.', 'Abba baked bread. Eli baked bread.', 'Abba baked bread, Eli baked bread.'], 0, 'Join the two people with and: <b>Abba and Eli baked bread.</b>')
   ],
@@ -91,8 +92,8 @@ GRU({
     P('Which question matches?', sh('The bunny is sorry.'), ['The bunny is sorry?', 'Is the bunny sorry?', 'Sorry is the bunny?'], 1, 'Move <b>is</b> to the front: <b>Is the bunny sorry?</b>'),
     B('Can Zeidy taste it?', Q, 'Move <b>can</b> to the front. End with a question mark.', ['.'], { show: st('Zeidy can taste it.') }),
     B('Is the cake flat?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('The cake is flat.') }),
-    W('Which end mark? Who\'s right?', sh('Did Hop eat the frosting'), ['Dovid', 'A question mark. It asks.'], ['Avi', 'A period. It tells about Hop.'], 0, 'It asks if Hop ate it. It needs a question mark.'),
-    P('Which one asks? The end marks are hidden.', '', ['Shmuli asked what Zeidy wants', 'What does Zeidy want', 'Shmuli knows what Zeidy wants'], 1, '<b>What does Zeidy want?</b> asks. The other tells what Shmuli asked.'),
+    W('Which end mark? Who\'s right?', sh('Did Hop eat the frosting'), ['Dovid', 'A question mark. It asks.'], ['Avi', 'A period. It tells about Hop.'], 0, 'It asks if Hop ate it. It needs a question mark.', { c: ['Chaim', 'No mark. It is a fragment.'] }),
+    P('Which one asks? The end marks are hidden.', '', ['Shmuli asked what Zeidy wants', 'What does Zeidy want', 'Shmuli knows what Zeidy wants'], 1, '<b>What does Zeidy want?</b> asks. The other two tell: what Shmuli asked, and what he knows.'),
     P('Which word moves to the front?', sh('The plates are dry.'), ['The', 'plates', 'are', 'dry'], 2, 'Move <b>are</b> to the front: <b>Are the plates dry?</b>'),
     P('Which question matches?', sh('Abba was tired.'), ['Was Abba tired?', 'Abba was tired?', 'Tired was Abba?'], 0, 'Move <b>was</b> to the front: <b>Was Abba tired?</b>'),
     B('Will Eli wash the bowl?', Q, 'Move <b>will</b> to the front. End with a question mark.', ['.'], { show: st('Eli will wash the bowl.') }),

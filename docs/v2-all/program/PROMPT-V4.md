@@ -1,3 +1,5 @@
+> **NEWEST PROMPT: `docs/v2-all/program/PROMPT-V5.md` (HoS 2026-12-16 evening). Start there; it wins over this page.**
+
 # 2.0 BUILDER PROMPT, VERSION 4 (HoS 2026-12-16, the newest: it wins over every older prompt)
 
 **What the HoS asked, in his words:** "I can't be fixing mistakes ... focus ... the games get blended right into the lessons. That's really where it's all going. We need the teaching first half and the second half of the game ... Editing and fixing should be embedded in it ... Don't make it so tight also that the work can't flow quickly, but the things that matter most should not be neglected ... they'll work straight until their work credits run out ... everything should be done perfect the first time."

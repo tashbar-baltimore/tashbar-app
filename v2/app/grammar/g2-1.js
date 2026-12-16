@@ -61,11 +61,12 @@ GRU({
   ],
   big: { label: 'Fix Eli\'s note',
     pic: '/pics/g1-sukkah-p5.webp', alt: 'Shmuli and Eli lean on the table and look out at the rain',
-    lines: ['<b>Eli\'s note:</b>', 'We made a chain. Hung it up. The rain. we ate soup'],
+    lines: ['<b>Eli\'s note:</b>', 'We made a chain. Hung it up. The rain. Abba came in. Wet boots. we ate soup'],
     steps: [
-      { kind: 'findall', say: 'Eli\'s note has two fragments. Tap them.', cards: ['We made a chain.', 'Hung it up.', 'The rain.', 'we ate soup'], find: ['Hung it up.', 'The rain.'], why: '<b>Hung it up.</b> has no who. <b>The rain.</b> has no what happened.', pay: 'You found both fragments!' },
+      { kind: 'findall', say: 'Tap every fragment in Eli\'s note.', cards: ['We made a chain.', 'Hung it up.', 'The rain.', 'Abba came in.', 'Wet boots.', 'we ate soup'], find: ['Hung it up.', 'The rain.', 'Wet boots.'], why: '<b>Hung it up.</b> has no who. <b>The rain.</b> and <b>Wet boots.</b> have no what happened.', pay: 'You found all three fragments!' },
       B('Shmuli hung it up.', 'Who hung it? Build the sentence.', 'Add who: <b>Shmuli hung it up.</b>', ['hang'], { from: 'Hung it up.', to: 'Shmuli hung it up.', show: '<p class="spsent">Eli wrote: <s>Hung it up.</s></p>' }),
       B('The rain came down.', 'What did the rain do? Build it.', 'Add what happened: <b>The rain came down.</b>', ['come'], { from: 'The rain.', to: 'The rain came down.', show: '<p class="spsent">Eli wrote: <s>The rain.</s></p>' }),
+      B('Abba took off his wet boots.', 'What did Abba do? Build it.', 'Add who and what he did: <b>Abba took off his wet boots.</b>', ['take'], { from: 'Wet boots.', to: 'Abba took off his wet boots.', show: '<p class="spsent">Eli wrote: <s>Wet boots.</s></p>' }),
       B('We ate soup.', 'Fix the start and the stop.', 'Capital to start: <b>We</b>. A period to stop: <b>soup.</b>', ['we'], { low: false, from: 'we ate soup', to: 'We ate soup.', show: '<p class="spsent">Eli wrote: <s>we ate soup</s></p>' }),
       B('The rain stopped.', 'Add your own last line. Make a sentence.', 'Tell what, and what happened: <b>The rain stopped.</b> or <b>The wind stopped.</b>', ['wind'], { alt: ['The wind stopped.'], to: '*', show: '<p class="spsent">Use some of the words. Tell who or what, and what happened.</p>' })
     ] },

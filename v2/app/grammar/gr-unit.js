@@ -59,10 +59,12 @@
     /* WATCH ME: the sentence stays on screen; each "Show me" lights up a part and says the rule for it */
     C.teach.forEach(function (t, i) { S.push({ id: 'teach' + (i + 1), sec: 'learn', label: 'Learn: ' + t.label, run: function (sc) {
       var tk = t.text.match(PV.WTOK), k = 0;
-      PV.show(sc, STAGE.say(t.title) + '<p class="gsent">' + tk.map(function (w, j) { return '<span class="gw" data-gi="' + j + '">' + w + '</span>'; }).join(' ').replace(/ (<span class="gw" data-gi="\d+">[.?!,]<)/g, '$1') + '</p><ul class="steps">' + t.steps.map(function (s) { return '<li>' + s[0] + '</li>'; }).join('') + '</ul>');
+      var gs = tk.map(function (w, j) { return '<span class="gw' + (/^[.?!,]$/.test(w) ? ' gp' : '') + '" data-gi="' + j + '">' + w + '</span>'; }).join(' ').replace(/ (<span class="gw gp" data-gi="\d+">[.?!,]<)/g, '$1');   /* a mark sits right after its word (FIX3-B review: no gap) */
+      /* rule 14 (FIX3): with t.vs (the sentence it is compared with), the two sit side by side, numbered, the same size; the steps mark the second */
+      PV.show(sc, STAGE.say(t.title) + (t.vs ? '<div class="hpair"><div class="hpc"><p class="gsent"><span class="hpn">1</span>' + t.vs + '</p></div><div class="hpvs" aria-hidden="true">⇄</div><div class="hpc"><p class="gsent"><span class="hpn">2</span>' + gs + '</p></div></div>' : '<p class="gsent">' + gs + '</p>') + '<ul class="steps">' + t.steps.map(function (s) { return '<li>' + s[0] + '</li>'; }).join('') + '</ul>');
       var more = function () { var s = t.steps[k]; (s[1] || []).forEach(function (j) { var g = PV.$$('.gw')[j]; if (g) g.classList.add(s[2] || 'hA'); });
         var li = PV.$$('.steps li')[k]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); } k++;
-        if (k < t.steps.length) PV.next('Show me', more); else { PV.fb('ok', t.end, false); PV.next(); } };
+        if (k < t.steps.length) PV.next('Show me', more); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint"><span>The point</span>' + t.end + '</div>'); else PV.fb('ok', t.end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the point in its own box */
       PV.next('Show me', more);
     } }); });
     C.we.forEach(function (it, i) { S.push({ id: 'we' + (i + 1), sec: 'together', label: it.kind === 'who' ? 'Together · Who\'s right?' : 'Together', run: function (sc) {

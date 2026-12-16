@@ -1,6 +1,6 @@
 # HANDOFF: seat 3L2 (Grammar, Level 3)
 
-Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all/pieces/core-grammar.md` ("Level split"): 3L Level 2 + gr-unit.js, 3L2 Level 3, 3L3 Level 4-5.
+Session: session_01Ub8m76eSfsGb8Ae9A7Pv6T from 2026-12-16 20:10 UTC (took over from session_01BjE2DdT899YcWXEPcMi1ob, quiet 3 hours) (PROMPT-V4). Level split: `docs/v2-all/pieces/core-grammar.md` ("Level split"): 3L Level 2 + gr-unit.js, 3L2 Level 3, 3L3 Level 4-5.
 
 ## Done
 - **Batch GRAM-G3-A (g3-1 .. g3-5), review asked 2026-12-16** (LANES review queue). All five: Done at 1366 (all right) and 390 (with misses), 0 fails;
@@ -11,6 +11,15 @@ Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all
   - program.json `lesson` + `game` lines for the five codes; mk.py run.
 
 ## Next (exact)
+0. **(20:30 UTC, new holder) GRAM-G3-AB-FIX notes being fixed:** DONE: g3-5 (4) and g3-6 (1) exclamation decoys are now questions
+   ('Is the cake tall'), never a plain statement (MISTAKES 50); every 'Command or fragment?' / 'Command or exclamation?' /
+   'Sentence or fragment?' / 'Does it tell or ask?' ask is 'What is it?', and the third choice is right at least once in practice
+   and once in the check (g3-1 'Nothing: it is whole' x2, g3-3 x1, g3-4 'a question' x2, g3-5, g3-6 x2, g3-7, g3-9 'Both are whole'
+   x2 and 'a question' x2, g3-10 x2); hook points g3-1, g3-4, g3-9 as whole sentences ('Number 1 tells ...', '"In the hay" is a
+   fragment.'); g3-2 last why names both others. 18 OK, 0 fails (g3-1..7, 9, 10). DONE (21:00): all 36 two-person Who's right?
+   outside Together in g3-1..g3-15 now have a third person with a real slip (`c:`); g3-2 mixed adds 'The little white bunny hid.'
+   (Nothing: it is whole is right); g3-7 'The lantern gave off a warm light' (lantern right). NEXT: play g3-1..g3-15 (runrepo.js,
+   small sets), then ask GRAM-G3-AB-FIX2 in LANES.
 1. GRAM-G3-C **passed** (2L0, `grammar-g3-c-2l0.json`); its small notes are done (g3-12 teach 3 shows two joined sentences; g3-15 'Pick where Hop sleeps', hookb 'name things'). CHANGES lines written.
 2. **Waiting: GRAM-G3-AB-FIX** (rules 12/14 re-review of passed g3-1 .. g3-10). While it waits: no new lessons; review the oldest unclaimed batch not built by 3L2 (done so far: GRAM-G2-B-FIX, L1-MATH-A, GRAM-G4-C, L1-MATH-D).
 3. After GRAM-G3-AB-FIX passes: batch 4 (program.json after GRAM.L03.12: GRAM.L03.13 concrete and abstract nouns, MECH.L03.04 capitalizing proper nouns, GRAM.L03.14 singular and plural, GRAM.L03.15 plurals y to -ies, MECH.L03.05 punctuating the four kinds; new story from art/CATALOG.md, e.g. g2-turtle or g2-robot). Build to RULES.md 11-14 from the start: 3 choices, hook pair + point, capitals.

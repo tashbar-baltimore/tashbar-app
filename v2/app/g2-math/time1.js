@@ -43,7 +43,7 @@
     var draw = function () { var f = frames[Math.min(k, frames.length - 1)]; PV.$('#wc').innerHTML = PV.clock(f[0], f[1], { ring: f[2] }); PV.$('#wd').innerHTML = f[3] || ''; };
     draw();
     var more = function () { k++; draw(); var li = PV.$$('.steps li')[k - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (k < notes.length) PV.next('Show me', more); else { PV.fb('ok', end, false); PV.next(); } };
+      if (k < notes.length) PV.next('Show me', more); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     PV.next('Show me', more);
   };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: two hands', run: function (sc) {

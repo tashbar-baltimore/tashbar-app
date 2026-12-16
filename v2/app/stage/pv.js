@@ -504,6 +504,18 @@
       drawF(); padUp();
       return;
     }
+    if (it.kind === 'scat') {   /* Level K (seat 2L0): it.pos = [[x%, y%], ...] counters in a line, a circle or scattered. He taps each one as he counts
+       (it gets its number; a second tap does nothing), then writes how many. Tapping is his finger, not needed; the check shows them plain. */
+      var seen2 = 0, mark = {};
+      PV.show(sc, head + STAGE.say((quiet && it.qsay) || it.say || 'How many? Count them.') + (it.show || '') +
+        '<div class="scbox" id="scb" style="position:relative;max-width:420px;aspect-ratio:4/3;margin:6px auto;background:#fff;border:3px solid #e8c873;border-radius:16px"></div>' +
+        '<div class="runline" id="rl">' + (quiet ? '' : 'Tap each one as you count.') + '</div><div id="scp"></div>');
+      var drawS = function () { $('#scb').innerHTML = it.pos.map(function (p, i) { return '<button data-sc="' + i + '" aria-label="counter ' + (i + 1) + '" style="position:absolute;left:' + p[0] + '%;top:' + p[1] + '%;width:' + (it.sz || 13) + '%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:none;padding:0;background:' + (mark[i] ? '#9aa7b5' : (it.color || '#d9452b')) + ';color:#fff;font:800 20px/1 inherit;cursor:pointer">' + (mark[i] || '') + '</button>'; }).join('');
+        if (!quiet) $$('[data-sc]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.sc; if (mark[i]) return; mark[i] = ++seen2; STAGE.tone([[520 + seen2 * 25, .05, .08, 'triangle']]); drawS(); }; }); };
+      drawS();
+      PV.pad($('#scp'), function (val, el) { finish(val === it.n, val, el, it.why); }, 2);
+      return;
+    }
     if (it.kind === 'nline') {   /* Level 1 (seat 2L0): count on or back on a number line of 11 numbers. it.from is gold; he taps each number
        he lands on, one hop at a time (it.by hops; minus counts back). Tapping the start again, or skipping a number, is a miss. */
       var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];
@@ -814,7 +826,8 @@
          A tapped word is highlighted ("tap the subject", "the words that need a capital"); it is struck out only when he is marking mistakes:
          it.mark 'fix', or, when it.mark is not given, an ask that says wrong or mistake (seat BLEND, from 3L3's note). */
       var faFix = it.mark ? it.mark === 'fix' : /wrong|mistake/i.test(it.say || '');
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.inline ? '<p class="fainl' + (faFix ? ' fix' : '') + '">' + it.cards.map(function (c, i) { return '<button class="fainw" data-fa="' + i + '">' + c + '</button>' + ((it.tail || [])[i] || ' '); }).join('') + '</p>'
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + (it.inline ? '<p class="fainl' + (faFix ? ' fix' : '') + '">' + it.cards.map(function (c, i) { var t = (it.tail || [])[i] || ' ', m = t.match(/^(\S*)(\s*)$/) || ['', '', t];   /* the word and its punctuation never part at a line break */
+          return '<span style="white-space:nowrap"><button class="fainw" data-fa="' + i + '">' + c + '</button>' + m[1] + '</span>' + (m[2] || ''); }).join('') + '</p>'
         : '<div class="fagrid">' + it.cards.map(function (c, i) { return '<button class="facard" data-fa="' + i + '">' + c + '</button>'; }).join('') + '</div>') +
         '<div style="text-align:right"><button class="trade" id="fak" style="font-size:22px;padding:12px 26px">Check</button></div>');
       $$('[data-fa]').forEach(function (b) { b.onclick = function () { var i = +b.dataset.fa; fa[i] = !fa[i]; b.classList.toggle('on', !!fa[i]); STAGE.tone([[fa[i] ? 640 : 420, .04, .06, 'sine']]); }; });
@@ -916,7 +929,8 @@
         '<div class="opbtns"><button class="pk" data-op="+">+ Add</button><button class="pk" data-op="-">− Take away</button></div><div id="w"></div>');
       $$('[data-op]').forEach(function (b) { b.onclick = function () {
         if ($('#w').innerHTML) return;
-        var useAlt = it.alt && b.dataset.op === it.alt, ok = b.dataset.op === it.op || useAlt; b.classList.add(ok ? 'pick' : 'nope');   /* it.alt: a second right sign (adding up to a missing part), shown as it.altEq */
+        var useAlt = it.alt && b.dataset.op === it.alt, ok = b.dataset.op === it.op || useAlt; b.classList.add(ok ? 'pick' : 'nope');
+        if (useAlt) { it.why = it.altWhy || it.b + ' + <b>' + it.n + '</b> = ' + it.a + '.'; if (it.pay) it.pay = it.altPay || it.b + ' + ' + it.n + ' = ' + it.a + '!'; }   /* he added up: show his sentence, not the − one (FIX3 note on L1-MATH-E) */   /* it.alt: a second right sign (adding up to a missing part), shown as it.altEq */
         if (!ok) { finish(false, b.dataset.op, b, it.whyOp || it.why); return; }
         STAGE.tone([[660, .06, .08, 'sine']]);
         $('#w').innerHTML = '<div class="num" style="text-align:center">' + (useAlt ? it.altEq : it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ?') + '</div><div id="w2"></div>';

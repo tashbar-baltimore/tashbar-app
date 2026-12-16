@@ -5,6 +5,7 @@ Lists, per lesson file, the things a script can find; a reviewer judges the rest
   2. a Word Study opening (hook) that mixes its examples and its point in one list instead of
      hook.pair + hook.point (the side-by-side layout, model: v2/app/g4-words/ws27.js).
 Grammar practice sentences that are MEANT to need a capital are skipped when the line says capital.
+Reads the lesson files of every maker (v2/app/g*-*, grammar) and the JSON lessons (writing, review-room).
 Usage: python3 docs/v2-all/program/focus.py [--md docs/v2-all/FOCUS.md]"""
 import re, glob, os, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -43,6 +44,25 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'v2/app/g*-*/*.js')) + glob.glob(os
     if 'WSU(' in s and re.search(r'hook:\s*\{', s) or '"hook"' in s:
         if 'WSU(' in s and not re.search(r'\bpair\s*:|"pair"\s*:', s):  # 'pair' alone matched 'repair'
             items.append('  - opening: examples and point in one list: use hook.pair + hook.point'); tot['opening'] += 1
+    if items: out.append(f'- **{rel}**\n' + '\n'.join(items))
+# the JSON lessons (writing, the reading Review Rooms): only the lines he reads, by key (not the pieces he taps or builds, not notes)
+import json
+READ = {'say', 'text', 'q', 'hint', 'showWhy', 'title', 'button', 'guide', 'why'}
+for f in sorted(glob.glob(os.path.join(ROOT, 'v2/app/writing/lessons/W-*.json')) + glob.glob(os.path.join(ROOT, 'review-room/lessons/T-*.json'))):
+    rel = os.path.relpath(f, ROOT); items = []
+    def walk(o, where):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in ('meta', 'NOTE', 'gates', 'notes', 'builderNotes'): continue
+                if k in READ and isinstance(v, str):
+                    t = re.sub(r'<[^>]+>', '', v).strip(); t = re.sub(r'\s*\([^()]*\)$', '', t)
+                    if ' ' in t and re.search(r'[.!?]$', t) and re.match(r'[a-z]', t):
+                        items.append(f'  - {where} {k}: small first letter: "{t[:90]}"'); tot['small letter'] += 1
+                else: walk(v, where)
+        elif isinstance(o, list):
+            for i, x in enumerate(o): walk(x, where if where else f'scene {i + 1}')
+    try: walk(json.load(open(f)), '')
+    except ValueError: continue
     if items: out.append(f'- **{rel}**\n' + '\n'.join(items))
 head = ['# Focus report (made by docs/v2-all/program/focus.py)', '',
         f'Sentences starting with a small letter: **{tot["small letter"]}**. Word Study openings to put side by side: **{tot["opening"]}**.',

@@ -1,0 +1,163 @@
+{
+ "batch": "L1-MATH-F (g1-math/coins, meas, shp, half, graph: Level 1 Math lessons 21-25)",
+ "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of the Level 1 math lessons; builds Grade 2-6 math)",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "how": "Read all five lessons line by line (every generator, teach card, big moment, oops, mixed and check set) and the engine's pay, dots and shade checks in stage/pv.js. Played to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails. Audit: every rule but the review. Looked at meas big, shp teach 3 and the decorations, half check, graph teach 1 at 1366; coins practice at 390.",
+ "lessons": {
+  "g1-math/coins": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of the Level 1 math lessons; builds Grade 2-6 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Needs work",
+   "ready": "Fix the two points, then ready",
+   "wrong_answers": [],
+   "answers_checked": "Every count (biggest first, running totals), pay amounts (any coins that sum, as the engine checks), more/same (ties broken by adding a penny; 2 nickels or a nickel and 5 pennies vs a dime = same), oops (10, 20, 25, 26 = 26¢) and mixed items are right.",
+   "missing": [
+    "(1) The answer is printed on the screen: 'How many cents is a dime?' shows the coin with its '10¢' tag (PV.coin always draws the value), so the question, twice in Level 1 practice and once in the check (one('p')), is read off, not known. Hide the tag in one() (e.g. drop the <span> from PV.coin's HTML there) or turn it round: 'Tap the dime' from three coins with no tags.",
+    "(2) At 390 the two handfuls in 'Which has more money?' stack top and bottom, but the choices say 'The left one' / 'The right one'. Name the handfuls (e.g. 'Shmuli's' / 'Eli's' as labels over each, and those words in the choices), so the ask fits both sizes."
+   ],
+   "change": "Fix 1 and 2. The 'same' item is always a dime against nickels (and pennies); one more shape (e.g. 2 dimes vs 4 nickels) keeps it from becoming a look-up."
+  },
+  "g1-math/meas": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of the Level 1 math lessons; builds Grade 2-6 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers_checked": "longest/shortest (3 different lengths, the extreme put at place k), diff (A - B, A always longer), units 3-10, the five ropes 4, 8, 6, 10, 7, oops (6 with gaps, 9 without) are right.",
+   "missing": [],
+   "change": "Optional: 'Which rope is the longest?' can be seen without counting, since the ropes are drawn to scale; fine at Level 1 (comparing lengths is the standard), but a 'how many cubes longer' follow-up after it would make every one count."
+  },
+  "g1-math/shp": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of the Level 1 math lessons; builds Grade 2-6 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 2,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work",
+   "ready": "Fix the wrong answer, then ready",
+   "wrong_answers": [
+    "Big moment decoration 2, 'make a square picture, 4 corners', and decoration 4, 'a rectangle sign': the dots check only counts corners, so a 3-by-2 rectangle (seen in the 1366 run) or any slanted 4-corner shape is marked right as 'a square picture'. teach2 just taught 'A square: 4 sides, all the same length'."
+   ],
+   "answers_checked": "name/find pools never offer a square as a wrong rectangle or the reverse; trace counts; dots for 3, 5, 6 corners; oops; mixed are right.",
+   "missing": [
+    "(1) Decoration 2 accepts a shape that is not a square (see wrong answers). Either check it (all 4 sides the same length, square corners: an it.sq flag in the dots kind) or ask only for corners: 'a picture frame, 4 corners'. Same for 'a rectangle sign' (needs square corners).",
+    "(2) Line edit: 'colour' -> 'color' (teach3 end line; the app spells it color). teach2's 'square corners' is a new phrase never shown: say 'corners like the corner of a page' or drop it.",
+    "(3) 'Tap exactly n dots, not three in a line': the dots task is first met in we4 with no teach card; add one card (or a line on teach1) showing that three dots in a line make one side."
+   ],
+   "change": "Fix 1 (must), 2 and 3."
+  },
+  "g1-math/half": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of the Level 1 math lessons; builds Grade 2-6 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 3,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready, with scores of 3 listed (check)",
+   "wrong_answers": [],
+   "answers_checked": "equal (one fair cut of three), shade counts, howMany 2/4, size (whole biggest, one half = two quarters, quarter smallest), the five cakes (cake 5: 4 - 1 = 3 quarters, a nice think) and oops are right.",
+   "missing": [],
+   "change": "Check 3: two of the three 'size' questions ('Which is the biggest?', 'Which is the smallest?') can be answered by looking at the shaded amounts. Better: show the three cakes unshaded and cut, and ask 'One half or one quarter: which piece is bigger?', or keep 'same as two quarters' and drop 'biggest'."
+  },
+  "g1-math/graph": {
+   "reviewer": "independent (seat 2L, session_01BjE2DdVDf7Ezn57MGSHEJY; built none of the Level 1 math lessons; builds Grade 2-6 math)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers_checked": "read, most/fewest (three different counts 1-9), more (biggest minus smallest or middle), total, build, D1 6/3/4, oops 8 - 5 = 3 are right.",
+   "missing": [],
+   "change": "Line edit (words 3): we2 Dovid 'Plums is the tallest.' -> 'Plums has the tallest column.' teach1 first card is an empty grid: fine."
+  }
+ }
+}

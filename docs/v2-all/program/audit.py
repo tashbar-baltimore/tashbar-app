@@ -11,6 +11,13 @@ R = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.j
 OUT = os.path.join(R, 'audit.json')
 old = json.load(open(OUT)) if os.path.exists(OUT) else {}
 aud = json.load(open(sys.argv[1]))
+# guard (2026-12-16: an empty run once set all 248 lessons to fail): a page the run saw no screens for keeps its old score
+_empty = [p for p, a in aud.items() if not a.get('words')]
+if _empty:
+    print('audit.py: skipped %d page(s) with no screens in the run (kept their old score): %s' % (len(_empty), ', '.join(_empty[:10])))
+    aud = {p: a for p, a in aud.items() if a.get('words')}
+if not aud:
+    sys.exit('audit.py: the run file has no screens at all; nothing written. Run the test with STDAUDIT set first.')
 
 def grade(page):
     m = re.match(r'g(\d)-', page) or re.match(r'grammar/g(\d)-', page)
@@ -28,6 +35,7 @@ for f, d in _rev_files():
     items = d['lessons'].items() if isinstance(d.get('lessons'), dict) else [(d.get('id', ''), d)]
     for k, v in items:
         sc = [x for x in (v.get('scores') or {}).values() if isinstance(x, (int, float))]
+        if k.startswith('g2-math/'): k = k[8:]   # Level 2 math pages are named bare (add1): one key, so the newest review wins
         REV[k] = {'file': os.path.relpath(f, REPO), 'low': min(sc) if sc else None, 'ready': v.get('ready', '')}
 def review_of(page):
     keys = [page, page.replace('/', '-'), 'g2-' + page, page.split('/')[-1] if page.startswith('g2-math') else None]

@@ -1,6 +1,6 @@
 # FIX3 HANDOFF (rule 14 everywhere: his eye goes to the point)
 
-Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
+Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC. **DONE 2026-12-16 20:10 UTC** (all three batches passed, notes fixed); the session moved to 3L2.
 
 ## Done (all pushed to claude/v2-all)
 1. **Word Study openings, Levels 4-5** (g4-words ws1-26, ws28; g5-words ws1-28; 55 units): `hook.pair` (two example sentences,
@@ -36,14 +36,26 @@ Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
    Other folders (k-numbers, k-shapes, kodesh, writing, math): the 28 flags there are comments, spoken chant halves and sentence
    pieces; nothing to fix.
 12. FIX1-C: 3L claimed it a moment before me; my read is a note on its row (not a review).
+13. **Grammar teach screens (maker):** gr-unit.js puts every teach end line in a 'The point' box; opt-in `vs` (a compared sentence
+   side by side) on the 7 screens that compare two whole sentences (g3-1 x2, g3-2, g3-4, g3-5 x2, g4-6). FIX3-B Pass (2L0); its note (gap before a mark) fixed.
+14. **Math worked examples (FIX3-C, not yet asked: one batch at a time):** the end line of every `worked()` (45 files with a local copy,
+   geo1's variant, and `G4.worked` in g4-math/g4.js, which Level 5 uses) now shows in its own box under the steps (`.hpoint`, no label:
+   the end is often the answer, "70 × 4 = 280."). 20 OK, 0 fails (pv3, geo1, add1, times5, est2, pv5c, div6b). FIX3-C Pass (3G); its note (Next below a tall screen) fixed: Next scrolls into view.
+   focus.py now also reads the writing and Review Room JSON lessons (only the lines he reads, by key): 0 there.
+   FOCUS.md now: 2 flags: g1-words ws8c line 37 (1L0's new Unit 8c, an hour old: theirs to fix; 'k and s at the end of six'),
+   and the old false flag in g3 est2.
+   Seen: g5 div6b teach 1 at 390, the title 'Guess, times, take away, bring down.' wraps with its highlight touching the line above (STAGE.say, not mine; BLEND).
 
 ## Owners told (only these parts of their files changed)
 - 1L2 (g4-words, g5-words): `hook:` blocks and capitals. 1L / FIX1 (g2-words ws1-15): `hook` and capitals.
 - 3L (grammar g2-*): hook pair/point, capitals. 3L2 / 3L3: capitals only (g3-2, g3-13, g3-15, g4-12).
 - 2L (g2-g5 math): 7 openings, home lines, eq6, times0. 2L0 (g1-math): home lines. BLEND (stage): `PV.pair` added, nothing else.
+- 3L / 3L2 / 3L3 (grammar maker `gr-unit.js`): teach end line in a 'The point' box; opt-in `vs` (FIX3-B), used in g3-1, g3-2, g3-4, g3-5, g4-6.
+- 2L (math): every `worked()` copy and `G4.worked` end in a `.hpoint` box (FIX3-C). BLEND: `.hpc img` contain (pv.css).
+- Reviews done for others: SW-4-FIX (Pass), L1-MATH-E-FIX (Pass), GRAM-G2-C (Pass, MISTAKES 58-59); FIX1-C read as a note (3L reviewed it).
 
 ## Next (exact)
-1. FIX3-A: Pass (3L); its 2 must-fix and 3 small notes fixed and played (10 OK, 0 fails). Reviewed SW-4-FIX (Pass). Next: the next unreviewed batch in the queue (never my own), else item 3.
+1. FIX3-A: Pass (3L); its 2 must-fix and 3 small notes fixed and played (10 OK, 0 fails). Reviewed SW-4-FIX (Pass). Next: FIX3-B waits for review; meanwhile review the next unreviewed batch (never my own); then math teach screens that compare (`worked()` with two models) if any.
 2. While FIX3-A waits: item 3 below.
 3. Reading (Review Rooms, `review-room/lessons/T-*.json`, keeper session_01XZmJ1bT8T33afRojZfnMYx): rule 14 not checked by any script
    yet; extend focus.py to read the JSON lessons, then fix with the keeper.

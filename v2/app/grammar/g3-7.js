@@ -22,7 +22,7 @@ GRU({
     lines: ['<b>Zeidy tied the lights to the tree.</b>', 'Who is this sentence about?', 'That part has a name: the subject.'] },
   hookb: P('Who is the sentence about?', sh('Zeidy tied the lights to the tree.'), ['the lights', 'the tree', 'Zeidy'], 2, 'Who tied the lights? Zeidy. The sentence is about him.', { pay: 'You found it!' }),
   warm: [
-    P('Sentence or fragment?', sh('Ran down the path.'), ['a whole sentence', 'a fragment', 'a question'], 1, 'Who ran? It does not say. A fragment.'),
+    P('What is it?', sh('Ran down the path.'), ['a whole sentence', 'a fragment', 'a question'], 1, 'Who ran? It does not say. A fragment.'),
     So('Sort the parts.', MS, [['the donkey', 0], ['wore a hat', 1], ['Abba', 0], ['ran to the farm', 1]], 'Who or what: <b>the donkey, Abba</b>. What happened: <b>wore a hat, ran to the farm</b>.')
   ],
   teach: [
@@ -48,7 +48,7 @@ GRU({
     P(WS, sh('Eli clapped for Shmuli.'), ['Shmuli', 'clapped', 'Eli'], 2, 'Who clapped? <b>Eli</b>. Shmuli is who he clapped for.'),
     P(WS, sh('The lantern glowed in the barn.'), ['glowed in the barn', 'the lantern', 'the barn'], 1, 'What glowed? <b>The lantern</b>. The barn is where.'),
     P(WS, sh('Is the donkey happy?'), ['happy', 'is the donkey', 'the donkey'], 2, 'Tell it: The donkey is happy. The subject is <b>the donkey</b>.'),
-    W('Which is the subject? Who\'s right?', sh('Hop ate the corn.'), ['Naftali', 'Hop. He did the eating.'], ['Chaim', 'The corn. It is in the sentence.'], 0, 'Who ate? <b>Hop</b>. The corn is what he ate.'),
+    W('Which is the subject? Who\'s right?', sh('Hop ate the corn.'), ['Naftali', 'Hop. He did the eating.'], ['Chaim', 'The corn. It is in the sentence.'], 0, 'Who ate? <b>Hop</b>. The corn is what he ate.', { c: ['Avi', 'Ate. It tells what happened.'] }),
     P(WS, sh('The jam jars sat on the table.'), ['the table', 'the jam jars', 'sat on the table'], 1, 'What sat? <b>The jam jars</b>. The table is where.')
   ],
   L2: [
@@ -82,20 +82,20 @@ GRU({
     fix: T('The baby goat drank milk.', ['The', 'baby', 'goat'], 'Fix it. Tap every word of the subject.', 'Who drank? <b>The baby goat</b>.') },
   mixed: [
     P('Which end mark fits?', '<p class="spsent">Eli shouts in fear:<br><b>Watch out for the donkey</b></p>', ['.', '?', '!'], 2, 'He shouts in fear. A strong command: an exclamation mark.'),
-    P('Command or exclamation?', sh('How warm the hay is!'), ['a command', 'an exclamation', 'a question'], 1, 'It tells no one to do anything. It shows feeling.'),
+    P('What is it?', sh('How warm is the hay?'), ['a command', 'an exclamation', 'a question'], 2, 'The word <b>is</b> comes before <b>the hay</b>, and it ends with a question mark: a question.'),
     P('Which question matches?', sh('The goats are hungry.'), ['Are the goats hungry?', 'The goats are hungry?', 'Hungry are the goats?'], 0, 'Move <b>are</b> to the front: <b>Are the goats hungry?</b>')
   ],
   check: [
     P(WS, sh('The red barn stood on a hill.'), ['a hill', 'stood on a hill', 'the red barn'], 2, 'What stood? <b>The red barn</b>.'),
     P(WS, sh('Abba carried the basket to Zeidy.'), ['Abba', 'Zeidy', 'the basket'], 0, 'Who carried it? <b>Abba</b>. Zeidy is who got it.'),
     T('The tired donkey lay down.', ['The', 'tired', 'donkey'], TS, 'Who lay down? <b>The tired donkey</b>.'),
-    W('Which is the subject? Who\'s right?', sh('Eli fed the goat.'), ['Dovid', 'The goat. Eli gave it food.'], ['Avi', 'Eli. He did the feeding.'], 1, 'Who fed? <b>Eli</b>. The goat is what he fed.'),
+    W('Which is the subject? Who\'s right?', sh('Eli fed the goat.'), ['Dovid', 'The goat. Eli gave it food.'], ['Avi', 'Eli. He did the feeding.'], 1, 'Who fed? <b>Eli</b>. The goat is what he fed.', { c: ['Chaim', 'Fed. It is the action.'] }),
     T('Is the corn ready?', ['the', 'corn'], TS, 'Tell it: The corn is ready. The subject is <b>the corn</b>.'),
     B('The mother goat smiled.', 'Who smiled? Build it.', 'Who smiled? <b>The mother goat</b>.', ['table'], { show: sh('___ smiled.') }),
     P(WS, sh('The big moon rose over the farm.'), ['the farm', 'the big moon', 'rose over the farm'], 1, 'What rose? <b>The big moon</b>.'),
     T('Zeidy and Abba sang a song.', ['Zeidy', 'and', 'Abba'], TS, 'Who sang? <b>Zeidy and Abba</b>.'),
-    P('Which subject makes sense?', sh('___ barked at the goats.'), ['The dog', 'The jam', 'The lantern'], 0, '<b>The dog</b> barked. Only a dog can bark.'),
-    W('Which is the subject? Who\'s right?', sh('The lights hung on the tree.'), ['Naftali', 'The tree. The lights are on it.'], ['Chaim', 'The lights. They hung there.'], 1, 'What hung? <b>The lights</b>. The tree is where.'),
+    P('Which subject makes sense?', sh('___ gave off a warm light.'), ['The dog', 'The jam', 'The lantern'], 2, '<b>The lantern</b> gave light. A dog and jam cannot glow.'),
+    W('Which is the subject? Who\'s right?', sh('The lights hung on the tree.'), ['Naftali', 'The tree. The lights are on it.'], ['Chaim', 'The lights. They hung there.'], 1, 'What hung? <b>The lights</b>. The tree is where.', { c: ['Avi', 'Hung. It tells what they did.'] }),
     P(WS, sh('Shmuli showed the baby goat to Eli.'), ['the baby goat', 'Eli', 'Shmuli'], 2, 'Who showed it? <b>Shmuli</b>. Eli is who saw it.'),
     T('Is the little goat sleepy?', ['the', 'little', 'goat'], TS, 'Tell it: The little goat is sleepy. The subject is <b>the little goat</b>.')
   ],

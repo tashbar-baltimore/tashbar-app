@@ -53,7 +53,7 @@ GRU({
     P(MW, sh('The soft warm hay smelled sweet.'), ['soft', 'hay', 'warm'], 1, 'The thing itself is <b>hay</b>. Soft and warm tell about it.'),
     P(MW, sh('The noisy red rooster crowed.'), ['rooster', 'noisy', 'red'], 0, 'The thing itself is the <b>rooster</b>. Noisy and red tell about it.'),
     P(MW, sh('The friendly old farmer waved.'), ['friendly', 'old', 'farmer'], 2, 'The person is the <b>farmer</b>. Friendly and old tell about him.'),
-    W('Which is the main word? Who\'s right?', sh('The shiny red lantern swung.'), ['Naftali', 'Lantern. It is the thing.'], ['Chaim', 'Shiny. It tells how it looks.'], 0, 'The thing itself is the <b>lantern</b>. Shiny and red tell about it.'),
+    W('Which is the main word? Who\'s right?', sh('The shiny red lantern swung.'), ['Naftali', 'Lantern. It is the thing.'], ['Chaim', 'Shiny. It tells how it looks.'], 0, 'The thing itself is the <b>lantern</b>. Shiny and red tell about it.', { c: ['Avi', 'Swung. It tells what it did.'] }),
     P(MW, sh('The beautiful round challah sat there.'), ['round', 'challah', 'beautiful'], 1, 'The thing is the <b>challah</b>. Beautiful and round tell about it.'),
     P(MW, sh('My biggest brother laughed.'), ['brother', 'biggest', 'my'], 0, 'The person is my <b>brother</b>. Biggest tells about him.')
   ],
@@ -88,7 +88,7 @@ GRU({
     P(MW, sh('The fat brown hen sat still.'), ['fat', 'brown', 'hen'], 2, 'The thing itself is the <b>hen</b>. Fat and brown tell about it.'),
     T('Zeidy and the boys sang loudly.', ['Zeidy', 'and', 'the', 'boys'], TW, 'Who sang? <b>Zeidy and the boys</b>.'),
     B('Abba and Shmuli waved.', 'Both of them waved. Build it.', 'Join them with and: <b>Abba and Shmuli waved.</b>', ['or'], { show: sh('Abba waved. Shmuli waved.') }),
-    W('Which is the main word? Who\'s right?', sh('The tall green corn swayed.'), ['Dovid', 'Corn. It is the thing.'], ['Avi', 'Tall. It tells how big it is.'], 0, 'The thing itself is the <b>corn</b>. Tall and green tell about it.'),
+    W('Which is the main word? Who\'s right?', sh('The tall green corn swayed.'), ['Dovid', 'Corn. It is the thing.'], ['Avi', 'Tall. It tells how big it is.'], 0, 'The thing itself is the <b>corn</b>. Tall and green tell about it.', { c: ['Chaim', 'Swayed. It tells what it did.'] }),
     P('Which is the whole subject?', sh('A sleepy little goat yawned.'), ['a little goat', 'a sleepy little goat yawned', 'a sleepy little goat'], 2, 'Every word that tells who: <b>a sleepy little goat</b>.'),
     P(MW, sh('The bright full moon rose.'), ['moon', 'full', 'bright'], 0, 'The thing itself is the <b>moon</b>. Bright and full tell about it.'),
     T('Zeidy and his friend smiled.', ['Zeidy', 'and', 'his', 'friend'], TW, 'Who smiled? <b>Zeidy and his friend</b>.'),

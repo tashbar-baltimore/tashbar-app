@@ -56,7 +56,7 @@ GRU({
     P(WK, sh('Up the big green hill.'), K3, 2, 'Who? What happened? It does not say. A fragment.'),
     P(WK, sh('Shmuli woke up, and Dov woke up too.'), K3, 1, 'Shmuli woke up. Dov woke up too. Each has its own subject and predicate: two sentences joined.'),
     P(WK, sh('The sun rose and lit the houses.'), K3, 0, 'One subject part, the sun. One predicate part. Simple.'),
-    W('Simple or not? Who\'s right?', sh('Eli slept and snored.'), ['Naftali', 'Simple. Eli did two things in one part.'], ['Chaim', 'Not simple. It has the word and, so it is two.'], 0, 'One subject part, Eli. One predicate part, slept and snored. Simple.'),
+    W('Simple or not? Who\'s right?', sh('Eli slept and snored.'), ['Naftali', 'Simple. Eli did two things in one part.'], ['Chaim', 'Not simple. It has the word and, so it is two.'], 0, 'One subject part, Eli. One predicate part, slept and snored. Simple.', { c: ['Avi', 'Not simple. It is a fragment.'] }),
     P(WK, sh('Hop and the turtle watched us.'), K3, 0, 'One subject part, Hop and the turtle. Simple.')
   ],
   L3: [
@@ -91,7 +91,7 @@ GRU({
     So('Sort the parts.', MS, [['Dov and I', 0], ['woke up early', 1], ['the turtle', 0], ['sat and waited', 1]], 'Subject parts: <b>Dov and I, the turtle</b>.'),
     P(WK, sh('Eli slept, and Dov read a book.'), K3, 1, 'Eli slept. Dov read a book. Each has its own subject and predicate: two sentences joined.'),
     B('Dov and Eli ate cupcakes.', 'Join them into one simple sentence. Build it.', 'Two names, one subject part: <b>Dov and Eli ate cupcakes.</b>', ['ate'], { show: sh('Dov ate cupcakes. Eli ate cupcakes.') }),
-    W('Simple or not? Who\'s right?', sh('Hop hopped and hid.'), ['Dovid', 'Not simple. Hop did two things, hopped and hid.'], ['Avi', 'Simple. One subject part, one predicate part.'], 1, 'One Hop, one predicate part with two actions. Simple.'),
+    W('Simple or not? Who\'s right?', sh('Hop hopped and hid.'), ['Dovid', 'Not simple. Hop did two things, hopped and hid.'], ['Avi', 'Simple. One subject part, one predicate part.'], 1, 'One Hop, one predicate part with two actions. Simple.', { c: ['Chaim', 'Not simple. It needs a comma before and.'] }),
     T('The lantern and the flashlight glowed.', ['lantern', 'and', 'flashlight', 'The', 'the'], TS, 'What glowed? <b>The lantern and the flashlight</b>.'),
     P(WK, sh('The sun rose over the houses.'), K3, 0, 'One subject part, one predicate part. Simple.'),
     B('Shmuli sat up and looked out.', 'Join them into one simple sentence. Build it.', 'One Shmuli, two actions: <b>Shmuli sat up and looked out.</b>', ['Shmuli'], { show: sh('Shmuli sat up. Shmuli looked out.') }),

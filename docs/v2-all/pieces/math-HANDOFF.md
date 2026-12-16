@@ -7,6 +7,10 @@ Seat 2L: session_01BjE2DdVDf7Ezn57MGSHEJY since 2026-12-16 15:25 UTC (took the o
 - DONE: its "lowest 3" notes: new shared helpers `G4.tens3` (right number at random the smallest, middle or biggest of three a place apart) and `G4.near3` (q and two neighbours) in `v2/app/g4-math/g4.js`; used in pv6a worth/zeros, mul6 row2/est, div6a fit; ord6 first() draws 4 shapes (×, +, −, ÷ first); div6a off() is just right 1 time in 3; div6b oops why ends 'Check: 25 × 40 = 1,000.' 10 OK, 0 fails.
 - BUILDING batch 7 (MATH-G7): g5-math expr6 (MATH.OPS.L06.07) and eq6 (MATH.OPS.L06.08; the program row's plan said word6.html, the lesson is eq6, as this HANDOFF had decided). Both in `v2/tests/g2-math-pv.js` LESSONS (product 5).
 
+## MATH-G8 fixed, MATH-G8-FIX asked (2026-12-16). When it passes: set fact1/fact2 status reviewed in program.json, add to board.json and the all page, mk.py, dispatch v2-board, CHANGES line; then build Level 6 batch 1.
+
+## Level 6 plan written (2026-12-16): see math.md 'Level 6 Math plan'; program.json grade 6 rows coded and planned. When MATH-G8 passes, close it out, then build Level 6 batch 1 (exp7, prop7, gcf7, int7a, int7b) in v2/app/g6-math/, tests in a new v2/tests/g6-math-pv.js entry list (copy the g5 list form).
+
 ## Exact next step (session_01BjE2DdVDf7Ezn57MGSHEJY)
 Done: MATH-G7 passed (all nine Pass 4); statuses, board, all page, CHANGES lines pushed; panel rebuild dispatched. Rule 12 (no counted 2-choice question) fixed in math Levels 2-5 (32 items, 26 lessons; list in `docs/v2-all/FIX2.md`, Math; helpers `PV.oe`, `PV.oeAll` in pv.js); 0 fails at 1366 and 390. Reviewed WS-G45-FIX g5 ws16-20 (`reviews/g5-words-fix-2l.json`, all Pass).
 1. FIX2-MATH waits for re-review (REV3 took it; the row also asks a re-score of add1, whose big2 fix (bdb32540) was never re-reviewed, so the audit still shows its old score 1). Also reviewed WS-G1-D (`reviews/g1-words-d-2l.json`, Pass). Runtime check: no generator in g2-g5 math makes a 2-choice pick. Never review it yourself. When it comes back, fix every point; when it passes, nothing else to set (the lessons were already reviewed).
