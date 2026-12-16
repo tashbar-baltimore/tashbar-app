@@ -47,7 +47,7 @@ GRU({
     P(WN, sh('Dov ran fast.'), ['ran', 'fast', 'Dov'], 2, '<b>Dov</b> is a person. A name is a noun.'),
     P(WN, sh('The quilt looked cozy.'), ['looked', 'quilt', 'cozy'], 1, 'The quilt: yes! <b>quilt</b> is a thing.'),
     P(WN, sh('We slowly walked to the house.'), ['slowly', 'house', 'walked'], 1, 'The house: yes! <b>house</b> is a place.'),
-    W('Is ran a noun? Who\'s right?', sh('Hop ran away.'), ['Naftali', 'Yes. It tells what Hop did.'], ['Chaim', 'No. The ran makes no sense.'], 1, 'The ran? No. Ran tells what Hop did. <b>Hop</b> is the noun.'),
+    W('Is ran a noun? Who\'s right?', sh('Hop ran away.'), ['Naftali', 'Yes. It tells what Hop did.'], ['Chaim', 'No. The ran makes no sense.'], 1, 'The ran? No. Ran tells what Hop did. <b>Hop</b> is the noun.', { c: ['Avi', 'Yes. It comes right after Hop.'] }),
     P(WN, sh('A bird sang sweetly.'), ['bird', 'sweetly', 'sang'], 0, 'A bird: yes! <b>bird</b> is an animal.')
   ],
   L2: [
@@ -88,7 +88,7 @@ GRU({
     P(WN, sh('The lantern flickered.'), ['flickered', 'lantern', 'the'], 1, 'The lantern: yes! <b>lantern</b> is a thing.'),
     T('Eli fed the turtle.', ['Eli', 'turtle'], TN, 'Nouns: <b>Eli, turtle</b>.'),
     So('Sort the nouns.', K4, [['Dov', 0], ['hill', 1], ['firefly', 2], ['flashlight', 3]], 'Dov is a person, a hill a place, a firefly an animal, a flashlight a thing.'),
-    W('Is soft a noun? Who\'s right?', sh('The quilt was soft.'), ['Dovid', 'Yes. It is in the predicate part.'], ['Avi', 'No. The soft makes no sense.'], 1, 'Soft tells what the quilt is like. <b>Quilt</b> is the noun.'),
+    W('Is soft a noun? Who\'s right?', sh('The quilt was soft.'), ['Dovid', 'Yes. It is in the predicate part.'], ['Avi', 'No. The soft makes no sense.'], 1, 'Soft tells what the quilt is like. <b>Quilt</b> is the noun.', { c: ['Chaim', 'Yes. It names how the quilt feels.'] }),
     T('Shmuli put the cupcakes in a box.', ['Shmuli', 'cupcakes', 'box'], TN, 'Nouns: <b>Shmuli, cupcakes, box</b>.'),
     P(WN, sh('Dov laughed loudly.'), ['loudly', 'laughed', 'Dov'], 2, '<b>Dov</b> is a person. A name is a noun.'),
     T('The boys watched the moon.', ['boys', 'moon'], TN, 'Nouns: <b>boys, moon</b>.'),

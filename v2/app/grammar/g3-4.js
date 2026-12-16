@@ -18,7 +18,7 @@ GRU({
   photos: [['/pics/g1-cake-p2.webp', 'Shmuli stirs the batter while Abba slides a pan into the oven'], ['/pics/g1-cake-p4.webp', 'Hop leaps toward the cake as Shmuli and Abba look on'], ['/pics/g1-cake-p6.webp', 'Shmuli throws up his arms at the flat cake while Abba laughs']],
   hook: { label: 'Catch Hop!', title: 'Do it <em>now</em>!',
     pic: '/pics/g1-cake-p4.webp', alt: 'Hop leaps through the air toward the cake as Shmuli and Abba look on',
-    pair: [{ text: '<b>Hop jumps.</b>' }, { text: '<b>Catch Hop.</b>' }], point: 'Hop jumps. tells what Hop does. Catch Hop. tells you to do something: a command.',
+    pair: [{ text: '<b>Hop jumps.</b>' }, { text: '<b>Catch Hop.</b>' }], point: 'Sentence 1 tells what Hop does: a statement. Sentence 2 tells you to do something: a command.',
     lines: ['Abba calls out: <b>Catch Hop.</b>', 'Who should catch him? <b>You!</b>', 'Today: commands.'] },
   hookb: P('What does this line do?', sh('Catch Hop.'), ['It tells someone to do something.', 'It asks a question.', 'It tells us what Hop did in the bakery.'], 0, '<b>Catch Hop.</b> tells someone to do something. It is a command.', { pay: 'You got it!' }),
   warm: [
@@ -40,24 +40,24 @@ GRU({
     P('What kind of sentence is it?', sh('Close the oven door.'), K3, 2, 'It tells someone to do something. It is a command.', { hint: 'Does it tell someone to do something?' }),
     W('Who is the subject? Who\'s right?', sh('Please wipe the table.'), ['Chaim', 'There is no subject. It is a fragment.'], ['Dovid', 'The subject is you. It is hidden.'], 1, 'Who should wipe the table? <b>You</b>. The subject is hidden. It is a command.', { hint: 'Who should do it?', pay: 'Dovid is right!' }),
     B('Please hold the bowl.', PO, 'Please, then the action: <b>Please hold the bowl.</b>', ['held'], { show: tell('Ask Eli to hold the bowl. Start with please.'), hint: 'Start with please.' }),
-    P('Command or fragment?', sh('Washed the bowls.'), CF, 1, 'It already happened, and it does not say who. A fragment. A command says <b>Wash the bowls.</b>', { hint: 'Does it tell you to do it now?' })
+    P('What is it?', sh('Washed the bowls.'), CF, 1, 'It already happened, and it does not say who. A fragment. A command says <b>Wash the bowls.</b>', { hint: 'Does it tell you to do it now?' })
   ],
-  levels: ['Level 1: tell or command?', 'Level 2: command or fragment?', 'Level 3: write the command'],
+  levels: ['Level 1: tell or command?', 'Level 2: what is it?', 'Level 3: write the command'],
   L1: [
     So('Sort: statement or command?', SC, [['Please sit down.', 1], ['Abba told Eli to sit down.', 0], ['Open the window.', 1], ['The window is open.', 0]], '<b>Abba told Eli to sit down.</b> tells what Abba did. It is a statement.'),
     So('Sort: statement or command?', SC, [['Stir the batter.', 1], ['Shmuli stirs the batter.', 0], ['Pass the sugar.', 1], ['Abba passed the sugar.', 0]], 'Commands: <b>Stir the batter. Pass the sugar.</b>'),
     P('What kind of sentence is it?', sh('Can you open the door'), K3, 1, 'It asks if you can. It is a question.'),
     P('What kind of sentence is it?', sh('Place the cake on the shelf.'), K3, 2, 'It tells someone to do something. It is a command.'),
     P('What kind of sentence is it?', sh('Hop sat on the shelf.'), K3, 0, 'It tells what Hop did. It is a statement.'),
-    W('What kind is it? Who\'s right?', sh('Shmuli will wash the pan.'), ['Avi', 'A command. It has an action word in it: wash.'], ['Naftali', 'A statement. It tells what Shmuli will do.'], 1, 'It tells what Shmuli will do. It is a statement. A command would be <b>Wash the pan.</b>')
+    W('What kind is it? Who\'s right?', sh('Shmuli will wash the pan.'), ['Avi', 'A command. It has an action word in it: wash.'], ['Naftali', 'A statement. It tells what Shmuli will do.'], 1, 'It tells what Shmuli will do. It is a statement. A command would be <b>Wash the pan.</b>', { c: ['Dovid', 'A fragment. It has no subject.'] })
   ],
   L2: [
-    P('Command or fragment?', sh('Lick the spoon.'), CF, 0, 'It tells you to do it now. It is a command.'),
-    P('Command or fragment?', sh('Dropped the eggs.'), CF, 1, 'It already happened, and it does not say who. A fragment.'),
-    P('Command or fragment?', sh('Sweep the floor.'), CF, 0, 'It tells you to do it now. It is a command.'),
-    P('Command or fragment?', sh('Mixed in the flour.'), CF, 1, 'It already happened, and it does not say who. A fragment.'),
+    P('What is it?', sh('Lick the spoon.'), CF, 0, 'It tells you to do it now. It is a command.'),
+    P('What is it?', sh('Dropped the eggs.'), CF, 1, 'It already happened, and it does not say who. A fragment.'),
+    P('What is it?', sh('Can you sweep the floor?'), CF, 2, 'It asks you something. It ends with a question mark. A question.'),
+    P('What is it?', sh('Mixed in the flour.'), CF, 1, 'It already happened, and it does not say who. A fragment.'),
     So('Sort: command or fragment?', CF2, [['Wash your hands.', 0], ['Washed his hands.', 1], ['Bring the plates.', 0], ['Brought the plates.', 1]], 'Commands: <b>Wash your hands. Bring the plates.</b>'),
-    W('Who is the subject? Who\'s right?', sh('Turn off the mixer.'), ['Dovid', 'The subject is you. It is hidden.'], ['Chaim', 'The subject is the mixer. It gets turned off.'], 0, 'Who should turn it off? <b>You</b>. The mixer is what you turn off.')
+    W('Who is the subject? Who\'s right?', sh('Turn off the mixer.'), ['Dovid', 'The subject is you. It is hidden.'], ['Chaim', 'The subject is the mixer. It gets turned off.'], 0, 'Who should turn it off? <b>You</b>. The mixer is what you turn off.', { c: ['Avi', 'There is no subject. It is a fragment.'] })
   ],
   L3: [
     B('Hold the bowl.', BC, 'The action first: <b>Hold the bowl.</b>', ['held'], { show: tell('Tell Eli to hold the bowl.') }),
@@ -89,13 +89,13 @@ GRU({
     So('Sort: statement or command?', SC, [['Close the door.', 1], ['Eli closed the door.', 0], ['Please sit here.', 1], ['Zeidy sat here.', 0]], 'Commands: <b>Close the door. Please sit here.</b>'),
     P('What kind of sentence is it?', sh('Hand me the spoon.'), K3, 2, 'It tells someone to do something. It is a command.'),
     P('What kind of sentence is it?', sh('Will you hand me the spoon'), K3, 1, 'It asks if you will. It is a question.'),
-    P('Command or fragment?', sh('Spilled the milk.'), CF, 1, 'It already happened, and it does not say who. A fragment.'),
-    P('Command or fragment?', sh('Pour the milk.'), CF, 0, 'It tells you to do it now. It is a command.'),
-    W('Who is the subject? Who\'s right?', sh('Please feed Hop.'), ['Avi', 'The subject is Hop, the bunny who eats.'], ['Naftali', 'The subject is you. It is hidden.'], 1, 'Who should feed Hop? <b>You</b>. Hop is the one you feed.'),
+    P('What is it?', sh('Spilled the milk.'), CF, 1, 'It already happened, and it does not say who. A fragment.'),
+    P('What is it?', sh('Pour the milk.'), CF, 0, 'It tells you to do it now. It is a command.'),
+    W('Who is the subject? Who\'s right?', sh('Please feed Hop.'), ['Avi', 'The subject is Hop, the bunny who eats.'], ['Naftali', 'The subject is you. It is hidden.'], 1, 'Who should feed Hop? <b>You</b>. Hop is the one you feed.', { c: ['Chaim', 'There is no subject. It is a fragment.'] }),
     B('Rinse the cups.', BC, 'The action first: <b>Rinse the cups.</b>', ['rinsed'], { show: tell('Tell Eli to rinse the cups.') }),
     B('Please open the box.', PO, 'Please, then the action: <b>Please open the box.</b>', ['opened'], { show: tell('Ask Abba to open the box. Start with please.') }),
     So('Sort: command or fragment?', CF2, [['Taste the frosting.', 0], ['Tasted the frosting.', 1], ['Fill the pan.', 0], ['Licked the plate.', 1]], 'Commands: <b>Taste the frosting. Fill the pan.</b>'),
-    P('Command or fragment?', sh('Brushed off the flour.'), CF, 1, 'It already happened, and it does not say who. A fragment.'),
+    P('What is it?', sh('Did Hop brush off the flour?'), CF, 2, 'It asks. It ends with a question mark. A question.'),
     B('Get the eggs.', BC, 'The action first: <b>Get the eggs.</b>', ['got'], { show: tell('Tell Eli to get the eggs.') }),
     P('What kind of sentence is it?', sh('Abba told Eli to get the eggs.'), K3, 0, 'It tells what Abba did. It is a statement.')
   ],

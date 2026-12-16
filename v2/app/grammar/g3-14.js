@@ -52,7 +52,7 @@ GRU({
   L2: [
     P('Where does the comma go?', sh('The tent was small but everyone fit.'), ['after small', 'after but', 'after everyone'], 0, 'Before the joining word: <b>The tent was small, but everyone fit.</b>'),
     P('Where does the comma go?', sh('We can sleep now or we can talk.'), ['after or', 'after now', 'after can'], 1, 'Before the joining word: <b>We can sleep now, or we can talk.</b>'),
-    W('Where does the comma go? Who\'s right?', sh('Dov packed snacks and Eli packed a quilt.'), ['Naftali', 'After and. It goes after the joining word.'], ['Chaim', 'After snacks. It goes before and.'], 1, 'Before the joining word: <b>Dov packed snacks, and Eli packed a quilt.</b>'),
+    W('Where does the comma go? Who\'s right?', sh('Dov packed snacks and Eli packed a quilt.'), ['Naftali', 'After and. It goes after the joining word.'], ['Chaim', 'After snacks. It goes before and.'], 1, 'Before the joining word: <b>Dov packed snacks, and Eli packed a quilt.</b>', { c: ['Avi', 'After Eli. It goes after the second name.'] }),
     P('Where does the comma go?', sh('The birds sang and the sun came up.'), ['after birds', 'after and', 'after sang'], 2, 'Before the joining word: <b>The birds sang, and the sun came up.</b>'),
     P('Which one is written right?', '', ['Abba smiled, and waved.', 'Abba smiled and waved.', 'Abba, smiled and waved.'], 1, 'One subject part, two actions: no comma. <b>Abba smiled and waved.</b>'),
     P('Which one is written right?', '', ['Eli slept and, Dov read.', 'Eli slept and Dov, read.', 'Eli slept, and Dov read.'], 2, 'Two whole sentences: a comma before and. <b>Eli slept, and Dov read.</b>')
@@ -89,7 +89,7 @@ GRU({
     P('Where does the comma go?', sh('The night was cold but the tent was warm.'), ['after but', 'after cold', 'after tent'], 1, 'Before the joining word: <b>The night was cold, but the tent was warm.</b>'),
     B('Abba called, and we ran inside.', 'Build it. Put the comma in.', 'Two whole sentences: a comma before and.', [], { show: sh('Abba called and we ran inside.') }),
     B('Dov and Eli shook hands.', 'Build it. Does it need a comma?', 'One subject part: no comma.', [','], { show: sh('Dov and Eli shook hands.') }),
-    W('Does it need a comma? Who\'s right?', sh('We can sing or we can read.'), ['Dovid', 'Yes. Each side is a whole sentence.'], ['Avi', 'No. Or never takes a comma before it.'], 0, 'We can sing. We can read. A comma before or.'),
+    W('Does it need a comma? Who\'s right?', sh('We can sing or we can read.'), ['Dovid', 'Yes. Each side is a whole sentence.'], ['Avi', 'No. Or never takes a comma before it.'], 0, 'We can sing. We can read. A comma before or.', { c: ['Chaim', 'No. It is one short sentence.'] }),
     P('Which one is written right?', '', ['Hop ate a crumb and, slept.', 'Hop ate a crumb, and slept.', 'Hop ate a crumb and slept.'], 2, 'One subject part: no comma. <b>Hop ate a crumb and slept.</b>'),
     P(NQ, sh('The sun came up and the birds sang.'), NC, 0, 'Two whole sentences: a comma before and.'),
     B('I was cold, but Eli was warm.', 'Build it. Put the comma in.', 'Two whole sentences: a comma before but.', [], { show: sh('I was cold but Eli was warm.') }),
