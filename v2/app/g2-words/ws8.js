@@ -30,23 +30,23 @@ WSU({
 }
 ],
 "SENT": {
-"badge": "The police officer wore a ___ on his jacket.",
-"trace": "You can ___ around the box to draw a square.",
-"place": "School is a busy ___.",
-"range": "The cows roam on the open ___.",
-"space": "The stars are out in ___.",
+"badge": "The cop has a ___ on his vest.",
+"trace": "___ the line with your pen.",
+"place": "Avi won first ___ in the race.",
+"range": "Cows graze on the ___.",
+"space": "The stars shine in ___.",
 "ice": "The pond froze into ___.",
 "cage": "The bird sings in its ___.",
-"mice": "Two little ___ ran by.",
-"barge": "A ___ floats down the river.",
-"bulge": "His bag has a ___ from all the books."
+"mice": "Two ___ ran from the cat.",
+"barge": "A ___ floats on the lake.",
+"bulge": "His bag has a ___ from his big lunch."
 },
 "CLUE": {
-"barge": "a kind of boat",
-"ice": "frozen water",
+"barge": "a flat boat for big loads",
+"ice": "it can melt in the sun",
 "bulge": "a bump that sticks out",
-"cage": "a pen for an animal",
-"mice": "small animals that squeak"
+"cage": "a pen with bars for a pet",
+"mice": "a cat hunts them"
 },
 "RHY": [
 [
@@ -106,13 +106,19 @@ WSU({
 ]
 ],
 "warm": [
-["fun", "We had fun."],
-["plum", "I ate a plum."]
+[
+"fun",
+"We had fun."
+],
+[
+"plum",
+"I ate a plum."
+]
 ],
 "review": [
 [
 "mule",
-"The mule carried the bag."
+"The mule has the bag."
 ],
 [
 "huge",
@@ -120,10 +126,6 @@ WSU({
 ]
 ],
 "heart": [
-[
-"out",
-"Go out to play."
-],
 [
 "wash",
 "Wash your hands."
@@ -134,17 +136,25 @@ WSU({
 ]
 ],
 "sortSay": "Soft c or soft g?",
-"sortHint": "c before e says /s/. g before e says /j/.",
+"sortHint": "The c before e says /s/. The g before e often says /j/.",
 "hook": {
 "label": "The stars",
-"title": "The stars are out in <em>space</em>!",
+"title": "Soft c and soft g.",
 "pic": "/pics/big-dipper-and-north-star.webp",
 "alt": "Night sky with bright stars above mountains",
-"lines": [
-"Space is a huge <b>place</b>.",
-"Say <b>space</b>. The c says /s/.",
-"Say <b>page</b>. The g says /j/."
-]
+"pair": [
+{
+"text": "The <b>mice</b> ran.",
+"pic": "/pics/ws-w-mice.webp",
+"alt": "Two small grey mice"
+},
+{
+"text": "The bird is in a <b>cage</b>.",
+"pic": "/pics/ws-w-cage.webp",
+"alt": "An empty round birdcage"
+}
+],
+"point": "In <b>mice</b>, the c says /s/. In <b>cage</b>, the g says /j/."
 },
 "hookb": {
 "kind": "pick",
@@ -157,7 +167,7 @@ WSU({
 "right": 1,
 "n": "ice",
 "why": "i · <b>c</b> · e. c before e says /s/. <b>ice</b>.",
-"pay": "ice has soft c!"
+"pay": "Ice has soft c!"
 },
 "teach": [
 {
@@ -173,7 +183,7 @@ WSU({
 "/s/. Before e, c says /s/. Write <b>c</b>.",
 "Add <b>e</b>. It makes c soft and i long."
 ],
-"end": "c before e says /s/: ice."
+"end": "The c before e says /s/: ice."
 },
 {
 "label": "soft g",
@@ -187,10 +197,10 @@ WSU({
 "notes": [
 "/k/. Write <b>c</b>.",
 "Long a. Write <b>a</b>.",
-"/j/. Before e, g says /j/. Write <b>g</b>.",
-"Add <b>e</b>. It makes g soft."
+"/j/. Here g says /j/. Write <b>g</b>.",
+"Add <b>e</b>. It makes this g soft."
 ],
-"end": "g before e says /j/: cage."
+"end": "Before e, g often says /j/: cage. (Not always: get.)"
 },
 {
 "label": "dge",
@@ -205,13 +215,13 @@ WSU({
 "Short a. Write <b>a</b>.",
 "Short vowel, then /j/ at the end? Write <b>dge</b>."
 ],
-"end": "Short vowel, then /j/: dge. badge."
+"end": "Short vowel, then /j/: dge, as in badge."
 }
 ],
 "who": {
 "kind": "who",
 "say": "How do you spell \"badge\"? Who's right?",
-"show": "<p class=\"spsent\">The officer wore a ___.</p>",
+"show": "<p class=\"spsent\">The cop has a ___ on his vest.</p>",
 "opts": [
 {
 "name": "Dovid",
@@ -231,13 +241,13 @@ WSU({
 },
 "we3": {
 "w": "space",
-"hint": "c before e says /s/."
+"hint": "The c before e says /s/."
 },
 "par": {
 "who": "Shmuli",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "My class has two pet myce. They live in a cajge. It is a nice plase for them. They have lots of spase to run. They get fresh water, not ise. My teacher gave me a bajge for taking care of them.",
+"text": "My class has two pet myce. They live in a cajge. It is a nice plase for them. They have lots of spase to run. They get a drink, not ise. My rebbe gave me a bajge for my job with them.",
 "fix": [
 [
 "myce",
@@ -269,22 +279,22 @@ WSU({
 "say": "Dovid spelled place as plase. Why?",
 "pic": "/pics/ws-pose-dovid-write.webp",
 "alt": "Dovid",
-"wrote": "School is a busy <b>plase</b>.",
+"wrote": "Avi won first <b>plase</b>.",
 "opts": [
-"/s/ at the end after long a: write ce.",
-"He forgot the l.",
+"Place ends in ce, like space.",
+"He left out the l.",
 "Place needs two a's."
 ],
 "right": 0,
 "n": "ce",
 "why": "In <b>place</b>, c before e says /s/. Write <b>ce</b>.",
-"pay": "place has ce!",
+"pay": "Place has ce!",
 "w": "place"
 },
 "done": {
 "say": "I can spell soft c and soft g!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 }
 });

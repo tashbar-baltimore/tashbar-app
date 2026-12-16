@@ -6,7 +6,7 @@
    To turn a statement with is, are, was, can or will into a question: move that word to the front and end with a question mark.
    Builds on: Lesson 1 (fixing fragments). Engine: gr-unit.js. Story: Shmuli's cake for Zeidy (g1-cake pages). Seat 3L2 (Level 3). */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who;
-var TQ = ['Statement (tells)', 'Question (asks)'], EM = ['.', '?'], MS = ['Who or what (the subject)', 'What happened (predicate)'];
+var TQ = ['Statement (tells)', 'Question (asks)'], EM = ['.', '?', ','], MS = ['Who or what (the subject)', 'What happened (predicate)'], MS3 = ['Who or what (the subject)', 'What happened (predicate)', 'Nothing: it is whole'];
 var st = function (s) { return '<p class="spsent">Statement: <b>' + s + '</b></p>'; }, sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var Q = 'Make it a question. Build it.';
 GRU({
@@ -15,13 +15,14 @@ GRU({
   skill: 'I can turn a statement into a question.',
   builds: 'Level 3, Lesson 1: fixing fragments',
   photos: [['/pics/g1-cake-p2.webp', 'Shmuli stirs the batter while Abba slides a pan into the oven'], ['/pics/g1-cake-p3.webp', 'Shmuli thinks of Zeidy as he looks at a tall cake'], ['/pics/g1-cake-p7.webp', 'Zeidy opens the bakery door with a big smile']],
-  hook: { label: 'A note for Zeidy', title: 'Shmuli wants Zeidy to come over.',
+  hook: { label: 'A note for Zeidy', title: 'Tell or <em>ask</em>?',
     pic: '/pics/g1-cake-p3.webp', alt: 'Shmuli rests his chin on his hands and thinks of Zeidy',
+    pair: [{ text: '<b>Zeidy can come today.</b>' }, { text: '<b>Can Zeidy come today?</b>' }], point: 'Move can to the front, and it asks. A question ends with a question mark.',
     lines: ['Shmuli wrote: <b>Zeidy can come today.</b>', 'But he wants to <b>ask</b> Zeidy!', 'Today: turn telling into asking.'] },
-  hookb: P('Which one asks Zeidy?', '', ['Zeidy can come today.', 'Can Zeidy come today?'], 1, '<b>Can Zeidy come today?</b> It asks. It ends with a question mark.', { pay: 'You asked!' }),
+  hookb: P('Which one asks Zeidy?', '', ['Zeidy can come today.', 'Can Zeidy come today?', 'Zeidy came today.'], 1, '<b>Can Zeidy come today?</b> It asks. It ends with a question mark.', { pay: 'You asked!' }),
   warm: [
     So('Sort: sentence or fragment?', ['Sentence', 'Fragment'], [['Abba lit the oven.', 0], ['A cup of milk.', 1], ['Hop sniffed.', 0], ['Poured the milk.', 1]], 'Sentences: <b>Abba lit the oven. Hop sniffed.</b>'),
-    P('What is missing?', sh('Ran out of the kitchen.'), MS, 0, 'Who ran out? It does not say. Add a subject.')
+    P('What is missing?', sh('Ran out of the kitchen.'), MS3, 0, 'Who ran out? It does not say. Add a subject.')
   ],
   teach: [
     { label: 'statements', title: 'A <em>statement</em> tells something.', text: 'Hop is in the flour sack.',
@@ -35,15 +36,15 @@ GRU({
       end: 'Move is, can or will to the front. End with a question mark.' }
   ],
   we: [
-    P('Does it tell or ask?', sh('Hop sat in the sack'), ['It tells: a statement.', 'It asks: a question.'], 0, 'It tells where Hop sat. A statement ends with a period.', { hint: 'Read it. Does it ask something?' }),
+    P('Does it tell or ask?', sh('Hop sat in the sack'), ['It tells: a statement.', 'It asks: a question.', 'It is a fragment.'], 0, 'It tells where Hop sat. A statement ends with a period.', { hint: 'Read it. Does it ask something?' }),
     W('Which end mark? Who\'s right?', sh('Where did Hop go ___'), ['Dovid', 'It needs a period at the end.'], ['Avi', 'It needs a question mark.'], 1, 'It asks where Hop went. It needs a question mark: <b>Where did Hop go?</b>', { hint: 'Does it ask?', pay: 'Avi is right!' }),
     B('Is the oven hot?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('The oven is hot.'), hint: 'Move is to the front first.' }),
-    P('Which one asks? The end marks are hidden.', '', ['Abba asked who ate the cake', 'Who ate the cake'], 1, '<b>Abba asked who ate the cake.</b> tells what Abba did: a statement. <b>Who ate the cake?</b> asks.', { hint: 'Which one asks you something?' })
+    P('Which one asks? The end marks are hidden.', '', ['Abba asked who ate the cake', 'Who ate the cake', 'Abba knows who ate the cake'], 1, '<b>Abba asked who ate the cake.</b> tells what Abba did: a statement. <b>Who ate the cake?</b> asks.', { hint: 'Which one asks you something?' })
   ],
   levels: ['Level 1: tell or ask?', 'Level 2: which word moves?', 'Level 3: make the question'],
   L1: [
     So('Sort: does it tell or ask?', TQ, [['the cake is in the oven', 0], ['is the cake in the oven', 1], ['when will Zeidy come', 1], ['he will come at four', 0]], 'Questions: <b>is the cake in the oven, when will Zeidy come</b>.'),
-    So('Sort: does it tell or ask?', TQ, [['can Hop jump', 1], ['the bunny can jump high', 0], ['who spilled the flour', 1], ['my brother knows who spilled it', 0]], '<b>my brother knows who spilled it</b> tells what he knows. It is a statement.'),
+    So('Sort: does it tell or ask?', TQ, [['can Hop jump', 1], ['the bunny can jump high', 0], ['who spilled the flour', 1], ['my brother knows who spilled it', 0]], '<b>My brother knows who spilled it</b> tells what he knows. It is a statement.'),
     P('Which end mark does it need?', sh('Why is the cake so flat'), EM, 1, 'It asks why. It needs a question mark.'),
     P('Which end mark does it need?', sh('Shmuli wonders why the cake fell'), EM, 0, 'It tells what Shmuli wonders. It is a statement. It needs a period.'),
     P('Which end mark does it need?', sh('Did Abba wash the bowl'), EM, 1, 'It asks about Abba. It needs a question mark.'),
@@ -79,24 +80,24 @@ GRU({
     why: 'It asks, so it ends with a question mark: <b>Can Eli help?</b>', pay: 'Sharp eyes!',
     fix: B('Can Eli help?', 'Fix it. Build it.', 'A question ends with a question mark: <b>Can Eli help?</b>', ['.']) },
   mixed: [
-    P('What is missing?', sh('The little white bunny.'), MS, 1, 'What about the bunny? It does not say. Add a predicate.'),
+    P('What is missing?', sh('The little white bunny.'), MS3, 1, 'What about the bunny? It does not say. Add a predicate.'),
     T('The little white bunny hid.', ['The', 'little', 'white', 'bunny'], 'Tap every word of the subject.', 'Who hid? <b>The little white bunny</b>.'),
-    P('Which says it in one sentence?', '', ['Abba and Eli baked bread.', 'Abba baked bread. Eli baked bread.'], 0, 'Join the two people with and: <b>Abba and Eli baked bread.</b>')
+    P('Which says it in one sentence?', '', ['Abba and Eli baked bread.', 'Abba baked bread. Eli baked bread.', 'Abba baked bread, Eli baked bread.'], 0, 'Join the two people with and: <b>Abba and Eli baked bread.</b>')
   ],
   check: [
-    So('Sort: does it tell or ask?', TQ, [['the cake is ready', 0], ['is the cake ready', 1], ['where is the frosting', 1], ['my cousin knows where it is', 0]], '<b>my cousin knows where it is</b> tells. It is a statement.'),
+    So('Sort: does it tell or ask?', TQ, [['the cake is ready', 0], ['is the cake ready', 1], ['where is the frosting', 1], ['my cousin knows where it is', 0]], '<b>My cousin knows where it is</b> tells. It is a statement.'),
     P('Which end mark does it need?', sh('How many eggs do we need'), EM, 1, 'It asks how many. It needs a question mark.'),
     P('Which end mark does it need?', sh('Eli asked how many eggs we need'), EM, 0, 'It tells what Eli asked. It needs a period.'),
     P('Which question matches?', sh('The bunny is sorry.'), ['The bunny is sorry?', 'Is the bunny sorry?', 'Sorry is the bunny?'], 1, 'Move <b>is</b> to the front: <b>Is the bunny sorry?</b>'),
     B('Can Zeidy taste it?', Q, 'Move <b>can</b> to the front. End with a question mark.', ['.'], { show: st('Zeidy can taste it.') }),
     B('Is the cake flat?', Q, 'Move <b>is</b> to the front. End with a question mark.', ['.'], { show: st('The cake is flat.') }),
     W('Which end mark? Who\'s right?', sh('Did Hop eat the frosting'), ['Dovid', 'A question mark. It asks.'], ['Avi', 'A period. It tells about Hop.'], 0, 'It asks if Hop ate it. It needs a question mark.'),
-    P('Which one asks? The end marks are hidden.', '', ['Shmuli asked what Zeidy wants', 'What does Zeidy want'], 1, '<b>What does Zeidy want?</b> asks. The other tells what Shmuli asked.'),
+    P('Which one asks? The end marks are hidden.', '', ['Shmuli asked what Zeidy wants', 'What does Zeidy want', 'Shmuli knows what Zeidy wants'], 1, '<b>What does Zeidy want?</b> asks. The other tells what Shmuli asked.'),
     P('Which word moves to the front?', sh('The plates are dry.'), ['The', 'plates', 'are', 'dry'], 2, 'Move <b>are</b> to the front: <b>Are the plates dry?</b>'),
     P('Which question matches?', sh('Abba was tired.'), ['Was Abba tired?', 'Abba was tired?', 'Tired was Abba?'], 0, 'Move <b>was</b> to the front: <b>Was Abba tired?</b>'),
     B('Will Eli wash the bowl?', Q, 'Move <b>will</b> to the front. End with a question mark.', ['.'], { show: st('Eli will wash the bowl.') }),
     So('Sort: does it tell or ask?', TQ, [['can we bake again', 1], ['we can bake again', 0], ['why did the cake fall', 1], ['the bunny knows why it fell', 0]], 'Questions: <b>can we bake again, why did the cake fall</b>.')
   ],
   done: { say: 'I can turn a statement into a question!', pic: '/pics/g1-cake-p7.webp', alt: 'Zeidy opens the bakery door with a big smile',
-    made: 'Shmuli\'s questions for Zeidy', home: 'say a statement, like <b>Abba is home.</b> Then turn it into a question.' }
+    made: 'Shmuli\'s questions for Zeidy', home: 'Say a statement, like <b>Abba is home.</b> Then turn it into a question.' }
 });

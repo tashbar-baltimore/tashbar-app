@@ -26,9 +26,11 @@ RHY: [ ['angle', ['tangle', 'dangle'], ['handle', 'barrel']], ['frighten', ['bri
 warm: [ ['scissors', 'Cut it with scissors.'], ['pillar', 'A tall pillar holds the roof.'] ],
 review: [ ['governor', 'The governor leads the state.'], ['dungeon', 'The prisoner sat in a dark dungeon.'] ],
 heart: [ ['salmon', 'We ate salmon for supper.'], ['often', 'We often go to the park.'] ],
-sortSay: 'Sort by how the ending is spelled.', sortHint: 'Look at the last two or three letters.',
-hook: { label: 'The mountains', title: 'We climbed a <em>mountain</em>.', pic: '/pics/blue-ridge-mountains.webp', alt: 'Rows of tree-covered mountains, one behind another, under a cloudy sky',
- lines: ['moun · tain. Say the end: /tun/.', 'You hear /un/, but it is spelled <b>ain</b>!', 'Soft endings hide their spelling. Look and learn.'] },
+sortSay: 'Sort by how the ending is spelled.', sortHint: 'Tap 🔊 to hear the ending.',
+hook: { label: 'The mountains', title: 'Soft endings.', pic: '/pics/blue-ridge-mountains.webp', alt: 'Rows of tree-covered mountains, one behind another, under a cloudy sky',
+ pair: [ { text: 'We climbed a <b>mountain</b>.', pic: '/pics/ws-w-mountain.webp', alt: 'A tall mountain with snow on top' },
+         { text: 'The horse has a <b>saddle</b>.', pic: '/pics/ws-w-saddle.webp', alt: 'A leather horse saddle' } ],
+ point: 'Moun · tain ends with /un/, spelled ain. Sad · dle ends with /ul/, spelled le. Look, and learn each ending.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We climbed to the top of the ___.</p>', opts: ['mountin', 'mountain'], right: 1, n: 'ain',
  why: 'moun · tain: the end is spelled <b>ain</b>.', pay: 'mountain!' },
 teach: [
@@ -38,13 +40,13 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "signal"? Who’s right?', show: '<p class="spsent">The coach gave a ___ to start.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'signle' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'signal' } ], right: 1,
- why: 'sig · nal: this one ends with al. <b>signal</b>.', pay: 'Dovid used al!', hint: 'Think of sign + al.' },
-we3: { w: 'lengthen', hint: 'length, then en.' },
+ why: 'sig · nal: this one ends with al. <b>Signal</b>.', pay: 'Dovid used al!', hint: 'Think of sign + al.' },
+we3: { w: 'lengthen', hint: 'Length, then en.' },
 par: { who: 'Yehuda', pic: '/pics/blue-ridge-mountains.webp', alt: 'Rows of mountains',
  text: 'We hiked up a mountin. The captin led the way. We saw a gray herron by a lake. I ate a pretsel. Then my sandle broke. We sat down to lissen to the wind.',
  fix: [['mountin', 'mountain'], ['captin', 'captain'], ['herron', 'heron'], ['pretsel', 'pretzel'], ['sandle', 'sandal'], ['lissen', 'listen']] },
 oops: { say: 'Avi spelled listen as lisen. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Please <b>lisen</b> when Rebbi speaks.', opts: ['listen has a silent t.', 'listen ends with in.', 'listen has a double s.'], right: 0, n: 't',
- why: 'lis · ten: a silent t. <b>listen</b>.', pay: 'Silent t!', w: 'listen' },
-done: { say: 'I can spell /ul/ and /un/ endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'Please <b>lisen</b> when Rebbi speaks.', opts: ['Listen has a silent t.', 'Listen ends with in.', 'Listen has a double s.'], right: 0, n: 't',
+ why: 'lis · ten: a silent t. <b>Listen</b>.', pay: 'Silent t!', w: 'listen' },
+done: { say: 'I can spell /ul/ and /un/ endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

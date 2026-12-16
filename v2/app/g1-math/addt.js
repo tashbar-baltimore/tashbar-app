@@ -91,6 +91,6 @@
     ].map(function (it) { if (it.short === 'tens') { var s = it.n / 10 - 1; it.show = BG((s - 2) * 10 + ', ' + (s - 1) * 10 + ', ' + s * 10 + ', ?'); it.why = 'Count by tens: ' + s * 10 + ', <b>' + it.n + '</b>.'; } return it; }));
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can add <em>tens and ones</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your snowball pile', home: 'ask: what is 30 + 20? And 34 + 5?' }, box);
+  G4.done(S, { say: 'I can add <em>tens and ones</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your snowball pile', home: 'Ask: what is 30 + 20? And 34 + 5?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-addt', skill: 'I can add tens and ones.', builds: 'Level 1, Lesson 7: tens plus ones', game: { game: 'yard', skill: 'MATH.OPS.L02.10' }, grower: { label: 'Snowballs', slots: 40 }, screens: S }); });
 })();

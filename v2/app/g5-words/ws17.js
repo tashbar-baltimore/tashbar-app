@@ -9,7 +9,7 @@ say: { unusual: 'un + usual', underwater: 'under + water', unaware: 'un + aware'
  disconnect: 'dis + connect', discourage: 'dis + courage', dishonest: 'dis + honest (silent h)', nonspecific: 'non + specific', misguide: 'mis + guide (silent u)', overwhelm: 'over + whelm', submerge: 'sub + merge',
  listen: 'lis · ten (silent t)', signal: 'sig · nal', fable: 'fa · ble', impatiently: 'im + patient + ly', inaccurate: 'in + accurate', misspell: 'mis + spell (so two s’s)', unnecessary: 'un + necessary (so two n’s)' },
 groups: [
- { bin: 'not, or undo it', tap: 'a prefix that means not or undo', tapSay: 'Tap words whose prefix means not.', words: ['unusual', 'unaware', 'unfriendly', 'unfinished', 'unimportant', 'dishonest', 'nonspecific', 'disconnect', 'discourage'] },
+ { bin: 'not, or undo it', tap: 'a prefix that means not or undo', tapSay: 'Tap: the prefix means not, or undo.', words: ['unusual', 'unaware', 'unfriendly', 'unfinished', 'unimportant', 'dishonest', 'nonspecific', 'disconnect', 'discourage'] },
  { bin: 'again', tap: 'a prefix that means again', tapSay: 'Tap words whose prefix means again.', words: ['regain', 'refreeze', 'replenish', 'reunite', 'rediscover', 'rewrap'] },
  { bin: 'under, over or wrong', tap: 'a prefix that means under, over or wrong', tapSay: 'Tap: prefix means under, over or wrong.', words: ['underwater', 'submerge', 'overwhelm', 'misguide'] }
 ],
@@ -23,9 +23,11 @@ RHY: [ ['regain', ['remain', 'explain'], ['region', 'dishonest']], ['unaware', [
 warm: [ ['listen', 'Please listen to Rebbi.'], ['fable', 'The fable ended with a lesson.'] ],
 review: [ ['inaccurate', 'The old map was inaccurate.'], ['impatiently', 'He waited impatiently for the bus.'] ],
 heart: [],
-sortSay: 'Sort by what the prefix means.', sortHint: 'un, dis, non: not. re: again.',
-hook: { label: 'Under the sea', title: 'Fish live <em>underwater</em>.', pic: '/pics/kelp-forest-underwater.webp', alt: 'Tall brown kelp plants growing up through blue-green sea water, with sunlight above',
- lines: ['under + water = <b>underwater</b>.', 'Most prefixes go in front of a whole word.', 'Keep every letter of both parts.'] },
+sortSay: 'Sort by what the prefix means.', sortHint: 'Un, dis and non mean not. Re means again.',
+hook: { label: 'Under the sea', title: 'A part at the front.', pic: '/pics/kelp-forest-underwater.webp', alt: 'Tall brown kelp plants growing up through blue-green sea water, with sunlight above',
+ pair: [ { text: 'Fish live <b>underwater</b>.' },
+         { text: 'Abba will <b>unlock</b> the gate.' } ],
+ point: 'Under and un are prefixes. Put one in front of the word, and keep every letter of the word.' },
 hookb: { kind: 'pick', say: 'How is it built?', show: '<p class="spsent">Fish can breathe ___.</p>', opts: ['under + water', 'und + erwater'], right: 0, n: 'under',
  why: '<b>under + water</b>: a prefix + a whole word.', pay: 'under + water!' },
 teach: [
@@ -35,13 +37,13 @@ teach: [
 ],
 who: { kind: 'who', say: 'How do you spell "refreeze"? Who’s right?', show: '<p class="spsent">Do not ___ melted ice cream.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'refreeze' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'refreze' } ], right: 0,
- why: 're + freeze: keep the whole word. <b>refreeze</b>.', pay: 'Shmuli kept freeze!', hint: 'Spell freeze first.' },
-we3: { w: 'disconnect', hint: 'dis, then connect.' },
+ why: 're + freeze: keep the whole word. <b>Refreeze</b>.', pay: 'Shmuli kept freeze!', hint: 'Spell freeze first.' },
+we3: { w: 'disconnect', hint: 'It is dis, then connect.' },
 par: { who: 'Yehuda', pic: '/pics/core-c45-cast-yehuda.webp', alt: 'Yehuda',
  text: 'Abba repaird the old chair. I was unawear he had started. The paint was still unfinnished. He did not want to discurage me. Then I helped him rewrapp a gift. It was not unimportent work.',
  fix: [['repaird', 'repaired'], ['unawear', 'unaware'], ['unfinnished', 'unfinished'], ['discurage', 'discourage'], ['rewrapp', 'rewrap'], ['unimportent', 'unimportant']] },
 oops: { say: 'Avi spelled dishonest as disonest. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Cheating on a test is <b>disonest</b>.', opts: ['Keep the whole word: dis + honest.', 'dishonest has a long o.', 'dishonest ends with ist.'], right: 0, n: 'h',
- why: 'dis + honest: keep the silent h. <b>dishonest</b>.', pay: 'Keep the h!', w: 'dishonest' },
-done: { say: 'I can add prefixes!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'Cheating on a test is <b>disonest</b>.', opts: ['Keep the whole word: dis + honest.', 'Dishonest has a long o.', 'Dishonest ends with ist.'], right: 0, n: 'h',
+ why: 'dis + honest: keep the silent h. <b>Dishonest</b>.', pay: 'Keep the h!', w: 'dishonest' },
+done: { say: 'I can add prefixes!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

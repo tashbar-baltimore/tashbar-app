@@ -1,0 +1,281 @@
+{
+ "batch": "GRAM-G3-AB-FIX: grammar g3-1 .. g3-10 changed for rules 12 and 14 (seat 3L2, commit c7bca27e; g3-9 highlights a09a2b40; alts 75ec9c52)",
+ "reviewer": "independent (seat 1L2, session_011aBuQqRSLkTiZtmf5vcdfs; built none of these lessons)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "how": "Read the whole word-diff of c7bca27e for g3-1 .. g3-10 (every changed pick, hook pair/point, title, capital). Counted, per lesson, how often each new third choice is the answer (script). Played g3-1, g3-4, g3-9 to Done at 1366 (3 stars) and 390 with misses: 6 OK, 0 fails. Looked at g3-4's opening at 390 and its 3-choice practice.",
+ "verdict": "Pass (0 wrong answers, lowest score 3), with one point that matters for rule 12",
+ "main_point": "RULE 12 IN NAME ONLY: every new third choice ('Nothing: it is whole', 'Both are whole.', 'a question', 'It is a fragment.') is the answer in none of the 47 asks that offer it, and 19 asks still say only two kinds ('Command or fragment?'). A boy learns in two items that the third is never right, so each ask is again a two-way guess (MISTAKES 47). Fix: in every lesson that uses a third choice, make it right in at least one practice item and one check item, and ask 'What is it?' (or name all three) where the say names two.",
+ "lessons": {
+  "grammar/g3-1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every changed item checked by hand: every right answer is right, every new third choice is wrong for its item (never a second right one).",
+   "missing": [],
+   "change": [
+    "'What is missing?' now has 'Nothing: it is whole' in 11 asks, and it is never the answer. Add 2 whole sentences (one in practice, one in the check) where it is right."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every changed item checked by hand: every right answer is right, every new third choice is wrong for its item (never a second right one).",
+   "missing": [],
+   "change": [
+    "'Does it tell or ask?' now offers 'It is a fragment.' but the ask names two; say 'What is it?'. The last why says 'The other tells what Shmuli asked': there are two others now; name the one it means."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every changed item checked by hand: every right answer is right, every new third choice is wrong for its item (never a second right one).",
+   "missing": [],
+   "change": [
+    "One 'What is missing?' with 'Nothing: it is whole', never right: add one whole sentence or drop the third choice for a 'tap every' ask."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-4": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every changed item checked by hand: every right answer is right, every new third choice is wrong for its item (never a second right one).",
+   "missing": [],
+   "change": [
+    "8 asks say 'Command or fragment?' but show 3 choices; 'a question (it asks)' is never right, so the ask itself tells him to skip it (still a two-way guess). Say 'What is it?' and make 'a question' right in at least one practice item and one check item. Hook point reads 'Hop jumps. tells what Hop does.': quote the examples so it reads as one sentence."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every changed item checked by hand: every right answer is right, every new third choice is wrong for its item (never a second right one).",
+   "missing": [],
+   "change": [
+    "2 asks 'Command or fragment?' with a third choice never right: same fix as g3-4."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every changed item checked by hand: every right answer is right, every new third choice is wrong for its item (never a second right one).",
+   "missing": [],
+   "change": [
+    "'Command or exclamation?' / 'Command or fragment?' with 'a question' never right: say 'What is it?' and make the third right at least once."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every changed item checked by hand: every right answer is right, every new third choice is wrong for its item (never a second right one).",
+   "missing": [],
+   "change": [
+    "'Command or exclamation?' and 'Sentence or fragment?' show 3 choices; the third is never right: same fix."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every changed item checked by hand: every right answer is right, every new third choice is wrong for its item (never a second right one).",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every changed item checked by hand: every right answer is right, every new third choice is wrong for its item (never a second right one).",
+   "missing": [],
+   "change": [
+    "'Which part is the fragment?' now has 'Both are whole.' in 6 asks, never right: add one pair of two whole sentences. 4 asks 'Sentence or fragment?' with 'a question' never right: say 'What is it?' and make it right once."
+   ],
+   "upgrade": []
+  },
+  "grammar/g3-10": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every changed item checked by hand: every right answer is right, every new third choice is wrong for its item (never a second right one).",
+   "missing": [],
+   "change": [
+    "'Both are whole.' and 'a question' never right: make each right once."
+   ],
+   "upgrade": []
+  }
+ }
+}

@@ -1,0 +1,511 @@
+{
+ "batch": "WS-G1-SPK: Level 1 Word Study maker, hearing a picture is its own speaker button (seat 1L0)",
+ "reviewer": "independent (seat 3L, session_01Ub8m74h9axfV2c3gspcyAs; built none of Level 1 Word Study)",
+ "date": "2026-12-16",
+ "kind": "maker review",
+ "supersedes": [
+  "g1-words-rules-fix2-1l2.json"
+ ],
+ "how": "Read the l1-unit.js diff (48caea11..d948c94c): card() with the .l1spk button, the capture-phase click and pointer listeners, .sochip .l1spk hidden, the three show lines. Ran check-read.js (0) and played g1-words ws1 and ws9 to Done at 1366 and 390 with misses (4 OK, 0 fails); looked at ws1 at 390: the find screen (six pictures, a speaker on each, clear of the next card) and Together 1, where the wrong answer showed. Then listed every PIC word the middle-sound pool lets in (cat cap hat map mat pan can bag jam bat pin mop pot top dog box fox net sun bug bun cup nut car cow tub hut cub): car and cow are not short-vowel words.",
+ "verdict": "Speaker change: Pass. Units 1-5: Needs work (a wrong answer the maker draws: cow, car as middle-sound items).",
+ "lessons": {
+  "g1-words/ws1": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Needs work: a wrong answer from the maker (NEVER BEND 1)",
+   "wrong_answers": [
+    "The 'What is the middle sound?' item (we1, practice 'hear it', the check's mid()) draws from OTHER = every PIC word shaped consonant-vowel-consonant, which lets in cow and car. Seen at 390 in ws1 we1: the cow picture, c ? w, he taps o and hears 'You got it! o is the middle sound!' The o in cow is not short o (ow), and the a in car is not 'a, like apple' (ar). Car comes up in Units 2-5, cow in 1, 2, 4, 5."
+   ],
+   "missing": [
+    "The line 'Tap the small speaker to hear a picture. Then Check.' is on screen in every find and sort from Unit 1, the voice does not say it (only the h1 is spoken), and small, speaker, picture, hear are not taught words (MISTAKES 49, 51)."
+   ],
+   "change": [
+    "In l1-unit.js OTHER (line 192): no last letter w, y or r (/^[^aeiou][aeiou][^aeiouwyr]$/), and no word from a later unit's pattern; add the same guard to check-keys.js so a test fails on it.",
+    "Say the hear line with the voice (or fold it into the spoken ask) and keep on screen only the speaker; check-read.js should read the maker's show lines too.",
+    "Keep the speaker: it works (a tap on it says the word and never chooses; a tap on the picture chooses; no speaker on placed sort chips)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws2": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Needs work: a wrong answer from the maker (NEVER BEND 1)",
+   "wrong_answers": [
+    "The 'What is the middle sound?' item (we1, practice 'hear it', the check's mid()) draws from OTHER = every PIC word shaped consonant-vowel-consonant, which lets in cow and car. Seen at 390 in ws1 we1: the cow picture, c ? w, he taps o and hears 'You got it! o is the middle sound!' The o in cow is not short o (ow), and the a in car is not 'a, like apple' (ar). Car comes up in Units 2-5, cow in 1, 2, 4, 5."
+   ],
+   "missing": [
+    "The line 'Tap the small speaker to hear a picture. Then Check.' is on screen in every find and sort from Unit 1, the voice does not say it (only the h1 is spoken), and small, speaker, picture, hear are not taught words (MISTAKES 49, 51)."
+   ],
+   "change": [
+    "In l1-unit.js OTHER (line 192): no last letter w, y or r (/^[^aeiou][aeiou][^aeiouwyr]$/), and no word from a later unit's pattern; add the same guard to check-keys.js so a test fails on it.",
+    "Say the hear line with the voice (or fold it into the spoken ask) and keep on screen only the speaker; check-read.js should read the maker's show lines too.",
+    "Keep the speaker: it works (a tap on it says the word and never chooses; a tap on the picture chooses; no speaker on placed sort chips)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws3": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Needs work: a wrong answer from the maker (NEVER BEND 1)",
+   "wrong_answers": [
+    "The 'What is the middle sound?' item (we1, practice 'hear it', the check's mid()) draws from OTHER = every PIC word shaped consonant-vowel-consonant, which lets in cow and car. Seen at 390 in ws1 we1: the cow picture, c ? w, he taps o and hears 'You got it! o is the middle sound!' The o in cow is not short o (ow), and the a in car is not 'a, like apple' (ar). Car comes up in Units 2-5, cow in 1, 2, 4, 5."
+   ],
+   "missing": [
+    "The line 'Tap the small speaker to hear a picture. Then Check.' is on screen in every find and sort from Unit 1, the voice does not say it (only the h1 is spoken), and small, speaker, picture, hear are not taught words (MISTAKES 49, 51)."
+   ],
+   "change": [
+    "In l1-unit.js OTHER (line 192): no last letter w, y or r (/^[^aeiou][aeiou][^aeiouwyr]$/), and no word from a later unit's pattern; add the same guard to check-keys.js so a test fails on it.",
+    "Say the hear line with the voice (or fold it into the spoken ask) and keep on screen only the speaker; check-read.js should read the maker's show lines too.",
+    "Keep the speaker: it works (a tap on it says the word and never chooses; a tap on the picture chooses; no speaker on placed sort chips)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws4": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Needs work: a wrong answer from the maker (NEVER BEND 1)",
+   "wrong_answers": [
+    "The 'What is the middle sound?' item (we1, practice 'hear it', the check's mid()) draws from OTHER = every PIC word shaped consonant-vowel-consonant, which lets in cow and car. Seen at 390 in ws1 we1: the cow picture, c ? w, he taps o and hears 'You got it! o is the middle sound!' The o in cow is not short o (ow), and the a in car is not 'a, like apple' (ar). Car comes up in Units 2-5, cow in 1, 2, 4, 5."
+   ],
+   "missing": [
+    "The line 'Tap the small speaker to hear a picture. Then Check.' is on screen in every find and sort from Unit 1, the voice does not say it (only the h1 is spoken), and small, speaker, picture, hear are not taught words (MISTAKES 49, 51)."
+   ],
+   "change": [
+    "In l1-unit.js OTHER (line 192): no last letter w, y or r (/^[^aeiou][aeiou][^aeiouwyr]$/), and no word from a later unit's pattern; add the same guard to check-keys.js so a test fails on it.",
+    "Say the hear line with the voice (or fold it into the spoken ask) and keep on screen only the speaker; check-read.js should read the maker's show lines too.",
+    "Keep the speaker: it works (a tap on it says the word and never chooses; a tap on the picture chooses; no speaker on placed sort chips)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws5": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 1,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 1,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 1,
+   "verdict": "Needs work",
+   "ready": "Needs work: a wrong answer from the maker (NEVER BEND 1)",
+   "wrong_answers": [
+    "The 'What is the middle sound?' item (we1, practice 'hear it', the check's mid()) draws from OTHER = every PIC word shaped consonant-vowel-consonant, which lets in cow and car. Seen at 390 in ws1 we1: the cow picture, c ? w, he taps o and hears 'You got it! o is the middle sound!' The o in cow is not short o (ow), and the a in car is not 'a, like apple' (ar). Car comes up in Units 2-5, cow in 1, 2, 4, 5."
+   ],
+   "missing": [
+    "The line 'Tap the small speaker to hear a picture. Then Check.' is on screen in every find and sort from Unit 1, the voice does not say it (only the h1 is spoken), and small, speaker, picture, hear are not taught words (MISTAKES 49, 51)."
+   ],
+   "change": [
+    "In l1-unit.js OTHER (line 192): no last letter w, y or r (/^[^aeiou][aeiou][^aeiouwyr]$/), and no word from a later unit's pattern; add the same guard to check-keys.js so a test fails on it.",
+    "Say the hear line with the voice (or fold it into the spoken ask) and keep on screen only the speaker; check-read.js should read the maker's show lines too.",
+    "Keep the speaker: it works (a tap on it says the word and never chooses; a tap on the picture chooses; no speaker on placed sort chips)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws5b": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws6": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws7": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws8": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws8b": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws9": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws10": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws11": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws12": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws13": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws14": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws15": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  },
+  "g1-words/ws16": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 3,
+   "verdict": "Pass",
+   "ready": "Ready (one words note)",
+   "wrong_answers": [],
+   "missing": [],
+   "change": [
+    "Say the hear line ('Tap the small speaker to hear a picture.') with the voice, or keep only the speaker on screen (MISTAKES 51)."
+   ],
+   "upgrade": []
+  }
+ }
+}

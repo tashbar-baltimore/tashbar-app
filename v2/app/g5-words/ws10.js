@@ -19,26 +19,28 @@ CLUE: { summon: 'to call someone to come', mustang: 'a wild horse', empire: 'man
 RHY: [ ['hollow', ['follow', 'swallow'], ['hill', 'kennel']], ['valley', ['alley', 'rally'], ['bully', 'empire']], ['blizzard', ['wizard', 'lizard'], ['buzzard', 'dentist']], ['submit', ['commit', 'permit'], ['summon', 'absent']], ['excite', ['invite', 'ignite'], ['exit', 'culture']] ],
 warm: [ ['shouldn’t', 'You shouldn’t run inside.'], ['we’re', 'We’re late!'] ],
 review: [ ['clammy', 'My hands felt clammy.'], ['hammock', 'Zeidy rests in a hammock.'] ],
-heart: [ ['won’t', 'I won’t forget.'], ['didn’t', 'We didn’t hear it.'], ['they’re', 'They’re here!'] ],
+heart: [ ['won’t', 'I won’t forget.'], ['island', 'We sailed to an island.'], ['answer', 'I know the answer.'] ],
 sortSay: 'Sort by the middle consonants.', sortHint: 'Clap it. Two same letters, or two different?',
-hook: { label: 'The valley', title: 'We hiked down into the <em>valley</em>.', pic: '/pics/emek-haelah-valley-view.webp', alt: 'Emek HaElah, the wide valley of fields and hills, seen from a hilltop',
- lines: ['We counted <b>fifteen</b> sheep in the fields.', 'val · ley. fif · teen. Clap each part.', 'The first part ends with a consonant: closed!'] },
+hook: { label: 'The valley', title: 'Closed first parts.', pic: '/pics/emek-haelah-valley-view.webp', alt: 'Emek HaElah, the wide valley of fields and hills, seen from a hilltop',
+ pair: [ { text: 'We hiked into the <b>valley</b>.', pic: '/pics/ws-w-valley.webp', alt: 'A green valley between two hills' },
+         { text: 'The <b>napkin</b> is on the table.', pic: '/pics/ws-w-napkin.webp', alt: 'A folded cloth napkin' } ],
+ point: 'Val · ley and nap · kin: the first part ends with a consonant. It is closed, so the vowel is short.' },
 hookb: { kind: 'pick', say: 'Which way do you clap it?', show: '<p class="spsent">A river runs through the ___.</p>', opts: ['va · lley', 'val · ley'], right: 1, n: 'val',
- why: '<b>val · ley</b>: split between the two l’s. val is closed.', pay: 'val · ley!' },
+ why: '<b>Val · ley</b>: split between the two l’s. The part val is closed.', pay: 'val · ley!' },
 teach: [
  { label: 'double', title: 'Watch me spell <em>blizzard</em>.', parts: ['bliz', 'zard'], notes: ['First part: <b>bliz</b>. Short i, closed by z.', 'Next part: <b>zard</b>. It starts with z too.'], end: 'bliz · zard: two z’s.' },
  { label: 'different', title: 'Now <em>fragment</em>.', parts: ['frag', 'ment'], notes: ['First part: <b>frag</b>. Short a, closed by g.', 'Next part: <b>ment</b>.'], end: 'frag · ment: fragment.' },
- { label: 'x', title: 'Now <em>excite</em>.', parts: ['ex', 'cite'], notes: ['First part: <b>ex</b>. Short e, closed by x.', 'Next part: <b>cite</b>. c says /s/ before i.'], end: 'ex · cite: excite.' }
+ { label: 'x', title: 'Now <em>excite</em>.', parts: ['ex', 'cite'], notes: ['First part: <b>ex</b>. Short e, closed by x.', 'Next part: <b>cite</b>. The c says /s/ before i.'], end: 'ex · cite: excite.' }
 ],
 who: { kind: 'who', say: 'How do you spell "kennel"? Who’s right?', show: '<p class="spsent">The dog sleeps in a ___.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'kennel' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'kenel' } ], right: 0,
  why: 'ken · nel: here the n is doubled: <b>kennel</b>. Clap it to hear both parts.', pay: 'Shmuli doubled the n!', hint: 'Clap it: ken-nel.' },
-we3: { w: 'dentist', hint: 'den, then tist.' },
+we3: { w: 'dentist', hint: 'Spell it: den, then tist.' },
 par: { who: 'Yehuda', pic: '/pics/emek-haelah-valley-view.webp', alt: 'A wide valley of fields and hills',
  text: 'We hiked into the valy. I counted fiveteen sheep. A horse began to galop. I found a fragmint of clay. Then a vulcher flew overhead. Two boys were absint that day.',
  fix: [['valy', 'valley'], ['fiveteen', 'fifteen'], ['galop', 'gallop'], ['fragmint', 'fragment'], ['vulcher', 'vulture'], ['absint', 'absent']] },
 oops: { say: 'Avi spelled summon as sumon. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Ring the bell to <b>sumon</b> the boys.', opts: ['sum · mon: summon has two m’s.', 'summon ends with en.', 'summon has a long u.'], right: 0, n: 'mm',
- why: 'sum · mon: two m’s. <b>summon</b>.', pay: 'Double the m!', w: 'summon' },
-done: { say: 'I can spell closed syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'Ring the bell to <b>sumon</b> the boys.', opts: ['sum · mon: summon has two m’s.', 'Summon ends with en.', 'Summon has a long u.'], right: 0, n: 'mm',
+ why: 'sum · mon: two m’s. <b>Summon</b>.', pay: 'Double the m!', w: 'summon' },
+done: { say: 'I can spell closed syllables!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

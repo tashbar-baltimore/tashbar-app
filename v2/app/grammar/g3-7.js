@@ -12,16 +12,17 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var WS = 'Which is the subject?', TS = 'Tap every word of the subject.';
 GRU({
   id: 'gr-g3-7', code: 'GRAM.L03.05', game: { game: 'switch-yard', skill: 'GRAM.L03.05' },
-  alt: { 'The baby goat drank warm milk.': ['The little goat drank warm milk.'] },
+  alt: { 'The baby goat drank warm milk.': ['The little goat drank warm milk.'], 'The baby goat was asleep.': ['The donkey was asleep.', 'The goat was asleep.', 'The mother goat was asleep.', 'The baby donkey was asleep.', 'The mother donkey was asleep.', 'The mother was asleep.'] },
   skill: 'I can find the subject of a sentence.',
   builds: 'Level 3, Lesson 1: sentences and fragments',
   photos: [['/pics/g1-barn-p1.webp', 'Zeidy ties a string of lights to a tree while a donkey in a party hat looks on'], ['/pics/g1-barn-p5.webp', 'Eli holds on to Shmuli in the dark barn as Zeidy lifts a lantern'], ['/pics/g1-barn-p2.webp', 'Abba, Shmuli and Eli run happily down a dirt path toward the farm']],
-  hook: { label: 'Who is it about?', title: 'Every sentence is about someone or something.',
+  hook: { label: 'Who is it about?', title: 'Who is it <em>about</em>?',
     pic: '/pics/g1-barn-p1.webp', alt: 'Zeidy ties a string of lights to a tree beside a picnic table while a donkey in a party hat looks on',
+    pair: [{ text: '<b>Zeidy</b> tied the lights.' }, { text: '<b>The donkey</b> wore a hat.' }], point: 'The subject tells who or what the sentence is about.',
     lines: ['<b>Zeidy tied the lights to the tree.</b>', 'Who is this sentence about?', 'That part has a name: the subject.'] },
   hookb: P('Who is the sentence about?', sh('Zeidy tied the lights to the tree.'), ['the lights', 'the tree', 'Zeidy'], 2, 'Who tied the lights? Zeidy. The sentence is about him.', { pay: 'You found it!' }),
   warm: [
-    P('Sentence or fragment?', sh('Ran down the path.'), ['a whole sentence', 'a fragment'], 1, 'Who ran? It does not say. A fragment.'),
+    P('Sentence or fragment?', sh('Ran down the path.'), ['a whole sentence', 'a fragment', 'a question'], 1, 'Who ran? It does not say. A fragment.'),
     So('Sort the parts.', MS, [['the donkey', 0], ['wore a hat', 1], ['Abba', 0], ['ran to the farm', 1]], 'Who or what: <b>the donkey, Abba</b>. What happened: <b>wore a hat, ran to the farm</b>.')
   ],
   teach: [
@@ -81,7 +82,7 @@ GRU({
     fix: T('The baby goat drank milk.', ['The', 'baby', 'goat'], 'Fix it. Tap every word of the subject.', 'Who drank? <b>The baby goat</b>.') },
   mixed: [
     P('Which end mark fits?', '<p class="spsent">Eli shouts in fear:<br><b>Watch out for the donkey</b></p>', ['.', '?', '!'], 2, 'He shouts in fear. A strong command: an exclamation mark.'),
-    P('Command or exclamation?', sh('How warm the hay is!'), ['a command', 'an exclamation'], 1, 'It tells no one to do anything. It shows feeling.'),
+    P('Command or exclamation?', sh('How warm the hay is!'), ['a command', 'an exclamation', 'a question'], 1, 'It tells no one to do anything. It shows feeling.'),
     P('Which question matches?', sh('The goats are hungry.'), ['Are the goats hungry?', 'The goats are hungry?', 'Hungry are the goats?'], 0, 'Move <b>are</b> to the front: <b>Are the goats hungry?</b>')
   ],
   check: [
@@ -99,5 +100,5 @@ GRU({
     T('Is the little goat sleepy?', ['the', 'little', 'goat'], TS, 'Tell it: The little goat is sleepy. The subject is <b>the little goat</b>.')
   ],
   done: { say: 'I can find the subject!', pic: '/pics/g1-barn-p2.webp', alt: 'Abba, Shmuli and Eli run happily down a dirt path toward the farm',
-    made: 'Eli\'s barn story, with every who', home: 'say three sentences about your family. Who or what is each one about?' }
+    made: 'Eli\'s barn story, with every who', home: 'Say three sentences about your family. Who or what is each one about?' }
 });

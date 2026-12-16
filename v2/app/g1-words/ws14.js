@@ -8,9 +8,9 @@ game: { game: 'snowline', skill: 'WS.G1.U14' },
 v: 'i', known: ['a', 'i', 'o', 'e', 'u'],
 words: ['my', 'fly', 'cry', 'dry', 'sky', 'try', 'high', 'night', 'light', 'right', 'might', 'tight'],
 SENT: {
- my: 'This is ___ hat.', fly: 'Birds can ___.', cry: 'Babies ___ when they are hungry.', dry: 'Hang it up to ___.',
- sky: 'The ___ is blue.', try: 'I will ___ my best.', high: 'The kite flew up ___.', night: 'We sleep at ___.',
- light: 'Turn on the ___.', right: 'Turn ___ at the corner.', might: 'It ___ rain today.', tight: 'My shoe is too ___.'
+ my: 'This is ___ hat.', fly: 'Hop can not ___.', cry: 'Did the cub ___?', dry: 'The sun will ___ the mat.',
+ sky: 'The sun is in the ___.', try: 'Let me ___ it.', high: 'The kite is up ___.', night: 'We sleep at ___.',
+ light: 'Shut off the ___.', right: 'That is ___!', might: 'It ___ snow.', tight: 'My hat is ___.'
 },
 pat: { test: /igh|^[^aeiou]+y$/, isLong: /igh|y$|i[^aeiou]e$/, ls: ['short i, like pin', 'long i, like kite'],
  sort: [['long i, like kite', ['kite', 'pipe', 'ice', 'bike', 'spider', 'light']], ['short i, like pin', ['pin', 'fish', 'chicks', 'ink']]],
@@ -18,8 +18,9 @@ pat: { test: /igh|^[^aeiou]+y$/, isLong: /igh|y$|i[^aeiou]e$/, ls: ['short i, li
  near: ['t', 'n', 'l', 'r', 'f', 's', 'k', 'd'],
  other: ['pin', 'kit', 'hid', 'rid', 'fin', 'bit', 'dim', 'rip'],
  read: ['light', 'kite', 'bike', 'pipe'] },
-hook: { label: 'A light', title: 'It is dark in the <em>barn</em>.', pic: '/pics/g1-barn-p5.webp', alt: 'Eli holds on to Shmuli in the dark barn as Zeidy lifts a lantern',
- lines: ['It is dark, like <b>night</b>.', 'Zeidy has a <b>light</b>.', 'Say <b>light</b>: l, igh, t.', 'Three letters, i, g, h, say <b>long i</b>.'] },
+hook: { label: 'A light', title: 'It is <em>night</em>.', pic: '/pics/g1-barn-p5.webp', alt: 'Eli holds on to Shmuli in the dark barn as Zeidy lifts a lantern',
+ lines: ['Hop can not see!', 'Zeidy has a <b>light</b>.'],
+ point: ['Say <b>light</b>: l, igh, t.', 'Three letters, i, g, h, say <b>long i</b>.'], key: { parts: ['l', 'igh', 't'], at: [1] } },
 warm: [['goat', 'A goat eats grass.'], ['go', 'Let us go outside.']],
 teach: [
  { label: 'y', title: 'Watch me spell <em>my</em>.', parts: ['m', 'y'],
@@ -29,15 +30,15 @@ teach: [
  { label: 'light', title: 'Watch me spell <em>light</em>.', pic: '/pics/px-light.webp', parts: ['l', 'igh', 't'],
    notes: ['First sound: <b>l</b>.', 'Then <b>igh</b>, long i.', 'Last sound: <b>t</b>.'], end: 'l · igh · t. <b>light</b>!' }],
 who: { kind: 'who', say: 'How do you spell "night"? Who’s right?',
- opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'night' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'nit' }], right: 0,
+ opts: [{ name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'night' }, { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'nit' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'net' }], right: 0,
  why: 'n · igh · t. The i says its name, spelled <b>igh</b>: <b>night</b>.', pay: 'Shmuli used igh!', hint: 'Does the i say its name?' },
 we3: 'sky',
 chain: ['fit', 'fight', 'light', 'might', 'night', 'right', 'bright'],
-oops: { say: 'Shmuli wrote this. What went wrong?', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli', wrote: 'Birds can <b>fli</b>.',
- opts: ['fly ends in y. Here y says long i.', 'The first sound is wrong.', 'A sound is missing here.'], right: 0,
+oops: { say: 'Shmuli wrote this. Tap where it went wrong.', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli', wrote: 'A bee can <b>fli</b>.',
+ marks: [{ at: 2 }, { at: 0 }, { at: 1 }],
  why: 'f · l · y. Here long i is spelled <b>y</b>: <b>fly</b>.', pay: 'You used the y!', w: 'fly' },
 review: [['boat', 'The boat floats on the lake.'], ['snow', 'We play in the snow.']],
 heart: [['eye', 'Close one eye.'], ['buy', 'We buy milk at the store.']],
 done: { say: 'I can read and spell long i words!', pic: '/pics/g1-barn-p1.webp', alt: 'Zeidy ties a string of lights to a tree beside a picnic table',
- home: 'look at the sky at night. Say sky, night and light slowly.' }
+ home: 'Look at the sky at night. Say sky, night and light slowly.' }
 });

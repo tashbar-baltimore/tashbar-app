@@ -4,24 +4,25 @@
    Each group has its own word. Builds on: Lesson 7, nouns. Engine: gr-unit.js. Story: a day at Zeidy's farm. */
 var T = GR.tap, B = GR.build, So = GR.sort, P = GR.pick, W = GR.who, F = GR.find;
 var S = function (t) { return '<p class="spsent">' + t + '</p>'; };
-var OG = ['One thing', 'A group'], YN = ['Yes, a group', 'No, just one'];
+var OG = ['One thing', 'A group'];   /* rule 12: no 2-choice 'Does it name a group?': he taps every word that names a group (or just one) from 6 */
 GRU({
   id: 'gr-g2-11', code: 'GRAM.L02.11',
   skill: 'I can name a group with one word.',
   builds: 'Lesson 7: nouns',
   alt: { 'Come meet our flock of hens.': ['Come meet our flock of ducks.'] },
   photos: [['/pics/g1-barn-p8.webp', 'Shmuli, Eli and Zeidy laugh in the barn beside the mother goat and her little ones'], ['/pics/g1-barn-p2.webp', 'Abba, Shmuli and Eli run down a dirt path toward the farm'], ['/pics/g1-barn-p6.webp', 'Shmuli and Eli kneel in the hay beside a mother goat and her new baby']],
-  hook: { label: 'One word, many', title: 'One word for a whole group!',
+  hook: { label: 'One word, many', title: 'One word for a group.',
     pic: '/pics/g1-barn-p8.webp', alt: 'Shmuli, Eli and Zeidy laugh in the barn beside the mother goat and her little ones',
+    pair: [{ text: 'Many sheep together: a <b>flock</b>.' }, { text: 'Many boys learning together: a <b>class</b>.' }], point: 'One word can name a whole group.',
     lines: ['Many sheep together: a <b>flock</b>.', 'Many boys learning together: a <b>class</b>.', 'Today: words that name a <b>group</b>.'] },
-  hookb: P('Which word names a group?', '', ['goat', 'herd'], 1, 'A <b>herd</b> is many animals together.', { pay: 'One word, many animals!' }),
+  hookb: P('Which word names a group?', '', ['goat', 'herd', 'grass'], 1, 'A <b>herd</b> is many animals together.', { pay: 'One word, many animals!' }),
   warm: [
     T('The goats ate hay in the barn.', ['goats', 'hay', 'barn'], 'Tap the three nouns.', 'Nouns: <b>goats, hay, barn</b>.'),
     So('Sort: noun or not a noun?', ['Noun', 'Not a noun'], [['barn', 0], ['munched', 1], ['fence', 0], ['quickly', 1]], 'Nouns: <b>barn, fence</b>.')
   ],
   teach: [
     { label: 'a group', title: 'A <em>collective noun</em> names a group.', text: 'A flock of sheep ran past.',
-      steps: [['<b>sheep</b>: many animals.', [3], 'hB'], ['<b>flock</b>: one word for the whole group.', [1], 'hA'], ['<b>flock</b> is a collective noun.', []]],
+      steps: [['<b>Sheep</b>: many animals.', [3], 'hB'], ['<b>Flock</b>: one word for the whole group.', [1], 'hA'], ['<b>Flock</b> is a collective noun.', []]],
       end: 'A collective noun names a whole group.' },
     { label: 'groups of people', title: 'Groups of people have names too.', text: 'Our class sang with the whole family.',
       steps: [['A <b>class</b>: boys who learn together.', [1], 'hA'], ['A <b>family</b>: people who live together.', [6], 'hA'], ['A <b>team</b>: boys who play together.', []]],
@@ -40,18 +41,18 @@ GRU({
   L1: [
     So('Sort: one thing or a group?', OG, [['team', 1], ['ball', 0], ['family', 1], ['cup', 0]], 'Groups: <b>team, family</b>.'),
     So('Sort: one thing or a group?', OG, [['flock', 1], ['bird', 0], ['crowd', 1], ['hat', 0]], 'Groups: <b>flock, crowd</b>.'),
-    P('Does it name a group?', '<b>crowd</b>', YN, 0, 'A <b>crowd</b> is many people together.'),
-    P('Does it name a group?', '<b>chair</b>', YN, 1, 'A <b>chair</b> is just one thing.'),
-    P('Does it name a group?', '<b>bunch</b>', YN, 0, 'A <b>bunch</b> of grapes: many grapes together.'),
-    P('Does it name a group?', '<b>tree</b>', YN, 1, 'A <b>tree</b> is just one thing.')
+    F('Tap every word that names a group.', ['crowd', 'chair', 'bunch', 'tree', 'flock', 'cow'], ['crowd', 'bunch', 'flock'], 'A <b>crowd</b> of people, a <b>bunch</b> of grapes, a <b>flock</b> of birds: groups.'),
+    F('Tap every word that names a group.', ['team', 'goat', 'class', 'hen', 'herd', 'bee'], ['team', 'class', 'herd'], 'A <b>team</b>, a <b>class</b>, a <b>herd</b>: each names a group.'),
+    F('Tap every word that names just one thing.', ['chair', 'swarm', 'tree', 'crowd', 'apple', 'herd'], ['chair', 'tree', 'apple'], 'A <b>chair</b>, a <b>tree</b>, an <b>apple</b>: just one thing each.'),
+    F('Tap every word that names a group.', ['bunch', 'cow', 'team', 'boy', 'flock', 'plum'], ['bunch', 'team', 'flock'], 'A <b>bunch</b>, a <b>team</b>, a <b>flock</b>: each names a group.')
   ],
   L2: [
     T('A crowd watched the team play.', ['crowd', 'team'], 'Tap the two collective nouns.', 'Groups: <b>crowd, team</b>.'),
     T('Our class saw a herd of goats.', ['class', 'herd'], 'Tap the two collective nouns.', 'Groups: <b>class, herd</b>.'),
     T('My family ate a bunch of grapes.', ['family', 'bunch'], 'Tap the two collective nouns.', 'Groups: <b>family, bunch</b>.'),
-    P('Which is the collective noun?', '<b>A swarm of bees buzzed by.</b>', ['bees', 'swarm', 'buzzed'], 1, '<b>swarm</b> names the whole group.'),
-    P('Which is the collective noun?', '<b>The class visited the farm.</b>', ['farm', 'visited', 'class'], 2, '<b>class</b> names a group of boys.'),
-    P('Which is the collective noun?', '<b>Eli fed a flock of chickens.</b>', ['chickens', 'flock', 'Eli'], 1, '<b>flock</b> names the whole group of hens.')
+    P('Which is the collective noun?', '<b>A swarm of bees buzzed by.</b>', ['bees', 'swarm', 'buzzed'], 1, '<b>Swarm</b> names the whole group.'),
+    P('Which is the collective noun?', '<b>The class visited the farm.</b>', ['farm', 'visited', 'class'], 2, '<b>Class</b> names a group of boys.'),
+    P('Which is the collective noun?', '<b>Eli fed a flock of chickens.</b>', ['chickens', 'flock', 'Eli'], 1, '<b>Flock</b> names the whole group of hens.')
   ],
   L3: [
     P('Which word fits?', 'A ___ of cows ate grass.', ['swarm', 'class', 'herd'], 2, 'Cows in a group: a <b>herd</b>.'),
@@ -76,7 +77,7 @@ GRU({
     fix: B('A swarm of bees flew by.', 'Fix it. Build it right.', 'Bees in a group: a <b>swarm</b>.', ['herd']) },
   mixed: [
     T('The boys fed three geese.', ['boys', 'geese'], 'Tap the two plural nouns.', 'More than one: <b>boys, geese</b>.'),
-    P('Which is written right?', '', ['We came on Monday.', 'We came on monday.'], 0, 'A day of the week gets a capital: <b>Monday</b>.'),
+    P('Which is written right?', '', ['We came on Monday.', 'We came on monday.', 'we came on Monday.'], 0, 'A day of the week gets a capital: <b>Monday</b>.'),
     P('Which is the subject?', '<b>Zeidy milked the cow.</b>', ['Zeidy', 'milked', 'cow'], 0, 'Who milked? <b>Zeidy</b>. He is the subject.'),
     So('Sort: sentence or fragment?', ['Sentence', 'Fragment'], [['The hens clucked.', 0], ['A flock of hens.', 1], ['Pita ran.', 0], ['In the barn.', 1]], 'Sentences: <b>The hens clucked. Pita ran.</b>')
   ],
@@ -85,15 +86,15 @@ GRU({
     P('Which word fits?', 'A ___ of birds sat on the barn.', ['flock', 'herd', 'team'], 0, 'Birds in a group: a <b>flock</b>.'),
     P('Which word fits?', 'Our ___ learns in Room 4.', ['herd', 'class', 'swarm'], 1, 'Boys who learn together: a <b>class</b>.'),
     T('The family watched a herd of cows.', ['family', 'herd'], 'Tap the two collective nouns.', 'Groups: <b>family, herd</b>.'),
-    P('Which is the collective noun?', '<b>A crowd walked to the farm.</b>', ['walked', 'crowd', 'farm'], 1, '<b>crowd</b> names many people.'),
+    P('Which is the collective noun?', '<b>A crowd walked to the farm.</b>', ['walked', 'crowd', 'farm'], 1, '<b>Crowd</b> names many people.'),
     W('Two of them. Who\'s right?', 'a ___ of grapes', ['Chaim', 'a bunch of grapes'], ['Naftali', 'a flock of grapes'], 0, 'Grapes grow in a <b>bunch</b>. A flock is birds.'),
     B('A herd of cows ate hay.', 'Build it. Pick the right group word.', 'Cows in a group: a <b>herd</b>.', ['class'], { show: S('A ___ of cows ate hay.') }),
-    P('Does it name a group?', '<b>team</b>', YN, 0, 'A <b>team</b> is boys who play together.'),
-    P('Does it name a group?', '<b>goat</b>', YN, 1, 'A <b>goat</b> is just one animal.'),
+    F('Tap every word that names a group.', ['team', 'goat', 'swarm', 'desk', 'class', 'egg'], ['team', 'swarm', 'class'], 'A <b>team</b>, a <b>swarm</b>, a <b>class</b>: each names a group.'),
+    F('Tap every word that names just one thing.', ['goat', 'herd', 'cup', 'crowd', 'hat', 'flock'], ['goat', 'cup', 'hat'], 'A <b>goat</b>, a <b>cup</b>, a <b>hat</b>: just one each.'),
     T('A swarm of bees chased the team.', ['swarm', 'team'], 'Tap the two collective nouns.', 'Groups: <b>swarm, team</b>.'),
     P('Which word fits?', 'A ___ of fish swam by.', ['herd', 'team', 'school'], 2, 'Fish swim in a <b>school</b>.'),
     B('Our class went to the farm.', 'Build it. Pick the right group word.', 'Boys who learn together: a <b>class</b>.', ['herd'], { show: S('Our ___ went to the farm.') })
   ],
   done: { say: 'I can name a group with one word!', pic: '/pics/g1-barn-p6.webp', alt: 'Shmuli and Eli kneel in the hay beside a mother goat and her new baby',
-    made: 'The farm sign you fixed', home: 'name three groups at home: a family, a bunch, a stack.' }
+    made: 'The farm sign you fixed', home: 'Name three groups at home: a family, a bunch, a stack.' }
 });

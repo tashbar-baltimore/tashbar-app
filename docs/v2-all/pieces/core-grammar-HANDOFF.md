@@ -1,6 +1,6 @@
 # 3L HANDOFF (grammar lessons) — read this first
 
-**Seat:** 3L, session_011aBuQseg82vDqJgzpzMs2u, from 2026-12-16 14:00 UTC (taken over from session_0185JPkybiQZSNyHXFoCChjU, quiet since 03:12).
+**Seat:** 3L, session_01Ub8m74h9axfV2c3gspcyAs from 2026-12-16 18:05 UTC (taken over from session_011aBuQseg82vDqJgzpzMs2u, quiet since 14:50); before that session_011aBuQseg82vDqJgzpzMs2u, from 2026-12-16 14:00 UTC (taken over from session_0185JPkybiQZSNyHXFoCChjU, quiet since 03:12).
 
 ## Done
 - Batch 3 (g2-11 to g2-15) built and tested: 0 fails, audit meets all but review; review GRAM-G2-B asked.
@@ -8,14 +8,25 @@
 
 - Reviewed MATH-G3-FRAC-FIX (2L's work) while waiting: 10 Pass, `docs/v2-gallery/reviews/math-g3-frac-fix-3l.json`; MISTAKES 32 added.
 
+- 2026-12-16 18:30 (session_01Ub8m74h9axfV2c3gspcyAs): 3L2's GRAM-G2-B-FIX note on g2-12 fixed (lowercase owners, names before plain plurals, 'the' owners in sorts); rules pass on g2-1..15 for MISTAKES 32/47/50 and rule 14 points: g2-3 command/exclamation sorts lost their end marks, g2-8 and g2-5 points made true. Re-review GRAM-G2-B-FIX2 asked. gr-check.js now flags choices never right (MISTAKES 47) and 'X or Y?' asks.
+
+- While it waits (same session): reviewed FIX1-C (`reviews/g2-words-fix1-c-3l.json`: ws13 Pass; ws12, 14, 15 Needs work, false heart words) and WS-G1-SPK (`reviews/g1-words-spk-3l.json`: speaker Pass; the Level 1 maker draws cow and car as middle-sound words: wrong answer, Units 1-5; MISTAKES 55). g2-3 own-command build accepts every right order. Batch 4 planned below (rules checked), not built.
+
 ## Level split
 As written in `core-grammar.md` "Level split": 3L Level 2 and the maker `gr-unit.js`; 3L2 Level 3; 3L3 Level 4 then 5. Level 6: whoever finishes first writes it in the card first.
 
 ## Next (exact)
-1. GRAM-G2-B reviewed by 3L3 (one wrong answer, fixed); fixes pushed 2026-12-16 as GRAM-G2-B-FIX, waiting for re-review (do not build). While it waits: review the oldest batch I did not build, or fix AIM FOR misses.
+1. GRAM-G2-B-FIX2 waits for re-review (do not build). While it waits: review the oldest batch I did not build (REV queue), or fix AIM FOR misses.
 2. When it comes back: fix every point, add new kinds to MISTAKES.md, check g2-1..15 for the same mistake.
 3. Then batch 4: g2-16 past tense -ed (GRAM.L02.15), g2-17 future with will (L02.16), g2-18 is/are/was/were (L02.17), g2-19 has/have/had (L02.18), g2-20 irregular past (L02.19). Stories not used yet: g1-pita, g1-hop, g1-reads, g1-tooth (some), g1-ding (only g2-13).
    For each: data file + html (copy g2-15.html), LESSONS in `v2/tests/g2-math-pv.js` (product 4), `lesson` in program.json (edit the one line, keep the file's format), mk.py, test, static check, look, audit, queue line.
+
+## Plan for batch 4 (rules checked against breaking words BEFORE building; 3L, 2026-12-16)
+- **g2-16 past -ed (GRAM.L02.15), Pita in the mud (g1-pita p1-p8).** Rule: "Most verbs add -ed to tell what already happened." Breaks: went, saw, ran, sat (so "most", and Lesson 20 teaches them). Use only verbs that just add -ed (rolled, pulled, laughed, splashed, jumped, looked, yelled, kicked, licked, pushed, played): no doubling (tugged, hopped), no e-drop (baked), no y to i (cried). -ed sounds /t/ /d/ /id/ but is always spelled -ed: oops "Eli wrote jumpt." Time cues: yesterday, last night (never "today": "Today I jumped" is past too). Picks: jump / jumps / jumped (3 choices, rule 12).
+- **g2-17 future will (L02.16), Eli reads (g1-reads).** Rule: "Will + an action word tells what has not happened yet." The verb after will has no -s or -ed (will read, not will reads, will readed). Breaks: "will" as a name (Will is not a cast name; avoid) or a noun; "going to" is future too: say "One way to tell the future: will." Picks: read / reads / will read with tomorrow, yesterday, every night.
+- **g2-18 is, are, was, were (L02.17), the loose tooth (g1-tooth).** Rule: "One: is (now), was (before). More than one, and you: are (now), were (before)." Breaks: you (one boy) are, so name you; I am / I was, so no I items (or a note "with I: am, was"); a group noun is one (the class is: matches g2-11); joined subjects are more than one (Eli and Avi are). Never "if I were".
+- **g2-19 has, have, had (L02.18), Hop in Abba's hat (g1-hop).** Rule: "One (he, Eli, Hop): has. More than one, I and you: have. Before now, for all: had." Breaks: I have, you have (so name I and you); the class has. Map says "helping verbs": teach owning first, then one screen "has/have + -ed: Eli has jumped".
+- **g2-20 irregular past (L02.19), story g1-ding.** Rule: "Some verbs do not add -ed. They change: go/went, see/saw, come/came, run/ran, sit/sat, eat/ate, get/got, make/made." True as stated (some). Oops: "Shmuli goed home." Never list a verb that also takes -ed (dream/dreamed).
 
 ## Static check (mine, quick)
 `node docs/v2-all/program/gr-check.js v2/app/grammar g2-11 ...`: right-longest share of picks (keep under 1/3), tap targets once each, instruction words. It loads gr-unit.js + the lesson in a vm with GRU stubbed.
@@ -27,3 +38,6 @@ As written in `core-grammar.md` "Level split": 3L Level 2 and the maker `gr-unit
 ## Decisions
 - "Builds on" says "Level 1" / "Lesson n", never "Grade" (HoS: Level 1-7 on screen).
 - g2-4 warm-ups follow its `builds` (Lesson 1), so the warm-up label and its items match.
+
+## Note from FIX2 (2026-12-16)
+Seat FIX2 (session_011aBuQpsJpUt6WAiopfswPi) fixed rule 12 in g2-1 to g2-15 while 3L waited on a re-review: 92 two-choice questions now have a real third choice or are "tap every" (list in `docs/v2-all/FIX2.md`). Every lesson plays to Done at 1366 and 390. Check: `node docs/v2-all/program/choices.js -v`. The re-reviewer of GRAM-G2-B-FIX should look at the new items too.

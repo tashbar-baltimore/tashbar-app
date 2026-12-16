@@ -3,6 +3,14 @@
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var PV = window.PV = {};
+  /* RULE 14 (HoS 2026-12-16: "draw the reader's attention to the right parts"): two examples side by side, numbered and big,
+     and the point (or the question, on an opening that asks it) in its own box under them. items: [{text, pic?, alt?}, ...];
+     tag: the small word over the box ('The point' unless given). Same look as hook.pair in the Word Study and grammar makers. */
+  PV.pair = function (items, point, tag) {
+    return '<div class="hpair">' + items.map(function (p, k) {
+      return '<div class="hpc">' + (p.pic ? '<img src="' + p.pic + '" alt="' + (p.alt || '') + '">' : '') + '<p><span class="hpn">' + (k + 1) + '</span>' + p.text + '</p></div>'; }).join('<div class="hpvs" aria-hidden="true">⇄</div>') +
+      '</div>' + (point ? '<div class="hpoint"><span>' + (tag || 'The point') + '</span>' + point + '</div>' : '');
+  };
   PV.$ = $; PV.$$ = $$;
   PV.rnd = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); };
   PV.pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
@@ -499,6 +507,7 @@
     if (it.kind === 'nline') {   /* Level 1 (seat 2L0): count on or back on a number line of 11 numbers. it.from is gold; he taps each number
        he lands on, one hop at a time (it.by hops; minus counts back). Tapping the start again, or skipping a number, is a miss. */
       var top = Math.max(it.from, it.from + it.by), bot = Math.min(it.from, it.from + it.by), lo = Math.max(0, Math.min(bot - 2, top + 2 - 10)), nat = 0, hits = [];
+      if (it.max != null && lo + 10 > it.max) lo = Math.max(0, it.max - 10);   /* it.max: the strip never shows a number past it (count back within 20) */
       PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="nl" id="nl"></div><div class="nlh">' + (quiet ? '' : 'Tap where each hop lands.') + '</div>');
       var drawL = function () { var h = ''; for (var v = lo; v < lo + 11; v++) { var hi = hits.indexOf(v);
           h += '<button class="nlb' + (v === it.from ? ' st' : '') + (hi >= 0 ? ' hit' : '') + '" data-nl="' + v + '"' + (hi >= 0 ? ' data-h="' + (hi + 1) + '"' : '') + '>' + v + '</button>'; }
@@ -523,7 +532,7 @@
     }
     if (it.kind === 'pay') {   /* make an amount: tap coins from the bank into the tray; tap a coin in the tray to take it back */
       var tray = [];
-      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="bank">' + ['q', 'd', 'n', 'p'].map(function (c) { return PV.coin(c, 'data-coin="' + c + '"'); }).join('') + '</div>' +
+      PV.show(sc, head + STAGE.say(it.say) + (it.show || '') + '<div class="bank">' + (it.bank || ['q', 'd', 'n', 'p']).map(function (c) { return PV.coin(c, 'data-coin="' + c + '"'); }).join('') + '</div>' +
         '<div class="tray" id="tr"></div><div class="runline" id="rl"></div><div style="text-align:right"><button class="trade" id="mkc" style="font-size:22px;padding:12px 26px">Check</button></div>');
       var drawT = function () { $('#tr').innerHTML = tray.length ? tray.map(function (c, i) { return PV.coin(c, 'data-tc="' + i + '"'); }).join('') : '<em>Tap coins to put them here.</em>';
         $('#rl').innerHTML = quiet || it.noTotal ? '' : it.from != null ? it.from + '¢ + ' + PV.csum(tray) + '¢ change = <b>' + (it.from + PV.csum(tray)) + '¢</b>' + (it.from + PV.csum(tray) === 100 ? ' = $1 ✔' : '') : 'In the tray: <b>' + PV.csum(tray) + '¢</b>';
@@ -549,14 +558,26 @@
     if (it.kind === 'tset') {   /* set the clock: move the hands to a time */
       var ch = it.sh || 12, cm = it.sm || 0;
       PV.show(sc, head + STAGE.say(it.say) + '<div class="ask2"><div id="ck"></div><div>' +
-        '<div class="tset"><b>Minute hand</b><button class="trade" data-mv="-' + (it.step || 5) + '">− ' + (it.step || 5) + ' min</button><button class="trade" data-mv="' + (it.step || 5) + '">+ ' + (it.step || 5) + ' min</button></div>' +
-        '<div class="tset"><b>Hour hand</b><button class="trade" data-hv="-1">− 1 hour</button><button class="trade" data-hv="1">+ 1 hour</button></div>' +
+        '<div class="tset"><b>' + (it.names ? it.names[0] : 'Minute hand') + '</b><button class="trade" data-mv="-' + (it.step || 5) + '">− ' + (it.step === 30 ? 'half hour' : (it.step || 5) + ' min') + '</button><button class="trade" data-mv="' + (it.step || 5) + '">+ ' + (it.step === 30 ? 'half hour' : (it.step || 5) + ' min') + '</button></div>' +
+        '<div class="tset"><b>' + (it.names ? it.names[1] : 'Hour hand') + '</b><button class="trade" data-hv="-1">− 1 hour</button><button class="trade" data-hv="1">+ 1 hour</button></div>' +
         '<div style="text-align:right;margin-top:12px"><button class="trade" id="tck" style="font-size:22px;padding:12px 26px">Check</button></div></div></div>');
       var drawC = function () { $('#ck').innerHTML = PV.clock(ch, cm, { ring: !quiet && !it.noRing }); };
       $$('[data-mv]').forEach(function (b) { b.onclick = function () { cm += +b.dataset.mv; if (cm >= 60) { cm -= 60; ch = ch % 12 + 1; } if (cm < 0) { cm += 60; ch = ch === 1 ? 12 : ch - 1; } STAGE.tone([[600, .03, .05, 'sine']]); drawC(); }; });
       $$('[data-hv]').forEach(function (b) { b.onclick = function () { ch = ((ch - 1 + +b.dataset.hv + 12) % 12) + 1; STAGE.tone([[450, .04, .06, 'sine']]); drawC(); }; });
       $('#tck').onclick = function () { finish(ch === it.h && cm === it.m, PV.tstr(ch, cm), $('#tck'), it.why || ('The clock shows ' + PV.tstr(ch, cm) + '. We need ' + PV.tstr(it.h, it.m) + '.')); };
       drawC(); return;
+    }
+    if (it.kind === 'units') {   /* Level 1 (seat 2L0): measure with units. A rope it.n units long (it.n <= 10); he lays cubes end to end with + 1 cube (- 1 takes one off);
+       when the cubes reach the end exactly, the keypad shows and he writes how many. In the check the cubes are already laid. it.color: the rope's colour */
+      var uN = quiet ? it.n : 0;
+      PV.show(sc, head + STAGE.say(it.say || 'Lay cubes under it. How long is it?') + (it.show || '') + '<div class="umeas"><div class="urib" style="width:' + it.n * 9 + '%;background:' + (it.color || '#a0522d') + '"></div><div class="ucubes" id="uc"></div></div>' +
+        (quiet ? '' : '<div class="hopbtns"><button class="trade" data-ub="-1">− 1 cube</button><button class="trade" data-ub="1">+ 1 cube</button></div>') + '<div class="runline" id="rl"></div><div id="w"></div>');
+      var drawU = function () { var h = ''; for (var k = 0; k < uN; k++) h += '<span class="ucube' + (k >= it.n ? ' over' : '') + '"></span>'; $('#uc').innerHTML = h;
+        if (!quiet) $('#rl').innerHTML = uN < it.n ? (uN ? uN + ' cubes. Keep going to the end.' : 'Start at the left end.') : uN > it.n ? 'Too many! It goes past the end.' : 'Right to the end. How many cubes?';
+        if (uN === it.n && !$('#w').innerHTML) PV.pad($('#w'), function (val, el) { finish(val === it.n, val, el, it.why); });
+        if (uN !== it.n) $('#w').innerHTML = ''; };
+      $$('[data-ub]').forEach(function (b) { b.onclick = function () { uN = Math.max(0, Math.min(11, uN + +b.dataset.ub)); STAGE.tone([[440 + uN * 30, .04, .06, 'sine']]); drawU(); }; });
+      drawU(); return;
     }
     if (it.kind === 'rmeas' && !quiet && !it.nodrag) {   /* measure with a real move: slide the ruler so 0 lines up with the ribbon, then tap where it ends */
       var ra = it.start || 0, rN = it.cm ? 30 : 12, rU = it.cm ? 76 / 2.54 : 76, ro = ra ? 0 : (ra + it.n + 2 <= rN ? 2 : 1), rmoved = false;
@@ -655,11 +676,11 @@
         (it.mode === 'color' ? '<div style="text-align:right"><button class="trade" id="hck" style="font-size:22px;padding:12px 26px">Check</button></div>' : ''));
       var drawHC = function () { var h = ''; for (var v = 1; v <= hmax; v++) h += '<button class="hcc' + (hon[v] ? ' ' + hon[v] : '') + '" data-hc="' + v + '">' + v + '</button>';
         $('#hc').innerHTML = h;
-        if (!quiet) $('#rl').innerHTML = it.mode === 'color' ? 'Tap each one. Look for stripes!' : 'Tap the next number.';
+        if (!quiet) $('#rl').innerHTML = it.mode === 'color' ? 'Tap each one. Look for stripes!' : it.line || 'Tap the next number.';
         $$('#hc [data-hc]').forEach(function (b) { b.onclick = function () { var v = +b.dataset.hc;
           if (it.mode === 'color') { if (hon[v] === 'shown') return; hon[v] = hon[v] ? '' : 'on'; STAGE.tone([[480 + (v % 10) * 30, .03, .05, 'sine']]); drawHC(); return; }
           if (hon[v]) return; var want = hlast + it.j;
-          if (v !== want) { it.res = 'You tapped ' + v + '. ' + hlast + ' + ' + it.j + ' = ' + want + '.'; finish(false, v, b, it.why); return; }
+          if (v !== want) { it.res = 'You tapped ' + v + '. ' + hlast + (it.j < 0 ? ' − ' + -it.j : ' + ' + it.j) + ' = ' + want + '.'; finish(false, v, b, it.why); return; }
           hon[v] = 'on'; hlast = v; hnext++; STAGE.tone([[560 + hnext * 60, .05, .08, 'sine']]); drawHC();
           if (hnext >= it.need) finish(true, v, $('#hc'), it.why); }; });
       };
@@ -895,10 +916,10 @@
         '<div class="opbtns"><button class="pk" data-op="+">+ Add</button><button class="pk" data-op="-">− Take away</button></div><div id="w"></div>');
       $$('[data-op]').forEach(function (b) { b.onclick = function () {
         if ($('#w').innerHTML) return;
-        var ok = b.dataset.op === it.op; b.classList.add(ok ? 'pick' : 'nope');
+        var useAlt = it.alt && b.dataset.op === it.alt, ok = b.dataset.op === it.op || useAlt; b.classList.add(ok ? 'pick' : 'nope');   /* it.alt: a second right sign (adding up to a missing part), shown as it.altEq */
         if (!ok) { finish(false, b.dataset.op, b, it.whyOp || it.why); return; }
         STAGE.tone([[660, .06, .08, 'sine']]);
-        $('#w').innerHTML = '<div class="num" style="text-align:center">' + it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ?</div><div id="w2"></div>';
+        $('#w').innerHTML = '<div class="num" style="text-align:center">' + (useAlt ? it.altEq : it.a + (it.op === '+' ? ' + ' : ' − ') + it.b + ' = ?') + '</div><div id="w2"></div>';
         PV.pad($('#w2'), function (val, el) { finish(val === it.n, val, el, it.why); });
       }; });
       return;
@@ -971,7 +992,7 @@
     }
     if (it.kind === 'sign') {   /* tap <, = or > between two numbers */
       var pa = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.a).concat([6])) + '</div>' : '', pb = it.pics ? '<div class="picbox" style="min-height:0">' + PV.pieces.apply(null, PV.hto(it.b).concat([6])) + '</div>' : '';
-      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp' + (Math.max(it.a, it.b) >= 10000 ? ' bigs' : '') + '"><div>' + pa + '<b class="num">' + PV.big(it.a) + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + PV.big(it.b) + '</b></div></div>');
+      PV.show(sc, head + STAGE.say(it.say || 'Tap the right sign.') + '<div class="cmp' + (Math.max(it.a, it.b) >= 10000 ? ' bigs' : '') + '"><div>' + pa + '<b class="num">' + (it.la || PV.big(it.a)) + '</b></div><div class="signs">' + ['<', '=', '>'].map(function (g) { return '<button class="sg" data-g="' + g + '">' + g + '</button>'; }).join('') + '</div><div>' + pb + '<b class="num">' + (it.lb || PV.big(it.b)) + '</b></div></div>');
       var want = it.a > it.b ? '>' : it.a < it.b ? '<' : '=';
       $$('[data-g]').forEach(function (b) { b.onclick = function () { var ok = b.dataset.g === want; b.classList.add(ok ? 'pick' : 'nope'); finish(ok, b.dataset.g, b, it.why || PV.whyCmp(it.a, it.b)); }; });
       return;

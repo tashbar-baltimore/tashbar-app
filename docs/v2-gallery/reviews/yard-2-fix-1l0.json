@@ -1,0 +1,26 @@
+{
+ "batch": "YARD-2-FIX (The Builders' Yard: every YARD-2 point; A6 Add On)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of the Yard)",
+ "date": "2026-12-16",
+ "kind": "game re-review",
+ "supersedes": "yard-2-2l0.json",
+ "how": "Read commit 1a7849b9 (game.js change(), bank.js A6, help.js addon). Worked change() by hand: + on blocks at 9 9 chains (blocks 0, beams 0, slabs 1), below-100 rungs refuse a slab; - on blocks at 1 0 0 breaks a slab then a beam (0 9 9), the trade words in that order. Loaded bank.js in node: A1 holds [99, 1], judge('100') ok; A6 469 items all n + k with no trade and below 100, judge right on every one, no item twice (352 add tens, 117 add ones). Ran node v2/tests/yard.js: 15 OK, 0 FAIL (trades chain both ways with the real buttons; A1 and A6 built with the buttons; 1366 and 390 runs).",
+ "scores": {
+  "play": 4,
+  "skill": 4,
+  "look": 3,
+  "phone": 4,
+  "answers": 5,
+  "help": 4,
+  "money": 4
+ },
+ "overall": 3,
+ "verdict": "Pass",
+ "ready": "Ready",
+ "wrong_answers": [],
+ "answers": "All right: A1 99 + 1 = 100 now buildable; A6 469 of 469.",
+ "notes": [
+  "A6 is three quarters 'add tens' (352 of 469): fine for Lesson 8, but a run of 5 can come out all tens; drawing tens and ones half and half would match the lesson's 34 + 20, 34 + 5 pair.",
+  "Look stays 3 until the GAME-E5-2 pictures (as the row says)."
+ ]
+}

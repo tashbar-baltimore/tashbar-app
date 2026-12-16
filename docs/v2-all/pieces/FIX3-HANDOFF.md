@@ -1,0 +1,60 @@
+# FIX3 HANDOFF (rule 14 everywhere: his eye goes to the point)
+
+Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
+
+## Done (all pushed to claude/v2-all)
+1. **Word Study openings, Levels 4-5** (g4-words ws1-26, ws28; g5-words ws1-28; 55 units): `hook.pair` (two example sentences,
+   the key word marked, a library picture each where both have one) + `hook.point` (the rule, its own box) + a short label title.
+   Every point checked against breaking words: no o-plural rule (pianos), "often" for tch (much, rich), y to i only after a
+   consonant (play, played), able/ible described for the two words shown, not promised for all.
+2. **Word Study openings, Level 2 Units 1-6** (FIX1 had finished them): pair + point with word pictures; `decodable.py` still 0 READS
+   in Units 1-6 (the points avoid say, silent, read, letters, blue, fixed).
+3. **Grammar openings, Level 2** (g2-1..g2-15): pair + point, only the part that matters marked (the end mark, the -s, the repeated
+   words), every sentence 8 words or fewer. Levels 3-4 already had them (3L2, 3L3).
+4. **Math openings that compare two things** (g2 pv3; g3 frac3b, frac3d, pv10k, times5, div1; g4 pv5c): the two side by side and big,
+   "The question" in its own box (not the answer: the next screen asks it). New stage helper `PV.pair(items, point, tag)` in
+   `v2/app/stage/pv.js` (same look as hook.pair). The other math openings are one story problem each (nothing to set side by side).
+   Math teach screens (`worked()`): the model is the biggest thing and the point ends in its own green box: they meet the rule as they are.
+5. **Capitals** (every sentence starts with a capital): Level 4-5 Word Study (about 350 lines), grammar Levels 2-4 (about 130),
+   every "At home" line in every subject (66), Level 2 Word Study Units 1-6, math eq6 / times0. Letter patterns are never capitalized
+   (that would show a different spelling): "ea can say short e" became "The team ea can say short e"; "x, then es!" became
+   "It ends in x, so add es!"; spelling hints became "Spell it: r, ou, t, then silent e."
+   Left small on purpose: the capitals lesson's practice sentences (grammar g3-3, g4-7 `show: S(...)`), sound-box labels on a
+   teach screen ("<b>te</b>: long e again.": the letters as written), and bold quotes from a sentence in grammar ("What did he do? <b>hung the chain</b>").
+6. **focus.py** (the check): reads JS strings with a scanner (escaped quotes broke the old pattern, so it missed many and flagged
+   pieces), skips header comments, comments, the end of a joined string (n + ' is bigger.'), sentences he fixes, sound-box labels;
+   `pair` no longer matches "repair". Now: 1 small letter (a false flag: a ternary in g3 est2 line 34, left) and 0 openings.
+7. **Word Study openings, Level 2 Units 7-15** (after FIX1-C): pair + point with word pictures (ws15 has none: no cube/few picture),
+   capitals; `decodable.py` 0 READS in all of Level 2.
+8. **Play runs (1366 and 390 with misses), all 0 fails:** Level 4-5 openings 94 OK; g5-words ws21-28 16 OK; Level 2 Word Study
+   ws1-15 and grammar g2-1..15 30 OK; grammar g3-2, g3-13, g3-15, g4-12 8 OK; 9 math pages 18 OK; aside fixes 16 OK.
+9. **Capitals behind a closing aside:** focus.py read "(Not in wind.)" as the end, so a line ending in ")" was never checked. Now it
+   drops the aside first: 33 more lines fixed in Word Study (teach ends "The ew is often at the end: stew. (Too, zoo ...)").
+10. **Rules audit** (audit.py) on Level 2 Word Study and grammar: no lesson got worse (g2-13 now meets every rule). The ws3, ws8-10,
+   ws12, ws15 fails are the old g2-words.json review (FIX1's re-reviews need "supersedes"), not rule 14.
+11. **Review Rooms:** capitals 0; titles over 6 words listed for the keeper in `docs/v2-all/pieces/reading-review-rooms.md`.
+   Other folders (k-numbers, k-shapes, kodesh, writing, math): the 28 flags there are comments, spoken chant halves and sentence
+   pieces; nothing to fix.
+12. FIX1-C: 3L claimed it a moment before me; my read is a note on its row (not a review).
+
+## Owners told (only these parts of their files changed)
+- 1L2 (g4-words, g5-words): `hook:` blocks and capitals. 1L / FIX1 (g2-words ws1-15): `hook` and capitals.
+- 3L (grammar g2-*): hook pair/point, capitals. 3L2 / 3L3: capitals only (g3-2, g3-13, g3-15, g4-12).
+- 2L (g2-g5 math): 7 openings, home lines, eq6, times0. 2L0 (g1-math): home lines. BLEND (stage): `PV.pair` added, nothing else.
+
+## Next (exact)
+1. Audit of Levels 4-5 Word Study + 9 math pages (running), then the FIX3-A review line in LANES.
+2. While FIX3-A waits: item 3 below.
+3. Reading (Review Rooms, `review-room/lessons/T-*.json`, keeper session_01XZmJ1bT8T33afRojZfnMYx): rule 14 not checked by any script
+   yet; extend focus.py to read the JSON lessons, then fix with the keeper.
+4. Games are not lessons: rule 15 is theirs.
+
+## Pictures wanted (seat ART-PX): the pair shows no pictures until both sides have one
+gym, sukkah being built, night sky darkness, wonderful sight, happily, funniest joke, interstate highway, fish underwater, unlock a gate,
+a wrapped present, a boy presenting a project, cows in a pasture, treasure chest, long distance flight, patience (waiting), microscope,
+careful with glass, sweet cake, hotel suite, preheating an oven, a misspelled word, menorah in the dark, a smiling baby with no teeth,
+decorating a sukkah, a train carrying people, inspecting a sukkah, bicycle, tricycle, fishbowl, stars at night.
+
+## How to run the checks
+- `python3 docs/v2-all/program/focus.py --md docs/v2-all/FOCUS.md`; `python3 docs/v2-all/program/decodable.py`
+- Play: a runner that requires `v2/tests/g2-math-pv.js` with `G2ONLY=g4-words/ws1,...` (scratch runner: launch chromium, call the module, print fails).

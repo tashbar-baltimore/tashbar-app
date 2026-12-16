@@ -10,12 +10,13 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var TW = 'Tap every word of the whole subject.', MW = 'Which is the main word of the subject?';
 GRU({
   id: 'gr-g3-8', code: 'GRAM.L03.06', game: { game: 'switch-yard', skill: 'GRAM.L03.06' },
-  alt: { 'The tiny white goat slept.': ['The white tiny goat slept.'], 'Abba and Zeidy carried the table.': ['Zeidy and Abba carried the table.'], 'Shmuli and Eli fed the donkey.': ['Eli and Shmuli fed the donkey.'] },
+  alt: { 'The tiny white goat slept.': ['The white tiny goat slept.'], 'Abba and Zeidy carried the table.': ['Zeidy and Abba carried the table.'], 'Shmuli and Eli fed the donkey.': ['Eli and Shmuli fed the donkey.'], 'Zeidy and Abba laughed.': ['Zeidy and Shmuli laughed.', 'Zeidy and Eli laughed.', 'Abba and Zeidy laughed.', 'Abba and Shmuli laughed.', 'Abba and Eli laughed.', 'Shmuli and Zeidy laughed.', 'Shmuli and Abba laughed.', 'Shmuli and Eli laughed.', 'Eli and Zeidy laughed.', 'Eli and Abba laughed.', 'Eli and Shmuli laughed.'] },
   skill: 'I can find a subject that has many words.',
   builds: 'Level 3, Lesson 7: subjects',
   photos: [['/pics/g1-barn-p8.webp', 'Shmuli, Eli and Zeidy laugh in the barn beside the mother goat and her little ones'], ['/pics/g1-barn-p3.webp', 'Shmuli, Eli and Abba eat corn at a table with jam jars and challah'], ['/pics/g1-barn-p7.webp', 'Shmuli gently pets a soft baby goat while Eli claps']],
-  hook: { label: 'A long subject', title: 'Some subjects are long!',
+  hook: { label: 'A long subject', title: 'A <em>long</em> subject',
     pic: '/pics/g1-barn-p8.webp', alt: 'Shmuli, Eli and Zeidy laugh together in the barn beside the mother goat and her little ones',
+    pair: [{ text: '<b>The goat</b> jumped.' }, { text: '<b>The tiny brown goat</b> jumped.' }], point: 'The whole subject is every word that tells who.',
     lines: ['<b>The tiny brown goat jumped.</b>', 'Who jumped? Just goat?', 'Or the tiny brown goat?'] },
   hookb: P('Who jumped?', sh('The tiny brown goat jumped.'), ['goat', 'the tiny brown goat', 'the tiny brown goat jumped'], 1, 'Every word that tells who: <b>the tiny brown goat</b>.', { pay: 'All of it!' }),
   warm: [
@@ -97,5 +98,5 @@ GRU({
     B('The hen and the goat ate.', 'Both of them ate. Build it.', 'Join them with and: <b>The hen and the goat ate.</b>', ['but'], { show: sh('The hen ate. The goat ate.') })
   ],
   done: { say: 'I can find a whole subject!', pic: '/pics/g1-barn-p7.webp', alt: 'Shmuli gently pets a soft baby goat while Eli claps his hands',
-    made: 'Shmuli\'s note, joined with and', home: 'say a sentence about two people in your family. Join them with and.' }
+    made: 'Shmuli\'s note, joined with and', home: 'Say a sentence about two people in your family. Join them with and.' }
 });

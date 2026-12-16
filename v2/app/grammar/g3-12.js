@@ -12,16 +12,17 @@ var MS = ['Subject part', 'Predicate part'], K3 = ['a simple sentence', 'two joi
 var WK = 'What is it?', TS = 'Tap every word of the subject part.';
 GRU({
   id: 'gr-g3-12', code: 'GRAM.L03.10', game: { game: 'switch-yard', skill: 'GRAM.L03.10' },
-  alt: { 'Dov and Shmuli watched the sun.': ['Shmuli and Dov watched the sun.'] },
+  alt: { 'Dov and Shmuli watched the sun.': ['Shmuli and Dov watched the sun.'], 'Eli and Hop slept.': ['Eli and Abba slept.', 'Eli and Dov slept.', 'Hop and Eli slept.', 'Hop and Abba slept.', 'Hop and Dov slept.', 'Abba and Eli slept.', 'Abba and Hop slept.', 'Abba and Dov slept.', 'Dov and Eli slept.', 'Dov and Hop slept.', 'Dov and Abba slept.'] },
   skill: 'I can tell a simple sentence.',
   builds: 'Level 3, Lesson 11: compound predicates',
   photos: [['/pics/g2-camp-c3p3.webp', 'Shmuli and Dov sit on a hill and watch the sun rise over red-roofed houses'], ['/pics/g2-camp-c1p1.webp', 'Dov with a backpack tells Shmuli about his campout plan at the front door'], ['/pics/g2-camp-c3p2.webp', 'Dov and Shmuli tiptoe out of the tent at sunrise toward a hillside village']],
-  hook: { label: 'Two parts', title: 'Every simple sentence has two parts.',
+  hook: { label: 'Two parts', title: 'Two <em>parts</em>',
     pic: '/pics/g2-camp-c3p3.webp', alt: 'Shmuli and Dov sit on a hill and watch the sun rise over red-roofed houses',
+    pair: [{ text: '<b>Shmuli</b> watched the sunrise.' }, { text: '<b>Shmuli and Dov</b> watched the sunrise.' }], point: 'One subject part, one predicate part: a simple sentence. Two names can share one part.',
     lines: ['<b>Shmuli and Dov watched the sunrise.</b>', 'Two boys. Is that two sentences?', 'No! It is one simple sentence.'] },
   hookb: P('Who watched the sunrise?', sh('Shmuli and Dov watched the sunrise.'), ['just Shmuli by himself', 'Shmuli and Dov', 'only Dov'], 1, 'Both boys: <b>Shmuli and Dov</b>. That is one subject part.', { pay: 'Both of them!' }),
   warm: [
-    P('One predicate or two?', sh('Dov woke up and stretched.'), ['just one predicate', 'two predicates'], 1, 'Dov did two things: <b>woke up</b> and <b>stretched</b>.'),
+    P('One predicate or two?', sh('Dov woke up and stretched.'), ['just one predicate', 'two predicates', 'no predicate at all'], 1, 'Dov did two things: <b>woke up</b> and <b>stretched</b>.'),
     B('Eli yawned and fell asleep.', 'Join them into one sentence. Build it.', 'One Eli: <b>Eli yawned and fell asleep.</b>', ['Eli'], { show: sh('Eli yawned. Eli fell asleep.') })
   ],
   teach: [
@@ -32,8 +33,8 @@ GRU({
       steps: [['Who watched? Shmuli and Dov.', [0, 1, 2], 'hA'], ['They did one thing together.', [3, 4, 5], 'hB'], ['It is still one subject part. Still simple.', []]],
       end: 'And can join two names in the subject part. Still simple.' },
     { label: 'two actions', title: 'Two actions can share <em>one</em> part.', text: 'Dov woke up and looked out.',
-      steps: [['The subject part: Dov.', [0], 'hA'], ['The predicate part: woke up and looked out.', [1, 2, 3, 4, 5], 'hB'], ['One Dov, one predicate part. Still simple.', []]],
-      end: 'And can join two actions in the predicate part. Still simple.' }
+      steps: [['The subject part: Dov.', [0], 'hA'], ['The predicate part: woke up and looked out.', [1, 2, 3, 4, 5], 'hB'], ['One Dov, one predicate part. Still simple.', []], ['Not simple: Dov slept, and Eli read. Two subjects, each with its own predicate. Two sentences joined.', []]],
+      end: 'Two actions, one subject part: simple. Two subjects that each do their own thing: two sentences joined.' }
   ],
   we: [
     So('Sort the parts.', MS, [['Shmuli and Eli', 0], ['packed and left', 1], ['the boys', 0], ['laughed at Hop', 1]], 'Subject parts: <b>Shmuli and Eli, the boys</b>.', { hint: 'Who? Or what did they do?' }),
@@ -73,7 +74,7 @@ GRU({
       B('Shmuli and I tiptoed out.', 'Join them into one simple sentence. Build it.', 'Two names, one subject part: <b>Shmuli and I tiptoed out.</b>', ['tiptoed'], { from: 'Shmuli tiptoed out. I tiptoed out.', to: 'Shmuli and I tiptoed out.', show: sh('Shmuli tiptoed out. I tiptoed out.') }),
       B('We climbed the hill and sat down.', 'Join them into one simple sentence. Build it.', 'One subject part, two actions: <b>We climbed the hill and sat down.</b>', ['We'], { from: 'We climbed the hill. We sat down.', to: 'We climbed the hill and sat down.', show: sh('We climbed the hill. We sat down.') }),
       B('The sky turned pink and gold.', 'Join them into one simple sentence. Build it.', 'One subject part: <b>The sky turned pink and gold.</b>', ['turned', 'sky'], { from: 'The sky turned pink. The sky turned gold.', to: 'The sky turned pink and gold.', show: sh('The sky turned pink. The sky turned gold.') }),
-      B('Eli and Hop slept.', 'Pick who slept. Build a simple sentence.', 'Any two work: <b>Eli and Hop slept.</b>', ['Abba', 'Pickle'], { to: '*', show: sh('___ and ___ slept.') })
+      B('Eli and Hop slept.', 'Pick who slept. Build a simple sentence.', 'Any two work: <b>Eli and Hop slept.</b>', ['Abba', 'Dov'], { to: '*', show: sh('___ and ___ slept.') })
     ] },
   oops: { who: 'Dovid', say: 'Dovid sorted a sentence. What went wrong?', wrote: '<b>Dov and Eli ate cupcakes.</b><br>Dovid said: <b>two sentences joined</b>',
     opts: ['Dov and Eli is one subject part. It is simple.', 'It is a fragment.', 'It needs a comma after Dov.'], right: 0,
@@ -99,5 +100,5 @@ GRU({
     P(WK, sh('Dov and Shmuli shook hands.'), K3, 0, 'One subject part, one predicate part. Simple.')
   ],
   done: { say: 'I can tell a simple sentence!', pic: '/pics/g2-camp-c1p1.webp', alt: 'Dov with a backpack and a rolled sleeping mat tells Shmuli about his campout plan',
-    made: 'Dov\'s sunrise page, smooth and simple', home: 'say one simple sentence about two people in your family doing the same thing.' }
+    made: 'Dov\'s sunrise page, smooth and simple', home: 'Say one simple sentence about two people in your family doing the same thing.' }
 });

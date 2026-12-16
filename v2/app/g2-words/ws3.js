@@ -38,19 +38,19 @@ WSU({
 "SENT": {
 "grass": "Cows like to eat ___.",
 "milk": "Cows give us ___ to drink.",
-"mask": "I wore a ___ on Purim.",
+"mask": "The ___ hid his nose and chin.",
 "plans": "Our class ___ to go on a trip.",
-"still": "I ___ have my old picture.",
+"still": "Sit ___ in your seat.",
 "west": "Does the sun set in the east or in the ___?",
 "clap": "We ___ when the song ends.",
 "crack": "There is a ___ in the cup.",
-"trips": "He ___ over the rock.",
+"trips": "Sam ___ on a rock in the path.",
 "belt": "A ___ holds up his pants."
 },
 "CLUE": {
-"clap": "hit your hands together",
+"clap": "hit your hands to make a sound",
 "crack": "a thin break",
-"trips": "falls over something",
+"trips": "bumps a rock and drops down",
 "belt": "holds up pants"
 },
 "RHY": [
@@ -117,7 +117,7 @@ WSU({
 ],
 [
 "hut",
-"The hut is small."
+"The hut is not big."
 ]
 ],
 "review": [
@@ -130,32 +130,27 @@ WSU({
 "Eli had a bath in the tub."
 ]
 ],
-"heart": [
-[
-"by",
-"Sit by me."
-],
-[
-"he",
-"He is my friend."
-],
-[
-"she",
-"She is my sister."
-]
-],
+"heart": [],
 "sortSay": "Sort by the blend.",
-"sortHint": "Find the two letters you hear together.",
+"sortHint": "Find the two letters that go side by side.",
 "hook": {
-"label": "The Purim party",
-"title": "Naftali <em>plans</em> his Purim costume!",
+"label": "Purim fun",
+"title": "Two sounds side by side.",
 "pic": "/pics/ws-u03-purim.webp",
 "alt": "Naftali tries on his Purim mask and belt",
-"lines": [
-"He has a black <b>mask</b> and a <b>belt</b>.",
-"Say <b>plans</b> slowly.",
-"Do you hear p and l, side by side?"
-]
+"pair": [
+{
+"text": "Naftali has a <b>mask</b>.",
+"pic": "/pics/ws-w-mask.webp",
+"alt": "A colorful Purim mask with no face behind it"
+},
+{
+"text": "He has a <b>belt</b> on.",
+"pic": "/pics/ws-w-belt.webp",
+"alt": "A brown leather belt with a buckle, curled"
+}
+],
+"point": "In <b>mask</b>, s and k sit side by side. In <b>belt</b>, l and t do. Sound out both."
 },
 "hookb": {
 "kind": "pick",
@@ -168,7 +163,7 @@ WSU({
 "right": 0,
 "n": "grass",
 "why": "g + r: you hear both. <b>gr</b>ass.",
-"pay": "gr is a blend!"
+"pay": "It is the blend gr!"
 },
 "teach": [
 {
@@ -184,9 +179,9 @@ WSU({
 "/g/. Write <b>g</b>.",
 "/r/ right after it. Write <b>r</b>. You hear both: a blend.",
 "Short a. Write <b>a</b>.",
-"Short vowel, then /s/ at the end? Write <b>ss</b>."
+"/s/ at the end. Grass has two: <b>ss</b>."
 ],
-"end": "gr is a blend. Short vowel, then s: ss."
+"end": "It starts with the blend gr. Grass ends in ss."
 },
 {
 "label": "blend at the end",
@@ -203,7 +198,7 @@ WSU({
 "/s/. Write <b>s</b>.",
 "/k/ right after it. Write <b>k</b>. A blend at the end!"
 ],
-"end": "sk is a blend at the end: mask."
+"end": "The blend sk is at the end: mask."
 },
 {
 "label": "ck",
@@ -252,7 +247,7 @@ WSU({
 "who": "Naftali",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "Naftali plns to go to a Purim party. Mommy makes him drink his mlk. He wears a black blt. He wears a dog maks. On the way, Naftali trps over a rock. He falls on the garass.",
+"text": "Naftali plns for Purim fun. Ima makes him drink his mlk. He has on a black blt. He puts on a dog maks. On the path, Naftali trps on a rock. He lands in the gras.",
 "fix": [
 [
 "plns",
@@ -275,7 +270,7 @@ WSU({
 "trips"
 ],
 [
-"garass",
+"gras",
 "grass"
 ]
 ]
@@ -286,20 +281,20 @@ WSU({
 "alt": "Dovid",
 "wrote": "Cows like to eat <b>gras</b>.",
 "opts": [
-"Short vowel, then s at the end: write ss.",
-"He forgot the r.",
+"Grass ends in ss.",
+"He left out the r.",
 "Grass needs an e at the end."
 ],
 "right": 0,
 "n": "ss",
-"why": "Short a, then /s/ at the end: <b>ss</b>.",
-"pay": "grass has ss!",
+"why": "Grass ends in two s's: <b>ss</b>, like class and dress.",
+"pay": "Grass has ss!",
 "w": "grass"
 },
 "done": {
 "say": "I can spell words with blends!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 }
 });

@@ -1,0 +1,497 @@
+{
+ "batch": "WS-G45-FIX part 2: g4-words ws11-ws28 (seat 1L2's fixes)",
+ "reviewer": "independent (seat 1L0, session_0185JPkvHnppgFTTxCeAQUBp; built none of these units)",
+ "date": "2026-12-16",
+ "kind": "lesson re-review",
+ "how": "Read every group and blank, teach end line, oops, heart word and rhyme set of g4 ws11-28 against the rules taught. Played ws11-15 to Done at 1366 (3 stars) and 390 with misses (2 stars): 10 OK, 0 fails; ws16-28 result in the LANES row. Maker points are in part 1 (`g45-words-fix-1l0-a.json`).",
+ "lessons": {
+  "g4-words/ws11": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; rhymes right (burn/fern, purse/worse).",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws12": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'know' is kn (today's rule) + ow (long o, Unit 5). Use a word that breaks a rule: 'island', 'listen' is good, 'often' is good."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws13": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; ge/dge rule names cabbage and village.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws14": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; the blank keeps the base (box?, bab?), so he decides by the base word: good.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws15": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Needs work",
+   "ready": "Fix first",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "STILL BY LOOKS (MISTAKES 7c): piles 'over + a word', 'two things', '+ out, self, fold': 'overhead' and 'lookout' show the pile on the card. Sort by meaning, or blank the shared part.",
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'without' is with + out, both regular; this unit teaches compounds."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws16": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; one gap before the ending in all three piles, so he must know the base word: good.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws17": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Needs work",
+   "ready": "Fix first",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "STILL BY LOOKS (MISTAKES 7c): 'Sort by the ending. Look at the end: er, est, ed or ly?' He sorts by the last letters. Sort by base word (funny/reply/easy and what it became) or blank the ending.",
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'played' (a vowel before y keeps the y) and 'crying' (keep y before ing: teach 3 says so) follow this unit's rules. 'says' is right."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws18": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; the two oo piles are found by sound: good.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws19": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right by spelling.",
+   "missing": [],
+   "change": [
+    "'wound' is still in the ou pile: tapped, it says 'woond' (a cut), not the /ou/ of this unit, and Snowline's G4U19 bank uses it too. Use mound, sound or round."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws20": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'bought' and 'thought': ough saying /aw/ is today's rule (fought, cough). 'water' is right."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws21": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; one gap in both piles, decided by hearing one or two consonant sounds: good.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws22": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws23": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws24": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "Keep as is."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws25": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; one gap in every pile: good.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'little' (short i, one /t/ sound: double it, today's rule) and 'purple' (two different consonants, no double) follow this unit's rule. Keep 'people'."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws26": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 3
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "HEART WORD THAT FOLLOWS THE RULE (MISTAKES 2): 'open' (o·pen, -en) and 'chicken' (ck + en) follow the rules taught; 'seven' is fair."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws27": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right; sort by meaning: good.",
+   "missing": [],
+   "change": [
+    "Rhyme 'boot': route is often said 'rowt' (MISTAKES 3b), even with its cue. Use fruit or shoot."
+   ],
+   "upgrade": []
+  },
+  "g4-words/ws28": {
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "verdict": "Pass",
+   "ready": "Ready",
+   "wrong_answers": [],
+   "answers": "Every answer right.",
+   "missing": [],
+   "change": [
+    "'different' follows the rules (dif·fer·ent); 'favorite' and 'beautiful' are good heart words."
+   ],
+   "upgrade": []
+  }
+ }
+}

@@ -22,9 +22,9 @@
       return { kind: 'pad', n: add ? a + b : a - b, max: 2, say: 'Look at the sign. Write the answer.', show: BG(a + (add ? ' + ' : ' − ') + b + ' = ?'), short: a + (add ? ' + ' : ' − ') + b,
         why: add ? a + ' and ' + b + ' more make <b>' + (a + b) + '</b>.' : a + ' take away ' + b + ' leaves <b>' + (a - b) + '</b>.' }; },
     /* a story: which sentence tells it? (half add, half take away) */
-    story: function () { var add = R(0, 1), s = (add ? STORY.add : STORY.take)[R(0, 2)], a = R(3, 8), b = R(1, add ? 10 - a : a - 1), right = a + (add ? ' + ' : ' − ') + b, wrong = a + (add ? ' − ' : ' + ') + b;
-      return G4.shuf({ kind: 'pick', say: 'Which one tells the story?', show: '<p class="tf-cue">' + s[0] + a + s[1] + b + s[2] + '</p>', opts: [right, wrong], right: 0, n: right, short: 'story ' + right,
-        why: (add ? 'More come. That is + : ' : 'Some go away. That is − : ') + '<b>' + right + '</b>.' }); }
+    story: function () { var add = R(0, 1), s = (add ? STORY.add : STORY.take)[R(0, 2)], a = R(3, 8), b = R(1, add ? 10 - a : a - 1), right = a + (add ? ' + ' : ' − ') + b, wrong = a + (add ? ' − ' : ' + ') + b, off = (a + 1) + (add ? ' + ' : ' − ') + b;
+      return G4.shuf({ kind: 'pick', say: 'Which one tells the story?', show: '<p class="tf-cue">' + s[0] + a + s[1] + b + s[2] + '</p>', opts: [right, wrong, off], right: 0, n: right, short: 'story ' + right,
+        why: (add ? 'More come. That is + : ' : 'Some go away. That is − : ') + '<b>' + right + '</b>. The story starts with ' + a + '.' }); }
   };
   var LEVELS = [
     { name: 'Level 1: take away', n: 4, gen: function (k) { return [I.take, I.take, I.picTake, I.take][k](); } },
@@ -74,8 +74,8 @@
     var o = ORD[oi], add = !!o[3], ex = o[1] + (add ? ' + ' : ' − ') + o[2], n = add ? o[1] + o[2] : o[1] - o[2], hd = G4.bigHead(PIC.cover, PIC.coverAlt, 'Five farm stories. Do each one.');
     var story = '<p class="tf-cue">' + o[0] + '</p>'; window.__big = { ask: true }; STAGE.item();
     if (!ost) {
-      var pk = G4.shuf({ kind: 'pick', say: 'Story ' + (oi + 1) + ': + or −?', show: story, opts: [ex, o[1] + (add ? ' − ' : ' + ') + o[2]], right: 0, n: ex, short: 'story ' + (oi + 1),
-        why: (add ? 'More come: + . ' : 'Some go away: − . ') + '<b>' + ex + '</b>.' });
+      var pk = G4.shuf({ kind: 'pick', say: 'Story ' + (oi + 1) + ': which one tells it?', show: story, opts: [ex, o[1] + (add ? ' − ' : ' + ') + o[2], (o[1] + 1) + (add ? ' + ' : ' − ') + o[2]], right: 0, n: ex, short: 'story ' + (oi + 1),
+        why: (add ? 'More come: + . ' : 'Some go away: − . ') + 'The story starts with ' + o[1] + ': <b>' + ex + '</b>.' });
       PV.ask(sc, pk, 'learn', function (ok) { if (ok) ost = 1; bigRun(sc); }, hd); return;
     }
     var it = add ? A(o[1], o[2], 'Story ' + (oi + 1) + ': put ' + o[2] + ' more.') : T(o[1], o[2], 'Story ' + (oi + 1) + ': take away ' + o[2] + '.', o[2] === o[1] ? o[1] + ' take away ' + o[2] + ' leaves <b>0</b>.' : null);
@@ -99,6 +99,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can add and <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your farm day', home: 'put 6 spoons. Take away 2. How many are left?' }, box);
+  G4.done(S, { say: 'I can add and <em>take away</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your farm day', home: 'Put 6 spoons. Take away 2. How many are left?' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-addsub', skill: 'I can add or take away within 10.', builds: 'Level 1, Lesson 1: adding with counters', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.02' }, grower: { label: 'Farm jobs', slots: 40 }, screens: S }); });
 })();

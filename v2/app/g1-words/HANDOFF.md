@@ -30,9 +30,35 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 5. (done) Batch WS-G1-C (ws11-ws15): REV3 Pass (`reviews/g1-words-rev3-c.json`), every note fixed (maker `pat.sorts` = more than one pair of sort piles; ws15 or/o). Units 1-15 meet every audit rule.
    Also done while waiting: SNOW-2-LOOK review, MATH-G7-FIX re-review, SW-4 review (`reviews/switch-yard-sw4-1l0.json`).
    REV3 upgrade ideas not built (optional): the story picture grows with the chain (snowman nose, snow on the ledge, barn lights).
-5b. Unit 16 (program row 16: ou, ow, oi, oy) DRAFTED: ws16.js/.html; maker `cfg.teams` adds letter teams for one unit only (ou, oi, oy), twins ou/ow, oi/oy; new PIC cow, owl, cloud, mouse, coin, horse. check-keys 0 fails.
-   NEXT: play test ws16 (1366, 390) 0 fails, look at screens, program.json row 16 (lesson, code WS.G1.U16, game, source), audit + mk, queue WS-G1-D (ws16 alone: Level 1 ends at row 16).
-   After D: Level 1 is complete. Next seat work: Level K Word Study rows are not in program.json (HOS QUESTION only if needed); else review others' batches.
+5b. Unit 16 (ou, ow, oi, oy) = batch WS-G1-D, QUEUED for review 2026-12-16 (ws16 + program row 16; 2 OK 0 fails, check-keys 0 fails, audit all but review). Level 1 is complete when it passes.
+   On review: fix every point in the maker once; re-test; MISTAKES.md for new kinds.
+5c. Reviews while D waits: WS-G45-FIX (claimed with 2L, who has g5 ws16-20). Written: `reviews/g45-words-fix-1l0-a.json` (maker, g4 ws1-10), `-b.json` (g4 ws11-28), `-c.json` (g5 ws1-15).
+   Played: g4 ws1-15 0 fails; g4 ws16-28 run in /tmp scratch (g4d.log), then g5 ws1-15; put the results in the LANES WS-G45-FIX row.
+5d. (done) WS-G1-D passed (2L); WS-G45-FIX review done (g5 ws1-15: 30 OK 0 fails).
+5e. RULES 11-14 PASS on all 16 units (PROMPT-V4 section 0), 2026-12-16. Done: rule 14 every sentence starts with a capital (focus.py: no Level 1 flags), the opening's point in its own box (`hook.point`, read by the voice);
+   rule 12 no 2-way question: Who's right? has three (Naftali joins), the pictures find is 3 of 6, rhymes 1-2 of 6, the short-or-long question is now "read each word, tap every word with long X" (3 of 6 written words, no tap-to-hear);
+   rule 11: new check `node v2/app/g1-words/check-read.js` (words on screen he must read: the opening's story lines, the sentences with a blank, the note to fix) = 0; every SENT rewritten to taught spellings;
+   What went wrong? choices are the word he wrote with one spot marked (`oops.marks`: {at: letter} or {gap: place}, the first is right), so he reads no new words.
+   Tested: 32 OK, 0 fails (1366 and 390 with misses); audit: all 16 meet every rule; MISTAKES 49. QUEUED: LANES row WS-G1-RULES (FIX1 reviewing). Rule 13: the stage font (Andika), nothing to do.
+   On its review: fix every point (maker first), re-run check-read, check-keys, play ws1-16, audit, then CHANGES.md two lines when it passes.
+5e2. WS-G1-RULES reviewed by FIX1: Needs work (rule 11 on titles and the point box; ws8 why; ws15 pork). All fixed (titles/labels taught words; point box = key word split into sounds, `hook.key`; check-read reads title, label, box): 32 OK 0 fails; QUEUED WS-G1-RULES-FIX.
+5e3. WS-G1-RULES-FIX PASSED (1L2, `reviews/g1-words-rules-fix2-1l2.json`); CHANGES.md lines written. After it: MISTAKES 45 in the maker (speaker button that never chooses; no speaker on placed chips; text 'Tap the small speaker ...', no emoji in text): 32 OK 0 fails; small review asked (WS-G1-SPK).
+   Upgrade idea from 1L2 (not a rule break): the 'Today' and 'Builds on' lines show words he cannot read yet (the voice reads them).
+   SEAT 1L0 IS DONE with Level 1 Word Study (16 units). Next session: review WS-G1-SPK notes if any; otherwise take the next open seat (PROMPT-V4 section 2.3).
+5f. Reviews while WS-G1-RULES waits: GRAM-G3-AB-FIX done (`reviews/grammar-g3-ab-fix-1l0.json`: g3-5, g3-6 two right answers; MISTAKES 50); YARD-2-FIX Pass (`reviews/yard-2-fix-1l0.json`; `node v2/tests/yard.js` takes about 12 minutes, run it with no timeout).
+5g. Batch WS-G1-E (her Phonics practice 1 packet order): Unit 5b ck ff ll ss (`ws5b`, WS.G1.U05B, after Unit 5) and Unit 8b ng nk (`ws8b`, WS.G1.U08B, after Unit 8); program rows; test list.
+   check-read now strict: doubles only from 5b, ng/nk only from 8b (Unit 6 and 8 lines reworded); ws6 builds on 5b; ws12 Pita is "its"/"her" (Pita is female).
+   Maker: TWIN ng/n, ng/g (no second right spelling); pictures ring, swing, sink, skunk, bunk, tank (chess king left out: he would say chess); a short second sort pile is filled with other-word pictures in the find question.
+   DONE: 10 OK 0 fails; audit all rules but review; QUEUED inside the LANES row WS-G1-SPK (one batch waiting). On its review: fix every point, CHANGES.md two lines.
+   While waiting: reviewing GRAM-G2-B-FIX2 (3L) -> `docs/v2-gallery/reviews/grammar-g2-b-fix2-1l0.json`. (done: Needs work, rule 12 and a flaky g2-12 miss run; MISTAKES 56-57.)
+5h. WS-G1-SPK reviewed by 3L (`reviews/g1-words-spk-3l.json`): speaker Pass; wrong answer cow/car in the middle-sound pool (OTHER) and a shown line with untaught words.
+   FIXED: OTHER = /^[^aeiouwy][aeiou][^aeiouwyr]$/ (check-keys fails on any w/y/r one); the 'Tap the small speaker ...' lines are gone (the icon is on every card); the rhyme line shows only the word.
+   NEXT: full play ws1-16 + 5b 8b (log scratch wsall.log), audit + mk, LANES row WS-G1-SPK-FIX (RE-REVIEW, also covers 5b and 8b, which 3L did not review).
+5i. While WS-G1-SPK-FIX waits (not queued yet; one batch waiting): batch WS-G1-F = her packet's "first vowel teams": Unit 9b ai/ay (`ws9b`, after Unit 9) and Unit 16b oo (`ws16b`, after Unit 16).
+   Maker: TWIN ai/ay; pictures train nail snail hay tray clay moon spoon tooth broom book (boy reading; the old-book photo looked like a box, rain photo looked like clouds: left out).
+   check-read: U9b ai ay, U16b oo. check-keys 0, check-read 0. DONE: ws9 ws16 4 OK; ws9b ws16b 4 OK 0 fails (instruction lines shortened to 8 words); audit; looked at 9b at 1366 (nail picture now px-nail: the old one showed a hammer). NEXT: queue WS-G1-F ONLY after WS-G1-SPK-FIX passes.
+   ALSO in WS-G1-F: Unit 8c x, qu, zz (`ws8c`, after 8b; j v w y z at the start were read from Unit 1): 2 OK 0 fails, looked at 1366. checkers sort ws8c after ws8b (unitN .7); "dov" is a name.
+   Her packet is now covered except letters a-z and Kindergarten (waits, HoS 2026-12-15).
 6. Ask 1G (Snowline) for Level 1 slopes WS.G1.U01-U10 (note in snowline card).
 
 ## Open problems / waits on
@@ -49,7 +75,7 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 
 ## How to check
 - `G2ONLY=g1-words/ws1,...,g1-words/ws5` with `v2/tests/g2-math-pv.js` (a runner that launches chromium and calls it), 0 fails.
-- `node v2/app/g1-words/check-keys.js` 0 fails; then `STDAUDIT=... audit.py`, `mk.py`.
+- `node v2/app/g1-words/check-keys.js` 0 fails; `node v2/app/g1-words/check-read.js` 0 words; then `STDAUDIT=... audit.py`, `mk.py`.
 
 ## Review WS-G1-A (3L, session_011aBuQseg82vDqJgzpzMs2u, 2026-12-16): all five Pass, maker Pass
 File `docs/v2-gallery/reviews/g1-words-a-3l.json`. Every answer right; 10 OK, 0 fails; check-keys 0 fails. The 3 changes that matter most:

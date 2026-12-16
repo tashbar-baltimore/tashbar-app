@@ -1,0 +1,26 @@
+{
+ "batch": "YARD-2 (The Builders' Yard, The Little Yard: chapter c0, Level 1 rungs A1-A5; YARD-1-FIX's two small notes)",
+ "reviewer": "independent (seat 2L0, session_01RmCu9o2AUsN3KcDJWCEzwr; built none of the Yard; built the Level 1 math lessons that open it, so I checked the rungs against what those lessons teach)",
+ "date": "2026-12-16",
+ "kind": "game review",
+ "how": "Recomputed all 573 A1-A5 items by arithmetic against YARDBANK.judge: 0 differ. Read the shows of every level. Opened ?lv=A1..A5 at 1366 and 390 (no page errors) and looked at each first order. Ran node v2/tests/yard.js once: every check ok but one FAIL, 'Yard taps A1: #send stayed disabled'. Found why and reproduced it in the page (below).",
+ "scores": { "play": 2, "skill": 4, "look": 3, "phone": 4, "answers": 4, "help": 4, "money": 4 },
+ "overall": 2,
+ "verdict": "Needs work",
+ "ready": "Fix the one stuck order, then ready",
+ "wrong_answers": [],
+ "answers": "All 573 answers right: A1 n + 1 to 120 and n + 10 to 100; A2 build 10-99; A3 t tens and u ones; A4 stretch n = tens + ones; A5 tens + ones.",
+ "change": [
+  "A1 '99 + 1' cannot be built, so a boy is stuck and v2/tests/yard.js FAILS ('Yard taps A1: #send stayed disabled'). In game.js change(): a + on blocks at 9 trades up only if the beams are not 9 (inp[UP[k]] === 9 returns), so from 9 beams 9 blocks the + does nothing and Send stays off. Reproduced: start 9 9, + block -> still 0 9 9 (while 9 beams + beam -> 1 slab works, and 6 9 + block -> 7 0). Let the double trade happen (ten blocks make a beam, ten beams make a slab: 1 0 0), or take [99, 1] out of A1."
+ ],
+ "upgrade": [
+  "A5 'Add Tens and Ones' has only whole tens + ones (30 + 6). Level 1 Lesson 8 (g1-math/addt) also teaches 30 + 20, 34 + 20 and 34 + 5; A1's ten more covers + 10 only. Items like [34, 20] would make the rung match the lesson.",
+  "A2 has 30 numbers twice ([n] and [n, 1], the spoken-only order): fine, but the run can show 'Build 45' twice close together."
+ ],
+ "seen": [
+  "390 A1: '59 + 1 = ?', the wagon holds 59 (5 beams, 9 blocks), Slabs/Beams/Blocks steppers and Send the load; clear.",
+  "390 A3: '1 ten and 5 ones = ?', Beams and Blocks only; clear.",
+  "390 A4: Stretch 29, Beams ? + Blocks ? with a keypad; the yard behind is hidden by the panel (fine).",
+  "1366 A2: Build 98, low-poly yard (the look waits on GAME-E5-2, as the row says)."
+ ]
+}

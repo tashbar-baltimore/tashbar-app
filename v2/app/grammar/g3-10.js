@@ -11,12 +11,13 @@ var sh = function (s) { return '<p class="spsent"><b>' + s + '</b></p>'; };
 var TP = 'Tap every word of the predicate.', WP = 'Which is the predicate?', PM = 'Which predicate makes sense?';
 GRU({
   id: 'gr-g3-10', code: 'GRAM.L03.08', game: { game: 'switch-yard', skill: 'GRAM.L03.08' },
-  alt: {},
+  alt: { 'Eli clapped his hands.': ['Eli waved his hands.', 'Eli raised his hands.'] },
   skill: 'I can find the predicate of a sentence.',
   builds: 'Level 3, Lesson 7: subjects',
   photos: [['/pics/g1-barn-p2.webp', 'Abba, Shmuli and Eli run happily down a dirt path toward the farm'], ['/pics/g1-barn-p7.webp', 'Shmuli gently pets a soft baby goat while Eli claps'], ['/pics/g1-barn-p3.webp', 'Shmuli, Eli and Abba eat corn at a table with jam jars and challah']],
-  hook: { label: 'What happened?', title: 'A who is not enough!',
+  hook: { label: 'What happened?', title: 'What <em>happened</em>?',
     pic: '/pics/g1-barn-p2.webp', alt: 'Abba, Shmuli and Eli run happily down a dirt path toward the farm with their arms out',
+    pair: [{ text: '<b>Abba, Shmuli and Eli</b> ...' }, { text: 'Abba, Shmuli and Eli <b>ran down the path.</b>' }], point: 'The predicate tells what the subject does or is.',
     lines: ['<b>Abba, Shmuli and Eli</b> ...', 'What did they do?', 'The part that tells it is the predicate.'] },
   hookb: P('What did they do?', sh('Abba, Shmuli and Eli ran down the path.'), ['Abba, Shmuli and Eli', 'the path', 'ran down the path'], 2, 'What did they do? They <b>ran down the path</b>. That is the predicate.', { pay: 'You found it!' }),
   warm: [
@@ -80,8 +81,8 @@ GRU({
     fix: T('The goat can jump high.', ['can', 'jump', 'high'], 'Fix it. Tap every word of the predicate.', 'Can helps jump: <b>can jump high</b>.') },
   mixed: [
     P('Which is the main word of the subject?', sh('The tall wooden fence fell.'), ['wooden', 'tall', 'fence'], 2, 'The thing itself is the <b>fence</b>.'),
-    P('Which part is the fragment?', sh('We sang songs. By the fire.'), ['We sang songs.', 'By the fire.'], 1, 'By the fire. Who? What happened? It does not say.'),
-    P('Command or exclamation?', sh('Hold the lantern!'), ['a command', 'an exclamation'], 0, 'It tells you to do something. A strong command.')
+    P('Which part is the fragment?', sh('We sang songs. By the fire.'), ['We sang songs.', 'By the fire.', 'Both are whole.'], 1, 'By the fire. Who? What happened? It does not say.'),
+    P('Command or exclamation?', sh('Hold the lantern!'), ['a command', 'an exclamation', 'a question'], 0, 'It tells you to do something. A strong command.')
   ],
   check: [
     P(WP, sh('The donkey ate a carrot.'), ['the donkey', 'ate a carrot', 'the donkey ate a carrot'], 1, 'What did the donkey do? <b>ate a carrot</b>.'),
@@ -98,5 +99,5 @@ GRU({
     T('Shmuli and Eli fed the hens.', ['fed', 'the', 'hens'], TP, 'What did they do? <b>fed the hens</b>.')
   ],
   done: { say: 'I can find the predicate!', pic: '/pics/g1-barn-p3.webp', alt: 'Shmuli, Eli and Abba laugh and eat corn at a table with jam jars and challah',
-    made: 'Shmuli\'s party list, with what happened', home: 'tell what three people in your family did today. Say the whole predicate.' }
+    made: 'Shmuli\'s party list, with what happened', home: 'Tell what three people in your family did today. Say the whole predicate.' }
 });

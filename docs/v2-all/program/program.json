@@ -42,6 +42,13 @@
       "game": "Snowline"
      },
      {
+      "skill": "Double endings ck, ff, ll, ss",
+      "lesson": "/g1-words/ws5b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: double endings, then digraphs, then -ng; words our own, same pattern)",
+      "code": "WS.G1.U05B",
+      "game": "Snowline (level to come)"
+     },
+     {
       "skill": "Blends",
       "lesson": "/g1-words/ws6.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
@@ -63,11 +70,32 @@
       "game": "Snowline"
      },
      {
+      "skill": "Endings ng, nk",
+      "lesson": "/g1-words/ws8b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: double endings, then digraphs, then -ng; words our own, same pattern)",
+      "code": "WS.G1.U08B",
+      "game": "Snowline (level to come)"
+     },
+     {
+      "skill": "x, qu, zz",
+      "lesson": "/g1-words/ws8c.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: after -ng, the less common letters j, v, w, x, y, z, -zz, qu; words our own, same pattern)",
+      "code": "WS.G1.U08C",
+      "game": "Snowline (level to come)"
+     },
+     {
       "skill": "Long a (a_e)",
       "lesson": "/g1-words/ws9.html",
       "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
       "code": "WS.G1.U09",
       "game": "Snowline"
+     },
+     {
+      "skill": "Long a (ai, ay)",
+      "lesson": "/g1-words/ws9b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
+      "code": "WS.G1.U09B",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "Long i (i_e)",
@@ -113,8 +141,10 @@
      },
      {
       "skill": "Diphthongs ou, ow, oi, oy",
-      "lesson": "",
-      "source": "Mrs. Khaver Grade 1 book (order read in part; to check against the book)"
+      "lesson": "/g1-words/ws16.html",
+      "source": "Mrs. Khaver Grade 1 book (order read in part; words added in the same pattern)",
+      "code": "WS.G1.U16",
+      "game": "Snowline (level to come)"
      }
     ],
     "2": [
@@ -125,6 +155,13 @@
       "code": "WS.G2.U01",
       "ladder": "READ.PA.L02.01",
       "game": "Snowline, level WS1"
+     },
+     {
+      "skill": "oo (moon, book)",
+      "lesson": "/g1-words/ws16b.html",
+      "source": "Mrs. Khaver Phonics practice 1 packet (her order: first vowel teams ai, oo; words our own, same pattern)",
+      "code": "WS.G1.U16B",
+      "game": "Snowline (level to come)"
      },
      {
       "skill": "short e, o, u",
@@ -889,6 +926,69 @@
       "game": "The Builders' Yard (Level 1 rungs coming)"
      },
      {
+      "skill": "Find 10 more and 10 less",
+      "lesson": "/g1-math/tenml.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: 10 more, 10 less), after compare",
+      "code": "MATH.PV.L02.03",
+      "game": "The Builders' Yard (Level 1 rungs coming)"
+     },
+     {
+      "skill": "Take away tens (70 - 30, 56 - 20)",
+      "lesson": "/g1-math/takt.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: subtract tens), after 10 more and 10 less",
+      "code": "MATH.OPS.L02.11",
+      "game": "The Builders' Yard (Level 1 rungs coming)"
+     },
+     {
+      "skill": "The equal sign: are both sides the same? (true or false, make it true)",
+      "lesson": "/g1-math/eqs.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: number sentences), with Level 1 skill MATH.OPS.L02.08 balance scale",
+      "code": "MATH.OPS.L02.08",
+      "game": "none yet: no game practices the equal sign (waits on 2G)"
+     },
+     {
+      "skill": "Story problems within 20 (in all, left, how many more, how many put in)",
+      "lesson": "/g1-math/story.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: word problems), with Level 1 skill MATH.OPS.L02.09",
+      "code": "MATH.OPS.L02.09",
+      "game": "none yet: no game practices story problems (waits on 2G)"
+     },
+     {
+      "skill": "Count pennies, nickels and dimes; make an amount",
+      "lesson": "/g1-math/coins.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: coins), Level 1 skill MATH.MEAS.L02.03; 1 dollar and change stay at Level 2 (g2-math/money1)",
+      "code": "MATH.MEAS.L02.03",
+      "game": "none yet: no game practices coins at Level 1 (waits on 2G)"
+     },
+     {
+      "skill": "Measure length with cubes (end to end, no gaps); compare lengths",
+      "lesson": "/g1-math/meas.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: measure length), Level 1 skill MATH.MEAS.L02.01; inches and feet stay at Level 2 (g2-math/len1)",
+      "code": "MATH.MEAS.L02.01",
+      "game": "none yet: no game practices measuring at Level 1 (waits on 2G)"
+     },
+     {
+      "skill": "Shape rules: name a shape by its sides and corners (triangle, square, rectangle, pentagon, hexagon)",
+      "lesson": "/g1-math/shp.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: plane shapes, sides and corners), Level 1 skill MATH.GEO.L02.01; polygons stay at Level 2 (g2-math/geo1)",
+      "code": "MATH.GEO.L02.01",
+      "game": "none yet: no game practices shapes at Level 1 (waits on 2G)"
+     },
+     {
+      "skill": "Halves and quarters: cut a whole into equal parts",
+      "lesson": "/g1-math/half.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: parts of a whole), Level 1 skill MATH.GEO.L02.02; thirds and fractions stay at Level 2 (g2-math/frac1)",
+      "code": "MATH.GEO.L02.02",
+      "game": "none yet: no game practices halves and quarters at Level 1 (waits on 2G)"
+     },
+     {
+      "skill": "Picture graphs: read and make one, most, fewest, how many more",
+      "lesson": "/g1-math/graph.html",
+      "source": "Grade 2 practice-book order (sources/math-workbooks.md: picture and bar graphs), Level 1 skill MATH.STAT.L02.01; bar graphs and surveys stay at Level 2 (g2-math/data1)",
+      "code": "MATH.STAT.L02.01",
+      "game": "none yet: no game practices graphs at Level 1 (waits on 2G)"
+     },
+     {
       "skill": "Add and take away review (book 1.4)",
       "lesson": "",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)"
@@ -1056,8 +1156,9 @@
       "family": "2. Place value and facts"
      },
      {
-      "skill": "Facts: count on, doubles, make a ten (gap: no 2.0 lesson yet)",
-      "lesson": "",
+      "skill": "Facts: count on, doubles, make a ten",
+      "lesson": "/g2-math/fact1.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G8)",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.03",
       "game": "The Sky Bridges, levels C1, A2, A4, A3, A1, A5, A6",
@@ -1065,8 +1166,9 @@
       "note": "strategies are Grade 1 lessons (1.0 MATH.OPS.L02.*); in Grade 2 this is fluency, so the game carries it"
      },
      {
-      "skill": "Facts: count back, think addition, fact families (gap)",
-      "lesson": "",
+      "skill": "Facts: count back, think addition, fact families",
+      "lesson": "/g2-math/fact2.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G8)",
       "source": "Harcourt practice book order (sources/math-workbooks.md)",
       "code": "MATH.OPS.L03.03",
       "game": "The Sky Bridges, levels A7, S1, S2, FX",
@@ -2232,21 +2334,21 @@
      },
      {
       "skill": "Compound sentences",
-      "lesson": "",
+      "lesson": "/grammar/g3-13.html",
       "source": "her Grade 3 grammar book, lesson 16",
       "code": "GRAM.L03.11",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: simple or compound)"
      },
      {
       "skill": "Punctuating simple and compound sentences",
-      "lesson": "",
+      "lesson": "/grammar/g3-14.html",
       "source": "her Grade 3 grammar book, lesson 17-18 (two book lessons: the second, a review, goes to the game)",
       "code": "MECH.L03.03",
-      "game": "The Case Files (level to come)"
+      "game": "The Case Files (Level 3 level to come: commas in compound sentences)"
      },
      {
       "skill": "Nouns",
-      "lesson": "",
+      "lesson": "/grammar/g3-15.html",
       "source": "her Grade 3 grammar book, lesson 19",
       "code": "GRAM.L03.12",
       "game": "The Switch Yard, line N1 Naming Words (from 1.0)"
@@ -2724,35 +2826,35 @@
      },
      {
       "skill": "Plurals and possessives (when to use the apostrophe)",
-      "lesson": "",
+      "lesson": "/grammar/g4-11.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "MECH.L04.01",
       "game": "The Case Files (level to come)"
      },
      {
       "skill": "Action verbs",
-      "lesson": "",
+      "lesson": "/grammar/g4-12.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.11",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Verb tenses: past, present, future",
-      "lesson": "",
+      "lesson": "/grammar/g4-13.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.12",
       "game": "The Switch Yard, line T3 Walked, Walk, Will Walk (from 1.0)"
      },
      {
       "skill": "Subject-verb agreement",
-      "lesson": "",
+      "lesson": "/grammar/g4-14.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.13",
       "game": "The Switch Yard (level to come)"
      },
      {
       "skill": "Main and helping verbs",
-      "lesson": "",
+      "lesson": "/grammar/g4-15.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.14",
       "game": "The Switch Yard (level to come)"

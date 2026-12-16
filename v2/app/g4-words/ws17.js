@@ -9,9 +9,9 @@ say: { funniest: 'funny: y to i, + est', skipping: 'skip + p + ing', saving: 'sa
  replied: 'reply: y to i, + ed', cried: 'cry: y to i, + ed', carried: 'carry: y to i, + ed', tried: 'try: y to i, + ed',
  easily: 'easy: y to i, + ly', prettily: 'pretty: y to i, + ly', happily: 'happy: y to i, + ly', busily: 'busy: y to i, + ly' },
 groups: [
- { bin: '+ er, est', tap: 'er or est', words: ['funnier', 'merrier', 'happier', 'tiniest'] },
- { bin: '+ ed', tap: 'ed', words: ['replied', 'cried', 'carried', 'tried'] },
- { bin: '+ ly', tap: 'ly', words: ['easily', 'prettily', 'happily', 'busily'] }
+ { blank: 'er$|est$', bin: 'compares: + er, est', tap: 'er or est', tapSay: 'Tap the words that compare.', words: ['funnier', 'merrier', 'happier', 'tiniest'] },
+ { blank: 'ed$', bin: 'already happened: + ed', tap: 'ed', tapSay: 'Tap the words that already happened.', words: ['replied', 'cried', 'carried', 'tried'] },
+ { blank: 'ly$', bin: 'tells how: + ly', tap: 'ly', tapSay: 'Tap the words that tell how.', words: ['easily', 'prettily', 'happily', 'busily'] }
 ],
 SENT: {
  crying: 'The baby is ___ again.',
@@ -23,26 +23,28 @@ CLUE: { merrier: 'more jolly, like "the more the ___"', replied: 'answered', bus
 RHY: [ ['side', ['cried', 'replied'], ['sad', 'easily']], ['fried', ['tried', 'dried'], ['fed', 'merrier']], ['sunnier', ['funnier', 'runnier'], ['sooner', 'carried']], ['shiniest', ['tiniest', 'whiniest'], ['shortest', 'happily']], ['hurried', ['worried', 'scurried'], ['hurt', 'busily']] ],
 warm: [ ['skipping', 'We went skipping home.'], ['saving', 'I am saving my money.'] ],
 review: [ ['hobbies', 'His hobbies are fun.'], ['knock', 'Knock on the door.'] ],
-heart: [ ['played', 'We played ball.'], ['crying', 'The baby is crying.'], ['says', 'Ima says it is time.'] ],
-sortSay: 'Sort by the ending.', sortHint: 'Look at the end: er, est, ed or ly?',
-hook: { label: 'Scout', title: 'Scout the dog licked Tzvi Hirsch!', pic: '/pics/core-c45-b2-ch8.webp', alt: 'A search dog licks a boy’s face while a ranger arrives',
- lines: ['He laughed <b>happily</b>. It was the <b>funniest</b> moment of the trip.', 'happy → happily. funny → funniest.', 'The y turned into an i!'] },
+heart: [ ['friend', 'My friend helped me.'], ['buy', 'We buy challah on Friday.'], ['says', 'Ima says it is time.'] ],
+sortSay: 'Hear each word. Sort by its ending.', sortHint: 'Compares? Already happened? Tells how?',
+hook: { label: 'Scout', title: 'When y turns to i.', pic: '/pics/core-c45-b2-ch8.webp', alt: 'A search dog licks a boy’s face while a ranger arrives',
+ pair: [ { text: 'He laughed <b>happily</b>.' },
+         { text: 'It was the <b>funniest</b> joke.' } ],
+ point: 'Happy and funny end in a consonant + y. Change the y to i, then add the ending.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">He ___ to my letter.</p>', opts: ['replyed', 'replied'], right: 1, n: 'replied',
- why: 'reply ends in l + y. Change y to i, add ed: <b>replied</b>.', pay: 'y to i!' },
+ why: 'Reply ends in l + y. Change y to i, add ed: <b>replied</b>.', pay: 'y to i!' },
 teach: [
- { label: 'er', title: 'Watch me spell <em>funnier</em>.', parts: ['funn', 'i', 'er'], notes: ['The base word is <b>funny</b>. Before the y is n, a consonant.', 'So change y to <b>i</b>.', 'Add <b>er</b>.'], end: 'funny → funnier.' },
- { label: 'ed', title: 'Now <em>replied</em>.', parts: ['repl', 'i', 'ed'], notes: ['The base word is <b>reply</b>. Before the y is l, a consonant.', 'Change y to <b>i</b>.', 'Add <b>ed</b>.'], end: 'reply → replied.' },
- { label: 'ly', title: 'Now <em>easily</em>.', parts: ['eas', 'i', 'ly'], notes: ['The base word is <b>easy</b>. Before the y is s, a consonant.', 'Change y to <b>i</b>.', 'Add <b>ly</b>.'], end: 'easy → easily. But crying keeps its y!' }
+ { label: 'er', title: 'Watch me spell <em>funnier</em>.', parts: ['funn', 'i', 'er'], notes: ['The base word is <b>funny</b>. Before the y is n, a consonant.', 'So change y to <b>i</b>.', 'Add <b>er</b>.'], end: 'Funny → funnier.' },
+ { label: 'ed', title: 'Now <em>replied</em>.', parts: ['repl', 'i', 'ed'], notes: ['The base word is <b>reply</b>. Before the y is l, a consonant.', 'Change y to <b>i</b>.', 'Add <b>ed</b>.'], end: 'Reply → replied.' },
+ { label: 'ly', title: 'Now <em>easily</em>.', parts: ['eas', 'i', 'ly'], notes: ['The base word is <b>easy</b>. Before the y is s, a consonant.', 'Change y to <b>i</b>.', 'Add <b>ly</b>.'], end: 'Easy → easily. But crying keeps its y!' }
 ],
 who: { kind: 'who', say: 'How do you spell "carried"? Who’s right?', show: '<p class="spsent">Abba ___ the heavy box.</p>',
  opts: [ { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'carried' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'carryed' } ], right: 0,
- why: 'carry: r + y, so y to i: <b>carried</b>.', pay: 'Naftali changed y to i!', hint: 'What comes before the y?' },
-we3: { w: 'happier', hint: 'happy: change y to i, add er.' },
+ why: 'Carry: r + y, so y to i: <b>carried</b>.', pay: 'Naftali changed y to i!', hint: 'What comes before the y?' },
+we3: { w: 'happier', hint: 'Happy: change y to i, add er.' },
 par: { who: 'Tzvi Hirsch', pic: '/pics/core-c45-b2-ch8.webp', alt: 'A dog licks a boy',
  text: 'Scout found me easyly. I cryed a little, and then I laughed. The ranger carryed my pack. I tryed to stand up. Scout was the funnyest dog. I felt happyer at once.',
  fix: [['easyly', 'easily'], ['cryed', 'cried'], ['carryed', 'carried'], ['tryed', 'tried'], ['funnyest', 'funniest'], ['happyer', 'happier']] },
 oops: { say: 'Shmuli spelled crying as criing. Why is it wrong?', pic: '/pics/core-f-cast-shmuli.webp', alt: 'Shmuli',
- wrote: 'The baby is <b>criing</b>.', opts: ['Keep the y before ing.', 'cry changes y to e.', 'crying has two r’s.'], right: 0, n: 'ing',
- why: 'Before ing, the y stays: <b>crying</b>. ii would look odd!', pay: 'Keep y before ing!', w: 'crying' },
-done: { say: 'I can change y to i!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'The baby is <b>criing</b>.', opts: ['Keep the y before ing.', 'Cry changes y to e.', 'Crying has two r’s.'], right: 0, n: 'ing',
+ why: 'Before ing, the y stays: <b>crying</b>. Two i’s would look odd!', pay: 'Keep y before ing!', w: 'crying' },
+done: { say: 'I can change y to i!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

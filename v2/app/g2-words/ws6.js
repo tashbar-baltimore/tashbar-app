@@ -30,23 +30,23 @@ WSU({
 }
 ],
 "SENT": {
-"box": "The game came in a square ___.",
-"dog": "Ron has a pet ___ and a lamb.",
-"cone": "My ice cream fell off the ___!",
-"rope": "Tie the bag with a ___.",
-"lock": "Bob used a key to ___ the door.",
+"box": "The game came in a big ___.",
+"dog": "Ron has a pet ___ that barks.",
+"cone": "A pine tree drops a ___.",
+"rope": "Grab the ___ and tug.",
+"lock": "Bob will ___ the gate.",
 "nose": "A dog has a wet ___.",
-"fox": "A ___ ran into the woods.",
-"poke": "Do not ___ the baby.",
-"pot": "Ima cooks soup in a big ___.",
+"fox": "A red ___ ran into its den.",
+"poke": "Do not ___ him with a stick.",
+"pot": "Ima has a big ___ on the stove.",
 "home": "We walk ___ after shul."
 },
 "CLUE": {
-"nose": "part of a face",
-"fox": "a wild animal",
-"poke": "push with a finger",
+"nose": "you smell with it",
+"fox": "it has red fur and digs a den",
+"poke": "tap hard with a stick",
 "pot": "a round, deep pan",
-"home": "the place where you live"
+"home": "The place where you live"
 },
 "RHY": [
 [
@@ -108,11 +108,11 @@ WSU({
 "warm": [
 [
 "five",
-"I have five fingers."
+"I have five pens."
 ],
 [
 "pick",
-"I pick a flower."
+"I pick a fig."
 ]
 ],
 "review": [
@@ -131,26 +131,30 @@ WSU({
 "I have a hat."
 ],
 [
-"off",
-"Turn off the light."
-],
-[
 "took",
-"He took a book."
+"He took my pen."
 ]
 ],
 "sortSay": "Short o or long o?",
 "sortHint": "Silent e at the end? Then o says its name.",
 "hook": {
 "label": "The dog",
-"title": "Dovid's <em>dog</em> runs <em>home</em>!",
+"title": "Short o, long o.",
 "pic": "/pics/ws-u06-dog.webp",
 "alt": "Dovid runs after his brown dog",
-"lines": [
-"His <b>dog</b> has a cold, wet <b>nose</b>.",
-"He runs <b>home</b> for his food.",
-"Say <b>dog</b>, then <b>home</b>. Hear the o change?"
-]
+"pair": [
+{
+"text": "Dovid has a <b>dog</b>.",
+"pic": "/pics/ws-w-dog.webp",
+"alt": "A friendly brown dog with a wet black nose"
+},
+{
+"text": "The dog has a wet <b>nose</b>.",
+"pic": "/pics/ws-w-nose.webp",
+"alt": "A cartoon puppy's face up close, the wet nose in front"
+}
+],
+"point": "<b>Dog</b> has short o. <b>Nose</b> has long o. The e at the end makes the o long."
 },
 "hookb": {
 "kind": "pick",
@@ -163,7 +167,7 @@ WSU({
 "right": 1,
 "n": "home",
 "why": "h · <b>o</b> · m · e. The silent e makes o say its name. <b>home</b>.",
-"pay": "home has long o!"
+"pay": "Home has long o!"
 },
 "teach": [
 {
@@ -192,7 +196,7 @@ WSU({
 ],
 "notes": [
 "/r/. Write <b>r</b>.",
-"o says its name: /ō/. Write <b>o</b>.",
+"The o says its name: /ō/. Write <b>o</b>.",
 "/p/. Write <b>p</b>.",
 "Add a silent <b>e</b>. It makes o say its name."
 ],
@@ -200,7 +204,7 @@ WSU({
 },
 {
 "label": "ck or k_e",
-"title": "<em>lock</em> or <em>poke</em>?",
+"title": "<em>Lock</em> or <em>poke</em>?",
 "parts": [
 "l",
 "o",
@@ -211,7 +215,7 @@ WSU({
 "Short o. Write <b>o</b>.",
 "Short vowel, then /k/? Write <b>ck</b>. Long o? Write k + silent e: poke."
 ],
-"end": "lock has ck. poke has k and a silent e."
+"end": "Lock has ck. Poke has k and a silent e."
 }
 ],
 "who": {
@@ -275,22 +279,22 @@ WSU({
 "say": "Avi spelled cone as con. Why?",
 "pic": "/pics/ws-pose-avi-worried.webp",
 "alt": "Avi",
-"wrote": "My ice cream fell off the <b>con</b>!",
+"wrote": "A pine tree drops a <b>con</b>.",
 "opts": [
-"He forgot the silent e. Cone has long o.",
+"He left out the e at the end. Cone has long o.",
 "Cone needs two n's.",
-"He wrote short a."
+"He put short a."
 ],
 "right": 0,
 "n": "silent e",
 "why": "Cone says /ō/. Long o needs a silent e: <b>cone</b>.",
-"pay": "cone has a silent e!",
+"pay": "Cone has a silent e!",
 "w": "cone"
 },
 "done": {
 "say": "I can spell short o and long o!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 }
 });

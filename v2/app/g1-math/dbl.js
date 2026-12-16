@@ -87,6 +87,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can use <em>doubles</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your boats', home: 'say the doubles: 1 + 1, 2 + 2 ... up to 9 + 9.' }, box);
+  G4.done(S, { say: 'I can use <em>doubles</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your boats', home: 'Say the doubles: 1 + 1, 2 + 2 ... up to 9 + 9.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-dbl', skill: 'I can use doubles to add.', builds: 'Level 1, Lesson 2: adding and taking away within 10', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.04' }, grower: { label: 'Toys', slots: 40 }, screens: S }); });
 })();

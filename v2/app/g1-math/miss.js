@@ -21,7 +21,7 @@
       return { kind: 'pad', n: b, max: 2, say: 'Think: ' + a + ' + ? = ' + (a + b) + '.', show: BG((a + b) + ' − ' + a + ' = ?'), short: (a + b) + ' − ' + a, why: a + ' + ' + b + ' = ' + (a + b) + ', so ' + (a + b) + ' − ' + a + ' = <b>' + b + '</b>.' }; },
     /* which number fits? the part, the total, the two numbers added */
     pick: function () { var p = two(), a = p[0], b = p[1], n = a + b;
-      return G4.shuf({ kind: 'pick', say: 'Which number goes in the box?', show: BG(a + ' + ? = ' + n), opts: [String(b), String(n), String(a + n)], right: 0, n: String(b), short: 'which ' + a + ' + ? = ' + n, why: why(a, b) }); }
+      return G4.shuf({ kind: 'pick', say: 'Which number goes in the box?', show: BG(a + ' + ? = ' + n), opts: [String(b), String(n), String(a === b ? (b === 9 ? 8 : b + 1) : a)], right: 0, n: String(b), short: 'which ' + a + ' + ? = ' + n, why: why(a, b) }); }
   };
   var LEVELS = [
     { name: 'Level 1: put more', n: 4, gen: function (k) { return [I.frame, I.padP, I.frame, I.pick][k](); } },
@@ -32,7 +32,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Zeidy\'s goats', run: function (sc) {
     PV.show(sc, STAGE.say('How many <em>more</em>?') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Zeidy\'s pen holds 10 goats.</p><p>7 goats are in.</p><p>How many more can come in?</p></div></div>');
+      '<p>Zeidy\'s pen holds 10 goats.</p><p>7 goats are in.</p><p>How many more can come in?</p></div></div>' + '<div class="hpoint"><span>The point</span>Count on from the part to the whole. That is the missing number.</div>');
     PV.next('Let\'s find out');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Zeidy\'s goats', run: function (sc) {
@@ -84,11 +84,11 @@
     G4.mixed(sc, [
       { kind: 'tread', h: h, m: 0, n: PV.tstr(h, 0), mins: [0, 30], say: 'What time is it?', short: 'read ' + PV.tstr(h, 0), why: 'The long hand is on 12. The short hand is on ' + h + ': <b>' + PV.tstr(h, 0) + '</b>.' },
       { kind: 'pad', n: a + b, max: 2, say: 'Make a ten. Then add the rest.', show: BG(a + ' + ' + b + ' = ?'), short: a + ' + ' + b, why: a + ' needs ' + (10 - a) + ' to make 10. 10 + ' + (b - 10 + a) + ' = <b>' + (a + b) + '</b>.' },
-      { kind: 'nline', from: c, by: -k, say: 'Hop back ' + k + ' from ' + c + '.', short: c + ' − ' + k, why: 'Do not say ' + c + '. Count back ' + k + ': <b>' + (c - k) + '</b>.' },
+      { kind: 'nline', from: c, by: -k, max: 20, say: 'Hop back ' + k + ' from ' + c + '.', short: c + ' − ' + k, why: 'Do not say ' + c + '. Count back ' + k + ': <b>' + (c - k) + '</b>.' },
       I.padN()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can find the <em>missing number</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The goat pens', home: 'find 7 + ? = 12 and 9 + ? = 16.' }, box);
+  G4.done(S, { say: 'I can find the <em>missing number</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'The goat pens', home: 'Find 7 + ? = 12 and 9 + ? = 16.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-miss', skill: 'I can find the missing number.', builds: 'Level 1, Lesson 13: make a ten to add', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.06' }, grower: { label: 'Goats', slots: 40 }, screens: S }); });
 })();

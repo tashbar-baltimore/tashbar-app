@@ -11,9 +11,10 @@ say: { gentler: 'gen · tler (ends with er)', founder: 'foun · der (ends with e
 groups: [
  { blank: 'er$', bin: 'ends with er', tap: 'er at the end', tapSay: 'Tap words that end in er.', words: ['gentler', 'founder', 'danger', 'saucer', 'crater', 'peddler', 'shatter', 'fonder'] },
  { blank: 'or$', bin: 'ends with or', tap: 'or at the end', tapSay: 'Tap words that end in or.', words: ['director', 'labor', 'error', 'splendor', 'professor', 'governor', 'vapor', 'equator'] },
- { blank: 'ar$', bin: 'ends with ar', tap: 'ar at the end', tapSay: 'Tap words that end in ar.', words: ['pillar', 'calendar'] }
+ { blank: 'ar$', bin: 'ends with ar', tap: 'ar at the end', tapSay: 'Tap words that end in ar.', words: ['pillar', 'calendar', 'cellar', 'collar', 'dollar'] }
 ],
 SENT: {
+ cellar: 'We keep jars in the ___.', collar: 'Fix the ___ of your shirt.', dollar: 'The pen costs one ___.',
  gentler: 'Be ___ with the baby.', founder: 'He was the ___ of our yeshiva.', danger: 'A red flag means ___.', saucer: 'Put the cup on a ___.', crater: 'The moon has a deep ___.', peddler: 'The ___ sold pots from his cart.', shatter: 'Glass can ___ if you drop it.', fonder: 'He grew ___ of his new school.',
  director: 'The camp ___ blew the whistle.', labor: 'Building the sukkah took hours of ___.', error: 'Find the ___ and fix it.', splendor: 'The palace shone with ___.', professor: 'The ___ taught at the college.', governor: 'The ___ leads the state.', vapor: 'Steam is water ___.', equator: 'It is hot near the ___.',
  pillar: 'A tall ___ holds up the roof.', calendar: 'Check the ___ for the date.', margin: 'Write your name in the ___.', perform: 'The boys will ___ a play.', scissors: 'Cut the paper with ___.'
@@ -22,10 +23,12 @@ CLUE: { labor: 'hard work', splendor: 'great beauty that shines', vapor: 'water 
 RHY: [ ['danger', ['ranger', 'stranger'], ['dinner', 'pillar']], ['shatter', ['matter', 'batter'], ['shutter', 'vapor']], ['labor', ['neighbor', 'saber'], ['ladder', 'margin']], ['crater', ['later', 'waiter'], ['crate', 'error']] ],
 warm: [ ['journal', 'I write in my journal.'], ['legal', 'Is it legal to fish here?'] ],
 review: [ ['terrible', 'The storm was terrible.'], ['remainder', 'Eat the remainder tomorrow.'] ],
-heart: [ ['refrigerator', 'Put the milk in the refrigerator.'], ['margin', 'Write your name in the margin.'] ],
-sortSay: 'Sort by how /er/ is spelled.', sortHint: 'Look at the end: er, or, ar?',
-hook: { label: 'The moon', title: 'Look at each <em>crater</em> on the moon.', pic: '/pics/full-moon.jpg', alt: 'The full moon, with its dark and light patches',
- lines: ['cra · ter: the last part says /er/.', 'But /er/ can be <b>er</b>, <b>or</b> or <b>ar</b>.', 'equator ends with or. pillar ends with ar.'] },
+heart: [ ['island', 'We sailed to an island.'], ['ocean', 'The ocean is deep.'] ],
+sortSay: 'Sort by how /er/ is spelled.', sortHint: 'Tap 🔊 to hear it. Which ending: er, or, ar?',
+hook: { label: 'The moon', title: 'Same sound at the end.', pic: '/pics/full-moon.jpg', alt: 'The full moon, with its dark and light patches',
+ pair: [ { text: 'Look at the <b>crater</b>.', pic: '/pics/ws-w-crater.webp', alt: 'A deep crater on the moon' },
+         { text: 'The roof stands on a <b>pillar</b>.', pic: '/pics/ws-w-pillar.webp', alt: 'A tall stone pillar holding up a roof' } ],
+ point: 'Crater ends with er. Pillar ends with ar. Both end with /er/, so learn each one.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The moon has a deep ___.</p>', opts: ['crator', 'crater'], right: 1, n: 'er',
  why: 'cra · ter: this one ends with <b>er</b>.', pay: 'crater!' },
 teach: [
@@ -36,12 +39,12 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "director"? Who’s right?', show: '<p class="spsent">The camp ___ blew the whistle.</p>',
  opts: [ { name: 'Shmuli', pic: '/pics/core-f-cast-shmuli.webp', say: 'director' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'directer' } ], right: 0,
  why: 'Many job words end in or: <b>director</b>. Not all: founder. Learn each one.', pay: 'Shmuli used or!', hint: 'Think of governor and professor.' },
-we3: { w: 'perform', hint: 'per, then form.' },
+we3: { w: 'perform', hint: 'Spell it: per, then form.' },
 par: { who: 'Yehuda', pic: '/pics/full-moon.jpg', alt: 'The full moon',
  text: 'We read about the moon. It has a deep crator. Our profesor showed us a globe. He found the equater on it. I made an eror in my notes. I fixed it in the margen. Then he boiled water, and we saw vaper rise.',
  fix: [['crator', 'crater'], ['profesor', 'professor'], ['equater', 'equator'], ['eror', 'error'], ['margen', 'margin'], ['vaper', 'vapor']] },
 oops: { say: 'Avi spelled scissors as sissors. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Cut the paper with <b>sissors</b>.', opts: ['scissors starts with sc. Learn it!', 'scissors ends with ers.', 'scissors has one s.'], right: 0, n: 'sc',
- why: 'sc says /s/ here: <b>scissors</b>.', pay: 'sc!', w: 'scissors' },
-done: { say: 'I can spell er, or and ar endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+ wrote: 'Cut the paper with <b>sissors</b>.', opts: ['Scissors starts with sc. Learn it!', 'Scissors ends with ers.', 'Scissors has one s.'], right: 0, n: 'sc',
+ why: 'Here sc says /s/: <b>scissors</b>.', pay: 'sc!', w: 'scissors' },
+done: { say: 'I can spell er, or and ar endings!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

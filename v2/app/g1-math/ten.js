@@ -46,7 +46,7 @@
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: split the second number', run: function (sc) {
     G4.worked(sc, 'Add <em>8 + 5</em> by making 10.', [FR(8, 0) + BG('8 needs 2'), BG('5 = 2 + 3'), FR(8, 5) + BG('10 + 3 = 13')],
-      ['8 needs 2 to make 10.', 'Split 5 into 2 and 3.', '8 + 2 = 10. Then 10 + 3 = 13.'], 'Give the big number what it needs. Add the rest to 10.');
+      ['8 needs 2 to make 10.', 'Split 5 into 2 and 3.', '8 + 2 = 10. Then 10 + 3 = 13.'], 'Fill the box with the first number. Add the rest to 10.');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: add only the rest', run: function (sc) {
     G4.worked(sc, 'Only add <em>the rest</em>.', [BG('7 + 6'), BG('7 + 3 = 10'), BG('10 + 3 = 13')],
@@ -81,12 +81,12 @@
     var a = R(11, 20), k = R(1, 3), d = R(2, 8), h = R(1, 11);
     G4.mixed(sc, [
       { kind: 'tread', h: h, m: 30, n: PV.tstr(h, 30), mins: [0, 30], say: 'What time is it?', short: 'read ' + PV.tstr(h, 30), why: 'The long hand is on 6. The short hand is just past ' + h + ': <b>' + PV.tstr(h, 30) + '</b>.' },
-      { kind: 'nline', from: a, by: -k, say: 'Hop back ' + k + ' from ' + a + '.', short: a + ' − ' + k, why: 'Do not say ' + a + '. Count back ' + k + ': <b>' + (a - k) + '</b>.' },
+      { kind: 'nline', from: a, by: -k, max: 20, say: 'Hop back ' + k + ' from ' + a + '.', short: a + ' − ' + k, why: 'Do not say ' + a + '. Count back ' + k + ': <b>' + (a - k) + '</b>.' },
       { kind: 'pad', n: 2 * d, max: 2, say: 'Add the double.', show: BG(d + ' + ' + d + ' = ?'), short: d + ' + ' + d, why: d + ' + ' + d + ' is a double: <b>' + 2 * d + '</b>.' },
       I.padN()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can <em>make a ten</em> to add!', pic: PIC.end, alt: PIC.endAlt, title: 'Zeidy\'s orders', home: 'add 9 + 5 and 8 + 6 by making a ten.' }, box);
+  G4.done(S, { say: 'I can <em>make a ten</em> to add!', pic: PIC.end, alt: PIC.endAlt, title: 'Zeidy\'s orders', home: 'Add 9 + 5 and 8 + 6 by making a ten.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-ten', skill: 'I can make a ten to add.', builds: 'Level 1, Lesson 9: doubles and doubles + 1', game: { game: 'sky-bridges', skill: 'MATH.OPS.L02.05' }, grower: { label: 'Rolls', slots: 40 }, screens: S }); });
 })();

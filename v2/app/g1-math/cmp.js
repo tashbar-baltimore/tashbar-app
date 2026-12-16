@@ -43,7 +43,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Who has more?', run: function (sc) {
     PV.show(sc, STAGE.say('Who has <em>more</em> rugelach?') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Shmuli packed 29 rugelach.</p><p>Dov packed 32.</p><p>9 is big. But who has more?</p></div></div>');
+      '<p>Shmuli packed 29 rugelach.</p><p>Dov packed 32.</p><p>9 is big. But who has more?</p></div></div>' + '<div class="hpoint"><span>The point</span>Look at the tens first. More tens means more.</div>');
     PV.next('Let\'s compare');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Who has more?', run: function (sc) {
@@ -55,7 +55,7 @@
     PV.ask(sc, { kind: 'pad', n: 60, max: 2, say: 'Warm-up! What is the 6 in 63 worth?', show: BG('<u>6</u>3'), short: '6 in 63', why: 'The 6 is in the tens place: <b>60</b>.' }, 'learn', PV.go); } });
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: tens first', run: function (sc) {
     G4.worked(sc, 'Compare <em>29</em> and <em>32</em>.', [BG('29 ? 32'), BG('2 tens, 3 tens'), BG('29 &lt; 32')],
-      ['Look at the tens first.', '29 has 2 tens. 32 has 3 tens.', '3 tens is more. 32 is bigger.'], 'Tens first. More tens is more.');
+      ['Look at the tens first.', '29 has 2 tens. 32 has 3 tens.', '3 tens is more. 32 is bigger.'], 'Tens first. More tens means more.');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: then the ones', run: function (sc) {
     G4.worked(sc, 'Compare <em>45</em> and <em>48</em>.', [BG('45 ? 48'), BG('4 tens, 4 tens'), BG('45 &lt; 48')],
@@ -100,6 +100,6 @@
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can <em>compare</em> numbers!', pic: PIC.end, alt: PIC.endAlt, title: 'Rugelach boxes', home: 'compare 47 and 74, and 56 and 59.' }, box);
+  G4.done(S, { say: 'I can <em>compare</em> numbers!', pic: PIC.end, alt: PIC.endAlt, title: 'Rugelach boxes', home: 'Compare 47 and 74, and 56 and 59.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-cmp', skill: 'I can compare two numbers.', builds: 'Level 1, Lesson 10: what a digit is worth', game: { game: 'yard', skill: 'MATH.PV.L02.02' }, grower: { label: 'Rugelach', slots: 40 }, screens: S }); });
 })();

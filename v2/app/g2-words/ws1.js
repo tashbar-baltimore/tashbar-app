@@ -127,30 +127,30 @@ WSU({
 ],
 "heart": [
 [
-"help",
-"Can you help me?"
-],
-[
 "why",
 "Why is it dark?"
-],
-[
-"for",
-"This is for you."
 ]
 ],
 "sortSay": "Sort by the vowel sound.",
 "sortHint": "Say each word. Listen to the middle.",
 "hook": {
 "label": "The fish tank",
-"title": "Avi and I can <em>fix</em> the fish tank!",
+"title": "Short a and short i.",
 "pic": "/pics/ws-u01-fishtank.webp",
 "alt": "Dovid and Avi add a plant to the class fish tank",
-"lines": [
-"I got to <b>help fix</b> the fish tank.",
-"Then Avi and I <b>sat</b> down.",
-"<b>Fix</b> has i. <b>Sat</b> has a."
-]
+"pair": [
+{
+"text": "Avi and I <b>fix</b> the fish tank.",
+"pic": "/pics/ws-u01-fishtank.webp",
+"alt": "Dovid and Avi kneel by a class fish tank; Dovid puts in a plant, Avi holds a net"
+},
+{
+"text": "The <b>cat</b> sat in a box.",
+"pic": "/pics/ws-w-cat.webp",
+"alt": "A friendly orange tabby cat sitting"
+}
+],
+"point": "<b>Fix</b> has short i. <b>Cat</b> has short a."
 },
 "hookb": {
 "kind": "pick",
@@ -163,7 +163,7 @@ WSU({
 "right": 1,
 "n": "sat",
 "why": "s · <b>a</b> · t. The middle sound is /a/, like apple. <b>sat</b>.",
-"pay": "sat has short a!"
+"pay": "Sat has short a!"
 },
 "teach": [
 {
@@ -194,7 +194,7 @@ WSU({
 "Middle sound: /i/, like igloo. Write <b>i</b>.",
 "Now /ks/. One letter makes it: <b>x</b>."
 ],
-"end": "x says /ks/. Six has 3 letters."
+"end": "The x says /ks/. Six has 3 letters."
 },
 {
 "label": "will",
@@ -289,6 +289,6 @@ WSU({
 "say": "I can spell short a and short i!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 }
 });

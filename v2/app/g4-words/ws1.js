@@ -26,24 +26,26 @@ warm: [ ['spring', 'Flowers grow in the spring.'], ['catch', 'Catch the ball.'] 
 review: [ ['black', 'The night was black.'], ['stuck', 'The door is stuck.'] ],
 heart: [ ['friend', 'Chaim is my friend.'], ['said', 'Rebbi said to sit.'], ['again', 'Read it again.'] ],
 sortSay: 'Sort by the vowel sound.', sortHint: 'Say the word. Listen to the vowel sound.',
-hook: { label: 'The long shelf', title: 'Yossi had to <em>build</em> a <em>shelf</em>.', pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks along a long shelf of seforim',
- lines: ['He found a long board in the <b>gym</b>.', 'gym says short i. But look: it has a <b>y</b>!', '<b>build</b> says short i too. It has <b>ui</b>!'] },
+hook: { label: 'The long shelf', title: 'Short i, a new way.', pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy on a step stool looks along a long shelf of seforim',
+ pair: [ { text: 'We play ball in the <b>gym</b>.' },
+         { text: 'Let’s <b>build</b> a sukkah.' } ],
+ point: 'Gym and build both say short i, like pin. Short i can be spelled y or ui.' },
 hookb: { kind: 'pick', say: 'Which word has a short i sound?', show: '<p class="spsent">Listen for the i in <b>pin</b>.</p>', opts: ['gym', 'game'], right: 0, n: 'gym',
- why: '<b>gym</b>: g · y · m. The y says short i, like pin.', pay: 'y can say short i!' },
+ why: '<b>Gym</b>: g · y · m. The y says short i, like pin.', pay: 'The letter y can say short i!' },
 teach: [
  { label: 'short a', title: 'Watch me spell <em>flat</em>.', parts: ['f', 'l', 'a', 't'], notes: ['/f/. Write <b>f</b>.', '/l/. Write <b>l</b>.', 'Short a, like apple. Write <b>a</b>.', '/t/. Write <b>t</b>.'], end: 'One vowel between consonants is often short: flat.' },
- { label: 'y = short i', title: 'Now <em>gym</em>.', parts: ['g', 'y', 'm'], notes: ['/j/. Here g says /j/. Write <b>g</b>.', 'Short i. In this word it is spelled <b>y</b>.', '/m/. Write <b>m</b>.'], end: 'y can say short i: gym.' },
- { label: 'ea = short e', title: 'Now <em>wealth</em>.', parts: ['w', 'ea', 'l', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short e. In this word it is spelled <b>ea</b>.', '/l/. Write <b>l</b>.', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'ea can say short e: wealth, like head and bread.' }
+ { label: 'y = short i', title: 'Now <em>gym</em>.', parts: ['g', 'y', 'm'], notes: ['/j/. Here g says /j/. Write <b>g</b>.', 'Short i. In this word it is spelled <b>y</b>.', '/m/. Write <b>m</b>.'], end: 'The letter y can say short i: gym.' },
+ { label: 'ea = short e', title: 'Now <em>wealth</em>.', parts: ['w', 'ea', 'l', 'th'], notes: ['/w/. Write <b>w</b>.', 'Short e. In this word it is spelled <b>ea</b>.', '/l/. Write <b>l</b>.', '/th/. Two letters, one sound. Write <b>th</b>.'], end: 'The team ea can say short e: wealth, like head and bread.' }
 ],
 who: { kind: 'who', say: 'How do you spell "build"? Who’s right?', show: '<p class="spsent">Let’s ___ a sukkah in the yard.</p>',
  opts: [ { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'bild' }, { name: 'Dovid', pic: '/pics/core-f-cast-dovid.webp', say: 'build' } ], right: 1,
- why: 'build has a tricky short i: <b>ui</b>. b · ui · l · d. <b>build</b>.', pay: 'Dovid knew the ui!', hint: 'This short i hides in two letters.' },
-we3: { w: 'shelf', hint: 'sh, then short e, then l and f.' },
+ why: 'Build has a tricky short i: <b>ui</b>. Spell it b · ui · l · d: <b>build</b>.', pay: 'Dovid knew the ui!', hint: 'This short i hides in two letters.' },
+we3: { w: 'shelf', hint: 'Spell it: sh, then short e, then l and f.' },
 par: { who: 'Naftali', pic: '/pics/core-math-pv0401-today.webp', alt: 'A boy by a long shelf of seforim',
  text: 'Our class wants to bild a new shelf for the seforim. Rebbi gave us a hent. Measure first! Moshe left a big blott of ink on the plan. We counted the summ of all the boards. Then the bel rang, and we went to the jim.',
  fix: [['bild', 'build'], ['hent', 'hint'], ['blott', 'blot'], ['summ', 'sum'], ['bel', 'bell'], ['jim', 'gym']] },
 oops: { say: 'Eli spelled wealth as welth. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
  wrote: 'Torah is worth more than all the <b>welth</b> in the world.', opts: ['In wealth, short e is spelled ea.', 'He needs a silent e at the end.', 'wealth has two l’s.'], right: 0, n: 'ea',
- why: 'Short e in this word is <b>ea</b>, like head: <b>wealth</b>.', pay: 'ea can say short e!', w: 'wealth' },
-done: { say: 'I can spell tricky short vowels!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one. Which ones have a tricky short sound?' }
+ why: 'Short e in this word is <b>ea</b>, like head: <b>wealth</b>.', pay: 'The team ea can say short e!', w: 'wealth' },
+done: { say: 'I can spell tricky short vowels!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one. Which ones have a tricky short sound?' }
 });

@@ -9,9 +9,9 @@ say: { 'We’re': 'We + are = We’re', 'Don’t': 'Do + not = Don’t', 'It’s
  'she’d': 'she + would = she’d', 'he’d': 'he + would = he’d', 'that’s': 'that + is = that’s', 'what’s': 'what + is = what’s', 'there’s': 'there + is = there’s', 'you’re': 'you + are = you’re', 'we’re': 'we + are = we’re', 'they’re': 'they + are = they’re',
  'won’t': 'will + not = won’t (a special one)', 'aren’t': 'are + not = aren’t', dripping: 'drip + p + ing', applied: 'apply: y to i, + ed', envied: 'envy: y to i, + ed', jogging: 'jog + g + ing' },
 groups: [
- { bin: 'not → n’t', tap: 'n’t', tapSay: 'Tap the words made with not.', words: ['doesn’t', 'wasn’t', 'couldn’t', 'didn’t', 'shouldn’t', 'wouldn’t', 'don’t', 'isn’t'] },
- { bin: 'have, will → ’ve, ’ll', tap: '’ve or ’ll', tapSay: 'Tap the words made with have or will.', words: ['you’ve', 'we’ve', 'I’ve', 'we’ll'] },
- { bin: 'is, are, would → ’s, ’re, ’d', tap: '’s, ’re or ’d', tapSay: 'Tap words made with is, are or would.', words: ['that’s', 'what’s', 'there’s', 'you’re', 'we’re', 'they’re', 'she’d', 'he’d'] }
+ { blank: '’[a-z]+$', bin: 'not → n’t', tap: 'n’t', tapSay: 'Tap the words made with not.', words: ['doesn’t', 'wasn’t', 'couldn’t', 'didn’t', 'shouldn’t', 'wouldn’t', 'don’t', 'isn’t'] },
+ { blank: '’[a-z]+$', bin: 'have, will → ’ve, ’ll', tap: '’ve or ’ll', tapSay: 'Tap the words made with have or will.', words: ['you’ve', 'we’ve', 'I’ve', 'we’ll'] },
+ { blank: '’[a-z]+$', bin: 'is, are, would → ’s, ’re, ’d', tap: '’s, ’re or ’d', tapSay: 'Tap words made with is, are or would.', words: ['that’s', 'what’s', 'there’s', 'you’re', 'we’re', 'they’re', 'she’d', 'he’d'] }
 ],
 SENT: {
  'doesn’t': 'He ___ like spicy food. (does not)', 'wasn’t': 'It ___ cold today. (was not)', 'couldn’t': 'I ___ find my hat. (could not)', 'didn’t': 'We ___ hear the bell. (did not)', 'shouldn’t': 'You ___ run in the hall. (should not)', 'wouldn’t': 'The door ___ open. (would not)', 'don’t': 'Please ___ forget your lunch. (do not)', 'isn’t': 'It ___ time to go yet. (is not)',
@@ -22,12 +22,14 @@ CLUE: { 'shouldn’t': 'should not', 'they’re': 'they are', 'you’ve': 'you h
 RHY: [ ['hair', ['they’re', 'where'], ['here', 'don’t']], ['peel', ['we’ll', 'feel'], ['pill', 'isn’t']], ['cats', ['that’s', 'hats'], ['cots', 'we’re']], ['cuts', ['what’s', 'nuts'], ['cats', 'you’ve']], ['seed', ['he’d', 'she’d'], ['said', 'didn’t']] ],
 warm: [ ['dripping', 'The tap was dripping.'], ['applied', 'He applied to a yeshiva.'] ],
 review: [ ['won’t', 'I won’t be late.'], ['aren’t', 'We aren’t ready yet.'] ],
-heart: [ ['envied', 'He never envied anyone.'], ['jogging', 'Abba goes jogging.'], ['there', 'Put it over there.'] ],
-sortSay: 'Sort by the word that got short.', sortHint: 'Say the two long words. Which one shrank?',
-hook: { label: 'The crew', title: 'The boys made a plan.', pic: '/pics/core-c45-b1-ch9b.webp', alt: 'A rebbi and six boys lean in together around a table',
- lines: ['“<b>We’ll</b> meet after Mincha,” said Dovid.', '“<b>Don’t</b> be late!” said the rebbi.', 'we will → we’ll. do not → don’t.'] },
+heart: [ ['answer', 'I know the answer.'], ['ocean', 'The ocean is deep.'], ['there', 'Put it over there.'] ],
+sortSay: 'Hear each word. Which word got short?', sortHint: 'Say the two long words. Which one shrank?',
+hook: { label: 'The crew', title: 'Two words made short.', pic: '/pics/core-c45-b1-ch9b.webp', alt: 'A rebbi and six boys lean in together around a table',
+ pair: [ { text: '<b>Don’t</b> be late!' },
+         { text: '<b>We’ll</b> meet after Mincha.' } ],
+ point: 'Do not → don’t. We will → we’ll. The mark ’ stands for the letters left out.' },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">___ coming for Shabbos. (they are)</p>', opts: ['Their', 'They’re'], right: 1, n: 'they’re',
- why: 'they + are = <b>they’re</b>. The ’ takes the place of a.', pay: 'they’re = they are!' },
+ why: 'they + are = <b>they’re</b>. The ’ takes the place of a.', pay: 'They’re = they are!' },
 teach: [
  { label: 'n’t', title: 'Watch me spell <em>don’t</em>.', parts: ['do', 'n', '’', 't'], notes: ['First word: <b>do</b>.', 'From not, keep <b>n</b>.', 'The o of not is gone. Put <b>’</b> in its place.', 'Keep the <b>t</b>.'], end: 'do + not = don’t.' },
  { label: '’ve', title: 'Now <em>you’ve</em>.', parts: ['you', '’', 've'], notes: ['First word: <b>you</b>.', 'The h and a of have are gone. Put <b>’</b>.', 'Keep <b>ve</b>.'], end: 'you + have = you’ve.' },
@@ -36,12 +38,12 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "didn’t"? Who’s right?', show: '<p class="spsent">We ___ hear the bell. (did not)</p>',
  opts: [ { name: 'Avi', pic: '/pics/core-f-cast-avi.webp', say: 'did’nt' }, { name: 'Chaim', pic: '/pics/core-f-cast-chaim.webp', say: 'didn’t' } ], right: 1,
  why: 'The ’ goes where the o of not was: <b>didn’t</b>.', pay: 'Chaim put it in the right place!', hint: 'Which letter is missing?' },
-we3: { w: 'isn’t', hint: 'is, n, ’, t.' },
+we3: { w: 'isn’t', hint: 'Spell it: is, n, ’, t.' },
 par: { who: 'Dovid', pic: '/pics/core-c45-b1-ch9b.webp', alt: 'A rebbi and boys around a table',
  text: 'Our plan was simple. Were meeting after Mincha. Dont be late! Its a surprise for the rebbi. Ill bring the cake. You shouldnt tell anyone. Theyre going to be so happy.',
  fix: [['Were', 'We’re'], ['Dont', 'Don’t'], ['Its', 'It’s'], ['Ill', 'I’ll'], ['shouldnt', 'shouldn’t'], ['Theyre', 'They’re']] },
 oops: { say: 'Eli wrote wasnt. Why is it wrong?', pic: '/pics/core-f-cast-eli.webp', alt: 'Eli',
- wrote: 'It <b>wasnt</b> cold today.', opts: ['A contraction needs ’ where letters are missing.', 'wasn’t has two s’s.', 'wasn’t ends with e.'], right: 0, n: '’',
+ wrote: 'It <b>wasnt</b> cold today.', opts: ['A contraction needs ’ where letters are missing.', 'Wasn’t has two s’s.', 'Wasn’t ends with e.'], right: 0, n: '’',
  why: 'was + not: the o is gone, so write <b>wasn’t</b>.', pay: 'Don’t forget the ’!', w: 'wasn’t' },
-done: { say: 'I can spell contractions!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one.' }
+done: { say: 'I can spell contractions!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one.' }
 });

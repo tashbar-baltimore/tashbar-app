@@ -26,6 +26,7 @@ GRU({
   photos: [['/pics/core-c45-b1-ch3-leaves.webp', 'Leaves on the stairs going up'], ['/pics/core-c45-b1-ch4-gomez.webp', 'The custodian finds the boys on the third floor'], ['/pics/core-c45-b1-ch7.webp', 'The boys lean close over Avrumi\'s drawing of an esrog']],
   hook: { label: 'Up the stairs', title: 'One, or <em>more than one</em>?',
     pic: '/pics/core-c45-b1-ch3-leaves.webp', alt: 'Leaves on the stairs going up',
+    pair: [{ text: 'One <b>leaf</b> fell.' }, { text: 'A pile of <b>leaves</b>!' }], point: 'More than one? The noun is spelled a new way.',
     lines: ['One <b>leaf</b> fell. Then a pile of <b>leaves</b>!', 'One <b>box</b>. Two <b>boxes</b>.', 'Today: spell nouns for <b>more than one</b>.'] },
   hookb: P('How do you spell two of them?', '<b>One box, two ___</b>', ['boxs', 'boxes', 'boxies'], 1, 'Say it: <b>box-es</b>. You can hear the extra part.', { pay: 'Boxes!' }),
   warm: [

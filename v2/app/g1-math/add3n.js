@@ -41,7 +41,7 @@
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'Three baskets', run: function (sc) {
     PV.show(sc, STAGE.say('Three <em>baskets</em> of plums!') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
-      '<p>Basket 1 has 4 plums.</p><p>Basket 2 has 5.</p><p>Basket 3 has 6.</p><p>How many in all?</p></div></div>');
+      '<p>Basket 1 has 4 plums.</p><p>Basket 2 has 5.</p><p>Basket 3 has 6.</p><p>How many in all?</p></div></div>' + '<div class="hpoint"><span>The point</span>Add two numbers first: find a ten or a double.</div>');
     PV.next('Let\'s add');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'Three baskets', run: function (sc) {
@@ -92,11 +92,11 @@
     G4.mixed(sc, [
       { kind: 'pad', n: b, max: 2, say: 'What is the missing number?', show: BG(a + ' + ? = ' + (a + b)), short: a + ' + ? = ' + (a + b), why: a + ' and <b>' + b + '</b> more make ' + (a + b) + '.' },
       { kind: 'tread', h: h, m: 30, n: PV.tstr(h, 30), mins: [0, 30], say: 'What time is it?', short: 'read ' + PV.tstr(h, 30), why: 'The long hand is on 6. The short hand is just past ' + h + ': <b>' + PV.tstr(h, 30) + '</b>.' },
-      { kind: 'nline', from: c, by: -k, say: 'Hop back ' + k + ' from ' + c + '.', short: c + ' − ' + k, why: 'Do not say ' + c + '. Count back ' + k + ': <b>' + (c - k) + '</b>.' },
+      { kind: 'nline', from: c, by: -k, max: 20, say: 'Hop back ' + k + ' from ' + c + '.', short: c + ' − ' + k, why: 'Do not say ' + c + '. Count back ' + k + ': <b>' + (c - k) + '</b>.' },
       I.pAny()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
-  G4.done(S, { say: 'I can add <em>three numbers</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Snack orders', home: 'add 4 + 3 + 6 and 5 + 2 + 5.' }, box);
+  G4.done(S, { say: 'I can add <em>three numbers</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Snack orders', home: 'Add 4 + 3 + 6 and 5 + 2 + 5.' }, box);
   window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-add3n', skill: 'I can add three numbers.', builds: 'Level 1, Lesson 13: make a ten to add', grower: { label: 'Plums', slots: 40 }, screens: S }); });
 })();

@@ -8,11 +8,12 @@ id: 'g4-ws10', skill: 'I can spell words with suffixes.', builds: 'Unit 6: prefi
 say: { sickly: 'sick + ly', hardly: 'hard + ly', kindly: 'kind + ly', carefully: 'care + ful + ly', spoonful: 'spoon + ful', wonderful: 'wonder + ful', helpful: 'help + ful',
  illness: 'ill + ness', weakness: 'weak + ness', darkness: 'dark + ness', goodness: 'good + ness', darkest: 'dark + est' },
 groups: [
- { bin: '-ly', tap: '-ly at the end', words: ['sickly', 'hardly', 'kindly', 'carefully'] },
- { bin: '-ful', tap: '-ful at the end', words: ['spoonful', 'wonderful', 'helpful'] },
- { bin: '-ness, -est', tap: 'ness or est', words: ['illness', 'weakness', 'darkness', 'goodness', 'darkest'] }
+ { bin: 'a thing: the ___', tap: 'a suffix that makes a thing', tapSay: 'Tap the words that name a thing.', words: ['illness', 'weakness', 'darkness', 'goodness', 'spoonful'] },
+ { bin: 'describes: a ___ boy', tap: 'a suffix that makes a describing word', tapSay: 'Tap the words that describe a thing.', words: ['sickly', 'wonderful', 'helpful', 'cheerful'] },
+ { bin: 'tells how: he did it ___', tap: 'a suffix that tells how', tapSay: 'Tap the words that tell how.', words: ['carefully', 'quickly', 'gladly'] }
 ],
 SENT: {
+ cheerful: 'A ___ boy smiles all day.', quickly: 'He ran home ___.', gladly: 'I will ___ help you.',
  sickly: 'The ___ plant needs more sun.', hardly: 'I could ___ see in the fog.', kindly: 'He ___ held the door for us.', carefully: 'Carry the eggs ___.',
  spoonful: 'Add a ___ of sugar.', wonderful: 'We had a ___ Shabbos.', helpful: 'Dovid is ___ at home.',
  illness: 'After his ___, Zeidy felt strong again.', weakness: 'Math was once my ___.', darkness: 'The moon lit the ___.', goodness: 'Thank Hashem for His ___.', darkest: 'This is the ___ night of the month.'
@@ -22,9 +23,11 @@ RHY: [ ['bark', ['dark', 'spark'], ['dirt', 'kind']], ['hood', ['good', 'wood'],
 warm: [ ['morning', 'We daven in the morning.'], ['guard', 'A guard stood at the gate.'] ],
 review: [ ['subway', 'We rode the subway.'], ['shriek', 'We heard a shriek.'] ],
 heart: [ ['beautiful', 'What a beautiful sky!'], ['truly', 'I am truly sorry.'], ['busy', 'Abba is busy.'] ],
-sortSay: 'Sort by the suffix.', sortHint: 'Look at the end of the word.',
-hook: { label: 'The dark night', title: 'The stars shone in the <em>darkness</em>.', pic: '/pics/big-dipper-and-north-star.webp', alt: 'Night sky with bright stars above rocky mountains',
- lines: ['It was the <b>darkest</b> night of the month.', 'What a <b>wonderful</b> sight!', 'ness, est, ful: endings that add to a word.'] },
+sortSay: 'Sort by what the suffix makes.', sortHint: 'Try each word in the gap: the ___, a ___ boy, he did it ___.',
+hook: { label: 'The dark night', title: 'Endings change a word.', pic: '/pics/big-dipper-and-north-star.webp', alt: 'Night sky with bright stars above rocky mountains',
+ pair: [ { text: 'The stars shone in the <b>darkness</b>.' },
+         { text: 'What a <b>wonderful</b> sight!' } ],
+ point: 'Ness makes a word a thing: darkness. Ful often makes a describing word: wonderful.' },
 hookb: { kind: 'pick', say: 'Which word means full of wonder?', show: '<p class="spsent">-ful means full of.</p>', opts: ['wonderful', 'wondering'], right: 0, n: 'wonderful',
  why: 'wonder + <b>ful</b>: <b>wonderful</b>. One l!', pay: '-ful has one l!' },
 teach: [
@@ -35,12 +38,12 @@ teach: [
 who: { kind: 'who', say: 'How do you spell "spoonful"? Who\u2019s right?', show: '<p class="spsent">Add a ___ of sugar.</p>',
  opts: [ { name: 'Eli', pic: '/pics/core-f-cast-eli.webp', say: 'spoonfull' }, { name: 'Naftali', pic: '/pics/core-f-cast-naftali.webp', say: 'spoonful' } ], right: 1,
  why: 'The suffix -ful has <b>one</b> l: <b>spoonful</b>.', pay: 'Naftali knows -ful has one l!', hint: 'How many l\u2019s in the suffix -ful?' },
-we3: { w: 'darkness', hint: 'dark, then ness.' },
+we3: { w: 'darkness', hint: 'Dark, then ness.' },
 par: { who: 'Tzvi', pic: '/pics/big-dipper-and-north-star.webp', alt: 'A night sky with stars',
  text: 'It was a wonderfull night. In the darknes we could hardley see. We walked carefuly. Zeidy told us about Hashem\u2019s goodnes. Then I had a spoonfull of honey.',
  fix: [['wonderfull', 'wonderful'], ['darknes', 'darkness'], ['hardley', 'hardly'], ['carefuly', 'carefully'], ['goodnes', 'goodness'], ['spoonfull', 'spoonful']] },
 oops: { say: 'Avi spelled helpful as helpfull. Why is it wrong?', pic: '/pics/core-f-cast-avi.webp', alt: 'Avi',
- wrote: 'Dovid is <b>helpfull</b> at home.', opts: ['The suffix -ful has only one l.', 'helpful has a silent e.', 'helpful has two p\u2019s.'], right: 0, n: 'ful',
+ wrote: 'Dovid is <b>helpfull</b> at home.', opts: ['The suffix -ful has only one l.', 'Helpful has a silent e.', 'Helpful has two p\u2019s.'], right: 0, n: 'ful',
  why: 'help + ful: <b>helpful</b>. One l.', pay: 'One l in -ful!', w: 'helpful' },
-done: { say: 'I can spell words with suffixes!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'ask someone to read you 10 of the words. Spell each one. Find the base word.' }
+done: { say: 'I can spell words with suffixes!', pic: '/pics/core-c45-p-spell.webp', alt: 'A spelling bee on a stage', home: 'Ask someone to read you 10 of the words. Spell each one. Find the base word.' }
 });

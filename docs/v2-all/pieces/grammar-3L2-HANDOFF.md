@@ -11,9 +11,17 @@ Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all
   - program.json `lesson` + `game` lines for the five codes; mk.py run.
 
 ## Next (exact)
-1. GRAM-G3-B **passed** (2L0, `grammar-g3-b-2l0.json`); its small notes are done (g3-7 three picks with a second name, g3-10 mixed choice, g3-9 joins with the phrase at the end). CHANGES lines written (by the reviewer; the "waits on 3L2" line now says done).
-2. **Batch 3 (g3-11 .. g3-15), camp story (g2-camp pages: Shmuli, Dov, Eli, Hop, Abba).** g3-11 GRAM.L03.09 compound predicates and g3-12 GRAM.L03.10 simple sentences: built, 0 fails. Next: (g3-12 done) GRAM.L03.10 simple sentences (one subject + one predicate, either may be compound; still simple), g3-13 GRAM.L03.11 compound sentences (two simple sentences joined with a comma and and/but/or), g3-14 MECH.L03.03 punctuating simple and compound sentences (comma only before the joining word of a compound sentence, none in a compound predicate), g3-15 GRAM.L03.12 nouns (person, place, thing; animals count as things or say "animal"). Then review queue line GRAM-G3-C.
-3. Done reviews by this seat: GRAM-G2-B-FIX, L1-MATH-A.
+1. GRAM-G3-C **passed** (2L0, `grammar-g3-c-2l0.json`); its small notes are done (g3-12 teach 3 shows two joined sentences; g3-15 'Pick where Hop sleeps', hookb 'name things'). CHANGES lines written.
+2. **Waiting: GRAM-G3-AB-FIX** (rules 12/14 re-review of passed g3-1 .. g3-10). While it waits: no new lessons; review the oldest unclaimed batch not built by 3L2 (done so far: GRAM-G2-B-FIX, L1-MATH-A, GRAM-G4-C, L1-MATH-D).
+3. After GRAM-G3-AB-FIX passes: batch 4 (program.json after GRAM.L03.12: GRAM.L03.13 concrete and abstract nouns, MECH.L03.04 capitalizing proper nouns, GRAM.L03.14 singular and plural, GRAM.L03.15 plurals y to -ies, MECH.L03.05 punctuating the four kinds; new story from art/CATALOG.md, e.g. g2-turtle or g2-robot). Build to RULES.md 11-14 from the start: 3 choices, hook pair + point, capitals.
+4. Checks before a push (scratch tools, rebuild if gone): right choice longest in at most a third of picks; no 2-choice counted pick; teach highlights printed from PV.WTOK tokens; every pick-one build has its alt; `python3 docs/v2-all/program/focus.py`.
+
+## Batch 3 decisions (for the reviewer)
+- g3-11: two predicates, one subject, joined with and, no comma; "one or two predicates" includes compound-subject sentences (Dov and Eli waved: one), so "and" alone never decides.
+- g3-12: "subject part" / "predicate part" so two names or two actions stay one part; joined sentences are shown with their comma (they must be written right).
+- g3-13: and = one more thing, but = a turn, or = a choice; every but item has a clear turn (not, nobody, wanted ... but); "fits best" in the question. The comma is a tile he places.
+- g3-14: "does it need a comma?" sentences shown with no comma at all; simple builds carry a ',' decoy; the test: cover the joining word, a whole sentence on each side?
+- g3-15: no pronouns as nouns (we, he); no words that are nouns and actions (camp, light); "walked home" avoided (home not a noun there); names are nouns.
 
 ## Batch 2 decisions (for the reviewer)
 - g3-6: every end-mark item says HOW it is said (softly, shouts, in fear, with joy); command-or-exclamation picks show only lines ending in !, so the mark never decides the kind; no "please ... !".
@@ -56,3 +64,6 @@ Session: session_01BjE2DdT899YcWXEPcMi1ob (PROMPT-V4). Level split: `docs/v2-all
 ## Checks
 `G2ONLY=grammar/g3-1,grammar/g3-2 node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js` (about 40 s a lesson);
 audit: add `STDAUDIT=<file>` then `python3 docs/v2-all/program/audit.py <file>`; `python3 docs/v2-all/program/mk.py`.
+
+## Note from FIX2 (2026-12-16)
+`node docs/v2-all/program/choices.js -v` lists, for your lessons, the third choices added for rule 12 that are never the answer (MISTAKES 47): make each one right at least once in practice and once in the check, or turn the ask into "tap every ...". Report: `docs/v2-all/CHOICES.md`.

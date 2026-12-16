@@ -30,22 +30,22 @@ WSU({
 }
 ],
 "SENT": {
-"cape": "The king wears a ___, not a coat.",
-"rake": "We ___ the leaves in the fall.",
+"cape": "A ___ hangs from his neck to his feet.",
+"rake": "We ___ the leaves into a pile.",
 "bag": "Shimon put the leaves into a big ___.",
 "made": "Who ___ this mess?",
 "bake": "Dan will help me ___ challah.",
-"back": "I stood at the ___ of the line.",
-"cap": "He wore a ___ to keep the sun off.",
-"ate": "We ___ lunch at noon.",
+"back": "I sat in the ___ of the van.",
+"cap": "He has on a ___ to keep the sun off.",
+"ate": "We ___ lunch at one.",
 "mad": "Do not get ___. Help clean up!",
-"jam": "I like ___ on my bread."
+"jam": "I like grape ___ on my bun."
 },
 "CLUE": {
-"cap": "a kind of hat",
-"ate": "had some food",
-"mad": "angry",
-"jam": "a sweet spread for bread"
+"cap": "a hat that keeps the sun off",
+"ate": "had lunch",
+"mad": "cross, not glad",
+"jam": "sweet, from grapes; put it on a bun"
 },
 "RHY": [
 [
@@ -142,14 +142,14 @@ WSU({
 "sortHint": "Silent e at the end? Then a says its name.",
 "hook": {
 "label": "Clean the park",
-"title": "We <em>made</em> the park clean!",
+"title": "Short a, long a.",
 "pic": "/pics/ws-u04-park.webp",
 "alt": "Three boys in caps rake leaves in the park",
-"lines": [
-"We put on a <b>cap</b>.",
-"We <b>made</b> a big pile of leaves.",
-"Say <b>cap</b>, then <b>cape</b>. Hear the a change?"
-]
+"pair": [
+{"text": "He has a <b>cap</b> on.", "pic": "/pics/ws-w-cap.webp", "alt": "A boy's blue baseball cap with no logo"},
+{"text": "The king has a red <b>cape</b>.", "pic": "/pics/ws-w-cape.webp", "alt": "A king's long red velvet cape on its own, laid flat"}
+],
+"point": "<b>Cap</b> has short a. <b>Cape</b> has long a. The e at the end makes the a long."
 },
 "hookb": {
 "kind": "pick",
@@ -162,7 +162,7 @@ WSU({
 "right": 1,
 "n": "cape",
 "why": "c · <b>a</b> · p · e. The silent e makes a say its name. <b>cape</b>.",
-"pay": "cape has long a!"
+"pay": "Cape has long a!"
 },
 "teach": [
 {
@@ -199,7 +199,7 @@ WSU({
 },
 {
 "label": "ck or k_e",
-"title": "<em>back</em> or <em>bake</em>?",
+"title": "<em>Back</em> or <em>bake</em>?",
 "parts": [
 "b",
 "a",
@@ -210,7 +210,7 @@ WSU({
 "Short a. Write <b>a</b>.",
 "Short vowel, then /k/? Write <b>ck</b>. Long a? Write k + silent e: bake."
 ],
-"end": "back has ck. bake has k and a silent e."
+"end": "Back has ck. Bake has k and a silent e."
 }
 ],
 "who": {
@@ -242,7 +242,7 @@ WSU({
 "who": "Naftali",
 "pic": "/pics/ws-bg-workshop.webp",
 "alt": "A worktable with a blank sheet under a lamp",
-"text": "Do not get madd when a park is a mess. Get people to help clean it up. Wear a capp to keep the sun out of your eyes. Then rak the leaves. Put the trash in a bagg. Bring a snack you have madde. You can bak a cake, too!",
+"text": "Do not get madd when a park is a mess. Get the class to help clean it up. Put on a capp to keep the sun out of your eyes. Then rak the leaves. Put the trash in a bagg. Bring a snack you have madde. You can bak a cake, too!",
 "fix": [
 [
 "madd",
@@ -276,20 +276,20 @@ WSU({
 "alt": "Avi",
 "wrote": "Who <b>mad</b> this mess?",
 "opts": [
-"He forgot the silent e. Made has long a.",
+"He left out the e at the end. Made has long a.",
 "Made needs two d's.",
-"He wrote the wrong first letter."
+"The m at the start is not right."
 ],
 "right": 0,
 "n": "silent e",
 "why": "Made says /ā/. Long a needs a silent e: <b>made</b>.",
-"pay": "made has a silent e!",
+"pay": "Made has a silent e!",
 "w": "made"
 },
 "done": {
 "say": "I can spell short a and long a!",
 "pic": "/pics/ws-bg-park.webp",
 "alt": "A sunny park bench with balloons",
-"home": "ask someone to read you the 10 words. Spell each one."
+"home": "Ask someone to read you the 10 words. Spell each one."
 }
 });
