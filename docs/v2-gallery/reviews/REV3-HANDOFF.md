@@ -27,3 +27,4 @@
 - MATH-G4 done 2026-12-16 (g4-math-rev3.json; all Pass; CHANGES.md lines written). Next: MATH-G4b (pv5d, add5, sub5, fact12; g3-math mul3, rem3) if still open in LANES; claim it first.
 - BLEND-1 reviewed 2026-12-16: Needs work (Snowline has no way back to the lesson). Next: the oldest batch in LANES with no reviewer that I did not build (not SKY-2G2: I built the Sky Bridges); if none, re-review batches whose builders fixed review notes.
 - WS-G4-E (g4-words ws24-28) done 2026-12-16. Next: WS-G4 ws19-23 from the end (claim a WS-G4-D row first; REV4 goes on from ws16 in order), unless a newer batch with no reviewer is in the queue.
+- WS-G4-D (g4-words ws19-23) done 2026-12-16. Next: WS-G4 ws16-18 only if REV4 has not reached them (check the WS-G4 row and reviews/g4-words.json first); else the newest batch with no reviewer in LANES.
