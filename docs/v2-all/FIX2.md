@@ -1,6 +1,11 @@
 # FIX2: rules 12 and 13 everywhere (HoS 2026-12-16)
 
 What was changed, per lesson or game. Each seat adds its own section.
+## Seat FIX2 HANDOFF (session_011aBuQpsJpUt6WAiopfswPi, 2026-12-16)
+- Done: seat taken; this file restored (my first commit had overwritten the seats' sections by mistake; nothing lost).
+- Next: a script that lists every counted 2-choice question in every built lesson (`docs/v2-all/program/choices.py`), then fix what no seat has fixed (Level 2 grammar, Word Study, Kindergarten, reading, writing), then the games' fonts.
+- Decided: sorts into two bins where he places 4 or more cards, and the math `pairs` kind, are not guessing (all right by chance is 1 in 16 or less): they stay.
+
 
 ## Level 4 grammar, g4-1 to g4-10 (seat 3L3, session_019CjfB6guMhk3BUEHtjEAQG, 2026-12-16)
 
