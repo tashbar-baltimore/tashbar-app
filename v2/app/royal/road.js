@@ -276,8 +276,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   r.leaves.forEach(L=>{ const k=document.createElement('canvas'); k.width=Math.max(8,Math.round(hw)); k.height=Math.max(8,Math.round(hh)); k.getContext('2d').drawImage(c,L.sd<0?x0:x0+hw,y0,hw,hh,0,0,k.width,k.height);
    const t=new THREE.CanvasTexture(k); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; L.m.material.map=t; L.m.material.needsUpdate=true; }); r.ready=true; }
  function doorSet(w,o){ const r=w.rig; if(!r||!r.ready) return; o=Math.max(0,Math.min(1,o)); if(r.open===o&&o===0&&!r.inside.visible) return; r.open=o; const on=o>0;
-  r.inside.visible=on; r.inside.material.opacity=Math.min(1,o*4); r.spill.visible=on; r.spill.material.opacity=on?Math.min(.95,o*1.2):0;
-  r.leaves.forEach(L=>{ L.m.visible=on; L.m.material.opacity=on?1:0; const a=o*Math.PI*.46, k=Math.cos(a); L.piv.scale.x=Math.max(.04,k); const sh=.55+.45*k; L.m.material.color.setRGB(sh,sh*.97,sh*.93); }); }
+  r.inside.visible=on; r.inside.material.opacity=Math.min(1,o*4); r.spill.visible=on; r.spill.material.opacity=on?Math.min(.5,o*.7):0;
+  r.leaves.forEach(L=>{ L.m.visible=on; L.m.material.opacity=on?1:0; const a=o*1.42; L.piv.rotation.y=L.sd*a; const sh=.62+.38*Math.cos(a*.8); L.m.material.color.setRGB(sh,sh*.96,sh*.9); }); }   /* the leaves swing out on their hinges, like real palace doors */
  const WING={staff:{pic:'world-r2-hq',side:1,H:1554,door:[1028,1170,1456],dw:254,name:'HEADQUARTERS',sign:1062},parent:{pic:'world-r2-clubhouse',side:-1,H:1495,door:[1025,1170,1394],dw:212,name:'PARENT CLUBHOUSE',sign:1050}}, BW=26;
  Object.values(WING).forEach(w=>{ const BH=BW*w.H/2048, g=new THREE.Group(); g.position.set(w.side*WX,0,WZ); g.rotation.y=-w.side*Math.PI/2; scene.add(g);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(BW,BH),new THREE.MeshBasicMaterial({map:picTex(slices(w.pic,2),{max:4096,onload:c=>doorLeaves(w,c)}),transparent:true,alphaTest:.35,toneMapped:false})); m.position.y=BH/2; g.add(m);
@@ -286,12 +286,20 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   /* the door opens (HoS 2026-12-16: "walk all the way into the door, and the door ... open"): two leaves cut from the picture swing in on their
      hinges over a warm lit hall, and light spills out onto the steps. Staff and parents get exactly the same door. */
   { const ww=w.ww, dh=w.dh, rig={open:0,leaves:[]};
-   const inT=canvasTex(256,384,x=>{ const g1=x.createLinearGradient(0,0,0,384); g1.addColorStop(0,'#FFE6A8'); g1.addColorStop(.55,'#F7C66A'); g1.addColorStop(1,'#C98A2E'); x.fillStyle=g1; x.fillRect(0,0,256,384);
-    const g2=x.createRadialGradient(128,170,10,128,170,190); g2.addColorStop(0,'rgba(255,252,235,1)'); g2.addColorStop(.45,'rgba(255,236,180,.7)'); g2.addColorStop(1,'rgba(255,220,140,0)'); x.fillStyle=g2; x.fillRect(0,0,256,384);
-    x.fillStyle='rgba(150,95,25,.35)'; x.fillRect(0,300,256,84); x.strokeStyle='rgba(255,250,230,.6)'; x.lineWidth=3; for(let i=0;i<5;i++){ x.beginPath(); x.moveTo(128,300); x.lineTo(i*64,384); x.stroke(); } });
+   const inT=canvasTex(256,384,x=>{ const W=256,H=384,vx=128,vy=170;   /* a hall going back: panelled walls, a marble floor, a chandelier, warm light at the far end */
+    x.fillStyle='#5A3A1C'; x.fillRect(0,0,W,H);
+    const wl=x.createLinearGradient(0,0,W,0); wl.addColorStop(0,'#6E4622'); wl.addColorStop(.5,'#C99550'); wl.addColorStop(1,'#6E4622'); x.fillStyle=wl;
+    x.beginPath(); x.moveTo(0,0); x.lineTo(vx-36,vy-50); x.lineTo(vx+36,vy-50); x.lineTo(W,0); x.closePath(); x.fillStyle='#4A2E16'; x.fill();
+    [[0,1],[W,-1]].forEach(([e,d])=>{ const g=x.createLinearGradient(e,0,vx,0); g.addColorStop(0,'#7A5028'); g.addColorStop(1,'#E2B064'); x.fillStyle=g; x.beginPath(); x.moveTo(e,0); x.lineTo(vx-d*36,vy-50); x.lineTo(vx-d*36,vy+50); x.lineTo(e,H); x.closePath(); x.fill();
+     x.strokeStyle='rgba(255,215,130,.55)'; x.lineWidth=2; for(let k=1;k<5;k++){ const t=k/5, px=e+(vx-d*36-e)*t; x.beginPath(); x.moveTo(px,(vy-50)*t); x.lineTo(px,H+(vy+50-H)*t); x.stroke(); } });
+    const fl=x.createLinearGradient(0,vy+50,0,H); fl.addColorStop(0,'#F4E2B8'); fl.addColorStop(1,'#B88E52'); x.fillStyle=fl; x.beginPath(); x.moveTo(vx-36,vy+50); x.lineTo(vx+36,vy+50); x.lineTo(W,H); x.lineTo(0,H); x.closePath(); x.fill();
+    x.strokeStyle='rgba(120,80,30,.35)'; x.lineWidth=1.5; for(let k=-4;k<=4;k++){ x.beginPath(); x.moveTo(vx+k*9,vy+50); x.lineTo(vx+k*64,H); x.stroke(); } for(let k=1;k<6;k++){ const yy=vy+50+(H-vy-50)*Math.pow(k/6,1.6); x.beginPath(); x.moveTo(0,yy); x.lineTo(W,yy); x.stroke(); }
+    x.fillStyle='#8A1E22'; x.beginPath(); x.moveTo(vx-14,vy+50); x.lineTo(vx+14,vy+50); x.lineTo(vx+52,H); x.lineTo(vx-52,H); x.closePath(); x.fill();   /* a red runner */
+    const fe=x.createRadialGradient(vx,vy,4,vx,vy,70); fe.addColorStop(0,'rgba(255,250,225,1)'); fe.addColorStop(.5,'rgba(255,225,150,.55)'); fe.addColorStop(1,'rgba(255,210,120,0)'); x.fillStyle=fe; x.fillRect(vx-36,vy-50,72,100); x.fillRect(vx-70,vy-70,140,140);
+    const ch=x.createRadialGradient(vx,58,2,vx,58,34); ch.addColorStop(0,'rgba(255,248,215,.95)'); ch.addColorStop(1,'rgba(255,220,140,0)'); x.fillStyle=ch; x.fillRect(vx-40,20,80,80); x.fillStyle='#F2CD6A'; for(let k=-2;k<=2;k++){ x.beginPath(); x.arc(vx+k*9,62-Math.abs(k)*2,2.4,0,7); x.fill(); } });
    const inside=new THREE.Mesh(new THREE.PlaneGeometry(ww,dh),new THREE.MeshBasicMaterial({map:inT,toneMapped:false,transparent:true,opacity:0,depthWrite:false})); inside.position.set(u,v,.03); inside.renderOrder=2; g.add(inside); rig.inside=inside;
    [-1,1].forEach(sd=>{ const piv=new THREE.Group(); piv.position.set(u+sd*ww/2,v,.06); g.add(piv); const geo=new THREE.PlaneGeometry(ww/2,dh); geo.translate(-sd*ww/4,0,0);
-    const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({transparent:true,toneMapped:false,depthWrite:false,opacity:0})); m.renderOrder=3; piv.add(m); rig.leaves.push({piv,m,sd}); });
+    const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({transparent:true,toneMapped:false,depthWrite:false,opacity:0,side:THREE.DoubleSide})); m.renderOrder=3; piv.add(m); rig.leaves.push({piv,m,sd}); });
    const spill=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0})); spill.position.set(u,v-dh*.25,.4); spill.scale.set(ww*2.6,dh*1.5,1); spill.renderOrder=4; g.add(spill); rig.spill=spill;
    w.rig=rig; }
   /* its name over the door: a navy plaque framed in gold, raised gold letters (HoS 2026-12-14: "much better presentation") */
@@ -467,7 +475,7 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   if(B.mode==='gate'){ pose(...ST(),0); }
   else if(B.mode==='enter'){ pose(...ST(),0);   /* the right walker from the first frame the gate fades (no boy before a grown-up) */
    if(B.ph==='unlock'){ if(!flies.length){ if(!B.ut){ codeLights(4,'done'); codeDone=true; snd('done'); } B.ut+=dt; unlockFx=Math.sin(Math.min(1,B.ut/1)*Math.PI); if(B.ut>=.8){ B.ph='zoom'; B.pt=0; } } }
-   else { B.pt+=dt; doorOpen=Math.min(1,Math.max(0,(B.pt-.05)/1.5)); const k=Math.min(1,B.pt/3.8); zoomK=k*k*(3-2*k); if(B.pt>.4) unlockFx=Math.max(0,unlockFx-dt*1.6); { const f=Math.max(0,Math.min(1,(k-.45)/.5)); coverA=1-f*f*(3-2*f); } if(k>=1){ coverA=0; zoomK=0; doorOpen=0; arrive(); if(!B.role) B.z=REST+FAR; } } }
+   else { B.pt+=dt; doorOpen=Math.min(1,Math.max(0,(B.pt-.05)/1.5)); const k=Math.min(1,B.pt/3.8); zoomK=k*k*(3-2*k); if(B.pt>.4) unlockFx=Math.max(0,unlockFx-dt*1.6); { const f=B.role?Math.max(0,Math.min(1,(k-.66)/.22)):Math.max(0,Math.min(1,(k-.45)/.5)); coverA=1-f*f*(3-2*f); }   /* grown-ups: a short, clean fade to their walkway (no long double picture) */ if(k>=1){ coverA=0; zoomK=0; doorOpen=0; arrive(); if(!B.role) B.z=REST+FAR; } } }
   else if(B.mode==='arrive'){ flash=Math.max(0,flash-dt*1.4); const spd=reduce?99:Math.min(5.2,.9+(B.z-REST)*.55); B.z=Math.max(REST,B.z-spd*dt); B.dist+=spd*dt;
    if(B.t>12) B.z=REST; if(B.z>REST) pose(...WK(),Math.floor(B.dist/STEP)%8); else pose(...ST(),0); if(B.z<=REST){ B.mode=B.role?'wing':'ready'; B.t=0; B.ph='walk'; B.wd=0; B.speed=0; B.hx=0; B.hz=-1; delete WPATH[B.role]; } }
   else if(B.mode==='wing'){ if(B.ph==='walk'){ const wp=wingPath(B.role); B.speed=reduce?999:Math.min(4.6,B.speed+dt*3); B.wd=Math.min(wp.L,B.wd+B.speed*dt); B.dist+=B.speed*dt; const q=wpAt(wp,B.wd); B.x=q.x; B.z=q.z; B.hx=q.tx; B.hz=q.tz;
@@ -476,8 +484,8 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
   else if(B.mode==='wingin'){ const w=WING[B.role], tx=w.side*(WX-3.2), gap=tx-B.x;
    if(B.ph!=='in'&&Math.abs(gap)>.05){ const st=Math.min(Math.abs(gap),2.2*dt); B.x+=Math.sign(gap)*st; B.dist+=st; pose(...WK(),Math.floor(B.dist/STEP)%8); B.t=0; B.z=WZ; }
    else { if(B.ph!=='in'){ B.ph='in'; B.t=0; } const o=Math.min(1,B.t/1.1); doorSet(w,o*o*(3-2*o));
-    if(B.t<.8) pose(...ST(),0); else { const k=Math.min(1,(B.t-.8)/1.7), yb=Math.max(0,w.P.y-w.dh/2); B.x=tx+w.side*k*2.95; B.y=yb*Math.min(1,k*1.25); B.dist+=1.9*dt; pose(...WK(),Math.floor(B.dist/STEP)%8); boyMat.opacity=1-Math.max(0,(k-.7)/.3); }   /* up the steps and through the open door */
-    if(B.t>2.9&&B.cb){ const cb=B.cb; B.cb=null; cb(); } } }
+    if(B.t<.8) pose(...ST(),0); else { const k=Math.min(1,(B.t-.8)/1.9), yb=Math.max(0,w.P.y-w.dh/2); B.x=tx+w.side*k*3.9; B.y=yb*Math.min(1,k*1.6); B.dist+=1.9*dt; pose(...WK(),Math.floor(B.dist/STEP)%8); boyMat.opacity=1-Math.max(0,(k-.88)/.12); }   /* up the steps and through the open door */
+    if(B.t>3.1&&B.cb){ const cb=B.cb; B.cb=null; cb(); } } }
   else if(B.mode==='ready'){ flash=Math.max(0,flash-dt*1.4); const o=hot&&doors[hot], look=o&&o.x<-1?2:o&&o.x>1?3:(t%4.2>3.6?1:0); pose(STAND,ARI_H,reduce?0:look); }
   else if(B.mode==='run'){ const o=B.target, stopZ=GZ+1.3;
    if(B.ph==='walk'){ B.speed=Math.min(4,B.speed+dt*5); const dz=Math.min(B.speed*dt,B.z-stopZ); B.z-=dz; B.dist+=dz;
@@ -504,9 +512,9 @@ export function createRoad(THREE,canvas,hooks,opts){ opts=opts||{};
    cz=REST+restDist+(rz+d-(REST+restDist))*k; cy=restH+(o.rcy-restH)*k; cx=o.x*k; lz=GZ+(rz-GZ)*k; ly=lookY+(o.rcy-lookY)*k; lx=o.x*k; }   /* into the room's own picture: no flash */
   if(B.mode==='wing'||B.mode==='wingin'||(B.mode==='enter'&&B.role)){ const fb=tall?8.5:7, fh=tall?3.4:3.1, hx=B.mode==='wing'&&B.ph==='walk'?B.hx:WING[B.role].side, hz=B.mode==='wing'&&B.ph==='walk'?B.hz:0;   /* walking: the camera follows just behind, looking down the walkway */
    cx=B.x-hx*fb; cy=fh; cz=B.z-hz*fb; lx=B.x+hx*12; ly=3.4; lz=B.z+hz*12; }
-  if(B.mode==='wingin'||(B.mode==='wing'&&B.ph==='stand')){ const w=WING[B.role], tn=Math.tan(cam.fov*Math.PI/360), k=ease(Math.min(1,B.t/2.6)), dist=wingDist(w), din=w.dh*.55/tn;
-   const d=B.mode==='wingin'?dist+(din-dist)*(B.ph==='in'?ease(Math.min(1,Math.max(0,(B.t-.7)/2.2))):0):dist, px=w.P.x+w.N.x*d, py=w.P.y+(B.mode==='wingin'?0:w.BH*.12), pz=w.P.z;
-   if(B.mode==='wing'){ cx=cx+(px-cx)*k; cy=cy+(py-cy)*k; cz=cz+(pz-cz)*k; lx=lx+(w.P.x-lx)*k; ly=ly+(w.P.y+w.BH*(cam.aspect<1?.34:.12)-ly)*k; lz=lz+(w.P.z-lz)*k; } else { const q=B.ph==='in'?ease(Math.min(1,Math.max(0,(B.t-.7)/2.2))):0; cx=px; cy=py+w.BH*.12*(1-q); cz=pz; lx=w.P.x; ly=w.P.y+w.BH*(cam.aspect<1?.34:.12)*(1-q); lz=w.P.z; } }
+  if(B.mode==='wingin'||(B.mode==='wing'&&B.ph==='stand')){ const w=WING[B.role], tn=Math.tan(cam.fov*Math.PI/360), fs=tall?10:9, ds=3.2+fs, din=w.dh*.62/tn, ly0=w.P.y+(tall?1.7:.5), cy0=tall?3.2:2.6;   /* one steady shot from behind him: he walks up, the doors open, he goes in (never pulls back) */
+   if(B.mode==='wing'){ const k=ease(Math.min(1,B.t/1.2)), d=Math.max(ds,Math.abs(w.P.x-B.x)+fs); cx=cx+(w.P.x+w.N.x*d-cx)*k; cy=cy+(cy0-cy)*k; cz=cz+(w.P.z-cz)*k; lx=lx+(w.P.x-lx)*k; ly=ly+(ly0-ly)*k; lz=lz+(w.P.z-lz)*k; }
+   else { const q=B.ph==='in'?ease(Math.min(1,Math.max(0,(B.t-.6)/2.4))):0, d=ds+(din-ds)*q; cx=w.P.x+w.N.x*d; cy=cy0+(w.P.y-cy0)*q; cz=w.P.z; lx=w.P.x; ly=ly0+(w.P.y-ly0)*q; lz=w.P.z; } }
   camPos.set(cx,cy,cz); camLook.set(lx,ly,lz);
   /* on a tall screen the keypad sits at the bottom: lift the picture so the doors stand above it */
   { const vt=0; vo=snap?vt:vo+(vt-vo)*Math.min(1,dt*1.5); if(vo>.002){ cam.setViewOffset(lastW,lastH,0,vo*lastH,lastW,lastH); } else if(cam.view&&cam.view.enabled){ cam.clearViewOffset(); } }
