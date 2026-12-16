@@ -39,7 +39,7 @@ GRU({
     P(WM, ctx('Shmuli shouts with joy:', 'Zeidy is here'), EM3, 2, 'Shmuli shouts with joy. Strong feeling: <b>Zeidy is here!</b>', { hint: 'How does Shmuli say it?' }),
     W('Which end mark? Who\'s right?', ctx('Abba says it calmly:', 'The oven is hot'), ['Dovid', 'An exclamation mark. Ovens are hot!'], ['Avi', 'A period. Abba says it calmly.'], 1, 'Abba says it calmly. A calm statement ends with a period.', { hint: 'How does Abba say it?', pay: 'Avi is right!' }),
     B('How big the cake is!', BE, '<b>is</b> goes at the end, then the exclamation mark: <b>How big the cake is!</b>', ['?'], { show: tell('Eli is amazed. He is not asking. Show strong feeling.'), hint: 'Put is at the end.' }),
-    P('Which one is an exclamation?', '', ['How fast is Hop', 'How fast Hop is', 'Hop is in the hall'], 1, '<b>How fast Hop is!</b> shows feeling. <b>How fast is Hop?</b> asks.', { hint: 'Where is the word is?' })
+    P('Which one is an exclamation? The end marks are hidden.', '', ['How fast is Hop', 'How fast Hop is', 'Hop is in the hall'], 1, '<b>How fast Hop is!</b> shows feeling. <b>How fast is Hop?</b> asks.', { hint: 'Where is the word is?' })
   ],
   levels: ['Level 1: which end mark?', 'Level 2: ask or feel?', 'Level 3: all four kinds'],
   L1: [
@@ -51,12 +51,12 @@ GRU({
     W('Which end mark? Who\'s right?', ctx('Shmuli gasps:', 'Hop is on the table'), ['Naftali', 'An exclamation mark. Shmuli gasps.'], ['Chaim', 'A question mark. It has the word is.'], 0, 'A gasp is strong feeling: <b>Hop is on the table!</b> It does not ask.')
   ],
   L2: [
-    P('Which one is an exclamation?', '', ['How tall the cake is', 'How tall is the cake', 'The cake is tall'], 0, '<b>is</b> at the end and strong feeling: <b>How tall the cake is!</b>'),
-    P('Which one asks?', '', ['How soft the bun is', 'The bun is soft', 'How soft is the bun'], 2, '<b>is</b> before the bun: it asks. <b>How soft is the bun?</b>'),
-    P('Which one is an exclamation?', '', ['What is in the bowl', 'What a big mess this is', 'The big bowl is empty now'], 1, '<b>What a big mess this is!</b> shows strong feeling.'),
+    P('Which one is an exclamation? The end marks are hidden.', '', ['How tall the cake is', 'How tall is the cake', 'The cake is tall'], 0, '<b>is</b> at the end and strong feeling: <b>How tall the cake is!</b>'),
+    P('Which one asks? The end marks are hidden.', '', ['How soft the bun is', 'The bun is soft', 'How soft is the bun'], 2, '<b>is</b> before the bun: it asks. <b>How soft is the bun?</b>'),
+    P('Which one is an exclamation? The end marks are hidden.', '', ['What is in the bowl', 'What a big mess this is', 'The big bowl is empty now'], 1, '<b>What a big mess this is!</b> shows strong feeling.'),
     So('Sort: question or exclamation?', QE, [['How sweet is it', 0], ['How sweet it is', 1], ['How fast Hop runs', 1], ['How fast does Hop run', 0]], 'Questions put the helper word before the subject: <b>is it, does Hop</b>.'),
-    P('Which one shows strong feeling?', '', ['We made a huge mess', 'We used two big blue bowls', 'We will clean up'], 0, '<b>We made a huge mess!</b> shows strong feeling.'),
-    W('What kind is it? Who\'s right?', sh('How hot the oven is'), ['Dovid', 'A question. It starts with the word How.'], ['Avi', 'An exclamation. It shows strong feeling.'], 1, '<b>is</b> comes at the end. It shows feeling. It does not ask: How hot the oven is!')
+    P('Which one shows strong feeling? The end marks are hidden.', '', ['Oh no, we made a huge mess', 'We used two big blue bowls', 'We will clean up'], 0, '<b>Oh no, we made a huge mess!</b> shows strong feeling.'),
+    W('What kind is it? The end mark is hidden.', sh('How hot the oven is'), ['Dovid', 'A question. It starts with the word How.'], ['Avi', 'An exclamation. It shows strong feeling.'], 1, '<b>is</b> comes at the end. It shows feeling. It does not ask: How hot the oven is!')
   ],
   L3: [
     So('Sort the four kinds.', K4, [['The cake is in the oven', 0], ['Is the cake ready', 1], ['Open the oven', 2], ['What a great smell this is', 3]], 'Tells, asks, tells you to do, shows strong feeling.'),
@@ -88,14 +88,14 @@ GRU({
     P(WM, ctx('Eli cheers:', 'Our cake won first prize'), EM3, 2, 'Eli cheers. Strong feeling: an exclamation mark.'),
     P(WM, ctx('Abba says it calmly:', 'The plates are in the sink'), EM3, 0, 'Abba says it calmly. A period.'),
     P(WM, ctx('Shmuli asks:', 'Where is the frosting'), EM3, 1, 'Shmuli asks. A question mark.'),
-    P('Which one is an exclamation?', '', ['How long is the line', 'The line is long', 'How long the line is'], 2, '<b>is</b> at the end and strong feeling: <b>How long the line is!</b>'),
+    P('Which one is an exclamation? The end marks are hidden.', '', ['How long is the line', 'The line is long', 'How long the line is'], 2, '<b>is</b> at the end and strong feeling: <b>How long the line is!</b>'),
     So('Sort: question or exclamation?', QE, [['How big is Hop', 0], ['How big Hop is', 1], ['How warm the bun is', 1], ['How warm is the bun', 0]], 'Questions put <b>is</b> before the subject.'),
     W('Which end mark? Who\'s right?', ctx('Zeidy laughs out loud:', 'That bunny is so silly'), ['Avi', 'A period. It just tells us about the bunny.'], ['Naftali', 'An exclamation mark. Zeidy laughs out loud.'], 1, 'Zeidy laughs out loud. Strong feeling: an exclamation mark.'),
     B('How sweet this jam is!', BE, '<b>is</b> at the end, then the exclamation mark: <b>How sweet this jam is!</b>', ['?'], { show: tell('Eli loves the jam. Show strong feeling.') }),
     So('Sort the four kinds.', K4, [['Hop hid under the bench', 0], ['Where did Hop go', 1], ['Look under the bench', 2], ['What a sneaky bunny he is', 3]], 'Tells, asks, tells you to do, shows strong feeling.'),
-    P('Which one shows strong feeling?', '', ['The oven is warm', 'The oven is on the left side', 'This oven is so hot'], 2, '<b>This oven is so hot!</b> shows strong feeling.'),
+    P('Which one shows strong feeling? The end marks are hidden.', '', ['The oven is warm', 'The oven is on the left side', 'This oven is so hot'], 2, '<b>This oven is so hot!</b> shows strong feeling.'),
     B('Hop is so fast!', BE, 'Strong feeling: <b>Hop is so fast!</b>', ['.'], { show: tell('Shmuli is amazed. Show strong feeling.') }),
-    P('What kind of sentence is it?', sh('How tall is the cake'), ['a question', 'an exclamation'], 0, '<b>is</b> comes before the cake. It asks. A question.'),
+    P('What kind is it? The end mark is hidden.', sh('How tall is the cake'), ['a question', 'an exclamation'], 0, '<b>is</b> comes before the cake. It asks. A question.'),
     P(WM, ctx('Abba wants to know:', 'Who ate the frosting'), EM3, 1, 'Abba asks. A question mark.')
   ],
   done: { say: 'I can write an exclamation!', pic: '/pics/g1-cake-p8.webp', alt: 'Zeidy holds up a piece of the flat cake while everyone laughs',
