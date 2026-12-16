@@ -1,0 +1,125 @@
+{
+ "reviewer": "independent (did not build it): session_0185JPkwjujQZgcuURgNaXNs, seat REV3",
+ "date": "2026-12-16",
+ "kind": "lesson",
+ "note": "MATH-G4 (2L): g4-math pv5a, pv5b, pv5c. Played to Done at 1366 (3 stars) and 390 with misses (2 stars): 6 OK, 0 fails. Every answer and every maker checked by hand: no wrong answers. All three Pass (no score below 3).",
+ "lessons": {
+  "g4-math/pv5a": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "Every fixed answer checked: hookb 90,000; warm-ups 5,081 and the 3 in 7,346 = 300; teach 352,416 and 206,040; we1 34,205; we2 305,060 = three hundred five thousand, sixty; we3 470,008; the 3 crowd sections (3 ten thousands + 12 thousands + 3 hundreds + 1 ten + 5 = 42,315; 126,090; 21,803) all add up; oops 40,006; mixed 6,221, 63, 3,500, 8. Every maker checked: worth names the right place (PL = PLACES7 without millions), 'more' never carries (a 9 is stepped down first), read's wrong choices are real slips (10,000 or 100,000 off, a dropped 0). Played to Done at 1366 (3 stars) and 390 with misses (2 stars), 0 fails.",
+   "missing": [],
+   "change": [
+    "oops: 'Dovid wrote forty thousand, six as 406' and the right choice says 'Needs 3 digits after the comma', but 406 has no comma; say 'Forty thousand needs a comma, then 3 digits: 006.'",
+    "Level 3 is called 'zeros and jumps' but 'more' only jumps by 10,000 or 100,000; add a 1,000 jump so the thousands digit is practised too.",
+    "The 'read' item is a 3-choice pick; let him build the words instead once, or keep it but put the two choices that differ by one place side by side so he must read the groups."
+   ],
+   "upgrade": [
+    "The big moment (trade the ushers' extra discs) is the best part; one more section with a trade in two places would make it bigger."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Place value needs the shown reason (discs, trades, I do and we do); the reading and comparing then need repetition, which the ladder gives."
+   },
+   "appeal": {
+    "score": 4,
+    "why": "Real crowd picture, a real job (count the sections), trades on the discs, streak and money."
+   },
+   "ready": true
+  },
+  "g4-math/pv5b": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 5,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "Every fixed answer checked: hookb 10 x 450 = 4,500; warm-ups 206,040 and 7 x 40 = 280; teach 10 x 300 = 3,000, the two 7s in 7,700 (7,000 = 10 x 700), 4,500 / 10 = 450; we1 243 -> 2,430; we2 the 5s in 50,000 and 500 = 100 times; we3 6,080; gifts 362 -> 3,620, 1,405 -> 14,050, 2,780 -> 27,800; oops 10 x 305 = 3,050; mixed 3,457, 81,009, 48, 7. Every maker checked: 'same' puts the red digit one or two places left of the blue one (never a 0), 'times' builds d x 10^k against d x 10^(k+1 or k+2), so the right answer is always 10 or 100 times. Played to Done at both sizes, 0 fails.",
+   "missing": [],
+   "change": [
+    "Level 3 is named 'two places, 100 times', but its 'same' and 'times' items pick one or two places at random, so a boy may get no 100-times item; make them always two places in Level 3.",
+    "The 'same' item tells the digits apart only by red and blue; add the place under each ('red 6, thousands') for a boy who does not see colour well.",
+    "teach3 (divide by 10) has no disc picture, unlike teach1; show the discs moving right so the inverse is seen, not only read."
+   ],
+   "upgrade": [
+    "Make the donor's gift a 100-times round at the end (the donor's brother doubles it again) to tie in Level 3."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Place value needs the shown reason (discs, trades, I do and we do); the reading and comparing then need repetition, which the ladder gives."
+   },
+   "appeal": {
+    "score": 4,
+    "why": "A real job (the donor's gift on the discs), a fair 'Who's right?', clear right and wrong answers."
+   },
+   "ready": true
+  },
+  "g4-math/pv5c": {
+   "scores": {
+    "skill": 5,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4
+   },
+   "overall": 4,
+   "minutes": "about 15",
+   "wrong_answers": [],
+   "answers_checked": "Every fixed answer checked: hookb 102,300 > 98,450; warm-ups 645 < 654 and 10 x 730 = 7,300; teach 99,999 < 100,000, 352,418 > 352,189, 48,120 < 48,201 < 48,210; we1 352,481 > 352,418; we2 102,000 > 89,999; the 3 jar rounds sort right (45,821 < 48,152 < 48,215 < 48,512; 100,346 < 103,456 < 103,465 < 130,456; 215,030 < 250,013 < 251,003 < 251,030); oops 7,980 < 12,045; mixed 52,000, 8,283, 300,450, 9. Every maker checked: sign handles = (a = b about 1 time in 6), 'len' always crosses 99,999 / 100,000, 'more' keeps at least one card on each side of the target. Played to Done at both sizes, 0 fails.",
+   "missing": [],
+   "change": [
+    "The jar rounds use only rank (tap in order); give round 3 a twist he has to think about, e.g. one jar with 5 digits among 6-digit jars, so 'count the digits first' is used in the big moment too.",
+    "The 'most' item is a 3-choice pick of numbers; it is fine, but 'Tap every number more than ...' (findall) already does this better; swap one 'most' for a sign item with two numbers that differ only in the thousands.",
+    "teach3's last line lists the order without saying why 48,201 < 48,210 (tens: 0 < 1); add that step so all 4 lines model the rule."
+   ],
+   "upgrade": [
+    "A chart that grows as the jars are put in order would make the product visible on the done screen."
+   ],
+   "fit": {
+    "verdict": "Both",
+    "why": "Place value needs the shown reason (discs, trades, I do and we do); the reading and comparing then need repetition, which the ladder gives."
+   },
+   "appeal": {
+    "score": 4,
+    "why": "The penny-jar picture fits, the hook's 98,450 vs 102,300 is a real surprise, money and streak."
+   },
+   "ready": true
+  }
+ }
+}
