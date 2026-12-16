@@ -19,11 +19,11 @@
     four: function () { return m2(R(1002, 4999), two()); },
     /* row 2: what does a times the tens make? */
     row2: function () { var a = R(102, 999), t = R(2, 9), v = a * t * 10, right = F(v);
-      return G4.shuf({ kind: 'pick', say: 'Row 2 of ' + F(a) + ' × ' + t + R(1, 9) + '. It is ' + F(a) + ' × ' + t + '0. What does it make?', show: B(F(a) + ' × ' + t + '0'), opts: [right, F(v / 10), F(v * 10)], right: 0, n: right, short: F(a) + ' × ' + t + '0',
+      return G4.shuf({ kind: 'pick', say: 'Row 2 of ' + F(a) + ' × ' + t + R(1, 9) + '. It is ' + F(a) + ' × ' + t + '0. What does it make?', show: B(F(a) + ' × ' + t + '0'), opts: G4.tens3(v, F), right: 0, n: right, short: F(a) + ' × ' + t + '0',
         why: F(a) + ' × ' + t + ' = ' + F(a * t) + '. Times ' + t + ' tens: a 0 holds the ones. <b>' + right + '</b>.' }); },
     /* about how much? round the big number to its first place, the 2-digit one to tens */
     est: function () { for (;;) { var a = R(110, 980), b = two(), ra = Math.round(a / 100) * 100, rb = Math.round(b / 10) * 10, e = ra * rb; if (!ra || !rb) continue;
-      var right = 'About ' + F(e); return G4.shuf({ kind: 'pick', say: 'About how much is ' + F(a) + ' × ' + b + '?', show: B(F(a) + ' × ' + b), opts: [right, 'About ' + F(e / 10), 'About ' + F(e * 10)], right: 0, n: right, short: 'about ' + F(a) + ' × ' + b,
+      var right = 'About ' + F(e); return G4.shuf({ kind: 'pick', say: 'About how much is ' + F(a) + ' × ' + b + '?', show: B(F(a) + ' × ' + b), opts: G4.tens3(e, function (x) { return 'About ' + F(x); }), right: 0, n: right, short: 'about ' + F(a) + ' × ' + b,
         why: F(a) + ' is about ' + F(ra) + '. ' + b + ' is about ' + rb + '. ' + F(ra) + ' × ' + rb + ' = <b>' + F(e) + '</b>.' }); } }
   };
   var LEVELS = [

@@ -19,21 +19,24 @@ module.exports = async function (browser) {
     const back = fs.existsSync(f) && /half-done/.test(fs.readFileSync(f, 'utf8'));
     if (!back && !(GAMES[g] && GAMES[g].back === false)) bad.push(g + ': never posts half-done, so a boy could not get back to the lesson (mark it back: false in HALF.games until it does)');
     if (back && GAMES[g] && GAMES[g].back === false) bad.push(g + ': now posts half-done; remove back: false in HALF.games so its lessons open it'); });
+  /* a level opens for its own code and for each 2.0 lesson code in its `also` (the game's rung(code) does the same) */
+  const opens = (l, code) => l.skill === code || (l.also || []).indexOf(code) >= 0;
   Object.keys(MAP).forEach(k => { const h = MAP[k], B = bank(h.game);
     if (!fs.existsSync(path.join(APP, k + '.html'))) bad.push(k + ': no lesson page');
     else if (!/games\/half\.js|stage\/pv\.js/.test(fs.readFileSync(path.join(APP, k + '.html'), 'utf8'))) bad.push(k + ': the lesson page loads neither games/half.js nor the stage (stage/pv.js loads it)');
-    if (!B) bad.push(k + ': no game ' + h.game); else if (!(B.every || B.levels).some(l => l.skill === h.skill)) bad.push(k + ': ' + h.game + ' has no level for ' + h.skill); });
+    if (!B) bad.push(k + ': no game ' + h.game); else if (!(B.every || B.levels).some(l => opens(l, h.skill))) bad.push(k + ': ' + h.game + ' has no level for ' + h.skill); });
   /* THE GAME HALF (seat BLEND): a rung whose lesson is BUILT (stage/plan.js, from program.json) must be in HALF.map, so that lesson
      opens the real game and not "Coming soon". A rung whose lesson is not built yet waits for it (listed, not a fail). */
   const pw = {}; new Function('window', fs.readFileSync(path.join(APP, 'stage', 'plan.js'), 'utf8'))(pw); const PLAN = pw.HALF_PLAN || {}, waiting = [];
-  Object.keys(banks).forEach(g => { const have = new Set(Object.values(MAP).filter(h => h.game === g).map(h => h.skill));
-    (banks[g].every || banks[g].levels).forEach(l => { if (have.has(l.skill)) return;
-      const built = Object.keys(PLAN).filter(k => PLAN[k].game === g && PLAN[k].skill === l.skill);
+  Object.keys(banks).forEach(g => { const mapped = Object.values(MAP).filter(h => h.game === g);
+    (banks[g].every || banks[g].levels).forEach(l => {
+      const built = Object.keys(PLAN).filter(k => PLAN[k].game === g && opens(l, PLAN[k].skill) && !MAP[k]);
+      if (!built.length && mapped.some(h => opens(l, h.skill))) return;
       if (built.length && !(GAMES[g] && GAMES[g].back === false)) bad.push(g + ' ' + l.id + ': its rung ' + l.skill + ' is ready and its lesson ' + built[0] + ' is built, but HALF.map does not name it');
       else waiting.push(g + ' ' + l.id); }); });
   /* built lessons the map gives no game (no game in program.json, or not in it at all): listed for the map's owner, not a fail */
   const nogame = [];
-  ['g2-math', 'g3-math', 'g4-math', 'g5-math', 'g2-words', 'g3-words', 'g4-words', 'g5-words', 'grammar'].forEach(d => { const dir = path.join(APP, d); if (!fs.existsSync(dir)) return;
+  ['g1-math', 'g2-math', 'g3-math', 'g4-math', 'g5-math', 'g1-words', 'g2-words', 'g3-words', 'g4-words', 'g5-words', 'grammar'].forEach(d => { const dir = path.join(APP, d); if (!fs.existsSync(dir)) return;
     fs.readdirSync(dir).filter(f => f.endsWith('.html') && f !== 'index.html').forEach(f => { const k = d + '/' + f.slice(0, -5);
       if (!MAP[k] && !PLAN[k] && !/^(g\d-words|grammar)\//.test(k)) nogame.push(k); }); });
   if (nogame.length) out.oks.push('Game half: ' + nogame.length + ' built lessons have no game in program.json yet, so they end with Finish (' + nogame.join(', ') + ')');
