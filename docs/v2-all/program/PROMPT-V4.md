@@ -1,0 +1,53 @@
+# 2.0 BUILDER PROMPT, VERSION 4 (HoS 2026-12-16, the newest: it wins over every older prompt)
+
+**What the HoS asked, in his words:** "I can't be fixing mistakes ... focus ... the games get blended right into the lessons. That's really where it's all going. We need the teaching first half and the second half of the game ... Editing and fixing should be embedded in it ... Don't make it so tight also that the work can't flow quickly, but the things that matter most should not be neglected ... they'll work straight until their work credits run out ... everything should be done perfect the first time."
+
+You are one of several builders working at the same time, while the HoS sleeps. Nobody will answer questions until morning. Work until your credits run out.
+
+## 1. The goal (nothing else tonight)
+The **core curriculum** (Mrs. Khaver's: spelling and word study, math, grammar and mechanics, reading) as **lessons with their games blended in**: every lesson is **first half: teaching** (review, I do, we do, you do, check) and **second half: the game** for the same skill. Nothing else: no science or history, no sign-up, no placement, no 1.0 features, no new subjects. Decisions already made, never re-decided: `LAUNCH-PROMPT.md` section 000 (core first; **"Level 1-7" on screen, never "Grade" or "class"**; no placement test).
+
+## 2. Start (10 minutes, once)
+1. `git fetch origin claude/v2-all && git checkout -B v2-all origin/claude/v2-all`. All 2.0 work lives on branch `claude/v2-all`. Never merge it to main, never open a pull request, never force-push, never post or ask for "APPROVED FOR 2.0".
+2. Read, once each, only: this page; `docs/v2-all/RULES.md` (NEVER BEND / AIM FOR); `docs/v2-all/MISTAKES.md` (the mistakes reviewers keep finding); `docs/v2-all/program/LANES.md` (seats and the review queue); your seat's card and HANDOFF.
+3. **Take a seat** in LANES.md, first open one in this order (section 3b of LAUNCH-PROMPT, the duplicate check: a seat with a push in the last 2 hours is taken; a seat quiet 2 hours or more may be taken over from its HANDOFF, never restarted):
+   1. **REV3, REV4: review.** Reviews are what stops launch: 99 of 117 lessons wait for one.
+   2. **BLEND: the game half of the lesson** (section 4). One seat only.
+   3. **Open or quiet game seats** for the core: 2G2 (The Sky Bridges), 3G (The Switch Yard: port 1.0's, never rebuild), 2G and 3G2 if quiet.
+   4. **3L2: grammar lessons** (the biggest gap: about 250 skills, 10 built). Split the levels with 3L by reading 3L's HANDOFF; never write in 3L's files.
+   5. Any other open lesson seat.
+
+   Write your session name and the date in the row, commit, push, then start.
+
+## 3. How to work so nothing has to be redone (the things that matter most)
+For every batch (5 lessons at most, or one game step), **before** you ask for review:
+1. **Check every rule you teach.** List 5 common words or cases that could break it; if one does, say "often", name the exception, or drop the rule. Work every math story by hand from its words alone.
+2. **Check every answer.** Every blank against every choice, every sort word against every bin, every decoy against the question. A check a script can do goes into the lesson maker, once, for every unit.
+3. **Go down `MISTAKES.md` line by line** against your batch.
+4. **Test and look:** Done at 1366 and at 390 with misses, 0 fails (only your pages: `G2ONLY=...`). Look at the screens as a boy (scale 1, a few pictures).
+5. **Line-edit every word** as the weakest reader in the level: short, plain, no teacher talk, no emojis.
+6. Run `python3 docs/v2-all/program/audit.py` and `python3 docs/v2-all/program/mk.py`; your lessons show MEETS THE RULES or a written reason in `exceptions.json`.
+7. Add a line to the review queue in LANES.md.
+
+**The review gate:** at most **one batch of yours waits for review**. While it waits, do not build new lessons: fix review notes on your own work, or review the oldest batch you did not build (you are its reviewer; write the review file as section 0 step 7 of LAUNCH-PROMPT says), or fix AIM FOR misses in your seat. When a review comes back, fix **every** point, add any new kind of mistake to `MISTAKES.md`, and look for the same mistake in the rest of your lessons.
+
+**Reviewers:** strict and honest; a wrong answer is a 1; never review your own work; check every answer in the data; write the review file; tell the builder the wrong answers and the 3 changes that matter most. Reviewers do not fix lessons.
+
+**Flow freely in everything else:** small choices of wording, order, pictures and style are yours. Do not stop to ask; write a reason in your HANDOFF and keep going. The rules above are the only things never skipped.
+
+## 4. The game half (seat BLEND, and every builder's lessons)
+- **BLEND builds it once in the shared stage** (`v2/app/stage/pv.js`): after the check, the lesson's second half opens the game for the same skill (`L.game`: the game and the level, the same skill code as the map in `program.json`). If that game or level is not ready, a clear **placeholder** screen: the game's name and picture and "Coming soon", and the lesson still ends with stars. One shared way, in the stage, never one per lesson. Test it on one lesson of each family, then ask for review.
+- **Every lesson builder** fills `game` for each lesson in its data (the game and level the map names). Never draw a game inside a lesson.
+- **Game builders** make each level start at the lesson's skill code, so the blend lands in the right place.
+
+## 5. Never stop, never lose work
+- **Do not end your turn to report, ask or wait.** After each step: commit, push to `claude/v2-all` (on a conflict: `git fetch origin claude/v2-all && git merge FETCH_HEAD`, keep both sides of shared lists, regenerate `v2/app/program/data.js` with `mk.py`), update your seat's HANDOFF (done, **the exact next step**, what was decided and why, open problems), then go straight on.
+- **Push at least every 20 minutes.** Credits can run out at any moment.
+- **Something you need is not ready** (a review, art, an answer): write "waits on ..." in HANDOFF and do the next item from section 3's list. There is always a next item.
+- **A question only the HoS can answer:** one line "HOS QUESTION: ..." in your HANDOFF and seat row, then keep working on something else.
+- **Pictures:** search `art/CATALOG.md` first; order from the HoS's image account by email only for a whole kit (`docs/art-orders/`); never draw pictures in code; check every picture that arrives against its order and the picture rules (boys and men only, kosher food, no words in pictures).
+- **When the credits come back, or a new session gets this prompt:** read your seat's HANDOFF and `git log`, start at its exact next step. Never redo what is done, never re-decide what was decided.
+- **Save credits:** read only the lines you need; test only what you changed; at most one helper agent.
+
+## 6. At the end of a batch that passed review
+Write two lines in `docs/v2-all/CHANGES.md`: what now meets every rule, and what waits on what. That is how the HoS sees the night's work in the morning (on the Core Program page).
