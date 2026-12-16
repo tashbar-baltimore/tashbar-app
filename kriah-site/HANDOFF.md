@@ -258,8 +258,11 @@ Work order (each step committed and pushed when it works; the preview updated at
    play-course checks it (390: NTWIN:kometz|pasach).
 16. The Hall of Light's gold seals are the course's 10 rule lessons (A letter at the end ... Kometz Katan), lit when he
    has passed them (was: old steps). Looked at 390.
-NEXT (FRONT seat), exact next step: republish the preview; then the Trophy Hall and the Garden: check every room a boy
-can open still speaks the course (no old step names), and play-local once.
+17. The rooms a boy opens all speak the course now (old step names stay only on grown-up screens: summary, family
+   report bars, voice counter). The text report a parent sends says "In the course: <lesson> (<land>), lesson N of 65".
+   play-local passes (0 FAIL); preview republished (1797433947-b932).
+NEXT (FRONT seat), exact next step: wait for the HoS's look and the rebbe's recordings; meanwhile, look at lessons in
+lands 5-7 (Cholam, Sheva, Kometz Katan) at 1366 and 390 and fix anything off.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
 Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds

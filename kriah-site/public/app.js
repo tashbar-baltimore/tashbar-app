@@ -365,7 +365,7 @@ function race(){
 }
 function summary(){
  const H=K.holes(), st=id=>K.status(id), lines=[];
- lines.push('Kriyah Kingdom: '+(who||'my son')+' ('+new Date().toLocaleDateString()+')'); lines.push('Rank: '+rankOf(K).name);
+ lines.push('Kriyah Kingdom: '+(who||'my son')+' ('+new Date().toLocaleDateString()+')'); lines.push('Rank: '+rankOf(K).name); { const C=window.KriahCourse; if(C){ const L=C.SEQ[C.at(K.S)]; lines.push('In the course: '+L.t+' ('+C.LANDS[L.u].name+'), lesson '+(C.at(K.S)+1)+' of '+C.SEQ.length); } }
  lines.push('Practice sessions: '+(K.S.sessions||0)+(K.S.best?'. Best one-minute race: '+K.S.best:''));
  lines.push(''); lines.push(H.length?'What it found:':'What it found: no clear gap yet.');
  H.slice(0,3).forEach((h,n)=>{ lines.push((n+1)+'. '+h.t+(h.where?' ('+h.where+')':'')+': '+h.ev); if(h.cue) lines.push('   What to look for: '+h.cue); lines.push('   What it means: '+h.means); });
