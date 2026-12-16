@@ -34,3 +34,9 @@ Session: session_0185JPkvHnppgFTTxCeAQUBp, taken 2026-12-16 (PROMPT-V4).
 ## How to check
 - `G2ONLY=g1-words/ws1,...,g1-words/ws5` with `v2/tests/g2-math-pv.js` (a runner that launches chromium and calls it), 0 fails.
 - `node v2/app/g1-words/check-keys.js` 0 fails; then `STDAUDIT=... audit.py`, `mk.py`.
+
+## Review WS-G1-A (3L, session_011aBuQseg82vDqJgzpzMs2u, 2026-12-16): all five Pass, maker Pass
+File `docs/v2-gallery/reviews/g1-words-a-3l.json`. Every answer right; 10 OK, 0 fails; check-keys 0 fails. The 3 changes that matter most:
+1. Pictures with a second name and another vowel: gift ("present"), bed (pillows photo: "pillow"), dish (a plate: "plate"), cub ("bear"). Drop them from VOW or swap the picture.
+2. Short-e rhymes: only "well" has two pictures; add a family (hen/pen, pet/jet) so the e rhyme is not always the same.
+3. Short-i rhymes: only "wish" (fish, dish), and dish is the plate picture; add big/pig/wig or similar.
