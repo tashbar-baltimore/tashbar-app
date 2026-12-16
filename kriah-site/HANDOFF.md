@@ -282,8 +282,15 @@ Work order (each step committed and pushed when it works; the preview updated at
    card "A letter at the end" showed שָׁם and said מָם (final Mem comes a lesson later), now מָשָׁל; every rule example
    checked against what he knows; the course said Tof/Sof while the memory pictures and brain.js say Tuf/Suf (now Tuf/Suf).
    play-course passes; preview 1797444471-ca1d.
-NEXT (FRONT seat), exact next step: look at lessons 21-64 at 1366 (run of 21-42 started), then 43-64, then the same at 390;
-fix anything off; republish the preview.
+25. Looked at lessons 21-64 at 1366 (one picture per kind of card, spill/overlap check on every card, 0 errors, 0 missing files).
+   Fixed: the Sheva lesson (50) said "Sheva says '" and "Shh!" (the quiet Sheva of lesson 51); now "a quick sound", "Quick!",
+   and the rule with שְׁמַע. סֻכָּה with Kubutz as in a chumash (was the modern סוּכָּה). COURSE-PLAN's Mah Tovu question now says
+   what the course prints (טֹּבוּ, "mah to-voo"). Checked as text: every real word of lessons 21-63 and its sound.
+   Kept (common cheder practice): made-up beats may start with an undotted ב כ פ ת (בָ "vaw").
+   Test note: never check out another branch in this folder while a look run is going (the board branch has no art, so
+   pictures 404); the board is edited in a separate worktree (git worktree add ../kboard FETCH_HEAD).
+   play-course passes; preview 1797446862-4f09.
+NEXT (FRONT seat), exact next step: look at lessons 21-64 at 390 (run started), fix anything off, republish the preview.
 Waits on: the HoS's look at the preview; the rebbe's recordings.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
