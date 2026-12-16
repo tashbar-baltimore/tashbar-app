@@ -123,6 +123,8 @@
     'grammar/g2-11': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.11', does: 'group words: a flock, a team' },
     'grammar/g2-12': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.12', does: 'the owner’s mark (’s)' },
     'grammar/g2-14': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.13', does: 'find the action word' },
+    'grammar/g3-15': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L03.12', does: 'what job a word does: noun, verb or describing word' },
+    'grammar/g2-15': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L02.14', does: 'verbs for now: runs or run' },
     /* Level 4 grammar (seat 3L3) -> The Switch Yard's Night Express (seat 3G, 2026-12-16); g4-8 -> PL4 Spell the Plural */
     'grammar/g4-1': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.01', does: 'the four kinds of sentences' },
     'grammar/g4-2': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.02', does: 'find the simple subject' },
@@ -130,6 +132,11 @@
     'grammar/g4-4': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.04', does: 'compound sentence or not' },
     'grammar/g4-5': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.05', does: 'compound or complex' },
     'grammar/g4-8': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.08', does: 'spell the plural: -s, -es, -ies or -ves' },
+    'grammar/g4-13': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.12', does: 'past, present or future' },
+    'grammar/g4-6': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.06', does: 'find run-ons: no mark, or only a comma' },
+    'grammar/g4-7': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.07', does: 'common or proper: which names need a capital' },
+    'grammar/g4-9': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.09', does: 'plurals that change, and group words' },
+    'grammar/g4-10': { game: 'switch-yard', name: 'The Switch Yard', skill: 'GRAM.L04.10', does: 'who owns it: one owner or many' },
     /* Grade 3 Math, times and divide facts -> The Sky Bridges (v2/app/games/sky-bridges, levels by rung in its bank.js) */
     'g3-math/div1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.07', does: 'share or make groups' },
     'g3-math/times1': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.04', does: 'times 0, 1, 2, 5 and 10' },

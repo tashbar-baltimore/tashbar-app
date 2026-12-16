@@ -17,7 +17,7 @@
   var fact = function (k) { var a, b;
     if (k === 'on') { do { a = R(5, 7); b = R(1, 3); } while (a + b === 10); }   /* never 8 or 9 (make a ten is as fast) and never a ten fact */
     else if (k === 'dbl') { a = R(3, 9); b = a; }
-    else if (k === 'near') { a = R(4, 8); b = a + 1; }
+    else if (k === 'near') { a = [4, 5, 6, 8][R(0, 3)]; b = a + 1; }   /* never 7 + 8: that is also make a ten (8 with 4-7), MISTAKES 52 */
     else { a = R(8, 9); b = R(4, a === 9 ? 7 : 6); }
     return R(0, 1) ? [a, b] : [b, a]; };
   var kinds = ['on', 'dbl', 'near', 'ten'], any = function () { return kinds[R(0, 3)]; };
@@ -50,7 +50,7 @@
     { name: 'Level 2: split it', n: 6, gen: function (k) { return [I.ten, function () { return I.way('dbl'); }, I.near, I.frame, function () { return I.way(); }, function () { return I.sum('ten'); }][k](); } },
     { name: 'Level 3: fast facts', n: 6, gen: function (k) { return k % 3 === 1 ? I.way() : I.sum(); } }
   ];
-  var checkSet = function () { return [I.way('ten'), I.sum('near'), I.ten(), I.sum('on'), I.way('dbl'), I.sum('ten')]; };
+  var checkSet = function () { return [I.way('on'), I.sum('near'), I.ten(), I.way('near'), I.sum('on'), I.way(['dbl', 'ten'][R(0, 1)])]; };   /* every way is the answer in practice and check (MISTAKES 47) */
   var S = [], box = { stars: 1 };
   S.push({ id: 'hook', sec: 'warm', label: 'The stick bridge', run: function (sc) {
     PV.show(sc, STAGE.say('The crew builds a <em>bridge</em>.') + '<div class="scene"><img src="' + PIC.scene + '" alt="' + PIC.alt + '"><div class="side">' +
@@ -58,7 +58,7 @@
     PV.next('Let\'s see');
   } });
   S.push({ id: 'hookb', sec: 'warm', label: 'The stick bridge', run: function (sc) {
-    PV.ask(sc, { kind: 'pick', say: 'Avrumi has 9 sticks. He gets 3 more. How do you count?', show: BG('9 + 3'),
+    PV.ask(sc, { kind: 'pick', say: '9 sticks and 3 more. How do you count?', show: BG('9 + 3'),
       opts: ['Start at 9: 10, 11, 12', 'Start at 3: 4, 5, 6 ... 12', 'Count all from 1 to 12'], right: 0, n: 'start at 9',
       why: 'Start at 9. Count on just 3: 10, 11, <b>12</b>.', pay: 'Start big. Count on a little!' }, 'learn', PV.go);
   } });
@@ -70,7 +70,7 @@
     G4.worked(sc, 'Watch me do <em>3 + 9</em>.', BG('3 + 9'), ['3 is small. I will count on.', 'Start at the bigger number: 9.', 'Count on 3: 10, 11, 12.', '3 + 9 = <b>12</b>.'], '3 + 9 = 12');
   } });
   S.push({ id: 'teach2', sec: 'learn', label: 'Learn: doubles', run: function (sc) {
-    G4.worked(sc, 'Now <em>7 + 8</em>.', BG('7 + 8'), ['7 and 8 are next-door numbers.', 'I know the double: 7 + 7 = 14.', '8 is 1 more than 7.', 'So 14 and 1 more: <b>15</b>.'], '7 + 8 = 7 + 7 + 1 = 15');
+    G4.worked(sc, 'Now <em>6 + 7</em>.', BG('6 + 7'), ['6 and 7 are next-door numbers.', 'I know the double: 6 + 6 = 12.', '7 is 1 more than 6.', 'So 12 and 1 more: <b>13</b>.'], '6 + 7 = 6 + 6 + 1 = 13');
   } });
   S.push({ id: 'teach3', sec: 'learn', label: 'Learn: make a ten', run: function (sc) {
     G4.worked(sc, 'Now <em>8 + 5</em>.', [FR(8, 0, { cells: 20 }) + BG('8 + 5'), FR(8, 2, { cells: 20 }) + BG('8 + 2 = 10'), FR(8, 5) + BG('10 + 3')],
@@ -90,7 +90,7 @@
   S.push({ id: 'we4', sec: 'together', label: 'Together', run: function (sc) { PV.ask(sc, I.ten(), 'learn', PV.go); } });
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five planks, five ways: each fact he names the way for, then adds */
-  var PL = [[[2, 7], 'on'], [[6, 6], 'dbl'], [[7, 8], 'near'], [[9, 6], 'ten'], [[5, 8], 'ten']], pi = 0, pst = 0;
+  var PL = [[[2, 7], 'on'], [[6, 6], 'dbl'], [[5, 6], 'near'], [[9, 6], 'ten'], [[5, 8], 'ten']], pi = 0, pst = 0;
   S.push({ id: 'big', sec: 'build', label: 'Build the bridge', run: function bigRun(sc) {
     var pl = PL[pi], p = pl[0], k = pl[1], hd = G4.bigHead(BPIC[pi][0], BPIC[pi][1], 'Plank ' + (pi + 1) + ' of 5.'); window.__big = { ask: true }; STAGE.item();
     if (pst === 0) {

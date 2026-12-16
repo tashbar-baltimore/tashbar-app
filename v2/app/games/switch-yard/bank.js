@@ -933,6 +933,116 @@ var SW_NEW = {
     ['Put the book on the *shelf*.', '-ves', 'shelf ends in f. Change f to v, add -es: shelves.'],
     ['Cut the bread in *half*.', '-ves', 'half ends in f. Change f to v, add -es: halves.']
   ],
+  V14: [   /* GRAM.L02.14 a verb for now matches one or more (grammar/g2-15): one adds -s; more than one, I and you add none. No past-looking verbs. */
+    ['Eli _ fast.', 'runs', 'Eli is one. One does it now: add -s. Eli runs.', 'run'],
+    ['The boys _ fast.', 'run', 'The boys are more than one: no -s. The boys run.', 'runs'],
+    ['Abba _ the soup.', 'stirs', 'Abba is one: add -s. Abba stirs.', 'stir'],
+    ['We _ in the sukkah.', 'eat', 'We is more than one: no -s. We eat.', 'eats'],
+    ['The dog _ at the cat.', 'barks', 'One dog: add -s. The dog barks.', 'bark'],
+    ['The dogs _ at night.', 'bark', 'The dogs are more than one: no -s. The dogs bark.', 'barks'],
+    ['I _ my bike.', 'ride', 'With I: no -s. I ride.', 'rides'],
+    ['You _ the ball well.', 'kick', 'With you: no -s. You kick.', 'kicks'],
+    ['Ima _ a cake.', 'bakes', 'Ima is one: add -s. Ima bakes.', 'bake'],
+    ['The birds _ in the tree.', 'sing', 'The birds are more than one: no -s. The birds sing.', 'sings'],
+    ['Zeidy _ a story.', 'tells', 'Zeidy is one: add -s. Zeidy tells.', 'tell'],
+    ['They _ to shul.', 'walk', 'They is more than one: no -s. They walk.', 'walks'],
+    ['The baby _ a lot.', 'naps', 'One baby: add -s. The baby naps.', 'nap'],
+    ['My friends _ with me.', 'play', 'My friends are more than one: no -s. My friends play.', 'plays'],
+    ['Shmuli _ a song.', 'sings', 'Shmuli is one: add -s. Shmuli sings.', 'sing'],
+    ['The cat _ milk.', 'drinks', 'One cat: add -s. The cat drinks.', 'drink'],
+    ['I _ my milk.', 'drink', 'With I: no -s. I drink.', 'drinks'],
+    ['You _ so high.', 'hop', 'With you: no -s. You hop.', 'hops'],
+    ['Two frogs _ in the pond.', 'swim', 'Two frogs are more than one: no -s. Two frogs swim.', 'swims'],
+    ['The frog _ in the pond.', 'swims', 'One frog: add -s. The frog swims.', 'swim']
+  ],
+  RO4: [   /* GRAM.L04.06 run-ons (grammar/g4-6): no mark, or only a comma, between two sentences. Five run-ons have a fixed twin, so he compares. */
+    ['The bus was late we walked to school.', 'Run-on', 'Two sentences with no mark between them: The bus was late. We walked to school.'],
+    ['Dovid found a frog it jumped into the pond.', 'Run-on', 'Two sentences with no mark: Dovid found a frog. It jumped into the pond.'],
+    ['The soup is hot let it cool.', 'Run-on', 'Two sentences with no mark: The soup is hot. Let it cool.'],
+    ['We lit the candles Zeidy sang a song.', 'Run-on', 'Two sentences with no mark: We lit the candles. Zeidy sang a song.'],
+    ['It rained all day the game was moved.', 'Run-on', 'Two sentences with no mark: It rained all day. The game was moved.'],
+    ['The bell rang, the boys lined up.', 'Run-on', 'Only a comma joins two sentences. A comma alone cannot join them.'],
+    ['Avi lost his hat, he found it in shul.', 'Run-on', 'Only a comma joins two sentences. Add but, or use a period.'],
+    ['The snow fell all night, the roads were white.', 'Run-on', 'Only a comma joins two sentences. A comma alone cannot join them.'],
+    ['My brother is tall, he can reach the shelf.', 'Run-on', 'Only a comma joins two sentences. Add and, or use a period.'],
+    ['We packed the van, we drove to camp.', 'Run-on', 'Only a comma joins two sentences. Add and, or use a period.'],
+    ['The bus was late. We walked to school.', 'Correct', 'A period ends the first sentence. Two sentences, each with its own end.'],
+    ['Dovid found a frog. It jumped into the pond.', 'Correct', 'A period ends the first sentence. Two whole sentences.'],
+    ['The bell rang. The boys lined up.', 'Correct', 'A period ends the first sentence. Two whole sentences.'],
+    ['The snow fell all night. The roads were white.', 'Correct', 'A period ends the first sentence. Two whole sentences.'],
+    ['Eli read the map. Then he led the way.', 'Correct', 'A period ends the first sentence. Two whole sentences.'],
+    ['The soup is hot, but it smells good.', 'Correct', 'A comma and the joining word but join the two parts.'],
+    ['We lit the candles, and Zeidy sang a song.', 'Correct', 'A comma and the joining word and join the two parts.'],
+    ['It rained all day, but the game went on.', 'Correct', 'A comma and the joining word but join the two parts.'],
+    ['Avi lost his hat, but he found it in shul.', 'Correct', 'A comma and the joining word but join the two parts.'],
+    ['My brother is tall, and he can reach the shelf.', 'Correct', 'A comma and the joining word and join the two parts.']
+  ],
+  CN4: [   /* GRAM.L04.07 common or proper, Level 4 (grammar/g4-7): days, months, holidays, places, names vs seasons and any city, uncle, day. The lit word is in small letters and never first in the sentence, so a capital never gives it away. */
+    ['We eat in the sukkah on *sukkos*.', 'Proper noun', 'Sukkos is the name of one holiday. Holidays get a capital: Sukkos.'],
+    ['Our trip is on *tuesday*.', 'Proper noun', 'Tuesday is the name of a day. Days get a capital: Tuesday.'],
+    ['It snowed a lot in *january*.', 'Proper noun', 'January is the name of a month. Months get a capital: January.'],
+    ['My cousin lives in *chicago*.', 'Proper noun', 'Chicago is the name of one city. It gets a capital: Chicago.'],
+    ['Zeidy drove all the way to *canada*.', 'Proper noun', 'Canada is the name of one country. It gets a capital: Canada.'],
+    ['The new boy in class is *shimon*.', 'Proper noun', 'Shimon is the name of one boy. Names get a capital: Shimon.'],
+    ['We flew over *texas* on the way.', 'Proper noun', 'Texas is the name of one state. It gets a capital: Texas.'],
+    ['The fair is on *thursday*.', 'Proper noun', 'Thursday is the name of a day. Days get a capital: Thursday.'],
+    ['We bake hamantaschen for *purim*.', 'Proper noun', 'Purim is the name of one holiday. Holidays get a capital: Purim.'],
+    ['My uncle lives in *israel*.', 'Proper noun', 'Israel is the name of one country. It gets a capital: Israel.'],
+    ['We swim every day in the *summer*.', 'Common noun', 'Summer is a season. Seasons are common nouns: no capital.'],
+    ['Our *city* has a big park.', 'Common noun', 'City is any city, not the name of one. No capital.'],
+    ['My *uncle* came for Shabbos.', 'Common noun', 'Uncle is any uncle. With no name after it, no capital.'],
+    ['The *holiday* starts tonight.', 'Common noun', 'Holiday is any holiday, not its name. No capital.'],
+    ['It gets dark early in the *winter*.', 'Common noun', 'Winter is a season. Seasons are common nouns: no capital.'],
+    ['We crossed a long *bridge*.', 'Common noun', 'Bridge is any bridge, not the name of one. No capital.'],
+    ['Which *day* is the trip?', 'Common noun', 'Day is any day. The name of a day, like Monday, gets a capital.'],
+    ['A *boy* in my class can juggle.', 'Common noun', 'Boy is any boy, not his name. No capital.'],
+    ['This *month* went by fast.', 'Common noun', 'Month is any month. The name of a month, like June, gets a capital.'],
+    ['We hiked around a big *lake*.', 'Common noun', 'Lake is any lake, not the name of one. No capital.']
+  ],
+  PL9: [   /* GRAM.L04.09 plurals that change and group nouns (grammar/g4-9): the other word is the wrong plural, or a group word for other animals. */
+    ['The cat chased three _.', 'mice', 'Mouse changes inside: one mouse, many mice.', 'mouses'],
+    ['He lost two baby _.', 'teeth', 'Tooth changes inside: one tooth, two teeth.', 'tooths'],
+    ['The _ washed their hands.', 'children', 'Child adds -ren: one child, many children.', 'childs'],
+    ['Five _ ate grass on the hill.', 'sheep', 'Sheep stays the same: one sheep, five sheep.', 'sheeps'],
+    ['The _ honked at the pond.', 'geese', 'Goose changes inside: one goose, many geese.', 'gooses'],
+    ['Both of my _ are cold.', 'feet', 'Foot changes inside: one foot, two feet.', 'foots'],
+    ['Two _ fixed the roof.', 'men', 'Man changes inside: one man, two men.', 'mans'],
+    ['We saw three _ in the woods.', 'deer', 'Deer stays the same: one deer, three deer.', 'deers'],
+    ['Two _ drank from the lake.', 'moose', 'Moose stays the same: one moose, two moose.', 'mooses'],
+    ['Two _ pulled the heavy cart.', 'oxen', 'Ox adds -en: one ox, two oxen.', 'oxes'],
+    ['A _ of fish swam by.', 'school', 'A group of fish is a school.', 'herd'],
+    ['A _ of cows ate the hay.', 'herd', 'A group of cows is a herd.', 'swarm'],
+    ['A _ of bees buzzed by the hive.', 'swarm', 'A group of bees is a swarm.', 'flock'],
+    ['A _ of sheep crossed the road.', 'flock', 'A group of sheep is a flock.', 'school'],
+    ['A _ of wolves howled at night.', 'pack', 'A group of wolves is a pack.', 'school'],
+    ['Our _ won the game.', 'team', 'A group of players is a team.', 'herd'],
+    ['The _ clapped after the play.', 'audience', 'The people who watch a play are the audience.', 'herd'],
+    ['A _ of grapes hung on the vine.', 'bunch', 'A group of grapes is a bunch.', 'swarm'],
+    ['A _ of birds flew south.', 'flock', 'A group of birds is a flock.', 'pack'],
+    ['Our whole _ sat down to eat.', 'family', 'Abba, Ima and the children are one family.', 'swarm']
+  ],
+  PO4: [   /* GRAM.L04.10 possessive nouns (grammar/g4-10): the owner count comes first (One cat: / Two cats:); one owner adds 's, many with s add an apostrophe, a plural with no s adds 's. */
+    ['One cat: the _ tail is long.', "cat's", "One owner: add 's. The cat's tail.", "cats'"],
+    ['One boy: the _ coat is wet.', "boy's", "One owner: add 's. The boy's coat.", "boys'"],
+    ['One bird: the _ nest is high.', "bird's", "One owner: add 's. The bird's nest.", "birds'"],
+    ['One teacher: the _ desk is neat.', "teacher's", "One owner: add 's. The teacher's desk.", "teachers'"],
+    ['One dog: the _ bowl is empty.', "dog's", "One owner: add 's. The dog's bowl.", "dogs'"],
+    ['One frog: the _ legs are long.', "frog's", "One owner: add 's. The frog's legs.", "frogs'"],
+    ['One horse: the _ mane is brown.', "horse's", "One owner: add 's. The horse's mane.", "horses'"],
+    ['Two cats: the _ tails are long.', "cats'", "Many owners, and cats ends in s: add just an apostrophe. The cats' tails.", "cat's"],
+    ['Many boys: the _ coats are wet.', "boys'", "Many owners, and boys ends in s: add just an apostrophe. The boys' coats.", "boy's"],
+    ['Three birds: the _ nests are high.', "birds'", 'Many owners, and birds ends in s: add just an apostrophe.', "bird's"],
+    ['Two teachers: the _ desks are neat.', "teachers'", 'Many owners, and teachers ends in s: add just an apostrophe.', "teacher's"],
+    ['All the dogs: the _ bowls are empty.', "dogs'", 'Many owners, and dogs ends in s: add just an apostrophe.', "dog's"],
+    ['Five players: the _ shirts match.', "players'", 'Many owners, and players ends in s: add just an apostrophe.', "player's"],
+    ['Two horses: the _ manes are brown.', "horses'", 'Many owners, and horses ends in s: add just an apostrophe.', "horse's"],
+    ['Many children: the _ toys are here.', "children's", "Children is a plural with no s: add 's. The children's toys.", "childrens'"],
+    ['Two men: the _ hats are black.', "men's", "Men is a plural with no s: add 's. The men's hats.", "mens'"],
+    ['Many geese: the _ feathers are gray.', "geese's", "Geese is a plural with no s: add 's. The geese's feathers.", "geeses'"],
+    ['Many mice: the _ hole is small.', "mice's", "Mice is a plural with no s: add 's. The mice's hole.", "mices'"],
+    ['Five sheep: the _ wool is soft.', "sheep's", "Sheep is a plural with no s: add 's. The sheep's wool.", "sheeps'"],
+    ['Two oxen: the _ cart is heavy.', "oxen's", "Oxen is a plural with no s: add 's. The oxen's cart.", "oxens'"]
+  ],
   K4: [   /* GRAM.L04.01 the four kinds of sentences (grammar/g4-1). No end mark on the car (MISTAKES 32); exclamations use What a / How (the lesson's words), commands are calm. */
     ['The trail goes up the hill', 'Statement', 'It tells something. It ends with a period.'],
     ['I wonder where the cabin is', 'Statement', 'It tells what he wonders. It does not ask. A period.'],
@@ -1057,7 +1167,8 @@ var SW_LEVELS = [
   {id: "C9", ch: "q2", op: "cap", skill: "GRAM.L02.09", name: "Names Get Capitals"},
   {id: "E10", ch: "q2", op: "pick", skill: "GRAM.L02.10", name: "Plurals That Change"},
   {id: "O12", ch: "q2", op: "pick", skill: "GRAM.L02.12", name: "The Owner’s Mark"},
-  {id: "N1", ch: "p1", op: "ppt", skill: "LANG.GRAM.L01.01", name: "Naming Words", also: ["GRAM.L03.12"]},
+  {id: "V14", ch: "q1", op: "pick", skill: "GRAM.L02.14", name: "Verbs for Now"},
+  {id: "N1", ch: "p1", op: "ppt", skill: "LANG.GRAM.L01.01", name: "Naming Words"},
   {id: "N2", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 1", also: ["GRAM.L02.07"]},
   {id: "N3", ch: "p1", op: "pos2", skill: "LANG.GRAM.L01.02", name: "Action Words 2"},
   {id: "N4", ch: "p1", op: "find", skill: "LANG.GRAM.L01.02", name: "Action Words 3", also: ["GRAM.L02.13", "GRAM.L03.23"]},
@@ -1072,7 +1183,7 @@ var SW_LEVELS = [
   {id: "A2", ch: "p3", op: "form", skill: "LANG.GRAM.L03.05", name: "How Did He Do It? 2", also: ["GRAM.L04.29", "GRAM.L05.47"]},
   {id: "T2", ch: "p3", op: "time", skill: "LANG.GRAM.L03.02", name: "Irregular Past 1", also: ["GRAM.L02.19"]},
   {id: "F1", ch: "p3", op: "fix", skill: "LANG.GRAM.L03.02", name: "Irregular Past 2"},
-  {id: "J1", ch: "p4", op: "pos3", skill: "LANG.GRAM.L04.04", name: "What Job Does It Do? 1"},
+  {id: "J1", ch: "p4", op: "pos3", skill: "LANG.GRAM.L04.04", name: "What Job Does It Do? 1", also: ["GRAM.L03.12"]},
   {id: "J2", ch: "p4", op: "pos3", skill: "LANG.GRAM.L04.04", name: "What Job Does It Do? 2"},
   {id: "J3", ch: "p4", op: "pos4", skill: "LANG.GRAM.L04.04", name: "What Job Does It Do? 3"},
   {id: "B1", ch: "p4", op: "abs", skill: "LANG.GRAM.L04.05", name: "Kindness and Courage", also: ["GRAM.L03.13", "GRAM.L05.11"]},
@@ -1085,7 +1196,11 @@ var SW_LEVELS = [
   {id: "CP4", ch: "q4", op: "cps", skill: "GRAM.L04.03", name: "Two Subjects or Two Verbs?"},
   {id: "CS4", ch: "q4", op: "cmps", skill: "GRAM.L04.04", name: "Compound Sentences"},
   {id: "CX4", ch: "q4", op: "cxc", skill: "GRAM.L04.05", name: "Compound or Complex"},
-  {id: "PL4", ch: "q4", op: "plur4", skill: "GRAM.L04.08", name: "Spell the Plural"}
+  {id: "RO4", ch: "q4", op: "run", skill: "GRAM.L04.06", name: "Run-ons"},
+  {id: "CN4", ch: "q4", op: "cap", skill: "GRAM.L04.07", name: "Names at Night"},
+  {id: "PL4", ch: "q4", op: "plur4", skill: "GRAM.L04.08", name: "Spell the Plural"},
+  {id: "PL9", ch: "q4", op: "pick", skill: "GRAM.L04.09", name: "Plurals and Groups"},
+  {id: "PO4", ch: "q4", op: "pick", skill: "GRAM.L04.10", name: "Who Owns It?"}
 ];
 var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Noun Line"},{id: "p1",name: "The Morning Line"},{id: "p2",name: "The Market Line"},{id: "p3",name: "The Freight Line"},{id: "p4",name: "The Junction"},{id: "p5",name: "The Clock Line"},{id: "q4",name: "The Night Express"}];
 (function () {
@@ -1095,14 +1210,14 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: ['One thing', 'Group'], adv: ['What kind', 'How'], abs: ['Thing', 'Idea'], fix: ['Right', 'Mistake'], pos4: ['Noun', 'Verb', 'Describing', 'Adverb'],
     frag: ['Sentence', 'Fragment'], ask: ['Statement', 'Question'], cmd: ['Command', 'Exclamation'], part: ['Naming part', 'Telling part'],
     join: ['Naming parts', 'Telling parts'], ses: ['-s', '-es'], cap: ['Common noun', 'Proper noun'],
-    kind4: ['Statement', 'Question', 'Command', 'Exclamation'], cps: ['Compound subject', 'Compound predicate', 'Not compound'], cmps: ['Compound sentence', 'Not compound'], cxc: ['Compound', 'Complex'], plur4: ['-s', '-es', '-ies', '-ves'] };
+    kind4: ['Statement', 'Question', 'Command', 'Exclamation'], cps: ['Compound subject', 'Compound predicate', 'Not compound'], cmps: ['Compound sentence', 'Not compound'], cxc: ['Compound', 'Complex'], plur4: ['-s', '-es', '-ies', '-ves'], run: ['Correct', 'Run-on'] };
   var PAIR = { agr: 1, form: 1, find: 1, pick: 1 };
   /* kid words on the levers (1.0 gate 2 review: "as the lesson says"; the 2.0 lessons say noun and action word) */
   var NAME = { Noun: 'Noun', Verb: 'Action word', Describing: 'Describing word' };
   var COL = { Noun: '#2f6fd0', Verb: '#e0662f', Describing: '#2f9e57', Past: '#7a5ad0', Present: '#d9891f', Future: '#1f97a6', Person: '#2f6fd0', Place: '#2f9e57', Thing: '#b0702a',
     One: '#2f6fd0', Many: '#7a5ad0', 'One thing': '#2f6fd0', Group: '#2f9e57', 'What kind': '#2f9e57', How: '#d9891f', Idea: '#7a5ad0', Right: '#2f9e57', Mistake: '#b0413e', Adverb: '#d9891f',
     Sentence: '#2f9e57', Fragment: '#b0413e', Statement: '#2f6fd0', Question: '#7a5ad0', Command: '#e0662f', Exclamation: '#d9a21f', 'Naming part': '#2f6fd0', 'Telling part': '#e0662f',
-    'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
+    'Naming parts': '#2f6fd0', 'Telling parts': '#e0662f', '-s': '#2f6fd0', '-es': '#7a5ad0', '-ies': '#2f9e57', '-ves': '#d9891f', Correct: '#2f9e57', 'Run-on': '#d0451b', 'Common noun': '#2f9e57', 'Proper noun': '#7a5ad0',
     'Compound subject': '#2f6fd0', 'Compound predicate': '#e0662f', 'Not compound': '#8a8172', 'Compound sentence': '#7a5ad0', Compound: '#2f6fd0', Complex: '#2f9e57' };
   var PCOL = ['#2f6fd0', '#7a5ad0'];
   /* 1.0's reasons (src/GameSwitchUI.html on claude/work-game-G-E3-1), for the 1.0 items that carry no why of their own */
@@ -1143,7 +1258,7 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     grp: 'One thing, or a group?', adv: 'What kind, or how?', abs: 'A thing, or an idea?', fix: 'The right past, or a mistake?', agr: 'Which word fits?', form: 'Which word fits?',
     find: 'Which word is the action?', pos4: 'What job does it do here?', frag: 'Is it a whole sentence?', ask: 'Does it tell or ask?', cmd: 'Command or exclamation?',
     part: 'Who or what? Or what they did?', join: 'Which parts do you join with and?', ses: 'More than one: add -s or -es?', cap: 'Common noun or proper noun?', pick: 'Which word fits?',
-    kind4: 'What kind of sentence is it?', cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?' };
+    kind4: 'What kind of sentence is it?', cps: 'What is compound here?', cmps: 'Is it a compound sentence?', cxc: 'Compound or complex?', plur4: 'How do you spell more than one?', run: 'Correct, or a run-on?' };
   /* How to do it: 1.0's steps for its kinds; the 2.0 kinds in the lessons' words */
   var STEPS = {
     ppt: ['Read the sentence. Find the lit word.', 'Is it someone? Person. Somewhere you can go? Place.', 'Anything else you can see or hold? Thing.'],
@@ -1171,10 +1286,15 @@ var SW_CHAPTERS = [{id: "q1",name: "The Sentence Line"},{id: "q2",name: "The Nou
     kind4: ['Read the words. The end mark is missing.', 'Does it tell? Statement. Does it ask? Question.', 'Does it tell you to do something? Command.', 'Does it show strong feeling, like What a ... or How ...: then it is an exclamation.'],
     cps: ['Find the verbs. Then ask who did them.', 'Two subjects that share one verb? Compound subject. One subject with two verbs? Compound predicate.', 'An and that joins two things, with one subject and one verb? Not compound.'],
     cmps: ['Read the whole car. The commas are left out.', 'Can you cut it into two sentences, each with its own subject and verb?', 'Yes? Compound sentence. No? Not compound.'],
+    run: ['Read it all. Find each part that could stand alone.', 'Two sentences with no mark between, or only a comma? Run-on.', 'A period between them, or a comma with a joining word (and, but, or)? Correct.'],
     plur4: ['Look at the end of the lit word.', 'Ends in s, x, z, ch or sh? Add -es. A consonant and y? -ies. f or fe? Often -ves.', 'A vowel and y, and most other nouns: add -s.'],
     cxc: ['Read both parts.', 'Can each part stand alone? Compound.', 'Does one part start with a word like when, because, if or after, and not stand alone? Complex.']
   };
   var STEPS_LV = {
+    V14: ['Find who does it.', 'One, like Eli or the dog? Add -s: runs.', 'More than one, or I or you? No -s: run.'],
+    CN4: ['Read the lit word.', 'The name of one special person, place, day, month or holiday? Proper: it gets a capital.', 'Any person, place or thing, or a season like summer? Common: no capital.'],
+    PL9: ['Read the whole sentence.', 'More than one? Some plurals change: mouse, mice. Some stay the same: sheep.', 'A group word? Match it: a flock of birds, a herd of cows, a school of fish.'],
+    PO4: ['Read who owns it first: one, or many?', 'One owner: add \'s. Many owners ending in s: add just \'.', 'A plural with no s, like children: add \'s.'],
     S5: ['Read the whole sentence.', 'Find the naming part: who or what?', 'The telling part comes next. It usually starts with the action word, or with is, are or was.'],
     E10: ['Read the sentence. Does it mean one, or more than one?', 'Some plurals change inside: tooth, teeth. Mouse, mice.', 'Some stay the same: sheep, deer. Child adds -ren: children.'],
     SS4: ['Find the verb first.', 'Ask: who or what did it? That is the complete subject.', 'Its main word is the simple subject, not a describing word.'],
