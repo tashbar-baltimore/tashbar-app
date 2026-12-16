@@ -51,7 +51,8 @@
     'g3-math/times5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L04.08', does: 'times tens (3 × 40)' },
     /* Grade 4 Math (seat 2L) -> The Sky Bridges, chapter 7 */
     'g4-math/fact12': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.12', does: 'times and divide facts to 12' },
-    'g4-math/cmp5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.04', does: 'times as many' }
+    'g4-math/cmp5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.04', does: 'times as many' },
+    'g4-math/fact5': { game: 'sky-bridges', name: 'The Sky Bridges', skill: 'MATH.OPS.L05.11', does: 'factor pairs' }
   };
   /* THE GAME HALF (seat BLEND, PROMPT-V4 section 4): every core game, its picture (from art/) and whether it can open from a lesson.
      A level is ready only when MAP above names it (v2/tests/half.js checks it is in the game's bank). Everything else shows "Coming soon". */

@@ -99,7 +99,8 @@
       { kind: 'round', v: 74, lo: 70, st: 1, n: 70, nop: true, say: 'Round 74 to the nearest ten.', why: '74 is 4 from 70: <b>70</b>.' },
       { kind: 'pad', n: 180, say: 'What is 6 × 30?', show: '<div class="num" style="text-align:center">6 × 30 = <span style="color:#e0452b">?</span></div>', why: '6 × 3 = 18. 18 tens = <b>180</b>.' },
       { kind: 'pad', n: 7, say: 'What is 63 ÷ 9?', show: '<div class="num" style="text-align:center">63 ÷ 9 = <span style="color:#e0452b">?</span></div>', why: '9 × 7 = 63: <b>7</b>.' },
-      { kind: 'pad', n: 700, say: 'About how much is 412 + 296?', show: '<div class="num" style="text-align:center">412 + 296 ≈ <span style="color:#e0452b">?</span></div>', why: '400 + 300 = <b>700</b>.' }
+      { kind: 'pad', n: 700, say: 'About how much is 412 + 296?', show: '<div class="num" style="text-align:center">412 + 296 ≈ <span style="color:#e0452b">?</span></div>', why: '400 + 300 = <b>700</b>.' },
+      I.miss()   /* today's skill in the mixed review (MISTAKES 7) */
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
     one();

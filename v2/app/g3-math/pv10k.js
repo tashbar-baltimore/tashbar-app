@@ -94,7 +94,8 @@
       { kind: 'pad', n: 42, say: 'What is 6 × 7?', show: big('6 × 7 = <span style="color:#e0452b">?</span>'), why: '6 × 7 = <b>42</b>.' },
       { kind: 'pad', n: 500, say: 'Round 482 to the nearest hundred.', show: big('482'), why: '482 is between 400 and 500. 82 is past halfway: <b>500</b>.' },
       { kind: 'pad', n: 9, say: 'What is 72 ÷ 8?', show: big('72 ÷ 8 = <span style="color:#e0452b">?</span>'), why: '8 × 9 = 72: <b>9</b>.' },
-      { kind: 'pad', n: 761, say: 'What is 10 more than 751?', show: big('751 + 10'), why: 'Only the tens change: <b>761</b>.' }
+      { kind: 'pad', n: 761, say: 'What is 10 more than 751?', show: big('751 + 10'), why: 'Only the tens change: <b>761</b>.' },
+      I.worth()   /* today's skill in the mixed review (MISTAKES 7) */
     ];
     var i = 0, one = function () { if (i >= items.length) { PV.go(); return; } PV.ask(sc, items[i], 'learn', function () { i++; one(); }, { head: '<p style="margin:0 0 4px;font-weight:800;color:#2e7a3c">Mixed review<span class="lvl">' + (i + 1) + ' of ' + items.length + '</span></p>' }); };
     one();
