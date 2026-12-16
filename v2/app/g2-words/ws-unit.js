@@ -31,7 +31,15 @@
     box: '/pics/px-box.webp', fox: '/pics/px-fox.webp', dog: '/pics/px-dog.webp', lock: '/pics/px-lock.webp', pot: '/pics/px-pot.webp', cone: '/pics/px-cone.webp', rope: '/pics/px-rope.webp',   /* G2 U6 */
     ice: '/pics/px-ice.webp', mice: '/pics/px-mice.webp', cage: '/pics/px-cage.webp',   /* G2 U8 */
     trash: '/pics/px-trash.webp', phone: '/pics/px-phone.webp', sting: '/pics/px-sting.webp',   /* G2 U9 */
-    splash: '/pics/px-splash.webp', shrub: '/pics/px-shrub.webp', throne: '/pics/px-throne.webp'   /* G2 U10 */
+    splash: '/pics/px-splash.webp', shrub: '/pics/px-shrub.webp', throne: '/pics/px-throne.webp',   /* G2 U10 */
+    nail: '/pics/px-nail.webp', train: '/pics/px-train.webp', hay: '/pics/px-hay.webp', steak: '/pics/px-steak.webp',   /* G2 U11 */
+    light: '/pics/px-light.webp', coat: '/pics/px-coat.webp', toast: '/pics/px-toast.webp',   /* G2 U12-13 */
+    bee: '/pics/px-sting.webp', leaf: '/pics/px-leaf.webp', pony: '/pics/px-pony.webp',   /* G2 U14 (bee: the same bee as sting) */
+    cube: '/pics/px-cube.webp', music: '/pics/px-music.webp',   /* G2 U15 */
+    plum: '/pics/px-plum.webp', keys: '/pics/px-keys.webp',   /* G2 U7, U14 */
+    shelf: '/pics/px-shelf.webp', bell: '/pics/px-bell.webp', mill: '/pics/px-mill.webp', dock: '/pics/px-dock.webp', gate: '/pics/px-gate.webp', tray: '/pics/px-tray.webp',   /* G4 U1-2 */
+    peach: '/pics/px-peach.webp', honey: '/pics/px-honey.webp', valley: '/pics/px-valley.webp', mole: '/pics/px-mole.webp', scroll: '/pics/px-scroll.webp',   /* G4 U3-5 */
+    submarine: '/pics/px-submarine.webp', chair: '/pics/px-chair.webp', pitcher: '/pics/px-pitcher.webp', kitchen: '/pics/px-kitchen.webp', screw: '/pics/px-screw.webp', carpet: '/pics/px-carpet.webp', fort: '/pics/px-fort.webp', torch: '/pics/px-torch.webp'   /* G4 U6-9 */
   };
   if (!document.getElementById('wspic-css')) { var st = document.createElement('style'); st.id = 'wspic-css';
     st.textContent = '.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
