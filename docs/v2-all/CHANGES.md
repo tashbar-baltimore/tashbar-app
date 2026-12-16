@@ -122,3 +122,5 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 - Waits on 2G: no game practices adding three numbers yet; the Builders' Yard has no Level 1 compare rungs yet.
 - Level 2 Word Study Units 2-6 passed review for rule 11 (FIX1-A, FIX1-A-FIX): every word a boy reads in them is a word he has been taught to read by that unit (g2-words ws2-ws6).
 - Waits on FIX1: Level 2 Word Study Units 7-15 still have words he has not been taught to read (DECODABLE.md); being fixed five units at a time.
+- WS-G45-FIX passed re-review 3 (REV3): Level 4-5 Word Study, the last 3 wrong answers fixed (g4 ws10 gap sort, g4 ws15).
+- Left, small: 'eddies' in one g5 rhyme set.
