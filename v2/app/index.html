@@ -518,6 +518,7 @@ TOOLS.today = async () => {
  const names = {}; (cat || []).forEach(x => { names[x[0]] = x[1]; }); (mine || []).forEach(l => { names['TCH.' + l.id] = l.title; });
  const lessons = [...(mine || []).map(l => ({id:'TCH.' + l.id, name:l.title, own:true})), ...(cat || []).map(x => ({id:x[0], name:x[1]}))];
  const pick = {cls:null, skills:[], min:30};
+ { const cs = C.classes || []; let last = null; try { last = JSON.parse(localStorage.getItem('tl2-gcls') || 'null'); } catch (e) {} pick.cls = cs.length === 1 ? cs[0].id : cs.some(c => c.id === last) ? last : null; }   /* his class is already picked */
  const myBoys = new Set((C.classes || []).flatMap(c => c.sids || []));
  const needHtml = () => now ? (now.length ? now.map(x => `<div class="trow${x.kind === 'stuck' || x.kind === 'checkin' ? ' alert' : ''}"><span class="tmed" style="margin:0">${esc(initials(x.name))}</span><b>${esc(x.name)}</b><span class="tag2${x.kind === 'stuck' || x.kind === 'checkin' ? '' : ' calm'}">${{stuck:'Stuck', checkin:'Check', guess:'Guessing', idle:'Waiting'}[x.kind] || ''}</span><small>${esc((NEED[x.kind] || (() => ''))(x.n))}${names[x.skill] ? ' · ' + esc(names[x.skill].split(':')[0]) : ''}</small></div>`).join('') : '<p class="tnone">Nobody needs you right now.</p>') : '<p class="tnone">Checking...</p>';
  function render() {
@@ -538,7 +539,7 @@ TOOLS.today = async () => {
  async function loadNeed() { try { const r = await api('sgNow'); now = (r && r.list || []).filter(x => !myBoys.size || myBoys.has(x.sid)); } catch (e) { now = []; } const n = t.querySelector('.tneed'); if (n) n.innerHTML = needHtml(); }
  body.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, msg = () => t.querySelector('.tmsg');
-  if (d.cls) pick.cls = d.cls; else if (d.min) pick.min = +d.min;
+  if (d.cls) { pick.cls = d.cls; try { localStorage.setItem('tl2-gcls', JSON.stringify(d.cls)); } catch (e) {} } else if (d.min) pick.min = +d.min;
   else if (d.sk) { if (pick.skills.length < 12) pick.skills.push(d.sk); }
   else if (d.un) pick.skills = pick.skills.filter(x => x !== d.un);
   else if (d.more) { try { run = await api('tmExtend', d.more, 10); } catch (er) {} }
