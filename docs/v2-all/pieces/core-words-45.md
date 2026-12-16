@@ -106,3 +106,11 @@ The 3 changes that matter most:
 2. **ws24, ws25, ws26: look-only sorts** (the printed word goes in the pile named after its own ending); blank the ending on the card and say the word. **ws27 (by meaning) and ws28 (prefix / suffix / both) already do it right**: copy that.
 3. **ws25 rule needs "most":** "after one short vowel, double the consonant" breaks on triple and nickel.
 Also: ws24 rhyme card "manger" (use ranger); ws28 hook picture shows bus stops, not an interstate; ws27 "prints" and "route" need a cue in the meaning sort.
+
+### Review WS-G4 units 19-23 (REV3, 2026-12-16; row WS-G4-D)
+Played to Done at 1366 and 390 (with misses): 10 OK, 0 fails. Every pile, rhyme, note fix and blank checked. All five **Needs work** (`docs/v2-gallery/reviews/g4-words-rev3-d.json`).
+**Wrong answer (fix first):** ws19 rhyme set "round" keys **wound** as a rhyme, but a boy who reads it as the injury (/woond/) is marked wrong. Use found, or show "wound (the clock)".
+The 3 changes that matter most:
+1. **False heart words:** ws21 (until, button, rabbit), ws22 (open, even), ws23 (oatmeal) are called "heart words: they do not follow the rules", but each follows its unit's own rule. Move them to review words; pick real heart words.
+2. **Look-only sorts** in ws19, ws20, ws21, ws23 (the printed word goes in the pile named after its own letters); blank the part on the card. ws22's long-or-short sort is the model.
+3. **Add `builds`**; and two rules need "most": ws19 "ow before just n or l" (noun, foul), ws23 "never split a team" (react, create).

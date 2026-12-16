@@ -15,10 +15,11 @@
     fact: function () { var k = R(3, 9), q = R(3, 9), n = k * q; return { kind: 'pad', n: q, say: 'What is ' + n + ' ÷ ' + k + '?', show: '<div class="num" style="text-align:center">' + n + ' ÷ ' + k + ' = <span style="color:#e0452b">?</span><br><span style="font-size:20px;color:#7a5a2a">Think: ' + k + ' × ? = ' + n + '</span></div>', short: n + ' ÷ ' + k,
       why: k + ' × ' + q + ' = ' + n + '. <b>' + q + '</b>.' }; },
     bare: function () { var k = R(3, 9), q = R(3, 9), n = k * q; return { kind: 'pad', n: q, say: 'What is ' + n + ' ÷ ' + k + '?', show: '<div class="num" style="text-align:center">' + n + ' ÷ ' + k + ' = <span style="color:#e0452b">?</span></div>', short: n + ' ÷ ' + k, why: k + ' × ' + q + ' = ' + n + '. <b>' + q + '</b>.' }; },
-    inside: function () { var k = R(3, 9), q = R(3, 9), n = k * q, right = k + ' × ' + q + ' = ' + n, o = shuf([right, k + ' + ' + q + ' = ' + (k + q), k + ' × ' + (q + 1) + ' = ' + k * (q + 1)]);
+    inside: function () { var k = R(3, 9), q = R(3, 9), n = k * q, right = k + ' × ' + q + ' = ' + n, o = shuf([right, k + ' × ' + (q - 1) + ' = ' + k * (q - 1), k + ' × ' + (q + 1) + ' = ' + k * (q + 1)]);
       return { kind: 'pick', say: n + ' ÷ ' + k + '. Which times fact is inside?', show: '<div class="num" style="text-align:center">' + n + ' ÷ ' + k + '</div>', opts: o, right: o.indexOf(right), n: right, short: 'fact in ' + n + ' ÷ ' + k, why: right + '. So ' + n + ' ÷ ' + k + ' = <b>' + q + '</b>.' }; },
-    prove: function (k, q) { var n = k * q, find = [k + ' × ' + q + ' = ' + n, q + ' × ' + k + ' = ' + n], add = []; for (var i = 0; i < q; i++) add.push(k); find.push(add.join(' + ') + ' = ' + n);
+    prove: function (k, q) { var n = k * q, find = k === q ? [k + ' × ' + q + ' = ' + n] : [k + ' × ' + q + ' = ' + n, q + ' × ' + k + ' = ' + n], add = [];   /* k = q: the turned fact is the same card, so it is shown once */ for (var i = 0; i < q; i++) add.push(k); find.push(add.join(' + ') + ' = ' + n);
       var cards = shuf(find.concat([k + ' + ' + q + ' = ' + (k + q), n + ' − ' + k + ' = ' + (n - k), k + ' × ' + (q - 1) + ' = ' + k * (q - 1)]));
+      if (cards.some(function (c, i) { return cards.indexOf(c) !== i; })) throw new Error('div2 prove(): two cards the same');   /* maker check */
       return { kind: 'findall', cards: cards, find: find, say: 'Which facts prove ' + n + ' ÷ ' + k + ' = ' + q + '?', short: 'prove ' + n + ' ÷ ' + k, why: q + ' groups of ' + k + ' make ' + n + ': <b>' + find.join('; ') + '</b>.' }; }
   };
   var LEVELS = [

@@ -13,13 +13,16 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 - `v2/tests/half.js` passes (map, pv1 handoff, 3 placeholder steps). Review asked: BLEND-1 in LANES.md.
 
 ## Next (exact)
-1. Waits on review BLEND-1. While it waits (review gate): review the oldest unreviewed batch I did not build. Done: MATH-G4b (`docs/v2-gallery/reviews/math-g4b-blend.json`, notes in math.md). Next: the next batch in the queue with no reviewer.
-2. When games add levels: add the line to `HALF.map` (the test fails when a built lesson's rung is ready but unmapped).
+1. Waits on re-review BLEND-1-FIX (LANES). While it waits: review the next queue batch with no reviewer (not my own).
+2. When seat 1G adds Snowline's handoff: remove `back: false` for snowline in `games/half.js` (the test tells you).
+3. When games add levels: add the line to `HALF.map` (the test fails when a built lesson's rung is ready but unmapped).
+4. Possible later (not promised anywhere now): after a failed set B, open the lesson's teach screens again instead of Finish.
 
 ## Decided (and why)
 - Readiness comes only from `HALF.map` (the test checks each line against the game's bank), so the stage never loads a game's bank.
 - The family default (words → Snowline, grammar → The Switch Yard) is only a safety net; a lesson's own `game` wins.
-- g2-1, g2-2, g2-9 open The Case Files now (its levels match those skills exactly), though program.json still says Switch Yard "(level to come)" for them: a real game beats "Coming soon". 3L may set `game` in its data to change it.
+- Grammar follows program.json: g2-1 to g2-10 open The Switch Yard (seat 3G's port and its own HALF.map lines). The interim Case Files lines were removed once the Switch Yard arrived.
+- A game must hand back to count as ready (`back: false` otherwise); the safety exit is a backstop, not the way out.
 
 ## Lesson data: how a builder names the game
 In `PV.run({ ..., game: { game: 'snowline', skill: 'WS.G4.U03' } })` (makers pass `C.game`). `game: 'none'` when the lesson is the whole job. Ids: snowline, yard, sky-bridges, switch-yard, case, word-tower, harbour.

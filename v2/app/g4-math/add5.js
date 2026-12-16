@@ -83,7 +83,8 @@
       { kind: 'sign', a: 604215, b: 640125, n: '<', say: 'Tap the right sign.' },
       { kind: 'pad', n: 250000, max: 7, say: 'Round to the nearest ten thousand.', show: B('246,708'), why: 'The thousands digit is 6: round up. <b>250,000</b>.' },
       { kind: 'pad', n: 4700, max: 7, say: 'What is 10 × 470?', show: B('10 × 470 = <span style="color:#e0452b">?</span>'), why: 'Every digit moves one place left: <b>4,700</b>.' },
-      { kind: 'pad', n: 54, say: 'What is 9 × 6?', show: B('9 × 6 = <span style="color:#e0452b">?</span>'), why: '9 × 6 = <b>54</b>.' }
+      { kind: 'pad', n: 54, say: 'What is 9 × 6?', show: B('9 × 6 = <span style="color:#e0452b">?</span>'), why: '9 × 6 = <b>54</b>.' },
+      I.big()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);

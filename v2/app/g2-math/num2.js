@@ -20,10 +20,10 @@
   };
   var LEVELS = [
     { name: 'Level 1: rows', n: 4, gen: function (k) { return [I.rows, I.each, function () { return I.total(2, 3); }, I.rows][k](); } },
-    { name: 'Level 2: add the rows', n: 4, gen: function (k) { return [I.match, function () { return I.build(2); }, function () { return I.total(3, 4); }, I.match][k](); } },
+    { name: 'Level 2: add the rows', n: 4, gen: function (k) { return [I.match, function () { return I.build(2); }, function () { return I.total(3, 4); }, function () { return I.build(3); }][k](); } },
     { name: 'Level 3: bigger arrays', n: 4, gen: function (k) { return [function () { return I.build(3); }, function () { return I.total(4, 5); }, I.match, function () { return I.total(4, 5); }][k](); } }
   ];
-  var checkSet = function () { return [I.rows(), I.build(2), I.match(), I.total(3, 5), I.each(), I.total(2, 5)]; };
+  var checkSet = function () { return [I.rows(), I.build(2), I.build(3), I.total(3, 5), I.each(), I.total(2, 5)]; };
 
   var S = [];
   S.push({ id: 'hook', sec: 'warm', label: 'Rows of shtenders', run: function (sc) {

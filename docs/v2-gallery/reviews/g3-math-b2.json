@@ -1,0 +1,193 @@
+{
+ "batch": "MATH-G3 part 2 (div1, div2, est1, est2, word3)",
+ "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+ "date": "2026-12-16",
+ "how": "Read every line of the five lesson files; worked every generator for every value it can draw (div2 prove() and est2 reas() also by simulation: 200,000 draws); checked every pick option, findall card and why; MISTAKES.md line by line; played all five to Done at 1366 (all right) and 390 (with misses; a failed check gives set B), 0 fails; looked at 3 screens; audit.json read.",
+ "lessons": {
+  "g3-math/div1": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 3,
+    "appeal": 4
+   },
+   "overall": 4,
+   "verdict": "Ready for final review (lowest 3)",
+   "answers": "Checked: share() k x q dealt, bags() g in a bag, kind() sharing vs groups (the story names the boys or the box size: one right each), fact() and its times check, fair(N) for 12, 18, 24, 36: every fair card divides N, every unfair card is floor(N/k)+1 each (never fair), Who's right 15 / 3 = 5, oops 6-5-4 not equal, big2 18 among 3 = 6 each (fewer boys, bigger shares), mixed 56, 81, a divide fact, 91 - 29 = 62. No wrong answer.",
+   "missing": [
+    "big Bus 3 says 'every fair way to share 36' but shows 3 of the 5 fair ways (2, 3, 4, 6, 9 boys); the Done slip then says '3 fair ways' (fit 3)",
+    "kind() 'Sharing, or making groups?' is a plain 2-choice pick in practice and the check"
+   ],
+   "change": [
+    "fair(): say 'Tap the fair ways' (not 'every'), and the slip 'Fair ways found' (no count); or show every fair way",
+    "kind(): after the pick, he does it (deal or bag) so the choice has a result"
+   ],
+   "upgrade": [
+    "Bags drop onto the bus as he packs"
+   ]
+  },
+  "g3-math/div2": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 1,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 4,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 3,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 1,
+   "verdict": "Needs work (a wrong answer: 1)",
+   "answers": "Checked: up() counts up by k to n (rows = q), torn() k x ? = n, fact()/bare() with the times fact, inside(): only k x q = n holds the number (the other two are true facts that do not), prove(8, 4) in big2: 8 x 4, 4 x 8, 8 + 8 + 8 + 8 prove 32 / 8 = 4; decoys 8 + 4, 32 - 8, 8 x 3 do not; oops 36 / 9 = 4, mixed 72, 15 / 5 = 3, a divide fact, 500. WRONG: prove(k, q) in practice level 3 draws k 3-6 and q 3-4, so k = q happens (1 in 4: 3 and 3, 4 and 4). Then 'k x q = n' and 'q x k = n' are the SAME card twice; he must tap both identical cards, and a boy who taps one of them and the adding card is marked wrong.",
+   "missing": [
+    "prove(): two identical cards when k = q (a 1)",
+    "inside(): the right card is the only one that shows n, so he can answer by spotting the number (MISTAKES 7b)"
+   ],
+   "change": [
+    "prove(): draw q different from k (or drop the turned card when k = q); add a maker check: no two cards the same",
+    "inside(): make the decoys show n too (k x (q+1) = n is false; use 'k + ? = n' style cards that he must judge)",
+    "big: a 5th step (aim 5; now 4)"
+   ],
+   "upgrade": [
+    "The Seder table fills place by place"
+   ]
+  },
+  "g3-math/est1": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 5,
+    "together": 4,
+    "practice": 4,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work (mixed 2: no rounding in the mixed review)",
+   "answers": "Checked: ten() for every v (with ones 1-4, 6-9; the check's ten(R(11, 39)) and ten(R(61, 94)) can draw a tens number or a 5: the answer is still right, 20 -> 20, 25 -> 30), half() halfway rounds up, hund() the tens digit decides (350 is skipped), rounds(T) for 30, 50, 70, 80: every find card is T-5 to T+4, every decoy (T-6, T+5, T-8, T+7) rounds elsewhere, big 67 -> 70, 85 -> 90, 342 -> 300, Who's right 25 -> 30, oops 43 -> 40, mixed 280, 7, 49, 345. No wrong answer.",
+   "missing": [
+    "mixed review has no rounding item: today's skill is missing (MISTAKES 7)",
+    "the check's ten() can draw 25 or 75: its why ('5 from 20 and 5 from 30. 30') does not say the halfway rule",
+    "big: 4 steps (aim 5)"
+   ],
+   "change": [
+    "mixed: add one round-to-ten or round-to-hundred item",
+    "ten(): when v ends in 5, use the half() why ('Halfway rounds up')",
+    "big: a 4th class (a 3-digit number to the nearest ten)"
+   ],
+   "upgrade": [
+    "The can tower grows with each class report"
+   ]
+  },
+  "g3-math/est2": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 2,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 2,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work (practice, check and mixed 2)",
+   "answers": "Checked: slip() keeps every estimate 100-900 and skips numbers that end in 50/5; build(), pad(), one() estimates; hookb 296 + 412 = 1,008 too big; teach 47 + 38 about 90, 538 - 207 about 300, 312 + 489 = 801 reasonable; Who's right 90; oops 538 rounds to 500; mixed 342 -> 300, 240, 7, 54. No answer is false by the lesson's numbers, BUT reas() and again() have no rule for 'far': by simulation a 'Reasonable' answer can be up to 98 from the estimate and a 'Not reasonable' one as close as 102 (about 5% of each). The lesson only shows 801 vs 800; a boy cannot tell 98 off (close) from 102 off (far).",
+   "missing": [
+    "reas()/again() (practice level 3 and twice in the check): 'close' and 'far' overlap with no taught rule (NEVER BEND 1 risk)",
+    "mixed review has no estimating item (342 -> 300 is est1's skill): today's skill is missing (MISTAKES 7)",
+    "big: 4 steps (aim 5)"
+   ],
+   "change": [
+    "reas()/again(): make wrong answers at least 300 from the estimate and right ones the exact sum, and teach the rule in teach3 ('More than 100 away? Count again.')",
+    "mixed: add one 'about how much' item",
+    "big: a 4th slip with take away"
+   ],
+   "upgrade": [
+    "Slips stamp OK or COUNT AGAIN in the case file"
+   ]
+  },
+  "g3-math/word3": {
+   "reviewer": "independent (seat 2G2 reviewing while its game waits, session_01RmCu9rb9hRMJGVfU21fVTS; built none of these lessons)",
+   "date": "2026-12-16",
+   "kind": "lesson",
+   "scores": {
+    "skill": 4,
+    "hook": 4,
+    "review": 4,
+    "teach": 4,
+    "together": 4,
+    "practice": 3,
+    "big": 4,
+    "mistakes": 4,
+    "mixed": 2,
+    "check": 4,
+    "walkaway": 4,
+    "pictures": 4,
+    "words": 4,
+    "fit": 4,
+    "appeal": 4
+   },
+   "overall": 2,
+   "verdict": "Needs work (mixed 2: no two-step story in the mixed review)",
+   "answers": "Checked: chairs a x b + c, juice a x b - c (c < a x b always), cookies, shelves (a + b) / k with a = kq - b > 0, stickers, pages p - w x d > 0; stepq(): the right step 1 differs from both wrong ones for every story; Who's right 15 + 3 = 18, 18 / 3 = 6; big 4 x 6 + 3 = 27, 5 x 4 - 6 = 14, (23 + 5) / 4 = 7, pages 40 - 30 = 10; oops step 1 skipped; mixed 46 -> 50, 280, 9, 72. No wrong answer.",
+   "missing": [
+    "mixed review has no two-step story: today's skill is missing (MISTAKES 7)",
+    "every story names its sign with one word ('rows' times, 'more' plus, 'gives away' and 'eat' take away, 'share' divide), and the hints say so: he can do step 2 by spotting a word (MISTAKES 7b)"
+   ],
+   "change": [
+    "mixed: add one two-step story",
+    "add stories where the clue word misleads (e.g. 'He had some packs. He got 3 more packs of 6' or 'How many more does he need?')"
+   ],
+   "upgrade": [
+    "The siyum table fills with each job done"
+   ]
+  }
+ }
+}

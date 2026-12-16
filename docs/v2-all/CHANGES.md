@@ -50,3 +50,8 @@ Every change to `v2/app/stage/` (the lesson core) or the one look and button kit
 ## 2026-12-16 REV3 (session_0185JPkwjujQZgcuURgNaXNs): MATH-G4 passed review
 - Grade 4 place value (g4-math pv5a read and write to a million, pv5b each place is 10 times, pv5c compare and order) passed independent review: no wrong answers, no score below 3.
 - Each meets every rule except the aim of a 5-step big moment; the builder's next 3 changes are on `docs/v2-all/pieces/math.md`.
+- BLEND-1 fixes (REV3's review, 2026-12-16): a game that never posts 'half-done' is never "ready" (`HALF.games.<id>.back: false`; Snowline until seat 1G adds its handoff), so no lesson can trap him; the game overlay has a safety exit ("Back to the lesson" after 20 s unloaded or 6 minutes of play). Grammar g2-1 to g2-10 open The Switch Yard on their rung (seat 3G made the same change at the same time; its lines kept); the interim Case Files lines are gone. `v2/tests/half.js` checks every mapped game hands back, every game bank (not only mapped ones), plays the Switch Yard door and the safety exit.
+
+## 2026-12-16 3G (session_019CjfB4qjrsoymqPqk8UCLH): The Switch Yard 2.0 plays; grammar lessons hand off to it
+- `v2/app/games/switch-yard/` is 1.0's Switch Yard (never merged to main; from `claude/work-game-G-E3-1`) on 2.0's stage: its 22 lines word for word plus a line for each Level 2 grammar lesson. Waits on review SW-1.
+- Shared `games/half.js`: grammar/g2-1 to g2-10 now open their Switch Yard line (g2-1, g2-2, g2-9 moved from The Case Files to their exact lines). `program.json` names each line; `mk.py` re-run. `v2/tests/half.js` passes.

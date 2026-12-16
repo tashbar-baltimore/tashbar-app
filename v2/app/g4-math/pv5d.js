@@ -87,7 +87,8 @@
       { kind: 'rank', nums: [70450, 70045, 74050, 70540], say: 'Tap from <em>smallest</em> to <em>biggest</em>.', why: 'In order: <b>70,045 &lt; 70,450 &lt; 70,540 &lt; 74,050</b>.' },
       { kind: 'pad', n: 860, max: 7, say: 'What is 8,600 ÷ 10?', show: B('8,600 ÷ 10 = <span style="color:#e0452b">?</span>'), why: 'Every digit moves one place right: <b>860</b>.' },
       { kind: 'col', op: '-', a: 7312, b: 2847, n: 4465, say: 'Subtract in columns.', why: '7,312 − 2,847 = <b>4,465</b>.' },
-      { kind: 'pad', n: 72, say: 'What is 8 × 9?', show: B('8 × 9 = <span style="color:#e0452b">?</span>'), why: '8 × 9 = <b>72</b>.' }
+      { kind: 'pad', n: 72, say: 'What is 8 × 9?', show: B('8 × 9 = <span style="color:#e0452b">?</span>'), why: '8 × 9 = <b>72</b>.' },
+      I.pad()   /* today's skill in the mixed review (MISTAKES 7) */
     ]);
   } });
   G4.checkScreen(S, checkSet, box);
