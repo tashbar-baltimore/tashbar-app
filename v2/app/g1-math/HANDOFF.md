@@ -20,17 +20,23 @@ Session: session_01RmCu9o2AUsN3KcDJWCEzwr, took 2L0 2026-12-16 (PROMPT-V4; was R
 5. `g1-math/tens2` Tens and ones (MATH.PV.L02.01). Zeidy's figs; work mat trays + ones; one order starts with 12 loose figs (trade).
 All five: Done at 1366 (3 stars) and 390 with misses (0 fails); audit: every rule but the independent review; MISTAKES walked (new 3f: check's first item never the kind the mixed review ends with).
 
-## Batch L1-MATH-B (5 lessons): in the review queue, 2026-12-16
+## Batch L1-MATH-B (5 lessons): PASSED review 2026-12-16 (BLEND g1-math-b-blend.json, then 2L re-review g1-math-b-fix-2l.json; CHANGES lines written)
 6. `g1-math/tens3` Fill in the tens and ones (MATH.PV.L02.01). Abba's bakery rolls (g1-hop art). New stage kind `tno` (pv.js + pv.css `.tno/.tnb/.tnk`, robot line in g2-math-pv.js): ___ tens ___ ones boxes. Done at 1366 and 390, 0 fails.
 7. `g1-math/tens4` Tens plus ones, 47 = 40 + 7 (MATH.PV.L02.01). Zeidy's garden (g1-ding art). The `stretch` kind with new `it.under: 100` (no hundreds tiles); the robot's wrong slip now uses the first digit that is there. Done at 1366 and 390, 0 fails.
 8. `g1-math/addt` Add tens and ones: 30 + 6, 30 + 20, 34 + 20, 34 + 5 (MATH.OPS.L02.10). Snow day; `G1M.plus` draws two groups with +. Big: a snowball count in a chain. Done at 1366 and 390, 0 fails.
 9. `g1-math/dbl` Doubles and doubles + 1 (MATH.OPS.L02.04, Sky Bridges doubles; half.js line). Toy ship (g1-ship art). Done at 1366 and 390, 0 fails.
 10. `g1-math/pv1` What a digit is worth (the underlined digit; MATH.PV.L02.01). Bedtime page hunt (g1-reads art). Done at 1366 and 390, 0 fails. (The `digits` kind prints 'tens'/'ones' under the digits: a look cue for Level 1, so pv1 uses picks.)
 
+## Batch L1-MATH-C (3 lessons): in the review queue, 2026-12-16
+11. `g1-math/cback` Count back 1, 2 or 3 (MATH.OPS.L02.03, Sky Bridges C1; half.js line). Hop hops back on the bakery floor tiles (g1-cake art). New stage kind `nline` (pv.js + pv.css `.nl/.nlb`, robot line): an 11-number line, he taps each tile Hop lands on; tapping the start again is the taught mistake.
+12. `g1-math/clock` Tell time to the hour and half hour (MATH.MEAS.L02.02; book 1.4 "Clocks" from its title). Shmuli's loose-tooth morning (g1-tooth art). `tread` takes `it.mins` ([0, 30]) and `tset` takes `it.step` (30) and `noRing`. No game practices time (waits on 2G).
+13. `g1-math/ten` Make a ten to add (MATH.OPS.L02.05, Sky Bridges; half.js line). Abba's roll boxes of 10 (g1-cake art). Taught mistake: after the 10, add only the rest.
+After C: Level 1 has every book 1.2 skill. Books 1.3/1.4 wait on smaller copies. Next possible Level 1 lessons from the Grade 2 practice-book order (sources/math-workbooks.md) that are Level 1 skills: missing numbers (MATH.OPS.L02.06, Sky Bridges), add three numbers (L02.07), compare two-digit numbers (>, <, =). Or Level K from the 10-20 book order (extend `k-numbers`, never rebuild).
+
 ## Exact next step
-L1-MATH-A passed (1L0 re-review, g1-math-a-fix-1l0.json; CHANGES.md lines written). L1-MATH-B is in the review queue (2026-12-16).
-1. While B waits: review any open batch in the queue that is not mine; else start L1-MATH-C with the next Level 1 lesson in program.json Math grade "1": "Count back 1, 2 or 3" (MATH.OPS.L02.03, Sky Bridges C1, half.js line), then the book 1.3/1.4 skills listed there.
-2. When B's review is back: fix every note, ask for a re-review (scores, MISTAKES 31), and when it passes add two lines to CHANGES.md.
+L1-MATH-A and L1-MATH-B passed. L1-MATH-C is in the review queue (2026-12-16).
+1. While C waits: review any open batch in the queue that is not mine; else build L1-MATH-D: missing numbers (8 + ? = 13; MATH.OPS.L02.06, Sky Bridges), add three numbers (L02.07), compare two-digit numbers.
+2. When C's review is back: fix every note, ask for a re-review (scores, MISTAKES 31), and when it passes add two lines to CHANGES.md.
 
 ## How to run the checks
 `G2SHOTS=<dir> STDAUDIT=<file> G2ONLY=g1-math/add1 node docs/v2-gallery/reviews/tools/rev3-runner.js v2/tests/g2-math-pv.js`; `node v2/tests/half.js`; `python3 docs/v2-all/program/audit.py <STDAUDIT file>`; `python3 docs/v2-all/program/mk.py`.
