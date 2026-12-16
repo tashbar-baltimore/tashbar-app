@@ -1,4 +1,4 @@
-# Picture order WS-KIT-1: the Word Study world kit (to the HoS's image account; status: 38 of 39 RECEIVED and DONE 2026-12-16; #15 RE-ORDERED)
+# Picture order WS-KIT-1: the Word Study world kit (to the HoS's image account; status: ALL 39 RECEIVED and DONE 2026-12-16 (#15 redone dairy-only and in use in Unit 15))
 
 HoS 2026-12-16: "Yes, you can definitely order the art." For 2.0 Word Study (spelling), Grades 2-5 (`v2/app/g2-words/`, `g4-words/`, `g5-words/`, unit maker `ws-unit.js`). The independent review (`docs/v2-gallery/reviews/g2-words.json`) scored pictures 2 in every unit: opening pictures that do not match the story (stars for a mice note, a donkey for a mule, a tree for a skunk) and no picture in the middle of the screens. This kit is ordered once and used by every Word Study unit (LESSON-STAGE.md, "Art is built once and reused").
 
