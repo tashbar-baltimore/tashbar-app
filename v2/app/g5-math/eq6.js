@@ -100,11 +100,11 @@
   S.push({ id: 'practice', sec: 'practice', label: 'Practice', run: function (sc) { PV.ladder(sc, LEVELS, PV.go); } });
   /* five savings jars: pick the equation, find n, put n back. Each jar is a different shape or a twist. */
   var JARS = [
-    { story: 'Jar 1: Mendy had some coins. He put in 37. Now there are 92.', top: 92, parts: ['n', 37], eq: 'n + 37 = 92', wrong: ['n − 37 = 92', '37 − n = 92'], op: '−', A: 92, Bv: 37, n: 55, back: '55 + 37', bv: 92 },
-    { story: 'Jar 2: 6 brothers fill one jar each. All the jars hold 84 coins. Each holds the same.', top: 84, parts: rep('n', 6), eq: '6 × n = 84', wrong: ['n + 6 = 84', 'n × 84 = 6'], op: '÷', A: 84, Bv: 6, n: 14, back: '6 × 14', bv: 84 },
-    { story: 'Jar 3: Shimmy had n coins. He gave 45 to tzedakah. 38 were left.', top: 'n', parts: [45, 38], eq: 'n − 45 = 38', wrong: ['45 − n = 38', 'n + 38 = 45'], op: '+', A: 45, Bv: 38, n: 83, back: '83 − 45', bv: 38 },
-    { story: 'Jar 4: Avi saves the same each week. In 9 weeks he has 216 coins.', top: 216, parts: rep('n', 9), eq: '9 × n = 216', wrong: ['n + 9 = 216', 'n − 9 = 216'], op: '÷', A: 216, Bv: 9, n: 24, back: '9 × 24', bv: 216 },
-    { story: 'Jar 5: Yossi had 150 coins. He spent some on a sefer. 64 are left.', top: 150, parts: ['n', 64], eq: '150 − n = 64', wrong: ['n − 150 = 64', '64 − n = 150'], op: '−', A: 150, Bv: 64, n: 86, back: '150 − 86', bv: 64 }
+    { story: 'Mendy had some coins. He put in 37. Now there are 92.', top: 92, parts: ['n', 37], eq: 'n + 37 = 92', wrong: ['n − 37 = 92', '37 − n = 92'], op: '−', A: 92, Bv: 37, n: 55, back: '55 + 37', bv: 92 },
+    { story: '6 brothers fill one jar each. All the jars hold 84 coins. Each holds the same.', top: 84, parts: rep('n', 6), eq: '6 × n = 84', wrong: ['n + 6 = 84', 'n × 84 = 6'], op: '÷', A: 84, Bv: 6, n: 14, back: '6 × 14', bv: 84 },
+    { story: 'Shimmy had n coins. He gave 45 to tzedakah. 38 were left.', top: 'n', parts: [45, 38], eq: 'n − 45 = 38', wrong: ['45 − n = 38', 'n + 38 = 45'], op: '+', A: 45, Bv: 38, n: 83, back: '83 − 45', bv: 38 },
+    { story: 'Avi saves the same each week. In 9 weeks he has 216 coins.', top: 216, parts: rep('n', 9), eq: '9 × n = 216', wrong: ['n + 9 = 216', 'n − 9 = 216'], op: '÷', A: 216, Bv: 9, n: 24, back: '9 × 24', bv: 216 },
+    { story: 'Yossi had 150 coins. He spent some on a sefer. 64 are left.', top: 150, parts: ['n', 64], eq: '150 − n = 64', wrong: ['n − 150 = 64', '64 − n = 150'], op: '−', A: 150, Bv: 64, n: 86, back: '150 − 86', bv: 64 }
   ], ji = 0, jst = 0;
   S.push({ id: 'big', sec: 'build', label: 'Savings jars', run: function bigRun(sc) {
     var j = JARS[ji], story = '<div class="tstory">' + j.story + '</div>', hd = G4.bigHead(PIC.scene, PIC.alt, 'Five savings jars.'); window.__big = { ask: true }; STAGE.item();

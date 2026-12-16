@@ -1590,8 +1590,9 @@
      },
      {
       "skill": "Write and read expressions",
-      "lesson": "",
+      "lesson": "g5-math/expr6",
       "plan": "/g5-math/expr6.html",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G7)",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "code": "MATH.OPS.L06.07",
       "game": "The Builders' Yard (level to come)",
@@ -1599,12 +1600,13 @@
      },
      {
       "skill": "Letters for unknowns (bar model to equation)",
-      "lesson": "",
       "source": "2.0 math ladder (her research paper decisions) (no Grade 5 book: built between her Grade 4 and 6 books)",
       "family": "2. Place value and facts",
       "code": "MATH.OPS.L06.08",
       "game": "The Builders' Yard (level to come)",
-      "plan": "/g5-math/word6.html"
+      "plan": "/g5-math/eq6.html",
+      "lesson": "g5-math/eq6",
+      "status": "draft: plays to Done at both sizes; review next (MATH-G7)"
      },
      {
       "skill": "Add and subtract unlike fractions",
