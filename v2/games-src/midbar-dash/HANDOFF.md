@@ -37,6 +37,8 @@ PLAY SCRIPT: drive the game inside the host page (/games/midbar-dash/), not play
 
 DECIDED: start from the 3D version (the HoS: "a different world"), not the 2D one; src/ unchanged on day one so the jump to 2.0 is clean; the kit comes from src/UiKit.html at build time.
 
-OPEN: Order 9 SENT 2026-12-16 from the 01@ mailbox; when the pictures arrive, add them (order file says where each goes). No Hebrew sound (the rebbe's recordings are not in; HOS QUESTION in the card); 2.0 has no game server, so answers are judged in the frame (preview only).
+DECIDED (HoS 2026-12-16): the rebbe's Hebrew recordings come "one day, but not anytime soon. So leave it empty for now." Do not ask again.
+
+OPEN: Order 9 SENT 2026-12-16 from the 01@ mailbox; when the pictures arrive, add them (order file says where each goes). No Hebrew sound (by the HoS's decision, for now); 2.0 has no game server, so answers are judged in the frame (preview only).
 
 CHECKS: npm install --ignore-scripts here once; node v2/games-src/midbar-dash/build.js; V2_OUT=<dir> node v2/build.js; play with window.MD3 hooks (card, "How to build and check").
