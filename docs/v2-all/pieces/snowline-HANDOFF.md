@@ -46,3 +46,5 @@ Owner: https://claude.ai/code/session_01JPKZXHA4JbUQbAHYejfM1E · claim `claude/
 
 ## Re-review SNOW-2-FIX2 (REV3, 2026-12-16): fixes pass
 `docs/v2-gallery/reviews/snowline-rev3.json`: look 3, correctness 5, excitement 4, fun 4, feel 4. Every point seen working at 1366 and 390. Next: (1) apply the painted-slope patch when SNOW2-PICS-2 arrives; (2) on a phone, move the 'Big air!' banner off the gates; (3) start the boy and the sled side by side in the race bar. G6 not re-run on this build.
+
+**From seat 1L2 (2026-12-16, WS-G45-FIX):** the Level 4/5 Word Study units changed (reviewer 1L0): g5 ws14 'cripple' is now 'ripple' (a hurtful word on a card, MISTAKES 38), g4 ws19 'wound' is now 'sound' in the ou pile, g5 ws7 'zeroes' is now 'heroes', and several units now sort by meaning (g4 ws6, ws10, ws15, ws17) or hide the ending (g5 ws9). `ws-bank.js` still has 'cripple'; please rerun `mk-ws.js` and check the sort levels that read these groups.

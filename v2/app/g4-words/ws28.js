@@ -23,7 +23,7 @@ CLUE: { infrequent: 'not often', interstate: 'a highway between states', unchang
 RHY: [ ['blind', ['unkind', 'behind'], ['blend', 'action']], ['badly', ['sadly', 'madly'], ['bodily', 'interview']], ['fraction', ['action', 'traction'], ['fiction', 'kindly']], ['state', ['interstate', 'late'], ['stake', 'sadly']], ['blindly', ['kindly', 'unkindly'], ['blandly', 'happily']] ],
 warm: [ ['route', 'The bus takes a long route.'], ['flour', 'We bake with flour.'] ],
 review: [ ['carefully', 'Carry it carefully.'], ['incorrect', 'That answer is incorrect.'] ],
-heart: [ ['beautiful', 'What a beautiful day!'], ['different', 'We have different books.'], ['favorite', 'Shabbos is my favorite day.'] ],
+heart: [ ['beautiful', 'What a beautiful day!'], ['enough', 'We have enough chairs.'], ['favorite', 'Shabbos is my favorite day.'] ],
 sortSay: 'Sort by the parts added.', sortHint: 'Find the base word. What was added?',
 hook: { label: 'Road trip', title: 'We drove on the <em>interstate</em>.', pic: '/pics/ss-hist-license-plates-highway.webp', alt: 'From the back seat of a car on a highway, a boy points ahead while his father drives',
  lines: ['We sang <b>happily</b> the whole way.', 'inter + state. happy → happily.', 'A part before, or a part after!'] },

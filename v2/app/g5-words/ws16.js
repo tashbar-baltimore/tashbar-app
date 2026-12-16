@@ -26,7 +26,7 @@ RHY: [ ['angle', ['tangle', 'dangle'], ['handle', 'barrel']], ['frighten', ['bri
 warm: [ ['scissors', 'Cut it with scissors.'], ['pillar', 'A tall pillar holds the roof.'] ],
 review: [ ['governor', 'The governor leads the state.'], ['dungeon', 'The prisoner sat in a dark dungeon.'] ],
 heart: [ ['salmon', 'We ate salmon for supper.'], ['often', 'We often go to the park.'] ],
-sortSay: 'Sort by how the ending is spelled.', sortHint: 'Look at the last two or three letters.',
+sortSay: 'Sort by how the ending is spelled.', sortHint: 'Tap 🔊 to hear the ending.',
 hook: { label: 'The mountains', title: 'We climbed a <em>mountain</em>.', pic: '/pics/blue-ridge-mountains.webp', alt: 'Rows of tree-covered mountains, one behind another, under a cloudy sky',
  lines: ['moun · tain. Say the end: /tun/.', 'You hear /un/, but it is spelled <b>ain</b>!', 'Soft endings hide their spelling. Look and learn.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">We climbed to the top of the ___.</p>', opts: ['mountin', 'mountain'], right: 1, n: 'ain',

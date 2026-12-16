@@ -76,7 +76,7 @@
     heron: '/pics/ws-w-heron.webp', mountain: '/pics/ws-w-mountain.webp', sandal: '/pics/ws-w-sandal.webp', barrel: '/pics/ws-w-barrel.webp', pretzel: '/pics/ws-w-pretzel.webp', nozzle: '/pics/ws-w-nozzle.webp'   /* G5 U16 */
   };
   if (!document.getElementById('wspic-css')) { var st = document.createElement('style'); st.id = 'wspic-css';
-    st.textContent = '.wsspk{display:inline-block;font-size:.85em;padding:2px 5px;border-radius:8px;background:#fff3d6;cursor:pointer}.wscue{font-size:.7em;font-weight:600;color:#6b5a3a}.wsgap{display:inline-block;min-width:.9em;margin:0 1px;border-bottom:3px solid #e0452b;color:#e0452b;font-weight:900;text-align:center}.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
+    st.textContent = '*:has(>.wsspk){position:relative;overflow:visible}.wsspk{position:absolute;top:-10px;right:-10px;font-size:15px;line-height:1;padding:5px;border-radius:50%;background:#fff3d6;border:2px solid #d9c49a;cursor:pointer;z-index:2}.wscue{font-size:.7em;font-weight:600;color:#6b5a3a}.wsgap{display:inline-block;min-width:.9em;margin:0 1px;border-bottom:3px solid #e0452b;color:#e0452b;font-weight:900;text-align:center}.wspic{text-align:center;margin:2px 0 6px}.wspic img{max-height:210px;max-width:60%;object-fit:contain;border-radius:14px;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}@media(max-width:600px){.wspic img{max-height:130px;max-width:70%}}';
     document.head.appendChild(st); }
   /* a blanked card says its word when tapped (the sort still picks it up) */
   document.addEventListener('click', function (e) { var s = e.target && e.target.closest && e.target.closest('[data-wssay]'); if (s) { e.stopPropagation(); e.preventDefault(); if (window.STAGE) STAGE.speak(s.getAttribute('data-wssay')); } }, true);
@@ -123,7 +123,7 @@
     /* a word a boy could say two ways gets a short cue on its card: cfg.cue { lead: 'the metal' } (MISTAKES 3b) */
     var CUE = C.cue || {}, cueOf = function (w) { return CUE[w] ? ' <small class="wscue">(' + CUE[w] + ')</small>' : ''; };
     var cardOf = function (w) { var g = G[gOf(w)]; if (!g || !g.blank) return w + cueOf(w);
-      var re = new RegExp(g.blank), m = re.exec(w); return '<span class="wsc">' + (TOEND ? w.slice(0, m.index) + GAP : w.replace(re, GAP)) + '</span> <span class="wsspk" role="button" aria-label="Hear it" data-wssay="' + w + '">🔊</span>' + cueOf(w); };
+      var re = new RegExp(g.blank), m = re.exec(w); return '<span class="wsc">' + (TOEND ? w.slice(0, m.index) + GAP : w.replace(re, GAP)) + '</span><span class="wsspk" role="button" aria-label="Hear it" data-wssay="' + w + '">🔊</span>' + cueOf(w); };
     var tapHear = BLANKED ? '<p class="spsent">Tap 🔊 to hear a word.</p>' : '';
     var sortItem = function (n, say) {
       var per = Math.ceil(n / G.length), ws = [];

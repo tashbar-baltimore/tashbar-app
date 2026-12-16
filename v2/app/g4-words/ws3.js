@@ -20,7 +20,7 @@ RHY: [ ['beef', ['reef', 'leaf'], ['ref', 'key']], ['deep', ['sleep', 'keep'], [
 warm: [ ['eight', 'Chanukah has eight nights.'], ['tray', 'Put it on the tray.'] ],
 review: [ ['drain', 'The water went down the drain.'], ['build', 'Let’s build a sukkah.'] ],
 heart: [ ['people', 'Many people came.'], ['police', 'The police helped us.'], ['ski', 'Can you ski?'] ],
-sortSay: 'Sort by the long e spelling.', sortHint: 'Look for ee, ea, e_e, e, or ey.',
+sortSay: 'Sort by the long e spelling.', sortHint: 'Tap 🔊. ee, ea, e_e or ey?',
 hook: { label: 'Sweet honey', title: 'Bees make sweet <em>honey</em>.', pic: '/pics/bees-on-flower-pollen.webp', alt: 'Two honey bees on a white flower',
  lines: ['They fly in the <b>evening</b> sun.', 'They <b>sleep</b> in the hive.', 'honey, evening, sleep: all say long e!'] },
 hookb: { kind: 'pick', say: 'Which word ends with long e?', show: '<p class="spsent">Long e says its name: e, like <b>bee</b>.</p>', opts: ['honey', 'hen'], right: 0, n: 'honey',

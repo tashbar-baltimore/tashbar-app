@@ -26,7 +26,7 @@ CLUE: { skimmed: 'read quickly', regretted: 'felt sorry about', forbidding: 'not
 RHY: [ ['logging', ['jogging', 'clogging'], ['lagging', 'easing']], ['slipping', ['dripping', 'tripping'], ['sleeping', 'renewing']], ['spied', ['applied', 'relied'], ['spade', 'gnarled']], ['pleasing', ['easing', 'teasing'], ['pressing', 'skimmed']], ['preferred', ['referred', 'stirred'], ['prepared', 'envied']] ],
 warm: [ ['potatoes', 'We peeled potatoes.'], ['countries', 'Many countries came.'] ],
 review: [ ['diaries', 'We write in our diaries.'], ['adoring', 'The adoring crowd cheered.'] ],
-heart: [ ['opened', 'I opened the door.'], ['visited', 'We visited Bubby.'], ['traveled', 'We traveled far.'] ],
+heart: [ ['answer', 'I know the answer.'], ['island', 'We sailed to an island.'], ['ocean', 'The ocean is deep.'] ],
 sortSay: 'Sort by how the base word changed.', sortHint: 'Find the base word. What changed?',
 hook: { label: 'The tap', title: 'Water was <em>dripping</em> from the tap.', pic: '/pics/dripping-tap.webp', alt: 'A tap with drops of water falling from it',
  lines: ['Abba <b>applied</b> a new washer. Then it stopped!', 'drip → dripping. apply → applied.', 'Each base word changed in its own way.'] },

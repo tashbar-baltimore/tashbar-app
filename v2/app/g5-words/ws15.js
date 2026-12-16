@@ -11,9 +11,10 @@ say: { gentler: 'gen · tler (ends with er)', founder: 'foun · der (ends with e
 groups: [
  { blank: 'er$', bin: 'ends with er', tap: 'er at the end', tapSay: 'Tap words that end in er.', words: ['gentler', 'founder', 'danger', 'saucer', 'crater', 'peddler', 'shatter', 'fonder'] },
  { blank: 'or$', bin: 'ends with or', tap: 'or at the end', tapSay: 'Tap words that end in or.', words: ['director', 'labor', 'error', 'splendor', 'professor', 'governor', 'vapor', 'equator'] },
- { blank: 'ar$', bin: 'ends with ar', tap: 'ar at the end', tapSay: 'Tap words that end in ar.', words: ['pillar', 'calendar'] }
+ { blank: 'ar$', bin: 'ends with ar', tap: 'ar at the end', tapSay: 'Tap words that end in ar.', words: ['pillar', 'calendar', 'cellar', 'collar', 'dollar'] }
 ],
 SENT: {
+ cellar: 'We keep jars in the ___.', collar: 'Fix the ___ of your shirt.', dollar: 'The pen costs one ___.',
  gentler: 'Be ___ with the baby.', founder: 'He was the ___ of our yeshiva.', danger: 'A red flag means ___.', saucer: 'Put the cup on a ___.', crater: 'The moon has a deep ___.', peddler: 'The ___ sold pots from his cart.', shatter: 'Glass can ___ if you drop it.', fonder: 'He grew ___ of his new school.',
  director: 'The camp ___ blew the whistle.', labor: 'Building the sukkah took hours of ___.', error: 'Find the ___ and fix it.', splendor: 'The palace shone with ___.', professor: 'The ___ taught at the college.', governor: 'The ___ leads the state.', vapor: 'Steam is water ___.', equator: 'It is hot near the ___.',
  pillar: 'A tall ___ holds up the roof.', calendar: 'Check the ___ for the date.', margin: 'Write your name in the ___.', perform: 'The boys will ___ a play.', scissors: 'Cut the paper with ___.'
@@ -22,8 +23,8 @@ CLUE: { labor: 'hard work', splendor: 'great beauty that shines', vapor: 'water 
 RHY: [ ['danger', ['ranger', 'stranger'], ['dinner', 'pillar']], ['shatter', ['matter', 'batter'], ['shutter', 'vapor']], ['labor', ['neighbor', 'saber'], ['ladder', 'margin']], ['crater', ['later', 'waiter'], ['crate', 'error']] ],
 warm: [ ['journal', 'I write in my journal.'], ['legal', 'Is it legal to fish here?'] ],
 review: [ ['terrible', 'The storm was terrible.'], ['remainder', 'Eat the remainder tomorrow.'] ],
-heart: [ ['refrigerator', 'Put the milk in the refrigerator.'], ['margin', 'Write your name in the margin.'] ],
-sortSay: 'Sort by how /er/ is spelled.', sortHint: 'Look at the end: er, or, ar?',
+heart: [ ['refrigerator', 'Put the milk in the refrigerator.'], ['ocean', 'The ocean is deep.'] ],
+sortSay: 'Sort by how /er/ is spelled.', sortHint: 'Tap 🔊 to hear it. Which ending: er, or, ar?',
 hook: { label: 'The moon', title: 'Look at each <em>crater</em> on the moon.', pic: '/pics/full-moon.jpg', alt: 'The full moon, with its dark and light patches',
  lines: ['cra · ter: the last part says /er/.', 'But /er/ can be <b>er</b>, <b>or</b> or <b>ar</b>.', 'equator ends with or. pillar ends with ar.'] },
 hookb: { kind: 'pick', say: 'Which word is spelled right?', show: '<p class="spsent">The moon has a deep ___.</p>', opts: ['crator', 'crater'], right: 1, n: 'er',

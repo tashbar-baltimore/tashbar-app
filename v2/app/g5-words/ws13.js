@@ -22,7 +22,7 @@ CLUE: { flawless: 'perfect, with no mistakes', appoint: 'to choose someone for a
 RHY: [ ['laughter', ['after', 'rafter'], ['later', 'lawyer']], ['appoint', ['joint', 'point'], ['paint', 'faucet']], ['applause', ['pause', 'cause'], ['apples', 'caution']], ['doubting', ['shouting', 'pouting'], ['dotting', 'coastal']] ],
 warm: [ ['poet', 'The poet wrote a song.'], ['radio', 'Tatty heard it on the radio.'] ],
 review: [ ['fuel', 'The truck needs more fuel.'], ['nowadays', 'Nowadays we send emails.'] ],
-heart: [ ['distraught', 'He was distraught when he lost it.'], ['taught', 'Rebbi taught us a new song.'], ['cough', 'Cover your mouth when you cough.'] ],
+heart: [ ['laugh', 'We laugh at the funny story.'], ['ocean', 'The ocean is deep.'], ['cough', 'Cover your mouth when you cough.'] ],
 sortSay: 'Sort by the vowel team.', sortHint: 'Find the team. augh and ough differ!',
 hook: { label: 'Footprints', title: 'Who left these <em>footprints</em>?', pic: '/pics/animal-prints-in-concrete.webp', alt: 'Small animal footprints pressed into a concrete sidewalk',
  lines: ['foot · print. Clap it: two parts.', 'foot has the team <b>oo</b>.', 'A team usually stays in one part.'] },
