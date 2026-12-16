@@ -1,0 +1,294 @@
+/* v2/app/g2-words/ws15.js: Grade 2 Word Study, Unit 15 (Long u teams).
+   SOURCE: Mrs. Khaver's Grade 2 spelling book, Unit 15: her word list, review and heart words, word sort, rhymes, meanings, sentences, proofread paragraph and spelling test.
+   Changes from the book: boys' names, Ima and Abba; "pew" is replaced by "mew" (no church words). Builds on: Unit 7: long u with a silent e. Engine: ws-unit.js. Code: WS.G2.U15. */
+WSU({
+"id": "g2-ws15",
+"skill": "I can spell long u with u_e, u, ew and ue.",
+"groups": [
+{
+"bin": "u_e (as in fuse)",
+"tap": "u_e",
+"words": [
+"cute",
+"cube",
+"fumes"
+]
+},
+{
+"bin": "u (as in music)",
+"tap": "u alone",
+"words": [
+"music",
+"unit",
+"menu"
+]
+},
+{
+"bin": "ew or ue",
+"tap": "ew or ue",
+"words": [
+"few",
+"mew",
+"fuel",
+"cues"
+]
+}
+],
+"SENT": {
+"music": "What ___ do you like?",
+"fuel": "Gas is one kind of ___.",
+"unit": "I liked the science ___ on animals.",
+"menu": "The ___ lists many foods.",
+"few": "I have a ___ pennies.",
+"cute": "The kitten is ___.",
+"cube": "A box is shaped like a ___.",
+"fumes": "The car makes ___.",
+"mew": "The kitten gave a little ___.",
+"cues": "The rebbe gave us ___ to start."
+},
+"CLUE": {
+"few": "a small number of things",
+"fumes": "gases or smoke",
+"cute": "adorable",
+"cues": "signals to start",
+"cube": "a solid shape like a box"
+},
+"RHY": [
+[
+"mute",
+[
+"cute",
+"flute"
+],
+[
+"cube",
+"few"
+]
+],
+[
+"tube",
+[
+"cube"
+],
+[
+"cute",
+"fuel",
+"few"
+]
+],
+[
+"new",
+[
+"few",
+"mew"
+],
+[
+"menu",
+"unit"
+]
+],
+[
+"blues",
+[
+"cues",
+"clues"
+],
+[
+"fumes",
+"music"
+]
+],
+[
+"plumes",
+[
+"fumes",
+"blooms"
+],
+[
+"cues",
+"cube"
+]
+]
+],
+"warm": [["leaf", "A leaf fell."], ["keys", "Where are my keys?"]],
+"review": [
+[
+"pony",
+"I rode a pony."
+],
+[
+"queen",
+"Esther was the queen."
+]
+],
+"heart": [
+[
+"began",
+"We began to read."
+],
+[
+"come",
+"Come with me."
+],
+[
+"give",
+"Give me a hand."
+]
+],
+"sortSay": "Sort by how long u is spelled.",
+"sortHint": "Silent e, u alone, or ew and ue?",
+"hook": {
+"label": "The canteen",
+"title": "What's on the <em>menu</em>?",
+"pic": "/pics/cn-room-counter-1.webp",
+"alt": "A school canteen counter with baked goods and drinks",
+"lines": [
+"Pick a <b>few</b> good things.",
+"Get a drink with an ice <b>cube</b>.",
+"<b>menu</b>, <b>few</b>, <b>cube</b>: long u, three ways."
+]
+},
+"hookb": {
+"kind": "pick",
+"say": "Which word has long u spelled ew?",
+"show": "<p class=\"spsent\">long u: <b>ew</b> as in new</p>",
+"opts": [
+"few",
+"cube"
+],
+"right": 0,
+"n": "few",
+"why": "f · <b>ew</b>. Long u spelled <b>ew</b>.",
+"pay": "few has ew!"
+},
+"teach": [
+{
+"label": "u_e",
+"title": "Watch me spell <em>cube</em>.",
+"parts": [
+"c",
+"u",
+"b",
+"e"
+],
+"notes": [
+"/k/. Write <b>c</b>.",
+"Long u. Write <b>u</b>.",
+"/b/. Write <b>b</b>.",
+"Add a silent <b>e</b>."
+],
+"end": "Silent e: cube."
+},
+{
+"label": "ew and ue",
+"title": "Now <em>few</em>.",
+"parts": [
+"f",
+"ew"
+],
+"notes": [
+"/f/. Write <b>f</b>.",
+"Long u at the end? Often <b>ew</b>. Sometimes <b>ue</b>: cues."
+],
+"end": "ew at the end: few."
+},
+{
+"label": "u alone",
+"title": "Now <em>music</em>.",
+"parts": [
+"m",
+"u",
+"s",
+"i",
+"c"
+],
+"notes": [
+"/m/. Write <b>m</b>.",
+"Long u at the end of a part: just <b>u</b>.",
+"/z/. Write <b>s</b>.",
+"Short i. Write <b>i</b>.",
+"/k/ at the end of a long word: <b>c</b>."
+],
+"end": "mu · sic: u alone says long u."
+}
+],
+"who": {
+"kind": "who",
+"say": "How do you spell \"music\"? Who's right?",
+"show": "<p class=\"spsent\">What ___ do you like?</p>",
+"opts": [
+{
+"name": "Dovid",
+"pic": "/pics/core-f-cast-dovid.webp",
+"say": "mewsic"
+},
+{
+"name": "Avi",
+"pic": "/pics/core-f-cast-avi.webp",
+"say": "music"
+}
+],
+"right": 1,
+"why": "mu · sic. Long u at the end of a part: just <b>u</b>. <b>music</b>.",
+"pay": "Avi wrote u alone!",
+"hint": "Long u at the end of a part."
+},
+"we3": {
+"w": "cute",
+"hint": "Long u with a silent e."
+},
+"par": {
+"who": "Yehuda",
+"pic": "/pics/cn-room-counter-1.webp",
+"alt": "A school canteen counter",
+"text": "Our canteen is a great place to eat. Sometimes it plays mewsic. There is a menue on the wall. You can choose one or a fue things. A cold drink may come with a cueb of ice. You can smell the fuems of the food cooking. The kute kitten at home would like it too!",
+"fix": [
+[
+"mewsic",
+"music"
+],
+[
+"menue",
+"menu"
+],
+[
+"fue",
+"few"
+],
+[
+"cueb",
+"cube"
+],
+[
+"fuems",
+"fumes"
+],
+[
+"kute",
+"cute"
+]
+]
+},
+"oops": {
+"say": "Dovid wrote fule. Why is it wrong?",
+"pic": "/pics/core-f-cast-dovid.webp",
+"alt": "Dovid",
+"wrote": "Gas is one kind of <b>fule</b>.",
+"opts": [
+"Fuel is spelled with ue.",
+"He forgot the f.",
+"Fuel needs two l's."
+],
+"right": 0,
+"n": "ue",
+"why": "In <b>fuel</b>, long u is spelled <b>ue</b>.",
+"pay": "fuel has ue!",
+"w": "fuel"
+},
+"done": {
+"say": "I can spell long u teams!",
+"pic": "/pics/core-c45-p-spell.webp",
+"alt": "A spelling bee on a stage",
+"home": "ask someone to read you the 10 words. Spell each one."
+}
+});
