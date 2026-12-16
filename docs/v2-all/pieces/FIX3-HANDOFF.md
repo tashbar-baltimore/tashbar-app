@@ -40,7 +40,7 @@ Seat FIX3: session_01Ub8m76eSfsGb8Ae9A7Pv6T, from 2026-12-16 17:30 UTC.
    side by side) on the 7 screens that compare two whole sentences (g3-1 x2, g3-2, g3-4, g3-5 x2, g4-6). FIX3-B Pass (2L0); its note (gap before a mark) fixed.
 14. **Math worked examples (FIX3-C, not yet asked: one batch at a time):** the end line of every `worked()` (45 files with a local copy,
    geo1's variant, and `G4.worked` in g4-math/g4.js, which Level 5 uses) now shows in its own box under the steps (`.hpoint`, no label:
-   the end is often the answer, "70 × 4 = 280."). 20 OK, 0 fails (pv3, geo1, add1, times5, est2, pv5c, div6b). FIX3-C asked.
+   the end is often the answer, "70 × 4 = 280."). 20 OK, 0 fails (pv3, geo1, add1, times5, est2, pv5c, div6b). FIX3-C Pass (3G); its note (Next below a tall screen) fixed: Next scrolls into view.
    focus.py now also reads the writing and Review Room JSON lessons (only the lines he reads, by key): 0 there.
    FOCUS.md now: 2 flags: g1-words ws8c line 37 (1L0's new Unit 8c, an hour old: theirs to fix; 'k and s at the end of six'),
    and the old false flag in g3 est2.

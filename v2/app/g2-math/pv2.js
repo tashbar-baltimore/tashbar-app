@@ -66,7 +66,7 @@
     var draw = function () { PV.$('#ws').innerHTML = slots.map(function (x) { return '<span class="sl' + (x === '?' ? '' : ' full') + '" style="display:inline-grid;place-items:center">' + x + '</span>'; }).join(fill.sep != null ? fill.sep : '<b>+</b>'); };
     draw();
     var more = function () { if (step < fill.length) slots[step] = fill[step]; step++; draw(); var li = PV.$$('.steps li')[step - 1]; if (li) { li.classList.add('on'); STAGE.speak(li.innerHTML); }
-      if (step < notes.length) PV.next('Show me', more); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer) */
+      if (step < notes.length) PV.next('Show me', more); else { var ul = PV.$$('.steps')[0]; if (ul) ul.insertAdjacentHTML('afterend', '<div class="hpoint">' + end + '</div>'); else PV.fb('ok', end, false); PV.next(); var nb = document.getElementById('next'); if (nb && nb.scrollIntoView) nb.scrollIntoView({ block: 'nearest' }); } };   /* rule 14: the end of the worked example in its own box (no label: it is often the answer); Next scrolls into view when the screen is tall (FIX3-C review) */
     PV.next('Show me', more);
   };
   S.push({ id: 'teach1', sec: 'learn', label: 'Learn: stretch', run: function (sc) {
