@@ -94,7 +94,7 @@ GRU({
     So('Sort: action verb or not?', AV, [['tiptoed', 0], ['bush', 1], ['shouted', 0], ['little', 1]], 'Action verbs: <b>tiptoed, shouted</b>.'),
     T('Hop sniffed and hopped away.', ['sniffed', 'hopped'], 'Tap the two action verbs.', 'What did Hop do? He <b>sniffed</b> and <b>hopped</b>.'),
     P('Which word is the action verb?', '<b>The water spilled out.</b>', ['water', 'spilled', 'out'], 1, 'What did the water do? It <b>spilled</b>.'),
-    W('Who\'s right?', '<b>Eli waved happily.</b>', ['Naftali', 'The verb is waved.'], ['Dovid', 'The verb is happily.'], 0, 'What did Eli do? He <b>waved</b>. <b>happily</b> tells how.'),
+    W('Who\'s right?', '<b>Eli waved happily.</b>', ['Naftali', 'The verb is waved.'], ['Dovid', 'The verb is happily.'], 0, 'What did Eli do? He <b>waved</b>. <b>happily</b> tells how.', { c: ['Avi', 'The verb is Eli.'] }),
     P('Which action verb fits?', 'Abba ___ the tub with water.', ['yellow', 'bunny', 'filled'], 2, 'What did Abba do? He <b>filled</b> the tub.'),
     B('Eli dried the ship.', 'Pick an action verb. Build it.', 'An action verb tells what Eli did: <b>dried</b> or <b>wiped</b>.', ['wiped', 'yard'], { show: S('Eli ___ the ship.') }),
     So('Sort: action verb or not?', AV, [['yard', 1], ['grabbed', 0], ['happy', 1], ['cheered', 0]], 'Action verbs: <b>grabbed, cheered</b>.'),

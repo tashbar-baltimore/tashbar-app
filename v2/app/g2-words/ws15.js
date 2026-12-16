@@ -291,7 +291,7 @@ WSU({
 ],
 "right": 0,
 "n": "ue",
-"why": "In <b>fuel</b>, long u is spelled <b>ue</b>.",
+"why": "<b>Fuel</b> has <b>u</b>, then <b>e</b>.",
 "pay": "Fuel has ue!",
 "w": "fuel"
 },

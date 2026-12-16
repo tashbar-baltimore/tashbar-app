@@ -45,7 +45,7 @@ GRU({
     P('Which one needs a capital?', '', ['month', 'march', 'street'], 1, '<b>March</b> is the name of a month. Capital M.'),
     P('Which one needs a capital?', '', ['tuesday', 'morning', 'spring'], 0, '<b>Tuesday</b> is the name of a day. Capital T.'),
     P('Which one stays small?', '', ['pesach', 'fall', 'friday'], 1, 'The word <b>fall</b> is a season. Seasons stay small.'),
-    W('Capital or not? Who\'s right?', '<b>chanukah</b>', ['Chaim', 'It needs a capital.'], ['Naftali', 'It stays small.'], 0, '<b>Chanukah</b> is the name of a holiday. Capital C.')
+    W('Capital or not? Who\'s right?', '<b>chanukah</b>', ['Chaim', 'A capital. It names a holiday.'], ['Naftali', 'Small. It is not a name.'], 0, '<b>Chanukah</b> is the name of a holiday. Capital C.', { c: ['Avi', 'A capital. It is a long word.'] })
   ],
   L2: [
     T('In june, we visited zeidy.', ['june', 'zeidy'], 'Tap the words that need a capital.', 'Special names: <b>June</b>, and <b>Zeidy</b> used as his name.'),
@@ -90,7 +90,7 @@ GRU({
     T('My cousin yossi came for purim.', ['yossi', 'purim'], 'Tap the words that need a capital.', 'Special names: <b>Yossi, Purim</b>.'),
     B('Pesach comes in the spring.', 'Build it. Pick the right tiles.', '<b>Pesach</b>: capital. <b>spring</b>: small.', ['pesach', 'Spring'], { show: '<p class="spsent">Write it right: <b>pesach comes in the spring.</b></p>' }),
     B('Abba was born in May.', 'Build it. Pick the right tile.', '<b>May</b> is a month. Capital M.', ['may'], { show: '<p class="spsent">Write it right: <b>abba was born in may.</b></p>' }),
-    W('Capital or not? Who\'s right?', '<b>monday</b>', ['Eli', 'It needs a capital.'], ['Shmuli', 'It stays small.'], 0, '<b>Monday</b> is a day. Capital M.'),
+    W('Capital or not? Who\'s right?', '<b>monday</b>', ['Eli', 'A capital. It names a day.'], ['Shmuli', 'Small. A day is not a name.'], 0, '<b>Monday</b> is a day. Capital M.', { c: ['Avi', 'A capital. It starts with m.'] }),
     So('Sort: proper or common?', PC, [['moshe', 0], ['uncle', 1], ['chanukah', 0], ['holiday', 1]], 'Proper: <b>Moshe, Chanukah</b>.'),
     T('In july, zeidy visited us.', ['july', 'zeidy'], 'Tap the words that need a capital.', 'Special names: <b>July, Zeidy</b>.'),
     P('Which one needs a capital?', '', ['shavuos', 'spring', 'street'], 0, '<b>Shavuos</b> is a holiday. Capital S.'),

@@ -12,11 +12,14 @@
 
 - While it waits (same session): reviewed FIX1-C (`reviews/g2-words-fix1-c-3l.json`: ws13 Pass; ws12, 14, 15 Needs work, false heart words) and WS-G1-SPK (`reviews/g1-words-spk-3l.json`: speaker Pass; the Level 1 maker draws cow and car as middle-sound words: wrong answer, Units 1-5; MISTAKES 55). g2-3 own-command build accepts every right order. Batch 4 planned below (rules checked), not built.
 
+- 19:10: GRAM-G2-B-FIX3 asked (maker: Who's right? third person `{ c: [...] }`, shuffled; 29 counted ones in g2 fixed; test fixes). Reviewed FIX3-A (Pass, 2 point fixes for FIX3: g5 ws28, g4 ws17).
+- For 3L2/3L3 (not done by 3L, their files): their counted Who's right? items need `{ c: [name, says] }` too; `node docs/v2-all/program/gr-check.js v2/app/grammar g3-1 ...` lists them ("two-person Who's right? outside Together").
+
 ## Level split
 As written in `core-grammar.md` "Level split": 3L Level 2 and the maker `gr-unit.js`; 3L2 Level 3; 3L3 Level 4 then 5. Level 6: whoever finishes first writes it in the card first.
 
 ## Next (exact)
-1. GRAM-G2-B-FIX2 waits for re-review (do not build). While it waits: review the oldest batch I did not build (REV queue), or fix AIM FOR misses.
+1. GRAM-G2-B-FIX2 came back Needs work (rule 12 Who's right?, g2-3 4-card taps, g2-12 test stall); all fixed 2026-12-16 19:10 as GRAM-G2-B-FIX3, waiting for re-review (do not build). While it waits: review the oldest batch I did not build (REV queue), or fix AIM FOR misses.
 2. When it comes back: fix every point, add new kinds to MISTAKES.md, check g2-1..15 for the same mistake.
 3. Then batch 4: g2-16 past tense -ed (GRAM.L02.15), g2-17 future with will (L02.16), g2-18 is/are/was/were (L02.17), g2-19 has/have/had (L02.18), g2-20 irregular past (L02.19). Stories not used yet: g1-pita, g1-hop, g1-reads, g1-tooth (some), g1-ding (only g2-13).
    For each: data file + html (copy g2-15.html), LESSONS in `v2/tests/g2-math-pv.js` (product 4), `lesson` in program.json (edit the one line, keep the file's format), mk.py, test, static check, look, audit, queue line.

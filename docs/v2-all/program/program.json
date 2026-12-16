@@ -819,6 +819,34 @@
       "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
       "code": "MATH.NUM.L01.03",
       "game": ""
+     },
+     {
+      "skill": "What comes after and before, to 20",
+      "lesson": "/g0-math/next.html",
+      "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
+      "code": "MATH.NUM.L01.06",
+      "game": ""
+     },
+     {
+      "skill": "Missing numbers to 20",
+      "lesson": "/g0-math/miss.html",
+      "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
+      "code": "MATH.NUM.L01.06",
+      "game": ""
+     },
+     {
+      "skill": "More and less to 20: biggest and smallest",
+      "lesson": "/g0-math/more.html",
+      "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
+      "code": "MATH.NUM.L01.04",
+      "game": ""
+     },
+     {
+      "skill": "The same, one more, put together",
+      "lesson": "/g0-math/join.html",
+      "source": "Mrs. Khaver's 10-20+ kg math book order (sources/math-her-books.md)",
+      "code": "MATH.OPS.L01.02",
+      "game": ""
      }
     ],
     "1": [

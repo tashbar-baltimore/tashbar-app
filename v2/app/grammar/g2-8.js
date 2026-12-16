@@ -87,7 +87,7 @@ GRU({
     Sp('benches', 'Spell the word for more than one.', 'The boys sat on the ___.', '<b>bench</b> + es = <b>benches</b>.'),
     Sp('cups', 'Spell the word for more than one.', 'Abba filled the ___.', '<b>cup</b> + s = <b>cups</b>.'),
     T('The boxes and the bags fell.', ['boxes', 'bags'], 'Tap the two plural nouns.', 'More than one: <b>boxes, bags</b>.'),
-    W('Two of them. Who\'s right?', 'one wish, two ___', ['Chaim', 'wishs'], ['Naftali', 'wishes'], 1, '<b>Wish</b> ends in sh. Add -es: <b>wishes</b>.'),
+    W('Two of them. Who\'s right?', 'one wish, two ___', ['Chaim', 'wishs'], ['Naftali', 'wishes'], 1, '<b>Wish</b> ends in sh. Add -es: <b>wishes</b>.', { c: ['Avi', 'wish'] }),
     P('Which is spelled right?', '', ['two foxes', 'two foxs', 'two foxxes'], 0, '<b>Fox</b> ends in x: <b>foxes</b>.'),
     B('Eli bought three peaches.', 'Build it. Pick the right plural.', '<b>Peach</b> ends in ch: <b>peaches</b>.', ['peachs'], { show: '<p class="spsent">Eli bought three ___. (one peach, three ___)</p>' }),
     Sp('dishes', 'Spell the word for more than one.', 'We washed all the ___.', '<b>dish</b> + es = <b>dishes</b>.'),

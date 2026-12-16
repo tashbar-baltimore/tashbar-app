@@ -43,7 +43,7 @@ GRU({
     P('Which word is a noun?', '', ['jumped', 'kitchen', 'quickly'], 1, 'You can say <b>the kitchen</b>. A place. A noun.'),
     P('Which word is a noun?', '', ['basket', 'sweetly', 'gave'], 0, 'You can say <b>a basket</b>. A thing. A noun.'),
     So('Sort: person, place or thing?', PPT, [['rebbe', 0], ['yard', 1], ['plum', 2], ['shul', 1], ['cousin', 0], ['cup', 2]], 'People: <b>rebbe, cousin</b>. Places: <b>yard, shul</b>. Things: <b>plum, cup</b>.'),
-    W('Is it a noun? Who\'s right?', '<b>baker</b>', ['Chaim', 'Yes, a person.'], ['Naftali', 'No, an action.'], 0, '<b>The baker</b> makes sense. A baker is a person. A noun.')
+    W('Is it a noun? Who\'s right?', '<b>baker</b>', ['Chaim', 'Yes, a person.'], ['Naftali', 'No, an action.'], 0, '<b>The baker</b> makes sense. A baker is a person. A noun.', { c: ['Avi', 'Yes, a place.'] })
   ],
   L2: [
     T('Abba put the plums in a box.', ['Abba', 'plums', 'box'], 'Tap the three nouns.', 'Nouns: <b>Abba, plums, box</b>.'),
@@ -87,7 +87,7 @@ GRU({
     T('A bird landed on the roof.', ['bird', 'roof'], 'Tap the two nouns.', 'Nouns: <b>bird, roof</b>.'),
     So('Sort: person, place or thing?', PPT, [['uncle', 0], ['kitchen', 1], ['spoon', 2], ['street', 1], ['neighbor', 0], ['bag', 2]], 'People: <b>uncle, neighbor</b>. Places: <b>kitchen, street</b>. Things: <b>spoon, bag</b>.'),
     B('Abba bought a lemon.', 'Add a noun that names a thing.', 'A thing: <b>lemon</b>.', ['sang'], { show: '<p class="spsent">Abba bought a ___.</p>' }),
-    W('Is it a noun? Who\'s right?', '<b>slowly</b>', ['Eli', 'Yes, it is a noun.'], ['Shmuli', 'No, it is not.'], 1, '<b>The slowly</b> makes no sense. Not a noun.'),
+    W('Is it a noun? Who\'s right?', '<b>slowly</b>', ['Eli', 'Yes, a thing.'], ['Shmuli', 'No. The slowly makes no sense.'], 1, '<b>The slowly</b> makes no sense. Not a noun.', { c: ['Avi', 'Yes, a person.'] }),
     T('Eli left his hat in the car.', ['Eli', 'hat', 'car'], 'Tap the three nouns.', 'Nouns: <b>Eli, hat, car</b>.'),
     P('Which word is a noun?', '', ['bakery', 'tiny', 'carried'], 0, '<b>The bakery</b>: a place. A noun.'),
     B('The boys played in the yard.', 'Add a noun that names a place.', 'A place: <b>yard</b>.', ['played'], { show: '<p class="spsent">The boys played in the ___.</p>' }),
