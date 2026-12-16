@@ -17,10 +17,10 @@ const RULES = {   // the reading rules, in a boy's words (what the General says)
   quiet:    {name:'Quiet letters at the end', line:'An Alef or Hei at the end with no nekudah is quiet. מָה says "maw".', ex:'מָה'},
   yud:      {name:'The helper Yud', line:'A Yud after Chirik or Tzeirei is quiet. It only helps: מִי says "mee".', ex:'מִי'},
   sheva:    {name:'Sheva at the start', line:'A Sheva at the start is a tiny quick sound: שְׁמַע says "sh\'ma".', ex:'שְׁמַע'},
-  sheva2:   {name:'The quiet Sheva', line:'A Sheva in the middle closes the beat: מִצְוָה says "mitz-vaw".', ex:'מִצְוָה'},
+  sheva2:   {name:'The quiet Sheva', line:'A Sheva in the middle, after a short sound, closes the beat: מִצְוָה says "mitz-vaw".', ex:'מִצְוָה'},
   chataf:   {name:'Chataf', line:'Two dots next to a nekudah: say that nekudah, very quick. אֲנִי says "a-nee".', ex:'אֲנִי'},
   endpasach:{name:'Pasach at the end', line:'A Pasach under the last Ches or Ayin is said first: רוּחַ says "roo-ach".', ex:'רוּחַ'},
-  dagesh:   {name:'The dot that works twice', line:'A dot in the middle can close one beat and start the next: אִמָּא says "im-maw".', ex:'אִמָּא'},
+  dagesh:   {name:'The dot that works twice', line:'A dot right after a nekudah closes one beat and starts the next: אִמָּא says "im-maw".', ex:'אִמָּא'},
   katan:    {name:'Kometz Katan', line:'In some words the Kometz is short and says "o": כָּל says "kol".', ex:'כָּל'}
 };
 const KATAN = new Set(['כָּל','חָכְמָה']);
@@ -155,34 +155,34 @@ const WORDS = [
  ['דָּר','dawr','lives'],['הָדָר','haw-dawr','beauty'],
  ['גַּם','gam','also'],['דָּג','dawg','a fish'],['אָדָם','aw-dawm','a person'],['חַם','cham','hot'],['קַר','kar','cold'],['טַל','tal','dew'],['סַל','sal','a basket'],['עַם','am','a nation'],
  ['שַׁעַר','sha-ar','a gate'],['נַעַר','na-ar','a boy'],['גַּן','gan','a garden'],['צַד','tzad','a side'],['יָם','yawm','the sea'],['יָד','yawd','a hand'],['חַג','chag','a Yom Tov'],['קָם','kawm','got up'],
- ['קַל','kal','easy'],['מָה','maw','what'],['בָּא','baw','came'],['אַתָּה','a-taw','you'],['עַתָּה','a-taw','now'],['שָׁנָה','shaw-naw','a year'],['חַלָּה','cha-law','challah'],['מַצָּה','ma-tzaw','matzah'],
- ['אַבָּא','a-baw','Abba'],['סַבָּא','sa-baw','Zaidy'],['זָז','zawz','moves'],['וָו','vawv','a hook'],
+ ['קַל','kal','easy'],['מָה','maw','what'],['בָּא','baw','came'],['אַתָּה','at-taw','you'],['עַתָּה','at-taw','now'],['שָׁנָה','shaw-naw','a year'],['חַלָּה','chal-law','challah'],['מַצָּה','matz-tzaw','matzah'],
+ ['אַבָּא','ab-baw','Abba'],['סַבָּא','sab-baw','Zaidy'],['זָז','zawz','moves'],['וָו','vawv','a hook'],
  ['מִי','mee','who'],['כִּי','kee','because'],['פִּי','pee','my mouth'],['שִׁיר','sheer','a song'],['גִּיל','geel','joy'],['דִּין','deen','a law'],['אִישׁ','eesh','a man'],['אִם','im','if'],['עִם','im','with'],
- ['אִמָּא','i-maw','Ima'],['נִסִּים','ni-seem','miracles'],['צַדִּיק','tza-deek','a tzaddik'],['חָלָב','chaw-lawv','milk'],['זָהָב','zaw-hawv','gold'],['לָבָן','law-vawn','white'],['אָב','awv','a father'],
+ ['אִמָּא','im-maw','Ima'],['נִסִּים','nis-seem','miracles'],['צַדִּיק','tzad-deek','a tzaddik'],['חָלָב','chaw-lawv','milk'],['זָהָב','zaw-hawv','gold'],['לָבָן','law-vawn','white'],['אָב','awv','a father'],
  ['כַּף','kaf','a spoon'],['פִּיל','peel','an elephant'],['דַּף','daf','a page'],['אַף','af','a nose'],['עָף','awf','flies'],['חָכָם','chaw-chawm','wise'],['בִּימָה','bee-maw','the bimah'],
  ['לֶחֶם','le-chem','bread'],['יֶלֶד','ye-led','a child'],['כֶּלֶב','ke-lev','a dog'],['גֶּשֶׁם','ge-shem','rain'],['חֶסֶד','che-sed','kindness'],['בֵּן','bayn','a son'],['אֵם','aym','a mother'],
- ['שֵׁם','shaym','a name'],['עֵץ','aytz','a tree'],['אֶרֶץ','e-retz','land'],['סֵפֶר','say-fer','a sefer'],['בַּיִת','ba-yis','a house'],['שַׁבָּת','sha-baws','Shabbos'],['בָּשָׂר','baw-sawr','meat'],
- ['עֶשֶׂר','e-ser','ten'],['שָׂדֶה','saw-deh','a field'],['פֶּסַח','pe-sach','Pesach'],['כִּסֵּא','ki-say','a chair'],['דֶּלֶת','de-les','a door'],['זֶה','zeh','this'],['אֵשׁ','aysh','fire'],['רֶגֶל','re-gel','a foot'],['בֶּגֶד','be-ged','clothes'],
+ ['שֵׁם','shaym','a name'],['עֵץ','aytz','a tree'],['אֶרֶץ','e-retz','land'],['סֵפֶר','say-fer','a sefer'],['בַּיִת','ba-yis','a house'],['שַׁבָּת','shab-baws','Shabbos'],['בָּשָׂר','baw-sawr','meat'],
+ ['עֶשֶׂר','e-ser','ten'],['שָׂדֶה','saw-deh','a field'],['פֶּסַח','pe-sach','Pesach'],['כִּסֵּא','kis-say','a chair'],['דֶּלֶת','de-les','a door'],['זֶה','zeh','this'],['אֵשׁ','aysh','fire'],['רֶגֶל','re-gel','a foot'],['בֶּגֶד','be-ged','clothes'],
  ['שָׁלוֹם','shaw-lom','peace, hello'],['תּוֹרָה','to-raw','Torah'],['טוֹב','tov','good'],['קוֹל','kol','a voice'],['יוֹם','yom','a day'],['גָּדוֹל','gaw-dol','big'],['אוֹר','or','light'],['לֹא','lo','no'],
  ['מֹשֶׁה','Mo-sheh','Moshe'],['אֹהֶל','o-hel','a tent'],['עוֹלָם','o-lawm','the world'],['יוֹסֵף','Yo-sayf','Yosef'],['כֹּהֵן','ko-hayn','a kohen'],['שׁוֹפָר','sho-fawr','a shofar'],['סוֹף','sof','the end'],['דּוֹד','dod','an uncle'],
- ['הוּא','hoo','he'],['סוּכָּה','soo-kaw','a sukkah'],['כֻּלָּם','koo-lawm','everyone'],['פּוּרִים','Poo-reem','Purim'],['תּוּת','toos','a strawberry'],['שׁוּק','shook','a market'],['אוּלָם','oo-lawm','a hall'],
- ['שְׁמַע','sh\'ma','hear'],['בְּרָכָה','b\'raw-chaw','a bracha'],['מֶלֶךְ','me-lech','a king'],['בָּרוּךְ','baw-ruch','blessed'],['מִצְוָה','mitz-vaw','a mitzvah'],['יִשְׂרָאֵל','Yis-raw-ayl','Yisrael'],
- ['תְּפִלָּה','t\'fi-law','tefillah'],['מִדְבָּר','mid-bawr','the midbar'],['שֻׁלְחָן','shul-chawn','a table'],['זְמַן','z\'man','time'],['שִׂמְחָה','sim-chaw','joy'],['חֹשֶׁךְ','cho-shech','darkness'],['דֶּרֶךְ','de-rech','a road'],['לְךָ','l\'chaw','to you'],
- ['אֲנִי','a-nee','I'],['אֲשֶׁר','a-sher','that'],['אֱמֶת','e-mes','truth'],['חֲנֻכָּה','Cha-noo-kaw','Chanukah'],['אַהֲרֹן','A-ha-ron','Aharon'],['רוּחַ','roo-ach','the wind'],['תַּפּוּחַ','ta-poo-ach','an apple'],
+ ['הוּא','hoo','he'],['סוּכָּה','sook-kaw','a sukkah'],['כֻּלָּם','kool-lawm','everyone'],['פּוּרִים','Poo-reem','Purim'],['תּוּת','toos','a strawberry'],['שׁוּק','shook','a market'],['אוּלָם','oo-lawm','a hall'],
+ ['שְׁמַע','sh\'ma','hear'],['בְּרָכָה','b\'raw-chaw','a bracha'],['מֶלֶךְ','me-lech','a king'],['בָּרוּךְ','baw-rooch','blessed'],['מִצְוָה','mitz-vaw','a mitzvah'],['יִשְׂרָאֵל','Yis-raw-ayl','Yisrael'],
+ ['תְּפִלָּה','t\'fil-law','tefillah'],['מִדְבָּר','mid-bawr','the midbar'],['שֻׁלְחָן','shool-chawn','a table'],['זְמַן','z\'man','time'],['שִׂמְחָה','sim-chaw','joy'],['חֹשֶׁךְ','cho-shech','darkness'],['דֶּרֶךְ','de-rech','a road'],['לְךָ','l\'chaw','to you'],
+ ['אֲנִי','a-nee','I'],['אֲשֶׁר','a-sher','that'],['אֱמֶת','e-mes','truth'],['חֲנֻכָּה','Cha-nook-kaw','Chanukah'],['אַהֲרֹן','A-ha-ron','Aharon'],['רוּחַ','roo-ach','the wind'],['תַּפּוּחַ','tap-poo-ach','an apple'],
  ['שָׂמֵחַ','saw-may-ach','happy'],['כָּל','kol','all'],['חָכְמָה','choch-maw','wisdom']
 ].map(([w,say,mean])=>({show:w, say, mean, real:true}));
 /* the siddur: lines read smooth, in one breath (no holy names on these lines) */
 const PHRASES = [
  {show:'מוֹדֶה אֲנִי לְפָנֶיךָ', say:'mo-deh a-nee l\'faw-ne-chaw', mean:'I thank You', parts:['מוֹדֶה אֲנִי','לְפָנֶיךָ']},
- {show:'מֶלֶךְ חַי וְקַיָּם', say:'me-lech chai v\'ka-yawm', mean:'King who lives forever', parts:['מֶלֶךְ חַי','וְקַיָּם']},
+ {show:'מֶלֶךְ חַי וְקַיָּם', say:'me-lech chai v\'kay-yawm', mean:'King who lives forever', parts:['מֶלֶךְ חַי','וְקַיָּם']},
  {show:'מַה טֹּבוּ אֹהָלֶיךָ יַעֲקֹב', say:'mah to-voo o-haw-le-chaw ya-a-kov', mean:'How good are your tents, Yaakov', parts:['מַה טֹּבוּ','אֹהָלֶיךָ','יַעֲקֹב']},
- {show:'תּוֹרָה צִוָּה לָנוּ מֹשֶׁה', say:'to-raw tzi-vaw law-noo mo-sheh', mean:'Moshe commanded us the Torah', parts:['תּוֹרָה צִוָּה','לָנוּ מֹשֶׁה']}
+ {show:'תּוֹרָה צִוָּה לָנוּ מֹשֶׁה', say:'to-raw tziv-vaw law-noo mo-sheh', mean:'Moshe commanded us the Torah', parts:['תּוֹרָה צִוָּה','לָנוּ מֹשֶׁה']}
 ];
 const MORE = [   // the second half of each line, for the check and the next time
  {show:'שֶׁהֶחֱזַרְתָּ בִּי נִשְׁמָתִי', say:'she-he-che-zar-taw bee nish-maw-see', mean:'that You gave my soul back to me'},
- {show:'בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ', say:'b\'chem-law ra-baw e-moo-naw-se-chaw', mean:'with mercy; great is Your faithfulness'},
+ {show:'בְּחֶמְלָה רַבָּה אֱמוּנָתֶךָ', say:'b\'chem-law rab-baw e-moo-naw-se-chaw', mean:'with mercy; great is Your faithfulness'},
  {show:'מִשְׁכְּנֹתֶיךָ יִשְׂרָאֵל', say:'mish-k\'no-se-chaw yis-raw-ayl', mean:'your homes, Yisrael'},
- {show:'מוֹרָשָׁה קְהִלַּת יַעֲקֹב', say:'mo-raw-shaw k\'hi-las ya-a-kov', mean:'an inheritance for Yaakov\'s people'}
+ {show:'מוֹרָשָׁה קְהִלַּת יַעֲקֹב', say:'mo-raw-shaw k\'hil-las ya-a-kov', mean:'an inheritance for Yaakov\'s people'}
 ];
 const EAR = {   // the Listening Garden: the grown-up says it, he answers (no page)
   clap: [['Shabbos','2'],['Moshe','2'],['Yerushalayim','5'],['Tatty','2'],['challah','2'],['Moshiach','3'],['sefer','2'],['tefillin','3'],['dag','1'],['Chanukah','3']].map(([w,n])=>({ear:`Say "${w}". He claps each beat.`, say:n+' claps', kid:'👏'})),
@@ -223,7 +223,8 @@ function rulePattern(t, K, R, lets, vows, pick){ const c=pick(lets), d=pick(lets
   if(t==='quiet'){ const q = R()<.5 ? 'ה' : 'א', vv = K.has('pasach') && R()<.4 ? 'pasach' : 'kometz', x=beatOf(c,vv); return R()<.5||!b2 ? {show:x.show+q, say:x.say, kind:'made'} : {show:b2.show+x.show+q, say:b2.say+'-'+x.say, kind:'made'}; }
   if(t==='yud'){ const vv = K.has('tzeirei') && R()<.4 ? 'tzeirei' : 'chirik'; if(!K.has(vv)) return null; const x=beatOf(c,vv); return R()<.5||!b2 ? {show:x.show+'י', say:x.say, kind:'made'} : {show:b2.show+x.show+'י', say:b2.say+'-'+x.say, kind:'made'}; }
   if(t==='sheva' && b2 && !'אהע'.includes(c)) return {show:c+'\u05B0'+b2.show, say:V[c]+"'"+b2.say, kind:'made'};
-  if(t==='sheva2' && b2){ const e=pick(lets); if(!e||'אהעוי'.includes(d)) return null; const be=beatOf(e,w); return {show:b.show+d+'\u05B0'+be.show, say:V[c]+cl(v)+V[d]+'-'+be.say, kind:'made'}; }
+  if(t==='sheva2' && b2){ const e=pick(lets), sv=pick(['pasach','chirik','segol','kubutz'].filter(x=>K.has(x))); if(!e||!sv||'אהעוי'.includes(d)) return null;   // only after a short sound (after a long one, like בָּרְכוּ, the Sheva can be said)
+    const b0=beatOf(c,sv), be=beatOf(e,w); return {show:b0.show+d+'\u05B0'+be.show, say:V[c]+cl(sv)+V[d]+'-'+be.say, kind:'made'}; }
   if(t==='kaf-sheva') return {show:(b2?b2.show:'')+b.show+'ךְ', say:(b2?b2.say+'-':'')+V[c]+cl(v)+'ch', kind:'made'};
   if(t==='chataf' && b2){ const g = pick(['א','ע','ח'].filter(x=>K.has(x))), mk = pick([['\u05B2','a'],['\u05B1','e']]); if(!g) return null; return {show:g+mk[0]+b2.show, say:V[g]+mk[1]+'-'+b2.say, kind:'made'}; }
   if(t==='endpasach'){ const g = R()<.5 ? 'ח' : 'ע'; if(!K.has(g)) return null; const x=beatOf(c, K.has('shuruk')&&R()<.4?'shuruk':v); return {show:x.show+g+'\u05B7', say:x.say+'-a'+V[g], kind:'made'}; }

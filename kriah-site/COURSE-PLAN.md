@@ -44,7 +44,7 @@ One short line tells him what to listen for ("He should say: lah"), and two butt
 
 - The order of the letters and nekudos (does it match how our rebbeim teach in first grade?).
 - The real-words list (`WORDS` in course.js) and their meanings; the siddur lines (`PHRASES`).
-- Ashkenazi sounds in the "He should say" lines (aw for Kometz, oy for Cholam, Sav for ת...).
+- Ashkenazi sounds in the "He should say" lines (aw for Kometz, o for Cholam, Sav for ת without a dot; a doubling dot splits the beats: אִמָּא is "im-maw").
 - Kometz Katan words and the Sheva rules (which Sheva says, which is quiet).
 - No holy names are used as practice words (the code blocks them).
 
