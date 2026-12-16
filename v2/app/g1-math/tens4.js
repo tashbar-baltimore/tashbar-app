@@ -95,5 +95,5 @@
   } });
   G4.checkScreen(S, checkSet, box);
   G4.done(S, { say: 'I can write <em>tens plus ones</em>!', pic: PIC.end, alt: PIC.endAlt, title: 'Your garden signs', home: 'pick a number. Say it as tens plus ones: 35 = 30 + 5.' }, box);
-  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-tens4', skill: 'I can write a number as tens plus ones.', builds: 'Lesson 6: fill in the tens and ones', game: { game: 'yard', skill: 'MATH.PV.L02.01' }, grower: { label: 'Carrots', slots: 40 }, screens: S }); });
+  window.addEventListener('DOMContentLoaded', function () { PV.run({ shufPicks: true, photos: [[PIC.scene, PIC.alt], [PIC.cover, PIC.coverAlt]], id: 'g1-tens4', skill: 'I can write a number as tens plus ones.', builds: 'Level 1, Lesson 6: fill in the tens and ones', game: { game: 'yard', skill: 'MATH.PV.L02.01' }, grower: { label: 'Carrots', slots: 40 }, screens: S }); });
 })();
