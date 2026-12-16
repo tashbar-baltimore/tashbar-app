@@ -31,9 +31,13 @@ Seat: session_0185JPkxBZppDTjyh1BHKxgQ, taken 2026-12-16.
 ## Done since (2)
 - Units 12-15: 0 READS (decodable.py: 0 in all of Level 2); false rules hedged (ws12 y at the end / i before ld, nd; ws13 oa, ow; ws14 ea, y, who; ws15 ew, c, u). 8 OK, 0 fails. Committed, NOT yet asked for review (FIX1-B still waits; one batch at a time).
 
+## Done since (3)
+- FIX1-B passed (1L0); its small notes fixed. Reviewed WS-G1-RULES-FIX: Pass, all 16.
+- FIX1-C (Units 12-15 + FIX1-B smalls) asked for review.
+
 ## Next step
-- When FIX1-B comes back: fix every point, then add the FIX1-C row (Units 12-15) to the review queue (text ready: 'REVIEW asked (rule 11, and rule 1 in the same units): g2-words ws12 .. ws15 ...').
-- While waiting: review any open queue row that is not mine; else look at the 'hears' lines (directions) for very hard words, lowest priority.
+- When FIX1-C comes back: fix every point; then write the two CHANGES.md lines (all of Level 2 Word Study meets rule 11) and mark the FIX1 seat done in LANES.md.
+- While waiting: review any open queue row that is not mine; else lower priority: the 'hears' lines (directions read aloud) in Units 2-15 with very hard words.
 
 ## Open problems
 - none

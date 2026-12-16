@@ -45,7 +45,7 @@ WSU({
 "catch": "Did you ___ the dish that fell?",
 "that": "Is ___ your hat?",
 "while": "Ima likes to hum ___ she works.",
-"sting": "Do wasps ___?"
+"sting": "Can a bee ___ you?"
 },
 "CLUE": {
 "chop": "cut into pieces",
