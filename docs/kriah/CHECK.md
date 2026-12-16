@@ -25,6 +25,7 @@ Each reading rule was tested against real siddur words that might break it.
 | 11 | Rule: a dot that works twice | Not true after a Sheva (מִשְׁכָּן mish-kawn: the dot only changes the sound), and a dot in a Vav is a Shuruk (בָּרוּךְ). | Now "right after a nekudah", with both named. | Fixed, same |
 | 12 | Phrase בְּכָל לְבָבְךָ "b'chol l'vawv-chaw" | The Sheva after the long Kometz is said: l'vaw-v'chaw (siddurim mark it as a said Sheva). | Now "b'chol l'vaw-v'chaw". For the rebbe (how the school says it). | Fixed, same |
 | 13 | Memory picture for Sheva: "Sheva. Two dots. Shh!" | He meets the Sheva first at the start of a word, where it is said (s'-tzaysh); "Shh!" teaches him it is always quiet. | Not changed: the picture (KRIAH-NEK-1, allowed by the HoS) shows the boy saying shh, and the grown-up line already says "At the start of a word it says a quick e". For the rebbe. | For the rebbe |
+| 14 | Build the word tiles | A Cholam/Shuruk Vav, a helper Yud and a quiet last letter were their own tiles (טָ + ט + וֹ + ר); the decoy could be a Ches with a dot or a final letter first. | One tile per beat piece; only real decoys. | Fixed, `claude/kriyah-check-build` (#1492) |
 
 The same four made-up words and the phrase were changed in every copy: `docs/kriah/index.html`, `CLIPS.csv`,
 `RECORDINGS.csv`, `RECORDING-SCRIPT.html`, `REVIEW-SHEET.html` (nothing was recorded yet).
@@ -38,8 +39,7 @@ Noted, not changed (sounds are as people usually say them, not wrong): siddur hi
 the doubled letter, while "shab-bos" does.
 
 ## Next (in order)
-1. Build the word: the decoy tile can be a form that never exists (a Ches with a dot, a final Mem at the start). Skip those decoys.
-2. Every child and grown-up screen in `app.js`, `stage.js`, `game.js`, `lesson.js`, `report.js` against section 3 (words a child sees, one gold button, one door).
+1. Every child and grown-up screen in `app.js`, `stage.js`, `game.js`, `lesson.js`, `report.js` against section 3 (words a child sees, one gold button, one door).
 
 ## For the rebbe to check
 - Row 12: בְּכָל לְבָבְךָ read l'vaw-v'chaw (said Sheva). If the school reads it l'vawv-chaw, say so and it goes back.

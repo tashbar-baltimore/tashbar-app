@@ -162,6 +162,5 @@ cd kriah-site && npx firebase emulators:exec --only firestore,auth,storage --pro
 - Findings, fixes and rebbe questions: `docs/kriah/CHECK.md`.
 - Done: round 1, every item in `brain.js` and every memory-picture line (4 made-up words replaced, the Vov+Cholam beat out,
   6 grown-up rule texts made true, one phrase hint). Branch `claude/kriyah-check-brain`.
-- NEXT: Build the word shows a Cholam/Shuruk Vav, a quiet Yud and a quiet last letter as their own tiles (טָ ט וֹ ר for טָטוֹר);
-  join them to their beat, and skip decoy tiles that never exist (Ches with a dot, a final letter at the start). Then every
-  child and grown-up screen against PROMPT section 3.
+- Build the word fixed in PR #1492 (one tile per beat piece; no impossible decoys).
+- NEXT: every child and grown-up screen against PROMPT section 3.
