@@ -278,8 +278,12 @@ Work order (each step committed and pushed when it works; the preview updated at
 23. Treasury (1366 and 390): word shelf = real words he read right twice, each with its meaning, wider tiles (long words touched the
    edges; made-up beats were shown as treasure); boy wording "Every letter you learn is a crown jewel"; no "jewel"/"not yet" labels.
    play-course and play-local pass; preview 1797443817-7c45.
-NEXT (FRONT seat), exact next step: look at lessons 0-20 at 390 wide (run started; scratch script: one picture per card kind,
-overflow check on every card), fix anything off, then republish the preview.
+24. Looked at lessons 0-20 at 390 (one picture per kind of card, a spill/overlap check on every card): fine. Fixed: the rule
+   card "A letter at the end" showed שָׁם and said מָם (final Mem comes a lesson later), now מָשָׁל; every rule example
+   checked against what he knows; the course said Tof/Sof while the memory pictures and brain.js say Tuf/Suf (now Tuf/Suf).
+   play-course passes; preview 1797444471-ca1d.
+NEXT (FRONT seat), exact next step: look at lessons 21-64 at 1366 (run of 21-42 started), then 43-64, then the same at 390;
+fix anything off; republish the preview.
 Waits on: the HoS's look at the preview; the rebbe's recordings.
 Spoken models wait on the rebbe's recordings. Going live waits on the HoS's look at the preview.
 Going live waits on the HoS's look at the preview (no pull request until then).
