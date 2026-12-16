@@ -54,3 +54,6 @@ Done: MATH-G7 passed (all nine Pass 4); statuses, board, all page, CHANGES lines
 - Play lessons: `G2ONLY=g5-math/pv6a,g5-math/ord6 [G2SHOTS=<dir>] node docs/v2-all/program/run-test.js $PWD/v2/tests/g2-math-pv.js`. Page names are as in the test's LESSONS line (`times0`, not `g2-math/times0`). Want: `FAILS 0`. About 1-2 minutes a lesson.
 - Audit: add `STDAUDIT=<file.json> STDAUDIT_FAST=1` to the same command, then `python3 docs/v2-all/program/audit.py <file.json>` (it merges into `docs/v2-all/program/audit.json`; pages you did not rerun keep their old rows).
 - Push: `git push origin HEAD:claude/v2-all` after merging origin; never force; no pull request.
+
+## 2026-12-16 20:26 UTC: seat released (PROMPT-V5)
+session_01BjE2DdVDf7Ezn57MGSHEJY moved to REV4. The next 2L session starts at "MATH-G8 fixed, MATH-G8-FIX asked" above.
