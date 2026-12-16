@@ -76,10 +76,10 @@ GRU({
     lines: ['<b>Yehuda\'s list of what was in the box:</b>', 'an old small key, brown two letters, a red big star, a nice white candle'],
     steps: [
       T('an old small key, brown two letters, a red big star, a nice white candle', ['old', 'small', 'brown', 'two', 'red', 'big'], 'Tap the 6 words in the wrong order.', '<b>a small old key</b>, <b>two brown letters</b>, <b>a big red star</b>. <b>A nice white candle</b> is right.', { pay: 'All six!' }),
-      B('a small old key', 'Fix it. Size first.', 'Size, then age: <b>a small old key</b>.', [], { from: 'an old small key', to: 'a small old key' }),
-      B('two brown letters', 'Fix it. How many first.', 'How many first: <b>two brown letters</b>.', [], { from: 'brown two letters', to: 'two brown letters' }),
-      B('a big red star', 'Fix it. Size first.', 'Size, then color: <b>a big red star</b>.', [], { from: 'a red big star', to: 'a big red star' }),
-      B('a nice white candle', 'Build the line that was right.', 'What you think, then color: <b>a nice white candle</b>.', [], { to: 'a nice white candle' })
+      B('A small old key', 'Fix it. Size first.', 'Size, then age: <b>a small old key</b>.', [], { from: 'an old small key', to: 'A small old key' }),
+      B('Two brown letters', 'Fix it. How many first.', 'How many first: <b>two brown letters</b>.', [], { from: 'brown two letters', to: 'Two brown letters' }),
+      B('A big red star', 'Fix it. Size first.', 'Size, then color: <b>a big red star</b>.', [], { from: 'a red big star', to: 'A big red star' }),
+      B('A nice white candle', 'Build the line that was right.', 'What you think, then color: <b>a nice white candle</b>.', [], { to: 'A nice white candle' })
     ] },
   oops: { who: 'Binyamin', say: 'Binyamin wrote this. What went wrong?', wrote: 'Binyamin wrote: <b>We found a blue big box.</b>',
     opts: ['Size comes before color: a big blue box.', 'Color comes first: it was right.', 'It should be a box big blue.'], right: 0,
