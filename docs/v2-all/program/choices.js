@@ -6,7 +6,7 @@
      - a choice that is never the right answer anywhere in the lesson's picks with the same ask (MISTAKES 47), as a warning.
    Reads the lesson data the makers get (GRU grammar, WSU Word Study Levels 2-5, L1U Word Study Level 1). Math lessons make their
    items at random in code: seats 2L and 2L0 swept them by hand (FIX2.md); this check does not read them.
-   Usage: node docs/v2-all/program/choices.js [--md docs/v2-all/CHOICES.md]   (exit 1 when any 2-choice question is found) */
+   Usage: node docs/v2-all/program/choices.js [--md docs/v2-all/CHOICES.md] [-v] [--json (for audit.py)]   (exit 1 when any 2-choice question is found) */
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..'), APP = path.join(ROOT, 'v2', 'app');
 const strip = h => String(h && typeof h === 'object' ? (h.say || h.name || JSON.stringify(h)) : h).replace(/<[^>]+>/g, '').trim();
@@ -17,7 +17,7 @@ for (const d of fs.readdirSync(APP)) {
   for (const f of fs.readdirSync(dir).sort((a, b) => a.localeCompare(b, 'en', { numeric: true })))
     if (/\.js$/.test(f) && !/unit\.js$|^data\.js$|bank|^check-/.test(f)) files.push(path.join(dir, f));
 }
-let total = 0, warn = 0; const out = [];
+let total = 0, warn = 0; const out = [], byPage = {};   /* --json: { 'grammar/g2-1': { two: [...], never: [...] } } for audit.py */
 for (const f of files) {
   const src = fs.readFileSync(f, 'utf8'); let C = null;
   const ctx = { console, window: {}, PV: { pick: a => a[0], rnd: a => a, shuf: a => a }, STAGE: {} };
@@ -58,6 +58,7 @@ for (const f of files) {
     its.forEach(it => it.opts.forEach((x, j) => { const s = strip(x); offered[s] = (offered[s] || 0) + 1; if (j === it.right) right[s] = 1; }));
     for (const [s, n] of Object.entries(offered)) if (n >= 3 && n === its.length && !right[s]) never.push(`"${ask.slice(0, 50)}": "${s}" offered ${n} times, never right`);
   }
+  byPage[path.relative(APP, f).replace(/\.js$/, '')] = { two: bad, never: never };
   total += bad.length; warn += never.length;
   if (bad.length || never.length) out.push(`- **${rel}**` + bad.map(b => '\n  - ' + b).join('') + never.map(b => '\n  - warn (MISTAKES 47): ' + b).join(''));
 }
@@ -65,6 +66,7 @@ const head = ['# Rule 12 report (made by docs/v2-all/program/choices.js)', '',
   `Questions that can be guessed (2 choices, or a "tap every" too small): **${total}**. Choices that are never right (MISTAKES 47, warnings): **${warn}**.`,
   'Read: grammar (GRU), Word Study Levels 1-5 (WSU, L1U). Math makes its items in code and was swept by hand (FIX2.md). "Who\'s right?" (kind who) is left out: he also taps the reason.', ''];
 const txt = head.concat(out).join('\n') + '\n';
+if (process.argv.includes('--json')) { console.log(JSON.stringify(byPage)); process.exit(0); }
 const mi = process.argv.indexOf('--md'); if (mi > 0) fs.writeFileSync(path.join(ROOT, process.argv[mi + 1]), txt);
 console.log(head[2]); if (process.argv.includes('-v')) console.log(out.join('\n'));
 process.exit(total ? 1 : 0);
