@@ -54,7 +54,7 @@ GRU({
   ],
   we: [
     T('Because the map was wet, Avrumi drew a new one.', ['Because', 'the', 'map', 'was', 'wet'], PART, 'It cannot stand alone: <b>Because the map was wet</b>. It ends at the comma.', { hint: 'Start at Because. Stop at the comma.' }),
-    W('Which one is a complex sentence?', '', ['Avrumi', 'The rain fell all night, and the boys waited.'], ['Tzvi Hirsch', 'Until the rain stopped, the boys waited.'], 1, '<b>Until the rain stopped</b> cannot stand alone. The other is two whole sentences: compound.', { hint: 'Can both parts stand alone?', pay: 'Complex!' }),
+    W('Which one is a complex sentence?', '', ['Avrumi', 'The rain fell all night, and the boys waited.'], ['Tzvi Hirsch', 'Until the rain stopped, the boys waited.'], 1, '<b>Until the rain stopped</b> cannot stand alone. The other is two whole sentences: compound.', { c: ['Yehuda', 'The rain fell all night.'], hint: 'Can both parts stand alone?', pay: 'Complex!' }),
     P(WD, '<b>Stay under the ledge ___ the storm passes.</b>', ['because', 'until', 'if'], 1, 'Stay there up to the time the storm passes: <b>until</b>.', { hint: 'Say the sentence with each word.' }),
     P('Which one has the comma right?', '', ['If we stay together we will be safe.', 'If we stay together, we will be safe.', 'If, we stay together we will be safe.'], 1, 'The if part comes first, so the comma goes after it: <b>together,</b>', { hint: 'Find where the if part ends.' })
   ],
@@ -111,7 +111,7 @@ GRU({
     P(CC, '<b>While Tzvi Hirsch kept watch, Avrumi slept.</b>', CX, 2, '<b>While Tzvi Hirsch kept watch</b> cannot stand alone: <b>complex</b>.', { keep: true }),
     B('Because the rock was wet, Tzvi Hirsch slipped.', 'Move the because part to the front.', 'The because part comes first, so a comma goes after it.', [], { show: '<p class="spsent">Tzvi Hirsch slipped because the rock was wet.</p>' }),
     So('Can it stand alone?', ALONE, [['the rain stopped', 0], ['after the rain stopped', 1], ['if the dog barks', 1], ['the dog barks', 0]], 'Sentences: <b>the rain stopped, the dog barks</b>. Not done: <b>after ..., if ...</b>'),
-    W('Which one is a complex sentence?', '', ['Yehuda', 'Until Scout came, we waited.'], ['Binyamin', 'We waited, and Scout came.'], 0, '<b>Until Scout came</b> cannot stand alone: complex. The other is two whole sentences.'),
+    W('Which one is a complex sentence?', '', ['Yehuda', 'Until Scout came, we waited.'], ['Binyamin', 'We waited, and Scout came.'], 0, '<b>Until Scout came</b> cannot stand alone: complex. The other is two whole sentences.', { c: ['Avrumi', 'We waited for Scout.'] }),
     T('Avrumi cheered when the drone landed.', ['when', 'the', 'drone', 'landed'], PART, '<b>When the drone landed</b> is not done by itself.'),
     P(WD, '<b>Pack your poncho ___ it rains.</b>', ['if', 'until', 'but'], 0, 'You need it only if it rains: <b>if</b>.')
   ],
