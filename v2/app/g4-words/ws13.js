@@ -7,9 +7,9 @@ WSU({ pics: { badge: null },   /* here a badge is a prize pin, not the police st
 id: 'g4-ws13', skill: 'I can spell words with soft c and soft g.', builds: 'Unit 7: tch after a short vowel; Level 2 Unit 8: soft c and soft g', teams: 'dge|er|ir|ou',
 say: { page: 'p \u00b7 a \u00b7 ge (g says /j/, silent e makes a say its name)', cage: 'c \u00b7 a \u00b7 ge (g says /j/, silent e makes a say its name)', stage: 's \u00b7 t \u00b7 a \u00b7 ge (g says /j/, silent e makes a say its name)', huge: 'h \u00b7 u \u00b7 ge (g says /j/, silent e makes u say its name)', circus: 'c (says /s/) · ir · c (says /k/) · u · s', center: 'c (says /s/) · e · n · t · er', city: 'c (says /s/) · i · t · y', ounce: 'ou · n · ce (c says /s/)', face: 'f · a · ce (c says /s/, silent e makes a say its name)' },
 groups: [
- { bin: 'soft c', tap: 'c that says /s/', words: ['center', 'circus', 'city', 'ounce', 'face'] },
- { bin: 'ge', tap: 'ge, no d before it', tapSay: 'Tap words with ge and no d.', words: ['page', 'cage', 'huge', 'stage'] },
- { bin: 'dge', tap: 'dge', words: ['badge', 'wedge', 'bridge', 'judge'] }
+ { blank: 'c(?=[eiy])', bin: 'soft c', tap: 'c that says /s/', words: ['center', 'circus', 'city', 'ounce', 'face'] },
+ { blank: 'ge$', bin: 'ge', tap: 'ge, no d before it', tapSay: 'Tap words with ge and no d.', words: ['page', 'cage', 'huge', 'stage'] },
+ { blank: 'dge', bin: 'dge', tap: 'dge', words: ['badge', 'wedge', 'bridge', 'judge'] }
 ],
 SENT: {
  center: 'Put the vase in the ___ of the table.', circus: 'The juggler at the ___ threw ten balls!', city: 'Baltimore is a big ___.', ounce: 'Add one ___ of cheese.', face: 'Wash your ___ and hands.',

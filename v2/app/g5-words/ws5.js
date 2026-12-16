@@ -8,10 +8,10 @@ say: { were: 'w · ere (said /wer/)', heart: 'h · ear · t (ear says /ar/ here)
  midterm: 'mid · term', return: 're · turn', nerve: 'n · er · v · e (no word ends in v)', verse: 'v · er · s · e', swerve: 's · w · er · v · e (no word ends in v)',
  aboard: 'a · board (oar says /or/)', barge: 'b · ar · ge (g says /j/)', scarce: 's · c · ar · ce (said /skairs/)' },
 groups: [
- { bin: 'er', tap: 'er', tapSay: 'Tap words where /er/ is spelled er.', words: ['nerve', 'verse', 'stern', 'midterm', 'swerve'] },
- { bin: 'ir', tap: 'ir', tapSay: 'Tap words where /er/ is spelled ir.', words: ['squirt', 'thirst', 'shirt', 'squirm'] },
- { bin: 'ur', tap: 'ur', tapSay: 'Tap words where /er/ is spelled ur.', words: ['surf', 'lurk', 'spurts', 'lurch', 'blurt', 'spur', 'return'] },
- { bin: 'or, ear', tap: 'or or ear', tapSay: 'Tap words with /er/ spelled or, ear.', words: ['word', 'work', 'learning', 'yearns'] }
+ { blank: 'er', bin: 'er', tap: 'er', tapSay: 'Tap words where /er/ is spelled er.', words: ['nerve', 'verse', 'stern', 'midterm', 'swerve'] },
+ { blank: 'ir', bin: 'ir', tap: 'ir', tapSay: 'Tap words where /er/ is spelled ir.', words: ['squirt', 'thirst', 'shirt', 'squirm'] },
+ { blank: 'ur', bin: 'ur', tap: 'ur', tapSay: 'Tap words where /er/ is spelled ur.', words: ['surf', 'lurk', 'spurts', 'lurch', 'blurt', 'spur', 'return'] },
+ { blank: 'ear|or', bin: 'or, ear', tap: 'or or ear', tapSay: 'Tap words with /er/ spelled or, ear.', words: ['word', 'work', 'learning', 'yearns'] }
 ],
 SENT: {
  nerve: 'A ___ in my tooth hurt.', verse: 'We sang the first ___ of the song.', stern: 'The rebbi gave a ___ look.', midterm: 'We studied hard for the ___ test.', swerve: 'The bike had to ___ around the rock.',

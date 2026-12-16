@@ -6,9 +6,9 @@
 WSU({
 id: 'g4-ws2', say: { ache: 'a · ch (here ch says /k/) + silent e (it makes a say its name)' }, skill: 'I can spell long a six ways.', builds: 'Unit 1: short vowels; Level 2 Unit 11: long a', teams: 'eigh|ai|ay|ey',
 groups: [
- { bin: 'a_e', tap: 'a and silent e', words: ['pale', 'slate', 'face', 'ache', 'gate'] },
- { bin: 'ai, ay', tap: 'ai or ay', words: ['rail', 'drain', 'paint', 'clay', 'tray'] },
- { bin: 'eigh, ey, a', tap: 'eigh, ey or a', words: ['eight', 'weigh', 'they', 'obey', 'major'] }
+ { blank: 'a(?<k>[^aeiou]+)e$', bin: 'a_e', tap: 'a and silent e', words: ['pale', 'slate', 'face', 'ache', 'gate'] },
+ { blank: 'ai|ay', bin: 'ai, ay', tap: 'ai or ay', words: ['rail', 'drain', 'paint', 'clay', 'tray'] },
+ { blank: 'eigh|ey$|a(?=j)', bin: 'eigh, ey, a', tap: 'eigh, ey or a', words: ['eight', 'weigh', 'they', 'obey', 'major'] }
 ],
 SENT: {
  pale: 'He looked ___ when he was sick.', slate: 'The roof is made of gray ___.', face: 'Wash your ___ and hands.', ache: 'My legs ___ after the long hike.', gate: 'Close the ___ so the dog stays in.',
