@@ -1,0 +1,54 @@
+{
+  "id": "SKY-2G2-FIX2 (The Sky Bridges 2.0, re-review of 3G's re-review fixes)",
+  "reviewer": "independent (did not build it): session_012aQwm39Dp3x5v1Hp8qA3vY, seat 2L",
+  "date": "2026-12-16",
+  "kind": "game",
+  "files": [
+    "v2/app/games/sky-bridges/game.js (check(), right(), send())",
+    "v2/tests/sky-bridges.js"
+  ],
+  "verdict": "Needs work",
+  "scores": {
+    "look": 3,
+    "correctness": 3,
+    "excitement": 4,
+    "fun": 4,
+    "feel": 4,
+    "skill_is_the_mechanic": 4,
+    "handoff": 4,
+    "never_repetitive": 4,
+    "answers_per_minute": 4,
+    "difficulty_fits": 4,
+    "story_and_progress": 4,
+    "struggling_boy": 4,
+    "chromebook_speed": 4
+  },
+  "broccoli_test": "Passed: the number he types or judges is the beam's length.",
+  "wrong": [
+    "Pay for a wrong judgment: on a check turn where the friend's beam is right, tapping Fix it lays the beam, says 'It did fit! Type its length.', and the friend's number he then types counts as right first time (R.right 1 -> 2, R.answers [1,1], 10 cents, streak goes on). He judged wrong and was handed the answer. Played: S2 at 1366, friend built 6, 15 - 9."
+  ],
+  "checked": [
+    "node v2/tests/sky-bridges.js: all green (bank 36 levels, 1,659 facts; 1366 A2, 390 M4, 1366 MT, 390 DZ, 390 ZZ/H1/D0, 1366 TA; G6 random taps, no errors).",
+    "Played S2 to the Check the beam turn three ways with a script (v2/app/games/sky-bridges/index.html?lv=S2, built with v2/build.js): 1366 Fix it on a right beam; 390 It fits on a wrong beam (8 for 13 - 4); 1366 Fix it on a short beam (5 for 11 - 5). No page errors.",
+    "Fix it on a short beam: the friend's planks are laid with a glowing hollow where the missing plank goes, then the keypad opens; his right answer builds the bridge. The look-and-judge moment 3G asked for is there.",
+    "It fits on a wrong beam: the buttons go ('Let's see!'), the beam falls short, the WHY card opens with Remember and 'Build it right'.",
+    "It fits on a right beam: the friend's face turns happy with 'It fits!' (right()).",
+    "The cloud-sea seam at 1366: not seen in the three plays."
+  ],
+  "flaws": [
+    "Fix it on a beam that fits is paid as right first time (see wrong).",
+    "After It fits on a wrong beam the WHY card says 'You built 8. Your beam was too short.' He did not build it; his friend did and he said it fits.",
+    "Fix it on a short or long beam: the glowing hollow (or the red planks) shows exactly how many planks are missing, so a boy can count the hollow instead of working out the fact. Fine for a near miss of 1; with 2-3 it turns into counting.",
+    "Look is still 3: painted people wait on GAMES-SKY-2 (unchanged)."
+  ],
+  "change": [
+    "(1) Fix it on a beam that fits is a miss: no pay, the streak breaks (it.again or the same path as a wrong answer), and the line says 'It did fit! Next time tap It fits.' before he types.",
+    "(2) WHY after a wrong It fits names the friend: 'Tzvi built 8. It was too short. 13 - 4 = 9.'",
+    "(3) Optional: lay the friend's beam without the glowing hollow count (the beam just falls or sticks out), so he still works the fact."
+  ],
+  "not_checked": [
+    "Chapters 3-5 check turns (x, /, place value): the bank's choices() is the same for every level.",
+    "Sound."
+  ],
+  "ship_rule": "Not yet: a wrong judgment is paid (correctness 3). Fix (1) and (2), then re-review."
+}

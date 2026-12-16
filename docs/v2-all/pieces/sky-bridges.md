@@ -116,3 +116,9 @@ The 3 changes that matter most: (1) the painted people (GAMES-SKY-2); (2) "Check
 - "Check the beam" is now a look-and-judge moment: **Fix it** lays the friend's beam across the gap first (his planks and colours; it falls short with the glowing hollow, sticks out with red planks, or lands), the banner says "Too short!", "Too long!" or "It did fit!", then the keypad opens. **It fits** clears the buttons ("Let's see!") and lays his beam for real; on a right one the friend's face turns happy and says "It fits!".
 - The light band in the sky at 1366 (review 2) is gone: it was the seam where the cloud sea's picture repeats (it drifted with the sea); the tiles now meet mirrored.
 - Still open: the painted people (order GAMES-SKY-2, not back yet).
+
+## Re-review SKY-2G2-FIX2 (2L, session_012aQwm39Dp3x5v1Hp8qA3vY, 2026-12-16): Needs work
+File `docs/v2-gallery/reviews/sky-bridges-2l.json`. Check the beam now shows the friend's beam (3G's change 2 done); the panel clears and the friend cheers (change 3 done). To fix:
+1. **Money (must):** Fix it on a beam that fits is paid as right first time: the beam lands, "It did fit! Type its length.", he types the friend's number and gets 10 cents and keeps his streak. Make it a miss (no pay, streak breaks; "It did fit! Next time tap It fits.").
+2. After It fits on a wrong beam the WHY card says "You built 8"; name the friend ("Tzvi built 8. It was too short.").
+3. Optional: the glowing hollow shows how many planks are missing, so he can count it instead of working the fact; let the beam just fall short or stick out.
