@@ -824,7 +824,7 @@
      },
      {
       "skill": "Doubles and doubles + 1",
-      "lesson": "",
+      "lesson": "/g1-math/dbl.html",
       "source": "Mrs. Khaver's Tashbar math books (sources/math-her-books.md)",
       "code": "MATH.OPS.L02.04",
       "game": "The Sky Bridges, levels A2 Doubles, A4 Near doubles"
@@ -2153,10 +2153,10 @@
      },
      {
       "skill": "Multiword subjects",
-      "lesson": "",
+      "lesson": "/grammar/g3-8.html",
       "source": "her Grade 3 grammar book, lesson 10",
       "code": "GRAM.L03.06",
-      "game": "The Switch Yard (level to come)"
+      "game": "The Switch Yard (Level 3 line to come: the whole subject)"
      },
      {
       "skill": "Complete sentences and fragments",
@@ -2673,7 +2673,7 @@
      },
      {
       "skill": "Possessive nouns",
-      "lesson": "",
+      "lesson": "/grammar/g4-10.html",
       "source": "her Grade 4 grammar book (Wonders order, same order as her Grade 3 and 5 books; page order to check)",
       "code": "GRAM.L04.10",
       "game": "The Switch Yard (level to come)"

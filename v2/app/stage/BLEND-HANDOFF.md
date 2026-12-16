@@ -15,6 +15,11 @@ Session session_011aBuQsUyEB9yyCFTy1sAVr, 2026-12-16.
 ## Review
 - BLEND-1: REV3 Needs work (Snowline trap); BLEND-1-FIX: **Pass** (seat 2L, `docs/v2-gallery/reviews/blend-1-fix-2l.json`). Its notes: (1) the safety exit waits 6 min after load: kept, it is only a net while the test forces every ready game to post half-done; (2) The Switch Yard's own end card: already played to "Back to the lesson" + half-done by `v2/tests/switch-yard.js` (1366 run from `?skill=GRAM.L02.01&from=lesson`).
 
+## Session session_019CjfB3iZzUBn1XCHhUmSbs (2026-12-16, from 15:20 UTC)
+- The kit's handoff test failed: grammar/g2-12 was built and The Switch Yard has its line O12, but HALF.map did not name it. Fixed, with three more built lessons whose line exists through the bank's `also` codes: g2-11 (G1 A Flock of Words), g2-14 (N4 Action Words 3), g4-8 (P1 One or Many). Each opened in the game at 1366 and 390 on the right line, no errors.
+- `v2/tests/half.js` now reads a level the way the game's `rung()` does (its own code or an `also` code), so a built lesson whose line is reached through `also` fails the test until it is mapped; the "no game" list also covers g1-math and g1-words. `node v2/tests/half.js`: 0 FAIL.
+- Still "Coming soon" (no level in the game yet, owners: 3G for The Switch Yard, 3G2 for The Case Files, 2G for The Builders' Yard, 1G for Snowline): grammar g2-15, g3-1, g3-2, g3-4, g3-5, g4-1..g4-7, g4-9 (Switch Yard); g2-13, g3-3 (Case Files); 21 math lessons on the Yard (g1-math count20, tens1-4; g2-math add1-4, sub1, sub2, word1, word2; g3-math col3, est1, est2, pv10k, word3; g4-math pv5a-c); g1-words ws1-5 (Snowline). 33 built math lessons have no game in program.json at all (list in the test output).
+
 ## Next (exact)
 1. DONE 2026-12-16: Snowline posts half-done; `back: false` removed; g2-words ws1-15 open Snowline.
 2. When 2L fills `game`/`code` in program.json for the 19 math lessons: run `mk.py` (plan.js) and `node v2/tests/half.js`.
