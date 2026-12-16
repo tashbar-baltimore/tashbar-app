@@ -93,5 +93,5 @@ GRU({
     W('Is it a sentence? Who\'s right?', '<b>Under the wet roof.</b>', ['Shmuli', 'It is a sentence.'], ['Eli', 'It is a fragment.'], 1, 'Who? What happened? It does not say. A fragment.')
   ],
   done: { say: 'I can tell a sentence from a fragment!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
-    made: 'The lines you fixed in Eli\'s note', home: 'say one sentence about your day. Tell who, and what he did.' }
+    made: 'The lines you fixed in Eli\'s note', home: 'Say one sentence about your day. Tell who, and what he did.' }
 });

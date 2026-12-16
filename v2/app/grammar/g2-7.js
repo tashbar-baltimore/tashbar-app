@@ -20,18 +20,18 @@ GRU({
   ],
   teach: [
     { label: 'person, place, thing', title: 'A <em>noun</em> names a person, place or thing.', text: 'Zeidy bought a bun at the park.',
-      steps: [['<b>Zeidy</b> is a person. A noun.', [0], 'hA'], ['<b>bun</b> is a thing. A noun.', [3], 'hD'], ['<b>park</b> is a place. A noun.', [6], 'hB']],
+      steps: [['<b>Zeidy</b> is a person. A noun.', [0], 'hA'], ['<b>Bun</b> is a thing. A noun.', [3], 'hD'], ['<b>Park</b> is a place. A noun.', [6], 'hB']],
       end: 'Person, place or thing? It is a noun.' },
     { label: 'the a test', title: 'A test: can <em>the</em> go in front?', text: 'The boys ran to the store.',
-      steps: [['<b>the boys</b>: yes! <b>boys</b> is a noun.', [1], 'hA'], ['<b>the store</b>: yes! <b>store</b> is a noun.', [5], 'hB'], ['<b>the ran</b>? No. <b>ran</b> is an action, not a noun.', [2], 'hC']],
+      steps: [['<b>The boys</b>: yes! <b>Boys</b> is a noun.', [1], 'hA'], ['<b>The store</b>: yes! <b>Store</b> is a noun.', [5], 'hB'], ['<b>The ran</b>? No. <b>Ran</b> is an action, not a noun.', [2], 'hC']],
       end: 'Most nouns can have the or a in front. Names are nouns too.' },
     { label: 'animals too', title: 'Animals are nouns too.', text: 'A bird sat on the box.',
-      steps: [['<b>bird</b>: an animal. A noun.', [1], 'hA'], ['<b>box</b>: a thing. A noun.', [5], 'hD'], ['<b>sat</b> and <b>on</b> are not nouns.', [2, 3], 'hC']],
+      steps: [['<b>Bird</b>: an animal. A noun.', [1], 'hA'], ['<b>Box</b>: a thing. A noun.', [5], 'hD'], ['<b>Sat</b> and <b>on</b> are not nouns.', [2, 3], 'hC']],
       end: 'People, places, animals and things are nouns.' }
   ],
   we: [
     So('Sort: person, place or thing?', PPT, [['father', 0], ['park', 1], ['coin', 2], ['store', 1], ['boy', 0], ['box', 2]], 'People: <b>father, boy</b>. Places: <b>park, store</b>. Things: <b>coin, box</b>.', { hint: 'Who? Where? What?' }),
-    W('Is it a noun? Who\'s right?', '<b>jumped</b>', ['Dovid', 'Yes, it is a noun.'], ['Avi', 'No, it is an action.'], 1, '<b>the jumped</b> makes no sense. It is an action, not a noun.', { hint: 'Try the in front of it.', pay: 'Avi tried the test!' }),
+    W('Is it a noun? Who\'s right?', '<b>jumped</b>', ['Dovid', 'Yes, it is a noun.'], ['Avi', 'No, it is an action.'], 1, '<b>The jumped</b> makes no sense. It is an action, not a noun.', { hint: 'Try the in front of it.', pay: 'Avi tried the test!' }),
     T('The boys sold plums at the stand.', ['boys', 'plums', 'stand'], 'Tap the three nouns.', 'Nouns: <b>boys, plums, stand</b>. You can say the boys, the plums, the stand.', { hint: 'Try the in front of each word.' }),
     So('Sort: noun or not a noun?', NN, [['bun', 0], ['sold', 1], ['street', 0], ['happy', 1]], 'Nouns: <b>bun, street</b>. <b>the sold</b> and <b>the happy</b> make no sense alone.', { hint: 'Try the in front.' })
   ],
@@ -42,7 +42,7 @@ GRU({
     P('Which word is a noun?', '', ['jumped', 'kitchen', 'quickly'], 1, 'You can say <b>the kitchen</b>. A place. A noun.'),
     P('Which word is a noun?', '', ['basket', 'sweetly', 'gave'], 0, 'You can say <b>a basket</b>. A thing. A noun.'),
     So('Sort: person, place or thing?', PPT, [['rebbe', 0], ['yard', 1], ['plum', 2], ['shul', 1], ['cousin', 0], ['cup', 2]], 'People: <b>rebbe, cousin</b>. Places: <b>yard, shul</b>. Things: <b>plum, cup</b>.'),
-    W('Is it a noun? Who\'s right?', '<b>baker</b>', ['Chaim', 'Yes, a person.'], ['Naftali', 'No, an action.'], 0, '<b>the baker</b> makes sense. A baker is a person. A noun.')
+    W('Is it a noun? Who\'s right?', '<b>baker</b>', ['Chaim', 'Yes, a person.'], ['Naftali', 'No, an action.'], 0, '<b>The baker</b> makes sense. A baker is a person. A noun.')
   ],
   L2: [
     T('Abba put the plums in a box.', ['Abba', 'plums', 'box'], 'Tap the three nouns.', 'Nouns: <b>Abba, plums, box</b>.'),
@@ -71,7 +71,7 @@ GRU({
     ] },
   oops: { who: 'Dovid', say: 'Dovid tapped these as nouns. What went wrong?', wrote: 'The <b>happy</b> boys <b>ran</b> to the park.',
     opts: ['Happy and ran are not nouns.', 'Boys is not a noun.', 'Park is not a noun.'], right: 0,
-    why: '<b>the happy</b>? <b>the ran</b>? They make no sense alone. The nouns are <b>boys</b> and <b>park</b>.', pay: 'Use the test!',
+    why: '<b>The happy</b>? <b>the ran</b>? They make no sense alone. The nouns are <b>boys</b> and <b>park</b>.', pay: 'Use the test!',
     fix: T('The happy boys ran to the park.', ['boys', 'park'], 'Tap the two real nouns.', 'Nouns: <b>boys, park</b>.') },
   mixed: [
     B('Eli smiled and waved.', 'Join them with and. Build it.', 'Say <b>Eli</b> once: <b>Eli smiled and waved.</b>', ['Eli'], { show: '<p class="spsent">Eli smiled.<br>Eli waved.</p>' }),
@@ -81,18 +81,18 @@ GRU({
   ],
   check: [
     So('Sort: noun or not a noun?', NN, [['bench', 0], ['sang', 1], ['father', 0], ['soft', 1]], 'Nouns: <b>bench, father</b>.'),
-    P('Which word is a noun?', '', ['quietly', 'clapped', 'garden'], 2, '<b>the garden</b>: a place. A noun.'),
+    P('Which word is a noun?', '', ['quietly', 'clapped', 'garden'], 2, '<b>The garden</b>: a place. A noun.'),
     T('The rebbe read a story to the boys.', ['rebbe', 'story', 'boys'], 'Tap the three nouns.', 'Nouns: <b>rebbe, story, boys</b>.'),
     T('A bird landed on the roof.', ['bird', 'roof'], 'Tap the two nouns.', 'Nouns: <b>bird, roof</b>.'),
     So('Sort: person, place or thing?', PPT, [['uncle', 0], ['kitchen', 1], ['spoon', 2], ['street', 1], ['neighbor', 0], ['bag', 2]], 'People: <b>uncle, neighbor</b>. Places: <b>kitchen, street</b>. Things: <b>spoon, bag</b>.'),
     B('Abba bought a lemon.', 'Add a noun that names a thing.', 'A thing: <b>lemon</b>.', ['sang'], { show: '<p class="spsent">Abba bought a ___.</p>' }),
-    W('Is it a noun? Who\'s right?', '<b>slowly</b>', ['Eli', 'Yes, it is a noun.'], ['Shmuli', 'No, it is not.'], 1, '<b>the slowly</b> makes no sense. Not a noun.'),
+    W('Is it a noun? Who\'s right?', '<b>slowly</b>', ['Eli', 'Yes, it is a noun.'], ['Shmuli', 'No, it is not.'], 1, '<b>The slowly</b> makes no sense. Not a noun.'),
     T('Eli left his hat in the car.', ['Eli', 'hat', 'car'], 'Tap the three nouns.', 'Nouns: <b>Eli, hat, car</b>.'),
-    P('Which word is a noun?', '', ['bakery', 'tiny', 'carried'], 0, '<b>the bakery</b>: a place. A noun.'),
+    P('Which word is a noun?', '', ['bakery', 'tiny', 'carried'], 0, '<b>The bakery</b>: a place. A noun.'),
     B('The boys played in the yard.', 'Add a noun that names a place.', 'A place: <b>yard</b>.', ['played'], { show: '<p class="spsent">The boys played in the ___.</p>' }),
     So('Sort: noun or not a noun?', NN, [['window', 0], ['drank', 1], ['rabbi', 0], ['over', 1]], 'Nouns: <b>window, rabbi</b>.'),
     T('My brother fed the fish.', ['brother', 'fish'], 'Tap the two nouns.', 'Nouns: <b>brother, fish</b>.')
   ],
   done: { say: 'I can find the nouns in a sentence!', pic: '/pics/g1-snack-p8.webp', alt: 'Happy boys eat plums and buns at the stand',
-    made: 'The sign you filled with nouns', home: 'name five nouns in your kitchen. Try the in front of each one.' }
+    made: 'The sign you filled with nouns', home: 'Name five nouns in your kitchen. Try the in front of each one.' }
 });

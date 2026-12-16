@@ -93,5 +93,5 @@ GRU({
     So('Does it tell or ask? Sort.', TA, [['Where did it go', 1], ['It fell down', 0], ['Can you see it', 1], ['I see it', 0]], 'Asks: <b>Where did it go? Can you see it?</b>')
   ],
   done: { say: 'I can tell a statement from a question!', pic: '/pics/g1-sukkah-p7.webp', alt: 'Abba, Shmuli, Eli and Zeidy eat soup in the sukkah',
-    made: 'The questions you fixed for Zeidy', home: 'ask someone at home three questions. Start one with why.' }
+    made: 'The questions you fixed for Zeidy', home: 'Ask someone at home three questions. Start one with why.' }
 });
