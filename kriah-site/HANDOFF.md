@@ -242,10 +242,10 @@ Work order (each step committed and pushed when it works; the preview updated at
    courtyard celebrates a new rank (General cheers, Yanky crowned, fireworks). Test: play-course. [done]
 9. Shields for brothers: each boy's shield on the readers' gate shows his rank and land; the family list shows his lesson. [done]
 10. After a checkup, if he already reads whole lands solidly (brain steps, LAND_NEEDS in app.js), the reward screen offers
-    the grown-up "Start him at <land>" (never automatic). [done; not yet covered by a test: play-local's checkup boy mixes
-    Beis/Kaf, so no offer shows]
-NEXT (FRONT seat), exact next step: a test for the skip offer (a boy whose steps are all solid), then look at the rank
-ceremony and shields at 390; spoken models wait on the rebbe's recordings.
+    the grown-up "Start him at <land>" (never automatic). "Solid" = the step is done, or he read at least 4 (and 60%) of its
+    items and each was right the last time, because a boy takes the checkup only once. Test: play-local (Dovid). [done]
+NEXT (FRONT seat), exact next step: look at the rank ceremony, shields and the skip box at 390 wide; then the castle
+ceremony when a land's castle opens at the end of its check lesson (quest.js end()); spoken models wait on the rebbe's recordings.
 Going live waits on the HoS's look at the preview (no pull request until then).
 Notes: the checkup is now only in the grown-ups' screen ([data-go=check]); the course starts every boy at the Garden of Sounds
 (HoS: everyone starts from Alef). Later: let a strong checkup skip him ahead whole lands; the report and Map Room follow the course;

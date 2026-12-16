@@ -144,6 +144,7 @@ const ok = (c,m) => { if(!c){ console.log('FAIL', m); process.exitCode = 1; } el
     await p.click('[data-go=check]'); await p.click('#fgo');
     for (let n=0; n<400; n++) { if (await p.$('#mbgo')) { await p.click('#mbgo'); continue; } if (await p.$('#fixdone')) { await p.click('#fixdone'); continue; } if (await p.$('#tdone')) { await p.click('#tdone'); continue; } if (!await p.$('[data-a=RIGHT]')) break; await p.click('[data-a=RIGHT]'); }
     await p.waitForSelector('.reward'); ok(!(await p.$('.newrank')), 'everyone starts at Alef: an all-right checkup does not skip him ahead');
+    ok(!!await p.$('#skipgo') && await p.evaluate(()=>((__kriah.K.S.course||{}).at||0)===0), 'after an all-right checkup the grown-up is offered to start him further along, and nothing moved by itself');
     // over the next days he reads every item of the first three ranks right again (the sure rounds); then a practice shows the new-rank crown
     await p.evaluate(()=>{ const K=__kriah.K, d=Math.floor(Date.now()/864e5); const steps=['ear','let','nek','beat','two','closed','sheva','long','siddur'];
       K.BANK.filter(i=>steps.includes(i.step)).forEach(i=>{ K.record(i.id,true,null,300,d-2,'today'); K.record(i.id,true,null,300,d-1,'today'); }); });

@@ -703,7 +703,10 @@ function homeGame(){ const T=Game.treasure(K), streak=Game.dayStreak(K.S, today(
 let lastWasCheck = false;
 const LAND_NEEDS = [['ear'], ['let','nek','beat','two','closed','quiet','yud','vav'], null, null, null, null, ['sheva','sheva2','long'], ['chataf','dagesh','endpasach','katan'], ['siddur','phrase','line']];
 function skipTarget(){ const C=window.KriahCourse; if(!C) return null; const cur=C.SEQ[C.at(K.S)].u; let u=0;
-  while(u<8){ const need = LAND_NEEDS[u] || LAND_NEEDS[1]; if(!need.every(s=>K.stepDone(s))) break; u++; }
+  // a step is strong when it is done, or when he read at least 4 of its items and every one he read was right the last time (the checkup itself counts)
+  const strong = st => { if(K.stepDone(st)) return true; const xs = K.BANK.filter(i=>i.step===st), seen = xs.filter(i=>K.S.items[i.id]&&K.S.items[i.id].h.length);
+    return seen.length >= Math.min(4, xs.length) && seen.length >= xs.length*.6 && seen.every(i=>{ const h=K.S.items[i.id].h; return h[h.length-1].ok; }); };
+  while(u<8){ const need = (LAND_NEEDS[u] || LAND_NEEDS[1]).filter(st=>K.BANK.some(i=>i.step===st)); if(!need.length || !need.every(strong)) break; u++; }
   if(u<=cur) return null; const i = C.SEQ.findIndex(x=>x.u===u); return i<0 ? null : {i, land:C.LANDS[u].name}; }
 function skipOffer(){ if(!lastWasCheck) return ''; lastWasCheck = false; const t = skipTarget(); if(!t) return '';
   setTimeout(() => { const b = document.getElementById('skipgo'); if(b) b.onclick = () => { const C=window.KriahCourse; K.S.course = K.S.course || {}; K.S.course.at = t.i; save(true);
