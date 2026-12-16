@@ -1,7 +1,7 @@
 /* v2/app/g5-words/ws22.js: Grade 5 Word Study, Unit 22 (Homophones). Code WS.G5.U22.
    SOURCE: Mrs. Khaver's Words Book 5, Unit 22: her skill and all 20 words (sweet suite pray prey poll pole waste waist manor manner pier peer currant current presence presents council counsel stationery stationary); review eruption forgetful allergic kernel colonel.
    New rule: homophones sound the same but have different spellings and meanings. The sentence tells you which spelling to use.
-   Memory helps: stationEry has e for envelope; stationAry has a for stAy. The sort is by last letter (a look-carefully warm-up); the real work is choosing the spelling from the sentence, the clue and the paragraph. Builds on: Grade 4 Unit 27. Engine: ../g2-words/ws-unit.js. */
+   Memory helps: stationEry has e for envelope; stationAry has a for stAy. The sort is by meaning (person or animal / thing or place / action, idea or describing word; current is left out: it can be a thing or a flow); the real work is choosing the spelling from the sentence, the clue and the paragraph. Builds on: Grade 4 Unit 27. Engine: ../g2-words/ws-unit.js. */
 WSU({
 id: 'g5-ws22', skill: 'I can choose the right homophone.', builds: 'Level 4 Unit 27: homophones', teams: 'ee|ui|ay|ey|ai|ie|ou|er|or|ar|ll',
 say: { sweet: 'sweet: a taste, like sugar', suite: 'suite: a set of rooms (ui says /wee/)', pray: 'pray: talk to Hashem', prey: 'prey: an animal that is hunted', poll: 'poll: a vote (two l’s)', pole: 'pole: a long stick (o, silent e)', waste: 'waste: to use up for nothing', waist: 'waist: the middle of your body (ai)',
@@ -9,10 +9,9 @@ say: { sweet: 'sweet: a taste, like sugar', suite: 'suite: a set of rooms (ui sa
  presence: 'pres · ence: being there', presents: 'pres · ents: gifts', council: 'coun · cil: a group that decides', counsel: 'coun · sel: advice', stationery: 'sta · tion · er · y: paper (e for envelope)', stationary: 'sta · tion · ar · y: not moving (a for stay)',
  eruption: 'erupt + ion', forgetful: 'forget + ful', allergic: 'al · ler · gic', kernel: 'ker · nel: a seed of corn', colonel: 'col · o · nel: an army officer (says kernel!)' },
 groups: [
- { bin: 'ends with e', tap: 'e at the end', tapSay: 'Tap words that end in e.', words: ['suite', 'pole', 'waste', 'presence'] },
- { bin: 'ends with y', tap: 'y at the end', tapSay: 'Tap words that end in y.', words: ['pray', 'prey', 'stationery', 'stationary'] },
- { bin: 'ends with r', tap: 'r at the end', tapSay: 'Tap words that end in r.', words: ['manor', 'manner', 'pier', 'peer'] },
- { bin: 'ends with t, l or s', tap: 't, l or s at the end', tapSay: 'Tap words ending in t, l or s.', words: ['sweet', 'poll', 'waist', 'currant', 'current', 'presents', 'council', 'counsel'] }
+ { bin: 'people or animals', tap: 'a person or animal', tapSay: 'Tap words for people or animals.', words: ['prey', 'peer', 'council'] },
+ { bin: 'things or places', tap: 'a thing or place', tapSay: 'Tap words for things you can touch.', words: ['suite', 'pole', 'waist', 'manor', 'pier', 'currant', 'presents', 'stationery'] },
+ { bin: 'actions, ideas or how it is', tap: 'an action, idea or describing word', tapSay: 'Tap words that are not people or things.', words: ['pray', 'waste', 'manner', 'presence', 'counsel', 'poll', 'sweet', 'stationary'] }
 ],
 SENT: {
  sweet: 'The cake tasted very ___.', suite: 'The family stayed in a hotel ___.', pray: 'We ___ three times a day.', prey: 'The owl swooped down on its ___.', poll: 'The class took a ___ to pick a trip.', pole: 'The flag waved on a tall ___.', waste: 'Don’t ___ food.', waist: 'He tied a belt around his ___.',
@@ -24,7 +23,7 @@ RHY: [ ['pole', ['goal', 'hole'], ['pale', 'pier']], ['peer', ['steer', 'cheer']
 warm: [ ['eruption', 'The volcano had an eruption.'], ['forgetful', 'Zeidy is forgetful.'] ],
 review: [ ['allergic', 'He is allergic to nuts.'], ['kernel', 'A corn kernel popped.'] ],
 heart: [ ['colonel', 'The colonel led the army.'] ],
-sortSay: 'Sort by the last letter.', sortHint: 'Look carefully at the very end.',
+sortSay: 'Sort by what each word means.', sortHint: 'Think of its meaning. The spelling tells you which one.',
 hook: { label: 'The bakery', title: 'The cakes smell so <em>sweet</em>.', pic: '/pics/bakery-bread-shelves.webp', alt: 'Shelves of fresh bread and cakes in a bakery',
  lines: ['<b>sweet</b> and <b>suite</b> sound the same.', 'sweet: a taste. suite: a set of rooms.', 'The sentence tells you which one!'] },
 hookb: { kind: 'pick', say: 'Which word fits?', show: '<p class="spsent">The cake tasted very ___.</p>', opts: ['suite', 'sweet'], right: 1, n: 'ee',

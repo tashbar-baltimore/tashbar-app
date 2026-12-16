@@ -231,7 +231,7 @@ All five pass (`docs/v2-gallery/reviews/math-g6-fix-rev3.json`): every point of 
 
 ## Batch 7, MATH-G7 (2L, session_01BjE2DdVDf7Ezn57MGSHEJY, 2026-12-16): g5-math expr6, eq6
 - expr6 (MATH.OPS.L06.07, 5.OA.A.2): words to an expression and back (sum, difference, product, twice, half); compare without working it out ("Top: 3 × (1,250 + 875)", "Sum: 1,250 + 875": 3 times the sum / 3 more than the sum / ...). Story: Friday at the bakery. Big moment: five orders, pick then work out (order 4 compares to order 1, then finds 5 × 96).
-- eq6 (MATH.OPS.L06.08): bar model to equation, find n with the opposite sign (kind barq), put n back (Yes/No about half). Five shapes: n + a = w, a + n = w, k × n = w, n − a = b, w − n = b, so no one word gives the sign. Story: savings jars. Big moment: five jars, 3 steps each.
+- eq6 (MATH.OPS.L06.08): bar model to equation, find n from the bar (n a part: whole take away the known part; n the whole: add the parts; equal parts: divide; kind barq), put n back (Yes/No about half). Five shapes: n + a = w, a + n = w, k × n = w, n − a = b, w − n = b, so no one word gives the sign. Story: savings jars. Big moment: five jars, 3 steps each.
 - The program row's plan said word6.html; the lesson is eq6 (decided in the HANDOFF before).
 - After MATH-G7-FIX was asked: expr6 and eq6 big moments show one catalog picture per order / jar (challah tray, rugelach boxes, cookies, bakery; coin jar, pushka, coin stacks, seforim shelf). 4 OK, 0 fails.
 
@@ -240,3 +240,6 @@ The two Grade 2 gap rows (MATH.OPS.L03.03). Level 1 (seat 2L0, `g1-math`) teache
 - **g2-math fact1, "Add facts to 20: pick the fast way"**: review a double and a count-on; teach 1 count on from the bigger number (3 + 9: start at 9), teach 2 doubles and near doubles (7 + 8 = 7 + 7 + 1), teach 3 make a ten (8 + 5 = 8 + 2 + 3, ten frames); Who's right? (9 + 4 by counting on 4 vs counting on 9); practice: name the way, then answer (it.then), and plain facts; big moment: five bridge planks, each a fact he must say the way for and answer, a wrong way shows the long count; check mixes all three. Game half: The Sky Bridges (C1, A2, A4, A3, A1, A5, A6).
 - **g2-math fact2, "Take-away facts: think addition"**: count back for − 1, 2, 3; think addition (13 − 8: 8 + ? = 13); fact families (8, 5, 13: four facts); missing addend (6 + ? = 14). Big moment: five fact-family houses (three numbers, four facts, one decoy fact that is not in the family). Game half: The Sky Bridges (A7, S1, S2, FX).
 - Keys to watch: decoys never another right way (9 + 4 can be counted on OR made a ten: the 'way' picks list only one right way per item, or ask "Which way is fastest?" only where one way clearly is); answers within 20; no keyword tells the sign (MISTAKES 7b); right choice not always the middle (3e).
+
+## MATH-G7-FIX re-review (1L0, 2026-12-16): Pass, all nine 4 (`reviews/math-g7-fix-1l0.json`)
+- 'opposite sign' wording on this card fixed. The two program.json rows on div6b are on purpose: the Grade 4 map row 'Divide by 2 digits' (MATH.OPS.L06.02) notes it is taught in Grade 5 and points to the Grade 5 lesson, so the Grade 4 row is not shown as a gap.

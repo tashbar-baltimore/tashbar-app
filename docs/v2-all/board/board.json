@@ -344,7 +344,9 @@
      "/g5-math/mul6.html",
      "/g5-math/div6a.html",
      "/g5-math/div6b.html",
-     "/g5-math/ord6.html"
+     "/g5-math/ord6.html",
+     "/g5-math/expr6.html",
+     "/g5-math/eq6.html"
     ],
     "games": [
      {
