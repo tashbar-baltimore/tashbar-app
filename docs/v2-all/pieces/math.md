@@ -75,3 +75,11 @@
 - time1: v2/tests/g2-math-pv.js LESSONS still says `product: 3` for time1; it shows 5 clocks, so the test fails at both sizes. Set it to 5.
 - word1 card 5: "How many did he bake?" can mean the second batch; say "altogether". The rules check also wants a picture on teach1-3, we3, we4 and mixed (8 of 14 screens have none).
 - len2: big moment 4 steps (aim 5+).
+
+## Review from REV2, part 5 (2026-12-16): frac1, data1, num1, num2, word2 (`docs/v2-gallery/reviews/g2-math-rev2-b5.json`)
+- No wrong answers; all five Ready for final review (lowest 3). num2 MEETS THE RULES. Every Grade 2 math lesson now has a REV2 review.
+- Rules check: big moment under 5 steps in frac1 (4), data1 (3), num1 (4), word2 (0: its two make-a-story builds use PV.pad and taps the check cannot count; add STAGE.item per story step or count it, then the real number shows).
+- The 3 changes that matter most:
+  1. word2 story(): no bold clue words in practice, mixed and check, and add word1's "how many more does he need" kind (MISTAKES 7b, the same fix word1 got).
+  2. frac1 "What part is shaded?" and num2 "Which adding matches?" are picks in practice and the check (like geo1, pv4): taps that need counting or building.
+  3. Small words: num1 big2 why "9 + 1 = 10" should be "5 pairs, 5 + 5 = 10"; frac1 "more parts means smaller pieces" needs "of the same cake"; data1 we2's Chaim mistake; word2's "How many 125" row label.
