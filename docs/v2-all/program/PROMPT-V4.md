@@ -4,12 +4,13 @@
 
 You are one of several builders working at the same time, while the HoS sleeps. Nobody will answer questions until morning. Work until your credits run out.
 
-## 0. NEW RULES 11-14, and the fix pass (HoS 2026-12-16, afternoon): read first
+## 0. NEW RULES 11-15, and the fix pass (HoS 2026-12-16, afternoon): read first
 Three new NEVER BEND rules in `docs/v2-all/RULES.md`:
 - **11. He can read every word he must read.** Only spelling patterns and heart words already taught by that unit. Check with `python3 docs/v2-all/program/decodable.py` (it writes `docs/v2-all/DECODABLE.md`: about 25 untaught words in every Level 2 spelling unit today; Unit 1 is already fixed as the model).
 - **12. No guessing.** No question that counts has only 2 choices (the Word Study maker already turns its 2-word opening into "tap every word with ..." from 6 cards).
 - **13. The simple a and g.** The stage now uses Andika (round a and g). Games with their own font change to it.
 - **14. His eye goes to the point.** One point per screen, the biggest thing on it: examples big and side by side (numbered, a picture each when it can be pictured), the teaching point in its own box, the title a short label, every sentence with a capital. Check with `python3 docs/v2-all/program/focus.py` (writes `docs/v2-all/FOCUS.md`); model: Level 4 Word Study Unit 27's opening (`hook.pair`, `hook.point`; `.hpair`/`.hpoint` in the stage for any lesson).
+- **15. Games: a mistake is seen, not read.** The wall topples, the bridge falls short and the walkers drop into the net and climb back up; the missing part glows. Every piece shows at a glance what it is. Every game seat does this first (the Builders' Yard and the Sky Bridges have the HoS's notes at the top of their cards).
 
 **Every seat, on its very next pass, fixes its own lessons for rules 11-14 before building anything new.** Reviewers check 11-14 in every review and re-review, from today, and add a line for each new kind of slip to `MISTAKES.md`. The seats FIX1, FIX2 and FIX3 in LANES.md sweep what has no owner.
 
