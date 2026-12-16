@@ -1,0 +1,18 @@
+{
+ "batch": "FIX3-A (rule 14: Word Study openings pair + point in Level 2, 4, 5; grammar g2 openings; 7 math openings; capitals)",
+ "reviewer": "independent (seat 3L, session_01Ub8m74h9axfV2c3gspcyAs; built none of FIX3's changes)",
+ "date": "2026-12-16",
+ "kind": "rule pass review (no lesson scores: earlier per-lesson reviews stand)",
+ "how": "Printed every Word Study opening (title, the two examples, the point) in Levels 2, 4 and 5 (71) and tried each point against breaking words (MISTAKES 1); checked every pair picture exists in art/ and matches its line; read the 7 math openings that use the new PV.pair; grepped FIX3's commits for capitalized letter patterns; focus.py: 2 flags. Played g4-words ws13 and ws27, g5-words ws7, grammar g2-6, g4-math pv5c, g3-math times5 to Done at 1366 and 390 with misses: 12 OK, 0 fails; looked at pv5c at 390 (pair big, The question in its box) and g5 ws7 at 1366.",
+ "verdict": "Pass, with two points to fix (true rules) and three small notes",
+ "must_fix": [
+  "g5-words ws28 point: 'Break is a whole word, so it takes able. Vis is not a whole word, so visible takes ible.' The 'so' makes it a rule, and it breaks on whole words that take ible: flexible, accessible, collectible, digestible. Say 'usually' ('A whole word usually takes able.').",
+  "g4-words ws17 point: 'Change the y to i, then add the ending.' Not before ing (copying, crying, hurrying): add '(not before ing)' or name the endings (ly, est, er, ness)."
+ ],
+ "small": [
+  "g4-words ws21 point 'Split the word between the two consonants in the middle' is true for blos-som and bas-ket but not for a team (fash-ion, rock-et): 'When two consonants sit in the middle, often split between them.'",
+  "Plural openings show one thing for 'two': g4-words ws14 (one box for 'two boxes', one lemon for 'two lemons'), g5-words ws7 (one lemon). A plural screen is clearer with two (or no picture).",
+  "At 1366 the pair pictures are cropped close (g5 ws7: the peach and lemon fill and spill out of the card); contain rather than cover would show the whole thing."
+ ],
+ "checked_ok": "Every other point in Levels 2, 4 and 5 holds (tch 'often' and ch after a consonant; dge/ge; doubling with one syllable; oi/ow; augh/aw/al; open and closed syllables; le; ture/sure; ance/ence from ant/ent; homophones). Grammar g2 points true (g2-5 and g2-8 points were made true in GRAM-G2-B-FIX2). Math: pv3, div1, frac3b, frac3d, pv10k, times5 (both 120: the 'Both the same' trap is the lesson's), pv5c: each question matches its pair and its first ask. Capitals: letter patterns start a sentence only when the sentence is about them ('Ness makes ...', 'Able or ible?'), as rule 14 allows."
+}
